@@ -661,6 +661,22 @@ def far_unread_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
             "chosen": {"value": v.get("value")}}
 
 
+def stacked_upper_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.516 (flag `OMR_STACKED_UPPER_SHARES_INK`): the upper of two stacked heads whose position the whole-head middle moved and no hole
+    confirmed -- pitched by `consequences.restate_pitch` at that step with the box's step beside it -- written GUESSED (blue). Only a PITCH
+    verdict whose reason is `position_and_clef_stacked_upper` counts (none is filed with the flag OFF); a later INFER / `move_glyph` pitch
+    supersedes it and is its own matter."""
+    from . import stacked_upper as _su
+    v = rec.verdict(Q.PITCH, sub)
+    if v is None or v.get("outcome") != "decided" or v.get("reason") != _su.GUESS_PITCH_REASON:
+        return None
+    src = list((v.get("detail") or {}).get("candidate_sources") or ())
+    cands = []
+    for i, c in enumerate(v.get("candidates") or ()):
+        cands.append({"value": c.get("value"), "support": c.get("support"), "source": src[i] if i < len(src) else None})
+    return {"stage": "ADJUDICATE", "rule": _su.GUESS_REASON, "quantity": Q.PITCH, "candidates": cands, "chosen": {"value": v.get("value")}}
+
+
 UNREAD_CARRY_INFER_DECIDER = "infer:carry_clef_past_unread_mark"
 
 
@@ -694,7 +710,7 @@ def every_guess_shown_enabled() -> bool:
 def _all_guesses_of(rec: "Record", sub: str) -> List[Dict[str, Any]]:
     """Every reader's guess for one head/rest, in the order `_guess_fields` has always asked them (the first is the one that has always won)."""
     out: List[Dict[str, Any]] = []
-    for reader in (guess_of, claim_guess_of, one_ink_guess_of, head_ink_guess_of, far_unread_guess_of, unread_carry_guess_of, no_stem_guess_of):
+    for reader in (guess_of, claim_guess_of, one_ink_guess_of, head_ink_guess_of, far_unread_guess_of, stacked_upper_guess_of, unread_carry_guess_of, no_stem_guess_of):
         g = reader(rec, sub)
         if g:
             out.append(g)
@@ -711,7 +727,7 @@ def _guess_fields(rec: "Record", sub: str) -> Dict[str, Any]:
             first["also"] = [dict(x) for x in gs[1:]]
         return {"guess": first}
     g = (guess_of(rec, sub) or claim_guess_of(rec, sub) or one_ink_guess_of(rec, sub) or head_ink_guess_of(rec, sub)
-         or far_unread_guess_of(rec, sub) or unread_carry_guess_of(rec, sub) or no_stem_guess_of(rec, sub))
+         or far_unread_guess_of(rec, sub) or stacked_upper_guess_of(rec, sub) or unread_carry_guess_of(rec, sub) or no_stem_guess_of(rec, sub))
     return {"guess": g} if g else {}
 
 
@@ -1175,6 +1191,87 @@ def join_by_first_lineup_enabled() -> bool:
     return os.environ.get(JOIN_BY_FIRST_LINEUP_ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
+#: ROADMAP 2.551: a staff we hold out is written as unread, never dropped (default ON since 2026-12-15; deny-list: 0/false/no/off/empty turns it off).
+HELD_OUT_IS_MARKED_ENV = "OMR_HELD_OUT_IS_MARKED"
+
+
+def held_out_is_marked_enabled() -> bool:
+    """`OMR_HELD_OUT_IS_MARKED` -- default ON (landed 2026-12-15; deny-list: unset = ON, 0, false, no, off or empty turns it off)."""
+    return os.environ.get(HELD_OUT_IS_MARKED_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def _held_out_marked(rec: Record, runs: Dict[str, "StaffRun"], parts: Sequence[Sequence["StaffRun"]], unidentified: set,
+                     notes_dropped_by_system: Dict[Tuple[int, int], Any]) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.551. STAGED EXPORT. Every printed system gives every part of the score its bars. Where the join held a staff out
+    (no part could be named for it: `Q.SLOT_INDEX` abstained or narrowed, a refused join), we do not know whose music it is, so every
+    named part that has NO staff of its own on that system may be the one: its bars there are written UNREAD (red, `_held_out_span`,
+    the product's one unread mark), never a tacet whole rest (that would assert silence) and never dropped. The held staff's own notes
+    are written into no part (they stay counted `staff_not_identified`), and each held system is listed here with its staves, the
+    reason and the notes it holds. A part that HAS a staff on that system is not touched. A system whose every staff is held out still
+    stands on the number line: its held staves vote its length (`_number_line_held_runs`). A part the join itself could not name
+    (`unidentified`, the fragment path) is not padded and not marked: that is 2.527's fault, not this one.
+    None with the flag turned off (the file and its report are as before)."""
+    if not held_out_is_marked_enabled():
+        return None
+    in_part = {r.key for p in parts for r in p}
+    held = [runs[k] for k in sorted(runs) if k not in in_part]
+    by_sys: Dict[Tuple[int, int], List[StaffRun]] = collections.defaultdict(list)
+    for r in held:
+        by_sys[(r.page, r.system)].append(r)
+    staves_on = collections.Counter((r.page, r.system) for r in runs.values())
+    held_places: Dict[int, List[Tuple[int, int]]] = {}
+    for pi, part in enumerate(parts):
+        if pi in unidentified:
+            continue
+        here = {(r.page, r.system) for r in part}
+        miss = [k for k in sorted(by_sys) if k not in here]
+        if miss:
+            held_places[pi] = miss
+    systems: Dict[str, Any] = {}
+    for k in sorted(by_sys):
+        why: "collections.Counter[str]" = collections.Counter()
+        for r in by_sys[k]:
+            sv = rec.verdict(Q.SLOT_INDEX, r.key)
+            why["no_slot_verdict" if sv is None else "%s:%s" % (sv.get("outcome"), sv.get("reason"))] += 1
+        marked = [pi for pi in sorted(held_places) if k in held_places[pi]]
+        systems["%d/%d" % k] = {
+            "staves_held": [r.staff for r in sorted(by_sys[k], key=lambda r: r.staff)],
+            "staves_on_system": int(staves_on[k]),
+            "every_staff_held": len(by_sys[k]) == staves_on[k],
+            "why": dict(why),
+            "notes_held": int((notes_dropped_by_system.get(k) or {}).get("staff_not_identified", 0)),
+            "parts_marked_unread": ["P%d" % (pi + 1) for pi in marked],
+        }
+    rec.__dict__["_held_out_marked_runs"] = held
+    return {
+        "flag": HELD_OUT_IS_MARKED_ENV,
+        "systems": systems,
+        # a held system no part could carry a mark for (every part has its own staff there): counted here, and nowhere visible
+        "systems_no_part_marked": sorted(s for s, v in systems.items() if not v["parts_marked_unread"]),
+        "held_places": {str(pi): ["%d/%d" % k for k in v] for pi, v in held_places.items()},
+    }
+
+
+def _number_line_held_runs(rec: Record) -> List["StaffRun"]:
+    """The held-out staves that vote a system's length on the number line (`_document_bar_offsets`' `held_runs`): 2.527's and 2.551's,
+    each staff once. Empty with both flags off."""
+    out: Dict[str, StaffRun] = {}
+    for r in list(rec.__dict__.get("_first_lineup_held_runs") or ()) + list(rec.__dict__.get("_held_out_marked_runs") or ()):
+        out.setdefault(r.key, r)
+    return [out[k] for k in sorted(out)]
+
+
+def _held_places_by_part(provenance: Dict[str, Any]) -> Dict[int, set]:
+    """Per part index, the systems where the join held a staff out and this part has none of its own -- written UNREAD, never
+    tacet. 2.527's first-lineup places and 2.551's together (each empty when its flag is off). Read by both exporters."""
+    out: Dict[int, set] = collections.defaultdict(set)
+    for src in ((provenance.get("first_lineup") or {}).get("held_places") or {},
+                (provenance.get("held_out_marked") or {}).get("held_places") or {}):
+        for i, ks in src.items():
+            out[int(i)] |= {tuple(int(x) for x in k.split("/")) for k in ks}
+    return dict(out)
+
+
 def _first_lineup_join(rec: Record, runs: Dict[str, "StaffRun"]) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.527. STAGED EXPORT. Where the record's join is the ORDINAL one (`adjudicate_part_partition`: `ordinal`, or
     `deduced_anchor` because the slots are the positions) and the systems print DIFFERENT numbers of staves, the file used to fall
@@ -1523,6 +1620,10 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
         **provenance_extra,
         **({"slash_tremolos": slash_tremolos} if slash_tremolos else {}),       # ROADMAP 2.458 (absent with the flag OFF)
     }
+    # ROADMAP 2.551 (flag turned off: None, the key is absent and nothing below changes): the held-out staves' systems, marked unread
+    held_marked = _held_out_marked(rec, runs, parts, unidentified, notes_dropped_by_system)
+    if held_marked is not None:
+        provenance["held_out_marked"] = held_marked
     # ⚠️ ITS OWN SLOT, not folded into `arcs_dropped`. Two families' drops in
     # one counter is the shape `_claims` was made longest-prefix-wins to
     # prevent: a hairpin claimed by both `dynamic` and `wedge` was counted
@@ -5970,8 +6071,99 @@ def _place_directions(rec: Record, runs: Dict[str, StaffRun]) -> None:
                 cell.directions.append(
                     (float(x) if x is not None else 0.0, "dynamics", str(text)))
             cell.directions.sort()
+    _relocate_dynamics_to_their_notes(rec, runs)
     _place_direction_words(rec, runs)
     _place_markings(rec, runs)
+
+
+#: ROADMAP 2.550 (flag `OMR_DYNAMIC_AT_ITS_NOTE`): what the last relocation did, by outcome (the lane's measure reads it; nothing else does).
+DYNAMIC_RELOCATION_COUNTS: Dict[str, int] = {}
+#: ROADMAP 2.550: cell key -> the dynamic words taken out of that bar by the relocation; `_place_markings` drops them from a marking that listed them.
+DYNAMIC_MOVED_OUT: Dict[str, List[str]] = {}
+#: ROADMAP 2.550: a dynamic read in ONE piece (no barline cut it) and anchored in another bar is NOT moved -- measured on Sean's Brahms p1 (flag on, the one-piece moves included): 3 right, 2 of his answered
+#: bars went right -> wrong, each a mark that was ALREADY wrong and moved to a bar he had right (a `p` printed between two staves that is the lower staff's, read here as this staff's; the first half of a `pp`
+#: read as an `f`). The 6-of-10 right moves on the print are not told apart from those by anything the record holds. False = the mark stays in the bar that read it.
+MOVE_ONE_PIECE_DYNAMICS = False
+
+
+def _relocate_dynamics_to_their_notes(rec: Record, runs: Dict[str, StaffRun]) -> None:
+    """ROADMAP 2.550 (flag `OMR_DYNAMIC_AT_ITS_NOTE`, default ON since 2026-12-15), STAGED EXPORT reading ADJUDICATE's `dynamic_anchor`.
+
+    A dynamic is ONE mark on the page and belongs to the note it stands at (Sean 2026-10-09: *"If it is on a note, it starts on the note. If it's between notes, it
+    impacts the next one coming up."*). `_place_directions` above writes each READ word in the bar its letters were CUT in -- the crop's bar, which is wrong for a
+    dynamic printed at the barline (its letters belong to the bar before, or are halved between two crops: `pp` written `p` here and `p` there). `Q.DYNAMIC_ANCHOR`
+    (staff scope, read across the cells of the system) has already joined such letters into one mark and found its note; here the mark's words are taken out of the
+    bars that spelled them and ONE entry is put in the note's bar.
+
+    NEVER: a mark that is not spelled, or has no note after it; a guess (blue) is not touched; a word that `Q.MARKING` pairs with a word of its bar (`più f`) stays
+    with its word; a mark whose bar holds no note or rest read stays where it was read (cannot tell where it falls); an entry the bar does not hold is not invented;
+    a mark is never put on another staff (the anchor is this staff's own note)."""
+    from .adjudicators import text as _text
+    if not _text.dynamic_at_its_note_enabled():
+        return
+    counts = DYNAMIC_RELOCATION_COUNTS
+    counts.clear()
+    DYNAMIC_MOVED_OUT.clear()
+
+    def bump(k: str) -> None:
+        counts[k] = counts.get(k, 0) + 1
+
+    for key, run in runs.items():
+        marks = rec.value(Q.DYNAMIC_ANCHOR, f"staff/{run.page}/{run.system}/{run.staff}")
+        if not isinstance(marks, list):
+            continue
+        for m in marks:
+            sources = m.get("sources") or []
+            text = m.get("text")
+            if not (m.get("spelled") and text and sources):
+                continue
+            dest = m.get("anchor_cell")
+            if m.get("anchor") is None or dest is None or int(dest) >= run.n_measures:
+                bump("no_note_after_it")
+                continue
+            src_cells = {int(s["cell"]) for s in sources}
+            joined = len(sources) > 1
+            if not joined and src_cells == {int(dest)}:
+                bump("already_in_its_notes_bar")
+                continue
+            if not joined and not MOVE_ONE_PIECE_DYNAMICS:
+                bump("one_piece_left_where_read")
+                continue
+            if not joined and not m.get("own_bar_has_notes"):
+                bump("left_bar_with_no_note_read")
+                continue
+            # a dynamic the OCR read INSIDE one word (`p cresc.`, `sempre p`) is that word's reading and stays with it; a dynamic only printed beside a word (`cresc. ... f`,
+            # `più f`) moves, and the marking it leaves keeps its word (`_place_markings` reads `DYNAMIC_MOVED_OUT`)
+            paired = False
+            for c in src_cells:
+                mk = ((rec.verdict(Q.MARKING, f"cell/{run.page}/{run.system}/{run.staff}/{c}") or {}).get("detail") or {}).get("markings") or []
+                if any(x.get("reason") == "read_together" and (text in (x.get("dynamics") or ()) or text in (x.get("absorbs_dynamics") or ())) for x in mk):
+                    paired = True
+            if paired:
+                bump("left_inside_a_word_the_text_reader_read")
+                continue
+            picks = []
+            for sc in sources:
+                cell = run.cells.get(int(sc["cell"]))
+                at = None
+                if cell is not None:
+                    for i, (x, kind, t) in enumerate(cell.directions):
+                        if kind == "dynamics" and t == sc.get("text") and (sc.get("x_page") is None or abs(float(x) - float(sc["x_page"])) <= 1.0):
+                            at = i
+                            break
+                if at is None:
+                    break
+                picks.append((cell, at))
+            if len(picks) != len(sources):
+                bump("source_not_written_so_not_moved")
+                continue
+            for cell, at in sorted(picks, key=lambda ca: -ca[1]):
+                gone = cell.directions.pop(at)
+                DYNAMIC_MOVED_OUT.setdefault(f"cell/{cell.page}/{cell.system}/{cell.staff}/{cell.index}", []).append(gone[2])
+            cell = run.cells.setdefault(int(dest), Cell(run.page, run.system, run.staff, int(dest)))
+            cell.directions.append((float(m["x0"]), "dynamics", str(text)))
+            cell.directions.sort()
+            bump("joined_across_a_barline" if joined else "moved_to_its_notes_bar")
 
 
 def _dynamic_guess(rec: Record, v: Dict[str, Any], words: Any
@@ -6164,6 +6356,10 @@ def _place_markings(rec: Record, runs: Dict[str, StaffRun]) -> None:
             if not markings or cell is None:
                 continue
             entries = list(cell.directions)
+            gone = list(DYNAMIC_MOVED_OUT.get(f"cell/{run.page}/{run.system}/{run.staff}/{cell_index}", ()))
+            # ROADMAP 2.550 (flag OMR_DYNAMIC_AT_ITS_NOTE): `p cresc. f` read as ONE word lists its trailing `f` with this bar; when the page's own mark for that `f` stands at a note
+            # of the NEXT bar and is written there, the copy in this bar's marking is a double (Litolff p2 Timpani, bar 18) and goes
+            twins = _dynamics_written_at_their_notes(rec, run, cell_index) if dynamic_at_its_note_on() else []
             for m in markings:
                 word_text = m.get("text") if m.get("reason") == "read_together" \
                     else m.get("word")
@@ -6177,11 +6373,48 @@ def _place_markings(rec: Record, runs: Dict[str, StaffRun]) -> None:
                                  if kind == "dynamics" and text == dyn), None)
                     if d_at is not None:
                         x = min(x, entries.pop(d_at)[0])
+                dyns = list(m.get("dynamics") or ())
+                for t in list(gone):
+                    if t in dyns:       # ROADMAP 2.550: this bar's dynamic now stands at its note in another bar; the word stays here
+                        dyns.remove(t)
+                        gone.remove(t)
+                for t in twins:
+                    if t in dyns[1:] and m.get("reason") == "read_together":
+                        dyns.remove(t)
+                        DYNAMIC_RELOCATION_COUNTS["marking_copy_of_a_dynamic_written_at_its_note_dropped"] = \
+                            DYNAMIC_RELOCATION_COUNTS.get("marking_copy_of_a_dynamic_written_at_its_note_dropped", 0) + 1
+                if not dyns and m.get("dynamics"):
+                    entries.append((x, "words", str(m.get("word"))))
+                    continue
                 entries.append((x, "marking", json.dumps(
-                    {"word": m.get("word"), "dynamics": list(m.get("dynamics") or ()),
+                    {"word": m.get("word"), "dynamics": dyns,
                      "word_first": bool(m.get("word_first", True))},
                     sort_keys=True, ensure_ascii=False)))
             cell.directions[:] = sorted(entries)
+
+
+def dynamic_at_its_note_on() -> bool:
+    from .adjudicators import text as _text
+    return _text.dynamic_at_its_note_enabled()
+
+
+def _dynamics_written_at_their_notes(rec: Record, run: StaffRun, cell_index: int) -> List[str]:
+    """ROADMAP 2.550: the words of this staff's page-wide dynamic marks that stand at a note of the bar AFTER `cell_index` (read in this bar or the next) and are written
+    there -- the dynamics a marking of this bar must not carry a second time."""
+    marks = rec.value(Q.DYNAMIC_ANCHOR, f"staff/{run.page}/{run.system}/{run.staff}")
+    out: List[str] = []
+    if not isinstance(marks, list):
+        return out
+    for a in marks:
+        t, dest = a.get("text"), a.get("anchor_cell")
+        if not (a.get("spelled") and t and dest is not None and int(dest) == cell_index + 1):
+            continue
+        if int(a.get("detected_in_cell", -9)) not in (cell_index, cell_index + 1):
+            continue
+        at = run.cells.get(int(dest))
+        if at is not None and any(k == "dynamics" and tt == t for _x, k, tt in at.directions):
+            out.append(str(t))
+    return out
 
 
 def _marking_direction_xml(payload: str, indent: str) -> str:
@@ -6795,15 +7028,18 @@ def _tacet_report(parts: Sequence[Sequence[StaffRun]],
     padded = int(counters.get("tacet_bars_padded", 0))
     no_meter = int(counters.get("tacet_bars_not_padded_without_meter", 0))
     no_number = int(counters.get("tacet_bars_not_padded_without_a_number", 0))
+    unread_unsized = int(counters.get("tacet_bars_unread_without_meter", 0))      # ROADMAP 2.551 (0 with the flag turned off)
     out: Dict[str, Any] = {
         "tacet_bar_total": total,
         "parts_tacet_somewhere": len(rows),
         "bars_padded": padded,
         "bars_not_padded_without_meter": no_meter,
         "bars_not_padded_without_a_number": no_number,
-        "balanced": padded + no_meter + no_number == total,
+        "balanced": padded + no_meter + no_number + unread_unsized == total,
         "spans": rows,
     }
+    if unread_unsized:
+        out["bars_unread_without_meter"] = unread_unsized
     if offsets is None:
         # ⚠️ NOT A ZERO. With no number line nothing was even LOOKED at, and
         # the two must not read alike.
@@ -6818,9 +7054,16 @@ def _pad_tacet_span(lines: List[str], sys_key: Tuple[int, int], sys_bars: int,
                     meters: Dict[Tuple[int, int], Any],
                     divisions: int, counters: Dict[str, int],
                     first: bool,
-                    plan: Optional["_EndingPlan"] = None
+                    plan: Optional["_EndingPlan"] = None,
+                    unsized_unread: Optional[Tuple[Optional[Dict[str, Any]]]] = None
                     ) -> Tuple[bool, Optional[Dict[str, Any]]]:
     """The bars of one system this part does not print.
+
+    ROADMAP 2.551 (`unsized_unread`, given unless `OMR_HELD_OUT_IS_MARKED` is turned off: a 1-tuple holding the meter in force in the file):
+    a tacet bar whose length we never read is no longer left out of the part (the part came out shorter than the movement, and every
+    later bar of it stood in the wrong place to a reader counting bars): it is written UNREAD (red, `_marked_empty_measure`, sized
+    by the meter in force as the eventless branch sizes an unread bar, `measure="yes"` withheld) -- never a whole rest at a length
+    nobody read. Counted `tacet_bars_unread_without_meter`.
 
     Returns `(the new first, the meter this span DECLARED into the file)`.
 
@@ -6864,6 +7107,21 @@ def _pad_tacet_span(lines: List[str], sys_key: Tuple[int, int], sys_bars: int,
         return first, None
     for i in range(sys_bars):
         meter = _meter_dict(meter_at(sys_meter, i))
+        if meter is None and unsized_unread is not None:
+            # ROADMAP 2.551: the bar stands in the part, marked unread; its length is not asserted
+            lines.append(f'    <measure number="{plan.number(sys_key, i, base)}">')
+            if first:
+                lines.append(_legacy._mxl_attributes_block(
+                    None, None, None, divisions, "      ", include_divisions=True))
+                first = False
+            _left, _right = plan.barlines(sys_key, i)
+            lines.extend(_left)
+            lines.extend(_marked_empty_measure(UNREAD_BAR_MARK_REASON_UNREAD, unsized_unread[0] or declared, divisions, None,
+                                               "      ", counters=counters))
+            lines.extend(_right)
+            lines.append("    </measure>")
+            counters["tacet_bars_unread_without_meter"] += 1
+            continue
         if meter is None:
             # ⚠️⚠️ THE REFUSAL, AND IT IS THE POINT OF THE WHOLE FUNCTION.
             # `_mxl_measure_rest(None)` returns 4.0 quarters — a whole rest —
@@ -7098,7 +7356,8 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
             _n0 = len(lines)
             first, _declared = _pad_tacet_span(
                 lines, sys_key, sys_bars, offsets or {}, meters or {},
-                divisions, counters, first, plan)
+                divisions, counters, first, plan,
+                unsized_unread=(in_force,) if held_out_is_marked_enabled() else None)     # ROADMAP 2.551 (turned off: None, as before)
             emitted += sum(1 for _l in lines[_n0:]
                            if _l.startswith("    <measure number="))
             # ⚠️ ROADMAP 2.8: a LEADING pad can be the only place this part
@@ -10622,7 +10881,7 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     # ⚠️ BEFORE any measure is rendered and AFTER the join, because the number
     # line is a fact about the DOCUMENT's systems while what gets written on it
     # is a fact about a PART — and only the join says which runs are one part.
-    offsets, numbering = _document_bar_offsets(parts, rec.__dict__.get("_first_lineup_held_runs") or ())
+    offsets, numbering = _document_bar_offsets(parts, _number_line_held_runs(rec))       # held staves: 2.527 + 2.551 (empty when turned off)
     # ⚠️ ROADMAP 2.13, RIGHT BESIDE THE NUMBERING IT CHECKS -- see that
     # function's own docstring for why this stays a report and never feeds
     # back into `offsets`/`numbering` itself.
@@ -10649,6 +10908,10 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     for _p in parts:
         for _r in _p:
             meters[(_r.page, _r.system)] = _r.meter
+    if held_out_is_marked_enabled():
+        # ROADMAP 2.551: a system no part holds a staff on is sized by its own (held) staves' meter -- the same system-scoped `Q.METER`
+        for _r in rec.__dict__.get("_held_out_marked_runs") or ():
+            meters.setdefault((_r.page, _r.system), _r.meter)
     # ⚠️ WRITTEN EVEN WHEN ZERO. A `Counter` holds only the keys something
     # touched, so a document with no tacet part would report neither figure at
     # all and *"nothing needed padding"* would read exactly like *"this was
@@ -10658,10 +10921,8 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     # runs had no `Q.SLOT_INDEX` and a second derivation here would be a
     # fifth copy of a rule this session spent the day deleting copies of.
     unnamed_parts = set(provenance.get("unidentified_parts") or ())
-    # ROADMAP 2.527: per part, the systems the first-lineup join held its staff out of (absent with the flag off)
-    held_by_part: Dict[int, set] = {
-        int(i): {tuple(int(x) for x in k.split("/")) for k in ks}
-        for i, ks in ((provenance.get("first_lineup") or {}).get("held_places") or {}).items()}
+    # ROADMAP 2.527 / 2.551: per part, the systems where the join held a staff out and this part has none (empty when both flags are off)
+    held_by_part: Dict[int, set] = _held_places_by_part(provenance)
     counters["tacet_bars_padded"] += 0
     counters["tacet_bars_not_padded_without_meter"] += 0
     # ⚠️ WRITTEN EVEN WHEN ZERO, same reason as the two above: a document
@@ -10936,11 +11197,13 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
         "written": int(counters.get("unread_bar_marks_written", 0)),
     }
     _ubm = report["unread_bar_marks"]
-    if counters.get("bars_unread_held_out_system"):     # ROADMAP 2.527 (absent with the flag off)
+    if counters.get("bars_unread_held_out_system"):     # ROADMAP 2.527 / 2.551 (absent when both flags are off)
         _ubm["held_out_system"] = int(counters["bars_unread_held_out_system"])
+    if counters.get("tacet_bars_unread_without_meter"):     # ROADMAP 2.551 (absent with the flag turned off)
+        _ubm["tacet_without_meter"] = int(counters["tacet_bars_unread_without_meter"])
     _ubm_expected = (_ubm["unread"] + _ubm["held_out_sum"]
                      + _ubm["held_out_unread_mark"] + _ubm["partial"]
-                     + _ubm.get("held_out_system", 0))
+                     + _ubm.get("held_out_system", 0) + _ubm.get("tacet_without_meter", 0))
     if _ubm["written"] != _ubm_expected:
         raise Unbalanced(
             "unread-bar marks written (%d) do not equal unread (%d) + "

@@ -636,6 +636,105 @@ def read_g(ink: np.ndarray, place: Sequence[float], lines: Sequence[float], sp: 
                 witness="g_curl" if curl >= G_CURL_MIN_REGIONS else "detector_box")
 
 
+ENV_F_NEVER_ON_C_UPRIGHTS = "OMR_F_CLEF_NEVER_ON_C_UPRIGHTS"
+#: ROADMAP 2.539: a column is a C clef's UPRIGHT where its ink fills this share of the staff's height (top line to bottom line) -- a
+#: thick bar the scan has pinholed (Jurgenson 140/1/2: columns 0.9-1.0 inked yet no unbroken run of 3 spaces) is still a column of ink
+C_UPRIGHT_FILL = 0.85
+#: ... and the uprights are at least this wide together (staff spaces). MEASURED (page binaries, the four saved whole-movement records,
+#: header clefs read from their own ink as F, witness `clef_column`): the real F clefs (Litolff 8, Brahms 7, Tchaik 5: cello / bass
+#: staves) 0.00-0.06; the 14 alto clefs read as F (Mozart 4: 0.78-1.10; Tchaik 10: 0.47-1.03) 0.47 and more. The cut
+#: sits in that gap; it is a number from four plates (CLAUDE sec 4: a cut-off is a measurement), the shape is the rule.
+C_UPRIGHT_MIN_WIDTH_SPACES = 0.30
+
+
+def f_never_on_c_uprights_enabled() -> bool:
+    """`OMR_F_CLEF_NEVER_ON_C_UPRIGHTS` (ROADMAP 2.539), default ON (landed 2026-12-15; unset = ON, disabled by 0 / false / no / off / empty). WHERE THE INK HAS A
+    C CLEF'S UPRIGHTS IT IS NEVER AN F CLEF, WHATEVER THE DOTS SAY: an F clef is one bowl with two dots to its right and no upright; a C
+    clef is two bowls joined at a bar, two thick uprights to their left, and the bowls' cusps stand where an F clef's dots would
+    (`f_dot_places`). Read from its own ink in the header (`read_header_ink`), a clef with uprights is neither shape plainly: it is
+    refused as an F clef and the staff abstains with both candidates (the clef is then carried or guessed, labelled), never a bass clef.
+    NEVER a clef supplied from the part, the key or another system. CONVENTION ASSUMED (the brief's, ours): the printed shapes above.
+    WHAT WOULD FALSIFY IT: a printed F clef with a full-height stroke beside it that is not a barline (a repeat sign, a heavy double bar)
+    inside the header window. NOT CONFIRMED by Sean. STAGED GATHER."""
+    return os.environ.get(ENV_F_NEVER_ON_C_UPRIGHTS, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def c_uprights(ink: np.ndarray, lines: Sequence[float], sp: float, x0: float, x1: float) -> Dict[str, Any]:
+    """ROADMAP 2.539: the C clef's uprights between page columns x0..x1 of one staff, measured on the INK: the columns whose ink fills
+    `C_UPRIGHT_FILL` of the staff's height and does NOT run on past the staff both above and below (a barline or a bracket's line, never
+    a clef's ink). {width_spaces, n_strokes, x0, x1}. Measures; decides nothing."""
+    H, W = ink.shape
+    top, bot = int(round(float(lines[0]))), int(round(float(lines[4])))
+    xa, xb = max(0, int(x0)), min(W, int(x1))
+    out: Dict[str, Any] = {"width_spaces": 0.0, "n_strokes": 0, "x0": None, "x1": None}
+    if xb - xa < 2 or bot <= top or top < 0 or bot >= H:
+        return out
+    inside = ink[top:bot + 1, xa:xb].mean(axis=0)
+    a, b = int(round(1.5 * sp)), int(round(0.5 * sp))
+    above = ink[max(0, top - a):max(0, top - b), xa:xb].mean(axis=0) if top - b > 0 else np.zeros(xb - xa)
+    below = ink[min(H, bot + b):min(H, bot + a), xa:xb].mean(axis=0) if bot + b < H else np.zeros(xb - xa)
+    cols = (inside >= C_UPRIGHT_FILL) & ~((above >= 0.5) & (below >= 0.5))
+    strokes: List[Tuple[int, int]] = []
+    j = 0
+    while j < len(cols):
+        if not cols[j]:
+            j += 1
+            continue
+        k = j
+        while k < len(cols) and cols[k]:
+            k += 1
+        strokes.append((xa + j, xa + k))
+        j = k
+    if strokes:
+        out.update(width_spaces=round(sum(e - s0 for s0, e in strokes) / sp, 3), n_strokes=len(strokes),
+                   x0=int(strokes[0][0]), x1=int(strokes[-1][1]))
+    return out
+
+
+ENV_C_BY_INK = "OMR_C_CLEF_BY_ITS_INK"
+#: ROADMAP 2.554: a column is a C clef's UPRIGHT where this share of the staff's height (top line to bottom line) is ink (the columns of a
+#: solid bar on both prints are 0.97-1.00, a scan's ragged or pinholed edge column 0.67-0.97) -- never where its ink runs on past the staff
+#: (a barline). MEASURED (page binaries, Mozart pdf 0 s1 staff 7 and Jurgenson 136 s0 staff 14: the bars are SOLID, 0-3 white pixels in a
+#: column of ~87-135; an unbroken-run test dropped the edge columns and the columns with a 1-2 px pinhole).
+C_PIN_FILL = 0.6
+#: ... and a white gap this short (staff spaces; at least 2 px) inside a column is a pinhole of the scan, not a break in the bar. MEASURED:
+#: pinholes on the two prints are 1-2 px (0.03-0.06 sp)
+C_PINHOLE_SPACES = 0.12
+#: the thin twin of the thick bar by ink: a stroke right of it within `C_THIN_GAP_SPACES` whose columns fill this much of the staff
+#: (a real twin's peak column 0.91-1.00) -- both uprights read, or no C clef (abstain)
+C_TWIN_FILL = 0.35
+C_TWIN_MAX_SPACES = 1.0   # a thin twin is a LINE: ink wider than this right of the bar is the bowls (measured: twins 0.09-0.28 sp, a twin touching the bowls 0.78; NOT measured on a bowls-only mass, which has no real header example)
+#: ... and the bowls: both halves of the glyph right of the bars hold at least this share of ink (the strict test's cut is 0.3). MEASURED
+#: (the by-ink mode on the page binaries): the real alto and tenor clefs' lower half 0.257-0.65, their upper 0.257-0.68 on Mozart, Jurgenson
+#: and Litolff; Jurgenson's two thinnest print 0.257/0.268. NOT MEASURED on the other side: no full-height bar with a thin twin and no
+#: bowls stands at a header on any of the four scores, so the cut sits just under the thinnest real clef (CLAUDE sec 4: a cut from four plates)
+C_BOWL_MIN_FILL_BY_INK = 0.2
+
+
+def c_by_its_ink_enabled() -> bool:
+    """`OMR_C_CLEF_BY_ITS_INK` (ROADMAP 2.554), default ON (landed 2026-12-15; unset = ON, disabled by 0 / false / no / off / empty). A C CLEF IS READ FROM ITS OWN INK WHERE ITS BARS
+    ARE PINHOLED OR NARROW: two uprights the height of the staff side by side (the left thick, the right thin), counted by how much of each
+    column is ink -- a pinhole in a solid bar is still a bar -- and to their right two bowls, one above the other, meeting at the line that
+    names it (alto: middle line; tenor: fourth). Consulted only where the strict test (`c_bars`, an unbroken run in every column) read no C
+    clef. NEVER a C clef without both uprights and both bowls read; never over a barline (a column that runs on past the staff is not an
+    upright); never a clef supplied from the part or another system. CONVENTION ASSUMED (ours): the shape above. WHAT WOULD FALSIFY IT: a
+    printed bass clef whose body ink stands beside a full-height stroke that is not a barline. NOT CONFIRMED by Sean. STAGED GATHER."""
+    return os.environ.get(ENV_C_BY_INK, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def _closed_longest_run(col: np.ndarray, gap: int) -> Tuple[int, int]:
+    """(length, start) of the longest run of True in `col` once white gaps of at most `gap` pixels BETWEEN ink are closed (a pinhole)."""
+    if not col.any():
+        return 0, 0
+    c = col.copy()
+    d = np.diff(np.concatenate(([0], c.astype(np.int8), [0])))
+    starts, ends = np.flatnonzero(d == 1), np.flatnonzero(d == -1)
+    for e, s2 in zip(ends[:-1], starts[1:]):
+        if s2 - e <= gap:
+            c[e:s2] = True
+    return _longest_run(c)
+
+
 def read_header_ink(ink: np.ndarray, place: Sequence[float], lines: Sequence[float], sp: float) -> Dict[str, Any]:
     """ROADMAP 2.324 r5 (Sean 2026-11-20: "every note on the page is dependent on the clefs being correct"): the clef at the start of a
     staff the detector drew NO box on, read from its own ink in its place -- the system's clef column (only a clef stands before the
@@ -653,12 +752,30 @@ def read_header_ink(ink: np.ndarray, place: Sequence[float], lines: Sequence[flo
         nm, ln, res = name_c_bar(cs[0], lines)
         return {"passed": True, "plain": nm is not None, "family": "C", "kind": nm, "line": ln, "residual": res,
                 "box": c_area(cs[0], sp), "witness": "c_bar_and_bowls"}
+    if c_by_its_ink_enabled():
+        # ROADMAP 2.554: the strict test read no C clef -- read the bars by how much of each column is ink (a pinholed bar is still a bar)
+        allp = c_bars(ink, lines, sp, place[0], place[2], pinholed=True)
+        cp = [c for c in allp if c["passed"]]
+        if cp:
+            nm, ln, res = name_c_bar(cp[0], lines)
+            return {"passed": True, "plain": nm is not None, "family": "C", "kind": nm, "line": ln, "residual": res,
+                    "box": c_area(cp[0], sp), "witness": "c_uprights_and_bowls", "pinholed": True}
     g = read_g(ink, place, lines, sp, box_witness=False)
     if g["passed"]:
         return dict(g, plain=True, box=within_reach(g["box"], "G", lines, sp))
     pc = glyph_piece(ink, place, lines, sp)
     if pc is None:
         return {"passed": False, "why": "no_ink_in_the_clef_place", "family": None}
+    if f_never_on_c_uprights_enabled():
+        up = c_uprights(ink, lines, sp, float(place[0]), float(pc["box"][2]))
+        if up["width_spaces"] >= C_UPRIGHT_MIN_WIDTH_SPACES:
+            # ROADMAP 2.539: the ink has the uprights of a C clef: never an F clef whatever the dots say. Neither shape is plain (the C
+            # test above refused it): abstain with BOTH candidates, never a bass clef
+            if c_by_its_ink_enabled():
+                # ROADMAP 2.554: the uprights are there and the bowls or their point are not read: a C clef, alto or tenor, never an F clef
+                return {"passed": False, "why": "f_never_on_c_uprights", "family": "C", "candidates": ["C"], "kind_candidates": ["alto", "tenor"],
+                        "uprights": up}
+            return {"passed": False, "why": "f_never_on_c_uprights", "family": "C", "candidates": ["C", "F"], "uprights": up}
     f = read_mid_f("clefF", pc["box"], ink, lines, sp, dots_beside_core=True)
     if f["passed"]:
         box = within_reach(pc["box"], "F", lines, sp)
@@ -769,7 +886,7 @@ def _own_past_ink(ink: np.ndarray, lines: Sequence[float], sp: float, ya: int, y
 
 
 def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int, *,
-           c_box: Optional[Sequence[float]] = None) -> List[Dict[str, Any]]:
+           c_box: Optional[Sequence[float]] = None, pinholed: bool = False) -> List[Dict[str, Any]]:
     """Every C-clef thick bar on one staff between page columns x0..x1 (see the module doc), with its bowls measured. Measures;
     decides nothing beyond the shape test each candidate passed or failed (`passed`, `why`).
 
@@ -778,14 +895,37 @@ def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int,
     the clef's thick bar though no thin bar is measured beside it -- the box is the second witness for the bar; the bowls still decide."""
     H, W = ink.shape
     top, bot = float(lines[0]), float(lines[4])
+    # a thin twin is at least this wide: the strict test's floor, or (2.554, by ink) two pixel columns -- more than a one-pixel sliver
+    thin_min = max(2.0 / sp, 0.0) if pinholed else C_THIN_MIN_SPACES
     ya, yb = max(0, int(top - 3 * sp)), min(H, int(bot + 3 * sp) + 1)
     x0, x1 = max(0, int(x0)), min(W, int(x1))
     if x1 - x0 < 3 or yb - ya < 5:
         return []
     band = ink[ya:yb, x0:x1]
     ok = np.zeros(x1 - x0, dtype=bool)
+    okt = ok
     runs: List[Tuple[int, int]] = []
+    if pinholed:
+        # ROADMAP 2.554: a column is an upright where, once a white gap of a pinhole (`C_PINHOLE_SPACES`) is closed, its ink runs the staff's
+        # height (`C_BAR_MIN_RUN_SPACES`, within reach of the staff) and at least `C_PIN_FILL` of that run is ink -- measured on the bar's own
+        # run, not on the staff's rows (a tenor clef's bar stands a space higher than the staff); never where the ink runs on past the
+        # staff above AND below (a barline). The thin twin is measured on the thick bar's own rows.
+        it, ib = int(round(top)), int(round(bot))
+        a_, b_ = int(round(1.5 * sp)), int(round(0.5 * sp))
+        above = ink[max(0, it - a_):max(0, it - b_), x0:x1].mean(axis=0) if it - b_ > 0 else np.zeros(x1 - x0)
+        below = ink[min(H, ib + b_):min(H, ib + a_), x0:x1].mean(axis=0) if ib + b_ < H else np.zeros(x1 - x0)
+        gap = max(2, int(round(C_PINHOLE_SPACES * sp)))
     for j in range(x1 - x0):
+        if pinholed:
+            n, s = _closed_longest_run(band[:, j], gap)
+            runs.append((n, s))
+            y_s, y_e = ya + s, ya + s + n
+            if n >= C_BAR_MIN_RUN_SPACES * sp and y_s >= top - C_BAR_REACH_SPACES * sp and y_e <= bot + C_BAR_REACH_SPACES * sp \
+                    and not (above[j] >= 0.5 and below[j] >= 0.5):
+                share = float(band[s:s + n, j].mean())
+                if share >= C_PIN_FILL:
+                    ok[j] = True
+            continue
         n, s = _longest_run(band[:, j])
         runs.append((n, s))
         if n >= C_BAR_MIN_RUN_SPACES * sp:
@@ -812,22 +952,49 @@ def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int,
         if w < C_BAR_MIN_WIDTH_SPACES or from_ink_enabled():
             # 2.324 r2: the bar is thick COMPARED WITH THE THIN LINE BESIDE IT (the C clef's own thin bar, just right of it), not with a
             # figure from one plate -- Breitkopf's C clef bar is 0.43 sp, under Litolff's 0.45 cut, and still ~3x its thin companion
-            m = k
-            while m < len(ok) and not ok[m] and (m - k) <= C_THIN_GAP_SPACES * sp:
-                m += 1
-            if m < len(ok) and ok[m] and (m - k) <= C_THIN_GAP_SPACES * sp:
-                e = m
-                while e < len(ok) and ok[e]:
-                    e += 1
-                thin_beside = (e - m) / sp
-                cand["thin_beside_spaces"] = round(thin_beside, 3)
-                # r11: does the thin bar run the same height as this one (the C clef's bar pair)?
-                t_top = float(np.median([ya + runs[c][1] for c in range(m, e)]))
-                t_bot = float(np.median([ya + runs[c][1] + runs[c][0] for c in range(m, e)]))
-                cand["thin_beside_edges_spaces"] = [round((t_top - y_top) / sp, 3), round((t_bot - y_bot) / sp, 3)]
+            if pinholed:
+                # ROADMAP 2.554: the thin twin is measured on the thick bar's OWN rows (y_top..y_bot): the columns right of it, past its own
+                # ragged edge, within `C_THIN_GAP_SPACES`, that are at least `C_TWIN_FILL` ink there and do not run on past the bar's top and
+                # bottom both (a barline). A tilted or dashed thin stroke fills each column less than a solid one.
+                ty0, ty1 = int(round(y_top)), int(round(y_bot))
+                xr_ = min(W - x0, k + int(round((C_THIN_GAP_SPACES + 0.6) * sp)))
+                tfill = ink[ty0:ty1 + 1, x0 + k:x0 + xr_].mean(axis=0) if xr_ > k and ty1 > ty0 else np.zeros(0)
+                pa, pb = int(round(0.6 * sp)), int(round(0.1 * sp))
+                tpast = np.array([(ink[max(0, ty0 - pa):max(0, ty0 - pb), x0 + k + c].mean() >= 0.5 and ink[min(H, ty1 + pb):min(H, ty1 + pa), x0 + k + c].mean() >= 0.5)
+                                  for c in range(len(tfill))], dtype=bool)
+                tok = (tfill >= C_TWIN_FILL) & ~tpast
+                c0 = 0
+                while c0 < len(tok) and tok[c0]:
+                    c0 += 1                              # the thick bar's own ragged edge is not its twin
+                c1 = c0
+                while c1 < len(tok) and not tok[c1] and (c1 - c0) <= C_THIN_GAP_SPACES * sp:
+                    c1 += 1
+                if c1 < len(tok) and tok[c1] and (c1 - c0) <= C_THIN_GAP_SPACES * sp:
+                    c2 = c1
+                    while c2 < len(tok) and tok[c2]:
+                        c2 += 1
+                    # the twin is a LINE: ink right of the bar wider than `C_TWIN_MAX_SPACES` is the bowls, never a twin
+                    if (c2 - c1) / sp <= C_TWIN_MAX_SPACES:
+                        thin_beside = (c2 - c1) / sp
+                        cand["thin_beside_spaces"] = round(thin_beside, 3)
+                        cand["thin_beside_edges_spaces"] = [0.0, 0.0]      # measured on the thick bar's own rows: it runs the same height
+            else:
+                m = k
+                while m < len(okt) and not okt[m] and (m - k) <= C_THIN_GAP_SPACES * sp:
+                    m += 1
+                if m < len(okt) and okt[m] and (m - k) <= C_THIN_GAP_SPACES * sp:
+                    e = m
+                    while e < len(okt) and okt[e]:
+                        e += 1
+                    thin_beside = (e - m) / sp
+                    cand["thin_beside_spaces"] = round(thin_beside, 3)
+                    # r11: does the thin bar run the same height as this one (the C clef's bar pair)?
+                    t_top = float(np.median([ya + runs[c][1] for c in range(m, e)]))
+                    t_bot = float(np.median([ya + runs[c][1] + runs[c][0] for c in range(m, e)]))
+                    cand["thin_beside_edges_spaces"] = [round((t_top - y_top) / sp, 3), round((t_bot - y_bot) / sp, 3)]
         same_height = (thin_beside is not None and "thin_beside_edges_spaces" in cand
                        and max(abs(v) for v in cand["thin_beside_edges_spaces"]) <= C_PAIR_EDGE_SPACES)
-        pair = (same_height and thin_beside >= C_THIN_MIN_SPACES and w >= C_PAIR_MIN_WIDTH_SPACES
+        pair = (same_height and thin_beside >= thin_min and w >= C_PAIR_MIN_WIDTH_SPACES
                 and w >= C_PAIR_THICK_RATIO * thin_beside)
         if pair and w < C_BAR_MIN_WIDTH_SPACES:
             cand["bar_pair"] = True
@@ -888,9 +1055,10 @@ def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int,
                 cand["middle_y"] = round(float(yt + axis), 1)
                 cand["symmetry"] = round(float(sym), 3)
             cand["g_shape"] = g_shape
-            if g_shape and from_ink_enabled() and same_height and thin_beside is not None and thin_beside >= C_THIN_MIN_SPACES \
+            if g_shape and from_ink_enabled() and not pinholed and same_height and thin_beside is not None and thin_beside >= C_THIN_MIN_SPACES \
                     and w >= C_PAIR_THICK_RATIO * thin_beside:
                 # ROADMAP 2.453 (cause 3, Brahms p3 s0 staves 3 and 12 bars 47-48: "piu f" under a tenor clef, the next chord's stem fused
+                # (2.554: not in the by-ink mode, whose twin is measured on the bar's own rows -- Litolff p4 s0 staff 2's treble clef passed it)
                 # to its bowls): A C CLEF IS TWO BARS SIDE BY SIDE, THE SAME HEIGHT; A TREBLE CLEF HAS ONE SPINE. Where the thick bar has its
                 # thin twin beside it, the ink past the staff in its columns is another mark's (a word under it, a note touching the bowls),
                 # never a treble clef's curl or tail. The bowls still decide below.
@@ -898,7 +1066,7 @@ def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int,
                 g_shape = False
             if g_shape:
                 why = "g_clef_shape"
-            elif min(fu, fl) < C_BOWL_MIN_FILL:
+            elif min(fu, fl) < (C_BOWL_MIN_FILL_BY_INK if pinholed else C_BOWL_MIN_FILL):
                 why = "no_bowls"
             elif asym > C_BOWL_MAX_ASYMMETRY:
                 why = "bowls_not_mirrored"
@@ -931,6 +1099,12 @@ def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int,
                 top_e, bot_e = c_outside_edges(ink, cand, ll, sp)
                 if top_e is not None:
                     cand.update(outside_top=int(top_e), outside_bottom=int(bot_e), outside_middle=round((top_e + bot_e) / 2.0, 1))
+        if pinholed and why is None:
+            # ROADMAP 2.554: NEVER A C CLEF FROM ONE UPRIGHT -- the thin twin stands right of the thick bar within `C_THIN_GAP_SPACES`
+            # (`okt`: columns filling `C_TWIN_FILL` of the staff's height), at least two pixel columns wide
+            cand["twin_by_fill_spaces"] = round(float(thin_beside or 0.0), 3)
+            if (thin_beside or 0.0) < thin_min - 1e-9:
+                why = "one_upright_only"
         cand["passed"] = why is None
         cand["why"] = why
         out.append(cand)

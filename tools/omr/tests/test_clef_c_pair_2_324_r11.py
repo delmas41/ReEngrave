@@ -54,6 +54,7 @@ def _before_r11(monkeypatch):
     monkeypatch.setattr(CP, "_own_past_ink", _raw_past_ink)
     monkeypatch.setattr(CP, "F_NEVER_C_REACH_SPACES", 0.5)
     monkeypatch.setenv(CP.ENV_FROM_INK, "0")      # 2.453 now ON reads this tenor clef itself; this control checks r11 alone
+    monkeypatch.setenv(CP.ENV_F_NEVER_ON_C_UPRIGHTS, "0")      # 2.539 now ON refuses the bass misreading this control reproduces
 
 
 def _read(name):
@@ -101,6 +102,8 @@ def test_never_a_pair_of_two_heights_a_g_clef_beside_a_barline():
 def test_never_a_thick_bar_as_thin_as_a_barline(monkeypatch):
     """The width never can fail: raise it past the thick bar Sean named (0.396 space) and the clef is lost."""
     monkeypatch.setattr(CP, "C_PAIR_MIN_WIDTH_SPACES", 0.40)
+    monkeypatch.setenv(CP.ENV_F_NEVER_ON_C_UPRIGHTS, "0")      # 2.539 now ON would abstain here naming the C family; this checks the width alone
+    monkeypatch.setenv(CP.ENV_C_BY_INK, "0")                  # 2.554 now ON would read the clef from its own ink; this control is the old reading
     assert _read("alto_brahms_p3_s1_st11").get("family") != "C"
 
 

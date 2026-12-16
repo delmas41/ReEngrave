@@ -108,7 +108,8 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
     header = str(clef.value) if settled else None
     if not settled and not changes:
         return out
-    for row in rows:
+    for row_in in rows:
+        row = row_in
         if log.verdict(Q.PITCH, row.subject) is not None:
             # ⚠️⚠️ IT NEVER OVERTURNS A PITCH THAT ALREADY STANDS, and the
             # guard is a PROVABLE NO-OP ON THE FIRST PASS: this rule is the
@@ -130,6 +131,12 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
             continue
         pos = int(round(float(row.value)))
         pos_basis = row.id
+        # ROADMAP 2.516 round 4, NEVER 3 (Sean 2026-12-14: "3 is a tenor clef"): a stacked-head move is never made on a box the record has
+        # decided is not a notehead (a clef's bulb, a time-signature digit), nor on a pair one of whose boxes is. GATHER filed the move before that
+        # verdict existed (the clef and meter claims are read after the heads); here, where the verdict exists, the box's own step stands.
+        row = _stacked_move_undone(log, row)
+        if row is not row_in:
+            pos = int(round(float(row.value)))   # the move, made (or undone) here
         # ⚠️ ROADMAP 2.56. A far head's position DECIDED from its printed
         # ledgers (`adjudicate_notehead_position`) replaces the geometry
         # extrapolation above for that head only; where the decision
@@ -158,6 +165,10 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
                 continue
             name = _pitch_from_position(pos, str(kind))
             if name is None:
+                continue
+            sv = _stacked_upper_verdict(log, row, pos_basis, str(kind), (pos_basis, crow.id))
+            if sv is not None:
+                out.append(sv)
                 continue
             out.append(_verdict(
                 log, row.subject, Q.PITCH, name,
@@ -196,11 +207,66 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
                             box_position=pos, ink_position=(int(round(float(ink))) if ink is not None else None),
                             ink_centre_why=(row.detail or {}).get("ink_centre_why")))))
             continue
+        sv = _stacked_upper_verdict(log, row, pos_basis, str(clef.value), (pos_basis, clef.id))
+        if sv is not None:
+            out.append(sv)
+            continue
         out.append(_verdict(
             log, row.subject, Q.PITCH, name,
             decider="restate_pitch", reason="position_and_clef",
             basis=(pos_basis, clef.id)))
     return out
+
+
+def _stacked_move_undone(log: Log, row: Any) -> Any:
+    """ROADMAP 2.516 round 4, NEVER 3: the row as it is to be pitched. GATHER moved the row (and names the move, `stacked_move_step`, with
+    the box's own step as `detector_position_float`); HERE, where the record's verdict exists, the move is undone if the record has decided the box (or the other box of its pair) is not a notehead (a clef's bulb, a time-signature
+    digit): then the box's own step stands, plain as before. A row with no named move is returned as it is."""
+    from . import head_extent as _HE
+    import copy
+    d = row.detail or {}
+    mv = d.get("stacked_move_step")
+    if mv is None:
+        return row
+    refused = _HE.refused_as_head(log, row.subject)
+    partner = d.get("stacked_pair_with")
+    if not refused and partner:
+        try:
+            refused = _HE.refused_as_head(log, Subject.from_key(str(partner)))
+        except Exception:
+            refused = False
+    r2 = copy.copy(row)
+    if refused:
+        d2 = {k: v for k, v in d.items() if k not in ("stacked_upper_candidates", "from_stacked_upper", "stacked_pair_with", "from_stacked_pair", "stacked_move_step")}
+        d2["stacked_move_undone"] = "box_not_a_notehead"
+        object.__setattr__(r2, "detail", d2)
+        if d.get("detector_position_float") is not None:
+            object.__setattr__(r2, "value", float(d["detector_position_float"]))
+        return r2
+    return row
+
+
+def _stacked_upper_verdict(log: Log, row: Any, pos_basis: str, kind: str, basis: tuple) -> Optional[Verdict]:
+    """ROADMAP 2.516 (flag `OMR_STACKED_UPPER_SHARES_INK`; the row carries `stacked_upper_candidates` only with the flag ON): a stacked upper head
+    whose position the whole-head middle moved and no hole confirmed is PITCHED at that step and carries both steps -- the whole head's and the
+    box's -- as candidates, so EXPORT writes it GUESSED (blue; `export.stacked_upper_guess_of`). None for any other head, and for a head a decided
+    far-head ledger count placed (`pos_basis` is then the ledger verdict, never this row)."""
+    from ..pitch_resolver import _pitch_from_position
+    from . import stacked_upper as _SU
+    d = row.detail or {}
+    sc = d.get("stacked_upper_candidates")
+    if not sc or pos_basis != row.id or len(sc) != 2:
+        return None
+    names = [_pitch_from_position(int(s), kind) for s in sc]
+    if names[0] is None:
+        return None
+    cands = [Candidate(names[0], 1.0)]
+    if names[1] is not None and names[1] != names[0]:
+        cands.append(Candidate(names[1], 1.0))
+    return log.record(Verdict(
+        id=log._next_id("vrd"), subject=row.subject, quantity=Q.PITCH, outcome=Outcome.DECIDED, value=names[0],
+        decider="restate_pitch", reason=_SU.GUESS_PITCH_REASON, considered=basis, basis=basis, candidates=tuple(cands),
+        detail=dict(stacked_upper=True, candidate_sources=list(_SU.SOURCES), whole_head_step=int(sc[0]), box_step=int(sc[1]))))
 
 
 def _clef_changes(log: Log, staff: Subject) -> list:
@@ -2348,7 +2414,8 @@ def _supersede(log: Log, subject: Subject, alteration: str, *, reason: str,
 @rule(consequence=Consequence.NAME_PART,
       cause=Q.INSTRUMENT, effect=Q.PART_NAME, scope=Kind.STAFF,
       bound="Writes a name onto a staff. Changes no note, no clef and no "
-            "structure.")
+            "structure.",
+      fires_unsettled=True)     # ROADMAP 2.547: a staff whose own name is unread asks its part (flag OFF: returns [] exactly as the skip did)
 def name_part(log: Log, subject: Subject, instrument: Verdict) -> List[Verdict]:
     """The instrument settles, so the part gets its name.
 
@@ -2364,11 +2431,19 @@ def name_part(log: Log, subject: Subject, instrument: Verdict) -> List[Verdict]:
     run. That is why the name's `basis` carries the slot: the blast radius is
     traceable rather than merely large.
     """
-    if not isinstance(instrument.value, dict):
-        return []
+    if instrument.outcome is not Outcome.DECIDED or not isinstance(instrument.value, dict) or not instrument.value.get("name"):
+        # ROADMAP 2.547 (`OMR_NAMELESS_STAFF_TAKES_ITS_PARTS_NAME`, OFF -> []): the staff prints no name of its own; it is the part it continues. The
+        # name the part's named staves read, only where this staff is in their clef and its slot rests on a printed name or a lineup carried
+        # from one (`staff_family.name_backed`). NEVER over a name of its own, never from the staff's count or position, never a clef.
+        from . import staff_family as _SF
+        if not _SF.name_from_part_enabled() or log.verdict(Q.PART_NAME, subject) is not None:
+            return []
+        part, used = _SF.name_backed_part_on_log(log, subject)
+        if not part.get("name"):
+            return []
+        return [_verdict(log, subject, Q.PART_NAME, part["name"], decider="name_part", reason="from_part",
+                         basis=tuple(dict.fromkeys(used)))]
     name = instrument.value.get("name")
-    if not name:
-        return []
     slot = log.verdict(Q.SLOT_INDEX, subject)
     basis = (instrument.id,) + ((slot.id,) if slot is not None else ())
     return [_verdict(log, subject, Q.PART_NAME, name,

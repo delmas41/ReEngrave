@@ -44,6 +44,8 @@ def test_the_alto_clef_with_a_faint_thin_bar_reads_alto(monkeypatch):
 def test_control_flag_off_refuses_it_and_the_by_ink_reader_reads_bass(monkeypatch):
     """The control can fail: today the box is refused and the by-ink reader at the same place reads the alto clef as BASS."""
     monkeypatch.setenv(CP.ENV_C_BAR_IN_BOX, "0")
+    monkeypatch.setenv(CP.ENV_F_NEVER_ON_C_UPRIGHTS, "0")      # 2.539 now ON refuses the bass misreading this control reproduces
+    monkeypatch.setenv(CP.ENV_C_BY_INK, "0")                  # 2.554 now ON would read the clef from its own ink; this control is the old reading
     got = _read("alto_refused_st12")
     assert not got["passed"] and got["why"] == "c_no_bar_and_bowls", got
     ink, m = _case("alto_refused_st12")
