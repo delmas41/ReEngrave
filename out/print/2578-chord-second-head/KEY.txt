@@ -1,0 +1,3 @@
+2.578 print sheet (saved, not sent). Print only, one staff per tile, clef and key at the left, then the bar. Boxes are THE READER'S OWN, thin, at their own size.
+RED = the box the reader refused or dropped as a copy. BLUE = the box it kept (written) instead. Grey/none = nothing else drawn.
+Tiles: Bassoons 67 (G3), Viola 49 (F3), Oboes 48 (F5), Bassoons 48 (B2+D3), Violin II 20 (C5).
