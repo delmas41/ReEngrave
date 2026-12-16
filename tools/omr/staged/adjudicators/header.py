@@ -281,7 +281,8 @@ ORDER_TOL_STEPS = 0.6
 # staff's own lines, before any note; a sign that stands against a notehead belongs to that note. Never a key from another staff, part or system;
 # never a real signature refused.* So: (1) the clef edge for the distance is the clef's OWN INK (the page-wide reader's claim), the box only where
 # there is no claim; (2) a sign is "before the clef" when its CENTRE is left of the clef BOX's edge (not its left edge: a flat set into the tail has its
-# left edge in the box); (3) a run first boxed past 2.0 spaces still stands next to the clef where the system key object's own raster pieces (a different
+# left edge in the box) and only where a clef box was found (the clef's ink claim is NOT the test: it overreaches a bass clef's first sharp, and a flat box
+# inside an alto clef's ink was counted by the OFF run in a way its refusal breaks: Litolff p4 s1 staff 9, measured); (3) a run first boxed past 2.0 spaces still stands next to the clef where the system key object's own raster pieces (a different
 # source: the ink read from the clef's edge outward) begin hard against the clef and the sign stands on one of them. Each refusal records its signed
 # margin (`own_signs_margin`). The 2.0 stays a cut-off measured on other plates, and only ever NARROWS: it refuses a run the ink does not support.
 # NEVER: a marker whose step was not measured is not judged by (a); no clef box found = (b) and (c) are not judged (rule 8: cannot tell, unchanged);
@@ -397,7 +398,7 @@ def marker_box_width(boxes, m):
 ON_PIECE_SPACES = 0.6
 
 
-def own_sign_split(marks, space: float, clef_right, pieces=(), widths=None, box_right=None, margins=None):
+def own_sign_split(marks, space: float, clef_right, pieces=(), widths=None, box_right=None, margins=None, before_from_box=False):
     """`(kept, refused)`: `refused` is `[(mark, why)]`. PURE. See the block comment above for the rule and its nevers.
 
     Round 3: `clef_right` is the clef's OWN INK edge where the page-wide reader read it (`clef_own_ink_right`), else the detector box's. A sign is
@@ -413,7 +414,7 @@ def own_sign_split(marks, space: float, clef_right, pieces=(), widths=None, box_
         if st is not None and max(0.0, -float(st), float(st) - 8.0) / 2.0 > LEDGER_REACH_SPACES:
             refused.append((m, "outside_own_height"))
             continue
-        edge = box_right if box_right is not None else clef_right
+        edge = box_right if (box_right is not None or before_from_box) else clef_right
         if edge is not None and space > 0:
             w = widths.get(id(m))
             if w is not None:
@@ -454,7 +455,7 @@ def own_sign_marks(ev: Evidence, subject, marks, space: float = 0.0):
     widths = {id(m): marker_box_width(boxes, m) for m in marks}
     margins = {}
     kept, refused = own_sign_split(marks, space, clef_right, pieces, {k: v for k, v in widths.items() if v is not None},
-                                   box_right=clef_right_x(boxes, marks, space), margins=margins)
+                                   box_right=clef_right_x(boxes, marks, space), margins=margins, before_from_box=True)
     own_sign_marks.last_margins = margins      # the signed margin of the last "not next to the clef" refusal, for the record (read by `_staff_reading`)
     return tuple(kept), refused
 

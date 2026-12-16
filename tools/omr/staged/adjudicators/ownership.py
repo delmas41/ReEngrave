@@ -5350,7 +5350,8 @@ _ACC_AMBIGUOUS_MARGIN_POSITIONS = 0.5
            Q.GLYPH_BOX, Q.CELL_STAFF_SPACE,
            Q.ACCIDENTAL_IS_NOT_AN_ACCIDENTAL,
            Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.GLYPH_OWNER,
-           Q.KEYSIG_MARKER, Q.REST_IS_NOT_A_REST, Q.CLEF, Q.STROKE_OWNER),
+           Q.KEYSIG_MARKER, Q.REST_IS_NOT_A_REST, Q.CLEF, Q.STROKE_OWNER,
+           Q.CLAIMED_AREA),      # ROADMAP 2.556 r3: `own_sign_marks` reads the clef's own-ink claim and the key object's pieces (flag OMR_KEY_OWN_SIGNS)
     subjects_from=Q.ACCIDENTAL_STAFF_POSITION,
     reasons=("immediately_right_same_position", "ambiguous_height",
              "no_candidate", "no_unit", "no_evidence",
