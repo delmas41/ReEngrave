@@ -273,7 +273,7 @@
 107: r/4 C4+C5/4
 108: r/4 C4+C5/4
 109: r/4 G3+G4/4
-110: C4+C5/4 r/4   ? Horns bars 110-112: eighth chords, a flagged eighth then three beamed; the print is too blurred for me to read every head -- please correct the pitches.
+110: C4+C5/4 r/4
 111: r/8 G4+G5/8*3
 112: E4+E5/8 C4+C5/8*3
 
@@ -336,11 +336,11 @@
 102: Bb4/8 An4/8 Bb4/8 A4/8  {ff@0 slur-stop@1.5}
 103: Bb4/8 C6/8 Bb5/8 Ab5!/8  {staccato@0 staccato@0.5 staccato@1 staccato@1.5}
 104: Ab5/8 G5/8 F5/8 Eb5/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
-105: Eb5/8 D5/8 C5/8 D5/8   ? Violin II bars 105-109: the eighth figures are blurred on the plate; I wrote the repeating descending pattern (F Eb Bb G / D C Ab F / C Bb G Eb); please correct where the print differs.
-106: F5/8 D5/8 Bb4/8 G4/8
-107: D5/8 C5/8 Ab4/8 F4/8
-108: C5/8 Bb4/8 G4/8 Eb4/8
-109: Bb4/8 Bb5/8*3
+105: Eb5/8 D5/8 C5/8 D5/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
+106: F5/8 D5/8 Bb4/8 G4/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
+107: D5/8 C5/8 Ab4/8 F4/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
+108: C5/8 Bb4/8 G4/8 Eb4/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
+109: Bb3/8 Bb4/8 Bb5/8*2
 110: Eb4/2~
 111: Eb4/2~
 112: Eb4/2~
@@ -354,16 +354,16 @@
 103: F3/8*2 Bb3/8*2
 104: G3/8*2 Bb3/8*2
 105: Ab3/8*2 Bb3/8*2
-106: F4/8 D4/8 Bb3/8 G3/8
-107: D4/8 C4/8 Ab3/8 F3/8
-108: C4/8 Bb3/8 G3/8 Eb3/8
+106: F4/8 D4/8 Bb3/8 G3/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
+107: D4/8 C4/8 Ab3/8 F3/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
+108: C4/8 Bb3/8 G3/8 Eb3/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
 109: D3/8 F3+D4/8 Ab3+F4/8 F3+D4/8
 110: G3/2~
 111: G3/2~
 112: G3/2~
 
 [10 Cello & Bass]   # system 1, staff 10
-98: G3/4 r/4
+98: G3/4 r/4  {Bassi@0}
 99: Ab3/4 r/4
 100: Bb3/4 r/4
 101: Bb2/4 r/4
