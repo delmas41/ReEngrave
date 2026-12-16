@@ -91,7 +91,7 @@ class Off(unittest.TestCase):
     """2.552's fault, reproduced from its rows: the control the ON arm is measured against."""
 
     def test_pages_0_and_1_have_no_reference_off(self):
-        with mock.patch.dict(os.environ, {I.LINEUP_FROM_NAMES_ENV: "", I.ONE_LINE_STAFF_COUNTED_ENV: ""}):
+        with mock.patch.dict(os.environ, {I.LINEUP_FROM_NAMES_ENV: "0", I.ONE_LINE_STAFF_COUNTED_ENV: ""}):
             log = _document(PAGES)
         self.assertEqual({_slot(log, 0, i) for i in range(18) if i != 12}, {"no_reference"})
         self.assertEqual({_slot(log, 1, i) for i in range(15) if i not in (8, 9)}, {"no_reference"})
@@ -103,7 +103,7 @@ class On(unittest.TestCase):
     def setUpClass(cls):
         with mock.patch.dict(os.environ, {I.LINEUP_FROM_NAMES_ENV: "1", I.ONE_LINE_STAFF_COUNTED_ENV: "1"}):
             cls.log = _document(PAGES)
-        with mock.patch.dict(os.environ, {I.LINEUP_FROM_NAMES_ENV: "", I.ONE_LINE_STAFF_COUNTED_ENV: ""}):
+        with mock.patch.dict(os.environ, {I.LINEUP_FROM_NAMES_ENV: "0", I.ONE_LINE_STAFF_COUNTED_ENV: ""}):
             cls.off = _document(PAGES)
 
     def test_the_first_page_is_the_lineup_by_position(self):

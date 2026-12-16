@@ -264,8 +264,13 @@ machine-readable form.
   upper voice's; in the gap between two staves, a dynamic is the upper
   staff's when the lower staff's bar has one voice, and where the lower
   staff's bar has two voices BOTH readings fit -- that is a boundary, to be
-  narrowed and marked, never decided by distance (not built; ROADMAP 2.545,
-  2.550).
+  narrowed and marked, never decided by distance. BUILT ALREADY for the gap
+  (ROADMAP 2.68, 2026-10-09, *"It sits below the staff it belongs to"*; counted
+  again by 2.558 on 2026-12-16: STAGED `adjudicate_dynamic` writes all 239 gap
+  dynamics on the saved pages on the staff they are printed under, by position,
+  never by distance). NOT built: the two-voice boundary. OPEN, not put to him:
+  a dynamic under a staff that RESTS in that bar while the staff below plays
+  (3 on those pages; written on the resting staff today).
   **pizz. and arco name only a STRING staff** (Sean, 2026-12-12, Brahms p1 tile 34, asked whether a "pizz." printed between the timpani and violin I staves belongs to the violins or the timpani: *"Pizz can only belong to strings - never a timp. Those markings were being written above the staff they correspond to."*; scope: general; ROADMAP 2.448). It confirms the rule above for pizz./arco: printed above the staff it governs, so in the gap it is the LOWER staff's -- and never a wind, brass or timpani staff's, whichever is nearer.
 
 ## 2. Header: clef, key, meter

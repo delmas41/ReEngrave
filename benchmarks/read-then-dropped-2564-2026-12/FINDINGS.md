@@ -1,0 +1,89 @@
+# 2.564 -- read and then dropped: where candidate notes and rests leave the pipeline (Litolff, whole movement)
+
+2026-12-16, Opus. STAGED; a funnel, nothing built. Record: `beethoven5-litolff-mvt1-whole-20261216-night.record.json`
+(main 04641790c, pages 1-16). Filed here by the manager from the lane's returned report (a hook refuses a lane's
+own write of this file); the numbers are the lane's and the real / not-real calls are the lane's own look at the
+600 dpi print, not Sean's. Scripts, `run_funnel.sh`, `litolff-20261216-night.funnel.json`, `.truth_match.json`,
+`print_look.json`, 156 print crops and `seed.json` (`out/print/2564/`) are on `origin/lane-2.564` (d5dcba70b).
+
+## Cause and process lesson
+
+Almost everything the pipeline drops is a SECOND COPY of a mark it already wrote, or ink that is not a note or
+rest. Of 4,425 dropped candidates 2,458 sit under a written box of the same family. The refusal rules for barline,
+clef, a rest with a stem, unboxed shapes and key-signature ink drop nothing real in their samples (0 of 12 each).
+The real losses are small and come from three places, each a box that never got its own written twin: the
+neighbour-staff copy (a head shared between two staves is kept for one, and the staff it belongs to never boxed
+it); clipped slivers of heads whose whole head was never boxed; the duplicate box over chord heads. Together about
+35-40 real heads in the movement. About 170 more are real marks read and then HELD BACK FOR VALUE
+(`duration_narrowed` 89, `bar_rest_not_placed` 50, `chord_value_undecided` 34): value questions, not reading
+questions. On Sean's answered bars (pp 2-3) more than half of the missing notes and rests have no dropped box
+anywhere in their bar: they were never drawn.
+
+LESSON. A first narrow look (8 spaces either side, no written boxes shown) called 9 of 12 page-claim drops real
+heads lost; on a wider crop with the written boxes drawn all 12 were tremolo slashes, dynamic letters or accidental
+ink. His bar truth agrees with the wide look (20 of 24 page-claim drops on pp 2-3 sit in bars missing nothing). A
+drop judged without seeing what was written beside it is not a judgement.
+
+## The funnel (all staves)
+
+| step | survives | leaves |
+|---|---|---|
+| 1 drawn | 15,867 (12,286 head boxes, 2,980 rest boxes, 415 unboxed rest ink, 186 empty-bar rests) | |
+| 2 kept by the page-wide claims | 14,661 | 1,206 |
+| 3 owned by a staff | 13,267 | 1,394 (`owned_by_another_staff` 1,351) |
+| 4 decided a note or rest | 11,968 | 1,299 (clipped 341, duplicate box 222, stacked head 170, shape cannot tell 132, ...) |
+| 5 given pitch and value | 11,844 | 124 (`duration_narrowed` 89, `chord_value_undecided` 34) |
+| 6 placed in a voice and a written bar | 11,442 | 402 (`mark_group_duplicate` 352, `bar_rest_not_placed` 50) |
+| 7 written | 11,442: plain 9,407, blue 1,424, inside a red bar 611 | |
+
+Nothing was held out of a bar and nothing written was lost on the way into the XML. Looked at by GATHER but never
+drawn (glyph-box abstentions): 14,083, counted, not judged. By staff kind (drawn -> written): strings 6,268 -> 4,659;
+wind 6,387 -> 4,542; brass 2,172 -> 1,670; timpani 1,040 -> 571 (313 at step 3: boxes drawn from the neighbouring
+staff's view, the twin is written).
+
+## The rules ranked by REAL drops (the lane's look, wide crops, a seeded 12 each)
+
+| rule | n | no written twin | real on print | est. real lost |
+|---|---|---|---|---|
+| `owned_by_another_staff` | 1,351 | 29 | 12/12 real heads; 4 of 8 no-twin have nothing written on them | ~15 |
+| `clipped_fragment` (a cut piece of a head at the crop edge) | 341 | 50 | 9/12 head pieces; 2 of 8 no-twin lost | ~12 |
+| `notehead_is_a_duplicate_box` | 222 | 12 | 10/12 real; 3 of 8 no-twin lost (chord heads) | ~5 |
+| `mark_group_duplicate` | 352 | 26 | 11/12 real; 0 of 8 lost, 2 cannot tell | 0-7 |
+| `stacked_head_duplicate` | 170 | 4 | 12/12 real; 2 of 4 lost | ~2 |
+| `claimed_by:page_claim` (heads) | 226 | 226 | 0/12 | 0 |
+| `claimed_by:rest` (heads) | 86 | 85 | 1/12 real, written by another box | 0 |
+| unboxed `shape_cannot_tell` | 132 | 132 | 0/12 | 0 |
+| `rest_has_a_stem` | 128 | 128 | 0/12 (heads, all written as notes) | 0 |
+| `claimed_by:barline` (heads / rests) | 100 / 100 | all | 0/12 each | 0 |
+| `claimed_by:clef` | 93 | 93 | 0/12 | 0 |
+| rest `claimed_by:page_claim` | 63 | 63 | 0/12 | 0 |
+
+Not looked at on the print: 1,061 other drops (919 with no twin), among them the three value hold-backs above.
+
+## Boxed-then-dropped against never drawn (the owner's question), on his pp 2-3 with the real exported slices
+
+39 notes or rests missing (32 heads, 7 rests). At most 18 (46%) are in a bar that also holds a dropped box of the
+same family with nothing written on it -- the ceiling for "boxed then dropped". At least 21 (54%) are in a bar with
+no such drop: never drawn, or lost to a cause this funnel does not count. 108 no-twin drops on those pages sit in
+bars missing nothing.
+
+## Overlap, barline and bar-sum facts (drop rate with / without)
+
+another box over it 0.46 / 0.097 (n 7,878); within 1 space of a barline 0.42 / 0.26; within 0.3 space of a barline
+0.85 / 0.26 (431: the barline claims, right on the print); bar written short 0.37 / 0.28; bar written over
+0.33 / 0.28. SHORT BESIDE OVER: of 5,343 bars 97 are short and 87 over; only 2 short bars have a neighbour over by
+the same amount (shuffled mean 0.9, p = 0.24): not more than chance. (Note: 97 short and 87 over in the REAL file,
+against census 2.560's 90 + 80 + others from its copy of the rules.)
+
+Every fate comes from the real EXPORT, one two-page slice at a time (page 3 exported with {2,3} against {1,2,3}:
+fates differ 0 of 649, written notes 3 of 546).
+
+## To run on another record
+
+`nohup sh benchmarks/read-then-dropped-2564-2026-12/run_funnel.sh RECORD.json OUTDIR FIRST_PAGE LAST_PAGE > OUTDIR.log 2>&1 &`
+(one streaming pass, 64 s and 1.5 GB for Litolff; then the real export page by page; then the funnel).
+
+## Not run
+
+Brahms (the night record was not finished); no tiles to Sean; bar truth on pp 2-3 only; 1,061 smaller-rule drops
+and the 14,083 GATHER abstentions not judged on the print.

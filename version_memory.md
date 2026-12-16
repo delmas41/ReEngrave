@@ -9,6 +9,12 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-16 -- ROADMAP 2.555 LINEUP RULE LANDED: a movement's lineup is taken from the system that names the most instruments
+
+`OMR_LINEUP_FROM_NAMES` is now ON (deny-list: set it to 0 to turn it off). STAGED ADJUDICATE `identity`. `OMR_ONE_LINE_STAFF_COUNTED` stays OFF (it loses the first trumpet staff's name on Mahler p0). In a musician's words: a movement's lineup is the list of instruments its first page names, so it is read off the system that names the most instruments, not off the widest page (Sean, 2026-12-15: *"Usually it does have all instruments"*; doubling instruments and very large scores are the exceptions). Round 4 fixed why the flip was stopped the night before: the named reference row is padded to its system's staff count, and a movement with no names anywhere goes back to the old path, so the bare-crook pairing, the roster's abstention and a lone unnamed system's `full_lineup` stand. The four tests that failed (`test_staged_bare_crook.py` x3, `test_staged_duration.py::TestSlotIndex`) pass unedited. Also fixed: `test_work_roster.py::test_the_staged_identity_decision_is_ungated` now accounts the three documented flag predicates.
+Measured by the lane (benchmarks/one-line-staff-and-lineup-2555-2026-12/FINDINGS.md, Round 4), flag unset vs ON on saved page records: Tchaikovsky 0 of 62 staves differ, Mozart 0 of 54, Mahler p0 0 of 18, p3 0 of 21, Litolff 0 of 53, Brahms 0 of 41, MusicXML identical on every record. Mahler whole movement from the 2.552 extract: all 11 systems have a reference, 127 staves `no_reference` with the flag off.
+NOT run: any fresh page read with the flag ON; Mahler p8 through the pipeline. Landing measured nothing new: fast tier 13599 passed, check 246 ok.
+
 ## 2026-12-16 -- ROADMAP 2.555: the one-line-staff crash fix landed; the lineup rule is on main, switched off
 
 Two things came in with one merge (real merge 95727bb66, lane head 87ef1f68a). STAGED GATHER: a staff printed on one line (Mahler 5 page 0, the percussion lines) no longer crashes the gather; that fix has no flag. STAGED ADJUDICATE: `OMR_LINEUP_FROM_NAMES` is on main but OFF (opt-in), and so is `OMR_ONE_LINE_STAFF_COUNTED` (it loses the first trumpet staff's name on Mahler p0).
