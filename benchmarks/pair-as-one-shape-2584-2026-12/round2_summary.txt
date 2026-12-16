@@ -1,0 +1,11 @@
+record, pp 2-3: arc curves 210, ledger boxes 1119, stem strokes 1017, head boxes 1221
+none                   thirds right kept 69/89, wrong put right 15/28 | fourths kept 1/7 fixed 4/5 | fifths kept 1/4 | lone: two 11, off step 19
+arcs                   thirds right kept 50/89, wrong put right 13/28 | fourths kept 2/7 fixed 1/5 | fifths kept 1/4 | lone: two  7, off step 22
+ledgers                thirds right kept 66/89, wrong put right 14/28 | fourths kept 1/7 fixed 4/5 | fifths kept 1/4 | lone: two 10, off step 16
+stems                  thirds right kept 43/89, wrong put right  9/28 | fourths kept 1/7 fixed 2/5 | fifths kept 1/4 | lone: two  2, off step 13
+neighbours             thirds right kept 66/89, wrong put right 15/28 | fourths kept 1/7 fixed 4/5 | fifths kept 1/4 | lone: two 11, off step 20
+all                    thirds right kept 30/89, wrong put right  8/28 | fourths kept 1/7 fixed 0/5 | fifths kept 0/4 | lone: two  1, off step 15
+stems_cv               thirds right kept 64/89, wrong put right 13/28 | fourths kept 2/7 fixed 4/5 | fifths kept 1/4 | lone: two 10, off step 18
+STANDIN_arcs_not_heads thirds right kept 69/89, wrong put right 13/28 | fourths kept 1/7 fixed 5/5 | fifths kept 1/4 | lone: two  7, off step 17
+STANDIN_ledger_own     thirds right kept 63/89, wrong put right 14/28 | fourths kept 1/7 fixed 3/5 | fifths kept 1/4 | lone: two 12, off step 23
+STANDIN_best3          thirds right kept 57/89, wrong put right 12/28 | fourths kept 2/7 fixed 4/5 | fifths kept 1/4 | lone: two  7, off step 19

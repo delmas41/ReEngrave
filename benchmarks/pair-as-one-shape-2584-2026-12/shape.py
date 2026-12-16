@@ -54,6 +54,10 @@ def local_grid(B, lines, x0, x1, u):
     th = max(max(len([yy for yy in range(int(L) - 4, int(L) + 5) if rm(yy) > 0.5]) for L in ly), 2)
     return ly, th
 
+# round 2 hooks (empty = round 1 exactly): pages whose ink other readers own is set aside, and claimed line boxes
+SET_ASIDE = {}
+LINE_BOXES = {}
+
 def runs(row):
     out = []; s = None
     for i, v in enumerate(list(row) + [False]):
@@ -69,6 +73,7 @@ def head_row(row, sp):
 
 def measure(plate, page, key, xs, ys, u):
     Bm = ras(plate, page); H, W = Bm.shape
+    if (plate, page) in SET_ASIDE: Bm = SET_ASIDE[(plate, page)]   # round 2: ink other readers own, whited out
     lines = LINES.get((plate, page, key[0], key[1]))
     if not lines: return dict(ok=False, why="no_lines")
     x = float(np.mean(xs)); ymid = float(np.mean(ys))
@@ -82,6 +87,8 @@ def measure(plate, page, key, xs, ys, u):
         # a LINE row: one run longer than a head is wide (1.55 spaces) through the head's column -- a staff or ledger
         # line running on past the head (or its thickened edge rows); named by the nearest line of the local grid
         if not (0 <= r < H): return None
+        for (bx0, by0, bx1, by1) in LINE_BOXES.get((plate, page), ()):   # round 2: a claimed line's rows are LINE
+            if by0 <= r <= by1 and bx0 <= cx <= bx1: return float(r)
         a0 = int(cx - 1.4 * sp)
         for a, b in runs(Bm[r, a0:int(cx + 1.4 * sp)]):
             if b - a >= 1.55 * sp and a0 + a <= cx <= a0 + b:
