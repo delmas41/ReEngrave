@@ -9,6 +9,14 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-15 -- ROADMAP 2.516 LANDED: two hollow heads stacked on one stem share the ink between them
+
+Flag `OMR_STACKED_UPPER_SHARES_INK` is now ON (deny-list: unset = ON, set it to 0 to disable). STAGED GATHER. When two hollow heads sit stacked on one stem, the upper head is now measured as a whole head: down over the ink it shares with the head below, then placed at its middle (Sean's own idea, 2026-12-14). The nevers: never across white paper; never past the middle of the head below; the lower head is not moved; a far head is not touched; a box the record says is not a notehead is not moved. Written plain where the hole read agrees, blue with both steps carried where no hole was read.
+
+What the lane measured (FINDINGS Round 6): Litolff 16 pitch or blue marks change; on his checked pages 5 pitches go wrong -> right and none right -> wrong; Brahms eight pages byte-identical; judged right -> wrong 0 on both; six of his eight named chords move to his notes, two are refused and stay as today. Switch OFF gives a file identical to main. The line-rim reading of round 4 was REMOVED on his six chords and is not in this landing.
+
+Not measured: the ON arm was a model of what gather files, not a detector gather; the whole Brahms movement; the next full read is the first real one. Landing: real merges 3b9d2159d and f06e36378 (tip adds benchmarks only); fast tier 13524 passed, 0 failed (a first run hung at 94% with idle workers and was killed; the re-run with -v passed everything, one test passed after a 7-minute faulthandler dump); staged.check 246 ok.
+
 ## 2026-12-15 -- ROADMAP 2.542 LANDED: an instrument's name printed above its staff is read
 
 What is read: a name printed above a staff at the start of a line (Jurgenson prints later-system names so, "Fl. I.", "Cor. 1. 2.") now names that staff, filed as one more margin label with its place marked `above_staff_left`. `OMR_NAME_ABOVE_STAFF` is ON (deny-list: set it to 0 to disable). The lexicon gained `Pic.`, `Cel.`, `V. I.`, `V. II.` (no flag).
