@@ -50,3 +50,26 @@ is alone.
 Every failure group but one is ink that belongs to ANOTHER MARK (ledger line, slur, tie, stem, neighbour) counted as
 head. That is the claim order (CLAUDE.md section 3): arcs and ledger lines are read first and claim their ink. Round 2
 asks whether the shape reading comes clean when ink other readers already claimed is set aside first.
+
+## Round 2: other readers' ink set aside first (Litolff pp 2-3; `origin/lane-2.584` 785e7a204, `round2.py`, `round2_summary.txt`, `r2_*`)
+The lane's numbers. THE RECORD HOLDS NONE OF THESE KINDS AS PIXELS: arcs are 210 centre curves with a thickness (+107
+boxes with no curve; the claims list stroke numbers and pixel counts); ledger lines are 1,119 detector boxes + window
+densities, no claim; stems are 1,017 vertical strokes (box, thickness, ends) + the stem reader's boxes; neighbouring
+heads are 1,221 boxes + oval claims.
+Same cut, same scoring (right thirds kept of 89 / wrong thirds put right of 28 / lone heads read as two):
+none 69 / 15 / 11; arcs as held 50 / 13 / 7; ledger boxes 66 / 14 / 10; vertical strokes 43 / 9 / 2; stem reader's
+boxes 64 / 13 / 10; neighbouring heads 66 / 15 / 11; all four as held 30 / 8 / 1. Stand-ins (the lane's own): arcs
+never inside a head box 69 / 13 / 7 (wrong fourths 5 of 5); own ledger rows 63 / 14 / 12.
+WHY IT GETS WORSE: THE RECORD'S VERTICAL STROKES INCLUDE THE SIDE WALLS OF STACKED HOLLOW HEADS, AND ITS ARC CURVES RUN
+THROUGH STACKED HEADS (`record_stems_take_head_rims.png`, `record_arcs_run_through_heads.png`) -- with all four set
+aside 52 right pairs break because the two heads are no longer one shape. Ledger lines stay the largest failure group
+(21), untouched by the detector's boxes or a crude stand-in.
+Verdict: not clean; nothing built. Lesson: a mark claimed ahead of the heads takes head ink unless the heads are
+protected first.
+
+## Manager's close (OURS)
+Six lanes have now tried to count or place touching heads on this plate from ink (2.573, 2.574, 2.576, 2.578, 2.582,
+2.584) and each stops at the same wall. No seventh ink lane on this. What is left: (a) new detector labels for
+stacked heads (2.502's 'next'; needs Sean's labelling and his yes; 2.579 closed retraining on the labels we HAVE);
+(b) the shape reading used only to MARK a pair where it disagrees with the file (about half of such pairs are
+truly wrong), never to write; (c) unchecked: whether arc curves through stacked heads cost us ties or slurs today.
