@@ -3622,7 +3622,7 @@ def _kept_other_heads(ev: Evidence, cell, head_box) -> List[Tuple[float, float, 
     return out
 
 
-def _one_beam_count(ev: Evidence, cell, head_box, side, finder_stem: bool = True) -> Dict[str, Any]:
+def _one_beam_count(ev: Evidence, cell, head_box, side, finder_stem: bool = True, joined_stems=()) -> Dict[str, Any]:
     """ROADMAP 2.318 r3. The head's beam count from the stroke map alone, as facts for `adjudicate_duration` to act on. Decides nothing.
     `state` is `read` (a count), `narrowed` (a range, `causes` say why) or `silent` (no stem in the map for this head: cannot tell)."""
     views = _stroke_views(ev, cell, page_beams=True)
@@ -3632,9 +3632,10 @@ def _one_beam_count(ev: Evidence, cell, head_box, side, finder_stem: bool = True
     if _BS.chord_stem_count_enabled():
         # ROADMAP 2.381 (`OMR_CHORD_STEM_COUNT`, default ON): the bar's other KEPT heads, so a chord's one long stem can be found (`chord_stem_with_tip`)
         got = _BS.beam_count(views, role, head_box, side if side in ("up", "down") else None, finder_stem=finder_stem,
-                             other_heads=_kept_other_heads(ev, cell, head_box))
+                             other_heads=_kept_other_heads(ev, cell, head_box), joined_stem_boxes=joined_stems)
     else:
-        got = _BS.beam_count(views, role, head_box, side if side in ("up", "down") else None, finder_stem=finder_stem)
+        got = _BS.beam_count(views, role, head_box, side if side in ("up", "down") else None, finder_stem=finder_stem,
+                             joined_stem_boxes=joined_stems)
     by_o = {v.ordinal: v for v in views}
     if _BI.enabled():
         # ROADMAP 2.402: each stem's count is the beams its tip carries on the PAGE (read once from the band ink) in place of the tip window's stroke walk;
@@ -4806,7 +4807,10 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
     certain = possible = 0
     one_value = None
     if head_box is not None:
-        one_beam = _one_beam_count(ev, cell, head_box, side, finder_stem=bool(own_stems))
+        # 2.568 rule 2 (`OMR_CANNOT_TELL_NEVER_OVERTURNS`): the stems the stem reader joined to this head (`attached`), for the count to read
+        # where its own search finds no stroke at the head
+        one_beam = _one_beam_count(ev, cell, head_box, side, finder_stem=bool(own_stems),
+                                   joined_stems=[_xywh(s_) for s_ in attached if _xywh(s_)] if _BS.cannot_tell_never_overturns_enabled() else ())
         used.extend(one_beam["rows"])
         if unison is not None and one_beam["state"] == "narrowed":
             # ROADMAP 2.368 (a) (`OMR_TWO_STEMS_ONE_VALUE`, default ON since 2026-11-29): one head with a stem up and a stem down is one written value -- where one
