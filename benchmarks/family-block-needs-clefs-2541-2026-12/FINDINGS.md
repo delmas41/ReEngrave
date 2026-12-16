@@ -70,3 +70,32 @@ PROPOSALS (not built)
 4. For Sean (only if wanted): Brahms pdf 16/1, the viola printed in treble at the line's start -- the one exception to "always" in about 140 viola system starts. It does not touch this rule (that staff is named).
 
 BRANCH: lane-2.541, sha [FILLED BELOW]. NOT RUN: fast tier (coordinator), whole-record re-adjudicate of Litolff, Brahms and Mozart (Mozart and Brahms never reach the gate; Litolff by page arms), any gather, tiles to Sean (no question this lane cannot settle from his ruling and the print), INFER choice, the export fix. No landing, no push to main, no contact with Sean.
+
+
+## Round 2
+
+ROUND 2 (lane 2.541, STAGED ADJUDICATE `identity._place_in_family_block` / `_family_block_clef_gate`, flag `OMR_FAMILY_BLOCK_NEEDS_CLEFS`, default OFF, unchanged by this round; nothing built)
+
+CAUSE AND PROCESS LESSON
+Round 1's failure (9 right Tchaikovsky string systems narrowed) was entirely the clef reader's: the viola's alto was read as bass, so the gate's own "never" fired on right systems. Measured by injection it looked clean; measured on a real read it is clean for the same reason, but now without a hand-edited record. The injection hid nothing about the gate and everything about whether the reader fix would hold on a fresh gather: it does. Lesson: a rule that newly reads a clef is only as good as the GATHER reader under it, and a GATHER fix is proved by a GATHER, not by editing saved rows; the order the row set (2.539/2.554 first, then this) was right.
+
+STEP 0
+Merge of origin/main into lane-2.541 (head 8b2a2d409): conflicts only in docs (flags table rows kept from both sides; `docs/ink-rules.md` generated, took main's, NOT regenerated); `adjudicators/identity.py` unchanged by the merge. Tests, single process: test_family_block_needs_clefs_2541, test_held_out_is_marked_2_551, test_c_clef_by_its_ink_2554, test_staged_name_above_2542: 39 passed.
+From the code: `_clef_read_at` returns the page-wide header read (`clef_pagewide.header_reads`), which on this tree includes `OMR_C_CLEF_BY_ITS_INK` and `OMR_F_CLEF_NEVER_ON_C_UPRIGHTS` (both ON by default). So on a fresh gather the gate reads the own-ink clef. 2.542 filed one name on Tchaikovsky 141 (`Fl. I.` on 141/0/0 only), and 2.547 never acts through `family_block`; neither names 141/1-2. STOP condition not met; measured below.
+
+MEASURE (STAGED; real gather of pdf pages 136-138 and 141 of Tchaikovsky 4 mvt 1, Jurgenson, one process, `--through gather`, weights auto, OCR on; then re-adjudicate + infer + export OFF vs ON from that one gather, same tree)
+- 141/1 and 141/2: OFF decided Violin I..Contrabass (slots 12-16, family_block); ON narrowed all ten staves, `family_block_clefs_disagree`, header reads treble, treble, treble, treble, bass, margin -1. Bars 83-88 (141/1) and 89-93 (141/2): ON writes every part's bar present and marked unread (2.551), not vanished: 93 measures in all 17 parts in both arms. Pitched notes in the string parts on those bars 133 -> 0; rests 39 -> 0 in strings; the 60 whole rests OFF wrote in the twelve wind parts over 141/2 (rule 8's case) also become unread bars. Notes written in the file 2,188 -> 1,911 (elements, rests included).
+- Right string systems: 137/1, 137/2, 138/0, 138/1, 138/2 (137/1, 137/2 and 138/1 are three of round 1's nine wrongly narrowed; 137/0 is named, not family_block): all five stay decided, `clefs_fit_this_family_only`, reads treble, treble, alto, bass, bass (the viola's alto read from its ink). Narrowed: 0.
+- Slot verdict changes between OFF and ON: only the ten staves of 141/1-2. Nothing named by 2.542 / 2.547 changed (141/0 stays `paired_by_name` 1-5).
+- Tuned plates, saved records (`lane_report arm --from adjudicate`, tag 20261213-night): Litolff p2, p3 and Brahms p1 exported files byte-identical OFF/ON. `judged score-file --doc litolff` and `--doc brahms`: RIGHT -> WRONG 0, other changes 0. `bar_truth compare`: Litolff p2 right->wrong 0, unwritten->wrong 0 (p3 NOT SEEN); Brahms p1 NOT CHECKED (no truth page held by both files; the mini-record lacks rg stamps). With byte-identical files nothing can move.
+
+LANDING TEST
+- 141/1-2 narrowed and written unread: MET.
+- at most 0 of the right string systems gathered fall: MET (5 of 5 stay decided).
+- no staff named today loses its name: MET (141/0 unchanged; only 141/1-2 slots differ).
+- tuned plates' files identical on the pages run: MET (Litolff p2, p3; Brahms p1).
+- judged right -> wrong 0: MET.
+- check not above main (246): MET (`python3 -m tools.omr.staged.check` TOTAL open=246).
+Caveats: the gather covers four pages (136-138, 141), so the 3 other round-1 narrowed systems (139/*, 140/*, 137/0) were not re-gathered; 139/0/2 and 139/2/2 are broken print that 2.554 rightly abstains on, so those systems may still hold an unread viola (the gate decides them on the count, `count_with_clefs_unread`, if no clef clashes) -- not measured here. The Brahms bar-truth page is unscored by the tool.
+
+NOT RUN: whole-movement Tchaikovsky gather; pages 139, 140, 142-145; Mozart; fast tier; Brahms bar_truth scoring (tool cannot see the page); `docs/ink-rules.md` regeneration after the merge; tiles to Sean; any landing or flag flip.
