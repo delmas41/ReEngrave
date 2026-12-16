@@ -1,0 +1,20 @@
+Print only, nothing of ours drawn. One staff per tile, in two parts: the clef and key signature (left), a thin white gap, then
+the barline and the note's bar (right). The note in question is the one named in its line below, in the right part of the tile (often just after the barline). One staff
+space is the same size on every tile. The number sits in the white margin, not on the tile.
+Question each tile asks: is there a printed sign (flat, sharp or natural) just before that note?
+01  Oboes21  Litolff p2  note B4 (written Bb4) -- NEVER BOXED
+02  Clar18  Litolff p2  note C4 (written C4) -- NEVER BOXED
+03  VlnII21  Litolff p2  note B4 (written Bb4) -- NEVER BOXED
+04  Clar56  Litolff p3  note A4 (written A4) -- NEVER BOXED
+05  VlnI50  Litolff p3  note B4 (written Bb4) -- NEVER BOXED
+06  VlnII49  Litolff p3  note B4 (written Bb4) -- NEVER BOXED
+07  Vla52  Litolff p3  note G3 (written G3) -- NEVER BOXED
+08  Vla54  Litolff p3  note G3 (written G3) -- NEVER BOXED
+09  Vla55  Litolff p3  note E3 (written Eb3) -- NEVER BOXED
+10  Vla56  Litolff p3  note G3 (written G3) -- NEVER BOXED
+11  Bsn77  Litolff p3  note E3 (written Eb3) -- NEVER BOXED
+12  BraVln9  Brahms p1  note B3 (written Bb3) -- NEVER BOXED
+13  Clar21  Litolff p2  note C4 (written C4) -- BOXED/READ AS THE WRONG KIND
+14  Bsn56  Litolff p3  note A3 (written Ab3) -- BOXED/READ AS THE WRONG KIND
+15  Vla77  Litolff p3  note E4 (written Eb4) -- BOXED/READ AS THE WRONG KIND
+16  BraCello9  Brahms p1  note B3 (written Bb3) -- BOXED/READ AS THE WRONG KIND
