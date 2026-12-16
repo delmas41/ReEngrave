@@ -157,3 +157,38 @@ def test_one_ring_control_fails_without_the_halves_joined(monkeypatch):
     assert _run(m, b)[0] == []
     monkeypatch.setattr(DHR, "OTHER_HALF_FROM_LINE_SP", 0.0)
     assert any(_run(mm, bb)[0] for mm, bb in CANDS if mm["where"] == "Horns bar 24")
+
+
+@pytest.mark.parametrize("m,b", FOUND, ids=[c[0]["name"] for c in FOUND])
+def test_gather_wiring_files_one_rescue_box(m, b):
+    """`gather.gather_chord_other_hollow_heads` on the real crop (one cell, the crop its page): the read is APPENDED to the cell's
+    detections as a hollow head under the rescue reader, `source` `dyad_head_rescue`, `read_as` `chord_other_hollow_head`, the box the
+    ring's own at its step; the boxes already there are unchanged; a second call adds nothing (the new head is seen)."""
+    import types
+    from tools.omr.staged import gather as G
+    from tools.omr.staged.record import Log, Q
+    from tools.omr.template_matcher import SymbolDetection
+    H, W = b.shape
+    cell = types.SimpleNamespace(page_index=0, staff_index=0, measure_index=0, bbox_page_px=(0.0, 0.0, float(W), float(H)),
+                                 upscale_factor=1.0, staff_line_ys_canonical=list(m["line_ys"]), image=None)
+
+    def det(name, q, conf):
+        return SymbolDetection(cell=cell, smufl_name=name, category="notehead", x_canonical=int(round(q[0])), y_canonical=int(round(q[1])),
+                               width_canonical=int(round(q[2] - q[0])), height_canonical=int(round(q[3] - q[1])), confidence=conf)
+    existing = [det("noteheadHalfOnLine", q, 0.5) for q in m["heads"]]
+
+    class Stub:
+        def detect(self, c, conf_threshold=0.25, imgsz=None):
+            return [det("noteheadHalfInSpace", m["cand"], 0.14)]
+    key = "cell/0/0/0/0"
+    detections = {key: list(existing)}
+    pws = types.SimpleNamespace(page=types.SimpleNamespace(binary=b), staves=[])
+    log = Log()
+    G.gather_chord_other_hollow_heads(log, [cell], {0: (0, 0)}, detections, detector=Stub(), pws=pws)
+    added = detections[key][len(existing):]
+    assert len(added) == 1 and added[0].smufl_name.startswith("noteheadHalf")
+    rows = [o for o in log._obs.values() if o.quantity == Q.GLYPH_BOX and (o.detail or {}).get("read_as") == DHR.OTHER_SOURCE_READ]
+    assert len(rows) == 1 and rows[0].detail["source"] == "dyad_head_rescue" and DHR.is_other_hollow(rows[0].detail)
+    assert detections[key][:len(existing)] == existing
+    G.gather_chord_other_hollow_heads(log, [cell], {0: (0, 0)}, detections, detector=Stub(), pws=pws)
+    assert len(detections[key]) == len(existing) + 1
