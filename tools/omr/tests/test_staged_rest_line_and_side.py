@@ -1,4 +1,4 @@
-"""ROADMAP 2.531 -- a whole rest hangs from a line, a half rest sits on one (`OMR_REST_LINE_AND_SIDE`, OFF). STAGED ADJUDICATE.
+"""ROADMAP 2.531 -- a whole rest hangs from a line, a half rest sits on one (`OMR_REST_LINE_AND_SIDE`, ON). STAGED ADJUDICATE.
 
 Controls are REAL rows cut from saved records (`benchmarks/rest-line-and-side-2531-2026-12/real_rows.json`): the page stroke under each rest
 box, with its two ends in steps from its staff's lines at their own x. Whole rests: Sean's bar truth (Litolff Clarinets bar 67, "a whole note
@@ -64,9 +64,12 @@ def test_the_slot_alone_fails_where_the_measure_is_needed():
         assert slot_writes != measured, (r["subject"], slot)
 
 
-def test_flag_is_off_by_default(monkeypatch):
+def test_flag_is_on_by_default_and_deny_list(monkeypatch):
     monkeypatch.delenv(R.REST_LINE_AND_SIDE_ENV, raising=False)
-    assert not R.rest_line_and_side_enabled()
+    assert R.rest_line_and_side_enabled()
+    for off in ("0", "", "false", "no", "off"):
+        monkeypatch.setenv(R.REST_LINE_AND_SIDE_ENV, off)
+        assert not R.rest_line_and_side_enabled()
     monkeypatch.setenv(R.REST_LINE_AND_SIDE_ENV, "1")
     assert R.rest_line_and_side_enabled()
 

@@ -1,4 +1,4 @@
-"""ROADMAP 2.531 round 3 -- a rest is never a tie's or slur's ink (`OMR_REST_LINE_AND_SIDE`, OFF). STAGED ADJUDICATE.
+"""ROADMAP 2.531 round 3 -- a rest is never a tie's or slur's ink (`OMR_REST_LINE_AND_SIDE`, ON). STAGED ADJUDICATE.
 
 Controls are REAL rows (`benchmarks/rest-line-and-side-2531-2026-12/real_rows_r3.json`, cut from the saved 12-13 / 12-14 / 12-15 records by
 streaming): the page stroke under each box and the page strokes of the arc boxes that cover it, with their ends in page px. Sean's own answers
@@ -82,8 +82,8 @@ def test_the_control_can_fail():
     assert not R.rest_block_continues_into_arc(_v(r["block"]), [_v(flat)])["continues"]
 
 
-def test_the_refusal_is_registered_and_the_flag_is_off(monkeypatch):
+def test_the_refusal_is_registered_and_the_flag_off_says_nothing(monkeypatch):
     from tools.omr.staged import margins
     assert "rest_is_arc_ink" in margins.PARTIAL["adjudicate_rest_is_not_a_rest"]
-    monkeypatch.delenv(R.REST_LINE_AND_SIDE_ENV, raising=False)
+    monkeypatch.setenv(R.REST_LINE_AND_SIDE_ENV, "0")
     assert R.rest_is_arc_ink(None, NS(value=["restWhole"])) is None       # OFF: nothing is read, nothing said

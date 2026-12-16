@@ -4501,7 +4501,7 @@ def stem_reach_equivalent(ev: Evidence, stroke_rows=None, mask=None):
              "head_fill_from_ink", "hollow_head_bare_stem", "no_notehead",
              "unknown_head", "rest_class", "unreadable_rest",
              "rest_slot_contradicts_class", "rest_stands_where_no_rest_hangs", "rest_hangs_from_own_line",
-             "rest_sits_on_its_line",     # ROADMAP 2.531 (OMR_REST_LINE_AND_SIDE, OFF)
+             "rest_sits_on_its_line",     # ROADMAP 2.531 (OMR_REST_LINE_AND_SIDE, ON)
              "owned_by_another_staff", "not_a_note_mark", "refused_as_a_notehead", "wide_box_unread",
              "rest_value_from_ink_height", "taller_than_one_head", "taller_than_one_rest",       # ROADMAP 2.372 (all ON by default)
              "stem_readers_disagree",
@@ -5835,7 +5835,7 @@ def _rest_ruling(ev: Evidence, rest_rows) -> Ruling:
                 HALF_REST_STEP + REST_SLOT_TOLERANCE_HALF, 3),
             "frame": "bottom line 0, one step per half space, up positive"}
 
-    # ROADMAP 2.531 (flag OMR_REST_LINE_AND_SIDE, default OFF): the block's own ink against its own staff's lines AT ITS OWN x decides whole
+    # ROADMAP 2.531 (flag OMR_REST_LINE_AND_SIDE, default ON): the block's own ink against its own staff's lines AT ITS OWN x decides whole
     # against half; the detector's class is a witness, never the judge. Acts only where today's reading would hold the rest out (the slot) or
     # where the ink and the class disagree; never from the bar's arithmetic.
     if str(row.value).lower() in ("restwhole", "resthalf") and rest_line_and_side_enabled():
@@ -5948,8 +5948,8 @@ REST_BLOCK_INK_SHARE_MIN = 0.8
 
 
 def rest_line_and_side_enabled() -> bool:
-    """`OMR_REST_LINE_AND_SIDE` (ROADMAP 2.531), default OFF (allow-list: 1/true/yes/on)."""
-    return os.environ.get(REST_LINE_AND_SIDE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_REST_LINE_AND_SIDE` (ROADMAP 2.531), default ON (landed 2026-12-15; deny-list: unset = ON, 0/false/no/off/empty = OFF)."""
+    return os.environ.get(REST_LINE_AND_SIDE_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def rest_line_and_side(main: Any) -> Dict[str, Any]:
@@ -6097,7 +6097,7 @@ def rest_block_continues_into_arc(main: Any, pieces: Sequence[Any]) -> Dict[str,
 
 
 def rest_is_arc_ink(ev: Evidence, box_row) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.531 r3 (flag `OMR_REST_LINE_AND_SIDE`, default OFF). STAGED ADJUDICATE. For a `restWhole` / `restHalf` box: the page stroke that is
+    """ROADMAP 2.531 r3 (flag `OMR_REST_LINE_AND_SIDE`, default ON). STAGED ADJUDICATE. For a `restWhole` / `restHalf` box: the page stroke that is
     the block, the detector arc boxes (tie / slur) that cover that same stroke, the other page strokes those arc boxes cover (the arc's own ink),
     and `rest_block_continues_into_arc` over them. None = no block / no arc box over it (nothing to say); else the measure's dict (`continues`
     True = the block is the arc's ink)."""
