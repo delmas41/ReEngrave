@@ -8404,6 +8404,356 @@
     "n": 240,
     "said": "240 the first note is a B flat below the staff, so the second space below the staff. The second 8th note is a B flat in the middle of the staff, and the last 2 notes are the B flats above the staff where they're written."
    }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 12,
+    "bar": "110",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2131.0,
+     3063.0,
+     2299.0,
+     3261.0
+    ]
+   },
+   "events": "Eb5/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-07 dcc911f67",
+    "n": 241,
+    "said": "241 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 13,
+    "bar": "111",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2299.0,
+     3063.0,
+     2470.0,
+     3261.0
+    ]
+   },
+   "events": "Eb5/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-07 dcc911f67",
+    "n": 242,
+    "said": "242 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 14,
+    "bar": "112",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2470.0,
+     3057.0,
+     2636.0,
+     3261.0
+    ]
+   },
+   "events": "Eb5/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-07 dcc911f67",
+    "n": 243,
+    "said": "243 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 0,
+    "bar": "98",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     349.0,
+     3190.0,
+     626.0,
+     3394.0
+    ]
+   },
+   "events": "F5/8 Eb5/8 Bb4/8 G4/8",
+   "marks": "slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-07 dcc911f67",
+    "n": 244,
+    "said": "244, slur in the first 2 eighth notes, staccato on the last 2 eighth notes."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 1,
+    "bar": "99",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     626.0,
+     3190.0,
+     746.0,
+     3394.0
+    ]
+   },
+   "events": "D5/8 C5/8 Ab4/8 F4/8",
+   "marks": "slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-07 dcc911f67",
+    "n": 245,
+    "said": "245, slur on the first 2 eighth notes, staccato on the last 2 eighth notes."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 2,
+    "bar": "100",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     746.0,
+     3190.0,
+     876.0,
+     3394.0
+    ]
+   },
+   "events": "C5/8 Bb4/8 G4/8 Eb4/8",
+   "marks": "slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-07 dcc911f67",
+    "n": 246,
+    "said": "246, slur on the first 2 eighth notes, staccato on the last 2 eighth notes."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 3,
+    "bar": "101",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     876.0,
+     3190.0,
+     1038.0,
+     3394.0
+    ]
+   },
+   "events": "Bb3/8 An4/8 Bb4/8 A4/8",
+   "marks": "slur-start@0.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-07 dcc911f67",
+    "n": 247,
+    "said": "247, there's a slur that starts on the A natural, the first A natural, which is the second eighth note in the bar, and it goes into the next bar."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 4,
+    "bar": "102",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1038.0,
+     3190.0,
+     1192.0,
+     3394.0
+    ]
+   },
+   "events": "Bb4/8 An4/8 Bb4/8 A4/8",
+   "marks": "ff@0 slur-stop@1.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-07 dcc911f67",
+    "n": 248,
+    "said": "248 should be B flat, then A natural, then B flat, then A natural. And there's a slur that starts in the previous bar that goes to that last A natural in the measure."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 5,
+    "bar": "103",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1192.0,
+     3190.0,
+     1339.0,
+     3394.0
+    ]
+   },
+   "events": "Bb4/8 C6/8 Bb5/8 Ab5!/8",
+   "marks": "staccato@0 staccato@0.5 staccato@1 staccato@1.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-07 dcc911f67",
+    "n": 249,
+    "said": "249, the first note is a B flat in the middle of the staff. And the last note has an flat in front of it. I know that that's an A flat in the key, but my guess is because there was an A natural before that, that's why that's there. And all 4 of those have staccato markings."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 6,
+    "bar": "104",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1339.0,
+     3190.0,
+     1468.0,
+     3394.0
+    ]
+   },
+   "events": "Ab5/8 G5/8 F5/8 Eb5/8",
+   "marks": "slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
+    "sheets": "batch-07 dcc911f67",
+    "n": 250,
+    "said": "And then 250, the first 2 have a slur, the second 2 have a staccato."
+   }
   }
  ]
 }
