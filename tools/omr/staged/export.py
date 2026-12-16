@@ -71,7 +71,8 @@ from . import page_arc_bind as _page_arc_bind
 # third blind spot).
 from .adjudicators import ownership as _ownership_rules
 _OWNER_NOT_READ_REASONS = _ownership_rules.OWNER_NOT_READ_REASONS
-from .adjudicators.rhythm import (METER_RETURN_NOT_READ_REASON)
+from .adjudicators.rhythm import (METER_RETURN_NOT_READ_REASON, PLAYERS_APART_AT_A_REST,
+                                  wind_players_keep_their_lines_enabled)
 from .record import Q, meter_at
 
 
@@ -2856,6 +2857,13 @@ def _tag_wind_voice_cells(runs: Dict[str, "StaffRun"], rec: Optional[Record], st
             cols = _wind_columns(_group_chords(cell.detections))
             multi = [c for c in cols if sum(len(e["noteheads"]) for e in c) >= 2]
             if not multi:
+                # ROADMAP 2.572 (`OMR_WIND_PLAYERS_KEEP_THEIR_LINES`, OFF): a bar ADJUDICATE found holding one player's note at the other
+                # player's printed rest (`Q.VOICES` players_apart_at_a_rest) is two players though no two heads stand at one beat
+                if (wind_players_keep_their_lines_enabled() and rec is not None
+                        and _recorded_reason(rec, run, cell_index) == PLAYERS_APART_AT_A_REST):
+                    for d in cell.detections:
+                        d["wind_split"] = True
+                    count("bar_tagged_players_apart_at_a_rest")
                 continue
             if any(sum(len(e["noteheads"]) for e in c) >= 3 for c in multi):
                 count("bar_left_three_heads_in_a_column")
@@ -2893,26 +2901,83 @@ def _wind_voice_bar_tagged(events: Sequence[Dict[str, Any]]) -> bool:
     return any(h.get("wind_split") for e in events for h in (e.get("noteheads") or ()))
 
 
-def _wind_column_streams(events: Sequence[Dict[str, Any]]) -> Optional[List[List[Dict[str, Any]]]]:
+def _wind_column_streams(events: Sequence[Dict[str, Any]],
+                         players: Optional[Dict[int, int]] = None) -> Optional[List[List[Dict[str, Any]]]]:
     """ROADMAP 2.519. A tagged bar's two voices: where two heads stand at one column the UPPER stays in voice 1 and the LOWER goes to voice 2
     (Sean 2026-11-14: upper head first); every other note stays in voice 1 and a rest stands in both, as `_stem_pair_streams` returns them --
     `_place_voices_in_time` then gives each rest to the one voice free at its place and carries a lone mark for the other. None where no column
-    holds two heads, or one holds three or more (no design: the caller falls through to what it did before). Never invents."""
+    holds two heads, or one holds three or more (no design: the caller falls through to what it did before). Never invents.
+
+    ROADMAP 2.572 (`players`, flag `OMR_WIND_PLAYERS_KEEP_THEIR_LINES`): each player keeps their own line -- a note standing alone at its
+    beat goes to the player `Q.VOICES` decided it is (`_recorded_players`: its stem's player), not to line 1; a bar the record found holding
+    one player's note at the other's printed rest is two voices though no column holds two heads."""
+    lower = _wind_lower_events(events, players)
+    if lower is None:
+        return None
+    rests = [e for e in events if e.get("kind") == "rest"]
+    v1 = [e for e in events if not any(e is x for x in lower)]
+    v2 = sorted(lower + rests, key=lambda e: float(e["x_position"]))
+    return [v1, v2]
+
+
+def _wind_lower_events(events: Sequence[Dict[str, Any]],
+                       players: Optional[Dict[int, int]] = None) -> Optional[List[Dict[str, Any]]]:
+    """The events of a tagged wind bar that are the LOWER player's (`_wind_column_streams`' voice 2): the lower of two heads at one column;
+    with `players` (ROADMAP 2.572) also every other note whose heads the record put in its second stream. None where `_wind_column_streams`
+    has no split (no column of two heads and no player named; a column of three heads)."""
     lower: List[Dict[str, Any]] = []
     found = False
+    in_cols: List[Dict[str, Any]] = []
     for col in _wind_columns(events):
         if len(col) >= 3:
             return None
         if len(col) == 2:
             found = True
             a, b = col
+            in_cols += [a, b]
             lower.append(a if _head_y(a["noteheads"][0]) > _head_y(b["noteheads"][0]) else b)
+    if players:
+        for e in events:
+            if e.get("kind") != "chord" or not e.get("noteheads") or any(e is x for x in in_cols):
+                continue
+            sides = {players.get(_glyph_index(h.get("glyph") or "")) for h in e["noteheads"]}
+            if sides == {1}:
+                lower.append(e)
+        found = True
     if not found:
         return None
-    rests = [e for e in events if e.get("kind") == "rest"]
-    v1 = [e for e in events if not any(e is x for x in lower)]
-    v2 = sorted(lower + rests, key=lambda e: float(e["x_position"]))
-    return [v1, v2]
+    return lower
+
+
+def _recorded_reason(rec: Optional[Record], run: "StaffRun", cell_index: int) -> Optional[str]:
+    """The reason of this bar's DECIDED `Q.VOICES` verdict, else None."""
+    if rec is None:
+        return None
+    v = rec.verdict(Q.VOICES, R_cell_key(run, cell_index))
+    return v.get("reason") if v and v.get("outcome") == "decided" else None
+
+
+def _recorded_players(rec: Optional[Record], run: "StaffRun", cell_index: int) -> Optional[Dict[int, int]]:
+    """ROADMAP 2.572 (flag `OMR_WIND_PLAYERS_KEEP_THEIR_LINES`): which player `Q.VOICES` decided each note of this bar is -- glyph index ->
+    stream (0 the upper player, 1 the lower) for every glyph the verdict names in exactly ONE of two streams. ADJUDICATE's own answer, read
+    (never re-split here): rule 1 and the rest rule both give a decided stem's note to its stem's player. None where the flag is off, the
+    verdict is not a decided two-voice split, or it is the displaced whole rest's (2.257: one rest alone in its stream)."""
+    if not wind_players_keep_their_lines_enabled() or rec is None:
+        return None
+    v = rec.verdict(Q.VOICES, R_cell_key(run, cell_index))
+    if not v or v.get("outcome") != "decided":
+        return None
+    value = v.get("value") or {}
+    if int(value.get("n_voices") or 1) != 2 or value.get("rest_own_voice"):
+        return None
+    streams = [set(int(g) for g in vs) for vs in (value.get("voices") or [])]
+    if len(streams) != 2:
+        return None
+    out: Dict[int, int] = {}
+    for k, st in enumerate(streams):
+        for g in st - streams[1 - k]:
+            out[g] = k
+    return out or None
 
 
 def _decide_wind_voice_bars(rec: Record, runs: Dict[str, "StaffRun"], stats: Dict[str, int]) -> None:
@@ -2961,7 +3026,12 @@ def _decide_wind_voice_bars(rec: Record, runs: Dict[str, "StaffRun"], stats: Dic
             elif _sp is not None:
                 _ev, _sp = _size_rest_alone_in_its_voice(rec, run, idx, _ev, _sp, in_force, collections.Counter(), divs)      # as the writer does
             if on is not None and (_sp is None or _place_voices_in_time(_sp, in_force, divs, cell.unplaced, collections.Counter(), family=family) is None):
-                if _untag(cell, stats, "bar_untagged_voices_not_placeable_in_time"):
+                if wind_players_keep_their_lines_enabled() and _sp is not None:
+                    # ROADMAP 2.572: each player's line is laid out on its own and a bar whose two lines do not both add up is written as TWO
+                    # lines and marked -- never folded into one (the one-line fallback below still stands where the bar adds up today)
+                    stats["wind_voices_bar_kept_two_lines_not_placeable_in_time"] = (
+                        stats.get("wind_voices_bar_kept_two_lines_not_placeable_in_time", 0) + 1)
+                elif _untag(cell, stats, "bar_untagged_voices_not_placeable_in_time"):
                     back.add((run.key, idx))
                     continue
             if on is None:
@@ -3022,6 +3092,10 @@ def _decide_wind_voice_bars(rec: Record, runs: Dict[str, "StaffRun"], stats: Dic
                     if len(col) >= 2:
                         top = min(col, key=lambda e: _head_y(e["noteheads"][0]))
                         low |= {id(h) for e in col if e is not top for h in e["noteheads"]}
+                _pl = _recorded_players(rec, run, idx)          # ROADMAP 2.572: a lone note in the line of its player (flag OFF: None)
+                if _pl:
+                    for e in (_wind_lower_events(_group_chords(cell.detections), _pl) or ()):
+                        low |= {id(h) for h in e.get("noteheads") or ()}
                 for d in cell.detections:
                     if d.get("glyph"):
                         vm[str(d["glyph"])] = 2 if id(d) in low else 1
@@ -3039,6 +3113,9 @@ def _decide_wind_voice_bars(rec: Record, runs: Dict[str, "StaffRun"], stats: Dic
                 if cell is not None and ck not in kept_anyway and any(d.get("wind_split") for d in cell.detections):
                     if _untag(cell, stats, "bar_untagged_a_tie_or_slur_would_join_two_voices"):
                         back.add(ck)
+                        # ROADMAP 2.572: given back for its tie, the bar is written as it was before the rule -- the rest rule's record
+                        # split included (`_recorded_voice_split`), so the tie is kept and nothing of the bar moves
+                        cell.players_given_back_for_a_tie = True
                         changed = True
                         break
                     kept_anyway.add(ck)
@@ -8095,7 +8172,7 @@ def _voice_split(rec: Record, run: StaffRun, cell_index: int,
     """
     why = [] if why is None else why
     if wind_notes_together_are_voices_enabled() and _wind_voice_bar_tagged(events):
-        by_wind = _wind_column_streams(events)           # ROADMAP 2.519
+        by_wind = _wind_column_streams(events, _recorded_players(rec, run, cell_index))   # ROADMAP 2.519; 2.572 (flag OFF: None)
         if by_wind is not None:
             del why[:]
             why.append(WIND_VOICES_WHY)
@@ -8227,6 +8304,11 @@ def _recorded_voice_split(rec: Record, run: StaffRun, cell_index: int,
     # question the record did not answer -- the same overreach as collapsing a
     # narrowed duration by argmax, which this module refuses one screen up. A
     # bar it cannot place is written as one voice and COUNTED.
+    if v.get("reason") == PLAYERS_APART_AT_A_REST:
+        _c = run.cells.get(cell_index) if getattr(run, "cells", None) else None
+        if _c is not None and getattr(_c, "players_given_back_for_a_tie", False):
+            why.append("players_apart_bar_given_back_for_a_tie")     # ROADMAP 2.572: written as before the rule
+            return None
     in_both = set(value.get("rests_in_every_voice") or ())
     out: List[List[Dict[str, Any]]] = [[] for _ in streams]
     for ev in events:
