@@ -1,0 +1,18 @@
+ROADMAP 2.568 step 1 sheet: the largest pair in (a) -- the stem's own stroke count settled the beams on the note, the page beam band reader
+could not tell (open) and the note's length was left open; 60 such notes in the two night records, a seeded 12 (seed 2568).
+Print at 600 dpi, one staff, the whole bar (the cell), the staff's opening clef and key pasted at the left. Colours: green = the reader's box
+the file wrote; orange = a detector box refused or dropped; blue = a rescue reader's box not written; red tick above the staff = the note.
+Nothing else of ours is drawn. FOR THE MANAGER ONLY (never drawn):
+
+1   brahms p7 glyph/7/0/9/8/2  candidates 1.0/0.5  | stems: own count, page band (certain, possible), why, side: [(0, (0, 1), 'claimed_ink_at_tip', 'down')]
+2   brahms p10 glyph/10/1/10/4/5  candidates 1.0/0.5  | stems: own count, page band (certain, possible), why, side: [(0, (0, 1), 'claimed_ink_at_tip', 'up')]
+3   brahms p11 glyph/11/0/9/3/0  candidates 1.5/0.75  | stems: own count, page band (certain, possible), why, side: [(0, (0, 1), 'claimed_ink_at_tip', 'down')]
+4   brahms p11 glyph/11/0/9/6/10  candidates 1.0/0.5  | stems: own count, page band (certain, possible), why, side: [(0, (0, 1), 'claimed_ink_at_tip', 'up')]
+5   brahms p16 glyph/16/0/10/4/1  candidates 1.5/0.75/0.375  | stems: own count, page band (certain, possible), why, side: [(0, (0, 2), 'doubt', 'up')]
+6   brahms p16 glyph/16/0/10/7/4  candidates 1.5/0.75  | stems: own count, page band (certain, possible), why, side: [(0, (0, 1), 'claimed_ink_at_tip', 'up')]
+7   litolff p7 glyph/7/0/8/8/2  candidates 1.0/0.5  | stems: own count, page band (certain, possible), why, side: [(1, (0, 1), 'claimed_ink_at_tip', 'down')]
+8   litolff p12 glyph/12/0/2/0/4  candidates 1.0/0.5  | stems: own count, page band (certain, possible), why, side: [(0, (0, 1), 'band_joins_one_stem', 'down')]
+9   litolff p12 glyph/12/0/2/4/3  candidates 1.0/0.5  | stems: own count, page band (certain, possible), why, side: [(0, (0, 1), 'band_joins_one_stem', 'down')]
+10  litolff p12 glyph/12/0/2/4/1  candidates 1.0/0.5  | stems: own count, page band (certain, possible), why, side: [(0, (0, 1), 'band_joins_one_stem', 'down')]
+11  litolff p12 glyph/12/1/8/2/1  candidates 1.0/0.5  | stems: own count, page band (certain, possible), why, side: [(1, (0, 1), 'band_joins_one_stem', 'up')]
+12  litolff p15 glyph/15/0/1/14/8  candidates 1.0/0.5/0.25  | stems: own count, page band (certain, possible), why, side: [(1, (1, 2), 'open', 'up'), (0, (0, 0), 'no_band_at_tip', 'down')]

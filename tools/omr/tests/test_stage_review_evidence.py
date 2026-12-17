@@ -192,7 +192,8 @@ class _Case(unittest.TestCase):
         # ROADMAP 2.572 landed both wind-line flags ON (adds a `voices` basis entry); pinned "0" here so the arms still differ only
         # by the one-chord flag.
         names = [ONE_CHORD_ENV, "OMR_CHORD_STEM_COUNT", "OMR_UNSEEN_STEM_IS_A_GUESS",
-                 "OMR_WIND_PLAYERS_KEEP_THEIR_LINES", "OMR_WIND_BARS_KEEP_TWO_LINES"]
+                 "OMR_WIND_PLAYERS_KEEP_THEIR_LINES", "OMR_WIND_BARS_KEEP_TWO_LINES",
+                 "OMR_CANNOT_TELL_NEVER_OVERTURNS", "OMR_SECOND_TOUCHING_ONE_STEM_ONE_BEAT"]
         olds = {n: os.environ.get(n) for n in names}
         for n in names:
             os.environ[n] = flag if n == ONE_CHORD_ENV else "0"

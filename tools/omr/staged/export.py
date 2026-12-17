@@ -1707,6 +1707,15 @@ def _stem_facts_of(rec: Record, sub: str) -> Dict[str, Any]:
     h = rec.verdict(Q.HEAD_STEM, sub)
     if h and h.get("outcome") == "decided" and h.get("value"):
         out["stem_id"] = str(h["value"])
+    if second_touching_one_stem_one_beat_enabled():
+        # ROADMAP 2.581: every stem the stem reader found touching this head -- its decided stem, or each candidate of a narrowed
+        # `Q.HEAD_STEM` (two stems touch it). Read by `_join_seconds_touching_one_stem` only.
+        touched: Tuple[str, ...] = ()
+        if h and h.get("outcome") == "decided" and h.get("value"):
+            touched = (str(h["value"]),)
+        elif h and h.get("outcome") == "narrowed":
+            touched = tuple(sorted(str(c.get("value")) for c in (h.get("candidates") or ()) if isinstance(c, dict) and c.get("value")))
+        out[STEMS_TOUCHED] = touched
     # ROADMAP 2.306 / 2.78 (`OMR_STRING_STOPS_OWN_VALUE`): ADJUDICATE found this head on a STRING staff's stem whose heads each READ their own
     # length; "read" or "dot_not_seen" (written GUESSED), read by `_chords_whose_value_would_be_voted` and `_order_string_stops`
     sv = rec.verdict(Q.STEM_VALUE, sub)
@@ -6647,8 +6656,73 @@ def _group_chords(detections: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         # ROADMAP 2.519 (`OMR_WIND_NOTES_TOGETHER_ARE_VOICES`, a wind / brass bar `_tag_wind_voice_cells` marked): one head, one event; a negative
         # tolerance joins nothing, so heads at one beat are never one chord (`_wind_column_streams` parts them)
         return group_chords_in_measure(detections, chord_x_tolerance=-1.0, merge_seconds_on_one_stem=False, keep_stems_apart=False)
-    return _order_string_stops(group_chords_in_measure(detections, merge_seconds_on_one_stem=one_chord.enabled(),
-                                                       keep_stems_apart=one_chord.stems_apart_enabled()))
+    events = group_chords_in_measure(detections, merge_seconds_on_one_stem=one_chord.enabled(), keep_stems_apart=one_chord.stems_apart_enabled())
+    if second_touching_one_stem_one_beat_enabled():
+        events = _join_seconds_touching_one_stem(events)
+    return _order_string_stops(events)
+
+
+#: ROADMAP 2.581 (flag `OMR_SECOND_TOUCHING_ONE_STEM_ONE_BEAT`, default ON, landed 2026-12-16).
+SECOND_ONE_BEAT_ENV = "OMR_SECOND_TOUCHING_ONE_STEM_ONE_BEAT"
+#: the detection key `_stem_facts_of` fills (flag on only): every stem id the stem reader found touching the head.
+STEMS_TOUCHED = "stems_touched"
+#: the event key of a chord this rule made out of two events (for counting).
+SECOND_JOINED = "second_joined_at_one_stem"
+
+
+def second_touching_one_stem_one_beat_enabled() -> bool:
+    """ROADMAP 2.581, `OMR_SECOND_TOUCHING_ONE_STEM_ONE_BEAT`, default ON, landed 2026-12-16 (deny-list: disabled by 0/false/no/off/empty).
+
+    THE RULE, as a musician says it: the two heads of a second that touch one stem sound at one beat -- whether they are one player's chord
+    (the stem between them) or the two players a step apart, the upper head left of the column and the lower right of it (each with its own
+    stem, both stems at the column). They are never written one after the other. CONVENTION (page-facts, Sean 2026-10-26 / 11-13 / 11-14: a
+    second puts its heads on both sides of the stem; two heads on opposite sides with the higher on the LEFT are two voices sharing a column).
+    The case: Brahms p1 Flutes bar 12, beats 2 and 2.5 (B natural over A flat, tied over the beat): each head touches both stems of the column,
+    the stem reader narrows each to `two_stems`, no stem is decided, the export's x tolerance (0.6 of a head) leaves the two heads one head apart
+    as two events, and a bar given back to one line writes them one after the other (two beats late for every later note).
+
+    Where it acts: a bar written with heads grouped by x (not a wind bar parted into two lines, 2.519), on two neighbouring events of ONE head
+    each, standing as the two heads of a second (`one_chord.is_second`), carrying the same written value, and touching a common stem by the
+    stem reader (`Q.HEAD_STEM`, decided or narrowed). NEVER where the two heads touch no stem in common (two notes in sequence never share a
+    stem), never where their values differ (no vote), never where both stem directions are decided and differ (the divisi rule owns that
+    pair), never a head that already stands in a chord, never across a rest, never a third head. It moves no pitch and no value; it supplies
+    nothing from the bar sum."""
+    return os.environ.get(SECOND_ONE_BEAT_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def _second_sharing_a_stem(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
+    """`a` and `b` (neighbouring events) are the two heads of a second touching one stem (`second_touching_one_stem_one_beat_enabled`)."""
+    if a.get("kind") != "chord" or b.get("kind") != "chord":
+        return False
+    ha, hb = a.get("noteheads") or [], b.get("noteheads") or []
+    if len(ha) != 1 or len(hb) != 1:
+        return False
+    x, y = ha[0], hb[0]
+    if (x.get("duration_beats"), x.get("duration_type"), x.get("dots")) != (y.get("duration_beats"), y.get("duration_type"), y.get("dots")):
+        return False
+    da, db = x.get("stem_direction"), y.get("stem_direction")
+    if da and db and da != db:
+        return False
+    bx, by = x.get("bbox"), y.get("bbox")
+    if not bx or not by or len(bx) < 4 or len(by) < 4 or not one_chord.is_second(tuple(bx[:4]), tuple(by[:4])):
+        return False
+    return bool(set(x.get(STEMS_TOUCHED) or ()) & set(y.get(STEMS_TOUCHED) or ()))
+
+
+def _join_seconds_touching_one_stem(events: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """ROADMAP 2.581: neighbouring one-head events that are the two heads of a second touching one stem become ONE chord event, built by
+    `group_chords_in_measure` itself from exactly those two heads (so ties, slurs, hairpins and marks ride up as on any chord). Order kept."""
+    out = list(events)
+    i = 0
+    while i < len(out) - 1:
+        a, b = out[i], out[i + 1]
+        if _second_sharing_a_stem(a, b):
+            merged = group_chords_in_measure(list(a["noteheads"]) + list(b["noteheads"]), chord_x_tolerance=1e9)
+            if len(merged) == 1:
+                merged[0][SECOND_JOINED] = True
+                out[i:i + 2] = merged
+        i += 1
+    return out
 
 
 #: ROADMAP 2.306 / 2.78: the GUESSED rule word of a string-stop head whose dot was not seen while a stem-mate's was.
