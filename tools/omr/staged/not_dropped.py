@@ -1,0 +1,185 @@
+"""ROADMAP 2.594 -- NOTHING WE HAD IN HAND IS DROPPED WITHOUT A TRACE. PATH: STAGED (EXPORT). PURE helpers and the switches; no row filed, nothing
+decided here. Callers: `export._place_fermatas`, `export._place_arcs` and the two event renderers (MusicXML `export`, `lilypond`). LEGACY reads none
+of this. Registered in `reach.STAGE_OF_FILE` as EXPORT.
+
+The owner (2026-10-12): *"I don't want any hidden. I can't fix those."*; (2026-12-16): *"we end up reading a lot more and dropping them later than
+we first assume."* Each rule below is ONE switch, default OFF (allow-list: only "1"/"true"/"yes"/"on" turn it on), and each says what the mark IS
+and what the RECORD decided -- no number, no plate.
+
+RULE 1 -- `OMR_NOT_DROPPED_FERMATA_ON_ITS_MARK` (a GAP, connected): a fermata hangs over ONE printed mark. Where ADJUDICATE gave the pause to a box
+the record itself decided is the SAME printed mark as a written one -- a second box over one head (`Q.MARK_GROUP`, or `notehead_is_a_duplicate_box`
+naming the box it copies), or a head box whose ink is a rest's (`claimed_by:rest` / `claimed_by:whole_rest`, the claim rows it names) -- the pause is
+written on the box of that mark that IS written. NEVER: a box the record did not join to the written one; two different written marks (then nothing,
+counted as before); a pause the record did not decide.
+Rests on: the record's own decisions (one mark, two boxes; the rest's claim on the ink) and the engraving convention that a fermata stands over the
+one note or rest sounding under it (`adjudicate_fermata_owner`'s docstring). No number.
+
+RULE 2 -- `OMR_NOT_DROPPED_ARC_OPEN_MARKED` (a REFUSAL, marked): a printed arc that the page pass traced and a detector box witnesses, whose binding
+ADJUDICATE left open (an end it could not tie to one note: `end_unbound`, `step_conflict`, a system edge no join picked up), is written as nothing
+-- and until now nothing in the file said so. The note at the end it DID bind (else the end's own first candidate) carries the existing red words
+`arc: tie or slur unread` (2.343 r2's mark, the same words) -- ONLY if that note carries no slur and no tie on that side in the file (an arc the old
+path wrote there, leaving or arriving the same way, is the arc; it is never marked again). NEVER a slur or tie written, a note, a rest or a time; never a run no detector box witnesses (about 4.8
+fakes a page, 2.274 step 1).
+Rests on: the record's own refusal (the run is filed with its candidates); CLAUDE s4 "nothing uncertain is ever written unmarked". No number.
+"""
+from __future__ import annotations
+
+import os
+from typing import Any, Dict, Iterable, List, Optional, Sequence
+
+FERMATA_ENV = "OMR_NOT_DROPPED_FERMATA_ON_ITS_MARK"
+ARC_OPEN_ENV = "OMR_NOT_DROPPED_ARC_OPEN_MARKED"
+
+#: the run refusals RULE 2 marks: an end not tied to one note, two step readings in conflict, a system edge (when no join took it)
+ARC_OPEN_WHYS = ("end_unbound", "step_conflict", "step_conflict_one_end_contested", "system_edge")
+
+#: the head refusals that name ANOTHER box as the owner of the same printed mark (RULE 1)
+_SAME_MARK_REFUSALS = ("notehead_is_a_duplicate_box", "claimed_by:rest", "claimed_by:whole_rest")
+
+
+def _on(name: str) -> bool:
+    return os.environ.get(name, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def fermata_on_its_mark_enabled() -> bool:
+    """`OMR_NOT_DROPPED_FERMATA_ON_ITS_MARK` (ROADMAP 2.594 rule 1), default OFF (allow-list). EXPORT only."""
+    return _on(FERMATA_ENV)
+
+
+def arc_open_marked_enabled() -> bool:
+    """`OMR_NOT_DROPPED_ARC_OPEN_MARKED` (ROADMAP 2.594 rule 2), default OFF (allow-list). EXPORT only."""
+    return _on(ARC_OPEN_ENV)
+
+
+def _obs_subject(rec: Any, obs_id: str) -> Optional[str]:
+    idx = rec.__dict__.get("_nd_obs_by_id")
+    if idx is None:
+        idx = rec.__dict__["_nd_obs_by_id"] = {o.get("id"): o for o in rec.observations}
+    o = idx.get(obs_id)
+    return str(o["subject"]) if o is not None else None
+
+
+def same_mark_boxes(rec: Any, glyph: str) -> List[str]:
+    """RULE 1, pure over the record: the OTHER boxes the record decided are the same printed mark as `glyph`, in the order the record names them
+    (the group's representative first). Reads `Q.MARK_GROUP` and the head's own `notehead_is_not_a_notehead` refusal; nothing else."""
+    from .record import Q
+    out: List[str] = []
+    for o in rec.obs(Q.MARK_GROUP, glyph):
+        d = o.get("detail") or {}
+        for m in [d.get("rep")] + list(d.get("members") or ()):
+            if m and str(m) != glyph and str(m) not in out:
+                out.append(str(m))
+    v = rec.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, glyph)
+    if v and v.get("outcome") == "decided" and v.get("value") is True and v.get("reason") in _SAME_MARK_REFUSALS:
+        ids: List[str] = []
+        dup = (v.get("detail") or {}).get("duplicate_of")
+        if dup:
+            ids.append(str(dup))
+        if str(v.get("reason")).startswith("claimed_by:"):
+            ids.extend(str(u) for u in (v.get("used") or ())[1:])          # used[0] is the box's own row; the rest are the claim rows
+        for i in ids:
+            s = _obs_subject(rec, i)
+            if s and s != glyph and s.startswith("glyph/") and s not in out:
+                out.append(s)
+            elif s and s.startswith("cell/"):
+                # a claim filed on the CELL (no owner box named): the boxes of that cell whose OWN ink (`Q.GLYPH_STROKES`) is the claim's ink
+                for t in _boxes_on_claim_ink(rec, i, s):
+                    if t != glyph and t not in out:
+                        out.append(t)
+    return out
+
+
+def _page_strokes_of(rec: Any, glyph: str) -> set:
+    from .record import Q
+    got: set = set()
+    for o in rec.obs(Q.GLYPH_STROKES, glyph):
+        for e in (o.get("detail") or {}).get("page_ink") or ():
+            if isinstance(e, (list, tuple)) and e and int(e[0]) >= 0 and not (len(e) > 2 and e[2]):
+                got.add(int(e[0]))
+    return got
+
+
+def _boxes_on_claim_ink(rec: Any, claim_id: str, cell: str) -> List[str]:
+    """The glyph boxes of `cell` whose own page strokes include any stroke the claim row `claim_id` names -- joined by INK, never by box."""
+    idx = rec.__dict__.get("_nd_obs_by_id") or {}
+    claim = idx.get(claim_id) or {}
+    strokes = {int(x[0] if isinstance(x, (list, tuple)) else x) for x in ((claim.get("detail") or {}).get("page_strokes") or ())}
+    if not strokes:
+        return []
+    from .record import Q
+    pre = "glyph/" + cell[len("cell/"):] + "/"
+    out = []
+    for o in rec.obs_of(Q.GLYPH_BOX):
+        s = str(o["subject"])
+        if s.startswith(pre) and s.count("/") == 5 and _page_strokes_of(rec, s) & strokes:
+            out.append(s)
+    return out
+
+
+def written_same_mark(rec: Any, glyph: str, carriers: Dict[str, Dict[str, Any]]) -> Optional[str]:
+    """RULE 1: the ONE written box of the printed mark `glyph` names, or None. Several written boxes of one group are one mark only when they are one
+    event (same cell, same onset is not known here) -- so only a single written box is taken; two or more return None (nothing is chosen)."""
+    hits = [s for s in same_mark_boxes(rec, glyph) if s in carriers and s.split("/")[:5] == glyph.split("/")[:5]]
+    return hits[0] if len(hits) == 1 else None
+
+
+def _first_glyph(cands: Any) -> Optional[str]:
+    """The first `glyph/...` key in a run end's `candidates` (nested lists of keys, or `page_stroke:` strings that are not heads)."""
+    stack = list(cands or ())
+    while stack:
+        c = stack.pop(0)
+        if isinstance(c, (list, tuple)):
+            stack[0:0] = list(c)
+        elif isinstance(c, str) and c.startswith("glyph/"):
+            return c
+    return None
+
+
+def open_run_note(run: Dict[str, Any]) -> Optional[tuple]:
+    """RULE 2: `(note, side)` a refused run is marked on -- the head its bound end names, else its left end's first candidate, else its right's.
+    `side` is the arc's side OF THAT NOTE: `start` where the note is the arc's left end (the arc leaves it), `stop` where it is the right end."""
+    for side, role in (("left", "start"), ("right", "stop")):
+        h = (run.get(side) or {}).get("head")
+        if h:
+            return str(h), role
+    if run.get("edge_head"):
+        return str(run["edge_head"]), ("stop" if run.get("edge") == "left" else "start")
+    for side, role in (("left", "start"), ("right", "stop")):
+        g = _first_glyph((run.get(side) or {}).get("candidates") or ((run.get("unbound") or {}).get(side) or {}).get("candidates"))
+        if g:
+            return g, role
+    return None
+
+
+def open_runs(runs: Iterable[Dict[str, Any]], joined_edges: Sequence[str] = ()) -> List[Dict[str, Any]]:
+    """RULE 2: the refused, WITNESSED runs whose binding was left open (not a kind-unread run: 2.343 r2 marks those already; not an edge a join
+    across systems took: `joined_edges` = their run rows)."""
+    out = []
+    for r in runs or ():
+        if r.get("status") != "abstained" or r.get("kind_unread") or not r.get("witnesses"):
+            continue
+        if str(r.get("why")) not in ARC_OPEN_WHYS:
+            continue
+        if r.get("row") is not None and str(r.get("row")) in joined_edges:
+            continue
+        out.append(r)
+    return out
+
+
+def event_has_arc(ev: Dict[str, Any], role: str) -> bool:
+    """RULE 2's never: does the written event carry a slur or a tie on the side `role` (`start`: an arc leaving it; `stop`: an arc arriving)?"""
+    for _n, kind in (ev.get("slur_states") or ()):
+        if kind == role or kind == "continue":
+            return True
+    key = "tied_to_next" if role == "start" else "tied_from_prev"
+    return any(h.get(key) for h in (ev.get("noteheads") or ()))
+
+
+def open_arc_words(ev: Dict[str, Any]) -> List[str]:
+    """RULE 2 at the render: the red words held for this event, each written only where the event carries no arc on that side."""
+    out: List[str] = []
+    for h in ev.get("noteheads") or ():
+        for word, role in (h.get("open_arc_words") or ()):
+            if word not in out and not event_has_arc(ev, role):
+                out.append(word)
+    return out

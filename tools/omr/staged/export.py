@@ -64,6 +64,7 @@ from . import red_bar_reasons as _RBR
 from . import adjudicate as A
 from . import arc_claim as _arc_claim
 from . import page_arc_bind as _page_arc_bind
+from . import not_dropped as _not_dropped        # ROADMAP 2.594: the OFF switches of 'nothing we had in hand is dropped without a trace'
 # ⚠️ Imported as a bare module name, not through the dotted module path:
 # `wiring.details` matches a detail key by bare substring, and a dot followed
 # by the module's first three letters reads as a consumer of
@@ -4619,6 +4620,25 @@ def _register_unread_kind_runs(measures: Sequence[Dict[str, Any]], runs: Sequenc
                            "det": index[s_ if s_ in index else t_], "missing": t_ if s_ in index else s_})
 
 
+def _mark_open_runs(measures: Sequence[Dict[str, Any]], runs: Sequence[Dict[str, Any]], counters: Dict[str, int]) -> None:
+    """ROADMAP 2.594 rule 2 (`OMR_NOT_DROPPED_ARC_OPEN_MARKED`, OFF; `not_dropped` states the rule): the note each open run is marked on holds the
+    existing red words `arc: tie or slur unread`; the renderer writes them only where that note's event carries no slur and no tie on the arc's side."""
+    index: Dict[str, Dict[str, Any]] = {}
+    for m in measures:
+        for det in m["detections"] or ():
+            key = det.get("glyph")
+            if key and det.get("category") == "notehead" and not det.get("unison_twin"):
+                index.setdefault(str(key), det)
+    for r_ in runs:
+        got = _not_dropped.open_run_note(r_)
+        det = index.get(str(got[0])) if got else None
+        if det is None:
+            continue
+        if (ARC_KIND_UNREAD_WORD, got[1]) not in (det.get("open_arc_words") or ()):
+            det.setdefault("open_arc_words", []).append((ARC_KIND_UNREAD_WORD, got[1]))
+        counters["open_arc_runs_held_for_a_mark"] = counters.get("open_arc_runs_held_for_a_mark", 0) + 1
+
+
 def _record_tie_spans(measures: Sequence[Dict[str, Any]],
                       ties: Dict[str, Any], voice_of: Dict[int, int],
                       dropped: Dict[str, int], rec: Optional[Record] = None,
@@ -5271,6 +5291,9 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
     # ROADMAP 2.343 r2: a page run bound at both ends whose KIND was not read is written as nothing (counted above); its written note says so
     unread_runs = [r_ for r_ in (pa_plan["runs"] if pa_plan is not None else ())
                    if r_.get("kind_unread") and r_.get("start") and r_.get("stop") and r_.get("row") is not None]
+    # ROADMAP 2.594 rule 2 (`OMR_NOT_DROPPED_ARC_OPEN_MARKED`, OFF): a witnessed run whose binding ADJUDICATE left open is marked on its note (render: only a note with no arc)
+    open_runs = ([r_ for r_ in _not_dropped.open_runs(pa_plan["runs"]) if not r_.get("edge")]       # an edge run is offered to the join across systems: not ours
+                 if pa_plan is not None and _not_dropped.arc_open_marked_enabled() else [])
     across_positions: Dict[str, Any] = {}
     if across_edges:
         for o in rec.obs_of(Q.NOTEHEAD_STAFF_POSITION):
@@ -5280,9 +5303,11 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
     for part in parts:
         measures, per_measure_arcs, kinds, spacings, tops, breaks = \
             _flatten_part(part)
-        if not measures or not (any(per_measure_arcs) or bound_slurs or across_edges or pa_ties or unread_runs):
+        if not measures or not (any(per_measure_arcs) or bound_slurs or across_edges or pa_ties or unread_runs or open_runs):
             continue
         _register_unread_kind_runs(measures, unread_runs, halves)
+        if open_runs:
+            _mark_open_runs(measures, open_runs, counters)
         voice_of = _voice_of_notehead(rec, part)
         # ⚠️ An arc is drawn to a note's STEM, not to its head. See
         # `_stem_probes`: this is the `_beam_levels` fault one family over,
@@ -5971,6 +5996,13 @@ def _place_fermatas(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
             dropped["fermata_" + (v["reason"] if v else "absent")] += 1
             continue
         carrier = carriers.get(str(v["value"]))
+        if carrier is None and _not_dropped.fermata_on_its_mark_enabled():
+            # ROADMAP 2.594 rule 1 (`OMR_NOT_DROPPED_FERMATA_ON_ITS_MARK`, OFF): the owner is a box the record decided is the SAME printed mark as a
+            # written box (a second box over one head, a head box on a rest's ink) -- the pause goes on the box of that mark that is written.
+            other = _not_dropped.written_same_mark(rec, str(v["value"]), carriers)
+            if other is not None:
+                carrier = carriers[other]
+                rec.__dict__.setdefault("_nd_fermata_on_its_mark", []).append({"mark": sub, "decided": str(v["value"]), "written_on": other})
         if carrier is None:
             # The owner names a glyph `_place_notes` never wrote — no pitch, a
             # narrowed duration — so the pause has nothing to hang on. A
@@ -10728,6 +10760,11 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
         for _word in dict.fromkeys(w for h in heads for w in (h.get("unread_arc_words") or ())):
             out.append(_red_bar_word_xml(_word))
             counters["arcs_marked_for_an_unread_note"] += 1
+        # ROADMAP 2.594 rule 2 (`OMR_NOT_DROPPED_ARC_OPEN_MARKED`, OFF): an arc whose binding was left open, on a note that carries no arc in the file
+        for _word in _not_dropped.open_arc_words(ev):
+            if _word not in {w for h in heads for w in (h.get("unread_arc_words") or ())}:
+                out.append(_red_bar_word_xml(_word))
+                counters["open_arcs_marked"] += 1
         for n, head in enumerate(heads):
             # ⚠️ LOWEST NOTE FIRST — `group_chords_in_measure` already sorts
             # the group that way and the order is load-bearing: MusicXML takes

@@ -1,0 +1,108 @@
+"""ROADMAP 2.594 -- nothing we had in hand is dropped without a trace. Real cases from the 2.592 ledger, the record rows cut from Litolff pp 2-3
+re-adjudicated on main (`data_not_dropped_2594.json.gz`). Each rule's control FAILS with its switch off (today's main) and passes with it on."""
+import gzip
+import json
+import pathlib
+
+import pytest
+
+from tools.omr.staged import export as E
+from tools.omr.staged import not_dropped as N
+
+DATA = json.load(gzip.open(pathlib.Path(__file__).with_name("data_not_dropped_2594.json.gz"), "rt"))
+
+
+@pytest.fixture
+def rec():
+    return E.Record({"record": {"observations": DATA["observations"], "verdicts": DATA["verdicts"], "abstentions": []}})
+
+
+def _carriers(*glyphs):
+    return {g: {"glyph": g, "category": "notehead"} for g in glyphs}
+
+
+# ── rule 1: a fermata on the written box of its mark ──────────────────────────────────────────────────────────────────────────────────────────
+
+def test_switches_default_off(monkeypatch):
+    for name in (N.FERMATA_ENV, N.ARC_OPEN_ENV):
+        monkeypatch.delenv(name, raising=False)
+    assert not N.fermata_on_its_mark_enabled() and not N.arc_open_marked_enabled()
+    monkeypatch.setenv(N.FERMATA_ENV, "0")
+    assert not N.fermata_on_its_mark_enabled()
+
+
+def test_horns_bar_24_fermata_decided_on_the_duplicate_box(rec):
+    """Ledger: Litolff p2 Horns bar 24 fermata HIDDEN. The owner is box 4/7/6, which the record decided is a duplicate box of head 4/7/5 (one mark
+    group); 4/7/5 is the box written. Today the pause has no carrier (the control fails); the rule puts it on 4/7/5."""
+    carriers = _carriers("glyph/2/0/4/7/5")
+    assert carriers.get("glyph/2/0/4/7/6") is None                       # main: dropped, `fermata_owning_glyph_not_written`
+    assert N.written_same_mark(rec, "glyph/2/0/4/7/6", carriers) == "glyph/2/0/4/7/5"
+
+
+def test_viola_bar_24_two_boxes_one_head(rec):
+    """Ledger: Litolff p2 Viola bar 24 fermata HIDDEN: owner 9/7/6 (black-in-space box) over the head written as 9/7/1 (one mark group)."""
+    assert N.written_same_mark(rec, "glyph/2/0/9/7/6", _carriers("glyph/2/0/9/7/1")) == "glyph/2/0/9/7/1"
+
+
+def test_cello_bar_21_head_box_on_a_rest_s_ink(rec):
+    """Ledger: Litolff p2 Cello & Bass bar 21 fermata HIDDEN: owner 10/4/5, a head box refused `claimed_by:rest`; the claim is filed on the cell,
+    and the rest box 10/4/2 holds the same page strokes -- joined by ink, not by box."""
+    carriers = {"glyph/2/0/10/4/2": {"glyph": "glyph/2/0/10/4/2", "category": "rest"}, "glyph/2/0/10/4/1": {"glyph": "glyph/2/0/10/4/1"}}
+    assert N.written_same_mark(rec, "glyph/2/0/10/4/5", carriers) == "glyph/2/0/10/4/2"
+
+
+def test_never_a_box_the_record_did_not_join(rec):
+    """The never: a written box the record did not join to the owner is not taken (here the cello's head 10/4/1, its own mark)."""
+    assert N.written_same_mark(rec, "glyph/2/0/10/4/5", {"glyph/2/0/10/4/1": {}}) is None
+    assert N.written_same_mark(rec, "glyph/2/0/4/7/6", {}) is None
+
+
+def test_place_fermatas_end_to_end(rec, monkeypatch):
+    """Through `export._place_fermatas` itself: off = dropped (today's main), on = set on the written box."""
+    from types import SimpleNamespace
+    det = {"glyph": "glyph/2/0/4/7/5", "category": "notehead"}
+    runs = {"s": SimpleNamespace(cells={0: SimpleNamespace(detections=[det])})}
+    monkeypatch.delenv(N.FERMATA_ENV, raising=False)
+    dropped = E._place_fermatas(rec, runs)
+    assert dropped.get("fermata_owning_glyph_not_written") and not det.get("fermata")
+    monkeypatch.setenv(N.FERMATA_ENV, "1")
+    E._place_fermatas(rec, runs)
+    assert det.get("fermata") is True
+
+
+# ── rule 2: an arc whose binding was left open is marked on its note ─────────────────────────────────────────────────────────────────────────
+
+def _run(witness):
+    return next(r for r in DATA["runs"] if witness in (r.get("witnesses") or ()))
+
+
+def test_violin_i_bar_75_slur_left_open_is_marked():
+    """Ledger: Litolff p3 Violin I bar 75 slur HIDDEN ('page arc traced, binding abstained (end_unbound)'). The run is refused with its left end
+    bound; the note there carries the red words when it carries no arc leaving it."""
+    r = _run("glyph/3/1/4/10/1")
+    assert N.open_runs([r]) == [r]
+    note, role = N.open_run_note(r)
+    assert role == "start" and note.startswith("glyph/3/1/4/")
+    ev = {"noteheads": [{"glyph": note, "open_arc_words": [(E.ARC_KIND_UNREAD_WORD, role)]}]}
+    assert N.open_arc_words(ev) == [E.ARC_KIND_UNREAD_WORD]
+
+
+def test_never_on_a_note_whose_arc_is_written():
+    r = _run("glyph/3/1/4/10/1")
+    note, role = N.open_run_note(r)
+    head = {"glyph": note, "open_arc_words": [(E.ARC_KIND_UNREAD_WORD, role)]}
+    assert N.open_arc_words({"noteheads": [head], "slur_states": [(1, "start")]}) == []
+    assert N.open_arc_words({"noteheads": [dict(head, tied_to_next=True)]}) == []
+    # an arc ARRIVING at the note is another arc: the one leaving it is still unread
+    assert N.open_arc_words({"noteheads": [head], "slur_states": [(1, "stop")]}) == [E.ARC_KIND_UNREAD_WORD]
+
+
+def test_kind_unread_runs_are_not_this_rule_s():
+    """Bassoons p3 bar 67: `step_between`, both ends bound, kind unread -- 2.343 r2 marks it already; rule 2 leaves it alone."""
+    r = _run("glyph/3/1/2/2/1")
+    assert r.get("kind_unread") and N.open_runs([r]) == []
+
+
+def test_unwitnessed_run_is_never_marked():
+    r = dict(_run("glyph/3/1/4/10/1"), witnesses=[])
+    assert N.open_runs([r]) == []
