@@ -1,4 +1,4 @@
-"""ROADMAP 2.594 round 3 -- on the stem side an arc ends at its note's stem, whoever witnessed it (`OMR_ARC_END_AT_ITS_STEM`, default OFF). STAGED ADJUDICATE.
+"""ROADMAP 2.594 round 3 -- on the stem side an arc ends at its note's stem, whoever witnessed it (`OMR_ARC_END_AT_ITS_STEM`, default ON since 2026-12-17). STAGED ADJUDICATE.
 
 Real cases: the binder's own inputs captured from the round-3 re-adjudication of the saved Litolff pp 2-3 and Brahms p1 records
 (`data_arc_end_at_its_stem_2594.json.gz`: heads with ADJUDICATE's `usable`, stem tips, unread ink, the facing ends, the run's curve).
@@ -50,11 +50,12 @@ def _end(b, s):
     return e.get("head") or e.get("unbound") or ("edge" if e.get("edge") else None)
 
 
-def test_switch_defaults_off(monkeypatch):
+def test_switch_defaults_on(monkeypatch):
     monkeypatch.delenv(PB.ENV_END_AT_ITS_STEM, raising=False)
-    assert not PB.end_at_its_stem_enabled()
-    monkeypatch.setenv(PB.ENV_END_AT_ITS_STEM, "1")
     assert PB.end_at_its_stem_enabled()
+    for off in ("0", "", "false", "no", "off"):
+        monkeypatch.setenv(PB.ENV_END_AT_ITS_STEM, off)
+        assert not PB.end_at_its_stem_enabled()
 
 
 @pytest.mark.parametrize("key,side,note", [

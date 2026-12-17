@@ -290,8 +290,8 @@ ENV_END_AT_ITS_STEM = "OMR_ARC_END_AT_ITS_STEM"
 
 
 def end_at_its_stem_enabled() -> bool:
-    """`OMR_ARC_END_AT_ITS_STEM` (ROADMAP 2.594 r3), default OFF."""
-    return _on(ENV_END_AT_ITS_STEM)
+    """`OMR_ARC_END_AT_ITS_STEM` (ROADMAP 2.594 r3), default ON (deny-list; landed 2026-12-17): off only when set to 0 / empty / false / no / off."""
+    return os.environ.get(ENV_END_AT_ITS_STEM, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def far_end_by_ink() -> bool:

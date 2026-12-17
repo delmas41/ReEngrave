@@ -3,7 +3,7 @@ decided here. Callers: `export._place_fermatas`, `export._place_arcs` and the tw
 of this. Registered in `reach.STAGE_OF_FILE` as EXPORT.
 
 The owner (2026-10-12): *"I don't want any hidden. I can't fix those."*; (2026-12-16): *"we end up reading a lot more and dropping them later than
-we first assume."* Each rule below is ONE switch, default OFF (allow-list: only "1"/"true"/"yes"/"on" turn it on), and each says what the mark IS
+we first assume."* Each rule below is ONE switch, default ON since 2026-12-17 (deny-list: only "0"/""/"false"/"no"/"off" turn it off), and each says what the mark IS
 and what the RECORD decided -- no number, no plate.
 
 RULE 1 -- `OMR_NOT_DROPPED_FERMATA_ON_ITS_MARK` (a GAP, connected): a fermata hangs over ONE printed mark. Where ADJUDICATE gave the pause to a box
@@ -47,16 +47,17 @@ _SAME_MARK_REFUSALS = ("notehead_is_a_duplicate_box", "claimed_by:rest", "claime
 
 
 def _on(name: str) -> bool:
-    return os.environ.get(name, "").strip().lower() in ("1", "true", "yes", "on")
+    """Default ON (landed 2026-12-17): off only when set to 0 / empty / false / no / off."""
+    return os.environ.get(name, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def fermata_on_its_mark_enabled() -> bool:
-    """`OMR_NOT_DROPPED_FERMATA_ON_ITS_MARK` (ROADMAP 2.594 rule 1), default OFF (allow-list). EXPORT only."""
+    """`OMR_NOT_DROPPED_FERMATA_ON_ITS_MARK` (ROADMAP 2.594 rule 1), default ON (deny-list; landed 2026-12-17). EXPORT only."""
     return _on(FERMATA_ENV)
 
 
 def fermata_on_the_bar_rest_enabled() -> bool:
-    """`OMR_NOT_DROPPED_FERMATA_ON_THE_BAR_REST` (ROADMAP 2.594 rule 1b), default OFF (allow-list). EXPORT only."""
+    """`OMR_NOT_DROPPED_FERMATA_ON_THE_BAR_REST` (ROADMAP 2.594 rule 1b), default ON (deny-list; landed 2026-12-17). EXPORT only."""
     return _on(FERMATA_BAR_REST_ENV)
 
 
@@ -79,12 +80,12 @@ def decided_bar_rest(rec: Any, mark: str, carriers: Dict[str, Dict[str, Any]]) -
 
 
 def arc_open_marked_enabled() -> bool:
-    """`OMR_NOT_DROPPED_ARC_OPEN_MARKED` (ROADMAP 2.594 rule 2), default OFF (allow-list). EXPORT only."""
+    """`OMR_NOT_DROPPED_ARC_OPEN_MARKED` (ROADMAP 2.594 rule 2), default ON (deny-list; landed 2026-12-17). EXPORT only."""
     return _on(ARC_OPEN_ENV)
 
 
 def arc_both_notes_enabled() -> bool:
-    """`OMR_NOT_DROPPED_ARC_BOTH_NOTES` (ROADMAP 2.594 r3), default OFF (allow-list). EXPORT only; acts only with `OMR_NOT_DROPPED_ARC_OPEN_MARKED`."""
+    """`OMR_NOT_DROPPED_ARC_BOTH_NOTES` (ROADMAP 2.594 r3), default ON (deny-list; landed 2026-12-17). EXPORT only; acts only with `OMR_NOT_DROPPED_ARC_OPEN_MARKED`."""
     return _on(ARC_BOTH_NOTES_ENV)
 
 

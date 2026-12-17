@@ -193,7 +193,10 @@ class _Case(unittest.TestCase):
         # by the one-chord flag.
         names = [ONE_CHORD_ENV, "OMR_CHORD_STEM_COUNT", "OMR_UNSEEN_STEM_IS_A_GUESS",
                  "OMR_WIND_PLAYERS_KEEP_THEIR_LINES", "OMR_WIND_BARS_KEEP_TWO_LINES",
-                 "OMR_CANNOT_TELL_NEVER_OVERTURNS", "OMR_SECOND_TOUCHING_ONE_STEM_ONE_BEAT"]
+                 "OMR_CANNOT_TELL_NEVER_OVERTURNS", "OMR_SECOND_TOUCHING_ONE_STEM_ONE_BEAT",
+                 # ROADMAP 2.594 landed ON 2026-12-17: pinned "0" so the arms differ only by the one-chord flag
+                 "OMR_NOT_DROPPED_FERMATA_ON_ITS_MARK", "OMR_NOT_DROPPED_FERMATA_ON_THE_BAR_REST",
+                 "OMR_NOT_DROPPED_ARC_OPEN_MARKED", "OMR_NOT_DROPPED_ARC_BOTH_NOTES", "OMR_ARC_END_AT_ITS_STEM"]
         olds = {n: os.environ.get(n) for n in names}
         for n in names:
             os.environ[n] = flag if n == ONE_CHORD_ENV else "0"

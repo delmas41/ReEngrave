@@ -23,12 +23,14 @@ def _carriers(*glyphs):
 
 # ── rule 1: a fermata on the written box of its mark ──────────────────────────────────────────────────────────────────────────────────────────
 
-def test_switches_default_off(monkeypatch):
-    for name in (N.FERMATA_ENV, N.ARC_OPEN_ENV):
+def test_switches_default_on(monkeypatch):
+    for name in (N.FERMATA_ENV, N.FERMATA_BAR_REST_ENV, N.ARC_OPEN_ENV, N.ARC_BOTH_NOTES_ENV):
         monkeypatch.delenv(name, raising=False)
-    assert not N.fermata_on_its_mark_enabled() and not N.arc_open_marked_enabled()
-    monkeypatch.setenv(N.FERMATA_ENV, "0")
-    assert not N.fermata_on_its_mark_enabled()
+    assert N.fermata_on_its_mark_enabled() and N.arc_open_marked_enabled()
+    assert N.fermata_on_the_bar_rest_enabled() and N.arc_both_notes_enabled()
+    for off in ("0", "", "false", "no", "off"):
+        monkeypatch.setenv(N.FERMATA_ENV, off)
+        assert not N.fermata_on_its_mark_enabled()
 
 
 def test_horns_bar_24_fermata_decided_on_the_duplicate_box(rec):
@@ -62,7 +64,7 @@ def test_place_fermatas_end_to_end(rec, monkeypatch):
     from types import SimpleNamespace
     det = {"glyph": "glyph/2/0/4/7/5", "category": "notehead"}
     runs = {"s": SimpleNamespace(cells={0: SimpleNamespace(detections=[det])})}
-    monkeypatch.delenv(N.FERMATA_ENV, raising=False)
+    monkeypatch.setenv(N.FERMATA_ENV, "0")          # default ON since 2026-12-17: the OFF arm is set explicitly
     dropped = E._place_fermatas(rec, runs)
     assert dropped.get("fermata_owning_glyph_not_written") and not det.get("fermata")
     monkeypatch.setenv(N.FERMATA_ENV, "1")
@@ -117,7 +119,7 @@ def test_trumpets_bar_24_fermata_over_the_bar_rest(rec, monkeypatch):
     bar_rest = {"glyph": "cell/2/0/5/7", "category": "rest"}
     runs = {"s": SimpleNamespace(cells={7: SimpleNamespace(detections=[bar_rest])})}
     for name in (N.FERMATA_ENV, N.FERMATA_BAR_REST_ENV):
-        monkeypatch.delenv(name, raising=False)
+        monkeypatch.setenv(name, "0")               # default ON since 2026-12-17: the OFF arm is set explicitly
     dropped = E._place_fermatas(rec, runs)
     assert dropped.get("fermata_no_carrier") and not bar_rest.get("fermata")
     monkeypatch.setenv(N.FERMATA_BAR_REST_ENV, "1")
@@ -178,11 +180,11 @@ def _flutes_46(right_bound: bool):
             "left": left, "right": right, "unbound": unb}
 
 
-def test_both_notes_switch_defaults_off(monkeypatch):
+def test_both_notes_switch_defaults_on(monkeypatch):
     monkeypatch.delenv(N.ARC_BOTH_NOTES_ENV, raising=False)
-    assert not N.arc_both_notes_enabled()
-    monkeypatch.setenv(N.ARC_BOTH_NOTES_ENV, "1")
     assert N.arc_both_notes_enabled()
+    monkeypatch.setenv(N.ARC_BOTH_NOTES_ENV, "0")
+    assert not N.arc_both_notes_enabled()
 
 
 def test_flutes_46_with_one_end_bound_the_open_ends_note_keeps_its_mark():
