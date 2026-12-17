@@ -986,10 +986,53 @@ def _clef_changes_by_bar(rec: Any, staff_key: str) -> Dict[int, str]:
             # row's `cell` is the bar its claimed ink's left edge falls in (`gather`, `cell_at(area[0])`, against the staff's barlines) --
             # never a bar chosen by which heads were pitched from it (Brahms p1 Bassoon bar 19: two barline boxes that are no notes had
             # carried the clef into its own bar; with their positions refused it moved to bar 20)
-            out[k] = str(kind)
+            # r7: and at its place AMONG the bar's marks (`ink_left_of_clef`, filed at GATHER from each mark's own ink): marks left of its ink keep
+            # the old clef -- the clef is written after the last of them (`_clef_mid_bars`) and governs whole bars from the next one
+            if d.get("ink_left_of_clef"):
+                out[k + 1] = str(kind)
+            else:
+                out[k] = str(kind)
             continue
         out[k if k in cited.get(o.get("id"), set()) else k + 1] = str(kind)
     return out
+
+
+def _clef_mid_bars(rec: Any, staff_key: str) -> Dict[int, Tuple[str, List[str]]]:
+    """ROADMAP 2.593 r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF): `{bar: (kind, marks left of its ink)}` for each READ clef change printed
+    after some mark of its own bar -- as a musician reads it, a clef before a barline announces the NEXT bar's notes and one inside a bar the notes
+    after it; the marks before it keep the old clef. The marks are those whose own ink stands left of the clef's ink (GATHER `ink_left_of_clef`)."""
+    from . import clef_pagewide as _CP
+    if not clef_bar_from_ink_enabled() or not _CP.carry_enabled():
+        return {}
+    out: Dict[int, Tuple[str, List[str]]] = {}
+    for o in rec.obs(Q.CLAIMED_AREA, staff_key):
+        d = o.get("detail") or {}
+        if d.get("source") != _CP.SOURCE or not d.get("change") or not d.get("kind") or not d.get("ink_left_of_clef"):
+            continue
+        out[int(d.get("cell") or 0)] = (str(d["kind"]), [str(x) for x in d["ink_left_of_clef"]])
+    return out
+
+
+def _event_marks(ev: Dict[str, Any]) -> set:
+    keys = {str(h.get("glyph")) for h in (ev.get("noteheads") or ()) if h.get("glyph")}
+    for g in (ev.get("glyph"), (ev.get("rest") or {}).get("glyph")):
+        if g:
+            keys.add(str(g))
+    return keys
+
+
+def mark_clef_after(events: Sequence[Dict[str, Any]], mid: Optional[Tuple[str, List[str]]]) -> bool:
+    """ROADMAP 2.593 r7: put a mid-bar clef change on the LAST event (in the bar's time order) holding a mark whose ink stands left of the clef's
+    ink (`ev["clef_after"]`); both renderers write the clef right after that event. False where no written event holds such a mark."""
+    if not mid:
+        return False
+    left = set(mid[1])
+    hit = [ev for ev in events if _event_marks(ev) & left]
+    if not hit:
+        return False
+    last = max(hit, key=lambda ev: float(ev.get("x_position") or 0.0))
+    last["clef_after"] = mid[0]
+    return True
 
 
 #: ROADMAP 2.593 r6: the clef change's bar from its own ink (built OFF; `1`/`true`/`yes`/`on` turns it on)
@@ -1113,6 +1156,8 @@ class StaffRun:
     #: ROADMAP 2.251 step 2 (flag `OMR_CLEF_CARRY`): bar index -> the clef READ inside this staff that is in force from that bar on
     #: (the clef change written where it is printed; empty with the flag off or no change on the staff).
     clef_from_bar: Dict[int, str] = field(default_factory=dict)
+    #: ROADMAP 2.593 r7: `{bar: (kind, marks left of its ink)}` -- a clef change written after the last of those marks (`_clef_mid_bars`)
+    clef_mid_bar: Dict[int, Tuple[str, List[str]]] = field(default_factory=dict)
     #: ROADMAP 2.481: the header clef rests on priors only (no clef mark read; `adjudicators.clef.CLEF_UNSEEN_REASON`,
     #: filed only with `OMR_CLEF_UNSEEN_GUESS` on) -- written as it was, in blue, with a blue "clef" over the run's first bar.
     clef_unseen: bool = False
@@ -1434,6 +1479,7 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
         run.clef = rec.value(Q.CLEF, key)
         run.clef_unseen = clef_unseen(rec, key)
         run.clef_from_bar = _clef_changes_by_bar(rec, key)
+        run.clef_mid_bar = _clef_mid_bars(rec, key)          # ROADMAP 2.593 r7
         ks = rec.value(Q.KEY_SIGNATURE, key)
         run.fifths = int(ks) if isinstance(ks, int) else None
         run.key_from_bar, run.key_mark_from_bar = _key_changes_by_bar(rec, run)
@@ -7833,6 +7879,7 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
             # ⚠️⚠️ ROADMAP 2.98: A LONE WHOLE REST IS THE BAR, sized by the
             # meter the FILE has in force (`judged`), meter verdict or not.
             # See `_lone_whole_rest_is_the_bar` for why this is EXPORT's.
+            _clef_mid = (run.clef_mid_bar or {}).get(i)          # ROADMAP 2.593 r7
             if events:
                 _sized = _lone_whole_rest_is_the_bar(
                     events, meter if meter is not None else in_force)
@@ -7841,6 +7888,7 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                     counters["measure_rests_sized_by_the_file_meter"] += 1
                     counters["measure_rests_sized_by_a_carried_meter"] += (
                         1 if meter is None else 0)
+            _clef_mid_events = events if (_clef_mid and events and mark_clef_after(events, _clef_mid)) else None     # ROADMAP 2.593 r7
             # ⚠️⚠️ ROADMAP 2.8, AND IT IS DECIDED BEFORE ANYTHING IS WRITTEN.
             # A held-out bar takes `_mxl_empty_measure`, which writes the
             # bar's directions itself — so the test cannot sit after the
@@ -8366,6 +8414,9 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                                 counters["dropped_head_spots_marked"] += 1
                         lines.extend(_measure_xml(rec, run, i, events, divisions,
                                                   counters, split=split))
+            if _clef_mid_events is not None and any(e.get("clef_after_written") for e in _clef_mid_events):
+                prev["clef"] = _clef_mid[0]           # ROADMAP 2.593 r7: written after its marks in this bar; the next bar needs no clef of its own
+                counters["clefs_written_at_their_ink"] += 1
             lines.extend(_bl_right)
             lines.append("    </measure>")
     one_chord.bar_declines(False)
@@ -10859,6 +10910,8 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
             # a second spelling of it would be a rule nothing forces to agree
             # with the file it is judging.
             units += _event_units(ev, divisions)
+            if ev.get("clef_after"):
+                out.append(_legacy._mxl_attributes_block(ev["clef_after"], None, None, divisions, "      ", include_divisions=False)); ev["clef_after_written"] = True   # ROADMAP 2.593 r7
             continue
         heads = ev.get("noteheads") or []
         if ev.get("unread_mate_beside"):
@@ -11136,6 +11189,9 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
         for _number, _kind in (ev.get("wedge_states") or ()):
             if _kind == "stop":
                 out.append(_legacy._mxl_wedge(_number, _kind, "      "))
+        if ev.get("clef_after"):
+            # ROADMAP 2.593 r7: the clef change printed after this event's ink -- the notes before keep the old clef, those after take the new
+            out.append(_legacy._mxl_attributes_block(ev["clef_after"], None, None, divisions, "      ", include_divisions=False)); ev["clef_after_written"] = True
     return out, units
 
 

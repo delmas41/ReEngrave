@@ -126,3 +126,122 @@ class ClefChangeBarFromItsInk(unittest.TestCase):
 
     def test_on_each_clef_stands_in_the_bar_of_its_own_ink(self):
         self.assertEqual(self._bars(True), {3: "tenor", 4: "bass"})
+
+
+class ClefAtItsInkInTheBar(unittest.TestCase):
+    """r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF; GATHER files which marks of the clef's bar stand LEFT of its own ink, EXPORT writes the
+    clef after the last of them). Real rows of Litolff p2 Bassoons (staff/2/1/3, the round-7 ON record): a tenor clef claimed at the end of bar 35
+    (cell 1, a whole-bar rest before it) and a bass clef at the end of bar 37 (cell 3). A clef before a barline announces the next bar: the
+    marks before it keep the old clef, the next bar starts in the new one, no pitch moves."""
+    ROWS = [{"id": "obs:tenor", "value": [706.6, 2536.3, 754.0, 2608.7],
+             "detail": {"source": "clef_pagewide", "cell": 1, "change": True, "kind": "tenor", "family": "C", "line": 4,
+                        "ink_left_of_clef": ["glyph/2/1/3/1/0", "glyph/2/1/3/1/4"], "ink_right_of_clef": ["glyph/2/1/3/1/1", "glyph/2/1/3/1/2"]}},
+            {"id": "obs:bass", "value": [972.2, 2558.7, 1017.8, 2601.0],
+             "detail": {"source": "clef_pagewide", "cell": 3, "change": True, "kind": "bass", "family": "F", "line": 4,
+                        "ink_left_of_clef": ["glyph/2/1/3/3/0", "glyph/2/1/3/3/1", "glyph/2/1/3/3/2", "glyph/2/1/3/3/4", "glyph/2/1/3/3/5"],
+                        "ink_right_of_clef": []}}]
+
+    def _env(self, on):
+        import os
+        from tools.omr.staged import export as E
+        self._old = os.environ.get(E.CLEF_BAR_FROM_INK_ENV)
+        os.environ[E.CLEF_BAR_FROM_INK_ENV] = "1" if on else "0"
+
+    def tearDown(self):
+        import os
+        from tools.omr.staged import export as E
+        if self._old is None:
+            os.environ.pop(E.CLEF_BAR_FROM_INK_ENV, None)
+        else:
+            os.environ[E.CLEF_BAR_FROM_INK_ENV] = self._old
+
+    def _rec(self):
+        rows = self.ROWS
+
+        class R:
+            def obs(self, q, key):
+                return list(rows) if key == "staff/2/1/3" else []
+
+            def verdicts_of(self, q):
+                return []
+        return R()
+
+    def test_on_the_next_bar_starts_in_the_new_clef(self):
+        from tools.omr.staged import export as E
+        self._env(True)
+        self.assertEqual(E._clef_changes_by_bar(self._rec(), "staff/2/1/3"), {2: "tenor", 4: "bass"})
+        mid = E._clef_mid_bars(self._rec(), "staff/2/1/3")
+        self.assertEqual(sorted(mid), [1, 3])
+        self.assertEqual(mid[1][0], "tenor")
+
+    def test_on_written_after_the_whole_bar_rest_of_bar_35(self):
+        import collections
+        from tools.omr.staged import export as E
+        self._env(True)
+        rest = {"kind": "rest", "rest": {"glyph": "glyph/2/1/3/1/0"}, "x_position": 40.0, "duration_beats": 2.0, "duration_type": "half",
+                "measure_rest": True}
+        self.assertTrue(E.mark_clef_after([rest], E._clef_mid_bars(self._rec(), "staff/2/1/3")[1]))
+        out, _ = E._measure_events_xml([rest], 4, collections.Counter())
+        text = "\n".join(out)
+        self.assertLess(text.index("<rest"), text.index("<clef>"))              # after the rest: bar 35 itself keeps the old clef
+        self.assertIn("<sign>C</sign>", text)
+        self.assertIn("<line>4</line>", text)
+
+    def test_off_unchanged(self):
+        from tools.omr.staged import export as E
+        self._env(False)
+        self.assertEqual(E._clef_mid_bars(self._rec(), "staff/2/1/3"), {})
+        self.assertEqual(E._clef_changes_by_bar(self._rec(), "staff/2/1/3"), {2: "tenor", 4: "bass"})   # no head cites them: the next bar, as before
+
+
+class ClefAtItsInkInTheBarBrahms(unittest.TestCase):
+    """r7, the second publisher: the real rows of Brahms p1 Bassoon (staff/1/1/3, the round-7 ON record). The tenor clef stands INSIDE bar 18
+    (cell 3): five heads left of its ink (Ab3 G3 Ab3 Ab3 G3), the Ab4 right of it; the bass clef stands at the end of bar 19 (cell 4, Sean: the
+    clef is in bar 19), every head of the bar left of it. Heads are the real glyph ids with their cell-local x."""
+    ROWS = [{"id": "obs:094303", "value": [3240.0, 4894.0, 3314.0, 5017.0],
+             "detail": {"source": "clef_pagewide", "cell": 3, "change": True, "kind": "tenor", "family": "C", "line": 4,
+                        "ink_left_of_clef": ["glyph/1/1/3/3/1", "glyph/1/1/3/3/3", "glyph/1/1/3/3/6", "glyph/1/1/3/3/10", "glyph/1/1/3/3/12"],
+                        "ink_right_of_clef": ["glyph/1/1/3/3/2"]}},
+            {"id": "obs:094307", "value": [3917.0, 4928.0, 3986.4, 5004.0],
+             "detail": {"source": "clef_pagewide", "cell": 4, "change": True, "kind": "bass", "family": "F", "line": 4,
+                        "ink_left_of_clef": ["glyph/1/1/3/4/0", "glyph/1/1/3/4/1", "glyph/1/1/3/4/2", "glyph/1/1/3/4/3", "glyph/1/1/3/4/6",
+                                             "glyph/1/1/3/4/9"],
+                        "ink_right_of_clef": ["glyph/1/1/3/4/11"]}}]
+    HEADS_18 = [("glyph/1/1/3/3/1", 155), ("glyph/1/1/3/3/10", 403), ("glyph/1/1/3/3/6", 671), ("glyph/1/1/3/3/3", 1009),
+                ("glyph/1/1/3/3/12", 1253), ("glyph/1/1/3/3/2", 1699)]
+
+    def _rec(self):
+        rows = self.ROWS
+
+        class R:
+            def obs(self, q, key):
+                return list(rows) if key == "staff/1/1/3" else []
+
+            def verdicts_of(self, q):
+                return []
+        return R()
+
+    @staticmethod
+    def _events(heads):
+        return [{"kind": "note", "noteheads": [{"glyph": g}], "x_position": float(x)} for g, x in heads]
+
+    def test_on_the_next_bar_starts_in_the_new_clef(self):
+        from tools.omr.staged import export as E
+        self._env(True)
+        self.assertEqual(E._clef_changes_by_bar(self._rec(), "staff/1/1/3"), {4: "tenor", 5: "bass"})
+        self.assertEqual(sorted(E._clef_mid_bars(self._rec(), "staff/1/1/3")), [3, 4])
+
+    _env = ClefAtItsInkInTheBar._env
+    tearDown = ClefAtItsInkInTheBar.tearDown
+
+    def test_on_bar_18_tenor_clef_before_the_ab4(self):
+        from tools.omr.staged import export as E
+        self._env(True)
+        evs = self._events(self.HEADS_18)
+        self.assertTrue(E.mark_clef_after(evs, E._clef_mid_bars(self._rec(), "staff/1/1/3")[3]))
+        self.assertEqual([e.get("clef_after") for e in evs], [None, None, None, None, "tenor", None])
+
+    def test_off_unchanged(self):
+        from tools.omr.staged import export as E
+        self._env(False)
+        self.assertEqual(E._clef_mid_bars(self._rec(), "staff/1/1/3"), {})
