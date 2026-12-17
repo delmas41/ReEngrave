@@ -245,3 +245,43 @@ apart by number whose LOCAL positions are less than 0.435 space apart are "not s
 and extent positions; 2.593 reads the place from the head's ink, so it is re-measured on those places after 2.593
 lands, never loosened before. 3 have a note not in the file; 2 are never traced (GATHER); 1 two voices.
 NOT CHECKED FOR ANY SWITCH: a third publisher; a gather; the engraved PDF.
+
+## Round 6 (2026-12-17, `origin/lane-2.595` 6a038c412): the third publisher, the one number, the engraved bars -- no rule changed
+CAUSE (the lane's): the third publisher showed two things two plates hid. (1) NONE of the binder rules fired on
+Mozart 40 (Baerenreiter) pp 0-1: the case they were built for -- a slur ending under the stem end of the next
+beamed chord -- does not occur in 15 slur ends looked at; that is Breitkopf's way of slurring over a tie, and
+Baerenreiter's slurs end beside their heads. The rules are shown to STAY QUIET there, not shown to generalize.
+(2) Baerenreiter prints editorial slurs DASHED: a dashed arc is a real printed sign, so "dashed" alone cannot mean
+"unread" -- only the red and the words carry that.
+LESSON: measure on a publisher whose conventions differ before calling a rule general.
+1. MOZART pp 0-1 (cut from the whole-movement record with lane_report's own slicing, 523 MB -> 21 MB; 30 s an
+   arm): all OFF against all ON, ONE arc changes -- `OMR_ARC_UNREAD_KIND_DRAWN`, G5 -> F5 on p1 staff 5, written
+   nothing before, now a red dashed arc with its words (refused as a step apart; the lane's look: a short printed
+   slur over a beamed pair, the mark is right). The other switches change nothing; the binder asked for help at
+   six ends and the where-ink rule bound none.
+2. THE NUMBER ("within a stem's length" = 4.5 spaces): the gap along the stem from the slur end's ink to the
+   head's ink, the end in that head's ink column, on his slurs (Litolff p3, Brahms p1):
+        his note                       n=307  median 0.43  90% 1.98  max 5.94  (2 beyond 4.5)
+        nearest other note, same column n=115  median 0.39  90% 2.56  max 4.66  (1 beyond 4.5)
+   NO EMPTY BAND: distance along the stem does not tell his note from another; the one-column test and the
+   nearest-member choice do that work. The page's own measures (the staff's median stem + 0.5; the staff height)
+   do no better. 4.5 is kept as a bound that only refuses the far tail, with both sides written into its docstring
+   and flags row. The Litolff p2 measure came back empty (not explained). THE COLUMN: the head's position was its
+   INK centre in all 11 bindings; the column's WIDTH is still the box's -- the record keeps a head's ink centre and
+   pixel count, not its ink edges (needs a gather; on the gather list).
+3. ENGRAVED (real LilyPond path, all ON; `out/print/2595-r6/`; looked at by the manager): Brahms p1 bars 10-13 --
+   Flute 11 and Bassoon 11, the slur sits over the tie as in the print, nothing doubled; the Bassoon tie 11 -> 12
+   is drawn red and dashed. Litolff Horns 46-51 -- both ties of the D5/E5 chord cross the page turn 48 -> 49.
+4. THE THREE LEFT: Brahms Violin 12 WAS traced (run 098181; the round-5 search missed it) and is refused -- its
+   left end read as part of another curve (it meets the tie) and its right end at the system's edge. Litolff p3
+   Violin I 66: the tracer never starts (a short slur inside the staff, its ink merged with the top line and the
+   first head). Brahms Flute 12: traced and bound (A-flat5 -> C5), refused at EXPORT because the bar's voice split
+   put its two notes in two voices.
+6. "SLUR WRONG NOTES" with all ON, 10: 2 on his events with only a pitch misread (Litolff p3 Bassoons 77, Viola
+   77); 8 truly on other notes (Litolff p2 Violin I 38, 42; Brahms Oboe 8, Bassoon 12 x2, Bassoon 18, Horn 8,
+   Violin 8) -- bar and beat checked, not voice.
+The all-ON re-run reproduces round 5 exactly (8 slurs, 6 ties, judged unchanged). Check 246; 32 tests pass (the
+lane's). 2.593 had not landed, so the step-apart re-measure was not done.
+THE MANAGER'S READING (OURS): gains on two plates, quiet on a third; nothing here is a general rule yet. What
+main writes WRONG AND PLAIN today is the bigger matter: on his three pages about 19 arcs (slur on other notes 6
+hidden, extra slur 8 hidden, a tie written as a slur 3 hidden, and the two pitch-only). Round 7 takes those.
