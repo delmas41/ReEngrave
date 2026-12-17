@@ -209,6 +209,10 @@ def measure_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str
     fifths = int(a.findtext("key/fifths") or 0)
     ka = key_alters(fifths)
     bar_div = int(round(bar_q * DIV))
+    # a bar in free time holds more than its meter (Sean 2026-12-17, Litolff p9 oboe 268): voice 2 backs up over all
+    # of voice 1, and its whole rest lasts the whole bar
+    bar_div = max([bar_div] + [int(round(sum(e["dur_q"] for e in v_) * DIV)) for v_ in voices
+                               if not (len(v_) == 1 and v_[0]["whole"])])
     for vi, (v, pv) in enumerate(zip(voices, prov)):
         if vi:
             b = ET.SubElement(m, "backup")
@@ -786,6 +790,27 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
         if target is None:
             continue
         col = MINE if src == "mine" else None
+        if k == "fermata2":       # the lower voice's own fermata, drawn under it (Sean, Litolff p9 oboe 268)
+            t2, tgt2, in2 = 0, None, False
+            for el in list(meas):
+                if el.tag == "backup":
+                    if in2:
+                        break
+                    in2, t2 = True, 0
+                    continue
+                if in2 and el.tag == "note" and el.find("chord") is None:
+                    if t2 == q:
+                        tgt2 = el
+                        break
+                    t2 += int(el.findtext("duration") or 0)
+            if tgt2 is not None:
+                nots = tgt2.find("notations")
+                if nots is None:
+                    nots = ET.SubElement(tgt2, "notations")
+                f = ET.SubElement(nots, "fermata", type="inverted")
+                if col:
+                    f.set("color", col)
+            continue
         if k == "fermata":
             nots = target.find("notations")
             if nots is None:
@@ -840,7 +865,7 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
 def is_word_below(k: str) -> bool:
     """A printed word drawn below the staff (cresc., dim., dolce, espr. ...): not a dynamic, fermata, trill, grace,
     rehearsal letter or one of the words printed above."""
-    return bool(k) and k not in DYNAMICS and k not in ("fermata", "tr") and not k.startswith(("rehearsal-", "grace-")) \
+    return bool(k) and k not in DYNAMICS and k not in ("fermata", "fermata2", "tr") and not k.startswith(("rehearsal-", "grace-")) \
         and k.lower().split()[0] not in WORDS_ABOVE
 
 
