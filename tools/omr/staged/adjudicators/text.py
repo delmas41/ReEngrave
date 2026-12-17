@@ -363,6 +363,15 @@ UNREAD_OWN_WORD_X_SHARE = 0.2
 UNREAD_LINE_MIN_WIDTH_LETTERS = 4.0
 
 
+#: ROADMAP 2.588 (flag `OMR_UNREAD_LINE_PRINTED_LETTERS`, default OFF): an unread text line needs `UNREAD_LINE_MIN_LETTERS` PRINTED letters, not detector boxes. Three twin boxes on the one `p` of
+#: Brahms p1 bar 9 (Flute, Oboe) counted as three letters, so that `p` was taken as an unread word and written `A PIZZ.` (blue) from the violins' `A PIZZ.`; the printed `p` was lost.
+UNREAD_LINE_PRINTED_LETTERS_ENV = "OMR_UNREAD_LINE_PRINTED_LETTERS"
+
+
+def unread_line_printed_letters_enabled() -> bool:
+    return os.environ.get(UNREAD_LINE_PRINTED_LETTERS_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+
+
 def _box_share(a: Sequence[float], b: Sequence[float]) -> float:
     """Share of `a`'s area inside `b`."""
     ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
@@ -419,6 +428,10 @@ def unread_text_lines(ev: Evidence, system: Subject) -> List[Dict[str, Any]]:
         ln["letters"] = [r.id for r in inside]
         if len(inside) < UNREAD_LINE_MIN_LETTERS:
             continue
+        if unread_line_printed_letters_enabled():
+            _gm = _same_ink_groups(inside)
+            if len({frozenset(g.id for g in (_gm.get(r.id) or [r])) for r in inside}) < UNREAD_LINE_MIN_LETTERS:
+                continue                    # one printed letter boxed several times (twin boxes) is one letter, and one lone letter is a dynamic
         _widths = sorted(b[2] - b[0] for r, b in letters if r in inside)
         if (ln["box"][2] - ln["box"][0]) < UNREAD_LINE_MIN_WIDTH_LETTERS * _widths[len(_widths) // 2]:
             continue
