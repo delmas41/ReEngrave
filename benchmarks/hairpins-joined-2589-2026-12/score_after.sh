@@ -1,7 +1,7 @@
 #!/bin/zsh
 # 2.589 r2: when this lane's small gather says DONE, score OFF vs ON with the shared commands into r2/RESULT.txt.
 S=/private/tmp/claude-501/s/939606582134/scratchpad/l2589/r2
-until grep -q "DONE" $S/SUMMARY.txt 2>/dev/null; do sleep 60; done
+until [ "$(grep -c DONE $S/SUMMARY.txt 2>/dev/null)" = "2" ]; do sleep 60; done
 cd /Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-a59c7d1f19ab8a823
 {
   for p in 2 3; do python3 -m tools.omr.staged.bar_truth compare --plate litolff --page $p $S/off/litolff.off.musicxml $S/on/litolff.on.musicxml; done

@@ -8,7 +8,7 @@ summary = SC / "SUMMARY.txt"
 def log(s):
     with open(summary, "a") as f: f.write(time.strftime("%H:%M:%S ") + s + "\n")
 for plate, gpages, cpages in PLAN:
-    for arm in ("off", "on"):
+    for arm in [a for a in ("off", "on") if a == os.environ.get("ONLY_ARM", a)]:
         work = SC / arm; work.mkdir(parents=True, exist_ok=True)
         env0 = {k: v for k, v in os.environ.items() if k not in FLAGS}
         env0["OMR_SURYA_KEEP_ALIVE"] = "0"
