@@ -35,3 +35,21 @@ SMALL AND HELD, NOT LANDED: the brief's bar was 3 rests on the judged places; (c
 the movement). The lane was sized on 2.583's group 6 (about 22 length items hanging on a rest missing at a bar's
 start); one of them moved. Where the others are first lost was asked of the lane afterwards (see below when filed).
 The flag's name describes (b), which was removed; rename before any landing.
+
+## Follow-up: where the other ten Litolff bar-start rests on pp 2-3 are first lost (the lane, from files on disk, nothing new run)
+Of 2.583's 11 group-6 rests, the pipeline with (c) reads one (2/0/1/5). The other ten:
+- NEVER A CANDIDATE, 7: the rest's ink TOUCHES another mark printed at the same beat and is read as one piece --
+  bar 18 on Flutes, Oboes and Cellos & Basses (2/0/0/1, 2/0/1/1, 2/0/10/1: the rest stands on the `p` the system
+  prints there; boxed as a double sharp / dynamic / accidentals); Bassoons 37 (2/1/3/3: a quarter rest split and
+  joined to the clef that follows); Trumpets 46, Clarinets 68 and 70 (2/1/5/12, 3/1/1/3, 3/1/1/5: only ledger-line
+  boxes and an arriving tie at the bar's start; NOT confirmed, needs three crops).
+- LOST OUTSIDE THE REST READER, 3: Cellos & Basses 82 (3/1/7/17: boxed an arpeggio, the guard 2.585 would not
+  relax); Oboes 21 (2/0/1/4: the rest IS read; the chord beside it is valued a half for a quarter, so the rest has
+  no room -- 2.583 group 5); Clarinets 32 (2/0/2/15: the rest IS read; a false whole rest in the same bar makes it
+  overfull and red).
+WHAT THEY SHARE (the lane): the place -- the first beat, where entry dynamics and clefs are printed -- and the
+mechanism -- touching ink read as one piece. The unboxed-rest reader starts from connected ink pieces, so a rest
+that touches a neighbour is never measured; (c) only separates pieces that sit close. A fix would separate by
+stroke, not by piece (the page stroke map already does).
+MANAGER (OURS): this is the same wall as the touching heads (Litolff MERGES: an ink component is not a mark), met
+from the rest's side. Not opened as a lane: 7 rests, 3 of them one bar.
