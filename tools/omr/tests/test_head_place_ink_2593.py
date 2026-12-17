@@ -61,12 +61,22 @@ class HeadPlaceFromInk(unittest.TestCase):
         self.assertEqual(r["place"], m["truth"])
 
     def test_r2_two_readings_fit_carry_both_as_candidates(self):
-        # Brahms p1 Bassoon bar 8: the upper head's ink fits on line 0 and in the space above it; the lower head is on line 2 in both
-        r, m, _ = _read("two_readings_bassoon8")
-        self.assertIsNone(r["place"])
-        self.assertEqual(r["agree"][1], m["truth"][1])
-        self.assertIn(m["truth"][0], r["candidates"][0])
-        self.assertEqual(len(r["candidates"][0]), 2)
+        # Brahms p1 Bassoon bar 8: without the between-heads check the upper head's ink fits on line 0 and in the space above it (the lower
+        # head is on line 2 in both) -> both carried as candidates; round 3: the paper between the heads is solid ink under the "space above"
+        # reading -> one reading, Sean's
+        old = H.GAP_BAND_CHECK
+        try:
+            H.GAP_BAND_CHECK = False
+            r, m, _ = _read("two_readings_bassoon8")
+            self.assertIsNone(r["place"])
+            self.assertEqual(r["agree"][1], m["truth"][1])
+            self.assertIn(m["truth"][0], r["candidates"][0])
+            self.assertEqual(len(r["candidates"][0]), 2)
+            H.GAP_BAND_CHECK = True
+            r, m, _ = _read("two_readings_bassoon8")
+            self.assertEqual(r["place"], m["truth"])
+        finally:
+            H.GAP_BAND_CHECK = old
 
     def test_r2_a_box_over_two_heads_identifies_neither(self):
         # Litolff p2 Violin I bar 20: a detector box 3.4 spaces tall over this head and the next; round 1 took it as a second head of the
@@ -146,9 +156,14 @@ class HeadPlaceFromInk(unittest.TestCase):
         self.assertEqual((r1["place"] or r1.get("agree")), (r0["place"] or r0.get("agree")))
 
     def test_r3_two_readings_ordered_by_the_inks_margin_never_the_box(self):
-        r, m, _ = _read("two_readings_bassoon8")
-        self.assertEqual(len(r["candidate_margins"][0]), len(r["candidates"][0]))
-        self.assertEqual(r["candidate_margins"][0], sorted(r["candidate_margins"][0], reverse=True))
+        old = H.GAP_BAND_CHECK
+        try:
+            H.GAP_BAND_CHECK = False
+            r, m, _ = _read("two_readings_bassoon8")
+            self.assertEqual(len(r["candidate_margins"][0]), len(r["candidates"][0]))
+            self.assertEqual(r["candidate_margins"][0], sorted(r["candidate_margins"][0], reverse=True))
+        finally:
+            H.GAP_BAND_CHECK = old
 
     def test_flag_built_off(self):
         old = os.environ.pop(H.ENV, None)

@@ -6,8 +6,13 @@ INK={}
 def ink(plate,page):
     k=(plate,page)
     if k not in INK:
+        if os.environ.get('INK','pipeline')=='pipeline':
+            # round 3: the PIPELINE's own page binary as prepare_pages makes it (micro/dumpraster.py writes it); the Sauvola-on-rgb raster
+            # below differs from it on ~6% of the ink pixels, and the wired reader read 6 judged heads unlike the harness because of it
+            INK[k]=np.load(os.environ.get('RASTER_DIR','/private/tmp/claude-501/s/939606582134/scratchpad/rasters')+f'/{plate}_{page}.npy')
+            return INK[k]
         a=np.load(D+f'rgb_{plate}_{page}.npy')
-        if os.environ.get('INK','sauvola')=='sauvola':
+        if os.environ.get('INK')=='sauvola':
             # the pipeline's own page binary (preprocessing.binarize: Sauvola 25 / 0.2), the raster GATHER's reader sees
             import sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')))
             from tools.omr.preprocessing import binarize

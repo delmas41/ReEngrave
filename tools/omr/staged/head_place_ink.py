@@ -49,6 +49,10 @@ HOLE_ACROSS_LINE_MAX = 1.0
 #: median 0.07, q95 0.27; a hole half cut by a line sits about half a step off -- Clarinets bar 50's G4 hole at 5.53, the head on line 6)
 HOLE_IN_SPACE_SPACES = 0.35
 OWN_ROWS_KEPT = True
+GAP_BAND_CHECK = True
+GAP_BAND_INSET = 0.25
+#: both sides measured on judged columns (micro/gapband.py, round 3): the true reading's band 0 to 0.25, the other fitting readings' 1.0
+GAP_BAND_MAX = 0.5
 EDGE_JOINED = True
 #: a row of the column this empty is white paper between two marks (share of the column's columns inked)
 EDGE_WHITE_ROW = 0.05
@@ -322,7 +326,7 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
     out_depth={}
     for l in range(-2,11,2):
         for side in (-1,1): out_depth[(l,side)]=dep(l,side)[0]
-    results=[]
+    results=[]; bands={}
     def readings(min_gap):
         for P in itertools.product(*cands):
             order=np.argsort(seedpos); Ps=[P[i] for i in order]
@@ -382,6 +386,17 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
                     ym=y_of(p); km=int(round(ym))-ya
                     if not any(0<=kk<len(ys) and holerow(kk) for kk in range(km-int(0.2*sp),km+int(0.2*sp)+1)):
                         verdict='no'; why.append(f'space {p}: hollow head shows no hole in its space')
+        # round 3: between two heads of a reading a fourth or more apart, the paper shows between them: a head-wide band of solid ink
+        # where the reading puts no head is a head it moved (Brahms Bassoon / Viola bar 8, Litolff Horns bars 35 and 43: a head on the top
+        # line read as above it). Never on a line's own rows. Black heads only: a hollow head's witness is its hole (checked below: no hole
+        # inside the reading's span without a head), and a band between hollow heads is as often a tie or a slur passing.
+        if GAP_BAND_CHECK and not hollow:
+            for p,q in zip(Ps,Ps[1:]):
+                if q-p<3: continue
+                ks=[k for k in range(int(np.ceil(y_of(p+1+GAP_BAND_INSET)))-ya,int(np.floor(y_of(q-1-GAP_BAND_INSET)))-ya+1) if 0<=k<len(ys) and not isline[k]]
+                if ks:
+                    share=sum(1 for k in ks if frac[k]>=0.5 and extent(k)>=0.6)/len(ks); bands[(tuple(Ps),p,q)]=round(share,3)
+                    if share>=GAP_BAND_MAX: verdict='no'; why.append(f'between {p} and {q}: a head-wide band of ink ({share:.2f}) where the reading puts no head')
         if hollow and holes and verdict!='no':
             # every head of the reading has its hole at its step, and no hole inside the reading's span is left without a head
             for p in Ps:
@@ -393,7 +408,7 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
     fits=[r for r in results if r[1]=='fits']; unsure=[r for r in results if r[1]=='unsure']
     # how close the column came: the best reading's signed margin in sp (>= 0: every check of it cleared its cut-off)
     margin=round(float(max(r[3] for r in results)),3) if results else None
-    out={'margin':margin,'holes':[round(float(h),2) for h in holes],'depth':out_depth,'seedpos':[round(v,2) for v in seedpos],'hyp':[(r[0],r[1],r[2][:2]) for r in results]}
+    out={'gap_bands':bands,'margin':margin,'holes':[round(float(h),2) for h in holes],'depth':out_depth,'seedpos':[round(v,2) for v in seedpos],'hyp':[(r[0],r[1],r[2][:2]) for r in results]}
     if len(fits)==1 and not unsure:
         out['place']=list(fits[0][0]); out['why']='one reading fits'
     elif len(fits)==1:
