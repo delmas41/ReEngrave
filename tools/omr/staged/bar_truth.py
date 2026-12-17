@@ -1012,9 +1012,11 @@ def score_marks(truth: List[str], got: List[str], page: int, pl: dict, out: List
             return "%s #%d" % (name, same.get(name, 0) + seen[(name, side)] - 1)
 
         while unk and tl:
-            unk.pop(0)
+            # ROADMAP 2.594 r3: a dynamic the file wrote BLUE as `dyn.` with its candidates (a narrowed dynamic, `export._dynamic_guess`) is SEEN
+            # blue, never hidden (Litolff p2 Violin II bar 26 p); a red `slur?` word is unchanged
+            u_ = unk.pop(0)
             t_ = tl.pop(0)
-            out.append(_item("mark:" + kind, page, pl, sub_of(t_, "t"), "unread", None, t_, "", bar))
+            out.append(_item("mark:" + kind, page, pl, sub_of(t_, "t"), "unread", "blue" if u_ == "dyn?" else None, t_, "", bar))
         for g_ in unk:
             if g_ == "dyn?":
                 out.append(_item("mark:" + kind, page, pl, "unnamed dynamic", "wrong", "blue", "none", "an unnamed dynamic", bar))
