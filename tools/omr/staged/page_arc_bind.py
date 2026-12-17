@@ -176,6 +176,15 @@ def stacked_apart(a_pts: Sequence[Sequence[float]], b_pts: Sequence[Sequence[flo
 #: claimed head, stands inside exactly one usable head of the staff. NEVER: an end whose ink stops on blank paper or at another curve (inside no head stays open);
 #: an end inside two heads (no choice); the system's edge; both ends of one curve on one head.
 ENV_WHERE_INK_ENDS = "OMR_ARC_END_WHERE_ITS_INK_ENDS"
+#: ROADMAP 2.595 r4: the other end counts as sure when its second-nearest note stands at least this much farther (OURS, one case: Oboes 49 -0.076)
+WHERE_OTHER_END_SURE_SPACES = 0.25
+def other_end_unsure(o: Dict[str, Any]) -> bool:
+    """ROADMAP 2.595 r4: the other end of a curve is unsure -- bound to a note whose second-nearest stands within `WHERE_OTHER_END_SURE_SPACES` of it
+    (two chord members equally near), and neither the side-and-height rule nor the ink's own end chose it."""
+    m = (o.get("second") or {}).get("margin_spaces")
+    return bool(o.get("head")) and not o.get("by_height") and not o.get("where_ink_ends") and m is not None and float(m) < WHERE_OTHER_END_SURE_SPACES
+
+
 WHERE_INK_ENDS_ASKS = ("continues_in_another_curve", "unread_ink_at_end", "two_columns_at_end", "end_far_beyond_head")
 
 
@@ -203,6 +212,67 @@ ENV_TWO_RUNS_ONE_PAIR_MARKED = "OMR_ARC_TWO_RUNS_ONE_PAIR_MARKED"
 def two_runs_one_pair_marked_enabled() -> bool:
     """`OMR_ARC_TWO_RUNS_ONE_PAIR_MARKED` (ROADMAP 2.595 r3), default OFF: on only for 1/true/yes/on."""
     return os.environ.get(ENV_TWO_RUNS_ONE_PAIR_MARKED, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+# ── ROADMAP 2.595 r4 group 1: AN ARC THAT RUNS OFF A SYSTEM ENDS AT THE FIRST NOTE OF ITS STAFF ON THE NEXT ──────────────────────────────────────────
+#
+# Page fact (docs/page-facts.md, arcs across a break): an arc that runs off one system is ONE arc in two pieces; the second picks up before the first
+# note of the same instrument's staff on the next system. The pickup piece is often printed and not traced (2.422, 2.493): EXPORT's join then finds
+# `no_pickup` and writes nothing. This rule: the leaving piece, bound to its system's LAST note of its voice, ends at the FIRST note of the same voice
+# of the same part on the next system (a chord member by its rank by height). Both notes one pitch at one staff place: a TIE, written plain. Two
+# pitches: on Sean's three pages every such case was his TIE with one of the two notes read at the wrong pitch (r4 measure: 0 right of 4 as a slur),
+# so it is drawn as an arc whose kind is unread (dashed, unread red, the words) -- never a plain slur and never a guessed tie.
+# NEVER: an arc that ends at a note inside its system (not the system's last note of its voice); a staff of another instrument (the part decides);
+# a next system whose first bar has no note of the voice, or a rest before it; a chord member the heights do not name.
+ENV_EDGE_TO_NEXT_FIRST_NOTE = "OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE"
+
+
+def edge_to_next_first_note_enabled() -> bool:
+    """`OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE` (ROADMAP 2.595 r4), default OFF: on only for 1/true/yes/on."""
+    return os.environ.get(ENV_EDGE_TO_NEXT_FIRST_NOTE, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def edge_to_first_note(leave: Dict[str, Any], leave_chord: Sequence[Dict[str, Any]], next_chord: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """ROADMAP 2.595 r4 (the rule above): which first note of the next system a leaving arc ends at, and its kind. Each note is
+    `{"key", "pos", "pitch"}` (`pos`: the head's rounded staff place, read from its ink by the place reader; `pitch`: the written pitch).
+    `leave_chord`: the notes of the leaving note's chord (itself included); `next_chord`: the first notes of the same voice on the next system.
+    Returns `{"to": key, "kind": "tie"}` (one pitch at one place), `{"to": key, "kind": "unread"}` (two pitches: drawn, its kind unread) or
+    `{"refused": why}`."""
+    if not next_chord:
+        return {"refused": "no_first_note"}
+    if any(n.get("pos") is None for n in list(leave_chord) + list(next_chord)):
+        return {"refused": "place_unread"}
+    a = sorted(leave_chord, key=lambda n: (-float(n["pos"]), str(n["key"])))
+    b = sorted(next_chord, key=lambda n: (-float(n["pos"]), str(n["key"])))
+    keys = [str(n["key"]) for n in a]
+    if str(leave["key"]) not in keys:
+        return {"refused": "not_in_its_chord"}
+    if len(a) == len(b):
+        tgt = b[keys.index(str(leave["key"]))]
+    elif len(b) == 1:
+        tgt = b[0]
+    else:
+        same = [n for n in b if n.get("pitch") and n.get("pitch") == leave.get("pitch") and n["pos"] == leave["pos"]]
+        if len(same) != 1:
+            return {"refused": "chord_member_by_height_unclear"}
+        tgt = same[0]
+    one = tgt["pos"] == leave["pos"] and _one_pitch_across_a_break(leave.get("pitch"), tgt.get("pitch"))
+    return {"to": tgt["key"], "kind": "tie" if one else "unread"}
+
+
+def _one_pitch_across_a_break(a: Optional[str], b: Optional[str]) -> bool:
+    """Two heads at one staff place are one pitch across a system break when their pitches agree, or when one carries no accidental of its own and
+    the other a flat or sharp: the accidental printed again at the start of the new system (Brahms p1 Clarinet 10 -> 11, Sean: Eb4 tied; read 'E4'
+    under the key, 'Eb4' with its reprinted flat). A natural on either is never this (OURS: one real case)."""
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    la, lb = a[0] + a[-1], b[0] + b[-1]
+    acc_a, acc_b = a[1:-1], b[1:-1]
+    if la != lb or "n" in acc_a or "n" in acc_b:
+        return False
+    return (acc_a == "") != (acc_b == "")
 
 
 def chord_note_own_tie_enabled() -> bool:
@@ -1093,6 +1163,11 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
                 for s_ in ("left", "right"):
                     if b[s_].get("where_ink_ends"):
                         b[s_] = {"unbound": b[s_]["where_ink_ends"], "candidates": [b[s_]["head"]], "margin_spaces": None}
+            for s_, o_ in (("left", "right"), ("right", "left")):
+                # ROADMAP 2.595 r4 (Litolff p3 Oboes 49): never where the OTHER end is itself unsure -- bound to one of two chord members standing
+                # equally near (its second within WHERE_OTHER_END_SURE_SPACES) without the side-and-height rule choosing it; this end keeps its refusal
+                if b[s_].get("where_ink_ends") and other_end_unsure(b[o_] or {}):
+                    b[s_] = {"unbound": b[s_]["where_ink_ends"], "candidates": [b[s_]["head"]], "margin_spaces": None, "other_end_unsure": True}
         return b
     return binder
 

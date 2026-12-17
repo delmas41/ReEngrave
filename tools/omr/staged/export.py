@@ -5114,6 +5114,14 @@ def _across_system_spans(rec: Record, part: Sequence[StaffRun], measures, breaks
         ls = left.get(r + 1) or []
         if not ls:
             counters["arc_across_systems_no_pickup"] += len(rs)
+            if _page_arc_bind.edge_to_next_first_note_enabled():
+                # ROADMAP 2.595 r4 (`OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE`, default OFF): no pickup piece traced -- the leaving piece ends at the first note
+                for c, ma in rs:
+                    _x_slur, _x_tie = _edge_to_next_first_note(c, ma, r, index, voice_of, taken, positions, measures, first_m, last_m, counters)
+                    if _x_slur is not None:
+                        slurs.append(_x_slur)
+                    if _x_tie is not None:
+                        ties.append(_x_tie)
             continue
         if len(rs) == 1 and len(ls) == 1:
             pairs_ = [(rs[0], ls[0])]
@@ -5133,7 +5141,87 @@ def _across_system_spans(rec: Record, part: Sequence[StaffRun], measures, breaks
                 slurs.append(_x_slur)
             if _x_tie is not None:
                 ties.append(_x_tie)
+        if _page_arc_bind.edge_to_next_first_note_enabled():
+            # ROADMAP 2.595 r4: a leaving piece no pickup piece was paired with (the traced pickups belong to its neighbours) ends at its first note too
+            paired = {id(a) for (a, _ma), _b in pairs_}
+            for c, ma in rs:
+                if id(c) in paired:
+                    continue
+                _x_slur, _x_tie = _edge_to_next_first_note(c, ma, r, index, voice_of, taken, positions, measures, first_m, last_m, counters)
+                if _x_slur is not None:
+                    slurs.append(_x_slur)
+                if _x_tie is not None:
+                    ties.append(_x_tie)
     return slurs, ties
+
+
+#: ROADMAP 2.595 r4: heads of one chord stand within this many spaces of each other across (a second's head beside its neighbour, ~1.4 sp on Litolff
+#: Horns 48); OURS, not a convention
+EDGE_CHORD_SPACES = 1.8
+
+
+def _edge_to_next_first_note(c, ma, r, index, voice_of, taken, positions, measures, first_m, last_m, counters) -> Tuple[Optional[tuple], Optional[tuple]]:
+    """ROADMAP 2.595 r4 (`OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE`; `page_arc_bind.edge_to_first_note` decides): a right-edge piece `c` with no pickup piece on
+    the next run of its part ends at that run's first note of its voice. `(slur_span, None)` -- the arc drawn with its kind unread (dashed, the words) --
+    `(None, tie_span)`, or `(None, None)` with the refusal counted (`edge_to_first_note_<why>`). Every value: the notes are the record's written heads
+    (their boxes name them), their places the place reader's (`positions`, read from the head's ink), the part the instrument."""
+    def cnt(why):
+        counters["edge_to_first_note_" + why] += 1
+        return None, None
+    if (r + 1) not in first_m:
+        return cnt("no_next_system")
+    first = index[c["head"]][1]
+    xa = _head_x_centre(first)
+    sp = float(c.get("sp") or 0.0)
+    if xa is None or sp <= 0:
+        return cnt("head_x_unknown")
+    v = voice_of.get(id(first), 0)
+    heads = lambda rr: [(m, d) for m in range(first_m[rr], last_m[rr] + 1) for d in (measures[m]["detections"] or ())          # noqa: E731
+                        if d.get("category") == "notehead" and not d.get("unison_twin") and _head_x_centre(d) is not None]
+    mine = [(m, d) for m, d in heads(r) if voice_of.get(id(d), 0) == v]
+    # a chord's heads stand within one head's width of each other (a second sits beside its neighbour): EDGE_CHORD_SPACES
+    if any(_head_x_centre(d) > xa + EDGE_CHORD_SPACES * sp for _m, d in mine):
+        return cnt("not_the_last_note")          # NEVER: an arc that ends at a note inside its system
+    leave_chord = [d for _m, d in mine if abs(_head_x_centre(d) - xa) <= EDGE_CHORD_SPACES * sp]
+    nxt = [(m, d) for m, d in heads(r + 1) if voice_of.get(id(d), 0) == v] or [(m, d) for m, d in heads(r + 1) if voice_of.get(id(d), 0) == 0]
+    if not nxt:
+        return cnt("no_first_note")
+    x0 = min(_head_x_centre(d) for _m, d in nxt)
+    mb = min(m for m, d in nxt if _head_x_centre(d) - x0 <= EDGE_CHORD_SPACES * sp)
+    if mb != first_m[r + 1]:
+        return cnt("first_note_not_in_first_bar")          # NEVER: the next system's first bar holds no note of the voice
+    if any(str(d.get("category") or "").startswith("rest") and (_head_x_centre(d) or 1e9) < x0 for d in (measures[mb]["detections"] or ())):
+        return cnt("rest_before_first_note")
+    next_chord = [d for _m, d in nxt if _head_x_centre(d) - x0 <= EDGE_CHORD_SPACES * sp]
+    try:
+        pa_, sa_ = (int(v_) for v_ in str(first.get("glyph")).split("/")[1:3])
+        pb_, sb_ = (int(v_) for v_ in str(next_chord[0].get("glyph")).split("/")[1:3])
+    except (TypeError, ValueError):
+        return cnt("place_unknown")
+    if not ((pb_ == pa_ and sb_ == sa_ + 1) or (pb_ == pa_ + 1 and sb_ == 0)):
+        return cnt("partner_page_not_in_record")
+    item = lambda d: {"key": str(d.get("glyph")), "pos": positions.get(str(d.get("glyph"))), "pitch": d.get("pitch")}          # noqa: E731
+    dec = _page_arc_bind.edge_to_first_note(item(first), [item(d) for d in leave_chord], [item(d) for d in next_chord])
+    if "refused" in dec:
+        return cnt(dec["refused"])
+    last = next(d for d in next_chord if str(d.get("glyph")) == dec["to"])
+    if id(first) in taken or id(last) in taken:
+        return cnt("end_already_spanned")
+    if not _slur_in_one_voice(voice_of, first, last):
+        return cnt("two_voices")
+    taken.add(id(first)); taken.add(id(last))
+    span = ((ma, xa), (mb, _head_x_centre(last)), first, last)
+    if dec["kind"] == "tie":
+        counters["edge_to_first_note_tie"] += 1
+        counters["tie_spans_across_systems"] += 1
+        return None, span
+    # two pitches: one arc whose kind is unread -- drawn dashed in the unread red (numbered in `_pair_arcs`), the words on its first note
+    first.setdefault("unread_kind_arc_to", []).append(id(last))
+    if ARC_KIND_UNREAD_WORD not in (first.get("unread_arc_words") or ()):
+        first.setdefault("unread_arc_words", []).append(ARC_KIND_UNREAD_WORD)
+    counters["edge_to_first_note_unread_kind_drawn"] += 1
+    counters["slur_spans_across_systems"] += 1
+    return span, None
 
 
 def _join_one_pair(a, ma, b, mb, r, index, voice_of, taken, positions, measures, first_m, last_m, counters) -> Tuple[Optional[tuple], Optional[tuple]]:

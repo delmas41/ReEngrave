@@ -1,0 +1,74 @@
+[(0, 0), (1, 0)] (0, 0, 4) None -> (1, 0, 4) truth ties None slurs None judged None
+    last [('glyph/0/0/4/6/4', 'C2', [], [])]
+    first [('glyph/1/0/4/0/5', 'C3', [], [])]
+    arriving pieces [('obs:098008', 'glyph/1/0/4/0/5')]
+    ARRIVE {'row': 'obs:098008', 'head': 'glyph/1/0/4/0/5', 'in_file': True, 'has_leaving_partner': False, 'pitch': 'C3', 'source': 'glyph/0/0/4/6/4', 'source_pitch': 'C2', 'rule_kind': 'slur', 'file_now': [], 'is_first': True}
+[(0, 0), (1, 0)] (0, 0, 5) None -> (1, 0, 5) truth ties None slurs None judged None
+    last [('glyph/0/0/5/6/12', 'C4', [], []), ('glyph/0/0/5/6/2', 'C3', ['stop'], [])]
+    first [('glyph/1/0/5/0/32', 'D5', [], []), ('glyph/1/0/5/0/21', 'C3', ['start'], [])]
+    arriving pieces []
+    LEAVE {'row': 'obs:030267', 'head': 'glyph/0/0/5/6/12', 'in_file': True, 'pitch': 'C4', 'is_last': True, 'target': 'glyph/1/0/5/0/32', 'target_pitch': 'D5', 'rule_kind': 'slur', 'truth': None, 'truth_target_ok': None, 'pickup_piece': [], 'pickup_ink': None, 'file_now': [], 'file_now_right': False}
+[(0, 0), (1, 0)] (0, 0, 9) None -> (1, 0, 9) truth ties None slurs None judged None
+    last [('glyph/0/0/9/6/8', 'Bb5', ['start'], [('stop', None)])]
+    first [('glyph/1/0/9/0/6', 'Bb5', ['stop'], [('start', None)])]
+    arriving pieces [('obs:098012', 'glyph/1/0/9/0/6')]
+    ARRIVE {'row': 'obs:098012', 'head': 'glyph/1/0/9/0/6', 'in_file': True, 'has_leaving_partner': True}
+    LEAVE {'row': 'obs:030271', 'head': 'glyph/0/0/9/6/8', 'in_file': True, 'pitch': 'Bb5', 'is_last': True, 'target': 'glyph/1/0/9/0/6', 'target_pitch': 'Bb5', 'rule_kind': 'tie', 'truth': None, 'truth_target_ok': None, 'pickup_piece': [('obs:098012', 'glyph/1/0/9/0/6')], 'pickup_ink': 'traced', 'file_now': [('tie', 'glyph/1/0/9/0/6')], 'file_now_right': True}
+[(0, 0), (1, 0)] (0, 0, 10) None -> (1, 0, 10) truth ties None slurs None judged None
+    last [('glyph/0/0/10/6/8', 'Bb4', ['start'], [('stop', None)])]
+    first [('glyph/1/0/10/0/7', 'Bb4', ['stop'], [])]
+    arriving pieces [('obs:098013', 'glyph/1/0/10/0/7')]
+    ARRIVE {'row': 'obs:098013', 'head': 'glyph/1/0/10/0/7', 'in_file': True, 'has_leaving_partner': True}
+    LEAVE {'row': 'obs:030274', 'head': 'glyph/0/0/10/6/8', 'in_file': True, 'pitch': 'Bb4', 'is_last': True, 'target': 'glyph/1/0/10/0/7', 'target_pitch': 'Bb4', 'rule_kind': 'tie', 'truth': None, 'truth_target_ok': None, 'pickup_piece': [('obs:098013', 'glyph/1/0/10/0/7')], 'pickup_ink': 'traced', 'file_now': [('tie', 'glyph/1/0/10/0/7')], 'file_now_right': True}
+[(0, 0), (1, 0)] (0, 0, 12) None -> (1, 0, 12) truth ties None slurs None judged None
+    last [('glyph/0/0/12/6/10', 'Bb3', ['start'], [('stop', None)])]
+    first [('glyph/1/0/12/0/1', 'Bb3', ['stop'], [('start', None)])]
+    arriving pieces [('obs:098014', 'glyph/1/0/12/0/1')]
+    ARRIVE {'row': 'obs:098014', 'head': 'glyph/1/0/12/0/1', 'in_file': True, 'has_leaving_partner': True}
+    LEAVE {'row': 'obs:030273', 'head': 'glyph/0/0/12/6/10', 'in_file': True, 'pitch': 'Bb3', 'is_last': True, 'target': 'glyph/1/0/12/0/1', 'target_pitch': 'Bb3', 'rule_kind': 'tie', 'truth': None, 'truth_target_ok': None, 'pickup_piece': [('obs:098014', 'glyph/1/0/12/0/1')], 'pickup_ink': 'traced', 'file_now': [('tie', 'glyph/1/0/12/0/1')], 'file_now_right': True}
+[(1, 0), (1, 1)] (1, 0, 0) Flute -> (1, 1, 0) truth ties ['Db5'] slurs 0 judged (True, True)
+    last [('glyph/1/0/0/6/5', 'Db5', [], [])]
+    first [('glyph/1/1/0/0/6', 'Db5', [], [])]
+    arriving pieces []
+    LEAVE {'row': 'obs:098213', 'head': 'glyph/1/0/0/6/5', 'in_file': True, 'pitch': 'Db5', 'is_last': True, 'target': 'glyph/1/1/0/0/6', 'target_pitch': 'Db5', 'rule_kind': 'tie', 'truth': 'tie', 'truth_target_ok': True, 'pickup_piece': [], 'pickup_ink': {'w_sp': 1.31, 'h_sp': 0.76, 'thick_sp': np.float64(0.27)}, 'file_now': [], 'file_now_right': False}
+[(1, 0), (1, 1)] (1, 0, 1) Oboe -> (1, 1, 1) truth ties ['Db4'] slurs 0 judged (True, True)
+    last [('glyph/1/0/1/6/1', 'Db4', ['start'], [])]
+    first [('glyph/1/1/1/0/3', 'Db4', ['stop'], [])]
+    arriving pieces [('obs:098010', 'glyph/1/1/1/0/3')]
+    ARRIVE {'row': 'obs:098010', 'head': 'glyph/1/1/1/0/3', 'in_file': True, 'has_leaving_partner': True}
+    LEAVE {'row': 'obs:098210', 'head': 'glyph/1/0/1/6/1', 'in_file': True, 'pitch': 'Db4', 'is_last': True, 'target': 'glyph/1/1/1/0/3', 'target_pitch': 'Db4', 'rule_kind': 'tie', 'truth': 'tie', 'truth_target_ok': True, 'pickup_piece': [('obs:098010', 'glyph/1/1/1/0/3')], 'pickup_ink': 'traced', 'file_now': [('tie', 'glyph/1/1/1/0/3')], 'file_now_right': True}
+[(1, 0), (1, 1)] (1, 0, 2) Clarinet -> (1, 1, 2) truth ties ['C5', 'Eb4'] slurs 0 judged (True, True)
+    last [('glyph/1/0/2/6/8', 'C5', ['stop', 'start'], [])]
+    first [('glyph/1/1/2/0/15', 'C5', ['stop'], []), ('glyph/1/1/2/0/18', 'Eb4', [], [])]
+    arriving pieces [('obs:098011', 'glyph/1/1/2/0/15')]
+    ARRIVE {'row': 'obs:098011', 'head': 'glyph/1/1/2/0/15', 'in_file': True, 'has_leaving_partner': True}
+    LEAVE {'row': 'obs:098212', 'head': 'glyph/1/0/2/6/20', 'in_file': True, 'pitch': 'Eb4', 'is_last': False, 'target': 'glyph/1/1/2/0/18', 'target_pitch': 'Eb4', 'rule_kind': 'tie', 'truth': 'tie', 'truth_target_ok': True, 'pickup_piece': [], 'pickup_ink': {'w_sp': 1.53, 'h_sp': 0.47, 'thick_sp': np.float64(0.22)}, 'file_now': [], 'file_now_right': False}
+    LEAVE {'row': 'obs:098216', 'head': 'glyph/1/0/2/6/8', 'in_file': True, 'pitch': 'C5', 'is_last': True, 'target': 'glyph/1/1/2/0/15', 'target_pitch': 'C5', 'rule_kind': 'tie', 'truth': 'tie', 'truth_target_ok': True, 'pickup_piece': [('obs:098011', 'glyph/1/1/2/0/15')], 'pickup_ink': 'traced', 'file_now': [('tie', 'glyph/1/1/2/0/15')], 'file_now_right': True}
+[(1, 0), (1, 1)] (1, 0, 3) Bassoon -> (1, 1, 3) truth ties ['E4', 'Db3'] slurs 0 judged (True, True)
+    last [('glyph/1/0/3/6/3', 'Db3', ['start'], [])]
+    first [('glyph/1/1/3/0/14', 'E4', [], []), ('glyph/1/1/3/0/17', 'Db3', ['stop'], [])]
+    arriving pieces [('obs:098009', 'glyph/1/1/3/0/17')]
+    ARRIVE {'row': 'obs:098009', 'head': 'glyph/1/1/3/0/17', 'in_file': True, 'has_leaving_partner': True}
+    LEAVE {'row': 'obs:098214', 'head': 'glyph/1/0/3/6/3', 'in_file': True, 'pitch': 'Db3', 'is_last': True, 'target': 'glyph/1/1/3/0/17', 'target_pitch': 'Db3', 'rule_kind': 'tie', 'truth': 'tie', 'truth_target_ok': True, 'pickup_piece': [('obs:098009', 'glyph/1/1/3/0/17')], 'pickup_ink': 'traced', 'file_now': [('tie', 'glyph/1/1/3/0/17')], 'file_now_right': True}
+[(1, 0), (1, 1)] (1, 0, 9) Violin -> (1, 1, 8) truth ties [] slurs 1 judged (True, True)
+    last [('glyph/1/0/9/6/3', 'Bb4', [], [])]
+    first [('glyph/1/1/8/0/12', 'Fb4', ['start'], [('start', None)])]
+    arriving pieces []
+[(1, 0), (1, 1)] (1, 0, 10) Violin -> (1, 1, 8) truth ties [] slurs 1 judged (True, True)
+    last [('glyph/1/0/10/6/3', 'Db4', [], [])]
+    first [('glyph/1/1/9/0/17', 'Db4', [], [])]
+    arriving pieces []
+[(1, 0), (1, 1)] (1, 0, 12) Cello -> (1, 1, 11) truth ties [] slurs 1 judged (True, True)
+    last [('glyph/1/0/12/6/2', 'Db3', [], [])]
+    first [('glyph/1/1/11/0/16', 'Db3', [], [])]
+    arriving pieces []
+[(1, 1), None] (1, 1, 6) Horn -> None truth ties ['C5', 'E4'] slurs 0 judged (True, True)
+    last [('glyph/1/1/6/7/3', 'C5', [], []), ('glyph/1/1/6/7/2', 'E4', ['stop'], [])]
+    first []
+    arriving pieces []
+    LEAVE {'row': 'obs:098217', 'head': 'glyph/1/1/6/7/2', 'in_file': True, 'pitch': 'E4', 'is_last': True, 'target': None, 'target_pitch': None, 'rule_kind': None, 'truth': 'tie', 'truth_target_ok': None, 'pickup_piece': None, 'pickup_ink': None, 'file_now': None, 'file_now_right': None}
+    LEAVE {'row': 'obs:098218', 'head': 'glyph/1/1/6/7/3', 'in_file': True, 'pitch': 'C5', 'is_last': True, 'target': None, 'target_pitch': None, 'rule_kind': None, 'truth': 'tie', 'truth_target_ok': None, 'pickup_piece': None, 'pickup_ink': None, 'file_now': None, 'file_now_right': None}
+[(1, 1), None] (1, 1, 10) Viola -> None truth ties [] slurs 1 judged (True, True)
+    last [('glyph/1/1/10/7/5', 'Eb4', [], [('stop', None)])]
+    first []
+    arriving pieces []

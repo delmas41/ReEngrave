@@ -1,0 +1,61 @@
+[(1, 0), (2, 0)] (1, 0, 8) None -> (2, 0, 8) truth ties None slurs None judged None
+    last [('glyph/1/0/8/15/2', 'G4', ['start'], [])]
+    first [('glyph/2/0/8/0/3', 'G4', ['stop'], [])]
+    arriving pieces [('obs:064931', 'glyph/2/0/8/0/3')]
+    ARRIVE {'row': 'obs:064931', 'head': 'glyph/2/0/8/0/3', 'in_file': True, 'has_leaving_partner': True}
+    LEAVE {'row': 'obs:015079', 'head': 'glyph/1/0/8/15/2', 'in_file': True, 'pitch': 'G4', 'is_last': True, 'target': 'glyph/2/0/8/0/3', 'target_pitch': 'G4', 'rule_kind': 'tie', 'truth': None, 'truth_target_ok': None, 'pickup_piece': [('obs:064931', 'glyph/2/0/8/0/3')], 'pickup_ink': 'traced', 'file_now': [('tie', 'glyph/2/0/8/0/3')], 'file_now_right': True}
+[(1, 0), (2, 0)] (1, 0, 9) None -> (2, 0, 9) truth ties None slurs None judged None
+    last [('glyph/1/0/9/15/2', 'G4', [], [])]
+    first [('glyph/2/0/9/0/0', 'G4', [], [])]
+    arriving pieces []
+    LEAVE {'row': 'obs:015080', 'head': 'glyph/1/0/9/15/2', 'in_file': True, 'pitch': 'G4', 'is_last': True, 'target': 'glyph/2/0/9/0/0', 'target_pitch': 'G4', 'rule_kind': 'tie', 'truth': None, 'truth_target_ok': None, 'pickup_piece': [], 'pickup_ink': None, 'file_now': [], 'file_now_right': False}
+[(2, 1), (3, 0)] (2, 1, 0) Flutes -> (3, 0, 0) truth ties ['D6', 'F6'] slurs 0 judged (True, True)
+    last [('glyph/2/1/0/14/5', 'F6', [], [('start', None)]), ('glyph/2/1/0/14/7', 'C6', [], [])]
+    first [('glyph/3/0/0/0/15', 'D6', [], [('stop', None)]), ('glyph/3/0/0/0/7', 'F6', ['start'], [])]
+    arriving pieces [('obs:098924', 'glyph/3/0/0/0/7'), ('obs:098927', 'glyph/3/0/0/0/15')]
+    ARRIVE {'row': 'obs:098924', 'head': 'glyph/3/0/0/0/7', 'in_file': True, 'has_leaving_partner': True}
+    ARRIVE {'row': 'obs:098927', 'head': 'glyph/3/0/0/0/15', 'in_file': True, 'has_leaving_partner': True}
+    LEAVE {'row': 'obs:064929', 'head': 'glyph/2/1/0/14/7', 'in_file': True, 'pitch': 'C6', 'is_last': True, 'target': 'glyph/3/0/0/0/15', 'target_pitch': 'D6', 'rule_kind': 'slur', 'truth': 'tie at another pitch (note read wrong?)', 'truth_target_ok': None, 'pickup_piece': [('obs:098927', 'glyph/3/0/0/0/15')], 'pickup_ink': 'traced', 'file_now': [], 'file_now_right': False}
+    LEAVE {'row': 'obs:064987', 'head': 'glyph/2/1/0/14/5', 'in_file': True, 'pitch': 'F6', 'is_last': True, 'target': 'glyph/3/0/0/0/7', 'target_pitch': 'F6', 'rule_kind': 'tie', 'truth': 'tie', 'truth_target_ok': True, 'pickup_piece': [('obs:098924', 'glyph/3/0/0/0/7')], 'pickup_ink': 'traced', 'file_now': [('slur', 'glyph/3/0/0/0/15')], 'file_now_right': False}
+[(2, 1), (3, 0)] (2, 1, 1) Oboes -> (3, 0, 1) truth ties ['F5', 'G5'] slurs 0 judged (True, True)
+    last [('glyph/2/1/1/14/2', 'G5', [], [])]
+    first [('glyph/3/0/1/0/10', 'Eb5', [], [('start', None)])]
+    arriving pieces []
+    LEAVE {'row': 'obs:064927', 'head': 'glyph/2/1/1/14/5', 'in_file': False, 'pitch': None, 'is_last': None, 'target': None, 'target_pitch': None, 'rule_kind': None, 'truth': None, 'truth_target_ok': None, 'pickup_piece': None, 'pickup_ink': None, 'file_now': None, 'file_now_right': None}
+    LEAVE {'row': 'obs:064984', 'head': 'glyph/2/1/1/14/2', 'in_file': True, 'pitch': 'G5', 'is_last': True, 'target': 'glyph/3/0/1/0/10', 'target_pitch': 'Eb5', 'rule_kind': 'slur', 'truth': 'tie', 'truth_target_ok': False, 'pickup_piece': [], 'pickup_ink': None, 'file_now': [], 'file_now_right': False}
+[(2, 1), (3, 0)] (2, 1, 2) Clarinets -> (3, 0, 2) truth ties ['E4', 'G4'] slurs 0 judged (True, True)
+    last [('glyph/2/1/2/14/13', 'A4', [], []), ('glyph/2/1/2/14/3', 'E4', [], [])]
+    first [('glyph/3/0/2/0/7', 'A4', [], []), ('glyph/3/0/2/0/9', 'F4', [], [])]
+    arriving pieces []
+    LEAVE {'row': 'obs:064926', 'head': 'glyph/2/1/2/14/13', 'in_file': True, 'pitch': 'A4', 'is_last': True, 'target': 'glyph/3/0/2/0/7', 'target_pitch': 'A4', 'rule_kind': 'tie', 'truth': 'tie at another pitch (note read wrong?)', 'truth_target_ok': None, 'pickup_piece': [], 'pickup_ink': None, 'file_now': [], 'file_now_right': False}
+    LEAVE {'row': 'obs:064986', 'head': 'glyph/2/1/2/14/3', 'in_file': True, 'pitch': 'E4', 'is_last': True, 'target': 'glyph/3/0/2/0/9', 'target_pitch': 'F4', 'rule_kind': 'slur', 'truth': 'tie', 'truth_target_ok': False, 'pickup_piece': [], 'pickup_ink': {'w_sp': 2.79, 'h_sp': 0.7, 'thick_sp': np.float64(0.34)}, 'file_now': [], 'file_now_right': False}
+[(2, 1), (3, 0)] (2, 1, 3) Bassoons -> (3, 0, 3) truth ties ['B2', 'D3'] slurs 0 judged (True, True)
+    last [('glyph/2/1/3/14/6', 'C3', [], []), ('glyph/2/1/3/14/6', 'C3', [], [])]
+    first [('glyph/3/0/3/0/17', 'Eb3', [], []), ('glyph/3/0/3/0/11', 'B2', ['start'], [])]
+    arriving pieces [('obs:098926', 'glyph/3/0/3/0/11')]
+    ARRIVE {'row': 'obs:098926', 'head': 'glyph/3/0/3/0/11', 'in_file': True, 'has_leaving_partner': True}
+    LEAVE {'row': 'obs:064914', 'head': 'glyph/2/1/3/14/6', 'in_file': True, 'pitch': 'C3', 'is_last': True, 'target': 'glyph/3/0/3/0/11', 'target_pitch': 'B2', 'rule_kind': 'slur', 'truth': 'tie at another pitch (note read wrong?)', 'truth_target_ok': None, 'pickup_piece': [('obs:098926', 'glyph/3/0/3/0/11')], 'pickup_ink': 'traced', 'file_now': [], 'file_now_right': False}
+    LEAVE {'row': 'obs:064928', 'head': 'glyph/2/1/3/14/6', 'in_file': True, 'pitch': 'C3', 'is_last': True, 'target': 'glyph/3/0/3/0/11', 'target_pitch': 'B2', 'rule_kind': 'slur', 'truth': 'tie at another pitch (note read wrong?)', 'truth_target_ok': None, 'pickup_piece': [('obs:098926', 'glyph/3/0/3/0/11')], 'pickup_ink': 'traced', 'file_now': [], 'file_now_right': False}
+    LEAVE {'row': 'obs:064988', 'head': 'glyph/2/1/3/14/6', 'in_file': True, 'pitch': 'C3', 'is_last': True, 'target': 'glyph/3/0/3/0/11', 'target_pitch': 'B2', 'rule_kind': 'slur', 'truth': 'tie at another pitch (note read wrong?)', 'truth_target_ok': None, 'pickup_piece': [('obs:098926', 'glyph/3/0/3/0/11')], 'pickup_ink': 'traced', 'file_now': [], 'file_now_right': False}
+[(2, 1), (3, 0)] (2, 1, 4) Horns -> (3, 0, 4) truth ties ['D5', 'E5'] slurs 0 judged (True, True)
+    last [('glyph/2/1/4/14/6', 'D5', [], []), ('glyph/2/1/4/14/8', 'E5', [], [])]
+    first [('glyph/3/0/4/0/8', 'D5', [], [('start', None)]), ('glyph/3/0/4/0/7', 'E5', ['start'], [])]
+    arriving pieces []
+    LEAVE {'row': 'obs:064930', 'head': 'glyph/2/1/4/14/6', 'in_file': True, 'pitch': 'D5', 'is_last': True, 'target': 'glyph/3/0/4/0/8', 'target_pitch': 'D5', 'rule_kind': 'tie', 'truth': 'tie', 'truth_target_ok': True, 'pickup_piece': [], 'pickup_ink': None, 'file_now': [], 'file_now_right': False}
+    LEAVE {'row': 'obs:064985', 'head': 'glyph/2/1/4/14/8', 'in_file': True, 'pitch': 'E5', 'is_last': True, 'target': 'glyph/3/0/4/0/7', 'target_pitch': 'E5', 'rule_kind': 'tie', 'truth': 'tie', 'truth_target_ok': True, 'pickup_piece': [], 'pickup_ink': None, 'file_now': [], 'file_now_right': False}
+[(2, 1), (3, 0)] (2, 1, 10) Cello & Bass -> (3, 0, 10) truth ties ['G2'] slurs 0 judged (True, True)
+    last [('glyph/2/1/10/14/2', 'G2', ['start'], [])]
+    first [('glyph/3/0/10/0/5', 'G2', ['stop', 'start'], [])]
+    arriving pieces [('obs:098946', 'glyph/3/0/10/0/5')]
+    ARRIVE {'row': 'obs:098946', 'head': 'glyph/3/0/10/0/5', 'in_file': True, 'has_leaving_partner': True}
+    LEAVE {'row': 'obs:064989', 'head': 'glyph/2/1/10/14/2', 'in_file': True, 'pitch': 'G2', 'is_last': True, 'target': 'glyph/3/0/10/0/5', 'target_pitch': 'G2', 'rule_kind': 'tie', 'truth': 'tie', 'truth_target_ok': True, 'pickup_piece': [('obs:098946', 'glyph/3/0/10/0/5')], 'pickup_ink': 'traced', 'file_now': [('tie', 'glyph/3/0/10/0/5')], 'file_now_right': True}
+[(3, 0), (3, 1)] (3, 0, 4) Horns -> (3, 1, 3) truth ties ['G4'] slurs 0 judged (True, True)
+    last [('glyph/3/0/4/15/1', 'G4', ['stop'], [('stop', None)])]
+    first [('glyph/3/1/3/0/7', 'G4', ['start'], [])]
+    arriving pieces []
+    LEAVE {'row': 'obs:099027', 'head': 'glyph/3/0/4/15/1', 'in_file': True, 'pitch': 'G4', 'is_last': True, 'target': 'glyph/3/1/3/0/7', 'target_pitch': 'G4', 'rule_kind': 'tie', 'truth': 'tie', 'truth_target_ok': True, 'pickup_piece': [], 'pickup_ink': {'w_sp': 5.02, 'h_sp': 0.76, 'thick_sp': np.float64(0.22)}, 'file_now': [], 'file_now_right': False}
+[(3, 0), (3, 1)] (3, 0, 7) Violin I -> (3, 1, 4) truth ties [] slurs 1 judged (True, True)
+    last [('glyph/3/0/7/15/1', 'Eb5', [], [])]
+    first [('glyph/3/1/4/0/4', 'F5', [], [])]
+    arriving pieces [('obs:098928', 'glyph/3/1/4/0/10')]
+    ARRIVE {'row': 'obs:098928', 'head': 'glyph/3/1/4/0/10', 'in_file': True, 'has_leaving_partner': False, 'pitch': 'C5', 'source': 'glyph/3/0/7/15/1', 'source_pitch': 'Eb5', 'rule_kind': 'slur', 'file_now': [], 'is_first': False, 'truth': 'slur', 'truth_slur_from': (14, 0.0), 'source_cell_on': (15, 1.0), 'truth_stops': [(0, 1.0)], 'arrive_cell_on': (0, 1.0)}
