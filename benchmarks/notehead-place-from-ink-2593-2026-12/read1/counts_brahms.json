@@ -1,0 +1,29 @@
+{
+ "brahms": {
+  "black": {
+   "far_or_outside": 445,
+   "refused": 196,
+   "ink_agree": 697,
+   "ink_different": 11
+  },
+  "hollow": {
+   "ink_agree": 35,
+   "refused": 61,
+   "far_or_outside": 48,
+   "ink_different": 6,
+   "no_reading_instaff": 3
+  },
+  "why": {
+   "black": {
+    "refused:no reading fits": 183,
+    "placed:one reading fits": 693,
+    "refused:2 readings fit": 13,
+    "placed:2 readings fit": 15
+   },
+   "hollow": {
+    "placed:one reading fits": 41,
+    "refused:no reading fits": 61
+   }
+  }
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "litolff": {
+  "hollow": {
+   "far_or_outside": 87,
+   "ink_agree": 188,
+   "refused": 102,
+   "ink_different": 17,
+   "no_reading_instaff": 1
+  },
+  "black": {
+   "refused": 115,
+   "ink_agree": 560,
+   "far_or_outside": 296,
+   "ink_different": 20
+  },
+  "why": {
+   "black": {
+    "refused:no reading fits": 109,
+    "placed:one reading fits": 574,
+    "refused:2 readings fit": 6,
+    "placed:2 readings fit": 6
+   },
+   "hollow": {
+    "placed:one reading fits": 203,
+    "refused:no reading fits": 98,
+    "placed:2 readings fit": 2,
+    "refused:2 readings fit": 2,
+    "refused:4 readings fit": 2
+   }
+  }
+ }
+}

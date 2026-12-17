@@ -1,0 +1,18 @@
+== litolff 2 p
+usage: bar_truth.py compare [-h] --plate PLATE [--page PAGE]
+                            [--legacy-chord-tie] [--off-symbols OFF_SYMBOLS]
+                            [--on-symbols ON_SYMBOLS] [--json JSON]
+                            off on
+bar_truth.py compare: error: argument --page: invalid int value: '/private/tmp/claude-501/s/939606582134/scratchpad/read2593/off/litolff 2.off.musicxml'
+== litolff 3 p
+usage: bar_truth.py compare [-h] --plate PLATE [--page PAGE]
+                            [--legacy-chord-tie] [--off-symbols OFF_SYMBOLS]
+                            [--on-symbols ON_SYMBOLS] [--json JSON]
+                            off on
+bar_truth.py compare: error: argument --page: invalid int value: '/private/tmp/claude-501/s/939606582134/scratchpad/read2593/off/litolff 3.off.musicxml'
+== brahms 1 p
+usage: bar_truth.py compare [-h] --plate PLATE [--page PAGE]
+                            [--legacy-chord-tie] [--off-symbols OFF_SYMBOLS]
+                            [--on-symbols ON_SYMBOLS] [--json JSON]
+                            off on
+bar_truth.py compare: error: argument --page: invalid int value: '/private/tmp/claude-501/s/939606582134/scratchpad/read2593/off/brahms 1.off.musicxml'
