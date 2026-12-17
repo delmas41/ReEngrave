@@ -1,0 +1,305 @@
+{
+ "start_lost": [
+  {
+   "plate": "brahms",
+   "page": 1,
+   "inst": "Flute",
+   "bar": 9,
+   "pitch": "B5",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:098096",
+     "written",
+     null,
+     "tie"
+    ],
+    [
+     "old",
+     "glyph/1/0/0/1/16",
+     "decided",
+     "paired_by_page_binding",
+     null
+    ],
+    [
+     "old",
+     "glyph/1/0/0/2/23",
+     "decided",
+     "paired_by_page_binding",
+     null
+    ]
+   ],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": []
+  },
+  {
+   "plate": "brahms",
+   "page": 1,
+   "inst": "Flute",
+   "bar": 12,
+   "pitch": "Ab5",
+   "R": false,
+   "links": [],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": [
+    "B5"
+   ]
+  },
+  {
+   "plate": "brahms",
+   "page": 1,
+   "inst": "Oboe",
+   "bar": 9,
+   "pitch": "B4",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:098007",
+     "written",
+     null,
+     "tie"
+    ],
+    [
+     "old",
+     "glyph/1/0/1/2/13",
+     "decided",
+     "paired",
+     null
+    ],
+    [
+     "old",
+     "glyph/1/0/1/2/14",
+     "decided",
+     "paired",
+     null
+    ]
+   ],
+   "lost_verdict": "wrong",
+   "lost_got": "a rest",
+   "partner": []
+  },
+  {
+   "plate": "brahms",
+   "page": 1,
+   "inst": "Clarinet",
+   "bar": 10,
+   "pitch": "Bb4",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:098117",
+     "abstained",
+     "end_unbound",
+     null
+    ],
+    [
+     "run",
+     "obs:098120",
+     "written",
+     null,
+     "tie"
+    ],
+    [
+     "old",
+     "glyph/1/0/2/3/11",
+     "decided",
+     "paired",
+     null
+    ]
+   ],
+   "lost_verdict": "wrong",
+   "lost_got": "a rest",
+   "partner": []
+  },
+  {
+   "plate": "brahms",
+   "page": 1,
+   "inst": "Clarinet",
+   "bar": 10,
+   "pitch": "G4",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:098117",
+     "abstained",
+     "end_unbound",
+     null
+    ],
+    [
+     "run",
+     "obs:098120",
+     "written",
+     null,
+     "tie"
+    ],
+    [
+     "old",
+     "glyph/1/0/2/3/11",
+     "decided",
+     "paired",
+     null
+    ]
+   ],
+   "lost_verdict": "wrong",
+   "lost_got": "Bb4",
+   "partner": []
+  },
+  {
+   "plate": "brahms",
+   "page": 1,
+   "inst": "Clarinet",
+   "bar": 10,
+   "pitch": "G4",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:098117",
+     "abstained",
+     "end_unbound",
+     null
+    ],
+    [
+     "run",
+     "obs:098120",
+     "written",
+     null,
+     "tie"
+    ],
+    [
+     "old",
+     "glyph/1/0/2/3/11",
+     "decided",
+     "paired",
+     null
+    ]
+   ],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": []
+  },
+  {
+   "plate": "brahms",
+   "page": 1,
+   "inst": "Bassoon",
+   "bar": 12,
+   "pitch": "B3",
+   "R": false,
+   "links": [],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": []
+  },
+  {
+   "plate": "brahms",
+   "page": 1,
+   "inst": "Bassoon",
+   "bar": 12,
+   "pitch": "F3",
+   "R": false,
+   "links": [],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": []
+  },
+  {
+   "plate": "brahms",
+   "page": 1,
+   "inst": "Horn",
+   "bar": 8,
+   "pitch": "C4",
+   "R": false,
+   "links": [],
+   "lost_verdict": "wrong",
+   "lost_got": "D5",
+   "partner": [
+    "C3"
+   ]
+  },
+  {
+   "plate": "brahms",
+   "page": 1,
+   "inst": "Horn",
+   "bar": 8,
+   "pitch": "C5",
+   "R": false,
+   "links": [],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": []
+  },
+  {
+   "plate": "brahms",
+   "page": 1,
+   "inst": "Horn",
+   "bar": 8,
+   "pitch": "C4",
+   "R": false,
+   "links": [],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": []
+  },
+  {
+   "plate": "brahms",
+   "page": 1,
+   "inst": "Violin",
+   "bar": 12,
+   "pitch": "F4",
+   "R": false,
+   "links": [],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": [
+    "B4"
+   ]
+  }
+ ],
+ "far_lost": [
+  {
+   "plate": "brahms",
+   "page": 1,
+   "inst": "Flute",
+   "bar": 12,
+   "pitch": "B5",
+   "R": true,
+   "links": [],
+   "lost_verdict": "?",
+   "lost_got": "",
+   "partner": [
+    "D5",
+    "B4"
+   ]
+  },
+  {
+   "plate": "brahms",
+   "page": 1,
+   "inst": "Horn",
+   "bar": 22,
+   "pitch": "C5",
+   "R": true,
+   "links": [],
+   "lost_verdict": "?",
+   "lost_got": "",
+   "partner": []
+  },
+  {
+   "plate": "brahms",
+   "page": 1,
+   "inst": "Horn",
+   "bar": 22,
+   "pitch": "E4",
+   "R": true,
+   "links": [],
+   "lost_verdict": "?",
+   "lost_got": "",
+   "partner": []
+  }
+ ]
+}

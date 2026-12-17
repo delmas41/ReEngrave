@@ -1,0 +1,881 @@
+{
+ "start_lost": [
+  {
+   "plate": "litolff",
+   "page": 2,
+   "inst": "Horns",
+   "bar": 23,
+   "pitch": "D5",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:064954",
+     "abstained",
+     "step_between",
+     null
+    ]
+   ],
+   "lost_verdict": "wrong",
+   "lost_got": "C5",
+   "partner": []
+  },
+  {
+   "plate": "litolff",
+   "page": 2,
+   "inst": "Violin I",
+   "bar": 27,
+   "pitch": "F4",
+   "R": true,
+   "links": [],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": []
+  },
+  {
+   "plate": "litolff",
+   "page": 2,
+   "inst": "Flutes",
+   "bar": 44,
+   "pitch": "C6",
+   "R": false,
+   "links": [],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": []
+  },
+  {
+   "plate": "litolff",
+   "page": 2,
+   "inst": "Flutes",
+   "bar": 44,
+   "pitch": "Eb6",
+   "R": true,
+   "links": [],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": []
+  },
+  {
+   "plate": "litolff",
+   "page": 2,
+   "inst": "Flutes",
+   "bar": 45,
+   "pitch": "C6",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:064921",
+     "abstained",
+     "end_unbound",
+     null
+    ],
+    [
+     "run",
+     "obs:064923",
+     "abstained",
+     "end_unbound",
+     null
+    ],
+    [
+     "run",
+     "obs:064975",
+     "written",
+     null,
+     "tie"
+    ],
+    [
+     "old",
+     "glyph/2/1/0/11/1",
+     "decided",
+     "paired_by_page_binding",
+     null
+    ],
+    [
+     "old",
+     "glyph/2/1/0/12/14",
+     "decided",
+     "paired_by_page_binding",
+     null
+    ]
+   ],
+   "lost_verdict": "wrong",
+   "lost_got": "Bb5",
+   "partner": [
+    "Eb6"
+   ]
+  },
+  {
+   "plate": "litolff",
+   "page": 2,
+   "inst": "Flutes",
+   "bar": 48,
+   "pitch": "D6",
+   "R": true,
+   "links": [
+    [
+     "piece",
+     "obs:098924",
+     "abstained",
+     "system_edge",
+     null
+    ],
+    [
+     "piece",
+     "obs:098927",
+     "abstained",
+     "system_edge",
+     null
+    ]
+   ],
+   "lost_verdict": "wrong",
+   "lost_got": "C6",
+   "partner": [
+    "F6"
+   ]
+  },
+  {
+   "plate": "litolff",
+   "page": 2,
+   "inst": "Oboes",
+   "bar": 48,
+   "pitch": "F5",
+   "R": false,
+   "links": [],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": [
+    "G5"
+   ]
+  },
+  {
+   "plate": "litolff",
+   "page": 2,
+   "inst": "Clarinets",
+   "bar": 48,
+   "pitch": "G4",
+   "R": false,
+   "links": [],
+   "lost_verdict": "wrong",
+   "lost_got": "A4",
+   "partner": [
+    "E4"
+   ]
+  },
+  {
+   "plate": "litolff",
+   "page": 2,
+   "inst": "Bassoons",
+   "bar": 48,
+   "pitch": "B2",
+   "R": true,
+   "links": [
+    [
+     "piece",
+     "obs:098926",
+     "abstained",
+     "system_edge",
+     null
+    ]
+   ],
+   "lost_verdict": "wrong",
+   "lost_got": "C3",
+   "partner": []
+  },
+  {
+   "plate": "litolff",
+   "page": 2,
+   "inst": "Bassoons",
+   "bar": 48,
+   "pitch": "D3",
+   "R": false,
+   "links": [],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": []
+  },
+  {
+   "plate": "litolff",
+   "page": 2,
+   "inst": "Horns",
+   "bar": 48,
+   "pitch": "D5",
+   "R": true,
+   "links": [
+    [
+     "piece",
+     "obs:099027",
+     "abstained",
+     "system_edge",
+     null
+    ]
+   ],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": [
+    "E5"
+   ]
+  },
+  {
+   "plate": "litolff",
+   "page": 3,
+   "inst": "Flutes",
+   "bar": 53,
+   "pitch": "C6",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:098973",
+     "abstained",
+     "end_unbound",
+     null
+    ],
+    [
+     "run",
+     "obs:098976",
+     "abstained",
+     "step_conflict",
+     null
+    ]
+   ],
+   "lost_verdict": "wrong",
+   "lost_got": "Bb5",
+   "partner": [
+    "Eb6"
+   ]
+  },
+  {
+   "plate": "litolff",
+   "page": 3,
+   "inst": "Flutes",
+   "bar": 54,
+   "pitch": "Eb6",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:098994",
+     "abstained",
+     "step_conflict",
+     null
+    ],
+    [
+     "run",
+     "obs:098996",
+     "written",
+     null,
+     "tie"
+    ],
+    [
+     "old",
+     "glyph/3/0/0/5/2",
+     "decided",
+     "paired_by_arc_side",
+     null
+    ],
+    [
+     "old",
+     "glyph/3/0/0/5/8",
+     "decided",
+     "paired_by_page_binding",
+     null
+    ]
+   ],
+   "lost_verdict": "wrong",
+   "lost_got": "D6",
+   "partner": [
+    "C6"
+   ]
+  },
+  {
+   "plate": "litolff",
+   "page": 3,
+   "inst": "Oboes",
+   "bar": 49,
+   "pitch": "F5",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:098929",
+     "written",
+     null,
+     "slur"
+    ],
+    [
+     "run",
+     "obs:098933",
+     "abstained",
+     "end_unbound",
+     null
+    ]
+   ],
+   "lost_verdict": "wrong",
+   "lost_got": "Eb5",
+   "partner": []
+  },
+  {
+   "plate": "litolff",
+   "page": 3,
+   "inst": "Oboes",
+   "bar": 49,
+   "pitch": "G5",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:098929",
+     "written",
+     null,
+     "slur"
+    ],
+    [
+     "run",
+     "obs:098933",
+     "abstained",
+     "end_unbound",
+     null
+    ]
+   ],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": []
+  },
+  {
+   "plate": "litolff",
+   "page": 3,
+   "inst": "Clarinets",
+   "bar": 49,
+   "pitch": "E4",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:098915",
+     "abstained",
+     "step_between",
+     null
+    ],
+    [
+     "run",
+     "obs:098931",
+     "abstained",
+     "end_unbound",
+     null
+    ],
+    [
+     "run",
+     "obs:098934",
+     "abstained",
+     "step_between",
+     null
+    ]
+   ],
+   "lost_verdict": "wrong",
+   "lost_got": "F4",
+   "partner": []
+  },
+  {
+   "plate": "litolff",
+   "page": 3,
+   "inst": "Clarinets",
+   "bar": 49,
+   "pitch": "G4",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:098915",
+     "abstained",
+     "step_between",
+     null
+    ],
+    [
+     "run",
+     "obs:098931",
+     "abstained",
+     "end_unbound",
+     null
+    ],
+    [
+     "run",
+     "obs:098934",
+     "abstained",
+     "step_between",
+     null
+    ]
+   ],
+   "lost_verdict": "wrong",
+   "lost_got": "A4",
+   "partner": []
+  },
+  {
+   "plate": "litolff",
+   "page": 3,
+   "inst": "Clarinets",
+   "bar": 53,
+   "pitch": "F5",
+   "R": false,
+   "links": [],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": [
+    "Ab4"
+   ]
+  },
+  {
+   "plate": "litolff",
+   "page": 3,
+   "inst": "Clarinets",
+   "bar": 54,
+   "pitch": "F5",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:098995",
+     "abstained",
+     "step_between",
+     null
+    ],
+    [
+     "run",
+     "obs:098999",
+     "abstained",
+     "chord_twin_note_unread",
+     null
+    ]
+   ],
+   "lost_verdict": "wrong",
+   "lost_got": "G5",
+   "partner": [
+    "Ab4"
+   ]
+  },
+  {
+   "plate": "litolff",
+   "page": 3,
+   "inst": "Bassoons",
+   "bar": 49,
+   "pitch": "D3",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:098916",
+     "abstained",
+     "step_conflict_one_end_contested",
+     null
+    ],
+    [
+     "old",
+     "glyph/3/0/3/0/2",
+     "decided",
+     "paired_by_page_binding",
+     null
+    ],
+    [
+     "old",
+     "glyph/3/0/3/1/12",
+     "decided",
+     "paired_by_page_binding",
+     null
+    ]
+   ],
+   "lost_verdict": "wrong",
+   "lost_got": "Eb3",
+   "partner": [
+    "B2"
+   ]
+  },
+  {
+   "plate": "litolff",
+   "page": 3,
+   "inst": "Bassoons",
+   "bar": 52,
+   "pitch": "A3",
+   "R": false,
+   "links": [],
+   "lost_verdict": "wrong",
+   "lost_got": "B#3",
+   "partner": [
+    "Eb3"
+   ]
+  },
+  {
+   "plate": "litolff",
+   "page": 3,
+   "inst": "Bassoons",
+   "bar": 53,
+   "pitch": "A3",
+   "R": false,
+   "links": [],
+   "lost_verdict": "wrong",
+   "lost_got": "Ab3",
+   "partner": [
+    "Eb3"
+   ]
+  },
+  {
+   "plate": "litolff",
+   "page": 3,
+   "inst": "Bassoons",
+   "bar": 54,
+   "pitch": "A3",
+   "R": false,
+   "links": [],
+   "lost_verdict": "wrong",
+   "lost_got": "Ab3",
+   "partner": [
+    "Eb3"
+   ]
+  },
+  {
+   "plate": "litolff",
+   "page": 3,
+   "inst": "Horns",
+   "bar": 50,
+   "pitch": "D5",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:098940",
+     "abstained",
+     "end_unbound",
+     null
+    ],
+    [
+     "run",
+     "obs:098943",
+     "written",
+     null,
+     "tie"
+    ],
+    [
+     "old",
+     "glyph/3/0/4/1/1",
+     "decided",
+     "paired_by_page_binding",
+     null
+    ],
+    [
+     "old",
+     "glyph/3/0/4/2/8",
+     "decided",
+     "paired_by_page_binding",
+     null
+    ]
+   ],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": [
+    "E5"
+   ]
+  }
+ ],
+ "far_lost": [
+  {
+   "plate": "litolff",
+   "page": 2,
+   "inst": "Bassoons",
+   "bar": 23,
+   "pitch": "F2",
+   "R": true,
+   "links": [],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": []
+  },
+  {
+   "plate": "litolff",
+   "page": 2,
+   "inst": "Violin I",
+   "bar": 26,
+   "pitch": "F4",
+   "R": true,
+   "links": [],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": []
+  },
+  {
+   "plate": "litolff",
+   "page": 2,
+   "inst": "Violin II",
+   "bar": 31,
+   "pitch": "B3",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:064981",
+     "abstained",
+     "step_conflict",
+     null
+    ]
+   ],
+   "lost_verdict": "wrong",
+   "lost_got": "C4",
+   "partner": []
+  },
+  {
+   "plate": "litolff",
+   "page": 2,
+   "inst": "Oboes",
+   "bar": 48,
+   "pitch": "G5",
+   "R": true,
+   "links": [
+    [
+     "piece",
+     "obs:064927",
+     "abstained",
+     "system_edge",
+     null
+    ],
+    [
+     "piece",
+     "obs:064984",
+     "abstained",
+     "system_edge",
+     null
+    ]
+   ],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": []
+  },
+  {
+   "plate": "litolff",
+   "page": 2,
+   "inst": "Clarinets",
+   "bar": 48,
+   "pitch": "E4",
+   "R": true,
+   "links": [
+    [
+     "piece",
+     "obs:064926",
+     "abstained",
+     "system_edge",
+     null
+    ],
+    [
+     "piece",
+     "obs:064986",
+     "abstained",
+     "system_edge",
+     null
+    ]
+   ],
+   "lost_verdict": "wrong",
+   "lost_got": "F4",
+   "partner": []
+  },
+  {
+   "plate": "litolff",
+   "page": 3,
+   "inst": "Flutes",
+   "bar": 50,
+   "pitch": "F6",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:098942",
+     "abstained",
+     "end_unbound",
+     null
+    ],
+    [
+     "run",
+     "obs:098944",
+     "abstained",
+     "end_unbound",
+     null
+    ]
+   ],
+   "lost_verdict": "wrong",
+   "lost_got": "Eb6",
+   "partner": [
+    "D6"
+   ]
+  },
+  {
+   "plate": "litolff",
+   "page": 3,
+   "inst": "Flutes",
+   "bar": 52,
+   "pitch": "C6",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:098965",
+     "written",
+     null,
+     "tie"
+    ],
+    [
+     "run",
+     "obs:098972",
+     "abstained",
+     "end_unbound",
+     null
+    ],
+    [
+     "run",
+     "obs:098973",
+     "abstained",
+     "end_unbound",
+     null
+    ]
+   ],
+   "lost_verdict": "wrong",
+   "lost_got": "Bb5",
+   "partner": [
+    "Eb6"
+   ]
+  },
+  {
+   "plate": "litolff",
+   "page": 3,
+   "inst": "Flutes",
+   "bar": 53,
+   "pitch": "Eb6",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:098973",
+     "abstained",
+     "end_unbound",
+     null
+    ],
+    [
+     "run",
+     "obs:098976",
+     "abstained",
+     "step_conflict",
+     null
+    ]
+   ],
+   "lost_verdict": "wrong",
+   "lost_got": "D6",
+   "partner": [
+    "C6"
+   ]
+  },
+  {
+   "plate": "litolff",
+   "page": 3,
+   "inst": "Clarinets",
+   "bar": 52,
+   "pitch": "F5",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:098963",
+     "written",
+     null,
+     "tie"
+    ],
+    [
+     "run",
+     "obs:098969",
+     "written",
+     null,
+     "slur"
+    ],
+    [
+     "old",
+     "glyph/3/0/2/3/5",
+     "decided",
+     "paired_by_page_binding",
+     null
+    ]
+   ],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": [
+    "Ab4"
+   ]
+  },
+  {
+   "plate": "litolff",
+   "page": 3,
+   "inst": "Clarinets",
+   "bar": 54,
+   "pitch": "Ab4",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:098999",
+     "abstained",
+     "chord_twin_note_unread",
+     null
+    ]
+   ],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": [
+    "F5"
+   ]
+  },
+  {
+   "plate": "litolff",
+   "page": 3,
+   "inst": "Horns",
+   "bar": 49,
+   "pitch": "D5",
+   "R": true,
+   "links": [
+    [
+     "run",
+     "obs:098930",
+     "abstained",
+     "end_unbound",
+     null
+    ],
+    [
+     "run",
+     "obs:098935",
+     "written",
+     null,
+     "tie"
+    ],
+    [
+     "run",
+     "obs:098940",
+     "abstained",
+     "end_unbound",
+     null
+    ],
+    [
+     "old",
+     "glyph/3/0/4/0/5",
+     "decided",
+     "paired_by_page_binding",
+     null
+    ],
+    [
+     "old",
+     "glyph/3/0/4/1/9",
+     "decided",
+     "paired_by_page_binding",
+     null
+    ]
+   ],
+   "lost_verdict": "unread",
+   "lost_got": "",
+   "partner": [
+    "E5"
+   ]
+  }
+ ]
+}
