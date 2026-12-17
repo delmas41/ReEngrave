@@ -247,3 +247,25 @@ class HeadPlaceFromInk(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DotBoxedAsAHead(unittest.TestCase):
+    """r5, real pixels (Brahms p1 Clarinet bar 9; Sean: B-flat dotted quarter). The detector boxed the augmentation dot as a head on a line;
+    no head reading fits it (it is a dot), and with no position the dot lost its height and the B-flat its dot. Its place is read from its
+    own ink, as a dot's: space 3, the space above its head on line 4 -- never the box centre."""
+
+    def test_r5_a_dot_boxed_as_a_head_is_placed_by_its_own_ink(self):
+        ink, m = _case("brahms_clarinet9_dot")
+        b = m["dot_box"]
+        lines = H.local_lines(ink, m["staff_lines"], m["sp"], (b[0] + b[2]) / 2.0)
+        p = H.dot_place(ink, b, lines, m["sp"])
+        self.assertIsNotNone(p)
+        self.assertEqual(int(round(p)), m["truth"][0])                       # space 3
+        from tools.omr.staged.adjudicators import aug_dot_join as A
+        self.assertIs(A.mark_head_compatible(p, float(m["truth"][1])), True)  # the dot of the head on line 4
+
+    def test_r5_blank_paper_has_no_dot_place(self):
+        ink, m = _case("brahms_clarinet9_dot")
+        b = m["dot_box"]
+        blank = np.zeros_like(ink)
+        self.assertIsNone(H.dot_place(blank, b, m["staff_lines"], m["sp"]))

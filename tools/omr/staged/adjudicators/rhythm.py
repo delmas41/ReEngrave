@@ -1238,6 +1238,12 @@ def _dots_boxed_as_heads(ev: Evidence, cell, mine, head_box, heads, space,
     pos = {r.subject.to_key(): r.value for r in ev.rows(
         Q.NOTEHEAD_STAFF_POSITION, scope=Scope.SELF_AND_DESCENDANTS,
         subject=cell)}
+    # ROADMAP 2.593 r5 (flag `OMR_HEAD_PLACE_FROM_INK`): a dot-sized box no head reading fits has no head position; its own ink's place, read
+    # as a dot's (`head_place_ink.dot_place`), is its height here -- never the box centre
+    for a_ in ev.refusals(Q.NOTEHEAD_STAFF_POSITION, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        dpos = (a_.detail or {}).get("dot_ink_position")
+        if dpos is not None:
+            pos.setdefault(a_.subject.to_key(), float(dpos))
     # the dot-class boxes of the cell: a mark on the SAME ink as one of them is
     # that dot boxed twice (Brahms p0 `0/0/6/1/18` under dot `/19`), and the
     # dot box's own role verdict speaks for it -- one source counts once

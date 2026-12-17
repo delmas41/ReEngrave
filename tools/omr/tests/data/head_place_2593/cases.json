@@ -636,5 +636,33 @@
    217
   ],
   "sp": 21.75
+ },
+ "brahms_clarinet9_dot": {
+  "source": "brahms 317803 p1 glyph/1/0/2/1/7 (a noteheadBlackOnLine box over the augmentation dot) and /15 (the B-flat it dots); crop x 2164..2339, y 991..1211 of the pipeline page raster",
+  "truth": [
+   3,
+   4
+  ],
+  "where": "Clarinet bar 9 (Sean: Bb4 dotted quarter): the dot stands in space 3, above its head on line 4",
+  "dot_box": [
+   106.0,
+   84.3,
+   120.2,
+   98.1
+  ],
+  "head_box": [
+   55.8,
+   91.0,
+   94.4,
+   123.5
+  ],
+  "staff_lines": [
+   55,
+   82,
+   110,
+   137,
+   165
+  ],
+  "sp": 27.5
  }
 }

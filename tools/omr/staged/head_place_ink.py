@@ -121,6 +121,41 @@ def local_lines(ink, lines, sp, x):
     return [float(y) + bd for y in lines]
 
 
+#: round 5: a box no wider and no taller than this (staff spaces) that no head reading fits may be a DOT the detector boxed as a head (the
+#: same size as `aug_dot_join.DOT_SHAPED_MAX_SPACES`); its place is read from its own ink, as a dot's
+DOT_BOX_MAX = 0.75
+
+
+def dot_place(ink, box, lines, sp, claimed=None):
+    """ROADMAP 2.593 r5: the staff position (half-steps from the top line, the head's unit) of a DOT the detector boxed as a head, read from
+    the dot's own ink: the centre of the ink rows inside its box (a quarter space of margin), the rows of the five local lines left out.
+    The box only says where to look. None where no ink of its own is there. Brahms p1 Clarinet bar 9 (`1/0/2/1/7`): with the head reader
+    refusing the box (no head fits) the dot lost its height and the dotted B-flat beside it lost its dot."""
+    H, W = ink.shape
+    pad = 0.25 * sp
+    x0, x1 = max(0, int(box[0] - pad)), min(W, int(box[2] + pad) + 1)
+    y0, y1 = max(0, int(box[1] - pad)), min(H, int(box[3] + pad) + 1)
+    if x1 - x0 < 2 or y1 - y0 < 2:
+        return None
+    sub = ink[y0:y1, x0:x1].copy()
+    if claimed is not None:
+        sub &= ~np.asarray(claimed[y0:y1, x0:x1], dtype=bool)
+    half = max(1.0, 0.12 * sp)          # a line's own rows: its centre +- about half a line's thickness
+    ys = np.arange(y0, y1)
+    keep = np.ones(len(ys), dtype=bool)
+    for L in lines:
+        keep &= np.abs(ys - L) > half
+    w = sub.sum(axis=1).astype(float) * keep
+    if w.sum() <= 0:
+        return None
+    yc = float((ys * w).sum() / w.sum())
+    L = sorted(float(v) for v in lines)
+    for k in range(4):
+        if yc <= L[k + 1] or k == 3:
+            return 2.0 * k + 2.0 * (yc - L[k]) / max(1e-6, (L[k + 1] - L[k]))
+    return None
+
+
 def columns(boxes, sp, inside=None):
     """Group head boxes (page px x0,y0,x1,y1) into columns: lists of indices. A box overlapping a member by SAME_HEAD_IOU is that head boxed
     twice and joins nothing. A box taller than BOX_ONE_HEAD_MAX_SPACES identifies no single head: it is neither a member nor masked.

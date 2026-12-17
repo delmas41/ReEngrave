@@ -2168,9 +2168,10 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
             if got is not None:
                 # 2.593 r2: no reading of the ink fits (or one fits and another is unsure): the position is NOT read -- never the box centre.
                 # The abstention says how close it came (the best reading's signed margin, and every reading the ink did not rule out).
+                ab_extra = {"dot_ink_position": got["dot_ink_position"]} if got.get("dot_ink_position") is not None else {}
                 log.abstain(g, Q.NOTEHEAD_STAFF_POSITION, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                             reason=ABSTAIN.HEAD_PLACE_NO_READING, head_place_margin=got.get("margin"),
-                            detector_position_float=round(float(box_pos), 3))
+                            detector_position_float=round(float(box_pos), 3), **ab_extra)
                 continue
             # ⚠️ ROADMAP 2.73. A box that is half a hollow head cut by a line
             # centres half a head off the head: ITS centre reads a space where
@@ -2302,6 +2303,13 @@ def _head_places_from_ink(c: Any, dets: Sequence[Any], page_ink: Any, top_y: flo
         cands = (r.get("candidates") or [None] * len(key))[at] if step is None else None
         out[gi] = {"step": step, "why": r["why"], "candidates": cands, "margin": r.get("margin"), "bound": bool(r.get("bound")),
                    "readings": [[list(h[0]), h[1]] for h in r.get("hyp", []) if h[1] != "no"]}
+        bx = boxes[k]
+        if step is None and not cands and (bx[2] - bx[0]) <= H.DOT_BOX_MAX * sp and (bx[3] - bx[1]) <= H.DOT_BOX_MAX * sp:
+            # r5: no head fits a dot-sized box -- it may be a dot boxed as a head; its place is read from its own ink, as a dot's
+            Ld = H.local_lines(page_ink, lines_p, sp, (bx[0] + bx[2]) / 2.0)
+            dp = H.dot_place(page_ink, bx, Ld, sp, claimed=claimed)
+            if dp is not None:
+                out[gi]["dot_ink_position"] = round(float(dp), 3)
     return out
 
 
