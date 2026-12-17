@@ -60,3 +60,38 @@ written pitches; where the other 47 went is not known.
 Sheet of the 7 changed notes (print only; the red box is ours): `out/print/2593-read1/changed_notes.png`.
 All three faults are with the lane's round 2 (a real-pixel test of Clarinets 50; the wired function reconciled
 with the offline test; the 47).
+
+## Round 2 (2026-12-16 night, `origin/lane-2.593` 08f296f30): no box centre; NOT CLEAN YET -- 74 written heads would be unread
+Sean on round 1's fallback: *"Why do the 76 still use the box center?! The whole point of the land was to get away
+from that"* (the manager's brief had asked for it; withdrawn).
+PROCESS LESSON (the lane's): round 1's harness was not the reader the pipeline runs -- a different raster (RGB
+< 128 against the pipeline's own binary), staff-wide lines that in some cells sit a whole step off the cell's own,
+and only the judged heads. Test the wired reader on the pipeline's raster and lines, over every box it will meet.
+READ 1 ANSWERED: (1) Clarinets 50 G4 -> A4: an unjudged head, so the table never counted it; its ring shows only
+above its line and round 1 let a hole sit 0.6 of a step from where its head is -- now 0.35 (judged heads in a
+space: q95 0.27); real-pixel test fails on 0a6c21839, passes now. (2) the refusals are mostly boxes later refused
+as heads (Brahms black 134 of 139). (3) the 47 placed differently and not written differently: most already moved
+there by the hole / stacked / ink-extent patches or never written; 2.516's pair rule could move an ink-placed lower
+head afterwards (now blocked); the exact split is NOT verified (records deleted).
+ROUND 1'S 76 UNPLACED, BY CAUSE: a hollow head on a line whose hole was hidden by the stem column 33; a far head
+taken into the column 16; two readings fit 10; a box over two heads 6; ink beyond the outer line 6; a space read
+empty 3; a thin side on a line 2.
+ROUND 2: the hole read across the whole column; each hole must sit where its head is; far heads and boxes over 2.5
+spaces tall left out of columns; two fitting readings -> candidates from ink, written blue; none -> the position
+abstains (`head_place_no_reading`). No in-staff position comes from the box centre (a test fails if one does).
+ONE BOX USE LEFT: where two readings fit, the box picks which candidate is written first -- to be replaced by the
+ink's own margin (the manager's ruling, from "a refusal says how close it came").
+TABLE (judged heads inside the staff; RE-RUN BY THE MANAGER, `python3 .../micro/table.py -v`, same figures):
+  Litolff hollow: right 147 kept / 0 wrong / 0 blue / 25 unread; a step off: 5 fixed, 4 unread
+  Litolff black:  340 / 0 / 3 / 14; a step off: 4 fixed, 3 still wrong (Oboes 32), 1 blue
+  Brahms black:   387 / 0 / 2 / 1          Brahms hollow: 1 / 0 / 0 / 1
+Flag ON, every written in-staff head: blue 7 Litolff, 2 Brahms; UNREAD 68 Litolff (of 734), 6 Brahms (of 497).
+AS IT STANDS IT IS NOT A LANDING: 9 step-off notes fixed against 41 right notes made unread on his pages.
+THE MANAGER'S LOOK AT THE 45 JUDGED UNREAD HEADS (crops `out/print/2593-unread/`, the red box is ours): nearly
+every hollow one has a tie or slur end touching or crossing the head (the held chords of bars 46-54, single
+half notes with an arc under them); the black ones are a staccato dot fused to the top of the head (Oboes 20, 38,
+40, 42, 43) or a beam or ledger stroke against it. ONE LIKENESS: ANOTHER MARK'S INK TOUCHES THE HEAD -- and arcs,
+dots and beams are all marks the claim order reads BEFORE the heads. Not tried: measuring the head with the ink
+those marks have already claimed set aside.
+NOT VERIFIED: no gather of round 2; what a position abstention does downstream (owner, arcs, chords, whether the
+bar is marked red); the 4 whole notes; far heads not started.
