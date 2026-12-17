@@ -203,6 +203,27 @@ def _first_glyph(cands: Any) -> Optional[str]:
     return None
 
 
+def _glyphs_of(cands: Any) -> List[str]:
+    """Every `glyph/...` key in a run end's `candidates`, in order, once each."""
+    out: List[str] = []
+    stack = list(cands or ())
+    while stack:
+        c = stack.pop(0)
+        if isinstance(c, (list, tuple)):
+            stack[0:0] = list(c)
+        elif isinstance(c, str) and c.startswith("glyph/") and c not in out:
+            out.append(c)
+    return out
+
+
+OPEN_ARC_CHORD_MEMBERS_ENV = "OMR_OPEN_ARC_CHORD_MEMBERS"
+
+
+def open_arc_chord_members_enabled() -> bool:
+    """ROADMAP 2.593 r6, `OMR_OPEN_ARC_CHORD_MEMBERS`: built OFF (`1`/`true`/`yes`/`on` turns it on). EXPORT only."""
+    return os.environ.get(OPEN_ARC_CHORD_MEMBERS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def open_run_note(run: Dict[str, Any]) -> Optional[tuple]:
     """RULE 2: `(note, side)` a refused run is marked on -- the head its bound end names, else its left end's first candidate, else its right's.
     `side` is the arc's side OF THAT NOTE: `start` where the note is the arc's left end (the arc leaves it), `stop` where it is the right end."""
@@ -239,6 +260,13 @@ def open_run_notes(run: Dict[str, Any]) -> List[tuple]:
             continue
         if g:
             out.append((g, role))
+            if open_arc_chord_members_enabled():
+                # ROADMAP 2.593 r6 (`OMR_OPEN_ARC_CHORD_MEMBERS`, built OFF): an open end whose candidates are several heads of ONE bar names
+                # them all -- the arc cannot say which member it leaves, and the first may carry its own tie, which hides the mark (Litolff
+                # p3 Clarinets bar 49: the open tie's first candidate was the G4, tied on its own; the E4 it leaves went unmarked)
+                for g2 in _glyphs_of(end.get("candidates")):
+                    if g2 != g and g2.split("/")[:5] == g.split("/")[:5]:      # the same staff, the same bar
+                        out.append((g2, role))
     if not out and run.get("edge_head"):
         out.append((str(run["edge_head"]), ("stop" if run.get("edge") == "left" else "start")))
     return list(dict.fromkeys(out))

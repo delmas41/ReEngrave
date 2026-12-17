@@ -907,8 +907,23 @@ def _clef_changes_by_bar(rec: Any, staff_key: str) -> Dict[int, str]:
         if not kind:
             continue
         k = int(d.get("cell") or 0)
+        if clef_bar_from_ink_enabled():
+            # ROADMAP 2.593 r6 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF): a clef change stands in the bar where ITS OWN INK stands -- the
+            # row's `cell` is the bar its claimed ink's left edge falls in (`gather`, `cell_at(area[0])`, against the staff's barlines) --
+            # never a bar chosen by which heads were pitched from it (Brahms p1 Bassoon bar 19: two barline boxes that are no notes had
+            # carried the clef into its own bar; with their positions refused it moved to bar 20)
+            out[k] = str(kind)
+            continue
         out[k if k in cited.get(o.get("id"), set()) else k + 1] = str(kind)
     return out
+
+
+#: ROADMAP 2.593 r6: the clef change's bar from its own ink (built OFF; `1`/`true`/`yes`/`on` turns it on)
+CLEF_BAR_FROM_INK_ENV = "OMR_CLEF_CHANGE_BAR_FROM_ITS_INK"
+
+
+def clef_bar_from_ink_enabled() -> bool:
+    return os.environ.get(CLEF_BAR_FROM_INK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
 def _after_unread_clef(rec: Any, s: Dict[str, Any], box_obs: Dict[str, Any]) -> bool:

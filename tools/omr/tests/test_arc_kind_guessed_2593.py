@@ -54,3 +54,33 @@ class GuessedRunMarksBothNotes(unittest.TestCase):
 
     def test_a_run_unread_for_another_reason_is_unchanged(self):
         self.assertEqual(self._halves(False), ["glyph/3/0/4/5/6"])
+
+
+class OpenArcNamesEveryChordMember(unittest.TestCase):
+    """r6 (`OMR_OPEN_ARC_CHORD_MEMBERS`, built OFF; EXPORT): the real run of Litolff p3 Clarinets bars 49 -> 50 (Sean: E4 tied, G4 tied). Its
+    left end is unbound (unread ink at the end) with the chord's two heads as candidates, the G4 first; the G4 carries its own written tie,
+    so the open mark on it was not drawn and the E4's missing tie was hidden."""
+    RUN = {"ordinal": 29, "row": "obs:098980", "status": "abstained", "witnesses": ["glyph/3/0/2/0/3", "glyph/3/0/3/0/1"],
+           "home": "staff/3/0/2", "why": "end_unbound",
+           "left": {"unbound": "unread_ink_at_end", "candidates": [["glyph/3/0/2/0/7", "glyph/3/0/2/0/7", "glyph/3/0/2/0/9", "glyph/3/0/2/0/7"],
+                                                                  "page_stroke:332"], "margin_spaces": -0.973},
+           "right": {"head": "glyph/3/0/2/1/7"}}
+
+    def _notes(self, on):
+        import os
+        from tools.omr.staged import not_dropped as N
+        old = os.environ.get(N.OPEN_ARC_CHORD_MEMBERS_ENV)
+        os.environ[N.OPEN_ARC_CHORD_MEMBERS_ENV] = "1" if on else "0"
+        try:
+            return N.open_run_notes(self.RUN)
+        finally:
+            if old is None:
+                os.environ.pop(N.OPEN_ARC_CHORD_MEMBERS_ENV, None)
+            else:
+                os.environ[N.OPEN_ARC_CHORD_MEMBERS_ENV] = old
+
+    def test_on_the_e4_is_named_too(self):
+        self.assertIn(("glyph/3/0/2/0/9", "start"), self._notes(True))
+
+    def test_off_unchanged(self):
+        self.assertEqual(self._notes(False), [("glyph/3/0/2/0/7", "start"), ("glyph/3/0/2/1/7", "stop")])
