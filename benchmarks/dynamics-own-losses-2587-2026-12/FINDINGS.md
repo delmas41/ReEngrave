@@ -84,3 +84,11 @@ MANAGER (OURS): on the (B) control the crop look reads 125-129 of 140 that the p
 only ADD to the page read, never replace it. A build would be a second look by the production detector at 10 px a
 space (as `letter_look`, 2.107) -- on each dynamic's own box, and on the band at a sibling's place -- filing its
 letters under its own reader name; ADJUDICATE refuses letters inside a word. Not built; GATHER slot taken.
+
+## Round 3 follow-up: the own-box look on the control (2026-12-16; saved results only) -- NOT CLEAN, LANE CLOSED, NOTHING BUILT
+The same own-box look (detector at 10 px a space) on the 140 dynamics the file writes right: lines out 127 same /
+4 different / 9 nothing; lines in 130 / 3 / 7. The disagreements: Litolff p2 Cello & Bass 18 `p` read `mp`,
+Violin II 40 `sf` read `f`, p3 Trumpets 52 `ff` read `f`, Brahms p1 Violin 21 `pp` read `p` -- three of the four
+are the look losing a letter in merged ink, the same fault it fixes elsewhere. On all 152: right->wrong 4,
+wrong->right 7, 12 places would be written blue (4 of them right and plain today). The 7 wins also rest on a box
+hand-placed for the 12 named places. MANAGER: three rounds, nothing built; closed.
