@@ -7,7 +7,7 @@
 [0 Flute]   # system 0, staff 0
 247: F5+F6/8 Ab5+Ab6/8*3
 248: F5+F6/8 G5+G6/8*3
-249: Eb6/2  {fermata@0}  ? flute: a head on the E6 ledger line with a second blob just above it (F6 or G6?): is it one note Eb6, or a chord of two?
+249: Eb6+G6/2  {fermata@0}
 250: r/8 G6/8 F6+G6/8*2
 251: D6+G6/2~
 252: D6+G6/2  {fermata@0}
@@ -22,7 +22,7 @@
 261: F4/2 || F4/2
 
 [1 Oboe]   # system 0, staff 1
-247: F5/8 Ab5/8*3 || F5/8 Ab5/8*3  ? oboe: a stem-up beam of 4 eighths plus lower heads; are both players on the same notes, or does the lower voice differ?
+247: F5/8 Ab5/8*3 || F5/8 Ab5/8*3
 248: F4+F5/8 G4+G5/8*3
 249: F5+Ab5/2
 250: r/8 F5+G5/8*3
@@ -341,7 +341,7 @@
 265: G2/4 r/4
 266: C3/4 r/4  {cresc.@0}
 267: Ab2/4 r/4
-268: G2/4 r/4  {ff@0 fermata@1}  ? Bassi: one low head under the staff on beat 1 (the program saw none): is it G2, and a single note for both cello and bass?
+268: G2/4 r/4  {ff@0 arco.@0 fermata@1}
 269: R
 270: R
 271: R
