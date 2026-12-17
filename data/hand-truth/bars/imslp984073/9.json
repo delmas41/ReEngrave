@@ -1420,7 +1420,7 @@
     ]
    },
    "events": "G5/2 F5/4 Eb5/4 D5/2 F5/4 Eb5/4 D5/4 || R",
-   "marks": "free-time@0 f@0 Adagio.@0 fermata@0 fermata@8 hairpin-dim@0 hairpin-stop@4 grace-Eb5@6 grace-D5@6 grace-C5@6 grace-D5@6",
+   "marks": "free-time@0 f@0 Adagio.@0 fermata@0 fermata@8 fermata2@0 slur-start@2 slur-stop@8 hairpin-dim@0 hairpin-stop@4 grace-Eb5@6 grace-D5@6 grace-C5@6 grace-D5@6",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1435,9 +1435,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
-    "sheets": "question-oboe-cadenza-bar-268 df4f646a5",
+    "sheets": "question-oboe-cadenza-bar-268 df4f646a5; batch-04 bae7f67dd",
     "n": 130,
-    "said": "The cadenza is free time so it has no specific meter. G half note F and E quarter notes D half note, grace 16th notes E D C D, quarter notes F E D. Adagio. fermatas over the first half note and the last quarter note. A second voice under that is just a whole rest with a fermata. f dynamic on first note and the decrescendo hairpin till the second half note."
+    "said": "The cadenza is free time so it has no specific meter. G half note F and E quarter notes D half note, grace 16th notes E D C D, quarter notes F E D. Adagio. fermatas over the first half note and the last quarter note. A second voice under that is just a whole rest with a fermata. f dynamic on first note and the decrescendo hairpin till the second half note. / 130 needs a long slur from the first quarter note to the very last quarter note. And it looks like the whole note rests with the fermata on the lower second voice is not displaying correctly."
    }
   }
  ]

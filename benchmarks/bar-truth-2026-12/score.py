@@ -178,6 +178,9 @@ def canon(marks: List[str]) -> List[str]:
         kl = k0.lower()
         if kl.startswith("key=") or kl == "slurs-below":
             continue          # the key a staff prints (a drawing fact for the tile), not a mark scored here
+        if kl == "fermata2":
+            out.append("fermata")     # the lower voice's fermata (Litolff p9 oboe 268): a fermata
+            continue
         if kl.startswith("slur2-"):
             out += ["slur-" + kl[6:]] * 2
         elif kl == "arc-to-next":
