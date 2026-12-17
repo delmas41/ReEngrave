@@ -3,20 +3,20 @@
   {
    "stage": "ADJUDICATE",
    "reason": "decided_wrong",
-   "n": 90,
-   "hidden": 38,
+   "n": 81,
+   "hidden": 39,
    "kinds": {
-    "note": 59,
-    "slur": 13,
-    "rest": 9,
-    "tie": 8,
+    "note": 57,
+    "slur": 12,
+    "tie": 6,
+    "rest": 5,
     "word": 1
    },
    "sentence": "read, and decided to the wrong value: a head a step off, a wrong accidental, a tie bound as a slur",
    "pages": {
     "litolff p2": 29,
     "litolff p3": 28,
-    "brahms p1": 33
+    "brahms p1": 24
    },
    "items": [
     "litolff p2 Flutes bar 18 rest beat 0 rest",
@@ -79,18 +79,10 @@
     "brahms p1 Flute bar 9 value beat 1.5 Ab6",
     "brahms p1 Flute bar 11 value beat 0.5 Ab5",
     "brahms p1 Oboe bar 9 pitch beat 0 G5",
-    "brahms p1 Oboe bar 11 rest beat 0.5 rest",
-    "brahms p1 Oboe bar 11 rest beat 1.5 rest",
-    "brahms p1 Oboe bar 11 rest beat 2.5 rest",
     "brahms p1 Clarinet bar 10 pitch beat 0 Bb4",
     "brahms p1 Clarinet bar 14 tie beat 0 Eb4",
-    "brahms p1 Bassoon bar 11 pitch beat 0 B3",
-    "brahms p1 Bassoon bar 11 value beat 1.5 Cb4",
-    "brahms p1 Bassoon bar 11 tie beat 1.5 Cb4",
-    "brahms p1 Bassoon bar 11 tie beat 2.5 Cb4",
     "brahms p1 Bassoon bar 12 pitch beat 0.5 Bb3",
     "brahms p1 Bassoon bar 12 pitch beat 0.5 Ab3",
-    "brahms p1 Bassoon bar 13 rest beat 0.5 rest",
     "brahms p1 Bassoon bar 14 tie beat 0 E4",
     "brahms p1 Horn bar 8 pitch beat 0 C4",
     "brahms p1 Horn bar 8 rest beat 1.5 rest",
@@ -101,7 +93,6 @@
     "brahms p1 Horn bar 22 value beat 0 E4",
     "brahms p1 Flute bar 11 slur slur beat 2.5 -> bar 12 beat 0.5 #2",
     "brahms p1 Oboe bar 8 slur slur beat 0 -> bar 8 beat 4",
-    "brahms p1 Bassoon bar 11 slur slur beat 0.5 -> bar 11 beat 2",
     "brahms p1 Bassoon bar 11 slur slur beat 0.5 -> bar 11 beat 2 #2",
     "brahms p1 Bassoon bar 18 slur slur beat 2.5 -> bar 20 beat 2.5",
     "brahms p1 Violin bar 8 slur slur beat 0.25 -> bar 8 beat 1.25",
@@ -114,10 +105,10 @@
   {
    "stage": "GATHER",
    "reason": "extra_from_other_ink",
-   "n": 46,
+   "n": 42,
    "hidden": 22,
    "kinds": {
-    "note": 18,
+    "note": 14,
     "dynamic": 9,
     "staccato": 7,
     "slur": 7,
@@ -129,7 +120,7 @@
    "pages": {
     "litolff p2": 10,
     "litolff p3": 11,
-    "brahms p1": 25
+    "brahms p1": 21
    },
    "items": [
     "litolff p2 Oboes bar 21 extra beat 0 F4",
@@ -156,11 +147,7 @@
     "brahms p1 Flute bar 9 mark:word extra a pizz #0",
     "brahms p1 Oboe bar 9 extra beat 4.5 rest",
     "brahms p1 Oboe bar 9 mark:word extra a pizz #0",
-    "brahms p1 Oboe bar 11 extra beat 2 rest",
-    "brahms p1 Oboe bar 11 extra beat 6.5 rest",
-    "brahms p1 Oboe bar 11 extra beat 7.5 rest",
     "brahms p1 Oboe bar 13 mark:trill extra tr #0",
-    "brahms p1 Bassoon bar 11 extra beat 3.5 Cb4",
     "brahms p1 Horn bar 8 extra beat 0.5 rest",
     "brahms p1 Horn bar 8 extra beat 2 rest",
     "brahms p1 Horn bar 8 mark:dynamic extra f #0",
@@ -183,11 +170,11 @@
   {
    "stage": "PAGE",
    "reason": "no_box_ink_there",
-   "n": 28,
+   "n": 29,
    "hidden": 17,
    "kinds": {
+    "rest": 8,
     "slash": 8,
-    "rest": 7,
     "note": 4,
     "word": 3,
     "dynamic": 2,
@@ -200,7 +187,7 @@
    "pages": {
     "litolff p2": 11,
     "litolff p3": 10,
-    "brahms p1": 7
+    "brahms p1": 8
    },
    "items": [
     "litolff p2 Oboes bar 32 mark:dynamic p #0",
@@ -224,6 +211,7 @@
     "litolff p3 Clarinets bar 70 rest beat 0 rest",
     "litolff p3 Cello & Bass bar 82 mark:clef clef-tenor #0",
     "litolff p3 Flutes bar 71 slur slur beat 0 -> bar 73 beat 1",
+    "brahms p1 Bassoon bar 13 rest beat 0.5 rest",
     "brahms p1 Bassoon bar 13 rest beat 1 rest",
     "brahms p1 Bassoon bar 13 rest beat 1.5 rest",
     "brahms p1 Viola bar 11 mark:word espr #0",
@@ -317,41 +305,6 @@
    ]
   },
   {
-   "stage": "EXPORT",
-   "reason": "written_at_other_beat",
-   "n": 17,
-   "hidden": 0,
-   "kinds": {
-    "rest": 11,
-    "note": 6
-   },
-   "sentence": "written, but at another beat of its bar: the bar's time slid",
-   "pages": {
-    "litolff p2": 5,
-    "litolff p3": 1,
-    "brahms p1": 11
-   },
-   "items": [
-    "litolff p2 Flutes bar 18 pitch beat 1.5 F6",
-    "litolff p2 Oboes bar 21 rest beat 1 rest",
-    "litolff p2 Clarinets bar 32 rest beat 0 rest",
-    "litolff p2 Horns bar 48 pitch beat 0 D5",
-    "litolff p2 Violin I bar 35 pitch beat 0 Bb4",
-    "litolff p3 Bassoons bar 67 pitch beat 0 G3",
-    "brahms p1 Oboe bar 9 rest beat 0.5 rest",
-    "brahms p1 Oboe bar 9 rest beat 1 rest",
-    "brahms p1 Oboe bar 9 rest beat 1.5 rest",
-    "brahms p1 Oboe bar 9 rest beat 2.5 rest",
-    "brahms p1 Oboe bar 11 rest beat 1 rest",
-    "brahms p1 Oboe bar 11 rest beat 0 rest",
-    "brahms p1 Clarinet bar 10 rest beat 0 rest",
-    "brahms p1 Bassoon bar 12 pitch beat 1 B3",
-    "brahms p1 Bassoon bar 12 pitch beat 1 F3",
-    "brahms p1 Horn bar 8 rest beat 0 rest",
-    "brahms p1 Horn bar 8 rest beat 1 rest"
-   ]
-  },
-  {
    "stage": "GATHER",
    "reason": "one_box_two_marks",
    "n": 16,
@@ -385,31 +338,35 @@
   },
   {
    "stage": "EXPORT",
-   "reason": "kept_value_open",
-   "n": 12,
+   "reason": "written_at_other_beat",
+   "n": 15,
    "hidden": 0,
    "kinds": {
-    "note": 12
+    "rest": 9,
+    "note": 6
    },
-   "sentence": "kept as a note to the end, its length left open, dropped when the bar is written",
+   "sentence": "written, but at another beat of its bar: the bar's time slid",
    "pages": {
-    "litolff p2": 3,
-    "litolff p3": 2,
-    "brahms p1": 7
+    "litolff p2": 5,
+    "litolff p3": 1,
+    "brahms p1": 9
    },
    "items": [
-    "litolff p2 Oboes bar 22 pitch beat 1.5 Ab5",
-    "litolff p2 Cello & Bass bar 19 pitch beat 0 C4",
-    "litolff p2 Viola bar 38 pitch beat 1.5 B3",
-    "litolff p3 Horns bar 59 pitch beat 1 G5",
-    "litolff p3 Violin I bar 52 pitch beat 0 C4",
-    "brahms p1 Flute bar 12 pitch beat 1.5 B5",
-    "brahms p1 Flute bar 12 pitch beat 2 C6",
-    "brahms p1 Flute bar 12 pitch beat 2.5 Eb5",
-    "brahms p1 Flute bar 12 pitch beat 1.5 Ab5",
-    "brahms p1 Oboe bar 9 pitch beat 0 B4",
-    "brahms p1 Timpani bar 8 pitch beat 3 C3",
-    "brahms p1 Violin bar 12 pitch beat 1 F4"
+    "litolff p2 Flutes bar 18 pitch beat 1.5 F6",
+    "litolff p2 Oboes bar 21 rest beat 1 rest",
+    "litolff p2 Clarinets bar 32 rest beat 0 rest",
+    "litolff p2 Horns bar 48 pitch beat 0 D5",
+    "litolff p2 Violin I bar 35 pitch beat 0 Bb4",
+    "litolff p3 Bassoons bar 67 pitch beat 0 G3",
+    "brahms p1 Oboe bar 9 rest beat 0.5 rest",
+    "brahms p1 Oboe bar 9 rest beat 1 rest",
+    "brahms p1 Oboe bar 9 rest beat 1.5 rest",
+    "brahms p1 Oboe bar 9 rest beat 2.5 rest",
+    "brahms p1 Clarinet bar 10 rest beat 0 rest",
+    "brahms p1 Bassoon bar 12 pitch beat 1 B3",
+    "brahms p1 Bassoon bar 12 pitch beat 1 F3",
+    "brahms p1 Horn bar 8 rest beat 0 rest",
+    "brahms p1 Horn bar 8 rest beat 1 rest"
    ]
   },
   {
@@ -497,6 +454,31 @@
     "brahms p1 Flute bar 17 mark:word 1 #0",
     "brahms p1 Oboe bar 15 mark:word 1 #0",
     "brahms p1 Bassoon bar 15 mark:word 1 #0"
+   ]
+  },
+  {
+   "stage": "EXPORT",
+   "reason": "kept_value_open",
+   "n": 8,
+   "hidden": 0,
+   "kinds": {
+    "note": 8
+   },
+   "sentence": "kept as a note to the end, its length left open, dropped when the bar is written",
+   "pages": {
+    "litolff p2": 3,
+    "litolff p3": 2,
+    "brahms p1": 3
+   },
+   "items": [
+    "litolff p2 Oboes bar 22 pitch beat 1.5 Ab5",
+    "litolff p2 Cello & Bass bar 19 pitch beat 0 C4",
+    "litolff p2 Viola bar 38 pitch beat 1.5 B3",
+    "litolff p3 Horns bar 59 pitch beat 1 G5",
+    "litolff p3 Violin I bar 52 pitch beat 0 C4",
+    "brahms p1 Oboe bar 9 pitch beat 0 B4",
+    "brahms p1 Timpani bar 8 pitch beat 3 C3",
+    "brahms p1 Violin bar 12 pitch beat 1 F4"
    ]
   },
   {
@@ -645,14 +627,14 @@
   {
    "stage": "DEPENDS",
    "reason": "lost_with_its_note",
-   "n": 153,
-   "hidden": 45,
+   "n": 139,
+   "hidden": 46,
    "kinds": {
-    "note": 77,
-    "tie": 47,
+    "note": 67,
+    "tie": 44,
     "slur": 12,
-    "hairpin": 8,
     "slash": 7,
+    "hairpin": 7,
     "fermata": 1,
     "staccato": 1
    },
@@ -660,7 +642,7 @@
    "pages": {
     "litolff p2": 48,
     "litolff p3": 37,
-    "brahms p1": 68
+    "brahms p1": 54
    },
    "items": [
     "litolff p2 Flutes bar 18 value beat 1.5 D6",
@@ -752,13 +734,6 @@
     "brahms p1 Flute bar 9 value beat 2 B5",
     "brahms p1 Flute bar 9 tie beat 2 B5",
     "brahms p1 Flute bar 9 extra beat 2.5 B5",
-    "brahms p1 Flute bar 12 tie beat 1 B5",
-    "brahms p1 Flute bar 12 value beat 1.5 B5",
-    "brahms p1 Flute bar 12 value beat 2 C6",
-    "brahms p1 Flute bar 12 value beat 2.5 Eb5",
-    "brahms p1 Flute bar 12 tie beat 1 Ab5",
-    "brahms p1 Flute bar 12 value beat 1.5 Ab5",
-    "brahms p1 Flute bar 12 mark:hairpin hairpin-cresc #0",
     "brahms p1 Flute bar 12 mark:hairpin hairpin-dim #0",
     "brahms p1 Flute bar 12 mark:hairpin hairpin-dim #1",
     "brahms p1 Oboe bar 9 pitch beat 1.5 Ab5",
@@ -777,13 +752,6 @@
     "brahms p1 Clarinet bar 10 tie beat 1.5 G4",
     "brahms p1 Clarinet bar 10 extra beat 3.5 G4",
     "brahms p1 Clarinet bar 10 extra beat 4.5 G4",
-    "brahms p1 Bassoon bar 11 pitch beat 0.5 Cb4",
-    "brahms p1 Bassoon bar 11 value beat 0.5 Cb4",
-    "brahms p1 Bassoon bar 11 tie beat 0.5 Cb4",
-    "brahms p1 Bassoon bar 11 pitch beat 2 Bb3",
-    "brahms p1 Bassoon bar 11 value beat 2 Bb3",
-    "brahms p1 Bassoon bar 11 extra beat 1 B3",
-    "brahms p1 Bassoon bar 11 extra beat 3 Bb3",
     "brahms p1 Bassoon bar 11 mark:hairpin hairpin-cresc #1",
     "brahms p1 Bassoon bar 12 value beat 1 B3",
     "brahms p1 Bassoon bar 12 tie beat 1 B3",
@@ -823,72 +791,72 @@
   {
    "name": "L1 another kind's box over its place",
    "lost": [
-    237,
-    309
+    229,
+    291
    ],
    "right": [
-    1798,
-    3840
+    1810,
+    3866
    ],
    "per_kind": [
-    "note 58%/43%",
-    "rest 75%/23%",
-    "tie 92%/98%",
+    "note 60%/43%",
+    "rest 87%/23%",
+    "tie 91%/98%",
     "slur 100%/99%",
     "dynamic 90%/75%",
     "word 83%/85%",
-    "hairpin 92%/86%",
+    "hairpin 92%/84%",
     "other 81%/90%"
    ]
   },
   {
    "name": "L1b a refused box over its place",
    "lost": [
-    110,
-    309
+    102,
+    291
    ],
    "right": [
-    557,
-    3840
+    569,
+    3866
    ],
    "per_kind": [
     "note 29%/10%",
-    "rest 46%/18%",
-    "tie 54%/44%",
-    "slur 44%/33%",
+    "rest 48%/18%",
+    "tie 50%/45%",
+    "slur 42%/34%",
     "dynamic 34%/25%",
     "word 12%/26%",
-    "hairpin 31%/27%",
+    "hairpin 31%/26%",
     "other 47%/41%"
    ]
   },
   {
    "name": "L1d (notes) another head's box within one step of it (a second, a stacked pair)",
    "lost": [
-    50,
-    118
+    48,
+    108
    ],
    "right": [
-    741,
-    2770
+    747,
+    2785
    ],
    "per_kind": [
-    "note 42%/27%"
+    "note 44%/27%"
    ]
   },
   {
    "name": "L1e (marks) its own ink runs into another mark (ink_join.py; measured only where a box exists)",
    "lost": [
-    102,
-    146
+    98,
+    138
    ],
    "right": [
-    591,
-    1022
+    597,
+    1033
    ],
    "per_kind": [
-    "rest 29%/51%",
-    "tie 75%/83%",
+    "rest 33%/51%",
+    "tie 73%/84%",
     "slur 90%/94%",
     "dynamic 76%/52%",
     "word 57%/33%",
@@ -899,18 +867,18 @@
   {
    "name": "L1c two or more boxes of its own kind there",
    "lost": [
-    70,
-    309
+    64,
+    291
    ],
    "right": [
-    623,
-    3840
+    630,
+    3866
    ],
    "per_kind": [
-    "note 7%/8%",
-    "rest 18%/6%",
-    "tie 71%/86%",
-    "slur 59%/73%",
+    "note 6%/8%",
+    "rest 13%/6%",
+    "tie 68%/86%",
+    "slur 58%/73%",
     "dynamic 31%/80%",
     "word 0%/0%",
     "hairpin 0%/0%",
@@ -921,11 +889,11 @@
    "name": "L4 an extra of its kind at the same beat on a neighbouring staff",
    "lost": [
     5,
-    309
+    291
    ],
    "right": [
     0,
-    3840
+    3866
    ],
    "per_kind": [
     "note 3%/0%",
@@ -941,77 +909,77 @@
   {
    "name": "L5 in a bar whose time slid (a note of the bar written at another beat)",
    "lost": [
-    32,
-    309
+    25,
+    291
    ],
    "right": [
-    55,
-    3840
+    38,
+    3866
    ],
    "per_kind": [
-    "note 11%/1%",
-    "rest 32%/1%",
-    "tie 8%/3%",
-    "slur 5%/0%",
+    "note 9%/1%",
+    "rest 39%/1%",
+    "tie 0%/2%",
+    "slur 0%/0%",
     "dynamic 14%/2%",
     "word 8%/0%",
-    "hairpin 0%/5%",
+    "hairpin 0%/2%",
     "other 0%/2%"
    ]
   },
   {
    "name": "L6 a note inside the staff lines",
    "lost": [
-    65,
-    118
+    64,
+    108
    ],
    "right": [
-    1956,
-    2770
+    1958,
+    2785
    ],
    "per_kind": [
-    "note 55%/71%"
+    "note 59%/70%"
    ]
   },
   {
    "name": "L7 two voices in his bar",
    "lost": [
-    95,
-    309
+    77,
+    291
    ],
    "right": [
-    507,
-    3840
+    533,
+    3866
    ],
    "per_kind": [
-    "note 25%/13%",
-    "rest 79%/13%",
-    "tie 33%/20%",
-    "slur 24%/5%",
+    "note 19%/13%",
+    "rest 74%/14%",
+    "tie 27%/22%",
+    "slur 22%/6%",
     "dynamic 55%/14%",
     "word 25%/4%",
-    "hairpin 0%/20%",
+    "hairpin 0%/21%",
     "other 9%/11%"
    ]
   },
   {
    "name": "L7b a wind or brass staff (two players on one staff)",
    "lost": [
-    195,
-    309
+    177,
+    291
    ],
    "right": [
-    1808,
-    3840
+    1834,
+    3866
    ],
    "per_kind": [
-    "note 71%/44%",
-    "rest 93%/60%",
-    "tie 92%/74%",
-    "slur 49%/32%",
+    "note 69%/45%",
+    "rest 91%/60%",
+    "tie 91%/74%",
+    "slur 48%/33%",
     "dynamic 79%/49%",
     "word 38%/26%",
-    "hairpin 23%/32%",
+    "hairpin 23%/33%",
     "other 25%/26%"
    ]
   },
@@ -1019,14 +987,14 @@
    "name": "within 1.5 spaces of a barline",
    "lost": [
     4,
-    309
+    291
    ],
    "right": [
     114,
-    3840
+    3866
    ],
    "per_kind": [
-    "note 3%/4%",
+    "note 4%/4%",
     "rest 0%/0%",
     "tie 0%/0%",
     "slur 0%/0%",
@@ -1039,15 +1007,15 @@
   {
    "name": "no ink in the window (the place we look is empty)",
    "lost": [
-    4,
-    309
+    3,
+    291
    ],
    "right": [
     56,
-    3840
+    3866
    ],
    "per_kind": [
-    "note 2%/1%",
+    "note 1%/1%",
     "rest 0%/5%",
     "tie 0%/0%",
     "slur 0%/0%",
@@ -1144,12 +1112,8 @@
    "brahms p1 Oboe bar 9 extra beat 4.5 rest",
    "brahms p1 Oboe bar 9 mark:dynamic p #0",
    "brahms p1 Oboe bar 9 mark:word extra a pizz #0",
-   "brahms p1 Oboe bar 11 extra beat 2 rest",
-   "brahms p1 Oboe bar 11 extra beat 6.5 rest",
-   "brahms p1 Oboe bar 11 extra beat 7.5 rest",
    "brahms p1 Oboe bar 13 mark:trill extra tr #0",
    "brahms p1 Clarinet bar 9 mark:dynamic p #0",
-   "brahms p1 Bassoon bar 11 extra beat 3.5 Cb4",
    "brahms p1 Bassoon bar 12 pitch beat 0.5 Ab3",
    "brahms p1 Horn bar 8 pitch beat 0 C4",
    "brahms p1 Horn bar 8 pitch beat 2.5 C4",
@@ -1201,15 +1165,8 @@
    "brahms p1 Oboe bar 9 rest beat 1 rest",
    "brahms p1 Oboe bar 9 rest beat 1.5 rest",
    "brahms p1 Oboe bar 9 rest beat 2.5 rest",
-   "brahms p1 Oboe bar 11 rest beat 0.5 rest",
-   "brahms p1 Oboe bar 11 rest beat 1 rest",
-   "brahms p1 Oboe bar 11 rest beat 1.5 rest",
-   "brahms p1 Oboe bar 11 rest beat 2.5 rest",
-   "brahms p1 Oboe bar 11 rest beat 0 rest",
    "brahms p1 Clarinet bar 10 pitch beat 0 Bb4",
    "brahms p1 Clarinet bar 10 rest beat 0 rest",
-   "brahms p1 Bassoon bar 11 pitch beat 0 B3",
-   "brahms p1 Bassoon bar 11 value beat 1.5 Cb4",
    "brahms p1 Bassoon bar 12 pitch beat 1 B3",
    "brahms p1 Bassoon bar 12 pitch beat 1 F3",
    "brahms p1 Bassoon bar 13 rest beat 0.5 rest",
@@ -1267,10 +1224,6 @@
    "litolff p3 Horns bar 59 pitch beat 1 G5",
    "litolff p3 Horns bar 59 mark:word a2 #0",
    "litolff p3 Violin I bar 52 pitch beat 0 C4",
-   "brahms p1 Flute bar 12 pitch beat 1.5 B5",
-   "brahms p1 Flute bar 12 pitch beat 2 C6",
-   "brahms p1 Flute bar 12 pitch beat 2.5 Eb5",
-   "brahms p1 Flute bar 12 pitch beat 1.5 Ab5",
    "brahms p1 Oboe bar 9 pitch beat 0 B4",
    "brahms p1 Bassoon bar 13 mark:dynamic p #1",
    "brahms p1 Timpani bar 8 pitch beat 3 C3",
@@ -1357,8 +1310,6 @@
    "brahms p1 Flute bar 11 tie beat 0.5 Ab5",
    "brahms p1 Flute bar 14 tie beat 2 Db5",
    "brahms p1 Clarinet bar 14 tie beat 0 Eb4",
-   "brahms p1 Bassoon bar 11 tie beat 1.5 Cb4",
-   "brahms p1 Bassoon bar 11 tie beat 2.5 Cb4",
    "brahms p1 Bassoon bar 14 tie beat 0 E4",
    "brahms p1 Viola bar 11 tie beat 2.5 Ab3",
    "brahms p1 Horn bar 22 tie beat 0 C5",
@@ -1373,7 +1324,6 @@
    "brahms p1 Oboe bar 8 slur slur beat 0 -> bar 8 beat 4",
    "brahms p1 Oboe bar 8 slur extra slur beat 0 -> bar 8 beat 2.5",
    "brahms p1 Oboe bar 8 slur extra slur beat 2.5 -> bar 8 beat 4",
-   "brahms p1 Bassoon bar 11 slur slur beat 0.5 -> bar 11 beat 2",
    "brahms p1 Bassoon bar 11 slur slur beat 0.5 -> bar 11 beat 2 #2",
    "brahms p1 Bassoon bar 18 slur slur beat 2.5 -> bar 20 beat 2.5",
    "brahms p1 Violin bar 8 slur slur beat 0.25 -> bar 8 beat 1.25",
