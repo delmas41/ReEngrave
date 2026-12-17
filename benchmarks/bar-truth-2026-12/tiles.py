@@ -85,7 +85,11 @@ def cell_geometry(slice_dir: pathlib.Path, page: int) -> Tuple[Dict[tuple, list]
     return cells, staves
 
 
-def left_image(img: Image.Image, cells, staves, key: tuple) -> Image.Image:
+def left_image(img: Image.Image, cells, staves, key: tuple, clef_at: Optional[Tuple[int, float]] = None) -> Image.Image:
+    """The bar, after its staff's system-start header (clef, key, meter); `clef_at` = (cell, fraction of that bar)
+    of the last clef printed on this staff EARLIER in the system: a piece of print around it goes between the two
+    (Sean 2026-12-16, Litolff p6 bassoons: the tenor clef printed at the end of bar 145 was on no later tile, so
+    146-152 looked like bass clef -- "in the way that you cut the tiles for me, it was probably impossible to tell")."""
     s, st, c = key
     x0, y0, x1, y1 = cells[key]
     bar = img.crop((int(x0), int(y0), int(x1), int(y1)))
@@ -104,12 +108,25 @@ def left_image(img: Image.Image, cells, staves, key: tuple) -> Image.Image:
     if hx1 <= hx0 + 4:        # a header box left of where the crop starts (Brahms p4 Cb, system 1): no header read
         hx1 = min(hx0 + 90, hx0 + 12 * sp, c0[2])
     head = img.crop((int(hx0), int(y0), int(hx1), int(y1)))
+    pieces = [head]
+    if clef_at is not None and clef_at[0] < c and (s, st, clef_at[0]) in cells:
+        cx0, _, cx1, _ = cells[(s, st, clef_at[0])]
+        px = cx0 + (cx1 - cx0) * min(max(clef_at[1], 0.0), 1.0)
+        a_, b_ = (cx1 - 5 * sp, cx1 + 2) if clef_at[1] >= 0.999 else (px - 3 * sp, px + 3 * sp)
+        a_, b_ = max(a_, cx0), min(b_, cx1 + 2)
+        if b_ - a_ > 4:
+            pieces.append(img.crop((int(a_), int(y0), int(b_), int(y1))))
+    pieces.append(bar)
     gap = 14
-    out = Image.new("L", (head.width + gap + bar.width, bar.height), 255)
-    out.paste(head, (0, 0))
+    out = Image.new("L", (sum(p.width for p in pieces) + gap * (len(pieces) - 1), bar.height), 255)
     d = ImageDraw.Draw(out)
-    d.rectangle((head.width + 4, 0, head.width + gap - 5, bar.height), fill=200)
-    out.paste(bar, (head.width + gap, 0))
+    x = 0
+    for i, p_ in enumerate(pieces):
+        if i:
+            d.rectangle((x + 4, 0, x + gap - 5, bar.height), fill=200)
+            x += gap
+        out.paste(p_, (x, 0))
+        x += p_.width
     return out
 
 
@@ -584,11 +601,33 @@ def main() -> int:
     wkey = "mine_whole_rest_only" if filled is not None else "ours_whole_rest_only"
     music = [e for e in entries if not e[wkey]]
     rests = [e for e in entries if e[wkey]]
+    # the last clef printed on a staff earlier in its system, per bar: (cell, where in that bar), from my reading's clef marks
+    clef_before: Dict[tuple, Tuple[int, float]] = {}
+    if filled is not None:
+        def bar_q_of(f_):
+            try:
+                v_ = F.parse_bar((f_ or {}).get("events") or "")
+                return sum(ev["dur_q"] for ev in v_[0]) if v_ and v_[0] else None
+            except Exception:
+                return None
+        qs = sorted(q for q in (bar_q_of(f_) for f_ in filled.values()) if q)
+        page_q = qs[len(qs) // 2] if qs else 4.0
+        for e in entries:
+            f_ = filled.get((e["staff"], int(e["bar"]))) if e["bar"] else None
+            for k_, on_ in F.parse_marks((f_ or {}).get("marks")):
+                if F.clef_of(k_) and on_ is not None:
+                    bq = bar_q_of(f_) or page_q
+                    clef_before.setdefault(("at", e["system"], e["staff"]), []).append((e["cell"], on_ / bq))
+        for e in entries:
+            lst = [x for x in clef_before.get(("at", e["system"], e["staff"]), []) if x[0] < e["cell"]]
+            if lst:
+                clef_before[(e["system"], e["staff"], e["cell"])] = max(lst)
     tmp = pathlib.Path(tempfile.mkdtemp(prefix="bt-"))
     key: List[dict] = []
     for num, e in enumerate(music + rests, 1):
         e["n"] = num
-        left = left_image(img, cells, staves, (e["system"], e["staff"], e["cell"]))
+        left = left_image(img, cells, staves, (e["system"], e["staff"], e["cell"]),
+                          clef_before.get((e["system"], e["staff"], e["cell"])))
         if e["_xml"] is not None:
             right = render_ours(e["_xml"], tmp, "t%d" % num)
         else:
