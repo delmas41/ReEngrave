@@ -1,5 +1,5 @@
 import json
-S='/private/tmp/claude-501/s/939606582134/scratchpad/read2593r3'
+import os; S=os.environ.get('SCR','/private/tmp/claude-501/s/939606582134/scratchpad/read2593r3')
 res=[]
 import os
 for plate in os.environ.get('PLATES','litolff,brahms').split(','):

@@ -4,7 +4,7 @@ import json, os, sys, types
 sys.path.insert(0, 'benchmarks/notehead-place-from-ink-2593-2026-12/micro'); sys.path.insert(0, '.')
 import core
 from tools.omr.staged import gather as G, head_place_ink as H2
-S = '/private/tmp/claude-501/s/939606582134/scratchpad/read2593r3'
+S = os.environ.get('SCR', '/private/tmp/claude-501/s/939606582134/scratchpad/read2593r3')
 plate = os.environ.get('PLATES', 'litolff')
 r = json.load(open(f'{S}/on/{plate}.on.gathered.record.json'))['record']
 obs = r['observations']
@@ -28,11 +28,12 @@ for cell in os.environ['CELLS'].split(','):
     I = core.ink(plate, pg)
     top = c.staff_line_ys_canonical[0]
     import numpy as np
-    m = np.zeros_like(I)
+    m = np.zeros_like(I); RUNS = []
     for o in obs:
         if o['quantity'] == 'system_arc' and o['subject'].startswith(f'glyph/{pg}/'):
             for x, a, b in (o.get('detail') or {}).get('trace') or ():
-                if 0 <= x < I.shape[1]: m[max(0, a):b + 1, x] = True
+                if 0 <= x < I.shape[1]: m[max(0, a):b + 1, x] = True; RUNS.append(b - a + 1)
+    if RUNS and hasattr(H2, 'Claimed'): m = m.view(H2.Claimed); m.stroke = float(np.median(RUNS))
     got = G._head_places_from_ink(c, dets, I, top, hs, claimed=m if os.environ.get('CLAIMS', '1') == '1' else None)
     for k, v in got.items():
         print(subs[k], dets[k].smufl_name, 'box step %.2f' % ((dets[k].y_center - top) / hs), '->', v['step'], v['candidates'], v['why'], 'margin', v['margin'])

@@ -1,7 +1,7 @@
 """2.593 read 2 (round 3): what the ON gather record did with every notehead box inside the staff -- placed by its ink (same step as the box
 centre or not), blue (two ink steps), unread (the position abstained), or no ink reading at all (must be 0 with the flag ON)."""
 import json, collections, os
-S = '/private/tmp/claude-501/s/939606582134/scratchpad/read2593r3'
+import os; S = os.environ.get('SCR', '/private/tmp/claude-501/s/939606582134/scratchpad/read2593r3')
 out = {}
 for plate in os.environ.get('PLATES', 'litolff,brahms').split(','):
     r = json.load(open(f'{S}/on/{plate}.on.gathered.record.json'))['record']

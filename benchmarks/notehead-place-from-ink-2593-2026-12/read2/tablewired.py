@@ -32,7 +32,7 @@ for plate in ('litolff', 'brahms'):
         if b['plate'] != plate: continue
         t = test.truth.get((b['plate'], b['subj']))
         if not t or not (-1 <= round(b['pos']) <= 9): continue
-        pg = b['page'] - (1 if plate == 'litolff' else 0) if False else b['page']
+        pg = b['page']
         cx, cy = (b['box'][0] + b['box'][2]) / 2, (b['box'][1] + b['box'][3]) / 2
         cand = [(abs(cy - y), s, sp) for (s, x, y, sp) in boxes.get(pg, ()) if abs(cx - x) < 0.6 * sp and abs(cy - y) < 0.5 * sp]
         kind = 'hollow' if test.grp(b['cls']) == 'hollow' else 'black'

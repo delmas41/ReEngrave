@@ -6,7 +6,7 @@ Run from the repo root: python3 benchmarks/.../read2/mozart.py OUTDIR"""
 import json, os, sys, types, collections
 import numpy as np
 sys.path.insert(0, '.')
-from tools.omr.staged import gather as G, pipeline as P
+from tools.omr.staged import gather as G, pipeline as P, head_place_ink as H2
 from tools.omr.staged import lane_report as LR
 REC = 'library/_shared-records/mozart40-barenreiter-mvt1-whole-20261214-third.record.json'
 PDF = 'editions/mozart/symphony-40-in-g-minor-k550/mozart--symphony-40-in-g-minor-k550--barenreiter-neue-mozart-1957--imslp273434.pdf'
@@ -27,11 +27,12 @@ for pg in PAGES:
     x = list(P.prepare_pages(str(LR.LIB / PDF), [pg], dpi=600))[0]
     pws = x[0] if isinstance(x, tuple) else x
     I = pws.page.binary == 0
-    m = np.zeros_like(I)
+    m = np.zeros_like(I); RUNS = []
     for o in arcs:
         if o['subject'].startswith(f'glyph/{pg}/'):
             for xx, a, b in (o.get('detail') or {}).get('trace') or ():
-                if 0 <= xx < I.shape[1]: m[max(0, a):b + 1, xx] = True
+                if 0 <= xx < I.shape[1]: m[max(0, a):b + 1, xx] = True; RUNS.append(b - a + 1)
+    if RUNS and hasattr(H2, 'Claimed'): m = m.view(H2.Claimed); m.stroke = float(np.median(RUNS))
     cells = sorted({s[5:] for s in by if s.startswith(f'cell/{pg}/')}, key=lambda t: tuple(map(int, t.split('/'))))
     for cell in cells:
         q = by[f'cell/{cell}']
