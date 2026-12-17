@@ -15,7 +15,7 @@
 208: An5/2 || An5/2
 209: Bb5/2 || Bb5/2
 210: R
-211: Bb5+Cb6/2 || R  {dim.@0}   ? Are the two heads Bb5 and Cb6 (a second, two flats printed), or C-flat6 and D-flat6?
+211: Cb6/2 || R  {dim.@0}
 212: R
 213: Db6/2 || R
 214: R
@@ -60,12 +60,12 @@
 [2 Clarinets]   # system 0, staff 2
 206: R
 207: R
-208: Bn4+G5/2   ? Is this chord B-natural4 and G5 (two heads), or are there more heads in it (the ink is dense with naturals)?
+208: Bn4+F5/2
 209: C5+Eb5/2
 210: R
 211: Db5/2 || R  {dim.@0}
 212: R
-213: Bb4+Eb5/2   ? Clarinets, first chord: is the sign before the lower note a flat (B-flat, as written) or a natural (B-natural, as in 215-227)?
+213: Bb4+Eb5/2
 214: R
 215: Bn4+Eb5/2  {p@0}
 216: R
