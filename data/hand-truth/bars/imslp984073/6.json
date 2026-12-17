@@ -7704,6 +7704,356 @@
     "n": 220,
     "said": "220 is correct."
    }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 10,
+    "cell": 2,
+    "bar": "160",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     828.0,
+     3367.0,
+     1025.0,
+     3568.0
+    ]
+   },
+   "events": "Eb3/8*3 D3/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 221,
+    "said": "221-222 good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 10,
+    "cell": 3,
+    "bar": "161",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     1025.0,
+     3367.0,
+     1224.0,
+     3568.0
+    ]
+   },
+   "events": "C3/8 C4/8*2 Bb3/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 222,
+    "said": "221-222 good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 10,
+    "cell": 4,
+    "bar": "162",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     1224.0,
+     3367.0,
+     1425.0,
+     3568.0
+    ]
+   },
+   "events": "An3/8 A3/8*2 G3/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 223,
+    "said": "223 A  nat"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 10,
+    "cell": 5,
+    "bar": "163",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     1425.0,
+     3367.0,
+     1610.0,
+     3568.0
+    ]
+   },
+   "events": "F#3/8*3 Eb3/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 224,
+    "said": "224 F#"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 10,
+    "cell": 6,
+    "bar": "164",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     1610.0,
+     3367.0,
+     1753.0,
+     3568.0
+    ]
+   },
+   "events": "D3/8*3 C3/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 225,
+    "said": "225-226 good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 10,
+    "cell": 7,
+    "bar": "165",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     1753.0,
+     3367.0,
+     1907.0,
+     3568.0
+    ]
+   },
+   "events": "Bb2/8 D4/8*2 C4/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 226,
+    "said": "225-226 good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 10,
+    "cell": 8,
+    "bar": "166",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     1907.0,
+     3367.0,
+     2068.0,
+     3568.0
+    ]
+   },
+   "events": "Bb3/8*3 An3/8",
+   "marks": "cresc.@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 227,
+    "said": "227 A Nat"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 10,
+    "cell": 9,
+    "bar": "167",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     2068.0,
+     3367.0,
+     2236.0,
+     3568.0
+    ]
+   },
+   "events": "G3/8 F3/8 Eb3/8 D3/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 228,
+    "said": "228 good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 10,
+    "cell": 10,
+    "bar": "168",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     2236.0,
+     3357.0,
+     2408.0,
+     3568.0
+    ]
+   },
+   "events": "C2+C3/2*",
+   "marks": "f@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 229,
+    "said": "229 C octave half notes with a trem slash. Second line below the staff for the low octave."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 10,
+    "cell": 11,
+    "bar": "169",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     2408.0,
+     3367.0,
+     2489.0,
+     3568.0
+    ]
+   },
+   "events": "C2+C3/2*",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 230,
+    "said": "230 same as 229 without the f"
+   }
   }
  ]
 }
