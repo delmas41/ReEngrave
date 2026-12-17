@@ -1,0 +1,13 @@
+litolff pages [2, 3] reach 1.00 sp: 393 ends
+  head and stem both right                           254
+  no stem within reach (head right)                  76
+  no stem within reach (no head)                     26
+  ONLY THE STEM right (gain) [head unbound]          15
+  neither right                                      8
+  no stem within reach (head not judged)             6
+  ONLY THE STEM right (gain) [head wrong]            5
+  not judged (bar not his)                           1
+  no stem within reach (head wrong)                  1
+  stem with NO head on it (head right)               1
+  ends at a stem shared by a chord: 197; the arc's side picks the right member's event 169, wrong 10, no side 0
+  two stems within 0.25 sp of each other at the end: 44
