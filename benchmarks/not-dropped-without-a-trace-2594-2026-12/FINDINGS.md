@@ -158,3 +158,5 @@ OPEN: why 2.338's bindings mostly never reach the file (26 of 46) -- a bound arc
 lane's own subject; arcs cut at barlines; joining continued pieces; the two-notes ends; a third publisher.
 NOT VERIFIED (the lane's): the extended `run.sh` was not run end to end; right and wrong on the crops is the
 lane's look; nothing is truly held out (the rule was chosen after looking at all three pages).
+
+THE MANAGER'S RE-RUN OF ROUND 3 (2026-12-17, the extended `measure/run.sh` on e1966040c, three arms, saved records re-adjudicated): round-1 switches ON against ON + `OMR_ARC_END_AT_ITS_STEM` + `OMR_NOT_DROPPED_ARC_BOTH_NOTES`: Brahms p1 slur wrong -> right 1 and unwritten -> right 1 (both in a marked bar); Litolff p2 and p3 no pitch, value, tie or slur moved; right -> wrong 0, unwritten -> wrong 0, right -> gone 0 on all three pages; judged right -> wrong 0 on both plates. The lane's table holds.
