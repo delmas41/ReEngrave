@@ -1,0 +1,19 @@
+08:06:16 START gather litolff off pages [1, 2, 3] flags {'OMR_HEAD_PLACE_FROM_INK': '0', 'OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD': '0', 'OMR_OPEN_ARC_CHORD_MEMBERS': '0', 'OMR_CLEF_CHANGE_BAR_FROM_ITS_INK': '0'}
+08:16:07 gathered litolff off in 592s
+08:16:19 exported litolff off rc=0 total 603s
+08:16:19 START gather litolff on pages [1, 2, 3] flags {'OMR_HEAD_PLACE_FROM_INK': '1', 'OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD': '1', 'OMR_OPEN_ARC_CHORD_MEMBERS': '1', 'OMR_CLEF_CHANGE_BAR_FROM_ITS_INK': '1'}
+08:26:19 gathered litolff on in 600s
+08:26:31 exported litolff on rc=0 total 612s
+08:26:31 DONE
+08:26:31 START gather brahms off pages [0, 1] flags {'OMR_HEAD_PLACE_FROM_INK': '0', 'OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD': '0', 'OMR_OPEN_ARC_CHORD_MEMBERS': '0', 'OMR_CLEF_CHANGE_BAR_FROM_ITS_INK': '0'}
+08:51:16 gathered brahms off in 1485s
+08:51:28 exported brahms off rc=0 total 1497s
+08:51:28 START gather brahms on pages [0, 1] flags {'OMR_HEAD_PLACE_FROM_INK': '1', 'OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD': '1', 'OMR_OPEN_ARC_CHORD_MEMBERS': '1', 'OMR_CLEF_CHANGE_BAR_FROM_ITS_INK': '1'}
+08:51:59 START gather litolff on pages [1, 2, 3] flags {'OMR_HEAD_PLACE_FROM_INK': '1', 'OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD': '1', 'OMR_OPEN_ARC_CHORD_MEMBERS': '1', 'OMR_CLEF_CHANGE_BAR_FROM_ITS_INK': '1'}
+09:01:48 gathered litolff on in 589s
+09:01:59 exported litolff on rc=0 total 600s
+09:01:59 DONE
+09:01:59 START gather brahms on pages [0, 1] flags {'OMR_HEAD_PLACE_FROM_INK': '1', 'OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD': '1', 'OMR_OPEN_ARC_CHORD_MEMBERS': '1', 'OMR_CLEF_CHANGE_BAR_FROM_ITS_INK': '1'}
+09:28:23 gathered brahms on in 1583s
+09:28:35 exported brahms on rc=0 total 1595s
+09:28:35 DONE
