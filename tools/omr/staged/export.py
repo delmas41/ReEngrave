@@ -3906,6 +3906,11 @@ def _arc_reading(rec: Record) -> Dict[str, Any]:
         for r_ in plan["written"]:
             if r_["kind"] == "slur":
                 slurs["page_arc/%s" % r_["row"]] = {"start": str(r_["start"]), "stop": str(r_["stop"]), "pieces": 1}
+                if _page_arc_bind.stem_to_stem_marked_enabled() and _page_arc_bind.touches_only_stems(r_):
+                    # ROADMAP 2.595 r7 (`OMR_ARC_STEM_TO_STEM_MARKED`): a stroke that touches no head, only two stems (a beam, a hairpin's leg) -- drawn with
+                    # its kind unread, never plain
+                    slurs["page_arc/%s" % r_["row"]].update(unread_kind=True, unread_words=True)
+                    counts.append(("page_arc_stem_to_stem_drawn_unread", 1))
             elif ties is None:
                 n += 1                    # a record with no `Q.TIE_PAIR` verdict pairs ties the old way: not ours to add to
             else:
@@ -5030,6 +5035,8 @@ def _page_bound_slur_spans(measures, bound: Dict[str, Dict[str, Any]], voice_of:
         if c.get("unread_kind"):
             first.setdefault("unread_kind_arc_to", []).append(id(last))          # ROADMAP 2.595 r3: numbered in `_pair_arcs`, drawn dashed red
             counters["arc_kind_unread_drawn"] += 1
+            if c.get("unread_words") and ARC_KIND_UNREAD_WORD not in (first.get("unread_arc_words") or ()):
+                first.setdefault("unread_arc_words", []).append(ARC_KIND_UNREAD_WORD)          # ROADMAP 2.595 r7: its words beside it
     return out
 
 

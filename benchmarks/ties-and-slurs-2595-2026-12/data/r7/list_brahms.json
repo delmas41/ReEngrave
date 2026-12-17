@@ -1,0 +1,1269 @@
+[
+ {
+  "item": {
+   "kind": "tie",
+   "where": "Violin bar 16",
+   "cell": 1,
+   "system": 1,
+   "staff": 9,
+   "t": 2.5,
+   "truth": "tied",
+   "got": "not tied",
+   "cls": "wrong kind (slur)",
+   "wends": null,
+   "bar_marked": false,
+   "flag": "plain"
+  },
+  "end_notes": [
+   [
+    [
+     "glyph/1/1/9/1/5",
+     "",
+     "1"
+    ]
+   ]
+  ],
+  "runs": [
+   {
+    "row": "obs:098087",
+    "status": "written",
+    "why": null,
+    "relation": "different",
+    "x_range": null,
+    "witnesses": [
+     "glyph/1/1/9/2/19",
+     "glyph/1/1/9/1/38"
+    ],
+    "left": {
+     "head": "glyph/1/1/9/1/5",
+     "column": 1,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 0.964,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "right": {
+     "head": "glyph/1/1/9/2/4",
+     "column": 1,
+     "by_rule": true,
+     "by_height": null,
+     "distance_spaces": 1.014,
+     "where_ink_ends": "two_columns_at_end",
+     "ink_ends_in_column": true,
+     "unbound": null
+    },
+    "kind_evidence": null,
+    "sides": [
+     [
+      "left",
+      "glyph/1/1/9/1/5"
+     ]
+    ],
+    "witness_kinds": {
+     "glyph/1/1/9/2/19": [
+      "decided",
+      "tie",
+      "tie"
+     ],
+     "glyph/1/1/9/1/38": [
+      "decided",
+      "tie",
+      "tie"
+     ]
+    }
+   },
+   {
+    "row": "obs:098091",
+    "status": "written",
+    "why": null,
+    "relation": "different",
+    "x_range": null,
+    "witnesses": [
+     "glyph/1/1/9/2/19",
+     "glyph/1/1/9/1/38"
+    ],
+    "left": {
+     "head": "glyph/1/1/9/1/5",
+     "column": 1,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 1.575,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "right": {
+     "head": "glyph/1/1/9/2/4",
+     "column": 1,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 1.608,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "kind_evidence": null,
+    "sides": [
+     [
+      "left",
+      "glyph/1/1/9/1/5"
+     ]
+    ],
+    "witness_kinds": {
+     "glyph/1/1/9/2/19": [
+      "decided",
+      "tie",
+      "tie"
+     ],
+     "glyph/1/1/9/1/38": [
+      "decided",
+      "tie",
+      "tie"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "item": {
+   "kind": "slur",
+   "where": "Flute bar 18",
+   "cell": 3,
+   "system": 1,
+   "staff": 0,
+   "t": 1.5,
+   "truth": "none",
+   "got": "slur bar 18 beat 1.5 -> bar 18 beat 2",
+   "cls": "extra",
+   "wends": [
+    {
+     "cell": [
+      1,
+      1,
+      0,
+      3
+     ],
+     "t": 1.5,
+     "pitch": "Ab5"
+    },
+    {
+     "cell": [
+      1,
+      1,
+      0,
+      3
+     ],
+     "t": 2.0,
+     "pitch": "G5"
+    }
+   ],
+   "bar_marked": false,
+   "flag": "plain"
+  },
+  "end_notes": [
+   [
+    [
+     "glyph/1/1/0/3/5",
+     "#1F6FEB",
+     "1"
+    ]
+   ],
+   [
+    [
+     "glyph/1/1/0/3/1",
+     "",
+     "1"
+    ]
+   ]
+  ],
+  "runs": [
+   {
+    "row": "obs:098124",
+    "status": "written",
+    "why": null,
+    "relation": "same",
+    "x_range": null,
+    "witnesses": [
+     "glyph/1/1/0/3/2",
+     "glyph/1/1/0/3/10"
+    ],
+    "left": {
+     "head": "glyph/1/1/0/3/6",
+     "column": 1,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 1.012,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "right": {
+     "head": "glyph/1/1/0/3/5",
+     "column": 1,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 1.473,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "kind_evidence": null,
+    "sides": [
+     [
+      "right",
+      "glyph/1/1/0/3/5"
+     ]
+    ],
+    "witness_kinds": {
+     "glyph/1/1/0/3/2": [
+      "decided",
+      "slur",
+      "slur"
+     ],
+     "glyph/1/1/0/3/10": [
+      "decided",
+      "tie",
+      "tie"
+     ]
+    }
+   },
+   {
+    "row": "obs:098127",
+    "status": "written",
+    "why": null,
+    "relation": "different",
+    "x_range": null,
+    "witnesses": [],
+    "left": {
+     "head": "glyph/1/1/0/3/5",
+     "column": 1,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 3.527,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "right": {
+     "head": "glyph/1/1/0/3/1",
+     "column": 1,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 3.266,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "kind_evidence": null,
+    "sides": [
+     [
+      "left",
+      "glyph/1/1/0/3/5"
+     ],
+     [
+      "right",
+      "glyph/1/1/0/3/1"
+     ]
+    ],
+    "witness_kinds": {}
+   },
+   {
+    "row": "obs:098128",
+    "status": "written",
+    "why": null,
+    "relation": "different",
+    "x_range": null,
+    "witnesses": [
+     "glyph/1/1/0/3/2",
+     "glyph/1/1/0/3/10"
+    ],
+    "left": {
+     "head": "glyph/1/1/0/3/6",
+     "column": 1,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 1.728,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "right": {
+     "head": "glyph/1/1/0/3/1",
+     "column": 1,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 1.33,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "kind_evidence": null,
+    "sides": [
+     [
+      "right",
+      "glyph/1/1/0/3/1"
+     ]
+    ],
+    "witness_kinds": {
+     "glyph/1/1/0/3/2": [
+      "decided",
+      "slur",
+      "slur"
+     ],
+     "glyph/1/1/0/3/10": [
+      "decided",
+      "tie",
+      "tie"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "item": {
+   "kind": "slur",
+   "where": "Oboe bar 8",
+   "cell": 0,
+   "system": 0,
+   "staff": 1,
+   "t": 0.0,
+   "truth": "slur bar 8 beat 0 -> bar 8 beat 4",
+   "got": "slur bar 8 beat 0 -> bar 8 beat 1.5",
+   "cls": "wrong notes",
+   "wends": null,
+   "bar_marked": false,
+   "flag": "plain"
+  },
+  "end_notes": [
+   [
+    [
+     "glyph/1/0/1/0/11",
+     "",
+     "1"
+    ]
+   ],
+   [
+    [
+     "glyph/1/0/1/0/19",
+     "",
+     "1"
+    ],
+    [
+     "glyph/1/0/1/0/49",
+     "",
+     "2"
+    ]
+   ]
+  ],
+  "runs": [
+   {
+    "row": "obs:098036",
+    "status": "abstained",
+    "why": "end_unbound",
+    "relation": null,
+    "x_range": null,
+    "witnesses": [
+     "glyph/1/0/0/0/19",
+     "glyph/1/0/0/0/41",
+     "glyph/1/0/1/0/8",
+     "glyph/1/0/1/0/10"
+    ],
+    "left": {
+     "head": "glyph/1/0/1/0/11",
+     "column": 2,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 1.732,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "right": {
+     "head": null,
+     "column": null,
+     "by_rule": null,
+     "by_height": null,
+     "distance_spaces": null,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": "continues_in_another_curve"
+    },
+    "kind_evidence": null,
+    "sides": [
+     [
+      "left",
+      "glyph/1/0/1/0/11"
+     ]
+    ],
+    "witness_kinds": {
+     "glyph/1/0/0/0/19": [
+      "decided",
+      "tie",
+      "tie"
+     ],
+     "glyph/1/0/0/0/41": [
+      "decided",
+      "slur",
+      "slur"
+     ],
+     "glyph/1/0/1/0/8": [
+      "decided",
+      "tie",
+      "tie"
+     ],
+     "glyph/1/0/1/0/10": [
+      "decided",
+      "slur",
+      "slur"
+     ]
+    }
+   },
+   {
+    "row": "obs:098006",
+    "status": "written",
+    "why": null,
+    "relation": "same",
+    "x_range": null,
+    "witnesses": [
+     "glyph/1/0/0/0/19",
+     "glyph/1/0/1/0/8"
+    ],
+    "left": {
+     "head": "glyph/1/0/1/0/17",
+     "column": 2,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 2.172,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "right": {
+     "head": "glyph/1/0/1/0/19",
+     "column": 2,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 0.795,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "kind_evidence": null,
+    "sides": [
+     [
+      "right",
+      "glyph/1/0/1/0/19"
+     ]
+    ],
+    "witness_kinds": {
+     "glyph/1/0/0/0/19": [
+      "decided",
+      "tie",
+      "tie"
+     ],
+     "glyph/1/0/1/0/8": [
+      "decided",
+      "tie",
+      "tie"
+     ]
+    }
+   },
+   {
+    "row": "obs:098023",
+    "status": "written",
+    "why": null,
+    "relation": "same",
+    "x_range": null,
+    "witnesses": [
+     "glyph/1/0/1/0/33"
+    ],
+    "left": {
+     "head": "glyph/1/0/1/0/44",
+     "column": 2,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 1.111,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "right": {
+     "head": "glyph/1/0/1/0/49",
+     "column": 2,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 1.785,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "kind_evidence": null,
+    "sides": [
+     [
+      "right",
+      "glyph/1/0/1/0/49"
+     ]
+    ],
+    "witness_kinds": {
+     "glyph/1/0/1/0/33": [
+      "decided",
+      "tie",
+      "tie"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "item": {
+   "kind": "slur",
+   "where": "Oboe bar 8",
+   "cell": 0,
+   "system": 0,
+   "staff": 1,
+   "t": 0.0,
+   "truth": "none",
+   "got": "slur bar 8 beat 0 -> bar 8 beat 2.5",
+   "cls": "extra",
+   "wends": [
+    {
+     "cell": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "t": 0.0,
+     "pitch": "G5"
+    },
+    {
+     "cell": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "t": 2.5,
+     "pitch": "C6"
+    }
+   ],
+   "bar_marked": false,
+   "flag": "plain"
+  },
+  "end_notes": [
+   [
+    [
+     "glyph/1/0/1/0/11",
+     "",
+     "1"
+    ]
+   ],
+   [
+    [
+     "glyph/1/0/1/0/15",
+     "",
+     "1"
+    ]
+   ]
+  ],
+  "runs": [
+   {
+    "row": "obs:098036",
+    "status": "abstained",
+    "why": "end_unbound",
+    "relation": null,
+    "x_range": null,
+    "witnesses": [
+     "glyph/1/0/0/0/19",
+     "glyph/1/0/0/0/41",
+     "glyph/1/0/1/0/8",
+     "glyph/1/0/1/0/10"
+    ],
+    "left": {
+     "head": "glyph/1/0/1/0/11",
+     "column": 2,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 1.732,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "right": {
+     "head": null,
+     "column": null,
+     "by_rule": null,
+     "by_height": null,
+     "distance_spaces": null,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": "continues_in_another_curve"
+    },
+    "kind_evidence": null,
+    "sides": [
+     [
+      "left",
+      "glyph/1/0/1/0/11"
+     ]
+    ],
+    "witness_kinds": {
+     "glyph/1/0/0/0/19": [
+      "decided",
+      "tie",
+      "tie"
+     ],
+     "glyph/1/0/0/0/41": [
+      "decided",
+      "slur",
+      "slur"
+     ],
+     "glyph/1/0/1/0/8": [
+      "decided",
+      "tie",
+      "tie"
+     ],
+     "glyph/1/0/1/0/10": [
+      "decided",
+      "slur",
+      "slur"
+     ]
+    }
+   },
+   {
+    "row": "obs:098048",
+    "status": "written",
+    "why": null,
+    "relation": "same",
+    "x_range": null,
+    "witnesses": [
+     "glyph/1/0/0/0/9",
+     "glyph/1/0/1/0/6"
+    ],
+    "left": {
+     "head": "glyph/1/0/1/0/15",
+     "column": 2,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 1.138,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "right": {
+     "head": "glyph/1/0/1/0/18",
+     "column": 2,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 0.803,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "kind_evidence": null,
+    "sides": [
+     [
+      "left",
+      "glyph/1/0/1/0/15"
+     ]
+    ],
+    "witness_kinds": {
+     "glyph/1/0/0/0/9": [
+      "decided",
+      "tie",
+      "tie"
+     ],
+     "glyph/1/0/1/0/6": [
+      "decided",
+      "tie",
+      "tie"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "item": {
+   "kind": "slur",
+   "where": "Oboe bar 8",
+   "cell": 0,
+   "system": 0,
+   "staff": 1,
+   "t": 2.5,
+   "truth": "none",
+   "got": "slur bar 8 beat 2.5 -> bar 8 beat 4",
+   "cls": "extra",
+   "wends": [
+    {
+     "cell": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "t": 2.5,
+     "pitch": "C6"
+    },
+    {
+     "cell": [
+      1,
+      0,
+      1,
+      0
+     ],
+     "t": 4.0,
+     "pitch": "Ab5"
+    }
+   ],
+   "bar_marked": false,
+   "flag": "plain"
+  },
+  "end_notes": [
+   [
+    [
+     "glyph/1/0/1/0/15",
+     "",
+     "1"
+    ]
+   ],
+   [
+    [
+     "glyph/1/0/1/0/12",
+     "",
+     "1"
+    ]
+   ]
+  ],
+  "runs": [
+   {
+    "row": "obs:098048",
+    "status": "written",
+    "why": null,
+    "relation": "same",
+    "x_range": null,
+    "witnesses": [
+     "glyph/1/0/0/0/9",
+     "glyph/1/0/1/0/6"
+    ],
+    "left": {
+     "head": "glyph/1/0/1/0/15",
+     "column": 2,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 1.138,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "right": {
+     "head": "glyph/1/0/1/0/18",
+     "column": 2,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 0.803,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "kind_evidence": null,
+    "sides": [
+     [
+      "left",
+      "glyph/1/0/1/0/15"
+     ]
+    ],
+    "witness_kinds": {
+     "glyph/1/0/0/0/9": [
+      "decided",
+      "tie",
+      "tie"
+     ],
+     "glyph/1/0/1/0/6": [
+      "decided",
+      "tie",
+      "tie"
+     ]
+    }
+   },
+   {
+    "row": "obs:098060",
+    "status": "abstained",
+    "why": "end_unbound",
+    "relation": null,
+    "x_range": null,
+    "witnesses": [
+     "glyph/1/0/1/0/27"
+    ],
+    "left": {
+     "head": null,
+     "column": null,
+     "by_rule": null,
+     "by_height": null,
+     "distance_spaces": null,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": "continues_in_another_curve"
+    },
+    "right": {
+     "head": "glyph/1/0/1/0/12",
+     "column": 2,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 1.319,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "kind_evidence": null,
+    "sides": [
+     [
+      "right",
+      "glyph/1/0/1/0/12"
+     ]
+    ],
+    "witness_kinds": {
+     "glyph/1/0/1/0/27": [
+      "decided",
+      "slur",
+      "slur"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "item": {
+   "kind": "slur",
+   "where": "Bassoon bar 18",
+   "cell": 3,
+   "system": 1,
+   "staff": 3,
+   "t": 2.5,
+   "truth": "slur bar 18 beat 2.5 -> bar 20 beat 2.5",
+   "got": "slur bar 18 beat 2.5 -> bar 21 beat 0",
+   "cls": "wrong notes",
+   "wends": null,
+   "bar_marked": false,
+   "flag": "plain"
+  },
+  "end_notes": [
+   [
+    [
+     "glyph/1/1/3/3/2",
+     "",
+     "1"
+    ]
+   ],
+   [
+    [
+     "glyph/1/1/3/6/0",
+     "",
+     "1"
+    ]
+   ]
+  ],
+  "runs": [
+   {
+    "row": "obs:098150",
+    "status": "written",
+    "why": null,
+    "relation": "same",
+    "x_range": null,
+    "witnesses": [
+     "glyph/1/1/2/3/5",
+     "glyph/1/1/2/4/5",
+     "glyph/1/1/2/4/10",
+     "glyph/1/1/3/3/22",
+     "glyph/1/1/3/4/7"
+    ],
+    "left": {
+     "head": "glyph/1/1/3/3/2",
+     "column": 1,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 1.045,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "right": {
+     "head": "glyph/1/1/3/4/1",
+     "column": 1,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 1.036,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "kind_evidence": null,
+    "sides": [
+     [
+      "left",
+      "glyph/1/1/3/3/2"
+     ]
+    ],
+    "witness_kinds": {
+     "glyph/1/1/2/3/5": [
+      "decided",
+      "tie",
+      "tie"
+     ],
+     "glyph/1/1/2/4/5": [
+      "decided",
+      "tie",
+      "tie"
+     ],
+     "glyph/1/1/2/4/10": [
+      "decided",
+      "tie",
+      "tie"
+     ],
+     "glyph/1/1/3/3/22": [
+      "decided",
+      "tie",
+      "tie"
+     ],
+     "glyph/1/1/3/4/7": [
+      "decided",
+      "tie",
+      "tie"
+     ]
+    }
+   },
+   {
+    "row": "obs:098189",
+    "status": "written",
+    "why": null,
+    "relation": "different",
+    "x_range": null,
+    "witnesses": [
+     "glyph/1/1/2/3/5",
+     "glyph/1/1/3/3/22",
+     "glyph/1/1/3/4/14",
+     "glyph/1/1/3/5/12",
+     "glyph/1/1/3/6/13"
+    ],
+    "left": {
+     "head": "glyph/1/1/3/3/2",
+     "column": 1,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 1.514,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "right": {
+     "head": "glyph/1/1/3/6/0",
+     "column": 1,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 1.638,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "kind_evidence": null,
+    "sides": [
+     [
+      "left",
+      "glyph/1/1/3/3/2"
+     ],
+     [
+      "right",
+      "glyph/1/1/3/6/0"
+     ]
+    ],
+    "witness_kinds": {
+     "glyph/1/1/2/3/5": [
+      "decided",
+      "tie",
+      "tie"
+     ],
+     "glyph/1/1/3/3/22": [
+      "decided",
+      "tie",
+      "tie"
+     ],
+     "glyph/1/1/3/4/14": [
+      "decided",
+      "slur",
+      "slur"
+     ],
+     "glyph/1/1/3/5/12": [
+      "decided",
+      "slur",
+      "slur"
+     ],
+     "glyph/1/1/3/6/13": [
+      "decided",
+      "slur",
+      "slur"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "item": {
+   "kind": "slur",
+   "where": "Violin bar 18",
+   "cell": 3,
+   "system": 1,
+   "staff": 9,
+   "t": 1.0,
+   "truth": "none",
+   "got": "slur bar 18 beat 1 -> bar 18 beat 1.5",
+   "cls": "extra",
+   "wends": [
+    {
+     "cell": [
+      1,
+      1,
+      9,
+      3
+     ],
+     "t": 1.0,
+     "pitch": "Eb4"
+    },
+    {
+     "cell": [
+      1,
+      1,
+      9,
+      3
+     ],
+     "t": 1.5,
+     "pitch": "F4"
+    }
+   ],
+   "bar_marked": false,
+   "flag": "plain"
+  },
+  "end_notes": [
+   [
+    [
+     "glyph/1/1/9/3/9",
+     "",
+     "1"
+    ]
+   ],
+   [
+    [
+     "glyph/1/1/9/3/7",
+     "",
+     "1"
+    ]
+   ]
+  ],
+  "runs": [
+   {
+    "row": "obs:098125",
+    "status": "written",
+    "why": null,
+    "relation": "different",
+    "x_range": null,
+    "witnesses": [
+     "glyph/1/1/9/3/8",
+     "glyph/1/1/9/3/13"
+    ],
+    "left": {
+     "head": "glyph/1/1/9/3/9",
+     "column": 1,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 1.003,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "right": {
+     "head": "glyph/1/1/9/3/7",
+     "column": 1,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 0.892,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "kind_evidence": null,
+    "sides": [
+     [
+      "left",
+      "glyph/1/1/9/3/9"
+     ],
+     [
+      "right",
+      "glyph/1/1/9/3/7"
+     ]
+    ],
+    "witness_kinds": {
+     "glyph/1/1/9/3/8": [
+      "decided",
+      "slur",
+      "slur"
+     ],
+     "glyph/1/1/9/3/13": [
+      "decided",
+      "slur",
+      "slur"
+     ]
+    }
+   },
+   {
+    "row": "obs:098131",
+    "status": "written",
+    "why": null,
+    "relation": "different",
+    "x_range": null,
+    "witnesses": [
+     "glyph/1/1/9/3/8",
+     "glyph/1/1/9/3/13",
+     "glyph/1/1/9/3/32"
+    ],
+    "left": {
+     "head": "glyph/1/1/9/3/9",
+     "column": 1,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 1.057,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "right": {
+     "head": "glyph/1/1/9/3/11",
+     "column": 1,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 1.129,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "kind_evidence": null,
+    "sides": [
+     [
+      "left",
+      "glyph/1/1/9/3/9"
+     ]
+    ],
+    "witness_kinds": {
+     "glyph/1/1/9/3/8": [
+      "decided",
+      "slur",
+      "slur"
+     ],
+     "glyph/1/1/9/3/13": [
+      "decided",
+      "slur",
+      "slur"
+     ],
+     "glyph/1/1/9/3/32": [
+      "decided",
+      "slur",
+      "slur"
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "item": {
+   "kind": "slur",
+   "where": "Viola bar 8",
+   "cell": 0,
+   "system": 0,
+   "staff": 11,
+   "t": 0.0,
+   "truth": "none",
+   "got": "slur bar 8 beat 0 -> bar 8 beat 4",
+   "cls": "extra",
+   "wends": [
+    {
+     "cell": [
+      1,
+      0,
+      11,
+      0
+     ],
+     "t": 0.0,
+     "pitch": "E4"
+    },
+    {
+     "cell": [
+      1,
+      0,
+      11,
+      0
+     ],
+     "t": 4.0,
+     "pitch": "C4"
+    }
+   ],
+   "bar_marked": false,
+   "flag": "plain"
+  },
+  "end_notes": [
+   [
+    [
+     "glyph/1/0/11/0/9",
+     "",
+     "1"
+    ]
+   ],
+   [
+    [
+     "glyph/1/0/11/0/16",
+     "",
+     "1"
+    ]
+   ]
+  ],
+  "runs": [
+   {
+    "row": "obs:098062",
+    "status": "written",
+    "why": null,
+    "relation": "different",
+    "x_range": null,
+    "witnesses": [],
+    "left": {
+     "head": "glyph/1/0/11/0/9",
+     "column": 2,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 3.745,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "right": {
+     "head": "glyph/1/0/11/0/16",
+     "column": 2,
+     "by_rule": true,
+     "by_height": true,
+     "distance_spaces": 3.137,
+     "where_ink_ends": null,
+     "ink_ends_in_column": null,
+     "unbound": null
+    },
+    "kind_evidence": null,
+    "sides": [
+     [
+      "left",
+      "glyph/1/0/11/0/9"
+     ],
+     [
+      "right",
+      "glyph/1/0/11/0/16"
+     ]
+    ],
+    "witness_kinds": {}
+   }
+  ]
+ }
+]

@@ -214,6 +214,34 @@ def two_runs_one_pair_marked_enabled() -> bool:
     return os.environ.get(ENV_TWO_RUNS_ONE_PAIR_MARKED, "").strip().lower() in ("1", "true", "yes", "on")
 
 
+#: ROADMAP 2.595 r7 (group c, mark only), default OFF: A STROKE THAT TOUCHES NO HEAD, ONLY TWO STEMS, IS NOT READ AS A SLUR. A page-ink run no detector box
+#: witnesses, written with BOTH ends bound only by reaching a stem's ink after the end stood far beyond its note (`by_ink` "stem", `was`
+#: end_far_beyond_head) -- a curve that comes near no notehead at either end and meets the notes only along their stems, as a beam or a hairpin's leg
+#: does -- is drawn as an arc whose kind is unread (dashed, unread red, the words `arc: tie or slur unread`), never plain. NEVER: a run a detector box
+#: witnesses (a second reader saw an arc there); a run with an end bound at its head (by distance, height or the ink's own end); a tie run (none on his
+#: three pages; not handled). Measured (r7, his pages, all switches ON): 2 written runs carry it, both his "none" (Brahms p1 Flute 18 = the beam under
+#: the eighths, Viola 8 = the crescendo hairpin's leg); 0 of his right arcs; 0 runs off his bars.
+ENV_STEM_TO_STEM_MARKED = "OMR_ARC_STEM_TO_STEM_MARKED"
+
+
+def stem_to_stem_marked_enabled() -> bool:
+    """`OMR_ARC_STEM_TO_STEM_MARKED` (ROADMAP 2.595 r7), default OFF: on only for 1/true/yes/on."""
+    return os.environ.get(ENV_STEM_TO_STEM_MARKED, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def touches_only_stems(run: Dict[str, Any]) -> bool:
+    """ROADMAP 2.595 r7 (`OMR_ARC_STEM_TO_STEM_MARKED`): the run is unwitnessed by any detector box and BOTH its ends were bound by reaching a stem's ink
+    after standing far beyond their notes (see `ENV_STEM_TO_STEM_MARKED`). The ends are ink (the tracer's end, the stem's ink reached); the witness is
+    the detector's box list (a box says only that a reader saw an arc there)."""
+    if run.get("witnesses"):
+        return False
+    for s_ in ("left", "right"):
+        e = run.get(s_) or {}
+        if not e.get("head") or e.get("reached") != "stem" or e.get("was") != "end_far_beyond_head":
+            return False
+    return True
+
+
 # ── ROADMAP 2.595 r4 group 1: AN ARC THAT RUNS OFF A SYSTEM ENDS AT THE FIRST NOTE OF ITS STAFF ON THE NEXT ──────────────────────────────────────────
 #
 # Page fact (docs/page-facts.md, arcs across a break): an arc that runs off one system is ONE arc in two pieces; the second picks up before the first
