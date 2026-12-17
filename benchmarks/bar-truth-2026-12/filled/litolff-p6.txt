@@ -234,9 +234,9 @@
 [5 Trumpets]   # system 1, staff 5
 158: G3+G4/4 r/4  {pp@0}
 159: R
-160: C4/4 r/4
+160: C4/4 r/4 || C4/4 s/4
 161: R
-162: C4/4 r/4
+162: C4/4 r/4 || C4/4 s/4
 163: R
 164: G3+G4/4 r/4
 165: R
@@ -257,8 +257,8 @@
 165: R
 166: G2/4 r/4
 167: R
-168: C3/2~  {f@0}
-169: C3/2
+168: C3/2*  {f@0}
+169: C3/2*
 170: C3/4 r/4
 
 [7 Violin I]   # system 1, staff 7
@@ -272,12 +272,12 @@
 165: D6/4 r/4
 166: r/8 G5/8 Bb5/8 C6/8  {cresc.@0}
 167: D6/8 Bb5/8 C6/8 D6/8
-168: Ab4+Eb5/2~  {f@0}   ? Merged ink, cannot read the chord (several heads on one stem, ledger lines above): I wrote the program's A-flat and E-flat. What notes?
-169: Eb6/2
-170: Eb6/4 r/4
+168: Eb5+Eb6/2*  {f@0}
+169: Eb5+Eb6/2*
+170: Eb5+Eb6/4 r/4
 
 [8 Violin II]   # system 1, staff 8
-158: D5/8 G4/8*2 Ab4/8
+158: D5/8 G4/8*2 An4/8
 159: Bb4/4 r/4
 160: r/8 F#4/8 A4/8 Bb4/8
 161: C5/4 r/4
