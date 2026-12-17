@@ -737,7 +737,7 @@
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
     "sheets": "batch-01 46c425fab",
     "n": 21,
-    "said": "21 is correct. ... Oh wait, no. Sorry, 21, 22, 23, and 24 should all be bass clef, and we have tenor clef written."
+    "said": "21 is correct. ... Oh wait, no. Sorry, 21, 22, 23, and 24 should all be bass clef, and we have tenor clef written. || Confirmed after the print crop of bars 145-147: \"clearly the tenor clef does appear. So in the way that you cut the tiles for me, it was probably impossible to tell. Period. The tenor clef is clearly there, so reset them the way they should be.\""
    }
   },
   {
@@ -772,7 +772,7 @@
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
     "sheets": "batch-01 46c425fab",
     "n": 22,
-    "said": "22 is correct. ... 21, 22, 23, and 24 should all be bass clef, and we have tenor clef written."
+    "said": "22 is correct. ... 21, 22, 23, and 24 should all be bass clef, and we have tenor clef written. || Confirmed after the print crop of bars 145-147: \"clearly the tenor clef does appear. So in the way that you cut the tiles for me, it was probably impossible to tell. Period. The tenor clef is clearly there, so reset them the way they should be.\""
    }
   },
   {
@@ -807,7 +807,7 @@
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
     "sheets": "batch-01 46c425fab",
     "n": 23,
-    "said": "23 is correct. ... 21, 22, 23, and 24 should all be bass clef, and we have tenor clef written."
+    "said": "23 is correct. ... 21, 22, 23, and 24 should all be bass clef, and we have tenor clef written. || Confirmed after the print crop of bars 145-147: \"clearly the tenor clef does appear. So in the way that you cut the tiles for me, it was probably impossible to tell. Period. The tenor clef is clearly there, so reset them the way they should be.\""
    }
   },
   {
@@ -842,7 +842,7 @@
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
     "sheets": "batch-01 46c425fab",
     "n": 24,
-    "said": "24 is correct. ... 21, 22, 23, and 24 should all be bass clef, and we have tenor clef written."
+    "said": "24 is correct. ... 21, 22, 23, and 24 should all be bass clef, and we have tenor clef written. || Confirmed after the print crop of bars 145-147: \"clearly the tenor clef does appear. So in the way that you cut the tiles for me, it was probably impossible to tell. Period. The tenor clef is clearly there, so reset them the way they should be.\""
    }
   },
   {
@@ -877,7 +877,7 @@
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
     "sheets": "batch-01 46c425fab",
     "n": 25,
-    "said": "25 notes are correct, written on the appropriate lines, but it's again bass clef, not tenor."
+    "said": "25 notes are correct, written on the appropriate lines, but it's again bass clef, not tenor. || Confirmed after the print crop of bars 145-147: \"clearly the tenor clef does appear. So in the way that you cut the tiles for me, it was probably impossible to tell. Period. The tenor clef is clearly there, so reset them the way they should be.\""
    }
   },
   {
@@ -912,7 +912,7 @@
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
     "sheets": "batch-01 46c425fab",
     "n": 26,
-    "said": "26 bass clef, and that first eighth note in the lower voice doesn't exist. It's just a single eighth note rest and then 3 unison eighth notes after that, which are A flat, and G."
+    "said": "26 bass clef, and that first eighth note in the lower voice doesn't exist. It's just a single eighth note rest and then 3 unison eighth notes after that, which are A flat, and G. || Confirmed after the print crop of bars 145-147: \"clearly the tenor clef does appear. So in the way that you cut the tiles for me, it was probably impossible to tell. Period. The tenor clef is clearly there, so reset them the way they should be.\""
    }
   },
   {
@@ -947,7 +947,7 @@
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
     "sheets": "batch-01 46c425fab",
     "n": 27,
-    "said": "27 needs a bass clef, otherwise good."
+    "said": "27 needs a bass clef, otherwise good. || Confirmed after the print crop of bars 145-147: \"clearly the tenor clef does appear. So in the way that you cut the tiles for me, it was probably impossible to tell. Period. The tenor clef is clearly there, so reset them the way they should be.\""
    }
   }
  ]
