@@ -7108,6 +7108,11 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
             ps = [dict(pc, piece=k) for k, pc in enumerate(ps)]
         for pc in ps:
             items.append((r, pc))
+    if PB.join_across_crossing_ink_enabled():
+        # ROADMAP 2.594 r4 (`OMR_ARC_JOIN_ACROSS_CROSSING_INK`, OFF; `page_arc_bind.join_across_crossing_ink` states the rule): two pieces of one printed arc cut
+        # where a stem or a barline crosses it are bound as ONE run; the crossing is read from the page stroke map
+        strokes_ = [dict(sr.detail or {}, kind=sr.value) for sr in ev.rows(Q.PAGE_STROKE, subject=page) if sr.value in ("barline", "vertical")]
+        items = PB.join_across_crossing_ink(items, strokes_, head_boxes)
     details = [dt for _r, dt in items]
     extra_w = _witness_by_ink(ev, page, items, rows)
     peers =[dict(ends=dt.get("core_ends") or dt.get("ends"), staff=dt.get("staff") or [0, 0]) for dt in details]          # the ink's own ends, as the binder uses
@@ -7121,6 +7126,9 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
         entry: Dict[str, Any] = {"ordinal": dt.get("ordinal"), "row": r.id, "status": PB.NOT_WITNESSED, "witnesses": []}
         if dt.get("trimmed"):
             entry["piece"] = dt.get("piece")
+            entry["x_range"] = [float(dt["points"][0][0]), float(dt["points"][-1][0])]
+        if dt.get("joined"):
+            entry["joined"] = list(dt["joined"])          # ROADMAP 2.594 r4: the pieces this run took in, each with the crossing ink, turn and gap
             entry["x_range"] = [float(dt["points"][0][0]), float(dt["points"][-1][0])]
         out.append(entry)
         sp = float(dt["space_page_px"])
