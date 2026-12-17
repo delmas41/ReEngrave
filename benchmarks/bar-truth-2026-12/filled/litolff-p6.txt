@@ -302,12 +302,12 @@
 165: Bb3/8 D4/8*2 C4/8
 166: Bb3/8*3 An3/8  {cresc.@0}
 167: G3/8 F3/8 Eb3/8 D3/8
-168: Bb2/8 C3+C4/8*3  {f@0}   ? Merged ink, cannot read: this is the program's reading. What is written?
-169: C3/2
+168: Bb2/8 C3+C4/8*3  {f@0}
+169: C3+C4/2*
 170: C3+C4/4 r/4
 
 [10 Cello]   # system 1, staff 10
-158: Bb3/8*3 Ab3/8  {Vcl.@0}
+158: Bb3/8*3 An3/8  {Vcl.@0}
 159: G3/8*3 F3/8
 160: Eb3/8*3 D3/8
 161: C3/8 C4/8*2 Bb3/8
