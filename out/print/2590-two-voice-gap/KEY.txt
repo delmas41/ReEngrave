@@ -1,0 +1,7 @@
+2.590 sheet both_fit_six.png -- print only, nothing of ours drawn. Each tile: left strip = the system's clefs/keys (Litolff E, F: labels only), right = the bar.
+Each tile shows one dynamic standing in the gap between two staves, where the LOWER staff's bar holds two voices and the lower staff has no copy of that dynamic of its own at that place -- the cases where both staves fit.
+His bar answers already say whose each is (so no tile is needed to settle these six):
+  A Brahms p1 Clarinet bar 11 `p` -> upper staff (Clarinet)        B Brahms p1 bar 13 second `p` (beside the bassoon's upper note) -> LOWER (Bassoon)
+  C Brahms p1 Violin II/Viola bar 9 `p` -> upper staff             D Brahms p1 Horn bar 22 `pp` (upper horn staff rests) -> LOWER
+  E Litolff p2 Clarinets bar 22 `ff` -> upper (Clarinets)          F Litolff p2 Trumpets bar 43 `sf` -> upper (Trumpets)
+Optional question, only if the manager wants the convention: "In these bars, what on the page tells you whether a dynamic in the gap is for the staff above or the staff below?"
