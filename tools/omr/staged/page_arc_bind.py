@@ -170,6 +170,41 @@ def stacked_apart(a_pts: Sequence[Sequence[float]], b_pts: Sequence[Sequence[flo
     return min(abs(d_) for d_ in diffs), sum(diffs) / len(diffs)
 
 
+#: ROADMAP 2.595 r3 (page-facts: "an arc ends at the notes standing where its ink ends"; Sean 2026-12-16: a tie and a slur very often stand together), default OFF:
+#: an end the binder refused only because OTHER marks stand near it -- another curve begins there (a chain of ties, a tie inside a slur), head-like ink nobody
+#: read, two notes about equally near, the head far from the end's core -- binds to the note its own ink runs into: the traced end, followed on through the
+#: claimed head, stands inside exactly one usable head of the staff. NEVER: an end whose ink stops on blank paper or at another curve (inside no head stays open);
+#: an end inside two heads (no choice); the system's edge; both ends of one curve on one head.
+ENV_WHERE_INK_ENDS = "OMR_ARC_END_WHERE_ITS_INK_ENDS"
+WHERE_INK_ENDS_ASKS = ("continues_in_another_curve", "unread_ink_at_end", "two_columns_at_end", "end_far_beyond_head")
+
+
+def where_ink_ends_enabled() -> bool:
+    """`OMR_ARC_END_WHERE_ITS_INK_ENDS` (ROADMAP 2.595 r3), default OFF: on only for 1/true/yes/on."""
+    return os.environ.get(ENV_WHERE_INK_ENDS, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+#: ROADMAP 2.595 r3 (Sean's idea 1, 2026-12-16; he approves the look before it is a default), default OFF: an arc bound at both ends to written notes whose kind
+#: is not read (`kind_unread`) is DRAWN -- a slur with its kind left open: dashed, in the unread red (`export.UNREAD_BAR_MARK_COLOR`), beside the words
+#: `arc: tie or slur unread` -- never plain, never where an end is open (the red words alone stay), and its kind is never read off any head.
+ENV_UNREAD_KIND_DRAWN = "OMR_ARC_UNREAD_KIND_DRAWN"
+
+
+def unread_kind_drawn_enabled() -> bool:
+    """`OMR_ARC_UNREAD_KIND_DRAWN` (ROADMAP 2.595 r3), default OFF: on only for 1/true/yes/on."""
+    return os.environ.get(ENV_UNREAD_KIND_DRAWN, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+#: ROADMAP 2.595 r3 (map entry 1, mark only), default OFF: two written page-ink runs bound to the same two notes are never merged into one tie in silence --
+#: the pair's first note says `arc: tie or slur unread`.
+ENV_TWO_RUNS_ONE_PAIR_MARKED = "OMR_ARC_TWO_RUNS_ONE_PAIR_MARKED"
+
+
+def two_runs_one_pair_marked_enabled() -> bool:
+    """`OMR_ARC_TWO_RUNS_ONE_PAIR_MARKED` (ROADMAP 2.595 r3), default OFF: on only for 1/true/yes/on."""
+    return os.environ.get(ENV_TWO_RUNS_ONE_PAIR_MARKED, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def chord_note_own_tie_enabled() -> bool:
     """`OMR_ARC_CHORD_NOTE_OWN_TIE` (ROADMAP 2.474), default ON (landed 2026-12-14): off only for 0/false/no/off/empty."""
     return os.environ.get(ENV_CHORD_NOTE_OWN_TIE, "1").strip().lower() not in ("0", "false", "no", "off", "")
@@ -957,6 +992,14 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
                     if on is not None:
                         b[s_] = {"head": on["key"], "column": 1, "by_rule": True, "ink_ends_on": True, "was_two_columns": sorted(cand),
                                  "distance_spaces": round(AC._to_head(on, ex, float(d[yk])) / sp, 3)}
+            if where_ink_ends_enabled() and b[s_].get("unbound") in WHERE_INK_ENDS_ASKS and side in ("above", "below"):
+                # ROADMAP 2.595 r3: the curve's own ink, followed on into the note it runs into (`x/y_<side>_ext`, the tracer's extension through the claimed head),
+                # ends inside exactly ONE usable head of the staff: the arc ends at that note, however many other curves meet there (a chain, a chord, a tie
+                # inside a slur). Box identifies which note; the point is the ink's own end.
+                on = ink_ends_on(d, s_, [h for h in heads if not h.get("tip") and (usable is None or usable(h["key"]))])
+                if on is not None:
+                    b[s_] = {"head": on["key"], "column": 1, "by_rule": True, "ink_ends_on": True, "where_ink_ends": b[s_].get("unbound"),
+                             "distance_spaces": round(AC._to_head(on, ex, float(d[yk])) / sp, 3)}
             if (by_ink and b[s_].get("unbound") in ("two_columns_at_end", AC.UNREAD_INK_AT_END)) \
                     or (col_ink and b[s_].get("unbound") == "two_columns_at_end"):
                 # ROADMAP 2.338: the refusal asked again by ink -- exactly one note's head or stem ink reached (two columns), or the note reached and the
@@ -1042,6 +1085,14 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
                 if b[s_].get("head") is not None and not b[s_].get("by_ink") and float(b[s_].get("distance_spaces") or 0.0) > END_REACH_SPACES:
                     b[s_] = {"unbound": "far_note_after_own_line", "candidates": [b[s_]["head"]],
                              "margin_spaces": round(END_REACH_SPACES - float(b[s_]["distance_spaces"]), 3)}
+        if where_ink_ends_enabled():
+            hl, hr = (b["left"] or {}).get("head"), (b["right"] or {}).get("head")
+            by_k = {h["key"]: h for h in heads}
+            if hl and hr and (by_k.get(hl, {}).get("head_id") or hl) == (by_k.get(hr, {}).get("head_id") or hr):
+                # never both ends of one curve on one head: an end THIS rule bound goes back to its refusal
+                for s_ in ("left", "right"):
+                    if b[s_].get("where_ink_ends"):
+                        b[s_] = {"unbound": b[s_]["where_ink_ends"], "candidates": [b[s_]["head"]], "margin_spaces": None}
         return b
     return binder
 

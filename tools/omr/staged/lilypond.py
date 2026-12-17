@@ -934,6 +934,14 @@ def _lily_event_marked(ev: Dict[str, Any], wedges: Dict[int, str],
     text = _lily_event_status(ev, wedges, dyns, counters, plain)
     if ev.get("kind") in SX._NOT_A_PRINTED_MARK:
         return text
+    if SX.unread_slur_numbers(ev):
+        # ROADMAP 2.595 r3 (`OMR_ARC_UNREAD_KIND_DRAWN`): an arc whose kind is unread starts here -- drawn dashed in the unread red (the MusicXML twin:
+        # `export._dashed_unread_slurs`); the colour is the export's own constant, not a new red
+        hx = SX.UNREAD_BAR_MARK_COLOR.lstrip("#")
+        rgb = " ".join("%.3f" % (int(hx[k:k + 2], 16) / 255.0) for k in (0, 2, 4))
+        text = "\\once \\slurDashed \\once \\override Slur.color = #(rgb-color %s) " % rgb + text
+        if counters is not None:
+            counters["arcs_kind_unread_drawn"] = counters.get("arcs_kind_unread_drawn", 0) + 1
     return text + _unread_marks_suffix(ev, counters)
 
 

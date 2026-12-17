@@ -3899,6 +3899,7 @@ def _arc_reading(rec: Record) -> Dict[str, Any]:
             counts.append(("page_arc_tie_pairs_replaced", n))
             counts.append(("old_tie_pairing_retired", _retire_old_tie_pairs(ties)))
         n = 0
+        n_merged = 0
         for r_ in plan["written"]:
             if r_["kind"] == "slur":
                 slurs["page_arc/%s" % r_["row"]] = {"start": str(r_["start"]), "stop": str(r_["stop"]), "pieces": 1}
@@ -3906,9 +3907,25 @@ def _arc_reading(rec: Record) -> Dict[str, Any]:
                 n += 1                    # a record with no `Q.TIE_PAIR` verdict pairs ties the old way: not ours to add to
             else:
                 key = (str(r_["start"]), str(r_["stop"]))
+                if key in pa_ties:
+                    # ROADMAP 2.595 r3 (map entry 1): a SECOND written page-ink run on the same two notes -- two printed arcs (a chord's two ties on a unison head,
+                    # a tie and a slur) or one curve traced twice -- merged into one tie. Counted always; with `OMR_ARC_TWO_RUNS_ONE_PAIR_MARKED` its first note says
+                    # `arc: tie or slur unread` (never silent; which it is, is not read here)
+                    ties.setdefault("merged_runs", {})[key] = ties.get("merged_runs", {}).get(key, 1) + 1
+                    n_merged += 1
                 ties["pairs"].setdefault(key, []).extend(r_["witnesses"])
                 pa_ties[key] = str(r_["row"])
         counts.append(("page_arc_tie_no_record_pairing", n))
+        counts.append(("page_arc_two_runs_one_note_pair", n_merged))
+        if _page_arc_bind.unread_kind_drawn_enabled():
+            # ROADMAP 2.595 r3 (`OMR_ARC_UNREAD_KIND_DRAWN`): a run bound at both ends whose kind is unread is drawn as an arc with its kind open (dashed, unread
+            # red: `_dashed_unread_slurs`); its first note keeps the words `arc: tie or slur unread` (2.343). Only where both ends are bound notes.
+            n = 0
+            for r_ in plan["runs"]:
+                if r_.get("kind_unread") and r_.get("start") and r_.get("stop") and r_.get("row") is not None and str(r_["start"]) != str(r_["stop"]):
+                    slurs["page_arc/%s" % r_["row"]] = {"start": str(r_["start"]), "stop": str(r_["stop"]), "pieces": 1, "unread_kind": True}
+                    n += 1
+            counts.append(("page_arc_kind_unread_runs_to_draw", n))
     return {"plan": plan, "record_ties": record_ties, "ties": ties, "pa_ties": pa_ties, "slurs": slurs, "counts": counts}
 
 
@@ -4705,6 +4722,11 @@ def _record_tie_spans(measures: Sequence[Dict[str, Any]],
             continue
         ties["consumed"].add(orig)
         (sm, first), (tm, last) = index[start], index[stop]
+        if orig in (ties.get("merged_runs") or {}) and _page_arc_bind.two_runs_one_pair_marked_enabled() \
+                and ARC_KIND_UNREAD_WORD not in (first.get("unread_arc_words") or ()):
+            first.setdefault("unread_arc_words", []).append(ARC_KIND_UNREAD_WORD)          # ROADMAP 2.595 r3: the second arc on this pair, MARKED
+            if counters is not None:
+                counters["tie_pair_second_run_marked"] = counters.get("tie_pair_second_run_marked", 0) + 1
         if first is last:
             dropped["tie_pair_names_one_note"] += 1
             continue
@@ -4982,6 +5004,9 @@ def _page_bound_slur_spans(measures, bound: Dict[str, Dict[str, Any]], voice_of:
             (sm, xa, first), (tm, xz, last) = (tm, xz, last), (sm, xa, first)
         out.append(((sm, xa), (tm, xz), first, last))
         counters["slur_spans_from_page_binding"] += 1
+        if c.get("unread_kind"):
+            first.setdefault("unread_kind_arc_to", []).append(id(last))          # ROADMAP 2.595 r3: numbered in `_pair_arcs`, drawn dashed red
+            counters["arc_kind_unread_drawn"] += 1
     return out
 
 
@@ -5436,6 +5461,9 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
             for number, (_a, _b, first, last) in numbered:
                 first.setdefault("slur_states", []).append((number, "start"))
                 last.setdefault("slur_states", []).append((number, "stop"))
+                if id(last) in (first.get("unread_kind_arc_to") or ()):
+                    first.setdefault("unread_slur_numbers", []).append(number)          # ROADMAP 2.595 r3: this number's slur is drawn dashed, unread red
+                    last.setdefault("unread_slur_stop_numbers", []).append(number)
                 counters["slur_spans_marked"] += 1
         # ⚠️ A merged arc that binds fewer than two noteheads of one voice is
         # REFUSED by `_paired_spans` -- one end leaves an unpaired
@@ -8762,6 +8790,30 @@ UNREAD_MARK_HOLDS_OUT = False
 #: (`report["unread_bar_marks"]`).
 UNREAD_BAR_MARK_COLOR = "#D00000"
 
+
+def unread_slur_numbers(ev: Optional[Dict[str, Any]], field: str = "unread_slur_numbers") -> List[int]:
+    """ROADMAP 2.595 r3: the slur numbers an event starts (`field` "unread_slur_stop_numbers": stops) that are arcs with their kind unread
+    (`OMR_ARC_UNREAD_KIND_DRAWN`; set in `_pair_arcs` on the head)."""
+    if not ev:
+        return []
+    nums = list(ev.get(field) or ())
+    for h in ev.get("noteheads") or ():
+        nums += [k for k in (h.get(field) or ()) if k not in nums]
+    return nums
+
+
+def _dashed_unread_slurs(ev: Optional[Dict[str, Any]], xml: str) -> str:
+    """ROADMAP 2.595 r3 (`OMR_ARC_UNREAD_KIND_DRAWN`): a slur START on this note whose kind is unread is written dashed, in the unread red -- the MusicXML twin of
+    LilyPond's `\\slurDashed` in that colour. The legacy note writer is called unchanged; only its `<slur ... type="start"/>` for those numbers is retouched. No other
+    note's text changes (a file with no such arc is byte-identical)."""
+    for num in unread_slur_numbers(ev):
+        xml = xml.replace('<slur number="%d" type="start"/>' % num,
+                          '<slur number="%d" type="start" line-type="dashed" color="%s"/>' % (num, UNREAD_BAR_MARK_COLOR))
+    for num in unread_slur_numbers(ev, "unread_slur_stop_numbers"):
+        xml = xml.replace('<slur number="%d" type="stop"/>' % num,
+                          '<slur number="%d" type="stop" line-type="dashed" color="%s"/>' % (num, UNREAD_BAR_MARK_COLOR))
+    return xml
+
 #: The eventless branch (`_part_xml`'s `elif not events:`) has no refusal
 #: name of its own -- nothing was ever DECIDED there to refuse, which is
 #: exactly why it is the "unread" case rather than a "held" one. A TACET
@@ -10805,7 +10857,7 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
                 beats = float(ev["duration_beats"])
                 _lily, xml_type, _chord_dots = _legacy._duration_to_lily_xml(_reprint[0], int(ev.get("dots") or 0))
                 counters["string_chord_notes_reprinted"] += 1
-            out.append((_with_filled_notehead if (_reprint is not None and _reprint[1]) else (lambda x: x))(mark_guessed_note_xml(_legacy._mxl_note(
+            out.append((_with_filled_notehead if (_reprint is not None and _reprint[1]) else (lambda x: x))(_dashed_unread_slurs(ev if n == 0 else None, mark_guessed_note_xml(_legacy._mxl_note(
                 head["pitch"], "", xml_type, dots, beats, divisions,
                 is_chord=(n > 0), is_rest=False, indent="      ",
                 voice=voice,
@@ -10860,7 +10912,7 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
                 # altered still passes NOTHING here, and a note this glyph
                 # carried to in the bar passes nothing either.
                 accidental=head.get("printed_accidental"),
-                ), head.get("guess"))))
+                ), head.get("guess")))))
             counters["notes"] += 1
             if head.get("unison_twin") and not doubled:
                 # ROADMAP 2.175: the second voice of a head with a stem each way; subtracted in `to_musicxml`'s balance
