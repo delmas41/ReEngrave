@@ -98,7 +98,8 @@ def _bind(c):
     us = c["usable"]
     # the 2.369 arc-end flags landed ON 2026-12-01; this test is about the older behaviour, so they are pinned OFF explicitly
     with mock.patch.dict(os.environ, {PB.ENV_END_AT_STEM_INK: "0", PB.ENV_END_AT_REACHED_COLUMN: "0", PB.ENV_OWN_END_NOT_A_NOTE: "0",
-                                       PB.ENV_PIECE_AT_SYSTEM_EDGE: "0"}):  # 2.422 landed ON 2026-12-11; pinned OFF here too
+                                       PB.ENV_PIECE_AT_SYSTEM_EDGE: "0",
+                                       PB.ENV_END_AT_ITS_STEM: "0"}):  # 2.422 (2026-12-11) and 2.594 (2026-12-17) landed ON; pinned OFF here
         return _bind_pinned(c, us)
 
 
