@@ -329,3 +329,18 @@ class OwnHoleR8(unittest.TestCase):
         finally:
             H.OWN_HOLE_DECIDES = old
 
+    def test_an_arc_claim_on_the_ring_still_leaves_the_head_its_hole(self):
+        # Litolff p3 Bassoons bar 53, as the gather reads it: the column holds the head and the box above it, and the tie arriving at the head
+        # has CLAIMED the ink where it meets the ring (the pipeline's own trace, saved with the crop). The claim is set aside for whose ring it
+        # is, never for the white it closes; the head's ring is two pieces (its top and bottom are the two lines) -- both close its hole.
+        ink, m = _case("r8_two_heads_either_side")
+        z = np.load(os.path.join(DATA, "r8_two_heads_either_side_claim.npz"))
+        sh = tuple(int(v) for v in z["shape"])
+        claimed = np.unpackbits(z["claimed"], axis=1)[:, :sh[1]].astype(bool)
+        b = m["heads"][0]["box"]; o = m["others"][0]; sp = m["sp"]
+        xa = min(b[0], o[0]); xb = max(b[2], o[2])
+        L = H.local_lines(ink, m["staff_lines"], sp, (xa + xb) / 2.0)
+        r = H.head_place(ink, xa, xb, [(o[1], o[3]), (b[1], b[3])], L, sp, others=[], hollow=True, claimed=claimed)
+        self.assertEqual(r["candidates"][1][0], m["truth"][0])
+        self.assertEqual(r["centres"][1][1], "own hole")
+

@@ -645,12 +645,23 @@ RING_OWN_SHARE = 0.8         # a hole is this head's when at least this share of
 HOLE_MIN_SPACES2 = 0.03      # a hole's least area, in square staff spaces (a speck of white in a blot is not a hole)
 HOLE_MAX_TALL = 1.0          # a hole is never taller than a head (a head is 1.15-1.31 sp on all three publishers)
 HOLE_MAX_WIDE = 1.6
+#: a piece of ink closing a hole is one of its rings when it holds at least this share of the hole's own ring ink
+RING_PIECE_SHARE = 0.25
+#: px: how near the head's own ring an arc's claimed ink must lie to stand as the ring's wall (the gap a claim cuts is a pixel or two)
+CLAIM_WALL_PX = 2
 JOIN_X_SPACES = 0.5          # ...and the two halves lie within this much of each other across (a hollow head's hole is a TILTED oval)
 JOIN_MAX_TALL = 1.2          # a hole joined across a line is still one head's hole: never taller than a head (1.15-1.31 sp, all three publishers)
 HALF_HOLE_MAX = 0.57         # a hole shorter than this is HALF a hole (an on-line head's, its other half unseen): it places nothing.
                              # Measured on the judged hollow heads: whole holes of heads in a space 0.62-0.97 sp, halves 0.13-0.52 sp
 JOIN_SLACK_LINES = 0.5       # two halves are one hole across a line when the ink between them is that line's own thickness, +- this share of it
 STEM_RUN_SPACES = 2.0        # a thin column of ink running on longer than this is a stem or a barline, not a ring
+
+
+def _ring_pieces(labels, ring_of):
+    """r8: the rings a hole is closed by -- every piece holding at least RING_PIECE_SHARE of its own ring ink. A head that fills its space
+    has its ring's top and bottom ON the two lines, so its ring is two pieces (left and right) once the line rows are set aside; both close it."""
+    cnt = np.bincount(labels)
+    return {int(ring_of[k]) for k in np.nonzero(cnt)[0] if cnt[k] >= RING_PIECE_SHARE * cnt.sum()}
 
 
 def own_holes(ink, xa, xb, s0, s1, line_ys, sp, pos_of, claimed=None):
@@ -667,8 +678,10 @@ def own_holes(ink, xa, xb, s0, s1, line_ys, sp, pos_of, claimed=None):
     if r1 - r0 < 4 or c1 - c0 < 4:
         return []
     I = ink[r0:r1, c0:c1]
+    taken = np.zeros_like(I)
     if claimed is not None:
         I = set_aside(ink, claimed)[r0:r1, c0:c1]
+        taken = ink[r0:r1, c0:c1] & ~I          # ink an arc claimed (its own trace): set aside for whose ring it is, never for the white it closes
     # the staff line's own rows at this x, measured locally: rows near a line inked across most of the look region's outer columns
     rows = np.arange(r0, r1)
     outer = np.r_[0:max(1, int(0.3 * sp)), max(0, (c1 - c0) - int(0.3 * sp)):(c1 - c0)]
@@ -709,7 +722,17 @@ def own_holes(ink, xa, xb, s0, s1, line_ys, sp, pos_of, claimed=None):
     # wall of its hole, round 2) -- another mark's ink is no wall, so white closed only by a neighbour's stem or head leaks out
     # (the head's OWN stem only: a thin stroke within the head's columns; a neighbour's stem or a barline beside it is no wall)
     ownc = tallc.copy(); ownc[:max(0, int(xa - 0.15 * sp) - c0)] = False; ownc[max(0, int(np.ceil(xb + 0.15 * sp)) - c0):] = False
-    walls = own[lab] | (I & isline[:, None]) | (I & ownc[None, :])
+    # an arc's claimed ink where it meets the head's own ring (a tie ending on the head takes the ring's top with it) still closes the hole:
+    # the white is enclosed by ink whoever claimed it -- claimed ink is never TAKEN for the head, only kept as its wall
+    rest = taken & _nd.binary_dilation(own[lab], structure=np.ones((3, 3), bool), iterations=CLAIM_WALL_PX)
+    walls = own[lab] | rest | (I & isline[:, None]) | (I & ownc[None, :])
+    # which ring a piece belongs to: pieces of one ring the claim cut apart are one ring again through the claimed ink between them (never
+    # through a stem: two heads on one stem are two rings)
+    lab2, _n2 = _nd.label(ring_ink | rest, structure=np.ones((3, 3), bool))
+    ring_of = np.zeros(n + 1, int)
+    for k_, (sl_y, sl_x) in enumerate(_nd.find_objects(lab), start=1):
+        if sl_y is not None:
+            ring_of[k_] = int(lab2[sl_y, sl_x][lab[sl_y, sl_x] == k_][0])
     wl, wn = _nd.label(~walls)
     edge = set(np.unique(np.r_[wl[0], wl[-1], wl[:, 0], wl[:, -1]]).tolist())
     found = []
@@ -722,12 +745,13 @@ def own_holes(ink, xa, xb, s0, s1, line_ys, sp, pos_of, claimed=None):
         ry, rx = np.nonzero(m)
         if ry.max() - ry.min() + 1 > HOLE_MAX_TALL * sp or rx.max() - rx.min() + 1 > HOLE_MAX_WIDE * sp:
             continue
-        ring = _nd.binary_dilation(m, structure=np.ones((3, 3), bool)) & ring_ink
+        dm = _nd.binary_dilation(m, structure=np.ones((3, 3), bool))
+        ring = dm & ring_ink
         rl = lab[ring]
-        if not len(rl) or (own[rl].sum() / len(rl)) < RING_OWN_SHARE:
+        if not len(rl) or ((own[rl].sum() + int((dm & rest).sum())) / (len(rl) + int((dm & rest).sum()))) < RING_OWN_SHARE:
             continue
         found.append({'top': int(ry.min()) + r0, 'bottom': int(ry.max()) + r0, 'x0': int(rx.min()) + c0, 'x1': int(rx.max()) + c0, 'area': area,
-                      'rings': {int(np.bincount(rl[own[rl]]).argmax())}})
+                      'mains': {int(ring_of[np.bincount(rl[own[rl]]).argmax()])}, 'rings': _ring_pieces(rl[own[rl]], ring_of)})
     found.sort(key=lambda h: h['top'])
     # FIRST the halves across a line: a piece above a staff line and a piece below it with exactly the line's own thickness of ink between
     # them, close across (a hollow head's hole is a TILTED oval), and no taller together than a head, are ONE hole of a head ON that line
@@ -747,7 +771,7 @@ def own_holes(ink, xa, xb, s0, s1, line_ys, sp, pos_of, claimed=None):
                     and abs(gap - thick[lys[0]]) <= max(1.0, JOIN_SLACK_LINES * thick[lys[0]])
                     and h['bottom'] - a['top'] + 1 <= JOIN_MAX_TALL * sp):          # one head's hole, not two heads' holes either side
                 a.update(bottom=h['bottom'], x0=min(a['x0'], h['x0']), x1=max(a['x1'], h['x1']), area=a['area'] + h['area'], across_line=True,
-                         line=lys[0], rings=a['rings'] | h['rings'], halves=((a['top'], a['bottom']), (h['top'], h['bottom'])))
+                         line=lys[0], rings=a['rings'] | h['rings'], mains=a['mains'] | h['mains'], halves=((a['top'], a['bottom']), (h['top'], h['bottom'])))
                 used.add(j)
                 break
         out.append(a)
@@ -760,10 +784,10 @@ def own_holes(ink, xa, xb, s0, s1, line_ys, sp, pos_of, claimed=None):
                 if a['across_line']:
                     continue
                 t_, b_ = min(a['top'], h['top']), max(a['bottom'], h['bottom'])
-                if (a['rings'] & h['rings'] and not any(t_ < ly < b_ for ly in line_ys) and b_ - t_ + 1 <= HOLE_MAX_TALL * sp
+                if (a['mains'] & h['mains'] and not any(t_ < ly < b_ for ly in line_ys) and b_ - t_ + 1 <= HOLE_MAX_TALL * sp
                         and max(a['x0'], h['x0']) - min(a['x1'], h['x1']) <= JOIN_X_SPACES * sp):
                     a.update(top=t_, bottom=b_, x0=min(a['x0'], h['x0']), x1=max(a['x1'], h['x1']), area=a['area'] + h['area'],
-                             rings=a['rings'] | h['rings'])
+                             rings=a['rings'] | h['rings'], mains=a['mains'] | h['mains'])
                     break
             else:
                 same.append(dict(h))
@@ -777,8 +801,11 @@ def own_holes(ink, xa, xb, s0, s1, line_ys, sp, pos_of, claimed=None):
         core[max(0, int(s0) - r0):max(0, int(np.ceil(s1)) - r0), max(0, int(xa) - c0):max(0, int(np.ceil(xb)) - c0)] = True
         cnt = np.bincount(lab[core & own[lab]], minlength=n + 1); cnt[0] = 0
         if cnt.any():
-            mine = int(cnt.argmax())
-            out = [h for h in out if mine in h['rings']]
+            mine = int(ring_of[cnt.argmax()])
+            # each hole belongs to the ring that closes most of it; only where no hole's main ring is the head's (a head filling its space:
+            # its ring is two pieces, left and right of the hole) is it the hole the head's ring helps close
+            first = [h for h in out if mine in h['mains']]
+            out = first if first else [h for h in out if mine in h['rings']]
     def _touches(h):
         # a hole not joined across a line whose white runs right up to a staff line's own rows (the row next to it is the line): half of
         # an on-line head's hole whose other half was not seen, OR a hole in a space that fills its space -- it cannot tell which
