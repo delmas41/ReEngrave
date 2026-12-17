@@ -272,6 +272,19 @@ machine-readable form.
   never by distance). NOT built: the two-voice boundary. OPEN, not put to him:
   a dynamic under a staff that RESTS in that bar while the staff below plays
   (3 on those pages; written on the resting staff today).
+  **Dynamics are printed up and down a system at one place** (Sean, 2026-12-16, on reading the manager's list
+  of dynamics and words still lost on his pages -- `sf` written `f`, a printed `p` or `cresc.` not written on
+  some staves of a bar where others have it: *"oftentimes there will be different dynamics for different parts.
+  But what is most common is that dynamic markings are written up and down a system on different staffs. And
+  even if they're slightly different, they're generally in the same place. So we should have a part of the
+  reader that once it identifies a few dynamics like crescendo words or letters like P or F, that it takes a
+  closer look in those same bars throughout the rest of the system."*; SCOPE: general, dynamic letters and
+  dynamic words such as `cresc.`, the staves of one system). OURS, one level up, not put to him: the staves
+  that have a dynamic say WHERE to look on the others, never WHAT is printed there (his own words: the parts
+  may differ); a dynamic is written on a staff only from ink read on that staff; a staff where the closer look
+  reads nothing gets nothing, and no mark for it. A sibling staff's READ word naming an UNREAD text line at the
+  same place is already built, GUESSED (2.303 part 1, `OMR_UNREAD_WORD_SIBLING`). NOT built: the closer look
+  for dynamic letters and for words never boxed (ROADMAP 2.587, 2.588).
   **pizz. and arco name only a STRING staff** (Sean, 2026-12-12, Brahms p1 tile 34, asked whether a "pizz." printed between the timpani and violin I staves belongs to the violins or the timpani: *"Pizz can only belong to strings - never a timp. Those markings were being written above the staff they correspond to."*; scope: general; ROADMAP 2.448). It confirms the rule above for pizz./arco: printed above the staff it governs, so in the gap it is the LOWER staff's -- and never a wind, brass or timpani staff's, whichever is nearer.
 
 ## 2. Header: clef, key, meter
