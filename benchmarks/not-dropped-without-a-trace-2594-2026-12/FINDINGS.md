@@ -111,3 +111,50 @@ NOT VERIFIED (the lane's): no full re-adjudication after the A2 fix (export-only
 fresh OFF records); the fake-box rate is a lower bound; `judged` not re-run after A2.
 
 THE MANAGER'S RE-RUN (2026-12-17, `measure/run.sh` on fbf2fa7c2, the three switches OFF and ON, saved records re-adjudicated): Litolff p2 fermata unwritten -> right 5 (hidden 5); every other kind 0 moved on Litolff p2, p3 and Brahms p1; right -> wrong 0, unwritten -> wrong 0, right -> gone 0 on all three; judged right -> wrong 0 on both plates. The lane's table holds.
+
+## Round 3 (2026-12-17 early; `origin/lane-2.594` e1966040c): where an arc's ink ends -- ON THE STEM SIDE AN ARC ENDS AT ITS NOTE'S STEM, AND THE BINDER MEASURED FROM THE HEAD'S BOX
+Sean: *"I want as many of those notes as we can get and I want rules that help us measure ink and across
+publishers well ... Find the fix and generalize it."* STAGED ADJUDICATE (`page_arc_bind`) and EXPORT.
+CAUSE (the lane's): on the stem side an arc ends at its note's stem. The binder's "far beyond its note" refusal
+measures from the head's BOX (2-5 spaces away) while the arc's ink touches the stem's ink -- the box answering
+where the ink should (CLAUDE.md section 4, "Boxes identify; the ink is read"). 2.369 r2 fixed this only for runs no
+detector box witnesses; every refused end on these three pages is witnessed.
+LESSON: two of our own steps can hide each other's losses -- of `OMR_ARC_END_BY_INK`'s two "faults", one (Litolff
+p2 Flutes 46) was a RIGHT binding that moved round 1's single red mark off the still-open end. Check which rule
+moved a mark before calling a reading wrong. The other (Litolff p3 Violin II 67) is real: the end touches a
+barline, which that measure reads as an unread chord note.
+PRIOR WORK: 2.512 traced the slurs' losses (largest: refusals between notes a step apart); 2.536 found every lost
+tie refused whole at EXPORT; 2.586/2.591: of 69 lost ties 51 were the note's loss, and a tie cannot be told from a
+slur by place (whether a tie may narrow a decided head is still open with Sean); 2.584 closed; 2.343 marks a tie
+whose other note is not written; 2.338 (`OMR_ARC_END_BY_INK`, OFF): an end belongs to the note whose head or stem
+ink it reaches within 1.0 space -- only 20 of its 46 new bindings reached the file.
+MEASURED (reach = the gap from the arc's ink end to the note's ink, in staff spaces of its own staff; a head is
+1.56 spaces wide on Litolff, 1.41 on Brahms):
+  judged-right ends reaching a stem: Litolff 19, median 0.23; Brahms 57, median 0.16, max 0.87
+  judged-right ends reaching a head: Litolff 185, median 0.14; Brahms 194, median 0.35
+  "far beyond" ends reaching a stem: Litolff 6 of 10 within 1.0; Brahms 14 of 16 within 1.0 -- all at the right
+    note on the lane's look at the crops (not Sean's). Above 1.0 on Brahms: hairpins traced as arcs (3.7-4.0) and
+    three right notes at 1.4-1.9; Litolff has right ends at 1.33-1.51 that stay open.
+  "two notes equally near": no single note reached; "the last stretch points at its note" picks one in 9 of 18,
+    not confirmed on the print.
+  pieces that continue one curve: a straight join (a turn of 3-10 degrees) is one arc cut by a stem or barline; a
+    sharp turn (22-58 degrees) is two ties meeting at a note. 7 pairs; not built.
+BUILT, both OFF:
+- `OMR_ARC_END_AT_ITS_STEM`: a far-beyond end binds the note the binder already named where the arc's ink reaches
+  that note's own stem; never a head reach, never an unread note, never the two-notes or unread-ink refusals. Its
+  one number is 2.338's 1.0 staff space (judged-right ends: max 0.87), measured on two plates: by CLAUDE.md section
+  4 it may only narrow until a third publisher confirms it.
+- `OMR_NOT_DROPPED_ARC_BOTH_NOTES`: an open run is marked at every note it names. Alone it adds 14 red bars (11
+  Litolff, 3 Brahms), 7 of them on the far note of an arc that is truly not written.
+MEASURE (the lane's; round-1 switches ON against ON + both new): Litolff p2 right -> wrong 0, unwritten -> wrong 0,
+1 tie hidden -> marked; Litolff p3 0, 0, 3 hidden -> marked, slurs in the file unchanged (the 3 runs it binds were
+already written by a duplicate run); Brahms p1 0, 0, slur unread -> right 1 (Flute 12), wrong -> right 1 (Violin
+18), 4 hidden -> marked, 11 runs written. Judged right -> wrong 0 on both plates. Check 246.
+SCORER (tooling, 7ed368df6): a dynamic written blue as `dyn.` with its candidates counts as blue, not hidden; 3
+rows change (Litolff p2 Violin II 26, Flutes 40, Viola 39), all hidden -> blue.
+THE MANAGER'S CHECK: both switches allow-list OFF; no LEGACY file reads them; 34 tests of the three new test files
+pass. The measure is being re-run by the manager (three arms).
+OPEN: why 2.338's bindings mostly never reach the file (26 of 46) -- a bound arc that is not written is this
+lane's own subject; arcs cut at barlines; joining continued pieces; the two-notes ends; a third publisher.
+NOT VERIFIED (the lane's): the extended `run.sh` was not run end to end; right and wrong on the crops is the
+lane's look; nothing is truly held out (the rule was chosen after looking at all three pages).
