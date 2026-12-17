@@ -34,7 +34,7 @@ kept and decided, then not written (fermata 5, word 3, ...) | 10 (4) no reader f
 dynamic letters miscounted 7 + 4 | hairpin read and not bound or written 7 | hairpin joined to another mark 6 |
 given to the other staff 4 | refused as part of another mark 4 + 1.
 
-## The lane's fold into six likenesses (OURS; first losses)
+## The lane's fold into six themes (OURS; first losses) -- WITHDRAWN AS A LIKENESS: Sean, shown sheets of T1 and T5, 2026-12-16: "I don't see any consistency" (DECISIONS)
 T1 two marks at one place 103 (51 hidden; notes 61, dynamics 23, staccato 7, hairpins 6, words 3, trills 2,
 fermata 1; 63 more items hang on these) | T3 an arc not tied to its notes 65 (39) | T2 the bar's time 47 (6) |
 T5 read, then held back by a rule 44 (26) | T6 never seen or no reader 29 (16) | T4 the sign beside the head 21 (12).
