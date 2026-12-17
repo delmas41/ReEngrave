@@ -3887,6 +3887,11 @@ def adjudicate_arc_kind(ev: Evidence) -> Ruling:
                 return Ruling(value=None, reason="same_pitch_awaits_sounding", used=(arc.id, pb["sysarc_id"]) + tuple(pb.get("head_ids") or ()),
                               detail={"grammar": grammar, "detector_class": str(arc.value), "page_binding": pb,
                                       "pending_sounding": {"start": pb["start"], "stop": pb["stop"]}})
+            if pb is not None and pb.get("relation_source") == "head_place_guessed" and pb.get("start") and pb.get("stop"):
+                # ROADMAP 2.593 r5: an end's place is GUESSED and its candidates do not all give one relation -- the kind is unread (written as
+                # neither, the notes marked), never the detector's class of a piece nor a tie broken from a first guess
+                return Ruling(value=None, reason="arc_ends_unread", used=(arc.id,),
+                              detail={"grammar": grammar, "detector_class": str(arc.value), "page_binding": pb, "guessed_end": True})
             if pb is not None and pb.get("why") in ("tie_box_end_only_at_a_stem_tip", "step_conflict_one_end_contested"):
                 # ROADMAP 2.252 r2: the end's own head is unread, so the two-note reading below would pair the same wrong head (it takes
                 # the column's extreme head); the arc is still an arc and is written as neither kind -- counted, never a guessed slur
@@ -3895,6 +3900,11 @@ def adjudicate_arc_kind(ev: Evidence) -> Ruling:
         fs = _flank_search(ev, arc)
         two_note = _two_note_reading(ev, arc, fs)
         stack = _stack_reading(ev, arc, fs, two_note)
+        if two_note.get("guessed_end") and "first_guess_relation" in two_note:
+            # ROADMAP 2.593 r5: the same on the cell's two-note reading -- a guessed end whose candidates disagree decides no kind
+            grammar["tie_slur_rule"] = {"two_note": {k: v for k, v in two_note.items() if k != "_heads"}, "rule": None, "detector_class": detector}
+            return Ruling(value=None, reason="arc_ends_unread", used=(arc.id,),
+                          detail={"grammar": grammar, "detector_class": str(arc.value), "guessed_end": True})
         if _arc_claim.kind_enabled():
             # lane-arcs-claim-1029 (OMR_ARC_KIND_FROM_ENDS): Sean's tie rule on the two end heads; the detector's class is a PRIOR, recorded, never an
             # input. Each exit the class used to take is replaced: no opinion from the ends -> the system curve's anchored shape -> else ABSTAIN
@@ -7302,10 +7312,14 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
         else:
             why = b.get("why") or next((b[s_].get("unbound") for s_ in ("left", "right") if b[s_].get("unbound")), None) or "no_kind"
             entry.update(status=PB.ABSTAINED, why=why)
-            if why == "step_between" and b.get("start") and b.get("stop"):
+            if (why == "step_between" or (why == "step_unread" and b.get("relation_source") == "head_place_guessed")) and b.get("start") and b.get("stop"):
+                # ROADMAP 2.593 r5: an end whose place is GUESSED and whose candidates do not all give one kind -- the same: the kind is unread and the
+                # notes are marked (`arc: tie or slur unread`), never a tie broken or a slur written from a first guess
                 # ROADMAP 2.305 r2: both ends name two heads, and their positions do not tell tie from slur: the arc is this ink's and its KIND is unread. Its
                 # witnessing boxes write nothing either (rule 8: the old path's slur is the guess this refusal is) -- counted by EXPORT, never a slur.
                 entry.update(kind_unread=True, start=b["start"], stop=b["stop"], local_positions=b.get("local_positions"))
+                if b.get("relation_source") == "head_place_guessed":
+                    entry["guessed_end"] = True
             for s_ in ("left", "right"):
                 if b[s_].get("unbound"):
                     entry.setdefault("unbound", {})[s_] = {k: v for k, v in b[s_].items() if k in ("unbound", "candidates", "margin_spaces")}

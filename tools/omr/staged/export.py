@@ -4636,6 +4636,10 @@ def _register_unread_kind_runs(measures: Sequence[Dict[str, Any]], runs: Sequenc
         s_, t_ = str(r_["start"]), str(r_["stop"])
         if s_ in index and t_ in index:
             halves.append({"key": ("run", r_["row"]), "kind": "arc", "which": "both", "det": index[s_], "missing": None})
+            if r_.get("guessed_end"):
+                # ROADMAP 2.593 r5: a run left unread because an end's place is GUESSED marks its STOP too -- what that note sounds rests on the arc
+                # (a tie carries the start's accidental across the barline: page-facts, Sean 2026-10-30), so its bar is never written plain
+                halves.append({"key": ("run", r_["row"]), "kind": "arc", "which": "both", "det": index[t_], "missing": None})
         elif (s_ in index) != (t_ in index):
             halves.append({"key": ("run", r_["row"]), "kind": "arc", "which": "start" if s_ in index else "stop",
                            "det": index[s_ if s_ in index else t_], "missing": t_ if s_ in index else s_})
