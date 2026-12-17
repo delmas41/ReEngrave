@@ -129,6 +129,47 @@ TWIN_REACH_SPACES = 0.25
 CHORD_DX_WIDTHS = 1.5
 
 
+#: ROADMAP 2.595 way 2 (Sean 2026-12-16: "it is very common for there to be ties and slurs together"; page-facts: of two stacked arcs the nearer is the tie, ROADMAP
+#: 2.75), default OFF: two arcs whose ink is read apart and that are bound to the SAME two notes are two arcs, never one. (a) On the two sides of a two-note chord
+#: (a cap and a cup): each note its own tie -- the arc on the side away from its note is re-bound with its twin (`chord_twin`, the 2.474 rule, unchanged).
+#: (b) On one side, one over the other with blank paper between them: the nearer the notes is the tie, the farther a slur over the same two notes.
+#: NEVER: one curve read twice (two runs whose ink touches anywhere along their common stretch stay as they are); a third arc (three and more: unchanged).
+ENV_TWO_AT_ONE_NOTE = "OMR_ARC_TWO_AT_ONE_NOTE"
+
+
+def two_at_one_note_enabled() -> bool:
+    """`OMR_ARC_TWO_AT_ONE_NOTE` (ROADMAP 2.595 way 2), default OFF: on only for 1/true/yes/on."""
+    return os.environ.get(ENV_TWO_AT_ONE_NOTE, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def stacked_apart(a_pts: Sequence[Sequence[float]], b_pts: Sequence[Sequence[float]], thick_px: float) -> Optional[Tuple[float, float]]:
+    """Two traced curves' own ink points (page px, `(x, y, ...)`): over their common stretch of x, the gap between them at each column both cover (interpolated on
+    each curve's own points). Returns `(smallest gap, signed mean of b minus a)` where every gap exceeds `thick_px` (blank paper between the two strokes, all
+    along), else None: the two touch somewhere -- one curve, or two that cross -- and nothing is told apart."""
+    def interp(pts, x):
+        for (x0, y0, *_r0), (x1, y1, *_r1) in zip(pts, pts[1:]):
+            if x0 <= x <= x1:
+                return y0 if x1 == x0 else y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+        return None
+    a = sorted((float(p[0]), float(p[1])) for p in a_pts)
+    b = sorted((float(p[0]), float(p[1])) for p in b_pts)
+    if len(a) < 2 or len(b) < 2:
+        return None
+    lo, hi = max(a[0][0], b[0][0]), min(a[-1][0], b[-1][0])
+    if hi - lo < 2.0:
+        return None
+    xs = [lo + (hi - lo) * k / 8.0 for k in range(9)]
+    diffs = []
+    for x in xs:
+        ya, yb = interp(a, x), interp(b, x)
+        if ya is None or yb is None:
+            return None
+        diffs.append(yb - ya)
+    if not (all(d_ > thick_px for d_ in diffs) or all(d_ < -thick_px for d_ in diffs)):
+        return None
+    return min(abs(d_) for d_ in diffs), sum(diffs) / len(diffs)
+
+
 def chord_note_own_tie_enabled() -> bool:
     """`OMR_ARC_CHORD_NOTE_OWN_TIE` (ROADMAP 2.474), default ON (landed 2026-12-14): off only for 0/false/no/off/empty."""
     return os.environ.get(ENV_CHORD_NOTE_OWN_TIE, "1").strip().lower() not in ("0", "false", "no", "off", "")
