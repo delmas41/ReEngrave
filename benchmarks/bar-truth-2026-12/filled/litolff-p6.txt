@@ -331,7 +331,7 @@
 164: Bb2/2~
 165: Bb2/2*
 166: Bb2/2~  {cresc.@0}
-167: Bb2/2
-168: C3/2  {f@0}
-169: F3/2   ? Dense ink, cannot read: the program read F3. Which note(s) and length?
+167: Bb2/2*
+168: C3/2*  {f@0}
+169: C3/2*
 170: C3/4 r/4
