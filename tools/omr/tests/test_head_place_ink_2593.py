@@ -79,6 +79,14 @@ class HeadPlaceFromInk(unittest.TestCase):
         r, _, _ = _read("box_over_two_heads")
         self.assertEqual(r["place"], m["truth"])
 
+    def test_r2_clarinets_50_g4_stays_on_its_line(self):
+        # read 1 of 0a6c21839: Litolff p3 Clarinets bar 50, the held E4+G4 of bar 49, the G4 written A4 (OFF wrote G4). Its hole shows
+        # only above line 6 (the lower half of the ring is crushed against the E4), at 5.53: round 1 let both (5, 8) and (6, 8) fit and
+        # wrote the step they "agreed" on. A head in a space has its hole in the MIDDLE of the space (judged: q95 0.27 of a step).
+        # This head is not in the judged ledger, which is why the round-1 table never counted it. Crop of the pipeline's own raster.
+        r, m, _ = _read("clarinets50_g4")
+        self.assertEqual(r["place"], m["truth"])
+
     def test_flag_built_off(self):
         old = os.environ.pop(H.ENV, None)
         try:

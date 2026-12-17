@@ -130,6 +130,28 @@ class NoInStaffPositionFromTheBoxCentre(unittest.TestCase):
             self.assertFalse(any(k.startswith("head_place") for k in d))
 
 
+class NoFallbackAnywhere(unittest.TestCase):
+    def test_no_page_raster_means_unread_not_the_box_centre(self):
+        img, meta = _page("in_space_stays")
+        c = MeasureCell(page_index=0, system_index=0, staff_index=0, measure_index=0, image=img, image_no_staff=img,
+                        bbox_page_px=(0, 0, img.shape[1], img.shape[0]), staff_line_ys_canonical=list(meta["staff_lines"]), upscale_factor=1.0)
+        log = Log()
+        with mock.patch.dict(os.environ, ON):
+            gather.gather_notehead_positions(log, [c], {0: (0, 0)}, {R.cell(0, 0, 0, 0).to_key(): [_det(h["cls"], h["box"]) for h in meta["heads"]]}, pws=None)
+        g = R.glyph(0, 0, 0, 0, 0)
+        self.assertFalse(log.rows(Q.NOTEHEAD_STAFF_POSITION, g))
+        self.assertEqual(log.refusals(Q.NOTEHEAD_STAFF_POSITION, g)[-1].detail["head_place_why"], "not_measurable")
+
+    def test_the_stacked_pair_rule_never_moves_a_head_the_ink_placed(self):
+        # read 1 route: an ink-placed LOWER head of a stacked pair could be moved a step by 2.516's pair rule afterwards
+        held = {0: ("up", 5.0, {"stacked_move_step": 5, "stacked_pair": {"lower_gi": 1, "lower_step": 6, "says": True, "head_below": False,
+                                                                           "box_step": 4, "lower_c": 6.6, "fallback": (4.2, {})}}),
+                1: ("low", 6.0, {"head_place_from_ink": 6, "head_place_why": "one reading fits"})}
+        out = gather._stacked_pair_resolve(held)
+        self.assertEqual(out[1][1], 6.0)
+        self.assertNotIn("stacked_move_step", out[1][2])
+
+
 class CandidatesAreWrittenGuessed(unittest.TestCase):
     def _evaluate(self, detail):
         log = Log()

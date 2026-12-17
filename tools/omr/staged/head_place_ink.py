@@ -41,6 +41,9 @@ BOX_ONE_HEAD_MAX_SPACES = 2.5
 #: measure more (Litolff judged: one hole across its line q95 0.95 / max 0.98 sp; two holes either side q05 1.12, min 0.69 -- the cut-off
 #: decides only where the hole is ALSO checked against the reading, so the overlap below 1.0 can only refuse, never misplace)
 HOLE_ACROSS_LINE_MAX = 1.0
+#: a head in a space has its hole in the middle of the space: within this many steps of it (judged Litolff hollow heads in a space:
+#: median 0.07, q95 0.27; a hole half cut by a line sits about half a step off -- Clarinets bar 50's G4 hole at 5.53, the head on line 6)
+HOLE_IN_SPACE_SPACES = 0.35
 #: two boxes overlapping this much are one head boxed twice
 SAME_HEAD_IOU = 0.4
 #: the five lines AT x: one shift of the cell's own lines within this many spaces
@@ -291,7 +294,8 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
         if hollow and holes and verdict!='no':
             # every head of the reading has its hole at its step, and no hole inside the reading's span is left without a head
             for p in Ps:
-                if not any(abs(h-p)<=0.6 for h in holes): verdict='no'; why.append(f'{p}: no hole at that step')
+                tol=HOLE_IN_SPACE_SPACES if p%2 else 0.6
+                if not any(abs(h-p)<=tol for h in holes): verdict='no'; why.append(f'{p}: no hole at that step')
             for h in holes:
                 if Ps[0]-1<=h<=Ps[-1]+1 and not any(abs(h-p)<=0.6 for p in Ps): verdict='no'; why.append(f'a hole at {h:.1f} that no head has')
         results.append((tuple(P),verdict,why,min(close) if close else 0.0))

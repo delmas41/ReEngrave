@@ -2158,6 +2158,10 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                 log.observe(g, Q.NOTEHEAD_STAFF_POSITION, pos_float, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                             residual=0.0, rounded=first, **extra_c)
                 continue
+            if got is None and place_on and -1.5 < box_pos < 9.5:
+                # 2.593 r2: the flag is on and this in-staff head could not be measured at all (no page raster, a cell without its five
+                # lines or page box): unread, never the box centre
+                got = {"why": "not_measurable", "margin": None, "readings": []}
             if got is not None:
                 # 2.593 r2: no reading of the ink fits (or one fits and another is unsure): the position is NOT read -- never the box centre.
                 # The abstention says how close it came (the best reading's signed margin, and every reading the ink did not rule out).
@@ -2314,7 +2318,8 @@ def _stacked_pair_resolve(held: Dict[int, Tuple[Any, float, Dict[str, Any]]]) ->
         ent = out.get(lg)
         lex = ent[2] if ent else {}
         new_low = int(plan["lower_step"]) + 1
-        ok = bool(plan["says"]) and ent is not None and not any(k in lex for k in ("from_head_cut", "from_head_hole", "from_head_ink", "stacked_pair")) \
+        ok = bool(plan["says"]) and ent is not None and not any(k in lex for k in ("from_head_cut", "from_head_hole", "from_head_ink", "stacked_pair",
+                                                                        "head_place_from_ink", "head_place_candidates")) \
             and 0 <= new_low <= 9 and not plan["head_below"] and int(round(float(ent[1]))) == int(plan["lower_step"])
         if ok:
             lg_id = ent[0]

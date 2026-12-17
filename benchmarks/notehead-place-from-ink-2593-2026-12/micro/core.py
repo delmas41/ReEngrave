@@ -6,12 +6,36 @@ INK={}
 def ink(plate,page):
     k=(plate,page)
     if k not in INK:
-        a=np.load(D+f'rgb_{plate}_{page}.npy'); INK[k]=(a[...,:3].mean(axis=2)<128)
+        a=np.load(D+f'rgb_{plate}_{page}.npy')
+        if os.environ.get('INK','sauvola')=='sauvola':
+            # the pipeline's own page binary (preprocessing.binarize: Sauvola 25 / 0.2), the raster GATHER's reader sees
+            import sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')))
+            from tools.omr.preprocessing import binarize
+            INK[k]=(binarize(np.ascontiguousarray(a[...,:3]))==0)
+        else:
+            INK[k]=(a[...,:3].mean(axis=2)<128)   # round 1's harness raster
     return INK[k]
 def staff_of(b):
     p=b['subj'].split('/'); return f"staff/{p[1]}/{p[2]}/{p[3]}"
-def nominal_lines(b):
+def staff_lines_of(b):
     return [float(v) for v in S[b['plate']]['staff'][staff_of(b)]['staff_lines'][0]]
+_CELL={}
+def _cell_key(b):
+    p=b['subj'].split('/'); return (b['plate'],)+tuple(p[1:5])
+def cell_lines(b):
+    """The lines GATHER measures a head against: its CELL's own grid (round 2). The record keeps no cell lines, but every head's row
+    value is (y_centre - top_y) / half_step on them; a row the box centre filed unmoved (a fractional value) gives top_y back. The staff's
+    mean gap is the cell's. Falls back to the staff-wide lines where no head of the cell was filed unmoved."""
+    k=_cell_key(b)
+    if k not in _CELL:
+        L=staff_lines_of(b); gap=(L[4]-L[0])/4.0
+        tops=[((x['box'][1]+x['box'][3])/2.0)-x['pos']*gap/2.0 for x in B if _cell_key(x)==k and x.get('pos') is not None
+              and abs(x['pos']-round(x['pos']))>0.05 and x['cls'].startswith('notehead')]
+        _CELL[k]=[float(np.median(tops))+i*gap for i in range(5)] if tops else L
+    return _CELL[k]
+def nominal_lines(b):
+    # LINES=staff: round 1's staff-wide lines (off by up to a step in some cells against the cells' own)
+    return staff_lines_of(b) if os.environ.get('LINES','cell')=='staff' else cell_lines(b)
 def local_lines(I, lines, sp, x, win=3.0, reach=0.5):
     H,W=I.shape; xa,xb=max(0,int(x-win*sp)),min(W,int(x+win*sp)); r=int(round(reach*sp))
     best,bd=-1,0
