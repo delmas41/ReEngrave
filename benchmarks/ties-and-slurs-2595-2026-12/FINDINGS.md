@@ -147,3 +147,52 @@ Check 246; 1391 arc/tie/slur/lilypond/bar_truth tests pass, 1 fails that also fa
 THE MANAGER'S READING (OURS): three rounds have moved about three arcs. The sizes say where the arcs are: 17 ends
 run off the system's edge, 30 end at a note the detector never boxed (blob 19, stem 11), and a share of the blank
 ones are slurs ending ABOVE their note. Round 4 takes those by size.
+
+## Round 4 (2026-12-17, `origin/lane-2.595` f8d84b37f): each group measured against his truth BEFORE building; the edge was where the arcs were -- ties right 196 -> 202
+CAUSE (the lane's): the binder rounds each moved about three arcs because most open ends are not binder faults.
+At the edge, the piece the next system picks up is printed but NOT TRACED, so the existing join finds no partner
+and writes nothing. At the other ends the ink is another curve or a stem of a note already in the file, not an
+unread note. Wherever the two pitches across a break disagree, his truth has a TIE and one of the notes is misread.
+LESSON: count each group against his truth before building -- two of four were refuted in minutes.
+1. THE EDGE -- built, `OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE` (OFF). Why the old lanes stopped: 2.422 found 25 of 36
+   missing pickups on pages not loaded; 2.493 found half the lost ties were a note missing or mispitched. The
+   saved Litolff record holds pp 1-3, so the page turn 2 -> 3 is inside it. His judged crossing arcs: Litolff 13
+   (11 ties at bar 48 -> 49, a tie and a slur at p3's system break); Brahms 9 (3 more run onto a page not in the
+   record). Same pitch at the same staff place: 9 leaving pieces, ALL his ties (3 already written, 5 new and
+   right, 1 left to the old join). Different pitch: 4 notes, every one his tie with a note misread -- 0 of 4
+   right as slurs, so the rule never writes a plain slur. Second witness: none of the 5 new ties has a TRACED
+   pickup; the lane's detector finds pickup ink at 3, its look at all 5.
+   RULE: an arc that leaves its system's last note ends at the first note of the same voice and part on the next
+   system (the chord member by height); same place and pitch = a tie (a flat or sharp printed again at the new
+   system counts as the same pitch: OURS, one case); different pitches = drawn dashed as unread with the words.
+   NEVER: a leaving note that is not its system's last; another instrument; no note in the next system's first
+   bar or a rest before it; a chord member the heights do not name.
+   GAINS: Litolff Horns 48 D5 and E5 across the page turn, Horns 64; Brahms Flute 14, Clarinet 14 -- ties right
+   +5. COST: Litolff Horns 62 -> 64, an extra slur that was ALREADY wrong, loses its incidental red mark (the mark
+   belonged to the tie now written) and is HIDDEN -- to fix before any landing.
+2. THE NOTE NEVER BOXED -- REFUTED, no code. 11 of the 30 are edge ends; at the other 19 the end touches
+   curve-shaped ink (0.6-0.9 space tall, 2.5-5 wide) -- another arc or its own continuation -- or a stem of a note
+   already in the file. No head-shaped ink without a box stands at any of them. (Sean's stems idea: there is no
+   population of stems-without-heads at arc ends on these three pages.)
+3. THE SLUR ENDING ABOVE ITS NOTE -- measured, not built. The refusal is the 2.0-space reach cut-off, MEASURED
+   FROM THE BOX CENTRE (a box answering). Inside it, bound ends: Litolff 299 right / 7 wrong, Brahms 312 / 19.
+   Beyond it, refused: Litolff 12 right / 0 wrong, Brahms 5 / 2. A column rule (the end within 0.7 space across
+   of the note, 2 to 5 spaces away) would bind 8 right / 0 wrong -- two numbers fitted to two plates, Mozart not
+   checked: it may narrow, not decide.
+4. Viola 77 is not the binder's: the arc is on his two notes; the start note is written E-flat (blue) where he
+   has E natural. Oboes 49: the round-3 rule now never binds where the other end is unsure; the extra slur is gone.
+NOTES THE ARCS SHOW MISSING OR MISREAD (for the head readers): Litolff p2 Oboes 48 F5 boxed but not written;
+Clarinets 48 G4 read A4 (both systems), E4 read F4; Bassoons 48 B2+D3 read as one C3; Flutes 48 D6 read C6; Brahms
+p1 Horn 8 C5 and C4 eighths missing (the tied pair an eighth late); Violin 9 B natural read B-flat; Bassoon 12
+rhythm shifted.
+ALL SWITCHES ON against all OFF (saved records re-adjudicated; the manager read the three `count_*.all4` tables):
+ties right Litolff p2 48 -> 51, p3 47 -> 48, Brahms p1 101 -> 103 (196 -> 202); slurs right 5 / 33 / 50
+unchanged; Brahms one extra slur gone; judged right -> wrong 0, wrong -> right 1. Newly drawn dashed: Litolff 11,
+Brahms 6 (all were already marked by 2.594's words). Check 246; 1406 arc tests pass (the lane's run).
+THE MANAGER'S CHECK: 22 lane tests pass; `test_flag_docs_match_predicates.py` FAILS on the branch -- the new
+switches have no rows in `docs/flags-2026-09.md` (the round-1 brief forbade `docs/` edits; owed in round 5).
+WHERE THE SLURS ARE (OURS): slurs right did not move in four rounds (88 of 125). By the round-1 count, 27 are not
+written -- 11 of them Brahms slurs with his tie nested under them, 13 on Litolff p3 mostly "kind refused" between
+notes a step apart -- and the refusal there (2.460) was set when a step-apart pair was a misread tie 7 times in
+13: a head problem that 2.593 changes. Round 5 takes the nested slurs; the step-apart refusal is re-measured once
+2.593's heads are on main.
