@@ -3894,6 +3894,9 @@ def _arc_reading(rec: Record) -> Dict[str, Any]:
             n = 0
             for key in list(ties["pairs"]):
                 if any(a in plan["replaced"] for a in ties["pairs"][key]):
+                    if _slur_over_this_tie_only(plan, key, ties["pairs"][key]):
+                        counts.append(("tie_kept_under_its_slur", 1))
+                        continue
                     del ties["pairs"][key]
                     n += 1
             counts.append(("page_arc_tie_pairs_replaced", n))
@@ -3927,6 +3930,26 @@ def _arc_reading(rec: Record) -> Dict[str, Any]:
                     n += 1
             counts.append(("page_arc_kind_unread_runs_to_draw", n))
     return {"plan": plan, "record_ties": record_ties, "ties": ties, "pa_ties": pa_ties, "slurs": slurs, "counts": counts}
+
+
+def _slur_over_this_tie_only(plan: Dict[str, Any], key: Tuple[str, str], boxes: Sequence[str]) -> bool:
+    """ROADMAP 2.595 r5 (`OMR_ARC_END_WHERE_ITS_INK_ENDS`). THE RULE (page-facts: of stacked arcs the nearer is the tie; Sean 2026-12-17: "it is very common
+    for there to be ties and slurs together"): a tie box that lies under the ink of a written SLUR which starts at the tie's first note and ends at another note
+    (one bound where its ink ends, `ink_ends_in_column`) is the tie under that slur, not the slur's own ink: the record's tie stays. NEVER: a run that joins the
+    tie's own two notes (the same curve); a run bound any other way (2.305 r3's replacement stands). Evidence: Brahms p1 Viola 17-18 (his tie F3~F3 and his
+    slur F3 -> D4 from one note; the slur's run claimed the tie's box and the tie was lost)."""
+    if not _page_arc_bind.where_ink_ends_enabled():
+        return False
+    rs = [r for r in plan.get("runs") or () if r.get("status") == _page_arc_bind.WRITTEN and any(str(w) in set(map(str, boxes)) for w in r.get("witnesses") or ())]
+    if not rs:
+        return False
+    for r in rs:
+        ends = (r.get("left") or {}, r.get("right") or {})
+        if r.get("kind") != "slur" or not any(e.get("ink_ends_in_column") for e in ends):
+            return False
+        if str(r.get("start")) != key[0] or str(r.get("stop")) == key[1]:
+            return False
+    return True
 
 
 def _kind_unread_same_pitch_runs(rec: Record, detail: Dict[str, Any]) -> Dict[str, Any]:
@@ -5350,6 +5373,27 @@ def _hold_arcs_on_guessed_step_heads(spans: Sequence[tuple], step_heads: set, ki
     return kept
 
 
+def _mark_slur_over_its_own_tie(slurs: Sequence[Tuple[int, Any, Any, Any]], ties: Sequence[Tuple[Any, Any]], counters: Dict[str, int]) -> None:
+    """ROADMAP 2.595 r5 (`OMR_ARC_UNREAD_KIND_DRAWN`). THE RULE (page-facts: "of stacked arcs the nearer is the tie"; a slur over a tie STARTS where the tie
+    starts): a written slur that ENDS at the note a written tie ends at, where the slur begins at the same pitch earlier than the tie does -- the slur
+    stands over a tie it does not start with, on one held pitch -- is the chain of ties read as one curve (Litolff p3 Horns 62-64: his ties 62~63~64,
+    one traced curve through the bar-63 head, written a slur 62->64). We cannot tell it from a portato slur over repeated notes, so it is drawn dashed,
+    unread red, never plain. NEVER: a slur that starts with the tie (his slur over a tie, Brahms p1); different pitches at its two ends; a tie that is not
+    written. The pitches are the written notes'."""
+    into = {id(b): a for a, b in ties}
+    for number, first, last, _a in slurs:
+        a = into.get(id(last))
+        if a is None or a is first or not first.get("pitch") or first.get("pitch") != last.get("pitch") or a.get("pitch") != last.get("pitch"):
+            continue
+        if number in (first.get("unread_slur_numbers") or ()):
+            continue
+        first.setdefault("unread_slur_numbers", []).append(number)
+        last.setdefault("unread_slur_stop_numbers", []).append(number)
+        if ARC_KIND_UNREAD_WORD not in (first.get("unread_arc_words") or ()):
+            first.setdefault("unread_arc_words", []).append(ARC_KIND_UNREAD_WORD)
+        counters["slur_over_its_own_tie_drawn_unread"] = counters.get("slur_over_its_own_tie_drawn_unread", 0) + 1
+
+
 def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
                counters: Dict[str, int],
                tie_report: Optional[Dict[str, Any]] = None
@@ -5474,6 +5518,8 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
             if x_ties and "tie" not in by_kind:
                 by_kind["tie"] = [[] for _ in measures]
         n_spans = 0
+        part_slurs: List[Tuple[int, Any, Any, Any]] = []          # ROADMAP 2.595 r5: (number, first, last, start measure) of this part's slurs
+        part_ties: List[Tuple[Any, Any]] = []
         for kind, pools in by_kind.items():
             if kind == "tie" and record_ties is not None:
                 # ⚠️ ROADMAP 3.2b. The record's pairs, not the tie POOL's
@@ -5527,6 +5573,7 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
                     counters["tie_chains_marked"] += 1
                     if n > 2:
                         counters["tie_chains_over_two_notes"] += 1
+                part_ties.extend((sp[2], sp[3]) for sp in spans)
                 for (_a, _b, first, last) in spans:
                     # ⚠️ A TIE IS NOT NUMBERED. MusicXML `<tie>`/`<tied>` join
                     # the two notes they name and carry no `number=`, so there
@@ -5552,7 +5599,10 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
                 if id(last) in (first.get("unread_kind_arc_to") or ()):
                     first.setdefault("unread_slur_numbers", []).append(number)          # ROADMAP 2.595 r3: this number's slur is drawn dashed, unread red
                     last.setdefault("unread_slur_stop_numbers", []).append(number)
+                part_slurs.append((number, first, last, _a))
                 counters["slur_spans_marked"] += 1
+        if part_slurs and part_ties and _page_arc_bind.unread_kind_drawn_enabled():
+            _mark_slur_over_its_own_tie(part_slurs, part_ties, counters)
         # ⚠️ A merged arc that binds fewer than two noteheads of one voice is
         # REFUSED by `_paired_spans` -- one end leaves an unpaired
         # `<slur type="start">` and an INVALID file. On a scan the usual cause

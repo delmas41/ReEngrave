@@ -1,0 +1,633 @@
+[
+ {
+  "where": "Flutes bar 71",
+  "truth": "slur bar 71 beat 0 -> bar 73 beat 1",
+  "count": 1,
+  "start_notes": [
+   "1/6@0.0 Bb5"
+  ],
+  "stop_notes": [
+   "1/8@1.0 C6"
+  ],
+  "start_x": [
+   1270.0749999999998
+  ],
+  "stop_x": [
+   1551.96375
+  ],
+  "runs": [
+   {
+    "row": "obs:098998",
+    "status": "abstained",
+    "kind": null,
+    "why": "end_unbound",
+    "kind_unread": null,
+    "left": "end_far_beyond_head",
+    "right": "1/8@1.0 C6",
+    "right_how": {
+     "by_height": true,
+     "distance_spaces": 3.17,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/3/1/0/8/2",
+       "glyph/3/1/0/8/2"
+      ],
+      "margin_spaces": 2.363
+     },
+     "by_ink": true
+    },
+    "ext_right_x": 1555.0,
+    "core_right_x": 1555.0,
+    "stop_x": [
+     1551.96375
+    ],
+    "past_core_sp": 0.0,
+    "to_stop_sp": -0.19,
+    "column_at_ext_end": [
+     "1/8@1.0 C6"
+    ],
+    "width_sp": 17.84
+   }
+  ]
+ },
+ {
+  "where": "Flutes bar 74",
+  "truth": "slur bar 74 beat 0 -> bar 74 beat 1",
+  "count": 1,
+  "start_notes": [
+   "1/9@0.0 C6"
+  ],
+  "stop_notes": [
+   "1/9@1.0 Bb5"
+  ],
+  "start_x": [
+   1643.5
+  ],
+  "stop_x": [
+   1684.9225
+  ],
+  "runs": [
+   {
+    "row": "obs:099006",
+    "status": "abstained",
+    "kind": null,
+    "why": "step_conflict",
+    "kind_unread": null,
+    "left": "1/9@0.0 C6",
+    "right": "1/9@1.0 Bb5",
+    "right_how": {
+     "by_height": true,
+     "distance_spaces": 1.703,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/3/1/0/9/0",
+       "glyph/3/1/0/9/0"
+      ],
+      "margin_spaces": 1.784
+     }
+    },
+    "ext_right_x": 1696.0,
+    "core_right_x": 1696.0,
+    "stop_x": [
+     1684.9225
+    ],
+    "past_core_sp": 0.0,
+    "to_stop_sp": -0.7,
+    "column_at_ext_end": [
+     "1/9@1.0 Bb5"
+    ],
+    "width_sp": 4.25
+   }
+  ]
+ },
+ {
+  "where": "Bassoons bar 67",
+  "truth": "slur bar 67 beat 0 -> bar 68 beat 0",
+  "count": 2,
+  "start_notes": [
+   "1/2@0.0 Bb3"
+  ],
+  "stop_notes": [
+   "1/3@0.0 Ab3",
+   "1/3@0.0 F3"
+  ],
+  "start_x": [
+   797.5025
+  ],
+  "stop_x": [
+   902.48,
+   903.1775
+  ],
+  "runs": [
+   {
+    "row": "obs:098913",
+    "status": "abstained",
+    "kind": null,
+    "why": "step_between",
+    "kind_unread": true,
+    "left": "1/2@0.0 Bb3",
+    "right": "1/3@0.0 Ab3",
+    "right_how": {
+     "by_height": true,
+     "distance_spaces": 4.253,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/3/1/2/3/0"
+      ],
+      "margin_spaces": -0.099
+     }
+    },
+    "ext_right_x": 862.0,
+    "core_right_x": 862.0,
+    "stop_x": [
+     902.48,
+     903.1775
+    ],
+    "past_core_sp": 0.0,
+    "to_stop_sp": 2.57,
+    "column_at_ext_end": [],
+    "width_sp": 4.57
+   },
+   {
+    "row": "obs:098918",
+    "status": "abstained",
+    "kind": null,
+    "why": "end_unbound",
+    "kind_unread": null,
+    "left": "unread_ink_at_end",
+    "right": "1/3@0.0 F3",
+    "right_how": {
+     "by_height": true,
+     "distance_spaces": 2.834,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/3/1/2/3/0"
+      ],
+      "margin_spaces": 2.088
+     }
+    },
+    "ext_right_x": 888.0,
+    "core_right_x": 888.0,
+    "stop_x": [
+     902.48,
+     903.1775
+    ],
+    "past_core_sp": 0.0,
+    "to_stop_sp": 0.92,
+    "column_at_ext_end": [
+     "1/3@0.0 Ab3",
+     "1/3@0.0 F3"
+    ],
+    "width_sp": 6.29
+   },
+   {
+    "row": "obs:098952",
+    "status": "abstained",
+    "kind": null,
+    "why": "step_between",
+    "kind_unread": true,
+    "left": "1/2@0.0 Bb3",
+    "right": "1/3@0.0 Ab3",
+    "right_how": {
+     "by_height": true,
+     "distance_spaces": 0.952,
+     "via_stem_tip": true,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/3/1/2/3/3",
+       "glyph/3/1/2/3/3",
+       "glyph/3/1/2/3/0",
+       "glyph/3/1/2/3/3"
+      ],
+      "margin_spaces": -0.34
+     }
+    },
+    "ext_right_x": 910.0,
+    "core_right_x": 899.0,
+    "stop_x": [
+     902.48,
+     903.1775
+    ],
+    "past_core_sp": 0.7,
+    "to_stop_sp": -0.48,
+    "column_at_ext_end": [
+     "1/3@0.0 Ab3",
+     "1/3@0.0 F3"
+    ],
+    "width_sp": 7.62
+   }
+  ]
+ },
+ {
+  "where": "Violin I bar 63",
+  "truth": "slur bar 63 beat 0 -> bar 65 beat 1",
+  "count": 1,
+  "start_notes": [
+   "0/14@0.0 Bb4"
+  ],
+  "stop_notes": [],
+  "start_x": [
+   2421.32
+  ],
+  "stop_x": [],
+  "runs": [
+   {
+    "row": "obs:099029",
+    "status": "abstained",
+    "kind": null,
+    "why": "system_edge",
+    "kind_unread": null,
+    "left": "two_columns_at_end",
+    "right": null,
+    "right_how": {},
+    "ext_right_x": 2621.0,
+    "core_right_x": 2621.0,
+    "stop_x": [],
+    "past_core_sp": 0.0,
+    "to_stop_sp": [],
+    "column_at_ext_end": [],
+    "width_sp": 12.32
+   }
+  ]
+ },
+ {
+  "where": "Violin I bar 66",
+  "truth": "slur bar 66 beat 0 -> bar 66 beat 1",
+  "count": 1,
+  "start_notes": [
+   "1/1@0.0 C5"
+  ],
+  "stop_notes": [
+   "1/1@1.0 Bb4"
+  ],
+  "start_x": [
+   694.2775
+  ],
+  "stop_x": [
+   736.67
+  ],
+  "runs": []
+ },
+ {
+  "where": "Violin I bar 75",
+  "truth": "slur bar 75 beat 0 -> bar 76 beat 1",
+  "count": 1,
+  "start_notes": [
+   "1/10@0.0 Bb4"
+  ],
+  "stop_notes": [
+   "1/11@1.0 C5"
+  ],
+  "start_x": [
+   1760.85
+  ],
+  "stop_x": [
+   1900.755
+  ],
+  "runs": [
+   {
+    "row": "obs:099009",
+    "status": "abstained",
+    "kind": null,
+    "why": "end_unbound",
+    "kind_unread": null,
+    "left": "two_columns_at_end",
+    "right": "two_columns_at_end",
+    "right_how": {
+     "candidates": [
+      [
+       "glyph/3/1/4/11/3",
+       "glyph/3/1/4/11/3"
+      ],
+      [
+       "glyph/3/1/4/11/0",
+       "glyph/3/1/4/11/0"
+      ]
+     ],
+     "margin_spaces": -0.305
+    },
+    "ext_right_x": 1892.0,
+    "core_right_x": 1892.0,
+    "stop_x": [
+     1900.755
+    ],
+    "past_core_sp": 0.0,
+    "to_stop_sp": 0.56,
+    "column_at_ext_end": [
+     "1/11@1.0 C5"
+    ],
+    "width_sp": 8.44
+   }
+  ]
+ },
+ {
+  "where": "Violin I bar 81",
+  "truth": "slur bar 81 beat 0 -> bar 82 beat 1",
+  "count": 1,
+  "start_notes": [
+   "1/16@0.0 Db5"
+  ],
+  "stop_notes": [
+   "1/17@1.0 C5"
+  ],
+  "start_x": [
+   2383.285
+  ],
+  "stop_x": [
+   2543.015
+  ],
+  "runs": [
+   {
+    "row": "obs:099026",
+    "status": "abstained",
+    "kind": null,
+    "why": "end_unbound",
+    "kind_unread": null,
+    "left": "1/16@0.0 Db5",
+    "right": "two_columns_at_end",
+    "right_how": {
+     "candidates": [
+      [
+       "glyph/3/1/4/17/1",
+       "glyph/3/1/4/17/1"
+      ],
+      [
+       "glyph/3/1/4/17/0",
+       "glyph/3/1/4/17/0"
+      ]
+     ],
+     "margin_spaces": -0.249
+    },
+    "ext_right_x": 2545.0,
+    "core_right_x": 2545.0,
+    "stop_x": [
+     2543.015
+    ],
+    "past_core_sp": 0.0,
+    "to_stop_sp": -0.13,
+    "column_at_ext_end": [
+     "1/17@1.0 C5"
+    ],
+    "width_sp": 9.97
+   }
+  ]
+ },
+ {
+  "where": "Violin II bar 63",
+  "truth": "slur bar 63 beat 0 -> bar 64 beat 0",
+  "count": 1,
+  "start_notes": [
+   "0/14@0.0 G4"
+  ],
+  "stop_notes": [
+   "0/15@0.0 Ab4"
+  ],
+  "start_x": [
+   2422.48
+  ],
+  "stop_x": [
+   2525.52
+  ],
+  "runs": [
+   {
+    "row": "obs:099025",
+    "status": "abstained",
+    "kind": null,
+    "why": "step_between",
+    "kind_unread": true,
+    "left": "0/14@0.0 G4",
+    "right": "0/15@0.0 Ab4",
+    "right_how": {
+     "by_height": true,
+     "distance_spaces": 1.395,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/3/0/8/14/3",
+       "glyph/3/0/8/14/3"
+      ],
+      "margin_spaces": 4.337
+     }
+    },
+    "ext_right_x": 2523.0,
+    "core_right_x": 2523.0,
+    "stop_x": [
+     2525.52
+    ],
+    "past_core_sp": 0.0,
+    "to_stop_sp": 0.16,
+    "column_at_ext_end": [
+     "0/15@0.0 Ab4"
+    ],
+    "width_sp": 7.17
+   }
+  ]
+ },
+ {
+  "where": "Violin II bar 73",
+  "truth": "slur bar 73 beat 0 -> bar 74 beat 0",
+  "count": 1,
+  "start_notes": [
+   "1/8@0.0 Ab4"
+  ],
+  "stop_notes": [
+   "1/9@0.0 G4"
+  ],
+  "start_x": [
+   1496.4825
+  ],
+  "stop_x": [
+   1648.52375
+  ],
+  "runs": [
+   {
+    "row": "obs:099000",
+    "status": "abstained",
+    "kind": null,
+    "why": "step_between",
+    "kind_unread": true,
+    "left": "1/8@0.0 Ab4",
+    "right": "1/9@0.0 G4",
+    "right_how": {
+     "by_height": true,
+     "distance_spaces": 2.238,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/3/1/5/10/1",
+       "glyph/3/1/5/10/1"
+      ],
+      "margin_spaces": 5.896
+     }
+    },
+    "ext_right_x": 1662.0,
+    "core_right_x": 1630.0,
+    "stop_x": [
+     1648.52375
+    ],
+    "past_core_sp": 2.03,
+    "to_stop_sp": -0.86,
+    "column_at_ext_end": [
+     "1/9@0.0 G4"
+    ],
+    "width_sp": 11.3
+   }
+  ]
+ },
+ {
+  "where": "Violin II bar 77",
+  "truth": "slur bar 77 beat 0 -> bar 78 beat 0",
+  "count": 1,
+  "start_notes": [
+   "1/12@0.0 G4"
+  ],
+  "stop_notes": [
+   "1/13@0.0 F4"
+  ],
+  "start_x": [
+   1962.4475
+  ],
+  "stop_x": [
+   2087.2887499999997
+  ],
+  "runs": [
+   {
+    "row": "obs:099012",
+    "status": "abstained",
+    "kind": null,
+    "why": "step_between",
+    "kind_unread": true,
+    "left": "1/12@0.0 G4",
+    "right": "1/13@0.0 F4",
+    "right_how": {
+     "distance_spaces": 0.352,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/3/1/5/14/2",
+       "glyph/3/1/5/14/2"
+      ],
+      "margin_spaces": 4.87
+     }
+    },
+    "ext_right_x": 2086.0,
+    "core_right_x": 2086.0,
+    "stop_x": [
+     2087.2887499999997
+    ],
+    "past_core_sp": 0.0,
+    "to_stop_sp": 0.08,
+    "column_at_ext_end": [
+     "1/13@0.0 F4",
+     null
+    ],
+    "width_sp": 8.13
+   }
+  ]
+ },
+ {
+  "where": "Viola bar 63",
+  "truth": "slur bar 63 beat 0 -> bar 64 beat 0",
+  "count": 1,
+  "start_notes": [
+   "0/14@0.0 Eb4"
+  ],
+  "stop_notes": [
+   "0/15@0.0 F4"
+  ],
+  "start_x": [
+   2423.335
+  ],
+  "stop_x": [
+   2520.07375
+  ],
+  "runs": [
+   {
+    "row": "obs:099023",
+    "status": "abstained",
+    "kind": null,
+    "why": "step_between",
+    "kind_unread": true,
+    "left": "0/14@0.0 Eb4",
+    "right": "0/15@0.0 F4",
+    "right_how": {
+     "by_height": true,
+     "distance_spaces": 1.948,
+     "by_rule": true,
+     "second": {
+      "next": [
+       "glyph/3/0/9/14/4",
+       "glyph/3/0/9/14/4"
+      ],
+      "margin_spaces": 3.749
+     }
+    },
+    "ext_right_x": 2514.0,
+    "core_right_x": 2514.0,
+    "stop_x": [
+     2520.07375
+    ],
+    "past_core_sp": 0.0,
+    "to_stop_sp": 0.39,
+    "column_at_ext_end": [
+     "0/15@0.0 F4"
+    ],
+    "width_sp": 6.03
+   }
+  ]
+ },
+ {
+  "where": "Viola bar 77",
+  "truth": "slur bar 77 beat 0 -> bar 78 beat 0",
+  "count": 1,
+  "start_notes": [
+   "1/12@0.0 Eb4"
+  ],
+  "stop_notes": [
+   "1/13@0.0 C4"
+  ],
+  "start_x": [
+   1962.14625
+  ],
+  "stop_x": [
+   2091.4449999999997
+  ],
+  "runs": [
+   {
+    "row": "obs:099013",
+    "status": "abstained",
+    "kind": null,
+    "why": "end_unbound",
+    "kind_unread": null,
+    "left": "1/12@0.0 Eb4",
+    "right": "unread_ink_at_end",
+    "right_how": {
+     "candidates": [
+      [
+       "glyph/3/1/6/13/0",
+       "glyph/3/1/6/13/0"
+      ],
+      "page_stroke:2512"
+     ],
+     "margin_spaces": -0.652
+    },
+    "ext_right_x": 2103.0,
+    "core_right_x": 2089.0,
+    "stop_x": [
+     2091.4449999999997
+    ],
+    "past_core_sp": 0.89,
+    "to_stop_sp": -0.73,
+    "column_at_ext_end": [
+     "1/13@0.0 C4"
+    ],
+    "width_sp": 8.95
+   }
+  ]
+ }
+]

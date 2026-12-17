@@ -974,6 +974,43 @@ def ink_ends_on(d: Dict[str, Any], side: str, cands: Sequence[Dict[str, Any]]) -
     return inside[0] if len(keys) == 1 else None
 
 
+def ink_ends_in_one_column(d: Dict[str, Any], side: str, arc_side: str, cands: Sequence[Dict[str, Any]], sp: float) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.595 r5 (`OMR_ARC_END_WHERE_ITS_INK_ENDS`, the end the binder left `two_columns_at_end`). THE RULE (page-facts: "an arc ends at the notes
+    standing where its ink ends"; a slur on the stem side ends at the stem's end): the arc's own ink end (`x/y_<side>_ext`, else the run's end) stands in
+    the column of exactly ONE note -- across, no farther from the head's ink centre than the head is wide -- on the notes' side of the arc, no farther
+    from that note's nearest head than a stem is long (`arc_claim.TIP_MAX_SPACES`): the arc ends at that note, its head nearest the end (the stem-end
+    member, the 2.75 rule). NEVER: an end in no column or in two (the next note; also a chord with a second at the end, its heads side by side --
+    Brahms p1 Bassoon 11, refused); a head beyond a stem's length (the shared `TIP_MAX_SPACES`: the beamed chords these slurs end on have no stem
+    box, so the page's own stem cannot be read here); a head on the arc's far side. The end is ink; the head's place is its ink centre where the
+    page head reader found one, else its box centre (a box answering). Evidence: Brahms p1 Flute 11 (two runs), Bassoon 11, Viola 17-18 -- his
+    slurs over a tie, each left `two_columns_at_end` where its ink ends under the beamed chord's stem."""
+    x, y = d.get("x_%s_ext" % side), d.get("y_%s_ext" % side)
+    if x is None or y is None:
+        x, y = d.get("x_%s_page" % side), d.get("y_%s_page" % side)
+    if x is None or y is None or sp <= 0 or arc_side not in ("above", "below"):
+        return None
+    from . import arc_claim as AC
+    x, y = float(x), float(y)
+    def cx(h):
+        return float(h.get("ink_cx") if h.get("ink_cx") is not None else h["cx"])
+    def cy(h):
+        return float(h.get("ink_cy") if h.get("ink_cy") is not None else h["cy"])
+    near = [h for h in cands if abs(cx(h) - x) <= float(h["w"])]
+    if not near:
+        return None
+    # one column: every near head within half a head width across of the others (a chord; a second's side-by-side head is two)
+    xs = sorted(cx(h) for h in near)
+    if xs[-1] - xs[0] > max(float(h["w"]) for h in near) * 0.5:
+        return None
+    notes_side = [h for h in near if (cy(h) < y if arc_side == "below" else cy(h) > y)]
+    if len(notes_side) != len(near):
+        return None
+    hd = min(near, key=lambda h: abs(cy(h) - y))
+    if abs(cy(hd) - y) > AC.TIP_MAX_SPACES * sp:
+        return None
+    return hd
+
+
 def far_side_ends(b: Dict[str, Any], d: Dict[str, Any], box_of: Any) -> List[str]:
     """ROADMAP 2.305 r9. THE RULE (page-facts, Sean: "an arc is OVER its notes"; a cup's notes stand above its ends, a cap's below): the ends of one bound run
     (`b`, the binder's result on one staff) that name no note of that staff because its notes stand on the arc's FAR side. An end is such an end when
@@ -1066,10 +1103,18 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
                 # ROADMAP 2.595 r3: the curve's own ink, followed on into the note it runs into (`x/y_<side>_ext`, the tracer's extension through the claimed head),
                 # ends inside exactly ONE usable head of the staff: the arc ends at that note, however many other curves meet there (a chain, a chord, a tie
                 # inside a slur). Box identifies which note; the point is the ink's own end.
-                on = ink_ends_on(d, s_, [h for h in heads if not h.get("tip") and (usable is None or usable(h["key"]))])
+                live = [h for h in heads if not h.get("tip") and (usable is None or usable(h["key"]))]
+                on = ink_ends_on(d, s_, live)
                 if on is not None:
                     b[s_] = {"head": on["key"], "column": 1, "by_rule": True, "ink_ends_on": True, "where_ink_ends": b[s_].get("unbound"),
                              "distance_spaces": round(AC._to_head(on, ex, float(d[yk])) / sp, 3)}
+                elif b[s_].get("unbound") == "two_columns_at_end":
+                    # ROADMAP 2.595 r5: the ink ends in ONE note's column, at its stem's end (a slur over a tie, ending at the beamed note's stem; Brahms p1
+                    # Flute 11, Bassoon 11, Viola 17-18): the arc ends at that note
+                    col = ink_ends_in_one_column(d, s_, side, live, sp)
+                    if col is not None:
+                        b[s_] = {"head": col["key"], "column": 1, "by_rule": True, "ink_ends_in_column": True, "where_ink_ends": b[s_].get("unbound"),
+                                 "distance_spaces": round(AC._to_head(col, ex, float(d[yk])) / sp, 3)}
             if (by_ink and b[s_].get("unbound") in ("two_columns_at_end", AC.UNREAD_INK_AT_END)) \
                     or (col_ink and b[s_].get("unbound") == "two_columns_at_end"):
                 # ROADMAP 2.338: the refusal asked again by ink -- exactly one note's head or stem ink reached (two columns), or the note reached and the
@@ -1116,7 +1161,8 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
                 # round 2 (cause d): the end stands far on the arc's own side of the head it bound to: a nearer head was never boxed (or is another member). An arc's end sits beside its note;
                 # a stem's tip (the 2.75 rule) is a candidate in its own right and is exempt.
                 beyond = ((ey - hd["cy"]) if side == "below" else (hd["cy"] - ey) if side == "above" else abs(ey - hd["cy"])) / sp
-                if beyond > END_BEYOND_HEAD_SPACES and not hd.get("tip") and not b[s_].get("via_stem_tip"):
+                if beyond > END_BEYOND_HEAD_SPACES and not hd.get("tip") and not b[s_].get("via_stem_tip") and not b[s_].get("ink_ends_in_column"):
+                    # (2.595 r5: an end `ink_ends_in_one_column` bound already stands within a stem's length of its note -- the stem's end, not far beyond it)
                     reach = ink_reach(hd["key"], heads, _end_points(d, s_), sp, usable) if (by_ink or far_ink or own_stem) else None
                     at_stem = own_stem and not (by_ink or far_ink) and reach is not None and reach[1] == "stem"
                     if reach is not None and reach[0] <= INK_REACH_SPACES and (by_ink or far_ink or at_stem):
