@@ -1,0 +1,911 @@
+[
+ {
+  "plate": "litolff",
+  "where": "Bassoons bar 23",
+  "sub": "beat 0 F2",
+  "verdict": "wrong",
+  "grp": "far lost",
+  "lost_got": "",
+  "lost_verdict": "unread",
+  "case": "no arc from the right note",
+  "arcs": []
+ },
+ {
+  "plate": "litolff",
+  "where": "Horns bar 23",
+  "sub": "beat 0 D5",
+  "verdict": "unread",
+  "grp": "own lost",
+  "lost_got": "C5",
+  "lost_verdict": "wrong",
+  "case": "bound, other head one step off",
+  "arcs": [
+   {
+    "row": "obs:064954",
+    "status": "abstained",
+    "kind": null,
+    "why": "step_between",
+    "other_head": "glyph/2/0/4/6/6",
+    "other_pos": 3,
+    "Rpos": 2,
+    "unbound": null,
+    "edge": null,
+    "boxes_near_end": [
+     [
+      "0",
+      -12
+     ],
+     [
+      "6",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "plate": "litolff",
+  "where": "Violin I bar 26",
+  "sub": "beat 0 F4",
+  "verdict": "wrong",
+  "grp": "far lost",
+  "lost_got": "",
+  "lost_verdict": "unread",
+  "case": "bound, other head same step",
+  "arcs": [
+   {
+    "row": "obs:064957",
+    "status": "written",
+    "kind": "tie",
+    "why": null,
+    "other_head": "glyph/2/0/7/10/3",
+    "other_pos": 7,
+    "Rpos": 7,
+    "unbound": null,
+    "edge": null,
+    "boxes_near_end": [
+     [
+      "3",
+      7
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "plate": "litolff",
+  "where": "Violin I bar 27",
+  "sub": "beat 0 F4",
+  "verdict": "unread",
+  "grp": "own lost",
+  "lost_got": "",
+  "lost_verdict": "unread",
+  "case": "bound, other head same step",
+  "arcs": [
+   {
+    "row": "obs:064960",
+    "status": "written",
+    "kind": "tie",
+    "why": null,
+    "other_head": "glyph/2/0/7/10/3",
+    "other_pos": 7,
+    "Rpos": 7,
+    "unbound": null,
+    "edge": null,
+    "boxes_near_end": [
+     [
+      "3",
+      7
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "plate": "litolff",
+  "where": "Violin II bar 31",
+  "sub": "beat 0 B3",
+  "verdict": "wrong",
+  "grp": "far lost",
+  "lost_got": "C4",
+  "lost_verdict": "wrong",
+  "case": "bound, other head same step",
+  "arcs": [
+   {
+    "row": "obs:064981",
+    "status": "abstained",
+    "kind": null,
+    "why": "step_conflict",
+    "other_head": "glyph/2/0/8/15/0",
+    "other_pos": 11,
+    "Rpos": 11,
+    "unbound": null,
+    "edge": null,
+    "boxes_near_end": [
+     [
+      "0",
+      11
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "plate": "litolff",
+  "where": "Flutes bar 44",
+  "sub": "beat 0 C6",
+  "verdict": "unread",
+  "grp": "both lost",
+  "case": "no right note"
+ },
+ {
+  "plate": "litolff",
+  "where": "Flutes bar 44",
+  "sub": "beat 0 Eb6",
+  "verdict": "unread",
+  "grp": "own lost",
+  "lost_got": "",
+  "lost_verdict": "unread",
+  "case": "unbound, a box one step off only",
+  "arcs": [
+   {
+    "row": "obs:064964",
+    "status": "abstained",
+    "kind": null,
+    "why": "end_unbound",
+    "other_head": null,
+    "other_pos": null,
+    "Rpos": -7,
+    "unbound": "unread_ink_at_end",
+    "edge": null,
+    "boxes_near_end": [
+     [
+      "4",
+      15
+     ],
+     [
+      "8",
+      -4
+     ],
+     [
+      "9",
+      -6
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "plate": "litolff",
+  "where": "Flutes bar 45",
+  "sub": "beat 0 C6",
+  "verdict": "unread",
+  "grp": "own lost",
+  "lost_got": "Bb5",
+  "lost_verdict": "wrong",
+  "case": "no arc from the right note",
+  "arcs": []
+ },
+ {
+  "plate": "litolff",
+  "where": "Flutes bar 46",
+  "sub": "beat 0 C6",
+  "verdict": "wrong",
+  "grp": "both notes right (arc own)",
+  "case": "arc own"
+ },
+ {
+  "plate": "litolff",
+  "where": "Flutes bar 48",
+  "sub": "beat 0 D6",
+  "verdict": "unread",
+  "grp": "own lost",
+  "lost_got": "C6",
+  "lost_verdict": "wrong",
+  "case": "end at system edge",
+  "arcs": [
+   {
+    "row": "obs:098927",
+    "status": "abstained",
+    "kind": null,
+    "why": "system_edge",
+    "other_head": null,
+    "other_pos": null,
+    "Rpos": -5,
+    "unbound": null,
+    "edge": true
+   }
+  ]
+ },
+ {
+  "plate": "litolff",
+  "where": "Flutes bar 48",
+  "sub": "beat 0 F6",
+  "verdict": "wrong",
+  "grp": "both notes right (arc own)",
+  "case": "arc own"
+ },
+ {
+  "plate": "litolff",
+  "where": "Oboes bar 44",
+  "sub": "beat 0 Eb5",
+  "verdict": "wrong",
+  "grp": "both notes right (arc own)",
+  "case": "arc own"
+ },
+ {
+  "plate": "litolff",
+  "where": "Oboes bar 48",
+  "sub": "beat 0 F5",
+  "verdict": "unread",
+  "grp": "both lost",
+  "case": "no right note"
+ },
+ {
+  "plate": "litolff",
+  "where": "Oboes bar 48",
+  "sub": "beat 0 G5",
+  "verdict": "wrong",
+  "grp": "far lost",
+  "lost_got": "",
+  "lost_verdict": "unread",
+  "case": "no arc from the right note",
+  "arcs": []
+ },
+ {
+  "plate": "litolff",
+  "where": "Clarinets bar 46",
+  "sub": "beat 0 A4",
+  "verdict": "wrong",
+  "grp": "both notes right (arc own)",
+  "case": "arc own"
+ },
+ {
+  "plate": "litolff",
+  "where": "Clarinets bar 48",
+  "sub": "beat 0 E4",
+  "verdict": "wrong",
+  "grp": "far lost",
+  "lost_got": "F4",
+  "lost_verdict": "wrong",
+  "case": "end at system edge",
+  "arcs": [
+   {
+    "row": "obs:064986",
+    "status": "abstained",
+    "kind": null,
+    "why": "system_edge",
+    "other_head": null,
+    "other_pos": null,
+    "Rpos": 8,
+    "unbound": null,
+    "edge": true
+   }
+  ]
+ },
+ {
+  "plate": "litolff",
+  "where": "Clarinets bar 48",
+  "sub": "beat 0 G4",
+  "verdict": "unread",
+  "grp": "both lost",
+  "case": "no right note"
+ },
+ {
+  "plate": "litolff",
+  "where": "Bassoons bar 46",
+  "sub": "beat 0 Eb3",
+  "verdict": "wrong",
+  "grp": "both notes right (arc own)",
+  "case": "arc own"
+ },
+ {
+  "plate": "litolff",
+  "where": "Bassoons bar 48",
+  "sub": "beat 0 B2",
+  "verdict": "unread",
+  "grp": "own lost",
+  "lost_got": "C3",
+  "lost_verdict": "wrong",
+  "case": "end at system edge",
+  "arcs": [
+   {
+    "row": "obs:098926",
+    "status": "abstained",
+    "kind": null,
+    "why": "system_edge",
+    "other_head": null,
+    "other_pos": null,
+    "Rpos": 6,
+    "unbound": null,
+    "edge": true
+   }
+  ]
+ },
+ {
+  "plate": "litolff",
+  "where": "Bassoons bar 48",
+  "sub": "beat 0 D3",
+  "verdict": "unread",
+  "grp": "both lost",
+  "case": "no right note"
+ },
+ {
+  "plate": "litolff",
+  "where": "Horns bar 44",
+  "sub": "beat 0 C5",
+  "verdict": "wrong",
+  "grp": "both notes right (arc own)",
+  "case": "arc own"
+ },
+ {
+  "plate": "litolff",
+  "where": "Horns bar 48",
+  "sub": "beat 0 D5",
+  "verdict": "unread",
+  "grp": "own lost",
+  "lost_got": "",
+  "lost_verdict": "unread",
+  "case": "no arc from the right note",
+  "arcs": []
+ },
+ {
+  "plate": "litolff",
+  "where": "Horns bar 48",
+  "sub": "beat 0 E5",
+  "verdict": "wrong",
+  "grp": "both notes right (arc own)",
+  "case": "arc own"
+ },
+ {
+  "plate": "litolff",
+  "where": "Flutes bar 49",
+  "sub": "beat 0 D6",
+  "verdict": "wrong",
+  "grp": "both notes right (arc own)",
+  "case": "arc own"
+ },
+ {
+  "plate": "litolff",
+  "where": "Flutes bar 50",
+  "sub": "beat 0 D6",
+  "verdict": "wrong",
+  "grp": "both notes right (arc own)",
+  "case": "arc own"
+ },
+ {
+  "plate": "litolff",
+  "where": "Flutes bar 50",
+  "sub": "beat 0 F6",
+  "verdict": "wrong",
+  "grp": "far lost",
+  "lost_got": "Eb6",
+  "lost_verdict": "wrong",
+  "case": "no arc from the right note",
+  "arcs": []
+ },
+ {
+  "plate": "litolff",
+  "where": "Flutes bar 52",
+  "sub": "beat 0 C6",
+  "verdict": "wrong",
+  "grp": "far lost",
+  "lost_got": "Bb5",
+  "lost_verdict": "wrong",
+  "case": "unbound, a box AT the tie step",
+  "arcs": [
+   {
+    "row": "obs:098972",
+    "status": "abstained",
+    "kind": null,
+    "why": "end_unbound",
+    "other_head": null,
+    "other_pos": null,
+    "Rpos": -4,
+    "unbound": "continues_in_another_curve",
+    "edge": null,
+    "boxes_near_end": [
+     [
+      "7",
+      -6
+     ],
+     [
+      "8",
+      -4
+     ],
+     [
+      "9",
+      -7
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "plate": "litolff",
+  "where": "Flutes bar 53",
+  "sub": "beat 0 C6",
+  "verdict": "unread",
+  "grp": "own lost",
+  "lost_got": "Bb5",
+  "lost_verdict": "wrong",
+  "case": "no arc from the right note",
+  "arcs": []
+ },
+ {
+  "plate": "litolff",
+  "where": "Flutes bar 53",
+  "sub": "beat 0 Eb6",
+  "verdict": "wrong",
+  "grp": "far lost",
+  "lost_got": "D6",
+  "lost_verdict": "wrong",
+  "case": "bound, other head same step",
+  "arcs": [
+   {
+    "row": "obs:098976",
+    "status": "abstained",
+    "kind": null,
+    "why": "step_conflict",
+    "other_head": "glyph/3/0/0/5/6",
+    "other_pos": -7,
+    "Rpos": -7,
+    "unbound": null,
+    "edge": null,
+    "boxes_near_end": [
+     [
+      "6",
+      -7
+     ],
+     [
+      "12",
+      -4
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "plate": "litolff",
+  "where": "Flutes bar 54",
+  "sub": "beat 0 Eb6",
+  "verdict": "unread",
+  "grp": "own lost",
+  "lost_got": "D6",
+  "lost_verdict": "wrong",
+  "case": "bound, other head same step",
+  "arcs": [
+   {
+    "row": "obs:098994",
+    "status": "abstained",
+    "kind": null,
+    "why": "step_conflict",
+    "other_head": "glyph/3/0/0/5/6",
+    "other_pos": -7,
+    "Rpos": -7,
+    "unbound": null,
+    "edge": null,
+    "boxes_near_end": [
+     [
+      "6",
+      -7
+     ],
+     [
+      "12",
+      -4
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "plate": "litolff",
+  "where": "Oboes bar 49",
+  "sub": "beat 0 F5",
+  "verdict": "unread",
+  "grp": "own lost",
+  "lost_got": "Eb5",
+  "lost_verdict": "wrong",
+  "case": "bound, other head one step off",
+  "arcs": [
+   {
+    "row": "obs:098929",
+    "status": "written",
+    "kind": "slur",
+    "why": null,
+    "other_head": "glyph/3/0/1/0/10",
+    "other_pos": 1,
+    "Rpos": 0,
+    "unbound": null,
+    "edge": null,
+    "boxes_near_end": [
+     [
+      "10",
+      1
+     ],
+     [
+      "11",
+      0
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "plate": "litolff",
+  "where": "Oboes bar 49",
+  "sub": "beat 0 G5",
+  "verdict": "unread",
+  "grp": "own lost",
+  "lost_got": "",
+  "lost_verdict": "unread",
+  "case": "unbound, a box one step off only",
+  "arcs": [
+   {
+    "row": "obs:098933",
+    "status": "abstained",
+    "kind": null,
+    "why": "end_unbound",
+    "other_head": null,
+    "other_pos": null,
+    "Rpos": -1,
+    "unbound": "unread_ink_at_end",
+    "edge": null,
+    "boxes_near_end": [
+     [
+      "10",
+      1
+     ],
+     [
+      "11",
+      0
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "plate": "litolff",
+  "where": "Oboes bar 50",
+  "sub": "beat 0 F5",
+  "verdict": "wrong",
+  "grp": "both notes right (arc own)",
+  "case": "arc own"
+ },
+ {
+  "plate": "litolff",
+  "where": "Clarinets bar 49",
+  "sub": "beat 0 E4",
+  "verdict": "unread",
+  "grp": "own lost",
+  "lost_got": "F4",
+  "lost_verdict": "wrong",
+  "case": "unbound, a box one step off only",
+  "arcs": [
+   {
+    "row": "obs:098931",
+    "status": "abstained",
+    "kind": null,
+    "why": "end_unbound",
+    "other_head": null,
+    "other_pos": null,
+    "Rpos": 8,
+    "unbound": "unread_ink_at_end",
+    "edge": null,
+    "boxes_near_end": [
+     [
+      "7",
+      5
+     ],
+     [
+      "9",
+      7
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "plate": "litolff",
+  "where": "Clarinets bar 49",
+  "sub": "beat 0 G4",
+  "verdict": "unread",
+  "grp": "own lost",
+  "lost_got": "A4",
+  "lost_verdict": "wrong",
+  "case": "bound, other head one step off",
+  "arcs": [
+   {
+    "row": "obs:098915",
+    "status": "abstained",
+    "kind": null,
+    "why": "step_between",
+    "other_head": "glyph/3/0/2/0/7",
+    "other_pos": 5,
+    "Rpos": 6,
+    "unbound": null,
+    "edge": null,
+    "boxes_near_end": [
+     [
+      "7",
+      5
+     ],
+     [
+      "9",
+      7
+     ]
+    ]
+   },
+   {
+    "row": "obs:098934",
+    "status": "abstained",
+    "kind": null,
+    "why": "step_between",
+    "other_head": "glyph/3/0/2/0/7",
+    "other_pos": 5,
+    "Rpos": 6,
+    "unbound": null,
+    "edge": null,
+    "boxes_near_end": [
+     [
+      "7",
+      5
+     ],
+     [
+      "9",
+      7
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "plate": "litolff",
+  "where": "Clarinets bar 52",
+  "sub": "beat 0 F5",
+  "verdict": "wrong",
+  "grp": "far lost",
+  "lost_got": "",
+  "lost_verdict": "unread",
+  "case": "bound, other head one step off",
+  "arcs": [
+   {
+    "row": "obs:098969",
+    "status": "written",
+    "kind": "slur",
+    "why": null,
+    "other_head": "glyph/3/0/2/4/4",
+    "other_pos": -1,
+    "Rpos": 0,
+    "unbound": null,
+    "edge": null,
+    "boxes_near_end": [
+     [
+      "4",
+      -1
+     ],
+     [
+      "6",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "plate": "litolff",
+  "where": "Clarinets bar 53",
+  "sub": "beat 0 F5",
+  "verdict": "unread",
+  "grp": "both lost",
+  "case": "no right note"
+ },
+ {
+  "plate": "litolff",
+  "where": "Clarinets bar 54",
+  "sub": "beat 0 Ab4",
+  "verdict": "wrong",
+  "grp": "far lost",
+  "lost_got": "",
+  "lost_verdict": "unread",
+  "case": "bound, other head off by -5",
+  "arcs": [
+   {
+    "row": "obs:098999",
+    "status": "abstained",
+    "kind": null,
+    "why": "chord_twin_note_unread",
+    "other_head": "glyph/3/0/2/6/2",
+    "other_pos": 0,
+    "Rpos": 5,
+    "unbound": null,
+    "edge": null,
+    "boxes_near_end": [
+     [
+      "2",
+      0
+     ],
+     [
+      "3",
+      0
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "plate": "litolff",
+  "where": "Clarinets bar 54",
+  "sub": "beat 0 F5",
+  "verdict": "unread",
+  "grp": "own lost",
+  "lost_got": "G5",
+  "lost_verdict": "wrong",
+  "case": "bound, other head off by 5 | bound, other head one step off",
+  "arcs": [
+   {
+    "row": "obs:098995",
+    "status": "abstained",
+    "kind": null,
+    "why": "step_between",
+    "other_head": "glyph/3/0/2/5/4",
+    "other_pos": -1,
+    "Rpos": 0,
+    "unbound": null,
+    "edge": null,
+    "boxes_near_end": [
+     [
+      "4",
+      -1
+     ],
+     [
+      "7",
+      5
+     ]
+    ]
+   },
+   {
+    "row": "obs:098999",
+    "status": "abstained",
+    "kind": null,
+    "why": "chord_twin_note_unread",
+    "other_head": "glyph/3/0/2/5/7",
+    "other_pos": 5,
+    "Rpos": 0,
+    "unbound": null,
+    "edge": null,
+    "boxes_near_end": [
+     [
+      "4",
+      -1
+     ],
+     [
+      "7",
+      5
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "plate": "litolff",
+  "where": "Bassoons bar 49",
+  "sub": "beat 0 D3",
+  "verdict": "unread",
+  "grp": "own lost",
+  "lost_got": "Eb3",
+  "lost_verdict": "wrong",
+  "case": "bound, other head one step off",
+  "arcs": [
+   {
+    "row": "obs:098916",
+    "status": "abstained",
+    "kind": null,
+    "why": "step_conflict_one_end_contested",
+    "other_head": "glyph/3/0/3/0/17",
+    "other_pos": 3,
+    "Rpos": 4,
+    "unbound": null,
+    "edge": null,
+    "boxes_near_end": [
+     [
+      "11",
+      6
+     ],
+     [
+      "17",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ {
+  "plate": "litolff",
+  "where": "Bassoons bar 52",
+  "sub": "beat 0 A3",
+  "verdict": "unread",
+  "grp": "both lost",
+  "case": "no right note"
+ },
+ {
+  "plate": "litolff",
+  "where": "Bassoons bar 53",
+  "sub": "beat 0 A3",
+  "verdict": "unread",
+  "grp": "both lost",
+  "case": "no right note"
+ },
+ {
+  "plate": "litolff",
+  "where": "Bassoons bar 54",
+  "sub": "beat 0 A3",
+  "verdict": "unread",
+  "grp": "both lost",
+  "case": "no right note"
+ },
+ {
+  "plate": "litolff",
+  "where": "Horns bar 49",
+  "sub": "beat 0 D5",
+  "verdict": "wrong",
+  "grp": "far lost",
+  "lost_got": "",
+  "lost_verdict": "unread",
+  "case": "unbound, no box",
+  "arcs": [
+   {
+    "row": "obs:098930",
+    "status": "abstained",
+    "kind": null,
+    "why": "end_unbound",
+    "other_head": null,
+    "other_pos": null,
+    "Rpos": 2,
+    "unbound": "continues_in_another_curve",
+    "edge": null,
+    "boxes_near_end": []
+   }
+  ]
+ },
+ {
+  "plate": "litolff",
+  "where": "Horns bar 50",
+  "sub": "beat 0 D5",
+  "verdict": "unread",
+  "grp": "own lost",
+  "lost_got": "",
+  "lost_verdict": "unread",
+  "case": "unbound, no box",
+  "arcs": [
+   {
+    "row": "obs:098940",
+    "status": "abstained",
+    "kind": null,
+    "why": "end_unbound",
+    "other_head": null,
+    "other_pos": null,
+    "Rpos": 2,
+    "unbound": "continues_in_another_curve",
+    "edge": null,
+    "boxes_near_end": []
+   }
+  ]
+ },
+ {
+  "plate": "litolff",
+  "where": "Horns bar 62",
+  "sub": "beat 0 G4",
+  "verdict": "wrong",
+  "grp": "both notes right (arc own)",
+  "case": "arc own"
+ },
+ {
+  "plate": "litolff",
+  "where": "Horns bar 64",
+  "sub": "beat 0 G4",
+  "verdict": "wrong",
+  "grp": "both notes right (arc own)",
+  "case": "arc own"
+ }
+]

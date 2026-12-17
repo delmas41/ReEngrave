@@ -1,0 +1,4072 @@
+[
+ {
+  "plate": "litolff",
+  "page": 2,
+  "row": "obs:064935",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/2/0/7/0/4",
+  "stop": "glyph/2/0/7/1/5",
+  "pa": 1,
+  "pz": 2,
+  "raw": [
+   0.82,
+   1.98
+  ],
+  "cls": [
+   "noteheadHalfOnLine",
+   "noteheadBlackOnLine"
+  ],
+  "written": [
+   [
+    "E-15"
+   ],
+   [
+    "D5"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "Eb5"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "above",
+  "cross": true,
+  "width_sp": 10.79,
+  "sag": -1.774,
+  "end_steps": [
+   [
+    2.152380952380958,
+    "5"
+   ],
+   [
+    1.2000000000000057,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    -0.6412698412698355,
+    "5"
+   ],
+   [
+    1.2000000000000057,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.5396825396825397,
+  "partner": [],
+  "ncols": [
+   1,
+   5
+  ],
+  "ncol_heads": [
+   [
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    2,
+    1
+   ]
+  ],
+  "where": "Violin I bar 17",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "Eb5"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "D5"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": -0.9746031746031688
+ },
+ {
+  "plate": "litolff",
+  "page": 2,
+  "row": "obs:064939",
+  "status": "written",
+  "kind": "tie",
+  "why": null,
+  "start": "glyph/2/1/3/2/2",
+  "stop": "glyph/2/1/3/3/1",
+  "pa": -3,
+  "pz": -2,
+  "raw": [
+   -2.7,
+   -2.16
+  ],
+  "cls": [
+   "noteheadBlackOnLine",
+   "noteheadBlackOnLine"
+  ],
+  "written": [
+   [
+    "G4"
+   ],
+   [
+    "G4"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [
+    "Eb4",
+    "G4"
+   ],
+   "pitches": [
+    "Eb4",
+    "G4"
+   ],
+   "slur_start": false,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "tie",
+  "side": "above",
+  "cross": true,
+  "width_sp": 7.94,
+  "sag": -1.167,
+  "end_steps": [
+   [
+    -4.006349206349229,
+    "5"
+   ],
+   [
+    -2.292063492063515,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    -4.006349206349229,
+    "5"
+   ],
+   [
+    -4.514285714285737,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.8571428571428571,
+  "partner": [
+   {
+    "row": "obs:064913",
+    "status": "written",
+    "kind": "tie",
+    "why": null,
+    "side": "below",
+    "same": true
+   }
+  ],
+  "ncols": [
+   1,
+   2
+  ],
+  "ncol_heads": [
+   [
+    2
+   ],
+   [
+    2,
+    1
+   ]
+  ],
+  "where": "Bassoons bar 36",
+  "label2": "tie",
+  "A": {
+   "p": [
+    "Eb4",
+    "G4"
+   ],
+   "tied": [
+    "Eb4",
+    "G4"
+   ],
+   "ss": false,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "Eb4",
+    "G4"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": false
+  },
+  "asym": 1.2984126984127446
+ },
+ {
+  "plate": "litolff",
+  "page": 2,
+  "row": "obs:064941",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/2/1/7/4/5",
+  "stop": "glyph/2/1/7/4/1",
+  "pa": 1,
+  "pz": 2,
+  "raw": [
+   0.92,
+   1.92
+  ],
+  "cls": [
+   "noteheadBlackInSpace",
+   "noteheadBlackOnLine"
+  ],
+  "written": [
+   [
+    "E-15"
+   ],
+   [
+    "D5"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   1.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "Eb5"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "above",
+  "cross": false,
+  "width_sp": 2.67,
+  "sag": -0.423,
+  "end_steps": [
+   [
+    -1.4031746031746262,
+    "4"
+   ],
+   [
+    -0.26031746031748343,
+    "4"
+   ]
+  ],
+  "core_steps": [
+   [
+    -1.4031746031746262,
+    "4"
+   ],
+   [
+    -0.26031746031748343,
+    "4"
+   ]
+  ],
+  "dy_ends_sp": 0.6031746031746031,
+  "partner": [],
+  "ncols": [
+   4,
+   4
+  ],
+  "ncol_heads": [
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "where": "Violin I bar 38",
+  "label2": "neither",
+  "A": {
+   "p": [
+    "Eb5"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "D5"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": false
+  },
+  "asym": 0.590476190476202
+ },
+ {
+  "plate": "litolff",
+  "page": 2,
+  "row": "obs:064942",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/2/1/7/5/2",
+  "stop": "glyph/2/1/7/5/4",
+  "pa": 0,
+  "pz": 1,
+  "raw": [
+   -0.04,
+   1.02
+  ],
+  "cls": [
+   "noteheadBlackOnLine",
+   "noteheadBlackInSpace"
+  ],
+  "written": [
+   [
+    "F5"
+   ],
+   [
+    "E5"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.5,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "F5"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "above",
+  "cross": false,
+  "width_sp": 2.54,
+  "sag": -0.375,
+  "end_steps": [
+   [
+    -2.419047619047642,
+    "5"
+   ],
+   [
+    -1.2126984126984357,
+    "3"
+   ]
+  ],
+  "core_steps": [
+   [
+    -2.419047619047642,
+    "5"
+   ],
+   [
+    -1.2126984126984357,
+    "3"
+   ]
+  ],
+  "dy_ends_sp": 0.6031746031746031,
+  "partner": [],
+  "ncols": [
+   4,
+   4
+  ],
+  "ncol_heads": [
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "where": "Violin I bar 39",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "F5"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "E5"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": 0.7619047619047619
+ },
+ {
+  "plate": "litolff",
+  "page": 2,
+  "row": "obs:064954",
+  "status": "abstained",
+  "kind": null,
+  "why": "step_between",
+  "start": "glyph/2/0/4/6/6",
+  "stop": "glyph/2/0/4/7/5",
+  "pa": 3,
+  "pz": 2,
+  "raw": [
+   2.68,
+   1.98
+  ],
+  "cls": [
+   "noteheadHalfInSpace",
+   "noteheadHalfInSpace"
+  ],
+  "written": [
+   [
+    "C5"
+   ],
+   [
+    "D5",
+    "D5"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [
+    "D5",
+    "D5"
+   ],
+   "pitches": [
+    "D5",
+    "D5"
+   ],
+   "slur_start": false,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "tie",
+  "side": "above",
+  "cross": true,
+  "width_sp": 4.32,
+  "sag": -0.617,
+  "end_steps": [
+   [
+    -0.8952380952380895,
+    "5"
+   ],
+   [
+    -0.38730158730158154,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    -1.0222222222222164,
+    "5"
+   ],
+   [
+    -0.38730158730158154,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.19047619047619047,
+  "partner": [],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    2
+   ],
+   [
+    3
+   ]
+  ],
+  "where": "Horns bar 23",
+  "label2": "tie",
+  "A": {
+   "p": [
+    "D5",
+    "D5"
+   ],
+   "tied": [
+    "D5",
+    "D5"
+   ],
+   "ss": false,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "D5",
+    "D5"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": false
+  },
+  "asym": -0.5650793650793708
+ },
+ {
+  "plate": "litolff",
+  "page": 2,
+  "row": "obs:064955",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/2/1/7/6/3",
+  "stop": "glyph/2/1/7/6/4",
+  "pa": -1,
+  "pz": 0,
+  "raw": [
+   -1.14,
+   -0.04
+  ],
+  "cls": [
+   "noteheadBlackInSpace",
+   "noteheadBlackOnLine"
+  ],
+  "written": [
+   [
+    "G5"
+   ],
+   [
+    "F5"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.5,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "G5"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "above",
+  "cross": false,
+  "width_sp": 2.54,
+  "sag": -0.408,
+  "end_steps": [
+   [
+    -3.180952380952404,
+    "4"
+   ],
+   [
+    -1.8476190476190708,
+    "4"
+   ]
+  ],
+  "core_steps": [
+   [
+    -3.180952380952404,
+    "4"
+   ],
+   [
+    -1.8476190476190708,
+    "4"
+   ]
+  ],
+  "dy_ends_sp": 0.6984126984126984,
+  "partner": [],
+  "ncols": [
+   4,
+   4
+  ],
+  "ncol_heads": [
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "where": "Violin I bar 40",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "G5"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "F5"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": 0.6793650793650678
+ },
+ {
+  "plate": "litolff",
+  "page": 2,
+  "row": "obs:064956",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/2/1/7/7/4",
+  "stop": "glyph/2/1/7/7/3",
+  "pa": -2,
+  "pz": -1,
+  "raw": [
+   -2.5,
+   -1.14
+  ],
+  "cls": [
+   "noteheadBlackOnLine",
+   "noteheadBlackInSpace"
+  ],
+  "written": [
+   [
+    "A-15"
+   ],
+   [
+    "G5"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.5,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "Ab5"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "above",
+  "cross": false,
+  "width_sp": 2.03,
+  "sag": -0.244,
+  "end_steps": [
+   [
+    -4.514285714285737,
+    "5"
+   ],
+   [
+    -3.053968253968277,
+    "4"
+   ]
+  ],
+  "core_steps": [
+   [
+    -4.514285714285737,
+    "5"
+   ],
+   [
+    -3.053968253968277,
+    "4"
+   ]
+  ],
+  "dy_ends_sp": 0.6984126984126984,
+  "partner": [],
+  "ncols": [
+   4,
+   4
+  ],
+  "ncol_heads": [
+   [
+    1,
+    1,
+    1,
+    1
+   ],
+   [
+    1,
+    1,
+    1,
+    1
+   ]
+  ],
+  "where": "Violin I bar 41",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "Ab5"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "G5"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": 1.7555555555555324
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:098913",
+  "status": "abstained",
+  "kind": null,
+  "why": "step_between",
+  "start": "glyph/3/1/2/2/9",
+  "stop": "glyph/3/1/2/3/0",
+  "pa": -1,
+  "pz": 0,
+  "raw": [
+   -0.54,
+   0.0
+  ],
+  "cls": [
+   "noteheadHalfInSpace",
+   "noteheadHalfInSpace"
+  ],
+  "written": [
+   [
+    "B-13"
+   ],
+   [
+    "A-13"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "G3",
+    "Bb3"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "above",
+  "cross": true,
+  "width_sp": 4.63,
+  "sag": -0.313,
+  "end_steps": [
+   [
+    -2.292063492063515,
+    "5"
+   ],
+   [
+    -4.133333333333357,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    -2.292063492063515,
+    "5"
+   ],
+   [
+    -4.133333333333357,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.9206349206349206,
+  "partner": [],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    2
+   ],
+   [
+    2
+   ]
+  ],
+  "where": "Bassoons bar 67",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "G3",
+    "Bb3"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "F3",
+    "Ab3"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": -1.8031746031745801
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:098915",
+  "status": "abstained",
+  "kind": null,
+  "why": "step_between",
+  "start": "glyph/3/0/2/0/7",
+  "stop": "glyph/3/0/2/1/3",
+  "pa": 5,
+  "pz": 6,
+  "raw": [
+   5.28,
+   6.0
+  ],
+  "cls": [
+   "noteheadHalfInSpace",
+   "noteheadHalfInSpace"
+  ],
+  "written": [
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [
+    "E4",
+    "G4"
+   ],
+   "pitches": [
+    "E4",
+    "G4"
+   ],
+   "slur_start": false,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "tie",
+  "side": "above",
+  "cross": true,
+  "width_sp": 7.3,
+  "sag": -0.628,
+  "end_steps": [
+   [
+    6.152380952380958,
+    "5"
+   ],
+   [
+    1.8349206349206406,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    3.9936507936507994,
+    "5"
+   ],
+   [
+    1.8349206349206406,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 2.1587301587301586,
+  "partner": [],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    2
+   ],
+   [
+    2
+   ]
+  ],
+  "where": "Clarinets bar 49",
+  "label2": "tie",
+  "A": {
+   "p": [
+    "E4",
+    "G4"
+   ],
+   "tied": [
+    "E4",
+    "G4"
+   ],
+   "ss": false,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "E4",
+    "G4"
+   ],
+   "tied": [
+    "E4",
+    "G4"
+   ],
+   "ss": false,
+   "se": false
+  },
+  "asym": -3.001443001443
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:098916",
+  "status": "abstained",
+  "kind": null,
+  "why": "step_conflict_one_end_contested",
+  "start": "glyph/3/0/3/0/17",
+  "stop": "glyph/3/0/3/1/11",
+  "pa": 3,
+  "pz": 4,
+  "raw": [
+   3.1,
+   4.0
+  ],
+  "cls": [
+   "noteheadHalfInSpace",
+   "noteheadHalfInSpace"
+  ],
+  "written": [
+   [
+    "E-13"
+   ],
+   [
+    "D3"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [
+    "B2",
+    "D3"
+   ],
+   "pitches": [
+    "B2",
+    "D3"
+   ],
+   "slur_start": false,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "tie",
+  "side": "above",
+  "cross": true,
+  "width_sp": 8.7,
+  "sag": -1.066,
+  "end_steps": [
+   [
+    3.9301587301587357,
+    "5"
+   ],
+   [
+    4.37460317460318,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    3.9301587301587357,
+    "5"
+   ],
+   [
+    2.088888888888895,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.2222222222222222,
+  "partner": [
+   {
+    "row": "obs:098945",
+    "status": "written",
+    "kind": "tie",
+    "why": null,
+    "side": "below",
+    "same": true
+   }
+  ],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    2
+   ],
+   [
+    2
+   ]
+  ],
+  "where": "Bassoons bar 49",
+  "label2": "tie",
+  "A": {
+   "p": [
+    "B2",
+    "D3"
+   ],
+   "tied": [
+    "B2",
+    "D3"
+   ],
+   "ss": false,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "B2",
+    "D3"
+   ],
+   "tied": [
+    "B2",
+    "D3"
+   ],
+   "ss": false,
+   "se": false
+  },
+  "asym": 0.4888888888888773
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:098929",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/3/0/1/0/10",
+  "stop": "glyph/3/0/1/1/6",
+  "pa": 1,
+  "pz": 0,
+  "raw": [
+   0.86,
+   -0.4
+  ],
+  "cls": [
+   "noteheadHalfOnLine",
+   "noteheadHalfInSpace"
+  ],
+  "written": [
+   [
+    "E-15"
+   ],
+   [
+    "F5"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [
+    "F5",
+    "G5"
+   ],
+   "pitches": [
+    "F5",
+    "G5"
+   ],
+   "slur_start": false,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "tie",
+  "side": "below",
+  "cross": true,
+  "width_sp": 7.17,
+  "sag": 0.978,
+  "end_steps": [
+   [
+    2.787301587301593,
+    "5"
+   ],
+   [
+    3.676190476190482,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    2.787301587301593,
+    "5"
+   ],
+   [
+    3.676190476190482,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.4444444444444444,
+  "partner": [],
+  "ncols": [
+   1,
+   2
+  ],
+  "ncol_heads": [
+   [
+    2
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "where": "Oboes bar 49",
+  "label2": "tie",
+  "A": {
+   "p": [
+    "F5",
+    "G5"
+   ],
+   "tied": [
+    "F5",
+    "G5"
+   ],
+   "ss": false,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "F5",
+    "G5"
+   ],
+   "tied": [
+    "F5",
+    "G5"
+   ],
+   "ss": false,
+   "se": false
+  },
+  "asym": 0.4426303854875403
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:098934",
+  "status": "abstained",
+  "kind": null,
+  "why": "step_between",
+  "start": "glyph/3/0/2/0/7",
+  "stop": "glyph/3/0/2/1/3",
+  "pa": 5,
+  "pz": 6,
+  "raw": [
+   5.28,
+   6.0
+  ],
+  "cls": [
+   "noteheadHalfInSpace",
+   "noteheadHalfInSpace"
+  ],
+  "written": [
+   [
+    "A4"
+   ],
+   [
+    "G4"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [
+    "E4",
+    "G4"
+   ],
+   "pitches": [
+    "E4",
+    "G4"
+   ],
+   "slur_start": false,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "tie",
+  "side": "above",
+  "cross": true,
+  "width_sp": 9.65,
+  "sag": -1.262,
+  "end_steps": [
+   [
+    4.37460317460318,
+    "5"
+   ],
+   [
+    4.438095238095244,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    3.7396825396825455,
+    "5"
+   ],
+   [
+    3.3587301587301646,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.0,
+  "partner": [],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    2
+   ],
+   [
+    2
+   ]
+  ],
+  "where": "Clarinets bar 49",
+  "label2": "tie",
+  "A": {
+   "p": [
+    "E4",
+    "G4"
+   ],
+   "tied": [
+    "E4",
+    "G4"
+   ],
+   "ss": false,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "E4",
+    "G4"
+   ],
+   "tied": [
+    "E4",
+    "G4"
+   ],
+   "ss": false,
+   "se": false
+  },
+  "asym": 0.060317460317448765
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:098937",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/3/1/5/0/10",
+  "stop": "glyph/3/1/5/1/0",
+  "pa": 5,
+  "pz": 6,
+  "raw": [
+   4.860759493670886,
+   5.82
+  ],
+  "cls": [
+   "noteheadHalfInSpace",
+   "noteheadHalfOnLine"
+  ],
+  "written": [
+   [
+    "A-14"
+   ],
+   [
+    "G4"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "Ab4"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "below",
+  "cross": true,
+  "width_sp": 8.57,
+  "sag": 1.312,
+  "end_steps": [
+   [
+    10.152380952380929,
+    "4"
+   ],
+   [
+    9.961904761904739,
+    "4"
+   ]
+  ],
+  "core_steps": [
+   [
+    10.152380952380929,
+    "4"
+   ],
+   [
+    10.34285714285712,
+    "4"
+   ]
+  ],
+  "dy_ends_sp": 0.19047619047619047,
+  "partner": [],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "where": "Violin II bar 65",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "Ab4"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "G4"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": -0.717460317460329
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:098952",
+  "status": "abstained",
+  "kind": null,
+  "why": "step_between",
+  "start": "glyph/3/1/2/2/9",
+  "stop": "glyph/3/1/2/3/0",
+  "pa": -1,
+  "pz": 0,
+  "raw": [
+   -0.54,
+   0.0
+  ],
+  "cls": [
+   "noteheadHalfInSpace",
+   "noteheadHalfInSpace"
+  ],
+  "written": [
+   [
+    "B-13"
+   ],
+   [
+    "A-13"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "G3",
+    "Bb3"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "above",
+  "cross": true,
+  "width_sp": 7.68,
+  "sag": -1.076,
+  "end_steps": [
+   [
+    -2.292063492063515,
+    "5"
+   ],
+   [
+    -1.4031746031746262,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    -2.292063492063515,
+    "5"
+   ],
+   [
+    -2.1015873015873248,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.38095238095238093,
+  "partner": [],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    2
+   ],
+   [
+    2
+   ]
+  ],
+  "where": "Bassoons bar 67",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "G3",
+    "Bb3"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "F3",
+    "Ab3"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": -0.06349206349206349
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:098953",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/3/1/6/2/0",
+  "stop": "glyph/3/1/6/3/2",
+  "pa": 2,
+  "pz": 1,
+  "raw": [
+   1.7,
+   0.64
+  ],
+  "cls": [
+   "noteheadHalfOnLine",
+   "noteheadBlackOnLine"
+  ],
+  "written": [
+   [
+    "E-14"
+   ],
+   []
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "by_column"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "Eb4"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "above",
+  "cross": true,
+  "width_sp": 7.68,
+  "sag": -1.117,
+  "end_steps": [
+   [
+    -0.3238095238095469,
+    "5"
+   ],
+   [
+    -1.2761904761904992,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    -0.3238095238095469,
+    "5"
+   ],
+   [
+    -1.2761904761904992,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.5714285714285714,
+  "partner": [],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "where": "Viola bar 67",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "Eb4"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "F4"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": -0.6031746031746031
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:098958",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/3/1/5/4/3",
+  "stop": "glyph/3/1/5/5/1",
+  "pa": 5,
+  "pz": 6,
+  "raw": [
+   4.72,
+   6.16
+  ],
+  "cls": [
+   "noteheadHalfOnLine",
+   "noteheadHalfInSpace"
+  ],
+  "written": [
+   [
+    "A-14"
+   ],
+   [
+    "G4"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "Ab4"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "below",
+  "cross": true,
+  "width_sp": 9.78,
+  "sag": 1.514,
+  "end_steps": [
+   [
+    5.8349206349206115,
+    "5"
+   ],
+   [
+    6.977777777777755,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    7.612698412698389,
+    "5"
+   ],
+   [
+    8.311111111111089,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.47619047619047616,
+  "partner": [],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "where": "Violin II bar 69",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "Ab4"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "G4"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": 0.19163059163053284
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:098959",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/3/1/2/4/2",
+  "stop": "glyph/3/1/2/5/2",
+  "pa": 2,
+  "pz": 1,
+  "raw": [
+   2.12,
+   0.68
+  ],
+  "cls": [
+   "noteheadHalfOnLine",
+   "noteheadHalfOnLine"
+  ],
+  "written": [
+   [
+    "F3"
+   ],
+   [
+    "G3"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "Bb2",
+    "F3"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "above",
+  "cross": true,
+  "width_sp": 10.54,
+  "sag": -1.427,
+  "end_steps": [
+   [
+    1.0730158730158499,
+    "5"
+   ],
+   [
+    0.2476190476190245,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    -0.26031746031748343,
+    "5"
+   ],
+   [
+    -1.7841269841270073,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.5396825396825397,
+  "partner": [],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    2
+   ],
+   [
+    2
+   ]
+  ],
+  "where": "Bassoons bar 69",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "Bb2",
+    "F3"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "Eb3",
+    "G3"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": 0.06349206349206349
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:098960",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/3/1/6/4/1",
+  "stop": "glyph/3/1/6/5/0",
+  "pa": 3,
+  "pz": 2,
+  "raw": [
+   2.8,
+   1.52
+  ],
+  "cls": [
+   "noteheadHalfInSpace",
+   "noteheadHalfInSpace"
+  ],
+  "written": [
+   [
+    "D4"
+   ],
+   [
+    "E-14"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "D4"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "above",
+  "cross": true,
+  "width_sp": 10.16,
+  "sag": -1.439,
+  "end_steps": [
+   [
+    2.215873015872993,
+    "5"
+   ],
+   [
+    0.3746031746031515,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    1.0095238095237864,
+    "5"
+   ],
+   [
+    -0.4507936507936739,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 1.0476190476190477,
+  "partner": [],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "where": "Viola bar 69",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "D4"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "Eb4"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": 0.6793650793650678
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:098967",
+  "status": "abstained",
+  "kind": null,
+  "why": "step_between",
+  "start": "glyph/3/0/3/3/8",
+  "stop": "glyph/3/0/3/4/4",
+  "pa": -1,
+  "pz": 0,
+  "raw": [
+   -0.52,
+   0.0
+  ],
+  "cls": [
+   "noteheadHalfInSpace",
+   "noteheadHalfInSpace"
+  ],
+  "written": [
+   [
+    "B13"
+   ],
+   [
+    "A-13"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [
+    "Eb3",
+    "A3"
+   ],
+   "pitches": [
+    "Eb3",
+    "A3"
+   ],
+   "slur_start": false,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "tie",
+  "side": "above",
+  "cross": true,
+  "width_sp": 8.32,
+  "sag": -1.146,
+  "end_steps": [
+   [
+    -1.847619047619042,
+    "5"
+   ],
+   [
+    -0.831746031746026,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    -1.847619047619042,
+    "5"
+   ],
+   [
+    -1.4031746031745973,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.5079365079365079,
+  "partner": [
+   {
+    "row": "obs:098908",
+    "status": "written",
+    "kind": "tie",
+    "why": null,
+    "side": "below",
+    "same": true
+   },
+   {
+    "row": "obs:098919",
+    "status": "written",
+    "kind": "tie",
+    "why": null,
+    "side": "below",
+    "same": true
+   }
+  ],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    2
+   ],
+   [
+    2
+   ]
+  ],
+  "where": "Bassoons bar 52",
+  "label2": "tie",
+  "A": {
+   "p": [
+    "Eb3",
+    "A3"
+   ],
+   "tied": [
+    "Eb3",
+    "A3"
+   ],
+   "ss": false,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "Eb3",
+    "A3"
+   ],
+   "tied": [
+    "Eb3",
+    "A3"
+   ],
+   "ss": false,
+   "se": false
+  },
+  "asym": 0.9841269841269841
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:098969",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/3/0/2/3/13",
+  "stop": "glyph/3/0/2/4/4",
+  "pa": 0,
+  "pz": -1,
+  "raw": [
+   0.02,
+   -0.9
+  ],
+  "cls": [
+   "noteheadHalfInSpace",
+   "noteheadBlackInSpace"
+  ],
+  "written": [
+   [
+    "F5"
+   ],
+   []
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "by_column"
+  ],
+  "truth": {
+   "tied": [
+    "Ab4",
+    "F5"
+   ],
+   "pitches": [
+    "Ab4",
+    "F5"
+   ],
+   "slur_start": false,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "tie",
+  "side": "above",
+  "cross": true,
+  "width_sp": 10.92,
+  "sag": -0.95,
+  "end_steps": [
+   [
+    -1.0222222222222164,
+    "5"
+   ],
+   [
+    -1.3396825396825338,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    -2.673015873015867,
+    "5"
+   ],
+   [
+    -2.292063492063486,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.2857142857142857,
+  "partner": [
+   {
+    "row": "obs:098963",
+    "status": "written",
+    "kind": "tie",
+    "why": null,
+    "side": "below",
+    "same": true
+   }
+  ],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    2
+   ],
+   [
+    2
+   ]
+  ],
+  "where": "Clarinets bar 52",
+  "label2": "tie",
+  "A": {
+   "p": [
+    "Ab4",
+    "F5"
+   ],
+   "tied": [
+    "Ab4",
+    "F5"
+   ],
+   "ss": false,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "Ab4",
+    "F5"
+   ],
+   "tied": [
+    "Ab4",
+    "F5"
+   ],
+   "ss": false,
+   "se": false
+  },
+  "asym": -0.1846153846153833
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:098978",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/3/1/2/6/3",
+  "stop": "glyph/3/1/2/7/1",
+  "pa": 1,
+  "pz": 2,
+  "raw": [
+   0.7,
+   1.68
+  ],
+  "cls": [
+   "noteheadHalfInSpace",
+   "noteheadHalfOnLine"
+  ],
+  "written": [
+   [
+    "G3"
+   ],
+   [
+    "F3"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "G3",
+    "Bb3"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "below",
+  "cross": true,
+  "width_sp": 7.62,
+  "sag": 1.249,
+  "end_steps": [
+   [
+    4.184126984126961,
+    "5"
+   ],
+   [
+    2.9777777777777548,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    4.184126984126961,
+    "5"
+   ],
+   [
+    4.819047619047596,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.6666666666666666,
+  "partner": [
+   {
+    "row": "obs:098983",
+    "status": "written",
+    "kind": "slur",
+    "why": null,
+    "side": "above",
+    "same": false
+   }
+  ],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    2
+   ],
+   [
+    2
+   ]
+  ],
+  "where": "Bassoons bar 71",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "G3",
+    "Bb3"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "F3",
+    "Ab3"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": -0.353113553113554
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:098983",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/3/1/2/6/1",
+  "stop": "glyph/3/1/2/7/0",
+  "pa": -1,
+  "pz": 0,
+  "raw": [
+   -1.44,
+   0.0
+  ],
+  "cls": [
+   "noteheadHalfInSpace",
+   "noteheadHalfInSpace"
+  ],
+  "written": [
+   [
+    "B-13"
+   ],
+   [
+    "A-13"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "G3",
+    "Bb3"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "above",
+  "cross": true,
+  "width_sp": 7.37,
+  "sag": -0.781,
+  "end_steps": [
+   [
+    -1.9746031746031978,
+    "5"
+   ],
+   [
+    -1.3396825396825627,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    -2.800000000000023,
+    "5"
+   ],
+   [
+    -2.419047619047642,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.25396825396825395,
+  "partner": [
+   {
+    "row": "obs:098978",
+    "status": "written",
+    "kind": "slur",
+    "why": null,
+    "side": "below",
+    "same": false
+   }
+  ],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    2
+   ],
+   [
+    2
+   ]
+  ],
+  "where": "Bassoons bar 71",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "G3",
+    "Bb3"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "F3",
+    "Ab3"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": 0.8888888888888888
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:098984",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/3/1/6/6/1",
+  "stop": "glyph/3/1/6/7/0",
+  "pa": 2,
+  "pz": 1,
+  "raw": [
+   1.88,
+   0.88
+  ],
+  "cls": [
+   "noteheadHalfInSpace",
+   "noteheadHalfInSpace"
+  ],
+  "written": [
+   [
+    "E-14"
+   ],
+   [
+    "F4"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "Eb4"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "above",
+  "cross": true,
+  "width_sp": 6.92,
+  "sag": -0.99,
+  "end_steps": [
+   [
+    -0.1968253968254199,
+    "5"
+   ],
+   [
+    0.05714285714283404,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    -0.1968253968254199,
+    "5"
+   ],
+   [
+    -0.9587301587301819,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.06349206349206349,
+  "partner": [],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "where": "Viola bar 71",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "Eb4"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "F4"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": 0.3936507936507821
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:098985",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/3/1/5/6/2",
+  "stop": "glyph/3/1/5/7/1",
+  "pa": 6,
+  "pz": 5,
+  "raw": [
+   5.7,
+   4.68
+  ],
+  "cls": [
+   "noteheadHalfInSpace",
+   "noteheadHalfOnLine"
+  ],
+  "written": [
+   [
+    "G4"
+   ],
+   [
+    "A-14"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "G4"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "below",
+  "cross": true,
+  "width_sp": 7.87,
+  "sag": 1.372,
+  "end_steps": [
+   [
+    6.15238095238093,
+    "5"
+   ],
+   [
+    5.517460317460294,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    7.358730158730135,
+    "5"
+   ],
+   [
+    6.787301587301564,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.47619047619047616,
+  "partner": [],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "where": "Violin II bar 71",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "G4"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "Ab4"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": -0.8888888888889467
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:098995",
+  "status": "abstained",
+  "kind": null,
+  "why": "step_between",
+  "start": "glyph/3/0/2/5/4",
+  "stop": "glyph/3/0/2/6/2",
+  "pa": -1,
+  "pz": 0,
+  "raw": [
+   -0.56,
+   0.14
+  ],
+  "cls": [
+   "noteheadBlackInSpace",
+   "noteheadHalfInSpace"
+  ],
+  "written": [
+   [
+    "G5"
+   ],
+   [
+    "F5"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [
+    "Ab4",
+    "F5"
+   ],
+   "pitches": [
+    "Ab4",
+    "F5"
+   ],
+   "slur_start": false,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "tie",
+  "side": "above",
+  "cross": true,
+  "width_sp": 9.78,
+  "sag": -1.071,
+  "end_steps": [
+   [
+    -3.180952380952375,
+    "5"
+   ],
+   [
+    -1.0222222222222164,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    -3.6253968253968196,
+    "5"
+   ],
+   [
+    -1.9111111111111054,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 1.1111111111111112,
+  "partner": [
+   {
+    "row": "obs:098999",
+    "status": "abstained",
+    "kind": null,
+    "why": "chord_twin_note_unread",
+    "side": "below",
+    "same": false
+   }
+  ],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    2
+   ],
+   [
+    2
+   ]
+  ],
+  "where": "Clarinets bar 54",
+  "label2": "tie",
+  "A": {
+   "p": [
+    "Ab4",
+    "F5"
+   ],
+   "tied": [
+    "Ab4",
+    "F5"
+   ],
+   "ss": false,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "Ab4",
+    "F5"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": false
+  },
+  "asym": 1.4857142857142915
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:098997",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/3/1/4/6/1",
+  "stop": "glyph/3/1/4/8/6",
+  "pa": 4,
+  "pz": 3,
+  "raw": [
+   4.04,
+   3.02
+  ],
+  "cls": [
+   "noteheadBlackOnLine",
+   "noteheadBlackInSpace"
+  ],
+  "written": [
+   [
+    "B-14"
+   ],
+   [
+    "C5"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   1.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "Bb4"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "above",
+  "cross": true,
+  "width_sp": 17.71,
+  "sag": -2.078,
+  "end_steps": [
+   [
+    0.8825396825396594,
+    "5"
+   ],
+   [
+    -0.13333333333335642,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    0.8825396825396594,
+    "5"
+   ],
+   [
+    -0.13333333333335642,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.6349206349206349,
+  "partner": [],
+  "ncols": [
+   2,
+   2
+  ],
+  "ncol_heads": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "where": "Violin I bar 71",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "Bb4"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "C5"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": 0.31746031746031744
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:099000",
+  "status": "abstained",
+  "kind": null,
+  "why": "step_between",
+  "start": "glyph/3/1/5/8/2",
+  "stop": "glyph/3/1/5/9/0",
+  "pa": 5,
+  "pz": 6,
+  "raw": [
+   5.04,
+   5.8
+  ],
+  "cls": [
+   "noteheadHalfInSpace",
+   "noteheadHalfOnLine"
+  ],
+  "written": [
+   [
+    "A-14"
+   ],
+   [
+    "G4"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "Ab4"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "below",
+  "cross": true,
+  "width_sp": 11.37,
+  "sag": 1.446,
+  "end_steps": [
+   [
+    5.517460317460294,
+    "5"
+   ],
+   [
+    3.930158730158707,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    7.485714285714263,
+    "5"
+   ],
+   [
+    7.739682539682517,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.8888888888888888,
+  "partner": [],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "where": "Violin II bar 73",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "Ab4"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "G4"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": -1.2317460317460087
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:099001",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/3/1/6/8/4",
+  "stop": "glyph/3/1/6/9/2",
+  "pa": 3,
+  "pz": 2,
+  "raw": [
+   2.86,
+   1.58
+  ],
+  "cls": [
+   "noteheadHalfOnLine",
+   "noteheadHalfInSpace"
+  ],
+  "written": [
+   [
+    "D4"
+   ],
+   [
+    "E-14"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "D4"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "above",
+  "cross": true,
+  "width_sp": 8.7,
+  "sag": -1.51,
+  "end_steps": [
+   [
+    2.152380952380929,
+    "5"
+   ],
+   [
+    -0.7047619047619279,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    0.8825396825396594,
+    "5"
+   ],
+   [
+    -0.7047619047619279,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 1.4603174603174602,
+  "partner": [],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "where": "Viola bar 73",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "D4"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "Eb4"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": -1.2744588744588703
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:099004",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/3/1/2/8/4",
+  "stop": "glyph/3/1/2/9/1",
+  "pa": 2,
+  "pz": 1,
+  "raw": [
+   1.56,
+   0.68
+  ],
+  "cls": [
+   "noteheadHalfOnLine",
+   "noteheadHalfOnLine"
+  ],
+  "written": [
+   [
+    "F3"
+   ],
+   [
+    "G3"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "Bb2",
+    "F3"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "above",
+  "cross": true,
+  "width_sp": 10.67,
+  "sag": -1.499,
+  "end_steps": [
+   [
+    2.914285714285691,
+    "5"
+   ],
+   [
+    -0.1968253968254199,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    -0.1968253968254199,
+    "5"
+   ],
+   [
+    -1.3396825396825627,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 1.619047619047619,
+  "partner": [
+   {
+    "row": "obs:099003",
+    "status": "written",
+    "kind": "slur",
+    "why": null,
+    "side": "below",
+    "same": false
+   }
+  ],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    3
+   ],
+   [
+    3
+   ]
+  ],
+  "where": "Bassoons bar 73",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "Bb2",
+    "F3"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "Eb3",
+    "G3"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": -2.2349206349206234
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:099005",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/3/1/4/9/0",
+  "stop": "glyph/3/1/4/9/1",
+  "pa": 3,
+  "pz": 4,
+  "raw": [
+   3.1,
+   4.08
+  ],
+  "cls": [
+   "noteheadBlackInSpace",
+   "noteheadBlackOnLine"
+  ],
+  "written": [
+   [
+    "C5"
+   ],
+   [
+    "B-14"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   1.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "C5"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "above",
+  "cross": false,
+  "width_sp": 2.86,
+  "sag": -0.461,
+  "end_steps": [
+   [
+    1.0095238095237864,
+    "5"
+   ],
+   [
+    1.8984126984126752,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    1.0095238095237864,
+    "5"
+   ],
+   [
+    1.8984126984126752,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.4444444444444444,
+  "partner": [],
+  "ncols": [
+   2,
+   2
+  ],
+  "ncol_heads": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "where": "Violin I bar 74",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "C5"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "Bb4"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": 0.6857142857142973
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:099006",
+  "status": "abstained",
+  "kind": null,
+  "why": "step_conflict",
+  "start": "glyph/3/1/0/9/0",
+  "stop": "glyph/3/1/0/9/2",
+  "pa": -4,
+  "pz": -3,
+  "raw": [
+   -3.76,
+   -3.34
+  ],
+  "cls": [
+   "noteheadBlackOnLine",
+   "noteheadBlackInSpace"
+  ],
+  "written": [
+   [
+    "C6"
+   ],
+   [
+    "B-15"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   1.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "C6"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "above",
+  "cross": false,
+  "width_sp": 4.32,
+  "sag": -0.656,
+  "end_steps": [
+   [
+    -3.815873015873039,
+    "5"
+   ],
+   [
+    -5.212698412698436,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    -6.73650793650796,
+    "5"
+   ],
+   [
+    -5.212698412698436,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.6984126984126984,
+  "partner": [],
+  "ncols": [
+   2,
+   2
+  ],
+  "ncol_heads": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "where": "Flutes bar 74",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "C6"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "Bb5"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": -1.2939682539682031
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:099012",
+  "status": "abstained",
+  "kind": null,
+  "why": "step_between",
+  "start": "glyph/3/1/5/12/1",
+  "stop": "glyph/3/1/5/13/0",
+  "pa": 6,
+  "pz": 7,
+  "raw": [
+   6.12,
+   6.94
+  ],
+  "cls": [
+   "noteheadHalfOnLine",
+   "noteheadHalfOnLine"
+  ],
+  "written": [
+   [
+    "G4"
+   ],
+   [
+    "F4"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "G4"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "below",
+  "cross": true,
+  "width_sp": 8.19,
+  "sag": 1.495,
+  "end_steps": [
+   [
+    7.930158730158707,
+    "5"
+   ],
+   [
+    9.07301587301585,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    7.930158730158707,
+    "5"
+   ],
+   [
+    9.07301587301585,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.47619047619047616,
+  "partner": [],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "where": "Violin II bar 77",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "G4"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "F4"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": 0.3186813186813009
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:099016",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/3/1/6/14/2",
+  "stop": "glyph/3/1/6/15/1",
+  "pa": 1,
+  "pz": 0,
+  "raw": [
+   0.72,
+   -0.16
+  ],
+  "cls": [
+   "noteheadHalfInSpace",
+   "noteheadHalfInSpace"
+  ],
+  "written": [
+   [
+    "F4"
+   ],
+   [
+    "G4"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "F4"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "above",
+  "cross": true,
+  "width_sp": 6.54,
+  "sag": -0.912,
+  "end_steps": [
+   [
+    -0.7682539682539914,
+    "5"
+   ],
+   [
+    -1.3396825396825627,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    -0.7682539682539914,
+    "5"
+   ],
+   [
+    -2.673015873015896,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.3492063492063492,
+  "partner": [],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "where": "Viola bar 79",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "F4"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "G4"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": -0.7555555555555324
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:099018",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/3/1/5/14/2",
+  "stop": "glyph/3/1/5/15/0",
+  "pa": 5,
+  "pz": 4,
+  "raw": [
+   4.92,
+   3.58
+  ],
+  "cls": [
+   "noteheadHalfInSpace",
+   "noteheadHalfInSpace"
+  ],
+  "written": [
+   [
+    "A-14"
+   ],
+   [
+    "B-14"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "Ab4"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "below",
+  "cross": true,
+  "width_sp": 6.22,
+  "sag": 1.176,
+  "end_steps": [
+   [
+    8.120634920634897,
+    "5"
+   ],
+   [
+    6.342857142857119,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    8.120634920634897,
+    "5"
+   ],
+   [
+    6.342857142857119,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.9523809523809523,
+  "partner": [],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    1
+   ],
+   [
+    2
+   ]
+  ],
+  "where": "Violin II bar 79",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "Ab4"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "Bb4"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": -1.059682539682572
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:099019",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/3/1/4/14/2",
+  "stop": "glyph/3/1/4/15/2",
+  "pa": 2,
+  "pz": 1,
+  "raw": [
+   1.98,
+   0.98
+  ],
+  "cls": [
+   "noteheadBlackOnLine",
+   "noteheadBlackInSpace"
+  ],
+  "written": [
+   [
+    "D-15"
+   ],
+   [
+    "E-15"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   1.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "Db5"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "above",
+  "cross": true,
+  "width_sp": 8.19,
+  "sag": -1.415,
+  "end_steps": [
+   [
+    -1.7841269841270073,
+    "5"
+   ],
+   [
+    -1.5936507936508169,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    -1.7841269841270073,
+    "5"
+   ],
+   [
+    -1.5936507936508169,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.09523809523809523,
+  "partner": [],
+  "ncols": [
+   2,
+   2
+  ],
+  "ncol_heads": [
+   [
+    1,
+    1
+   ],
+   [
+    1,
+    1
+   ]
+  ],
+  "where": "Violin I bar 79",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "Db5"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "Eb5"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": 0.07619047619046464
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:099022",
+  "status": "written",
+  "kind": "slur",
+  "why": null,
+  "start": "glyph/3/1/5/16/1",
+  "stop": "glyph/3/1/5/17/0",
+  "pa": 4,
+  "pz": 5,
+  "raw": [
+   3.96,
+   5.0
+  ],
+  "cls": [
+   "noteheadHalfOnLine",
+   "noteheadHalfInSpace"
+  ],
+  "written": [
+   [
+    "B-14"
+   ],
+   [
+    "A-14"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "Bb4"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "below",
+  "cross": true,
+  "width_sp": 8.25,
+  "sag": 1.508,
+  "end_steps": [
+   [
+    7.485714285714263,
+    "4"
+   ],
+   [
+    8.247619047619024,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    7.485714285714263,
+    "4"
+   ],
+   [
+    8.247619047619024,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.4444444444444444,
+  "partner": [],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "where": "Violin II bar 81",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "Bb4"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "Ab4"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": 0.6014430014429741
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:099023",
+  "status": "abstained",
+  "kind": null,
+  "why": "step_between",
+  "start": "glyph/3/0/9/14/4",
+  "stop": "glyph/3/0/9/15/0",
+  "pa": 2,
+  "pz": 1,
+  "raw": [
+   1.86,
+   1.02
+  ],
+  "cls": [
+   "noteheadHalfOnLine",
+   "noteheadHalfInSpace"
+  ],
+  "written": [
+   [
+    "E-14"
+   ],
+   [
+    "F4"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "Eb4"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "above",
+  "cross": true,
+  "width_sp": 6.1,
+  "sag": -1.068,
+  "end_steps": [
+   [
+    -0.13333333333332756,
+    "5"
+   ],
+   [
+    -1.974603174603169,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    -0.13333333333332756,
+    "5"
+   ],
+   [
+    -1.974603174603169,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.9206349206349206,
+  "partner": [],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "where": "Viola bar 63",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "Eb4"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "F4"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": -0.6926406926406979
+ },
+ {
+  "plate": "litolff",
+  "page": 3,
+  "row": "obs:099025",
+  "status": "abstained",
+  "kind": null,
+  "why": "step_between",
+  "start": "glyph/3/0/8/14/3",
+  "stop": "glyph/3/0/8/15/4",
+  "pa": 6,
+  "pz": 5,
+  "raw": [
+   5.8,
+   5.36
+  ],
+  "cls": [
+   "noteheadHalfOnLine",
+   "noteheadHalfInSpace"
+  ],
+  "written": [
+   [
+    "G4"
+   ],
+   [
+    "A-14"
+   ]
+  ],
+  "onsets": [
+   0.0,
+   0.0,
+   "written",
+   "written"
+  ],
+  "truth": {
+   "tied": [],
+   "pitches": [
+    "G4"
+   ],
+   "slur_start": true,
+   "marks_done": true,
+   "ties_done": true
+  },
+  "label": "slur",
+  "side": "below",
+  "cross": true,
+  "width_sp": 7.24,
+  "sag": 1.117,
+  "end_steps": [
+   [
+    6.152380952380958,
+    "5"
+   ],
+   [
+    7.930158730158736,
+    "5"
+   ]
+  ],
+  "core_steps": [
+   [
+    8.247619047619054,
+    "5"
+   ],
+   [
+    7.930158730158736,
+    "5"
+   ]
+  ],
+  "dy_ends_sp": 0.9206349206349206,
+  "partner": [],
+  "ncols": [
+   1,
+   1
+  ],
+  "ncol_heads": [
+   [
+    1
+   ],
+   [
+    1
+   ]
+  ],
+  "where": "Violin II bar 63",
+  "label2": "slur",
+  "A": {
+   "p": [
+    "G4"
+   ],
+   "tied": [],
+   "ss": true,
+   "se": false
+  },
+  "Z": {
+   "p": [
+    "Ab4"
+   ],
+   "tied": [],
+   "ss": false,
+   "se": true
+  },
+  "asym": 0.31746031746031744
+ }
+]
