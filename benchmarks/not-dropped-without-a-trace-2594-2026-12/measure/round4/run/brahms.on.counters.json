@@ -1,0 +1,6 @@
+{
+ "slur_bound_ends_in_two_voices": 4,
+ "two_voice_bars_refused_event_straddles_two_streams": 6,
+ "two_voice_bars_refused_players_apart_bar_given_back": 1,
+ "voices_placed_by_x_refused": 2
+}

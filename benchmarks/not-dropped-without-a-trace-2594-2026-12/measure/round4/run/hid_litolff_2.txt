@@ -1,0 +1,18 @@
+  moved 5 ('mark:fermata', 'unread/hidden -> right/None')
+  moved 1 ('pitch', 'unread/hidden -> unread/marked')
+  moved 1 ('pitch', 'wrong/hidden -> wrong/marked')
+  moved 4 ('tie', 'unread/hidden -> unread/marked')
+  moved 5 ('tie', 'wrong/hidden -> wrong/marked')
+  moved 1 ('value', 'unread/hidden -> unread/marked')
+   ('OFF', 'unread', 'blue') 3
+   ('OFF', 'unread', 'hidden') 39
+   ('OFF', 'unread', 'marked') 42
+   ('OFF', 'wrong', 'blue') 12
+   ('OFF', 'wrong', 'hidden') 39
+   ('OFF', 'wrong', 'marked') 16
+   ('ON', 'unread', 'blue') 3
+   ('ON', 'unread', 'hidden') 28
+   ('ON', 'unread', 'marked') 48
+   ('ON', 'wrong', 'blue') 12
+   ('ON', 'wrong', 'hidden') 33
+   ('ON', 'wrong', 'marked') 22
