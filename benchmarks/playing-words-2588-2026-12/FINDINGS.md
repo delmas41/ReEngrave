@@ -43,3 +43,27 @@ pass. Not measured by the shared commands in round 1.
 ## Open, to Sean
 Brahms p1 bar 11: `espr.` is printed three times (under 1.Viol., 2.Viol., Br.), `arco` four times; his bars have
 `espr.` on the Cello too. Tile `out/print/questions-1216/brahms_p1_bar11_espr_arco.png`.
+
+## Round 2 (2026-12-16; the lane's numbers; `origin/lane-2.588`; flags all default OFF)
+BUILT: `OMR_KEEP_REFUSED_WORD_READINGS` (records what a refused word candidate was read as; changes nothing
+written) and `OMR_WORD_NEAR_MISS_SIBLING` (a refused reading one letter off a word READ on another staff of the
+same system is written GUESSED, blue, with its candidates; never from neighbour ink alone, never when two siblings
+fit, five letters or more, never over a note's flag or head, arco / pizz. only on a string staff);
+`OMR_UNREAD_LINE_PRINTED_LETTERS` kept as a third arm.
+BOTH SIDES ON THE REAL ROWS (Litolff p2, 26 refused candidates with readings): 5 become `cresc.`, all 5 lost truth
+words (Trumpets 18, Violin I 18, Cello & Bass 18, Violin II 34, Cello & Bass 34); 0 junk becomes a word. 38 tests
+pass (2.303's unedited); `staged.check` 246.
+SMALL GATHER (Litolff pp 2-3, Brahms p1), `bar_truth compare` OFF against the sibling rule + keep-readings:
+Litolff p2 `mark:word unwritten->right 5 (HIDDEN 5)`, right->wrong 0, unwritten->wrong 0; p3 no change; words
+written 66 -> 71, red 108 unchanged, blue 186 -> 191; judged totals identical. Brahms p1: right->wrong 1 (Flute 9
+`f` -> `fp`) and a blue "A PIZZ." lost -- BUT the same two changes appear when the ON gathered record is
+re-adjudicated with ALL flags off, and do not appear when the OFF gathered record is re-adjudicated with
+printed-letters ON. So they are a difference BETWEEN TWO GATHERS OF THE SAME PAGE, not any flag's doing; which
+gathered row differs was not traced. (2.590's "printed-letters turns Flute 9 `f` into `fp`" is the same compare
+line and is not reproduced as that flag's effect here.)
+LESSON (the lane): two gathers of one page differ on their own; tell arms apart by re-adjudicating ONE saved
+record, never by comparing two gathers.
+STILL MISSING: Litolff Viola 18 (read "Ts"), Violin I 34 (not caught, reason not found), Horns 18 (never boxed);
+no real Brahms `cresc.` string tested; the player number, `a2`, never-boxed words, the stacked `espr.` / `arco`.
+MANAGER (OURS): the sibling rule is clean where it acts (5 hidden words right, nothing wrong) and is a landing
+candidate; not landed -- held behind the fault found in the 2.568 + 2.581 landing the same evening.
