@@ -983,7 +983,14 @@ def ink_ends_in_one_column(d: Dict[str, Any], side: str, arc_side: str, cands: S
     Brahms p1 Bassoon 11, refused); a head beyond a stem's length (the shared `TIP_MAX_SPACES`: the beamed chords these slurs end on have no stem
     box, so the page's own stem cannot be read here); a head on the arc's far side. The end is ink; the head's place is its ink centre where the
     page head reader found one, else its box centre (a box answering). Evidence: Brahms p1 Flute 11 (two runs), Bassoon 11, Viola 17-18 -- his
-    slurs over a tie, each left `two_columns_at_end` where its ink ends under the beamed chord's stem."""
+    slurs over a tie, each left `two_columns_at_end` where its ink ends under the beamed chord's stem.
+    THE NUMBER'S TWO SIDES (2.595 r6, his slur marks on Litolff p3 and Brahms p1; the gap along the stem from the end's ink to the head's ink, the
+    end in that head's ink column): his note 307 ends, median 0.43 sp, 90% 1.98, max 5.94, 2 beyond 4.5; the nearest OTHER note in column where
+    his note is in column too, 115 ends, median 0.39, 90% 2.56, max 4.66, 1 beyond 4.5. No empty band: the length does not tell right from wrong
+    (the one-column test and the nearest member do the work); 4.5 refuses only the far tail of both. The page's own measures were tried and do not
+    separate better (this staff's median stem box length + 0.5: 4 right refused / 5 wrong refused; the staff height: the same) -- 4.5 is kept.
+    The COLUMN: in every binding on the two plates the head's place came from its ink centre (none took a box centre); its WIDTH is still the
+    box's (the record keeps the head's ink centre and pixel count, not its ink edges -- `page_heads.mark_group_detail`; a gather would be needed)."""
     x, y = d.get("x_%s_ext" % side), d.get("y_%s_ext" % side)
     if x is None or y is None:
         x, y = d.get("x_%s_page" % side), d.get("y_%s_page" % side)
