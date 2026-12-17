@@ -225,3 +225,45 @@ A TIE'S "SAME PITCH" WOULD SETTLE 30 GUESSED END PAIRS ON LITOLFF -- counted, no
 THE MANAGER'S READING (OURS): the head's own ink is one source and it is spent; the heads it cannot settle need a
 SECOND WITNESS FROM ANOTHER MARK'S INK -- the tie that joins them (if a tie can be told from a slur by its own
 shape), the chord they stand in (two heads on one side of a stem are never on the same step nor a second apart).
+
+## Round 6 (2026-12-17 morning, `origin/lane-2.593` fcd57128c): no second witness from other marks; nothing hidden is left; STILL NOT A LANDING
+CAUSE (the lane's): the head's own ink is spent, and on these plates the other marks' ink does not stand in for
+it. A tie's two ends are not reliably more level than a step-slur's, and a guessed head rarely has a decided head
+on its own side of its stem.
+LESSON: measure a witness's two populations on judged marks before building it; neither witness passed, so
+nothing was built for them.
+TIE LEVELNESS (the height difference of the arc's two ends, in staff spaces; ties and step slurs from Sean's bar
+truth): Litolff ties n=91, median 0.43, p90 1.19, max 2.15; step slurs n=13, min 0.12, median 0.41, p90 1.52.
+Litolff core ends: ties n=62, median 0.28, max 1.65; slurs n=8, 0.32 to 0.95. Brahms ties n=35, median 0.47, p90
+1.43, max 3.77; slurs 0.20 / 0.95 / 1.70. NO EMPTY BAND: a tie cannot be told from a step slur by how level it
+lies. (Closed the same way by PLACE in 2.586/2.591. Mozart crops not looked at.)
+CHORD RULE (two heads on one side of a stem: never the same step, never a second): Litolff guessed heads 0
+settled, 2 narrowed, 23 nothing struck, 74 no decided head on the same side, 33 no stem; control 219 kept, 2 WOULD
+STRIKE THE RIGHT STEP (Flutes 51 and 53, far heads at -6/-7: the stem or the side is read wrong at far heads --
+not patched). Brahms guessed 1 / 53 / 64; control 91 kept, 0 struck. Not built.
+THE TWO HIDDEN ITEMS, each behind a switch built OFF:
+  Litolff p3 Clarinets 49: the open tie of the E4 named only the first head of its chord (the G4, which has its
+  own tie), so no mark was written. `OMR_OPEN_ARC_CHORD_MEMBERS` (`not_dropped.open_run_notes`) names every head
+  of the chord; bar 49 is now marked.
+  Brahms Bassoon 19/20: `OMR_CLEF_CHANGE_BAR_FROM_ITS_INK` (`export._clef_changes_by_bar`) writes a clef change
+  in the bar its own ink stands in (real-row test). Head flag off: both plates' files byte-identical with the
+  switch on or off. Head flag on: bar 19's clef right, bar 20's extra gone. Unjudged: Litolff p2 Bassoons' tenor
+  clef moves from bar 36 to bar 35 (a whole-rest bar whose END holds the clef's ink). OPEN: the switch writes the
+  clef at the bar's START while its ink stands at the bar's END.
+READ (OFF against ON with the head flag and both switches; the manager read the three `cmp_r6_final_*` files):
+  Litolff p2: pitch wrong -> right 5, unwritten -> right 1; right -> wrong 2 (both blue); right -> gone 1 (marked
+              bar). Ties right -> wrong 7 (3 marked bar, 4 blue), unwritten -> wrong 3 (1 marked, 2 blue), right
+              -> gone 1 (marked). Extras wrong -> right 2. Hidden 0.
+  Litolff p3: pitch wrong -> right 6; right -> wrong 3 (2 blue, 1 marked bar); unwritten -> wrong 1 (blue); right
+              -> gone 1 (marked). Ties unwritten -> right 4; right -> wrong 7 (5 marked, 2 blue); unwritten ->
+              wrong 1 (marked); right -> gone 2 (marked). Slurs wrong -> right 1, unwritten -> right 3; right ->
+              gone 2 (marked). Hidden 0.
+  Brahms p1:  slurs unwritten -> right 2; nothing else moved; the Bassoon clef put back. Bar-truth check passes.
+  The bar-truth check FAILS on both Litolff pages on its own terms (right -> wrong 9 and 10, every one blue or in
+  a marked bar, none hidden): not a landing under the 12-14 general criteria; the trade is Sean's to weigh.
+  Blue heads, judged: 21 with the right step first, 5 with it among the candidates. Judged answers: wrong
+  unchanged (Litolff 1, Brahms 0); Litolff judged right 42 -> 39. Check 246 (re-run by the manager); 59 lane and
+  flag tests pass; both new switches read OFF by default.
+THE MANAGER'S READING (OURS): the 14 ties are the price of round 5's order "an arc at a guessed head is unread".
+The file already writes the guessed head's FIRST candidate in blue; the tie that pitch implies can be written in
+blue with it (a guess that follows a guess, labelled, never plain) -- round 7.
