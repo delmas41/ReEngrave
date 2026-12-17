@@ -111,8 +111,13 @@ def left_image(img: Image.Image, cells, staves, key: tuple, clef_at: Optional[Tu
     pieces = [head]
     if clef_at is not None and clef_at[0] < c and (s, st, clef_at[0]) in cells:
         cx0, _, cx1, _ = cells[(s, st, clef_at[0])]
+        # the system's first bar holds the clef/key/meter header: its music starts after it (Sean 2026-12-16,
+        # Litolff p8 bassoon 228: the bass clef after the eighth rest was cut from the header's tenor clef instead)
+        if clef_at[0] == 0:
+            cx0 = max(cx0, hx1)
         px = cx0 + (cx1 - cx0) * min(max(clef_at[1], 0.0), 1.0)
-        a_, b_ = (cx1 - 5 * sp, cx1 + 2) if clef_at[1] >= 0.999 else (px - 3 * sp, px + 3 * sp)
+        # a mid-bar clef stands just BEFORE the note it changes, and notes are not evenly spaced: reach further right
+        a_, b_ = (cx1 - 5 * sp, cx1 + 2) if clef_at[1] >= 0.999 else (px - 4 * sp, px + 6 * sp)
         a_, b_ = max(a_, cx0), min(b_, cx1 + 2)
         if b_ - a_ > 4:
             pieces.append(img.crop((int(a_), int(y0), int(b_), int(y1))))
