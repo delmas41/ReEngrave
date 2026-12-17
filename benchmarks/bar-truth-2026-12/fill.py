@@ -161,14 +161,25 @@ def onsets(v: List[dict]) -> List[float]:
 
 def provenance(mine: List[List[dict]], prog: List[List[dict]]) -> List[List[str]]:
     """For each of my events: "program" if the program wrote the same event (rest or the same pitches, same written
-    value) at the same onset in any voice; otherwise "mine" (I added it or changed it)."""
-    have = set()
+    value) at the same onset in any voice; otherwise "mine" (I added it or changed it). Each program event vouches
+    for ONE of mine: a second player on the same notes that the program did not write is mine (Sean 2026-12-17,
+    Litolff p9 horn 247-249: unison, stems both ways; the added voice showed black)."""
+    from collections import Counter
+    have = Counter()
     for v in prog:
         for t, e in zip(onsets(v), v):
-            have.add((round(t, 4),) + _sig(e))
+            have[(round(t, 4),) + _sig(e)] += 1
     out = []
     for v in mine:
-        out.append(["program" if (round(t, 4),) + _sig(e) in have else "mine" for t, e in zip(onsets(v), v)])
+        row = []
+        for t, e in zip(onsets(v), v):
+            k_ = (round(t, 4),) + _sig(e)
+            if have[k_] > 0:
+                have[k_] -= 1
+                row.append("program")
+            else:
+                row.append("mine")
+        out.append(row)
     return out
 
 
