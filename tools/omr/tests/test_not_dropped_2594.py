@@ -163,3 +163,39 @@ def test_litolff_flutes_bar_46_the_half_s_note_in_the_arcs_own_bar_is_still_mark
            "left": {"unbound": "continues_in_another_curve", "candidates": ["glyph/2/1/0/12/10"]},
            "right": {"unbound": "end_far_beyond_head", "candidates": ["glyph/2/1/0/13/1"]}}
     assert N.open_run_note(run) == ("glyph/2/1/0/12/10", "start")
+
+
+# ── round 3: an open run is marked at every note it names (`OMR_NOT_DROPPED_ARC_BOTH_NOTES`) ──────────────────────────────────────────────────
+
+def _flutes_46(right_bound: bool):
+    """Litolff p2 run obs:064923 as the record holds it: OFF both ends open; with `OMR_ARC_END_AT_ITS_STEM` its right end binds glyph/2/1/0/13/3
+    at its stem (reach 0.92 sp) and the left end still continues in another curve."""
+    left = {"unbound": "continues_in_another_curve", "candidates": ["glyph/2/1/0/12/10"], "margin_spaces": None}
+    right = ({"head": "glyph/2/1/0/13/3", "at_its_stem": True, "by_ink": True, "reach_spaces": 0.924} if right_bound
+             else {"unbound": "end_far_beyond_head", "candidates": ["glyph/2/1/0/13/3"], "margin_spaces": -0.1})
+    unb = {"left": left} if right_bound else {"left": left, "right": right}
+    return {"row": "obs:064923", "status": "abstained", "why": "end_unbound", "witnesses": ["glyph/2/1/0/12/2"],
+            "left": left, "right": right, "unbound": unb}
+
+
+def test_both_notes_switch_defaults_off(monkeypatch):
+    monkeypatch.delenv(N.ARC_BOTH_NOTES_ENV, raising=False)
+    assert not N.arc_both_notes_enabled()
+    monkeypatch.setenv(N.ARC_BOTH_NOTES_ENV, "1")
+    assert N.arc_both_notes_enabled()
+
+
+def test_flutes_46_with_one_end_bound_the_open_ends_note_keeps_its_mark():
+    """Measured (round 3): with the right end bound at its stem the one-note rule moves the mark to bar 47's note and the tie's start, the C6 in
+    bar 46, goes from marked to hidden (the control fails: `open_run_note`); every note the run names keeps the mark (`open_run_notes`)."""
+    bound = _flutes_46(True)
+    assert N.open_run_note(bound) == ("glyph/2/1/0/13/3", "stop")                       # the bar-46 start is no longer marked
+    assert N.open_run_notes(bound) == [("glyph/2/1/0/12/10", "start"), ("glyph/2/1/0/13/3", "stop")]
+    assert N.open_run_notes(_flutes_46(False)) == [("glyph/2/1/0/12/10", "start"), ("glyph/2/1/0/13/3", "stop")]
+
+
+def test_both_notes_keeps_the_round_2_rule_for_half_of_another_curve():
+    """Brahms p1 run obs:098181 (round 2): the end continuing in another curve names the Timpani's bar-9 note, three bars away -- still no note."""
+    run = {"row": "obs:098181", "status": "abstained", "witnesses": ["glyph/1/0/8/4/1"], "why": "system_edge",
+           "left": {"unbound": "continues_in_another_curve", "candidates": ["glyph/1/0/8/1/1"], "margin_spaces": None}, "right": {"edge": True}}
+    assert N.open_run_notes(run) == []

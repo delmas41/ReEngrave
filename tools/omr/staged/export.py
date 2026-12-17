@@ -4630,13 +4630,18 @@ def _mark_open_runs(measures: Sequence[Dict[str, Any]], runs: Sequence[Dict[str,
             if key and det.get("category") == "notehead" and not det.get("unison_twin"):
                 index.setdefault(str(key), det)
     for r_ in runs:
-        got = _not_dropped.open_run_note(r_)
-        det = index.get(str(got[0])) if got else None
-        if det is None:
-            continue
-        if (ARC_KIND_UNREAD_WORD, got[1]) not in (det.get("open_arc_words") or ()):
-            det.setdefault("open_arc_words", []).append((ARC_KIND_UNREAD_WORD, got[1]))
-        counters["open_arc_runs_held_for_a_mark"] = counters.get("open_arc_runs_held_for_a_mark", 0) + 1
+        # ROADMAP 2.594 r3 (`OMR_NOT_DROPPED_ARC_BOTH_NOTES`, OFF): every note the run names, not only the first
+        gots = _not_dropped.open_run_notes(r_) if _not_dropped.arc_both_notes_enabled() else [g_ for g_ in [_not_dropped.open_run_note(r_)] if g_]
+        held = False
+        for got in gots:
+            det = index.get(str(got[0]))
+            if det is None:
+                continue
+            if (ARC_KIND_UNREAD_WORD, got[1]) not in (det.get("open_arc_words") or ()):
+                det.setdefault("open_arc_words", []).append((ARC_KIND_UNREAD_WORD, got[1]))
+            held = True
+        if held:
+            counters["open_arc_runs_held_for_a_mark"] = counters.get("open_arc_runs_held_for_a_mark", 0) + 1
 
 
 def _record_tie_spans(measures: Sequence[Dict[str, Any]],

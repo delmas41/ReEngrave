@@ -36,6 +36,8 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence
 FERMATA_ENV = "OMR_NOT_DROPPED_FERMATA_ON_ITS_MARK"
 FERMATA_BAR_REST_ENV = "OMR_NOT_DROPPED_FERMATA_ON_THE_BAR_REST"
 ARC_OPEN_ENV = "OMR_NOT_DROPPED_ARC_OPEN_MARKED"
+#: ROADMAP 2.594 r3: rule 2 marks every note an open run names (`open_run_notes`), not only the first (`open_run_note`)
+ARC_BOTH_NOTES_ENV = "OMR_NOT_DROPPED_ARC_BOTH_NOTES"
 
 #: the run refusals RULE 2 marks: an end not tied to one note, two step readings in conflict, a system edge (when no join took it)
 ARC_OPEN_WHYS = ("end_unbound", "step_conflict", "step_conflict_one_end_contested", "system_edge")
@@ -79,6 +81,11 @@ def decided_bar_rest(rec: Any, mark: str, carriers: Dict[str, Dict[str, Any]]) -
 def arc_open_marked_enabled() -> bool:
     """`OMR_NOT_DROPPED_ARC_OPEN_MARKED` (ROADMAP 2.594 rule 2), default OFF (allow-list). EXPORT only."""
     return _on(ARC_OPEN_ENV)
+
+
+def arc_both_notes_enabled() -> bool:
+    """`OMR_NOT_DROPPED_ARC_BOTH_NOTES` (ROADMAP 2.594 r3), default OFF (allow-list). EXPORT only; acts only with `OMR_NOT_DROPPED_ARC_OPEN_MARKED`."""
+    return _on(ARC_BOTH_NOTES_ENV)
 
 
 def _obs_subject(rec: Any, obs_id: str) -> Optional[str]:
@@ -212,6 +219,28 @@ def open_run_note(run: Dict[str, Any]) -> Optional[tuple]:
         if g:
             return g, role
     return None
+
+
+def open_run_notes(run: Dict[str, Any]) -> List[tuple]:
+    """ROADMAP 2.594 r3: EVERY note a refused run names, `(note, side)` -- each end's bound head, else that end's first candidate (the round-2 check:
+    half of another curve names no note bars from the arc's own mark), else the system edge's note. An arc not written is missing at BOTH its notes;
+    marking only the bound one hid the open end where one end bound (Litolff p2 Flutes bar 46: with the right end bound at its stem, the tie's start,
+    the C6 in bar 46, lost its mark)."""
+    out: List[tuple] = []
+    for side, role in (("left", "start"), ("right", "stop")):
+        h = (run.get(side) or {}).get("head")
+        if h:
+            out.append((str(h), role))
+            continue
+        end = (run.get(side) or {}) if (run.get(side) or {}).get("candidates") else (((run.get("unbound") or {}).get(side)) or {})
+        g = _first_glyph(end.get("candidates"))
+        if g and end.get("unbound") in ENDS_WITH_NO_NOTE_OF_THEIR_OWN and not _in_or_beside_the_arcs_bars(g, run.get("witnesses")):
+            continue
+        if g:
+            out.append((g, role))
+    if not out and run.get("edge_head"):
+        out.append((str(run["edge_head"]), ("stop" if run.get("edge") == "left" else "start")))
+    return list(dict.fromkeys(out))
 
 
 def open_runs(runs: Iterable[Dict[str, Any]], joined_edges: Sequence[str] = ()) -> List[Dict[str, Any]]:
