@@ -949,6 +949,461 @@
     "n": 27,
     "said": "27 needs a bass clef, otherwise good. || Confirmed after the print crop of bars 145-147: \"clearly the tenor clef does appear. So in the way that you cut the tiles for me, it was probably impossible to tell. Period. The tenor clef is clearly there, so reset them the way they should be.\""
    }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 3,
+    "cell": 8,
+    "bar": "153",
+    "staff_name": "Bassoon",
+    "cell_box_page_px": [
+     1742.0,
+     758.0,
+     1940.0,
+     984.0
+    ]
+   },
+   "events": "An3/8 F#3+D4/8*2 A3+C4/8",
+   "marks": "p@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-01 5246fd85b",
+    "n": 28,
+    "said": "28. Needs a Nat sign in front of the A and a sharp in front of the F"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 3,
+    "cell": 9,
+    "bar": "154",
+    "staff_name": "Bassoon",
+    "cell_box_page_px": [
+     1940.0,
+     758.0,
+     2101.0,
+     984.0
+    ]
+   },
+   "events": "G3+Bb3/2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-01 5246fd85b",
+    "n": 29,
+    "said": "29. Good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 3,
+    "cell": 10,
+    "bar": "155",
+    "staff_name": "Bassoon",
+    "cell_box_page_px": [
+     2101.0,
+     758.0,
+     2278.0,
+     984.0
+    ]
+   },
+   "events": "F#3+An3/8 F#3+D4/8*2 A3+C4/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-01 5246fd85b",
+    "n": 30,
+    "said": "30 A Nat and G# again"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 3,
+    "cell": 11,
+    "bar": "156",
+    "staff_name": "Bassoon",
+    "cell_box_page_px": [
+     2278.0,
+     758.0,
+     2438.0,
+     984.0
+    ]
+   },
+   "events": "G3+Bb3/2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-01 5246fd85b",
+    "n": 31,
+    "said": "31 good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 3,
+    "cell": 12,
+    "bar": "157",
+    "staff_name": "Bassoon",
+    "cell_box_page_px": [
+     2438.0,
+     758.0,
+     2619.0,
+     989.6
+    ]
+   },
+   "events": "F#3+An3/2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-01 5246fd85b",
+    "n": 32,
+    "said": "32 the. Half notes are a third apart F# and A Nat with accidentals"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 4,
+    "cell": 0,
+    "bar": "145",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     334.0,
+     898.0,
+     660.0,
+     1166.0
+    ]
+   },
+   "events": "E4+E5/2~",
+   "marks": "p@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-01 5246fd85b",
+    "n": 33,
+    "said": "33-38 good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 4,
+    "cell": 1,
+    "bar": "146",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     660.0,
+     898.0,
+     808.0,
+     1160.0
+    ]
+   },
+   "events": "E4+E5/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-01 5246fd85b",
+    "n": 34,
+    "said": "33-38 good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 4,
+    "cell": 2,
+    "bar": "147",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     808.0,
+     898.0,
+     972.0,
+     1166.0
+    ]
+   },
+   "events": "E4+E5/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-01 5246fd85b",
+    "n": 35,
+    "said": "33-38 good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 4,
+    "cell": 3,
+    "bar": "148",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     972.0,
+     898.0,
+     1131.0,
+     1160.0
+    ]
+   },
+   "events": "E4+E5/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-01 5246fd85b",
+    "n": 36,
+    "said": "33-38 good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 4,
+    "cell": 4,
+    "bar": "149",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     1131.0,
+     904.0,
+     1279.0,
+     1166.0
+    ]
+   },
+   "events": "E4+E5/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-01 5246fd85b",
+    "n": 37,
+    "said": "33-38 good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 4,
+    "cell": 5,
+    "bar": "150",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     1279.0,
+     903.0,
+     1433.0,
+     1166.0
+    ]
+   },
+   "events": "E4+E5/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-01 5246fd85b",
+    "n": 38,
+    "said": "33-38 good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 5,
+    "cell": 0,
+    "bar": "145",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     334.0,
+     1077.0,
+     660.0,
+     1308.7
+    ]
+   },
+   "events": "Bn4/4 r/4",
+   "marks": "p@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-01 5246fd85b",
+    "n": 39,
+    "said": "39 needs a Nat sign in front of the B"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 5,
+    "cell": 1,
+    "bar": "146",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     660.0,
+     1077.0,
+     808.0,
+     1308.6
+    ]
+   },
+   "events": "r/8 Eb5/8*2 F5/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-01 5246fd85b",
+    "n": 40,
+    "said": "40 good"
+   }
   }
  ]
 }
