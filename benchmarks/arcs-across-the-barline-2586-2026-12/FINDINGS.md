@@ -40,3 +40,20 @@ of each item whether the thing it hangs on is written.
 ## Follow-up asked (see below when filed)
 Whether a tie read at one right note can serve as the place to look for its other note, of that pitch (Sean
 12-16: knowing where to look).
+
+## Follow-up count: does a tie read at one right note point at the lost note? (the lane, 2026-12-16; `origin/lane-2.586` 47dab8737; matched by place -- an arc end within the lost note's bar and within 3 staff spaces of the right note's height -- not checked on the print)
+Of 50 lost ties whose own or far note is unwritten or a step off (Brahms Horn 8 is an extra tie, not a lost one):
+ABOUT 30 have an arc in the record from a note the file writes right to the lost note's place. Own note lost (36):
+Litolff 15 of 24 (3 only the piece at a line break), Brahms 5 of 12. Far note lost (14): Litolff 10 of 11, Brahms 0
+of 3. Of the 20 with no such arc, 12 have no right note to start from (whole chords lost: Litolff Flutes 44, Oboes
+49; the Bassoons A3 chain in bars 52-54; Brahms bars 8 and 12, red).
+What the about 30 are: 14 the second head of a two-note chord whose other head is right (almost all a step off:
+the touching hollow heads), 8 a step-off head with no chord partner, 8 an unwritten note or a rest in its place.
+Chains, bars 44-54: the two heads of a chord take turns being lost, each with its right tied partner one bar away;
+a chain carries one link and stops where both heads of a bar are lost.
+The other side: ties bound today at two different written pitches 0 of 201 (refused as `step_conflict` /
+`step_between`); ties with one end on a note the file does not write 9 (4 point at a note in his truth, 5 not
+checked). His right ties: Litolff 95, Brahms 99.
+MANAGER (OURS): large enough to open (ROADMAP 2.591), but the count is circular at the one-step boundary the page
+facts already name (7 ties, 6 slurs where the ends read a step apart): the lane measures what says the arc IS a
+tie before anything is built.
