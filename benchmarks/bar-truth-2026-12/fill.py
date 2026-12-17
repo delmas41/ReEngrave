@@ -737,7 +737,7 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
                 meas.append(a_) if fb is None else meas.insert(fb, a_)
     marks_left = [(m_, p_) for m_, p_ in zip(marks, mprov)
                   if not m_[0].startswith(("slur", "key=")) and m_[0] not in ARTICS and not is_hairpin(m_[0])
-                  and not clef_of(m_[0])]
+                  and not clef_of(m_[0]) and m_[0] != FREE_TIME]
     marks, mprov = [m_ for m_, _ in marks_left], [p_ for _, p_ in marks_left]
     meas.set("_slur_pre", "1" if need_pre else "")
     meas.set("_slur_post", "1" if need_post else "")
@@ -844,7 +844,11 @@ def is_word_below(k: str) -> bool:
         and k.lower().split()[0] not in WORDS_ABOVE
 
 
-WORDS_ABOVE = {"1.", "2.", "a2", "a 2", "pizz.", "pizz", "arco", "unis.", "div.", "solo", "tutti",
+# free-time: a bar in no meter, held to no bar sum and never drawn (Sean 2026-12-17, Litolff p9 oboe 268: "The
+# cadenza is free time so it has no specific meter")
+FREE_TIME = "free-time"
+
+WORDS_ABOVE = {"adagio.", "adagio", "1.", "2.", "a2", "a 2", "pizz.", "pizz", "arco", "unis.", "div.", "solo", "tutti",
                "vcl.", "vc.", "basso", "basso.", "bassi", "bassi.", "cb."}
 
 

@@ -413,7 +413,8 @@ def filled_entry(root: ET.Element, part: Optional[str], bar: Optional[str], m: O
     m_div = attrs.findtext("divisions") or "1"
     beats, bt = int(attrs.findtext("time/beats") or 2), int(attrs.findtext("time/beat-type") or 4)
     bar_q = beats * 4.0 / bt
-    bad = F.bar_sum_problems(voices, bar_q)
+    bad = [] if any(k_ == F.FREE_TIME for k_, _ in F.parse_marks(reading.get("marks"))) \
+        else F.bar_sum_problems(voices, bar_q)
     if bad:
         raise SystemExit("my reading of part %s bar %s does not add up: %s" % (part, bar, "; ".join(bad)))
     tie_in = F.tied_out_by_voice(F.parse_bar(prev["events"])) if prev else {}

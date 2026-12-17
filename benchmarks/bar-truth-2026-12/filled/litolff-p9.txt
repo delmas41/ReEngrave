@@ -8,7 +8,7 @@
 247: F5+F6/8 Ab5+Ab6/8*3
 248: F5+F6/8 G5+G6/8*3
 249: Eb6+G6/2  {fermata@0}
-250: r/8 G6/8 F6+G6/8*2
+250: r/8 F6+G6/8*3
 251: D6+G6/2~
 252: D6+G6/2  {fermata@0}
 253: R
@@ -24,19 +24,19 @@
 [1 Oboe]   # system 0, staff 1
 247: F5/8 Ab5/8*3 || F5/8 Ab5/8*3
 248: F4+F5/8 G4+G5/8*3
-249: F5+Ab5/2
+249: F5+Ab5/2  {fermata@0}
 250: r/8 F5+G5/8*3
-251: D5+Ab5/2~
+251: D5+G5/2~
 252: D5+G5/2  {fermata@0}
 253: R
 254: C5/2~ || R  {p@0}
 255: C5/2~ || R
 256: C5/2~ || R
-257: C5/2
-258: D5/2~
-259: D5/2~
-260: D5/2~
-261: D5/2
+257: C5/2 || R
+258: D5/2~ || R
+259: D5/2~ || R
+260: D5/2~ || R
+261: D5/2 || R
 
 [2 Clarinet]   # system 0, staff 2
 247: G4+G5/8 Bb4+Bb5/8*3
@@ -58,7 +58,7 @@
 [3 Bassoon]   # system 0, staff 3
 247: F2+F3/8 Ab2+Ab3/8*3
 248: F2+F3/8 G2+G3/8*3
-249: Eb2+Eb3/2
+249: Eb2+Eb3/2  {fermata@0}
 250: r/8 F2+F3/8*3
 251: D2+D3/2~
 252: D2+D3/2  {fermata@0}
@@ -229,7 +229,7 @@
 265: Bn4/4 C5/8 D5/8 || R  {slur-stop@1.5}
 266: Eb5/2 || R  {cresc.@0 slur-start@0}
 267: C5/2 || R  {slur-stop@0}
-268: s/2  {f@0}  ? UNREAD, held out of the truth until Sean gives it: the Adagio cadenza (an open note, then about eleven small notes under a long slur, ending on a note under a fermata) is too small to read here; please give the cadenza as printed
+268: G5/2 F5/4 Eb5/4 D5/2 F5/4 Eb5/4 D5/4 || R  {free-time@0 f@0 Adagio.@0 fermata@0 fermata@8 hairpin-dim@0 hairpin-stop@4 grace-Eb5@6 grace-D5@6 grace-C5@6 grace-D5@6}
 269: R
 270: D5+F5/2~  {p@0}
 271: D5+F5/2~
