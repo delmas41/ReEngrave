@@ -7494,6 +7494,216 @@
     "n": 214,
     "said": "214 fourth note is an A Nat"
    }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 9,
+    "bar": "167",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     2068.0,
+     3230.0,
+     2236.0,
+     3431.0
+    ]
+   },
+   "events": "G3/8 F3/8 Eb3/8 D3/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 215,
+    "said": "215 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 10,
+    "bar": "168",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     2236.0,
+     3230.0,
+     2408.0,
+     3431.0
+    ]
+   },
+   "events": "Bb2/8 C3+C4/8*3",
+   "marks": "f@0",
+   "note": "Sean said correct: the program's reading Bb2 then C3+C4 three times stands; answers the plate question.",
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 216,
+    "said": "216 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 11,
+    "bar": "169",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     2408.0,
+     3230.0,
+     2489.0,
+     3431.0
+    ]
+   },
+   "events": "C3+C4/2*",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 217,
+    "said": "217 has a middle C added to that, as well as a tremolo slash on the stem."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 12,
+    "bar": "170",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     2489.0,
+     3230.0,
+     2644.0,
+     3431.0
+    ]
+   },
+   "events": "C3+C4/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 218,
+    "said": "218 is correct."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 10,
+    "cell": 0,
+    "bar": "158",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     337.0,
+     3367.0,
+     653.0,
+     3568.0
+    ]
+   },
+   "events": "Bb3/8*3 An3/8",
+   "marks": "Vcl.@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 219,
+    "said": "219. The A is an A natural."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 10,
+    "cell": 1,
+    "bar": "159",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     653.0,
+     3367.0,
+     828.0,
+     3568.0
+    ]
+   },
+   "events": "G3/8*3 F3/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 220,
+    "said": "220 is correct."
+   }
   }
  ]
 }
