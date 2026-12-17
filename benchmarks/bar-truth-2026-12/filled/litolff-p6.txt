@@ -287,20 +287,20 @@
 165: D5/4 r/4
 166: r/8 G4/8 Bb4/8 C5/8  {cresc.@0}
 167: D5/8 Bb4/8 C5/8 D5/8
-168: Ab4+F5/8*4  {f@0}   ? Merged ink, cannot read: four eighth chords, I wrote the program's A-flat+F. What notes?
-169: F#5/2
-170: G4+F5/4 r/4
+168: An4/8 A4+F#5/8*3  {f@0}
+169: An4+F#5/2*
+170: An4+F#5/4 r/4
 
 [9 Viola]   # system 1, staff 9
 158: Bb3/8*3 A3/8
 159: G3/8*3 F3/8
 160: Eb3/8*3 D3/8
 161: C3/8 C4/8*2 Bb3/8
-162: Ab3/8*3 G3/8
-163: F3/8*3 Eb3/8
+162: An3/8 A3/8*2 G3/8
+163: F#3/8*3 Eb3/8
 164: D3/8*3 C3/8
-165: Bb2/8 D4/8*2 C4/8
-166: Bb3/8*3 Ab3/8  {cresc.@0}
+165: Bb3/8 D4/8*2 C4/8
+166: Bb3/8*3 An3/8  {cresc.@0}
 167: G3/8 F3/8 Eb3/8 D3/8
 168: Bb2/8 C3+C4/8*3  {f@0}   ? Merged ink, cannot read: this is the program's reading. What is written?
 169: C3/2
