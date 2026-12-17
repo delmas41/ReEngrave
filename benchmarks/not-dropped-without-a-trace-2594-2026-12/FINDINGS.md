@@ -160,3 +160,36 @@ NOT VERIFIED (the lane's): the extended `run.sh` was not run end to end; right a
 lane's look; nothing is truly held out (the rule was chosen after looking at all three pages).
 
 THE MANAGER'S RE-RUN OF ROUND 3 (2026-12-17, the extended `measure/run.sh` on e1966040c, three arms, saved records re-adjudicated): round-1 switches ON against ON + `OMR_ARC_END_AT_ITS_STEM` + `OMR_NOT_DROPPED_ARC_BOTH_NOTES`: Brahms p1 slur wrong -> right 1 and unwritten -> right 1 (both in a marked bar); Litolff p2 and p3 no pitch, value, tie or slur moved; right -> wrong 0, unwritten -> wrong 0, right -> gone 0 on all three pages; judged right -> wrong 0 on both plates. The lane's table holds.
+
+## Round 4 (2026-12-17 early; `origin/lane-2.594` 44ff6cb0f; code identical to e1966040c): NOTHING BOUND IS DROPPED BY EXPORT; the stem rule holds on a third publisher; the join and "points at" are refuted
+LESSON (the lane's): a rule's positive case comes from Sean's truth before the rule is built, never from our own
+look at a crop -- the join was built on one crop the lane had called "one slur cut by a stem", and his bar truth
+says it is two ties.
+(1) BOUND AT BOTH ENDS AND NOT IN THE FILE (switches ON): Litolff p2-3 134 bound, 130 in the file; Brahms p1 171
+bound, 166 in the file. Every one of the 9 missing lost a NOTE on the way (an unread wide box 2, a chord's value
+undecided 3, a duration narrowed 3, a tie ending in two voices 1 -- `OMR_TIE_FOLLOWS_ITS_HEAD`, 2.536, OFF); each is
+marked at its written end. There is no EXPORT gap for arcs. One printed arc traced twice over the same ink is
+written once (right). Other ink, same notes: Litolff p2, two ties above and below a chord with one head read (the
+head's loss); Brahms p1 run 098166, a slur the stem rule binds whose far end was already bound to a tie's note --
+merged silently into the tie, file unchanged, cannot be marked because that note already carries an arc.
+(2) THE THIRD PUBLISHER (Mozart 40, Baerenreiter, pp 1 and 11, re-adjudicated from the saved record, no gather):
+bound ends reaching their note's stem 41, median 0.40 staff spaces, 39 within 1.0; far-beyond ends reaching their
+note's stem 44, median 0.36, 40 within 1.0; ALL 40 the rule binds are the right note on the lane's look at the
+crops (not Sean's). Beyond 1.0: two right notes at 1.10 and 1.46 (left open), one wrong candidate at 3.01
+(refused). THE 1.0 HOLDS ON A THIRD PUBLISHER. Stems are 3.2-3.4 spaces on all three; head width is what varies
+(Litolff 1.56, Brahms 1.41, Mozart 1.34-1.41 spaces): one HEAD WIDTH as the reach would also take Litolff's right
+ends at 1.33-1.51 -- not confirmed on wrong cases in that band; not built.
+(3) THE JOIN ACROSS A STEM OR BARLINE (built, measured, REVERTED): its one join, Brahms p1 runs 101 -> 118, is two
+ties meeting at a half note's stem, turning only 9.7 degrees: bar truth right -> wrong 2 (Clarinet bar 9). The
+turn does not tell a cut slur from two ties meeting at a stem. Brahms 134 -> 147 is a slur cut at a staff line.
+(4) "THE LAST STRETCH POINTS AT ITS NOTE", on the two-notes-equally-near ends against bar truth: 8 right, 5 wrong
+(all Brahms right ends, where the truth names the earlier note), 5 unscored. REFUTED.
+(5) Round-3 switches ON against ON: right -> wrong 0, unwritten -> wrong 0, judged 0 (also the manager's re-run).
+THE MANAGER'S COUNT from his own re-run (written files): red bars 17 / 17 / 17 Litolff and 9 / 9 / 9 Brahms across
+OFF / round-1 ON / all five ON; blue 182 and 114 unchanged; red words `arc: tie or slur unread` Litolff 10 -> 40
+-> 55, Brahms 4 -> 21 -> 30; fermatas written Litolff 39 -> 45.
+WHERE THE LANE STANDS (the manager): at ADJUDICATE and EXPORT there is nothing left to connect -- what remains is
+a reader's: two notes equally near (18; no ink reading found -- a question for Sean), arc pickups never traced at
+a system's start, one box over two heads (16), stacked words in a gap, a word on a staff line, letter shapes of
+`sf` and interlocked `ff`. LANDING: the five switches and the scorer fix meet the general criteria (DECISIONS
+2026-12-14) and go to a landing agent.
