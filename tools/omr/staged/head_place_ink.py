@@ -57,7 +57,8 @@ CENTRE_ORDER = True
 #: round 5: the inner side of a head whose neighbour in the reading is a whole space or more past its bounding line is an edge too
 INNER_EDGES = True
 #: a column inked for more than this many staff spaces through a row is a stem or barline (a head is ~1.2 sp tall)
-TALL_STROKE = 2.0
+TALL_STROKE = 3.0
+THIN_STROKE = 0.5   # round 5: a tall column group this narrow (in staff spaces) is a stroke -- stems ~0.15 sp, Mozart's thick barlines ~0.3 sp
 #: how far from a step's centre (sp) the head's own ink is looked for: under half a head's height
 BOUND_REACH = 0.35
 #: the head's own rows near a step must add up to this share of a staff space (a line's ragged edge is one or two rows)
@@ -477,11 +478,20 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
             if claimed is not None: row&=~claimed[y,x0:x1]
             # round 5: a column whose ink runs on through this row for more than two staff spaces is a stem or a barline, never a head's
             # breadth (a head is about 1.2 sp tall on all three publishers): a thick barline under a box gives no candidate
+            tall=[]
             for j in np.flatnonzero(row):
                 xx=x0+j; a_=y; b_=y; lim=int(TALL_STROKE*sp)
                 while a_-1>=0 and ink[a_-1,xx] and y-a_<=lim: a_-=1
                 while b_+1<ink.shape[0] and ink[b_+1,xx] and b_-y<=lim: b_+=1
-                if b_-a_>lim: row[j]=False
+                if b_-a_>lim: tall.append(j)
+            # only a THIN tall stroke is a stem or a barline (narrower than THIN_STROKE spaces): two heads of a second stacked in one column
+            # are tall but broad, and stay a head's breadth (Mozart p0 Bassi bar 2: four heads of seconds went unread with every tall column out)
+            k=0
+            while k<len(tall):
+                e=k
+                while e+1<len(tall) and tall[e+1]==tall[e]+1: e+=1
+                if tall[e]-tall[k]+1<=THIN_STROKE*sp: row[tall[k]:tall[e]+1]=False
+                k=e+1
             idx=np.flatnonzero(row)
             if not len(idx): return False
             gap=max(1,int(0.6*sp)) if hollow else 1
