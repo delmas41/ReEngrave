@@ -109,3 +109,5 @@ words in a gap by the blank ink row between them; box words that touch a staff l
 and interlocked `ff`; read the far-beyond arc ends by stem ink without the losses above.
 NOT VERIFIED (the lane's): no full re-adjudication after the A2 fix (export-only rule, measured export-only against
 fresh OFF records); the fake-box rate is a lower bound; `judged` not re-run after A2.
+
+THE MANAGER'S RE-RUN (2026-12-17, `measure/run.sh` on fbf2fa7c2, the three switches OFF and ON, saved records re-adjudicated): Litolff p2 fermata unwritten -> right 5 (hidden 5); every other kind 0 moved on Litolff p2, p3 and Brahms p1; right -> wrong 0, unwritten -> wrong 0, right -> gone 0 on all three; judged right -> wrong 0 on both plates. The lane's table holds.
