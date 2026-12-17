@@ -87,6 +87,45 @@ class ArcFollowsGuessedHead(unittest.TestCase):
         self.assertIsNone(E.arc_follows_guess_of(_Rec([FOLLOWS]), "glyph/3/0/3/3/7"))
 
 
+class _RecGroups(_Rec):
+    def __init__(self, runs, groups):
+        super().__init__(runs)
+        self.g = groups
+
+    def obs_of(self, q):
+        return [{"subject": s, "value": v} for s, v in self.g] if q == Q.MARK_GROUP else []
+
+
+class GuessOnTheWrittenBox(unittest.TestCase):
+    """r8, the real rows of Litolff p3 Horns bars 72 -> 73 -> 74 (r8 ON record): the runs name glyph/3/1/3/8/5, one of three boxes over the one
+    head (`Q.MARK_GROUP` mg/3/1/123); the file writes 8/4. The arc moves to 8/4 (`export_unison.written_member`); its guess goes with it."""
+    RUNS = [{"row": "obs:099036", "status": "written", "kind": "slur", "start": "glyph/3/1/3/7/1", "stop": "glyph/3/1/3/8/5",
+             "relation": "different", "kind_follows_guessed_head": {"chosen": "slur", "candidates": ["slur", "tie"]}},
+            {"row": "obs:099051", "status": "written", "kind": "slur", "start": "glyph/3/1/3/8/5", "stop": "glyph/3/1/3/9/1",
+             "relation": "different", "kind_follows_guessed_head": {"chosen": "slur", "candidates": ["slur", "tie"]}}]
+    GROUPS = [("glyph/3/1/3/8/3", "mg/3/1/123"), ("glyph/3/1/3/8/4", "mg/3/1/123"), ("glyph/3/1/3/8/5", "mg/3/1/123")]
+
+    def setUp(self):
+        self._old = os.environ.get(H.ARC_FOLLOWS_GUESS_ENV)
+        os.environ[H.ARC_FOLLOWS_GUESS_ENV] = "1"
+        E._ARC_GUESS_INDEX.clear()
+
+    def tearDown(self):
+        if self._old is None:
+            os.environ.pop(H.ARC_FOLLOWS_GUESS_ENV, None)
+        else:
+            os.environ[H.ARC_FOLLOWS_GUESS_ENV] = self._old
+        E._ARC_GUESS_INDEX.clear()
+
+    def test_the_written_box_carries_both_arcs_guesses(self):
+        g = E.arc_follows_guess_of(_RecGroups(self.RUNS, self.GROUPS), "glyph/3/1/3/8/4")
+        self.assertIsNotNone(g)
+        self.assertEqual(sorted((r, ro) for _k, ro, r in E.arc_guess_ends(g)), [("obs:099036", "stop"), ("obs:099051", "start")])
+
+    def test_a_box_of_no_group_gets_nothing(self):
+        self.assertIsNone(E.arc_follows_guess_of(_RecGroups(self.RUNS, []), "glyph/3/1/3/8/4"))
+
+
 class GuessedArcElementR8(unittest.TestCase):
     """r8: the guessed arc ELEMENT carries the guess (colour + id to its record), only its own element is coloured, LilyPond draws it blue,
     and an open arc's red words stay where the arc the note carries is another run the page wrote (Litolff p3 Bassoons bar 67)."""

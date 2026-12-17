@@ -708,6 +708,18 @@ def _arc_follows_guess_index(rec: "Record") -> Dict[str, List[Dict[str, Any]]]:
                         "word": _hpi.ARC_FOLLOWS_GUESS_WORD, "run": str(r_.get("row")),
                         "candidates": [{"value": k, "support": 1.0} for k in fg.get("candidates") or ()],
                         "chosen": {"value": fg.get("chosen")}})
+        # r8: an end named by one box of a head several boxes read (`Q.MARK_GROUP`) is written on whichever of them reached the file -- the
+        # arc already moves there (`export_unison.written_member`); its guess goes with it (Litolff p3 Horns bar 73: the runs name 8/5, the
+        # file writes 8/4, and the slurs there were left plain)
+        groups: Dict[str, List[str]] = {}
+        for o in (rec.obs_of(Q.MARK_GROUP) if hasattr(rec, "obs_of") else ()):
+            groups.setdefault(str(o["value"]), []).append(str(o["subject"]))
+        for subs in groups.values():
+            gs_ = [g_ for s_ in subs for g_ in idx.get(s_, ())]
+            if gs_:
+                for s_ in subs:
+                    if s_ not in idx:
+                        idx[s_] = list(gs_)
     _ARC_GUESS_INDEX.clear()
     _ARC_GUESS_INDEX[id(rec)] = (rec, idx)
     return idx
