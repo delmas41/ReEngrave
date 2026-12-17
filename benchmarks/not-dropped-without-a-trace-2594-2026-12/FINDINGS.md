@@ -193,3 +193,13 @@ a reader's: two notes equally near (18; no ink reading found -- a question for S
 a system's start, one box over two heads (16), stacked words in a gap, a word on a staff line, letter shapes of
 `sf` and interlocked `ff`. LANDING: the five switches and the scorer fix meet the general criteria (DECISIONS
 2026-12-14) and go to a landing agent.
+
+AFTER ROUND 4 -- THE "TWO NOTES EQUALLY NEAR" ENDS ARE MOSTLY STACKED ARCS, NOT A QUESTION FOR SEAN (2026-12-17):
+the lane cut one sheet of the five ends that refuted "points at" plus one agreeing case
+(`out/print/2594-r4-slur-ends/sheet1_which_note.png`, key beside it; NOT SENT). THE MANAGER'S LOOK at the print:
+tiles 1 and 2 (Brahms p1 Violin 17, Viola 18) are a tie and a slur nested one inside the other, the tie to the
+first note after the barline and the slur on to the next note; tiles 3 and 4 (Flute 11, Bassoon 11) are a slur
+under a beamed pair with a tie above it; tile 5 (Violin 11) is a trace cut where the slur crosses a staff line, so
+the "end" is mid-arc. A musician reads each at a glance, and the page fact already rules the nested pair ("of
+stacked arcs the nearer is the tie"). The fault is the reader measuring the wrong arc's end, or a cut trace -- the
+arc tracer's (GATHER), on the readers' list -- not a missing convention. No question arises.
