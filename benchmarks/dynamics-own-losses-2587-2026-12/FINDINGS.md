@@ -1,0 +1,48 @@
+# 2.587 -- the dynamics' own losses on Sean's three pages: round 1, trace and count (2026-12-16)
+
+Lane 2.587 (Sonnet, 16 minutes; nothing built, branch empty; scripts and one crop per item under
+`scratchpad/l2587/`). The lane's numbers; filed by the manager. The manager looked at the `sf` montage only.
+
+## Cause
+All 30 first losses sit on ink the dynamic does not have to itself: staff lines, the `s` tucked into the hook of the
+`f`, a neighbour letter, another mark's letters. ADJUDICATE and the detector count BOXES (class, overlap, width),
+not ink. Two causes, not many small ones:
+(a) THE LETTERS CANNOT BE COUNTED FROM BOXES WHERE THE INK IS MERGED, 20 items. `sf` 9 (Litolff p2 Flutes 39-42,
+    Bassoons 39, 42: no `s` box, one `f` box covers the whole `sf`; Trumpets 43: the `s` boxed as `f`, written
+    `ff`; Viola 39: the `f` boxed twice, abstained); `ff` written `fff` 2 (Oboes 22, Clarinets 22: three boxes on
+    two interlocked `f`; `_drop_union_boxes` skips them, the inner box is 3.05 spaces wide against a cap of 2.9);
+    `pp` written `ppp` 1 (Brahms Violin 21); a printed `p` never boxed or withheld 8 (Litolff Oboes 32, Clarinets
+    32: inside the staff lines; Brahms Flute 9, Oboe 9: withheld as "inside an unread line", see 2.588; Clarinet 9:
+    no box, and whose `p` it is needs a tile; Bassoons 18: the `p` of "p cresc." goes to the staff above; Bassoon
+    13 and Horn 22: in the gap, 2.558's open case).
+(b) LETTERS OF UNCLAIMED TEXT ARE WRITTEN AS DYNAMICS, 9 items: a dynamic-class box on `espr.` (Brahms Viola 11
+    `fp`, Violin 11), `dim.` (Flute 19), `tr` (Viola 8), a flag's hook (Horn 8), rehearsal "A" (Flute 20), the
+    player number (Clarinet 15), a bar number and "a 2." (Litolff p3). No score cut separates them (wrong 0.28-0.86,
+    right down to 0.29).
+One bar-truth slip: Brahms Flute 13 `p` is real (DECISIONS 2026-12-15).
+
+## Sean's closer look (DECISIONS 2026-12-16), step (i), counted
+Of the 24 lost items with a printed truth, another staff of the same system reads a dynamic right at the same place
+for 18. Not reachable: Horn 22, Violin II 26, and the 10 extras. The other side: 31 places have a right dynamic,
+and the look would also be sent to 162 answered staff-places where nothing is printed (about 9 chances of a false
+dynamic per reachable item). For about 11 of the 18 the ink is a `p` inside the staff lines or an `s` in the hook,
+so the same detector at a lower bar may not see it. Step (ii), the look itself on the print, was NOT run in round 1.
+
+## Process lessons
+Group by cause, not by symptom (the manager's three groups by eye were symptoms). A replay with a GATHER flag set
+at ADJUDICATE is not a control (`OMR_UNREAD_WORD_SIBLING=0` changed nothing because it acts at GATHER).
+
+## Round 2 (2026-12-16; the lane's count from the record; the reader test was NOT run)
+Of the 18 reachable losses, the right letters are ALREADY BOXED in the saved record for 10 and lost afterwards (by
+ownership, by box counting, or by the unread-line gate): Brahms Flute 9, Oboe 9, Clarinet 9, Bassoon 13 `p` #1,
+Violin 21; Litolff Oboes 22, Clarinets 22, Bassoons 18, Viola 39, Flutes 40 (a 0.05 box only). No box for 8: the
+`s` of `sf` at Flutes 39, 41, 42, Bassoons 39, 42, Trumpets 43 (boxed `F`); the in-staff `p` at Oboes 32,
+Clarinets 32. Lesson (the lane): before asking for a second look, count what the first look already holds.
+BRAHMS BAR 9 (tile `out/print/2587-clarinet-bar9/` on `origin/lane-2.587`, print only; the manager looked): every
+woodwind staff has an `f` under its first chord and a `p` at its tied notes; on Flute, Oboe and Clarinet the bar
+holds two voices and the `p` stands ABOVE the staff beside the upper voice's notehead. The gap rule gives it to the
+staff above, so it is lost; the owner's bars have it on the staff below. This is the two-voice case the page facts
+call not built -> ROADMAP 2.590. The Clarinet 9 truth stands; no tile question arose (his bars answer it).
+NOT DONE in round 2: none of the three readers was run on a crop (the lane's ink counter shattered letters by
+taking out long horizontal runs); the same-ink box rule was not built (the record holds boxes, not ink; it needs
+the ink at GATHER). -> round 3, a fresh agent, the reader test alone.

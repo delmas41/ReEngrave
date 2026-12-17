@@ -1,0 +1,2 @@
+Brahms p1, system 0, bar 9. Print only, nothing drawn; left strip = the system's clefs and keys (Ob., Klar. (B), Fag.), right = bar 9.
+Question for the owner: the p printed just above the Klar. staff (above its tied notes) -- is it the clarinet's p, or the oboe's? (And the p above the Ob. staff: the oboe's or the flute's?)
