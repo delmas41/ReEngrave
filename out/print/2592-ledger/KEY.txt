@@ -1,0 +1,61 @@
+ROADMAP 2.592 -- print sheets of the one ledger (Litolff p2, p3; Brahms p1; today's main). PRINT ONLY.
+Each tile: the staff's own start (clef and key), a white gap, then the bar. ONE THIN RED BOX on each tile is OURS (this lane drew
+it to show where the lost or wrong mark is; how, per tile, below). Nothing else of ours is drawn. 'his answer' = his bar truth;
+'we wrote' = the written file ('' = nothing written). Hidden = nothing in our file marks that bar.
+
+=== SHEET 1-two-marks-at-one-place.png -- T1 (103 in the group; 12 tiles)
+ 1  Litolff p2 Clarinets bar 18, note beat 0.5 A3 -- his answer: A3; we wrote: Bb3; hidden. Box: head-sized window at its staff position, tightened to the ink [667, 753, 692, 771]. [ADJUDICATE / decided_wrong]
+ 2  Brahms p1 Violin bar 21, dynamic pp #0 -- his answer: pp; we wrote: ppp; hidden. Box: the box our reader (dynamicP) drew there [4590, 6431, 4646, 6482]. [ADJUDICATE / letters_miscounted]
+ 3  Litolff p2 Violin I bar 29, staccato extra staccato #0 -- his answer: none; we wrote: staccato; hidden. Box: the box our reader (augmentationDot) drew there [1991, 1499, 2000, 1504]. [GATHER / extra_from_other_ink]
+ 4  Brahms p1 Viola bar 15, word arco #0 -- his answer: arco; we wrote: nothing; hidden. Box: the box our direction_word reader drew there [1030, 6728, 1254, 6751]. [PAGE / no_box_ink_there]
+ 5  Litolff p2 Timpani bar 21, fermata extra fermata #1 -- his answer: none; we wrote: fermata; hidden. Box: the box our reader (fermataAbove) drew there [1030, 1243, 1077, 1268]. [GATHER / extra_from_other_ink]
+ 6  Litolff p2 Violin II bar 19, note beat 0 Eb5 -- his answer: Eb5; we wrote: F5; hidden. Box: head-sized window at its staff position, tightened to the ink [791, 1583, 816, 1602]. [ADJUDICATE / decided_wrong]
+ 7  Litolff p2 Clarinets bar 22, dynamic ff #0 -- his answer: ff; we wrote: fff; hidden. Box: the box our reader (dynamicF) drew there [1129, 763, 1170, 801]. [ADJUDICATE / letters_miscounted]
+ 8  Litolff p3 Violin I bar 75, staccato extra staccato #0 -- his answer: none; we wrote: staccato; hidden. Box: the box our reader (articStaccatoAbove) drew there [1758, 3001, 1764, 3007]. [GATHER / extra_from_other_ink]
+ 9  Litolff p2 Violin II bar 20, note beat 0 C5 -- his answer: C5; we wrote: nothing; hidden. Box: head-sized window at its staff position, tightened to the ink [896, 1599, 921, 1618]. [GATHER / one_box_two_marks]
+10  Litolff p2 Bassoons bar 39, dynamic sf #0 -- his answer: sf; we wrote: f; hidden. Box: the box our reader (dynamicF) drew there [1212, 2625, 1256, 2672]. [GATHER / letters_miscounted]
+11  Litolff p2 Violin I bar 36, note beat 0 D5 -- his answer: D5; we wrote: Eb5; hidden. Box: head-sized window at its staff position, tightened to the ink [781, 3122, 806, 3141]. [ADJUDICATE / decided_wrong]
+12  Litolff p2 Viola bar 39, dynamic sf #0 -- his answer: sf; we wrote: nothing; hidden. Box: the box our reader (dynamicS) drew there [1212, 3485, 1226, 3504]. [ADJUDICATE / letters_miscounted]
+
+=== SHEET 2-arc-not-tied-to-its-notes.png -- T3 (65 in the group; 12 tiles)
+ 1  Brahms p1 Violin bar 12, slur slur beat 1 -> bar 12 beat 2.5 -- his answer: slur bar 12 beat 1 -> bar 12 beat 2.5; we wrote: nothing; hidden. Box: the box our reader (tie) drew there [3869, 2746, 3963, 2765]. [GATHER / read_refused_at_gather]
+ 2  Brahms p1 Flute bar 14, tie beat 2 Db5 -- his answer: tied; we wrote: not tied; hidden. Box: the box our reader (slur) drew there [5344, 540, 5480, 567]. [GATHER / read_refused_at_gather]
+ 3  Brahms p1 Viola bar 17, slur slur beat 2.5 -> bar 18 beat 0.5 -- his answer: slur bar 17 beat 2.5 -> bar 18 beat 0.5; we wrote: nothing; hidden. Box: the box our reader (tie) drew there [2727, 6630, 2800, 6659]. [ADJUDICATE / kept_value_open]
+ 4  Brahms p1 Clarinet bar 14, tie beat 0 Eb4 -- his answer: tied; we wrote: not tied; hidden. Box: the box our arc_box reader drew there [4994, 1248, 5475, 1284]. [ADJUDICATE / decided_wrong]
+ 5  Brahms p1 Flute bar 18, slur extra slur beat 1.5 -> bar 18 beat 2 -- his answer: none; we wrote: slur bar 18 beat 1.5 -> bar 18 beat 2; hidden. Box: the box our reader (slur) drew there [3016, 4143, 3198, 4189]. [GATHER / extra_from_other_ink]
+ 6  Brahms p1 Bassoon bar 14, tie beat 0 E4 -- his answer: tied; we wrote: not tied; hidden. Box: the box our arc_box reader drew there [4994, 1248, 5475, 1284]. [ADJUDICATE / decided_wrong]
+ 7  Brahms p1 Bassoon bar 18, slur slur beat 2.5 -> bar 20 beat 2.5 -- his answer: slur bar 18 beat 2.5 -> bar 20 beat 2.5; we wrote: slur bar 18 beat 2.5 -> bar 21 beat 0; hidden. Box: the box our reader (tie) drew there [3339, 4833, 3419, 4861]. [ADJUDICATE / decided_wrong]
+ 8  Brahms p1 Violin bar 16, tie beat 2.5 C4 -- his answer: tied; we wrote: not tied; hidden. Box: the box our reader (slur) drew there [2070, 6375, 2147, 6432]. [ADJUDICATE / kept_value_open]
+ 9  Brahms p1 Violin bar 18, slur extra slur beat 1 -> bar 18 beat 1.5 -- his answer: none; we wrote: slur bar 18 beat 1 -> bar 18 beat 1.5; hidden. Box: the box our reader (slur) drew there [3030, 6349, 3205, 6388]. [GATHER / extra_from_other_ink]
+10  Brahms p1 Horn bar 22, tie beat 0 C5 -- his answer: tied; we wrote: not tied; hidden. Box: the box our reader (slur) drew there [5041, 5626, 5491, 5658]. [GATHER / read_refused_at_gather]
+11  Brahms p1 Viola bar 18, slur slur beat 1 -> bar 18 beat 2 -- his answer: slur bar 18 beat 1 -> bar 18 beat 2; we wrote: slur bar 18 beat 1 -> bar 18 beat 1.5; hidden. Box: the box our reader (slur) drew there [3019, 6472, 3218, 6516]. [ADJUDICATE / decided_wrong]
+12  Litolff p2 Oboes bar 44, tie beat 0 Eb5 -- his answer: tied; we wrote: not tied; hidden. Box: the box our reader (slur) drew there [1969, 2237, 2083, 2270]. [ADJUDICATE / decided_wrong]
+
+=== SHEET 3-time-of-the-bar.png -- T2 (47 in the group; 12 tiles)
+ 1  Brahms p1 Horn bar 22, note beat 0 E4 -- his answer: 3; we wrote: 2; hidden. Box: head-sized window at its staff position, tightened to the ink [5119, 5600, 5161, 5605]. [ADJUDICATE / decided_wrong]
+ 2  Litolff p3 Clarinets bar 67, rest beat 0 rest -- his answer: a rest; we wrote: nothing; hidden. Box: the box our rest reader drew there [813, 2555, 836, 2564]. [EXPORT / kept_not_written]
+ 3  Litolff p2 Viola bar 45, note beat 0 C3 -- his answer: C3; we wrote: a rest; hidden. Box: head-sized window at its staff position, tightened to the ink [2100, 3479, 2125, 3498]. [ADJUDICATE / decided_wrong]
+ 4  Brahms p1 Clarinet bar 10, rest beat 0 rest -- his answer: a rest; we wrote: nothing; marked. Box: the box our reader (rest8th) drew there [2545, 1129, 2577, 1182]. [EXPORT / written_at_other_beat]
+ 5  Brahms p1 Flute bar 11, note beat 0.5 Ab5 -- his answer: 1; we wrote: 0.5; marked. Box: head-sized window at its staff position, tightened to the ink [3169, 519, 3211, 549]. [ADJUDICATE / decided_wrong]
+ 6  Brahms p1 Oboe bar 11, rest beat 0.5 rest -- his answer: 0.5; we wrote: 1.0; marked. Box: the box our reader (rest8th) drew there [3177, 826, 3209, 875]. [ADJUDICATE / decided_wrong]
+ 7  Brahms p1 Bassoon bar 11, note beat 0 B3 -- his answer: B3; we wrote: a rest; marked. Box: head-sized window at its staff position, tightened to the ink [3064, 1329, 3105, 1359]. [ADJUDICATE / decided_wrong]
+ 8  Litolff p2 Oboes bar 21, rest beat 1 rest -- his answer: a rest; we wrote: nothing; marked. Box: the box our reader (restQuarter) drew there [1040, 553, 1058, 603]. [EXPORT / written_at_other_beat]
+ 9  Brahms p1 Viola bar 11, note beat 2.5 Ab3 -- his answer: 0.5; we wrote: 1; marked. Box: head-sized window at its staff position, tightened to the ink [3463, 3352, 3505, 3384]. [ADJUDICATE / decided_wrong]
+10  Litolff p2 Clarinets bar 32, rest beat 0 rest -- his answer: a rest; we wrote: nothing; marked. Box: the box our reader (rest8th) drew there [2365, 655, 2387, 685]. [EXPORT / written_at_other_beat]
+11  Brahms p1 Bassoon bar 12, note beat 1 B3 -- his answer: B3; we wrote: nothing; marked. Box: head-sized window at its staff position, tightened to the ink [3849, 1329, 3890, 1359]. [EXPORT / written_at_other_beat]
+12  Brahms p1 Horn bar 8, rest beat 0 rest -- his answer: a rest; we wrote: nothing; marked. Box: the box our reader (restQuarter) drew there [985, 2075, 1016, 2154]. [EXPORT / written_at_other_beat]
+
+=== SHEET 4-read-then-held-by-a-rule.png -- T5 (44 in the group; 12 tiles)
+ 1  Brahms p1 Violin bar 11, word arco #0 -- his answer: arco; we wrote: nothing; hidden. Box: the box our direction_word reader drew there [3162, 2849, 3313, 2958]. [EXPORT / kept_not_written]
+ 2  Litolff p3 Clarinets bar 55, note beat 0 Ab4 -- his answer: Ab4; we wrote: nothing; hidden. Box: head-sized window at its staff position, tightened to the ink [1538, 756, 1563, 774]. [EXPORT / kept_not_written]
+ 3  Litolff p2 Cello & Bass bar 21, fermata fermata #0 -- his answer: fermata; we wrote: nothing; hidden. Box: the box our reader (fermataAbove) drew there [1033, 1846, 1080, 1871]. [EXPORT / kept_not_written]
+ 4  Litolff p2 Bassoons bar 18, dynamic p #0 -- his answer: p; we wrote: nothing; hidden. Box: the box our reader (dynamicP) drew there [636, 775, 665, 806]. [ADJUDICATE / given_to_other_staff]
+ 5  Brahms p1 Cello bar 11, word espr #0 -- his answer: espr; we wrote: nothing; hidden. Box: the box our direction_word reader drew there [3175, 3500, 3307, 3537]. [EXPORT / kept_not_written]
+ 6  Brahms p1 Flute bar 12, note beat 1.5 B5 -- his answer: B5; we wrote: nothing; marked. Box: head-sized window at its staff position, tightened to the ink [3965, 506, 4006, 536]. [EXPORT / kept_value_open]
+ 7  Litolff p2 Horns bar 24, fermata fermata #0 -- his answer: fermata; we wrote: nothing; hidden. Box: the box our reader (fermataAbove) drew there [1305, 949, 1353, 975]. [EXPORT / kept_not_written]
+ 8  Litolff p2 Violin II bar 26, dynamic p #0 -- his answer: p; we wrote: nothing; hidden. Box: the box our dynamic_letter reader drew there [1548, 1683, 1585, 1713]. [EXPORT / kept_not_written]
+ 9  Brahms p1 Violin bar 15, word arco #0 -- his answer: arco; we wrote: nothing; hidden. Box: the box our direction_word reader drew there [1108, 6099, 1370, 6116]. [ADJUDICATE / given_to_other_staff]
+10  Brahms p1 Violin bar 12, note beat 1 F4 -- his answer: F4; we wrote: nothing; marked. Box: head-sized window at its staff position, tightened to the ink [3849, 3041, 3891, 3073]. [EXPORT / kept_value_open]
+11  Litolff p2 Trumpets bar 24, fermata fermata #0 -- his answer: fermata; we wrote: nothing; hidden. Box: the box our reader (fermataAbove) drew there [1307, 1103, 1350, 1128]. [EXPORT / kept_not_written]
+12  Brahms p1 Bassoon bar 13, dynamic p #1 -- his answer: p; we wrote: nothing; marked. Box: the box our reader (dynamicP) drew there [4686, 1215, 4753, 1266]. [ADJUDICATE / given_to_other_staff]
+

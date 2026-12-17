@@ -4,29 +4,29 @@ HIDDEN = nothing in the file marks it (plain in an unmarked bar); marked = in a 
 (1) LAST STAGE ALIVE x KIND -- every row; cell = total (hidden)
 stage               note         rest          tie         slur      dynamic         word      hairpin        other          all
 PAGE               4 (2)        7 (3)            -        1 (1)        2 (1)        7 (6)            -       17 (8)      38 (21)
-GATHER           34 (10)            -        4 (4)      10 (10)      16 (10)       12 (7)        6 (5)      10 (10)      92 (56)
-ADJUDICATE       60 (25)        9 (0)      20 (12)      30 (12)       10 (6)        2 (2)        7 (5)            -     138 (62)
+GATHER           34 (10)            -        4 (4)      11 (11)      16 (10)       12 (7)        6 (5)      10 (10)      93 (57)
+ADJUDICATE       60 (25)        9 (0)      20 (12)      29 (11)       10 (6)        2 (2)        7 (5)            -     137 (61)
 EXPORT            20 (1)       12 (1)            -            -        1 (1)        3 (3)            -        5 (5)      41 (11)
 DEPENDS          77 (13)            -      47 (19)       12 (5)            -            -        8 (1)        9 (7)     153 (45)
 TRUTH              5 (3)            -        1 (0)            -        1 (1)            -        3 (3)            -       10 (7)
 all             200 (54)       28 (4)      72 (35)      53 (28)      30 (19)      24 (18)      24 (14)      41 (30)    472 (202)
-of which WRITTEN WRONG (not lost): 146 (69 hidden); of the rest UNWRITTEN 326 (133 hidden)
-READ AT GATHER, THEN DROPPED OR TURNED WRONG LATER (first losses): 203 of 319 (64%); hidden 94. By stage where it went: {'EXPORT': 41, 'ADJUDICATE': 138, 'GATHER': 24}
+of which WRITTEN WRONG (not lost): 145 (68 hidden); of the rest UNWRITTEN 327 (134 hidden)
+READ AT GATHER, THEN DROPPED OR TURNED WRONG LATER (first losses): 203 of 319 (64%); hidden 94. By stage where it went: {'EXPORT': 41, 'ADJUDICATE': 137, 'GATHER': 25}
 NEVER READ AS ITSELF (first losses): 60 (hidden 34); extras written from other ink 46; truth slips 10
 
 (2) GROUPS BY (STAGE, REASON), pooled over kinds, largest first -- first losses only (the 153 that hang on another are a group of their own, last)
-  91 (hidden  39)  ADJUDICATE decided_wrong              read, and decided to the wrong value: a head a step off, a wrong accidental, a tie bound as a slur
-      kinds: note 59, slur 13, rest 9, tie 9, word 1
+  90 (hidden  38)  ADJUDICATE decided_wrong              read, and decided to the wrong value: a head a step off, a wrong accidental, a tie bound as a slur
+      kinds: note 59, slur 13, rest 9, tie 8, word 1
   46 (hidden  22)  GATHER     extra_from_other_ink       something written where nothing of its kind is printed: another mark's ink read as this kind
       kinds: note 18, dynamic 9, staccato 7, slur 7, word 2, trill 2, fermata 1
   28 (hidden  17)  PAGE       no_box_ink_there           printed, and no box or reader ever filed it
       kinds: slash 8, rest 7, note 4, word 3, dynamic 2, clef 1, slur 1, trill 1, rehearsal 1
   28 (hidden  11)  ADJUDICATE kept_value_open            an arc traced on the page, its binding to its notes left open (end unbound, system edge, a step between)
-      kinds: slur 17, tie 11
+      kinds: slur 16, tie 12
+  18 (hidden  15)  GATHER     read_refused_at_gather     seen by a reader and given up at GATHER (a word misread and refused, an arc never traced)
+      kinds: word 10, tie 4, slur 4
   17 (hidden   0)  EXPORT     written_at_other_beat      written, but at another beat of its bar: the bar's time slid
       kinds: rest 11, note 6
-  17 (hidden  14)  GATHER     read_refused_at_gather     seen by a reader and given up at GATHER (a word misread and refused, an arc never traced)
-      kinds: word 10, tie 4, slur 3
   16 (hidden   8)  GATHER     one_box_two_marks          a note with no box of its own: the box of the head beside it lies over its ink
       kinds: note 16
   12 (hidden   0)  EXPORT     kept_value_open            kept as a note to the end, its length left open, dropped when the bar is written
@@ -61,7 +61,7 @@ NEVER READ AS ITSELF (first losses): 60 (hidden 34); extras written from other i
  103 (hidden  51)  T1  TWO MARKS AT ONE PLACE: its ink is shared with, or boxed together with, another mark (touching heads, letters, a word, a hairpin on a slur)
       kinds: note 61, dynamic 23, staccato 7, hairpin 6, word 3, trill 2, fermata 1; stages: {'GATHER': 68, 'ADJUDICATE': 33, 'EXPORT': 1, 'PAGE': 1}
   65 (hidden  39)  T3  AN ARC NOT TIED TO ITS NOTES: traced, but its ends not bound, bound to other heads, or written as the other kind
-      kinds: slur 41, tie 24; stages: {'ADJUDICATE': 50, 'GATHER': 14, 'PAGE': 1}
+      kinds: slur 41, tie 24; stages: {'ADJUDICATE': 49, 'GATHER': 15, 'PAGE': 1}
   47 (hidden   6)  T2  TIME: written at another beat, a rest or length that moves the bar's time
       kinds: rest 28, note 19; stages: {'EXPORT': 18, 'ADJUDICATE': 22, 'PAGE': 7}
   44 (hidden  26)  T5  READ, THEN HELD OR REFUSED BY A RULE: a misread word refused, a value left open, a bar written red, given to the next staff
@@ -74,11 +74,11 @@ NEVER READ AS ITSELF (first losses): 60 (hidden 34); extras written from other i
 
 (3) LIKENESSES -- share of the LOST (first losses, truth slips out) against share of the RIGHT, same measure, same window
 likeness                                                                       lost        right   per kind (lost / right)
-L1 another kind's box over its place                                     77%  237/309   47% 1793/3840   note 58%/43%; rest 75%/23%; tie 92%/97%; slur 100%/99%; dynamic 90%/72%; word 83%/85%; hairpin 92%/86%; other 81%/90%
+L1 another kind's box over its place                                     77%  237/309   47% 1798/3840   note 58%/43%; rest 75%/23%; tie 92%/98%; slur 100%/99%; dynamic 90%/75%; word 83%/85%; hairpin 92%/86%; other 81%/90%
 L1b a refused box over its place                                         36%  110/309   15%  557/3840   note 29%/10%; rest 46%/18%; tie 54%/44%; slur 44%/33%; dynamic 34%/25%; word 12%/26%; hairpin 31%/27%; other 47%/41%
 L1d (notes) another head's box within one step of it (a second, a stacked pair)   42%   50/118   27%  741/2770   note 42%/27%
-L1e (marks) its own ink runs into another mark (ink_join.py; measured only where a box exists)   69%  101/146   58%  590/1022   rest 29%/51%; tie 75%/82%; slur 88%/93%; dynamic 76%/54%; word 57%/33%; hairpin 54%/25%; other 79%/26%
-L1c two or more boxes of its own kind there                              26%   79/309   17%  654/3840   note 7%/8%; rest 18%/6%; tie 83%/90%; slur 63%/76%; dynamic 45%/94%; word 0%/0%; hairpin 0%/0%; other 22%/38%
+L1e (marks) its own ink runs into another mark (ink_join.py; measured only where a box exists)   70%  102/146   58%  591/1022   rest 29%/51%; tie 75%/83%; slur 90%/94%; dynamic 76%/52%; word 57%/33%; hairpin 54%/25%; other 79%/26%
+L1c two or more boxes of its own kind there                              23%   70/309   16%  623/3840   note 7%/8%; rest 18%/6%; tie 71%/86%; slur 59%/73%; dynamic 31%/80%; word 0%/0%; hairpin 0%/0%; other 22%/38%
 L4 an extra of its kind at the same beat on a neighbouring staff          2%    5/309    0%    0/3840   note 3%/0%; rest 0%/0%; tie 0%/0%; slur 5%/0%; dynamic 0%/0%; word 0%/0%; hairpin 0%/0%; other 0%/0%
 L5 in a bar whose time slid (a note of the bar written at another beat)   10%   32/309    1%   55/3840   note 11%/1%; rest 32%/1%; tie 8%/3%; slur 5%/0%; dynamic 14%/2%; word 8%/0%; hairpin 0%/5%; other 0%/2%
 L6 a note inside the staff lines                                         55%   65/118   71% 1956/2770   note 55%/71%
@@ -87,6 +87,6 @@ L7b a wind or brass staff (two players on one staff)                     63%  19
     within 1.5 spaces of a barline                                        1%    4/309    3%  114/3840   note 3%/4%; rest 0%/0%; tie 0%/0%; slur 0%/0%; dynamic 0%/0%; word 0%/0%; hairpin 0%/0%; other 0%/8%
     no ink in the window (the place we look is empty)                     1%    4/309    1%   56/3840   note 2%/1%; rest 0%/5%; tie 0%/0%; slur 0%/0%; dynamic 3%/0%; word 0%/0%; hairpin 0%/0%; other 3%/0%
 
-HIDDEN by group (first losses): ADJUDICATE/decided_wrong 39 of 91; GATHER/extra_from_other_ink 22 of 46; PAGE/no_box_ink_there 17 of 28; ADJUDICATE/kept_value_open 11 of 28; GATHER/read_refused_at_gather 14 of 17; GATHER/one_box_two_marks 8 of 16; EXPORT/kept_not_written 11 of 11; TRUTH/truth_slip 7 of 10; PAGE/no_reader 4 of 10; GATHER/letters_miscounted 7 of 7; ADJUDICATE/kept_not_written 5 of 7; GATHER/no_box_ink_there 5 of 6; ADJUDICATE/letters_miscounted 3 of 4; ADJUDICATE/given_to_other_staff 3 of 4; ADJUDICATE/box_refused_as_other_mark 1 of 4; DEPENDS/lost_with_its_note 45 of 153
+HIDDEN by group (first losses): ADJUDICATE/decided_wrong 38 of 90; GATHER/extra_from_other_ink 22 of 46; PAGE/no_box_ink_there 17 of 28; ADJUDICATE/kept_value_open 11 of 28; GATHER/read_refused_at_gather 15 of 18; GATHER/one_box_two_marks 8 of 16; EXPORT/kept_not_written 11 of 11; TRUTH/truth_slip 7 of 10; PAGE/no_reader 4 of 10; GATHER/letters_miscounted 7 of 7; ADJUDICATE/kept_not_written 5 of 7; GATHER/no_box_ink_there 5 of 6; ADJUDICATE/letters_miscounted 3 of 4; ADJUDICATE/given_to_other_staff 3 of 4; ADJUDICATE/box_refused_as_other_mark 1 of 4; DEPENDS/lost_with_its_note 45 of 153
 
 SEEDS: 58 rows take another lane's per-item trace (2.587 dynamics, 2.588 words, 2.589 hairpins); the record trace gives the same reason for 30, the same 'was it read' answer for 46

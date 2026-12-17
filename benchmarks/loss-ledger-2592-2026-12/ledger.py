@@ -437,6 +437,11 @@ def trace_item(it, R, geo, W_rg, plate):
     yp, pos = geo.y_of_pitch(page, sys_, staff, pitch) if pitch else (None, None)
     win = window(kind, it, x, L, u, yp)
     own, other, readers = family_hits(R, page, kind, win)
+    if kind in ("tie", "slur", "hairpin", "dynamic", "word"):
+        here = "staff/%d/%d/%d" % (page, sys_, staff)
+        mine = lambda g: (R.live(g["subj"], "arc_owner") or R.live(g["subj"], "glyph_owner") or {}).get("value") in (here, None)
+        other = other + [g for g in own if not mine(g)]
+        own = [g for g in own if mine(g)]
     if kind == "note" and yp is not None:
         near = [g for g in own if abs((g["box"][1] + g["box"][3]) / 2 - yp) <= 0.35 * u]
         other = other + [g for g in own if g not in near]
@@ -462,6 +467,8 @@ def trace_item(it, R, geo, W_rg, plate):
         for r in R.runs.get(page, []):
             (ax, ay) = r["ends"][0][:2]
             (bx, by) = r["ends"][-1][:2]
+            if r.get("home") and r["home"] != "staff/%d/%d/%d" % (page, sys_, staff):
+                continue
             for ex_, ey_ in ((ax, ay), (bx, by)):
                 if x - 1.5 * u <= ex_ <= x + 3.0 * u and top - 4.5 * u <= ey_ <= bot + 4.5 * u:
                     cand.append(dict(status=r.get("status"), kind=r.get("kind"), why=r.get("why") or r.get("reason"), home=r.get("home"),
