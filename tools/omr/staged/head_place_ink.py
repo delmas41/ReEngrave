@@ -596,7 +596,16 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
         cent=[]
         for i,(s0,s1) in enumerate(seeds):
             c=None
-            if hollow and holes:
+            if hollow and OWN_HOLE:
+                # round 8: the head's OWN hole (the white its own ink ring encloses), never the holes a window around the box happens to hold;
+                # exactly one, or none is read (two holes of one head are never averaged)
+                # (a half hole -- half of an on-line head's hole, its other half unseen -- places nothing)
+                oh=[h for h in own_holes(ink,xa,xb,s0,s1,L,sp,pos_of,claimed=claimed) if not h['half']]
+                # and a hole that names no step the ink's own readings give this head is another head's (Litolff p3 Bassoons bar 67: the
+                # hole of an unboxed G3 below the box's Bb3) -- it orders nothing
+                if len(oh)==1 and any(abs(oh[0]['pos']-st)<0.5 for st in out['candidates'][i]):
+                    c=oh[0]['pos']; src='own hole across a line' if oh[0]['across_line'] else 'own hole'
+            elif hollow and holes:
                 hs_=[h for h in holes if pos_of(s0)-0.5<=h<=pos_of(s1)+0.5]
                 if hs_: c=float(np.mean(hs_)); src='hole'
             if c is None:
@@ -608,7 +617,180 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
                     mm=dict(zip(cs,out['candidate_margins'][i])); out['candidate_margins'][i]=[mm[st] for st in out['candidates'][i]]
             cent.append(None if c is None else (round(c,2),src))
         out['centres']=cent
+        if hollow and OWN_HOLE and OWN_HOLE_DECIDES:
+            # round 8: the head's own hole DECIDES a guessed hollow head where it names one of the ink's own candidates: a hole joined
+            # across a line is the head ON that line (the musician's reading), a whole hole not across a line is the head in its space.
+            # Every head of the column must be decided so, or none is (the column stays GUESSED, ordered as above).
+            dec=[]
+            for i,cc in enumerate(cent):
+                st=None
+                if cc is not None and cc[1].startswith('own hole'):
+                    v=cc[0]; st=int(round(v))
+                    if (cc[1]=='own hole across a line')!=(st%2==0) or abs(v-st)>OWN_HOLE_DECIDE_MAX or st not in out['candidates'][i]: st=None
+                dec.append(st)
+            if dec and all(d is not None for d in dec):
+                out['place']=dec; out['why']='own hole'; out['decided_by_own_hole']=True
     return out
+
+
+# ROADMAP 2.593 r8: THE HEAD'S OWN HOLE. A hollow head's hole is the white its OWN ink ring encloses -- found from the ink, never by scanning a
+# window: the box only says where to look. Cut-offs in the page's own staff spaces (sp) or its own staff-line thickness, measured locally.
+OWN_HOLE = True
+OWN_HOLE_DECIDES = True      # round 8: measured on every judged head, both plates: 0 go wrong (FINDINGS round 8)
+OWN_HOLE_DECIDE_MAX = 0.45   # the hole's centre within this many steps of the step it names (judged heads: at most 0.40)
+OWN_LOOK_SPACES = 1.0        # where to look: the head's rows and columns, padded this much (a hole leaking out of it is not enclosed)
+OWN_PAD_SPACES = 0.25        # a ring's ink is the head's when at least OWN_SHARE of it lies within the head's place padded this much
+OWN_SHARE = 0.5
+RING_OWN_SHARE = 0.8         # a hole is this head's when at least this share of the ink closing it (lines and stems aside) is the head's own
+HOLE_MIN_SPACES2 = 0.03      # a hole's least area, in square staff spaces (a speck of white in a blot is not a hole)
+HOLE_MAX_TALL = 1.0          # a hole is never taller than a head (a head is 1.15-1.31 sp on all three publishers)
+HOLE_MAX_WIDE = 1.6
+JOIN_X_SPACES = 0.5          # ...and the two halves lie within this much of each other across (a hollow head's hole is a TILTED oval)
+JOIN_MAX_TALL = 1.2          # a hole joined across a line is still one head's hole: never taller than a head (1.15-1.31 sp, all three publishers)
+HALF_HOLE_MAX = 0.57         # a hole shorter than this is HALF a hole (an on-line head's, its other half unseen): it places nothing.
+                             # Measured on the judged hollow heads: whole holes of heads in a space 0.62-0.97 sp, halves 0.13-0.52 sp
+JOIN_SLACK_LINES = 0.5       # two halves are one hole across a line when the ink between them is that line's own thickness, +- this share of it
+STEM_RUN_SPACES = 2.0        # a thin column of ink running on longer than this is a stem or a barline, not a ring
+
+
+def own_holes(ink, xa, xb, s0, s1, line_ys, sp, pos_of, claimed=None):
+    """ROADMAP 2.593 r8: the holes a hollow head's OWN ink ring encloses. `xa`..`xb`, `s0`..`s1`: where the box says to look (page px);
+    `line_ys`: the five staff lines AT this x. A hole is white enclosed by ink (it does not leak out of the look region). It is the head's
+    when the ink closing it -- the staff line's rows and any thin stroke (a stem) aside -- is the head's own ink: ink connected (lines and
+    stems aside) to a piece that lies mostly within the head's place. A neighbour's hole is closed by the neighbour's ring, not this one's.
+    Two such holes one above the other with exactly a staff line's own thickness of ink between them are ONE hole of a head ON that line
+    (the musician's reading). Returns [{'pos': step, 'rows': (top, bottom), 'across_line': bool, 'area': px}], top to bottom."""
+    from scipy import ndimage as _nd
+    H, W = ink.shape
+    pad = OWN_LOOK_SPACES * sp
+    r0 = max(0, int(s0 - pad)); r1 = min(H, int(np.ceil(s1 + pad))); c0 = max(0, int(xa - pad)); c1 = min(W, int(np.ceil(xb + pad)))
+    if r1 - r0 < 4 or c1 - c0 < 4:
+        return []
+    I = ink[r0:r1, c0:c1]
+    if claimed is not None:
+        I = set_aside(ink, claimed)[r0:r1, c0:c1]
+    # the staff line's own rows at this x, measured locally: rows near a line inked across most of the look region's outer columns
+    rows = np.arange(r0, r1)
+    outer = np.r_[0:max(1, int(0.3 * sp)), max(0, (c1 - c0) - int(0.3 * sp)):(c1 - c0)]
+    isline = np.zeros(len(rows), bool); thick = {}
+    for ly in line_ys:
+        near = np.abs(rows - ly) <= 0.3 * sp
+        band = near & (I[:, outer].mean(axis=1) >= 0.5)
+        if band.any():
+            isline |= band; thick[float(ly)] = int(band.sum())
+    # thin tall strokes (a stem, a barline): columns of a run longer than STEM_RUN_SPACES, in groups narrower than THIN_STROKE
+    tallc = np.zeros(c1 - c0, bool)
+    for j in range(c1 - c0):
+        col = ink[max(0, r0 - int(2 * sp)):min(H, r1 + int(2 * sp)), c0 + j]; best = run = 0
+        for v in col:
+            run = run + 1 if v else 0
+            best = max(best, run)
+        tallc[j] = best > STEM_RUN_SPACES * sp
+    j = 0
+    while j < len(tallc):
+        if tallc[j]:
+            k = j
+            while k + 1 < len(tallc) and tallc[k + 1]: k += 1
+            if k - j + 1 > THIN_STROKE * sp: tallc[j:k + 1] = False
+            j = k + 1
+        else:
+            j += 1
+    ring_ink = I.copy(); ring_ink[isline] = False; ring_ink[:, tallc] = False
+    lab, n = _nd.label(ring_ink, structure=np.ones((3, 3), bool))
+    if n == 0:
+        return []
+    p = OWN_PAD_SPACES * sp
+    inside = np.zeros_like(ring_ink)
+    inside[max(0, int(s0 - p) - r0):max(0, int(np.ceil(s1 + p)) - r0), max(0, int(xa - p) - c0):max(0, int(np.ceil(xb + p)) - c0)] = True
+    tot = _nd.sum(np.ones_like(lab), lab, index=np.arange(1, n + 1))
+    ins = _nd.sum(inside.astype(int), lab, index=np.arange(1, n + 1))
+    own = np.zeros(n + 1, bool); own[1:] = (ins / np.maximum(tot, 1)) >= OWN_SHARE
+    # the walls a hole may have: the head's own ink, the staff line's own rows and a thin stroke (a stem on a hollow head's side is one
+    # wall of its hole, round 2) -- another mark's ink is no wall, so white closed only by a neighbour's stem or head leaks out
+    # (the head's OWN stem only: a thin stroke within the head's columns; a neighbour's stem or a barline beside it is no wall)
+    ownc = tallc.copy(); ownc[:max(0, int(xa - 0.15 * sp) - c0)] = False; ownc[max(0, int(np.ceil(xb + 0.15 * sp)) - c0):] = False
+    walls = own[lab] | (I & isline[:, None]) | (I & ownc[None, :])
+    wl, wn = _nd.label(~walls)
+    edge = set(np.unique(np.r_[wl[0], wl[-1], wl[:, 0], wl[:, -1]]).tolist())
+    found = []
+    for k in range(1, wn + 1):
+        if k in edge:
+            continue
+        m = wl == k; area = int(m.sum())
+        if area < max(3, HOLE_MIN_SPACES2 * sp * sp):
+            continue
+        ry, rx = np.nonzero(m)
+        if ry.max() - ry.min() + 1 > HOLE_MAX_TALL * sp or rx.max() - rx.min() + 1 > HOLE_MAX_WIDE * sp:
+            continue
+        ring = _nd.binary_dilation(m, structure=np.ones((3, 3), bool)) & ring_ink
+        rl = lab[ring]
+        if not len(rl) or (own[rl].sum() / len(rl)) < RING_OWN_SHARE:
+            continue
+        found.append({'top': int(ry.min()) + r0, 'bottom': int(ry.max()) + r0, 'x0': int(rx.min()) + c0, 'x1': int(rx.max()) + c0, 'area': area,
+                      'rings': {int(np.bincount(rl[own[rl]]).argmax())}})
+    found.sort(key=lambda h: h['top'])
+    # FIRST the halves across a line: a piece above a staff line and a piece below it with exactly the line's own thickness of ink between
+    # them, close across (a hollow head's hole is a TILTED oval), and no taller together than a head, are ONE hole of a head ON that line
+    used = set(); out = []
+    for i, a in enumerate(found):
+        if i in used:
+            continue
+        a = dict(a, across_line=False)
+        for j in range(i + 1, len(found)):
+            h = found[j]
+            if j in used:
+                continue
+            gap = h['top'] - a['bottom'] - 1
+            lys = [ly for ly in thick if a['bottom'] < ly < h['top']]
+            if (len(lys) == 1 and max(a['x0'], h['x0']) - min(a['x1'], h['x1']) <= JOIN_X_SPACES * sp
+                    and all(isline[y - r0] for y in range(a['bottom'] + 1, h['top']))
+                    and abs(gap - thick[lys[0]]) <= max(1.0, JOIN_SLACK_LINES * thick[lys[0]])
+                    and h['bottom'] - a['top'] + 1 <= JOIN_MAX_TALL * sp):          # one head's hole, not two heads' holes either side
+                a.update(bottom=h['bottom'], x0=min(a['x0'], h['x0']), x1=max(a['x1'], h['x1']), area=a['area'] + h['area'], across_line=True,
+                         line=lys[0], rings=a['rings'] | h['rings'], halves=((a['top'], a['bottom']), (h['top'], h['bottom'])))
+                used.add(j)
+                break
+        out.append(a)
+    # THEN two pieces left over, closed by the same ring with NO staff line between them: one hole, pinched (two heads of one column are
+    # never in one space or on one line, so one stretch of the staff holds one head's hole) -- no taller together than a hole, close across
+    same = []
+    for h in out:
+        if not h['across_line']:
+            for a in same:
+                if a['across_line']:
+                    continue
+                t_, b_ = min(a['top'], h['top']), max(a['bottom'], h['bottom'])
+                if (a['rings'] & h['rings'] and not any(t_ < ly < b_ for ly in line_ys) and b_ - t_ + 1 <= HOLE_MAX_TALL * sp
+                        and max(a['x0'], h['x0']) - min(a['x1'], h['x1']) <= JOIN_X_SPACES * sp):
+                    a.update(top=t_, bottom=b_, x0=min(a['x0'], h['x0']), x1=max(a['x1'], h['x1']), area=a['area'] + h['area'],
+                             rings=a['rings'] | h['rings'])
+                    break
+            else:
+                same.append(dict(h))
+        else:
+            same.append(dict(h))
+    out = sorted(same, key=lambda h: h['top'])
+    # where the head's place holds holes of more than one ring, the head's ring is the piece of ink most within its place: only the holes
+    # THAT ring closes are its own (each hole belongs to the ring that closes it; a neighbour's hole is never this head's)
+    if len(out) > 1:
+        core = np.zeros_like(ring_ink)
+        core[max(0, int(s0) - r0):max(0, int(np.ceil(s1)) - r0), max(0, int(xa) - c0):max(0, int(np.ceil(xb)) - c0)] = True
+        cnt = np.bincount(lab[core & own[lab]], minlength=n + 1); cnt[0] = 0
+        if cnt.any():
+            mine = int(cnt.argmax())
+            out = [h for h in out if mine in h['rings']]
+    def _touches(h):
+        # a hole not joined across a line whose white runs right up to a staff line's own rows (the row next to it is the line): half of
+        # an on-line head's hole whose other half was not seen, OR a hole in a space that fills its space -- it cannot tell which
+        if h['across_line']:
+            return False
+        for y in (h['top'] - 1, h['bottom'] + 1):
+            if r0 <= y < r1 and isline[y - r0]:
+                return True
+        return False
+    return [{'pos': float(pos_of((h['top'] + h['bottom']) / 2.0)), 'rows': (h['top'], h['bottom']), 'across_line': h['across_line'],
+             'touches_line': _touches(h), 'half': (not h['across_line']) and (h['bottom'] - h['top'] + 1) < HALF_HOLE_MAX * sp,
+             'area': h['area'], 'halves': h.get('halves')} for h in out]
 
 
 def _centroid(loc, ya, xa, s0, s1, isline, sp, pos_of, ink=None):

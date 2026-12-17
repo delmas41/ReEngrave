@@ -269,3 +269,63 @@ class DotBoxedAsAHead(unittest.TestCase):
         b = m["dot_box"]
         blank = np.zeros_like(ink)
         self.assertIsNone(H.dot_place(blank, b, m["staff_lines"], m["sp"]))
+
+
+class OwnHoleR8(unittest.TestCase):
+    """r8, real pixels (Litolff pp2-3, heads Sean judged): a hollow head's hole is the white ITS OWN ring encloses, grown from its ink -- never a
+    window's mean. A line through the hole leaves two halves of ONE hole of a head on that line; a head in a space whose hole touches a line is
+    never read on the line. Where the hole is whole and names one step the ink allows, it DECIDES (`OWN_HOLE_DECIDES`)."""
+
+    def _own(self, name):
+        ink, m = _case(name)
+        boxes = [h["box"] for h in m["heads"]]
+        sp = m["sp"]
+        xa = min(b[0] for b in boxes); xb = max(b[2] for b in boxes)
+        L = H.local_lines(ink, m["staff_lines"], sp, (xa + xb) / 2.0)
+        gap = (L[4] - L[0]) / 8.0
+        return [H.own_holes(ink, xa, xb, b[1], b[3], L, sp, lambda y: (y - L[0]) / gap) for b in boxes], m
+
+    def test_a_line_through_the_hole_joins_its_halves_on_that_line(self):
+        for name in ("r8_bassoons48", "r8_violin1_36", "r8_viola36"):
+            (oh,), m = self._own(name)
+            whole = [h for h in oh if not h["half"]]
+            self.assertEqual(len(whole), 1, name)
+            self.assertTrue(whole[0]["across_line"], name)
+            self.assertEqual(int(round(whole[0]["pos"])), m["truth"][0], name)
+
+    def test_a_space_head_whose_hole_touches_a_line_stays_in_its_space(self):
+        for name in ("r8_space_hole_touches_line", "r8_two_heads_either_side", "r8_clarinets46", "r8_horns54"):
+            holes, m = self._own(name)
+            for oh, t in zip(holes, m["truth"]):
+                whole = [h for h in oh if not h["half"]]
+                self.assertEqual(len(whole), 1, name)
+                self.assertFalse(whole[0]["across_line"], name)
+                self.assertTrue(whole[0]["touches_line"], name)
+                self.assertEqual(int(round(whole[0]["pos"])), t, name)
+
+    def test_the_own_hole_decides_the_judged_heads(self):
+        for name in ("r8_clarinets46", "r8_bassoons48", "r8_horns54", "r8_violin1_36", "r8_viola36", "r8_two_heads_either_side"):
+            r, m, _ = _read(name)
+            self.assertEqual(r["place"], m["truth"], name)
+            self.assertEqual(r["why"], "own hole", name)
+
+    def test_a_hole_naming_no_step_the_ink_allows_orders_nothing(self):
+        # Bassoons bar 67: the box holds the Bb3; the hole below it is an unboxed G3's -- it is never this head's place
+        r, _m, _ = _read("r8_bassoons67")
+        self.assertIsNone(r["place"])
+        self.assertNotIn("own hole", [c[1] for c in (r.get("centres") or ())])
+
+    def test_blank_paper_has_no_hole(self):
+        ink, m = _case("r8_bassoons48")
+        b = m["heads"][0]["box"]
+        self.assertEqual(H.own_holes(np.zeros_like(ink), b[0], b[2], b[1], b[3], m["staff_lines"], m["sp"], lambda y: y), [])
+
+    def test_off_the_hole_does_not_decide(self):
+        old = H.OWN_HOLE_DECIDES
+        H.OWN_HOLE_DECIDES = False
+        try:
+            r, _m, _ = _read("r8_bassoons48")
+            self.assertNotEqual(r.get("why"), "own hole")
+        finally:
+            H.OWN_HOLE_DECIDES = old
+

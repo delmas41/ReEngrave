@@ -935,6 +935,24 @@ def _unread_marks_suffix(ev: Dict[str, Any], counters: Optional[Dict[str, int]])
     return _red_words_markup(arc + spot)
 
 
+def _tweak_first(text: str, ch: str) -> str:
+    """ROADMAP 2.593 r8: `-\\tweak color #guessedColor` before the first `ch` (`~` a tie, `(` a slur start) the legacy text writes as a
+    post-event -- outside any `{...}` markup and any quoted text, never an escaped `\\(`. The text unchanged where there is none."""
+    depth, quoted = 0, False
+    for i, c in enumerate(text):
+        if c == '"' and (i == 0 or text[i - 1] != "\\"):
+            quoted = not quoted
+        elif quoted:
+            continue
+        elif c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+        elif c == ch and depth == 0 and (i == 0 or text[i - 1] != "\\"):
+            return text[:i] + "-\\tweak color #guessedColor " + text[i:]
+    return text
+
+
 def _lily_event_marked(ev: Dict[str, Any], wedges: Dict[int, str],
                        dyns: Optional[Dict[int, str]] = None,
                        counters: Optional[Dict[str, int]] = None,
@@ -944,6 +962,14 @@ def _lily_event_marked(ev: Dict[str, Any], wedges: Dict[int, str],
     if ev.get("kind") in SX._NOT_A_PRINTED_MARK:
         return text
     blue = ""
+    if not plain:
+        # ROADMAP 2.593 r8: a tie or slur whose kind follows a guessed note is DRAWN blue (a LilyPond tie or slur is one object, coloured at its
+        # start): `-\tweak color` on the first `~` / `(` the legacy text wrote after the note
+        kinds = {k_ for h in (ev.get("noteheads") or ()) for k_, role_, _r in SX.arc_guess_ends(h.get("guess")) if role_ == "start"}
+        if "tie" in kinds:
+            text = _tweak_first(text, "~")
+        if "slur" in kinds:
+            text = _tweak_first(text, "(")
     if any(SX.arc_guess_starts(h.get("guess")) for h in (ev.get("noteheads") or ())):
         # ROADMAP 2.593 r7: the MusicXML's blue words at the first note of an arc whose kind follows a guessed note (the notes are blue as guesses)
         from . import head_place_ink as _HPI

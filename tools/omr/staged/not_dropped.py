@@ -299,11 +299,25 @@ def event_has_arc(ev: Dict[str, Any], role: str, head: Optional[Dict[str, Any]] 
     return any(h.get(key) for h in heads)
 
 
+def arcs_on_side(ev: Dict[str, Any], role: str, head: Dict[str, Any]) -> int:
+    """How many arcs the written event carries on the side `role`: its slurs on that side, and the head's tie on that side."""
+    n = sum(1 for _n, kind in (ev.get("slur_states") or ()) if kind == role or kind == "continue")
+    return n + (1 if head.get("tied_to_next" if role == "start" else "tied_from_prev") else 0)
+
+
 def open_arc_words(ev: Dict[str, Any]) -> List[str]:
-    """RULE 2 at the render: the red words held for this event, each written only where the event (slur) and its head (tie) carry no arc on that side."""
+    """RULE 2 at the render: the red words held for this event, each written only where the event (slur) and its head (tie) carry no arc on that side.
+    ROADMAP 2.593 r8 (`OMR_OPEN_ARC_CHORD_MEMBERS`, built OFF): an arc the note carries is the OPEN arc only where it is not another run's -- where
+    every arc on that side is a run the page wrote at this note (`head["arc_runs_written"][role]`), the open arc is still missing and its words
+    stay (Litolff p3 Bassoons bar 67: the written tie to bar 68 hid the open slur of the unboxed G3, and the bar was left with no mark)."""
     out: List[str] = []
     for h in ev.get("noteheads") or ():
         for word, role in (h.get("open_arc_words") or ()):
-            if word not in out and not event_has_arc(ev, role, h):
+            if word in out:
+                continue
+            if open_arc_chord_members_enabled():
+                if arcs_on_side(ev, role, h) <= int((h.get("arc_runs_written") or {}).get(role, 0)):
+                    out.append(word)
+            elif not event_has_arc(ev, role, h):
                 out.append(word)
     return out

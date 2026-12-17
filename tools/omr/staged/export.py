@@ -740,6 +740,28 @@ def arc_guess_kinds(guess: Optional[Dict[str, Any]]) -> List[str]:
     return out
 
 
+def arc_guess_ends(guess: Optional[Dict[str, Any]]) -> List[Tuple[str, str, str]]:
+    """ROADMAP 2.593 r8: every arc end on this note whose kind follows a guessed head, `(kind, role, run)` -- the elements drawn blue, each
+    named by its run so the `<tied>`/`<slur>` element itself carries the guess (`arc_guess_element_id`)."""
+    if not guess:
+        return []
+    out: List[Tuple[str, str, str]] = []
+    for g in [guess] + [x for x in (guess.get("also") or ()) if isinstance(x, dict)]:
+        if g.get("quantity") == Q.ARC_KIND:
+            for a in g.get("arcs") or [g]:
+                k = (a.get("chosen") or {}).get("value")
+                e = (k, str(a.get("role")), str(a.get("run")))
+                if k in ("tie", "slur") and e not in out:
+                    out.append(e)
+    return out
+
+
+def arc_guess_element_id(run: str, role: str) -> str:
+    """ROADMAP 2.593 r8: the `id=` a guessed tie or slur element carries -- its run and side, so a reader goes from the element to its guess
+    (the `reengrave:guessed` record on the note names the same run and role). Unique: a run has one start and one stop."""
+    return "rg-arc-guess-%s-%s" % (re.sub(r"[^A-Za-z0-9_.-]", "", run), role)
+
+
 def arc_guess_starts(guess: Optional[Dict[str, Any]]) -> bool:
     """ROADMAP 2.593 r7: this note STARTS an arc whose kind follows a guessed head (its reason words are written once, at the start)."""
     if not guess:
@@ -903,10 +925,13 @@ def mark_guessed_note_xml(xml: str, guess: Optional[Dict[str, Any]]) -> str:
         return xml
     ind = m.group(1)
     xml = xml.replace("<note>", f'<note color="{GUESS_COLOR}">', 1)
-    for k_ in arc_guess_kinds(guess):
-        # ROADMAP 2.593 r7: the tie or slur whose kind follows a guessed head is drawn blue too
-        tag = "<tied " if k_ == "tie" else "<slur "
-        xml = xml.replace(tag, f'{tag}color="{GUESS_COLOR}" ')
+    for k_, role_, run_ in arc_guess_ends(guess):
+        # ROADMAP 2.593 r7/r8: the tie or slur whose kind follows a guessed head is drawn blue, and the ELEMENT itself carries the guess: its
+        # colour, and an id naming its run and side (the same run and role the `reengrave:guessed` record lists). Only that arc's own element:
+        # the first not yet marked of its kind on its side -- another tie or slur on the note keeps its own colour.
+        tag = "tied" if k_ == "tie" else "slur"
+        pat = re.compile(r'<%s (?![^>]*\bcolor=)([^>]*\btype="%s")' % (tag, role_))
+        xml = pat.sub(lambda m_: '<%s color="%s" id="%s" %s' % (tag, GUESS_COLOR, arc_guess_element_id(run_, role_), m_.group(1)), xml, count=1)
     if "</notations>" in xml:
         return xml.replace("</notations>",
                            f"  {carrier}\n{ind}  </notations>", 1)
@@ -4780,7 +4805,8 @@ def _register_unread_kind_runs(measures: Sequence[Dict[str, Any]], runs: Sequenc
                            "det": index[s_ if s_ in index else t_], "missing": t_ if s_ in index else s_})
 
 
-def _mark_open_runs(measures: Sequence[Dict[str, Any]], runs: Sequence[Dict[str, Any]], counters: Dict[str, int]) -> None:
+def _mark_open_runs(measures: Sequence[Dict[str, Any]], runs: Sequence[Dict[str, Any]], counters: Dict[str, int],
+                    written: Sequence[Dict[str, Any]] = ()) -> None:
     """ROADMAP 2.594 rule 2 (`OMR_NOT_DROPPED_ARC_OPEN_MARKED`, default ON since 2026-12-17; `not_dropped` states the rule): the note each open run is marked on holds the
     existing red words `arc: tie or slur unread`; the renderer writes them only where that note's event carries no slur and no tie on the arc's side."""
     index: Dict[str, Dict[str, Any]] = {}
@@ -4789,6 +4815,14 @@ def _mark_open_runs(measures: Sequence[Dict[str, Any]], runs: Sequence[Dict[str,
             key = det.get("glyph")
             if key and det.get("category") == "notehead" and not det.get("unison_twin"):
                 index.setdefault(str(key), det)
+    if _not_dropped.open_arc_chord_members_enabled():
+        # ROADMAP 2.593 r8: the runs the page WROTE at each note, per side -- an arc the note carries is one of them before it is the open one
+        for w_ in written:
+            for g_, role_ in ((w_.get("start"), "start"), (w_.get("stop"), "stop")):
+                det = index.get(str(g_)) if g_ else None
+                if det is not None:
+                    det.setdefault("arc_runs_written", {})
+                    det["arc_runs_written"][role_] = det["arc_runs_written"].get(role_, 0) + 1
     for r_ in runs:
         # ROADMAP 2.594 r3 (`OMR_NOT_DROPPED_ARC_BOTH_NOTES`, default ON since 2026-12-17): every note the run names, not only the first
         gots = _not_dropped.open_run_notes(r_) if _not_dropped.arc_both_notes_enabled() else [g_ for g_ in [_not_dropped.open_run_note(r_)] if g_]
@@ -5472,7 +5506,8 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
             continue
         _register_unread_kind_runs(measures, unread_runs, halves)
         if open_runs:
-            _mark_open_runs(measures, open_runs, counters)
+            _mark_open_runs(measures, open_runs, counters,
+                            written=[r_ for r_ in (pa_plan["runs"] if pa_plan is not None else ()) if r_.get("status") == "written"])
         voice_of = _voice_of_notehead(rec, part)
         # ⚠️ An arc is drawn to a note's STEM, not to its head. See
         # `_stem_probes`: this is the `_beam_levels` fault one family over,

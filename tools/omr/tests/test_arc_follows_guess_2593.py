@@ -65,7 +65,8 @@ class ArcFollowsGuessedHead(unittest.TestCase):
                '        <notations>\n          <tied type="start"/>\n        </notations>\n      </note>')
         out = E.mark_guessed_note_xml(xml, g)
         self.assertIn('<note color="%s">' % E.GUESS_COLOR, out)
-        self.assertIn('<tied color="%s" type="start"/>' % E.GUESS_COLOR, out)
+        # r8: the ELEMENT carries the guess -- its colour and an id naming the run and side the note's guess record lists
+        self.assertIn('<tied color="%s" id="%s" type="start"/>' % (E.GUESS_COLOR, E.arc_guess_element_id("obs:098957", "start")), out)
         self.assertIn("arc_kind_follows_guessed_head", out)
 
     def test_candidates_agreeing_stay_plain(self):
@@ -84,6 +85,53 @@ class ArcFollowsGuessedHead(unittest.TestCase):
         os.environ[H.ARC_FOLLOWS_GUESS_ENV] = "0"
         E._ARC_GUESS_INDEX.clear()
         self.assertIsNone(E.arc_follows_guess_of(_Rec([FOLLOWS]), "glyph/3/0/3/3/7"))
+
+
+class GuessedArcElementR8(unittest.TestCase):
+    """r8: the guessed arc ELEMENT carries the guess (colour + id to its record), only its own element is coloured, LilyPond draws it blue,
+    and an open arc's red words stay where the arc the note carries is another run the page wrote (Litolff p3 Bassoons bar 67)."""
+
+    G = {"quantity": Q.ARC_KIND, "chosen": {"value": "tie"}, "candidates": [{"value": "tie"}, {"value": "slur"}], "role": "start",
+         "run": "obs:098962", "rule": "arc_kind_follows_guessed_head"}
+
+    def test_only_the_guessed_arc_element_is_blue(self):
+        xml = ('      <note>\n        <pitch><step>A</step><alter>-1</alter><octave>3</octave></pitch>\n        <notations>\n'
+               '          <slur number="1" type="stop"/>\n          <tied type="start"/>\n        </notations>\n      </note>')
+        out = E.mark_guessed_note_xml(xml, self.G)
+        self.assertIn('<tied color="%s" id="rg-arc-guess-obs098962-start" type="start"/>' % E.GUESS_COLOR, out)
+        self.assertIn('<slur number="1" type="stop"/>', out)                        # another arc on the note keeps its own colour
+        self.assertIn('"run":"obs:098962"', out)                                     # the id names the run its record carries
+
+    def test_lilypond_draws_the_guessed_tie_and_slur_blue(self):
+        from tools.omr.staged import lilypond as LY
+        self.assertEqual(LY._tweak_first("aes2~", "~"), "aes2-\\tweak color #guessedColor ~")
+        self.assertEqual(LY._tweak_first("c4.\\p(", "("), "c4.\\p-\\tweak color #guessedColor (")
+        self.assertEqual(LY._tweak_first('c4^\\markup { "a (b)" }', "("), 'c4^\\markup { "a (b)" }')   # never inside a markup
+        self.assertEqual(LY._tweak_first("c4\\(", "("), "c4\\(")                                       # never a phrasing slur's escape
+
+    def _words(self, on, written):
+        from tools.omr.staged import not_dropped as N
+        head = {"glyph": "glyph/3/1/2/2/9", "tied_to_next": True, "open_arc_words": [("arc: tie or slur unread", "start")]}
+        if written:
+            head["arc_runs_written"] = {"start": 1}
+        old = os.environ.get(N.OPEN_ARC_CHORD_MEMBERS_ENV)
+        os.environ[N.OPEN_ARC_CHORD_MEMBERS_ENV] = "1" if on else "0"
+        try:
+            return N.open_arc_words({"noteheads": [head], "slur_states": []})
+        finally:
+            if old is None:
+                os.environ.pop(N.OPEN_ARC_CHORD_MEMBERS_ENV, None)
+            else:
+                os.environ[N.OPEN_ARC_CHORD_MEMBERS_ENV] = old
+
+    def test_bassoons_67_the_written_tie_does_not_hide_the_open_arc(self):
+        self.assertEqual(self._words(True, True), ["arc: tie or slur unread"])
+
+    def test_a_tie_that_is_no_written_run_still_hides_it(self):
+        self.assertEqual(self._words(True, False), [])
+
+    def test_off_unchanged(self):
+        self.assertEqual(self._words(False, True), [])
 
 
 if __name__ == "__main__":

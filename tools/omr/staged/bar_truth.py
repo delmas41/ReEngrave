@@ -50,6 +50,9 @@ NATURALS_PATH = ROOT / "benchmarks" / "brahms-pitch-moved-2026-12" / "answers.js
 SESSION_BRANCH = "origin/claude/bar-truth-2448-e2cf67"
 BLUE = "#1F6FEB"
 RED = "#D00000"
+#: ROADMAP 2.593 r8: OUR OWN reason words, drawn blue beside a guess -- a flag of ours, never a word of the page, so never scored as a mark
+#: (`head_place_ink.ARC_FOLLOWS_GUESS_WORD`, spelled here so the scorer reads no pipeline module).
+OUR_BLUE_REASON_WORDS = frozenset({"tie or slur: follows a guessed note"})
 EDITION_OF = {"litolff": "imslp984073", "brahms": "imslp317803"}
 PLATE_OF_EDITION = {v: k for k, v in EDITION_OF.items()}
 
@@ -259,6 +262,8 @@ def written_events(m: ET.Element, legacy_chord_tie: bool = False, divisions: Opt
                    natural=False, flag=fl)
         if not legacy_chord_tie:
             pit["tie"] = tie
+        if any(flag_of(a) == "blue" and a.get("type") == "start" for a in el.findall("notations/tied") + el.findall("notations/slur")):
+            pit["arc_blue"] = True          # ROADMAP 2.593 r8: the note STARTS a tie or slur the file wrote GUESSED
         last = voices.get(v) and voices[v][-1]
         if el.find("chord") is not None and last:
             if last.get("hidden"):      # a visible head on an invisible one's time: it takes that time
@@ -327,6 +332,8 @@ def slur_ends_of(m: ET.Element, divisions: Optional[int] = None) -> List[dict]:
                 if sl.get("type") in ("start", "stop"):
                     out.append(dict(type=sl.get("type"), number=sl.get("number") or "1", t=round(on, 4), voice=v,
                                     pitch=pname(p.findtext("step"), int(p.findtext("octave")), int(float(p.findtext("alter") or 0)))))
+                    if flag_of(sl) == "blue":
+                        out[-1]["blue"] = True          # ROADMAP 2.593 r8: the file wrote this slur GUESSED (the element's own colour)
         if not chord or r is not None:
             last_on[v] = vt.get(v, 0.0)
             vt[v] = vt.get(v, 0.0) + q
@@ -485,6 +492,8 @@ def part_marks(part: ET.Element) -> List[List[str]]:
                     if col == BLUE.upper() and txt.lower().startswith("dyn"):
                         ks.append("dyn?")
                         continue
+                    if col == BLUE.upper() and txt in OUR_BLUE_REASON_WORDS:
+                        continue
                     if txt and not norm_mark(txt):
                         ks.append(txt)
                 for rh in el.findall("direction-type/rehearsal"):
@@ -534,6 +543,8 @@ def part_mark_flags(part: ET.Element) -> List[Dict[str, str]]:
                 if (w.get("color") or "").upper() != BLUE.upper():
                     continue
                 txt = (w.text or "").strip()
+                if txt in OUR_BLUE_REASON_WORDS:
+                    continue
                 if txt.lower().startswith("dyn"):
                     fl["dyn?"] = "blue"
                 elif txt:
@@ -764,6 +775,10 @@ def score_bar(truth: List[List[dict]], got: List[List[dict]], page: int, pl: dic
         longest[t] = max(longest.get(t, 0), q)
     gn, gr = _items_of(got)
     gn_left, gr_left = list(gn), list(gr)
+    # ROADMAP 2.593 r8: the written notes (onset, pitch) that start a tie or slur the file wrote GUESSED: a truth tie on such a note that the
+    # file did not write as a tie is seen BLUE (the file wrote a guessed arc there), never hidden
+    arc_blue = {(round(t_, 4), pname(p_["step"], p_["octave"], p_["alter"])) for v_ in got for t_, e_ in zip(onsets(v_), v_)
+                if not e_["rest"] for p_ in e_["pitches"] if p_.get("arc_blue")}
     n0 = len(out)
 
     def add(kind, sub, verdict, flag, tru, gt, t=None, **kw):
@@ -810,7 +825,8 @@ def score_bar(truth: List[List[dict]], got: List[List[dict]], page: int, pl: dic
             else:
                 add("value", sub, "wrong", g[5], "%g" % q, "%g" % g[2], t)
             if tie or g[3]:
-                add("tie", sub, "right" if tie == g[3] else "wrong", g[5], "tied" if tie else "not tied", "tied" if g[3] else "not tied", t)
+                add("tie", sub, "right" if tie == g[3] else "wrong", "blue" if (tie != g[3] and (g[0], g[1]) in arc_blue) else g[5],
+                    "tied" if tie else "not tied", "tied" if g[3] else "not tied", t)
             if sl:
                 ts, ws = int(sl), int(g[4] or 0)      # strokes: Sean's `*` count against the file's `<tremolo>`
                 add("slash", sub, "right" if ws == ts else "wrong" if ws else "unread", g[5] if ws else None,
@@ -828,7 +844,7 @@ def score_bar(truth: List[List[dict]], got: List[List[dict]], page: int, pl: dic
                 add("pitch", sub, "unread", None, p, "", t)
                 add("value", sub, "unread", None, "%g" % q, "", t)
         if tie:
-            add("tie", sub, "unread", None, "tied", "", t)
+            add("tie", sub, "unread", "blue" if (g is not None and (g[0], g[1]) in arc_blue) else None, "tied", "", t)
         if sl:
             add("slash", sub, "unread", None, "slash", "", t)
     for (t, q) in [(x[0], x[1]) for x in tr]:
@@ -1176,9 +1192,12 @@ def _written_slurs(chain: List[dict], wbars: List[Optional[dict]]) -> List[dict]
             ev.append((pos, e["t"], 0 if e["type"] == "stop" else 1, n, e))
     ev.sort(key=lambda x: x[:4])
     open_: Dict[str, tuple] = {}
+    blue: set = set()          # ROADMAP 2.593 r8: ends (as tuples) the file drew blue; a slur is blue where either end is
     out: List[dict] = []
     for pos, t, _o, _n, e in ev:
         end = (pos, t, e.get("pitch"))
+        if e.get("blue"):
+            blue.add(end)
         if e["type"] == "start":
             if e["number"] in open_:
                 out.append(dict(start=open_.pop(e["number"]), stop=None))
@@ -1188,6 +1207,10 @@ def _written_slurs(chain: List[dict], wbars: List[Optional[dict]]) -> List[dict]
         else:
             out.append(dict(start=None, stop=end))
     out.extend(dict(start=s, stop=None) for s in open_.values())
+    if blue:
+        for ws in out:
+            if ws["start"] in blue or ws["stop"] in blue:
+                ws["blue"] = True
     return out
 
 
@@ -1282,14 +1305,16 @@ def score_slurs(truth: Dict[Tuple[str, int], List[dict]], w: "Written", plate: s
             f = lambda x: "bar %s beat %g" % (chain[x[0]]["place"]["bar"], x[1]) if x else "no end"      # noqa: E731
             return "%s -> %s" % (f(s) if s else "no start", f(e))
 
-        def make(b, sub, verdict, truth_s, got_s, red_bars, t, **kw):
+        def make(b, sub, verdict, truth_s, got_s, red_bars, t, blue=False, **kw):
             p = b["place"]
             k = (b["page"], p["system"], p["staff"], p["cell"], sub)
             dup[k] += 1
-            it = _item("slur", b["page"], p, sub if dup[k] == 1 else "%s #%d" % (sub, dup[k]), verdict, "plain" if verdict != "unread" else None,
-                       truth_s, got_s, p.get("bar"))
+            it = _item("slur", b["page"], p, sub if dup[k] == 1 else "%s #%d" % (sub, dup[k]), verdict,
+                       ("blue" if blue else "plain") if verdict != "unread" else None, truth_s, got_s, p.get("bar"))
             red = [x for rb in red_bars for x in (w.bars.get(_cellkey(rb)) or {}).get("red_marks", [])]
-            it.update(t=t, seen=None if verdict == "right" else ("marked" if red else "hidden"), bar_marked=bool(red), bar_marks=sorted(set(red)),
+            # ROADMAP 2.593 r8: a slur the file wrote GUESSED (blue on the element) is seen blue, as a guessed note is
+            it.update(t=t, seen=None if verdict == "right" else ("blue" if blue else "marked" if red else "hidden"), bar_marked=bool(red),
+                      bar_marks=sorted(set(red)),
                       named_seen=None if verdict == "right" else (
                           "marked" if any(_names_an_arc(x) for x in red) else "hidden"), **kw)
             items.append(it)
@@ -1321,12 +1346,12 @@ def score_slurs(truth: Dict[Tuple[str, int], List[dict]], w: "Written", plate: s
                     continue
                 lost = "both" if len(off) == 2 else off[0]["end"]
                 make(b0, sub, "wrong", tru, "slur " + d(ws["start"], ws["stop"]) + " (on another note: %s)" % ", ".join(
-                    "%s %s" % (e["end"], _written_pitch(ws, e["end"])) for e in off), red_bars, s["start"][1], lost=lost, ends=off,
-                    ambiguous=s["ambiguous"], on_note=True)
+                    "%s %s" % (e["end"], _written_pitch(ws, e["end"])) for e in off), red_bars, s["start"][1], blue=bool(ws.get("blue")), lost=lost,
+                    ends=off, ambiguous=s["ambiguous"], on_note=True)
                 cnt["wrong end: %s (on another note)" % lost] += 1
                 continue
             lost = "start" if sc[0] != 2 and sc[1] == 2 else "stop" if sc[1] != 2 and sc[0] == 2 else "both"
-            make(b0, sub, "wrong", tru, "slur " + d(ws["start"], ws["stop"]), red_bars, s["start"][1], lost=lost,
+            make(b0, sub, "wrong", tru, "slur " + d(ws["start"], ws["stop"]), red_bars, s["start"][1], blue=bool(ws.get("blue")), lost=lost,
                  ends=[e for e, x in zip(ends, sc) if x != 2], ambiguous=s["ambiguous"])
             cnt["wrong end: " + lost] += 1
         for j, ws in enumerate(wslurs):
@@ -1343,7 +1368,8 @@ def score_slurs(truth: Dict[Tuple[str, int], List[dict]], w: "Written", plate: s
             e0 = ws["start"] or ws["stop"]
             b0 = chain[e0[0]]
             sub = "extra slur beat %g" % e0[1] + (" -> bar %s beat %g" % (chain[ws["stop"][0]]["place"]["bar"], ws["stop"][1]) if ws["start"] and ws["stop"] else "")
-            make(b0, sub, "wrong", "none", "slur " + d(ws["start"], ws["stop"]), [chain[p] for p in poss], e0[1], lost=None, ends=[], ambiguous=False,
+            make(b0, sub, "wrong", "none", "slur " + d(ws["start"], ws["stop"]), [chain[p] for p in poss], e0[1], blue=bool(ws.get("blue")), lost=None,
+                 ends=[], ambiguous=False,
                  wends=[dict(cell=_cellkey(chain[e[0]]), t=e[1], pitch=e[2]) for e in (ws["start"], ws["stop"]) if e])
             cnt["written where none is printed"] += 1
         for u in un:
