@@ -1,0 +1,6 @@
+Litolff p2 (Beethoven 5, Litolff 1870), system 0, bars 17-22, Fl. / Ob. / Cl. staves with their clefs and keys. Print only, nothing drawn.
+Lane 2.587 round 3 (a reader test, nothing built). The closer look at the Flutes and Oboes staves in bars 18, 19 and 22 reads
+p (bar 18), f (bar 19) and ff (bar 22) under the Fl. staff and p, f under the Ob. staff. The owner's bars (bar truth) give the
+Flutes NO dynamic in bars 18-22 and the Oboes only the ff of bar 22; the Clarinets have p, cresc., f and ff.
+Question for the bar-truth session (not a convention): are the "p cresc. f" under the Fl. and Ob. staves, and the ff under the
+Fl. staff in bar 22, those staves' own dynamics? If yes, these are slips in the truth and the look's 5 hits there are right, not false.
