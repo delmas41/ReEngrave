@@ -267,3 +267,39 @@ READ (OFF against ON with the head flag and both switches; the manager read the 
 THE MANAGER'S READING (OURS): the 14 ties are the price of round 5's order "an arc at a guessed head is unread".
 The file already writes the guessed head's FIRST candidate in blue; the tie that pitch implies can be written in
 blue with it (a guess that follows a guess, labelled, never plain) -- round 7.
+
+## Round 7 (2026-12-17 morning, `origin/lane-2.593` 8f08d7bef): the tie follows a guessed note, in blue; the clef at its place in the bar; WHY five heads had the wrong guess first; STILL NOT A LANDING
+CAUSE (the lane's): round 5 made every arc that touches a guessed head unread -- too strong, since the head's
+first candidate usually gives the right arc. And export knew which bar a clef stood in but not WHERE in the bar:
+that is a fact about the clef's own ink and has to be filed at GATHER.
+LESSON: where a convention needs a place on the page, file it where the ink is read; export cannot recover it.
+THE TIE (`OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`, built OFF): where a guessed head's candidates disagree on the arc's
+kind, the arc takes the kind the FIRST candidate gives, written GUESSED -- blue at both notes, carrying the other
+kind, reason word "tie or slur: follows a guessed note"; never plain, never on an open arc, never moves a pitch.
+Of round 6's 18 lost ties: 11 right again in blue; 4 wrong in blue (Horns 53: the next head is a right-second
+head; Horns 72, 73: the head is bound to the wrong step; Oboes 48: the tie is not written); 3 stay red (Clarinets
+45: another rule refuses the slur; Clarinets 48, 49: open arcs). New cost: 5 blue slurs where ties belong.
+THE CLEF (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`): GATHER files which marks of the bar stand left and right of the
+clef's own ink; EXPORT writes the clef after the last event left of it, in MusicXML and LilyPond. Litolff Bassoons
+35: after the whole rest, bar 36 starts in tenor. Brahms Bassoon 18: inside the bar, after five heads. Bassoon 19:
+at the bar's end. Brahms Cello 6 also moves (after the first note). No pitch moved; bar truth unchanged by the
+switch alone. Before this LilyPond wrote no clef change inside a part at all.
+THE FIVE RIGHT-SECOND HEADS -- ONE LIKENESS, AND IT IS A BOX AGAIN: all hollow, bound, one step off. In four
+(Clarinets 46, Bassoons 48, Horns 54, Bassoons 67) the BOX WINDOW lets in a second white hole and the two are
+averaged; the hole nearest the head is right in all four. In two (Violin I 36, Viola 36) a staff line runs through
+the hole and only the upper half is read. A musician looks at which white oval is this head's own and whether the
+line runs through its middle.
+READ (the manager read the three `cmp_r7_on7_*` files; OFF against ON with the head flag and all three switches):
+  Litolff p2: pitch wrong -> right 5, unwritten -> right 1, right -> wrong 2 (blue), right -> gone 1 (marked bar);
+              ties right -> wrong 1, unwritten -> wrong 2, right -> gone 1 scored HIDDEN, unwritten -> right 1;
+              slurs right -> wrong 1 scored HIDDEN.
+  Litolff p3: pitch wrong -> right 6, right -> wrong 1 (blue), unwritten -> wrong 1 (blue), RIGHT -> GONE 1 SCORED
+              HIDDEN (it was "in a marked bar" in round 6 -- not explained by the lane; to trace); ties unwritten
+              -> right 4, right -> wrong 3 (blue), right -> gone 1 scored HIDDEN; slurs unwritten -> right 3, wrong
+              -> right 1, right -> wrong 4 scored HIDDEN.
+  Brahms p1:  slurs unwritten -> right 2; nothing else.
+  THE SCORER CANNOT SEE THIS ROUND: `bar_truth` reads no colour on a tie or slur (so the blue ones score HIDDEN)
+  and counts each blue reason word as a wrong extra word (8, 14 and 1). Its check fails on all three pages on
+  that alone. Judged answers: wrong unchanged (Litolff 1, Brahms 0). Check 246; 79 lane, flag and flow-map tests
+  pass (the manager's run); the new switch reads OFF.
+NOT DONE: LilyPond does not colour a tie; Mozart not run; the two-note arc path unchanged.
