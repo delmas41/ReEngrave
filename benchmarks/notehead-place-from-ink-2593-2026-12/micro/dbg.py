@@ -1,7 +1,8 @@
 from core import *
 import test, sys
 from run1 import ALL, column_of, iou
-from place import head_place
+import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")))
+from tools.omr.staged.head_place_ink import head_place
 for s in sys.argv[1:]:
     b=[x for x in B if x['subj']==s][0]
     I=ink(b['plate'],b['page']); sp=b['u']; pool=ALL[(b['plate'],b['page'],staff_of(b))]; col=column_of(b,pool)

@@ -2067,8 +2067,10 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
     from . import stacked_upper as _stacked_upper
     stacked_on = _stacked_upper.enabled()
     # ROADMAP 2.593 (flag OMR_HEAD_PLACE_FROM_INK, built OFF): a head inside the staff is placed by its own ink against its own lines; the box
-    # only says where to look. Where the ink places it, no box-centre patch below runs for it; where it cannot tell, today's row stands and
-    # carries the refusal (what is written for those is the owner's call).
+    # only says where to look. Where the ink places it, no box-centre patch below runs for it. Round 2 (Sean 2026-12-16: "Why do the 76 still
+    # use the box center?!"): where two readings of the ink fit, the row carries the ink's steps as candidates (`head_place_candidates`,
+    # written GUESSED by `restate_pitch`); where none fits, the position ABSTAINS (`head_place_no_reading`, the head unread). With the flag
+    # ON no in-staff position row comes from the box centre.
     from . import head_place_ink as _hpi
     place_on = _hpi.enabled()
     page_binary = getattr(getattr(pws, "page", None), "binary", None) if (ink_pos_on or far_guess_on or hole_on or stacked_on or place_on) else None
@@ -2140,6 +2142,28 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                     continue
                 log.observe(g, Q.NOTEHEAD_STAFF_POSITION, pos_float, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                             residual=0.0, rounded=int(got["step"]), **extra_p)
+                continue
+            if got is not None and len(got.get("candidates") or ()) >= 2:
+                # 2.593 r2: two readings of the ink fit -- a NARROWING from ink. The row is filed at the ink step nearest where the box
+                # pointed (the box only chose which candidate is written first; both are carried and the head is written GUESSED, blue)
+                cands = [int(v) for v in got["candidates"]]
+                first = min(cands, key=lambda v: (abs(v - box_pos), v))
+                extra_c = {"head_place_candidates": [first] + [v for v in cands if v != first],
+                           "detector_position_float": round(float(box_pos), 3), "head_place_why": got["why"],
+                           "head_place_readings": got.get("readings")}
+                pos_float = float(first)
+                if stacked_on:
+                    held[gi] = (g, pos_float, extra_c)
+                    continue
+                log.observe(g, Q.NOTEHEAD_STAFF_POSITION, pos_float, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
+                            residual=0.0, rounded=first, **extra_c)
+                continue
+            if got is not None:
+                # 2.593 r2: no reading of the ink fits (or one fits and another is unsure): the position is NOT read -- never the box centre.
+                # The abstention says how close it came (the best reading's signed margin, and every reading the ink did not rule out).
+                log.abstain(g, Q.NOTEHEAD_STAFF_POSITION, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
+                            reason=ABSTAIN.HEAD_PLACE_NO_READING, head_place_why=got["why"], head_place_margin=got.get("margin"),
+                            head_place_readings=got.get("readings"), detector_position_float=round(float(box_pos), 3))
                 continue
             # ⚠️ ROADMAP 2.73. A box that is half a hollow head cut by a line
             # centres half a head off the head: ITS centre reads a space where
@@ -2213,9 +2237,6 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                                          ink_centre_extent=[round(v, 1) for v in gotf["extent"]])
                     else:
                         extra = dict(extra, ink_centre_why=gotf["why"])
-            if got is not None:
-                # 2.593: the ink could not tell; today's row stands, the refusal and its readings ride on it (counted)
-                extra = dict(extra, head_place_refused=got["why"], head_place_readings=got.get("readings"))
             if stacked_on:
                 # ROADMAP 2.516 round 4: the pair rule needs both heads of a stack decided before either is filed
                 held[gi] = (g, pos_float, extra)
@@ -2249,11 +2270,13 @@ def _head_places_from_ink(c: Any, dets: Sequence[Any], page_ink: Any, top_y: flo
     sp = 2.0 * half_step / float(up)
     lines_p = [float(bbox[1]) + float(v) / float(up) for v in lines_c]
     hollow_kind = ("noteheadHalf", "noteheadWhole", "noteheadDoubleWhole")
-    groups = H.columns(boxes, sp)
+    box_steps = [(dets[gi].y_center - top_y) / half_step for gi in idx]
+    # a far head is another mark (placed by its ledger lines): it joins no column inside the staff
+    groups = H.columns(boxes, sp, inside=[-1.5 < v < 9.5 for v in box_steps])
     out: Dict[int, Dict[str, Any]] = {}
     done: Dict[Tuple[int, ...], Dict[str, Any]] = {}
     for k, gi in enumerate(idx):
-        box_step = (dets[gi].y_center - top_y) / half_step
+        box_step = box_steps[k]
         if not (-1.5 < box_step < 9.5):
             continue
         col, others = groups[k]
@@ -2269,7 +2292,8 @@ def _head_places_from_ink(c: Any, dets: Sequence[Any], page_ink: Any, top_y: flo
                 done[key] = {"place": None, "why": f"measure_failed:{type(e).__name__}", "hyp": []}
         r = done[key]; at = key.index(k)
         step = r["place"][at] if r.get("place") else ((r.get("agree") or [None] * len(key))[at])
-        out[gi] = {"step": step, "why": r["why"],
+        cands = (r.get("candidates") or [None] * len(key))[at] if step is None else None
+        out[gi] = {"step": step, "why": r["why"], "candidates": cands, "margin": r.get("margin"),
                    "readings": [[list(h[0]), h[1]] for h in r.get("hyp", []) if h[1] != "no"]}
     return out
 

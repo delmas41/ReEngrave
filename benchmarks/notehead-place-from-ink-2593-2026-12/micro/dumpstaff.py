@@ -1,3 +1,4 @@
+# rebuilds staff_lines.json from a gathered record of Litolff pp 2-3 + Brahms p1 (round 1 used the 2.593 ON read's records); not needed to reproduce the table
 import json,sys
 out={}
 for plate in ('litolff','brahms'):
@@ -12,4 +13,5 @@ for plate in ('litolff','brahms'):
     gb={x['subject']:[x['value'],x.get('detail')] for x in o if x['quantity']=='glyph_box'}
     out[plate]={'staff':st,'nsp':nh,'glyph_box':gb}
     print(plate, len(st), sorted(st)[:8], len(nh), len(gb))
-json.dump(out,open('staffs.json','w'))
+# round 2: only the staff rows are kept (staff_lines.json, committed beside this file; the harness reads nothing else from the record)
+json.dump({pl: {'staff': out[pl]['staff']} for pl in out}, open('staff_lines.json', 'w'))

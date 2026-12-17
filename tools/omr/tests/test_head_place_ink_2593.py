@@ -43,8 +43,8 @@ class HeadPlaceFromInk(unittest.TestCase):
         self.assertNotEqual(_box_centre_steps(m, lines), m["truth"])   # today's reader (the box centre) is a step high
         got = r["place"] or r.get("agree")
         self.assertEqual(got[1], m["truth"][1])                        # E4: its lower half hangs under the bottom line -> on that line
-        # G4: the ink also fits a head in the space above with E4 a fourth below (5, 8); never the wrong step: right, or cannot tell
-        self.assertIn(got[0], (m["truth"][0], None))
+        # G4: round 1 could not tell (5, 8) from (6, 8); round 2 reads each hole where it sits against the lines: on line 6
+        self.assertEqual(got[0], m["truth"][0])
 
     def test_a_head_in_a_space_stays(self):
         r, m, _ = _read("in_space_stays")
@@ -53,6 +53,30 @@ class HeadPlaceFromInk(unittest.TestCase):
     def test_brahms_flute_bar_8_stays(self):
         r, m, _ = _read("brahms_flute8")
         self.assertIn((r["place"] or r.get("agree") or [None])[0], (m["truth"][0], None))
+        self.assertEqual(r["place"], m["truth"])
+
+    def test_r2_a_hollow_head_on_a_line_with_its_stem_on_one_side(self):
+        # Litolff p3 Viola bar 71 (round 1: "no hole on side +1" -- the stem's columns were taken out, and with them the hole's wall)
+        r, m, _ = _read("hollow_on_line_stem")
+        self.assertEqual(r["place"], m["truth"])
+
+    def test_r2_two_readings_fit_carry_both_as_candidates(self):
+        # Brahms p1 Bassoon bar 8: the upper head's ink fits on line 0 and in the space above it; the lower head is on line 2 in both
+        r, m, _ = _read("two_readings_bassoon8")
+        self.assertIsNone(r["place"])
+        self.assertEqual(r["agree"][1], m["truth"][1])
+        self.assertIn(m["truth"][0], r["candidates"][0])
+        self.assertEqual(len(r["candidates"][0]), 2)
+
+    def test_r2_a_box_over_two_heads_identifies_neither(self):
+        # Litolff p2 Violin I bar 20: a detector box 3.4 spaces tall over this head and the next; round 1 took it as a second head of the
+        # column and no reading fitted. It joins no column and is not masked; the head is read on its own ink.
+        ink, m = _case("box_over_two_heads")
+        boxes = [m["heads"][0]["box"], m["detector_box_over_two_heads"]]
+        col, others = H.columns(boxes, m["sp"])[0]
+        self.assertEqual(col, [0])
+        self.assertEqual(others, [])
+        r, _, _ = _read("box_over_two_heads")
         self.assertEqual(r["place"], m["truth"])
 
     def test_flag_built_off(self):

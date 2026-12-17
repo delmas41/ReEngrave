@@ -3293,6 +3293,9 @@ class ABSTAIN(_Vocab):
     #: -- `trace --empty-claims` is the instrument. The three words below are
     #: what those readers actually knew.
     NO_INK = "no_ink"
+    #: ROADMAP 2.593 r2 (flag OMR_HEAD_PLACE_FROM_INK): no reading of the head's own ink against its own lines fits (or one fits and
+    #: another is unsure); the position is not read -- never the box centre's.
+    HEAD_PLACE_NO_READING = "head_place_no_reading"
     #: The DETECTOR fired nothing at all on this subject. Honest, and the
     #: contrast that makes the three words below necessary.
     NO_DETECTIONS = "no_detections"

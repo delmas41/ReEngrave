@@ -668,14 +668,17 @@ def stacked_upper_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
     verdict whose reason is `position_and_clef_stacked_upper` counts (none is filed with the flag OFF); a later INFER / `move_glyph` pitch
     supersedes it and is its own matter."""
     from . import stacked_upper as _su
+    from . import head_place_ink as _hpi
     v = rec.verdict(Q.PITCH, sub)
-    if v is None or v.get("outcome") != "decided" or v.get("reason") != _su.GUESS_PITCH_REASON:
+    # ROADMAP 2.593 r2: a head whose own ink allows two steps (`head_place_candidates`) is the same kind of guess, from its own reader
+    rules = {_su.GUESS_PITCH_REASON: _su.GUESS_REASON, _hpi.GUESS_PITCH_REASON: _hpi.GUESS_REASON}
+    if v is None or v.get("outcome") != "decided" or v.get("reason") not in rules:
         return None
     src = list((v.get("detail") or {}).get("candidate_sources") or ())
     cands = []
     for i, c in enumerate(v.get("candidates") or ()):
         cands.append({"value": c.get("value"), "support": c.get("support"), "source": src[i] if i < len(src) else None})
-    return {"stage": "ADJUDICATE", "rule": _su.GUESS_REASON, "quantity": Q.PITCH, "candidates": cands, "chosen": {"value": v.get("value")}}
+    return {"stage": "ADJUDICATE", "rule": rules[v.get("reason")], "quantity": Q.PITCH, "candidates": cands, "chosen": {"value": v.get("value")}}
 
 
 UNREAD_CARRY_INFER_DECIDER = "infer:carry_clef_past_unread_mark"

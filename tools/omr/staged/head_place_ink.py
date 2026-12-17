@@ -5,7 +5,10 @@ ink itself").
 THE RULE (ours, in a musician's words): a head in a space stays between its two lines (it fills its space and stops at both lines); a head
 on a line shows on both sides of its line, about the same on each side (a hollow head shows its hole on both sides). Heads that share one
 column on one side of a stem are a third or more apart, never a second. The place is the one reading of the column that the ink does not
-contradict; where none or more than one fits, CANNOT TELL (never from a box's centre, edge or size).
+contradict. Where two readings fit, the head carries both steps as candidates and is written GUESSED (blue); where none fits, the position
+is NOT READ (an abstention with its margin: the head is unread, red). Never from a box's centre, edge or size (round 2).
+A hollow head's hole is part of its ink: each head of a reading has its hole at its step, and no hole in the reading's span is left without
+a head (round 2). A box over two heads, or a far head beside the column, identifies no head of the column (round 2).
 
 `head_place` is ONE pure function: page ink (bool, True = ink), the column's x range, one seed (y0, y1) per head (where to look; a box only
 identifies a head), the five staff lines AT this x, the staff space. It returns a place per head or a refusal with every reading's reason.
@@ -20,12 +23,24 @@ import itertools, os
 import numpy as np
 
 ENV = "OMR_HEAD_PLACE_FROM_INK"
+#: round 2: where two readings of the ink fit, the head is pitched at the first and carries every step the ink allows, written GUESSED (blue)
+#: through the existing ink-candidate path (`consequences._stacked_upper_verdict`, `export.stacked_upper_guess_of`)
+GUESS_PITCH_REASON = "position_and_clef_head_place_candidates"
+GUESS_REASON = "head_place_two_readings_fit"
+SOURCE = "head_ink"
 SHOW_BLACK, CLEAR_BLACK = 0.30, 0.22
 SHOW_HOLLOW, CLEAR_HOLLOW = 0.40, 0.32
 VIRTUAL_SLACK = 0.15   # past a ledger step with no line printed there, a head may run on a little
 #: heads whose boxes share at least this share of the narrower width, and whose centres are within this many spaces, are one column
 COLUMN_X_SHARE = 0.5
-COLUMN_Y_SPACES = 1.4
+COLUMN_Y_SPACES = 1.7
+#: a box can identify ONE head only if it is at most this many spaces tall (judged heads' boxes: max 1.89 sp; the boxes over two heads
+#: that pulled wrong readings in round 1 are 3.4 sp)
+BOX_ONE_HEAD_MAX_SPACES = 2.5
+#: a hollow head's hole cut by its staff line is at most this tall, the line included; two holes in the spaces either side of one line
+#: measure more (Litolff judged: one hole across its line q95 0.95 / max 0.98 sp; two holes either side q05 1.12, min 0.69 -- the cut-off
+#: decides only where the hole is ALSO checked against the reading, so the overlap below 1.0 can only refuse, never misplace)
+HOLE_ACROSS_LINE_MAX = 1.0
 #: two boxes overlapping this much are one head boxed twice
 SAME_HEAD_IOU = 0.4
 #: the five lines AT x: one shift of the cell's own lines within this many spaces
@@ -54,18 +69,22 @@ def local_lines(ink, lines, sp, x):
     return [float(y) + bd for y in lines]
 
 
-def columns(boxes, sp):
+def columns(boxes, sp, inside=None):
     """Group head boxes (page px x0,y0,x1,y1) into columns: lists of indices. A box overlapping a member by SAME_HEAD_IOU is that head boxed
-    twice and joins nothing (it is returned in `twins`)."""
+    twice and joins nothing. A box taller than BOX_ONE_HEAD_MAX_SPACES identifies no single head: it is neither a member nor masked.
+    `inside[i]` False (a far head beyond the staff: placed by its ledger lines, page-facts) keeps box i out of other columns."""
     def iou(a, c):
         ix = max(0.0, min(a[2], c[2]) - max(a[0], c[0])); iy = max(0.0, min(a[3], c[3]) - max(a[1], c[1])); i = ix * iy
         u = (a[2] - a[0]) * (a[3] - a[1]) + (c[2] - c[0]) * (c[3] - c[1]) - i
         return i / u if u > 0 else 0.0
     out = {}
+    one = [(b[3] - b[1]) <= BOX_ONE_HEAD_MAX_SPACES * sp for b in boxes]
+    if inside is None:
+        inside = [True] * len(boxes)
     for i, b in enumerate(boxes):
         col = [i]
         for j, o in enumerate(boxes):
-            if j == i:
+            if j == i or not one[j] or not inside[j]:
                 continue
             ov = min(o[2], b[2]) - max(o[0], b[0]); w = min(o[2] - o[0], b[2] - b[0])
             if ov < COLUMN_X_SHARE * w or abs((o[1] + o[3]) / 2 - (b[1] + b[3]) / 2) > COLUMN_Y_SPACES * sp:
@@ -73,7 +92,7 @@ def columns(boxes, sp):
             if any(iou(o, boxes[c]) > SAME_HEAD_IOU for c in col):
                 continue
             col.append(j)
-        others = [k for k in range(len(boxes)) if k not in col and not any(iou(boxes[k], boxes[c]) > SAME_HEAD_IOU for c in col)]
+        others = [k for k in range(len(boxes)) if k not in col and one[k] and not any(iou(boxes[k], boxes[c]) > SAME_HEAD_IOU for c in col)]
         out[i] = (col, others)
     return out
 
@@ -142,12 +161,14 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
     isline=np.zeros(len(ys),bool)
     for l in L: isline|=(np.abs(ys-l)<=0.3*sp)&(lf>=0.7)
     # a hollow head's hole: a row of the column with ink, then white, then ink (the white is enclosed)
+    # (round 2: across the WHOLE column, a stem included -- a stem on a hollow head's side is one wall of its hole; round 1 took the stem's
+    # columns out first, and 33 hollow heads on a line lost the hole on the stem's side)
     def holerow(k):
-        r=win[k]&valid[k]
+        r=ink[ya+k,xa:xb]
         idx=np.flatnonzero(r)
         if len(idx)<2: return False
         inner=~r[idx[0]:idx[-1]+1]
-        return inner.sum()>=max(2,0.15*len(cols)) and not isline[k]
+        return inner.sum()>=max(2,0.15*(xb-xa)) and not isline[k]
     # staff step of a row against the lines AT this x (piecewise between the five lines, the mean gap beyond them)
     gap=(L4-L0)/4.0
     def pos_of(y):
@@ -190,13 +211,42 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
     def dep(l,side):
         if (l,side) not in D: D[(l,side)]=depth(l,side)
         return D[(l,side)]
+    # where the holes ARE: runs of hole rows; a staff line's rows between two runs are bridged when the whole is one hole's height (a line
+    # through a hole); each hole's middle is the step its head sits at
+    holes=[]
+    if hollow:
+        hr=[holerow(k) for k in range(len(ys))]
+        zone=np.zeros(len(ys),bool)
+        for l in L: zone|=np.abs(ys-l)<=0.3*sp
+        runs=[]; k=0
+        while k<len(ys):
+            if hr[k]:
+                a0=k
+                while k<len(ys) and hr[k]: k+=1
+                runs.append([a0,k-1])
+            else: k+=1
+        merged=[]
+        for r in runs:
+            if (merged and all(zone[j] for j in range(merged[-1][1]+1,r[0])) and r[0]-merged[-1][1]-1<=0.6*sp
+                    and (r[1]-merged[-1][0]+1)<=HOLE_ACROSS_LINE_MAX*sp):
+                merged[-1][1]=r[1]
+            else: merged.append(list(r))
+        for a0,a1 in merged:
+            if (a1-a0+1)>=max(3,0.2*sp): holes.append(pos_of((ys[a0]+ys[a1])/2.0))
     out_depth={}
     for l in range(-2,11,2):
         for side in (-1,1): out_depth[(l,side)]=dep(l,side)[0]
     results=[]
-    for P in itertools.product(*cands):
-        order=np.argsort(seedpos); Ps=[P[i] for i in order]
-        if any(Ps[i+1]-Ps[i]<2 for i in range(len(Ps)-1)): continue
+    def readings(min_gap):
+        for P in itertools.product(*cands):
+            order=np.argsort(seedpos); Ps=[P[i] for i in order]
+            if any(Ps[i+1]-Ps[i]<min_gap for i in range(len(Ps)-1)): continue
+            yield P,Ps
+    # heads in one column are a third or more apart; a second in one column (two voices at one x) is tried only where no such reading fits
+    for gap_pass in (2,1):
+     if gap_pass==1 and any(r[1]=='fits' for r in results): break
+     for P,Ps in readings(gap_pass):
+        if gap_pass==1 and not any(Ps[i+1]-Ps[i]==1 for i in range(len(Ps)-1)): continue
         if min(Ps)<-1 or max(Ps)>9: continue
         verdict='fits'; why=[]; close=[]
         for p in Ps:
@@ -238,9 +288,17 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
                     ym=y_of(p); km=int(round(ym))-ya
                     if not any(0<=kk<len(ys) and holerow(kk) for kk in range(km-int(0.2*sp),km+int(0.2*sp)+1)):
                         verdict='no'; why.append(f'space {p}: hollow head shows no hole in its space')
+        if hollow and holes and verdict!='no':
+            # every head of the reading has its hole at its step, and no hole inside the reading's span is left without a head
+            for p in Ps:
+                if not any(abs(h-p)<=0.6 for h in holes): verdict='no'; why.append(f'{p}: no hole at that step')
+            for h in holes:
+                if Ps[0]-1<=h<=Ps[-1]+1 and not any(abs(h-p)<=0.6 for p in Ps): verdict='no'; why.append(f'a hole at {h:.1f} that no head has')
         results.append((tuple(P),verdict,why,min(close) if close else 0.0))
     fits=[r for r in results if r[1]=='fits']; unsure=[r for r in results if r[1]=='unsure']
-    out={'depth':out_depth,'seedpos':[round(v,2) for v in seedpos],'hyp':[(r[0],r[1],r[2][:2]) for r in results]}
+    # how close the column came: the best reading's signed margin in sp (>= 0: every check of it cleared its cut-off)
+    margin=round(float(max(r[3] for r in results)),3) if results else None
+    out={'margin':margin,'holes':[round(float(h),2) for h in holes],'depth':out_depth,'seedpos':[round(v,2) for v in seedpos],'hyp':[(r[0],r[1],r[2][:2]) for r in results]}
     if len(fits)==1 and not unsure:
         out['place']=list(fits[0][0]); out['why']='one reading fits'
     elif len(fits)==1:
@@ -249,6 +307,8 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
         # heads every fitting reading agrees on
         agree=[fits[0][0][i] if all(f[0][i]==fits[0][0][i] for f in fits) else None for i in range(len(seeds))]
         out['place']=None; out['agree']=agree; out['why']=f'{len(fits)} readings fit'
+        # per head, the steps the fitting readings give it: the ink's own candidates (a narrowing from ink, written GUESSED)
+        out['candidates']=[sorted({f[0][i] for f in fits}) for i in range(len(seeds))]
     else:
         out['place']=None; out['why']='no reading fits'
     return out

@@ -253,7 +253,23 @@ def _stacked_upper_verdict(log: Log, row: Any, pos_basis: str, kind: str, basis:
     far-head ledger count placed (`pos_basis` is then the ledger verdict, never this row)."""
     from ..pitch_resolver import _pitch_from_position
     from . import stacked_upper as _SU
+    from . import head_place_ink as _HPI
     d = row.detail or {}
+    hc = d.get("head_place_candidates")
+    if hc and pos_basis == row.id and len(hc) >= 2:
+        # ROADMAP 2.593 r2 (flag `OMR_HEAD_PLACE_FROM_INK`): two readings of the head's own ink fit -- the steps they allow, first the one
+        # the row is filed at; written GUESSED (blue; `export.stacked_upper_guess_of` reads either reason)
+        hn = [_pitch_from_position(int(s), kind) for s in hc]
+        if hn[0] is None:
+            return None
+        hcands, seen = [], set()
+        for n in hn:
+            if n is not None and n not in seen:
+                seen.add(n); hcands.append(Candidate(n, 1.0))
+        return log.record(Verdict(
+            id=log._next_id("vrd"), subject=row.subject, quantity=Q.PITCH, outcome=Outcome.DECIDED, value=hn[0],
+            decider="restate_pitch", reason=_HPI.GUESS_PITCH_REASON, considered=basis, basis=basis, candidates=tuple(hcands),
+            detail=dict(head_place_candidates=[int(s) for s in hc], candidate_sources=[_HPI.SOURCE] * len(hcands))))
     sc = d.get("stacked_upper_candidates")
     if not sc or pos_basis != row.id or len(sc) != 2:
         return None

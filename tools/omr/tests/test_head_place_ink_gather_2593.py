@@ -1,0 +1,161 @@
+"""ROADMAP 2.593 round 2 (flag `OMR_HEAD_PLACE_FROM_INK`, built OFF), STAGED GATHER + EVALUATE + EXPORT: with the flag ON no notehead
+position inside the staff comes from the box centre (Sean 2026-12-16: "Why do the 76 still use the box center?!"). Every in-staff head is
+placed by its own ink, carries the ink's candidate steps (written GUESSED, blue), or its position is NOT READ (an abstention with its margin).
+
+The pages are real crops of Sean's judged heads (Rule 7), the same crops as `test_head_place_ink_2593`, run whole through
+`gather_notehead_positions`."""
+from __future__ import annotations
+
+import json
+import os
+import types
+import unittest
+from unittest import mock
+
+import numpy as np
+
+from tools.omr.staged import consequences, export, gather
+from tools.omr.staged import head_place_ink as H
+from tools.omr.staged import record as R
+from tools.omr.staged.record import ABSTAIN, Log, Q
+from tools.omr.types import MeasureCell
+
+DATA = os.path.join(os.path.dirname(__file__), "data", "head_place_2593")
+CASES = ("clarinets49", "in_space_stays", "brahms_flute8", "hollow_on_line_stem", "two_readings_bassoon8", "box_over_two_heads")
+ON = {H.ENV: "1"}
+OFF = {H.ENV: "0"}
+
+
+def _page(name):
+    meta = json.load(open(os.path.join(DATA, "cases.json")))[name]
+    z = np.load(os.path.join(DATA, name + ".npz"))
+    shape = tuple(int(v) for v in z["shape"])
+    ink = np.unpackbits(z["ink"], axis=1)[:, :shape[1]].astype(bool)
+    return np.where(ink, 0, 255).astype(np.uint8), meta
+
+
+def _det(cls, box):
+    x0, y0, x1, y1 = box
+    return types.SimpleNamespace(smufl_name=cls, x_canonical=x0, y_canonical=y0, width_canonical=x1 - x0, height_canonical=y1 - y0,
+                                 x_center=(x0 + x1) / 2.0, y_center=(y0 + y1) / 2.0)
+
+
+def _gather(img, meta, dets, env):
+    c = MeasureCell(page_index=0, system_index=0, staff_index=0, measure_index=0, image=img, image_no_staff=img,
+                    bbox_page_px=(0, 0, img.shape[1], img.shape[0]), staff_line_ys_canonical=list(meta["staff_lines"]), upscale_factor=1.0)
+    c.__dict__["binary"] = img
+    pws = types.SimpleNamespace(page=types.SimpleNamespace(binary=img))
+    log = Log()
+    with mock.patch.dict(os.environ, env):
+        gather.gather_notehead_positions(log, [c], {0: (0, 0)}, {R.cell(0, 0, 0, 0).to_key(): dets}, pws=pws)
+    return log
+
+
+def _box_step(meta, box):
+    L = meta["staff_lines"]
+    return ((box[1] + box[3]) / 2.0 - L[0]) / ((L[4] - L[0]) / 8.0)
+
+
+class NoInStaffPositionFromTheBoxCentre(unittest.TestCase):
+    def _check(self, name, extra_boxes=()):
+        img, meta = _page(name)
+        heads = [(h["cls"], h["box"]) for h in meta["heads"]] + list(extra_boxes)
+        log = _gather(img, meta, [_det(c, b) for c, b in heads], ON)
+        seen = {"ink": 0, "candidates": 0, "unread": 0}
+        for gi, (_cls, box) in enumerate(heads):
+            if not (-1.5 < _box_step(meta, box) < 9.5):
+                continue
+            g = R.glyph(0, 0, 0, 0, gi)
+            rows = log.rows(Q.NOTEHEAD_STAFF_POSITION, g)
+            if not rows:
+                ab = log.refusals(Q.NOTEHEAD_STAFF_POSITION, g)
+                self.assertTrue(ab, f"{name} head {gi}: neither a row nor an abstention")
+                self.assertEqual(ab[-1].reason, ABSTAIN.HEAD_PLACE_NO_READING)
+                self.assertIn("head_place_margin", ab[-1].detail)
+                seen["unread"] += 1
+                continue
+            d = rows[-1].detail or {}
+            # THE CHECK: the value is the ink's step, never the box centre's
+            if "head_place_from_ink" in d:
+                self.assertEqual(rows[-1].value, float(d["head_place_from_ink"]), f"{name} head {gi}")
+                seen["ink"] += 1
+            elif "head_place_candidates" in d:
+                self.assertEqual(rows[-1].value, float(d["head_place_candidates"][0]), f"{name} head {gi}")
+                self.assertGreaterEqual(len(d["head_place_candidates"]), 2)
+                seen["candidates"] += 1
+            else:
+                self.fail(f"{name} head {gi}: an in-staff position with no ink reading behind it (value {rows[-1].value}, detail {d})")
+        return log, meta, seen
+
+    def test_every_judged_crop(self):
+        tot = {"ink": 0, "candidates": 0, "unread": 0}
+        for name in CASES:
+            _log, _meta, seen = self._check(name)
+            for k in tot:
+                tot[k] += seen[k]
+        self.assertGreater(tot["ink"], 0)
+        self.assertGreater(tot["candidates"], 0)          # Brahms Bassoon bar 8's upper head
+
+    def test_the_ink_places_the_judged_heads_where_sean_read_them(self):
+        for name in CASES:
+            log, meta, _ = self._check(name)
+            for gi, truth in enumerate(meta["truth"]):
+                rows = log.rows(Q.NOTEHEAD_STAFF_POSITION, R.glyph(0, 0, 0, 0, gi))
+                if truth is None or not rows:
+                    continue
+                d = rows[-1].detail or {}
+                steps = d.get("head_place_candidates") or [d.get("head_place_from_ink")]
+                self.assertIn(truth, steps, f"{name} head {gi}")
+
+    def test_a_box_over_blank_paper_inside_the_staff_is_unread(self):
+        # a box on the crop's own blank staff (no head ink there): the box centre would read a space; the ink reads nothing
+        img, meta = _page("in_space_stays")
+        L = meta["staff_lines"]; sp = meta["sp"]
+        y0, y1 = (L[1] + L[2]) / 2.0 - 0.5 * sp, (L[1] + L[2]) / 2.0 + 0.5 * sp
+        w = int(1.4 * sp)
+        # the emptiest head-sized stretch of the crop's own staff (its line crosses it; nothing else)
+        x = min(range(0, img.shape[1] - w), key=lambda x: int((img[int(y0):int(y1), x:x + w] == 0).sum()))
+        blank = [float(x), y0, float(x + w), y1]
+        self.assertLess((img[int(y0):int(y1), x:x + w] == 0).mean(), 0.3)
+        log, _m, seen = self._check("in_space_stays", extra_boxes=[("noteheadBlack", blank)])
+        gi = len(meta["heads"])
+        self.assertFalse(log.rows(Q.NOTEHEAD_STAFF_POSITION, R.glyph(0, 0, 0, 0, gi)))
+        self.assertEqual(log.refusals(Q.NOTEHEAD_STAFF_POSITION, R.glyph(0, 0, 0, 0, gi))[-1].reason, ABSTAIN.HEAD_PLACE_NO_READING)
+
+    def test_control_flag_off_is_todays_box_centre(self):
+        img, meta = _page("clarinets49")
+        log = _gather(img, meta, [_det(h["cls"], h["box"]) for h in meta["heads"]], OFF)
+        for gi, h in enumerate(meta["heads"]):
+            d = log.rows(Q.NOTEHEAD_STAFF_POSITION, R.glyph(0, 0, 0, 0, gi))[-1].detail or {}
+            self.assertFalse(any(k.startswith("head_place") for k in d))
+
+
+class CandidatesAreWrittenGuessed(unittest.TestCase):
+    def _evaluate(self, detail):
+        log = Log()
+        g = R.glyph(0, 0, 0, 0, 0)
+        log.observe(g, Q.NOTEHEAD_STAFF_POSITION, float(detail["head_place_candidates"][0]) if detail else 3.0,
+                    reader="geometry", frame="cell:0", **detail)
+        staff = R.staff(0, 0, 0)
+        cv = consequences._verdict(log, staff, Q.CLEF, "treble", decider="t", reason="t", basis=())
+        log.freeze()
+        out = consequences.restate_pitch(log, staff, cv)
+        rec = export.Record({"record": {"observations": [], "abstentions": [], "verdicts": log.to_json()["verdicts"]}})
+        return out, export.stacked_upper_guess_of(rec, g.to_key())
+
+    def test_two_ink_steps_are_blue_carrying_both(self):
+        out, gs = self._evaluate({"head_place_candidates": [0, -1]})
+        self.assertEqual(out[0].reason, H.GUESS_PITCH_REASON)
+        self.assertEqual(out[0].value, "F5")                       # treble, top line
+        self.assertEqual(sorted(c.value for c in out[0].candidates), ["F5", "G5"])
+        self.assertEqual(gs["rule"], H.GUESS_REASON)
+        self.assertEqual(len(gs["candidates"]), 2)
+
+    def test_a_placed_head_stays_plain(self):
+        out, gs = self._evaluate({})
+        self.assertEqual(out[0].reason, "position_and_clef")
+        self.assertIsNone(gs)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,7 +1,8 @@
 from core import *
 import test, collections
 from run1 import ALL, column_of, iou
-from place import head_place
+import os, sys; sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "..")))
+from tools.omr.staged.head_place_ink import head_place
 # single heads (alone in their column), judged right by Sean's bars, inside the staff
 D=collections.defaultdict(list)
 for b in test.heads:

@@ -1,7 +1,7 @@
 import json, collections, numpy as np
 D='/Users/seanjohnson/Desktop/ReEngrave-manager-briefs/2026-12-14/data_2593/'
 B=json.load(open(D+'trace.json'))['boxes']
-S=json.load(open('staffs.json'))
+import os; S=json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),'staff_lines.json')))
 INK={}
 def ink(plate,page):
     k=(plate,page)
