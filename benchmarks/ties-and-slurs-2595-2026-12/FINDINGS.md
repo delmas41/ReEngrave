@@ -196,3 +196,52 @@ written -- 11 of them Brahms slurs with his tie nested under them, 13 on Litolff
 notes a step apart -- and the refusal there (2.460) was set when a step-apart pair was a misread tie 7 times in
 13: a head problem that 2.593 changes. Round 5 takes the nested slurs; the step-apart refusal is re-measured once
 2.593's heads are on main.
+
+## Round 5 (2026-12-17, `origin/lane-2.595` 382f286cf): the slurs -- a slur printed over a tie ends under the next chord's stem; slurs right 88 -> 96
+CAUSE (the lane's): Brahms's slurs over a tie were not lost at the tie. The slur's end runs on PAST the tie and
+stops under the stem end of the next beamed chord; the binder saw two columns of notes about equally near that
+point and refused (`two_columns_at_end`). Behind that fault stood two more: the box-centre reach check
+(`END_BEYOND_HEAD_SPACES`) refused the end just bound, and at Viola 17 the written slur claimed the tie's own
+detector box and the tie was dropped.
+LESSON: a slur and a tie printed together share ink; every step that says "this box is mine" has to ask whether
+the box belongs to the other curve.
+THE 11 BRAHMS p1 SLURS OVER A TIE, by the first step that loses them: two columns at the end, the ink ending
+under the chord's stem 4 (Flute 11 x2, Bassoon 11 beat 0.5, Viola 17) -- BUILT; the far end's note not in the
+file 3 (Flute 11 beat 2.5, Bassoon 11 beat 2.5 x2); refused because the two heads are not shown a step apart 2
+(Violin 18, Viola 16 -- both bound to the right notes); the ends in two voices 1 (Flute 12); no slur traced at
+all, only the tie 1 (Violin 12, HIDDEN). "The far end bound to the tie's note although its ink runs on": 0.
+LITOLFF p3, 13 SLURS NOT WRITTEN: the step-apart refusal 7 (6 pairs: Bassoons 67, Violin II 73, Violin II 77,
+Viola 63, Flutes 74 with both heads read plain; Violin II 63 with a blue head -- EVERY ONE a slur in his truth);
+two columns at the end 2 (Violin I 75, 81 -- now right); the system's edge 1 (Violin I 63 -- now right); far
+beyond its head 1 (Flutes 71); unread ink at the end 1 (Viola 77); no run traced 1 (Violin I 66, HIDDEN).
+BUILT (all OFF; no new switch):
+  `OMR_ARC_END_WHERE_ITS_INK_ENDS` + `ink_ends_in_one_column`: where the end's ink stands in exactly one note's
+     column, on the notes' side, within a stem's length of that note, the slur ends there. The end point: INK; the
+     column: the head's ink centre where the head reader found one, else the BOX centre (say so). NEVER into two
+     columns (a chord with a second at the end: Brahms Bassoon 11 beat 2.5, refused), never a head on the arc's
+     far side, never beyond a stem's length. "A stem's length" is the shared 4.5-space constant, NOT this page's
+     own stems (these beamed chords have no stem box): a number with one side measured -- owed.
+     `_slur_over_this_tie_only`: such a slur starting at the tie's first note keeps the record's tie under it.
+  `OMR_ARC_UNREAD_KIND_DRAWN` + `_mark_slur_over_its_own_tie` (the Horns 62 fix): a slur over one held pitch that
+     ends where a later tie ends (one traced curve over his ties 62~63~64) is drawn dashed, unread, with its words.
+THE REACH BY INK (the end to the nearest pixel of the head's ink, staff spaces; judged ends, three pages):
+     bound right    n=611  median 0.26  90% 1.12  max 12.7
+     bound wrong    n=26   median 0.15  90% 0.74  max 2.83
+     refused right  n=17   median 1.88  90% 3.74  max 5.94
+     refused wrong  n=2    1.55 and 6.67
+   NO EMPTY BAND (the refused-wrong 1.55 sits among refused-right 1.49, 1.53, 1.54). No rule built; the cut-off
+   stays and still reads a box centre. Distance alone does not separate them on any measure tried.
+ALL SWITCHES ON against all OFF (saved records re-adjudicated; the manager read the six count tables and the
+judged totals): ties right 48 / 47 / 101 -> 51 / 48 / 103 (196 -> 202); slurs right 5 / 33 / 50 -> 5 / 36 / 55
+(88 -> 96); no tie goes wrong; judged Litolff 93 right / 5 wrong unchanged, Brahms 76 / 8 -> 77 / 7. Hidden
+first losses 120 -> 118; two NEW hidden, neither a wrong arc of this lane: Litolff p3 Viola 77, the slur now
+written on his two notes scores "wrong notes" because its start note is read E-flat (blue) for his E natural; and
+an extra staccato in Violin I 75, wrong before, lost the red mark it was borrowing from the unread slur beside it.
+Check 246.
+THE MANAGER'S CHECK: switches OFF at their five predicates; 75 tests pass on the branch (the four 2.595 files and
+the three bookkeeping files: flags page, data-flow, ink-rules).
+WHAT IS LEFT OF THE SLURS (OURS): 9 wait on the heads -- the step-apart refusal (2.305 r2: two heads a step
+apart by number whose LOCAL positions are less than 0.435 space apart are "not shown to be two") was built on box
+and extent positions; 2.593 reads the place from the head's ink, so it is re-measured on those places after 2.593
+lands, never loosened before. 3 have a note not in the file; 2 are never traced (GATHER); 1 two voices.
+NOT CHECKED FOR ANY SWITCH: a third publisher; a gather; the engraved PDF.
