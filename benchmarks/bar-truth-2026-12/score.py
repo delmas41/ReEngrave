@@ -219,6 +219,10 @@ def mark_kind(k: str) -> str:
         return "hairpin"
     if k.startswith("clef-"):
         return "clef"
+    if k == F.FREE_TIME:
+        return "meter"
+    if k.startswith("grace-"):
+        return "grace"
     return "word"
 
 
