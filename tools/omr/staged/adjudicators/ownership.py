@@ -3604,13 +3604,20 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
     # first guess). Whether a tie may choose the guessed head's step is the owner's open question (2.586/2.591): only counted here.
     g_rel, g_settle = _relation_over_guesses(lambda x, y: _relation(x, y, cya, cyb, src_a, src_b)[0],
                                              _guessed_steps(ev, rows[lk]), _guessed_steps(ev, rows[rk]), sa, sb)
+    follows_guess = None
     if g_rel is not None:
         b["guessed_end"] = True
         if g_settle is not None:
             b["tie_same_pitch_would_settle"] = g_settle
         if g_rel != relation:
             b["first_guess_relation"] = relation
-            relation, b["relation_source"] = g_rel, "head_place_guessed"
+            from .. import head_place_ink as _hpi
+            if _hpi.arc_follows_guess_enabled() and relation in ("same", "different"):
+                # ROADMAP 2.593 r7 (`OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`, built OFF): the kind the WRITTEN (first-candidate, blue) pitch implies is read by
+                # the rules below, as a guess that follows a guess (written blue, `kind_follows_guessed_head`); where the rules give no kind it is unread (r5)
+                follows_guess = g_rel
+            else:
+                relation, b["relation_source"] = g_rel, "head_place_guessed"
     contested = None
     if relation == "conflict" and sa is not None and sb is not None and abs(sa - sb) == 1:
         from .. import head_hole_position as _hhp
@@ -3681,6 +3688,15 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
             b.update(why=_arc_claim.AWAITS_SOUNDING, accidental="pending_sounding")
         else:
             b["why"] = "same_pitch_accidental_" + state
+    if follows_guess is not None:
+        if b.get("kind") in ("tie", "slur") and contested is None:
+            # ROADMAP 2.593 r7: GUESSED -- the kind the written pitch implies, the other kind its candidate (export writes both notes blue)
+            b["kind_follows_guessed_head"] = {"chosen": b["kind"], "candidates": [b["kind"], "slur" if b["kind"] == "tie" else "tie"]}
+        else:
+            # no kind from the written pitch either: unread, as with the switch OFF (r5)
+            for k_ in ("kind", "rule", "why", "accidental", "start_alteration", "stop_alteration"):
+                b.pop(k_, None)
+            b.update(relation=follows_guess, relation_source="head_place_guessed", why="step_" + follows_guess)
     return b
 
 
@@ -3876,8 +3892,11 @@ def adjudicate_arc_kind(ev: Evidence) -> Ruling:
             pb = _page_binding(ev, arc)
             if pb is not None and pb.get("kind") in ("tie", "slur"):
                 grammar["page_binding"] = pb
+                fg = pb.get("kind_follows_guessed_head")
                 return Ruling(value=pb["kind"], reason=pb["kind"],
                               used=(arc.id, pb["sysarc_id"]) + tuple(pb.get("head_ids") or ()),
+                              # ROADMAP 2.593 r7: a kind that follows a guessed head carries the other kind as its candidate
+                              candidates=tuple(R.Candidate(value=k_, support=1.0) for k_ in fg["candidates"]) if fg else (),
                               detail={"grammar": grammar, "detector_class": str(arc.value), "page_binding": pb})
             if pb is not None:
                 grammar["page_binding"] = pb
@@ -7308,6 +7327,8 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
             entry.update(status=PB.WRITTEN, kind=b["kind"], start=b["start"], stop=b["stop"], relation=b.get("relation"),
                          crosses_barline=b.get("crosses_barline"), rule=b.get("rule"),
                          closest=[s_ for s_ in ("left", "right") if b[s_].get("outside_window")])
+            if b.get("kind_follows_guessed_head"):
+                entry["kind_follows_guessed_head"] = b["kind_follows_guessed_head"]          # ROADMAP 2.593 r7: written GUESSED (blue)
             used.extend(b.get("head_ids") or ())
         else:
             why = b.get("why") or next((b[s_].get("unbound") for s_ in ("left", "right") if b[s_].get("unbound")), None) or "no_kind"

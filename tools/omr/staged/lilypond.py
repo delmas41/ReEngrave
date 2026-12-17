@@ -934,7 +934,12 @@ def _lily_event_marked(ev: Dict[str, Any], wedges: Dict[int, str],
     text = _lily_event_status(ev, wedges, dyns, counters, plain)
     if ev.get("kind") in SX._NOT_A_PRINTED_MARK:
         return text
-    return text + _unread_marks_suffix(ev, counters)
+    blue = ""
+    if any(SX.arc_guess_starts(h.get("guess")) for h in (ev.get("noteheads") or ())):
+        # ROADMAP 2.593 r7: the MusicXML's blue words at the first note of an arc whose kind follows a guessed note (the notes are blue as guesses)
+        from . import head_place_ink as _HPI
+        blue = '^\\markup { \\with-color #guessedColor "%s" }' % _ly_escape(_HPI.ARC_FOLLOWS_GUESS_WORD)
+    return text + _unread_marks_suffix(ev, counters) + blue
 
 
 def _lily_event_status(ev: Dict[str, Any], wedges: Dict[int, str],

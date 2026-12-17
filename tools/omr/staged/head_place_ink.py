@@ -84,6 +84,47 @@ def enabled() -> bool:
     return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
+#: ROADMAP 2.593 r7 (built OFF; ADJUDICATE `ownership._bind_page_arc` + EXPORT `export.arc_follows_guess_of`): an arc bound at both ends to two
+#: notes, one of whose places is GUESSED (blue), where the guessed note's candidates do not all give one kind. As a musician says it: the tie or
+#: slur the written (blue) note implies is written too, in blue at both notes, carrying the other kind -- a guess that follows a guess, never plain.
+#: Never where the arc is open or unbound; never a head's pitch or candidates changed. With it OFF the kind is unread and both notes are marked red (r5).
+ARC_FOLLOWS_GUESS_ENV = "OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD"
+ARC_FOLLOWS_GUESS_RULE = "arc_kind_follows_guessed_head"
+ARC_FOLLOWS_GUESS_WORD = "tie or slur: follows a guessed note"
+
+
+def arc_follows_guess_enabled() -> bool:
+    """Built OFF: only an explicit "1"/"true"/"yes"/"on" turns it on."""
+    return os.environ.get(ARC_FOLLOWS_GUESS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+#: ROADMAP 2.593 r7: a column of a mark's own ink counts where at least this share of a space is inked off the staff lines (a line's ragged edge is
+#: one or two rows); the rows within LINE_ROW_HALF of a line are not the mark's
+INK_COLUMN_MIN = 0.1
+LINE_ROW_HALF = 0.1
+
+
+def ink_right_edge(ink, box, line_ys, sp):
+    """ROADMAP 2.593 r7: the rightmost page column of the mark's OWN ink in the place its box names -- the staff lines' rows set aside, a column
+    counted only where it holds ink off the lines. The box only says where to look; None where no ink is there."""
+    H, W = ink.shape[:2]
+    x0, y0 = max(0, int(np.floor(box[0]))), max(0, int(np.floor(box[1])))
+    x1, y1 = min(W, int(np.ceil(box[2]))), min(H, int(np.ceil(box[3])))
+    if x1 <= x0 or y1 <= y0:
+        return None
+    sub = np.asarray(ink[y0:y1, x0:x1]) > 0
+    half = max(1.0, LINE_ROW_HALF * sp)
+    rows = np.arange(y0, y1)
+    on_line = np.zeros(len(rows), dtype=bool)
+    for ly in line_ys or ():
+        on_line |= np.abs(rows - float(ly)) <= half
+    sub = sub & ~on_line[:, None]
+    cols = np.nonzero(sub.sum(axis=0) >= max(2.0, INK_COLUMN_MIN * sp))[0]
+    if not len(cols):
+        return None
+    return float(x0 + int(cols[-1]) + 1)
+
+
 def arc_claimed(log, page: int, shape):
     """ROADMAP 2.593 r3: the ink the page's arcs have ALREADY CLAIMED, as pixels -- the traced runs (`Q.SYSTEM_ARC` detail `trace`: `[x, y0, y1]`
     per page column, the ink run the follower walked; filed by `gather_system_arcs` BEFORE the head positions are read). Never the arc's box and

@@ -64,6 +64,7 @@ from . import red_bar_reasons as _RBR
 from . import adjudicate as A
 from . import arc_claim as _arc_claim
 from . import page_arc_bind as _page_arc_bind
+from . import head_place_ink as _hpi_words
 from . import not_dropped as _not_dropped        # ROADMAP 2.594: the switches (default ON since 2026-12-17) of 'nothing we had in hand is dropped without a trace'
 # ⚠️ Imported as a bare module name, not through the dotted module path:
 # `wiring.details` matches a detail key by bare substring, and a dot followed
@@ -682,6 +683,73 @@ def stacked_upper_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
     return {"stage": "ADJUDICATE", "rule": rules[v.get("reason")], "quantity": Q.PITCH, "candidates": cands, "chosen": {"value": v.get("value")}}
 
 
+_ARC_GUESS_INDEX: Dict[int, Tuple[Any, Dict[str, List[Dict[str, Any]]]]] = {}
+
+
+def _arc_follows_guess_index(rec: "Record") -> Dict[str, List[Dict[str, Any]]]:
+    """ROADMAP 2.593 r7: `{head: [guess, ...]}` for every WRITTEN page run whose kind follows a guessed head (`kind_follows_guessed_head`, filed by
+    `ownership._page_binding` with `OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`), read from the standing `Q.PAGE_ARC_BINDING` verdicts once per record."""
+    from . import head_place_ink as _hpi
+    hit = _ARC_GUESS_INDEX.get(id(rec))
+    if hit is not None and hit[0] is rec:
+        return hit[1]
+    idx: Dict[str, List[Dict[str, Any]]] = {}
+    if _hpi.arc_follows_guess_enabled():
+        for v in rec.verdicts_of(Q.PAGE_ARC_BINDING):
+            if rec.verdict(Q.PAGE_ARC_BINDING, v["subject"]) is not v:
+                continue
+            for r_ in (v.get("detail") or {}).get("runs") or ():
+                fg = r_.get("kind_follows_guessed_head")
+                if not fg or r_.get("status") != _page_arc_bind.WRITTEN or not r_.get("start") or not r_.get("stop"):
+                    continue
+                for role in ("start", "stop"):
+                    idx.setdefault(str(r_[role]), []).append({
+                        "stage": "ADJUDICATE", "rule": _hpi.ARC_FOLLOWS_GUESS_RULE, "quantity": Q.ARC_KIND, "role": role,
+                        "word": _hpi.ARC_FOLLOWS_GUESS_WORD, "run": str(r_.get("row")),
+                        "candidates": [{"value": k, "support": 1.0} for k in fg.get("candidates") or ()],
+                        "chosen": {"value": fg.get("chosen")}})
+    _ARC_GUESS_INDEX.clear()
+    _ARC_GUESS_INDEX[id(rec)] = (rec, idx)
+    return idx
+
+
+def arc_follows_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.593 r7 (flag `OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`, built OFF): a note at either end of a tie or slur whose kind was read from a guessed
+    head's FIRST candidate (the pitch the file writes, in blue) -- the note is written GUESSED (blue), carrying the arc's kind and the other kind as
+    candidates, with the reason words `tie or slur: follows a guessed note`. The kind is the run's, read from the record: never a second copy."""
+    gs = _arc_follows_guess_index(rec).get(str(sub))
+    if not gs:
+        return None
+    g = dict(gs[0])
+    if len(gs) > 1:
+        g["arcs"] = [{"role": x["role"], "run": x["run"], "chosen": x["chosen"]} for x in gs]
+    return g
+
+
+def arc_guess_kinds(guess: Optional[Dict[str, Any]]) -> List[str]:
+    """ROADMAP 2.593 r7: the arc kinds (tie / slur) a note's guesses say follow a guessed head -- the arcs drawn blue on that note."""
+    if not guess:
+        return []
+    out = []
+    for g in [guess] + [x for x in (guess.get("also") or ()) if isinstance(x, dict)]:
+        if g.get("quantity") == Q.ARC_KIND:
+            for a in g.get("arcs") or [g]:
+                k = (a.get("chosen") or {}).get("value")
+                if k in ("tie", "slur") and k not in out:
+                    out.append(k)
+    return out
+
+
+def arc_guess_starts(guess: Optional[Dict[str, Any]]) -> bool:
+    """ROADMAP 2.593 r7: this note STARTS an arc whose kind follows a guessed head (its reason words are written once, at the start)."""
+    if not guess:
+        return False
+    for g in [guess] + [x for x in (guess.get("also") or ()) if isinstance(x, dict)]:
+        if g.get("quantity") == Q.ARC_KIND and any(a.get("role") == "start" for a in (g.get("arcs") or [g])):
+            return True
+    return False
+
+
 UNREAD_CARRY_INFER_DECIDER = "infer:carry_clef_past_unread_mark"
 
 
@@ -715,7 +783,8 @@ def every_guess_shown_enabled() -> bool:
 def _all_guesses_of(rec: "Record", sub: str) -> List[Dict[str, Any]]:
     """Every reader's guess for one head/rest, in the order `_guess_fields` has always asked them (the first is the one that has always won)."""
     out: List[Dict[str, Any]] = []
-    for reader in (guess_of, claim_guess_of, one_ink_guess_of, head_ink_guess_of, far_unread_guess_of, stacked_upper_guess_of, unread_carry_guess_of, no_stem_guess_of):
+    for reader in (guess_of, claim_guess_of, one_ink_guess_of, head_ink_guess_of, far_unread_guess_of, stacked_upper_guess_of, unread_carry_guess_of, no_stem_guess_of,
+                   arc_follows_guess_of):
         g = reader(rec, sub)
         if g:
             out.append(g)
@@ -732,7 +801,8 @@ def _guess_fields(rec: "Record", sub: str) -> Dict[str, Any]:
             first["also"] = [dict(x) for x in gs[1:]]
         return {"guess": first}
     g = (guess_of(rec, sub) or claim_guess_of(rec, sub) or one_ink_guess_of(rec, sub) or head_ink_guess_of(rec, sub)
-         or far_unread_guess_of(rec, sub) or stacked_upper_guess_of(rec, sub) or unread_carry_guess_of(rec, sub) or no_stem_guess_of(rec, sub))
+         or far_unread_guess_of(rec, sub) or stacked_upper_guess_of(rec, sub) or unread_carry_guess_of(rec, sub) or no_stem_guess_of(rec, sub)
+         or arc_follows_guess_of(rec, sub))
     return {"guess": g} if g else {}
 
 
@@ -833,6 +903,10 @@ def mark_guessed_note_xml(xml: str, guess: Optional[Dict[str, Any]]) -> str:
         return xml
     ind = m.group(1)
     xml = xml.replace("<note>", f'<note color="{GUESS_COLOR}">', 1)
+    for k_ in arc_guess_kinds(guess):
+        # ROADMAP 2.593 r7: the tie or slur whose kind follows a guessed head is drawn blue too
+        tag = "<tied " if k_ == "tie" else "<slur "
+        xml = xml.replace(tag, f'{tag}color="{GUESS_COLOR}" ')
     if "</notations>" in xml:
         return xml.replace("</notations>",
                            f"  {carrier}\n{ind}  </notations>", 1)
@@ -10596,6 +10670,16 @@ def _red_bar_word_xml(word: str, indent: str = "      ") -> str:
             f"{indent}</direction>")
 
 
+def _blue_word_xml(word: str, indent: str = "      ") -> str:
+    """ROADMAP 2.593 r7: words above a note in the guess colour (a guess's reason, never a red bar's)."""
+    return (f'{indent}<direction placement="above">\n'
+            f"{indent}  <direction-type>\n"
+            f'{indent}    <words color="{GUESS_COLOR}">'
+            f"{_legacy._xml_escape(word)}</words>\n"
+            f"{indent}  </direction-type>\n"
+            f"{indent}</direction>")
+
+
 def _gap_xml(units: int, voice: int, indent: str = "      ",
              word: Optional[str] = None) -> List[str]:
     """The unread span: a red `unread` bracket over an INVISIBLE `<forward>`
@@ -10818,6 +10902,10 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
             if _word not in {w for h in heads for w in (h.get("unread_arc_words") or ())}:
                 out.append(_red_bar_word_xml(_word))
                 counters["open_arcs_marked"] += 1
+        if any(arc_guess_starts(h.get("guess")) for h in heads):
+            # ROADMAP 2.593 r7 (`OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`): an arc whose kind follows a guessed note -- blue words at its first note, once
+            out.append(_blue_word_xml(_hpi_words.ARC_FOLLOWS_GUESS_WORD))
+            counters["arcs_following_a_guessed_note"] += 1
         for n, head in enumerate(heads):
             # ⚠️ LOWEST NOTE FIRST — `group_chords_in_measure` already sorts
             # the group that way and the order is load-bearing: MusicXML takes

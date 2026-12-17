@@ -16951,10 +16951,27 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
                     continue
                 inside.update(_claim_boxes_inside(binary, area, detections.get(R.cell(p, sys_idx, li, kk).to_key(), ()), cc,
                                                   lambda j, kk=kk: R.glyph(p, sys_idx, li, kk, j).to_key(), lines, sp))
+            ink_order: Dict[str, Any] = {}
+            if change and ink is not None:
+                if os.environ.get("OMR_CLEF_CHANGE_BAR_FROM_ITS_INK", "").strip().lower() in ("1", "true", "yes", "on"):
+                    # ROADMAP 2.593 r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF): which marks of the clef's own bar stand LEFT of its ink -- each mark's own
+                    # ink (its rightmost inked column off the lines, `head_place_ink.ink_right_edge`) against the clef's claimed ink's left edge. EXPORT writes
+                    # the clef after the last of them; the box only says where each mark's ink is looked for
+                    from . import head_place_ink as _HPIc
+                    left_of, right_of = [], []
+                    for j, d in enumerate(detections.get(R.cell(p, sys_idx, li, k).to_key(), ())):
+                        pb = _page_box(mycells[k], d)
+                        if pb is None or CL.overlaps(area, pb) and _overlap_share(pb, area) >= 0.5:
+                            continue                           # the clef's own box(es)
+                        xr = _HPIc.ink_right_edge(ink, pb, CP.local_lines(ink, lines, sp, 0.5 * (pb[0] + pb[2])), sp)
+                        if xr is None:
+                            continue
+                        (left_of if xr <= area[0] else right_of).append(R.glyph(p, sys_idx, li, k, j).to_key())
+                    ink_order = {"ink_left_of_clef": left_of, "ink_right_of_clef": right_of}
             log.observe(ssub, Q.CLAIMED_AREA, area, reader=READERS.CV_CLAIMED_REGISTER, frame=frame_cell(k), cell=k,
                         owner=CL.OWNER_CLEF, owner_row=None, owner_glyph=None, unit="area", standing="READ", source=CP.SOURCE,
                         change=bool(change), kind=f["kind"], family=f["family"], line=f["line"], residual=f["residual"],
-                        witnesses=list(f["witnesses"]), detector_box=f["box"], shape=f["shape"], boxes_inside=inside,
+                        witnesses=list(f["witnesses"]), detector_box=f["box"], shape=f["shape"], boxes_inside=inside, **ink_order,
                         **({"barline_ink_px": f["barline_px"]} if f.get("barline_px") else {}),
                         space_page_px=round(sp, 3))
             if stroke_cells:
