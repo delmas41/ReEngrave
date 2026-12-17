@@ -84,3 +84,45 @@ class OpenArcNamesEveryChordMember(unittest.TestCase):
 
     def test_off_unchanged(self):
         self.assertEqual(self._notes(False), [("glyph/3/0/2/0/7", "start"), ("glyph/3/0/2/1/7", "stop")])
+
+
+class ClefChangeBarFromItsInk(unittest.TestCase):
+    """r6 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF; EXPORT). The real rows of Brahms p1 Bassoon (staff/1/1/3, ON record of round 6): a
+    tenor clef claimed in bar 18 (cell 3) and a bass clef claimed at the end of bar 19 (cell 4, Sean: the clef is in bar 19). No head of
+    bar 19 was pitched from the bass clef (the two barline boxes that had carried it in OFF are no heads), so today it is written in bar 20."""
+    ROWS = [{"id": "obs:094303", "value": [3240.0, 4894.0, 3314.0, 5017.0],
+             "detail": {"source": "clef_pagewide", "cell": 3, "change": True, "kind": "tenor", "family": "C", "line": 4}},
+            {"id": "obs:094307", "value": [3917.0, 4928.0, 3986.4, 5004.0],
+             "detail": {"source": "clef_pagewide", "cell": 4, "change": True, "kind": "bass", "family": "F", "line": 4}}]
+    PITCHES = [{"subject": "glyph/1/1/3/4/0", "reason": "position_and_clef_change", "basis": ["obs:067817", "obs:094303"]},
+               {"subject": "glyph/1/1/3/5/1", "reason": "position_and_clef_change", "basis": ["obs:067825", "obs:094307"]},
+               {"subject": "glyph/1/1/3/3/2", "reason": "position_and_clef_change", "basis": ["vrd:107570", "obs:094303"]}]
+
+    class _Rec:
+        def __init__(self, rows, pitches):
+            self._rows, self._p = rows, pitches
+
+        def obs(self, q, key):
+            return list(self._rows) if key == "staff/1/1/3" else []
+
+        def verdicts_of(self, q):
+            return list(self._p)
+
+    def _bars(self, on):
+        import os
+        from tools.omr.staged import export as E
+        old = os.environ.get(E.CLEF_BAR_FROM_INK_ENV)
+        os.environ[E.CLEF_BAR_FROM_INK_ENV] = "1" if on else "0"
+        try:
+            return E._clef_changes_by_bar(self._Rec(self.ROWS, self.PITCHES), "staff/1/1/3")
+        finally:
+            if old is None:
+                os.environ.pop(E.CLEF_BAR_FROM_INK_ENV, None)
+            else:
+                os.environ[E.CLEF_BAR_FROM_INK_ENV] = old
+
+    def test_off_the_bass_clef_moves_to_bar_20(self):
+        self.assertEqual(self._bars(False), {3: "tenor", 5: "bass"})
+
+    def test_on_each_clef_stands_in_the_bar_of_its_own_ink(self):
+        self.assertEqual(self._bars(True), {3: "tenor", 4: "bass"})
