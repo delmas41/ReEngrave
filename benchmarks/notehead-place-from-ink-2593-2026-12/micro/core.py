@@ -1,0 +1,34 @@
+import json, collections, numpy as np
+D='/Users/seanjohnson/Desktop/ReEngrave-manager-briefs/2026-12-14/data_2593/'
+B=json.load(open(D+'trace.json'))['boxes']
+S=json.load(open('staffs.json'))
+INK={}
+def ink(plate,page):
+    k=(plate,page)
+    if k not in INK:
+        a=np.load(D+f'rgb_{plate}_{page}.npy'); INK[k]=(a[...,:3].mean(axis=2)<128)
+    return INK[k]
+def staff_of(b):
+    p=b['subj'].split('/'); return f"staff/{p[1]}/{p[2]}/{p[3]}"
+def nominal_lines(b):
+    return [float(v) for v in S[b['plate']]['staff'][staff_of(b)]['staff_lines'][0]]
+def local_lines(I, lines, sp, x, win=3.0, reach=0.5):
+    H,W=I.shape; xa,xb=max(0,int(x-win*sp)),min(W,int(x+win*sp)); r=int(round(reach*sp))
+    best,bd=-1,0
+    for dy in range(-r,r+1):
+        tot=sum(float(I[int(round(y))+dy,xa:xb].mean()) for y in lines if 0<=int(round(y))+dy<H)
+        if tot>best+1e-9 or (abs(tot-best)<=1e-9 and abs(dy)<abs(bd)): best,bd=tot,dy
+    return [y+bd for y in lines]
+def show(b, extra=4.0, cols=None):
+    I=ink(b['plate'],b['page']); x0,y0,x1,y1=b['box']; u=b['u']
+    L=local_lines(I,nominal_lines(b),u,(x0+x1)/2)
+    xa=int(x0-0.6*u); xb=int(x1+0.6*u); ya=int(y0-extra*u/2); yb=int(y1+extra*u/2)
+    out=[f"{b['plate']} p{b['page']} {b['subj']} {b['cls']} conf {b['conf']} box {b['box']} pos {b['pos']} u {u}  local lines {[round(v,1) for v in L]}"]
+    for y in range(ya,yb):
+        row=''.join('#' if I[y,x] else ('|' if (x==int(x0) or x==int(x1)) and y0<=y<=y1 else '.') for x in range(xa,xb))
+        tag=''
+        for i,l in enumerate(L):
+            if abs(y-l)<0.6: tag=f' <- line {i} (pos {2*i})'
+        p=(y-L[0])/(u/2)
+        out.append(f"{y:5d} {p:6.2f} {row}{tag}")
+    return '\n'.join(out)

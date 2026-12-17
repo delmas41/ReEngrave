@@ -1,0 +1,254 @@
+"""ROADMAP 2.593 (flag `OMR_HEAD_PLACE_FROM_INK`, built OFF): a notehead's place on the staff is read from its own ink against its own
+staff's lines; the detector box only says where to look (Sean 2026-12-16: "boxes are only for identifying and the read must come from the
+ink itself").
+
+THE RULE (ours, in a musician's words): a head in a space stays between its two lines (it fills its space and stops at both lines); a head
+on a line shows on both sides of its line, about the same on each side (a hollow head shows its hole on both sides). Heads that share one
+column on one side of a stem are a third or more apart, never a second. The place is the one reading of the column that the ink does not
+contradict; where none or more than one fits, CANNOT TELL (never from a box's centre, edge or size).
+
+`head_place` is ONE pure function: page ink (bool, True = ink), the column's x range, one seed (y0, y1) per head (where to look; a box only
+identifies a head), the five staff lines AT this x, the staff space. It returns a place per head or a refusal with every reading's reason.
+
+The numbers (MEASUREMENTS on Litolff pp 2-3 and Brahms p1, judged single heads; they may only narrow until another publisher confirms):
+ - black: a head on a line shows >= SHOW_BLACK sp of solid ink beyond its line on each side (judged q05 0.31 Litolff, 0.37 Brahms); a head in
+   a space shows <= CLEAR_BLACK sp beyond its lines (judged q95 0.12 Litolff, 0.04 Brahms; max 0.19);
+ - hollow: on a line q25 0.39 / median 0.51; in a space q95 0.20, max 0.25 (Litolff's hollow heads are taller than a space);
+ - between the two cut-offs a check is UNSURE and the reading is not chosen.
+"""
+import itertools, os
+import numpy as np
+
+ENV = "OMR_HEAD_PLACE_FROM_INK"
+SHOW_BLACK, CLEAR_BLACK = 0.30, 0.22
+SHOW_HOLLOW, CLEAR_HOLLOW = 0.40, 0.32
+VIRTUAL_SLACK = 0.15   # past a ledger step with no line printed there, a head may run on a little
+#: heads whose boxes share at least this share of the narrower width, and whose centres are within this many spaces, are one column
+COLUMN_X_SHARE = 0.5
+COLUMN_Y_SPACES = 1.4
+#: two boxes overlapping this much are one head boxed twice
+SAME_HEAD_IOU = 0.4
+#: the five lines AT x: one shift of the cell's own lines within this many spaces
+LOCAL_REACH_SPACES = 0.5
+LOCAL_WINDOW_SPACES = 3.0
+
+
+def enabled() -> bool:
+    """Built OFF: only an explicit "1"/"true"/"yes"/"on" turns it on."""
+    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def local_lines(ink, lines, sp, x):
+    """The five lines measured AT x: the one vertical shift (within LOCAL_REACH_SPACES) of the given lines that puts the most ink under all
+    five together over LOCAL_WINDOW_SPACES either side of x (CLAUDE.md section 5: never a staff-wide value)."""
+    H, W = ink.shape
+    xa, xb = max(0, int(x - LOCAL_WINDOW_SPACES * sp)), min(W, int(x + LOCAL_WINDOW_SPACES * sp))
+    r = int(round(LOCAL_REACH_SPACES * sp))
+    if xb - xa < 3:
+        return [float(v) for v in lines]
+    best, bd = -1.0, 0
+    for dy in range(-r, r + 1):
+        tot = sum(float(ink[int(round(y)) + dy, xa:xb].mean()) for y in lines if 0 <= int(round(y)) + dy < H)
+        if tot > best + 1e-9 or (abs(tot - best) <= 1e-9 and abs(dy) < abs(bd)):
+            best, bd = tot, dy
+    return [float(y) + bd for y in lines]
+
+
+def columns(boxes, sp):
+    """Group head boxes (page px x0,y0,x1,y1) into columns: lists of indices. A box overlapping a member by SAME_HEAD_IOU is that head boxed
+    twice and joins nothing (it is returned in `twins`)."""
+    def iou(a, c):
+        ix = max(0.0, min(a[2], c[2]) - max(a[0], c[0])); iy = max(0.0, min(a[3], c[3]) - max(a[1], c[1])); i = ix * iy
+        u = (a[2] - a[0]) * (a[3] - a[1]) + (c[2] - c[0]) * (c[3] - c[1]) - i
+        return i / u if u > 0 else 0.0
+    out = {}
+    for i, b in enumerate(boxes):
+        col = [i]
+        for j, o in enumerate(boxes):
+            if j == i:
+                continue
+            ov = min(o[2], b[2]) - max(o[0], b[0]); w = min(o[2] - o[0], b[2] - b[0])
+            if ov < COLUMN_X_SHARE * w or abs((o[1] + o[3]) / 2 - (b[1] + b[3]) / 2) > COLUMN_Y_SPACES * sp:
+                continue
+            if any(iou(o, boxes[c]) > SAME_HEAD_IOU for c in col):
+                continue
+            col.append(j)
+        others = [k for k in range(len(boxes)) if k not in col and not any(iou(boxes[k], boxes[c]) > SAME_HEAD_IOU for c in col)]
+        out[i] = (col, others)
+    return out
+
+
+
+def column_profile(ink, xa, xb, ytop, ybot, sp):
+    """the column's own columns, stems taken out: a stem is a NARROW group of columns (at most 0.3 sp wide) whose ink runs on unbroken
+    at least 0.7 sp beyond the head (above its top or below its bottom). A beam or an arc crossing is wide, and stays."""
+    H,W=ink.shape; n=xb-xa
+    def runs(y_start, step):
+        out=np.zeros(n)
+        for j in range(n):
+            y=int(round(y_start)); c=0
+            while 0<=y<H and ink[y,xa+j] and c<2*sp: c+=1; y+=step
+            out[j]=c
+        return out
+    # start a little inside the head's seed edge so a stem joined to the head is followed out of it
+    up=runs(ytop+0.15*sp,-1); dn=runs(ybot-0.15*sp,1)
+    long_=(np.maximum(up,dn)>=0.7*sp+0.15*sp)
+    keep=np.ones(n,bool); j=0
+    while j<n:
+        if long_[j]:
+            k=j
+            while k<n and long_[k]: k+=1
+            if k-j<=max(2,0.3*sp): keep[max(0,j-1):min(n,k+1)]=False
+            j=k
+        else: j+=1
+    if keep.sum()<0.5*n: keep[:]=True
+    return keep
+def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=None, others=(), hollow=False):
+    """See the module docstring. `others`: boxes of other marks (page px) whose area is neither this column's ink nor its absence.
+    Returns {'place': [step per seed] or None, 'agree': [step or None per seed] where several readings fit, 'why', 'hyp', 'depth', 'seedpos'}."""
+    if show is None: show=SHOW_HOLLOW if hollow else SHOW_BLACK
+    if clear is None: clear=CLEAR_HOLLOW if hollow else CLEAR_BLACK
+    H,W=ink.shape; hs=sp/2.0
+    xa=max(0,int(round(xa))); xb=min(W,int(round(xb)))
+    L=[float(v) for v in lines]; L0=L[0]; L4=L[-1]
+    ytop=min(s[0] for s in seeds); ybot=max(s[1] for s in seeds)
+    ya=max(0,int(ytop-2.5*sp)); yb=min(H,int(ybot+2.5*sp))
+    keep=column_profile(ink,xa,xb,ytop,ybot,sp)
+    win=ink[ya:yb,xa:xb][:,keep]
+    valid=np.ones_like(win,bool)
+    cols=np.arange(xa,xb)[keep]
+    for (ox0,oy0,ox1,oy1) in others:   # another boxed mark's area: not this column's ink, and not its absence either
+        r0=max(ya,int(oy0)); r1=min(yb,int(np.ceil(oy1))); cm=(cols>=ox0)&(cols<ox1)
+        if r1>r0 and cm.any(): valid[r0-ya:r1-ya][:,cm]=False
+    nv=valid.sum(axis=1)
+    frac=np.where(nv>=max(2,0.4*len(cols)),(win&valid).sum(axis=1)/np.maximum(nv,1),0.0); occ=frac>=occ_thr
+    if hollow:
+        # a hollow head's row through its hole is two walls: inked at both sides of the column counts as the head's row
+        for k in range(len(occ)):
+            if not occ[k]:
+                idx=np.flatnonzero(win[k]&valid[k])
+                if len(idx)>=2 and (idx[-1]-idx[0]+1)>=0.6*len(cols) and frac[k]>=0.12: occ[k]=True
+    ys=np.arange(ya,yb)
+    # line rows: near a staff line AND the line runs on across a wide stretch either side of the column (its own thickness, measured here)
+    wa=max(0,int(xa-3*sp)); wb=min(W,int(xb+3*sp)); g=int(0.3*sp)
+    fcols=np.array([x for x in range(wa,wb) if not (xa-g<=x<xb+g)])
+    fl=ink[ya:yb][:,fcols] if len(fcols) else np.zeros((len(ys),0),bool)
+    fv=np.ones_like(fl,bool)
+    for (ox0,oy0,ox1,oy1) in others:   # another head beside the column is not the line
+        r0=max(ya,int(oy0)); r1=min(yb,int(np.ceil(oy1))); cm=(fcols>=ox0)&(fcols<ox1) if len(fcols) else np.zeros(0,bool)
+        if r1>r0 and cm.any(): fv[r0-ya:r1-ya][:,cm]=False
+    fn=fv.sum(axis=1)
+    lf=np.where(fn>=3,(fl&fv).sum(axis=1)/np.maximum(fn,1),0.0)
+    isline=np.zeros(len(ys),bool)
+    for l in L: isline|=(np.abs(ys-l)<=0.3*sp)&(lf>=0.7)
+    # a hollow head's hole: a row of the column with ink, then white, then ink (the white is enclosed)
+    def holerow(k):
+        r=win[k]&valid[k]
+        idx=np.flatnonzero(r)
+        if len(idx)<2: return False
+        inner=~r[idx[0]:idx[-1]+1]
+        return inner.sum()>=max(2,0.15*len(cols)) and not isline[k]
+    # staff step of a row against the lines AT this x (piecewise between the five lines, the mean gap beyond them)
+    gap=(L4-L0)/4.0
+    def pos_of(y):
+        if y<=L0: return (y-L0)/(gap/2)
+        if y>=L4: return 8+(y-L4)/(gap/2)
+        i=min(3,int(np.searchsorted(L,y))-1); return 2*i+2*(y-L[i])/(L[i+1]-L[i])
+    def y_of(p):
+        if p<=0: return L0+p*gap/2
+        if p>=8: return L4+(p-8)*gap/2
+        i=min(3,int(p//2)); return L[i]+(p-2*i)/2*(L[i+1]-L[i])
+    def edge(l_pos, side):
+        """first row index beyond the line at step l_pos on side -1 (above) / +1 (below); a ledger step (no staff line) -> the row at it"""
+        yl=y_of(l_pos); i=int(round(yl))-ya
+        if 0<=l_pos<=8:
+            j=i
+            # walk through this line's own rows
+            k=i
+            while 0<=k<len(ys) and (isline[k] or abs(ys[k]-yl)<1.0): k+=side
+            return k+side   # one row more: the line's own soft edge is not the head's ink
+        return i
+    fullwin=ink[ya:yb,xa:xb]
+    def extent(k):
+        # how wide the row's ink reaches across the column, stems included (a stem on a head's side is the edge of its width),
+        # given ink of its own beside any stem
+        if frac[k]<0.2: return 0.0
+        idx=np.flatnonzero(fullwin[k]); return (idx[-1]-idx[0]+1)/fullwin.shape[1] if len(idx) else 0.0
+    def depth(l_pos, side):
+        """head ink attached to the line on that side: contiguous inked rows from the line's edge, in sp; and whether it reached the next line.
+        ATTACHED means head-wide where it meets the line (a head is wide at a line it sits on or against; a stroke or an arc's end crossing is not)"""
+        k=edge(l_pos,side); n=0; nxt=y_of(l_pos+2*side)
+        near=[kk for kk in range(k,k+side*max(2,int(round(0.15*sp))),side) if 0<=kk<len(ys)]
+        if not near or max(extent(kk) for kk in near)<0.6: return 0.0, False
+        solid=(lambda kk: occ[kk]) if hollow else (lambda kk: frac[kk]>=0.5)   # a black head is solid ink; a beam or slur crossing it is not
+        while 0<=k<len(ys) and solid(k) and not isline[k] and (ys[k]-nxt)*side<0: n+=1; k+=side
+        reached= (0<=k<len(ys) and isline[k])
+        return n/sp, reached
+    seedpos=[pos_of((s[0]+s[1])/2) for s in seeds]
+    cands=[[p for p in range(int(np.floor(sp_-1.5)),int(np.ceil(sp_+1.5))+1) if abs(p-sp_)<=1.5] for sp_ in seedpos]
+    D={}
+    def dep(l,side):
+        if (l,side) not in D: D[(l,side)]=depth(l,side)
+        return D[(l,side)]
+    out_depth={}
+    for l in range(-2,11,2):
+        for side in (-1,1): out_depth[(l,side)]=dep(l,side)[0]
+    results=[]
+    for P in itertools.product(*cands):
+        order=np.argsort(seedpos); Ps=[P[i] for i in order]
+        if any(Ps[i+1]-Ps[i]<2 for i in range(len(Ps)-1)): continue
+        if min(Ps)<-1 or max(Ps)>9: continue
+        verdict='fits'; why=[]; close=[]
+        for p in Ps:
+            if p%2==0:
+                for side in (-1,1):
+                    d,_=dep(p,side)
+                    if d<clear: verdict='no'; why.append(f'line {p}: nothing on side {side:+d}')
+                    elif d<show and verdict=='fits': verdict='unsure'; why.append(f'line {p}: {d:.2f}sp on side {side:+d}')
+                    close.append(d-show)
+                da,db=dep(p,-1)[0],dep(p,1)[0]
+                if min(da,db)>=clear and min(da,db)<0.5*max(da,db): verdict='no'; why.append(f'line {p}: not the same on both sides ({da:.2f}/{db:.2f}sp)')
+                if hollow:
+                    yl=y_of(p)
+                    for side in (-1,1):
+                        k=edge(p,side); ok=False
+                        for kk in range(k, k+side*int(0.35*sp), side):
+                            if 0<=kk<len(ys) and holerow(kk): ok=True; break
+                        if not ok: verdict='no'; why.append(f'line {p}: hollow head shows no hole on side {side:+d}')
+        # the stack's outer edges: no head ink beyond the bounding line
+        top,bot=Ps[0],Ps[-1]
+        for p,side in ((top,-1),(bot,1)):
+            bl=p+side if p%2 else p+2*side   # the line bounding the head's ink on that side
+            if bl<-2 or bl>10: continue
+            d,_=dep(bl,side)
+            sl=0.0 if 0<=bl<=8 else VIRTUAL_SLACK
+            d=d-sl
+            if d>=show: verdict='no'; why.append(f'edge line {bl}: {d:.2f}sp beyond on side {side:+d}')
+            elif d>clear and verdict=='fits': verdict='unsure'; why.append(f'edge line {bl}: {d:.2f}sp beyond')
+            close.append(clear-d)
+        # a head in a space fills its space (touches both lines) unless another head of the column is beside it
+        for p in Ps:
+            if p%2:
+                for side in (-1,1):
+                    l=p+side
+                    if not (0<=l<=8): continue   # the open side of a space outside the staff: no line to fill to
+                    d,reached=dep(l,-side)
+                    if d<show and not reached: verdict='no'; why.append(f'space {p}: empty against line {l}')
+                if hollow:
+                    ym=y_of(p); km=int(round(ym))-ya
+                    if not any(0<=kk<len(ys) and holerow(kk) for kk in range(km-int(0.2*sp),km+int(0.2*sp)+1)):
+                        verdict='no'; why.append(f'space {p}: hollow head shows no hole in its space')
+        results.append((tuple(P),verdict,why,min(close) if close else 0.0))
+    fits=[r for r in results if r[1]=='fits']; unsure=[r for r in results if r[1]=='unsure']
+    out={'depth':out_depth,'seedpos':[round(v,2) for v in seedpos],'hyp':[(r[0],r[1],r[2][:2]) for r in results]}
+    if len(fits)==1 and not unsure:
+        out['place']=list(fits[0][0]); out['why']='one reading fits'
+    elif len(fits)==1:
+        out['place']=None; out['why']='one fits, another is unsure'; out['near']=[u[0] for u in unsure]
+    elif len(fits)>1:
+        # heads every fitting reading agrees on
+        agree=[fits[0][0][i] if all(f[0][i]==fits[0][0][i] for f in fits) else None for i in range(len(seeds))]
+        out['place']=None; out['agree']=agree; out['why']=f'{len(fits)} readings fit'
+    else:
+        out['place']=None; out['why']='no reading fits'
+    return out

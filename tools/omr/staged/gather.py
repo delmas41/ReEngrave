@@ -2066,7 +2066,13 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
     # ROADMAP 2.516 (flag OMR_STACKED_UPPER_SHARES_INK, default ON): the upper of two stacked heads, measured as a whole head
     from . import stacked_upper as _stacked_upper
     stacked_on = _stacked_upper.enabled()
-    page_binary = getattr(getattr(pws, "page", None), "binary", None) if (ink_pos_on or far_guess_on or hole_on or stacked_on) else None
+    # ROADMAP 2.593 (flag OMR_HEAD_PLACE_FROM_INK, built OFF): a head inside the staff is placed by its own ink against its own lines; the box
+    # only says where to look. Where the ink places it, no box-centre patch below runs for it; where it cannot tell, today's row stands and
+    # carries the refusal (what is written for those is the owner's call).
+    from . import head_place_ink as _hpi
+    place_on = _hpi.enabled()
+    page_binary = getattr(getattr(pws, "page", None), "binary", None) if (ink_pos_on or far_guess_on or hole_on or stacked_on or place_on) else None
+    page_ink = (page_binary == 0) if (place_on and page_binary is not None and getattr(page_binary, "ndim", 0) == 2) else None
 
     def foreign_by_cell(c: Any, dets: Sequence[Any]) -> List[Any]:
         return [pb for pb in (_page_box(c, od) for od in dets if head_ink.is_foreign_class(od.smufl_name)) if pb is not None]
@@ -2116,12 +2122,25 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                     half_step=float(half_step), lines=len(
                         list(getattr(c, "staff_line_ys_canonical", None) or [])))
         held: Dict[int, Tuple[Any, float, Dict[str, Any]]] = {}
+        placed = _head_places_from_ink(c, dets, page_ink, float(top_y), float(half_step)) if page_ink is not None else {}
         for gi, d in enumerate(dets):
             if not d.smufl_name.startswith(_NOTEHEAD_PREFIX):
                 continue
             pos_float = (d.y_center - top_y) / half_step
             box_pos = pos_float
             g = R.glyph(sub.page, sub.system, sub.staff, sub.cell, gi)
+            got = placed.get(gi)
+            if got is not None and got.get("step") is not None:
+                # 2.593: the ink placed it; the detector's own reading rides on the row
+                extra_p = {"head_place_from_ink": int(got["step"]), "detector_position_float": round(float(box_pos), 3),
+                           "head_place_why": got["why"]}
+                pos_float = float(got["step"])
+                if stacked_on:
+                    held[gi] = (g, pos_float, extra_p)
+                    continue
+                log.observe(g, Q.NOTEHEAD_STAFF_POSITION, pos_float, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
+                            residual=0.0, rounded=int(got["step"]), **extra_p)
+                continue
             # ⚠️ ROADMAP 2.73. A box that is half a hollow head cut by a line
             # centres half a head off the head: ITS centre reads a space where
             # the head sits ON the line. Where `gather_head_line_cut` found the
@@ -2194,6 +2213,9 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                                          ink_centre_extent=[round(v, 1) for v in gotf["extent"]])
                     else:
                         extra = dict(extra, ink_centre_why=gotf["why"])
+            if got is not None:
+                # 2.593: the ink could not tell; today's row stands, the refusal and its readings ride on it (counted)
+                extra = dict(extra, head_place_refused=got["why"], head_place_readings=got.get("readings"))
             if stacked_on:
                 # ROADMAP 2.516 round 4: the pair rule needs both heads of a stack decided before either is filed
                 held[gi] = (g, pos_float, extra)
@@ -2208,6 +2230,48 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                             reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                             residual=abs(pos_float - round(pos_float)),
                             rounded=int(round(pos_float)), **extra)
+
+
+def _head_places_from_ink(c: Any, dets: Sequence[Any], page_ink: Any, top_y: float, half_step: float) -> Dict[int, Dict[str, Any]]:
+    """ROADMAP 2.593 (`head_place_ink`): `{det index: {"step": int or None, "why": str, "readings": [...]}}` for every notehead box of the
+    cell whose box says it is inside the staff (steps -1..9). The cell's own lines, in page px, measured again AT the column's x; the boxes
+    only identify the heads and where to look; another head's box beside the column is masked. Far heads are not touched (page-facts: a far
+    head is placed by its ledger lines only)."""
+    from . import head_place_ink as H
+    bbox = getattr(c, "bbox_page_px", None); up = getattr(c, "upscale_factor", None)
+    lines_c = list(getattr(c, "staff_line_ys_canonical", None) or [])
+    if not bbox or not up or len(lines_c) != 5:
+        return {}
+    idx = [gi for gi, d in enumerate(dets) if d.smufl_name.startswith(_NOTEHEAD_PREFIX)]
+    boxes = [_page_box(c, dets[gi]) for gi in idx]
+    if any(b is None for b in boxes):
+        return {}
+    sp = 2.0 * half_step / float(up)
+    lines_p = [float(bbox[1]) + float(v) / float(up) for v in lines_c]
+    hollow_kind = ("noteheadHalf", "noteheadWhole", "noteheadDoubleWhole")
+    groups = H.columns(boxes, sp)
+    out: Dict[int, Dict[str, Any]] = {}
+    done: Dict[Tuple[int, ...], Dict[str, Any]] = {}
+    for k, gi in enumerate(idx):
+        box_step = (dets[gi].y_center - top_y) / half_step
+        if not (-1.5 < box_step < 9.5):
+            continue
+        col, others = groups[k]
+        key = tuple(sorted(col))
+        if key not in done:
+            xa = min(boxes[j][0] for j in col); xb = max(boxes[j][2] for j in col)
+            L = H.local_lines(page_ink, lines_p, sp, (xa + xb) / 2.0)
+            try:
+                done[key] = H.head_place(page_ink, xa, xb, [(boxes[j][1], boxes[j][3]) for j in key], L, sp,
+                                         others=[boxes[j] for j in others],
+                                         hollow=any(dets[idx[j]].smufl_name.startswith(hollow_kind) for j in key))
+            except Exception as e:  # a measure that fails says so; it never decides
+                done[key] = {"place": None, "why": f"measure_failed:{type(e).__name__}", "hyp": []}
+        r = done[key]; at = key.index(k)
+        step = r["place"][at] if r.get("place") else ((r.get("agree") or [None] * len(key))[at])
+        out[gi] = {"step": step, "why": r["why"],
+                   "readings": [[list(h[0]), h[1]] for h in r.get("hyp", []) if h[1] != "no"]}
+    return out
 
 
 def _stacked_pair_resolve(held: Dict[int, Tuple[Any, float, Dict[str, Any]]]) -> Dict[int, Tuple[Any, float, Dict[str, Any]]]:
