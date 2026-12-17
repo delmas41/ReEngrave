@@ -147,6 +147,20 @@ class HeadPlaceFromInk(unittest.TestCase):
         finally:
             H.EDGE_JOINED, H.BOUND_CANDIDATES = old
 
+    def test_r4_a_barline_under_a_box_is_never_a_head(self):
+        # Mozart 40 (Baerenreiter, the third publisher, untuned): the detector drew a notehead box over a barline. No reading passes, and the
+        # ink under the box is a barline's width, not a head's -> no candidate, unread. With the head-width check off it became a blue note.
+        old = H.BOUND_MIN_WIDTH
+        try:
+            H.BOUND_MIN_WIDTH = 0.0
+            r0, _, _ = _read("mozart_barline_box")
+            self.assertIsNone(r0["place"]); self.assertTrue(r0.get("candidates"))     # the control fails where it should
+            H.BOUND_MIN_WIDTH = old
+            r1, _, _ = _read("mozart_barline_box")
+            self.assertIsNone(r1["place"]); self.assertFalse(r1.get("candidates"))
+        finally:
+            H.BOUND_MIN_WIDTH = old
+
     def test_r3_claimed_ink_set_aside_and_a_claim_never_eats_a_head(self):
         ink, m = _case("horns32_dynamic_below")
         sp = m["sp"]; hb = m["heads"][0]["box"]

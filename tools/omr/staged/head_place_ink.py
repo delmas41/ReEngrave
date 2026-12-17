@@ -56,6 +56,8 @@ BOUND_MAX = 3
 BOUND_REACH = 0.35
 #: the head's own rows near a step must add up to this share of a staff space (a line's ragged edge is one or two rows)
 BOUND_MIN_ROWS = 0.2
+#: the head's own ink at those rows must be at least this wide (sp): a head is about 1.2-1.4 sp on all three publishers; a barline or stem ~0.15
+BOUND_MIN_WIDTH = 0.6
 GAP_BAND_CHECK = True
 GAP_BAND_INSET = 0.25
 #: both sides measured on judged columns (micro/gapband.py, round 3): the true reading's band 0 to 0.25, the other fitting readings' 1.0
@@ -450,8 +452,22 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
             # staff the lines alone give no candidate)
             k=int(round(y_of(st)))-ya; w=max(1,int(round(BOUND_REACH*sp)))
             # and more than a line's ragged edge: at least BOUND_MIN_ROWS of a staff space of such rows
-            n=sum(1 for kk in range(k-w,k+w+1) if 0<=kk<len(ys) and occ[kk] and not isline[kk])
+            # and the ink there is as wide as a head (read on the page's ink, the box only says where to look; claimed ink set aside):
+            # a barline, a stem or a clef's stroke under a box is narrow, a head is not
+            n=sum(1 for kk in range(k-w,k+w+1) if 0<=kk<len(ys) and occ[kk] and not isline[kk] and _head_wide(kk+ya))
             return n>=max(2,BOUND_MIN_ROWS*sp)
+        def _head_wide(y):
+            x0=max(0,int(xa-0.5*sp)); x1=min(W,int(xb+0.5*sp))
+            row=ink[y,x0:x1].copy()
+            if claimed is not None: row&=~claimed[y,x0:x1]
+            idx=np.flatnonzero(row)
+            if not len(idx): return False
+            gap=max(1,int(0.6*sp)) if hollow else 1
+            best=run=1
+            for j in range(1,len(idx)):
+                run=run+(idx[j]-idx[j-1]) if idx[j]-idx[j-1]<=gap else 1
+                best=max(best,run)
+            return best>=BOUND_MIN_WIDTH*sp
         bc=[]; bm=[]
         for i in range(len(seeds)):
             best={}

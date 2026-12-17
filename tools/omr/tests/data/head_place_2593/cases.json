@@ -482,5 +482,31 @@
    160.03999999999996
   ],
   "sp": 16.0
+ },
+ "mozart_barline_box": {
+  "source": "mozart40 Baerenreiter 1957 p0 glyph/0/0/5/1/10 (crop x 1816..1993, y 1927..2211 of the pipeline page raster)",
+  "truth": [],
+  "where": "a detector notehead box drawn over a barline (no head printed: the print itself)",
+  "heads": [
+   {
+    "subj": "glyph/0/0/5/1/10",
+    "cls": "noteheadBlack",
+    "box": [
+     86.21405750798726,
+     129.8817891373801,
+     91.70926517571888,
+     155.1597444089457
+    ]
+   }
+  ],
+  "others": [],
+  "staff_lines": [
+   67.5,
+   89.5,
+   111.5,
+   132.5,
+   154.5
+  ],
+  "sp": 21.5
  }
 }

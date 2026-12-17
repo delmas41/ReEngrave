@@ -17,7 +17,7 @@ obs = json.load(open(REC))['record']['observations']
 by = {}
 for o in obs:
     s = o['subject']
-    if any(s.startswith(k + w[1:]) for k in ('cell', 'glyph', 'staff') for w in want) or o['quantity'] == 'system_arc':
+    if any(s.startswith(k + w) for k in ('cell', 'glyph', 'staff') for w in want) or o['quantity'] == 'system_arc':
         by.setdefault(s, {})[o['quantity']] = o
 arcs = [o for o in obs if o['quantity'] == 'system_arc']
 del obs
