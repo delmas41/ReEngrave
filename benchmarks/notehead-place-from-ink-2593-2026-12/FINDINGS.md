@@ -341,3 +341,28 @@ flag and the three switches):
   Check 246; 75 lane, flag and scorer tests pass (the manager's run).
 NOT YET: the frozen page sample (this is a GATHER change; only Sean's three pages and Mozart pp 0-1 are read);
 far heads; three Bassoons heads with two holes (69, 72, 78) keep the old ordering.
+
+## The frozen page sample on round 8 (2026-12-17, 42f65a2f8, four switches OFF=0 / ON=1, `lane_report --from gather`, 8 pages a plate): NOT CLEAN ON LITOLFF -- not landed
+Run by a separate measuring agent; reports and both arms' files kept at
+`/private/tmp/claude-501/s/939606582134/scratchpad/out-full-{litolff,brahms}/` (machine-local, may be cleared).
+LITOLFF (pages 2, 4, 6, 8, 9, 10, 11, 16; 348 judged tiles): notes +7 -8, rests -4, accidentals +3 -2, dots +2,
+flags +7 -2, beams -8 ~1, ties +34 -24, slurs +12 -6, pitches ~98, blue +154 -8, words +112 -21, clefs +8 -8,
+keys +1 -20, meters +1 -20; red bars 82 -> 86; notes not written 2009 -> 2014 (no jump).
+  JUDGED RIGHT -> WRONG 1: `2.158-review tile 12`, `glyph/11/0/1/10/7` -- Sean said 2 beats; ON "decided 3 beats
+  (head_and_marks)". The manager's look in the files: Litolff p11 Oboes bar 212, a half note B4 (blue, natural,
+  slur start); OFF writes no dot, ON writes it DOTTED -- three beats in a 2/4 bar. Cause not yet known (round 9).
+  Bar truth (p2 only held by both files): pitch wrong -> right 7, right -> wrong 0, right -> gone 1 (marked);
+  ties unwritten -> wrong 3 (bar 48 Clarinets G4, Oboes F5, Bassoons B2: his ties, ON writes the note untied --
+  1 in a marked bar, 2 blue, 0 hidden; as round 8 read it).
+BRAHMS (pages 0, 4, 5, 8, 12, 14, 19, 25; 263 judged tiles): notes +1 -2, accidentals +3 -5, dots +4 -1, slurs
++20 -2, pitches ~16, blue +70 -3, clefs +4 -2, keys +2 -14, meters +2 -14; red bars 72 -> 72; notes not written
+2883 -> 2884; judged right -> wrong 0, unwritten -> wrong 0. Bar truth not scored (no truth page in both files).
+Control on both: "OFF==record NOT CHECKED" (re-gather mode; no shared OFF baseline exists).
+THE KEYS AND METERS ARE NOT LOSSES (the manager compared the two written files): every "lost" key and meter is
+the same key and meter re-stated beside a mid-line clef change in the OFF file (Litolff P4, Brahms P4 / P12 / P13);
+ON writes the clef alone at its place in the bar. Six Litolff P4 clef changes moved to the end of the bar before
+(a clef printed before the barline) -- to be looked at on a crop sheet in round 9.
+THE MANAGER'S READING (OURS): Sean's go was "Yes land it" IF the read was clean; it is not, by one answer, so
+nothing landed. Eight rounds measured the head's PLACE and its pitch; nobody measured the readers that take the
+place as an input (the dot's owner, flags, beams, rests moved too). Round 9: the cause, every dot and value that
+moved, the fix in the consumer, proof on the saved sample records.
