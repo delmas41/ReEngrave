@@ -484,6 +484,8 @@ NOT_A_STAGE = frozenset({
     "hairpin_bind.py",
     # ROADMAP 2.274 step 2: pure helpers for `adjudicators/page_arc.adjudicate_page_arc_binding` and the exporter's page-arc plan (the flag, the curve detail, the plan); files no row.
     "page_arc_bind.py",
+    # ROADMAP 2.594: pure helpers and the switches (`OMR_NOT_DROPPED_*`, default ON since 2026-12-17) for the exporter's 'nothing we had in hand is dropped without a trace'; files no row.
+    "not_dropped.py",
     # ROADMAP 2.458: pure helpers for `adjudicators/tremolo_binding.adjudicate_tremolo_binding` and the exporter's slash tremolos (the flag, the binder, the plan); files no row.
     "tremolo_note.py",
     # ROADMAP 2.254. The OMR_HAIRPIN_REACH flag (read by `gather.gather_wedge_boxes` and `ownership._wedge_page_binding`): files no row.

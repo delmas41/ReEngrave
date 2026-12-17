@@ -917,6 +917,8 @@ def _unread_marks_suffix(ev: Dict[str, Any], counters: Optional[Dict[str, int]])
     `arc: tie or slur unread` (`unread_arc_words`, set on the heads by `export._mark_half_written_arcs`, the same words read, never re-listed)
     and 2.333's `unread note` spot (`unread_spot_words`). Red words above the event; no note, rest or time is written."""
     arc = list(dict.fromkeys(w for h in (ev.get("noteheads") or ()) for w in (h.get("unread_arc_words") or ())))
+    from . import not_dropped as _ND      # ROADMAP 2.594 rule 2 (default ON since 2026-12-17): an arc left open, on a note with no arc -- the same words as the MusicXML
+    arc += [w for w in _ND.open_arc_words(ev) if w not in arc]
     spot = list(ev.get("unread_spot_words") or ())
     if counters is not None:
         counters["arcs_marked_for_an_unread_note"] = counters.get("arcs_marked_for_an_unread_note", 0) + len(arc)

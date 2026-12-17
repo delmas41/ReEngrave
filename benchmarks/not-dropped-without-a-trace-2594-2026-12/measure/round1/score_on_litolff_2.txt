@@ -1,0 +1,16 @@
+bar truth, litolff, page(s) held [2] (not held: []); bars found by place {2: {'answered': 352, 'found': 352}}; 984 measures, 0 with no glyph
+  (wrong = HIDDEN: written plain in a bar with no red mark | in a marked bar: plain, but the file marks that bar red | blue | red; unread = nothing written, split the same way)
+  pitch          wrong   27 (HIDDEN 12, in a marked bar 6, blue 9)  unread   21 (HIDDEN 5, in a marked bar 16)  right  483
+  value          wrong    2 (in a marked bar 2)  unread   21 (HIDDEN 5, in a marked bar 16)  right  506
+  rest           wrong    3 (in a marked bar 3)  unread    5 (HIDDEN 1, in a marked bar 4)  right  231
+  extra          wrong    5 (in a marked bar 4, blue 1)  unread    0 (-)  right    0
+  tie            wrong   13 (HIDDEN 5, in a marked bar 6, blue 2)  unread   10 (HIDDEN 1, in a marked bar 9)  right   48
+  slash          wrong    0 (-)  unread    6 (HIDDEN 6)  right    8
+  slur (each)    wrong    3 (HIDDEN 3)  unread    0 (-)  right    5
+  mark:dynamic   wrong    8 (HIDDEN 7, in a marked bar 1)  unread    6 (HIDDEN 5, in a marked bar 1)  right   79
+  mark:word      wrong    0 (-)  unread    9 (HIDDEN 8, in a marked bar 1)  right    7
+  mark:fermata   wrong    1 (HIDDEN 1)  unread    1 (in a marked bar 1)  right   20
+  mark:staccato  wrong    5 (HIDDEN 5)  unread    0 (-)  right   10
+  (slur (each) counts SLURS, one per start-and-stop pair; before 2.507 round 2 `mark:slur` counted slur ENDS. wrong = a wrong end (or an end at his beat on a pitch he did not print there: it hangs on that note) or a slur written where none is printed. A slur he printed without a pair the truth can pair is counted apart: 1, never an error.)
+    UNPAIRED IN THE TRUTH p2 Violin II bar 17 beat 0: a stop with no start
+  FIRST LOSSES (all pages held): 101 errors counted once (HIDDEN 53, marked 48) out of 146 wrong or unwritten items

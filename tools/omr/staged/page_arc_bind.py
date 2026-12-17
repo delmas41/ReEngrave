@@ -275,6 +275,25 @@ def end_at_stem_ink_enabled() -> bool:
     return _flag_on(ENV_END_AT_STEM_INK)
 
 
+# ── ROADMAP 2.594 r3: ON THE STEM SIDE AN ARC ENDS AT ITS NOTE'S STEM, WHOEVER WITNESSED IT ─────────────────────────────────────────────────────
+#
+# THE RULE (Sean's page fact, 2026-12-12: "an end binds to the note whose head OR stem ink it reaches"; a musician's words): a slur or tie drawn on the stem side
+# ends over its note's stem, at or near the tip, however far that stem runs from the head; so an end refused only because it stands far beyond its note's head
+# (`end_far_beyond_head`) ends at that note where its ink reaches THAT NOTE'S OWN STEM (2.338's measure, `ink_reach`, how = `stem`). The number beside the rule:
+# "reaches" is `INK_REACH_SPACES` (2.338's, not a new one). NEVER: an end that reaches only a head's ink or a chord member nobody read (those stay refused here);
+# never the two-columns or unread-ink refusals (2.338's other half); never a note other than the one the closest-note rule already named; an end the binder bound
+# is never moved. 2.369 r2 (b) did the same only for runs no detector box witnesses (`ink_ends`); its faults on witnessed runs were a head or an unread member
+# reached (Litolff p9 run 8, p5 run 58), which this switch never accepts.
+# THE CAUSE (2.594 r3 FINDINGS): of the `end_far_beyond_head` ends on Litolff p2-3 and Brahms p1, those on the stem side end at the stem's ink (Brahms 0.07-0.97 sp
+# from it, Litolff 0.19-0.92); the binder measured them from the head's box, 2-5 sp away, and every one is a witnessed run, which 2.369 r2 left alone.
+ENV_END_AT_ITS_STEM = "OMR_ARC_END_AT_ITS_STEM"
+
+
+def end_at_its_stem_enabled() -> bool:
+    """`OMR_ARC_END_AT_ITS_STEM` (ROADMAP 2.594 r3), default ON (deny-list; landed 2026-12-17): off only when set to 0 / empty / false / no / off."""
+    return os.environ.get(ENV_END_AT_ITS_STEM, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
 def far_end_by_ink() -> bool:
     """The `end_far_beyond_head` refusal asked again by the ink the end reaches: 2.338's flag or this one."""
     return end_by_ink_enabled() or end_at_stem_ink_enabled()
@@ -857,6 +876,7 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
         # withdrawn -- measured: on a witnessed run they moved a tie to a chord's other note and held a printed tie's kind unread, Litolff p9 run 8 and p5 run 58). 2.338's flag is unchanged.
         col_ink = ink_ends and end_at_reached_column_enabled()          # the `two_columns_at_end` half
         far_ink = end_by_ink_enabled() or (ink_ends and end_at_stem_ink_enabled())          # ROADMAP 2.338 / 2.369 r2 (b): the `end_far_beyond_head` half
+        own_stem = end_at_its_stem_enabled()          # ROADMAP 2.594 r3: the same refusal, its note's own STEM ink only, every run
         side = AC.curve_side(d.get("trace"), sp)
         b = {"left": None, "right": None, "side": side, "by_rule": True}
         width_sp = (float(d.get("x_right_ext", d["x_right_page"])) - float(d.get("x_left_ext", d["x_left_page"]))) / sp if sp > 0 else 0.0
@@ -943,12 +963,15 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
                 # a stem's tip (the 2.75 rule) is a candidate in its own right and is exempt.
                 beyond = ((ey - hd["cy"]) if side == "below" else (hd["cy"] - ey) if side == "above" else abs(ey - hd["cy"])) / sp
                 if beyond > END_BEYOND_HEAD_SPACES and not hd.get("tip") and not b[s_].get("via_stem_tip"):
-                    reach = ink_reach(hd["key"], heads, _end_points(d, s_), sp, usable) if (by_ink or far_ink) else None
-                    if reach is not None and reach[0] <= INK_REACH_SPACES:
+                    reach = ink_reach(hd["key"], heads, _end_points(d, s_), sp, usable) if (by_ink or far_ink or own_stem) else None
+                    at_stem = own_stem and not (by_ink or far_ink) and reach is not None and reach[1] == "stem"
+                    if reach is not None and reach[0] <= INK_REACH_SPACES and (by_ink or far_ink or at_stem):
                         # ROADMAP 2.338: far from the head's box centre, but the ink reaches the note -- its stem (a slur at the stem side), its head's ink,
                         # or a member of its chord nobody read (the chord is reached; `adjudicate_page_arc_binding` never lets such an end make a tie)
                         b[s_] = dict(b[s_], by_ink=True, reach_spaces=round(reach[0], 3), reached=reach[1], reached_member=reach[2], was="end_far_beyond_head",
                                      beyond_spaces=round(beyond, 3))
+                        if at_stem:
+                            b[s_]["at_its_stem"] = True          # ROADMAP 2.594 r3
                     else:
                         b[s_] = {"unbound": "end_far_beyond_head", "candidates": [hd["key"]], "margin_spaces": round(END_BEYOND_HEAD_SPACES - beyond, 3)}
                         if reach is not None:

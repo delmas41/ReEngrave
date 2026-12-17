@@ -1,0 +1,105 @@
+litolff page/2 obs:064919   abstained/end_unbound -> abstained/end_unbound kind None->None
+        left  UNBOUND unread_ink_at_end  ->  UNBOUND unread_ink_at_end
+        right UNBOUND end_far_beyond_head  ->  UNBOUND end_far_beyond_head reach=2.657
+litolff page/2 obs:064923   abstained/end_unbound -> abstained/end_unbound kind None->None
+        left  UNBOUND continues_in_another_curve  ->  UNBOUND continues_in_another_curve
+        right UNBOUND end_far_beyond_head  ->  head 1/0/13/3 by_ink(stem 0.92)
+litolff page/2 obs:064951   abstained/end_unbound -> written/None kind None->tie
+        left  UNBOUND two_columns_at_end  ->  head 0/1/6/3 by_ink(head 0.00)
+        right head 0/1/7/4  ->  head 0/1/7/4
+litolff page/3 obs:098912   abstained/end_unbound -> written/None kind None->slur
+        left  UNBOUND end_far_beyond_head  ->  head 1/2/10/2 by_ink(stem 0.82)
+        right head 1/2/11/2  ->  head 1/2/11/2
+litolff page/3 obs:098917   abstained/end_unbound -> abstained/end_unbound kind None->None
+        left  UNBOUND end_far_beyond_head  ->  head 0/0/0/15 by_ink(stem 0.23)
+        right UNBOUND end_far_beyond_head  ->  UNBOUND end_far_beyond_head reach=2.735
+litolff page/3 obs:098918   abstained/end_unbound -> abstained/chord_twin_note_unread kind None->None
+        left  UNBOUND unread_ink_at_end  ->  head 1/2/2/9 by_ink(stem 0.12)
+        right head 1/2/3/3  ->  head 1/2/3/3
+litolff page/3 obs:098921   abstained/end_unbound -> abstained/end_unbound kind None->None
+        left  UNBOUND end_far_beyond_head  ->  UNBOUND end_far_beyond_head reach=1.855
+        right head 1/2/7/1  ->  head 1/2/7/1
+litolff page/3 obs:098950   abstained/end_unbound -> abstained/step_between kind None->None
+        left  head 1/5/2/4  ->  head 1/5/2/4
+        right UNBOUND end_far_beyond_head  ->  head 1/5/3/0 by_ink(unread_member 0.03)
+litolff page/3 obs:098954   abstained/end_unbound -> abstained/end_unbound kind None->None
+        left  UNBOUND end_far_beyond_head  ->  UNBOUND end_far_beyond_head reach=1.582
+        right head 1/3/4/4  ->  head 1/3/4/4
+litolff page/3 obs:098957   abstained/end_unbound -> written/None kind None->slur
+        left  head 1/2/4/3  ->  head 1/2/4/3
+        right UNBOUND end_far_beyond_head  ->  head 1/2/5/4 by_ink(stem 0.39)
+litolff page/3 obs:098973   abstained/end_unbound -> abstained/end_unbound kind None->None
+        left  UNBOUND continues_in_another_curve  ->  UNBOUND continues_in_another_curve
+        right UNBOUND end_far_beyond_head  ->  UNBOUND end_far_beyond_head reach=1.701
+litolff page/3 obs:099010   abstained/end_unbound -> written/None kind None->slur
+        left  head 1/2/12/4  ->  head 1/2/12/4
+        right UNBOUND end_far_beyond_head  ->  head 1/2/13/0 by_ink(stem 0.19)
+litolff page/3 obs:099014   abstained/end_unbound -> abstained/end_unbound kind None->None
+        left  UNBOUND end_far_beyond_head  ->  UNBOUND end_far_beyond_head reach=1.824
+        right UNBOUND end_far_beyond_head  ->  head 1/4/13/2 by_ink(stem 0.70)
+litolff page/3 obs:099015   abstained/end_unbound -> abstained/end_unbound kind None->None
+        left  UNBOUND end_far_beyond_head  ->  UNBOUND end_far_beyond_head reach=1.329
+        right head 1/2/15/2  ->  head 1/2/15/2
+brahms  page/1 obs:098052   abstained/end_unbound -> written/None kind None->tie
+        left  UNBOUND two_columns_at_end  ->  head 0/6/0/3 by_ink(stem 0.22)
+        right head 0/6/0/5  ->  head 0/6/0/5
+brahms  page/1 obs:098067   abstained/end_unbound -> written/None kind None->slur
+        left  head 0/9/0/13  ->  head 0/9/0/13
+        right UNBOUND end_far_beyond_head  ->  head 0/9/0/28 by_ink(stem 0.07)
+brahms  page/1 obs:098075   abstained/end_unbound -> abstained/end_unbound kind None->None
+        left  head 1/8/1/11  ->  head 1/8/1/11
+        right UNBOUND end_far_beyond_head  ->  UNBOUND end_far_beyond_head reach=2.584
+brahms  page/1 obs:098104   abstained/end_unbound -> abstained/end_unbound kind None->None
+        left  UNBOUND end_far_beyond_head  ->  UNBOUND end_far_beyond_head reach=1.44
+        right UNBOUND end_far_beyond_head  ->  head 1/10/2/9 by_ink(stem 0.45)
+brahms  page/1 obs:098132   abstained/end_unbound -> abstained/end_unbound kind None->None
+        left  UNBOUND two_columns_at_end  ->  UNBOUND two_columns_at_end
+        right UNBOUND end_far_beyond_head  ->  head 1/10/3/9 by_ink(stem 0.43)
+brahms  page/1 obs:098140   abstained/end_unbound -> abstained/end_unbound kind None->None
+        left  UNBOUND end_far_beyond_head  ->  head 0/0/3/10 by_ink(stem 0.15)
+        right UNBOUND two_columns_at_end  ->  UNBOUND two_columns_at_end
+brahms  page/1 obs:098142   abstained/end_unbound -> abstained/end_unbound kind None->None
+        left  UNBOUND end_far_beyond_head  ->  head 0/3/3/7 by_ink(stem 0.15)
+        right UNBOUND two_columns_at_end  ->  UNBOUND two_columns_at_end
+brahms  page/1 obs:098145   abstained/end_unbound -> written/None kind None->slur
+        left  head 0/3/3/6  ->  head 0/3/3/6
+        right UNBOUND end_far_beyond_head  ->  head 0/3/3/9 by_ink(stem 0.42)
+brahms  page/1 obs:098148   abstained/end_unbound -> abstained/end_unbound kind None->None
+        left  head 1/10/3/11  ->  head 1/10/3/11
+        right UNBOUND end_far_beyond_head  ->  UNBOUND end_far_beyond_head reach=1.91
+brahms  page/1 obs:098163   abstained/end_unbound -> written/None kind None->slur
+        left  UNBOUND end_far_beyond_head  ->  head 0/11/3/4 by_ink(stem 0.69)
+        right head 0/11/4/8  ->  head 0/11/4/8
+brahms  page/1 obs:098164   abstained/end_unbound -> written/None kind None->slur
+        left  UNBOUND end_far_beyond_head  ->  head 0/0/3/15 by_ink(stem 0.63)
+        right UNBOUND end_far_beyond_head  ->  head 0/0/4/12 by_ink(stem 0.41)
+brahms  page/1 obs:098166   abstained/end_unbound -> written/None kind None->tie
+        left  UNBOUND end_far_beyond_head  ->  head 0/3/3/15 by_ink(stem 0.48)
+        right head 0/3/4/9  ->  head 0/3/4/9
+brahms  page/1 obs:098172   abstained/end_unbound -> written/None kind None->tie
+        left  UNBOUND unread_ink_at_end  ->  head 0/0/4/21 by_ink(stem 0.19)
+        right head 0/0/4/33  ->  head 0/0/4/33
+brahms  page/1 obs:098178   abstained/end_unbound -> written/None kind None->slur
+        left  head 0/0/4/21  ->  head 0/0/4/21
+        right UNBOUND end_far_beyond_head  ->  head 0/0/4/11 by_ink(stem 0.78)
+brahms  page/1 obs:098179   abstained/end_unbound -> written/None kind None->slur
+        left  head 0/3/4/15  ->  head 0/3/4/15
+        right UNBOUND end_far_beyond_head  ->  head 0/3/4/11 by_ink(stem 0.54)
+brahms  page/1 obs:098184   abstained/end_unbound -> written/None kind None->slur
+        left  head 1/8/3/8  ->  head 1/8/3/8
+        right UNBOUND end_far_beyond_head  ->  head 1/8/5/0 by_ink(stem 0.97)
+brahms  page/1 obs:098192   abstained/end_unbound -> written/None kind None->slur
+        left  UNBOUND end_far_beyond_head  ->  head 1/10/6/9 by_ink(stem 0.36)
+        right head 1/10/6/0  ->  head 1/10/6/0
+brahms  page/1 obs:098194   abstained/end_unbound -> written/None kind None->slur
+        left  UNBOUND end_far_beyond_head  ->  head 1/11/6/0 by_ink(stem 0.59)
+        right head 1/11/6/3  ->  head 1/11/6/3
+brahms  page/1 obs:098205   abstained/end_unbound -> written/None kind None->slur
+        left  UNBOUND end_far_beyond_head  ->  head 1/10/7/2 by_ink(stem 0.29)
+        right head 1/10/7/5  ->  head 1/10/7/5
+brahms  page/1 obs:098206   abstained/end_unbound -> abstained/end_unbound kind None->None
+        left  UNBOUND end_far_beyond_head  ->  UNBOUND end_far_beyond_head reach=1.438
+        right head 1/8/7/6  ->  head 1/8/7/6
+brahms  page/1 obs:098207   abstained/end_unbound -> abstained/end_unbound kind None->None
+        left  UNBOUND end_far_beyond_head  ->  UNBOUND end_far_beyond_head reach=1.491
+        right head 1/9/7/5  ->  head 1/9/7/5

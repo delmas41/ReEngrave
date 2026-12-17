@@ -1,0 +1,7 @@
+{
+ "arc_across_systems_two_voices": 2,
+ "two_voice_bars_refused_a_stream_has_no_written_note": 2,
+ "two_voice_bars_refused_a_stream_is_another_staffs_heads": 1,
+ "two_voice_bars_refused_event_straddles_two_streams": 1,
+ "voices_placed_by_x_refused": 1
+}

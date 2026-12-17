@@ -389,6 +389,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `movements.py` | A | a meter or key carry never crosses a movement boundary | ROADMAP 4.2 | kept |
 | `name_above.py` | U | NOT YET CLASSIFIED | - | open |
 | `not_a_note_first.py` | U | NOT YET CLASSIFIED | - | open |
+| `not_dropped.py` | U | NOT YET CLASSIFIED | - | open |
 | `one_chord.py` | U | NOT YET CLASSIFIED | - | open |
 | `one_ink.py` | C | ONE INK, ONE MARK: two classes of one family on one ink merge, the stronger stays, the weaker is a candidate | Sean 2026-10-22, 2.186 tiles 6/9 vs 1/9 | landed 2.186 |
 | `one_note.py` | D:infer | the one-note correction: a bar holding one event takes the value that fills it (blue) | Sean 2026-10-17/18 (CLAUDE s4 exceptions) | kept |
@@ -494,6 +495,7 @@ I could not tell the kind of these from the code and the docs, and did not guess
 - **`lost_notes_rank.py`**: not classified.
 - **`name_above.py`**: not classified.
 - **`not_a_note_first.py`**: not classified.
+- **`not_dropped.py`**: not classified.
 - **`one_chord.py`**: not classified.
 - **`page_accidental_ink.py`**: not classified.
 - **`page_arc_bind.py`**: not classified.

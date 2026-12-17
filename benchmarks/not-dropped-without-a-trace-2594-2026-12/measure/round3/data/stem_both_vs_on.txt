@@ -1,0 +1,13 @@
+  litolff 2 Horns bar 44 tie beat 0 C5 ('wrong', 'hidden', 'not tied') -> ('wrong', 'marked', 'not tied')
+litolff 2 moved 1 bars newly marked 4 unmarked 0
+  litolff 3 Oboes bar 49 slur extra slur beat 0 -> bar 50 beat 0 ('wrong', 'hidden', 'slur bar 49 beat 0 -> bar 50 beat 0') -> ('wrong', 'marked', 'slur bar 49 beat 0 -> bar 50 beat 0')
+  litolff 3 Flutes bar 50 tie beat 0 D6 ('wrong', 'hidden', 'not tied') -> ('wrong', 'marked', 'not tied')
+  litolff 3 Flutes bar 50 tie beat 0 F6 ('wrong', 'hidden', 'not tied') -> ('wrong', 'marked', 'not tied')
+litolff 3 moved 3 bars newly marked 7 unmarked 0
+  brahms 1 Bassoon bar 11 mark:hairpin hairpin-cresc #1 ('unread', 'hidden', '') -> ('unread', 'marked', '')
+  brahms 1 Flute bar 12 slur slur beat 1 -> bar 12 beat 2.5 ('unread', 'marked', '') -> ('right', None, 'slur bar 12 beat 1 -> bar 12 beat 2.5')
+  brahms 1 Bassoon bar 11 slur slur beat 0.5 -> bar 11 beat 2 #2 ('unread', 'hidden', '') -> ('unread', 'marked', '')
+  brahms 1 Viola bar 17 slur slur beat 2.5 -> bar 18 beat 0.5 ('unread', 'hidden', '') -> ('unread', 'marked', '')
+  brahms 1 Viola bar 18 slur slur beat 1 -> bar 18 beat 2 ('wrong', 'hidden', 'slur bar 18 beat 1 -> bar 18 beat 1.5') -> ('wrong', 'marked', 'slur bar 18 beat 1 -> bar 18 beat 1.5')
+  brahms 1 Violin bar 18 slur slur beat 2.5 -> bar 20 beat 2.5 ('wrong', 'marked', 'slur bar 18 beat 2.5 -> bar 20 beat 2') -> ('right', None, 'slur bar 18 beat 2.5 -> bar 20 beat 2.5')
+brahms 1 moved 6 bars newly marked 2 unmarked 0

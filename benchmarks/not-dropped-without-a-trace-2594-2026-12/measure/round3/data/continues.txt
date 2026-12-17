@@ -1,0 +1,7 @@
+litolff p2 ord8    -> ord10   gap 1.13 sp (dx -0.32 dy 1.08)  end-tangent  -20.9  start-tangent    1.2  turn   22.1  join-dir 106  other-left=continues_in_another_curve
+litolff p3 ord28   -> ord38   gap 0.67 sp (dx 0.00 dy -0.67)  end-tangent  -18.8  start-tangent   18.4  turn   37.2  join-dir -90  other-left=continues_in_another_curve
+litolff p3 ord70   -> ord71   gap 1.06 sp (dx 1.02 dy -0.29)  end-tangent  -32.8  start-tangent   24.8  turn   57.6  join-dir -16  other-left=continues_in_another_curve
+brahms  p1 ord37   -> ord49   gap 2.22 sp (dx 1.88 dy 1.19)  end-tangent   -2.7  start-tangent  -38.3  turn  -35.6  join-dir 32  other-left=head
+brahms  p1 ord41   -> ord42   gap 1.17 sp (dx 1.12 dy -0.31)  end-tangent  -41.6  start-tangent   14.4  turn   56.0  join-dir -16  other-left=head
+brahms  p1 ord101  -> ord118  gap 1.58 sp (dx 1.56 dy 0.25)  end-tangent   -1.6  start-tangent  -11.3  turn   -9.7  join-dir 9  other-left=continues_in_another_curve
+brahms  p1 ord134  -> ord147  gap 0.31 sp (dx 0.25 dy -0.19)  end-tangent   -4.3  start-tangent   -1.3  turn    3.0  join-dir -36  other-left=continues_in_another_curve
