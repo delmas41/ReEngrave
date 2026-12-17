@@ -229,7 +229,7 @@
 265: Bn4/4 C5/8 D5/8 || R  {slur-stop@1.5}
 266: Eb5/2 || R  {cresc.@0 slur-start@0}
 267: C5/2 || R  {slur-stop@0}
-268: G5/2  {f@0}  ? the Adagio cadenza (an open note, then about eleven small notes under a long slur, ending on a note under a fermata) is too small to read here: I wrote only a placeholder half note; please give the cadenza as printed
+268: s/2  {f@0}  ? UNREAD, held out of the truth until Sean gives it: the Adagio cadenza (an open note, then about eleven small notes under a long slur, ending on a note under a fermata) is too small to read here; please give the cadenza as printed
 269: R
 270: D5+F5/2~  {p@0}
 271: D5+F5/2~
