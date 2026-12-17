@@ -6,8 +6,9 @@ and `KEY.txt` in `out/print/2592-ledger/`. The lane's numbers; filed by the mana
 records (`read3/on`, Litolff pp 2-3, Brahms p1) re-adjudicated and exported on main bce83ec23, no gather.
 
 ## The population
-472 wrong or unread items (Litolff p2, p3, Brahms p1): 319 FIRST LOSSES (169 hidden) and 153 that HANG ON another
-lost thing (77 roots, 73 of them a wrong PITCH). 145 of the 472 are written WRONG rather than missing (68 hidden).
+472 wrong or unread items (Litolff p2, p3, Brahms p1; about 32 too many on Brahms, see Cautions): 319 FIRST LOSSES
+(169 hidden) and 153 that HANG ON another lost thing (77 roots: a note NOT WRITTEN 41 -- alone 22, one of a chord 19;
+written at the WRONG PITCH 28 -- a step off 17, the accidental only 9, further 2; written as a rest 4; other 4). 145 of the 472 are written WRONG rather than missing (68 hidden).
 3,840 items right, measured the same way. 10 rows are slips in the bar truth.
 
 ## Where they are lost (every row; hidden in brackets)
@@ -60,10 +61,17 @@ the reading is already in the record. T1 and T6 need a reading first.
 - T1's 103 leans on notes (61), and for notes the likeness holds only weakly (42% against 27%): "a head decided a
   step off" (59) is the largest single group and the root of most of the 153 dependents; whether it is the same
   thing as the touching dynamics and hairpins is NOT shown.
-- THE BRAHMS BASELINE CARRIES A LANDING FAULT FOUND WHILE CHECKING THIS LEDGER: against main before the 2.568 +
-  2.581 landing (`l2572/r8/after`), today's main on Brahms p1 is right->wrong 14 (Oboe bar 11, Bassoon bar 11, both
-  now bars that do not add up), unwritten->wrong 2, right->gone 9, unwritten->right 2. The lane-2.581 measure
-  (+11) was made on a tree holding an EARLIER round of 2.572. About 30 Brahms rows of T2 are that fault.
+- THE LEDGER'S BRAHMS FILE IS NOT MAIN'S (corrected the same evening; the manager first misread this as a fault of
+  the 2.568 + 2.581 landing -- it is not). The lane's own `dump.py` re-adjudication writes Brahms p1 with 204 wrong
+  or unread items (142 first losses); the lanes' usual driver (`lane_report`-style `arm.py`: `rebuild_gather` then
+  `run_stages`) on the SAME record and the SAME main writes 172 (124 first losses), exactly the manager's earlier
+  score. Controlled check on main (`scratchpad/regress/`): main before the landing -> main now, Brahms p1:
+  right->wrong 0, unwritten->wrong 0, unwritten->right pitch 4, value 4, tie 1 (+1 wrong->right), hairpin 1 -- the
+  landing's +11 HOLDS. So about 32 Brahms rows of this ledger (Oboe 11, Bassoon 11-13, Flute 12; most of them in
+  T2 "the bar's time") are an artifact of the lane's dump script, and the true population on main is about 440,
+  not 472. Litolff matched within 1-4 items a row. Brahms rows to be rebuilt from the right driver.
+  LESSON (the manager): a file made by another process is not a baseline; the 10-minute controlled run came after
+  the claim instead of before it.
 - A mark's place is found by a search window per kind; arcs from their start end only; 58 rows of dynamics, words
   and hairpins take other lanes' traces (the ledger's own trace gives the same reason for 30, the same "was it
   read" for 46); 45 lost marks have no box and no ink measure. Sheet boxes loose: sheet 1 tile 4, sheet 4 tiles 1
