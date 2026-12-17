@@ -1282,8 +1282,24 @@ def _dots_boxed_as_heads(ev: Evidence, cell, mine, head_box, heads, space,
             if sc < best_score:
                 best_score, best = sc, hk
         if best == mine:
+            if place_alone_narrows() and not _in_augmentation_window(mb, head_box, max_above, max_below):
+                continue        # ROADMAP 2.593 r9: reached by its place alone -- `reconcile_unjoined_dots` narrows the note instead
             out.append(box_row)
     return out
+
+
+def place_alone_narrows() -> bool:
+    """ROADMAP 2.593 r9 (with `OMR_HEAD_PLACE_FROM_INK`, built OFF). THE RULE, as a musician says it: a dot lengthens the note whose own ink
+    it stands right beside; a mark that reaches a note only because the note's PLACE and the mark's place agree (no ink beside the head) may
+    be its dot or may be something else -- a slur's tip cut off by a staff line, a rest's ball -- so the note is NARROWED (dotted or not),
+    never decided dotted; the stem, the bar or the reader settles it, and an undecided one is written blue. NEVER: a dot reached by place
+    alone makes a value the note's own ink does not show. CAUSE (Litolff p11 Oboes bar 212, Sean: 2 beats): the head's place read from its
+    ink became clean (4.32 -> 4.0), and the place-only admission (2.128 `right_of_a_head_at_its_dot_step`), silent while the place was
+    unclear, now took a 0.25-space speck at the slur's tip as the dot of a half note in 2/4. Tied to the head flag because the place-only
+    admission reads the place that flag changes; OFF is unchanged."""
+    from .. import head_place_ink as _hpi
+    return _hpi.enabled()
+
 
 def _pos_verdicts(ev: Evidence, cell, home: str, head_keys):
     """`pos_of(head_key) -> True | False | None` for THE DOT `ev` is about
@@ -1730,7 +1746,8 @@ def _attached_dots(ev: Evidence, cell, head_box, space, raw=False):
                     and _aug_join.dot_head_compatible(
                         dot_pos[-1], head_pos.get(key), home) is False:
                 continue
-            if key == pos_named and _right_of_within_reach(db, hb):
+            if key == pos_named and _right_of_within_reach(db, hb) and not (
+                    place_alone_narrows() and key == mine):
                 pass
             elif not _in_augmentation_window(db, hb, max_above, max_below):
                 continue
