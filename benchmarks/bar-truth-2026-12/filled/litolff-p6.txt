@@ -322,14 +322,14 @@
 170: C2+C3/4 r/4
 
 [11 Contrabass]   # system 1, staff 11
-158: G2/2~  {arco.@0}
-159: G2/2
-160: A2/2~
-161: A2/2
-162: A2/2
-163: A2/2   ? Cannot read this bar (the program gave nothing): I wrote the A held from 162. What is written?
+158: G2/2~  {Basso@0 arco.@0}
+159: G2/2*
+160: An2/2~
+161: An2/2*
+162: An2/2~
+163: An2/2*
 164: Bb2/2~
-165: Bb2/2
+165: Bb2/2*
 166: Bb2/2~  {cresc.@0}
 167: Bb2/2
 168: C3/2  {f@0}
