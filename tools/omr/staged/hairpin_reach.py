@@ -389,3 +389,22 @@ def straight_arms_enabled() -> bool:
     arms are straight once the worst 15% of columns are set aside, as the reach passes already do. Rule, never, what would falsify it:
     `hairpin_detection.STRAIGHT_ARMS_MIN_W_SP`."""
     return os.environ.get(STRAIGHT_ARMS_ENV, "1").strip().lower() not in ("0", "false", "no", "off", "")
+
+
+#: ROADMAP 2.589 (flag `OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS`, STAGED GATHER, default OFF). A hairpin stands alone on the page;
+#: a letter, a notehead or an accidental printed against its arm does not make it part of something else. On the REACH passes only, a
+#: candidate's isolation is judged on the ink with the detector's point marks (letters, heads, accidentals, flags: what
+#: `blank_point_detections` already erases from the search) set aside. CAUSE (Brahms p1, lane 2.589): a diminuendo printed against its
+#: `f` (Flute bar 18) and Litolff p3 Horns 62's diminuendo between `sf` and `p` pass every shape test and are refused only as 'not
+#: isolated', joined to the letter. NEVER a piece of a word, never an accent, never a slur piece: the reach passes still demand two
+#: converging arms that open steadily (`converges`, `extent_trend`) and a find wider than a letter; the PLAIN pass keeps the raw-ink
+#: isolation, because there the same change read the 'res' of 'cresc.' (Brahms p5) and an accent glued to a slur (Brahms p19).
+#: CONVENTION ASSUMED: a hairpin is drawn free of other marks; where another mark touches it, the other mark is the intruder.
+#: WHAT WOULD FALSIFY IT: a find this adds that is not a hairpin on the print. NOT CONFIRMED beyond 8 pages (Brahms p0/1/5/8/19/25,
+#: Litolff p2/3: +4 real, 0 false, 0 lost by the lane's look).
+REACH_ISOLATED_WITHOUT_POINT_MARKS_ENV = "OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS"
+
+
+def reach_isolated_without_point_marks_enabled() -> bool:
+    """`OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS` (ROADMAP 2.589), default OFF; 1/true/yes/on enables."""
+    return os.environ.get(REACH_ISOLATED_WITHOUT_POINT_MARKS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
