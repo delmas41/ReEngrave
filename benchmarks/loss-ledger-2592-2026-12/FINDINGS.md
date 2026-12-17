@@ -80,3 +80,26 @@ the reading is already in the record. T1 and T6 need a reading first.
 PROCESS LESSON (the lane): seven lanes each traced one kind of mark and each found its own small cause; in one
 table most of it is read and then lost at one of two places (deciding, writing), and the dependents hang on a few
 roots.
+
+## Round 2 (2026-12-16 evening): Brahms rows rebuilt on main's real file; sheets of the root notes (`origin/lane-2.592` 7e46e308a)
+WHY THE FIRST BRAHMS FILE WAS WRONG: the lane's `dump.py` exported the saved record's OLD verdicts -- it never
+cleared them or called `rebuild_gather` / `run_stages`. Rebuilt with the lanes' driver; the musicxml is
+byte-identical to the manager's controlled main arm.
+TOTALS ON MAIN (these replace the figures above): 440 wrong or unread items (204 hidden) = 301 first losses + 139
+hanging on 72 root notes; 3,866 right. Read at GATHER and lost later: 188 of 301 (62%). Last stage alive, all
+kinds: PAGE 39 (21 hidden), GATHER 89 (57), ADJUDICATE 128 (62), EXPORT 35 (11), HANGS ON ANOTHER 139 (46), truth
+slips 10. Largest (stage, reason): decided wrong 81 (39 hidden); another mark's ink written as something not
+printed 42 (22); never boxed 29 (17); an arc's binding left open 28 (11); seen and given up at GATHER 18 (15); one
+box over two heads 16 (8).
+THE 72 ROOTS, four sheets in `out/print/2592-root-notes/` (print only, every tile one staff with clef and key at
+one scale, one red box of ours on the head, a caption under the tile): A written a step off 19 | B the accidental
+wrong, or written as a rest 13 | C one note of a chord not written 17 | D a note not written, alone 23.
+THE MANAGER'S LOOK AT THE SHEETS (OURS, before Sean's): on A, 17 of 19 are Litolff HOLLOW heads, nearly all one
+note of a two-note chord on a wind staff held and tied bar after bar (p2 bars 44-48, p3 bars 49-55; the flutes on
+ledger lines); C shows the same picture for about 11 of 17 (the other head of such a chord not written). So about
+28 of the 72 roots are one passage's one case -- the touching hollow heads that 2.573-2.584 could not part -- and
+how much of a whole movement that passage stands for is NOT known. B: the flat or natural is printed beside the
+head or carried by a tie and not applied (Viola Gb3 three times; Bassoons A3 twice). D is mixed: black heads in
+beamed pairs in Litolff bar 18, two-voice Brahms bars 8-12.
+Boxes the lane is unsure of: A13, A18, B3, C1, C9; B11 is an extra note ("printed: none"); D7 and D21 are rests;
+D12 marks the place only.
