@@ -4531,7 +4531,25 @@ def _tie_end_unsure(rec: Record, start: str, stop: str) -> List[Dict[str, Any]]:
             c = _hhp.contested_position(rows[-1].get("detail"), rows[-1].get("value"))
             if c is not None:
                 out.append(dict(c, end=end))
+            continue
+        # ROADMAP 2.593 (flag `OMR_HEAD_PLACE_FROM_INK`): no reading of this head's own ink fit -- the end is unsure, and says how close it came
+        ab = _head_place_refusals(rec).get(end)
+        if ab is not None:
+            out.append({"end": end, "why": "head_place_no_reading", "margin": ab.get("head_place_margin")})
     return out
+
+
+def _head_place_refusals(rec: Record) -> Dict[str, Dict[str, Any]]:
+    """ROADMAP 2.593: `{head subject: abstention detail}` of the heads whose position the ink measure refused (`head_place_no_reading`),
+    indexed once per record."""
+    idx = rec.__dict__.get("_head_place_refusals")
+    if idx is None:
+        idx = {}
+        for a in rec.abstentions or ():
+            if a.get("quantity") == Q.NOTEHEAD_STAFF_POSITION and a.get("reason") == "head_place_no_reading":
+                idx[str(a.get("subject"))] = a.get("detail") or {}
+        rec.__dict__["_head_place_refusals"] = idx
+    return idx
 
 
 #: ROADMAP 2.343 r2 (Sean 2026-11-24: "Yes, change the wording"; `unread note` is the 2.333 spot mark's own term, `DROPPED_HEAD_SPOT_WORD`, spelled the same).

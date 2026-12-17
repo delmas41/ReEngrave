@@ -52,6 +52,8 @@ OWN_ROWS_KEPT = True
 #: round 4: where no reading passes, the steps the head's own ink covers are filed as candidates (blue), at most this many
 BOUND_CANDIDATES = True
 BOUND_MAX = 3
+#: round 5: a guessed head's candidates ordered by its own ink's centre (hole, else centroid)
+CENTRE_ORDER = True
 #: how far from a step's centre (sp) the head's own ink is looked for: under half a head's height
 BOUND_REACH = 0.35
 #: the head's own rows near a step must add up to this share of a staff space (a line's ragged edge is one or two rows)
@@ -480,4 +482,51 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
             bc.append(order); bm.append([[best[st][0],round(-best[st][1],3)] for st in order])
         if all(bc):
             out['candidates']=bc; out['candidate_margins']=bm; out['bound']=True
+    if out.get('candidates') and CENTRE_ORDER:
+        # round 5: a GUESSED head's candidates are ordered by where its own ink is centred -- a hollow head by its hole's centre where a
+        # hole is seen inside the head's rows, else (and a black head always) the centroid of the head's own ink in its rows (the stem's
+        # and any tall stroke's columns out, claimed runs set aside, staff-line rows bridged from the rows above and below). The step
+        # nearest that centre first. It ORDERS only: on the judged heads it is never sure enough to decide (both sides measured, FINDINGS).
+        cent=[]
+        for i,(s0,s1) in enumerate(seeds):
+            c=None
+            if hollow and holes:
+                hs_=[h for h in holes if pos_of(s0)-0.5<=h<=pos_of(s1)+0.5]
+                if hs_: c=float(np.mean(hs_)); src='hole'
+            if c is None:
+                c=_centroid(loc,ya,xa,s0,s1,isline,sp,pos_of,ink=ink); src='centroid'
+            if c is not None:
+                cs=out['candidates'][i]
+                out['candidates'][i]=sorted(cs,key=lambda st:(abs(st-c),st))
+                if out.get('candidate_margins'):
+                    mm=dict(zip(cs,out['candidate_margins'][i])); out['candidate_margins'][i]=[mm[st] for st in out['candidates'][i]]
+            cent.append(None if c is None else (round(c,2),src))
+        out['centres']=cent
     return out
+
+
+def _centroid(loc, ya, xa, s0, s1, isline, sp, pos_of, ink=None):
+    """Round 5: the step at the centroid of a head's own ink in its rows (`s0`..`s1` +- 0.5 sp, the box only says where to look): the look
+    window `loc` (claims already set aside), columns inked over more than 2 sp on the page (a stem, a barline) out, the staff-line rows
+    bridged from the rows above and below. None where there is no ink."""
+    k0=max(0,int(s0-0.5*sp)-ya); k1=min(loc.shape[0],int(np.ceil(s1+0.5*sp))-ya)
+    if k1<=k0: return None
+    w=loc[k0:k1].copy()
+    if ink is not None:
+        Y0=max(0,ya+k0-int(2*sp)); Y1=min(ink.shape[0],ya+k1+int(2*sp))
+        for j in range(w.shape[1]):
+            col=ink[Y0:Y1,xa+j]; best=run=0
+            for v in col:
+                run=run+1 if v else 0
+                if run>best: best=run
+            if best>2*sp: w[:,j]=False
+    mass=w.sum(axis=1).astype(float); il=isline[k0:k1]
+    for k in np.flatnonzero(il):
+        a=k-1
+        while a>=0 and il[a]: a-=1
+        b=k+1
+        while b<len(il) and il[b]: b+=1
+        mass[k]=((mass[a] if a>=0 else 0)+(mass[b] if b<len(il) else 0))/2.0
+    if mass.sum()<=0: return None
+    ys=np.arange(ya+k0,ya+k1)
+    return float(pos_of(float((ys*mass).sum()/mass.sum())))

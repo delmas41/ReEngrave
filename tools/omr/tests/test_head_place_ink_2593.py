@@ -125,6 +125,20 @@ class HeadPlaceFromInk(unittest.TestCase):
         finally:
             H.EDGE_JOINED = old
 
+    def test_r5_a_guessed_heads_candidates_are_ordered_by_its_own_ink_centre(self):
+        # Litolff p2 Viola bar 48 (Sean: F3, line 8; a hollow head over another): no reading passes; by how close each reading came the
+        # step above (7) is first; the head's own hole is centred at line 8 -> the right step first. A guess still: never placed plain.
+        old = H.CENTRE_ORDER
+        try:
+            H.CENTRE_ORDER = False
+            r0, m, _ = _read("viola48_hollow_guess")
+            self.assertNotEqual(r0["candidates"][0][0], m["truth"][0])          # the control fails where it should
+            H.CENTRE_ORDER = True
+            r1, m, _ = _read("viola48_hollow_guess")
+            self.assertIsNone(r1["place"]); self.assertEqual(r1["candidates"][0][0], m["truth"][0])
+        finally:
+            H.CENTRE_ORDER = old
+
     def test_r4_no_reading_passes_the_ink_still_bounds_the_head(self):
         # Litolff p2 Horns bar 32 (Sean: line 8) read with the dynamic under it counted as the head's ink: no reading passes. The steps the
         # head's own ink covers are filed as candidates (blue), the right one among them; with the rule off, nothing (unread); and over

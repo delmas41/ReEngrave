@@ -147,7 +147,8 @@ class NoFallbackAnywhere(unittest.TestCase):
             gather.gather_notehead_positions(log, [c], {0: (0, 0)}, {R.cell(0, 0, 0, 0).to_key(): [_det(h["cls"], h["box"]) for h in meta["heads"]]}, pws=None)
         g = R.glyph(0, 0, 0, 0, 0)
         self.assertFalse(log.rows(Q.NOTEHEAD_STAFF_POSITION, g))
-        self.assertEqual(log.refusals(Q.NOTEHEAD_STAFF_POSITION, g)[-1].detail["head_place_why"], "not_measurable")
+        ab = log.refusals(Q.NOTEHEAD_STAFF_POSITION, g)[-1]
+        self.assertEqual(ab.reason, ABSTAIN.HEAD_PLACE_NO_READING); self.assertIsNone(ab.detail["head_place_margin"])   # not measurable: no margin
 
     def test_the_stacked_pair_rule_never_moves_a_head_the_ink_placed(self):
         # read 1 route: an ink-placed LOWER head of a stacked pair could be moved a step by 2.516's pair rule afterwards

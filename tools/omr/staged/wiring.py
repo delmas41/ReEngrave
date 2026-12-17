@@ -662,12 +662,6 @@ KNOWN_GAPS: Dict[str, str] = {
         "producer-only (ROADMAP 2.260a M1/M2, flags `OMR_BARLINE_COLUMN_FACT` / `OMR_PAGE_STROKES`, default ON): a measurement filed beside the cell strokes; its first reader is M3/M4 of `docs/plan-2026-11-03-page-ledger.md`. Leaves the day a decision reads it."),
     "CLAIM mark deciders that never ask the ink gate (ink_owner.ask): adjudicate_arc_is_not_an_arc, adjudicate_flag_is_not_a_flag": (
         "not on the ONE ink gate yet (ROADMAP 2.373 built it for heads, rests and accidentals, ON behind `OMR_INK_OWNER_ASKED`; 2.383 put dynamic, articulation, ledger, tuplet marker and arpeggiato on it behind `OMR_INK_GATE_MORE_DECIDERS`, default OFF): the arc and the flag still ask the page ledger only through the cell-piece link (`ink_consult`) -- they wait for lanes 2.369 r5 and 2.381/2.382, which are in those files. The line is the WHOLE list: a decider added or wired changes it and `--check` goes red until this entry is rewritten."),
-    "DETAIL Q.NOTEHEAD_STAFF_POSITION.head_place_margin": (
-        "producer-only (ROADMAP 2.593 r2, flag `OMR_HEAD_PLACE_FROM_INK`, built OFF): how close a refused head came, for the near-miss tiles (CLAUDE.md section 4: a refusal says how close it came). Leaves the day a decision reads it."),
-    "DETAIL Q.NOTEHEAD_STAFF_POSITION.head_place_readings": (
-        "producer-only (ROADMAP 2.593 r2, flag `OMR_HEAD_PLACE_FROM_INK`, built OFF): every reading of the column the ink did not rule out, for inspection. Leaves the day a decision reads it."),
-    "DETAIL Q.NOTEHEAD_STAFF_POSITION.head_place_why": (
-        "producer-only (ROADMAP 2.593 r2, flag `OMR_HEAD_PLACE_FROM_INK`, built OFF): the ink measure's own one-line reason, for inspection. Leaves the day a decision reads it."),
     "DETAIL Q.STROKE.thickness_spread_spaces": (
         "producer-only quantity (`OMR_STROKE_MAP`, default ON); its first consumer is step 3 of `docs/plan-2026-10-22-shared-ink-map.md` §5. Leaves the day a decision reads it."),
 }

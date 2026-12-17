@@ -2137,7 +2137,7 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
             if got is not None and got.get("step") is not None:
                 # 2.593: the ink placed it; the detector's own reading rides on the row
                 extra_p = {"head_place_from_ink": int(got["step"]), "detector_position_float": round(float(box_pos), 3),
-                           "head_place_why": got["why"]}
+                           }
                 pos_float = float(got["step"])
                 if stacked_on:
                     held[gi] = (g, pos_float, extra_p)
@@ -2153,8 +2153,7 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                 # r4: where NO reading passed, the candidates are the steps the head's own ink covers (`head_place_ink` BOUND_CANDIDATES), one
                 # to three, ordered by how close each came; written GUESSED all the same -- the note, its ties, chord and accidental kept
                 extra_c = {"head_place_candidates": cands, "head_place_bound": bool(got.get("bound")),
-                           "detector_position_float": round(float(box_pos), 3), "head_place_why": got["why"],
-                           "head_place_readings": got.get("readings")}
+                           "detector_position_float": round(float(box_pos), 3)}
                 pos_float = float(first)
                 if stacked_on:
                     held[gi] = (g, pos_float, extra_c)
@@ -2170,8 +2169,8 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                 # 2.593 r2: no reading of the ink fits (or one fits and another is unsure): the position is NOT read -- never the box centre.
                 # The abstention says how close it came (the best reading's signed margin, and every reading the ink did not rule out).
                 log.abstain(g, Q.NOTEHEAD_STAFF_POSITION, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
-                            reason=ABSTAIN.HEAD_PLACE_NO_READING, head_place_why=got["why"], head_place_margin=got.get("margin"),
-                            head_place_readings=got.get("readings"), detector_position_float=round(float(box_pos), 3))
+                            reason=ABSTAIN.HEAD_PLACE_NO_READING, head_place_margin=got.get("margin"),
+                            detector_position_float=round(float(box_pos), 3))
                 continue
             # ⚠️ ROADMAP 2.73. A box that is half a hollow head cut by a line
             # centres half a head off the head: ITS centre reads a space where
