@@ -153,6 +153,36 @@ def written_same_mark(rec: Any, glyph: str, carriers: Dict[str, Dict[str, Any]])
     return hits[0] if len(hits) == 1 else None
 
 
+#: ROUND 2: an end that CONTINUES IN ANOTHER CURVE is half of an arc another traced piece carries on; its `candidates` are only the staff's
+#: closest note measured from the end, however far. Such a note is marked only where it stands in a bar the arc's own mark (a witnessing box)
+#: stands in, or the bar beside it (an arc crosses at most one barline to its note). NEVER: a mark on a note bars away from the arc's ink
+#: (measured: Brahms p1 Timpani bar 9 was marked for a piece at the system's right edge in bar 12).
+ENDS_WITH_NO_NOTE_OF_THEIR_OWN = ("continues_in_another_curve",)
+
+
+def _cell_of(key: Any) -> Optional[tuple]:
+    """`(page, system, cell)` of a `glyph/p/s/st/c/n` key (a cell index restarts per system), else None."""
+    parts = str(key).split("/")
+    if len(parts) < 6 or parts[0] != "glyph":
+        return None
+    try:
+        return int(parts[1]), int(parts[2]), int(parts[4])
+    except ValueError:
+        return None
+
+
+def _in_or_beside_the_arcs_bars(note: str, witnesses: Any) -> bool:
+    """The note stands in the bar of one of the run's witnessing boxes, or the bar beside it, on the same system."""
+    c = _cell_of(note)
+    if c is None:
+        return False
+    for w in witnesses or ():
+        cw = _cell_of(w)
+        if cw is not None and cw[:2] == c[:2] and abs(cw[2] - c[2]) <= 1:
+            return True
+    return False
+
+
 def _first_glyph(cands: Any) -> Optional[str]:
     """The first `glyph/...` key in a run end's `candidates` (nested lists of keys, or `page_stroke:` strings that are not heads)."""
     stack = list(cands or ())
@@ -175,7 +205,10 @@ def open_run_note(run: Dict[str, Any]) -> Optional[tuple]:
     if run.get("edge_head"):
         return str(run["edge_head"]), ("stop" if run.get("edge") == "left" else "start")
     for side, role in (("left", "start"), ("right", "stop")):
-        g = _first_glyph((run.get(side) or {}).get("candidates") or ((run.get("unbound") or {}).get(side) or {}).get("candidates"))
+        end = (run.get(side) or {}) if (run.get(side) or {}).get("candidates") else (((run.get("unbound") or {}).get(side)) or {})
+        g = _first_glyph(end.get("candidates"))
+        if g and end.get("unbound") in ENDS_WITH_NO_NOTE_OF_THEIR_OWN and not _in_or_beside_the_arcs_bars(g, run.get("witnesses")):
+            continue          # round 2 (Brahms p1 Timpani bar 9): half of another curve, and its closest note stands bars from the arc's own mark
         if g:
             return g, role
     return None

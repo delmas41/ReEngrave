@@ -140,3 +140,26 @@ def test_another_chord_member_s_tie_does_not_hide_the_mark():
     other = {"glyph": "glyph/x", "tied_from_prev": True, "tied_to_next": True}
     assert N.open_arc_words({"noteheads": [head, other]}) == [E.ARC_KIND_UNREAD_WORD]
     assert N.open_arc_words({"noteheads": [dict(head, tied_from_prev=True, tied_to_next=True), other]}) == []
+
+
+def test_brahms_timpani_bar_9_an_end_that_continues_in_another_curve_names_no_note():
+    """Round 2 (Brahms p1 run obs:098181, a piece at the system's right edge in bar 12): its left end continues in another curve and its only
+    candidate is the Timpani's bar-9 note, three bars from the ink. That end names no note; the edge names none; the run is not marked."""
+    run = {"ordinal": 182, "row": "obs:098181", "status": "abstained", "witnesses": ["glyph/1/0/8/4/1"], "home": "staff/1/0/8",
+           "left": {"unbound": "continues_in_another_curve", "candidates": ["glyph/1/0/8/1/1"], "margin_spaces": None},
+           "right": {"edge": True}, "why": "system_edge",
+           "unbound": {"left": {"unbound": "continues_in_another_curve", "candidates": ["glyph/1/0/8/1/1"], "margin_spaces": None}}}
+    assert N.open_runs([run]) == [run]
+    assert N.open_run_note(run) is None
+    # the other side still names its note where the binder bound one
+    bound = dict(run, right={"head": "glyph/1/0/8/4/3"})
+    assert N.open_run_note(bound) == ("glyph/1/0/8/4/3", "stop")
+
+
+def test_litolff_flutes_bar_46_the_half_s_note_in_the_arcs_own_bar_is_still_marked():
+    """Round 2 control (Litolff p2 run obs:064923, the Flutes' C6 tie in bar 46, lost and hidden OFF): the left end continues in another curve,
+    its closest note stands in the bar of the arc's own box -- that note is still marked (measured: hiding it lost one hidden->marked tie)."""
+    run = {"row": "obs:064923", "status": "abstained", "why": "end_unbound", "witnesses": ["glyph/2/1/0/12/2"],
+           "left": {"unbound": "continues_in_another_curve", "candidates": ["glyph/2/1/0/12/10"]},
+           "right": {"unbound": "end_far_beyond_head", "candidates": ["glyph/2/1/0/13/1"]}}
+    assert N.open_run_note(run) == ("glyph/2/1/0/12/10", "start")
