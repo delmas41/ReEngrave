@@ -455,9 +455,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
-    "sheets": "batch-01 df4f646a5",
+    "sheets": "batch-01 df4f646a5; tiles-13-14 0666b5fd0",
     "n": 13,
-    "said": "good"
+    "said": "good / asked whether the top note of 251 is a G5 tied into 252 or an A-flat: G"
    }
   },
   {
