@@ -142,3 +142,45 @@ saves. Two things follow for round 4: (1) "no reading fits" should still say wha
 its own extent covers, ordered by how close each came -- and be written blue with those candidates, so the note,
 its ties and its accidental stay; (2) the head's place should be read where the claims of stems, beams, dots and
 ledger ink exist.
+
+## Round 4 (2026-12-17 night, `origin/lane-2.593` 206da0b46): no note is lost any more; NOT A LANDING YET -- a guessed head's first choice is wrong too often, and what comes after treats the guess as an answer
+CAUSE (the lane's): where no reading of a head's ink passed, the head was unread and the note was lost with its
+ties and accidental, though its own ink still bounded it to a few steps.
+LESSON (the lane's): keeping the note is half the fix -- whatever comes after must treat a guess as a guess. And a
+third publisher shows a rule's "never": on Mozart 40 (Baerenreiter, never tuned on) about 50 boxes the detector
+drew over barlines and the cut-time sign became blue notes, until the ink a candidate rests on had to be as wide
+as a head.
+OFF AGAINST OFF: Brahms p1 gathered OFF twice -- the written file is byte-identical (Litolff too). The read-to-read
+noise is ZERO; the Brahms changes are real. Clarinet bar 9: a box the detector drew over an augmentation dot is
+now refused (narrower than a head), and the export then drops the real B-flat beside it, read plain, and marks the
+bar red -- not traced. Bassoon bar 20: its heads are unchanged; an extra clef follows two boxes refused in bar 19
+-- not traced.
+BUILT (flag OFF): where no reading passes, the head's candidates are the steps its own ink covers (staff-line rows
+never count; at least 0.2 staff space of rows and a head's width, 0.6 space, of ink; at most three), ordered by
+how close each reading came, written BLUE even when there is one; unread only where the head has no ink of its
+own. Offline on the 27 judged heads that were unread: the right step FIRST 16, among the others 11, not among 0.
+Written heads unread 46 -> 0. Blank staff gives no candidate.
+TABLE FROM THE WIRED RECORD (`tablewired.py`, the pipeline's own ON record): Litolff 518 right in plain, 0 wrong,
+blue 14 right-first, 11 right-among, 0 unread; Brahms 391 right in plain (one far head wrong: not this reader).
+CLAIMS: of the heads still failing, 19 fail on their OWN ink (thin hollow walls, half-filled holes -- no other
+mark's claim settles those) and 8 on ink past the head's edge (a slur, a chord neighbour, one dynamic). The only
+GATHER step that reads the position is the far-head reader, so reading the place later is a contained move, but
+the later claims carry no pixels; not built.
+PAGE SIZES (`pagesize.py`): a head is 1.15-1.31 staff spaces tall on Litolff, Brahms and Mozart, so cut-offs in
+staff spaces carry over; LINE THICKNESS does not (0.32 / 0.25 / 0.23 staff space): the cut-offs that depend on it
+are not yet page-relative.
+MOZART pp 0-1 (no truth): 536 heads placed, every one on the box's step; 31 blue; 50 unread (barline and sign
+boxes); 2 thick barlines still blue; 16 violin heads ON THE TOP LINE are blue with the step above first -- on the
+line by the print, the right step second; cause not found.
+THREE-PAGE READ (the lane's):
+  Litolff p2: pitch right -> wrong 3 (all written blue), right -> gone 0; ties / slurs right -> wrong 3 (HIDDEN)
+  Litolff p3: pitch right -> wrong 7 (all blue), right -> gone 0; ties / slurs right -> wrong 9 (HIDDEN)
+  Brahms p1:  pitch right -> wrong 1 (in a red bar), right -> gone 1; ties / slurs 0
+  judged right -> wrong 0 on both plates (Litolff: 2 right -> marked, 2 tie answers right -> not written).
+  The tie and slur losses come from blue heads whose first candidate is wrong: the arc reader takes that step and
+  breaks the tie or writes a slur.
+THE MANAGER'S READING (OURS): two things stand between this and a landing. (1) The ORDER of a guessed head's
+candidates: "how close each reading came" puts the right step first in 16 of 27, where the detector's box -- which
+may not answer -- was right in 22; an ink measure of the head's whole outline (where its silhouette is widest,
+lines bridged) has not been tried. (2) A guess is used as an answer by the arc reader and the export: hidden
+losses made by our own fix.
