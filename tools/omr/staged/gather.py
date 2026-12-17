@@ -18127,6 +18127,9 @@ def direction_text_enabled() -> bool:
         "0", "", "false", "no", "off")
 
 
+from . import word_near_miss as _word_near_miss
+
+
 def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
                            local: Dict[int, Tuple[int, int]],
                            detections: Dict[str, List[Any]], *,
@@ -18389,7 +18392,10 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
                         page_n_candidates=len(candidates),
                         page_n_rejected_by_lexicon=len(
                             info.get("rejected") or ()),
-                        split_is_page_level=True, **shared)
+                        split_is_page_level=True,
+                        # ROADMAP 2.588 r2 (flag OMR_KEEP_REFUSED_WORD_READINGS, OFF): every string the OCR gave for this candidate, as read. Recording only.
+                        **({"readings": [str(t) for t in ((info.get("seen") or {}).get(ci) or ())]} if _word_near_miss.keep_readings_enabled() else {}),
+                        **shared)
             continue
         if hits and page_dict.get("erase_ink"):
             # ROADMAP 2.254 r3 (flag OMR_HAIRPIN_REACH; `erase_ink` is only filled under it): where a hairpin read runs through the OCR box,

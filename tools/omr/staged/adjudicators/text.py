@@ -1606,6 +1606,87 @@ def _unread_line_extras(ev: Evidence) -> Dict[str, Any]:
         out["guessed_words"] = guessed
     if unread:
         out["unread_lines"] = unread
+    # ROADMAP 2.588 r2 (flag OMR_WORD_NEAR_MISS_SIBLING, OFF): the candidates whose own reading is a near miss of a sibling staff's READ word.
+    near = _near_miss_words(ev, mine)
+    if near:
+        out["guessed_words"] = list(out.get("guessed_words") or []) + near
+    return out
+
+
+def _near_miss_words(ev: Evidence, mine: str) -> List[Dict[str, Any]]:
+    """ROADMAP 2.588 round 2 (flag `OMR_WORD_NEAR_MISS_SIBLING`, default OFF). Dynamics and words stand up and down a system at one place (Sean 2026-12-16): a text candidate the lexicon refused
+    whose OWN reading (recorded by `OMR_KEEP_REFUSED_WORD_READINGS`) is within one letter of a word READ on another staff of the system, over the same x, is that word, GUESSED (blue). NEVER from a
+    neighbour's ink alone, never where two sibling words fit, never a word of four letters or fewer, never over a window that holds a note's flag or head, never a pizz./arco/tempo word."""
+    from .. import word_near_miss as WN
+    if not WN.near_miss_enabled():
+        return []
+    from ...direction_text import ABOVE_STAFF_TERMS
+    system = ev.subject.at(Kind.SYSTEM)
+    cands = []
+    for a in ev.refusals(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+        d = a.detail or {}
+        bb, rd = d.get("bbox_page_px"), d.get("readings")
+        if a.reason == ABSTAIN.NO_READING and rd and isinstance(bb, (list, tuple)) and len(bb) == 4:
+            cands.append(dict(box=[float(v) for v in bb], staff=a.subject.at(Kind.STAFF).to_key(), cell=a.subject.cell, id=a.id, readings=list(rd)))
+    if not cands:
+        return []
+    read, witnesses = [], []
+    for w in ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+        d = w.detail or {}
+        bb = d.get("bbox_page_px")
+        if not (isinstance(bb, (list, tuple)) and len(bb) == 4 and isinstance(w.value, str) and w.value.strip()):
+            continue
+        r = dict(box=[float(v) for v in bb], staff=w.subject.at(Kind.STAFF).to_key(), text=str(w.value), row=w.id, cell=w.subject.cell)
+        read.append(r)
+        if d.get("category") == "tempo" or ABOVE_STAFF_TERMS & set(d.get("terms") or ()):
+            continue
+        toks = r["text"].split()
+        i, j = 0, len(toks)
+        from ...direction_lexicon import _DYNAMIC_LETTERS, _normalise
+        while i < j and _normalise(toks[i]) in _DYNAMIC_LETTERS:
+            i += 1
+        while j > i and _normalise(toks[j - 1]) in _DYNAMIC_LETTERS:
+            j -= 1
+        core = " ".join(toks[i:j])
+        if core and len(WN.fold(core)) >= WN.MIN_WORD_LETTERS:
+            witnesses.append(dict(r, core=core))
+    solids = []
+    for g in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+        v = g.value
+        bb = (g.detail or {}).get("bbox_page_px")
+        if isinstance(v, (list, tuple)) and v and str(v[0]).startswith(("notehead", "flag")) and bb and len(bb) == 4:
+            solids.append([float(x) for x in bb])
+    out, taken = [], []
+    for c in sorted(cands, key=lambda c: (c["staff"], c["box"][0])):
+        b = c["box"]
+        if any(r["staff"] == c["staff"] and min(b[3], r["box"][3]) > max(b[1], r["box"][1])
+               and min(b[2], r["box"][2]) - max(b[0], r["box"][0]) >= UNREAD_OWN_WORD_X_SHARE * (b[2] - b[0]) for r in read):
+            continue                                           # the staff's own READ word stands there
+        if any(_box_share(s_, b) >= 0.25 for s_ in solids):
+            continue                                           # the window holds a note's flag or head
+        hits = {}
+        for w in witnesses:
+            if w["staff"] == c["staff"]:
+                continue
+            ox = min(b[2], w["box"][2]) - max(b[0], w["box"][0])
+            if ox < 0.5 * min(b[2] - b[0], w["box"][2] - w["box"][0]):
+                continue                                       # not at the same place
+            seen = WN.near_miss(c["readings"], w["core"])
+            if seen is not None:
+                hits.setdefault(WN.fold(w["core"]), []).append((w, seen))
+        if len(hits) != 1:
+            continue                                           # none fits, or two different words fit: cannot tell (rule 8)
+        _group = next(iter(hits.values()))
+        _best = max((x[0]["core"] for x in _group), key=lambda t: sum(1 for x in _group if x[0]["core"] == t))   # the spelling most sibling staves print
+        w, seen = next(x for x in _group if x[0]["core"] == _best)
+        if any(t["staff"] == c["staff"] and min(b[2], t["box"][2]) - max(b[0], t["box"][0]) > 0 for t in taken):
+            continue                                           # a second window over the same printed word
+        taken.append(c)
+        if c["staff"] != mine or w["cell"] != ev.subject.cell:     # the bar is the sibling word's own bar: a wide window may start left of the barline
+            continue
+        out.append({"x_page": b[0], "box": b, "letters": [], "withheld": 0, "candidates_refused": [c["id"]], "text": w["core"], "reading": seen,
+                    "witness": {"row": w["row"], "staff": w["staff"], "box": w["box"], "text": w["text"]},
+                    "guess_candidates": [{"value": w["core"], "support": None}], "rule": "near_miss_of_a_sibling_word"})
     return out
 
 
@@ -1615,7 +1696,7 @@ def _unread_line_extras(ev: Evidence) -> Dict[str, Any]:
     composed_from=(Q.DIRECTION_WORD,),
     scope=Kind.CELL,
     wants=(Q.DIRECTION_WORD, Q.INSTRUMENT, Q.SYSTEM_STAFF_COUNT, Q.DYNAMIC_LETTER, Q.DYNAMIC_LETTER_NEIGHBOURS,
-           Q.SLOT_INDEX, Q.CLEF),       # ROADMAP 2.530 (flag OMR_ONE_READER_OF_THE_PART): the staff's kind from its part (`_staff_family`)
+           Q.SLOT_INDEX, Q.CLEF, Q.GLYPH_BOX),       # ROADMAP 2.588 r2 (GLYPH_BOX: a window that holds a note); ROADMAP 2.530 (flag OMR_ONE_READER_OF_THE_PART): the staff's kind from its part (`_staff_family`)
     # ⚠️ The subjects are the cells `Q.DIRECTION_WORD` speaks about --
     # OBSERVATIONS AND ABSTENTIONS ALIKE, because `subjects_for` reads
     # `log.all_rows()`. That is what makes the reader-unavailable state
