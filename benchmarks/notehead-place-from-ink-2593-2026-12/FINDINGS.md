@@ -184,3 +184,44 @@ candidates: "how close each reading came" puts the right step first in 16 of 27,
 may not answer -- was right in 22; an ink measure of the head's whole outline (where its silhouette is widest,
 lines bridged) has not been tried. (2) A guess is used as an answer by the arc reader and the export: hidden
 losses made by our own fix.
+
+## Round 5 (2026-12-17 before dawn, `origin/lane-2.593` 8df93d7a7): nothing right goes wrong unmarked on the note side; STILL NOT A LANDING -- ties to guessed heads go marked or blue
+CAUSE (the lane's): each fault of round 4 was a reader DOWNSTREAM still using a box value the ink reader had
+stopped supplying. (1) At a guessed head the arc's relation became unread, but `adjudicate_arc_kind` then took the
+detector's tie/slur class. (2) Brahms Clarinet bar 9: the dot join took a dot's height from its box's head
+position; with that refused the B-flat lost its dot. (3) Brahms Bassoon bar 19/20: OFF puts the clef in the right
+bar only because two barline boxes that are not notes had box-centre pitches.
+LESSON: when a reader stops supplying a box value, find every consumer of that value (`flow_map`) before measuring.
+ORDER OF A GUESSED HEAD'S CANDIDATES (28 guessed Litolff heads; right first / right among; the judged-right heads
+as control): the reading margin 17 / 11; the outline's centre 22 / 6 (disagrees with the plain reading on 15-30% of
+the control); the ink's centre with line rows bridged 23 / 5 (control: Brahms black 378 of 390, Litolff black 328
+of 358); the hole's centre 18 of 21 hollow / 3 (control 159 of 160). CHOSEN: the hole for a hollow head, the ink's
+centre otherwise. NEITHER CAN DECIDE: on the control they are off by up to 0.65 step (hole) and 1.0 (centre).
+MOZART: the 16 top-line heads were blue because, in a chord over the space below, the head's lower half fell in
+the gap between two heads; the inner side of a head is now an edge too and all 16 read plain on the line. A thick
+barline is unread. Only a thin tall column (under half a space wide, running past three spaces) is a stroke.
+Mozart pp 0-1 now: black 502 same as the box's step / 4 blue / 52 unread (barline and sign boxes); hollow 50 / 9.
+CUT-OFFS, all in staff spaces measured on the page: slack 0.15, a candidate's ink at least 0.6 wide, a tall stroke
+past 3, a thin stroke under 0.5, reach 0.35, a dot box at most 0.75. A slack sized from the measured line
+thickness was tried and backed out (5 plain Litolff heads went blue).
+DOWNSTREAM: where a guessed end's candidates disagree, the arc's kind is unread and BOTH notes are marked (a flat
+crosses a barline only through a written tie: Litolff Horns 55 had gone to E plain). A dot-sized box no head
+reading fits is placed by its own ink as a dot (Clarinet 9 right again; real-pixel test). Blue heads keep their
+printed accidental and their voices (Viola 48; Horns 54). Bassoon 20's clef: traced to
+`export._clef_changes_by_bar`, which writes a clef in its own bar only where a head of that bar was pitched from
+it; NOT fixed (the fix changes OFF).
+OFFLINE TABLE (re-run by the manager): Litolff hollow right 155 plain / 0 wrong / 13 blue right-first / 3 blue
+right-second / 1 unread; hollow a step off: 4 fixed, 3 blue right-first, 2 right-second; black right 351 / 0 / 6 /
+0 / 0; Brahms black 390 plain, hollow 2. 18 tests pass.
+THREE-PAGE READ (the lane's; ON against OFF):
+  Litolff p2: pitch right -> wrong 2 (both blue, the right step among, not first); ties right -> wrong 7 (3 in
+              marked bars, 4 blue); hidden 0
+  Litolff p3: pitch right -> wrong 3 (2 blue, 1 in a marked bar); ties 7 (5 marked, 2 blue); hidden 1 (Clarinets
+              49: OFF wrote F4 and no tie, ON writes the E4 right and its tie is missing unmarked)
+  Brahms p1:  pitch 0, ties 0; hidden 1 (the extra clef at Bassoon 20)
+  right -> gone: pitch 1 + 1, ties 1 + 2, slurs 2 on Litolff, all in marked bars. Judged: wrong unchanged (Litolff
+  1, Brahms 0); Litolff judged right 42 -> 39, the three now marked or unwritten. Check 246.
+A TIE'S "SAME PITCH" WOULD SETTLE 30 GUESSED END PAIRS ON LITOLFF -- counted, not applied.
+THE MANAGER'S READING (OURS): the head's own ink is one source and it is spent; the heads it cannot settle need a
+SECOND WITNESS FROM ANOTHER MARK'S INK -- the tie that joins them (if a tie can be told from a slur by its own
+shape), the chord they stand in (two heads on one side of a stem are never on the same step nor a second apart).
