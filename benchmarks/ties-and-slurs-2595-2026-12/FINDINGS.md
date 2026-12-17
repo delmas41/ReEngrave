@@ -67,3 +67,39 @@ E. WAYS FORWARD, the lane's order:
 NOT VERIFIED: Mozart (no third-publisher look); G3 on crops; the double-path figures are box counts; idea 1 was
 measured on main's blue heads -- 2.593's own read of its switch (`OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`, round 7: 11
 right, 4 wrong on ITS guessed heads) is a different population and stands on its own read.
+
+## Round 2 (2026-12-17, `origin/lane-2.595` 745743195): WAY 1 IS REFUTED BY ITS OWN PROBE; way 2 built OFF and moves one arc; the subject is the BINDER at a note
+CAUSE (the lane's): two arcs on one note are lost UPSTREAM of EXPORT. The binder ties the farther arc's end to the
+tie's own note; then `export._arc_reading`, keyed by the note pair, merges the two written runs into one tie with
+no mark. Sean's "two arcs cannot share a space" is real, but in the code it is a silent MERGE, not a refusal.
+LESSON (the lane's): a dict keyed by notes hides binder errors -- the note pair a run is bound to is a claim to
+check against the run's ink, not an identity. LESSON (the manager's): round 1's leading cause ("the lower tie is
+cut at the staff lines") was a reading of crops, told to Sean as the biggest group's answer before its probe ran;
+the probe should have been run in round 1 and the cause held back until it had.
+WAY 1 PROBE (`measure/r2_cross_probe.py` on the pipeline's own binary; crops `data/r2_cross_*.png` and
+`r2_untraced_lower_ties.png` looked at by the manager): of 21 G1 open ends and 4 G6 ends, ZERO continue past a
+staff line, stem or barline. 8 run into a head or other wide mark, 4 into a mark with nothing after, 6 stop on
+blank paper, 3 have curve ink going on with no crossing (the tracker stopped). Most ends ARE at their note: the
+curve arrives and the binder leaves it open. `OMR_ARC_TRACE_THROUGH_CROSSINGS` was not built. (A few lower chord
+ties inside the staff are never traced at all -- 2 items -- a separate, small tracer matter.)
+THE MAP OF "ONE ARC WHERE THE PAGE MAY PRINT TWO" (STAGED): `export._arc_reading` (`ties["pairs"]` keyed by start
+and stop: two runs on one pair become one tie, silently -- G2 Bassoon 11, part of G1); `ownership.
+_chord_note_own_ties` (re-asks only refused ends and slurs: a written tie on its twin's notes is never re-asked);
+`page_arc_bind.plan_of` (a box with any settled run is "replaced", so an abstained run on the same box gets
+neither path: Viola 16); `arc_claim` end binding (`continues_in_another_curve` refuses an end another curve
+starts near: G1 chord ties); `export._page_bound_slur_spans` (one slur per note pair); `export.
+_drop_unison_same_pitch_slurs`; `_join_one_pair` (`taken`) and the 2.343 marker (one join or mark per note and
+side). Also a loss, not a one-arc rule: Flute 11's tie refused at EXPORT as `tie_ends_in_two_voices`.
+WAY 2 (`OMR_ARC_TWO_AT_ONE_NOTE`, ADJUDICATE, built OFF): (a) a cap and a cup on one note pair are re-asked with
+their chord twin (2.474's rule); the Litolff Clarinets bar 46 case has ONE head read at each end -- a unison of
+two voices, a tie each -- so the rule rightly stays silent; a tie per voice at EXPORT is open. (b) two ties
+stacked on one pair with their ink apart all along: the nearer stays the tie; the farther is a slur only where
+both its ends lie within 1.0 staff space of the tie's ends (OURS, from one case, NOT CONFIRMED), else it is marked
+`arc: tie or slur unread`. Brahms Bassoon 11: his slur runs one note past the tie, the ink ends 2.2 spaces past:
+marked. NEVER control: Brahms p0, one printed curve traced twice, stays one arc. EXPORT already writes `<tied>`
+and `<slur>` on one note.
+MEASURE (saved records re-adjudicated, OFF against ON): Litolff pp 2-3 files byte-identical; Brahms p1 one arc
+that was merged silently is now marked (Bassoon 11); bar truth and the count table unchanged; judged right ->
+wrong 0, wrong -> right 1. Check 246; 9 new tests and 1204 arc/tie/slur tests pass (the lane's run).
+NOT ANSWERED: why 2.338 (`OMR_ARC_END_BY_INK`, an arc belongs to the note its ink reaches) is OFF and what it
+does to these open ends -- asked in the brief, owed in round 3.
