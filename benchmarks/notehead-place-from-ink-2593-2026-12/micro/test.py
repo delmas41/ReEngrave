@@ -27,6 +27,10 @@ for r in led['lost']:
             d=abs(by-cy)
             if best is None or d<best[0]: best=(d,b)
     if best: truth[(r['plate'],best[1]['subj'])]=(r['staff_pos'],'wrong',r['where']+' '+r['truth']+' wrote '+r['got'])
+# round 4: SETTLED by the owner (docs/DECISIONS.md 2026-12-15 "THE FOUR OBOE HEADS ON THE TOP LINE ARE F": "All F") -- the judged answer
+# outranks bar truth: Oboes bars 18 and 32 (Litolff p2), the heads bar truth called G5 are F5 on the top line (step 0)
+for _k,_v in list(truth.items()):
+    if _k[0]=='litolff' and _v[1]=='wrong' and _v[2].startswith(('Oboes bar 18 ','Oboes bar 32 ')): truth[_k]=(0,'wrong',_v[2]+' [SETTLED F: All F]')
 # ---- the measure
 def measure(b, occ_thr=0.22, mask_px=None):
     I=ink(b['plate'],b['page']); x0,y0,x1,y1=b['box']; u=b['u']; hs=u/2; pos=b['pos']; yc=(y0+y1)/2; w=x1-x0

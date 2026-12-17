@@ -49,6 +49,13 @@ HOLE_ACROSS_LINE_MAX = 1.0
 #: median 0.07, q95 0.27; a hole half cut by a line sits about half a step off -- Clarinets bar 50's G4 hole at 5.53, the head on line 6)
 HOLE_IN_SPACE_SPACES = 0.35
 OWN_ROWS_KEPT = True
+#: round 4: where no reading passes, the steps the head's own ink covers are filed as candidates (blue), at most this many
+BOUND_CANDIDATES = True
+BOUND_MAX = 3
+#: how far from a step's centre (sp) the head's own ink is looked for: under half a head's height
+BOUND_REACH = 0.35
+#: the head's own rows near a step must add up to this share of a staff space (a line's ragged edge is one or two rows)
+BOUND_MIN_ROWS = 0.2
 GAP_BAND_CHECK = True
 GAP_BAND_INSET = 0.25
 #: both sides measured on judged columns (micro/gapband.py, round 3): the true reading's band 0 to 0.25, the other fitting readings' 1.0
@@ -433,4 +440,28 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
             out['candidates'].append(order); out['candidate_margins'].append([round(b_[st],3) for st in order])
     else:
         out['place']=None; out['why']='no reading fits'
+    if out['place'] is None and not out.get('candidates') and BOUND_CANDIDATES:
+        # round 4: NO READING PASSED, but the head's own ink still bounds its place. Per head, the steps a reading gave it whose centre
+        # row holds the column's ink (the ink covers that step), ordered by how close the best reading putting it there came: fewest
+        # failed checks, then the larger signed margin -- the ink's own evidence, never the box. At most BOUND_MAX steps. Written GUESSED
+        # (blue) carrying them, so the note, its ties, its chord and its accidental stay in the file. None where no step has ink of its own.
+        def _inked(st):
+            # the head's OWN ink within its half-height of the step -- a staff line's rows never count (a line is not a head: over blank
+            # staff the lines alone give no candidate)
+            k=int(round(y_of(st)))-ya; w=max(1,int(round(BOUND_REACH*sp)))
+            # and more than a line's ragged edge: at least BOUND_MIN_ROWS of a staff space of such rows
+            n=sum(1 for kk in range(k-w,k+w+1) if 0<=kk<len(ys) and occ[kk] and not isline[kk])
+            return n>=max(2,BOUND_MIN_ROWS*sp)
+        bc=[]; bm=[]
+        for i in range(len(seeds)):
+            best={}
+            for r_ in results:
+                st=r_[0][i]
+                if not _inked(st): continue
+                key=(len(r_[2]),-float(r_[3]))
+                if st not in best or key<best[st]: best[st]=key
+            order=sorted(best,key=lambda st:(best[st],st))[:BOUND_MAX]
+            bc.append(order); bm.append([[best[st][0],round(-best[st][1],3)] for st in order])
+        if all(bc):
+            out['candidates']=bc; out['candidate_margins']=bm; out['bound']=True
     return out

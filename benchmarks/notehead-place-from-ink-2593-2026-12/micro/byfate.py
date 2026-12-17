@@ -13,7 +13,7 @@ for b in test.B:
     r=head_place(I,xa,xb,[(c['box'][1],c['box'][3]) for c in col],L,sp,others=others_of(b,pool,col),hollow=any(test.grp(c['cls'])=='hollow' for c in col))
     p=r['place'][0] if r['place'] else (r.get('agree') or [None])[0]
     if os.environ.get('MOD')=='r1': k='placed' if p is not None else 'unread'
-    else: k='placed' if p is not None else ('blue' if len((r.get('candidates') or [[]])[0])>=2 else 'unread')
+    else: k='placed' if p is not None else ('blue' if (r.get('candidates') or [[]])[0] else 'unread')
     C[(b['plate'],test.grp(b['cls']),b['fate'],k)]+=1
 for pl in ('litolff','brahms'):
     for g in ('hollow','black'):

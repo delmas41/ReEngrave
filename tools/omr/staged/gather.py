@@ -2145,12 +2145,14 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                 log.observe(g, Q.NOTEHEAD_STAFF_POSITION, pos_float, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                             residual=0.0, rounded=int(got["step"]), **extra_p)
                 continue
-            if got is not None and len(got.get("candidates") or ()) >= 2:
+            if got is not None and (len(got.get("candidates") or ()) >= 2 or (got.get("bound") and got.get("candidates"))):
                 # 2.593 r2: two readings of the ink fit -- a NARROWING from ink, written GUESSED (blue) carrying every step. r3: the row is
                 # filed at the step whose reading the ink fits best (`head_place_ink` orders them by margin); the box chooses nothing
                 cands = [int(v) for v in got["candidates"]]
                 first = cands[0]
-                extra_c = {"head_place_candidates": cands,
+                # r4: where NO reading passed, the candidates are the steps the head's own ink covers (`head_place_ink` BOUND_CANDIDATES), one
+                # to three, ordered by how close each came; written GUESSED all the same -- the note, its ties, chord and accidental kept
+                extra_c = {"head_place_candidates": cands, "head_place_bound": bool(got.get("bound")),
                            "detector_position_float": round(float(box_pos), 3), "head_place_why": got["why"],
                            "head_place_readings": got.get("readings")}
                 pos_float = float(first)
@@ -2299,7 +2301,7 @@ def _head_places_from_ink(c: Any, dets: Sequence[Any], page_ink: Any, top_y: flo
         r = done[key]; at = key.index(k)
         step = r["place"][at] if r.get("place") else ((r.get("agree") or [None] * len(key))[at])
         cands = (r.get("candidates") or [None] * len(key))[at] if step is None else None
-        out[gi] = {"step": step, "why": r["why"], "candidates": cands, "margin": r.get("margin"),
+        out[gi] = {"step": step, "why": r["why"], "candidates": cands, "margin": r.get("margin"), "bound": bool(r.get("bound")),
                    "readings": [[list(h[0]), h[1]] for h in r.get("hyp", []) if h[1] != "no"]}
     return out
 

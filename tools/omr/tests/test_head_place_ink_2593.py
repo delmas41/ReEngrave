@@ -125,6 +125,28 @@ class HeadPlaceFromInk(unittest.TestCase):
         finally:
             H.EDGE_JOINED = old
 
+    def test_r4_no_reading_passes_the_ink_still_bounds_the_head(self):
+        # Litolff p2 Horns bar 32 (Sean: line 8) read with the dynamic under it counted as the head's ink: no reading passes. The steps the
+        # head's own ink covers are filed as candidates (blue), the right one among them; with the rule off, nothing (unread); and over
+        # blank paper -- no own ink at all -- never a candidate.
+        old = (H.EDGE_JOINED, H.BOUND_CANDIDATES)
+        try:
+            H.EDGE_JOINED = False
+            H.BOUND_CANDIDATES = False
+            r0, m, _ = _read("horns32_dynamic_below")
+            self.assertIsNone(r0["place"]); self.assertFalse(r0.get("candidates"))
+            H.BOUND_CANDIDATES = True
+            r1, m, _ = _read("horns32_dynamic_below")
+            self.assertIsNone(r1["place"]); self.assertTrue(r1.get("bound"))
+            self.assertIn(m["truth"][0], r1["candidates"][0]); self.assertLessEqual(len(r1["candidates"][0]), H.BOUND_MAX)
+            ink, m = _case("horns32_dynamic_below"); hb = m["heads"][0]["box"]; blank = ink.copy()
+            blank[int(hb[1] - m["sp"]):int(hb[3] + m["sp"]), int(hb[0]):int(hb[2]) + 1] = False
+            lines = H.local_lines(ink, m["staff_lines"], m["sp"], (hb[0] + hb[2]) / 2.0)
+            r3 = H.head_place(blank, hb[0], hb[2], [(hb[1], hb[3])], lines, m["sp"], others=m["others"])
+            self.assertFalse(r3.get("candidates"))
+        finally:
+            H.EDGE_JOINED, H.BOUND_CANDIDATES = old
+
     def test_r3_claimed_ink_set_aside_and_a_claim_never_eats_a_head(self):
         ink, m = _case("horns32_dynamic_below")
         sp = m["sp"]; hb = m["heads"][0]["box"]

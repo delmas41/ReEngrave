@@ -256,7 +256,8 @@ def _stacked_upper_verdict(log: Log, row: Any, pos_basis: str, kind: str, basis:
     from . import head_place_ink as _HPI
     d = row.detail or {}
     hc = d.get("head_place_candidates")
-    if hc and pos_basis == row.id and len(hc) >= 2:
+    if hc and pos_basis == row.id and (len(hc) >= 2 or d.get("head_place_bound")):
+        # r4: a head no reading of its ink passed carries the steps its own ink covers -- even ONE is a guess, never written plain
         # ROADMAP 2.593 r2 (flag `OMR_HEAD_PLACE_FROM_INK`): two readings of the head's own ink fit -- the steps they allow, first the one
         # the row is filed at; written GUESSED (blue; `export.stacked_upper_guess_of` reads either reason)
         hn = [_pitch_from_position(int(s), kind) for s in hc]

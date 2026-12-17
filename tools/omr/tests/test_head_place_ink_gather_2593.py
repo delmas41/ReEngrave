@@ -81,7 +81,7 @@ class NoInStaffPositionFromTheBoxCentre(unittest.TestCase):
                 seen["ink"] += 1
             elif "head_place_candidates" in d:
                 self.assertEqual(rows[-1].value, float(d["head_place_candidates"][0]), f"{name} head {gi}")
-                self.assertGreaterEqual(len(d["head_place_candidates"]), 2)
+                self.assertGreaterEqual(len(d["head_place_candidates"]), 1 if d.get("head_place_bound") else 2)
                 seen["candidates"] += 1
             else:
                 self.fail(f"{name} head {gi}: an in-staff position with no ink reading behind it (value {rows[-1].value}, detail {d})")
@@ -207,7 +207,12 @@ class ArcClaimSetAside(unittest.TestCase):
             H.EDGE_JOINED = False                               # the measure alone would read the mark under the head as its ink
             g = R.glyph(0, 0, 0, 0, 0)
             bare = _gather(img, meta, dets, ON)
-            self.assertFalse(bare.rows(Q.NOTEHEAD_STAFF_POSITION, g))   # the control fails where it should
+            # the control fails where it should: no reading passes -- r4: the note is kept GUESSED (blue) on the steps its own ink covers,
+            # never read plain
+            br = bare.rows(Q.NOTEHEAD_STAFF_POSITION, g)
+            self.assertTrue(br); bd = br[-1].detail or {}
+            self.assertNotIn("head_place_from_ink", bd); self.assertTrue(bd.get("head_place_bound"))
+            self.assertIn(meta["truth"][0], bd["head_place_candidates"])
             log = Log()
             log.observe(R.glyph(0, 0, 0, 0, 99), Q.SYSTEM_ARC, "slur", reader=R.READERS.CV_SYSTEM_ARC, frame="page", score=None, trace=trace)
             got = _gather(img, meta, dets, ON, log=log)
