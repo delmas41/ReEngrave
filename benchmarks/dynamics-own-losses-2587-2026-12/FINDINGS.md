@@ -31,3 +31,18 @@ so the same detector at a lower bar may not see it. Step (ii), the look itself o
 ## Process lessons
 Group by cause, not by symptom (the manager's three groups by eye were symptoms). A replay with a GATHER flag set
 at ADJUDICATE is not a control (`OMR_UNREAD_WORD_SIBLING=0` changed nothing because it acts at GATHER).
+
+## Round 2 (2026-12-16; the lane's count from the record; the reader test was NOT run)
+Of the 18 reachable losses, the right letters are ALREADY BOXED in the saved record for 10 and lost afterwards (by
+ownership, by box counting, or by the unread-line gate): Brahms Flute 9, Oboe 9, Clarinet 9, Bassoon 13 `p` #1,
+Violin 21; Litolff Oboes 22, Clarinets 22, Bassoons 18, Viola 39, Flutes 40 (a 0.05 box only). No box for 8: the
+`s` of `sf` at Flutes 39, 41, 42, Bassoons 39, 42, Trumpets 43 (boxed `F`); the in-staff `p` at Oboes 32,
+Clarinets 32. Lesson (the lane): before asking for a second look, count what the first look already holds.
+BRAHMS BAR 9 (tile `out/print/2587-clarinet-bar9/` on `origin/lane-2.587`, print only; the manager looked): every
+woodwind staff has an `f` under its first chord and a `p` at its tied notes; on Flute, Oboe and Clarinet the bar
+holds two voices and the `p` stands ABOVE the staff beside the upper voice's notehead. The gap rule gives it to the
+staff above, so it is lost; the owner's bars have it on the staff below. This is the two-voice case the page facts
+call not built -> ROADMAP 2.590. The Clarinet 9 truth stands; no tile question arose (his bars answer it).
+NOT DONE in round 2: none of the three readers was run on a crop (the lane's ink counter shattered letters by
+taking out long horizontal runs); the same-ink box rule was not built (the record holds boxes, not ink; it needs
+the ink at GATHER). -> round 3, a fresh agent, the reader test alone.
