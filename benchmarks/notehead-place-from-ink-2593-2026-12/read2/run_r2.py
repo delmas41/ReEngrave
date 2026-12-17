@@ -7,7 +7,7 @@ PLAN = [("litolff", [1, 2, 3], [2, 3]), ("brahms", [0, 1], [1])]   # (plate, gat
 summary = SC / "SUMMARY.txt"
 def log(s):
     with open(summary, "a") as f: f.write(time.strftime("%H:%M:%S ") + s + "\n")
-for plate, gpages, cpages in PLAN:
+for plate, gpages, cpages in [x for x in PLAN if x[0] in os.environ.get('PLATES', 'litolff,brahms').split(',')]:
     for arm in [a for a in ("off", "on") if a == os.environ.get("ONLY_ARM", a)]:
         work = SC / arm; work.mkdir(parents=True, exist_ok=True)
         env0 = {k: v for k, v in os.environ.items() if k not in FLAGS}
