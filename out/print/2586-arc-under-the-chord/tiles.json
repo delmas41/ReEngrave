@@ -1,0 +1,10 @@
+{"tiles":[
+ {"plate":"litolff","page":3,"system":0,"staff":0,"c0":0,"c1":1},
+ {"plate":"litolff","page":3,"system":0,"staff":0,"c0":1,"c1":2},
+ {"plate":"litolff","page":3,"system":0,"staff":0,"c0":3,"c1":4},
+ {"plate":"litolff","page":3,"system":0,"staff":4,"c0":0,"c1":1},
+ {"plate":"litolff","page":2,"system":1,"staff":4,"c0":10,"c1":11},
+ {"plate":"litolff","page":2,"system":1,"staff":0,"c0":12,"c1":13},
+ {"plate":"litolff","page":3,"system":0,"staff":1,"c0":1,"c1":2},
+ {"plate":"brahms","page":1,"system":0,"staff":11,"c0":3,"c1":4}
+]}

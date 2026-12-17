@@ -1,0 +1,46 @@
+_1 unrea Flute bar 9 beat 2 B5 | host [] [] [] v [] | next [('glyph/1/0/0/2/16', '0', '1', ['stop'])]
+_1 wrong Flute bar 11 beat 0.5 Ab5 | host ['glyph/1/0/0/3/10'] ['eighth'] [None] v ['2'] | next [('glyph/1/0/0/4/15', '0', '1', ['stop'])]
+      RUN ('from', 'obs:098134', 'WRITTEN_tie', 'tie', 'glyph/1/0/0/3/12')
+      RUN ('from', 'obs:098140', 'UNBOUND[l:end_far_beyond_head,r:two_columns_at_end]', None, None)
+      OLD ('glyph/1/0/0/3/24', 'decided', 'paired_by_page_binding', 'glyph/1/0/0/3/12')
+      OLD ('glyph/1/0/0/3/42', 'decided', 'paired_by_page_binding', 'glyph/1/0/0/3/12')
+_1 wrong Flute bar 12 beat 1 B5 | host ['glyph/1/0/0/4/21'] ['eighth'] [None] v ['1'] | next []
+      RUN ('from', 'obs:098172', 'UNBOUND[l:unread_ink_at_end]', None, None)
+      RUN ('from', 'obs:098178', 'UNBOUND[r:end_far_beyond_head]', None, None)
+      OLD ('glyph/1/0/0/4/14', 'decided', 'paired_by_page_binding', 'glyph/1/0/0/4/33')
+_1 unrea Flute bar 12 beat 1 Ab5 | host [] [] [] v [] | next []
+_1 wrong Flute bar 14 beat 2 Db5 | host ['glyph/1/0/0/6/5'] ['quarter'] [None] v ['1'] | next [('glyph/1/1/0/0/6', '0', '1', None)]
+      RUN ('from', 'obs:098213', 'ABST_system_edge', None, None)
+_1 unrea Oboe bar 9 beat 2 B4 | host [] [] [] v [] | next [('glyph/1/0/1/2/2', '0', '1', ['stop'])]
+_1 unrea Clarinet bar 10 beat 0 Bb4 | host [] [] [] v [] | next [('glyph/1/0/2/3/6', '0', '1', None)]
+_1 unrea Clarinet bar 10 beat 0.5 G4 | host [] [] [] v [] | next [('glyph/1/0/2/3/9', '0', '1', ['stop'])]
+_1 unrea Clarinet bar 10 beat 1.5 G4 | host [] [] [] v [] | next [('glyph/1/0/2/3/9', '0', '1', ['stop'])]
+_1 wrong Clarinet bar 14 beat 0 Eb4 | host ['glyph/1/0/2/6/20'] ['half'] [['stop']] v ['2'] | next [('glyph/1/1/2/0/18', '0', '2', None)]
+      RUN ('from', 'obs:098212', 'ABST_system_edge', None, None)
+_1 unrea Bassoon bar 12 beat 1 B3 | host [] [] [] v [] | next []
+_1 unrea Bassoon bar 12 beat 1 F3 | host [] [] [] v [] | next []
+_1 wrong Bassoon bar 14 beat 0 E4 | host ['glyph/1/0/3/6/12'] ['half'] [['stop']] v ['1'] | next [('glyph/1/1/3/0/14', '0', '1', None)]
+_1 unrea Horn bar 8 beat 0 C4 | host [] [] [] v [] | next []
+_1 unrea Horn bar 8 beat 2.5 C5 | host [] [] [] v [] | next []
+_1 wrong Horn bar 8 beat 3 C5 | host ['glyph/1/0/6/0/3'] ['eighth'] [['start']] v ['1'] | next []
+      RUN ('from', 'obs:098052', 'UNBOUND[l:two_columns_at_end]', None, None)
+      RUN ('from', 'obs:098065', 'WRITTEN_slur', 'slur', 'glyph/1/0/6/0/13')
+      OLD ('glyph/1/0/6/0/22', 'decided', 'paired_by_page_binding', 'glyph/1/0/6/0/5')
+      OLD ('glyph/1/0/6/0/39', 'decided', 'paired', 'glyph/1/0/6/0/5')
+_1 unrea Horn bar 8 beat 2.5 C4 | host [] [] [] v [] | next []
+_1 unrea Violin bar 12 beat 1 F4 | host [] [] [] v [] | next []
+_1 wrong Viola bar 11 beat 2.5 Ab3 | host ['glyph/1/0/11/3/4'] ['quarter'] [None] v ['1'] | next [('glyph/1/0/11/4/3', '0', '1', None)]
+      RUN ('from', 'obs:098158', 'UNBOUND[l:unread_ink_at_end]', None, None)
+      RUN ('from', 'obs:098163', 'UNBOUND[l:end_far_beyond_head]', None, None)
+      OLD ('glyph/1/0/11/3/29', 'decided', 'paired', 'glyph/1/0/11/4/3')
+      OLD ('glyph/1/0/11/4/22', 'decided', 'paired', 'glyph/1/0/11/4/3')
+_1 wrong Horn bar 22 beat 0 C5 | host ['glyph/1/1/6/7/3'] ['half'] [None] v ['1'] | next []
+      RUN ('from', 'obs:098218', 'ABST_system_edge', None, None)
+_1 wrong Horn bar 22 beat 0 E4 | host ['glyph/1/1/6/7/2'] ['half'] [['stop']] v ['2'] | next []
+      RUN ('from', 'obs:098217', 'ABST_system_edge', None, None)
+_1 wrong Violin bar 16 beat 2.5 C4 | host ['glyph/1/1/9/1/5'] ['eighth'] [None] v ['1'] | next [('glyph/1/1/9/2/1', '0', '1', None)]
+      RUN ('from', 'obs:098087', 'UNBOUND[r:two_columns_at_end]', None, None)
+      RUN ('from', 'obs:098091', 'WRITTEN_slur', 'slur', 'glyph/1/1/9/2/4')
+      OLD ('glyph/1/1/9/1/29', 'decided', 'paired', 'glyph/1/1/9/2/1')
+      OLD ('glyph/1/1/9/1/38', 'decided', 'paired', 'glyph/1/1/9/2/1')
+      OLD ('glyph/1/1/9/2/19', 'decided', 'paired_by_page_binding', 'glyph/1/1/9/2/1')

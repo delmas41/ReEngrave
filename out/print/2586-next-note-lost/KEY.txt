@@ -1,0 +1,14 @@
+ROADMAP 2.586 sheet 3 of 3 -- THE ARC IS READ, THE NOTE IT ENDS ON IS NOT (print only; nothing of ours drawn).
+Each tile: the staff's clef and key at left, grey gap, the two bars.
+
+What we see (OURS): the arc over the barline is read whole and bound, but the next bar's note is not written, or is
+written one step off, so a tie between two pitches cannot be written (it is dropped or written as a slur). This is
+the note's loss, not the arc's; it belongs to the note lanes (2.584 two heads on one stem, 2.516 worn hollow thirds,
+2.557 far heads).
+
+No question for Sean: his bar truth already names these notes. Shown so the group can be seen.
+
+ 1 Litolff p2 Violin I 26->27 (F4, the bar-27 half note is not written)
+ 2 Litolff p2 Violin II 31->32 (B natural, the two ends read one step apart)
+ 3 Litolff p3 Flutes 53->54 (E-flat, the bar-54 head read one step off)
+ 4 Litolff p3 Clarinets 52->53 (F5, the bar-53 upper note not written; the tie is written as a slur)

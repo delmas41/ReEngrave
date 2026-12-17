@@ -1,0 +1,13 @@
+ROADMAP 2.586 sheet 2 of 3 -- A TIE ACROSS A LINE OR PAGE BREAK (print only; nothing of ours drawn).
+Tiles come in pairs: the end of one line (clef and key at left, grey gap, its last bars), then the start of the next line.
+
+What we see (OURS): the piece that leaves the line is read; the short piece that arrives after the clef and key on the
+next line is often not read (2.493's finding), and where a chord sends two pieces off the line the join cannot tell
+which goes with which. The tie is then not written.
+
+Question for Sean (one line): in each pair, is the arc leaving the line a tie to the same note at the start of the next?
+
+ 1-2 Litolff p2 Oboes bar 48 -> p3 bar 49 (page turn)
+ 3-4 Litolff p2 Horns bar 48 -> p3 bar 49 (page turn)
+ 5-6 Brahms p1 Flute bar 14 -> bar 15 (line break)
+ 7-8 Litolff p3 Horns bar 64 -> bar 65 (line break)

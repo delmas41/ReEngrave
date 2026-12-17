@@ -1,0 +1,15 @@
+ROADMAP 2.586 sheet 1 of 3 -- THE ARC UNDER A TIED CHORD, RUNNING INTO THE BARLINE (print only; nothing of ours drawn).
+Each tile: the staff's clef and key at left, a thin grey gap, then the two bars. Tile numbers top-left.
+
+What we see (OURS): a bar-long chord of two notes tied into the next bar by two arcs, one over the upper note and one
+under the lower. The arc over the top is read and written. The arc UNDER the chord runs down into the staff lines and
+reaches the barline before it rises to the next chord; there its ink merges with the staff line and the barline, and
+our reader loses the end (cut short, split in two, or fused with the next bar's arc). The lower note's tie is then lost.
+
+Question for Sean (one line): in each tile, does the arc under the chord tie the LOWER note to the same note in the
+next bar, even where the arc stops at the barline short of that note?
+
+ 1 Litolff p3 Flutes 49->50 (D6 under F6)      5 Litolff p2 Horns 44->45 (C5)
+ 2 Litolff p3 Flutes 50->51 (D6)               6 Litolff p2 Flutes 46->47 (C6)
+ 3 Litolff p3 Flutes 52->53 (C6)               7 Litolff p3 Oboes 50->51 (F5)
+ 4 Litolff p3 Horns 49->50 (D5)                8 Brahms p1 Viola 11->12 (A-flat, quarter tied over the barline)
