@@ -129,3 +129,14 @@ def test_never_a_bar_with_anything_else_written(rec):
     carriers = {"cell/2/0/5/7": {"glyph": "cell/2/0/5/7", "category": "rest"}, "glyph/2/0/5/7/9": {"glyph": "glyph/2/0/5/7/9", "category": "notehead"}}
     assert N.decided_bar_rest(rec, "glyph/2/0/5/7/0", carriers) is None
     assert N.decided_bar_rest(rec, "glyph/2/0/6/7/0", {"cell/2/0/6/7": {"glyph": "cell/2/0/6/7", "category": "rest"}}) is None   # no empty_bar_whole_rest decision for that bar in the record given
+
+
+def test_another_chord_member_s_tie_does_not_hide_the_mark():
+    """Litolff p2 Horns bar 44-45: the chord's E5 is tied, its C5's tie is the open run -- a tie joins two heads, so only the marked head's own tie
+    on that side counts; a slur hangs on the event and does."""
+    r = _run("glyph/2/1/4/10/6")
+    note, role = N.open_run_note(r)
+    head = {"glyph": note, "open_arc_words": [(E.ARC_KIND_UNREAD_WORD, role)]}
+    other = {"glyph": "glyph/x", "tied_from_prev": True, "tied_to_next": True}
+    assert N.open_arc_words({"noteheads": [head, other]}) == [E.ARC_KIND_UNREAD_WORD]
+    assert N.open_arc_words({"noteheads": [dict(head, tied_from_prev=True, tied_to_next=True), other]}) == []

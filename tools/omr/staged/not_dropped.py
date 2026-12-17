@@ -196,20 +196,23 @@ def open_runs(runs: Iterable[Dict[str, Any]], joined_edges: Sequence[str] = ()) 
     return out
 
 
-def event_has_arc(ev: Dict[str, Any], role: str) -> bool:
-    """RULE 2's never: does the written event carry a slur or a tie on the side `role` (`start`: an arc leaving it; `stop`: an arc arriving)?"""
+def event_has_arc(ev: Dict[str, Any], role: str, head: Optional[Dict[str, Any]] = None) -> bool:
+    """RULE 2's never: does the written event carry a slur on the side `role` (`start`: an arc leaving it; `stop`: an arc arriving), or does the
+    marked HEAD carry a tie on that side? A tie joins two heads, so another chord member's tie says nothing about this head (Litolff p2 Horns bar 44:
+    the E5 of the chord is tied, the C5 is not); a slur hangs on the whole event."""
     for _n, kind in (ev.get("slur_states") or ()):
         if kind == role or kind == "continue":
             return True
     key = "tied_to_next" if role == "start" else "tied_from_prev"
-    return any(h.get(key) for h in (ev.get("noteheads") or ()))
+    heads = [head] if head is not None else list(ev.get("noteheads") or ())
+    return any(h.get(key) for h in heads)
 
 
 def open_arc_words(ev: Dict[str, Any]) -> List[str]:
-    """RULE 2 at the render: the red words held for this event, each written only where the event carries no arc on that side."""
+    """RULE 2 at the render: the red words held for this event, each written only where the event (slur) and its head (tie) carry no arc on that side."""
     out: List[str] = []
     for h in ev.get("noteheads") or ():
         for word, role in (h.get("open_arc_words") or ()):
-            if word not in out and not event_has_arc(ev, role):
+            if word not in out and not event_has_arc(ev, role, h):
                 out.append(word)
     return out
