@@ -1,0 +1,16 @@
+bar truth (litolff): Sean's answered bars on page(s) 2, 3 (352+320 bars)
+  held by BOTH files and scored: page(s) 2 | NOT SEEN (a truth page one of the files does not hold): 3
+  cannot see: every bar he has not answered; stems/beams/flags/dots as their own kind; clef/key/meter where his bars carry none; pitch where his answer left a bar a question; marks where his answer did not sweep marks
+  OFF -> ON, by kind (moved items only; every other item of his bars is the same in both):
+  pitch          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  value          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  rest           right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  extra          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  tie            right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  slash          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  slur (each)    right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:dynamic   right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:word      right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:fermata   right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   5 (HIDDEN 5)
+  mark:staccato  right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  BAR TRUTH CHECK (litolff): right->wrong 0, unwritten->wrong 0 on page(s) 2; NOT SEEN: page(s) 3

@@ -1,0 +1,11 @@
+  moved 1 ('tie', 'wrong/marked -> wrong/hidden')
+   ('OFF', 'unread', 'hidden') 31
+   ('OFF', 'unread', 'marked') 48
+   ('OFF', 'wrong', 'blue') 12
+   ('OFF', 'wrong', 'hidden') 33
+   ('OFF', 'wrong', 'marked') 22
+   ('ON', 'unread', 'hidden') 31
+   ('ON', 'unread', 'marked') 48
+   ('ON', 'wrong', 'blue') 12
+   ('ON', 'wrong', 'hidden') 34
+   ('ON', 'wrong', 'marked') 21

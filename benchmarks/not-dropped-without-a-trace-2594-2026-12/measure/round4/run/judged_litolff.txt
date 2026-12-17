@@ -1,0 +1,35 @@
+judged answers against the written file /private/tmp/claude-501/s/939606582134/scratchpad/l2594/r4/run/litolff.off.musicxml (doc=litolff)
+kind                           right       wrong not written      marked    no place
+written value                     25           0           2           5         187
+rest                               1           0           0           0          30
+not a note                        11           1           0           1          59
+is a note                          0           0           1           2          10
+arc kind (tie / slur)              5           0           0           0          20
+TOTAL                             42           1           3           8         306
+marked: blue, would be right: 7; blue, would be wrong: 1
+  no place (85): the box is a tile window, not the mark's own box
+  no place (67): no page box in the gallery (the old key alone is one gather's detector order)
+  no place (20): the file holds no note of page 6
+  no place (14): no glyph or cell subject in the gallery
+  no place (14): the file holds no note of page 10
+  no place (13): the file holds no note of page 4
+  no place (12): the file holds no note of page 13
+answers of kinds a file cannot show (not in the table): other 94
+judged answers against the written file /private/tmp/claude-501/s/939606582134/scratchpad/l2594/r4/run/litolff.on.musicxml (doc=litolff)
+kind                           right       wrong not written      marked    no place
+written value                     25           0           2           5         187
+rest                               1           0           0           0          30
+not a note                        11           1           0           1          59
+is a note                          0           0           1           2          10
+arc kind (tie / slur)              5           0           0           0          20
+TOTAL                             42           1           3           8         306
+marked: blue, would be right: 7; blue, would be wrong: 1
+  no place (85): the box is a tile window, not the mark's own box
+  no place (67): no page box in the gallery (the old key alone is one gather's detector order)
+  no place (20): the file holds no note of page 6
+  no place (14): no glyph or cell subject in the gallery
+  no place (14): the file holds no note of page 10
+  no place (13): the file holds no note of page 4
+  no place (12): the file holds no note of page 13
+answers of kinds a file cannot show (not in the table): other 94
+OFF -> ON, by answer: RIGHT -> WRONG 0 | right -> marked, and the mark's reading is wrong 0 | right -> marked 0 | right -> not written 0 | wrong / marked / not written -> right 0 | other changes 0

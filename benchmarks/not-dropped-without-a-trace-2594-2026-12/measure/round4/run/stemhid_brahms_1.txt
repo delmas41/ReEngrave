@@ -1,0 +1,15 @@
+  moved 1 ('mark:hairpin', 'unread/hidden -> unread/marked')
+  moved 2 ('slur', 'unread/hidden -> unread/marked')
+  moved 1 ('slur', 'unread/marked -> right/None')
+  moved 1 ('slur', 'wrong/hidden -> wrong/marked')
+  moved 1 ('slur', 'wrong/marked -> right/None')
+   ('OFF', 'unread', 'hidden') 29
+   ('OFF', 'unread', 'marked') 75
+   ('OFF', 'wrong', 'blue') 14
+   ('OFF', 'wrong', 'hidden') 19
+   ('OFF', 'wrong', 'marked') 35
+   ('ON', 'unread', 'hidden') 26
+   ('ON', 'unread', 'marked') 77
+   ('ON', 'wrong', 'blue') 14
+   ('ON', 'wrong', 'hidden') 18
+   ('ON', 'wrong', 'marked') 35

@@ -1,0 +1,10 @@
+   ('OFF', 'unread', 'hidden') 26
+   ('OFF', 'unread', 'marked') 31
+   ('OFF', 'wrong', 'blue') 16
+   ('OFF', 'wrong', 'hidden') 20
+   ('OFF', 'wrong', 'marked') 18
+   ('ON', 'unread', 'hidden') 26
+   ('ON', 'unread', 'marked') 31
+   ('ON', 'wrong', 'blue') 16
+   ('ON', 'wrong', 'hidden') 20
+   ('ON', 'wrong', 'marked') 18

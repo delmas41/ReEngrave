@@ -1,0 +1,16 @@
+bar truth, brahms, page(s) held [1] (not held: []); bars found by place {1: {'answered': 105, 'found': 105}}; 308 measures, 0 with no glyph
+  (wrong = HIDDEN: written plain in a bar with no red mark | in a marked bar: plain, but the file marks that bar red | blue | red; unread = nothing written, split the same way)
+  pitch          wrong   11 (HIDDEN 1, in a marked bar 6, blue 4)  unread   10 (in a marked bar 10)  right  532
+  value          wrong    6 (HIDDEN 1, in a marked bar 5)  unread   10 (in a marked bar 10)  right  533
+  rest           wrong    1 (blue 1)  unread   10 (in a marked bar 10)  right  126
+  extra          wrong   13 (in a marked bar 9, blue 4)  unread    0 (-)  right    0
+  tie            wrong    9 (HIDDEN 6, in a marked bar 2, blue 1)  unread   11 (in a marked bar 11)  right  101
+  slash          wrong    0 (-)  unread    1 (HIDDEN 1)  right    1
+  slur (each)    wrong   14 (HIDDEN 8, in a marked bar 6)  unread   15 (HIDDEN 4, in a marked bar 11)  right   48
+  mark:dynamic   wrong    9 (HIDDEN 5, in a marked bar 2, blue 2)  unread    5 (HIDDEN 2, in a marked bar 3)  right   37
+  mark:word      wrong    3 (HIDDEN 1, blue 2)  unread   11 (HIDDEN 9, in a marked bar 2)  right   19
+  mark:hairpin   wrong    0 (-)  unread   22 (HIDDEN 14, in a marked bar 8)  right   57
+  mark:staccato  wrong    0 (-)  unread    1 (in a marked bar 1)  right   13
+  mark:clef      wrong    0 (-)  unread    0 (-)  right    2
+  mark:grace     wrong    0 (-)  unread    6 (in a marked bar 6)  right    0
+  mark:trill     wrong    2 (HIDDEN 2)  unread    1 (in a marked bar 1)  right    2
