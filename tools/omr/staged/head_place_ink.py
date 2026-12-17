@@ -29,7 +29,11 @@ GUESS_PITCH_REASON = "position_and_clef_head_place_candidates"
 GUESS_REASON = "head_place_two_readings_fit"
 SOURCE = "head_ink"
 SHOW_BLACK, CLEAR_BLACK = 0.30, 0.22
-SHOW_HOLLOW, CLEAR_HOLLOW = 0.40, 0.32
+SHOW_HOLLOW, CLEAR_HOLLOW = 0.34, 0.30
+#: round 3: a hollow head's own ink beyond the line it sits on (both sides measured on judged hollow heads alone in their column: on a line,
+#: the smaller own side is 0.36 sp at the lowest, n=46; in a space, the ink past either bounding line is 0.25 sp at the highest, n=42;
+#: `micro/calib_show.py`). The OUTER-EDGE check (no head ink past the stack's bounding line) keeps the round-2 values below.
+EDGE_SHOW_HOLLOW, EDGE_CLEAR_HOLLOW = 0.40, 0.32
 VIRTUAL_SLACK = 0.15   # past a ledger step with no line printed there, a head may run on a little
 #: heads whose boxes share at least this share of the narrower width, and whose centres are within this many spaces, are one column
 COLUMN_X_SHARE = 0.5
@@ -44,6 +48,10 @@ HOLE_ACROSS_LINE_MAX = 1.0
 #: a head in a space has its hole in the middle of the space: within this many steps of it (judged Litolff hollow heads in a space:
 #: median 0.07, q95 0.27; a hole half cut by a line sits about half a step off -- Clarinets bar 50's G4 hole at 5.53, the head on line 6)
 HOLE_IN_SPACE_SPACES = 0.35
+OWN_ROWS_KEPT = True
+EDGE_JOINED = True
+#: a row of the column this empty is white paper between two marks (share of the column's columns inked)
+EDGE_WHITE_ROW = 0.05
 #: two boxes overlapping this much are one head boxed twice
 SAME_HEAD_IOU = 0.4
 #: the five lines AT x: one shift of the cell's own lines within this many spaces
@@ -54,6 +62,27 @@ LOCAL_WINDOW_SPACES = 3.0
 def enabled() -> bool:
     """Built OFF: only an explicit "1"/"true"/"yes"/"on" turns it on."""
     return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def arc_claimed(log, page: int, shape):
+    """ROADMAP 2.593 r3: the ink the page's arcs have ALREADY CLAIMED, as pixels -- the traced runs (`Q.SYSTEM_ARC` detail `trace`: `[x, y0, y1]`
+    per page column, the ink run the follower walked; filed by `gather_system_arcs` BEFORE the head positions are read). Never the arc's box and
+    never a fitted curve. None where the page has no traced arc (the trace is filed with `OMR_ARC_CLAIM`, default ON)."""
+    from . import record as R
+    from .record import Q, Scope
+    H, W = int(shape[0]), int(shape[1])
+    m = None
+    for r in log.rows(Q.SYSTEM_ARC, R.page(int(page)), scope=Scope.SELF_AND_DESCENDANTS):
+        for t in ((getattr(r, "detail", None) or {}).get("trace") or ()):
+            try:
+                x, a, b = int(t[0]), int(t[1]), int(t[2])
+            except (TypeError, ValueError, IndexError):
+                continue
+            if 0 <= x < W and b >= a:
+                if m is None:
+                    m = np.zeros((H, W), bool)
+                m[max(0, a):min(H, b + 1), x] = True
+    return m
 
 
 def local_lines(ink, lines, sp, x):
@@ -125,31 +154,41 @@ def column_profile(ink, xa, xb, ytop, ybot, sp):
         else: j+=1
     if keep.sum()<0.5*n: keep[:]=True
     return keep
-def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=None, others=(), hollow=False):
+def set_aside(ink, claimed):
+    """ROADMAP 2.593 r3: the page ink with what another mark has ALREADY CLAIMED set aside -- by ink, never by a box or a fitted curve.
+    `claimed`: a bool page mask of pixels another reader has claimed (the arc trace's own pixel runs, `Q.SYSTEM_ARC` detail `trace`).
+    A claim takes a column's ink run only where it holds that run WHOLE: where the run also holds ink nobody claimed (the arc meets a head's
+    outline, a stem, a staff line), the whole run stays -- the claim stops where the other mark's ink begins, so it never eats a head.
+    Returns a new array; `ink` is not changed."""
+    if claimed is None or not claimed.any():
+        return ink
+    out = ink.copy()
+    ys, xs = np.nonzero(claimed & ink)
+    for x in np.unique(xs):
+        col = ink[:, x]; cl = claimed[:, x]
+        for y in np.unique(ys[xs == x]):
+            if not out[y, x]:
+                continue
+            a = y
+            while a > 0 and col[a - 1]: a -= 1
+            b = y
+            while b + 1 < len(col) and col[b + 1]: b += 1
+            if cl[a:b + 1].all():
+                out[a:b + 1, x] = False
+    return out
+
+
+def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=None, others=(), hollow=False, claimed=None):
     """See the module docstring. `others`: boxes of other marks (page px) whose area is neither this column's ink nor its absence.
     Returns {'place': [step per seed] or None, 'agree': [step or None per seed] where several readings fit, 'why', 'hyp', 'depth', 'seedpos'}."""
     if show is None: show=SHOW_HOLLOW if hollow else SHOW_BLACK
     if clear is None: clear=CLEAR_HOLLOW if hollow else CLEAR_BLACK
+    eshow,eclear=(EDGE_SHOW_HOLLOW,EDGE_CLEAR_HOLLOW) if hollow else (show,clear)
     H,W=ink.shape; hs=sp/2.0
     xa=max(0,int(round(xa))); xb=min(W,int(round(xb)))
     L=[float(v) for v in lines]; L0=L[0]; L4=L[-1]
     ytop=min(s[0] for s in seeds); ybot=max(s[1] for s in seeds)
     ya=max(0,int(ytop-2.5*sp)); yb=min(H,int(ybot+2.5*sp))
-    keep=column_profile(ink,xa,xb,ytop,ybot,sp)
-    win=ink[ya:yb,xa:xb][:,keep]
-    valid=np.ones_like(win,bool)
-    cols=np.arange(xa,xb)[keep]
-    for (ox0,oy0,ox1,oy1) in others:   # another boxed mark's area: not this column's ink, and not its absence either
-        r0=max(ya,int(oy0)); r1=min(yb,int(np.ceil(oy1))); cm=(cols>=ox0)&(cols<ox1)
-        if r1>r0 and cm.any(): valid[r0-ya:r1-ya][:,cm]=False
-    nv=valid.sum(axis=1)
-    frac=np.where(nv>=max(2,0.4*len(cols)),(win&valid).sum(axis=1)/np.maximum(nv,1),0.0); occ=frac>=occ_thr
-    if hollow:
-        # a hollow head's row through its hole is two walls: inked at both sides of the column counts as the head's row
-        for k in range(len(occ)):
-            if not occ[k]:
-                idx=np.flatnonzero(win[k]&valid[k])
-                if len(idx)>=2 and (idx[-1]-idx[0]+1)>=0.6*len(cols) and frac[k]>=0.12: occ[k]=True
     ys=np.arange(ya,yb)
     # line rows: near a staff line AND the line runs on across a wide stretch either side of the column (its own thickness, measured here)
     wa=max(0,int(xa-3*sp)); wb=min(W,int(xb+3*sp)); g=int(0.3*sp)
@@ -163,11 +202,55 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
     lf=np.where(fn>=3,(fl&fv).sum(axis=1)/np.maximum(fn,1),0.0)
     isline=np.zeros(len(ys),bool)
     for l in L: isline|=(np.abs(ys-l)<=0.3*sp)&(lf>=0.7)
+    loc=ink[ya:yb,xa:xb]
+    if claimed is not None:
+        # round 3: ink another mark has ALREADY CLAIMED (the arc trace's own pixel runs) is set aside before the head is read -- but a claim
+        # takes a run of a column's ink only where it holds that run WHOLE, a staff line's rows seen through (a line separates runs, it is
+        # never held): where the run also holds ink nobody claimed (a head's outline, a stem), the run stays, so a claim never eats a head
+        cw=claimed[ya:yb,xa:xb]
+        if (cw&loc).any():
+            # a run that walls a hollow head's hole (white enclosed by ink across the row beside it) is the head's outline: never taken
+            def _walls(k):
+                if not (0<=k<loc.shape[0]): return False
+                idx=np.flatnonzero(loc[k])
+                return len(idx)>=2 and (~loc[k][idx[0]:idx[-1]+1]).sum()>=max(2,0.15*loc.shape[1])
+            wall=[_walls(k) for k in range(loc.shape[0])]
+            loc=loc.copy()
+            for j in np.flatnonzero((cw&loc).any(axis=0)):
+                c=loc[:,j]; k0=0; n=len(c)
+                while k0<n:
+                    if not c[k0] or isline[k0]: k0+=1; continue
+                    k1=k0
+                    while k1+1<n and c[k1+1] and not isline[k1+1]: k1+=1
+                    if cw[k0:k1+1,j].all() and not ((k0>0 and wall[k0-1] and not isline[k0-1]) or (k1+1<n and wall[k1+1] and not isline[k1+1])):
+                        c[k0:k1+1]=False
+                    k0=k1+1
+    keep=column_profile(ink,xa,xb,ytop,ybot,sp)
+    win=loc[:,keep]
+    valid=np.ones_like(win,bool)
+    cols=np.arange(xa,xb)[keep]
+    for (ox0,oy0,ox1,oy1) in others:   # another boxed mark's area: not this column's ink, and not its absence either
+        r0=max(ya,int(oy0)); r1=min(yb,int(np.ceil(oy1))); cm=(cols>=ox0)&(cols<ox1)
+        if r1>r0 and cm.any(): valid[r0-ya:r1-ya][:,cm]=False
+    if OWN_ROWS_KEPT:
+        # round 3: another mark's box never hides the rows of this column's OWN heads (a far head's box overlapping the head under it,
+        # Litolff Oboes bars 38-43, hid the top half of the head on line 0 and no reading fit)
+        for (s0,s1) in seeds:
+            r0=max(ya,int(s0)); r1=min(yb,int(np.ceil(s1)))
+            if r1>r0: valid[r0-ya:r1-ya]=True
+    nv=valid.sum(axis=1)
+    frac=np.where(nv>=max(2,0.4*len(cols)),(win&valid).sum(axis=1)/np.maximum(nv,1),0.0); occ=frac>=occ_thr
+    if hollow:
+        # a hollow head's row through its hole is two walls: inked at both sides of the column counts as the head's row
+        for k in range(len(occ)):
+            if not occ[k]:
+                idx=np.flatnonzero(win[k]&valid[k])
+                if len(idx)>=2 and (idx[-1]-idx[0]+1)>=0.6*len(cols) and frac[k]>=0.12: occ[k]=True
     # a hollow head's hole: a row of the column with ink, then white, then ink (the white is enclosed)
     # (round 2: across the WHOLE column, a stem included -- a stem on a hollow head's side is one wall of its hole; round 1 took the stem's
     # columns out first, and 33 hollow heads on a line lost the hole on the stem's side)
     def holerow(k):
-        r=ink[ya+k,xa:xb]
+        r=loc[k]
         idx=np.flatnonzero(r)
         if len(idx)<2: return False
         inner=~r[idx[0]:idx[-1]+1]
@@ -192,7 +275,7 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
             while 0<=k<len(ys) and (isline[k] or abs(ys[k]-yl)<1.0): k+=side
             return k+side   # one row more: the line's own soft edge is not the head's ink
         return i
-    fullwin=ink[ya:yb,xa:xb]
+    fullwin=loc
     def extent(k):
         # how wide the row's ink reaches across the column, stems included (a stem on a head's side is the edge of its width),
         # given ink of its own beside any stem
@@ -251,14 +334,14 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
      for P,Ps in readings(gap_pass):
         if gap_pass==1 and not any(Ps[i+1]-Ps[i]==1 for i in range(len(Ps)-1)): continue
         if min(Ps)<-1 or max(Ps)>9: continue
-        verdict='fits'; why=[]; close=[]
+        verdict='fits'; why=[]; close=[]; closeh={}
         for p in Ps:
             if p%2==0:
                 for side in (-1,1):
                     d,_=dep(p,side)
                     if d<clear: verdict='no'; why.append(f'line {p}: nothing on side {side:+d}')
                     elif d<show and verdict=='fits': verdict='unsure'; why.append(f'line {p}: {d:.2f}sp on side {side:+d}')
-                    close.append(d-show)
+                    close.append(d-show); closeh.setdefault(p,[]).append(d-show)
                 da,db=dep(p,-1)[0],dep(p,1)[0]
                 if min(da,db)>=clear and min(da,db)<0.5*max(da,db): verdict='no'; why.append(f'line {p}: not the same on both sides ({da:.2f}/{db:.2f}sp)')
                 if hollow:
@@ -274,11 +357,18 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
             bl=p+side if p%2 else p+2*side   # the line bounding the head's ink on that side
             if bl<-2 or bl>10: continue
             d,_=dep(bl,side)
+            if EDGE_JOINED and not (0<=bl<=8) and d>0:
+                # round 3: past a LEDGER step (no staff line there to join marks) the ink counts as the head's only where it is joined to the
+                # head: a white row between the head's own step and the bounding step means the ink beyond is another mark's (Litolff Horns /
+                # Cello & Bass bar 32: a dynamic under a head on the bottom line)
+                ka=int(round(y_of(p)))-ya; kb=int(round(y_of(bl)))-ya
+                gap_rows=[kk for kk in range(min(ka,kb),max(ka,kb)+1) if 0<=kk<len(ys) and not isline[kk] and frac[kk]<=EDGE_WHITE_ROW]
+                if gap_rows: d=0.0
             sl=0.0 if 0<=bl<=8 else VIRTUAL_SLACK
             d=d-sl
-            if d>=show: verdict='no'; why.append(f'edge line {bl}: {d:.2f}sp beyond on side {side:+d}')
-            elif d>clear and verdict=='fits': verdict='unsure'; why.append(f'edge line {bl}: {d:.2f}sp beyond')
-            close.append(clear-d)
+            if d>=eshow: verdict='no'; why.append(f'edge line {bl}: {d:.2f}sp beyond on side {side:+d}')
+            elif d>eclear and verdict=='fits': verdict='unsure'; why.append(f'edge line {bl}: {d:.2f}sp beyond')
+            close.append(eclear-d); closeh.setdefault(p,[]).append(eclear-d)
         # a head in a space fills its space (touches both lines) unless another head of the column is beside it
         for p in Ps:
             if p%2:
@@ -286,6 +376,7 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
                     l=p+side
                     if not (0<=l<=8): continue   # the open side of a space outside the staff: no line to fill to
                     d,reached=dep(l,-side)
+                    closeh.setdefault(p,[]).append(d-show)
                     if d<show and not reached: verdict='no'; why.append(f'space {p}: empty against line {l}')
                 if hollow:
                     ym=y_of(p); km=int(round(ym))-ya
@@ -298,7 +389,7 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
                 if not any(abs(h-p)<=tol for h in holes): verdict='no'; why.append(f'{p}: no hole at that step')
             for h in holes:
                 if Ps[0]-1<=h<=Ps[-1]+1 and not any(abs(h-p)<=0.6 for p in Ps): verdict='no'; why.append(f'a hole at {h:.1f} that no head has')
-        results.append((tuple(P),verdict,why,min(close) if close else 0.0))
+        results.append((tuple(P),verdict,why,min(close) if close else 0.0,{q:min(v) for q,v in closeh.items()}))
     fits=[r for r in results if r[1]=='fits']; unsure=[r for r in results if r[1]=='unsure']
     # how close the column came: the best reading's signed margin in sp (>= 0: every check of it cleared its cut-off)
     margin=round(float(max(r[3] for r in results)),3) if results else None
@@ -312,7 +403,19 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
         agree=[fits[0][0][i] if all(f[0][i]==fits[0][0][i] for f in fits) else None for i in range(len(seeds))]
         out['place']=None; out['agree']=agree; out['why']=f'{len(fits)} readings fit'
         # per head, the steps the fitting readings give it: the ink's own candidates (a narrowing from ink, written GUESSED)
-        out['candidates']=[sorted({f[0][i] for f in fits}) for i in range(len(seeds))]
+        # round 3: ordered by the INK's own margin for THAT head -- how far its own checks (its line or space, its outer edge) cleared their
+        # cut-offs in the best fitting reading that puts it there; never by the box. Equal margins keep the lower step first.
+        def _best(i):
+            best={}
+            for f in fits:
+                st=f[0][i]; m=float(f[4].get(st,0.0))
+                best[st]=max(best.get(st,-9.0),m)
+            return best
+        out['candidate_margins']=[]
+        out['candidates']=[]
+        for i in range(len(seeds)):
+            b_=_best(i); order=sorted(b_,key=lambda st:(-round(b_[st],6),st))
+            out['candidates'].append(order); out['candidate_margins'].append([round(b_[st],3) for st in order])
     else:
         out['place']=None; out['why']='no reading fits'
     return out

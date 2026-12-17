@@ -40,12 +40,12 @@ def _det(cls, box):
                                  x_center=(x0 + x1) / 2.0, y_center=(y0 + y1) / 2.0)
 
 
-def _gather(img, meta, dets, env):
+def _gather(img, meta, dets, env, log=None):
     c = MeasureCell(page_index=0, system_index=0, staff_index=0, measure_index=0, image=img, image_no_staff=img,
                     bbox_page_px=(0, 0, img.shape[1], img.shape[0]), staff_line_ys_canonical=list(meta["staff_lines"]), upscale_factor=1.0)
     c.__dict__["binary"] = img
-    pws = types.SimpleNamespace(page=types.SimpleNamespace(binary=img))
-    log = Log()
+    pws = types.SimpleNamespace(page=types.SimpleNamespace(binary=img, page_index=0))
+    log = Log() if log is None else log
     with mock.patch.dict(os.environ, env):
         gather.gather_notehead_positions(log, [c], {0: (0, 0)}, {R.cell(0, 0, 0, 0).to_key(): dets}, pws=pws)
     return log
@@ -177,6 +177,39 @@ class CandidatesAreWrittenGuessed(unittest.TestCase):
         out, gs = self._evaluate({})
         self.assertEqual(out[0].reason, "position_and_clef")
         self.assertIsNone(gs)
+
+
+class ArcClaimSetAside(unittest.TestCase):
+    """2.593 r3: the arcs' traced runs (`Q.SYSTEM_ARC` detail `trace`, filed by `gather_system_arcs` BEFORE the head positions) are read as
+    pixels and set aside before the head is measured. Real pixels: Litolff p2 Horns bar 32 (Sean: line 8), the mark under it given as the trace."""
+
+    def test_a_traced_run_filed_before_is_set_aside(self):
+        img, meta = _page("horns32_dynamic_below")
+        hb = meta["heads"][0]["box"]; sp = meta["sp"]
+        dets = [_det(h["cls"], h["box"]) for h in meta["heads"]]
+        ink = img == 0
+        trace = []
+        for x in range(int(hb[0] - sp), int(hb[2] + sp)):
+            ys = np.flatnonzero(ink[int(hb[3] + 0.15 * sp):, x])
+            if len(ys):
+                y0 = int(hb[3] + 0.15 * sp) + int(ys[0]); y1 = y0
+                while y1 + 1 < ink.shape[0] and ink[y1 + 1, x]: y1 += 1
+                trace.append([x, y0, y1])
+        old = H.EDGE_JOINED
+        try:
+            H.EDGE_JOINED = False                               # the measure alone would read the mark under the head as its ink
+            g = R.glyph(0, 0, 0, 0, 0)
+            bare = _gather(img, meta, dets, ON)
+            self.assertFalse(bare.rows(Q.NOTEHEAD_STAFF_POSITION, g))   # the control fails where it should
+            log = Log()
+            log.observe(R.glyph(0, 0, 0, 0, 99), Q.SYSTEM_ARC, "slur", reader=R.READERS.CV_SYSTEM_ARC, frame="page", score=None, trace=trace)
+            got = _gather(img, meta, dets, ON, log=log)
+            rows = got.rows(Q.NOTEHEAD_STAFF_POSITION, g)
+            self.assertTrue(rows)
+            self.assertEqual(rows[-1].value, float(meta["truth"][0]))
+            self.assertEqual((rows[-1].detail or {}).get("head_place_from_ink"), meta["truth"][0])
+        finally:
+            H.EDGE_JOINED = old
 
 
 if __name__ == "__main__":

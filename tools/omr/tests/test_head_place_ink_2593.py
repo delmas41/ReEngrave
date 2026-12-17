@@ -21,14 +21,14 @@ def _case(name):
     return ink, meta
 
 
-def _read(name):
+def _read(name, claimed=None):
     ink, m = _case(name)
     boxes = [h["box"] for h in m["heads"]]
     sp = m["sp"]
     xa = min(b[0] for b in boxes); xb = max(b[2] for b in boxes)
     lines = H.local_lines(ink, m["staff_lines"], sp, (xa + xb) / 2.0)
     r = H.head_place(ink, xa, xb, [(b[1], b[3]) for b in boxes], lines, sp, others=m["others"],
-                     hollow=any(h["cls"].startswith(("noteheadHalf", "noteheadWhole")) for h in m["heads"]))
+                     hollow=any(h["cls"].startswith(("noteheadHalf", "noteheadWhole")) for h in m["heads"]), claimed=claimed)
     return r, m, lines
 
 
@@ -86,6 +86,69 @@ class HeadPlaceFromInk(unittest.TestCase):
         # This head is not in the judged ledger, which is why the round-1 table never counted it. Crop of the pipeline's own raster.
         r, m, _ = _read("clarinets50_g4")
         self.assertEqual(r["place"], m["truth"])
+
+    # ── round 3: other marks' ink set aside, by ink ──
+    def test_r3_a_far_heads_box_never_hides_the_head_under_it(self):
+        # Litolff p2 Oboes bar 38: a head on ledger line -2 (a far head, kept out of the column) touches the head on line 0; its box reached
+        # into that head's upper half and hid it ("line 0: nothing on side -1"). Sean's bar: the head is on line 0.
+        old = H.OWN_ROWS_KEPT
+        try:
+            H.OWN_ROWS_KEPT = False
+            r0, m, _ = _read("oboes38_far_head_box")
+            self.assertIsNone(r0["place"])                        # the control fails where it should: the box hid the head
+            H.OWN_ROWS_KEPT = True
+            r1, m, _ = _read("oboes38_far_head_box")
+            self.assertEqual(r1["place"], m["truth"])
+        finally:
+            H.OWN_ROWS_KEPT = old
+
+    def test_r3_ink_past_a_ledger_step_counts_only_joined_to_the_head(self):
+        # Litolff p2 Horns bar 32: a head on the bottom line, a dynamic under it with white paper between. Sean's bar: line 8.
+        old = H.EDGE_JOINED
+        try:
+            H.EDGE_JOINED = False
+            r0, m, _ = _read("horns32_dynamic_below")
+            self.assertIsNone(r0["place"])                        # the control fails where it should: the dynamic read as the head's ink
+            H.EDGE_JOINED = True
+            r1, m, _ = _read("horns32_dynamic_below")
+            self.assertEqual(r1["place"], m["truth"])
+        finally:
+            H.EDGE_JOINED = old
+
+    def test_r3_claimed_ink_set_aside_and_a_claim_never_eats_a_head(self):
+        ink, m = _case("horns32_dynamic_below")
+        sp = m["sp"]; hb = m["heads"][0]["box"]
+        old = H.EDGE_JOINED
+        try:
+            H.EDGE_JOINED = False
+            # the dynamic's own ink (its real pixels: everything below the head's white gap) claimed by another reader -> set aside -> line 8
+            below = np.zeros_like(ink); y_gap = int(hb[3] + 0.15 * sp)
+            below[y_gap:, int(hb[0] - sp):int(hb[2] + sp)] = True
+            r1, _, _ = _read("horns32_dynamic_below", claimed=below & ink)
+            self.assertEqual(r1["place"], m["truth"])
+            # a claim over the head's own rows too: the runs it shares with unclaimed ink (the head's, the line's) stay -> never read elsewhere
+            r2, _, _ = _read("horns32_dynamic_below", claimed=ink.copy())
+            self.assertIn(r2["place"], (m["truth"], None))
+        finally:
+            H.EDGE_JOINED = old
+        # Clarinets bar 49 (Sean: G4 + E4, hollow, on lines 6 and 8): a claim along the upper head's top outline (as an arc's trace that ran onto
+        # it) walls the hole -> kept -> the reading is unchanged
+        ink, m = _case("clarinets49")
+        b = m["heads"][0]["box"]; cl = np.zeros_like(ink); mid = (b[1] + b[3]) / 2.0; n = 0
+        for x in range(int(b[0]), int(b[2]) + 1):          # each column's top ink run of the head, where it ends above the head's middle (its top wall)
+            y = int(b[1] - 0.3 * m["sp"])
+            while y < mid and not ink[y, x]: y += 1
+            y1 = y
+            while y1 + 1 < ink.shape[0] and ink[y1 + 1, x]: y1 += 1
+            if y < mid and y1 < mid: cl[y:y1 + 1, x] = True; n += 1
+        self.assertGreater(n, 3)
+        r0, _, _ = _read("clarinets49"); r1, _, _ = _read("clarinets49", claimed=cl)
+        self.assertEqual((r1["place"] or r1.get("agree")), (r0["place"] or r0.get("agree")))
+
+    def test_r3_two_readings_ordered_by_the_inks_margin_never_the_box(self):
+        r, m, _ = _read("two_readings_bassoon8")
+        self.assertEqual(len(r["candidate_margins"][0]), len(r["candidates"][0]))
+        self.assertEqual(r["candidate_margins"][0], sorted(r["candidate_margins"][0], reverse=True))
 
     def test_flag_built_off(self):
         old = os.environ.pop(H.ENV, None)

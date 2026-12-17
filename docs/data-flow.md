@@ -295,6 +295,7 @@ A curve over notes: the nearer of stacked arcs is the tie.
 - **read by ADJUDICATE** (10): `adjudicators/family_precision.py:_arc_ink_refusal`, `adjudicators/family_precision.py:_traced_tie`, `adjudicators/notehead_precision.py:_arc_tail_refusal`, `adjudicators/ownership.py:_closest_sides`, `adjudicators/ownership.py:_flank_search`, `adjudicators/ownership.py:_joins_not_at_a_barline`, `adjudicators/ownership.py:_page_binding`, `adjudicators/ownership.py:_stack_reading` +2 more
 - **read by EVALUATE** (3): `consequences.py:settle_arc_by_sounding`, `rule settle_arc_by_sounding`, `rule settle_page_arc_by_sounding`
 - **read by EXPORT** (5): `export.py:_arc_reading`, `export.py:_kind_unread_same_pitch_runs`, `export.py:_page_bound_slurs`, `export.py:_place_arcs`, `export.py:_record_tie_pairs`
+- **read by tools** (1): `head_place_ink.py:arc_claimed`
 - **written** (declared): `<slur>` / `<tied>` on the two written heads.
 - **flags on its readers' paths** (as the code resolves them today): `box_kind.enabled()=ON`, `page_pass.early_enabled()=ON`, `page_pass.ledger_enabled()=ON`
 - **old readers beside it** (declared; running derived): `arcs_system.py:gather_system_arcs` still runs, files only it: `system_arc`; `gather.py:gather_arc_claim` still runs; `adjudicate_arc_owner` still runs, files only it: `arc_owner`; `adjudicate_arc_kind` still runs, files only it: `arc_kind`; `adjudicate_tie_pair` still runs, files only it: `tie_pair`
@@ -1934,6 +1935,7 @@ Which edition and movement this is; scanned or engraved.
 - `system_arc` declared in `wants` (not a read): `adjudicate_arc_is_not_an_arc`, `adjudicate_arc_kind`, `adjudicate_tie_pair`
 - `system_arc` read by GATHER: `gather.py:gather_far_head_ledger_positions`, `gather.py:gather_page_claims`, `page_owner.py:_file_page_owners`
 - `system_arc` read by ADJUDICATE: `adjudicators/family_precision.py:_traced_tie`, `adjudicators/ownership.py:_closest_sides`, `adjudicators/ownership.py:_system_arc_row`
+- `system_arc` read by tools: `head_place_ink.py:arc_claimed`
 - `system_arc` read only OFF by default: `export.py:_anchored_slur_spans`, `export.py:_edge_curves`
 - `system_arc` belongs to: `--mark arc`
 

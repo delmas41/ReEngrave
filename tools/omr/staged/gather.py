@@ -2075,6 +2075,8 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
     place_on = _hpi.enabled()
     page_binary = getattr(getattr(pws, "page", None), "binary", None) if (ink_pos_on or far_guess_on or hole_on or stacked_on or place_on) else None
     page_ink = (page_binary == 0) if (place_on and page_binary is not None and getattr(page_binary, "ndim", 0) == 2) else None
+    # 2.593 r3: the arcs' traced runs, claimed before this reader -- set aside where a claim holds a run of the column's ink whole
+    arc_claimed = _hpi.arc_claimed(log, getattr(getattr(pws, "page", None), "page_index", 0), page_ink.shape) if page_ink is not None else None
 
     def foreign_by_cell(c: Any, dets: Sequence[Any]) -> List[Any]:
         return [pb for pb in (_page_box(c, od) for od in dets if head_ink.is_foreign_class(od.smufl_name)) if pb is not None]
@@ -2124,7 +2126,7 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                     half_step=float(half_step), lines=len(
                         list(getattr(c, "staff_line_ys_canonical", None) or [])))
         held: Dict[int, Tuple[Any, float, Dict[str, Any]]] = {}
-        placed = _head_places_from_ink(c, dets, page_ink, float(top_y), float(half_step)) if page_ink is not None else {}
+        placed = _head_places_from_ink(c, dets, page_ink, float(top_y), float(half_step), claimed=arc_claimed) if page_ink is not None else {}
         for gi, d in enumerate(dets):
             if not d.smufl_name.startswith(_NOTEHEAD_PREFIX):
                 continue
@@ -2144,11 +2146,11 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                             residual=0.0, rounded=int(got["step"]), **extra_p)
                 continue
             if got is not None and len(got.get("candidates") or ()) >= 2:
-                # 2.593 r2: two readings of the ink fit -- a NARROWING from ink. The row is filed at the ink step nearest where the box
-                # pointed (the box only chose which candidate is written first; both are carried and the head is written GUESSED, blue)
+                # 2.593 r2: two readings of the ink fit -- a NARROWING from ink, written GUESSED (blue) carrying every step. r3: the row is
+                # filed at the step whose reading the ink fits best (`head_place_ink` orders them by margin); the box chooses nothing
                 cands = [int(v) for v in got["candidates"]]
-                first = min(cands, key=lambda v: (abs(v - box_pos), v))
-                extra_c = {"head_place_candidates": [first] + [v for v in cands if v != first],
+                first = cands[0]
+                extra_c = {"head_place_candidates": cands,
                            "detector_position_float": round(float(box_pos), 3), "head_place_why": got["why"],
                            "head_place_readings": got.get("readings")}
                 pos_float = float(first)
@@ -2257,7 +2259,7 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                             rounded=int(round(pos_float)), **extra)
 
 
-def _head_places_from_ink(c: Any, dets: Sequence[Any], page_ink: Any, top_y: float, half_step: float) -> Dict[int, Dict[str, Any]]:
+def _head_places_from_ink(c: Any, dets: Sequence[Any], page_ink: Any, top_y: float, half_step: float, claimed: Any = None) -> Dict[int, Dict[str, Any]]:
     """ROADMAP 2.593 (`head_place_ink`): `{det index: {"step": int or None, "why": str, "readings": [...]}}` for every notehead box of the
     cell whose box says it is inside the staff (steps -1..9). The cell's own lines, in page px, measured again AT the column's x; the boxes
     only identify the heads and where to look; another head's box beside the column is masked. Far heads are not touched (page-facts: a far
@@ -2291,7 +2293,7 @@ def _head_places_from_ink(c: Any, dets: Sequence[Any], page_ink: Any, top_y: flo
             try:
                 done[key] = H.head_place(page_ink, xa, xb, [(boxes[j][1], boxes[j][3]) for j in key], L, sp,
                                          others=[boxes[j] for j in others],
-                                         hollow=any(dets[idx[j]].smufl_name.startswith(hollow_kind) for j in key))
+                                         hollow=any(dets[idx[j]].smufl_name.startswith(hollow_kind) for j in key), claimed=claimed)
             except Exception as e:  # a measure that fails says so; it never decides
                 done[key] = {"place": None, "why": f"measure_failed:{type(e).__name__}", "hyp": []}
         r = done[key]; at = key.index(k)

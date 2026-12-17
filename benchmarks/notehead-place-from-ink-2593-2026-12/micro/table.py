@@ -17,18 +17,18 @@ for b in test.heads:
     others=others_of(b,pool,col)
     r=head_place(I,xa,xb,[(c['box'][1],c['box'][3]) for c in col],L,sp,others=others,hollow=any(test.grp(c['cls'])=='hollow' for c in col))
     p=r['place'][0] if r['place'] else (r.get('agree') or [None])[0]
-    fits=sorted({h[0][0] for h in r['hyp'] if h[1]=='fits'})
+    fits=list((r.get('candidates') or [[]])[0])   # the ink's candidates for this head, best margin first (the one written)
     if p is not None: new='right' if p==tp else 'WRONG'
-    elif len(fits)>=2: new='blue, right among' if tp in fits else 'blue, NOT among'
+    elif len(fits)>=2: new=('blue, written right' if fits[0]==tp else 'blue, right 2nd') if tp in fits else 'blue, NOT among'
     else: new='unread'
     res[(b['plate'],test.grp(b['cls']),was,new)]+=1
     if new not in ('right',) or was=='wrong': det[(b['plate'],test.grp(b['cls']),was,new)].append(f"{where} {b['subj']} truth {tp} -> {p if p is not None else fits} ({r['why']})")
-cols=['right','WRONG','blue, right among','blue, NOT among','unread']
-print(f"{'':16s}{'was':6s}"+''.join(f"{c:>20s}" for c in cols))
+cols=['right','WRONG','blue, written right','blue, right 2nd','blue, NOT among','unread']
+print(f"{'':16s}{'was':6s}"+''.join(f"{c:>19s}" for c in cols))
 for pl in ('litolff','brahms'):
     for g in ('hollow','black'):
         for was in ('right','wrong'):
-            print(f"{pl:8s}{g:8s}{was:6s}"+''.join(f"{res.get((pl,g,was,c),0):>20d}" for c in cols))
+            print(f"{pl:8s}{g:8s}{was:6s}"+''.join(f"{res.get((pl,g,was,c),0):>19d}" for c in cols))
 if '-v' in sys.argv:
     for k in sorted(det):
         print('\n',k); print('\n'.join('   '+x for x in det[k]))
