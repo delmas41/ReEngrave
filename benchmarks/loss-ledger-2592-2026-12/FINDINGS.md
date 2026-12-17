@@ -103,3 +103,30 @@ head or carried by a tie and not applied (Viola Gb3 three times; Bassoons A3 twi
 beamed pairs in Litolff bar 18, two-voice Brahms bars 8-12.
 Boxes the lane is unsure of: A13, A18, B3, C1, C9; B11 is an extra note ("printed: none"); D7 and D21 are rests;
 D12 marks the place only.
+
+## Round 3 (2026-12-16 night): why the root notes are a step off -- the manager's micro test (Sean: "Yes"; no lane, nothing built)
+Sean, on the four sheets: *"Your readings of those pages is right. I am wondering why we are getting the notes off
+by a line or a space. Does it have to do with the staff not being straight?"* Scripts: `inkpos/` (they read the
+session's saved rasters and the 2.578 trace; kept as the record of the method).
+CAUSE, ON THE PIXELS (Litolff p3 Clarinets and Bassoons bar 49, printed row by row): NOT the staff. A hollow head
+ON A LINE is cut in two by its line, and on this plate each half between two lines looks like a head IN A SPACE.
+Two such heads a third apart put ink in THREE spaces (top half | the two halves that meet | bottom half); the
+detector boxes the upper two as two `noteheadHalfInSpace`, and the head's place is its box centre -- half a space
+high. The third band, the lower head's bottom half hanging under its line, is outside both boxes. The record's own
+ink centre for each box agrees with the box centre (so "ink centre inside the box" cannot help), and
+`cv_stacked_head_fit` scores the two spaces above the two lines here (0.87 / 0.91 against 0.82 / 0.76).
+TEST 1, a head's place from the top and bottom of its run of ink (`test.py`): NOT CLEAN -- hollow 4 fixed, 23 read
+right go wrong; the ends pick up arcs, ledger lines and the next head (the wall 2.573-2.584 stopped at).
+TEST 2, THE RULE AS A MUSICIAN SAYS IT (`bands2.py`): a head in a space stays between its two lines; a head on a
+line shows on BOTH sides of its line. A head (or a stack a third apart) read in the spaces with head ink hanging
+under its lowest line and none above its top line is on the lines one step down; and the mirror cases. Never
+where another boxed mark is printed against it; inside the staff only. On Sean's three pages:
+  hollow heads: 5 a step off FIXED (Clarinets 49 both, Horns 23, Violin I 36, Bassoons 52), 0 moved the wrong
+    way, 0 of 190 read right moved (186 Litolff, 4 Brahms);
+  black heads: NOT CLEAN -- 3 fixed, 9 read right moved wrong (8 in Brahms bars 8-9, two voices; not looked at).
+NOT REACHED by this cut: the flute chords on ledger lines (5), stacks where one head is right and one wrong
+(Clarinets 48, Bassoons 49), Viola 48 (a tremolo slash against it), and sheet C's notes never written.
+Oboes 18 and 32 (printed G5, written F5, four black heads) show head ink on both sides of the top line: not this
+cause; not looked at.
+SIZE, HONESTLY: 5 of the 72 roots today, perhaps 10-15 with ledger lines and mixed stacks; the thresholds (a third
+of a space hanging, a sixth clear) were set on these pages and are not measured on another publisher.
