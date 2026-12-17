@@ -1,0 +1,11 @@
+  moved 1 ('slur', 'right/None -> unread/marked')
+   ('OFF', 'unread', 'hidden') 26
+   ('OFF', 'unread', 'marked') 31
+   ('OFF', 'wrong', 'blue') 16
+   ('OFF', 'wrong', 'hidden') 23
+   ('OFF', 'wrong', 'marked') 15
+   ('ON', 'unread', 'hidden') 26
+   ('ON', 'unread', 'marked') 32
+   ('ON', 'wrong', 'blue') 16
+   ('ON', 'wrong', 'hidden') 23
+   ('ON', 'wrong', 'marked') 15
