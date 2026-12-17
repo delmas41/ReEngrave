@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 154 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 26 gaps; 343 flag predicates; 29 record calls this map cannot resolve.
+Today: 154 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 26 gaps; 344 flag predicates; 29 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -1010,6 +1010,7 @@ Which edition and movement this is; scanned or engraved.
 
 - `empty_bar_whole_rest` decided by: ADJUDICATE `adjudicators/rest_search.py:adjudicate_empty_bar_whole_rest`
 - `empty_bar_whole_rest` read by EXPORT: `export.py:_place_found_whole_rests`
+- `empty_bar_whole_rest` read only OFF by default: `not_dropped.py:decided_bar_rest`
 - `empty_bar_whole_rest` belongs to: `--mark rest`
 
 ### `endings` (Q.ENDINGS) -- LIVE

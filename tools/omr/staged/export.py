@@ -5292,7 +5292,7 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
     unread_runs = [r_ for r_ in (pa_plan["runs"] if pa_plan is not None else ())
                    if r_.get("kind_unread") and r_.get("start") and r_.get("stop") and r_.get("row") is not None]
     # ROADMAP 2.594 rule 2 (`OMR_NOT_DROPPED_ARC_OPEN_MARKED`, OFF): a witnessed run whose binding ADJUDICATE left open is marked on its note (render: only a note with no arc)
-    open_runs = ([r_ for r_ in _not_dropped.open_runs(pa_plan["runs"]) if not r_.get("edge")]       # an edge run is offered to the join across systems: not ours
+    open_runs = (_not_dropped.open_runs(pa_plan["runs"])        # an edge run the join across systems wrote carries its arc on that side: the renderer leaves it
                  if pa_plan is not None and _not_dropped.arc_open_marked_enabled() else [])
     across_positions: Dict[str, Any] = {}
     if across_edges:
@@ -5992,6 +5992,14 @@ def _place_fermatas(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
     for o in rec.obs_of(Q.FERMATA_MARK):
         sub = o["subject"]
         v = rec.verdict(Q.FERMATA_OWNER, sub)
+        if (v and v["outcome"] != "decided" and v.get("reason") == "no_carrier" and _not_dropped.fermata_on_the_bar_rest_enabled()):
+            # ROADMAP 2.594 rule 1b (`OMR_NOT_DROPPED_FERMATA_ON_THE_BAR_REST`, OFF): no box in the bar to hang on, and the bar's one written mark is the
+            # whole-bar rest ADJUDICATE decided (`Q.EMPTY_BAR_WHOLE_REST`): the pause stands over that rest.
+            bar_rest = _not_dropped.decided_bar_rest(rec, sub, carriers)
+            if bar_rest is not None:
+                bar_rest["fermata"] = True
+                rec.__dict__.setdefault("_nd_fermata_on_the_bar_rest", []).append({"mark": sub, "written_on": bar_rest.get("glyph")})
+                continue
         if not v or v["outcome"] != "decided":
             dropped["fermata_" + (v["reason"] if v else "absent")] += 1
             continue

@@ -106,3 +106,26 @@ def test_kind_unread_runs_are_not_this_rule_s():
 def test_unwitnessed_run_is_never_marked():
     r = dict(_run("glyph/3/1/4/10/1"), witnesses=[])
     assert N.open_runs([r]) == []
+
+
+# ── rule 1b: a fermata on the bar's decided whole rest ───────────────────────────────────────────────────────────────────────────────────────
+
+def test_trumpets_bar_24_fermata_over_the_bar_rest(rec, monkeypatch):
+    """Ledger: Litolff p2 Trumpets bar 24 fermata HIDDEN. No head or rest box in the bar (`no_carrier`); ADJUDICATE decided the empty bar holds a
+    whole rest (`empty_bar_whole_rest`), and that rest is the one thing written. Off: dropped (today's main); on: the pause is on the rest."""
+    from types import SimpleNamespace
+    bar_rest = {"glyph": "cell/2/0/5/7", "category": "rest"}
+    runs = {"s": SimpleNamespace(cells={7: SimpleNamespace(detections=[bar_rest])})}
+    for name in (N.FERMATA_ENV, N.FERMATA_BAR_REST_ENV):
+        monkeypatch.delenv(name, raising=False)
+    dropped = E._place_fermatas(rec, runs)
+    assert dropped.get("fermata_no_carrier") and not bar_rest.get("fermata")
+    monkeypatch.setenv(N.FERMATA_BAR_REST_ENV, "1")
+    E._place_fermatas(rec, runs)
+    assert bar_rest.get("fermata") is True
+
+
+def test_never_a_bar_with_anything_else_written(rec):
+    carriers = {"cell/2/0/5/7": {"glyph": "cell/2/0/5/7", "category": "rest"}, "glyph/2/0/5/7/9": {"glyph": "glyph/2/0/5/7/9", "category": "notehead"}}
+    assert N.decided_bar_rest(rec, "glyph/2/0/5/7/0", carriers) is None
+    assert N.decided_bar_rest(rec, "glyph/2/0/6/7/0", {"cell/2/0/6/7": {"glyph": "cell/2/0/6/7", "category": "rest"}}) is None   # no empty_bar_whole_rest decision for that bar in the record given

@@ -14,8 +14,14 @@ counted as before); a pause the record did not decide.
 Rests on: the record's own decisions (one mark, two boxes; the rest's claim on the ink) and the engraving convention that a fermata stands over the
 one note or rest sounding under it (`adjudicate_fermata_owner`'s docstring). No number.
 
+RULE 1b -- `OMR_NOT_DROPPED_FERMATA_ON_THE_BAR_REST` (a GAP, connected): a fermata read in a bar where no box stands for it to hang on
+(`no_carrier`), and the bar's ONE written mark is the whole-bar rest ADJUDICATE DECIDED the empty bar holds (`Q.EMPTY_BAR_WHOLE_REST`): the pause is
+written on that rest. NEVER: a bar the record did not decide holds a whole rest; a bar with anything else written in it; a mark not read as a fermata.
+Rests on: the convention that a fermata over a bar's only rest is engraved at the bar's middle (`adjudicate_fermata_owner`) and the record's own
+decision of the rest. No number.
+
 RULE 2 -- `OMR_NOT_DROPPED_ARC_OPEN_MARKED` (a REFUSAL, marked): a printed arc that the page pass traced and a detector box witnesses, whose binding
-ADJUDICATE left open (an end it could not tie to one note: `end_unbound`, `step_conflict`, a system edge no join picked up), is written as nothing
+ADJUDICATE left open (an end it could not tie to one note: `end_unbound`, `step_conflict`, a system edge), is written as nothing
 -- and until now nothing in the file said so. The note at the end it DID bind (else the end's own first candidate) carries the existing red words
 `arc: tie or slur unread` (2.343 r2's mark, the same words) -- ONLY if that note carries no slur and no tie on that side in the file (an arc the old
 path wrote there, leaving or arriving the same way, is the arc; it is never marked again). NEVER a slur or tie written, a note, a rest or a time; never a run no detector box witnesses (about 4.8
@@ -28,6 +34,7 @@ import os
 from typing import Any, Dict, Iterable, List, Optional, Sequence
 
 FERMATA_ENV = "OMR_NOT_DROPPED_FERMATA_ON_ITS_MARK"
+FERMATA_BAR_REST_ENV = "OMR_NOT_DROPPED_FERMATA_ON_THE_BAR_REST"
 ARC_OPEN_ENV = "OMR_NOT_DROPPED_ARC_OPEN_MARKED"
 
 #: the run refusals RULE 2 marks: an end not tied to one note, two step readings in conflict, a system edge (when no join took it)
@@ -44,6 +51,29 @@ def _on(name: str) -> bool:
 def fermata_on_its_mark_enabled() -> bool:
     """`OMR_NOT_DROPPED_FERMATA_ON_ITS_MARK` (ROADMAP 2.594 rule 1), default OFF (allow-list). EXPORT only."""
     return _on(FERMATA_ENV)
+
+
+def fermata_on_the_bar_rest_enabled() -> bool:
+    """`OMR_NOT_DROPPED_FERMATA_ON_THE_BAR_REST` (ROADMAP 2.594 rule 1b), default OFF (allow-list). EXPORT only."""
+    return _on(FERMATA_BAR_REST_ENV)
+
+
+def decided_bar_rest(rec: Any, mark: str, carriers: Dict[str, Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """RULE 1b: the written whole-bar rest of the fermata's own bar, where ADJUDICATE DECIDED the bar holds one (`Q.EMPTY_BAR_WHOLE_REST` true) and
+    that rest is the ONE thing the file writes in the bar; else None. `mark` = the fermata's glyph subject (its cell is the bar)."""
+    from .record import Q
+    p = str(mark).split("/")
+    if len(p) < 6:
+        return None
+    cell = "cell/" + "/".join(p[1:5])
+    v = rec.verdict(Q.EMPTY_BAR_WHOLE_REST, cell)
+    if not v or v.get("outcome") != "decided" or v.get("value") is not True:
+        return None
+    pre = "glyph/" + "/".join(p[1:5]) + "/"
+    in_bar = [d for k, d in carriers.items() if k == cell or k.startswith(pre)]
+    if len(in_bar) == 1 and in_bar[0].get("glyph") == cell and in_bar[0].get("category") == "rest":
+        return in_bar[0]
+    return None
 
 
 def arc_open_marked_enabled() -> bool:
