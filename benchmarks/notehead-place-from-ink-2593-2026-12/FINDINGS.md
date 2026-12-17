@@ -41,3 +41,22 @@ it proposes `OMR_FAR_HEAD_PLACE_FROM_LEDGER_INK`); whether 2.516's pair rule sti
 on cells where the record's staff-wide lines and the cell's lines disagree by a space (likely the harness).
 LONG RUN (quantities answered from a box today that could use the same function; reader names not confirmed):
 `accidental_staff_position`, `dot_staff_position`, a rest's height on the staff, the clef's line.
+
+## Read 1 (2026-12-16 night): round 1's build through the pipeline -- NOT CLEAN (`origin/read-2.593` 3c778baea, `read1/`)
+One small gather of Litolff pp 2-3 + Brahms p1, OFF (flag "0") and ON on one tree (lane-2.593 0a6c21839 merged
+with main). `bar_truth compare` OFF -> ON:
+  Litolff p2: pitch wrong->right 1 (Violin II 19), right->wrong 0, unwritten->wrong 0.
+  Litolff p3: pitch wrong->right 4 (Clarinets 49 E4, Clarinets 54, Bassoons 49, Trumpets 51), RIGHT->WRONG 1
+    (Clarinets 50: printed G4, the same held chord as bar 49, written A4), unwritten->wrong 1 (a tie, Clarinets 49),
+    an extra slur.
+  Brahms p1: pitch 0 moved; one extra note (Violin 8, a flag or beam piece boxed as a head) Ab4 -> Bb4, wrong both ways.
+Judged right->wrong 0 on both plates; red and blue unchanged (Litolff 17 / 182, Brahms 9 / 114); check 246.
+HOW THE ON ARM PLACED HEADS INSIDE THE STAFF (placed and agreeing with the detector's rounding / placed and
+different / refused): Litolff hollow 188 / 17 / 102, black 560 / 20 / 115; Brahms hollow 35 / 6 / 61, black
+697 / 11 / 196. A third of Litolff hollow heads, 60% of Brahms hollow and 22% of Brahms black are refused ("no
+reading fits" the large majority) -- against 40 of 172, 0 of 2 and 5 of 390 in the lane's offline table. THE
+OFFLINE TABLE IS NOT THE READER AS WIRED; it is not evidence. 54 heads placed at a different step changed 7
+written pitches; where the other 47 went is not known.
+Sheet of the 7 changed notes (print only; the red box is ours): `out/print/2593-read1/changed_notes.png`.
+All three faults are with the lane's round 2 (a real-pixel test of Clarinets 50; the wired function reconciled
+with the offline test; the 47).
