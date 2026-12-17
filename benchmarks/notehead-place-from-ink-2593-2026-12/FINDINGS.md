@@ -303,3 +303,41 @@ READ (the manager read the three `cmp_r7_on7_*` files; OFF against ON with the h
   that alone. Judged answers: wrong unchanged (Litolff 1, Brahms 0). Check 246; 79 lane, flag and flow-map tests
   pass (the manager's run); the new switch reads OFF.
 NOT DONE: LilyPond does not colour a tie; Mozart not run; the two-note arc path unchanged.
+
+## Round 8 (2026-12-17 morning, `origin/lane-2.593` 42f65a2f8): the hollow head's OWN hole decides; nothing right is lost unmarked; the landing is put to Sean
+CAUSE (the lane's): round 5's error of up to 0.65 step was the search WINDOW, not the hole -- the window took in
+half-holes and neighbouring heads' holes. Measured on the head's own ring the hole is off by at most 0.40 step.
+LESSON: an offline table must use the pipeline's own arc claims and columns: in the gather a tie's claimed ink cut
+the ring of Litolff p3 Bassoons 53, the hole leaked, and the head was written F3 for E-flat 3 while the offline
+table said right (`micro/table_claim.py` now runs the table with the pipeline's claims; same figures).
+THE RULE: a hollow head's hole is the white its own ink ring encloses, grown from the ink (`own_holes`), never
+what falls inside a window. Two halves split by a staff line are ONE hole of a head ON that line when the same
+ring closes both and they stand exactly that line's thickness apart (measured at the head). An arc's claimed ink
+still counts as a wall of the hole. BOUNDARIES on judged heads: joined height 0.83-1.03 staff space when right,
+1.44 or more when wrong; a half hole at most 0.52, a whole one at least 0.62; of 99 heads in a space whose hole
+touches a line, none is read on the line. The hole DECIDES where it is whole and names one step the ink allows.
+ONE-SIDED: "within 0.45 step" (worst judged head 0.40; no judged head on its far side).
+TABLE (re-run by the manager on 42f65a2f8): Litolff hollow right 155 -> 166 plain, 0 wrong, blue right-first 13
+-> 5, right-second 3 -> 0, 1 unread; hollow a step off before: 6 fixed plain, 3 blue right-first; Litolff black
+351 plain / 6 blue right-first / 0 wrong; Brahms 390 + 2 plain. Mozart pp 0-1 hollow: 53 same as the box's step,
+6 blue (was 50 and 9).
+UNMARKED ITEMS OF ROUND 7, NAMED: Litolff p3 Bassoons 67 (the detector never boxed the G3; a written tie hid the
+open arc's red words -- the words now stay when the arc the note carries is a different run); Viola 36 and Horns
+54 (right-first now); Horns 72/73 (three boxes on one head; the guess now follows to the box the file writes).
+FILE AND SCORER: a guessed tie or slur element carries its own colour and an id naming its run; LilyPond draws it
+blue (unit test only -- no LilyPond file was made in the read). `bar_truth` scores a blue tie or slur as blue and
+does not count our reason words as page words; OFF files score byte-identical under the old and new scorer.
+READ (the manager read `read2/r8/litolff_2.txt`, `litolff_3.txt`, `brahms_1.txt`; OFF against ON with the head
+flag and the three switches):
+  Litolff p2: pitch wrong -> right 7, unwritten -> right 1, right -> wrong 0, right -> gone 1 (marked bar: Oboes
+              48). Ties unwritten -> right 1, unwritten -> wrong 3 (1 marked, 2 blue). Extras wrong -> right 2.
+  Litolff p3: pitch wrong -> right 6, right -> wrong 0, unwritten -> wrong 1 (blue), right -> gone 1 (marked bar).
+              Ties unwritten -> right 4, right -> wrong 2 (blue), unwritten -> wrong 1 (marked). Slurs unwritten
+              -> right 3, wrong -> right 1, right -> wrong 2 (blue).
+  Brahms p1:  slurs unwritten -> right 2; nothing else; the bar-truth check passes.
+  HIDDEN costs 0 on all three pages. The bar-truth check still FAILS on the Litolff pages on its own terms: p2
+  unwritten -> wrong 3; p3 right -> wrong 4 (all blue: Horns 72/73) and unwritten -> wrong 2. Judged answers:
+  Litolff 42 right / 1 wrong / 8 marked -> 41 / 1 / 9 (the one is blue with the right step); Brahms 14 / 0 both.
+  Check 246; 75 lane, flag and scorer tests pass (the manager's run).
+NOT YET: the frozen page sample (this is a GATHER change; only Sean's three pages and Mozart pp 0-1 are read);
+far heads; three Bassoons heads with two holes (69, 72, 78) keep the old ordering.
