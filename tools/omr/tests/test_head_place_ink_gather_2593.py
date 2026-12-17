@@ -93,13 +93,13 @@ class NoInStaffPositionFromTheBoxCentre(unittest.TestCase):
             _log, _meta, seen = self._check(name)
             for k in tot:
                 tot[k] += seen[k]
-        old = H.GAP_BAND_CHECK
+        old = (H.GAP_BAND_CHECK, H.INNER_EDGES, H.CENTRE_ORDER)
         try:
-            H.GAP_BAND_CHECK = False                     # the candidate path: Brahms Bassoon bar 8 without the between-heads check
+            H.GAP_BAND_CHECK = False; H.INNER_EDGES = False; H.CENTRE_ORDER = False   # r5: the inner edge closes this case too                     # the candidate path: Brahms Bassoon bar 8 without the between-heads check
             _log, _meta, seen = self._check("two_readings_bassoon8")
             tot["candidates"] += seen["candidates"]
         finally:
-            H.GAP_BAND_CHECK = old
+            H.GAP_BAND_CHECK, H.INNER_EDGES, H.CENTRE_ORDER = old
         self.assertGreater(tot["ink"], 0)
         self.assertGreater(tot["candidates"], 0)          # Brahms Bassoon bar 8's upper head
 

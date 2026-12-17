@@ -54,6 +54,10 @@ BOUND_CANDIDATES = True
 BOUND_MAX = 3
 #: round 5: a guessed head's candidates ordered by its own ink's centre (hole, else centroid)
 CENTRE_ORDER = True
+#: round 5: the inner side of a head whose neighbour in the reading is a whole space or more past its bounding line is an edge too
+INNER_EDGES = True
+#: a column inked for more than this many staff spaces through a row is a stem or barline (a head is ~1.2 sp tall)
+TALL_STROKE = 2.0
 #: how far from a step's centre (sp) the head's own ink is looked for: under half a head's height
 BOUND_REACH = 0.35
 #: the head's own rows near a step must add up to this share of a staff space (a line's ragged edge is one or two rows)
@@ -366,9 +370,18 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
                         for kk in range(k, k+side*int(0.35*sp), side):
                             if 0<=kk<len(ys) and holerow(kk): ok=True; break
                         if not ok: verdict='no'; why.append(f'line {p}: hollow head shows no hole on side {side:+d}')
-        # the stack's outer edges: no head ink beyond the bounding line
+        # the stack's outer edges: no head ink beyond the bounding line. Round 5: and the INNER side of a head whose neighbour in the reading
+        # is far (the neighbour's own ink starts a whole space or more past the line bounding this head): a head ends at its line there too
+        # (Mozart 40 violins: a head on the top line with a chord note in space 3 read also as the space above, its lower half below the top
+        # line left in the gap between the two heads)
         top,bot=Ps[0],Ps[-1]
-        for p,side in ((top,-1),(bot,1)):
+        sides=[(top,-1),(bot,1)]
+        if INNER_EDGES:
+            for a_,b_ in zip(Ps,Ps[1:]):
+                for p,side,nb in ((a_,1,b_),(b_,-1,a_)):
+                    bl=p+side if p%2 else p+2*side
+                    if (nb-bl)*side>=2: sides.append((p,side))
+        for p,side in sides:
             bl=p+side if p%2 else p+2*side   # the line bounding the head's ink on that side
             if bl<-2 or bl>10: continue
             d,_=dep(bl,side)
@@ -462,6 +475,13 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
             x0=max(0,int(xa-0.5*sp)); x1=min(W,int(xb+0.5*sp))
             row=ink[y,x0:x1].copy()
             if claimed is not None: row&=~claimed[y,x0:x1]
+            # round 5: a column whose ink runs on through this row for more than two staff spaces is a stem or a barline, never a head's
+            # breadth (a head is about 1.2 sp tall on all three publishers): a thick barline under a box gives no candidate
+            for j in np.flatnonzero(row):
+                xx=x0+j; a_=y; b_=y; lim=int(TALL_STROKE*sp)
+                while a_-1>=0 and ink[a_-1,xx] and y-a_<=lim: a_-=1
+                while b_+1<ink.shape[0] and ink[b_+1,xx] and b_-y<=lim: b_+=1
+                if b_-a_>lim: row[j]=False
             idx=np.flatnonzero(row)
             if not len(idx): return False
             gap=max(1,int(0.6*sp)) if hollow else 1

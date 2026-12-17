@@ -2478,6 +2478,32 @@ def _head_step(ev: Evidence, head_row: Any) -> Tuple[Optional[int], str]:
     return None, "no_position"
 
 
+def _guessed_steps(ev: Evidence, head_row: Any) -> Optional[List[int]]:
+    """ROADMAP 2.593 r5 (flag `OMR_HEAD_PLACE_FROM_INK`; the detail is filed only with it ON): the steps a head's place was GUESSED among
+    (`head_place_candidates`: its own ink allowed more than one, or no reading passed and its ink bounds it), or None for a head whose place
+    was read. A guessed head's first candidate is only its first guess: a decision about an arc at it holds only if EVERY candidate gives it."""
+    for p in ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject):
+        hc = (p.detail or {}).get("head_place_candidates")
+        if hc:
+            return [int(v) for v in hc]
+    return None
+
+
+def _relation_over_guesses(relate: Any, ga: Optional[List[int]], gb: Optional[List[int]], sa: Optional[int], sb: Optional[int]
+                           ) -> Tuple[Optional[str], Optional[bool]]:
+    """ROADMAP 2.593 r5: the arc's relation under EVERY candidate of its guessed end(s) -- `(relation, tie_would_settle)`: the one relation all
+    of them give, else "unread" (never the first candidate's). `tie_would_settle`: one end read, the other guessed, and the read end's step is
+    among the guesses (a "same pitch" tie would then name the guessed head's step -- a count for the owner, never applied here: 2.586/2.591).
+    `(None, None)` where neither end is guessed."""
+    if not ga and not gb:
+        return None, None
+    rels = {relate(x, y) for x in (ga or [sa]) for y in (gb or [sb])}
+    settle = None
+    if bool(ga) != bool(gb):
+        settle = (sb in ga) if ga else (sa in gb)
+    return (rels.pop() if len(rels) == 1 else "unread"), settle
+
+
 def one_end_contested(lk: str, rk: str, sa: int, sb: int, pa: Tuple[Any, Any], pb: Tuple[Any, Any]) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.252 r6: of two tie ends reading adjacent steps `sa`/`sb` at one height, the ONE end whose own readings disagree and
     whose other reading is the other end's step (`{..., end}`), or None (neither, both, or an alternative elsewhere)."""
@@ -2803,12 +2829,22 @@ def _two_note_reading(ev: Evidence, arc: Any, fs: "_Flank") -> Dict[str, Any]:
     sa, sb = _step_of(ca)[0], _step_of(cb)[0]
     dy = abs(a[3] - b[3]) / fs.avg_h
     near = dy <= limit
-    if sa is None or sb is None:
-        relation = "unread"
-    elif sa == sb:
-        relation = "same" if near else "conflict"
-    else:
-        relation = "different" if not near else "conflict"
+    def _rel(x, y):
+        if x is None or y is None:
+            return "unread"
+        if x == y:
+            return "same" if near else "conflict"
+        return "different" if not near else "conflict"
+    relation = _rel(sa, sb)
+    # ROADMAP 2.593 r5: an end whose place is GUESSED decides nothing its other candidates would not decide too
+    g_rel, g_settle = _relation_over_guesses(_rel, _guessed_steps(ev, a[0]), _guessed_steps(ev, b[0]), sa, sb)
+    if g_rel is not None:
+        out["guessed_end"] = True
+        if g_settle is not None:
+            out["tie_same_pitch_would_settle"] = g_settle
+        if g_rel != relation:
+            out["first_guess_relation"] = relation
+        relation = g_rel
     out.update(start=a[0].subject.to_key(), stop=b[0].subject.to_key(),
                start_step=sa, stop_step=sb,
                start_step_source=_step_of(ca)[1],
@@ -3563,6 +3599,18 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
         b["tall_lone_readings"] = {"plain": relation, "at_the_end": alt, "end_steps": [sa2, sb2]}
         if alt != relation and relation != "same":
             relation, b["relation_source"] = "unread", "tall_lone_readings_disagree"
+    # ROADMAP 2.593 r5: an end whose place is GUESSED (its ink allowed several steps) decides nothing its other candidates would not decide too:
+    # the relation must hold under every candidate, else the kind is unread and the ends are marked (never a tie broken or a slur written from a
+    # first guess). Whether a tie may choose the guessed head's step is the owner's open question (2.586/2.591): only counted here.
+    g_rel, g_settle = _relation_over_guesses(lambda x, y: _relation(x, y, cya, cyb, src_a, src_b)[0],
+                                             _guessed_steps(ev, rows[lk]), _guessed_steps(ev, rows[rk]), sa, sb)
+    if g_rel is not None:
+        b["guessed_end"] = True
+        if g_settle is not None:
+            b["tie_same_pitch_would_settle"] = g_settle
+        if g_rel != relation:
+            b["first_guess_relation"] = relation
+            relation, b["relation_source"] = g_rel, "head_place_guessed"
     contested = None
     if relation == "conflict" and sa is not None and sb is not None and abs(sa - sb) == 1:
         from .. import head_hole_position as _hhp

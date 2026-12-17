@@ -64,9 +64,9 @@ class HeadPlaceFromInk(unittest.TestCase):
         # Brahms p1 Bassoon bar 8: without the between-heads check the upper head's ink fits on line 0 and in the space above it (the lower
         # head is on line 2 in both) -> both carried as candidates; round 3: the paper between the heads is solid ink under the "space above"
         # reading -> one reading, Sean's
-        old = H.GAP_BAND_CHECK
+        old = (H.GAP_BAND_CHECK, H.INNER_EDGES, H.CENTRE_ORDER)
         try:
-            H.GAP_BAND_CHECK = False
+            H.GAP_BAND_CHECK = False; H.INNER_EDGES = False; H.CENTRE_ORDER = False   # r5: the inner edge closes this case too
             r, m, _ = _read("two_readings_bassoon8")
             self.assertIsNone(r["place"])
             self.assertEqual(r["agree"][1], m["truth"][1])
@@ -76,7 +76,7 @@ class HeadPlaceFromInk(unittest.TestCase):
             r, m, _ = _read("two_readings_bassoon8")
             self.assertEqual(r["place"], m["truth"])
         finally:
-            H.GAP_BAND_CHECK = old
+            H.GAP_BAND_CHECK, H.INNER_EDGES, H.CENTRE_ORDER = old
 
     def test_r2_a_box_over_two_heads_identifies_neither(self):
         # Litolff p2 Violin I bar 20: a detector box 3.4 spaces tall over this head and the next; round 1 took it as a second head of the
@@ -138,6 +138,22 @@ class HeadPlaceFromInk(unittest.TestCase):
             self.assertIsNone(r1["place"]); self.assertEqual(r1["candidates"][0][0], m["truth"][0])
         finally:
             H.CENTRE_ORDER = old
+
+    def test_r5_a_head_ends_at_its_line_beside_a_far_chord_note(self):
+        # Mozart 40 (Baerenreiter, the third publisher, untuned) Violins p0: a head on the top line (the line through its middle, by the
+        # print; the same place as the Oboes heads the owner ruled F, DECISIONS 2026-12-15) over a chord note in space 3. Its lower half,
+        # below the top line, fell in the gap between the two heads, so "the space above" fitted too and came first. The inner side of a
+        # head whose neighbour is a whole space away is an edge like the outer one -> one reading, on the line.
+        old = H.INNER_EDGES
+        try:
+            H.INNER_EDGES = False
+            r0, m, _ = _read("mozart_top_line_chord")
+            self.assertIsNone(r0["place"]); self.assertIn(-1, r0["candidates"][0])     # the control fails where it should
+            H.INNER_EDGES = True
+            r1, m, _ = _read("mozart_top_line_chord")
+            self.assertEqual(r1["place"], m["truth"])
+        finally:
+            H.INNER_EDGES = old
 
     def test_r4_no_reading_passes_the_ink_still_bounds_the_head(self):
         # Litolff p2 Horns bar 32 (Sean: line 8) read with the dynamic under it counted as the head's ink: no reading passes. The steps the
@@ -206,14 +222,14 @@ class HeadPlaceFromInk(unittest.TestCase):
         self.assertEqual((r1["place"] or r1.get("agree")), (r0["place"] or r0.get("agree")))
 
     def test_r3_two_readings_ordered_by_the_inks_margin_never_the_box(self):
-        old = H.GAP_BAND_CHECK
+        old = (H.GAP_BAND_CHECK, H.INNER_EDGES, H.CENTRE_ORDER)
         try:
-            H.GAP_BAND_CHECK = False
+            H.GAP_BAND_CHECK = False; H.INNER_EDGES = False; H.CENTRE_ORDER = False   # r5: the inner edge closes this case too
             r, m, _ = _read("two_readings_bassoon8")
             self.assertEqual(len(r["candidate_margins"][0]), len(r["candidates"][0]))
             self.assertEqual(r["candidate_margins"][0], sorted(r["candidate_margins"][0], reverse=True))
         finally:
-            H.GAP_BAND_CHECK = old
+            H.GAP_BAND_CHECK, H.INNER_EDGES, H.CENTRE_ORDER = old
 
     def test_flag_built_off(self):
         old = os.environ.pop(H.ENV, None)

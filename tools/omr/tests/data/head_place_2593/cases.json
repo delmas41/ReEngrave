@@ -566,5 +566,75 @@
    160.08500000000004
   ],
   "sp": 16.0
+ },
+ "mozart_top_line_chord": {
+  "source": "mozart40 Baerenreiter 1957 p0 glyph/0/1/7/3/6 + /7 (crop x 2061..2313, y 4363..4710 of the pipeline page raster)",
+  "truth": [
+   0,
+   3
+  ],
+  "where": "Violins, a head on the top line over a chord note in space 3 (by the print: the top line runs through the head's middle)",
+  "heads": [
+   {
+    "subj": "glyph/0/1/7/3/6",
+    "cls": "noteheadBlack",
+    "box": [
+     110,
+     117,
+     142,
+     142
+    ]
+   },
+   {
+    "subj": "the column's second box (space 3)",
+    "cls": "noteheadBlack",
+    "box": [
+     110,
+     152,
+     142,
+     176
+    ]
+   }
+  ],
+  "others": [
+   [
+    56,
+    118,
+    86,
+    143
+   ],
+   [
+    273,
+    117,
+    303,
+    142
+   ],
+   [
+    58,
+    151,
+    87,
+    176
+   ],
+   [
+    167,
+    148,
+    197,
+    175
+   ],
+   [
+    220,
+    150,
+    250,
+    174
+   ]
+  ],
+  "staff_lines": [
+   130,
+   152,
+   174,
+   195,
+   217
+  ],
+  "sp": 21.75
  }
 }
