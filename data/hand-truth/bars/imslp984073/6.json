@@ -8054,6 +8054,356 @@
     "n": 230,
     "said": "230 same as 229 without the f"
    }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 10,
+    "cell": 12,
+    "bar": "170",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     2489.0,
+     3367.0,
+     2644.0,
+     3568.0
+    ]
+   },
+   "events": "C2+C3/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 231,
+    "said": "231 good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 11,
+    "cell": 0,
+    "bar": "158",
+    "staff_name": "Contrabass",
+    "cell_box_page_px": [
+     337.0,
+     3492.0,
+     653.0,
+     3718.0
+    ]
+   },
+   "events": "G2/2~",
+   "marks": "Basso@0 arco.@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 232,
+    "said": "232 basso and arco above staff"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 11,
+    "cell": 1,
+    "bar": "159",
+    "staff_name": "Contrabass",
+    "cell_box_page_px": [
+     653.0,
+     3492.0,
+     828.0,
+     3718.0
+    ]
+   },
+   "events": "G2/2*",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 233,
+    "said": "233 missing trem slash"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 11,
+    "cell": 2,
+    "bar": "160",
+    "staff_name": "Contrabass",
+    "cell_box_page_px": [
+     828.0,
+     3492.0,
+     1025.0,
+     3718.0
+    ]
+   },
+   "events": "An2/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 234,
+    "said": "234 good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 11,
+    "cell": 3,
+    "bar": "161",
+    "staff_name": "Contrabass",
+    "cell_box_page_px": [
+     1025.0,
+     3492.0,
+     1224.0,
+     3718.0
+    ]
+   },
+   "events": "An2/2*",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 235,
+    "said": "235 A natural and a trem slash missing."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 11,
+    "cell": 4,
+    "bar": "162",
+    "staff_name": "Contrabass",
+    "cell_box_page_px": [
+     1224.0,
+     3492.0,
+     1425.0,
+     3718.0
+    ]
+   },
+   "events": "An2/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 236,
+    "said": "236missing tie leaving note"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 11,
+    "cell": 5,
+    "bar": "163",
+    "staff_name": "Contrabass",
+    "cell_box_page_px": [
+     1425.0,
+     3492.0,
+     1610.0,
+     3718.0
+    ]
+   },
+   "events": "An2/2*",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 237,
+    "said": "237 missing trem slash"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 11,
+    "cell": 6,
+    "bar": "164",
+    "staff_name": "Contrabass",
+    "cell_box_page_px": [
+     1610.0,
+     3492.0,
+     1753.0,
+     3718.0
+    ]
+   },
+   "events": "Bb2/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 238,
+    "said": "238 good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 11,
+    "cell": 7,
+    "bar": "165",
+    "staff_name": "Contrabass",
+    "cell_box_page_px": [
+     1753.0,
+     3492.0,
+     1907.0,
+     3718.0
+    ]
+   },
+   "events": "Bb2/2*",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 239,
+    "said": "239 missing trem slash"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 11,
+    "cell": 8,
+    "bar": "166",
+    "staff_name": "Contrabass",
+    "cell_box_page_px": [
+     1907.0,
+     3492.0,
+     2068.0,
+     3718.0
+    ]
+   },
+   "events": "Bb2/2~",
+   "marks": "cresc.@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 240,
+    "said": "240 good"
+   }
   }
  ]
 }
