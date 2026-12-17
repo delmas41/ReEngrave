@@ -21,7 +21,8 @@ for o in obs:
         by.setdefault(s, {})[o['quantity']] = o
 arcs = [o for o in obs if o['quantity'] == 'system_arc']
 del obs
-C = collections.Counter(); look = []; rows = []
+C = collections.Counter(); look = []; rows = []; SIZES = collections.defaultdict(list)
+sys.path.insert(0, 'benchmarks/notehead-place-from-ink-2593-2026-12/micro'); import pagesize
 for pg in PAGES:
     x = list(P.prepare_pages(str(LR.LIB / PDF), [pg], dpi=600))[0]
     pws = x[0] if isinstance(x, tuple) else x
@@ -67,8 +68,15 @@ for pg in PAGES:
                        box=[cb[0] + d.x_canonical / up, cb[1] + d.y_canonical / up, cb[0] + (d.x_canonical + d.width_canonical) / up,
                             cb[1] + (d.y_canonical + d.height_canonical) / up], sp=2 * hs / up, page=pg)
             rows.append(row)
+            if fate == 'same' and v['why'] == 'one reading fits' and sum(1 for kk, vv in got.items() if abs(dets[kk].x_canonical - d.x_canonical) < 0.5 * d.width_canonical) == 1:
+                Lp = [cb[1] + yy / up for yy in c.staff_line_ys_canonical]
+                mm = pagesize.measure(I, row['box'], Lp, row['sp'], v['step'])
+                if mm: SIZES[kind].append(mm)
             if fate != 'same': look.append((row, I))
 for k in sorted(C): print(k, C[k])
+import statistics as _st
+for k, v in sorted(SIZES.items()):
+    print('SIZE', k, len(v), 'height %.2f width %.2f line %.3f sp' % (_st.median(x[0] for x in v), _st.median(x[1] for x in v), _st.median(x[2] for x in v if x[2])))
 json.dump({'counts': {f'{a} {b}': n for (a, b), n in C.items()}, 'rows': [r for r in rows if r['fate'] != 'same']}, open(f'{OUT}/mozart_r4.json', 'w'), indent=0)
 from PIL import Image, ImageDraw
 tiles = []
