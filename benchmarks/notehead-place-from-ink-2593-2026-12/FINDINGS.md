@@ -95,3 +95,50 @@ dots and beams are all marks the claim order reads BEFORE the heads. Not tried: 
 those marks have already claimed set aside.
 NOT VERIFIED: no gather of round 2; what a position abstention does downstream (owner, arcs, chords, whether the
 bar is marked red); the 4 whole notes; far heads not started.
+
+## Round 3 (2026-12-17 early, `origin/lane-2.593` a9511662c): other marks' ink set aside; THE READ IS NOT CLEAN -- an unread head takes its note, its ties and its accidental with it
+Sean, shown round 2 and asked whether to go on: *"Keep going - we are making progress"*; then *"Don't give up too
+quickly on either of these lanes - I don't mind a bunch of rounds"* and *"I want as many of those notes as we can
+get and I want rules that help us measure ink and across publishers well ... Find the fix and generalize it."*
+CAUSE / LESSON (the lane's): the offline harness was STILL not the pipeline's raster -- Sauvola run on the saved
+rgb arrays differs from `prepare_pages`'s `page.binary` on about 6% of ink pixels, and the wired reader read 6
+judged heads differently from the table. The harness now reads the pipeline's own binary (`micro/dumpraster.py`).
+Say "the pipeline's raster" only after diffing the pixels.
+THE MANAGER'S LIKENESS WAS PARTLY WRONG: the held chords with an arc through them hold (Clarinets 46); the Oboes
+38/40/42/43 heads have no staccato dot fused on -- a far head's box (a head on a ledger line) reached into the
+head on the top line and hid its top half; Violin II 76 was a near miss on a cut-off.
+WHEN EACH CLAIM IS FILED, against `gather_notehead_positions`: the arc trace (`Q.SYSTEM_ARC` detail `trace`) is
+filed BEFORE and holds the ink run per column -- now set aside. Arc claims, glyph strokes and page heads are filed
+before but as stroke ids whose owners are settled at ADJUDICATE. Dots, articulations, ledger ink, hairpin claims,
+page claims, stems, beams are all filed AFTER. Moving them earlier is a reorder of the page-wide pass; not done.
+WHAT CHANGED (flag OFF by default): an arc's claim takes a column's ink run only where it holds the whole run
+(staff lines separate; a run that walls a hollow head's hole is never taken); another mark's box never hides the
+column's own head rows; ink beyond a ledger position counts only when joined to the head (the dynamic under Horns
+32); the hollow line-side cut-off 0.34/0.30 with both sides measured (own side of a line >= 0.36, n=46; ink past a
+line from a head in a space <= 0.25, n=42); paper between black heads a fourth or more apart (small n); two
+candidates ordered by the ink's own margin -- THE BOX NO LONGER CHOOSES ANYTHING.
+OFFLINE TABLE, judged heads in the staff, pipeline raster (RE-RUN BY THE MANAGER, same figures):
+  Litolff hollow: right 156 kept / 0 wrong / 16 unread; a step off: 4 fixed, 5 unread
+  Litolff black:  351 / 0 / 6; a step off: 4 fixed, 4 "still wrong"
+  Brahms black:   390 / 0 / 0        Brahms hollow: 2 / 0 / 0
+  The 4 "still wrong" are Oboes 18 and 32, which SEAN HAS RULED ARE F (DECISIONS 2026-12-15, "All F"): the file is
+  right and the bar-truth entries are not. No question for him there.
+  Judged unread 45 -> 27 (by cause: nothing on one side of the line 9, ink past the outer line 9, hole checks 6,
+  space empty 3); written heads unread 74 -> 46.
+THREE-PAGE READ (OFF and ON on one tree; the lane's; counts from `read2/cmp_*.json`, read by the manager):
+  Litolff p2: pitch wrong -> right 3, right -> GONE 11; value right -> gone 14; tie right -> gone 5, right -> wrong 3.
+  Litolff p3: pitch wrong -> right 6, right -> gone 10, right -> WRONG 4; tie unwritten -> right 4, right -> gone 4,
+              right -> wrong 4; slur unwritten -> right 3, right -> gone 5.
+  Brahms p1:  pitch right -> wrong 1, right -> gone 1; rest right -> gone 2, right -> wrong 1; a clef right -> gone.
+  The lane: every Litolff loss is downstream of an unread head (a tie to an unread partner; a whole bar's heads
+  unread; one flat lost with its head -- Horns 55 E-flat written E). The Brahms changes are NOT explained (Clarinet
+  bar 9 changed with no head moving; Bassoon bar 20 gained a clef) -- possibly read-to-read variation, not checked.
+WHAT AN UNREAD HEAD DOES: its position abstains, the export drops it as `no_pitch` and marks its bar red; the note
+leaves its chord, the ties to it and the accidental it carried are lost (Viola 72: a red bracket, "unread", a
+bar-length forward, the slur's stop lost).
+THE MANAGER'S READING (OURS): the ink measure is sound where it answers (0 right -> wrong offline over 899 right
+heads; 13 step-off heads fixed in the read) and NOT A LANDING: an unread head costs far more than the step it
+saves. Two things follow for round 4: (1) "no reading fits" should still say what the ink allows -- the positions
+its own extent covers, ordered by how close each came -- and be written blue with those candidates, so the note,
+its ties and its accidental stay; (2) the head's place should be read where the claims of stems, beams, dots and
+ledger ink exist.
