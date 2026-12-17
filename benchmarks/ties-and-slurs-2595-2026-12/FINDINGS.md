@@ -103,3 +103,47 @@ that was merged silently is now marked (Bassoon 11); bar truth and the count tab
 wrong 0, wrong -> right 1. Check 246; 9 new tests and 1204 arc/tie/slur tests pass (the lane's run).
 NOT ANSWERED: why 2.338 (`OMR_ARC_END_BY_INK`, an arc belongs to the note its ink reaches) is OFF and what it
 does to these open ends -- asked in the brief, owed in round 3.
+
+## Round 3 (2026-12-17, `origin/lane-2.595` 86e98a3a2): the open ends sorted by what the INK shows; three switches built OFF; small gains; the dashed unread arc engraved for Sean
+CAUSE (the lane's): at 24 open ends (Litolff 15, Brahms 9) the binder measures from the run's CORE end while the
+traced ink runs on another 0.5 to 2.9 staff spaces into the head; 12 of the 24 are refused only because another
+curve or unread ink is nearer than that trimmed point.
+LESSON: a reader that trims its own evidence before passing it on hides the fact the next reader needs.
+2.338 (`OMR_ARC_END_BY_INK`): it did not land because it bound 46 runs of which only 20 reached the file, with two
+unexplained losses and a tie turned slur; its stem half is ON since 2.594. Measured ON here (alone and with way
+2): nothing gained, Litolff p3 loses one right slur (marked). It stays OFF and the work does not start from it.
+THE OPEN ENDS BY INK (`measure/r3_ends.py`: each end grown into the ink it touches; 112 today, Litolff 59 /
+Brahms 53):
+     blank paper            24 / 15   (of which the arc runs off the system's edge: 12 / 5)
+     head ink               12 /  8   (his truth: right 9, note not in the file 3 / right 1, wrong 3, not in file 4)
+     head-like blob, no box  9 / 10
+     stem                    4 /  7
+     barline                 1 /  7
+     another curve           7 /  6
+     curve ink goes on       2 /  0
+   chains (another run's end within one space): 5 / 7. Of nine Litolff "blank" ends on a crop sheet (the lane's
+   look): 3 trimmed ends, 3 truly on blank paper, 3 slur ends floating above their notes.
+   NOT DONE: the ledger-line chord count; the stem-ink measure against his truth.
+`OMR_ARC_END_WHERE_ITS_INK_ENDS` (OFF, `page_arc_bind.closest_binder`): an end refused for another curve, unread
+ink, two columns or far-beyond-head binds to the note its own extended ink ends inside, where that is exactly one
+usable head; never on blank paper, another curve, two heads, the system's edge, or both ends on one head. Bound 6:
+Horns 44 tie right; Brahms Clarinet 10 tie written (an extra slur gone); Oboes 46 tie written (not checked against
+truth); Oboes 49 a slur where he has a tie (chord member, marked bar); VIOLA 77 A SLUR WITH A WRONG START, HIDDEN.
+Per page: Litolff p2 ties +1 right; p3 slurs +1 extra (marked) and +1 wrong notes (HIDDEN); Brahms -1 extra slur;
+judged right -> wrong 0. NOT READY (the hidden Viola slur).
+`OMR_ARC_UNREAD_KIND_DRAWN` (OFF; Sean's idea 1): a kind-unread arc bound at both ends is written dashed in the
+unread red (`UNREAD_BAR_MARK_COLOR`) in MusicXML and LilyPond, with the red words kept. Drawn: Litolff 10 of 14,
+Brahms 4 of 4; of the 10 in judged bars his truth has 7 slurs and 3 ties. `bar_truth` scores them as marked (its
+own commit 86e98a3a2; base files re-score byte-identical). Pictures `out/print/2595-r3/` (the engraved bars 44-50
+woodwinds beside the print; looked at by the manager: the dashed arc is plain to see in the Clarinets; the red
+words stack three deep in these bars).
+`OMR_ARC_TWO_RUNS_ONE_PAIR_MARKED` (OFF): two tie runs merged on one note pair get the red words: 4 / 2 marked.
+`OMR_ARC_TWO_AT_ONE_NOTE` (round 2): Brahms judged wrong -> right 1.
+THE MAP'S FIRE COUNTS (Litolff / Brahms): merged tie pairs 3 / 2; a box replaced beside an unwritten run 4 / 5;
+`continues_in_another_curve` 7 / 8; slur "same two notes as another reading" 6 / 2 and two-voice slur ends 1 / 4
+(these two over every page of the saved record).
+Check 246; 1391 arc/tie/slur/lilypond/bar_truth tests pass, 1 fails that also fails on main
+(`test_staged_cli_pdf`, underfull bar); 16 new tests; all switches OFF = byte-identical files.
+THE MANAGER'S READING (OURS): three rounds have moved about three arcs. The sizes say where the arcs are: 17 ends
+run off the system's edge, 30 end at a note the detector never boxed (blob 19, stem 11), and a share of the blank
+ones are slurs ending ABOVE their note. Round 4 takes those by size.
