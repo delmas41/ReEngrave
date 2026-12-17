@@ -75,7 +75,8 @@ def build(strokes, *, boxes=(), cv=(), heads=(0, 1), extra=None):
 
 def dur(on, strokes, **kw):
     log, g = build(strokes, **kw)
-    with mock.patch.dict(os.environ, {FLAG: "1" if on else "0"}):
+    # 2.568 landed ON 2026-12-16 and decides some of these twin cases; this file pins the 2.202 reader alone, so it is OFF here
+    with mock.patch.dict(os.environ, {FLAG: "1" if on else "0", "OMR_CANNOT_TELL_NEVER_OVERTURNS": "0"}):
         adjudicate.run(log)
     return log.verdict(Q.DURATION, g)
 
