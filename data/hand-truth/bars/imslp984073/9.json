@@ -1407,6 +1407,356 @@
   },
   {
    "place": {
+    "system": 0,
+    "staff": 3,
+    "cell": 8,
+    "bar": "255",
+    "staff_name": "Bassoon",
+    "cell_box_page_px": [
+     1525.0,
+     769.0,
+     1677.0,
+     995.0
+    ]
+   },
+   "events": "C3+C4/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
+    "sheets": "batch-02 df4f646a5",
+    "n": 41,
+    "said": "41, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 3,
+    "cell": 9,
+    "bar": "256",
+    "staff_name": "Bassoon",
+    "cell_box_page_px": [
+     1677.0,
+     769.0,
+     1795.0,
+     995.0
+    ]
+   },
+   "events": "C3+C4/4*2",
+   "marks": "slur2-start@1",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
+    "sheets": "batch-02 df4f646a5",
+    "n": 42,
+    "said": "42, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 3,
+    "cell": 10,
+    "bar": "257",
+    "staff_name": "Bassoon",
+    "cell_box_page_px": [
+     1795.0,
+     769.0,
+     1953.0,
+     995.0
+    ]
+   },
+   "events": "Eb3+Eb4/4 C3+C4/4",
+   "marks": "slur2-stop@1",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
+    "sheets": "batch-02 df4f646a5",
+    "n": 43,
+    "said": "43 has slurs coming from the previous bar that finish on the second quarter note"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 3,
+    "cell": 11,
+    "bar": "258",
+    "staff_name": "Bassoon",
+    "cell_box_page_px": [
+     1953.0,
+     769.0,
+     2116.0,
+     995.0
+    ]
+   },
+   "events": "Bn2+Bn3/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
+    "sheets": "batch-02 df4f646a5",
+    "n": 44,
+    "said": "good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 3,
+    "cell": 12,
+    "bar": "259",
+    "staff_name": "Bassoon",
+    "cell_box_page_px": [
+     2116.0,
+     769.0,
+     2300.0,
+     995.0
+    ]
+   },
+   "events": "B2+B3/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
+    "sheets": "batch-02 df4f646a5",
+    "n": 45,
+    "said": "good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 3,
+    "cell": 13,
+    "bar": "260",
+    "staff_name": "Bassoon",
+    "cell_box_page_px": [
+     2300.0,
+     769.0,
+     2431.0,
+     995.0
+    ]
+   },
+   "events": "B2+B3/4 G2+G3/4",
+   "marks": "slur2-start@1",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
+    "sheets": "batch-02 df4f646a5",
+    "n": 46,
+    "said": "good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 3,
+    "cell": 14,
+    "bar": "261",
+    "staff_name": "Bassoon",
+    "cell_box_page_px": [
+     2431.0,
+     769.0,
+     2627.0,
+     1000.6
+    ]
+   },
+   "events": "Bn2+Bn3/4 G2+G3/4",
+   "marks": "slur2-stop@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
+    "sheets": "batch-02 df4f646a5",
+    "n": 47,
+    "said": "good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 4,
+    "cell": 0,
+    "bar": "247",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     349.0,
+     908.0,
+     673.0,
+     1129.5
+    ]
+   },
+   "events": "D5/4 F5/4 || D5/4 F5/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
+    "sheets": "batch-02 df4f646a5",
+    "n": 48,
+    "said": "48. Those quarter notes should both be unison with stems going in both directions"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 4,
+    "cell": 1,
+    "bar": "248",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     673.0,
+     908.0,
+     823.0,
+     1130.0
+    ]
+   },
+   "events": "D5/8 E5/8*3 || D5/8 E5/8*3",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
+    "sheets": "batch-02 df4f646a5",
+    "n": 49,
+    "said": "49. All the notes are unison, stems going both directions"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 4,
+    "cell": 2,
+    "bar": "249",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     823.0,
+     908.0,
+     907.0,
+     1130.0
+    ]
+   },
+   "events": "D5/2 || D5/2",
+   "marks": "fermata@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
+    "sheets": "batch-02 df4f646a5",
+    "n": 50,
+    "said": "50. Also unison, stems going in both directions"
+   }
+  },
+  {
+   "place": {
     "system": 1,
     "staff": 1,
     "cell": 6,
