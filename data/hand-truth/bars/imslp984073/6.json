@@ -7004,6 +7004,496 @@
     "n": 200,
     "said": "194-200 good"
    }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 8,
+    "bar": "166",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1907.0,
+     3110.0,
+     2068.0,
+     3305.0
+    ]
+   },
+   "events": "r/8 G4/8 Bb4/8 C5/8",
+   "marks": "cresc.@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 201,
+    "said": "201-202 good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 9,
+    "bar": "167",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2068.0,
+     3110.0,
+     2236.0,
+     3305.0
+    ]
+   },
+   "events": "D5/8 Bb4/8 C5/8 D5/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 202,
+    "said": "201-202 good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 10,
+    "bar": "168",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2236.0,
+     3110.0,
+     2408.0,
+     3305.0
+    ]
+   },
+   "events": "An4/8 A4+F#5/8*3",
+   "marks": "f@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 203,
+    "said": "203  first 8th note is a single A Nat then 3 8ths A Nat on the bottom and F#'s on the top."
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 11,
+    "bar": "169",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2408.0,
+     3110.0,
+     2489.0,
+     3305.0
+    ]
+   },
+   "events": "An4+F#5/2*",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 204,
+    "said": "204 missing an A Nat below Ann a trem slash on the stem"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 12,
+    "bar": "170",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2489.0,
+     3110.0,
+     2644.0,
+     3305.0
+    ]
+   },
+   "events": "An4+F#5/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 205,
+    "said": "205 A Nat F#"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 0,
+    "bar": "158",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     337.0,
+     3230.0,
+     653.0,
+     3431.0
+    ]
+   },
+   "events": "Bb3/8*3 A3/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 206,
+    "said": "206-209 good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 1,
+    "bar": "159",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     653.0,
+     3230.0,
+     828.0,
+     3431.0
+    ]
+   },
+   "events": "G3/8*3 F3/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 207,
+    "said": "206-209 good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 2,
+    "bar": "160",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     828.0,
+     3230.0,
+     1025.0,
+     3431.0
+    ]
+   },
+   "events": "Eb3/8*3 D3/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 208,
+    "said": "206-209 good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 3,
+    "bar": "161",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1025.0,
+     3230.0,
+     1224.0,
+     3431.0
+    ]
+   },
+   "events": "C3/8 C4/8*2 Bb3/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 209,
+    "said": "206-209 good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 4,
+    "bar": "162",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1224.0,
+     3230.0,
+     1425.0,
+     3431.0
+    ]
+   },
+   "events": "An3/8 A3/8*2 G3/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 210,
+    "said": "210 A Nat accidental"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 5,
+    "bar": "163",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1425.0,
+     3230.0,
+     1610.0,
+     3431.0
+    ]
+   },
+   "events": "F#3/8*3 Eb3/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 211,
+    "said": "211 F#"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 6,
+    "bar": "164",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1610.0,
+     3230.0,
+     1753.0,
+     3431.0
+    ]
+   },
+   "events": "D3/8*3 C3/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 212,
+    "said": "212 good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 7,
+    "bar": "165",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1753.0,
+     3230.0,
+     1907.0,
+     3431.0
+    ]
+   },
+   "events": "Bb3/8 D4/8*2 C4/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 213,
+    "said": "213 first note is a Bb in the staff"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 8,
+    "bar": "166",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1907.0,
+     3230.0,
+     2068.0,
+     3431.0
+    ]
+   },
+   "events": "Bb3/8*3 An3/8",
+   "marks": "cresc.@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
+    "sheets": "batch-06 7f2dac528",
+    "n": 214,
+    "said": "214 fourth note is an A Nat"
+   }
   }
  ]
 }
