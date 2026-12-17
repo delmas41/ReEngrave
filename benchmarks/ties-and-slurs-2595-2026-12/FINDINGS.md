@@ -285,3 +285,51 @@ lane's). 2.593 had not landed, so the step-apart re-measure was not done.
 THE MANAGER'S READING (OURS): gains on two plates, quiet on a third; nothing here is a general rule yet. What
 main writes WRONG AND PLAIN today is the bigger matter: on his three pages about 19 arcs (slur on other notes 6
 hidden, extra slur 8 hidden, a tie written as a slur 3 hidden, and the two pitch-only). Round 7 takes those.
+
+## Round 7 (2026-12-17, `origin/lane-2.595` 236da8c2f): the arcs written wrong with no mark, each group against his truth -- 17 -> 15; most start upstream
+CAUSE (the lane's): few of the hidden wrong arcs come from the arc rules. A wrong arc written plain is usually a
+downstream copy of something already wrong upstream -- a missed head, a missed natural, a beam or a hairpin leg,
+a curve boxed three times.
+LESSON: a sign read from the file cannot catch these; they are fixed where they start, or not at all.
+THE 17 (all 2.595 switches ON; the same with all OFF but for Viola 77, new ON, and Horns 62, OFF only). Crop
+sheets per group in `out/print/2595-r7/` (sheets c and e looked at by the manager):
+ (a) THE NOTES ARE WRONG AND THE ARC FOLLOWED THEM, 5: Litolff p3 Horns 49-50-51 (3: the tie written as a slur
+     and two extra slurs) -- his truth is D5+E5 tied through; in bar 50 the D5 head standing beside the E5 was
+     NEVER READ AND THE BAR CARRIES NO MARK, so both curves bind the one E5. Bassoons 77 and Viola 77: the arc is
+     on the printed notes, the natural was missed (E-flat for E natural; the Viola note blue, the Bassoons plain).
+ (b) AN END BOUND TO ANOTHER NOTE, 3: Litolff p2 Violin I 38 and 42 -- the ink ends at the second head's right
+     edge; the third note's stem-tip BOX is also given to the second note, the rule "a head and its own stem tip
+     are one note" then cancels the two-notes-equally-near refusal and the binder takes the third note. Brahms
+     Violin 16 tie -- its traced end runs about 1.2 spaces past its C4 into the slur beside it; refused with all
+     OFF, with all ON the column rule binds it to the slur's E-flat4 and it merges into his slur (written right);
+     his tie is lost either way with no mark (why the OFF arm's refusal carries no mark: not explained -- owed).
+ (c) ANOTHER MARK, OR ONE CURVE READ THREE TIMES, 5: Brahms Flute 18 is a beam; Viola 8 is the crescendo
+     hairpin's leg; Oboe 8 is one printed slur beat 0 -> 4 boxed three times by the detector, each box bound on
+     its own, while the tracer's two runs over it were left open and so replaced no box.
+ (d) ONE TIE ACROSS THE PAGE BREAK WRITTEN AS A SLUR, 2: Litolff p2 Flutes 48 -- both notes F6 in the file, the
+     place reader puts them a step apart (-9 and -8); 2.593's area, left alone.
+ (e) THE PRINT AND HIS ANSWER DIFFER, 2: Brahms Bassoon 18 -> 21 (the long curve runs over the barlines to bar
+     21's first note -- plain on the crop; his bar-20 answer stops it at beat 2.5, his bar-21 answer has a slur
+     coming in); Brahms Violin 18 (a small printed curve between two neighbouring notes, boxed as a tie; his bar
+     has no arc). For his bar-truth session, not scored against us meanwhile.
+THE TESTS, wrong against right: a blue end / a bar that does not add up / an unread mark in the bar -- 3 of 16
+wrong carry one, and 74 of 299 RIGHT: no. The stem-tip exemption where the bound head is not the shared note --
+2 wrong, 4 right: no. A run no detector box witnesses whose ends both reach only a stem after standing far
+beyond the note -- 2 wrong, 0 right: BUILT, `OMR_ARC_STEM_TO_STEM_MARKED` (OFF), drawn dashed unread with the
+words; never a run a box witnesses, never one with an end at its head (curvature tried: does not separate).
+Box-path slurs whose ink only open runs traced -- about 5 wrong, 8 right: no.
+Brahms Violin 12 (run 098181): inside neither rule -- the arc's BOX is owned by staff 8 ("no better staff"), its
+ink is a curve over staff 9's notes; staff 8's bar is empty, so the right end is "edge" and the left finds
+another curve nearer. The cause is the box-based staff owner. No fix.
+THE MEASURE (all OFF / all ON / ON + the new switch; the manager read the three final count tables): hidden
+wrong arcs Litolff p2 4 / 4 / 4, p3 5 / 5 / 5, Brahms p1 8 / 8 / 6 (17 / 17 / 15); ties right 196 / 202 / 202;
+slurs right 88 / 96 / 96; judged right -> wrong 0; check 246; 61 tests pass (the lane's). Not run on Mozart.
+THE MANAGER'S READING (OURS), and where the lane stands: seven rounds. BUILT OFF AND MEASURED: +6 ties, +8 slurs,
+2 hidden wrong arcs marked, 17 unread arcs drawn dashed, on his three pages; quiet on a third publisher. WAITING
+ON 2.593's ink places: the 9 step-apart slurs, Flutes 48. FOR THE HEAD READERS (hidden, upstream): Litolff p3
+Horns 50 D5 beside E5 never read with NO mark; missed naturals at Bassoons / Viola 77; round 4's seven notes.
+FOR A GATHER LANE: the arc's staff owner by ink (Violin 12); a stem tip joined by ink, not given to two notes
+(Violin I 38 / 42); one curve boxed three times beside open traced runs (the old box path still writing beside
+the page-traced runs -- flow_map's open gap); a slur inside the staff never traced (Violin I 66); head ink
+edges in the record. The lane HOLDS here until 2.593 lands; then one round: merge, the three pages gathered once,
+the step-apart re-measure, its landing test.
