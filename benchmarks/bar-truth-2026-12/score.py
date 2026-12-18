@@ -175,6 +175,8 @@ def canon(marks: List[str]) -> List[str]:
     out = []
     for k in marks:
         k0 = (k or "").strip()
+        if k0.startswith(F.BELOW):
+            k0 = k0[len(F.BELOW):]        # where a word is printed, not what it is
         kl = k0.lower()
         if kl.startswith("key=") or kl == "slurs-below":
             continue          # the key a staff prints (a drawing fact for the tile), not a mark scored here
