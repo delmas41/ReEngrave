@@ -144,5 +144,42 @@ class T(unittest.TestCase):
             self.assertFalse(WN.is_string_only_word(w), w)
 
 
+# ---- Litolff p9 bar 254, real pixels: `Pizz` READ on the Contrabass staff (staff 11), found by ink on the Cello staff (10) at likeness 0.849.
+# His truth (`data/hand-truth/bars/imslp984073/9.json`): pizz. printed on Viola, Cello and Contrabass in bar 254. A page gathered alone names
+# none of its string staves (instrument: no evidence), so the echo cannot know staff 10 is a string staff and abstains; named (Cello), it writes.
+L9 = json.loads(pathlib.Path(__file__).with_name("data_word_ink_echo_all_words_2_588r4_litolff_p9.json").read_text())
+
+
+class T9(unittest.TestCase):
+    def _go(self, family, on=True):
+        ox, oy = L9["origin"]
+        ink = np.unpackbits(np.frombuffer(base64.b64decode(L9["bits"]), np.uint8))[: L9["shape"][0] * L9["shape"][1]].reshape(L9["shape"]).astype(bool)
+        staves = [Staff(page_index=9, staff_index=s["page_staff_index"], line_ys=[y - oy for y in s["line_ys"]], x_start=0, x_end=ink.shape[1], system_index=0)
+                  for s in L9["staves"]]
+        w = next(w for w in L9["words"] if w["value"] == "Pizz")
+        b = w["detail"]["bbox_page_px"]
+        src = int(w["subject"].split("/")[3])
+        ech = [dict(e, staff="staff/9/0/%d" % e["staff_on_page"], cell=7, box=[e["box"][0] + ox, e["box"][1] + oy, e["box"][2] + ox, e["box"][3] + oy])
+               for e in WN.ink_echoes(ink, staves, [b[0] - ox, b[1] - oy, b[2] - ox, b[3] - oy], src)]
+        row = NS(id=w["subject"], value="Pizz", detail=dict(w["detail"], ink_echoes=ech), subject=Subject.from_key(w["subject"]))
+        ev = FakeEv.__new__(FakeEv)
+        ev.subject, ev._rows, ev._glyphs = R.cell(9, 0, 10, 7), [row], []
+        ev._fam = {"10": family} if family else {}
+        with mock.patch.dict(os.environ, {WN.ALL_WORDS_ENV: "1" if on else "0"}):
+            return TX._ink_echo_words(ev, "staff/9/0/10", [])
+
+    def test_pizz_on_a_staff_not_known_to_be_strings_is_not_written(self):
+        self.assertEqual(self._go(None), [])
+
+    def test_pizz_on_a_named_string_staff_is_written(self):
+        self.assertEqual([g["text"] for g in self._go(["string", "Cello"])], ["Pizz"])
+        self.assertEqual(self._go(["string", "Cello"], on=False), [])
+
+    def test_never_pizz_on_a_timpani_staff(self):
+        self.assertEqual(self._go(["percussion", "Timpani"]), [])
+        with mock.patch.object(WN, "is_string_only_word", lambda t: False), mock.patch.object(TX, "_held_back", lambda ev, w: None):
+            self.assertEqual([g["text"] for g in self._go(["percussion", "Timpani"])], ["Pizz"])      # able to fail
+
+
 if __name__ == "__main__":
     unittest.main()
