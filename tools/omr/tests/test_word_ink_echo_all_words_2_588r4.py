@@ -184,5 +184,26 @@ class T9(unittest.TestCase):
             self.assertEqual([g["text"] for g in self._go(["percussion", "Timpani"])], ["Pizz"])      # able to fail
 
 
+# ---- Litolff p11 bar 231 (system 1, cell 11), the READ rows and echoes of the saved shared reading (main 6937ae882). The Cello staff (10) has no word of its own
+# there; `cresc.` (staff 9) and a truncated `Cres` (staff 8) both echo onto it. With the switch ON `Cres` is a word the echo may write; it must not make the
+# landed `cresc.` "cannot tell": the switch may add words, never take one away (the first full replay lost two `cresc.` this way).
+P11 = json.loads(pathlib.Path(__file__).with_name("data_word_ink_echo_all_words_2_588r4_litolff_p11_rows.json").read_text())
+
+
+class T11(unittest.TestCase):
+    def _go(self, on, staff):
+        rows = [NS(id=w["subject"], value=w["value"], detail=w["detail"], subject=Subject.from_key(w["subject"])) for w in P11]
+        ev = FakeEv.__new__(FakeEv)
+        ev.subject, ev._rows, ev._glyphs, ev._fam = R.cell(11, 1, staff, 11), rows, [], {}
+        with mock.patch.dict(os.environ, {WN.ALL_WORDS_ENV: "1" if on else "0"}):
+            return [g["text"] for g in TX._ink_echo_words(ev, "staff/11/1/%d" % staff, [])]
+
+    def test_the_switch_never_takes_a_landed_word_away(self):
+        for staff in (7, 10):
+            off = self._go(False, staff)
+            self.assertTrue(off, staff)                                             # landed: a `cresc.` is written there
+            self.assertEqual(self._go(True, staff), off, staff)
+
+
 if __name__ == "__main__":
     unittest.main()

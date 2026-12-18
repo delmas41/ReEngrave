@@ -1702,7 +1702,11 @@ def _ink_echo_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]) -
             return min(b[3], o[3]) > max(b[1], o[1]) and min(b[2], o[2]) - max(b[0], o[0]) >= UNREAD_OWN_WORD_X_SHARE * (b[2] - b[0])
         if any(r["staff"] == mine and _over(r["box"]) for r in read) or any(_over(t) for t in taken):
             continue                                       # this staff's own READ word, or a guess, stands there
-        rivals = [h for h in groups if h is not g and any(_over([float(v) for v in e["box"]]) for _w, e in h)]
+        # round 4: a group of words only the switch adds (a truncated `Cres`, `espr`, ...) never counts as a rival of a dynamic word the landed
+        # echo writes -- the switch may add words, never take one away (Litolff p11 bar 231: a read `Cres` made two `cresc.` copies "cannot tell")
+        _g_dyn = any(WN.is_dynamic_word(str(w.value)) for w, _e in g)
+        rivals = [h for h in groups if h is not g and any(_over([float(v) for v in e["box"]]) for _w, e in h)
+                  and not (_g_dyn and not any(WN.is_dynamic_word(str(w.value)) for w, _e in h))]
         if rivals:
             continue                                       # two different read words fit this ink: cannot tell (rule 8)
         texts = [str(w.value) for w, _e in g]
