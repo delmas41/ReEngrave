@@ -1,0 +1,312 @@
+diff --git a/tools/omr/staged/page_accidental_ink.py b/tools/omr/staged/page_accidental_ink.py
+index 44a4ad7e6..acc80987a 100644
+--- a/tools/omr/staged/page_accidental_ink.py
++++ b/tools/omr/staged/page_accidental_ink.py
+@@ -208,6 +208,31 @@ FILLED_HEAD_DY_MAX_SP = 0.35
+ FILLED_BAR_MAX_FRAC = 1.6
+ 
+ 
++#: ROADMAP 2.599 round 4 (OURS, from Sean's sign rules; not yet put to him): A SIGN STANDS TO THE LEFT OF ITS NOTEHEAD AT THE NOTEHEAD'S HEIGHT; WHERE THE TWO
++#: TOUCH, THE NOTEHEAD ENDS WHERE ITS OWN OVAL ENDS AND THE INK LEFT OF THAT IS THE SIGN. Default OFF; "1"/"true"/"yes"/"on" turns it on (`touching_signs`).
++TOUCH_ENV = "OMR_ACCIDENTAL_TOUCHING_HEAD"
++#: the page's own heads: a head whose ink stands alone (its ink box within its detector box grown by this many spaces) gives the page's oval width
++TOUCH_ALONE_PAD_SP = 0.25
++TOUCH_HEADS_MIN = 5
++#: the cut is made this share of the page's oval width left of where the oval ends, so no ink inside the oval is ever taken
++TOUCH_CUT_MARGIN_FRAC = 0.1
++#: the ink left over must stand out past the head's oval at least this share of the page's oval width, or there is nothing left of the head to read
++TOUCH_LEFT_MIN_FRAC = 0.3
++#: the left-over ink against the page's own signs of the kind it reads as (their ink, measured where the detector boxed them): height and width shares
++TOUCH_H_MIN_FRAC = 0.8
++TOUCH_H_MAX_FRAC = 1.25
++TOUCH_W_MIN_FRAC = 0.6
++TOUCH_W_MAX_FRAC = 1.4
++#: a flat's ends: its upright stands up at the LEFT (top end centre in the left share), its bowl fills the bottom (bottom end at least this wide)
++TOUCH_FLAT_TOP_C_MAX = 0.4
++TOUCH_FLAT_BOT_W_MIN = 0.6
++
++
++def touching_head_enabled() -> bool:
++    """`OMR_ACCIDENTAL_TOUCHING_HEAD` (ROADMAP 2.599 round 4), default OFF; "1"/"true"/"yes"/"on" turns it on. Needs the 2.285 reader on."""
++    return os.environ.get(TOUCH_ENV, "").strip().lower() in ("1", "true", "yes", "on")
++
++
+ def filled_natural_enabled() -> bool:
+     """`OMR_ACCIDENTAL_FILLED_NATURAL` (ROADMAP 2.599), default OFF; "1"/"true"/"yes"/"on" turns it on. Needs the 2.285 reader on."""
+     return os.environ.get(FILLED_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+@@ -1008,6 +1033,204 @@ def filled_naturals(strokes: Sequence[Any], sp: float, heads: Sequence[Head], bo
+     return out
+ 
+ 
++def page_head_width(strokes: Sequence[Any], masks: Sequence[Any], scale: float, heads: Sequence[Head], sp: float) -> Optional[float]:
++    """ROADMAP 2.599 r4: the page's own notehead oval width, page px: the median ink width of the confident heads whose ink stands ALONE -- one blob the head's
++    box holds whose ink box lies within that box grown by `TOUCH_ALONE_PAD_SP` (no sign, stem or other head fused to it). The box only says where to look;
++    the width is the ink's. None under `TOUCH_HEADS_MIN` such heads. Pure."""
++    ws = []
++    pad = TOUCH_ALONE_PAD_SP * sp
++    for h in heads:
++        if h.conf < REAL_HEAD_CONF:
++            continue
++        hb = h.box
++        mem = [i for i, s in enumerate(strokes) if getattr(s, "kind", None) == "blob" and share_inside(_box(s), hb) >= BOXED_SHARE_MIN]
++        if len(mem) != 1:
++            continue
++        e = ink_extent_sp(strokes, masks, scale, mem, 1.0)
++        if e is None:
++            continue
++        b = e[2]
++        if b[0] >= hb[0] - pad and b[2] <= hb[2] + pad and b[1] >= hb[1] - pad and b[3] <= hb[3] + pad:
++            ws.append(b[2] - b[0])
++    if len(ws) < TOUCH_HEADS_MIN:
++        return None
++    ws.sort()
++    return ws[len(ws) // 2]
++
++
++def page_sign_sizes(strokes: Sequence[Any], masks: Sequence[Any], scale: float, signs: Dict[str, Sequence[Sequence[float]]], sp: float
++                    ) -> Dict[str, Tuple[float, float]]:
++    """ROADMAP 2.599 r4: `{kind: (height, width)}` in spaces, the median ink of the page's own signs of each kind where the detector boxed them (`page_natural_ink`,
++    the box only says where to look); a kind with fewer than `FILLED_REF_MIN` of them is left out. Pure."""
++    out = {}
++    for k, boxes in signs.items():
++        ref = natural_size_of_page(page_natural_ink(strokes, masks, scale, boxes, sp))
++        if ref is not None:
++            out[k] = ref
++    return out
++
++
++def sign_kind_of_ink(ink: Any, sp_px: float, h_sp: float, w_sp: float, sizes: Dict[str, Tuple[float, float]]) -> Tuple[Optional[str], str]:
++    """ROADMAP 2.599 r4: what sign a piece of ink is, from its own shape, each kind sized against the page's own signs of that kind: a natural (Sean 2026-12-17:
++    a squared box, ink up at its left and down at its right, `natural_ends_why`), a sharp (two bars across two uprights, `two_bars_across_two_uprights`), a flat
++    (an upright standing up at its left, a bowl filling its bottom). `(kind, "")` or `(None, why)`; the why names the last kind's refusal. Pure."""
++    def sized(k: str) -> Optional[str]:
++        ref = sizes.get(k)
++        if ref is None:
++            return "no_page_" + k + "_to_size_by"
++        if not (TOUCH_H_MIN_FRAC * ref[0] <= h_sp <= TOUCH_H_MAX_FRAC * ref[0]):
++            return k + "_height"
++        if not (TOUCH_W_MIN_FRAC * ref[1] <= w_sp <= TOUCH_W_MAX_FRAC * ref[1]):
++            return k + "_width"
++        return None
++    ends = block_ends(ink)
++    whys = []
++    why = natural_ends_why(ends) or sized("natural")
++    if why is None:
++        return "natural", ""
++    whys.append(why)
++    why = two_bars_across_two_uprights(ink, sp_px) or sized("sharp")
++    if why is None:
++        return "sharp", ""
++    whys.append("sharp:" + why)
++    if not ends:
++        why = "no_ink_above_or_below"
++    elif ends["top_w"] > FILLED_END_W_MAX_FRAC or ends["top_c"] > TOUCH_FLAT_TOP_C_MAX:
++        why = "flat:no_upright_up_at_its_left"
++    elif ends["bot_w"] < TOUCH_FLAT_BOT_W_MIN:
++        why = "flat:no_bowl_at_its_bottom"
++    else:
++        why = sized("flat")
++    if why is None:
++        return "flat", ""
++    whys.append(why)
++    return None, whys[0]
++
++
++def touching_signs(strokes: Sequence[Any], sp: float, heads: Sequence[Head], boxed: Sequence[Sequence[float]], taken: set, header: Sequence[Sequence[float]],
++                   masks: Sequence[Any], scale: float, count: Any, signs: Dict[str, Sequence[Sequence[float]]], already: Sequence[Dict[str, Any]] = (),
++                   features: Optional[List[Dict[str, Any]]] = None) -> List[Dict[str, Any]]:
++    """A SIGN STANDS TO THE LEFT OF ITS NOTEHEAD AT THE NOTEHEAD'S HEIGHT; WHERE THE TWO TOUCH, THE NOTEHEAD ENDS WHERE ITS OWN OVAL ENDS AND THE INK LEFT OF
++    THAT IS THE SIGN (ROADMAP 2.599 round 4, OURS from Sean's sign rules; switch `TOUCH_ENV`). For every confident notehead whose own ink (a blob its box meets)
++    runs on to the LEFT past where its oval ends -- the oval's right end read from the head's own ink in the head's rows, its width the page's own heads'
++    (`page_head_width`) -- the ink left of the oval (the blob's columns left of the cut, and the pieces the stroke map cut from them, `joined_to`) is read as
++    any other sign: its kind from its own shape (`sign_kind_of_ink`), its size against the page's own signs, and it is this notehead's sign. Written GUESSED.
++    Never: ink inside the head's own oval (the cut stands `TOUCH_CUT_MARGIN_FRAC` of an oval left of it); never a stem, a ledger line or a tie's tip left of the
++    head (a curve or a stem-long upright is never grown into; what is left must be the page's sign size); never where what is left is smaller than a sign;
++    never a second sign for a note that already has one (a sign read on this page, or a detector sign box left of it at its height); never ink an earlier
++    claim holds. The claim names only the pieces cut from the blob, never the blob itself (the head keeps its ink). Pure but for `count` / `features`."""
++    import numpy as np
++    from . import accidental_family as AF
++    out: List[Dict[str, Any]] = []
++    wh = page_head_width(strokes, masks, scale, heads, sp)
++    sizes = page_sign_sizes(strokes, masks, scale, signs, sp)
++    if wh is None:
++        count("touching:no_page_heads_to_size_by")
++        return out
++    sc = float(scale or 1.0)
++    had = [tuple(c.get("head") or ()) for c in already]
++    for h in heads:
++        if h.conf < REAL_HEAD_CONF:
++            continue
++        hx0, hy0, hx1, hy1 = h.box
++        spl = sp
++        hcy = (hy0 + hy1) / 2.0
++        blobs = [i for i, s in enumerate(strokes) if getattr(s, "kind", None) == "blob" and i not in taken
++                 and _box(s)[0] < hx0 + 0.5 * (hx1 - hx0) and _box(s)[2] > hx0 and _box(s)[1] < hy1 and _box(s)[3] > hy0]
++        if not blobs:
++            continue
++        got = _union_ink(masks, blobs)
++        if got is None:
++            continue
++        u, rx0, ry0 = got
++        r0, r1 = max(0, int(round(hy0 * sc)) - ry0), min(u.shape[0], int(round(hy1 * sc)) - ry0)
++        if r1 <= r0:
++            continue
++        cols = np.flatnonzero(u[r0:r1].any(axis=0))
++        if not cols.size:
++            continue
++        right = (rx0 + cols[-1] + 1) / sc                                  # where the oval ends on the right: the head's own ink in its rows
++        left_ink = (rx0 + cols[0]) / sc
++        oval_left = right - wh
++        if oval_left - left_ink < TOUCH_LEFT_MIN_FRAC * wh:
++            continue                                                       # nothing stands out past the oval on the left: a plain head
++        f: Dict[str, Any] = {"head": list(h.box), "head_key": h.key, "oval_w": round(wh, 1), "right": round(right, 1), "left_ink": round(left_ink, 1)}
++        if features is not None:
++            features.append(f)
++
++        def refuse(why: str) -> None:
++            f["why"] = why
++            count("touching:" + why)
++        if any(hd and abs(hd[0] - hx0) < 1 and abs(hd[1] - hy0) < 1 for hd in had):
++            refuse("sign_already_read_for_this_note")
++            continue
++        if any(b[2] <= hx0 + 0.25 * (hx1 - hx0) and b[2] >= hx0 - 3.0 * spl and b[1] < hcy < b[3] for b in boxed):
++            refuse("sign_box_already_left_of_this_note")
++            continue
++        cut = int(np.floor((oval_left - TOUCH_CUT_MARGIN_FRAC * wh) * sc)) - rx0
++        if cut <= 0:
++            refuse("nothing_left_of_the_cut")
++            continue
++        sign = u[:, :cut].copy()
++        # the pieces the stroke map cut from the left-over ink (a sign's uprights or bars across the erased staff lines), never a curve or a stem
++        grow, todo = set(), [j for b in blobs for j, _w in (strokes[b].joined_to or ())]
++        while todo:
++            j = int(todo.pop())
++            if j in grow or j in blobs or not (0 <= j < len(strokes)) or j in taken:
++                continue
++            sj = strokes[j]
++            bj = _box(sj)
++            if getattr(sj, "kind", None) not in ("blob", "vertical", "horizontal") or bj[2] > oval_left:
++                continue
++            if getattr(sj, "kind", None) == "vertical" and float(sj.length_sp or 0.0) >= STACK_STEM_MIN_SP:
++                continue
++            if getattr(sj, "kind", None) == "horizontal" and float(sj.length_sp or 0.0) > HOLLOW_INSIDE_HORIZONTAL_MAX_SP:
++                continue
++            grow.add(j)
++            todo.extend(int(k) for k, _w in (sj.joined_to or ()))
++        whole = np.zeros((u.shape[0] + 0, u.shape[1]), bool)
++        whole[:, :cut] = sign[:, :cut]
++        gx0, gy0 = rx0, ry0
++        if grow:
++            g = _union_ink(masks, sorted(grow))
++            if g is not None:
++                gu, ux0, uy0 = g
++                X0, Y0 = min(gx0, ux0), min(gy0, uy0)
++                X1, Y1 = max(gx0 + whole.shape[1], ux0 + gu.shape[1]), max(gy0 + whole.shape[0], uy0 + gu.shape[0])
++                big = np.zeros((Y1 - Y0, X1 - X0), bool)
++                big[gy0 - Y0:gy0 - Y0 + whole.shape[0], gx0 - X0:gx0 - X0 + whole.shape[1]] |= whole
++                big[uy0 - Y0:uy0 - Y0 + gu.shape[0], ux0 - X0:ux0 - X0 + gu.shape[1]] |= gu
++                whole, gx0, gy0 = big, X0, Y0
++        rows, cs = np.flatnonzero(whole.any(axis=1)), np.flatnonzero(whole.any(axis=0))
++        if not rows.size:
++            refuse("nothing_left_of_the_cut")
++            continue
++        ink = whole[rows[0]:rows[-1] + 1, cs[0]:cs[-1] + 1]
++        box = [(gx0 + cs[0]) / sc, (gy0 + rows[0]) / sc, (gx0 + cs[-1] + 1) / sc, (gy0 + rows[-1] + 1) / sc]
++        h_sp, w_sp = (box[3] - box[1]) / spl, (box[2] - box[0]) / spl
++        f.update(box=[round(v, 1) for v in box], h_sp=round(h_sp, 2), w_sp=round(w_sp, 2), grown=sorted(grow))
++        if left_of_header(box, header):
++            refuse("left_of_the_clef")
++            continue
++        kind, why = sign_kind_of_ink(ink, spl * sc, h_sp, w_sp, sizes)
++        f["kind"] = kind
++        if kind is None:
++            refuse(why)
++            continue
++        anchor = box[1] + (box[3] - box[1]) * (AF.anchor_fraction(kind) or 0.5)
++        dy = abs(anchor - hcy) / spl
++        f["dy_sp"] = round(dy, 2)
++        if dy > FILLED_HEAD_DY_MAX_SP:
++            refuse("sign_not_at_its_heads_height")
++            continue
++        f["why"] = None
++        t = {"why": "sign_left_of_its_head_where_the_oval_ends", "margin": None, "oval_w_px": round(wh, 1), "cut_x": round(oval_left, 1)}
++        c = _cluster(sorted(grow), box, kind, t, h, spl, "touching_head")
++        c["members"] = sorted(grow)
++        out.append(c)
++    return out
++
++
+ def two_bars_across_two_uprights(ink: Any, sp_px: float) -> Optional[str]:
+     """None where `ink` (a boolean array, the candidate sharp's own ink) shows a sharp's skeleton -- two bars, each crossing both uprights, with exactly two thin uprights and
+     paper between them and the uprights standing out past the bars at both ends -- else why not (`one_bar`, `no_bar`, `no_paper_between`, `uprights_do_not_stick_out`). The structure is the convention (a sharp has two bars); the three shares above only narrow.
+@@ -1139,7 +1362,9 @@ def read_page(strokes: Sequence[Any], sp: float, heads: Sequence[Head], boxed: S
+               stroke_staff: Sequence[Optional[Tuple[int, int]]] = (), letter: bool = False,
+               word_rects: Sequence[Sequence[float]] = (), filled_natural: bool = False, naturals: Sequence[Sequence[float]] = (),
+               features: Optional[List[Dict[str, Any]]] = None,
+-              natural_sizes: Optional[Sequence[Tuple[float, float]]] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
++              natural_sizes: Optional[Sequence[Tuple[float, float]]] = None, touching: bool = False,
++              signs: Optional[Dict[str, Sequence[Sequence[float]]]] = None,
++              touch_features: Optional[List[Dict[str, Any]]] = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
+     """The finder over every vertical stroke of the page (module doc). Returns the clusters that pass (each `{members, box, type, why, margin, standing, head,
+     candidates, fam}`) and the refusal-reason counts. Pure: strokes in, dicts out. `header`: the system-start header claims' rectangles (`left_of_the_clef`).
+     `held_by` (ROADMAP 2.288): `{stroke ordinal: owner}` of the ledger's page-stroke claims; where given, a seed stroke the LEDGER holds is counted `claimed_by:<owner>` (the one consult's
+@@ -1225,6 +1450,12 @@ def read_page(strokes: Sequence[Any], sp: float, heads: Sequence[Head], boxed: S
+         found_n = filled_naturals(strokes, sp, heads, boxed, taken_n, header, masks, scale, count, naturals, barlines, stroke_staff, features, natural_sizes)
+         out.extend(found_n)
+         reasons["filled_natural"] = len(found_n)
++    if touching and masks:
++        # ROADMAP 2.599 r4: a sign printed touching its notehead -- the ink left of where the oval ends; never ink an earlier claim or another sign here holds
++        taken_t = set(held_set) | {m for c in out for m in c["members"]}
++        found_t = touching_signs(strokes, sp, heads, boxed, taken_t, header, masks, scale, count, signs or {}, out, touch_features)
++        out.extend(found_t)
++        reasons["touching_head"] = len(found_t)
+     out = fold_twins(out, merge=fused)
+     if masks:
+         kept = []
+@@ -1294,9 +1525,16 @@ def _detector_reads(cells: Sequence[Any], local: Dict[int, Tuple[int, int]], det
+     return heads, boxed, reads
+ 
+ 
+-def _detector_naturals(cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]]) -> List[Tuple[float, float, float, float]]:
+-    """ROADMAP 2.599: the page boxes of the detector's NATURALS (`accidentalNatural`), twins folded: where the page's own naturals are to be measured
+-    (`page_natural_ink`). The box only says where to look."""
++def _detector_signs(cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]]) -> Dict[str, List[Tuple[float, float, float, float]]]:
++    """ROADMAP 2.599 r4: `{natural|sharp|flat: page boxes}` of the detector's signs, twins folded: where the page's own signs are measured. The box only says where to look."""
++    return {"natural": _detector_naturals(cells, local, detections, "accidentalnatural"), "sharp": _detector_naturals(cells, local, detections, "accidentalsharp"),
++            "flat": _detector_naturals(cells, local, detections, "accidentalflat")}
++
++
++def _detector_naturals(cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]], name: str = "accidentalnatural"
++                       ) -> List[Tuple[float, float, float, float]]:
++    """ROADMAP 2.599: the page boxes of the detector's NATURALS (`accidentalNatural`; r4: or the sign `name` names), twins folded: where the page's own naturals are
++    to be measured (`page_natural_ink`). The box only says where to look."""
+     from .record import Subject
+     from .gather import _page_box
+     cell_by_key = {}
+@@ -1312,7 +1550,7 @@ def _detector_naturals(cells: Sequence[Any], local: Dict[int, Tuple[int, int]],
+         if c is None:
+             continue
+         for d in dets:
+-            if str(d.smufl_name).lower() != "accidentalnatural":
++            if str(d.smufl_name).lower() != name:
+                 continue
+             pb = _page_box(c, d)
+             if pb is None:
+@@ -1472,14 +1710,15 @@ def gather_page_accidental_ink(log: Any, pws: Any, cells: Sequence[Any], local:
+                                fused=fused_enabled(), masks=getattr(pm, "masks", None) or (), scale=float(getattr(pm, "scale", 1.0) or 1.0),
+                                barlines=getattr(pm, "barlines", None) or (), stroke_staff=stroke_staves(pm, local),
+                                letter=letter_sharp_enabled() and fused_enabled(), word_rects=word_rects(log, sub),
+-                               filled_natural=filled_natural_enabled(), naturals=_detector_naturals(cells, local, detections) if filled_natural_enabled() else ())
++                               filled_natural=filled_natural_enabled(), naturals=_detector_naturals(cells, local, detections) if filled_natural_enabled() else (),
++                               touching=touching_head_enabled(), signs=_detector_signs(cells, local, detections) if touching_head_enabled() else None)
+     if not file:
+         return found, reasons
+     glyphs = file_own_accidentals(log, found, cells, local)
+     reasons["row_filed"] = sum(1 for g in glyphs if g)
+     for c, g in zip(found, glyphs):
+         x0, y0, x1, y1 = c["box"]
+-        extra = {"fused": c["how"]} if c.get("how") in ("natural_pair", "sharp_pair", "sharp_stack", "letter_sharp", "filled_natural") else {}      # accidental-not-head lane: which thick-ink shape
++        extra = {"fused": c["how"]} if c.get("how") in ("natural_pair", "sharp_pair", "sharp_stack", "letter_sharp", "filled_natural", "touching_head") else {}      # accidental-not-head lane: which thick-ink shape
+         log.observe(sub, Q.CLAIMED_AREA, [x0, y0, x1, y1], reader=READERS.CV_PAGE_ACCIDENTAL_INK, frame=FRAME_PAGE, owner=OWNER, unit=UNIT, standing="READ", source=SOURCE,
+                     how="family_reader_on_unboxed_ink", kind=c["type"], candidates=c["candidates"], page_strokes=list(c["members"]), contested=[], area=[x0, y0, x1, y1],
+                     owner_row=None, owner_glyph=g, w_sp=c["w_sp"], h_sp=c["h_sp"], **extra)

@@ -1,0 +1,2217 @@
+[
+{
+"pop": "C",
+"page": 2,
+"where": "Clarinets bar 18",
+"his": "C#4",
+"kind": "sharp",
+"blocked": []
+},
+{
+"pop": "D_own_unread",
+"page": 4,
+"where": "Bassoon bar 111",
+"his": "Bb3",
+"kind": "flat",
+"blocked": [
+{
+"i": 4000,
+"box": [
+2356,
+2592,
+2367,
+2625
+],
+"why": "solid_only",
+"touches_own_head": false
+}
+]
+},
+{
+"pop": "C",
+"page": 4,
+"where": "Bassoon bar 112",
+"his": "Eb3",
+"kind": "flat",
+"blocked": [
+{
+"i": 4213,
+"box": [
+2500,
+2582,
+2511,
+2605
+],
+"why": "solid_only",
+"touches_own_head": false
+}
+]
+},
+{
+"pop": "C",
+"page": 4,
+"where": "Violin bar 102",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "D_own_unread",
+"page": 6,
+"where": "Clarinet bar 155",
+"his": "B4",
+"kind": "natural",
+"blocked": [
+{
+"i": 2799,
+"box": [
+2104,
+721,
+2119,
+750
+],
+"why": "sign_boxed_as_head",
+"touches_own_head": false
+}
+]
+},
+{
+"pop": "D_own_unread",
+"page": 6,
+"where": "Clarinet bar 157",
+"his": "B4",
+"kind": "natural",
+"blocked": [
+{
+"i": 3622,
+"box": [
+2460,
+692,
+2475,
+728
+],
+"why": "solid_only",
+"touches_own_head": false
+}
+]
+},
+{
+"pop": "D_own_unread",
+"page": 6,
+"where": "Bassoon bar 149",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 6,
+"where": "Bassoon bar 153",
+"his": "F#3",
+"kind": "sharp",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 6,
+"where": "Bassoon bar 155",
+"his": "F#3",
+"kind": "sharp",
+"blocked": [
+{
+"i": 2835,
+"box": [
+2121,
+841,
+2133,
+878
+],
+"why": "solid_only",
+"touches_own_head": false
+}
+]
+},
+{
+"pop": "C",
+"page": 6,
+"where": "Violin bar 155",
+"his": "F#4",
+"kind": "sharp",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 6,
+"where": "Flute bar 169",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 6,
+"where": "Oboe bar 169",
+"his": "F#5",
+"kind": "sharp",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 6,
+"where": "Clarinet bar 168",
+"his": "G#4",
+"kind": "sharp",
+"blocked": [
+{
+"i": 3119,
+"box": [
+2242,
+2305,
+2256,
+2330
+],
+"why": "solid_only",
+"touches_own_head": false
+},
+{
+"i": 3120,
+"box": [
+2242,
+2330,
+2256,
+2352
+],
+"why": "sign_boxed_as_head",
+"touches_own_head": false
+},
+{
+"i": 3148,
+"box": [
+2258,
+2293,
+2269,
+2333
+],
+"why": "solid_only",
+"touches_own_head": false
+}
+]
+},
+{
+"pop": "D_own_unread",
+"page": 6,
+"where": "Clarinet bar 170",
+"his": "B4",
+"kind": "natural",
+"blocked": [
+{
+"i": 3756,
+"box": [
+2499,
+2304,
+2514,
+2322
+],
+"why": "solid_only",
+"touches_own_head": false
+}
+]
+},
+{
+"pop": "D_own_unread",
+"page": 6,
+"where": "Bassoon bar 160",
+"his": "A2",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 6,
+"where": "Bassoon bar 169",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "D_own_unread",
+"page": 6,
+"where": "Bassoon bar 170",
+"his": "F#3",
+"kind": "sharp",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 6,
+"where": "Violin bar 158",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 6,
+"where": "Violin bar 168",
+"his": "A4",
+"kind": "natural",
+"blocked": [
+{
+"i": 3336,
+"box": [
+2294,
+3214,
+2299,
+3235
+],
+"why": "sign_boxed_as_head",
+"touches_own_head": false
+},
+{
+"i": 3365,
+"box": [
+2300,
+3213,
+2303,
+3235
+],
+"why": "sign_boxed_as_head",
+"touches_own_head": false
+}
+]
+},
+{
+"pop": "D_own_unread",
+"page": 6,
+"where": "Violin bar 168",
+"his": "F#5",
+"kind": "sharp",
+"blocked": []
+},
+{
+"pop": "D_own_unread",
+"page": 6,
+"where": "Violin bar 170",
+"his": "F#5",
+"kind": "sharp",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 6,
+"where": "Viola bar 163",
+"his": "F#3",
+"kind": "sharp",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 6,
+"where": "Cello bar 163",
+"his": "F#3",
+"kind": "sharp",
+"blocked": [
+{
+"i": 1733,
+"box": [
+1448,
+3426,
+1470,
+3464
+],
+"why": "solid_only",
+"touches_own_head": false
+}
+]
+},
+{
+"pop": "C",
+"page": 8,
+"where": "Clarinet bar 211",
+"his": "Db5",
+"kind": "flat",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 8,
+"where": "Clarinet bar 213",
+"his": "Eb5",
+"kind": "flat",
+"blocked": []
+},
+{
+"pop": "D_own_unread",
+"page": 8,
+"where": "Clarinet bar 217",
+"his": "B4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "D_own_unread",
+"page": 8,
+"where": "Clarinet bar 219",
+"his": "B4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "D_own_unread",
+"page": 8,
+"where": "Clarinet bar 221",
+"his": "B4",
+"kind": "natural",
+"blocked": [
+{
+"i": 3011,
+"box": [
+1885,
+731,
+1898,
+767
+],
+"why": "solid_only",
+"touches_own_head": false
+}
+]
+},
+{
+"pop": "D_own_unread",
+"page": 8,
+"where": "Bassoon bar 221",
+"his": "F#4",
+"kind": "sharp",
+"blocked": []
+},
+{
+"pop": "D_own_unread",
+"page": 8,
+"where": "Bassoon bar 223",
+"his": "F#4",
+"kind": "sharp",
+"blocked": []
+},
+{
+"pop": "D_own_unread",
+"page": 8,
+"where": "Bassoon bar 227",
+"his": "F#4",
+"kind": "sharp",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 8,
+"where": "Violin bar 206",
+"his": "Gb4",
+"kind": "flat",
+"blocked": []
+},
+{
+"pop": "D_own_unread",
+"page": 8,
+"where": "Violin bar 220",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 8,
+"where": "Viola bar 218",
+"his": "F#3",
+"kind": "sharp",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 8,
+"where": "Cello bar 220",
+"his": "F#2",
+"kind": "sharp",
+"blocked": []
+},
+{
+"pop": "D_own_unread",
+"page": 8,
+"where": "Bassoon bar 239",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 8,
+"where": "Violin bar 232",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "D_own_unread",
+"page": 9,
+"where": "Bassoon bar 261",
+"his": "B2",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 10,
+"where": "Oboe bar 283",
+"his": "E5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 10,
+"where": "Clarinet bar 275",
+"his": "C#5",
+"kind": "sharp",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 10,
+"where": "Clarinet bar 283",
+"his": "F#4",
+"kind": "sharp",
+"blocked": []
+},
+{
+"pop": "D_own_unread",
+"page": 10,
+"where": "Bassoon bar 282",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 10,
+"where": "Bassoon bar 285",
+"his": "E3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 10,
+"where": "Violin bar 279",
+"his": "B4",
+"kind": "natural",
+"blocked": [
+{
+"i": 1837,
+"box": [
+1282,
+1439,
+1289,
+1457
+],
+"why": "sign_boxed_as_head",
+"touches_own_head": false
+},
+{
+"i": 1857,
+"box": [
+1289,
+1436,
+1301,
+1438
+],
+"why": "sign_boxed_as_head",
+"touches_own_head": false
+}
+]
+},
+{
+"pop": "C",
+"page": 10,
+"where": "Flute bar 298",
+"his": "F#6",
+"kind": "sharp",
+"blocked": []
+},
+{
+"pop": "D_own_unread",
+"page": 10,
+"where": "Oboe bar 296",
+"his": "F#5",
+"kind": "sharp",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 10,
+"where": "Oboe bar 297",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 10,
+"where": "Clarinet bar 298",
+"his": "G#4",
+"kind": "sharp",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 10,
+"where": "Clarinet bar 302",
+"his": "C#5",
+"kind": "sharp",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 10,
+"where": "Bassoon bar 293",
+"his": "B2",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "C",
+"page": 10,
+"where": "Cello bar 297",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "D_own_unread",
+"page": 10,
+"where": "Cello bar 299",
+"his": "A2",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Flutes bar 21",
+"his": "B5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Bassoons bar 18",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Bassoons bar 18",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Bassoons bar 18",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Bassoons bar 18",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Violin I bar 21",
+"his": "B4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Violin II bar 27",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Violin II bar 31",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Cello & Bass bar 18",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Cello & Bass bar 18",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Cello & Bass bar 18",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Cello & Bass bar 18",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Flutes bar 43",
+"his": "B5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Oboes bar 39",
+"his": "E5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Bassoons bar 38",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Bassoons bar 41",
+"his": "E3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Violin I bar 39",
+"his": "E5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Violin I bar 39",
+"his": "E5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Violin I bar 43",
+"his": "B5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Violin I bar 43",
+"his": "B5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Violin I bar 48",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Violin II bar 41",
+"his": "E4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Violin II bar 41",
+"his": "E4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Violin II bar 41",
+"his": "E4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Violin II bar 48",
+"his": "B4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 2,
+"where": "Viola bar 38",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 4,
+"where": "Oboe bar 88",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 4,
+"where": "Oboe bar 92",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 4,
+"where": "Oboe bar 92",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 4,
+"where": "Oboe bar 93",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 4,
+"where": "Oboe bar 93",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 4,
+"where": "Bassoon bar 84",
+"his": "A2",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 4,
+"where": "Bassoon bar 90",
+"his": "C3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 4,
+"where": "Bassoon bar 90",
+"his": "D4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 4,
+"where": "Violin bar 93",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 4,
+"where": "Violin bar 93",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 4,
+"where": "Contrabass bar 90",
+"his": "C4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 4,
+"where": "Contrabass bar 90",
+"his": "C4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 4,
+"where": "Contrabass bar 90",
+"his": "C4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 4,
+"where": "Clarinet bar 101",
+"his": "B5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 4,
+"where": "Clarinet bar 101",
+"his": "B5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 4,
+"where": "Clarinet bar 102",
+"his": "C6",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 4,
+"where": "Clarinet bar 102",
+"his": "C6",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 4,
+"where": "Violin bar 101",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 4,
+"where": "Violin bar 101",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 4,
+"where": "Violin bar 101",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 4,
+"where": "Violin bar 101",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Flute bar 155",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Flute bar 157",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Bassoon bar 147",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Bassoon bar 155",
+"his": "A3",
+"kind": "natural",
+"blocked": [
+{
+"i": 3045,
+"box": [
+2199,
+866,
+2222,
+884
+],
+"why": "sign_boxed_as_head",
+"touches_own_head": false
+},
+{
+"i": 3057,
+"box": [
+2204,
+823,
+2220,
+846
+],
+"why": "sign_boxed_as_head",
+"touches_own_head": false
+}
+]
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Violin bar 151",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Violin bar 151",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Violin bar 154",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Violin bar 156",
+"his": "A5",
+"kind": "natural",
+"blocked": [
+{
+"i": 3460,
+"box": [
+2359,
+1290,
+2377,
+1313
+],
+"why": "sign_boxed_as_head",
+"touches_own_head": false
+}
+]
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Viola bar 145",
+"his": "F4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Contrabass bar 152",
+"his": "A2",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Flute bar 159",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Flute bar 161",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Flute bar 163",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Flute bar 168",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Flute bar 170",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Oboe bar 167",
+"his": "A5",
+"kind": "natural",
+"blocked": [
+{
+"i": 2943,
+"box": [
+2158,
+2110,
+2162,
+2116
+],
+"why": "sign_boxed_as_head",
+"touches_own_head": true
+}
+]
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Clarinet bar 159",
+"his": "B4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Bassoon bar 159",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Bassoon bar 161",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Bassoon bar 161",
+"his": "A2",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Bassoon bar 162",
+"his": "A2",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Bassoon bar 163",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Bassoon bar 163",
+"his": "A2",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Violin bar 158",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Violin bar 160",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Violin bar 162",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Violin bar 160",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Violin bar 162",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Viola bar 158",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Cello bar 162",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Cello bar 162",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Cello bar 162",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Contrabass bar 160",
+"his": "A2",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Contrabass bar 161",
+"his": "A2",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 6,
+"where": "Contrabass bar 162",
+"his": "A2",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Flute bar 208",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Flute bar 221",
+"his": "D6",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Oboe bar 208",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Oboe bar 217",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Oboe bar 219",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Oboe bar 221",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Oboe bar 223",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Oboe bar 225",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Oboe bar 227",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Bassoon bar 215",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Bassoon bar 217",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Bassoon bar 219",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Bassoon bar 221",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Bassoon bar 223",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Bassoon bar 225",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Bassoon bar 227",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Violin bar 207",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Violin bar 222",
+"his": "D4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Violin bar 207",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Violin bar 216",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Violin bar 222",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Violin bar 224",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Violin bar 226",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Viola bar 222",
+"his": "D3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Flute bar 229",
+"his": "B5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Flute bar 231",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Oboe bar 229",
+"his": "B5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Oboe bar 231",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Oboe bar 231",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Clarinet bar 231",
+"his": "B4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Bassoon bar 231",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Bassoon bar 233",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Bassoon bar 235",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Bassoon bar 237",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Violin bar 229",
+"his": "B4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Violin bar 231",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Violin bar 228",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Violin bar 229",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Violin bar 231",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Cello bar 229",
+"his": "B2",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Cello bar 231",
+"his": "A2",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Cello bar 240",
+"his": "B2",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Contrabass bar 231",
+"his": "A2",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Contrabass bar 234",
+"his": "B2",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Contrabass bar 236",
+"his": "B2",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 8,
+"where": "Contrabass bar 240",
+"his": "B2",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 9,
+"where": "Bassoon bar 258",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 9,
+"where": "Bassoon bar 261",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 9,
+"where": "Viola bar 258",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 9,
+"where": "Viola bar 260",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 9,
+"where": "Contrabass bar 258",
+"his": "B2",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 9,
+"where": "Contrabass bar 260",
+"his": "B2",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 9,
+"where": "Flute bar 268",
+"his": "B5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 9,
+"where": "Oboe bar 265",
+"his": "B4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 9,
+"where": "Bassoon bar 263",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 9,
+"where": "Violin bar 265",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 9,
+"where": "Violin bar 268",
+"his": "B4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 9,
+"where": "Violin bar 271",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 9,
+"where": "Viola bar 263",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 9,
+"where": "Viola bar 265",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 9,
+"where": "Viola bar 265",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Flute bar 287",
+"his": "B5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Oboe bar 275",
+"his": "B5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 275",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 276",
+"his": "B4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 276",
+"his": "B4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 283",
+"his": "E5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 283",
+"his": "E5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 287",
+"his": "B5",
+"kind": "natural",
+"blocked": [
+{
+"i": 4297,
+"box": [
+2493,
+1367,
+2512,
+1388
+],
+"why": "sign_boxed_as_head",
+"touches_own_head": false
+}
+]
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 287",
+"his": "B5",
+"kind": "natural",
+"blocked": [
+{
+"i": 4297,
+"box": [
+2493,
+1367,
+2512,
+1388
+],
+"why": "sign_boxed_as_head",
+"touches_own_head": false
+}
+]
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 275",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 285",
+"his": "E4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 285",
+"his": "E4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 285",
+"his": "E4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Viola bar 275",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Viola bar 282",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Cello bar 275",
+"his": "B2",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Oboe bar 296",
+"his": "A5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Bassoon bar 302",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 292",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 293",
+"his": "B5",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 295",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 297",
+"his": "A5",
+"kind": "natural",
+"blocked": [
+{
+"i": 3031,
+"box": [
+1912,
+3061,
+1933,
+3083
+],
+"why": "sign_boxed_as_head",
+"touches_own_head": false
+}
+]
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 297",
+"his": "A5",
+"kind": "natural",
+"blocked": [
+{
+"i": 3031,
+"box": [
+1912,
+3061,
+1933,
+3083
+],
+"why": "sign_boxed_as_head",
+"touches_own_head": false
+}
+]
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 297",
+"his": "A5",
+"kind": "natural",
+"blocked": [
+{
+"i": 3031,
+"box": [
+1912,
+3061,
+1933,
+3083
+],
+"why": "sign_boxed_as_head",
+"touches_own_head": false
+}
+]
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 299",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 299",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 293",
+"his": "B4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 294",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 295",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 297",
+"his": "A5",
+"kind": "natural",
+"blocked": [
+{
+"i": 3031,
+"box": [
+1912,
+3061,
+1933,
+3083
+],
+"why": "sign_boxed_as_head",
+"touches_own_head": false
+}
+]
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 297",
+"his": "A5",
+"kind": "natural",
+"blocked": [
+{
+"i": 3031,
+"box": [
+1912,
+3061,
+1933,
+3083
+],
+"why": "sign_boxed_as_head",
+"touches_own_head": false
+}
+]
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 297",
+"his": "A5",
+"kind": "natural",
+"blocked": [
+{
+"i": 3031,
+"box": [
+1912,
+3061,
+1933,
+3083
+],
+"why": "sign_boxed_as_head",
+"touches_own_head": false
+}
+]
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 299",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 299",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Violin bar 300",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Viola bar 297",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Viola bar 297",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Viola bar 297",
+"his": "A4",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Viola bar 299",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Viola bar 299",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Viola bar 299",
+"his": "A3",
+"kind": "natural",
+"blocked": []
+},
+{
+"pop": "kept",
+"page": 10,
+"where": "Viola bar 302",
+"his": "B3",
+"kind": "natural",
+"blocked": []
+}
+]

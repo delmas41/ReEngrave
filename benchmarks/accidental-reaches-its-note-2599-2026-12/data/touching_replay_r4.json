@@ -1,0 +1,100 @@
+{
+ "litolff_p2": {
+  "gained": 0,
+  "lost": 0,
+  "looked": 62,
+  "reasons": {
+   "touching:ink_above_not_left_of_ink_below": 29,
+   "touching:top_not_one_thin_upright": 30,
+   "touching:sign_box_already_left_of_this_note": 1,
+   "touching:bottom_not_one_thin_upright": 2,
+   "touching_head": 0
+  },
+  "oval_w_px": 17.0
+ },
+ "litolff_p4": {
+  "gained": 0,
+  "lost": 0,
+  "looked": 167,
+  "reasons": {
+   "touching:top_not_one_thin_upright": 73,
+   "touching:sign_box_already_left_of_this_note": 15,
+   "touching:bottom_not_one_thin_upright": 20,
+   "touching:ink_above_not_left_of_ink_below": 56,
+   "touching:sign_already_read_for_this_note": 3,
+   "touching_head": 0
+  },
+  "oval_w_px": 16.0
+ },
+ "litolff_p6": {
+  "gained": 0,
+  "lost": 0,
+  "looked": 120,
+  "reasons": {
+   "touching:ink_above_not_left_of_ink_below": 33,
+   "touching:bottom_not_one_thin_upright": 20,
+   "touching:sign_box_already_left_of_this_note": 20,
+   "touching:top_not_one_thin_upright": 40,
+   "touching:sign_already_read_for_this_note": 5,
+   "touching:no_ink_above_or_below": 1,
+   "touching:natural_height": 1,
+   "touching_head": 0
+  },
+  "oval_w_px": 16.0
+ },
+ "litolff_p8": {
+  "gained": 0,
+  "lost": 0,
+  "looked": 70,
+  "reasons": {
+   "touching:sign_box_already_left_of_this_note": 23,
+   "touching:top_not_one_thin_upright": 23,
+   "touching:bottom_not_one_thin_upright": 14,
+   "touching:ink_above_not_left_of_ink_below": 8,
+   "touching:sign_already_read_for_this_note": 2,
+   "touching_head": 0
+  },
+  "oval_w_px": 15.0
+ },
+ "litolff_p9": {
+  "gained": 0,
+  "lost": 0,
+  "looked": 43,
+  "reasons": {
+   "touching:top_not_one_thin_upright": 18,
+   "touching:bottom_not_one_thin_upright": 3,
+   "touching:ink_above_not_left_of_ink_below": 18,
+   "touching:sign_box_already_left_of_this_note": 3,
+   "touching:sign_already_read_for_this_note": 1,
+   "touching_head": 0
+  },
+  "oval_w_px": 16.0
+ },
+ "litolff_p10": {
+  "gained": 0,
+  "lost": 0,
+  "looked": 83,
+  "reasons": {
+   "touching:ink_above_not_left_of_ink_below": 39,
+   "touching:sign_box_already_left_of_this_note": 7,
+   "touching:top_not_one_thin_upright": 27,
+   "touching:bottom_not_one_thin_upright": 9,
+   "touching:sign_not_at_its_heads_height": 1,
+   "touching_head": 0
+  },
+  "oval_w_px": 17.0
+ },
+ "brahms_p4": {
+  "gained": 0,
+  "lost": 0,
+  "looked": 20,
+  "reasons": {
+   "touching:sign_box_already_left_of_this_note": 12,
+   "touching:bottom_not_one_thin_upright": 5,
+   "touching:ink_above_not_left_of_ink_below": 1,
+   "touching:top_not_one_thin_upright": 2,
+   "touching_head": 0
+  },
+  "oval_w_px": 32.65625
+ }
+}
