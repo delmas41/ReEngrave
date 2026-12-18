@@ -531,7 +531,7 @@ class TestAloneRead(Base):
         info, sym = L.resolve_shared_off("litolff", FLAGS, self.sample, "T", self.out, dict(
             check_pages={"litolff": 2}, repo=self.repo.p, root=self.root, main_ref="main", read_check=lambda *a: self.named({"P1": "Horn"})), dict(self.env))
         self.assertFalse(info["used"])      # a different alone read still fails
-        self.assertIn("Horn vs Staff", info["refused"][0])
+        self.assertIn("Staff p0-s0-0 vs Horn", info["refused"][0])
 
     def test_real_litolff_p2_alone_against_its_saved_alone_read(self):
         (self.work / "litolff.off.symbols.json").write_text(json.dumps(fixture("litolff_p2_base.json")))
