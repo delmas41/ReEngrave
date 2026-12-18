@@ -2042,9 +2042,44 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
     with the flag ON the head's place read from its ink is filed BESIDE it as `Q.NOTEHEAD_STAFF_POSITION_INK` (read only by
     `head_place_ink.INK_READERS`: the pitch and the tie/slur kind), and `Q.NOTEHEAD_STAFF_POSITION` is filed exactly as with the flag OFF."""
     from . import head_place_ink as _hpi
+    # r12: the place every reader shares first, so the ink pass can hand a head no reading of its ink fits back EXACTLY that place
+    _notehead_positions(log, cells, local, detections, pws, place_on=False, ink_pass=False, file_other=True)
     if _hpi.enabled():
         _notehead_positions(log, cells, local, detections, pws, place_on=True, ink_pass=True, file_other=False)
-    _notehead_positions(log, cells, local, detections, pws, place_on=False, ink_pass=False, file_other=True)
+
+
+def _ink_place_as_today(log: Log, g: Any, got: Optional[Dict[str, Any]], box_pos: float) -> bool:
+    """2.593 r12, the never, on the ink pass: True (and the place filed as today, `_place_as_today`) where no reading of this head's own ink
+    fits -- it could not be measured, it is outside the staff, or the ink only bounds it (`bound`) -- so its ink chooses no step. False where a
+    reading passed (`step`) or two readings fit (a narrowing written blue): the ink pass files those itself."""
+    from . import head_place_ink as _hpi
+    if not _hpi.NO_READING_WRITES_AS_TODAY:
+        return False
+    if got is not None and (got.get("step") is not None or (not got.get("bound") and len(got.get("candidates") or ()) >= 2)):
+        return False
+    why = (_hpi.NO_READING_WORDS if got is not None else
+           (_hpi.NOT_MEASURABLE_WORDS if -1.5 < box_pos < 9.5 else "outside the staff: placed as every reader places it"))
+    _place_as_today(log, g, why, got)
+    return True
+
+
+def _place_as_today(log: Log, g: Any, why: str, got: Optional[Dict[str, Any]]) -> None:
+    """2.593 r12 (the never, `head_place_ink.NO_READING_WRITES_AS_TODAY`): no reading of this head's own ink fits, so its ink chooses no step.
+    The ink place is filed as the very row every other reader reads (`Q.NOTEHEAD_STAFF_POSITION`, filed first: same value, same detail, so
+    the head is written as today), with the refusal, the steps the ink allowed and how close each came riding on it. Where that place was
+    itself refused, the ink place is refused for the same reason."""
+    rows = log.rows(Q.NOTEHEAD_STAFF_POSITION, g)
+    ref = {"head_place_refused": why, "head_place_ink_margin": (got or {}).get("margin")}
+    if got and got.get("candidates"):
+        ref["head_place_ink_steps"] = [int(v) for v in got["candidates"]]
+    if rows:
+        r = rows[-1]
+        _file_place(log, True, g, r.value, reader=r.reader, frame=r.frame, **dict(r.detail or {}, **ref))
+        return
+    refs = log.refusals(Q.NOTEHEAD_STAFF_POSITION, g)
+    if refs:
+        a = refs[-1]
+        _refuse_place(log, True, g, reader=a.reader, frame=a.frame, reason=a.reason, **dict(a.detail or {}, **ref))
 
 
 def _file_place(log: Log, ink_pass: bool, sub: Any, value: float, **kw: Any) -> None:
@@ -2164,6 +2199,8 @@ def _notehead_positions(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[i
             box_pos = pos_float
             g = R.glyph(sub.page, sub.system, sub.staff, sub.cell, gi)
             got = placed.get(gi)
+            if ink_pass and _ink_place_as_today(log, g, got, box_pos):
+                continue
             if got is not None and got.get("step") is not None:
                 # 2.593: the ink placed it; the detector's own reading rides on the row
                 extra_p = {"head_place_from_ink": int(got["step"]), "detector_position_float": round(float(box_pos), 3),

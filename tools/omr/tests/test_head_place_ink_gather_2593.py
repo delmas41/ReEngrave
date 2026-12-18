@@ -79,6 +79,12 @@ class NoInStaffPositionFromTheBoxCentre(unittest.TestCase):
             if "head_place_from_ink" in d:
                 self.assertEqual(rows[-1].value, float(d["head_place_from_ink"]), f"{name} head {gi}")
                 seen["ink"] += 1
+            elif "head_place_refused" in d:
+                # r12, the never: no reading of this head's ink fits -- the place every reader reads, exactly (main's today)
+                main = log.rows(Q.NOTEHEAD_STAFF_POSITION, g)
+                self.assertTrue(main, f"{name} head {gi}"); self.assertEqual(rows[-1].value, main[-1].value, f"{name} head {gi}")
+                self.assertNotIn("head_place_candidates", d)
+                seen["unread"] += 1
             elif "head_place_candidates" in d:
                 self.assertEqual(rows[-1].value, float(d["head_place_candidates"][0]), f"{name} head {gi}")
                 self.assertGreaterEqual(len(d["head_place_candidates"]), 1 if d.get("head_place_bound") else 2)
@@ -115,7 +121,8 @@ class NoInStaffPositionFromTheBoxCentre(unittest.TestCase):
                 self.assertIn(truth, steps, f"{name} head {gi}")
 
     def test_a_box_over_blank_paper_inside_the_staff_is_unread(self):
-        # a box on the crop's own blank staff (no head ink there): the box centre would read a space; the ink reads nothing
+        # a box on the crop's own blank staff (no head ink there): the ink reads nothing. r12, the never: its ink chooses no step, and the
+        # head is written as today (the place every reader reads), the refusal riding on the row -- never a step from the ink
         img, meta = _page("in_space_stays")
         L = meta["staff_lines"]; sp = meta["sp"]
         y0, y1 = (L[1] + L[2]) / 2.0 - 0.5 * sp, (L[1] + L[2]) / 2.0 + 0.5 * sp
@@ -126,8 +133,11 @@ class NoInStaffPositionFromTheBoxCentre(unittest.TestCase):
         self.assertLess((img[int(y0):int(y1), x:x + w] == 0).mean(), 0.3)
         log, _m, seen = self._check("in_space_stays", extra_boxes=[("noteheadBlack", blank)])
         gi = len(meta["heads"])
-        self.assertFalse(log.rows(Q.NOTEHEAD_STAFF_POSITION_INK, R.glyph(0, 0, 0, 0, gi)))
-        self.assertEqual(log.refusals(Q.NOTEHEAD_STAFF_POSITION_INK, R.glyph(0, 0, 0, 0, gi))[-1].reason, ABSTAIN.HEAD_PLACE_NO_READING)
+        g = R.glyph(0, 0, 0, 0, gi)
+        ink, main = log.rows(Q.NOTEHEAD_STAFF_POSITION_INK, g), log.rows(Q.NOTEHEAD_STAFF_POSITION, g)
+        self.assertEqual([r.value for r in ink], [main[-1].value])
+        self.assertEqual(ink[-1].detail["head_place_refused"], H.NO_READING_WORDS)
+        self.assertNotIn("head_place_candidates", ink[-1].detail)
 
     def test_control_flag_off_is_todays_box_centre(self):
         img, meta = _page("clarinets49")
@@ -171,6 +181,7 @@ class TheSeamR10(unittest.TestCase):
 
 class NoFallbackAnywhere(unittest.TestCase):
     def test_no_page_raster_means_unread_not_the_box_centre(self):
+        # r12, the never: a head whose ink cannot be measured is written as today (the place every reader reads), saying why
         img, meta = _page("in_space_stays")
         c = MeasureCell(page_index=0, system_index=0, staff_index=0, measure_index=0, image=img, image_no_staff=img,
                         bbox_page_px=(0, 0, img.shape[1], img.shape[0]), staff_line_ys_canonical=list(meta["staff_lines"]), upscale_factor=1.0)
@@ -178,9 +189,10 @@ class NoFallbackAnywhere(unittest.TestCase):
         with mock.patch.dict(os.environ, ON):
             gather.gather_notehead_positions(log, [c], {0: (0, 0)}, {R.cell(0, 0, 0, 0).to_key(): [_det(h["cls"], h["box"]) for h in meta["heads"]]}, pws=None)
         g = R.glyph(0, 0, 0, 0, 0)
-        self.assertFalse(log.rows(Q.NOTEHEAD_STAFF_POSITION_INK, g))
-        ab = log.refusals(Q.NOTEHEAD_STAFF_POSITION_INK, g)[-1]
-        self.assertEqual(ab.reason, ABSTAIN.HEAD_PLACE_NO_READING); self.assertIsNone(ab.detail["head_place_margin"])   # not measurable: no margin
+        ink, main = log.rows(Q.NOTEHEAD_STAFF_POSITION_INK, g), log.rows(Q.NOTEHEAD_STAFF_POSITION, g)
+        self.assertEqual([r.value for r in ink], [main[-1].value])
+        self.assertEqual(ink[-1].detail["head_place_refused"], H.NOT_MEASURABLE_WORDS)
+        self.assertIsNone(ink[-1].detail["head_place_ink_margin"])   # not measurable: no margin
 
     def test_the_stacked_pair_rule_never_moves_a_head_the_ink_placed(self):
         # read 1 route: an ink-placed LOWER head of a stacked pair could be moved a step by 2.516's pair rule afterwards
@@ -240,12 +252,12 @@ class ArcClaimSetAside(unittest.TestCase):
             H.EDGE_JOINED = False                               # the measure alone would read the mark under the head as its ink
             g = R.glyph(0, 0, 0, 0, 0)
             bare = _gather(img, meta, dets, ON)
-            # the control fails where it should: no reading passes -- r4: the note is kept GUESSED (blue) on the steps its own ink covers,
-            # never read plain
+            # the control fails where it should: no reading passes -- r12, the never: the head is written as today, the steps its own
+            # ink covers riding on the row (never chosen by the ink)
             br = bare.rows(Q.NOTEHEAD_STAFF_POSITION_INK, g)
             self.assertTrue(br); bd = br[-1].detail or {}
-            self.assertNotIn("head_place_from_ink", bd); self.assertTrue(bd.get("head_place_bound"))
-            self.assertIn(meta["truth"][0], bd["head_place_candidates"])
+            self.assertNotIn("head_place_from_ink", bd); self.assertEqual(bd.get("head_place_refused"), H.NO_READING_WORDS)
+            self.assertIn(meta["truth"][0], bd["head_place_ink_steps"])
             log = Log()
             log.observe(R.glyph(0, 0, 0, 0, 99), Q.SYSTEM_ARC, "slur", reader=R.READERS.CV_SYSTEM_ARC, frame="page", score=None, trace=trace)
             got = _gather(img, meta, dets, ON, log=log)

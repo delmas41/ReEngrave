@@ -44,6 +44,14 @@ BOX_ONE_HEAD_MAX_SPACES = 2.5
 #: r11: a box taller than that is looked through WHOLE for its head's step (a head is at least half a space inside its box's edges): the box
 #: says where to look, the ink which step (Litolff p8 Clarinets bar 24: head + stem boxed, the middle-window read B4 under a C5 head)
 TALL_BOX_WHOLE_WINDOW = True
+#: r12 (the never): where no reading of a head's own ink fits, that ink does not choose the step -- never the centre of whatever ink is in the
+#: window. The ink place is then filed EXACTLY as the place every other reader reads (`Q.NOTEHEAD_STAFF_POSITION`, main's today: same step,
+#: same colour), and the row carries the refusal, the steps the ink allowed and how close each came. Not the finished fix for those heads
+#: (they still answer from the box, as today); they are one situation on the loss ledger. Litolff truth pages, r11: the ink-centre order put
+#: 11 of his right notes wrong and 4 wrong ones right, the box's step 11 right of the 19 that moved.
+NO_READING_WRITES_AS_TODAY = True
+NO_READING_WORDS = "no reading of this head's ink fits"
+NOT_MEASURABLE_WORDS = "this head's ink could not be measured"
 #: a hollow head's hole cut by its staff line is at most this tall, the line included; two holes in the spaces either side of one line
 #: measure more (Litolff judged: one hole across its line q95 0.95 / max 0.98 sp; two holes either side q05 1.12, min 0.69 -- the cut-off
 #: decides only where the hole is ALSO checked against the reading, so the overlap below 1.0 can only refuse, never misplace)
