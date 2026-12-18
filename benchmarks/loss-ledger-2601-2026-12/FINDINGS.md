@@ -312,3 +312,21 @@ choose from; add those verdicts to the lean read before the next shared reading 
   26 Litolff slash rows hang on a missing note (note losses).
 - Gate: line 1 fails for both (the hairpin rows are at least five inks; the slash rows cannot be counted by a stage never
   saved). NO LANE. What would settle both: `tremolo_binding` and `wedge_anchor` detail kept in the lean read.
+
+## Round 4 (2026-12-18; `lane-2.601-r4` 966d6aa18; the agent's numbers, from a one-page proof of Brahms p1 with the new verdicts kept): the saved read keeps `wedge_anchor` and `tremolo_binding`; the ledger names a hairpin's stage from them
+
+- Added to the lean read: `wedge_anchor` (under `mark_reading`), `tremolo_binding` (under `slash`, its per-stem list kept whole);
+  cost about 1.4% of a lean read. `direction_word` was ALREADY kept with its strings and its `no_ink` / `no_reading`
+  abstentions -- Probe G's "the saved reading holds no text-reader output" was wrong; what is not kept is the string a REFUSED
+  reading spelled (the ledger now says `missing: refused_reading` on those 15 rows).
+- Brahms p1's 21 lost hairpins with the verdicts present: 10 never read in his bar (6 of them have a wedge of the OTHER kind in
+  the bar, 3 none, 1 a candidate refused below threshold); 4 read and the anchoring abstained (`tip_unbound` -- two candidate
+  note columns at the tip; `inside_a_word` -- wholly inside an unread word candidate's box; not looked at on the print);
+  3 anchored and not written; the rest hang on note losses. Of the 3: two have an END NOTE that is not written
+  (`wedge_anchor_note_not_written`, `export._place_wedges`) -- writing them would need a note we never read, a guess; one
+  (Flute 18) starts on bar 17's last note, so it is written one bar early -- the tail-crossing-the-barline question owed to Sean.
+  Counted both ways on p1: 62 decided anchors, 59 with both ends written (the scorer's 59 right), 3 with an end unwritten.
+  NO WIRING GAP IN EXPORT for hairpins. (A first count of "six anchored, not written" was the ledger picking the first same-kind
+  wedge of a bar holding several; fixed in the same round, by count and rank.)
+- On the shared baseline 6937ae882 (which lacks the new verdicts) the hairpin and slash rows now say `cannot tell ... missing:
+  wedge_anchor` / `missing: tremolo_binding` instead of a stage guessed by nearness; the next saved reading will carry them.
