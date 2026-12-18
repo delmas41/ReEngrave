@@ -6,6 +6,8 @@
 # Marks beyond p1: piu-f@t (the printed "piu f"), pesante@t, accent@t (a > over the note), clef-tenor@t / clef-bass@t,
 # tr@t (timpani trill), '*' after a half note = one slash on the stem (measured tremolo, Vln II and Vla bar 70).
 # 6/8 throughout (3 quarters); dotted-quarter chords are written /4.
+# Vl I 67-68 (2026-12-17, mine from the print): two arcs leave each chord, from B4 and G5 only, into the next
+# chord of B4+G5; D4 and G3 are not tied.
 
 
 [0 Flute]   # system 0, staff 0
@@ -134,8 +136,8 @@
 64: E5/4 D#5/8 En5/4.~  {slur-stop@1 slur-start@1.5}
 65: E5/4 D#5/8 En5/4.~  {slur-stop@1 slur-start@1.5}
 66: E5/4 D#5/8 F#5/4.~  {slur-stop@1 accent@1.5}
-67: F#5/4. D4+B4+G5/4.~  {accent@1.5}   ? Vl I 67-68: only B4+G5 tied, not D4/G3; one tied chord ok? Choices: ok / lower notes untied
-68: B4+G5/4. G3+D4+Bn4+G5/4.~  {ff@1.5 accent@1.5}
+67: F#5/4. D4+B4~+G5~/4.  {accent@1.5}
+68: B4+G5/4. G3+D4+Bn4~+G5~/4.  {ff@1.5 accent@1.5}
 69: B4+G5/4.~ B4+G5/8. Fn5/16 Eb5/16 D5/16  {slur-start@2.25 slur-stop@2.75}
 
 [10 2. Violin]   # system 0, staff 10
