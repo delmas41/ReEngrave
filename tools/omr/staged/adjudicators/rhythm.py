@@ -1222,7 +1222,7 @@ def _right_of_within_reach(dot_box, head_box):
 
 
 def _dots_boxed_as_heads(ev: Evidence, cell, mine, head_box, heads, space,
-                         foreign_keys, marks, max_above, max_below):
+                         foreign_keys, marks, max_above, max_below, refused=None):
     """ROADMAP 2.151: the dot-shaped boxes the notehead gate refused that are
     THIS head's augmentation dots (their `Q.GLYPH_BOX` rows).
 
@@ -1276,6 +1276,13 @@ def _dots_boxed_as_heads(ev: Evidence, cell, mine, head_box, heads, space,
             if sc < best_score:
                 best_score, best = sc, hk
         if best == mine:
+            # ROADMAP 2.598 r2 (`OMR_DOT_NEVER_ANOTHER_MARKS_INK`, built OFF): ink already read as another mark -- a rest, a tie or slur, a word or
+            # letter, a notehead -- is never also a note's dot. Never refuse a dot because a box lies over it: the ink itself must be the other mark's.
+            other = _aug_join.dot_is_another_marks_ink(ev, box_row, ev.subject)
+            if other is not None:
+                if refused is not None:
+                    refused.append({**other, "reason_word": _aug_join.DOT_OTHER_MARKS_INK_REASON})
+                continue
             out.append(box_row)
     return out
 
@@ -1569,7 +1576,7 @@ def _dot_page_context(ev: Evidence, cell, dot_box_row, dot_box, space, boxes):
             "neighbour_heads": neighbour}
 
 
-def _attached_dots(ev: Evidence, cell, head_box, space, raw=False):
+def _attached_dots(ev: Evidence, cell, head_box, space, raw=False, refused=None):
     """The augmentation dots belonging to THIS notehead.
 
     ⚠️ `Q.AUG_DOT` had the same fault as `Q.FLAG` -- 157 rows on a three-page
@@ -1735,11 +1742,18 @@ def _attached_dots(ev: Evidence, cell, head_box, space, raw=False):
             if score < best_score:
                 best_score, best = score, key
         if best == mine or (best is not None and best in twins_of_mine):
+            # ROADMAP 2.598 r2 (`OMR_DOT_NEVER_ANOTHER_MARKS_INK`, built OFF): ink already read as another mark -- a rest, a tie or slur, a word or
+            # letter, a notehead -- is never also a note's dot. Never refuse a dot because a box lies over it: the ink itself must be the other mark's.
+            other = _aug_join.dot_is_another_marks_ink(ev, box_row, ev.subject)
+            if other is not None:
+                if refused is not None:
+                    refused.append({**other, "reason_word": _aug_join.DOT_OTHER_MARKS_INK_REASON})
+                continue
             out.append(d)
     if marks:
         out.extend(_dots_boxed_as_heads(ev, cell, mine, head_box, heads, space,
                                         foreign_keys, marks, max_above,
-                                        max_below))
+                                        max_below, refused))
     # ⚠️ ROADMAP 2.127 (`OMR_AUG_DOT_JOIN`): ONE PHYSICAL DOT BOXED TWICE IS
     # ONE DOT. Brahms 317803 `0/0/11/0/15` and `0/0/11/0/24` are two detector
     # boxes on the same upper dot of a chord of seconds (page boxes 2 px
@@ -4498,6 +4512,8 @@ def stem_reach_equivalent(ev: Evidence, stroke_rows=None, mask=None):
            Q.HEAD_INK,
            # ROADMAP 2.359 (flag `OMR_MISSED_DOT_TWO_WITNESSES`, default ON): the unread round mark in the dot place, off the page stroke map.
            Q.PAGE_STROKE, Q.CLAIMED_AREA,
+           # ROADMAP 2.598 r2 (flag `OMR_DOT_NEVER_ANOTHER_MARKS_INK`, built OFF): a dot box ADJUDICATE decided is an eighth rest's knob is never a dot.
+           Q.NOTEHEAD_IS_AN_EIGHTH_REST,
            # ROADMAP 2.372 (flag `OMR_REST_VALUE_BY_INK_HEIGHT`): the edition the rest-height bands were measured on.
            Q.DOCUMENT_IDENTITY,
            # ROADMAP 2.402 (flag `OMR_BEAMS_READ_ON_THE_PAGE`): the beams each stem end carries, read once on the page from the band ink.
@@ -4929,7 +4945,8 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
     space = float(space_row[-1].value) if space_row else None
     if space_row:
         used.append(space_row[-1].id)
-    dots = _attached_dots(ev, cell, head_box, space)
+    dots_refused: List[Dict[str, Any]] = []        # ROADMAP 2.598 r2: dots set aside because their ink is another mark's (switch OFF: stays empty)
+    dots = _attached_dots(ev, cell, head_box, space, refused=dots_refused)
     n_dots = len(dots)
     used.extend(r.id for r in dots)
     # ROADMAP 2.406: dots that named this head and were set aside because they do not stand side by side (a chord's stacked dots)
@@ -4969,6 +4986,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
               **({"flag_on_ink_stem": True} if flag_on_ink_stem else {}),
               "dots_attached": n_dots,
               **({"dots_not_side_by_side": dots_not_side_by_side} if dots_not_side_by_side > 0 else {}),
+              **({"dots_refused_another_marks_ink": dots_refused} if dots_refused else {}),
               "staff_space": space,
               "levels_certain": certain, "levels_possible": possible,
               # ⚠️ ROADMAP 2.12e. Read AFTER `flag_levels` is fixed, so the
