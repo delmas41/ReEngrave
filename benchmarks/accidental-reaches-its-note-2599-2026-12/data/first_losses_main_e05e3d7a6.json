@@ -1,0 +1,6911 @@
+{
+"_what": "Litolff pp 2,4,6,8,9,10: the 123 first errors the bar-truth scorer labels 'note: accidental only' on main e05e3d7a6's shared OFF reading (manager's script over `bar_truth score --json`), each with the manager's pre-check from the exported file's hosts; and the notes Sean scores RIGHT that carry a sign we read (the other side). Labels are the scorer's and unchecked on the print.",
+"baseline": "/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/sample-baselines/e05e3d7a6cd116eb18c65f8e4aa6bbb99849cbda/litolff/",
+"lost": [
+{
+"page": 2,
+"system": 0,
+"staff": 1,
+"cell": 4,
+"where": "Oboes bar 21",
+"beat": 0.0,
+"his": "B4",
+"ours": "Bb4",
+"seen": "marked",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 2,
+"system": 0,
+"staff": 2,
+"cell": 1,
+"where": "Clarinets bar 18",
+"beat": 1.0,
+"his": "C#4",
+"ours": "C4",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/2/0/2/1/3",
+[
+705.2,
+742.34,
+731.1875,
+762.6575
+]
+]
+],
+"signs": []
+},
+{
+"page": 2,
+"system": 0,
+"staff": 2,
+"cell": 4,
+"where": "Clarinets bar 21",
+"beat": 0.0,
+"his": "C#4",
+"ours": "C4",
+"seen": "blue",
+"precheck": "a sign read on this pitch in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/2/0/2/4/1",
+[
+999.475,
+745.175,
+1021.9975,
+765.1775
+]
+]
+],
+"signs": [
+[
+"glyph/2/0/2/4/1",
+"C4",
+[
+"natural"
+],
+[
+999.475,
+745.175,
+1021.9975,
+765.1775
+]
+]
+]
+},
+{
+"page": 2,
+"system": 0,
+"staff": 8,
+"cell": 4,
+"where": "Violin II bar 21",
+"beat": 0.0,
+"his": "B4",
+"ours": "Bb4",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 2,
+"system": 0,
+"staff": 10,
+"cell": 1,
+"where": "Cello & Bass bar 18",
+"beat": 0.5,
+"his": "B2",
+"ours": "Bb2",
+"seen": "blue",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 4,
+"system": 0,
+"staff": 2,
+"cell": 6,
+"where": "Clarinet bar 89",
+"beat": 0.0,
+"his": "B4",
+"ours": "Bb4",
+"seen": "marked",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 4,
+"system": 0,
+"staff": 2,
+"cell": 7,
+"where": "Clarinet bar 90",
+"beat": 0.0,
+"his": "B4",
+"ours": "Bb4",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 4,
+"system": 0,
+"staff": 2,
+"cell": 9,
+"where": "Clarinet bar 92",
+"beat": 0.0,
+"his": "B4",
+"ours": "Bb4",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 4,
+"system": 0,
+"staff": 2,
+"cell": 10,
+"where": "Clarinet bar 93",
+"beat": 0.0,
+"his": "B4",
+"ours": "Bb4",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 4,
+"system": 0,
+"staff": 6,
+"cell": 9,
+"where": "Violin bar 92",
+"beat": 0.0,
+"his": "Gb5",
+"ours": "G5",
+"seen": "hidden",
+"precheck": "a sign read on this pitch in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/4/0/6/9/2",
+[
+1739.7275,
+1306.49,
+1760.675,
+1325.705
+]
+]
+],
+"signs": [
+[
+"glyph/4/0/6/9/2",
+"G5",
+[
+"natural"
+],
+[
+1739.7275,
+1306.49,
+1760.675,
+1325.705
+]
+]
+]
+},
+{
+"page": 4,
+"system": 0,
+"staff": 8,
+"cell": 1,
+"where": "Viola bar 84",
+"beat": 0.5,
+"his": "A3",
+"ours": "Ab3",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 4,
+"system": 0,
+"staff": 8,
+"cell": 2,
+"where": "Viola bar 85",
+"beat": 0.0,
+"his": "A3",
+"ours": "Ab3",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 4,
+"system": 0,
+"staff": 8,
+"cell": 5,
+"where": "Viola bar 88",
+"beat": 0.5,
+"his": "Cb4",
+"ours": "C4",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/4/0/8/5/5",
+[
+1226.68,
+1634.48,
+1248.44,
+1655.44
+]
+],
+[
+"glyph/4/0/8/5/3",
+[
+1250.84,
+1634.48,
+1274.52,
+1654.8
+]
+],
+[
+"glyph/4/0/8/5/4",
+[
+1281.72,
+1633.68,
+1305.72,
+1655.28
+]
+]
+],
+"signs": []
+},
+{
+"page": 4,
+"system": 0,
+"staff": 10,
+"cell": 1,
+"where": "Contrabass bar 84",
+"beat": 0.5,
+"his": "A3",
+"ours": "Ab3",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 4,
+"system": 0,
+"staff": 10,
+"cell": 2,
+"where": "Contrabass bar 85",
+"beat": 0.0,
+"his": "A3",
+"ours": "Ab3",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 4,
+"system": 1,
+"staff": 2,
+"cell": 3,
+"where": "Clarinet bar 101",
+"beat": 0.5,
+"his": "B4",
+"ours": "Bb4",
+"seen": "marked",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 4,
+"system": 1,
+"staff": 2,
+"cell": 4,
+"where": "Clarinet bar 102",
+"beat": 0.5,
+"his": "B4",
+"ours": "Bb4",
+"seen": "hidden",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 4,
+"system": 1,
+"staff": 3,
+"cell": 13,
+"where": "Bassoon bar 111",
+"beat": 0.5,
+"his": "Bb3",
+"ours": "B3",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/4/1/3/13/1",
+[
+2379.64,
+2565.7775,
+2401.69,
+2585.9375
+]
+],
+[
+"glyph/4/1/3/13/5",
+[
+2407.2025,
+2565.62,
+2428.465,
+2584.6775
+]
+],
+[
+"glyph/4/1/3/13/6",
+[
+2433.82,
+2565.305,
+2455.555,
+2586.8825
+]
+],
+[
+"glyph/4/1/3/13/5",
+[
+2407.2025,
+2565.62,
+2428.465,
+2584.6775
+]
+],
+[
+"glyph/4/1/3/13/6",
+[
+2433.82,
+2565.305,
+2455.555,
+2586.8825
+]
+]
+],
+"signs": []
+},
+{
+"page": 4,
+"system": 1,
+"staff": 3,
+"cell": 14,
+"where": "Bassoon bar 112",
+"beat": 0.5,
+"his": "Eb3",
+"ours": "E3",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/4/1/3/14/11",
+[
+2531.74,
+2599.64,
+2555.8375,
+2620.43
+]
+],
+[
+"glyph/4/1/3/14/5",
+[
+2558.3575,
+2599.4825,
+2582.14,
+2621.8475
+]
+],
+[
+"glyph/4/1/3/14/14",
+[
+2583.715,
+2600.27,
+2605.2925,
+2619.17
+]
+],
+[
+"glyph/4/1/3/14/11",
+[
+2531.74,
+2599.64,
+2555.8375,
+2620.43
+]
+]
+],
+"signs": []
+},
+{
+"page": 4,
+"system": 1,
+"staff": 8,
+"cell": 4,
+"where": "Violin bar 102",
+"beat": 0.5,
+"his": "A4",
+"ours": "Ab4",
+"seen": "marked",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 0,
+"staff": 1,
+"cell": 8,
+"where": "Oboe bar 153",
+"beat": 1.5,
+"his": "A5",
+"ours": "Ab5",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 0,
+"staff": 1,
+"cell": 10,
+"where": "Oboe bar 155",
+"beat": 1.5,
+"his": "A5",
+"ours": "Ab5",
+"seen": "blue",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 0,
+"staff": 2,
+"cell": 8,
+"where": "Clarinet bar 153",
+"beat": 1.5,
+"his": "B4",
+"ours": "Bb4",
+"seen": "hidden",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 0,
+"staff": 2,
+"cell": 10,
+"where": "Clarinet bar 155",
+"beat": 0.0,
+"his": "B4",
+"ours": "Bb4",
+"seen": "hidden",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 0,
+"staff": 2,
+"cell": 12,
+"where": "Clarinet bar 157",
+"beat": 0.0,
+"his": "B4",
+"ours": "Bb4",
+"seen": "blue",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 0,
+"staff": 3,
+"cell": 4,
+"where": "Bassoon bar 149",
+"beat": 0.0,
+"his": "B3",
+"ours": "Bb3",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 0,
+"staff": 3,
+"cell": 8,
+"where": "Bassoon bar 153",
+"beat": 0.0,
+"his": "A3",
+"ours": "Ab3",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 0,
+"staff": 3,
+"cell": 8,
+"where": "Bassoon bar 153",
+"beat": 0.5,
+"his": "F#3",
+"ours": "F3",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/6/0/3/8/7",
+[
+1828.4675,
+866.8475,
+1851.305,
+889.0550000000001
+]
+],
+[
+"glyph/6/0/3/8/6",
+[
+1854.77,
+866.2175,
+1878.395,
+889.0550000000001
+]
+]
+],
+"signs": []
+},
+{
+"page": 6,
+"system": 0,
+"staff": 3,
+"cell": 10,
+"where": "Bassoon bar 155",
+"beat": 0.0,
+"his": "F#3",
+"ours": "F3",
+"seen": "hidden",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [
+[
+"glyph/6/0/3/10/10",
+[
+2139.745,
+859.6025,
+2162.8975,
+885.59
+]
+],
+[
+"glyph/6/0/3/10/2",
+[
+2167.6225,
+864.6425,
+2191.2475,
+885.4325
+]
+],
+[
+"glyph/6/0/3/10/6",
+[
+2198.1775,
+863.225,
+2221.015,
+884.1725
+]
+]
+],
+"signs": []
+},
+{
+"page": 6,
+"system": 0,
+"staff": 3,
+"cell": 10,
+"where": "Bassoon bar 155",
+"beat": 0.0,
+"his": "A3",
+"ours": "Ab3",
+"seen": "hidden",
+"precheck": "a sign read on this pitch in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/6/0/3/10/3",
+[
+2237.8675,
+849.6800000000001,
+2262.28,
+869.6825
+]
+]
+],
+"signs": [
+[
+"glyph/6/0/3/10/3",
+"A3",
+[
+"natural"
+],
+[
+2237.8675,
+849.6800000000001,
+2262.28,
+869.6825
+]
+]
+]
+},
+{
+"page": 6,
+"system": 0,
+"staff": 5,
+"cell": 0,
+"where": "Violin bar 145",
+"beat": 0.0,
+"his": "B4",
+"ours": "Bb4",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 0,
+"staff": 6,
+"cell": 10,
+"where": "Violin bar 155",
+"beat": 0.0,
+"his": "F#4",
+"ours": "F4",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/6/0/6/10/3",
+[
+2147.305,
+1356.155,
+2171.0875,
+1374.425
+]
+]
+],
+"signs": []
+},
+{
+"page": 6,
+"system": 0,
+"staff": 6,
+"cell": 12,
+"where": "Violin bar 157",
+"beat": 0.0,
+"his": "F#5",
+"ours": "F5",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/6/0/6/12/5",
+[
+2455.01,
+1286.225,
+2477.5325,
+1327.49
+]
+],
+[
+"glyph/6/0/6/12/3",
+[
+2483.675,
+1298.0375,
+2507.4575,
+1321.3475
+]
+]
+],
+"signs": []
+},
+{
+"page": 6,
+"system": 0,
+"staff": 8,
+"cell": 7,
+"where": "Cello bar 152",
+"beat": 0.0,
+"his": "A3",
+"ours": "Ab3",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 0,
+"cell": 11,
+"where": "Flute bar 169",
+"beat": 0.0,
+"his": "A5",
+"ours": "Ab5",
+"seen": "marked",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 1,
+"cell": 11,
+"where": "Oboe bar 169",
+"beat": 0.0,
+"his": "F#5",
+"ours": "F5",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/6/1/1/11/3",
+[
+2438.38,
+2125.545,
+2465.815,
+2144.145
+]
+]
+],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 1,
+"cell": 11,
+"where": "Oboe bar 169",
+"beat": 0.0,
+"his": "A5",
+"ours": "Ab5",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 1,
+"cell": 12,
+"where": "Oboe bar 170",
+"beat": 0.0,
+"his": "A5",
+"ours": "Ab5",
+"seen": "blue",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 2,
+"cell": 3,
+"where": "Clarinet bar 161",
+"beat": 1.0,
+"his": "B4",
+"ours": "Bb4",
+"seen": "hidden",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 2,
+"cell": 5,
+"where": "Clarinet bar 163",
+"beat": 0.5,
+"his": "B4",
+"ours": "Bb4",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 2,
+"cell": 10,
+"where": "Clarinet bar 168",
+"beat": 0.0,
+"his": "G#4",
+"ours": "G4",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/6/1/2/10/11",
+[
+2272.0675,
+2315.9575,
+2299.0,
+2335.015
+]
+]
+],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 2,
+"cell": 11,
+"where": "Clarinet bar 169",
+"beat": 0.0,
+"his": "G#4",
+"ours": "G4",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/6/1/2/11/4",
+[
+2442.02,
+2320.0525,
+2468.9525,
+2338.0075
+]
+]
+],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 2,
+"cell": 11,
+"where": "Clarinet bar 169",
+"beat": 0.0,
+"his": "B4",
+"ours": "Bb4",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 2,
+"cell": 12,
+"where": "Clarinet bar 170",
+"beat": 0.0,
+"his": "G#4",
+"ours": "G4",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/6/1/2/12/0",
+[
+2535.4625,
+2316.9025,
+2557.67,
+2340.8425
+]
+]
+],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 2,
+"cell": 12,
+"where": "Clarinet bar 170",
+"beat": 0.0,
+"his": "B4",
+"ours": "Bb4",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 3,
+"cell": 2,
+"where": "Bassoon bar 160",
+"beat": 0.0,
+"his": "A2",
+"ours": "Ab2",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 3,
+"cell": 9,
+"where": "Bassoon bar 167",
+"beat": 1.0,
+"his": "A3",
+"ours": "Ab3",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 3,
+"cell": 11,
+"where": "Bassoon bar 169",
+"beat": 0.0,
+"his": "A3",
+"ours": "Ab3",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 3,
+"cell": 12,
+"where": "Bassoon bar 170",
+"beat": 0.0,
+"his": "F#3",
+"ours": "F3",
+"seen": "hidden",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [
+[
+"glyph/6/1/3/12/2",
+[
+2535.81,
+2440.58,
+2560.92,
+2466.0
+]
+]
+],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 3,
+"cell": 12,
+"where": "Bassoon bar 170",
+"beat": 0.0,
+"his": "A3",
+"ours": "Ab3",
+"seen": "blue",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 8,
+"cell": 0,
+"where": "Violin bar 158",
+"beat": 1.5,
+"his": "A4",
+"ours": "Ab4",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 8,
+"cell": 10,
+"where": "Violin bar 168",
+"beat": 0.5,
+"his": "A4",
+"ours": "Ab4",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 8,
+"cell": 10,
+"where": "Violin bar 168",
+"beat": 0.5,
+"his": "F#5",
+"ours": "F5",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/6/1/8/10/3",
+[
+2322.01,
+3173.4925,
+2344.4275,
+3194.8425
+]
+],
+[
+"glyph/6/1/8/10/0",
+[
+2351.7475,
+3173.645,
+2375.2325,
+3195.1475
+]
+],
+[
+"glyph/6/1/8/10/2",
+[
+2379.96,
+3173.645,
+2402.835,
+3195.4525
+]
+]
+],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 8,
+"cell": 12,
+"where": "Violin bar 170",
+"beat": 0.0,
+"his": "F#5",
+"ours": "F5",
+"seen": "marked",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [
+[
+"glyph/6/1/8/12/1",
+[
+2543.9,
+3176.8475,
+2567.8425,
+3199.875
+]
+]
+],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 9,
+"cell": 4,
+"where": "Viola bar 162",
+"beat": 0.0,
+"his": "A3",
+"ours": "Ab3",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 9,
+"cell": 5,
+"where": "Viola bar 163",
+"beat": 0.0,
+"his": "F#3",
+"ours": "F3",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/6/1/9/5/2",
+[
+1470.36,
+3356.015,
+1492.5675,
+3377.435
+]
+],
+[
+"glyph/6/1/9/5/1",
+[
+1514.9325,
+3356.4875,
+1538.085,
+3378.2225
+]
+],
+[
+"glyph/6/1/9/5/0",
+[
+1543.9125,
+3356.015,
+1568.01,
+3377.75
+]
+]
+],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 9,
+"cell": 8,
+"where": "Viola bar 166",
+"beat": 1.5,
+"his": "A3",
+"ours": "Ab3",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 10,
+"cell": 0,
+"where": "Cello bar 158",
+"beat": 1.5,
+"his": "A3",
+"ours": "Ab3",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 10,
+"cell": 5,
+"where": "Cello bar 163",
+"beat": 1.0,
+"his": "F#3",
+"ours": "F3",
+"seen": "marked",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/6/1/10/5/2",
+[
+1472.0925,
+3433.6375,
+1496.19,
+3456.79
+]
+],
+[
+"glyph/6/1/10/5/0",
+[
+1513.2,
+3433.9525,
+1536.9825,
+3456.0025
+]
+],
+[
+"glyph/6/1/10/5/1",
+[
+1544.7,
+3434.74,
+1568.325,
+3456.475
+]
+]
+],
+"signs": []
+},
+{
+"page": 6,
+"system": 1,
+"staff": 10,
+"cell": 8,
+"where": "Cello bar 166",
+"beat": 1.5,
+"his": "A3",
+"ours": "Ab3",
+"seen": "blue",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 8,
+"system": 0,
+"staff": 2,
+"cell": 5,
+"where": "Clarinet bar 211",
+"beat": 0.0,
+"his": "Db5",
+"ours": "D5",
+"seen": "marked",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/8/0/2/5/0",
+[
+947.365,
+726.34,
+974.455,
+753.9025
+]
+]
+],
+"signs": []
+},
+{
+"page": 8,
+"system": 0,
+"staff": 2,
+"cell": 7,
+"where": "Clarinet bar 213",
+"beat": 0.0,
+"his": "Eb5",
+"ours": "E5",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/8/0/2/7/2",
+[
+1120.83,
+716.26,
+1147.605,
+739.0975
+]
+]
+],
+"signs": []
+},
+{
+"page": 8,
+"system": 0,
+"staff": 2,
+"cell": 9,
+"where": "Clarinet bar 215",
+"beat": 0.0,
+"his": "B4",
+"ours": "Bb4",
+"seen": "hidden",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 8,
+"system": 0,
+"staff": 2,
+"cell": 11,
+"where": "Clarinet bar 217",
+"beat": 0.0,
+"his": "B4",
+"ours": "Bb4",
+"seen": "blue",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 8,
+"system": 0,
+"staff": 2,
+"cell": 13,
+"where": "Clarinet bar 219",
+"beat": 0.0,
+"his": "B4",
+"ours": "Bb4",
+"seen": "hidden",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 8,
+"system": 0,
+"staff": 2,
+"cell": 15,
+"where": "Clarinet bar 221",
+"beat": 0.0,
+"his": "B4",
+"ours": "Bb4",
+"seen": "blue",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 8,
+"system": 0,
+"staff": 2,
+"cell": 15,
+"where": "Clarinet bar 221",
+"beat": 0.0,
+"his": "Eb5",
+"ours": "E5",
+"seen": "hidden",
+"precheck": "a sign read on this pitch in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/8/0/2/15/7",
+[
+1916.21,
+710.59,
+1938.89,
+726.34
+]
+]
+],
+"signs": [
+[
+"glyph/8/0/2/15/7",
+"E5",
+[
+"natural"
+],
+[
+1916.21,
+710.59,
+1938.89,
+726.34
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 2,
+"cell": 19,
+"where": "Clarinet bar 225",
+"beat": 0.0,
+"his": "B4",
+"ours": "Bb4",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 8,
+"system": 0,
+"staff": 3,
+"cell": 15,
+"where": "Bassoon bar 221",
+"beat": 0.0,
+"his": "F#4",
+"ours": "F4",
+"seen": "blue",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [
+[
+"glyph/8/0/3/15/9",
+[
+1918.415,
+848.25,
+1939.9925,
+864.0
+]
+]
+],
+"signs": []
+},
+{
+"page": 8,
+"system": 0,
+"staff": 3,
+"cell": 17,
+"where": "Bassoon bar 223",
+"beat": 0.0,
+"his": "F#4",
+"ours": "F4",
+"seen": "hidden",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [
+[
+"glyph/8/0/3/17/6",
+[
+2102.895,
+839.745,
+2131.0875,
+863.8425
+]
+]
+],
+"signs": []
+},
+{
+"page": 8,
+"system": 0,
+"staff": 3,
+"cell": 21,
+"where": "Bassoon bar 227",
+"beat": 0.0,
+"his": "F#4",
+"ours": "F4",
+"seen": "hidden",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [
+[
+"glyph/8/0/3/21/3",
+[
+2549.2575,
+841.635,
+2577.6075,
+863.685
+]
+]
+],
+"signs": []
+},
+{
+"page": 8,
+"system": 0,
+"staff": 5,
+"cell": 0,
+"where": "Violin bar 206",
+"beat": 0.0,
+"his": "Gb4",
+"ours": "G4",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/8/0/5/0/6",
+[
+516.895,
+1223.4775,
+541.78,
+1249.9375
+]
+]
+],
+"signs": []
+},
+{
+"page": 8,
+"system": 0,
+"staff": 6,
+"cell": 14,
+"where": "Violin bar 220",
+"beat": 0.0,
+"his": "A3",
+"ours": "Ab3",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 8,
+"system": 0,
+"staff": 7,
+"cell": 12,
+"where": "Viola bar 218",
+"beat": 0.0,
+"his": "F#3",
+"ours": "F3",
+"seen": "marked",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/8/0/7/12/4",
+[
+1620.2875,
+1533.345,
+1646.59,
+1555.71
+]
+]
+],
+"signs": []
+},
+{
+"page": 8,
+"system": 0,
+"staff": 8,
+"cell": 14,
+"where": "Cello bar 220",
+"beat": 0.0,
+"his": "F#2",
+"ours": "F2",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/8/0/8/14/2",
+[
+1820.6025,
+1677.685,
+1845.645,
+1698.3175
+]
+]
+],
+"signs": []
+},
+{
+"page": 8,
+"system": 1,
+"staff": 1,
+"cell": 1,
+"where": "Oboe bar 229",
+"beat": 0.0,
+"his": "B4",
+"ours": "Bb4",
+"seen": "blue",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 8,
+"system": 1,
+"staff": 3,
+"cell": 3,
+"where": "Bassoon bar 231",
+"beat": 0.0,
+"his": "A2",
+"ours": "Ab2",
+"seen": "blue",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 8,
+"system": 1,
+"staff": 3,
+"cell": 4,
+"where": "Bassoon bar 232",
+"beat": 0.0,
+"his": "A2",
+"ours": "Ab2",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 8,
+"system": 1,
+"staff": 3,
+"cell": 11,
+"where": "Bassoon bar 239",
+"beat": 0.0,
+"his": "B3",
+"ours": "Bb3",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 8,
+"system": 1,
+"staff": 6,
+"cell": 4,
+"where": "Violin bar 232",
+"beat": 0.0,
+"his": "A4",
+"ours": "Ab4",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 8,
+"system": 1,
+"staff": 7,
+"cell": 4,
+"where": "Violin bar 232",
+"beat": 0.0,
+"his": "A3",
+"ours": "Ab3",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 8,
+"system": 1,
+"staff": 9,
+"cell": 6,
+"where": "Cello bar 234",
+"beat": 0.0,
+"his": "B2",
+"ours": "Bb2",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 8,
+"system": 1,
+"staff": 9,
+"cell": 8,
+"where": "Cello bar 236",
+"beat": 0.0,
+"his": "B2",
+"ours": "Bb2",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 8,
+"system": 1,
+"staff": 10,
+"cell": 1,
+"where": "Contrabass bar 229",
+"beat": 0.0,
+"his": "B2",
+"ours": "Bb2",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 8,
+"system": 1,
+"staff": 10,
+"cell": 10,
+"where": "Contrabass bar 238",
+"beat": 0.0,
+"his": "B2",
+"ours": "Bb2",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 9,
+"system": 0,
+"staff": 3,
+"cell": 12,
+"where": "Bassoon bar 259",
+"beat": 0.0,
+"his": "B2",
+"ours": "Bb2",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 9,
+"system": 0,
+"staff": 3,
+"cell": 13,
+"where": "Bassoon bar 260",
+"beat": 0.0,
+"his": "B2",
+"ours": "Bb2",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 9,
+"system": 0,
+"staff": 3,
+"cell": 14,
+"where": "Bassoon bar 261",
+"beat": 0.0,
+"his": "B2",
+"ours": "Bb2",
+"seen": "hidden",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 9,
+"system": 0,
+"staff": 10,
+"cell": 11,
+"where": "Cello bar 258",
+"beat": 0.0,
+"his": "B2",
+"ours": "Bb2",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 9,
+"system": 0,
+"staff": 10,
+"cell": 13,
+"where": "Cello bar 260",
+"beat": 0.0,
+"his": "B2",
+"ours": "Bb2",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 9,
+"system": 1,
+"staff": 6,
+"cell": 6,
+"where": "Violin bar 268",
+"beat": 0.0,
+"his": "B4",
+"ours": "Bb4",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 9,
+"system": 1,
+"staff": 9,
+"cell": 1,
+"where": "Cello bar 263",
+"beat": 0.0,
+"his": "B2",
+"ours": "Bb2",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 10,
+"system": 0,
+"staff": 1,
+"cell": 9,
+"where": "Oboe bar 283",
+"beat": 0.0,
+"his": "E5",
+"ours": "Eb5",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 10,
+"system": 0,
+"staff": 2,
+"cell": 1,
+"where": "Clarinet bar 275",
+"beat": 0.0,
+"his": "C#5",
+"ours": "C5",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/10/0/2/1/5",
+[
+672.995,
+730.9475,
+698.9825,
+753.9425
+]
+]
+],
+"signs": []
+},
+{
+"page": 10,
+"system": 0,
+"staff": 2,
+"cell": 2,
+"where": "Clarinet bar 276",
+"beat": 0.0,
+"his": "C#5",
+"ours": "C5",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/10/0/2/2/5",
+[
+823.285,
+729.845,
+851.005,
+753.6275
+]
+]
+],
+"signs": []
+},
+{
+"page": 10,
+"system": 0,
+"staff": 2,
+"cell": 9,
+"where": "Clarinet bar 283",
+"beat": 0.0,
+"his": "F#4",
+"ours": "F4",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/10/0/2/9/7",
+[
+1892.2625,
+755.36,
+1914.47,
+775.3625
+]
+]
+],
+"signs": []
+},
+{
+"page": 10,
+"system": 0,
+"staff": 3,
+"cell": 8,
+"where": "Bassoon bar 282",
+"beat": 0.0,
+"his": "B3",
+"ours": "Bb3",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 10,
+"system": 0,
+"staff": 3,
+"cell": 11,
+"where": "Bassoon bar 285",
+"beat": 0.0,
+"his": "E3",
+"ours": "Eb3",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 10,
+"system": 0,
+"staff": 7,
+"cell": 5,
+"where": "Violin bar 279",
+"beat": 0.5,
+"his": "B4",
+"ours": "Bb4",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 0,
+"cell": 10,
+"where": "Flute bar 298",
+"beat": 0.0,
+"his": "F#6",
+"ours": "F6",
+"seen": "marked",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/10/1/0/10/1",
+[
+2059.575,
+2027.33,
+2086.08,
+2050.115
+]
+]
+],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 1,
+"cell": 8,
+"where": "Oboe bar 296",
+"beat": 0.0,
+"his": "F#5",
+"ours": "F5",
+"seen": "blue",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [
+[
+"glyph/10/1/1/8/13",
+[
+1742.375,
+2241.125,
+1767.89,
+2256.875
+]
+]
+],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 1,
+"cell": 9,
+"where": "Oboe bar 297",
+"beat": 0.0,
+"his": "F#5",
+"ours": "F5",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/10/1/1/9/10",
+[
+1903.01,
+2235.9275,
+1926.95,
+2259.8675
+]
+]
+],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 1,
+"cell": 9,
+"where": "Oboe bar 297",
+"beat": 0.0,
+"his": "A5",
+"ours": "Ab5",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 1,
+"cell": 10,
+"where": "Oboe bar 298",
+"beat": 0.0,
+"his": "F#5",
+"ours": "F5",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/10/1/1/10/9",
+[
+2062.35,
+2241.125,
+2086.92,
+2256.875
+]
+]
+],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 1,
+"cell": 10,
+"where": "Oboe bar 298",
+"beat": 0.0,
+"his": "A5",
+"ours": "Ab5",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 1,
+"cell": 11,
+"where": "Oboe bar 299",
+"beat": 0.0,
+"his": "F#5",
+"ours": "F5",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/10/1/1/11/7",
+[
+2193.4975,
+2241.125,
+2218.0675,
+2256.875
+]
+]
+],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 1,
+"cell": 11,
+"where": "Oboe bar 299",
+"beat": 0.0,
+"his": "A5",
+"ours": "Ab5",
+"seen": "marked",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 1,
+"cell": 12,
+"where": "Oboe bar 300",
+"beat": 0.0,
+"his": "A5",
+"ours": "Ab5",
+"seen": "blue",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 2,
+"cell": 9,
+"where": "Clarinet bar 297",
+"beat": 0.0,
+"his": "G#4",
+"ours": "G4",
+"seen": "marked",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/10/1/2/9/4",
+[
+1905.6875,
+2407.87,
+1930.415,
+2434.1725
+]
+]
+],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 2,
+"cell": 10,
+"where": "Clarinet bar 298",
+"beat": 0.0,
+"his": "G#4",
+"ours": "G4",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/10/1/2/10/7",
+[
+2065.5,
+2416.375,
+2089.125,
+2432.125
+]
+]
+],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 2,
+"cell": 12,
+"where": "Clarinet bar 300",
+"beat": 0.0,
+"his": "B4",
+"ours": "Bb4",
+"seen": "blue",
+"precheck": "a sign read elsewhere in the bar, none on this pitch",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 2,
+"cell": 14,
+"where": "Clarinet bar 302",
+"beat": 0.0,
+"his": "C#5",
+"ours": "C5",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/10/1/2/14/2",
+[
+2553.0975,
+2391.175,
+2575.305,
+2412.28
+]
+]
+],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 3,
+"cell": 4,
+"where": "Bassoon bar 292",
+"beat": 0.0,
+"his": "B2",
+"ours": "Bb2",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 3,
+"cell": 5,
+"where": "Bassoon bar 293",
+"beat": 0.0,
+"his": "B2",
+"ours": "Bb2",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 3,
+"cell": 6,
+"where": "Bassoon bar 294",
+"beat": 0.0,
+"his": "B2",
+"ours": "Bb2",
+"seen": "marked",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 3,
+"cell": 7,
+"where": "Bassoon bar 295",
+"beat": 0.0,
+"his": "B2",
+"ours": "Bb2",
+"seen": "marked",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 7,
+"cell": 6,
+"where": "Violin bar 294",
+"beat": 0.5,
+"his": "B4",
+"ours": "Bb4",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 8,
+"cell": 4,
+"where": "Violin bar 292",
+"beat": 0.0,
+"his": "B4",
+"ours": "Bb4",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 9,
+"cell": 8,
+"where": "Viola bar 296",
+"beat": 0.0,
+"his": "A3",
+"ours": "Ab3",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 9,
+"cell": 10,
+"where": "Viola bar 298",
+"beat": 0.0,
+"his": "F#4",
+"ours": "F4",
+"seen": "blue",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [
+[
+"glyph/10/1/9/10/4",
+[
+2063.1375,
+3409.1025,
+2085.66,
+3428.16
+]
+]
+],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 10,
+"cell": 9,
+"where": "Cello bar 297",
+"beat": 0.5,
+"his": "A3",
+"ours": "Ab3",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 10,
+"cell": 11,
+"where": "Cello bar 299",
+"beat": 0.5,
+"his": "A2",
+"ours": "Ab2",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+},
+{
+"page": 10,
+"system": 1,
+"staff": 10,
+"cell": 14,
+"where": "Cello bar 302",
+"beat": 0.0,
+"his": "B2",
+"ours": "Bb2",
+"seen": "hidden",
+"precheck": "no sign read anywhere in the bar",
+"our_heads_at_this_pitch": [],
+"signs": []
+}
+],
+"read_right_with_a_sign": [
+{
+"page": 2,
+"system": 0,
+"staff": 0,
+"cell": 4,
+"where": "Flutes bar 21",
+"beat": 0.0,
+"his": "B5",
+"signs": [
+[
+"glyph/2/0/0/4/4",
+"B5",
+[
+"natural"
+],
+[
+998.36,
+380.32,
+1021.08,
+402.08
+]
+]
+]
+},
+{
+"page": 2,
+"system": 0,
+"staff": 3,
+"cell": 1,
+"where": "Bassoons bar 18",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/2/0/3/1/0",
+"B3",
+[
+"natural"
+],
+[
+639.5225,
+824.3725,
+661.415,
+843.9025
+]
+],
+[
+"glyph/2/0/3/1/0",
+"B3",
+[
+"natural"
+],
+[
+639.5225,
+824.3725,
+661.415,
+843.9025
+]
+]
+]
+},
+{
+"page": 2,
+"system": 0,
+"staff": 3,
+"cell": 1,
+"where": "Bassoons bar 18",
+"beat": 0.5,
+"his": "B3",
+"signs": [
+[
+"glyph/2/0/3/1/0",
+"B3",
+[
+"natural"
+],
+[
+639.5225,
+824.3725,
+661.415,
+843.9025
+]
+],
+[
+"glyph/2/0/3/1/0",
+"B3",
+[
+"natural"
+],
+[
+639.5225,
+824.3725,
+661.415,
+843.9025
+]
+]
+]
+},
+{
+"page": 2,
+"system": 0,
+"staff": 3,
+"cell": 1,
+"where": "Bassoons bar 18",
+"beat": 1.0,
+"his": "B3",
+"signs": [
+[
+"glyph/2/0/3/1/0",
+"B3",
+[
+"natural"
+],
+[
+639.5225,
+824.3725,
+661.415,
+843.9025
+]
+],
+[
+"glyph/2/0/3/1/0",
+"B3",
+[
+"natural"
+],
+[
+639.5225,
+824.3725,
+661.415,
+843.9025
+]
+]
+]
+},
+{
+"page": 2,
+"system": 0,
+"staff": 3,
+"cell": 1,
+"where": "Bassoons bar 18",
+"beat": 1.5,
+"his": "B3",
+"signs": [
+[
+"glyph/2/0/3/1/0",
+"B3",
+[
+"natural"
+],
+[
+639.5225,
+824.3725,
+661.415,
+843.9025
+]
+],
+[
+"glyph/2/0/3/1/0",
+"B3",
+[
+"natural"
+],
+[
+639.5225,
+824.3725,
+661.415,
+843.9025
+]
+]
+]
+},
+{
+"page": 2,
+"system": 0,
+"staff": 7,
+"cell": 4,
+"where": "Violin I bar 21",
+"beat": 0.0,
+"his": "B4",
+"signs": [
+[
+"glyph/2/0/7/4/2",
+"B4",
+[
+"natural"
+],
+[
+1004.92,
+1465.08,
+1027.0,
+1485.56
+]
+]
+]
+},
+{
+"page": 2,
+"system": 0,
+"staff": 8,
+"cell": 10,
+"where": "Violin II bar 27",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/2/0/8/10/4",
+"B3",
+[
+"natural"
+],
+[
+1675.8,
+1660.2,
+1701.56,
+1685.8
+]
+]
+]
+},
+{
+"page": 2,
+"system": 0,
+"staff": 8,
+"cell": 14,
+"where": "Violin II bar 31",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/2/0/8/14/3",
+"B3",
+[
+"natural"
+],
+[
+2234.88,
+1663.24,
+2260.96,
+1682.92
+]
+]
+]
+},
+{
+"page": 2,
+"system": 0,
+"staff": 10,
+"cell": 1,
+"where": "Cello & Bass bar 18",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/2/0/10/1/0",
+"B3",
+[
+"natural"
+],
+[
+646.61,
+1862.8325,
+669.29,
+1884.5675
+]
+]
+]
+},
+{
+"page": 2,
+"system": 0,
+"staff": 10,
+"cell": 1,
+"where": "Cello & Bass bar 18",
+"beat": 0.5,
+"his": "B3",
+"signs": [
+[
+"glyph/2/0/10/1/0",
+"B3",
+[
+"natural"
+],
+[
+646.61,
+1862.8325,
+669.29,
+1884.5675
+]
+]
+]
+},
+{
+"page": 2,
+"system": 0,
+"staff": 10,
+"cell": 1,
+"where": "Cello & Bass bar 18",
+"beat": 1.0,
+"his": "B3",
+"signs": [
+[
+"glyph/2/0/10/1/0",
+"B3",
+[
+"natural"
+],
+[
+646.61,
+1862.8325,
+669.29,
+1884.5675
+]
+]
+]
+},
+{
+"page": 2,
+"system": 0,
+"staff": 10,
+"cell": 1,
+"where": "Cello & Bass bar 18",
+"beat": 1.5,
+"his": "B3",
+"signs": [
+[
+"glyph/2/0/10/1/0",
+"B3",
+[
+"natural"
+],
+[
+646.61,
+1862.8325,
+669.29,
+1884.5675
+]
+]
+]
+},
+{
+"page": 2,
+"system": 1,
+"staff": 0,
+"cell": 9,
+"where": "Flutes bar 43",
+"beat": 0.0,
+"his": "B5",
+"signs": [
+[
+"glyph/2/1/0/9/7",
+"B5",
+[
+"natural"
+],
+[
+1799.9325,
+2106.385,
+1823.5575,
+2128.435
+]
+]
+]
+},
+{
+"page": 2,
+"system": 1,
+"staff": 1,
+"cell": 5,
+"where": "Oboes bar 39",
+"beat": 0.0,
+"his": "E5",
+"signs": [
+[
+"glyph/2/1/1/5/6",
+"E5",
+[
+"natural"
+],
+[
+1208.92,
+2275.2,
+1230.84,
+2294.08
+]
+]
+]
+},
+{
+"page": 2,
+"system": 1,
+"staff": 3,
+"cell": 4,
+"where": "Bassoons bar 38",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/2/1/3/4/4",
+"B3",
+[
+"natural"
+],
+[
+1047.5625,
+2539.3125,
+1068.195,
+2557.8975
+]
+],
+[
+"glyph/2/1/3/4/4",
+"B3",
+[
+"natural"
+],
+[
+1047.5625,
+2539.3125,
+1068.195,
+2557.8975
+]
+]
+]
+},
+{
+"page": 2,
+"system": 1,
+"staff": 3,
+"cell": 7,
+"where": "Bassoons bar 41",
+"beat": 0.0,
+"his": "E3",
+"signs": [
+[
+"glyph/2/1/3/7/3",
+"E3",
+[
+"natural"
+],
+[
+1523.24,
+2572.0725,
+1545.92,
+2592.705
+]
+]
+]
+},
+{
+"page": 2,
+"system": 1,
+"staff": 7,
+"cell": 5,
+"where": "Violin I bar 39",
+"beat": 0.5,
+"his": "E5",
+"signs": [
+[
+"glyph/2/1/7/5/4",
+"E5",
+[
+"natural"
+],
+[
+1259.01,
+3114.1375,
+1281.06,
+3133.9825
+]
+]
+]
+},
+{
+"page": 2,
+"system": 1,
+"staff": 7,
+"cell": 5,
+"where": "Violin I bar 39",
+"beat": 1.0,
+"his": "E5",
+"signs": [
+[
+"glyph/2/1/7/5/4",
+"E5",
+[
+"natural"
+],
+[
+1259.01,
+3114.1375,
+1281.06,
+3133.9825
+]
+]
+]
+},
+{
+"page": 2,
+"system": 1,
+"staff": 7,
+"cell": 9,
+"where": "Violin I bar 43",
+"beat": 0.5,
+"his": "B5",
+"signs": [
+[
+"glyph/2/1/7/9/5",
+"B5",
+[
+"natural"
+],
+[
+1850.49,
+3082.795,
+1871.4375,
+3105.9475
+]
+]
+]
+},
+{
+"page": 2,
+"system": 1,
+"staff": 7,
+"cell": 9,
+"where": "Violin I bar 43",
+"beat": 1.0,
+"his": "B5",
+"signs": [
+[
+"glyph/2/1/7/9/5",
+"B5",
+[
+"natural"
+],
+[
+1850.49,
+3082.795,
+1871.4375,
+3105.9475
+]
+]
+]
+},
+{
+"page": 2,
+"system": 1,
+"staff": 7,
+"cell": 14,
+"where": "Violin I bar 48",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/2/1/7/14/3",
+"B3",
+[
+"natural"
+],
+[
+2476.4675,
+3205.645,
+2498.8325,
+3228.64
+]
+]
+]
+},
+{
+"page": 2,
+"system": 1,
+"staff": 8,
+"cell": 7,
+"where": "Violin II bar 41",
+"beat": 0.0,
+"his": "E4",
+"signs": [
+[
+"glyph/2/1/8/7/4",
+"E4",
+[
+"natural"
+],
+[
+1525.445,
+3310.6525,
+1547.495,
+3332.0725
+]
+]
+]
+},
+{
+"page": 2,
+"system": 1,
+"staff": 8,
+"cell": 7,
+"where": "Violin II bar 41",
+"beat": 0.5,
+"his": "E4",
+"signs": [
+[
+"glyph/2/1/8/7/4",
+"E4",
+[
+"natural"
+],
+[
+1525.445,
+3310.6525,
+1547.495,
+3332.0725
+]
+]
+]
+},
+{
+"page": 2,
+"system": 1,
+"staff": 8,
+"cell": 7,
+"where": "Violin II bar 41",
+"beat": 1.0,
+"his": "E4",
+"signs": [
+[
+"glyph/2/1/8/7/4",
+"E4",
+[
+"natural"
+],
+[
+1525.445,
+3310.6525,
+1547.495,
+3332.0725
+]
+]
+]
+},
+{
+"page": 2,
+"system": 1,
+"staff": 8,
+"cell": 14,
+"where": "Violin II bar 48",
+"beat": 0.0,
+"his": "B4",
+"signs": [
+[
+"glyph/2/1/8/14/8",
+"B4",
+[
+"natural"
+],
+[
+2476.1525,
+3287.0275,
+2500.25,
+3308.29
+]
+]
+]
+},
+{
+"page": 2,
+"system": 1,
+"staff": 9,
+"cell": 4,
+"where": "Viola bar 38",
+"beat": 1.5,
+"his": "B3",
+"signs": [
+[
+"glyph/2/1/9/4/8",
+"B3",
+[
+"natural"
+],
+[
+1146.24,
+3432.68,
+1169.28,
+3452.84
+]
+]
+]
+},
+{
+"page": 4,
+"system": 0,
+"staff": 1,
+"cell": 5,
+"where": "Oboe bar 88",
+"beat": 0.0,
+"his": "A5",
+"signs": [
+[
+"glyph/4/0/1/5/5",
+"A5",
+[
+"natural"
+],
+[
+1173.3975,
+544.8475,
+1194.5025,
+564.0625
+]
+]
+]
+},
+{
+"page": 4,
+"system": 0,
+"staff": 1,
+"cell": 9,
+"where": "Oboe bar 92",
+"beat": 0.0,
+"his": "A5",
+"signs": [
+[
+"glyph/4/0/1/9/1",
+"A5",
+[
+"natural"
+],
+[
+1795.325,
+539.1775,
+1818.005,
+559.81
+]
+]
+]
+},
+{
+"page": 4,
+"system": 0,
+"staff": 1,
+"cell": 9,
+"where": "Oboe bar 92",
+"beat": 1.0,
+"his": "A5",
+"signs": [
+[
+"glyph/4/0/1/9/1",
+"A5",
+[
+"natural"
+],
+[
+1795.325,
+539.1775,
+1818.005,
+559.81
+]
+]
+]
+},
+{
+"page": 4,
+"system": 0,
+"staff": 1,
+"cell": 10,
+"where": "Oboe bar 93",
+"beat": 0.0,
+"his": "A5",
+"signs": [
+[
+"glyph/4/0/1/10/1",
+"A5",
+[
+"natural"
+],
+[
+1895.31,
+539.335,
+1919.88,
+560.5975
+]
+]
+]
+},
+{
+"page": 4,
+"system": 0,
+"staff": 1,
+"cell": 10,
+"where": "Oboe bar 93",
+"beat": 1.0,
+"his": "A5",
+"signs": [
+[
+"glyph/4/0/1/10/1",
+"A5",
+[
+"natural"
+],
+[
+1895.31,
+539.335,
+1919.88,
+560.5975
+]
+]
+]
+},
+{
+"page": 4,
+"system": 0,
+"staff": 3,
+"cell": 1,
+"where": "Bassoon bar 84",
+"beat": 0.0,
+"his": "A2",
+"signs": [
+[
+"glyph/4/0/3/1/2",
+"A2",
+[
+"natural"
+],
+[
+624.55,
+895.165,
+648.885,
+918.105
+]
+]
+]
+},
+{
+"page": 4,
+"system": 0,
+"staff": 3,
+"cell": 7,
+"where": "Bassoon bar 90",
+"beat": 0.0,
+"his": "C3",
+"signs": [
+[
+"glyph/4/0/3/7/7",
+"C3",
+[
+"natural"
+],
+[
+1461.52,
+877.03,
+1488.025,
+892.53
+]
+]
+]
+},
+{
+"page": 4,
+"system": 0,
+"staff": 3,
+"cell": 7,
+"where": "Bassoon bar 90",
+"beat": 0.0,
+"his": "D4",
+"signs": [
+[
+"glyph/4/0/3/7/5",
+"D4",
+[
+"natural"
+],
+[
+1458.42,
+813.48,
+1488.18,
+835.49
+]
+]
+]
+},
+{
+"page": 4,
+"system": 0,
+"staff": 6,
+"cell": 10,
+"where": "Violin bar 93",
+"beat": 1.0,
+"his": "A5",
+"signs": [
+[
+"glyph/4/0/6/10/0",
+"A5",
+[
+"natural"
+],
+[
+1954.53,
+1293.26,
+1978.155,
+1314.8375
+]
+]
+]
+},
+{
+"page": 4,
+"system": 0,
+"staff": 7,
+"cell": 10,
+"where": "Violin bar 93",
+"beat": 1.0,
+"his": "A4",
+"signs": [
+[
+"glyph/4/0/7/10/2",
+"A4",
+[
+"natural"
+],
+[
+1958.4675,
+1495.8225,
+1982.4075,
+1514.7225
+]
+]
+]
+},
+{
+"page": 4,
+"system": 0,
+"staff": 10,
+"cell": 7,
+"where": "Contrabass bar 90",
+"beat": 0.5,
+"his": "C4",
+"signs": [
+[
+"glyph/4/0/10/7/3",
+"C4",
+[
+"natural"
+],
+[
+1505.765,
+1864.8625,
+1529.2325,
+1886.2825
+]
+]
+]
+},
+{
+"page": 4,
+"system": 0,
+"staff": 10,
+"cell": 7,
+"where": "Contrabass bar 90",
+"beat": 1.0,
+"his": "C4",
+"signs": [
+[
+"glyph/4/0/10/7/3",
+"C4",
+[
+"natural"
+],
+[
+1505.765,
+1864.8625,
+1529.2325,
+1886.2825
+]
+]
+]
+},
+{
+"page": 4,
+"system": 0,
+"staff": 10,
+"cell": 7,
+"where": "Contrabass bar 90",
+"beat": 1.5,
+"his": "C4",
+"signs": [
+[
+"glyph/4/0/10/7/3",
+"C4",
+[
+"natural"
+],
+[
+1505.765,
+1864.8625,
+1529.2325,
+1886.2825
+]
+]
+]
+},
+{
+"page": 4,
+"system": 1,
+"staff": 2,
+"cell": 3,
+"where": "Clarinet bar 101",
+"beat": 0.5,
+"his": "B5",
+"signs": [
+[
+"glyph/4/1/2/3/0",
+"B5",
+[
+"natural"
+],
+[
+949.08,
+2413.515,
+969.5550000000001,
+2435.0925
+]
+]
+]
+},
+{
+"page": 4,
+"system": 1,
+"staff": 2,
+"cell": 3,
+"where": "Clarinet bar 101",
+"beat": 1.5,
+"his": "B5",
+"signs": [
+[
+"glyph/4/1/2/3/0",
+"B5",
+[
+"natural"
+],
+[
+949.08,
+2413.515,
+969.5550000000001,
+2435.0925
+]
+]
+]
+},
+{
+"page": 4,
+"system": 1,
+"staff": 2,
+"cell": 4,
+"where": "Clarinet bar 102",
+"beat": 0.0,
+"his": "C6",
+"signs": [
+[
+"glyph/4/1/2/4/3",
+"C6",
+[
+"natural"
+],
+[
+1100.2125,
+2412.0975,
+1122.2625,
+2435.25
+]
+]
+]
+},
+{
+"page": 4,
+"system": 1,
+"staff": 2,
+"cell": 4,
+"where": "Clarinet bar 102",
+"beat": 1.0,
+"his": "C6",
+"signs": [
+[
+"glyph/4/1/2/4/3",
+"C6",
+[
+"natural"
+],
+[
+1100.2125,
+2412.0975,
+1122.2625,
+2435.25
+]
+]
+]
+},
+{
+"page": 4,
+"system": 1,
+"staff": 7,
+"cell": 3,
+"where": "Violin bar 101",
+"beat": 0.5,
+"his": "A5",
+"signs": [
+[
+"glyph/4/1/7/3/4",
+"A5",
+[
+"natural"
+],
+[
+952.48,
+3102.36,
+972.3199999999999,
+3123.96
+]
+]
+]
+},
+{
+"page": 4,
+"system": 1,
+"staff": 7,
+"cell": 3,
+"where": "Violin bar 101",
+"beat": 1.5,
+"his": "A5",
+"signs": [
+[
+"glyph/4/1/7/3/4",
+"A5",
+[
+"natural"
+],
+[
+952.48,
+3102.36,
+972.3199999999999,
+3123.96
+]
+]
+]
+},
+{
+"page": 4,
+"system": 1,
+"staff": 8,
+"cell": 3,
+"where": "Violin bar 101",
+"beat": 0.5,
+"his": "A4",
+"signs": [
+[
+"glyph/4/1/8/3/9",
+"A4",
+[
+"natural"
+],
+[
+949.28,
+3294.72,
+972.96,
+3314.24
+]
+]
+]
+},
+{
+"page": 4,
+"system": 1,
+"staff": 8,
+"cell": 3,
+"where": "Violin bar 101",
+"beat": 1.5,
+"his": "A4",
+"signs": [
+[
+"glyph/4/1/8/3/9",
+"A4",
+[
+"natural"
+],
+[
+949.28,
+3294.72,
+972.96,
+3314.24
+]
+]
+]
+},
+{
+"page": 6,
+"system": 0,
+"staff": 0,
+"cell": 10,
+"where": "Flute bar 155",
+"beat": 0.0,
+"his": "A5",
+"signs": [
+[
+"glyph/6/0/0/10/5",
+"A5",
+[
+"natural"
+],
+[
+2135.875,
+350.84000000000003,
+2160.985,
+372.23
+]
+]
+]
+},
+{
+"page": 6,
+"system": 0,
+"staff": 0,
+"cell": 12,
+"where": "Flute bar 157",
+"beat": 0.0,
+"his": "A5",
+"signs": [
+[
+"glyph/6/0/0/12/2",
+"A5",
+[
+"natural"
+],
+[
+2473.805,
+346.81,
+2502.17,
+371.145
+]
+]
+]
+},
+{
+"page": 6,
+"system": 0,
+"staff": 3,
+"cell": 2,
+"where": "Bassoon bar 147",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/6/0/3/2/11",
+"B3",
+[
+"natural"
+],
+[
+841.2325,
+846.0575,
+861.7075,
+870.6275
+]
+]
+]
+},
+{
+"page": 6,
+"system": 0,
+"staff": 3,
+"cell": 10,
+"where": "Bassoon bar 155",
+"beat": 1.5,
+"his": "A3",
+"signs": [
+[
+"glyph/6/0/3/10/3",
+"A3",
+[
+"natural"
+],
+[
+2237.8675,
+849.6800000000001,
+2262.28,
+869.6825
+]
+]
+]
+},
+{
+"page": 6,
+"system": 0,
+"staff": 5,
+"cell": 6,
+"where": "Violin bar 151",
+"beat": 0.0,
+"his": "A5",
+"signs": [
+[
+"glyph/6/0/5/6/0",
+"A5",
+[
+"natural"
+],
+[
+1461.8225,
+1144.425,
+1486.3925,
+1166.6325
+]
+]
+]
+},
+{
+"page": 6,
+"system": 0,
+"staff": 6,
+"cell": 6,
+"where": "Violin bar 151",
+"beat": 0.0,
+"his": "A4",
+"signs": [
+[
+"glyph/6/0/6/6/1",
+"A4",
+[
+"natural"
+],
+[
+1464.5,
+1343.555,
+1488.44,
+1361.9825
+]
+]
+]
+},
+{
+"page": 6,
+"system": 0,
+"staff": 6,
+"cell": 9,
+"where": "Violin bar 154",
+"beat": 1.5,
+"his": "A4",
+"signs": [
+[
+"glyph/6/0/6/9/6",
+"A4",
+[
+"natural"
+],
+[
+2061.7475,
+1338.2,
+2084.7425,
+1358.675
+]
+]
+]
+},
+{
+"page": 6,
+"system": 0,
+"staff": 6,
+"cell": 11,
+"where": "Violin bar 156",
+"beat": 1.5,
+"his": "A5",
+"signs": [
+[
+"glyph/6/0/6/11/0",
+"A5",
+[
+"natural"
+],
+[
+2395.3375,
+1278.665,
+2423.0575,
+1301.66
+]
+]
+]
+},
+{
+"page": 6,
+"system": 0,
+"staff": 7,
+"cell": 0,
+"where": "Viola bar 145",
+"beat": 1.5,
+"his": "F4",
+"signs": [
+[
+"glyph/6/0/7/0/11",
+"F4",
+[
+"natural"
+],
+[
+615.2705078125,
+1446.671875,
+638.1923828125,
+1465.2958984375
+]
+]
+]
+},
+{
+"page": 6,
+"system": 0,
+"staff": 9,
+"cell": 7,
+"where": "Contrabass bar 152",
+"beat": 0.0,
+"his": "A2",
+"signs": [
+[
+"glyph/6/0/9/7/1",
+"A2",
+[
+"natural"
+],
+[
+1631.9725,
+1771.14,
+1653.55,
+1784.2125
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 0,
+"cell": 1,
+"where": "Flute bar 159",
+"beat": 1.0,
+"his": "A5",
+"signs": [
+[
+"glyph/6/1/0/1/1",
+"A5",
+[
+"natural"
+],
+[
+756.52,
+1960.92,
+780.2,
+1983.0
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 0,
+"cell": 3,
+"where": "Flute bar 161",
+"beat": 1.0,
+"his": "A5",
+"signs": [
+[
+"glyph/6/1/0/3/3",
+"A5",
+[
+"natural"
+],
+[
+1149.96,
+1960.76,
+1173.32,
+1981.4
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 0,
+"cell": 5,
+"where": "Flute bar 163",
+"beat": 0.5,
+"his": "A5",
+"signs": [
+[
+"glyph/6/1/0/5/4",
+"A5",
+[
+"natural"
+],
+[
+1498.92,
+1960.76,
+1523.4,
+1981.4
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 0,
+"cell": 10,
+"where": "Flute bar 168",
+"beat": 0.0,
+"his": "A5",
+"signs": [
+[
+"glyph/6/1/0/10/7",
+"A5",
+[
+"natural"
+],
+[
+2270.08,
+1954.52,
+2292.32,
+1979.64
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 0,
+"cell": 12,
+"where": "Flute bar 170",
+"beat": 0.0,
+"his": "A5",
+"signs": [
+[
+"glyph/6/1/0/12/4",
+"A5",
+[
+"natural"
+],
+[
+2514.76,
+1959.48,
+2542.44,
+1982.68
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 1,
+"cell": 9,
+"where": "Oboe bar 167",
+"beat": 1.0,
+"his": "A5",
+"signs": [
+[
+"glyph/6/1/1/9/2",
+"A5",
+[
+"natural"
+],
+[
+2160.845,
+2100.9,
+2184.715,
+2123.065
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 2,
+"cell": 1,
+"where": "Clarinet bar 159",
+"beat": 1.0,
+"his": "B4",
+"signs": [
+[
+"glyph/6/1/2/1/3",
+"B4",
+[
+"natural"
+],
+[
+758.21,
+2297.3725,
+780.26,
+2320.21
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 3,
+"cell": 1,
+"where": "Bassoon bar 159",
+"beat": 1.0,
+"his": "A3",
+"signs": [
+[
+"glyph/6/1/3/1/1",
+"A3",
+[
+"natural"
+],
+[
+759.95,
+2424.77,
+781.03,
+2445.23
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 3,
+"cell": 3,
+"where": "Bassoon bar 161",
+"beat": 1.0,
+"his": "A3",
+"signs": [
+[
+"glyph/6/1/3/3/3",
+"A3",
+[
+"natural"
+],
+[
+1155.355,
+2424.77,
+1177.055,
+2445.23
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 3,
+"cell": 3,
+"where": "Bassoon bar 161",
+"beat": 0.0,
+"his": "A2",
+"signs": [
+[
+"glyph/6/1/3/3/10",
+"A2",
+[
+"natural"
+],
+[
+1053.985,
+2477.935,
+1080.025,
+2501.96
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 3,
+"cell": 4,
+"where": "Bassoon bar 162",
+"beat": 0.0,
+"his": "A2",
+"signs": [
+[
+"glyph/6/1/3/4/7",
+"A2",
+[
+"natural"
+],
+[
+1255.775,
+2477.47,
+1279.49,
+2493.9
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 3,
+"cell": 5,
+"where": "Bassoon bar 163",
+"beat": 0.5,
+"his": "A3",
+"signs": [
+[
+"glyph/6/1/3/5/0",
+"A3",
+[
+"natural"
+],
+[
+1506.53,
+2424.15,
+1529.935,
+2445.075
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 3,
+"cell": 5,
+"where": "Bassoon bar 163",
+"beat": 0.0,
+"his": "A2",
+"signs": [
+[
+"glyph/6/1/3/5/10",
+"A2",
+[
+"natural"
+],
+[
+1458.325,
+2477.78,
+1484.52,
+2497.93
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 7,
+"cell": 0,
+"where": "Violin bar 158",
+"beat": 1.5,
+"his": "A5",
+"signs": [
+[
+"glyph/6/1/7/0/4",
+"A5",
+[
+"natural"
+],
+[
+610.4200000000001,
+3022.075,
+634.5175,
+3042.865
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 7,
+"cell": 2,
+"where": "Violin bar 160",
+"beat": 1.0,
+"his": "A5",
+"signs": [
+[
+"glyph/6/1/7/2/4",
+"A5",
+[
+"natural"
+],
+[
+959.04,
+3023.65,
+982.35,
+3044.44
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 7,
+"cell": 4,
+"where": "Violin bar 162",
+"beat": 1.0,
+"his": "A5",
+"signs": [
+[
+"glyph/6/1/7/4/1",
+"A5",
+[
+"natural"
+],
+[
+1357.7175,
+3023.1775,
+1382.2875,
+3043.6525
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 8,
+"cell": 2,
+"where": "Violin bar 160",
+"beat": 1.0,
+"his": "A4",
+"signs": [
+[
+"glyph/6/1/8/2/4",
+"A4",
+[
+"natural"
+],
+[
+959.9125,
+3207.0425,
+982.3299999999999,
+3224.4275
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 8,
+"cell": 4,
+"where": "Violin bar 162",
+"beat": 1.0,
+"his": "A4",
+"signs": [
+[
+"glyph/6/1/8/4/3",
+"A4",
+[
+"natural"
+],
+[
+1362.3175,
+3208.11,
+1384.2775,
+3227.1725
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 9,
+"cell": 0,
+"where": "Viola bar 158",
+"beat": 1.5,
+"his": "A3",
+"signs": [
+[
+"glyph/6/1/9/0/5",
+"A3",
+[
+"natural"
+],
+[
+611.5225,
+3334.28,
+634.2025000000001,
+3355.385
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 10,
+"cell": 4,
+"where": "Cello bar 162",
+"beat": 0.0,
+"his": "A3",
+"signs": [
+[
+"glyph/6/1/10/4/1",
+"A3",
+[
+"natural"
+],
+[
+1261.8,
+3417.1,
+1284.6375,
+3438.3625
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 10,
+"cell": 4,
+"where": "Cello bar 162",
+"beat": 0.5,
+"his": "A3",
+"signs": [
+[
+"glyph/6/1/10/4/1",
+"A3",
+[
+"natural"
+],
+[
+1261.8,
+3417.1,
+1284.6375,
+3438.3625
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 10,
+"cell": 4,
+"where": "Cello bar 162",
+"beat": 1.0,
+"his": "A3",
+"signs": [
+[
+"glyph/6/1/10/4/1",
+"A3",
+[
+"natural"
+],
+[
+1261.8,
+3417.1,
+1284.6375,
+3438.3625
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 11,
+"cell": 2,
+"where": "Contrabass bar 160",
+"beat": 0.0,
+"his": "A2",
+"signs": [
+[
+"glyph/6/1/11/2/4",
+"A2",
+[
+"natural"
+],
+[
+858.0825,
+3604.9425,
+885.1725,
+3627.78
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 11,
+"cell": 3,
+"where": "Contrabass bar 161",
+"beat": 0.0,
+"his": "A2",
+"signs": [
+[
+"glyph/6/1/11/3/1",
+"A2",
+[
+"natural"
+],
+[
+1055.3975,
+3607.1475,
+1082.645,
+3628.725
+]
+]
+]
+},
+{
+"page": 6,
+"system": 1,
+"staff": 11,
+"cell": 4,
+"where": "Contrabass bar 162",
+"beat": 0.0,
+"his": "A2",
+"signs": [
+[
+"glyph/6/1/11/4/1",
+"A2",
+[
+"natural"
+],
+[
+1262.43,
+3615.0225,
+1286.5275,
+3630.1425
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 0,
+"cell": 2,
+"where": "Flute bar 208",
+"beat": 0.0,
+"his": "A5",
+"signs": [
+[
+"glyph/8/0/0/2/2",
+"A5",
+[
+"natural"
+],
+[
+692.5075,
+403.1825,
+718.6525,
+423.185
+]
+],
+[
+"glyph/8/0/0/2/2",
+"A5",
+[
+"natural"
+],
+[
+692.5075,
+403.1825,
+718.6525,
+423.185
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 0,
+"cell": 15,
+"where": "Flute bar 221",
+"beat": 0.0,
+"his": "D6",
+"signs": [
+[
+"glyph/8/0/0/15/4",
+"D6",
+[
+"natural"
+],
+[
+1916.9975,
+364.91,
+1941.41,
+386.645
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 1,
+"cell": 2,
+"where": "Oboe bar 208",
+"beat": 0.0,
+"his": "A5",
+"signs": [
+[
+"glyph/8/0/1/2/1",
+"A5",
+[
+"natural"
+],
+[
+693.1375,
+554.005,
+717.235,
+570.7
+]
+],
+[
+"glyph/8/0/1/2/1",
+"A5",
+[
+"natural"
+],
+[
+693.1375,
+554.005,
+717.235,
+570.7
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 1,
+"cell": 11,
+"where": "Oboe bar 217",
+"beat": 0.0,
+"his": "A5",
+"signs": [
+[
+"glyph/8/0/1/11/2",
+"A5",
+[
+"natural"
+],
+[
+1527.6125,
+547.8625,
+1553.7575,
+571.4875
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 1,
+"cell": 13,
+"where": "Oboe bar 219",
+"beat": 0.0,
+"his": "A5",
+"signs": [
+[
+"glyph/8/0/1/13/3",
+"A5",
+[
+"natural"
+],
+[
+1733.18,
+547.2325,
+1757.9075,
+570.5425
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 1,
+"cell": 15,
+"where": "Oboe bar 221",
+"beat": 0.0,
+"his": "A5",
+"signs": [
+[
+"glyph/8/0/1/15/6",
+"A5",
+[
+"natural"
+],
+[
+1914.95,
+549.91,
+1938.575,
+567.3925
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 1,
+"cell": 17,
+"where": "Oboe bar 223",
+"beat": 0.0,
+"his": "A5",
+"signs": [
+[
+"glyph/8/0/1/17/1",
+"A5",
+[
+"natural"
+],
+[
+2102.265,
+545.3425,
+2126.6775,
+569.5975
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 1,
+"cell": 19,
+"where": "Oboe bar 225",
+"beat": 0.0,
+"his": "A5",
+"signs": [
+[
+"glyph/8/0/1/19/4",
+"A5",
+[
+"natural"
+],
+[
+2326.7625,
+545.5,
+2350.545,
+568.6525
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 1,
+"cell": 21,
+"where": "Oboe bar 227",
+"beat": 0.0,
+"his": "A5",
+"signs": [
+[
+"glyph/8/0/1/21/1",
+"A5",
+[
+"natural"
+],
+[
+2553.195,
+545.0275,
+2578.08,
+569.44
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 3,
+"cell": 9,
+"where": "Bassoon bar 215",
+"beat": 0.0,
+"his": "A4",
+"signs": [
+[
+"glyph/8/0/3/9/3",
+"A4",
+[
+"natural"
+],
+[
+1321.0775,
+825.255,
+1347.065,
+848.4075
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 3,
+"cell": 11,
+"where": "Bassoon bar 217",
+"beat": 0.0,
+"his": "A4",
+"signs": [
+[
+"glyph/8/0/3/11/2",
+"A4",
+[
+"natural"
+],
+[
+1526.825,
+826.0425,
+1553.4425,
+848.565
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 3,
+"cell": 13,
+"where": "Bassoon bar 219",
+"beat": 0.0,
+"his": "A4",
+"signs": [
+[
+"glyph/8/0/3/13/9",
+"A4",
+[
+"natural"
+],
+[
+1731.92,
+824.7825,
+1753.655,
+844.47
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 3,
+"cell": 15,
+"where": "Bassoon bar 221",
+"beat": 0.0,
+"his": "A4",
+"signs": [
+[
+"glyph/8/0/3/15/4",
+"A4",
+[
+"natural"
+],
+[
+1916.0525,
+820.6875,
+1941.41,
+843.84
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 3,
+"cell": 17,
+"where": "Bassoon bar 223",
+"beat": 0.0,
+"his": "A4",
+"signs": [
+[
+"glyph/8/0/3/17/1",
+"A4",
+[
+"natural"
+],
+[
+2104.155,
+822.735,
+2129.67,
+842.58
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 3,
+"cell": 19,
+"where": "Bassoon bar 225",
+"beat": 0.0,
+"his": "A4",
+"signs": [
+[
+"glyph/8/0/3/19/1",
+"A4",
+[
+"natural"
+],
+[
+2325.975,
+820.0575,
+2352.75,
+841.4775
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 3,
+"cell": 21,
+"where": "Bassoon bar 227",
+"beat": 0.0,
+"his": "A4",
+"signs": [
+[
+"glyph/8/0/3/21/4",
+"A4",
+[
+"natural"
+],
+[
+2549.2575,
+823.05,
+2571.6225,
+843.9975
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 5,
+"cell": 1,
+"where": "Violin bar 207",
+"beat": 0.0,
+"his": "A4",
+"signs": [
+[
+"glyph/8/0/5/1/3",
+"A4",
+[
+"natural"
+],
+[
+610.72,
+1217.4925,
+637.495,
+1238.755
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 5,
+"cell": 16,
+"where": "Violin bar 222",
+"beat": 0.0,
+"his": "D4",
+"signs": [
+[
+"glyph/8/0/5/16/5",
+"D4",
+[
+"natural"
+],
+[
+1998.6725,
+1246.1575,
+2024.975,
+1266.0025
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 6,
+"cell": 1,
+"where": "Violin bar 207",
+"beat": 0.0,
+"his": "A3",
+"signs": [
+[
+"glyph/8/0/6/1/2",
+"A3",
+[
+"natural"
+],
+[
+611.1925,
+1422.09,
+638.755,
+1445.8725
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 6,
+"cell": 10,
+"where": "Violin bar 216",
+"beat": 0.0,
+"his": "A3",
+"signs": [
+[
+"glyph/8/0/6/10/8",
+"A3",
+[
+"natural"
+],
+[
+1418.855,
+1418.625,
+1444.5275,
+1436.4225000000001
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 6,
+"cell": 16,
+"where": "Violin bar 222",
+"beat": 0.0,
+"his": "A3",
+"signs": [
+[
+"glyph/8/0/6/16/6",
+"A3",
+[
+"natural"
+],
+[
+1994.42,
+1416.42,
+2024.8175,
+1438.3125
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 6,
+"cell": 18,
+"where": "Violin bar 224",
+"beat": 0.0,
+"his": "A3",
+"signs": [
+[
+"glyph/8/0/6/18/4",
+"A3",
+[
+"natural"
+],
+[
+2204.035,
+1417.05,
+2229.7075,
+1438.9425
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 6,
+"cell": 20,
+"where": "Violin bar 226",
+"beat": 0.0,
+"his": "A3",
+"signs": [
+[
+"glyph/8/0/6/20/1",
+"A3",
+[
+"natural"
+],
+[
+2433.76,
+1416.8925,
+2460.535,
+1439.1
+]
+]
+]
+},
+{
+"page": 8,
+"system": 0,
+"staff": 7,
+"cell": 16,
+"where": "Viola bar 222",
+"beat": 0.0,
+"his": "D3",
+"signs": [
+[
+"glyph/8/0/7/16/8",
+"D3",
+[
+"natural"
+],
+[
+1996.4675,
+1549.41,
+2024.975,
+1573.1925
+]
+]
+]
+},
+{
+"page": 8,
+"system": 1,
+"staff": 0,
+"cell": 1,
+"where": "Flute bar 229",
+"beat": 0.0,
+"his": "B5",
+"signs": [
+[
+"glyph/8/1/0/1/4",
+"B5",
+[
+"natural"
+],
+[
+692.2225,
+1903.685,
+719.3125,
+1922.7425
+]
+]
+]
+},
+{
+"page": 8,
+"system": 1,
+"staff": 0,
+"cell": 3,
+"where": "Flute bar 231",
+"beat": 0.0,
+"his": "A5",
+"signs": [
+[
+"glyph/8/1/0/3/4",
+"A5",
+[
+"natural"
+],
+[
+825.45,
+1904.7875,
+865.77,
+1929.3575
+]
+]
+]
+},
+{
+"page": 8,
+"system": 1,
+"staff": 1,
+"cell": 1,
+"where": "Oboe bar 229",
+"beat": 0.0,
+"his": "B5",
+"signs": [
+[
+"glyph/8/1/1/1/1",
+"B5",
+[
+"natural"
+],
+[
+695.53,
+2045.94,
+720.73,
+2071.14
+]
+]
+]
+},
+{
+"page": 8,
+"system": 1,
+"staff": 1,
+"cell": 3,
+"where": "Oboe bar 231",
+"beat": 0.0,
+"his": "A4",
+"signs": [
+[
+"glyph/8/1/1/3/1",
+"A4",
+[
+"natural"
+],
+[
+840.0975,
+2111.145,
+867.1875,
+2134.455
+]
+]
+]
+},
+{
+"page": 8,
+"system": 1,
+"staff": 1,
+"cell": 3,
+"where": "Oboe bar 231",
+"beat": 0.0,
+"his": "A5",
+"signs": [
+[
+"glyph/8/1/1/3/4",
+"A5",
+[
+"natural"
+],
+[
+838.05,
+2054.13,
+866.5575,
+2078.07
+]
+]
+]
+},
+{
+"page": 8,
+"system": 1,
+"staff": 2,
+"cell": 3,
+"where": "Clarinet bar 231",
+"beat": 0.0,
+"his": "B4",
+"signs": [
+[
+"glyph/8/1/2/3/2",
+"B4",
+[
+"natural"
+],
+[
+839.68,
+2252.76,
+864.64,
+2282.04
+]
+],
+[
+"glyph/8/1/2/3/2",
+"B4",
+[
+"natural"
+],
+[
+839.68,
+2252.76,
+864.64,
+2282.04
+]
+]
+]
+},
+{
+"page": 8,
+"system": 1,
+"staff": 3,
+"cell": 3,
+"where": "Bassoon bar 231",
+"beat": 0.0,
+"his": "A3",
+"signs": [
+[
+"glyph/8/1/3/3/5",
+"A3",
+[
+"natural"
+],
+[
+837.92,
+2374.36,
+868.16,
+2407.0
+]
+]
+]
+},
+{
+"page": 8,
+"system": 1,
+"staff": 3,
+"cell": 5,
+"where": "Bassoon bar 233",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/8/1/3/5/4",
+"B3",
+[
+"natural"
+],
+[
+999.68,
+2366.68,
+1016.96,
+2386.68
+]
+]
+]
+},
+{
+"page": 8,
+"system": 1,
+"staff": 3,
+"cell": 7,
+"where": "Bassoon bar 235",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/8/1/3/7/3",
+"B3",
+[
+"natural"
+],
+[
+1153.0,
+2363.96,
+1177.96,
+2389.88
+]
+]
+]
+},
+{
+"page": 8,
+"system": 1,
+"staff": 3,
+"cell": 9,
+"where": "Bassoon bar 237",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/8/1/3/9/3",
+"B3",
+[
+"natural"
+],
+[
+1319.08,
+2363.96,
+1346.12,
+2391.0
+]
+]
+]
+},
+{
+"page": 8,
+"system": 1,
+"staff": 6,
+"cell": 1,
+"where": "Violin bar 229",
+"beat": 0.0,
+"his": "B4",
+"signs": [
+[
+"glyph/8/1/6/1/1",
+"B4",
+[
+"natural"
+],
+[
+702.72,
+2922.8,
+727.68,
+2948.72
+]
+]
+]
+},
+{
+"page": 8,
+"system": 1,
+"staff": 6,
+"cell": 3,
+"where": "Violin bar 231",
+"beat": 0.0,
+"his": "A4",
+"signs": [
+[
+"glyph/8/1/6/3/1",
+"A4",
+[
+"natural"
+],
+[
+844.48,
+2932.72,
+872.0,
+2954.32
+]
+]
+]
+},
+{
+"page": 8,
+"system": 1,
+"staff": 7,
+"cell": 0,
+"where": "Violin bar 228",
+"beat": 0.0,
+"his": "A3",
+"signs": [
+[
+"glyph/8/1/7/0/6",
+"A3",
+[
+"natural"
+],
+[
+525.9794921875,
+3132.224609375,
+551.890625,
+3154.33984375
+]
+]
+]
+},
+{
+"page": 8,
+"system": 1,
+"staff": 7,
+"cell": 1,
+"where": "Violin bar 229",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/8/1/7/1/1",
+"B3",
+[
+"natural"
+],
+[
+702.4,
+3128.4,
+726.72,
+3148.56
+]
+]
+]
+},
+{
+"page": 8,
+"system": 1,
+"staff": 7,
+"cell": 3,
+"where": "Violin bar 231",
+"beat": 0.0,
+"his": "A3",
+"signs": [
+[
+"glyph/8/1/7/3/2",
+"A3",
+[
+"natural"
+],
+[
+846.24,
+3133.2,
+874.24,
+3157.04
+]
+]
+]
+},
+{
+"page": 8,
+"system": 1,
+"staff": 9,
+"cell": 1,
+"where": "Cello bar 229",
+"beat": 0.0,
+"his": "B2",
+"signs": [
+[
+"glyph/8/1/9/1/1",
+"B2",
+[
+"natural"
+],
+[
+704.96,
+3393.36,
+731.2,
+3418.64
+]
+]
+]
+},
+{
+"page": 8,
+"system": 1,
+"staff": 9,
+"cell": 3,
+"where": "Cello bar 231",
+"beat": 0.0,
+"his": "A2",
+"signs": [
+[
+"glyph/8/1/9/3/3",
+"A2",
+[
+"natural"
+],
+[
+847.84,
+3402.16,
+873.92,
+3427.92
+]
+]
+]
+},
+{
+"page": 8,
+"system": 1,
+"staff": 9,
+"cell": 12,
+"where": "Cello bar 240",
+"beat": 0.0,
+"his": "B2",
+"signs": [
+[
+"glyph/8/1/9/12/1",
+"B2",
+[
+"natural"
+],
+[
+1570.24,
+3400.24,
+1593.6,
+3420.88
+]
+]
+]
+},
+{
+"page": 8,
+"system": 1,
+"staff": 10,
+"cell": 3,
+"where": "Contrabass bar 231",
+"beat": 0.0,
+"his": "A2",
+"signs": [
+[
+"glyph/8/1/10/3/1",
+"A2",
+[
+"natural"
+],
+[
+853.6,
+3562.72,
+878.72,
+3585.28
+]
+]
+]
+},
+{
+"page": 8,
+"system": 1,
+"staff": 10,
+"cell": 6,
+"where": "Contrabass bar 234",
+"beat": 0.0,
+"his": "B2",
+"signs": [
+[
+"glyph/8/1/10/6/4",
+"B2",
+[
+"natural"
+],
+[
+1070.0,
+3551.04,
+1095.6,
+3577.28
+]
+]
+]
+},
+{
+"page": 8,
+"system": 1,
+"staff": 10,
+"cell": 8,
+"where": "Contrabass bar 236",
+"beat": 0.0,
+"his": "B2",
+"signs": [
+[
+"glyph/8/1/10/8/3",
+"B2",
+[
+"natural"
+],
+[
+1238.0,
+3553.6,
+1263.76,
+3581.28
+]
+]
+]
+},
+{
+"page": 8,
+"system": 1,
+"staff": 10,
+"cell": 12,
+"where": "Contrabass bar 240",
+"beat": 0.0,
+"his": "B2",
+"signs": [
+[
+"glyph/8/1/10/12/4",
+"B2",
+[
+"natural"
+],
+[
+1568.64,
+3559.68,
+1590.56,
+3579.68
+]
+]
+]
+},
+{
+"page": 9,
+"system": 0,
+"staff": 3,
+"cell": 11,
+"where": "Bassoon bar 258",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/9/0/3/11/1",
+"B3",
+[
+"natural"
+],
+[
+1980.405,
+821.935,
+2004.345,
+843.8275
+]
+]
+]
+},
+{
+"page": 9,
+"system": 0,
+"staff": 3,
+"cell": 14,
+"where": "Bassoon bar 261",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/9/0/3/14/3",
+"B3",
+[
+"natural"
+],
+[
+2461.0825,
+830.44,
+2482.5025,
+848.395
+]
+]
+]
+},
+{
+"page": 9,
+"system": 0,
+"staff": 9,
+"cell": 11,
+"where": "Viola bar 258",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/9/0/9/11/2",
+"B3",
+[
+"natural"
+],
+[
+1977.49,
+1689.62,
+1998.725,
+1707.91
+]
+]
+]
+},
+{
+"page": 9,
+"system": 0,
+"staff": 9,
+"cell": 13,
+"where": "Viola bar 260",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/9/0/9/13/3",
+"B3",
+[
+"natural"
+],
+[
+2324.955,
+1695.975,
+2346.965,
+1711.01
+]
+]
+]
+},
+{
+"page": 9,
+"system": 0,
+"staff": 11,
+"cell": 11,
+"where": "Contrabass bar 258",
+"beat": 0.0,
+"his": "B2",
+"signs": [
+[
+"glyph/9/0/11/11/0",
+"B2",
+[
+"natural"
+],
+[
+1977.7275,
+1983.9575,
+2000.4075,
+2004.905
+]
+]
+]
+},
+{
+"page": 9,
+"system": 0,
+"staff": 11,
+"cell": 13,
+"where": "Contrabass bar 260",
+"beat": 0.0,
+"his": "B2",
+"signs": [
+[
+"glyph/9/0/11/13/0",
+"B2",
+[
+"natural"
+],
+[
+2318.9,
+1984.745,
+2340.635,
+2005.22
+]
+]
+]
+},
+{
+"page": 9,
+"system": 1,
+"staff": 0,
+"cell": 6,
+"where": "Flute bar 268",
+"beat": 0.0,
+"his": "B5",
+"signs": [
+[
+"glyph/9/1/0/6/3",
+"B5",
+[
+"natural"
+],
+[
+1501.7431640625,
+2184.4296875,
+1523.3349609375,
+2208.7607421875
+]
+]
+]
+},
+{
+"page": 9,
+"system": 1,
+"staff": 1,
+"cell": 3,
+"where": "Oboe bar 265",
+"beat": 0.0,
+"his": "B4",
+"signs": [
+[
+"glyph/9/1/1/3/1",
+"B4",
+[
+"natural"
+],
+[
+1029.255,
+2398.2075,
+1053.195,
+2419.3125
+]
+]
+]
+},
+{
+"page": 9,
+"system": 1,
+"staff": 3,
+"cell": 1,
+"where": "Bassoon bar 263",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/9/1/3/1/2",
+"B3",
+[
+"natural"
+],
+[
+714.5625,
+2635.14,
+738.66,
+2656.875
+]
+]
+]
+},
+{
+"page": 9,
+"system": 1,
+"staff": 7,
+"cell": 3,
+"where": "Violin bar 265",
+"beat": 0.5,
+"his": "B3",
+"signs": [
+[
+"glyph/9/1/7/3/3",
+"B3",
+[
+"natural"
+],
+[
+1089.105,
+3329.8525,
+1110.6825,
+3353.7925
+]
+]
+]
+},
+{
+"page": 9,
+"system": 1,
+"staff": 7,
+"cell": 6,
+"where": "Violin bar 268",
+"beat": 0.0,
+"his": "B4",
+"signs": [
+[
+"glyph/9/1/7/6/4",
+"B4",
+[
+"natural"
+],
+[
+1506.8994140625,
+3273.689453125,
+1528.974609375,
+3293.8310546875
+]
+]
+]
+},
+{
+"page": 9,
+"system": 1,
+"staff": 7,
+"cell": 9,
+"where": "Violin bar 271",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/9/1/7/9/4",
+"B3",
+[
+"natural"
+],
+[
+2142.955,
+3326.3875,
+2169.2575,
+3352.5325
+]
+]
+]
+},
+{
+"page": 9,
+"system": 1,
+"staff": 8,
+"cell": 1,
+"where": "Viola bar 263",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/9/1/8/1/1",
+"B3",
+[
+"natural"
+],
+[
+717.3975,
+3438.965,
+740.0775,
+3456.605
+]
+]
+]
+},
+{
+"page": 9,
+"system": 1,
+"staff": 8,
+"cell": 3,
+"where": "Viola bar 265",
+"beat": 1.0,
+"his": "A3",
+"signs": [
+[
+"glyph/9/1/8/3/1",
+"A3",
+[
+"natural"
+],
+[
+1134.6225,
+3443.69,
+1157.46,
+3464.6375
+]
+]
+]
+},
+{
+"page": 9,
+"system": 1,
+"staff": 8,
+"cell": 3,
+"where": "Viola bar 265",
+"beat": 1.5,
+"his": "B3",
+"signs": [
+[
+"glyph/9/1/8/3/6",
+"B3",
+[
+"natural"
+],
+[
+1185.0225,
+3436.445,
+1207.23,
+3455.8175
+]
+]
+]
+},
+{
+"page": 10,
+"system": 0,
+"staff": 0,
+"cell": 13,
+"where": "Flute bar 287",
+"beat": 0.0,
+"his": "B5",
+"signs": [
+[
+"glyph/10/0/0/13/7",
+"B5",
+[
+"natural"
+],
+[
+2498.2,
+368.25,
+2522.455,
+393.2925
+]
+]
+]
+},
+{
+"page": 10,
+"system": 0,
+"staff": 1,
+"cell": 1,
+"where": "Oboe bar 275",
+"beat": 0.0,
+"his": "B5",
+"signs": [
+[
+"glyph/10/0/1/1/4",
+"B5",
+[
+"natural"
+],
+[
+669.3725,
+535.5325,
+693.47,
+556.6375
+]
+]
+]
+},
+{
+"page": 10,
+"system": 0,
+"staff": 7,
+"cell": 1,
+"where": "Violin bar 275",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/10/0/7/1/5",
+"B3",
+[
+"natural"
+],
+[
+676.9325,
+1492.2775,
+699.77,
+1513.0675
+]
+]
+]
+},
+{
+"page": 10,
+"system": 0,
+"staff": 7,
+"cell": 2,
+"where": "Violin bar 276",
+"beat": 1.0,
+"his": "B4",
+"signs": [
+[
+"glyph/10/0/7/2/2",
+"B4",
+[
+"natural"
+],
+[
+881.56,
+1436.995,
+903.7675,
+1457.155
+]
+]
+]
+},
+{
+"page": 10,
+"system": 0,
+"staff": 7,
+"cell": 2,
+"where": "Violin bar 276",
+"beat": 1.5,
+"his": "B4",
+"signs": [
+[
+"glyph/10/0/7/2/2",
+"B4",
+[
+"natural"
+],
+[
+881.56,
+1436.995,
+903.7675,
+1457.155
+]
+]
+]
+},
+{
+"page": 10,
+"system": 0,
+"staff": 7,
+"cell": 9,
+"where": "Violin bar 283",
+"beat": 0.5,
+"his": "E5",
+"signs": [
+[
+"glyph/10/0/7/9/9",
+"E5",
+[
+"natural"
+],
+[
+1937.3075,
+1411.48,
+1958.4125,
+1424.5525
+]
+]
+]
+},
+{
+"page": 10,
+"system": 0,
+"staff": 7,
+"cell": 9,
+"where": "Violin bar 283",
+"beat": 1.0,
+"his": "E5",
+"signs": [
+[
+"glyph/10/0/7/9/9",
+"E5",
+[
+"natural"
+],
+[
+1937.3075,
+1411.48,
+1958.4125,
+1424.5525
+]
+]
+]
+},
+{
+"page": 10,
+"system": 0,
+"staff": 7,
+"cell": 13,
+"where": "Violin bar 287",
+"beat": 0.5,
+"his": "B5",
+"signs": [
+[
+"glyph/10/0/7/13/10",
+"B5",
+[
+"natural"
+],
+[
+2528.44,
+1373.05,
+2550.805,
+1401.715
+]
+]
+]
+},
+{
+"page": 10,
+"system": 0,
+"staff": 7,
+"cell": 13,
+"where": "Violin bar 287",
+"beat": 1.0,
+"his": "B5",
+"signs": [
+[
+"glyph/10/0/7/13/10",
+"B5",
+[
+"natural"
+],
+[
+2528.44,
+1373.05,
+2550.805,
+1401.715
+]
+]
+]
+},
+{
+"page": 10,
+"system": 0,
+"staff": 8,
+"cell": 1,
+"where": "Violin bar 275",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/10/0/8/1/3",
+"B3",
+[
+"natural"
+],
+[
+675.0425,
+1633.545,
+697.25,
+1656.855
+]
+]
+]
+},
+{
+"page": 10,
+"system": 0,
+"staff": 8,
+"cell": 11,
+"where": "Violin bar 285",
+"beat": 0.0,
+"his": "E4",
+"signs": [
+[
+"glyph/10/0/8/11/1",
+"E4",
+[
+"natural"
+],
+[
+2208.475,
+1609.29,
+2232.5725,
+1629.45
+]
+]
+]
+},
+{
+"page": 10,
+"system": 0,
+"staff": 8,
+"cell": 11,
+"where": "Violin bar 285",
+"beat": 0.5,
+"his": "E4",
+"signs": [
+[
+"glyph/10/0/8/11/1",
+"E4",
+[
+"natural"
+],
+[
+2208.475,
+1609.29,
+2232.5725,
+1629.45
+]
+]
+]
+},
+{
+"page": 10,
+"system": 0,
+"staff": 8,
+"cell": 11,
+"where": "Violin bar 285",
+"beat": 1.0,
+"his": "E4",
+"signs": [
+[
+"glyph/10/0/8/11/1",
+"E4",
+[
+"natural"
+],
+[
+2208.475,
+1609.29,
+2232.5725,
+1629.45
+]
+]
+]
+},
+{
+"page": 10,
+"system": 0,
+"staff": 9,
+"cell": 1,
+"where": "Viola bar 275",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/10/0/9/1/12",
+"B3",
+[
+"natural"
+],
+[
+676.775,
+1730.7675,
+701.8175,
+1750.455
+]
+]
+]
+},
+{
+"page": 10,
+"system": 0,
+"staff": 9,
+"cell": 8,
+"where": "Viola bar 282",
+"beat": 1.5,
+"his": "B3",
+"signs": [
+[
+"glyph/10/0/9/8/8",
+"B3",
+[
+"natural"
+],
+[
+1832.6475,
+1730.925,
+1855.3275,
+1749.9825
+]
+]
+]
+},
+{
+"page": 10,
+"system": 0,
+"staff": 10,
+"cell": 1,
+"where": "Cello bar 275",
+"beat": 0.0,
+"his": "B2",
+"signs": [
+[
+"glyph/10/0/10/1/1",
+"B2",
+[
+"natural"
+],
+[
+683.8625,
+1883.3275,
+706.2275,
+1904.275
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 1,
+"cell": 8,
+"where": "Oboe bar 296",
+"beat": 0.0,
+"his": "A5",
+"signs": [
+[
+"glyph/10/1/1/8/8",
+"A5",
+[
+"natural"
+],
+[
+1741.9025,
+2229.155,
+1764.425,
+2234.9825
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 3,
+"cell": 14,
+"where": "Bassoon bar 302",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/10/1/3/14/4",
+"B3",
+[
+"natural"
+],
+[
+2549.3175,
+2498.6675,
+2575.62,
+2520.875
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 7,
+"cell": 4,
+"where": "Violin bar 292",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/10/1/7/4/1",
+"B3",
+[
+"natural"
+],
+[
+1064.855,
+3181.9425,
+1087.6925,
+3204.465
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 7,
+"cell": 5,
+"where": "Violin bar 293",
+"beat": 0.0,
+"his": "B5",
+"signs": [
+[
+"glyph/10/1/7/5/3",
+"B5",
+[
+"natural"
+],
+[
+1225.705,
+3069.015,
+1247.5975,
+3090.75
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 7,
+"cell": 7,
+"where": "Violin bar 295",
+"beat": 0.5,
+"his": "B3",
+"signs": [
+[
+"glyph/10/1/7/7/3",
+"B3",
+[
+"natural"
+],
+[
+1610.7975,
+3185.7225,
+1631.9025,
+3209.6625
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 7,
+"cell": 9,
+"where": "Violin bar 297",
+"beat": 0.5,
+"his": "A5",
+"signs": [
+[
+"glyph/10/1/7/9/5",
+"A5",
+[
+"natural"
+],
+[
+1950.7325,
+3075.315,
+1971.995,
+3095.9475
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 7,
+"cell": 9,
+"where": "Violin bar 297",
+"beat": 1.0,
+"his": "A5",
+"signs": [
+[
+"glyph/10/1/7/9/5",
+"A5",
+[
+"natural"
+],
+[
+1950.7325,
+3075.315,
+1971.995,
+3095.9475
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 7,
+"cell": 9,
+"where": "Violin bar 297",
+"beat": 1.5,
+"his": "A5",
+"signs": [
+[
+"glyph/10/1/7/9/5",
+"A5",
+[
+"natural"
+],
+[
+1950.7325,
+3075.315,
+1971.995,
+3095.9475
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 7,
+"cell": 11,
+"where": "Violin bar 299",
+"beat": 0.5,
+"his": "A4",
+"signs": [
+[
+"glyph/10/1/7/11/3",
+"A4",
+[
+"natural"
+],
+[
+2246.7325,
+3138.0,
+2270.6725,
+3156.27
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 7,
+"cell": 11,
+"where": "Violin bar 299",
+"beat": 1.0,
+"his": "A4",
+"signs": [
+[
+"glyph/10/1/7/11/3",
+"A4",
+[
+"natural"
+],
+[
+2246.7325,
+3138.0,
+2270.6725,
+3156.27
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 8,
+"cell": 5,
+"where": "Violin bar 293",
+"beat": 0.0,
+"his": "B4",
+"signs": [
+[
+"glyph/10/1/8/5/3",
+"B4",
+[
+"natural"
+],
+[
+1225.6,
+3277.4,
+1249.44,
+3297.72
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 8,
+"cell": 6,
+"where": "Violin bar 294",
+"beat": 0.5,
+"his": "B3",
+"signs": [
+[
+"glyph/10/1/8/6/2",
+"B3",
+[
+"natural"
+],
+[
+1434.92,
+3335.32,
+1458.12,
+3357.4
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 8,
+"cell": 7,
+"where": "Violin bar 295",
+"beat": 0.5,
+"his": "B3",
+"signs": [
+[
+"glyph/10/1/8/7/0",
+"B3",
+[
+"natural"
+],
+[
+1610.32,
+3335.8,
+1631.92,
+3357.4
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 8,
+"cell": 9,
+"where": "Violin bar 297",
+"beat": 0.5,
+"his": "A5",
+"signs": [
+[
+"glyph/10/1/8/9/2",
+"A5",
+[
+"natural"
+],
+[
+1949.68,
+3227.48,
+1970.8,
+3248.92
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 8,
+"cell": 9,
+"where": "Violin bar 297",
+"beat": 1.0,
+"his": "A5",
+"signs": [
+[
+"glyph/10/1/8/9/2",
+"A5",
+[
+"natural"
+],
+[
+1949.68,
+3227.48,
+1970.8,
+3248.92
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 8,
+"cell": 9,
+"where": "Violin bar 297",
+"beat": 1.5,
+"his": "A5",
+"signs": [
+[
+"glyph/10/1/8/9/2",
+"A5",
+[
+"natural"
+],
+[
+1949.68,
+3227.48,
+1970.8,
+3248.92
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 8,
+"cell": 11,
+"where": "Violin bar 299",
+"beat": 0.5,
+"his": "A4",
+"signs": [
+[
+"glyph/10/1/8/11/7",
+"A4",
+[
+"natural"
+],
+[
+2242.8,
+3294.2,
+2266.0,
+3304.92
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 8,
+"cell": 11,
+"where": "Violin bar 299",
+"beat": 1.0,
+"his": "A4",
+"signs": [
+[
+"glyph/10/1/8/11/7",
+"A4",
+[
+"natural"
+],
+[
+2242.8,
+3294.2,
+2266.0,
+3304.92
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 8,
+"cell": 12,
+"where": "Violin bar 300",
+"beat": 0.0,
+"his": "A3",
+"signs": [
+[
+"glyph/10/1/8/12/1",
+"A3",
+[
+"natural"
+],
+[
+2384.72,
+3341.72,
+2411.44,
+3363.48
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 9,
+"cell": 9,
+"where": "Viola bar 297",
+"beat": 0.5,
+"his": "A4",
+"signs": [
+[
+"glyph/10/1/9/9/2",
+"A4",
+[
+"natural"
+],
+[
+1952.15,
+3392.7225,
+1972.31,
+3410.835
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 9,
+"cell": 9,
+"where": "Viola bar 297",
+"beat": 1.0,
+"his": "A4",
+"signs": [
+[
+"glyph/10/1/9/9/2",
+"A4",
+[
+"natural"
+],
+[
+1952.15,
+3392.7225,
+1972.31,
+3410.835
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 9,
+"cell": 9,
+"where": "Viola bar 297",
+"beat": 1.5,
+"his": "A4",
+"signs": [
+[
+"glyph/10/1/9/9/2",
+"A4",
+[
+"natural"
+],
+[
+1952.15,
+3392.7225,
+1972.31,
+3410.835
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 9,
+"cell": 11,
+"where": "Viola bar 299",
+"beat": 0.5,
+"his": "A3",
+"signs": [
+[
+"glyph/10/1/9/11/2",
+"A3",
+[
+"natural"
+],
+[
+2241.85,
+3448.635,
+2263.4275,
+3470.2125
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 9,
+"cell": 11,
+"where": "Viola bar 299",
+"beat": 1.0,
+"his": "A3",
+"signs": [
+[
+"glyph/10/1/9/11/2",
+"A3",
+[
+"natural"
+],
+[
+2241.85,
+3448.635,
+2263.4275,
+3470.2125
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 9,
+"cell": 11,
+"where": "Viola bar 299",
+"beat": 1.5,
+"his": "A3",
+"signs": [
+[
+"glyph/10/1/9/11/2",
+"A3",
+[
+"natural"
+],
+[
+2241.85,
+3448.635,
+2263.4275,
+3470.2125
+]
+]
+]
+},
+{
+"page": 10,
+"system": 1,
+"staff": 9,
+"cell": 14,
+"where": "Viola bar 302",
+"beat": 0.0,
+"his": "B3",
+"signs": [
+[
+"glyph/10/1/9/14/1",
+"B3",
+[
+"natural"
+],
+[
+2559.87,
+3445.6425,
+2582.865,
+3466.905
+]
+]
+]
+}
+]
+}
