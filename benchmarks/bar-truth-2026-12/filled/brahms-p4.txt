@@ -160,19 +160,19 @@
 61: Gb4/4. Gn3/4.
 62: Gn4/4. Ab3/4.
 63: Ab4/4. En4/4.~  {piu-f@1.5 slur-start@1.5}
-64: E4/4 D#4/8 En4/4.~  {slur-stop@1 slur-start@1.5}
-65: E4/4 D#4/8 En4/4.~  {slur-stop@1 slur-start@1.5}
-66: E4/4 D#4/8 F#4/4.~  {slur-stop@1 accent@1.5}
+64: E4/4 D#4/8 En4/4.~  {slur-stop@1 slur-start@1.5 staccato@1}
+65: E4/4 D#4/8 En4/4.~  {slur-stop@1 slur-start@1.5 staccato@1}
+66: E4/4 D#4/8 F#4/4.~  {slur-stop@1 accent@1.5 staccato@1}
 67: F#4/4. B3+G4/4.~  {accent@1.5}
 68: B3+G4/4. G3+Fn4/8*3
 69: G3+F4/2.*  {ff@0}
 
 [12 Violoncello]   # system 0, staff 12
-59: Db3/4 r/8 Fb4/4.~  {ff@1.5 accent@1.5 slur-start@1.5}
-60: Fb4/4 Eb4/8 Fb4/4.~  {slur-stop@1 accent@1.5 slur-start@1.5}
-61: Fb4/4 Eb4/8 Fb4/4.~  {slur-stop@1 accent@1.5 slur-start@1.5}
-62: Fb4/4 Eb4/8 Fb4/4.~  {slur-stop@1 accent@1.5 slur-start@1.5}
-63: Fb4/4 Eb4/8 Dn4/4.  {slur-stop@1 piu-f@1.5}
+59: Db3/4 r/8 Fb4/4.~  {slur-stop@0 ff@1.5 accent@1.5 slur-start@1.5}
+60: Fb4/4 Eb4/8 Fb4/4.~  {slur-stop@1 accent@1.5 slur-start@1.5 staccato@1}
+61: Fb4/4 Eb4/8 Fb4/4.~  {slur-stop@1 accent@1.5 slur-start@1.5 staccato@1}
+62: Fb4/4 Eb4/8 Fb4/4.~  {slur-stop@1 accent@1.5 slur-start@1.5 staccato@1}
+63: Fb4/4 Eb4/8 Dn4/4.  {slur-stop@1 piu-f@1.5 staccato@1}
 64: D3/4. C#4/4.  {pesante@0}
 65: C#3/4. Cn4/4.
 66: Cn3/4. Bn3/4.
@@ -182,10 +182,10 @@
 
 [13 Contrabass]   # system 0, staff 13
 59: r/4 r/8 Fb4/4.~  {ff@1.5 accent@1.5 slur-start@1.5}
-60: Fb4/4 Eb4/8 Fb4/4.~  {slur-stop@1 accent@1.5 slur-start@1.5}
-61: Fb4/4 Eb4/8 Fb4/4.~  {slur-stop@1 accent@1.5 slur-start@1.5}
-62: Fb4/4 Eb4/8 Fb4/4.~  {slur-stop@1 accent@1.5 slur-start@1.5}
-63: Fb4/4 Eb4/8 Dn4/4.  {slur-stop@1 piu-f@1.5}
+60: Fb4/4 Eb4/8 Fb4/4.~  {slur-stop@1 accent@1.5 slur-start@1.5 staccato@1}
+61: Fb4/4 Eb4/8 Fb4/4.~  {slur-stop@1 accent@1.5 slur-start@1.5 staccato@1}
+62: Fb4/4 Eb4/8 Fb4/4.~  {slur-stop@1 accent@1.5 slur-start@1.5 staccato@1}
+63: Fb4/4 Eb4/8 Dn4/4.  {slur-stop@1 piu-f@1.5 staccato@1}
 64: D3/4. C#4/4.  {pesante@0}
 65: C#3/4. Cn4/4.
 66: Cn3/4. Bn3/4.
@@ -202,7 +202,7 @@
 75: Ab5+Ab6/4 F6/8 D6/4 Bn5/8  {a2@0 staccato@1 staccato@1.5 staccato@2.5}
 76: Ab5/4 F5/8 D5/4 C5/8  {staccato@0 staccato@1 staccato@1.5 staccato@2.5}
 77: Bn4/8 r/8*2 G5+D6/8 r/8*2  {staccato@0 staccato@1.5}
-78: G5+En6/8 r/8*2 Ab5+F6/4.~  {staccato@0 a2@1.5}
+78: G5+En6/8 r/8*2 Ab5+F6/4.~  {staccato@0 a2@1.5 slur-start@1.5}
 
 [1 Oboe]   # system 1, staff 1
 70: Eb5+C6/8 r/8*2 r/4 r/8  {staccato@0}
