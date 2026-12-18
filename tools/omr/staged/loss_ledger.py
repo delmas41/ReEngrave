@@ -620,11 +620,13 @@ def note_wrong(ctx: Ctx, it: dict) -> dict:
             at = [a for a in near if abs(a.cy - (bx[1] + bx[3]) / 2) <= 1.0 * st]
             if at or near:
                 ev["sign_box"] = (at or near)[0].subject
-            sign = ("a sign boxed beside the head at its height (%s)" % at[0].cls if at else
-                    "a sign boxed beside the head at another height" if near else "no detector box for a sign beside the head")
+            # box centres within a step: they cannot tell this note's sign from a stacked neighbour's a step away (2.599 r2 names
+            # the sign by its own filed height; 5 of its 10 "bound elsewhere" signs are such a neighbour here)
+            sign = ("a sign box beside the head, within a step of its height (%s)" % at[0].cls if at else
+                    "a sign box beside the head, further from its height" if near else "no detector box for a sign beside the head")
         # the sign's own read (page_accidental_ink) and its binding (accidental_owner) are not saved: a detector sign box beside the head
         # says a sign was boxed at GATHER and lost after; no box says nothing about the ink reader -> cannot tell
-        stage = BOXED_LATER if sign and sign.startswith("a sign boxed beside the head at its height") else CANNOT
+        stage = BOXED_LATER if sign and sign.startswith("a sign box beside the head, within a step") else CANNOT
         return fate(stage, "accidental to note", sign or "head box not found",
                     how="written %s for his %s (the accidental only)" % (it.get("got"), it.get("truth")), missing=["accidental"], **ev)
     # the note written at this beat is HIS note of another beat of the bar, itself not written right there: the bar's time slid
