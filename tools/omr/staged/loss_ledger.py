@@ -564,6 +564,7 @@ class Ctx:
     items_by_cell: Dict[Tuple[int, int, int, int], List[dict]] = field(default_factory=dict)
     slid_cache: Dict[Tuple[int, int, int, int], Optional[str]] = field(default_factory=dict)
     stacc_cache: Dict[Tuple[int, int, int, int], Dict[str, Optional[float]]] = field(default_factory=dict)
+    carry: Dict[Tuple[str, str], int] = field(default_factory=dict)
     unslid: set = field(default_factory=set)            # staff-bars where a "written at another beat" label was refused: the bar did not slide
     slid_hung: Dict[Tuple[int, int, int, int], bool] = field(default_factory=dict)   # staff-bars whose later rows hang on the first wrong thing -> is it our extra
 
@@ -1490,6 +1491,7 @@ def ledger_for_read(r: Read, truth=None, pages_taken: Optional[set] = None, log=
         rows.append(base)
     if traceable:
         rehang_slid(ctx, rows, items)
+        carry_pass(ctx, rows, items)
     log("  %s p%s: %d items, %d not right, %d first losses (%s)" % (r.plate, ",".join(map(str, pages)), len(items), len(rows),
                                                                    sum(1 for x in rows if x["first_loss"]), r.source))
     info["items"] = len(items)
@@ -1497,6 +1499,7 @@ def ledger_for_read(r: Read, truth=None, pages_taken: Optional[set] = None, log=
                         hung_rows=sum(1 for x in rows if x.get("evidence", {}).get("first_wrong")),
                         hung_after_extra_rows=sum(1 for x in rows if x.get("evidence", {}).get("slid_after_extra")),
                         unslid_bars=len(ctx.unslid - set(ctx.slid_hung)))
+    info["carry"] = {"%s_%s" % k: v for k, v in getattr(ctx, "carry", {}).items()}
     return rows, right, info
 
 
@@ -1546,16 +1549,142 @@ def rehang_slid(ctx: Ctx, rows: List[dict], items: Sequence[dict]) -> None:
                             slid_after=what, slid_after_extra=extra, first_wrong=list(rk)))
             x.pop("hanging", None)
             ctx.slid_hung[place] = extra
+    settle_hangs(rows, moved)
+
+
+def settle_hangs(rows: List[dict], moved: Dict[tuple, tuple]) -> None:
+    """After rows were re-hung (`moved`: old first-loss key -> its new root key): the rows that hung on a moved row hang on its new root,
+    and every first loss's `hanging` count is made again from the rows."""
     if not moved:
         return
-    for x in rows:                  # a row that hung on a moved row hangs on its new root
+    for x in rows:
         if not x["first_loss"] and x.get("root") and tuple(x["root"]) in moved:
             x["root"] = list(moved[tuple(x["root"])])
     cnt = collections.Counter(tuple(x["root"]) for x in rows if not x["first_loss"] and x.get("root"))
     for x in rows:
-        if x["first_loss"] and "hanging" in x or tuple(x["key"]) in set(moved.values()):
-            if x["first_loss"]:
-                x["hanging"] = cnt.get(tuple(x["key"]), 0)
+        if x["first_loss"] and "hanging" in x:
+            x["hanging"] = cnt.get(tuple(x["key"]), 0)
+
+
+#: ROADMAP 2.601 r3 (Probe A): a note whose accidental is not printed at it but comes from an earlier note.
+CARRY_TIE = "EXPORT: accidental not carried across a tie"
+CARRY_BAR = CANNOT          # whether EVALUATE's `apply_printed_accidental` fired for the later note is not saved
+STAGE_OF[CARRY_TIE] = "EXPORT"
+STAGES = STAGES + (CARRY_TIE,)
+
+
+def carry_pass(ctx: Ctx, rows: List[dict], items: Sequence[dict]) -> None:
+    """ROADMAP 2.601 r3 (Probe A). Among the "no sign read before the note" rows, a note whose accidental is not printed at it but comes
+    THROUGH A TIE from the note before (across the barline, and into the next system of the page; never past the page edge), or from an
+    earlier note of the same letter and octave in its own bar, is not a sign we failed to read. Its sign is at the origin: where the origin
+    is itself lost the row hangs on the origin's own first loss; where the origin is written right the row keeps its own, named for the carry.
+    His tie is followed back with the scorer's own rule for where a tie ends (`bar_truth.name_first_losses.stop_of`)."""
+    idx: Dict[Tuple[int, int, int, int], List[dict]] = collections.defaultdict(list)
+    byk: Dict[tuple, dict] = {}
+    for i in items:
+        idx[(i["page"], i["system"], i["staff"], i["cell"])].append(i)
+        byk[BT._ikey(i)] = i
+    last: Dict[Tuple[int, int, int], int] = {}
+    for (pg, sy, sf, ce) in idx:
+        last[(pg, sy, sf)] = max(last.get((pg, sy, sf), -1), ce)
+
+    def stop_key(it: dict) -> Optional[tuple]:
+        q, t = it.get("q"), it.get("t")
+        if q is None or t is None:
+            return None
+        p = it["sub"].split()[-1]
+        cell = (it["page"], it["system"], it["staff"], it["cell"])
+        end = round(t + q, 4)
+        bar_end = max([(j["t"] or 0) + (j.get("q") or 0) for j in idx[cell] if j["kind"] in ("pitch", "rest") and j.get("q")] or [0])
+        if end < round(bar_end, 4) - 1e-6:
+            return ("pitch",) + cell + ("beat %g %s" % (end, p),)
+        nxt = None
+        if it["cell"] < last.get(cell[:3], -1):
+            nxt = (it["page"], it["system"], it["staff"], it["cell"] + 1)
+        elif (it["page"], it["system"] + 1, it["staff"], 0) in idx:
+            nxt = (it["page"], it["system"] + 1, it["staff"], 0)
+        return ("pitch",) + nxt + ("beat 0 %s" % p,) if nxt else None
+
+    into: Dict[tuple, dict] = {}
+    for i in items:
+        if i["kind"] == "tie" and i.get("truth") == "tied":
+            k = stop_key(i)
+            if k in byk:
+                into[k] = i
+    by_row = {tuple(x["key"]): x for x in rows}
+
+    def root_of(k: tuple) -> tuple:
+        x = by_row.get(k)
+        return tuple(x["root"]) if x is not None and not x["first_loss"] and x.get("root") else k
+
+    moved: Dict[tuple, tuple] = {}
+    for x in rows:
+        if not (x["first_loss"] and x["stage"] == NEVER and x["reason"] == "no sign read before the note" and x["bt_kind"] == "pitch"):
+            continue
+        k = tuple(x["key"])
+        it = byk.get(k)
+        if it is None:
+            continue
+        chain, cur = [], k            # [(tie item, the note it comes from)], nearest first
+        while cur in into:
+            j = into[cur]
+            cur = ("pitch", j["page"], j["system"], j["staff"], j["cell"], j["sub"])
+            if cur not in byk or any(cur == c[1] for c in chain):
+                break
+            chain.append((j, cur))
+        via = None
+        if chain:
+            origins = [byk[c[1]] for c in reversed(chain)]            # the earliest first
+            bad = [o for o in origins if o["verdict"] != "right"]
+            if bad:
+                o = bad[0]
+                via = ("hang", root_of(BT._ikey(o)), "hangs on the tied-from note %s %s (its accidental is carried through a tie)" % (o["where"], o["sub"]),
+                       "his note is tied from the %s of %s; the sign is printed there, not at this note" % (o["sub"].split()[-1], o["where"]), "tie")
+            else:
+                j, c = chain[0]
+                o = byk[c]
+                tie_row = by_row.get(BT._ikey(j))
+                via = ("own", CARRY_TIE, "accidental carried by a tie, not carried in our file",
+                       "his note is tied from the %s of %s, which is written right; %s" % (
+                           o["sub"].split()[-1], o["where"],
+                           "his tie is written (the export carries an accidental through a written tie link, `export._record_tie_spans`), the stop was not given it"
+                           if j["verdict"] == "right" else "his tie is %s in our file (%s): the export carries an accidental only through a written tie link"
+                           % (j["verdict"], (tie_row or {}).get("stage", "-"))), "tie")
+        else:
+            nm = it["truth"]
+            earlier = sorted((j for j in idx[(it["page"], it["system"], it["staff"], it["cell"])] if j["kind"] == "pitch" and j is not it
+                              and j.get("t") is not None and it.get("t") is not None and j["t"] < it["t"] - 1e-6 and j["truth"] == nm),
+                             key=lambda j: j["t"])
+            if earlier:
+                bad = [j for j in earlier if j["verdict"] != "right"]
+                if bad:
+                    o = bad[0]
+                    via = ("hang", root_of(BT._ikey(o)), "hangs on the same note of beat %g of its bar (its accidental is carried from there)" % o["t"],
+                           "his %s of beat %g stands before it in the bar; the sign is printed there" % (nm, o["t"]), "bar")
+                else:
+                    o = earlier[0]
+                    via = ("own", CARRY_BAR, "accidental carried from beat %g of the bar, not carried in our file" % o["t"],
+                           "his %s of beat %g is written right; the later note of the bar should carry its sign (EVALUATE, `apply_printed_accidental`; "
+                           "whether the rule fired is not saved)" % (nm, o["t"]), "bar")
+        if via is None:
+            continue
+        kind, a, b_, how, source = via
+        if kind == "hang":
+            if a == k:
+                continue
+            moved[k] = a
+            x.update(first_loss=False, root=list(a), hangs_on=list(a), **fate(HANGS, None, b_, how=how, carried_through=source))
+            x.pop("hanging", None)
+        else:
+            ev = dict(x.get("evidence") or {})
+            x.update(**fate(a, "export" if source == "tie" else None, b_, how=how, missing=x.get("missing") or [], carried_through=source, **{
+                kk: vv for kk, vv in ev.items() if kk in ("box", "cls", "box_reader", "blue")}))
+    settle_hangs(rows, moved)
+    ctx.carry = collections.Counter()
+    for x in rows:
+        e = x.get("evidence") or {}
+        if e.get("carried_through"):
+            ctx.carry[(e["carried_through"], "hang" if not x["first_loss"] else "own")] += 1
 
 
 def build(reads: Sequence[Read], truth=None, log=print) -> Dict[str, Any]:
@@ -1656,6 +1785,11 @@ def summary(led: Dict[str, Any], totals_bad: Optional[List[str]], top: int = 40)
     L.append("  written-at-another-beat rows (2.601 r3): %d staff-bars whose time slid hang %d later rows on the bar's first wrong thing; in %d of "
              "those bars (%d rows) it is our own EXTRA mark; %d more staff-bars did not slide (written beats and lengths are his), their rows are "
              "read by the other rules" % (sl["hung_bars"], sl["hung_rows"], sl["hung_after_extra_bars"], sl["hung_after_extra_rows"], sl["unslid_bars"]))
+    ca = collections.Counter()
+    for info in led["reads"]:
+        ca.update(info.get("carry") or {})
+    L.append("  accidental not printed at the note (2.601 r3): hanging on the origin's loss: %d through a tie, %d inside the bar; own row, origin written "
+             "right: %d through a tie, %d inside the bar" % (ca["tie_hang"], ca["bar_hang"], ca["tie_own"], ca["bar_own"]))
     L.append("")
     L.append("GROUPS by (kind, stage, reader, reason), largest first -- lost per publisher, hidden, items hanging on them")
     for i, e in enumerate(groups(rows)[:top], 1):
