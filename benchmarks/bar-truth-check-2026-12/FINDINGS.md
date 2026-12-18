@@ -136,3 +136,13 @@ against ours, grouped by page and staff; nothing here is checked on the print ye
   place from its ink) is on part of it; its wide read scored against this truth says how much.
   NOTE MISSING ALONE, 68: 67 are in marked bars (he can see them); + 110 hang on them. REST OR VALUE, 73: 55 marked;
   Oboe 20, Flute 13.
+THE SCORER NOW READS `!` (2026-12-17, Sean: *"You session can handle the communication and fix"*): `bar_truth._pitch` is
+brought in step with the 2.448 session's `benchmarks/bar-truth-2026-12/fill.py:_pitch` (same regex, same return: the
+flag is true for a natural or a `!`); `tools/omr/tests/test_bar_truth_printed_sign_2_448.py` parses every bar of his
+Litolff page 4. Page 4 re-scored with the real scorer = the scratch-patch score line for line, so the table above
+stands. STILL NOT CHECKED: that our file PRINTS that courtesy sign (the flag is carried, nothing scores it yet).
+FOR THE 2.448 SESSION (a direct note to it was held and expired undelivered): when `fill.py`'s grammar gains a token,
+mirror it in `bar_truth.py` (`_pitch` / `parse_bar`) in the same landing, or name the token in the landing commit.
+Fast tier on this tree: 13,777 passed, 24 skipped, 6 xfailed, 1 failed -- the flow-map freshness test, which fails in
+the manager's checkout only because surya is not available there (4 lines about `bar_number_text.surya_available()`),
+not from this change.

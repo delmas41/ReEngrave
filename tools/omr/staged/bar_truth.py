@@ -68,12 +68,16 @@ CLEF_NAME = {("C", "4"): "tenor", ("C", "3"): "alto", ("F", "4"): "bass", ("G", 
 
 
 def _pitch(tok: str) -> Tuple[str, int, int, bool]:
-    m = re.fullmatch(r"([A-G])(bb|b|#|x|n)?(\d)", tok)
+    # a trailing '!' (Ab5!) is a sign the page PRINTS though the key already gives it -- a courtesy flat or sharp
+    # (Sean, Litolff p4 tile 81: "the very last eighth note should have a flat sign in front of it"). Kept in step with
+    # the 2.448 session's `benchmarks/bar-truth-2026-12/fill.py:_pitch`, which this grammar is a copy of: the scorer's copy
+    # had fallen behind and raised on Litolff p4 (2026-12-18). The pitch is scored as spelled; the flag says a sign is printed.
+    m = re.fullmatch(r"([A-G])(bb|b|#|x|n)?(\d)(!?)", tok)
     if not m:
         raise ValueError("bad pitch %r" % tok)
     acc = m.group(2) or ""
     alt = STEP_ALT[acc]
-    return m.group(1), int(m.group(3)), (alt if alt is not None else 0), acc == "n"
+    return m.group(1), int(m.group(3)), (alt if alt is not None else 0), acc == "n" or m.group(4) == "!"
 
 
 def pname(step: str, octave: int, alter: int) -> str:
