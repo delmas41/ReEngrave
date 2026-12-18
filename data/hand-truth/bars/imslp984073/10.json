@@ -2804,6 +2804,1406 @@
     "n": 80,
     "said": "good"
    }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 8,
+    "cell": 11,
+    "bar": "285",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2188.0,
+     1488.0,
+     2344.0,
+     1689.0
+    ]
+   },
+   "events": "En4/8 E4/8*2 Bb3/8",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 81,
+    "said": "81 through 90, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 8,
+    "cell": 12,
+    "bar": "286",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2344.0,
+     1488.0,
+     2473.0,
+     1689.0
+    ]
+   },
+   "events": "F4/8*3 C4/8",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 82,
+    "said": "81 through 90, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 8,
+    "cell": 13,
+    "bar": "287",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2473.0,
+     1488.0,
+     2633.0,
+     1689.0
+    ]
+   },
+   "events": "Ab4/8*3 F4/8",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 83,
+    "said": "81 through 90, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 0,
+    "bar": "274",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     340.0,
+     1632.0,
+     650.0,
+     1833.0
+    ]
+   },
+   "events": "F3/8 D3/8*3",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 84,
+    "said": "81 through 90, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 1,
+    "bar": "275",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     650.0,
+     1632.0,
+     811.0,
+     1833.0
+    ]
+   },
+   "events": "Bn3/8 Ab3/8*3",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 85,
+    "said": "81 through 90, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 2,
+    "bar": "276",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     811.0,
+     1632.0,
+     975.0,
+     1833.0
+    ]
+   },
+   "events": "G3/2*",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 86,
+    "said": "81 through 90, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 3,
+    "bar": "277",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     975.0,
+     1632.0,
+     1119.0,
+     1833.0
+    ]
+   },
+   "events": "G3/8 C4/8 Eb4/8*2",
+   "marks": "f@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 87,
+    "said": "81 through 90, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 4,
+    "bar": "278",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1119.0,
+     1632.0,
+     1263.0,
+     1833.0
+    ]
+   },
+   "events": "D4/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 88,
+    "said": "81 through 90, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 5,
+    "bar": "279",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1263.0,
+     1632.0,
+     1400.0,
+     1833.0
+    ]
+   },
+   "events": "D4/8 F4/8*2 D4/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 89,
+    "said": "81 through 90, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 6,
+    "bar": "280",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1400.0,
+     1632.0,
+     1544.0,
+     1833.0
+    ]
+   },
+   "events": "Eb4/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 90,
+    "said": "81 through 90, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 7,
+    "bar": "281",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1544.0,
+     1632.0,
+     1692.0,
+     1833.0
+    ]
+   },
+   "events": "Eb4/8*3 C4/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 91,
+    "said": "91 through 100, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 8,
+    "bar": "282",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1692.0,
+     1632.0,
+     1871.0,
+     1833.0
+    ]
+   },
+   "events": "F4/8*3 Bn3/8",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 92,
+    "said": "91 through 100, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 9,
+    "bar": "283",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1871.0,
+     1632.0,
+     2049.0,
+     1833.0
+    ]
+   },
+   "events": "G4/8*3 Bb3/8",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 93,
+    "said": "91 through 100, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 10,
+    "bar": "284",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     2049.0,
+     1632.0,
+     2188.0,
+     1833.0
+    ]
+   },
+   "events": "Ab4/8 Ab3/8*2 F3/8",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 94,
+    "said": "91 through 100, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 11,
+    "bar": "285",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     2188.0,
+     1632.0,
+     2344.0,
+     1833.0
+    ]
+   },
+   "events": "Bb3/8*3 G3/8",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 95,
+    "said": "91 through 100, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 12,
+    "bar": "286",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     2344.0,
+     1632.0,
+     2473.0,
+     1833.0
+    ]
+   },
+   "events": "C4/8*3 Ab3/8",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 96,
+    "said": "91 through 100, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 9,
+    "cell": 13,
+    "bar": "287",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     2473.0,
+     1632.0,
+     2633.0,
+     1833.0
+    ]
+   },
+   "events": "F4/8*3 D4/8",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 97,
+    "said": "91 through 100, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 0,
+    "bar": "274",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     340.0,
+     1777.0,
+     650.0,
+     2003.0
+    ]
+   },
+   "events": "F3/8 D3/8*3",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 98,
+    "said": "91 through 100, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 1,
+    "bar": "275",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     650.0,
+     1777.0,
+     811.0,
+     2003.0
+    ]
+   },
+   "events": "Bn2/8 Ab2/8*3",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 99,
+    "said": "91 through 100, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 2,
+    "bar": "276",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     811.0,
+     1777.0,
+     975.0,
+     2003.0
+    ]
+   },
+   "events": "G2/8 G3/8*3",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 100,
+    "said": "91 through 100, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 3,
+    "bar": "277",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     975.0,
+     1777.0,
+     1119.0,
+     2003.0
+    ]
+   },
+   "events": "C3/2*",
+   "marks": "f@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 101,
+    "said": "101 through 110, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 4,
+    "bar": "278",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     1119.0,
+     1777.0,
+     1263.0,
+     2003.0
+    ]
+   },
+   "events": "C3/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 102,
+    "said": "101 through 110, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 5,
+    "bar": "279",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     1263.0,
+     1777.0,
+     1400.0,
+     2003.0
+    ]
+   },
+   "events": "C3/2*",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 103,
+    "said": "101 through 110, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 6,
+    "bar": "280",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     1400.0,
+     1777.0,
+     1544.0,
+     2003.0
+    ]
+   },
+   "events": "C3/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 104,
+    "said": "101 through 110, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 7,
+    "bar": "281",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     1544.0,
+     1777.0,
+     1692.0,
+     2003.0
+    ]
+   },
+   "events": "C3/2*",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 105,
+    "said": "101 through 110, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 8,
+    "bar": "282",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     1692.0,
+     1777.0,
+     1871.0,
+     2003.0
+    ]
+   },
+   "events": "C3/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 106,
+    "said": "101 through 110, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 9,
+    "bar": "283",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     1871.0,
+     1777.0,
+     2049.0,
+     2008.6
+    ]
+   },
+   "events": "C3/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 107,
+    "said": "101 through 110, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 10,
+    "bar": "284",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     2049.0,
+     1777.0,
+     2188.0,
+     2008.6
+    ]
+   },
+   "events": "C3/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 108,
+    "said": "101 through 110, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 11,
+    "bar": "285",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     2188.0,
+     1777.0,
+     2344.0,
+     2003.0
+    ]
+   },
+   "events": "C3/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 109,
+    "said": "101 through 110, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 12,
+    "bar": "286",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     2344.0,
+     1777.0,
+     2473.0,
+     2003.0
+    ]
+   },
+   "events": "C3/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 110,
+    "said": "101 through 110, good"
+   }
+  },
+  {
+   "place": {
+    "system": 0,
+    "staff": 10,
+    "cell": 13,
+    "bar": "287",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     2473.0,
+     1777.0,
+     2633.0,
+     2003.0
+    ]
+   },
+   "events": "C3/4 r/4",
+   "marks": "sf@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 111,
+    "said": "111 through 120, good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 0,
+    "bar": "288",
+    "staff_name": "Flute",
+    "cell_box_page_px": [
+     334.0,
+     2010.9,
+     646.0,
+     2237.0
+    ]
+   },
+   "events": "C6+Eb6/2~",
+   "marks": "f@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 112,
+    "said": "111 through 120, good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 1,
+    "bar": "289",
+    "staff_name": "Flute",
+    "cell_box_page_px": [
+     646.0,
+     2012.8,
+     767.0,
+     2237.0
+    ]
+   },
+   "events": "C6+Eb6/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 113,
+    "said": "111 through 120, good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 2,
+    "bar": "290",
+    "staff_name": "Flute",
+    "cell_box_page_px": [
+     767.0,
+     2008.0,
+     892.0,
+     2237.0
+    ]
+   },
+   "events": "C6+Eb6/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 114,
+    "said": "111 through 120, good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 3,
+    "bar": "291",
+    "staff_name": "Flute",
+    "cell_box_page_px": [
+     892.0,
+     2008.0,
+     1028.0,
+     2237.0
+    ]
+   },
+   "events": "C6+Eb6/2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 115,
+    "said": "111 through 120, good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 4,
+    "bar": "292",
+    "staff_name": "Flute",
+    "cell_box_page_px": [
+     1028.0,
+     2008.0,
+     1192.0,
+     2237.0
+    ]
+   },
+   "events": "D6+F6/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 116,
+    "said": "111 through 120, good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 5,
+    "bar": "293",
+    "staff_name": "Flute",
+    "cell_box_page_px": [
+     1192.0,
+     2008.0,
+     1353.0,
+     2237.0
+    ]
+   },
+   "events": "D6+F6/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 117,
+    "said": "111 through 120, good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 6,
+    "bar": "294",
+    "staff_name": "Flute",
+    "cell_box_page_px": [
+     1353.0,
+     2008.0,
+     1530.0,
+     2237.0
+    ]
+   },
+   "events": "D6+F6/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 118,
+    "said": "111 through 120, good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 7,
+    "bar": "295",
+    "staff_name": "Flute",
+    "cell_box_page_px": [
+     1530.0,
+     2008.155,
+     1703.0,
+     2237.0
+    ]
+   },
+   "events": "D6+F6/4 C6+Eb6/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 119,
+    "said": "111 through 120, good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 0,
+    "cell": 8,
+    "bar": "296",
+    "staff_name": "Flute",
+    "cell_box_page_px": [
+     1703.0,
+     2008.0,
+     1886.0,
+     2237.0
+    ]
+   },
+   "events": "C6+F#6/2~",
+   "marks": "ff@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-03 c8ac043b9",
+    "n": 120,
+    "said": "111 through 120, good"
+   }
   }
  ]
 }
