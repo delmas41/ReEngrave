@@ -106,10 +106,21 @@ def _refusals(subs: Sequence[str], fates: Dict[str, str], not_a_gap: frozenset) 
     return out
 
 
-def _narrowed(subs: Sequence[str], verdict_of) -> bool:
+#: a box another staff owns, or one refused as a head, is abstained BY CONSTRUCTION (its length was never the bar's to read): not this bar's note
+_NOT_THIS_BARS_NOTE_REASONS = ("owned_by_another_staff", "not_a_note_mark")
+
+
+def _narrowed(subs: Sequence[str], verdict_of, fates: Optional[Dict[str, str]] = None) -> bool:
+    """ROADMAP 2.597: a note or rest THE BAR OWNS had its length left open. A box another staff owns, one refused as a head or a rest (a refused box
+    or a piece of another mark) is no note of this bar, so its open length is not this bar's loss (2.596: 43 of 60 Litolff and 34 of 47 Brahms
+    `value_narrowed` bars rested on such a box alone)."""
+    fates = fates or {}
     for s in subs:
+        f = fates.get(s)
+        if f is not None and f not in WRITTEN_FATES and f not in NARROWED_FATES:
+            continue                                    # refused / a piece / owned elsewhere: not this bar's
         v = verdict_of(s)
-        if v is not None and v.get("outcome") in ("narrowed", "abstained"):
+        if v is not None and v.get("outcome") in ("narrowed", "abstained") and v.get("reason") not in _NOT_THIS_BARS_NOTE_REASONS:
             return True
     return False
 
@@ -150,7 +161,10 @@ def first_loss(kind: str, bar: Dict[str, Any], cells: Dict[Tuple[int, int, int, 
     pieces += [f for f in rests if _is_piece(f)]
     if real_rests:
         return "rest_box_refused:" + _strip(real_rests[0])
-    if any(u in NARROWED_FATES for u in unplaced) or len(real) < len(heads) or len(real_rests) < len(rests) or _narrowed(c["head"] + c["rest"], verdict_of):
+    # ROADMAP 2.597: the word is said only for a note or rest the bar OWNS whose length was left open -- not for a piece of another mark, a
+    # box another staff owns or a box refused as a head (`len(real) < len(heads)` counted every piece beside the narrowed fates)
+    if (any(u in NARROWED_FATES for u in unplaced) or any(f in NARROWED_FATES for f in heads) or any(f in NARROWED_FATES for f in rests)
+            or _narrowed(c["head"] + c["rest"], verdict_of, fates)):
         return "value_narrowed"
     if kind == "unread":
         return "only_pieces_of_other_marks" if pieces else "boxes_written_bar_not_placed"

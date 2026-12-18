@@ -2166,6 +2166,188 @@ def _lone_event_guesses(log: Log, cell: Subject, props: List[Proposal], kept: Li
     return out
 
 
+#: ROADMAP 2.597 (flags `OMR_BAR_FILLS_WITH_THE_LONGER` and `OMR_BAR_SETTLES_STEMLESS_BLACK_HEAD`, both default OFF): the reasons a note of two lengths is
+#: guessed from the bar.
+TWO_LENGTHS_LONGER_REASON = "bar_fills_with_the_longer"
+TWO_LENGTHS_STEMLESS_REASON = "bar_settles_stemless_black_head"
+
+
+def _real_refusal_in_bar(log: Log, cell: Subject) -> Optional[str]:
+    """2.597: the fate of a box this bar refused that was a mark of its own (the counter's own test, `red_bar_reasons`: a duplicate, a clipped
+    piece of the next staff, another mark's ink and another staff's box are not a loss), else None. The bar then holds something we did not read."""
+    from .export import _NOT_A_GAP_REASONS
+    from .red_bar_reasons import _is_piece
+    from .consequences import _left_the_bar, _standing
+    for q, pre in ((Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, "not_a_notehead:"), (Q.REST_IS_NOT_A_REST, "not_a_rest:")):
+        for v in _standing(log, cell, q):
+            if v.outcome is not Outcome.DECIDED or v.value is not True or _left_the_bar(log, v.subject) is None:
+                continue
+            reason = str(v.reason)
+            if pre + reason in _NOT_A_GAP_REASONS or _is_piece(reason) or reason.startswith("owned_by"):
+                continue
+            return pre + reason
+    return None
+
+
+def _is_guessed_length(log: Log, v: Verdict) -> bool:
+    """2.597: a DECIDED length that is itself a guess (written blue): an INFER / `reconcile_duration` value, a head-ink guess that marks blue, or
+    the black head with no stem found (2.399) that EXPORT writes blue. A bar holding one is no witness for another note."""
+    if any((v.decider or "").startswith(p) for p in _GUESSED_LENGTH_DECIDERS):
+        return True
+    d = v.detail or {}
+    g = d.get("head_ink_guess")
+    if g and g.get("marks_blue", g.get("rule") != "head_ink_not_one_head"):
+        return True
+    from .adjudicators.rhythm import no_stem_found_guess
+    hs = log.verdict(Q.HEAD_STEM, v.subject)
+    if hs is not None and no_stem_found_guess(
+            {"outcome": v.outcome.value, "value": v.value, "supersedes": v.supersedes, "detail": d},
+            {"outcome": hs.outcome.value, "reason": hs.reason}) is not None:
+        return True
+    return False
+
+
+def _stemless_black_head(log: Log, members: Sequence[Verdict]) -> bool:
+    """2.597 (the 2026-12-09 widening): every head is a BLACK head the stem reader found NO stem for (its own abstention, 2.399's test), with no flag
+    attached, narrowed to exactly a quarter or an eighth (no dots). The stem reader says it; this reads no ink."""
+    from .adjudicators.rhythm import _NO_STEM_FOUND_REASONS
+    for m in members:
+        hs = log.verdict(Q.HEAD_STEM, m.subject)
+        d = m.detail or {}
+        if (hs is None or hs.outcome is not Outcome.ABSTAINED or hs.reason not in _NO_STEM_FOUND_REASONS
+                or d.get("flags_attached") or d.get("flag_levels") or d.get("stems_attached")
+                or "Black" not in str(d.get("head") or "")):
+            return False
+        vals = [c.value for c in (m.candidates or ()) if isinstance(c.value, dict)]
+        if sorted((float(x.get("beats") or 0), int(x.get("dots") or 0)) for x in vals) != [(0.5, 0), (1.0, 0)]:
+            return False
+    return True
+
+
+def two_lengths_decline(log: Log, cell: Subject) -> Tuple[Optional[str], Optional[Dict[str, Any]]]:
+    """ROADMAP 2.597 (`OMR_BAR_FILLS_WITH_THE_LONGER`, `OMR_BAR_SETTLES_STEMLESS_BLACK_HEAD`, both default OFF). `(None, plan)` where this staff's bar may
+    settle ONE note of two lengths from the bar, else `(why, plan-or-None)`. THE RULE, as a musician says it: where every other note and rest in the bar is
+    read, and one note could be one of two lengths, and the longer of the two fills the bar exactly, write the longer, in blue. Never where anything else
+    in the bar is unread, guessed or left out; never a length the note's own marks do not offer; never move a note that is read. THE WIDENING (his
+    2026-12-09 words, ours in scope): a black head the stem reader found no stem for, a quarter or an eighth, takes whichever of the two fills the bar.
+    The two lengths are the note's own readers' candidates; the bar only chooses between them (no ink, no box is read here).
+
+    `plan` carries `members`, `shorter`, `longer`, `fills` ("longer" / "shorter" / None), `stemless`. The caller applies the switches. Reused from
+    `lone_event_decline` (2.158): `no_event_grouping`, `chord_not_on_one_decided_stem`, `meter_not_decided`, `meter_not_from_the_print`,
+    `no_meter_in_force`, `tuplet_in_bar`; its `a_glyph_outside_every_event` is `more_than_one_note_unread` here. Not applicable: `not_one_event` and
+    `a_rest_in_the_bar` (a bar of several events and rests is this rule's very case), `event_not_wholly_narrowed` (here the OTHER notes are decided).
+    Added: one voice (as 2.359), every other length DECIDED and not itself a guess, no abstained element, no refused box that was a mark of its own, no
+    dot that differs between the two lengths."""
+    from .consequences import (_bar_beats_at, _bar_has_tuplet, _is_rest, _left_the_bar, _on_one_stem, _standing)
+    from . import one_note as _one
+    from .bar_length import bar_length
+    standing = [v for v in _standing(log, cell, Q.DURATION) if _left_the_bar(log, v.subject) is None]
+    if not standing:
+        return "empty_bar", None
+    if any(v.outcome not in (Outcome.DECIDED, Outcome.NARROWED) for v in standing):
+        return "something_else_in_the_bar_unread", None
+    if _real_refusal_in_bar(log, cell) is not None:
+        return "a_box_of_the_bar_was_refused", None
+    narrowed = [v for v in standing if v.outcome is Outcome.NARROWED]
+    if not narrowed:
+        return "nothing_narrowed", None
+    if any(_is_rest(v) for v in narrowed):
+        return "a_rest_of_the_bar_is_narrowed", None
+    grouping = log.verdict(Q.EVENT, cell)
+    if grouping is None or grouping.outcome is not Outcome.DECIDED:
+        return "no_event_grouping", None
+    glyphs = {v.subject.glyph for v in narrowed}
+    events = [set(ev.get("glyphs", ())) for ev in (grouping.value or {}).get("events", ())]
+    holding = [e for e in events if e & glyphs]
+    if len(holding) != 1 or not glyphs <= holding[0]:
+        return "more_than_one_note_unread", None
+    mates = [v for v in standing if v.subject.glyph in holding[0]]
+    if len(mates) != len(narrowed):
+        return "event_mixes_decided_and_narrowed", None
+    if len(narrowed) >= 2 and not _on_one_stem(log, narrowed):
+        return "chord_not_on_one_decided_stem", None
+    others = [v for v in standing if v.outcome is Outcome.DECIDED]
+    if any(_is_guessed_length(log, v) for v in others):
+        return "something_else_in_the_bar_guessed", None
+    meter = log.verdict(Q.METER, cell.at(Kind.SYSTEM))
+    if meter is None or meter.outcome is not Outcome.DECIDED:
+        return "meter_not_decided", None
+    if _printed_meter_roots(log, meter, cell) is None:
+        return "meter_not_from_the_print", None
+    expected = _bar_beats_at(meter, cell)
+    if expected is None:
+        return "no_meter_in_force", None
+    if bar_has_tuplet(log, cell) or _bar_has_tuplet(log, cell, standing):
+        return "tuplet_in_bar", None
+    if not _one.one_voice(log, cell):
+        return "not_one_voice", None
+    per = []
+    for m in narrowed:
+        by: Dict[Any, List[Any]] = {}
+        for c in (m.candidates or ()):
+            if isinstance(c.value, dict) and c.value.get("beats") is not None:
+                by.setdefault(_frac(c.value["beats"]), []).append(c.value)
+        per.append(by)
+    if len({frozenset(b) for b in per}) != 1:
+        return "event_members_admit_different_lengths", None
+    lengths = sorted(per[0])
+    if len(lengths) != 2 or any(len(v) != 1 for b in per for v in b.values()):
+        return "not_exactly_two_lengths", None
+    shorter, longer = lengths
+    if any(int(b[shorter][0].get("dots") or 0) != int(b[longer][0].get("dots") or 0) for b in per):
+        return "the_two_lengths_differ_by_a_dot", None
+    rest = bar_length(log, cell, others)
+    if rest.unknown or not rest.known:
+        return "bar_length_unknown", None
+    target = _frac(expected)
+    got = _frac(rest.value)
+    fills = "longer" if got + longer == target else "shorter" if got + shorter == target else None
+    plan = {"members": narrowed, "shorter": float(shorter), "longer": float(longer), "fills": fills,
+            "stemless": _stemless_black_head(log, narrowed), "expected_beats": float(target), "others": others}
+    if fills is None:
+        return "neither_length_fills_the_bar", plan
+    return None, plan
+
+
+def _two_length_guesses(log: Log, cell: Subject, props: List[Proposal]) -> List[Proposal]:
+    """ROADMAP 2.597: the note of two lengths a bar of read notes settles, as a GUESSED proposal (the harness carries both candidates forward and
+    writes it blue). Switch one (`OMR_BAR_FILLS_WITH_THE_LONGER`): the longer, where it fills. Switch two (`OMR_BAR_SETTLES_STEMLESS_BLACK_HEAD`): for a
+    black head with no stem found, quarter or eighth, whichever fills. A note another rule of this stage already settled is not taken twice."""
+    from .consequences import _standing, bar_fills_with_the_longer_enabled, bar_settles_stemless_black_head_enabled
+    one, two = bar_fills_with_the_longer_enabled(), bar_settles_stemless_black_head_enabled()
+    if not (one or two):
+        return []
+    why, plan = two_lengths_decline(log, cell)
+    if why is not None:
+        return []
+    stemless = bool(plan["stemless"] and two)
+    if plan["fills"] == "longer":
+        if not (one or stemless):
+            return []
+    elif not stemless:                      # only the shorter fills: this is the widening's, for a stemless black head alone
+        return []
+    standing = list(_standing(log, cell, Q.DURATION))
+    why_b, basis = _missed_dot_basis(log, cell, plan["members"], standing)
+    if why_b is not None:
+        return []
+    have = {p.subject for p in props}
+    chosen = plan[plan["fills"]]
+    out = []
+    for m in plan["members"]:
+        if m.subject in have:
+            continue
+        cand = [c.value for c in m.candidates if isinstance(c.value, dict) and _frac(c.value.get("beats")) == _frac(chosen)]
+        if len(cand) != 1:
+            return []
+        out.append(Proposal(
+            subject=m.subject, value=cand[0],
+            reason=TWO_LENGTHS_STEMLESS_REASON if stemless else TWO_LENGTHS_LONGER_REASON,
+            basis=basis, witnesses=(),
+            detail={"expected_beats": plan["expected_beats"], "two_lengths": [plan["shorter"], plan["longer"]], "fills": plan["fills"],
+                    "stemless_black_head": bool(plan["stemless"]), "reads_meter": True}))
+    return out
+
+
 #: ROADMAP 2.359 (flag `OMR_MISSED_DOT_TWO_WITNESSES`, default ON): the reason a note held {plain, dotted} by an unread round mark
 #: in its dot place (ADJUDICATE `rhythm.MISSED_DOT_REASON`) is guessed dotted from the bar.
 MISSED_DOT_FILLS_REASON = "missed_dot_fills_bar"
@@ -2286,7 +2468,8 @@ def _missed_dot_guesses(log: Log, cell: Subject) -> List[Proposal]:
     target=Q.DURATION,
     reads=(Q.METER, Q.EVENT, Q.DURATION, Q.GLYPH_OWNER,
            Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.REST_IS_NOT_A_REST,
-           Q.VOICES),       # ROADMAP 2.359 (OFF): the missed-dot bar is one voice
+           Q.VOICES,        # ROADMAP 2.359 (OFF): the missed-dot bar is one voice
+           Q.HEAD_STEM),    # ROADMAP 2.597 (OFF): a black head the stem reader found no stem for
     scope=Kind.CELL,
     sideways=False,
     switch=NARROWED_BAR_SWITCH,
@@ -2333,6 +2516,7 @@ def collapse_narrowed_by_bar(log: Log, cell: Subject) -> List[Proposal]:
         props = kept + _lone_event_guesses(log, cell, props, kept)
     # ROADMAP 2.359 (`OMR_MISSED_DOT_TWO_WITNESSES`, default ON): a note an unread round mark holds {plain, dotted}, dotted where the
     # read bar is short by exactly the marks' dots; its own label, and it takes the note from any other guess of this rule.
+    props = props + _two_length_guesses(log, cell, props)       # ROADMAP 2.597 (both switches default OFF)
     dots = _missed_dot_guesses(log, cell)
     if dots:
         mine = {p.subject for p in dots}
