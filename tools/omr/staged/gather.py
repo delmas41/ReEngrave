@@ -18130,6 +18130,30 @@ def direction_text_enabled() -> bool:
 from . import word_near_miss as _word_near_miss
 
 
+def _word_ink_echoes(pws: Any, page_dict: Dict[str, Any], cand: Any, d: Any, key_of_page_staff: Dict[int, Tuple[int, int]],
+                     p: int, state: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """ROADMAP 2.588 r3 (flag `OMR_WORD_INK_ECHO`, default OFF; `word_near_miss` module doc). Where a READ word's own ink stands again
+    on the other staves of its system: `{staff, cell, box, score, recall, precision}` per staff, the staff and bar read from that staff's
+    own lines and bar spans. None for a tempo word, a part name, or a reading that carries a dynamic (never echoed)."""
+    if getattr(d, "category", None) in ("tempo", "part") or tuple(getattr(d, "dynamics", ()) or ()):
+        return []
+    from .. import direction_text as DT
+    if "ink" not in state:
+        page = pws.page
+        state["ink"] = DT._page_ink(page) > 0
+        state["rows"] = _word_near_miss.staff_line_rows(state["ink"].shape[0], pws.staves)
+        state["sd"] = DT._staff_dicts(page_dict)
+    out = []
+    for e in _word_near_miss.ink_echoes(state["ink"], state["rows"], pws.staves, cand.bbox_page, int(cand.staff_index)):
+        key = key_of_page_staff.get(int(e["page_staff_index"]))
+        sd = state["sd"].get(int(e["page_staff_index"]))
+        m = DT._measure_at(DT._measure_spans(sd), int(e["box"][0])) if sd else None
+        if key is None or m is None:
+            continue
+        out.append(dict(e, staff=R.staff(p, key[0], key[1]).to_key(), cell=int(m)))
+    return out
+
+
 def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
                            local: Dict[int, Tuple[int, int]],
                            detections: Dict[str, List[Any]], *,
@@ -18354,6 +18378,7 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
 
     n_read = int(info.get("n_read") or 0)
     n_obs = 0
+    _echo_state: Dict[str, Any] = {}       # ROADMAP 2.588 r3: the page's ink and staff-line rows, made once
     touched = set()
     for ci, cand in enumerate(candidates):
         key = key_of_page_staff.get(int(cand.staff_index))
@@ -18408,6 +18433,10 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
             if ib is not None:
                 shared = {**shared, "ink_boxes": ib}
         for d in hits:
+            # ROADMAP 2.588 r3 (flag OMR_WORD_INK_ECHO, OFF): where this READ word's own ink stands again on the other staves of the
+            # system (`word_near_miss.ink_echoes`). Recording only; ADJUDICATE (`text._ink_echo_words`) writes it, blue.
+            _echoes = _word_ink_echoes(pws, page_dict, cand, d, key_of_page_staff, p, _echo_state) \
+                if _word_near_miss.echo_enabled() else None
             reader = (READERS.TESSERACT if d.reader == "tesseract"
                       else READERS.SURYA)
             log.observe(g, Q.DIRECTION_WORD, d.text, reader=reader,
@@ -18440,6 +18469,7 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
                         # independent rows is the obvious next step and is
                         # deliberately not taken here.
                         page_conflicts=len(info.get("conflicts") or ()),
+                        **({"ink_echoes": _echoes} if _echoes is not None else {}),
                         **shared)
             n_obs += 1
 

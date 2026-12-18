@@ -15,7 +15,7 @@ from __future__ import annotations
 import os
 import re
 import unicodedata
-from typing import Iterable, List, Optional, Sequence
+from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 KEEP_ENV = "OMR_KEEP_REFUSED_WORD_READINGS"
 NEAR_MISS_ENV = "OMR_WORD_NEAR_MISS_SIBLING"
@@ -46,6 +46,122 @@ def edits(a: str, b: str) -> int:
             cur.append(min(prev[j] + 1, cur[-1] + 1, prev[j - 1] + (ca != cb)))
         prev = cur
     return prev[-1]
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+# ROADMAP 2.588 round 3 -- THE SAME PRINTED WORD, FOUND BY ITS INK. Flag `OMR_WORD_INK_ECHO`, default OFF (allow-list), one switch read
+# in two stages: GATHER (`gather.gather_direction_words`) records on each READ word where its own ink stands again on the other staves of
+# its system (`ink_echoes`); ADJUDICATE (`adjudicators/text._ink_echo_words`) writes the word there, GUESSED (blue).
+#
+# THE RULE AS A MUSICIAN WOULD SAY IT: a word printed up and down a system at one place (`cresc.` under the strings, `arco` over them) is
+# the same word on every staff where the same letters stand at the same place -- written blue, never plain. A place is that word when
+# the ink there holds the read word's letters, and the read word explains the ink there (both sides). NEVER over blank paper (the
+# letters must be there), NEVER over other ink (a beam, a head, another word: the read word must explain what stands there), never
+# where two different read words fit, never on a staff that already READ a word at that place, never a tempo word or a part name
+# (each staff prints its own), never from a reading that carries a dynamic (`p cresc.`: the `p` is the dynamics reader's).
+# Staff lines are not letters: the rows of every staff line are left out on both sides before the two are compared (Brahms `arco`
+# printed across a staff's top line).
+# WHERE EACH VALUE IS READ: the place -- the ink (the best match of the read word's own ink, searched near the same x and at the same
+# height against the target staff's own lines as the read word stands against its own); what it says -- the read word's OCR (a
+# different staff's ink, its own reading); which staff -- the target staff's own lines (the word stands to them as the read word stands to
+# its staff, which the reader filed); the bar -- the target staff's own bar spans at the echo's left edge.
+# CUT-OFFS ARE MEASUREMENTS (Litolff p6, Brahms p1, 2026-12-17): lost words 0.81-0.97, places with no such word at most 0.73; so the
+# rule may only GUESS (blue).
+# ---------------------------------------------------------------------------------------------------------------------------------
+ECHO_ENV = "OMR_WORD_INK_ECHO"
+#: an echo at least this alike is written (blue); below, kept in the record only
+ECHO_MIN = 0.80
+#: echoes below this are not recorded at all
+ECHO_RECORD_FLOOR = 0.60
+#: where to look: the read word's x +- this many staff spaces, its height against the target staff's lines +- `ECHO_DY_SPACES`
+ECHO_X_SLACK_SPACES = 3.0
+ECHO_DY_SPACES = 1.5
+#: a template needs at least this much ink (px) once the staff-line rows are left out
+ECHO_MIN_INK_PX = 60
+
+
+def echo_enabled() -> bool:
+    return os.environ.get(ECHO_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+
+
+def staff_line_rows(height: int, staves: Sequence[Any]) -> "Any":
+    """A boolean row mask of every staff line on the page (its measured thickness, else 0.12 space each side, plus its wander)."""
+    import numpy as np
+    m = np.zeros(int(height), bool)
+    for st in staves:
+        ys = list(getattr(st, "line_ys", ()) or ())
+        if len(ys) < 2:
+            continue
+        sp = float(st.line_spacing_px)
+        th = list(getattr(st, "line_thickness_px", None) or [])
+        wander = float(getattr(st, "line_wander_px", None) or 0.0)
+        for i, y in enumerate(ys):
+            half = (th[i] / 2.0 if i < len(th) and th[i] else 0.12 * sp) + min(wander, 0.25 * sp) + 1.0
+            m[max(0, int(y - half)): max(0, int(y + half) + 1)] = True
+    return m
+
+
+def _likeness(T: "Any", region: "Any") -> Optional[Tuple[float, float, float, int, int]]:
+    """Best place of template T in region: (score, recall, precision, dy, dx); score = min(recall, precision).
+    recall: share of T's ink found there (1 px tolerance); precision: share of the ink there, under T's footprint, that T explains."""
+    import numpy as np
+    from scipy import ndimage, signal
+    if region.shape[0] < T.shape[0] or region.shape[1] < T.shape[1] or not T.any():
+        return None
+    Tf = T.astype(float)
+    Td = ndimage.binary_dilation(T, iterations=1).astype(float)
+    Rf = region.astype(float)
+    Rd = ndimage.binary_dilation(region, iterations=1).astype(float)
+    rec = signal.fftconvolve(Rd, Tf[::-1, ::-1], mode="valid") / Tf.sum()
+    num = signal.fftconvolve(Rf, Td[::-1, ::-1], mode="valid")
+    den = signal.fftconvolve(Rf, np.ones_like(Tf), mode="valid")
+    prec = np.where(den > 0.5, num / np.maximum(den, 1e-9), 0.0)
+    sc = np.minimum(rec, prec)
+    iy, ix = np.unravel_index(int(np.argmax(sc)), sc.shape)
+    return float(sc[iy, ix]), float(rec[iy, ix]), float(prec[iy, ix]), int(iy), int(ix)
+
+
+def ink_echoes(ink: "Any", line_rows: "Any", staves: Sequence[Any], box: Sequence[float], staff_index: int) -> List[Dict[str, Any]]:
+    """Where the READ word in `box` (page px, corners), filed to page staff `staff_index`, stands again on the other staves of its system.
+    `ink` is the page's ink (bool), `line_rows` `staff_line_rows`. One best place per other staff, score >= ECHO_RECORD_FLOOR:
+    `{page_staff_index, box, score, recall, precision}`. Empty for a word inside its staff (between the lines)."""
+    by = {int(s.staff_index): s for s in staves}
+    W = by.get(int(staff_index))
+    if W is None or len(getattr(W, "line_ys", ()) or ()) < 2:
+        return []
+    x0, y0, x1, y1 = (int(round(float(v))) for v in box)
+    H, Wd = ink.shape[:2]
+    x0, x1 = max(0, x0), min(Wd, x1)
+    y0, y1 = max(0, y0), min(H, y1)
+    if x1 - x0 < 4 or y1 - y0 < 4:
+        return []
+    if y0 >= W.bottom_y:
+        ref, off = "below", y0 - W.bottom_y
+    elif y1 <= W.top_y:
+        ref, off = "above", y0 - W.top_y
+    else:
+        return []
+    inkm = ink & ~line_rows[:, None]
+    T = inkm[y0:y1, x0:x1]
+    if int(T.sum()) < ECHO_MIN_INK_PX:
+        return []
+    out = []
+    for S in staves:
+        if S.system_index != W.system_index or S.staff_index == W.staff_index or len(getattr(S, "line_ys", ()) or ()) < 2:
+            continue
+        sp = float(S.line_spacing_px)
+        base = S.bottom_y if ref == "below" else S.top_y
+        ty = int(base + off)
+        slack, dy = int(round(ECHO_X_SLACK_SPACES * sp)), int(round(ECHO_DY_SPACES * sp))
+        rx0, rx1 = max(0, x0 - slack), min(Wd, x1 + slack)
+        ry0, ry1 = max(0, ty - dy), min(H, ty + (y1 - y0) + dy)
+        b = _likeness(T, inkm[ry0:ry1, rx0:rx1])
+        if b is None or b[0] < ECHO_RECORD_FLOOR:
+            continue
+        sc, rc, pr, iy, ix = b
+        out.append({"page_staff_index": int(S.staff_index), "box": [rx0 + ix, ry0 + iy, rx0 + ix + (x1 - x0), ry0 + iy + (y1 - y0)],
+                    "score": round(sc, 3), "recall": round(rc, 3), "precision": round(pr, 3)})
+    return out
 
 
 def near_miss(readings: Iterable[str], word_core: str) -> Optional[str]:

@@ -1610,6 +1610,55 @@ def _unread_line_extras(ev: Evidence) -> Dict[str, Any]:
     near = _near_miss_words(ev, mine)
     if near:
         out["guessed_words"] = list(out.get("guessed_words") or []) + near
+    # ROADMAP 2.588 r3 (flag OMR_WORD_INK_ECHO, OFF): the same printed word found by its ink on this staff, where it was read on another.
+    echo = _ink_echo_words(ev, mine, [g["box"] for g in (out.get("guessed_words") or []) if g.get("box")])
+    if echo:
+        out["guessed_words"] = list(out.get("guessed_words") or []) + echo
+    return out
+
+
+def _ink_echo_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]) -> List[Dict[str, Any]]:
+    """ROADMAP 2.588 round 3 (flag `OMR_WORD_INK_ECHO`, default OFF; the rule in `word_near_miss`'s module doc). A word READ on another
+    staff of the system whose own ink GATHER found again on THIS staff, in THIS bar (`ink_echoes`, score >= `ECHO_MIN`), is that word,
+    GUESSED (blue). NEVER where this staff READ a word at that place, never where a guess already stands there, never where two
+    different read words fit (rule 8), never over blank paper or other ink (the score is the smaller of the two sides)."""
+    from .. import word_near_miss as WN
+    if not WN.echo_enabled():
+        return []
+    system = ev.subject.at(Kind.SYSTEM)
+    read, hits = [], {}
+    for w in ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+        d = w.detail or {}
+        bb = d.get("bbox_page_px")
+        if isinstance(bb, (list, tuple)) and len(bb) == 4 and isinstance(w.value, str) and w.value.strip():
+            read.append(dict(box=[float(v) for v in bb], staff=w.subject.at(Kind.STAFF).to_key()))
+        for e in d.get("ink_echoes") or ():
+            if e.get("staff") != mine or int(e.get("cell", -1)) != ev.subject.cell or float(e.get("score") or 0.0) < WN.ECHO_MIN:
+                continue
+            hits.setdefault(WN.fold(str(w.value)), []).append((w, e))
+    if not hits:
+        return []
+    out = []
+    groups = sorted(hits.values(), key=lambda g: min(e["box"][0] for _w, e in g))
+    for g in groups:
+        b = max(g, key=lambda we: we[1]["score"])[1]["box"]
+        b = [float(v) for v in b]
+
+        def _over(o: Sequence[float]) -> bool:
+            return min(b[3], o[3]) > max(b[1], o[1]) and min(b[2], o[2]) - max(b[0], o[0]) >= UNREAD_OWN_WORD_X_SHARE * (b[2] - b[0])
+        if any(r["staff"] == mine and _over(r["box"]) for r in read) or any(_over(t) for t in taken):
+            continue                                       # this staff's own READ word, or a guess, stands there
+        rivals = [h for h in groups if h is not g and any(_over([float(v) for v in e["box"]]) for _w, e in h)]
+        if rivals:
+            continue                                       # two different read words fit this ink: cannot tell (rule 8)
+        texts = [str(w.value) for w, _e in g]
+        text = max(set(texts), key=texts.count)                 # the spelling most staves print
+        w, e = max(((w, e) for w, e in g if str(w.value) == text), key=lambda we: we[1]["score"])
+        taken = list(taken) + [b]
+        out.append({"x_page": b[0], "box": b, "letters": [], "withheld": 0, "candidates_refused": [], "text": text,
+                    "witness": {"row": w.id, "staff": w.subject.at(Kind.STAFF).to_key(), "box": (w.detail or {}).get("bbox_page_px"), "text": text,
+                                "ink_score": e["score"], "recall": e.get("recall"), "precision": e.get("precision")},
+                    "guess_candidates": [{"value": text, "support": e["score"]}], "rule": "same_word_by_its_ink"})
     return out
 
 
