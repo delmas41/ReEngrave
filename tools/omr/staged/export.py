@@ -9655,6 +9655,31 @@ def _size_rest_alone_in_its_voice(rec: Record, run: StaffRun, cell_index: int,
                                   streams: Optional[List[List[Dict[str, Any]]]],
                                   judged: Optional[Dict[str, Any]],
                                   counters, divisions: int) -> Tuple[List[Dict[str, Any]], List[List[Dict[str, Any]]]]:
+    """`_size_rest_alone_in_its_voice_core`, then ROADMAP 2.600 (`OMR_OTHER_PLAYERS_WHOLE_REST`): the other player's whole rest read from its
+    ink (`other_players_whole_rest`) is written only as that player's line, alone in its own voice; where the bar did not give it one (the
+    other events do not fill the meter alone) it is taken out again and the bar stands as it was read without it -- never a whole bar of
+    silence written into the playing player's line."""
+    ev2, st2 = _size_rest_alone_in_its_voice_core(rec, run, cell_index, events, streams, judged, counters, divisions)
+    mine = [e for e in ev2 if (e.get("rest") or {}).get("other_players_whole_rest")]
+    if not mine:
+        return ev2, st2
+    alone = {id(s[0]) for s in (st2 or ()) if len(s) == 1}
+    drop = {id(e) for e in mine if id(e) not in alone}
+    if not drop:
+        return ev2, st2
+    counters["other_players_whole_rests_not_given_a_voice"] += len(drop)
+    ev3 = [e for e in ev2 if id(e) not in drop]
+    st3 = None if st2 is None else [[e for e in s if id(e) not in drop] for s in st2]
+    if st3 is not None:
+        st3 = [s for s in st3 if s] or None
+    return ev3, st3
+
+
+def _size_rest_alone_in_its_voice_core(rec: Record, run: StaffRun, cell_index: int,
+                                       events: List[Dict[str, Any]],
+                                       streams: Optional[List[List[Dict[str, Any]]]],
+                                       judged: Optional[Dict[str, Any]],
+                                       counters, divisions: int) -> Tuple[List[Dict[str, Any]], List[List[Dict[str, Any]]]]:
     """ROADMAP 2.257 r2 (OMR_WHOLE_REST_OWN_STAFF): a whole rest `Q.VOICES` put ALONE in its own stream
     (`rest_own_voice`, written by `rhythm._rest_own_voice_split` from a decisive displacement and the other voice filling
     the meter) is lone in ITS voice, and a whole rest means the bar -- sized to the meter the file has in force, exactly as
@@ -11787,6 +11812,9 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     # detector row announced it, so it joins the left-hand side by name. The
     # equality stays an equality.
     unboxed_placed = int(report["part_join"].get("unboxed_rests_placed", 0))
+    # ROADMAP 2.600: the other player's whole rest the bar gave no voice of its own was taken back out of the bar
+    # (`_size_rest_alone_in_its_voice`) -- placed, then un-placed, so it leaves the left-hand side by name
+    unboxed_placed -= int(counters.get("other_players_whole_rests_not_given_a_voice", 0))
     # ⚠️ A REST IN A TWO-VOICE BAR IS WRITTEN ONCE PER VOICE, and subtracting
     # the duplicate is what keeps this an EQUALITY rather than an inequality
     # that can no longer fail. The convention is the engraving's — each voice

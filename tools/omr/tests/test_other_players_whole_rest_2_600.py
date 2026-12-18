@@ -132,6 +132,30 @@ class ExportPlacesIt(unittest.TestCase):
         self.assertFalse(E._place_other_players_whole_rest(run, 2, "cell/4/0/1/2", v.detail, {}))
         self.assertEqual(len(cell.detections), 1)
 
+    def test_taken_back_where_the_bar_gives_it_no_voice_of_its_own(self):
+        """p6 Flute/Oboe bar 153 (his `r/8 D6/8*2 C6/8 || R`): a misread head in the bar keeps the notes from filling the meter alone, so
+        the rest gets no voice; written into the playing line it pushed his notes two beats late. It is taken back, counted."""
+        import collections
+        rest = {"kind": "rest", "rest": {"other_players_whole_rest": True, "class": "restWhole"}}
+        note = {"kind": "chord"}
+        counters = collections.Counter()
+        with mock.patch.object(E, "_size_rest_alone_in_its_voice_core", lambda *a: ([note, rest], None)):
+            ev, st = E._size_rest_alone_in_its_voice(None, None, 0, [note, rest], None, None, counters, 4)
+        self.assertEqual(ev, [note])
+        self.assertIsNone(st)
+        self.assertEqual(counters["other_players_whole_rests_not_given_a_voice"], 1)
+
+    def test_kept_where_it_stands_alone_in_its_voice(self):
+        import collections
+        rest = {"kind": "rest", "rest": {"other_players_whole_rest": True, "class": "restWhole"}}
+        note = {"kind": "chord"}
+        counters = collections.Counter()
+        with mock.patch.object(E, "_size_rest_alone_in_its_voice_core", lambda *a: ([note, rest], [[note], [rest]])):
+            ev, st = E._size_rest_alone_in_its_voice(None, None, 0, [note, rest], None, None, counters, 4)
+        self.assertEqual(ev, [note, rest])
+        self.assertEqual(st, [[note], [rest]])
+        self.assertEqual(counters["other_players_whole_rests_not_given_a_voice"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()
