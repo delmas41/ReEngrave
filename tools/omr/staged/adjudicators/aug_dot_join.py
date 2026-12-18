@@ -722,7 +722,7 @@ def reconcile_unjoined_dots(log: R.Log) -> Dict[str, int]:
 #: `dot_ink_no_box` reader) take a dot by place or by box centre and none asks whether that ink is already another mark's. `_dots_boxed_as_heads`
 #: took the knob of an eighth rest -- ink ADJUDICATE decided `notehead_is_an_eighth_rest` and the file writes as the rest -- as the dot of a note
 #: two head-widths to its left.
-#: THE NOTEHEAD CASE IS NOT BUILT (see `OTHER_MARK_OWNERS`): the page head reader reads a real dot as a head on Mozart.
+#: BUILT FOR A REST AND AN ARC ONLY (see `OTHER_MARK_OWNERS`): the page head reader reads a real dot as a head on Mozart; the word reader took a real dot as a letter on Brahms p0.
 #: WHAT "READ AS ANOTHER MARK" IS: a DECIDED verdict on that very box (`notehead_is_an_eighth_rest` True; a notehead refusal that names the mark that
 #: holds the ink, `claimed_by:<owner>`) or a READ page claim (`Q.CLAIMED_AREA`, filed at GATHER) that holds the ink of the dot's own blob. Never a
 #: refused box, never a guess, never a box that merely lies over the dot.
@@ -737,9 +737,13 @@ DOT_NEVER_ANOTHER_MARKS_INK_ENV = "OMR_DOT_NEVER_ANOTHER_MARKS_INK"
 DOT_OTHER_MARKS_INK_REASON = "dot_is_another_marks_ink"
 #: page-claim owners that are a mark of their own whose ink a dot is never (`stem`, `flag`, `beam`, `dot` are not here: a dot may touch a flag; a
 #: note's stem and beam are its own)
-OTHER_MARK_OWNERS = ("rest", "whole_rest", "arc", "word", "dynamic", "accidental_ink", "clef", "key_signature", "meter", "bracket",
-                     "tremolo", "slash")
-#: A NOTEHEAD IS NOT IN THAT LIST, AND THAT IS A FINDING, NOT AN OMISSION (round 2, Mozart pp4 and 8, third publisher, our crop look): the page head
+OTHER_MARK_OWNERS = ("rest", "whole_rest", "arc")
+#: THE KINDS BUILT ARE THE KINDS MEASURED: a rest (its decided verdict, or a single-bar rest's page claim) and an arc (the page arc claim). A WORD IS NOT
+#: HERE EITHER (round 2, Brahms p0 staff 9 `0/0/9/0/12`, our crop look): the word reader's own letters (`own_ink`, "FF -F", an OCR text) took a real dot
+#: after a note on a ledger line as a letter, and with the word's claim obeyed the note went out plain and its bar RED -- a real dot lost. A word's, a
+#: dynamic's, an accidental's, a clef's, a key's, a meter's, a bracket's, a tremolo's claim: none was seen holding a dot on any page measured except that
+#: one, so none is built; each needs its own case first.
+#: A NOTEHEAD IS NOT IN THAT LIST EITHER, AND THAT IS A FINDING, NOT AN OMISSION (round 2, Mozart pp4 and 8, third publisher, our crop look): the page head
 #: reader (`page_head_one` claims) reads a real augmentation dot as a head -- the claim holds the dot's own whole blob, and the detector boxed the same
 #: blob as a head too -- so a head claim on a dot-sized blob is the dot read twice by two readers of the same ink, not a second mark. A head claim
 #: refusing it would refuse a real dot (Brahms and Litolff are silent on it; Mozart p4 `4/1/3/3/6` is a plain dot after a stem-up note). A notehead's ink

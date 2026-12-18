@@ -138,26 +138,34 @@ class TestMustKeepUnderAMultiBarRestBox(unittest.TestCase):
         self.assertEqual(J.dot_is_another_marks_ink_by_ink(box.detail["bbox_page_px"], pi, eighth)["other"], "rest")
 
 
-class TestMustKeepInsideAWordsArea(unittest.TestCase):
-    """Brahms p0 staff 9 `0/0/9/0/12` (our crop look on the print, not his): a real dot after a note on a ledger line, standing inside a direction word's
-    AREA (`direction_word`, a rectangle). An area is a box: it never makes the ink the word's."""
+class TestMustKeepWhereAWordTookItForALetter(unittest.TestCase):
+    """Brahms p0 staff 9 `0/0/9/0/12` (our crop look on the print, not his): a real dot after a note on a ledger line. The word reader's text there is "FF -F"
+    and its own letters (`own_ink`, `letters_by_ink`) name this dot's page stroke 833. With the word's claim obeyed the note went out plain and its bar RED
+    (round 2 measure). The claim row below is the real one (obs:025569, copied from the page's saved record, trimmed to the keys read)."""
 
-    def test_a_dot_inside_a_words_rectangle_stays_a_dot(self):
+    WORD = {"id": "obs:025569", "detail": {"owner": "word", "standing": "READ", "unit": "area", "source": "direction_word", "text": "FF -F",
+                                          "own_ink": {"how": "letters_by_ink", "page_strokes": [814, 833, 1043]}}}
+
+    def test_the_dot_stays_a_dot(self):
         self.assertEqual(_dots("keep_word", False, "glyph/0/0/9/0/7"), 1)
         self.assertEqual(_dots("keep_word", True, "glyph/0/0/9/0/7"), 1)
-        self.assertIsNone((_dur("keep_word", True, "glyph/0/0/9/0/7").detail or {}).get("dots_refused_another_marks_ink"))
 
-    def test_an_area_claim_holds_nothing_named_ink_would(self):
+    def test_a_word_claim_that_names_the_dots_stroke_refuses_nothing(self):
         log = _run("keep_word", True)
-        from tools.omr.staged.record import Scope
         sub = Subject.from_key("glyph/0/0/9/0/12")
         box = log.rows(Q.GLYPH_BOX, sub)[-1]
         pi = next((g.detail or {}).get("page_ink") for g in log.rows(Q.GLYPH_STROKES, sub))
-        claims = [r for r in log.rows(Q.CLAIMED_AREA, sub, scope=Scope.SELF_AND_ANCESTORS) if (r.detail or {}).get("owner") == "word"]
-        self.assertTrue(claims)
-        self.assertIsNone(J.dot_is_another_marks_ink_by_ink(box.detail["bbox_page_px"], pi, claims))
-        named = [{"id": "w1", "detail": {"owner": "word", "standing": "READ", "page_strokes": [int(e[0]) for e in pi if not e[2]]}}]
-        self.assertEqual(J.dot_is_another_marks_ink_by_ink(box.detail["bbox_page_px"], pi, named)["other"], "word")
+        self.assertIn(833, [int(e[0]) for e in pi])
+        self.assertIsNone(J.dot_is_another_marks_ink_by_ink(box.detail["bbox_page_px"], pi, [self.WORD]))
+
+    def test_the_same_claim_of_a_rest_WOULD_hold_it(self):
+        """Control that can fail: the rule does fire on a claim of a kind it is built for, on this very ink."""
+        sub = Subject.from_key("glyph/0/0/9/0/12")
+        log = _run("keep_word", True)
+        box = log.rows(Q.GLYPH_BOX, sub)[-1]
+        pi = next((g.detail or {}).get("page_ink") for g in log.rows(Q.GLYPH_STROKES, sub))
+        rest = {"id": "r1", "detail": {"owner": "rest", "cls": "rest8th", "standing": "READ", "page_strokes": [833]}}
+        self.assertEqual(J.dot_is_another_marks_ink_by_ink(box.detail["bbox_page_px"], pi, [rest])["other"], "rest")
 
 
 class TestTheBoundaryByInk(unittest.TestCase):
