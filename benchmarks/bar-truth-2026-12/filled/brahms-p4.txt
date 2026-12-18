@@ -59,8 +59,8 @@
 64: D2+D3/4. C#3+C#4/4.
 65: C#2+C#3/4. Cn3+Cn4/4.
 66: Cn2+Cn3/4. Bn2+Bn3/4.
-67: Bn1+Bn2/4. G3/4.
-68: G2/4. G3/8 r/8*2  {staccato@1.5}
+67: Bn1+Bn2/4. G3/4. || s/4. G3/4.
+68: G2/4. G3/8 r/8*2 || G2/4. G3/8 s/8*2  {staccato@1.5}
 69: G2+G3/2.  {ff@0}
 
 [4 Contrabassoon]   # system 0, staff 4
