@@ -124,10 +124,10 @@
 [7 Violin]   # system 0, staff 7
 274: F4/8 D4/8*3
 275: Bn3/8 Ab3/8*3
-276: G3/8 Bb4/8*3
+276: G3/8 Bn4/8 B4/8*2
 277: C5/8 G4/8 C5/8*2  {f@0}
 278: C5/2
-279: Bb4/8*3 D5/8
+279: Bn4/8 B4/8*2 D5/8
 280: D5/2
 281: C5/8*3 Eb5/8
 282: Eb5/8 D5/8*2 F5/8  {sf@0 slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
