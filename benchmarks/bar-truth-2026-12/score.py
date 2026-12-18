@@ -226,6 +226,8 @@ def mark_kind(k: str) -> str:
         return "meter"
     if k.startswith("grace-"):
         return "grace"
+    if k == "tr" or k.startswith("trill-line"):
+        return "trill"
     return "word"
 
 
