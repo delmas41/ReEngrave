@@ -13,16 +13,16 @@ EX = {k: G.load(X / (k + ".extract.json")) for k in ("brahms", "litolff", "brahm
 MOZ = "/Users/seanjohnson/Desktop/ReEngrave/library/editions/mozart/symphony-40-in-g-minor-k550/mozart--symphony-40-in-g-minor-k550--barenreiter-neue-mozart-1957--imslp273434.pdf"
 # (sheet, extract, plate, head glyph, mark glyph (its detector box), caption)
 T = [
- (1, "brahms058", "brahms", "glyph/5/1/12/9/12", "glyph/5/1/12/9/1", "1  Brahms p5 Cello bar 45 (judged: no dot): the knob right of the quarter; rule REFUSES (the eighth rest's own ink, decided)"),
- (1, "litolff", "litolff", "glyph/3/0/3/1/11", "glyph/3/0/3/1/8", "2  Litolff p3 Bassoons bar 50 (his bar: plain half): the tip of the tie; rule REFUSES (the page arc claim holds the whole blob)"),
- (1, "brahms", "brahms", "glyph/1/0/13/5/11", "glyph/1/0/13/5/8", "3  Brahms p1 staff 13 (2.151 tile 11: part of an 8 rest): rule REFUSES (the box is refused, held by the rest's claim)"),
- (1, "brahms058", "brahms", "glyph/0/0/9/0/7", "glyph/0/0/9/0/12", "4  Brahms p0 staff 9 (not judged): a mark under the word; rule REFUSES (a word's letters hold the whole blob)"),
- (1, "brahms058", "brahms", "glyph/5/1/13/2/3", "glyph/5/1/13/2/8", "5  Brahms p5 staff 13 (not judged): a mark by an eighth rest; rule REFUSES (the page rest claim holds the whole blob)"),
- (2, "brahms058", "brahms", "glyph/5/0/0/6/3", "glyph/5/0/0/6/4", "6  Brahms p5 staff 0 (not judged): dot at a tie's start; rule KEEPS (its blob is one stroke with the arc: cannot tell)"),
- (2, "brahms058", "brahms", "glyph/5/0/2/1/5", "glyph/5/0/2/1/7", "7  Brahms p5 staff 2 (not judged): dot at a tie's start; rule KEEPS (same)"),
- (2, "brahms058", "brahms", "glyph/5/0/11/1/3", "glyph/5/0/11/1/15", "8  Brahms p5 staff 11 (not judged): dot at a tie's start; rule KEEPS (same)"),
- (2, "mozart48", "mozart", "glyph/4/1/3/3/0", "glyph/4/1/3/3/6", "9  Mozart p4 (no truth): a dot after a stem-up note; the head reader ALSO claims its blob; rule KEEPS (a head claim is not built)"),
- (2, "brahms", "brahms", "glyph/1/0/2/2/10", None, "10  Brahms p1 Clarinet bar 10 (his bar: right): a real dot under a tie's box; rule KEEPS"),
+ (1, "brahms058", "brahms", "glyph/5/1/12/9/12", "glyph/5/1/12/9/1", "1 Brahms p5 Cello bar 45 (Sean: no dot): knob of the eighth rest. Rule REFUSES"),
+ (1, "litolff", "litolff", "glyph/3/0/3/1/11", "glyph/3/0/3/1/8", "2 Litolff p3 Bassoons bar 50 (his bar: plain half): tip of the tie. Rule REFUSES"),
+ (1, "brahms", "brahms", "glyph/1/0/13/5/11", "glyph/1/0/13/5/8", "3 Brahms p1 staff 13 (2.151 tile 11: part of an 8 rest). Rule REFUSES"),
+ (2, "brahms058", "brahms", "glyph/0/0/9/0/7", "glyph/0/0/9/0/12", "4 Brahms p0 staff 9 (ours: a real dot; a word's letters took it). Rule KEEPS"),
+ (2, "brahms058", "brahms", "glyph/5/1/13/2/3", "glyph/5/1/13/2/8", "5 Brahms p5 staff 13 (ours: a real dot under a multi-bar rest's box). Rule KEEPS"),
+ (2, "brahms058", "brahms", "glyph/5/0/0/6/3", "glyph/5/0/0/6/4", "6 Brahms p5 staff 0 (not judged): dot at a tie's start; one stroke with the arc. KEEPS"),
+ (2, "brahms058", "brahms", "glyph/5/0/2/1/5", "glyph/5/0/2/1/7", "7 Brahms p5 staff 2 (not judged): dot at a tie's start. KEEPS"),
+ (2, "brahms058", "brahms", "glyph/5/0/11/1/3", "glyph/5/0/11/1/15", "8 Brahms p5 staff 11 (not judged): dot at a tie's start. KEEPS"),
+ (2, "mozart48", "mozart", "glyph/4/1/3/3/0", "glyph/4/1/3/3/6", "9 Mozart p4 (no truth; ours: a real dot; the head reader also claims it). KEEPS"),
+ (2, "brahms", "brahms", "glyph/1/0/2/2/10", None, "10 Brahms p1 Clarinet bar 10 (his bar: right): a dot under a tie's box. KEEPS"),
 ]
 BOX10 = [2594.975, 1077.35, 2609.55, 1091.1]
 sheets = {1: [], 2: []}; key = []
@@ -43,7 +43,7 @@ for sh, ex, plate, head, mglyph, cap in T:
     if not stf:                                  # the cell's own staff box is missing: use the head's height
         y0, y1 = mbox[1] - 3 * sp, mbox[3] + 3 * sp
     else:
-        sb = stf[0]; y0, y1 = sb[1] - 1.2 * sp, sb[3] + 1.2 * sp
+        sb = stf[0]; y0, y1 = min(sb[1] - 1.2 * sp, mbox[1] - 2 * sp), max(sb[3] + 1.2 * sp, mbox[3] + 2 * sp)
     ck = [r["detail"]["bbox_page_px"] for k, r in boxes.items() if k.startswith("/".join(head.split("/")[:5]).rsplit("/", 1)[0] + "/") and k.split("/")[5] and
           k.split("/")[4] == "0" and (r["value"][0].startswith("clef") or r["value"][0].startswith("key"))]
     x0, x1 = mbox[0] - 9 * sp, mbox[2] + 6 * sp
@@ -70,5 +70,5 @@ for sh, tiles in sheets.items():
     for t in tiles:
         sheet.paste(t, (0, y)); y += t.height + 30
     sheet.save(OUT / ("sheet_%d.png" % sh))
-(OUT / "KEY.txt").write_text("2.598 r2 -- print crops, 600 dpi; the red box is OURS on every tile and is the DETECTOR's box of the mark (tile 10: the dot box of the judged dot).\nSheet 1 = dots the rule refuses (tiles 1-3 judged by Sean; 4-5 not judged). Sheet 2 = dots it keeps.\n" + "\n".join(key) + "\n")
+(OUT / "KEY.txt").write_text("2.598 r2 -- print crops, 600 dpi; the red box is OURS on every tile and is the DETECTOR's box of the mark (tile 10: the dot box of the judged dot).\nSheet 1 = dots the rule refuses (tiles 1-3, all judged by Sean). Sheet 2 = dots it keeps (tiles 4, 5, 9 our own look; 6-8 not judged; 10 his bar).\n" + "\n".join(key) + "\n")
 print("\n".join(key))
