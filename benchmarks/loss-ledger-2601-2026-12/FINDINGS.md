@@ -48,3 +48,35 @@ checked on the print beyond the crops named. The p3/p1 read's commit is not conf
 The ledger is a place to START a probe, not a verdict: its groups are our readers' reason words, and CLAUDE.md section 6
 still asks each lane for one ink situation counted both ways and a dry run. Sent back for one finishing round: keep the
 lean verdict fields in the saved read so "cannot tell" shrinks before the baseline is next re-saved.
+
+## Round 2 (2026-12-18, Opus; `origin/lane-2.601` 8998d3dd8; the lane's numbers; the manager ran its 15 tests, `staged.check` (TOTAL 246, status ok) and the ledger on the old baseline -- byte-identical to round 1)
+
+### Cause and process lesson
+Round 1's "cannot tell" (31% of first losses) was the saved read, not the pipeline: the mini-record kept five verdict
+quantities and dropped the reads that name a stage. Keeping them without their evidence lists costs about 10% a page.
+LESSON: a saved read keeps what its own reports need to name a stage.
+
+### Built (STAGED tooling only; no reader, flag or written file changed)
+`lane_report.lean_reads` -> the mini-record's last key `lean_reads` (LEAN_GROUPS: accidental, pitch, mark reading,
+words, ink reads with no box, arc trace, articulation, slash, clef, rest refusal; counted pages; no considered/used/
+correlated/basis/excluded lists; detail values over 400 chars dropped and named). `.extra.json` always written.
+Old readers read the same arrays (`test_lean_reads_2_601`). The ledger reads them, falling back to "cannot tell" on an
+old read. `loss_ledger companion --pages litolff:3,brahms:1` reads the truth pages outside the frozen sample beside a
+baseline (two small gathers, saved under `<plate>/companion/`); the ledger takes it by default. `loss_ledger.py`
+registered in `reach.py` as a derived check.
+
+### Proof: Litolff p6, one new read scored with and without its lean reads
+| | without | with |
+|---|---|---|
+| first losses | 166 | 166 |
+| cannot tell | 53 | 2 |
+| boxed, then lost | 14 | 6 |
+| rows naming a missing field | 122 | 5 |
+Accidentals (41) against 2.599's p6 rows (40 of 40 matched): its group D (read as a sign, 15) -> 12 named sign reads
+(bound here, read as b 3 / sign box, height never read 3 / owner left open 3 / ink-read sign left open 2 / bound to
+another note 1); groups A+B+C (25) -> no sign read 17 / the sign's place boxed as a head 8. A, B and C are not told
+apart (an ink question; the ink reads are not saved). Mini-record +3.0 MB on that page (29.2 -> 32.2 MB).
+
+### Not verified
+Brahms; the companion on the shared baseline root; the adjudicate-mode arm writing lean reads; the full-baseline size;
+the new word / dynamic / clef rows on the print; 3 group-D signs the ledger calls "no sign read".
