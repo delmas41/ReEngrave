@@ -94,13 +94,15 @@ class T(unittest.TestCase):
         self.assertGreaterEqual(got[0]["witness"]["ink_score"], WN.ECHO_MIN)
         self.assertEqual(got[0]["box"][:2], [3171, 3451])                      # the place the sheet's tile 1 shows
 
-    def test_b_nothing_printed_nothing_written(self):
-        for staff in (8,):                                                     # Timpani: no word in his bar 11 (the winds are above this crop)
-            self.assertEqual(_write(staff, ARCO, on=True), [], staff)
-            self.assertEqual(_write(staff, ESPR, on=True), [], staff)
+    def test_b_a_weaker_echo_on_a_staff_with_no_word_is_not_written(self):
+        # Timpani bar 11: nothing printed (his truth). The Violin II's `espr` stands there at likeness 0.646, a real place BELOW the landed floor 0.80.
+        e = {x["staff"]: x["score"] for r in _echo_rows(ESPR) if r.id == ESPR for x in r.detail["ink_echoes"]}
+        self.assertTrue(0.60 <= e["staff/1/0/8"] < WN.ECHO_MIN, e)
+        self.assertEqual(_write(8, ARCO, on=True), [])
+        self.assertEqual(_write(8, ESPR, on=True), [])
 
     def test_b_is_able_to_fail(self):
-        # with the likeness floor taken away the same pixels would write a word on staves that print none
+        # with the likeness floor lowered to 0.55 the same pixels write `espr` on the Timpani staff, which prints none
         with mock.patch.object(WN, "ECHO_MIN", 0.55):
             wrote = [s for s in (8,) if _write(s, ARCO, on=True) or _write(s, ESPR, on=True)]
         self.assertTrue(wrote, "the control cannot fail")
@@ -121,7 +123,8 @@ class T(unittest.TestCase):
             self.assertEqual([g["text"] for g in _write(9, ARCO, on=True, families={"9": ["percussion", "Timpani"]})], ["arco"])
 
     def test_never_over_a_noteheads_ink(self):
-        # a detected notehead covering the echo's place (the touching ink is the note's)
+        # BUILT, NOT FROM A JUDGED CASE: no echo at 0.80 or more on Brahms p1 or Litolff p8, p9 has a detected notehead/flag/rest/accidental box over a
+        # quarter of its place (checked on all three pages). The notehead box is constructed over a real passing echo place (Brahms p1 Viola `espr`).
         b = _write(11, ESPR, on=True)[0]["box"]
         head = {"subject": "glyph/1/0/11/3/1", "value": ["noteheadBlack"], "bbox": [b[0] + 20, b[1] + 5, b[2] - 20, b[3] - 5]}
         self.assertEqual(_write(11, ESPR, on=True, glyphs=[head]), [])
