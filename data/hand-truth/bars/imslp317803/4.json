@@ -4394,7 +4394,7 @@
      4563.0
     ]
    },
-   "events": "F5+Ab5/4 F5/8 D5+D6/4 Bn4+Bn5/8 || s/4 F5/8 s/4 s/8",
+   "events": "Ab5/4 F5/8 D6/4 Bn5/8 || F5/4 F5/8 D5/4 Bn4/8",
    "marks": "staccato@1 staccato@1.5 staccato@2.5",
    "note": null,
    "kinds_complete": [
@@ -4412,7 +4412,7 @@
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p4.jsonl",
     "sheets": "batch-04 b2be87153",
     "n": 126,
-    "said": "126 first 8th is unison stems in both directions"
+    "said": "126 first 8th is unison stems in both directions. Then, on the redrawn tile: the one note is unison and the other notes are split between players"
    }
   },
   {
