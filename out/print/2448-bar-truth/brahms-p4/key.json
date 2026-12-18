@@ -4716,14 +4716,14 @@
     "words": []
    },
    "ours_whole_rest_only": false,
-   "mine_events": "F5+Ab5/4 F5/8 D5+D6/4 Bn4+Bn5/8 || s/4 F5/8 s/4 s/8",
+   "mine_events": "Ab5/4 F5/8 D6/4 Bn5/8 || F5/4 F5/8 D5/4 Bn4/8",
    "mine_ask": null,
    "mine_marks": "staccato@1 staccato@1.5 staccato@2.5",
    "program_marks": "",
    "mine_marks_added": 3,
-   "mine_text": "voice 1: F5+Ab5 quarter, F5 eighth, D5+D6 quarter, B4(natural)+B5(natural) eighth | voice 2: F5 eighth [added]   marks: staccato [added], staccato [added], staccato [added]",
-   "mine_events_from_program": 4,
-   "mine_events_added": 4,
+   "mine_text": "voice 1: Ab5 quarter [added], F5 eighth, D6 quarter [added], B5(natural) eighth [added] | voice 2: F5 quarter [added], F5 eighth [added], D5 quarter [added], B4(natural) eighth [added]   marks: staccato [added], staccato [added], staccato [added]",
+   "mine_events_from_program": 1,
+   "mine_events_added": 7,
    "program_events": 4,
    "mine_whole_rest_only": false,
    "n": 126
