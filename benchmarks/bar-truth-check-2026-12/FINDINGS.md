@@ -120,3 +120,19 @@ value right 121 of 123; rests 48 of 48; staccato 18 of 20; dynamics 3 of 6; word
 16 first errors (10 hidden): word's own 4, dynamic's own 3, accidental only 3. Small: 39 bars. Brahms p1 is not a
 page of the frozen sample and has no current read. THE SHARED BASELINE IS COMPLETE: both plates saved for main
 e05e3d7a6 (`library/_shared-records/sample-baselines/e05e3d7a6.../{litolff,brahms}/`, Litolff 93 min, Brahms 106 min).
+INSIDE THE FIVE BIGGEST FIRST CAUSES (the manager's script over the scorer's per-item output, `--json`; his value
+against ours, grouped by page and staff; nothing here is checked on the print yet):
+  ACCIDENTAL ONLY, 123 (64 hidden) IS NEARLY ONE THING: his note is NATURAL and ours carries the key's flat in 83
+  (B4 for our B-flat4 27 times, A3 for A-flat3 18, B2 for B-flat2 16, A5 for A-flat5 9); his note is SHARP and ours
+  is plain in 32 (F-sharp 20, G-sharp 5 ...); the reverse (his flat, ours plain) only 8. So about 115 of 123 are a
+  natural or a sharp that stands on the note -- printed on it, or still in force from earlier in the bar -- and
+  did not reach it. Clarinet 31, Bassoon 27, Violin 17, Oboe 15, Cello 13; pages 6 (40), 10 (31), 8 (25) carry most;
+  they come in runs (the same letter on the same staff of a page 4-7 times), 29 stand alone. Which of three it is
+  -- the sign never read, read and given to another note, or read and not carried through its bar -- is NOT known.
+  CHORD MEMBER MISSING, 80 (52 hidden), drags 145 more items (ties, slurs, values): the largest by what follows.
+  Winds first (Bassoon 15, Flute 13, Oboe 11, Clarinet 9), then Violin 9, Horn 7; pages 10 (24) and 6 (21).
+  ONE STEP OFF, 105 (38 hidden): even across pages (9-22 each) and staves (Flute 16, Bassoon 15, Clarinet 13,
+  Violin 13, Viola 10); ours higher 62, lower 43. No single likeness shows at this grain. Lane 2.593 (a head's
+  place from its ink) is on part of it; its wide read scored against this truth says how much.
+  NOTE MISSING ALONE, 68: 67 are in marked bars (he can see them); + 110 hang on them. REST OR VALUE, 73: 55 marked;
+  Oboe 20, Flute 13.
