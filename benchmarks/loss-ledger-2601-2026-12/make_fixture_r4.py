@@ -19,7 +19,7 @@ from tools.omr.staged.loss_ledger import place_of  # noqa: E402
 ROOTDIR = pathlib.Path(sys.argv[1])
 OUT = ROOT / "tools" / "omr" / "tests" / "data_loss_ledger_2_601_r4"
 CASES = {
-    "brahms1": dict(plate="brahms", truth="imslp317803", page=1, places={(0, 3, 3), (0, 3, 4), (0, 9, 4), (1, 10, 0), (1, 8, 0), (1, 7, 6)}, quantities=("wedge_box", "wedge_anchor", "tremolo_binding")),
+    "brahms1": dict(plate="brahms", truth="imslp317803", page=1, places={(0, 0, 4), (0, 12, 0), (0, 3, 3), (0, 3, 4), (0, 9, 4), (1, 10, 0), (1, 8, 0), (1, 7, 6)}, quantities=("wedge_box", "wedge_anchor", "tremolo_binding")),
     "litolff3": dict(plate="litolff", truth="imslp984073", page=3, places={(0, 6, 3), (0, 9, 5), (0, 9, 6), (0, 10, 3), (0, 10, 5)}, quantities=("tremolo_binding",)),
 }
 

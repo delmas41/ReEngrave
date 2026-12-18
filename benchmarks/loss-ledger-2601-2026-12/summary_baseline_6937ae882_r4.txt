@@ -12,11 +12,11 @@ FIRST LOSSES 987 (hidden 444), and 668 more items hanging on them; right 12862
 
 BY STAGE (first losses; hidden in brackets; each cell: HIS marks lost or wrong + OUR extra marks)
   stage                                                Breitkopf               Litolff                 hangs
-  GATHER: never boxed                                  57 (50) + 0             192 (100) + 0           209
+  GATHER: never boxed                                  58 (50) + 0             192 (100) + 0           209
   ADJUDICATE: decided to another value                 54 (19) + 0             191 (80) + 4            148
   ADJUDICATE: kept where nothing is printed            1 (0) + 49              0 (0) + 83              12
   ADJUDICATE: arc binding left open                    16 (3) + 1              57 (16) + 1             0
-  cannot tell from the saved record                    20 (8) + 2              26 (17) + 11            2
+  cannot tell from the saved record                    19 (8) + 2              26 (17) + 11            2
   ADJUDICATE: left open                                5 (1) + 0               49 (10) + 0             59
   ADJUDICATE: refused                                  4 (2) + 0               44 (22) + 0             87
   EXPORT: decided, not written                         15 (7) + 0              24 (10) + 0             28
@@ -28,7 +28,7 @@ BY STAGE (first losses; hidden in brackets; each cell: HIS marks lost or wrong +
   after GATHER: boxed, then lost (cannot tell where)   0 (0) + 0               6 (2) + 0               0
   EXPORT: written at another beat or place             2 (0) + 0               3 (0) + 0               11
   GATHER: its place inside another written note's box  0 (0) + 0               4 (3) + 0               12
-  pipeline stage: ADJUDICATE 578, GATHER 284, cannot tell 59, EXPORT 50, EVALUATE 10, after GATHER 6
+  pipeline stage: ADJUDICATE 578, GATHER 285, cannot tell 58, EXPORT 50, EVALUATE 10, after GATHER 6
   written-at-another-beat rows (2.601 r3): 24 staff-bars whose time slid hang 41 later rows on the bar's first wrong thing; in 2 of those bars (6 rows) it is our own EXTRA mark; 8 more staff-bars did not slide (written beats and lengths are his), their rows are read by the other rules
   accidental not printed at the note (2.601 r3): hanging on the origin's loss: 30 through a tie, 0 inside the bar; own row, origin written right: 6 through a tie, 0 inside the bar
 
@@ -73,10 +73,10 @@ GROUPS by (kind, stage, reader, reason), largest first -- lost per publisher, hi
       lost Breitkopf 4 / Litolff 8 | extra 0 / 0 | hidden 1 | hangs 15
   20. dynamic  ADJUDICATE: kept where nothing is printed    detector                                 boxed dynamicP
       lost Breitkopf 0 / Litolff 0 | extra 3 / 9 | hidden 7 | hangs 0 | missing: mark_reading
-  21. hairpin  cannot tell from the saved record            cv_hairpins                              a wedge is read in his bar; the saved read has no anchoring verdict fo...
-      lost Breitkopf 11 / Litolff 1 | extra 0 / 0 | hidden 5 | hangs 0 | missing: wedge_anchor
-  22. slur     ADJUDICATE: arc binding left open            cv_page_arcs                             page arc read at this note, not bound
+  21. slur     ADJUDICATE: arc binding left open            cv_page_arcs                             page arc read at this note, not bound
       lost Breitkopf 2 / Litolff 10 | extra 0 / 0 | hidden 3 | hangs 0
+  22. hairpin  cannot tell from the saved record            cv_hairpins                              a wedge is read in his bar; the saved read has no anchoring verdict fo...
+      lost Breitkopf 10 / Litolff 1 | extra 0 / 0 | hidden 5 | hangs 0 | missing: wedge_anchor
   23. slur     GATHER: never boxed                          page arc reader                          no arc run or box from this note
       lost Breitkopf 1 / Litolff 10 | extra 0 / 0 | hidden 7 | hangs 0
   24. staccato cannot tell from the saved record            -                                        written from no box of its kind
@@ -136,7 +136,7 @@ WHAT THE SAVED READ LACKS: rows whose stage or reason the record cannot settle, 
   articulation    25 rows (0 of them 'cannot tell' / stage unknown) -- the articulation / dot-role verdicts (a staccato dot read, given to its note or not)
   tremolo_binding   19 rows (19 of them 'cannot tell' / stage unknown) -- the binder's tremolo_binding verdict (which stem a slash was bound to, or why not) with its per-stem list
   refused_reading   15 rows (0 of them 'cannot tell' / stage unknown) -- the string a text reader read and the lexicon gate refused (2.588 keeps it; OFF)
-  wedge_anchor    12 rows (12 of them 'cannot tell' / stage unknown) -- the wedge_anchor verdicts / abstentions (where a read hairpin was bound, or why not)
+  wedge_anchor    11 rows (11 of them 'cannot tell' / stage unknown) -- the wedge_anchor verdicts / abstentions (where a read hairpin was bound, or why not)
   clef             3 rows (0 of them 'cannot tell' / stage unknown) -- the clef reads (page-wide clef pass)
   pitch            1 rows (1 of them 'cannot tell' / stage unknown) -- the pitch / notehead_staff_position verdicts (where a head was placed on its staff)
 

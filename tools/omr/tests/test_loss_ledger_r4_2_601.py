@@ -52,8 +52,11 @@ def test_totals_agree(brahms):
 
 def test_a_wedge_read_in_his_bar_takes_its_stage_from_the_anchoring(brahms):
     led, _ = brahms
-    x = row(led, "Bassoon bar 11", "hairpin-cresc #1")
-    assert (x["stage"], x["reader"]) == (LL.NOT_WRITTEN, "export") and "bound_page_wide" in x["reason"] and not x["missing"]
+    for where, sub in (("Cello bar 8", "hairpin-cresc #0"), ("Flute bar 12", "hairpin-dim #1")):
+        x = row(led, where, sub)
+        assert (x["stage"], x["reader"]) == (LL.NOT_WRITTEN, "export") and "bound_page_wide" in x["reason"] and not x["missing"], (where, x)
+    x = row(led, "Bassoon bar 11", "hairpin-cresc #1")      # his bar holds two crescendos; the file holds one; the second wedge read did not anchor
+    assert x["stage"] == LL.OPEN and x["reason"].endswith("tip_unbound")
     x = row(led, "Bassoon bar 12", "hairpin-dim #1")
     assert (x["stage"], x["reader"]) == (LL.OPEN, "adjudicate_wedge_anchor") and x["reason"].endswith("tip_unbound")
     x = row(led, "Violin bar 15", "hairpin-cresc #1")
@@ -70,12 +73,13 @@ def test_no_wedge_of_his_kind_in_his_bar_is_never_boxed(brahms):
 def test_a_read_without_the_anchoring_verdict_cannot_tell(brahms, tmp_path):
     old, truth = build("brahms1", "brahms", 1, without(tmp_path, "brahms1", lambda v: v["quantity"] == "wedge_anchor"))
     assert LL.check_totals(old, LL.score_counts(old["reads"], truth=truth)) == []
-    for where, sub in (("Bassoon bar 11", "hairpin-cresc #1"), ("Bassoon bar 12", "hairpin-dim #1"), ("Violin bar 15", "hairpin-cresc #1")):
+    for where, sub in (("Cello bar 8", "hairpin-cresc #0"), ("Bassoon bar 12", "hairpin-dim #1"), ("Violin bar 15", "hairpin-cresc #1")):
         x = row(old, where, sub)
         assert (x["stage"], x["missing"]) == (LL.CANNOT, ["wedge_anchor"]), (where, x)
     assert row(old, "Violin bar 12", "hairpin-cresc #0")["stage"] == LL.NEVER       # what no verdict could change
 
 
+# NOTE: the branch of `slash_loss` that READS `detail["stems"]` is UNTESTED: the one-page proof was made before `LEAN_DETAIL_WHOLE` kept the list, so no real row holds it.
 def test_slash_with_a_binding_verdict_whose_stems_were_not_kept_cannot_tell(brahms):
     led, _ = brahms
     x = row(led, "Timpani bar 21", "beat 0 G2")
@@ -88,3 +92,10 @@ def test_slash_cv_stem_slash_is_no_proof_of_a_read():
     assert LL.check_totals(led, LL.score_counts(led["reads"], truth=truth)) == []
     firsts = [x for x in led["rows"] if x["bt_kind"] == "slash" and x["first_loss"]]
     assert firsts and all((x["stage"], x["missing"]) == (LL.CANNOT, ["tremolo_binding"]) and x["reader"] != "cv_stem_slash" for x in firsts)
+
+
+def test_lean_reads_keeps_the_binders_stem_list_whole():
+    from tools.omr.staged import lane_report as LR
+    rec = {"verdicts": [{"quantity": "tremolo_binding", "subject": "page/1", "detail": {"stems": [{"status": "bound", "heads": ["x" * 60] * 12}], "other": "y" * 500}}]}
+    d = LR.lean_reads(rec, [1])[0]["detail"]
+    assert "stems" in d and d["_dropped"] == ["other"]

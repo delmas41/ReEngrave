@@ -107,6 +107,8 @@ LEAN_QUANTITIES = frozenset(q for qs in LEAN_GROUPS.values() for q in qs)
 LEAN_DROP = ("considered", "used", "correlated", "basis", "excluded", "basis_from")
 #: A detail value longer than this (as JSON) is dropped and its name listed under `detail["_dropped"]`.
 LEAN_DETAIL_CHARS = 400
+#: Detail keys kept whole whatever their length (ROADMAP 2.601 r4): the binder's per-stem list is the only record of which stem a slash bound to, or why not.
+LEAN_DETAIL_WHOLE = {"tremolo_binding": ("stems",)}
 #: Modules whose code runs in GATHER: a flag named in one of them cannot show in an ADJUDICATE-only replay.
 GATHER_MODULES = ("gather.py", "positions.py", "arcs_system.py", "detector_views.py", "second_hollow.py",
                   "stem_end_heads.py", "legacy.py", "page_marks.py", "page_owner.py", "barline_columns.py", "page_strokes.py", "page_heads.py",
@@ -703,7 +705,7 @@ def lean_reads(record: Dict[str, Any], pages: Iterable[int]) -> List[Dict[str, A
                 keep: Dict[str, Any] = {}
                 dropped: List[str] = []
                 for k, v in det.items():
-                    if len(json.dumps(v, default=str)) > LEAN_DETAIL_CHARS:
+                    if len(json.dumps(v, default=str)) > LEAN_DETAIL_CHARS and k not in LEAN_DETAIL_WHOLE.get(r.get("quantity"), ()):
                         dropped.append(k)
                     else:
                         keep[k] = v

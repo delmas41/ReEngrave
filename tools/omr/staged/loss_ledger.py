@@ -1300,6 +1300,15 @@ def hairpin_reads(ctx: Ctx, it: dict, place: Tuple[int, int, int, int], how: str
         if rows:
             return fate(NEVER, rows[0].get("reader") or "cv_hairpins", "no wedge of his kind in his bar (a %s is read there)" % rows[0].get("value"), how=how, **ev)
         return fate(NEVER, "cv_hairpins", "no wedge read in his bar", how=how + "; the wedge reader filed no wedge, kept or refused, in his bar on his staff", **ev)
+    # His bar may hold several wedges of one kind: the scorer counts them by kind, so a lost one is a wedge of his the file does not hold. Where the reader
+    # read no more wedges of his kind in his bar than the file holds of his kind right, the lost one was never read (the read ones are the written ones).
+    cresc = "cresc" in str(it.get("truth") or it.get("sub"))
+    mine = [j for j in ctx.items_by_cell.get(place, []) if j["kind"] == "mark:hairpin" and not j["sub"].startswith("extra")
+            and ("cresc" in str(j.get("truth") or j["sub"])) == cresc]
+    right_here = sum(1 for j in mine if j["verdict"] == "right")
+    if len(seen) <= right_here:
+        return fate(NEVER, "cv_hairpins", "fewer wedges of his kind read in his bar (%d) than of his that are written right (%d): the lost one was never read" % (len(seen), right_here),
+                    how=how, **ev)
     cands = []
     for o in seen:
         sj = o["subject"]
@@ -1308,7 +1317,12 @@ def hairpin_reads(ctx: Ctx, it: dict, place: Tuple[int, int, int, int], how: str
     if not have:
         return fate(CANNOT, "cv_hairpins", "a wedge is read in his bar; the saved read has no anchoring verdict for it", how=how,
                     missing=["wedge_anchor"], wedge=seen[0]["subject"], **ev)
-    o, v, ab = have[0]
+    # several read wedges of his kind in his bar and fewer written: the lost ones are, in his order, those whose anchoring did not decide first, then the rest
+    # (the saved read cannot say which decided one is the written one; the rank is ours)
+    lost_here = sorted(j["sub"] for j in mine if j["verdict"] != "right")
+    rank = lost_here.index(it["sub"]) if it["sub"] in lost_here else 0
+    have.sort(key=lambda c: 0 if (c[1] is None or c[1]["outcome"] != "decided") else 1)
+    o, v, ab = have[min(rank, len(have) - 1)]
     if ab and not (v is not None and v["outcome"] == "decided"):
         r = ab[0]
         return fate(REFUSED, r.get("decider") or "adjudicate_wedge_anchor", "the wedge read in his bar was not anchored: %s" % r.get("reason"),
