@@ -21,3 +21,43 @@ candidate), 2.531 (landed ON: a block above a line is a half rest, below a line 
 free), 2.598 (a rest's knob is never a dot). Page facts: a whole rest means the bar; two silent voices share one
 whole rest; in a two-voice bar a rest moves to another line and keeps its kind; a single note in a two-voice bar is
 unison and no rest is written for the other player unless one is printed.
+
+## Round 1 (2026-12-17/18; Opus; `origin/lane-2.600` ff0d956a3; switch `OMR_OTHER_PLAYERS_WHOLE_REST`, default OFF; the lane's numbers, filed by the manager, who checked the branch, the switch default and the lane's 12 tests)
+**Cause.** In a bar where one player plays and the other rests, the resting player's whole rest is printed hanging
+from the middle, 2nd or bottom line. The whole-rest search (`gather_empty_bar_rest_search`) looks only under the 4th
+line, where the rest stands when one player has the bar, and the detector drew no box on 18 of the 19 lost ones. The
+49 right ones are the same block with a rest or notehead box on it.
+
+**Process lesson.** The manager's three shapes were sorted from HIS TRUTH, not from the ink: 7 of the "quarter rest"
+and "eighth rest" losses are this same block (the bar's `|| R`). The right cut came from counting page strokes
+against both truths.
+
+**Proof of reach (CLAUDE.md section 6).** (1) One ink situation -- a filled block at least as wide as a whole rest,
+hanging under the middle, 2nd or bottom line, no other stroke touching it -- counted on page strokes: Litolff pp 2,
+4, 6, 8, 9, 10: 26 lost, 64 right, 1 where his bar has none (p6 system 1 staff 1 bar 9; the print shows a block
+there -- a possible slip in the truth, tile asked for). Brahms pp 1, 4: 0 lost, 6 right. (2) The rule is Sean's
+(2026-12-15, scope general): *"If it's below a line, then it's a whole."* Never: a block sitting on a line; a hollow
+block; one narrower than a whole rest; one another stroke touches; one a head or rest box already reads or a page
+claim names; two such blocks in a bar; a second rest on a block already written. (3) Dry run outside the pipeline:
+reads 21, all lost rests; changes 0 right; reads 0 where his bar has none. The 5 not read sit under a notehead box or
+a page head claim.
+
+**Built** (STAGED ADJUDICATE + EXPORT): `rest_search._other_players_whole_rest` (reason
+`other_players_whole_rest_hangs_from_a_lower_line`), `export._place_other_players_whole_rest` (written blue, in its
+own voice), and a take-back in `_size_rest_alone_in_its_voice` where the playing line does not fill the bar alone
+(p6 bar 153: a misread head; the first build pushed his notes two beats late). Line, side, width, height, fill and
+bar: ink. "Already read by a head or rest box": box, used only to say another reader owns the ink. Fill floor 0.8 is
+the lane's (his whole rests fill 0.82-0.98, hollow heads 0.28-0.52).
+
+**Measured** (single pages, each re-adjudicated from the 20261213-night gather, `bar_truth compare`): rests
+unwritten->right, all blue: Litolff p4 +7, p6 +6, p8 +2, p9 +2 (17 written; 4 taken back: 6/0/0/8, 6/0/1/8,
+8/0/0/5, 9/1/1/6). Right->wrong 0, unwritten->wrong 0, judged right->wrong 0 on those four. Red bars unchanged.
+Litolff p2, p10 and Brahms p1, p4 byte-identical.
+
+**Not clean yet (the manager's check):** `staged.check` on the branch prints `staged.wiring status=broken` (main:
+ok, same count 246). Sent back for that, for the full page sample by `lane_report --from adjudicate`, and for a sheet
+of the 6 Mozart blocks the rule would read (third publisher; no truth there).
+
+**Leftovers, back to the ledger (2.601), not another round:** 5 blocks under a notehead box or head claim; quarter
+and eighth rest ink under a wrong-kind box (arpeggio, flag, accidental, clef), about 11; small rests touching other
+ink, about 10; Brahms p1's 12 lost rests (meter-change bars, displaced small rests in the other voice).
