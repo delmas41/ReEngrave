@@ -9,6 +9,12 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-17 -- ROADMAP 2.448 bar truth landed (Sean: "Land without pics")
+
+- Came over from `claude/bar-truth-2448-e2cf67` at 35ef491c0 as one commit on main (no merge; the branch is 846 commits behind): `benchmarks/bar-truth-2026-12/` (scorer, FINDINGS, answers, filled), Sean's answered bars `data/hand-truth/bars/imslp984073/{2,3,4,6,8,9,10}.json` and `imslp317803/{1,4}.json`, `data/hand-truth/TRUTH-STORE.json` + `tools/omr/hand_truth/truth_store.py` (main had not touched them), and `key.json` / `sheets.json` of each `out/print/2448-bar-truth/*/` page.
+- Did not come over: every sheet PNG (~77 MB in out/print) -- they stay on the branch.
+- 2.475's read-only copies in `data/hand-truth/bars` are refreshed from 35ef491c0 (`SOURCE.txt` updated); `tools/omr/staged/bar_truth.py` untouched. The session continues and lands each finished page the same way.
+
 ## 2026-12-17 -- ROADMAP 2.597 LANDED (main 326ac2929): the tool that names why a bar is red is fixed; the owner's bar rule is built and stays OFF
 
 The tool that names why a bar is red now says "a length was left open" only when a note or rest that the bar itself owns had its length left open. It used to say it for any box in the bar, including boxes we had refused as noteheads and boxes another staff owns (on the page sample: Litolff 60 bars so labelled, 18 really; Brahms 47, 15). The owner's rule of 2026-10-17 (the longer of two lengths where it fills the bar and everything else in the bar is read) is built and OFF, behind `OMR_BAR_FILLS_WITH_THE_LONGER` and `OMR_BAR_SETTLES_STEMLESS_BLACK_HEAD`, both default OFF (allow-list: 1/true/yes/on). On his three pages it settles one note (Litolff Viola bar 18, right) and nothing wrong. Nothing in the written file changes with this landing: no default changed.
