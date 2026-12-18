@@ -7004,6 +7004,1406 @@
     "n": 200,
     "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
    }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 6,
+    "cell": 14,
+    "bar": "302",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     2529.0,
+     2866.0,
+     2636.0,
+     3097.6
+    ]
+   },
+   "events": "G2/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 201,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 0,
+    "bar": "288",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     334.0,
+     3006.0,
+     646.0,
+     3237.6
+    ]
+   },
+   "events": "C6/8 Eb6/8*3",
+   "marks": "f@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 202,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 1,
+    "bar": "289",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     646.0,
+     3012.0,
+     767.0,
+     3237.4
+    ]
+   },
+   "events": "C6/8 G5/8*3",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 203,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 2,
+    "bar": "290",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     767.0,
+     3012.0,
+     892.0,
+     3237.87
+    ]
+   },
+   "events": "Eb5/8 C5/8 G4/8*2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 204,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 3,
+    "bar": "291",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     892.0,
+     3012.0,
+     1028.0,
+     3237.6
+    ]
+   },
+   "events": "Eb4/8 C4/8*3",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 205,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 4,
+    "bar": "292",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1028.0,
+     3012.0,
+     1192.0,
+     3237.6
+    ]
+   },
+   "events": "Bn3/8 F6/8 D6/8*2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 206,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 5,
+    "bar": "293",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1192.0,
+     3012.0,
+     1353.0,
+     3237.4
+    ]
+   },
+   "events": "Bn5/8 G5/8 F5/8*2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 207,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 6,
+    "bar": "294",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1353.0,
+     3012.0,
+     1530.0,
+     3237.4
+    ]
+   },
+   "events": "D5/8 Bn4/8 G4/8 F4/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 208,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 7,
+    "bar": "295",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1530.0,
+     3012.0,
+     1703.0,
+     3237.6
+    ]
+   },
+   "events": "D4/8 Bn3/8 C4/8*2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 209,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 8,
+    "bar": "296",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1703.0,
+     3006.0,
+     1886.0,
+     3237.6
+    ]
+   },
+   "events": "C4/8 Eb6/8*3",
+   "marks": "ff@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 210,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 9,
+    "bar": "297",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1886.0,
+     3012.0,
+     2034.0,
+     3237.87
+    ]
+   },
+   "events": "C6/8 An5/8 A5/8*2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 211,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 10,
+    "bar": "298",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2034.0,
+     3012.0,
+     2182.0,
+     3237.6
+    ]
+   },
+   "events": "F#5/8 Eb5/8*3",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 212,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 11,
+    "bar": "299",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2182.0,
+     3012.0,
+     2346.0,
+     3237.6
+    ]
+   },
+   "events": "C5/8 An4/8 A4/8*2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 213,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 12,
+    "bar": "300",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2346.0,
+     3012.0,
+     2453.0,
+     3237.6
+    ]
+   },
+   "events": "F#4/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 214,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
+    "cell": 14,
+    "bar": "302",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2529.0,
+     3006.0,
+     2636.0,
+     3237.6
+    ]
+   },
+   "events": "G3+G4/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 215,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 0,
+    "bar": "288",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     334.0,
+     3185.0,
+     646.0,
+     3389.0
+    ]
+   },
+   "events": "G4/8 Eb4+C5/8*3",
+   "marks": "f@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 216,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 1,
+    "bar": "289",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     646.0,
+     3185.0,
+     767.0,
+     3389.0
+    ]
+   },
+   "events": "Eb4+C5/2*",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 217,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 2,
+    "bar": "290",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     767.0,
+     3185.0,
+     892.0,
+     3389.0
+    ]
+   },
+   "events": "Eb4+C5/2*",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 218,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 3,
+    "bar": "291",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     892.0,
+     3185.0,
+     1028.0,
+     3389.0
+    ]
+   },
+   "events": "Eb4+C5/2*",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 219,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 4,
+    "bar": "292",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1028.0,
+     3185.0,
+     1192.0,
+     3389.0
+    ]
+   },
+   "events": "D4+Bn4/8 F5/8 D5/8*2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 220,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 5,
+    "bar": "293",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1192.0,
+     3185.0,
+     1353.0,
+     3389.0
+    ]
+   },
+   "events": "Bn4/8 G4/8 F4/8*2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 221,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 6,
+    "bar": "294",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1353.0,
+     3185.0,
+     1530.0,
+     3389.0
+    ]
+   },
+   "events": "D4/8 Bn3/8 G3/8 F4/8",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 222,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 7,
+    "bar": "295",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1530.0,
+     3185.0,
+     1703.0,
+     3389.0
+    ]
+   },
+   "events": "D4/8 Bn3/8 C4/8*2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 223,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 8,
+    "bar": "296",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1703.0,
+     3185.0,
+     1886.0,
+     3389.0
+    ]
+   },
+   "events": "C5/8 Eb6/8*3",
+   "marks": "ff@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 224,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 9,
+    "bar": "297",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     1886.0,
+     3185.0,
+     2034.0,
+     3389.0
+    ]
+   },
+   "events": "C6/8 An5/8 A5/8*2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 225,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 10,
+    "bar": "298",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2034.0,
+     3185.0,
+     2182.0,
+     3389.0
+    ]
+   },
+   "events": "F#5/8 Eb5/8*3",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 226,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 11,
+    "bar": "299",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2182.0,
+     3185.0,
+     2346.0,
+     3389.0
+    ]
+   },
+   "events": "C5/8 An4/8 A4/8*2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 227,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 12,
+    "bar": "300",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2346.0,
+     3185.0,
+     2453.0,
+     3389.0
+    ]
+   },
+   "events": "An3/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 228,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 14,
+    "bar": "302",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2529.0,
+     3185.0,
+     2636.0,
+     3389.0
+    ]
+   },
+   "events": "G3+G4/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 229,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 0,
+    "bar": "288",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     334.0,
+     3339.0,
+     646.0,
+     3540.0
+    ]
+   },
+   "events": "Eb4/8 C3+Eb3/8*3",
+   "marks": "f@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 230,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 1,
+    "bar": "289",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     646.0,
+     3339.0,
+     767.0,
+     3540.0
+    ]
+   },
+   "events": "C3+Eb3/2*",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 231,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 2,
+    "bar": "290",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     767.0,
+     3339.0,
+     892.0,
+     3540.0
+    ]
+   },
+   "events": "C3+Eb3/2*",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 232,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 3,
+    "bar": "291",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     892.0,
+     3339.0,
+     1028.0,
+     3540.0
+    ]
+   },
+   "events": "C3+Eb3/2*",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 233,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 4,
+    "bar": "292",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1028.0,
+     3339.0,
+     1192.0,
+     3540.0
+    ]
+   },
+   "events": "D3+F3/2*",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 234,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 5,
+    "bar": "293",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1192.0,
+     3339.0,
+     1353.0,
+     3540.0
+    ]
+   },
+   "events": "D3+F3/2*",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 235,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 6,
+    "bar": "294",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1353.0,
+     3339.0,
+     1530.0,
+     3540.0
+    ]
+   },
+   "events": "D3+F3/2*",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 236,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 7,
+    "bar": "295",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1530.0,
+     3339.0,
+     1703.0,
+     3540.0
+    ]
+   },
+   "events": "D3+F3/8*2 C3+Eb3/8*2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 237,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 8,
+    "bar": "296",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1703.0,
+     3339.0,
+     1886.0,
+     3540.0
+    ]
+   },
+   "events": "Eb3+An3/8 Eb5/8*3",
+   "marks": "ff@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 238,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 9,
+    "bar": "297",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     1886.0,
+     3339.0,
+     2034.0,
+     3540.0
+    ]
+   },
+   "events": "C5/8 An4/8 A4/8*2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 239,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
+    "cell": 10,
+    "bar": "298",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     2034.0,
+     3339.0,
+     2182.0,
+     3540.0
+    ]
+   },
+   "events": "F#4/8 Eb4/8*3",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-06 79a4f1b29",
+    "n": 240,
+    "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
   }
  ]
 }
