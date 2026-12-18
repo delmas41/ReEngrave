@@ -6,6 +6,8 @@
 # Key signature three flats, 2/4. System 0 = bars 274-287, system 1 = bars 288-302 (printed numbers 274 and 288 agree).
 # Bassoon is in tenor clef at the start of system 0; a bass clef is printed at the end of bar 281.
 
+# Flute 287 (2026-12-17, mine from the print): the upper head has no third ledger line through it, so it is D6 in the
+# space above the C6 ledger, not E6/Eb6; B-natural, D, F, A-flat is the chord the other parts hold.
 [0 Flute]   # system 0, staff 0
 274: R
 275: R
@@ -20,7 +22,7 @@
 284: C6/4 r/4  {sf@0}
 285: C6/4 r/4  {sf@0}
 286: C6/4 r/4  {sf@0}
-287: Bn5+Eb6/4 r/4  {sf@0}  ? flute 287: the upper head of the chord -- E-flat 6 (space above the D6 ledger) or D6?
+287: Bn5+D6/4 r/4  {sf@0}
 
 [1 Oboe]   # system 0, staff 1
 274: R
