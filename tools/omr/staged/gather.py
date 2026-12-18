@@ -2121,9 +2121,10 @@ def _notehead_positions(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[i
             continue
         grid = _cell_grid(c)
         if grid is None:
-            _refuse_place(log, ink_pass, sub,
-                        reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
-                        reason=ABSTAIN.NO_STAFF_GEOMETRY)
+            if not ink_pass:    # 2.593 r10: a cell with no grid is refused once, on the place every reader shares
+                log.abstain(sub, Q.NOTEHEAD_STAFF_POSITION,
+                            reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
+                            reason=ABSTAIN.NO_STAFF_GEOMETRY)
             # ⚠️ A ONE-LINE PERCUSSION CELL HAS NO POSITION AND STILL HAS A
             # UNIT. `measure_extractor` writes `staff_line_spacing_canonical`
             # for exactly this case, in exactly this frame, because a consumer
