@@ -486,6 +486,7 @@ MODULES = {
     "bar_length.py": (BEAMS, "A", "a bar's length from the durations standing in it", "Sean 2026-10-17 (2.162/2.165)", "kept"),
     "movements.py": (STRUCT, "A", "a meter or key carry never crosses a movement boundary", "ROADMAP 4.2", "kept"),
     "margins.py": (STRUCT, "D:honesty", "every threshold refusal records how close it came", "Sean 2026-10-12 (inference principles)", "kept"),
+    "head_place_ink.py": (HEADS, "A", "a head's line or space is read from its own ink, the box only says where to look; two readings that fit are written blue with both steps, no reading that fits writes the place as today, and an ink reading that disagrees with the box's step is written at the ink's step, blue, carrying both (flag OMR_HEAD_PLACE_FROM_INK, ROADMAP 2.593, default OFF)", "Sean 2026-12-16 ('boxes are only for identifying and the read must come from the ink itself')", "new: OFF"),
     "groups.py": (STRUCT, "D:honesty", "several witnesses to ONE fact and whether they agree (a second witness must be from a different source)", "page-facts s2", "kept"),
 }
 
