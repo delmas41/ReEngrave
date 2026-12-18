@@ -7533,3 +7533,7 @@ Ink we have already read as an eighth rest or as a tie or slur is never also rea
 ## 2026-12-18 -- ROADMAP 2.601 LANDED (tooling, no switch): the loss ledger is one command
 
 `python3 -m tools.omr.staged.loss_ledger` lists every mark of Sean's bar truth that a saved read loses, on both publishers side by side, by the stage where we first lost it and the reason our reader gave. A saved read now also keeps the reads that name that stage (about 10% larger), so "cannot tell" falls from about a third of losses to a handful on the page tried. Nothing in the written file changes; no reader, flag or default moved.
+
+## 2026-12-18 -- ROADMAP 2.600 SWITCHED ON (main 5f57b2632): the other player's whole rest is read
+
+In a bar where one player plays and the other rests, the resting player's whole rest is printed hanging from the middle, second or bottom line; our search only looked under the fourth line. It is now read wherever a filled block as wide as a whole rest hangs under a lower line with nothing touching it, and written blue in its own voice; taken back where the playing line does not fill the bar by itself. On the full page sample: Litolff 17 rests gained (all right by his bar truth), nothing else moved; Brahms unchanged; six such rests on a Mozart page all right by his look. Switch `OMR_OTHER_PLAYERS_WHOLE_REST`, default ON (only 0, false, no or off turns it off); the frozen LEGACY path does not read it.
