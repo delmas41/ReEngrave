@@ -205,5 +205,40 @@ class T11(unittest.TestCase):
             self.assertEqual(self._go(True, staff), off, staff)
 
 
+# ---- the spelling pick is repeatable: Litolff p6 bar 100 (system 1, cell 8), Viola staff 9. Three staves read `Cresc.` three ways (`Crésc.`, `CRESC.`, `Crésc`), a
+# three-way tie that `max(set(texts), ...)` broke by hash order (two runs of one record wrote `CRESC.` and `Crésc.`). The pick is now: most staves; else the
+# spelling of the sibling whose own ink matched this staff's best; else the staff nearest above.
+P6 = pathlib.Path(__file__).with_name("data_word_ink_echo_all_words_2_588r4_litolff_p6_rows.json")
+_P6_CODE = """
+import json, sys, os
+from types import SimpleNamespace as NS
+from tools.omr.staged import record as R
+from tools.omr.staged.record import Subject
+from tools.omr.staged.adjudicators import text as TX
+rows = [NS(id=w["subject"], value=w["value"], detail=w["detail"], subject=Subject.from_key(w["subject"])) for w in json.load(open(sys.argv[1]))]
+class Ev:
+    subject = R.cell(6, 1, 9, 8)
+    def rows(self, q, scope=None, subject=None): return rows if str(q).endswith("direction_word") or getattr(q, "value", "") == "direction_word" else []
+    def verdict(self, *a, **k): return None
+    def verdicts(self, *a, **k): return []
+print([g["text"] for g in TX._ink_echo_words(Ev(), "staff/6/1/9", [])])
+"""
+
+
+class TSpelling(unittest.TestCase):
+    def _run(self, seed):
+        import subprocess, sys
+        root = pathlib.Path(__file__).resolve().parents[3]
+        r = subprocess.run([sys.executable, "-c", _P6_CODE, str(P6)], cwd=str(root), capture_output=True, text=True,
+                           env=dict(os.environ, PYTHONHASHSEED=str(seed), OMR_WORD_INK_ECHO="1"))
+        self.assertEqual(r.returncode, 0, r.stderr[-500:])
+        return r.stdout.strip().splitlines()[-1]
+
+    def test_same_spelling_whatever_the_hash_seed(self):
+        got = {self._run(seed) for seed in (0, 1, 2, 3, 7, 11)}
+        self.assertEqual(len(got), 1, got)
+        self.assertEqual(got, {"['Crésc']"})                      # the sibling whose ink matched best (0.905) names the spelling
+
+
 if __name__ == "__main__":
     unittest.main()

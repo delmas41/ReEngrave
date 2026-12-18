@@ -1710,7 +1710,12 @@ def _ink_echo_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]) -
         if rivals:
             continue                                       # two different read words fit this ink: cannot tell (rule 8)
         texts = [str(w.value) for w, _e in g]
-        text = max(set(texts), key=texts.count)                 # the spelling most staves print
+        # The spelling most staves print; where staves tie, the spelling of the sibling whose own ink matched THIS staff's ink best (its bitmap was
+        # the template), then the staff nearest above. Never hash order: two runs of one record write one spelling (2.588 r4).
+        def _pick(t: str):
+            hits_t = [(we[1]["score"], we[0].subject.staff) for we in g if str(we[0].value) == t]
+            return (texts.count(t), max(sc for sc, _st in hits_t), -min(st for _sc, st in hits_t), t)
+        text = max(set(texts), key=_pick)
         w, e = max(((w, e) for w, e in g if str(w.value) == text), key=lambda we: we[1]["score"])
         taken = list(taken) + [b]
         out.append({"x_page": b[0], "box": b, "letters": [], "withheld": 0, "candidates_refused": [], "text": text,
