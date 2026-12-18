@@ -45,10 +45,12 @@ import argparse
 import collections
 import csv
 import json
+import os
 import pathlib
 import re
 import statistics
 import sys
+import time
 from dataclasses import dataclass, field
 from fractions import Fraction
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
@@ -119,6 +121,20 @@ STRUCTURAL = {"staff", "ledgerLine", "beam", "stem", "brace", "bracket", "tie", 
 def place_of(subject: Optional[str]) -> Optional[Tuple[int, int, int, int]]:
     m = _SUBJ.match(subject or "") or _CELLSUBJ.match(subject or "")
     return tuple(int(x) for x in m.groups()[:4]) if m else None
+
+
+def subject_page(subject: Optional[str]) -> Optional[int]:
+    p = (subject or "").split("/")
+    return int(p[1]) if len(p) >= 2 and p[1].lstrip("-").isdigit() else None
+
+
+def has_key(path: Optional[pathlib.Path], key: str) -> bool:
+    """Whether the JSON file holds a `"key":` anywhere (a saved read made before ROADMAP 2.601 r2 has no `lean_reads`)."""
+    if path is None or not path.exists() or path.stat().st_size == 0:
+        return False
+    import mmap
+    with open(path, "rb") as fh, mmap.mmap(fh.fileno(), 0, access=mmap.ACCESS_READ) as m:
+        return re.compile(b'"' + key.encode() + b'"\\s*:').search(m) is not None
 
 
 def diatonic(p: Optional[str]) -> Optional[int]:
@@ -210,14 +226,82 @@ def resolve_baseline(spec: str, root: pathlib.Path = BASELINES) -> Optional[path
     return hit[0]
 
 
+COMPANION = "companion"
+
+
 def baseline_reads(d: pathlib.Path) -> List[Read]:
+    """The baseline's reading of each plate, and (first, so its pages are its own) the companion read of the truth pages outside the
+    frozen sample saved beside it (`<plate>/companion/`, made by `loss_ledger companion`), when present."""
     out = []
     for pd in sorted(p for p in d.iterdir() if p.is_dir()):
+        cd = pd / COMPANION
+        cx = sorted(cd.glob("*.off.musicxml")) if cd.is_dir() else []
+        if cx and (cd / "manifest.json").exists():
+            pages = [int(x) for x in json.loads((cd / "manifest.json").read_text()).get("pages") or ()]
+            out.append(complete(Read(plate=pd.name, pages=pages, xml=cx[0], source="companion %s/%s pp %s"
+                                     % (d.name[:9], cx[0].name, ",".join(map(str, pages))))))
         xs = sorted(pd.glob("*.off.musicxml")) or sorted(pd.glob("*.musicxml"))
         if not xs:
             continue
         out.append(complete(Read(plate=pd.name, pages=None, xml=xs[0], source="baseline %s/%s" % (d.name[:9], xs[0].name))))
     return out
+
+
+def make_companion(spec: str, root: Optional[pathlib.Path] = None, like: Optional[str] = None, workers: int = 1) -> List[pathlib.Path]:
+    """`loss_ledger companion --pages litolff:3,brahms:1`: read those pages (each plate's context page loaded, never counted) the way
+    `lane_report --make-baseline` reads the frozen sample -- one page gather, the arm worker with every flag at its default, the same
+    night tag and cell map as the saved baseline of this commit -- and save the arm's files under
+    `<baseline root>/<HEAD>/<plate>/companion/` with a manifest. Like `--make-baseline` it refuses a dirty `tools/omr` or a HEAD not on
+    main, and it refuses where no baseline of HEAD is saved. `root` (a scratch directory) lifts the main rule and the sample-page rule, and
+    `like` names the saved baseline whose tag and cell map it copies: a proof, not a companion."""
+    from . import lane_report as L
+    want: Dict[str, List[int]] = collections.defaultdict(list)
+    for part in spec.split(","):
+        pl, pg = part.split(":")
+        want[pl.strip()].append(int(pg))
+    head = L.git_out(["rev-parse", "HEAD"])
+    if root is None:
+        if L._git(["status", "--porcelain", "--", "tools/omr"]).stdout.strip():
+            raise SystemExit("companion: tools/omr has uncommitted changes; read it on the clean main commit its baseline was made on")
+        if not head or L._git(["merge-base", "--is-ancestor", head, L.BASELINE_MAIN_REF]).returncode != 0:
+            raise SystemExit("companion: HEAD %s is not on %s" % ((head or "?")[:9], L.BASELINE_MAIN_REF))
+    base_root = L.BASELINE_ROOT
+    if like and root is None:
+        raise SystemExit("companion: --like is for a proof under --root only; a companion is read on its baseline's own commit")
+    like_dir = resolve_baseline(like, base_root) if like else base_root / head
+    sample = L.load_sample()
+    saved = []
+    for plate, pages in sorted(want.items()):
+        bman = like_dir / plate / "manifest.json"
+        if not bman.exists():
+            raise SystemExit("companion: no baseline of %s saved at %s (make it first: lane_report --make-baseline)" % (plate, bman.parent))
+        man = json.loads(bman.read_text())
+        if root is None and set(pages) & set(man.get("pages") or ()):
+            raise SystemExit("companion: pages %s of %s are in the baseline already" % (sorted(set(pages) & set(man["pages"])), plate))
+        L.CELL_MAP = L.CELL_MAP_ROOT if man.get("cell_map") == "master" else (pathlib.Path(man["cell_map"]) if man.get("cell_map") else None)
+        ctx = list(sample["plates"][plate].get("context_pages") or ())
+        one = {"plates": {plate: {"pages": sorted(pages), "context_pages": ctx}}}
+        dest = (root or base_root) / head / plate / COMPANION
+        work = dest.parent / (COMPANION + "-work")
+        L.read_arms([], [plate], "gather", work, man["tag"], workers, one, arms=("off",))
+        if L.cell_map_version(plate) != man.get("cell_map_version"):
+            raise SystemExit("companion: cell map %s differs from the baseline's %s" % (L.cell_map_version(plate), man.get("cell_map_version")))
+        dest.mkdir(parents=True, exist_ok=True)
+        import shutil
+        files = {}
+        for ext in L.BASELINE_FILES + L.BASELINE_OPTIONAL:
+            src = work / ("%s.off.%s" % (plate, ext))
+            if src.exists():
+                shutil.copyfile(src, dest / src.name)
+                files[src.name] = L._sha(dest / src.name)
+        cman = dict(main_commit=head, plate=plate, pages=sorted(pages), loaded_pages=sorted(set(pages) | set(ctx)), tag=man["tag"],
+                    cell_map=man.get("cell_map"), cell_map_version=man.get("cell_map_version"), env=L.omr_env(dict(os.environ)),
+                    companion_of=str(bman.parent), on_main=root is None, files=files, date=time.strftime("%Y-%m-%d %H:%M:%S"))
+        (dest / "manifest.json").write_text(json.dumps(cman, indent=1) + "\n")
+        shutil.rmtree(work, ignore_errors=True)
+        print("companion saved: %s" % dest)
+        saved.append(dest)
+    return saved
 
 
 def parse_read(spec: str) -> Read:
@@ -263,6 +347,9 @@ class Record:
         self.by_subject: Dict[str, Box] = {}
         self.V: Dict[Tuple[str, str], List[dict]] = collections.defaultdict(list)
         self.by_cell: Dict[Tuple[int, int, int, int], List[str]] = collections.defaultdict(list)
+        self.lean = False
+        self.LO: Dict[Tuple[str, str], List[dict]] = collections.defaultdict(list)       # observations / abstentions by (subject, quantity)
+        self.lean_rows: Dict[Tuple[int, str], List[dict]] = collections.defaultdict(list)  # every lean row by (page, quantity)
         if path is None:
             return
         from .judged import iter_array
@@ -293,6 +380,34 @@ class Record:
                 beats=(val or {}).get("beats") if isinstance(val, dict) else None, decider=v.get("decider"), reason=v.get("reason"),
                 margin=v.get("margin"), supersedes=v.get("supersedes"), owner=det.get("owner"), twin=det.get("twin")))
             self.by_cell[pl].append(s)
+        # ROADMAP 2.601 r2: the lean reads a newer saved read keeps (lane_report.lean_reads); an older read has none -> `self.lean` False
+        self.lean = has_key(path, "lean_reads")
+        if not self.lean:
+            return
+        for v in iter_array(path, "lean_reads"):
+            s = v.get("subject") or ""
+            pg = subject_page(s)
+            if pg is None or pg not in keep:
+                continue
+            self.lean_rows[(pg, v.get("quantity"))].append(v)
+            if v.get("row") == "verdict":
+                det = v.get("detail") if isinstance(v.get("detail"), dict) else {}
+                val = v.get("value")
+                self.V[(s, v["quantity"])].append(dict(
+                    id=v.get("id"), outcome=v.get("outcome"), value=val if not isinstance(val, (dict, list)) else short(val, 80),
+                    raw=val, beats=None, decider=v.get("decider"), reason=v.get("reason"), margin=v.get("margin"),
+                    supersedes=v.get("supersedes"), owner=det.get("owner"), twin=det.get("twin"), detail=det))
+            else:
+                self.LO[(s, v["quantity"])].append(v)
+
+    def lean_in(self, place: Tuple[int, int, int, int], quantity: str, staff_any: bool = False) -> List[dict]:
+        """The lean rows of `quantity` whose subject lies in the bar `place` (page, system, staff, cell)."""
+        out = []
+        for v in self.lean_rows.get((place[0], quantity), ()):
+            pl = place_of(v.get("subject"))
+            if pl and pl[1] == place[1] and pl[3] == place[3] and (staff_any or pl[2] == place[2]):
+                out.append(v)
+        return out
 
     def standing(self, subject: str, quantity: str) -> Optional[dict]:
         rows = self.V.get((subject, quantity))
@@ -451,6 +566,15 @@ def fate(stage: str, reader: Optional[str] = None, reason: Optional[str] = None,
                 evidence={k: v for k, v in evidence.items() if v not in (None, [], {}, "")})
 
 
+def need(ctx: Ctx, *fields: str) -> List[str]:
+    """The missing-field names to report: none when the read keeps its lean reads (ROADMAP 2.601 r2), else `fields`."""
+    return [] if ctx.rec.lean else list(fields)
+
+
+def lean_det(v: Optional[dict]) -> dict:
+    return (v or {}).get("detail") if isinstance((v or {}).get("detail"), dict) else {}
+
+
 def red_of(ctx: Ctx, place: Tuple[int, int, int, int]) -> Optional[str]:
     r = ctx.sym.red.get(place)
     return ",".join(sorted(set(r))) if r else None
@@ -492,8 +616,17 @@ def head_fate(ctx: Ctx, b: Box, place: Tuple[int, int, int, int], what: str = "h
         return fate(NOT_WRITTEN, "export", ("the bar's red reason: %s" % r) if r else "no reason filed", how="decided (%s, %s beats) and not written; bar: %s"
                     % (du["reason"], du.get("beats"), r or "no red reason filed"), **ev)
     if nn is None and du is None:
+        if ctx.rec.lean:
+            npos = ctx.rec.standing(s, "notehead_position")
+            if npos and npos["outcome"] != "decided":
+                return fate(OPEN, npos["decider"], npos["reason"], npos["margin"], how="boxed %s, its place on the staff left open: %s"
+                            % (b.cls, npos["reason"]), **ev)
+            pv = ctx.rec.standing(s, "pitch")
+            if pv and pv["outcome"] == "decided":
+                return fate(BOXED_LATER, pv["decider"], "placed (%s), then lost" % pv["reason"], how="boxed %s, placed %s (%s); no notehead or "
+                            "duration verdict for it" % (b.cls, pv["value"], pv["reason"]), **ev)
         return fate(CANNOT, None, "no verdict saved for its box", how="boxed %s; no notehead or duration verdict saved" % b.cls,
-                    missing=["pitch"], **ev)
+                    missing=need(ctx, "pitch"), **ev)
     return fate(CANNOT, None, "kept as a head, no length verdict", how="boxed %s, kept as a head; no duration verdict saved" % b.cls, **ev)
 
 
@@ -547,7 +680,7 @@ def note_missing(ctx: Ctx, it: dict) -> dict:
     x, xhow = ctx.geo.x(it["page"], it["system"], it["cell"], t)
     y = ctx.geo.y(it["page"], it["system"], it["staff"], pitch)
     if st is None:
-        return fate(CANNOT, None, "no written note gives the page's step size", missing=["pitch"], match="none")
+        return fate(CANNOT, None, "no written note gives the page's step size", missing=need(ctx, "pitch"), match="none")
     sp = 2 * st
     cellkey = (it["system"], it["staff"], it["cell"])
     heads = boxes_near(ctx, it["page"], x, y, 1.3 * sp, 1.0 * st, None if (x is not None and y is not None) else cellkey, is_head)
@@ -572,7 +705,7 @@ def note_missing(ctx: Ctx, it: dict) -> dict:
                     how="the only head box at its place is written as %s (one box, two notes)" % h.get("spelled"), box=h["rg"], match=match)
     if x is None and y is None:
         return fate(CANNOT, None, "place in the bar not found", how="no written note gives its beat's x or its staff's height",
-                    missing=["pitch"], match=match)
+                    missing=need(ctx, "pitch"), match=match)
     # a written note's box covering its place
     if x is not None and y is not None:
         for h in ctx.sym.by_cell.get(place, []):
@@ -585,7 +718,9 @@ def note_missing(ctx: Ctx, it: dict) -> dict:
     if others:
         b = others[0]
         return fate(OTHER_KIND, b.reader, "boxed as %s" % b.cls, how="the box at its place is a %s" % b.cls, box=b.subject, match=match)
-    return fate(NEVER, "detector", "no box at its place", how="no box of any kind at its place", missing=["ink_reads"], match=match)
+    ink = [o for o in ctx.rec.LO.get(("cell/%d/%d/%d/%d" % place, "ink"), ())]
+    return fate(NEVER, "detector", "no box at its place", how="no box of any kind at its place", missing=need(ctx, "ink_reads"), match=match,
+                cell_ink=lean_det(ink[0]).get("ink_explained_by_union") if ink else None)
 
 
 def note_wrong(ctx: Ctx, it: dict) -> dict:
@@ -607,7 +742,7 @@ def note_wrong(ctx: Ctx, it: dict) -> dict:
         ur = ctx.rec.standing(h["rg"], "unboxed_ink_is_a_rest")
         if ur:
             return fate(WRONG, ur["decider"], "unboxed ink read as a rest: %s" % ur["reason"], ur["margin"], **ev)
-        return fate(CANNOT, None, "written as a rest, no box saved", missing=["ink_reads"], **ev)
+        return fate(CANNOT, None, "written as a rest, no box saved", missing=need(ctx, "ink_reads"), **ev)
     ds, dm = BT.pitch_distance(it.get("truth") or "", it.get("got") or "")
     if ds == 0:
         st = ctx.geo.step(it["page"]) or 8.0
@@ -624,6 +759,8 @@ def note_wrong(ctx: Ctx, it: dict) -> dict:
             # the sign by its own filed height; 5 of its 10 "bound elsewhere" signs are such a neighbour here)
             sign = ("a sign box beside the head, within a step of its height (%s)" % at[0].cls if at else
                     "a sign box beside the head, further from its height" if near else "no detector box for a sign beside the head")
+        if ctx.rec.lean:
+            return accidental_fate(ctx, it, h, b, place, ev)
         # the sign's own read (page_accidental_ink) and its binding (accidental_owner) are not saved: a detector sign box beside the head
         # says a sign was boxed at GATHER and lost after; no box says nothing about the ink reader -> cannot tell
         stage = BOXED_LATER if sign and sign.startswith("a sign box beside the head, within a step") else CANNOT
@@ -652,13 +789,21 @@ def note_wrong(ctx: Ctx, it: dict) -> dict:
         ev["box_off_his_steps"], ev["box_off_ours_steps"] = round(d_his, 2), round(d_ours, 2)
         words += ("; its box stands at his height" if d_his < 0.5 <= d_ours else "; its box stands at our height" if d_ours < 0.5 <= d_his
                   else "; its box between")
+    if ctx.rec.lean:
+        pv, npos = ctx.rec.standing(h["rg"], "pitch"), ctx.rec.standing(h["rg"], "notehead_position")
+        nsp = ctx.rec.LO.get((h["rg"], "notehead_staff_position"))
+        ev["placed_by"] = "%s / %s" % (pv["decider"], pv["reason"]) if pv else None
+        ev["ledger_read"] = "%s / %s" % (npos["outcome"], npos["reason"]) if npos else None
+        ev["staff_position"] = nsp[0].get("value") if nsp else None
+    placer = ("%s (%s)" % (ev["placed_by"], "ledger " + ev["ledger_read"] if ev.get("ledger_read") else "no ledger read")
+              if ev.get("placed_by") else "head placement")
     if at_his:
         hf = head_fate(ctx, at_his[0], place)
-        return fate(WRONG, "head placement", "%s; the box at his height: %s" % (words, hf["stage"].split(": ")[-1]),
+        return fate(WRONG, placer, "%s; the box at his height: %s" % (words, hf["stage"].split(": ")[-1]),
                     how="written %s for his %s; a head box at his height was %s (%s)" % (it.get("got"), it.get("truth"), hf["stage"], hf["reason"]),
-                    missing=["pitch"], his_box=at_his[0].subject, his_box_fate="%s / %s" % (hf["stage"], hf["reason"]), **ev)
-    return fate(WRONG, "head placement", "%s; no other box at his height" % words,
-                how="written %s for his %s" % (it.get("got"), it.get("truth")), missing=["pitch"], **ev)
+                    missing=need(ctx, "pitch"), his_box=at_his[0].subject, his_box_fate="%s / %s" % (hf["stage"], hf["reason"]), **ev)
+    return fate(WRONG, placer, "%s; no other box at his height" % words,
+                how="written %s for his %s" % (it.get("got"), it.get("truth")), missing=need(ctx, "pitch"), **ev)
 
 
 def value_loss(ctx: Ctx, it: dict) -> dict:
@@ -690,7 +835,7 @@ def extra_note(ctx: Ctx, it: dict) -> dict:
         ur = ctx.rec.standing(h["rg"], "unboxed_ink_is_a_rest")
         if ur:
             return fate(KEPT, ur["decider"], "unboxed ink read as a rest: %s" % ur["reason"], ur["margin"], box=h["rg"])
-        return fate(CANNOT, None, "written from no saved box", missing=["ink_reads"], box=h["rg"])
+        return fate(CANNOT, None, "written from no saved box", missing=need(ctx, "ink_reads"), box=h["rg"])
     nn = ctx.rec.standing(b.subject, "notehead_is_not_a_notehead")
     q = "notehead_is_not_a_notehead" if is_head(b) else "duration"
     v = nn if is_head(b) else ctx.rec.standing(b.subject, "duration")
@@ -746,8 +891,17 @@ def rest_loss(ctx: Ctx, it: dict) -> dict:
         if refusals:
             return fate(REFUSED, "rest_is_not_a_rest (named by the exporter's red-bar reason)", refusals[0].split(":", 1)[-1],
                         how="rest box %s refused; the bar's red reason names it" % b.cls, box=s, **ev)
+        rn = ctx.rec.standing(s, "rest_is_not_a_rest") if ctx.rec.lean else None
+        if rn and rn["outcome"] == "decided" and rn["value"] in (True, "True"):
+            return fate(REFUSED, rn["decider"], rn["reason"], rn["margin"], how="rest box %s refused: %s" % (b.cls, rn["reason"]), box=s, **ev)
+        if rn and rn["outcome"] != "decided":
+            return fate(OPEN, rn["decider"], rn["reason"], rn["margin"], how="rest box %s, 'is it a rest' left open: %s" % (b.cls, rn["reason"]),
+                        box=s, **ev)
+        if rn:
+            return fate(BOXED_LATER, rn["decider"], "kept as a rest, no length verdict", how="rest box %s kept as a rest (%s); no duration "
+                        "verdict" % (b.cls, rn["reason"]), box=s, **ev)
         return fate(CANNOT, None, "rest box with no verdict saved", how="rest box %s, no duration verdict; its refusal is not saved" % b.cls,
-                    missing=["rest_refusal"], box=s, **ev)
+                    missing=need(ctx, "rest_refusal"), box=s, **ev)
     # no rest box: a head box read (or refused) as an eighth rest, or unboxed ink judged in this bar
     if x is not None:
         for b in in_cell:
@@ -759,13 +913,27 @@ def rest_loss(ctx: Ctx, it: dict) -> dict:
     ur = [v for v in ur if v and not (v["outcome"] == "decided" and v["value"] in (False, "False"))]
     if ur:
         v = ur[0]
+        if v["outcome"] == "decided" and ctx.rec.lean:
+            at = unboxed_rest_at(ctx, place, x, sp)
+            if at is not None:
+                return fate(NOT_WRITTEN, v["decider"], "unboxed ink read as a rest at its place, not written",
+                            how="unboxed ink decided %s (%s) %s; not written" % (v["value"], v["reason"], at), match_by="its ink's place", **ev)
         if v["outcome"] == "decided":
             return fate(CANNOT, v["decider"], "unboxed ink read as a rest in this bar, not written",
                         how="unboxed ink decided %s (%s) in this bar; no position saved to tie it to this beat" % (v["value"], v["reason"]),
-                        missing=["ink_reads"], match_by="bar only", **ev)
+                        missing=need(ctx, "ink_reads"), match_by="bar only", **ev)
         return fate(OPEN, v["decider"], v["reason"], v["margin"], how="unboxed ink in this bar left open: %s (bar only; no position saved)" % v["reason"],
                     match_by="bar only", **ev)
-    return fate(NEVER, "detector", "no rest box at its place", how="no rest box in its bar near its beat; no unboxed ink judged", missing=["ink_reads"], **ev)
+    if ctx.rec.lean:
+        srch = ctx.rec.LO.get(("cell/%d/%d/%d/%d" % place, "empty_bar_rest_search"))
+        if srch and srch[0].get("value") in (True, "True"):
+            return fate(BOXED_LATER, srch[0].get("reader"), "the empty-bar search found rest ink, then lost",
+                        how="no rest box; the empty-bar search found rest ink (%s); not written" % lean_det(srch[0]).get("witness"), **ev)
+        if srch:
+            return fate(NEVER, srch[0].get("reader"), "no rest box; the empty-bar search found none", how="no rest box in its bar; "
+                        "the empty-bar search ran and found no rest ink", **ev)
+    return fate(NEVER, "detector", "no rest box at its place", how="no rest box in its bar near its beat; no unboxed ink judged",
+                missing=need(ctx, "ink_reads"), **ev)
 
 
 def _runs_from(ctx: Ctx, rgs: Sequence[str], side: str = "left") -> List[dict]:
@@ -831,10 +999,18 @@ def arc_loss(ctx: Ctx, it: dict, want: str) -> dict:
         if ak and ak["outcome"] != "decided":
             return fate(OPEN, ak["decider"], ak["reason"], ak["margin"], how="detector arc box %s, kind left open: %s" % (b.cls, ak["reason"]),
                         box=b.subject, **ev)
-        return fate(CANNOT, ak["decider"] if ak else None, "arc box with no page run", how="detector arc box %s (%s), no page-arc run from this note"
-                    % (b.cls, (ak or {}).get("value")), missing=["arc_trace"], box=b.subject, **ev)
+        seen = page_arc_at(ctx, hs) if ctx.rec.lean else None
+        if seen:
+            return fate(ARC_OPEN, seen[0], seen[1], how="detector arc box %s and %s; no binding run from this note" % (b.cls, seen[2]),
+                        box=b.subject, **ev)
+        return fate(CANNOT, ak["decider"] if ak else None, "arc box with no page run" + ("; no page arc read at this note" if ctx.rec.lean else ""),
+                    how="detector arc box %s (%s), no page-arc run from this note" % (b.cls, (ak or {}).get("value")),
+                    missing=need(ctx, "arc_trace"), box=b.subject, **ev)
+    seen = page_arc_at(ctx, hs) if ctx.rec.lean else None
+    if seen:
+        return fate(ARC_OPEN, seen[0], seen[1], how="%s; no binding run from this note" % seen[2], **ev)
     return fate(NEVER, "page arc reader", "no arc run or box from this note", how="no page-arc run and no detector arc box from this note",
-                missing=["arc_trace"], **ev)
+                missing=need(ctx, "arc_trace"), **ev)
 
 
 MARK_FAMILY = {
@@ -867,31 +1043,225 @@ def mark_loss(ctx: Ctx, it: dict) -> dict:
     letters = "".join(sorted(b.cls.replace("dynamic", "").lower() for b in near if b.staff == it["staff"])) if k == "dynamic" else None
     ev = dict(match=xhow, boxes=[b.cls for b in near][:6], letters_boxed=letters)
     extra = it["verdict"] == "wrong" and (it.get("truth") in ("none", None, "") or (it.get("sub") or "").startswith("extra"))
+    if ctx.rec.lean and not (extra and near):
+        f = mark_reads(ctx, k, it, place, near, x, sp, ev)
+        if f is not None:
+            return f
+        miss = None
     if extra:
         if fam is None:
-            return fate(CANNOT, None, "written where he has none; no detector class for a %s" % k, how="written %r" % it.get("got"), missing=[miss], **ev)
+            return fate(CANNOT, None, "written where he has none; no detector class for a %s" % k, how="written %r" % it.get("got"), missing=[miss] if miss else [], **ev)
         if near:
             b = near[0]
             return fate(KEPT, b.reader, "boxed %s" % b.cls, how="a %s box (%s) written as %r where he has none" % (b.cls, b.reader, it.get("got")),
-                        missing=[miss], box=b.subject, **ev)
+                        missing=[miss] if miss else [], box=b.subject, **ev)
         return fate(CANNOT, None, "written from no box of its kind", how="written %r; no detector box of its kind there" % it.get("got"),
-                    missing=[miss], **ev)
+                    missing=[miss] if miss else [], **ev)
     if it["verdict"] == "wrong":
         reason = "cannot tell why"
         if k == "dynamic" and letters is not None:
             got = re.sub(r"[^a-z]", "", (it.get("got") or "").lower())
             reason = "letters boxed as written" if letters == "".join(sorted(got)) else "letters boxed differ from written" if letters else "no letter box"
-        return fate(WRONG, "%s reading" % k, reason, how="his %r written %r" % (it.get("truth"), it.get("got")), missing=[miss], **ev)
+        return fate(WRONG, "%s reading" % k, reason, how="his %r written %r" % (it.get("truth"), it.get("got")), missing=[miss] if miss else [], **ev)
     if fam is None:
-        return fate(CANNOT, None, "no detector class for a %s" % k, how="unread; its reader's reads are not saved", missing=[miss], **ev)
+        return fate(CANNOT, None, "no detector class for a %s" % k, how="unread; its reader's reads are not saved", missing=[miss] if miss else [], **ev)
     if near:
         b = near[0]
         return fate(BOXED_LATER, b.reader, "boxed %s" % b.cls, how="a %s box at its place (%s staff); not written" %
-                    (b.cls, "its" if b.staff == it["staff"] else "the neighbouring"), missing=[miss], box=b.subject, **ev)
+                    (b.cls, "its" if b.staff == it["staff"] else "the neighbouring"), missing=[miss] if miss else [], box=b.subject, **ev)
     if k not in DETECTOR_READ:
         return fate(CANNOT, None, "no detector box of its kind; its own reader's reads are not saved",
-                    how="no detector box of its kind in its bar; the %s reader that is not the detector filed nothing saved" % k, missing=[miss], **ev)
-    return fate(NEVER, "detector", "no box of its kind", how="no detector box of its kind in its bar", missing=[miss], **ev)
+                    how="no detector box of its kind in its bar; the %s reader that is not the detector filed nothing saved" % k, missing=[miss] if miss else [], **ev)
+    return fate(NEVER, "detector", "no box of its kind", how="no detector box of its kind in its bar", missing=[miss] if miss else [], **ev)
+
+
+# ───────────────────────────── the lean reads (ROADMAP 2.601 r2) ─────────────────────────────
+
+def accidental_fate(ctx: Ctx, it: dict, h: dict, b: Optional[Box], place: Tuple[int, int, int, int], ev: dict) -> dict:
+    """His accidental lost on a note written at his step, through the sign's reads: bound here (and still lost), read and bound
+    elsewhere / left open / refused, its place boxed as a head, or no sign read before the note (2.599's groups, from the read)."""
+    rg = h["rg"]
+    how = "written %s for his %s (the accidental only)" % (it.get("got"), it.get("truth"))
+    owners = [v for v in ctx.rec.lean_in(place, "accidental_owner", staff_any=True) if v.get("row") == "verdict"]
+    here = [v for v in owners if v.get("outcome") == "decided" and v.get("value") == rg]
+    if here:
+        v = here[0]
+        acc = ctx.rec.standing(rg, "accidental")
+        return fate(WRONG, (acc or {}).get("decider") or v.get("decider"), "a sign bound here, read as %s" % lean_det(v).get("alteration"),
+                    v.get("margin"), how=how + "; the sign %s is bound to it (%s) and read as %s" % (v["subject"], v.get("reason"),
+                    lean_det(v).get("alteration")), sign=v["subject"], **ev)
+    nsp = ctx.rec.LO.get((rg, "notehead_staff_position"))
+    hpos = nsp[0].get("value") if nsp else None
+    st = ctx.geo.step(it["page"]) or 8.0
+    sp = 2 * st
+    bx = h.get("box") or (b.box if b else None)
+    signs = []
+    for o in ctx.rec.lean_in(place, "accidental_staff_position"):
+        if o.get("row") != "observation" or str(lean_det(o).get("detector_class") or "").startswith("key"):
+            continue
+        if hpos is not None and isinstance(o.get("value"), (int, float)) and abs(o["value"] - hpos) > 1.0:
+            continue
+        sb = ctx.rec.by_subject.get(o["subject"])
+        if sb is not None and bx and not (bx[0] - 3.0 * sp <= sb.cx <= bx[0] + 0.3 * sp):
+            continue
+        ao = ctx.rec.standing(o["subject"], "accidental_owner")
+        if ao and ao["outcome"] != "decided" and ao["reason"] == "is_a_key_signature_marker":
+            continue
+        signs.append((0 if sb is not None else 1, abs(o["value"] - hpos) if hpos is not None and isinstance(o.get("value"), (int, float)) else 9,
+                      o["subject"], o, ao))
+    signs.sort(key=lambda t: t[:3])
+    ev = dict(ev, head_position=hpos)
+    if signs:
+        _b, _d, sg, o, ao = signs[0]
+        ev["sign"], ev["sign_read_by"] = sg, o.get("reader")
+        nn = ctx.rec.standing(sg, "accidental_is_not_an_accidental")
+        if nn and nn["outcome"] == "decided" and nn["value"] in (True, "True"):
+            return fate(REFUSED, nn["decider"], "sign read, refused: %s" % nn["reason"], nn["margin"], how=how + "; its sign refused", **ev)
+        if ao and ao["outcome"] == "decided":
+            return fate(WRONG, ao["decider"], "sign read, bound to another note", ao["margin"], how=how + "; its sign bound to %s (%s)"
+                        % (ao.get("raw"), ao["reason"]), bound_to=ao.get("raw"), **ev)
+        if ao and ao["reason"] == "owned_by_another_staff":
+            return fate(OTHER_STAFF, ao["decider"], "sign read, given to another staff", ao["margin"], how=how + "; its sign given to %s"
+                        % ao.get("owner"), **ev)
+        if ao:
+            return fate(OPEN, ao["decider"], "sign read, owner left open: %s" % ao["reason"], ao["margin"], how=how + "; its sign's note left open", **ev)
+        return fate(BOXED_LATER, o.get("reader"), "sign read, no owner verdict", how=how + "; its sign read, nothing bound it", **ev)
+    if bx:
+        cy = (bx[1] + bx[3]) / 2
+        heads = [a for a in ctx.rec.boxes.get(it["page"], []) if is_head(a) and a.subject != rg and bx[0] - 2.5 * sp <= a.cx < bx[0]
+                 and abs(a.cy - cy) <= 1.0 * st and (a.system, a.staff, a.cell) == place[1:]]
+        if heads:
+            a = heads[0]
+            return fate(OTHER_KIND, a.reader, "no sign read; its place boxed as a head (%s)" % a.cls, how=how + "; a head box %s stands where its "
+                        "sign is" % a.cls, sign_place_box=a.subject, **ev)
+    return fate(NEVER, "detector + page_accidental_ink", "no sign read before the note", how=how + "; no sign read at its height in its bar", **ev)
+
+
+def unboxed_rest_at(ctx: Ctx, place: Tuple[int, int, int, int], x: Optional[float], sp: float) -> Optional[str]:
+    """Where an unboxed rest ink read of the bar stands, if at `x` (or anywhere in the bar for a bar rest); None if elsewhere."""
+    for o in ctx.rec.lean_in(place, "unboxed_rest_shape"):
+        bb = lean_det(o).get("bbox_page_px")
+        if not (isinstance(bb, list) and len(bb) == 4):
+            continue
+        cx = (bb[0] + bb[2]) / 2
+        if x is None or abs(cx - x) <= 2.0 * sp:
+            return "at x %.0f (%s)" % (cx, o["subject"])
+    return None
+
+
+def page_arc_at(ctx: Ctx, hs: Sequence[dict]) -> Optional[Tuple[str, str, str]]:
+    """(reader, reason, how) of a page-arc read that starts or ends at one of these written notes, or None."""
+    rgs = {h["rg"] for h in hs}
+    h0 = hs[0]
+    pg = h0["place"][0]
+    sp = 2 * (ctx.geo.step(pg) or 8.0)
+    for o in ctx.rec.lean_rows.get((pg, "page_arc"), ()):
+        d = lean_det(o)
+        hit = rgs & set(d.get("witnesses") or ())
+        if not hit and h0.get("cx") is not None and h0.get("cy") is not None:
+            hit = any(isinstance(e, list) and len(e) >= 2 and abs(e[0] - float(h0["cx"])) <= 1.5 * sp and abs(e[1] - float(h0["cy"])) <= 3 * sp
+                      for e in d.get("ends") or ())
+        if hit:
+            return o.get("reader") or "cv_page_arcs", "page arc read at this note, not bound", "a page arc read (%s) at this note" % o.get("subject")
+    for o in ctx.rec.lean_rows.get((pg, "page_span"), ()):
+        d = lean_det(o)
+        names = set(d.get("views") or ()) | set(d.get("members") or ()) | set(d.get("pieces") or ())
+        names |= {c[1] for c in d.get("end_candidates") or () if isinstance(c, list) and len(c) > 1}
+        if rgs & names:
+            if o.get("row") == "abstention":
+                return o.get("reader") or "cv_page_spans", "page span seen at this note: %s" % o.get("reason"), "a page span seen at this note, %s" % o.get("reason")
+            return o.get("reader") or "cv_page_spans", "page span read at this note, not bound", "a page span read (%s) at this note" % o.get("subject")
+    return None
+
+
+def slash_loss(ctx: Ctx, it: dict) -> dict:
+    place = (it["page"], it["system"], it["staff"], it["cell"])
+    if not ctx.rec.lean:
+        return fate(CANNOT, None, "no tremolo read saved", missing=["slash"])
+    rows = [o for o in ctx.rec.lean_in(place, "stem_slash") if o.get("row") == "observation"]
+    n = [o.get("value") for o in rows if isinstance(o.get("value"), (int, float))]
+    if it["verdict"] == "wrong":
+        return fate(WRONG, "cv_stem_slash", "slash strokes read: %s" % (max(n) if n else "none"), how="his %r written %r" % (it.get("truth"), it.get("got")))
+    if n and max(n) > 0:
+        return fate(BOXED_LATER, "cv_stem_slash", "slash strokes read on its bar's stems, not written", how="%d stroke(s) read in its bar" % max(n))
+    if rows:
+        return fate(NEVER, "cv_stem_slash", "no slash stroke read on its bar's stems", how="the stem-slash reader read its bar: 0 strokes")
+    return fate(NEVER, "cv_stem_slash", "no stem-slash read in its bar", how="the stem-slash reader filed nothing in its bar")
+
+
+def mark_reads(ctx: Ctx, k: str, it: dict, place: Tuple[int, int, int, int], near: Sequence[Box], x: Optional[float], sp: float,
+               ev: dict) -> Optional[dict]:
+    """A lost mark named from its own reader's lean reads (None = they say nothing more than the boxes did)."""
+    cell = "cell/%d/%d/%d/%d" % place
+    unread = it["verdict"] == "unread"
+    how = "his %r" % it.get("truth") + ("" if unread else " written %r" % it.get("got"))
+    if k == "dynamic":
+        b = next((a for a in near if a.staff == it["staff"]), None)
+        dn = ctx.rec.standing(b.subject, "dynamic_is_not_a_dynamic") if b else None
+        if dn and dn["outcome"] == "decided" and dn["value"] in (True, "True"):
+            return fate(REFUSED, dn["decider"], "letter box refused: %s" % dn["reason"], dn["margin"], how=how + "; its %s box refused" % b.cls, box=b.subject, **ev)
+        dv = ctx.rec.standing(cell, "dynamic")
+        if dv is None:
+            return None
+        if unread and b is not None:
+            if dv["outcome"] == "decided" and dv.get("raw"):
+                return fate(NOT_WRITTEN, "export", "the bar's dynamic read %s, not written" % short(dv.get("raw"), 30), how=how, box=b.subject, **ev)
+            return fate(REFUSED if dv["outcome"] == "decided" else OPEN, dv["decider"], "boxed, the bar's dynamic read none: %s" % dv["reason"], dv["margin"],
+                        how=how + "; its %s box, the bar's dynamic %s" % (b.cls, dv["reason"]), box=b.subject, **ev)
+        if not unread:
+            return fate(WRONG, dv["decider"], "the bar's dynamic read %s (%s)" % (short(dv.get("raw"), 30), dv["reason"]), dv["margin"], how=how, **ev)
+        return None
+    if k in ("word", "rehearsal"):
+        reads = [o for o in ctx.rec.lean_in(place, "direction_word", staff_any=True)]
+        got = [o for o in reads if o.get("row") == "observation"]
+        miss = [o for o in reads if o.get("row") == "abstention"]
+        dv = ctx.rec.standing(cell, "direction")
+        if not unread:
+            o = got[0] if got else None
+            return fate(KEPT if it.get("truth") in ("none", None, "") else WRONG, (o or {}).get("reader") or "text reader",
+                        "read %r (%s)" % (short((o or {}).get("value"), 30), lean_det(o).get("category")) if o else "no word read in its bar", how=how, **ev)
+        if got:
+            o = got[0]
+            held = (dv or {}).get("detail", {}).get("held_back") if dv else None
+            if dv and dv["outcome"] == "decided" and o.get("value") not in (dv.get("raw") or []):
+                return fate(REFUSED, dv["decider"], "a word read, not taken for its bar (%s)" % dv["reason"], how=how + "; read %r, held back %s"
+                            % (o.get("value"), short(held, 40)), **ev)
+            return fate(NOT_WRITTEN, "export", "a word read, not written", how=how + "; read %r" % o.get("value"), **ev)
+        if miss:
+            o = miss[0]
+            return fate(NEVER, o.get("reader") or "text reader", "word ink seen, read nothing: %s" % o.get("reason"), how=how, **ev)
+        return fate(NEVER, "text reader", "no word read in its bar", how=how + "; the text readers filed nothing in its bar", **ev)
+    if k == "hairpin":
+        def on_staff(o: dict) -> bool:
+            sj = o.get("subject") or ""
+            pl = place_of(sj)
+            return sj == "staff/%d/%d/%d" % place[:3] or (pl is not None and pl[:3] == place[:3])
+        rows = [o for o in ctx.rec.lean_rows.get((place[0], "wedge_box"), ()) if on_staff(o)]
+        seen = [o for o in rows if o.get("row") == "observation"]
+        if seen:
+            return fate(BOXED_LATER, seen[0].get("reader") or "cv_hairpins", "a wedge read on its staff, not written here", how=how, **ev)
+        if rows:
+            return fate(NEVER, rows[0].get("reader") or "cv_hairpins", "no wedge read on its staff: %s" % rows[0].get("reason"), how=how, **ev)
+        return None
+    if k == "clef":
+        cv = ctx.rec.standing("staff/%d/%d/%d" % place[:3], "clef")
+        if cv is None:
+            return None
+        if cv["outcome"] != "decided":
+            return fate(OPEN, cv["decider"], "the staff's clef left open: %s" % cv["reason"], cv["margin"], how=how, **ev)
+        return fate(NEVER if unread else WRONG, cv["decider"], "the staff's clef read %s (%s)" % (cv["value"], cv["reason"]), cv["margin"], how=how, **ev)
+    if k in ("fermata", "staccato") and near:
+        b = near[0]
+        q = "fermata_owner" if k == "fermata" else "dot_role"
+        v = ctx.rec.standing(b.subject, q)
+        if v is None:
+            return None
+        if v["outcome"] != "decided":
+            return fate(OPEN, v["decider"], "%s left open: %s" % (q, v["reason"]), v["margin"], how=how + "; its %s box" % b.cls, box=b.subject, **ev)
+        if unread:
+            return fate(NOT_WRITTEN, v["decider"], "%s decided (%s), not written" % (q, v["reason"]), v["margin"], how=how + "; its %s box" % b.cls,
+                        box=b.subject, **ev)
+    return None
 
 
 def classify(ctx: Ctx, it: dict) -> dict:
@@ -909,7 +1279,7 @@ def classify(ctx: Ctx, it: dict) -> dict:
     if k == "slur":
         return arc_loss(ctx, it, "slur")
     if k == "slash":
-        return fate(CANNOT, None, "no tremolo read saved", missing=["slash"])
+        return slash_loss(ctx, it)
     if k.startswith("mark:"):
         return mark_loss(ctx, it)
     return fate(CANNOT, None, "kind %s not traced" % k)
@@ -1124,6 +1494,15 @@ def write(led: Dict[str, Any], out: pathlib.Path, totals_bad: Optional[List[str]
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "companion":
+        cp = argparse.ArgumentParser(prog="loss_ledger companion", description=make_companion.__doc__.split("\n")[0])
+        cp.add_argument("--pages", required=True, help="PLATE:PAGE[,PLATE:PAGE...], e.g. litolff:3,brahms:1")
+        cp.add_argument("--root", default=None, help="a scratch root instead of the shared baselines (a proof; lifts the main-commit rule)")
+        cp.add_argument("--like", default=None, help="with --root: the saved baseline commit whose tag and cell map to copy")
+        c = cp.parse_args(argv[1:])
+        make_companion(c.pages, pathlib.Path(c.root) if c.root else None, c.like)
+        return 0
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--baseline", default="latest", help="a saved baseline commit (prefix), 'latest', or 'none'")
     ap.add_argument("--read", action="append", default=[], help="PLATE:PAGE[,PAGE]:FILE.musicxml[:MINI-RECORD.json]")

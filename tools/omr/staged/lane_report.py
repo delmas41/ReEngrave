@@ -86,6 +86,26 @@ STORED_QUANTITIES = ("duration", "rest_is_not_a_rest", "notehead_is_not_a_notehe
                      "notehead_is_an_eighth_rest", "arc_kind")
 #: Verdict quantities an arm saves in full next to its MusicXML (`<plate>.<arm>.extra.json`) -- not scored, read by a lane's own per-item readout.
 EXTRA_QUANTITIES = ("page_arc_binding",)
+#: ROADMAP 2.601 round 2: the reads the loss ledger needs to name where a mark was first lost, kept LEAN in the arm's
+#: mini-record under `lean_reads` (after every older key, so a reader of `observations` / `verdicts` sees the same bytes):
+#: every verdict, observation and abstention of these quantities on the counted pages, without its evidence lists.
+LEAN_GROUPS: Dict[str, Tuple[str, ...]] = {
+    "accidental": ("accidental", "accidental_owner", "accidental_is_not_an_accidental", "accidental_staff_position"),
+    "pitch": ("notehead_staff_position", "notehead_position", "pitch"),
+    "mark_reading": ("dynamic", "direction", "dynamic_is_not_a_dynamic", "dynamic_letter", "wedge_box"),
+    "words": ("direction_word",),
+    "ink_reads": ("ink", "head_ink", "cell_ink_pieces", "unboxed_rest_shape", "empty_bar_rest_search"),
+    "arc_trace": ("page_arc", "page_span", "system_arc"),
+    "articulation": ("dot_role", "fermata_owner"),
+    "slash": ("stem_slash",),
+    "clef": ("clef",),
+    "rest_refusal": ("rest_is_not_a_rest",),
+}
+LEAN_QUANTITIES = frozenset(q for qs in LEAN_GROUPS.values() for q in qs)
+#: The evidence lists a lean read drops (they name other rows; the ledger never follows them).
+LEAN_DROP = ("considered", "used", "correlated", "basis", "excluded", "basis_from")
+#: A detail value longer than this (as JSON) is dropped and its name listed under `detail["_dropped"]`.
+LEAN_DETAIL_CHARS = 400
 #: Modules whose code runs in GATHER: a flag named in one of them cannot show in an ADJUDICATE-only replay.
 GATHER_MODULES = ("gather.py", "positions.py", "arcs_system.py", "detector_views.py", "second_hollow.py",
                   "stem_end_heads.py", "legacy.py", "page_marks.py", "page_owner.py", "barline_columns.py", "page_strokes.py", "page_heads.py",
@@ -665,6 +685,36 @@ def reparse_arm(plate: str, arm: str, tag: str, work: pathlib.Path, count_pages:
     return old
 
 
+def lean_reads(record: Dict[str, Any], pages: Iterable[int]) -> List[Dict[str, Any]]:
+    """ROADMAP 2.601 round 2: every row of a `LEAN_QUANTITIES` quantity on `pages` (verdicts, observations, abstentions),
+    each tagged `row` = which list it came from, without the `LEAN_DROP` evidence lists, and with any detail value longer
+    than `LEAN_DETAIL_CHARS` dropped (its name kept in `detail["_dropped"]`). Reads the record; changes nothing in it."""
+    cp = set(pages)
+    out: List[Dict[str, Any]] = []
+    for row, key in (("observation", "observations"), ("abstention", "abstentions"), ("verdict", "verdicts")):
+        for r in record.get(key) or ():
+            if r.get("quantity") not in LEAN_QUANTITIES or page_of(r.get("subject")) not in cp:
+                continue
+            lean = {k: v for k, v in r.items() if k not in LEAN_DROP and k != "detail"}
+            lean["row"] = row
+            det = r.get("detail")
+            if isinstance(det, dict):
+                keep: Dict[str, Any] = {}
+                dropped: List[str] = []
+                for k, v in det.items():
+                    if len(json.dumps(v, default=str)) > LEAN_DETAIL_CHARS:
+                        dropped.append(k)
+                    else:
+                        keep[k] = v
+                if dropped:
+                    keep["_dropped"] = dropped
+                lean["detail"] = keep
+            elif det is not None:
+                lean["detail"] = det
+            out.append(lean)
+    return out
+
+
 def run_arm(plate: str, arm: str, flags: Sequence[Tuple[str, str, str]], mode: str, tag: str,
             work: pathlib.Path, count_pages: Sequence[int], gather_record: Optional[pathlib.Path] = None) -> Dict[str, Any]:
     """One (plate, arm) in THIS process: set the flags, replay or load, export traced, write the arm's files."""
@@ -712,12 +762,14 @@ def run_arm(plate: str, arm: str, flags: Sequence[Tuple[str, str, str]], mode: s
         diff = [k for k in stored if k not in set(same)]
         control = dict(stored=len(stored), same=len(same), differ=len(diff), first_differ=sorted(k[0] for k in diff)[:10])
     mini = {"observations": glyph_obs, "abstentions": [], "verdicts": [v for v in vs if v["quantity"] in JQ]}
+    mini["lean_reads"] = lean_reads(result["record"], cp)       # ROADMAP 2.601 r2: last key, so older readers see the same arrays
     work.mkdir(parents=True, exist_ok=True)
     stem = "%s.%s" % (plate, arm)
     (work / (stem + ".musicxml")).write_text(xml)
     extra = [v for v in vs if v["quantity"] in EXTRA_QUANTITIES]
-    if extra:       # ROADMAP 2.274 step 2: the page-arc binding verdicts (per-run status / ends) next to the arm's file, for the per-arc readout
-        (work / (stem + ".extra.json")).write_text(json.dumps(extra, default=str))
+    # ROADMAP 2.274 step 2: the page-arc binding verdicts (per-run status / ends) next to the arm's file, for the per-arc readout.
+    # ROADMAP 2.601 r2: written even when empty, so "no arc binding on these pages" is told from "not saved".
+    (work / (stem + ".extra.json")).write_text(json.dumps(extra, default=str))
     (work / (stem + ".mini-record.json")).write_text(json.dumps(mini, default=str))
     out = dict(plate=plate, arm=arm, mode=mode, flags=[list(f) for f in flags], hosts=sym["hosts"], loose=sym["loose"],
                red_bars=_count(red.get("bars") if isinstance(red, dict) else red), bars_held_out=_count(report.get("bars_held_out_sum")),
