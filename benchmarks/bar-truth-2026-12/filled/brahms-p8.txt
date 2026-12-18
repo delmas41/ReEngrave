@@ -1,0 +1,325 @@
+# Brahms Symphony 1 mvt 1 (Breitkopf), pdf page 8 (bars 136-160; printed "136" at system 0 and "149" at system 1 agree with the offset):
+# MY reading of every staff and every bar, made 2026-12-13 (ROADMAP 2.448), re-read off zoomed crops bar by bar.
+# A PRE-FILL, never truth: it starts from the program's draft (brahms-p8.draft.txt) and an earlier partial pass; only Sean's
+# answer turns a bar into truth. Grammar: see the header of filled/litolff-p2.txt. WRITTEN pitch (clarinet in B, horns in C and Es).
+# Marks used beyond p2: slur2-* (two slurs, one per player), cresc.molto@, perdendosi@, marc.@, dolce@, espr.@, clef-bass@,
+# pizz.@/arco@, accent@ (>), staccato@, hairpin-cresc/-dim, -cont@0, hairpin-stop@.
+
+[0 Flute]   # system 0, staff 0
+136: R
+137: R
+138: R
+139: R
+140: R
+141: R
+142: R
+143: R
+144: R
+145: R
+146: R
+147: R
+148: R
+
+[1 Oboe]   # system 0, staff 1
+136: C6/4. Gb5/4.  {1.@0 slur-start@0}
+137: Cb6/4. F5/4 Cb6/8 || s/4. D5/4.~  {slur-stop@0 espr.@1.5 hairpin-cresc@1.5 slur2-start@1.5 slur-stop@2.5}
+138: Cb6/4. Bb5/4 r/8 || D5/4. Eb5/4 r/8  {hairpin-dim@0 slur-start@0 slur2-stop@1.5}
+139: r/4 r/8 F5/4 Cb6/8 || s/4. D5/4.~  {hairpin-cresc@1.5 slur2-start@1.5 slur-stop@2.5}
+140: Cb6/4. Bb5/4 r/8 || D5/4. Eb5/4 r/8  {hairpin-dim@0 slur-start@0 slur2-stop@1.5}
+141: r/4 r/8 F5/4 Cb6/8 || s/4. D5/4.~  {hairpin-cresc@1.5 slur2-start@1.5 slur-stop@2.5}
+142: Cb6/4. Gb5/4.~ || D5/4. Eb5/4.~  {hairpin-dim@0 dim.@1.5 slur-start@0}
+143: Gb5/4. Fb5/4.~ || Eb5/4. Bb4/4.~  {slur2-through@0}
+144: Fb5/4. Eb5/4.~ || Bb4/4. Cb5/4.~  {slur-stop@1.5}
+145: Eb5/4. An4/4 r/8 || Cb5/4 r/8 r/4 r/8  {slur-stop@1.5}
+146: R
+147: R
+148: R
+
+[2 Clarinet in B]   # system 0, staff 2
+136: R || Bn4/2.  {slur-start@0}
+137: R || Bb4/2.~  {slur-stop@0}
+138: r/4 r/8 C5/4 F5/8 || Bb4/4. A4/4.  {espr.@1.5 hairpin-cresc@1.5 slur-start@0 slur-start@1.5 slur-stop@2.5}
+139: F5/4. E5/4 r/8 || G4/2.  {hairpin-dim@0 slur-stop@0 slur-start@0 slur-stop@1.5}
+140: r/4 r/8 C5/4 F5/8 || s/4. A4/4.  {hairpin-cresc@1.5 slur2-start@1.5 slur-stop@2.5}
+141: F5/4. E5/4 r/8 || G4/2.  {hairpin-dim@0 slur-stop@0 slur-start@0 slur-stop@1.5}
+142: R || r/4 r/8 Db5/4.  {dim.@1.5 slur2-start@1.5}
+143: R || D5/4. Eb5/4.~  {slur-stop@0}
+144: R || Eb5/4. Ab4/4.~  {slur-stop@1.5}
+145: R || Ab4/4 r/8 r/4 r/8
+146: R
+147: R
+148: r/4 r/8 C5/4 F5/8  {1.@1.5 p@1.5 espr.@1.5 hairpin-cresc@1.5 slur-start@1.5 slur-stop@2.5}
+
+[3 Bassoon]   # system 0, staff 3
+136: Gb4/2. || C4/2.  {slur2-start@0}
+137: F4/4. D4/4.~ || D4/2.  {slur2-stop@0 slur-start@0 hairpin-cresc@1.5}
+138: D4/4. Eb4/4 r/8 || G3/2.  {hairpin-dim@0 slur-stop@1.5 slur-start@0}
+139: r/4 r/8 D4/4.~ || Ab3/2.  {hairpin-cresc@1.5 slur-stop@0 slur-start@0 slur-start@1.5}
+140: D4/4. Eb4/4 r/8 || G3/2.  {hairpin-dim@0 slur-stop@0 slur-start@0 slur-stop@1.5}
+141: r/4 r/8 D4/4.~ || Ab3/2.  {hairpin-cresc@1.5 slur-stop@0 slur-start@0 slur-start@1.5}
+142: D4/4. Eb4/4.~ || Gb3/4. Cb4/4.~  {hairpin-dim@0 dim.@1.5 slur-stop@0 slur-start@0}
+143: Eb4/4. Db4/4.~ || Cb4/4. Bb3/4.~  {slur2-through@0}
+144: Db4/4. Cb4/4.~ || Bb3/4. Gb3/4.~  {slur2-stop@1.5}
+145: Cb4/4 r/8 r/4 r/8 || Gb3/4 s/2
+146: R
+147: R
+148: R
+
+[4 Horn in C]   # system 0, staff 4
+136: Eb5/2.  {1.@0 slur-start@0}
+137: D5/4 r/8 r/4 r/8  {slur-stop@0}
+138: R
+139: R
+140: R
+141: R
+142: R
+143: R
+144: R
+145: R
+146: R
+147: R
+148: R
+
+[5 Horn in Es]   # system 0, staff 5
+136: R
+137: r/4 r/8 B4+D5/4.  {p@1.5 dolce@1.5 hairpin-cresc@1.5 slur-start@1.5}
+138: D5+F5/4. C5+E5/4 r/8  {hairpin-dim@0 slur-stop@1.5}
+139: r/4 r/8 B4+D5/4.  {hairpin-cresc@1.5 slur-start@1.5}
+140: D5+F5/4. C5+E5/4 r/8  {hairpin-dim@0 slur-stop@1.5}
+141: r/4 r/8 B4+D5/4.  {hairpin-cresc@1.5 slur-start@1.5}
+142: D5+F5/4. C5+Eb5/4.~  {hairpin-dim@0 dim.@1.5 slur-stop@1.5}
+143: C5+Eb5/4. Bb4+Eb5/4.~
+144: Bb4+Eb5/4. Eb5/4.~ || s/4. Eb4/4.~
+145: Eb5/4 r/8 r/4 r/8 || Eb4/4. Eb4/4.~
+146: R || Eb4/4 r/8 r/4 r/8
+147: R
+148: R
+
+[6 1. Violin]   # system 0, staff 6
+136: R
+137: R
+138: R
+139: R
+140: R
+141: R
+142: R
+143: R
+144: R
+145: r/4 r/8 An4/4.~  {pp@1.5}
+146: A4/4. Bb4/4.~
+147: Bb4/4. Cb5/4.~
+148: Cb5/4. Bb4/4.~
+
+[7 2. Violin]   # system 0, staff 7
+136: R
+137: R
+138: R
+139: R
+140: R
+141: R
+142: R
+143: R
+144: R
+145: r/4 r/8 Eb4/4.~  {pp@1.5}
+146: Eb4/4. Eb4/4.~
+147: Eb4/4. D4/4.~
+148: D4/4. Eb4/4.~
+
+[8 Viola]   # system 0, staff 8
+136: Eb3+C4/2.  {slur-start@0}
+137: Eb3+D4/2.  {slur-stop@0 slur-start@0 hairpin-cresc@1.5}
+138: G3+F4/2.  {slur-stop@0 slur-start@0 hairpin-dim@0}
+139: Ab3+G4/2.  {slur-stop@0 slur-start@0 hairpin-cresc@1.5}
+140: G3+F4/2.  {slur-stop@0 slur-start@0 hairpin-dim@0}
+141: Ab3+G4/2.  {slur-stop@0 slur-start@0 hairpin-cresc@1.5}
+142: Gb3+F4/2.  {slur-stop@0 hairpin-dim@0 dim.@1.5}
+143: Gb3+F4/2.
+144: Gb3+F4/2.
+145: Gb3/8 Gb3/8 Gb3/8 Gb3/4.~  {pp@1.5}
+146: Gb3/4. Gb3/4.~
+147: Gb3/4. F3/4.~
+148: F3/4. Eb3/4.~
+
+[9 Violoncello]   # system 0, staff 9
+136: Eb4/2.
+137: F4/4. D4/4.~  {slur-start@0 hairpin-cresc@1.5}
+138: D4/4. Eb4/4.  {slur-stop@1.5 hairpin-dim@0}
+139: F4/2.~  {slur-start@0 hairpin-cresc@1.5}
+140: F4/4 D4/8 Eb4/4 r/8  {slur-stop@1.5 hairpin-dim@0}
+141: F4/2.~  {slur-start@0 hairpin-cresc@1.5}
+142: F4/4 D4/8 Eb4/4.~  {slur-stop@1.5 hairpin-dim@0 dim.@1.5}
+143: Eb4/4. Db4/4.~
+144: Db4/4. Cb4/4.~
+145: Cb4/4. Cb3/4.~  {clef-bass@1.5 pp@1.5}
+146: Cb3/4. Bb2/4.~
+147: Bb2/4. Ab2/4.~
+148: Ab2/4. Gn2/4.~
+
+[10 Contrabass]   # system 0, staff 10
+136: R
+137: R
+138: R
+139: R
+140: R
+141: R
+142: R
+143: R
+144: R
+145: R
+146: R
+147: R
+148: R
+
+[0 Flute]   # system 1, staff 0
+149: R
+150: R
+151: R
+152: r/4 r/8 Bb5/4 Eb6/8  {1.@1.5 p@1.5 slur-start@1.5 slur-stop@2.5}
+153: Eb6/4. Eb5/4 r/8
+154: R
+155: R
+156: R
+157: R
+158: R
+159: Eb5+Gb5/2.  {pp@0 cresc.molto@0}
+160: Eb6+Gb6/2.
+
+[1 Oboe]   # system 1, staff 1
+149: R
+150: R
+151: R
+152: r/4 r/8 Bb4/4 Eb5/8  {1.@1.5 p@1.5 slur-start@1.5 slur-stop@2.5}
+153: Eb5/4. Eb4/4 r/8
+154: R
+155: R
+156: R
+157: R
+158: R
+159: R
+160: R
+
+[2 Clarinet in B]   # system 1, staff 2
+149: F5/4. E5/4 r/8  {1.@0 hairpin-dim@0 slur-start@0 slur-stop@1.5}
+150: r/4 r/8 C5/4 F5/8  {hairpin-cresc@1.5 slur-start@1.5 slur-stop@2.5}
+151: F5/4. E5/4 r/8  {hairpin-dim@0 slur-start@0 slur-stop@1.5}
+152: R
+153: r/4 r/8 F4/4 C5/8  {1.@1.5 p@1.5 slur-start@1.5 slur-stop@2.5}
+154: C5/4. C4/4.~
+155: C4/2.~  {pp@0}
+156: C4/2.
+157: Bn3/4 r/8 r/4 r/8
+158: R
+159: F4+Ab4/2.  {pp@0 cresc.molto@0 hairpin-cresc@0}
+160: F5+Ab5/2.  {hairpin-cresc-cont@0 hairpin-stop@0.5}
+
+[3 Bassoon]   # system 1, staff 3
+149: R
+150: R
+151: R
+152: R
+153: r/4 r/8 Eb3/4 Bb3/8  {clef-bass@1.5 1.@1.5 p@1.5 slur-start@1.5 slur-stop@2.5}
+154: Bb3/4. Bb2/4 r/8
+155: R
+156: R
+157: R
+158: R
+159: R
+160: R
+
+[4 Horn in C]   # system 1, staff 4
+149: R
+150: R
+151: R
+152: R
+153: R
+154: R
+155: R
+156: R
+157: R
+158: R
+159: R
+160: R
+
+[5 Horn in Es]   # system 1, staff 5
+149: r/4 r/8 D5/4 G5/8  {3.@1.5 p@1.5 espr.@1.5 hairpin-cresc@1.5 slur-start@1.5 slur-stop@2.5}
+150: G5/4. G4/4 r/8  {hairpin-dim@0 slur-start@0 slur-stop@1.5}
+151: r/4 r/8 D5/4 G5/8  {hairpin-cresc@1.5 slur-start@1.5 slur-stop@2.5}
+152: G5/4. G4/4 r/8  {hairpin-dim@0 slur-start@0 slur-stop@1.5}
+153: R
+154: r/4 r/8 G4/4 C5/8 || R  {p@1.5 slur-start@1.5 slur-stop@2.5}
+155: C4+C5/2.  {p@0 accent@0}  ? horn 155-156: is the small ">" under each chord an accent or a short dim hairpin?
+156: C3+C4/2.  {accent@0}
+157: R
+158: R
+159: Eb5/2.~ || C4/2.~  {pp@0 cresc.molto@0 hairpin-cresc@0}
+160: Eb5/2. || C4/2.  {hairpin-cresc-cont@0 hairpin-stop@0.5}
+
+[6 1. Violin]   # system 1, staff 6
+149: Bb4/4. Bb4/4.~
+150: Bb4/4. Bb4/4.~
+151: Bb4/4. Bb4/4.~
+152: Bb4/4. Bb4/4.~  {dim.@1.5}
+153: Bb4/2.~  {hairpin-dim@0}
+154: Bb4/4 r/8 r/4 r/8
+155: R
+156: R
+157: An3+C4+Eb4/4 r/8 r/4 r/8  {pizz.@0 p@0}
+158: An3+C4+Eb4/4 r/8 r/4 r/8
+159: Gb4/8 F4/8 Eb4/8 r/4 r/8  {arco@0 p@0 staccato@0 staccato@0.5 staccato@1}
+160: Gb5/8 F5/8 Eb5/8 r/4 r/8  {cresc.molto@0 staccato@0 staccato@0.5 staccato@1}
+
+[7 2. Violin]   # system 1, staff 7
+149: Eb4/4. Bb3/4.~
+150: Bb3/4. Eb4/4.~
+151: Eb4/4. Bb3/4.~
+152: Bb3/4. Eb4/4.~  {dim.@1.5}
+153: Eb4/2.~  {hairpin-dim@0}
+154: Eb4/4 r/8 r/4 r/8
+155: R
+156: R
+157: C4+Eb4/4 r/8 r/4 r/8  {pizz.@0 p@0}
+158: C4+Eb4/4 r/8 r/4 r/8
+159: Gb4/8 F4/8 Eb4/8 r/4 r/8  {arco@0 p@0 staccato@0 staccato@0.5 staccato@1}
+160: Gb4/8 F4/8 Eb4/8 r/4 r/8  {cresc.molto@0 staccato@0 staccato@0.5 staccato@1}
+
+[8 Viola]   # system 1, staff 8
+149: Eb3/4. F3/4.~
+150: F3/4. Eb3/4.~
+151: Eb3/4. F3/4.~
+152: F3/4. Eb3/4.~
+153: Eb3/2.~  {perdendosi@0}
+154: Eb3/2.~
+155: Eb3/2.~
+156: Eb3/2.
+157: Gb3/8 F3/8 Eb3/8 r/4 r/8  {p@0 marc.@0 accent@0 staccato@0 staccato@0.5 staccato@1}
+158: Gb3/8 F3/8 Eb3/8 r/4 r/8  {accent@0 staccato@0 staccato@0.5 staccato@1}
+159: r/4 Gb3/8 F3/8 Eb3/8 r/8  {cresc.molto@1 staccato@1 staccato@1.5 staccato@2}
+160: r/4 Gb3/8 F3/8 Eb3/8 r/8  {staccato@1 staccato@1.5 staccato@2}
+
+[9 Violoncello]   # system 1, staff 9
+149: G2/4. Ab2/4.~
+150: Ab2/4. G2/4.~
+151: G2/4. Ab2/4.~
+152: Ab2/4. G2/4.~
+153: G2/2.~  {perdendosi@0}
+154: G2/2.
+155: Gb2/2.~
+156: Gb2/2.
+157: F2+C3+An3/4 r/8 r/4 r/8  {pizz.@0 p@0}
+158: F2+C3+An3/4 r/8 r/4 r/8
+159: F2+C3+An3/4 r/8 r/8 Gb2/8 F2/8  {arco@2 cresc.molto@2 staccato@2 staccato@2.5}
+160: Eb2/8 r/8 r/8 r/8 Gb2/8 F2/8  {staccato@2 staccato@2.5}
+
+[10 Contrabass]   # system 1, staff 10
+149: R
+150: R
+151: R
+152: R
+153: G2/2.~  {ppp@0}
+154: G2/2.
+155: Gb2/2.~
+156: Gb2/2.
+157: F2/4 r/8 r/4 r/8  {pizz.@0 p@0}
+158: F2/4 r/8 r/4 r/8
+159: F2/4 r/8 r/4 r/8
+160: Eb3/4 r/8 r/4 r/8  {cresc.@0}

@@ -1,0 +1,20 @@
+litolff page/2 abstained: end_unbound                       stem   8  join   8
+litolff page/2 abstained: step_between                      stem   1  join   1
+litolff page/2 abstained: step_conflict                     stem   1  join   1
+litolff page/2 abstained: system_edge                       stem  13  join  13
+litolff page/2 end continues in another curve               stem   2  join   2
+litolff page/2 written                                      stem  54  join  54
+litolff page/3 abstained: chord_twin_note_unread            stem   1  join   1
+litolff page/3 abstained: end_unbound                       stem  24  join  24
+litolff page/3 abstained: step_between                      stem  10  join  10
+litolff page/3 abstained: step_conflict                     stem   3  join   3
+litolff page/3 abstained: step_conflict_one_end_contested   stem   1  join   1
+litolff page/3 abstained: system_edge                       stem   9  join   9
+litolff page/3 end continues in another curve               stem   5  join   5
+litolff page/3 written                                      stem  82  join  82
+brahms page/1 abstained: end_unbound                       stem  27  join  25  *
+brahms page/1 abstained: step_between                      stem   2  join   2
+brahms page/1 abstained: system_edge                       stem  20  join  20
+brahms page/1 end continues in another curve               stem   8  join   6  *
+brahms page/1 written                                      stem 172  join 173  *
+brahms JOINED ('page/1', 101, [118], ['stem'], [-9.7], 'written', 'slur', None, 'glyph/1/0/2/1/15', 'glyph/1/0/2/3/6')

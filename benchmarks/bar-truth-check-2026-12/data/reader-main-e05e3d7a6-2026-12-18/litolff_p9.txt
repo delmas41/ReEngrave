@@ -1,0 +1,27 @@
+bar truth, litolff, page(s) held [9] (not held: []); bars found by place {9: {'answered': 300, 'found': 300}}; 3204 measures, 240 with no glyph
+  (wrong = HIDDEN: written plain in a bar with no red mark | in a marked bar: plain, but the file marks that bar red | blue | red; unread = nothing written, split the same way)
+  pitch          wrong   16 (HIDDEN 9, blue 7)  unread   13 (HIDDEN 7, in a marked bar 6)  right  426
+  value          wrong    0 (-)  unread   13 (HIDDEN 7, in a marked bar 6)  right  442
+  rest           wrong    1 (in a marked bar 1)  unread    4 (HIDDEN 2, in a marked bar 2)  right  188
+  extra          wrong    5 (in a marked bar 4, blue 1)  unread    0 (-)  right    0
+  tie            wrong   11 (HIDDEN 5, in a marked bar 3, blue 3)  unread    5 (HIDDEN 5)  right   34
+  slur (each)    wrong    5 (HIDDEN 5)  unread    2 (HIDDEN 1, in a marked bar 1)  right    3
+  mark:dynamic   wrong    4 (HIDDEN 3, blue 1)  unread    0 (-)  right   27
+  mark:word      wrong    3 (HIDDEN 3)  unread   10 (HIDDEN 8, in a marked bar 2)  right   12
+  mark:hairpin   wrong    0 (-)  unread    1 (in a marked bar 1)  right    0
+  mark:fermata   wrong    1 (HIDDEN 1)  unread    3 (HIDDEN 2, in a marked bar 1)  right   32
+  mark:staccato  wrong    2 (HIDDEN 2)  unread    0 (-)  right    0
+  mark:grace     wrong    0 (-)  unread    4 (in a marked bar 4)  right    0
+  mark:trill     wrong    0 (-)  unread    2 (HIDDEN 2)  right    0
+  (slur (each) counts SLURS, one per start-and-stop pair; before 2.507 round 2 `mark:slur` counted slur ENDS. wrong = a wrong end (or an end at his beat on a pitch he did not print there: it hangs on that note) or a slur written where none is printed. A slur he printed without a pair the truth can pair is counted apart: 0, never an error.)
+  FIRST LOSSES (all pages held): 71 errors counted once (HIDDEN 47, marked 24) out of 105 wrong or unwritten items
+    other mark's own                   13  (HIDDEN   7, marked   6 = bar 6 + blue 0 + red 0)
+    word's own                         13  (HIDDEN  11, marked   2 = bar 2 + blue 0 + red 0)
+    chord member missing                9  (HIDDEN   7, marked   2 = bar 2 + blue 0 + red 0)  + 14 more items hang on these
+    note one step off                   9  (HIDDEN   3, marked   6 = bar 0 + blue 6 + red 0)  + 6 more items hang on these
+    note: accidental only               7  (HIDDEN   6, marked   1 = bar 0 + blue 1 + red 0)  + 2 more items hang on these
+    rest or value                       5  (HIDDEN   2, marked   3 = bar 3 + blue 0 + red 0)  + 12 more items hang on these
+    slur's own                          5  (HIDDEN   4, marked   1 = bar 1 + blue 0 + red 0)
+    tie's own                           5  (HIDDEN   4, marked   1 = bar 0 + blue 1 + red 0)
+    dynamic's own                       4  (HIDDEN   3, marked   1 = bar 0 + blue 1 + red 0)
+    extra note                          1  (HIDDEN   0, marked   1 = bar 0 + blue 1 + red 0)

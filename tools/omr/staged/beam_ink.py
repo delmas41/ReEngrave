@@ -1367,6 +1367,11 @@ def read_at_its_tip(view: Any, st: Dict[str, Any]) -> bool:
     return abs(float(sb[1]) + float(sb[3]) - (by + bh)) <= 0.5
 
 
+def _cannot_tell_rule() -> bool:
+    from .beam_strokes import cannot_tell_never_overturns_enabled
+    return cannot_tell_never_overturns_enabled()
+
+
 def join_count(got: Dict[str, Any], by_o: Dict[int, Any]) -> Dict[str, Any]:
     """The one beam count (`beam_strokes.beam_count`'s dict) with each stem's count taken from the page reading at its tip, in place of the tip window's
     stroke walk. A stem whose view carries no reading keeps its count (`page_beam` None); a reading that cannot tell narrows, never answers. Pure.
@@ -1386,6 +1391,12 @@ def join_count(got: Dict[str, Any], by_o: Dict[int, Any]) -> Dict[str, Any]:
             st["page_beam_past_the_tip"] = {k: rd.get(k) for k in ("state", "certain", "possible", "why", "tip_y")}   # 2.442: shown, not taken
         elif rd is None:
             st["page_beam"] = None
+        elif (rd.get("state") != "read" and st.get("certain") is not None and st.get("certain") == st.get("possible")
+              and not st.get("causes") and _cannot_tell_rule()):
+            # 2.568 rule 1 (`OMR_CANNOT_TELL_NEVER_OVERTURNS`): the stem's own count read its tip; the band reader cannot tell. The count stands;
+            # the band's reading is shown, not taken (`beam_strokes`, module note above `CANNOT_TELL_ENV`).
+            st["page_beam"] = None
+            st["page_beam_cannot_tell"] = {k: rd.get(k) for k in ("state", "certain", "possible", "why", "tip_y")}
         else:
             st["page_beam"] = {k: rd.get(k) for k in ("state", "certain", "possible", "why", "tip_y")}
             st["was"] = [st.get("certain"), st.get("possible"), list(st.get("causes") or ())]

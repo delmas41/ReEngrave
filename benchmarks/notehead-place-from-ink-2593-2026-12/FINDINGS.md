@@ -1,0 +1,504 @@
+# 2.593 -- a notehead's place from its own ink against its own lines (2026-12-16; built OFF)
+Lane `origin/lane-2.593` 0a6c21839 (Opus, 21 minutes). Measure: `tools/omr/staged/head_place_ink.py`, wired into
+`gather.py:gather_notehead_positions` behind `OMR_HEAD_PLACE_FROM_INK` (allow-list, OFF); scripts in `micro/` on
+the branch. Sean, 2026-12-16: *"every fix we try should make sure that boxes are only for identifying and the read
+must come from the ink itself"*; *"Run the lane - if we figure out the best way to measure wher the ink is we will
+gain more than we think in the long run."*
+
+CAUSE: the place filed was the box centre; a hollow head on a line is cut in two by its line, and each half is
+boxed as a head in a space (Litolff p3 Clarinets 49: ink in three spaces for two heads).
+PROCESS LESSON (the lane's): the manager's quick tests failed because their staff lines were worked out from box
+centres and because anything near the head counted as head ink. All nine black heads the quick test broke were
+other marks' ink taken as the head's -- a beam or slur crossing, a stem, another voice's head beside it, and a
+neighbour's ink taken as the line's own thickness. Counting only solid, head-wide ink where it meets the line, and
+masking other heads' boxes, cleared all nine.
+
+THE RULE (ours): a head in a space fills its space and stops at both lines; a head on a line shows about the same
+on both sides (a hollow head its hole on both sides); heads in one column are a third or more apart; exactly one
+reading must fit, else cannot tell. VALUE TOUCHED: the place on the staff -- now "ink"; the box identifies the
+head, says which heads share a column, and where to look.
+CUT-OFFS (measurements on two plates, may only narrow; judged single heads): black on a line, smaller side q05
+0.31 (Litolff) / 0.37 (Brahms) sp; black in a space, beyond its lines q95 0.12 / 0.04, max 0.19; hollow on a line
+q25 0.39, in a space q95 0.20. Used: black 0.30 / 0.22, hollow 0.40 / 0.32; between them, unsure.
+
+MICRO, OFFLINE (the lane's figures; judged heads inside the staff, steps -1..9):
+  Litolff hollow: 132 kept right / 0 go wrong / 40 cannot tell; a step off: 3 fixed, 0 still wrong, 6 cannot tell
+  Litolff black:  334 / 0 / 23; 3 fixed, 3 still wrong (Oboes 32, printed G5 written F5: one box over what is
+                  likely two heads), 2 cannot tell
+  Brahms black:   385 / 0 / 5        Brahms hollow: 2 / 0 / 0
+  Fixed (6): Violin II 19, Clarinets 48 G4, Clarinets 49 E4, Clarinets 54, Bassoons 49 D3, Trumpets 51.
+  Cannot tell (8 a step off): Clarinets 49 G4 (two readings fit), Oboes 18, Violin II 20, Violin I 36, Viola 48,
+  Bassoons 48, Horns 23, Bassoons 52 (no reading fits). With the flag ON a head the ink cannot place keeps today's
+  box-centre row and carries `head_place_refused` -- what is WRITTEN for those is Sean's call (not asked yet).
+
+THE MANAGER'S CHECK OF THE REPORT AGAINST THE TREE: branch and commit as claimed, on today's main; the flag is
+allow-list OFF; no LEGACY file reads it; the 4 real-pixel tests pass. NOT REPRODUCED: the micro table -- `micro/
+run1.py` imports `place` and reads `staffs.json`, neither committed (`micro_result.txt` holds the lane's output).
+So the table is the lane's own figure until the page read below; right->wrong 0 is NOT yet a measurement.
+NOT DONE BY THE LANE: the small gather (no `bar_truth compare`, judged score, check); far heads (Sean's widening;
+it proposes `OMR_FAR_HEAD_PLACE_FROM_LEDGER_INK`); whether 2.516's pair rule still moves a placed head;
+`gather_notehead_recentre` and `cv_stacked_head_fit` not checked. CAUTION: 24 unjudged heads move in the harness
+on cells where the record's staff-wide lines and the cell's lines disagree by a space (likely the harness).
+LONG RUN (quantities answered from a box today that could use the same function; reader names not confirmed):
+`accidental_staff_position`, `dot_staff_position`, a rest's height on the staff, the clef's line.
+
+## Read 1 (2026-12-16 night): round 1's build through the pipeline -- NOT CLEAN (`origin/read-2.593` 3c778baea, `read1/`)
+One small gather of Litolff pp 2-3 + Brahms p1, OFF (flag "0") and ON on one tree (lane-2.593 0a6c21839 merged
+with main). `bar_truth compare` OFF -> ON:
+  Litolff p2: pitch wrong->right 1 (Violin II 19), right->wrong 0, unwritten->wrong 0.
+  Litolff p3: pitch wrong->right 4 (Clarinets 49 E4, Clarinets 54, Bassoons 49, Trumpets 51), RIGHT->WRONG 1
+    (Clarinets 50: printed G4, the same held chord as bar 49, written A4), unwritten->wrong 1 (a tie, Clarinets 49),
+    an extra slur.
+  Brahms p1: pitch 0 moved; one extra note (Violin 8, a flag or beam piece boxed as a head) Ab4 -> Bb4, wrong both ways.
+Judged right->wrong 0 on both plates; red and blue unchanged (Litolff 17 / 182, Brahms 9 / 114); check 246.
+HOW THE ON ARM PLACED HEADS INSIDE THE STAFF (placed and agreeing with the detector's rounding / placed and
+different / refused): Litolff hollow 188 / 17 / 102, black 560 / 20 / 115; Brahms hollow 35 / 6 / 61, black
+697 / 11 / 196. A third of Litolff hollow heads, 60% of Brahms hollow and 22% of Brahms black are refused ("no
+reading fits" the large majority) -- against 40 of 172, 0 of 2 and 5 of 390 in the lane's offline table. THE
+OFFLINE TABLE IS NOT THE READER AS WIRED; it is not evidence. 54 heads placed at a different step changed 7
+written pitches; where the other 47 went is not known.
+Sheet of the 7 changed notes (print only; the red box is ours): `out/print/2593-read1/changed_notes.png`.
+All three faults are with the lane's round 2 (a real-pixel test of Clarinets 50; the wired function reconciled
+with the offline test; the 47).
+
+## Round 2 (2026-12-16 night, `origin/lane-2.593` 08f296f30): no box centre; NOT CLEAN YET -- 74 written heads would be unread
+Sean on round 1's fallback: *"Why do the 76 still use the box center?! The whole point of the land was to get away
+from that"* (the manager's brief had asked for it; withdrawn).
+PROCESS LESSON (the lane's): round 1's harness was not the reader the pipeline runs -- a different raster (RGB
+< 128 against the pipeline's own binary), staff-wide lines that in some cells sit a whole step off the cell's own,
+and only the judged heads. Test the wired reader on the pipeline's raster and lines, over every box it will meet.
+READ 1 ANSWERED: (1) Clarinets 50 G4 -> A4: an unjudged head, so the table never counted it; its ring shows only
+above its line and round 1 let a hole sit 0.6 of a step from where its head is -- now 0.35 (judged heads in a
+space: q95 0.27); real-pixel test fails on 0a6c21839, passes now. (2) the refusals are mostly boxes later refused
+as heads (Brahms black 134 of 139). (3) the 47 placed differently and not written differently: most already moved
+there by the hole / stacked / ink-extent patches or never written; 2.516's pair rule could move an ink-placed lower
+head afterwards (now blocked); the exact split is NOT verified (records deleted).
+ROUND 1'S 76 UNPLACED, BY CAUSE: a hollow head on a line whose hole was hidden by the stem column 33; a far head
+taken into the column 16; two readings fit 10; a box over two heads 6; ink beyond the outer line 6; a space read
+empty 3; a thin side on a line 2.
+ROUND 2: the hole read across the whole column; each hole must sit where its head is; far heads and boxes over 2.5
+spaces tall left out of columns; two fitting readings -> candidates from ink, written blue; none -> the position
+abstains (`head_place_no_reading`). No in-staff position comes from the box centre (a test fails if one does).
+ONE BOX USE LEFT: where two readings fit, the box picks which candidate is written first -- to be replaced by the
+ink's own margin (the manager's ruling, from "a refusal says how close it came").
+TABLE (judged heads inside the staff; RE-RUN BY THE MANAGER, `python3 .../micro/table.py -v`, same figures):
+  Litolff hollow: right 147 kept / 0 wrong / 0 blue / 25 unread; a step off: 5 fixed, 4 unread
+  Litolff black:  340 / 0 / 3 / 14; a step off: 4 fixed, 3 still wrong (Oboes 32), 1 blue
+  Brahms black:   387 / 0 / 2 / 1          Brahms hollow: 1 / 0 / 0 / 1
+Flag ON, every written in-staff head: blue 7 Litolff, 2 Brahms; UNREAD 68 Litolff (of 734), 6 Brahms (of 497).
+AS IT STANDS IT IS NOT A LANDING: 9 step-off notes fixed against 41 right notes made unread on his pages.
+THE MANAGER'S LOOK AT THE 45 JUDGED UNREAD HEADS (crops `out/print/2593-unread/`, the red box is ours): nearly
+every hollow one has a tie or slur end touching or crossing the head (the held chords of bars 46-54, single
+half notes with an arc under them); the black ones are a staccato dot fused to the top of the head (Oboes 20, 38,
+40, 42, 43) or a beam or ledger stroke against it. ONE LIKENESS: ANOTHER MARK'S INK TOUCHES THE HEAD -- and arcs,
+dots and beams are all marks the claim order reads BEFORE the heads. Not tried: measuring the head with the ink
+those marks have already claimed set aside.
+NOT VERIFIED: no gather of round 2; what a position abstention does downstream (owner, arcs, chords, whether the
+bar is marked red); the 4 whole notes; far heads not started.
+
+## Round 3 (2026-12-17 early, `origin/lane-2.593` a9511662c): other marks' ink set aside; THE READ IS NOT CLEAN -- an unread head takes its note, its ties and its accidental with it
+Sean, shown round 2 and asked whether to go on: *"Keep going - we are making progress"*; then *"Don't give up too
+quickly on either of these lanes - I don't mind a bunch of rounds"* and *"I want as many of those notes as we can
+get and I want rules that help us measure ink and across publishers well ... Find the fix and generalize it."*
+CAUSE / LESSON (the lane's): the offline harness was STILL not the pipeline's raster -- Sauvola run on the saved
+rgb arrays differs from `prepare_pages`'s `page.binary` on about 6% of ink pixels, and the wired reader read 6
+judged heads differently from the table. The harness now reads the pipeline's own binary (`micro/dumpraster.py`).
+Say "the pipeline's raster" only after diffing the pixels.
+THE MANAGER'S LIKENESS WAS PARTLY WRONG: the held chords with an arc through them hold (Clarinets 46); the Oboes
+38/40/42/43 heads have no staccato dot fused on -- a far head's box (a head on a ledger line) reached into the
+head on the top line and hid its top half; Violin II 76 was a near miss on a cut-off.
+WHEN EACH CLAIM IS FILED, against `gather_notehead_positions`: the arc trace (`Q.SYSTEM_ARC` detail `trace`) is
+filed BEFORE and holds the ink run per column -- now set aside. Arc claims, glyph strokes and page heads are filed
+before but as stroke ids whose owners are settled at ADJUDICATE. Dots, articulations, ledger ink, hairpin claims,
+page claims, stems, beams are all filed AFTER. Moving them earlier is a reorder of the page-wide pass; not done.
+WHAT CHANGED (flag OFF by default): an arc's claim takes a column's ink run only where it holds the whole run
+(staff lines separate; a run that walls a hollow head's hole is never taken); another mark's box never hides the
+column's own head rows; ink beyond a ledger position counts only when joined to the head (the dynamic under Horns
+32); the hollow line-side cut-off 0.34/0.30 with both sides measured (own side of a line >= 0.36, n=46; ink past a
+line from a head in a space <= 0.25, n=42); paper between black heads a fourth or more apart (small n); two
+candidates ordered by the ink's own margin -- THE BOX NO LONGER CHOOSES ANYTHING.
+OFFLINE TABLE, judged heads in the staff, pipeline raster (RE-RUN BY THE MANAGER, same figures):
+  Litolff hollow: right 156 kept / 0 wrong / 16 unread; a step off: 4 fixed, 5 unread
+  Litolff black:  351 / 0 / 6; a step off: 4 fixed, 4 "still wrong"
+  Brahms black:   390 / 0 / 0        Brahms hollow: 2 / 0 / 0
+  The 4 "still wrong" are Oboes 18 and 32, which SEAN HAS RULED ARE F (DECISIONS 2026-12-15, "All F"): the file is
+  right and the bar-truth entries are not. No question for him there.
+  Judged unread 45 -> 27 (by cause: nothing on one side of the line 9, ink past the outer line 9, hole checks 6,
+  space empty 3); written heads unread 74 -> 46.
+THREE-PAGE READ (OFF and ON on one tree; the lane's; counts from `read2/cmp_*.json`, read by the manager):
+  Litolff p2: pitch wrong -> right 3, right -> GONE 11; value right -> gone 14; tie right -> gone 5, right -> wrong 3.
+  Litolff p3: pitch wrong -> right 6, right -> gone 10, right -> WRONG 4; tie unwritten -> right 4, right -> gone 4,
+              right -> wrong 4; slur unwritten -> right 3, right -> gone 5.
+  Brahms p1:  pitch right -> wrong 1, right -> gone 1; rest right -> gone 2, right -> wrong 1; a clef right -> gone.
+  The lane: every Litolff loss is downstream of an unread head (a tie to an unread partner; a whole bar's heads
+  unread; one flat lost with its head -- Horns 55 E-flat written E). The Brahms changes are NOT explained (Clarinet
+  bar 9 changed with no head moving; Bassoon bar 20 gained a clef) -- possibly read-to-read variation, not checked.
+WHAT AN UNREAD HEAD DOES: its position abstains, the export drops it as `no_pitch` and marks its bar red; the note
+leaves its chord, the ties to it and the accidental it carried are lost (Viola 72: a red bracket, "unread", a
+bar-length forward, the slur's stop lost).
+THE MANAGER'S READING (OURS): the ink measure is sound where it answers (0 right -> wrong offline over 899 right
+heads; 13 step-off heads fixed in the read) and NOT A LANDING: an unread head costs far more than the step it
+saves. Two things follow for round 4: (1) "no reading fits" should still say what the ink allows -- the positions
+its own extent covers, ordered by how close each came -- and be written blue with those candidates, so the note,
+its ties and its accidental stay; (2) the head's place should be read where the claims of stems, beams, dots and
+ledger ink exist.
+
+## Round 4 (2026-12-17 night, `origin/lane-2.593` 206da0b46): no note is lost any more; NOT A LANDING YET -- a guessed head's first choice is wrong too often, and what comes after treats the guess as an answer
+CAUSE (the lane's): where no reading of a head's ink passed, the head was unread and the note was lost with its
+ties and accidental, though its own ink still bounded it to a few steps.
+LESSON (the lane's): keeping the note is half the fix -- whatever comes after must treat a guess as a guess. And a
+third publisher shows a rule's "never": on Mozart 40 (Baerenreiter, never tuned on) about 50 boxes the detector
+drew over barlines and the cut-time sign became blue notes, until the ink a candidate rests on had to be as wide
+as a head.
+OFF AGAINST OFF: Brahms p1 gathered OFF twice -- the written file is byte-identical (Litolff too). The read-to-read
+noise is ZERO; the Brahms changes are real. Clarinet bar 9: a box the detector drew over an augmentation dot is
+now refused (narrower than a head), and the export then drops the real B-flat beside it, read plain, and marks the
+bar red -- not traced. Bassoon bar 20: its heads are unchanged; an extra clef follows two boxes refused in bar 19
+-- not traced.
+BUILT (flag OFF): where no reading passes, the head's candidates are the steps its own ink covers (staff-line rows
+never count; at least 0.2 staff space of rows and a head's width, 0.6 space, of ink; at most three), ordered by
+how close each reading came, written BLUE even when there is one; unread only where the head has no ink of its
+own. Offline on the 27 judged heads that were unread: the right step FIRST 16, among the others 11, not among 0.
+Written heads unread 46 -> 0. Blank staff gives no candidate.
+TABLE FROM THE WIRED RECORD (`tablewired.py`, the pipeline's own ON record): Litolff 518 right in plain, 0 wrong,
+blue 14 right-first, 11 right-among, 0 unread; Brahms 391 right in plain (one far head wrong: not this reader).
+CLAIMS: of the heads still failing, 19 fail on their OWN ink (thin hollow walls, half-filled holes -- no other
+mark's claim settles those) and 8 on ink past the head's edge (a slur, a chord neighbour, one dynamic). The only
+GATHER step that reads the position is the far-head reader, so reading the place later is a contained move, but
+the later claims carry no pixels; not built.
+PAGE SIZES (`pagesize.py`): a head is 1.15-1.31 staff spaces tall on Litolff, Brahms and Mozart, so cut-offs in
+staff spaces carry over; LINE THICKNESS does not (0.32 / 0.25 / 0.23 staff space): the cut-offs that depend on it
+are not yet page-relative.
+MOZART pp 0-1 (no truth): 536 heads placed, every one on the box's step; 31 blue; 50 unread (barline and sign
+boxes); 2 thick barlines still blue; 16 violin heads ON THE TOP LINE are blue with the step above first -- on the
+line by the print, the right step second; cause not found.
+THREE-PAGE READ (the lane's):
+  Litolff p2: pitch right -> wrong 3 (all written blue), right -> gone 0; ties / slurs right -> wrong 3 (HIDDEN)
+  Litolff p3: pitch right -> wrong 7 (all blue), right -> gone 0; ties / slurs right -> wrong 9 (HIDDEN)
+  Brahms p1:  pitch right -> wrong 1 (in a red bar), right -> gone 1; ties / slurs 0
+  judged right -> wrong 0 on both plates (Litolff: 2 right -> marked, 2 tie answers right -> not written).
+  The tie and slur losses come from blue heads whose first candidate is wrong: the arc reader takes that step and
+  breaks the tie or writes a slur.
+THE MANAGER'S READING (OURS): two things stand between this and a landing. (1) The ORDER of a guessed head's
+candidates: "how close each reading came" puts the right step first in 16 of 27, where the detector's box -- which
+may not answer -- was right in 22; an ink measure of the head's whole outline (where its silhouette is widest,
+lines bridged) has not been tried. (2) A guess is used as an answer by the arc reader and the export: hidden
+losses made by our own fix.
+
+## Round 5 (2026-12-17 before dawn, `origin/lane-2.593` 8df93d7a7): nothing right goes wrong unmarked on the note side; STILL NOT A LANDING -- ties to guessed heads go marked or blue
+CAUSE (the lane's): each fault of round 4 was a reader DOWNSTREAM still using a box value the ink reader had
+stopped supplying. (1) At a guessed head the arc's relation became unread, but `adjudicate_arc_kind` then took the
+detector's tie/slur class. (2) Brahms Clarinet bar 9: the dot join took a dot's height from its box's head
+position; with that refused the B-flat lost its dot. (3) Brahms Bassoon bar 19/20: OFF puts the clef in the right
+bar only because two barline boxes that are not notes had box-centre pitches.
+LESSON: when a reader stops supplying a box value, find every consumer of that value (`flow_map`) before measuring.
+ORDER OF A GUESSED HEAD'S CANDIDATES (28 guessed Litolff heads; right first / right among; the judged-right heads
+as control): the reading margin 17 / 11; the outline's centre 22 / 6 (disagrees with the plain reading on 15-30% of
+the control); the ink's centre with line rows bridged 23 / 5 (control: Brahms black 378 of 390, Litolff black 328
+of 358); the hole's centre 18 of 21 hollow / 3 (control 159 of 160). CHOSEN: the hole for a hollow head, the ink's
+centre otherwise. NEITHER CAN DECIDE: on the control they are off by up to 0.65 step (hole) and 1.0 (centre).
+MOZART: the 16 top-line heads were blue because, in a chord over the space below, the head's lower half fell in
+the gap between two heads; the inner side of a head is now an edge too and all 16 read plain on the line. A thick
+barline is unread. Only a thin tall column (under half a space wide, running past three spaces) is a stroke.
+Mozart pp 0-1 now: black 502 same as the box's step / 4 blue / 52 unread (barline and sign boxes); hollow 50 / 9.
+CUT-OFFS, all in staff spaces measured on the page: slack 0.15, a candidate's ink at least 0.6 wide, a tall stroke
+past 3, a thin stroke under 0.5, reach 0.35, a dot box at most 0.75. A slack sized from the measured line
+thickness was tried and backed out (5 plain Litolff heads went blue).
+DOWNSTREAM: where a guessed end's candidates disagree, the arc's kind is unread and BOTH notes are marked (a flat
+crosses a barline only through a written tie: Litolff Horns 55 had gone to E plain). A dot-sized box no head
+reading fits is placed by its own ink as a dot (Clarinet 9 right again; real-pixel test). Blue heads keep their
+printed accidental and their voices (Viola 48; Horns 54). Bassoon 20's clef: traced to
+`export._clef_changes_by_bar`, which writes a clef in its own bar only where a head of that bar was pitched from
+it; NOT fixed (the fix changes OFF).
+OFFLINE TABLE (re-run by the manager): Litolff hollow right 155 plain / 0 wrong / 13 blue right-first / 3 blue
+right-second / 1 unread; hollow a step off: 4 fixed, 3 blue right-first, 2 right-second; black right 351 / 0 / 6 /
+0 / 0; Brahms black 390 plain, hollow 2. 18 tests pass.
+THREE-PAGE READ (the lane's; ON against OFF):
+  Litolff p2: pitch right -> wrong 2 (both blue, the right step among, not first); ties right -> wrong 7 (3 in
+              marked bars, 4 blue); hidden 0
+  Litolff p3: pitch right -> wrong 3 (2 blue, 1 in a marked bar); ties 7 (5 marked, 2 blue); hidden 1 (Clarinets
+              49: OFF wrote F4 and no tie, ON writes the E4 right and its tie is missing unmarked)
+  Brahms p1:  pitch 0, ties 0; hidden 1 (the extra clef at Bassoon 20)
+  right -> gone: pitch 1 + 1, ties 1 + 2, slurs 2 on Litolff, all in marked bars. Judged: wrong unchanged (Litolff
+  1, Brahms 0); Litolff judged right 42 -> 39, the three now marked or unwritten. Check 246.
+A TIE'S "SAME PITCH" WOULD SETTLE 30 GUESSED END PAIRS ON LITOLFF -- counted, not applied.
+THE MANAGER'S READING (OURS): the head's own ink is one source and it is spent; the heads it cannot settle need a
+SECOND WITNESS FROM ANOTHER MARK'S INK -- the tie that joins them (if a tie can be told from a slur by its own
+shape), the chord they stand in (two heads on one side of a stem are never on the same step nor a second apart).
+
+## Round 6 (2026-12-17 morning, `origin/lane-2.593` fcd57128c): no second witness from other marks; nothing hidden is left; STILL NOT A LANDING
+CAUSE (the lane's): the head's own ink is spent, and on these plates the other marks' ink does not stand in for
+it. A tie's two ends are not reliably more level than a step-slur's, and a guessed head rarely has a decided head
+on its own side of its stem.
+LESSON: measure a witness's two populations on judged marks before building it; neither witness passed, so
+nothing was built for them.
+TIE LEVELNESS (the height difference of the arc's two ends, in staff spaces; ties and step slurs from Sean's bar
+truth): Litolff ties n=91, median 0.43, p90 1.19, max 2.15; step slurs n=13, min 0.12, median 0.41, p90 1.52.
+Litolff core ends: ties n=62, median 0.28, max 1.65; slurs n=8, 0.32 to 0.95. Brahms ties n=35, median 0.47, p90
+1.43, max 3.77; slurs 0.20 / 0.95 / 1.70. NO EMPTY BAND: a tie cannot be told from a step slur by how level it
+lies. (Closed the same way by PLACE in 2.586/2.591. Mozart crops not looked at.)
+CHORD RULE (two heads on one side of a stem: never the same step, never a second): Litolff guessed heads 0
+settled, 2 narrowed, 23 nothing struck, 74 no decided head on the same side, 33 no stem; control 219 kept, 2 WOULD
+STRIKE THE RIGHT STEP (Flutes 51 and 53, far heads at -6/-7: the stem or the side is read wrong at far heads --
+not patched). Brahms guessed 1 / 53 / 64; control 91 kept, 0 struck. Not built.
+THE TWO HIDDEN ITEMS, each behind a switch built OFF:
+  Litolff p3 Clarinets 49: the open tie of the E4 named only the first head of its chord (the G4, which has its
+  own tie), so no mark was written. `OMR_OPEN_ARC_CHORD_MEMBERS` (`not_dropped.open_run_notes`) names every head
+  of the chord; bar 49 is now marked.
+  Brahms Bassoon 19/20: `OMR_CLEF_CHANGE_BAR_FROM_ITS_INK` (`export._clef_changes_by_bar`) writes a clef change
+  in the bar its own ink stands in (real-row test). Head flag off: both plates' files byte-identical with the
+  switch on or off. Head flag on: bar 19's clef right, bar 20's extra gone. Unjudged: Litolff p2 Bassoons' tenor
+  clef moves from bar 36 to bar 35 (a whole-rest bar whose END holds the clef's ink). OPEN: the switch writes the
+  clef at the bar's START while its ink stands at the bar's END.
+READ (OFF against ON with the head flag and both switches; the manager read the three `cmp_r6_final_*` files):
+  Litolff p2: pitch wrong -> right 5, unwritten -> right 1; right -> wrong 2 (both blue); right -> gone 1 (marked
+              bar). Ties right -> wrong 7 (3 marked bar, 4 blue), unwritten -> wrong 3 (1 marked, 2 blue), right
+              -> gone 1 (marked). Extras wrong -> right 2. Hidden 0.
+  Litolff p3: pitch wrong -> right 6; right -> wrong 3 (2 blue, 1 marked bar); unwritten -> wrong 1 (blue); right
+              -> gone 1 (marked). Ties unwritten -> right 4; right -> wrong 7 (5 marked, 2 blue); unwritten ->
+              wrong 1 (marked); right -> gone 2 (marked). Slurs wrong -> right 1, unwritten -> right 3; right ->
+              gone 2 (marked). Hidden 0.
+  Brahms p1:  slurs unwritten -> right 2; nothing else moved; the Bassoon clef put back. Bar-truth check passes.
+  The bar-truth check FAILS on both Litolff pages on its own terms (right -> wrong 9 and 10, every one blue or in
+  a marked bar, none hidden): not a landing under the 12-14 general criteria; the trade is Sean's to weigh.
+  Blue heads, judged: 21 with the right step first, 5 with it among the candidates. Judged answers: wrong
+  unchanged (Litolff 1, Brahms 0); Litolff judged right 42 -> 39. Check 246 (re-run by the manager); 59 lane and
+  flag tests pass; both new switches read OFF by default.
+THE MANAGER'S READING (OURS): the 14 ties are the price of round 5's order "an arc at a guessed head is unread".
+The file already writes the guessed head's FIRST candidate in blue; the tie that pitch implies can be written in
+blue with it (a guess that follows a guess, labelled, never plain) -- round 7.
+
+## Round 7 (2026-12-17 morning, `origin/lane-2.593` 8f08d7bef): the tie follows a guessed note, in blue; the clef at its place in the bar; WHY five heads had the wrong guess first; STILL NOT A LANDING
+CAUSE (the lane's): round 5 made every arc that touches a guessed head unread -- too strong, since the head's
+first candidate usually gives the right arc. And export knew which bar a clef stood in but not WHERE in the bar:
+that is a fact about the clef's own ink and has to be filed at GATHER.
+LESSON: where a convention needs a place on the page, file it where the ink is read; export cannot recover it.
+THE TIE (`OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`, built OFF): where a guessed head's candidates disagree on the arc's
+kind, the arc takes the kind the FIRST candidate gives, written GUESSED -- blue at both notes, carrying the other
+kind, reason word "tie or slur: follows a guessed note"; never plain, never on an open arc, never moves a pitch.
+Of round 6's 18 lost ties: 11 right again in blue; 4 wrong in blue (Horns 53: the next head is a right-second
+head; Horns 72, 73: the head is bound to the wrong step; Oboes 48: the tie is not written); 3 stay red (Clarinets
+45: another rule refuses the slur; Clarinets 48, 49: open arcs). New cost: 5 blue slurs where ties belong.
+THE CLEF (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`): GATHER files which marks of the bar stand left and right of the
+clef's own ink; EXPORT writes the clef after the last event left of it, in MusicXML and LilyPond. Litolff Bassoons
+35: after the whole rest, bar 36 starts in tenor. Brahms Bassoon 18: inside the bar, after five heads. Bassoon 19:
+at the bar's end. Brahms Cello 6 also moves (after the first note). No pitch moved; bar truth unchanged by the
+switch alone. Before this LilyPond wrote no clef change inside a part at all.
+THE FIVE RIGHT-SECOND HEADS -- ONE LIKENESS, AND IT IS A BOX AGAIN: all hollow, bound, one step off. In four
+(Clarinets 46, Bassoons 48, Horns 54, Bassoons 67) the BOX WINDOW lets in a second white hole and the two are
+averaged; the hole nearest the head is right in all four. In two (Violin I 36, Viola 36) a staff line runs through
+the hole and only the upper half is read. A musician looks at which white oval is this head's own and whether the
+line runs through its middle.
+READ (the manager read the three `cmp_r7_on7_*` files; OFF against ON with the head flag and all three switches):
+  Litolff p2: pitch wrong -> right 5, unwritten -> right 1, right -> wrong 2 (blue), right -> gone 1 (marked bar);
+              ties right -> wrong 1, unwritten -> wrong 2, right -> gone 1 scored HIDDEN, unwritten -> right 1;
+              slurs right -> wrong 1 scored HIDDEN.
+  Litolff p3: pitch wrong -> right 6, right -> wrong 1 (blue), unwritten -> wrong 1 (blue), RIGHT -> GONE 1 SCORED
+              HIDDEN (it was "in a marked bar" in round 6 -- not explained by the lane; to trace); ties unwritten
+              -> right 4, right -> wrong 3 (blue), right -> gone 1 scored HIDDEN; slurs unwritten -> right 3, wrong
+              -> right 1, right -> wrong 4 scored HIDDEN.
+  Brahms p1:  slurs unwritten -> right 2; nothing else.
+  THE SCORER CANNOT SEE THIS ROUND: `bar_truth` reads no colour on a tie or slur (so the blue ones score HIDDEN)
+  and counts each blue reason word as a wrong extra word (8, 14 and 1). Its check fails on all three pages on
+  that alone. Judged answers: wrong unchanged (Litolff 1, Brahms 0). Check 246; 79 lane, flag and flow-map tests
+  pass (the manager's run); the new switch reads OFF.
+NOT DONE: LilyPond does not colour a tie; Mozart not run; the two-note arc path unchanged.
+
+## Round 8 (2026-12-17 morning, `origin/lane-2.593` 42f65a2f8): the hollow head's OWN hole decides; nothing right is lost unmarked; the landing is put to Sean
+CAUSE (the lane's): round 5's error of up to 0.65 step was the search WINDOW, not the hole -- the window took in
+half-holes and neighbouring heads' holes. Measured on the head's own ring the hole is off by at most 0.40 step.
+LESSON: an offline table must use the pipeline's own arc claims and columns: in the gather a tie's claimed ink cut
+the ring of Litolff p3 Bassoons 53, the hole leaked, and the head was written F3 for E-flat 3 while the offline
+table said right (`micro/table_claim.py` now runs the table with the pipeline's claims; same figures).
+THE RULE: a hollow head's hole is the white its own ink ring encloses, grown from the ink (`own_holes`), never
+what falls inside a window. Two halves split by a staff line are ONE hole of a head ON that line when the same
+ring closes both and they stand exactly that line's thickness apart (measured at the head). An arc's claimed ink
+still counts as a wall of the hole. BOUNDARIES on judged heads: joined height 0.83-1.03 staff space when right,
+1.44 or more when wrong; a half hole at most 0.52, a whole one at least 0.62; of 99 heads in a space whose hole
+touches a line, none is read on the line. The hole DECIDES where it is whole and names one step the ink allows.
+ONE-SIDED: "within 0.45 step" (worst judged head 0.40; no judged head on its far side).
+TABLE (re-run by the manager on 42f65a2f8): Litolff hollow right 155 -> 166 plain, 0 wrong, blue right-first 13
+-> 5, right-second 3 -> 0, 1 unread; hollow a step off before: 6 fixed plain, 3 blue right-first; Litolff black
+351 plain / 6 blue right-first / 0 wrong; Brahms 390 + 2 plain. Mozart pp 0-1 hollow: 53 same as the box's step,
+6 blue (was 50 and 9).
+UNMARKED ITEMS OF ROUND 7, NAMED: Litolff p3 Bassoons 67 (the detector never boxed the G3; a written tie hid the
+open arc's red words -- the words now stay when the arc the note carries is a different run); Viola 36 and Horns
+54 (right-first now); Horns 72/73 (three boxes on one head; the guess now follows to the box the file writes).
+FILE AND SCORER: a guessed tie or slur element carries its own colour and an id naming its run; LilyPond draws it
+blue (unit test only -- no LilyPond file was made in the read). `bar_truth` scores a blue tie or slur as blue and
+does not count our reason words as page words; OFF files score byte-identical under the old and new scorer.
+READ (the manager read `read2/r8/litolff_2.txt`, `litolff_3.txt`, `brahms_1.txt`; OFF against ON with the head
+flag and the three switches):
+  Litolff p2: pitch wrong -> right 7, unwritten -> right 1, right -> wrong 0, right -> gone 1 (marked bar: Oboes
+              48). Ties unwritten -> right 1, unwritten -> wrong 3 (1 marked, 2 blue). Extras wrong -> right 2.
+  Litolff p3: pitch wrong -> right 6, right -> wrong 0, unwritten -> wrong 1 (blue), right -> gone 1 (marked bar).
+              Ties unwritten -> right 4, right -> wrong 2 (blue), unwritten -> wrong 1 (marked). Slurs unwritten
+              -> right 3, wrong -> right 1, right -> wrong 2 (blue).
+  Brahms p1:  slurs unwritten -> right 2; nothing else; the bar-truth check passes.
+  HIDDEN costs 0 on all three pages. The bar-truth check still FAILS on the Litolff pages on its own terms: p2
+  unwritten -> wrong 3; p3 right -> wrong 4 (all blue: Horns 72/73) and unwritten -> wrong 2. Judged answers:
+  Litolff 42 right / 1 wrong / 8 marked -> 41 / 1 / 9 (the one is blue with the right step); Brahms 14 / 0 both.
+  Check 246; 75 lane, flag and scorer tests pass (the manager's run).
+NOT YET: the frozen page sample (this is a GATHER change; only Sean's three pages and Mozart pp 0-1 are read);
+far heads; three Bassoons heads with two holes (69, 72, 78) keep the old ordering.
+
+## The frozen page sample on round 8 (2026-12-17, 42f65a2f8, four switches OFF=0 / ON=1, `lane_report --from gather`, 8 pages a plate): NOT CLEAN ON LITOLFF -- not landed
+Run by a separate measuring agent; reports and both arms' files kept at
+`/private/tmp/claude-501/s/939606582134/scratchpad/out-full-{litolff,brahms}/` (machine-local, may be cleared).
+LITOLFF (pages 2, 4, 6, 8, 9, 10, 11, 16; 348 judged tiles): notes +7 -8, rests -4, accidentals +3 -2, dots +2,
+flags +7 -2, beams -8 ~1, ties +34 -24, slurs +12 -6, pitches ~98, blue +154 -8, words +112 -21, clefs +8 -8,
+keys +1 -20, meters +1 -20; red bars 82 -> 86; notes not written 2009 -> 2014 (no jump).
+  JUDGED RIGHT -> WRONG 1: `2.158-review tile 12`, `glyph/11/0/1/10/7` -- Sean said 2 beats; ON "decided 3 beats
+  (head_and_marks)". The manager's look in the files: Litolff p11 Oboes bar 212, a half note B4 (blue, natural,
+  slur start); OFF writes no dot, ON writes it DOTTED -- three beats in a 2/4 bar. Cause not yet known (round 9).
+  Bar truth (p2 only held by both files): pitch wrong -> right 7, right -> wrong 0, right -> gone 1 (marked);
+  ties unwritten -> wrong 3 (bar 48 Clarinets G4, Oboes F5, Bassoons B2: his ties, ON writes the note untied --
+  1 in a marked bar, 2 blue, 0 hidden; as round 8 read it).
+BRAHMS (pages 0, 4, 5, 8, 12, 14, 19, 25; 263 judged tiles): notes +1 -2, accidentals +3 -5, dots +4 -1, slurs
++20 -2, pitches ~16, blue +70 -3, clefs +4 -2, keys +2 -14, meters +2 -14; red bars 72 -> 72; notes not written
+2883 -> 2884; judged right -> wrong 0, unwritten -> wrong 0. Bar truth not scored (no truth page in both files).
+Control on both: "OFF==record NOT CHECKED" (re-gather mode; no shared OFF baseline exists).
+THE KEYS AND METERS ARE NOT LOSSES (the manager compared the two written files): every "lost" key and meter is
+the same key and meter re-stated beside a mid-line clef change in the OFF file (Litolff P4, Brahms P4 / P12 / P13);
+ON writes the clef alone at its place in the bar. Six Litolff P4 clef changes moved to the end of the bar before
+(a clef printed before the barline) -- to be looked at on a crop sheet in round 9.
+THE MANAGER'S READING (OURS): Sean's go was "Yes land it" IF the read was clean; it is not, by one answer, so
+nothing landed. Eight rounds measured the head's PLACE and its pitch; nobody measured the readers that take the
+place as an input (the dot's owner, flags, beams, rests moved too). Round 9: the cause, every dot and value that
+moved, the fix in the consumer, proof on the saved sample records.
+
+## Round 9 (2026-12-17, `origin/lane-2.593` 980183fab): the false dot's cause -- a clean place woke a place-only dot rule; 19 readers take a head's place, three were measured; the fix withdrawn
+CAUSE (the lane's): the switch is `OMR_HEAD_PLACE_FROM_INK`. The B4 head's place, read from its ink, became
+clean (4.32 -> 4.0). The dot rule of ROADMAP 2.128 (`right_of_a_head_at_its_dot_step`) accepts a dot BY ITS PLACE
+ALONE and had been silent only because the place was unclear; it now took the speck `glyph/11/0/1/10/1` -- about
+0.3 space of ink touching the line below, where the lower slur begins (the lane's look: the slur's tip cut off by
+the line; on the crop it is a quarter the size of a Brahms dot) -- as the half note's dot, and the other head on
+the stem shared the value. It breaks the rules that own a dot's owner: page-facts (a dot stands in a space; a
+dot does not touch its note), DECISIONS 2026-12-12 (a dot belongs to the head whose ink it stands beside).
+The same switch made `_hangs_from_local_line` refuse every whole rest (their rows carry the ink keys): WHOLE
+RESTS WERE WRITTEN AS QUARTER NOTES (Litolff p6 bars 88 and 101, p8 bar 112 on two staves) -- rests -4, notes +3.
+LESSON (the consumer list): these readers take a head's place as input -- dots (`_pos_verdicts` /
+`dot_head_compatible`, `_attached_dots`, `_dots_boxed_as_heads`, `reconcile_unjoined_dots`, `_missed_dot_page`);
+the whole rest (`_hangs_from_local_line`); the accidental's owner, arc kind and stem join
+(`adjudicate_accidental_owner`, `adjudicate_arc_kind`, `_head_extent`, `_long_chord_stem_tip`); chord seconds
+(`_vertically_separated`); the ledger count and not-a-notehead (`gather_far_head_ledger_positions`,
+`_unladdered`); and later `consequences`, `carry_clef_past_unread_mark`, export `_tie_end_unsure`,
+`_settle_folded_pitches`. Rounds 1-8 measured pitch, arc kind and ties/slurs. Two of the unmeasured broke.
+Every consumer from `flow_map --quantity Q.NOTEHEAD_STAFF_POSITION` is measured before a place reader changes.
+THE SEVEN DOTS THAT MOVED (right / wrong is the lane's look; sheet `out/print/2593-r9/dots_sheet.png`, red box =
+the head's detector box, blue box = the dot's): Litolff 11/0/1/10/7 and 10/8 gained, WRONG (3 beats in 2/4);
+Brahms 5/1/12/9/12 gained, WRONG (no dot in the print; a new red bar); Brahms 8/0/2/0/10, 8/0/3/5/19, 8/0/8/10/4
+gained, right (the dot stands in the space, the 6/8 bars fill); Brahms 8/0/7/12/0 LOST, wrong (the dot is plain;
+a new red bar).
+NEW RED BARS, first change: Litolff P1 88, P2 101, P11 112, P12 112 the whole rest became a quarter note; P2 212
+the false dot; Brahms P13 45 a dot gained, P11 58 a dot lost. One more on each plate not found. Eighths lost
+(e.g. 4/1/7/0/1 -> narrowed `dot_ink_no_box` via `_missed_dot_page`): not traced.
+KEPT (f74be6544): under the head switch the whole-rest hang test starts from the place the OFF arm reads (a BOX
+place: say so) -- restores the OFF reading; not yet proved on a page.
+WITHDRAWN (7a4b8154a, reverted by 980183fab): "a dot reached by its place alone narrows the note, never decides
+it dotted" fixed this note and narrowed 25 real Brahms dotted quarters on pp 5 and 8 -- and A NARROWED NOTE IS
+NOT WRITTEN AT ALL, so 26 notes left the file. Two ink cues measured, neither separates the speck from Brahms's
+real dots (distance from the line; box size against the head); on the binarized page many Brahms dots merge
+with the lines. The real-pixel test of `glyph/11/0/1/10/7` stays (two ON cases expected to fail; its red control
+passes).
+THE CLEFS (sheet `out/print/2593-r9/clefs.png`, the detector's boxes): the Litolff P4 changes at 72, 92, 180,
+213, 221, 240, 265 and P11 59 stand just before the barline -- the end of the bar before is their place; P4 248
+right; Brahms P4 134 right. WRONG: Litolff P4 202 -- the tenor clef stands INSIDE bar 202 after the rest; ON
+writes it at the start of 203, so the notes after it in 202 are read in the old clef
+(`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`).
+Check 246. Judged right -> wrong is STILL 1 on the branch. Nothing landed.
+THE MANAGER'S READING AND DECISION (OURS): the gain this lane measured is PITCH (and the arc kinds that follow
+it). Round 10 narrows the switch to that: only the readers whose change was measured take the ink place; every
+other reader in the list above reads exactly what it reads today, until it is measured in its own round (the
+dot's owner by ink first). That is unfinished by the rule "boxes identify; the ink is read" and is said so; it
+is not a regression. Also for the ledger of losses: "a narrowed note is not written" -- `value_narrowed` is the
+largest red-bar reason on both sample plates (Litolff 61 bars, Brahms 47-48).
+
+## Round 10 (2026-12-17/18, Opus): THE INK PLACE IS FILED BESIDE THE OLD PLACE AND READ ONLY BY PITCH AND TIE/SLUR KIND -- dots, rests, values hold; two things moved that must not; NOT LANDED
+Filed by the manager from the lane's report (`origin/lane-2.593` d9c13aa2f; kept records
+`/private/tmp/claude-501/s/939606582134/scratchpad/r10/`, 2.7 GB). STAGED; GATHER files the fact, ADJUDICATE and
+EXPORT read it. The lane's numbers; the manager's look where it says so.
+CAUSE (of round 9's faults): one place quantity fed about 19 readers and eight rounds measured two of them.
+PROCESS LESSON: a quantity's readers are listed from the code before its value changes.
+BUILT: with `OMR_HEAD_PLACE_FROM_INK` on, the head's ink place is filed as its own fact
+(`Q.NOTEHEAD_STAFF_POSITION_INK`) beside the place every other reader uses, which is filed exactly as with the
+switch off. `test_head_place_seam_2593.py` takes the list of ink readers from `flow_map.build()` and fails when a
+new reader of the ink place appears or a listed one stops reading it.
+  ON INK: the pitch (`consequences.restate_pitch`, `_stacked_upper_verdict`); the tie/slur kind
+  (`adjudicate_arc_kind`, `_local_position`, `_head_step`, `_guessed_steps`, `_position_detail`,
+  `_tall_end_step`); `export._tie_end_unsure`; `_head_place_refusals`; and `_head_extent` (only the tie
+  same-pitch step calls it).
+  UNCHANGED ("box, unchanged, owed its own round"): `_pos_verdicts` / `dot_head_compatible`, `_attached_dots`,
+  `_dots_boxed_as_heads`, `reconcile_unjoined_dots`, `_missed_dot_page`, `_hangs_from_local_line`,
+  `adjudicate_accidental_owner`, `_long_chord_stem_tip`, `_holds`, `_vertically_separated`,
+  `gather_far_head_ledger_positions`, `_unladdered`, `consequences._staff_step`, `carry_clef_past_unread_mark`,
+  `export._step_of` / `_settle_folded_pitches`.
+THE CONTROL FAILS WHERE IT SHOULD: round 9's ON on Litolff p11 -- dots +2, accidental +1, judged right->wrong 1.
+FIVE PAGES, OFF against ON (one gather per arm, records kept):
+  Litolff 11: ties +4 -6, slurs +2, pitches ~9, blue +10; red 0->0; not written 152->152
+  Litolff 6:  pitches ~11, blue +16 -2; red 0->0; not written 340->340
+  Brahms 5:   pitches ~2, blue +4; red 0->0; not written 624->624
+  Brahms 8:   NOTES -1, slurs +4 -2, pitches ~2, blue +9; red 0->0; not written 235->236
+  Litolff 8:  ACCIDENTALS -2 (one printed sharp, both voice copies), ties -2, slurs +2, pitches ~12, blue +19 -1
+  Dots, rests, flags, beams, values: 0 moved on all five. "Keys / meters lost" are OFF's repeats beside a
+  bar-start clef, as in the round-8 sample.
+THE TWO THAT MOVED:
+  Brahms p8 `glyph/8/0/2/7/11` (OFF: a half note B-flat 4; ON: not written, marked unread): THE MANAGER'S LOOK AT THE
+  PRINT (`out/print/2593-r10/brahms8_lost_note.png`): the box lies on the END OF A TIE under the real dotted
+  head -- it is no notehead. OFF wrote a false note; the ink reader rightly finds no head there. Not a loss.
+  Litolff p8 bar 24 `glyph/8/1/2/1/2`: the ink place differs by a step from the place at which the unchanged
+  accidental reader gave this head its printed sharp, and the sharp is no longer written. Not yet looked at on
+  the print; the printed sharp is evidence about the head's line. OPEN -- round 11.
+SEAN'S SEVEN DOT NOTES: ON writes all seven exactly as OFF (tiles 1, 2 right: no dot; tiles 3-6 as on main: wrong
+by his answers, unchanged, not this lane's).
+HIS TRUTH PAGES: pitch wrong->right Litolff p2 7, p3 6; right->wrong 0; Brahms p1 two slurs unwritten->right; the
+judged table equals round 8 row for row (hollow 166 right, 0 wrong). Judged right->wrong 0 on every page gathered.
+THE CLEF SWITCH is kept and fixed: a clef printed inside a bar goes at that bar's start, in blue, only where notes
+of that bar were pitched from it; otherwise to the next bar as OFF does (real-pixel test, Litolff p11 bars 202,
+213, 221). Check 246. Tests 122 pass (the lane's run).
+NOT VERIFIED (the lane's): the two p8 changes against the print (the manager looked at the Brahms one only); the
+last change (a cell with no staff grid is refused once) was not re-gathered; the run used the lane's own two
+scripts, not the one shared command; the first Litolff p8 ON gather read the instrument names differently (OCR),
+the second matched OFF.
+
+## Round 11 (2026-12-18; `origin/lane-2.593` 1273bfc5c; the lane's numbers unless marked; trace data on the lane branch under `r12/`, crop sheet `out/print/2593-r12/`)
+**Cause and lesson.** "Ink place" was scored as one reader and it is two. Where a reading of the head's own ink
+PASSES its checks the answer has earned its place; where NO reading passes, the reader still picked a step -- the
+one nearest the centre of whatever ink is in its window -- and that choice is worse than the box. Each path needs
+its own count, both ways, before it decides anything.
+
+- r11 built: a box taller than one head is looked through WHOLE for its head's step (`TALL_BOX_WHOLE_WINDOW`;
+  real-pixel test from Litolff p8 Clarinets bar 24, C#5 kept). An accidental's place filed today (box centre plus
+  anchor) disagreed with the head's ink on 101 heads; on Sean's 13 truth cases the ink was right 13 of 13, so that
+  rule was not built.
+- **Wide read, Litolff half -- NOT CLEAN (the manager's `bar_truth compare`, ON
+  `library/_shared-records/sample-read-2593-r11/litolff` against the shared baseline of main e05e3d7a6, pages 2, 4,
+  6, 8, 9, 10):** pitch wrong->right 37, right->wrong 17 (3 HIDDEN: p4 Bassoon 89 C3->Cb3, p4 Horn 94 E5->D5, p10
+  Oboe 291 G5->Ab5); ties unwritten->wrong 7, right->wrong 3; slurs right->wrong 5.
+- **The 17 by how the ink read the head (the lane's trace over every moved head of the six pages):**
+
+  | how the place was read | right->wrong | wrong->right | wrong->wrong |
+  |---|---|---|---|
+  | a reading passed | 4 | 29 | 6 |
+  | no reading passed (ink-centre fallback) | 11 | 4 | 4 |
+  | stacked-upper fallback | 1 | 0 | 0 |
+
+  (Oboe 102 matched no head.) 346 heads on the six pages took the fallback; 110 differ from the box. Another head's
+  or an arc's ink in the window does NOT separate the sides (arc ink in 5 of 11 losses and 10 of 29 gains).
+- The three hidden: Bassoon 89 -- the place did not move; bar 88 became Cb3, both arc ends on one step, written a
+  tie, the tie carries the flat. Horn 94 -- two boxes on one half head, a tie's ink at its top, a reading passed.
+  Oboe 291 -- the stacked-upper refusal hands back a box float (-1.64) where the OFF pass has -1.0: wiring.
+- Ties and slurs by switch (re-adjudicated from the saved gather): `OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD` tie
+  wrong->right 2 (p2 Horns, Viola bar 23), losses 0; `OMR_OPEN_ARC_CHORD_MEMBERS` moves nothing on his bars. The
+  tie and slur losses follow the fallback pitch moves. The label "tie or slur: follows a guessed note" is scored as
+  a word by main's scorer (a scorer gap; the lane's branch edits `bar_truth.py`, which is the truth session's tool).
+- **Brahms half: no result.** The full-sample ON arm ended rc=143 in EVALUATE at 30 GB peak; its gather was lost.
+  The lane's page-4-alone gather carries no meter (70 whole-bar rests written four beats), so the manager's score
+  of it against the eight-page baseline is not like with like and is not counted.
+
+**Manager (OURS), round 12:** the never -- where no reading of a head's own ink fits, that ink does not choose the
+step; the head is written exactly as main writes it today and the refusal is recorded with its candidates; those
+heads go to the loss ledger as one situation (counted right/wrong by his truth first). Stacked-upper wiring fixed.
+Bassoon 88-89: look at the print before any rule. The four passed-reading losses traced for a shared likeness,
+counted both ways over the 39 passed moves. Brahms: page 4 alone, OFF and ON, like with like; the full sample once
+the Litolff half is clean.

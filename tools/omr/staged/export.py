@@ -64,6 +64,7 @@ from . import red_bar_reasons as _RBR
 from . import adjudicate as A
 from . import arc_claim as _arc_claim
 from . import page_arc_bind as _page_arc_bind
+from . import not_dropped as _not_dropped        # ROADMAP 2.594: the switches (default ON since 2026-12-17) of 'nothing we had in hand is dropped without a trace'
 # ⚠️ Imported as a bare module name, not through the dotted module path:
 # `wiring.details` matches a detail key by bare substring, and a dot followed
 # by the module's first three letters reads as a consumer of
@@ -1707,6 +1708,15 @@ def _stem_facts_of(rec: Record, sub: str) -> Dict[str, Any]:
     h = rec.verdict(Q.HEAD_STEM, sub)
     if h and h.get("outcome") == "decided" and h.get("value"):
         out["stem_id"] = str(h["value"])
+    if second_touching_one_stem_one_beat_enabled():
+        # ROADMAP 2.581: every stem the stem reader found touching this head -- its decided stem, or each candidate of a narrowed
+        # `Q.HEAD_STEM` (two stems touch it). Read by `_join_seconds_touching_one_stem` only.
+        touched: Tuple[str, ...] = ()
+        if h and h.get("outcome") == "decided" and h.get("value"):
+            touched = (str(h["value"]),)
+        elif h and h.get("outcome") == "narrowed":
+            touched = tuple(sorted(str(c.get("value")) for c in (h.get("candidates") or ()) if isinstance(c, dict) and c.get("value")))
+        out[STEMS_TOUCHED] = touched
     # ROADMAP 2.306 / 2.78 (`OMR_STRING_STOPS_OWN_VALUE`): ADJUDICATE found this head on a STRING staff's stem whose heads each READ their own
     # length; "read" or "dot_not_seen" (written GUESSED), read by `_chords_whose_value_would_be_voted` and `_order_string_stops`
     sv = rec.verdict(Q.STEM_VALUE, sub)
@@ -1909,6 +1919,43 @@ def _rest_box_is_the_found_rest_or_the_next_staffs(rec: "Record", box_sub: str, 
     return False
 
 
+#: ROADMAP 2.600: the rule name a GUESSED (blue) other player's whole rest carries
+OTHER_PLAYERS_WHOLE_REST_RULE = "other_players_whole_rest_hangs_from_a_lower_line"
+
+
+def _place_other_players_whole_rest(run: "StaffRun", ci: int, sub: str, d: Dict[str, Any],
+                                    relocated: Optional[Dict[str, int]]) -> bool:
+    """ROADMAP 2.600 (OMR_OTHER_PLAYERS_WHOLE_REST): write the decided block as a whole rest in bar `ci`, GUESSED (blue), unless a rest already
+    written in the bar stands on the same block (its page box holds the block's centre). True when written."""
+    box, pb = d.get("ink_bbox_canonical"), d.get("bbox_page_px")
+    if not box or len(box) != 4 or not pb or len(pb) != 4:
+        return False
+    cx, cy = (float(pb[0]) + float(pb[2])) / 2.0, (float(pb[1]) + float(pb[3])) / 2.0
+    cell = run.cells.setdefault(ci, Cell(run.page, run.system, run.staff, ci))
+    for det in cell.detections:
+        if det.get("category") != "rest":
+            continue
+        b = det.get("bbox_page")
+        if b and len(b) == 4 and float(b[0]) <= cx <= float(b[0]) + float(b[2]) and float(b[1]) <= cy <= float(b[1]) + float(b[3]):
+            return False
+    guess = {"stage": "ADJUDICATE", "rule": OTHER_PLAYERS_WHOLE_REST_RULE, "quantity": Q.EMPTY_BAR_WHOLE_REST,
+             "candidates": [{"value": "whole_rest_of_the_other_player", "support": 1.0}, {"value": "unread", "support": 0.0}],
+             "chosen": {"value": "whole_rest_of_the_other_player"}}
+    cell.detections.append({
+        "category": "rest", "class": "restWhole",
+        "bbox": [int(box[0]), int(box[1]), int(box[2] - box[0]), int(box[3] - box[1])],
+        "duration_beats": 4.0, "duration_type": "whole", "dots": 0,
+        "beam_levels": 0, "key_alteration": None, "printed_accidental": None, "tuplet": None,
+        "glyph": sub, "bbox_page": _corners_to_wh(pb),
+        "unboxed_rest": True, "found_whole_rest": True, "whole_rest_from_ink": True, "other_players_whole_rest": True,
+        "guess": guess,
+    })
+    if relocated is not None:
+        relocated["unboxed_rests"] = relocated.get("unboxed_rests", 0) + 1
+        relocated["other_players_whole_rests"] = relocated.get("other_players_whole_rests", 0) + 1
+    return True
+
+
 def _place_found_whole_rests(rec: "Record", runs: Dict[str, "StaffRun"], held_out: Optional[set],
                              relocated: Optional[Dict[str, int]], fates: Optional[Dict[str, str]] = None) -> None:
     """ROADMAP 2.230 m1 (flag `OMR_FOUND_WHOLE_REST`): a bar the 2.52 search FOUND a whole rest in and ADJUDICATE DECIDED
@@ -1920,10 +1967,13 @@ def _place_found_whole_rests(rec: "Record", runs: Dict[str, "StaffRun"], held_ou
     search stays unread (rule 8). Like 2.99's unboxed rests it joins the balance by name (`unboxed_rests_placed`)."""
     if not found_whole_rest_enabled():
         return
+    from .adjudicators import rest_search as _rs
+    other_players = _rs.other_players_whole_rest_enabled()          # ROADMAP 2.600 (OMR_OTHER_PLAYERS_WHOLE_REST, default ON since 2026-12-18)
     for o in rec.obs_of(Q.EMPTY_BAR_REST_SEARCH):
         v = rec.verdict(Q.EMPTY_BAR_WHOLE_REST, o["subject"])
+        lower = bool(other_players and v is not None and v.get("reason") == _rs.OTHER_PLAYERS_WHOLE_REST_REASON)
         if v is None or v["outcome"] != "decided" or v.get("value") is not True \
-                or v.get("reason") != "whole_rest_found_by_search":
+                or (v.get("reason") != "whole_rest_found_by_search" and not lower):
             continue
         s = _parse_subject(o["subject"])
         home = _staff_key(s["page"] or 0, s["system"] or 0, s["staff"] or 0)
@@ -1934,6 +1984,13 @@ def _place_found_whole_rests(rec: "Record", runs: Dict[str, "StaffRun"], held_ou
         if run is None or ci >= run.n_measures:
             continue
         cell = run.cells.get(ci)
+        if lower:
+            # ROADMAP 2.600: the other player's whole rest, read from its own ink hanging from a lower line, goes into the bar beside the
+            # notes as the whole rest a head box was read to be (2.270 `whole_rest_from_ink`): 2.257's `_own_voice_from_written_events`
+            # then gives it its own voice where the other events fill the meter alone, or the bar stays marked. Never a second rest on a
+            # block a written rest already stands on.
+            _place_other_players_whole_rest(run, ci, o["subject"], v.get("detail") or {}, relocated)
+            continue
         if cell is not None and cell.detections:
             continue
         if whole_rest_search_own_bar_enabled():
@@ -4610,6 +4667,30 @@ def _register_unread_kind_runs(measures: Sequence[Dict[str, Any]], runs: Sequenc
                            "det": index[s_ if s_ in index else t_], "missing": t_ if s_ in index else s_})
 
 
+def _mark_open_runs(measures: Sequence[Dict[str, Any]], runs: Sequence[Dict[str, Any]], counters: Dict[str, int]) -> None:
+    """ROADMAP 2.594 rule 2 (`OMR_NOT_DROPPED_ARC_OPEN_MARKED`, default ON since 2026-12-17; `not_dropped` states the rule): the note each open run is marked on holds the
+    existing red words `arc: tie or slur unread`; the renderer writes them only where that note's event carries no slur and no tie on the arc's side."""
+    index: Dict[str, Dict[str, Any]] = {}
+    for m in measures:
+        for det in m["detections"] or ():
+            key = det.get("glyph")
+            if key and det.get("category") == "notehead" and not det.get("unison_twin"):
+                index.setdefault(str(key), det)
+    for r_ in runs:
+        # ROADMAP 2.594 r3 (`OMR_NOT_DROPPED_ARC_BOTH_NOTES`, default ON since 2026-12-17): every note the run names, not only the first
+        gots = _not_dropped.open_run_notes(r_) if _not_dropped.arc_both_notes_enabled() else [g_ for g_ in [_not_dropped.open_run_note(r_)] if g_]
+        held = False
+        for got in gots:
+            det = index.get(str(got[0]))
+            if det is None:
+                continue
+            if (ARC_KIND_UNREAD_WORD, got[1]) not in (det.get("open_arc_words") or ()):
+                det.setdefault("open_arc_words", []).append((ARC_KIND_UNREAD_WORD, got[1]))
+            held = True
+        if held:
+            counters["open_arc_runs_held_for_a_mark"] = counters.get("open_arc_runs_held_for_a_mark", 0) + 1
+
+
 def _record_tie_spans(measures: Sequence[Dict[str, Any]],
                       ties: Dict[str, Any], voice_of: Dict[int, int],
                       dropped: Dict[str, int], rec: Optional[Record] = None,
@@ -5262,6 +5343,9 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
     # ROADMAP 2.343 r2: a page run bound at both ends whose KIND was not read is written as nothing (counted above); its written note says so
     unread_runs = [r_ for r_ in (pa_plan["runs"] if pa_plan is not None else ())
                    if r_.get("kind_unread") and r_.get("start") and r_.get("stop") and r_.get("row") is not None]
+    # ROADMAP 2.594 rule 2 (`OMR_NOT_DROPPED_ARC_OPEN_MARKED`, default ON since 2026-12-17): a witnessed run whose binding ADJUDICATE left open is marked on its note (render: only a note with no arc)
+    open_runs = (_not_dropped.open_runs(pa_plan["runs"])        # an edge run the join across systems wrote carries its arc on that side: the renderer leaves it
+                 if pa_plan is not None and _not_dropped.arc_open_marked_enabled() else [])
     across_positions: Dict[str, Any] = {}
     if across_edges:
         for o in rec.obs_of(Q.NOTEHEAD_STAFF_POSITION):
@@ -5271,9 +5355,11 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
     for part in parts:
         measures, per_measure_arcs, kinds, spacings, tops, breaks = \
             _flatten_part(part)
-        if not measures or not (any(per_measure_arcs) or bound_slurs or across_edges or pa_ties or unread_runs):
+        if not measures or not (any(per_measure_arcs) or bound_slurs or across_edges or pa_ties or unread_runs or open_runs):
             continue
         _register_unread_kind_runs(measures, unread_runs, halves)
+        if open_runs:
+            _mark_open_runs(measures, open_runs, counters)
         voice_of = _voice_of_notehead(rec, part)
         # ⚠️ An arc is drawn to a note's STEM, not to its head. See
         # `_stem_probes`: this is the `_beam_levels` fault one family over,
@@ -5958,10 +6044,25 @@ def _place_fermatas(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
     for o in rec.obs_of(Q.FERMATA_MARK):
         sub = o["subject"]
         v = rec.verdict(Q.FERMATA_OWNER, sub)
+        if (v and v["outcome"] != "decided" and v.get("reason") == "no_carrier" and _not_dropped.fermata_on_the_bar_rest_enabled()):
+            # ROADMAP 2.594 rule 1b (`OMR_NOT_DROPPED_FERMATA_ON_THE_BAR_REST`, default ON since 2026-12-17): no box in the bar to hang on, and the bar's one written mark is the
+            # whole-bar rest ADJUDICATE decided (`Q.EMPTY_BAR_WHOLE_REST`): the pause stands over that rest.
+            bar_rest = _not_dropped.decided_bar_rest(rec, sub, carriers)
+            if bar_rest is not None:
+                bar_rest["fermata"] = True
+                rec.__dict__.setdefault("_nd_fermata_on_the_bar_rest", []).append({"mark": sub, "written_on": bar_rest.get("glyph")})
+                continue
         if not v or v["outcome"] != "decided":
             dropped["fermata_" + (v["reason"] if v else "absent")] += 1
             continue
         carrier = carriers.get(str(v["value"]))
+        if carrier is None and _not_dropped.fermata_on_its_mark_enabled():
+            # ROADMAP 2.594 rule 1 (`OMR_NOT_DROPPED_FERMATA_ON_ITS_MARK`, default ON since 2026-12-17): the owner is a box the record decided is the SAME printed mark as a
+            # written box (a second box over one head, a head box on a rest's ink) -- the pause goes on the box of that mark that is written.
+            other = _not_dropped.written_same_mark(rec, str(v["value"]), carriers)
+            if other is not None:
+                carrier = carriers[other]
+                rec.__dict__.setdefault("_nd_fermata_on_its_mark", []).append({"mark": sub, "decided": str(v["value"]), "written_on": other})
         if carrier is None:
             # The owner names a glyph `_place_notes` never wrote — no pitch, a
             # narrowed duration — so the pause has nothing to hang on. A
@@ -6647,8 +6748,73 @@ def _group_chords(detections: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         # ROADMAP 2.519 (`OMR_WIND_NOTES_TOGETHER_ARE_VOICES`, a wind / brass bar `_tag_wind_voice_cells` marked): one head, one event; a negative
         # tolerance joins nothing, so heads at one beat are never one chord (`_wind_column_streams` parts them)
         return group_chords_in_measure(detections, chord_x_tolerance=-1.0, merge_seconds_on_one_stem=False, keep_stems_apart=False)
-    return _order_string_stops(group_chords_in_measure(detections, merge_seconds_on_one_stem=one_chord.enabled(),
-                                                       keep_stems_apart=one_chord.stems_apart_enabled()))
+    events = group_chords_in_measure(detections, merge_seconds_on_one_stem=one_chord.enabled(), keep_stems_apart=one_chord.stems_apart_enabled())
+    if second_touching_one_stem_one_beat_enabled():
+        events = _join_seconds_touching_one_stem(events)
+    return _order_string_stops(events)
+
+
+#: ROADMAP 2.581 (flag `OMR_SECOND_TOUCHING_ONE_STEM_ONE_BEAT`, default ON, landed 2026-12-16).
+SECOND_ONE_BEAT_ENV = "OMR_SECOND_TOUCHING_ONE_STEM_ONE_BEAT"
+#: the detection key `_stem_facts_of` fills (flag on only): every stem id the stem reader found touching the head.
+STEMS_TOUCHED = "stems_touched"
+#: the event key of a chord this rule made out of two events (for counting).
+SECOND_JOINED = "second_joined_at_one_stem"
+
+
+def second_touching_one_stem_one_beat_enabled() -> bool:
+    """ROADMAP 2.581, `OMR_SECOND_TOUCHING_ONE_STEM_ONE_BEAT`, default ON, landed 2026-12-16 (deny-list: disabled by 0/false/no/off/empty).
+
+    THE RULE, as a musician says it: the two heads of a second that touch one stem sound at one beat -- whether they are one player's chord
+    (the stem between them) or the two players a step apart, the upper head left of the column and the lower right of it (each with its own
+    stem, both stems at the column). They are never written one after the other. CONVENTION (page-facts, Sean 2026-10-26 / 11-13 / 11-14: a
+    second puts its heads on both sides of the stem; two heads on opposite sides with the higher on the LEFT are two voices sharing a column).
+    The case: Brahms p1 Flutes bar 12, beats 2 and 2.5 (B natural over A flat, tied over the beat): each head touches both stems of the column,
+    the stem reader narrows each to `two_stems`, no stem is decided, the export's x tolerance (0.6 of a head) leaves the two heads one head apart
+    as two events, and a bar given back to one line writes them one after the other (two beats late for every later note).
+
+    Where it acts: a bar written with heads grouped by x (not a wind bar parted into two lines, 2.519), on two neighbouring events of ONE head
+    each, standing as the two heads of a second (`one_chord.is_second`), carrying the same written value, and touching a common stem by the
+    stem reader (`Q.HEAD_STEM`, decided or narrowed). NEVER where the two heads touch no stem in common (two notes in sequence never share a
+    stem), never where their values differ (no vote), never where both stem directions are decided and differ (the divisi rule owns that
+    pair), never a head that already stands in a chord, never across a rest, never a third head. It moves no pitch and no value; it supplies
+    nothing from the bar sum."""
+    return os.environ.get(SECOND_ONE_BEAT_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def _second_sharing_a_stem(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
+    """`a` and `b` (neighbouring events) are the two heads of a second touching one stem (`second_touching_one_stem_one_beat_enabled`)."""
+    if a.get("kind") != "chord" or b.get("kind") != "chord":
+        return False
+    ha, hb = a.get("noteheads") or [], b.get("noteheads") or []
+    if len(ha) != 1 or len(hb) != 1:
+        return False
+    x, y = ha[0], hb[0]
+    if (x.get("duration_beats"), x.get("duration_type"), x.get("dots")) != (y.get("duration_beats"), y.get("duration_type"), y.get("dots")):
+        return False
+    da, db = x.get("stem_direction"), y.get("stem_direction")
+    if da and db and da != db:
+        return False
+    bx, by = x.get("bbox"), y.get("bbox")
+    if not bx or not by or len(bx) < 4 or len(by) < 4 or not one_chord.is_second(tuple(bx[:4]), tuple(by[:4])):
+        return False
+    return bool(set(x.get(STEMS_TOUCHED) or ()) & set(y.get(STEMS_TOUCHED) or ()))
+
+
+def _join_seconds_touching_one_stem(events: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """ROADMAP 2.581: neighbouring one-head events that are the two heads of a second touching one stem become ONE chord event, built by
+    `group_chords_in_measure` itself from exactly those two heads (so ties, slurs, hairpins and marks ride up as on any chord). Order kept."""
+    out = list(events)
+    i = 0
+    while i < len(out) - 1:
+        a, b = out[i], out[i + 1]
+        if _second_sharing_a_stem(a, b):
+            merged = group_chords_in_measure(list(a["noteheads"]) + list(b["noteheads"]), chord_x_tolerance=1e9)
+            if len(merged) == 1:
+                merged[0][SECOND_JOINED] = True
+                out[i:i + 2] = merged
+        i += 1
+    return out
 
 
 #: ROADMAP 2.306 / 2.78: the GUESSED rule word of a string-stop head whose dot was not seen while a stem-mate's was.
@@ -9489,6 +9655,31 @@ def _size_rest_alone_in_its_voice(rec: Record, run: StaffRun, cell_index: int,
                                   streams: Optional[List[List[Dict[str, Any]]]],
                                   judged: Optional[Dict[str, Any]],
                                   counters, divisions: int) -> Tuple[List[Dict[str, Any]], List[List[Dict[str, Any]]]]:
+    """`_size_rest_alone_in_its_voice_core`, then ROADMAP 2.600 (`OMR_OTHER_PLAYERS_WHOLE_REST`): the other player's whole rest read from its
+    ink (`other_players_whole_rest`) is written only as that player's line, alone in its own voice; where the bar did not give it one (the
+    other events do not fill the meter alone) it is taken out again and the bar stands as it was read without it -- never a whole bar of
+    silence written into the playing player's line."""
+    ev2, st2 = _size_rest_alone_in_its_voice_core(rec, run, cell_index, events, streams, judged, counters, divisions)
+    mine = [e for e in ev2 if (e.get("rest") or {}).get("other_players_whole_rest")]
+    if not mine:
+        return ev2, st2
+    alone = {id(s[0]) for s in (st2 or ()) if len(s) == 1}
+    drop = {id(e) for e in mine if id(e) not in alone}
+    if not drop:
+        return ev2, st2
+    counters["other_players_whole_rests_not_given_a_voice"] += len(drop)
+    ev3 = [e for e in ev2 if id(e) not in drop]
+    st3 = None if st2 is None else [[e for e in s if id(e) not in drop] for s in st2]
+    if st3 is not None:
+        st3 = [s for s in st3 if s] or None
+    return ev3, st3
+
+
+def _size_rest_alone_in_its_voice_core(rec: Record, run: StaffRun, cell_index: int,
+                                       events: List[Dict[str, Any]],
+                                       streams: Optional[List[List[Dict[str, Any]]]],
+                                       judged: Optional[Dict[str, Any]],
+                                       counters, divisions: int) -> Tuple[List[Dict[str, Any]], List[List[Dict[str, Any]]]]:
     """ROADMAP 2.257 r2 (OMR_WHOLE_REST_OWN_STAFF): a whole rest `Q.VOICES` put ALONE in its own stream
     (`rest_own_voice`, written by `rhythm._rest_own_voice_split` from a decisive displacement and the other voice filling
     the meter) is lone in ITS voice, and a whole rest means the bar -- sized to the meter the file has in force, exactly as
@@ -10654,6 +10845,11 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
         for _word in dict.fromkeys(w for h in heads for w in (h.get("unread_arc_words") or ())):
             out.append(_red_bar_word_xml(_word))
             counters["arcs_marked_for_an_unread_note"] += 1
+        # ROADMAP 2.594 rule 2 (`OMR_NOT_DROPPED_ARC_OPEN_MARKED`, default ON since 2026-12-17): an arc whose binding was left open, on a note that carries no arc in the file
+        for _word in _not_dropped.open_arc_words(ev):
+            if _word not in {w for h in heads for w in (h.get("unread_arc_words") or ())}:
+                out.append(_red_bar_word_xml(_word))
+                counters["open_arcs_marked"] += 1
         for n, head in enumerate(heads):
             # ⚠️ LOWEST NOTE FIRST — `group_chords_in_measure` already sorts
             # the group that way and the order is load-bearing: MusicXML takes
@@ -11616,6 +11812,9 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     # detector row announced it, so it joins the left-hand side by name. The
     # equality stays an equality.
     unboxed_placed = int(report["part_join"].get("unboxed_rests_placed", 0))
+    # ROADMAP 2.600: the other player's whole rest the bar gave no voice of its own was taken back out of the bar
+    # (`_size_rest_alone_in_its_voice`) -- placed, then un-placed, so it leaves the left-hand side by name
+    unboxed_placed -= int(counters.get("other_players_whole_rests_not_given_a_voice", 0))
     # ⚠️ A REST IN A TWO-VOICE BAR IS WRITTEN ONCE PER VOICE, and subtracting
     # the duplicate is what keeps this an EQUALITY rather than an inequality
     # that can no longer fail. The convention is the engraving's — each voice

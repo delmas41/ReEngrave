@@ -1,0 +1,373 @@
+# Beethoven 5, Litolff, pdf page 10 (bars 274-302): MY reading, made 2026-12-13 (ROADMAP 2.448).
+# A PRE-FILL, never truth: it starts from the program's draft (filled/litolff-p10.draft.txt) and corrects what I could
+# read off the print (printed naturals and sharps, bassoon tenor->bass clef, string tremolo halves and ties, the
+# Vl I slur+staccato figure in 282-287, sf/f/ff, missing first eighths in 296). Only Sean's answer turns a bar into truth.
+# Grammar: see the header of filled/litolff-p2.txt.
+# Key signature three flats, 2/4. System 0 = bars 274-287, system 1 = bars 288-302 (printed numbers 274 and 288 agree).
+# Bassoon is in tenor clef at the start of system 0; a bass clef is printed at the end of bar 281.
+
+# Flute 287 (2026-12-17, mine from the print): the upper head has no third ledger line through it, so it is D6 in the
+# space above the C6 ledger, not E6/Eb6; B-natural, D, F, A-flat is the chord the other parts hold.
+# Viola 295 (Sean 2026-12-17, on the print crop): the last two eighths are C and E-flat.
+[0 Flute]   # system 0, staff 0
+274: R
+275: R
+276: R
+277: R
+278: R
+279: R
+280: R
+281: R
+282: R
+283: C6/4 r/4 || R  {sf@0}
+284: C6/4 r/4 || R  {sf@0}
+285: C6/4 r/4 || R  {sf@0}
+286: C6/4 r/4 || R  {sf@0}
+287: Bn5+D6/4 r/4  {sf@0}
+
+[1 Oboe]   # system 0, staff 1
+274: R
+275: Bn5/2~ || R  {cresc.@0}
+276: B5/2 || R  {f@0}
+277: C6/4 r/4 || R  {f@0}
+278: R
+279: F5+Ab5/4 r/4  {f@0}
+280: r/8 Eb5+G5/8*3
+281: Eb5+G5/4 r/4
+282: F5+Ab5/4 r/4  {sf@0}
+283: En5+G5/4 r/4  {sf@0}
+284: F5+Ab5/4 r/4  {sf@0}
+285: G5+Bb5/4 r/4  {sf@0}
+286: F5+Ab5/4 r/4  {sf@0}
+287: F5+Ab5/4 r/4  {sf@0}
+
+[2 Clarinet]   # system 0, staff 2
+274: R
+275: C#5/2~ || R  {cresc.@0}
+276: C#5/2 || R
+277: D5/4 r/4 || R  {f@0}
+278: R
+279: R
+280: R
+281: R
+282: G4+Bb4/4 r/4  {sf@0}
+283: F#4+A4/4 r/4  {sf@0}
+284: G4+Bb4/4 r/4  {sf@0}
+285: A4+C5/4 r/4  {sf@0}
+286: G4+Bb4/4 r/4  {sf@0}
+287: E4+G4/4 r/4  {sf@0}
+
+[3 Bassoon]   # system 0, staff 3
+274: D4/2~ || D4/2~  {p@0 cresc.@0}
+275: D4/2~ || D4/2~
+276: D4/2 || D4/2
+277: C4/4 r/4 || C4/4 r/4  {f@0}
+278: r/8 F4+Ab4/8*3
+279: F4+Ab4/4 r/4
+280: r/8 Eb4+G4/8*3
+281: Eb4+G4/4 r/4  {clef-bass@2}
+282: Bn3/4 r/4 || Bn3/4 s/4
+283: C3+Bb3/4 r/4  {sf@0}
+284: C3+Ab3/4 r/4  {sf@0}
+285: C3+En3/4 r/4  {sf@0}
+286: C3+F3/4 r/4  {sf@0}
+287: C3+C4/4 r/4  {sf@0}
+
+[4 Horn]   # system 0, staff 4
+274: D5/2~ || D5/2~  {p@0 cresc.@0}
+275: D5/2~ || D5/2~
+276: D5/2 || D5/2
+277: C5/4 r/4 || C5/4 r/4  {f@0}
+278: r/8 D5+F5/8*3
+279: D5+F5/4 r/4
+280: r/8 C5+E5/8*3
+281: C5+E5/4 r/4
+282: R
+283: R
+284: R
+285: R
+286: R
+287: D5+F5/4 r/4  {f@0}
+
+[5 Trumpet]   # system 0, staff 5
+274: R
+275: R
+276: R
+277: R
+278: C4+C5/4 r/4  {f@0}
+279: R
+280: C4+C5/4 r/4
+281: R
+282: R
+283: R
+284: R
+285: R
+286: R
+287: C4+C5/4 r/4  {f@0}
+
+[6 Timpani]   # system 0, staff 6
+274: R
+275: R
+276: R
+277: R
+278: C3/4 r/4  {f@0}
+279: R
+280: C3/4 r/4
+281: R
+282: R
+283: R
+284: R
+285: R
+286: R
+287: C3/4 r/4  {f@0}
+
+[7 Violin]   # system 0, staff 7
+274: F4/8 D4/8*3
+275: Bn3/8 Ab3/8*3
+276: G3/8 Bn4/8 B4/8*2
+277: C5/8 G4/8 C5/8*2  {f@0}
+278: C5/2
+279: Bn4/8 B4/8*2 D5/8
+280: D5/2
+281: C5/8*3 Eb5/8
+282: Eb5/8 D5/8*2 F5/8  {sf@0 slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
+283: F5/8 En5/8 E5/8 G5/8  {sf@0 slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
+284: G5/8 F5/8*2 Ab5/8  {sf@0 slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
+285: Ab5/8 G5/8*2 Bb5/8  {sf@0 slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
+286: Bb5/8 Ab5/8*2 C6/8  {sf@0 slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
+287: C6/8 Bn5/8 B5/8 D6/8  {sf@0 slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
+
+[8 Violin]   # system 0, staff 8
+274: F4/8 D4/8*3
+275: Bn3/8 Ab3/8*3
+276: G3/8 D4/8*3
+277: Eb4/8*2 G4/8*2  {f@0}
+278: F4/2~
+279: F4/8 Ab4/8*2 F4/8
+280: G4/2~
+281: G4/8*3 Eb4/8
+282: Ab4/8*3 F4/8  {sf@0}
+283: Bb4/8*3 G4/8  {sf@0}
+284: C5/8 C4/8*2 Ab3/8  {sf@0}
+285: En4/8 E4/8*2 Bb3/8  {sf@0}
+286: F4/8*3 C4/8  {sf@0}
+287: Ab4/8*3 F4/8  {sf@0}
+
+[9 Viola]   # system 0, staff 9
+274: F3/8 D3/8*3
+275: Bn3/8 Ab3/8*3
+276: G3/2*
+277: G3/8 C4/8 Eb4/8*2  {f@0}
+278: D4/2~
+279: D4/8 F4/8*2 D4/8
+280: Eb4/2~
+281: Eb4/8*3 C4/8
+282: F4/8*3 Bn3/8  {sf@0}
+283: G4/8*3 Bb3/8  {sf@0}
+284: Ab4/8 Ab3/8*2 F3/8  {sf@0}
+285: Bb3/8*3 G3/8  {sf@0}
+286: C4/8*3 Ab3/8  {sf@0}
+287: F4/8*3 D4/8  {sf@0}
+
+[10 Cello]   # system 0, staff 10
+274: F3/8 D3/8*3
+275: Bn2/8 Ab2/8*3
+276: G2/8 G3/8*3
+277: C3/2*  {f@0}
+278: C3/2~
+279: C3/2*
+280: C3/2~
+281: C3/2*
+282: C3/4 r/4  {sf@0}
+283: C3/4 r/4  {sf@0}
+284: C3/4 r/4  {sf@0}
+285: C3/4 r/4  {sf@0}
+286: C3/4 r/4  {sf@0}
+287: C3/4 r/4  {sf@0}
+
+[0 Flute]   # system 1, staff 0
+288: C6+Eb6/2~  {f@0}
+289: C6+Eb6/2~
+290: C6+Eb6/2~
+291: C6+Eb6/2
+292: D6+F6/2~
+293: D6+F6/2~
+294: D6+F6/2~
+295: D6+F6/4 C6+Eb6/4
+296: C6+F#6/2~  {ff@0}
+297: C6+F#6/2~
+298: C6+F#6/2~
+299: C6+F#6/2
+300: C6+F#6/4 r/4
+301: R
+302: G5+G6/4 r/4
+
+[1 Oboe]   # system 1, staff 1
+288: Eb5+G5/2~  {f@0}
+289: Eb5+G5/2~
+290: Eb5+G5/2~
+291: Eb5+G5/2
+292: F5+G5/2~
+293: F5+G5/2~
+294: F5+G5/2~
+295: F5+G5/4 Eb5+G5/4
+296: F#5+An5/2~  {ff@0}
+297: F#5+A5/2~
+298: F#5+A5/2~
+299: F#5+A5/2
+300: F#5+An5/4 r/4
+301: R
+302: D5+G5/4 r/4
+
+[2 Clarinet]   # system 1, staff 2
+288: F4+A4/2~  {f@0}
+289: F4+A4/2~
+290: F4+A4/2~
+291: F4+A4/2
+292: E4+G4/2~
+293: E4+G4/2~
+294: E4+G4/2~
+295: E4+G4/4 D4+F4/4
+296: G#4+F5/2~  {ff@0}
+297: G#4+F5/2~
+298: G#4+F5/2~
+299: G#4+F5/2
+300: Bn4+F5/4 r/4
+301: R
+302: C#5+E5/4 r/4
+
+[3 Bassoon]   # system 1, staff 3
+288: C3+Eb3/2~  {f@0}
+289: C3+Eb3/2~
+290: C3+Eb3/2~
+291: C3+Eb3/2
+292: Bn2+D3/2~
+293: B2+D3/2~
+294: B2+D3/2~
+295: B2+D3/4 C3+Eb3/4
+296: C4+Eb4/2~  {ff@0}
+297: C4+Eb4/2~
+298: C4+Eb4/2~
+299: C4+Eb4/2
+300: C4+Eb4/4 r/4
+301: R
+302: Bn3+D4/4 r/4
+
+[4 Horn]   # system 1, staff 4
+288: C5+E5/2~  {f@0}
+289: C5+E5/2~
+290: C5+E5/2~
+291: C5+E5/2
+292: D5+E5/2~
+293: D5+E5/2~
+294: D5+E5/2~
+295: D5+E5/4 C5+E5/4
+296: C4+C5/2~  {ff@0}
+297: C4+C5/2~
+298: C4+C5/2~
+299: C4+C5/2
+300: C4+C5/4 r/4
+301: R
+302: E4+E5/4 r/4
+
+[5 Trumpet]   # system 1, staff 5
+288: C4+C5/4 r/4  {f@0}
+289: R
+290: R
+291: r/4 C4+C5/8*2
+292: G3+G4/4 r/4
+293: R
+294: R
+295: r/4 C4+C5/8*2
+296: C4+C5/2~  {ff@0}
+297: C4+C5/2~
+298: C4+C5/2~
+299: C4+C5/2
+300: C4+C5/4 r/4
+301: R
+302: G3+G4/4 r/4
+
+[6 Timpani]   # system 1, staff 6
+288: C3/4 r/4  {f@0}
+289: R
+290: R
+291: r/4 C3/8*2
+292: G2/4 r/4
+293: R
+294: R
+295: r/4 C3/8*2
+296: C3/2*  {ff@0}
+297: C3/2*
+298: C3/2*
+299: C3/2*
+300: C3/4 r/4
+301: R
+302: G2/4 r/4
+
+[7 Violin]   # system 1, staff 7
+288: C6/8 Eb6/8*3  {f@0}
+289: C6/8 G5/8*3
+290: Eb5/8 C5/8 G4/8*2
+291: Eb4/8 C4/8*3
+292: Bn3/8 F6/8 D6/8*2
+293: Bn5/8 G5/8 F5/8*2
+294: D5/8 Bn4/8 G4/8 F4/8
+295: D4/8 Bn3/8 C4/8*2
+296: C4/8 Eb6/8*3  {ff@0}
+297: C6/8 An5/8 A5/8*2
+298: F#5/8 Eb5/8*3
+299: C5/8 An4/8 A4/8*2
+300: F#4/4 r/4
+301: R
+302: G3+G4/4 r/4
+
+[8 Violin]   # system 1, staff 8
+288: G4/8 Eb4+C5/8*3  {f@0}
+289: Eb4+C5/2*
+290: Eb4+C5/2*
+291: Eb4+C5/2*
+292: D4+Bn4/8 F5/8 D5/8*2
+293: Bn4/8 G4/8 F4/8*2
+294: D4/8 Bn3/8 G3/8 F4/8
+295: D4/8 Bn3/8 C4/8*2
+296: C5/8 Eb6/8*3  {ff@0}
+297: C6/8 An5/8 A5/8*2
+298: F#5/8 Eb5/8*3
+299: C5/8 An4/8 A4/8*2
+300: An3/4 r/4
+301: R
+302: G3+G4/4 r/4
+
+[9 Viola]   # system 1, staff 9
+288: Eb4/8 C3+Eb3/8*3  {f@0}
+289: C3+Eb3/2*
+290: C3+Eb3/2*
+291: C3+Eb3/2*
+292: D3+F3/2*
+293: D3+F3/2*
+294: D3+F3/2*
+295: D3+F3/8*2 C3+Eb3/8*2
+296: Eb3+An3/8 Eb5/8*3  {ff@0}
+297: C5/8 An4/8 A4/8*2
+298: F#4/8 Eb4/8*3
+299: C4/8 An3/8 A3/8*2
+300: C4/4 r/4
+301: R
+302: Bn3+D4/4 r/4
+
+[10 Cello]   # system 1, staff 10
+288: C3/2~  {f@0}
+289: C3/2~
+290: C3/2~
+291: C3/2*
+292: G2/2~
+293: G2/2~
+294: G2/2~
+295: G2/8*2 C3/8*2
+296: C3/8 Eb4/8*3  {ff@0}
+297: C4/8 An3/8 A3/8*2
+298: F#3/8 Eb3/8*3
+299: C3/8 An2/8 A2/8*2
+300: C3/4 r/4
+301: R
+302: Bn2/4 r/4

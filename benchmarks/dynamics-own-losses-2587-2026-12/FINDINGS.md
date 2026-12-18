@@ -46,3 +46,49 @@ call not built -> ROADMAP 2.590. The Clarinet 9 truth stands; no tile question a
 NOT DONE in round 2: none of the three readers was run on a crop (the lane's ink counter shattered letters by
 taking out long horizontal runs); the same-ink box rule was not built (the record holds boxes, not ink; it needs
 the ink at GATHER). -> round 3, a fresh agent, the reader test alone.
+
+## Round 3 (2026-12-16; a fresh Opus agent; THE READER TEST, nothing built; `origin/lane-2.587` d9d176f4c; scripts and raw output `scratchpad/l2587/r3/`)
+Sean's question: *"Are we more likely to find something if we know where to look for it?"* Three readers on crops
+of the three page rasters at (A) 12 named losses, (B) 140 dynamics the file writes right, (C) 161 answered
+staff-places with no dynamic where a sibling staff has one. The look is a band at the sibling's x, 3.5 spaces
+either side, from 1 space above the top line to 5 below the bottom line (the staff is in the band because on
+Litolff p2 the `sf` and `p` stand inside the lines). Cut 0.25.
+
+| reader, band at the sibling's place | (A) 12: right / wrong / nothing | (B) 140 right | (C) 161 empty, hits |
+|---|---|---|---|
+| detector at 16 px a space (working scale) | 2 / 5 / 5 | 127 | 8 |
+| detector at 24 | 1 / 5 / 6 | 76 | 9 |
+| detector at 32 | 0 / 4 / 8 | 41 | 9 |
+| detector at 10 (letter_look's scale) | 5 / 5 / 2 | 129 | 8 |
+| detector at 10, staff lines out by the record's rows | 5 / 5 / 2 | 125 | 7 |
+| Tesseract + Surya through the lexicon | 0 | 0 | 0 |
+| ink counter (the lane's) | 1 / 9 / 2 | 30 | 26 |
+
+- Right at 16: Viola 39 `sf`, Brahms Violin 21 `pp`. At 10 also Bassoons 39 and 42 `sf` (the `s` at 0.71, 0.79)
+  and Oboes 32 `p` (0.39). At 0.5 the look at 10 drops to 3 right.
+- ON THE DYNAMIC'S OWN BOX, lines out, at 10: 7 of 12 right, both `ff` included -- but that needs the box known.
+- NO READER AT ANY SCALE reads the `sf` printed inside the staff lines (Flutes 39, 41, 42) or the Trumpets 43 `sf`
+  lying on the next staff's top line.
+- The 8 hits at empty places: 3 FALSE, all letters of `espr.` on Brahms bar 11 (2 of them the file already writes
+  today; 1 new); 5 REAL printed dynamics the bar truth does not hold (Litolff p2 Flutes 18 `p`, 19 `f`, 22 `ff`;
+  Oboes 18 `p`, 19 `f`: "p cresc. f" under both staves; sheet `out/print/2587-r3-flutes-oboes-bars18-22/` on the
+  branch) -- bar-truth slips or ownership questions.
+- The words path cannot read a bare dynamic: `direction_lexicon.lookup` refuses `p`, `sf`, `ff`, `pp`; Surya is
+  empty on nearly every tight crop. The ink counter failed its control and answers nothing.
+ANSWER (the lane): a look at a named place reads 2 of the 12 the page-wide read missed at the usual scale and 5 at
+a smaller one, at the cost of 1 new false dynamic in 161 empty places. What it cannot reach is ink that is not a
+letter on its own: the `s` in the hook, a letter inside the staff lines.
+LESSONS: count a reader against its control before reading its answer (a spelling rule that dropped a letter boxed
+inside another hid the `s` of every `sf`); the words path was never a reader for bare dynamics.
+MANAGER (OURS): on the (B) control the crop look reads 125-129 of 140 that the page-wide read has right, so it can
+only ADD to the page read, never replace it. A build would be a second look by the production detector at 10 px a
+space (as `letter_look`, 2.107) -- on each dynamic's own box, and on the band at a sibling's place -- filing its
+letters under its own reader name; ADJUDICATE refuses letters inside a word. Not built; GATHER slot taken.
+
+## Round 3 follow-up: the own-box look on the control (2026-12-16; saved results only) -- NOT CLEAN, LANE CLOSED, NOTHING BUILT
+The same own-box look (detector at 10 px a space) on the 140 dynamics the file writes right: lines out 127 same /
+4 different / 9 nothing; lines in 130 / 3 / 7. The disagreements: Litolff p2 Cello & Bass 18 `p` read `mp`,
+Violin II 40 `sf` read `f`, p3 Trumpets 52 `ff` read `f`, Brahms p1 Violin 21 `pp` read `p` -- three of the four
+are the look losing a letter in merged ink, the same fault it fixes elsewhere. On all 152: right->wrong 4,
+wrong->right 7, 12 places would be written blue (4 of them right and plain today). The 7 wins also rest on a box
+hand-placed for the 12 named places. MANAGER: three rounds, nothing built; closed.

@@ -1,0 +1,119 @@
+# 2.598 -- a dot belongs to its note: A DESK STUDY, no build
+
+Written here by the manager from the lane's returned report (a hook refuses the lane's own write of this file).
+The numbers are the lane's; the judgments named are Sean's. Scripts and data: `origin/lane-2.598` cc1299316,
+`benchmarks/dot-belongs-to-its-note-2598-2026-12/{measure,data}/`; sheets `out/print/2598-r1/`.
+
+## Round 1 (2026-12-17, Sonnet): THE DOT READERS NEVER ASK WHETHER THE INK IS ALREADY ANOTHER MARK'S
+STAGED, main at its defaults, saved records and page ink only, no gather. Every gap and size below is INK.
+Sean's diagnosis after his six dot tiles (DECISIONS 2026-12-17): *"it feels like a dot and arc reader issue. Arc
+reader should claim all of that ink and a single dot should not be able to be read that far away from the note
+head.... not to mention a clear 8th rest should be read as one..."* -- all three hold.
+CAUSE: the dot readers take three kinds of evidence by place or box centre (`_attached_dots`,
+`_dots_boxed_as_heads`, `dot_ink_no_box`) and none asks whether the ink already belongs to another mark.
+`_dots_boxed_as_heads` never consults `notehead_is_an_eighth_rest` (the manager's check: no mention of a rest or
+a claim anywhere in that function). The arc claim (`system_arc`) stops short of a tie's tip cut by a staff line.
+Main is safe only by luck: a head step with residual 0.5 makes `mark_head_compatible` answer None, so the
+place-only rule stays asleep; 2.593's clean ink place woke it.
+PROCESS LESSON: a guard that holds only because a neighbouring reader is unsure is not a guard.
+
+A. THE SIX JUDGED BARS
+ 1. Litolff p11 Oboe 212 (no dot): CONFIRMED. The speck is 4 x 4 px of ink above a 0.32 sp staff line, in line
+    with the tie's body that comes out below the line. Its stroke (1523) is unclaimed and so is the tie's first
+    piece (1542): the arc's claim stops about 1.3 sp short of the tip. (`page_arcs` tracer not run.)
+ 2. Brahms p5 Cello 45 (no dot): CONFIRMED. The "dot" is the knob of the eighth rest, 1.9 head widths away,
+    decided `notehead_is_an_eighth_rest` True and written as the rest: one ink read twice. Written dotted PLAIN
+    because the value is DECIDED and the bar sum only marks the bar red.
+ 3. Brahms p8 Clarinet 46 (a dot): lost on main because the dot bound to a refused twin box (`.../2/0/12`);
+    `head_oval_from_ink` returns None on a twin, so the test fell back to the head BOX centre, about 17 px above
+    the ink.
+ 4. Brahms p8 Bassoon 51 (a dot): `dot_role` abstains on main (`dot_role_ambiguous`), head step 3.5, residual
+    0.5. Not fully traced.
+ 5. Brahms p8 Violin 58 (a dot, lost with the switch ON): hypothesis only (the ON rows were not saved) -- main
+    reads the unboxed blob by `dot_ink_no_box`; ON drops it, probably through the head step. Viola 56 is the same
+    path, gained with ON.
+B. HOW FAR A REAL DOT STANDS (34 judged: 28 real, 4 not; the rest unplaced)
+   real dots:  gap from the head's right ink edge 0.11-0.63 sp = 0.07-0.42 head widths; height -0.70..+0.58 sp
+               from the head's centre; 0.40-0.80 sp across. Brahms tops out at 0.55 sp; the one Litolff real dot
+               is 0.63 sp.
+   not dots:   Oboe 212 speck 0.25 sp (0.14 hw); Litolff bar 50 speck 0.82 sp (0.52 hw; small: 0.25 sp high);
+               2.151 tile 11 1.83 sp (1.85 hw); Cello 45 knob 2.73 sp (1.90 hw).
+   An empty band 0.63-0.82 sp, but its far side is ONE speck and both plates tuned it. Third publisher (Mozart,
+   Baerenreiter, 53 attached dots, NO truth): gap median 0.47 sp, 95th percentile 0.69, max 0.82; of 21 with
+   head-ink edges, 4 stand beyond 0.42 hw (max 0.62). So distance alone is not a deciding rule yet.
+C. TODAY ON HIS THREE TRUTH PAGES (main)
+                    printed  right  false       missed
+   Litolff pp2-3       2       1    1 (bar 50)    0
+   Brahms p1          24      22    0             1 (Horn 22, the lower dot)
+   13 Brahms notes are unread; Clarinet bar 10 counted right (an onset shift in the lane's matching).
+D. DOTS ON INK ANOTHER MARK ALSO READS (saved pages; box overlaps only identify): Brahms pp0-1 173 attached, 3
+   (2 a rest, 1 a word); Brahms pp5/8 392 attached, 3 (an arc); Litolff p3 1 (an arc); Mozart 218 attached, 2
+   (a head).
+THE THREE NEVERS, on 4 not-dots and 28 real dots Sean has judged:
+   (2) ink read as, or claimed by, another mark is never a dot:  stops 3, costs 0 (not Oboe 212: unclaimed)
+   (3) an arc claims its tip through a staff line:               stops 1 (Oboe 212), costs 0
+   (1) a dot stands close beside its note, cut at 0.45 hw:       stops 3, costs 0 (0.40 hw would cost 4)
+THE LANE'S RECOMMENDATION: (2) first, at ADJUDICATE -- the stroke claims (`claimed_area`) are filed at GATHER
+before the dot is read and the eighth-rest verdict at ADJUDICATE; then (3) at GATHER; distance only as a
+narrowing until a third publisher is judged. One question for Sean: does a real dot ever stand more than about
+half a notehead's width from its note?
+NOT VERIFIED (the lane's): `page_arcs` not run; the ON-arm rows of tiles 2 and 5 inferred; the older saved gather
+(11-05) stands in for 12-17 on tiles 1-4; Litolff 2.151 tile ids not placed; D is on saved pages, not all sample
+pages; Mozart has no judged truth; tile 4's abstain reason; populations are small throughout.
+
+## Round 2 (2026-12-17, Sonnet; `origin/lane-2.598` f08a61812; BUILT, switch OFF; the lane's numbers, the manager's checks marked)
+
+### Cause and process lesson
+The dot readers took a dot by its place or its box centre and never asked WHOSE INK it was. Brahms p5 Cello 45's rest
+knob is read as a dot only when another reader (2.593's place from ink) wakes the head-place test that today answers
+"unsure". LESSON: a guard that holds only because a neighbouring reader is unsure is not a guard.
+
+### Built: `OMR_DOT_NEVER_ANOTHER_MARKS_INK` (STAGED ADJUDICATE; allow-list, default OFF)
+THE RULE: ink already read as another mark -- a rest, a tie or slur, a word or letter, a notehead -- is never also a
+note's dot. Never refuse a dot because a box lies over it: the ink itself must be the other mark's.
+BUILT FOR A REST'S INK AND AN ARC'S INK ONLY. Two other owners were tried and were wrong, so they are left out: a
+WORD's claim took a real dot as one of its letters (Brahms p0 `0/0/9/0/12`: the note went out plain and its bar red);
+the page HEAD reader reads real dots as heads (Mozart p4 `4/1/3/3/6`). A dot merged into a tie's stroke is "cannot
+tell" and is KEPT. A refused dot records `dot_is_another_marks_ink` and the other mark.
+Code: `adjudicators/aug_dot_join.py` (the predicate, `reconcile_unjoined_dots`), `adjudicators/rhythm.py`
+(`_attached_dots`, `_dots_boxed_as_heads`, the duration call site). The owner facts are filed before `Q.DURATION`.
+INK OR BOX: every value from ink (claims by page stroke, stroke extents); a box only says where to look.
+
+### Measured (rule ON against OFF on saved records, re-adjudicated; no gather; NOT the full page sample)
+- Litolff p3 Bassoons bar 50: one false dot gone, B2 and D3 wrong to right, red bars 17 to 16. p2 unchanged.
+- Brahms p1: dots 161 to 161, red 9 to 9, nothing changed. Brahms pp 0, 5, 8 (20261216-night): 0 lengths changed.
+  Mozart pp 4, 8 (a third publisher, no judged truth): 0 changed.
+- Judged right to wrong 0 (Litolff 93/5, Brahms p1 76/8, Brahms pp 0/5/8 59/2 the same ON and OFF).
+- Controls from real saved cases, each shown failing without the rule: REFUSED Cello 45 (with the head-place test
+  patched awake), 2.151 tile 11, Litolff bar 50; KEPT Clarinet bar 10 (a real dot under a tie's box), Mozart p4,
+  Brahms p5 staff 13 (under a multi-bar rest's box), Brahms p0 staff 9 (inside a word's rectangle). 17 tests.
+- Fast tier on the lane's merged tree 13,799 passed, 0 failed; `staged.check` 246.
+MANAGER'S CHECKS: only the two reader files, the test and its data, the flags and data-flow pages and the benchmark
+changed; the predicate is OFF unless set; the 17 tests pass; on the print (`out/print/2598-r2/sheet_1.png`) the three
+refused marks are two eighth-rest knobs and a tie's tip.
+NOT VERIFIED (the lane's): no real dot touching a flag was found (no control); `dot_ink_no_box` unchanged; three
+Brahms p5 dots at a tie's start are one blob with the arc and kept, not judged; word, notehead, accidental and clef
+owners not built; Cello 45 reproduces only with the head-place test patched awake.
+LANDING: switched OFF, under Sean's 12-14 "Land anything that is finished and meets our general criteria". ON waits
+for a full page-sample read.
+
+## The rule read ON over the full page sample (2026-12-18; the manager's run; STAGED ADJUDICATE)
+`lane_report --flag OMR_DOT_NEVER_ANOTHER_MARKS_INK --from adjudicate --tag 20261213-night --workers 1` on main
+(8f18a66b0's tree), both arms re-adjudicated from the 13 December night's gathered record (the default tag's record
+no longer exists); 63 minutes. `data/on-read-2026-12-18/{report.txt,unjudged.txt,key.json}`; sheet
+`out/print/2598-on-read/sheet.png` (orange box = where to look, nothing of ours read into it).
+
+- **Litolff** (pp 2, 4, 6, 8, 9, 10, 11, 16; 5,902 notes and rests): NOTHING CHANGED in the written file.
+- **Brahms** (pp 0, 4, 5, 8, 12, 14, 19, 25; 6,861 notes and rests): 4 dots removed (p14 system 1 staff 0 bar 4, two
+  dots on one two-note chord; p19 system 1 staff 2 bar 8; p25 system 1 staff 10 bar 5), 7 blue marks fewer, 3 of our
+  own blue words fewer, red bars 72 -> 69 (all three in those bars).
+- Sean's judged answers: right->wrong 0, unwritten->wrong 0 on both plates. His bar truth (Litolff pp 2, 4, 6, 8, 9,
+  10; Brahms p4): right->wrong 0, unwritten->wrong 0, nothing moved at all.
+- **The four dots, on the print (the manager's look at the sheet, tiles 1, 2, 3, 5):** in each place a black note is
+  followed by an eighth rest and NO dot is printed beside the head; the dot was the rest's knob. All four removals
+  are right by the print. None stands on a truth page or under a judged tile (the report's "NOT JUDGED 11").
+- The report's control line says neither arm reproduces the 12-13 record (the tree moved since); both arms were
+  made by the same process on the same tree, so OFF against ON is like against like.
+- Not seen: Litolff p3 and Brahms p1 (truth pages outside the sample); a fresh gather (the rule is ADJUDICATE only).
+
+**Verdict (OURS):** meets the general criteria (DECISIONS 2026-12-14); sent to a small landing agent to switch ON.

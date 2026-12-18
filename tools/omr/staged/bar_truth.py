@@ -68,12 +68,16 @@ CLEF_NAME = {("C", "4"): "tenor", ("C", "3"): "alto", ("F", "4"): "bass", ("G", 
 
 
 def _pitch(tok: str) -> Tuple[str, int, int, bool]:
-    m = re.fullmatch(r"([A-G])(bb|b|#|x|n)?(\d)", tok)
+    # a trailing '!' (Ab5!) is a sign the page PRINTS though the key already gives it -- a courtesy flat or sharp
+    # (Sean, Litolff p4 tile 81: "the very last eighth note should have a flat sign in front of it"). Kept in step with
+    # the 2.448 session's `benchmarks/bar-truth-2026-12/fill.py:_pitch`, which this grammar is a copy of: the scorer's copy
+    # had fallen behind and raised on Litolff p4 (2026-12-18). The pitch is scored as spelled; the flag says a sign is printed.
+    m = re.fullmatch(r"([A-G])(bb|b|#|x|n)?(\d)(!?)", tok)
     if not m:
         raise ValueError("bad pitch %r" % tok)
     acc = m.group(2) or ""
     alt = STEP_ALT[acc]
-    return m.group(1), int(m.group(3)), (alt if alt is not None else 0), acc == "n"
+    return m.group(1), int(m.group(3)), (alt if alt is not None else 0), acc == "n" or m.group(4) == "!"
 
 
 def pname(step: str, octave: int, alter: int) -> str:
@@ -1012,9 +1016,11 @@ def score_marks(truth: List[str], got: List[str], page: int, pl: dict, out: List
             return "%s #%d" % (name, same.get(name, 0) + seen[(name, side)] - 1)
 
         while unk and tl:
-            unk.pop(0)
+            # ROADMAP 2.594 r3: a dynamic the file wrote BLUE as `dyn.` with its candidates (a narrowed dynamic, `export._dynamic_guess`) is SEEN
+            # blue, never hidden (Litolff p2 Violin II bar 26 p); a red `slur?` word is unchanged
+            u_ = unk.pop(0)
             t_ = tl.pop(0)
-            out.append(_item("mark:" + kind, page, pl, sub_of(t_, "t"), "unread", None, t_, "", bar))
+            out.append(_item("mark:" + kind, page, pl, sub_of(t_, "t"), "unread", "blue" if u_ == "dyn?" else None, t_, "", bar))
         for g_ in unk:
             if g_ == "dyn?":
                 out.append(_item("mark:" + kind, page, pl, "unnamed dynamic", "wrong", "blue", "none", "an unnamed dynamic", bar))

@@ -138,6 +138,7 @@ Beethoven 5, Breitkopf Brahms 1, one engraved render), the small re-gather
 during the day (`tools.omr.acceptance_quick`), the full overnight re-gather,
 and Sean's cleanup count every two weeks. `python3 -m tools.omr.staged.check`
 is the one hygiene number and must go down (192 on 2026-10-07, 10-09 and 10-10).
+`python3 -m tools.omr.staged.loss_ledger` lists every mark of Sean's bar truth a saved read loses, by stage and reason, on both publishers (ROADMAP 2.601).
 
 **Status of the pieces**: ROADMAP Phase 0 (consolidate) done apart from 0.4a;
 Phase 1 (acceptance harness) built; Phase 2 (close the foundation) in

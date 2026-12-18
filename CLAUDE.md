@@ -186,6 +186,12 @@ required"*; `benchmarks/rule-wording-audit-2026-11/FINDINGS.md`):
   the stem: a second; left: two voices).
 - **Every rule states its never, in the same plain words** ("never over blank paper"). A number that refuses
   or abstains is a decision too: it needs both sides of its boundary measured on marks Sean has judged.
+- **Boxes identify; the ink is read** (Sean, 2026-12-16: *"every fix we try should make sure that boxes are only for
+  identifying and the read must come from the ink itself"*): every value a fix touches -- place on the staff, size, kind,
+  owner, where it starts and stops -- is read from the mark's own ink; a box only says where to look. Ours: a brief names,
+  for each value its lane may change, where that value is read from today (`flow_map --mark X`, then the reader itself: a
+  `[box+ink]` reader can still take its answer from the box centre, as a notehead's place does); a report says "ink" or
+  "box" for each; a fix that still answers from a box's centre, edge or size is not finished.
 - **Measure the mark, not its box**: a box or oval is where to look. **Joining and separating go by ink too** (Sean, 2026-11-18: *"We use the boxes to identify something, but then claim only the ink. And when joining things or separating things, we use the ink to distinguish or connect, not the boxes."*): a stem joins the head whose ink it touches, a beam the stem whose ink it meets; never by box edge, box centre or box overlap.
 - **Sean's words are quoted with what they answered; our reading is labelled ours**, goes up one level only
   (tile -> that symbol's convention) and is put back to him in a musician's words before it is a page fact.
@@ -284,6 +290,18 @@ names the existing rule (page-facts, DECISIONS) that owns each value the lane
 may change -- pitch, owner, value, kind -- and the lane checks its change
 against that rule before measuring it (2.248 moved far heads' positions by an
 ink centre; page-facts: a far head is placed by its ledger lines only).
+
+**No lane without proof of reach** (Sean, 2026-12-17: asked *"Can you find a way to improve our process so that
+when we go looking for the next lane it doesn't send us on a dead end?"*, shown this gate, *"Adopt it"*; the gate's
+wording is ours): a lane opens only on three lines written in its ROADMAP row by a PROBE of about an hour (a cheap
+agent or the manager; a probe is not a lane and builds nothing in the pipeline): (1) ONE ink situation, counted both
+ways -- lost and right -- on both publishers' truth pages, by the reader's own rule (never an overlap count, a look
+at a crop, or a category of his truth); (2) the rule in a musician's words with its never -- his, or asked of him on
+one sheet of six lost and six right: "what makes these the same mark?"; (3) a dry run of that rule on every lost and
+every right case, outside the pipeline: reads X, changes 0 right, invents 0. The lane's size is X; where the three
+cannot be written it is not a lane yet. A lane's leftovers go back to the loss ledger (ROADMAP 2.601), never to
+another round on the same lane; rounds are only for bringing what is built to its landing. The next lane is chosen
+from the ledger of BOTH publishers' truth pages side by side, by the stage and reason we lost each mark.
 
 **Landing.** Every lane report is a ledger: check its claims against the
 tree with one command before believing it. Merge main first; an `A/B` on a

@@ -35,7 +35,8 @@ def _bind(c, env):
 
 
 # the sibling arc flags landed ON 2026-12-01; these tests exercise THIS flag alone, so the others are pinned OFF explicitly
-_OTHERS_OFF = {PB.ENV_END_AT_REACHED_COLUMN: "0", PB.ENV_OWN_END_NOT_A_NOTE: "0"}
+_OTHERS_OFF = {PB.ENV_END_AT_ITS_STEM: "0",   # 2.594 landed ON 2026-12-17; pinned OFF here too
+               PB.ENV_END_AT_REACHED_COLUMN: "0", PB.ENV_OWN_END_NOT_A_NOTE: "0"}
 OFF = {PB.ENV_END_AT_STEM_INK: "0", PB.ENV_END_BY_INK: "0", **_OTHERS_OFF}
 ON = {PB.ENV_END_AT_STEM_INK: "1", PB.ENV_END_BY_INK: "0", **_OTHERS_OFF}
 
@@ -108,8 +109,8 @@ def test_a_run_with_no_ink_flag_changes_nothing_on_the_48():
 
 
 def test_the_two_columns_end_of_brahms_18_binds_by_its_reached_column_alone_and_the_other_three_stay_refused():
-    col = {PB.ENV_END_AT_STEM_INK: "0", PB.ENV_END_BY_INK: "0", PB.ENV_END_AT_REACHED_COLUMN: "1", PB.ENV_OWN_END_NOT_A_NOTE: "0"}
-    both = {PB.ENV_END_AT_STEM_INK: "1", PB.ENV_END_BY_INK: "0", PB.ENV_END_AT_REACHED_COLUMN: "1", PB.ENV_OWN_END_NOT_A_NOTE: "0"}
+    col = {PB.ENV_END_AT_ITS_STEM: "0", PB.ENV_END_AT_STEM_INK: "0", PB.ENV_END_BY_INK: "0", PB.ENV_END_AT_REACHED_COLUMN: "1", PB.ENV_OWN_END_NOT_A_NOTE: "0"}
+    both = {PB.ENV_END_AT_ITS_STEM: "0", PB.ENV_END_AT_STEM_INK: "1", PB.ENV_END_BY_INK: "0", PB.ENV_END_AT_REACHED_COLUMN: "1", PB.ENV_OWN_END_NOT_A_NOTE: "0"}
     for key in (("l", 14), ("l", 15), ("l", 16)):                       # the control that can fail: three judged whole arcs whose end stays two columns
         c = _call(key)
         assert _end(_bind(c, OFF), "left") == _end(_bind(c, col), "left") and _end(_bind(c, OFF), "right") == _end(_bind(c, col), "right"), key

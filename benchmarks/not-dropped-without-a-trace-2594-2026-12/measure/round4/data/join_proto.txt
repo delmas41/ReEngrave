@@ -1,0 +1,65 @@
+brahms 1 100 -> 101 gap 0.62 turn  -43.3 cross - 
+brahms 1 101 -> 118 gap 1.58 turn   -9.7 cross ['stem'] JOIN
+brahms 1 114 -> 129 gap 2.50 turn  -45.0 cross - 
+brahms 1 115 -> 131 gap 2.27 turn  -45.4 cross - 
+brahms 1 120 -> 121 gap 0.62 turn   59.5 cross ['stem'] 
+brahms 1 134 -> 147 gap 0.31 turn    3.0 cross - 
+brahms 1 14 -> 23 gap 0.65 turn   57.0 cross - 
+brahms 1 144 -> 165 gap 2.21 turn  -48.8 cross ['stem'] 
+brahms 1 145 -> 163 gap 2.43 turn   48.9 cross - 
+brahms 1 146 -> 167 gap 2.31 turn  -47.6 cross ['stem'] 
+brahms 1 15 -> 22 gap 0.70 turn  -37.5 cross - 
+brahms 1 16 -> 43 gap 0.64 turn  -24.6 cross ['stem'] 
+brahms 1 189 -> 197 gap 0.93 turn  -41.6 cross ['stem'] 
+brahms 1 202 -> 218 gap 0.22 turn   50.3 cross ['stem'] 
+brahms 1 212 -> 213 gap 1.31 turn   39.9 cross ['stem'] 
+brahms 1 216 -> 217 gap 0.57 turn  -49.0 cross - 
+brahms 1 25 -> 56 gap 2.01 turn  -44.9 cross - 
+brahms 1 28 -> 57 gap 2.50 turn   50.9 cross - 
+brahms 1 37 -> 49 gap 2.22 turn  -35.6 cross - 
+brahms 1 41 -> 42 gap 1.17 turn   56.0 cross ['stem'] 
+brahms 1 72 -> 80 gap 1.58 turn    9.5 cross - 
+brahms 1 89 -> 102 gap 1.91 turn  -60.0 cross - 
+brahms 1 99 -> 122 gap 0.49 turn  -57.0 cross ['stem'] 
+litolff 2 4 -> 12 gap 1.73 turn   23.6 cross ['barline', 'stem'] 
+litolff 2 44 -> 47 gap 0.85 turn   64.4 cross ['stem'] 
+litolff 2 52 -> 59 gap 2.07 turn  -71.3 cross ['barline', 'stem'] 
+litolff 2 54 -> 60 gap 1.47 turn  -57.7 cross ['barline'] 
+litolff 2 55 -> 57 gap 1.69 turn   67.2 cross ['barline'] 
+litolff 2 56 -> 4 gap 1.03 turn   70.9 cross ['stem'] 
+litolff 2 58 -> 65 gap 2.06 turn  -71.0 cross ['barline'] 
+litolff 2 59 -> 11 gap 2.43 turn  -10.8 cross ['barline', 'stem'] 
+litolff 2 61 -> 64 gap 1.65 turn   48.4 cross ['stem'] 
+litolff 2 62 -> 66 gap 1.38 turn  -68.6 cross ['stem'] 
+litolff 2 63 -> 69 gap 1.10 turn   68.1 cross - 
+litolff 2 8 -> 10 gap 1.13 turn   22.1 cross ['stem'] 
+litolff 3 0 -> 86 gap 2.29 turn   45.3 cross ['stem'] 
+litolff 3 122 -> 125 gap 0.80 turn   76.9 cross - 
+litolff 3 23 -> 29 gap 1.90 turn   78.0 cross - 
+litolff 3 24 -> 43 gap 1.56 turn   72.4 cross - 
+litolff 3 27 -> 37 gap 2.49 turn   48.2 cross ['barline', 'stem'] 
+litolff 3 28 -> 38 gap 0.67 turn   37.2 cross ['barline'] 
+litolff 3 29 -> 39 gap 1.73 turn   32.1 cross ['barline'] 
+litolff 3 31 -> 47 gap 2.30 turn  -54.7 cross - 
+litolff 3 34 -> 36 gap 1.19 turn   71.6 cross - 
+litolff 3 36 -> 49 gap 2.09 turn   63.1 cross ['barline'] 
+litolff 3 44 -> 45 gap 1.09 turn   54.7 cross - 
+litolff 3 45 -> 46 gap 0.60 turn   61.9 cross - 
+litolff 3 49 -> 52 gap 1.64 turn   66.1 cross - 
+litolff 3 52 -> 54 gap 0.89 turn   77.1 cross - 
+litolff 3 54 -> 69 gap 1.33 turn   66.2 cross - 
+litolff 3 60 -> 75 gap 2.16 turn  -25.7 cross ['barline', 'stem'] 
+litolff 3 62 -> 73 gap 2.10 turn   63.4 cross ['barline', 'stem'] 
+litolff 3 64 -> 9 gap 2.10 turn   34.6 cross ['stem'] 
+litolff 3 65 -> 72 gap 1.19 turn  -49.2 cross ['stem'] 
+litolff 3 66 -> 80 gap 2.20 turn  -51.1 cross - 
+litolff 3 67 -> 79 gap 1.54 turn  -59.0 cross - 
+litolff 3 69 -> 84 gap 1.47 turn   66.8 cross - 
+litolff 3 70 -> 71 gap 1.06 turn   57.6 cross ['stem'] 
+litolff 3 72 -> 91 gap 2.30 turn  -46.6 cross - 
+litolff 3 73 -> 89 gap 2.33 turn   52.2 cross - 
+litolff 3 74 -> 92 gap 2.35 turn  -54.0 cross - 
+litolff 3 77 -> 90 gap 1.93 turn  -54.2 cross - 
+litolff 3 78 -> 97 gap 1.78 turn   45.5 cross ['stem'] 
+litolff 3 84 -> 85 gap 0.69 turn   79.8 cross - 
+litolff 3 85 -> 100 gap 1.10 turn   65.7 cross - 

@@ -484,6 +484,8 @@ NOT_A_STAGE = frozenset({
     "hairpin_bind.py",
     # ROADMAP 2.274 step 2: pure helpers for `adjudicators/page_arc.adjudicate_page_arc_binding` and the exporter's page-arc plan (the flag, the curve detail, the plan); files no row.
     "page_arc_bind.py",
+    # ROADMAP 2.594: pure helpers and the switches (`OMR_NOT_DROPPED_*`, default ON since 2026-12-17) for the exporter's 'nothing we had in hand is dropped without a trace'; files no row.
+    "not_dropped.py",
     # ROADMAP 2.458: pure helpers for `adjudicators/tremolo_binding.adjudicate_tremolo_binding` and the exporter's slash tremolos (the flag, the binder, the plan); files no row.
     "tremolo_note.py",
     # ROADMAP 2.254. The OMR_HAIRPIN_REACH flag (read by `gather.gather_wedge_boxes` and `ownership._wedge_page_binding`): files no row.
@@ -524,6 +526,10 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.475. Sean's answered bars (pitch, value, rest, ties, slurs) scored against a written file BY PLACE, OFF -> ON: reads MusicXML and the
     # truth copies under data/hand-truth/bars; files no row, names no quantity, decides nothing, changes no exported byte.
     "bar_truth.py",
+    # ROADMAP 2.601. The loss ledger: every item of Sean's bar truth a saved read loses, with the stage, reader and reason it was first lost, read from the
+    # saved read's files (its `companion` command reads truth pages outside the frozen sample through lane_report's arm worker); files no row, names no
+    # quantity, decides nothing, changes no exported byte.
+    "loss_ledger.py",
     # ROADMAP 2.526. Sean's judged answers scored against a written file BY PLACE (`judged score-file`), OFF -> ON: reads MusicXML, the judged index and
     # the arm's page boxes; files no row, names no quantity, decides nothing, changes no exported byte.
     "judged_file.py",
@@ -706,6 +712,10 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.150b. `rest_ink.py` is PURE (a staff-erased ink mask and boxes in, numbers out: no log, no cell, no
     # quantity named) -- `gather.gather_rest_ink_contact` is its stage; `family_precision` reads only its flag.
     "rest_ink.py",
+    # ROADMAP 2.588. `word_near_miss.py` is PURE (readings, a word, an ink raster and staves in; a match, echoes or a yes/no out: no log,
+    # no cell, no quantity named) -- `gather.gather_direction_words` (via `_word_ink_echoes`) and ADJUDICATE `text._near_miss_words` /
+    # `text._ink_echo_words` are its stages, and they declare what they read and file.
+    "word_near_miss.py",
     # ROADMAP 2.162 / 2.165. `bar_length.py` is the ONE bar-length helper: given a caller's log, cell and the standing
     # duration verdicts the caller already chose, it sums them per `Q.EVENT` (known / a range over narrowed candidates /
     # unknown). It writes nothing and runs no stage; its callers (ADJUDICATE `rhythm._bar_lengths_for`, EVALUATE

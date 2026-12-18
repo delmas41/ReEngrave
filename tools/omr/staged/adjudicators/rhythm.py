@@ -1222,7 +1222,7 @@ def _right_of_within_reach(dot_box, head_box):
 
 
 def _dots_boxed_as_heads(ev: Evidence, cell, mine, head_box, heads, space,
-                         foreign_keys, marks, max_above, max_below):
+                         foreign_keys, marks, max_above, max_below, refused=None, note=False):
     """ROADMAP 2.151: the dot-shaped boxes the notehead gate refused that are
     THIS head's augmentation dots (their `Q.GLYPH_BOX` rows).
 
@@ -1276,6 +1276,13 @@ def _dots_boxed_as_heads(ev: Evidence, cell, mine, head_box, heads, space,
             if sc < best_score:
                 best_score, best = sc, hk
         if best == mine:
+            # ROADMAP 2.598 r2 (`OMR_DOT_NEVER_ANOTHER_MARKS_INK`, ON since 2026-12-18): ink already read as another mark -- a rest, a tie or slur, a word or
+            # letter, a notehead -- is never also a note's dot. Never refuse a dot because a box lies over it: the ink itself must be the other mark's.
+            other = _aug_join.dot_is_another_marks_ink(ev, box_row, ev.subject) if note else None
+            if other is not None:
+                if refused is not None:
+                    refused.append({**other, "reason_word": _aug_join.DOT_OTHER_MARKS_INK_REASON})
+                continue
             out.append(box_row)
     return out
 
@@ -1569,7 +1576,7 @@ def _dot_page_context(ev: Evidence, cell, dot_box_row, dot_box, space, boxes):
             "neighbour_heads": neighbour}
 
 
-def _attached_dots(ev: Evidence, cell, head_box, space, raw=False):
+def _attached_dots(ev: Evidence, cell, head_box, space, raw=False, refused=None, note=False):
     """The augmentation dots belonging to THIS notehead.
 
     ⚠️ `Q.AUG_DOT` had the same fault as `Q.FLAG` -- 157 rows on a three-page
@@ -1735,11 +1742,18 @@ def _attached_dots(ev: Evidence, cell, head_box, space, raw=False):
             if score < best_score:
                 best_score, best = score, key
         if best == mine or (best is not None and best in twins_of_mine):
+            # ROADMAP 2.598 r2 (`OMR_DOT_NEVER_ANOTHER_MARKS_INK`, ON since 2026-12-18): ink already read as another mark -- a rest, a tie or slur, a word or
+            # letter, a notehead -- is never also a note's dot. Never refuse a dot because a box lies over it: the ink itself must be the other mark's.
+            other = _aug_join.dot_is_another_marks_ink(ev, box_row, ev.subject) if (note or refused is not None) else None     # a NOTE's dots only
+            if other is not None:
+                if refused is not None:
+                    refused.append({**other, "reason_word": _aug_join.DOT_OTHER_MARKS_INK_REASON})
+                continue
             out.append(d)
     if marks:
         out.extend(_dots_boxed_as_heads(ev, cell, mine, head_box, heads, space,
                                         foreign_keys, marks, max_above,
-                                        max_below))
+                                        max_below, refused, note or refused is not None))
     # ⚠️ ROADMAP 2.127 (`OMR_AUG_DOT_JOIN`): ONE PHYSICAL DOT BOXED TWICE IS
     # ONE DOT. Brahms 317803 `0/0/11/0/15` and `0/0/11/0/24` are two detector
     # boxes on the same upper dot of a chord of seconds (page boxes 2 px
@@ -3622,19 +3636,32 @@ def _kept_other_heads(ev: Evidence, cell, head_box) -> List[Tuple[float, float, 
     return out
 
 
-def _one_beam_count(ev: Evidence, cell, head_box, side, finder_stem: bool = True) -> Dict[str, Any]:
+def _one_beam_count(ev: Evidence, cell, head_box, side, finder_stem: bool = True, joined_stems=()) -> Dict[str, Any]:
     """ROADMAP 2.318 r3. The head's beam count from the stroke map alone, as facts for `adjudicate_duration` to act on. Decides nothing.
     `state` is `read` (a count), `narrowed` (a range, `causes` say why) or `silent` (no stem in the map for this head: cannot tell)."""
     views = _stroke_views(ev, cell, page_beams=True)
     if not views or head_box is None:
         return {"state": "silent", "certain": None, "possible": None, "why": "no_strokes_in_cell", "stems": [], "rows": [], "cell_beams": 0}
     role = _BS.roles(views, face_join=True, trough=True, one_count=True)
+    got = _one_beam_count_on(ev, cell, views, role, head_box, side, finder_stem, ())
+    if stem_from_page_ink_enabled():
+        got = _with_page_stem(ev, cell, views, head_box, side, finder_stem, got)
+    if joined_stems and got.get("state") == "silent" and got.get("why") == "no_vertical_touches_the_head":
+        # 2.568 rule 2 (`OMR_CANNOT_TELL_NEVER_OVERTURNS`; `joined_stems` is empty with the flag off): only where neither the cell's search nor the
+        # page's (2.386) found a stem at the head, the count reads the stem the stem reader joined -- never in place of a stem either search found
+        got = _one_beam_count_on(ev, cell, views, role, head_box, side, finder_stem, joined_stems)
+    return got
+
+
+def _one_beam_count_on(ev: Evidence, cell, views, role, head_box, side, finder_stem: bool, joined_stems) -> Dict[str, Any]:
+    """`_one_beam_count`'s count on the cell's strokes (2.568: split out so the joined stem is tried only after both searches)."""
     if _BS.chord_stem_count_enabled():
         # ROADMAP 2.381 (`OMR_CHORD_STEM_COUNT`, default ON): the bar's other KEPT heads, so a chord's one long stem can be found (`chord_stem_with_tip`)
         got = _BS.beam_count(views, role, head_box, side if side in ("up", "down") else None, finder_stem=finder_stem,
-                             other_heads=_kept_other_heads(ev, cell, head_box))
+                             other_heads=_kept_other_heads(ev, cell, head_box), joined_stem_boxes=joined_stems)
     else:
-        got = _BS.beam_count(views, role, head_box, side if side in ("up", "down") else None, finder_stem=finder_stem)
+        got = _BS.beam_count(views, role, head_box, side if side in ("up", "down") else None, finder_stem=finder_stem,
+                             joined_stem_boxes=joined_stems)
     by_o = {v.ordinal: v for v in views}
     if _BI.enabled():
         # ROADMAP 2.402: each stem's count is the beams its tip carries on the PAGE (read once from the band ink) in place of the tip window's stroke walk;
@@ -3652,8 +3679,6 @@ def _one_beam_count(ev: Evidence, cell, head_box, side, finder_stem: bool = True
     # 2.319: how many strokes of the cell's map are beams (join two stems, thick as a beam): "beam ink seen in the cell" for the bar's one-note
     # correction (2.165), which read the bar-crop reader's stroke counts before
     got["cell_beams"] = sum(1 for r in role.values() if r.get("role") == "beam")
-    if stem_from_page_ink_enabled():
-        got = _with_page_stem(ev, cell, views, head_box, side, finder_stem, got)
     return got
 
 
@@ -4487,6 +4512,8 @@ def stem_reach_equivalent(ev: Evidence, stroke_rows=None, mask=None):
            Q.HEAD_INK,
            # ROADMAP 2.359 (flag `OMR_MISSED_DOT_TWO_WITNESSES`, default ON): the unread round mark in the dot place, off the page stroke map.
            Q.PAGE_STROKE, Q.CLAIMED_AREA,
+           # ROADMAP 2.598 r2 (flag `OMR_DOT_NEVER_ANOTHER_MARKS_INK`, ON since 2026-12-18): a dot box ADJUDICATE decided is an eighth rest's knob is never a dot.
+           Q.NOTEHEAD_IS_AN_EIGHTH_REST,
            # ROADMAP 2.372 (flag `OMR_REST_VALUE_BY_INK_HEIGHT`): the edition the rest-height bands were measured on.
            Q.DOCUMENT_IDENTITY,
            # ROADMAP 2.402 (flag `OMR_BEAMS_READ_ON_THE_PAGE`): the beams each stem end carries, read once on the page from the band ink.
@@ -4806,7 +4833,10 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
     certain = possible = 0
     one_value = None
     if head_box is not None:
-        one_beam = _one_beam_count(ev, cell, head_box, side, finder_stem=bool(own_stems))
+        # 2.568 rule 2 (`OMR_CANNOT_TELL_NEVER_OVERTURNS`): the stems the stem reader joined to this head (`attached`), for the count to read
+        # where its own search finds no stroke at the head
+        one_beam = _one_beam_count(ev, cell, head_box, side, finder_stem=bool(own_stems),
+                                   joined_stems=[_xywh(s_) for s_ in attached if _xywh(s_)] if _BS.cannot_tell_never_overturns_enabled() else ())
         used.extend(one_beam["rows"])
         if unison is not None and one_beam["state"] == "narrowed":
             # ROADMAP 2.368 (a) (`OMR_TWO_STEMS_ONE_VALUE`, default ON since 2026-11-29): one head with a stem up and a stem down is one written value -- where one
@@ -4915,11 +4945,12 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
     space = float(space_row[-1].value) if space_row else None
     if space_row:
         used.append(space_row[-1].id)
-    dots = _attached_dots(ev, cell, head_box, space)
+    dots_refused: List[Dict[str, Any]] = []        # ROADMAP 2.598 r2: dots set aside because their ink is another mark's (switch OFF: stays empty)
+    dots = _attached_dots(ev, cell, head_box, space, refused=dots_refused)
     n_dots = len(dots)
     used.extend(r.id for r in dots)
     # ROADMAP 2.406: dots that named this head and were set aside because they do not stand side by side (a chord's stacked dots)
-    dots_not_side_by_side = (len(_attached_dots(ev, cell, head_box, space, raw=True)) - n_dots) if dot_side_by_side_enabled() else 0
+    dots_not_side_by_side = (len(_attached_dots(ev, cell, head_box, space, raw=True, note=True)) - n_dots) if dot_side_by_side_enabled() else 0
     total, add = beats, beats
     for _ in range(n_dots):
         add /= 2.0
@@ -4955,6 +4986,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
               **({"flag_on_ink_stem": True} if flag_on_ink_stem else {}),
               "dots_attached": n_dots,
               **({"dots_not_side_by_side": dots_not_side_by_side} if dots_not_side_by_side > 0 else {}),
+              **({"dots_refused_another_marks_ink": dots_refused} if dots_refused else {}),
               "staff_space": space,
               "levels_certain": certain, "levels_possible": possible,
               # ⚠️ ROADMAP 2.12e. Read AFTER `flag_levels` is fixed, so the

@@ -1,0 +1,16 @@
+bar truth, litolff, page(s) held [3] (not held: []); bars found by place {3: {'answered': 320, 'found': 320}}; 984 measures, 0 with no glyph
+  (wrong = HIDDEN: written plain in a bar with no red mark | in a marked bar: plain, but the file marks that bar red | blue | red; unread = nothing written, split the same way)
+  pitch          wrong   25 (HIDDEN 13, in a marked bar 5, blue 7)  unread    9 (HIDDEN 5, in a marked bar 4)  right  356
+  value          wrong    2 (in a marked bar 1, blue 1)  unread    9 (HIDDEN 5, in a marked bar 4)  right  379
+  rest           wrong    1 (in a marked bar 1)  unread    2 (HIDDEN 2)  right  159
+  extra          wrong    5 (HIDDEN 1, in a marked bar 1, blue 3)  unread    0 (-)  right    0
+  tie            wrong   11 (HIDDEN 5, in a marked bar 3, blue 3)  unread   13 (HIDDEN 5, in a marked bar 8)  right   47
+  slash          wrong    0 (-)  unread    8 (HIDDEN 7, in a marked bar 1)  right   10
+  slur (each)    wrong    6 (HIDDEN 4, in a marked bar 2)  unread   13 (HIDDEN 1, in a marked bar 12)  right   33
+  mark:dynamic   wrong    2 (blue 2)  unread    0 (-)  right   24
+  mark:word      wrong    0 (-)  unread    1 (in a marked bar 1)  right    1
+  mark:hairpin   wrong    0 (-)  unread    1 (HIDDEN 1)  right    0
+  mark:staccato  wrong    2 (in a marked bar 2)  unread    0 (-)  right    0
+  mark:clef      wrong    0 (-)  unread    1 (in a marked bar 1)  right    0
+  (slur (each) counts SLURS, one per start-and-stop pair; before 2.507 round 2 `mark:slur` counted slur ENDS. wrong = a wrong end (or an end at his beat on a pitch he did not print there: it hangs on that note) or a slur written where none is printed. A slur he printed without a pair the truth can pair is counted apart: 0, never an error.)
+  FIRST LOSSES (all pages held): 74 errors counted once (HIDDEN 28, marked 46) out of 111 wrong or unwritten items
