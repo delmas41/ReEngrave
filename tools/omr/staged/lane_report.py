@@ -1557,6 +1557,15 @@ def gather_one(plate: str, arm: str, flag_env: Dict[str, str], pages: Sequence[i
 
 BASELINE_ROOT = RECORDS / "sample-baselines"
 BASELINE_MAIN_REF = "origin/main"
+#: ROADMAP 2.328 r2: paths under `tools/omr` whose later main commits do NOT change what a reader reads, so merging one in
+#: after the baseline does not stale it. Anything else under `tools/omr` still refuses.
+NON_READER_PATHS = (
+    "tools/omr/tests",                     # tests read the tree; they are never read by a reader
+    "tools/omr/staged/lane_report.py",    # report-only: compares two readings, reads no page
+    "tools/omr/staged/loss_ledger.py",    # report-only: counts what the readings lost, reads no page
+    "tools/omr/staged/bar_truth.py",      # report-only: scores the written bars against Sean's truth, reads no page
+)
+READER_PATHSPEC = ("tools/omr",) + tuple(":(exclude)%s" % x for x in NON_READER_PATHS)
 BASELINE_FILES = ("symbols.json", "mini-record.json", "musicxml")
 BASELINE_OPTIONAL = ("extra.json",)
 #: Env vars `gather_one` sets itself; not part of the comparison.
@@ -1624,14 +1633,14 @@ def baseline_refusals(man: Dict[str, Any], d: pathlib.Path, plate: str, pages: S
     if _git(["merge-base", "--is-ancestor", c, "HEAD"], repo).returncode != 0:
         why.append("baseline commit %s is not an ancestor of this lane's HEAD" % c[:9])
     else:
-        later = git_out(["rev-list", "%s..%s" % (c, main_ref), "--", "tools/omr"], repo)
-        mine = git_out(["rev-list", "%s..HEAD" % c, "--", "tools/omr"], repo)
+        later = git_out(["rev-list", "%s..%s" % (c, main_ref), "--"] + list(READER_PATHSPEC), repo)
+        mine = git_out(["rev-list", "%s..HEAD" % c, "--"] + list(READER_PATHSPEC), repo)
         if later is None or mine is None:
             why.append("cannot tell whether main moved the readers after %s (%s or HEAD unreadable)" % (c[:9], main_ref))
         else:
             merged = sorted(set(later.split()) & set(mine.split()))
             if merged:
-                why.append("this branch has merged %d main commit(s) after the baseline that touch tools/omr (%s)"
+                why.append("this branch has merged %d main commit(s) after the baseline that touch a reader under tools/omr (%s)"
                            % (len(merged), ", ".join(m[:9] for m in merged[:4])))
     if list(man.get("pages") or ()) != list(pages):
         why.append("page list differs: baseline %s, this run %s" % (man.get("pages"), list(pages)))
@@ -1694,19 +1703,75 @@ def find_baseline(plate: str, pages: Sequence[int], loaded: Sequence[int], tag: 
     return None, cands[0][2], first
 
 
-def compare_check(base_off: Dict[str, Any], check: Dict[str, Any], page: int, tol: float) -> Dict[str, Any]:
+def _measure_no(m: Any) -> Optional[int]:
+    try:
+        return int(str(m))
+    except (TypeError, ValueError):
+        return None
+
+
+def page_rows(a: Dict[str, Any], page: int) -> Tuple[Dict[str, Any], int]:
+    """ROADMAP 2.328 r2: the rows of ONE page of a reading, with `(rows, rows left out)`. A row with a page of its own is that page's.
+    A row with none (clef / key / meter, a padding rest, a direction with no note after it) is keyed by bar only; its page is the page
+    the SAME FILE's notes put that bar number on. A bar no note of the file sits on cannot be attributed: it is left out (never
+    compared, and counted by the caller). Bar numbers are then made relative to the page's first bar, because a two-page gather and a
+    sixteen-page gather number the same bar differently."""
+    mp: Dict[int, Any] = {}
+    amb = set()
+    first: Optional[int] = None
+    for h in a["hosts"]:
+        n = _measure_no(h.get("measure"))
+        if n is None:
+            continue
+        if n in mp and mp[n] != h.get("page"):
+            amb.add(n)
+        mp.setdefault(n, h.get("page"))
+        if h.get("page") == page:
+            first = n if first is None else min(first, n)
+
+    def rel(d: dict, n: Optional[int]) -> dict:
+        d = dict(d)
+        if n is not None and first is not None:
+            d["measure"] = str(n - first)
+        return d
+    hosts = [rel(h, _measure_no(h.get("measure"))) for h in a["hosts"] if h.get("page") == page]
+    loose: List[dict] = []
+    left = 0
+    for d in a["loose"]:
+        n = _measure_no(d.get("measure"))
+        p = d.get("page")
+        if p is None:
+            p = None if n is None or n in amb else mp.get(n)
+        if p is None or n is None or (p == page and first is None):
+            left += 1
+        elif p == page:
+            loose.append(rel(d, n))
+    return dict(hosts=hosts, loose=loose), left
+
+
+def compare_check(base_off: Dict[str, Any], check: Dict[str, Any], page: int, tol: float, words: str = "lenient") -> Dict[str, Any]:
     """The control that can fail: the shared OFF reading of ONE page against this lane's own flag-off reading of that page.
     `equal` only when the exported marks are identical (nothing gained, lost or changed, by kind); a page with no written
-    mark proves nothing and is refused too."""
-    def sub(a: Dict[str, Any]) -> Dict[str, Any]:
-        return dict(hosts=[h for h in a["hosts"] if h.get("page") in (None, page)],
-                    loose=[d for d in a["loose"] if d.get("page") in (None, page)])
-    b, c = sub(base_off), sub(check)
+    mark proves nothing and is refused too. Rows are those of THIS page in each file (`page_rows`): a row with no page of its own is
+    attributed through its bar, or left out on both sides (`left_out`), never compared against another page's. `words`: the text
+    reader is not repeatable run to run, so by default a difference ONLY in `words` does not refuse (`words_only` carries it, to be
+    printed); `words="strict"` refuses it too."""
+    b, lb = page_rows(base_off, page)
+    c, lc = page_rows(check, page)
     d = diff_arms(b, c, tol)
     moved = {k: v for k, v in d["counts"].items() if any(v.values())}
+    wmoved = moved.pop("words", None)
     n = len(b["hosts"]) + len(b["loose"])
-    return dict(page=page, equal=not moved and len(b["hosts"]) == len(c["hosts"]) and n > 0, differs=moved,
-                marks=n, hosts=[len(b["hosts"]), len(c["hosts"])], empty=(n == 0 and not c["hosts"] and not c["loose"]))
+    wd: Optional[Dict[str, Any]] = None
+    if wmoved:
+        wd = dict(gained=wmoved["gained"], lost=wmoved["lost"], changed=wmoved["changed"],
+                  gained_words=sorted(str(x["value"]) for x in d["changes"] if x["kind"] == "words" and x["side"] == "gained"),
+                  lost_words=sorted(str(x["value"]) for x in d["changes"] if x["kind"] == "words" and x["side"] == "lost"))
+        if words == "strict":
+            moved["words"] = wmoved
+    return dict(page=page, equal=not moved and len(b["hosts"]) == len(c["hosts"]) and n > 0, differs=moved, words_only=wd,
+                marks=n, hosts=[len(b["hosts"]), len(c["hosts"])], left_out=[lb, lc],
+                empty=(n == 0 and not c["hosts"] and not c["loose"]))
 
 
 def read_check_page(plate: str, page: int, flags: Sequence[Tuple[str, str, str]], sample: Dict[str, Any], tag: str,
@@ -1739,6 +1804,13 @@ def resolve_check_page(spec: str, plates: Sequence[str], sample: Dict[str, Any])
         plate = hit[0]
     if plate not in plates or page not in sample["plates"][plate]["pages"]:
         raise SystemExit("--check-page %s: not one of %s's counted sample pages %s" % (spec, plate, sample["plates"].get(plate, {}).get("pages")))
+    pages = sample["plates"][plate]["pages"]
+    near = sorted(n for n in (page - 1, page + 1) if n in pages)
+    if near:
+        free = [n for n in pages if n - 1 not in pages and n + 1 not in pages]
+        raise SystemExit("--check-page %s: page %s of %s sits next to sample page(s) %s, so the shared reading carries marks that reach across "
+                         "the page edge (ties, arcs) that a page-sized check gather cannot -- not a fair single-page proof. Name one of "
+                         "%s's pages with no sample neighbour: %s" % (spec, page, plate, near, plate, free))
     return plate, page
 
 
@@ -1763,8 +1835,9 @@ def resolve_shared_off(plate: str, flags: Sequence[Tuple[str, str, str]], sample
         return info, None
     base = json.loads((d / ("%s.off.symbols.json" % plate)).read_text())
     chk = (baseline.get("read_check") or read_check_page)(plate, page, flags, sample, tag, work)
-    res = compare_check(base, chk, page, 0.5 * PLATES[plate]["unit"])
-    info["check"] = dict(page=page, equal=res["equal"], differs=res["differs"], marks=res["marks"])
+    res = compare_check(base, chk, page, 0.5 * PLATES[plate]["unit"], words=baseline.get("words") or "lenient")
+    info["check"] = dict(page=page, equal=res["equal"], differs=res["differs"], marks=res["marks"], words_only=res["words_only"],
+                         left_out=res["left_out"])
     if not res["equal"]:
         info["refused"] = ["check page %d read flag-off on this tree DIFFERS from the shared reading: %s" % (
             page, ", ".join("%s %s" % (k, "/".join("%s %d" % (s, n) for s, n in v.items() if n)) for k, v in res["differs"].items())
@@ -1802,8 +1875,15 @@ def baseline_lines(plate: str, info: Dict[str, Any]) -> List[str]:
     """The control line(s) the report prints for a plate that asked for the shared baseline."""
     if info["used"]:
         c = info["check"]
-        return ["  baseline: SHARED OFF reading from main %s (read %s); check page %d read flag-off on THIS tree: IDENTICAL (%d marks)"
-                % ((info["commit"] or "?")[:9], info["date"], c["page"], c["marks"])]
+        w = c.get("words_only")
+        same = "IDENTICAL (%d marks)" % c["marks"]
+        if w:
+            same = ("IDENTICAL (%d marks) except words: gained %d, lost %d: lost %s, gained %s; the text reader is not repeatable run to run"
+                    % (c["marks"], w["gained"], w["lost"], w["lost_words"], w["gained_words"]))
+        lo = c.get("left_out") or [0, 0]
+        return ["  baseline: SHARED OFF reading from main %s (read %s); check page %d read flag-off on THIS tree: %s; "
+                "page-less rows with no page to be attributed to, left out on both sides: %d in the shared file, %d in the check file"
+                % ((info["commit"] or "?")[:9], info["date"], c["page"], same, lo[0], lo[1])]
     out = ["  baseline: SHARED READING REFUSED -- this plate's OFF arm was read on THIS tree (as without --baseline)%s"
            % (" [baseline main %s, %s]" % ((info["commit"] or "?")[:9], info["date"]) if info["commit"] else "")]
     out += ["      refused: " + r for r in info["refused"]]
@@ -1880,6 +1960,10 @@ def run_report(flags: Sequence[Tuple[str, str, str]], plates: Sequence[str], mod
                 pre[(p, "off")] = off_sym
             else:
                 notes.append("SHARED BASELINE REFUSED for %s -- reading this lane's OWN off arm: %s" % (p, "; ".join(info["refused"])))
+            for ln in baseline_lines(p, info):      # at once, not only in the final report (ROADMAP 2.328 r2)
+                print(ln, flush=True)
+            if off_sym is None and baseline.get("required"):
+                raise SystemExit("--baseline-required: the shared OFF reading was refused for %s (above); not reading this lane's own OFF arm" % p)
     done = read_arms(flags, plates, mode, work, tag, workers, sample, reuse=reuse, preloaded=pre)
     rep: Dict[str, Any] = dict(flags=[list(f) for f in flags], mode=mode, plates={}, notes=notes)
     if bl:
@@ -2113,7 +2197,13 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                          "(needs --from gather --cell-map master; --flag NAME sets that flag at its OFF value for the reading)")
     ap.add_argument("--baseline", default=None, choices=("shared",),
                     help="ROADMAP 2.328: --from gather: take the OFF arm from the saved shared reading and read only ON, if every condition holds "
-                         "(else REFUSED, loudly, and the OFF arm is read as usual); needs --check-page")
+                         "(else REFUSED, loudly, at once, and the OFF arm is read as usual unless --baseline-required); needs --check-page, "
+                         "a page with no sample page next to it")
+    ap.add_argument("--baseline-required", action="store_true",
+                    help="--baseline shared: exit when the shared reading is refused instead of reading this lane's own OFF arm (the refusal is printed at once either way)")
+    ap.add_argument("--check-words", default="lenient", choices=("lenient", "strict"),
+                    help="--baseline shared: `lenient` (default) lets the check page differ from the shared reading in `words` ONLY (printed, not refused: the text "
+                         "reader is not repeatable run to run); `strict` refuses on words too -- a lane that changes the words reader must pass it")
     ap.add_argument("--baseline-commit", default=None, metavar="SHA", help="--baseline shared: use only the reading made at this main commit")
     ap.add_argument("--check-page", action="append", default=[], metavar="[PLATE:]N",
                     help="--baseline shared: the sample page (per plate) that this lane's own flag-off tree re-reads and must equal the shared reading on")
@@ -2206,9 +2296,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         checks = dict(resolve_check_page(c, plates, sample) for c in a.check_page)
         if not checks:
             raise SystemExit("--baseline shared needs --check-page [PLATE:]N: the one page this tree re-reads flag-off to prove the shared reading (rule 7)")
-        baseline = dict(check_pages=checks, commit=a.baseline_commit)
-    elif a.check_page:
-        raise SystemExit("--check-page only goes with --baseline shared")
+        baseline = dict(check_pages=checks, commit=a.baseline_commit, required=a.baseline_required, words=a.check_words)
+    elif a.check_page or a.baseline_required:
+        raise SystemExit("--check-page and --baseline-required only go with --baseline shared")
     rep = run_report(flags, plates, mode, out, tag, a.seed, min(4, max(1, a.workers)), sample, notes, reuse=a.reuse,
                      unjudged_tiles=min(12, max(0, a.unjudged_tiles)), baseline=baseline)
     print(render_text(rep))

@@ -354,5 +354,168 @@ class TestMakeBaselineRefusals(Base):
         self.assertIn("not on main", str(c.exception))
 
 
+FIX = pathlib.Path(__file__).parent / "fixtures_2_328"
+BRAHMS = {"plates": {"brahms": {"pages": [0, 4, 5, 8, 12, 14, 19, 25], "context_pages": []}}}
+LITOLFF = {"plates": {"litolff": {"pages": [2, 4, 6, 8, 9, 10, 11, 16], "context_pages": [1]}}}
+
+
+def fixture(name):
+    return json.loads((FIX / name).read_text())
+
+
+class TestRealCheckPages(Base):
+    """ROADMAP 2.328 r2. Trimmed rows of the REAL shared baseline (main 6937ae882) and of a real flag-off check read on a tree whose
+    readers equal that main (Litolff p2 gathered as pages [1,2]; Brahms p4 as [0,4])."""
+
+    def setUp(self):
+        super().setUp()
+        self.lit_base, self.lit_chk = fixture("litolff_p2_base.json"), fixture("litolff_p2_check.json")
+        self.tol = 0.5 * L.PLATES["litolff"]["unit"]
+
+    def test_litolff_p2_real_check_is_accepted_identical_except_words(self):
+        r = L.compare_check(self.lit_base, self.lit_chk, 2, self.tol)
+        self.assertTrue(r["equal"], r["differs"])
+        self.assertEqual((r["words_only"]["gained"], r["words_only"]["lost"]), (2, 2))
+        self.assertEqual(r["words_only"]["lost_words"], ["cresc", "cresc"])
+        self.assertGreater(r["left_out"][0], 0)         # bars no note sits on are left out, and counted
+        self.assertGreater(r["left_out"][1], 0)
+        line = "\n".join(L.baseline_lines("litolff", dict(used=True, commit=self.base, date="d", refused=[], check=dict(
+            page=2, equal=True, differs={}, marks=r["marks"], words_only=r["words_only"], left_out=r["left_out"]))))
+        self.assertIn("IDENTICAL", line)
+        self.assertIn("except words: gained 2, lost 2", line)
+        self.assertIn("not repeatable", line)
+        self.assertIn("left out on both sides", line)
+
+    def test_a_two_page_and_a_sixteen_page_numbering_of_the_same_bars_are_the_same(self):
+        shifted = json.loads(json.dumps(self.lit_chk))
+        for row in shifted["hosts"] + shifted["loose"]:
+            row["measure"] = str(int(row["measure"]) + 100)
+        self.assertTrue(L.compare_check(self.lit_base, shifted, 2, self.tol)["equal"])
+
+    def test_page_less_rows_of_other_pages_are_never_compared(self):
+        # the shared file also holds page 4's page-less rows (clef/key/meter/padding rests); the check read never saw page 4
+        r = L.compare_check(self.lit_base, self.lit_chk, 2, self.tol)
+        self.assertNotIn("clef", r["differs"])
+        self.assertNotIn("rest", r["differs"])
+        self.assertNotIn("note", r["differs"])
+
+    def test_one_host_note_removed_is_refused_naming_the_kind(self):
+        chk = json.loads(json.dumps(self.lit_chk))
+        i = next(i for i, h in enumerate(chk["hosts"]) if h["kind"] == "note")
+        del chk["hosts"][i]
+        r = L.compare_check(self.lit_base, chk, 2, self.tol)
+        self.assertFalse(r["equal"])
+        self.assertIn("note", r["differs"])
+
+    def test_one_clef_value_changed_is_refused_naming_the_kind(self):
+        chk = json.loads(json.dumps(self.lit_chk))
+        row = next(d for d in chk["loose"] if d["kind"] == "clef" and d.get("page") is None and d["measure"] == "17")
+        row["value"] = "G2" if row["value"] != "G2" else "F4"
+        r = L.compare_check(self.lit_base, chk, 2, self.tol)
+        self.assertFalse(r["equal"])
+        self.assertIn("clef", r["differs"])
+
+    def test_a_words_difference_alone_does_not_refuse_by_default_but_strict_does(self):
+        self.assertTrue(L.compare_check(self.lit_base, self.lit_chk, 2, self.tol, words="lenient")["equal"])
+        strict = L.compare_check(self.lit_base, self.lit_chk, 2, self.tol, words="strict")
+        self.assertFalse(strict["equal"])
+        self.assertIn("words", strict["differs"])
+
+    def test_brahms_p4_real_check_differs_where_page_5_follows(self):
+        b, c = fixture("brahms_p4_base.json"), fixture("brahms_p4_check.json")
+        r = L.compare_check(b, c, 4, 0.5 * L.PLATES["brahms"]["unit"])
+        self.assertFalse(r["equal"])
+        self.assertEqual(r["differs"]["tie"]["lost"], 3)         # the ties at the page's last bar run onto page 5
+
+    def test_brahms_p4_is_refused_as_a_check_page_naming_the_usable_pages(self):
+        with self.assertRaises(SystemExit) as c:
+            L.resolve_check_page("brahms:4", ["brahms"], BRAHMS)
+        msg = str(c.exception)
+        self.assertIn("next to sample page(s) [5]", msg)
+        self.assertIn("[0, 8, 12, 14, 19, 25]", msg)
+        with self.assertRaises(SystemExit):
+            L.resolve_check_page("brahms:5", ["brahms"], BRAHMS)
+        self.assertEqual(L.resolve_check_page("brahms:8", ["brahms"], BRAHMS), ("brahms", 8))
+
+    def test_litolff_neighbours_are_refused_and_page_2_is_not_(self):
+        self.assertEqual(L.resolve_check_page("litolff:2", ["litolff"], LITOLFF), ("litolff", 2))     # page 1 is loaded in both reads
+        with self.assertRaises(SystemExit) as c:
+            L.resolve_check_page("litolff:9", ["litolff"], LITOLFF)
+        self.assertIn("[2, 4, 6, 16]", str(c.exception))
+
+
+class TestReaderPathsOnly(Base):
+    def merged(self, path):
+        self.repo.commit(path, "# later main change\n")
+        self.repo.git("checkout", "-q", "-b", "lane", self.base)
+        self.repo.git("merge", "-q", "--no-edit", "main")
+        return self.refusals()
+
+    def test_report_only_tools_and_tests_merged_after_the_baseline_do_not_refuse(self):
+        for path in ("tools/omr/tests/test_new.py", "tools/omr/staged/loss_ledger.py", "tools/omr/staged/bar_truth.py",
+                     "tools/omr/staged/lane_report.py"):
+            self.assertEqual(self.merged(path), [], path)
+            self.repo.git("checkout", "-q", "main")
+            self.repo.git("branch", "-q", "-D", "lane")
+            self.repo.git("reset", "-q", "--hard", self.base)
+
+    def test_a_reader_merged_after_the_baseline_still_refuses(self):
+        why = self.merged("tools/omr/staged/gather.py")
+        self.assertTrue(any("touch a reader" in w for w in why), why)
+
+
+class TestNoSilentFallback(Base):
+    def setUp(self):
+        super().setUp()
+        self.lane()
+        self.sample = {"plates": {"litolff": {"pages": PAGES, "context_pages": [1]}}}
+        self.out = self.tmp / "out"
+        self.out.mkdir()
+
+    def run_refused(self, **extra):
+        import contextlib
+        import io
+        seen = {}
+
+        def fake_read_arms(*a, **k):
+            seen["printed_before_read"] = buf.getvalue()
+            raise RuntimeError("read")
+        buf = io.StringIO()
+        orig = L.read_arms
+        L.read_arms = fake_read_arms
+        try:
+            with contextlib.redirect_stdout(buf):
+                try:
+                    L.run_report(FLAGS, ["litolff"], "gather", self.out, "T", 1, 1, self.sample, [],
+                                 baseline=dict(check_pages={"litolff": 2}, repo=self.repo.p, root=self.tmp / "none", main_ref="main", **extra))
+                except (SystemExit, RuntimeError) as e:
+                    seen["exc"] = e
+        finally:
+            L.read_arms = orig
+        return seen
+
+    def test_a_refusal_is_printed_before_the_own_off_arm_starts(self):
+        seen = self.run_refused()
+        self.assertEqual(str(seen["exc"]), "read")                 # it went on to read its own arm ...
+        self.assertIn("SHARED READING REFUSED", seen["printed_before_read"])     # ... after saying so
+
+    def test_baseline_required_exits_instead_of_reading_its_own_off_arm(self):
+        seen = self.run_refused(required=True)
+        self.assertIsInstance(seen["exc"], SystemExit)
+        self.assertIn("--baseline-required", str(seen["exc"]))
+        self.assertNotIn("printed_before_read", seen)               # read_arms never ran
+
+    def test_cli_options(self):
+        orig = L.check_tag
+        L.check_tag = lambda *a, **k: None
+        try:
+            with tempfile.TemporaryDirectory() as td:
+                base = ["--flag", "OMR_NEW_THING", "--allow-unknown-flag", "--from", "gather", "--plates", "litolff", "--out", td]
+                with self.assertRaises(SystemExit):
+                    L.main(base + ["--baseline-required"])             # without --baseline shared
+        finally:
+            L.check_tag = orig
+
+
 if __name__ == "__main__":
     unittest.main()
