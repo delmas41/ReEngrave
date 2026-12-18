@@ -1,4 +1,4 @@
-"""ROADMAP 2.588 round 3 (flag OMR_WORD_INK_ECHO, default OFF): the same printed word found by its own ink on the other staves of a system.
+"""ROADMAP 2.588 round 3 (flag OMR_WORD_INK_ECHO, default ON since 2026-12-18): the same printed word found by its own ink on the other staves of a system.
 
 REAL PIXELS (the control is built from a judged case, CLAUDE rule 7): Litolff p6 system 1, bars 166-167, staves Horn..Contrabass, the ink as
 the word reader sees it (render < 180) cut from the page, with each staff's own lines from the saved gather. Sean's bars (truth
@@ -61,10 +61,13 @@ class T(unittest.TestCase):
         e = {x["staff_on_page"]: x["score"] for x in WN.ink_echoes(INK, STAVES, bar, 4)}
         self.assertTrue(all(v < WN.ECHO_MIN for v in e.values()), e)
 
-    def test_flag_is_off_by_default(self):
+    def test_flag_is_on_by_default(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop(WN.ECHO_ENV, None)
-            self.assertFalse(WN.echo_enabled())
+            self.assertTrue(WN.echo_enabled())
+        for off in ("0", "false", "no", "off", ""):
+            with mock.patch.dict(os.environ, {WN.ECHO_ENV: off}):
+                self.assertFalse(WN.echo_enabled(), off)
 
 
 if __name__ == "__main__":

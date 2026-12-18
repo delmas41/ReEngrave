@@ -18132,7 +18132,7 @@ from . import word_near_miss as _word_near_miss
 
 def _word_ink_echoes(pws: Any, page_dict: Dict[str, Any], cand: Any, d: Any, key_of_page_staff: Dict[int, Tuple[int, int]],
                      p: int, state: Dict[str, Any]) -> List[Dict[str, Any]]:
-    """ROADMAP 2.588 r3 (flag `OMR_WORD_INK_ECHO`, default OFF; `word_near_miss` module doc). Where a READ word's own ink stands again
+    """ROADMAP 2.588 r3 (flag `OMR_WORD_INK_ECHO`, default ON; `word_near_miss` module doc). Where a READ word's own ink stands again
     on the other staves of its system: `{staff, cell, box, score, recall, precision}` per staff, the staff and bar read from that staff's
     own lines and bar spans. Recorded for every READ word (2.588 r3c: the 2.303 copy of a tempo word is confirmed by the same ink); the
     echo itself never writes a tempo word, a part name or a reading that carries a dynamic (`text._ink_echo_words`)."""
@@ -18431,7 +18431,7 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
             if ib is not None:
                 shared = {**shared, "ink_boxes": ib}
         for d in hits:
-            # ROADMAP 2.588 r3 (flag OMR_WORD_INK_ECHO, OFF): where this READ word's own ink stands again on the other staves of the
+            # ROADMAP 2.588 r3 (flag OMR_WORD_INK_ECHO, ON): where this READ word's own ink stands again on the other staves of the
             # system (`word_near_miss.ink_echoes`). Recording only; ADJUDICATE (`text._ink_echo_words`) writes it, blue.
             _echoes = _word_ink_echoes(pws, page_dict, cand, d, key_of_page_staff, p, _echo_state) \
                 if _word_near_miss.echoes_wanted() else None   # the echo, and the two copies confirmed by the same ink test

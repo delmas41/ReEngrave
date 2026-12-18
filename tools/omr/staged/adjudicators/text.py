@@ -1612,7 +1612,7 @@ def _unread_line_extras(ev: Evidence) -> Dict[str, Any]:
     near = _near_miss_words(ev, mine)
     if near:
         out["guessed_words"] = list(out.get("guessed_words") or []) + near
-    # ROADMAP 2.588 r3 (flag OMR_WORD_INK_ECHO, OFF): the same printed word found by its ink on this staff, where it was read on another.
+    # ROADMAP 2.588 r3 (flag OMR_WORD_INK_ECHO, ON): the same printed word found by its ink on this staff, where it was read on another.
     echo = _ink_echo_words(ev, mine, [g["box"] for g in (out.get("guessed_words") or []) if g.get("box")])
     if echo:
         out["guessed_words"] = list(out.get("guessed_words") or []) + echo
@@ -1633,7 +1633,7 @@ def _copy_refused_by_ink(ev: Evidence, w: Dict[str, Any], mine: str, box: Sequen
 
 
 def _ink_echo_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]) -> List[Dict[str, Any]]:
-    """ROADMAP 2.588 round 3 (flag `OMR_WORD_INK_ECHO`, default OFF; the rule in `word_near_miss`'s module doc). A word READ on another
+    """ROADMAP 2.588 round 3 (flag `OMR_WORD_INK_ECHO`, default ON; the rule in `word_near_miss`'s module doc). A word READ on another
     staff of the system whose own ink GATHER found again on THIS staff, in THIS bar (`ink_echoes`, score >= `ECHO_MIN`), is that word,
     GUESSED (blue). NEVER where this staff READ a word at that place, never where a guess already stands there, never where two
     different read words fit (rule 8), never over blank paper or other ink (the score is the smaller of the two sides)."""

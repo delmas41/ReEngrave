@@ -49,7 +49,7 @@ def edits(a: str, b: str) -> int:
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------
-# ROADMAP 2.588 round 3 -- THE SAME PRINTED WORD, FOUND BY ITS INK. Flag `OMR_WORD_INK_ECHO`, default OFF (allow-list), one switch read
+# ROADMAP 2.588 round 3 -- THE SAME PRINTED WORD, FOUND BY ITS INK. Flag `OMR_WORD_INK_ECHO`, default ON since 2026-12-18 (deny-list), one switch read
 # in two stages: GATHER (`gather.gather_direction_words`) records on each READ word where its own ink stands again on the other staves of
 # its system (`ink_echoes`); ADJUDICATE (`adjudicators/text._ink_echo_words`) writes the word there, GUESSED (blue).
 #
@@ -86,7 +86,8 @@ ECHO_LINE_COL_SHARE = 0.9
 
 
 def echo_enabled() -> bool:
-    return os.environ.get(ECHO_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_WORD_INK_ECHO`, **default ON since 2026-12-18** (ROADMAP 2.588 round 3; dynamic words only; deny-list: only 0, false, no or off turns it off)."""
+    return os.environ.get(ECHO_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 #: 2.588 r3c. THE ECHO'S REACH, in one place. Sean's 2026-12-16 ruling ("dynamics and words stand up and down a system at one place")
