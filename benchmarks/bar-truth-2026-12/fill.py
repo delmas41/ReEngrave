@@ -891,7 +891,13 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
                 r_.set("color", col)
             meas.insert(list(meas).index(v1[0][1]) if v1 else 1, d)
             continue
-        d = ET.Element("direction", placement="above" if k.lower().split()[0] in WORDS_ABOVE else "below")
+        # "below:" before a word sets it under the staff where the page prints it there (Sean 2026-12-17, Litolff
+        # p9 bassi 262: "the word Bassi underneath it"), though the same word stands above elsewhere
+        forced_below = k.startswith(BELOW)
+        if forced_below:
+            k = k[len(BELOW):]
+        d = ET.Element("direction", placement="below" if forced_below else
+                       "above" if k.lower().split()[0] in WORDS_ABOVE else "below")
         dt = ET.SubElement(d, "direction-type")
         if k in DYNAMICS:
             dy = ET.SubElement(dt, "dynamics")
@@ -918,6 +924,8 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
 def is_word_below(k: str) -> bool:
     """A printed word drawn below the staff (cresc., dim., dolce, espr. ...): not a dynamic, fermata, trill, grace,
     rehearsal letter or one of the words printed above."""
+    if k.startswith(BELOW):
+        return True
     return bool(k) and k not in DYNAMICS and k not in ("fermata", "fermata2", "tr", "trill-line-start", "trill-line-stop") and not k.startswith(("rehearsal-", "grace-")) \
         and k.lower().split()[0] not in WORDS_ABOVE
 
@@ -926,7 +934,9 @@ def is_word_below(k: str) -> bool:
 # cadenza is free time so it has no specific meter")
 FREE_TIME = "free-time"
 
-WORDS_ABOVE = {"adagio.", "adagio", "ten.", "1.", "2.", "a2", "a 2", "pizz.", "pizz", "arco", "unis.", "div.", "solo", "tutti",
+BELOW = "below:"
+
+WORDS_ABOVE = {"adagio.", "adagio", "ten.", "arco.", "1.", "2.", "a2", "a 2", "pizz.", "pizz", "arco", "unis.", "div.", "solo", "tutti",
                "vcl.", "vc.", "basso", "basso.", "bassi", "bassi.", "cb."}
 
 

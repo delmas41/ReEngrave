@@ -313,7 +313,7 @@
 265: G4/8 Bn3/8 C4/8 D4/8
 266: Eb4/4 r/4  {cresc.@0}
 267: Ab3+F#4+C5/4 r/4
-268: G3+B4/4 r/4  {ff@0 fermata@1}
+268: G3+D4+Bn4+G5/4 r/4  {ff@0 fermata@1}
 269: R
 270: r/8 D4/8*3  {p@0}
 271: Bn3/2~
@@ -335,7 +335,7 @@
 273: G3/8 Ab3/8*3  {cresc.@0}
 
 [9 Cello]   # system 1, staff 9
-262: C3/4 r/4
+262: C3/4 r/4  {below:Bassi@0}
 263: Bn2/4 r/4
 264: C3/4 r/4
 265: G2/4 r/4
