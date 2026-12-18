@@ -203,10 +203,10 @@ LEDGER_OWNER_RATIO_MIN = 2.0
 LEDGER_OWNER_FLOOR = 0.15
 
 
-def _place_q() -> str:
-    """ROADMAP 2.593 r10: the head-place quantity a reader in `head_place_ink.INK_READERS` reads (the ink's with the flag ON)."""
+def _ink_place_on() -> bool:
+    """ROADMAP 2.593 r10: whether a reader in `head_place_ink.INK_READERS` reads the head\'s place from its ink (`Q.NOTEHEAD_STAFF_POSITION_INK`)."""
     from .. import head_place_ink as _hpi_seam
-    return _hpi_seam.place_q()
+    return _hpi_seam.enabled()
 
 
 def _ledger_owner_comparison(ev: Evidence, cand_keys: Sequence[Optional[str]]
@@ -2455,7 +2455,7 @@ def _local_position(ev: Evidence, head_row: Any) -> Optional[float]:
     """ROADMAP 2.260b r3: a head's staff position in half-steps from its own bar's top line, as the geometry reader measured it against the lines
     of THAT bar (`Q.NOTEHEAD_STAFF_POSITION.value`, float; the line-cut or ink-centre placement where one was made). Used to ask whether two
     heads stand at ONE position -- never to name a pitch (a far head's pitch stays its ledger reading, page-facts s1)."""
-    for p in ev.rows(_place_q(), subject=head_row.subject):
+    for p in (ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=head_row.subject) if _ink_place_on() else ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject)):
         if (p.detail or {}).get("rounded") is not None and isinstance(p.value, (int, float)):
             return float(p.value)
     return None
@@ -2474,7 +2474,7 @@ def _head_step(ev: Evidence, head_row: Any) -> Tuple[Optional[int], str]:
         if v.outcome is Outcome.DECIDED and v.value is not None:
             return int(v.value), "ledger"
         return None, "far_head_ledger_unread"
-    for p in ev.rows(_place_q(), subject=head_row.subject):
+    for p in (ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=head_row.subject) if _ink_place_on() else ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject)):
         r = (p.detail or {}).get("rounded")
         if r is None:
             continue
@@ -2488,7 +2488,7 @@ def _guessed_steps(ev: Evidence, head_row: Any) -> Optional[List[int]]:
     """ROADMAP 2.593 r5 (flag `OMR_HEAD_PLACE_FROM_INK`; the detail is filed only with it ON): the steps a head's place was GUESSED among
     (`head_place_candidates`: its own ink allowed more than one, or no reading passed and its ink bounds it), or None for a head whose place
     was read. A guessed head's first candidate is only its first guess: a decision about an arc at it holds only if EVERY candidate gives it."""
-    for p in ev.rows(_place_q(), subject=head_row.subject):
+    for p in (ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=head_row.subject) if _ink_place_on() else ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject)):
         hc = (p.detail or {}).get("head_place_candidates")
         if hc:
             return [int(v) for v in hc]
@@ -2524,7 +2524,7 @@ def one_end_contested(lk: str, rk: str, sa: int, sb: int, pa: Tuple[Any, Any], p
 def _position_detail(ev: Evidence, head_row: Any) -> Tuple[Optional[Dict[str, Any]], Any]:
     """ROADMAP 2.252 r6: the head's `Q.NOTEHEAD_STAFF_POSITION` (detail, value) -- its own readings, for
     `head_hole_position.contested_position`; `(None, None)` where there is none."""
-    for p in ev.rows(_place_q(), subject=head_row.subject):
+    for p in (ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=head_row.subject) if _ink_place_on() else ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject)):
         return dict(p.detail or {}), p.value
     return None, None
 
@@ -2550,7 +2550,7 @@ def _tall_end_step(ev: Evidence, row: Any, cy: float, h: float, end_y: float) ->
     step, src = _head_step(ev, row)
     if src != "geometry":
         return step, src
-    pr = next((p for p in ev.rows(_place_q(), subject=row.subject) if (p.detail or {}).get("rounded") is not None), None)
+    pr = next((p for p in (ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=row.subject) if _ink_place_on() else ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=row.subject)) if (p.detail or {}).get("rounded") is not None), None)
     half_page = _half_step_from_rows(ev.rows(Q.CELL_STAFF_SPACE, subject=row.subject.at(Kind.CELL)),
                                      ev.rows(Q.GLYPH_BOX, subject=row.subject), h)
     if pr is None or half_page is None or (pr.detail or {}).get("from_head_cut") is not None:
@@ -2583,7 +2583,7 @@ def _head_extent(ev: Evidence, heads: Any, usable: Any, avg_h: float,
     step, src = _head_step(ev, row)
     if src != "geometry":
         return None                       # a far head is read from its ledgers
-    pr = next((p for p in ev.rows(_place_q(), subject=row.subject)
+    pr = next((p for p in (ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=row.subject) if _ink_place_on() else ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=row.subject))
                if (p.detail or {}).get("rounded") is not None), None)
     if pr is None or (pr.detail or {}).get("from_head_cut") is not None:
         return None
@@ -3809,8 +3809,9 @@ def adjudicate_arc_kind(ev: Evidence) -> Ruling:
     #: the SAME order, so the two witnesses can never be reading different
     #: populations of one arc.
     geom = []
-    for row in ev.rows(_place_q(),
-                       scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+    for row in (ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK,
+                       scope=Scope.SELF_AND_DESCENDANTS, subject=cell) if _ink_place_on() else ev.rows(Q.NOTEHEAD_STAFF_POSITION,
+                       scope=Scope.SELF_AND_DESCENDANTS, subject=cell)):
         box = boxes.get(row.subject.to_key())
         if box is None:
             continue

@@ -2043,12 +2043,28 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
     `head_place_ink.INK_READERS`: the pitch and the tie/slur kind), and `Q.NOTEHEAD_STAFF_POSITION` is filed exactly as with the flag OFF."""
     from . import head_place_ink as _hpi
     if _hpi.enabled():
-        _notehead_positions(log, cells, local, detections, pws, place_on=True, q_pos=Q.NOTEHEAD_STAFF_POSITION_INK, file_other=False)
-    _notehead_positions(log, cells, local, detections, pws, place_on=False, q_pos=Q.NOTEHEAD_STAFF_POSITION, file_other=True)
+        _notehead_positions(log, cells, local, detections, pws, place_on=True, ink_pass=True, file_other=False)
+    _notehead_positions(log, cells, local, detections, pws, place_on=False, ink_pass=False, file_other=True)
+
+
+def _file_place(log: Log, ink_pass: bool, sub: Any, value: float, **kw: Any) -> None:
+    """2.593 r10: a head's place -- the ink's (`Q.NOTEHEAD_STAFF_POSITION_INK`) on the ink pass, else the one every other reader reads."""
+    if ink_pass:
+        log.observe(sub, Q.NOTEHEAD_STAFF_POSITION_INK, value, **kw)
+    else:
+        log.observe(sub, Q.NOTEHEAD_STAFF_POSITION, value, **kw)
+
+
+def _refuse_place(log: Log, ink_pass: bool, sub: Any, **kw: Any) -> None:
+    """2.593 r10: the place not read, on the pass it belongs to (see `_file_place`)."""
+    if ink_pass:
+        log.abstain(sub, Q.NOTEHEAD_STAFF_POSITION_INK, **kw)
+    else:
+        log.abstain(sub, Q.NOTEHEAD_STAFF_POSITION, **kw)
 
 
 def _notehead_positions(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]],
-                        pws: Any, place_on: bool, q_pos: str, file_other: bool) -> None:
+                        pws: Any, place_on: bool, ink_pass: bool, file_other: bool) -> None:
     """The notehead's fractional STAFF POSITION -- clef-free, and kept.
 
     ⚠️ THIS IS THE THESIS OF THE WHOLE ARCHITECTURE IN ONE FUNCTION.
@@ -2105,7 +2121,7 @@ def _notehead_positions(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[i
             continue
         grid = _cell_grid(c)
         if grid is None:
-            log.abstain(sub, q_pos,
+            _refuse_place(log, ink_pass, sub,
                         reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                         reason=ABSTAIN.NO_STAFF_GEOMETRY)
             # ⚠️ A ONE-LINE PERCUSSION CELL HAS NO POSITION AND STILL HAS A
@@ -2155,7 +2171,7 @@ def _notehead_positions(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[i
                 if stacked_on:
                     held[gi] = (g, pos_float, extra_p)
                     continue
-                log.observe(g, q_pos, pos_float, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
+                _file_place(log, ink_pass, g, pos_float, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                             residual=0.0, rounded=int(got["step"]), **extra_p)
                 continue
             if got is not None and (len(got.get("candidates") or ()) >= 2 or (got.get("bound") and got.get("candidates"))):
@@ -2171,7 +2187,7 @@ def _notehead_positions(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[i
                 if stacked_on:
                     held[gi] = (g, pos_float, extra_c)
                     continue
-                log.observe(g, q_pos, pos_float, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
+                _file_place(log, ink_pass, g, pos_float, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                             residual=0.0, rounded=first, **extra_c)
                 continue
             if got is None and place_on and -1.5 < box_pos < 9.5:
@@ -2182,7 +2198,7 @@ def _notehead_positions(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[i
                 # 2.593 r2: no reading of the ink fits (or one fits and another is unsure): the position is NOT read -- never the box centre.
                 # The abstention says how close it came (the best reading's signed margin, and every reading the ink did not rule out).
                 ab_extra = {"dot_ink_position": got["dot_ink_position"]} if got.get("dot_ink_position") is not None else {}
-                log.abstain(g, q_pos, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
+                _refuse_place(log, ink_pass, g, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                             reason=ABSTAIN.HEAD_PLACE_NO_READING, head_place_margin=got.get("margin"),
                             detector_position_float=round(float(box_pos), 3), **ab_extra)
                 continue
@@ -2262,13 +2278,13 @@ def _notehead_positions(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[i
                 # ROADMAP 2.516 round 4: the pair rule needs both heads of a stack decided before either is filed
                 held[gi] = (g, pos_float, extra)
                 continue
-            log.observe(g, q_pos, pos_float,
+            _file_place(log, ink_pass, g, pos_float,
                         reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                         residual=abs(pos_float - round(pos_float)),
                         rounded=int(round(pos_float)), **extra)
         if stacked_on:
             for _gi, (g, pos_float, extra) in sorted(_stacked_pair_resolve(held).items()):
-                log.observe(g, q_pos, pos_float,
+                _file_place(log, ink_pass, g, pos_float,
                             reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                             residual=abs(pos_float - round(pos_float)),
                             rounded=int(round(pos_float)), **extra)

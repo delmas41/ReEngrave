@@ -90,14 +90,14 @@ def enabled() -> bool:
 #: as it does with the flag OFF until a round of its own measures it by ink. A reader of `Q.NOTEHEAD_STAFF_POSITION_INK` must be named here
 #: (`tools/omr/tests/test_head_place_seam_2593.py` fails on any other).
 INK_READERS = (
-    "consequences.restate_pitch",                  # the pitch: step -> pitch, the guessed head's candidates
-    "consequences._stacked_upper_verdict",         # (part of restate_pitch: the candidates of a head two readings fit)
+    "consequences.restate_pitch",                  # the pitch: step -> pitch, a guessed head's candidates
     "export._tie_end_unsure",                      # a tie end whose head place is unsure
-    "export._head_place_refusals",                 # the head whose ink gave no reading: its pitch is unread
     "ownership._local_position", "ownership._head_step", "ownership._guessed_steps", "ownership._position_detail",
     "ownership._tall_end_step", "ownership._head_extent",  # the tie/slur kind: same step at both ends (`adjudicate_arc_kind`, `_page_binding`)
     "ownership.adjudicate_arc_kind",
 )
+#: handed an ink row (or its abstention) by a reader above, never reading the place themselves
+INK_DETAIL_READERS = ("consequences._stacked_upper_verdict", "export._head_place_refusals")
 
 
 def place_q() -> str:

@@ -113,10 +113,10 @@ RELOCATE_AT_EXPORT_ENV = "OMR_RELOCATE_AT_EXPORT"
 RELOCATE_COLLISION_SPACES = 0.75
 
 
-def _place_q() -> str:
-    """ROADMAP 2.593 r10: the head-place quantity a reader in `head_place_ink.INK_READERS` reads (the ink's with the flag ON)."""
+def _ink_place_on() -> bool:
+    """ROADMAP 2.593 r10: whether a reader in `head_place_ink.INK_READERS` reads the head\'s place from its ink (`Q.NOTEHEAD_STAFF_POSITION_INK`)."""
     from . import head_place_ink as _hpi_seam
-    return _hpi_seam.place_q()
+    return _hpi_seam.enabled()
 
 
 def relocate_at_export_enabled() -> bool:
@@ -4730,7 +4730,7 @@ def _tie_end_unsure(rec: Record, start: str, stop: str) -> List[Dict[str, Any]]:
         if v is not None and (v.get("outcome") != "decided" or v.get("value") is None):
             out.append({"end": end, "why": "far_head_ledger_unread"})
             continue
-        rows = rec.obs(_place_q(), end)
+        rows = (rec.obs(Q.NOTEHEAD_STAFF_POSITION_INK, end) if _ink_place_on() else rec.obs(Q.NOTEHEAD_STAFF_POSITION, end))
         if rows:
             c = _hhp.contested_position(rows[-1].get("detail"), rows[-1].get("value"))
             if c is not None:
@@ -4750,7 +4750,7 @@ def _head_place_refusals(rec: Record) -> Dict[str, Dict[str, Any]]:
     if idx is None:
         idx = {}
         for a in rec.abstentions or ():
-            if a.get("quantity") == _place_q() and a.get("reason") == "head_place_no_reading":
+            if a.get("quantity") == (Q.NOTEHEAD_STAFF_POSITION_INK if _ink_place_on() else Q.NOTEHEAD_STAFF_POSITION) and a.get("reason") == "head_place_no_reading":
                 idx[str(a.get("subject"))] = a.get("detail") or {}
         rec.__dict__["_head_place_refusals"] = idx
     return idx
