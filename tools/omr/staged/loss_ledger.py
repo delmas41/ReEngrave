@@ -57,6 +57,10 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 from . import bar_truth as BT
 
+#: An instrument, not a consumer: it names detail keys of the saved read to REPORT them, never to decide (wiring.py: a derived check
+#: naming a key does not close its gap).
+DERIVED_CHECK = True
+
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 BASELINES = pathlib.Path("/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/sample-baselines")
 PUBLISHER = {"litolff": "Litolff", "brahms": "Breitkopf"}
@@ -1090,51 +1094,52 @@ def accidental_fate(ctx: Ctx, it: dict, h: dict, b: Optional[Box], place: Tuple[
         return fate(WRONG, (acc or {}).get("decider") or v.get("decider"), "a sign bound here, read as %s" % lean_det(v).get("alteration"),
                     v.get("margin"), how=how + "; the sign %s is bound to it (%s) and read as %s" % (v["subject"], v.get("reason"),
                     lean_det(v).get("alteration")), sign=v["subject"], **ev)
-    nsp = ctx.rec.LO.get((rg, "notehead_staff_position"))
-    hpos = nsp[0].get("value") if nsp else None
     st = ctx.geo.step(it["page"]) or 8.0
     sp = 2 * st
     bx = h.get("box") or (b.box if b else None)
-    signs = []
-    for o in ctx.rec.lean_in(place, "accidental_staff_position"):
-        if o.get("row") != "observation" or str(lean_det(o).get("detector_class") or "").startswith("key"):
-            continue
-        if hpos is not None and isinstance(o.get("value"), (int, float)) and abs(o["value"] - hpos) > 1.0:
-            continue
-        sb = ctx.rec.by_subject.get(o["subject"])
-        if sb is not None and bx and not (bx[0] - 3.0 * sp <= sb.cx <= bx[0] + 0.3 * sp):
-            continue
-        ao = ctx.rec.standing(o["subject"], "accidental_owner")
-        if ao and ao["outcome"] != "decided" and ao["reason"] == "is_a_key_signature_marker":
-            continue
-        signs.append((0 if sb is not None else 1, abs(o["value"] - hpos) if hpos is not None and isinstance(o.get("value"), (int, float)) else 9,
-                      o["subject"], o, ao))
-    signs.sort(key=lambda t: t[:3])
-    ev = dict(ev, head_position=hpos)
-    if signs:
-        _b, _d, sg, o, ao = signs[0]
-        ev["sign"], ev["sign_read_by"] = sg, o.get("reader")
-        nn = ctx.rec.standing(sg, "accidental_is_not_an_accidental")
-        if nn and nn["outcome"] == "decided" and nn["value"] in (True, "True"):
-            return fate(REFUSED, nn["decider"], "sign read, refused: %s" % nn["reason"], nn["margin"], how=how + "; its sign refused", **ev)
-        if ao and ao["outcome"] == "decided":
-            return fate(WRONG, ao["decider"], "sign read, bound to another note", ao["margin"], how=how + "; its sign bound to %s (%s)"
-                        % (ao.get("raw"), ao["reason"]), bound_to=ao.get("raw"), **ev)
-        if ao and ao["reason"] == "owned_by_another_staff":
-            return fate(OTHER_STAFF, ao["decider"], "sign read, given to another staff", ao["margin"], how=how + "; its sign given to %s"
-                        % ao.get("owner"), **ev)
-        if ao:
-            return fate(OPEN, ao["decider"], "sign read, owner left open: %s" % ao["reason"], ao["margin"], how=how + "; its sign's note left open", **ev)
-        return fate(BOXED_LATER, o.get("reader"), "sign read, no owner verdict", how=how + "; its sign read, nothing bound it", **ev)
+    # a boxed sign is placed by its page box (the head's and the sign's staff positions are filed in different frames, so they are never
+    # compared); box centres cannot tell this note's sign from a stacked neighbour's a step away (2.599 r2), which the reason says
     if bx:
         cy = (bx[1] + bx[3]) / 2
+        boxed = [a for a in ctx.rec.boxes.get(it["page"], []) if a.cat == "accidental" and not a.cls.startswith("key")
+                 and bx[0] - 3.0 * sp <= a.cx <= bx[0] + 0.3 * sp and abs(a.cy - cy) <= 1.0 * st and (a.system, a.staff) == place[1:3]]
+        boxed.sort(key=lambda a: (abs(a.cy - cy), bx[0] - a.cx, a.subject))
+        if boxed:
+            a = boxed[0]
+            sg = a.subject
+            ev = dict(ev, sign=sg, sign_cls=a.cls)
+            nn, ao = ctx.rec.standing(sg, "accidental_is_not_an_accidental"), ctx.rec.standing(sg, "accidental_owner")
+            if nn and nn["outcome"] == "decided" and nn["value"] in (True, "True"):
+                return fate(REFUSED, nn["decider"], "sign box refused: %s" % nn["reason"], nn["margin"], how=how + "; its sign box %s refused" % a.cls, **ev)
+            if ao and ao["outcome"] == "decided":
+                return fate(WRONG, ao["decider"], "a sign box within a step, bound to another note", ao["margin"], how=how + "; the sign box %s "
+                            "beside it is bound to %s (%s): another note's sign a step away, or this one's taken" % (a.cls, ao.get("raw"), ao["reason"]),
+                            bound_to=ao.get("raw"), **ev)
+            if ao and ao["reason"] == "owned_by_another_staff":
+                return fate(OTHER_STAFF, ao["decider"], "sign box given to another staff", ao["margin"], how=how + "; its sign box given to %s"
+                            % ao.get("owner"), **ev)
+            if ao:
+                return fate(OPEN, ao["decider"], "sign box, owner left open: %s" % ao["reason"], ao["margin"], how=how + "; its sign's note left open", **ev)
+            if not ctx.rec.LO.get((sg, "accidental_staff_position")):
+                return fate(BOXED_LATER, a.reader, "sign box, its height never read", how=how + "; a %s box beside it, no staff position filed for it"
+                            % a.cls, **ev)
+            return fate(BOXED_LATER, a.reader, "sign box read, no owner verdict", how=how + "; its sign box read, nothing bound it", **ev)
         heads = [a for a in ctx.rec.boxes.get(it["page"], []) if is_head(a) and a.subject != rg and bx[0] - 2.5 * sp <= a.cx < bx[0]
                  and abs(a.cy - cy) <= 1.0 * st and (a.system, a.staff, a.cell) == place[1:]]
         if heads:
             a = heads[0]
             return fate(OTHER_KIND, a.reader, "no sign read; its place boxed as a head (%s)" % a.cls, how=how + "; a head box %s stands where its "
                         "sign is" % a.cls, sign_place_box=a.subject, **ev)
-    return fate(NEVER, "detector + page_accidental_ink", "no sign read before the note", how=how + "; no sign read at its height in its bar", **ev)
+    # a sign read from its own ink has no page box saved: matched to its bar and staff only
+    ink = [o for o in ctx.rec.lean_in(place, "accidental_staff_position") if o.get("row") == "observation" and o["subject"] not in ctx.rec.by_subject]
+    loose = [(o, ctx.rec.standing(o["subject"], "accidental_owner")) for o in ink]
+    loose = [(o, ao) for o, ao in loose if not (ao and ao["outcome"] == "decided")]
+    if loose:
+        o, ao = loose[0]
+        return fate(OPEN, (ao or {}).get("decider") or o.get("reader"), "an ink-read sign in its bar, not given to a note: %s"
+                    % ((ao or {}).get("reason") or "no owner verdict"), (ao or {}).get("margin"), how=how + "; bar only (its place is not saved)",
+                    sign=o["subject"], match_by="bar only", **ev)
+    return fate(NEVER, "detector + page_accidental_ink", "no sign read before the note", how=how + "; no sign box at its height, no unbound sign read in its bar", **ev)
 
 
 def unboxed_rest_at(ctx: Ctx, place: Tuple[int, int, int, int], x: Optional[float], sp: float) -> Optional[str]:
@@ -1210,16 +1215,28 @@ def mark_reads(ctx: Ctx, k: str, it: dict, place: Tuple[int, int, int, int], nea
                         how=how + "; its %s box, the bar's dynamic %s" % (b.cls, dv["reason"]), box=b.subject, **ev)
         if not unread:
             return fate(WRONG, dv["decider"], "the bar's dynamic read %s (%s)" % (short(dv.get("raw"), 30), dv["reason"]), dv["margin"], how=how, **ev)
+        if near:        # its letters boxed only beside the neighbouring staff: read for that staff's bar?
+            nb = near[0]
+            dvn = ctx.rec.standing("cell/%d/%d/%d/%d" % (place[0], place[1], nb.staff, place[3]), "dynamic")
+            if dvn and dvn["outcome"] == "decided" and dvn.get("raw"):
+                return fate(OTHER_STAFF, dvn["decider"], "its letters read for the neighbouring staff's bar", dvn["margin"],
+                            how=how + "; the %s box by the neighbouring staff, read there as %s; its own bar read %s" % (
+                                nb.cls, short(dvn.get("raw"), 30), short(dv.get("raw"), 30)), box=nb.subject, **ev)
         return None
     if k in ("word", "rehearsal"):
-        reads = [o for o in ctx.rec.lean_in(place, "direction_word", staff_any=True)]
+        allr = ctx.rec.lean_in(place, "direction_word", staff_any=True)
+        # its own staff first, then the staff above or below (a word between two staves is filed on one of them)
+        reads = [o for o in allr if place_of(o["subject"])[2] == place[2]] or [o for o in allr if abs(place_of(o["subject"])[2] - place[2]) == 1]
         got = [o for o in reads if o.get("row") == "observation"]
         miss = [o for o in reads if o.get("row") == "abstention"]
         dv = ctx.rec.standing(cell, "direction")
         if not unread:
-            o = got[0] if got else None
-            return fate(KEPT if it.get("truth") in ("none", None, "") else WRONG, (o or {}).get("reader") or "text reader",
-                        "read %r (%s)" % (short((o or {}).get("value"), 30), lean_det(o).get("category")) if o else "no word read in its bar", how=how, **ev)
+            # the word written: read on its staff, the next one, or anywhere in its bar (a tempo word is printed once for the system)
+            o = (got or [x for x in allr if x.get("row") == "observation"] or [None])[0]
+            if o is None:
+                return None
+            return fate(KEPT if it.get("truth") in ("none", None, "") else WRONG, o.get("reader") or "text reader",
+                        "read %r (%s)" % (short(o.get("value"), 30), lean_det(o).get("category")), how=how, read_on=o["subject"], **ev)
         if got:
             o = got[0]
             held = (dv or {}).get("detail", {}).get("held_back") if dv else None
@@ -1229,7 +1246,7 @@ def mark_reads(ctx: Ctx, k: str, it: dict, place: Tuple[int, int, int, int], nea
             return fate(NOT_WRITTEN, "export", "a word read, not written", how=how + "; read %r" % o.get("value"), **ev)
         if miss:
             o = miss[0]
-            return fate(NEVER, o.get("reader") or "text reader", "word ink seen, read nothing: %s" % o.get("reason"), how=how, **ev)
+            return fate(NEVER, o.get("reader") or "text reader", "the text reader read nothing there: %s" % o.get("reason"), how=how, **ev)
         return fate(NEVER, "text reader", "no word read in its bar", how=how + "; the text readers filed nothing in its bar", **ev)
     if k == "hairpin":
         def on_staff(o: dict) -> bool:
@@ -1249,7 +1266,10 @@ def mark_reads(ctx: Ctx, k: str, it: dict, place: Tuple[int, int, int, int], nea
             return None
         if cv["outcome"] != "decided":
             return fate(OPEN, cv["decider"], "the staff's clef left open: %s" % cv["reason"], cv["margin"], how=how, **ev)
-        return fate(NEVER if unread else WRONG, cv["decider"], "the staff's clef read %s (%s)" % (cv["value"], cv["reason"]), cv["margin"], how=how, **ev)
+        if unread:
+            return fate(NEVER, "page clef reader", "no clef change read in its bar", how=how + "; the staff's clef read %s (%s)" % (cv["value"], cv["reason"]),
+                        **ev)
+        return fate(WRONG, cv["decider"], "the staff's clef read %s (%s)" % (cv["value"], cv["reason"]), cv["margin"], how=how, **ev)
     if k in ("fermata", "staccato") and near:
         b = near[0]
         q = "fermata_owner" if k == "fermata" else "dot_role"
