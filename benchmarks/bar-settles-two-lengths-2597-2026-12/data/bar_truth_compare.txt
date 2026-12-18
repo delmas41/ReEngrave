@@ -1,0 +1,54 @@
+== one litolff p2
+  pitch          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   1 (in a marked bar 1)
+  value          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   1 (in a marked bar 1)
+  rest           right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  extra          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  BAR TRUTH CHECK (litolff): right->wrong 0, unwritten->wrong 0 on page(s) 2; NOT SEEN: page(s) 3
+== one litolff p3
+  pitch          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  value          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  rest           right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  extra          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  BAR TRUTH CHECK (litolff): right->wrong 0, unwritten->wrong 0 on page(s) 3; NOT SEEN: page(s) 2
+== one brahms p1
+  pitch          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  value          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  rest           right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  extra          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  BAR TRUTH CHECK (brahms): right->wrong 0, unwritten->wrong 0 on page(s) 1
+== two litolff p2
+  pitch          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  value          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  rest           right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  extra          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  BAR TRUTH CHECK (litolff): right->wrong 0, unwritten->wrong 0 on page(s) 2; NOT SEEN: page(s) 3
+== two litolff p3
+  pitch          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  value          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  rest           right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  extra          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  BAR TRUTH CHECK (litolff): right->wrong 0, unwritten->wrong 0 on page(s) 3; NOT SEEN: page(s) 2
+== two brahms p1
+  pitch          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  value          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  rest           right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  extra          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  BAR TRUTH CHECK (brahms): right->wrong 0, unwritten->wrong 0 on page(s) 1
+== both litolff p2
+  pitch          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   1 (in a marked bar 1)
+  value          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   1 (in a marked bar 1)
+  rest           right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  extra          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  BAR TRUTH CHECK (litolff): right->wrong 0, unwritten->wrong 0 on page(s) 2; NOT SEEN: page(s) 3
+== both litolff p3
+  pitch          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  value          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  rest           right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  extra          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  BAR TRUTH CHECK (litolff): right->wrong 0, unwritten->wrong 0 on page(s) 3; NOT SEEN: page(s) 2
+== both brahms p1
+  pitch          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  value          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  rest           right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  extra          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  BAR TRUTH CHECK (brahms): right->wrong 0, unwritten->wrong 0 on page(s) 1

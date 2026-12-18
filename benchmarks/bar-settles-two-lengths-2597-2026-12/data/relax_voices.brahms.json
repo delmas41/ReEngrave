@@ -1,0 +1,353 @@
+[
+ {
+  "subject": "glyph/0/0/10/1/16",
+  "bar": [
+   0,
+   0,
+   10,
+   1
+  ],
+  "decider": "adjudicate_duration",
+  "reason": "beams_ambiguous",
+  "cands": [
+   [
+    1.0,
+    0,
+    0
+   ],
+   [
+    0.5,
+    0,
+    1
+   ]
+  ],
+  "head_stem": [
+   "narrowed",
+   "two_stems"
+  ],
+  "head": "noteheadBlackOnLine",
+  "decline": "nothing_narrowed",
+  "basis_why": null,
+  "plan": null
+ },
+ {
+  "subject": "glyph/0/0/12/1/15",
+  "bar": [
+   0,
+   0,
+   12,
+   1
+  ],
+  "decider": "adjudicate_duration",
+  "reason": "beams_ambiguous",
+  "cands": [
+   [
+    1.0,
+    0,
+    0
+   ],
+   [
+    0.5,
+    0,
+    1
+   ]
+  ],
+  "head_stem": [
+   "decided",
+   "one_stem"
+  ],
+  "head": "noteheadBlackOnLine",
+  "decline": "event_mixes_decided_and_narrowed",
+  "basis_why": null,
+  "plan": null
+ },
+ {
+  "subject": "glyph/1/0/0/0/61",
+  "bar": [
+   1,
+   0,
+   0,
+   0
+  ],
+  "decider": "adjudicate_duration",
+  "reason": "beams_ambiguous",
+  "cands": [
+   [
+    1.0,
+    0,
+    0
+   ],
+   [
+    0.5,
+    0,
+    1
+   ]
+  ],
+  "head_stem": [
+   "abstained",
+   "no_stem"
+  ],
+  "head": "noteheadBlackOnLine",
+  "decline": "nothing_narrowed",
+  "basis_why": null,
+  "plan": null
+ },
+ {
+  "subject": "glyph/1/0/0/1/26",
+  "bar": [
+   1,
+   0,
+   0,
+   1
+  ],
+  "decider": "adjudicate_duration",
+  "reason": "beams_ambiguous",
+  "cands": [
+   [
+    1.0,
+    0,
+    0
+   ],
+   [
+    0.5,
+    0,
+    1
+   ]
+  ],
+  "head_stem": [
+   "decided",
+   "one_stem"
+  ],
+  "head": "noteheadBlackInSpace",
+  "decline": "a_box_of_the_bar_was_refused",
+  "basis_why": null,
+  "plan": null
+ },
+ {
+  "subject": "glyph/1/0/0/4/35",
+  "bar": [
+   1,
+   0,
+   0,
+   4
+  ],
+  "decider": "adjudicate_duration",
+  "reason": "whole_class_filled_on_a_stem",
+  "cands": [
+   [
+    1.0,
+    0,
+    0
+   ],
+   [
+    2.0,
+    0,
+    0
+   ]
+  ],
+  "head_stem": [
+   "decided",
+   "stem_by_one_per_head"
+  ],
+  "head": "noteheadWholeOnLine",
+  "decline": "event_mixes_decided_and_narrowed",
+  "basis_why": null,
+  "plan": null
+ },
+ {
+  "subject": "glyph/1/0/1/1/6",
+  "bar": [
+   1,
+   0,
+   1,
+   1
+  ],
+  "decider": "adjudicate_duration",
+  "reason": "flags_disagree",
+  "cands": [
+   [
+    0.5,
+    0,
+    1
+   ],
+   [
+    0.25,
+    0,
+    2
+   ]
+  ],
+  "head_stem": [
+   "decided",
+   "one_stem"
+  ],
+  "head": "noteheadBlackInSpace",
+  "decline": "a_box_of_the_bar_was_refused",
+  "basis_why": null,
+  "plan": null
+ },
+ {
+  "subject": "glyph/1/0/1/1/12",
+  "bar": [
+   1,
+   0,
+   1,
+   1
+  ],
+  "decider": "adjudicate_duration",
+  "reason": "flags_disagree",
+  "cands": [
+   [
+    0.5,
+    0,
+    1
+   ],
+   [
+    0.25,
+    0,
+    2
+   ]
+  ],
+  "head_stem": [
+   "decided",
+   "one_stem"
+  ],
+  "head": "noteheadBlackOnLine",
+  "decline": "a_box_of_the_bar_was_refused",
+  "basis_why": null,
+  "plan": null
+ },
+ {
+  "subject": "glyph/1/0/4/1/21",
+  "bar": [
+   1,
+   0,
+   4,
+   1
+  ],
+  "decider": "adjudicate_duration",
+  "reason": "head_fill_from_ink",
+  "cands": [
+   [
+    2.0,
+    0,
+    0
+   ],
+   [
+    1.0,
+    0,
+    0
+   ],
+   [
+    4.0,
+    0,
+    0
+   ]
+  ],
+  "head_stem": [
+   "abstained",
+   "no_stem"
+  ],
+  "head": "noteheadBlackInSpace",
+  "decline": "a_box_of_the_bar_was_refused",
+  "basis_why": null,
+  "plan": null
+ },
+ {
+  "subject": "glyph/1/0/8/0/13",
+  "bar": [
+   1,
+   0,
+   8,
+   0
+  ],
+  "decider": "adjudicate_duration",
+  "reason": "beams_ambiguous",
+  "cands": [
+   [
+    1.0,
+    0,
+    0
+   ],
+   [
+    0.5,
+    0,
+    1
+   ]
+  ],
+  "head_stem": [
+   "decided",
+   "one_stem"
+  ],
+  "head": "noteheadBlackInSpace",
+  "decline": "a_box_of_the_bar_was_refused",
+  "basis_why": null,
+  "plan": null
+ },
+ {
+  "subject": "glyph/1/0/10/4/11",
+  "bar": [
+   1,
+   0,
+   10,
+   4
+  ],
+  "decider": "adjudicate_duration",
+  "reason": "flags_disagree",
+  "cands": [
+   [
+    0.5,
+    0,
+    1
+   ],
+   [
+    0.25,
+    0,
+    2
+   ]
+  ],
+  "head_stem": [
+   "decided",
+   "stem_by_head_ink"
+  ],
+  "head": "noteheadBlackInSpace",
+  "decline": "a_box_of_the_bar_was_refused",
+  "basis_why": null,
+  "plan": null
+ },
+ {
+  "subject": "glyph/1/1/2/2/15",
+  "bar": [
+   1,
+   1,
+   2,
+   2
+  ],
+  "decider": "adjudicate_duration",
+  "reason": "head_fill_from_ink",
+  "cands": [
+   [
+    2.0,
+    0,
+    0
+   ],
+   [
+    1.0,
+    0,
+    0
+   ],
+   [
+    4.0,
+    0,
+    0
+   ]
+  ],
+  "head_stem": [
+   "abstained",
+   "no_stem"
+  ],
+  "head": "noteheadBlackInSpace",
+  "decline": "nothing_narrowed",
+  "basis_why": null,
+  "plan": null
+ }
+]
