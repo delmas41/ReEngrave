@@ -2116,47 +2116,51 @@
  },
  "reasons": {
   "2": {
-   "filled_natural:held": 12,
-   "filled_natural:height": 7,
-   "filled_natural:not_staggered": 39,
-   "filled_natural:width": 5,
-   "filled_natural:wide_bottom": 1,
+   "filled_natural:held": 185,
+   "filled_natural:height": 108,
+   "filled_natural:width": 256,
+   "filled_natural:ink_above_not_left_of_ink_below": 39,
+   "filled_natural:bottom_not_one_thin_upright": 2,
    "filled_natural": 2
   },
   "4": {
-   "filled_natural:held": 19,
-   "filled_natural:width": 20,
-   "filled_natural:not_staggered": 37,
-   "filled_natural:height": 5,
-   "filled_natural:wide_bottom": 1,
+   "filled_natural:held": 227,
+   "filled_natural:width": 323,
+   "filled_natural:height": 79,
+   "filled_natural:ink_above_not_left_of_ink_below": 38,
+   "filled_natural:bottom_not_one_thin_upright": 2,
+   "filled_natural:top_not_one_thin_upright": 1,
    "filled_natural": 6
   },
   "6": {
-   "filled_natural:width": 11,
-   "filled_natural:held": 37,
-   "filled_natural:not_staggered": 30,
-   "filled_natural:height": 5,
+   "filled_natural:height": 90,
+   "filled_natural:held": 267,
+   "filled_natural:width": 269,
+   "filled_natural:ink_above_not_left_of_ink_below": 30,
    "filled_natural:note_not_at_its_height": 2,
    "filled_natural": 11
   },
   "8": {
-   "filled_natural:held": 4,
+   "filled_natural:held": 291,
+   "filled_natural:width": 259,
+   "filled_natural:height": 67,
    "filled_natural:note_not_at_its_height": 2,
-   "filled_natural:width": 1,
+   "filled_natural:bottom_not_one_thin_upright": 1,
    "filled_natural": 9
   },
   "9": {
-   "filled_natural:not_staggered": 18,
-   "filled_natural:held": 6,
-   "filled_natural:height": 1,
+   "filled_natural:held": 139,
+   "filled_natural:width": 226,
+   "filled_natural:height": 47,
+   "filled_natural:ink_above_not_left_of_ink_below": 18,
    "filled_natural": 3
   },
   "10": {
-   "filled_natural:wide_top": 1,
-   "filled_natural:not_staggered": 25,
-   "filled_natural:held": 10,
-   "filled_natural:width": 15,
-   "filled_natural:height": 4,
+   "filled_natural:held": 229,
+   "filled_natural:top_not_one_thin_upright": 1,
+   "filled_natural:height": 120,
+   "filled_natural:width": 228,
+   "filled_natural:ink_above_not_left_of_ink_below": 25,
    "filled_natural": 5
   }
  }

@@ -1,6 +1,7 @@
-"""ROADMAP 2.599 (switch `OMR_ACCIDENTAL_FILLED_NATURAL`, default OFF; `staged/page_accidental_ink.filled_naturals`): a natural filled in to one
-block -- the plate's ink fills the natural's box, so the stroke map cuts it into a top stub, a body and a bottom stub -- is read as a natural and
-given to the note it stands before, at its own height.
+"""ROADMAP 2.599 (switch `OMR_ACCIDENTAL_FILLED_NATURAL`, default OFF; `staged/page_accidental_ink.filled_naturals`). Sean 2026-12-17: a natural is a
+squared box with ink standing up on its left and hanging down on its right; its window may be open or filled; it is never rounded like a notehead. Read
+where no reader has it and given to the note it stands before, at its own height. The cases here are filled in (the stroke map cuts the block into a top
+stub, a body and a bottom stub); round 2 found no open-window natural on the six pages that this rule reads and no reader has.
 
 Every control is the REAL page strokes and ink masks around a mark Sean's bar truth names (CLAUDE rule 7), cut from the 2026-12-16 night record's
 pages (`data_accidental_filled_natural.npz`, cut by benchmarks/accidental-reaches-its-note-2599-2026-12/scripts/replay_filled.py): three naturals
@@ -71,8 +72,10 @@ def test_switch_default_off():
     ("lit_p6_bassoon153_filled_natural", (1769.1, 851.4, 1793.2, 874.4)),
     ("lit_p6_viola162_filled_natural", (1263.2, 3339.6, 1285.9, 3360.7)),
     ("lit_p6_cello152_filled_natural", (1628.5, 1613.8, 1652.1, 1636.9)),
+    # Sean 2026-12-17, asked of this very mark: "a Nat" (his bar file for Viola bar 152 still says Ab3, a slip until the truth session rebuilds it)
+    ("lit_p6_viola152_filled_natural", (1629.0, 1481.0, 1652.0, 1505.0)),
 ])
-def test_lost_filled_natural_is_read_and_given_to_its_note(name, head):
+def test_squared_box_ink_up_left_down_right_is_a_natural_given_to_its_note(name, head):
     *_, off, _ = read(name, False)
     assert not filled(off)                                                     # fails with the switch off
     meta, heads, on, why = read(name, True)
@@ -93,13 +96,13 @@ def test_kept_natural_unchanged(name):
 
 
 @pytest.mark.parametrize("name,why", [
-    ("lit_p6_never_0_quarter_rest", "filled_natural:not_staggered"),
+    ("lit_p6_never_0_quarter_rest", "filled_natural:ink_above_not_left_of_ink_below"),
     ("lit_p6_never_24_stem_and_flag", None),
     ("lit_p6_never_5_stem_between_heads", None),
     ("lit_p6_never_37_fused_signs_no_note_at_its_height", None),
     ("lit_p2_oboes21_natural_held_by_barline", "filled_natural:held"),
 ])
-def test_never(name, why):
+def test_never_a_natural(name, why):
     *_, off, _ = read(name, False)
     meta, heads, on, reasons = read(name, True)
     assert not filled(on)

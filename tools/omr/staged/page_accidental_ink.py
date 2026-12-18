@@ -200,10 +200,12 @@ FILLED_END_ROWS_FRAC = 0.12
 FILLED_END_W_MAX_FRAC = 0.6
 #: the natural's stagger: the bottom end's ink centre stands right of the top end's by at least this share of the block's width
 FILLED_STAGGER_MIN_FRAC = 0.25
-#: a blob taller than this many times its width is not a notehead's ink (an oval head lies on its side; the convention, with room for a tilted oval)
-FILLED_HEAD_TALL_MAX = 1.5
 #: the note's height: the head's ink centre stands within this many spaces of the block's centre (its own line or space; one step is half a space)
 FILLED_HEAD_DY_MAX_SP = 0.35
+#: round 2 (Sean 2026-12-17: the window "may or may not" be filled): a natural's own pieces the stroke map may cut out -- its two bars, each no longer than
+#: this share of the page's natural width, and its two uprights, each no longer than the page's natural is tall (`FILLED_H_MAX_FRAC`); a longer horizontal
+#: is a staff line's or a beam's, a longer upright a stem
+FILLED_BAR_MAX_FRAC = 1.6
 
 
 def filled_natural_enabled() -> bool:
@@ -791,16 +793,18 @@ def block_ends(ink: Any) -> Optional[Dict[str, float]]:
 
 
 def natural_ends_why(e: Optional[Dict[str, float]]) -> Optional[str]:
-    """None where a block's ends are a natural's two staggered uprights (`block_ends`), else why not: `no_ends`, `wide_top` / `wide_bottom` (a head, a bowl,
-    a sharp's two uprights), `not_staggered` (the bottom end not right of the top one). Pure."""
+    """Sean 2026-12-17: "some sort of rectangular box with an ink on the left side above and the right side below is a natural sign". None where the box's
+    ink stands up past it on the LEFT and hangs down past it on the RIGHT (`block_ends`: a thin end at the top, a thin end at the bottom, the bottom one right
+    of the top one), else why not, in those words: `no_ink_above_or_below`, `top_not_one_thin_upright` / `bottom_not_one_thin_upright` (a head, a bowl, a
+    sharp's two uprights), `ink_above_not_left_of_ink_below` (a quarter rest, a stem: the ends do not stagger the natural's way). Pure."""
     if not e:
-        return "no_ends"
+        return "no_ink_above_or_below"
     if e["top_w"] > FILLED_END_W_MAX_FRAC:
-        return "wide_top"
+        return "top_not_one_thin_upright"
     if e["bot_w"] > FILLED_END_W_MAX_FRAC:
-        return "wide_bottom"
+        return "bottom_not_one_thin_upright"
     if e["bot_c"] - e["top_c"] < FILLED_STAGGER_MIN_FRAC:
-        return "not_staggered"
+        return "ink_above_not_left_of_ink_below"
     return None
 
 
@@ -834,16 +838,16 @@ def head_ink_centre_y(strokes: Sequence[Any], masks: Sequence[Any], scale: float
     return None if lo is None else (lo + hi) / 2.0
 
 
-def head_shaped(s: Any, heads: Sequence[Head]) -> bool:
-    """ROADMAP 2.599: is a blob `real_head_strokes` holds a HEAD's ink for the filled-natural finder? Yes where a confident notehead box holds it (the detector
-    read a head there), or where its ink is no taller than `FILLED_HEAD_TALL_MAX` times its width: a notehead is an oval lying on its side (engraving
-    convention). The solid-blob rule alone (`SOLID_HEAD_AREA_SP2` / `SOLID_HEAD_FILL`) does not look at shape; a natural's filled body is a solid blob
-    about three times taller than wide, and is not a head. Pure."""
+def head_shaped(s: Any, heads: Sequence[Head], sp: Optional[float] = None) -> bool:
+    """ROADMAP 2.599, the other side of Sean's natural rule (2026-12-17: a natural "is not rounded like a notehead"): ink that is squared and upright, with
+    ink standing up at its left and hanging down at its right, is never a notehead; a notehead is rounded, an oval lying on its side. The solid-blob head rule
+    (`real_head_strokes`) reads area and fill, not shape, so a natural's filled body is held there as a head's ink. For the natural reader such a blob stays a
+    head's where a confident notehead box holds it (the detector read a head there: True); anywhere else (False) it is freed ONLY as a member of a whole piece of
+    ink that `filled_naturals` reads as a natural -- the shape test is the whole piece's (squared, the page's natural size, a thin end up at its left and a
+    thin end down at its right, a note at its height to its right), never the blob's alone: a head the stroke map cut at its stem, or with a ledger fused to it,
+    is as tall and narrow as a natural's body cut at the staff lines (round 2, both sides). `sp` is unused (kept for the callers). Pure."""
     sb = _box(s)
-    if any(h.conf >= REAL_HEAD_CONF and share_inside(sb, h.box) >= BOXED_SHARE_MIN for h in heads):
-        return True
-    return (sb[3] - sb[1]) <= FILLED_HEAD_TALL_MAX * max(1e-9, sb[2] - sb[0])
-
+    return any(h.conf >= REAL_HEAD_CONF and share_inside(sb, h.box) >= BOXED_SHARE_MIN for h in heads)
 
 def head_ink_staff(strokes: Sequence[Any], masks: Sequence[Any], scale: float, head: Head, stroke_staff: Sequence[Optional[Tuple[int, int]]],
                    exclude: Sequence[int] = ()) -> Optional[Tuple[int, int]]:
@@ -918,8 +922,10 @@ def filled_naturals(strokes: Sequence[Any], sp: float, heads: Sequence[Head], bo
                     masks: Sequence[Any], scale: float, count: Any, naturals: Sequence[Sequence[float]], barlines: Sequence[Dict[str, Any]] = (),
                     stroke_staff: Sequence[Optional[Tuple[int, int]]] = (), features: Optional[List[Dict[str, Any]]] = None,
                     natural_sizes: Optional[Sequence[Tuple[float, float]]] = None) -> List[Dict[str, Any]]:
-    """A NATURAL FILLED IN TO ONE BLOCK (module rule `FILLED_ENV`, ROADMAP 2.599). Each group of strokes the stroke map cut from ONE fused piece (`joined_to`)
-    with no staff-line scrap, curve or stem-long upright in it, none of it `taken`: its own ink sized against the page's read naturals, its two ends read
+    """A NATURAL IS A SQUARED BOX WITH INK STANDING UP ON ITS LEFT AND HANGING DOWN ON ITS RIGHT; ITS WINDOW MAY BE OPEN OR FILLED; IT IS NEVER ROUNDED LIKE A
+    NOTEHEAD (Sean 2026-12-17; module rule `FILLED_ENV`, ROADMAP 2.599). Each piece of ink the stroke map kept whole or cut from one piece (`joined_to`), made
+    only of a natural's own parts (bars no longer than `FILLED_BAR_MAX_FRAC` of the page's natural width, uprights no taller than the page's natural, blobs;
+    never a curve, a staff line, a beam or a stem), none of it `taken`: its own ink sized against the page's read naturals, its two ends read
     (`block_ends`), the note just right of it at its own height on its own staff in its own bar. A refusal is counted (`filled_natural:<why>`), the ink left
     unclaimed. `features` (a list, optional): each looked-at group's measures, for the lane's both-sides count. Pure but for `count` / `features`."""
     from . import accidental_family as AF
@@ -928,8 +934,18 @@ def filled_naturals(strokes: Sequence[Any], sp: float, heads: Sequence[Head], bo
     ref = natural_size_of_page(page_natural_ink(strokes, masks, scale, naturals, sp) if natural_sizes is None else natural_sizes)
     out: List[Dict[str, Any]] = []
     seen: set = set()
+    def own_part(m: int) -> bool:
+        k, ln = strokes[m].kind, float(strokes[m].length_sp or 0.0)
+        if k == "curve":
+            return False
+        if k == "horizontal":
+            return ref is not None and ln <= FILLED_BAR_MAX_FRAC * ref[1]
+        if k == "vertical":
+            return ln < STACK_STEM_MIN_SP or (ref is not None and ln <= FILLED_H_MAX_FRAC * ref[0])
+        return True
+
     for i, s in enumerate(strokes):
-        if i in seen or not getattr(s, "joined_to", None):
+        if i in seen or getattr(s, "kind", None) not in ("blob", "vertical", "horizontal"):
             continue
         grp, todo = set(), [i]
         while todo:
@@ -940,7 +956,7 @@ def filled_naturals(strokes: Sequence[Any], sp: float, heads: Sequence[Head], bo
             todo.extend(int(k) for k, _w in (strokes[j].joined_to or ()))
         seen |= grp
         mem = sorted(grp)
-        if any(strokes[m].kind in ("horizontal", "curve") or (strokes[m].kind == "vertical" and float(strokes[m].length_sp) >= STACK_STEM_MIN_SP) for m in mem):
+        if not all(own_part(m) for m in mem):
             continue
         spl = float(getattr(s, "staff_space_local", None) or sp)
         e = ink_extent_sp(strokes, masks, scale, mem, spl)
@@ -987,7 +1003,7 @@ def filled_naturals(strokes: Sequence[Any], sp: float, heads: Sequence[Head], bo
             continue
         f["head"] = list(h.box)
         f["why"] = None
-        t = {"why": "filled_natural_ends", "margin": None, "ends": ends, "page_natural": [round(v, 2) for v in ref]}
+        t = {"why": "squared_box_ink_up_left_down_right", "margin": None, "ends": ends, "page_natural": [round(v, 2) for v in ref]}
         out.append(_cluster(mem, ink_box, "natural", t, h, spl, "filled_natural"))
     return out
 
@@ -1205,7 +1221,7 @@ def read_page(strokes: Sequence[Any], sp: float, heads: Sequence[Head], boxed: S
         reasons["letter_sharp"] = len(found_l)
     if filled_natural and masks:
         # ROADMAP 2.599: a natural filled in to one block; never ink an earlier claim, a real head or another sign here already holds
-        taken_n = set(held_set) | {b for b in blocked if head_shaped(strokes[b], heads)} | {m for c in out for m in c["members"]}
+        taken_n = set(held_set) | {b for b in blocked if head_shaped(strokes[b], heads, sp)} | {m for c in out for m in c["members"]}
         found_n = filled_naturals(strokes, sp, heads, boxed, taken_n, header, masks, scale, count, naturals, barlines, stroke_staff, features, natural_sizes)
         out.extend(found_n)
         reasons["filled_natural"] = len(found_n)
