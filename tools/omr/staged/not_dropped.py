@@ -203,6 +203,27 @@ def _first_glyph(cands: Any) -> Optional[str]:
     return None
 
 
+def _glyphs_of(cands: Any) -> List[str]:
+    """Every `glyph/...` key in a run end's `candidates`, in order, once each."""
+    out: List[str] = []
+    stack = list(cands or ())
+    while stack:
+        c = stack.pop(0)
+        if isinstance(c, (list, tuple)):
+            stack[0:0] = list(c)
+        elif isinstance(c, str) and c.startswith("glyph/") and c not in out:
+            out.append(c)
+    return out
+
+
+OPEN_ARC_CHORD_MEMBERS_ENV = "OMR_OPEN_ARC_CHORD_MEMBERS"
+
+
+def open_arc_chord_members_enabled() -> bool:
+    """ROADMAP 2.593 r6, `OMR_OPEN_ARC_CHORD_MEMBERS`: built OFF (`1`/`true`/`yes`/`on` turns it on). EXPORT only."""
+    return os.environ.get(OPEN_ARC_CHORD_MEMBERS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def open_run_note(run: Dict[str, Any]) -> Optional[tuple]:
     """RULE 2: `(note, side)` a refused run is marked on -- the head its bound end names, else its left end's first candidate, else its right's.
     `side` is the arc's side OF THAT NOTE: `start` where the note is the arc's left end (the arc leaves it), `stop` where it is the right end."""
@@ -239,6 +260,13 @@ def open_run_notes(run: Dict[str, Any]) -> List[tuple]:
             continue
         if g:
             out.append((g, role))
+            if open_arc_chord_members_enabled():
+                # ROADMAP 2.593 r6 (`OMR_OPEN_ARC_CHORD_MEMBERS`, built OFF): an open end whose candidates are several heads of ONE bar names
+                # them all -- the arc cannot say which member it leaves, and the first may carry its own tie, which hides the mark (Litolff
+                # p3 Clarinets bar 49: the open tie's first candidate was the G4, tied on its own; the E4 it leaves went unmarked)
+                for g2 in _glyphs_of(end.get("candidates")):
+                    if g2 != g and g2.split("/")[:5] == g.split("/")[:5]:      # the same staff, the same bar
+                        out.append((g2, role))
     if not out and run.get("edge_head"):
         out.append((str(run["edge_head"]), ("stop" if run.get("edge") == "left" else "start")))
     return list(dict.fromkeys(out))
@@ -271,11 +299,25 @@ def event_has_arc(ev: Dict[str, Any], role: str, head: Optional[Dict[str, Any]] 
     return any(h.get(key) for h in heads)
 
 
+def arcs_on_side(ev: Dict[str, Any], role: str, head: Dict[str, Any]) -> int:
+    """How many arcs the written event carries on the side `role`: its slurs on that side, and the head's tie on that side."""
+    n = sum(1 for _n, kind in (ev.get("slur_states") or ()) if kind == role or kind == "continue")
+    return n + (1 if head.get("tied_to_next" if role == "start" else "tied_from_prev") else 0)
+
+
 def open_arc_words(ev: Dict[str, Any]) -> List[str]:
-    """RULE 2 at the render: the red words held for this event, each written only where the event (slur) and its head (tie) carry no arc on that side."""
+    """RULE 2 at the render: the red words held for this event, each written only where the event (slur) and its head (tie) carry no arc on that side.
+    ROADMAP 2.593 r8 (`OMR_OPEN_ARC_CHORD_MEMBERS`, built OFF): an arc the note carries is the OPEN arc only where it is not another run's -- where
+    every arc on that side is a run the page wrote at this note (`head["arc_runs_written"][role]`), the open arc is still missing and its words
+    stay (Litolff p3 Bassoons bar 67: the written tie to bar 68 hid the open slur of the unboxed G3, and the bar was left with no mark)."""
     out: List[str] = []
     for h in ev.get("noteheads") or ():
         for word, role in (h.get("open_arc_words") or ()):
-            if word not in out and not event_has_arc(ev, role, h):
+            if word in out:
+                continue
+            if open_arc_chord_members_enabled():
+                if arcs_on_side(ev, role, h) <= int((h.get("arc_runs_written") or {}).get(role, 0)):
+                    out.append(word)
+            elif not event_has_arc(ev, role, h):
                 out.append(word)
     return out

@@ -257,6 +257,11 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "measured line grid, carrying `residual` and `rounded`. Consumed by "
         "`consequences.restate_pitch` together with the clef.",
         "note"),
+    "NOTEHEAD_STAFF_POSITION_INK": (
+        STAFF_GRID_POSITION,
+        "ROADMAP 2.593 r10 (flag OMR_HEAD_PLACE_FROM_INK, built OFF): the same head's place read from its OWN ink against its own lines, "
+        "in the exemplar's unit, filed beside it; read only by `head_place_ink.INK_READERS` (the pitch, the tie/slur kind).",
+        "note"),
     "MARK_GROUP": (
         RELATION,
         "ROADMAP 2.58b -- a RELATION between detector boxes already located: "

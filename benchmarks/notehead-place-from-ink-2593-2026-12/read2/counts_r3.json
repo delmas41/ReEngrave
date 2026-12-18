@@ -1,0 +1,32 @@
+{
+ "litolff": {
+  "hollow": {
+   "far head (not this reader)": 87,
+   "ink, same step as the box": 218,
+   "ink, another step than the box": 28,
+   "unread: head_place_no_reading": 62
+  },
+  "black": {
+   "ink, same step as the box": 588,
+   "far head (not this reader)": 296,
+   "ink, another step than the box": 23,
+   "blue (two ink steps)": 1,
+   "unread: head_place_no_reading": 83
+  }
+ },
+ "brahms": {
+  "black": {
+   "far head (not this reader)": 445,
+   "ink, same step as the box": 732,
+   "blue (two ink steps)": 4,
+   "ink, another step than the box": 8,
+   "unread: head_place_no_reading": 160
+  },
+  "hollow": {
+   "ink, same step as the box": 34,
+   "far head (not this reader)": 48,
+   "ink, another step than the box": 1,
+   "unread: head_place_no_reading": 70
+  }
+ }
+}

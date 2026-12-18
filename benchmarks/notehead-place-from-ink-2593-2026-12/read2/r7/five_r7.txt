@@ -1,0 +1,137 @@
+litolff hollow  was right: stays right    0  GOES WRONG   0  cannot tell   0 | was a step off: FIXED   0  still wrong   0  cannot tell   0
+litolff black   was right: stays right    0  GOES WRONG   0  cannot tell   0 | was a step off: FIXED   0  still wrong   0  cannot tell   0
+brahms  hollow  was right: stays right    0  GOES WRONG   0  cannot tell   0 | was a step off: FIXED   0  still wrong   0  cannot tell   0
+brahms  black   was right: stays right    0  GOES WRONG   0  cannot tell   0 | was a step off: FIXED   0  still wrong   0  cannot tell   0
+
+ ('right', 'wrong') 0
+
+
+ ('wrong', 'right') 0
+
+
+ ('wrong', 'wrong') 0
+
+
+ ('wrong', 'abstain') 0
+
+                was                 right              WRONGblue, written right    blue, right 2nd    blue, NOT among             unread
+litolff hollow  right                 155                  0                 13                  3                  0                  1
+litolff hollow  wrong                   4                  0                  3                  2                  0                  0
+litolff black   right                 351                  0                  6                  0                  0                  0
+litolff black   wrong                   8                  0                  0                  0                  0                  0
+brahms  hollow  right                   2                  0                  0                  0                  0                  0
+brahms  hollow  wrong                   0                  0                  0                  0                  0                  0
+brahms  black   right                 390                  0                  0                  0                  0                  0
+brahms  black   wrong                   0                  0                  0                  0                  0                  0
+(('brahms', 'black'), 'control', 'centroid', 'DISAGREES') 12
+(('brahms', 'black'), 'control', 'centroid', 'agrees') 378
+(('brahms', 'black'), 'control', 'outline', 'DISAGREES') 57
+(('brahms', 'black'), 'control', 'outline', 'agrees') 332
+(('brahms', 'hollow'), 'control', 'centroid', 'agrees') 2
+(('brahms', 'hollow'), 'control', 'hole', 'DISAGREES') 1
+(('brahms', 'hollow'), 'control', 'hole', 'agrees') 1
+(('brahms', 'hollow'), 'control', 'outline', 'DISAGREES') 1
+(('brahms', 'hollow'), 'control', 'outline', 'agrees') 1
+(('litolff', 'black'), 'control', 'centroid', 'DISAGREES') 30
+(('litolff', 'black'), 'control', 'centroid', 'agrees') 329
+(('litolff', 'black'), 'control', 'hole', 'agrees') 3
+(('litolff', 'black'), 'control', 'outline', 'DISAGREES') 69
+(('litolff', 'black'), 'control', 'outline', 'agrees') 290
+(('litolff', 'black'), 'guessed', 'a margin', 'first') 6
+(('litolff', 'black'), 'guessed', 'centroid', 'first') 6
+(('litolff', 'black'), 'guessed', 'hole', 'n/a') 6
+(('litolff', 'black'), 'guessed', 'outline', 'among') 1
+(('litolff', 'black'), 'guessed', 'outline', 'first') 5
+(('litolff', 'hollow'), 'control', 'centroid', 'DISAGREES') 29
+(('litolff', 'hollow'), 'control', 'centroid', 'agrees') 130
+(('litolff', 'hollow'), 'control', 'hole', 'DISAGREES') 1
+(('litolff', 'hollow'), 'control', 'hole', 'agrees') 158
+(('litolff', 'hollow'), 'control', 'outline', 'DISAGREES') 46
+(('litolff', 'hollow'), 'control', 'outline', 'agrees') 113
+(('litolff', 'hollow'), 'guessed', 'a margin', 'among') 5
+(('litolff', 'hollow'), 'guessed', 'a margin', 'first') 17
+(('litolff', 'hollow'), 'guessed', 'centroid', 'among') 6
+(('litolff', 'hollow'), 'guessed', 'centroid', 'first') 16
+(('litolff', 'hollow'), 'guessed', 'hole', 'among') 3
+(('litolff', 'hollow'), 'guessed', 'hole', 'first') 19
+(('litolff', 'hollow'), 'guessed', 'outline', 'among') 6
+(('litolff', 'hollow'), 'guessed', 'outline', 'first') 16
+
+(('brahms', 'black'), 'centroid', 'line') 180 offset from truth (steps): median 0.01  p5 -0.30  p95 0.26  max|.| 1.01
+(('brahms', 'black'), 'centroid', 'space') 210 offset from truth (steps): median 0.00  p5 -0.25  p95 0.20  max|.| 1.02
+(('brahms', 'black'), 'outline', 'line') 180 offset from truth (steps): median 0.01  p5 -1.28  p95 0.53  max|.| 2.28
+(('brahms', 'black'), 'outline', 'space') 209 offset from truth (steps): median 0.00  p5 -0.79  p95 0.76  max|.| 2.11
+(('brahms', 'hollow'), 'centroid', 'line') 1 offset from truth (steps): median -0.01  p5 -0.01  p95 -0.01  max|.| 0.01
+(('brahms', 'hollow'), 'centroid', 'space') 1 offset from truth (steps): median -0.34  p5 -0.34  p95 -0.34  max|.| 0.34
+(('brahms', 'hollow'), 'hole', 'line') 1 offset from truth (steps): median 0.62  p5 0.62  p95 0.62  max|.| 0.62
+(('brahms', 'hollow'), 'hole', 'space') 1 offset from truth (steps): median -0.11  p5 -0.11  p95 -0.11  max|.| 0.11
+(('brahms', 'hollow'), 'outline', 'line') 1 offset from truth (steps): median 1.45  p5 1.45  p95 1.45  max|.| 1.45
+(('brahms', 'hollow'), 'outline', 'space') 1 offset from truth (steps): median 0.03  p5 0.03  p95 0.03  max|.| 0.03
+(('litolff', 'black'), 'centroid', 'GUESSED line') 3 offset from truth (steps): median -0.11  p5 -0.12  p95 -0.07  max|.| 0.12
+(('litolff', 'black'), 'centroid', 'GUESSED space') 3 offset from truth (steps): median -0.16  p5 -0.20  p95 -0.11  max|.| 0.20
+(('litolff', 'black'), 'centroid', 'line') 154 offset from truth (steps): median 0.00  p5 -0.60  p95 0.26  max|.| 1.04
+(('litolff', 'black'), 'centroid', 'space') 205 offset from truth (steps): median -0.02  p5 -0.38  p95 0.48  max|.| 1.11
+(('litolff', 'black'), 'hole', 'space') 3 offset from truth (steps): median -0.19  p5 -0.24  p95 0.03  max|.| 0.25
+(('litolff', 'black'), 'outline', 'GUESSED line') 3 offset from truth (steps): median -0.13  p5 -1.90  p95 0.09  max|.| 2.09
+(('litolff', 'black'), 'outline', 'GUESSED space') 3 offset from truth (steps): median -0.14  p5 -0.40  p95 -0.12  max|.| 0.43
+(('litolff', 'black'), 'outline', 'line') 154 offset from truth (steps): median -0.04  p5 -2.09  p95 0.31  max|.| 2.12
+(('litolff', 'black'), 'outline', 'space') 205 offset from truth (steps): median -0.04  p5 -0.75  p95 0.88  max|.| 2.12
+(('litolff', 'hollow'), 'centroid', 'GUESSED line') 10 offset from truth (steps): median -0.29  p5 -0.85  p95 0.21  max|.| 1.00
+(('litolff', 'hollow'), 'centroid', 'GUESSED space') 12 offset from truth (steps): median -0.24  p5 -0.76  p95 -0.01  max|.| 0.77
+(('litolff', 'hollow'), 'centroid', 'line') 58 offset from truth (steps): median -0.28  p5 -0.79  p95 0.30  max|.| 1.02
+(('litolff', 'hollow'), 'centroid', 'space') 101 offset from truth (steps): median -0.21  p5 -0.64  p95 0.19  max|.| 0.90
+(('litolff', 'hollow'), 'hole', 'GUESSED line') 10 offset from truth (steps): median -0.21  p5 -0.78  p95 0.49  max|.| 0.86
+(('litolff', 'hollow'), 'hole', 'GUESSED space') 12 offset from truth (steps): median -0.07  p5 -0.36  p95 0.22  max|.| 0.37
+(('litolff', 'hollow'), 'hole', 'line') 58 offset from truth (steps): median -0.07  p5 -0.31  p95 0.13  max|.| 0.65
+(('litolff', 'hollow'), 'hole', 'space') 101 offset from truth (steps): median -0.04  p5 -0.19  p95 0.11  max|.| 0.31
+(('litolff', 'hollow'), 'outline', 'GUESSED line') 10 offset from truth (steps): median -0.20  p5 -0.40  p95 0.84  max|.| 1.03
+(('litolff', 'hollow'), 'outline', 'GUESSED space') 12 offset from truth (steps): median -0.24  p5 -2.48  p95 0.89  max|.| 2.72
+(('litolff', 'hollow'), 'outline', 'line') 58 offset from truth (steps): median -0.13  p5 -1.74  p95 0.60  max|.| 2.98
+(('litolff', 'hollow'), 'outline', 'space') 101 offset from truth (steps): median -0.15  p5 -0.89  p95 1.09  max|.| 1.52
+
+('Oboes bar 20', 'glyph/2/0/1/3/0', 0, [0, -1, 1], {'outline': -0.13, 'outline_rows': 1.21, 'centroid': -0.12})
+('Oboes bar 21', 'glyph/2/0/1/4/0', -1, [-1, 0], {'outline': -1.12, 'outline_rows': 1.4, 'centroid': -1.2})
+('Viola bar 23', 'glyph/2/0/9/6/2', 8, [8, 7, 9], {'outline': 7.72, 'outline_rows': 1.38, 'centroid': 7.8, 'hole': 7.69})
+('Oboes bar 48', 'glyph/2/1/1/14/2', -1, [-1, 0], {'outline': -0.98, 'outline_rows': 1.44, 'centroid': -1.21, 'hole': -1.2})
+('Violin I bar 36 D5 wrote Eb5', 'glyph/2/1/7/2/0', 2, [1, 2, 0], {'outline': 1.68, 'outline_rows': 1.4, 'centroid': 1.6, 'hole': 1.14})
+('Violin II bar 38', 'glyph/2/1/8/4/8', 5, [5, 4, 6], {'outline': 4.57, 'outline_rows': 1.08, 'centroid': 4.84})
+('Viola bar 36', 'glyph/2/1/9/2/3', 2, [1, 2, 3], {'outline': 1.53, 'outline_rows': 1.75, 'centroid': 1.33, 'hole': 1.38})
+('Viola bar 40', 'glyph/2/1/9/6/4', 6, [6, 7, 5], {'outline': 3.91, 'outline_rows': 0.38, 'centroid': 5.89})
+('Viola bar 48 F3 wrote G3', 'glyph/2/1/9/14/8', 8, [8, 7, 6], {'outline': 7.87, 'outline_rows': 0.81, 'centroid': 7.54, 'hole': 8.64})
+('Clarinets bar 46', 'glyph/2/1/2/12/3', 5, [4, 5, 6], {'outline': 2.28, 'outline_rows': 0.31, 'centroid': 4.74, 'hole': 5.0})
+('Clarinets bar 46', 'glyph/2/1/2/12/4', 7, [7, 6, 8], {'outline': 6.72, 'outline_rows': 1.75, 'centroid': 6.88, 'hole': 7.0})
+('Bassoons bar 48 B2 wrote C3', 'glyph/2/1/3/14/6', 6, [5, 4, 6], {'outline': 7.03, 'outline_rows': 1.52, 'centroid': 5.0, 'hole': 5.85})
+('Horns bar 23 D5 wrote C5', 'glyph/2/0/4/6/6', 2, [2, 3, 4], {'outline': 2.61, 'outline_rows': 1.02, 'centroid': 2.38, 'hole': 2.29})
+('Violin I bar 22', 'glyph/2/0/7/5/10', 5, [5, 4], {'outline': 4.86, 'outline_rows': 1.38, 'centroid': 4.9})
+('Oboes bar 53', 'glyph/3/0/1/4/13', -1, [-1], {'outline': -0.33, 'outline_rows': 0.44, 'centroid': -1.54, 'hole': -1.09})
+('Bassoons bar 52 A3 wrote B#3', 'glyph/3/0/3/3/8', 0, [0, -1], {'outline': 0.3, 'outline_rows': 0.76, 'centroid': -0.22, 'hole': 0.25})
+('Bassoons bar 53', 'glyph/3/0/3/4/6', 3, [3, 4, 2], {'outline': 0.72, 'outline_rows': 0.44, 'centroid': 2.23, 'hole': 3.1})
+('Bassoons bar 55', 'glyph/3/0/3/6/4', 3, [3, 2, 4], {'outline': 2.49, 'outline_rows': 0.89, 'centroid': 2.25, 'hole': 2.98})
+('Horns bar 54', 'glyph/3/0/4/5/6', 1, [1, 0, 2], {'outline': 1.27, 'outline_rows': 1.81, 'centroid': 1.11, 'hole': 0.86})
+('Viola bar 50', 'glyph/3/0/9/1/5', 8, [8, 7], {'outline': 8.12, 'outline_rows': 1.52, 'centroid': 7.93})
+('Bassoons bar 73', 'glyph/3/1/2/8/4', 2, [2, 1, 3], {'outline': 1.73, 'outline_rows': 1.42, 'centroid': 1.65, 'hole': 1.73})
+('Bassoons bar 73', 'glyph/3/1/2/8/8', 6, [6, 7, 5], {'outline': 5.69, 'outline_rows': 1.42, 'centroid': 5.86, 'hole': 5.31})
+('Bassoons bar 75', 'glyph/3/1/2/10/1', -1, [-1, 0], {'outline': 0.17, 'outline_rows': 0.65, 'centroid': -1.11, 'hole': -1.24})
+('Bassoons bar 75', 'glyph/3/1/2/10/2', 1, [1, 0, 2], {'outline': 0.8, 'outline_rows': 1.42, 'centroid': 0.47, 'hole': 0.96})
+('Horns bar 73', 'glyph/3/1/3/8/4', 6, [6, 7, 5], {'outline': 6.12, 'outline_rows': 1.33, 'centroid': 6.0, 'hole': 6.1})
+('Viola bar 72', 'glyph/3/1/6/7/0', 1, [1, 0, 2], {'outline': 0.96, 'outline_rows': 1.46, 'centroid': 0.77, 'hole': 0.63})
+('Violin II bar 64', 'glyph/3/0/8/15/4', 5, [5, 4, 6], {'outline': 4.51, 'outline_rows': 1.1, 'centroid': 4.84, 'hole': 4.64})
+('Horns bar 54', 'glyph/3/0/4/5/11', 3, [2, 3, 4], {'outline': 2.39, 'outline_rows': 2.0, 'centroid': 2.36, 'hole': 3.36})
+glyph/2/1/7/2/0 Violin I bar 36 D5 wrote Eb5 truth 2 cls noteheadHalfInSpace column 1 box step 1.44
+   head_place: why no reading fits place None candidates [1, 2, 0] bound True holes [1.14] margin 0.104
+   witnesses (steps from the top line, local lines): {'outline': 1.68, 'outline_rows': 1.4, 'centroid': 1.6, 'hole': 1.14} sp 15.8 box h/sp 1.53 w/sp 1.59
+glyph/2/1/9/2/3 Viola bar 36 truth 2 cls noteheadHalfInSpace column 1 box step 1.54
+   head_place: why no reading fits place None candidates [1, 2, 3] bound True holes [1.38] margin 0.16
+   witnesses (steps from the top line, local lines): {'outline': 1.53, 'outline_rows': 1.75, 'centroid': 1.33, 'hole': 1.38} sp 16.0 box h/sp 1.74 w/sp 1.48
+glyph/2/1/2/12/3 Clarinets bar 46 truth 5 cls noteheadHalfInSpace column 2 box step 4.62
+   head_place: why no reading fits place None candidates [4, 5, 6] bound True holes [-0.88, 0.87, 3.06, 5.0, 7.0, 8.87] margin -0.305
+   witnesses (steps from the top line, local lines): {'outline': 2.28, 'outline_rows': 0.31, 'centroid': 4.74, 'hole': 3.99} sp 16.0 box h/sp 1.52 w/sp 2.91
+glyph/2/1/3/14/6 Bassoons bar 48 B2 wrote C3 truth 6 cls noteheadHalfInSpace column 1 box step 5.1
+   head_place: why no reading fits place None candidates [5, 4, 6] bound True holes [3.82, 5.85] margin -0.378
+   witnesses (steps from the top line, local lines): {'outline': 7.03, 'outline_rows': 1.52, 'centroid': 5.0, 'hole': 4.83} sp 15.8 box h/sp 3.00 w/sp 1.98
+glyph/3/1/2/2/9 None truth None cls noteheadHalfInSpace column 1 box step -0.54
+   head_place: why no reading fits place None candidates [0, -1] bound True holes [-1.3, 0.83] margin -0.046
+   witnesses (steps from the top line, local lines): {'outline': -0.49, 'outline_rows': 2.26, 'centroid': -0.68, 'hole': -0.24} sp 15.5 box h/sp 1.61 w/sp 1.47
+glyph/3/0/4/5/11 Horns bar 54 truth 3 cls noteheadHalfInSpace column 2 box step 2.54
+   head_place: why no reading fits place None candidates [2, 3, 4] bound True holes [0.86, 3.36] margin 0.07
+   witnesses (steps from the top line, local lines): {'outline': 2.39, 'outline_rows': 2.0, 'centroid': 2.36, 'hole': 2.11} sp 16.0 box h/sp 1.31 w/sp 1.62

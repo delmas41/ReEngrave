@@ -1542,7 +1542,7 @@ MARKS: Tuple[Mark, ...] = (
     Mark("header", "Header column", "The clef-key-meter block at the start of each staff, claimed as one area.",
          {G + "gather_claimed_register": "ink"}, (), ("leading_column",), (), "nothing of its own: it keeps other readers off the header's ink."),
     Mark("notehead", "Notehead", "The oval of a note; the line or space it sits on is the pitch.",
-         {G + "gather_notehead_positions": "box+ink", G + "gather_notehead_recentre": "box+ink", G + "gather_head_line_cut": "box+ink",
+         {G + "gather_notehead_positions": "box+ink", G + "_notehead_positions": "box+ink", G + "_file_place": "box+ink", G + "_refuse_place": "box+ink", G + "gather_notehead_recentre": "box+ink", G + "gather_head_line_cut": "box+ink",
           G + "gather_notehead_ink": "box+ink", G + "gather_head_ink": "box+ink", G + "gather_head_oval": "box+ink",
           G + "gather_stacked_head_fit": "box+ink", G + "gather_narrow_box_shape": "box+ink", G + "gather_notehead_letter_ink": "box+ink",
           G + "gather_notehead_stem_cross_ink": "box+ink", G + "gather_head_stem_reach": "box+ink", G + "_file_mark_groups": "record",

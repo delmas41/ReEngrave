@@ -198,6 +198,9 @@ class _Bar:
     #: ROADMAP 2.481. True on a run's first bar when its header clef rests on no clef mark read (`SX.header_clef_guessed_at`):
     #: the `\\clef` written there is blue, and a blue "clef" stands over the bar on every line the guess governs.
     clef_guess: bool = False
+    #: ROADMAP 2.593 r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`): a clef change printed after this bar's marks -- written after them (an event
+    #: carries it, `ev["clef_after"]`; a decided whole-bar rest, which is rebuilt from the meter, carries it here)
+    clef_after: Optional[str] = None
 
 
 def _lily_gap_text(gap_units: int, divisions: int,
@@ -625,6 +628,11 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
             if meter is not None:
                 in_force = meter
             cell = run.cells.get(i)
+            # ROADMAP 2.593 r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`): the clef of each bar, the changes read inside the line included (the MusicXML's
+            # `_clef_at_bar`), and a change printed after some of the bar's marks written after them; OFF: the line's header clef, as before
+            _ink_clef = SX.clef_bar_from_ink_enabled()
+            _clef_i = SX._clef_at_bar(run, i) if _ink_clef else run.clef
+            _clef_mid = (run.clef_mid_bar or {}).get(i) if _ink_clef else None
             # ROADMAP 2.314 r4: the SAME per-bar decline `_part_xml` makes, so the two files cannot disagree
             SX.one_chord.bar_declines(False)
             SX.one_chord.bar_declines(SX._two_stems_declined(rec, run, i, cell, judged, divisions))
@@ -639,6 +647,7 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                     events = _sized
             _hoist_fermata(events)
             _merge_dot_role_marks(events)
+            _clef_after = _clef_mid[0] if (_clef_mid and events and SX.mark_clef_after(events, _clef_mid)) else None
 
             if not events:
                 # ⚠️ AN EVENTLESS BAR IS A BAR WE READ NOTHING IN, not a bar
@@ -651,7 +660,7 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                 counters["empty_bars_padded"] += 1
                 counters["empty_bars_padded_without_meter"] += (
                     1 if judged is None else 0)
-                bars.append(_Bar("empty", judged, run.clef, key,
+                bars.append(_Bar("empty", judged, _clef_i, key,
                                  directions=directions, condensed=condensed,
                                  reason=SX.UNREAD_BAR_MARK_REASON_UNREAD))
                 continue
@@ -722,7 +731,7 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                         shared_rests)
                     counters["fermatas_duplicated_across_voices"] += sum(
                         1 for e in shared_rests if e.get("fermata"))
-                bars.append(_Bar("partial", meter, run.clef, key,
+                bars.append(_Bar("partial", meter, _clef_i, key,
                                  directions=directions, pieces=pieces,
                                  condensed=condensed,
                                  where=(run.page, run.system, run.staff, i)))
@@ -771,7 +780,7 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                     if drops is not None:
                         for _ in range(n_rows):
                             drops(SX._BAR_SUM_REFUSAL, run.page, run.system)
-                bars.append(_Bar("empty", judged, run.clef, key,
+                bars.append(_Bar("empty", judged, _clef_i, key,
                                  directions=directions, condensed=condensed,
                                  reason=SX._BAR_SUM_REFUSAL))
                 continue
@@ -797,10 +806,10 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                 bars.append(_Bar(
                     "empty",
                     judged if carried_meter_rest_enabled() else meter,
-                    run.clef, key, directions=directions,
+                    _clef_i, key, directions=directions,
                     condensed=condensed,
                     fermata=bool(events[0].get("fermata")),
-                    spot_words=tuple(events[0].get("unread_spot_words") or ())))
+                    spot_words=tuple(events[0].get("unread_spot_words") or ()), clef_after=_clef_after))
                 continue
 
             # ⚠️ `streams` IS ALREADY COMPUTED, ABOVE, FOR THE HOLD-OUT CHECK
@@ -817,7 +826,7 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
 
             if streams is None:
                 lane0.extend(events)
-                bars.append(_Bar("single", meter, run.clef, key,
+                bars.append(_Bar("single", meter, _clef_i, key,
                                  events=events, directions=directions,
                                  condensed=condensed,
                                  meter_return=meter_return, red=red,
@@ -835,7 +844,7 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                 counters["rests_duplicated_across_voices"] += len(shared_rests)
             counters["fermatas_duplicated_across_voices"] += sum(
                 1 for e in shared_rests if e.get("fermata"))
-            bars.append(_Bar("two_voice", meter, run.clef, key,
+            bars.append(_Bar("two_voice", meter, _clef_i, key,
                              streams=(v1, v2), directions=directions,
                              condensed=condensed, meter_return=meter_return,
                              red=red,
@@ -926,6 +935,24 @@ def _unread_marks_suffix(ev: Dict[str, Any], counters: Optional[Dict[str, int]])
     return _red_words_markup(arc + spot)
 
 
+def _tweak_first(text: str, ch: str) -> str:
+    """ROADMAP 2.593 r8: `-\\tweak color #guessedColor` before the first `ch` (`~` a tie, `(` a slur start) the legacy text writes as a
+    post-event -- outside any `{...}` markup and any quoted text, never an escaped `\\(`. The text unchanged where there is none."""
+    depth, quoted = 0, False
+    for i, c in enumerate(text):
+        if c == '"' and (i == 0 or text[i - 1] != "\\"):
+            quoted = not quoted
+        elif quoted:
+            continue
+        elif c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+        elif c == ch and depth == 0 and (i == 0 or text[i - 1] != "\\"):
+            return text[:i] + "-\\tweak color #guessedColor " + text[i:]
+    return text
+
+
 def _lily_event_marked(ev: Dict[str, Any], wedges: Dict[int, str],
                        dyns: Optional[Dict[int, str]] = None,
                        counters: Optional[Dict[str, int]] = None,
@@ -934,7 +961,21 @@ def _lily_event_marked(ev: Dict[str, Any], wedges: Dict[int, str],
     text = _lily_event_status(ev, wedges, dyns, counters, plain)
     if ev.get("kind") in SX._NOT_A_PRINTED_MARK:
         return text
-    return text + _unread_marks_suffix(ev, counters)
+    blue = ""
+    if not plain:
+        # ROADMAP 2.593 r8: a tie or slur whose kind follows a guessed note is DRAWN blue (a LilyPond tie or slur is one object, coloured at its
+        # start): `-\tweak color` on the first `~` / `(` the legacy text wrote after the note
+        kinds = {k_ for h in (ev.get("noteheads") or ()) for k_, role_, _r in SX.arc_guess_ends(h.get("guess")) if role_ == "start"}
+        if "tie" in kinds:
+            text = _tweak_first(text, "~")
+        if "slur" in kinds:
+            text = _tweak_first(text, "(")
+    if any(SX.arc_guess_starts(h.get("guess")) for h in (ev.get("noteheads") or ())):
+        # ROADMAP 2.593 r7: the MusicXML's blue words at the first note of an arc whose kind follows a guessed note (the notes are blue as guesses)
+        from . import head_place_ink as _HPI
+        blue = '^\\markup { \\with-color #guessedColor "%s" }' % _ly_escape(_HPI.ARC_FOLLOWS_GUESS_WORD)
+    clef = (" \\clef %s" % _legacy._clef_to_lily(ev["clef_after"])) if ev.get("clef_after") else ""      # ROADMAP 2.593 r7: after this event's ink
+    return text + _unread_marks_suffix(ev, counters) + blue + clef
 
 
 def _lily_event_status(ev: Dict[str, Any], wedges: Dict[int, str],
@@ -1272,6 +1313,14 @@ def _staff_block(rec: SX.Record, part: Sequence[SX.StaffRun], name: str,
                 lines.append(f'{indent}  \\time {n}/{d}')
             prev_meter = bar.meter
         lines.append(f'{indent}  ' + _render_bar(bar, wedges, counters))
+        # ROADMAP 2.593 r7: a clef printed after this bar's marks -- written after the bar's rest (a decided whole-bar rest carries it here), or
+        # after the event that carried it; either way it is the clef in force from the next bar, so the next bar does not state it again
+        evs = list(bar.events or ()) + [e for st in (bar.streams or ()) for e in st]
+        carried = next((e["clef_after"] for e in evs if e.get("clef_after")), None)
+        if bar.clef_after is not None and carried is None:
+            lines.append(f'{indent}  \\clef {_legacy._clef_to_lily(bar.clef_after)}')
+        if (bar.clef_after or carried) is not None:
+            prev_clef = bar.clef_after or carried
     lines.append(f'{indent}}}')
     return "\n".join(lines)
 

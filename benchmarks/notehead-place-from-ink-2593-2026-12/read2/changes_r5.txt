@@ -1,0 +1,27 @@
+26
+{'plate': 'litolff', 'rg': 'glyph/2/0/1/4/6', 'part': 'P2', 'measure': '21', 'page': 2, 'off': 'B-14', 'on': None, 'offblue': False, 'onblue': None, 'box': [996.4825, 574.515, 1020.895, 597.51], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/2/0/1/4/7', 'part': 'P2', 'measure': '21', 'page': 2, 'off': 'E-15', 'on': 'F5', 'offblue': False, 'onblue': True, 'box': [990.1825, 550.89, 1021.21, 573.885], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/2/0/1/4/8', 'part': 'P2', 'measure': '21', 'page': 2, 'off': 'F4', 'on': None, 'offblue': False, 'onblue': None, 'box': [990.1825, 597.9825, 1021.21, 620.9775], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/2/0/4/6/6', 'part': 'P5', 'measure': '23', 'page': 2, 'off': 'C5', 'on': 'D5', 'offblue': False, 'onblue': True, 'box': [1237.3725, 1022.25, 1262.2575, 1039.89], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/2/0/8/2/15', 'part': 'P9', 'measure': '19', 'page': 2, 'off': 'F5', 'on': 'E-15', 'offblue': False, 'onblue': False, 'box': [792.88, 1572.84, 818.0, 1607.4], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/2/0/8/3/3', 'part': 'P9', 'measure': '20', 'page': 2, 'off': 'E14', 'on': 'F14', 'offblue': True, 'onblue': True, 'box': [903.68, 1637.16, 926.24, 1663.24], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/2/0/9/6/1', 'part': 'P10', 'measure': '23', 'page': 2, 'off': None, 'on': 'F3', 'offblue': None, 'onblue': True, 'box': [1240.08, 1783.12, 1266.32, 1801.52], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/2/0/9/6/2', 'part': 'P10', 'measure': '23', 'page': 2, 'off': 'F3', 'on': None, 'offblue': False, 'onblue': None, 'box': [1240.4, 1794.16, 1266.48, 1810.32], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/2/1/1/14/3', 'part': 'P2', 'measure': '48', 'page': 2, 'off': 'G5', 'on': 'F5', 'offblue': True, 'onblue': True, 'box': [2459.24, 2262.88, 2479.4, 2278.4], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/2/1/2/12/3', 'part': 'P3', 'measure': '46', 'page': 2, 'off': 'A4', 'on': 'B-14', 'offblue': False, 'onblue': True, 'box': [2201.32, 2436.8, 2247.88, 2461.12], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/2/1/2/14/13', 'part': 'P3', 'measure': '48', 'page': 2, 'off': 'A4', 'on': 'G4', 'offblue': False, 'onblue': False, 'box': [2478.44, 2448.32, 2505.0, 2467.68], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/2/1/9/14/8', 'part': 'P10', 'measure': '48', 'page': 2, 'off': 'G3', 'on': 'F3', 'offblue': False, 'onblue': True, 'box': [2474.76, 3464.52, 2503.88, 3484.68], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/2/1/9/2/3', 'part': 'P10', 'measure': '36', 'page': 2, 'off': 'E-14', 'on': 'F4', 'offblue': False, 'onblue': True, 'box': [783.28, 3400.36, 806.96, 3428.2], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/3/0/1/0/10', 'part': 'P2', 'measure': '49', 'page': 3, 'off': 'E-15', 'on': 'F5', 'offblue': True, 'onblue': True, 'box': [485.8525, 592.22, 509.005, 613.4825], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/3/0/2/0/7', 'part': 'P3', 'measure': '49', 'page': 3, 'off': 'A4', 'on': 'G4', 'offblue': False, 'onblue': False, 'box': [509.95000000000005, 759.2325, 534.52, 777.8175], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/3/0/2/0/9', 'part': 'P3', 'measure': '49', 'page': 3, 'off': 'F4', 'on': 'E4', 'offblue': False, 'onblue': False, 'box': [512.155, 772.62, 536.2525, 793.8824999999999], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/3/0/2/5/4', 'part': 'P3', 'measure': '54', 'page': 3, 'off': 'G5', 'on': 'F5', 'offblue': False, 'onblue': False, 'box': [1365.8225, 713.715, 1388.345, 729.6225], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/3/0/3/0/17', 'part': 'P4', 'measure': '49', 'page': 3, 'off': 'E-13', 'on': 'D3', 'offblue': False, 'onblue': False, 'box': [514.0450000000001, 881.12, 537.5125, 901.595], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/3/0/3/3/8', 'part': 'P4', 'measure': '52', 'page': 3, 'off': 'B13', 'on': 'A13', 'offblue': True, 'onblue': True, 'box': [1023.8775, 854.66, 1042.935, 869.15], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/3/0/4/5/11', 'part': 'P5', 'measure': '54', 'page': 3, 'off': 'C5', 'on': 'D5', 'offblue': True, 'onblue': True, 'box': [1365.96, 1030.96, 1391.88, 1051.92], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/3/0/4/5/6', 'part': 'P5', 'measure': '54', 'page': 3, 'off': 'E-15', 'on': 'E5', 'offblue': False, 'onblue': True, 'box': [1366.76, 1015.6, 1392.68, 1038.16], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/3/0/4/6/6', 'part': 'P5', 'measure': '55', 'page': 3, 'off': 'E-15', 'on': 'E5', 'offblue': False, 'onblue': False, 'box': [1538.68, 1017.36, 1563.64, 1036.88], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/3/0/5/2/7', 'part': 'P6', 'measure': '51', 'page': 3, 'off': 'D5', 'on': 'C5', 'offblue': False, 'onblue': False, 'box': [921.715, 1159.67, 943.765, 1190.225], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/3/1/2/2/9', 'part': 'P4', 'measure': '67', 'page': 3, 'off': 'B-13', 'on': 'A-13', 'offblue': False, 'onblue': True, 'box': [786.11, 2627.475, 808.895, 2652.43], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/3/1/5/11/2', 'part': 'P9', 'measure': '76', 'page': 3, 'off': None, 'on': 'G4', 'offblue': None, 'onblue': False, 'box': [1845.01, 3190.89, 1869.8675, 3210.5625], 'kind': 'note'}
+{'plate': 'litolff', 'rg': 'glyph/3/1/5/11/3', 'part': 'P9', 'measure': '76', 'page': 3, 'off': 'G4', 'on': None, 'offblue': False, 'onblue': None, 'box': [1844.705, 3195.16, 1870.02, 3217.425], 'kind': 'note'}

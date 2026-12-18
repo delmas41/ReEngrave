@@ -1,0 +1,25 @@
+bar truth (litolff): Sean's answered bars on page(s) 2, 3 (352+320 bars)
+  held by BOTH files and scored: page(s) 3 | NOT SEEN (a truth page one of the files does not hold): 2
+  cannot see: every bar he has not answered; stems/beams/flags/dots as their own kind; clef/key/meter where his bars carry none; pitch where his answer left a bar a question; marks where his answer did not sweep marks
+  OFF -> ON, by kind (moved items only; every other item of his bars is the same in both):
+  pitch          right->wrong   0 | wrong->right   6 (HIDDEN 1, in a marked bar 4, blue 1) | unwritten->wrong   1 (blue 1) | right->gone   1 (in a marked bar 1) | unwritten->right   0
+  value          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   1 (in a marked bar 1) | unwritten->right   1 (in a marked bar 1)
+  rest           right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  extra          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  tie            right->wrong   2 (blue 2) | wrong->right   0 | unwritten->wrong   1 (in a marked bar 1) | right->gone   0 | unwritten->right   4 (HIDDEN 1, in a marked bar 3)
+  slash          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  slur (each)    right->wrong   2 (blue 2) | wrong->right   1 (in a marked bar 1) | unwritten->wrong   0 | right->gone   0 | unwritten->right   3 (in a marked bar 3)
+  mark:dynamic   right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:word      right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:hairpin   right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:staccato  right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:clef      right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  BAR TRUTH CHECK FAILS (litolff): right->wrong 4 (0 HIDDEN, 0 in a marked bar, 4 blue, 0 red), unwritten->wrong 2 (0 HIDDEN, 1 in a marked bar, 1 blue, 0 red) on page(s) 3; NOT SEEN: page(s) 2 -- must be 0 to land
+      UNWRITTEN->WRONG  p3 Clarinets bar 49 [tie] beat 0 E4: Sean tied | OFF - -> ON not tied (in a marked bar -- arc: tie or slur unread)
+      UNWRITTEN->WRONG  p3 Bassoons bar 67 [pitch] beat 0 G3: Sean G3 | OFF - -> ON Ab3 (blue -- arc: tie or slur unread)
+      RIGHT->WRONG  p3 Horns bar 72 [slur (each)] extra slur beat 0 -> bar 73 beat 0: Sean none | OFF (absent) -> ON slur bar 72 beat 0 -> bar 73 beat 0 (blue)
+      RIGHT->WRONG  p3 Horns bar 73 [slur (each)] extra slur beat 0 -> bar 74 beat 0: Sean none | OFF (absent) -> ON slur bar 73 beat 0 -> bar 74 beat 0 (blue)
+      RIGHT->WRONG  p3 Horns bar 72 [tie] beat 0 G4: Sean tied | OFF tied -> ON not tied (blue)
+      RIGHT->WRONG  p3 Horns bar 73 [tie] beat 0 G4: Sean tied | OFF tied -> ON not tied (blue)
+  Sean's single-note answers ("all of those boxed notes are naturals"): all held
+  natural        right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
