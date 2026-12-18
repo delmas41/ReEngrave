@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 154 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 26 gaps; 346 flag predicates; 29 record calls this map cannot resolve.
+Today: 154 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 26 gaps; 347 flag predicates; 31 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -241,7 +241,7 @@ A silence of a written length; a whole rest means the whole bar.
 - **hands on** (facts): `empty_bar_rest_search`, `empty_bar_whole_rest`, `head_ink_is_a_rest`, `notehead_is_a_whole_rest`, `notehead_is_an_eighth_rest`, `rest`, `rest_ink_contact`, `rest_is_not_a_rest`, `unboxed_ink_is_a_rest`, `unboxed_rest_shape`
 - **decided by** (ADJUDICATE): `adjudicate_empty_bar_whole_rest` -> `empty_bar_whole_rest`; `adjudicate_head_ink_is_a_rest` -> `head_ink_is_a_rest`; `adjudicate_narrow_box_is_an_eighth_rest` -> `notehead_is_an_eighth_rest`; `adjudicate_notehead_is_a_whole_rest` -> `notehead_is_a_whole_rest`; `adjudicate_rest_is_not_a_rest` -> `rest_is_not_a_rest`; `adjudicate_unboxed_ink_is_a_rest` -> `unboxed_ink_is_a_rest`
 - **read by GATHER** (2): `gather.py:gather_lowconf_rescue`, `page_claim_names.py:gather_page_claim_boxes`
-- **read by ADJUDICATE** (22): `adjudicators/family_precision.py:_cell_rest_boxes`, `adjudicators/family_precision.py:_rest_stroke_into_head_refusal`, `adjudicators/family_precision.py:_whole_rest_hangs_narrowing`, `adjudicators/head_rest_shape.py:read_head_ink`, `adjudicators/notehead_precision.py:_rest_twin_refusal`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `adjudicators/ownership.py:adjudicate_accidental_owner`, `adjudicators/rhythm.py:_attached_dots` +14 more
+- **read by ADJUDICATE** (23): `adjudicators/aug_dot_join.py:reconcile_unjoined_dots`, `adjudicators/family_precision.py:_cell_rest_boxes`, `adjudicators/family_precision.py:_rest_stroke_into_head_refusal`, `adjudicators/family_precision.py:_whole_rest_hangs_narrowing`, `adjudicators/head_rest_shape.py:read_head_ink`, `adjudicators/notehead_precision.py:_rest_twin_refusal`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `adjudicators/ownership.py:adjudicate_accidental_owner` +15 more
 - **read by EVALUATE** (10): `consequences.py:_contest_group`, `consequences.py:_left_the_bar`, `consequences.py:_missed_rest_witness`, `consequences.py:_reinstated_rest`, `consequences.py:_size_measure_rest_also_reads`, `consequences.py:_whole_rest_ink_twin`, `consequences.py:reinstate_rest_between_staves`, `rule size_head_ink_rest` +2 more
 - **read by INFER** (2): `infer rule collapse_narrowed_by_bar`, `inferences.py:_real_refusal_in_bar`
 - **read by EXPORT** (8): `export.py:_file_dropped_heads`, `export.py:_place_found_whole_rests`, `export.py:_place_notes`, `export.py:_whole_rest_ink_was_read`, `export.py:claim_guess_of`, `export.py:one_ink_guess_of`, `export.py:to_musicxml`, `lilypond.py:to_lilypond`
@@ -826,7 +826,7 @@ Which edition and movement this is; scanned or engraved.
 - `claimed_area` read by INFER: `infer rule carry_clef_past_unread_mark`, `infer rule collapse_slot_index_to_family_block`, `inferences.py:_clef_read_on`
 - `claimed_area` read by EXPORT: `export.py:_after_unread_clef`, `export.py:_clef_changes_by_bar`
 - `claimed_area` read by tools: `ink_owner.py:ask`, `ink_owner.py:head_read_sets_aside`, `page_ledger.py:GatherLedger.absorb`
-- `claimed_area` read only OFF by default: `adjudicators/family_precision.py:adjudicate_rest_is_not_a_rest`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `gather.py:gather_key_object`, `page_beams.py:gather_page_beams`, `page_claim_names.py:gather_page_claim_names`
+- `claimed_area` read only OFF by default: `adjudicators/aug_dot_join.py:dot_is_another_marks_ink`, `adjudicators/family_precision.py:adjudicate_rest_is_not_a_rest`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `gather.py:gather_key_object`, `page_beams.py:gather_page_beams`, `page_claim_names.py:gather_page_claim_names`
 - `claimed_area` belongs to: `--mark clef`, `--mark key`, `--mark meter`, `--mark header`, `--mark notehead`, `--mark stem`, `--mark accidental`, `--mark arc`, `--mark hairpin`, `--mark word`, `--mark tremolo`, `--mark barline`, `--mark bracket`, `--mark ink`
 
 ### `clef` (Q.CLEF) -- LIVE
@@ -1147,6 +1147,7 @@ Which edition and movement this is; scanned or engraved.
 - `glyph_strokes` read by ADJUDICATE: `adjudicators/accidental_twin_ink.py:_page_ink`, `adjudicators/beam_piece_ink.py:refusal`, `adjudicators/family_precision.py:_ink_owner_gate`, `adjudicators/family_precision.py:_rest_is_the_flag_of_a_stem`, `adjudicators/notehead_precision.py:_rest_box_held_by_size`, `adjudicators/notehead_precision.py:_stem_end_ink_claimed`, `adjudicators/notehead_precision.py:_taller_than_one_head`, `adjudicators/rhythm.py:_dot_ink_owned_elsewhere`, `adjudicators/rhythm.py:_flags_on_ink_stem`, `adjudicators/rhythm.py:_hangs_from_local_line`, `adjudicators/rhythm.py:_rest_box_is_a_stem`, `adjudicators/rhythm.py:_rest_by_line_and_side`, `adjudicators/rhythm.py:_rest_value_from_ink_height`, `adjudicators/rhythm.py:adjudicate_dot_role`, `adjudicators/rhythm.py:rest_is_arc_ink`, `adjudicators/stem_value.py:_on_beam_ink`, `adjudicators/stroke_owner.py:_box_shares`, `adjudicators/stroke_owner.py:_claims`
 - `glyph_strokes` read by EXPORT: `export.py:_unattached_dot_fate`
 - `glyph_strokes` read by tools: `ink_owner.py:_mark_claims`, `ink_owner.py:ask`, `ink_owner.py:head_read_sets_aside`, `ink_owner.py:stems_standing_on_the_head`, `not_dropped.py:_page_strokes_of`
+- `glyph_strokes` read only OFF by default: `adjudicators/aug_dot_join.py:dot_is_another_marks_ink`
 - `glyph_strokes` belongs to: `--mark ink`
 
 ### `group_symbol` (Q.GROUP_SYMBOL) -- LIVE
@@ -1506,10 +1507,11 @@ Which edition and movement this is; scanned or engraved.
 ### `notehead_is_an_eighth_rest` (Q.NOTEHEAD_IS_AN_EIGHTH_REST) -- LIVE
 
 - `notehead_is_an_eighth_rest` decided by: ADJUDICATE `adjudicators/narrow_rest.py:adjudicate_narrow_box_is_an_eighth_rest`
-- `notehead_is_an_eighth_rest` declared in `wants` (not a read): `adjudicate_meter`, `adjudicate_unboxed_ink_is_a_rest`, `adjudicate_voices`
+- `notehead_is_an_eighth_rest` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_meter`, `adjudicate_unboxed_ink_is_a_rest`, `adjudicate_voices`
 - `notehead_is_an_eighth_rest` read by ADJUDICATE: `adjudicators/rhythm.py:_glyph_left_the_bar`, `adjudicators/unboxed_rest.py:_head_box_is_the_rest`
 - `notehead_is_an_eighth_rest` read by EVALUATE: `consequences.py:_reinstated_rest`, `rule size_reinstated_rest`
 - `notehead_is_an_eighth_rest` read by EXPORT: `export.py:_place_notes`
+- `notehead_is_an_eighth_rest` read only OFF by default: `adjudicators/aug_dot_join.py:dot_is_another_marks_ink`
 - `notehead_is_an_eighth_rest` belongs to: `--mark rest`
 
 ### `notehead_is_not_a_notehead` (Q.NOTEHEAD_IS_NOT_A_NOTEHEAD) -- LIVE
@@ -1521,6 +1523,7 @@ Which edition and movement this is; scanned or engraved.
 - `notehead_is_not_a_notehead` read by INFER: `infer rule collapse_narrowed_by_bar`, `inferences.py:_real_refusal_in_bar`
 - `notehead_is_not_a_notehead` read by EXPORT: `export.py:_place_notes`, `export.py:claim_guess_of`
 - `notehead_is_not_a_notehead` read by tools: `head_extent.py:refused_as_head`, `ink_owner.py:ask`, `not_dropped.py:same_mark_boxes`
+- `notehead_is_not_a_notehead` read only OFF by default: `adjudicators/aug_dot_join.py:dot_is_another_marks_ink`
 - `notehead_is_not_a_notehead` belongs to: `--mark notehead`
 
 ### `notehead_letter_ink` (Q.NOTEHEAD_LETTER_INK) -- LIVE
@@ -1744,7 +1747,7 @@ Which edition and movement this is; scanned or engraved.
 
 - `rest` filed by: GATHER `gather.py:gather_glyph_families`
 - `rest` declared in `wants` (not a read): `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_event`, `adjudicate_head_ink_is_a_rest`, `adjudicate_meter`, `adjudicate_notehead_is_a_whole_rest`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stroke_owner`
-- `rest` read by ADJUDICATE: `adjudicators/family_precision.py:_cell_rest_boxes`, `adjudicators/family_precision.py:adjudicate_rest_is_not_a_rest`, `adjudicators/head_rest_shape.py:read_head_ink`, `adjudicators/notehead_precision.py:_rest_twin_refusal`, `adjudicators/rhythm.py:_attached_dots`, `adjudicators/rhythm.py:_bar_lengths_for`, `adjudicators/rhythm.py:adjudicate_dot_role`, `adjudicators/rhythm.py:adjudicate_duration`, `adjudicators/rhythm.py:adjudicate_event`, `adjudicators/rhythm.py:adjudicate_notehead_is_a_whole_rest`, `adjudicators/stroke_owner.py:_rest_shape_vetoes`
+- `rest` read by ADJUDICATE: `adjudicators/aug_dot_join.py:reconcile_unjoined_dots`, `adjudicators/family_precision.py:_cell_rest_boxes`, `adjudicators/family_precision.py:adjudicate_rest_is_not_a_rest`, `adjudicators/head_rest_shape.py:read_head_ink`, `adjudicators/notehead_precision.py:_rest_twin_refusal`, `adjudicators/rhythm.py:_attached_dots`, `adjudicators/rhythm.py:_bar_lengths_for`, `adjudicators/rhythm.py:adjudicate_dot_role`, `adjudicators/rhythm.py:adjudicate_duration`, `adjudicators/rhythm.py:adjudicate_event`, `adjudicators/rhythm.py:adjudicate_notehead_is_a_whole_rest`, `adjudicators/stroke_owner.py:_rest_shape_vetoes`
 - `rest` read by EXPORT: `export.py:_file_dropped_heads`, `export.py:_place_notes`, `export.py:to_musicxml`, `lilypond.py:to_lilypond`
 - `rest` belongs to: `--mark rest`
 
@@ -2161,4 +2164,4 @@ none
 
 A record call whose quantity is computed (the accessors themselves, a loop this map cannot follow). Listed so the count can only go down.
 
-`adjudicate.py:Evidence._note .state(<parameter quantity>)`, `adjudicate.py:Evidence.admitted .verdict(<parameter quantity>)`, `adjudicate.py:Evidence.refusals .refusals(<parameter quantity>)`, `adjudicate.py:Evidence.rows .rows(<parameter quantity>)`, `adjudicate.py:Evidence.state .state(<parameter quantity>)`, `adjudicate.py:Evidence.verdict .verdict(<parameter quantity>)`, `adjudicate.py:Evidence.verdicts .verdicts(<parameter quantity>)`, `adjudicate.py:adjudicate_one .verdict`, `consequences.py:_missed_rest_witness .verdict`, `export.py:_family_refusals .verdicts_of`, `export.py:_non_detector_ink .obs_of`, `export.py:coverage .verdicts_of`, `groups.py:_candidate_rows .state`, `groups.py:_candidate_rows .verdict`, `infer.py:_admit .verdict`, `ink_owner.py:InkOwners.from_evidence .rows`, `ink_owner.py:InkOwners.from_evidence .verdicts`, `page_owner.py:LogRows.abs .refusals(<parameter q>)`, `page_owner.py:LogRows.obs .rows(<parameter q>)`, `page_owner.py:_Flip.obs .obs(<parameter q>)`, `pipeline.py:divergence .verdict`, `record.py:Log.record .verdict`, `record.py:Log.state .refusals(<parameter quantity>)`, `record.py:Log.state .rows(<parameter quantity>)`, `record.py:Log.verdict .verdicts(<parameter quantity>)`, `regather_report.py:extract_facts .verdict`, `review/rerun.py:rebuild_gather .abstain`, `review/rerun.py:rebuild_gather .observe`, `trace.py:population_of .obs_of`
+`adjudicate.py:Evidence._note .state(<parameter quantity>)`, `adjudicate.py:Evidence.admitted .verdict(<parameter quantity>)`, `adjudicate.py:Evidence.refusals .refusals(<parameter quantity>)`, `adjudicate.py:Evidence.rows .rows(<parameter quantity>)`, `adjudicate.py:Evidence.state .state(<parameter quantity>)`, `adjudicate.py:Evidence.verdict .verdict(<parameter quantity>)`, `adjudicate.py:Evidence.verdicts .verdicts(<parameter quantity>)`, `adjudicate.py:adjudicate_one .verdict`, `adjudicators/aug_dot_join.py:_LogAsEvidence.rows .rows(<parameter quantity>)`, `adjudicators/aug_dot_join.py:_LogAsEvidence.verdict .verdict(<parameter quantity>)`, `consequences.py:_missed_rest_witness .verdict`, `export.py:_family_refusals .verdicts_of`, `export.py:_non_detector_ink .obs_of`, `export.py:coverage .verdicts_of`, `groups.py:_candidate_rows .state`, `groups.py:_candidate_rows .verdict`, `infer.py:_admit .verdict`, `ink_owner.py:InkOwners.from_evidence .rows`, `ink_owner.py:InkOwners.from_evidence .verdicts`, `page_owner.py:LogRows.abs .refusals(<parameter q>)`, `page_owner.py:LogRows.obs .rows(<parameter q>)`, `page_owner.py:_Flip.obs .obs(<parameter q>)`, `pipeline.py:divergence .verdict`, `record.py:Log.record .verdict`, `record.py:Log.state .refusals(<parameter quantity>)`, `record.py:Log.state .rows(<parameter quantity>)`, `record.py:Log.verdict .verdicts(<parameter quantity>)`, `regather_report.py:extract_facts .verdict`, `review/rerun.py:rebuild_gather .abstain`, `review/rerun.py:rebuild_gather .observe`, `trace.py:population_of .obs_of`
