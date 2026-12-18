@@ -92,12 +92,13 @@ EXTRA_QUANTITIES = ("page_arc_binding",)
 LEAN_GROUPS: Dict[str, Tuple[str, ...]] = {
     "accidental": ("accidental", "accidental_owner", "accidental_is_not_an_accidental", "accidental_staff_position"),
     "pitch": ("notehead_staff_position", "notehead_position", "pitch"),
-    "mark_reading": ("dynamic", "direction", "dynamic_is_not_a_dynamic", "dynamic_letter", "wedge_box"),
+    "mark_reading": ("dynamic", "direction", "dynamic_is_not_a_dynamic", "dynamic_letter", "wedge_box",
+                     "wedge_anchor"),   # 2.601 r4: where a read wedge was bound / why it was not (Probe I)
     "words": ("direction_word",),
     "ink_reads": ("ink", "head_ink", "cell_ink_pieces", "unboxed_rest_shape", "empty_bar_rest_search"),
     "arc_trace": ("page_arc", "page_span", "system_arc"),
     "articulation": ("dot_role", "fermata_owner"),
-    "slash": ("stem_slash",),
+    "slash": ("stem_slash", "tremolo_binding"),   # 2.601 r4: the binder's page verdict (Probe I)
     "clef": ("clef",),
     "rest_refusal": ("rest_is_not_a_rest",),
 }
