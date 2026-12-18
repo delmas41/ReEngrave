@@ -206,6 +206,7 @@ upstream reason on Litolff -- the mark's ink TOUCHES another mark and is read as
 the bar-start eighth rest, D and 2.585; a word stacked down a system touching slurs and beams, G). page-facts already says
 "Litolff MERGES and Breitkopf SHATTERS: an ink component is not a mark". Whether one reader that separates touching ink by
 stroke would serve all three is a probe of its own.
+(Counted the same day by Probe T, below: mostly false -- touching is as common among the marks we read right.)
 
 ## Probe F (2026-12-18; the probe's numbers, its own look at crops of all 104 dynamic loss rows' cells; Breitkopf's inside-word cases unchecked on the print; `probe-F/`): dynamics lost or written wrong, ledger groups 9, 14, 22, 38 and every other `dynamic` row
 
@@ -247,3 +248,46 @@ ledger gives a stage by nearness, not by the verdict's owner -- a ledger fix (th
 - Decided staccato verdicts whose owner note is not in the file (`staccato_owning_notehead_not_written`): Litolff 15 of 138,
   Breitkopf 56 of 1064 -- they hang on notes not written; connecting them would be guessing (rule 6).
 - Extras (28 rows: 15 on kept articStaccato boxes, 13 written from no box) were not opened on the print.
+
+## Probe F2 (2026-12-18; the probe's numbers, its own script on the 600-dpi raster and its own look at crops; `probe-F2/`): can the letters of a dynamic be counted from the mark's own ink?
+
+Cause: STAGED `adjudicate_dynamic` counts detector letter boxes; the ink holds the answer -- after undoing the italic slant each
+`f` or `p` is one long stem, and an `s` or `m` is x-height ink left of the first stem. CORRECTION to Probe F: Breitkopf is not
+unreadable -- Probe F cropped the PDF's embedded image (5272 px wide) while the pipeline renders at 600 dpi (5935 px), so every
+Breitkopf box sat off its letters. Process lesson: check which raster a crop came from (boxes on a clef and a notehead) before
+concluding a plate cannot be read.
+
+- Counted both ways (right / lost): `sf` Litolff 82 / 16, Breitkopf 1 / 3; `ff` 65 / 11, 9 / 2; `pp` 16 / 5, 7 / 2; single `p`
+  65 / 12, 19 / 4; single `f` 63 / 8, 38 / 2; `mf` Breitkopf 10 / 0; `fz` Breitkopf 3 / 1. No `fp` or `sfz` on these pages.
+- The rule, OURS (nothing of Sean's): a dynamic is one run of bold italic letters; each `f` or `p` has one long stem; an `s` or
+  `m` is x-height ink left of the first stem; never a note's stem or a barline that only touches the run; never a letter with
+  word letters on both sides; where the ink is fused or unclear, abstain. Its cut-offs (in staff spaces) may only narrow.
+- Dry run (stem count + left letter; `f` against `p` naming not scored): Litolff lost evaluated 34 -- reads 13 (`sf` 8, `ff` 3,
+  `f` 1, `p` 1), abstains 21, wrong 0; right evaluated 251 -- CHANGES 10 (a note's stem ending on the letter, or a barline
+  pressed against it, not removed), abstains 49. Breitkopf lost evaluated 2 -- reads 0, wrong 1; right 63 -- changes 0, abstains
+  9. On 162 detector dynamic places with no truth: reads 83 (2 of them a `p` inside "espr.", by the probe's look), abstains 79.
+  52 Litolff and 5 Breitkopf lost dynamics have no box in the staff band and were not evaluated.
+- GATE: line 3 fails (10 right changed, must be 0). NOT YET A LANE. The failure is again ink that TOUCHES (a stem or barline on
+  the letter). A further probe would cut touching stems and barlines by ink and re-run this exact dry run; it waits on Probe T.
+
+## Probe T (2026-12-18; the probe's numbers, its own script on the pipeline's 600-dpi deskewed render, alignment checked on 150 head boxes per page; about 85 lost and 30 right crops looked at; `probe-T/`): is "its ink touches another mark" what the lost marks share?
+
+The manager's reading after probes B, D, G, H and F2 was: one likeness, touching ink. COUNTED, IT IS MOSTLY FALSE. Touching is the
+normal state of ink on Litolff: among marks we read RIGHT the script already finds a touch on 51% of black heads, 53% of hollow
+heads, 68-88% of accidentals, 73% of eighth rests, 60% of dynamics. A count of "touches" cannot set the lost apart from the right.
+Process lesson: a likeness named by the manager from four reports is a hypothesis; count it on the right ones before it steers a
+lane. A rule has to name WHICH touch (head with its chord mate, sign with head) and be measured against the right ones.
+
+- Litolff, touches among lost against right (marks the script could decide): hollow head 67 of 86 (78%) / 431 of 808 (53%);
+  black head 23 of 32 (72%) / 1253 of 2436 (51%); natural 55 of 58 / 154 of 175; sharp 13 of 18 / 38 of 52; flat 8 of 9 /
+  40 of 59; whole-bar rest 6 of 7 / 267 of 766; quarter rest 9 of 12 / 78 of 373; eighth rest 9 of 11 / 74 of 101; dynamic 5 of 8
+  / 171 of 291. A real gap only for hollow heads (+25 points), flats (+21) and rests on very small counts.
+- Breitkopf: about 20 lost marks in the counted stages -- too few to say anything.
+- The probe's look disagreed with its script on 17 of 70 lost crops (11 where the script said free and the look saw a touch:
+  chord heads on one stem, a sign beside a head), so the lost rates are lower bounds; right-mark agreement is thin (30 crops).
+- Largest pairs on Litolff, lost against right: a head with its chord mate, a neighbouring head or a stem 90 / 1684; a sign
+  with a head or barline 76 / 232; a rest with a stem or neighbour 24 / 419.
+- A ledger fault found on the way: about 21 dynamic and 18 staccato "kept where nothing is printed" first-loss rows are marks WE
+  wrote that his truth lacks (extras), not marks of his we lost. The ledger's round 3 splits the two.
+- Earlier work on separating touching ink, none of it by stroke: 2.573 / 2.578 (a chord's second ring), 2.574 (the slit rule),
+  2.585 (rests under a wrong box), 2.194 / 2.186 (the shared ink map), 2.587 cause (a). NO LANE.
