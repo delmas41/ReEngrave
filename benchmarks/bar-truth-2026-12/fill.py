@@ -493,6 +493,35 @@ def score_xml(attrs: ET.Element, voices: List[List[dict]], prov: List[List[str]]
                 (n if x.tag == "tie" else n.find("notations")).remove(x)
         add_slur(post, "stop")
         ms.append(post)
+    # a trill line running into the next bar ends on the hidden note after; one running in from the bar before starts
+    # on the hidden note before (Litolff p9 timpani 251-252), so the tile draws the line over its own notes
+    mk_ = [k_ for k_, _ in (marks or [])]
+    if ("trill-line-start" in mk_) != ("trill-line-stop" in mk_) and v1_notes:
+        into = "trill-line-start" in mk_
+        if into and ms[-1] is m:
+            post = _hidden_bar("2", {0: [first_name(v1_notes[-1])]}, "stop", mid)
+            for n in post.findall("note"):
+                for x in n.findall("tie") + n.findall("notations/tied"):
+                    (n if x.tag == "tie" else n.find("notations")).remove(x)
+            ms.append(post)
+        if not into and ms[0] is m:
+            pre = _hidden_bar("0", {0: [first_name(v1_notes[0])]}, "start", mid)
+            for n in pre.findall("note"):
+                for x in n.findall("tie") + n.findall("notations/tied"):
+                    (n if x.tag == "tie" else n.find("notations")).remove(x)
+            a = m.find("attributes")
+            m.remove(a)
+            pre.insert(0, a)
+            ms.insert(0, pre)
+        n = next((x for x in (ms[-1] if into else ms[0]).findall("note")), None)
+        if n is not None:
+            nots = n.find("notations")
+            if nots is None:
+                nots = ET.SubElement(n, "notations")
+            orn = ET.SubElement(nots, "ornaments")
+            if not into:
+                ET.SubElement(orn, "trill-mark").set("print-object", "no")
+            ET.SubElement(orn, "wavy-line", type="stop" if into else "start", number="1")
     score = ET.Element("score-partwise", version="4.0")
     sp = ET.SubElement(ET.SubElement(score, "part-list"), "score-part", id="P1")
     ET.SubElement(sp, "part-name").text = ""
