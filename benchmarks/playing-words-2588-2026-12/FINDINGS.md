@@ -177,3 +177,16 @@ place; the three `più` are right by his own truth and written blue (general cri
 written plain); the scorer's phrase is with the bar-truth session. The 2.303 ink test and the near-miss sibling stay
 OFF. To the ledger: `faster` (line-retry reader + lexicon), `dolce sempre` (a witness far from its copy), and the
 round-3 leftovers.
+
+### Round 3c, the accounting before the landing (2026-12-18; the lane's, from the replay's two written files)
+- Litolff's `dynamics +1` is the ECHO's: `dimin`, blue, p8 system 0 Cello bar index 4 (file bar 109), witness the
+  READ `dimin` on staff 5 of that bar, likeness 0.927; printed under the Cello staff (the lane's look). The export
+  carries it as `<other-dynamics>`, so the file line counts it as a dynamic.
+- The echo's part by place: Litolff 12 `cresc.` (p2 Horns, Violin I, Viola bar 18; p2 Violin II, Cello & Bass bar
+  34; p4 Bassoon; p6 Oboe 167; p6 Viola, Contrabass 166; p9 Cello; p11 Violin II, Contrabass) + the `dimin`;
+  Brahms 8 (3 `più` p4 bar 63 Flute, Oboe, Contrabass; p4 Contrabass 72 `Cresc.`; p5 Timpani `Cresc`; p12 Flute
+  `dim.`, `Cresc.`, Viola `dim.`). The echo only adds. Every other difference is one of the six 2.303 refusals
+  (`copy_not_on_this_staffs_ink`: `faster` x5, `dolce sempre` x1), each leaving red unread text at its place.
+- Brahms p5 Timpani `Cresc`: written in the same bar as its witness (staff 5, bar index 2). The witness itself may be
+  filed a bar early (the word starts 6 px left of the barline) -- the word reader's bar, to the ledger.
+- Sent to land: `OMR_WORD_INK_ECHO` ON, dynamic words only (`brief_land_2588_echo.md`).
