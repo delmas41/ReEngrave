@@ -717,11 +717,11 @@ def rest_loss(ctx: Ctx, it: dict) -> dict:
     x, xhow = ctx.geo.x(it["page"], it["system"], it["cell"], t)
     if it.get("q") is None:          # a whole-bar rest stands in the middle of its bar, not at its beat: the whole bar is its place
         x, xhow = None, "whole bar (a bar rest)"
-    in_cell = [ctx.rec.by_subject[s] for s in set(ctx.rec.by_cell.get(place, [])) if s in ctx.rec.by_subject]
+    in_cell = [ctx.rec.by_subject[s] for s in sorted(set(ctx.rec.by_cell.get(place, []))) if s in ctx.rec.by_subject]
     in_cell += [b for b in ctx.rec.boxes.get(it["page"], []) if (b.system, b.staff, b.cell) == place[1:] and b not in in_cell]
     rests = [b for b in in_cell if (b.cat == "rest" or b.cls.startswith("rest")) and (x is None or abs(b.cx - x) <= 2.0 * sp)]
     # a bar rest is printed as a whole rest: a whole-rest box first, then any other rest box of the bar (named in the row)
-    rests.sort(key=lambda b: (abs(b.cx - x) if x is not None else (0 if b.cls == "restWhole" else 1)))
+    rests.sort(key=lambda b: ((abs(b.cx - x) if x is not None else (0 if b.cls == "restWhole" else 1)), b.box[0], b.subject))
     red = red_of(ctx, place)
     ev = dict(match=xhow, red=red, notes_here=notes_here)
     for b in rests:
@@ -755,7 +755,7 @@ def rest_loss(ctx: Ctx, it: dict) -> dict:
             if er and abs(b.cx - x) <= 1.5 * sp:
                 return fate(OPEN if er["outcome"] != "decided" else REFUSED, er["decider"], er["reason"], er["margin"],
                             how="a head box %s at its place, 'is it an eighth rest': %s" % (b.cls, er["reason"]), box=b.subject, **ev)
-    ur = [ctx.rec.standing(s, "unboxed_ink_is_a_rest") for s in set(ctx.rec.by_cell.get(place, []))]
+    ur = [ctx.rec.standing(s, "unboxed_ink_is_a_rest") for s in sorted(set(ctx.rec.by_cell.get(place, [])))]
     ur = [v for v in ur if v and not (v["outcome"] == "decided" and v["value"] in (False, "False"))]
     if ur:
         v = ur[0]

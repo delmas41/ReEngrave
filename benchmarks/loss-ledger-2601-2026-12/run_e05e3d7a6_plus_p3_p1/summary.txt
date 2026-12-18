@@ -16,11 +16,11 @@ BY STAGE (first losses; hidden in brackets)
   ADJUDICATE: kept where nothing is printed            42 (19)         75 (26)         1
   GATHER: never boxed                                  6 (4)           108 (52)        115
   after GATHER: boxed, then lost (cannot tell where)   22 (15)         58 (26)         14
-  EXPORT: written at another beat or place             16 (0)          50 (4)          52
+  EXPORT: written at another beat or place             16 (0)          49 (4)          49
   ADJUDICATE: refused                                  2 (1)           41 (21)         84
   ADJUDICATE: left open                                3 (0)           29 (3)          43
   ADJUDICATE: arc binding left open                    4 (0)           28 (8)          0
-  EXPORT: decided, not written                         5 (1)           16 (6)          25
+  EXPORT: decided, not written                         5 (1)           17 (6)          28
   GATHER: boxed as another kind                        4 (0)           11 (3)          25
   EVALUATE: changed by a rule                          0 (0)           11 (0)          12
   ADJUDICATE: arc bound otherwise                      1 (0)           5 (4)           0
@@ -58,7 +58,7 @@ GROUPS by (kind, stage, reader, reason), largest first -- lost per publisher, hi
   14. word     ADJUDICATE: decided to another value         word reading                             cannot tell why
       lost Breitkopf 14 / Litolff 5 | hidden 16 | hangs 0 | missing: words
   15. rest     EXPORT: written at another beat or place     export                                   its rest box written at another beat
-      lost Breitkopf 8 / Litolff 10 | hidden 2 | hangs 7
+      lost Breitkopf 8 / Litolff 9 | hidden 2 | hangs 4
   16. note     after GATHER: boxed, then lost (cannot tell where) accidental to note                       a sign box beside the head, within a step of its height (accidentalFla...
       lost Breitkopf 3 / Litolff 13 | hidden 9 | hangs 10 | missing: accidental
   17. note     EXPORT: written at another beat or place     export                                   his note of another beat written here (the bar's time slid)
