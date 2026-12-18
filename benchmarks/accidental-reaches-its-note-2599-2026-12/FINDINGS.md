@@ -153,3 +153,37 @@ ink alone does not lose a sign. (Manager's: 2.565 asked a different question -- 
 of 17 -- and found setting the barline aside harms the detector; this is the claim's width, not the ink.)
 LANDING: held until the full page sample can be read with the rule on (after 2.593 lands and the shared baseline is
 re-saved); then ON in one landing.
+
+## Round 3 (2026-12-17; Opus; `origin/lane-2.599` 09e1658ad -- scripts and data only, nothing in `tools/`; reader-level replays on the six pages, no gathers; the lane's numbers, filed by the manager)
+**Cause and lesson.** Round 2's "the barline claim holds the sign ink of 26 lost notes" counted sign pieces
+OVERLAPPING the claim rectangle; the sign reader holds a stroke only where its CENTRE stands inside
+(`page_accidental_ink.held_strokes`). By the reader's own rule the barline claim holds sign ink before 10 lost notes
+and the word claim before 2. Lesson: count a blocker with the consumer's own rule; an overlap count is a different
+measurement, and it opened this round's main item on a number 2.5 times too high.
+
+**Claims narrowed to their own ink** (barline: its measured line, `barline_ink.page_pieces`; word: the strokes
+wholly inside it; the natural rule on in every arm). Barline arm: 5 lost signs read, all the right kind, all blue
+(Oboes 21 B natural, Oboe 229 B natural, Clarinet 211 D flat, 213 E flat, 275 C sharp); 0 wrong; 0 counted kept
+signs changed (one misbound natural claim on p2 Violin I 21 drops; the written file after the drop not measured); 0
+new false signs. It frees 57 strokes, 8 of them stem-length uprights (a cost for the stem reader, not run); 67
+barline claims found no measured line and kept their rectangle (34 on p6). Word arm: 0 read, 0 new, 0 changed.
+Below the bar of 12: NOT BUILT. The claim is filed in `gather.gather_barline_claim`.
+
+**The unread signs as one population** (group C's 31 + group D's 21 whose own sign is unread). By what the ink shows,
+both sides against the 185 kept signs: a sign printed TOUCHING its own note, so the scan makes sign and head one
+black shape and the head's box holds it -- 12 lost with no detector box at the sign's height, against 4 kept (crops
+p6 Clarinet 155, Bassoon 155, p10 Violin 279; the lane's reading, not checked with Sean); held by the barline claim
+7 lost / 2 kept; too small against the page's signs 4 / 0; held by an arc 3 / 3; uprights never joined 12 lost / 123
+kept -- ordinary, not a cause; other 15. NOT BUILT: releasing the head hold alone reads none (round 2); separating
+the sign needs the notehead's own ink outline, which lives in `head_place_ink.py` (lane 2.593's file).
+
+**Group A, the 20 with no sign printed before the note.** 18 are tied in from the bar before, where the sign is
+printed. 17 of those fail because the earlier note is wrong or missing (its own sign lost in groups B, C or D, or the
+note never written), so they belong to the earlier note. One (p8 Violin 232) has the earlier note right and NO TIE
+READ across the barline; the carry acts only on a written tie (`export.py`, `OMR_TIE_CARRIES_ACCIDENTAL`) -- lane
+2.595's ground. p6 Violin 157: the sharp itself was read as an F5 notehead. p6 Clarinet 153: the natural is fused
+into the chord's head.
+
+**Manager (OURS).** Nothing buildable this round, by the lane's own bar. The largest remaining likeness -- a sign
+touching its note -- waits for the notehead's ink outline, so the lane's next round follows 2.593's landing. The
+barline narrowing (5 for 57 freed strokes) is not worth its risk alone.
