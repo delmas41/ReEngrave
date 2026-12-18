@@ -8,6 +8,7 @@
 # 6/8 throughout (3 quarters); dotted-quarter chords are written /4.
 # Vl I 67-68 (2026-12-17, mine from the print): two arcs leave each chord, from B4 and G5 only, into the next
 # chord of B4+G5; D4 and G3 are not tied.
+# Clarinet 66 (Sean 2026-12-17, on the print crop): the black head above the second chord is "Not a note - printer error".
 
 
 [0 Flute]   # system 0, staff 0
@@ -44,7 +45,7 @@
 63: Bb4+Db5/4 r/8 C#4+Bb4/4.  {staccato@0 piu-f@1.5}
 64: C#5+Bb5/4. F#4+Bn4/4.
 65: Bn4+F#5/4. F#4+B#4/4.
-66: B#4+F#5/4. E#4+C#5/4.   ? Is the stemless black head left of the last chord a real G5? Choices: a note G5 / not a note
+66: B#4+F#5/4. E#4+C#5/4.
 67: C#5+E#5/4. En4+C#5/4.
 68: C#5+En5/4. E4+C#5/8 r/8*2  {staccato@1.5}
 69: E5+C#6/2.  {ff@0}

@@ -1019,7 +1019,7 @@
    },
    "ours_whole_rest_only": false,
    "mine_events": "B#4+F#5/4. E#4+C#5/4.",
-   "mine_ask": "Is the stemless black head left of the last chord a real G5? Choices: a note G5 / not a note",
+   "mine_ask": null,
    "mine_marks": "",
    "program_marks": "",
    "mine_marks_added": 0,
