@@ -1,0 +1,12 @@
+{
+ "answers": [
+  {
+   "date": "2026-12-18",
+   "tile": "out/print/2600-r1/litolff_p6_s1_st1_bar9.png (on origin/lane-2.600 9a4941bbb)",
+   "shown": "Litolff p6, Oboe staff (system 1, staff 1, cell 9; written bar 167) from its clef and key, with the bars either side; one thin red box of ours on a filled block hanging under a line beneath the bar's notes",
+   "asked": "Is the boxed block the other player's whole rest? (Your truth has this bar as one voice: r/8 G5/8 A5/8 Bb5/8, cresc.)",
+   "said": "Yes whole rest.",
+   "ours": "The bar is two voices: r/8 G5/8 A5/8 Bb5/8 || R. The bar truth (GENERATED) still has one voice until the 2.448 session records it. He was also sent the sheet of six Mozart blocks the rule would read (mozart_six_blocks.png) with no question; he said nothing about it."
+  }
+ ]
+}
