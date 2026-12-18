@@ -41,6 +41,9 @@ COLUMN_Y_SPACES = 1.7
 #: a box can identify ONE head only if it is at most this many spaces tall (judged heads' boxes: max 1.89 sp; the boxes over two heads
 #: that pulled wrong readings in round 1 are 3.4 sp)
 BOX_ONE_HEAD_MAX_SPACES = 2.5
+#: r11: a box taller than that is looked through WHOLE for its head's step (a head is at least half a space inside its box's edges): the box
+#: says where to look, the ink which step (Litolff p8 Clarinets bar 24: head + stem boxed, the middle-window read B4 under a C5 head)
+TALL_BOX_WHOLE_WINDOW = True
 #: a hollow head's hole cut by its staff line is at most this tall, the line included; two holes in the spaces either side of one line
 #: measure more (Litolff judged: one hole across its line q95 0.95 / max 0.98 sp; two holes either side q05 1.12, min 0.69 -- the cut-off
 #: decides only where the hole is ALSO checked against the reading, so the overlap below 1.0 can only refuse, never misplace)
@@ -411,6 +414,13 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
         return n/sp, reached
     seedpos=[pos_of((s[0]+s[1])/2) for s in seeds]
     cands=[[p for p in range(int(np.floor(sp_-1.5)),int(np.ceil(sp_+1.5))+1) if abs(p-sp_)<=1.5] for sp_ in seedpos]
+    if TALL_BOX_WHOLE_WINDOW:
+        # r11: a box taller than one head says only that its head is somewhere INSIDE it (a head boxed with its stem: Litolff p8 Clarinets
+        # bar 24) -- the head's step is looked for across the whole box, never only near the box's middle, and never outside the box
+        for i,(s0,s1) in enumerate(seeds):
+            if (s1-s0)>BOX_ONE_HEAD_MAX_SPACES*sp:
+                lo=int(np.ceil(pos_of(s0)+1.0)); hi=int(np.floor(pos_of(s1)-1.0))
+                if hi>=lo: cands[i]=list(range(lo,hi+1))
     D={}
     def dep(l,side):
         if (l,side) not in D: D[(l,side)]=depth(l,side)
