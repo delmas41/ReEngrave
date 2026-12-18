@@ -1,0 +1,77 @@
+11 ('right->wrong', 'bound')
+4 ('right->wrong', 'reading')
+1 ('right->wrong', 'stacked_upper')
+1 ('right->wrong', 'unmatched')
+4 ('wrong->right', 'bound')
+29 ('wrong->right', 'reading')
+4 ('wrong->right', 'unmatched')
+4 ('wrong->wrong', 'bound')
+6 ('wrong->wrong', 'reading')
+2 ('wrong->wrong', 'unmatched')
+
+right->wrong bound 10 Bassoon bar 275 beat 0 D4 D4 D4 C4 glyph/10/0/3/1/7 1.19 2.0
+right->wrong bound 10 Clarinet bar 288 beat 0 F4 F4 F4 G4 glyph/10/1/2/0/12 7.0 6.0
+right->wrong bound 4 Bassoon bar 95 beat 1 F3 F3 F3 Eb3 glyph/4/0/3/12/2 2.06 3.0
+right->wrong bound 4 Oboe bar 94 beat 0 F5 F5 F5 G5 glyph/4/0/1/11/13 -0.26 -1.0
+right->wrong bound 4 Violin bar 109 beat 0.5 Bb4 Bb4 Bb4 Ab4 glyph/4/1/7/11/4 4.08 5.0
+right->wrong bound 6 Clarinet bar 148 beat 0 D5 D5 D5 E5 glyph/6/0/2/3/9 1.5 1.0
+right->wrong bound 8 Clarinet bar 235 beat 0 Bb4 Bb4 Bb4 C5 glyph/8/1/2/7/6 3.56 3.0
+right->wrong bound 8 Trumpet bar 231 beat 0 D5 D5 D5 C5 glyph/8/1/5/3/1 2.28 3.0
+right->wrong bound 9 Clarinet bar 261 beat 0 E4 E4 E4 F4 glyph/9/0/2/14/2 7.52 7.0
+right->wrong bound 9 Horn bar 249 beat 0 D5 D5 D5 C5 glyph/9/0/4/2/8 2.34 3.0
+right->wrong bound 9 Oboe bar 271 beat 0 D5 D5 D5 Eb5 glyph/9/1/1/9/3 2.0 1.0
+right->wrong reading 10 Violin bar 289 beat 0 Eb4 Eb4 Eb4 D4 glyph/10/1/8/1/1 7.943 9.0
+right->wrong reading 4 Bassoon bar 89 beat 0 C3 C3 C3 Cb3 glyph/4/0/3/6/4 4.78 5.0
+right->wrong reading 4 Horn bar 94 beat 0 E5 E5 E5 D5 glyph/4/0/4/11/7 1.26 2.0
+right->wrong reading 4 Violin bar 106 beat 0.5 D5 D5 D5 Eb5 glyph/4/1/8/8/10 1.56 1.0
+right->wrong stacked_upper 10 Oboe bar 291 beat 0 G5 G5 G5 Ab5 glyph/10/1/1/3/1 -1.0 -1.64
+right->wrong unmatched 4 Oboe bar 102 beat 0 F5 F5 F5 Bb5   
+wrong->right bound 10 Viola bar 292 beat 0 F3 F3 G3 F3 glyph/10/1/9/4/2 7.0 8.0
+wrong->right bound 2 Horns bar 23 beat 0 D5 D5 C5 D5 glyph/2/0/4/6/6 2.68 2.0
+wrong->right bound 2 Viola bar 48 beat 0 F3 F3 G3 F3 glyph/2/1/9/14/8 7.32 8.0
+wrong->right bound 8 Bassoon bar 245 beat 1.5 Ab2 Ab2 Bb2 Ab2 glyph/8/1/3/17/10 6.4 7.0
+wrong->right reading 10 Bassoon bar 293 beat 0 D3 D3 Eb3 D3 glyph/10/1/3/5/7 3.3 4.0
+wrong->right reading 10 Bassoon bar 294 beat 0 D3 D3 Eb3 D3 glyph/10/1/3/6/8 3.34 4.0
+wrong->right reading 10 Clarinet bar 292 beat 0 G4 G4 A4 G4 glyph/10/1/2/4/6 5.0 6.0
+wrong->right reading 10 Horn bar 275 beat 0 D5 D5 E5 D5 glyph/10/0/4/1/6 1.34 2.0
+wrong->right reading 10 Horn bar 276 beat 0 D5 D5 E5 D5 glyph/10/0/4/2/2 1.22 2.0
+wrong->right reading 10 Oboe bar 288 beat 0 Eb5 Eb5 F5 Eb5 glyph/10/1/1/0/10 -0.4 1.0
+wrong->right reading 10 Oboe bar 290 beat 0 Eb5 Eb5 F5 Eb5 glyph/10/1/1/2/1 0.3 1.0
+wrong->right reading 2 Bassoons bar 48 beat 0 B2 B2 C3 B2 glyph/2/1/3/14/5 4.9 6.0
+wrong->right reading 2 Clarinets bar 48 beat 0 G4 G4 A4 G4 glyph/2/1/2/14/13 5.36 6.0
+wrong->right reading 2 Violin I bar 36 beat 0 D5 D5 Eb5 D5 glyph/2/1/7/2/0 1.44 2.0
+wrong->right reading 2 Violin II bar 19 beat 0 Eb5 Eb5 F5 Eb5 glyph/2/0/8/2/15 0.14 1.0
+wrong->right reading 2 Violin II bar 20 beat 0 F#4 F#4 E#4 F#4 glyph/2/0/8/3/3 7.76 7.0
+wrong->right reading 4 Bassoon bar 88 beat 0 Cb3 Cb3 Bb2 Cb3 glyph/4/0/3/5/9 6.0 5.0
+wrong->right reading 4 Clarinet bar 85 beat 0 D5 D5 C5 D5 glyph/4/0/2/2/4 2.58 2.0
+wrong->right reading 4 Horn bar 102 beat 0 G4 G4 A4 G4 glyph/4/1/4/4/9 5.24 6.0
+wrong->right reading 4 Horn bar 103 beat 0 G4 G4 A4 G4 glyph/4/1/4/5/5 5.14 6.0
+wrong->right reading 4 Horn bar 112 beat 0.5 C5 C5 B4 C5 glyph/4/1/4/14/14 3.56 3.0
+wrong->right reading 4 Oboe bar 103 beat 0 F5 F5 G5 F5 glyph/4/1/1/5/14 -0.64 0.0
+wrong->right reading 4 Viola bar 106 beat 1 Bb3 Bb3 Ab3 Bb3 glyph/4/1/9/8/10 5.54 5.0
+wrong->right reading 6 Bassoon bar 166 beat 0 Bb2 Bb2 Ab2 Bb2 glyph/6/1/3/8/5 6.7 6.0
+wrong->right reading 6 Cello bar 148 beat 0 Eb4 Eb4 F4 Eb4 glyph/6/0/8/3/1 -0.54 0.0
+wrong->right reading 6 Clarinet bar 164 beat 0 A4 A4 Bb4 A4 glyph/6/1/2/6/3 4.5 5.0
+wrong->right reading 6 Violin bar 157 beat 0 D5 D5 Eb5 D5 glyph/6/0/5/12/13 1.44 2.0
+wrong->right reading 6 Violin bar 170 beat 0 A4 A4 G4 A4 glyph/6/1/8/12/5 5.52 5.0
+wrong->right reading 8 Horn bar 236 beat 0 D5 D5 C5 D5 glyph/8/1/4/8/1 2.66 2.0
+wrong->right reading 8 Violin bar 210 beat 0 Bb4 Bb4 Ab4 Bb4 glyph/8/0/5/4/1 4.78 4.0
+wrong->right reading 9 Clarinet bar 252 beat 0 E5 E5 F5 E5 glyph/9/0/2/5/5 0.38 1.0
+wrong->right reading 9 Flute bar 261 beat 0 F4 F4 G4 F4 glyph/9/0/0/14/4 6.28 7.0
+wrong->right reading 9 Oboe bar 273 beat 0 D5 D5 Eb5 D5 glyph/9/1/1/11/2 1.48 2.0
+wrong->right unmatched 4 Violin bar 105 beat 0 Eb5 Eb5 Ab4 Eb5   
+wrong->right unmatched 4 Violin bar 105 beat 0.5 D5 D5 Eb5 D5   
+wrong->right unmatched 4 Violin bar 105 beat 1 C5 C5 D5 C5   
+wrong->right unmatched 4 Violin bar 105 beat 1.5 D5 D5 C5 D5   
+wrong->wrong bound 6 Bassoon bar 157 beat 0 A3 A3 Bb3 Ab3 glyph/6/0/3/12/4 3.22 4.0
+wrong->wrong bound 6 Oboe bar 169 beat 0 F#5 F#5 F5 Eb5 glyph/6/1/1/11/3 -0.14 1.0
+wrong->wrong bound 6 Violin bar 169 beat 0 A4 A4 F4 G4 glyph/6/1/8/11/11 6.64 6.0
+wrong->wrong bound 8 Clarinet bar 208 beat 0 B4 B4 C5 D5 glyph/8/0/2/2/3 2.6 2.0
+wrong->wrong reading 4 Clarinet bar 91 beat 0 B4 B4 C5 Bb4 glyph/4/0/2/8/7 3.38 4.0
+wrong->wrong reading 6 Bassoon bar 153 beat 0 A3 A3 Ab3 G3 glyph/6/0/3/8/22 4.3 5.0
+wrong->wrong reading 6 Cello bar 163 beat 0 F#3 F#3 Eb3 F3 glyph/6/1/10/5/7 3.32 2.0
+wrong->wrong reading 8 Bassoon bar 229 beat 0 B2 B2 C3 Bb2 glyph/8/1/3/1/2 5.28 6.0
+wrong->wrong reading 8 Cello bar 238 beat 0 B2 B2 C3 Bb2 glyph/8/1/9/10/0 5.38 6.0
+wrong->wrong reading 8 Clarinet bar 227 beat 0 B4 B4 A4 Bb4 glyph/8/0/2/21/5 4.7 4.0
+wrong->wrong unmatched 2 Oboes bar 21 beat 0 B4 B4 Bb4 F5   
+wrong->wrong unmatched 4 Oboe bar 102 beat 0 Ab5 Ab5 Bb5 G5   
