@@ -54,8 +54,12 @@ class T(unittest.TestCase):
             os.environ.pop(WN.COPY_CONFIRM_ENV, None)
             self.assertFalse(WN.copy_confirm_enabled())
 
-    def test_reach_dynamic_words_only_by_default(self):
+    def test_reach_dynamic_words_only_when_all_words_switch_is_off(self):
+        # 2.588 r4 landed `OMR_WORD_INK_ECHO_ALL_WORDS` default ON (2026-12-18); with it set to 0 the reach is dynamic words only.
         self.assertFalse(WN.ECHO_ALL_PLAYING_WORDS)
+        _env = mock.patch.dict(os.environ, {WN.ALL_WORDS_ENV: "0"})
+        _env.start()
+        self.addCleanup(_env.stop)
         for w in ("cresc.", "Crésc.", "dim.", "dimin", "più", "PiU", "sempre più", "decresc."):
             self.assertTrue(WN.echo_reaches(w), w)
         for w in ("arco", "pizz.", "espr.", "dolce", "a 2", "marc."):

@@ -66,7 +66,7 @@ def edits(a: str, b: str) -> int:
 # height against the target staff's own lines as the read word stands against its own); what it says -- the read word's OCR (a
 # different staff's ink, its own reading); which staff -- the target staff's own lines (the word stands to them as the read word stands to
 # its staff, which the reader filed); the bar -- the target staff's own bar spans at the echo's left edge.
-# ROUND 4 (flag `OMR_WORD_INK_ECHO_ALL_WORDS`, default OFF; Sean 2026-12-18 "yes any word"): the same look may write ANY playing word, not
+# ROUND 4 (flag `OMR_WORD_INK_ECHO_ALL_WORDS`, default ON since 2026-12-18; Sean 2026-12-18 "yes any word"): the same look may write ANY playing word, not
 # only dynamic words. The sibling staff says WHERE to look, never WHAT is printed; the letters are the target staff's own ink (the best
 # match of the read word's own ink: both sides of the match, recall and precision, at least ECHO_MIN). NEVER over blank paper; NEVER over
 # another mark's ink (a detected notehead, flag, rest or accidental covering a quarter of the place -- the touching ink is the note's);
@@ -111,14 +111,14 @@ def is_dynamic_word(text: str) -> bool:
     return fold(text).startswith(DYNAMIC_WORD_STARTS)
 
 
-#: 2.588 round 4 (Sean 2026-12-18, asked whether the closer look may be used for arco and espr.: "yes any word"). Its own switch, default OFF
-#: (allow-list: only 1, true, yes or on turns it on). ON: the echo may write any playing word the text path accepted (its read rows are the
-#: lexicon's), under the nevers in `_ink_echo_words`. OFF: today's reach, byte for byte (dynamic words only).
+#: 2.588 round 4 (Sean 2026-12-18, asked whether the closer look may be used for arco and espr.: "yes any word"). Its own switch, default ON
+#: (landed 2026-12-18; unset is ON, `0` turns it off; allow-list: only 1, true, yes or on is ON). ON: the echo may write any playing word the text path accepted (its read rows are the
+#: lexicon's), under the nevers in `_ink_echo_words`. OFF (`0`): the earlier reach, byte for byte (dynamic words only).
 ALL_WORDS_ENV = "OMR_WORD_INK_ECHO_ALL_WORDS"
 
 
 def echo_all_words_enabled() -> bool:
-    return os.environ.get(ALL_WORDS_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(ALL_WORDS_ENV, "1").strip().lower() in ("1", "true", "yes", "on")
 
 
 #: words only a STRING staff prints (Sean 2026-12-12: "Pizz can only belong to strings - never a timp"), by their first letters (folded):

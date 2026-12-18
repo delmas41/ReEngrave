@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-18 -- ROADMAP 2.588 round 4 and 2.601 round 4 LANDED (lane-2.588-r4, lane-2.601-r4); `OMR_WORD_INK_ECHO_ALL_WORDS` DEFAULT ON
+
+2.588 r4 (STAGED ADJUDICATE `adjudicators/text._ink_echo_words`, `word_near_miss.echo_all_words_enabled`): the closer look across a system may place any playing word, not only dynamic words (Sean 2026-12-18 "yes any word"); default flipped ON at landing, `OMR_WORD_INK_ECHO_ALL_WORDS=0` turns it off. Full-sample replay from one gathered record: Litolff +1 (`Pizz` p9 Cello bar 153), Brahms +2 (`pizz.` p25 Violin II bar 137, `cres` p8 Contrabass bar 69, both blue), nothing lost, judged right->wrong 0. 2.601 r4 (`lane_report` LEAN_GROUPS / LEAN_DETAIL_WHOLE / `lean_reads`, `loss_ledger`): the lean saved read keeps `wedge_anchor` and `tremolo_binding`, so hairpin and slash rows name their stage (effective at the next saved reading). Docs: `docs/flags-2026-09.md` row, `docs/page-facts.md` words-up-and-down fact.
+
 ## 2026-12-18 -- ROADMAP 2.601 round 3 LANDED (lane-2.601-r3): four label fixes in the loss ledger tool
 
 Tool only, no pipeline change: a dot is his only if its owner is his note; a slid bar's later rows hang on its first wrong thing; a tie-carried accidental hangs on the tie's origin; his marks lost are split from our extra marks (836 / 151).

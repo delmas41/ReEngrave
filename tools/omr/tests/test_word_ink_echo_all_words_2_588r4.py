@@ -1,4 +1,4 @@
-"""ROADMAP 2.588 round 4 (flag OMR_WORD_INK_ECHO_ALL_WORDS, default OFF): the closer look across a system may write ANY playing word (Sean 2026-12-18
+"""ROADMAP 2.588 round 4 (flag OMR_WORD_INK_ECHO_ALL_WORDS, default ON since 2026-12-18): the closer look across a system may write ANY playing word (Sean 2026-12-18
 "yes any word"), pizz. and arco only on a string staff (Sean 2026-12-12: "Pizz can only belong to strings - never a timp").
 
 REAL PIXELS (CLAUDE rule 7), Brahms p1 system 0, bar 11 (staves Timpani .. Cello), the ink as the word reader sees it (render < 180), each staff's own lines and the
@@ -132,8 +132,12 @@ class T(unittest.TestCase):
             self.assertTrue(_write(11, ESPR, on=True, glyphs=[head]))                   # able to fail
 
     def test_off_reach_is_dynamic_words_only(self):
+        # default ON since 2026-12-18; `0` turns it off and the OFF reach (dynamic words only) is unchanged.
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop(WN.ALL_WORDS_ENV, None)
+            self.assertTrue(WN.echo_all_words_enabled())
+            self.assertTrue(WN.echo_reaches("espr"))
+        with mock.patch.dict(os.environ, {WN.ALL_WORDS_ENV: "0"}):
             self.assertFalse(WN.echo_all_words_enabled())
             self.assertFalse(WN.echo_reaches("espr"))
             self.assertTrue(WN.echo_reaches("cresc."))

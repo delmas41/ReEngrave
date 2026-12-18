@@ -295,7 +295,8 @@ machine-readable form.
   of one system -- it widens the fact above from dynamic letters and dynamic words). OURS, unchanged from above: the
   staves that have the word say WHERE to look on the others, never WHAT is printed there; a word is written on a staff
   only from ink read on that staff. The fact below still binds it: pizz. and arco name only a STRING staff. Built and ON
-  for dynamic words only (2.588 round 3, `OMR_WORD_INK_ECHO`); the widening to any word is not landed yet.
+  for dynamic words (2.588 round 3, `OMR_WORD_INK_ECHO`); ON for any playing word since 2026-12-18 (2.588 round 4,
+  `OMR_WORD_INK_ECHO_ALL_WORDS`).
   **pizz. and arco name only a STRING staff** (Sean, 2026-12-12, Brahms p1 tile 34, asked whether a "pizz." printed between the timpani and violin I staves belongs to the violins or the timpani: *"Pizz can only belong to strings - never a timp. Those markings were being written above the staff they correspond to."*; scope: general; ROADMAP 2.448). It confirms the rule above for pizz./arco: printed above the staff it governs, so in the gap it is the LOWER staff's -- and never a wind, brass or timpani staff's, whichever is nearer.
 
 ## 2. Header: clef, key, meter
