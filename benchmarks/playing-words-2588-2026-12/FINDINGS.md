@@ -118,3 +118,31 @@ default-ON unread-word-sibling rule (2.303 part 1).
 ink test or left OFF; a dry run of that ink test on the 2.303 copy (`faster`); the full page sample once.
 **Not checked:** the whole movement; Brahms pages beyond 1 and 4; no page gathered again (echoes recomputed from
 the page images and injected).
+
+## Round 3b (2026-12-18; `origin/lane-2.588-r3` 062380600; all switches OFF; the lane's numbers, filed by the manager)
+**Cause.** The one check that stops a copied word landing where the print has none is the INK TEST: the word is
+accepted only where its own letters are found again on the target staff's ink at that place. Two copy rules lacked
+it: the near-miss copy (`OMR_WORD_NEAR_MISS_SIBLING`, OFF) and the unread-word-sibling copy of 2.303
+(`OMR_UNREAD_WORD_SIBLING`, default ON) -- which is how `faster` spread to five staves on Litolff p6 bar 168 and
+`a pizz` to two on Brahms p1 bar 9.
+
+**Process lesson.** A dry run uses the scorer's own word match (round 3's prefix match counted `piu` right).
+
+- **The near-miss copy behind the ink test** (`word_near_miss.ink_confirms`): refuses Litolff p8 Clarinet 218
+  `sempre a`; keeps 7 of its 10 right copies (lost: Litolff p2 bar 18 Trumpets and Cello & Bass, one on p10). The
+  echo alone writes those 7, so the sibling switch adds nothing net and STAYS OFF; the echo is the one to land.
+- **Dry run with the scorer's spelling** (`bar_truth.canon`): 24 written, 0 right changed, 0 invented. Brahms p1 +
+  p4: 3 dynamic words, 5 `arco`, 1 `espr`, plus 3 `più` right only under the lane's own phrase helper (the staves
+  hold `più` and an UNNAMED dynamic, not `f`; a strict helper counts 0 of the 3). Litolff six pages: 11 dynamic
+  words, 1 `pizz` (3 of the 12 on Cello staves the export holds out entirely).
+- **In the pipeline** (re-adjudicated, echoes injected; words only): echo Brahms p1 +8, p4 +1 (+3 `più`), Litolff
+  p2 +5, p6 +3, p8 0, p10 0; no word right->wrong in any arm.
+- **The ink test on 2.303's copies, a dry run, nothing built:** refuses all 5 `faster` and both `a pizz`; no other
+  2.303 copy exists on the 8 truth pages: wrong refused 7, right kept 0, right lost 0.
+- `word_near_miss.py` registered in reach; the echo's staff key renamed `staff_on_page` (its old name made two known
+  gaps of the wiring check look closed). `staged.check` TOTAL 246, status ok (the lane's line).
+
+**Manager (OURS):** the ink test on the 2.303 copy passes the gate's dry run on both publishers (7 wrong refused, 0
+right touched) -- sent back to be built OFF. The full sample: echoes recomputed from the page images and injected
+into the 20261213-night slices, `--from adjudicate`, all sixteen pages, PLUS one real two-page gather to show the
+injected echoes equal the gathered ones. The reach beyond dynamic words waits on Sean's answer to the sheet.
