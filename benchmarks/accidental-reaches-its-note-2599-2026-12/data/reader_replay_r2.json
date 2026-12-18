@@ -1,0 +1,2163 @@
+{
+ "gained": [
+  {
+   "page": 2,
+   "box": [
+    657.0,
+    1896.0,
+    671.0,
+    1958.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    673,
+    1919,
+    698,
+    1941
+   ],
+   "where": "Cello & Bass bar 18",
+   "rg": "glyph/2/0/10/1/5",
+   "ours": "B-12",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 2,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 2,
+   "box": [
+    988.0,
+    1588.0,
+    1000.0,
+    1655.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    1003,
+    1610,
+    1025,
+    1630
+   ],
+   "where": "Violin II bar 21",
+   "rg": "glyph/2/0/8/4/2",
+   "ours": "B-14",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 4,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 4,
+   "box": [
+    773.0,
+    1631.0,
+    785.0,
+    1695.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    795,
+    1653,
+    819,
+    1674
+   ],
+   "where": "Viola bar 85",
+   "rg": "glyph/4/0/8/2/1",
+   "ours": "A-13",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "A",
+     "octave": 3,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 4,
+   "box": [
+    775.0,
+    1870.0,
+    787.0,
+    1935.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    795,
+    1888,
+    819,
+    1909
+   ],
+   "where": "Contrabass bar 85",
+   "rg": "glyph/4/0/10/2/1",
+   "ours": "A-13",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "A",
+     "octave": 3,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 4,
+   "box": [
+    928.0,
+    2452.0,
+    943.0,
+    2519.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    950,
+    2474,
+    970,
+    2496
+   ],
+   "where": "Clarinet bar 101",
+   "rg": "glyph/4/1/2/3/6",
+   "ours": "B-14",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 4,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 4,
+   "box": [
+    1492.0,
+    1611.0,
+    1503.0,
+    1679.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    1506,
+    1632,
+    1529,
+    1654
+   ],
+   "where": "Viola bar 90",
+   "rg": "glyph/4/0/8/7/4",
+   "ours": "C4",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "C",
+     "octave": 4,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 4,
+   "box": [
+    1777.0,
+    703.0,
+    1789.0,
+    771.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    1795,
+    725,
+    1818,
+    746
+   ],
+   "where": "Clarinet bar 92",
+   "rg": "glyph/4/0/2/9/5",
+   "ours": "B-14",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 4,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 4,
+   "box": [
+    1879.0,
+    702.0,
+    1890.0,
+    770.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    1898,
+    725,
+    1920,
+    745
+   ],
+   "where": "Clarinet bar 93",
+   "rg": "glyph/4/0/2/10/6",
+   "ours": "B-14",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 4,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 6,
+   "box": [
+    490.0,
+    1178.0,
+    502.0,
+    1245.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    506,
+    1200,
+    529,
+    1221
+   ],
+   "where": "Violin bar 145",
+   "rg": "glyph/6/0/5/0/5",
+   "ours": "B-14",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 4,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 6,
+   "box": [
+    1140.0,
+    2276.0,
+    1151.0,
+    2344.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    1158,
+    2299,
+    1180,
+    2320
+   ],
+   "where": "Clarinet bar 161",
+   "rg": "glyph/6/1/2/3/2",
+   "ours": "B-14",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 4,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 6,
+   "box": [
+    1243.0,
+    3316.0,
+    1255.0,
+    3381.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    1263,
+    3340,
+    1286,
+    3361
+   ],
+   "where": "Viola bar 162",
+   "rg": "glyph/6/1/9/4/0",
+   "ours": "A-13",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "A",
+     "octave": 3,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 6,
+   "box": [
+    1490.0,
+    2278.0,
+    1501.0,
+    2336.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    1506,
+    2299,
+    1530,
+    2321
+   ],
+   "where": "Clarinet bar 163",
+   "rg": "glyph/6/1/2/5/1",
+   "ours": "B-14",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 4,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 6,
+   "box": [
+    1611.0,
+    1460.0,
+    1623.0,
+    1525.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    1629,
+    1481,
+    1652,
+    1505
+   ],
+   "where": "Viola bar 152",
+   "rg": "glyph/6/0/7/7/3",
+   "ours": "A-13",
+   "verdict": "WRONG:he_prints_none",
+   "truth": [
+    {
+     "step": "A",
+     "octave": 3,
+     "alter": -1,
+     "natural": false,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 6,
+   "box": [
+    1614.0,
+    1591.0,
+    1626.0,
+    1660.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    1629,
+    1614,
+    1652,
+    1637
+   ],
+   "where": "Cello bar 152",
+   "rg": "glyph/6/0/8/7/0",
+   "ours": "A-13",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "A",
+     "octave": 3,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 6,
+   "box": [
+    1751.0,
+    830.0,
+    1763.0,
+    898.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    1769,
+    851,
+    1793,
+    874
+   ],
+   "where": "Bassoon bar 153",
+   "rg": "glyph/6/0/3/8/22",
+   "ours": "A-13",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "A",
+     "octave": 3,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 6,
+   "box": [
+    2028.0,
+    3322.0,
+    2039.0,
+    3384.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    2044,
+    3346,
+    2067,
+    3367
+   ],
+   "where": "Viola bar 166",
+   "rg": "glyph/6/1/9/8/1",
+   "ours": "A-13",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "A",
+     "octave": 3,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 6,
+   "box": [
+    2120.0,
+    677.0,
+    2135.0,
+    745.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    2139,
+    698,
+    2163,
+    719
+   ],
+   "where": "Clarinet bar 155",
+   "rg": "glyph/6/0/2/10/2",
+   "ours": "B-14",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 4,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 6,
+   "box": [
+    2121.0,
+    826.0,
+    2133.0,
+    894.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    2138,
+    847,
+    2164,
+    867
+   ],
+   "where": "Bassoon bar 155",
+   "rg": "glyph/6/0/3/10/5",
+   "ours": "A-13",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "A",
+     "octave": 3,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 6,
+   "box": [
+    2151.0,
+    2406.0,
+    2162.0,
+    2470.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    2167,
+    2425,
+    2189,
+    2446
+   ],
+   "where": "Bassoon bar 167",
+   "rg": "glyph/6/1/3/9/4",
+   "ours": "A-13",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "A",
+     "octave": 3,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 8,
+   "box": [
+    688.0,
+    3534.0,
+    699.0,
+    3597.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    704,
+    3552,
+    729,
+    3580
+   ],
+   "where": "Contrabass bar 229",
+   "rg": "glyph/8/1/10/1/2",
+   "ours": "B-12",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 2,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 8,
+   "box": [
+    1057.0,
+    3377.0,
+    1068.0,
+    3440.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    1073,
+    3394,
+    1099,
+    3420
+   ],
+   "where": "Cello bar 234",
+   "rg": "glyph/8/1/9/6/4",
+   "ours": "B-12",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 2,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 8,
+   "box": [
+    1221.0,
+    3377.0,
+    1232.0,
+    3440.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    1240,
+    3394,
+    1266,
+    3420
+   ],
+   "where": "Cello bar 236",
+   "rg": "glyph/8/1/9/8/0",
+   "ours": "B-12",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 2,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 8,
+   "box": [
+    1288.0,
+    719.0,
+    1299.0,
+    787.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    1320,
+    740,
+    1348,
+    764
+   ],
+   "where": "Clarinet bar 215",
+   "rg": "glyph/8/0/2/9/9",
+   "ours": "B-14",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 4,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 8,
+   "box": [
+    1383.0,
+    3536.0,
+    1394.0,
+    3597.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    1405,
+    3556,
+    1430,
+    3578
+   ],
+   "where": "Contrabass bar 238",
+   "rg": "glyph/8/1/10/10/0",
+   "ours": "B-12",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 2,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 8,
+   "box": [
+    1390.0,
+    3377.0,
+    1402.0,
+    3438.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    1408,
+    3400,
+    1434,
+    3420
+   ],
+   "where": "Cello bar 238",
+   "rg": "glyph/8/1/9/10/0",
+   "ours": "C3",
+   "verdict": "unmatched:no_truth_note",
+   "truth": [],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 8,
+   "box": [
+    1490.0,
+    717.0,
+    1502.0,
+    778.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    1528,
+    742,
+    1552,
+    757
+   ],
+   "where": "Clarinet bar 217",
+   "rg": "glyph/8/0/2/11/14",
+   "ours": "B-14",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 4,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 8,
+   "box": [
+    1885.0,
+    715.0,
+    1898.0,
+    783.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    1916,
+    739,
+    1941,
+    754
+   ],
+   "where": "Clarinet bar 221",
+   "rg": "glyph/8/0/2/15/12",
+   "ours": "B-14",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 4,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 8,
+   "box": [
+    2531.0,
+    712.0,
+    2543.0,
+    780.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    2552,
+    736,
+    2578,
+    764
+   ],
+   "where": "Clarinet bar 227",
+   "rg": "glyph/8/0/2/21/5",
+   "ours": "A4",
+   "verdict": "unmatched:no_truth_note",
+   "truth": [],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 9,
+   "box": [
+    698.0,
+    3553.0,
+    710.0,
+    3614.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    718,
+    3575,
+    740,
+    3595
+   ],
+   "where": "Cello bar 263",
+   "rg": "glyph/9/1/9/1/1",
+   "ours": "B-12",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 2,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 9,
+   "box": [
+    1489.0,
+    3092.0,
+    1500.0,
+    3159.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    1505,
+    3114,
+    1527,
+    3135
+   ],
+   "where": "Violin bar 268",
+   "rg": "glyph/9/1/6/6/3",
+   "ours": "B-14",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 4,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 9,
+   "box": [
+    2301.0,
+    1818.0,
+    2312.0,
+    1882.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    2320,
+    1839,
+    2344,
+    1860
+   ],
+   "where": "Cello bar 260",
+   "rg": "glyph/9/0/10/13/0",
+   "ours": "B-12",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 2,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 10,
+   "box": [
+    1044.0,
+    2527.0,
+    1054.0,
+    2591.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    1058,
+    2551,
+    1085,
+    2571
+   ],
+   "where": "Bassoon bar 292",
+   "rg": "glyph/10/1/3/4/10",
+   "ours": "B-12",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 2,
+     "alter": 0,
+     "natural": true,
+     "tie": true
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 10,
+   "box": [
+    1045.0,
+    3254.0,
+    1056.0,
+    3322.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    1064,
+    3276,
+    1088,
+    3298
+   ],
+   "where": "Violin bar 292",
+   "rg": "glyph/10/1/8/4/4",
+   "ours": "B-14",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 4,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 10,
+   "box": [
+    1421.0,
+    3104.0,
+    1433.0,
+    3172.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    1436,
+    3127,
+    1459,
+    3147
+   ],
+   "where": "Violin bar 294",
+   "rg": "glyph/10/1/7/6/0",
+   "ours": "B-14",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 4,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 10,
+   "box": [
+    1723.0,
+    3424.0,
+    1734.0,
+    3486.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    1743,
+    3447,
+    1769,
+    3468
+   ],
+   "where": "Viola bar 296",
+   "rg": "glyph/10/1/9/8/10",
+   "ours": "A-13",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "A",
+     "octave": 3,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  },
+  {
+   "page": 10,
+   "box": [
+    2539.0,
+    3579.0,
+    2551.0,
+    3638.0
+   ],
+   "how": "filled_natural",
+   "type": "natural",
+   "head": [
+    2559,
+    3601,
+    2581,
+    3622
+   ],
+   "where": "Cello bar 302",
+   "rg": "glyph/10/1/10/14/0",
+   "ours": "B-12",
+   "verdict": "right",
+   "truth": [
+    {
+     "step": "B",
+     "octave": 2,
+     "alter": 0,
+     "natural": true,
+     "tie": false
+    }
+   ],
+   "written_notes_under_claim": []
+  }
+ ],
+ "lost_read": [
+  {
+   "page": 2,
+   "where": "Oboes bar 21",
+   "his": "B4",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 2,
+   "where": "Clarinets bar 18",
+   "his": "C#4",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 2,
+   "where": "Clarinets bar 21",
+   "his": "C#4",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 2,
+   "where": "Violin II bar 21",
+   "his": "B4",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 2,
+   "where": "Cello & Bass bar 18",
+   "his": "B2",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 4,
+   "where": "Clarinet bar 89",
+   "his": "B4",
+   "group": "A_not_a_sign_before_this_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 4,
+   "where": "Clarinet bar 90",
+   "his": "B4",
+   "group": "A_not_a_sign_before_this_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 4,
+   "where": "Clarinet bar 92",
+   "his": "B4",
+   "group": "A_not_a_sign_before_this_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 4,
+   "where": "Clarinet bar 93",
+   "his": "B4",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 4,
+   "where": "Violin bar 92",
+   "his": "Gb5",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 4,
+   "where": "Viola bar 84",
+   "his": "A3",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 4,
+   "where": "Viola bar 85",
+   "his": "A3",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 4,
+   "where": "Viola bar 88",
+   "his": "Cb4",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 4,
+   "where": "Contrabass bar 84",
+   "his": "A3",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 4,
+   "where": "Contrabass bar 85",
+   "his": "A3",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 4,
+   "where": "Clarinet bar 101",
+   "his": "B4",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 4,
+   "where": "Clarinet bar 102",
+   "his": "B4",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 4,
+   "where": "Bassoon bar 111",
+   "his": "Bb3",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 4,
+   "where": "Bassoon bar 112",
+   "his": "Eb3",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 4,
+   "where": "Violin bar 102",
+   "his": "A4",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Oboe bar 153",
+   "his": "A5",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Oboe bar 155",
+   "his": "A5",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Clarinet bar 153",
+   "his": "B4",
+   "group": "A_not_a_sign_before_this_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Clarinet bar 155",
+   "his": "B4",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 6,
+   "where": "Clarinet bar 157",
+   "his": "B4",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Bassoon bar 149",
+   "his": "B3",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Bassoon bar 153",
+   "his": "A3",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 6,
+   "where": "Bassoon bar 153",
+   "his": "F#3",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Bassoon bar 155",
+   "his": "F#3",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Bassoon bar 155",
+   "his": "A3",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 6,
+   "where": "Violin bar 145",
+   "his": "B4",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 6,
+   "where": "Violin bar 155",
+   "his": "F#4",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Violin bar 157",
+   "his": "F#5",
+   "group": "A_not_a_sign_before_this_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Cello bar 152",
+   "his": "A3",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 6,
+   "where": "Flute bar 169",
+   "his": "A5",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Oboe bar 169",
+   "his": "F#5",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Oboe bar 169",
+   "his": "A5",
+   "group": "A_not_a_sign_before_this_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Oboe bar 170",
+   "his": "A5",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Clarinet bar 161",
+   "his": "B4",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 6,
+   "where": "Clarinet bar 163",
+   "his": "B4",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 6,
+   "where": "Clarinet bar 168",
+   "his": "G#4",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Clarinet bar 169",
+   "his": "G#4",
+   "group": "A_not_a_sign_before_this_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Clarinet bar 169",
+   "his": "B4",
+   "group": "A_not_a_sign_before_this_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Clarinet bar 170",
+   "his": "G#4",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Clarinet bar 170",
+   "his": "B4",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Bassoon bar 160",
+   "his": "A2",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Bassoon bar 167",
+   "his": "A3",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 6,
+   "where": "Bassoon bar 169",
+   "his": "A3",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Bassoon bar 170",
+   "his": "F#3",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Bassoon bar 170",
+   "his": "A3",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Violin bar 158",
+   "his": "A4",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Violin bar 168",
+   "his": "A4",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Violin bar 168",
+   "his": "F#5",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Violin bar 170",
+   "his": "F#5",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Viola bar 162",
+   "his": "A3",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 6,
+   "where": "Viola bar 163",
+   "his": "F#3",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Viola bar 166",
+   "his": "A3",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 6,
+   "where": "Cello bar 158",
+   "his": "A3",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Cello bar 163",
+   "his": "F#3",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 6,
+   "where": "Cello bar 166",
+   "his": "A3",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 8,
+   "where": "Clarinet bar 211",
+   "his": "Db5",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 8,
+   "where": "Clarinet bar 213",
+   "his": "Eb5",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 8,
+   "where": "Clarinet bar 215",
+   "his": "B4",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 8,
+   "where": "Clarinet bar 217",
+   "his": "B4",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 8,
+   "where": "Clarinet bar 219",
+   "his": "B4",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 8,
+   "where": "Clarinet bar 221",
+   "his": "B4",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 8,
+   "where": "Clarinet bar 221",
+   "his": "Eb5",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 8,
+   "where": "Clarinet bar 225",
+   "his": "B4",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 8,
+   "where": "Bassoon bar 221",
+   "his": "F#4",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 8,
+   "where": "Bassoon bar 223",
+   "his": "F#4",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 8,
+   "where": "Bassoon bar 227",
+   "his": "F#4",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 8,
+   "where": "Violin bar 206",
+   "his": "Gb4",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 8,
+   "where": "Violin bar 220",
+   "his": "A3",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 8,
+   "where": "Viola bar 218",
+   "his": "F#3",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 8,
+   "where": "Cello bar 220",
+   "his": "F#2",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 8,
+   "where": "Oboe bar 229",
+   "his": "B4",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 8,
+   "where": "Bassoon bar 231",
+   "his": "A2",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 8,
+   "where": "Bassoon bar 232",
+   "his": "A2",
+   "group": "A_not_a_sign_before_this_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 8,
+   "where": "Bassoon bar 239",
+   "his": "B3",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 8,
+   "where": "Violin bar 232",
+   "his": "A4",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 8,
+   "where": "Violin bar 232",
+   "his": "A3",
+   "group": "A_not_a_sign_before_this_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 8,
+   "where": "Cello bar 234",
+   "his": "B2",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 8,
+   "where": "Cello bar 236",
+   "his": "B2",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 8,
+   "where": "Contrabass bar 229",
+   "his": "B2",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 8,
+   "where": "Contrabass bar 238",
+   "his": "B2",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 9,
+   "where": "Bassoon bar 259",
+   "his": "B2",
+   "group": "A_not_a_sign_before_this_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 9,
+   "where": "Bassoon bar 260",
+   "his": "B2",
+   "group": "A_not_a_sign_before_this_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 9,
+   "where": "Bassoon bar 261",
+   "his": "B2",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 9,
+   "where": "Cello bar 258",
+   "his": "B2",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 9,
+   "where": "Cello bar 260",
+   "his": "B2",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 9,
+   "where": "Violin bar 268",
+   "his": "B4",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 9,
+   "where": "Cello bar 263",
+   "his": "B2",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 10,
+   "where": "Oboe bar 283",
+   "his": "E5",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Clarinet bar 275",
+   "his": "C#5",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Clarinet bar 276",
+   "his": "C#5",
+   "group": "A_not_a_sign_before_this_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Clarinet bar 283",
+   "his": "F#4",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Bassoon bar 282",
+   "his": "B3",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Bassoon bar 285",
+   "his": "E3",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Violin bar 279",
+   "his": "B4",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Flute bar 298",
+   "his": "F#6",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Oboe bar 296",
+   "his": "F#5",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Oboe bar 297",
+   "his": "F#5",
+   "group": "A_not_a_sign_before_this_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Oboe bar 297",
+   "his": "A5",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Oboe bar 298",
+   "his": "F#5",
+   "group": "A_not_a_sign_before_this_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Oboe bar 298",
+   "his": "A5",
+   "group": "A_not_a_sign_before_this_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Oboe bar 299",
+   "his": "F#5",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Oboe bar 299",
+   "his": "A5",
+   "group": "A_not_a_sign_before_this_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Oboe bar 300",
+   "his": "A5",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Clarinet bar 297",
+   "his": "G#4",
+   "group": "A_not_a_sign_before_this_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Clarinet bar 298",
+   "his": "G#4",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Clarinet bar 300",
+   "his": "B4",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Clarinet bar 302",
+   "his": "C#5",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Bassoon bar 292",
+   "his": "B2",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 10,
+   "where": "Bassoon bar 293",
+   "his": "B2",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Bassoon bar 294",
+   "his": "B2",
+   "group": "A_not_a_sign_before_this_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Bassoon bar 295",
+   "his": "B2",
+   "group": "A_not_a_sign_before_this_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Violin bar 294",
+   "his": "B4",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 10,
+   "where": "Violin bar 292",
+   "his": "B4",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 10,
+   "where": "Viola bar 296",
+   "his": "A3",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  },
+  {
+   "page": 10,
+   "where": "Viola bar 298",
+   "his": "F#4",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Cello bar 297",
+   "his": "A3",
+   "group": "C_other_ink_no_finder_reads",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Cello bar 299",
+   "his": "A2",
+   "group": "D_read_as_a_sign_not_reaching_the_note",
+   "read": false,
+   "kind": null
+  },
+  {
+   "page": 10,
+   "where": "Cello bar 302",
+   "his": "B2",
+   "group": "B_filled_natural_no_finder_reads_it",
+   "read": true,
+   "kind": "natural"
+  }
+ ],
+ "kept_changed": [],
+ "ref": {
+  "2": [
+   3.7365421152628246,
+   0.759974667511083
+  ],
+  "4": [
+   3.760356915232632,
+   0.7010834926704907
+  ],
+  "6": [
+   3.689806128830519,
+   0.7481296758104738
+  ],
+  "8": [
+   3.7436548223350252,
+   0.6957621758380771
+  ],
+  "9": [
+   3.7723785166240407,
+   0.7561436672967864
+  ],
+  "10": [
+   3.6825396825396823,
+   0.6918238993710691
+  ]
+ },
+ "reasons": {
+  "2": {
+   "filled_natural:held": 12,
+   "filled_natural:height": 7,
+   "filled_natural:not_staggered": 39,
+   "filled_natural:width": 5,
+   "filled_natural:wide_bottom": 1,
+   "filled_natural": 2
+  },
+  "4": {
+   "filled_natural:held": 19,
+   "filled_natural:width": 20,
+   "filled_natural:not_staggered": 37,
+   "filled_natural:height": 5,
+   "filled_natural:wide_bottom": 1,
+   "filled_natural": 6
+  },
+  "6": {
+   "filled_natural:width": 11,
+   "filled_natural:held": 37,
+   "filled_natural:not_staggered": 30,
+   "filled_natural:height": 5,
+   "filled_natural:note_not_at_its_height": 2,
+   "filled_natural": 11
+  },
+  "8": {
+   "filled_natural:held": 4,
+   "filled_natural:note_not_at_its_height": 2,
+   "filled_natural:width": 1,
+   "filled_natural": 9
+  },
+  "9": {
+   "filled_natural:not_staggered": 18,
+   "filled_natural:held": 6,
+   "filled_natural:height": 1,
+   "filled_natural": 3
+  },
+  "10": {
+   "filled_natural:wide_top": 1,
+   "filled_natural:not_staggered": 25,
+   "filled_natural:held": 10,
+   "filled_natural:width": 15,
+   "filled_natural:height": 4,
+   "filled_natural": 5
+  }
+ }
+}

@@ -845,32 +845,63 @@ def head_shaped(s: Any, heads: Sequence[Head]) -> bool:
     return (sb[3] - sb[1]) <= FILLED_HEAD_TALL_MAX * max(1e-9, sb[2] - sb[0])
 
 
+def head_ink_staff(strokes: Sequence[Any], masks: Sequence[Any], scale: float, head: Head, stroke_staff: Sequence[Optional[Tuple[int, int]]],
+                   exclude: Sequence[int] = ()) -> Optional[Tuple[int, int]]:
+    """ROADMAP 2.599 round 2: the staff a notehead's INK is printed on -- of the strokes holding ink inside the head's own box (ties, slurs and line scraps
+    left out, as `head_ink_left`), the staff the page map read the most of that ink against (`stroke_staves`: the staff lines the stroke stands on). The
+    box says where to look; the staff comes from the ink. None where no ink lies in the box or the page names no staff. Pure."""
+    import numpy as np
+    sc = float(scale or 1.0)
+    hx0, hy0, hx1, hy1 = [float(v) for v in head.box]
+    skip = set(int(i) for i in exclude)
+    weight: Dict[Tuple[int, int], int] = {}
+    for i, s in enumerate(strokes):
+        if i in skip or i >= len(masks) or i >= len(stroke_staff) or stroke_staff[i] is None:
+            continue
+        if getattr(s, "kind", None) == "curve" or (getattr(s, "kind", None) == "horizontal" and float(getattr(s, "length_sp", 0.0) or 0.0) > HOLLOW_INSIDE_HORIZONTAL_MAX_SP):
+            continue
+        b = _box(s)
+        if b[2] <= hx0 or b[0] >= hx1 or b[3] <= hy0 or b[1] >= hy1:
+            continue
+        mk, x0, y0 = masks[i]
+        mk = np.asarray(mk).astype(bool)
+        cx0, cx1 = max(0, int(np.ceil(hx0 * sc)) - int(x0)), min(mk.shape[1], int(np.floor(hx1 * sc)) - int(x0))
+        cy0, cy1 = max(0, int(np.ceil(hy0 * sc)) - int(y0)), min(mk.shape[0], int(np.floor(hy1 * sc)) - int(y0))
+        if cx1 <= cx0 or cy1 <= cy0:
+            continue
+        n = int(mk[cy0:cy1, cx0:cx1].sum())
+        if n:
+            weight[stroke_staff[i]] = weight.get(stroke_staff[i], 0) + n
+    return max(weight, key=weight.get) if weight else None
+
+
 def head_at_its_height(box: Sequence[float], anchor_y: float, heads: Sequence[Head], strokes: Sequence[Any], masks: Sequence[Any], scale: float,
-                       members: Sequence[int], sp: float, barlines: Sequence[Dict[str, Any]] = (), own_staff: Optional[Tuple[int, int]] = None
-                       ) -> Tuple[Optional[Head], str, Optional[float]]:
-    """ROADMAP 2.599: the note a sign stands before, AT the sign's own height: among the heads whose ink starts just right of the sign's ink (at most
-    `STACK_HEAD_GAP_MAX_SP`, by ink as `head_beside_ink`), with no barline between and on the sign's own staff, whose INK centre (`head_ink_centre_y`) stands
-    within `FILLED_HEAD_DY_MAX_SP` of the sign's anchor height (a chord's other heads stand a step or more away): the FIRST of them, the nearest ink (a
-    sign stands before the note it alters; the bar's later notes at that height are carried to); a tie within one ink pixel goes to the nearer height.
-    `(head, "", dy)`, or `(None, why, dy)`: `no_note_beside`, `note_across_barline`, `note_on_another_staff`, `note_not_at_its_height`. Pure."""
+                       members: Sequence[int], sp: float, barlines: Sequence[Dict[str, Any]] = (), own_staff: Optional[Tuple[int, int]] = None,
+                       stroke_staff: Sequence[Optional[Tuple[int, int]]] = ()) -> Tuple[Optional[Head], str, Optional[float]]:
+    """ROADMAP 2.599: the note a sign stands before, AT the sign's own height, every value read from INK (round 2: no box centre, no box edge, no box's
+    cell key): a head box only says where to look. Among the heads whose ink starts just right of the sign's ink (at most `STACK_HEAD_GAP_MAX_SP`;
+    `head_ink_left`, the sign's own strokes left out, so a box holding only the sign's ink is no note), with no barline between, whose ink is printed on the
+    sign's own staff (`head_ink_staff`), and whose ink centre (`head_ink_centre_y`) stands within `FILLED_HEAD_DY_MAX_SP` of the sign's anchor height (a
+    chord's other heads stand a step or more away): the FIRST of them, the nearest ink (a sign stands before the note it alters; the bar's later notes at
+    that height are carried to); a tie within one ink pixel goes to the nearer height. `(head, "", dy)`, or `(None, why, dy)`: `no_note_beside`,
+    `note_across_barline`, `note_on_another_staff`, `note_not_at_its_height`. Pure."""
     cands, across, other = [], False, False
     for hd in heads:
-        if share_inside(hd.box, box) >= OWN_BOX_SHARE or share_inside(box, hd.box) >= OWN_BOX_SHARE:
-            continue
-        if abs((hd.box[1] + hd.box[3]) / 2.0 - anchor_y) / sp > HEAD_DY_MAX_SP:
-            continue
         left = head_ink_left(strokes, masks, scale, hd, members)
         if left is None or not (-0.3 <= (left - box[2]) / sp <= STACK_HEAD_GAP_MAX_SP):
             continue
+        hy = head_ink_centre_y(strokes, masks, scale, hd, members)
+        if hy is None or abs(hy - anchor_y) / sp > HEAD_DY_MAX_SP:
+            continue                       # the head's ink is nowhere near the sign's height: not a candidate at all
         if barlines and barline_between(box[2], left, anchor_y, barlines):
             across = True
             continue
-        if own_staff is not None and head_staff(hd) is not None and head_staff(hd) != own_staff:
-            other = True
-            continue
-        hy = head_ink_centre_y(strokes, masks, scale, hd, members)
-        if hy is not None:
-            cands.append(((left - box[2]) / sp, abs(hy - anchor_y) / sp, (hy - anchor_y) / sp, hd))
+        if own_staff is not None:
+            hs = head_ink_staff(strokes, masks, scale, hd, stroke_staff, members)
+            if hs != own_staff:            # printed on another staff, or a staff we cannot name from its ink: never this sign's note
+                other = True
+                continue
+        cands.append(((left - box[2]) / sp, abs(hy - anchor_y) / sp, (hy - anchor_y) / sp, hd))
     if not cands:
         return None, ("note_across_barline" if across else "note_on_another_staff" if other else "no_note_beside"), None
     level = [c for c in cands if c[1] <= FILLED_HEAD_DY_MAX_SP]
@@ -949,7 +980,7 @@ def filled_naturals(strokes: Sequence[Any], sp: float, heads: Sequence[Head], bo
             refuse(why)
             continue
         anchor = ink_box[1] + (ink_box[3] - ink_box[1]) * (AF.anchor_fraction("natural") or 0.5)
-        h, why, dy = head_at_its_height(ink_box, anchor, heads, strokes, masks, scale, mem, spl, barlines, own_staff_of(mem, stroke_staff))
+        h, why, dy = head_at_its_height(ink_box, anchor, heads, strokes, masks, scale, mem, spl, barlines, own_staff_of(mem, stroke_staff), stroke_staff)
         f["head_dy_sp"] = dy
         if h is None:
             refuse(why)
