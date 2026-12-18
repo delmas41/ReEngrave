@@ -53,6 +53,14 @@ class T(unittest.TestCase):
         e = {x["page_staff_index"]: x["score"] for x in WN.ink_echoes(solid, STAVES, HORN_CRESC, 4)}
         self.assertLess(e.get(11, 0.0), WN.ECHO_MIN)
 
+    def test_a_barline_is_never_a_word(self):
+        # the barline of bar 166/167 under the Horn (real pixels; nothing printed there in Sean's bar). Before the line-column guard
+        # this box echoed 1.0 onto five staves: a barline stands on every staff at one x (a wrong page frame on Dvorak 8 found it).
+        bar = [205, 149, 260, 172]
+        self.assertTrue(INK[bar[1]:bar[3], 219:226].all(axis=0).any())     # the box does hold the barline
+        e = {x["page_staff_index"]: x["score"] for x in WN.ink_echoes(INK, STAVES, bar, 4)}
+        self.assertTrue(all(v < WN.ECHO_MIN for v in e.values()), e)
+
     def test_flag_is_off_by_default(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop(WN.ECHO_ENV, None)

@@ -59,8 +59,9 @@ def edits(a: str, b: str) -> int:
 # letters must be there), NEVER over other ink (a beam, a head, another word: the read word must explain what stands there), never
 # where two different read words fit, never on a staff that already READ a word at that place, never a tempo word or a part name
 # (each staff prints its own), never from a reading that carries a dynamic (`p cresc.`: the `p` is the dynamics reader's).
-# Staff lines are not letters: the rows a line runs through (read from the ink there) are left out on both sides before the two are
-# compared (Brahms `arco` printed across a staff's top line).
+# Lines are not letters: the rows a staff line runs through and the columns a barline or long stem runs through (read from the ink
+# there) are left out on both sides before the two are compared (Brahms `arco` printed across a staff's top line; a barline standing on
+# every staff at one x is no word).
 # WHERE EACH VALUE IS READ: the place -- the ink (the best match of the read word's own ink, searched near the same x and at the same
 # height against the target staff's own lines as the read word stands against its own); what it says -- the read word's OCR (a
 # different staff's ink, its own reading); which staff -- the target staff's own lines (the word stands to them as the read word stands to
@@ -80,6 +81,8 @@ ECHO_DY_SPACES = 1.5
 ECHO_MIN_INK_PX = 60
 #: a row of ink this much of the strip's width is a line running through (a staff line, a beam), not a letter
 ECHO_LINE_ROW_SHARE = 0.5
+#: a column of ink this much of a strip three words tall is a line running through (a barline, a long stem), not a letter
+ECHO_LINE_COL_SHARE = 0.9
 
 
 def echo_enabled() -> bool:
@@ -97,10 +100,21 @@ def _line_rows(strip: "Any") -> "Any":
     return ndimage.binary_dilation(rows, iterations=1) if rows.any() else rows
 
 
+def _line_cols(strip: "Any") -> "Any":
+    """The columns of a strip of ink that a barline or a long stem runs through: ink down at least `ECHO_LINE_COL_SHARE` of the strip's
+    height (the strip is three times a word's height, so no letter is that tall), one column grown each side."""
+    import numpy as np
+    from scipy import ndimage
+    if strip.size == 0:
+        return np.zeros(strip.shape[1], bool)
+    cols = strip.mean(axis=0) >= ECHO_LINE_COL_SHARE
+    return ndimage.binary_dilation(cols, iterations=1) if cols.any() else cols
+
+
 def _likeness(T: "Any", region: "Any", free: "Any") -> Optional[Tuple[float, float, float, int, int]]:
-    """Best place of template T (line rows already left out) in `region` (line rows left out; `free` = its rows no line runs through):
+    """Best place of template T (lines already left out) in `region` (lines left out; `free` = its pixels no line runs through, 2-D):
     (score, recall, precision, dy, dx); score = min(recall, precision). recall: share of T's ink found there (1 px tolerance), counted
-    only over T's pixels that land on rows free of lines; precision: share of the ink there, under T's footprint, that T explains."""
+    only over T's pixels that land where no line runs; precision: share of the ink there, under T's footprint, that T explains."""
     import numpy as np
     from scipy import ndimage, signal
     if region.shape[0] < T.shape[0] or region.shape[1] < T.shape[1] or not T.any():
@@ -108,8 +122,8 @@ def _likeness(T: "Any", region: "Any", free: "Any") -> Optional[Tuple[float, flo
     Tf = T[::-1, ::-1].astype(float)
     Td = ndimage.binary_dilation(T, iterations=1)[::-1, ::-1].astype(float)
     Rf = region.astype(float)
-    Rd = ndimage.binary_dilation(region, iterations=1).astype(float)
-    F = np.repeat(free[:, None], region.shape[1], axis=1).astype(float)
+    F = free.astype(float)
+    Rd = ndimage.binary_dilation(region, iterations=1).astype(float) * F      # the tolerance never reaches into a line's rows
     hit = signal.fftconvolve(Rd, Tf, mode="valid")
     seen = signal.fftconvolve(F, Tf, mode="valid")
     rec = np.where(seen >= 0.5 * float(T.sum()), hit / np.maximum(seen, 1e-9), 0.0)     # most of the word on line rows: cannot tell
@@ -144,8 +158,10 @@ def ink_echoes(ink: "Any", staves: Sequence[Any], box: Sequence[float], staff_in
     else:
         return []
     wsl = int(round(ECHO_X_SLACK_SPACES * float(W.line_spacing_px)))
+    h = y1 - y0
     lt = _line_rows(ink[y0:y1, max(0, x0 - wsl):min(Wd, x1 + wsl)])
-    T = ink[y0:y1, x0:x1] & ~lt[:, None]
+    ct = _line_cols(ink[max(0, y0 - h):min(H, y1 + h), x0:x1])
+    T = ink[y0:y1, x0:x1] & ~lt[:, None] & ~ct[None, :]
     if int(T.sum()) < ECHO_MIN_INK_PX:
         return []
     out = []
@@ -160,7 +176,9 @@ def ink_echoes(ink: "Any", staves: Sequence[Any], box: Sequence[float], staff_in
         ry0, ry1 = max(0, ty - dy), min(H, ty + (y1 - y0) + dy)
         R = ink[ry0:ry1, rx0:rx1]
         lr = _line_rows(R)
-        b = _likeness(T, R & ~lr[:, None], ~lr)
+        lc = _line_cols(ink[max(0, ry0 - h):min(H, ry1 + h), rx0:rx1])
+        free = ~lr[:, None] & ~lc[None, :]
+        b = _likeness(T, R & free, free)
         if b is None or b[0] < ECHO_RECORD_FLOOR:
             continue
         sc, rc, pr, iy, ix = b
