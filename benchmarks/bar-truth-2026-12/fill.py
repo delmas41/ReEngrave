@@ -839,6 +839,19 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
             if col:
                 tm.set("color", col)
             continue
+        if k in ("trill-line-start", "trill-line-stop"):
+            # the wavy line after "tr", held over the notes it covers (Sean 2026-12-17, Litolff p9 timpani 251-252:
+            # "the trill line extending from the first note over the top of the second note")
+            nots = target.find("notations")
+            if nots is None:
+                nots = ET.SubElement(target, "notations")
+            orn = nots.find("ornaments")
+            if orn is None:
+                orn = ET.SubElement(nots, "ornaments")
+            wl = ET.SubElement(orn, "wavy-line", type="start" if k.endswith("start") else "stop", number="1")
+            if col:
+                wl.set("color", col)
+            continue
         if k.startswith("grace-"):
             continue          # drawn as notes below
         if k.startswith("rehearsal-"):
@@ -876,7 +889,7 @@ def add_marks(meas: ET.Element, marks: List[Tuple[str, Optional[float]]], mprov:
 def is_word_below(k: str) -> bool:
     """A printed word drawn below the staff (cresc., dim., dolce, espr. ...): not a dynamic, fermata, trill, grace,
     rehearsal letter or one of the words printed above."""
-    return bool(k) and k not in DYNAMICS and k not in ("fermata", "fermata2", "tr") and not k.startswith(("rehearsal-", "grace-")) \
+    return bool(k) and k not in DYNAMICS and k not in ("fermata", "fermata2", "tr", "trill-line-start", "trill-line-stop") and not k.startswith(("rehearsal-", "grace-")) \
         and k.lower().split()[0] not in WORDS_ABOVE
 
 
@@ -884,7 +897,7 @@ def is_word_below(k: str) -> bool:
 # cadenza is free time so it has no specific meter")
 FREE_TIME = "free-time"
 
-WORDS_ABOVE = {"adagio.", "adagio", "1.", "2.", "a2", "a 2", "pizz.", "pizz", "arco", "unis.", "div.", "solo", "tutti",
+WORDS_ABOVE = {"adagio.", "adagio", "ten.", "1.", "2.", "a2", "a 2", "pizz.", "pizz", "arco", "unis.", "div.", "solo", "tutti",
                "vcl.", "vc.", "basso", "basso.", "bassi", "bassi.", "cb."}
 
 

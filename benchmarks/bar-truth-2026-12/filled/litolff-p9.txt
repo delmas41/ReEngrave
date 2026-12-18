@@ -77,8 +77,8 @@
 248: D5/8 E5/8*3 || D5/8 E5/8*3
 249: D5/2 || D5/2  {fermata@0}
 250: r/8 E4+E5/8*3
-251: E4/2~
-252: E4/2  {fermata@0}
+251: E4+E5/2~
+252: E4+E5/2  {fermata@0}
 253: R
 254: R
 255: R
@@ -94,8 +94,8 @@
 248: r/8 G4+G5/8*3  {ff@0}
 249: G4+G5/2  {fermata@0}
 250: r/8 G4+G5/8*3
-251: G4+G5/2
-252: A4+A5/2  {fermata@0}
+251: G4+G5/2~
+252: G4+G5/2  {fermata@0}
 253: R
 254: R
 255: R
@@ -109,10 +109,10 @@
 [6 Timpani]   # system 0, staff 6
 247: R
 248: r/8 G2/8*3  {ff@0}
-249: G2+G3/2  {fermata@0 pp@0}
+249: G2/2  {fermata@0 pp@0 tr@0}
 250: r/8 G2/8*3
-251: G2+G3/2~
-252: G2+G3/2  {fermata@0}
+251: G2/2~  {tr@0 trill-line-start@0}
+252: G2/2  {fermata@0 trill-line-stop@0}
 253: R
 254: R
 255: R
@@ -126,7 +126,7 @@
 [7 Violin]   # system 0, staff 7
 247: F5/8 Ab5/8*3
 248: F5/8 G5/8*3
-249: Eb5/2  {fermata@0}
+249: Eb5/2  {fermata@0 ten.@0}
 250: r/8 F5/8*3
 251: D5/2~
 252: D5/2  {fermata@0}
