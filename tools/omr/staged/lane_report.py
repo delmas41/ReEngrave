@@ -1758,6 +1758,12 @@ def compare_check(base_off: Dict[str, Any], check: Dict[str, Any], page: int, to
     printed); `words="strict"` refuses it too."""
     b, lb = page_rows(base_off, page)
     c, lc = page_rows(check, page)
+    bn, cn = base_off.get("part_names") or {}, check.get("part_names") or {}
+    on_page = {h["part"] for h in b["hosts"] + c["hosts"]}
+    names = {p: [bn.get(p), cn.get(p)] for p in sorted(on_page) if bn and cn and bn.get(p) != cn.get(p)}
+    if names:       # the page's staves are named from pages the check did not load: say so, count no marks
+        return dict(page=page, equal=False, differs={}, words_only=None, names=names, marks=len(b["hosts"]) + len(b["loose"]),
+                    hosts=[len(b["hosts"]), len(c["hosts"])], left_out=[lb, lc], empty=False)
     d = diff_arms(b, c, tol)
     moved = {k: v for k, v in d["counts"].items() if any(v.values())}
     wmoved = moved.pop("words", None)
@@ -1837,7 +1843,11 @@ def resolve_shared_off(plate: str, flags: Sequence[Tuple[str, str, str]], sample
     chk = (baseline.get("read_check") or read_check_page)(plate, page, flags, sample, tag, work)
     res = compare_check(base, chk, page, 0.5 * PLATES[plate]["unit"], words=baseline.get("words") or "lenient")
     info["check"] = dict(page=page, equal=res["equal"], differs=res["differs"], marks=res["marks"], words_only=res["words_only"],
-                         left_out=res["left_out"])
+                         left_out=res["left_out"], names=res.get("names"))
+    if res.get("names"):
+        info["refused"] = ["page %d takes staff names from pages this check did not load (%s): choose a page whose staves are named on it "
+                           "or on the plate's context page" % (page, "; ".join("%s: %s vs %s" % (p, a, b) for p, (a, b) in res["names"].items()))]
+        return info, None
     if not res["equal"]:
         info["refused"] = ["check page %d read flag-off on this tree DIFFERS from the shared reading: %s" % (
             page, ", ".join("%s %s" % (k, "/".join("%s %d" % (s, n) for s, n in v.items() if n)) for k, v in res["differs"].items())

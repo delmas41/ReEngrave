@@ -444,6 +444,40 @@ class TestRealCheckPages(Base):
         self.assertIn("[2, 4, 6, 16]", str(c.exception))
 
 
+class TestPartNamesFirst(Base):
+    def test_real_brahms_p8_is_refused_for_its_staff_names_before_any_mark_is_counted(self):
+        b, c = fixture("brahms_p8_base.json"), fixture("brahms_p8_check.json")
+        r = L.compare_check(b, c, 8, 0.5 * L.PLATES["brahms"]["unit"])
+        self.assertFalse(r["equal"])
+        self.assertEqual(r["names"], {"P6": ["Horn", "Staff p0-s0-5"]})
+        self.assertEqual(r["differs"], {})                       # no marks were counted
+
+    def test_same_names_go_on_to_the_marks(self):
+        b = fixture("brahms_p8_base.json")
+        r = L.compare_check(b, json.loads(json.dumps(b)), 8, 8)
+        self.assertTrue(r["equal"])
+        self.assertNotIn("names", r)
+
+    def test_resolve_says_it_in_the_refusal(self):
+        self.lane()
+        sample = {"plates": {"litolff": {"pages": PAGES, "context_pages": [1]}}}
+        cm, cp = L.cell_map_version, L.CELL_MAP
+        L.cell_map_version, L.CELL_MAP = (lambda plate: "v1"), L.CELL_MAP_ROOT
+        try:
+            base = arm([host("glyph/2/0/0/0/1", 10, 10, 2)])
+            base["part_names"] = {"P1": "Horn"}
+            (self.work / "litolff.off.symbols.json").write_text(json.dumps(base))
+            self.save()
+            chk = arm([host("glyph/2/0/0/0/1", 10, 10, 2)])
+            chk["part_names"] = {"P1": "Staff p0-s0-0"}
+            info, sym = L.resolve_shared_off("litolff", FLAGS, sample, "T", self.tmp, dict(check_pages={"litolff": 2}, repo=self.repo.p,
+                                             root=self.root, main_ref="main", read_check=lambda *a: chk), dict(self.env))
+        finally:
+            L.cell_map_version, L.CELL_MAP = cm, cp
+        self.assertIsNone(sym)
+        self.assertIn("takes staff names from pages this check did not load (P1: Horn vs Staff p0-s0-0)", info["refused"][0])
+
+
 class TestReaderPathsOnly(Base):
     def merged(self, path):
         self.repo.commit(path, "# later main change\n")
