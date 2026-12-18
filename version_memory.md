@@ -7529,3 +7529,7 @@ STAGED ADJUDICATE + EXPORT, flags `OMR_NOT_DROPPED_FERMATA_ON_ITS_MARK`, `OMR_NO
 ## 2026-12-17 -- ROADMAP 2.598 LANDED, switch OFF: ink we have already read as a rest or a tie is never also a note's dot
 
 Ink we have already read as an eighth rest or as a tie or slur is never also read as a note's dot (the knob of an eighth rest, the tip of a tie). Built and switched off (`OMR_DOT_NEVER_ANOTHER_MARKS_INK`, allow-list, default OFF; the frozen LEGACY path does not read it). On the pages tried it removes one false dot (Litolff page 3, Bassoons bar 50, two notes wrong to right) and changes nothing else. A word's letters and a notehead were tried as owners and left out because each took a real dot. Nothing in the written file changes with this landing: no default moved.
+
+## 2026-12-18 -- ROADMAP 2.601 LANDED (tooling, no switch): the loss ledger is one command
+
+`python3 -m tools.omr.staged.loss_ledger` lists every mark of Sean's bar truth that a saved read loses, on both publishers side by side, by the stage where we first lost it and the reason our reader gave. A saved read now also keeps the reads that name that stage (about 10% larger), so "cannot tell" falls from about a third of losses to a handful on the page tried. Nothing in the written file changes; no reader, flag or default moved.
