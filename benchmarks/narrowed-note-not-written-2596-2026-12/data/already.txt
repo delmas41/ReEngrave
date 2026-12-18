@@ -1,0 +1,10 @@
+litolff p2 glyph/2/0/0/16/3 D5 standing=abstained by adjudicate_duration (whole_class_filled_or_stemmed) beats=None | truth: no truth item at its pitch
+litolff p2 glyph/2/0/8/3/0 A3 standing=decided by share_stem_value (stem_value_follows) beats=1.0 | truth: right/plain
+litolff p2 glyph/2/1/0/5/6 E4 standing=abstained by adjudicate_duration (whole_class_filled_or_stemmed) beats=None | truth: no truth item at its pitch
+litolff p3 glyph/3/0/2/3/10 A4 standing=decided by share_stem_value (stem_value_follows) beats=2.0 | truth: right/blue
+litolff p3 glyph/3/1/2/17/6 C4 standing=decided by infer:collapse_narrowed_by_bar (lone_event_fills_bar) beats=2.0 | truth: right/blue
+
+2 ('adjudicate_duration', 'no truth item at its pitch')
+1 ('share_stem_value', 'right/plain')
+1 ('share_stem_value', 'right/blue')
+1 ('infer:collapse_narrowed_by_bar', 'right/blue')

@@ -1,0 +1,5 @@
+litolff rc=0
+brahms rc=0
+DONE
+/private/tmp/claude-501/s/939606582134/scratchpad/l2596/main/main.litolff.log:done litolff main readj red=17 blue=182 116s
+/private/tmp/claude-501/s/939606582134/scratchpad/l2596/main/main.brahms.log:done brahms main readj red=9 blue=114 143s

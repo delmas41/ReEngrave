@@ -1,0 +1,77 @@
+litolff: value_narrowed bars 60 ({'unread': 8, 'red': 27, 'partial': 25}); heads with an open length in them 58; bars holding at least one 36; bars with none (chord vote or a rest) 24
+by candidate set:
+    37  abstained {}
+    15  narrowed {1,0.5}
+     4  narrowed {0.5,0.25}
+     1  narrowed {1.5d,1}
+     1  narrowed {0.75d,0.5}
+by reader/reason:
+    37  adjudicate_duration/owned_by_another_staff
+    16  adjudicate_duration/beams_ambiguous
+     2  adjudicate_duration/flag_ink_unread
+     2  reconcile_unjoined_dots/dot_seen_beside_a_plain_note
+     1  adjudicate_duration/tip_readers_disagree
+heads per bar: {1: 21, 2: 9, 4: 1, 3: 5}
+WITHOUT boxes another staff owns: heads 21 in 17 bars; bars whose only open heads are another staff's boxes 19; bars with no open head at all 24
+  by candidate set: {('narrowed', '{1,0.5}'): 15, ('narrowed', '{0.5,0.25}'): 4, ('narrowed', '{1.5d,1}'): 1, ('narrowed', '{0.75d,0.5}'): 1}
+  by reader/reason: {'adjudicate_duration/beams_ambiguous': 16, 'adjudicate_duration/flag_ink_unread': 2, 'reconcile_unjoined_dots/dot_seen_beside_a_plain_note': 2, 'adjudicate_duration/tip_readers_disagree': 1}
+  by bar kind: {'partial': 16, 'red': 1}
+bars with no open head: 24, of which hold an open-length REST 1, an open length on a box refused as a head (not a note) 20, neither 3
+    glyph/10/0/7/5/2 narrowed adjudicate_duration beams_ambiguous {1,0.5}
+    glyph/10/0/7/9/1 narrowed reconcile_unjoined_dots dot_seen_beside_a_plain_note {0.75d,0.5}
+    glyph/10/0/9/10/1 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/10/1/2/11/2 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/10/1/6/12/0 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/10/1/6/12/2 narrowed adjudicate_duration beams_ambiguous {1,0.5}
+    glyph/10/1/6/8/4 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/10/1/6/8/5 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/10/1/6/8/6 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/10/1/8/8/7 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/11/1/8/16/3 narrowed adjudicate_duration tip_readers_disagree {1,0.5}
+    glyph/16/0/2/15/2 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/2/0/3/4/1 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/2/0/9/1/3 narrowed adjudicate_duration flag_ink_unread {0.5,0.25}
+    glyph/2/1/7/1/3 narrowed adjudicate_duration beams_ambiguous {1,0.5}
+    glyph/4/0/2/12/0 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/4/0/2/12/5 narrowed adjudicate_duration beams_ambiguous {1,0.5}
+    glyph/4/0/8/9/3 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/4/0/9/11/2 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/4/1/2/13/1 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/4/1/2/13/16 narrowed adjudicate_duration beams_ambiguous {0.5,0.25}
+    glyph/4/1/2/13/2 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/4/1/2/13/3 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/4/1/8/0/3 narrowed adjudicate_duration beams_ambiguous {1,0.5}
+    glyph/4/1/8/11/5 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/4/1/8/3/0 narrowed adjudicate_duration flag_ink_unread {0.5,0.25}
+    glyph/4/1/8/3/3 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/6/0/1/10/2 narrowed adjudicate_duration beams_ambiguous {1,0.5}
+    glyph/6/0/1/10/6 narrowed adjudicate_duration beams_ambiguous {1,0.5}
+    glyph/6/0/1/8/3 narrowed adjudicate_duration beams_ambiguous {1,0.5}
+    glyph/6/0/1/8/9 narrowed adjudicate_duration beams_ambiguous {1,0.5}
+    glyph/6/0/5/7/0 narrowed reconcile_unjoined_dots dot_seen_beside_a_plain_note {1.5d,1}
+    glyph/6/0/8/12/0 narrowed adjudicate_duration beams_ambiguous {1,0.5}
+    glyph/6/0/8/12/12 narrowed adjudicate_duration beams_ambiguous {0.5,0.25}
+    glyph/6/1/10/12/0 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/6/1/10/5/5 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/6/1/11/11/2 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/6/1/2/7/6 narrowed adjudicate_duration beams_ambiguous {1,0.5}
+    glyph/6/1/5/11/0 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/6/1/5/11/13 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/6/1/6/10/2 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/6/1/8/10/5 narrowed adjudicate_duration beams_ambiguous {1,0.5}
+    glyph/6/1/9/12/3 narrowed adjudicate_duration beams_ambiguous {1,0.5}
+    glyph/6/1/9/12/5 narrowed adjudicate_duration beams_ambiguous {1,0.5}
+    glyph/8/0/8/20/0 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/8/0/8/20/1 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/8/1/1/13/0 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/8/1/1/13/1 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/8/1/1/13/2 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/8/1/1/15/0 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/8/1/1/15/1 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/8/1/1/15/2 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/9/0/4/1/0 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/9/0/4/1/1 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/9/0/4/1/2 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/9/0/5/3/2 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/9/0/5/3/3 abstained adjudicate_duration owned_by_another_staff {}
+    glyph/9/0/5/3/5 abstained adjudicate_duration owned_by_another_staff {}
