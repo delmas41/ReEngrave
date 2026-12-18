@@ -1566,6 +1566,9 @@ NON_READER_PATHS = (
     "tools/omr/staged/bar_truth.py",      # report-only: scores the written bars against Sean's truth, reads no page
 )
 READER_PATHSPEC = ("tools/omr",) + tuple(":(exclude)%s" % x for x in NON_READER_PATHS)
+#: ROADMAP 2.328 r3: the page each plate's baseline also reads ALONE, flag-off, when it is saved (a page read among the whole sample is
+#: not the same reading as that page read alone: staff names and carried meter come from neighbouring pages). Overridable by --check-page.
+DEFAULT_CHECK_PAGES = {"litolff": 2, "brahms": 0}
 BASELINE_FILES = ("symbols.json", "mini-record.json", "musicxml")
 BASELINE_OPTIONAL = ("extra.json",)
 #: Env vars `gather_one` sets itself; not part of the comparison.
@@ -1620,6 +1623,19 @@ def save_baseline(plate: str, work: pathlib.Path, commit: str, pages: Sequence[i
                env=env, flags_off=flags_off, files=files, date=date or time.strftime("%Y-%m-%d %H:%M:%S"))
     (d / "manifest.json").write_text(json.dumps(man, indent=1) + "\n")
     return d
+
+
+def save_alone_check(d: pathlib.Path, plate: str, page: int, symbols: Dict[str, Any], seconds: float) -> pathlib.Path:
+    """ROADMAP 2.328 r3: store the plate's check page read ALONE (flag-off, this tree) beside the baseline files, and record page, file hash and
+    seconds in the manifest (`alone[str(page)]`)."""
+    sub = d / "check"
+    sub.mkdir(exist_ok=True)
+    f = sub / ("%s.p%d.symbols.json" % (plate, page))
+    f.write_text(json.dumps(symbols))
+    man = json.loads((d / "manifest.json").read_text())
+    man.setdefault("alone", {})[str(page)] = dict(file="check/%s" % f.name, sha=_sha(f), seconds=round(seconds), date=time.strftime("%Y-%m-%d %H:%M:%S"))
+    (d / "manifest.json").write_text(json.dumps(man, indent=1) + "\n")
+    return f
 
 
 def baseline_refusals(man: Dict[str, Any], d: pathlib.Path, plate: str, pages: Sequence[int], loaded: Sequence[int], tag: str,
@@ -1840,10 +1856,20 @@ def resolve_shared_off(plate: str, flags: Sequence[Tuple[str, str, str]], sample
         info["refused"] = ["no --check-page for %s: the control that can fail was not run" % plate]
         return info, None
     base = json.loads((d / ("%s.off.symbols.json" % plate)).read_text())
+    against = "sample"
+    alone = (man.get("alone") or {}).get(str(page))
+    if alone:       # ROADMAP 2.328 r3: like with like -- the page read alone then, against the page read alone now
+        af = d / alone["file"]
+        if not af.exists() or _sha(af) != alone["sha"]:
+            info["refused"] = ["the baseline's saved alone read of page %d is missing or changed since it was made" % page]
+            return info, None
+        base_chk, against = json.loads(af.read_text()), "alone"
+    else:
+        base_chk = base
     chk = (baseline.get("read_check") or read_check_page)(plate, page, flags, sample, tag, work)
-    res = compare_check(base, chk, page, 0.5 * PLATES[plate]["unit"], words=baseline.get("words") or "lenient")
+    res = compare_check(base_chk, chk, page, 0.5 * PLATES[plate]["unit"], words=baseline.get("words") or "lenient")
     info["check"] = dict(page=page, equal=res["equal"], differs=res["differs"], marks=res["marks"], words_only=res["words_only"],
-                         left_out=res["left_out"], names=res.get("names"))
+                         left_out=res["left_out"], names=res.get("names"), against=against)
     if res.get("names"):
         info["refused"] = ["page %d takes staff names from pages this check did not load (%s): choose a page whose staves are named on it "
                            "or on the plate's context page" % (page, "; ".join("%s: %s vs %s" % (p, a, b) for p, (a, b) in res["names"].items()))]
@@ -1862,7 +1888,8 @@ def resolve_shared_off(plate: str, flags: Sequence[Tuple[str, str, str]], sample
 
 def make_baseline(flags: Sequence[Tuple[str, str, str]], plates: Sequence[str], out: pathlib.Path, tag: str, workers: int,
                   sample: Dict[str, Any], repo: pathlib.Path = ROOT, root: Optional[pathlib.Path] = None,
-                  main_ref: str = BASELINE_MAIN_REF) -> List[pathlib.Path]:
+                  main_ref: str = BASELINE_MAIN_REF, check_pages: Optional[Dict[str, int]] = None,
+                  read_check: Optional[Any] = None) -> List[pathlib.Path]:
     """`--make-baseline`: read the OFF arm only, on a CLEAN checkout of a main commit, and save it. Refuses a dirty `tools/omr`
     or a HEAD that is not on main (a baseline from a lane's tree would be the very thing the compare must never trust)."""
     head = git_out(["rev-parse", "HEAD"], repo)
@@ -1878,6 +1905,12 @@ def make_baseline(flags: Sequence[Tuple[str, str, str]], plates: Sequence[str], 
                                    cell_map_version(p), omr_env(dict(os.environ), [f[0] for f in flags]),
                                    {n: off for n, off, _on in flags}, repo=repo, root=root))
         print("baseline saved: %s" % saved[-1])
+        pg = (check_pages or {}).get(p, DEFAULT_CHECK_PAGES.get(p))
+        if pg is not None:      # ROADMAP 2.328 r3: and the plate's check page read ALONE on this same tree, kept beside it
+            t0 = time.time()
+            sym = (read_check or read_check_page)(p, pg, flags, sample, tag, work)
+            save_alone_check(saved[-1], p, pg, sym, time.time() - t0)
+            print("baseline alone read of %s page %d saved (%d s)" % (p, pg, time.time() - t0))
     return saved
 
 
@@ -1891,9 +1924,11 @@ def baseline_lines(plate: str, info: Dict[str, Any]) -> List[str]:
             same = ("IDENTICAL (%d marks) except words: gained %d, lost %d: lost %s, gained %s; the text reader is not repeatable run to run"
                     % (c["marks"], w["gained"], w["lost"], w["lost_words"], w["gained_words"]))
         lo = c.get("left_out") or [0, 0]
-        return ["  baseline: SHARED OFF reading from main %s (read %s); check page %d read flag-off on THIS tree: %s; "
+        vs = ("against the baseline's own alone read of page %d" if c.get("against") == "alone"
+              else "against the page's rows in the sample read (page %d)") % c["page"]
+        return ["  baseline: SHARED OFF reading from main %s (read %s); check page %d read flag-off on THIS tree, %s: %s; "
                 "page-less rows with no page to be attributed to, left out on both sides: %d in the shared file, %d in the check file"
-                % ((info["commit"] or "?")[:9], info["date"], c["page"], same, lo[0], lo[1])]
+                % ((info["commit"] or "?")[:9], info["date"], c["page"], vs, same, lo[0], lo[1])]
     out = ["  baseline: SHARED READING REFUSED -- this plate's OFF arm was read on THIS tree (as without --baseline)%s"
            % (" [baseline main %s, %s]" % ((info["commit"] or "?")[:9], info["date"]) if info["commit"] else "")]
     out += ["      refused: " + r for r in info["refused"]]
@@ -2216,7 +2251,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                          "reader is not repeatable run to run); `strict` refuses on words too -- a lane that changes the words reader must pass it")
     ap.add_argument("--baseline-commit", default=None, metavar="SHA", help="--baseline shared: use only the reading made at this main commit")
     ap.add_argument("--check-page", action="append", default=[], metavar="[PLATE:]N",
-                    help="--baseline shared: the sample page (per plate) that this lane's own flag-off tree re-reads and must equal the shared reading on")
+                    help="--baseline shared: the sample page (per plate) that this lane's own flag-off tree re-reads and must equal the shared reading on; "
+                         "--make-baseline: the page each plate's baseline ALSO reads alone (default litolff:2, brahms:0)")
     ap.add_argument("--reuse", action="store_true", help="development: re-parse the arms already in DIR/work")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--work")
@@ -2299,7 +2335,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if mode != "gather" or CELL_MAP is None:
             raise SystemExit("--make-baseline / --baseline shared need --from gather and --cell-map (the shared reading is a re-gather from the master cells)")
     if a.make_baseline:
-        make_baseline(flags, plates, out, tag, min(4, max(1, a.workers)), sample)
+        make_baseline(flags, plates, out, tag, min(4, max(1, a.workers)), sample,
+                      check_pages=dict(resolve_check_page(c, plates, sample) for c in a.check_page))
         return 0
     baseline = None
     if a.baseline:

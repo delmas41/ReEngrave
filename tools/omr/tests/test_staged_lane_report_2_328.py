@@ -478,6 +478,100 @@ class TestPartNamesFirst(Base):
         self.assertIn("takes staff names from pages this check did not load (P1: Horn vs Staff p0-s0-0)", info["refused"][0])
 
 
+class TestAloneRead(Base):
+    """ROADMAP 2.328 r3: the baseline carries its own alone-page read; the lane's alone read is compared with THAT."""
+
+    def setUp(self):
+        super().setUp()
+        self.lane()
+        self.sample = {"plates": {"litolff": {"pages": PAGES, "context_pages": [1]}}}
+        self._cmv, self._lp = L.cell_map_version, L.CELL_MAP
+        L.cell_map_version, L.CELL_MAP = (lambda plate: "v1"), L.CELL_MAP_ROOT
+        self.out = self.tmp / "out"
+        self.out.mkdir()
+        self.d = L.baseline_dir(self.base, "litolff", self.root)
+
+    def tearDown(self):
+        L.cell_map_version, L.CELL_MAP = self._cmv, self._lp
+        super().tearDown()
+
+    def go(self, chk):
+        return L.resolve_shared_off("litolff", FLAGS, self.sample, "T", self.out, dict(
+            check_pages={"litolff": 2}, repo=self.repo.p, root=self.root, main_ref="main", read_check=lambda *a: chk), dict(self.env))
+
+    def named(self, names):
+        a = arm([host("glyph/2/0/0/0/1", 10, 10, 2)])
+        a["part_names"] = names
+        return a
+
+    def test_save_writes_the_file_and_records_page_hash_and_seconds(self):
+        f = L.save_alone_check(self.d, "litolff", 2, self.named({"P1": "Horn"}), 12.4)
+        man = json.loads((self.d / "manifest.json").read_text())
+        self.assertEqual(man["alone"]["2"]["file"], "check/litolff.p2.symbols.json")
+        self.assertEqual(man["alone"]["2"]["seconds"], 12)
+        self.assertEqual(man["alone"]["2"]["sha"], L._sha(f))
+
+    def test_without_a_saved_alone_read_the_sample_rows_are_used_as_in_round_2(self):
+        info, sym = self.go(arm([host("glyph/2/0/0/0/1", 10, 10, 2)]))
+        self.assertTrue(info["used"])
+        self.assertEqual(info["check"]["against"], "sample")
+        self.assertIn("against the page's rows in the sample read", "\n".join(L.baseline_lines("litolff", info)))
+
+    def test_a_page_read_alone_passes_against_its_own_saved_alone_read_though_the_sample_read_names_differ(self):
+        # the sample read names P1 "Horn"; the page alone cannot (real brahms:0 / brahms:8 case) -- but the baseline's alone read says the same
+        base = self.named({"P1": "Horn"})
+        (self.work / "litolff.off.symbols.json").write_text(json.dumps(base))
+        self.save()
+        L.save_alone_check(self.d, "litolff", 2, self.named({"P1": "Staff p0-s0-0"}), 5)
+        alone_now = self.named({"P1": "Staff p0-s0-0"})
+        info, sym = self.go(alone_now)
+        self.assertTrue(info["used"], info["refused"])
+        self.assertEqual(info["check"]["against"], "alone")
+        self.assertIn("against the baseline's own alone read of page 2", "\n".join(L.baseline_lines("litolff", info)))
+        info, sym = L.resolve_shared_off("litolff", FLAGS, self.sample, "T", self.out, dict(
+            check_pages={"litolff": 2}, repo=self.repo.p, root=self.root, main_ref="main", read_check=lambda *a: self.named({"P1": "Horn"})), dict(self.env))
+        self.assertFalse(info["used"])      # a different alone read still fails
+        self.assertIn("Horn vs Staff", info["refused"][0])
+
+    def test_real_litolff_p2_alone_against_its_saved_alone_read(self):
+        (self.work / "litolff.off.symbols.json").write_text(json.dumps(fixture("litolff_p2_base.json")))
+        self.save()
+        L.save_alone_check(self.d, "litolff", 2, fixture("litolff_p2_check.json"), 406)
+        info, sym = self.go(fixture("litolff_p2_check.json"))
+        self.assertTrue(info["used"], info["refused"])
+        self.assertEqual(info["check"]["against"], "alone")
+        self.assertIsNone(info["check"]["words_only"])
+
+    def test_a_changed_saved_alone_file_is_refused(self):
+        f = L.save_alone_check(self.d, "litolff", 2, self.named({}), 5)
+        f.write_text(f.read_text() + " ")
+        info, sym = self.go(self.named({}))
+        self.assertIsNone(sym)
+        self.assertIn("missing or changed", info["refused"][0])
+
+    def test_make_baseline_also_reads_the_check_page_alone_and_saves_it(self):
+        def fake_read_arms(flags, plates, mode, work, tag, workers, sample, **k):
+            work.mkdir(parents=True, exist_ok=True)
+            for ext, body in (("symbols.json", "{}"), ("mini-record.json", "{}"), ("musicxml", "<x/>")):
+                (work / ("litolff.off." + ext)).write_text(body)
+        orig = L.read_arms
+        L.read_arms = fake_read_arms
+        self.repo.git("checkout", "-q", "main")
+        calls = []
+        try:
+            saved = L.make_baseline([], ["litolff"], self.tmp / "o", "T", 1, self.sample, repo=self.repo.p, root=self.root, main_ref="main",
+                                    check_pages={"litolff": 4}, read_check=lambda *a: calls.append(a[:2]) or self.named({"P1": "x"}))
+        finally:
+            L.read_arms = orig
+        self.assertEqual(calls, [("litolff", 4)])
+        man = json.loads((saved[0] / "manifest.json").read_text())
+        self.assertIn("4", man["alone"])
+        self.assertTrue((saved[0] / man["alone"]["4"]["file"]).exists())
+
+    def test_default_check_pages(self):
+        self.assertEqual(L.DEFAULT_CHECK_PAGES, {"litolff": 2, "brahms": 0})
+
+
 class TestReaderPathsOnly(Base):
     def merged(self, path):
         self.repo.commit(path, "# later main change\n")
