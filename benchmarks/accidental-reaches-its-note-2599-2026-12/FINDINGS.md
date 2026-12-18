@@ -75,3 +75,8 @@ and the benchmark changed; the predicate is OFF unless set; 12 tests pass in the
 Group D, the 39 signs read and not given to their note; the two box steps; the groups split by sign kind (32 of the
 123 are sharps: is a filled-in sharp or flat the same fault?); one page read OFF and ON for the exported file.
 Barline and word claims wider than their ink go to 2.570's list.
+
+### Sean's answer on Viola p6 bar 152 (2026-12-17)
+*"a Nat"* -- the boxed mark is a natural; the bar is A natural three times, then G. So 34 of the 36 new naturals
+stand where the print has one (the other 2 are the right sign on a head we place a step off), and his bar truth has
+a slip at that bar, to be rebuilt by the 2.448 session (`answers.json`, DECISIONS 2026-12-17).
