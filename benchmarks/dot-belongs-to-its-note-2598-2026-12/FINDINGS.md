@@ -60,3 +60,39 @@ half a notehead's width from its note?
 NOT VERIFIED (the lane's): `page_arcs` not run; the ON-arm rows of tiles 2 and 5 inferred; the older saved gather
 (11-05) stands in for 12-17 on tiles 1-4; Litolff 2.151 tile ids not placed; D is on saved pages, not all sample
 pages; Mozart has no judged truth; tile 4's abstain reason; populations are small throughout.
+
+## Round 2 (2026-12-17, Sonnet; `origin/lane-2.598` f08a61812; BUILT, switch OFF; the lane's numbers, the manager's checks marked)
+
+### Cause and process lesson
+The dot readers took a dot by its place or its box centre and never asked WHOSE INK it was. Brahms p5 Cello 45's rest
+knob is read as a dot only when another reader (2.593's place from ink) wakes the head-place test that today answers
+"unsure". LESSON: a guard that holds only because a neighbouring reader is unsure is not a guard.
+
+### Built: `OMR_DOT_NEVER_ANOTHER_MARKS_INK` (STAGED ADJUDICATE; allow-list, default OFF)
+THE RULE: ink already read as another mark -- a rest, a tie or slur, a word or letter, a notehead -- is never also a
+note's dot. Never refuse a dot because a box lies over it: the ink itself must be the other mark's.
+BUILT FOR A REST'S INK AND AN ARC'S INK ONLY. Two other owners were tried and were wrong, so they are left out: a
+WORD's claim took a real dot as one of its letters (Brahms p0 `0/0/9/0/12`: the note went out plain and its bar red);
+the page HEAD reader reads real dots as heads (Mozart p4 `4/1/3/3/6`). A dot merged into a tie's stroke is "cannot
+tell" and is KEPT. A refused dot records `dot_is_another_marks_ink` and the other mark.
+Code: `adjudicators/aug_dot_join.py` (the predicate, `reconcile_unjoined_dots`), `adjudicators/rhythm.py`
+(`_attached_dots`, `_dots_boxed_as_heads`, the duration call site). The owner facts are filed before `Q.DURATION`.
+INK OR BOX: every value from ink (claims by page stroke, stroke extents); a box only says where to look.
+
+### Measured (rule ON against OFF on saved records, re-adjudicated; no gather; NOT the full page sample)
+- Litolff p3 Bassoons bar 50: one false dot gone, B2 and D3 wrong to right, red bars 17 to 16. p2 unchanged.
+- Brahms p1: dots 161 to 161, red 9 to 9, nothing changed. Brahms pp 0, 5, 8 (20261216-night): 0 lengths changed.
+  Mozart pp 4, 8 (a third publisher, no judged truth): 0 changed.
+- Judged right to wrong 0 (Litolff 93/5, Brahms p1 76/8, Brahms pp 0/5/8 59/2 the same ON and OFF).
+- Controls from real saved cases, each shown failing without the rule: REFUSED Cello 45 (with the head-place test
+  patched awake), 2.151 tile 11, Litolff bar 50; KEPT Clarinet bar 10 (a real dot under a tie's box), Mozart p4,
+  Brahms p5 staff 13 (under a multi-bar rest's box), Brahms p0 staff 9 (inside a word's rectangle). 17 tests.
+- Fast tier on the lane's merged tree 13,799 passed, 0 failed; `staged.check` 246.
+MANAGER'S CHECKS: only the two reader files, the test and its data, the flags and data-flow pages and the benchmark
+changed; the predicate is OFF unless set; the 17 tests pass; on the print (`out/print/2598-r2/sheet_1.png`) the three
+refused marks are two eighth-rest knobs and a tie's tip.
+NOT VERIFIED (the lane's): no real dot touching a flag was found (no control); `dot_ink_no_box` unchanged; three
+Brahms p5 dots at a tie's start are one blob with the arc and kept, not judged; word, notehead, accidental and clef
+owners not built; Cello 45 reproduces only with the head-place test patched awake.
+LANDING: switched OFF, under Sean's 12-14 "Land anything that is finished and meets our general criteria". ON waits
+for a full page-sample read.
