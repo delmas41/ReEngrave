@@ -712,6 +712,10 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.150b. `rest_ink.py` is PURE (a staff-erased ink mask and boxes in, numbers out: no log, no cell, no
     # quantity named) -- `gather.gather_rest_ink_contact` is its stage; `family_precision` reads only its flag.
     "rest_ink.py",
+    # ROADMAP 2.588. `word_near_miss.py` is PURE (readings, a word, an ink raster and staves in; a match, echoes or a yes/no out: no log,
+    # no cell, no quantity named) -- `gather.gather_direction_words` (via `_word_ink_echoes`) and ADJUDICATE `text._near_miss_words` /
+    # `text._ink_echo_words` are its stages, and they declare what they read and file.
+    "word_near_miss.py",
     # ROADMAP 2.162 / 2.165. `bar_length.py` is the ONE bar-length helper: given a caller's log, cell and the standing
     # duration verdicts the caller already chose, it sums them per `Q.EVENT` (known / a range over narrowed candidates /
     # unknown). It writes nothing and runs no stage; its callers (ADJUDICATE `rhythm._bar_lengths_for`, EVALUATE
