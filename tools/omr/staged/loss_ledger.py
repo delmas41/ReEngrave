@@ -1438,6 +1438,14 @@ def classify(ctx: Ctx, it: dict) -> dict:
 
 # ───────────────────────────── the ledger ─────────────────────────────
 
+def who_of(it: dict) -> str:
+    """ROADMAP 2.601 r3 (Probe T): whose mark the row is. `his` = a mark of his truth we lost or wrote wrong; `ours-extra` = a mark we wrote
+    that is not in his truth (an extra note or rest, an `extra ...` mark, a mark written where his truth has none)."""
+    if it["kind"] == "extra" or str(it.get("sub") or "").startswith("extra") or (it["verdict"] == "wrong" and it.get("truth") in ("none", None, "")):
+        return "ours-extra"
+    return "his"
+
+
 def kind_of(it: dict) -> str:
     k = it["kind"]
     if k in ("pitch", "value", "extra"):
@@ -1474,7 +1482,7 @@ def ledger_for_read(r: Read, truth=None, pages_taken: Optional[set] = None, log=
         base = dict(plate=r.plate, publisher=PUBLISHER.get(r.plate, r.plate), page=i["page"], system=i["system"], staff=i["staff"],
                     cell=i["cell"], where=i["where"], kind=kind_of(i), bt_kind=i["kind"], sub=i["sub"], t=i.get("t"),
                     his=i.get("truth"), ours=i.get("got"), verdict=i["verdict"], seen=i.get("seen"), flag=i.get("flag"),
-                    loss=i.get("loss"), key=ikey(i), source=r.source)
+                    loss=i.get("loss"), key=ikey(i), source=r.source, who=who_of(i))
         if i["verdict"] == "right":
             right.append(base)
             continue
@@ -1736,14 +1744,16 @@ def groups(rows: Sequence[dict]) -> List[dict]:
         if not x.get("first_loss"):
             continue
         k = (x["kind"], x["stage"], x["reader"], x["reason"])
-        e = g.setdefault(k, dict(kind=k[0], stage=k[1], reader=k[2], reason=k[3], lost=collections.Counter(), hidden=0, hangs=0, missing=set()))
-        e["lost"][x["publisher"]] += 1
+        e = g.setdefault(k, dict(kind=k[0], stage=k[1], reader=k[2], reason=k[3], lost=collections.Counter(), extra=collections.Counter(),
+                                 hidden=0, hangs=0, missing=set()))
+        e["extra" if x.get("who") == "ours-extra" else "lost"][x["publisher"]] += 1
         e["hidden"] += x.get("seen") == "hidden"
         e["hangs"] += x.get("hanging", 0)
         e["missing"].update(x.get("missing") or [])
-    out = sorted(g.values(), key=lambda e: (-sum(e["lost"].values()), -e["hangs"], e["kind"]))
+    out = sorted(g.values(), key=lambda e: (-sum(e["lost"].values()) - sum(e["extra"].values()), -e["hangs"], e["kind"]))
     for e in out:
         e["lost"] = dict(e["lost"])
+        e["extra"] = dict(e["extra"])
         e["missing"] = sorted(e["missing"])
     return out
 
@@ -1763,18 +1773,28 @@ def summary(led: Dict[str, Any], totals_bad: Optional[List[str]], top: int = 40)
         L.append("TOTALS against `bar_truth score` (lost + right per kind and page): %s" % (
             "AGREE on every kind and page" if not totals_bad else "DISAGREE: " + "; ".join(totals_bad[:10])))
     L.append("")
+    hf = [x for x in firsts if x.get("who") != "ours-extra"]
+    ef = [x for x in firsts if x.get("who") == "ours-extra"]
     L.append("FIRST LOSSES %d (hidden %d), and %d more items hanging on them; right %d" % (
         len(firsts), sum(1 for x in firsts if x.get("seen") == "hidden"), len(rows) - len(firsts), len(led["right"])))
+    L.append("  HIS marks lost or written wrong: %d first losses (hidden %d), %d hanging | OUR extra marks (written, not in his truth): %d "
+             "(hidden %d), %d hanging" % (len(hf), sum(1 for x in hf if x.get("seen") == "hidden"),
+                                          sum(1 for x in rows if not x.get("first_loss") and x.get("who") != "ours-extra"), len(ef),
+                                          sum(1 for x in ef if x.get("seen") == "hidden"),
+                                          sum(1 for x in rows if not x.get("first_loss") and x.get("who") == "ours-extra")))
     L.append("")
-    L.append("BY STAGE (first losses; hidden in brackets)")
+    L.append("BY STAGE (first losses; hidden in brackets; each cell: HIS marks lost or wrong + OUR extra marks)")
     st = collections.defaultdict(collections.Counter)
     for x in firsts:
-        st[x["stage"]][x["publisher"]] += 1
-        st[x["stage"]][x["publisher"] + "_h"] += x.get("seen") == "hidden"
+        w = "e" if x.get("who") == "ours-extra" else "l"
+        st[x["stage"]][x["publisher"] + w] += 1
+        st[x["stage"]][x["publisher"] + w + "_h"] += x.get("seen") == "hidden"
         st[x["stage"]]["hangs"] += x.get("hanging", 0)
-    L.append("  %-52s %s  hangs" % ("stage", "  ".join("%-14s" % p for p in pubs)))
-    for s in sorted(st, key=lambda s: -sum(st[s][p] for p in pubs)):
-        L.append("  %-52s %s  %d" % (s, "  ".join("%-14s" % ("%d (%d)" % (st[s][p], st[s][p + "_h"])) for p in pubs), st[s]["hangs"]))
+    tot = lambda s_: sum(st[s_][p + w] for p in pubs for w in "le")
+    L.append("  %-52s %s  hangs" % ("stage", "  ".join("%-22s" % p for p in pubs)))
+    for s_ in sorted(st, key=lambda s_: -tot(s_)):
+        L.append("  %-52s %s  %d" % (s_, "  ".join("%-22s" % ("%d (%d) + %d" % (st[s_][p + "l"], st[s_][p + "l_h"], st[s_][p + "e"])) for p in pubs),
+                                      st[s_]["hangs"]))
     by_pipe = collections.Counter()
     for x in firsts:
         by_pipe[STAGE_OF.get(x["stage"], x["stage"])] += 1
@@ -1794,20 +1814,21 @@ def summary(led: Dict[str, Any], totals_bad: Optional[List[str]], top: int = 40)
     L.append("GROUPS by (kind, stage, reader, reason), largest first -- lost per publisher, hidden, items hanging on them")
     for i, e in enumerate(groups(rows)[:top], 1):
         L.append("  %2d. %-8s %-44s %-40s %s" % (i, e["kind"], e["stage"], short(e["reader"], 40), short(e["reason"], 70)))
-        L.append("      lost %s | hidden %d | hangs %d%s" % (" / ".join("%s %d" % (p, e["lost"].get(p, 0)) for p in pubs), e["hidden"], e["hangs"],
+        L.append("      lost %s | extra %s | hidden %d | hangs %d%s" % (" / ".join("%s %d" % (p, e["lost"].get(p, 0)) for p in pubs),
+                                                                     " / ".join("%d" % e["extra"].get(p, 0) for p in pubs), e["hidden"], e["hangs"],
                                                          " | missing: " + ", ".join(e["missing"]) if e["missing"] else ""))
     L.append("")
-    L.append("BY KIND, both publishers: right of all (first losses / hanging)")
+    L.append("BY KIND, both publishers: right of HIS marks (his first losses / hanging) + OUR extra marks (first / hanging)")
     kinds = collections.defaultdict(collections.Counter)
     for x in led["right"]:
         kinds[x["kind"]][x["publisher"] + "_r"] += 1
     for x in rows:
-        kinds[x["kind"]][x["publisher"] + ("_f" if x.get("first_loss") else "_h")] += 1
-    L.append("  %-10s %s" % ("kind", "  ".join("%-28s" % p for p in pubs)))
+        kinds[x["kind"]][x["publisher"] + ("_e" if x.get("who") == "ours-extra" else "") + ("_f" if x.get("first_loss") else "_h")] += 1
+    L.append("  %-10s %s" % ("kind", "  ".join("%-38s" % p for p in pubs)))
     for k in sorted(kinds, key=lambda k: -sum(v for kk, v in kinds[k].items() if not kk.endswith("_r"))):
         c = kinds[k]
-        L.append("  %-10s %s" % (k, "  ".join("%-28s" % ("%d of %d (%d / %d)" % (c[p + "_r"], c[p + "_r"] + c[p + "_f"] + c[p + "_h"], c[p + "_f"], c[p + "_h"]))
-                                              for p in pubs)))
+        L.append("  %-10s %s" % (k, "  ".join("%-38s" % ("%d of %d (%d / %d) + %d / %d" % (
+            c[p + "_r"], c[p + "_r"] + c[p + "_f"] + c[p + "_h"], c[p + "_f"], c[p + "_h"], c[p + "_e_f"], c[p + "_e_h"])) for p in pubs)))
     L.append("")
     L.append("WHAT THE SAVED READ LACKS: rows whose stage or reason the record cannot settle, by the field that would settle them")
     miss = collections.Counter()
@@ -1828,7 +1849,7 @@ def summary(led: Dict[str, Any], totals_bad: Optional[List[str]], top: int = 40)
     return "\n".join(L) + "\n"
 
 
-CSV_COLS = ("plate", "page", "where", "kind", "bt_kind", "sub", "his", "ours", "verdict", "seen", "first_loss", "hanging", "stage", "reader",
+CSV_COLS = ("plate", "page", "where", "kind", "bt_kind", "sub", "his", "ours", "verdict", "seen", "first_loss", "who", "hanging", "stage", "reader",
             "reason", "margin", "how", "missing", "loss", "root", "evidence", "source")
 
 
