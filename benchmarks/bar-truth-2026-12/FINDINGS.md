@@ -233,3 +233,5 @@ Asked whether to keep on Litolff (11, 16 filled) or move to the seven filled Bra
 page 10"*. Litolff 11 and 16 are set aside (filled, sheets built, not sent); Brahms 4, 5, 8, 12, 14, 19, 25 follow page 10.
 Why: Breitkopf shatters where Litolff merges, so a fix is checked on both; 202 Brahms bars against ~2,000 Litolff could
 not show a Brahms regression.
+Litolff page 10 complete (319 of 319, 2026-12-17): the program's export 85 pitches wrong and 65 unread of 640, slurs 30
+wrong of 42; my filled reading 0 wrong after his answers (my additions 143 right, 0 wrong). Litolff truth: 7 pages, 2,314 bars.
