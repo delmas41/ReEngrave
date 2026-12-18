@@ -442,6 +442,7 @@ class Ctx:
     arcs: Arcs
     geo: Geo
     right_by_cell: Dict[Tuple[int, int, int, int], List[dict]] = field(default_factory=dict)
+    items_by_cell: Dict[Tuple[int, int, int, int], List[dict]] = field(default_factory=dict)
 
 
 def fate(stage: str, reader: Optional[str] = None, reason: Optional[str] = None, margin: Any = None, how: str = "",
@@ -488,7 +489,7 @@ def head_fate(ctx: Ctx, b: Box, place: Tuple[int, int, int, int], what: str = "h
                     % (du["reason"], red_of(ctx, place) or "no red reason filed"), red=red_of(ctx, place), **ev)
     if du and du["outcome"] == "decided":
         r = red_of(ctx, place)
-        return fate(NOT_WRITTEN, "export", r or "no reason filed", how="decided (%s, %s beats) and not written; bar: %s"
+        return fate(NOT_WRITTEN, "export", ("the bar's red reason: %s" % r) if r else "no reason filed", how="decided (%s, %s beats) and not written; bar: %s"
                     % (du["reason"], du.get("beats"), r or "no red reason filed"), **ev)
     if nn is None and du is None:
         return fate(CANNOT, None, "no verdict saved for its box", how="boxed %s; no notehead or duration verdict saved" % b.cls,
@@ -551,6 +552,9 @@ def note_missing(ctx: Ctx, it: dict) -> dict:
     cellkey = (it["system"], it["staff"], it["cell"])
     heads = boxes_near(ctx, it["page"], x, y, 1.3 * sp, 1.0 * st, None if (x is not None and y is not None) else cellkey, is_head)
     heads.sort(key=lambda b: (abs(b.cy - y) if y is not None else 0) + (abs(b.cx - x) if x is not None else 0))
+    if x is not None and y is not None:       # a box whose centre is elsewhere but whose rectangle covers its place (a tall or merged box)
+        heads += [b for b in ctx.rec.boxes.get(it["page"], []) if is_head(b) and b not in heads
+                  and b.box[0] - 0.3 * sp <= x <= b.box[2] + 0.3 * sp and b.box[1] - 0.5 * st <= y <= b.box[3] + 0.5 * st]
     match = "%s; height %s" % (xhow, "from the staff's written notes" if y is not None else "unknown")
     unwritten = [b for b in heads if b.subject not in ctx.sym.by_rg]
     written = [b for b in heads if b.subject in ctx.sym.by_rg]
@@ -614,6 +618,8 @@ def note_wrong(ctx: Ctx, it: dict) -> dict:
             near = [a for a in ctx.rec.boxes.get(it["page"], []) if a.cat == "accidental" and not a.cls.startswith("key")
                     and bx[0] - 3.0 * sp <= a.cx <= bx[0] + 0.3 * sp and abs(a.cy - (bx[1] + bx[3]) / 2) <= 3 * st]
             at = [a for a in near if abs(a.cy - (bx[1] + bx[3]) / 2) <= 1.0 * st]
+            if at or near:
+                ev["sign_box"] = (at or near)[0].subject
             sign = ("a sign boxed beside the head at its height (%s)" % at[0].cls if at else
                     "a sign boxed beside the head at another height" if near else "no detector box for a sign beside the head")
         # the sign's own read (page_accidental_ink) and its binding (accidental_owner) are not saved: a detector sign box beside the head
@@ -621,6 +627,13 @@ def note_wrong(ctx: Ctx, it: dict) -> dict:
         stage = BOXED_LATER if sign and sign.startswith("a sign boxed beside the head at its height") else CANNOT
         return fate(stage, "accidental to note", sign or "head box not found",
                     how="written %s for his %s (the accidental only)" % (it.get("got"), it.get("truth")), missing=["accidental"], **ev)
+    # the note written at this beat is HIS note of another beat of the bar, itself not written right there: the bar's time slid
+    slid = [j for j in ctx.items_by_cell.get(place, []) if j["kind"] == "pitch" and j is not it and j.get("truth") == it.get("got")
+            and j["verdict"] != "right" and j.get("t") is not None and t is not None and abs(j["t"] - t) > 1e-3]
+    if slid:
+        j = slid[0]
+        return fate(ELSEWHERE, "export", "his note of another beat written here (the bar's time slid)",
+                    how="the %s written at beat %g is his %s of beat %g" % (it.get("got"), t, j["truth"], j["t"]), **ev)
     # a step or more off: is a head box at HIS height (unwritten), whose fate says why the written one stood in?
     y = ctx.geo.y(it["page"], it["system"], it["staff"], it.get("truth"))
     st = ctx.geo.step(it["page"])
@@ -700,13 +713,18 @@ def rest_loss(ctx: Ctx, it: dict) -> dict:
     st = ctx.geo.step(it["page"]) or 8.0
     sp = 2 * st
     x, xhow = ctx.geo.x(it["page"], it["system"], it["cell"], t)
+    if it.get("q") is None:          # a whole-bar rest stands in the middle of its bar, not at its beat: the whole bar is its place
+        x, xhow = None, "whole bar (a bar rest)"
     in_cell = [ctx.rec.by_subject[s] for s in set(ctx.rec.by_cell.get(place, [])) if s in ctx.rec.by_subject]
     in_cell += [b for b in ctx.rec.boxes.get(it["page"], []) if (b.system, b.staff, b.cell) == place[1:] and b not in in_cell]
     rests = [b for b in in_cell if (b.cat == "rest" or b.cls.startswith("rest")) and (x is None or abs(b.cx - x) <= 2.0 * sp)]
-    rests.sort(key=lambda b: abs(b.cx - x) if x is not None else 0)
+    # a bar rest is printed as a whole rest: a whole-rest box first, then any other rest box of the bar (named in the row)
+    rests.sort(key=lambda b: (abs(b.cx - x) if x is not None else (0 if b.cls == "restWhole" else 1)))
     red = red_of(ctx, place)
     ev = dict(match=xhow, red=red, notes_here=notes_here)
     for b in rests:
+        if x is None and b.cls != "restWhole":
+            ev["kind_differs"] = "a bar rest; the box is %s" % b.cls
         s = b.subject
         hh = ctx.sym.by_rg.get(s)
         if hh is not None:
@@ -720,7 +738,8 @@ def rest_loss(ctx: Ctx, it: dict) -> dict:
         if du and du["outcome"] in ("narrowed", "abstained"):
             return fate(OPEN, du["decider"], du["reason"], du["margin"], how="rest box %s, length left open: %s" % (b.cls, du["reason"]), box=s, **ev)
         if du and du["outcome"] == "decided":
-            return fate(NOT_WRITTEN, "export", red or "no reason filed", how="rest box %s decided (%s) and not written" % (b.cls, du["reason"]), box=s, **ev)
+            return fate(NOT_WRITTEN, "export", ("the bar's red reason: %s" % red) if red else "no reason filed",
+                        how="rest box %s decided (%s) and not written" % (b.cls, du["reason"]), box=s, **ev)
         refusals = [r.split(":", 1)[1] for r in ctx.sym.red.get(place, []) if "rest_box_refused" in r]
         if refusals:
             return fate(REFUSED, "rest_is_not_a_rest (named by the exporter's red-bar reason)", refusals[0].split(":", 1)[-1],
@@ -923,6 +942,7 @@ def ledger_for_read(r: Read, truth=None, pages_taken: Optional[set] = None, log=
     sym = Symbols(r.symbols, pages)
     ctx = Ctx(r.plate, rec, sym, Arcs(r.extra, pages), Geo(sym, rec))
     for i in items:
+        ctx.items_by_cell.setdefault((i["page"], i["system"], i["staff"], i["cell"]), []).append(i)
         if i["verdict"] == "right":
             ctx.right_by_cell.setdefault((i["page"], i["system"], i["staff"], i["cell"]), []).append(i)
     roots_hang = collections.Counter(tuple(i["root"]) for i in items if i["verdict"] != "right" and i.get("root") and tuple(i["root"]) != BT._ikey(i))
