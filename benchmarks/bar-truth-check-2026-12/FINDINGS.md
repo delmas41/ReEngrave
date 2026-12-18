@@ -114,3 +114,9 @@ like -- lane 2.593's kept one-page files for pp 6 and 8 score "rest wrong" 48 an
 scores 4 and 4 on the same pages (a page gathered alone loses the context the baseline's loaded page gives it;
 one of the p8 files is the gather whose instrument names the OCR misread). A lane is scored against his truth
 from a sample read made the same way as the baseline, never from a lone page.
+BRAHMS p4, ADDED WHEN THE BRAHMS BASELINE WAS SAVED (same commit, same command, `--plate brahms --page 4`): the 39
+bars he has answered so far, all found. Pitch right 117 of 123 (wrong 5: hidden 2, blue 3; unwritten 1 hidden);
+value right 121 of 123; rests 48 of 48; staccato 18 of 20; dynamics 3 of 6; words 0 of 4; one extra note (blue).
+16 first errors (10 hidden): word's own 4, dynamic's own 3, accidental only 3. Small: 39 bars. Brahms p1 is not a
+page of the frozen sample and has no current read. THE SHARED BASELINE IS COMPLETE: both plates saved for main
+e05e3d7a6 (`library/_shared-records/sample-baselines/e05e3d7a6.../{litolff,brahms}/`, Litolff 93 min, Brahms 106 min).
