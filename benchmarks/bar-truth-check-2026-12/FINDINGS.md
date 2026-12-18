@@ -60,3 +60,57 @@ Re-ran `compare` on the 12-13 compare's traced `rank/*-all` files for both plate
 reproduces. The check needs the TRACED export (rg stamps); on a plain night MusicXML it sees no truth page. It first printed "right->wrong 0
 on page(s) NONE" there, which read like a pass; fixed at 47d6429e9: it now prints `BAR TRUTH NOT CHECKED`, no figure, and exits 1; where
 only some truth pages are held the closing line names the pages NOT SEEN. A check that saw nothing must not print a zero.
+
+## 2026-12-18 -- TODAY'S READER AGAINST SEAN'S NEW LITOLFF TRUTH: six pages, 1,994 bars (the manager's run)
+Sean, 2026-12-17: *"I am currently landing over 2000 more bars of truth on Litolff. Wait till those have landed and
+then run the reader to compare to that"*; 2026-12-18: *"The truth has landed, run the comparison"* (main 340b8d16e:
+Litolff pp 2, 3, 4, 6, 8, 9, 10; Brahms pp 1, 4).
+WHAT WAS SCORED: STAGED, the whole pipeline's exported file, main at e05e3d7a6 with every switch at its default --
+the shared OFF reading of the frozen page sample gathered 2026-12-17 night
+(`library/_shared-records/sample-baselines/<commit>/litolff/litolff.off.musicxml`); main's later commits change
+nothing written (2.597 landed with its switches off). One command per page:
+`python3 -m tools.omr.staged.bar_truth score --plate litolff --page N FILE`. Raw output per page:
+`data/reader-main-e05e3d7a6-2026-12-18/`. Bars found by place: all answered bars on every page (352, 286, 407, 300,
+319; page 4 the rest of 1,994).
+NOT SCORED: Litolff p3 (truth exists; not a sample page, no current read); Brahms pp 1 and 4 (the Brahms baseline
+is still gathering). PAGE 4 WAS SCORED WITH A SCRATCH PATCH: its truth writes `Ab5!` / `Bb4!` ("the flat is printed
+though the key gives it") and `bar_truth._pitch` on main raises on the `!`; the patch drops the `!`, so that
+printed accidental is not checked. The scorer needs the `!` taught to it (owed).
+
+                 right   of      %      wrong (hidden)   unwritten (hidden)
+  pitch          2976   3441   86.5     298 (130)        167 (53)
+  value          3235   3430   94.3      28 (2)          167 (53)
+  rest           1065   1123   94.8      15 (0)           43 (17)
+  tie             245    417   58.8      80 (27)          92 (40)
+  slur (each)      28     89   31.5      29 (18)          32 (11)
+  dynamic         267    334   79.9      43 (33)          24 (5)
+  word             48    101   47.5      16 (9)           37 (28)
+  staccato         67    104   64.4      18 (16)          19 (7)
+  fermata          52     62   83.9       6 (3)            4 (2)
+  clef              6     17   35.3       7 (5)            4 (2)
+  extra notes written that he does not print: 52 (5 hidden)
+  ("hidden" = written plain, or missing, in a bar the file does not mark)
+  pitch right by page: p2 91.0%, p4 85.8%, p6 81.1%, p8 88.5%, p9 93.6%, p10 82.0%.
+
+FIRST LOSSES, each error counted once at its first cause (the SCORER'S labels: good for sizing, each to be checked
+against bars before it briefs a lane): 762 first errors (335 hidden, 427 marked) behind 1,224 wrong or unwritten items.
+  note: accidental only          123 (hidden 64)   + 72 hang on these
+  note one step off              105 (hidden 38)   + 57
+  chord member missing            80 (hidden 52)   + 145
+  rest or value                   73 (hidden 18)   + 43
+  note missing alone              68 (hidden 1)    + 110
+  dynamic's own                   57 (hidden 37)
+  other mark's own                57 (hidden 37)
+  word's own                      48 (hidden 36)
+  tie's own                       35 (hidden 17)
+  slur's own                      34 (hidden 16)
+  extra note                      32 (hidden 5)
+  note two or more steps off      18 (hidden 2)    + 20
+  slash's own                     13 (hidden 10)
+  note written as a rest          11 (hidden 2)    + 9
+  shifted: no early event found    8
+A CONTROL THAT FAILED, AND WHAT IT TEACHES: scoring a lane's ONE-PAGE gather against this truth is not like with
+like -- lane 2.593's kept one-page files for pp 6 and 8 score "rest wrong" 48 and 162 where the nine-page baseline
+scores 4 and 4 on the same pages (a page gathered alone loses the context the baseline's loaded page gives it;
+one of the p8 files is the gather whose instrument names the OCR misread). A lane is scored against his truth
+from a sample read made the same way as the baseline, never from a lone page.
