@@ -4541,14 +4541,14 @@
     ]
    },
    "ours_whole_rest_only": false,
-   "mine_events": "r/8 G5/8 A5/8 Bb5/8",
+   "mine_events": "r/8 G5/8 A5/8 Bb5/8 || R",
    "mine_ask": null,
    "mine_marks": "cresc.@0",
    "program_marks": "",
    "mine_marks_added": 1,
-   "mine_text": "rest eighth, G5 eighth, A5 eighth [added], Bb5 eighth [added]   marks: cresc. [added]",
+   "mine_text": "voice 1: rest eighth, G5 eighth, A5 eighth [added], Bb5 eighth [added] | voice 2: whole-bar rest [added]   marks: cresc. [added]",
    "mine_events_from_program": 2,
-   "mine_events_added": 2,
+   "mine_events_added": 3,
    "program_events": 4,
    "mine_whole_rest_only": false,
    "n": 121
