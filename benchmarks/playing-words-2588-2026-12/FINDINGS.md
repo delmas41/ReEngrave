@@ -146,3 +146,34 @@ it: the near-miss copy (`OMR_WORD_NEAR_MISS_SIBLING`, OFF) and the unread-word-s
 right touched) -- sent back to be built OFF. The full sample: echoes recomputed from the page images and injected
 into the 20261213-night slices, `--from adjudicate`, all sixteen pages, PLUS one real two-page gather to show the
 injected echoes equal the gathered ones. The reach beyond dynamic words waits on Sean's answer to the sheet.
+
+## Round 3c (2026-12-18; `origin/lane-2.588-r3` 960c22c7f; the lane's numbers; the manager read `data/r3c-read-2026-12-18/{report.txt,unjudged.txt}` and ran `staged.check` on the branch at round 3b: ok)
+**Cause and lesson.** A copy rule that trusts a reading or a place alone carries a misread to every staff of the
+system (`faster`, `a pizz`). And a refusal rule's KEPT side must come from a real printed case before its cut is
+chosen: the one right 2.303 copy on the sample outside the truth pages (Brahms p14 Violin I `dolce sempre`) is lost
+by the ink test, and that showed only in a print check of the replay's unjudged changes, not in his judged answers.
+
+- **Built, all OFF:** the echo's reach is one constant, `word_near_miss.ECHO_ALL_PLAYING_WORDS` (False: dynamic words
+  only -- cresc., dim., più, sempre, meno, poco and the like, the part his 12-16 ruling covers; True: every playing
+  word). `OMR_COPIED_WORD_FOUND_ON_ITS_STAFF`: a 2.303 copy must be found again on the staff's own ink (confirmation
+  floor 0.60, set by its one right case, Litolff p7 Flute bar 175 `più`, likeness 0.76). GATHER records echoes for
+  every READ word.
+- **(a) A real gather against the injection** (Litolff p6, Brahms p4, echo ON, `--workers 1`): the echo rows the
+  gather files and the rows the injection computes are identical -- 44 of 44 and 77 of 77 (word, staff, bar, box,
+  score).
+- **(b) The sixteen sample pages**, echoes injected into the 20261213-night slices, `lane_report --from adjudicate
+  --replay-gathered --flag OMR_WORD_INK_ECHO --flag OMR_COPIED_WORD_FOUND_ON_ITS_STAFF`: Litolff `dynamics +1 |
+  words +17 -5`, red bars 81 -> 81; Brahms `words +9 -1`, red bars 69 -> 69; notes not written unchanged on both;
+  judged right->wrong 0, unwritten->wrong 0. Bar truth, words: Litolff six pages wrong->right 5 (the `faster` copies
+  refused), unwritten->right 10, wrong 0; Brahms p4 unwritten->right 1, unwritten->wrong 3 = `più` on Flute, Oboe,
+  Contrabass bar 63, printed (`piu-f` in his truth), blue; the tool prints BAR TRUTH CHECK FAILS on those three.
+- **By switch.** The echo wrote only dynamic words: Litolff +12 (all cresc., pp 2, 4, 6, 9, 11), Brahms +8 (3 `più`
+  p4; Cresc. p4, p5; dim., Cresc., dim. p12). The lane looked at the five gains no truth page covers: printed
+  (Brahms p5 `Cresc` starts at the right edge of its bar -- its bar is borderline). The 2.303 ink test: 5 `faster`
+  refused (right), 1 `dolce sempre` refused (WRONG: it is printed).
+
+**Manager (OURS):** the echo for dynamic words lands ON once the lane accounts for Litolff's one gained dynamic by
+place; the three `più` are right by his own truth and written blue (general criteria: nothing unwritten->wrong
+written plain); the scorer's phrase is with the bar-truth session. The 2.303 ink test and the near-miss sibling stay
+OFF. To the ledger: `faster` (line-retry reader + lexicon), `dolce sempre` (a witness far from its copy), and the
+round-3 leftovers.
