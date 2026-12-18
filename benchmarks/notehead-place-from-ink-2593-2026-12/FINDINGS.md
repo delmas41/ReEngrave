@@ -460,3 +460,45 @@ NOT VERIFIED (the lane's): the two p8 changes against the print (the manager loo
 last change (a cell with no staff grid is refused once) was not re-gathered; the run used the lane's own two
 scripts, not the one shared command; the first Litolff p8 ON gather read the instrument names differently (OCR),
 the second matched OFF.
+
+## Round 11 (2026-12-18; `origin/lane-2.593` 1273bfc5c; the lane's numbers unless marked; trace data on the lane branch under `r12/`, crop sheet `out/print/2593-r12/`)
+**Cause and lesson.** "Ink place" was scored as one reader and it is two. Where a reading of the head's own ink
+PASSES its checks the answer has earned its place; where NO reading passes, the reader still picked a step -- the
+one nearest the centre of whatever ink is in its window -- and that choice is worse than the box. Each path needs
+its own count, both ways, before it decides anything.
+
+- r11 built: a box taller than one head is looked through WHOLE for its head's step (`TALL_BOX_WHOLE_WINDOW`;
+  real-pixel test from Litolff p8 Clarinets bar 24, C#5 kept). An accidental's place filed today (box centre plus
+  anchor) disagreed with the head's ink on 101 heads; on Sean's 13 truth cases the ink was right 13 of 13, so that
+  rule was not built.
+- **Wide read, Litolff half -- NOT CLEAN (the manager's `bar_truth compare`, ON
+  `library/_shared-records/sample-read-2593-r11/litolff` against the shared baseline of main e05e3d7a6, pages 2, 4,
+  6, 8, 9, 10):** pitch wrong->right 37, right->wrong 17 (3 HIDDEN: p4 Bassoon 89 C3->Cb3, p4 Horn 94 E5->D5, p10
+  Oboe 291 G5->Ab5); ties unwritten->wrong 7, right->wrong 3; slurs right->wrong 5.
+- **The 17 by how the ink read the head (the lane's trace over every moved head of the six pages):**
+
+  | how the place was read | right->wrong | wrong->right | wrong->wrong |
+  |---|---|---|---|
+  | a reading passed | 4 | 29 | 6 |
+  | no reading passed (ink-centre fallback) | 11 | 4 | 4 |
+  | stacked-upper fallback | 1 | 0 | 0 |
+
+  (Oboe 102 matched no head.) 346 heads on the six pages took the fallback; 110 differ from the box. Another head's
+  or an arc's ink in the window does NOT separate the sides (arc ink in 5 of 11 losses and 10 of 29 gains).
+- The three hidden: Bassoon 89 -- the place did not move; bar 88 became Cb3, both arc ends on one step, written a
+  tie, the tie carries the flat. Horn 94 -- two boxes on one half head, a tie's ink at its top, a reading passed.
+  Oboe 291 -- the stacked-upper refusal hands back a box float (-1.64) where the OFF pass has -1.0: wiring.
+- Ties and slurs by switch (re-adjudicated from the saved gather): `OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD` tie
+  wrong->right 2 (p2 Horns, Viola bar 23), losses 0; `OMR_OPEN_ARC_CHORD_MEMBERS` moves nothing on his bars. The
+  tie and slur losses follow the fallback pitch moves. The label "tie or slur: follows a guessed note" is scored as
+  a word by main's scorer (a scorer gap; the lane's branch edits `bar_truth.py`, which is the truth session's tool).
+- **Brahms half: no result.** The full-sample ON arm ended rc=143 in EVALUATE at 30 GB peak; its gather was lost.
+  The lane's page-4-alone gather carries no meter (70 whole-bar rests written four beats), so the manager's score
+  of it against the eight-page baseline is not like with like and is not counted.
+
+**Manager (OURS), round 12:** the never -- where no reading of a head's own ink fits, that ink does not choose the
+step; the head is written exactly as main writes it today and the refusal is recorded with its candidates; those
+heads go to the loss ledger as one situation (counted right/wrong by his truth first). Stacked-upper wiring fixed.
+Bassoon 88-89: look at the print before any rule. The four passed-reading losses traced for a shared likeness,
+counted both ways over the 39 passed moves. Brahms: page 4 alone, OFF and ON, like with like; the full sample once
+the Litolff half is clean.
