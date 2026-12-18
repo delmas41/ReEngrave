@@ -1,0 +1,12 @@
+2.598 r2 -- print crops, 600 dpi; the red box is OURS on every tile and is the DETECTOR's box of the mark (tile 10: the dot box of the judged dot).
+Sheet 1 = dots the rule refuses (tiles 1-3 judged by Sean; 4-5 not judged). Sheet 2 = dots it keeps.
+1  Brahms p5 Cello bar 45 (judged: no dot): the knob right of the quarter; rule REFUSES (the eighth rest's own ink, decided)  head glyph/5/1/12/9/12, mark box [5369.3, 6831.0, 5387.175, 6848.875] (ours: detector box)
+2  Litolff p3 Bassoons bar 50 (his bar: plain half): the tip of the tie; rule REFUSES (the page arc claim holds the whole blob)  head glyph/3/0/3/1/11, mark box [705.4575, 882.065, 713.6475, 888.5225] (ours: detector box)
+3  Brahms p1 staff 13 (2.151 tile 11: part of an 8 rest): rule REFUSES (the box is refused, held by the rest's claim)  head glyph/1/0/13/5/11, mark box [4547.267578125, 3783.65625, 4565.794921875, 3802.18359375] (ours: detector box)
+4  Brahms p0 staff 9 (not judged): a mark under the word; rule REFUSES (a word's letters hold the whole blob)  head glyph/0/0/9/0/7, mark box [1709.990234375, 5081.37109375, 1722.62109375, 5093.56640625] (ours: detector box)
+5  Brahms p5 staff 13 (not judged): a mark by an eighth rest; rule REFUSES (the page rest claim holds the whole blob)  head glyph/5/1/13/2/3, mark box [2140.875, 7131.375, 2156.0, 7145.675] (ours: detector box)
+6  Brahms p5 staff 0 (not judged): dot at a tie's start; rule KEEPS (its blob is one stroke with the arc: cannot tell)  head glyph/5/0/0/6/3, mark box [4435.005859375, 452.626953125, 4451.484375, 467.4296875] (ours: detector box)
+7  Brahms p5 staff 2 (not judged): dot at a tie's start; rule KEEPS (same)  head glyph/5/0/2/1/5, mark box [1842.6962890625, 961.6171875, 1858.173828125, 974.51513671875] (ours: detector box)
+8  Brahms p5 staff 11 (not judged): dot at a tie's start; rule KEEPS (same)  head glyph/5/0/11/1/3, mark box [1842.98291015625, 3054.97998046875, 1859.03369140625, 3069.0244140625] (ours: detector box)
+9  Mozart p4 (no truth): a dot after a stem-up note; the head reader ALSO claims its blob; rule KEEPS (a head claim is not built)  head glyph/4/1/3/3/0, mark box [1996.475, 3690.8725, 2009.3075, 3703.27] (ours: detector box)
+10  Brahms p1 Clarinet bar 10 (his bar: right): a real dot under a tie's box; rule KEEPS  head glyph/1/0/2/2/10, mark box [2594.975, 1077.35, 2609.55, 1091.1] (ours: detector box)

@@ -2,7 +2,7 @@
 STAGED ADJUDICATE (`rhythm._attached_dots`, `_dots_boxed_as_heads`, `aug_dot_join.reconcile_unjoined_dots`).
 
 THE RULE (one sentence, as in the code and the flags row): Ink already read as another mark -- a rest, a tie or slur, a word or letter, a notehead --
-is never also a note's dot. Never refuse a dot because a box lies over it: the ink itself must be the other mark's.
+is never also a note's dot. (Built for the rest, the arc and the word; the notehead case waits for a witness the head reader's own claim cannot be: see `OTHER_MARK_OWNERS`.) Never refuse a dot because a box lies over it: the ink itself must be the other mark's.
 
 THE ROWS ARE REAL: every GATHER row of one cell (and its staff, system, page and document) of a saved record, cut by
 `benchmarks/dot-belongs-to-its-note-2598-2026-12/measure/r2_cut_fixture.py`; the test re-decides them. Each must-refuse control is a mark Sean judged:
@@ -105,6 +105,61 @@ class TestMustKeep(unittest.TestCase):
             self.assertIsNone((_dur("keep_tie", True, g).detail or {}).get("dots_refused_another_marks_ink"))
 
 
+class TestMustKeepMozart(unittest.TestCase):
+    """Third publisher (Baerenreiter), Mozart p4: a plain dot after a stem-up note, boxed as a dot AND read as a head by the page head reader (a `head` claim
+    holds its whole blob). Our crop look, not his. The rule keeps it: the head claim is not another mark's ink (`OTHER_MARK_OWNERS`)."""
+
+    def test_the_dot_the_head_reader_also_read_as_a_head_stays_a_dot(self):
+        self.assertEqual(_dots("keep_mozart", False, "glyph/4/1/3/3/0"), 1)
+        self.assertEqual(_dots("keep_mozart", True, "glyph/4/1/3/3/0"), 1)
+        self.assertIsNone((_dur("keep_mozart", True, "glyph/4/1/3/3/0").detail or {}).get("dots_refused_another_marks_ink"))
+
+
+class TestMustKeepUnderAMultiBarRestBox(unittest.TestCase):
+    """Brahms p5 staff 13 `5/1/13/2/8` (our crop look on the print, not his): a real dot after a quarter note, under the box of a `restHBar` that spans the
+    bar. The page rest claim (`page_boxes`, `ink_share`) holds the dot's blob only because it lies inside that box -- a box over it, not the rest's ink."""
+
+    def test_a_dot_under_a_multi_bar_rests_box_stays_a_dot(self):
+        self.assertEqual(_dots("keep_hbar", False, "glyph/5/1/13/2/3"), 1)
+        self.assertEqual(_dots("keep_hbar", True, "glyph/5/1/13/2/3"), 1)
+        self.assertIsNone((_dur("keep_hbar", True, "glyph/5/1/13/2/3").detail or {}).get("dots_refused_another_marks_ink"))
+
+    def test_the_claim_is_there_and_is_not_obeyed_because_of_its_class(self):
+        """Control that can fail: the same claim named a single-bar rest (`rest8th`) WOULD hold the blob."""
+        log = _run("keep_hbar", True)
+        from tools.omr.staged.record import Scope
+        sub = Subject.from_key("glyph/5/1/13/2/8")
+        box = log.rows(Q.GLYPH_BOX, sub)[-1]
+        pi = next((g.detail or {}).get("page_ink") for g in log.rows(Q.GLYPH_STROKES, sub))
+        claims = [r for r in log.rows(Q.CLAIMED_AREA, sub, scope=Scope.SELF_AND_ANCESTORS) if (r.detail or {}).get("owner") == "rest"]
+        self.assertTrue(claims and any((c.detail or {}).get("cls") == "restHBar" for c in claims))
+        self.assertIsNone(J.dot_is_another_marks_ink_by_ink(box.detail["bbox_page_px"], pi, claims))
+        eighth = [{"id": c.id, "detail": {**c.detail, "cls": "rest8th"}} for c in claims]
+        self.assertEqual(J.dot_is_another_marks_ink_by_ink(box.detail["bbox_page_px"], pi, eighth)["other"], "rest")
+
+
+class TestMustKeepInsideAWordsArea(unittest.TestCase):
+    """Brahms p0 staff 9 `0/0/9/0/12` (our crop look on the print, not his): a real dot after a note on a ledger line, standing inside a direction word's
+    AREA (`direction_word`, a rectangle). An area is a box: it never makes the ink the word's."""
+
+    def test_a_dot_inside_a_words_rectangle_stays_a_dot(self):
+        self.assertEqual(_dots("keep_word", False, "glyph/0/0/9/0/7"), 1)
+        self.assertEqual(_dots("keep_word", True, "glyph/0/0/9/0/7"), 1)
+        self.assertIsNone((_dur("keep_word", True, "glyph/0/0/9/0/7").detail or {}).get("dots_refused_another_marks_ink"))
+
+    def test_an_area_claim_holds_nothing_named_ink_would(self):
+        log = _run("keep_word", True)
+        from tools.omr.staged.record import Scope
+        sub = Subject.from_key("glyph/0/0/9/0/12")
+        box = log.rows(Q.GLYPH_BOX, sub)[-1]
+        pi = next((g.detail or {}).get("page_ink") for g in log.rows(Q.GLYPH_STROKES, sub))
+        claims = [r for r in log.rows(Q.CLAIMED_AREA, sub, scope=Scope.SELF_AND_ANCESTORS) if (r.detail or {}).get("owner") == "word"]
+        self.assertTrue(claims)
+        self.assertIsNone(J.dot_is_another_marks_ink_by_ink(box.detail["bbox_page_px"], pi, claims))
+        named = [{"id": "w1", "detail": {"owner": "word", "standing": "READ", "page_strokes": [int(e[0]) for e in pi if not e[2]]}}]
+        self.assertEqual(J.dot_is_another_marks_ink_by_ink(box.detail["bbox_page_px"], pi, named)["other"], "word")
+
+
 class TestTheBoundaryByInk(unittest.TestCase):
     """The pure core, on the REAL ink rows of the Litolff bar 50 tip (page stroke 624, claimed by the page arc claim)."""
 
@@ -129,9 +184,10 @@ class TestTheBoundaryByInk(unittest.TestCase):
         small = [x0, y0, x0 + (x1 - x0) * 0.2, y0 + (y1 - y0) * 0.2]
         self.assertIsNone(J.dot_is_another_marks_ink_by_ink(small, self.page_ink, self.claims))
 
-    def test_a_claim_naming_the_notes_own_head_is_the_notes_own(self):
-        claims = [{"id": "c1", "detail": {"owner": "head", "standing": "READ", "page_strokes": [int(e[0]) for e in self.page_ink], "members": ["glyph/3/0/3/1/11"]}}]
-        self.assertIsNone(J.dot_is_another_marks_ink_by_ink(self.bb, self.page_ink, claims, own_head="glyph/3/0/3/1/11"))
+    def test_a_notehead_claim_refuses_nothing_here(self):
+        """The page head reader reads a real dot as a head (Mozart p4, `keep_mozart`): a head claim on the dot's own blob is the dot read twice, never a second mark."""
+        claims = [{"id": "c1", "detail": {"owner": "head", "standing": "READ", "page_strokes": [int(e[0]) for e in self.page_ink], "members": ["glyph/9/9/9/9/9"]}}]
+        self.assertIsNone(J.dot_is_another_marks_ink_by_ink(self.bb, self.page_ink, claims))
 
     def test_no_claim_no_refusal(self):
         self.assertIsNone(J.dot_is_another_marks_ink_by_ink(self.bb, self.page_ink, []))

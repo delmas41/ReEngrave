@@ -559,7 +559,7 @@ def reconcile_unjoined_dots(log: R.Log) -> Dict[str, int]:
         # ROADMAP 2.598 r2 (`OMR_DOT_NEVER_ANOTHER_MARKS_INK`, built OFF): ink already read as another mark -- a rest, a tie or slur, a word or
         # letter, a notehead -- is never also a note's dot, so it is no dot SEEN beside a plain note either (rule 8 cuts the other way only for ink
         # nobody else holds). Never refuse a dot because a box lies over it: the ink itself must be the other mark's.
-        if dot_never_another_marks_ink_enabled() and _drow is not None \
+        if dot_never_another_marks_ink_enabled() and _drow is not None and not (named and log.rows(Q.REST, R.Subject.from_key(named))) \
                 and dot_is_another_marks_ink(_LogAsEvidence(log), _drow, R.Subject.from_key(named) if named else None) is not None:
             census[DOT_OTHER_MARKS_INK_REASON] += 1
             continue
@@ -722,6 +722,7 @@ def reconcile_unjoined_dots(log: R.Log) -> Dict[str, int]:
 #: `dot_ink_no_box` reader) take a dot by place or by box centre and none asks whether that ink is already another mark's. `_dots_boxed_as_heads`
 #: took the knob of an eighth rest -- ink ADJUDICATE decided `notehead_is_an_eighth_rest` and the file writes as the rest -- as the dot of a note
 #: two head-widths to its left.
+#: THE NOTEHEAD CASE IS NOT BUILT (see `OTHER_MARK_OWNERS`): the page head reader reads a real dot as a head on Mozart.
 #: WHAT "READ AS ANOTHER MARK" IS: a DECIDED verdict on that very box (`notehead_is_an_eighth_rest` True; a notehead refusal that names the mark that
 #: holds the ink, `claimed_by:<owner>`) or a READ page claim (`Q.CLAIMED_AREA`, filed at GATHER) that holds the ink of the dot's own blob. Never a
 #: refused box, never a guess, never a box that merely lies over the dot.
@@ -736,8 +737,21 @@ DOT_NEVER_ANOTHER_MARKS_INK_ENV = "OMR_DOT_NEVER_ANOTHER_MARKS_INK"
 DOT_OTHER_MARKS_INK_REASON = "dot_is_another_marks_ink"
 #: page-claim owners that are a mark of their own whose ink a dot is never (`stem`, `flag`, `beam`, `dot` are not here: a dot may touch a flag; a
 #: note's stem and beam are its own)
-OTHER_MARK_OWNERS = ("rest", "whole_rest", "arc", "word", "dynamic", "accidental_ink", "head", "clef", "key_signature", "meter", "bracket",
+OTHER_MARK_OWNERS = ("rest", "whole_rest", "arc", "word", "dynamic", "accidental_ink", "clef", "key_signature", "meter", "bracket",
                      "tremolo", "slash")
+#: A NOTEHEAD IS NOT IN THAT LIST, AND THAT IS A FINDING, NOT AN OMISSION (round 2, Mozart pp4 and 8, third publisher, our crop look): the page head
+#: reader (`page_head_one` claims) reads a real augmentation dot as a head -- the claim holds the dot's own whole blob, and the detector boxed the same
+#: blob as a head too -- so a head claim on a dot-sized blob is the dot read twice by two readers of the same ink, not a second mark. A head claim
+#: refusing it would refuse a real dot (Brahms and Litolff are silent on it; Mozart p4 `4/1/3/3/6` is a plain dot after a stem-up note). A notehead's ink
+#: is never a dot, but nothing yet tells a head's blob from a dot the head reader read as one; until a witness from another source does, the claim of a
+#: head refuses nothing here. WHAT WOULD FALSIFY IT: a dot-sized blob the head reader claimed that is a real notehead (none seen).
+
+
+#: A rest claim is the rest's ink only where ONE rest's box made it: a rest that spans bars (`restHBar`, a multi-bar rest) boxes a whole bar, and the page
+#: rest claim (`source` page_boxes, `how` ink_share) takes every blob inside that box -- Brahms p5 staff 13 `5/1/13/2/8` is a real dot after a quarter note
+#: under a `restHBar` box, claimed as the rest's ("a box lies over it": exactly what the rule says never to refuse for). A rest claim also counts only
+#: where it names its class. (Round 2, our crop look on the print.)
+SPANNING_REST_CLASSES = ("restHBar", "restDoubleWhole", "restLonga", "restMaxima")
 
 
 def dot_never_another_marks_ink_enabled() -> bool:
@@ -754,8 +768,12 @@ def _claim_owners_by_stroke(claim_rows: Sequence[Any], own_head: Optional[str]) 
         owner = str(d.get("owner") or "")
         if owner not in OTHER_MARK_OWNERS or d.get("standing", "READ") != "READ":
             continue
+        if owner in ("rest", "whole_rest"):
+            cls = str(d.get("cls") or "")
+            if not cls or any(cls.startswith(c) for c in SPANNING_REST_CLASSES):
+                continue                                # an unnamed rest, or one that spans bars, holds the ink under its BOX: not the rest's ink
         if owner == "head" and own_head and str(own_head) in {str(m) for m in d.get("members") or ()}:
-            continue
+            continue                                    # (unreachable while `head` is not in OTHER_MARK_OWNERS; kept so a later witness cannot forget it)
         rid = str(r.get("id") if isinstance(r, dict) else getattr(r, "id", ""))
         for x in d.get("page_strokes") or ():
             o = int(x[0] if isinstance(x, (list, tuple)) else x)
@@ -780,10 +798,11 @@ def dot_is_another_marks_ink_by_ink(dot_box: Sequence[float], page_ink: Sequence
     own_px = sum(int(e[1]) for e in mine)
     if own_px <= 0:
         return None
-    # a claim that names its ink (a word's own letters, `named_view`) is read by that ink; a claim filed as an AREA holds only the page strokes WHOLLY
-    # inside it (`area_claims_by_ink`: never a stroke the area merely crosses, never the box) -- both through the register's own helpers
+    # a claim that names its ink (a word's own letters, `named_view`) is read by that ink. A claim filed as an AREA (a word's rectangle, `direction_word`) is
+    # NEVER read here: its rectangle is a box, not the mark's ink (Brahms p0 `0/0/9/0/12`, our crop look: a real dot after a note on a ledger line, inside a
+    # direction word's area). Only a claim that names page strokes counts.
     rows_ = [_IO.named_view(r) for r in claim_rows if str(((r.get("detail") if isinstance(r, dict) else getattr(r, "detail", None)) or {}).get("owner") or "") in OTHER_MARK_OWNERS]
-    owners = _claim_owners_by_stroke(list(rows_) + _IO.area_claims_by_ink(page_ink, rows_, skip_named=True), own_head)
+    owners = _claim_owners_by_stroke(list(rows_), own_head)
     owners = {k: v for k, v in owners.items() if k not in {int(s) for s in own_head_strokes}}
     held: Dict[str, int] = {}
     rows: Dict[str, List[str]] = {}
