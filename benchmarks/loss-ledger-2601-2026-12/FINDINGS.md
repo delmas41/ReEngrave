@@ -330,3 +330,24 @@ choose from; add those verdicts to the lean read before the next shared reading 
   wedge of a bar holding several; fixed in the same round, by count and rank.)
 - On the shared baseline 6937ae882 (which lacks the new verdicts) the hairpin and slash rows now say `cannot tell ... missing:
   wedge_anchor` / `missing: tremolo_binding` instead of a stage guessed by nearness; the next saved reading will carry them.
+
+## Probe F3 (2026-12-18; Sonnet, read-only, outside the pipeline; the probe's numbers, cut-offs chosen after seeing the failures on these same pages, so optimistic; Sean has seen none of it): dynamics read from their letters' ink with other marks' ink set aside -- NOT YET
+
+- Continues F2 (reads 13 of 34 lost, changes 10 of 251 right). With long vertical strokes that run on past the letter box (stems,
+  barlines) and staff lines set aside before the letter strokes are counted: Litolff reads 16 of 34 lost (14 right, 2 wrong),
+  changes 1 of 251 right by count (3 by letter name); Breitkopf reads 1 of 2 (wrong), changes 0 of 63 by count (2 by name).
+- THE BLOCKER, one ink situation: a note stem that ends ON a letter runs in line with the letter's own long stroke; ink alone
+  cannot say where the stem stops and the letter starts. It needs the stem's end from its notehead -- and the lean saved reading
+  holds no stem ink (45 stem rows in all), so the dry run could not use it. Remaining wrong reads: an `sf` and an `ff` with ink
+  under their letters, a Breitkopf `ff` with a hairpin through it; naming slips `ff`->`pf`, `p`->`f`, `pp`->`sp`.
+- INVENTS, not settled: on detector dynamic boxes in bars where his truth has no dynamic it read 40 of 99 (Litolff) and 31 of 76
+  (Breitkopf); by the probe's look many are printed dynamics his truth lacks or a bar misalignment of the probe's, about 10 are
+  letters of words (`più`, `pesante`, `sempre`) or figures (`a 2`, `1.`). The "never a letter inside a word" guard missed the `p`
+  of `sempre`; the dynamic-or-word verdict owns that and was not used.
+- The rule as drafted (OURS, not Sean's): a dynamic is a run of bold italic letters, each `f` or `p` one long stroke, an `s` or
+  `m` the x-height ink left of the first stroke; barlines, note stems and staff lines are not letters; never a letter with word
+  letters on both sides; where ink is fused, abstain.
+- VERDICT: no lane. To the ledger as two tool gaps before this can be probed again: (a) the saved reading keeps each stem's ink
+  run with its head, so a later reader can set a stem aside up to its end; (b) the 71 "invented" reads sorted into printed-and-
+  missing-from-truth / word letters / misaligned, which is a truth question for the bar-truth session as much as ours. Files:
+  `/private/tmp/claude-501/s/939606582134/scratchpad/probe-F3/` (`still_bad_F3.png`, `ctlA_brahms_0.png`, `ink3.py`, `letters3.py`).
