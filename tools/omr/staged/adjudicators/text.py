@@ -1596,7 +1596,9 @@ def _unread_line_extras(ev: Evidence) -> Dict[str, Any]:
             continue
         item = {"x_page": ln["box"][0], "box": ln["box"], "letters": list(ln["letters"]), "withheld": ln["withheld"], "candidates_refused": list(ln["candidates"])}
         w = ln["witness"]
-        if w is not None:
+        if w is not None and _copy_refused_by_ink(ev, w, mine, ln["box"]):
+            unread.append({**item, "why": "copy_not_on_this_staffs_ink", "sibling_texts": ln["witness_texts"]})
+        elif w is not None:
             guessed.append({**item, "text": w["text"], "witness": {"row": w["row"], "staff": w["staff"], "box": w["box"], "text": w["text"]},
                             "guess_candidates": [{"value": w["text"], "support": None}]})
         else:
@@ -1617,6 +1619,19 @@ def _unread_line_extras(ev: Evidence) -> Dict[str, Any]:
     return out
 
 
+def _copy_refused_by_ink(ev: Evidence, w: Dict[str, Any], mine: str, box: Sequence[float]) -> bool:
+    """2.588 r3c (flag `OMR_COPIED_WORD_FOUND_ON_ITS_STAFF`, default OFF): a copied word must be found again on the staff's own ink. The
+    2.303 copy of the sibling word `w` onto this staff's unread line at `box` is refused unless GATHER found that word's letters on THIS
+    staff there (`word_near_miss.ink_confirms` over the witness row's `ink_echoes`). Never confirmed by the reading or the place alone.
+    False (no refusal) when the flag is off."""
+    from .. import word_near_miss as WN
+    if not WN.copy_confirm_enabled():
+        return False
+    row = next((r for r in ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=ev.subject.at(Kind.SYSTEM)) if r.id == w["row"]), None)
+    echoes = list(((row.detail or {}).get("ink_echoes") or ())) if row is not None else []
+    return not WN.ink_confirms(echoes, mine, box, floor=WN.COPY_CONFIRM_MIN)
+
+
 def _ink_echo_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]) -> List[Dict[str, Any]]:
     """ROADMAP 2.588 round 3 (flag `OMR_WORD_INK_ECHO`, default OFF; the rule in `word_near_miss`'s module doc). A word READ on another
     staff of the system whose own ink GATHER found again on THIS staff, in THIS bar (`ink_echoes`, score >= `ECHO_MIN`), is that word,
@@ -1632,10 +1647,13 @@ def _ink_echo_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]) -
         bb = d.get("bbox_page_px")
         if isinstance(bb, (list, tuple)) and len(bb) == 4 and isinstance(w.value, str) and w.value.strip():
             read.append(dict(box=[float(v) for v in bb], staff=w.subject.at(Kind.STAFF).to_key()))
+        if d.get("category") in ("tempo", "part") or d.get("dynamics"):
+            continue                                       # never a tempo word, a part name, or a reading that carries a dynamic
         for e in d.get("ink_echoes") or ():
             if e.get("staff") != mine or int(e.get("cell", -1)) != ev.subject.cell or float(e.get("score") or 0.0) < WN.ECHO_MIN:
                 continue
-            hits.setdefault(WN.fold(str(w.value)), []).append((w, e))
+            if WN.echo_reaches(str(w.value)):                  # the echo's reach: dynamic words, or every playing word (one constant)
+                hits.setdefault(WN.fold(str(w.value)), []).append((w, e))
     if not hits:
         return []
     out = []

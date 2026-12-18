@@ -89,6 +89,43 @@ def echo_enabled() -> bool:
     return os.environ.get(ECHO_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
 
 
+#: 2.588 r3c. THE ECHO'S REACH, in one place. Sean's 2026-12-16 ruling ("dynamics and words stand up and down a system at one place")
+#: covers the dynamic words; whether the same closer look may write other playing words (arco, pizz., espr.) is his open question
+#: (sheet `out/print/2588-r3/same_word_up_and_down_the_system.png`). False: the echo writes dynamic words only. True: every playing word.
+ECHO_ALL_PLAYING_WORDS = False
+#: the dynamic words, by their first letters (folded): crescendo, diminuendo, decrescendo, più, meno, poco, sempre, molto, morendo, smorzando
+DYNAMIC_WORD_STARTS = ("cresc", "dim", "decresc", "piu", "meno", "poco", "sempre", "molto", "moren", "smorz", "calando", "perdend")
+
+
+def is_dynamic_word(text: str) -> bool:
+    """A word of loudness (cresc., dim., più ...), by its first letters."""
+    return fold(text).startswith(DYNAMIC_WORD_STARTS)
+
+
+def echo_reaches(text: str) -> bool:
+    """Whether the echo may write `text`: a dynamic word always; any other playing word only when `ECHO_ALL_PLAYING_WORDS`."""
+    return ECHO_ALL_PLAYING_WORDS or is_dynamic_word(text)
+
+
+#: 2.588 r3c (default OFF). A copied word must be found again on the staff's own ink: the 2.303 part-1 copy (`OMR_UNREAD_WORD_SIBLING`)
+#: writes a sibling's READ word on an unread text line only where that word's letters were found there (`ink_confirms`). Litolff p6 bar 168:
+#: `faster` (an `f` and beamed notes read as a word) copied to five staves where nothing of the kind is printed.
+COPY_CONFIRM_ENV = "OMR_COPIED_WORD_FOUND_ON_ITS_STAFF"
+#: the 2.303 copy already has its own witness on this staff (letters the detector boxed there, at the sibling word's place); the ink only
+#: has to say the same letters stand there, so the bar is every echo recorded, not the bar for writing a word on its own (ECHO_MIN).
+#: Measured on our plates (a NARROWING cut): Litolff p7 bar 175 Flute `più` echoes 0.76 and is printed; `faster` (p6 bar 168) has no echo at all.
+COPY_CONFIRM_MIN = ECHO_RECORD_FLOOR
+
+
+def copy_confirm_enabled() -> bool:
+    return os.environ.get(COPY_CONFIRM_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+
+
+def echoes_wanted() -> bool:
+    """GATHER records `ink_echoes` when any rule that reads them is on."""
+    return echo_enabled() or near_miss_enabled() or copy_confirm_enabled()
+
+
 def _line_rows(strip: "Any") -> "Any":
     """The rows of a strip of ink that a staff line (or anything as long) runs through: ink across at least `ECHO_LINE_ROW_SHARE` of the
     strip's width, one row grown each side. Read from the ink where the word stands, never from the staff model's nominal rows."""
@@ -187,13 +224,13 @@ def ink_echoes(ink: "Any", staves: Sequence[Any], box: Sequence[float], staff_in
     return out
 
 
-def ink_confirms(echoes: Iterable[Dict[str, Any]], staff_key: str, box: Sequence[float]) -> bool:
+def ink_confirms(echoes: Iterable[Dict[str, Any]], staff_key: str, box: Sequence[float], floor: Optional[float] = None) -> bool:
     """2.588 round 3b: a copy of a READ word onto another staff is confirmed only where that word's own letters were found on THIS staff's
     ink (`ink_echoes`, score >= ECHO_MIN) at the place being written: the echo's box and `box` share rows and at least half the echo's
     width. Never confirmed from the reading alone (Litolff p8 Clarinet 218: a near reading of `sempre a`, itself a wrong reading)."""
     b = [float(v) for v in box]
     for e in echoes or ():
-        if e.get("staff") != staff_key or float(e.get("score") or 0.0) < ECHO_MIN:
+        if e.get("staff") != staff_key or float(e.get("score") or 0.0) < (ECHO_MIN if floor is None else floor):
             continue
         o = [float(v) for v in e["box"]]
         if min(b[3], o[3]) > max(b[1], o[1]) and min(b[2], o[2]) - max(b[0], o[0]) >= 0.5 * (o[2] - o[0]):
