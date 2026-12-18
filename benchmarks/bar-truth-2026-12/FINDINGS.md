@@ -224,3 +224,12 @@ in `docs/page-facts.md` (this lane does not land; the manager to carry it).
 
 
 **Timpani tremolo with dots (Sean, 2026-12-12, Brahms p1 bar 21, tile 85).** One slash through the stem of a dotted half and six small staccato dots above the one note: a measured tremolo played as six short, bouncing eighths. The truth writes it `G2/2.*` with `staccato@0`; the six dots live in the answer's note, since the grammar holds one staccato per onset.
+
+## Order from here (Sean 2026-12-17)
+
+State: 2,197 bars are Sean's truth -- Litolff pages 2, 3, 4, 6, 8, 9 (1,995) and Brahms page 1 (202). Page 9 scored:
+the program's export 24 pitches wrong and 24 unread of 455; my filled reading 0 wrong after his answers.
+Asked whether to keep on Litolff (11, 16 filled) or move to the seven filled Brahms pages, Sean: *"Switch to Brahms after
+page 10"*. Litolff 11 and 16 are set aside (filled, sheets built, not sent); Brahms 4, 5, 8, 12, 14, 19, 25 follow page 10.
+Why: Breitkopf shatters where Litolff merges, so a fix is checked on both; 202 Brahms bars against ~2,000 Litolff could
+not show a Brahms regression.
