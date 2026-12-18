@@ -526,6 +526,10 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.475. Sean's answered bars (pitch, value, rest, ties, slurs) scored against a written file BY PLACE, OFF -> ON: reads MusicXML and the
     # truth copies under data/hand-truth/bars; files no row, names no quantity, decides nothing, changes no exported byte.
     "bar_truth.py",
+    # ROADMAP 2.601. The loss ledger: every item of Sean's bar truth a saved read loses, with the stage, reader and reason it was first lost, read from the
+    # saved read's files (its `companion` command reads truth pages outside the frozen sample through lane_report's arm worker); files no row, names no
+    # quantity, decides nothing, changes no exported byte.
+    "loss_ledger.py",
     # ROADMAP 2.526. Sean's judged answers scored against a written file BY PLACE (`judged score-file`), OFF -> ON: reads MusicXML, the judged index and
     # the arm's page boxes; files no row, names no quantity, decides nothing, changes no exported byte.
     "judged_file.py",

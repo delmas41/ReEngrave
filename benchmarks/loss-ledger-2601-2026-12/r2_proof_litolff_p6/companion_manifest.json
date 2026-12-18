@@ -1,0 +1,24 @@
+{
+ "main_commit": "6838528af9d73384a68d480251d0e067f841a08d",
+ "plate": "litolff",
+ "pages": [
+  6
+ ],
+ "loaded_pages": [
+  1,
+  6
+ ],
+ "tag": "20261029-night",
+ "cell_map": "master",
+ "cell_map_version": "cm-54ccb4729528",
+ "env": {},
+ "companion_of": "/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/sample-baselines/e05e3d7a6cd116eb18c65f8e4aa6bbb99849cbda/litolff",
+ "on_main": false,
+ "files": {
+  "litolff.off.symbols.json": "a74f8d9c3f637604379589a155055ec2cc51fa87aa0954387d2a91b7919a88a0",
+  "litolff.off.mini-record.json": "7f9423cac49e6b26dad2263086a7ef687c9784cde7a2ee18458cdc43ef51ebd0",
+  "litolff.off.musicxml": "dcd9c5abd36d772eecf0ce7e999a3b1050014b316e5032f9d49528b801f98504",
+  "litolff.off.extra.json": "32a382b8d6c2af4814bc0a2b72f6002bc7e59761867d06837d3f4dfccfe7b295"
+ },
+ "date": "2026-12-18 00:39:30"
+}
