@@ -82,9 +82,9 @@
 61: R
 62: R
 63: r/4 r/8 E5/4.~  {a2@1.5 f@1.5 slur-start@1.5}
-64: E5/4 D#5/8 E5/4.~  {slur-stop@1 slur-start@1.5}
-65: E5/4 D#5/8 E5/4.~  {slur-stop@1 slur-start@1.5}
-66: E5/4 Eb5/8 Eb5/4.~  {slur-stop@1}
+64: E5/4 D#5/8 E5/4.~  {slur-stop@1 slur-start@1.5 staccato@1}
+65: E5/4 D#5/8 E5/4.~  {slur-stop@1 slur-start@1.5 staccato@1}
+66: E5/4 Eb5/8 Eb5/4.~  {slur-stop@1 staccato@1}
 67: Eb5/4. G4+D5/4.~
 68: G4+D5/4. G3+G4/8 r/8*2  {staccato@1.5}
 69: G4+D5/2.  {fz@0}
@@ -125,24 +125,24 @@
 65: R
 66: R
 67: R
-68: r/4 r/8 G2/8 r/8*2  {f@1.5 staccato@1.5}
+68: r/4 r/8 G2/8 r/8*2  {f@1.5 staccato@1.5 hairpin-dim@1.5 hairpin-stop@2}
 69: G2/2.  {fz@0 tr@0}
 
 [9 1. Violin]   # system 0, staff 9
-59: Db5/4 r/8 Gb4/4.  {pesante@1.5}
+59: Db5/4 r/8 Gb4/4.  {slur-stop@0 pesante@1.5}
 60: Bb4+Gb5/4. Gb4/4.
 61: Cb5+Gb5/4. Gn4/4.
 62: Db5+Gn5/4. Ab4/4.
 63: Cb5+Ab5/4. En5/4.~  {piu-f@1.5 slur-start@1.5}
-64: E5/4 D#5/8 En5/4.~  {slur-stop@1 slur-start@1.5}
-65: E5/4 D#5/8 En5/4.~  {slur-stop@1 slur-start@1.5}
-66: E5/4 D#5/8 F#5/4.~  {slur-stop@1 accent@1.5}
+64: E5/4 D#5/8 En5/4.~  {slur-stop@1 slur-start@1.5 staccato@1}
+65: E5/4 D#5/8 En5/4.~  {slur-stop@1 slur-start@1.5 staccato@1}
+66: E5/4 D#5/8 F#5/4.~  {slur-stop@1 accent@1.5 staccato@1}
 67: F#5/4. D4+B4~+G5~/4.  {accent@1.5}
 68: B4+G5/4. G3+D4+Bn4~+G5~/4.  {ff@1.5 accent@1.5}
-69: B4+G5/4.~ B4+G5/8. Fn5/16 Eb5/16 D5/16  {slur-start@2.25 slur-stop@2.75}
+69: B4+G5/4.~ B4+G5/8. Fn5/16 Eb5!/16 D5/16  {slur-start@2.25 slur-stop@2.75}
 
 [10 2. Violin]   # system 0, staff 10
-59: Db5/4 r/8 Bb3/4.  {pesante@1.5}
+59: Db5/4 r/8 Bb3/4.  {slur-stop@0 pesante@1.5}
 60: Db4+Bb4/4. Cb4/4.
 61: Gb4+Cb5/4. Db4/4.
 62: Bb4+Db5/4. Cb4/4.
