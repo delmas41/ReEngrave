@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-18 -- ROADMAP 2.588 round 3 SWITCHED ON (main 8a0ffd300): a dynamic word read on one staff is found by its ink on the others
+
+When cresc., dim. or più is read on one staff, the reader now looks at the same place on the other staves of that system and writes the word there, in blue, only where the same letters stand in that staff's own ink -- never over blank paper, a barline or other ink, never on a staff that already read a word there. On the sixteen sample pages: 13 words gained on Litolff (12 cresc. and one dimin.) and 8 on Brahms, all printed, no right word changed. Words other than dynamics (arco, espr.) are built and wait for Sean's answer. Two related copy rules are built and stay off. Switch `OMR_WORD_INK_ECHO`, default ON (only 0, false, no, off or the empty string turns it off); the frozen LEGACY path does not read it. A page with no raster records no echo.
+
 ## 2026-12-18 -- ROADMAP 2.598 SWITCHED ON (main c15ad33be): ink read as a rest or a tie is never also a note's dot
 
 Ink we have already read as a rest, or as a tie or slur, is never also read as a note's dot. The rule was on main since 2026-12-17 built OFF; it is now on by default (`OMR_DOT_NEVER_ANOTHER_MARKS_INK`; only 0/false/no/off turns it off). On the full page sample it changes nothing on Litolff and removes four false dots on Brahms (pages 14, 19 and 25 of the sample: a black note followed by an eighth rest, the rest's knob had been read as the note's dot); three bars that did not add up now do. Judged and bar-truth right->wrong 0. Tests: the switch test now asserts the new default.
