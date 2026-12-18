@@ -187,3 +187,33 @@ into the chord's head.
 **Manager (OURS).** Nothing buildable this round, by the lane's own bar. The largest remaining likeness -- a sign
 touching its note -- waits for the notehead's ink outline, so the lane's next round follows 2.593's landing. The
 barline narrowing (5 for 57 freed strokes) is not worth its risk alone.
+
+## Round 4 (2026-12-17 night; Opus; `origin/lane-2.599` 6303fca8c, which now also holds `origin/lane-2.593` 9c90204f9; reader level on Litolff pp 2, 4, 6, 8, 9, 10 and Brahms p4; natural rule ON and 2.593's `OMR_HEAD_PLACE_FROM_INK` ON in both arms; the lane's numbers, filed by the manager)
+**Cause.** Round 3's "a sign printed touching its own note" was named from 3x crops, and the manager sent a round to
+build on it without a count. In the page's own ink no unread sign touches its note: 46 of the 52 unread signs (C's 31
+plus D's 21 own-unread) have no head ink past where the oval ends on the left; no blocked piece touches its own
+note's head (lost 0, kept 1). What holds them is a SOLID sign taken as a head's ink -- by the solid-blob rule (7 lost
+/ 0 kept) or by a detector notehead box drawn on the sign (4 lost / 11 kept, the kept still read through their sign
+box).
+
+**Process lesson.** A crop shows a black mass, not which pieces are separate. A likeness read off a picture is
+counted on the ink (two minutes) before a lane, or a manager, builds on it.
+
+**Measured.** The touching-sign reader (the sign is the ink left of where the notehead's oval ends; the oval's width
+from the page's own heads; the kind from the left-over ink's own shape; sized against the page's signs; every value
+from ink) read 0 of 52, changed 0 of 185 kept signs, added 0 signs where Sean prints none and cut no head (545 heads
+looked at) on the six pages; Brahms p4: 20 heads looked at, nothing changed. NOT BUILT: taken back out of `tools/`,
+kept as `data/touching_reader_r4.patch` with `scripts/replay_touch.py`; counts in `data/blocked_why_r4.json`,
+`data/touching_replay_r4.json`.
+
+**What remains among the unread signs is small and mixed:** Clarinet p6 157 B4 misses the natural rule's height test
+by 0.06 of a space (the centre of a hollow head's ink); three are held by a detector sign box whose owner went
+elsewhere (Clarinet 168, 170, Bassoon 111); filled sharps and flats have no reader and round 2 showed they are no
+commoner among lost than kept; four are the sign boxed as a notehead (Violin 157: the sharp became an F5). No group
+reaches 8. Not checked: Clarinet p8 221 (which note the natural rule gives that natural to). Related tests 137
+passed; `staged.check` 246. No page gather ran.
+
+**Manager (OURS).** Four rounds: one rule built (the filled natural, Sean's wording; 36 signs, 34 right by his
+answers), two rounds with nothing. The lane stops taking rounds here; what it owes is its LANDING -- the natural rule
+read with the rule on over the full page sample, after 2.593 lands and the shared baseline is re-saved. The lane's
+branch now carries 2.593's branch, so it lands after 2.593 or is re-cut without it.

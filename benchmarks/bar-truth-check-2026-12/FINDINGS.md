@@ -154,3 +154,25 @@ So this is the held, tied two-note wind chord in hollow heads that 2.563, 2.571,
 each met ("sixth ink lane to stop at this wall; no seventh", ROADMAP 2.584) and that lane 2.593 (a head's place from
 its ink; its open-arc chord-member switch) is on now. NO NEW LANE OPENED: 2.593's full-sample read, scored against
 this truth, says how many of the 80 remain; what remains is then looked at as hollow thirds and hollow octaves apart.
+
+## Both publishers side by side (the manager, 2026-12-17 night, on Sean's *"Check out our truth page data on Brahms and Litolff to help you decide. Stay big picture"*)
+Litolff: his six new pages (1,994 bars) against the saved read of main e05e3d7a6. Brahms: page 1 (202 bars) against a
+read of main made 2026-12-17 18:13 (`scratchpad/main/brahms.main.musicxml`; scores in `data/.../brahms_p1_main_read_1217.json`)
+plus page 4 (39 bars) against the saved read. The scorer's labels; not checked on the print. Right, of what he has:
+
+| kind | Litolff | Brahms | lost on both? |
+|---|---|---|---|
+| playing words | 48 of 101 (48%) | 20 of 40 (50%) | YES -- half, on both |
+| slurs | 28 of 89 (31%) | 57 of 84 (68%) | yes |
+| ties | 245 of 417 (59%) | 101 of 121 (83%) | yes |
+| dynamics | 267 of 334 (80%) | 45 of 63 (71%) | yes |
+| hairpins | (few on these pages) | 59 of 81 (73%) | Brahms |
+| staccato | 67 of 104 (64%) | 31 of 34 (91%) | Litolff |
+| notes, pitch | 2,976 of 3,441 (86.5%) | 715 of 745 (96%) | Litolff mostly |
+| note lengths | 94% | 97% | no |
+| rests | 95% | 265 of 277 (96%) | no -- our best-read kind on both |
+
+OURS: what is lost on BOTH publishers is the marks around the notes -- words, slurs and ties, dynamics -- and those
+are where a rule can generalise. Wrong and missing notes are the largest count (465) but are mostly Litolff's ink
+(hollow heads, filled naturals, signs touching heads). Rests are read at 95% on both; a rest lane is justified by the
+red bars it clears (32 bars wrong only for the rest), not by its size.
