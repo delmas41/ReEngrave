@@ -70,4 +70,5 @@ def main(extract, match, plate, outp):
             res.append(row)
     pathlib.Path(outp).write_text(json.dumps(res, default=str))
     print(plate, len(res), "hosts;", sum(1 for x in res if x["dots"]), "with a dot found")
-main(*sys.argv[1:5])
+if __name__ == "__main__":
+    main(*sys.argv[1:5])
