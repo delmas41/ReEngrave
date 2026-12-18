@@ -2048,6 +2048,23 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
         _notehead_positions(log, cells, local, detections, pws, place_on=True, ink_pass=True, file_other=False)
 
 
+def _ink_box_disagree(log: Log, g: Any, step: int) -> Dict[str, Any]:
+    """2.593 r13 (`head_place_ink.INK_BOX_DISAGREE_GUESSED`): a reading of this head's own ink passed at `step`. Where the place every other
+    reader reads (main's today, filed first) rounds to ANOTHER step, the head is a guess: both steps ride on the ink row as its candidates, the
+    ink's first, the box's second, and `restate_pitch` writes it blue (`head_place_ink.DISAGREE_PITCH_REASON`). {} where they agree, where
+    there is no such place, or with the switch off."""
+    from . import head_place_ink as _hpi
+    if not _hpi.INK_BOX_DISAGREE_GUESSED:
+        return {}
+    rows = log.rows(Q.NOTEHEAD_STAFF_POSITION, g)
+    if not rows:
+        return {}
+    main = int(round(float(rows[-1].value)))
+    if main == int(step):
+        return {}
+    return {"head_place_candidates": [int(step), main], "head_place_box_disagrees": main}
+
+
 def _ink_place_as_today(log: Log, g: Any, got: Optional[Dict[str, Any]], box_pos: float) -> bool:
     """2.593 r12, the never, on the ink pass: True (and the place filed as today, `_place_as_today`) where no reading of this head's own ink
     fits -- it could not be measured, it is outside the staff, or the ink only bounds it (`bound`) -- so its ink chooses no step. False where a
@@ -2205,6 +2222,8 @@ def _notehead_positions(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[i
                 # 2.593: the ink placed it; the detector's own reading rides on the row
                 extra_p = {"head_place_from_ink": int(got["step"]), "detector_position_float": round(float(box_pos), 3),
                            }
+                if ink_pass:
+                    extra_p.update(_ink_box_disagree(log, g, int(got["step"])))
                 pos_float = float(got["step"])
                 if stacked_on:
                     held[gi] = (g, pos_float, extra_p)

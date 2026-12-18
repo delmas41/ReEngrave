@@ -52,6 +52,12 @@ TALL_BOX_WHOLE_WINDOW = True
 NO_READING_WRITES_AS_TODAY = True
 NO_READING_WORDS = "no reading of this head's ink fits"
 NOT_MEASURABLE_WORDS = "this head's ink could not be measured"
+#: r13: where a reading of the head's own ink passes and its step DIFFERS from the step every other reader reads (main's, today), the head is
+#: written at the INK's step, GUESSED (blue), carrying both steps -- the ink's first, the box's second; the box's step is only ever a candidate
+#: here, never the answer. Where they agree: unchanged (plain). No measured bar exists above which such a reading is written plain (r13 report).
+INK_BOX_DISAGREE_GUESSED = True
+DISAGREE_PITCH_REASON = "position_and_clef_ink_and_box_disagree"
+DISAGREE_REASON = "its ink and its box disagree on the line or space"
 #: a hollow head's hole cut by its staff line is at most this tall, the line included; two holes in the spaces either side of one line
 #: measure more (Litolff judged: one hole across its line q95 0.95 / max 0.98 sp; two holes either side q05 1.12, min 0.69 -- the cut-off
 #: decides only where the hole is ALSO checked against the reading, so the overlap below 1.0 can only refuse, never misplace)

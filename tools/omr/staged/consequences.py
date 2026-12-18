@@ -276,7 +276,8 @@ def _stacked_upper_verdict(log: Log, row: Any, pos_basis: str, kind: str, basis:
                 seen.add(n); hcands.append(Candidate(n, 1.0))
         return log.record(Verdict(
             id=log._next_id("vrd"), subject=row.subject, quantity=Q.PITCH, outcome=Outcome.DECIDED, value=hn[0],
-            decider="restate_pitch", reason=_HPI.GUESS_PITCH_REASON, considered=basis, basis=basis, candidates=tuple(hcands),
+            decider="restate_pitch", reason=(_HPI.DISAGREE_PITCH_REASON if d.get("head_place_box_disagrees") is not None else _HPI.GUESS_PITCH_REASON),
+            considered=basis, basis=basis, candidates=tuple(hcands),
             detail=dict(head_place_candidates=[int(s) for s in hc], candidate_sources=[_HPI.SOURCE] * len(hcands))))
     sc = d.get("stacked_upper_candidates")
     if not sc or pos_basis != row.id or len(sc) != 2:
