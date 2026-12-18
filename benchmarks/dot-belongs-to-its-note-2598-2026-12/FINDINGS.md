@@ -96,3 +96,24 @@ Brahms p5 dots at a tie's start are one blob with the arc and kept, not judged; 
 owners not built; Cello 45 reproduces only with the head-place test patched awake.
 LANDING: switched OFF, under Sean's 12-14 "Land anything that is finished and meets our general criteria". ON waits
 for a full page-sample read.
+
+## The rule read ON over the full page sample (2026-12-18; the manager's run; STAGED ADJUDICATE)
+`lane_report --flag OMR_DOT_NEVER_ANOTHER_MARKS_INK --from adjudicate --tag 20261213-night --workers 1` on main
+(8f18a66b0's tree), both arms re-adjudicated from the 13 December night's gathered record (the default tag's record
+no longer exists); 63 minutes. `data/on-read-2026-12-18/{report.txt,unjudged.txt,key.json}`; sheet
+`out/print/2598-on-read/sheet.png` (orange box = where to look, nothing of ours read into it).
+
+- **Litolff** (pp 2, 4, 6, 8, 9, 10, 11, 16; 5,902 notes and rests): NOTHING CHANGED in the written file.
+- **Brahms** (pp 0, 4, 5, 8, 12, 14, 19, 25; 6,861 notes and rests): 4 dots removed (p14 system 1 staff 0 bar 4, two
+  dots on one two-note chord; p19 system 1 staff 2 bar 8; p25 system 1 staff 10 bar 5), 7 blue marks fewer, 3 of our
+  own blue words fewer, red bars 72 -> 69 (all three in those bars).
+- Sean's judged answers: right->wrong 0, unwritten->wrong 0 on both plates. His bar truth (Litolff pp 2, 4, 6, 8, 9,
+  10; Brahms p4): right->wrong 0, unwritten->wrong 0, nothing moved at all.
+- **The four dots, on the print (the manager's look at the sheet, tiles 1, 2, 3, 5):** in each place a black note is
+  followed by an eighth rest and NO dot is printed beside the head; the dot was the rest's knob. All four removals
+  are right by the print. None stands on a truth page or under a judged tile (the report's "NOT JUDGED 11").
+- The report's control line says neither arm reproduces the 12-13 record (the tree moved since); both arms were
+  made by the same process on the same tree, so OFF against ON is like against like.
+- Not seen: Litolff p3 and Brahms p1 (truth pages outside the sample); a fresh gather (the rule is ADJUDICATE only).
+
+**Verdict (OURS):** meets the general criteria (DECISIONS 2026-12-14); sent to a small landing agent to switch ON.

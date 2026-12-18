@@ -67,3 +67,54 @@ STILL MISSING: Litolff Viola 18 (read "Ts"), Violin I 34 (not caught, reason not
 no real Brahms `cresc.` string tested; the player number, `a2`, never-boxed words, the stacked `espr.` / `arco`.
 MANAGER (OURS): the sibling rule is clean where it acts (5 hidden words right, nothing wrong) and is a landing
 candidate; not landed -- held behind the fault found in the 2.568 + 2.581 landing the same evening.
+
+## Round 3 (2026-12-17/18; `origin/lane-2.588-r3` ed65906a7; new switch `OMR_WORD_INK_ECHO`, default OFF; the lane's numbers, filed by the manager, who ran the lane's 12 tests and checked the `più` case himself)
+**Cause.** The reader reads one word per staff and the lexicon refuses a word whose letters came back garbled
+(`CTESC.`, `Crese:`, `pruf`), even when the same printed word was read cleanly a few staves away in the same bar;
+in about half the lost cases nothing was boxed as a word on that staff at all (a word across a staff line, a word
+touching beams or heads).
+
+**Process lessons.** A copy is only as good as its source (the echo spreads a misread as faithfully as a read). A
+dry run that matched words on their first three letters passed a case the scorer fails: score a dry run with the
+scorer's own match.
+
+**Proof of reach.** (1) One situation, from the record: a word lost on one staff while the same word was READ on
+another staff of the system in the same bar (tempo words, part names and readings carrying a dynamic left out).
+Brahms p1 + p4: 25 of 52 lost, 24 of 28 right. Litolff pp 2, 4, 6, 8, 9, 10: 24 of 46 lost, 39 of 47 right.
+(2) The rule: *a word printed up and down a system at one place is the same word on every staff where its letters
+stand at that place; written blue. Never over blank paper or other ink, never a barline, never where two read
+words fit, never on a staff that already read a word there.* Sean's 12-16 ruling covers dynamic words; its reach
+to `arco`, `espr.` is put to him on one sheet (`out/print/2588-r3/same_word_up_and_down_the_system.png`, 12 tiles,
+six lost and six right). (3) Dry run: wrote 21, changed 0 right, invented 0 in empty bars; in the pipeline 19 lost
+words right in blue, right->wrong 0, none where his bar has none, 3 unwritten->wrong (Brahms p4 bar 63, `più`).
+
+**The three `più` (the manager's check).** Scoring main's own saved read on that bar, with no echo: Bassoon, both
+Violins and Viola already score `word wrong: truth piu-f, got piu` PLUS `dynamic wrong: truth none, got f`; the
+Clarinet's `piuf` is wrong on spelling alone. His `piu-f` is one phrase in the truth and a word plus a dynamic in
+our file. The echo's three copies write what is printed. Sent to the bar-truth session (the scorer is its tool);
+not the echo's fault.
+
+**Built** (STAGED GATHER + ADJUDICATE, OFF): `word_near_miss.ink_echoes` and helpers, `gather._word_ink_echoes`,
+`adjudicators/text._ink_echo_words`. Place: the read word's own ink with staff-line rows and barline columns left
+out; text: the other staff's reading; staff: its own lines; bar: its own spans. No value from a box. Likeness floor
+0.80 (measured on these pages: a cut-off, may only narrow -- written blue). Control: real Litolff p6 pixels (finds
+the lost Contrabass word, refuses Trumpet and Timpani, blank paper, a solid block, a barline -- a barline alone
+had scored 1.0 on five staves before its guard).
+
+**The two round-2 switches, per page (lost words now right, blue):** refused readings + near-miss sibling 10 right,
+1 junk (Litolff p8 Clarinet 218 `sempre a`, copied from a wrong reading); the echo 19 right; both together 22.
+
+**Third publisher** (Dvorak 8, Novello, saved record): 29 of 34 echoes re-find words already read; writes nothing new.
+
+**`faster`, six times at Litolff p6 bar 168** (live on main): an `f` and four beamed notes read as a word by the
+line-retry reader, admitted by the lexicon as an English tempo word, then copied blue to five staves by the
+default-ON unread-word-sibling rule (2.303 part 1).
+
+**Leftovers, to the ledger (2.601):** part names above their own staff (Litolff, about 8); the player number `1`
+(Brahms, 4; no reader); `a2` read `a 2` (Brahms p4, about 9 -- a scorer spelling?); `sempre più` near-misses
+(Litolff p8, 8); accents in his word list (not this reader's words).
+
+**Sent back (round 3b, to its landing):** the dry run with the scorer's match; the sibling copy behind the echo's
+ink test or left OFF; a dry run of that ink test on the 2.303 copy (`faster`); the full page sample once.
+**Not checked:** the whole movement; Brahms pages beyond 1 and 4; no page gathered again (echoes recomputed from
+the page images and injected).
