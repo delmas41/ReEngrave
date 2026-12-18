@@ -61,3 +61,31 @@ of the 6 Mozart blocks the rule would read (third publisher; no truth there).
 **Leftovers, back to the ledger (2.601), not another round:** 5 blocks under a notehead box or head claim; quarter
 and eighth rest ink under a wrong-kind box (arpeggio, flag, accidental, clef), about 11; small rests touching other
 ink, about 10; Brahms p1's 12 lost rests (meter-change bars, displaced small rests in the other voice).
+
+## Round 1b (2026-12-18; `origin/lane-2.600` 75c7de069, merged with main 4eb67f180; the lane's replay, whose report the manager read: `data/on-read-2026-12-18/report.txt`)
+- **The broken wiring check, its cause:** the new rule reads the whole-rest search row's `bar_width_px` (to scale the
+  block's page box into the bar's frame) and `wiring.py` still listed that detail as a known gap ("recorded only,
+  nothing reads it"); the check called the entry stale. The stale entry was removed (the check is not silenced);
+  `docs/data-flow.md` regenerated.
+- **The full page sample**, rule off against on, both re-adjudicated from the 13 December night's record
+  (`lane_report --flag OMR_OTHER_PLAYERS_WHOLE_REST --from adjudicate --tag 20261213-night --workers 1`, 62 min):
+
+| | Litolff (pp 2, 4, 6, 8, 9, 10, 11, 16) | Brahms (pp 0, 4, 5, 8, 12, 14, 19, 25) |
+|---|---|---|
+| written file | rests +17, nothing else | NOTHING CHANGED |
+| red bars | 81 -> 81 | 72 -> 72 |
+| notes not written | 2005 -> 2005 | 2882 -> 2882 |
+| blue marks (the lane's count) | 856 -> 873 | 504 -> 504 |
+| his judged answers right->wrong / unwritten->wrong | 0 / 0 (348 tiles) | 0 / 0 (263 tiles) |
+
+- **His bar truth** (`bar_truth compare`, Litolff pp 2, 4, 6, 8, 9, 10; Brahms p4): rests unwritten->right 17 (15 had
+  been lost in bars the file left unmarked), right->wrong 0, unwritten->wrong 0. All 17 gained rests stand on his
+  truth pages and all 17 are right. Not seen: Litolff p3, Brahms p1 (outside the sample; the lane's single-page run
+  of Brahms p1 was byte-identical).
+- **Sean, 2026-12-18:** the truth tile (Litolff p6 Oboe bar 167) *"Yes whole rest."*; the sheet of the six Mozart
+  blocks the rule would read *"Mozart looks good"* (DECISIONS; `answers.json`). The Oboe 167 block is under a notehead
+  box, so this rule does not read it; the lane says the head-boxed path (2.270) already writes it as a blue
+  whole rest in its own voice in both arms -- not scored against the rebuilt truth.
+- The replay ran on a tree where the dot rule was still OFF; both arms alike.
+
+**Verdict (OURS):** meets the general criteria (DECISIONS 2026-12-14); sent to a small landing agent to land ON.
