@@ -80,3 +80,235 @@ apart (an ink question; the ink reads are not saved). Mini-record +3.0 MB on tha
 ### Not verified
 Brahms; the companion on the shared baseline root; the adjudicate-mode arm writing lean reads; the full-baseline size;
 the new word / dynamic / clef rows on the print; 3 group-D signs the ledger calls "no sign read".
+
+## Probe A (2026-12-18; a one-hour probe under the gate, the probe's numbers; scripts and sheets under the manager's scratchpad `probe-A/`): ledger group 1, "no detector box for a sign beside the head"
+**Cause and lesson.** The label is wrong for about a third of the rows. "Cannot tell from the saved record" counts
+every wrong-pitch note as a first loss, and the ledger cannot see ties, so a note tied in from the bar before is
+counted apart from the note it hangs on. Trace the carry chain before a ledger label opens a lane.
+
+| the 102 rows, sorted on his truth | Litolff | Breitkopf |
+|---|---|---|
+| a sign printed on this head | 64 | 1 |
+| tied in from the bar before, nothing printed | 26 | 5 |
+| carried inside the bar | 3 | 1 |
+| the key's own accidental | 2 | 0 |
+
+Of the 27 Litolff tied-in rows followed back: 9 origins are themselves lost, 9 unread, 2 wrong another way, 7 right
+(the sign read, the tie not carried -- 2.595's ground). Groups 13 and 30 are the same fault by sign kind.
+
+- **Line 1, the one situation: a natural printed before a head** (his truth rows where a natural follows a key flat;
+  unchecked on the print but for about 32 crops). Litolff 64 lost of 246 (153 right, 18 wrong another way, 11
+  unread); Breitkopf 1 lost, 150 right. Sharps (21 / 1) and flats (6 / 3) are smaller. Distance from the barline does
+  not separate the lost (about 30% in every band).
+- **Line 2, the rule: Sean's already** (2026-12-17, 2.599): *"some sort of rectangular box with an ink on the left
+  side above and the right side below is a natural sign. It is not rounded like a notehead and may or may not have the
+  hollow window."*
+- **Line 3, a fresh dry run on the ink FAILS on Litolff:** the probe's own finder reads 1 of 64 lost and 5 of 150
+  right and fires on 22 of about 2,640 empty places (the 1-bit scan fuses the sign with barline and staff lines);
+  on Breitkopf it reads the 1 lost and 119 of 150 right, 0 of about 660 empty places.
+- **Verdict: no new lane.** The situation is 2.599's natural rule (`OMR_ACCIDENTAL_FILLED_NATURAL`, built, OFF; the
+  lane's 34 right of 36 new on six Litolff pages), which should cover about 28 to 34 of the 64. Manager (OURS): 2.599
+  no longer waits for 2.593; its rounds 1-3 (`f190f2457`, one file, free of lane-2.593) get their full page-sample
+  read on their own.
+- **Back to the ledger:** about 30 naturals unread by the same fault after 2.599; 7 Litolff ties not carried across
+  the bar (2.595); sharps and flats before the head 31 rows (2.599 round 2 found no kept-side contrast to build on);
+  carried inside the bar 4, key-only 2 (unchecked). **For the ledger tool:** follow a tie back so a tied-in note hangs
+  on its origin and is not a first loss.
+
+## Probe B (2026-12-18; the probe's numbers, from his truth text and its own 600-dpi rasters; `probe-B/` in the manager's scratchpad): ledger group 3, Litolff notes "never boxed"
+**Cause and lesson.** 45 rows, Litolff only: 32 a hollow head sharing a stem with a chord mate, 5 a lone half note, 8
+black heads. The detector draws no head box and no later reader files a note without one. This is the fourth time
+the same likeness has been met (2.571, 2.573, 2.574, this probe); the gate stopped a fourth lane on it.
+- Line 1: hollow head on a shared stem -- Litolff 576 in his truth, 382 right, 32 lost here (162 wrong or lost at
+  other stages); Breitkopf 18, 17 right, 0 lost here (the situation occurs there and is read).
+- Line 2: Sean's already (2026-12-16, page-facts): worn heads whose ink stops short of the stem are still hollow
+  heads -- "There's really nothing else they could be"; never a filled head, a flag, a slash across a stem, blank
+  paper. Litolff only; not confirmed on another publisher.
+- Line 3 FAILS: 2.574's slit rule on the ink reads 10 of the 45 (16 of 32 without the stem restriction) and invents
+  61 on a stem that already carries a read head (163 in all on six pages; 11 of a random 12 are slur wedges, letters
+  of ff / cresc., beam wedges). Knock-out floor: re-finds 284 of 631 read-right hollow heads.
+- Verdict: NO LANE. Ink alone cannot tell this head from the other white slits on the page. Back to the ledger: the
+  32 + 5 + 8 with their places; 10 of them lie under another mark's large box (dynamic 5, slur 2, tie 2, other).
+- For the ledger tool: the baseline's mini-record carries no ink reads (`lean` False), so "never boxed" could not be
+  told from "read from ink, lost later"; the re-saved baseline carries them.
+
+## Probe C (2026-12-18; the probe's numbers, by its own look at crops -- not checked by Sean; `probe-C/`): marks "kept where nothing is printed"
+**Cause and lesson.** The label is wrong for most of the group: "kept where nothing is printed" only means "extra
+against his truth"; none was blank paper. Of 41 note and rest rows, about 30 are a clean printed head or rest, 8 are
+stem, flag, beam or slash ink or the hook of an f, 3 unclear. 15 of the 41 have a twin: the same pitch lost
+elsewhere in the same bar (written at another beat) -- a timing fault, not an invented mark. 8 more are a head box
+lying also in the neighbouring staff's cell.
+- Largest ink situation: the letter of a printed word boxed as a dynamic -- Litolff p8 "sempre più" 9 rows, Horn 274
+  p before "cresc." 1, Breitkopf Contrabass "cresc." 1 (Breitkopf "più f" 9 more rows are the scorer's phrase, set
+  aside). NO WORD CLAIM EXISTS over those letters: the text reader never boxed the word, so there was nothing to
+  consult. A neighbouring-ink rule reads 10 of 10 but would hit 105 of 1073 real dynamic boxes (ff, sf, mf): no rule.
+- Fermata: 4 of 6 invented fermata boxes sit on a black head (fill 0.80-0.87; 88 real ones reach at most 0.59). X = 4.
+- Verdict: NO LANE. Back to the ledger: about 30 real heads and rests whose bar's time slid (with groups 8, 11, 19:
+  one question -- what makes a bar slide); a word the text reader never reads lets its letters become dynamics (the
+  words question, with 2.588's leftovers); staccato 15 rows (which box is extra unknown; a speck-size rule untried);
+  4 fermatas on a head; 3 clef rows.
+
+## The ledger on the fresh shared reading (2026-12-18; baseline 6937ae882, the manager's run; `summary_baseline_6937ae882_managers_run.txt`)
+
+The first run with all nine of his truth pages: the sixteen-page shared reading saved on main 6937ae882 (Litolff 2850 s,
+Brahms 6617 s, serial) for Litolff pp 2,4,6,8,9,10 and Brahms p4, plus the two companion pages (Litolff p3, Brahms p1) read
+the same way by `loss_ledger companion`. Totals AGREE with `bar_truth score` on every kind and page.
+
+- First losses 1058 (hidden 462); 597 more items hang on them; right 12862.
+- By stage: ADJUDICATE 568, GATHER 290, EXPORT 122, after GATHER 41, cannot tell 27, EVALUATE 10.
+- Largest groups, by the record's own words (a label, not yet a likeness -- probes A-C found a third or more of each probed
+  group mislabelled): no sign read before the note (Breitkopf 10 / Litolff 91); no box at a note's place (0 / 47); a head box
+  kept where nothing is printed (6 / 31); words the text reader read nothing for (18 / 12 and 4 / 11); a pitch written at
+  another beat (6 / 23); a step off with the box at our height (0 / 29).
+- Not comparable row for row with the run on e05e3d7a6: that run had no companion pages for this commit and three lanes
+  (2.598 dots, 2.600 whole rests, 2.588 echo) have landed ON since.
+
+## Probe G (2026-12-18; the probe's numbers, sorted from `ledger.csv` and his truth text; only Brahms p1 and Litolff p6/p9 rows were opened on the print -- the rest unchecked; `probe-G/` in the manager's scratchpad): words lost, ledger groups 4 and 16 and every other `word` row (85 first losses: Breitkopf 46, Litolff 39)
+
+Cause: the word group is a bag, not one situation, and the saved reading holds no text-reader output at all (the mini-record has
+detector boxes only), so the labels "no_ink" / "no_reading" cannot be checked from it. Process lesson: a word probe needs the
+text reader's candidate strings saved with the record -- 2.588's "keep refused readings" (built, OFF).
+
+- Not playing words, 16 rows: Brahms `accent` 10 (p4 Cello 59-62, Violin/Viola 66-68, Horn 74), Litolff `ten` 2, trill-line
+  start/stop 2, `fermata2` 1, `free-time` 1 -- marks the scorer files under "word"; a kind question, not a reader's.
+- Right ink read, spelled differently from his truth, about 20 rows: `a 2` against `a2` (6), `piu`/`piuf` against his one phrase
+  `piu-f` (8), `'cresc.'`, `pesan te`, `pesanté`, `cres`, `sempre a`, `Bassi.` -- scorer / truth spelling, the truth session's.
+- Words we wrote where his truth has none, 12 rows: Litolff `faster` 6, Brahms `a pizz` 2, part names (`vcl`, `basso`,
+  `pesante`) 4 -- 2.588's ink test and 2.303.
+- Unread words, about 25 rows: the same word printed down a system and lost on EVERY staff, 15 (Brahms `arco` / `espr` p1 bars
+  11 and 15: 7; Litolff `sempre più` p8 bar 217: 4; `cresc.` p2 bar 18: 2; `pizz` p9 bar 254: 2 -- stacked words touching slurs,
+  hairpins and beams); the player number `1.`, 4 (no reader); singles 15.
+- Gate: line 1 cannot be counted both ways (no text-reader output saved to say where the same stacked word is read right);
+  line 3 cannot be dry-run without the text reader. NO LANE. One cheap experiment that would settle the largest part: run the
+  text reader on the staves of those 15 unread-everywhere rows, saving every candidate string and its crop.
+
+## Probe D (2026-12-18; the probe's numbers, from his truth and our written file; 8 lost bar-start rests opened on the print, the rest unchecked; `probe-D/`): marks "written at another beat", ledger groups 3, 5, 12, 13 (97 rows)
+
+Cause: the label is a symptom, not a cause. The 97 rows sit in 61 staff-bars; in 17 the written onsets and voice lengths equal
+his (the time did NOT slide -- the label is the ledger's matching). In the 44 that slid the first wrong thing in the bar is:
+an extra head 12 (a tremolo-slash bar 3, a grace kept as a note 2, extra chord members / duplicates), a bar-start rest never
+read 9, a wrong value 6 (3 long, 3 short), a note lost 5, a note read as a rest 4, a sharp taken for a short rest 3, other 5.
+Process lesson: group 5 must never be sized as its own lane; a slid bar is counted under the first mark that was lost in it.
+
+- The largest one situation, a bar that opens with a rest and then notes: Litolff pp 2,3,4,6,8,9,10 -- 123 such bars, 111 with
+  the rest written, 12 lost (10 slid); Breitkopf pp 1,4 -- 14 right, 0 lost. On the print (8 looked at): no box on the rest
+  (it touches a stem, a `p`, another mark), one with a head box on it (Viola 154), one boxed and not written (Trumpet 250).
+- The rule is his already: *"a clear 8th rest should be read as one"* (2026-12-17) and *"Every measure should have notes or
+  rests."* (2026-10-01); never ink a head, stem, flag, accidental, clef, word or dynamic holds, never supplied by the bar's sum.
+- Owner: 2.585 (built OFF, held; reaches 1 of about 22 -- 7 of its 10 unread bar-start rests touch another mark and are read
+  as one piece). Line 3 was not run: a dry run needs the touching ink separated first, which nobody has built. NO LANE; at most
+  10 bars on Litolff, 0 on Breitkopf.
+- Group 3 (37 rows): 20 have a note of the same letter and octave lost elsewhere in the same bar (15 the exact pitch); the
+  earlier probe's "about 30 of 41" is not reproduced.
+
+OURS (the manager's), a likeness across probes B, D and G, not yet counted: three different marks are lost for the same
+upstream reason on Litolff -- the mark's ink TOUCHES another mark and is read as one piece (the chord's other hollow head, B;
+the bar-start eighth rest, D and 2.585; a word stacked down a system touching slurs and beams, G). page-facts already says
+"Litolff MERGES and Breitkopf SHATTERS: an ink component is not a mark". Whether one reader that separates touching ink by
+stroke would serve all three is a probe of its own.
+(Counted the same day by Probe T, below: mostly false -- touching is as common among the marks we read right.)
+
+## Probe F (2026-12-18; the probe's numbers, its own look at crops of all 104 dynamic loss rows' cells; Breitkopf's inside-word cases unchecked on the print; `probe-F/`): dynamics lost or written wrong, ledger groups 9, 14, 22, 38 and every other `dynamic` row
+
+Cause: STAGED `adjudicate_dynamic` spells or keeps the detector's LETTER BOXES and never looks at the ink the letters sit in.
+"Kept where nothing is printed" pools two faults: a letter box inside a printed word, and a letter box over something that is
+not a letter (a sharp, a natural, a notehead, blank paper). Process lesson: the box is answering where the ink should.
+
+- By what is printed: letters of ONE mark merged or miscounted (`sf` read `f`, `ff` read `fff`, `pp`, `fp`) Litolff about 37,
+  Breitkopf about 8 -- the largest; a box over a non-letter, Breitkopf about 12 (most Brahms p4 bar 63, `più f pesante`),
+  Litolff about 3; a letter inside a printed word, Litolff 10 (p8 bars 217-219 "sempre più p": 9; "pizz.": 1), Breitkopf 4;
+  an unread single `p`/`f` about 19; gap dynamics given to the neighbouring staff 5; unspellable 7.
+- By his truth text, right / lost: `sf` Litolff 82 / 16, Breitkopf 1 / 3; `ff` 65 / 11, 9 / 2; `pp` 16 / 5, 7 / 2; a single
+  `p` or `f` 128 / 20, 57 / 6.
+- The probe's dry run was on the letter-inside-a-word situation only (ink components of the raster, 1,274 dynamic boxes):
+  Litolff flags the 21 boxes inside "sempre più p" / "pizz." and 11 boxes in cells we read right (the two letters of `pp` count
+  as neighbours); on Breitkopf it cannot run (318 of 326 boxes hold no letter-sized ink component: the ink fuses with staff
+  lines and neighbours). NO LANE on that situation (Litolff 10 at most, a never still missing).
+- The merged multi-letter mark is 2.587's cause (a), CLOSED 2026-12-16 with nothing built in three rounds -- but what was
+  tested there was a second LOOK by the detector, never a rule on the mark's own ink. Probe F2 asks that.
+- One probable slip in his truth: Litolff p10 Horn 274, a printed `p cresc.` where the truth has none (for the truth session).
+
+## Probe H (2026-12-18; the probe's numbers, traced through the saved XML by note id; Litolff p4 and p10 crops viewed, Breitkopf unchecked on the print; `probe-H/`): staccato dots, ledger groups 10, 26, 32, 34 and every other `staccato` row
+
+Cause: group 10 ("dot_role decided, not written", 20 rows) is a MISLABEL BY THE LEDGER, not a loss at EXPORT. `loss_ledger.py`
+takes the nearest dot box in the column with a decided `dot_role` verdict and never checks that verdict's own owner note: all 20
+owner notes already carry their staccato in the file. What is missing in each is a second or neighbouring dot that was never
+boxed, was abstained on, or went to another head. There is no wiring gap in EXPORT (2.234 said the same). Process lesson: the
+ledger gives a stage by nearness, not by the verdict's owner -- a ledger fix (the owner check), filed against 2.601.
+
+- Counted both ways by the probe (a note at his staccato's beat written with a staccato): Litolff 62 right / 24 lost, Breitkopf
+  162 / 43 (the scorer says right 67 and 192; not reconciled). Lost by cause: never boxed at that head 11 / 11; no note written
+  at that beat 8 / 2; decided but on another head 3 / 28 (Breitkopf unchecked on the print, likely slid bars or chords); boxed
+  and abstained 2 / 2.
+- "Never boxed" is not one situation: Litolff p4 bars 97-107, pairs of staccato eighths, the dot fused into the staff line above
+  the head (4 of 5 pair bars viewed); Litolff p10 bars 284 and 287, a clean lone dot over the last eighth never boxed.
+- Dry run (a free compact blob above or below the head): reads 2 of 11 lost on Litolff and 5 of 11 on Breitkopf, changes 0
+  right, but finds a free dot at 21 of 1,986 written heads in bars where his truth has no staccato (unchecked -- some will be
+  augmentation dots). NO LANE.
+- Decided staccato verdicts whose owner note is not in the file (`staccato_owning_notehead_not_written`): Litolff 15 of 138,
+  Breitkopf 56 of 1064 -- they hang on notes not written; connecting them would be guessing (rule 6).
+- Extras (28 rows: 15 on kept articStaccato boxes, 13 written from no box) were not opened on the print.
+
+## Probe F2 (2026-12-18; the probe's numbers, its own script on the 600-dpi raster and its own look at crops; `probe-F2/`): can the letters of a dynamic be counted from the mark's own ink?
+
+Cause: STAGED `adjudicate_dynamic` counts detector letter boxes; the ink holds the answer -- after undoing the italic slant each
+`f` or `p` is one long stem, and an `s` or `m` is x-height ink left of the first stem. CORRECTION to Probe F: Breitkopf is not
+unreadable -- Probe F cropped the PDF's embedded image (5272 px wide) while the pipeline renders at 600 dpi (5935 px), so every
+Breitkopf box sat off its letters. Process lesson: check which raster a crop came from (boxes on a clef and a notehead) before
+concluding a plate cannot be read.
+
+- Counted both ways (right / lost): `sf` Litolff 82 / 16, Breitkopf 1 / 3; `ff` 65 / 11, 9 / 2; `pp` 16 / 5, 7 / 2; single `p`
+  65 / 12, 19 / 4; single `f` 63 / 8, 38 / 2; `mf` Breitkopf 10 / 0; `fz` Breitkopf 3 / 1. No `fp` or `sfz` on these pages.
+- The rule, OURS (nothing of Sean's): a dynamic is one run of bold italic letters; each `f` or `p` has one long stem; an `s` or
+  `m` is x-height ink left of the first stem; never a note's stem or a barline that only touches the run; never a letter with
+  word letters on both sides; where the ink is fused or unclear, abstain. Its cut-offs (in staff spaces) may only narrow.
+- Dry run (stem count + left letter; `f` against `p` naming not scored): Litolff lost evaluated 34 -- reads 13 (`sf` 8, `ff` 3,
+  `f` 1, `p` 1), abstains 21, wrong 0; right evaluated 251 -- CHANGES 10 (a note's stem ending on the letter, or a barline
+  pressed against it, not removed), abstains 49. Breitkopf lost evaluated 2 -- reads 0, wrong 1; right 63 -- changes 0, abstains
+  9. On 162 detector dynamic places with no truth: reads 83 (2 of them a `p` inside "espr.", by the probe's look), abstains 79.
+  52 Litolff and 5 Breitkopf lost dynamics have no box in the staff band and were not evaluated.
+- GATE: line 3 fails (10 right changed, must be 0). NOT YET A LANE. The failure is again ink that TOUCHES (a stem or barline on
+  the letter). A further probe would cut touching stems and barlines by ink and re-run this exact dry run; it waits on Probe T.
+
+## Probe T (2026-12-18; the probe's numbers, its own script on the pipeline's 600-dpi deskewed render, alignment checked on 150 head boxes per page; about 85 lost and 30 right crops looked at; `probe-T/`): is "its ink touches another mark" what the lost marks share?
+
+The manager's reading after probes B, D, G, H and F2 was: one likeness, touching ink. COUNTED, IT IS MOSTLY FALSE. Touching is the
+normal state of ink on Litolff: among marks we read RIGHT the script already finds a touch on 51% of black heads, 53% of hollow
+heads, 68-88% of accidentals, 73% of eighth rests, 60% of dynamics. A count of "touches" cannot set the lost apart from the right.
+Process lesson: a likeness named by the manager from four reports is a hypothesis; count it on the right ones before it steers a
+lane. A rule has to name WHICH touch (head with its chord mate, sign with head) and be measured against the right ones.
+
+- Litolff, touches among lost against right (marks the script could decide): hollow head 67 of 86 (78%) / 431 of 808 (53%);
+  black head 23 of 32 (72%) / 1253 of 2436 (51%); natural 55 of 58 / 154 of 175; sharp 13 of 18 / 38 of 52; flat 8 of 9 /
+  40 of 59; whole-bar rest 6 of 7 / 267 of 766; quarter rest 9 of 12 / 78 of 373; eighth rest 9 of 11 / 74 of 101; dynamic 5 of 8
+  / 171 of 291. A real gap only for hollow heads (+25 points), flats (+21) and rests on very small counts.
+- Breitkopf: about 20 lost marks in the counted stages -- too few to say anything.
+- The probe's look disagreed with its script on 17 of 70 lost crops (11 where the script said free and the look saw a touch:
+  chord heads on one stem, a sign beside a head), so the lost rates are lower bounds; right-mark agreement is thin (30 crops).
+- Largest pairs on Litolff, lost against right: a head with its chord mate, a neighbouring head or a stem 90 / 1684; a sign
+  with a head or barline 76 / 232; a rest with a stem or neighbour 24 / 419.
+- A ledger fault found on the way: about 21 dynamic and 18 staccato "kept where nothing is printed" first-loss rows are marks WE
+  wrote that his truth lacks (extras), not marks of his we lost. The ledger's round 3 splits the two.
+- Earlier work on separating touching ink, none of it by stroke: 2.573 / 2.578 (a chord's second ring), 2.574 (the slit rule),
+  2.585 (rests under a wrong box), 2.194 / 2.186 (the shared ink map), 2.587 cause (a). NO LANE.
+
+## Probe I (2026-12-18; the probe's numbers, wedge reads placed against his bar boxes and checked on crops, render alignment checked; `probe-I/`): hairpins and tremolo slashes "read, then lost", ledger groups 8, 24, 40
+
+Cause: the saved (lean) read keeps neither `wedge_anchor` nor `tremolo_binding` (`lane_report.LEAN_GROUPS` omits both; the page
+tremolo claims are not kept either), so where a wedge or a slash stopped cannot be read from the saved files -- and the ledger
+fills the gap by nearness: "a wedge read on its staff" if ANY `wedge_box` read is on that staff anywhere on the page, "slash
+strokes read" if any `stem_slash` row is in the bar. Process lesson: a group the saved read cannot settle is not a group to
+choose from; add those verdicts to the lean read before the next shared reading is saved.
+
+- Hairpins, Brahms p1 (21 "boxed, then lost" rows): 11 have a same-kind wedge read in their own bar; 10 have none (a long thin
+  crescendo glued under a beam: 3; a tail crossing the barline: 5; a clean middle wedge never boxed: 2). Brahms p4: 2 read in
+  bar (one written wrongly), 1 never read. Litolff: 1 read and not written, 1 never read. Largest condition -- read in its own
+  bar and not written: 14 Breitkopf, 1 Litolff, against 67 Breitkopf hairpins read and written right; where they stop is not
+  in the saved read. Owner: 2.589 (built OFF, held; its measured gain is 3). The barline-crossing rows wait on a question owed
+  to Sean (a hairpin counted in both bars).
+- Slashes: the ledger's `cv_stem_slash` is not the reader the binder uses (7 Litolff slashes are written right with it at 0).
+  The probe's own crude ink test reads a slash on 15 of 19 lost cases and 35 of 45 right ones -- and on 56 of 391 sampled notes
+  with none in his truth (slurs, beams and ledger lines cross the window): the ink test does not separate them and invents.
+  26 Litolff slash rows hang on a missing note (note losses).
+- Gate: line 1 fails for both (the hairpin rows are at least five inks; the slash rows cannot be counted by a stage never
+  saved). NO LANE. What would settle both: `tremolo_binding` and `wedge_anchor` detail kept in the lean read.

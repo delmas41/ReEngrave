@@ -502,3 +502,63 @@ heads go to the loss ledger as one situation (counted right/wrong by his truth f
 Bassoon 88-89: look at the print before any rule. The four passed-reading losses traced for a shared likeness,
 counted both ways over the 39 passed moves. Brahms: page 4 alone, OFF and ON, like with like; the full sample once
 the Litolff half is clean.
+
+## Round 12 (2026-12-18; `origin/lane-2.593` 8afe9c43c; the lane's numbers; the manager re-scored the replay's pages 4 and 10 with main's `bar_truth compare` and got the same)
+**Cause and lesson.** One switch ran two readers: a reading of the head's ink that passed its checks, and a fallback
+that answered from whatever ink was in the window when no reading fit. Before a mechanism is scored, split it by
+which path gave the answer and count each path both ways.
+
+- **The never, built** (`head_place_ink.NO_READING_WRITES_AS_TODAY`, `gather._ink_place_as_today`): where no reading
+  of a head's own ink fits, that ink does not choose the step; the head is written as main writes it (same step, same
+  colour) and the row carries the refusal with the steps the ink allowed and its margin. Real-pixel control: Litolff
+  p8 Clarinets bar 235 (`glyph/8/1/2/7/6`) stays on B-flat 4; fails on the round-11 tree.
+- **The stacked-upper fallback** no longer reaches the ink place (Oboe 291: `_stacked_pair_resolve`'s refusal
+  returned a box float).
+- **Proof: the saved Litolff ON gather replayed with the never, six truth pages, main's bar truth against e05e3d7a6:**
+
+  | measure | round 11 | round 12 |
+  |---|---|---|
+  | pitch right->wrong | 17 | 4 |
+  | pitch wrong->right | 37 | 29 |
+  | tie right->wrong / right->gone | 3 / 3 | 0 / 0 |
+  | tie unwritten->wrong | 7 | 6 |
+  | tie wrong->right / unwritten->right | -- | 5 / 6 |
+  | slur right->wrong | 5 | 2 |
+  | the label scored as a word | 30 | 0 |
+
+  The four: Horn 94 E5->D5 (plain; two boxes on one half head, a tie's ink at its top), Violin 106 D5->Eb5 (blue),
+  Violin 289 Eb4->D4 (blue; its slash lost), Bassoon 89 C3->Cb3 (plain; not a place loss -- see below). What the
+  three place losses share (a second box on the head) also holds on 11 of the 29 gains: not a rule; ledger.
+- **The 346 no-reading heads** on the six pages, by main's step: 122 right, 38 wrong, 39 outside his answered bars,
+  147 not matched to a scored note -- one ledger situation.
+- **Bassoon bars 88-89 (Litolff p4):** nothing stands before bar 89's head but the end of the arc; bar 88 is a
+  C-flat half note tied over. Page-facts (Sean 2026-10-30): "A tie carries an accidental even across a bar line."
+  His bar truth has bar 89 as C natural. His rule against his truth: a question for him, nothing built.
+- **Brahms p4, single page both arms (like with like):** no pitch moved; slur unwritten->right 3; one right->wrong
+  that is our own blue label scored as a word (Viola 63).
+- The Brahms full read's rc=143 was not sent by the lane's scripts (no timeout, no kill in them); cause unknown.
+
+**Manager (OURS), round 13:** where a head's ink reading passes and its step differs from main's, the head is
+written at the ink's step in blue with both steps as candidates -- unless a measured bar separates the plain ones;
+Oboe 290-291's arc traced; main merged; then the full page-sample read, ON only, against the re-saved baseline.
+
+## Round 13 (2026-12-18; `origin/lane-2.593` 31dcfc164; the lane's numbers; the manager read its scored rows)
+**Cause and lesson.** A passed reading of a head's own ink was written plain even where it disagreed with the step
+every other reader takes from the box; no measured bar ever justified that. When a new reader replaces an old one, a
+disagreement between them is evidence in its own right: it is written as a guess carrying both answers, never
+settled quietly for the new reader.
+- Built (OFF, `head_place_ink.INK_BOX_DISAGREE_GUESSED`, `gather._ink_box_disagree`): where a passed ink reading and
+  main's step differ, the head is written at the INK's step, blue, with both steps as candidates (the ink's first),
+  reason "its ink and its box disagree on the line or space"; where they agree, unchanged.
+- Replay on the saved Litolff ON gather, six truth pages, main's bar truth (6937ae882) against e05e3d7a6: pitch
+  right->wrong 4, ALL BLUE (Bassoon 89, Horn 94, Violin 106, Violin 289), none plain; wrong->right 29, all blue;
+  wrong->wrong 6, all blue. Cost: 19 notes that were right and plain in round 12 are right and blue; 163 heads blue
+  plate-wide. Ties wrong->right 5, unwritten->right 6, unwritten->wrong 6; slurs wrong->right 2, unwritten->right 1,
+  right->wrong 2 (Violin 106 marked; Oboe 290->291 plain, hidden); slash right->gone 1 (Violin 289); clef
+  unwritten->right 3, wrong->right 3. The 17 words right->wrong under main's scorer are our own blue label (80 in
+  the file): the scorer change is with the bar-truth session.
+- Oboe 290->291: the page arc binder (`ownership._page_binding`, run 70, no detector box) chose near-tied head ends
+  and found their pitches different, so wrote a slur: the loss ledger, not this lane.
+- Owed: a real-pixel control on Horn 94 (the first is a record-value test); the full page-sample read, ON only,
+  against the baseline re-saved on main 6937ae882.
+- Main 6937ae882 merged (no code conflict); check 246, every line ok (the lane's paste).
