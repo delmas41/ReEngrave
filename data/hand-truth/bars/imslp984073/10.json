@@ -5604,6 +5604,1406 @@
     "n": 160,
     "said": "160 is good"
    }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 3,
+    "cell": 7,
+    "bar": "295",
+    "staff_name": "Bassoon",
+    "cell_box_page_px": [
+     1530.0,
+     2444.0,
+     1703.0,
+     2639.0
+    ]
+   },
+   "events": "B2+D3/4 C3+Eb3/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 161,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 3,
+    "cell": 8,
+    "bar": "296",
+    "staff_name": "Bassoon",
+    "cell_box_page_px": [
+     1703.0,
+     2444.0,
+     1886.0,
+     2639.0
+    ]
+   },
+   "events": "C4+Eb4/2~",
+   "marks": "ff@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 162,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 3,
+    "cell": 9,
+    "bar": "297",
+    "staff_name": "Bassoon",
+    "cell_box_page_px": [
+     1886.0,
+     2444.0,
+     2034.0,
+     2639.0
+    ]
+   },
+   "events": "C4+Eb4/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 163,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 3,
+    "cell": 10,
+    "bar": "298",
+    "staff_name": "Bassoon",
+    "cell_box_page_px": [
+     2034.0,
+     2444.0,
+     2182.0,
+     2639.0
+    ]
+   },
+   "events": "C4+Eb4/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 164,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 3,
+    "cell": 11,
+    "bar": "299",
+    "staff_name": "Bassoon",
+    "cell_box_page_px": [
+     2182.0,
+     2444.0,
+     2346.0,
+     2639.0
+    ]
+   },
+   "events": "C4+Eb4/2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 165,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 3,
+    "cell": 12,
+    "bar": "300",
+    "staff_name": "Bassoon",
+    "cell_box_page_px": [
+     2346.0,
+     2444.0,
+     2453.0,
+     2639.0
+    ]
+   },
+   "events": "C4+Eb4/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 166,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 3,
+    "cell": 14,
+    "bar": "302",
+    "staff_name": "Bassoon",
+    "cell_box_page_px": [
+     2529.0,
+     2444.0,
+     2636.0,
+     2645.0
+    ]
+   },
+   "events": "Bn3+D4/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 167,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 0,
+    "bar": "288",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     334.0,
+     2598.0,
+     646.0,
+     2799.0
+    ]
+   },
+   "events": "C5+E5/2~",
+   "marks": "f@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 168,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 1,
+    "bar": "289",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     646.0,
+     2604.0,
+     767.0,
+     2799.0
+    ]
+   },
+   "events": "C5+E5/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 169,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 2,
+    "bar": "290",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     767.0,
+     2604.0,
+     892.0,
+     2799.0
+    ]
+   },
+   "events": "C5+E5/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 170,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 3,
+    "bar": "291",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     892.0,
+     2604.0,
+     1028.0,
+     2799.0
+    ]
+   },
+   "events": "C5+E5/2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 171,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 4,
+    "bar": "292",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     1028.0,
+     2604.0,
+     1192.0,
+     2799.0
+    ]
+   },
+   "events": "D5+E5/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 172,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 5,
+    "bar": "293",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     1192.0,
+     2604.0,
+     1353.0,
+     2799.0
+    ]
+   },
+   "events": "D5+E5/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 173,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 6,
+    "bar": "294",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     1353.0,
+     2604.0,
+     1530.0,
+     2799.0
+    ]
+   },
+   "events": "D5+E5/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 174,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 7,
+    "bar": "295",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     1530.0,
+     2604.0,
+     1703.0,
+     2799.0
+    ]
+   },
+   "events": "D5+E5/4 C5+E5/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 175,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 8,
+    "bar": "296",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     1703.0,
+     2598.0,
+     1886.0,
+     2799.0
+    ]
+   },
+   "events": "C4+C5/2~",
+   "marks": "ff@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 176,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 9,
+    "bar": "297",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     1886.0,
+     2604.0,
+     2034.0,
+     2799.0
+    ]
+   },
+   "events": "C4+C5/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 177,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 10,
+    "bar": "298",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     2034.0,
+     2604.0,
+     2182.0,
+     2799.0
+    ]
+   },
+   "events": "C4+C5/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 178,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 11,
+    "bar": "299",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     2182.0,
+     2604.0,
+     2346.0,
+     2799.0
+    ]
+   },
+   "events": "C4+C5/2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 179,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 12,
+    "bar": "300",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     2346.0,
+     2604.0,
+     2453.0,
+     2799.0
+    ]
+   },
+   "events": "C4+C5/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 180,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 4,
+    "cell": 14,
+    "bar": "302",
+    "staff_name": "Horn",
+    "cell_box_page_px": [
+     2529.0,
+     2598.0,
+     2636.0,
+     2799.0
+    ]
+   },
+   "events": "E4+E5/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 181,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 5,
+    "cell": 0,
+    "bar": "288",
+    "staff_name": "Trumpet",
+    "cell_box_page_px": [
+     334.0,
+     2732.0,
+     646.0,
+     2933.0
+    ]
+   },
+   "events": "C4+C5/4 r/4",
+   "marks": "f@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 182,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 5,
+    "cell": 3,
+    "bar": "291",
+    "staff_name": "Trumpet",
+    "cell_box_page_px": [
+     892.0,
+     2732.0,
+     1028.0,
+     2933.0
+    ]
+   },
+   "events": "r/4 C4+C5/8*2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 183,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 5,
+    "cell": 4,
+    "bar": "292",
+    "staff_name": "Trumpet",
+    "cell_box_page_px": [
+     1028.0,
+     2732.0,
+     1192.0,
+     2933.0
+    ]
+   },
+   "events": "G3+G4/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 184,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 5,
+    "cell": 7,
+    "bar": "295",
+    "staff_name": "Trumpet",
+    "cell_box_page_px": [
+     1530.0,
+     2732.0,
+     1703.0,
+     2933.0
+    ]
+   },
+   "events": "r/4 C4+C5/8*2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 185,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 5,
+    "cell": 8,
+    "bar": "296",
+    "staff_name": "Trumpet",
+    "cell_box_page_px": [
+     1703.0,
+     2732.0,
+     1886.0,
+     2933.0
+    ]
+   },
+   "events": "C4+C5/2~",
+   "marks": "ff@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 186,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 5,
+    "cell": 9,
+    "bar": "297",
+    "staff_name": "Trumpet",
+    "cell_box_page_px": [
+     1886.0,
+     2732.0,
+     2034.0,
+     2933.0
+    ]
+   },
+   "events": "C4+C5/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 187,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 5,
+    "cell": 10,
+    "bar": "298",
+    "staff_name": "Trumpet",
+    "cell_box_page_px": [
+     2034.0,
+     2732.0,
+     2182.0,
+     2933.0
+    ]
+   },
+   "events": "C4+C5/2~",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 188,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 5,
+    "cell": 11,
+    "bar": "299",
+    "staff_name": "Trumpet",
+    "cell_box_page_px": [
+     2182.0,
+     2732.0,
+     2346.0,
+     2933.0
+    ]
+   },
+   "events": "C4+C5/2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 189,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 5,
+    "cell": 12,
+    "bar": "300",
+    "staff_name": "Trumpet",
+    "cell_box_page_px": [
+     2346.0,
+     2732.0,
+     2453.0,
+     2933.0
+    ]
+   },
+   "events": "C4+C5/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 190,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 5,
+    "cell": 14,
+    "bar": "302",
+    "staff_name": "Trumpet",
+    "cell_box_page_px": [
+     2529.0,
+     2732.0,
+     2636.0,
+     2933.0
+    ]
+   },
+   "events": "G3+G4/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 191,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 6,
+    "cell": 0,
+    "bar": "288",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     334.0,
+     2866.0,
+     646.0,
+     3097.6
+    ]
+   },
+   "events": "C3/4 r/4",
+   "marks": "f@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 192,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 6,
+    "cell": 3,
+    "bar": "291",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     892.0,
+     2866.0,
+     1028.0,
+     3092.0
+    ]
+   },
+   "events": "r/4 C3/8*2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 193,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 6,
+    "cell": 4,
+    "bar": "292",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     1028.0,
+     2866.0,
+     1192.0,
+     3097.87
+    ]
+   },
+   "events": "G2/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 194,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 6,
+    "cell": 7,
+    "bar": "295",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     1530.0,
+     2866.0,
+     1703.0,
+     3092.0
+    ]
+   },
+   "events": "r/4 C3/8*2",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 195,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 6,
+    "cell": 8,
+    "bar": "296",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     1703.0,
+     2866.0,
+     1886.0,
+     3097.6
+    ]
+   },
+   "events": "C3/2*",
+   "marks": "ff@0",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 196,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 6,
+    "cell": 9,
+    "bar": "297",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     1886.0,
+     2866.0,
+     2034.0,
+     3097.87
+    ]
+   },
+   "events": "C3/2*",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 197,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 6,
+    "cell": 10,
+    "bar": "298",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     2034.0,
+     2866.0,
+     2182.0,
+     3097.6
+    ]
+   },
+   "events": "C3/2*",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 198,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 6,
+    "cell": 11,
+    "bar": "299",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     2182.0,
+     2866.0,
+     2346.0,
+     3092.0
+    ]
+   },
+   "events": "C3/2*",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 199,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 6,
+    "cell": 12,
+    "bar": "300",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     2346.0,
+     2866.0,
+     2453.0,
+     3092.0
+    ]
+   },
+   "events": "C3/4 r/4",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-05 c0c6d28fd",
+    "n": 200,
+    "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
   }
  ]
 }
