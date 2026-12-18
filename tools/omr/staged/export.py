@@ -993,6 +993,21 @@ class Cell:
     dropped_heads: List[Dict[str, Any]] = field(default_factory=list)
 
 
+def _clef_change_cells(rec: Any) -> Dict[str, set]:
+    """`{clef change row id: {cell of each head pitched from it}}` (the `Q.PITCH` verdicts citing the change; `restate_pitch`), once per record."""
+    cited = rec.__dict__.get("_clef_change_cells")
+    if cited is None:
+        cited = {}
+        for v in rec.verdicts_of(Q.PITCH):
+            if v.get("reason") != "position_and_clef_change" and (v.get("detail") or {}).get("reason") != "position_and_clef_change":
+                continue
+            s = _parse_subject(v["subject"])
+            for b in v.get("basis") or ():
+                cited.setdefault(b, set()).add(s.get("cell"))
+        rec.__dict__["_clef_change_cells"] = cited
+    return cited
+
+
 def _clef_changes_by_bar(rec: Any, staff_key: str) -> Dict[int, str]:
     """ROADMAP 2.251 step 2 (flag `OMR_CLEF_CARRY`, default ON): the clefs printed INSIDE this staff whose kind was READ (step 1's
     `Q.CLAIMED_AREA` rows, source `clef_pagewide`, `change`), keyed by the bar from which the file writes them. A change governs from
@@ -1007,16 +1022,7 @@ def _clef_changes_by_bar(rec: Any, staff_key: str) -> Dict[int, str]:
             if (o.get("detail") or {}).get("source") == _CP.SOURCE and (o.get("detail") or {}).get("change")]
     if not rows:
         return {}
-    cited = rec.__dict__.get("_clef_change_cells")
-    if cited is None:
-        cited = {}
-        for v in rec.verdicts_of(Q.PITCH):
-            if v.get("reason") != "position_and_clef_change" and (v.get("detail") or {}).get("reason") != "position_and_clef_change":
-                continue
-            s = _parse_subject(v["subject"])
-            for b in v.get("basis") or ():
-                cited.setdefault(b, set()).add(s.get("cell"))
-        rec.__dict__["_clef_change_cells"] = cited
+    cited = _clef_change_cells(rec)
     out: Dict[int, str] = {}
     for o in sorted(rows, key=lambda o: float((o.get("value") or [0])[0])):
         d = o.get("detail") or {}
@@ -1052,7 +1058,9 @@ def _clef_mid_bars(rec: Any, staff_key: str) -> Dict[int, Tuple[str, List[str]]]
         d = o.get("detail") or {}
         if d.get("source") != _CP.SOURCE or not d.get("change") or not d.get("kind") or not d.get("ink_left_of_clef"):
             continue
-        out[int(d.get("cell") or 0)] = (str(d["kind"]), [str(x) for x in d["ink_left_of_clef"]])
+        k = int(d.get("cell") or 0)
+        # r10: whether a head of this bar was pitched from the change (it stands inside the bar, before notes of its own bar)
+        out[k] = (str(d["kind"]), [str(x) for x in d["ink_left_of_clef"]], k in _clef_change_cells(rec).get(o.get("id"), set()))
     return out
 
 
@@ -1184,10 +1192,12 @@ def clef_mid_at_bar_start(run: Any, i: int) -> bool:
     """ROADMAP 2.593 r10 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF). As a musician says it: a clef is never written LATER than its ink. A
     clef printed inside bar `i` after some of its marks is written after them (`mark_clef_after`); where none of those marks is a written event
     of the bar (Litolff p11 Bassoons bar 202: the rest before the clef is written from another box), its place inside the bar cannot be
-    written, so it is written at the bar's START -- what the flag OFF does -- and marked (blue), never at the next bar."""
+    written, so it is written at the bar's START -- what the flag OFF does -- and marked (blue), never at the next bar. Only where a head of the
+    bar was pitched from it (notes of its own bar follow it); a clef with no note of its bar after it stands before the barline and is written
+    at the next bar, as with the flag OFF (Litolff p11 Bassoons bar 221)."""
     mid = (getattr(run, "clef_mid_bar", None) or {}).get(i)
-    if not mid:
-        return False
+    if not mid or not (len(mid) > 2 and mid[2]):
+        return False            # no head of the bar is pitched from it: it stands at the bar's end and governs the next bar (as OFF)
     left = set(mid[1])
     return not any(_event_marks(ev) & left for ev in _events(run.cells.get(i)))
 
