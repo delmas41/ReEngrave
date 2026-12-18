@@ -780,7 +780,10 @@ def dot_is_another_marks_ink_by_ink(dot_box: Sequence[float], page_ink: Sequence
     own_px = sum(int(e[1]) for e in mine)
     if own_px <= 0:
         return None
-    owners = _claim_owners_by_stroke(claim_rows, own_head)
+    # a claim that names its ink (a word's own letters, `named_view`) is read by that ink; a claim filed as an AREA holds only the page strokes WHOLLY
+    # inside it (`area_claims_by_ink`: never a stroke the area merely crosses, never the box) -- both through the register's own helpers
+    rows_ = [_IO.named_view(r) for r in claim_rows if str(((r.get("detail") if isinstance(r, dict) else getattr(r, "detail", None)) or {}).get("owner") or "") in OTHER_MARK_OWNERS]
+    owners = _claim_owners_by_stroke(list(rows_) + _IO.area_claims_by_ink(page_ink, rows_, skip_named=True), own_head)
     owners = {k: v for k, v in owners.items() if k not in {int(s) for s in own_head_strokes}}
     held: Dict[str, int] = {}
     rows: Dict[str, List[str]] = {}
