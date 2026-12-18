@@ -62,8 +62,8 @@
 85: A2+Ab3/2
 86: Bb2+Bb3/2~
 87: Bb2+Bb3/2
-88: Cb3+Cb4/2~
-89: C3+D4/2
+88: Cb3~+Cb4/2  {slur-start@0}
+89: Cb3+D4/2  {slur-stop@0}
 90: Cn3~+Dn4/2  {slur-start@0}
 91: C3+C4/2~  {slur-stop@0}
 92: C3+C4/4 C3+C4/4
