@@ -366,3 +366,50 @@ THE MANAGER'S READING (OURS): Sean's go was "Yes land it" IF the read was clean;
 nothing landed. Eight rounds measured the head's PLACE and its pitch; nobody measured the readers that take the
 place as an input (the dot's owner, flags, beams, rests moved too). Round 9: the cause, every dot and value that
 moved, the fix in the consumer, proof on the saved sample records.
+
+## Round 9 (2026-12-17, `origin/lane-2.593` 980183fab): the false dot's cause -- a clean place woke a place-only dot rule; 19 readers take a head's place, three were measured; the fix withdrawn
+CAUSE (the lane's): the switch is `OMR_HEAD_PLACE_FROM_INK`. The B4 head's place, read from its ink, became
+clean (4.32 -> 4.0). The dot rule of ROADMAP 2.128 (`right_of_a_head_at_its_dot_step`) accepts a dot BY ITS PLACE
+ALONE and had been silent only because the place was unclear; it now took the speck `glyph/11/0/1/10/1` -- about
+0.3 space of ink touching the line below, where the lower slur begins (the lane's look: the slur's tip cut off by
+the line; on the crop it is a quarter the size of a Brahms dot) -- as the half note's dot, and the other head on
+the stem shared the value. It breaks the rules that own a dot's owner: page-facts (a dot stands in a space; a
+dot does not touch its note), DECISIONS 2026-12-12 (a dot belongs to the head whose ink it stands beside).
+The same switch made `_hangs_from_local_line` refuse every whole rest (their rows carry the ink keys): WHOLE
+RESTS WERE WRITTEN AS QUARTER NOTES (Litolff p6 bars 88 and 101, p8 bar 112 on two staves) -- rests -4, notes +3.
+LESSON (the consumer list): these readers take a head's place as input -- dots (`_pos_verdicts` /
+`dot_head_compatible`, `_attached_dots`, `_dots_boxed_as_heads`, `reconcile_unjoined_dots`, `_missed_dot_page`);
+the whole rest (`_hangs_from_local_line`); the accidental's owner, arc kind and stem join
+(`adjudicate_accidental_owner`, `adjudicate_arc_kind`, `_head_extent`, `_long_chord_stem_tip`); chord seconds
+(`_vertically_separated`); the ledger count and not-a-notehead (`gather_far_head_ledger_positions`,
+`_unladdered`); and later `consequences`, `carry_clef_past_unread_mark`, export `_tie_end_unsure`,
+`_settle_folded_pitches`. Rounds 1-8 measured pitch, arc kind and ties/slurs. Two of the unmeasured broke.
+Every consumer from `flow_map --quantity Q.NOTEHEAD_STAFF_POSITION` is measured before a place reader changes.
+THE SEVEN DOTS THAT MOVED (right / wrong is the lane's look; sheet `out/print/2593-r9/dots_sheet.png`, red box =
+the head's detector box, blue box = the dot's): Litolff 11/0/1/10/7 and 10/8 gained, WRONG (3 beats in 2/4);
+Brahms 5/1/12/9/12 gained, WRONG (no dot in the print; a new red bar); Brahms 8/0/2/0/10, 8/0/3/5/19, 8/0/8/10/4
+gained, right (the dot stands in the space, the 6/8 bars fill); Brahms 8/0/7/12/0 LOST, wrong (the dot is plain;
+a new red bar).
+NEW RED BARS, first change: Litolff P1 88, P2 101, P11 112, P12 112 the whole rest became a quarter note; P2 212
+the false dot; Brahms P13 45 a dot gained, P11 58 a dot lost. One more on each plate not found. Eighths lost
+(e.g. 4/1/7/0/1 -> narrowed `dot_ink_no_box` via `_missed_dot_page`): not traced.
+KEPT (f74be6544): under the head switch the whole-rest hang test starts from the place the OFF arm reads (a BOX
+place: say so) -- restores the OFF reading; not yet proved on a page.
+WITHDRAWN (7a4b8154a, reverted by 980183fab): "a dot reached by its place alone narrows the note, never decides
+it dotted" fixed this note and narrowed 25 real Brahms dotted quarters on pp 5 and 8 -- and A NARROWED NOTE IS
+NOT WRITTEN AT ALL, so 26 notes left the file. Two ink cues measured, neither separates the speck from Brahms's
+real dots (distance from the line; box size against the head); on the binarized page many Brahms dots merge
+with the lines. The real-pixel test of `glyph/11/0/1/10/7` stays (two ON cases expected to fail; its red control
+passes).
+THE CLEFS (sheet `out/print/2593-r9/clefs.png`, the detector's boxes): the Litolff P4 changes at 72, 92, 180,
+213, 221, 240, 265 and P11 59 stand just before the barline -- the end of the bar before is their place; P4 248
+right; Brahms P4 134 right. WRONG: Litolff P4 202 -- the tenor clef stands INSIDE bar 202 after the rest; ON
+writes it at the start of 203, so the notes after it in 202 are read in the old clef
+(`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`).
+Check 246. Judged right -> wrong is STILL 1 on the branch. Nothing landed.
+THE MANAGER'S READING AND DECISION (OURS): the gain this lane measured is PITCH (and the arc kinds that follow
+it). Round 10 narrows the switch to that: only the readers whose change was measured take the ink place; every
+other reader in the list above reads exactly what it reads today, until it is measured in its own round (the
+dot's owner by ink first). That is unfinished by the rule "boxes identify; the ink is read" and is said so; it
+is not a regression. Also for the ledger of losses: "a narrowed note is not written" -- `value_narrowed` is the
+largest red-bar reason on both sample plates (Litolff 61 bars, Brahms 47-48).
