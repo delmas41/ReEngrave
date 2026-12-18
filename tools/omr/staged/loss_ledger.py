@@ -1278,10 +1278,83 @@ def mark_reads(ctx: Ctx, k: str, it: dict, place: Tuple[int, int, int, int], nea
             return None
         if v["outcome"] != "decided":
             return fate(OPEN, v["decider"], "%s left open: %s" % (q, v["reason"]), v["margin"], how=how + "; its %s box" % b.cls, box=b.subject, **ev)
+        if unread and k == "staccato":
+            return staccato_fate(ctx, it, place, b, v, how, ev)
         if unread:
             return fate(NOT_WRITTEN, v["decider"], "%s decided (%s), not written" % (q, v["reason"]), v["margin"], how=how + "; its %s box" % b.cls,
                         box=b.subject, **ev)
     return None
+
+
+def staccato_places(ctx: Ctx, place: Tuple[int, int, int, int]) -> Dict[str, Optional[float]]:
+    """ROADMAP 2.601 r3 (Probe H). The beat each of his LOST staccato dots of a bar stands at. The scorer matches a bar's staccatos by
+    COUNT and gives the i-th lost one the i-th onset of his bar's list (`bar_truth._mark_onsets`), so its `t` may be a beat whose note
+    already carries a staccato in our file while another of his beats has none. His beats with no written staccato are the lost ones;
+    they go, in order, to the lost rows whose own beat is not among them. {row sub: beat, or None where no beat can be named}."""
+    cache = ctx.__dict__.setdefault("_stacc_places", {})
+    if place in cache:
+        return cache[place]
+    mine = [j for j in ctx.items_by_cell.get(place, []) if j["kind"] == "mark:staccato" and j.get("t") is not None and not j["sub"].startswith("extra")]
+    written = {round(h["on"], 3) for h in ctx.sym.by_cell.get(place, []) if h.get("kind") == "note" and h["on"] is not None
+               and "staccato" in ((h.get("sub") or {}).get("articulation") or [])}
+    missing = sorted({round(j["t"], 3) for j in mine} - written)
+    lost = sorted((j for j in mine if j["verdict"] == "unread"), key=lambda j: int(j["sub"].rsplit("#", 1)[-1]))
+    out: Dict[str, Optional[float]] = {}
+    free = [t for t in missing if t not in {round(j["t"], 3) for j in lost}]
+    for j in lost:
+        if round(j["t"], 3) in missing:
+            out[j["sub"]] = j["t"]
+        else:
+            out[j["sub"]] = free.pop(0) if free else None
+    cache[place] = out
+    return out
+
+
+def staccato_fate(ctx: Ctx, it: dict, place: Tuple[int, int, int, int], b: Box, v: dict, how: str, ev: dict) -> dict:
+    """His staccato dot lost, the nearest dot box carrying a DECIDED `dot_role`. That verdict is HIS dot's only if its owner is the note at
+    his dot's place (ROADMAP 2.601 r3; Probe H: all 20 first rows of group 10 named another note's dot, already written). Otherwise the row
+    is derived again at his dot's own beat: no dot box at that head / a dot box abstained / decided onto another head / no note there."""
+    t_eff = staccato_places(ctx, place).get(it["sub"])
+    if t_eff is None:
+        return fate(CANNOT, "adjudicate_dot_role", "every beat of his staccatos in this bar is written with one; the bar's count is short",
+                    how=how + "; the notes at all his dot beats carry a staccato in the file, so which of his dots is the lost one cannot be told",
+                    box=b.subject, **ev)
+    st = ctx.geo.step(it["page"]) or 8.0
+    sp = 2 * st
+    x, xhow = ctx.geo.x(it["page"], it["system"], it["cell"], t_eff)
+    heads = hosts_at(ctx, place, t_eff, "note")
+    ev = dict(ev, dot_beat=t_eff, own_beat=it.get("t"), match=xhow)
+    if not heads:
+        return fate(CANNOT, None, "no note written at its beat", how=how + "; no note is written at beat %g of its bar, so no head to carry the dot" % t_eff, **ev)
+    mine = {h["rg"] for h in heads}
+    boxes = [a for a in ctx.rec.boxes.get(it["page"], []) if MARK_FAMILY["staccato"](a) and a.system == it["system"] and a.cell == it["cell"]
+             and abs(a.staff - it["staff"]) <= 1 and x is not None and abs(a.cx - x) <= 1.0 * sp
+             and any(h.get("cy") is not None and abs(a.cy - float(h["cy"])) <= 3.0 * sp for h in heads)]
+    boxes.sort(key=lambda a: (a.staff != it["staff"], abs(a.cx - x)))
+    seen = [(a, ctx.rec.standing(a.subject, "dot_role")) for a in boxes]
+    seen = [(a, d) for a, d in seen if d is not None]
+    for a, d in seen:
+        if d["outcome"] == "decided" and d.get("owner") in mine:
+            h = ctx.sym.by_rg[d["owner"]]
+            if d["value"] not in ("staccato", "staccatissimo"):
+                return fate(WRONG, d["decider"], "dot_role decided %s, not a staccato" % d["value"], d["margin"],
+                            how=how + "; the dot box %s at its head was decided %s" % (a.cls, d["value"]), box=a.subject, **ev)
+            return fate(NOT_WRITTEN, "export", "the head %s carries the decided staccato in the record, not in the file" % h.get("spelled"),
+                        how=how + "; the dot box %s is decided staccato for its head, which is written without one (the export's reason is not saved)"
+                        % a.cls, box=a.subject, **ev)
+    # a dot box filed on the NEIGHBOURING staff names no staff-mate's head unless its owner is his head (checked above): it is that staff's dot
+    seen = [(a, d) for a, d in seen if a.staff == it["staff"]]
+    for a, d in seen:
+        if d["outcome"] != "decided":
+            return fate(OPEN, d["decider"], d["reason"], d["margin"], how=how + "; the dot box %s at its head, dot_role left open: %s" % (a.cls, d["reason"]),
+                        box=a.subject, **ev)
+    for a, d in seen:
+        o = ctx.sym.by_rg.get(d.get("owner") or "")
+        return fate(WRONG, d["decider"], "the dot at its head decided onto another head" + ("" if o else " (not written)"), d["margin"],
+                    how=how + "; the dot box %s at its head is decided %s for %s" % (a.cls, d["value"], (("the %s at beat %g" % (o.get("spelled"), o["on"])) if o
+                                                                                                      else "a head not written")), box=a.subject,
+                    owner=d.get("owner"), **ev)
+    return fate(NEVER, "detector", "no dot box at its head", how=how + "; no detector dot box stands at its head (beat %g)" % t_eff, **ev)
 
 
 def classify(ctx: Ctx, it: dict) -> dict:
