@@ -8059,6 +8059,76 @@
    "place": {
     "system": 1,
     "staff": 5,
+    "cell": 1,
+    "bar": "289",
+    "staff_name": "Trumpet",
+    "cell_box_page_px": [
+     646.0,
+     2732.0,
+     767.0,
+     2933.0
+    ]
+   },
+   "events": "R",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-08 539cc1fab",
+    "n": 306,
+    "said": "All good (sheet 29, tiles 306-319)"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 5,
+    "cell": 2,
+    "bar": "290",
+    "staff_name": "Trumpet",
+    "cell_box_page_px": [
+     767.0,
+     2732.0,
+     892.0,
+     2933.0
+    ]
+   },
+   "events": "R",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-08 539cc1fab",
+    "n": 307,
+    "said": "All good (sheet 29, tiles 306-319)"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 5,
     "cell": 3,
     "bar": "291",
     "staff_name": "Trumpet",
@@ -8123,6 +8193,76 @@
     "sheets": "batch-05 c0c6d28fd",
     "n": 184,
     "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 5,
+    "cell": 5,
+    "bar": "293",
+    "staff_name": "Trumpet",
+    "cell_box_page_px": [
+     1192.0,
+     2732.0,
+     1353.0,
+     2933.0
+    ]
+   },
+   "events": "R",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-08 539cc1fab",
+    "n": 308,
+    "said": "All good (sheet 29, tiles 306-319)"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 5,
+    "cell": 6,
+    "bar": "294",
+    "staff_name": "Trumpet",
+    "cell_box_page_px": [
+     1353.0,
+     2732.0,
+     1530.0,
+     2933.0
+    ]
+   },
+   "events": "R",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-08 539cc1fab",
+    "n": 309,
+    "said": "All good (sheet 29, tiles 306-319)"
    }
   },
   {
@@ -8339,6 +8479,41 @@
    "place": {
     "system": 1,
     "staff": 5,
+    "cell": 13,
+    "bar": "301",
+    "staff_name": "Trumpet",
+    "cell_box_page_px": [
+     2453.0,
+     2732.0,
+     2529.0,
+     2933.0
+    ]
+   },
+   "events": "R",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-08 539cc1fab",
+    "n": 310,
+    "said": "All good (sheet 29, tiles 306-319)"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 5,
     "cell": 14,
     "bar": "302",
     "staff_name": "Trumpet",
@@ -8409,6 +8584,76 @@
    "place": {
     "system": 1,
     "staff": 6,
+    "cell": 1,
+    "bar": "289",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     646.0,
+     2866.0,
+     767.0,
+     3097.87
+    ]
+   },
+   "events": "R",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-08 539cc1fab",
+    "n": 311,
+    "said": "All good (sheet 29, tiles 306-319)"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 6,
+    "cell": 2,
+    "bar": "290",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     767.0,
+     2866.0,
+     892.0,
+     3092.0
+    ]
+   },
+   "events": "R",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-08 539cc1fab",
+    "n": 312,
+    "said": "All good (sheet 29, tiles 306-319)"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 6,
     "cell": 3,
     "bar": "291",
     "staff_name": "Timpani",
@@ -8473,6 +8718,76 @@
     "sheets": "batch-05 c0c6d28fd",
     "n": 194,
     "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 6,
+    "cell": 5,
+    "bar": "293",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     1192.0,
+     2866.0,
+     1353.0,
+     3097.87
+    ]
+   },
+   "events": "R",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-08 539cc1fab",
+    "n": 313,
+    "said": "All good (sheet 29, tiles 306-319)"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 6,
+    "cell": 6,
+    "bar": "294",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     1353.0,
+     2866.0,
+     1530.0,
+     3097.87
+    ]
+   },
+   "events": "R",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-08 539cc1fab",
+    "n": 314,
+    "said": "All good (sheet 29, tiles 306-319)"
    }
   },
   {
@@ -8683,6 +8998,41 @@
     "sheets": "batch-05 c0c6d28fd",
     "n": 200,
     "said": "161 through 170 is good. Through 180 is good. Through 190 is good. Through 200 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 6,
+    "cell": 13,
+    "bar": "301",
+    "staff_name": "Timpani",
+    "cell_box_page_px": [
+     2453.0,
+     2866.0,
+     2529.0,
+     3092.0
+    ]
+   },
+   "events": "R",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-08 539cc1fab",
+    "n": 315,
+    "said": "All good (sheet 29, tiles 306-319)"
    }
   },
   {
@@ -9179,6 +9529,41 @@
    "place": {
     "system": 1,
     "staff": 7,
+    "cell": 13,
+    "bar": "301",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2453.0,
+     3012.0,
+     2529.0,
+     3237.6
+    ]
+   },
+   "events": "R",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-08 539cc1fab",
+    "n": 316,
+    "said": "All good (sheet 29, tiles 306-319)"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 7,
     "cell": 14,
     "bar": "302",
     "staff_name": "Violin",
@@ -9663,6 +10048,41 @@
     "sheets": "batch-06 79a4f1b29",
     "n": 228,
     "said": "201 through 210, good. 211 through 220, good. 221. Through 230 is good. 231. Through 240 is good"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 8,
+    "cell": 13,
+    "bar": "301",
+    "staff_name": "Violin",
+    "cell_box_page_px": [
+     2453.0,
+     3185.0,
+     2529.0,
+     3389.0
+    ]
+   },
+   "events": "R",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-08 539cc1fab",
+    "n": 317,
+    "said": "All good (sheet 29, tiles 306-319)"
    }
   },
   {
@@ -10159,6 +10579,41 @@
    "place": {
     "system": 1,
     "staff": 9,
+    "cell": 13,
+    "bar": "301",
+    "staff_name": "Viola",
+    "cell_box_page_px": [
+     2453.0,
+     3339.0,
+     2529.0,
+     3540.0
+    ]
+   },
+   "events": "R",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-08 539cc1fab",
+    "n": 318,
+    "said": "All good (sheet 29, tiles 306-319)"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 9,
     "cell": 14,
     "bar": "302",
     "staff_name": "Viola",
@@ -10643,6 +11098,41 @@
     "sheets": "batch-07 06ed251b4",
     "n": 256,
     "said": "All good (sheets 25-28, tiles 241-305)"
+   }
+  },
+  {
+   "place": {
+    "system": 1,
+    "staff": 10,
+    "cell": 13,
+    "bar": "301",
+    "staff_name": "Cello",
+    "cell_box_page_px": [
+     2453.0,
+     3485.0,
+     2529.0,
+     3715.0
+    ]
+   },
+   "events": "R",
+   "marks": "",
+   "note": null,
+   "kinds_complete": [
+    "notes",
+    "rests",
+    "pitch",
+    "written_value",
+    "dots",
+    "ties",
+    "accidentals_in_force",
+    "stem_slash",
+    "marks"
+   ],
+   "answer_ref": {
+    "file": "benchmarks/bar-truth-2026-12/answers/litolff-p10.jsonl",
+    "sheets": "batch-08 539cc1fab",
+    "n": 319,
+    "said": "All good (sheet 29, tiles 306-319)"
    }
   },
   {
