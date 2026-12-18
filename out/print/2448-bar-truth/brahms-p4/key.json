@@ -1992,8 +1992,8 @@
    "program_marks": "",
    "mine_marks_added": 1,
    "mine_text": "voice 1: E5 dotted quarter [added], E4+E5 eighth [added], rest eighth [added], rest eighth | voice 2: rest quarter, rest eighth [added]   marks: staccato [added]",
-   "mine_events_from_program": 3,
-   "mine_events_added": 6,
+   "mine_events_from_program": 2,
+   "mine_events_added": 7,
    "program_events": 6,
    "mine_whole_rest_only": false,
    "n": 53
