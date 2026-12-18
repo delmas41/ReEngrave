@@ -146,3 +146,11 @@ mirror it in `bar_truth.py` (`_pitch` / `parse_bar`) in the same landing, or nam
 Fast tier on this tree: 13,777 passed, 24 skipped, 6 xfailed, 1 failed -- the flow-map freshness test, which fails in
 the manager's checkout only because surya is not available there (4 lines about `bar_number_text.surya_available()`),
 not from this change.
+INSIDE "CHORD MEMBER MISSING", 80 (the manager's pre-check from his truth, 2026-12-18; not checked on the print):
+59 of the 80 are HOLLOW (half-note) chords, 75 of 80 are two-note chords; the missing note stands a third from its
+partner 35 times, an octave 25, a second 7; top note missing 37, bottom 42; 30 of the hollow ones are tied; winds
+first (Bassoon 14, Flute 9, Oboe 7, Clarinet 6 hollow), Violin 8. Black chords 21 (thirds 7, octaves 7).
+So this is the held, tied two-note wind chord in hollow heads that 2.563, 2.571, 2.573, 2.574, 2.584 and 2.592 r3
+each met ("sixth ink lane to stop at this wall; no seventh", ROADMAP 2.584) and that lane 2.593 (a head's place from
+its ink; its open-arc chord-member switch) is on now. NO NEW LANE OPENED: 2.593's full-sample read, scored against
+this truth, says how many of the 80 remain; what remains is then looked at as hollow thirds and hollow octaves apart.
