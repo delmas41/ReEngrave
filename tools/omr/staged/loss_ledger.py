@@ -687,26 +687,35 @@ def host_beats(h: dict) -> Optional[float]:
 
 
 def bar_slid(ctx: Ctx, place: Tuple[int, int, int, int]) -> Optional[str]:
-    """ROADMAP 2.601 r3 (Probe D). Did the written bar's time slide against his? None = it did not: every written note or rest stands at a
-    beat where he has one, with his length (a hole where we wrote nothing is a lost note, not a slide). Else the words for the first
-    thing that does not match: a written beat he has none at, or a written length that is not his. A bar the written file does not hold
-    (no host) did not slide either: nothing is written in it to be at another beat."""
+    """ROADMAP 2.601 r3 (Probe D). Did the written bar's time slide against his? None = it did not: every note and rest we wrote stands at a
+    beat where he has the same kind of mark, with his length (a beat of his with nothing written is a lost mark, a hole, not a slide). Else
+    the words for the first (in time) written mark that is not his: at a beat where he has none, a note where he has a rest (or the other
+    way), or another length. Lengths come from the written type and dots; a tuplet (his length not a multiple of a thirty-second) or a bar
+    rest is compared by its beat alone."""
     if place in ctx.slid_cache:
         return ctx.slid_cache[place]
-    mine = [j for j in ctx.items_by_cell.get(place, []) if j["kind"] in ("pitch", "rest") and j.get("t") is not None]
     his: Dict[float, set] = collections.defaultdict(set)
-    for j in mine:
-        his[round(j["t"], 3)].add(None if j.get("q") is None else round(j["q"], 3))
-    out: Optional[str] = None
-    for h in sorted((h for h in ctx.sym.by_cell.get(place, []) if h.get("kind") in ("note", "rest") and h["on"] is not None), key=lambda h: h["on"]):
+    kinds: Dict[float, set] = collections.defaultdict(set)
+    for j in ctx.items_by_cell.get(place, []):
+        if j["kind"] in ("pitch", "rest") and j.get("t") is not None:
+            t = round(j["t"], 3)
+            his[t].add(None if j.get("q") is None else round(j["q"], 3))
+            kinds[t].add("note" if j["kind"] == "pitch" else "rest")
+    problems = []
+    for h in ctx.sym.by_cell.get(place, []):
+        if h.get("kind") not in ("note", "rest") or h["on"] is None:
+            continue
         t = round(h["on"], 3)
         if t not in his:
-            out = "a %s written at beat %g, where he has none" % (h["kind"], h["on"])
-            break
-        q, qs = host_beats(h), his[t]
+            problems.append((t, "a %s written at beat %g, where he has none" % (h["kind"], t)))
+            continue
+        if h["kind"] not in kinds[t]:
+            problems.append((t, "a %s written at beat %g, where he has a %s" % (h["kind"], t, "/".join(sorted(kinds[t])))))
+            continue
+        qs, q = his[t], host_beats(h)
         if q is not None and None not in qs and all(abs(v * 8 - round(v * 8)) < 1e-6 for v in qs) and round(q, 3) not in qs:
-            out = "a %s written at beat %g with length %g, his is %s" % (h["kind"], h["on"], q, "/".join("%g" % v for v in sorted(qs)))
-            break
+            problems.append((t, "a %s written at beat %g with length %g, his is %s" % (h["kind"], t, q, "/".join("%g" % v for v in sorted(qs)))))
+    out = min(problems)[1] if problems else None
     ctx.slid_cache[place] = out
     return out
 
