@@ -1632,6 +1632,10 @@ def _copy_refused_by_ink(ev: Evidence, w: Dict[str, Any], mine: str, box: Sequen
     return not WN.ink_confirms(echoes, mine, box, floor=WN.COPY_CONFIRM_MIN)
 
 
+#: 2.588 round 4: detected glyphs whose ink is another mark's (a word is never written over them), by the first letters of their SMuFL name
+_ECHO_CLAIMING_GLYPHS = ("notehead", "flag", "rest", "accidental")
+
+
 def _ink_echo_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]) -> List[Dict[str, Any]]:
     """ROADMAP 2.588 round 3 (flag `OMR_WORD_INK_ECHO`, default ON; the rule in `word_near_miss`'s module doc). A word READ on another
     staff of the system whose own ink GATHER found again on THIS staff, in THIS bar (`ink_echoes`, score >= `ECHO_MIN`), is that word,
@@ -1652,10 +1656,42 @@ def _ink_echo_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]) -
         for e in d.get("ink_echoes") or ():
             if e.get("staff") != mine or int(e.get("cell", -1)) != ev.subject.cell or float(e.get("score") or 0.0) < WN.ECHO_MIN:
                 continue
-            if WN.echo_reaches(str(w.value)):                  # the echo's reach: dynamic words, or every playing word (one constant)
+            if WN.echo_reaches(str(w.value)):                  # the echo's reach: dynamic words, or (round 4 switch) every playing word
                 hits.setdefault(WN.fold(str(w.value)), []).append((w, e))
     if not hits:
         return []
+    # ROADMAP 2.588 round 4 (flag `OMR_WORD_INK_ECHO_ALL_WORDS`): the nevers that belong to the words the switch adds (a dynamic word is
+    # written as landed, byte for byte). A word that is not a dynamic word is dropped where THIS staff is not known to print it:
+    # `pizz.` / `arco` unless this staff's family is STRINGS (Sean 2026-12-12: never a timp); any technique word on a staff of another
+    # family (`_held_back`, the terms library); and where a detected notehead, flag, rest or accidental covers a quarter of the echo's place
+    # (the touching ink is that mark's -- page-facts: a stem or head is the note's).
+    if WN.echo_all_words_enabled():
+        staff = ev.subject.at(Kind.STAFF)
+        family = _staff_family(ev, staff) or _staff_family_by_part(ev, staff)
+        solids = []
+        for g in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+            v, gb = g.value, (g.detail or {}).get("bbox_page_px")
+            if isinstance(v, (list, tuple)) and v and str(v[0]).startswith(_ECHO_CLAIMING_GLYPHS) and gb and len(gb) == 4:
+                solids.append([float(x) for x in gb])
+        for k in list(hits):
+            kept = []
+            for w, e in hits[k]:
+                if WN.is_dynamic_word(str(w.value)):
+                    kept.append((w, e))
+                    continue
+                if WN.is_string_only_word(str(w.value)) and family != "string":
+                    continue                               # never pizz./arco on a staff not KNOWN to be strings
+                if _held_back(ev, {"text": str(w.value)}) is not None:
+                    continue                               # a technique word of another family
+                if any(_box_share([float(v) for v in e["box"]], s_) >= 0.25 for s_ in solids):
+                    continue                               # another mark's ink: a head, flag, rest or accidental stands there
+                kept.append((w, e))
+            if kept:
+                hits[k] = kept
+            else:
+                del hits[k]
+        if not hits:
+            return []
     out = []
     groups = sorted(hits.values(), key=lambda g: min(e["box"][0] for _w, e in g))
     for g in groups:
@@ -1666,11 +1702,20 @@ def _ink_echo_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]) -
             return min(b[3], o[3]) > max(b[1], o[1]) and min(b[2], o[2]) - max(b[0], o[0]) >= UNREAD_OWN_WORD_X_SHARE * (b[2] - b[0])
         if any(r["staff"] == mine and _over(r["box"]) for r in read) or any(_over(t) for t in taken):
             continue                                       # this staff's own READ word, or a guess, stands there
-        rivals = [h for h in groups if h is not g and any(_over([float(v) for v in e["box"]]) for _w, e in h)]
+        # round 4: a group of words only the switch adds (a truncated `Cres`, `espr`, ...) never counts as a rival of a dynamic word the landed
+        # echo writes -- the switch may add words, never take one away (Litolff p11 bar 231: a read `Cres` made two `cresc.` copies "cannot tell")
+        _g_dyn = any(WN.is_dynamic_word(str(w.value)) for w, _e in g)
+        rivals = [h for h in groups if h is not g and any(_over([float(v) for v in e["box"]]) for _w, e in h)
+                  and not (_g_dyn and not any(WN.is_dynamic_word(str(w.value)) for w, _e in h))]
         if rivals:
             continue                                       # two different read words fit this ink: cannot tell (rule 8)
         texts = [str(w.value) for w, _e in g]
-        text = max(set(texts), key=texts.count)                 # the spelling most staves print
+        # The spelling most staves print; where staves tie, the spelling of the sibling whose own ink matched THIS staff's ink best (its bitmap was
+        # the template), then the staff nearest above. Never hash order: two runs of one record write one spelling (2.588 r4).
+        def _pick(t: str):
+            hits_t = [(we[1]["score"], we[0].subject.staff) for we in g if str(we[0].value) == t]
+            return (texts.count(t), max(sc for sc, _st in hits_t), -min(st for _sc, st in hits_t), t)
+        text = max(set(texts), key=_pick)
         w, e = max(((w, e) for w, e in g if str(w.value) == text), key=lambda we: we[1]["score"])
         taken = list(taken) + [b]
         out.append({"x_page": b[0], "box": b, "letters": [], "withheld": 0, "candidates_refused": [], "text": text,
