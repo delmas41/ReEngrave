@@ -17,6 +17,13 @@ from tools.omr.staged.review import rerun as RR
 from tools.omr.staged import inferences as I
 from tools.omr.staged.record import Kind, Outcome, Q
 
+# PROBE_RELAX=refusal,voices: a SENSITIVITY run only -- drop those guards to count what each one holds back (never a result)
+_relax = [w for w in os.environ.get("PROBE_RELAX", "").split(",") if w]
+if "refusal" in _relax:
+    I._real_refusal_in_bar = lambda *a: None
+if "voices" in _relax:
+    from tools.omr.staged import one_note as _on
+    _on.one_voice = lambda *a: True
 res = load_record(str(GATH))
 rec = res["record"] if "record" in res else res
 rec["verdicts"] = []
@@ -39,9 +46,13 @@ for v in list(log._vrd.values()):
         continue
     why, plan = I.two_lengths_decline(log, cell)
     hs = log.verdict(Q.HEAD_STEM, v.subject)
+    basis_why = None
+    if plan is not None and why is None:
+        from tools.omr.staged.consequences import _standing
+        basis_why = I._missed_dot_basis(log, cell, plan["members"], list(_standing(log, cell, Q.DURATION)))[0]
     rows.append({"subject": v.subject.to_key(), "bar": [cell.page, cell.system, cell.staff, cell.cell], "decider": v.decider, "reason": v.reason,
                  "cands": cands, "head_stem": [hs.outcome.value, hs.reason] if hs is not None else None, "head": (v.detail or {}).get("head"),
-                 "decline": why, "plan": ({k: plan[k] for k in ("shorter", "longer", "fills", "stemless", "expected_beats")} if plan else None)})
+                 "decline": why, "basis_why": basis_why, "plan": ({k: plan[k] for k in ("shorter", "longer", "fills", "stemless", "expected_beats")} if plan else None)})
 OUT.write_text(json.dumps(rows, indent=1, default=str))
 import collections
 print(PLATE, "narrowed notes", len(rows), dict(collections.Counter(r["decline"] for r in rows).most_common()))

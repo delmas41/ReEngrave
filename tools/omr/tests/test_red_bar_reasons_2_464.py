@@ -81,5 +81,47 @@ class TestRestrict(unittest.TestCase):
         self.assertEqual(r["red"]["by_reason"], {"x": 1, "y": 1})
 
 
+class TestValueNarrowedIsSaidOnlyForANoteTheBarOwns(unittest.TestCase):
+    """ROADMAP 2.597: `value_narrowed` = a note or rest the bar OWNS had its length left open. Cells are shaped like real bars of the 2.593 sample
+    (Litolff p10 system 1 staff 6 cell 12: an own head narrowed beside boxes another staff owns; p10 system 0 staff 9 cell 10: a box another staff
+    owns alone), each box with the fate and duration verdict export files for it."""
+    BAR = {"page": 10, "system": 1, "staff": 6, "cell": 12}
+    KEY = (10, 1, 6, 12)
+
+    def _loss(self, kind, boxes, fates, verdicts, bar=None):
+        cells = {self.KEY: {"head": list(boxes), "rest": []}}
+        return RBR.first_loss(kind, dict(self.BAR, **(bar or {})), cells, fates, lambda s: verdicts.get(s), frozenset())
+
+    def test_an_own_head_left_narrowed_keeps_the_word(self):
+        v = {"glyph/10/1/6/12/2": {"outcome": "narrowed", "reason": "beams_ambiguous"}}
+        self.assertEqual(self._loss("partial", ["glyph/10/1/6/12/2"], {"glyph/10/1/6/12/2": "duration_narrowed"}, v), "value_narrowed")
+
+    def test_boxes_another_staff_owns_never_make_the_word(self):
+        subs = ["glyph/10/1/6/12/0", "glyph/10/1/6/12/1"]
+        v = {s: {"outcome": "abstained", "reason": "owned_by_another_staff"} for s in subs}
+        f = {s: "owned_by_another_staff" for s in subs}
+        self.assertEqual(self._loss("red", subs, f, v, bar={"counted_quarters": [3.0], "want_quarters": 4.0}), "bar_sum_short_all_read")
+        self.assertEqual(self._loss("unread", subs, f, v), "boxes_written_bar_not_placed")
+
+    def test_a_piece_of_another_mark_beside_a_written_note_never_makes_the_word(self):
+        subs = ["glyph/10/1/6/12/0", "glyph/10/1/6/12/1"]
+        v = {subs[0]: {"outcome": "abstained", "reason": "not_a_note_mark"}}
+        f = {subs[0]: "not_a_notehead:clipped_fragment"}
+        self.assertEqual(self._loss("red", subs, f, v, bar={"counted_quarters": [5.0], "want_quarters": 4.0}), "bar_sum_long_all_read")
+
+    def test_a_box_refused_as_a_head_names_the_refusal_not_the_length(self):
+        subs = ["glyph/10/1/6/12/0"]
+        v = {subs[0]: {"outcome": "abstained", "reason": "not_a_note_mark"}}
+        self.assertEqual(self._loss("partial", subs, {subs[0]: "not_a_notehead:too_narrow"}, v), "box_refused:too_narrow")
+
+    def test_CONTROL_the_old_test_said_the_word_for_the_other_staffs_box(self):
+        """The control that can fail: the pre-2.597 test (any box of the cell with an open length) calls the other staff's box a narrowed note."""
+        subs = ["glyph/10/1/6/12/0"]
+        v = {subs[0]: {"outcome": "abstained", "reason": "owned_by_another_staff"}}
+        with mock.patch.object(RBR, "_NOT_THIS_BARS_NOTE_REASONS", ()):
+            self.assertTrue(RBR._narrowed(subs, lambda s: v.get(s)))                              # neither guard: the old reading
+        self.assertFalse(RBR._narrowed(subs, lambda s: v.get(s), {subs[0]: "owned_by_another_staff"}))
+
+
 if __name__ == "__main__":
     unittest.main()

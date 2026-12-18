@@ -2224,6 +2224,12 @@ def _stemless_black_head(log: Log, members: Sequence[Verdict]) -> bool:
     return True
 
 
+def _lengths_differ_by_a_dot(per: Sequence[Dict[Any, List[Any]]], shorter: Any, longer: Any) -> bool:
+    """2.597: the longer exists only by a dot the shorter lacks (or the reverse): no dot reader placed it for the pair, so the bar may not pick it
+    (2.596: a Litolff Horns bar took a dot nobody placed that way)."""
+    return any(int(b[shorter][0].get("dots") or 0) != int(b[longer][0].get("dots") or 0) for b in per)
+
+
 def two_lengths_decline(log: Log, cell: Subject) -> Tuple[Optional[str], Optional[Dict[str, Any]]]:
     """ROADMAP 2.597 (`OMR_BAR_FILLS_WITH_THE_LONGER`, `OMR_BAR_SETTLES_STEMLESS_BLACK_HEAD`, both default OFF). `(None, plan)` where this staff's bar may
     settle ONE note of two lengths from the bar, else `(why, plan-or-None)`. THE RULE, as a musician says it: where every other note and rest in the bar is
@@ -2294,7 +2300,7 @@ def two_lengths_decline(log: Log, cell: Subject) -> Tuple[Optional[str], Optiona
     if len(lengths) != 2 or any(len(v) != 1 for b in per for v in b.values()):
         return "not_exactly_two_lengths", None
     shorter, longer = lengths
-    if any(int(b[shorter][0].get("dots") or 0) != int(b[longer][0].get("dots") or 0) for b in per):
+    if _lengths_differ_by_a_dot(per, shorter, longer):
         return "the_two_lengths_differ_by_a_dot", None
     rest = bar_length(log, cell, others)
     if rest.unknown or not rest.known:

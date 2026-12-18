@@ -338,13 +338,7 @@ class TestEachNeverFailsWithoutItsGuard(unittest.TestCase):
         b.decided(1.0)
         g = b.note(cands=((0.75, 1.0, {"dots": 1}), (0.5, 1.0, {"dots": 0, "beam_levels": 1})))
         log = b.finish()
-        src = inferences.two_lengths_decline
-        import inspect, textwrap
-        code = textwrap.dedent(inspect.getsource(src)).replace('"the_two_lengths_differ_by_a_dot"', '"never"').replace(
-            "!= int(b[longer][0].get(\"dots\") or 0) for b in per)", "< -99 for b in per)")
-        ns = dict(vars(inferences))
-        exec(code, ns)
-        with mock.patch.object(inferences, "two_lengths_decline", ns["two_lengths_decline"]):
+        with mock.patch.object(inferences, "_lengths_differ_by_a_dot", lambda *a: False):
             _run(log, one=True)
         self.assertEqual(_v(log, g).value["beats"], 0.75)
 
