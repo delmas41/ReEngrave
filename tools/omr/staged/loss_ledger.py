@@ -562,6 +562,10 @@ class Ctx:
     geo: Geo
     right_by_cell: Dict[Tuple[int, int, int, int], List[dict]] = field(default_factory=dict)
     items_by_cell: Dict[Tuple[int, int, int, int], List[dict]] = field(default_factory=dict)
+    slid_cache: Dict[Tuple[int, int, int, int], Optional[str]] = field(default_factory=dict)
+    stacc_cache: Dict[Tuple[int, int, int, int], Dict[str, Optional[float]]] = field(default_factory=dict)
+    unslid: set = field(default_factory=set)            # staff-bars where a "written at another beat" label was refused: the bar did not slide
+    slid_hung: Dict[Tuple[int, int, int, int], bool] = field(default_factory=dict)   # staff-bars whose later rows hang on the first wrong thing -> is it our extra
 
 
 def fate(stage: str, reader: Optional[str] = None, reason: Optional[str] = None, margin: Any = None, how: str = "",
@@ -669,6 +673,43 @@ def hosts_at(ctx: Ctx, place, t: Optional[float], kind: Optional[str] = None, pi
     return out
 
 
+TYPE_BEATS = {"whole": 4.0, "half": 2.0, "quarter": 1.0, "eighth": 0.5, "16th": 0.25, "32nd": 0.125, "64th": 0.0625}
+
+
+def host_beats(h: dict) -> Optional[float]:
+    """A written note's or rest's length in quarter beats from its type and dots (None where the type says nothing, e.g. a bar rest)."""
+    q = TYPE_BEATS.get(h.get("type") or "")
+    if q is None:
+        return None
+    n = len((h.get("sub") or {}).get("dot") or [])
+    return q * (2 - 0.5 ** n)
+
+
+def bar_slid(ctx: Ctx, place: Tuple[int, int, int, int]) -> Optional[str]:
+    """ROADMAP 2.601 r3 (Probe D). Did the written bar's time slide against his? None = it did not: every written note or rest stands at a
+    beat where he has one, with his length (a hole where we wrote nothing is a lost note, not a slide). Else the words for the first
+    thing that does not match: a written beat he has none at, or a written length that is not his. A bar the written file does not hold
+    (no host) did not slide either: nothing is written in it to be at another beat."""
+    if place in ctx.slid_cache:
+        return ctx.slid_cache[place]
+    mine = [j for j in ctx.items_by_cell.get(place, []) if j["kind"] in ("pitch", "rest") and j.get("t") is not None]
+    his: Dict[float, set] = collections.defaultdict(set)
+    for j in mine:
+        his[round(j["t"], 3)].add(None if j.get("q") is None else round(j["q"], 3))
+    out: Optional[str] = None
+    for h in sorted((h for h in ctx.sym.by_cell.get(place, []) if h.get("kind") in ("note", "rest") and h["on"] is not None), key=lambda h: h["on"]):
+        t = round(h["on"], 3)
+        if t not in his:
+            out = "a %s written at beat %g, where he has none" % (h["kind"], h["on"])
+            break
+        q, qs = host_beats(h), his[t]
+        if q is not None and None not in qs and all(abs(v * 8 - round(v * 8)) < 1e-6 for v in qs) and round(q, 3) not in qs:
+            out = "a %s written at beat %g with length %g, his is %s" % (h["kind"], h["on"], q, "/".join("%g" % v for v in sorted(qs)))
+            break
+    ctx.slid_cache[place] = out
+    return out
+
+
 def note_missing(ctx: Ctx, it: dict) -> dict:
     place = (it["page"], it["system"], it["staff"], it["cell"])
     t, pitch = it.get("t"), it.get("truth")
@@ -676,6 +717,10 @@ def note_missing(ctx: Ctx, it: dict) -> dict:
     used = {(round(r.get("t") or -1, 3), r.get("truth")) for r in ctx.right_by_cell.get(place, []) if r["kind"] == "pitch"}
     other = [h for h in hosts_at(ctx, place, None, "note", pitch) if (round(h["on"] or -1, 3), pitch) not in used and h["on"] is not None
              and t is not None and abs(h["on"] - t) > 1e-3]
+    slid = bar_slid(ctx, place)
+    if other and slid is None:      # the bar's written beats and lengths are his: the note is not at another beat; the other rules read it
+        other = []
+        ctx.unslid.add(place)
     if other:
         h = other[0]
         return fate(ELSEWHERE, "export", "its pitch written at another beat", how="its pitch is written at beat %g of the bar" % h["on"],
@@ -695,6 +740,11 @@ def note_missing(ctx: Ctx, it: dict) -> dict:
     match = "%s; height %s" % (xhow, "from the staff's written notes" if y is not None else "unknown")
     unwritten = [b for b in heads if b.subject not in ctx.sym.by_rg]
     written = [b for b in heads if b.subject in ctx.sym.by_rg]
+    if slid is None:                # a head written at another beat of a bar that did not slide is another note's head
+        kept_ = [b for b in written if t is None or ctx.sym.by_rg[b.subject]["on"] is None or abs(ctx.sym.by_rg[b.subject]["on"] - t) <= 1e-3]
+        if len(kept_) != len(written):
+            ctx.unslid.add(place)
+        written = kept_
     if unwritten and (x is not None or y is not None):
         f = head_fate(ctx, unwritten[0], place)
         f["evidence"]["match"] = match
@@ -714,6 +764,8 @@ def note_missing(ctx: Ctx, it: dict) -> dict:
     if x is not None and y is not None:
         for h in ctx.sym.by_cell.get(place, []):
             bx = h.get("box")
+            if slid is None and h["on"] is not None and t is not None and abs(h["on"] - t) > 1e-3:
+                continue            # a bar that did not slide: a note of another beat does not stand at his beat's place
             if h.get("kind") == "note" and bx and bx[0] - 0.2 * sp <= x <= bx[2] + 0.2 * sp and bx[1] - 0.6 * st <= y <= bx[3] + 0.6 * st:
                 return fate(UNDER, "detector", "inside another written note's box",
                             how="no box of its own; its place lies inside the written %s's box" % h.get("spelled"), box=h["rg"], match=match)
@@ -773,6 +825,9 @@ def note_wrong(ctx: Ctx, it: dict) -> dict:
     # the note written at this beat is HIS note of another beat of the bar, itself not written right there: the bar's time slid
     slid = [j for j in ctx.items_by_cell.get(place, []) if j["kind"] == "pitch" and j is not it and j.get("truth") == it.get("got")
             and j["verdict"] != "right" and j.get("t") is not None and t is not None and abs(j["t"] - t) > 1e-3]
+    if slid and bar_slid(ctx, place) is None:       # ROADMAP 2.601 r3: the bar's written beats and lengths are his: its time did not slide
+        slid = []
+        ctx.unslid.add(place)
     if slid:
         j = slid[0]
         return fate(ELSEWHERE, "export", "his note of another beat written here (the bar's time slid)",
@@ -879,7 +934,9 @@ def rest_loss(ctx: Ctx, it: dict) -> dict:
         s = b.subject
         hh = ctx.sym.by_rg.get(s)
         if hh is not None:
-            if hh["on"] is not None and t is not None and abs(hh["on"] - t) > 1e-3:
+            if hh["on"] is not None and t is not None and abs(hh["on"] - t) > 1e-3 and bar_slid(ctx, place) is None:
+                ctx.unslid.add(place)
+            if hh["on"] is not None and t is not None and abs(hh["on"] - t) > 1e-3 and bar_slid(ctx, place) is not None:
                 return fate(ELSEWHERE, "export", "its rest box written at another beat", how="its rest box is written at beat %g" % hh["on"], box=s, **ev)
             continue
         if s in ctx.sym.unprinted:
@@ -1291,7 +1348,7 @@ def staccato_places(ctx: Ctx, place: Tuple[int, int, int, int]) -> Dict[str, Opt
     COUNT and gives the i-th lost one the i-th onset of his bar's list (`bar_truth._mark_onsets`), so its `t` may be a beat whose note
     already carries a staccato in our file while another of his beats has none. His beats with no written staccato are the lost ones;
     they go, in order, to the lost rows whose own beat is not among them. {row sub: beat, or None where no beat can be named}."""
-    cache = ctx.__dict__.setdefault("_stacc_places", {})
+    cache = ctx.stacc_cache
     if place in cache:
         return cache[place]
     mine = [j for j in ctx.items_by_cell.get(place, []) if j["kind"] == "mark:staccato" and j.get("t") is not None and not j["sub"].startswith("extra")]
@@ -1431,10 +1488,74 @@ def ledger_for_read(r: Read, truth=None, pages_taken: Optional[set] = None, log=
             base.update(classify(ctx, i))
             base["hanging"] = roots_hang.get(BT._ikey(i), 0)
         rows.append(base)
+    if traceable:
+        rehang_slid(ctx, rows, items)
     log("  %s p%s: %d items, %d not right, %d first losses (%s)" % (r.plate, ",".join(map(str, pages)), len(items), len(rows),
                                                                    sum(1 for x in rows if x["first_loss"]), r.source))
     info["items"] = len(items)
+    info["slid"] = dict(hung_bars=len(ctx.slid_hung), hung_after_extra_bars=sum(1 for v in ctx.slid_hung.values() if v),
+                        hung_rows=sum(1 for x in rows if x.get("evidence", {}).get("first_wrong")),
+                        hung_after_extra_rows=sum(1 for x in rows if x.get("evidence", {}).get("slid_after_extra")),
+                        unslid_bars=len(ctx.unslid - set(ctx.slid_hung)))
     return rows, right, info
+
+
+def rehang_slid(ctx: Ctx, rows: List[dict], items: Sequence[dict]) -> None:
+    """ROADMAP 2.601 r3 (Probe D). A staff-bar whose written time slid (`bar_slid`) has ONE first wrong thing, in time order: his first
+    note or rest not written right, our first written note or rest he does not have, or the first value that differs (a wrong pitch of the
+    right length moves nothing after it). The rows of that bar whose only fault is their beat ("written at another beat") hang on it
+    instead of each being a first loss; where it is an EXTRA of ours the reason says so. Row stage, reader and reason of the first
+    wrong thing stay as they were. Totals do not change: only `first_loss`, `root`, `hangs_on`, stage and reason of the later rows."""
+    by_item = {BT._ikey(i): i for i in items}
+    by_row = {tuple(x["key"]): x for x in rows}
+    by_place: Dict[Tuple[int, int, int, int], List[dict]] = collections.defaultdict(list)
+    for x in rows:
+        if x["first_loss"] and x["stage"] == ELSEWHERE:
+            by_place[(x["page"], x["system"], x["staff"], x["cell"])].append(x)
+    moved: Dict[tuple, tuple] = {}
+    for place, els in by_place.items():
+        its = ctx.items_by_cell.get(place, [])
+        values = {(j["sub"]): j for j in its if j["kind"] == "value"}
+        pitches = {(j["sub"]): j for j in its if j["kind"] == "pitch"}
+        cands = []
+        for j in its:
+            if j["verdict"] == "right" or j.get("t") is None or j["kind"] not in ("pitch", "rest", "extra", "value"):
+                continue
+            if j["kind"] == "pitch" and j["verdict"] == "wrong" and values.get(j["sub"], {}).get("verdict") == "right":
+                continue            # the wrong note has the right length: it moves nothing after it
+            if j["kind"] == "value" and pitches.get(j["sub"], {}).get("verdict") != "right":
+                continue            # a value of a note not written right is that note's
+            cands.append(j)
+        if not cands:
+            continue
+        elsewhere = {tuple(x["key"]) for x in els}
+        f = min(cands, key=lambda j: (j["t"], BT._ikey(j) in elsewhere, 2 if j["kind"] == "extra" else 1 if j["kind"] == "value" else 0, j["sub"]))
+        rk = tuple(f["root"]) if f.get("root") else BT._ikey(f)
+        root = by_item.get(rk, f)
+        for x in els:
+            k = tuple(x["key"])
+            if k == rk or x["t"] is None or x["t"] <= f["t"] + 1e-6:
+                continue
+            moved[k] = rk
+            extra = root["kind"] == "extra"
+            what = "our extra %s at beat %g" % ("rest" if root.get("got") == "rest" else "note", root["t"]) if extra else \
+                "%s %s" % (root["kind"], root["sub"])
+            x.update(first_loss=False, root=list(rk), hangs_on=list(rk),
+                     **fate(HANGS, None, ("the bar's time slid after %s" % what) if extra else "hangs on %s" % what,
+                            how="the written bar's first mismatch is %s; its beat is that slide, not a loss of its own" % (bar_slid(ctx, place) or "-"),
+                            slid_after=what, slid_after_extra=extra, first_wrong=list(rk)))
+            x.pop("hanging", None)
+            ctx.slid_hung[place] = extra
+    if not moved:
+        return
+    for x in rows:                  # a row that hung on a moved row hangs on its new root
+        if not x["first_loss"] and x.get("root") and tuple(x["root"]) in moved:
+            x["root"] = list(moved[tuple(x["root"])])
+    cnt = collections.Counter(tuple(x["root"]) for x in rows if not x["first_loss"] and x.get("root"))
+    for x in rows:
+        if x["first_loss"] and "hanging" in x or tuple(x["key"]) in set(moved.values()):
+            if x["first_loss"]:
+                x["hanging"] = cnt.get(tuple(x["key"]), 0)
 
 
 def build(reads: Sequence[Read], truth=None, log=print) -> Dict[str, Any]:
@@ -1529,6 +1650,12 @@ def summary(led: Dict[str, Any], totals_bad: Optional[List[str]], top: int = 40)
     for x in firsts:
         by_pipe[STAGE_OF.get(x["stage"], x["stage"])] += 1
     L.append("  pipeline stage: " + ", ".join("%s %d" % kv for kv in by_pipe.most_common()))
+    sl = collections.Counter()
+    for info in led["reads"]:
+        sl.update(info.get("slid") or {})
+    L.append("  written-at-another-beat rows (2.601 r3): %d staff-bars whose time slid hang %d later rows on the bar's first wrong thing; in %d of "
+             "those bars (%d rows) it is our own EXTRA mark; %d more staff-bars did not slide (written beats and lengths are his), their rows are "
+             "read by the other rules" % (sl["hung_bars"], sl["hung_rows"], sl["hung_after_extra_bars"], sl["hung_after_extra_rows"], sl["unslid_bars"]))
     L.append("")
     L.append("GROUPS by (kind, stage, reader, reason), largest first -- lost per publisher, hidden, items hanging on them")
     for i, e in enumerate(groups(rows)[:top], 1):
