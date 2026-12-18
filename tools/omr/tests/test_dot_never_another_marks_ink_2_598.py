@@ -1,4 +1,4 @@
-"""ROADMAP 2.598 round 2 -- ink already read as another mark is never also a note's dot (flag `OMR_DOT_NEVER_ANOTHER_MARKS_INK`, built OFF).
+"""ROADMAP 2.598 round 2 -- ink already read as another mark is never also a note's dot (flag `OMR_DOT_NEVER_ANOTHER_MARKS_INK`, ON since 2026-12-18).
 STAGED ADJUDICATE (`rhythm._attached_dots`, `_dots_boxed_as_heads`, `aug_dot_join.reconcile_unjoined_dots`).
 
 THE RULE (one sentence, as in the code and the flags row): Ink already read as another mark -- a rest, a tie or slur, a word or letter, a notehead --
@@ -60,14 +60,14 @@ def _dots(name, on, glyph, wake=False):
 
 
 class TestTheSwitch(unittest.TestCase):
-    def test_built_off_and_allow_list(self):
-        for val, want in (("", False), ("0", False), ("off", False), ("no", False), ("false", False), ("2", False),
-                          ("1", True), ("true", True), ("YES", True), ("on", True)):
+    def test_default_on_and_deny_list(self):
+        for val, want in (("", False), ("0", False), ("off", False), ("no", False), ("false", False), ("OFF", False),
+                          ("1", True), ("true", True), ("YES", True), ("on", True), ("2", True)):
             with mock.patch.dict(os.environ, {J.DOT_NEVER_ANOTHER_MARKS_INK_ENV: val}):
                 self.assertEqual(J.dot_never_another_marks_ink_enabled(), want, val)
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop(J.DOT_NEVER_ANOTHER_MARKS_INK_ENV, None)
-            self.assertFalse(J.dot_never_another_marks_ink_enabled())
+            self.assertTrue(J.dot_never_another_marks_ink_enabled())
 
 
 class TestMustRefuse(unittest.TestCase):

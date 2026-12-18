@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-18 -- ROADMAP 2.598 SWITCHED ON (main c15ad33be): ink read as a rest or a tie is never also a note's dot
+
+Ink we have already read as a rest, or as a tie or slur, is never also read as a note's dot. The rule was on main since 2026-12-17 built OFF; it is now on by default (`OMR_DOT_NEVER_ANOTHER_MARKS_INK`; only 0/false/no/off turns it off). On the full page sample it changes nothing on Litolff and removes four false dots on Brahms (pages 14, 19 and 25 of the sample: a black note followed by an eighth rest, the rest's knob had been read as the note's dot); three bars that did not add up now do. Judged and bar-truth right->wrong 0. Tests: the switch test now asserts the new default.
+
 ## 2026-12-17 -- ROADMAP 2.448 bar truth round 2 landed (Sean: "Land full page of Brahms, new scorer and viola fix on main")
 
 - Came over from `claude/bar-truth-2448-e2cf67` at 09088a9cc as one commit on main (no merge, no PNGs): Brahms p4 answers and filled file (280 of 280 bars judged), Litolff p6 answers and filled file, the two `key.json` files, `data/hand-truth/bars/imslp317803/4.json` and `imslp984073/6.json`, and `benchmarks/bar-truth-2026-12/score.py`.

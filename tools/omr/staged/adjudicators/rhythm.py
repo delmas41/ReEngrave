@@ -1276,7 +1276,7 @@ def _dots_boxed_as_heads(ev: Evidence, cell, mine, head_box, heads, space,
             if sc < best_score:
                 best_score, best = sc, hk
         if best == mine:
-            # ROADMAP 2.598 r2 (`OMR_DOT_NEVER_ANOTHER_MARKS_INK`, built OFF): ink already read as another mark -- a rest, a tie or slur, a word or
+            # ROADMAP 2.598 r2 (`OMR_DOT_NEVER_ANOTHER_MARKS_INK`, ON since 2026-12-18): ink already read as another mark -- a rest, a tie or slur, a word or
             # letter, a notehead -- is never also a note's dot. Never refuse a dot because a box lies over it: the ink itself must be the other mark's.
             other = _aug_join.dot_is_another_marks_ink(ev, box_row, ev.subject) if note else None
             if other is not None:
@@ -1742,7 +1742,7 @@ def _attached_dots(ev: Evidence, cell, head_box, space, raw=False, refused=None,
             if score < best_score:
                 best_score, best = score, key
         if best == mine or (best is not None and best in twins_of_mine):
-            # ROADMAP 2.598 r2 (`OMR_DOT_NEVER_ANOTHER_MARKS_INK`, built OFF): ink already read as another mark -- a rest, a tie or slur, a word or
+            # ROADMAP 2.598 r2 (`OMR_DOT_NEVER_ANOTHER_MARKS_INK`, ON since 2026-12-18): ink already read as another mark -- a rest, a tie or slur, a word or
             # letter, a notehead -- is never also a note's dot. Never refuse a dot because a box lies over it: the ink itself must be the other mark's.
             other = _aug_join.dot_is_another_marks_ink(ev, box_row, ev.subject) if (note or refused is not None) else None     # a NOTE's dots only
             if other is not None:
@@ -4512,7 +4512,7 @@ def stem_reach_equivalent(ev: Evidence, stroke_rows=None, mask=None):
            Q.HEAD_INK,
            # ROADMAP 2.359 (flag `OMR_MISSED_DOT_TWO_WITNESSES`, default ON): the unread round mark in the dot place, off the page stroke map.
            Q.PAGE_STROKE, Q.CLAIMED_AREA,
-           # ROADMAP 2.598 r2 (flag `OMR_DOT_NEVER_ANOTHER_MARKS_INK`, built OFF): a dot box ADJUDICATE decided is an eighth rest's knob is never a dot.
+           # ROADMAP 2.598 r2 (flag `OMR_DOT_NEVER_ANOTHER_MARKS_INK`, ON since 2026-12-18): a dot box ADJUDICATE decided is an eighth rest's knob is never a dot.
            Q.NOTEHEAD_IS_AN_EIGHTH_REST,
            # ROADMAP 2.372 (flag `OMR_REST_VALUE_BY_INK_HEIGHT`): the edition the rest-height bands were measured on.
            Q.DOCUMENT_IDENTITY,
