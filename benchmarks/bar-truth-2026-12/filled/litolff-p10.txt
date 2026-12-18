@@ -8,6 +8,7 @@
 
 # Flute 287 (2026-12-17, mine from the print): the upper head has no third ledger line through it, so it is D6 in the
 # space above the C6 ledger, not E6/Eb6; B-natural, D, F, A-flat is the chord the other parts hold.
+# Viola 295 (Sean 2026-12-17, on the print crop): the last two eighths are C and E-flat.
 [0 Flute]   # system 0, staff 0
 274: R
 275: R
@@ -345,7 +346,7 @@
 292: D3+F3/2*
 293: D3+F3/2*
 294: D3+F3/2*
-295: D3+F3/8*2 C3+D3/8 Bb2+D3/8  ? viola 295, last two eighths: the lower head sits near the B-flat 2 ledger and the upper near E-flat 3 -- what are the two notes (both Bb2+D3, or C3+Eb3)?
+295: D3+F3/8*2 C3+Eb3/8*2
 296: Eb3+An3/8 Eb5/8*3  {ff@0}
 297: C5/8 An4/8 A4/8*2
 298: F#4/8 Eb4/8*3
