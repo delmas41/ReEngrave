@@ -1,0 +1,5 @@
+brahms: value_narrowed bars 47 ({'unread': 3, 'red': 29, 'partial': 15})
+  keep the word (a note the bar owns is open): 15  by kind {'partial': 11, 'red': 4}
+  lose the word: 32  by kind {'red': 25, 'partial': 4, 'unread': 3}
+    of which hold only another staff's / a refused box with an open length: 30; hold no open box at all (a chord vote: the export keeps the word): 2
+  kept_total (own open + chord-vote bars): 17
