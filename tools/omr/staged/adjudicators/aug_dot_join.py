@@ -556,7 +556,7 @@ def reconcile_unjoined_dots(log: R.Log) -> Dict[str, int]:
         if db is None:
             continue
         _c, dval, dpb, _drow = db
-        # ROADMAP 2.598 r2 (`OMR_DOT_NEVER_ANOTHER_MARKS_INK`, built OFF): ink already read as another mark -- a rest, a tie or slur, a word or
+        # ROADMAP 2.598 r2 (`OMR_DOT_NEVER_ANOTHER_MARKS_INK`, ON since 2026-12-18): ink already read as another mark -- a rest, a tie or slur, a word or
         # letter, a notehead -- is never also a note's dot, so it is no dot SEEN beside a plain note either (rule 8 cuts the other way only for ink
         # nobody else holds). Never refuse a dot because a box lies over it: the ink itself must be the other mark's.
         if dot_never_another_marks_ink_enabled() and _drow is not None and not (named and log.rows(Q.REST, R.Subject.from_key(named))) \
@@ -710,7 +710,7 @@ def reconcile_unjoined_dots(log: R.Log) -> Dict[str, int]:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# ROADMAP 2.598 round 2 (flag `OMR_DOT_NEVER_ANOTHER_MARKS_INK`, built OFF). STAGED ADJUDICATE.
+# ROADMAP 2.598 round 2 (flag `OMR_DOT_NEVER_ANOTHER_MARKS_INK`, ON since 2026-12-18). STAGED ADJUDICATE.
 # ─────────────────────────────────────────────────────────────────────────────
 #: THE RULE, as a musician says it (one sentence, used unchanged in the docstrings, the reason word's comment, the flags row and the controls):
 #:
@@ -759,8 +759,8 @@ SPANNING_REST_CLASSES = ("restHBar", "restDoubleWhole", "restLonga", "restMaxima
 
 
 def dot_never_another_marks_ink_enabled() -> bool:
-    """`OMR_DOT_NEVER_ANOTHER_MARKS_INK`, **default OFF** (ROADMAP 2.598 round 2, built OFF; allow-list: only 1, true, yes or on enables)."""
-    return os.environ.get(DOT_NEVER_ANOTHER_MARKS_INK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_DOT_NEVER_ANOTHER_MARKS_INK`, **default ON since 2026-12-18** (ROADMAP 2.598; deny-list: only 0, false, no or off turns it off)."""
+    return os.environ.get(DOT_NEVER_ANOTHER_MARKS_INK_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def _claim_owners_by_stroke(claim_rows: Sequence[Any], own_head: Optional[str]) -> Dict[int, List[Tuple[str, str]]]:
