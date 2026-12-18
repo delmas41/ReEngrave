@@ -23,6 +23,12 @@ from .evaluate import Consequence, rule
 from .record import Candidate, Kind, Log, Outcome, Q, Scope, Subject, Verdict
 
 
+def _place_q() -> str:
+    """ROADMAP 2.593 r10: the head-place quantity a reader in `head_place_ink.INK_READERS` reads (the ink's with the flag ON)."""
+    from . import head_place_ink as _hpi_seam
+    return _hpi_seam.place_q()
+
+
 def _verdict(log: Log, subject: Subject, quantity: str, value: Any,
              *, decider: str, reason: str, basis) -> Verdict:
     """Append a consequence as an EVENT.
@@ -96,7 +102,7 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
     from ..pitch_resolver import _pitch_from_position
 
     out: List[Verdict] = []
-    rows = log.rows(Q.NOTEHEAD_STAFF_POSITION, subject,
+    rows = log.rows(_place_q(), subject,
                     scope=Scope.SELF_AND_DESCENDANTS)
     # ROADMAP 2.251 step 2 (flag OMR_CLEF_CARRY, default OFF): the clefs printed INSIDE this staff (step 1's page-wide claims), so each
     # head is pitched from the clef printed LAST before it (Sean 2026-11-01 "Build both"); none before it -> the header clef, as before.

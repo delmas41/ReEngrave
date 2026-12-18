@@ -66,9 +66,9 @@ class NoInStaffPositionFromTheBoxCentre(unittest.TestCase):
             if not (-1.5 < _box_step(meta, box) < 9.5):
                 continue
             g = R.glyph(0, 0, 0, 0, gi)
-            rows = log.rows(Q.NOTEHEAD_STAFF_POSITION, g)
+            rows = log.rows(Q.NOTEHEAD_STAFF_POSITION_INK, g)
             if not rows:
-                ab = log.refusals(Q.NOTEHEAD_STAFF_POSITION, g)
+                ab = log.refusals(Q.NOTEHEAD_STAFF_POSITION_INK, g)
                 self.assertTrue(ab, f"{name} head {gi}: neither a row nor an abstention")
                 self.assertEqual(ab[-1].reason, ABSTAIN.HEAD_PLACE_NO_READING)
                 self.assertIn("head_place_margin", ab[-1].detail)
@@ -107,7 +107,7 @@ class NoInStaffPositionFromTheBoxCentre(unittest.TestCase):
         for name in CASES:
             log, meta, _ = self._check(name)
             for gi, truth in enumerate(meta["truth"]):
-                rows = log.rows(Q.NOTEHEAD_STAFF_POSITION, R.glyph(0, 0, 0, 0, gi))
+                rows = log.rows(Q.NOTEHEAD_STAFF_POSITION_INK, R.glyph(0, 0, 0, 0, gi))
                 if truth is None or not rows:
                     continue
                 d = rows[-1].detail or {}
@@ -126,8 +126,8 @@ class NoInStaffPositionFromTheBoxCentre(unittest.TestCase):
         self.assertLess((img[int(y0):int(y1), x:x + w] == 0).mean(), 0.3)
         log, _m, seen = self._check("in_space_stays", extra_boxes=[("noteheadBlack", blank)])
         gi = len(meta["heads"])
-        self.assertFalse(log.rows(Q.NOTEHEAD_STAFF_POSITION, R.glyph(0, 0, 0, 0, gi)))
-        self.assertEqual(log.refusals(Q.NOTEHEAD_STAFF_POSITION, R.glyph(0, 0, 0, 0, gi))[-1].reason, ABSTAIN.HEAD_PLACE_NO_READING)
+        self.assertFalse(log.rows(Q.NOTEHEAD_STAFF_POSITION_INK, R.glyph(0, 0, 0, 0, gi)))
+        self.assertEqual(log.refusals(Q.NOTEHEAD_STAFF_POSITION_INK, R.glyph(0, 0, 0, 0, gi))[-1].reason, ABSTAIN.HEAD_PLACE_NO_READING)
 
     def test_control_flag_off_is_todays_box_centre(self):
         img, meta = _page("clarinets49")
@@ -135,6 +135,38 @@ class NoInStaffPositionFromTheBoxCentre(unittest.TestCase):
         for gi, h in enumerate(meta["heads"]):
             d = log.rows(Q.NOTEHEAD_STAFF_POSITION, R.glyph(0, 0, 0, 0, gi))[-1].detail or {}
             self.assertFalse(any(k.startswith("head_place") for k in d))
+
+
+class TheSeamR10(unittest.TestCase):
+    """2.593 r10: with the flag ON the head's place every reader outside `head_place_ink.INK_READERS` reads is filed EXACTLY as with it
+    OFF (real pixels, the judged crops); the ink's place is filed beside it."""
+
+    def test_the_unchanged_place_is_byte_for_byte_the_off_place(self):
+        for name in CASES:
+            img, meta = _page(name)
+            dets = [_det(h["cls"], h["box"]) for h in meta["heads"]]
+            off, on = _gather(img, meta, dets, OFF), _gather(img, meta, dets, ON)
+            for gi in range(len(dets)):
+                g = R.glyph(0, 0, 0, 0, gi)
+                a = [(r.value, r.detail) for r in off.rows(Q.NOTEHEAD_STAFF_POSITION, g)]
+                b = [(r.value, r.detail) for r in on.rows(Q.NOTEHEAD_STAFF_POSITION, g)]
+                self.assertEqual(a, b, f"{name} head {gi}")
+                self.assertEqual([x.reason for x in off.refusals(Q.NOTEHEAD_STAFF_POSITION, g)],
+                                 [x.reason for x in on.refusals(Q.NOTEHEAD_STAFF_POSITION, g)])
+                self.assertFalse(off.rows(Q.NOTEHEAD_STAFF_POSITION_INK, g))
+
+    def test_RED_the_ink_place_differs_from_the_off_place_somewhere(self):
+        # the control can fail: were the two the same everywhere, the comparison above would prove nothing
+        moved = 0
+        for name in CASES:
+            img, meta = _page(name)
+            on = _gather(img, meta, [_det(h["cls"], h["box"]) for h in meta["heads"]], ON)
+            for gi in range(len(meta["heads"])):
+                g = R.glyph(0, 0, 0, 0, gi)
+                a = [r.value for r in on.rows(Q.NOTEHEAD_STAFF_POSITION, g)]
+                b = [r.value for r in on.rows(Q.NOTEHEAD_STAFF_POSITION_INK, g)]
+                moved += a != b
+        self.assertGreater(moved, 0)
 
 
 class NoFallbackAnywhere(unittest.TestCase):
@@ -146,8 +178,8 @@ class NoFallbackAnywhere(unittest.TestCase):
         with mock.patch.dict(os.environ, ON):
             gather.gather_notehead_positions(log, [c], {0: (0, 0)}, {R.cell(0, 0, 0, 0).to_key(): [_det(h["cls"], h["box"]) for h in meta["heads"]]}, pws=None)
         g = R.glyph(0, 0, 0, 0, 0)
-        self.assertFalse(log.rows(Q.NOTEHEAD_STAFF_POSITION, g))
-        ab = log.refusals(Q.NOTEHEAD_STAFF_POSITION, g)[-1]
+        self.assertFalse(log.rows(Q.NOTEHEAD_STAFF_POSITION_INK, g))
+        ab = log.refusals(Q.NOTEHEAD_STAFF_POSITION_INK, g)[-1]
         self.assertEqual(ab.reason, ABSTAIN.HEAD_PLACE_NO_READING); self.assertIsNone(ab.detail["head_place_margin"])   # not measurable: no margin
 
     def test_the_stacked_pair_rule_never_moves_a_head_the_ink_placed(self):
@@ -210,14 +242,14 @@ class ArcClaimSetAside(unittest.TestCase):
             bare = _gather(img, meta, dets, ON)
             # the control fails where it should: no reading passes -- r4: the note is kept GUESSED (blue) on the steps its own ink covers,
             # never read plain
-            br = bare.rows(Q.NOTEHEAD_STAFF_POSITION, g)
+            br = bare.rows(Q.NOTEHEAD_STAFF_POSITION_INK, g)
             self.assertTrue(br); bd = br[-1].detail or {}
             self.assertNotIn("head_place_from_ink", bd); self.assertTrue(bd.get("head_place_bound"))
             self.assertIn(meta["truth"][0], bd["head_place_candidates"])
             log = Log()
             log.observe(R.glyph(0, 0, 0, 0, 99), Q.SYSTEM_ARC, "slur", reader=R.READERS.CV_SYSTEM_ARC, frame="page", score=None, trace=trace)
             got = _gather(img, meta, dets, ON, log=log)
-            rows = got.rows(Q.NOTEHEAD_STAFF_POSITION, g)
+            rows = got.rows(Q.NOTEHEAD_STAFF_POSITION_INK, g)
             self.assertTrue(rows)
             self.assertEqual(rows[-1].value, float(meta["truth"][0]))
             self.assertEqual((rows[-1].detail or {}).get("head_place_from_ink"), meta["truth"][0])

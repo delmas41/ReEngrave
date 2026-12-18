@@ -113,6 +113,12 @@ RELOCATE_AT_EXPORT_ENV = "OMR_RELOCATE_AT_EXPORT"
 RELOCATE_COLLISION_SPACES = 0.75
 
 
+def _place_q() -> str:
+    """ROADMAP 2.593 r10: the head-place quantity a reader in `head_place_ink.INK_READERS` reads (the ink's with the flag ON)."""
+    from . import head_place_ink as _hpi_seam
+    return _hpi_seam.place_q()
+
+
 def relocate_at_export_enabled() -> bool:
     """`OMR_RELOCATE_AT_EXPORT` -- DEFAULT ON (Sean 2026-11-23, after ROADMAP 2.337);
     "0"/"false"/"no"/"off" restores the pre-2.58 exporter (which DROPS the head).
@@ -1162,12 +1168,28 @@ def header_clef_guessed_at(run: Any, i: int) -> bool:
 
 
 def _clef_at_bar(run: Any, i: int) -> Optional[str]:
-    """The clef the file writes for bar `i` of `run`: the last READ change at or before it (`clef_from_bar`), else the header clef."""
+    """The clef the file writes for bar `i` of `run`: the last READ change at or before it (`clef_from_bar`), else the header clef.
+    ROADMAP 2.593 r10: a change printed INSIDE bar `i` after marks the file does not write (`clef_mid_at_bar_start`) is written at bar `i`'s
+    start -- never later than its ink."""
     got = run.clef
     for b in sorted(run.clef_from_bar or {}):
         if b <= i:
             got = run.clef_from_bar[b]
+    if clef_mid_at_bar_start(run, i):
+        got = run.clef_mid_bar[i][0]
     return got
+
+
+def clef_mid_at_bar_start(run: Any, i: int) -> bool:
+    """ROADMAP 2.593 r10 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF). As a musician says it: a clef is never written LATER than its ink. A
+    clef printed inside bar `i` after some of its marks is written after them (`mark_clef_after`); where none of those marks is a written event
+    of the bar (Litolff p11 Bassoons bar 202: the rest before the clef is written from another box), its place inside the bar cannot be
+    written, so it is written at the bar's START -- what the flag OFF does -- and marked (blue), never at the next bar."""
+    mid = (getattr(run, "clef_mid_bar", None) or {}).get(i)
+    if not mid:
+        return False
+    left = set(mid[1])
+    return not any(_event_marks(ev) & left for ev in _events(run.cells.get(i)))
 
 
 @dataclass
@@ -4698,7 +4720,7 @@ def _tie_end_unsure(rec: Record, start: str, stop: str) -> List[Dict[str, Any]]:
         if v is not None and (v.get("outcome") != "decided" or v.get("value") is None):
             out.append({"end": end, "why": "far_head_ledger_unread"})
             continue
-        rows = rec.obs(Q.NOTEHEAD_STAFF_POSITION, end)
+        rows = rec.obs(_place_q(), end)
         if rows:
             c = _hhp.contested_position(rows[-1].get("detail"), rows[-1].get("value"))
             if c is not None:
@@ -4718,7 +4740,7 @@ def _head_place_refusals(rec: Record) -> Dict[str, Dict[str, Any]]:
     if idx is None:
         idx = {}
         for a in rec.abstentions or ():
-            if a.get("quantity") == Q.NOTEHEAD_STAFF_POSITION and a.get("reason") == "head_place_no_reading":
+            if a.get("quantity") == _place_q() and a.get("reason") == "head_place_no_reading":
                 idx[str(a.get("subject"))] = a.get("detail") or {}
         rec.__dict__["_head_place_refusals"] = idx
     return idx
@@ -7861,7 +7883,11 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                     include_divisions=first)
                 if condensed:
                     attrs = _insert_transpose(attrs, "      ")
-                if clef_here != prev["clef"] and header_clef_guessed_at(run, i) and "<clef>" in attrs:
+                if clef_here != prev["clef"] and clef_mid_at_bar_start(run, i) and "<clef>" in attrs:
+                    # ROADMAP 2.593 r10: a mid-bar clef whose place among the bar's marks cannot be written: at the bar's start, in blue
+                    attrs = attrs.replace("<clef>", f'<clef color="{GUESS_COLOR}">', 1)
+                    counters["clefs_written_at_bar_start_not_their_ink"] += 1
+                elif clef_here != prev["clef"] and header_clef_guessed_at(run, i) and "<clef>" in attrs:
                     # ROADMAP 2.481: a clef no mark supports is written as chosen, in blue
                     attrs = attrs.replace("<clef>", f'<clef color="{GUESS_COLOR}">', 1)
                     counters["clefs_guessed_written"] += 1

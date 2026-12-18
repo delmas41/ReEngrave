@@ -84,6 +84,28 @@ def enabled() -> bool:
     return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
+#: ROADMAP 2.593 r10 -- THE SEAM. Which readers take a head's place from its ink. As a musician says it: the ink decides the head's line or
+#: space for its PITCH and for the tie or slur that follows the pitch -- the eight rounds measured those; every other reader of the place
+#: (the dot's owner, the whole rest, the accidental's owner, the stem, the chord's seconds, the ledger count, the clef carry) reads it exactly
+#: as it does with the flag OFF until a round of its own measures it by ink. A reader of `Q.NOTEHEAD_STAFF_POSITION_INK` must be named here
+#: (`tools/omr/tests/test_head_place_seam_2593.py` fails on any other).
+INK_READERS = (
+    "consequences.restate_pitch",                  # the pitch: step -> pitch, the guessed head's candidates
+    "consequences._stacked_upper_verdict",         # (part of restate_pitch: the candidates of a head two readings fit)
+    "export._tie_end_unsure",                      # a tie end whose head place is unsure
+    "export._head_place_refusals",                 # the head whose ink gave no reading: its pitch is unread
+    "ownership._local_position", "ownership._head_step", "ownership._guessed_steps", "ownership._position_detail",
+    "ownership._tall_end_step", "ownership._head_extent",  # the tie/slur kind: same step at both ends (`adjudicate_arc_kind`, `_page_binding`)
+    "ownership.adjudicate_arc_kind",
+)
+
+
+def place_q() -> str:
+    """The quantity an INK_READERS reader takes the place from: the ink's with the flag ON, else the one place there is."""
+    from .record import Q
+    return Q.NOTEHEAD_STAFF_POSITION_INK if enabled() else Q.NOTEHEAD_STAFF_POSITION
+
+
 #: ROADMAP 2.593 r7 (built OFF; ADJUDICATE `ownership._bind_page_arc` + EXPORT `export.arc_follows_guess_of`): an arc bound at both ends to two
 #: notes, one of whose places is GUESSED (blue), where the guessed note's candidates do not all give one kind. As a musician says it: the tie or
 #: slur the written (blue) note implies is written too, in blue at both notes, carrying the other kind -- a guess that follows a guess, never plain.

@@ -1238,12 +1238,6 @@ def _dots_boxed_as_heads(ev: Evidence, cell, mine, head_box, heads, space,
     pos = {r.subject.to_key(): r.value for r in ev.rows(
         Q.NOTEHEAD_STAFF_POSITION, scope=Scope.SELF_AND_DESCENDANTS,
         subject=cell)}
-    # ROADMAP 2.593 r5 (flag `OMR_HEAD_PLACE_FROM_INK`): a dot-sized box no head reading fits has no head position; its own ink's place, read
-    # as a dot's (`head_place_ink.dot_place`), is its height here -- never the box centre
-    for a_ in ev.refusals(Q.NOTEHEAD_STAFF_POSITION, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
-        dpos = (a_.detail or {}).get("dot_ink_position")
-        if dpos is not None:
-            pos.setdefault(a_.subject.to_key(), float(dpos))
     # the dot-class boxes of the cell: a mark on the SAME ink as one of them is
     # that dot boxed twice (Brahms p0 `0/0/6/1/18` under dot `/19`), and the
     # dot box's own role verdict speaks for it -- one source counts once
@@ -10110,8 +10104,6 @@ WHOLE_REST_LOCAL_HANG_ENV = "OMR_WHOLE_REST_HANGS_FROM_LOCAL_LINE"
 _FIVE_LINES = (0.0, 2.0, 4.0, 6.0, 8.0)
 #: position-row detail keys that say the position is of the box's centre and nothing else
 _PLAIN_POSITION_KEYS = {"residual", "rounded"}
-#: the keys `gather` adds to a head's position row when `OMR_HEAD_PLACE_FROM_INK` reads it from the head's ink (2.593)
-_HEAD_PLACE_INK_KEYS = {"head_place_from_ink", "head_place_candidates", "head_place_bound", "detector_position_float"}
 #: the one page stroke in the box lies at least this far inside it (Sean's three rests 0.89-0.96; the beamed eighth 0.65 with its stem stroke beside it)
 WHOLE_REST_ALONE_SHARE_MIN = 0.85
 
@@ -10141,18 +10133,10 @@ def _hangs_from_local_line(ev: Evidence, page_box, spacing: float) -> Tuple[bool
     if not rows:
         return False, {"local_hang": "no_local_position"}
     r = rows[-1]
-    rd = r.detail or {}
-    extra = set(rd.keys()) - _PLAIN_POSITION_KEYS
-    box_p = None
-    if extra and extra <= _HEAD_PLACE_INK_KEYS and rd.get("detector_position_float") is not None:
-        # ROADMAP 2.593 r9 (`OMR_HEAD_PLACE_FROM_INK`): the row's value is the step a HEAD's ink reads; this test asks whether the block is a
-        # whole rest hanging from a line, measured from the block's own top and bottom edges, so it starts from the same position the OFF
-        # arm reads (the box centre, kept on the row) -- a head reading never stops a rest being read as a rest (Litolff p6 Fl. 88, p6 Ob. 101)
-        box_p = rd.get("detector_position_float")
-    elif extra:
+    if set((r.detail or {}).keys()) - _PLAIN_POSITION_KEYS:
         return False, {"local_hang": "position_not_of_the_box_centre"}
     try:
-        p = float(r.value if box_p is None else box_p)
+        p = float(r.value)
         half_px = float(spacing) / 2.0
         h_px = float(page_box[3]) - float(page_box[1])
         w_sp = (float(page_box[2]) - float(page_box[0])) / float(spacing)

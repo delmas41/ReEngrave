@@ -2038,6 +2038,17 @@ def gather_second_hollow(log: Log, cells: Sequence[Any],
 def gather_notehead_positions(log: Log, cells: Sequence[Any],
                               local: Dict[int, Tuple[int, int]],
                               detections: Dict[str, List[Any]], pws: Any = None) -> None:
+    """Files `Q.NOTEHEAD_STAFF_POSITION` for every head (see `_notehead_positions`). ROADMAP 2.593 r10 (flag `OMR_HEAD_PLACE_FROM_INK`):
+    with the flag ON the head's place read from its ink is filed BESIDE it as `Q.NOTEHEAD_STAFF_POSITION_INK` (read only by
+    `head_place_ink.INK_READERS`: the pitch and the tie/slur kind), and `Q.NOTEHEAD_STAFF_POSITION` is filed exactly as with the flag OFF."""
+    from . import head_place_ink as _hpi
+    if _hpi.enabled():
+        _notehead_positions(log, cells, local, detections, pws, place_on=True, q_pos=Q.NOTEHEAD_STAFF_POSITION_INK, file_other=False)
+    _notehead_positions(log, cells, local, detections, pws, place_on=False, q_pos=Q.NOTEHEAD_STAFF_POSITION, file_other=True)
+
+
+def _notehead_positions(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]],
+                        pws: Any, place_on: bool, q_pos: str, file_other: bool) -> None:
     """The notehead's fractional STAFF POSITION -- clef-free, and kept.
 
     ⚠️ THIS IS THE THESIS OF THE WHOLE ARCHITECTURE IN ONE FUNCTION.
@@ -2072,7 +2083,6 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
     # written GUESSED by `restate_pitch`); where none fits, the position ABSTAINS (`head_place_no_reading`, the head unread). With the flag
     # ON no in-staff position row comes from the box centre.
     from . import head_place_ink as _hpi
-    place_on = _hpi.enabled()
     page_binary = getattr(getattr(pws, "page", None), "binary", None) if (ink_pos_on or far_guess_on or hole_on or stacked_on or place_on) else None
     page_ink = (page_binary == 0) if (place_on and page_binary is not None and getattr(page_binary, "ndim", 0) == 2) else None
     # 2.593 r3: the arcs' traced runs, claimed before this reader -- set aside where a claim holds a run of the column's ink whole
@@ -2095,7 +2105,7 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
             continue
         grid = _cell_grid(c)
         if grid is None:
-            log.abstain(sub, Q.NOTEHEAD_STAFF_POSITION,
+            log.abstain(sub, q_pos,
                         reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                         reason=ABSTAIN.NO_STAFF_GEOMETRY)
             # ⚠️ A ONE-LINE PERCUSSION CELL HAS NO POSITION AND STILL HAS A
@@ -2104,7 +2114,9 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
             # deriving the unit from the GAPS between rows gets nothing from
             # one row and falls back to a constant written for another frame.
             one_line = getattr(c, "staff_line_spacing_canonical", None)
-            if one_line:
+            if not file_other:
+                pass
+            elif one_line:
                 log.observe(sub, Q.CELL_STAFF_SPACE, float(one_line),
                             reader=READERS.GEOMETRY,
                             frame=frame_cell(sub.cell), lines=1)
@@ -2121,7 +2133,8 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
         # distance" had nothing to ask with -- and `adjudicate_duration`'s dot
         # window, expressed in staff spaces since 2026-09-01, could not be
         # evaluated at all. It is not a constant: see `Q.CELL_STAFF_SPACE`.
-        log.observe(sub, Q.CELL_STAFF_SPACE, float(half_step) * 2.0,
+        if file_other:
+            log.observe(sub, Q.CELL_STAFF_SPACE, float(half_step) * 2.0,
                     reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                     half_step=float(half_step), lines=len(
                         list(getattr(c, "staff_line_ys_canonical", None) or [])))
@@ -2142,7 +2155,7 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                 if stacked_on:
                     held[gi] = (g, pos_float, extra_p)
                     continue
-                log.observe(g, Q.NOTEHEAD_STAFF_POSITION, pos_float, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
+                log.observe(g, q_pos, pos_float, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                             residual=0.0, rounded=int(got["step"]), **extra_p)
                 continue
             if got is not None and (len(got.get("candidates") or ()) >= 2 or (got.get("bound") and got.get("candidates"))):
@@ -2158,7 +2171,7 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                 if stacked_on:
                     held[gi] = (g, pos_float, extra_c)
                     continue
-                log.observe(g, Q.NOTEHEAD_STAFF_POSITION, pos_float, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
+                log.observe(g, q_pos, pos_float, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                             residual=0.0, rounded=first, **extra_c)
                 continue
             if got is None and place_on and -1.5 < box_pos < 9.5:
@@ -2169,7 +2182,7 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                 # 2.593 r2: no reading of the ink fits (or one fits and another is unsure): the position is NOT read -- never the box centre.
                 # The abstention says how close it came (the best reading's signed margin, and every reading the ink did not rule out).
                 ab_extra = {"dot_ink_position": got["dot_ink_position"]} if got.get("dot_ink_position") is not None else {}
-                log.abstain(g, Q.NOTEHEAD_STAFF_POSITION, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
+                log.abstain(g, q_pos, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                             reason=ABSTAIN.HEAD_PLACE_NO_READING, head_place_margin=got.get("margin"),
                             detector_position_float=round(float(box_pos), 3), **ab_extra)
                 continue
@@ -2249,13 +2262,13 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                 # ROADMAP 2.516 round 4: the pair rule needs both heads of a stack decided before either is filed
                 held[gi] = (g, pos_float, extra)
                 continue
-            log.observe(g, Q.NOTEHEAD_STAFF_POSITION, pos_float,
+            log.observe(g, q_pos, pos_float,
                         reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                         residual=abs(pos_float - round(pos_float)),
                         rounded=int(round(pos_float)), **extra)
         if stacked_on:
             for _gi, (g, pos_float, extra) in sorted(_stacked_pair_resolve(held).items()):
-                log.observe(g, Q.NOTEHEAD_STAFF_POSITION, pos_float,
+                log.observe(g, q_pos, pos_float,
                             reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                             residual=abs(pos_float - round(pos_float)),
                             rounded=int(round(pos_float)), **extra)

@@ -402,6 +402,11 @@ class Q(_Vocab):
     LEDGER_OWNER_DENSITY = "ledger_owner_density"
     GLYPH_LADDER = "glyph_ladder"            # ledger rung completeness
     NOTEHEAD_STAFF_POSITION = "notehead_staff_position"   # pos_float, CLEF-FREE
+    #: ROADMAP 2.593 r10 (flag `OMR_HEAD_PLACE_FROM_INK`, built OFF): the head's place READ FROM ITS OWN INK, in `NOTEHEAD_STAFF_POSITION`'s
+    #: unit, filed beside it (never over it). Read only by the readers that eight rounds measured -- the pitch and the tie/slur kind that
+    #: follows it (`head_place_ink.INK_READERS`, via `head_place_ink.place_q()`); every other reader keeps `NOTEHEAD_STAFF_POSITION`, which
+    #: with the flag ON is filed exactly as with it OFF.
+    NOTEHEAD_STAFF_POSITION_INK = "notehead_staff_position_ink"
     #: ROADMAP 2.56. A head OUTSIDE its staff's first space, read from its own
     #: printed LEDGERS (`tools/omr/annotate/far_head_reader.py`: round 8 + the
     #: exclusion rules + the template-sized head box, Sean's accepted arm E3).
@@ -2635,6 +2640,7 @@ CLAIMS: "dict[str, str]" = {
 
     # ── the family POSITION facts: rulers on their own ink ─────────────────
     "NOTEHEAD_STAFF_POSITION": CLAIM.MEASUREMENT,
+    "NOTEHEAD_STAFF_POSITION_INK": CLAIM.MEASUREMENT,
     #: ROADMAP 2.56: a position COUNTED OFF PRINTED LEDGERS -- the ledgers
     #: found, kept or refused, and the line-or-space call are all
     #: interpretations of the ink, so unlike the geometry row it is not a
