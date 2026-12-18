@@ -30,6 +30,13 @@ for v in d["verdicts"]:
             r = byid.get(u)
             if r and r["subject"] != v["subject"] and r["subject"] in boxes and boxes[r["subject"]]["value"][0] in ("augmentationDot",) or (r and r["subject"] != v["subject"] and r["subject"] in boxes and boxes[r["subject"]]["value"][0].startswith("notehead")):
                 took.setdefault(r["subject"], v["subject"])
+also = defaultdict(list)     # the dot box's OWN subject read as another mark by a box-level verdict
+for v in d["verdicts"]:
+    if v["outcome"] != "decided": continue
+    if (v["quantity"] == "notehead_is_an_eighth_rest" and v["value"] is True) or (v["quantity"] in ("rest_is_not_a_rest", "arc_is_not_an_arc", "accidental_is_not_an_accidental", "articulation_is_not_an_articulation") and v["value"] is False):
+        also[v["subject"]].append(v["quantity"].replace("_is_not_a", "").replace("notehead_is_an_eighth_rest", "eighth_rest") + ":" + str(v["reason"]))
+    if v["quantity"] == "notehead_is_not_a_notehead" and v["value"] is True and str(v["reason"]).startswith("claimed_by"):
+        also[v["subject"]].append("refused_as_head:" + str(v["reason"]))      # the refusal itself names the mark that holds the ink
 out = []
 SKIP = ("staff", "ledgerLine", "augmentationDot", "barline")
 for ds, head in took.items():
@@ -58,7 +65,7 @@ for ds, head in took.items():
         bb = r["detail"]["bbox_page_px"]
         if bb[0] <= cx <= bb[2] and bb[1] <= cy <= bb[3]:
             over.append(cls)
-    out.append(dict(dot=ds, head=head, page=pg, box=b, n_strokes=len(mine), claim_owners=sorted(set(owners)), box_over=over, cls=boxes[ds]["value"][0]))
+    out.append(dict(dot=ds, head=head, page=pg, box=b, n_strokes=len(mine), claim_owners=sorted(set(owners)), box_over=over, also_read=also.get(ds, []), cls=boxes[ds]["value"][0]))
 json.dump(out, open(sys.argv[2], "w"))
 print(len(out), "attached dots;", sum(1 for x in out if [c for c in x["claim_owners"]]), "with a claim row on their ink;", Counter(o_ for x in out for o_ in set(a for a, _ in x["claim_owners"])).most_common(),
-      "| box_over:", Counter(c for x in out for c in set(x["box_over"])).most_common())
+      "| also_read_by_a_box_verdict:", Counter(a.split(":")[0] for x in out for a in x["also_read"]).most_common(), "| box_over:", Counter(c for x in out for c in set(x["box_over"])).most_common())
