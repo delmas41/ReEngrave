@@ -173,7 +173,7 @@ LETTER_BETWEEN_MIN_SP = 0.25
 LETTER_SLIT_MAX_SP = 0.1
 
 
-#: ROADMAP 2.599 (flag `OMR_ACCIDENTAL_FILLED_NATURAL`, default OFF) -- A NATURAL FILLED IN TO ONE BLOCK. THE RULE, as a musician says it: a natural is two
+#: ROADMAP 2.599 (flag `OMR_ACCIDENTAL_FILLED_NATURAL`, default ON from 2026-12-18) -- A NATURAL FILLED IN TO ONE BLOCK. THE RULE, as a musician says it: a natural is two
 #: uprights, the left one standing higher and the right one hanging lower, joined by two bars. Where the print has filled the little window between them, the
 #: natural is one narrow black block about a natural tall, its left upright sticking up out of the block's top and its right upright hanging down out of its
 #: bottom. It stands just left of a notehead, at that head's own line or space, in the same bar, on the same staff. It is read from its own ink: its height
@@ -209,8 +209,8 @@ FILLED_BAR_MAX_FRAC = 1.6
 
 
 def filled_natural_enabled() -> bool:
-    """`OMR_ACCIDENTAL_FILLED_NATURAL` (ROADMAP 2.599), default OFF; "1"/"true"/"yes"/"on" turns it on. Needs the 2.285 reader on."""
-    return os.environ.get(FILLED_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_ACCIDENTAL_FILLED_NATURAL` (ROADMAP 2.599), default ON (landed 2026-12-18); "0"/"false"/"no"/"off" turns it off. Needs the 2.285 reader on."""
+    return os.environ.get(FILLED_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def letter_sharp_enabled() -> bool:

@@ -1,4 +1,4 @@
-"""ROADMAP 2.599 (switch `OMR_ACCIDENTAL_FILLED_NATURAL`, default OFF; `staged/page_accidental_ink.filled_naturals`). Sean 2026-12-17: a natural is a
+"""ROADMAP 2.599 (switch `OMR_ACCIDENTAL_FILLED_NATURAL`, default ON; `staged/page_accidental_ink.filled_naturals`). Sean 2026-12-17: a natural is a
 squared box with ink standing up on its left and hanging down on its right; its window may be open or filled; it is never rounded like a notehead. Read
 where no reader has it and given to the note it stands before, at its own height. The cases here are filled in (the stroke map cuts the block into a top
 stub, a body and a bottom stub); round 2 found no open-window natural on the six pages that this rule reads and no reader has.
@@ -55,15 +55,16 @@ def head_near(heads, box, tol=2.0):
     return [h for h in heads if all(abs(a - b) <= tol for a, b in zip(h.box, box))]
 
 
-def test_switch_default_off():
+def test_switch_default_on():
     os.environ.pop(PAI.FILLED_ENV, None)
-    assert PAI.filled_natural_enabled() is False
+    assert PAI.filled_natural_enabled() is True
     try:
         for v in ("1", "true", "on"):
             os.environ[PAI.FILLED_ENV] = v
             assert PAI.filled_natural_enabled() is True
-        os.environ[PAI.FILLED_ENV] = "0"
-        assert PAI.filled_natural_enabled() is False
+        for v in ("0", "false", "no", "off"):
+            os.environ[PAI.FILLED_ENV] = v
+            assert PAI.filled_natural_enabled() is False
     finally:
         os.environ.pop(PAI.FILLED_ENV, None)
 
