@@ -18,7 +18,7 @@ ROWS = json.loads(pathlib.Path(__file__).with_name("data_word_near_miss_2_588r2.
 
 
 def _guesses(flag):
-    with mock.patch.dict(os.environ, {WN.NEAR_MISS_ENV: flag}):
+    with mock.patch.dict(os.environ, {WN.NEAR_MISS_ENV: flag, WN.ECHO_ENV: "0"}):   # this file tests the near-miss switch alone; the echo has its own test file
         log = Log()
         for r in ROWS:
             sub = R.Subject.from_key(r["subject"]); d = dict(r.get("detail") or {})

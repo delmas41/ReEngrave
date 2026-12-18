@@ -18137,6 +18137,9 @@ def _word_ink_echoes(pws: Any, page_dict: Dict[str, Any], cand: Any, d: Any, key
     own lines and bar spans. Recorded for every READ word (2.588 r3c: the 2.303 copy of a tempo word is confirmed by the same ink); the
     echo itself never writes a tempo word, a part name or a reading that carries a dynamic (`text._ink_echo_words`)."""
     from .. import direction_text as DT
+    rgb = getattr(getattr(pws, "page", None), "rgb", None)       # the form of `gather_page_ink_marks` (`gather_far_head_ledger_positions`): a page with no raster has no ink to read
+    if rgb is None or getattr(rgb, "ndim", 0) < 2:
+        return []
     if "ink" not in state:
         page = pws.page
         state["ink"] = DT._page_ink(page) > 0

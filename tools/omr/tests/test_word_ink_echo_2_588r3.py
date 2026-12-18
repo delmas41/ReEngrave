@@ -61,6 +61,13 @@ class T(unittest.TestCase):
         e = {x["staff_on_page"]: x["score"] for x in WN.ink_echoes(INK, STAVES, bar, 4)}
         self.assertTrue(all(v < WN.ECHO_MIN for v in e.values()), e)
 
+    def test_a_page_with_no_raster_has_no_echo(self):
+        from types import SimpleNamespace
+        from tools.omr.staged import gather as G
+        with mock.patch.dict(os.environ, {WN.ECHO_ENV: "1"}):
+            pws = SimpleNamespace(page=SimpleNamespace(page_index=0), staves=[])
+            self.assertEqual(G._word_ink_echoes(pws, {}, SimpleNamespace(bbox_page=[0, 0, 1, 1], staff_index=0), None, {}, 0, {}), [])
+
     def test_flag_is_on_by_default(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop(WN.ECHO_ENV, None)
