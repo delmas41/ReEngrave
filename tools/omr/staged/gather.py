@@ -18141,10 +18141,9 @@ def _word_ink_echoes(pws: Any, page_dict: Dict[str, Any], cand: Any, d: Any, key
     if "ink" not in state:
         page = pws.page
         state["ink"] = DT._page_ink(page) > 0
-        state["rows"] = _word_near_miss.staff_line_rows(state["ink"].shape[0], pws.staves)
         state["sd"] = DT._staff_dicts(page_dict)
     out = []
-    for e in _word_near_miss.ink_echoes(state["ink"], state["rows"], pws.staves, cand.bbox_page, int(cand.staff_index)):
+    for e in _word_near_miss.ink_echoes(state["ink"], pws.staves, cand.bbox_page, int(cand.staff_index)):
         key = key_of_page_staff.get(int(e["page_staff_index"]))
         sd = state["sd"].get(int(e["page_staff_index"]))
         m = DT._measure_at(DT._measure_spans(sd), int(e["box"][0])) if sd else None

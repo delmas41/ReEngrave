@@ -59,8 +59,8 @@ def edits(a: str, b: str) -> int:
 # letters must be there), NEVER over other ink (a beam, a head, another word: the read word must explain what stands there), never
 # where two different read words fit, never on a staff that already READ a word at that place, never a tempo word or a part name
 # (each staff prints its own), never from a reading that carries a dynamic (`p cresc.`: the `p` is the dynamics reader's).
-# Staff lines are not letters: the rows of every staff line are left out on both sides before the two are compared (Brahms `arco`
-# printed across a staff's top line).
+# Staff lines are not letters: the rows a line runs through (read from the ink there) are left out on both sides before the two are
+# compared (Brahms `arco` printed across a staff's top line).
 # WHERE EACH VALUE IS READ: the place -- the ink (the best match of the read word's own ink, searched near the same x and at the same
 # height against the target staff's own lines as the read word stands against its own); what it says -- the read word's OCR (a
 # different staff's ink, its own reading); which staff -- the target staff's own lines (the word stands to them as the read word stands to
@@ -78,42 +78,42 @@ ECHO_X_SLACK_SPACES = 3.0
 ECHO_DY_SPACES = 1.5
 #: a template needs at least this much ink (px) once the staff-line rows are left out
 ECHO_MIN_INK_PX = 60
+#: a row of ink this much of the strip's width is a line running through (a staff line, a beam), not a letter
+ECHO_LINE_ROW_SHARE = 0.5
 
 
 def echo_enabled() -> bool:
     return os.environ.get(ECHO_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
 
 
-def staff_line_rows(height: int, staves: Sequence[Any]) -> "Any":
-    """A boolean row mask of every staff line on the page (its measured thickness, else 0.12 space each side, plus its wander)."""
+def _line_rows(strip: "Any") -> "Any":
+    """The rows of a strip of ink that a staff line (or anything as long) runs through: ink across at least `ECHO_LINE_ROW_SHARE` of the
+    strip's width, one row grown each side. Read from the ink where the word stands, never from the staff model's nominal rows."""
     import numpy as np
-    m = np.zeros(int(height), bool)
-    for st in staves:
-        ys = list(getattr(st, "line_ys", ()) or ())
-        if len(ys) < 2:
-            continue
-        sp = float(st.line_spacing_px)
-        th = list(getattr(st, "line_thickness_px", None) or [])
-        wander = float(getattr(st, "line_wander_px", None) or 0.0)
-        for i, y in enumerate(ys):
-            half = (th[i] / 2.0 if i < len(th) and th[i] else 0.12 * sp) + min(wander, 0.25 * sp) + 1.0
-            m[max(0, int(y - half)): max(0, int(y + half) + 1)] = True
-    return m
+    from scipy import ndimage
+    if strip.size == 0:
+        return np.zeros(strip.shape[0], bool)
+    rows = strip.mean(axis=1) >= ECHO_LINE_ROW_SHARE
+    return ndimage.binary_dilation(rows, iterations=1) if rows.any() else rows
 
 
-def _likeness(T: "Any", region: "Any") -> Optional[Tuple[float, float, float, int, int]]:
-    """Best place of template T in region: (score, recall, precision, dy, dx); score = min(recall, precision).
-    recall: share of T's ink found there (1 px tolerance); precision: share of the ink there, under T's footprint, that T explains."""
+def _likeness(T: "Any", region: "Any", free: "Any") -> Optional[Tuple[float, float, float, int, int]]:
+    """Best place of template T (line rows already left out) in `region` (line rows left out; `free` = its rows no line runs through):
+    (score, recall, precision, dy, dx); score = min(recall, precision). recall: share of T's ink found there (1 px tolerance), counted
+    only over T's pixels that land on rows free of lines; precision: share of the ink there, under T's footprint, that T explains."""
     import numpy as np
     from scipy import ndimage, signal
     if region.shape[0] < T.shape[0] or region.shape[1] < T.shape[1] or not T.any():
         return None
-    Tf = T.astype(float)
-    Td = ndimage.binary_dilation(T, iterations=1).astype(float)
+    Tf = T[::-1, ::-1].astype(float)
+    Td = ndimage.binary_dilation(T, iterations=1)[::-1, ::-1].astype(float)
     Rf = region.astype(float)
     Rd = ndimage.binary_dilation(region, iterations=1).astype(float)
-    rec = signal.fftconvolve(Rd, Tf[::-1, ::-1], mode="valid") / Tf.sum()
-    num = signal.fftconvolve(Rf, Td[::-1, ::-1], mode="valid")
+    F = np.repeat(free[:, None], region.shape[1], axis=1).astype(float)
+    hit = signal.fftconvolve(Rd, Tf, mode="valid")
+    seen = signal.fftconvolve(F, Tf, mode="valid")
+    rec = np.where(seen >= 0.5 * float(T.sum()), hit / np.maximum(seen, 1e-9), 0.0)     # most of the word on line rows: cannot tell
+    num = signal.fftconvolve(Rf, Td, mode="valid")
     den = signal.fftconvolve(Rf, np.ones_like(Tf), mode="valid")
     prec = np.where(den > 0.5, num / np.maximum(den, 1e-9), 0.0)
     sc = np.minimum(rec, prec)
@@ -121,10 +121,12 @@ def _likeness(T: "Any", region: "Any") -> Optional[Tuple[float, float, float, in
     return float(sc[iy, ix]), float(rec[iy, ix]), float(prec[iy, ix]), int(iy), int(ix)
 
 
-def ink_echoes(ink: "Any", line_rows: "Any", staves: Sequence[Any], box: Sequence[float], staff_index: int) -> List[Dict[str, Any]]:
+def ink_echoes(ink: "Any", staves: Sequence[Any], box: Sequence[float], staff_index: int) -> List[Dict[str, Any]]:
     """Where the READ word in `box` (page px, corners), filed to page staff `staff_index`, stands again on the other staves of its system.
-    `ink` is the page's ink (bool), `line_rows` `staff_line_rows`. One best place per other staff, score >= ECHO_RECORD_FLOOR:
-    `{page_staff_index, box, score, recall, precision}`. Empty for a word inside its staff (between the lines)."""
+    `ink` is the page's ink (bool). One best place per other staff, score >= ECHO_RECORD_FLOOR: `{page_staff_index, box, score, recall,
+    precision}`. Empty for a word inside its staff (between the lines). The place is searched near the same x and at the same height
+    against each staff's own lines as the read word stands against its own; the rows a line runs through are left out on both sides."""
+    import numpy as np
     by = {int(s.staff_index): s for s in staves}
     W = by.get(int(staff_index))
     if W is None or len(getattr(W, "line_ys", ()) or ()) < 2:
@@ -141,8 +143,9 @@ def ink_echoes(ink: "Any", line_rows: "Any", staves: Sequence[Any], box: Sequenc
         ref, off = "above", y0 - W.top_y
     else:
         return []
-    inkm = ink & ~line_rows[:, None]
-    T = inkm[y0:y1, x0:x1]
+    wsl = int(round(ECHO_X_SLACK_SPACES * float(W.line_spacing_px)))
+    lt = _line_rows(ink[y0:y1, max(0, x0 - wsl):min(Wd, x1 + wsl)])
+    T = ink[y0:y1, x0:x1] & ~lt[:, None]
     if int(T.sum()) < ECHO_MIN_INK_PX:
         return []
     out = []
@@ -155,7 +158,9 @@ def ink_echoes(ink: "Any", line_rows: "Any", staves: Sequence[Any], box: Sequenc
         slack, dy = int(round(ECHO_X_SLACK_SPACES * sp)), int(round(ECHO_DY_SPACES * sp))
         rx0, rx1 = max(0, x0 - slack), min(Wd, x1 + slack)
         ry0, ry1 = max(0, ty - dy), min(H, ty + (y1 - y0) + dy)
-        b = _likeness(T, inkm[ry0:ry1, rx0:rx1])
+        R = ink[ry0:ry1, rx0:rx1]
+        lr = _line_rows(R)
+        b = _likeness(T, R & ~lr[:, None], ~lr)
         if b is None or b[0] < ECHO_RECORD_FLOOR:
             continue
         sc, rc, pr, iy, ix = b

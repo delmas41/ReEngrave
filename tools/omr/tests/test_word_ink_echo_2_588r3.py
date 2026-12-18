@@ -17,12 +17,11 @@ OX, OY = D["origin"]
 INK = np.unpackbits(np.frombuffer(base64.b64decode(D["bits"]), np.uint8))[: D["shape"][0] * D["shape"][1]].reshape(D["shape"]).astype(bool)
 STAVES = [Staff(page_index=6, staff_index=s["staff"], line_ys=[y - OY for y in s["line_ys"]], x_start=0, x_end=INK.shape[1], system_index=1)
           for s in D["staves"] if s["staff"] >= 4]
-ROWS = WN.staff_line_rows(INK.shape[0], STAVES)
 HORN_CRESC = [1955 - OX, 2699 - OY, 2053 - OX, 2722 - OY]       # the Horn's READ `Crésc.` (gather box, page px), bar 166
 
 
 def _echo():
-    return {e["page_staff_index"]: e["score"] for e in WN.ink_echoes(INK, ROWS, STAVES, HORN_CRESC, 4)}
+    return {e["page_staff_index"]: e["score"] for e in WN.ink_echoes(INK, STAVES, HORN_CRESC, 4)}
 
 
 class T(unittest.TestCase):
@@ -44,14 +43,14 @@ class T(unittest.TestCase):
         blank[:, :] = INK
         y0, y1 = STAVES[-1].bottom_y + 5, STAVES[-1].bottom_y + 80
         blank[y0:y1, :] = False                                              # erase under the Contrabass
-        e = {x["page_staff_index"]: x["score"] for x in WN.ink_echoes(blank, ROWS, STAVES, HORN_CRESC, 4)}
+        e = {x["page_staff_index"]: x["score"] for x in WN.ink_echoes(blank, STAVES, HORN_CRESC, 4)}
         self.assertLess(e.get(11, 0.0), WN.ECHO_MIN)
 
     def test_solid_ink_is_never_a_word(self):
         solid = INK.copy()
         y0 = STAVES[-1].bottom_y + 5
         solid[y0:y0 + 80, :] = True                                          # a black block under the Contrabass (a beam, a smear)
-        e = {x["page_staff_index"]: x["score"] for x in WN.ink_echoes(solid, ROWS, STAVES, HORN_CRESC, 4)}
+        e = {x["page_staff_index"]: x["score"] for x in WN.ink_echoes(solid, STAVES, HORN_CRESC, 4)}
         self.assertLess(e.get(11, 0.0), WN.ECHO_MIN)
 
     def test_flag_is_off_by_default(self):
