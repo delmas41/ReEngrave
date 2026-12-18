@@ -2400,7 +2400,7 @@
     ]
    },
    "events": "D5/2",
-   "marks": "fermata@0",
+   "marks": "fermata@0 ten.@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2417,7 +2417,7 @@
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
     "sheets": "batch-02 df4f646a5",
     "n": 69,
-    "said": "good"
+    "said": "good. Then, on the print crop of bar 252 (the ten. between the timpani and the violins): Ten for the violins"
    }
   },
   {
