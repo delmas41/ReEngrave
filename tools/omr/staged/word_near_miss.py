@@ -123,7 +123,7 @@ def echo_all_words_enabled() -> bool:
 
 #: words only a STRING staff prints (Sean 2026-12-12: "Pizz can only belong to strings - never a timp"), by their first letters (folded):
 #: pizz., a pizz., arco, col arco. The echo writes them only where the target staff's family is KNOWN to be strings.
-STRING_ONLY_WORD_STARTS = ("pizz", "apizz", "arco", "collarco")
+STRING_ONLY_WORD_STARTS = ("pizz", "apizz", "arco", "colarco", "collarco")
 
 
 def is_string_only_word(text: str) -> bool:

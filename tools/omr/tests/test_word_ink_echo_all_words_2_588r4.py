@@ -1,0 +1,148 @@
+"""ROADMAP 2.588 round 4 (flag OMR_WORD_INK_ECHO_ALL_WORDS, default OFF): the closer look across a system may write ANY playing word (Sean 2026-12-18
+"yes any word"), pizz. and arco only on a string staff (Sean 2026-12-12: "Pizz can only belong to strings - never a timp").
+
+REAL PIXELS (CLAUDE rule 7), Brahms p1 system 0, bar 11 (staves Timpani .. Cello), the ink as the word reader sees it (render < 180), each staff's own lines and the
+READ word rows and echoes from a saved gather (`data_word_ink_echo_all_words_2_588r4_brahms_p1.json`). Sean's bar truth (`data/hand-truth/bars/imslp317803/1.json`): bar 11
+prints `arco` and `espr.` on both Violins, Viola and Cello; NOTHING on Timpani (staff 8) or the winds. The Violin II's READ `espr` is the template; the echoes are
+recomputed here from the pixels (`word_near_miss.ink_echoes`), then the adjudicator `text._ink_echo_words` is asked, on a fake Evidence, for each staff.
+- (a) the Viola's `espr` (tile 1 of `out/print/2588-r3/same_word_up_and_down_the_system.key.json`, lost today): written with the switch ON, not OFF.
+- (b) a sibling's non-dynamic word, nothing printed on THIS staff: the Timpani and the winds get nothing; shown able to fail (the likeness floor lowered, they would).
+- (c) the string rule: a READ `arco` on a string staff found by ink on a staff that is not a string staff: nothing; with the never removed it is written."""
+from __future__ import annotations
+import base64, json, os, pathlib, unittest
+from types import SimpleNamespace as NS
+from unittest import mock
+import numpy as np
+from tools.omr.types import Staff
+from tools.omr.staged import word_near_miss as WN
+from tools.omr.staged import record as R
+from tools.omr.staged.record import Kind, Q, Subject
+from tools.omr.staged.adjudicators import text as TX
+
+D = json.loads(pathlib.Path(__file__).with_name("data_word_ink_echo_all_words_2_588r4_brahms_p1.json").read_text())
+OX, OY = D["origin"]
+INK = np.unpackbits(np.frombuffer(base64.b64decode(D["bits"]), np.uint8))[: D["shape"][0] * D["shape"][1]].reshape(D["shape"]).astype(bool)
+STAVES = [Staff(page_index=1, staff_index=s["page_staff_index"], line_ys=[y - OY for y in s["line_ys"]], x_start=0, x_end=INK.shape[1], system_index=0)
+          for s in D["staves"]]
+REC_OF = {s["page_staff_index"]: s["staff"] for s in D["staves"]}
+CELL = 3
+
+
+def _row(subject):
+    w = next(w for w in D["words"] if w["subject"] == subject)
+    return w
+
+
+def _echo_rows(subject_row, family_of=None):
+    """The READ word rows of the system, the chosen one carrying echoes recomputed from the pixels (bar 11 = cell 3)."""
+    rows = []
+    for w in D["words"]:
+        d = dict(w["detail"])
+        if w["subject"] == subject_row:
+            b = d["bbox_page_px"]
+            src_staff = int(w["subject"].split("/")[3])
+            page_idx = next(s["page_staff_index"] for s in D["staves"] if s["staff"] == src_staff)
+            box = [b[0] - OX, b[1] - OY, b[2] - OX, b[3] - OY]
+            d["ink_echoes"] = [dict(e, staff="staff/1/0/%d" % REC_OF[e["staff_on_page"]], cell=CELL,
+                                    box=[e["box"][0] + OX, e["box"][1] + OY, e["box"][2] + OX, e["box"][3] + OY])
+                               for e in WN.ink_echoes(INK, STAVES, box, page_idx)]
+        else:
+            d["ink_echoes"] = []
+        rows.append(NS(id=w["subject"], value=w["value"], detail=d, subject=Subject.from_key(w["subject"])))
+    return rows
+
+
+class FakeEv:
+    def __init__(self, staff, rows, families=None, glyphs=None):
+        self.subject = R.cell(1, 0, staff, CELL)
+        self._rows, self._fam = rows, dict(D["families"], **(families or {}))
+        self._glyphs = D["glyphs"] if glyphs is None else glyphs
+
+    def rows(self, q, scope=None, subject=None):
+        if q == Q.DIRECTION_WORD:
+            return self._rows
+        if q == Q.GLYPH_BOX:
+            return [NS(id=g["subject"], value=g["value"], detail={"bbox_page_px": g["bbox"]}, subject=Subject.from_key(g["subject"])) for g in self._glyphs]
+        return []
+
+    def verdict(self, q, subject=None):
+        if q == Q.INSTRUMENT and subject is not None:
+            f = self._fam.get(str(subject.staff))
+            return NS(value={"family": f[0], "name": f[1]}) if f else None
+        return None
+
+    def verdicts(self, q, scope=None, subject=None):
+        return []
+
+
+def _write(staff, subject_row, on, **kw):
+    ev = FakeEv(staff, _echo_rows(subject_row), **kw)
+    env = {WN.ALL_WORDS_ENV: "1" if on else "0"}
+    with mock.patch.dict(os.environ, env):
+        return TX._ink_echo_words(ev, "staff/1/0/%d" % staff, [])
+
+
+ESPR, ARCO = "glyph/1/0/10/3/90013", "glyph/1/0/11/3/90012"
+
+
+class T(unittest.TestCase):
+    def test_a_viola_espr_written_only_with_the_switch(self):
+        self.assertEqual(_write(11, ESPR, on=False), [])                       # today: lost
+        got = _write(11, ESPR, on=True)
+        self.assertEqual([g["text"] for g in got], ["espr"])
+        self.assertEqual(got[0]["rule"], "same_word_by_its_ink")
+        self.assertGreaterEqual(got[0]["witness"]["ink_score"], WN.ECHO_MIN)
+        self.assertEqual(got[0]["box"][:2], [3171, 3451])                      # the place the sheet's tile 1 shows
+
+    def test_b_nothing_printed_nothing_written(self):
+        for staff in (8,):                                                     # Timpani: no word in his bar 11 (the winds are above this crop)
+            self.assertEqual(_write(staff, ARCO, on=True), [], staff)
+            self.assertEqual(_write(staff, ESPR, on=True), [], staff)
+
+    def test_b_is_able_to_fail(self):
+        # with the likeness floor taken away the same pixels would write a word on staves that print none
+        with mock.patch.object(WN, "ECHO_MIN", 0.55):
+            wrote = [s for s in (8,) if _write(s, ARCO, on=True) or _write(s, ESPR, on=True)]
+        self.assertTrue(wrote, "the control cannot fail")
+
+    def test_c_arco_only_on_a_string_staff(self):
+        self.assertEqual([g["text"] for g in _write(9, ARCO, on=True)], ["arco"])           # Violin: a string staff
+        for fam in (["percussion", "Timpani"], ["woodwind", "Flute"], ["brass", "Horn"], None):
+            ev_fam = {"9": fam} if fam else {"9": [None, None]}
+            self.assertEqual(_write(9, ARCO, on=True, families=ev_fam), [], fam)             # never on a staff not KNOWN to be strings
+
+    def test_c_is_able_to_fail(self):
+        # two witnesses refuse arco on a staff known to be another family: the terms library (`_held_back`) and the echo's own string rule;
+        # a staff whose family is UNKNOWN is refused by the string rule alone. Each is removed in turn and the word is written.
+        unknown = {"9": [None, None]}
+        with mock.patch.object(WN, "is_string_only_word", lambda t: False):
+            self.assertEqual([g["text"] for g in _write(9, ARCO, on=True, families=unknown)], ["arco"])
+        with mock.patch.object(WN, "is_string_only_word", lambda t: False), mock.patch.object(TX, "_held_back", lambda ev, w: None):
+            self.assertEqual([g["text"] for g in _write(9, ARCO, on=True, families={"9": ["percussion", "Timpani"]})], ["arco"])
+
+    def test_never_over_a_noteheads_ink(self):
+        # a detected notehead covering the echo's place (the touching ink is the note's)
+        b = _write(11, ESPR, on=True)[0]["box"]
+        head = {"subject": "glyph/1/0/11/3/1", "value": ["noteheadBlack"], "bbox": [b[0] + 20, b[1] + 5, b[2] - 20, b[3] - 5]}
+        self.assertEqual(_write(11, ESPR, on=True, glyphs=[head]), [])
+        with mock.patch.object(TX, "_ECHO_CLAIMING_GLYPHS", ("none",)):
+            self.assertTrue(_write(11, ESPR, on=True, glyphs=[head]))                   # able to fail
+
+    def test_off_reach_is_dynamic_words_only(self):
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop(WN.ALL_WORDS_ENV, None)
+            self.assertFalse(WN.echo_all_words_enabled())
+            self.assertFalse(WN.echo_reaches("espr"))
+            self.assertTrue(WN.echo_reaches("cresc."))
+        with mock.patch.dict(os.environ, {WN.ALL_WORDS_ENV: "1"}):
+            self.assertTrue(WN.echo_reaches("espr"))
+
+    def test_string_only_words(self):
+        for w in ("pizz.", "A PIZZ.", "arco", "Arco.", "col arco"):
+            self.assertTrue(WN.is_string_only_word(w), w)
+        for w in ("espr.", "dolce", "cresc.", "marc."):
+            self.assertFalse(WN.is_string_only_word(w), w)
+
+
+if __name__ == "__main__":
+    unittest.main()
