@@ -1665,7 +1665,8 @@ def _ink_echo_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]) -
 def _near_miss_words(ev: Evidence, mine: str) -> List[Dict[str, Any]]:
     """ROADMAP 2.588 round 2 (flag `OMR_WORD_NEAR_MISS_SIBLING`, default OFF). Dynamics and words stand up and down a system at one place (Sean 2026-12-16): a text candidate the lexicon refused
     whose OWN reading (recorded by `OMR_KEEP_REFUSED_WORD_READINGS`) is within one letter of a word READ on another staff of the system, over the same x, is that word, GUESSED (blue). NEVER from a
-    neighbour's ink alone, never where two sibling words fit, never a word of four letters or fewer, never over a window that holds a note's flag or head, never a pizz./arco/tempo word."""
+    neighbour's ink alone, never where two sibling words fit, never a word of four letters or fewer, never over a window that holds a note's flag or head, never a pizz./arco/tempo word,
+    and (2.588 r3b) never where the sibling word's own letters are not found on THIS staff's ink at the candidate's place (`word_near_miss.ink_confirms`: a near reading of a wrong word copies the wrong word)."""
     from .. import word_near_miss as WN
     if not WN.near_miss_enabled():
         return []
@@ -1685,7 +1686,8 @@ def _near_miss_words(ev: Evidence, mine: str) -> List[Dict[str, Any]]:
         bb = d.get("bbox_page_px")
         if not (isinstance(bb, (list, tuple)) and len(bb) == 4 and isinstance(w.value, str) and w.value.strip()):
             continue
-        r = dict(box=[float(v) for v in bb], staff=w.subject.at(Kind.STAFF).to_key(), text=str(w.value), row=w.id, cell=w.subject.cell)
+        r = dict(box=[float(v) for v in bb], staff=w.subject.at(Kind.STAFF).to_key(), text=str(w.value), row=w.id, cell=w.subject.cell,
+                 echoes=list(d.get("ink_echoes") or ()))
         read.append(r)
         if d.get("category") == "tempo" or ABOVE_STAFF_TERMS & set(d.get("terms") or ()):
             continue
@@ -1721,7 +1723,7 @@ def _near_miss_words(ev: Evidence, mine: str) -> List[Dict[str, Any]]:
             if ox < 0.5 * min(b[2] - b[0], w["box"][2] - w["box"][0]):
                 continue                                       # not at the same place
             seen = WN.near_miss(c["readings"], w["core"])
-            if seen is not None:
+            if seen is not None and WN.ink_confirms(w["echoes"], c["staff"], b):     # 2.588 r3b: the letters stand there, by the staff's own ink
                 hits.setdefault(WN.fold(w["core"]), []).append((w, seen))
         if len(hits) != 1:
             continue                                           # none fits, or two different words fit: cannot tell (rule 8)

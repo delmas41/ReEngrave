@@ -1,6 +1,10 @@
 """ROADMAP 2.588 round 2 (flags OMR_KEEP_REFUSED_WORD_READINGS, OMR_WORD_NEAR_MISS_SIBLING, default OFF). REAL ROWS: Litolff p2 systems 0-1 from the saved gather, with the strings the OCR gave each refused
 candidate (cut from an instrumented gather). BOTH SIDES: the 5 refused `cresc.` windows (Trumpets, Violin I, Cello & Bass bar 18; Violin II, Cello & Bass bar 34) become `cresc.` GUESSED; the other 21 refused
-candidates that carry readings (`wee`, `Tt`, `ff`, `§,`, `cree` ...) become nothing; OFF nothing is written."""
+candidates that carry readings (`wee`, `Tt`, `ff`, `§,`, `cree` ...) become nothing; OFF nothing is written.
+ROUND 3b: each READ row now carries the `ink_echoes` GATHER records (computed by `word_near_miss.ink_echoes` from the page raster of the same
+page), and a copy is written only where the sibling word's letters stand on that staff's ink (`ink_confirms`). Three of the five stay
+(Violin I bar 18; Violin II, Cello & Bass bar 34); Trumpets bar 18 (`p cresc.`, the `p` against the letters) and Cello & Bass bar 18
+(`Basso p cresc.` run together) are refused: printed words this rule no longer reaches, the price of never copying a wrong reading."""
 from __future__ import annotations
 import json, os, pathlib, unittest
 from unittest import mock
@@ -37,8 +41,8 @@ class T(unittest.TestCase):
     def test_off_writes_nothing(self):
         self.assertEqual(_guesses("0"), {})
 
-    def test_on_exactly_the_five_printed_words(self):
-        self.assertEqual(_guesses("1"), {(0, 5, 1): "cresc.", (0, 7, 1): "cresc.", (0, 10, 1): "cresc.", (1, 8, 0): "cresc.", (1, 10, 0): "cresc."})
+    def test_on_only_where_the_ink_confirms(self):
+        self.assertEqual(_guesses("1"), {(0, 7, 1): "cresc.", (1, 8, 0): "cresc.", (1, 10, 0): "cresc."})
 
     def test_the_one_letter_measure(self):
         for r in ("CTESC.", "Pp crese,", "Bassop cresc.", "crest’"):

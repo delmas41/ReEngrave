@@ -137,7 +137,7 @@ def _likeness(T: "Any", region: "Any", free: "Any") -> Optional[Tuple[float, flo
 
 def ink_echoes(ink: "Any", staves: Sequence[Any], box: Sequence[float], staff_index: int) -> List[Dict[str, Any]]:
     """Where the READ word in `box` (page px, corners), filed to page staff `staff_index`, stands again on the other staves of its system.
-    `ink` is the page's ink (bool). One best place per other staff, score >= ECHO_RECORD_FLOOR: `{page_staff_index, box, score, recall,
+    `ink` is the page's ink (bool). One best place per other staff, score >= ECHO_RECORD_FLOOR: `{staff_on_page, box, score, recall,
     precision}`. Empty for a word inside its staff (between the lines). The place is searched near the same x and at the same height
     against each staff's own lines as the read word stands against its own; the rows a line runs through are left out on both sides."""
     import numpy as np
@@ -182,9 +182,23 @@ def ink_echoes(ink: "Any", staves: Sequence[Any], box: Sequence[float], staff_in
         if b is None or b[0] < ECHO_RECORD_FLOOR:
             continue
         sc, rc, pr, iy, ix = b
-        out.append({"page_staff_index": int(S.staff_index), "box": [rx0 + ix, ry0 + iy, rx0 + ix + (x1 - x0), ry0 + iy + (y1 - y0)],
+        out.append({"staff_on_page": int(S.staff_index), "box": [rx0 + ix, ry0 + iy, rx0 + ix + (x1 - x0), ry0 + iy + (y1 - y0)],
                     "score": round(sc, 3), "recall": round(rc, 3), "precision": round(pr, 3)})
     return out
+
+
+def ink_confirms(echoes: Iterable[Dict[str, Any]], staff_key: str, box: Sequence[float]) -> bool:
+    """2.588 round 3b: a copy of a READ word onto another staff is confirmed only where that word's own letters were found on THIS staff's
+    ink (`ink_echoes`, score >= ECHO_MIN) at the place being written: the echo's box and `box` share rows and at least half the echo's
+    width. Never confirmed from the reading alone (Litolff p8 Clarinet 218: a near reading of `sempre a`, itself a wrong reading)."""
+    b = [float(v) for v in box]
+    for e in echoes or ():
+        if e.get("staff") != staff_key or float(e.get("score") or 0.0) < ECHO_MIN:
+            continue
+        o = [float(v) for v in e["box"]]
+        if min(b[3], o[3]) > max(b[1], o[1]) and min(b[2], o[2]) - max(b[0], o[0]) >= 0.5 * (o[2] - o[0]):
+            return True
+    return False
 
 
 def near_miss(readings: Iterable[str], word_core: str) -> Optional[str]:

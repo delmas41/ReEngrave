@@ -21,7 +21,7 @@ HORN_CRESC = [1955 - OX, 2699 - OY, 2053 - OX, 2722 - OY]       # the Horn's REA
 
 
 def _echo():
-    return {e["page_staff_index"]: e["score"] for e in WN.ink_echoes(INK, STAVES, HORN_CRESC, 4)}
+    return {e["staff_on_page"]: e["score"] for e in WN.ink_echoes(INK, STAVES, HORN_CRESC, 4)}
 
 
 class T(unittest.TestCase):
@@ -43,14 +43,14 @@ class T(unittest.TestCase):
         blank[:, :] = INK
         y0, y1 = STAVES[-1].bottom_y + 5, STAVES[-1].bottom_y + 80
         blank[y0:y1, :] = False                                              # erase under the Contrabass
-        e = {x["page_staff_index"]: x["score"] for x in WN.ink_echoes(blank, STAVES, HORN_CRESC, 4)}
+        e = {x["staff_on_page"]: x["score"] for x in WN.ink_echoes(blank, STAVES, HORN_CRESC, 4)}
         self.assertLess(e.get(11, 0.0), WN.ECHO_MIN)
 
     def test_solid_ink_is_never_a_word(self):
         solid = INK.copy()
         y0 = STAVES[-1].bottom_y + 5
         solid[y0:y0 + 80, :] = True                                          # a black block under the Contrabass (a beam, a smear)
-        e = {x["page_staff_index"]: x["score"] for x in WN.ink_echoes(solid, STAVES, HORN_CRESC, 4)}
+        e = {x["staff_on_page"]: x["score"] for x in WN.ink_echoes(solid, STAVES, HORN_CRESC, 4)}
         self.assertLess(e.get(11, 0.0), WN.ECHO_MIN)
 
     def test_a_barline_is_never_a_word(self):
@@ -58,7 +58,7 @@ class T(unittest.TestCase):
         # this box echoed 1.0 onto five staves: a barline stands on every staff at one x (a wrong page frame on Dvorak 8 found it).
         bar = [205, 149, 260, 172]
         self.assertTrue(INK[bar[1]:bar[3], 219:226].all(axis=0).any())     # the box does hold the barline
-        e = {x["page_staff_index"]: x["score"] for x in WN.ink_echoes(INK, STAVES, bar, 4)}
+        e = {x["staff_on_page"]: x["score"] for x in WN.ink_echoes(INK, STAVES, bar, 4)}
         self.assertTrue(all(v < WN.ECHO_MIN for v in e.values()), e)
 
     def test_flag_is_off_by_default(self):

@@ -18144,8 +18144,8 @@ def _word_ink_echoes(pws: Any, page_dict: Dict[str, Any], cand: Any, d: Any, key
         state["sd"] = DT._staff_dicts(page_dict)
     out = []
     for e in _word_near_miss.ink_echoes(state["ink"], pws.staves, cand.bbox_page, int(cand.staff_index)):
-        key = key_of_page_staff.get(int(e["page_staff_index"]))
-        sd = state["sd"].get(int(e["page_staff_index"]))
+        key = key_of_page_staff.get(int(e["staff_on_page"]))
+        sd = state["sd"].get(int(e["staff_on_page"]))
         m = DT._measure_at(DT._measure_spans(sd), int(e["box"][0])) if sd else None
         if key is None or m is None:
             continue
@@ -18435,7 +18435,7 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
             # ROADMAP 2.588 r3 (flag OMR_WORD_INK_ECHO, OFF): where this READ word's own ink stands again on the other staves of the
             # system (`word_near_miss.ink_echoes`). Recording only; ADJUDICATE (`text._ink_echo_words`) writes it, blue.
             _echoes = _word_ink_echoes(pws, page_dict, cand, d, key_of_page_staff, p, _echo_state) \
-                if _word_near_miss.echo_enabled() else None
+                if (_word_near_miss.echo_enabled() or _word_near_miss.near_miss_enabled()) else None   # the near-miss copy is confirmed by the same ink test
             reader = (READERS.TESSERACT if d.reader == "tesseract"
                       else READERS.SURYA)
             log.observe(g, Q.DIRECTION_WORD, d.text, reader=reader,
