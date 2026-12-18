@@ -10127,6 +10127,8 @@ WHOLE_REST_LOCAL_HANG_ENV = "OMR_WHOLE_REST_HANGS_FROM_LOCAL_LINE"
 _FIVE_LINES = (0.0, 2.0, 4.0, 6.0, 8.0)
 #: position-row detail keys that say the position is of the box's centre and nothing else
 _PLAIN_POSITION_KEYS = {"residual", "rounded"}
+#: the keys `gather` adds to a head's position row when `OMR_HEAD_PLACE_FROM_INK` reads it from the head's ink (2.593)
+_HEAD_PLACE_INK_KEYS = {"head_place_from_ink", "head_place_candidates", "head_place_bound", "detector_position_float"}
 #: the one page stroke in the box lies at least this far inside it (Sean's three rests 0.89-0.96; the beamed eighth 0.65 with its stem stroke beside it)
 WHOLE_REST_ALONE_SHARE_MIN = 0.85
 
@@ -10156,10 +10158,18 @@ def _hangs_from_local_line(ev: Evidence, page_box, spacing: float) -> Tuple[bool
     if not rows:
         return False, {"local_hang": "no_local_position"}
     r = rows[-1]
-    if set((r.detail or {}).keys()) - _PLAIN_POSITION_KEYS:
+    rd = r.detail or {}
+    extra = set(rd.keys()) - _PLAIN_POSITION_KEYS
+    box_p = None
+    if extra and extra <= _HEAD_PLACE_INK_KEYS and rd.get("detector_position_float") is not None:
+        # ROADMAP 2.593 r9 (`OMR_HEAD_PLACE_FROM_INK`): the row's value is the step a HEAD's ink reads; this test asks whether the block is a
+        # whole rest hanging from a line, measured from the block's own top and bottom edges, so it starts from the same position the OFF
+        # arm reads (the box centre, kept on the row) -- a head reading never stops a rest being read as a rest (Litolff p6 Fl. 88, p6 Ob. 101)
+        box_p = rd.get("detector_position_float")
+    elif extra:
         return False, {"local_hang": "position_not_of_the_box_centre"}
     try:
-        p = float(r.value)
+        p = float(r.value if box_p is None else box_p)
         half_px = float(spacing) / 2.0
         h_px = float(page_box[3]) - float(page_box[1])
         w_sp = (float(page_box[2]) - float(page_box[0])) / float(spacing)
