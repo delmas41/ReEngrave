@@ -208,34 +208,34 @@
 70: Eb5+C6/8 r/8*2 r/4 r/8  {staccato@0}
 71: r/4 r/8 r/4 Eb5/8  {mf@2.5 a2@2.5 slur-start@2.5}
 72: G4/4 Eb5/8 G5/4.~  {cresc.@0 slur-stop@1.5}
-73: G5/4 En5/8 G4/4 E5/8  {hairpin-cresc@1}
-74: G5/4 r/8 F5+Ab5/4.~  {staccato@0 f@0 sf@1.5}
-75: F5+Ab5/4 F5/8 D5+D6/4 Bn4+Bn5/8  {staccato@1 staccato@1.5 staccato@2.5}
+73: G5/4 En5/8 G4/4 E5/8  {hairpin-cresc@1 slur-start@2.5}
+74: G5/4 r/8 F5+Ab5/4.~  {staccato@0 f@0 sf@1.5 slur-stop@0}
+75: F5+Ab5/4 F5/8 D5+D6/4 Bn4+Bn5/8 || s/4 F5/8 s/4 s/8  {staccato@1 staccato@1.5 staccato@2.5}
 76: Ab4+Ab5/4 F5/8 D5/4 C5/8  {a2@1 staccato@0 staccato@1 staccato@1.5 staccato@2.5}
 77: Bn4/8 r/8*2 D5+G5/8 r/8*2  {staccato@0 staccato@1.5}
-78: En5+G5/8 r/8*2 F5/4.~  {staccato@0 a2@1.5}
+78: En5+G5/8 r/8*2 F5/4.~  {staccato@0 a2@1.5 slur-start@1.5}
 
 [2 Clarinet in B]   # system 1, staff 2
 70: D5+D6/8 r/8 F3/8 A3/4 F4/8  {staccato@0 a2@1 mf@1 slur-start@1}
 71: A4/4.~ A4/4 F4/8  {cresc.@0 slur-stop@0 slur-start@2.5}
 72: A3/4 F4/8 A4/4.~  {slur-stop@1.5}
 73: A4/4 F#4+F#5/8 A3+A4/4 F#4+F#5/8
-74: A4+A5/4 r/8 G5+Bb5/4.~  {staccato@0 f@0 sf@1.5}
+74: A4+A5/4 r/8 G5+Bb5/4.~  {staccato@0 f@0 sf@1.5 slur-stop@0}
 75: G5+Bb5/4 G5/8 E5/4 C#5/8  {a2@1 staccato@1 staccato@1.5 staccato@2.5}
 76: Bb4/4 G4+G5/8 E4+E5/4 D4+D5/8  {staccato@0 staccato@1 staccato@1.5 staccato@2.5}
 77: C#4+C#5/8 r/8*2 C#5+E5/8 r/8*2  {staccato@0 staccato@1.5}
-78: D5+F#5/8 r/8*2 G4+G5/4.~
+78: D5+F#5/8 r/8*2 G4+G5/4.~  {slur-start@1.5}
 
 [3 Bassoon]   # system 1, staff 3
 70: C3+C4/8 r/8 Eb2+Eb3/8 G2+G3/4 Eb3+Eb4/8  {staccato@0 mf@0.5}
-71: G3+G4/4.~ G3+G4/4 Eb3+Eb4/8  {cresc.@0}
-72: G2+G3/4 Eb3+Eb4/8 G3+G4/4.~
+71: G3+G4/4.~ G3+G4/4 Eb3+Eb4/8  {cresc.@0 slur-stop@0 slur-start@2.5}
+72: G2+G3/4 Eb3+Eb4/8 G3+G4/4.~  {slur-stop@1.5}
 73: G3+G4/4 En3+En4/8 G2+G3/4 E3+E4/8  {hairpin-cresc@1}
-74: G3+G4/4 r/8 F4+Ab4/4.~  {f@0 sf@1.5 clef-tenor@1.5}
-75: F4+Ab4/4 F4/8 D4/4 Bn3/8
-76: Ab3/4 F3+F4/8 D3+D4/4 C3+C4/8  {clef-bass@1}
-77: G2+Bn3/8 r/8*2 Bn3+D4/8 r/8*2
-78: C4+En4/8 r/8*2 Ab3+F4/4.~
+74: G3+G4/4 r/8 F4+Ab4/4.~  {f@0 sf@1.5 clef-tenor@1.5 staccato@0 slur-stop@0}
+75: F4+Ab4/4 F4/8 D4/4 Bn3/8  {staccato@1 staccato@1.5 staccato@2.5 a2@1}
+76: Ab3/4 F3+F4/8 D3+D4/4 C3+C4/8  {clef-bass@1 staccato@0 staccato@1 staccato@1.5 staccato@2.5}
+77: G2+Bn3/8 r/8*2 Bn3+D4/8 r/8*2  {staccato@0 staccato@1.5}
+78: C4+En4/8 r/8*2 Ab3+F4/4.~  {staccato@0 slur-start@1.5}
 
 [4 Contrabassoon]   # system 1, staff 4
 70: R
@@ -255,7 +255,7 @@
 73: R
 74: r/4 r/8 F5+Ab5/4.~  {f@1.5 accent@1.5}
 75: F5+Ab5/4 r/8 r/4 r/8
-76: r/4 r/8 r/4 C5+Eb5/8
+76: r/4 r/8 r/4 C5+Eb5/8  {staccato@2.5}
 77: G4+D5/8 r/8*2 G3+G4/8 r/8*2  {staccato@0 f@1.5 staccato@1.5}
 78: D3+D4/8 r/8*2 C4+C5/8 r/8*2  {staccato@0 staccato@1.5}
 
@@ -282,7 +282,7 @@
 78: C5+E5/8 r/8*2 C4+C5/8 r/8*2  {staccato@0 staccato@1.5}
 
 [8 Timpani]   # system 1, staff 8
-70: C3/8 r/8 C3/8*4  {staccato@0 p@1 key=0@0}
+70: C3/8 r/8 C3/8*4  {staccato@0 p@1 key=0@0 staccato@1 staccato@1.5 staccato@2 staccato@2.5}
 71: C3/8 r/8*2 r/4 r/8  {key=0@0}
 72: r/4 G2/8*4  {key=0@0}
 73: G2/8 r/8*2 r/4 r/8  {key=0@0}
