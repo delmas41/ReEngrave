@@ -291,3 +291,24 @@ lane. A rule has to name WHICH touch (head with its chord mate, sign with head) 
   wrote that his truth lacks (extras), not marks of his we lost. The ledger's round 3 splits the two.
 - Earlier work on separating touching ink, none of it by stroke: 2.573 / 2.578 (a chord's second ring), 2.574 (the slit rule),
   2.585 (rests under a wrong box), 2.194 / 2.186 (the shared ink map), 2.587 cause (a). NO LANE.
+
+## Probe I (2026-12-18; the probe's numbers, wedge reads placed against his bar boxes and checked on crops, render alignment checked; `probe-I/`): hairpins and tremolo slashes "read, then lost", ledger groups 8, 24, 40
+
+Cause: the saved (lean) read keeps neither `wedge_anchor` nor `tremolo_binding` (`lane_report.LEAN_GROUPS` omits both; the page
+tremolo claims are not kept either), so where a wedge or a slash stopped cannot be read from the saved files -- and the ledger
+fills the gap by nearness: "a wedge read on its staff" if ANY `wedge_box` read is on that staff anywhere on the page, "slash
+strokes read" if any `stem_slash` row is in the bar. Process lesson: a group the saved read cannot settle is not a group to
+choose from; add those verdicts to the lean read before the next shared reading is saved.
+
+- Hairpins, Brahms p1 (21 "boxed, then lost" rows): 11 have a same-kind wedge read in their own bar; 10 have none (a long thin
+  crescendo glued under a beam: 3; a tail crossing the barline: 5; a clean middle wedge never boxed: 2). Brahms p4: 2 read in
+  bar (one written wrongly), 1 never read. Litolff: 1 read and not written, 1 never read. Largest condition -- read in its own
+  bar and not written: 14 Breitkopf, 1 Litolff, against 67 Breitkopf hairpins read and written right; where they stop is not
+  in the saved read. Owner: 2.589 (built OFF, held; its measured gain is 3). The barline-crossing rows wait on a question owed
+  to Sean (a hairpin counted in both bars).
+- Slashes: the ledger's `cv_stem_slash` is not the reader the binder uses (7 Litolff slashes are written right with it at 0).
+  The probe's own crude ink test reads a slash on 15 of 19 lost cases and 35 of 45 right ones -- and on 56 of 391 sampled notes
+  with none in his truth (slurs, beams and ledger lines cross the window): the ink test does not separate them and invents.
+  26 Litolff slash rows hang on a missing note (note losses).
+- Gate: line 1 fails for both (the hairpin rows are at least five inks; the slash rows cannot be counted by a stage never
+  saved). NO LANE. What would settle both: `tremolo_binding` and `wedge_anchor` detail kept in the lean read.
