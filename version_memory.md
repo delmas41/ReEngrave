@@ -9,6 +9,11 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-17 -- ROADMAP 2.448 bar truth round 2 landed (Sean: "Land full page of Brahms, new scorer and viola fix on main")
+
+- Came over from `claude/bar-truth-2448-e2cf67` at 09088a9cc as one commit on main (no merge, no PNGs): Brahms p4 answers and filled file (280 of 280 bars judged), Litolff p6 answers and filled file, the two `key.json` files, `data/hand-truth/bars/imslp317803/4.json` and `imslp984073/6.json`, and `benchmarks/bar-truth-2026-12/score.py`.
+- Litolff p6 viola bar 152 is A natural (Sean, "a Nat", on lane 2.599's tile). The scorer now skips hidden spacers when it counts "my additions". `SOURCE.txt` now names 09088a9cc; `tools/omr/staged/` untouched.
+
 ## 2026-12-17 -- ROADMAP 2.448 bar truth landed (Sean: "Land without pics")
 
 - Came over from `claude/bar-truth-2448-e2cf67` at 35ef491c0 as one commit on main (no merge; the branch is 846 commits behind): `benchmarks/bar-truth-2026-12/` (scorer, FINDINGS, answers, filled), Sean's answered bars `data/hand-truth/bars/imslp984073/{2,3,4,6,8,9,10}.json` and `imslp317803/{1,4}.json`, `data/hand-truth/TRUTH-STORE.json` + `tools/omr/hand_truth/truth_store.py` (main had not touched them), and `key.json` / `sheets.json` of each `out/print/2448-bar-truth/*/` page.

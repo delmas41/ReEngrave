@@ -410,7 +410,7 @@ def main() -> int:
             tn, tr = items(tv)
             for v, pv in zip(mine, prov):
                 for tt, e, src in zip(F.onsets(v), v, pv):
-                    if src != "mine":
+                    if src != "mine" or e.get("hidden"):    # a hidden spacer is not a mark on the page
                         continue
                     tt = round(tt, 4)
                     if e["rest"]:

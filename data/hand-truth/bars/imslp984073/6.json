@@ -3449,8 +3449,8 @@
      1578.0
     ]
    },
-   "events": "Ab3/8*3 G3/8",
-   "marks": "",
+   "events": "An3/8 A3/8*2 G3/8",
+   "marks": null,
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3465,9 +3465,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
-    "sheets": "batch-02 2dd7326dc",
+    "sheets": "2599 tile out/print/2599-r1/viola_p6_bar152.png (main)",
     "n": 71,
-    "said": "41-80 all correct"
+    "said": "Asked on one tile (lane 2.599, 2026-12-17, viola staff from clef and key, bars 151-153, one box on the mark before the first note): \"is the boxed mark a natural, making the first three notes A natural? Your bar has A-flat.\" Sean: \"a Nat\""
    }
   },
   {
