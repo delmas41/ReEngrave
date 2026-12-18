@@ -9,6 +9,11 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-18 -- ROADMAP 2.601 round 3 LANDED (lane-2.601-r3): four label fixes in the loss ledger tool
+
+Tool only, no pipeline change: a dot is his only if its owner is his note; a slid bar's later rows hang on its first wrong thing; a tie-carried accidental hangs on the tie's origin; his marks lost are split from our extra marks (836 / 151).
+On baseline 6937ae882: first losses 1058 -> 987, hanging 597 -> 668, right 12862, totals agree.
+
 ## 2026-12-18 -- ROADMAP 2.588 round 3 SWITCHED ON (main 8a0ffd300): a dynamic word read on one staff is found by its ink on the others
 
 When cresc., dim. or più is read on one staff, the reader now looks at the same place on the other staves of that system and writes the word there, in blue, only where the same letters stand in that staff's own ink -- never over blank paper, a barline or other ink, never on a staff that already read a word there. On the sixteen sample pages: 13 words gained on Litolff (12 cresc. and one dimin.) and 8 on Brahms, all printed, no right word changed. Words other than dynamics (arco, espr.) are built and wait for Sean's answer. Two related copy rules are built and stay off. Switch `OMR_WORD_INK_ECHO`, default ON (only 0, false, no, off or the empty string turns it off); the frozen LEGACY path does not read it. A page with no raster records no echo.

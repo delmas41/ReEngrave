@@ -1,0 +1,266 @@
+<score-partwise version="3.1">
+  <work>
+    <work-title>OMR transcription</work-title>
+  </work>
+  <part-list>
+    <score-part id="P8">
+      <part-name>Violin</part-name>
+    </score-part>
+    <score-part id="P9">
+      <part-name>Violin</part-name>
+    </score-part>
+    </part-list>
+  <part id="P8">
+    <measure number="1">
+      <attributes>
+        <divisions>8</divisions>
+        <key>
+          <fifths>-3</fifths>
+          <mode>major</mode>
+        </key>
+        <time>
+          <beats>2</beats>
+          <beat-type>4</beat-type>
+        </time>
+        <clef>
+          <sign>G</sign>
+          <line>2</line>
+        </clef>
+      </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics><ff /></dynamics>
+        </direction-type>
+      </direction>
+      <note rg="glyph/1/0/7/0/350000">
+        <rest />
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+      </note>
+      <note rg="glyph/1/0/7/0/4">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+      </note>
+      <note rg="glyph/1/0/7/0/5">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+      </note>
+      <note rg="glyph/1/0/7/0/6">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+      </note>
+    </measure>
+    <measure number="65">
+      <direction placement="above">
+        <direction-type>
+          <bracket type="start" number="1" line-end="down" end-length="12" line-type="solid" color="#D00000" />
+        </direction-type>
+      </direction>
+      <direction placement="above">
+        <direction-type>
+          <words color="#D00000">does not add up: should hold 2, counted 1.5 (quarters)</words>
+        </direction-type>
+      </direction>
+      <note rg="glyph/4/1/7/1/1">
+        <pitch>
+          <step>D</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+      </note>
+      <note rg="glyph/4/1/7/1/5">
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+      </note>
+      <note rg="glyph/4/1/7/1/4">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+      </note>
+      <note rg="glyph/4/1/7/1/3">
+        <chord />
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+      </note>
+      <direction placement="above">
+        <direction-type>
+          <bracket type="stop" number="1" line-end="down" end-length="12" line-type="solid" color="#D00000" />
+        </direction-type>
+      </direction>
+    </measure>
+    </part>
+  <part id="P9">
+    <measure number="1">
+      <attributes>
+        <divisions>8</divisions>
+        <key>
+          <fifths>-3</fifths>
+          <mode>major</mode>
+        </key>
+        <time>
+          <beats>2</beats>
+          <beat-type>4</beat-type>
+        </time>
+        <clef>
+          <sign>G</sign>
+          <line>2</line>
+        </clef>
+      </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics><ff /></dynamics>
+        </direction-type>
+      </direction>
+      <note rg="glyph/1/0/8/0/9" color="#1F6FEB">
+        <rest />
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+      
+        <notations>
+          <other-notation type="single">reengrave:guessed {"candidates":[],"chosen":{},"quantity":"onset","rule":"onset_from_partial_bar_prefix","stage":"EXPORT"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/1/0/8/0/6" color="#1F6FEB">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+      
+        <notations>
+          <other-notation type="single">reengrave:guessed {"candidates":[],"chosen":{},"quantity":"onset","rule":"onset_from_partial_bar_prefix","stage":"EXPORT"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/1/0/8/0/5" color="#1F6FEB">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+      
+        <notations>
+          <other-notation type="single">reengrave:guessed {"candidates":[],"chosen":{},"quantity":"onset","rule":"onset_from_partial_bar_prefix","stage":"EXPORT"}</other-notation>
+        </notations>
+      </note>
+      <direction placement="above">
+        <direction-type>
+          <bracket type="start" number="1" line-end="down" end-length="12" line-type="solid" color="#D00000" />
+        </direction-type>
+      </direction>
+      <direction placement="above">
+        <direction-type>
+          <words color="#D00000">unread</words>
+        </direction-type>
+      </direction>
+      <forward>
+        <duration>4</duration>
+        <voice>1</voice>
+      </forward>
+      <direction placement="above">
+        <direction-type>
+          <bracket type="stop" number="1" line-end="down" end-length="12" line-type="solid" color="#D00000" />
+        </direction-type>
+      </direction>
+    </measure>
+    <measure number="65">
+      <direction placement="above">
+        <direction-type>
+          <bracket type="start" number="1" line-end="down" end-length="12" line-type="solid" color="#D00000" />
+        </direction-type>
+      </direction>
+      <direction placement="above">
+        <direction-type>
+          <words color="#D00000">does not add up: should hold 2, counted 1.5 (quarters)</words>
+        </direction-type>
+      </direction>
+      <note rg="glyph/4/1/8/1/1">
+        <pitch>
+          <step>D</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+      </note>
+      <note rg="glyph/4/1/8/1/4">
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+      </note>
+      <note rg="glyph/4/1/8/1/3">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+        <notations>
+          <articulations>
+            <staccato />
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+      <direction placement="above">
+        <direction-type>
+          <bracket type="stop" number="1" line-end="down" end-length="12" line-type="solid" color="#D00000" />
+        </direction-type>
+      </direction>
+    </measure>
+    </part>
+  </score-partwise>
