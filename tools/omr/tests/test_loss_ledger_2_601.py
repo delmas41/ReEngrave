@@ -55,14 +55,16 @@ def test_every_first_loss_has_a_stage_and_hangers_name_their_root(led):
             assert x["stage"] in LL.STAGES, x
         else:
             assert x["stage"] == LL.HANGS and x["root"] != x["key"]
-    assert sum(1 for x in led["rows"] if x["first_loss"]) == 17
+    assert sum(1 for x in led["rows"] if x["first_loss"]) == 9      # r3: 17 before the later rows of a slid bar hung on its first wrong thing
 
 
 def test_the_known_rows(led):
     # an eighth rest never read, so the bar's notes slid an eighth earlier (Flutes bar 18: r/8 D6+G6/8 D6+G6/8 D6+F6/8)
     assert row(led, "Flutes bar 18", "beat 0 rest")["stage"] == LL.NEVER
-    assert row(led, "Flutes bar 18", "beat 1 G6")["stage"] == LL.ELSEWHERE      # the F6 written at beat 1 is his F6 of beat 1.5
-    assert row(led, "Flutes bar 18", "beat 1.5 D6", "pitch")["stage"] == LL.ELSEWHERE
+    # r3: those notes are not first losses; they hang on the bar's first wrong thing, the rest never read at its start
+    g = [x for x in led["rows"] if x["where"] == "Flutes bar 18" and x["sub"] == "beat 1 G6"]
+    assert len(g) == 1 and not g[0]["first_loss"] and g[0]["root"] == row(led, "Flutes bar 18", "beat 0 rest")["key"]
+    assert all(not x["first_loss"] for x in led["rows"] if x["where"] == "Flutes bar 18" and x["sub"] == "beat 1.5 D6")
     # his B natural written B flat: the sign's own read is not saved -> cannot tell, naming the field
     b = row(led, "Oboes bar 21", "beat 0 B4", "pitch")
     assert b["stage"] == LL.CANNOT and "accidental" in b["missing"]

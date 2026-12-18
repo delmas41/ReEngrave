@@ -82,3 +82,95 @@ def test_taking_out_the_owner_verdict_moves_its_row(truth, led, tmp_path):
     cut = build(truth, without(tmp_path, lambda v: v["subject"] == sign and v["quantity"] == "accidental_owner"))
     x = row(cut, "Bassoon bar 149", "beat 0 B3")
     assert (x["stage"], x["reason"]) == (LL.BOXED_LATER, "sign box read, no owner verdict")
+
+
+# ───────────── ROADMAP 2.601 round 3: four label fixes, each over a REAL row of the saved read 6937ae882 ─────────────
+R3 = pathlib.Path(__file__).parent / "data_loss_ledger_2_601_r3"
+
+
+def r3(name, plate):
+    t = {(plate, 4): json.loads((R3 / name / "truth.json").read_text())["bars"]}
+    r = LL.complete(LL.Read(plate, [4], R3 / name / "fixture.musicxml", record=R3 / name / "fixture.mini-record.json", source="fixture"))
+    return LL.build([r], truth=t, log=lambda *a: None), t
+
+
+@pytest.fixture(scope="module")
+def litolff4():
+    return r3("litolff4", "litolff")
+
+
+@pytest.fixture(scope="module")
+def brahms4():
+    return r3("brahms4", "brahms")
+
+
+def pick(led, where, sub, staff=None, first=None, bt_kind=None):
+    hit = [x for x in led["rows"] if x["where"] == where and x["sub"] == sub and (staff is None or x["staff"] == staff)
+           and (first is None or x["first_loss"] == first) and (bt_kind is None or x["bt_kind"] == bt_kind)]
+    assert len(hit) == 1, (where, sub, hit)
+    return hit[0]
+
+
+def test_r3_totals_agree(litolff4, brahms4):
+    for led, t in (litolff4, brahms4):
+        assert LL.check_totals(led, LL.score_counts(led["reads"], truth=t)) == []
+
+
+def test_r3_a_dot_verdict_of_another_note_is_not_his(litolff4):
+    """Litolff p4 Violin bar 99, his staccato of beat 1: the nearest decided dot verdict is the other violin's (its owner stands on the
+    next staff, written with its staccato). It was labelled 'EXPORT: decided, not written'; no dot box stands at his head."""
+    led, _ = litolff4
+    x = pick(led, "Violin bar 99", "staccato #0", first=True)
+    assert (x["stage"], x["reason"]) == ("GATHER: never boxed", "no dot box at its head")
+    assert not [y for y in led["rows"] if y["stage"] == "EXPORT: decided, not written" and y["bt_kind"] == "mark:staccato"]
+
+
+def test_r3_a_bar_whose_beats_and_lengths_are_his_did_not_slide(litolff4):
+    """Litolff p4 Violin (staff 7) bar 99: his F4 of beat 1.5 was 'its pitch written at another beat'; the written beats and lengths of the bar
+    are his (a lost note is a hole, not a slide)."""
+    led, _ = litolff4
+    x = pick(led, "Violin bar 99", "beat 1.5 F4", staff=7, first=True, bt_kind="pitch")
+    assert x["stage"] != "EXPORT: written at another beat or place"
+    assert "slid" not in x["reason"]
+    assert not [y for y in led["rows"] if y["staff"] == 7 and y["stage"] == "EXPORT: written at another beat or place"]
+
+
+def test_r3_a_slid_bar_hangs_on_its_first_wrong_thing_here_our_extra(brahms4):
+    """Brahms p4 Clarinet bar 73: our extra F#4 of beat 0 is the bar's first wrong thing; his three later notes were each a first loss."""
+    led, _ = brahms4
+    extra = pick(led, "Clarinet bar 73", "beat 0 F#4", first=True, bt_kind="extra")
+    for sub in ("beat 1 F#4", "beat 1.5 A3", "beat 2.5 F#4"):
+        hung = [x for x in led["rows"] if x["where"] == "Clarinet bar 73" and x["sub"] == sub and x["bt_kind"] == "pitch"]
+        assert len(hung) == 1 and not hung[0]["first_loss"], sub
+        assert hung[0]["reason"] == "the bar's time slid after our extra note at beat 0"
+        assert hung[0]["root"] == extra["key"]
+    assert extra["hanging"] >= 3
+    assert "it is our own EXTRA mark" in LL.summary(led, [])
+
+
+def test_r3_a_tied_in_note_hangs_on_the_note_it_is_tied_from(brahms4):
+    """Brahms p4 Contrabass bar 60 beat 0 Fb4 prints no flat: the tie carries it from bar 59's Fb4, which is itself lost."""
+    led, _ = brahms4
+    x = pick(led, "Contrabass bar 60", "beat 0 Fb4", bt_kind="pitch")
+    assert not x["first_loss"] and x["reason"].startswith("hangs on the tied-from note Contrabass bar 59 beat 1.5 Fb4")
+    origin = pick(led, "Contrabass bar 59", "beat 1.5 Fb4", first=True, bt_kind="pitch")
+    assert x["root"] == origin["key"]
+
+
+def test_r3_a_tied_in_note_whose_origin_is_right_keeps_its_own_reason(brahms4):
+    """Brahms p4 Violin bar 69 beat 1.5 B4: tied from bar 68's B4 (written right), the stop was not given its sign."""
+    led, _ = brahms4
+    x = pick(led, "Violin bar 69", "beat 1.5 B4", bt_kind="pitch")
+    assert x["first_loss"] and x["reason"] == "accidental carried by a tie, not carried in our file"
+    assert x["stage"].startswith("EXPORT") and x["reader"] == "export"
+
+
+def test_r3_our_extra_marks_are_split_from_his_lost_ones(brahms4):
+    """Brahms p4 Bassoon bar 63: a dynamicF box of ours kept as an extra `f` (his truth has none there) is OUR extra, not a mark of his lost."""
+    led, _ = brahms4
+    x = pick(led, "Bassoon bar 63", "extra f #0", first=True)
+    assert x["who"] == "ours-extra"
+    assert pick(led, "Bassoon bar 63", "piu-f #0", first=True)["who"] == "his"
+    text = LL.summary(led, [])
+    assert "OUR extra marks" in text and "| extra " in text
+    assert "who" in LL.CSV_COLS
