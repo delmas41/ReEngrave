@@ -80,3 +80,76 @@ Barline and word claims wider than their ink go to 2.570's list.
 *"a Nat"* -- the boxed mark is a natural; the bar is A natural three times, then G. So 34 of the 36 new naturals
 stand where the print has one (the other 2 are the right sign on a head we place a step off), and his bar truth has
 a slip at that bar, to be rebuilt by the 2.448 session (`answers.json`, DECISIONS 2026-12-17).
+
+## Round 2 (2026-12-17, Opus; `origin/lane-2.599` fc7e4197b, merged with main at c89ba7feb; switch still OFF; the lane's numbers)
+
+### Cause and process lesson
+The sharps and flats that do not reach their note are NOT one fault, and the filled-in sign is a natural-only fault
+(33 naturals, 0 sharps or flats). Round 1's group D ("read, and not given to its note") was not mainly an ownership
+fault: in 20 of its 39 the sign we read stands at ANOTHER note's height, so this note's own sign was never read; only
+4 are a real ownership fault.
+LESSON: "the nearest sign we read" is not "this note's sign". A trace matches the sign's own height and kind to the
+note before it blames the stage that binds sign to note. Round 1's group D was built from nearness alone and was 80%
+something else.
+
+### The 123 by group and sign kind
+| group | natural | sharp | flat |
+|---|---|---|---|
+| A. no sign printed before this note | 14 | 6 | 0 |
+| B. a natural filled in solid | 33 | 0 | 0 |
+| C. other ink no reader reads | 12 | 15 | 4 |
+| D. a sign is read nearby, and none reaches the note | 24 | 11 | 4 |
+Filled-in sharps and flats, both sides: lost sharps 4 of 32 against kept 2 of 53; lost flats 1 of 8 against kept 1 of
+52. The lost sharps are mostly open, ordinary signs: 6 refused at the seed stroke ("flat too small", "one stem, no
+bowl"), 6 not printed, 5 bound to another note, 3 held by a box or an arc, 3 skipped by the sharp-stack finder, 2 no
+seed. Largest sharp group 6: nothing built for sharps or flats.
+
+### Group D through the sign-to-note step, both sides (39 lost / 290 kept read signs)
+| what the sign beside the note is | lost | kept |
+|---|---|---|
+| a sign at another note's height (this note's own sign unread) | 20 | 9 |
+| right height, kind read wrong, bound here | 8 | 9 |
+| a sign with no sign-to-note result (no position filed) | 7 | 5 |
+| right height and kind, not bound (2 ambiguous height, 1 bound to a neighbour, 1 merged into another sign's box) | 4 | 20 |
+| bound here and right | 0 | 247 |
+No group of 12 with a clean kept side: nothing built; nothing in 2.593's functions touched.
+INK OR BOX in `adjudicate_accidental_owner` today: the sign's kind and filed height come from ink; the key-signature
+marker, which staff owns the sign, the sign-on-a-rest test, the candidate notes, their reach and distance, the note's
+height (box centre; 2.593's `_local_position` / `_head_step` change it under its switch) and the ambiguity and column
+tests all go by BOXES. The lane's fix, not built: candidates and reach from the head's ink edge.
+
+### Sean's rule for the natural, built under the same switch
+*"some sort of rectangular box with an ink on the left side above and the right side below is a natural sign. It is
+not rounded like a notehead and may or may not have the hollow window"* -- the sentence is the docstring, the reason
+words and the control names. "Filled" is no longer a condition.
+- Open-window naturals no reader has today: 0 more read. They are not one piece of ink (a lone upright, a too-narrow
+  seed, a piece held by an arc); reading them means joining separate strokes. Signs already read changed: 0. The
+  six-page result is the same 36 signs as round 1.
+- The head side: a shape test on ONE blob alone would have freed 68 blobs a written note stands on (half-heads cut at
+  the stem, heads with a ledger line fused on) -- dropped. Head-rule ink is freed only as part of a WHOLE piece that
+  passes the natural test, never under a confident head box: 35 blobs freed, 0 under a written note.
+- The two box steps of round 1 are gone: candidate notes by their ink centre; a note's staff is the staff its own ink
+  stands on (`head_ink_staff`). Control: give the head the wrong staff and the lost-natural tests fail.
+- Written GUESSED (blue), window open or filled: the size and stagger cut-offs are fitted on Litolff alone.
+
+### The exported file, Litolff p6, rule OFF against ON (one page per arm, made the same way)
+First losses 165 to 156. Accidental-only 40 to 31 by the truth file, 40 to 30 by Sean (Viola bar 152, *"a Nat"*).
+Pitch wrong to right 16, all HIDDEN before. Right to wrong: 3 by the file, all Viola bar 152 (the natural and its
+carry), 0 by Sean. Unwritten to wrong 0. 11 new naturals, each given by ADJUDICATE to the note the reader named,
+written blue, a plain flat before. Six pages: 34 of 36 new signs stand where the print has one; the other 2 are the
+right sign on a head we place a step off.
+13 controls from real pixels; related tests 422 pass; `staged.check` 246. MANAGER'S CHECKS: branch and commits exist;
+only `page_accidental_ink.py`, its test and data and the flags page changed; default OFF; the 13 tests pass.
+NOT CHECKED: page 6 was not re-gathered after the last rewording (the replay gives the same claims); judged
+right->wrong on Sean's older answers; the full page sample; a third publisher.
+
+### For the next round: claims wider than their mark's ink
+Every BARLINE claim is a fixed column (`gather.BARLINE_AREA_HALF_SP` 0.45 of a space each side, about 14 px on
+Litolff) against 4-7 px of barline ink. With the word rectangles it holds a piece of the sign's ink on 26 lost notes
+(23 by a barline: p2 Oboes 21; p4 Clarinet 90, Violin 92; p6 Bassoon 149, Clarinet 168, 169; p8 Clarinet 211, 213,
+Bassoon 221, 223, 227, 231, Oboe 229; p9 Cello 258; p10 Clarinet 275, 276, 283, 302, Bassoon 282, 285, Oboe 299,
+300, Viola 298; 3 by a word: Clarinets p2 18, Viola p4 84 *cresc.*, Bassoon p8 221) -- and on 40 kept ones, so held
+ink alone does not lose a sign. (Manager's: 2.565 asked a different question -- signs TOUCHING the barline's ink, 2
+of 17 -- and found setting the barline aside harms the detector; this is the claim's width, not the ink.)
+LANDING: held until the full page sample can be read with the rule on (after 2.593 lands and the shared baseline is
+re-saved); then ON in one landing.
