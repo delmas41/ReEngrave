@@ -1,0 +1,237 @@
+# Bar truth from Sean's answers (ROADMAP 2.448, 2026-12-12)
+
+**Cause and process lesson.** The only full truth was one Brahms page Sean boxed mark by mark; Litolff progress was
+measured by the pipeline's own counts. Box-labelling needs Sean at the computer; answering side-by-side bar tiles does
+not. So truth now comes from his answers on bars (what the bar HOLDS: pitches, values, rests), not from boxes.
+
+## Step 1 -- everything Sean has labelled, in one store
+
+`python3 -m tools.omr.hand_truth.truth_store` writes `data/hand-truth/TRUTH-STORE.json` (generated, `--check`).
+Keyed by place; a cell is truth for a kind only where his recorded passes swept that kind
+(`completeness.families_covered`, conservative). Counts (staff-bars = one bar on one staff), 2026-12-12:
+
+| publisher | every mark judged | some kinds swept | labelled, not swept | single marks answered |
+|---|---|---|---|---|
+| Breitkopf (Brahms 317803) | 104 (pdf 0) | 55 heads/rests/acc/dots/slurs/ties/hairpins/clefs (pdf 1-3); 11 hollow heads | 10 | 369 |
+| Litolff 984073 (Beethoven 5) | 0 | 25 rests+accidentals; 10 hollow heads | 73 (both Litolff eds.) | 448 |
+| Litolff 575951 (hi-res Beethoven 5) | 0 | 53 rests+accidentals+hollow heads | | 0 |
+| Simrock (Dvorak 405834) | 0 | 109 heads/rests/acc/dots/slurs/ties/dynamics/hairpins/clefs; 24 rests/acc/hollow | 1 | 0 |
+
+No source anywhere says the VALUE or PITCH of a note except the single answered marks (values) -- box truth has
+no stems/beams/flags swept outside Brahms p0. 1,536 answered tiles name no page (older galleries) and cannot be placed.
+
+## Step 2 -- Litolff 984073 pdf page 2 (bars 17-48), bar by bar
+
+**Page and why:** pdf 2 is on the held-out list (Sean 2026-10-08) and is the one Litolff page production's weights
+never trained on (`INVENTORY.json` held_out_pages_seen_by_production lists only Brahms pdf 1 and Litolff pdf 3).
+2 systems x 11 staves x (17 + 15) bars = 352 staff-bars.
+
+**Our reading:** the 20261210-night GATHER re-adjudicated and exported on main f32931ac9 (no flags set),
+`read_page.py` (65 s, page 1 loaded for meter/key, never counted). Of 352 staff-bars we write 113 as one whole-bar
+rest, 23 red, 57 with a blue mark, 4 nothing written.
+
+**Tiles:** `tiles.py` -> `out/print/2448-bar-truth/litolff-p2/` (29 sheets; `key.json` maps each number to its
+place). Left: the printed bar with its staff's clef and key from the system start; nothing of ours drawn. Right:
+our written bar engraved by Verovio, blue/red as the product writes them, plus one plain line.
+
+### Filled before sending (Sean 2026-12-12, relayed: *"its function is to try to fill out as much as it can on its own before sending things to me"*)
+
+The sheets first sent (pipeline-only, sheets 1 and 25) are REPLACED: every tile's right side is now MY best complete
+reading (`filled/litolff-p2.txt`, format in its header), drawn by `tiles.py --filled`; black = an event the program
+wrote at that onset, orange = one I added or changed (`fill.py provenance`, matched by onset + pitches + written
+value, never by box). Each bar was read off a crop with tick marks at its OWN local staff lines (scratch
+`zoom2.py`), checked against the key, the 2/4 bar (`bar_sum_problems` refuses a bar that does not add up), the
+harmony of the other staves (transposing B-flat clarinets / E-flat horns) and the sequences (Vl I 34-37 is the same
+two bars a step higher, which is how bar 36 reads D, not the program's E-flat).
+
+| | count |
+|---|---|
+| staff-bars | 352 (232 with music, 120 whole-bar rests in my reading; the program had 113) |
+| events the program wrote that I kept | 594 |
+| events I added or changed | 58, in 42 bars |
+| bars left with a question for Sean | 5 (Cl 33, Vla 33, Fl 48, Cl 48, Vla 48), each with its two choices |
+| red / nothing-written bars left | 0 (the program had 23 red + 4 nothing written) |
+
+What I found the program missing, by kind (my reading; Sean's answers decide): notes dropped at the start of a beamed
+group after an eighth rest (Fl/Ob/Cl 18, 22, 32 -- the rest then counted wrong); the last eighth of a four-eighth
+group (Vl I 35, Vl II 35, Vla 38 with its natural); a half note tied across the bar (Fag 24, Vl I 27, Fl 44); seconds
+(Hn 48 D+E); B-natural vs B-flat under a dominant chord (Fag 48 B+D, not C; Vl II 21); and one notation the program
+has no reading for: **half notes with one slash on the stem** (Vl II 45-47, Vla 45-48; repeated eighths) -- the
+program read the slash as a filled head or a voice.
+
+**My additions' accuracy is measured only after Sean answers** (`score.py`, step 3).
+
+### Recording answers and scoring (built before his answers; no number here is a result)
+
+`answers.py add` records each answer verbatim with the question it answered (`answers/litolff-p2.jsonl`);
+`answers.py build` writes the answered bars, by place, to `data/hand-truth/bars/imslp984073/2.json`, which the
+truth store's `bar` source reads. `score.py` scores the program's export (and my filled reading, and my additions)
+against those bars only, WRONG first. **Control (it can fail):** with a stand-in truth equal to my reading, mine
+scores 0 wrong and the program's export does not; turning one bar of the stand-in into the program's reading (Vl I
+36 E-flat) moves exactly one pitch from my column to its column and one of my 58 additions to wrong. The stand-in
+truth is a control only, kept in scratch, never in `data/`.
+
+### First answers (Sean 2026-12-12, sheet 1 of the FIRST, program-only version, commit 465836a6a)
+
+He answered tiles 1-10 of the first sheet 1 (numbering kept in `key-v1-465836a6a.json`; answers are stored by
+place, so the version does not matter to the truth). 9 bars are truth; tile 4 (Flutes 21, "missing the note you have
+grayed in") is held until he confirms OUR reading of his words: the grey head (the product's blue G6, drawn grey by
+the sheet's colour reduction) is printed and belongs. Two process lessons from his answers:
+- **Ties across a barline were not drawn** on any tile (Verovio draws no tie with one end; tiles 6/7). Fixed: a tie
+  into or out of the bar is drawn to a hidden note in a short bar beside it (`fill.score_xml`).
+- **The sheet's colour reduction turned blue into grey** on the first version; the palette now keeps orange and
+  blue (`answers`/tiles commit). A colour the question depends on is checked on the reduced file.
+- A unison of two voices on one head is one note (tiles 3, 5 "correct"): the scorer counts it once.
+
+### Second answers (tiles 11-26, 34-40) and round 2
+
+23 more bars are truth (32 in all). His corrections were mostly about what my reading LEFT OUT rather than got
+wrong: the voices (two players in unison drawn with stems both ways; one player resting drawn as a whole rest
+hanging below the staff), dynamics (p, f, ff, cresc.) and fermatas. One pitch fix: Cl 18 is A3+C#4 (I had a third
+higher), and one missing note: Cl 19 is F+A. **Process lesson:** a pre-fill that has only notes and rests still
+makes him dictate everything else; the reading now carries voices, dynamics, words and fermatas
+(`{marks}` in `filled/`, drawn on the tile), started from the program's own marks (fff->ff and unread 'dyn.' filled
+from the same staff's neighbours, labelled mine) and the bar-wide rules his answers showed (bar 21 fermata over the
+rest, bar 24 over the half, ff in bar 22, a dynamic under the first NOTE when the bar opens with a rest).
+Round 2 (`sheets-round2/`) holds only the bars he has not answered; tile numbers are unchanged. The Fag 18-24 crops
+were unreadable (a clef/key claim on that staff ran across the system); the header strip is now capped at 12 staff
+spaces inside the first bar.
+
+### Round 2, tiles 4-91 (92 bars truth)
+
+59 more bars, 47 of them "correct" as sent. The rest were marks, plus a few ties and slurs: cresc. in bar 18
+on every staff (Tr, Timp, Vl I, Vla were missing it; Timp 18 had a wrong f), the bassoon a2 tie into bar 24 below
+as well as above, arcs between bars in Vl I 17-18 and Vl II 16-17 (my reading draws no slurs yet), and NO
+natural on a note tied over the barline (Vl II 28/32: "it would be carried over from the tie"). Rendering now
+draws ties into and out of each voice separately (above for voice 1, below for voice 2) and prints no accidental
+on a tied-in note. **Open (Sean):** Vl I 21 is a quadruple stop printed with three black heads (quarter) under a
+hollow G (half), one chord. It is recorded as printed; how to encode it is his question.
+
+## First score: Litolff p2, 350 of 352 bars judged (2026-12-12)
+
+Sean answered every bar of the page across two rounds of sheets (tiles 174 Vl I 35 and 251 Cl 17 are held: 174 for a
+wider crop he has been sent, 251 because its right side did not draw). Truth: `data/hand-truth/bars/imslp984073/2.json`
+(350 bars; marks judged on every bar except the 9 answered from the first sheets, which showed none).
+
+**The program's reading** is STAGED ADJUDICATE..EXPORT re-run at f3fdac9f0 (main this morning) on the 20261210-night
+GATHER (`read_page.py`; 2.444 and 2.446, landed since, change GATHER and are not in it). Command:
+`PYTHONPATH=. python3 benchmarks/bar-truth-2026-12/score.py --sheet-dir out/print/2448-bar-truth/litolff-p2 --read <read dir> --filled benchmarks/bar-truth-2026-12/filled/litolff-p2.txt`
+(counts in `score-litolff-p2.json`). Of the notes on the page the program wrote 456 pitches right, 38 wrong and left
+33 unread; values 487 right / 5 wrong / 33 unread; rests 230 / 3 / 5; 9 notes or rests the page does not have; ties
+45 / 6 / 20; tremolo slashes 0 / 0 / 14; dynamics 74 / 11 / 9; cresc. words 7 / 0 / 12; fermatas 15 / 1 / 6.
+~~slurs and staccato are not written at all~~ -- **withdrawn 2026-12-12: a scorer fault** (`fill.program_marks` never
+read `<slur>` or `<staccato>`; the manager caught it). Re-scored below ("The scorer reads every mark"). Where the
+wrong ones are:
+- **The opening rest of a bar read as a note** (bar 18 Fl/Ob/Cl): the eighth rest is missed and every pitch after it
+  slides one place, so one miss costs three or four wrong pitches.
+- **Naturals and sharps not carried** (Vc 18 B natural x3, Vl I 39 E natural x2, Vl II 21 B natural, Cl 21 C#,
+  Vl II 20 F# written E#).
+- **The page's last bar** (bar 48: Fl, Ob, Cl, Hn, Fag, Vla all wrong) and the bars just before it, where the
+  chords are close and at the system's right edge.
+- **A2 unisons written as extra notes** (Fag/Cl/Hn/Ob 21-22) and **dynamics one step off** (fff for ff, f for sf).
+
+**My filled reading** (the pre-fill on the tiles): pitch 519 / 7 / 1, values 523 / 3 / 1, rests 233 / 1 / 4, ties
+70 / 0 / 1, dynamics 77 / 8 / 9. Of the 57 notes and rests I added or changed, 54 were right and 3 wrong (Cl 18's
+two chords a third high, Vc 18's lower voice). Of the 342 bars answered on the filled sheets, 290 were exactly as sent (notes and marks) and 315 had
+the notes exactly as sent; most of his corrections were marks.
+**Process lesson:** the program's wrong pitches come in runs from ONE upstream miss (a rest, an accidental in force,
+the edge of the system) -- score by place, and read the first wrong mark in a bar before the rest. **Open:** the
+quadruple stop in Vl I 21 (three black heads under a hollow G on one stem) is scored as written here; how to encode
+it is Sean's question.
+
+Tiles 174 and 251 answered later the same day (Vl I 35 B-flat x3 D, no sign before the first note; Cl 17 a whole
+rest): all 352 bars of the page are Sean's truth. The score above was run on 350; rerun `score.py` for the 352.
+
+## What a filled reading must carry (from Sean's answers on Litolff p2) -- the checklist for the next pages
+
+Sean (2026-12-12): *"I like this process, but I do think that I would prefer no more than four sheets at a time"*:
+sheets now go in batches of four (`tiles.py --batch`, default 4). Before a page is sent, its filled reading carries:
+- **Every rest at its onset**, the opening eighth rest above all (bar 18's missing rest cost three wrong pitches each).
+- **Two players on one staff**: both playing one pitch = a2 unison, two voices `X || X` (stems both ways, ties above
+  and below); one resting = `X || R` (the whole rest hangs below the staff); a chord on one stem = both players.
+- **A string staff that divides** ("Basso" in Vc/Cb 18: cello above, bass below) = two voices.
+- **Accidentals in force**: a natural or sharp printed earlier in the bar holds for the bar; a note tied over the
+  barline carries its accidental with no sign printed; a courtesy accidental is noted.
+- **Marks**: every dynamic (sf is not f; ff is not fff), cresc./dim. words (on EVERY staff of the bar), fermatas
+  (over a rest too), "Basso"/"a2"-type words, slurs and staccato dots, ties into and out of the bar.
+- **Clef changes** at their printed place (Fag tenor clef at the END of bar 35, bass clef again at the end of 37).
+- The program's draft of a page (`tiles.py --draft FILE`) is the starting point; it is never truth.
+
+**Score on all 352 bars, with Sean's string-chord ruling** (2026-12-12, DECISIONS at 427a079cc: a string chord
+with mixed printed lengths is read as printed and written as one chord of its longest note). The scorer now counts
+a shorter note on a string staff right when it is written at the chord's longest printed length (Vl I 21's three
+quarter heads written as halves); on every other staff mixed lengths stay separate voices and are scored as such.
+Program: pitch 458 right / 39 wrong / 34 unread; value 493 / 2 / 34 (was 5 wrong: the three were Vl I 21); rest
+231 / 3 / 5; marks unchanged. My filled reading: pitch 523 / 7 / 1; value 530 / 0 / 1; my additions 56 right, 3 wrong.
+
+## Litolff page 3 (bars 49-82): all 320 staff-bars are Sean's truth (2026-12-12)
+
+Seven batches of at most four sheets (Sean 12-12: long voice answers get lost). Of 320 tiles sent filled, Sean
+changed the notes of 2 (bassoons and viola bar 77: an E-natural printed against the key) and one tie (horns bar 62
+tied into 63, settled on a larger crop). Marks he corrected: the bassoons' slurs in bars 67-82 are two, one per
+player, above and below; violin I bar 64 lies under a slur from bar 63. The rest of his notes were faults of our
+DRAWING, each fixed in `fill.py`/`tiles.py` and the sheets rebuilt with numbering unchanged: decrescendo hairpins
+drawn as crescendo; arcs forced above (now opposite the stems, Sean's question answered: yes); a tie into a bar
+drawn on the wrong side; a page's and a system's first bar not taking their ties in from the bar before (the
+system one looked up the staff by NUMBER, and the second system has fewer staves -- same fault on Brahms p1); a
+lone whole rest of one player drawn low (now at the fourth line where the other player leaves room); rest bars cut
+off at the right (the drawn bar had no meter, so Verovio sized it too narrow).
+
+`score.py` on page 3 (program read at 7df763208, context pages 2-3) -- the program's export: pitch 332 right / 42
+wrong / 16 unread; value 367/2/16; tie 38/12/21; extra 10; slashes 0/0/18. (~~dynamics 23/1/0; slurs 0/0/82~~:
+withdrawn, a scorer fault -- see the next section.)
+**The rest line (32 right / 122 wrong) is an artifact of how we ran it, not a program fault on a movement**: the
+run starts at page 2, which prints no meter, so the export carries no `<time>` at all on page 3 and writes each
+whole-bar rest as four quarters in a 2/4 bar. A whole-movement run sees the meter on page 1; re-read page 3 with
+context from page 1 before using its rest count. My filled reading scores 0 wrong only because the truth is my
+reading with Sean's corrections applied -- the fair measure is the line above (2 notes, 1 tie, the bassoon slurs).
+
+## The scorer reads every mark -- the "0 slurs" was ours, not the program's (2026-12-12)
+
+The manager found that `fill.program_marks` read only dynamics, cresc./dim. words and fermatas from the program's
+file, so every slur and staccato the program wrote counted as unread (Sean had asked whether we had slurs and lost
+them: we had them -- p3's file holds 47 slur starts, 47 stops, 21 staccatos). `score.py` now reads every mark the
+truth can name, one spelling for the truth, the program and my reading (`canon`): each `<slur>` start/stop (one per
+slur number and onset, not one per chord note), a slur open over a whole bar = `slur-through` (followed bar to bar
+through the part), one staccato per event, wedges (hairpins), printed words, clef changes. Matching decisions:
+- `slur2-x` (both players on one stem, a slur each: Sean, p3 tiles 114-120) counts as TWO slurs: a file with one
+  slur there scores one right and one unread.
+- p2's `arc-to-next` / `arc-from-prev` are a slur leaving / entering the bar.
+- The program's own red UNREAD words are not printed words: an "arc: tie or slur unread" / "slur to unread note"
+  stands against a truth slur as UNREAD (never wrong; a leftover one may be a tie, scored with the events, and counts
+  nowhere); the blue "dyn." (a dynamic seen, not named) stands against a truth dynamic as unread, and is wrong where
+  the truth has none. The red "unread note", "meter?" and tie notes are scored with the events.
+- Clef changes are scored only where the page's truth records them as marks (p3 yes; p2's answers predate clef
+  marks -- its tenor clefs are in the notes of tiles 144 and 323).
+
+Corrected marks, the program's export (right / wrong / unread):
+
+| page | slur | staccato | dynamic | word | fermata | hairpin |
+|---|---|---|---|---|---|---|
+| Litolff p2 (352 bars) | 14 / 0 / 1 | 10 / 5 / 0 | 74 / 11 / 9 | 7 / 0 / 9 | 15 / 1 / 6 | 0 / 0 / 0 |
+| Litolff p3 (320 bars) | 66 / 17 / 32 | 0 / 2 / 0 | 23 / 3 / 0 | 1 / 0 / 1 | 0 / 0 / 0 | 0 / 0 / 1 |
+
+p2's marks are judged only on the sheets after the first ones (where marks were shown), so its slur count is 15, not
+all of the page's. Most of p3's 17 wrong slurs are TIES the program wrote as slurs: an arc over held notes of one
+pitch (horns 62-64, clarinets 50-55, oboes and horns 49-51). Of the 32 unread: strings 19 (Vl I 9, Vl II 6, Va 4),
+bassoons 8 (on the double slurs of bars 67-82), flutes 5. My filled reading on p2 drew no slurs or staccato (15 and 10 unread) -- the
+first sheets showed none; p3's reading scores clean only because it IS the truth with Sean's corrections applied.
+
+**Sean 2026-12-12 (Brahms p1 tile 34), a page fact for the word readers:** *"Pizz can only belong to strings - never a
+timp. Those markings were being written above the staff they correspond to."* -- pizz./arco name only a string
+staff, and are printed ABOVE the staff they belong to (so a pizz. just below the timpani is the violins'). Not yet
+in `docs/page-facts.md` (this lane does not land; the manager to carry it).
+
+
+**Timpani tremolo with dots (Sean, 2026-12-12, Brahms p1 bar 21, tile 85).** One slash through the stem of a dotted half and six small staccato dots above the one note: a measured tremolo played as six short, bouncing eighths. The truth writes it `G2/2.*` with `staccato@0`; the six dots live in the answer's note, since the grammar holds one staccato per onset.
+
+## Order from here (Sean 2026-12-17)
+
+State: 2,197 bars are Sean's truth -- Litolff pages 2, 3, 4, 6, 8, 9 (1,995) and Brahms page 1 (202). Page 9 scored:
+the program's export 24 pitches wrong and 24 unread of 455; my filled reading 0 wrong after his answers.
+Asked whether to keep on Litolff (11, 16 filled) or move to the seven filled Brahms pages, Sean: *"Switch to Brahms after
+page 10"*. Litolff 11 and 16 are set aside (filled, sheets built, not sent); Brahms 4, 5, 8, 12, 14, 19, 25 follow page 10.
+Why: Breitkopf shatters where Litolff merges, so a fix is checked on both; 202 Brahms bars against ~2,000 Litolff could
+not show a Brahms regression.
+Litolff page 10 complete (319 of 319, 2026-12-17): the program's export 85 pitches wrong and 65 unread of 640, slurs 30
+wrong of 42; my filled reading 0 wrong after his answers (my additions 143 right, 0 wrong). Litolff truth: 7 pages, 2,314 bars.

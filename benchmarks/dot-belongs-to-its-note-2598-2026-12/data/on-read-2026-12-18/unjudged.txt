@@ -1,0 +1,11 @@
+brahms p14 14/1/0/4  dot lost .
+brahms p14 14/1/0/4  dot lost .
+brahms p19 19/1/2/8  blue lost guessed
+brahms p19 19/1/2/8  blue lost guessed
+brahms p19 19/1/2/8  blue lost guessed
+brahms p19 19/1/2/8  blue lost guessed
+brahms p19 19/1/2/8  blue lost guessed
+brahms p19 19/1/2/8  blue lost guessed
+brahms p19 19/1/2/8  blue lost guessed
+brahms p19 19/1/2/8  dot lost .
+brahms p25 25/1/10/5  dot lost .

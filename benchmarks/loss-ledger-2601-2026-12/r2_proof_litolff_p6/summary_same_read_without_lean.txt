@@ -1,0 +1,130 @@
+LOSS LEDGER (ROADMAP 2.601): every mark of Sean's bar truth the saved read loses or writes wrong, by the stage WE first lost it
+
+  litolff pp 6 <- read litolff.off.musicxml
+
+TOTALS against `bar_truth score` (lost + right per kind and page): AGREE on every kind and page
+
+FIRST LOSSES 167 (hidden 72), and 100 more items hanging on them; right 1292
+
+BY STAGE (first losses; hidden in brackets)
+  stage                                                Litolff         hangs
+  cannot tell from the saved record                    53 (31)         18
+  ADJUDICATE: decided to another value                 29 (11)         15
+  GATHER: never boxed                                  27 (10)         41
+  ADJUDICATE: kept where nothing is printed            17 (6)          1
+  after GATHER: boxed, then lost (cannot tell where)   14 (6)          3
+  EXPORT: written at another beat or place             10 (4)          4
+  ADJUDICATE: left open                                8 (1)           11
+  ADJUDICATE: refused                                  5 (3)           7
+  EXPORT: decided, not written                         2 (0)           3
+  GATHER: boxed as another kind                        2 (0)           3
+  pipeline stage: ADJUDICATE 59, cannot tell 53, GATHER 29, after GATHER 14, EXPORT 12
+
+GROUPS by (kind, stage, reader, reason), largest first -- lost per publisher, hidden, items hanging on them
+   1. note     cannot tell from the saved record            accidental to note                       no detector box for a sign beside the head
+      lost Litolff 31 | hidden 19 | hangs 18 | missing: accidental
+   2. note     GATHER: never boxed                          detector                                 no box at its place
+      lost Litolff 13 | hidden 6 | hangs 26 | missing: ink_reads
+   3. rest     GATHER: never boxed                          detector                                 no rest box at its place
+      lost Litolff 13 | hidden 3 | hangs 15 | missing: ink_reads
+   4. note     ADJUDICATE: kept where nothing is printed    adjudicate_notehead_is_not_a_notehead    head box (detector) kept: notehead
+      lost Litolff 9 | hidden 2 | hangs 0
+   5. word     cannot tell from the saved record            -                                        no detector class for a word
+      lost Litolff 7 | hidden 6 | hangs 0 | missing: words
+   6. word     cannot tell from the saved record            -                                        written where he has none; no detector class for a word
+      lost Litolff 6 | hidden 1 | hangs 0 | missing: words
+   7. note     after GATHER: boxed, then lost (cannot tell where) accidental to note                       a sign box beside the head, within a step of its height (accidentalFla...
+      lost Litolff 5 | hidden 3 | hangs 1 | missing: accidental
+   8. note     ADJUDICATE: decided to another value         head placement                           a step off; its box stands at our height; no other box at his height
+      lost Litolff 5 | hidden 1 | hangs 1 | missing: pitch
+   9. slash    cannot tell from the saved record            -                                        no tremolo read saved
+      lost Litolff 5 | hidden 2 | hangs 0 | missing: slash
+  10. note     ADJUDICATE: left open                        adjudicate_duration                      beams_ambiguous
+      lost Litolff 4 | hidden 0 | hangs 6
+  11. note     ADJUDICATE: decided to another value         head placement                           a step off; its box stands at his height; no other box at his height
+      lost Litolff 4 | hidden 3 | hangs 0 | missing: pitch
+  12. rest     EXPORT: written at another beat or place     export                                   its rest box written at another beat
+      lost Litolff 4 | hidden 2 | hangs 0
+  13. note     ADJUDICATE: decided to another value         head placement                           two or more steps off; its box stands at our height; no other box at h...
+      lost Litolff 3 | hidden 1 | hangs 5 | missing: pitch
+  14. note     EXPORT: written at another beat or place     export                                   his note of another beat written here (the bar's time slid)
+      lost Litolff 3 | hidden 0 | hangs 1
+  15. note     ADJUDICATE: decided to another value         adjudicate_duration                      head_and_marks
+      lost Litolff 3 | hidden 1 | hangs 0
+  16. note     ADJUDICATE: decided to another value         head placement                           two or more steps off; its box between; no other box at his height
+      lost Litolff 2 | hidden 0 | hangs 5 | missing: pitch
+  17. note     ADJUDICATE: refused                          adjudicate_notehead_is_not_a_notehead    on_a_dynamic_letter
+      lost Litolff 2 | hidden 1 | hangs 4
+  18. note     ADJUDICATE: left open                        adjudicate_duration                      head_fill_from_ink
+      lost Litolff 2 | hidden 0 | hangs 3
+  19. note     EXPORT: written at another beat or place     export                                   its pitch written at another beat
+      lost Litolff 2 | hidden 2 | hangs 2
+  20. note     after GATHER: boxed, then lost (cannot tell where) accidental to note                       a sign box beside the head, within a step of its height (accidentalSha...
+      lost Litolff 2 | hidden 1 | hangs 2 | missing: accidental
+  21. note     ADJUDICATE: decided to another value         head placement                           a step off; its box between; no other box at his height
+      lost Litolff 2 | hidden 1 | hangs 1 | missing: pitch
+  22. note     ADJUDICATE: decided to another value         head placement                           a step off; its box stands at his height; the box at his height: decid...
+      lost Litolff 2 | hidden 1 | hangs 1 | missing: pitch
+  23. dynamic  after GATHER: boxed, then lost (cannot tell where) detector                                 boxed dynamicP
+      lost Litolff 2 | hidden 0 | hangs 0 | missing: mark_reading
+  24. dynamic  ADJUDICATE: decided to another value         dynamic reading                          letters boxed differ from written
+      lost Litolff 2 | hidden 1 | hangs 0 | missing: mark_reading
+  25. note     after GATHER: boxed, then lost (cannot tell where) accidental to note                       a sign box beside the head, within a step of its height (accidentalNat...
+      lost Litolff 2 | hidden 0 | hangs 0 | missing: accidental
+  26. staccato ADJUDICATE: kept where nothing is printed    detector                                 boxed articStaccatoAbove
+      lost Litolff 2 | hidden 2 | hangs 0 | missing: articulation
+  27. note     EXPORT: decided, not written                 export                                   the bar's red reason: partial:value_narrowed
+      lost Litolff 1 | hidden 0 | hangs 3
+  28. note     ADJUDICATE: left open                        reconcile_unjoined_dots                  dot_seen_beside_a_plain_note
+      lost Litolff 1 | hidden 0 | hangs 2
+  29. note     ADJUDICATE: decided to another value         head placement                           a step off; its box stands at our height; the box at his height: given...
+      lost Litolff 1 | hidden 0 | hangs 2 | missing: pitch
+  30. note     GATHER: boxed as another kind                detector                                 boxed as rest16th
+      lost Litolff 1 | hidden 0 | hangs 2
+  31. note     ADJUDICATE: refused                          adjudicate_notehead_is_not_a_notehead    stacked_head_duplicate
+      lost Litolff 1 | hidden 1 | hangs 1
+  32. note     ADJUDICATE: refused                          adjudicate_notehead_is_not_a_notehead    tremolo_slash_crosses_stem
+      lost Litolff 1 | hidden 0 | hangs 1
+  33. note     GATHER: boxed as another kind                detector                                 boxed as rest8th
+      lost Litolff 1 | hidden 0 | hangs 1
+  34. note     ADJUDICATE: kept where nothing is printed    adjudicate_notehead_is_not_a_notehead    head box (yolo_rescue_stem_head) kept: stem_end_ink_only
+      lost Litolff 1 | hidden 0 | hangs 1
+  35. note     ADJUDICATE: refused                          adjudicate_notehead_is_not_a_notehead    notehead_is_a_duplicate_box
+      lost Litolff 1 | hidden 1 | hangs 1
+  36. note     EXPORT: written at another beat or place     export                                   its box written at another beat
+      lost Litolff 1 | hidden 0 | hangs 1
+  37. clef     after GATHER: boxed, then lost (cannot tell where) detector                                 boxed clefG
+      lost Litolff 1 | hidden 1 | hangs 0 | missing: clef
+  38. clef     cannot tell from the saved record            -                                        written from no box of its kind
+      lost Litolff 1 | hidden 1 | hangs 0 | missing: clef
+  39. clef     ADJUDICATE: kept where nothing is printed    detector                                 boxed clefCTenor
+      lost Litolff 1 | hidden 0 | hangs 0 | missing: clef
+  40. clef     after GATHER: boxed, then lost (cannot tell where) detector                                 boxed clefF
+      lost Litolff 1 | hidden 1 | hangs 0 | missing: clef
+
+BY KIND, both publishers: right of all (first losses / hanging)
+  kind       Litolff                     
+  note       1056 of 1227 (112 / 59)     
+  tie        31 of 53 (1 / 21)           
+  rest       157 of 177 (20 / 0)         
+  word       12 of 27 (14 / 1)           
+  slash      11 of 25 (5 / 9)            
+  dynamic    19 of 32 (7 / 6)            
+  clef       1 of 6 (5 / 0)              
+  slur       5 of 9 (0 / 4)              
+  staccato   0 of 3 (3 / 0)              
+
+WHAT THE SAVED READ LACKS: rows whose stage or reason the record cannot settle, by the field that would settle them
+  accidental      41 rows (41 of them 'cannot tell' / stage unknown) -- the accidental reads (page_accidental_ink) and accidental_owner verdicts (which note a sign was given to)
+  ink_reads       26 rows (0 of them 'cannot tell' / stage unknown) -- the reads with no box (page_heads, unboxed ink, Q.INK) at GATHER
+  pitch           21 rows (0 of them 'cannot tell' / stage unknown) -- the pitch / notehead_staff_position verdicts (where a head was placed on its staff)
+  words           14 rows (14 of them 'cannot tell' / stage unknown) -- the direction_word observations (the text reader's reads; no detector class carries a word)
+  mark_reading     7 rows (3 of them 'cannot tell' / stage unknown) -- the dynamic / direction cell verdicts and dynamic_is_not_a_dynamic (how a dynamic or word was read, kept or dropped)
+  clef             5 rows (3 of them 'cannot tell' / stage unknown) -- the clef reads (page-wide clef pass)
+  slash            5 rows (5 of them 'cannot tell' / stage unknown) -- the stem_slash / tremolo observations
+  articulation     3 rows (1 of them 'cannot tell' / stage unknown) -- the articulation / dot-role verdicts (a staccato dot read, given to its note or not)
+  arc_trace        1 rows (1 of them 'cannot tell' / stage unknown) -- the page_arc / page_span observations (an arc's ink seen and not traced)
+
+Matching is by place: (page, system, staff, cell), then the beat's x from the written notes of the system's bar and the height
+from the staff's written notes; a row whose place could not be found says 'cell only' or 'cannot tell'. Labels are the record's
+own reader and reason words; nothing here is checked on the print.

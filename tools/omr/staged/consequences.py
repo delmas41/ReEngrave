@@ -642,6 +642,34 @@ def lone_event_fills_bar_enabled() -> bool:
     return raw.strip().lower() not in ("0", "false", "no", "off", "")
 
 
+#: ROADMAP 2.597, default OFF (built OFF; Sean 2026-12-17 "Yes build both"). THE RULE, as a musician says it: where every other note and rest in the
+#: bar is read, and one note could be one of two lengths, and the longer of the two fills the bar exactly, write the longer, in blue. Never where
+#: anything else in the bar is unread, guessed or left out; never a length the note's own marks do not offer; never move a note that is read.
+#: His words, 2026-10-17: *"I don't think the bar total should lengthen a note except under 1 very specific condition: if all of the other notes are
+#: confident and the one note in question has 2 options - one shorter and one longer - if the longer one fills the bar then it can lengthen it. If
+#: anything else is unsure it could easily start making up durations"*. STAGED INFER, `inferences.two_lengths_decline` / `_two_length_guesses`
+#: (beside 2.158's lone-event rule, `collapse_narrowed_by_bar`); reason `bar_fills_with_the_longer`. Allow-list: only `1/true/yes/on` turns it on.
+BAR_FILLS_WITH_THE_LONGER_ENV = "OMR_BAR_FILLS_WITH_THE_LONGER"
+
+
+def bar_fills_with_the_longer_enabled() -> bool:
+    import os
+    return os.environ.get(BAR_FILLS_WITH_THE_LONGER_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+#: ROADMAP 2.597, default OFF, its own switch (judged apart). THE ONE WIDENING, his words 2026-12-09, asked "a black head with ink beside it and no
+#: stem joined: quarter or eighth?": *"with no stem it could be either. Probably best to determine with measure math if everything else is sure."*
+#: OURS (labelled ours, DECISIONS 2026-12-09): for that note only -- a black head the stem reader found no stem for, narrowed to exactly a quarter or
+#: an eighth -- the bar may choose EITHER of the two, whichever one fills the bar exactly (never both, never neither), the note written GUESSED (blue);
+#: every other note and rest of the bar read, as above. Reason `bar_settles_stemless_black_head`. Allow-list.
+BAR_SETTLES_STEMLESS_BLACK_HEAD_ENV = "OMR_BAR_SETTLES_STEMLESS_BLACK_HEAD"
+
+
+def bar_settles_stemless_black_head_enabled() -> bool:
+    import os
+    return os.environ.get(BAR_SETTLES_STEMLESS_BLACK_HEAD_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 #: ROADMAP 2.168, default ON (Sean 2026-10-18, DECISIONS: the bar MARKS, never moves, a decided note it disagrees with). Where
 #: `reconcile_duration` (meter known, a bar holding NO narrowed note) would have moved a DECIDED note -- one unique landing, the
 #: move 2.162's block now declines -- the note keeps its value and is written GUESSED (blue) carrying the bar's alternative as a

@@ -18334,6 +18334,34 @@ def direction_text_enabled() -> bool:
         "0", "", "false", "no", "off")
 
 
+from . import word_near_miss as _word_near_miss
+
+
+def _word_ink_echoes(pws: Any, page_dict: Dict[str, Any], cand: Any, d: Any, key_of_page_staff: Dict[int, Tuple[int, int]],
+                     p: int, state: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """ROADMAP 2.588 r3 (flag `OMR_WORD_INK_ECHO`, default ON; `word_near_miss` module doc). Where a READ word's own ink stands again
+    on the other staves of its system: `{staff, cell, box, score, recall, precision}` per staff, the staff and bar read from that staff's
+    own lines and bar spans. Recorded for every READ word (2.588 r3c: the 2.303 copy of a tempo word is confirmed by the same ink); the
+    echo itself never writes a tempo word, a part name or a reading that carries a dynamic (`text._ink_echo_words`)."""
+    from .. import direction_text as DT
+    rgb = getattr(getattr(pws, "page", None), "rgb", None)       # the form of `gather_page_ink_marks` (`gather_far_head_ledger_positions`): a page with no raster has no ink to read
+    if rgb is None or getattr(rgb, "ndim", 0) < 2:
+        return []
+    if "ink" not in state:
+        page = pws.page
+        state["ink"] = DT._page_ink(page) > 0
+        state["sd"] = DT._staff_dicts(page_dict)
+    out = []
+    for e in _word_near_miss.ink_echoes(state["ink"], pws.staves, cand.bbox_page, int(cand.staff_index)):
+        key = key_of_page_staff.get(int(e["staff_on_page"]))
+        sd = state["sd"].get(int(e["staff_on_page"]))
+        m = DT._measure_at(DT._measure_spans(sd), int(e["box"][0])) if sd else None
+        if key is None or m is None:
+            continue
+        out.append(dict(e, staff=R.staff(p, key[0], key[1]).to_key(), cell=int(m)))
+    return out
+
+
 def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
                            local: Dict[int, Tuple[int, int]],
                            detections: Dict[str, List[Any]], *,
@@ -18558,6 +18586,7 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
 
     n_read = int(info.get("n_read") or 0)
     n_obs = 0
+    _echo_state: Dict[str, Any] = {}       # ROADMAP 2.588 r3: the page's ink and staff-line rows, made once
     touched = set()
     for ci, cand in enumerate(candidates):
         key = key_of_page_staff.get(int(cand.staff_index))
@@ -18596,7 +18625,10 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
                         page_n_candidates=len(candidates),
                         page_n_rejected_by_lexicon=len(
                             info.get("rejected") or ()),
-                        split_is_page_level=True, **shared)
+                        split_is_page_level=True,
+                        # ROADMAP 2.588 r2 (flag OMR_KEEP_REFUSED_WORD_READINGS, OFF): every string the OCR gave for this candidate, as read. Recording only.
+                        **({"readings": [str(t) for t in ((info.get("seen") or {}).get(ci) or ())]} if _word_near_miss.keep_readings_enabled() else {}),
+                        **shared)
             continue
         if hits and page_dict.get("erase_ink"):
             # ROADMAP 2.254 r3 (flag OMR_HAIRPIN_REACH; `erase_ink` is only filled under it): where a hairpin read runs through the OCR box,
@@ -18609,6 +18641,10 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
             if ib is not None:
                 shared = {**shared, "ink_boxes": ib}
         for d in hits:
+            # ROADMAP 2.588 r3 (flag OMR_WORD_INK_ECHO, ON): where this READ word's own ink stands again on the other staves of the
+            # system (`word_near_miss.ink_echoes`). Recording only; ADJUDICATE (`text._ink_echo_words`) writes it, blue.
+            _echoes = _word_ink_echoes(pws, page_dict, cand, d, key_of_page_staff, p, _echo_state) \
+                if _word_near_miss.echoes_wanted() else None   # the echo, and the two copies confirmed by the same ink test
             reader = (READERS.TESSERACT if d.reader == "tesseract"
                       else READERS.SURYA)
             log.observe(g, Q.DIRECTION_WORD, d.text, reader=reader,
@@ -18641,6 +18677,7 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
                         # independent rows is the obvious next step and is
                         # deliberately not taken here.
                         page_conflicts=len(info.get("conflicts") or ()),
+                        **({"ink_echoes": _echoes} if _echoes is not None else {}),
                         **shared)
             n_obs += 1
 

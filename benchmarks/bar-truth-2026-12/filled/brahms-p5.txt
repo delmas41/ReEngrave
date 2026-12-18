@@ -1,0 +1,316 @@
+# Brahms Symphony 1, mvt 1 (Breitkopf), pdf page 5 (bars 79-96, the printed numbers): MY reading of every bar, made 2026-12-13 (ROADMAP 2.448).
+# A PRE-FILL, never truth: it starts from the program's draft (brahms-p5.draft.txt) and corrects every bar
+# from the page (local staff lines at each bar, key, meter 6/8, the other instruments).
+# Only Sean's answer turns a bar into truth.
+# NUMBERING: bars carry the numbers PRINTED on the page (79 opens system 0, 87 opens system 1).
+# Grammar: see filled/litolff-p2.txt header and filled/brahms-p1.txt. Marks in braces {mark@onset}, onset in quarter notes.
+# Marks beyond p1: a2@ (the printed "a 2"), tr@ (timpani roll "tr"),
+# accent@ = a ">" printed on a note; staccatissimo@ = the solid wedge above/below a head.
+
+[0 Flute]   # system 0, staff 0
+79: Ab5+F6/4. Fb6/4.  {slur-start@0}
+80: Eb6/4 r/8 Ab5+Gb6/4.  {slur-stop@0 slur-start@1.5}
+81: Ab5+G6/4. F6/4.  {slur-through@0}
+82: Eb6/4 r/8 r/4 r/8  {slur-stop@0}
+83: R
+84: An5/4.~ A5/8. Bn5/16 C6/16 D6/16  {ff@0 a2@0 slur-start@2.25}
+85: C6/4.~ C6/8. D6/16 Eb6/16 F6/16  {slur-stop@0 slur-start@2.25}
+86: Eb6/4.~ Eb6/8. F6/16 G6/16 Ab6/16  {slur-stop@0 slur-start@2.25}
+
+[1 Oboe]   # system 0, staff 1
+79: F5/4. Fb5/4.  {a2@0 slur-start@0}
+80: Eb5/4 r/8 Gb5/4.~  {slur-stop@0 slur-start@1.5}
+81: Gb5/4. F5/4.  {slur-through@0}
+82: Eb5/4 r/8 An4/4 C5/8  {slur-stop@0 hairpin-cresc@1.5 slur-start@1.5 slur-stop@2.5}
+83: An5/4 C5/8 An4/4 C5/8  {hairpin-cresc-cont@0 hairpin-stop@2.5 slur-start@0 slur-stop@1 slur-start@1.5 slur-stop@2.5}
+84: An4+An5/4.~ A4+A5/8. Bn4+Bn5/16 C5+C6/16 D5+D6/16  {ff@0 slur-start@2.25}
+85: C5+C6/4.~ C5+C6/8. D5/16 Eb5/16 F5/16  {slur-stop@0 a2@2.25 slur-start@2.25}
+86: Eb5/4.~ Eb5/8. F5/16 G5/16 Ab5/16  {slur-stop@0 slur-start@2.25}
+
+[2 Clarinet]   # system 0, staff 2
+79: G4+G5/4. Gb4+Gb5/4.  {slur-start@0}
+80: F4+F5/4 r/8 Ab4+Ab5/4.~  {slur-stop@0 slur-start@1.5}
+81: Ab4+Ab5/4. G4+G5/4.  {slur-through@0}
+82: F4+F5/4 r/8 Bn3+Bn4/4 D4+D5/8  {slur-stop@0 hairpin-cresc@1.5 slur-start@1.5 slur-stop@2.5}
+83: Bn4+Bn5/4 D4+D5/8 Bn3+Bn4/4 D4+D5/8  {hairpin-cresc-cont@0 hairpin-stop@2.5 slur-start@0 slur-stop@1 slur-start@1.5 slur-stop@2.5}
+84: Bn4+Bn5/4.~ B4+B5/8. C#5+C#6/16 D5+D6/16 E5+E6/16  {ff@0 slur-start@2.25}
+85: D5+D6/4.~ D5+D6/8. E5/16 Fn5/16 G5/16  {slur-stop@0 a2@2.25 slur-start@2.25}
+86: F5/4.~ F5/8. G5/16 A5/16 Bb5/16  {slur-stop@0 slur-start@2.25}
+
+[3 Bassoon]   # system 0, staff 3
+79: Ab3+F4/4. Fb4/4.  {slur-start@0}
+80: Eb4/4 r/8 Ab3+Gb4/4.~  {clef-tenor@1.5 slur-stop@0 slur-start@1.5}
+81: Ab3+Gb4/4. F4/4.  {slur-through@0}
+82: Eb4/4 r/8 An2+An3/4 C3+C4/8  {slur-stop@0 hairpin-cresc@1.5 slur-start@1.5 slur-stop@2.5}
+83: An3+An4/4 C3+C4/8 An2+An3/4 C3+C4/8  {hairpin-cresc-cont@0 hairpin-stop@2.5 slur-start@0 slur-stop@1 slur-start@1.5 slur-stop@2.5}
+84: An3+An4/4.~ A3+A4/8. Bn3/16 C4/16 D4/16  {ff@0 a2@2.25 slur-start@2.25}
+85: C4/4.~ C4/8. D4/16 Eb4/16 F4/16  {slur-stop@0 slur-start@2.25}
+86: Eb4/4.~ Eb4/8. F3+F4/16 G3+G4/16 Ab3+Ab4/16  {slur-stop@0 slur-start@2.25}
+
+[4 Contrabassoon]   # system 0, staff 4
+79: R
+80: R
+81: R
+82: R
+83: R
+84: R
+85: R
+86: R
+
+[5 Horn]   # system 0, staff 5
+79: r/4 C4+C5/8*4  {mf@1}
+80: C4+C5/8 r/8*2 r/4 C4+C5/8
+81: C4+C5/8*4 r/8 C4+C5/8
+82: C4+C5/8*4 r/8 C4+C5/8  {cresc.@0}
+83: C4+C5/8*4 r/8 C4+C5/8
+84: C4+C5/8 r/8*2 C4+C5/4.~  {f@1.5 accent@1.5}
+85: C4+C5/8 r/8*2 C4+C5/4.~  {accent@1.5}
+86: C4+C5/4 C4+C5/8 C4+C5/4 C4+C5/8  {staccato@1 staccato@1.5 staccato@2.5}
+
+[6 Horn]   # system 0, staff 6
+79: R
+80: R
+81: R
+82: R
+83: R
+84: R
+85: R
+86: R
+
+[7 Trumpet]   # system 0, staff 7
+79: r/4 r/8 r/4 C4+C5/8  {p@2.5}
+80: C4+C5/8 r/8*2 r/4 r/8
+81: r/4 C4+C5/8*2 r/8*2
+82: r/4 C4+C5/8*2 r/8*2  {cresc.@1}
+83: r/4 C4+C5/8*2 r/8 C4+C5/8
+84: C4+C5/8 r/8*2 C4+C5/4.~  {f@1.5 accent@1.5}
+85: C4+C5/8 r/8*2 C4+C5/4.~  {accent@1.5}
+86: C4+C5/8 r/8 C4+C5/8 C4+C5/4 C4+C5/8  {staccato@1 staccato@1.5 staccato@2.5}
+
+[8 Timpani]   # system 0, staff 8
+79: C3/8*4 r/8*2
+80: r/4 C3/8*4
+81: C3/8 r/8*2 r/4 C3/8
+82: C3/8*4 r/8 C3/8  {cresc.@0}
+83: C3/8*4 r/8 C3/8
+84: C3/8 r/8*2 C3/4.  {f@1.5 tr@1.5 accent@1.5}
+85: C3/8 r/8*2 C3/4.  {tr@1.5 accent@1.5}
+86: C3/8 r/8 C3/8 C3/4 C3/8  {staccato@1 staccato@1.5 staccato@2.5}
+
+[9 Violin]   # system 0, staff 9
+79: C6/4.~ C6/4 Ab5/8  {slur-start@2.5}
+80: C5/4 Ab5/8 C6/4.~  {slur-stop@1}
+81: C6/4 Ab5/8 C5/4 Ab5/8  {slur-start@1 slur-stop@2.5}
+82: C6/4 Ab5/8 C5/4 An5/8  {slur-start@0 slur-stop@1 slur-start@1.5 slur-stop@2.5 hairpin-cresc@1.5}
+83: C6/4 A5/8 C5/4 A5/8  {slur-start@0 slur-stop@1 slur-start@1.5 slur-stop@2.5 hairpin-cresc-cont@0 hairpin-stop@2.5}
+84: C6/4 r/8 A6/4.~  {staccato@0 ff@1.5 accent@1.5}
+85: A6/4. Ab6/4.~  {accent@1.5}
+86: Ab6/8 r/8 G6/8 Eb6/4 C6/8  {staccato@1 staccato@1.5 staccato@2.5}
+
+[10 Violin]   # system 0, staff 10
+79: C5/4.~ C5/4 Ab4/8  {slur-start@2.5}
+80: C4/4 Ab4/8 C5/4.~  {slur-stop@1}
+81: C5/4 Ab4/8 C4/4 Ab4/8  {slur-start@1 slur-stop@2.5}
+82: C5/4 Ab4/8 C4/4 An4/8  {slur-start@0 slur-stop@1 slur-start@1.5 slur-stop@2.5 hairpin-cresc@1.5}
+83: C5/4 A4/8 C4/4 A4/8  {slur-start@0 slur-stop@1 slur-start@1.5 slur-stop@2.5 hairpin-cresc-cont@0 hairpin-stop@2.5}
+84: C5/4 r/8 En4+C5+An5/4.~  {staccato@0 ff@1.5 accent@1.5}
+85: C5+A5/4. C5+Ab5/4.~  {accent@1.5}
+86: C5+Ab5/8 r/8 G5/8 Eb5/4 C5/8  {staccato@1 staccato@1.5 staccato@2.5}
+
+[11 Viola]   # system 0, staff 11
+79: F4/4. Fb4/4.  {slur-start@0}
+80: Eb4/4 r/8 Gb4/4.~  {slur-stop@0 slur-start@1.5}
+81: Gb4/4. F4/4.  {slur-through@0}
+82: Eb4/4 Gb4/8~ Gb4/4 F4/8  {slur-stop@0 sf@1}
+83: Eb4/8 r/8 Gb3/8~ Gb3/4 F3/8  {staccato@0 sf@1}
+84: Eb3/8 r/8*2 En3/4.  {staccato@0 ff@1.5 accent@1.5}
+85: F3/8 r/8*2 F3/4.  {accent@1.5 slur-start@1.5}
+86: F#3/8 r/8 G3/8 C4/4 Eb4/8  {slur-stop@0 staccato@1 staccato@1.5 staccato@2.5}
+
+[12 Cello]   # system 0, staff 12
+79: Ab3/4.~ Ab3/4 C3/8  {slur-start@2.5}
+80: Ab2/4 C3/8 Ab3/4.~  {slur-stop@1}
+81: Ab3/4 C3/8 Ab2/4 C3/8  {slur-start@1 slur-stop@2.5}
+82: Ab3/8 r/8 Gb4/8~ Gb4/4 F4/8  {sf@1}
+83: Eb4/8 r/8 Gb3/8~ Gb3/4 F3/8  {staccato@0 sf@1}
+84: Eb3/8 r/8*2 En3/4.  {staccato@0 ff@1.5 accent@1.5}
+85: F3/8 r/8*2 F3/4.  {accent@1.5 slur-start@1.5}
+86: F#3/8 r/8 G3/8 C4/4 Eb4/8  {slur-stop@0 staccato@1 staccato@1.5 staccato@2.5}
+
+[13 Contrabass]   # system 0, staff 13
+79: Ab3/4.~ Ab3/4 C3/8  {slur-start@2.5}
+80: Ab2/4 C3/8 Ab3/4.~  {slur-stop@1}
+81: Ab3/4 C3/8 Ab2/4 C3/8  {slur-start@1 slur-stop@2.5}
+82: Ab3/8 r/8 Gb4/8~ Gb4/4 F4/8  {sf@1}
+83: Eb4/8 r/8 Gb3/8~ Gb3/4 F3/8  {staccato@0 sf@1}
+84: Eb3/8 r/8*2 En3/4.  {staccato@0 ff@1.5 accent@1.5}
+85: F3/8 r/8*2 F3/4.  {accent@1.5 slur-start@1.5}
+86: F#3/8 r/8 G3/8 C4/4 Eb4/8  {slur-stop@0 staccato@1 staccato@1.5 staccato@2.5}
+
+[0 Flute]   # system 1, staff 0
+87: G6/4 Eb6/8 C6/4 Ab5/8  {staccato@0 staccato@1 staccato@1.5 staccato@2.5}
+88: G5/8 r/8*2 r/4 r/8  {staccato@0}
+89: r/4 r/8 G5+G6/8 r/8*2  {staccatissimo@1.5}
+90: Ab5+Ab6/8 r/8*2 G5+G6/4.~  {staccatissimo@0 accent@1.5}
+91: G5+G6/4 r/8 Bb5/8 r/8*2  {a2@1.5 staccatissimo@1.5}
+92: C6/8 r/8*2 Bb5/4.~  {staccatissimo@0 accent@1.5}
+93: Bb5/4 r/8 D6/8 r/8*2  {staccato@1.5}
+94: Eb6/8 r/8*2 D6/8 r/8*2  {staccato@0 staccato@1.5}
+95: F6/8 r/8*2 Eb6/8 r/8*2  {staccato@0 staccato@1.5}
+96: Bb5+Bb6/8 r/8*2 An5+An6/8 r/8*2  {staccato@0 staccato@1.5}
+
+[1 Oboe]   # system 1, staff 1
+87: G5/4 Eb5/8 C5/4 Ab4/8  {staccato@0 staccato@1 staccato@1.5 staccato@2.5}
+88: G4/8 r/8*2 r/4 r/8  {staccato@0}
+89: r/4 r/8 G4+G5/8 r/8*2  {staccatissimo@1.5}
+90: Ab4+Ab5/8 r/8*2 G4+G5/4.~  {staccatissimo@0 accent@1.5}
+91: G4+G5/4 r/8 Bb4+Bb5/8 r/8*2  {staccatissimo@1.5}
+92: C5+C6/8 r/8*2 Bb4+Bb5/4.~  {staccatissimo@0 accent@1.5}
+93: Bb4+Bb5/4 r/8 D5/8 r/8*2  {a2@1.5 staccato@1.5}
+94: Eb5/8 r/8*2 D5/8 r/8*2  {staccato@0 staccato@1.5}
+95: F5/8 r/8*2 Eb5/8 r/8*2  {staccato@0 staccato@1.5}
+96: Bb4+Bb5/8 r/8*2 An4+An5/8 r/8*2  {staccato@0 staccato@1.5}
+
+[2 Clarinet]   # system 1, staff 2
+87: A5/4 F5/8 D5/4 Bb4/8  {staccato@0 staccato@1 staccato@1.5 staccato@2.5}
+88: A4/8 r/8*2 r/4 r/8  {staccato@0}
+89: r/4 r/8 A4+A5/8 r/8*2  {staccatissimo@1.5}
+90: Bb4+Bb5/8 r/8*2 A4+A5/4.~  {staccatissimo@0 accent@1.5}
+91: A4+A5/4 r/8 C5/8 r/8*2  {a2@1.5 staccatissimo@1.5}
+92: D5/8 r/8*2 C5/4.~  {staccatissimo@0 accent@1.5}
+93: C5/4 r/8 E5/8 r/8*2  {staccato@1.5}
+94: F5/8 r/8*2 E5/8 r/8*2  {staccato@0 staccato@1.5}
+95: G5/8 r/8*2 F5/8 r/8*2  {staccato@0 staccato@1.5}
+96: C5+C6/8 r/8*2 Bn4+Bn5/8 r/8*2  {staccato@0 staccato@1.5}
+
+[3 Bassoon]   # system 1, staff 3
+87: G3+G4/4 Eb3+Eb4/8 C3+C4/4 Ab2+Ab3/8  {clef-bass@1 staccato@0 staccato@1 staccato@1.5 staccato@2.5}
+88: G2+G3/8 r/8*2 r/4 r/8  {staccato@0}
+89: r/4 r/8 G3+G4/8 r/8*2  {clef-tenor@1.5 staccatissimo@1.5}
+90: Ab3+Ab4/8 r/8*2 G3+G4/4.~  {staccatissimo@0 accent@1.5}
+91: G3+G4/4 r/8 Bb3/8 r/8*2  {a2@1.5 staccatissimo@1.5}
+92: C4/8 r/8*2 Bb3/4.~  {staccatissimo@0 accent@1.5}
+93: Bb3/4 r/8 D4/8 r/8*2  {staccato@1.5}
+94: Eb4/8 r/8*2 D4/8 r/8*2  {staccato@0 staccato@1.5}
+95: F4/8 r/8*2 Eb4/8 r/8*2  {staccato@0 staccato@1.5}
+96: Bb3/8 r/8*2 An3/8 r/8*2  {clef-bass@2.5 staccato@0 staccato@1.5}
+
+[4 Contrabassoon]   # system 1, staff 4
+87: R
+88: R
+89: R
+90: R
+91: R
+92: R
+93: R
+94: R
+95: R
+96: R
+
+[5 Horn]   # system 1, staff 5
+87: C4+C5/4 C4/8 C4/4 C4/8  {staccato@0 staccato@1 staccato@1.5 staccato@2.5}
+88: G3+G4/8 r/8*2 G3+G4/8 r/8*2  {staccato@0 staccatissimo@1.5}
+89: C4+C5/8 r/8*2 G3+G4/4.~  {staccatissimo@0 accent@1.5}
+90: G3+G4/4 r/8 G3+G4/8 r/8*2  {staccatissimo@1.5}
+91: C4+C5/8 r/8*2 Bb4/4.~  {staccatissimo@0 accent@1.5}
+92: Bb4/4 r/8 D5/8 r/8*2  {staccatissimo@1.5}
+93: G4+G5/8 r/8*2 D5/4.~  {staccatissimo@0 accent@1.5}
+94: D5/4 r/8 G4+D5/4.~  {accent@1.5}
+95: G4+D5/4 r/8 r/4 r/8
+96: R
+
+[6 Horn]   # system 1, staff 6
+87: R
+88: R
+89: R
+90: R
+91: R
+92: R
+93: R
+94: R
+95: r/4 r/8 C4+C5/4.~  {f@1.5 accent@1.5}
+96: C4+C5/4 r/8 C4+C5/4 r/8  {accent@1.5}
+
+[7 Trumpet]   # system 1, staff 7
+87: C4+C5/4 C4/8 C4/4 C4/8  {staccato@0 staccato@1 staccato@1.5 staccato@2.5}
+88: G3+G4/8 r/8*2 r/4 r/8  {staccato@0}
+89: r/4 r/8 G4/4.~  {a2@1.5 accent@1.5}
+90: G4/4 r/8 r/4 r/8
+91: r/4 r/8 Bb4/4.~  {accent@1.5}
+92: Bb4/4 r/8 r/4 r/8
+93: r/4 r/8 D5/4.~  {accent@1.5}
+94: D5/4 r/8 G4+D5/4.~  {accent@1.5}
+95: G4+D5/4 r/8 Eb4+Eb5/4.~  {accent@1.5}
+96: Eb4+Eb5/4 r/8 Eb4+Eb5/4 r/8  {accent@1.5}
+
+[8 Timpani]   # system 1, staff 8
+87: C3/4 C3/8 C3/4 C3/8  {staccato@0 staccato@1 staccato@1.5 staccato@2.5}
+88: G2/8 r/8*2 G2/8 r/8*2  {staccato@0 staccatissimo@1.5}
+89: C3/8 r/8*2 G2/4.  {staccatissimo@0 tr@1.5}
+90: G2/8 r/8*2 G2/8 r/8*2  {staccatissimo@0 staccatissimo@1.5}
+91: C3/8 r/8*2 r/4 r/8  {staccatissimo@0}
+92: R
+93: R
+94: R
+95: R
+96: R
+
+[9 Violin]   # system 1, staff 9
+87: G5/4 Eb5/8 C5/4 Ab4/8  {staccato@0 staccato@1 staccato@1.5 staccato@2.5}
+88: G4/8 r/8*2 G3+D4+Bn4/8 r/8*2  {staccato@0 staccatissimo@1.5}
+89: G3+Eb4+C5/8 r/8*2 Bn3+G4+D5/4.~  {staccatissimo@0 accent@1.5}
+90: G4+D5/4 r/8 Bn3+G4+D5/8 r/8*2  {staccatissimo@1.5}
+91: C4+G4+Eb5/8 r/8*2 D4+Bb4+F5/4.~  {staccatissimo@0 accent@1.5}
+92: Bb4+F5/4 r/8 D4+Bb4+F5/8 r/8*2  {staccatissimo@1.5}
+93: Eb4+Bb4+G5/8 r/8*2 D4+D5+An5/4.~  {staccatissimo@0 accent@1.5}
+94: D5+A5/4 r/8 D4+D5+Bb5/4.~  {accent@1.5}
+95: D5+Bb5/4 r/8 Eb5+Eb6/4.~  {accent@1.5}
+96: Eb5+Eb6/4 r/8 Bb4+Gb6/4 r/8  {accent@1.5}
+
+[10 Violin]   # system 1, staff 10
+87: G4/4 Eb5/8 C5/4 Ab4/8  {staccato@0 staccato@1 staccato@1.5 staccato@2.5}
+88: G4/8 r/8*2 G3+D4+Bn4/8 r/8*2  {staccato@0 staccatissimo@1.5}
+89: G3+Eb4+C5/8 r/8*2 G3+D4+Bn4/4.~  {staccatissimo@0 accent@1.5}
+90: D4+B4/4 r/8 G3+D4+Bn4/8 r/8*2  {staccatissimo@1.5}
+91: G3+Eb4+C5/8 r/8*2 Bb3+F4+D5/4.~  {staccatissimo@0 accent@1.5}
+92: F4+D5/4 r/8 F4+D5/8 r/8*2  {staccatissimo@1.5}
+93: G4+G5/8 r/8*2 D4+An4+F#5/4.~  {staccatissimo@0 accent@1.5}
+94: An4+F#5/4 r/8 G3+Bb4+D5/4.~  {accent@1.5}
+95: Bb4+D5/4 r/8 Bb4+Eb5/4.~  {accent@1.5}
+96: Bb4+Eb5/4 r/8 Bb4+Gb5/4 r/8  {accent@1.5}
+
+[11 Viola]   # system 1, staff 11
+87: G4/4 Eb4/8 C4/4 Ab3/8  {staccato@0 staccato@1 staccato@1.5 staccato@2.5}
+88: G3/8 r/8*2 G3+D4+Bn4/8 r/8*2  {staccato@0 staccatissimo@1.5}
+89: G3+Eb4/8 r/8*2 G3+D4+Bn4/4.~  {staccatissimo@0 accent@1.5}
+90: D4+B4/4 r/8 G3+D4+G4/8 r/8*2  {staccatissimo@1.5}
+91: Eb4+G4/8 r/8*2 D4+Bb4/4.~  {staccatissimo@0 accent@1.5}
+92: D4+Bb4/4 r/8 D4+Bb4/8 r/8*2  {staccatissimo@1.5}
+93: G4+Bb4/8 r/8*2 F#4+D5/4.~  {staccatissimo@0 accent@1.5}
+94: F#4+D5/4 r/8 D4+D5/4.~  {accent@1.5}
+95: D4+D5/4 r/8 Eb4+Bb4/4.~  {accent@1.5}
+96: Eb4+Bb4/4 r/8 Eb4+Eb5/4 r/8  {accent@1.5}
+
+[12 Cello]   # system 1, staff 12
+87: G4/4 Eb4/8 C4/4 Ab3/8  {staccato@0 staccato@1 staccato@1.5 staccato@2.5}
+88: G3/8 r/8*2 G2/8 r/8*2  {staccato@0 staccatissimo@1.5}
+89: C3/8 r/8*2 G2/4.~  {staccatissimo@0 accent@1.5}
+90: G2/4 r/8 G2/8 r/8*2  {staccatissimo@1.5}
+91: C3/8 r/8*2 Bb2/4.~  {staccatissimo@0 accent@1.5}
+92: Bb2/4 r/8 Bb2/8 r/8*2  {staccatissimo@1.5}
+93: Eb3/8 r/8*2 D3/4.~  {staccatissimo@0 accent@1.5}
+94: D3/4 r/8 G3/4.~  {accent@1.5}
+95: G3/4 r/8 Gb3/4.~  {accent@1.5}
+96: Gb3/4 r/8 F3/4 r/8  {accent@1.5}
+
+[13 Contrabass]   # system 1, staff 13
+87: G4/4 Eb4/8 C4/4 Ab3/8  {staccato@0 staccato@1 staccato@1.5 staccato@2.5}
+88: G3/8 r/8*2 G2/8 r/8*2  {staccato@0 staccatissimo@1.5}
+89: C3/8 r/8*2 G2/4.~  {staccatissimo@0 accent@1.5}
+90: G2/4 r/8 G2/8 r/8*2  {staccatissimo@1.5}
+91: C3/8 r/8*2 Bb2/4.~  {staccatissimo@0 accent@1.5}
+92: Bb2/4 r/8 Bb2/8 r/8*2  {staccatissimo@1.5}
+93: Eb3/8 r/8*2 D3/4.~  {staccatissimo@0 accent@1.5}
+94: D3/4 r/8 G3/4.~  {accent@1.5}
+95: G3/4 r/8 Gb3/4.~  {accent@1.5}
+96: Gb3/4 r/8 F3/4 r/8  {accent@1.5}

@@ -1,0 +1,364 @@
+# Beethoven 5, Litolff, pdf page 3 (bars 49-82): MY reading of every bar, made 2026-12-12 (ROADMAP 2.448).
+# A PRE-FILL, never truth: it starts from the program's draft (filled/litolff-p3.draft.txt) and corrects every bar
+# by looking at the page (local staff lines at each bar), the key, the meter, the other instruments.
+# Only Sean's answer turns a bar into truth. Grammar: see the header of filled/litolff-p2.txt.
+# Marks used beyond p2: slur-start/slur-stop (a slur running over several bars starts in its first bar and stops in
+# its last), a2@ (the printed "a 2."), dolce@, decresc-hairpin@ (a > wedge), tenor-clef@2 (clef printed at bar end).
+
+[0 Flutes]   # system 0, staff 0
+49: D6+F6/2~
+50: D6+F6/2~
+51: D6+F6/4 C6+Eb6/4
+52: C6+Eb6/2~  {ff@0}
+53: C6+Eb6/2~
+54: C6+Eb6/2~
+55: C6+Eb6/2
+56: An5+Gb6/4 r/4
+57: R
+58: Bb5/4 r/4 || Bb5/4 r/4
+59: R
+60: R
+61: R
+62: R
+63: R
+64: R
+
+[1 Oboes]   # system 0, staff 1
+49: F5+G5/2~
+50: F5+G5/2~
+51: F5+G5/4 Eb5+G5/4
+52: Eb5+Gb5/2~  {ff@0}
+53: Eb5+Gb5/2~
+54: Eb5+Gb5/2~
+55: Eb5+Gb5/2
+56: Eb5+Gb5/4 r/4
+57: R
+58: Bb4+F5/4 r/4
+59: R
+60: R
+61: R
+62: R
+63: R
+64: R
+
+[2 Clarinets]   # system 0, staff 2
+49: E4+G4/2~
+50: E4+G4/2~
+51: E4+G4/4 D4+F4/4
+52: Ab4+F5/2~  {ff@0}
+53: Ab4+F5/2~
+54: Ab4+F5/2~
+55: Ab4+F5/2
+56: Ab4+F5/4 r/4   ? Is the sign before the lower note a flat (A-flat) or a natural (A)?
+57: R
+58: C5/4 r/4 || C5/4 r/4
+59: R
+60: R
+61: R
+62: R
+63: R
+64: R
+
+[3 Bassoons]   # system 0, staff 3
+49: Bn2+D3/2~   ? Is the dark mark just before the chord a natural on the B, or nothing?
+50: B2+D3/2~
+51: B2+D3/4 C3+Eb3/4
+52: Eb3+An3/2~  {ff@0}
+53: Eb3+A3/2~
+54: Eb3+A3/2~
+55: Eb3+A3/2
+56: Eb3+An3/4 r/4
+57: R
+58: D3+F3/4 r/4
+59: R
+60: R
+61: R
+62: R
+63: R
+64: R
+
+[4 Horns]   # system 0, staff 4
+49: D5+E5/2~
+50: D5+E5/2~
+51: D5+E5/4 C5+E5/4
+52: C5+Eb5/2~  {ff@0}
+53: C5+Eb5/2~
+54: C5+Eb5/2~
+55: C5+Eb5/2
+56: C5+Eb5/4 r/4
+57: R
+58: G4+D5/4 r/4
+59: r/8 G5/8*3  {ff@0.5 a2@0.5}
+60: C5/2  {sf@0}
+61: D5/2  {sf@0}
+62: G4/2~  {sf@0 decresc-hairpin@0}
+63: G4/2~  {p@0}
+64: G4/2~
+
+[5 Trumpets]   # system 0, staff 5
+49: R
+50: R
+51: r/4 C4+C5/8 C4+C5/8
+52: C4+C5/2~  {ff@0}
+53: C4+C5/2~
+54: C4+C5/2~
+55: C4+C5/2
+56: C4+C5/4 r/4
+57: R
+58: R
+59: R
+60: R
+61: R
+62: R
+63: R
+64: R
+
+[6 Timpani]   # system 0, staff 6
+49: R
+50: R
+51: r/4 C3/8 C3/8
+52: C3/2*  {ff@0}
+53: C3/2*
+54: C3/2*
+55: C3/2*
+56: C3/4 r/4
+57: R
+58: R
+59: R
+60: R
+61: R
+62: R
+63: R
+64: R
+
+[7 Violin I]   # system 0, staff 7
+49: Bn5/8 G5/8 F5/8 F5/8
+50: D5/8 Bn4/8 G4/8 F4/8
+51: D4/8 Bn3/8 C4/8 C4/8
+52: C4/8 Eb6/8*3  {ff@0}
+53: C6/8 An5/8*3
+54: Gb5/8 Eb5/8*3
+55: C5/8 An3+An4/8 A3+A4/8*2
+56: An3+An4/4 r/4
+57: R
+58: Bb3+F4+Bb4/4 r/4
+59: R
+60: R
+61: R
+62: R
+63: Bb4/4 Eb5/4  {p@0 dolce@0 slur-start@0}
+64: D5/4 Eb5/4  {slur-through@0}
+
+[8 Violin II]   # system 0, staff 8
+49: Bn4/8 G4/8 F4/8 F4/8
+50: D4/8 Bn3/8 G3/8 F4/8
+51: D4/8 Bn3/8 C4/8 C4/8
+52: C5/8 Eb5/8*3  {ff@0}
+53: C5/8 An4/8*3
+54: Gb4/8 Eb4/8*3
+55: C4/8 An3+An4/8 A3+A4/8*2
+56: An3+An4/4 r/4
+57: R
+58: Bb3+F4+Bb4/4 r/4
+59: R
+60: R
+61: R
+62: R
+63: G4/2  {p@0 slur-start@0}
+64: Ab4/2  {slur-stop@0}
+
+[9 Viola]   # system 0, staff 9
+49: D3+F3/2*
+50: D3+F3/2*
+51: D3+F3/8*2 C3+Eb3/8*2
+52: C3+Eb3/8 Eb3+Gb3/8*3  {ff@0}   ? Do the last three eighths hold E-flat and G-flat together (as written), or E-flat alone?
+53: Eb3+Gb3/2*
+54: Eb3+Gb3/2*
+55: Eb3+Gb3/2*
+56: Eb3+Gb3/4 r/4
+57: R
+58: F3/4 r/4
+59: R
+60: R
+61: R
+62: R
+63: Eb4/2  {p@0 slur-start@0}
+64: F4/2  {slur-stop@0}
+
+[10 Cello & Bass]   # system 0, staff 10
+49: G2/2~
+50: G2/2~
+51: G2/8*2 C3/8*2
+52: C3/2*  {ff@0}
+53: C3/2*
+54: C3/2*
+55: C3/2*
+56: C3/4 r/4
+57: R
+58: D3/4 r/4
+59: R
+60: R
+61: R
+62: R
+63: R
+64: R
+
+[0 Flutes]   # system 1, staff 0
+65: R
+66: R
+67: R
+68: R
+69: R
+70: R
+71: Bb5/4 Eb6/4 || R  {p@0 slur-start@0}
+72: D6/4 Eb6/4 || R  {slur-through@0}
+73: F6/4 C6/4 || R  {slur-stop@1}
+74: C6/4 Bb5/4 || R  {slur-start@0 slur-stop@1}
+75: R
+76: R
+77: R
+78: R
+79: R
+80: R
+81: R
+82: R
+
+[1 Clarinets]   # system 1, staff 1
+65: R
+66: R
+67: C5/4 F5/4 || R  {p@0 slur-start@0}
+68: E5/4 F5/4 || R  {slur-through@0}
+69: G5/4 D5/4 || R  {slur-stop@1}
+70: D5/4 C5/4 || R  {slur-start@0 slur-stop@1}
+71: R
+72: R
+73: R
+74: R
+75: R
+76: R
+77: R
+78: R
+79: R
+80: R
+81: R
+82: R
+
+[2 Bassoons]   # system 1, staff 2
+65: R
+66: R
+67: G3+Bb3/2  {p@0 slur2-start@0}
+68: F3+Ab3/2  {slur2-stop@0}
+69: Bb2+F3/2  {slur2-start@0}
+70: Eb3+G3/2  {slur2-stop@0}
+71: G3+Bb3/2  {slur2-start@0}
+72: F3+Ab3/2  {slur2-stop@0}
+73: Bb2+F3/2  {slur2-start@0}
+74: Eb3+G3/2  {slur2-stop@0}
+75: G3+Bb3/2  {slur2-start@0}
+76: En3+G3/2  {slur2-stop@0}
+77: C3+En3/2  {slur2-start@0}
+78: F3+Ab3/2  {slur2-stop@0}
+79: Ab3+Db4/2  {slur2-start@0}
+80: G3+Bb3/2  {slur2-stop@0}
+81: Eb3+G3/2  {slur2-start@0}   ? Is the small sign before the chord a natural, a flat (G-flat), or a mark of nothing?
+82: Ab3+C4/2  {slur2-stop@0}   ? Is the chord A-flat and C, or A-flat, C and E-flat?
+
+[3 Horns]   # system 1, staff 3
+65: G4/2~
+66: G4/2~
+67: G4/2~
+68: G4/2~
+69: G4/2~
+70: G4/2~
+71: G4/2~
+72: G4/2~
+73: G4/2~
+74: G4/2
+75: R
+76: R
+77: R
+78: R
+79: R
+80: R
+81: R
+82: R
+
+[4 Violin I]   # system 1, staff 4
+65: F5/4 C5/4  {slur-stop@1}
+66: C5/4 Bb4/4  {slur-start@0 slur-stop@1}
+67: R
+68: R
+69: R
+70: R
+71: Bb4/4 Eb5/4  {p@0 slur-start@0}
+72: D5/4 Eb5/4  {slur-through@0}
+73: F5/4 C5/4  {slur-stop@1}
+74: C5/4 Bb4/4  {slur-start@0 slur-stop@1}
+75: Bb4/4 C5/4  {slur-start@0}
+76: Db5/4 C5/4  {slur-stop@1}
+77: Bb4/4 C5/4  {slur-start@0}
+78: Bb4/4 Ab4/4  {slur-stop@1}
+79: Db5/4 Eb5/4  {slur-start@0}
+80: F5/4 Eb5/4  {slur-stop@1}
+81: Db5/4 Eb5/4  {slur-start@0}
+82: Db5/4 C5/4  {slur-stop@1}
+
+[5 Violin II]   # system 1, staff 5
+65: Ab4/2  {slur-start@0}
+66: G4/2  {slur-stop@0}
+67: G4/2  {slur-start@0}
+68: Ab4/2  {slur-stop@0}
+69: Ab4/2  {slur-start@0}
+70: G4/2  {slur-stop@0}
+71: G4/2  {slur-start@0}
+72: Ab4/2  {slur-stop@0}
+73: Ab4/2  {slur-start@0}
+74: G4/2  {slur-stop@0}
+75: G4/2~
+76: G4/2
+77: G4/2  {slur-start@0}
+78: F4/2  {slur-stop@0}
+79: Ab4/2  {slur-start@0}
+80: Bb4/2  {slur-stop@0}
+81: Bb4/2  {slur-start@0}
+82: Ab4/2  {slur-stop@0}
+
+[6 Viola]   # system 1, staff 6
+65: D4/2  {slur-start@0}
+66: F4/2  {slur-stop@0}
+67: Eb4/2  {slur-start@0}
+68: F4/2  {slur-stop@0}
+69: D4/2  {slur-start@0}
+70: Eb4/2  {slur-stop@0}
+71: Eb4/2  {slur-start@0}
+72: F4/2  {slur-stop@0}
+73: D4/2  {slur-start@0}
+74: Eb4/2  {slur-stop@0}
+75: Eb4/2  {slur-start@0}
+76: En4/2  {slur-stop@0}
+77: En4/2  {slur-start@0}
+78: C4/2  {slur-stop@0}
+79: F4/2  {slur-start@0}
+80: G4/2  {slur-stop@0}
+81: G4/2  {slur-start@0}
+82: Eb4/2  {slur-stop@0}
+
+[7 Cello & Bass]   # system 1, staff 7
+65: r/8 Bb2/8*3  {p@0.5}
+66: Eb3/4 r/4
+67: R
+68: R
+69: r/8 Bb2/8*3
+70: Eb3/4 r/4
+71: R
+72: R
+73: r/8 Bb2/8*3
+74: Eb3/4 r/4
+75: R
+76: R
+77: r/8 C3/8*3
+78: F3/4 r/4
+79: R
+80: R
+81: r/8 Eb3/8*3
+82: Ab3/4 r/4  {tenor-clef@2}

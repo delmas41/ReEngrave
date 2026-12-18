@@ -1,0 +1,338 @@
+# Brahms Symphony 1 mvt 1 (Breitkopf), pdf page 19 (bars 351-370, as printed): MY reading of every staff and every bar,
+# made 2026-12-13 (ROADMAP 2.448), read off zoomed crops bar by bar.
+# A PRE-FILL, never truth: it starts from the program's draft (filled/brahms-p19.draft.txt) and corrects every bar
+# from the page (local staff lines at each bar, the key, the clefs, the other instruments). Only Sean's answer turns a bar into truth.
+# Grammar: see the header of filled/litolff-p2.txt and filled/brahms-p1.txt. WRITTEN pitch (clarinet in B, horns in C and Es,
+# trumpet in C). Bars are numbered as PRINTED: "351" at system 0, "362" at system 1; the brief's count gave 355 / 366
+# -- the print wins (offset 237, not 241).
+# 6/8 throughout (3 quarters); dotted-quarter chords are written /4.
+# Marks beyond p1: piu-f@t (the printed "piu f"), pesante@t, accent@t (a > over the note), a2@t, clef-tenor@t / clef-bass@t
+# (cello: tenor clef at the system start, bass clef at 354 @1.5), key=0@0 on horns, trumpet and timpani (they print no key).
+# Two players on one stem in Fl/Ob/Kl/Fag = one chord. Hr (Es) 367: the "3." over the entry (third player) is not written.
+# Fl and Kl 370: the 8th at @1.5 is printed with two stems (unison), so a second voice carries it.
+# Vl I 369: the lower D4 shares the stem with B4+Ab5 but is not tied on, so it is written as a second voice.
+
+[0 Flute]   # system 0, staff 0
+351: C6+Ab6/4. C6+F#6/4.
+352: Bn5+G6/8 r/8 r/8 Ab6/4.  {a2@1.5 slur-start@1.5 hairpin-dim@1.5}
+353: Bn5/4 r/8 F6/4.  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5}
+354: Ab5/4 r/8 Ab5+Cb6/4.~  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5}
+355: Ab5+Cb6/4 Gb5+Bb5/8 Ab5+Cb6/4.~  {slur-stop@1 staccato@1 slur-start@1.5}
+356: Ab5+Cb6/4 F5+Bb5/8 Ab5+Bn5/4.~  {slur-stop@1 staccato@1 slur-start@1.5}
+357: Ab5+B5/4 G5+C6/8 Bn5+D6/4 C6+Eb6/8  {slur-stop@0 staccatissimo@1 staccatissimo@1.5 staccatissimo@2.5}
+358: Bn5+D6/8 r/8 r/8 Db6/4.  {staccato@0 a2@1.5 slur-start@1.5 hairpin-dim@1.5}
+359: En5/4 r/8 Bb5/4.  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5}
+360: Db5/4 r/8 r/4 r/8  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0}
+361: Bb5+Gb6/4 r/8 r/4 r/8
+
+[1 Oboe]   # system 0, staff 1
+351: C5+Ab5/4. An4+An5/4.
+352: Bn4+D5/8 r/8 r/8 Ab5/4.  {staccato@0 a2@1.5 slur-start@1.5 hairpin-dim@1.5}
+353: Bn4/4 r/8 F5/4.  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5}
+354: Ab4/4 r/8 Ab4+Cb5/4.~  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5}
+355: Ab4+Cb5/4 Gb4+Bb4/8 Ab4+Cb5/4.~  {slur-stop@1 staccato@1 slur-start@1.5}
+356: Ab4+Cb5/4 F4+Bb4/8 Ab4+Bn4/4.~  {slur-stop@1 staccato@1 slur-start@1.5}
+357: Ab4+B4/4 G4+C5/8 Bn4+D5/4 C5+Eb5/8  {slur-stop@0 staccatissimo@1 staccatissimo@1.5 staccatissimo@2.5}
+358: Bn4+D5/8 r/8 r/8 Db5+Db6/4.  {staccatissimo@0 slur-start@1.5 hairpin-dim@1.5}
+359: En4+En5/4 r/8 Bb4+Bb5/4.  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5}
+360: Db4+Db5/4 r/8 r/4 r/8  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0}
+361: Bb4+Gb5/4 r/8 r/4 r/8
+
+[2 Clarinet in B]   # system 0, staff 2
+351: D5+Bb5/4. D5+G#5/4.
+352: C#5+A5/8 r/8 r/8 Bb5/4.  {staccato@0 a2@1.5 slur-start@1.5 hairpin-dim@1.5}
+353: C#5/4 r/8 G5/4.  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5}
+354: Bb4/4 r/8 G4+Db5/4.~  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5}
+355: G4+Db5/4 Ab4+C5/8 G4+Db5/4.~  {slur-stop@1 staccato@1 slur-start@1.5}
+356: G4+Db5/4 Bb4+C5/8 En4+C#5/4.~  {slur-stop@1 staccato@1}
+357: E4+C#5/4 A4+D5/8 G4+E5/4 F4+F5/8  {staccatissimo@1 staccatissimo@1.5 staccatissimo@2.5}
+358: A4+E5/8 r/8 r/8 Eb5+Eb6/4.  {staccatissimo@0 slur-start@1.5 hairpin-dim@1.5}
+359: F#4+F#5/4 r/8 C5+C6/4.  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5}
+360: Eb4+Eb5/4 r/8 r/4 r/8  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0}
+361: C5+Eb5/4 r/8 r/4 r/8
+
+[3 Bassoon]   # system 0, staff 3
+351: D3+D4/4.~ D3+D4/8. C3+C4/16 Bn2+Bn3/16 An2+An3/16  {slur-start@2.25 slur-stop@2.75}
+352: G2+G3/8 r/8 r/8 Ab4/4.  {staccato@0 a2@1.5 slur-start@1.5 hairpin-dim@1.5}
+353: Bn3/4 r/8 F4/4.  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5}
+354: Ab3/4 r/8 Db3+Db4/4.  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0}
+355: Db2+Db3/4. Dn3+Dn4/4.
+356: Dn2+Dn3/4. F3+F4/4.
+357: F2+F3/4 Eb2+Eb3/8 D2+D3/4 C2+C3/8  {staccatissimo@1 staccatissimo@1.5 staccatissimo@2.5}
+358: G2+G3/8 r/8 r/8 Db4/4.  {staccatissimo@0 slur-start@1.5 hairpin-dim@1.5}
+359: En3/4 r/8 Bb3/4.  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5}
+360: Db3/4 r/8 r/4 r/8  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0}
+361: Bb3+Db4/4 r/8 r/4 r/8
+
+[4 Contrabassoon]   # system 0, staff 4
+351: D3/4.~ D3/8. C3/16 Bn2/16 An2/16  {slur-start@2.25 slur-stop@2.75}
+352: G2/8 r/8 r/8 r/4 r/8  {staccato@0}
+353: R
+354: r/4 r/8 Db4/4.  {ff@1.5}
+355: Db3/4. Dn4/4.
+356: Dn3/4. F4/4.
+357: F3/4 Eb3/8 D3/4 C3/8  {staccatissimo@1 staccatissimo@1.5 staccatissimo@2.5}
+358: G3/8 r/8 r/8 r/4 r/8  {staccatissimo@0}
+359: R
+360: r/4 r/8 Fb4/4.~  {accent@1.5 slur-start@1.5}
+361: Fb4/4 Eb4/8 Fb4/4.~  {slur-stop@1 staccato@1 accent@1.5 slur-start@1.5}
+
+[5 Horn in C]   # system 0, staff 5
+351: C4+C5/4. D5/4.  {key=0@0}
+352: G3+G4/8 r/8 r/8 r/4 r/8  {key=0@0 staccato@0}
+353: R  {key=0@0}
+354: R  {key=0@0}
+355: R  {key=0@0}
+356: R  {key=0@0}
+357: r/4 Eb4+C5/8 G4+D5/4 C5+Eb5/8  {key=0@0 ff@1 staccatissimo@1 staccatissimo@1.5 staccatissimo@2.5}
+358: G4+D5/8 r/8 r/8 r/4 r/8  {key=0@0 staccatissimo@0}
+359: R  {key=0@0}
+360: r/4 r/8 E4+E5/4.~  {key=0@0 f@1.5 slur-start@1.5}
+361: E4+E5/4 D#4+D#5/8 E4+E5/4.~  {key=0@0 slur-stop@1 slur-start@1.5}
+
+[6 Horn in Es]   # system 0, staff 6
+351: R  {key=0@0}
+352: r/4 r/8 F5/4.~  {key=0@0 a2@1.5 f@1.5 hairpin-dim@1.5}
+353: F5/4 r/8 D5/4.~  {key=0@0 hairpin-dim-cont@0 hairpin-stop@0 hairpin-dim@1.5}
+354: D5/4 r/8 D5+F5/4.~  {key=0@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5}
+355: D5+F5/4 Eb5/8 D5+F5/4.~  {key=0@0 slur-stop@1 staccato@1 slur-start@1.5}
+356: D5+F5/4 G4+D5/8 B4+F5/4.~  {key=0@0 slur-stop@1 staccato@1}
+357: B4+F5/4 E4+E5/8 E4+E5/4 E4+E5/8  {key=0@0 staccatissimo@1 staccatissimo@1.5 staccatissimo@2.5}
+358: E4+E5/8 r/8 r/8 r/4 r/8  {key=0@0 staccatissimo@0}
+359: R  {key=0@0}
+360: R  {key=0@0}
+361: G4+Bb4/4 r/8 r/4 r/8  {key=0@0 f@0}
+
+[7 Trumpet in C]   # system 0, staff 7
+351: R  {key=0@0}
+352: R  {key=0@0}
+353: R  {key=0@0}
+354: R  {key=0@0}
+355: R  {key=0@0}
+356: R  {key=0@0}
+357: r/4 Eb4+C5/8 G4+D5/4 C5+Eb5/8  {key=0@0 f@1 staccatissimo@1 staccatissimo@1.5 staccatissimo@2.5}
+358: G4+D5/8 r/8 r/8 r/4 r/8  {key=0@0 staccatissimo@0}
+359: R  {key=0@0}
+360: R  {key=0@0}
+361: R  {key=0@0}
+
+[8 Timpani]   # system 0, staff 8
+351: R  {key=0@0}
+352: R  {key=0@0}
+353: R  {key=0@0}
+354: R  {key=0@0}
+355: R  {key=0@0}
+356: R  {key=0@0}
+357: r/4 C3/8 G2/4 C3/8  {key=0@0 f@1 staccatissimo@1 staccatissimo@1.5 staccatissimo@2.5}
+358: G2/8 r/8 r/8 r/4 r/8  {key=0@0 staccatissimo@0}
+359: R  {key=0@0}
+360: R  {key=0@0}
+361: R  {key=0@0}
+
+[9 Violin I]   # system 0, staff 9
+351: Ab6/4. F#6/4.
+352: G6/8 r/8 r/8 Ab6/4.  {staccato@0 slur-start@1.5 hairpin-dim@1.5}
+353: Bn5/4 r/8 F6/4.  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5}
+354: Ab5/4 r/8 Cb5/4.~  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5}
+355: Cb5/4 Bb4/8 Cb5/4.~  {slur-stop@1 staccato@1 slur-start@1.5}
+356: Cb5/4 Bb4/8 D4+Bn4/4.~  {slur-stop@1 staccato@1}
+357: D4+B4/4 C5/8 D5/4 Eb5/8  {staccatissimo@1 staccatissimo@1.5 staccatissimo@2.5}
+358: D5/8 r/8 r/8 Db6/4.  {staccatissimo@0 slur-start@1.5 hairpin-dim@1.5}
+359: En5/4 r/8 Bb5/4.  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5}
+360: Db5/4 r/8 Gb4/4.  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 pesante@1.5}
+361: Bb4+Gb5/4. Gb4/4.
+
+[10 Violin II]   # system 0, staff 10
+351: C5+Ab5/8*3 An4+F#5/8*3
+352: Bn4+G5/8 r/8 r/8 Ab5/4.  {staccato@0 slur-start@1.5 hairpin-dim@1.5}
+353: Bn4/4 r/8 F5/4.  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5}
+354: Ab4/4 r/8 F4/4.~  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5}
+355: F4/4 Gb4/8 F4/4.~  {slur-stop@1 staccato@1 slur-start@1.5}
+356: F4/4 Ab4/8 Ab4/4.~  {slur-stop@1 staccato@1}
+357: Ab4/4 G4/8 Bn4/4 C5/8  {staccatissimo@1.5 staccatissimo@2.5}
+358: Bn4/8 r/8 r/8 Db6/4.  {staccatissimo@0 slur-start@1.5 hairpin-dim@1.5}
+359: En5/4 r/8 Bb5/4.  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5}
+360: Db5/4 r/8 Bb3/4.  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 pesante@1.5}
+361: Db4+Bb4/4. Cb4/4.
+
+[11 Viola]   # system 0, staff 11
+351: C4+Ab4/8*3 D4+C5/8*3
+352: D4+Bn4/8 r/8 r/8 Ab4/4.  {staccato@0 slur-start@1.5 hairpin-dim@1.5}
+353: Bn3/4 r/8 F4/4.  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5}
+354: Ab3/4 r/8 Db4/4.  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0}
+355: Db3/4. Dn4/4.
+356: Dn3/4. F4/4.
+357: F3/4 Eb3/8 F4/4 Eb4/8  {staccatissimo@1 staccatissimo@1.5 staccatissimo@2.5}
+358: G4/8 r/8 r/8 Db5/4.  {staccatissimo@0 slur-start@1.5 hairpin-dim@1.5}
+359: En4/4 r/8 Bb4/4.  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5}
+360: Db4/4 r/8 Gb3/4.  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0}
+361: Gb4/4. Gb3/4.
+
+[12 Cello]   # system 0, staff 12
+351: D4/4.~ D4/8. C4/16 Bn3/16 An3/16  {clef-tenor@0 slur-start@2.25 slur-stop@2.75}
+352: G3/8 r/8 r/8 Ab4/4.  {staccato@0 slur-start@1.5 hairpin-dim@1.5}
+353: Bn3/4 r/8 F4/4.  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5}
+354: Ab3/4 r/8 Db4/4.  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 clef-bass@1.5}
+355: Db3/4. Dn4/4.
+356: Dn3/4. F4/4.
+357: F3/4 Eb3/8 D3/4 C3/8  {staccatissimo@1 staccatissimo@1.5 staccatissimo@2.5}
+358: G3/8 r/8 r/8 Db4/4.  {staccatissimo@0 slur-start@1.5 hairpin-dim@1.5}
+359: En3/4 r/8 Bb3/4.  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 slur-start@1.5 hairpin-dim@1.5}
+360: Db3/4 r/8 Fb4/4.~  {slur-stop@0 hairpin-dim-cont@0 hairpin-stop@0 accent@1.5 slur-start@1.5}
+361: Fb4/4 Eb4/8 Fb4/4.~  {slur-stop@1 staccato@1 accent@1.5 slur-start@1.5}
+
+[13 Contrabass]   # system 0, staff 13
+351: D4/4.~ D4/8. C4/16 Bn3/16 An3/16  {slur-start@2.25 slur-stop@2.75}
+352: G3/8 r/8 r/8 r/4 r/8  {staccato@0}
+353: R
+354: r/4 r/8 Db4/4.  {ff@1.5}
+355: Db3/4. Dn4/4.
+356: Dn3/4. F4/4.
+357: F3/4 Eb3/8 D3/4 C3/8  {staccatissimo@1 staccatissimo@1.5 staccatissimo@2.5}
+358: G3/8 r/8 r/8 r/4 r/8  {staccatissimo@0}
+359: R
+360: r/4 r/8 Fb4/4.~  {f@1.5 accent@1.5 slur-start@1.5}
+361: Fb4/4 Eb4/8 Fb4/4.~  {slur-stop@1 staccato@1 accent@1.5 slur-start@1.5}
+
+[0 Flute]   # system 1, staff 0
+362: Cb6+Gb6/4 r/8 r/4 r/8
+363: Db6+Gn6/4 r/8 r/4 r/8
+364: Cb6+Ab6/4 r/8 En5+G#5/4.  {piu-f@1.5}
+365: En6+G#6/4. En5+An5/4.
+366: En6+An6/4. En5+A#5/4.
+367: En6+A#6/4. D#5+Bn5/4.
+368: Bn5+F#6/4. Dn5+Bn5/4.
+369: Bn5+G6/4. D5+Bn5/4.
+370: Bn5+Ab6/8 r/8 r/8 Ab5/8 r/8 r/8 || s/4. Ab5/8 s/4  {staccatissimo@0 staccatissimo@1.5}
+
+[1 Oboe]   # system 1, staff 1
+362: Cb5+Gb5/4 r/8 r/4 r/8
+363: Db5+Gn5/4 r/8 r/4 r/8
+364: Cb5+Ab5/4 r/8 En4+G#4/4.  {piu-f@1.5}
+365: En5+G#5/4. En4+An4/4.
+366: En5+An5/4. En4+A#4/4.
+367: En5+A#5/4. D#4+Bn4/4.
+368: D#5+Bn5/4. Dn4+Bn4/4.
+369: Dn5+Bn5/4. D4+Bn4/4.
+370: D5+Bn5/8 r/8 r/8 Ab4+Ab5/8 r/8 r/8  {staccatissimo@0 staccatissimo@1.5}
+
+[2 Clarinet in B]   # system 1, staff 2
+362: Ab4+Db5/4 r/8 r/4 r/8
+363: C5+Eb5/4 r/8 r/4 r/8
+364: Bb4+Db5/4 r/8 C#4+Bb4/4.  {piu-f@1.5}
+365: C#5+Bb5/4. F#4+Bn4/4.
+366: Bn4+F#5/4. F#4+B#4/4.
+367: B#4+F#5/4. E#4+C#5/4.
+368: C#5+E#5/4. En4+C#5/4.
+369: C#5+A5/4. C#4+C#5/4.
+370: C#5+Bb5/8 r/8 r/8 Bb4/8 r/8 r/8 || s/4. Bb4/8 s/4  {staccatissimo@0 staccatissimo@1.5}
+
+[3 Bassoon]   # system 1, staff 3
+362: Gb3+Cb4/4 r/8 r/4 r/8
+363: Bb3+Db4/4 r/8 r/4 r/8
+364: Ab3+Cb4/4 r/8 Dn3+Dn4/4.  {piu-f@1.5}
+365: D2+D3/4. C#3+C#4/4.
+366: C#2+C#3/4. Cn3+Cn4/4.
+367: Cn2+Cn3/4. Bn2+Bn3/4.
+368: Bn1+Bn2/4. G3/4.
+369: G3+D4/4. F2+F3/4.
+370: F3+D4/8 r/8 r/8 F2+Ab3/8 r/8 r/8  {staccatissimo@0 staccatissimo@1.5}
+
+[4 Contrabassoon]   # system 1, staff 4
+362: Fb4/4 Eb4/8 Fb4/4.~  {slur-stop@1 staccato@1 accent@1.5 slur-start@1.5}
+363: Fb4/4 Eb4/8 Fb4/4.~  {slur-stop@1 staccato@1 accent@1.5 slur-start@1.5}
+364: Fb4/4 Eb4/8 Dn4/4.  {slur-stop@1 staccato@1 piu-f@1.5}
+365: D3/4. C#4/4.  {pesante@0}
+366: C#3/4. Cn4/4.
+367: Cn3/4. Bn3/4.
+368: Bn2/4. G3/4.
+369: G2/4. F3/4.
+370: F2/8 r/8 r/8 F3/8 r/8 r/8  {staccatissimo@0 staccatissimo@1.5}
+
+[5 Horn in C]   # system 1, staff 5
+362: E4+E5/4 D#4+D#5/8 E4+E5/4.~  {key=0@0 slur-stop@1 slur-start@1.5}
+363: E4+E5/4 D#4+D#5/8 E4+E5/4.~  {key=0@0 slur-stop@1 slur-start@1.5}
+364: E4+E5/4 D#4+D#5/8 E5/4.~  {key=0@0 slur-stop@1 a2@1.5 piu-f@1.5 slur-start@1.5}
+365: E5/4 D#5/8 E5/4.~  {key=0@0 slur-stop@1 staccato@1 slur-start@1.5}
+366: E5/4 D#5/8 E5/4.~  {key=0@0 slur-stop@1 staccato@1 slur-start@1.5}
+367: E5/4 Eb5/8 Eb5/4.~  {key=0@0 slur-stop@1 staccato@1}
+368: Eb5/4. G4+D5/4.~  {key=0@0}
+369: G4+D5/4. B4+D5/4.~  {key=0@0}
+370: B4+D5/8 r/8 r/8 r/4 r/8  {key=0@0 staccatissimo@0}
+
+[6 Horn in Es]   # system 1, staff 6
+362: Eb4+Eb5/4 r/8 r/4 r/8  {key=0@0}
+363: G4+Bb4/4 r/8 r/4 r/8  {key=0@0}
+364: R  {key=0@0}
+365: R  {key=0@0}
+366: R  {key=0@0}
+367: r/4 r/8 Eb5/4.~  {key=0@0 f@1.5}
+368: Eb5/4. En5/4.~  {key=0@0}
+369: E5/4. F5/4.~  {key=0@0}
+370: F5/8 r/8 r/8 r/4 r/8  {key=0@0 staccatissimo@0}
+
+[7 Timpani]   # system 1, staff 7
+362: R  {key=0@0}
+363: R  {key=0@0}
+364: R  {key=0@0}
+365: R  {key=0@0}
+366: R  {key=0@0}
+367: R  {key=0@0}
+368: R  {key=0@0}
+369: R  {key=0@0}
+370: R  {key=0@0}
+
+[8 Violin I]   # system 1, staff 8
+362: Cb5+Gb5/4. Gn4/4.
+363: Db5+Gn5/4. Ab4/4.
+364: Cb5+Ab5/4. En5/4.~  {piu-f@1.5 slur-start@1.5}
+365: E5/4 D#5/8 En5/4.~  {slur-stop@1 staccato@1 slur-start@1.5}
+366: E5/4 D#5/8 En5/4.~  {slur-stop@1 staccato@1 slur-start@1.5}
+367: E5/4 D#5/8 F#5/4.~  {slur-stop@1 staccato@1 accent@1.5}
+368: F#5/4. Bn4+G5/4.~  {accent@1.5}
+369: B4+G5/4. Bn4+Ab5/4.~ || s/4. D4/4.  {accent@1.5}
+370: B4+Ab5/8 r/8 F5/8 D5/8 r/8 Bn4/8  {staccatissimo@0 sf@1 staccatissimo@1 staccatissimo@1.5 staccatissimo@2.5}
+
+[9 Violin II]   # system 1, staff 9
+362: Gb4+Cb5/4. Db4/4.
+363: Bb4+Db5/4. Cb4/4.
+364: Ab4+Cb5/4. Bn3+G#4/8*3  {piu-f@1.5}
+365: G#4+Bn4/8*3 An3+En4/8*3
+366: En4+An4/8*3 A#3/8*3
+367: En4+A#4/8*3 Bn3+D#4/8*3
+368: D#4+Bn4/8*3 Bn3+Dn4/8*3
+369: D4+Bn4/8*3 Bn3+D4/8*3
+370: D4+Bn4/8 r/8 F5/8 D5/8 r/8 B4/8  {staccatissimo@0 sf@1 staccatissimo@1 staccatissimo@1.5 staccatissimo@2.5}
+
+[10 Viola]   # system 1, staff 10
+362: Gb4/4. Gn3/4.
+363: Gn4/4. Ab3/4.
+364: Ab4/4. En4/4.~  {piu-f@1.5 slur-start@1.5}
+365: E4/4 D#4/8 En4/4.~  {slur-stop@1 staccato@1 slur-start@1.5}
+366: E4/4 D#4/8 En4/4.~  {slur-stop@1 staccato@1 slur-start@1.5}
+367: E4/4 D#4/8 F#4/4.~  {slur-stop@1 staccato@1 accent@1.5}
+368: F#4/4. Bn3+G4/4.~  {accent@1.5}
+369: B3+G4/4. Bn3+Ab4/8*3
+370: Bn3+Ab4/8 r/8 F4/8 D4/8 r/8 B3/8  {staccatissimo@0 sf@1 staccatissimo@1 staccatissimo@1.5 staccatissimo@2.5}
+
+[11 Cello]   # system 1, staff 11
+362: Fb4/4 Eb4/8 Fb4/4.~  {slur-stop@1 staccato@1 accent@1.5 slur-start@1.5}
+363: Fb4/4 Eb4/8 Fb4/4.~  {slur-stop@1 staccato@1 accent@1.5 slur-start@1.5}
+364: Fb4/4 Eb4/8 Dn4/4.  {slur-stop@1 staccato@1 piu-f@1.5}
+365: D3/4. C#4/4.  {pesante@0}
+366: C#3/4. Cn4/4.
+367: Cn3/4. Bn3/4.
+368: Bn2/4. G3/4.
+369: G2/4. F3/4.
+370: F2/8 r/8 r/8 F3/8 r/8 r/8  {staccatissimo@0}
+
+[12 Contrabass]   # system 1, staff 12
+362: Fb4/4 Eb4/8 Fb4/4.~  {slur-stop@1 staccato@1 accent@1.5 slur-start@1.5}
+363: Fb4/4 Eb4/8 Fb4/4.~  {slur-stop@1 staccato@1 accent@1.5 slur-start@1.5}
+364: Fb4/4 Eb4/8 Dn4/4.  {slur-stop@1 staccato@1 piu-f@1.5}
+365: D3/4. C#4/4.  {pesante@0}
+366: C#3/4. Cn4/4.
+367: Cn3/4. Bn3/4.
+368: Bn2/4. G3/4.
+369: G2/4. F3/4.
+370: F2/8 r/8 r/8 F3/8 r/8 r/8  {staccatissimo@0 staccatissimo@1.5}
