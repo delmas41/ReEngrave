@@ -1919,6 +1919,43 @@ def _rest_box_is_the_found_rest_or_the_next_staffs(rec: "Record", box_sub: str, 
     return False
 
 
+#: ROADMAP 2.600: the rule name a GUESSED (blue) other player's whole rest carries
+OTHER_PLAYERS_WHOLE_REST_RULE = "other_players_whole_rest_hangs_from_a_lower_line"
+
+
+def _place_other_players_whole_rest(run: "StaffRun", ci: int, sub: str, d: Dict[str, Any],
+                                    relocated: Optional[Dict[str, int]]) -> bool:
+    """ROADMAP 2.600 (OMR_OTHER_PLAYERS_WHOLE_REST): write the decided block as a whole rest in bar `ci`, GUESSED (blue), unless a rest already
+    written in the bar stands on the same block (its page box holds the block's centre). True when written."""
+    box, pb = d.get("ink_bbox_canonical"), d.get("bbox_page_px")
+    if not box or len(box) != 4 or not pb or len(pb) != 4:
+        return False
+    cx, cy = (float(pb[0]) + float(pb[2])) / 2.0, (float(pb[1]) + float(pb[3])) / 2.0
+    cell = run.cells.setdefault(ci, Cell(run.page, run.system, run.staff, ci))
+    for det in cell.detections:
+        if det.get("category") != "rest":
+            continue
+        b = det.get("bbox_page")
+        if b and len(b) == 4 and float(b[0]) <= cx <= float(b[0]) + float(b[2]) and float(b[1]) <= cy <= float(b[1]) + float(b[3]):
+            return False
+    guess = {"stage": "ADJUDICATE", "rule": OTHER_PLAYERS_WHOLE_REST_RULE, "quantity": Q.EMPTY_BAR_WHOLE_REST,
+             "candidates": [{"value": "whole_rest_of_the_other_player", "support": 1.0}, {"value": "unread", "support": 0.0}],
+             "chosen": {"value": "whole_rest_of_the_other_player"}}
+    cell.detections.append({
+        "category": "rest", "class": "restWhole",
+        "bbox": [int(box[0]), int(box[1]), int(box[2] - box[0]), int(box[3] - box[1])],
+        "duration_beats": 4.0, "duration_type": "whole", "dots": 0,
+        "beam_levels": 0, "key_alteration": None, "printed_accidental": None, "tuplet": None,
+        "glyph": sub, "bbox_page": _corners_to_wh(pb),
+        "unboxed_rest": True, "found_whole_rest": True, "whole_rest_from_ink": True, "other_players_whole_rest": True,
+        "guess": guess,
+    })
+    if relocated is not None:
+        relocated["unboxed_rests"] = relocated.get("unboxed_rests", 0) + 1
+        relocated["other_players_whole_rests"] = relocated.get("other_players_whole_rests", 0) + 1
+    return True
+
+
 def _place_found_whole_rests(rec: "Record", runs: Dict[str, "StaffRun"], held_out: Optional[set],
                              relocated: Optional[Dict[str, int]], fates: Optional[Dict[str, str]] = None) -> None:
     """ROADMAP 2.230 m1 (flag `OMR_FOUND_WHOLE_REST`): a bar the 2.52 search FOUND a whole rest in and ADJUDICATE DECIDED
@@ -1930,10 +1967,13 @@ def _place_found_whole_rests(rec: "Record", runs: Dict[str, "StaffRun"], held_ou
     search stays unread (rule 8). Like 2.99's unboxed rests it joins the balance by name (`unboxed_rests_placed`)."""
     if not found_whole_rest_enabled():
         return
+    from .adjudicators import rest_search as _rs
+    other_players = _rs.other_players_whole_rest_enabled()          # ROADMAP 2.600 (OMR_OTHER_PLAYERS_WHOLE_REST, default OFF)
     for o in rec.obs_of(Q.EMPTY_BAR_REST_SEARCH):
         v = rec.verdict(Q.EMPTY_BAR_WHOLE_REST, o["subject"])
+        lower = bool(other_players and v is not None and v.get("reason") == _rs.OTHER_PLAYERS_WHOLE_REST_REASON)
         if v is None or v["outcome"] != "decided" or v.get("value") is not True \
-                or v.get("reason") != "whole_rest_found_by_search":
+                or (v.get("reason") != "whole_rest_found_by_search" and not lower):
             continue
         s = _parse_subject(o["subject"])
         home = _staff_key(s["page"] or 0, s["system"] or 0, s["staff"] or 0)
@@ -1944,6 +1984,13 @@ def _place_found_whole_rests(rec: "Record", runs: Dict[str, "StaffRun"], held_ou
         if run is None or ci >= run.n_measures:
             continue
         cell = run.cells.get(ci)
+        if lower:
+            # ROADMAP 2.600: the other player's whole rest, read from its own ink hanging from a lower line, goes into the bar beside the
+            # notes as the whole rest a head box was read to be (2.270 `whole_rest_from_ink`): 2.257's `_own_voice_from_written_events`
+            # then gives it its own voice where the other events fill the meter alone, or the bar stays marked. Never a second rest on a
+            # block a written rest already stands on.
+            _place_other_players_whole_rest(run, ci, o["subject"], v.get("detail") or {}, relocated)
+            continue
         if cell is not None and cell.detections:
             continue
         if whole_rest_search_own_bar_enabled():
