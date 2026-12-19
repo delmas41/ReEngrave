@@ -425,3 +425,25 @@ situation.
 - For Sean, when a batch next goes to him (three places where a second head does look printed and his truth has none):
   `probe-S/crops/NOT_HIS_litolff_0.png` tile 1 (p2, system 0, staff 8, bar 3); `NOT_HIS_litolff_1.png` tiles 4 and 7 (p10,
   system 1, staff 0).
+
+## Probe W (2026-12-19 00:50; Sonnet, read-only; the probe's numbers by script, 12 crops looked at; the pipeline's own text reader run on the saved page cells and boxes of d1f8983df -- GATHER reader only, no echo, so a partial reproduction: 74 of the 97 right words come back right, the other 23 are the echo's; `probe-W/` in the manager's scratchpad): the words still lost
+
+Cause: Probe G's picture is out of date -- since 2.588's ink echo landed the stacked `cresc.` / `arco` / `espr` rows are mostly
+written right; what remains is a small pile of unrelated words. Process lesson: a word probe runs the echo too, or it undercounts
+today's right set; and nearly half the "lost words" are not the reader's at all.
+
+- The 78 first-loss rows sorted (Breitkopf / Litolff): not a playing word 10 / 6; a spelling difference against his truth
+  17 / 1; lost on every staff of its system 5 / 11 (Breitkopf: four `1.` player numbers and one `più f`; Litolff: `sempre più`
+  on four staves and seven single words -- `basso`, `bassi`, `pizz`, `a2`); lost on some staves 5 / 8; ours where he has none
+  3 / 8; read as another word 0 / 4.
+- Why, for the 33 truly lost (10 / 23): never shown to the reader 7 / 8; shown and nothing returned 0; a string the lexicon
+  refused 1 / 9; read as another accepted word 2 / 4; the right string, not written as his 0 / 2.
+- Largest ink situation: the letters read to a near-miss of the word (`CTESC.`, `c7esc.`, `sempre pre`) -- LITOLFF ONLY, 7 of
+  23 against 0 of 10; by look the Litolff `r` and `m` are broken or odd-shaped: a typeface fact, not touching ink. Dry run of a
+  near-miss rule: reads 7 of 23, changes 0 right, invents on 4 of 185 Litolff crops (printed `cresc.` / `Bassi.` his truth does
+  not list -- unchecked), 0 of 47 Breitkopf.
+- Cutting to the word's own ink, or painting out staff lines, barlines and stems first, HURTS: at most 1 lost word gained for 9
+  to 13 right ones lost on Litolff. (Arcs and hairpins could not be painted out: the saved reading keeps no ink claims.)
+- Gate: line 1 cannot be written on both publishers; line 3 invents. NO LANE. Leftovers: the reader's refused strings kept with
+  the saved reading (2.588 has the code, OFF); 27 rows that are the scorer's or the truth's (kinds filed under "word", `a 2`
+  against `a2`, `piu f`) -- with the truth session; whether `1.` and `a2` stand in his truth at every bar is his to say.
