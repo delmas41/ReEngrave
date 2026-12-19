@@ -1,0 +1,8 @@
+{
+ "what": "Sean's answer on Litolff p4 Violin bar 106, the second note (beat 0.5; `glyph/4/1/8/8/10`). Tile: out/print/questions-1219/2593_violin_106.png -- bar 106 of the Violin staff from the pipeline's page raster enlarged four times, with the system's clef and key (treble clef, three flats) cut from the same staff's left edge; one thin red box of ours sized to the head; nothing else drawn. Not blind: he was told that every measure we have and the manager's own look put the note in the top space as E-flat, and that his bar truth has D.",
+ "date": "2026-12-19",
+ "question_as_asked": "In Violin bar 106, is the boxed note E-flat (top space) or D (the line below)?",
+ "sean_verbatim": "Eb",
+ "ours": "The note is E-flat 5: a filled head filling the top space (on this miniature page a block between its two lines). His bar truth for Litolff p4 has it as D5 -- a slip in the truth, for the truth session to rebuild (the file is generated; never edited by hand). Lane 2.593 counted this note among its three right->wrong (blue) since round 13; by his answer it is right, and the slur scored right->wrong at the same place (it follows that note) is to be re-scored after the rebuild. Two notes remain one step off: p4 Horn 94 and p10 Violin 289.",
+ "recorded_by": "manager session, 2026-12-19"
+}
