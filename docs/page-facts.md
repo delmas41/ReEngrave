@@ -514,6 +514,7 @@ machine-readable form.
 
 ## 4. Identity: which instrument is on which staff
 
+- **`Basso` and `Bassi` printed inside a system name the LOWEST staff, whichever side of it they are printed on; for the other part names between two staves (`Vcl.`) there is no fixed side** (Sean, 2026-12-19, shown six Litolff part names between two staves -- `Vcl.`, `Basso`, `Bassi.`, `Basso pizz.`, `Basso. arco`, a `Bassi.` under the bottom staff -- and asked whether each belongs to the staff below it or the staff above it: *"No real consultancy here just that basso and basso can only ever refer to the lowest staff. Not exactly sure on the others"* -- voice-typed; OURS: "consistency", and "basso and bassi"). Scope: ours, one level up from the tiles -- the string basses' staff, the lowest of the system, on these plates; not confirmed on another publisher. So a `Basso` / `Bassi` read between the cello staff and the bass staff is written on the bass staff, and one under the bottom staff on that staff; a `Vcl.` between two staves is NOT settled by its side -- it is written where today's rule puts it and marked, never moved by a guess (ROADMAP 2.602).
 - **The label lexicon** (`instruments.py`): aliases are GLOBAL, so a widening
   admitted for one score is admitted for every score; cross products are
   DERIVED; `Tp.` is Timpani in German and Trumpet in English and is resolved
