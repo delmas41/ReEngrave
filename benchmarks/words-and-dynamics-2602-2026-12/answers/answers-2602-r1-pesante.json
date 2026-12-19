@@ -4,5 +4,11 @@
  "question_as_asked": "Does each boxed pesante belong to the staff above it or the staff below it? If it differs by tile, give me the tile numbers.",
  "sean_verbatim": "1-3 look like they belong to staff below them. 4-5 look like they are underneath their staff. Going to bed. Make any progress you can. Don't be afraid of multiple rounds",
  "ours": "Tiles 1, 2, 3: the staff BELOW. Tiles 4, 5: the staff ABOVE (the word hangs under its staff, beside that staff's `più f`). The 2026-10-08 fact 'expression words keep the upper staff' does not decide alone. Our reading, not confirmed by him: the word belongs to the staff it is printed against (nearer to; tile 1's upper staff rests). To be put back to him in his words before it is a page fact.",
- "recorded_by": "manager session, 2026-12-19"
+ "recorded_by": "manager session, 2026-12-19",
+ "follow_up": {
+  "date": "2026-12-19",
+  "told": "The manager's reading, labelled ours: the word belongs to the staff it is printed against; to be put back to him before it is a fact.",
+  "sean_verbatim": "When they are not crowded they generally will belong to the staff they are closest to? Maybe?",
+  "ours": "A hedged general prior: nearest staff when the gap is not crowded. May narrow or order, written marked; never decides plain alone. 'Crowded' is undefined."
+ }
 }

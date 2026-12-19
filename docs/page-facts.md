@@ -265,6 +265,12 @@ machine-readable form.
   to the staff it is printed AGAINST -- 1-3 stand just over the lower staff's notes, far from the staff above (which
   rests in tile 1); 4-5 hang directly under their staff beside its `più f`. Until confirmed, a reader that cannot
   tell which staff the word is printed against writes it marked, never plain on the upper staff by rule (ROADMAP 2.602).
+  **Where they are not crowded, a word between two staves generally belongs to the staff it is closest to** (Sean,
+  2026-12-19, told our reading of his five `pesante` answers -- "the word belongs to the staff it is printed against" --
+  *"When they are not crowded they generally will belong to the staff they are closest to? Maybe?"*; SCOPE: general, but
+  HIS OWN HEDGE STANDS -- "generally", "Maybe?": a prior that may NARROW or order two candidates, never decide plain
+  alone; where the gap is crowded nothing is ruled). OURS: "closest" is measured ink to ink, the word's own ink against
+  each staff's lines, locally; "crowded" is not defined yet and must be before a rule uses it (ROADMAP 2.602).
   **A dynamic is under its staff, unless the bar holds more than one voice**
   (Sean, 2026-12-15, shown Brahms p1 Flutes bar 13 in print -- two flutes on
   one staff, a `p` above the upper flute's high D-flat -- and asked *"Is that
