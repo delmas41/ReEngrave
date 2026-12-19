@@ -2046,6 +2046,57 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
     _notehead_positions(log, cells, local, detections, pws, place_on=False, ink_pass=False, file_other=True)
     if _hpi.enabled():
         _notehead_positions(log, cells, local, detections, pws, place_on=True, ink_pass=True, file_other=False)
+        gather_head_place_second_look(log, cells, local, detections, pws)
+
+
+def gather_head_place_second_look(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]],
+                                  detections: Dict[str, List[Any]], pws: Any) -> None:
+    """ROADMAP 2.593 r16 (`head_place_second`, rides `OMR_HEAD_PLACE_FROM_INK`): THE SECOND LOOK's facts, filed where the page is read.
+    Both witnesses need the page raster and EVERY head of the page the first look placed plainly, so this runs once per page, after both
+    passes of `gather_notehead_positions` (every head has its ink place). One `Q.HEAD_PLACE_SECOND_LOOK` row per head whose ink place carries
+    two or more steps: value the steps looked at, detail each witness's step or None. Decides nothing; which carried step is written first
+    is ADJUDICATE's (`consequences._stacked_upper_verdict`). The page's own line thickness and staff space size the witnesses."""
+    import numpy as np
+    from . import head_place_second as _hps
+    if not _hps.enabled():
+        return
+    page_binary = getattr(getattr(pws, "page", None), "binary", None)
+    if page_binary is None or getattr(page_binary, "ndim", 0) != 2:
+        return
+    ink = (page_binary == 0)
+    staves = list(getattr(pws, "staves", None) or [])
+    ths = [float(np.median(t)) for t in (getattr(st, "line_thickness_px", None) for st in staves) if t]
+    sps = [float(v) for v in (_spacing(st) for st in staves) if v]
+    if not ths or not sps:
+        return
+    th, sp = int(round(float(np.median(ths)))), float(np.median(sps))
+    heads: List[Tuple[str, Any, Optional[float], Dict[str, Any], Any]] = []
+    staff_y: Dict[Tuple[int, int, int], Optional[float]] = {}
+    for cell_key, dets in detections.items():
+        sub = Subject.from_key(cell_key)
+        for gi, d in enumerate(dets):
+            if not d.smufl_name.startswith(_NOTEHEAD_PREFIX):
+                continue
+            g = R.glyph(sub.page, sub.system, sub.staff, sub.cell, gi)
+            ink_rows = log.rows(Q.NOTEHEAD_STAFF_POSITION_INK, g)
+            boxes = [r for r in log.rows(Q.GLYPH_BOX, g) if (r.detail or {}).get("bbox_page_px")]
+            if not ink_rows or not boxes:
+                continue
+            k = (sub.page, sub.system, sub.staff)
+            if k not in staff_y:
+                ls = log.rows(Q.STAFF_LINES, R.staff(*k))
+                staff_y[k] = float(np.mean(ls[-1].value)) if ls and ls[-1].value else None
+            heads.append((g.to_key(), boxes[-1].detail["bbox_page_px"], staff_y[k], dict(ink_rows[-1].detail or {}), g))
+    if not heads:
+        return
+    facts = _hps.page_facts(ink, [h[:4] for h in heads], th, sp)
+    for key, _bb, _sy, _d, g in heads:
+        f = facts.get(key)
+        if f is None:
+            continue
+        log.observe(g, Q.HEAD_PLACE_SECOND_LOOK, [int(v) for v in f["candidates"]], reader=READERS.GEOMETRY, frame=FRAME_PAGE,
+                    line_entry=f.get("line_entry"), page_heads=f.get("page_heads"), silent=f.get("silent"),
+                    line_thickness_px=th, staff_space_px=round(sp, 3))
 
 
 def _ink_box_disagree(log: Log, g: Any, step: int) -> Dict[str, Any]:
@@ -2145,7 +2196,7 @@ def _notehead_positions(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[i
     # ROADMAP 2.516 (flag OMR_STACKED_UPPER_SHARES_INK, default ON): the upper of two stacked heads, measured as a whole head
     from . import stacked_upper as _stacked_upper
     stacked_on = _stacked_upper.enabled()
-    # ROADMAP 2.593 (flag OMR_HEAD_PLACE_FROM_INK, built OFF): a head inside the staff is placed by its own ink against its own lines; the box
+    # ROADMAP 2.593 (flag OMR_HEAD_PLACE_FROM_INK, ON since 2026-12-19): a head inside the staff is placed by its own ink against its own lines; the box
     # only says where to look. Where the ink places it, no box-centre patch below runs for it. Round 2 (Sean 2026-12-16: "Why do the 76 still
     # use the box center?!"): where two readings of the ink fit, the row carries the ink's steps as candidates (`head_place_candidates`,
     # written GUESSED by `restate_pitch`); where none fits, the position ABSTAINS (`head_place_no_reading`, the head unread). With the flag
@@ -5685,7 +5736,8 @@ def gather_wedge_boxes(log: Log, pws: Any, cells: Sequence[Any],
         found = detect_hairpins(page_ink, staff_rows, blanked, reach=reach_on,
                                 no_beams=reach_on and _hairpin_reach.not_a_beam_enabled(), refused=_beam_refused,
                                 two_arms=_hairpin_reach.two_arms_enabled(), one_stroke=_one_stroke,
-                                straight_arms=_hairpin_reach.straight_arms_enabled())   # ROADMAP 2.483 (flag OMR_HAIRPIN_STRAIGHT_ARMS, ON)
+                                straight_arms=_hairpin_reach.straight_arms_enabled(),   # ROADMAP 2.483 (flag OMR_HAIRPIN_STRAIGHT_ARMS, ON)
+                                reach_iso_without_points=_hairpin_reach.reach_isolated_without_point_marks_enabled())   # ROADMAP 2.589 (flag OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS, ON)
     except Exception as exc:                                  # noqa: BLE001
         for st_key in sorted(bands):
             log.abstain(Subject.from_key(st_key), Q.WEDGE_BOX,
@@ -17039,8 +17091,8 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
                                                   lambda j, kk=kk: R.glyph(p, sys_idx, li, kk, j).to_key(), lines, sp))
             ink_order: Dict[str, Any] = {}
             if change and ink is not None:
-                if os.environ.get("OMR_CLEF_CHANGE_BAR_FROM_ITS_INK", "").strip().lower() in ("1", "true", "yes", "on"):
-                    # ROADMAP 2.593 r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF): which marks of the clef's own bar stand LEFT of its ink -- each mark's own
+                if os.environ.get("OMR_CLEF_CHANGE_BAR_FROM_ITS_INK", "1").strip().lower() not in ("", "0", "false", "no", "off"):
+                    # ROADMAP 2.593 r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, ON since 2026-12-19): which marks of the clef's own bar stand LEFT of its ink -- each mark's own
                     # ink (its rightmost inked column off the lines, `head_place_ink.ink_right_edge`) against the clef's claimed ink's left edge. EXPORT writes
                     # the clef after the last of them; the box only says where each mark's ink is looked for
                     from . import head_place_ink as _HPIc
@@ -18335,6 +18387,7 @@ def direction_text_enabled() -> bool:
 
 
 from . import word_near_miss as _word_near_miss
+from . import word_admission as _word_admission
 
 
 def _word_ink_echoes(pws: Any, page_dict: Dict[str, Any], cand: Any, d: Any, key_of_page_staff: Dict[int, Tuple[int, int]],
@@ -18559,6 +18612,13 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
                                  error=type(exc).__name__)
         return
 
+    # ROADMAP 2.602 r2 (flags OMR_NO_WORD_OUTSIDE_SCORE_LANGUAGES, OMR_NO_LONE_A, OMR_BASSO_ON_THE_LOWEST_STAFF; all ON since 2026-12-19): three rules on the
+    # READ words, here where their facts exist (`word_admission`). Off: nothing below runs and `found` is untouched.
+    _admission_notes: Dict[int, Dict[str, Any]] = {}
+    if _word_admission.any_enabled():
+        info.setdefault("candidates", list(candidates))
+        found, _admission_notes = _word_admission.apply(pws, page_dict, found, info)
+
     # ⚠️ JOINED ON THE THREE FIELDS A `DirectionText` COPIES STRAIGHT OFF ITS
     # CANDIDATE (`read_directions`: `staff_index`, `measure_index`,
     # `x_page=candidate.x_page`), never on list position. The two calls run
@@ -18605,6 +18665,8 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
             "n_components": int(cand.n_components),
             "page_staff_index": int(cand.staff_index),
         }
+        if ci in _admission_notes:      # ROADMAP 2.602 r2: what a word-admission rule did to this candidate's reading
+            shared["admission"] = _admission_notes[ci]
         hits = (by_candidate.get(ci) if by_candidate else accepted.get(
             (int(cand.staff_index), int(cand.measure_index),
              int(cand.x_page))))
@@ -18628,6 +18690,9 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
                         split_is_page_level=True,
                         # ROADMAP 2.588 r2 (flag OMR_KEEP_REFUSED_WORD_READINGS, OFF): every string the OCR gave for this candidate, as read. Recording only.
                         **({"readings": [str(t) for t in ((info.get("seen") or {}).get(ci) or ())]} if _word_near_miss.keep_readings_enabled() else {}),
+                        # ROADMAP 2.602 r2 (flag OMR_WORD_NEAR_MISS_CATALOG, ON since 2026-12-19): the languages this score's words are read in, for the catalog near miss.
+                        **({"scope_languages": (sorted(scope.languages) if scope is not None and scope.languages is not None else None)}
+                           if _word_near_miss.catalog_near_miss_enabled() else {}),
                         **shared)
             continue
         if hits and page_dict.get("erase_ink"):

@@ -209,6 +209,13 @@ def _ink_place_on() -> bool:
     return _hpi_seam.enabled()
 
 
+def _place_rows(ink_rows: Any, plain_rows: Any) -> List[Any]:
+    """ROADMAP 2.593 landing: a head's place rows through the ONE definition (`head_place_ink.place_rows`): its ink place where the record
+    carries one, else -- per head -- the place it read before the lane, exactly as with the flag OFF."""
+    from .. import head_place_ink as _hpi_seam
+    return _hpi_seam.place_rows(ink_rows, plain_rows)
+
+
 def _ledger_owner_comparison(ev: Evidence, cand_keys: Sequence[Optional[str]]
                              ) -> Optional[Tuple[str, Dict[str, Any]]]:
     """ROADMAP 2.37 (Sean's redirect, 2026-09-29, quoted at `gather.
@@ -2455,7 +2462,7 @@ def _local_position(ev: Evidence, head_row: Any) -> Optional[float]:
     """ROADMAP 2.260b r3: a head's staff position in half-steps from its own bar's top line, as the geometry reader measured it against the lines
     of THAT bar (`Q.NOTEHEAD_STAFF_POSITION.value`, float; the line-cut or ink-centre placement where one was made). Used to ask whether two
     heads stand at ONE position -- never to name a pitch (a far head's pitch stays its ledger reading, page-facts s1)."""
-    for p in (ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=head_row.subject) if _ink_place_on() else ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject)):
+    for p in _place_rows(ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=head_row.subject), ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject)):
         if (p.detail or {}).get("rounded") is not None and isinstance(p.value, (int, float)):
             return float(p.value)
     return None
@@ -2474,7 +2481,7 @@ def _head_step(ev: Evidence, head_row: Any) -> Tuple[Optional[int], str]:
         if v.outcome is Outcome.DECIDED and v.value is not None:
             return int(v.value), "ledger"
         return None, "far_head_ledger_unread"
-    for p in (ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=head_row.subject) if _ink_place_on() else ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject)):
+    for p in _place_rows(ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=head_row.subject), ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject)):
         r = (p.detail or {}).get("rounded")
         if r is None:
             continue
@@ -2488,7 +2495,7 @@ def _guessed_steps(ev: Evidence, head_row: Any) -> Optional[List[int]]:
     """ROADMAP 2.593 r5 (flag `OMR_HEAD_PLACE_FROM_INK`; the detail is filed only with it ON): the steps a head's place was GUESSED among
     (`head_place_candidates`: its own ink allowed more than one, or no reading passed and its ink bounds it), or None for a head whose place
     was read. A guessed head's first candidate is only its first guess: a decision about an arc at it holds only if EVERY candidate gives it."""
-    for p in (ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=head_row.subject) if _ink_place_on() else ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject)):
+    for p in _place_rows(ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=head_row.subject), ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject)):
         hc = (p.detail or {}).get("head_place_candidates")
         if hc:
             return [int(v) for v in hc]
@@ -2534,7 +2541,7 @@ def one_end_contested(lk: str, rk: str, sa: int, sb: int, pa: Tuple[Any, Any], p
 def _position_detail(ev: Evidence, head_row: Any) -> Tuple[Optional[Dict[str, Any]], Any]:
     """ROADMAP 2.252 r6: the head's `Q.NOTEHEAD_STAFF_POSITION` (detail, value) -- its own readings, for
     `head_hole_position.contested_position`; `(None, None)` where there is none."""
-    for p in (ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=head_row.subject) if _ink_place_on() else ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject)):
+    for p in _place_rows(ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=head_row.subject), ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject)):
         return dict(p.detail or {}), p.value
     return None, None
 
@@ -2560,7 +2567,7 @@ def _tall_end_step(ev: Evidence, row: Any, cy: float, h: float, end_y: float) ->
     step, src = _head_step(ev, row)
     if src != "geometry":
         return step, src
-    pr = next((p for p in (ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=row.subject) if _ink_place_on() else ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=row.subject)) if (p.detail or {}).get("rounded") is not None), None)
+    pr = next((p for p in _place_rows(ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=row.subject), ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=row.subject)) if (p.detail or {}).get("rounded") is not None), None)
     half_page = _half_step_from_rows(ev.rows(Q.CELL_STAFF_SPACE, subject=row.subject.at(Kind.CELL)),
                                      ev.rows(Q.GLYPH_BOX, subject=row.subject), h)
     if pr is None or half_page is None or (pr.detail or {}).get("from_head_cut") is not None:
@@ -2593,7 +2600,7 @@ def _head_extent(ev: Evidence, heads: Any, usable: Any, avg_h: float,
     step, src = _head_step(ev, row)
     if src != "geometry":
         return None                       # a far head is read from its ledgers
-    pr = next((p for p in (ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=row.subject) if _ink_place_on() else ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=row.subject))
+    pr = next((p for p in _place_rows(ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=row.subject), ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=row.subject))
                if (p.detail or {}).get("rounded") is not None), None)
     if pr is None or (pr.detail or {}).get("from_head_cut") is not None:
         return None
@@ -3647,7 +3654,7 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
             b["first_guess_relation"] = relation
             from .. import head_place_ink as _hpi
             if _hpi.arc_follows_guess_enabled() and relation in ("same", "different"):
-                # ROADMAP 2.593 r7 (`OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`, built OFF): the kind the WRITTEN (first-candidate, blue) pitch implies is read by
+                # ROADMAP 2.593 r7 (`OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`, ON since 2026-12-19): the kind the WRITTEN (first-candidate, blue) pitch implies is read by
                 # the rules below, as a guess that follows a guess (written blue, `kind_follows_guessed_head`); where the rules give no kind it is unread (r5)
                 follows_guess = g_rel
             else:
@@ -3837,9 +3844,8 @@ def adjudicate_arc_kind(ev: Evidence) -> Ruling:
     #: the SAME order, so the two witnesses can never be reading different
     #: populations of one arc.
     geom = []
-    for row in (ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK,
-                       scope=Scope.SELF_AND_DESCENDANTS, subject=cell) if _ink_place_on() else ev.rows(Q.NOTEHEAD_STAFF_POSITION,
-                       scope=Scope.SELF_AND_DESCENDANTS, subject=cell)):
+    for row in _place_rows(ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, scope=Scope.SELF_AND_DESCENDANTS, subject=cell),
+                           ev.rows(Q.NOTEHEAD_STAFF_POSITION, scope=Scope.SELF_AND_DESCENDANTS, subject=cell)):
         box = boxes.get(row.subject.to_key())
         if box is None:
             continue
@@ -6259,7 +6265,13 @@ def _wedge_page_binding(ev: Evidence, wedge: Any, box: List[float]) -> Ruling:
               and _head_usable(ev, key))
         if not ok:
             # an unusable box filed on THIS staff still blocks an "under" guess at a tip it stands at (hairpin_bind step 4a)
-            if row.subject.staff == staff:
+            # ROADMAP 2.589 (flag OMR_HAIRPIN_TIP_NOT_BLOCKED_BY_BARLINE_INK, ON): a box whose ink the barline owns is no note, so it blocks nothing
+            _barline_ink = False
+            if _hairpin_bind.tip_ignores_barline_ink():
+                _nh = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=row.subject)
+                _barline_ink = (_nh is not None and _nh.outcome is Outcome.DECIDED and _nh.value is True
+                                and str(_nh.reason) == _hairpin_bind.BARLINE_REFUSAL)
+            if row.subject.staff == staff and not _barline_ink:
                 c_ = _hairpin_bind.bar_of((x0 + x1) / 2.0, bars)
                 if c_ is not None:
                     unusable.append({"key": key, "cx": (x0 + x1) / 2.0, "cy": (y0 + y1) / 2.0, "w": x1 - x0, "h": y1 - y0,

@@ -194,7 +194,10 @@ class TestStagedEndToEnd(unittest.TestCase):
         for v in pitches:
             quantities = {log.row(b).quantity for b in v.basis
                           if log.row(b) is not None}
-            self.assertIn(Q.NOTEHEAD_STAFF_POSITION, quantities)
+            # ROADMAP 2.593 (landed ON): the position ancestor is the place the pitch reader reads -- the head's ink place on a record
+            # gathered with the flag, else the shared place (`head_place_ink.place_q`)
+            from tools.omr.staged import head_place_ink as _hpi
+            self.assertIn(_hpi.place_q(), quantities)
             self.assertIn(Q.CLEF, quantities)
 
     def test_stubs_are_reported_not_hidden(self):

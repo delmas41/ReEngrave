@@ -20,6 +20,7 @@ def pagemap_full(specs):
     for st in pm.strokes:
         x, y, w, h = st.box
         st.length_sp, st.thickness_sp, st.area_sp2, st.angle_deg, st.staff_space_local = max(w, h) / 20.0, min(w, h) / 20.0, w * h / 400.0, 90.0, 20.0
+        st.joined_to = ()    # a real stroke always carries it (the 2.599 filled-natural reader, now default ON, reads it)
     return pm
 
 

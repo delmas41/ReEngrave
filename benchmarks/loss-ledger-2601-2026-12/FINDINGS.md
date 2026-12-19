@@ -312,3 +312,154 @@ choose from; add those verdicts to the lean read before the next shared reading 
   26 Litolff slash rows hang on a missing note (note losses).
 - Gate: line 1 fails for both (the hairpin rows are at least five inks; the slash rows cannot be counted by a stage never
   saved). NO LANE. What would settle both: `tremolo_binding` and `wedge_anchor` detail kept in the lean read.
+
+## Round 4 (2026-12-18; `lane-2.601-r4` 966d6aa18; the agent's numbers, from a one-page proof of Brahms p1 with the new verdicts kept): the saved read keeps `wedge_anchor` and `tremolo_binding`; the ledger names a hairpin's stage from them
+
+- Added to the lean read: `wedge_anchor` (under `mark_reading`), `tremolo_binding` (under `slash`, its per-stem list kept whole);
+  cost about 1.4% of a lean read. `direction_word` was ALREADY kept with its strings and its `no_ink` / `no_reading`
+  abstentions -- Probe G's "the saved reading holds no text-reader output" was wrong; what is not kept is the string a REFUSED
+  reading spelled (the ledger now says `missing: refused_reading` on those 15 rows).
+- Brahms p1's 21 lost hairpins with the verdicts present: 10 never read in his bar (6 of them have a wedge of the OTHER kind in
+  the bar, 3 none, 1 a candidate refused below threshold); 4 read and the anchoring abstained (`tip_unbound` -- two candidate
+  note columns at the tip; `inside_a_word` -- wholly inside an unread word candidate's box; not looked at on the print);
+  3 anchored and not written; the rest hang on note losses. Of the 3: two have an END NOTE that is not written
+  (`wedge_anchor_note_not_written`, `export._place_wedges`) -- writing them would need a note we never read, a guess; one
+  (Flute 18) starts on bar 17's last note, so it is written one bar early -- the tail-crossing-the-barline question owed to Sean.
+  Counted both ways on p1: 62 decided anchors, 59 with both ends written (the scorer's 59 right), 3 with an end unwritten.
+  NO WIRING GAP IN EXPORT for hairpins. (A first count of "six anchored, not written" was the ledger picking the first same-kind
+  wedge of a bar holding several; fixed in the same round, by count and rank.)
+- On the shared baseline 6937ae882 (which lacks the new verdicts) the hairpin and slash rows now say `cannot tell ... missing:
+  wedge_anchor` / `missing: tremolo_binding` instead of a stage guessed by nearness; the next saved reading will carry them.
+
+## Probe F3 (2026-12-18; Sonnet, read-only, outside the pipeline; the probe's numbers, cut-offs chosen after seeing the failures on these same pages, so optimistic; Sean has seen none of it): dynamics read from their letters' ink with other marks' ink set aside -- NOT YET
+
+- Continues F2 (reads 13 of 34 lost, changes 10 of 251 right). With long vertical strokes that run on past the letter box (stems,
+  barlines) and staff lines set aside before the letter strokes are counted: Litolff reads 16 of 34 lost (14 right, 2 wrong),
+  changes 1 of 251 right by count (3 by letter name); Breitkopf reads 1 of 2 (wrong), changes 0 of 63 by count (2 by name).
+- THE BLOCKER, one ink situation: a note stem that ends ON a letter runs in line with the letter's own long stroke; ink alone
+  cannot say where the stem stops and the letter starts. It needs the stem's end from its notehead -- and the lean saved reading
+  holds no stem ink (45 stem rows in all), so the dry run could not use it. Remaining wrong reads: an `sf` and an `ff` with ink
+  under their letters, a Breitkopf `ff` with a hairpin through it; naming slips `ff`->`pf`, `p`->`f`, `pp`->`sp`.
+- INVENTS, not settled: on detector dynamic boxes in bars where his truth has no dynamic it read 40 of 99 (Litolff) and 31 of 76
+  (Breitkopf); by the probe's look many are printed dynamics his truth lacks or a bar misalignment of the probe's, about 10 are
+  letters of words (`più`, `pesante`, `sempre`) or figures (`a 2`, `1.`). The "never a letter inside a word" guard missed the `p`
+  of `sempre`; the dynamic-or-word verdict owns that and was not used.
+- The rule as drafted (OURS, not Sean's): a dynamic is a run of bold italic letters, each `f` or `p` one long stroke, an `s` or
+  `m` the x-height ink left of the first stroke; barlines, note stems and staff lines are not letters; never a letter with word
+  letters on both sides; where ink is fused, abstain.
+- VERDICT: no lane. To the ledger as two tool gaps before this can be probed again: (a) the saved reading keeps each stem's ink
+  run with its head, so a later reader can set a stem aside up to its end; (b) the 71 "invented" reads sorted into printed-and-
+  missing-from-truth / word letters / misaligned, which is a truth question for the bar-truth session as much as ours. Files:
+  `/private/tmp/claude-501/s/939606582134/scratchpad/probe-F3/` (`still_bad_F3.png`, `ctlA_brahms_0.png`, `ink3.py`, `letters3.py`).
+
+## The ledger on the shared reading of main d1f8983df (2026-12-18 night; a runner's serial run, Litolff 3604 s, Brahms 7396 s, companion pages 1641 s; no word-reader stall in any gather log; `summary_baseline_d1f8983df.txt`)
+
+The first reading with 2.588 r4 (every word echoed), 2.599 (the filled natural) and 2.589 (hairpins) ON, with the alone-page
+checks saved by `make_baseline` itself and round 4's lean reads (`wedge_anchor`, `tremolo_binding`) kept. Totals AGREE with
+`bar_truth score` on every kind and page. Note place (2.593) and ties and slurs (2.595) are NOT in it.
+
+- First losses 945 (hidden 413), 649 more hanging, right 12923 -- from 1058 (462), 597, 12862 on 6937ae882. His marks lost or
+  wrong 794 (hidden 343); our extra marks 151 (hidden 70).
+- By stage: ADJUDICATE 585, GATHER 247, EXPORT 52, cannot tell 45, EVALUATE 10, after GATHER 6 (EXPORT was 122 and "after
+  GATHER" 41: round 3 and 4's relabelling of slid bars and hairpins, not gains).
+- By kind, right of his marks (Breitkopf / Litolff): notes 2643 of 2728 / 6993 of 7651; ties 155 of 188 / 295 of 488 (Litolff:
+  40 first losses, 153 hanging on a lost or wrong note); slurs 75 of 110 / 61 of 115; words 37 of 80 / 60 of 95; dynamics 87 of
+  101 / 291 of 343 (and 21 / 17 of ours where he has none); staccato 192 of 205 / 67 of 86; rests 545 of 562 / 1243 of 1285;
+  slashes 5 of 6 / 40 of 84; hairpins 70 of 92 / 0 of 2; graces 0 of 6 / 0 of 4 (no reader).
+- Largest groups by the record's own words (labels, not likenesses): no box at a note's place 2 / 52; no sign read before the
+  note 4 / 35 (was 10 / 91 before the natural rule); a head box kept where nothing is printed, ours 6 / 31; a step off with the
+  box at our height 0 / 29 (note place's ground); words the text reader read nothing for 16 / 11 and 3 / 11; no rest box 1 / 24;
+  `dynamicF` boxed where he has none, ours 17 / 4; no dot box at a head 8 / 12; arcs left open or bound otherwise, all reasons
+  together about 95 first losses on both publishers (ties and slurs' ground).
+- MANAGER (OURS): the two largest pools with a built lane are note place (about 30 of some 80 step-off notes) and the arcs
+  (2.595, stacked on note place tonight as round 8). Probed tonight under the gate: W, the words lost on every staff of a system,
+  given to the text reader three ways; E, the 52 EXPORT rows (decided and not written).
+
+## Probe E (2026-12-18 night; Sonnet, read-only; the probe's numbers, from an EXPORT-only replay of both saved gathered records of d1f8983df with each head box's fate captured -- control: 7061 and 7600 notes, files identical to the saved ones; `probe-E/` in the manager's scratchpad): the 41 rows "EXPORT: decided, not written"
+
+Cause: the ledger's `head_fate` names EXPORT for ANY unwritten head box near his note, whatever that box's own pitch or verdict,
+and tags a differently-read dynamic or word the same way. Process lesson: a stage label is checked against the box's own verdict
+and value before it opens anything -- again.
+
+- NONE of the 41 is a silent EXPORT drop of a decided, rightly valued mark. Mislabels: dynamics 6 of 7 (the bar read `f`, his is
+  `p` or `sf`), words 4 of 4 (another word read), rests 7 of 7 (`not_a_rest:*` or a duplicate box), notes 7 of 15 (decided to
+  another pitch). Hairpins 5 and fermatas 3 unchecked.
+- The 8 notes truly held back, by EXPORT's own reason: `chord_value_undecided` 6 (the 2.89 hold: counted, the bar marked; Litolff
+  holds 11 heads, 6 his and 5 phantom -- the fault is upstream, phantom heads and unknown stems; Brahms p4 none);
+  `mark_group_duplicate` 5 rows (hidden); relocation 3; untraced 1.
+- `mark_group_duplicate`, both ways (Litolff truth pages): 126 groups; of the members dropped, 99 are twins of the written head
+  (87 of those written heads right) and 31 stand a DIFFERENT step -- 14 of them his lost note, 17 not his. Brahms p4: 5 groups,
+  4 twins, 1 extra. Dry run "write the 31": 14 right, 17 invented -- FAILS. The step apart does not separate them (28 of 31 are
+  one step: 14 and 14). The group is made by BOX overlap; whether two ovals stand there is never asked of the ink.
+- Counted or silent: every hold is counted by reason and system (`notes_not_written`), none per box; the 2.89 hold marks its
+  bar, `mark_group_duplicate` does not -- 14 of his notes go missing with no mark.
+- Gate: line 1 written for both branches; line 2 not yet (OURS, to be put to the ink: two heads are a second only where the ink
+  shows two ovals a step apart on opposite sides of the stem); line 3 fails. VERDICT: NO LANE at EXPORT; NOT YET for the
+  duplicate group -- Probe S (the ink of the 31 against the 99) is the next step.
+- Ledger faults filed against 2.601: `head_fate` ignores the box's own pitch and the `not_a_rest` verdict; a different dynamic
+  or word is tagged "decided, not written".
+
+## Probe S (2026-12-19 00:30; Sonnet, read-only; the probe's numbers, a script on the pipeline's own raster plus its own look at all 14 + 18 places; Sean has seen none of it; `probe-S/` in the manager's scratchpad): is a dropped "duplicate" at another step a second note?
+
+Cause: NO -- by look, the 31 dropped members of `mark_group_duplicate` that stand a different step from the written head are
+mostly ONE printed head that the detector boxed twice, the two boxes read a step apart (line against space); the group, made
+by box overlap, keeps one reading and drops the other without a mark. "A different step means a second note" was our label
+(Probe E's too), never put to the ink. Process lesson: the same as E -- a label is checked on the pixels before it is a
+situation.
+
+- Population (script): Litolff pp 2,4,6,8,9,10 -- 126 groups, 99 twins, 14 HIS, 17 NOT HIS; Brahms p4 -- 5 groups, 4 twins, 1
+  not his, 0 his. (Litolff p3 and Brahms p1 have only a lean record: no groups to count.)
+- Ink ovals counted in the union of the boxes do not separate them: one oval for 9 of 14 HIS, 6 of 17 NOT HIS, 83 of 99 twins
+  (the measure over-counts where a slur or a neighbour's ink falls inside; by look about 2 of the 14 and 3 of the 17 show two
+  printed heads). On pairs we already write as two right notes it says two for 11 of 14 Litolff seconds, 80 of 90 thirds, 27
+  of 27 Brahms thirds; on single heads it says one for 309 of 320 and 234 of 237.
+- Dry run ("two ovals a step apart are two notes; one oval is one note at its own step"): reads at most 2 of the 14. FAILS.
+- Against note place's file (2.593 round 14, `litolff-ink2`): his note is written right at 5 of the 14 (all blue); 10 of the
+  31 places change; ONE goes right -> wrong -- p4 Horn bar 94, one of note place's three one-step-off notes. So Horn 94 is a
+  head boxed twice whose two readings stand a step apart. 9 of the 14 stay wrong or unread.
+- Gate: line 1 fails (Breitkopf has no lost case); line 3 fails. NO LANE.
+- LEFTOVER (OURS, the manager's, not built, not counted both ways): two boxes on one head are two readings of the SAME ink;
+  where they disagree by a step nothing has been read twice, and the note is uncertain by our own evidence -- it should be
+  written blue carrying both steps (CLAUDE.md §4: nothing uncertain is written unmarked), never plain at the step of whichever
+  box the group happened to keep. Belongs to note place (2.593), as the place where the two candidate steps are already carried.
+- For Sean, when a batch next goes to him (three places where a second head does look printed and his truth has none):
+  `probe-S/crops/NOT_HIS_litolff_0.png` tile 1 (p2, system 0, staff 8, bar 3); `NOT_HIS_litolff_1.png` tiles 4 and 7 (p10,
+  system 1, staff 0).
+
+## Probe W (2026-12-19 00:50; Sonnet, read-only; the probe's numbers by script, 12 crops looked at; the pipeline's own text reader run on the saved page cells and boxes of d1f8983df -- GATHER reader only, no echo, so a partial reproduction: 74 of the 97 right words come back right, the other 23 are the echo's; `probe-W/` in the manager's scratchpad): the words still lost
+
+Cause: Probe G's picture is out of date -- since 2.588's ink echo landed the stacked `cresc.` / `arco` / `espr` rows are mostly
+written right; what remains is a small pile of unrelated words. Process lesson: a word probe runs the echo too, or it undercounts
+today's right set; and nearly half the "lost words" are not the reader's at all.
+
+- The 78 first-loss rows sorted (Breitkopf / Litolff): not a playing word 10 / 6; a spelling difference against his truth
+  17 / 1; lost on every staff of its system 5 / 11 (Breitkopf: four `1.` player numbers and one `più f`; Litolff: `sempre più`
+  on four staves and seven single words -- `basso`, `bassi`, `pizz`, `a2`); lost on some staves 5 / 8; ours where he has none
+  3 / 8; read as another word 0 / 4.
+- Why, for the 33 truly lost (10 / 23): never shown to the reader 7 / 8; shown and nothing returned 0; a string the lexicon
+  refused 1 / 9; read as another accepted word 2 / 4; the right string, not written as his 0 / 2.
+- Largest ink situation: the letters read to a near-miss of the word (`CTESC.`, `c7esc.`, `sempre pre`) -- LITOLFF ONLY, 7 of
+  23 against 0 of 10; by look the Litolff `r` and `m` are broken or odd-shaped: a typeface fact, not touching ink. Dry run of a
+  near-miss rule: reads 7 of 23, changes 0 right, invents on 4 of 185 Litolff crops (printed `cresc.` / `Bassi.` his truth does
+  not list -- unchecked), 0 of 47 Breitkopf.
+- Cutting to the word's own ink, or painting out staff lines, barlines and stems first, HURTS: at most 1 lost word gained for 9
+  to 13 right ones lost on Litolff. (Arcs and hairpins could not be painted out: the saved reading keeps no ink claims.)
+- Gate: line 1 cannot be written on both publishers; line 3 invents. NO LANE. Leftovers: the reader's refused strings kept with
+  the saved reading (2.588 has the code, OFF); 27 rows that are the scorer's or the truth's (kinds filed under "word", `a 2`
+  against `a2`, `piu f`) -- with the truth session; whether `1.` and `a2` stand in his truth at every bar is his to say.
+
+## Probe X (2026-12-19 midday; Sonnet, read-only, about ten minutes of machine; the probe's numbers by its own script, one crop sheet looked at; ties and slurs mixed; `probe-X/` in the manager's scratchpad): does a slur's end, continued at the angle it ends in, run into its note? (Sean 12-19, page-facts)
+- NOT A LANE YET. As the probe could build it -- the arc's ink traced column by column inside its detector boxes, a STRAIGHT line
+  fitted to the last two spaces, run on four spaces to the first head ink -- it reads 32 of 141 lost ends on Litolff and 5 of 31
+  on Breitkopf, would CHANGE 147 of 761 and 95 of 315 ends we bind right today, and lands on a note for 18 of 44 traced arcs his
+  truth does not have. It did not reproduce his own case: the Cello 88-89 slur is drawn as two detector boxes, the trace stopped
+  at the join and the rule gave no answer.
+- WHAT THAT SAYS (OURS): the dry run failed on what it was given, not on his sentence. Three things stood between the rule and a
+  fair count: (1) an arc's ink from end to end is not one mark anywhere we keep it -- the saved record holds boxes and verdicts,
+  no ink end and no direction, and a long slur is several boxes; (2) "the angle that it's at" on a curve is a curve carried on,
+  and a straight ray off a levelled-off end passes over the head to the next note; (3) the trace is sometimes another stacked
+  arc's. The failures share: flat final angle, a clef or stem in the way, slurs over chords, long slurs split across boxes.
+- TO THE LEDGER: "an arc's own ink, end to end, kept as one stroke with the direction it ends in" (GATHER) -- the same gap as
+  2.595 round 9's "the tracer runs past the curve's end". Until that exists his extension rule cannot be counted fairly, and no
+  round is spent on it. Ends on his pages today (the probe's): Litolff 866 right / 83 wrong / 111 unbound, Breitkopf 484 / 23 / 15;
+  his arcs with no ink of ours matched: 216 and 176 ends.

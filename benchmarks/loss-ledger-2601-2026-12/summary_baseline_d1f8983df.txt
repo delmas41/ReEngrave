@@ -1,0 +1,144 @@
+LOSS LEDGER (ROADMAP 2.601): every mark of Sean's bar truth the saved read loses or writes wrong, by the stage WE first lost it
+
+  brahms pp 1 <- companion d1f8983df/brahms.off.musicxml pp 1
+  litolff pp 3 <- companion d1f8983df/litolff.off.musicxml pp 3
+  brahms pp 4 <- baseline d1f8983df/brahms.off.musicxml
+  litolff pp 2,4,6,8,9,10 <- baseline d1f8983df/litolff.off.musicxml
+
+TOTALS against `bar_truth score` (lost + right per kind and page): AGREE on every kind and page
+
+FIRST LOSSES 945 (hidden 413), and 649 more items hanging on them; right 12923
+  HIS marks lost or written wrong: 794 first losses (hidden 343), 594 hanging | OUR extra marks (written, not in his truth): 151 (hidden 70), 55 hanging
+
+BY STAGE (first losses; hidden in brackets; each cell: HIS marks lost or wrong + OUR extra marks)
+  stage                                                Breitkopf               Litolff                 hangs
+  ADJUDICATE: decided to another value                 54 (19) + 0             191 (80) + 4            148
+  GATHER: never boxed                                  52 (44) + 0             166 (81) + 0            192
+  ADJUDICATE: kept where nothing is printed            1 (0) + 49              0 (0) + 83              12
+  ADJUDICATE: arc binding left open                    16 (3) + 1              57 (16) + 1             0
+  ADJUDICATE: left open                                10 (4) + 0              51 (11) + 0             59
+  ADJUDICATE: refused                                  4 (2) + 0               44 (22) + 0             87
+  cannot tell from the saved record                    9 (3) + 2               23 (15) + 11            2
+  EXPORT: decided, not written                         17 (8) + 0              24 (10) + 0             28
+  GATHER: boxed as another kind                        4 (0) + 0               21 (7) + 0              53
+  ADJUDICATE: given to another staff                   2 (2) + 0               8 (3) + 0               14
+  EVALUATE: changed by a rule                          0 (0) + 0               10 (0) + 0              15
+  ADJUDICATE: arc bound otherwise                      3 (1) + 0               6 (5) + 0               0
+  EXPORT: accidental not carried across a tie          1 (0) + 0               5 (2) + 0               12
+  after GATHER: boxed, then lost (cannot tell where)   0 (0) + 0               6 (2) + 0               0
+  EXPORT: written at another beat or place             2 (0) + 0               3 (0) + 0               11
+  GATHER: its place inside another written note's box  0 (0) + 0               4 (3) + 0               12
+  pipeline stage: ADJUDICATE 585, GATHER 247, EXPORT 52, cannot tell 45, EVALUATE 10, after GATHER 6
+  written-at-another-beat rows (2.601 r3): 24 staff-bars whose time slid hang 41 later rows on the bar's first wrong thing; in 2 of those bars (6 rows) it is our own EXTRA mark; 8 more staff-bars did not slide (written beats and lengths are his), their rows are read by the other rules
+  accidental not printed at the note (2.601 r3): hanging on the origin's loss: 27 through a tie, 0 inside the bar; own row, origin written right: 6 through a tie, 0 inside the bar
+
+GROUPS by (kind, stage, reader, reason), largest first -- lost per publisher, hidden, items hanging on them
+   1. note     GATHER: never boxed                          detector                                 no box at its place
+      lost Breitkopf 2 / Litolff 52 | extra 0 / 0 | hidden 21 | hangs 118
+   2. note     GATHER: never boxed                          detector + page_accidental_ink           no sign read before the note
+      lost Breitkopf 4 / Litolff 35 | extra 0 / 0 | hidden 24 | hangs 29
+   3. note     ADJUDICATE: kept where nothing is printed    adjudicate_notehead_is_not_a_notehead    head box (detector) kept: notehead
+      lost Breitkopf 0 / Litolff 0 | extra 6 / 31 | hidden 5 | hangs 11
+   4. note     ADJUDICATE: decided to another value         restate_pitch / position_and_clef (no le... a step off; its box stands at our height; no other box at his height
+      lost Breitkopf 0 / Litolff 29 | extra 0 / 0 | hidden 10 | hangs 26
+   5. word     GATHER: never boxed                          surya                                    the text reader read nothing there: no_ink
+      lost Breitkopf 16 / Litolff 11 | extra 0 / 0 | hidden 25 | hangs 0
+   6. rest     GATHER: never boxed                          cv_rest_search                           no rest box; the empty-bar search found none
+      lost Breitkopf 1 / Litolff 24 | extra 0 / 0 | hidden 1 | hangs 45
+   7. dynamic  ADJUDICATE: kept where nothing is printed    detector                                 boxed dynamicF
+      lost Breitkopf 0 / Litolff 0 | extra 17 / 4 | hidden 14 | hangs 0 | missing: mark_reading
+   8. staccato GATHER: never boxed                          detector                                 no dot box at its head
+      lost Breitkopf 8 / Litolff 12 | extra 0 / 0 | hidden 15 | hangs 0
+   9. slur     ADJUDICATE: arc binding left open            adjudicate_page_arc_binding              end_unbound
+      lost Breitkopf 4 / Litolff 11 | extra 1 / 1 | hidden 5 | hangs 0
+  10. dynamic  ADJUDICATE: decided to another value         adjudicate_dynamic                       the bar's dynamic read ["f"] (spelled)
+      lost Breitkopf 2 / Litolff 13 | extra 0 / 0 | hidden 14 | hangs 0
+  11. tie      ADJUDICATE: arc binding left open            adjudicate_page_arc_binding              system_edge
+      lost Breitkopf 7 / Litolff 8 | extra 0 / 0 | hidden 0 | hangs 0
+  12. note     ADJUDICATE: decided to another value         restate_pitch / position_and_clef (no le... a step off; its box stands at his height; no other box at his height
+      lost Breitkopf 0 / Litolff 14 | extra 0 / 0 | hidden 6 | hangs 13
+  13. word     GATHER: never boxed                          surya                                    the text reader read nothing there: no_reading
+      lost Breitkopf 3 / Litolff 11 | extra 0 / 0 | hidden 11 | hangs 0 | missing: refused_reading
+  14. note     ADJUDICATE: left open                        adjudicate_duration                      beams_ambiguous
+      lost Breitkopf 1 / Litolff 12 | extra 0 / 0 | hidden 0 | hangs 16
+  15. note     ADJUDICATE: decided to another value         restate_pitch / position_and_clef_ledger... a step off; its box stands at his height; no other box at his height
+      lost Breitkopf 0 / Litolff 13 | extra 0 / 0 | hidden 0 | hangs 5
+  16. slur     ADJUDICATE: decided to another value         adjudicate_page_arc_binding              bound as a tie
+      lost Breitkopf 11 / Litolff 2 | extra 0 / 0 | hidden 2 | hangs 0
+  17. note     ADJUDICATE: decided to another value         restate_pitch / position_and_clef (no le... two or more steps off; its box stands at our height; no other box at h...
+      lost Breitkopf 3 / Litolff 9 | extra 0 / 0 | hidden 2 | hangs 22
+  18. note     ADJUDICATE: decided to another value         adjudicate_duration                      head_and_marks
+      lost Breitkopf 4 / Litolff 8 | extra 0 / 0 | hidden 1 | hangs 15
+  19. dynamic  ADJUDICATE: kept where nothing is printed    detector                                 boxed dynamicP
+      lost Breitkopf 0 / Litolff 0 | extra 3 / 9 | hidden 7 | hangs 0 | missing: mark_reading
+  20. slur     ADJUDICATE: arc binding left open            cv_page_arcs                             page arc read at this note, not bound
+      lost Breitkopf 2 / Litolff 10 | extra 0 / 0 | hidden 3 | hangs 0
+  21. slur     GATHER: never boxed                          page arc reader                          no arc run or box from this note
+      lost Breitkopf 1 / Litolff 10 | extra 0 / 0 | hidden 7 | hangs 0
+  22. staccato cannot tell from the saved record            -                                        written from no box of its kind
+      lost Breitkopf 0 / Litolff 0 | extra 1 / 10 | hidden 11 | hangs 0
+  23. grace    cannot tell from the saved record            -                                        no detector class for a grace
+      lost Breitkopf 6 / Litolff 4 | extra 0 / 0 | hidden 0 | hangs 0
+  24. slash    cannot tell from the saved record            adjudicate_tremolo_binding               the page has 1 slash stem(s) bound to no head (count_not_told); the sa...
+      lost Breitkopf 0 / Litolff 10 | extra 0 / 0 | hidden 6 | hangs 0 | missing: tremolo_claim
+  25. tie      ADJUDICATE: arc binding left open            cv_page_arcs                             page arc read at this note, not bound
+      lost Breitkopf 1 / Litolff 9 | extra 0 / 0 | hidden 7 | hangs 0
+  26. note     ADJUDICATE: refused                          adjudicate_notehead_is_not_a_notehead    stem_end_ink_unladdered
+      lost Breitkopf 0 / Litolff 9 | extra 0 / 0 | hidden 6 | hangs 19
+  27. note     EXPORT: decided, not written                 export                                   no reason filed
+      lost Breitkopf 1 / Litolff 8 | extra 0 / 0 | hidden 7 | hangs 15
+  28. staccato ADJUDICATE: kept where nothing is printed    detector                                 boxed articStaccatoAbove
+      lost Breitkopf 0 / Litolff 0 | extra 2 / 7 | hidden 4 | hangs 0 | missing: articulation
+  29. note     ADJUDICATE: decided to another value         apply_printed_accidental                 a sign bound here, read as b
+      lost Breitkopf 1 / Litolff 7 | extra 0 / 0 | hidden 0 | hangs 2
+  30. staccato ADJUDICATE: kept where nothing is printed    detector                                 boxed articStaccatoBelow
+      lost Breitkopf 0 / Litolff 0 | extra 5 / 3 | hidden 6 | hangs 0 | missing: articulation
+  31. note     ADJUDICATE: refused                          adjudicate_notehead_is_not_a_notehead    stem_end_ink_disagrees
+      lost Breitkopf 0 / Litolff 7 | extra 0 / 0 | hidden 3 | hangs 16
+  32. note     ADJUDICATE: decided to another value         restate_pitch / position_and_clef (no le... a step off; its box stands at our height; the box at his height: decid...
+      lost Breitkopf 0 / Litolff 7 | extra 0 / 0 | hidden 1 | hangs 3
+  33. dynamic  ADJUDICATE: left open                        adjudicate_dynamic                       boxed, the bar's dynamic read none: unspellable
+      lost Breitkopf 1 / Litolff 6 | extra 0 / 0 | hidden 0 | hangs 0
+  34. note     ADJUDICATE: kept where nothing is printed    adjudicate_duration                      restQuarter box (detector) kept: rest_class
+      lost Breitkopf 0 / Litolff 0 | extra 3 / 4 | hidden 0 | hangs 0
+  35. slur     ADJUDICATE: arc binding left open            adjudicate_page_arc_binding              step_between
+      lost Breitkopf 0 / Litolff 7 | extra 0 / 0 | hidden 0 | hangs 0
+  36. note     GATHER: boxed as another kind                detector                                 boxed as rest8th
+      lost Breitkopf 3 / Litolff 3 | extra 0 / 0 | hidden 1 | hangs 22
+  37. note     EVALUATE: changed by a rule                  reconcile_duration                       bar_disagrees_with_decided
+      lost Breitkopf 0 / Litolff 6 | extra 0 / 0 | hidden 0 | hangs 15
+  38. note     EXPORT: accidental not carried across a tie  export                                   accidental carried by a tie, not carried in our file
+      lost Breitkopf 1 / Litolff 5 | extra 0 / 0 | hidden 2 | hangs 12
+  39. note     ADJUDICATE: left open                        adjudicate_accidental_owner              sign box, owner left open: no_candidate
+      lost Breitkopf 0 / Litolff 6 | extra 0 / 0 | hidden 4 | hangs 5
+  40. note     ADJUDICATE: decided to another value         restate_pitch / position_and_clef (ledge... a step off; its box stands at his height; no other box at his height
+      lost Breitkopf 1 / Litolff 5 | extra 0 / 0 | hidden 5 | hangs 2
+
+BY KIND, both publishers: right of HIS marks (his first losses / hanging) + OUR extra marks (first / hanging)
+  kind       Breitkopf                               Litolff                               
+  note       2643 of 2728 (34 / 51) + 12 / 14        6993 of 7651 (377 / 281) + 40 / 17    
+  tie        155 of 188 (15 / 18) + 0 / 0            295 of 488 (40 / 153) + 0 / 0         
+  slur       75 of 110 (22 / 13) + 5 / 1             61 of 115 (46 / 8) + 2 / 23           
+  dynamic    87 of 101 (14 / 0) + 21 / 0             291 of 343 (42 / 10) + 17 / 0         
+  word       37 of 80 (37 / 6) + 3 / 0               60 of 95 (30 / 5) + 8 / 0             
+  staccato   192 of 205 (12 / 1) + 8 / 0             67 of 86 (13 / 6) + 20 / 0            
+  rest       545 of 562 (10 / 7) + 0 / 0             1243 of 1285 (37 / 5) + 0 / 0         
+  slash      5 of 6 (1 / 0) + 0 / 0                  40 of 84 (18 / 26) + 0 / 0            
+  hairpin    70 of 92 (20 / 2) + 1 / 0               0 of 2 (2 / 0) + 0 / 0                
+  clef       4 of 4 (0 / 0) + 0 / 0                  6 of 12 (5 / 1) + 6 / 0               
+  fermata    0 of 0 (0 / 0) + 0 / 0                  52 of 56 (3 / 1) + 6 / 0              
+  grace      0 of 6 (6 / 0) + 0 / 0                  0 of 4 (4 / 0) + 0 / 0                
+  trill      2 of 4 (2 / 0) + 2 / 0                  0 of 2 (2 / 0) + 0 / 0                
+  rehearsal  0 of 2 (2 / 0) + 0 / 0                  0 of 0 (0 / 0) + 0 / 0                
+
+WHAT THE SAVED READ LACKS: rows whose stage or reason the record cannot settle, by the field that would settle them
+  mark_reading    37 rows (0 of them 'cannot tell' / stage unknown) -- the dynamic / direction cell verdicts and dynamic_is_not_a_dynamic (how a dynamic or word was read, kept or dropped)
+  articulation    25 rows (0 of them 'cannot tell' / stage unknown) -- the articulation / dot-role verdicts (a staccato dot read, given to its note or not)
+  tremolo_claim   17 rows (17 of them 'cannot tell' / stage unknown) -- the page tremolo claims (claimed_area, owner tremolo) with their place, for a slash stem that binds no head
+  refused_reading   14 rows (0 of them 'cannot tell' / stage unknown) -- the string a text reader read and the lexicon gate refused (2.588 keeps it; OFF)
+  clef             3 rows (0 of them 'cannot tell' / stage unknown) -- the clef reads (page-wide clef pass)
+  pitch            1 rows (1 of them 'cannot tell' / stage unknown) -- the pitch / notehead_staff_position verdicts (where a head was placed on its staff)
+
+Matching is by place: (page, system, staff, cell), then the beat's x from the written notes of the system's bar and the height
+from the staff's written notes; a row whose place could not be found says 'cell only' or 'cannot tell'. Labels are the record's
+own reader and reason words; nothing here is checked on the print.

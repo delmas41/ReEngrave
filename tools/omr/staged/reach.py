@@ -716,6 +716,9 @@ NOT_A_STAGE = frozenset({
     # no cell, no quantity named) -- `gather.gather_direction_words` (via `_word_ink_echoes`) and ADJUDICATE `text._near_miss_words` /
     # `text._ink_echo_words` are its stages, and they declare what they read and file.
     "word_near_miss.py",
+    # ROADMAP 2.602 r2. `word_admission.py` is PURE (a page's READ words, its staves and the reader's info in; the words kept, mended or moved
+    # and a note per candidate out: no log, no cell, no quantity named) -- `gather.gather_direction_words` is its stage.
+    "word_admission.py",
     # ROADMAP 2.162 / 2.165. `bar_length.py` is the ONE bar-length helper: given a caller's log, cell and the standing
     # duration verdicts the caller already chose, it sums them per `Q.EVENT` (known / a range over narrowed candidates /
     # unknown). It writes nothing and runs no stage; its callers (ADJUDICATE `rhythm._bar_lengths_for`, EVALUATE
@@ -740,8 +743,12 @@ NOT_A_STAGE = frozenset({
     # no cell, no quantity named) -- `gather.gather_notehead_positions` is its stage, behind OMR_STACKED_UPPER_SHARES_INK.
     "stacked_upper.py",
     # ROADMAP 2.593. `head_place_ink.py` is PURE (page ink, a column's seeds and the five lines at x in, a place per head or a refusal
-    # out; no log, no cell, no quantity named) -- `gather.gather_notehead_positions` is its stage, behind OMR_HEAD_PLACE_FROM_INK (OFF).
+    # out; no log, no cell, no quantity named) -- `gather.gather_notehead_positions` is its stage, behind OMR_HEAD_PLACE_FROM_INK (ON since 2026-12-19).
     "head_place_ink.py",
+    # ROADMAP 2.593 r15. `head_place_second.py` is PURE on its GATHER side (page ink, a head's box and the five lines at it in, two witnesses'
+    # steps out; no log, no quantity) and a pure ordering on its ADJUDICATE side -- `consequences._stacked_upper_verdict` is its stage,
+    # riding OMR_HEAD_PLACE_FROM_INK (ON since 2026-12-19); r16: its facts are gathered by `gather.gather_head_place_second_look` (`Q.HEAD_PLACE_SECOND_LOOK`).
+    "head_place_second.py",
     # ROADMAP 2.177. `meter_object.py` is PURE (a page raster, five line rows and a staff space in, an area out: no log, no cell, no
     # quantity named) -- `gather.gather_meter_object` is its stage; the refusals read its flag.
     "meter_object.py",

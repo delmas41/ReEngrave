@@ -102,9 +102,9 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
     from ..pitch_resolver import _pitch_from_position
 
     out: List[Verdict] = []
-    rows = (log.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject,
-                    scope=Scope.SELF_AND_DESCENDANTS) if _ink_place_on() else log.rows(Q.NOTEHEAD_STAFF_POSITION, subject,
-                    scope=Scope.SELF_AND_DESCENDANTS))
+    from . import head_place_ink as _hpi_rows
+    rows = _hpi_rows.place_rows(log.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject, scope=Scope.SELF_AND_DESCENDANTS),
+                                log.rows(Q.NOTEHEAD_STAFF_POSITION, subject, scope=Scope.SELF_AND_DESCENDANTS))
     # ROADMAP 2.251 step 2 (flag OMR_CLEF_CARRY, default OFF): the clefs printed INSIDE this staff (step 1's page-wide claims), so each
     # head is pitched from the clef printed LAST before it (Sean 2026-11-01 "Build both"); none before it -> the header clef, as before.
     changes = _clef_changes(log, subject)
@@ -263,6 +263,23 @@ def _stacked_upper_verdict(log: Log, row: Any, pos_basis: str, kind: str, basis:
     from . import head_place_ink as _HPI
     d = row.detail or {}
     hc = d.get("head_place_candidates")
+    # ROADMAP 2.593 r15 (`head_place_second`, rides `OMR_HEAD_PLACE_FROM_INK`): a head carrying two or more steps gets a second look --
+    # where two witnesses of different sources (the line's entry into the head; the page's own heads) name the same one of ITS steps,
+    # that step is written first, still GUESSED (blue) with every step carried. A head written as today whose ink's near steps name two
+    # or more (`NEAR_STEPS_BLUE`) is carried the same way, the box's step first unless the second look names another.
+    from . import head_place_second as _HPS
+    second, near, look = None, None, None
+    if pos_basis == row.id and _HPS.enabled():
+        # r16: the facts are GATHERED (`Q.HEAD_PLACE_SECOND_LOOK`, filed on the page-wide pass after every head has its ink place)
+        look = _HPS.facts_of(log.rows(Q.HEAD_PLACE_SECOND_LOOK, row.subject))
+        if hc and len(hc) >= 2:
+            hc2, second = _HPS.order(hc, look)
+            if second is not None:
+                hc = hc2
+        elif not hc:
+            near = _HPS.near_steps(d, int(d.get("rounded", int(round(float(row.value))))))
+            if near:
+                hc, second = _HPS.order(near, look)
     if hc and pos_basis == row.id and (len(hc) >= 2 or d.get("head_place_bound")):
         # r4: a head no reading of its ink passed carries the steps its own ink covers -- even ONE is a guess, never written plain
         # ROADMAP 2.593 r2 (flag `OMR_HEAD_PLACE_FROM_INK`): two readings of the head's own ink fit -- the steps they allow, first the one
@@ -276,9 +293,11 @@ def _stacked_upper_verdict(log: Log, row: Any, pos_basis: str, kind: str, basis:
                 seen.add(n); hcands.append(Candidate(n, 1.0))
         return log.record(Verdict(
             id=log._next_id("vrd"), subject=row.subject, quantity=Q.PITCH, outcome=Outcome.DECIDED, value=hn[0],
-            decider="restate_pitch", reason=(_HPI.DISAGREE_PITCH_REASON if d.get("head_place_box_disagrees") is not None else _HPI.GUESS_PITCH_REASON),
+            decider="restate_pitch", reason=(_HPS.PITCH_REASON if second is not None else _HPS.NEAR_PITCH_REASON if near else
+                                             _HPI.DISAGREE_PITCH_REASON if d.get("head_place_box_disagrees") is not None else _HPI.GUESS_PITCH_REASON),
             considered=basis, basis=basis, candidates=tuple(hcands),
-            detail=dict(head_place_candidates=[int(s) for s in hc], candidate_sources=[_HPI.SOURCE] * len(hcands))))
+            detail=dict(head_place_candidates=[int(s) for s in hc], candidate_sources=[_HPI.SOURCE] * len(hcands),
+                        **({_HPS.FACTS_KEY: look, "second_look_first": second} if (second is not None or near) else {}))))
     sc = d.get("stacked_upper_candidates")
     if not sc or pos_basis != row.id or len(sc) != 2:
         return None

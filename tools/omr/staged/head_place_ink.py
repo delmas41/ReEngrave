@@ -1,4 +1,4 @@
-"""ROADMAP 2.593 (flag `OMR_HEAD_PLACE_FROM_INK`, built OFF): a notehead's place on the staff is read from its own ink against its own
+"""ROADMAP 2.593 (flag `OMR_HEAD_PLACE_FROM_INK`, ON by default since 2026-12-19): a notehead's place on the staff is read from its own ink against its own
 staff's lines; the detector box only says where to look (Sean 2026-12-16: "boxes are only for identifying and the read must come from the
 ink itself").
 
@@ -110,14 +110,14 @@ LOCAL_WINDOW_SPACES = 3.0
 
 
 def enabled() -> bool:
-    """Built OFF: only an explicit "1"/"true"/"yes"/"on" turns it on."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ON by default (landed 2026-12-19, ROADMAP 2.593): off only when 0/empty/false/no/off."""
+    return os.environ.get(ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 #: ROADMAP 2.593 r10 -- THE SEAM. Which readers take a head's place from its ink. As a musician says it: the ink decides the head's line or
 #: space for its PITCH and for the tie or slur that follows the pitch -- the eight rounds measured those; every other reader of the place
 #: (the dot's owner, the whole rest, the accidental's owner, the stem, the chord's seconds, the ledger count, the clef carry) reads it exactly
-#: as it does with the flag OFF until a round of its own measures it by ink. A reader of `Q.NOTEHEAD_STAFF_POSITION_INK` must be named here
+#: as it does with the flag OFF (`0`) until a round of its own measures it by ink. A reader of `Q.NOTEHEAD_STAFF_POSITION_INK` must be named here
 #: (`tools/omr/tests/test_head_place_seam_2593.py` fails on any other).
 INK_READERS = (
     "consequences.restate_pitch",                  # the pitch: step -> pitch, a guessed head's candidates
@@ -126,9 +126,45 @@ INK_READERS = (
     "ownership._tall_end_step", "ownership._head_extent",  # the tie/slur kind: same step at both ends (`adjudicate_arc_kind`, `_page_binding`)
     "ownership.adjudicate_arc_kind",
     "ownership._ink_end_step",                     # r14: the arc binder's end step is the place the note was read at from its ink (`_page_binding`)
+    "gather.gather_head_place_second_look",        # r16: the second look's facts -- which heads the first look placed plainly, which carry two steps
+    "export._head_place_refusals",                 # landing: which heads carry an ink place at all (`place_refusals_quantity_of`)
 )
 #: handed an ink row (or its abstention) by a reader above, never reading the place themselves
-INK_DETAIL_READERS = ("consequences._stacked_upper_verdict", "export._head_place_refusals")
+INK_DETAIL_READERS = ("consequences._stacked_upper_verdict",)
+
+
+def place_rows(ink_rows, plain_rows) -> list:
+    """ROADMAP 2.593 landing -- THE ONE DEFINITION every `INK_READERS` reader takes a head's place through (each reader reads both rows
+    itself and hands them here; no reader keeps its own copy of the test). As a musician says it: a head whose ink was read is at its ink's
+    place; a head with no ink place on the record is read exactly as before the lane (the flag `0`).
+
+    With the flag OFF: the place every reader shares (`plain_rows`). With it ON: every ink row (`ink_rows`), and -- PER HEAD -- the shared
+    place of each head that carries no ink row at all. A record gathered with the flag carries an ink row for every head that has a shared
+    one (the ink pass files a reading, a narrowing, or -- where the ink cannot tell -- the shared row copied with its refusal riding on it,
+    `gather._place_as_today`), so on such a record this returns its ink rows unchanged; a record gathered before the lane carries none, so
+    this returns its shared rows unchanged, in their order. Connects the earlier decided reading; never a new answer."""
+    plain = list(plain_rows or ())
+    if not enabled():
+        return plain
+    ink = list(ink_rows or ())
+    if not plain:
+        return ink
+    have = {_row_head(r) for r in ink}
+    return ink + [r for r in plain if _row_head(r) not in have]
+
+
+def _row_head(r) -> str:
+    """The head a place row (a log row or a saved record's row dict) belongs to."""
+    s = r.get("subject") if isinstance(r, dict) else getattr(r, "subject", None)
+    to_key = getattr(s, "to_key", None)
+    return to_key() if callable(to_key) else str(s)
+
+
+def place_refusals_quantity_of(head_has_ink_place: bool) -> str:
+    """ROADMAP 2.593 landing (`place_rows`'s rule, for abstentions): the quantity whose refusal of a head's place a reader takes -- the ink's
+    with the flag ON where the head carries an ink place on the record, else the shared one, exactly as with the flag OFF."""
+    from .record import Q
+    return Q.NOTEHEAD_STAFF_POSITION_INK if (enabled() and head_has_ink_place) else Q.NOTEHEAD_STAFF_POSITION
 
 
 def place_q() -> str:
@@ -137,18 +173,18 @@ def place_q() -> str:
     return Q.NOTEHEAD_STAFF_POSITION_INK if enabled() else Q.NOTEHEAD_STAFF_POSITION
 
 
-#: ROADMAP 2.593 r7 (built OFF; ADJUDICATE `ownership._bind_page_arc` + EXPORT `export.arc_follows_guess_of`): an arc bound at both ends to two
+#: ROADMAP 2.593 r7 (ON since 2026-12-19; ADJUDICATE `ownership._bind_page_arc` + EXPORT `export.arc_follows_guess_of`): an arc bound at both ends to two
 #: notes, one of whose places is GUESSED (blue), where the guessed note's candidates do not all give one kind. As a musician says it: the tie or
 #: slur the written (blue) note implies is written too, in blue at both notes, carrying the other kind -- a guess that follows a guess, never plain.
-#: Never where the arc is open or unbound; never a head's pitch or candidates changed. With it OFF the kind is unread and both notes are marked red (r5).
+#: Never where the arc is open or unbound; never a head's pitch or candidates changed. With it OFF (`0`) the kind is unread and both notes are marked red (r5).
 ARC_FOLLOWS_GUESS_ENV = "OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD"
 ARC_FOLLOWS_GUESS_RULE = "arc_kind_follows_guessed_head"
 ARC_FOLLOWS_GUESS_WORD = "tie or slur: follows a guessed note"
 
 
 def arc_follows_guess_enabled() -> bool:
-    """Built OFF: only an explicit "1"/"true"/"yes"/"on" turns it on."""
-    return os.environ.get(ARC_FOLLOWS_GUESS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ON by default (landed 2026-12-19, ROADMAP 2.593): off only when 0/empty/false/no/off."""
+    return os.environ.get(ARC_FOLLOWS_GUESS_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 #: ROADMAP 2.593 r7: a column of a mark's own ink counts where at least this share of a space is inked off the staff lines (a line's ragged edge is

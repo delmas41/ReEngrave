@@ -1,0 +1,100 @@
+== p4 Clarinet bar 89 his B4 ours Bb4 (rg glyph/4/0/2/6/7)
+   truth prev: B4n~+F5~   [Bn4+F5/2~]
+   truth bar : B4~+F5~   [B4+F5/2~]
+   ours prev : 0/v1:F5 tie['start']
+   ours bar  : 0/v1:F5 0/v2:B-14*
+== p4 Clarinet bar 90 his B4 ours Bb4 (rg glyph/4/0/2/7/14)
+   truth prev: B4~+F5~   [B4+F5/2~]
+   truth bar : B4~+F5~   [B4+F5/2~]
+   ours prev : 0/v1:F5 tie['stop', 'start'] 0/v2:B-14 tie['start']
+   ours bar  : 0/v1:F5 0/v2:B-14*
+== p4 Clarinet bar 92 his B4 ours Bb4 (rg glyph/4/0/2/9/4)
+   truth prev: B4~+F5~   [B4+F5/2~]
+   truth bar : B4+F5 B4n+F5   [B4+F5/4 Bn4+F5/4]
+   ours prev : 0/v1:F5 tie['stop', 'start'] 0/v2:C5 tieNone
+   ours bar  : 0/v1:F5 0/v2:B-14* 1/v1:F5 1/v2:B-14
+== p6 Clarinet bar 153 his B4 ours Bb4 (rg glyph/6/0/2/8/4)
+   truth prev: r   [R]
+   truth bar : r G#4+E5 G#4+E5 B4n+D5   [r/8 G#4+E5/8*2 Bn4+D5/8]
+   ours prev : 
+   ours bar  : 1/v1:E5 1/v2:G14 1/2/v1:E5 1/2/v2:G14 3/2/v1:D5 3/2/v2:B-14*
+== p6 Violin bar 157 his F#5 ours F5 (rg glyph/6/0/6/12/5)
+   truth prev: r G5 G5 A5n   [r/8 G5/8*2 An5/8]
+   truth bar : F#5 D5~   [F#5/4 D5/4~]
+   ours prev : 1/v1:G5 tieNone 1/2/v1:G5 tieNone 3/2/v1:A5 tieNone
+   ours bar  : 0/v1:F5* 1/v1:F5 2/v1:D5
+== p6 Oboe bar 169 his A5 ours Ab5 (rg glyph/6/1/1/11/1)
+   truth prev: F#5~+A5n~   [F#5+An5/2~]
+   truth bar : F#5+A5   [F#5+A5/2]
+   ours prev : 0/v2:G4 tieNone 1/4/v1:A-15 tie['start']
+   ours bar  : 0/v1:A-15* 0/v2:F5
+== p6 Clarinet bar 169 his G#4 ours G4 (rg glyph/6/1/2/11/4)
+   truth prev: G#4~+B4n~   [G#4+Bn4/2~]
+   truth bar : G#4+B4   [G#4+B4/2]
+   ours prev : 0/v1:G4 tieNone
+   ours bar  : 0/v1:B-14 0/v1:G4*
+== p6 Clarinet bar 169 his B4 ours Bb4 (rg glyph/6/1/2/11/5)
+   truth prev: G#4~+B4n~   [G#4+Bn4/2~]
+   truth bar : G#4+B4   [G#4+B4/2]
+   ours prev : 0/v1:G4 tieNone
+   ours bar  : 0/v1:B-14* 0/v1:G4
+== p8 Bassoon bar 232 his A2 ours Ab2 (rg glyph/8/1/3/4/2)
+   truth prev: A2n~+A3n~   [An2+An3/2~]
+   truth bar : A2+A3   [A2+A3/2]
+   ours prev : 0/v1:A3 tie['start'] 0/v2:A-12 tie['start']
+   ours bar  : 0/v1:A3 0/v2:A-12*
+== p8 Violin bar 232 his A3 ours Ab3 (rg glyph/8/1/7/4/3)
+   truth prev: A3n~   [An3/2~]
+   truth bar : A3   [A3/2]
+   ours prev : 0/v1:A3 tieNone
+   ours bar  : 0/v1:A-13*
+== p9 Bassoon bar 259 his B2 ours Bb2 (rg glyph/9/0/3/12/4)
+   truth prev: B2n~+B3n~   [Bn2+Bn3/2~]
+   truth bar : B2~+B3~   [B2+B3/2~]
+   ours prev : 0/v1:B3 tie['start']
+   ours bar  : 0/v1:B3 0/v2:B-12*
+== p9 Bassoon bar 260 his B2 ours Bb2 (rg glyph/9/0/3/13/4)
+   truth prev: B2~+B3~   [B2+B3/2~]
+   truth bar : B2+B3 G2+G3   [B2+B3/4 G2+G3/4]
+   ours prev : 0/v1:B3 tie['stop', 'start'] 0/v2:B-12 tieNone
+   ours bar  : 0/v1:B3 0/v2:B-12* 1/v1:G3 1/v2:G2
+== p10 Clarinet bar 276 his C#5 ours C5 (rg glyph/10/0/2/2/5)
+   truth prev: C#5~ | r   [C#5/2~ || R]
+   truth bar : C#5 | r   [C#5/2 || R]
+   ours prev : 0/v1:C5 tie['start']
+   ours bar  : 0/v1:C5*
+== p10 Oboe bar 297 his F#5 ours F5 (rg glyph/10/1/1/9/10)
+   truth prev: F#5~+A5n~   [F#5+An5/2~]
+   truth bar : F#5~+A5~   [F#5+A5/2~]
+   ours prev : 0/v1:A5 tieNone 0/v2:F5 tieNone
+   ours bar  : 0/v1:A-15 0/v2:F5*
+== p10 Oboe bar 298 his F#5 ours F5 (rg glyph/10/1/1/10/9)
+   truth prev: F#5~+A5~   [F#5+A5/2~]
+   truth bar : F#5~+A5~   [F#5+A5/2~]
+   ours prev : 0/v1:A-15 tie['start'] 0/v2:F5 tie['start']
+   ours bar  : 0/v1:A-15 0/v2:F5*
+== p10 Oboe bar 298 his A5 ours Ab5 (rg glyph/10/1/1/10/6)
+   truth prev: F#5~+A5~   [F#5+A5/2~]
+   truth bar : F#5~+A5~   [F#5+A5/2~]
+   ours prev : 0/v1:A-15 tie['start'] 0/v2:F5 tie['start']
+   ours bar  : 0/v1:A-15* 0/v2:F5
+== p10 Oboe bar 299 his A5 ours Ab5 (rg glyph/10/1/1/11/6)
+   truth prev: F#5~+A5~   [F#5+A5/2~]
+   truth bar : F#5+A5   [F#5+A5/2]
+   ours prev : 0/v1:A-15 tie['stop', 'start'] 0/v2:F5 tie['stop']
+   ours bar  : 0/v1:A-15* 0/v2:F5
+== p10 Clarinet bar 297 his G#4 ours G4 (rg glyph/10/1/2/9/4)
+   truth prev: G#4~+F5~   [G#4+F5/2~]
+   truth bar : G#4~+F5~   [G#4+F5/2~]
+   ours prev : 
+   ours bar  : 0/v1:F5 0/v2:G4*
+== p10 Bassoon bar 294 his B2 ours Bb2 (rg glyph/10/1/3/6/7)
+   truth prev: B2~+D3~   [B2+D3/2~]
+   truth bar : B2~+D3~   [B2+D3/2~]
+   ours prev : 0/v1:E-13 tie['start'] 0/v2:B-12 tie['stop', 'start']
+   ours bar  : 0/v1:E-13 0/v2:B-12*
+== p10 Bassoon bar 295 his B2 ours Bb2 (rg glyph/10/1/3/7/3)
+   truth prev: B2~+D3~   [B2+D3/2~]
+   truth bar : B2+D3 C3+Eb3   [B2+D3/4 C3+Eb3/4]
+   ours prev : 0/v1:E-13 tie['stop'] 0/v2:B-12 tie['stop', 'start']
+   ours bar  : 0/v1:D3 0/v2:B-12* 1/v1:E-13 1/v2:C3

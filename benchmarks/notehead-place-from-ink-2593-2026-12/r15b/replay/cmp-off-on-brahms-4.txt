@@ -1,0 +1,19 @@
+bar truth (brahms): Sean's answered bars on page(s) 1, 4 (202+280 bars)
+  held by BOTH files and scored: page(s) 4 | NOT SEEN (a truth page one of the files does not hold): 1
+  cannot see: every bar he has not answered; stems/beams/flags/dots as their own kind; clef/key/meter where his bars carry none; pitch where his answer left a bar a question; marks where his answer did not sweep marks
+  OFF -> ON, by kind (moved items only; every other item of his bars is the same in both):
+  pitch          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  value          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  rest           right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  extra          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  tie            right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  slash          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  slur (each)    right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   3 (in a marked bar 3)
+  mark:dynamic   right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:word      right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:hairpin   right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:staccato  right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:clef      right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:trill     right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:rehearsal right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  BAR TRUTH CHECK (brahms): right->wrong 0, unwritten->wrong 0 on page(s) 4; NOT SEEN: page(s) 1

@@ -231,10 +231,11 @@ class HeadPlaceFromInk(unittest.TestCase):
         finally:
             H.GAP_BAND_CHECK, H.INNER_EDGES, H.CENTRE_ORDER = old
 
-    def test_flag_built_off(self):
+    def test_flag_on_by_default_off_at_0(self):
+        # landed ON 2026-12-19 (Sean: "Land it"): ON when unset, OFF at `0`
         old = os.environ.pop(H.ENV, None)
         try:
-            self.assertFalse(H.enabled())
+            self.assertTrue(H.enabled())
             os.environ[H.ENV] = "0"
             self.assertFalse(H.enabled())
             os.environ[H.ENV] = "on"

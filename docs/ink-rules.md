@@ -6,11 +6,11 @@
 
 ## Summary
 
-1. **640 rule exits** are sorted (654 declared reasons on 65 decisions, less 69 positive exits and 65 stubs, plus 29 EVALUATE/INFER/post-pass rules and 91 guard modules): **190 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **181 OTHER** (D), **147 UNSURE** (U).
+1. **642 rule exits** are sorted (654 declared reasons on 65 decisions, less 69 positive exits and 65 stubs, plus 29 EVALUATE/INFER/post-pass rules and 93 guard modules): **190 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **181 OTHER** (D), **149 UNSURE** (U).
 2. **Fires** (Litolff / Brahms verdicts, all stages): CONVENTION 48,267 / 110,992; ERASURE 695 / 3,759; DOUBLE-COUNT 7,464 / 24,156; OTHER 51,123 / 127,450; UNSURE 5,275 / 20,547. A fire is a verdict, not a note lost: most OTHER fires are bookkeeping ("nothing to decide here").
 3. **The conventions the new path must carry** are the A rows below. The ones that fire most: an arc belongs to the staff whose heads it hugs (17,458), a chord is one onset (11,753), the ledger lines name the owner (11,452), voices follow the bar (11,023), augmentation right of the head, staccato above or below (10,012), a ledger line stands outside the staff (7,391), ledgers not read: abstain and count (6,924).
 4. **The workarounds that fire most** (B, C): the neighbour staff's padded crop boxed this note [C] (5,019), no ink left under a narrow box [B] (2,830), accidental box absorbed into its stronger twin [C] (1,404), same head boxed twice [C] (1,002), same rest boxed twice [C] (888), stem's beam level not read [B] (887).
-5. **147 rules are UNSURE** (section at the end): I would not guess a kind for them. Not enumerated one by one: the GATHER ink readers in `gather.py` (15k lines; the ~22 that read the erased raster are listed in 2.206 FINDINGS s2, the ~500 that re-measure ink in the 2.194 plan), the detector, and EXPORT.
+5. **149 rules are UNSURE** (section at the end): I would not guess a kind for them. Not enumerated one by one: the GATHER ink readers in `gather.py` (15k lines; the ~22 that read the erased raster are listed in 2.206 FINDINGS s2, the ~500 that re-measure ink in the 2.194 plan), the detector, and EXPORT.
 
 **How to read a row.** *kind*: A convention (keep) / B erasure workaround (retires with 2.206, the staff-eraser fix) / C double-count workaround (retires with 2.205 stroke ownership, or landed with 2.186 one-ink-one-mark / 2.201 accidental family) / D other (the sub-kind says what: honesty = a rule-8 "cannot tell" exit; bookkeeping = nothing to decide here; passthrough = an earlier refusal handed on; cutoff = a number measured on our two plates, which may only NARROW; lookup = catalog/roster/lexicon; infer = INFER, always blue) / U unsure. *code* is `decision function`: `reason, reason` (the module is in the heading). *fires* is Litolff / Brahms. *fate*: kept / retires with 2.206 / retires with 2.205 / landed (2.186-2.201) / open. A fate that says "measure after the fix" is a prediction from the cause, not a measurement: the rule is retired only when the three measures say so.
 
@@ -376,6 +376,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `head_ink.py` | U | NOT YET CLASSIFIED | - | open |
 | `head_oval.py` | C | does a notehead box hold a head-shaped oval? (boxes at a bar's left edge were tie ends or barlines) | Sean 2026-10-17 (2.164) | retires with 2.205 |
 | `head_place_ink.py` | A | a head's line or space is read from its own ink, the box only says where to look; two readings that fit are written blue with both steps, no reading that fits writes the place as today, and an ink reading that disagrees with the box's step is written at the ink's step, blue, carrying both (flag OMR_HEAD_PLACE_FROM_INK, ROADMAP 2.593, default OFF) | Sean 2026-12-16 ('boxes are only for identifying and the read must come from the ink itself') | new: OFF |
+| `head_place_second.py` | U | NOT YET CLASSIFIED | - | open |
 | `header_ink.py` | U | NOT YET CLASSIFIED | - | open |
 | `ink_attachment.py` | U | NOT YET CLASSIFIED | - | open |
 | `ink_owner.py` | U | NOT YET CLASSIFIED | - | open |
@@ -420,6 +421,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `stroke_map.py` | U | NOT YET CLASSIFIED | - | open |
 | `symbol_size.py` | U | NOT YET CLASSIFIED | - | open |
 | `tremolo_note.py` | A | a tremolo slash bound by ink to the note its stem grows from and written as the repeat it means (pure helpers for `adjudicate_tremolo_binding` and the exporter) | ROADMAP 2.458 (flag OMR_SLASH_TREMOLO_ON_ITS_NOTE, OFF) | kept |
+| `word_admission.py` | U | NOT YET CLASSIFIED | - | open |
 | `word_ink.py` | U | NOT YET CLASSIFIED | - | open |
 | `word_ink_5c.py` | U | NOT YET CLASSIFIED | - | open |
 | `word_near_miss.py` | U | NOT YET CLASSIFIED | - | open |
@@ -489,6 +491,7 @@ I could not tell the kind of these from the code and the docs, and did not guess
 - **`head_extent.py`**: not classified.
 - **`head_hole_position.py`**: not classified.
 - **`head_ink.py`**: not classified.
+- **`head_place_second.py`**: not classified.
 - **`header_ink.py`**: not classified.
 - **`ink_attachment.py`**: not classified.
 - **`ink_owner.py`**: not classified.
@@ -517,6 +520,7 @@ I could not tell the kind of these from the code and the docs, and did not guess
 - **`stem_strokes.py`**: not classified.
 - **`stroke_map.py`**: not classified.
 - **`symbol_size.py`**: not classified.
+- **`word_admission.py`**: not classified.
 - **`word_ink.py`**: not classified.
 - **`word_ink_5c.py`**: not classified.
 - **`word_near_miss.py`**: not classified.

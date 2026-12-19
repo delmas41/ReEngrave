@@ -677,11 +677,14 @@ def stacked_upper_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
     supersedes it and is its own matter."""
     from . import stacked_upper as _su
     from . import head_place_ink as _hpi
+    from . import head_place_second as _hps
     v = rec.verdict(Q.PITCH, sub)
     # ROADMAP 2.593 r2: a head whose own ink allows two steps (`head_place_candidates`) is the same kind of guess, from its own reader
     rules = {_su.GUESS_PITCH_REASON: _su.GUESS_REASON, _hpi.GUESS_PITCH_REASON: _hpi.GUESS_REASON,
              # r13: a passed ink reading whose step differs from the box's (main's today): both steps, the ink's first
-             _hpi.DISAGREE_PITCH_REASON: _hpi.DISAGREE_REASON}
+             _hpi.DISAGREE_PITCH_REASON: _hpi.DISAGREE_REASON,
+             # r15: the second look chose which carried step is written first; or the ink's near steps carried (`head_place_second`)
+             _hps.PITCH_REASON: _hps.REASON, _hps.NEAR_PITCH_REASON: _hps.NEAR_REASON}
     if v is None or v.get("outcome") != "decided" or v.get("reason") not in rules:
         return None
     src = list((v.get("detail") or {}).get("candidate_sources") or ())
@@ -734,7 +737,7 @@ def _arc_follows_guess_index(rec: "Record") -> Dict[str, List[Dict[str, Any]]]:
 
 
 def arc_follows_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.593 r7 (flag `OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`, built OFF): a note at either end of a tie or slur whose kind was read from a guessed
+    """ROADMAP 2.593 r7 (flag `OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`, ON since 2026-12-19): a note at either end of a tie or slur whose kind was read from a guessed
     head's FIRST candidate (the pitch the file writes, in blue) -- the note is written GUESSED (blue), carrying the arc's kind and the other kind as
     candidates, with the reason words `tie or slur: follows a guessed note`. The kind is the run's, read from the record: never a second copy."""
     gs = _arc_follows_guess_index(rec).get(str(sub))
@@ -1033,7 +1036,7 @@ def _clef_changes_by_bar(rec: Any, staff_key: str) -> Dict[int, str]:
             continue
         k = int(d.get("cell") or 0)
         if clef_bar_from_ink_enabled():
-            # ROADMAP 2.593 r6 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF): a clef change stands in the bar where ITS OWN INK stands -- the
+            # ROADMAP 2.593 r6 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, ON since 2026-12-19): a clef change stands in the bar where ITS OWN INK stands -- the
             # row's `cell` is the bar its claimed ink's left edge falls in (`gather`, `cell_at(area[0])`, against the staff's barlines) --
             # never a bar chosen by which heads were pitched from it (Brahms p1 Bassoon bar 19: two barline boxes that are no notes had
             # carried the clef into its own bar; with their positions refused it moved to bar 20)
@@ -1049,7 +1052,7 @@ def _clef_changes_by_bar(rec: Any, staff_key: str) -> Dict[int, str]:
 
 
 def _clef_mid_bars(rec: Any, staff_key: str) -> Dict[int, Tuple[str, List[str]]]:
-    """ROADMAP 2.593 r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF): `{bar: (kind, marks left of its ink)}` for each READ clef change printed
+    """ROADMAP 2.593 r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, ON since 2026-12-19): `{bar: (kind, marks left of its ink)}` for each READ clef change printed
     after some mark of its own bar -- as a musician reads it, a clef before a barline announces the NEXT bar's notes and one inside a bar the notes
     after it; the marks before it keep the old clef. The marks are those whose own ink stands left of the clef's ink (GATHER `ink_left_of_clef`)."""
     from . import clef_pagewide as _CP
@@ -1088,12 +1091,13 @@ def mark_clef_after(events: Sequence[Dict[str, Any]], mid: Optional[Tuple[str, L
     return True
 
 
-#: ROADMAP 2.593 r6: the clef change's bar from its own ink (built OFF; `1`/`true`/`yes`/`on` turns it on)
+#: ROADMAP 2.593 r6: the clef change's bar from its own ink (ON since 2026-12-19; `0`/empty/`false`/`no`/`off` turns it off)
 CLEF_BAR_FROM_INK_ENV = "OMR_CLEF_CHANGE_BAR_FROM_ITS_INK"
 
 
 def clef_bar_from_ink_enabled() -> bool:
-    return os.environ.get(CLEF_BAR_FROM_INK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    # ON by default (landed 2026-12-19, ROADMAP 2.593): off only when 0/empty/false/no/off.
+    return os.environ.get(CLEF_BAR_FROM_INK_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def _after_unread_clef(rec: Any, s: Dict[str, Any], box_obs: Dict[str, Any]) -> bool:
@@ -1191,7 +1195,7 @@ def _clef_at_bar(run: Any, i: int) -> Optional[str]:
 
 
 def clef_mid_at_bar_start(run: Any, i: int) -> bool:
-    """ROADMAP 2.593 r10 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF). As a musician says it: a clef is never written LATER than its ink. A
+    """ROADMAP 2.593 r10 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, ON since 2026-12-19). As a musician says it: a clef is never written LATER than its ink. A
     clef printed inside bar `i` after some of its marks is written after them (`mark_clef_after`); where none of those marks is a written event
     of the bar (Litolff p11 Bassoons bar 202: the rest before the clef is written from another box), its place inside the bar cannot be
     written, so it is written at the bar's START -- what the flag OFF does -- and marked (blue), never at the next bar. Only where a head of the
@@ -4824,7 +4828,7 @@ def _tie_end_unsure(rec: Record, start: str, stop: str) -> List[Dict[str, Any]]:
         if v is not None and (v.get("outcome") != "decided" or v.get("value") is None):
             out.append({"end": end, "why": "far_head_ledger_unread"})
             continue
-        rows = (rec.obs(Q.NOTEHEAD_STAFF_POSITION_INK, end) if _ink_place_on() else rec.obs(Q.NOTEHEAD_STAFF_POSITION, end))
+        rows = _hpi_words.place_rows(rec.obs(Q.NOTEHEAD_STAFF_POSITION_INK, end), rec.obs(Q.NOTEHEAD_STAFF_POSITION, end))
         if rows:
             c = _hhp.contested_position(rows[-1].get("detail"), rows[-1].get("value"))
             if c is not None:
@@ -4843,8 +4847,13 @@ def _head_place_refusals(rec: Record) -> Dict[str, Dict[str, Any]]:
     idx = rec.__dict__.get("_head_place_refusals")
     if idx is None:
         idx = {}
+        # the landing's one rule (`head_place_ink.place_rows`): a head with no ink place on the record is read as with the flag OFF
+        inked = ({str(o.get("subject")) for o in rec.obs_of(Q.NOTEHEAD_STAFF_POSITION_INK)}
+                 | {str(a.get("subject")) for a in rec.abstentions or () if a.get("quantity") == Q.NOTEHEAD_STAFF_POSITION_INK}
+                 ) if _ink_place_on() else set()
         for a in rec.abstentions or ():
-            if a.get("quantity") == (Q.NOTEHEAD_STAFF_POSITION_INK if _ink_place_on() else Q.NOTEHEAD_STAFF_POSITION) and a.get("reason") == "head_place_no_reading":
+            if (a.get("quantity") == _hpi_words.place_refusals_quantity_of(str(a.get("subject")) in inked)
+                    and a.get("reason") == "head_place_no_reading"):
                 idx[str(a.get("subject"))] = a.get("detail") or {}
         rec.__dict__["_head_place_refusals"] = idx
     return idx

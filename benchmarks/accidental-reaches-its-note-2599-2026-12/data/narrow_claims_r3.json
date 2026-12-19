@@ -1,0 +1,1989 @@
+{
+ "bar": {
+  "gained": [
+   {
+    "page": 2,
+    "box": [
+     983,
+     553,
+     994,
+     620
+    ],
+    "type": "natural",
+    "how": "filled_natural",
+    "standing": "GUESSED",
+    "where": "Oboes bar 21",
+    "rg": "glyph/2/0/1/4/6",
+    "verdict": "right"
+   },
+   {
+    "page": 8,
+    "box": [
+     677,
+     2236,
+     697,
+     2287
+    ],
+    "type": "sharp",
+    "how": null,
+    "standing": "GUESSED",
+    "where": "Clarinet bar 229",
+    "rg": "glyph/8/1/2/1/1",
+    "verdict": "recut"
+   },
+   {
+    "page": 8,
+    "box": [
+     679,
+     2084,
+     690,
+     2151
+    ],
+    "type": "natural",
+    "how": "filled_natural",
+    "standing": "GUESSED",
+    "where": "Oboe bar 229",
+    "rg": "glyph/8/1/1/1/2",
+    "verdict": "right"
+   },
+   {
+    "page": 8,
+    "box": [
+     930,
+     710,
+     945,
+     751
+    ],
+    "type": "flat",
+    "how": null,
+    "standing": "GUESSED",
+    "where": "Clarinet bar 211",
+    "rg": "glyph/8/0/2/5/0",
+    "verdict": "right"
+   },
+   {
+    "page": 8,
+    "box": [
+     1099,
+     703,
+     1116,
+     745
+    ],
+    "type": "flat",
+    "how": null,
+    "standing": "GUESSED",
+    "where": "Clarinet bar 213",
+    "rg": "glyph/8/0/2/7/1",
+    "verdict": "right"
+   },
+   {
+    "page": 10,
+    "box": [
+     654,
+     719,
+     671,
+     770
+    ],
+    "type": "sharp",
+    "how": "sharp_pair",
+    "standing": "GUESSED",
+    "where": "Clarinet bar 275",
+    "rg": "glyph/10/0/2/1/5",
+    "verdict": "right"
+   },
+   {
+    "page": 10,
+    "box": [
+     1707,
+     2236,
+     1725,
+     2273
+    ],
+    "type": "sharp",
+    "how": null,
+    "standing": "GUESSED",
+    "verdict": "unmatched:no_written_note"
+   }
+  ],
+  "dropped": [
+   {
+    "page": 2,
+    "rg": "glyph/2/0/7/4/8",
+    "type": "natural",
+    "box": [
+     986,
+     1443,
+     997,
+     1503
+    ],
+    "recut": false
+   },
+   {
+    "page": 8,
+    "rg": "glyph/8/1/2/1/1",
+    "type": "sharp",
+    "box": [
+     679,
+     2236,
+     697,
+     2287
+    ],
+    "recut": true
+   }
+  ],
+  "lost_notes": [
+   {
+    "page": 2,
+    "where": "Oboes bar 21",
+    "his": "B4",
+    "read": true,
+    "kind": "natural"
+   },
+   {
+    "page": 2,
+    "where": "Oboes bar 21",
+    "his": "B4",
+    "read": true,
+    "kind": "natural"
+   },
+   {
+    "page": 2,
+    "where": "Oboes bar 21",
+    "his": "B4",
+    "read": true,
+    "kind": "natural"
+   },
+   {
+    "page": 2,
+    "where": "Oboes bar 21",
+    "his": "B4",
+    "read": true,
+    "kind": "natural"
+   },
+   {
+    "page": 4,
+    "where": "Clarinet bar 89",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 4,
+    "where": "Clarinet bar 89",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 4,
+    "where": "Clarinet bar 90",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 4,
+    "where": "Clarinet bar 90",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 4,
+    "where": "Clarinet bar 92",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 4,
+    "where": "Clarinet bar 92",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 4,
+    "where": "Clarinet bar 93",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 4,
+    "where": "Clarinet bar 93",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 4,
+    "where": "Clarinet bar 93",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 4,
+    "where": "Clarinet bar 93",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 4,
+    "where": "Violin bar 92",
+    "his": "Gb5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 4,
+    "where": "Violin bar 92",
+    "his": "Gb5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Clarinet bar 155",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Clarinet bar 155",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Clarinet bar 155",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Clarinet bar 155",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Bassoon bar 149",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Bassoon bar 149",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Oboe bar 170",
+    "his": "A5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Oboe bar 170",
+    "his": "A5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Clarinet bar 168",
+    "his": "G#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Clarinet bar 168",
+    "his": "G#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Clarinet bar 168",
+    "his": "G#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Clarinet bar 168",
+    "his": "G#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Clarinet bar 169",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Clarinet bar 169",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Clarinet bar 211",
+    "his": "Db5",
+    "read": true,
+    "kind": "flat"
+   },
+   {
+    "page": 8,
+    "where": "Clarinet bar 211",
+    "his": "Db5",
+    "read": true,
+    "kind": "flat"
+   },
+   {
+    "page": 8,
+    "where": "Clarinet bar 213",
+    "his": "Eb5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Clarinet bar 213",
+    "his": "Eb5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Bassoon bar 221",
+    "his": "F#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Bassoon bar 221",
+    "his": "F#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Bassoon bar 223",
+    "his": "F#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Bassoon bar 223",
+    "his": "F#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Bassoon bar 227",
+    "his": "F#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Bassoon bar 227",
+    "his": "F#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Viola bar 218",
+    "his": "F#3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Viola bar 218",
+    "his": "F#3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Oboe bar 229",
+    "his": "B4",
+    "read": true,
+    "kind": "natural"
+   },
+   {
+    "page": 8,
+    "where": "Oboe bar 229",
+    "his": "B4",
+    "read": true,
+    "kind": "natural"
+   },
+   {
+    "page": 8,
+    "where": "Oboe bar 229",
+    "his": "B4",
+    "read": true,
+    "kind": "natural"
+   },
+   {
+    "page": 8,
+    "where": "Oboe bar 229",
+    "his": "B4",
+    "read": true,
+    "kind": "natural"
+   },
+   {
+    "page": 8,
+    "where": "Bassoon bar 231",
+    "his": "A2",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Bassoon bar 231",
+    "his": "A2",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Bassoon bar 239",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Bassoon bar 239",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 9,
+    "where": "Cello bar 258",
+    "his": "B2",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 9,
+    "where": "Cello bar 258",
+    "his": "B2",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 9,
+    "where": "Cello bar 258",
+    "his": "B2",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 9,
+    "where": "Cello bar 258",
+    "his": "B2",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 283",
+    "his": "E5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 283",
+    "his": "E5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 283",
+    "his": "E5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 283",
+    "his": "E5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Clarinet bar 275",
+    "his": "C#5",
+    "read": true,
+    "kind": "sharp"
+   },
+   {
+    "page": 10,
+    "where": "Clarinet bar 275",
+    "his": "C#5",
+    "read": true,
+    "kind": "sharp"
+   },
+   {
+    "page": 10,
+    "where": "Clarinet bar 276",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Clarinet bar 276",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Clarinet bar 283",
+    "his": "F#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Clarinet bar 283",
+    "his": "F#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Bassoon bar 282",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Bassoon bar 282",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Bassoon bar 285",
+    "his": "E3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Bassoon bar 285",
+    "his": "E3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Bassoon bar 285",
+    "his": "E3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Bassoon bar 285",
+    "his": "E3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Violin bar 279",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Violin bar 279",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 296",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 296",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 296",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 296",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 297",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 297",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 297",
+    "his": "A5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 297",
+    "his": "A5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 299",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 299",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 300",
+    "his": "A5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 300",
+    "his": "A5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Clarinet bar 302",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Clarinet bar 302",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Clarinet bar 302",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Clarinet bar 302",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Clarinet bar 302",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Clarinet bar 302",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Bassoon bar 293",
+    "his": "B2",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Bassoon bar 293",
+    "his": "B2",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Bassoon bar 294",
+    "his": "B2",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Bassoon bar 294",
+    "his": "B2",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Viola bar 298",
+    "his": "F#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Viola bar 298",
+    "his": "F#4",
+    "read": false,
+    "kind": null
+   }
+  ],
+  "kept_notes": [
+   {
+    "page": 2,
+    "where": "Bassoons bar 18",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Bassoons bar 18",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Bassoons bar 18",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Bassoons bar 18",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Bassoons bar 18",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Bassoons bar 18",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Bassoons bar 18",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Bassoons bar 18",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Violin I bar 21",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Violin I bar 21",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Violin II bar 27",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Violin II bar 27",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Violin II bar 31",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Violin II bar 31",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Bassoons bar 38",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Bassoons bar 38",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Violin II bar 48",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Violin II bar 48",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Bassoon bar 221",
+    "his": "A4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Bassoon bar 221",
+    "his": "A4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Bassoon bar 227",
+    "his": "A4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Bassoon bar 227",
+    "his": "A4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Violin bar 222",
+    "his": "D4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Violin bar 222",
+    "his": "D4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Viola bar 222",
+    "his": "D3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Viola bar 222",
+    "his": "D3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Flute bar 229",
+    "his": "B5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Flute bar 229",
+    "his": "B5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Oboe bar 229",
+    "his": "B5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Oboe bar 229",
+    "his": "B5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Oboe bar 231",
+    "his": "A4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Oboe bar 231",
+    "his": "A4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Oboe bar 231",
+    "his": "A5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Oboe bar 231",
+    "his": "A5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Clarinet bar 231",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Clarinet bar 231",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Bassoon bar 235",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Bassoon bar 235",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 9,
+    "where": "Viola bar 258",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 9,
+    "where": "Viola bar 258",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 9,
+    "where": "Contrabass bar 258",
+    "his": "B2",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 9,
+    "where": "Contrabass bar 258",
+    "his": "B2",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 9,
+    "where": "Oboe bar 265",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 9,
+    "where": "Oboe bar 265",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 9,
+    "where": "Violin bar 271",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 9,
+    "where": "Violin bar 271",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 275",
+    "his": "B5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 275",
+    "his": "B5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Violin bar 285",
+    "his": "E4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Violin bar 285",
+    "his": "E4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Violin bar 285",
+    "his": "E4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Violin bar 285",
+    "his": "E4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Violin bar 285",
+    "his": "E4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Violin bar 285",
+    "his": "E4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 296",
+    "his": "A5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 296",
+    "his": "A5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 296",
+    "his": "A5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 296",
+    "his": "A5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Bassoon bar 302",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Bassoon bar 302",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Bassoon bar 302",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Bassoon bar 302",
+    "his": "B3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Oboes bar 20",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Oboes bar 20",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Oboes bar 20",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Oboes bar 20",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Oboe bar 160",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Oboe bar 160",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Oboe bar 170",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Oboe bar 170",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Oboe bar 170",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Oboe bar 170",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 300",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Oboe bar 300",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Clarinets bar 20",
+    "his": "G#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Clarinets bar 20",
+    "his": "G#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Clarinets bar 20",
+    "his": "G#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Clarinets bar 20",
+    "his": "G#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Clarinets bar 20",
+    "his": "G#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Clarinets bar 20",
+    "his": "G#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Clarinet bar 149",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Clarinet bar 149",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Clarinet bar 149",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Clarinet bar 149",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Clarinet bar 149",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Clarinet bar 149",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Clarinet bar 155",
+    "his": "G#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Clarinet bar 155",
+    "his": "G#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Clarinet bar 155",
+    "his": "G#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Clarinet bar 155",
+    "his": "G#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Clarinet bar 162",
+    "his": "G#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 6,
+    "where": "Clarinet bar 162",
+    "his": "G#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Clarinet bar 209",
+    "his": "Eb5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Clarinet bar 209",
+    "his": "Eb5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Clarinet bar 229",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Clarinet bar 229",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Clarinet bar 229",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Clarinet bar 229",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Clarinet bar 229",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Clarinet bar 229",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Clarinet bar 229",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Clarinet bar 229",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Clarinet bar 229",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Clarinet bar 229",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Clarinet bar 229",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Clarinet bar 229",
+    "his": "C#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Bassoon bar 211",
+    "his": "Gb4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Bassoon bar 211",
+    "his": "Gb4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Bassoon bar 283",
+    "his": "Bb3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Bassoon bar 283",
+    "his": "Bb3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 4,
+    "where": "Violin bar 88",
+    "his": "Gb5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 4,
+    "where": "Violin bar 88",
+    "his": "Gb5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Violin bar 218",
+    "his": "C#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Violin bar 218",
+    "his": "C#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Violin bar 220",
+    "his": "C#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Violin bar 220",
+    "his": "C#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Violin bar 298",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Violin bar 298",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 4,
+    "where": "Violin bar 86",
+    "his": "Gb4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 4,
+    "where": "Violin bar 86",
+    "his": "Gb4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 4,
+    "where": "Violin bar 92",
+    "his": "Gb4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 4,
+    "where": "Violin bar 92",
+    "his": "Gb4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Violin bar 298",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Violin bar 298",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Violin bar 298",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Violin bar 298",
+    "his": "F#5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Cello bar 222",
+    "his": "F#2",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Cello bar 222",
+    "his": "F#2",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Cello bar 224",
+    "his": "F#2",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Cello bar 224",
+    "his": "F#2",
+    "read": false,
+    "kind": null
+   }
+  ]
+ },
+ "word": {
+  "gained": [
+   {
+    "page": 8,
+    "box": [
+     1797,
+     1525,
+     1817,
+     1574
+    ],
+    "type": "sharp",
+    "how": null,
+    "standing": "GUESSED",
+    "where": "Viola bar 220",
+    "rg": "glyph/8/0/7/14/4",
+    "verdict": "recut"
+   }
+  ],
+  "dropped": [
+   {
+    "page": 8,
+    "rg": "glyph/8/0/7/14/4",
+    "type": "sharp",
+    "box": [
+     1794,
+     1525,
+     1817,
+     1574
+    ],
+    "recut": true
+   }
+  ],
+  "lost_notes": [
+   {
+    "page": 2,
+    "where": "Clarinets bar 18",
+    "his": "C#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Clarinets bar 18",
+    "his": "C#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 2,
+    "where": "Clarinets bar 18",
+    "his": "C#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 4,
+    "where": "Viola bar 84",
+    "his": "A3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 4,
+    "where": "Viola bar 84",
+    "his": "A3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Bassoon bar 221",
+    "his": "F#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Cello bar 220",
+    "his": "F#2",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Cello bar 234",
+    "his": "B2",
+    "read": false,
+    "kind": null
+   }
+  ],
+  "kept_notes": [
+   {
+    "page": 8,
+    "where": "Bassoon bar 219",
+    "his": "A4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Bassoon bar 221",
+    "his": "A4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Bassoon bar 221",
+    "his": "A4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Violin bar 222",
+    "his": "A3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Viola bar 222",
+    "his": "D3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Violin bar 228",
+    "his": "A3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Violin bar 228",
+    "his": "A3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Violin bar 228",
+    "his": "A3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Contrabass bar 234",
+    "his": "B2",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 9,
+    "where": "Violin bar 268",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 9,
+    "where": "Violin bar 268",
+    "his": "B4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Violin bar 287",
+    "his": "B5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Violin bar 287",
+    "his": "B5",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Violin bar 285",
+    "his": "E4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Violin bar 285",
+    "his": "E4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Violin bar 285",
+    "his": "E4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 9,
+    "where": "Clarinet bar 268",
+    "his": "C#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Bassoon bar 283",
+    "his": "Bb3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 10,
+    "where": "Bassoon bar 283",
+    "his": "Bb3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Violin bar 220",
+    "his": "C#4",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Viola bar 220",
+    "his": "F#3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Viola bar 220",
+    "his": "F#3",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Cello bar 216",
+    "his": "F#2",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Cello bar 228",
+    "his": "F#2",
+    "read": false,
+    "kind": null
+   },
+   {
+    "page": 8,
+    "where": "Contrabass bar 228",
+    "his": "F#2",
+    "read": false,
+    "kind": null
+   }
+  ]
+ }
+}

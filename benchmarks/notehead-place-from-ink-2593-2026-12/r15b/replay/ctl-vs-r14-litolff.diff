@@ -1,0 +1,40 @@
+32800c32800
+<           <words color="#1F6FEB">cresc.</words>
+---
+>           <words color="#1F6FEB">crésc.</words>
+32803c32803
+<           <other-direction>reengrave:guessed {"candidates":[{"support":0.897,"value":"cresc."}],"chosen":{"value":"cresc."},"evidence":"this staff's text line was refused by the lexicon; a READ word of the same text stands on another staff of the system at the same x-extent (another ink)","quantity":"direction","rule":"unread_word_sibling","stage":"ADJUDICATE","witness":{"box":[646.0,917.0,744.0,940.0],"ink_score":0.897,"precision":0.897,"recall":0.898,"row":"obs:062379","staff":"staff/2/0/3","text":"cresc."}}</other-direction>
+---
+>           <other-direction>reengrave:guessed {"candidates":[{"support":0.91,"value":"crésc."}],"chosen":{"value":"crésc."},"evidence":"this staff's text line was refused by the lexicon; a READ word of the same text stands on another staff of the system at the same x-extent (another ink)","quantity":"direction","rule":"unread_word_sibling","stage":"ADJUDICATE","witness":{"box":[689.0,489.0,789.0,511.0],"ink_score":0.91,"precision":0.91,"recall":0.915,"row":"obs:062375","staff":"staff/2/0/0","text":"crésc."}}</other-direction>
+47303c47303
+<           <words color="#1F6FEB">cresc.</words>
+---
+>           <words color="#1F6FEB">cresc</words>
+47306c47306
+<           <other-direction>reengrave:guessed {"candidates":[{"support":0.925,"value":"cresc."}],"chosen":{"value":"cresc."},"evidence":"this staff's text line was refused by the lexicon; a READ word of the same text stands on another staff of the system at the same x-extent (another ink)","quantity":"direction","rule":"unread_word_sibling","stage":"ADJUDICATE","witness":{"box":[646.0,917.0,744.0,940.0],"ink_score":0.925,"precision":0.925,"recall":0.925,"row":"obs:062379","staff":"staff/2/0/3","text":"cresc."}}</other-direction>
+---
+>           <other-direction>reengrave:guessed {"candidates":[{"support":0.971,"value":"cresc"}],"chosen":{"value":"cresc"},"evidence":"this staff's text line was refused by the lexicon; a READ word of the same text stands on another staff of the system at the same x-extent (another ink)","quantity":"direction","rule":"unread_word_sibling","stage":"ADJUDICATE","witness":{"box":[647.0,1675.0,784.0,1700.0],"ink_score":0.971,"precision":0.971,"recall":0.979,"row":"obs:062405","staff":"staff/2/0/8","text":"cresc"}}</other-direction>
+64027c64027
+<           <words color="#1F6FEB">cresc.</words>
+---
+>           <words color="#1F6FEB">crésc.</words>
+64030c64030
+<           <other-direction>reengrave:guessed {"candidates":[{"support":0.877,"value":"cresc."}],"chosen":{"value":"cresc."},"evidence":"this staff's text line was refused by the lexicon; a READ word of the same text stands on another staff of the system at the same x-extent (another ink)","quantity":"direction","rule":"unread_word_sibling","stage":"ADJUDICATE","witness":{"box":[646.0,917.0,744.0,940.0],"ink_score":0.877,"precision":0.877,"recall":0.935,"row":"obs:062379","staff":"staff/2/0/3","text":"cresc."}}</other-direction>
+---
+>           <other-direction>reengrave:guessed {"candidates":[{"support":0.808,"value":"crésc."}],"chosen":{"value":"crésc."},"evidence":"this staff's text line was refused by the lexicon; a READ word of the same text stands on another staff of the system at the same x-extent (another ink)","quantity":"direction","rule":"unread_word_sibling","stage":"ADJUDICATE","witness":{"box":[689.0,489.0,789.0,511.0],"ink_score":0.808,"precision":0.808,"recall":0.973,"row":"obs:062375","staff":"staff/2/0/0","text":"crésc."}}</other-direction>
+66988c66988
+<           <words color="#1F6FEB">Crésc.</words>
+---
+>           <words color="#1F6FEB">Crésc</words>
+66991c66991
+<           <other-direction>reengrave:guessed {"candidates":[{"support":0.867,"value":"Crésc."}],"chosen":{"value":"Crésc."},"evidence":"this staff's text line was refused by the lexicon; a READ word of the same text stands on another staff of the system at the same x-extent (another ink)","quantity":"direction","rule":"unread_word_sibling","stage":"ADJUDICATE","witness":{"box":[1955.0,2699.0,2053.0,2722.0],"ink_score":0.867,"precision":0.927,"recall":0.867,"row":"obs:172306","staff":"staff/6/1/4","text":"Crésc."}}</other-direction>
+---
+>           <other-direction>reengrave:guessed {"candidates":[{"support":0.905,"value":"Crésc"}],"chosen":{"value":"Crésc"},"evidence":"this staff's text line was refused by the lexicon; a READ word of the same text stands on another staff of the system at the same x-extent (another ink)","quantity":"direction","rule":"unread_word_sibling","stage":"ADJUDICATE","witness":{"box":[1939.0,3500.0,2029.0,3524.0],"ink_score":0.905,"precision":0.925,"recall":0.905,"row":"obs:172320","staff":"staff/6/1/10","text":"Crésc"}}</other-direction>
+79556c79556
+<           <words color="#1F6FEB">Crésc.</words>
+---
+>           <words color="#1F6FEB">CRESC.</words>
+79559c79559
+<           <other-direction>reengrave:guessed {"candidates":[{"support":0.864,"value":"Crésc."}],"chosen":{"value":"Crésc."},"evidence":"this staff's text line was refused by the lexicon; a READ word of the same text stands on another staff of the system at the same x-extent (another ink)","quantity":"direction","rule":"unread_word_sibling","stage":"ADJUDICATE","witness":{"box":[1955.0,2699.0,2053.0,2722.0],"ink_score":0.864,"precision":0.987,"recall":0.864,"row":"obs:172306","staff":"staff/6/1/4","text":"Crésc."}}</other-direction>
+---
+>           <other-direction>reengrave:guessed {"candidates":[{"support":0.848,"value":"CRESC."}],"chosen":{"value":"CRESC."},"evidence":"this staff's text line was refused by the lexicon; a READ word of the same text stands on another staff of the system at the same x-extent (another ink)","quantity":"direction","rule":"unread_word_sibling","stage":"ADJUDICATE","witness":{"box":[1964.0,3250.0,2061.0,3283.0],"ink_score":0.848,"precision":0.986,"recall":0.848,"row":"obs:172310","staff":"staff/6/1/8","text":"CRESC."}}</other-direction>

@@ -59,3 +59,27 @@ SLUR SUBGROUP: the hairpin reader already runs before the page arcs; 7 of 3,138 
 straight lines meeting at a point and none is a hairpin; the 5 slur-joined hairpins on Brahms p1 are refused at
 isolation -- the next step would be isolation judged with the arc's ink set aside, not a change of order.
 STATE: a landing candidate, held (27 commits behind main; not merged again after the gather).
+
+## The landing read and landing (2026-12-18; filed by the manager; the lane agent's numbers except where "manager's" is said)
+- Branch brought forward: `origin/lane-2.589` 8908d2041 = a8091e740 + main 6937ae882 + the 2.328 r3 proof step; 104 tests; check 246.
+- FULL PAGE SAMPLE, both switches ON only, against the shared reading 6937ae882 (proof pages: Litolff p2 IDENTICAL but for two
+  `cresc.` spellings, Brahms p0 IDENTICAL; 2 h 53, max resident 40 GB; no word-reader stall in either gather log): Litolff nothing
+  but one word's spelling; Brahms wedges +4 (p5 `glyph/5/0/3/3/3` crescendo, Bassoon bar 31; p8 `glyph/8/0/8/1/7` crescendo, Viola
+  bar 47; p19 `glyph/19/0/6/1/1` diminuendo, Horn bar 115; p25 `glyph/25/0/11/0/4` crescendo, Viola bar 134), no hairpin lost;
+  judged right->wrong 0, unwritten->wrong 0; `BAR TRUTH CHECK: right->wrong 0, unwritten->wrong 0 (scored: litolff p2,4,6,8,9,10;
+  brahms p4; NOT SEEN: litolff p3; brahms p1)`; red bars 82->82, 69->69.
+- THE FOUR GAINED, MANAGER'S LOOK AT THE PRINT (sheet `out/print/questions-1218/2589_gained_hairpins.png`: one staff and the gap
+  under it, ticks at the written start and stop; not shown to Sean -- no question arose): each is a printed hairpin of the kind
+  written, under its own staff. p5 Bassoon: the printed wedge seems to run on past the written stop (a natural sign and stem cross
+  it there) -- kind and start right, stop perhaps a note early; to the ledger.
+- BRAHMS p1 (his truth page, outside the sample), gathered as `loss_ledger companion` gathers it, both switches ON, against the
+  shared reading's companion file: `mark:hairpin` unwritten->right 3 (Flute 18 diminuendo, Bassoon 11 and 17 crescendo), every other
+  kind all zeros; `BAR TRUTH CHECK (brahms): right->wrong 0, unwritten->wrong 0 on page(s) 1`. (The lane's earlier small-page
+  counts were +2 and +3; measured together today +3.)
+- Sean 2026-12-18: "That should just be 1 hairpin each." -- a hairpin printed across a barline is one hairpin (page-facts); cause 4
+  of round 1 (three rows) is a slip of the truth format, with the truth session.
+- INK OR BOX: the reach switch judges a hairpin alone from its INK (the marks set aside are found by the detector's boxes -- a box
+  saying where to look); the tip switch honours an ink verdict (a sliver "head" refused as barline ink no longer blocks a tip),
+  but WHICH NOTE a tip belongs to is still found by box nearness within one head width -- the existing binder, unchanged here.
+  Not finished by the 12-16 rule (boxes identify; the ink is read): to the ledger.
+- LANDED both switches default ON, main 4f906c64c; fast tier 13926 passed, 0 failed; check 246, every line ok.

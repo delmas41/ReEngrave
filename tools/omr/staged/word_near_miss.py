@@ -25,7 +25,9 @@ MAX_EDITS = 1
 
 
 def keep_readings_enabled() -> bool:
-    return os.environ.get(KEEP_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+    """GATHER records each refused candidate's strings when `OMR_KEEP_REFUSED_WORD_READINGS` is on, OR when `OMR_WORD_NEAR_MISS_CATALOG` is
+    (ROADMAP 2.602 round 3 part 2: the catalog near miss cannot work without the kept readings, so it keeps them itself). The ONE definition."""
+    return os.environ.get(KEEP_ENV, "0").strip().lower() in ("1", "true", "yes", "on") or catalog_near_miss_enabled()
 
 
 def near_miss_enabled() -> bool:
@@ -66,6 +68,14 @@ def edits(a: str, b: str) -> int:
 # height against the target staff's own lines as the read word stands against its own); what it says -- the read word's OCR (a
 # different staff's ink, its own reading); which staff -- the target staff's own lines (the word stands to them as the read word stands to
 # its staff, which the reader filed); the bar -- the target staff's own bar spans at the echo's left edge.
+# ROUND 4 (flag `OMR_WORD_INK_ECHO_ALL_WORDS`, default ON since 2026-12-18; Sean 2026-12-18 "yes any word"): the same look may write ANY playing word, not
+# only dynamic words. The sibling staff says WHERE to look, never WHAT is printed; the letters are the target staff's own ink (the best
+# match of the read word's own ink: both sides of the match, recall and precision, at least ECHO_MIN). NEVER over blank paper; NEVER over
+# another mark's ink (a detected notehead, flag, rest or accidental covering a quarter of the place -- the touching ink is the note's);
+# NEVER `pizz.` / `arco` on a staff not KNOWN to be strings (Sean 2026-12-12: "Pizz can only belong to strings - never a timp"); never a
+# technique word on a staff of another family; never where this staff already READ a word there. The ink test is a likeness of one
+# staff's bitmap to another's, so it is only as strong as the word is long: a short word (`espr`) is a small template, weakest against
+# a clump of beam, slur or head ink of the same size -- the added guards above exist for that, and the cost is measured, not assumed.
 # CUT-OFFS ARE MEASUREMENTS (Litolff p6, Brahms p1, 2026-12-17): lost words 0.81-0.97, places with no such word at most 0.73; so the
 # rule may only GUESS (blue).
 # ---------------------------------------------------------------------------------------------------------------------------------
@@ -103,9 +113,41 @@ def is_dynamic_word(text: str) -> bool:
     return fold(text).startswith(DYNAMIC_WORD_STARTS)
 
 
+#: 2.588 round 4 (Sean 2026-12-18, asked whether the closer look may be used for arco and espr.: "yes any word"). Its own switch, default ON
+#: (landed 2026-12-18; unset is ON, `0` turns it off; allow-list: only 1, true, yes or on is ON). ON: the echo may write any playing word the text path accepted (its read rows are the
+#: lexicon's), under the nevers in `_ink_echo_words`. OFF (`0`): the earlier reach, byte for byte (dynamic words only).
+ALL_WORDS_ENV = "OMR_WORD_INK_ECHO_ALL_WORDS"
+
+
+def echo_all_words_enabled() -> bool:
+    return os.environ.get(ALL_WORDS_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
+
+
+#: words only a STRING staff prints (Sean 2026-12-12: "Pizz can only belong to strings - never a timp"), by their first letters (folded):
+#: pizz., a pizz., arco, col arco. The echo writes them only where the target staff's family is KNOWN to be strings.
+STRING_ONLY_WORD_STARTS = ("pizz", "apizz", "arco", "colarco", "collarco")
+
+
+def is_string_only_word(text: str) -> bool:
+    """`pizz.` or `arco` (and `a pizz.`, `col arco`): a word only a string staff prints."""
+    return fold(text).startswith(STRING_ONLY_WORD_STARTS)
+
+
+#: ROADMAP 2.602 round 3 (default ON since 2026-12-19). `pizz.` / `arco` are never COPIED onto a staff whose instrument is KNOWN not to be a string staff
+#: (Sean 2026-12-12: "Pizz can only belong to strings - never a timp"): the 2.303 part-1 copy (`OMR_UNREAD_WORD_SIBLING`) of a sibling staff's
+#: `pizz.` onto a wind, brass or timpani staff's unread text line is refused and the line stays UNREAD (marked). A staff with no name, and a
+#: string staff, are left as before.
+STRING_WORDS_ONLY_ON_STRINGS_ENV = "OMR_COPY_PIZZ_ARCO_ONLY_TO_STRING_STAVES"
+
+
+def string_words_only_on_strings_enabled() -> bool:
+    return os.environ.get(STRING_WORDS_ONLY_ON_STRINGS_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
+
+
 def echo_reaches(text: str) -> bool:
-    """Whether the echo may write `text`: a dynamic word always; any other playing word only when `ECHO_ALL_PLAYING_WORDS`."""
-    return ECHO_ALL_PLAYING_WORDS or is_dynamic_word(text)
+    """Whether the echo may write `text`: a dynamic word always; any other playing word only when `ECHO_ALL_PLAYING_WORDS` or the round-4
+    switch `OMR_WORD_INK_ECHO_ALL_WORDS` is on."""
+    return ECHO_ALL_PLAYING_WORDS or echo_all_words_enabled() or is_dynamic_word(text)
 
 
 #: 2.588 r3c (default OFF). A copied word must be found again on the staff's own ink: the 2.303 part-1 copy (`OMR_UNREAD_WORD_SIBLING`)
@@ -252,3 +294,132 @@ def near_miss(readings: Iterable[str], word_core: str) -> Optional[str]:
                 if f and edits(f, w) <= MAX_EDITS and len(f) >= MIN_WORD_LETTERS - 1:
                     return str(r)
     return None
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------
+# ROADMAP 2.602 round 2 -- THE NEAR MISS OF A CATALOG WORD. Flag `OMR_WORD_NEAR_MISS_CATALOG`, default ON since 2026-12-19; read at ADJUDICATE
+# (`adjudicators/text._catalog_near_miss_words`) over the refused readings `OMR_KEEP_REFUSED_WORD_READINGS` records; this switch keeps them itself (`keep_readings_enabled`).
+#
+# THE RULE AS A MUSICIAN WOULD SAY IT: the reader saw almost a word the score can print -- `CTESC.` for `cresc.`, `dimtn.` for `dimin.`
+# -- so it is that word, written blue (GUESSED) carrying every catalog word it is close to. NEVER a word of four letters or fewer
+# unless another staff of the system READ that word at the same place; NEVER a word across a barline; NEVER plain; close to two words
+# stays two candidates (both written, blue, neither chosen); a string close to nothing stays refused.
+# WHERE EACH VALUE IS READ: what it says -- the candidate's own OCR strings against the catalog (never a neighbour's word alone);
+# where -- the candidate's own box (the reader's band and bar, as for any word); which staff -- the band rule's, as today (Basso/Bassi
+# go to the lowest staff only under `OMR_BASSO_ON_THE_LOWEST_STAFF`).
+# "CLOSE" IS A MEASUREMENT (2.602 r2, `benchmarks/words-and-dynamics-2602-2026-12/confusions.py`): letter swaps this reader makes,
+# counted where one printed word was read on one staff and refused on another, on the sample pages that are NOT Sean's truth pages
+# (Litolff 11, 16; Brahms 0, 5, 8, 12, 14, 19, 25). A swap seen at least twice is a class; a class costs CONFUSION_COST, any other
+# letter 1; a word is within reach at REACH_PER_LETTER of its own length. It may only GUESS.
+# ---------------------------------------------------------------------------------------------------------------------------------
+CATALOG_ENV = "OMR_WORD_NEAR_MISS_CATALOG"
+#: (printed, read) letter swaps seen at least twice, as classes: r/t on both plates (`CTESC.`: 11 Brahms, 2 Litolff); d/a (`Paolce`,
+#: `aoice`), o/a, c/e (`crese`) on Brahms only.
+CONFUSION_CLASSES: Tuple[str, ...] = ("rt", "da", "oa", "ce")
+CONFUSION_COST = 0.34
+REACH_PER_LETTER = 0.25
+#: catalog entries shorter than this need a sibling staff's READ word at the same place
+CATALOG_MIN_LETTERS = 5
+
+
+def catalog_near_miss_enabled() -> bool:
+    return os.environ.get(CATALOG_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
+
+
+_CATALOG: Dict[Tuple[str, ...], Dict[str, str]] = {}
+
+
+def catalog(languages: Optional[Iterable[str]]) -> Dict[str, str]:
+    """Every single word a score in `languages` can print as a direction: the lexicon's TERMS, and the library's terms, abbreviations and
+    variants printed in scores (not the library's `general` glue words, not instrument names), 4+ letters. folded form -> printed form."""
+    key = tuple(sorted(languages)) if languages is not None else ("*",)
+    if key in _CATALOG:
+        return _CATALOG[key]
+    from .. import direction_lexicon as DL, musical_terms as MT
+    out: Dict[str, str] = {}
+    for t in DL.TERMS:
+        if len(fold(t)) >= 4:
+            out.setdefault(fold(t), t)
+    for t in MT.terms():
+        if not t.printed_in_scores or t.instrument or t.category == "general":
+            continue
+        if languages is not None and t.language not in key:
+            continue
+        for form in (t.term,) + tuple(t.abbreviations) + tuple(t.variants):
+            for tok in form.split():
+                f = fold(tok)
+                if len(f) >= 4:
+                    out.setdefault(f, tok.lower())
+    _CATALOG[key] = out
+    return out
+
+
+def _sub_cost(a: str, b: str) -> float:
+    if a == b:
+        return 0.0
+    return CONFUSION_COST if any(a in k and b in k for k in CONFUSION_CLASSES) else 1.0
+
+
+def close_cost(read: str, word: str) -> float:
+    """The weighted edit distance from a read token to a catalog word: a swap inside a measured class costs CONFUSION_COST."""
+    prev = [float(j) for j in range(len(word) + 1)]
+    for i, ca in enumerate(read, 1):
+        cur = [float(i)]
+        for j, cb in enumerate(word, 1):
+            cur.append(min(prev[j] + 1, cur[-1] + 1, prev[j - 1] + _sub_cost(ca, cb)))
+        prev = cur
+    return prev[-1]
+
+
+def close_words(token: str, cat: Dict[str, str]) -> List[str]:
+    """The catalog words (folded) a read token is close to: exact first; else every word within reach whose cost is within one class
+    swap of the best."""
+    f = fold(token)
+    if len(f) < 4:
+        return []
+    if f in cat:
+        return [f]
+    hits = []
+    for e in cat:
+        if abs(len(e) - len(f)) > 2:
+            continue
+        d = close_cost(f, e)
+        if d <= REACH_PER_LETTER * len(e):
+            hits.append((d, e))
+    if not hits:
+        return []
+    best = min(d for d, _ in hits)
+    return sorted(e for d, e in hits if d <= best + CONFUSION_COST)
+
+
+def catalog_near_miss(readings: Iterable[str], cat: Dict[str, str]) -> List[str]:
+    """The catalog words (folded) any one of the candidate's readings is close to. A reading's tokens of 1-3 letters must be a connective
+    or a dynamic letter as read (they are left out of the word); every longer token must be close to a catalog word, or the reading is
+    nothing. Readings that disagree add their words together (`close to two entries stays two candidates`)."""
+    from .. import direction_lexicon as DL
+    glue = {fold(c) for c in DL.CONNECTIVE} | {"a"}
+    dyn = set(DL._DYNAMIC_LETTERS)
+    found: List[str] = []
+    for r in readings or ():
+        words: List[List[str]] = []
+        ok = True
+        for tok in str(r).replace("\n", " ").split():
+            f = fold(tok)
+            if not f:
+                continue
+            if len(f) <= 3:
+                if f in glue or f in dyn:
+                    continue
+                ok = False
+                break
+            near = close_words(tok, cat)
+            if not near:
+                ok = False
+                break
+            words.append(near)
+        if not ok or len(words) != 1:
+            continue                                   # a phrase of two catalog words is not this rule's (one word only)
+        for w in words[0]:
+            if w not in found:
+                found.append(w)
+    return found
