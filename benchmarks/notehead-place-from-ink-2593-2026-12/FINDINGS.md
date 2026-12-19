@@ -592,3 +592,32 @@ settled quietly for the new reader.
 - PROCESS LESSON: when one value moves to the ink, every reader of that value moves with it (ask `flow_map --quantity` for the
   consumers before the landing read, not after). And the ink read and the box read fail on DIFFERENT heads: where they disagree
   by a step the honest answer is the blue two-candidate guess; no upstream cause was found for the three.
+
+## Round 15, steps 1-3: a second look at the two-step heads (2026-12-19; `origin/lane-2.593` 4dc5dde80, scripts and tables in `r15/`; the lane's numbers from about ten minutes of scripts -- quick witnesses, not readers; the reading of the tables under MANAGER is the manager's)
+- Sean 2026-12-19: "Keep working on the ink lane. There has to be a way to mimic what the human eye and brain does to identify
+  these notes in the right place. Is it determining how much ink is where? Multiple passes on blue notes? What do you think?"
+- POPULATION, his seven sample truth pages: ink and box disagree 37 (his step among the candidates on 36; 33 written right, 3
+  wrong); two readings of the ink fit, Litolff 109 (written at the box's step, 41 blue), Brahms 5; one head boxed twice, 8
+  measurable (of Probe S's 31 the ink reads both boxes at ONE step on 14 and one box has no ink reading on 17 -- the step apart
+  is box against box, never ink against ink). Brahms p4: 7 heads in all, every one written his.
+- WITNESSES, each both ways (Litolff, 142 heads with his step among the candidates; control 400 filled + 339 hollow right heads):
+  the neighbour ruler picks his 52, the other 8, silent 82 (contradicts the control 12 / 30, mostly across a barline or inside
+  a chord); where a line enters the head 62 / 9 / 71 (22 / 53); the page's own heads 83 / 12 / 47 (19 / 6); the stem's end
+  19 / 11 / 112 (16 / 27; it is the head's own outline, not a separate stroke); the hole as white enclosed by the head reads 22
+  of 73 printed-hollow heads boxed filled and calls 2 of 1892 filled heads hollow.
+- PAIRS: line entry + the page's own heads agree on 51, his on 49, and never both contradict a right control head (0 of 1150 with
+  Brahms); as a second pass it would move 6 two-step heads -- 5 wrong -> right (Violin 289 among them), 1 right -> wrong
+  (`glyph/2/1/1/14/3`, by look two printed heads a second apart). First look + the page's own heads: 51, his 50, moves 3, all
+  right. First look + line entry: 35, his 34, moves 4, all right. The neighbour ruler with the first look moves 8: 5 right, 3 wrong.
+- Violin 106 (`glyph/4/1/8/8/10`): every witness reads the top space (E-flat) against his D. Horn 94: the first look and the
+  neighbour say his step, line entry and the stem's end the other.
+- The lane stopped before building: no pair is right on EVERY case, and its cause -- "all witnesses read the same merged ink at
+  600 dpi black and white" -- is right as far as it goes.
+- MANAGER (OURS): (1) the bar "right on every case" was the manager's and was too strict for a pass that only chooses which of
+  two carried steps is written first and leaves the note BLUE -- the cost of being wrong there is a marked guess in the other
+  order; plain is a different, stricter bar and needs its own count (three witnesses agreeing). (2) Both scans are ONE-BIT
+  images inside the PDF (Litolff 2897 x 3813 px for a 4.8 x 6.4 inch miniature page -- a staff space is 16 px, a notehead about
+  22 x 15 px; Brahms 5276 x 6940): there is no grey edge to recover, and a filled head in a Litolff space is a black block
+  between its two lines. (3) Violin 106 on the page raster is such a block filling the TOP SPACE, nothing below the second
+  line -- put to Sean as a question about his answer, as Bassoon 89 was. ROUND 15 CONTINUES with a fresh agent: the two
+  witnesses rebuilt as readers and the second pass measured by replay.
