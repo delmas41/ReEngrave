@@ -723,3 +723,21 @@ settled quietly for the new reader.
   and a control from a real pre-lane slice that fails on the old commit.
 - MANAGER'S LESSON (OURS): a lane's last round before its landing read runs the fast tier with its switches ON, and re-adjudicates
   one saved gather made without them. The gate "fast tier on the merged tree" did its job here; the lane brief should have.
+
+## Round 17 and LANDED (2026-12-19; Opus fix round, `origin/lane-2.593-landing` 7e1d6525f = main; the agent's numbers, proofs re-checked by the manager)
+- THE FIX: one definition, `head_place_ink.place_rows`, taken by every reader of a head's place (`consequences.restate_pitch`;
+  `ownership._local_position`, `_head_step`, `_guessed_steps`, `_position_detail`, `_tall_end_step`, `_head_extent`,
+  `adjudicate_arc_kind`; `export._tie_end_unsure`, `_head_place_refusals`): a head whose ink was read is at its ink's place; a head
+  with NO ink place on the record is read exactly as before the lane. Per head. An ON gather files an ink row for every head
+  (where the ink cannot tell, the shared row copied with its refusal), so on such a record nothing changes.
+- PROOFS (manager ran the `cmp`s): the old Brahms slice with defaults = with the switches `0`, byte for byte (4,764 pitches, was 6);
+  a fresh two-page ON gather (Litolff p4, Brahms p4) reads byte-identically before and after the fix; the control
+  `test_head_place_old_record_2593` (real pre-lane Litolff rows) fails on 86484da6f and passes on the fix.
+- GATE: fast tier 14,080 passed, 1 failed (stale data-flow page, regenerated). `test_every_guess_shown_2_410` lacked the new ninth
+  guess reader in its stub list; two lane tests pinned "OFF when unset"; `test_staged_pipeline` now expects the ink place as the
+  pitch's source on a fresh gather. `staged.check` 246, ok (manager's run on main too).
+- LANDED: main 7e1d6525f, four switches ON by default (`OMR_HEAD_PLACE_FROM_INK`, `OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`,
+  `OMR_OPEN_ARC_CHORD_MEMBERS`, `OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`); the scorer's label skip went in with it.
+- TO THE LEDGER (2.601), not another round: heads boxed twice (15 + 2 wrong today on Litolff); the 0.435 "two different places"
+  cut-off re-measured on ink places (p3 Bassoons 73, 67); the seven ties still unread beside a note now right; p2 Oboes 48 (one
+  box over two heads); the extra blue (Litolff +233, Brahms +58 on the sample).
