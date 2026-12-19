@@ -1,0 +1,11 @@
+litolff glyph/2/1/1/14/3 B two ink readings w -1 c [-1, 0] his -1 {'W0': None, 'W1': 0, 'W2': 0, 'W3': 0, 'W4': None, 'Wx': 0}
+litolff glyph/4/0/4/11/7 A ink/box w 2 c [1, 2] his 1 {'W0': 1, 'W1': 1, 'W2': 2, 'W3': None, 'W4': 2, 'Wx': None}
+litolff glyph/4/1/8/8/10 A ink/box w 1 c [1, 2] his 2 {'W0': 1, 'W1': 1, 'W2': 1, 'W3': 1, 'W4': None, 'Wx': 1}
+litolff glyph/10/1/8/1/1 A ink/box w 9 c [8, 9] his 8 {'W0': None, 'W1': None, 'W2': 8, 'W3': 8, 'W4': None, 'Wx': 8}
+litolff glyph/2/1/1/14/3 D boxed twice w -1 c [-1, 0] his 0 {'W0': None, 'W1': 0, 'W2': 0, 'W3': 0, 'W4': None, 'Wx': 0}
+litolff W0+W3+W1             speaks 33 his 32 | of the right-by-ink (A, written his) 32: qualify 7 | control 1810 contradict 0
+litolff (W0|W2|Wx)+W3+W1     speaks 40 his 38 | of the right-by-ink (A, written his) 32: qualify 7 | control 1810 contradict 0
+litolff B written plain at the box step: 68 answered 67 his==written 61 wrong ['glyph/2/0/4/6/6', 'glyph/2/1/9/14/8', 'glyph/6/0/3/3/6', 'glyph/6/1/8/11/11', 'glyph/10/1/5/0/4', 'glyph/10/1/5/8/9']
+brahms W0+W3+W1             speaks 3 his 3 | of the right-by-ink (A, written his) 0: qualify 0 | control 498 contradict 0
+brahms (W0|W2|Wx)+W3+W1     speaks 3 his 3 | of the right-by-ink (A, written his) 0: qualify 0 | control 498 contradict 0
+brahms B written plain at the box step: 5 answered 5 his==written 5 wrong []
