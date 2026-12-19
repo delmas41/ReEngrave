@@ -61,3 +61,22 @@ def test_the_pass_rides_the_place_flag_and_its_own_switch(monkeypatch):
     monkeypatch.setattr(HPS, "SECOND_LOOK", True)
     monkeypatch.delenv("OMR_HEAD_PLACE_FROM_INK")
     assert not HPS.enabled()
+
+
+def test_r16_the_gathered_row_carries_the_facts_adjudicate_reads():
+    # r16: the facts are a gathered row (`Q.HEAD_PLACE_SECOND_LOOK`, value = the steps looked at); p10 Violin 289's as the page read files it
+    class Row:
+        value, detail = [8, 9], {"line_entry": 8, "page_heads": 8, "silent": None}
+    f = HPS.facts_of([Row()])
+    assert f["candidates"] == [8, 9] and HPS.order([9, 8], f) == ([8, 9], 8)
+    assert HPS.facts_of([]) is None
+
+
+def test_r16_which_heads_are_looked_at_and_which_make_the_page_pictures():
+    # a two-step head (two readings fit) is looked at; one written as today with two near steps too; a plain head (ink = box) makes the
+    # pictures; a head whose ink and box disagree does neither
+    assert HPS.candidates_of({"head_place_candidates": [9, 8]}) == [8, 9]
+    assert HPS.candidates_of({"head_place_refused": "x", "head_place_ink_steps": [-1, 0]}) == [-1, 0]
+    assert HPS.candidates_of({"head_place_from_ink": 4}) is None
+    assert HPS.plain_step_of({"head_place_from_ink": 4}) == 4
+    assert HPS.plain_step_of({"head_place_from_ink": 4, "head_place_box_disagrees": 5, "head_place_candidates": [4, 5]}) is None

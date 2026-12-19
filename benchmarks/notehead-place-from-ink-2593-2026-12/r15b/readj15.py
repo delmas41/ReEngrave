@@ -13,10 +13,13 @@ H.ARC_ENDS_FROM_INK_PLACE = True
 HPS.SECOND_LOOK = (arm == "on")
 F = json.load(open("/private/tmp/claude-501/s/939606582134/scratchpad/r15b/facts_%s.json" % plate))
 r = load_record("/private/tmp/claude-501/s/939606582134/scratchpad/r13read/out/work/%s.on.gathered.record.json" % plate); r = r.get("record", r)
+# r16: the facts are a gathered row of their own (`Q.HEAD_PLACE_SECOND_LOOK`), as `gather.gather_head_place_second_look` files them
 n = 0
-for o in r["observations"]:
-    if o.get("quantity") == "notehead_staff_position_ink" and o.get("subject") in F:
-        o["detail"] = dict(o.get("detail") or {}, **{HPS.FACTS_KEY: F[o["subject"]]}); n += 1
+for k, (sub, f) in enumerate(sorted(F.items())):
+    r["observations"].append({"id": "obs:r16look%06d" % k, "subject": sub, "quantity": "head_place_second_look",
+                              "value": [int(v) for v in f["candidates"]], "reader": "geometry", "frame": "page", "score": None,
+                              "detail": {"line_entry": f.get("line_entry"), "page_heads": f.get("page_heads"), "silent": f.get("silent")},
+                              "basis": []}); n += 1
 print("facts filed", n, "pass", HPS.enabled(), flush=True)
 LR.load_slices = lambda _d: r
 LR.sample_slice_dir = lambda *a, **k: None

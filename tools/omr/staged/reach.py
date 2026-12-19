@@ -744,7 +744,7 @@ NOT_A_STAGE = frozenset({
     "head_place_ink.py",
     # ROADMAP 2.593 r15. `head_place_second.py` is PURE on its GATHER side (page ink, a head's box and the five lines at it in, two witnesses'
     # steps out; no log, no quantity) and a pure ordering on its ADJUDICATE side -- `consequences._stacked_upper_verdict` is its stage,
-    # riding OMR_HEAD_PLACE_FROM_INK (OFF); its facts are filed on the head's ink row (by the r15 replay; the gather filing is not wired).
+    # riding OMR_HEAD_PLACE_FROM_INK (OFF); r16: its facts are gathered by `gather.gather_head_place_second_look` (`Q.HEAD_PLACE_SECOND_LOOK`).
     "head_place_second.py",
     # ROADMAP 2.177. `meter_object.py` is PURE (a page raster, five line rows and a staff space in, an area out: no log, no cell, no
     # quantity named) -- `gather.gather_meter_object` is its stage; the refusals read its flag.

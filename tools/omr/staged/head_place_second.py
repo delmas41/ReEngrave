@@ -39,7 +39,7 @@ import numpy as np
 
 SECOND_LOOK = True
 NEAR_STEPS_BLUE = True
-FACTS_KEY = "head_place_second_look"
+FACTS_KEY = "head_place_second_look"     # the facts, as carried on the pitch verdict's detail (the gathered row: `Q.HEAD_PLACE_SECOND_LOOK`)
 PITCH_REASON = "position_and_clef_head_place_second_look"
 REASON = "head_place_second_look: line entry and the page's own heads agree"
 NEAR_PITCH_REASON = "position_and_clef_head_place_near_steps"
@@ -275,3 +275,108 @@ def near_steps(detail: Dict[str, Any], rounded: int) -> Optional[List[int]]:
         if v not in out:
             out.append(v)
     return out
+
+
+# ---------------------------------------------------------------- GATHER side: the page's facts, filed where the page is read (round 16)
+# Round 15's replay script (r15b/facts.py) computed these on the saved records; round 16 moved that code here so the page read and the
+# replay run ONE implementation. `gather.gather_head_place_second_look` is its stage: on the page-wide pass after every head of the page
+# has its ink place (both passes of `gather_notehead_positions`), it files one `Q.HEAD_PLACE_SECOND_LOOK` row per two-step head.
+
+def page_lines_at(ink: np.ndarray, cx: float, cy: float, sp: float, min_match: int = 4) -> Optional[np.ndarray]:
+    """The five staff lines at x, from the page's own ink: rows inked across a third of a 16-space strip, grouped into thin lines; the
+    staff nearest the head that has at least `min_match` of its five lines found on one regular grid (a missing line is put on the grid).
+    (Probe S `ovals.local_lines`, the code round 15's facts were measured with.)"""
+    W = int(8 * sp); x0 = max(0, int(cx - W)); x1 = min(ink.shape[1], int(cx + W))
+    ya = max(0, int(cy - 14 * sp)); yb = min(ink.shape[0], int(cy + 14 * sp))
+    rs = ink[ya:yb, x0:x1].sum(1); rows = np.where(rs >= 0.6 * (x1 - x0))[0]
+    if not len(rows):
+        return None
+    groups = np.split(rows, np.where(np.diff(rows) > 1)[0] + 1)
+    ctr = np.array([float(np.average(g + ya, weights=rs[g])) for g in groups if len(g) <= 0.6 * sp])
+    best = None
+    for i in range(len(ctr)):
+        for j in range(i + 1, len(ctr)):
+            d = ctr[j] - ctr[i]
+            for m in (1, 2, 3, 4):
+                spl = d / m
+                if not (0.88 * sp <= spl <= 1.12 * sp):
+                    continue
+                for a in range(0, 5 - m):
+                    y0 = ctr[i] - a * spl; grid = y0 + spl * np.arange(5)
+                    got = [(np.abs(ctr - g).min() < 0.2 * spl) for g in grid]
+                    if sum(got) < min_match:
+                        continue
+                    mean = grid.mean(); score = abs(mean - cy) + 2.0 * spl * (5 - sum(got))
+                    if best is None or score < best[0]:
+                        best = (score, grid, got)
+    if best is None:
+        return None
+    _, grid, got = best
+    mt = [ctr[np.abs(ctr - g).argmin()] for g in grid]
+    return np.array([mt[k] if got[k] else grid[k] for k in range(5)])
+
+
+def candidates_of(d: Dict[str, Any]) -> Optional[List[int]]:
+    """the steps a head's ink row carries (two readings fit, or written as today with two or more near steps); None for a one-step head"""
+    hc = d.get("head_place_candidates")
+    if hc and len(set(hc)) >= 2:
+        return sorted(set(int(v) for v in hc))
+    if d.get("head_place_refused") and not hc and len(set(d.get("head_place_ink_steps") or ())) >= 2:
+        return sorted(set(int(v) for v in d["head_place_ink_steps"]))
+    return None
+
+
+def plain_step_of(d: Dict[str, Any]) -> Optional[int]:
+    """the one step the first look read from the head's ink, agreeing with its box (a plainly placed head); None otherwise"""
+    if "head_place_from_ink" not in d or "head_place_box_disagrees" in d or d.get("head_place_candidates"):
+        return None
+    return int(d["head_place_from_ink"])
+
+
+def page_facts(ink: np.ndarray, heads: Sequence[Tuple[str, Sequence[float], Optional[float], Dict[str, Any]]], th: int,
+               sp: float) -> Dict[str, Dict[str, Any]]:
+    """The second look's facts for every two-step head of ONE page. `heads`: (subject key, page box, the mean y of its staff's lines or
+    None, its ink-place row's detail) for every head with an ink place; `th` the page's line thickness and `sp` its staff space (both the
+    page's own). The plainly placed heads make the page's pictures; each two-step head is looked at by both witnesses. Decides nothing."""
+    outl: Dict[str, Optional[Dict[str, Any]]] = {}
+
+    def outline(key, bb, sy):
+        if key in outl:
+            return outl[key]
+        cx, cy = (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2
+        L = page_lines_at(ink, cx, sy if sy is not None else cy, sp)
+        h = None
+        if L is not None:
+            h = own_outline(ink, bb, [float(v) for v in L], th)
+            if h is not None:
+                h["L"] = [float(v) for v in L]
+        outl[key] = h
+        return h
+    plain = []
+    for key, bb, sy, d in heads:
+        st = plain_step_of(d)
+        if st is None:
+            continue
+        h = outline(key, bb, sy)
+        if h is not None:
+            plain.append((h, h["L"], st))
+    pics = page_pictures(ink, plain, th)
+    out: Dict[str, Dict[str, Any]] = {}
+    for key, bb, sy, d in heads:
+        cs = candidates_of(d)
+        if not cs:
+            continue
+        h = outline(key, bb, sy)
+        if h is None:
+            out[key] = {"candidates": cs, "line_entry": None, "page_heads": None, "silent": "no outline"}
+            continue
+        out[key] = second_look(ink, h, h["L"], th, cs, pics)
+    return out
+
+
+def facts_of(rows: Sequence[Any]) -> Optional[Dict[str, Any]]:
+    """ADJUDICATE: the second look's facts from the head's `Q.HEAD_PLACE_SECOND_LOOK` row (value = the candidates looked at)"""
+    if not rows:
+        return None
+    r = rows[-1]
+    return dict(r.detail or {}, candidates=[int(v) for v in (r.value or ())])

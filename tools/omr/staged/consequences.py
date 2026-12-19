@@ -268,16 +268,18 @@ def _stacked_upper_verdict(log: Log, row: Any, pos_basis: str, kind: str, basis:
     # that step is written first, still GUESSED (blue) with every step carried. A head written as today whose ink's near steps name two
     # or more (`NEAR_STEPS_BLUE`) is carried the same way, the box's step first unless the second look names another.
     from . import head_place_second as _HPS
-    second, near = None, None
+    second, near, look = None, None, None
     if pos_basis == row.id and _HPS.enabled():
+        # r16: the facts are GATHERED (`Q.HEAD_PLACE_SECOND_LOOK`, filed on the page-wide pass after every head has its ink place)
+        look = _HPS.facts_of(log.rows(Q.HEAD_PLACE_SECOND_LOOK, row.subject))
         if hc and len(hc) >= 2:
-            hc2, second = _HPS.order(hc, d.get(_HPS.FACTS_KEY))
+            hc2, second = _HPS.order(hc, look)
             if second is not None:
                 hc = hc2
         elif not hc:
             near = _HPS.near_steps(d, int(d.get("rounded", int(round(float(row.value))))))
             if near:
-                hc, second = _HPS.order(near, d.get(_HPS.FACTS_KEY))
+                hc, second = _HPS.order(near, look)
     if hc and pos_basis == row.id and (len(hc) >= 2 or d.get("head_place_bound")):
         # r4: a head no reading of its ink passed carries the steps its own ink covers -- even ONE is a guess, never written plain
         # ROADMAP 2.593 r2 (flag `OMR_HEAD_PLACE_FROM_INK`): two readings of the head's own ink fit -- the steps they allow, first the one
@@ -295,7 +297,7 @@ def _stacked_upper_verdict(log: Log, row: Any, pos_basis: str, kind: str, basis:
                                              _HPI.DISAGREE_PITCH_REASON if d.get("head_place_box_disagrees") is not None else _HPI.GUESS_PITCH_REASON),
             considered=basis, basis=basis, candidates=tuple(hcands),
             detail=dict(head_place_candidates=[int(s) for s in hc], candidate_sources=[_HPI.SOURCE] * len(hcands),
-                        **({_HPS.FACTS_KEY: d.get(_HPS.FACTS_KEY), "second_look_first": second} if (second is not None or near) else {}))))
+                        **({_HPS.FACTS_KEY: look, "second_look_first": second} if (second is not None or near) else {}))))
     sc = d.get("stacked_upper_candidates")
     if not sc or pos_basis != row.id or len(sc) != 2:
         return None

@@ -2046,6 +2046,57 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
     _notehead_positions(log, cells, local, detections, pws, place_on=False, ink_pass=False, file_other=True)
     if _hpi.enabled():
         _notehead_positions(log, cells, local, detections, pws, place_on=True, ink_pass=True, file_other=False)
+        gather_head_place_second_look(log, cells, local, detections, pws)
+
+
+def gather_head_place_second_look(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]],
+                                  detections: Dict[str, List[Any]], pws: Any) -> None:
+    """ROADMAP 2.593 r16 (`head_place_second`, rides `OMR_HEAD_PLACE_FROM_INK`): THE SECOND LOOK's facts, filed where the page is read.
+    Both witnesses need the page raster and EVERY head of the page the first look placed plainly, so this runs once per page, after both
+    passes of `gather_notehead_positions` (every head has its ink place). One `Q.HEAD_PLACE_SECOND_LOOK` row per head whose ink place carries
+    two or more steps: value the steps looked at, detail each witness's step or None. Decides nothing; which carried step is written first
+    is ADJUDICATE's (`consequences._stacked_upper_verdict`). The page's own line thickness and staff space size the witnesses."""
+    import numpy as np
+    from . import head_place_second as _hps
+    if not _hps.enabled():
+        return
+    page_binary = getattr(getattr(pws, "page", None), "binary", None)
+    if page_binary is None or getattr(page_binary, "ndim", 0) != 2:
+        return
+    ink = (page_binary == 0)
+    staves = list(getattr(pws, "staves", None) or [])
+    ths = [float(np.median(t)) for t in (getattr(st, "line_thickness_px", None) for st in staves) if t]
+    sps = [float(v) for v in (_spacing(st) for st in staves) if v]
+    if not ths or not sps:
+        return
+    th, sp = int(round(float(np.median(ths)))), float(np.median(sps))
+    heads: List[Tuple[str, Any, Optional[float], Dict[str, Any], Any]] = []
+    staff_y: Dict[Tuple[int, int, int], Optional[float]] = {}
+    for cell_key, dets in detections.items():
+        sub = Subject.from_key(cell_key)
+        for gi, d in enumerate(dets):
+            if not d.smufl_name.startswith(_NOTEHEAD_PREFIX):
+                continue
+            g = R.glyph(sub.page, sub.system, sub.staff, sub.cell, gi)
+            ink_rows = log.rows(Q.NOTEHEAD_STAFF_POSITION_INK, g)
+            boxes = [r for r in log.rows(Q.GLYPH_BOX, g) if (r.detail or {}).get("bbox_page_px")]
+            if not ink_rows or not boxes:
+                continue
+            k = (sub.page, sub.system, sub.staff)
+            if k not in staff_y:
+                ls = log.rows(Q.STAFF_LINES, R.staff(*k))
+                staff_y[k] = float(np.mean(ls[-1].value)) if ls and ls[-1].value else None
+            heads.append((g.to_key(), boxes[-1].detail["bbox_page_px"], staff_y[k], dict(ink_rows[-1].detail or {}), g))
+    if not heads:
+        return
+    facts = _hps.page_facts(ink, [h[:4] for h in heads], th, sp)
+    for key, _bb, _sy, _d, g in heads:
+        f = facts.get(key)
+        if f is None:
+            continue
+        log.observe(g, Q.HEAD_PLACE_SECOND_LOOK, [int(v) for v in f["candidates"]], reader=READERS.GEOMETRY, frame=FRAME_PAGE,
+                    line_entry=f.get("line_entry"), page_heads=f.get("page_heads"), silent=f.get("silent"),
+                    line_thickness_px=th, staff_space_px=round(sp, 3))
 
 
 def _ink_box_disagree(log: Log, g: Any, step: int) -> Dict[str, Any]:
