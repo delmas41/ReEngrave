@@ -2495,6 +2495,16 @@ def _guessed_steps(ev: Evidence, head_row: Any) -> Optional[List[int]]:
     return None
 
 
+def _ink_end_step(ev: Evidence, head_row: Any) -> Optional[int]:
+    """ROADMAP 2.593 r14 (`head_place_ink.ARC_ENDS_FROM_INK_PLACE`, rides `OMR_HEAD_PLACE_FROM_INK`): the step a head's place was READ from
+    its own ink (`head_place_from_ink`, a passed reading -- the place the note is written at), or None where its place was not read from ink."""
+    for p in ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=head_row.subject):
+        v = (p.detail or {}).get("head_place_from_ink")
+        if v is not None:
+            return int(v)
+    return None
+
+
 def _relation_over_guesses(relate: Any, ga: Optional[List[int]], gb: Optional[List[int]], sa: Optional[int], sb: Optional[int]
                            ) -> Tuple[Optional[str], Optional[bool]]:
     """ROADMAP 2.593 r5: the arc's relation under EVERY candidate of its guessed end(s) -- `(relation, tie_would_settle)`: the one relation all
@@ -3531,6 +3541,20 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
     else:
         sa, src_a = _head_step(ev, rows[lk])
         sb, src_b = _head_step(ev, rows[rk])
+    if _ink_place_on():
+        from .. import head_place_ink as _hpi_end
+        if _hpi_end.ARC_ENDS_FROM_INK_PLACE:
+            # ROADMAP 2.593 r14: an end whose note's place was read from its own ink is at that place (the place the note is written at),
+            # not at its box's extent, tall end or centre; an end whose place was not read from ink is as before
+            box_steps = (sa, sb)
+            ia, ib = _ink_end_step(ev, rows[lk]), _ink_end_step(ev, rows[rk])
+            if ia is not None:
+                sa, src_a = ia, _hpi_end.ARC_END_INK_SOURCE
+            if ib is not None:
+                sb, src_b = ib, _hpi_end.ARC_END_INK_SOURCE
+            if (sa, sb) != box_steps:
+                b["end_steps_box"] = list(box_steps)
+            _hpi_end.note_arc_end_steps(b, box_steps, (sa, sb), (lk, rk))
     from ..arcs_system import SAME_POSITION_SPACES
     from .. import page_arc_bind as PB
     # ROADMAP 2.260b r3 (OMR_PAGE_CLAIMS; Sean 2026-11-03, page-facts s1: *same pitch is read from POSITION*): where a step is unread, the two
@@ -3551,6 +3575,10 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
             # a fused box's head-sized END is a box edge, not the head's centre: its `dy` is good to a few pixels, not to 0.25 sp, so the
             # two STEPS are the witness here (the box-grain position cannot contradict a half-step it was used to compute)
             near_ = sa_ == sb_
+        if sa_ is not None and sb_ is not None and "ink_place" in (sra, srb) and sa_ == sb_:
+            # ROADMAP 2.593 r14: two notes whose ink places are the same are at one place, however far apart their boxes' centres sit; where
+            # the ink places differ and the notes still sit at one height it stays a contradiction (no kind) -- the ink never makes a slur alone
+            near_ = True
         if sa_ is None or sb_ is None:
             # ⚠️ A STEP UNREAD (a far head whose ledgers the reader could not count) is not a POSITION unread: whether two heads of ONE
             # staff sit at one position is read off their boxes, which is what `adjudicate_tie_pair` has always paired on (page-facts s1:

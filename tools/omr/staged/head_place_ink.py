@@ -58,6 +58,19 @@ NOT_MEASURABLE_WORDS = "this head's ink could not be measured"
 INK_BOX_DISAGREE_GUESSED = True
 DISAGREE_PITCH_REASON = "position_and_clef_ink_and_box_disagree"
 DISAGREE_REASON = "its ink and its box disagree on the line or space"
+
+#: ROADMAP 2.593 r14 (rides `OMR_HEAD_PLACE_FROM_INK`; ADJUDICATE `ownership._bind_page_arc` via `ownership._ink_end_step`): a tie or slur
+#: is judged by the places of the two notes it joins, and a note whose place was read from its own ink is at that place -- the arc binder
+#: reads the same place the note is written at, never the box's edge, centre or extent. Two ends read from their ink are the same note
+#: when their places are the same; never a tie between notes whose ink places differ; never a note's own place changed. A note whose
+#: place was not read from its ink: as before.
+ARC_ENDS_FROM_INK_PLACE = True
+ARC_END_INK_SOURCE = "ink_place"
+
+
+def note_arc_end_steps(binding, box_steps, ink_steps, heads) -> None:
+    """A place for a replay to count arcs whose end steps the ink moved (no effect in the pipeline)."""
+    return None
 #: a hollow head's hole cut by its staff line is at most this tall, the line included; two holes in the spaces either side of one line
 #: measure more (Litolff judged: one hole across its line q95 0.95 / max 0.98 sp; two holes either side q05 1.12, min 0.69 -- the cut-off
 #: decides only where the hole is ALSO checked against the reading, so the overlap below 1.0 can only refuse, never misplace)
@@ -112,6 +125,7 @@ INK_READERS = (
     "ownership._local_position", "ownership._head_step", "ownership._guessed_steps", "ownership._position_detail",
     "ownership._tall_end_step", "ownership._head_extent",  # the tie/slur kind: same step at both ends (`adjudicate_arc_kind`, `_page_binding`)
     "ownership.adjudicate_arc_kind",
+    "ownership._ink_end_step",                     # r14: the arc binder's end step is the place the note was read at from its ink (`_page_binding`)
 )
 #: handed an ink row (or its abstention) by a reader above, never reading the place themselves
 INK_DETAIL_READERS = ("consequences._stacked_upper_verdict", "export._head_place_refusals")

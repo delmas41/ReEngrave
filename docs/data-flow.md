@@ -1571,7 +1571,7 @@ Which edition and movement this is; scanned or engraved.
 - `notehead_staff_position_ink` filed by: GATHER `gather.py:_file_place`
 - `notehead_staff_position_ink` abstained by (not a producer): `gather.py:_refuse_place`
 - `notehead_staff_position_ink` declared in `wants` (not a read): `adjudicate_arc_kind`, `adjudicate_page_arc_binding`
-- `notehead_staff_position_ink` read only OFF by default: `adjudicators/ownership.py:_guessed_steps`, `adjudicators/ownership.py:_head_extent`, `adjudicators/ownership.py:_head_step`, `adjudicators/ownership.py:_local_position`, `adjudicators/ownership.py:_position_detail`, `adjudicators/ownership.py:_tall_end_step`, `adjudicators/ownership.py:adjudicate_arc_kind`, `consequences.py:restate_pitch`, `export.py:_tie_end_unsure`
+- `notehead_staff_position_ink` read only OFF by default: `adjudicators/ownership.py:_guessed_steps`, `adjudicators/ownership.py:_head_extent`, `adjudicators/ownership.py:_head_step`, `adjudicators/ownership.py:_ink_end_step`, `adjudicators/ownership.py:_local_position`, `adjudicators/ownership.py:_position_detail`, `adjudicators/ownership.py:_tall_end_step`, `adjudicators/ownership.py:adjudicate_arc_kind`, `consequences.py:restate_pitch`, `export.py:_tie_end_unsure`
 - `notehead_staff_position_ink` belongs to: `--mark notehead`
 
 ### `notehead_stem_cross_ink` (Q.NOTEHEAD_STEM_CROSS_INK) -- LIVE
