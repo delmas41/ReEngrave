@@ -6147,7 +6147,7 @@ def _wedge_page_binding(ev: Evidence, wedge: Any, box: List[float]) -> Ruling:
               and _head_usable(ev, key))
         if not ok:
             # an unusable box filed on THIS staff still blocks an "under" guess at a tip it stands at (hairpin_bind step 4a)
-            # ROADMAP 2.589 (flag OMR_HAIRPIN_TIP_NOT_BLOCKED_BY_BARLINE_INK, OFF): a box whose ink the barline owns is no note, so it blocks nothing
+            # ROADMAP 2.589 (flag OMR_HAIRPIN_TIP_NOT_BLOCKED_BY_BARLINE_INK, ON): a box whose ink the barline owns is no note, so it blocks nothing
             _barline_ink = False
             if _hairpin_bind.tip_ignores_barline_ink():
                 _nh = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=row.subject)

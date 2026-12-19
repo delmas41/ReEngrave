@@ -1,4 +1,4 @@
-"""ROADMAP 2.589: a head box the barline's ink owns never blocks a hairpin's tip (flag OMR_HAIRPIN_TIP_NOT_BLOCKED_BY_BARLINE_INK, OFF).
+"""ROADMAP 2.589: a head box the barline's ink owns never blocks a hairpin's tip (flag OMR_HAIRPIN_TIP_NOT_BLOCKED_BY_BARLINE_INK, default ON).
 
 Real case: Brahms p1 (imslp317803) system 0 Bassoon bar 11, the crescendo at beat 2.5 read by the CV reader at page x 3471-3571
 (y 1508-1536); its start is bound AT head glyph/1/0/3/3/14 (x 3464-3503); its stop is blocked by glyph/1/0/3/3/39, a 9 px box on the
@@ -13,11 +13,11 @@ BOX = [3471.0, 1508.0, 3571.0, 1536.0]
 SP = 27.5
 
 
-def test_flag_default_off(monkeypatch):
+def test_flag_default_on_and_env_0_turns_it_off(monkeypatch):
     monkeypatch.delenv(HB.ENV_TIP_BARLINE, raising=False)
-    assert not HB.tip_ignores_barline_ink()
-    monkeypatch.setenv(HB.ENV_TIP_BARLINE, "1")
     assert HB.tip_ignores_barline_ink()
+    monkeypatch.setenv(HB.ENV_TIP_BARLINE, "0")
+    assert not HB.tip_ignores_barline_ink()
 
 
 def test_barline_box_blocks_the_stop_when_counted():

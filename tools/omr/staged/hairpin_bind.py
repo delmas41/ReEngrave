@@ -53,7 +53,7 @@ def bind_enabled() -> bool:
     return os.environ.get(ENV_BIND, "").strip().lower() not in ("0", "false", "no", "off")
 
 
-#: ROADMAP 2.589 (flag `OMR_HAIRPIN_TIP_NOT_BLOCKED_BY_BARLINE_INK`, STAGED ADJUDICATE, default OFF). Step 4a lets a head box ADJUDICATE
+#: ROADMAP 2.589 (flag `OMR_HAIRPIN_TIP_NOT_BLOCKED_BY_BARLINE_INK`, STAGED ADJUDICATE, default ON). Step 4a lets a head box ADJUDICATE
 #: refused block a tip ("the tip may be AT that note"). A box refused because its ink is the BARLINE's (`claimed_by:barline`) is not a
 #: note anywhere, so it cannot be the note at the tip: with this on it never blocks. CAUSE (Brahms p1, lane 2.589): two hairpins read and
 #: bound at one end abstain `head_at_tip_not_usable` because a 9-11 px "head" box standing on the barline sits within one head width of
@@ -65,8 +65,8 @@ BARLINE_REFUSAL = "claimed_by:barline"
 
 
 def tip_ignores_barline_ink() -> bool:
-    """`OMR_HAIRPIN_TIP_NOT_BLOCKED_BY_BARLINE_INK`, default OFF (ROADMAP 2.589)."""
-    return os.environ.get(ENV_TIP_BARLINE, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_HAIRPIN_TIP_NOT_BLOCKED_BY_BARLINE_INK`, default ON (ROADMAP 2.589, landed 2026-12-18); 0/false/no/off/empty disables."""
+    return os.environ.get(ENV_TIP_BARLINE, "1").strip().lower() not in ("0", "false", "no", "off", "")
 
 
 def reach_widths() -> float:

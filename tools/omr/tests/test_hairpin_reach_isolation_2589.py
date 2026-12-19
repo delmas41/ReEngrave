@@ -1,5 +1,5 @@
 """ROADMAP 2.589 round 2: on the REACH passes a hairpin's isolation is judged with the detector's point marks set aside
-(`OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS`, default OFF). Fixtures are the REAL page ink (raw, and blanked as `gather_wedge_boxes`
+(`OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS`, default ON). Fixtures are the REAL page ink (raw, and blanked as `gather_wedge_boxes`
 searches it), cut by `benchmarks/hairpins-joined-2589-2026-12/make_fixtures_r2.py`: four hairpins the rule gains (Brahms p1 Flute 18, Litolff
 p3 Horns 62, Brahms p5, Brahms p19) and two marks that are NOT hairpins (the 'res' of 'cresc.' on Brahms p5, an accent glued to a slur on
 Brahms p19), which the same change reads when it is put on the PLAIN pass -- the control that fails if the rule moves to the wrong pass."""
@@ -37,11 +37,11 @@ def _hit(found, box):
     return [h for h in found if min(h.x + h.width, x1) - max(h.x, x0) > 0.8 * min(h.width, x1 - x0)]
 
 
-def test_flag_default_off(monkeypatch):
+def test_flag_default_on_and_env_0_turns_it_off(monkeypatch):
     monkeypatch.delenv(HR.REACH_ISOLATED_WITHOUT_POINT_MARKS_ENV, raising=False)
-    assert not HR.reach_isolated_without_point_marks_enabled()
-    monkeypatch.setenv(HR.REACH_ISOLATED_WITHOUT_POINT_MARKS_ENV, "1")
     assert HR.reach_isolated_without_point_marks_enabled()
+    monkeypatch.setenv(HR.REACH_ISOLATED_WITHOUT_POINT_MARKS_ENV, "0")
+    assert not HR.reach_isolated_without_point_marks_enabled()
 
 
 @pytest.mark.parametrize("name", GAINS)

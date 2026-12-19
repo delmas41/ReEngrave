@@ -391,7 +391,7 @@ def straight_arms_enabled() -> bool:
     return os.environ.get(STRAIGHT_ARMS_ENV, "1").strip().lower() not in ("0", "false", "no", "off", "")
 
 
-#: ROADMAP 2.589 (flag `OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS`, STAGED GATHER, default OFF). A hairpin stands alone on the page;
+#: ROADMAP 2.589 (flag `OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS`, STAGED GATHER, default ON). A hairpin stands alone on the page;
 #: a letter, a notehead or an accidental printed against its arm does not make it part of something else. On the REACH passes only, a
 #: candidate's isolation is judged on the ink with the detector's point marks (letters, heads, accidentals, flags: what
 #: `blank_point_detections` already erases from the search) set aside. CAUSE (Brahms p1, lane 2.589): a diminuendo printed against its
@@ -406,5 +406,5 @@ REACH_ISOLATED_WITHOUT_POINT_MARKS_ENV = "OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POI
 
 
 def reach_isolated_without_point_marks_enabled() -> bool:
-    """`OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS` (ROADMAP 2.589), default OFF; 1/true/yes/on enables."""
-    return os.environ.get(REACH_ISOLATED_WITHOUT_POINT_MARKS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS` (ROADMAP 2.589, landed 2026-12-18), default ON; 0/false/no/off/empty disables."""
+    return os.environ.get(REACH_ISOLATED_WITHOUT_POINT_MARKS_ENV, "1").strip().lower() not in ("0", "false", "no", "off", "")
