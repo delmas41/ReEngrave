@@ -364,3 +364,27 @@ the step-apart re-measure, its landing test.
   one, else the box.
 - ROUND 9 (open): which note an arc's end takes, from the heads' own ink -- as a dry run on every arc the ink-end rule moved, both
   ways, before anything is built. The five switches wait for note place's landing.
+
+## Round 9 (2026-12-19, Opus, `origin/lane-2.595-r9` = 05a51e997, nothing built): which note an arc's end takes, read from the ink -- no rule passes; four of the five wrong ends are the TRACED END itself
+- CAUSE (the lane's): the ink-end rule's wrong ends are wrong before any note is chosen. The tracer carries the curve on along a
+  staff line onto a staccato dot (p4 Violin 106) or the next head (Violin 104); a cup's end takes a note four spaces away in the
+  other voice (p9 Bassoon 251); in two the curve really stops in the gap between two notes (Cello 88, Violin II 101).
+- PROCESS LESSON: look at where a curve's ink really stops before deciding which note it takes.
+- POPULATION on his truth pages: 35 ends where the ink-end rule and today's box reach differ or one refuses; his answer reaches 21:
+  16 right, 5 wrong. Corrections to round 8: Brahms p1 Viola 18 is NOT this rule's error (its slur is right; the other was written
+  wrong before and now counts as an extra); Violin 101's moved end is right, its start is what is wrong. Control: 917 ends of arcs
+  he says right.
+- WHAT THE EYE USED (the lane's look): the curve comes down onto a head and stops over or under it; on the stem side it stops at the
+  beam's end over the second stem; it stops between two heads still falling toward the second; it stops at a head's shoulder with a
+  dot or the next note beyond; it stops over the natural printed before its note (Violin 90).
+- DRY RUN, raster only (head ink by `head_place_ink.column_profile` / `set_aside`): "over or under a head's ink" 13 right, 3 wrong
+  + 1 invented, and refuses 222 control ends (a tie's ends stand BESIDE its heads) -- fails. Nearest head ink, a quarter space clear:
+  10 right, 2 wrong -- fails. Half a space clear: 5 right, 0 wrong, but it would also bind 12 ends he has not answered and its
+  margin is tuned on these cases -- does not pass the gate. NOT BUILT.
+- ADJUDICATE cannot read the page raster (`head_place` runs only at GATHER): a head's ink edges would have to be filed at GATHER.
+- The Brahms sample with exactly the five switches: p4 unchanged, nothing right -> wrong (closes round 8's open point). Litolff p2's
+  three bar-48 ties join to page 3's first notes, which only the three-page read holds (`partner_page_not_in_record` in the sample).
+- CLOSED HERE (manager, by the 12-17 gate): `OMR_ARC_END_WHERE_ITS_INK_ENDS` stays OFF and out of the landing set; no further round
+  on it. TO THE LEDGER (2.601): the arc tracer runs on along a staff line past the curve's end (GATHER); a head's ink edges are not
+  filed. ONE QUESTION FOR SEAN: when a slur stops between two notes, or just past one, which note does it end on and what tells him.
+  The five switches still wait for note place's landing.
