@@ -1,0 +1,21 @@
+brahms pages [1]: runs not written today 49
+  both ends at written notes           witnessed=True  2
+  both, one by its stem (IDEA 2)       witnessed=True  6
+  edge piece                           witnessed=False 4
+  edge piece                           witnessed=True  16
+  no end at a written note             witnessed=False 1
+  no end at a written note             witnessed=True  2
+  one end only                         witnessed=False 5
+  one end only                         witnessed=True  13
+  drawable (both ends at written notes): 8; his truth there: {'none': 1, 'both': 5, 'tie': 2}
+  PITCH      settles 2 of 2 judged: right 2, wrong 0 (blue pitch in 0)
+  STEP       settles 0 of 2 judged: right 0, wrong 0 (blue pitch in 0)
+  file already writes an arc at the start note of a drawable one: 7
+    p1 ord 53 end_unbound                        truth=none  pitch=tie (blue) step=None dy=None file=tieslur
+    p1 ord 78 step_between                       truth=both  pitch=slur step=slur dy=0.4 file=tie
+    p1 ord 88 end_unbound                        truth=both  pitch=tie  step=None dy=None file=slur
+    p1 ord 101 end_unbound                        truth=tie   pitch=tie  step=None dy=None file=tie
+    p1 ord 113 end_unbound                        truth=both  pitch=tie  step=None dy=None file=tie
+    p1 ord 118 end_unbound                        truth=tie   pitch=tie  step=None dy=None file=
+    p1 ord 130 step_between                       truth=both  pitch=slur step=slur dy=0.43 file=tie
+    p1 ord 173 end_unbound                        truth=both  pitch=tie (blue) step=None dy=None file=tie

@@ -7116,7 +7116,12 @@ def _chord_note_own_ties(ev: Evidence, ctx: Dict[int, Dict[str, Any]], used: Lis
                 if en.get("head") and (en.get("outside_window") or en.get("via_stem_tip")):
                     refused = False          # its other end reached its note from afar: not a tie hanging at its chord
         slur = e.get("status") == PB.WRITTEN and e.get("kind") == "slur"
-        if not (refused or slur):
+        # ROADMAP 2.595 way 2 (a) (`OMR_ARC_TWO_AT_ONE_NOTE`, OFF): a written TIE bound to the very two notes another written tie on the OTHER side binds -- a cap and a
+        # cup on one note pair, the two ties of a two-note chord read onto one note -- is asked again with its twin (the arc away from its own note is re-bound)
+        dup_tie = (PB.two_at_one_note_enabled() and e.get("status") == PB.WRITTEN and e.get("kind") == "tie" and c.get("side") in ("above", "below")
+                   and any(o is not c and o["entry"].get("status") == PB.WRITTEN and o["entry"].get("kind") == "tie" and o.get("side") in ("above", "below")
+                           and o.get("side") != c.get("side") and bound(o) == bound(c) for o in ready.values()))
+        if not (refused or slur or dup_tie):
             continue
         me = view(c)
         got, twin = None, None
@@ -7126,6 +7131,8 @@ def _chord_note_own_ties(ev: Evidence, ctx: Dict[int, Dict[str, Any]], used: Lis
             tv = view(t)
             if slur and me["start"] != tv["start"] and me["stop"] != tv["stop"]:
                 continue          # a written slur is asked again only where it binds a note its twin binds
+            if dup_tie and not slur and not refused and (me["start"], me["stop"]) != (tv["start"], tv["stop"]):
+                continue          # 2.595 (a): only against the tie bound to the same two notes
             got = PB.chord_twin(me, tv)
             if got is not None:
                 twin = t
@@ -7169,6 +7176,59 @@ def _chord_note_own_ties(ev: Evidence, ctx: Dict[int, Dict[str, Any]], used: Lis
         e.update(status=PB.WRITTEN, kind="tie", start=b["start"], stop=b["stop"], relation=b.get("relation"), crosses_barline=b.get("crosses_barline"),
                  rule=b.get("rule"), left=b.get("left"), right=b.get("right"), was=was, chord_twin=twin["row"].id)
         used.extend(b.get("head_ids") or ())
+
+
+#: ROADMAP 2.595 way 2 (b): a slur over the same two notes as the tie under it ends over those notes -- each end of its ink within this many spaces (the page's own
+#: space) of the tie's end. Ours, from one case each side: Brahms p1 Bassoon bar 11 (left 0.6 sp: the same note; right 2.2 sp: Sean's slur goes one note on).
+#: NOT CONFIRMED beyond Brahms.
+STACKED_SAME_NOTES_SPACES = 1.0
+
+
+def _stacked_tie_and_slur(ctx: Dict[int, Dict[str, Any]]) -> None:
+    """ROADMAP 2.595 way 2 (b) (`OMR_ARC_TWO_AT_ONE_NOTE`, OFF; the rule is `page_arc_bind.ENV_TWO_AT_ONE_NOTE`'s block): two written TIES bound to the same two notes, on
+    the same side, whose INK runs apart all along their common stretch (blank paper wider than the thicker stroke between them: `stacked_apart`, on each run's own traced
+    points and thickness) are a tie and a slur over one pair of notes -- the nearer the notes stays the tie (page-facts, ROADMAP 2.75), the farther becomes a slur over
+    the same two notes. Read from the ink: which is nearer is the side of the gap (above: the lower curve is nearer). Two runs whose ink touches are left as they are
+    (one curve read twice is one arc); three or more on one pair are not this rule."""
+    from .. import page_arc_bind as PB
+    groups: Dict[Tuple[Any, Any, str], List[Dict[str, Any]]] = {}
+    for c in ctx.values():
+        e = c.get("entry")
+        if not e or e.get("status") != PB.WRITTEN or e.get("kind") != "tie" or c.get("side") not in ("above", "below") or not e.get("start") or not e.get("stop"):
+            continue
+        groups.setdefault((e["start"], e["stop"], c["side"]), []).append(c)
+    for (_st, _sp, side), cs in groups.items():
+        if len(cs) != 2:
+            continue
+        a, b = cs
+        da, db = a.get("run") or a["d"], b.get("run") or b["d"]          # the run's own traced points and stroke thickness
+        sp = float(da.get("space_page_px") or 0.0)
+        if sp <= 0 or not da.get("points") or not db.get("points"):
+            continue
+        thick = sp * max(float(da.get("thickness_spaces") or 0.0), float(db.get("thickness_spaces") or 0.0))
+        apart = PB.stacked_apart(da["points"], db["points"], max(thick, 1.0))
+        if apart is None:
+            continue
+        _gap, mean_b_minus_a = apart
+        # above the notes the nearer curve is the LOWER one (larger y); below, the upper one
+        b_lower = mean_b_minus_a > 0
+        outer = (a if b_lower else b) if side == "above" else (b if b_lower else a)
+        inner = b if outer is a else a
+        oe = outer["entry"]
+        po = sorted(float(p[0]) for p in (outer.get("run") or outer["d"])["points"])
+        pi = sorted(float(p[0]) for p in (inner.get("run") or inner["d"])["points"])
+        past = max(abs(po[0] - pi[0]), abs(po[-1] - pi[-1])) / sp
+        if past > STACKED_SAME_NOTES_SPACES:
+            # the farther arc's ink ends well past where the tie's ends (Brahms p1 Bassoon bar 11: 2.2 sp past, and Sean's slur runs one note further than the tie):
+            # it was bound short, to the tie's notes -- which notes it joins is not read. Kind and notes unread, MARKED on its first note; never written as a slur
+            # on the tie's notes and never merged silently into the tie (before, the file counted it as a second arc naming the tie's pair)
+            for k in ("rule", "relation", "closest"):
+                oe.pop(k, None)
+            oe.update(status=PB.ABSTAINED, why="stacked_outer_ends_past_the_tie", was="tie", kind_unread=True, stacked_over=inner["row"].id,
+                      stacked_past_spaces=round(past, 3))
+            continue
+        oe.update(kind="slur", was="tie", rule="stacked_outer_is_slur", stacked_over=inner["row"].id,
+                  stacked_gap_spaces=round(_gap / sp, 3))
 
 
 @decision(
@@ -7322,7 +7382,7 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
             entry.update(home=home, home_from="arc_side_after_far_side", witnesses=ws_own)
         entry["left"], entry["right"] = b.get("left"), b.get("right")
         if twin_on:
-            twin_ctx.setdefault(i, {}).update(entry=entry, d=d, home=home, row=r, binder=binder, side=b.get("side"), b=b)
+            twin_ctx.setdefault(i, {}).update(entry=entry, d=d, home=home, row=r, binder=binder, side=b.get("side"), b=b, run=dt)          # run: the traced ink (2.595)
         used.append(r.id)
         if disagree and b.get("kind") in ("tie", "slur") and any(float((b[s_] or {}).get("distance_spaces") or 0.0) > PB.END_REACH_SPACES for s_ in ("left", "right")):
             # arcs-r2 fix 4 (the staff is where the INK lies): the run's own staff (nearest its middle) and the witnessing box's owner disagree AND the owner's heads stand farther than the ink's reach
@@ -7403,6 +7463,8 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
                                           if b.get(k) is not None}
     if twin_on:
         _chord_note_own_ties(ev, twin_ctx, used)
+        if PB.two_at_one_note_enabled():
+            _stacked_tie_and_slur(twin_ctx)          # ROADMAP 2.595 way 2 (b): after every arc is bound, the chord's own ties included
     n_w = sum(1 for e in out if e["status"] == PB.WRITTEN)
     n_a = sum(1 for e in out if e["status"] == PB.ABSTAINED)
     if not any(e["witnesses"] or e.get("unwitnessed") for e in out):

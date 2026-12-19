@@ -1,0 +1,3 @@
+Mozart 40 (Baerenreiter) pp 0-1, all OFF vs all ON, sliced with lane_report page_of + judged.iter_array; one arc changed:
+glyph/1/1/5/4/2 G5 -> glyph/1/1/5/4/1 F5: nothing written -> dashed red unread slur + words (OMR_ARC_UNREAD_KIND_DRAWN; run obs:044114 abstained step_between, kind unread)
+no other tie/slur in the file changed; on these pages the binder asks: end_far_beyond_head 3, continues_in_another_curve 2, two_columns_at_end 1, none bound by the where rule

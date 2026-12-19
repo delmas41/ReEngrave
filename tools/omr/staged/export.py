@@ -4150,22 +4150,67 @@ def _arc_reading(rec: Record) -> Dict[str, Any]:
             n = 0
             for key in list(ties["pairs"]):
                 if any(a in plan["replaced"] for a in ties["pairs"][key]):
+                    if _slur_over_this_tie_only(plan, key, ties["pairs"][key]):
+                        counts.append(("tie_kept_under_its_slur", 1))
+                        continue
                     del ties["pairs"][key]
                     n += 1
             counts.append(("page_arc_tie_pairs_replaced", n))
             counts.append(("old_tie_pairing_retired", _retire_old_tie_pairs(ties)))
         n = 0
+        n_merged = 0
         for r_ in plan["written"]:
             if r_["kind"] == "slur":
                 slurs["page_arc/%s" % r_["row"]] = {"start": str(r_["start"]), "stop": str(r_["stop"]), "pieces": 1}
+                if _page_arc_bind.stem_to_stem_marked_enabled() and _page_arc_bind.touches_only_stems(r_):
+                    # ROADMAP 2.595 r7 (`OMR_ARC_STEM_TO_STEM_MARKED`): a stroke that touches no head, only two stems (a beam, a hairpin's leg) -- drawn with
+                    # its kind unread, never plain
+                    slurs["page_arc/%s" % r_["row"]].update(unread_kind=True, unread_words=True)
+                    counts.append(("page_arc_stem_to_stem_drawn_unread", 1))
             elif ties is None:
                 n += 1                    # a record with no `Q.TIE_PAIR` verdict pairs ties the old way: not ours to add to
             else:
                 key = (str(r_["start"]), str(r_["stop"]))
+                if key in pa_ties:
+                    # ROADMAP 2.595 r3 (map entry 1): a SECOND written page-ink run on the same two notes -- two printed arcs (a chord's two ties on a unison head,
+                    # a tie and a slur) or one curve traced twice -- merged into one tie. Counted always; with `OMR_ARC_TWO_RUNS_ONE_PAIR_MARKED` its first note says
+                    # `arc: tie or slur unread` (never silent; which it is, is not read here)
+                    ties.setdefault("merged_runs", {})[key] = ties.get("merged_runs", {}).get(key, 1) + 1
+                    n_merged += 1
                 ties["pairs"].setdefault(key, []).extend(r_["witnesses"])
                 pa_ties[key] = str(r_["row"])
         counts.append(("page_arc_tie_no_record_pairing", n))
+        counts.append(("page_arc_two_runs_one_note_pair", n_merged))
+        if _page_arc_bind.unread_kind_drawn_enabled():
+            # ROADMAP 2.595 r3 (`OMR_ARC_UNREAD_KIND_DRAWN`): a run bound at both ends whose kind is unread is drawn as an arc with its kind open (dashed, unread
+            # red: `_dashed_unread_slurs`); its first note keeps the words `arc: tie or slur unread` (2.343). Only where both ends are bound notes.
+            n = 0
+            for r_ in plan["runs"]:
+                if r_.get("kind_unread") and r_.get("start") and r_.get("stop") and r_.get("row") is not None and str(r_["start"]) != str(r_["stop"]):
+                    slurs["page_arc/%s" % r_["row"]] = {"start": str(r_["start"]), "stop": str(r_["stop"]), "pieces": 1, "unread_kind": True}
+                    n += 1
+            counts.append(("page_arc_kind_unread_runs_to_draw", n))
     return {"plan": plan, "record_ties": record_ties, "ties": ties, "pa_ties": pa_ties, "slurs": slurs, "counts": counts}
+
+
+def _slur_over_this_tie_only(plan: Dict[str, Any], key: Tuple[str, str], boxes: Sequence[str]) -> bool:
+    """ROADMAP 2.595 r5 (`OMR_ARC_END_WHERE_ITS_INK_ENDS`). THE RULE (page-facts: of stacked arcs the nearer is the tie; Sean 2026-12-17: "it is very common
+    for there to be ties and slurs together"): a tie box that lies under the ink of a written SLUR which starts at the tie's first note and ends at another note
+    (one bound where its ink ends, `ink_ends_in_column`) is the tie under that slur, not the slur's own ink: the record's tie stays. NEVER: a run that joins the
+    tie's own two notes (the same curve); a run bound any other way (2.305 r3's replacement stands). Evidence: Brahms p1 Viola 17-18 (his tie F3~F3 and his
+    slur F3 -> D4 from one note; the slur's run claimed the tie's box and the tie was lost)."""
+    if not _page_arc_bind.where_ink_ends_enabled():
+        return False
+    rs = [r for r in plan.get("runs") or () if r.get("status") == _page_arc_bind.WRITTEN and any(str(w) in set(map(str, boxes)) for w in r.get("witnesses") or ())]
+    if not rs:
+        return False
+    for r in rs:
+        ends = (r.get("left") or {}, r.get("right") or {})
+        if r.get("kind") != "slur" or not any(e.get("ink_ends_in_column") for e in ends):
+            return False
+        if str(r.get("start")) != key[0] or str(r.get("stop")) == key[1]:
+            return False
+    return True
 
 
 def _kind_unread_same_pitch_runs(rec: Record, detail: Dict[str, Any]) -> Dict[str, Any]:
@@ -4992,6 +5037,11 @@ def _record_tie_spans(measures: Sequence[Dict[str, Any]],
             continue
         ties["consumed"].add(orig)
         (sm, first), (tm, last) = index[start], index[stop]
+        if orig in (ties.get("merged_runs") or {}) and _page_arc_bind.two_runs_one_pair_marked_enabled() \
+                and ARC_KIND_UNREAD_WORD not in (first.get("unread_arc_words") or ()):
+            first.setdefault("unread_arc_words", []).append(ARC_KIND_UNREAD_WORD)          # ROADMAP 2.595 r3: the second arc on this pair, MARKED
+            if counters is not None:
+                counters["tie_pair_second_run_marked"] = counters.get("tie_pair_second_run_marked", 0) + 1
         if first is last:
             dropped["tie_pair_names_one_note"] += 1
             continue
@@ -5269,6 +5319,11 @@ def _page_bound_slur_spans(measures, bound: Dict[str, Dict[str, Any]], voice_of:
             (sm, xa, first), (tm, xz, last) = (tm, xz, last), (sm, xa, first)
         out.append(((sm, xa), (tm, xz), first, last))
         counters["slur_spans_from_page_binding"] += 1
+        if c.get("unread_kind"):
+            first.setdefault("unread_kind_arc_to", []).append(id(last))          # ROADMAP 2.595 r3: numbered in `_pair_arcs`, drawn dashed red
+            counters["arc_kind_unread_drawn"] += 1
+            if c.get("unread_words") and ARC_KIND_UNREAD_WORD not in (first.get("unread_arc_words") or ()):
+                first.setdefault("unread_arc_words", []).append(ARC_KIND_UNREAD_WORD)          # ROADMAP 2.595 r7: its words beside it
     return out
 
 
@@ -5376,6 +5431,14 @@ def _across_system_spans(rec: Record, part: Sequence[StaffRun], measures, breaks
         ls = left.get(r + 1) or []
         if not ls:
             counters["arc_across_systems_no_pickup"] += len(rs)
+            if _page_arc_bind.edge_to_next_first_note_enabled():
+                # ROADMAP 2.595 r4 (`OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE`, default OFF): no pickup piece traced -- the leaving piece ends at the first note
+                for c, ma in rs:
+                    _x_slur, _x_tie = _edge_to_next_first_note(c, ma, r, index, voice_of, taken, positions, measures, first_m, last_m, counters)
+                    if _x_slur is not None:
+                        slurs.append(_x_slur)
+                    if _x_tie is not None:
+                        ties.append(_x_tie)
             continue
         if len(rs) == 1 and len(ls) == 1:
             pairs_ = [(rs[0], ls[0])]
@@ -5395,7 +5458,87 @@ def _across_system_spans(rec: Record, part: Sequence[StaffRun], measures, breaks
                 slurs.append(_x_slur)
             if _x_tie is not None:
                 ties.append(_x_tie)
+        if _page_arc_bind.edge_to_next_first_note_enabled():
+            # ROADMAP 2.595 r4: a leaving piece no pickup piece was paired with (the traced pickups belong to its neighbours) ends at its first note too
+            paired = {id(a) for (a, _ma), _b in pairs_}
+            for c, ma in rs:
+                if id(c) in paired:
+                    continue
+                _x_slur, _x_tie = _edge_to_next_first_note(c, ma, r, index, voice_of, taken, positions, measures, first_m, last_m, counters)
+                if _x_slur is not None:
+                    slurs.append(_x_slur)
+                if _x_tie is not None:
+                    ties.append(_x_tie)
     return slurs, ties
+
+
+#: ROADMAP 2.595 r4: heads of one chord stand within this many spaces of each other across (a second's head beside its neighbour, ~1.4 sp on Litolff
+#: Horns 48); OURS, not a convention
+EDGE_CHORD_SPACES = 1.8
+
+
+def _edge_to_next_first_note(c, ma, r, index, voice_of, taken, positions, measures, first_m, last_m, counters) -> Tuple[Optional[tuple], Optional[tuple]]:
+    """ROADMAP 2.595 r4 (`OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE`; `page_arc_bind.edge_to_first_note` decides): a right-edge piece `c` with no pickup piece on
+    the next run of its part ends at that run's first note of its voice. `(slur_span, None)` -- the arc drawn with its kind unread (dashed, the words) --
+    `(None, tie_span)`, or `(None, None)` with the refusal counted (`edge_to_first_note_<why>`). Every value: the notes are the record's written heads
+    (their boxes name them), their places the place reader's (`positions`, read from the head's ink), the part the instrument."""
+    def cnt(why):
+        counters["edge_to_first_note_" + why] += 1
+        return None, None
+    if (r + 1) not in first_m:
+        return cnt("no_next_system")
+    first = index[c["head"]][1]
+    xa = _head_x_centre(first)
+    sp = float(c.get("sp") or 0.0)
+    if xa is None or sp <= 0:
+        return cnt("head_x_unknown")
+    v = voice_of.get(id(first), 0)
+    heads = lambda rr: [(m, d) for m in range(first_m[rr], last_m[rr] + 1) for d in (measures[m]["detections"] or ())          # noqa: E731
+                        if d.get("category") == "notehead" and not d.get("unison_twin") and _head_x_centre(d) is not None]
+    mine = [(m, d) for m, d in heads(r) if voice_of.get(id(d), 0) == v]
+    # a chord's heads stand within one head's width of each other (a second sits beside its neighbour): EDGE_CHORD_SPACES
+    if any(_head_x_centre(d) > xa + EDGE_CHORD_SPACES * sp for _m, d in mine):
+        return cnt("not_the_last_note")          # NEVER: an arc that ends at a note inside its system
+    leave_chord = [d for _m, d in mine if abs(_head_x_centre(d) - xa) <= EDGE_CHORD_SPACES * sp]
+    nxt = [(m, d) for m, d in heads(r + 1) if voice_of.get(id(d), 0) == v] or [(m, d) for m, d in heads(r + 1) if voice_of.get(id(d), 0) == 0]
+    if not nxt:
+        return cnt("no_first_note")
+    x0 = min(_head_x_centre(d) for _m, d in nxt)
+    mb = min(m for m, d in nxt if _head_x_centre(d) - x0 <= EDGE_CHORD_SPACES * sp)
+    if mb != first_m[r + 1]:
+        return cnt("first_note_not_in_first_bar")          # NEVER: the next system's first bar holds no note of the voice
+    if any(str(d.get("category") or "").startswith("rest") and (_head_x_centre(d) or 1e9) < x0 for d in (measures[mb]["detections"] or ())):
+        return cnt("rest_before_first_note")
+    next_chord = [d for _m, d in nxt if _head_x_centre(d) - x0 <= EDGE_CHORD_SPACES * sp]
+    try:
+        pa_, sa_ = (int(v_) for v_ in str(first.get("glyph")).split("/")[1:3])
+        pb_, sb_ = (int(v_) for v_ in str(next_chord[0].get("glyph")).split("/")[1:3])
+    except (TypeError, ValueError):
+        return cnt("place_unknown")
+    if not ((pb_ == pa_ and sb_ == sa_ + 1) or (pb_ == pa_ + 1 and sb_ == 0)):
+        return cnt("partner_page_not_in_record")
+    item = lambda d: {"key": str(d.get("glyph")), "pos": positions.get(str(d.get("glyph"))), "pitch": d.get("pitch")}          # noqa: E731
+    dec = _page_arc_bind.edge_to_first_note(item(first), [item(d) for d in leave_chord], [item(d) for d in next_chord])
+    if "refused" in dec:
+        return cnt(dec["refused"])
+    last = next(d for d in next_chord if str(d.get("glyph")) == dec["to"])
+    if id(first) in taken or id(last) in taken:
+        return cnt("end_already_spanned")
+    if not _slur_in_one_voice(voice_of, first, last):
+        return cnt("two_voices")
+    taken.add(id(first)); taken.add(id(last))
+    span = ((ma, xa), (mb, _head_x_centre(last)), first, last)
+    if dec["kind"] == "tie":
+        counters["edge_to_first_note_tie"] += 1
+        counters["tie_spans_across_systems"] += 1
+        return None, span
+    # two pitches: one arc whose kind is unread -- drawn dashed in the unread red (numbered in `_pair_arcs`), the words on its first note
+    first.setdefault("unread_kind_arc_to", []).append(id(last))
+    if ARC_KIND_UNREAD_WORD not in (first.get("unread_arc_words") or ()):
+        first.setdefault("unread_arc_words", []).append(ARC_KIND_UNREAD_WORD)
+    counters["edge_to_first_note_unread_kind_drawn"] += 1
+    counters["slur_spans_across_systems"] += 1
+    return span, None
 
 
 def _join_one_pair(a, ma, b, mb, r, index, voice_of, taken, positions, measures, first_m, last_m, counters) -> Tuple[Optional[tuple], Optional[tuple]]:
@@ -5524,6 +5667,27 @@ def _hold_arcs_on_guessed_step_heads(spans: Sequence[tuple], step_heads: set, ki
     return kept
 
 
+def _mark_slur_over_its_own_tie(slurs: Sequence[Tuple[int, Any, Any, Any]], ties: Sequence[Tuple[Any, Any]], counters: Dict[str, int]) -> None:
+    """ROADMAP 2.595 r5 (`OMR_ARC_UNREAD_KIND_DRAWN`). THE RULE (page-facts: "of stacked arcs the nearer is the tie"; a slur over a tie STARTS where the tie
+    starts): a written slur that ENDS at the note a written tie ends at, where the slur begins at the same pitch earlier than the tie does -- the slur
+    stands over a tie it does not start with, on one held pitch -- is the chain of ties read as one curve (Litolff p3 Horns 62-64: his ties 62~63~64,
+    one traced curve through the bar-63 head, written a slur 62->64). We cannot tell it from a portato slur over repeated notes, so it is drawn dashed,
+    unread red, never plain. NEVER: a slur that starts with the tie (his slur over a tie, Brahms p1); different pitches at its two ends; a tie that is not
+    written. The pitches are the written notes'."""
+    into = {id(b): a for a, b in ties}
+    for number, first, last, _a in slurs:
+        a = into.get(id(last))
+        if a is None or a is first or not first.get("pitch") or first.get("pitch") != last.get("pitch") or a.get("pitch") != last.get("pitch"):
+            continue
+        if number in (first.get("unread_slur_numbers") or ()):
+            continue
+        first.setdefault("unread_slur_numbers", []).append(number)
+        last.setdefault("unread_slur_stop_numbers", []).append(number)
+        if ARC_KIND_UNREAD_WORD not in (first.get("unread_arc_words") or ()):
+            first.setdefault("unread_arc_words", []).append(ARC_KIND_UNREAD_WORD)
+        counters["slur_over_its_own_tie_drawn_unread"] = counters.get("slur_over_its_own_tie_drawn_unread", 0) + 1
+
+
 def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
                counters: Dict[str, int],
                tie_report: Optional[Dict[str, Any]] = None
@@ -5649,6 +5813,8 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
             if x_ties and "tie" not in by_kind:
                 by_kind["tie"] = [[] for _ in measures]
         n_spans = 0
+        part_slurs: List[Tuple[int, Any, Any, Any]] = []          # ROADMAP 2.595 r5: (number, first, last, start measure) of this part's slurs
+        part_ties: List[Tuple[Any, Any]] = []
         for kind, pools in by_kind.items():
             if kind == "tie" and record_ties is not None:
                 # ⚠️ ROADMAP 3.2b. The record's pairs, not the tie POOL's
@@ -5702,6 +5868,7 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
                     counters["tie_chains_marked"] += 1
                     if n > 2:
                         counters["tie_chains_over_two_notes"] += 1
+                part_ties.extend((sp[2], sp[3]) for sp in spans)
                 for (_a, _b, first, last) in spans:
                     # ⚠️ A TIE IS NOT NUMBERED. MusicXML `<tie>`/`<tied>` join
                     # the two notes they name and carry no `number=`, so there
@@ -5724,7 +5891,13 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
             for number, (_a, _b, first, last) in numbered:
                 first.setdefault("slur_states", []).append((number, "start"))
                 last.setdefault("slur_states", []).append((number, "stop"))
+                if id(last) in (first.get("unread_kind_arc_to") or ()):
+                    first.setdefault("unread_slur_numbers", []).append(number)          # ROADMAP 2.595 r3: this number's slur is drawn dashed, unread red
+                    last.setdefault("unread_slur_stop_numbers", []).append(number)
+                part_slurs.append((number, first, last, _a))
                 counters["slur_spans_marked"] += 1
+        if part_slurs and part_ties and _page_arc_bind.unread_kind_drawn_enabled():
+            _mark_slur_over_its_own_tie(part_slurs, part_ties, counters)
         # ⚠️ A merged arc that binds fewer than two noteheads of one voice is
         # REFUSED by `_paired_spans` -- one end leaves an unpaired
         # `<slur type="start">` and an INVALID file. On a scan the usual cause
@@ -9059,6 +9232,30 @@ UNREAD_MARK_HOLDS_OUT = False
 #: (`report["unread_bar_marks"]`).
 UNREAD_BAR_MARK_COLOR = "#D00000"
 
+
+def unread_slur_numbers(ev: Optional[Dict[str, Any]], field: str = "unread_slur_numbers") -> List[int]:
+    """ROADMAP 2.595 r3: the slur numbers an event starts (`field` "unread_slur_stop_numbers": stops) that are arcs with their kind unread
+    (`OMR_ARC_UNREAD_KIND_DRAWN`; set in `_pair_arcs` on the head)."""
+    if not ev:
+        return []
+    nums = list(ev.get(field) or ())
+    for h in ev.get("noteheads") or ():
+        nums += [k for k in (h.get(field) or ()) if k not in nums]
+    return nums
+
+
+def _dashed_unread_slurs(ev: Optional[Dict[str, Any]], xml: str) -> str:
+    """ROADMAP 2.595 r3 (`OMR_ARC_UNREAD_KIND_DRAWN`): a slur START on this note whose kind is unread is written dashed, in the unread red -- the MusicXML twin of
+    LilyPond's `\\slurDashed` in that colour. The legacy note writer is called unchanged; only its `<slur ... type="start"/>` for those numbers is retouched. No other
+    note's text changes (a file with no such arc is byte-identical)."""
+    for num in unread_slur_numbers(ev):
+        xml = xml.replace('<slur number="%d" type="start"/>' % num,
+                          '<slur number="%d" type="start" line-type="dashed" color="%s"/>' % (num, UNREAD_BAR_MARK_COLOR))
+    for num in unread_slur_numbers(ev, "unread_slur_stop_numbers"):
+        xml = xml.replace('<slur number="%d" type="stop"/>' % num,
+                          '<slur number="%d" type="stop" line-type="dashed" color="%s"/>' % (num, UNREAD_BAR_MARK_COLOR))
+    return xml
+
 #: The eventless branch (`_part_xml`'s `elif not events:`) has no refusal
 #: name of its own -- nothing was ever DECIDED there to refuse, which is
 #: exactly why it is the "unread" case rather than a "held" one. A TACET
@@ -11143,7 +11340,7 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
                 beats = float(ev["duration_beats"])
                 _lily, xml_type, _chord_dots = _legacy._duration_to_lily_xml(_reprint[0], int(ev.get("dots") or 0))
                 counters["string_chord_notes_reprinted"] += 1
-            out.append((_with_filled_notehead if (_reprint is not None and _reprint[1]) else (lambda x: x))(mark_guessed_note_xml(_legacy._mxl_note(
+            out.append((_with_filled_notehead if (_reprint is not None and _reprint[1]) else (lambda x: x))(_dashed_unread_slurs(ev if n == 0 else None, mark_guessed_note_xml(_legacy._mxl_note(
                 head["pitch"], "", xml_type, dots, beats, divisions,
                 is_chord=(n > 0), is_rest=False, indent="      ",
                 voice=voice,
@@ -11198,7 +11395,7 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
                 # altered still passes NOTHING here, and a note this glyph
                 # carried to in the bar passes nothing either.
                 accidental=head.get("printed_accidental"),
-                ), head.get("guess"))))
+                ), head.get("guess")))))
             counters["notes"] += 1
             if head.get("unison_twin") and not doubled:
                 # ROADMAP 2.175: the second voice of a head with a stem each way; subtracted in `to_musicxml`'s balance

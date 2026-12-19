@@ -129,6 +129,180 @@ TWIN_REACH_SPACES = 0.25
 CHORD_DX_WIDTHS = 1.5
 
 
+#: ROADMAP 2.595 way 2 (Sean 2026-12-16: "it is very common for there to be ties and slurs together"; page-facts: of two stacked arcs the nearer is the tie, ROADMAP
+#: 2.75), default OFF: two arcs whose ink is read apart and that are bound to the SAME two notes are two arcs, never one. (a) On the two sides of a two-note chord
+#: (a cap and a cup): each note its own tie -- the arc on the side away from its note is re-bound with its twin (`chord_twin`, the 2.474 rule, unchanged).
+#: (b) On one side, one over the other with blank paper between them: the nearer the notes is the tie, the farther a slur over the same two notes.
+#: NEVER: one curve read twice (two runs whose ink touches anywhere along their common stretch stay as they are); a third arc (three and more: unchanged).
+ENV_TWO_AT_ONE_NOTE = "OMR_ARC_TWO_AT_ONE_NOTE"
+
+
+def two_at_one_note_enabled() -> bool:
+    """`OMR_ARC_TWO_AT_ONE_NOTE` (ROADMAP 2.595 way 2), default OFF: on only for 1/true/yes/on."""
+    return os.environ.get(ENV_TWO_AT_ONE_NOTE, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def stacked_apart(a_pts: Sequence[Sequence[float]], b_pts: Sequence[Sequence[float]], thick_px: float) -> Optional[Tuple[float, float]]:
+    """Two traced curves' own ink points (page px, `(x, y, ...)`): over their common stretch of x, the gap between them at each column both cover (interpolated on
+    each curve's own points). Returns `(smallest gap, signed mean of b minus a)` where every gap exceeds `thick_px` (blank paper between the two strokes, all
+    along), else None: the two touch somewhere -- one curve, or two that cross -- and nothing is told apart."""
+    def interp(pts, x):
+        for (x0, y0, *_r0), (x1, y1, *_r1) in zip(pts, pts[1:]):
+            if x0 <= x <= x1:
+                return y0 if x1 == x0 else y0 + (y1 - y0) * (x - x0) / (x1 - x0)
+        return None
+    a = sorted((float(p[0]), float(p[1])) for p in a_pts)
+    b = sorted((float(p[0]), float(p[1])) for p in b_pts)
+    if len(a) < 2 or len(b) < 2:
+        return None
+    lo, hi = max(a[0][0], b[0][0]), min(a[-1][0], b[-1][0])
+    if hi - lo < 2.0:
+        return None
+    xs = [lo + (hi - lo) * k / 8.0 for k in range(9)]
+    diffs = []
+    for x in xs:
+        ya, yb = interp(a, x), interp(b, x)
+        if ya is None or yb is None:
+            return None
+        diffs.append(yb - ya)
+    if not (all(d_ > thick_px for d_ in diffs) or all(d_ < -thick_px for d_ in diffs)):
+        return None
+    return min(abs(d_) for d_ in diffs), sum(diffs) / len(diffs)
+
+
+#: ROADMAP 2.595 r3 (page-facts: "an arc ends at the notes standing where its ink ends"; Sean 2026-12-16: a tie and a slur very often stand together), default OFF:
+#: an end the binder refused only because OTHER marks stand near it -- another curve begins there (a chain of ties, a tie inside a slur), head-like ink nobody
+#: read, two notes about equally near, the head far from the end's core -- binds to the note its own ink runs into: the traced end, followed on through the
+#: claimed head, stands inside exactly one usable head of the staff. NEVER: an end whose ink stops on blank paper or at another curve (inside no head stays open);
+#: an end inside two heads (no choice); the system's edge; both ends of one curve on one head.
+ENV_WHERE_INK_ENDS = "OMR_ARC_END_WHERE_ITS_INK_ENDS"
+#: ROADMAP 2.595 r4: the other end counts as sure when its second-nearest note stands at least this much farther (OURS, one case: Oboes 49 -0.076)
+WHERE_OTHER_END_SURE_SPACES = 0.25
+def other_end_unsure(o: Dict[str, Any]) -> bool:
+    """ROADMAP 2.595 r4: the other end of a curve is unsure -- bound to a note whose second-nearest stands within `WHERE_OTHER_END_SURE_SPACES` of it
+    (two chord members equally near), and neither the side-and-height rule nor the ink's own end chose it."""
+    m = (o.get("second") or {}).get("margin_spaces")
+    return bool(o.get("head")) and not o.get("by_height") and not o.get("where_ink_ends") and m is not None and float(m) < WHERE_OTHER_END_SURE_SPACES
+
+
+WHERE_INK_ENDS_ASKS = ("continues_in_another_curve", "unread_ink_at_end", "two_columns_at_end", "end_far_beyond_head")
+
+
+def where_ink_ends_enabled() -> bool:
+    """`OMR_ARC_END_WHERE_ITS_INK_ENDS` (ROADMAP 2.595 r3), default OFF: on only for 1/true/yes/on."""
+    return os.environ.get(ENV_WHERE_INK_ENDS, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+#: ROADMAP 2.595 r3 (Sean's idea 1, 2026-12-16; he approves the look before it is a default), default OFF: an arc bound at both ends to written notes whose kind
+#: is not read (`kind_unread`) is DRAWN -- a slur with its kind left open: dashed, in the unread red (`export.UNREAD_BAR_MARK_COLOR`), beside the words
+#: `arc: tie or slur unread` -- never plain, never where an end is open (the red words alone stay), and its kind is never read off any head.
+ENV_UNREAD_KIND_DRAWN = "OMR_ARC_UNREAD_KIND_DRAWN"
+
+
+def unread_kind_drawn_enabled() -> bool:
+    """`OMR_ARC_UNREAD_KIND_DRAWN` (ROADMAP 2.595 r3), default OFF: on only for 1/true/yes/on."""
+    return os.environ.get(ENV_UNREAD_KIND_DRAWN, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+#: ROADMAP 2.595 r3 (map entry 1, mark only), default OFF: two written page-ink runs bound to the same two notes are never merged into one tie in silence --
+#: the pair's first note says `arc: tie or slur unread`.
+ENV_TWO_RUNS_ONE_PAIR_MARKED = "OMR_ARC_TWO_RUNS_ONE_PAIR_MARKED"
+
+
+def two_runs_one_pair_marked_enabled() -> bool:
+    """`OMR_ARC_TWO_RUNS_ONE_PAIR_MARKED` (ROADMAP 2.595 r3), default OFF: on only for 1/true/yes/on."""
+    return os.environ.get(ENV_TWO_RUNS_ONE_PAIR_MARKED, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+#: ROADMAP 2.595 r7 (group c, mark only), default OFF: A STROKE THAT TOUCHES NO HEAD, ONLY TWO STEMS, IS NOT READ AS A SLUR. A page-ink run no detector box
+#: witnesses, written with BOTH ends bound only by reaching a stem's ink after the end stood far beyond its note (`by_ink` "stem", `was`
+#: end_far_beyond_head) -- a curve that comes near no notehead at either end and meets the notes only along their stems, as a beam or a hairpin's leg
+#: does -- is drawn as an arc whose kind is unread (dashed, unread red, the words `arc: tie or slur unread`), never plain. NEVER: a run a detector box
+#: witnesses (a second reader saw an arc there); a run with an end bound at its head (by distance, height or the ink's own end); a tie run (none on his
+#: three pages; not handled). Measured (r7, his pages, all switches ON): 2 written runs carry it, both his "none" (Brahms p1 Flute 18 = the beam under
+#: the eighths, Viola 8 = the crescendo hairpin's leg); 0 of his right arcs; 0 runs off his bars.
+ENV_STEM_TO_STEM_MARKED = "OMR_ARC_STEM_TO_STEM_MARKED"
+
+
+def stem_to_stem_marked_enabled() -> bool:
+    """`OMR_ARC_STEM_TO_STEM_MARKED` (ROADMAP 2.595 r7), default OFF: on only for 1/true/yes/on."""
+    return os.environ.get(ENV_STEM_TO_STEM_MARKED, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def touches_only_stems(run: Dict[str, Any]) -> bool:
+    """ROADMAP 2.595 r7 (`OMR_ARC_STEM_TO_STEM_MARKED`): the run is unwitnessed by any detector box and BOTH its ends were bound by reaching a stem's ink
+    after standing far beyond their notes (see `ENV_STEM_TO_STEM_MARKED`). The ends are ink (the tracer's end, the stem's ink reached); the witness is
+    the detector's box list (a box says only that a reader saw an arc there)."""
+    if run.get("witnesses"):
+        return False
+    for s_ in ("left", "right"):
+        e = run.get(s_) or {}
+        if not e.get("head") or e.get("reached") != "stem" or e.get("was") != "end_far_beyond_head":
+            return False
+    return True
+
+
+# ── ROADMAP 2.595 r4 group 1: AN ARC THAT RUNS OFF A SYSTEM ENDS AT THE FIRST NOTE OF ITS STAFF ON THE NEXT ──────────────────────────────────────────
+#
+# Page fact (docs/page-facts.md, arcs across a break): an arc that runs off one system is ONE arc in two pieces; the second picks up before the first
+# note of the same instrument's staff on the next system. The pickup piece is often printed and not traced (2.422, 2.493): EXPORT's join then finds
+# `no_pickup` and writes nothing. This rule: the leaving piece, bound to its system's LAST note of its voice, ends at the FIRST note of the same voice
+# of the same part on the next system (a chord member by its rank by height). Both notes one pitch at one staff place: a TIE, written plain. Two
+# pitches: on Sean's three pages every such case was his TIE with one of the two notes read at the wrong pitch (r4 measure: 0 right of 4 as a slur),
+# so it is drawn as an arc whose kind is unread (dashed, unread red, the words) -- never a plain slur and never a guessed tie.
+# NEVER: an arc that ends at a note inside its system (not the system's last note of its voice); a staff of another instrument (the part decides);
+# a next system whose first bar has no note of the voice, or a rest before it; a chord member the heights do not name.
+ENV_EDGE_TO_NEXT_FIRST_NOTE = "OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE"
+
+
+def edge_to_next_first_note_enabled() -> bool:
+    """`OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE` (ROADMAP 2.595 r4), default OFF: on only for 1/true/yes/on."""
+    return os.environ.get(ENV_EDGE_TO_NEXT_FIRST_NOTE, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def edge_to_first_note(leave: Dict[str, Any], leave_chord: Sequence[Dict[str, Any]], next_chord: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """ROADMAP 2.595 r4 (the rule above): which first note of the next system a leaving arc ends at, and its kind. Each note is
+    `{"key", "pos", "pitch"}` (`pos`: the head's rounded staff place, read from its ink by the place reader; `pitch`: the written pitch).
+    `leave_chord`: the notes of the leaving note's chord (itself included); `next_chord`: the first notes of the same voice on the next system.
+    Returns `{"to": key, "kind": "tie"}` (one pitch at one place), `{"to": key, "kind": "unread"}` (two pitches: drawn, its kind unread) or
+    `{"refused": why}`."""
+    if not next_chord:
+        return {"refused": "no_first_note"}
+    if any(n.get("pos") is None for n in list(leave_chord) + list(next_chord)):
+        return {"refused": "place_unread"}
+    a = sorted(leave_chord, key=lambda n: (-float(n["pos"]), str(n["key"])))
+    b = sorted(next_chord, key=lambda n: (-float(n["pos"]), str(n["key"])))
+    keys = [str(n["key"]) for n in a]
+    if str(leave["key"]) not in keys:
+        return {"refused": "not_in_its_chord"}
+    if len(a) == len(b):
+        tgt = b[keys.index(str(leave["key"]))]
+    elif len(b) == 1:
+        tgt = b[0]
+    else:
+        same = [n for n in b if n.get("pitch") and n.get("pitch") == leave.get("pitch") and n["pos"] == leave["pos"]]
+        if len(same) != 1:
+            return {"refused": "chord_member_by_height_unclear"}
+        tgt = same[0]
+    one = tgt["pos"] == leave["pos"] and _one_pitch_across_a_break(leave.get("pitch"), tgt.get("pitch"))
+    return {"to": tgt["key"], "kind": "tie" if one else "unread"}
+
+
+def _one_pitch_across_a_break(a: Optional[str], b: Optional[str]) -> bool:
+    """Two heads at one staff place are one pitch across a system break when their pitches agree, or when one carries no accidental of its own and
+    the other a flat or sharp: the accidental printed again at the start of the new system (Brahms p1 Clarinet 10 -> 11, Sean: Eb4 tied; read 'E4'
+    under the key, 'Eb4' with its reprinted flat). A natural on either is never this (OURS: one real case)."""
+    if not a or not b:
+        return False
+    if a == b:
+        return True
+    la, lb = a[0] + a[-1], b[0] + b[-1]
+    acc_a, acc_b = a[1:-1], b[1:-1]
+    if la != lb or "n" in acc_a or "n" in acc_b:
+        return False
+    return (acc_a == "") != (acc_b == "")
+
+
 def chord_note_own_tie_enabled() -> bool:
     """`OMR_ARC_CHORD_NOTE_OWN_TIE` (ROADMAP 2.474), default ON (landed 2026-12-14): off only for 0/false/no/off/empty."""
     return os.environ.get(ENV_CHORD_NOTE_OWN_TIE, "1").strip().lower() not in ("0", "false", "no", "off", "")
@@ -828,6 +1002,50 @@ def ink_ends_on(d: Dict[str, Any], side: str, cands: Sequence[Dict[str, Any]]) -
     return inside[0] if len(keys) == 1 else None
 
 
+def ink_ends_in_one_column(d: Dict[str, Any], side: str, arc_side: str, cands: Sequence[Dict[str, Any]], sp: float) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.595 r5 (`OMR_ARC_END_WHERE_ITS_INK_ENDS`, the end the binder left `two_columns_at_end`). THE RULE (page-facts: "an arc ends at the notes
+    standing where its ink ends"; a slur on the stem side ends at the stem's end): the arc's own ink end (`x/y_<side>_ext`, else the run's end) stands in
+    the column of exactly ONE note -- across, no farther from the head's ink centre than the head is wide -- on the notes' side of the arc, no farther
+    from that note's nearest head than a stem is long (`arc_claim.TIP_MAX_SPACES`): the arc ends at that note, its head nearest the end (the stem-end
+    member, the 2.75 rule). NEVER: an end in no column or in two (the next note; also a chord with a second at the end, its heads side by side --
+    Brahms p1 Bassoon 11, refused); a head beyond a stem's length (the shared `TIP_MAX_SPACES`: the beamed chords these slurs end on have no stem
+    box, so the page's own stem cannot be read here); a head on the arc's far side. The end is ink; the head's place is its ink centre where the
+    page head reader found one, else its box centre (a box answering). Evidence: Brahms p1 Flute 11 (two runs), Bassoon 11, Viola 17-18 -- his
+    slurs over a tie, each left `two_columns_at_end` where its ink ends under the beamed chord's stem.
+    THE NUMBER'S TWO SIDES (2.595 r6, his slur marks on Litolff p3 and Brahms p1; the gap along the stem from the end's ink to the head's ink, the
+    end in that head's ink column): his note 307 ends, median 0.43 sp, 90% 1.98, max 5.94, 2 beyond 4.5; the nearest OTHER note in column where
+    his note is in column too, 115 ends, median 0.39, 90% 2.56, max 4.66, 1 beyond 4.5. No empty band: the length does not tell right from wrong
+    (the one-column test and the nearest member do the work); 4.5 refuses only the far tail of both. The page's own measures were tried and do not
+    separate better (this staff's median stem box length + 0.5: 4 right refused / 5 wrong refused; the staff height: the same) -- 4.5 is kept.
+    The COLUMN: in every binding on the two plates the head's place came from its ink centre (none took a box centre); its WIDTH is still the
+    box's (the record keeps the head's ink centre and pixel count, not its ink edges -- `page_heads.mark_group_detail`; a gather would be needed)."""
+    x, y = d.get("x_%s_ext" % side), d.get("y_%s_ext" % side)
+    if x is None or y is None:
+        x, y = d.get("x_%s_page" % side), d.get("y_%s_page" % side)
+    if x is None or y is None or sp <= 0 or arc_side not in ("above", "below"):
+        return None
+    from . import arc_claim as AC
+    x, y = float(x), float(y)
+    def cx(h):
+        return float(h.get("ink_cx") if h.get("ink_cx") is not None else h["cx"])
+    def cy(h):
+        return float(h.get("ink_cy") if h.get("ink_cy") is not None else h["cy"])
+    near = [h for h in cands if abs(cx(h) - x) <= float(h["w"])]
+    if not near:
+        return None
+    # one column: every near head within half a head width across of the others (a chord; a second's side-by-side head is two)
+    xs = sorted(cx(h) for h in near)
+    if xs[-1] - xs[0] > max(float(h["w"]) for h in near) * 0.5:
+        return None
+    notes_side = [h for h in near if (cy(h) < y if arc_side == "below" else cy(h) > y)]
+    if len(notes_side) != len(near):
+        return None
+    hd = min(near, key=lambda h: abs(cy(h) - y))
+    if abs(cy(hd) - y) > AC.TIP_MAX_SPACES * sp:
+        return None
+    return hd
+
+
 def far_side_ends(b: Dict[str, Any], d: Dict[str, Any], box_of: Any) -> List[str]:
     """ROADMAP 2.305 r9. THE RULE (page-facts, Sean: "an arc is OVER its notes"; a cup's notes stand above its ends, a cap's below): the ends of one bound run
     (`b`, the binder's result on one staff) that name no note of that staff because its notes stand on the arc's FAR side. An end is such an end when
@@ -916,6 +1134,22 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
                     if on is not None:
                         b[s_] = {"head": on["key"], "column": 1, "by_rule": True, "ink_ends_on": True, "was_two_columns": sorted(cand),
                                  "distance_spaces": round(AC._to_head(on, ex, float(d[yk])) / sp, 3)}
+            if where_ink_ends_enabled() and b[s_].get("unbound") in WHERE_INK_ENDS_ASKS and side in ("above", "below"):
+                # ROADMAP 2.595 r3: the curve's own ink, followed on into the note it runs into (`x/y_<side>_ext`, the tracer's extension through the claimed head),
+                # ends inside exactly ONE usable head of the staff: the arc ends at that note, however many other curves meet there (a chain, a chord, a tie
+                # inside a slur). Box identifies which note; the point is the ink's own end.
+                live = [h for h in heads if not h.get("tip") and (usable is None or usable(h["key"]))]
+                on = ink_ends_on(d, s_, live)
+                if on is not None:
+                    b[s_] = {"head": on["key"], "column": 1, "by_rule": True, "ink_ends_on": True, "where_ink_ends": b[s_].get("unbound"),
+                             "distance_spaces": round(AC._to_head(on, ex, float(d[yk])) / sp, 3)}
+                elif b[s_].get("unbound") == "two_columns_at_end":
+                    # ROADMAP 2.595 r5: the ink ends in ONE note's column, at its stem's end (a slur over a tie, ending at the beamed note's stem; Brahms p1
+                    # Flute 11, Bassoon 11, Viola 17-18): the arc ends at that note
+                    col = ink_ends_in_one_column(d, s_, side, live, sp)
+                    if col is not None:
+                        b[s_] = {"head": col["key"], "column": 1, "by_rule": True, "ink_ends_in_column": True, "where_ink_ends": b[s_].get("unbound"),
+                                 "distance_spaces": round(AC._to_head(col, ex, float(d[yk])) / sp, 3)}
             if (by_ink and b[s_].get("unbound") in ("two_columns_at_end", AC.UNREAD_INK_AT_END)) \
                     or (col_ink and b[s_].get("unbound") == "two_columns_at_end"):
                 # ROADMAP 2.338: the refusal asked again by ink -- exactly one note's head or stem ink reached (two columns), or the note reached and the
@@ -962,7 +1196,8 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
                 # round 2 (cause d): the end stands far on the arc's own side of the head it bound to: a nearer head was never boxed (or is another member). An arc's end sits beside its note;
                 # a stem's tip (the 2.75 rule) is a candidate in its own right and is exempt.
                 beyond = ((ey - hd["cy"]) if side == "below" else (hd["cy"] - ey) if side == "above" else abs(ey - hd["cy"])) / sp
-                if beyond > END_BEYOND_HEAD_SPACES and not hd.get("tip") and not b[s_].get("via_stem_tip"):
+                if beyond > END_BEYOND_HEAD_SPACES and not hd.get("tip") and not b[s_].get("via_stem_tip") and not b[s_].get("ink_ends_in_column"):
+                    # (2.595 r5: an end `ink_ends_in_one_column` bound already stands within a stem's length of its note -- the stem's end, not far beyond it)
                     reach = ink_reach(hd["key"], heads, _end_points(d, s_), sp, usable) if (by_ink or far_ink or own_stem) else None
                     at_stem = own_stem and not (by_ink or far_ink) and reach is not None and reach[1] == "stem"
                     if reach is not None and reach[0] <= INK_REACH_SPACES and (by_ink or far_ink or at_stem):
@@ -1001,6 +1236,19 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
                 if b[s_].get("head") is not None and not b[s_].get("by_ink") and float(b[s_].get("distance_spaces") or 0.0) > END_REACH_SPACES:
                     b[s_] = {"unbound": "far_note_after_own_line", "candidates": [b[s_]["head"]],
                              "margin_spaces": round(END_REACH_SPACES - float(b[s_]["distance_spaces"]), 3)}
+        if where_ink_ends_enabled():
+            hl, hr = (b["left"] or {}).get("head"), (b["right"] or {}).get("head")
+            by_k = {h["key"]: h for h in heads}
+            if hl and hr and (by_k.get(hl, {}).get("head_id") or hl) == (by_k.get(hr, {}).get("head_id") or hr):
+                # never both ends of one curve on one head: an end THIS rule bound goes back to its refusal
+                for s_ in ("left", "right"):
+                    if b[s_].get("where_ink_ends"):
+                        b[s_] = {"unbound": b[s_]["where_ink_ends"], "candidates": [b[s_]["head"]], "margin_spaces": None}
+            for s_, o_ in (("left", "right"), ("right", "left")):
+                # ROADMAP 2.595 r4 (Litolff p3 Oboes 49): never where the OTHER end is itself unsure -- bound to one of two chord members standing
+                # equally near (its second within WHERE_OTHER_END_SURE_SPACES) without the side-and-height rule choosing it; this end keeps its refusal
+                if b[s_].get("where_ink_ends") and other_end_unsure(b[o_] or {}):
+                    b[s_] = {"unbound": b[s_]["where_ink_ends"], "candidates": [b[s_]["head"]], "margin_spaces": None, "other_end_unsure": True}
         return b
     return binder
 
