@@ -53,6 +53,22 @@ def bind_enabled() -> bool:
     return os.environ.get(ENV_BIND, "").strip().lower() not in ("0", "false", "no", "off")
 
 
+#: ROADMAP 2.589 (flag `OMR_HAIRPIN_TIP_NOT_BLOCKED_BY_BARLINE_INK`, STAGED ADJUDICATE, default OFF). Step 4a lets a head box ADJUDICATE
+#: refused block a tip ("the tip may be AT that note"). A box refused because its ink is the BARLINE's (`claimed_by:barline`) is not a
+#: note anywhere, so it cannot be the note at the tip: with this on it never blocks. CAUSE (Brahms p1, lane 2.589): two hairpins read and
+#: bound at one end abstain `head_at_tip_not_usable` because a 9-11 px "head" box standing on the barline sits within one head width of
+#: the tip (Bassoon bar 11 crescendo to the barline; Bassoon bar 17 crescendo from beat 2.5 across the barline). NEVER: a box refused for
+#: any other reason (a real head another claim took still blocks); a value or a note supplied.
+#: CONVENTION ASSUMED: ink the barline owns is the barline (CLAUDE s3 claim order). NOT CONFIRMED beyond Brahms p1.
+ENV_TIP_BARLINE = "OMR_HAIRPIN_TIP_NOT_BLOCKED_BY_BARLINE_INK"
+BARLINE_REFUSAL = "claimed_by:barline"
+
+
+def tip_ignores_barline_ink() -> bool:
+    """`OMR_HAIRPIN_TIP_NOT_BLOCKED_BY_BARLINE_INK`, default OFF (ROADMAP 2.589)."""
+    return os.environ.get(ENV_TIP_BARLINE, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def reach_widths() -> float:
     from ..export import _WEDGE_STOP_REACH_NOTEHEADS
     return float(_WEDGE_STOP_REACH_NOTEHEADS)
