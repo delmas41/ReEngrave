@@ -5470,10 +5470,14 @@ def _across_system_spans(rec: Record, part: Sequence[StaffRun], measures, breaks
         if _page_arc_bind.edge_to_next_first_note_enabled():
             # ROADMAP 2.595 r4: a leaving piece no pickup piece was paired with (the traced pickups belong to its neighbours) ends at its first note too
             paired = {id(a) for (a, _ma), _b in pairs_}
+            # r10: a traced pickup left UNPAIRED (two candidates, or none of its height) is a reading we could not decide; where it stands at the very
+            # note this rule would take, the pair stays refused as before (counted `edge_to_first_note_pickup_unpaired_there`), never answered here
+            held = {str(b.get("head")) for b, _mb in ls if id(b) not in {id(b_) for _a, (b_, _m) in pairs_}}
             for c, ma in rs:
                 if id(c) in paired:
                     continue
-                _x_slur, _x_tie = _edge_to_next_first_note(c, ma, r, index, voice_of, taken, positions, measures, first_m, last_m, counters)
+                _x_slur, _x_tie = _edge_to_next_first_note(c, ma, r, index, voice_of, taken, positions, measures, first_m, last_m, counters,
+                                                           held=held)
                 if _x_slur is not None:
                     slurs.append(_x_slur)
                 if _x_tie is not None:
@@ -5486,7 +5490,8 @@ def _across_system_spans(rec: Record, part: Sequence[StaffRun], measures, breaks
 EDGE_CHORD_SPACES = 1.8
 
 
-def _edge_to_next_first_note(c, ma, r, index, voice_of, taken, positions, measures, first_m, last_m, counters) -> Tuple[Optional[tuple], Optional[tuple]]:
+def _edge_to_next_first_note(c, ma, r, index, voice_of, taken, positions, measures, first_m, last_m, counters,
+                             held: Optional[set] = None) -> Tuple[Optional[tuple], Optional[tuple]]:
     """ROADMAP 2.595 r4 (`OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE`; `page_arc_bind.edge_to_first_note` decides): a right-edge piece `c` with no pickup piece on
     the next run of its part ends at that run's first note of its voice. `(slur_span, None)` -- the arc drawn with its kind unread (dashed, the words) --
     `(None, tie_span)`, or `(None, None)` with the refusal counted (`edge_to_first_note_<why>`). Every value: the notes are the record's written heads
@@ -5531,6 +5536,8 @@ def _edge_to_next_first_note(c, ma, r, index, voice_of, taken, positions, measur
     if "refused" in dec:
         return cnt(dec["refused"])
     last = next(d for d in next_chord if str(d.get("glyph")) == dec["to"])
+    if held and dec["to"] in held:
+        return cnt("pickup_unpaired_there")          # NEVER: answer a pair the join across the break could not tell (r10)
     if id(first) in taken or id(last) in taken:
         return cnt("end_already_spanned")
     if not _slur_in_one_voice(voice_of, first, last):
