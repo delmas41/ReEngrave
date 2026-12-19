@@ -1,0 +1,4 @@
+litolff control pairs {('filled', 'CONTRA'): 12, ('filled', 'right'): 2912, ('filled', 'silent'): 598, ('hollow', 'right'): 36, ('hollow', 'silent'): 62}
+litolff pop {('A', 'his'): 9, ('A', 'other'): 3, ('A', 'silent'): 24, ('B', 'his'): 22, ('B', 'other'): 1, ('B', 'silent'): 75, ('D', 'his'): 2, ('D', 'other'): 1, ('D', 'silent'): 5}
+brahms control pairs {('filled', 'right'): 879, ('filled', 'silent'): 103, ('hollow', 'right'): 3, ('hollow', 'silent'): 11}
+brahms pop {('B', 'his'): 1, ('B', 'silent'): 4, ('D', 'silent'): 1, ('F', 'silent'): 1}

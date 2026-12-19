@@ -1,0 +1,116 @@
+[
+{
+"heads": [
+"glyph/10/1/1/0/11",
+"glyph/10/1/1/1/1"
+],
+"box": [
+2,
+-1
+],
+"ink": [
+1,
+-1
+],
+"kind": "slur",
+"rule": "page_binding_different_pitch",
+"why": null,
+"relation": "different",
+"relation_source": null
+},
+{
+"heads": [
+"glyph/10/1/1/1/1",
+"glyph/10/1/1/2/1"
+],
+"box": [
+-1,
+2
+],
+"ink": [
+-1,
+1
+],
+"kind": null,
+"rule": null,
+"why": "tie_box_end_only_at_a_stem_tip",
+"relation": "different",
+"relation_source": null
+},
+{
+"heads": [
+"glyph/10/1/1/1/1",
+"glyph/10/1/1/2/1"
+],
+"box": [
+-1,
+2
+],
+"ink": [
+-1,
+1
+],
+"kind": null,
+"rule": null,
+"why": "tie_box_end_only_at_a_stem_tip",
+"relation": "different",
+"relation_source": null
+},
+{
+"heads": [
+"glyph/4/0/2/1/14",
+"glyph/4/0/2/2/4"
+],
+"box": [
+2,
+3
+],
+"ink": [
+2,
+2
+],
+"kind": "tie",
+"rule": "page_binding_same_pitch_adjacent",
+"why": null,
+"relation": "same",
+"relation_source": null
+},
+{
+"heads": [
+"glyph/10/1/1/0/11",
+"glyph/10/1/1/1/1"
+],
+"box": [
+2,
+-1
+],
+"ink": [
+1,
+-1
+],
+"kind": null,
+"rule": null,
+"why": "far_stem_tip_end",
+"relation": "different",
+"relation_source": null
+},
+{
+"heads": [
+"glyph/10/1/1/2/1",
+"glyph/10/1/1/3/3"
+],
+"box": [
+2,
+1
+],
+"ink": [
+1,
+1
+],
+"kind": "tie",
+"rule": "page_binding_same_pitch_adjacent",
+"why": null,
+"relation": "same",
+"relation_source": null
+}
+]

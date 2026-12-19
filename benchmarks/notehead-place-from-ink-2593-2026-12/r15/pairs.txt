@@ -1,0 +1,61 @@
+== litolff pop 142 ctl 739
+  W0+W1 agree  45 (his  41, other  4) disagree   0 | control both say another step 5
+  W0+W2 agree  35 (his  34, other  1) disagree   5 | control both say another step 0
+  W0+W3 agree  51 (his  50, other  1) disagree  13 | control both say another step 0
+  W0+W4 agree  12 (his  10, other  2) disagree   6 | control both say another step 3
+  W1+W2 agree  26 (his  24, other  2) disagree   3 | control both say another step 0
+  W1+W3 agree  39 (his  37, other  2) disagree   5 | control both say another step 5
+  W1+W4 agree   9 (his   8, other  1) disagree   5 | control both say another step 0
+  W2+W3 agree  51 (his  49, other  2) disagree   3 | control both say another step 0
+  W2+W4 agree  10 (his   7, other  3) disagree   2 | control both say another step 0
+  W3+W4 agree  13 (his  13, other  0) disagree   1 | control both say another step 0
+  first look+W1: agree with written 47 (his 46) | W1 picks the other candidate 13 (his 6)
+  first look+W2: agree with written 58 (his 56) | W2 picks the other candidate 11 (his 6)
+  first look+W3: agree with written 80 (his 76) | W3 picks the other candidate 15 (his 7)
+  first look+W4: agree with written 21 (his 19) | W4 picks the other candidate 9 (his 0)
+== brahms pop 7 ctl 411
+  W0+W1 agree   6 (his   6, other  0) disagree   0 | control both say another step 0
+  W0+W2 agree   1 (his   1, other  0) disagree   0 | control both say another step 0
+  W0+W3 agree   4 (his   4, other  0) disagree   0 | control both say another step 0
+  W0+W4 agree   2 (his   2, other  0) disagree   0 | control both say another step 0
+  W1+W2 agree   0 (his   0, other  0) disagree   0 | control both say another step 0
+  W1+W3 agree   3 (his   3, other  0) disagree   0 | control both say another step 0
+  W1+W4 agree   2 (his   2, other  0) disagree   0 | control both say another step 0
+  W2+W3 agree   1 (his   1, other  0) disagree   0 | control both say another step 0
+  W2+W4 agree   0 (his   0, other  0) disagree   0 | control both say another step 0
+  W3+W4 agree   2 (his   2, other  0) disagree   0 | control both say another step 0
+  first look+W1: agree with written 6 (his 6) | W1 picks the other candidate 0 (his 0)
+  first look+W2: agree with written 1 (his 1) | W2 picks the other candidate 0 (his 0)
+  first look+W3: agree with written 4 (his 4) | W3 picks the other candidate 0 (his 0)
+  first look+W4: agree with written 2 (his 2) | W4 picks the other candidate 0 (his 0)
+
+-- a second pass that moves a two-step head to the step two witnesses agree on (only where it differs from what is written)
+== litolff written wrong now: 18 Counter({'B two ink readings': 10, 'A ink/box': 4, 'D boxed twice': 4})
+  W0+W1 moves 8: wrong->right 5, right->wrong 3  [('glyph/6/0/2/1/12', 'B'), ('glyph/6/0/2/3/9', 'B'), ('glyph/9/1/1/9/3', 'B')]
+  W0+W2 moves 4: wrong->right 4, right->wrong 0  []
+  W0+W3 moves 3: wrong->right 3, right->wrong 0  []
+  W0+W4 moves 2: wrong->right 0, right->wrong 2  [('glyph/2/1/2/14/13', 'A'), ('glyph/6/0/2/1/12', 'B')]
+  W1+W2 moves 3: wrong->right 2, right->wrong 1  [('glyph/2/1/1/14/3', 'B')]
+  W1+W3 moves 3: wrong->right 2, right->wrong 1  [('glyph/2/1/1/14/3', 'B')]
+  W1+W4 moves 1: wrong->right 0, right->wrong 1  [('glyph/6/0/2/1/12', 'B')]
+  W2+W3 moves 6: wrong->right 5, right->wrong 1  [('glyph/2/1/1/14/3', 'B')]
+  W2+W4 moves 2: wrong->right 0, right->wrong 2  [('glyph/10/1/1/0/10', 'A'), ('glyph/10/1/1/1/1', 'B')]
+   wrong now: B two ink readings glyph/2/0/4/6/6 w 3 his 2 {'W0': None, 'W1': None, 'W2': None, 'W3': None, 'W4': None}
+   wrong now: B two ink readings glyph/2/1/9/14/8 w 7 his 8 {'W0': None, 'W1': None, 'W2': None, 'W3': None, 'W4': 7}
+   wrong now: A ink/box glyph/4/0/4/11/7 w 2 his 1 {'W0': 1, 'W1': 1, 'W2': 2, 'W3': None, 'W4': 2}
+   wrong now: A ink/box glyph/4/1/8/8/10 w 1 his 2 {'W0': 1, 'W1': 1, 'W2': 1, 'W3': 1, 'W4': None}
+   wrong now: B two ink readings glyph/6/0/2/12/2 w 7 his 6 {'W0': 6, 'W1': 6, 'W2': None, 'W3': None, 'W4': None}
+   wrong now: B two ink readings glyph/6/0/3/3/6 w 1 his 0 {'W0': None, 'W1': None, 'W2': None, 'W3': 2, 'W4': None}
+   wrong now: A ink/box glyph/6/0/3/8/22 w 5 his 4 {'W0': 4, 'W1': 4, 'W2': 4, 'W3': 4, 'W4': None}
+   wrong now: B two ink readings glyph/6/0/3/12/4 w 3 his 4 {'W0': 3, 'W1': None, 'W2': None, 'W3': None, 'W4': None}
+   wrong now: B two ink readings glyph/6/1/8/11/11 w 7 his 5 {'W0': 6, 'W1': None, 'W2': None, 'W3': None, 'W4': None}
+   wrong now: B two ink readings glyph/8/0/2/2/3 w 3 his 4 {'W0': None, 'W1': None, 'W2': None, 'W3': 4, 'W4': None}
+   wrong now: B two ink readings glyph/8/0/2/17/3 w 3 his 4 {'W0': 3, 'W1': None, 'W2': None, 'W3': 4, 'W4': None}
+   wrong now: B two ink readings glyph/8/1/3/14/5 w 3 his 2 {'W0': 2, 'W1': 2, 'W2': None, 'W3': 3, 'W4': None}
+   wrong now: B two ink readings glyph/8/1/3/17/10 w 6 his 7 {'W0': 7, 'W1': None, 'W2': 7, 'W3': 7, 'W4': None}
+   wrong now: A ink/box glyph/10/1/8/1/1 w 9 his 8 {'W0': None, 'W1': None, 'W2': 8, 'W3': 8, 'W4': None}
+   wrong now: D boxed twice glyph/2/1/1/14/3 w -1 his 0 {'W0': None, 'W1': 0, 'W2': 0, 'W3': 0, 'W4': None}
+   wrong now: D boxed twice glyph/8/1/7/2/0 w 9 his 10 {'W0': 10, 'W1': None, 'W2': 10, 'W3': 9, 'W4': None}
+   wrong now: D boxed twice glyph/8/1/3/14/5 w 3 his 2 {'W0': 2, 'W1': 2, 'W2': None, 'W3': 3, 'W4': None}
+   wrong now: D boxed twice glyph/8/1/3/17/10 w 6 his 7 {'W0': 7, 'W1': None, 'W2': 7, 'W3': 7, 'W4': None}
+== brahms written wrong now: 0 Counter()

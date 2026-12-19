@@ -1,0 +1,2 @@
+staged.flow_map          open=17    status=ok  (dead_detail 2, double_fed 1, off_flag 6, old_feeds 7, stale_doc 1)
+TOTAL                    open=247   status=ok

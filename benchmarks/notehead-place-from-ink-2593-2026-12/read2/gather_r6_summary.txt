@@ -1,0 +1,14 @@
+04:42:28 START gather litolff off pages [1, 2, 3] flags {'OMR_HEAD_PLACE_FROM_INK': '0'}
+04:52:17 gathered litolff off in 589s
+04:52:26 exported litolff off rc=0 total 598s
+04:52:26 START gather litolff on pages [1, 2, 3] flags {'OMR_HEAD_PLACE_FROM_INK': '1'}
+05:02:17 gathered litolff on in 590s
+05:02:26 exported litolff on rc=0 total 600s
+05:02:26 DONE
+05:02:26 START gather brahms off pages [0, 1] flags {'OMR_HEAD_PLACE_FROM_INK': '0'}
+05:27:08 gathered brahms off in 1482s
+05:27:18 exported brahms off rc=0 total 1491s
+05:27:18 START gather brahms on pages [0, 1] flags {'OMR_HEAD_PLACE_FROM_INK': '1'}
+05:51:59 gathered brahms on in 1482s
+05:52:09 exported brahms on rc=0 total 1491s
+05:52:09 DONE

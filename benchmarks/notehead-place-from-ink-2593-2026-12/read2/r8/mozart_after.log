@@ -1,0 +1,69 @@
+('black', 'blue') 4
+('black', 'same') 502
+('black', 'unread') 52
+('hollow', 'blue') 6
+('hollow', 'same') 53
+SIZE black 266 height 1.15 width 1.38 line 0.231 sp
+SIZE hollow 44 height 1.21 width 1.77 line 0.233 sp
+0 glyph/0/0/0/4/2 black unread 4.9523809523809526 None None no reading fits
+1 glyph/0/0/5/0/10 black unread 2.7155963302752295 None None no reading fits
+2 glyph/0/0/5/1/10 black unread 7.105431309904153 None None no reading fits
+3 glyph/0/0/5/3/12 black unread 4.990595611285267 None None no reading fits
+4 glyph/0/0/6/1/12 black unread 4.996845425867508 None None no reading fits
+5 glyph/0/0/6/1/15 black unread 3.1798107255520507 None None no reading fits
+6 glyph/0/0/6/1/16 black unread 7.116719242902208 None None no reading fits
+7 glyph/0/0/6/2/9 black unread 2.9022082018927446 None None no reading fits
+8 glyph/0/0/6/3/11 black unread 4.829721362229102 None None no reading fits
+9 glyph/0/0/6/3/12 hollow blue 6.0928792569659445 None [6, 7, 5] no reading fits
+10 glyph/0/0/6/3/13 black unread 2.625386996904025 None None no reading fits
+11 glyph/0/0/6/3/14 black unread 3.071207430340557 None None no reading fits
+12 glyph/0/0/6/3/15 black unread 6.835913312693498 None None no reading fits
+13 glyph/0/0/6/3/16 black unread 8.594427244582043 None None no reading fits
+14 glyph/0/0/7/0/26 black unread 7.203619909502263 None None no reading fits
+15 glyph/0/0/7/0/27 black unread 8.868778280542987 None None no reading fits
+16 glyph/0/0/7/1/7 black blue 7.0157728706624605 None [7, 6, 8] no reading fits
+17 glyph/0/0/7/1/9 black blue 4.89589905362776 None [5, 6, 4] no reading fits
+18 glyph/0/0/7/1/21 black unread 2.8012618296529967 None None no reading fits
+19 glyph/0/0/7/1/22 black unread 6.914826498422713 None None no reading fits
+20 glyph/0/0/7/1/23 black unread 1.1861198738170347 None None no reading fits
+21 glyph/0/0/7/1/24 black unread 5.097791798107256 None None no reading fits
+22 glyph/0/0/7/2/21 black unread 6.586750788643533 None None no reading fits
+23 glyph/0/0/7/2/22 black unread 3.003154574132492 None None no reading fits
+24 glyph/0/0/7/3/21 black unread 6.613003095975232 None None no reading fits
+25 glyph/0/1/0/1/2 black unread 2.5964912280701755 None None no reading fits
+26 glyph/0/1/0/2/2 black unread 5.04 None None no reading fits
+27 glyph/0/1/0/2/3 black unread 6.88 None None no reading fits
+28 glyph/0/1/0/3/2 black unread 4.612813370473537 None None no reading fits
+29 glyph/0/1/2/5/1 black unread 2.658753709198813 None None no reading fits
+30 glyph/0/1/2/5/2 black unread 0.5459940652818991 None None no reading fits
+31 glyph/0/1/5/5/11 black unread 4.771513353115727 None None no reading fits
+32 glyph/0/1/5/5/12 black unread 6.623145400593472 None None no reading fits
+33 glyph/0/1/6/4/9 hollow blue 4.884488448844884 None [5, 6, 4] no reading fits
+34 glyph/0/1/6/5/11 black unread 2.7294117647058824 None None no reading fits
+35 glyph/0/1/6/5/12 black unread 4.8 None None no reading fits
+36 glyph/0/1/7/0/26 hollow blue 2.129277566539924 None [2, 3, 1] no reading fits
+37 glyph/0/1/7/2/8 black blue 5.894736842105263 None [6, 5, 7] no reading fits
+38 glyph/0/1/7/2/13 black blue 3.8421052631578947 None [4, 5, 3] no reading fits
+39 glyph/0/1/7/5/21 black unread 4.551319648093842 None None no reading fits
+40 glyph/0/1/7/5/22 black unread 2.533724340175953 None None no reading fits
+41 glyph/0/1/7/5/24 black unread 6.709677419354839 None None no reading fits
+42 glyph/1/0/0/6/16 black unread 7.076115485564304 None None no reading fits
+43 glyph/1/0/1/3/10 hollow blue 4.1 None [4, 5, 3] no reading fits
+44 glyph/1/0/5/3/1 black unread 6.94 None None no reading fits
+45 glyph/1/0/5/3/6 black unread 4.92 None None no reading fits
+46 glyph/1/0/5/4/7 black unread 1.02 None None no reading fits
+47 glyph/1/0/5/4/11 black unread 2.98 None None no reading fits
+48 glyph/1/0/6/3/7 black unread 7.1 None None no reading fits
+49 glyph/1/0/6/4/5 black unread 4.82 None None no reading fits
+50 glyph/1/0/6/4/9 black unread 2.78 None None no reading fits
+51 glyph/1/0/6/5/6 black unread 6.98 None None no reading fits
+52 glyph/1/0/6/5/7 black unread 3.08 None None no reading fits
+53 glyph/1/0/7/2/6 black unread 4.76 None None no reading fits
+54 glyph/1/0/7/3/9 black unread 8.52 None None no reading fits
+55 glyph/1/0/7/4/6 black unread 6.98 None None no reading fits
+56 glyph/1/0/7/5/6 black unread 2.92 None None no reading fits
+57 glyph/1/1/0/4/5 black unread 6.8125 None None no reading fits
+58 glyph/1/1/0/4/6 black unread 4.770833333333333 None None no reading fits
+59 glyph/1/1/1/1/9 hollow blue 3.66 None [4, 3] no reading fits
+60 glyph/1/1/5/4/11 black unread 1.0282776349614395 None None no reading fits
+61 glyph/1/1/8/0/12 hollow blue 3.9076923076923076 None [4, 3, 5] no reading fits

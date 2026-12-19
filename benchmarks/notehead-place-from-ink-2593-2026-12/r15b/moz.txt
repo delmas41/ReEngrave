@@ -1,0 +1,6 @@
+sp 21.5 th 4 heads 1272
+measured 1180
+W2 spoke 1052 contradicts 102
+W3 spoke 1093 contradicts 16
+Wx spoke 1155 contradicts 33
+W2 and W3 both against the plain read: 5 ['glyph/6/1/6/2/4', 'glyph/6/1/6/4/10', 'glyph/6/1/7/1/12', 'glyph/6/1/7/3/0', 'glyph/7/1/2/1/4']

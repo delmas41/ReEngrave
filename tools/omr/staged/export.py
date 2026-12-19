@@ -64,6 +64,7 @@ from . import red_bar_reasons as _RBR
 from . import adjudicate as A
 from . import arc_claim as _arc_claim
 from . import page_arc_bind as _page_arc_bind
+from . import head_place_ink as _hpi_words
 from . import not_dropped as _not_dropped        # ROADMAP 2.594: the switches (default ON since 2026-12-17) of 'nothing we had in hand is dropped without a trace'
 # ⚠️ Imported as a bare module name, not through the dotted module path:
 # `wiring.details` matches a detail key by bare substring, and a dot followed
@@ -110,6 +111,12 @@ RELOCATE_AT_EXPORT_ENV = "OMR_RELOCATE_AT_EXPORT"
 #: A relocated head within this many staff spaces (page pixels, both axes) of
 #: a head the owner's cell already holds is the SAME ink, not a second note.
 RELOCATE_COLLISION_SPACES = 0.75
+
+
+def _ink_place_on() -> bool:
+    """ROADMAP 2.593 r10: whether a reader in `head_place_ink.INK_READERS` reads the head\'s place from its ink (`Q.NOTEHEAD_STAFF_POSITION_INK`)."""
+    from . import head_place_ink as _hpi_seam
+    return _hpi_seam.enabled()
 
 
 def relocate_at_export_enabled() -> bool:
@@ -669,14 +676,123 @@ def stacked_upper_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
     verdict whose reason is `position_and_clef_stacked_upper` counts (none is filed with the flag OFF); a later INFER / `move_glyph` pitch
     supersedes it and is its own matter."""
     from . import stacked_upper as _su
+    from . import head_place_ink as _hpi
+    from . import head_place_second as _hps
     v = rec.verdict(Q.PITCH, sub)
-    if v is None or v.get("outcome") != "decided" or v.get("reason") != _su.GUESS_PITCH_REASON:
+    # ROADMAP 2.593 r2: a head whose own ink allows two steps (`head_place_candidates`) is the same kind of guess, from its own reader
+    rules = {_su.GUESS_PITCH_REASON: _su.GUESS_REASON, _hpi.GUESS_PITCH_REASON: _hpi.GUESS_REASON,
+             # r13: a passed ink reading whose step differs from the box's (main's today): both steps, the ink's first
+             _hpi.DISAGREE_PITCH_REASON: _hpi.DISAGREE_REASON,
+             # r15: the second look chose which carried step is written first; or the ink's near steps carried (`head_place_second`)
+             _hps.PITCH_REASON: _hps.REASON, _hps.NEAR_PITCH_REASON: _hps.NEAR_REASON}
+    if v is None or v.get("outcome") != "decided" or v.get("reason") not in rules:
         return None
     src = list((v.get("detail") or {}).get("candidate_sources") or ())
     cands = []
     for i, c in enumerate(v.get("candidates") or ()):
         cands.append({"value": c.get("value"), "support": c.get("support"), "source": src[i] if i < len(src) else None})
-    return {"stage": "ADJUDICATE", "rule": _su.GUESS_REASON, "quantity": Q.PITCH, "candidates": cands, "chosen": {"value": v.get("value")}}
+    return {"stage": "ADJUDICATE", "rule": rules[v.get("reason")], "quantity": Q.PITCH, "candidates": cands, "chosen": {"value": v.get("value")}}
+
+
+_ARC_GUESS_INDEX: Dict[int, Tuple[Any, Dict[str, List[Dict[str, Any]]]]] = {}
+
+
+def _arc_follows_guess_index(rec: "Record") -> Dict[str, List[Dict[str, Any]]]:
+    """ROADMAP 2.593 r7: `{head: [guess, ...]}` for every WRITTEN page run whose kind follows a guessed head (`kind_follows_guessed_head`, filed by
+    `ownership._page_binding` with `OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`), read from the standing `Q.PAGE_ARC_BINDING` verdicts once per record."""
+    from . import head_place_ink as _hpi
+    hit = _ARC_GUESS_INDEX.get(id(rec))
+    if hit is not None and hit[0] is rec:
+        return hit[1]
+    idx: Dict[str, List[Dict[str, Any]]] = {}
+    if _hpi.arc_follows_guess_enabled():
+        for v in rec.verdicts_of(Q.PAGE_ARC_BINDING):
+            if rec.verdict(Q.PAGE_ARC_BINDING, v["subject"]) is not v:
+                continue
+            for r_ in (v.get("detail") or {}).get("runs") or ():
+                fg = r_.get("kind_follows_guessed_head")
+                if not fg or r_.get("status") != _page_arc_bind.WRITTEN or not r_.get("start") or not r_.get("stop"):
+                    continue
+                for role in ("start", "stop"):
+                    idx.setdefault(str(r_[role]), []).append({
+                        "stage": "ADJUDICATE", "rule": _hpi.ARC_FOLLOWS_GUESS_RULE, "quantity": Q.ARC_KIND, "role": role,
+                        "word": _hpi.ARC_FOLLOWS_GUESS_WORD, "run": str(r_.get("row")),
+                        "candidates": [{"value": k, "support": 1.0} for k in fg.get("candidates") or ()],
+                        "chosen": {"value": fg.get("chosen")}})
+        # r8: an end named by one box of a head several boxes read (`Q.MARK_GROUP`) is written on whichever of them reached the file -- the
+        # arc already moves there (`export_unison.written_member`); its guess goes with it (Litolff p3 Horns bar 73: the runs name 8/5, the
+        # file writes 8/4, and the slurs there were left plain)
+        groups: Dict[str, List[str]] = {}
+        for o in (rec.obs_of(Q.MARK_GROUP) if hasattr(rec, "obs_of") else ()):
+            groups.setdefault(str(o["value"]), []).append(str(o["subject"]))
+        for subs in groups.values():
+            gs_ = [g_ for s_ in subs for g_ in idx.get(s_, ())]
+            if gs_:
+                for s_ in subs:
+                    if s_ not in idx:
+                        idx[s_] = list(gs_)
+    _ARC_GUESS_INDEX.clear()
+    _ARC_GUESS_INDEX[id(rec)] = (rec, idx)
+    return idx
+
+
+def arc_follows_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.593 r7 (flag `OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`, built OFF): a note at either end of a tie or slur whose kind was read from a guessed
+    head's FIRST candidate (the pitch the file writes, in blue) -- the note is written GUESSED (blue), carrying the arc's kind and the other kind as
+    candidates, with the reason words `tie or slur: follows a guessed note`. The kind is the run's, read from the record: never a second copy."""
+    gs = _arc_follows_guess_index(rec).get(str(sub))
+    if not gs:
+        return None
+    g = dict(gs[0])
+    if len(gs) > 1:
+        g["arcs"] = [{"role": x["role"], "run": x["run"], "chosen": x["chosen"]} for x in gs]
+    return g
+
+
+def arc_guess_kinds(guess: Optional[Dict[str, Any]]) -> List[str]:
+    """ROADMAP 2.593 r7: the arc kinds (tie / slur) a note's guesses say follow a guessed head -- the arcs drawn blue on that note."""
+    if not guess:
+        return []
+    out = []
+    for g in [guess] + [x for x in (guess.get("also") or ()) if isinstance(x, dict)]:
+        if g.get("quantity") == Q.ARC_KIND:
+            for a in g.get("arcs") or [g]:
+                k = (a.get("chosen") or {}).get("value")
+                if k in ("tie", "slur") and k not in out:
+                    out.append(k)
+    return out
+
+
+def arc_guess_ends(guess: Optional[Dict[str, Any]]) -> List[Tuple[str, str, str]]:
+    """ROADMAP 2.593 r8: every arc end on this note whose kind follows a guessed head, `(kind, role, run)` -- the elements drawn blue, each
+    named by its run so the `<tied>`/`<slur>` element itself carries the guess (`arc_guess_element_id`)."""
+    if not guess:
+        return []
+    out: List[Tuple[str, str, str]] = []
+    for g in [guess] + [x for x in (guess.get("also") or ()) if isinstance(x, dict)]:
+        if g.get("quantity") == Q.ARC_KIND:
+            for a in g.get("arcs") or [g]:
+                k = (a.get("chosen") or {}).get("value")
+                e = (k, str(a.get("role")), str(a.get("run")))
+                if k in ("tie", "slur") and e not in out:
+                    out.append(e)
+    return out
+
+
+def arc_guess_element_id(run: str, role: str) -> str:
+    """ROADMAP 2.593 r8: the `id=` a guessed tie or slur element carries -- its run and side, so a reader goes from the element to its guess
+    (the `reengrave:guessed` record on the note names the same run and role). Unique: a run has one start and one stop."""
+    return "rg-arc-guess-%s-%s" % (re.sub(r"[^A-Za-z0-9_.-]", "", run), role)
+
+
+def arc_guess_starts(guess: Optional[Dict[str, Any]]) -> bool:
+    """ROADMAP 2.593 r7: this note STARTS an arc whose kind follows a guessed head (its reason words are written once, at the start)."""
+    if not guess:
+        return False
+    for g in [guess] + [x for x in (guess.get("also") or ()) if isinstance(x, dict)]:
+        if g.get("quantity") == Q.ARC_KIND and any(a.get("role") == "start" for a in (g.get("arcs") or [g])):
+            return True
+    return False
 
 
 UNREAD_CARRY_INFER_DECIDER = "infer:carry_clef_past_unread_mark"
@@ -712,7 +828,8 @@ def every_guess_shown_enabled() -> bool:
 def _all_guesses_of(rec: "Record", sub: str) -> List[Dict[str, Any]]:
     """Every reader's guess for one head/rest, in the order `_guess_fields` has always asked them (the first is the one that has always won)."""
     out: List[Dict[str, Any]] = []
-    for reader in (guess_of, claim_guess_of, one_ink_guess_of, head_ink_guess_of, far_unread_guess_of, stacked_upper_guess_of, unread_carry_guess_of, no_stem_guess_of):
+    for reader in (guess_of, claim_guess_of, one_ink_guess_of, head_ink_guess_of, far_unread_guess_of, stacked_upper_guess_of, unread_carry_guess_of, no_stem_guess_of,
+                   arc_follows_guess_of):
         g = reader(rec, sub)
         if g:
             out.append(g)
@@ -729,7 +846,8 @@ def _guess_fields(rec: "Record", sub: str) -> Dict[str, Any]:
             first["also"] = [dict(x) for x in gs[1:]]
         return {"guess": first}
     g = (guess_of(rec, sub) or claim_guess_of(rec, sub) or one_ink_guess_of(rec, sub) or head_ink_guess_of(rec, sub)
-         or far_unread_guess_of(rec, sub) or stacked_upper_guess_of(rec, sub) or unread_carry_guess_of(rec, sub) or no_stem_guess_of(rec, sub))
+         or far_unread_guess_of(rec, sub) or stacked_upper_guess_of(rec, sub) or unread_carry_guess_of(rec, sub) or no_stem_guess_of(rec, sub)
+         or arc_follows_guess_of(rec, sub))
     return {"guess": g} if g else {}
 
 
@@ -830,6 +948,13 @@ def mark_guessed_note_xml(xml: str, guess: Optional[Dict[str, Any]]) -> str:
         return xml
     ind = m.group(1)
     xml = xml.replace("<note>", f'<note color="{GUESS_COLOR}">', 1)
+    for k_, role_, run_ in arc_guess_ends(guess):
+        # ROADMAP 2.593 r7/r8: the tie or slur whose kind follows a guessed head is drawn blue, and the ELEMENT itself carries the guess: its
+        # colour, and an id naming its run and side (the same run and role the `reengrave:guessed` record lists). Only that arc's own element:
+        # the first not yet marked of its kind on its side -- another tie or slur on the note keeps its own colour.
+        tag = "tied" if k_ == "tie" else "slur"
+        pat = re.compile(r'<%s (?![^>]*\bcolor=)([^>]*\btype="%s")' % (tag, role_))
+        xml = pat.sub(lambda m_: '<%s color="%s" id="%s" %s' % (tag, GUESS_COLOR, arc_guess_element_id(run_, role_), m_.group(1)), xml, count=1)
     if "</notations>" in xml:
         return xml.replace("</notations>",
                            f"  {carrier}\n{ind}  </notations>", 1)
@@ -873,6 +998,21 @@ class Cell:
     dropped_heads: List[Dict[str, Any]] = field(default_factory=list)
 
 
+def _clef_change_cells(rec: Any) -> Dict[str, set]:
+    """`{clef change row id: {cell of each head pitched from it}}` (the `Q.PITCH` verdicts citing the change; `restate_pitch`), once per record."""
+    cited = rec.__dict__.get("_clef_change_cells")
+    if cited is None:
+        cited = {}
+        for v in rec.verdicts_of(Q.PITCH):
+            if v.get("reason") != "position_and_clef_change" and (v.get("detail") or {}).get("reason") != "position_and_clef_change":
+                continue
+            s = _parse_subject(v["subject"])
+            for b in v.get("basis") or ():
+                cited.setdefault(b, set()).add(s.get("cell"))
+        rec.__dict__["_clef_change_cells"] = cited
+    return cited
+
+
 def _clef_changes_by_bar(rec: Any, staff_key: str) -> Dict[int, str]:
     """ROADMAP 2.251 step 2 (flag `OMR_CLEF_CARRY`, default ON): the clefs printed INSIDE this staff whose kind was READ (step 1's
     `Q.CLAIMED_AREA` rows, source `clef_pagewide`, `change`), keyed by the bar from which the file writes them. A change governs from
@@ -887,16 +1027,7 @@ def _clef_changes_by_bar(rec: Any, staff_key: str) -> Dict[int, str]:
             if (o.get("detail") or {}).get("source") == _CP.SOURCE and (o.get("detail") or {}).get("change")]
     if not rows:
         return {}
-    cited = rec.__dict__.get("_clef_change_cells")
-    if cited is None:
-        cited = {}
-        for v in rec.verdicts_of(Q.PITCH):
-            if v.get("reason") != "position_and_clef_change" and (v.get("detail") or {}).get("reason") != "position_and_clef_change":
-                continue
-            s = _parse_subject(v["subject"])
-            for b in v.get("basis") or ():
-                cited.setdefault(b, set()).add(s.get("cell"))
-        rec.__dict__["_clef_change_cells"] = cited
+    cited = _clef_change_cells(rec)
     out: Dict[int, str] = {}
     for o in sorted(rows, key=lambda o: float((o.get("value") or [0])[0])):
         d = o.get("detail") or {}
@@ -904,8 +1035,68 @@ def _clef_changes_by_bar(rec: Any, staff_key: str) -> Dict[int, str]:
         if not kind:
             continue
         k = int(d.get("cell") or 0)
+        if clef_bar_from_ink_enabled():
+            # ROADMAP 2.593 r6 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF): a clef change stands in the bar where ITS OWN INK stands -- the
+            # row's `cell` is the bar its claimed ink's left edge falls in (`gather`, `cell_at(area[0])`, against the staff's barlines) --
+            # never a bar chosen by which heads were pitched from it (Brahms p1 Bassoon bar 19: two barline boxes that are no notes had
+            # carried the clef into its own bar; with their positions refused it moved to bar 20)
+            # r7: and at its place AMONG the bar's marks (`ink_left_of_clef`, filed at GATHER from each mark's own ink): marks left of its ink keep
+            # the old clef -- the clef is written after the last of them (`_clef_mid_bars`) and governs whole bars from the next one
+            if d.get("ink_left_of_clef"):
+                out[k + 1] = str(kind)
+            else:
+                out[k] = str(kind)
+            continue
         out[k if k in cited.get(o.get("id"), set()) else k + 1] = str(kind)
     return out
+
+
+def _clef_mid_bars(rec: Any, staff_key: str) -> Dict[int, Tuple[str, List[str]]]:
+    """ROADMAP 2.593 r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF): `{bar: (kind, marks left of its ink)}` for each READ clef change printed
+    after some mark of its own bar -- as a musician reads it, a clef before a barline announces the NEXT bar's notes and one inside a bar the notes
+    after it; the marks before it keep the old clef. The marks are those whose own ink stands left of the clef's ink (GATHER `ink_left_of_clef`)."""
+    from . import clef_pagewide as _CP
+    if not clef_bar_from_ink_enabled() or not _CP.carry_enabled():
+        return {}
+    out: Dict[int, Tuple[str, List[str]]] = {}
+    for o in rec.obs(Q.CLAIMED_AREA, staff_key):
+        d = o.get("detail") or {}
+        if d.get("source") != _CP.SOURCE or not d.get("change") or not d.get("kind") or not d.get("ink_left_of_clef"):
+            continue
+        k = int(d.get("cell") or 0)
+        # r10: whether a head of this bar was pitched from the change (it stands inside the bar, before notes of its own bar)
+        out[k] = (str(d["kind"]), [str(x) for x in d["ink_left_of_clef"]], k in _clef_change_cells(rec).get(o.get("id"), set()))
+    return out
+
+
+def _event_marks(ev: Dict[str, Any]) -> set:
+    keys = {str(h.get("glyph")) for h in (ev.get("noteheads") or ()) if h.get("glyph")}
+    for g in (ev.get("glyph"), (ev.get("rest") or {}).get("glyph")):
+        if g:
+            keys.add(str(g))
+    return keys
+
+
+def mark_clef_after(events: Sequence[Dict[str, Any]], mid: Optional[Tuple[str, List[str]]]) -> bool:
+    """ROADMAP 2.593 r7: put a mid-bar clef change on the LAST event (in the bar's time order) holding a mark whose ink stands left of the clef's
+    ink (`ev["clef_after"]`); both renderers write the clef right after that event. False where no written event holds such a mark."""
+    if not mid:
+        return False
+    left = set(mid[1])
+    hit = [ev for ev in events if _event_marks(ev) & left]
+    if not hit:
+        return False
+    last = max(hit, key=lambda ev: float(ev.get("x_position") or 0.0))
+    last["clef_after"] = mid[0]
+    return True
+
+
+#: ROADMAP 2.593 r6: the clef change's bar from its own ink (built OFF; `1`/`true`/`yes`/`on` turns it on)
+CLEF_BAR_FROM_INK_ENV = "OMR_CLEF_CHANGE_BAR_FROM_ITS_INK"
+
+
+def clef_bar_from_ink_enabled() -> bool:
+    return os.environ.get(CLEF_BAR_FROM_INK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
 def _after_unread_clef(rec: Any, s: Dict[str, Any], box_obs: Dict[str, Any]) -> bool:
@@ -990,12 +1181,30 @@ def header_clef_guessed_at(run: Any, i: int) -> bool:
 
 
 def _clef_at_bar(run: Any, i: int) -> Optional[str]:
-    """The clef the file writes for bar `i` of `run`: the last READ change at or before it (`clef_from_bar`), else the header clef."""
+    """The clef the file writes for bar `i` of `run`: the last READ change at or before it (`clef_from_bar`), else the header clef.
+    ROADMAP 2.593 r10: a change printed INSIDE bar `i` after marks the file does not write (`clef_mid_at_bar_start`) is written at bar `i`'s
+    start -- never later than its ink."""
     got = run.clef
     for b in sorted(run.clef_from_bar or {}):
         if b <= i:
             got = run.clef_from_bar[b]
+    if clef_mid_at_bar_start(run, i):
+        got = run.clef_mid_bar[i][0]
     return got
+
+
+def clef_mid_at_bar_start(run: Any, i: int) -> bool:
+    """ROADMAP 2.593 r10 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF). As a musician says it: a clef is never written LATER than its ink. A
+    clef printed inside bar `i` after some of its marks is written after them (`mark_clef_after`); where none of those marks is a written event
+    of the bar (Litolff p11 Bassoons bar 202: the rest before the clef is written from another box), its place inside the bar cannot be
+    written, so it is written at the bar's START -- what the flag OFF does -- and marked (blue), never at the next bar. Only where a head of the
+    bar was pitched from it (notes of its own bar follow it); a clef with no note of its bar after it stands before the barline and is written
+    at the next bar, as with the flag OFF (Litolff p11 Bassoons bar 221)."""
+    mid = (getattr(run, "clef_mid_bar", None) or {}).get(i)
+    if not mid or not (len(mid) > 2 and mid[2]):
+        return False            # no head of the bar is pitched from it: it stands at the bar's end and governs the next bar (as OFF)
+    left = set(mid[1])
+    return not any(_event_marks(ev) & left for ev in _events(run.cells.get(i)))
 
 
 @dataclass
@@ -1021,6 +1230,8 @@ class StaffRun:
     #: ROADMAP 2.251 step 2 (flag `OMR_CLEF_CARRY`): bar index -> the clef READ inside this staff that is in force from that bar on
     #: (the clef change written where it is printed; empty with the flag off or no change on the staff).
     clef_from_bar: Dict[int, str] = field(default_factory=dict)
+    #: ROADMAP 2.593 r7: `{bar: (kind, marks left of its ink)}` -- a clef change written after the last of those marks (`_clef_mid_bars`)
+    clef_mid_bar: Dict[int, Tuple[str, List[str]]] = field(default_factory=dict)
     #: ROADMAP 2.481: the header clef rests on priors only (no clef mark read; `adjudicators.clef.CLEF_UNSEEN_REASON`,
     #: filed only with `OMR_CLEF_UNSEEN_GUESS` on) -- written as it was, in blue, with a blue "clef" over the run's first bar.
     clef_unseen: bool = False
@@ -1342,6 +1553,7 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
         run.clef = rec.value(Q.CLEF, key)
         run.clef_unseen = clef_unseen(rec, key)
         run.clef_from_bar = _clef_changes_by_bar(rec, key)
+        run.clef_mid_bar = _clef_mid_bars(rec, key)          # ROADMAP 2.593 r7
         ks = rec.value(Q.KEY_SIGNATURE, key)
         run.fifths = int(ks) if isinstance(ks, int) else None
         run.key_from_bar, run.key_mark_from_bar = _key_changes_by_bar(rec, run)
@@ -4570,12 +4782,30 @@ def _tie_end_unsure(rec: Record, start: str, stop: str) -> List[Dict[str, Any]]:
         if v is not None and (v.get("outcome") != "decided" or v.get("value") is None):
             out.append({"end": end, "why": "far_head_ledger_unread"})
             continue
-        rows = rec.obs(Q.NOTEHEAD_STAFF_POSITION, end)
+        rows = (rec.obs(Q.NOTEHEAD_STAFF_POSITION_INK, end) if _ink_place_on() else rec.obs(Q.NOTEHEAD_STAFF_POSITION, end))
         if rows:
             c = _hhp.contested_position(rows[-1].get("detail"), rows[-1].get("value"))
             if c is not None:
                 out.append(dict(c, end=end))
+            continue
+        # ROADMAP 2.593 (flag `OMR_HEAD_PLACE_FROM_INK`): no reading of this head's own ink fit -- the end is unsure, and says how close it came
+        ab = _head_place_refusals(rec).get(end)
+        if ab is not None:
+            out.append({"end": end, "why": "head_place_no_reading", "margin": ab.get("head_place_margin")})
     return out
+
+
+def _head_place_refusals(rec: Record) -> Dict[str, Dict[str, Any]]:
+    """ROADMAP 2.593: `{head subject: abstention detail}` of the heads whose position the ink measure refused (`head_place_no_reading`),
+    indexed once per record."""
+    idx = rec.__dict__.get("_head_place_refusals")
+    if idx is None:
+        idx = {}
+        for a in rec.abstentions or ():
+            if a.get("quantity") == (Q.NOTEHEAD_STAFF_POSITION_INK if _ink_place_on() else Q.NOTEHEAD_STAFF_POSITION) and a.get("reason") == "head_place_no_reading":
+                idx[str(a.get("subject"))] = a.get("detail") or {}
+        rec.__dict__["_head_place_refusals"] = idx
+    return idx
 
 
 #: ROADMAP 2.343 r2 (Sean 2026-11-24: "Yes, change the wording"; `unread note` is the 2.333 spot mark's own term, `DROPPED_HEAD_SPOT_WORD`, spelled the same).
@@ -4662,12 +4892,17 @@ def _register_unread_kind_runs(measures: Sequence[Dict[str, Any]], runs: Sequenc
         s_, t_ = str(r_["start"]), str(r_["stop"])
         if s_ in index and t_ in index:
             halves.append({"key": ("run", r_["row"]), "kind": "arc", "which": "both", "det": index[s_], "missing": None})
+            if r_.get("guessed_end"):
+                # ROADMAP 2.593 r5: a run left unread because an end's place is GUESSED marks its STOP too -- what that note sounds rests on the arc
+                # (a tie carries the start's accidental across the barline: page-facts, Sean 2026-10-30), so its bar is never written plain
+                halves.append({"key": ("run", r_["row"]), "kind": "arc", "which": "both", "det": index[t_], "missing": None})
         elif (s_ in index) != (t_ in index):
             halves.append({"key": ("run", r_["row"]), "kind": "arc", "which": "start" if s_ in index else "stop",
                            "det": index[s_ if s_ in index else t_], "missing": t_ if s_ in index else s_})
 
 
-def _mark_open_runs(measures: Sequence[Dict[str, Any]], runs: Sequence[Dict[str, Any]], counters: Dict[str, int]) -> None:
+def _mark_open_runs(measures: Sequence[Dict[str, Any]], runs: Sequence[Dict[str, Any]], counters: Dict[str, int],
+                    written: Sequence[Dict[str, Any]] = ()) -> None:
     """ROADMAP 2.594 rule 2 (`OMR_NOT_DROPPED_ARC_OPEN_MARKED`, default ON since 2026-12-17; `not_dropped` states the rule): the note each open run is marked on holds the
     existing red words `arc: tie or slur unread`; the renderer writes them only where that note's event carries no slur and no tie on the arc's side."""
     index: Dict[str, Dict[str, Any]] = {}
@@ -4676,6 +4911,14 @@ def _mark_open_runs(measures: Sequence[Dict[str, Any]], runs: Sequence[Dict[str,
             key = det.get("glyph")
             if key and det.get("category") == "notehead" and not det.get("unison_twin"):
                 index.setdefault(str(key), det)
+    if _not_dropped.open_arc_chord_members_enabled():
+        # ROADMAP 2.593 r8: the runs the page WROTE at each note, per side -- an arc the note carries is one of them before it is the open one
+        for w_ in written:
+            for g_, role_ in ((w_.get("start"), "start"), (w_.get("stop"), "stop")):
+                det = index.get(str(g_)) if g_ else None
+                if det is not None:
+                    det.setdefault("arc_runs_written", {})
+                    det["arc_runs_written"][role_] = det["arc_runs_written"].get(role_, 0) + 1
     for r_ in runs:
         # ROADMAP 2.594 r3 (`OMR_NOT_DROPPED_ARC_BOTH_NOTES`, default ON since 2026-12-17): every note the run names, not only the first
         gots = _not_dropped.open_run_notes(r_) if _not_dropped.arc_both_notes_enabled() else [g_ for g_ in [_not_dropped.open_run_note(r_)] if g_]
@@ -5359,7 +5602,8 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
             continue
         _register_unread_kind_runs(measures, unread_runs, halves)
         if open_runs:
-            _mark_open_runs(measures, open_runs, counters)
+            _mark_open_runs(measures, open_runs, counters,
+                            written=[r_ for r_ in (pa_plan["runs"] if pa_plan is not None else ()) if r_.get("status") == "written"])
         voice_of = _voice_of_notehead(rec, part)
         # ⚠️ An arc is drawn to a note's STEM, not to its head. See
         # `_stem_probes`: this is the `_beam_levels` fault one family over,
@@ -7701,7 +7945,11 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                     include_divisions=first)
                 if condensed:
                     attrs = _insert_transpose(attrs, "      ")
-                if clef_here != prev["clef"] and header_clef_guessed_at(run, i) and "<clef>" in attrs:
+                if clef_here != prev["clef"] and clef_mid_at_bar_start(run, i) and "<clef>" in attrs:
+                    # ROADMAP 2.593 r10: a mid-bar clef whose place among the bar's marks cannot be written: at the bar's start, in blue
+                    attrs = attrs.replace("<clef>", f'<clef color="{GUESS_COLOR}">', 1)
+                    counters["clefs_written_at_bar_start_not_their_ink"] += 1
+                elif clef_here != prev["clef"] and header_clef_guessed_at(run, i) and "<clef>" in attrs:
                     # ROADMAP 2.481: a clef no mark supports is written as chosen, in blue
                     attrs = attrs.replace("<clef>", f'<clef color="{GUESS_COLOR}">', 1)
                     counters["clefs_guessed_written"] += 1
@@ -7766,6 +8014,7 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
             # ⚠️⚠️ ROADMAP 2.98: A LONE WHOLE REST IS THE BAR, sized by the
             # meter the FILE has in force (`judged`), meter verdict or not.
             # See `_lone_whole_rest_is_the_bar` for why this is EXPORT's.
+            _clef_mid = (run.clef_mid_bar or {}).get(i)          # ROADMAP 2.593 r7
             if events:
                 _sized = _lone_whole_rest_is_the_bar(
                     events, meter if meter is not None else in_force)
@@ -7774,6 +8023,7 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                     counters["measure_rests_sized_by_the_file_meter"] += 1
                     counters["measure_rests_sized_by_a_carried_meter"] += (
                         1 if meter is None else 0)
+            _clef_mid_events = events if (_clef_mid and events and mark_clef_after(events, _clef_mid)) else None     # ROADMAP 2.593 r7
             # ⚠️⚠️ ROADMAP 2.8, AND IT IS DECIDED BEFORE ANYTHING IS WRITTEN.
             # A held-out bar takes `_mxl_empty_measure`, which writes the
             # bar's directions itself — so the test cannot sit after the
@@ -8299,6 +8549,9 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                                 counters["dropped_head_spots_marked"] += 1
                         lines.extend(_measure_xml(rec, run, i, events, divisions,
                                                   counters, split=split))
+            if _clef_mid_events is not None and any(e.get("clef_after_written") for e in _clef_mid_events):
+                prev["clef"] = _clef_mid[0]           # ROADMAP 2.593 r7: written after its marks in this bar; the next bar needs no clef of its own
+                counters["clefs_written_at_their_ink"] += 1
             lines.extend(_bl_right)
             lines.append("    </measure>")
     one_chord.bar_declines(False)
@@ -10628,6 +10881,16 @@ def _red_bar_word_xml(word: str, indent: str = "      ") -> str:
             f"{indent}</direction>")
 
 
+def _blue_word_xml(word: str, indent: str = "      ") -> str:
+    """ROADMAP 2.593 r7: words above a note in the guess colour (a guess's reason, never a red bar's)."""
+    return (f'{indent}<direction placement="above">\n'
+            f"{indent}  <direction-type>\n"
+            f'{indent}    <words color="{GUESS_COLOR}">'
+            f"{_legacy._xml_escape(word)}</words>\n"
+            f"{indent}  </direction-type>\n"
+            f"{indent}</direction>")
+
+
 def _gap_xml(units: int, voice: int, indent: str = "      ",
              word: Optional[str] = None) -> List[str]:
     """The unread span: a red `unread` bracket over an INVISIBLE `<forward>`
@@ -10807,6 +11070,8 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
             # a second spelling of it would be a rule nothing forces to agree
             # with the file it is judging.
             units += _event_units(ev, divisions)
+            if ev.get("clef_after"):
+                out.append(_legacy._mxl_attributes_block(ev["clef_after"], None, None, divisions, "      ", include_divisions=False)); ev["clef_after_written"] = True   # ROADMAP 2.593 r7
             continue
         heads = ev.get("noteheads") or []
         if ev.get("unread_mate_beside"):
@@ -10850,6 +11115,10 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
             if _word not in {w for h in heads for w in (h.get("unread_arc_words") or ())}:
                 out.append(_red_bar_word_xml(_word))
                 counters["open_arcs_marked"] += 1
+        if any(arc_guess_starts(h.get("guess")) for h in heads):
+            # ROADMAP 2.593 r7 (`OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`): an arc whose kind follows a guessed note -- blue words at its first note, once
+            out.append(_blue_word_xml(_hpi_words.ARC_FOLLOWS_GUESS_WORD))
+            counters["arcs_following_a_guessed_note"] += 1
         for n, head in enumerate(heads):
             # ⚠️ LOWEST NOTE FIRST — `group_chords_in_measure` already sorts
             # the group that way and the order is load-bearing: MusicXML takes
@@ -11080,6 +11349,9 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
         for _number, _kind in (ev.get("wedge_states") or ()):
             if _kind == "stop":
                 out.append(_legacy._mxl_wedge(_number, _kind, "      "))
+        if ev.get("clef_after"):
+            # ROADMAP 2.593 r7: the clef change printed after this event's ink -- the notes before keep the old clef, those after take the new
+            out.append(_legacy._mxl_attributes_block(ev["clef_after"], None, None, divisions, "      ", include_divisions=False)); ev["clef_after_written"] = True
     return out, units
 
 

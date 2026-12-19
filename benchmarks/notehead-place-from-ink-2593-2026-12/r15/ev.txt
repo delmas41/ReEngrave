@@ -1,0 +1,38 @@
+== litolff
+population by kind (answered, his among the candidates): {'B two ink readings': 98, 'A ink/box': 36, 'D boxed twice': 8} all: {'B two ink readings': 109, 'A ink/box': 37, 'D boxed twice': 8}
+  W0 control filled n=400 spoke 294 contradicts 3
+  W0 control hollow n=339 spoke 179 contradicts 15
+  W0 population n=142 {'his': 74, 'silent': 53, 'other': 15} | by kind {('A', 'his'): 16, ('A', 'other'): 7, ('A', 'silent'): 13, ('B', 'his'): 53, ('B', 'other'): 8, ('B', 'silent'): 37, ('D', 'his'): 5, ('D', 'silent'): 3}
+  W1 control filled n=400 spoke 261 contradicts 12
+  W1 control hollow n=339 spoke 193 contradicts 30
+  W1 population n=142 {'silent': 82, 'his': 52, 'other': 8} | by kind {('A', 'his'): 10, ('A', 'other'): 2, ('A', 'silent'): 24, ('B', 'his'): 39, ('B', 'other'): 6, ('B', 'silent'): 53, ('D', 'his'): 3, ('D', 'silent'): 5}
+  W2 control filled n=400 spoke 400 contradicts 22
+  W2 control hollow n=339 spoke 306 contradicts 53
+  W2 population n=142 {'silent': 71, 'his': 62, 'other': 9} | by kind {('A', 'his'): 28, ('A', 'other'): 4, ('A', 'silent'): 4, ('B', 'his'): 29, ('B', 'other'): 4, ('B', 'silent'): 65, ('D', 'his'): 5, ('D', 'other'): 1, ('D', 'silent'): 2}
+  W3 control filled n=400 spoke 384 contradicts 19
+  W3 control hollow n=339 spoke 227 contradicts 6
+  W3 population n=142 {'his': 83, 'silent': 47, 'other': 12} | by kind {('A', 'his'): 19, ('A', 'other'): 2, ('A', 'silent'): 15, ('B', 'his'): 59, ('B', 'other'): 8, ('B', 'silent'): 31, ('D', 'his'): 5, ('D', 'other'): 2, ('D', 'silent'): 1}
+  W4 control filled n=400 spoke 191 contradicts 16
+  W4 control hollow n=339 spoke 132 contradicts 27
+  W4 population n=142 {'silent': 112, 'other': 11, 'his': 19} | by kind {('A', 'his'): 3, ('A', 'other'): 4, ('A', 'silent'): 29, ('B', 'his'): 16, ('B', 'other'): 7, ('B', 'silent'): 75, ('D', 'silent'): 8}
+  W1 by neighbour class (pop): {('chord', 'silent'): 11, ('next bar', 'silent'): 25, ('bar', 'his'): 21, ('chord', 'his'): 8, ('next bar', 'his'): 23, ('bar', 'other'): 2, ('bar', 'silent'): 8, (None, 'silent'): 38, ('next bar', 'other'): 6}
+  W1 by neighbour class (ctl): {('next bar', 'ok'): 226, ('bar', 'ok'): 266, ('chord', 'ok'): 139, (None, 'ok'): 66, ('bar', 'contra'): 6, ('next bar', 'contra'): 21, ('chord', 'contra'): 15}
+== brahms
+population by kind (answered, his among the candidates): {'F folded': 1, 'B two ink readings': 5, 'D boxed twice': 1} all: {'F folded': 1, 'B two ink readings': 5, 'D boxed twice': 1}
+  W0 control filled n=400 spoke 283 contradicts 0
+  W0 control hollow n=11 spoke 8 contradicts 0
+  W0 population n=7 {'his': 7} | by kind {('B', 'his'): 5, ('D', 'his'): 1, ('F', 'his'): 1}
+  W1 control filled n=400 spoke 258 contradicts 8
+  W1 control hollow n=11 spoke 10 contradicts 2
+  W1 population n=7 {'his': 6, 'silent': 1} | by kind {('B', 'his'): 4, ('B', 'silent'): 1, ('D', 'his'): 1, ('F', 'his'): 1}
+  W2 control filled n=400 spoke 400 contradicts 48
+  W2 control hollow n=11 spoke 6 contradicts 0
+  W2 population n=7 {'silent': 6, 'his': 1} | by kind {('B', 'his'): 1, ('B', 'silent'): 4, ('D', 'silent'): 1, ('F', 'silent'): 1}
+  W3 control filled n=400 spoke 351 contradicts 8
+  W3 control hollow n=11 spoke 3 contradicts 0
+  W3 population n=7 {'silent': 3, 'his': 4} | by kind {('B', 'his'): 4, ('B', 'silent'): 1, ('D', 'silent'): 1, ('F', 'silent'): 1}
+  W4 control filled n=400 spoke 227 contradicts 5
+  W4 control hollow n=11 spoke 5 contradicts 0
+  W4 population n=7 {'silent': 5, 'his': 2} | by kind {('B', 'his'): 2, ('B', 'silent'): 3, ('D', 'silent'): 1, ('F', 'silent'): 1}
+  W1 by neighbour class (pop): {('next bar', 'his'): 4, ('bar', 'his'): 2, ('next bar', 'silent'): 1}
+  W1 by neighbour class (ctl): {('bar', 'contra'): 6, ('bar', 'ok'): 185, ('chord', 'ok'): 186, ('next bar', 'ok'): 26, ('next bar', 'contra'): 4, (None, 'ok'): 4}

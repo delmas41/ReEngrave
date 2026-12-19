@@ -203,6 +203,12 @@ LEDGER_OWNER_RATIO_MIN = 2.0
 LEDGER_OWNER_FLOOR = 0.15
 
 
+def _ink_place_on() -> bool:
+    """ROADMAP 2.593 r10: whether a reader in `head_place_ink.INK_READERS` reads the head\'s place from its ink (`Q.NOTEHEAD_STAFF_POSITION_INK`)."""
+    from .. import head_place_ink as _hpi_seam
+    return _hpi_seam.enabled()
+
+
 def _ledger_owner_comparison(ev: Evidence, cand_keys: Sequence[Optional[str]]
                              ) -> Optional[Tuple[str, Dict[str, Any]]]:
     """ROADMAP 2.37 (Sean's redirect, 2026-09-29, quoted at `gather.
@@ -2449,7 +2455,7 @@ def _local_position(ev: Evidence, head_row: Any) -> Optional[float]:
     """ROADMAP 2.260b r3: a head's staff position in half-steps from its own bar's top line, as the geometry reader measured it against the lines
     of THAT bar (`Q.NOTEHEAD_STAFF_POSITION.value`, float; the line-cut or ink-centre placement where one was made). Used to ask whether two
     heads stand at ONE position -- never to name a pitch (a far head's pitch stays its ledger reading, page-facts s1)."""
-    for p in ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject):
+    for p in (ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=head_row.subject) if _ink_place_on() else ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject)):
         if (p.detail or {}).get("rounded") is not None and isinstance(p.value, (int, float)):
             return float(p.value)
     return None
@@ -2468,7 +2474,7 @@ def _head_step(ev: Evidence, head_row: Any) -> Tuple[Optional[int], str]:
         if v.outcome is Outcome.DECIDED and v.value is not None:
             return int(v.value), "ledger"
         return None, "far_head_ledger_unread"
-    for p in ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject):
+    for p in (ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=head_row.subject) if _ink_place_on() else ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject)):
         r = (p.detail or {}).get("rounded")
         if r is None:
             continue
@@ -2476,6 +2482,42 @@ def _head_step(ev: Evidence, head_row: Any) -> Tuple[Optional[int], str]:
             return None, "far_head_no_ledger_reading"
         return int(r), "geometry"
     return None, "no_position"
+
+
+def _guessed_steps(ev: Evidence, head_row: Any) -> Optional[List[int]]:
+    """ROADMAP 2.593 r5 (flag `OMR_HEAD_PLACE_FROM_INK`; the detail is filed only with it ON): the steps a head's place was GUESSED among
+    (`head_place_candidates`: its own ink allowed more than one, or no reading passed and its ink bounds it), or None for a head whose place
+    was read. A guessed head's first candidate is only its first guess: a decision about an arc at it holds only if EVERY candidate gives it."""
+    for p in (ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=head_row.subject) if _ink_place_on() else ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject)):
+        hc = (p.detail or {}).get("head_place_candidates")
+        if hc:
+            return [int(v) for v in hc]
+    return None
+
+
+def _ink_end_step(ev: Evidence, head_row: Any) -> Optional[int]:
+    """ROADMAP 2.593 r14 (`head_place_ink.ARC_ENDS_FROM_INK_PLACE`, rides `OMR_HEAD_PLACE_FROM_INK`): the step a head's place was READ from
+    its own ink (`head_place_from_ink`, a passed reading -- the place the note is written at), or None where its place was not read from ink."""
+    for p in ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=head_row.subject):
+        v = (p.detail or {}).get("head_place_from_ink")
+        if v is not None:
+            return int(v)
+    return None
+
+
+def _relation_over_guesses(relate: Any, ga: Optional[List[int]], gb: Optional[List[int]], sa: Optional[int], sb: Optional[int]
+                           ) -> Tuple[Optional[str], Optional[bool]]:
+    """ROADMAP 2.593 r5: the arc's relation under EVERY candidate of its guessed end(s) -- `(relation, tie_would_settle)`: the one relation all
+    of them give, else "unread" (never the first candidate's). `tie_would_settle`: one end read, the other guessed, and the read end's step is
+    among the guesses (a "same pitch" tie would then name the guessed head's step -- a count for the owner, never applied here: 2.586/2.591).
+    `(None, None)` where neither end is guessed."""
+    if not ga and not gb:
+        return None, None
+    rels = {relate(x, y) for x in (ga or [sa]) for y in (gb or [sb])}
+    settle = None
+    if bool(ga) != bool(gb):
+        settle = (sb in ga) if ga else (sa in gb)
+    return (rels.pop() if len(rels) == 1 else "unread"), settle
 
 
 def one_end_contested(lk: str, rk: str, sa: int, sb: int, pa: Tuple[Any, Any], pb: Tuple[Any, Any]) -> Optional[Dict[str, Any]]:
@@ -2492,7 +2534,7 @@ def one_end_contested(lk: str, rk: str, sa: int, sb: int, pa: Tuple[Any, Any], p
 def _position_detail(ev: Evidence, head_row: Any) -> Tuple[Optional[Dict[str, Any]], Any]:
     """ROADMAP 2.252 r6: the head's `Q.NOTEHEAD_STAFF_POSITION` (detail, value) -- its own readings, for
     `head_hole_position.contested_position`; `(None, None)` where there is none."""
-    for p in ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject):
+    for p in (ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=head_row.subject) if _ink_place_on() else ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject)):
         return dict(p.detail or {}), p.value
     return None, None
 
@@ -2518,7 +2560,7 @@ def _tall_end_step(ev: Evidence, row: Any, cy: float, h: float, end_y: float) ->
     step, src = _head_step(ev, row)
     if src != "geometry":
         return step, src
-    pr = next((p for p in ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=row.subject) if (p.detail or {}).get("rounded") is not None), None)
+    pr = next((p for p in (ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=row.subject) if _ink_place_on() else ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=row.subject)) if (p.detail or {}).get("rounded") is not None), None)
     half_page = _half_step_from_rows(ev.rows(Q.CELL_STAFF_SPACE, subject=row.subject.at(Kind.CELL)),
                                      ev.rows(Q.GLYPH_BOX, subject=row.subject), h)
     if pr is None or half_page is None or (pr.detail or {}).get("from_head_cut") is not None:
@@ -2551,7 +2593,7 @@ def _head_extent(ev: Evidence, heads: Any, usable: Any, avg_h: float,
     step, src = _head_step(ev, row)
     if src != "geometry":
         return None                       # a far head is read from its ledgers
-    pr = next((p for p in ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=row.subject)
+    pr = next((p for p in (ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=row.subject) if _ink_place_on() else ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=row.subject))
                if (p.detail or {}).get("rounded") is not None), None)
     if pr is None or (pr.detail or {}).get("from_head_cut") is not None:
         return None
@@ -2803,12 +2845,22 @@ def _two_note_reading(ev: Evidence, arc: Any, fs: "_Flank") -> Dict[str, Any]:
     sa, sb = _step_of(ca)[0], _step_of(cb)[0]
     dy = abs(a[3] - b[3]) / fs.avg_h
     near = dy <= limit
-    if sa is None or sb is None:
-        relation = "unread"
-    elif sa == sb:
-        relation = "same" if near else "conflict"
-    else:
-        relation = "different" if not near else "conflict"
+    def _rel(x, y):
+        if x is None or y is None:
+            return "unread"
+        if x == y:
+            return "same" if near else "conflict"
+        return "different" if not near else "conflict"
+    relation = _rel(sa, sb)
+    # ROADMAP 2.593 r5: an end whose place is GUESSED decides nothing its other candidates would not decide too
+    g_rel, g_settle = _relation_over_guesses(_rel, _guessed_steps(ev, a[0]), _guessed_steps(ev, b[0]), sa, sb)
+    if g_rel is not None:
+        out["guessed_end"] = True
+        if g_settle is not None:
+            out["tie_same_pitch_would_settle"] = g_settle
+        if g_rel != relation:
+            out["first_guess_relation"] = relation
+        relation = g_rel
     out.update(start=a[0].subject.to_key(), stop=b[0].subject.to_key(),
                start_step=sa, stop_step=sb,
                start_step_source=_step_of(ca)[1],
@@ -3489,6 +3541,20 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
     else:
         sa, src_a = _head_step(ev, rows[lk])
         sb, src_b = _head_step(ev, rows[rk])
+    if _ink_place_on():
+        from .. import head_place_ink as _hpi_end
+        if _hpi_end.ARC_ENDS_FROM_INK_PLACE:
+            # ROADMAP 2.593 r14: an end whose note's place was read from its own ink is at that place (the place the note is written at),
+            # not at its box's extent, tall end or centre; an end whose place was not read from ink is as before
+            box_steps = (sa, sb)
+            ia, ib = _ink_end_step(ev, rows[lk]), _ink_end_step(ev, rows[rk])
+            if ia is not None:
+                sa, src_a = ia, _hpi_end.ARC_END_INK_SOURCE
+            if ib is not None:
+                sb, src_b = ib, _hpi_end.ARC_END_INK_SOURCE
+            if (sa, sb) != box_steps:
+                b["end_steps_box"] = list(box_steps)
+            _hpi_end.note_arc_end_steps(b, box_steps, (sa, sb), (lk, rk))
     from ..arcs_system import SAME_POSITION_SPACES
     from .. import page_arc_bind as PB
     # ROADMAP 2.260b r3 (OMR_PAGE_CLAIMS; Sean 2026-11-03, page-facts s1: *same pitch is read from POSITION*): where a step is unread, the two
@@ -3509,6 +3575,10 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
             # a fused box's head-sized END is a box edge, not the head's centre: its `dy` is good to a few pixels, not to 0.25 sp, so the
             # two STEPS are the witness here (the box-grain position cannot contradict a half-step it was used to compute)
             near_ = sa_ == sb_
+        if sa_ is not None and sb_ is not None and "ink_place" in (sra, srb) and sa_ == sb_:
+            # ROADMAP 2.593 r14: two notes whose ink places are the same are at one place, however far apart their boxes' centres sit; where
+            # the ink places differ and the notes still sit at one height it stays a contradiction (no kind) -- the ink never makes a slur alone
+            near_ = True
         if sa_ is None or sb_ is None:
             # ⚠️ A STEP UNREAD (a far head whose ledgers the reader could not count) is not a POSITION unread: whether two heads of ONE
             # staff sit at one position is read off their boxes, which is what `adjudicate_tie_pair` has always paired on (page-facts s1:
@@ -3563,6 +3633,25 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
         b["tall_lone_readings"] = {"plain": relation, "at_the_end": alt, "end_steps": [sa2, sb2]}
         if alt != relation and relation != "same":
             relation, b["relation_source"] = "unread", "tall_lone_readings_disagree"
+    # ROADMAP 2.593 r5: an end whose place is GUESSED (its ink allowed several steps) decides nothing its other candidates would not decide too:
+    # the relation must hold under every candidate, else the kind is unread and the ends are marked (never a tie broken or a slur written from a
+    # first guess). Whether a tie may choose the guessed head's step is the owner's open question (2.586/2.591): only counted here.
+    g_rel, g_settle = _relation_over_guesses(lambda x, y: _relation(x, y, cya, cyb, src_a, src_b)[0],
+                                             _guessed_steps(ev, rows[lk]), _guessed_steps(ev, rows[rk]), sa, sb)
+    follows_guess = None
+    if g_rel is not None:
+        b["guessed_end"] = True
+        if g_settle is not None:
+            b["tie_same_pitch_would_settle"] = g_settle
+        if g_rel != relation:
+            b["first_guess_relation"] = relation
+            from .. import head_place_ink as _hpi
+            if _hpi.arc_follows_guess_enabled() and relation in ("same", "different"):
+                # ROADMAP 2.593 r7 (`OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`, built OFF): the kind the WRITTEN (first-candidate, blue) pitch implies is read by
+                # the rules below, as a guess that follows a guess (written blue, `kind_follows_guessed_head`); where the rules give no kind it is unread (r5)
+                follows_guess = g_rel
+            else:
+                relation, b["relation_source"] = g_rel, "head_place_guessed"
     contested = None
     if relation == "conflict" and sa is not None and sb is not None and abs(sa - sb) == 1:
         from .. import head_hole_position as _hhp
@@ -3633,6 +3722,15 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
             b.update(why=_arc_claim.AWAITS_SOUNDING, accidental="pending_sounding")
         else:
             b["why"] = "same_pitch_accidental_" + state
+    if follows_guess is not None:
+        if b.get("kind") in ("tie", "slur") and contested is None:
+            # ROADMAP 2.593 r7: GUESSED -- the kind the written pitch implies, the other kind its candidate (export writes both notes blue)
+            b["kind_follows_guessed_head"] = {"chosen": b["kind"], "candidates": [b["kind"], "slur" if b["kind"] == "tie" else "tie"]}
+        else:
+            # no kind from the written pitch either: unread, as with the switch OFF (r5)
+            for k_ in ("kind", "rule", "why", "accidental", "start_alteration", "stop_alteration"):
+                b.pop(k_, None)
+            b.update(relation=follows_guess, relation_source="head_place_guessed", why="step_" + follows_guess)
     return b
 
 
@@ -3660,7 +3758,7 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
     # decided AFTER this one until `adjudicate.ORDER` moved them up:
     # `Q.NOTEHEAD_POSITION` (a far head's ledger-read position) and
     # `Q.ACCIDENTAL_OWNER` (which head a printed accidental alters).
-    wants=(Q.ARC_BOX, Q.NOTEHEAD_STAFF_POSITION, Q.GLYPH_BOX, Q.STEM,
+    wants=(Q.ARC_BOX, Q.NOTEHEAD_STAFF_POSITION, Q.NOTEHEAD_STAFF_POSITION_INK, Q.GLYPH_BOX, Q.STEM,
            Q.ARC_OWNER, Q.ARC_IS_NOT_AN_ARC, Q.GLYPH_OWNER,
            Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_BOX, Q.NOTEHEAD_POSITION,
            Q.ACCIDENTAL_STAFF_POSITION, Q.ACCIDENTAL_OWNER,
@@ -3739,8 +3837,9 @@ def adjudicate_arc_kind(ev: Evidence) -> Ruling:
     #: the SAME order, so the two witnesses can never be reading different
     #: populations of one arc.
     geom = []
-    for row in ev.rows(Q.NOTEHEAD_STAFF_POSITION,
-                       scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+    for row in (ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK,
+                       scope=Scope.SELF_AND_DESCENDANTS, subject=cell) if _ink_place_on() else ev.rows(Q.NOTEHEAD_STAFF_POSITION,
+                       scope=Scope.SELF_AND_DESCENDANTS, subject=cell)):
         box = boxes.get(row.subject.to_key())
         if box is None:
             continue
@@ -3828,8 +3927,11 @@ def adjudicate_arc_kind(ev: Evidence) -> Ruling:
             pb = _page_binding(ev, arc)
             if pb is not None and pb.get("kind") in ("tie", "slur"):
                 grammar["page_binding"] = pb
+                fg = pb.get("kind_follows_guessed_head")
                 return Ruling(value=pb["kind"], reason=pb["kind"],
                               used=(arc.id, pb["sysarc_id"]) + tuple(pb.get("head_ids") or ()),
+                              # ROADMAP 2.593 r7: a kind that follows a guessed head carries the other kind as its candidate
+                              candidates=tuple(R.Candidate(value=k_, support=1.0) for k_ in fg["candidates"]) if fg else (),
                               detail={"grammar": grammar, "detector_class": str(arc.value), "page_binding": pb})
             if pb is not None:
                 grammar["page_binding"] = pb
@@ -3839,6 +3941,11 @@ def adjudicate_arc_kind(ev: Evidence) -> Ruling:
                 return Ruling(value=None, reason="same_pitch_awaits_sounding", used=(arc.id, pb["sysarc_id"]) + tuple(pb.get("head_ids") or ()),
                               detail={"grammar": grammar, "detector_class": str(arc.value), "page_binding": pb,
                                       "pending_sounding": {"start": pb["start"], "stop": pb["stop"]}})
+            if pb is not None and pb.get("relation_source") == "head_place_guessed" and pb.get("start") and pb.get("stop"):
+                # ROADMAP 2.593 r5: an end's place is GUESSED and its candidates do not all give one relation -- the kind is unread (written as
+                # neither, the notes marked), never the detector's class of a piece nor a tie broken from a first guess
+                return Ruling(value=None, reason="arc_ends_unread", used=(arc.id,),
+                              detail={"grammar": grammar, "detector_class": str(arc.value), "page_binding": pb, "guessed_end": True})
             if pb is not None and pb.get("why") in ("tie_box_end_only_at_a_stem_tip", "step_conflict_one_end_contested"):
                 # ROADMAP 2.252 r2: the end's own head is unread, so the two-note reading below would pair the same wrong head (it takes
                 # the column's extreme head); the arc is still an arc and is written as neither kind -- counted, never a guessed slur
@@ -3847,6 +3954,11 @@ def adjudicate_arc_kind(ev: Evidence) -> Ruling:
         fs = _flank_search(ev, arc)
         two_note = _two_note_reading(ev, arc, fs)
         stack = _stack_reading(ev, arc, fs, two_note)
+        if two_note.get("guessed_end") and "first_guess_relation" in two_note:
+            # ROADMAP 2.593 r5: the same on the cell's two-note reading -- a guessed end whose candidates disagree decides no kind
+            grammar["tie_slur_rule"] = {"two_note": {k: v for k, v in two_note.items() if k != "_heads"}, "rule": None, "detector_class": detector}
+            return Ruling(value=None, reason="arc_ends_unread", used=(arc.id,),
+                          detail={"grammar": grammar, "detector_class": str(arc.value), "guessed_end": True})
         if _arc_claim.kind_enabled():
             # lane-arcs-claim-1029 (OMR_ARC_KIND_FROM_ENDS): Sean's tie rule on the two end heads; the detector's class is a PRIOR, recorded, never an
             # input. Each exit the class used to take is replaced: no opinion from the ends -> the system curve's anchored shape -> else ABSTAIN
@@ -7075,7 +7187,7 @@ def _chord_note_own_ties(ev: Evidence, ctx: Dict[int, Dict[str, Any]], used: Lis
     implicates=(Q.PAGE_ARC_BINDING, Q.ARC_KIND, Q.TIE_PAIR, Q.NOTEHEAD_STAFF_POSITION),
     composed_from=(Q.PAGE_ARC, Q.GLYPH_BOX, Q.NOTEHEAD_STAFF_POSITION),
     scope=Kind.PAGE,
-    wants=(Q.PAGE_ARC, Q.ARC_BOX, Q.NOTEHEAD_STAFF_POSITION, Q.GLYPH_BOX, Q.STEM, Q.ARC_OWNER, Q.ARC_IS_NOT_AN_ARC, Q.GLYPH_OWNER,
+    wants=(Q.PAGE_ARC, Q.ARC_BOX, Q.NOTEHEAD_STAFF_POSITION, Q.NOTEHEAD_STAFF_POSITION_INK, Q.GLYPH_BOX, Q.STEM, Q.ARC_OWNER, Q.ARC_IS_NOT_AN_ARC, Q.GLYPH_OWNER,
            Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_BOX, Q.NOTEHEAD_POSITION, Q.ACCIDENTAL_STAFF_POSITION, Q.ACCIDENTAL_OWNER, Q.CELL_STAFF_SPACE,
            Q.MARK_GROUP, Q.PAGE_STROKE, Q.CLAIMED_AREA, Q.STAFF_LINES),
     subjects_from=Q.PAGE_ARC,
@@ -7256,14 +7368,20 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
             entry.update(status=PB.WRITTEN, kind=b["kind"], start=b["start"], stop=b["stop"], relation=b.get("relation"),
                          crosses_barline=b.get("crosses_barline"), rule=b.get("rule"),
                          closest=[s_ for s_ in ("left", "right") if b[s_].get("outside_window")])
+            if b.get("kind_follows_guessed_head"):
+                entry["kind_follows_guessed_head"] = b["kind_follows_guessed_head"]          # ROADMAP 2.593 r7: written GUESSED (blue)
             used.extend(b.get("head_ids") or ())
         else:
             why = b.get("why") or next((b[s_].get("unbound") for s_ in ("left", "right") if b[s_].get("unbound")), None) or "no_kind"
             entry.update(status=PB.ABSTAINED, why=why)
-            if why == "step_between" and b.get("start") and b.get("stop"):
+            if (why == "step_between" or (why == "step_unread" and b.get("relation_source") == "head_place_guessed")) and b.get("start") and b.get("stop"):
+                # ROADMAP 2.593 r5: an end whose place is GUESSED and whose candidates do not all give one kind -- the same: the kind is unread and the
+                # notes are marked (`arc: tie or slur unread`), never a tie broken or a slur written from a first guess
                 # ROADMAP 2.305 r2: both ends name two heads, and their positions do not tell tie from slur: the arc is this ink's and its KIND is unread. Its
                 # witnessing boxes write nothing either (rule 8: the old path's slur is the guess this refusal is) -- counted by EXPORT, never a slur.
                 entry.update(kind_unread=True, start=b["start"], stop=b["stop"], local_positions=b.get("local_positions"))
+                if b.get("relation_source") == "head_place_guessed":
+                    entry["guessed_end"] = True
             for s_ in ("left", "right"):
                 if b[s_].get("unbound"):
                     entry.setdefault("unbound", {})[s_] = {k: v for k, v in b[s_].items() if k in ("unbound", "candidates", "margin_spaces")}

@@ -1,0 +1,25 @@
+3 mark:clef unwritten->right
+3 mark:clef wrong->right
+17 mark:word right->wrong
+4 pitch right->wrong
+29 pitch wrong->right
+1 slash right->gone
+2 slur right->wrong
+1 slur unwritten->right
+2 slur wrong->right
+6 tie unwritten->right
+6 tie unwritten->wrong
+5 tie wrong->right
+2 tie unwritten->wrong Clarinets bar 48 beat 0 G4 T tied OFF  ON not tied blue blue
+2 tie unwritten->wrong Bassoons bar 48 beat 0 B2 T tied OFF  ON not tied blue blue
+4 pitch right->wrong Bassoon bar 89 beat 0 C3 T C3 OFF C3 ON Cb3 blue blue
+4 pitch right->wrong Horn bar 94 beat 0 E5 T E5 OFF E5 ON D5 blue blue
+4 pitch right->wrong Violin bar 106 beat 0.5 D5 T D5 OFF D5 ON Eb5 blue blue
+4 slur right->wrong Violin bar 106 slur beat 0 -> bar 106 beat 0.5 T slur bar 106 beat 0 -> bar 106 beat 0.5 OFF slur bar 106 beat 0 -> bar 106 beat 0.5 ON slur bar 106 beat 0 -> bar 106 beat 0.5 (on another note: stop Eb5) plain marked
+6 tie unwritten->wrong Violin bar 157 beat 0 D5 T tied OFF  ON not tied blue blue
+10 pitch right->wrong Violin bar 289 beat 0 Eb4 T Eb4 OFF Eb4 ON D4 blue blue
+10 slash right->gone Violin bar 289 beat 0 Eb4 T slash OFF 1 stroke ON  None hidden
+10 slur right->wrong Oboe bar 290 extra slur beat 0 -> bar 291 beat 0 T none OFF (absent) ON slur bar 290 beat 0 -> bar 291 beat 0 plain hidden
+10 tie unwritten->wrong Oboe bar 288 beat 0 Eb5 T tied OFF  ON not tied blue blue
+10 tie unwritten->wrong Oboe bar 290 beat 0 Eb5 T tied OFF  ON not tied blue blue
+10 tie unwritten->wrong Clarinet bar 292 beat 0 G4 T tied OFF  ON not tied blue blue
