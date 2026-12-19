@@ -709,3 +709,17 @@ settled quietly for the new reader.
   `answers/answers-2593-r16-horn-94.json`). His truth's E5 was a slip; our ink reading is right; the manager's look ("the head sits
   in the top space") was wrong. The landing read therefore has NO pitch right -> wrong on his pages, and round 16's "boxed twice"
   count loses one of its three wrong cases. The truth session is told.
+
+## The landing's gate caught a real fault (2026-12-19 afternoon; the landing agent's numbers; `origin/lane-2.593-landing` 86484da6f = main + the lane + the flip; NOT on main)
+- With the four switches ON by default the fast tier failed 127 tests in 24 files (13,951 pass). Twenty files fail through
+  `OMR_HEAD_PLACE_FROM_INK` alone, and the cause is in the lane, not in the tests: with the switch ON every reader of a head's place
+  reads ONLY `Q.NOTEHEAD_STAFF_POSITION_INK`, which GATHER files only when the switch is ON. A record gathered before the lane has
+  no such rows, so re-adjudicated on the new defaults it loses nearly everything -- the saved Brahms slice of the 20261029-night
+  gather: pitched notes 4,764 -> 6, ties 934 -> 0, slurs 582 -> 0, accidentals 1,096 -> 0, red 633 -> 4,722; nothing raised.
+  The lane's own rule ("no ink reading -> as today") was never met by a record with no ink rows: all sixteen rounds read pages
+  gathered with the switch on, and ran the fast tier with it off.
+- The landing read Sean approved was real pages gathered ON; it stands. Round 17 (Opus, a fix round to the landing): one definition
+  of the fallback used by every reader; proofs on an old record (identical to OFF), a new record (identical to the lane today)
+  and a control from a real pre-lane slice that fails on the old commit.
+- MANAGER'S LESSON (OURS): a lane's last round before its landing read runs the fast tier with its switches ON, and re-adjudicates
+  one saved gather made without them. The gate "fast tier on the merged tree" did its job here; the lane brief should have.
