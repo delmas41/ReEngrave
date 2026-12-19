@@ -1753,7 +1753,7 @@ def _printed_above_its_staff_word(folded: str) -> bool:
 
 
 def _catalog_near_miss_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]) -> List[Dict[str, Any]]:
-    """ROADMAP 2.602 round 2 (flag `OMR_WORD_NEAR_MISS_CATALOG`, default OFF; needs `OMR_KEEP_REFUSED_WORD_READINGS`). The reader saw almost
+    """ROADMAP 2.602 round 2 (flag `OMR_WORD_NEAR_MISS_CATALOG`, default OFF; it keeps the refused readings itself, `word_near_miss.keep_readings_enabled`). The reader saw almost
     a word the score can print: a candidate of THIS bar of THIS staff that the lexicon refused, whose own reading is close
     (`word_near_miss.catalog_near_miss`) to a catalog word of the score's languages, is that word, GUESSED (blue), carrying every catalog
     word it is close to. NEVER a word of four letters or fewer unless another staff of the system READ that word at the same place; NEVER

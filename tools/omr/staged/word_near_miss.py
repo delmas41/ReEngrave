@@ -25,7 +25,9 @@ MAX_EDITS = 1
 
 
 def keep_readings_enabled() -> bool:
-    return os.environ.get(KEEP_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+    """GATHER records each refused candidate's strings when `OMR_KEEP_REFUSED_WORD_READINGS` is on, OR when `OMR_WORD_NEAR_MISS_CATALOG` is
+    (ROADMAP 2.602 round 3 part 2: the catalog near miss cannot work without the kept readings, so it keeps them itself). The ONE definition."""
+    return os.environ.get(KEEP_ENV, "0").strip().lower() in ("1", "true", "yes", "on") or catalog_near_miss_enabled()
 
 
 def near_miss_enabled() -> bool:
@@ -296,7 +298,7 @@ def near_miss(readings: Iterable[str], word_core: str) -> Optional[str]:
 
 # ---------------------------------------------------------------------------------------------------------------------------------
 # ROADMAP 2.602 round 2 -- THE NEAR MISS OF A CATALOG WORD. Flag `OMR_WORD_NEAR_MISS_CATALOG`, default OFF; read at ADJUDICATE
-# (`adjudicators/text._catalog_near_miss_words`) over the refused readings `OMR_KEEP_REFUSED_WORD_READINGS` records (both must be on).
+# (`adjudicators/text._catalog_near_miss_words`) over the refused readings `OMR_KEEP_REFUSED_WORD_READINGS` records; this switch keeps them itself (`keep_readings_enabled`).
 #
 # THE RULE AS A MUSICIAN WOULD SAY IT: the reader saw almost a word the score can print -- `CTESC.` for `cresc.`, `dimtn.` for `dimin.`
 # -- so it is that word, written blue (GUESSED) carrying every catalog word it is close to. NEVER a word of four letters or fewer

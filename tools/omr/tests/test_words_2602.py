@@ -168,3 +168,18 @@ def test_a_staff_with_no_name_is_cannot_tell_and_keeps_the_copy(monkeypatch):
 def test_another_word_is_never_refused_by_this_rule(monkeypatch):
     assert not _copy_check(monkeypatch, "woodwind", "dolce")
     assert not _copy_check(monkeypatch, "woodwind", "cresc.")
+
+
+# ---- round 3 part 2: the catalog near miss keeps the refused readings itself ----
+
+def test_catalog_near_miss_alone_keeps_the_readings_and_writes_the_word(monkeypatch):
+    monkeypatch.delenv(WN.KEEP_ENV, raising=False)
+    monkeypatch.delenv(WN.CATALOG_ENV, raising=False)
+    assert not WN.keep_readings_enabled()
+    monkeypatch.setenv(WN.KEEP_ENV, "1")
+    assert WN.keep_readings_enabled()                       # the 2.588 switch works alone, as before
+    monkeypatch.delenv(WN.KEEP_ENV)
+    monkeypatch.setenv(WN.CATALOG_ENV, "1")
+    assert WN.keep_readings_enabled()                       # the catalog switch alone keeps them
+    for reading in ("c7esc.", "CTESC."):                    # real rows, Litolff p2 / p10
+        assert WN.catalog_near_miss([reading], WN.catalog(SCOPE)) == ["cresc"]
