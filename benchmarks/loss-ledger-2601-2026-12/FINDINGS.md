@@ -351,3 +351,26 @@ choose from; add those verdicts to the lean read before the next shared reading 
   run with its head, so a later reader can set a stem aside up to its end; (b) the 71 "invented" reads sorted into printed-and-
   missing-from-truth / word letters / misaligned, which is a truth question for the bar-truth session as much as ours. Files:
   `/private/tmp/claude-501/s/939606582134/scratchpad/probe-F3/` (`still_bad_F3.png`, `ctlA_brahms_0.png`, `ink3.py`, `letters3.py`).
+
+## The ledger on the shared reading of main d1f8983df (2026-12-18 night; a runner's serial run, Litolff 3604 s, Brahms 7396 s, companion pages 1641 s; no word-reader stall in any gather log; `summary_baseline_d1f8983df.txt`)
+
+The first reading with 2.588 r4 (every word echoed), 2.599 (the filled natural) and 2.589 (hairpins) ON, with the alone-page
+checks saved by `make_baseline` itself and round 4's lean reads (`wedge_anchor`, `tremolo_binding`) kept. Totals AGREE with
+`bar_truth score` on every kind and page. Note place (2.593) and ties and slurs (2.595) are NOT in it.
+
+- First losses 945 (hidden 413), 649 more hanging, right 12923 -- from 1058 (462), 597, 12862 on 6937ae882. His marks lost or
+  wrong 794 (hidden 343); our extra marks 151 (hidden 70).
+- By stage: ADJUDICATE 585, GATHER 247, EXPORT 52, cannot tell 45, EVALUATE 10, after GATHER 6 (EXPORT was 122 and "after
+  GATHER" 41: round 3 and 4's relabelling of slid bars and hairpins, not gains).
+- By kind, right of his marks (Breitkopf / Litolff): notes 2643 of 2728 / 6993 of 7651; ties 155 of 188 / 295 of 488 (Litolff:
+  40 first losses, 153 hanging on a lost or wrong note); slurs 75 of 110 / 61 of 115; words 37 of 80 / 60 of 95; dynamics 87 of
+  101 / 291 of 343 (and 21 / 17 of ours where he has none); staccato 192 of 205 / 67 of 86; rests 545 of 562 / 1243 of 1285;
+  slashes 5 of 6 / 40 of 84; hairpins 70 of 92 / 0 of 2; graces 0 of 6 / 0 of 4 (no reader).
+- Largest groups by the record's own words (labels, not likenesses): no box at a note's place 2 / 52; no sign read before the
+  note 4 / 35 (was 10 / 91 before the natural rule); a head box kept where nothing is printed, ours 6 / 31; a step off with the
+  box at our height 0 / 29 (note place's ground); words the text reader read nothing for 16 / 11 and 3 / 11; no rest box 1 / 24;
+  `dynamicF` boxed where he has none, ours 17 / 4; no dot box at a head 8 / 12; arcs left open or bound otherwise, all reasons
+  together about 95 first losses on both publishers (ties and slurs' ground).
+- MANAGER (OURS): the two largest pools with a built lane are note place (about 30 of some 80 step-off notes) and the arcs
+  (2.595, stacked on note place tonight as round 8). Probed tonight under the gate: W, the words lost on every staff of a system,
+  given to the text reader three ways; E, the 52 EXPORT rows (decided and not written).
