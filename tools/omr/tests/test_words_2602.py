@@ -118,3 +118,10 @@ def test_basso_already_on_the_lowest_staff_stays(monkeypatch, page):
     info = {"candidates": [SimpleNamespace(staff_index=4, measure_index=0)], "seen": {}}
     found, notes = WA.apply(pws, pd, [_d("Bassi.", staff=4, ci=0, category="part")], info)
     assert found[0].staff_index == 4 and not notes
+
+
+def test_a_technique_or_tempo_near_miss_follows_todays_staff_below_rule():
+    # Litolff p9 bar 254: `ptcz` -> `pizz` found under the violins belongs to the viola below (Sean 2026-10-08, the READ word's rule)
+    from tools.omr.staged.adjudicators.text import _printed_above_its_staff_word
+    assert _printed_above_its_staff_word("pizz") and _printed_above_its_staff_word("arco")
+    assert not _printed_above_its_staff_word("cresc") and not _printed_above_its_staff_word("dolce")

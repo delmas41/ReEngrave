@@ -1729,6 +1729,15 @@ def _ink_echo_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]) -
     return out
 
 
+def _printed_above_its_staff_word(folded: str) -> bool:
+    """A catalog word (folded) that is printed ABOVE the staff it governs: a technique word of `direction_text.ABOVE_STAFF_TERMS` or a tempo
+    word of the lexicon (the same words `direction_text._printed_above_its_staff` moves to the staff below)."""
+    from ...direction_text import ABOVE_STAFF_TERMS
+    from ...direction_lexicon import TERMS
+    from .. import word_near_miss as WN
+    return folded in {WN.fold(t) for t in ABOVE_STAFF_TERMS} or any(WN.fold(t) == folded and c == "tempo" for t, c in TERMS.items())
+
+
 def _catalog_near_miss_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]) -> List[Dict[str, Any]]:
     """ROADMAP 2.602 round 2 (flag `OMR_WORD_NEAR_MISS_CATALOG`, default OFF; needs `OMR_KEEP_REFUSED_WORD_READINGS`). The reader saw almost
     a word the score can print: a candidate of THIS bar of THIS staff that the lexicon refused, whose own reading is close
@@ -1736,7 +1745,8 @@ def _catalog_near_miss_words(ev: Evidence, mine: str, taken: Sequence[Sequence[f
     word it is close to. NEVER a word of four letters or fewer unless another staff of the system READ that word at the same place; NEVER
     a word across a barline (the candidate's box must lie inside its own bar); NEVER plain; close to two words stays two candidates, both
     written, neither chosen; close to nothing stays refused. Never where the staff READ a word at that place, never over a note's head or
-    flag, never twice over one place (`taken`: a word another rule already wrote here). `Basso`/`Bassi` follow
+    flag, never twice over one place (`taken`: a word another rule, or a second window, already wrote here). A tempo or technique word found
+    in the gap under a staff goes to the staff below, as today's rule does for a READ one. `Basso`/`Bassi` follow
     `OMR_BASSO_ON_THE_LOWEST_STAFF` (written on the system's lowest staff, else not at all by this rule); any other part name stays on the
     staff the band rule gives (2.602 r2: the staff of a `Vcl.` between two staves is not settled)."""
     from .. import word_near_miss as WN
@@ -1750,7 +1760,7 @@ def _catalog_near_miss_words(ev: Evidence, mine: str, taken: Sequence[Sequence[f
         bb, rd = d.get("bbox_page_px"), d.get("readings")
         if a.reason == ABSTAIN.NO_READING and rd and "scope_languages" in d and isinstance(bb, (list, tuple)) and len(bb) == 4:
             cands.append(dict(box=[float(v) for v in bb], staff=a.subject.at(Kind.STAFF).to_key(), cell=a.subject.cell, id=a.id,
-                              readings=list(rd), languages=d.get("scope_languages")))
+                              readings=list(rd), languages=d.get("scope_languages"), placement=d.get("placement")))
     if not cands:
         return []
     read = []
@@ -1799,6 +1809,14 @@ def _catalog_near_miss_words(ev: Evidence, mine: str, taken: Sequence[Sequence[f
             continue
         lowest_name = all(w in WA.LOWEST_STAFF_NAMES for w in keep)
         target = c["staff"]
+        if c.get("placement") == "below" and all(_printed_above_its_staff_word(w) for w in keep):
+            # today's rule for a READ tempo or technique word (`direction_text._give_tempo_to_the_staff_below`, Sean 2026-10-08): found in
+            # the gap under a staff, it is the next staff's -- unless this is the system's last staff
+            nxt = int(str(c["staff"]).split("/")[-1]) + 1
+            if lowest is None:
+                continue                                       # the next staff cannot be told: write nothing
+            if nxt <= int(str(lowest).split("/")[-1]):
+                target = "%s/%d" % ("/".join(str(c["staff"]).split("/")[:-1]), nxt)
         if lowest_name:
             if not WA.basso_enabled() or lowest is None:
                 continue                                       # a Basso/Bassi near miss is written only where its staff is known
@@ -1808,6 +1826,7 @@ def _catalog_near_miss_words(ev: Evidence, mine: str, taken: Sequence[Sequence[f
         if cell_box is None or b[0] < cell_box[0] or b[2] > cell_box[2]:
             continue                                           # never across a barline (nor where the bar's edges are unknown)
         texts = [WN.catalog(c["languages"]).get(w, w) for w in keep]
+        taken = list(taken) + [b]                              # a second window over the same printed word writes nothing
         out.append({"x_page": b[0], "box": b, "letters": [], "withheld": 0, "candidates_refused": [c["id"]],
                     "text": texts[0] if len(texts) == 1 else " / ".join(texts), "reading": c["readings"][0],
                     "witness": None, "guess_candidates": [{"value": t, "support": None} for t in texts],

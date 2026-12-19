@@ -716,6 +716,9 @@ NOT_A_STAGE = frozenset({
     # no cell, no quantity named) -- `gather.gather_direction_words` (via `_word_ink_echoes`) and ADJUDICATE `text._near_miss_words` /
     # `text._ink_echo_words` are its stages, and they declare what they read and file.
     "word_near_miss.py",
+    # ROADMAP 2.602 r2. `word_admission.py` is PURE (a page's READ words, its staves and the reader's info in; the words kept, mended or moved
+    # and a note per candidate out: no log, no cell, no quantity named) -- `gather.gather_direction_words` is its stage.
+    "word_admission.py",
     # ROADMAP 2.162 / 2.165. `bar_length.py` is the ONE bar-length helper: given a caller's log, cell and the standing
     # duration verdicts the caller already chose, it sums them per `Q.EVENT` (known / a range over narrowed candidates /
     # unknown). It writes nothing and runs no stage; its callers (ADJUDICATE `rhythm._bar_lengths_for`, EVALUATE

@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 154 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 26 gaps; 357 flag predicates; 31 record calls this map cannot resolve.
+Today: 154 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 26 gaps; 362 flag predicates; 31 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -786,9 +786,10 @@ Which edition and movement this is; scanned or engraved.
 
 - `cell_box` filed by: GATHER `gather.py:gather_detections`
 - `cell_box` abstained by (not a producer): `gather.py:gather_detections`
-- `cell_box` declared in `wants` (not a read): `adjudicate_arc_kind`, `adjudicate_dot_role`, `adjudicate_empty_bar_whole_rest`, `adjudicate_endings`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_page_arc_binding`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_head_contact`, `adjudicate_tie_pair`, `adjudicate_unread_mark`, `adjudicate_wedge_anchor`
+- `cell_box` declared in `wants` (not a read): `adjudicate_arc_kind`, `adjudicate_direction`, `adjudicate_dot_role`, `adjudicate_empty_bar_whole_rest`, `adjudicate_endings`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_page_arc_binding`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_head_contact`, `adjudicate_tie_pair`, `adjudicate_unread_mark`, `adjudicate_wedge_anchor`
 - `cell_box` read by ADJUDICATE: `adjudicators/family_precision.py:_cell_box_page_px`, `adjudicators/notehead_precision.py:_arc_tail_refusal`, `adjudicators/notehead_precision.py:_cell_box_page`, `adjudicators/ownership.py:_flank_search.cell_box`, `adjudicators/ownership.py:_joins_not_at_a_barline`, `adjudicators/ownership.py:_wedge_page_binding`, `adjudicators/ownership.py:adjudicate_page_arc_binding`, `adjudicators/repeats.py:adjudicate_endings`, `adjudicators/rest_search.py:_other_players_whole_rest`, `adjudicators/rhythm.py:_dot_page_context`, `adjudicators/stem_value.py:_crop_bounds`, `adjudicators/unread_mark.py:_cell_box`
 - `cell_box` read by EXPORT: `export.py:build`
+- `cell_box` read only OFF by default: `adjudicators/text.py:_catalog_near_miss_words`
 - `cell_box` belongs to: `--mark box`
 
 ### `cell_ink_pieces` (Q.CELL_INK_PIECES) -- LIVE
@@ -890,7 +891,7 @@ Which edition and movement this is; scanned or engraved.
 - `direction_word` read by ADJUDICATE: `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/ownership.py:_closest_sides`, `adjudicators/ownership.py:_wedge_page_binding`, `adjudicators/text.py:_ink_echo_words`, `adjudicators/text.py:adjudicate_direction`, `adjudicators/text.py:adjudicate_dynamic`, `adjudicators/text.py:unread_text_lines`, `adjudicators/unread_mark.py:_text_and_dynamic_boxes`
 - `direction_word` read by EVALUATE: `consequences.py:_marking_words`, `consequences.py:_missed_rest_witness`
 - `direction_word` read by EXPORT: `export.py:_other_mark_boxes`
-- `direction_word` read only OFF by default: `adjudicators/text.py:_copy_refused_by_ink`, `adjudicators/text.py:_near_miss_words`
+- `direction_word` read only OFF by default: `adjudicators/text.py:_catalog_near_miss_words`, `adjudicators/text.py:_copy_refused_by_ink`, `adjudicators/text.py:_near_miss_words`
 - `direction_word` belongs to: `--mark word`
 
 ### `document_identity` (Q.DOCUMENT_IDENTITY) -- LIVE
@@ -1110,7 +1111,7 @@ Which edition and movement this is; scanned or engraved.
 - `glyph_box` read by INFER: `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `inferences.py:_events_with_x`, `inferences.py:_simultaneous_heads`
 - `glyph_box` read by EXPORT: `export.py:_attach_unplaced`, `export.py:_bar_has_other_head_or_rest_box`, `export.py:_clipped_piece_of_the_next_staff`, `export.py:_detector_view_census`, `export.py:_file_dropped_heads`, `export.py:_head_touches_a_letter_or_whole_rest`, `export.py:_notehead_page_boxes`, `export.py:_other_mark_boxes`, `export.py:_place_notes`, `export.py:_rest_box_is_the_found_rest_or_the_next_staffs`, `export.py:_rest_twin_in_bar`, `export.py:_settle_folded_pitches`, `export.py:_step_rule_heads`, `export.py:coverage`
 - `glyph_box` read by tools: `ink_owner.py:_mark_claims`, `not_dropped.py:_boxes_on_claim_ink`, `trace.py:empty_claims`, `trace.py:population_of`
-- `glyph_box` read only OFF by default: `adjudicators/family_precision.py:_rest_off_center_refusal`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/ownership.py:adjudicate_wedge_anchor`, `adjudicators/rhythm.py:_whole_head`, `adjudicators/rhythm.py:stem_reach_equivalent`, `adjudicators/stroke_owner.py:_ink_consult`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `adjudicators/text.py:_near_miss_words`, `export_unison.py:arc_side`
+- `glyph_box` read only OFF by default: `adjudicators/family_precision.py:_rest_off_center_refusal`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/ownership.py:adjudicate_wedge_anchor`, `adjudicators/rhythm.py:_whole_head`, `adjudicators/rhythm.py:stem_reach_equivalent`, `adjudicators/stroke_owner.py:_ink_consult`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `adjudicators/text.py:_catalog_near_miss_words`, `adjudicators/text.py:_near_miss_words`, `export_unison.py:arc_side`
 - `glyph_box` belongs to: `--mark notehead`, `--mark arc`, `--mark hairpin`, `--mark dynamic`, `--mark box`
 
 ### `glyph_conf` (Q.GLYPH_CONF) -- LIVE
@@ -1960,6 +1961,7 @@ Which edition and movement this is; scanned or engraved.
 - `system_staff_count` decided by: ADJUDICATE `adjudicators/structure.py:adjudicate_system_staff_count`
 - `system_staff_count` declared in `wants` (not a read): `adjudicate_direction`, `adjudicate_group_symbol`, `adjudicate_key_change`, `adjudicate_meter`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_part_partition`, `adjudicate_repeat_barlines`, `adjudicate_slot_index`, `adjudicate_system_membership`, `adjudicate_system_staff_count`
 - `system_staff_count` read by ADJUDICATE: `adjudicators/identity.py:adjudicate_part_partition`, `adjudicators/identity.py:adjudicate_slot_index`, `adjudicators/key_change.py:adjudicate_key_change`, `adjudicators/notehead_precision.py:_is_a_meter_digit`, `adjudicators/notehead_precision.py:_meter_digit_cross_staff_count`, `adjudicators/repeats.py:adjudicate_repeat_barlines`, `adjudicators/rhythm.py:_total_staff_count`, `adjudicators/rhythm.py:adjudicate_meter`, `adjudicators/structure.py:adjudicate_system_membership`, `adjudicators/structure.py:adjudicate_system_staff_count`, `adjudicators/text.py:_held_back`, `groups.py:_slot_fact`
+- `system_staff_count` read only OFF by default: `adjudicators/text.py:_catalog_near_miss_words`
 - `system_staff_count` belongs to: `--mark barline`, `--mark staff`
 
 ### `systemic_column` (Q.SYSTEMIC_COLUMN) -- NOT-IN-USE
