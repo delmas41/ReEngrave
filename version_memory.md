@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-19 -- ROADMAP 2.602 LANDED (lane-2.602-r3, 36a618db2): five word switches DEFAULT ON
+
+Words and dynamics: the catalog near miss of a printed word, no word from outside the score's languages, no lone `a` read from a note, `Basso`/`Bassi` named on the lowest staff, and `pizz.`/`arco` never copied onto a staff known not to be a string staff. Switches `OMR_WORD_NEAR_MISS_CATALOG`, `OMR_NO_WORD_OUTSIDE_SCORE_LANGUAGES`, `OMR_NO_LONE_A`, `OMR_BASSO_ON_THE_LOWEST_STAFF`, `OMR_COPY_PIZZ_ARCO_ONLY_TO_STRING_STAVES`: unset is ON, only 0, empty, false, no or off turns one off (`word_admission._on`, `word_near_miss`). `OMR_KEEP_REFUSED_WORD_READINGS` unchanged (the near-miss switch keeps the readings itself). Flag rows, data-flow regenerated; no new measurement at landing. Commit: see `git log` for "2.602: five word switches default ON".
+
 ## 2026-12-18 -- ROADMAP 2.589 LANDED (lane-2.589): printed hairpins; `OMR_HAIRPIN_TIP_NOT_BLOCKED_BY_BARLINE_INK` and `OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS` DEFAULT ON
 
 Merged `origin/lane-2.589` and flipped both switches ON (env 0 turns each off). STAGED ADJUDICATE `hairpin_bind.adjudicate_wedge_anchor`: a head box the barline's ink owns never blocks a hairpin's tip. STAGED GATHER (hairpin reach pass): isolation judged with the detector's point marks set aside. Page sample ON-only: Brahms +4 hairpins, Litolff none, none lost, judged and bar-truth right->wrong 0; Brahms p1 hairpins unwritten->right 3. Tests that pinned default OFF now pin ON / env 0 OFF; `docs/flags-2026-09.md` rows added; `docs/data-flow.md` regenerated. Open: the tip's note is still found by box nearness (ledger).

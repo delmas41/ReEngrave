@@ -16,8 +16,10 @@ SCOPE = ["German", "Italian", "Latin"]
 
 # ---- A1: the near miss of a catalog word ----
 
-def test_catalog_switch_is_off_by_default(monkeypatch):
+def test_catalog_switch_is_on_by_default_and_off_at_zero(monkeypatch):
     monkeypatch.delenv(WN.CATALOG_ENV, raising=False)
+    assert WN.catalog_near_miss_enabled()
+    monkeypatch.setenv(WN.CATALOG_ENV, "0")
     assert not WN.catalog_near_miss_enabled()
 
 
@@ -76,9 +78,12 @@ def page(monkeypatch):
     return SimpleNamespace(staves=staves), page_dict
 
 
-def test_all_three_off_by_default(monkeypatch):
+def test_all_three_off_at_zero_on_by_default(monkeypatch):
     for e in (WA.OTHER_LANGUAGE_ENV, WA.LONE_A_ENV, WA.BASSO_ENV):
         monkeypatch.delenv(e, raising=False)
+    assert WA.any_enabled()
+    for e in (WA.OTHER_LANGUAGE_ENV, WA.LONE_A_ENV, WA.BASSO_ENV):
+        monkeypatch.setenv(e, "0")
     assert not WA.any_enabled()
 
 
@@ -135,15 +140,17 @@ def _copy_check(monkeypatch, family, text, on=True, by_part=None):
     if on:
         monkeypatch.setenv(WN.STRING_WORDS_ONLY_ON_STRINGS_ENV, "1")
     else:
-        monkeypatch.delenv(WN.STRING_WORDS_ONLY_ON_STRINGS_ENV, raising=False)
+        monkeypatch.setenv(WN.STRING_WORDS_ONLY_ON_STRINGS_ENV, "0")
     monkeypatch.setattr(T, "_staff_family", lambda ev, s: family)
     monkeypatch.setattr(T, "_staff_family_by_part", lambda ev, s: by_part)
     ev = SimpleNamespace(subject=SimpleNamespace(at=lambda kind: "staff"))
     return T._string_word_copied_off_the_strings(ev, {"text": text})
 
 
-def test_pizz_copy_switch_is_off_by_default(monkeypatch):
+def test_pizz_copy_switch_is_on_by_default_and_off_at_zero(monkeypatch):
     monkeypatch.delenv(WN.STRING_WORDS_ONLY_ON_STRINGS_ENV, raising=False)
+    assert WN.string_words_only_on_strings_enabled()
+    monkeypatch.setenv(WN.STRING_WORDS_ONLY_ON_STRINGS_ENV, "0")
     assert not WN.string_words_only_on_strings_enabled()
     assert not _copy_check(monkeypatch, "woodwind", "pizz.", on=False)
 
@@ -174,7 +181,7 @@ def test_another_word_is_never_refused_by_this_rule(monkeypatch):
 
 def test_catalog_near_miss_alone_keeps_the_readings_and_writes_the_word(monkeypatch):
     monkeypatch.delenv(WN.KEEP_ENV, raising=False)
-    monkeypatch.delenv(WN.CATALOG_ENV, raising=False)
+    monkeypatch.setenv(WN.CATALOG_ENV, "0")
     assert not WN.keep_readings_enabled()
     monkeypatch.setenv(WN.KEEP_ENV, "1")
     assert WN.keep_readings_enabled()                       # the 2.588 switch works alone, as before

@@ -120,7 +120,7 @@ ALL_WORDS_ENV = "OMR_WORD_INK_ECHO_ALL_WORDS"
 
 
 def echo_all_words_enabled() -> bool:
-    return os.environ.get(ALL_WORDS_ENV, "1").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(ALL_WORDS_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 #: words only a STRING staff prints (Sean 2026-12-12: "Pizz can only belong to strings - never a timp"), by their first letters (folded):
@@ -133,7 +133,7 @@ def is_string_only_word(text: str) -> bool:
     return fold(text).startswith(STRING_ONLY_WORD_STARTS)
 
 
-#: ROADMAP 2.602 round 3 (default OFF). `pizz.` / `arco` are never COPIED onto a staff whose instrument is KNOWN not to be a string staff
+#: ROADMAP 2.602 round 3 (default ON since 2026-12-19). `pizz.` / `arco` are never COPIED onto a staff whose instrument is KNOWN not to be a string staff
 #: (Sean 2026-12-12: "Pizz can only belong to strings - never a timp"): the 2.303 part-1 copy (`OMR_UNREAD_WORD_SIBLING`) of a sibling staff's
 #: `pizz.` onto a wind, brass or timpani staff's unread text line is refused and the line stays UNREAD (marked). A staff with no name, and a
 #: string staff, are left as before.
@@ -141,7 +141,7 @@ STRING_WORDS_ONLY_ON_STRINGS_ENV = "OMR_COPY_PIZZ_ARCO_ONLY_TO_STRING_STAVES"
 
 
 def string_words_only_on_strings_enabled() -> bool:
-    return os.environ.get(STRING_WORDS_ONLY_ON_STRINGS_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(STRING_WORDS_ONLY_ON_STRINGS_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def echo_reaches(text: str) -> bool:
@@ -297,7 +297,7 @@ def near_miss(readings: Iterable[str], word_core: str) -> Optional[str]:
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------
-# ROADMAP 2.602 round 2 -- THE NEAR MISS OF A CATALOG WORD. Flag `OMR_WORD_NEAR_MISS_CATALOG`, default OFF; read at ADJUDICATE
+# ROADMAP 2.602 round 2 -- THE NEAR MISS OF A CATALOG WORD. Flag `OMR_WORD_NEAR_MISS_CATALOG`, default ON since 2026-12-19; read at ADJUDICATE
 # (`adjudicators/text._catalog_near_miss_words`) over the refused readings `OMR_KEEP_REFUSED_WORD_READINGS` records; this switch keeps them itself (`keep_readings_enabled`).
 #
 # THE RULE AS A MUSICIAN WOULD SAY IT: the reader saw almost a word the score can print -- `CTESC.` for `cresc.`, `dimtn.` for `dimin.`
@@ -323,7 +323,7 @@ CATALOG_MIN_LETTERS = 5
 
 
 def catalog_near_miss_enabled() -> bool:
-    return os.environ.get(CATALOG_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(CATALOG_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 _CATALOG: Dict[Tuple[str, ...], Dict[str, str]] = {}

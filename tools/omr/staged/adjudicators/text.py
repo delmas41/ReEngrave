@@ -1614,7 +1614,7 @@ def _unread_line_extras(ev: Evidence) -> Dict[str, Any]:
     near = _near_miss_words(ev, mine)
     if near:
         out["guessed_words"] = list(out.get("guessed_words") or []) + near
-    # ROADMAP 2.602 r2 (flag OMR_WORD_NEAR_MISS_CATALOG, OFF): a refused candidate whose own reading is close to a word the score can print.
+    # ROADMAP 2.602 r2 (flag OMR_WORD_NEAR_MISS_CATALOG, ON since 2026-12-19): a refused candidate whose own reading is close to a word the score can print.
     cat_near = _catalog_near_miss_words(ev, mine, [g["box"] for g in (out.get("guessed_words") or []) if g.get("box")])
     if cat_near:
         out["guessed_words"] = list(out.get("guessed_words") or []) + cat_near
@@ -1626,7 +1626,7 @@ def _unread_line_extras(ev: Evidence) -> Dict[str, Any]:
 
 
 def _string_word_copied_off_the_strings(ev: Evidence, w: Dict[str, Any]) -> bool:
-    """ROADMAP 2.602 round 3 (flag `OMR_COPY_PIZZ_ARCO_ONLY_TO_STRING_STAVES`, OFF; page-facts "pizz. and arco name only a STRING staff", Sean
+    """ROADMAP 2.602 round 3 (flag `OMR_COPY_PIZZ_ARCO_ONLY_TO_STRING_STAVES`, ON since 2026-12-19; page-facts "pizz. and arco name only a STRING staff", Sean
     2026-12-12). True when the sibling's word `w` is `pizz.` / `arco` and THIS staff's instrument is KNOWN (its own name, else its part's) to be
     a family other than strings. NEVER where the staff has no name (cannot tell: left as today), never for a string staff, never for any other word."""
     from .. import word_near_miss as WN
@@ -1753,7 +1753,7 @@ def _printed_above_its_staff_word(folded: str) -> bool:
 
 
 def _catalog_near_miss_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]) -> List[Dict[str, Any]]:
-    """ROADMAP 2.602 round 2 (flag `OMR_WORD_NEAR_MISS_CATALOG`, default OFF; it keeps the refused readings itself, `word_near_miss.keep_readings_enabled`). The reader saw almost
+    """ROADMAP 2.602 round 2 (flag `OMR_WORD_NEAR_MISS_CATALOG`, default ON since 2026-12-19; it keeps the refused readings itself, `word_near_miss.keep_readings_enabled`). The reader saw almost
     a word the score can print: a candidate of THIS bar of THIS staff that the lexicon refused, whose own reading is close
     (`word_near_miss.catalog_near_miss`) to a catalog word of the score's languages, is that word, GUESSED (blue), carrying every catalog
     word it is close to. NEVER a word of four letters or fewer unless another staff of the system READ that word at the same place; NEVER

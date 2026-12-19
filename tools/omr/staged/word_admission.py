@@ -43,7 +43,8 @@ A_JOINS_BEFORE = ("poco", "piu")
 
 
 def _on(env: str) -> bool:
-    return os.environ.get(env, "0").strip().lower() in ("1", "true", "yes", "on")
+    # ON by default (landed 2026-12-19, ROADMAP 2.602): deny-list, off only when 0/empty/false/no/off.
+    return os.environ.get(env, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def other_language_enabled() -> bool:
