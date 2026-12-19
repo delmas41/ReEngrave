@@ -3647,7 +3647,7 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
             b["first_guess_relation"] = relation
             from .. import head_place_ink as _hpi
             if _hpi.arc_follows_guess_enabled() and relation in ("same", "different"):
-                # ROADMAP 2.593 r7 (`OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`, built OFF): the kind the WRITTEN (first-candidate, blue) pitch implies is read by
+                # ROADMAP 2.593 r7 (`OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`, ON since 2026-12-19): the kind the WRITTEN (first-candidate, blue) pitch implies is read by
                 # the rules below, as a guess that follows a guess (written blue, `kind_follows_guessed_head`); where the rules give no kind it is unread (r5)
                 follows_guess = g_rel
             else:

@@ -1,4 +1,4 @@
-"""ROADMAP 2.593 (flag `OMR_HEAD_PLACE_FROM_INK`, built OFF): a notehead's place on the staff is read from its own ink against its own
+"""ROADMAP 2.593 (flag `OMR_HEAD_PLACE_FROM_INK`, ON by default since 2026-12-19): a notehead's place on the staff is read from its own ink against its own
 staff's lines; the detector box only says where to look (Sean 2026-12-16: "boxes are only for identifying and the read must come from the
 ink itself").
 
@@ -110,14 +110,14 @@ LOCAL_WINDOW_SPACES = 3.0
 
 
 def enabled() -> bool:
-    """Built OFF: only an explicit "1"/"true"/"yes"/"on" turns it on."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ON by default (landed 2026-12-19, ROADMAP 2.593): off only when 0/empty/false/no/off."""
+    return os.environ.get(ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 #: ROADMAP 2.593 r10 -- THE SEAM. Which readers take a head's place from its ink. As a musician says it: the ink decides the head's line or
 #: space for its PITCH and for the tie or slur that follows the pitch -- the eight rounds measured those; every other reader of the place
 #: (the dot's owner, the whole rest, the accidental's owner, the stem, the chord's seconds, the ledger count, the clef carry) reads it exactly
-#: as it does with the flag OFF until a round of its own measures it by ink. A reader of `Q.NOTEHEAD_STAFF_POSITION_INK` must be named here
+#: as it does with the flag OFF (`0`) until a round of its own measures it by ink. A reader of `Q.NOTEHEAD_STAFF_POSITION_INK` must be named here
 #: (`tools/omr/tests/test_head_place_seam_2593.py` fails on any other).
 INK_READERS = (
     "consequences.restate_pitch",                  # the pitch: step -> pitch, a guessed head's candidates
@@ -138,18 +138,18 @@ def place_q() -> str:
     return Q.NOTEHEAD_STAFF_POSITION_INK if enabled() else Q.NOTEHEAD_STAFF_POSITION
 
 
-#: ROADMAP 2.593 r7 (built OFF; ADJUDICATE `ownership._bind_page_arc` + EXPORT `export.arc_follows_guess_of`): an arc bound at both ends to two
+#: ROADMAP 2.593 r7 (ON since 2026-12-19; ADJUDICATE `ownership._bind_page_arc` + EXPORT `export.arc_follows_guess_of`): an arc bound at both ends to two
 #: notes, one of whose places is GUESSED (blue), where the guessed note's candidates do not all give one kind. As a musician says it: the tie or
 #: slur the written (blue) note implies is written too, in blue at both notes, carrying the other kind -- a guess that follows a guess, never plain.
-#: Never where the arc is open or unbound; never a head's pitch or candidates changed. With it OFF the kind is unread and both notes are marked red (r5).
+#: Never where the arc is open or unbound; never a head's pitch or candidates changed. With it OFF (`0`) the kind is unread and both notes are marked red (r5).
 ARC_FOLLOWS_GUESS_ENV = "OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD"
 ARC_FOLLOWS_GUESS_RULE = "arc_kind_follows_guessed_head"
 ARC_FOLLOWS_GUESS_WORD = "tie or slur: follows a guessed note"
 
 
 def arc_follows_guess_enabled() -> bool:
-    """Built OFF: only an explicit "1"/"true"/"yes"/"on" turns it on."""
-    return os.environ.get(ARC_FOLLOWS_GUESS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ON by default (landed 2026-12-19, ROADMAP 2.593): off only when 0/empty/false/no/off."""
+    return os.environ.get(ARC_FOLLOWS_GUESS_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 #: ROADMAP 2.593 r7: a column of a mark's own ink counts where at least this share of a space is inked off the staff lines (a line's ragged edge is

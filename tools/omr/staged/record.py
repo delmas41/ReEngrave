@@ -402,12 +402,12 @@ class Q(_Vocab):
     LEDGER_OWNER_DENSITY = "ledger_owner_density"
     GLYPH_LADDER = "glyph_ladder"            # ledger rung completeness
     NOTEHEAD_STAFF_POSITION = "notehead_staff_position"   # pos_float, CLEF-FREE
-    #: ROADMAP 2.593 r10 (flag `OMR_HEAD_PLACE_FROM_INK`, built OFF): the head's place READ FROM ITS OWN INK, in `NOTEHEAD_STAFF_POSITION`'s
+    #: ROADMAP 2.593 r10 (flag `OMR_HEAD_PLACE_FROM_INK`, ON since 2026-12-19): the head's place READ FROM ITS OWN INK, in `NOTEHEAD_STAFF_POSITION`'s
     #: unit, filed beside it (never over it). Read only by the readers that eight rounds measured -- the pitch and the tie/slur kind that
     #: follows it (`head_place_ink.INK_READERS`, via `head_place_ink.place_q()`); every other reader keeps `NOTEHEAD_STAFF_POSITION`, which
     #: with the flag ON is filed exactly as with it OFF.
     NOTEHEAD_STAFF_POSITION_INK = "notehead_staff_position_ink"
-    #: ROADMAP 2.593 r16 (rides `OMR_HEAD_PLACE_FROM_INK`, built OFF): THE SECOND LOOK's gathered facts at a head whose ink place carries
+    #: ROADMAP 2.593 r16 (rides `OMR_HEAD_PLACE_FROM_INK`, ON since 2026-12-19): THE SECOND LOOK's gathered facts at a head whose ink place carries
     #: two or more steps -- value: the steps looked at; detail: the step each witness names (`line_entry`, `page_heads`) or None. Filed on
     #: the page-wide pass after every head of the page has its ink place (`gather.gather_head_place_second_look`); read only by
     #: `consequences._stacked_upper_verdict` (which carried step is written first). Decides nothing.

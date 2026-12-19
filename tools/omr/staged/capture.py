@@ -259,13 +259,13 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "note"),
     "NOTEHEAD_STAFF_POSITION_INK": (
         STAFF_GRID_POSITION,
-        "ROADMAP 2.593 r10 (flag OMR_HEAD_PLACE_FROM_INK, built OFF): the same head's place read from its OWN ink against its own lines, "
+        "ROADMAP 2.593 r10 (flag OMR_HEAD_PLACE_FROM_INK, ON since 2026-12-19): the same head's place read from its OWN ink against its own lines, "
         "in the exemplar's unit, filed beside it; read only by `head_place_ink.INK_READERS` (the pitch, the tie/slur kind).",
         "note"),
     "HEAD_PLACE_SECOND_LOOK": (
         RELATION,
         "Not a position of its own: a RELATION between a head already placed (two candidate steps) and its lines / the page's other "
-        "heads -- which of the candidates each witness names. ROADMAP 2.593 r16 (rides OMR_HEAD_PLACE_FROM_INK, built OFF): at a head whose ink place carries two or more steps, the step each of "
+        "heads -- which of the candidates each witness names. ROADMAP 2.593 r16 (rides OMR_HEAD_PLACE_FROM_INK, ON since 2026-12-19): at a head whose ink place carries two or more steps, the step each of "
         "two witnesses names (where the line enters the head; the page's own plainly placed heads), in the exemplar's unit; filed on the "
         "page-wide pass after every head has its ink place; read only by `consequences._stacked_upper_verdict`.",
         "note"),

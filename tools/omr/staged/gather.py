@@ -2196,7 +2196,7 @@ def _notehead_positions(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[i
     # ROADMAP 2.516 (flag OMR_STACKED_UPPER_SHARES_INK, default ON): the upper of two stacked heads, measured as a whole head
     from . import stacked_upper as _stacked_upper
     stacked_on = _stacked_upper.enabled()
-    # ROADMAP 2.593 (flag OMR_HEAD_PLACE_FROM_INK, built OFF): a head inside the staff is placed by its own ink against its own lines; the box
+    # ROADMAP 2.593 (flag OMR_HEAD_PLACE_FROM_INK, ON since 2026-12-19): a head inside the staff is placed by its own ink against its own lines; the box
     # only says where to look. Where the ink places it, no box-centre patch below runs for it. Round 2 (Sean 2026-12-16: "Why do the 76 still
     # use the box center?!"): where two readings of the ink fit, the row carries the ink's steps as candidates (`head_place_candidates`,
     # written GUESSED by `restate_pitch`); where none fits, the position ABSTAINS (`head_place_no_reading`, the head unread). With the flag
@@ -17091,8 +17091,8 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
                                                   lambda j, kk=kk: R.glyph(p, sys_idx, li, kk, j).to_key(), lines, sp))
             ink_order: Dict[str, Any] = {}
             if change and ink is not None:
-                if os.environ.get("OMR_CLEF_CHANGE_BAR_FROM_ITS_INK", "").strip().lower() in ("1", "true", "yes", "on"):
-                    # ROADMAP 2.593 r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF): which marks of the clef's own bar stand LEFT of its ink -- each mark's own
+                if os.environ.get("OMR_CLEF_CHANGE_BAR_FROM_ITS_INK", "1").strip().lower() not in ("", "0", "false", "no", "off"):
+                    # ROADMAP 2.593 r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, ON since 2026-12-19): which marks of the clef's own bar stand LEFT of its ink -- each mark's own
                     # ink (its rightmost inked column off the lines, `head_place_ink.ink_right_edge`) against the clef's claimed ink's left edge. EXPORT writes
                     # the clef after the last of them; the box only says where each mark's ink is looked for
                     from . import head_place_ink as _HPIc

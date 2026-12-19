@@ -737,7 +737,7 @@ def _arc_follows_guess_index(rec: "Record") -> Dict[str, List[Dict[str, Any]]]:
 
 
 def arc_follows_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.593 r7 (flag `OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`, built OFF): a note at either end of a tie or slur whose kind was read from a guessed
+    """ROADMAP 2.593 r7 (flag `OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`, ON since 2026-12-19): a note at either end of a tie or slur whose kind was read from a guessed
     head's FIRST candidate (the pitch the file writes, in blue) -- the note is written GUESSED (blue), carrying the arc's kind and the other kind as
     candidates, with the reason words `tie or slur: follows a guessed note`. The kind is the run's, read from the record: never a second copy."""
     gs = _arc_follows_guess_index(rec).get(str(sub))
@@ -1036,7 +1036,7 @@ def _clef_changes_by_bar(rec: Any, staff_key: str) -> Dict[int, str]:
             continue
         k = int(d.get("cell") or 0)
         if clef_bar_from_ink_enabled():
-            # ROADMAP 2.593 r6 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF): a clef change stands in the bar where ITS OWN INK stands -- the
+            # ROADMAP 2.593 r6 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, ON since 2026-12-19): a clef change stands in the bar where ITS OWN INK stands -- the
             # row's `cell` is the bar its claimed ink's left edge falls in (`gather`, `cell_at(area[0])`, against the staff's barlines) --
             # never a bar chosen by which heads were pitched from it (Brahms p1 Bassoon bar 19: two barline boxes that are no notes had
             # carried the clef into its own bar; with their positions refused it moved to bar 20)
@@ -1052,7 +1052,7 @@ def _clef_changes_by_bar(rec: Any, staff_key: str) -> Dict[int, str]:
 
 
 def _clef_mid_bars(rec: Any, staff_key: str) -> Dict[int, Tuple[str, List[str]]]:
-    """ROADMAP 2.593 r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF): `{bar: (kind, marks left of its ink)}` for each READ clef change printed
+    """ROADMAP 2.593 r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, ON since 2026-12-19): `{bar: (kind, marks left of its ink)}` for each READ clef change printed
     after some mark of its own bar -- as a musician reads it, a clef before a barline announces the NEXT bar's notes and one inside a bar the notes
     after it; the marks before it keep the old clef. The marks are those whose own ink stands left of the clef's ink (GATHER `ink_left_of_clef`)."""
     from . import clef_pagewide as _CP
@@ -1091,12 +1091,13 @@ def mark_clef_after(events: Sequence[Dict[str, Any]], mid: Optional[Tuple[str, L
     return True
 
 
-#: ROADMAP 2.593 r6: the clef change's bar from its own ink (built OFF; `1`/`true`/`yes`/`on` turns it on)
+#: ROADMAP 2.593 r6: the clef change's bar from its own ink (ON since 2026-12-19; `0`/empty/`false`/`no`/`off` turns it off)
 CLEF_BAR_FROM_INK_ENV = "OMR_CLEF_CHANGE_BAR_FROM_ITS_INK"
 
 
 def clef_bar_from_ink_enabled() -> bool:
-    return os.environ.get(CLEF_BAR_FROM_INK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    # ON by default (landed 2026-12-19, ROADMAP 2.593): off only when 0/empty/false/no/off.
+    return os.environ.get(CLEF_BAR_FROM_INK_ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def _after_unread_clef(rec: Any, s: Dict[str, Any], box_obs: Dict[str, Any]) -> bool:
@@ -1194,7 +1195,7 @@ def _clef_at_bar(run: Any, i: int) -> Optional[str]:
 
 
 def clef_mid_at_bar_start(run: Any, i: int) -> bool:
-    """ROADMAP 2.593 r10 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF). As a musician says it: a clef is never written LATER than its ink. A
+    """ROADMAP 2.593 r10 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, ON since 2026-12-19). As a musician says it: a clef is never written LATER than its ink. A
     clef printed inside bar `i` after some of its marks is written after them (`mark_clef_after`); where none of those marks is a written event
     of the bar (Litolff p11 Bassoons bar 202: the rest before the clef is written from another box), its place inside the bar cannot be
     written, so it is written at the bar's START -- what the flag OFF does -- and marked (blue), never at the next bar. Only where a head of the
