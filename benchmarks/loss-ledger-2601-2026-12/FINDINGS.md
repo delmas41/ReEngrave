@@ -374,3 +374,27 @@ checks saved by `make_baseline` itself and round 4's lean reads (`wedge_anchor`,
 - MANAGER (OURS): the two largest pools with a built lane are note place (about 30 of some 80 step-off notes) and the arcs
   (2.595, stacked on note place tonight as round 8). Probed tonight under the gate: W, the words lost on every staff of a system,
   given to the text reader three ways; E, the 52 EXPORT rows (decided and not written).
+
+## Probe E (2026-12-18 night; Sonnet, read-only; the probe's numbers, from an EXPORT-only replay of both saved gathered records of d1f8983df with each head box's fate captured -- control: 7061 and 7600 notes, files identical to the saved ones; `probe-E/` in the manager's scratchpad): the 41 rows "EXPORT: decided, not written"
+
+Cause: the ledger's `head_fate` names EXPORT for ANY unwritten head box near his note, whatever that box's own pitch or verdict,
+and tags a differently-read dynamic or word the same way. Process lesson: a stage label is checked against the box's own verdict
+and value before it opens anything -- again.
+
+- NONE of the 41 is a silent EXPORT drop of a decided, rightly valued mark. Mislabels: dynamics 6 of 7 (the bar read `f`, his is
+  `p` or `sf`), words 4 of 4 (another word read), rests 7 of 7 (`not_a_rest:*` or a duplicate box), notes 7 of 15 (decided to
+  another pitch). Hairpins 5 and fermatas 3 unchecked.
+- The 8 notes truly held back, by EXPORT's own reason: `chord_value_undecided` 6 (the 2.89 hold: counted, the bar marked; Litolff
+  holds 11 heads, 6 his and 5 phantom -- the fault is upstream, phantom heads and unknown stems; Brahms p4 none);
+  `mark_group_duplicate` 5 rows (hidden); relocation 3; untraced 1.
+- `mark_group_duplicate`, both ways (Litolff truth pages): 126 groups; of the members dropped, 99 are twins of the written head
+  (87 of those written heads right) and 31 stand a DIFFERENT step -- 14 of them his lost note, 17 not his. Brahms p4: 5 groups,
+  4 twins, 1 extra. Dry run "write the 31": 14 right, 17 invented -- FAILS. The step apart does not separate them (28 of 31 are
+  one step: 14 and 14). The group is made by BOX overlap; whether two ovals stand there is never asked of the ink.
+- Counted or silent: every hold is counted by reason and system (`notes_not_written`), none per box; the 2.89 hold marks its
+  bar, `mark_group_duplicate` does not -- 14 of his notes go missing with no mark.
+- Gate: line 1 written for both branches; line 2 not yet (OURS, to be put to the ink: two heads are a second only where the ink
+  shows two ovals a step apart on opposite sides of the stem); line 3 fails. VERDICT: NO LANE at EXPORT; NOT YET for the
+  duplicate group -- Probe S (the ink of the 31 against the 99) is the next step.
+- Ledger faults filed against 2.601: `head_fate` ignores the box's own pitch and the `not_a_rest` verdict; a different dynamic
+  or word is tagged "decided, not written".
