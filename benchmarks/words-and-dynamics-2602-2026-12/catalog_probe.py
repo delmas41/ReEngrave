@@ -33,6 +33,8 @@ DYN = set(DL._DYNAMIC_LETTERS)
 
 # ---- 'close': a weighted edit distance; a substitution inside one confusion class costs CONF, any other 1; case folded before
 CLASSES = ["rt7pf", "ce(", "itnl1", "unr", "s58", "ao", "mn"]   # OURS, from Litolff p2 refused strings (CTESC/c7esc/crese/Crest)
+import os as _os
+if _os.environ.get("CLASSES"): CLASSES = _os.environ["CLASSES"].split(",")   # r2: the measured classes (confusions.py)
 CONF = 0.34
 def sub_cost(a, b):
     if a == b:

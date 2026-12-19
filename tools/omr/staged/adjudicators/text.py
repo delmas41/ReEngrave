@@ -1612,6 +1612,10 @@ def _unread_line_extras(ev: Evidence) -> Dict[str, Any]:
     near = _near_miss_words(ev, mine)
     if near:
         out["guessed_words"] = list(out.get("guessed_words") or []) + near
+    # ROADMAP 2.602 r2 (flag OMR_WORD_NEAR_MISS_CATALOG, OFF): a refused candidate whose own reading is close to a word the score can print.
+    cat_near = _catalog_near_miss_words(ev, mine, [g["box"] for g in (out.get("guessed_words") or []) if g.get("box")])
+    if cat_near:
+        out["guessed_words"] = list(out.get("guessed_words") or []) + cat_near
     # ROADMAP 2.588 r3 (flag OMR_WORD_INK_ECHO, ON): the same printed word found by its ink on this staff, where it was read on another.
     echo = _ink_echo_words(ev, mine, [g["box"] for g in (out.get("guessed_words") or []) if g.get("box")])
     if echo:
@@ -1725,6 +1729,92 @@ def _ink_echo_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]) -
     return out
 
 
+def _catalog_near_miss_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]) -> List[Dict[str, Any]]:
+    """ROADMAP 2.602 round 2 (flag `OMR_WORD_NEAR_MISS_CATALOG`, default OFF; needs `OMR_KEEP_REFUSED_WORD_READINGS`). The reader saw almost
+    a word the score can print: a candidate of THIS bar of THIS staff that the lexicon refused, whose own reading is close
+    (`word_near_miss.catalog_near_miss`) to a catalog word of the score's languages, is that word, GUESSED (blue), carrying every catalog
+    word it is close to. NEVER a word of four letters or fewer unless another staff of the system READ that word at the same place; NEVER
+    a word across a barline (the candidate's box must lie inside its own bar); NEVER plain; close to two words stays two candidates, both
+    written, neither chosen; close to nothing stays refused. Never where the staff READ a word at that place, never over a note's head or
+    flag, never twice over one place (`taken`: a word another rule already wrote here). `Basso`/`Bassi` follow
+    `OMR_BASSO_ON_THE_LOWEST_STAFF` (written on the system's lowest staff, else not at all by this rule); any other part name stays on the
+    staff the band rule gives (2.602 r2: the staff of a `Vcl.` between two staves is not settled)."""
+    from .. import word_near_miss as WN
+    from .. import word_admission as WA
+    if not WN.catalog_near_miss_enabled():
+        return []
+    system = ev.subject.at(Kind.SYSTEM)
+    cands = []
+    for a in ev.refusals(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+        d = a.detail or {}
+        bb, rd = d.get("bbox_page_px"), d.get("readings")
+        if a.reason == ABSTAIN.NO_READING and rd and "scope_languages" in d and isinstance(bb, (list, tuple)) and len(bb) == 4:
+            cands.append(dict(box=[float(v) for v in bb], staff=a.subject.at(Kind.STAFF).to_key(), cell=a.subject.cell, id=a.id,
+                              readings=list(rd), languages=d.get("scope_languages")))
+    if not cands:
+        return []
+    read = []
+    for w in ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+        bb = (w.detail or {}).get("bbox_page_px")
+        if isinstance(bb, (list, tuple)) and len(bb) == 4 and isinstance(w.value, str) and w.value.strip():
+            read.append(dict(box=[float(v) for v in bb], staff=w.subject.at(Kind.STAFF).to_key(), folds={WN.fold(t) for t in w.value.split()}))
+    solids = []
+    for g in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+        v = g.value
+        bb = (g.detail or {}).get("bbox_page_px")
+        if isinstance(v, (list, tuple)) and v and str(v[0]).startswith(("notehead", "flag")) and bb and len(bb) == 4:
+            solids.append([float(x) for x in bb])
+    # the system's lowest staff, from its decided staff count (unknown -> no Basso/Bassi near miss is written)
+    _count = ev.verdict(Q.SYSTEM_STAFF_COUNT, subject=system)
+    n_staves = getattr(_count, "value", None) if _count is not None else None
+    lowest = ("%s/%d" % ("/".join(str(mine).split("/")[:-1]), n_staves - 1)) if isinstance(n_staves, int) and n_staves > 0 else None
+    cell_box = None
+    for r in ev.rows(Q.CELL_BOX):
+        if isinstance(r.value, (list, tuple)) and len(r.value) == 4:
+            cell_box = [float(v) for v in r.value]
+    out = []
+    for c in cands:
+        if c["cell"] != ev.subject.cell:
+            continue
+        b = c["box"]
+        if any(_box_share(t, b) > 0 for t in taken):
+            continue                                           # another rule already wrote a word here
+        if any(r["staff"] == c["staff"] and min(b[3], r["box"][3]) > max(b[1], r["box"][1])
+               and min(b[2], r["box"][2]) - max(b[0], r["box"][0]) > 0 for r in read):
+            continue                                           # the staff's own READ word stands there
+        if any(_box_share(s_, b) >= 0.25 for s_ in solids):
+            continue                                           # the window holds a note's head or flag
+        words = WN.catalog_near_miss(c["readings"], WN.catalog(c["languages"]))
+        if not words:
+            continue                                           # close to nothing: stays refused
+        keep = []
+        for w in words:
+            if len(w) >= WN.CATALOG_MIN_LETTERS:
+                keep.append(w)
+                continue
+            if any(r["staff"] != c["staff"] and w in r["folds"] and min(b[2], r["box"][2]) - max(b[0], r["box"][0])
+                   >= 0.5 * min(b[2] - b[0], r["box"][2] - r["box"][0]) for r in read):
+                keep.append(w)                                 # a short word, read on another staff at the same place
+        if not keep:
+            continue
+        lowest_name = all(w in WA.LOWEST_STAFF_NAMES for w in keep)
+        target = c["staff"]
+        if lowest_name:
+            if not WA.basso_enabled() or lowest is None:
+                continue                                       # a Basso/Bassi near miss is written only where its staff is known
+            target = lowest
+        if target != mine:
+            continue
+        if cell_box is None or b[0] < cell_box[0] or b[2] > cell_box[2]:
+            continue                                           # never across a barline (nor where the bar's edges are unknown)
+        texts = [WN.catalog(c["languages"]).get(w, w) for w in keep]
+        out.append({"x_page": b[0], "box": b, "letters": [], "withheld": 0, "candidates_refused": [c["id"]],
+                    "text": texts[0] if len(texts) == 1 else " / ".join(texts), "reading": c["readings"][0],
+                    "witness": None, "guess_candidates": [{"value": t, "support": None} for t in texts],
+                    "rule": "near_miss_of_a_catalog_word"})
+    return out
+
+
 def _near_miss_words(ev: Evidence, mine: str) -> List[Dict[str, Any]]:
     """ROADMAP 2.588 round 2 (flag `OMR_WORD_NEAR_MISS_SIBLING`, default OFF). Dynamics and words stand up and down a system at one place (Sean 2026-12-16): a text candidate the lexicon refused
     whose OWN reading (recorded by `OMR_KEEP_REFUSED_WORD_READINGS`) is within one letter of a word READ on another staff of the system, over the same x, is that word, GUESSED (blue). NEVER from a
@@ -1810,7 +1900,7 @@ def _near_miss_words(ev: Evidence, mine: str) -> List[Dict[str, Any]]:
     composed_from=(Q.DIRECTION_WORD,),
     scope=Kind.CELL,
     wants=(Q.DIRECTION_WORD, Q.INSTRUMENT, Q.SYSTEM_STAFF_COUNT, Q.DYNAMIC_LETTER, Q.DYNAMIC_LETTER_NEIGHBOURS,
-           Q.SLOT_INDEX, Q.CLEF, Q.GLYPH_BOX),       # ROADMAP 2.588 r2 (GLYPH_BOX: a window that holds a note); ROADMAP 2.530 (flag OMR_ONE_READER_OF_THE_PART): the staff's kind from its part (`_staff_family`)
+           Q.SLOT_INDEX, Q.CLEF, Q.GLYPH_BOX, Q.CELL_BOX),   # ROADMAP 2.602 r2 (CELL_BOX: a near-miss word never crosses its barline)       # ROADMAP 2.588 r2 (GLYPH_BOX: a window that holds a note); ROADMAP 2.530 (flag OMR_ONE_READER_OF_THE_PART): the staff's kind from its part (`_staff_family`)
     # ⚠️ The subjects are the cells `Q.DIRECTION_WORD` speaks about --
     # OBSERVATIONS AND ABSTENTIONS ALIKE, because `subjects_for` reads
     # `log.all_rows()`. That is what makes the reader-unavailable state

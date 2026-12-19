@@ -10,7 +10,8 @@ B='/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/sample-baselines
 PDF={'litolff':'library/editions/beethoven/symphony-5-op67/beethoven--symphony-5-op67--henry-litolff-s-verlag-1870--imslp984073.pdf',
      'brahms':glob.glob('library/editions/brahms/symphony-1-op68/*imslp317803.pdf')[0]}
 def load(plate,page):
-    (pws,cells),=CM.load_prepared(PDF[plate],[page])
+    kw={'root':'/private/tmp/claude-501/s/939606582134/scratchpad/r2602/moz/cell-maps'} if plate=='mozart' else {}
+    (pws,cells),=CM.load_prepared(PDF[plate],[page],**kw)
     local=_system_local(pws.staves)
     return pws,cells,local
 def dets_for(plate,pages):

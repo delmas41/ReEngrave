@@ -18129,6 +18129,7 @@ def direction_text_enabled() -> bool:
 
 
 from . import word_near_miss as _word_near_miss
+from . import word_admission as _word_admission
 
 
 def _word_ink_echoes(pws: Any, page_dict: Dict[str, Any], cand: Any, d: Any, key_of_page_staff: Dict[int, Tuple[int, int]],
@@ -18353,6 +18354,13 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
                                  error=type(exc).__name__)
         return
 
+    # ROADMAP 2.602 r2 (flags OMR_NO_WORD_OUTSIDE_SCORE_LANGUAGES, OMR_NO_LONE_A, OMR_BASSO_ON_THE_LOWEST_STAFF; all OFF): three rules on the
+    # READ words, here where their facts exist (`word_admission`). Off: nothing below runs and `found` is untouched.
+    _admission_notes: Dict[int, Dict[str, Any]] = {}
+    if _word_admission.any_enabled():
+        info.setdefault("candidates", list(candidates))
+        found, _admission_notes = _word_admission.apply(pws, page_dict, found, info)
+
     # ⚠️ JOINED ON THE THREE FIELDS A `DirectionText` COPIES STRAIGHT OFF ITS
     # CANDIDATE (`read_directions`: `staff_index`, `measure_index`,
     # `x_page=candidate.x_page`), never on list position. The two calls run
@@ -18399,6 +18407,8 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
             "n_components": int(cand.n_components),
             "page_staff_index": int(cand.staff_index),
         }
+        if ci in _admission_notes:      # ROADMAP 2.602 r2: what a word-admission rule did to this candidate's reading
+            shared["admission"] = _admission_notes[ci]
         hits = (by_candidate.get(ci) if by_candidate else accepted.get(
             (int(cand.staff_index), int(cand.measure_index),
              int(cand.x_page))))
@@ -18422,6 +18432,9 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
                         split_is_page_level=True,
                         # ROADMAP 2.588 r2 (flag OMR_KEEP_REFUSED_WORD_READINGS, OFF): every string the OCR gave for this candidate, as read. Recording only.
                         **({"readings": [str(t) for t in ((info.get("seen") or {}).get(ci) or ())]} if _word_near_miss.keep_readings_enabled() else {}),
+                        # ROADMAP 2.602 r2 (flag OMR_WORD_NEAR_MISS_CATALOG, OFF): the languages this score's words are read in, for the catalog near miss.
+                        **({"scope_languages": (sorted(scope.languages) if scope is not None and scope.languages is not None else None)}
+                           if _word_near_miss.catalog_near_miss_enabled() else {}),
                         **shared)
             continue
         if hits and page_dict.get("erase_ink"):
