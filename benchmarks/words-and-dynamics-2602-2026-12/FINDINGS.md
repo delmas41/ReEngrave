@@ -54,3 +54,50 @@ bar 59 in his truth disagrees with the page fact that expression words keep the 
 
 **To the ledger:** `1.` has no reader (4); a word crossing a barline (2); `a 2` above the top staff (2); the dynamic letter count
 (32 rows -- the largest dynamics group; Probes F2 / F3's blockers stand).
+
+## Round 2 (2026-12-19; Opus; `origin/lane-2.602` 565506e21; four switches built OFF; the lane's numbers except where MANAGER; scripts in this directory on the lane branch)
+
+**Cause.** Two of our words were wrong because the lexicon let in a word a Beethoven or Brahms score never prints (`faster`), or kept
+an `a` that was really a notehead or the foot of an `f`. One `Basso` went to the staff above because it was placed by where it is
+printed, not by what it names. Most lost `cresc.` were read nearly right and thrown away.
+**Process lesson.** Read a whole page set against the SAME page set: a slur crossing a page turn and ties into the next page moved
+only because the proof read held different pages from the baseline; alone against alone they did not move.
+
+**Built, all OFF, STAGED.**
+- `OMR_WORD_NEAR_MISS_CATALOG` (ADJUDICATE, `text._catalog_near_miss_words`; needs 2.588's `OMR_KEEP_REFUSED_WORD_READINGS`): the
+  reader saw almost a word the score can print -- it is written blue carrying every word it is close to. Never four letters or fewer
+  unless another staff READ that word at that place; never across a barline; never twice over one place. "Close" is this reader's
+  own letter confusions, measured on the nine sample pages that are NOT his truth pages: r/t on both publishers (Brahms 11,
+  Litolff 2); d/a, o/a, c/e on Brahms only (2 each). Held out on his nine truth pages, words of five letters or more: 29 right, 1
+  "invented" (`Biss.` -> `Bassi`, right under his 12-19 fact). Under five letters 4 right, 4 invented -- hence the sibling rule.
+- `OMR_NO_WORD_OUTSIDE_SCORE_LANGUAGES` (GATHER, `word_admission.apply`): on the whole sixteen-page sample that admission let in
+  ONE word, `faster` (Litolff p6 bar 168), not printed.
+- `OMR_NO_LONE_A`: 2 on the sample (`sempre A`, `più a`) and `A PIZZ.` on Brahms p1, none a printed `a`; kept untouched 15 `a 2`,
+  9 `poco a poco`, `a r c o`.
+- `OMR_BASSO_ON_THE_LOWEST_STAFF` (Sean 12-19): 5 read on the sample -- 3 move onto the staff he gives, 1 was there, 1 has no
+  truth, 0 right -> wrong.
+
+**Proof (his truth pages read once with the switches ON), MANAGER'S OWN SCORE of the lane's file against the shared reading of
+main d1f8983df:** Litolff p6 -- words wrong -> right 6 (`faster`), unwritten -> right 2, dynamics unwritten -> right 5 (the `f`
+letters `faster` had taken; the Oboe `f` stays unread, the Viola stays `ff`); p4 words wrong -> right 1, unwritten -> right 2; p9
+word unwritten -> right 1 (Viola 254 `pizz`); pp 2, 8, 10 no word or dynamic moves; nothing right -> wrong in words or dynamics on
+Litolff. Brahms p1 (lane's): Violin bar 9 `a pizz` -> `pizz` wrong -> right; Flute and Oboe bar 9 `a pizz` -> `pizz` score as 2
+right -> wrong (blue) -- the same two old inventions renamed: the system-wide copy writes `pizz` onto wind staves. The arc moves the
+score shows (Litolff p2 Flutes 48 slur, Brahms p4 bar 78 three ties) are the page-set difference (0 alone against alone, lane's).
+Fast tier 13,942 passed after 13 registration chores fixed; `staged.check` 246, all ok.
+
+**Mozart (third publisher):** 11 refused readings, 1 within reach (`legro` -> `legato` / `legno`, the tail of `Allegro`; our READ word
+stands there, so the rule leaves it).
+
+**Probes D, nothing built, each back to the ledger (2.601):** (i) letter width cannot tell one `f` boxed twice from two (a single
+right `f` runs 0.6 to 2.8 page-`f` widths); (ii) ink beside an `f` cannot find the `s` or `z` (55 of 184 sides of a plain `f` have
+ink there); (iii) letter gaps cannot tell a word's letter from a dynamic (right dynamic letters are tight too); (iv) the closest
+staff for a word between two staves is not clean -- 3 wrong of 10 clear cases, and it fights confirmed facts in 6 of 26 -- so
+Sean's hedged 12-19 "closest staff? Maybe?" stays a leaning and is NOT built.
+
+**To the ledger:** the system-wide copy writes `pizz` onto wind staves (page fact 2026-12-12: pizz. / arco are a string staff's
+only); the Oboe `f` at Litolff p6 bar 168; one `f` boxed twice needs a per-letter stroke reader; word letters read as dynamics need
+line-of-type grouping.
+
+**ROUND 3 (open):** connect the 12-12 fact to the copy (never `pizz` / `arco` on a staff that is not a string staff), then the
+landing read on the full page sample.
