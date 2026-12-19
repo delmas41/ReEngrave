@@ -562,3 +562,33 @@ settled quietly for the new reader.
 - Owed: a real-pixel control on Horn 94 (the first is a record-value test); the full page-sample read, ON only,
   against the baseline re-saved on main 6937ae882.
 - Main 6937ae882 merged (no code conflict); check 246, every line ok (the lane's paste).
+
+## The full page-sample read and Round 14 (2026-12-18; `origin/lane-2.593` 6c45f4d95; filed by the manager; the lane's numbers except where "manager's" is said)
+- FULL READ (fe2d2c311, four switches ON only, against the shared reading 6937ae882; both proof pages IDENTICAL against the
+  baseline's own alone reads; 183 min, max resident 41 GB). On his truth pages (manager's `bar_truth compare`, main's scorer): pitch
+  wrong->right 30 (with Bassoon 89, right by his 12-18 "Cb"), right->wrong 3, all blue -- p4 Horn 94 (D for E), p4 Violin 106
+  (E-flat for D), p10 Violin 289 (D for E-flat); ties wrong->right 5, unwritten->right 6; slurs wrong->right 2, unwritten->right 4
+  (3 on Brahms p4); clefs 6; six notes newly written blue without their tie; Oboe 290-291 ties written as a blue slur; judged
+  right->wrong 0; red bars 82->82, 69->69; no dot, rest, flag, beam or value moved; the keys and meters that vanished (19 + 13) each
+  repeated the one in force at a clef change. NOT CLEAN by the 12-17 definition; Sean, shown the sheet: "One more round".
+- ROUND 14, THE COUNT (every head the ink places, written as its own note, his truth pages): hollow on a line 176 -- ink right 152,
+  box right 137, ink wrong where box right 0, ink right where box wrong 15; hollow in a space 257 -- 245 / 243 / 1 (Bassoon 89) / 3;
+  filled fused to a second 25 -- 21 / 21 / 1 (Horn 94) / 1; another mark runs on from the oval 5 -- 5 / 5 / 0 / 0; alone 1883 --
+  1746 / 1738 / 2 (Violin 106, 289) / 10. THE INK BEATS OR EQUALS THE BOX IN EVERY SITUATION; THE THREE WRONG NOTES SHARE NONE.
+  Horn 94 and Violin 289 are hollow in print and boxed filled (123 such heads on Litolff: ink loses 2, gains 4); taking "hollow"
+  from the ink's own hole fixed none of the three and moved 5 right heads wrong -- not built. Brahms p4: 550 heads, ink = box.
+  The three are written blue carrying both steps (D5/E5, E5/D5, D4/E4 -- candidates spelled without the key's flat).
+- ROUND 14, WHAT WAS BUILT: the arc binder took each end's step from the head's BOX (`ownership._tall_end_step` /
+  `_step_with_extent`) although the head's place is now read from INK -- one note carried two places. Now, where a head's place was
+  read from its ink, the binder's end step is that ink place (`ownership._ink_end_step`, rides `OMR_HEAD_PLACE_FROM_INK`); the ink
+  may only settle "same place", never "different" (a first build let it, and wrote one plain extra slur at p9 Trumpet 251-252).
+  Counted both ways first: 3 become right, 0 wrong. Replayed from the full read's own gathered records (control: the unchanged
+  replay reproduces the ON file but for one `cresc.` spelling per plate): Litolff Oboe 290-291 and Clarinet 84-85 slur -> tie, the
+  wrong Clarinet 84 slur gone, one new tie on p4 Clarinet off his bars; Brahms 0 of 2672 arcs moved. Now on his pages (manager's
+  scoring): pitch 30 / 3 as before; ties wrong->right 6, unwritten->right 7, five notes newly written blue without their tie
+  (Clarinets 48, Bassoons 48 p2; Violin 157 p6; Oboe 288, Clarinet 292 p10 -- the binder change cannot reach them, no end step
+  moved); slurs wrong->right 3, unwritten->right 4, right->wrong 1 (Violin 106, in a marked bar, it follows the wrong pitch);
+  NOTHING WRONG WRITTEN PLAIN. Tests 390 pass; check 246, all ok.
+- PROCESS LESSON: when one value moves to the ink, every reader of that value moves with it (ask `flow_map --quantity` for the
+  consumers before the landing read, not after). And the ink read and the box read fail on DIFFERENT heads: where they disagree
+  by a step the honest answer is the blue two-candidate guess; no upstream cause was found for the three.
