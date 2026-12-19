@@ -398,3 +398,30 @@ and value before it opens anything -- again.
   duplicate group -- Probe S (the ink of the 31 against the 99) is the next step.
 - Ledger faults filed against 2.601: `head_fate` ignores the box's own pitch and the `not_a_rest` verdict; a different dynamic
   or word is tagged "decided, not written".
+
+## Probe S (2026-12-19 00:30; Sonnet, read-only; the probe's numbers, a script on the pipeline's own raster plus its own look at all 14 + 18 places; Sean has seen none of it; `probe-S/` in the manager's scratchpad): is a dropped "duplicate" at another step a second note?
+
+Cause: NO -- by look, the 31 dropped members of `mark_group_duplicate` that stand a different step from the written head are
+mostly ONE printed head that the detector boxed twice, the two boxes read a step apart (line against space); the group, made
+by box overlap, keeps one reading and drops the other without a mark. "A different step means a second note" was our label
+(Probe E's too), never put to the ink. Process lesson: the same as E -- a label is checked on the pixels before it is a
+situation.
+
+- Population (script): Litolff pp 2,4,6,8,9,10 -- 126 groups, 99 twins, 14 HIS, 17 NOT HIS; Brahms p4 -- 5 groups, 4 twins, 1
+  not his, 0 his. (Litolff p3 and Brahms p1 have only a lean record: no groups to count.)
+- Ink ovals counted in the union of the boxes do not separate them: one oval for 9 of 14 HIS, 6 of 17 NOT HIS, 83 of 99 twins
+  (the measure over-counts where a slur or a neighbour's ink falls inside; by look about 2 of the 14 and 3 of the 17 show two
+  printed heads). On pairs we already write as two right notes it says two for 11 of 14 Litolff seconds, 80 of 90 thirds, 27
+  of 27 Brahms thirds; on single heads it says one for 309 of 320 and 234 of 237.
+- Dry run ("two ovals a step apart are two notes; one oval is one note at its own step"): reads at most 2 of the 14. FAILS.
+- Against note place's file (2.593 round 14, `litolff-ink2`): his note is written right at 5 of the 14 (all blue); 10 of the
+  31 places change; ONE goes right -> wrong -- p4 Horn bar 94, one of note place's three one-step-off notes. So Horn 94 is a
+  head boxed twice whose two readings stand a step apart. 9 of the 14 stay wrong or unread.
+- Gate: line 1 fails (Breitkopf has no lost case); line 3 fails. NO LANE.
+- LEFTOVER (OURS, the manager's, not built, not counted both ways): two boxes on one head are two readings of the SAME ink;
+  where they disagree by a step nothing has been read twice, and the note is uncertain by our own evidence -- it should be
+  written blue carrying both steps (CLAUDE.md §4: nothing uncertain is written unmarked), never plain at the step of whichever
+  box the group happened to keep. Belongs to note place (2.593), as the place where the two candidate steps are already carried.
+- For Sean, when a batch next goes to him (three places where a second head does look printed and his truth has none):
+  `probe-S/crops/NOT_HIS_litolff_0.png` tile 1 (p2, system 0, staff 8, bar 3); `NOT_HIS_litolff_1.png` tiles 4 and 7 (p10,
+  system 1, staff 0).
