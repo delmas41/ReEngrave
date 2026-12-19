@@ -388,3 +388,9 @@ the step-apart re-measure, its landing test.
   on it. TO THE LEDGER (2.601): the arc tracer runs on along a staff line past the curve's end (GATHER); a head's ink edges are not
   filed. ONE QUESTION FOR SEAN: when a slur stops between two notes, or just past one, which note does it end on and what tells him.
   The five switches still wait for note place's landing.
+
+## Sean's answer on the Cello 88-89 slur end (2026-12-19; `answers/answers-2595-r9-cello-88-slur-end.json`; DECISIONS, page-facts)
+- The slur reaches the SECOND quarter of bar 89, and he gave the way to see it: *"create an imaginary extension of the slur,
+  continuing the angle that it's at, and it will run into the correct note."* OURS: a witness from the slur's own ink -- the
+  direction its curve ends in -- for the 5 wrong of round 9's 21 answered ends and the ends left unbound; "one way to help", so a
+  probe counts it both ways on both publishers before anything is built.
