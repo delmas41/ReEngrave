@@ -138,3 +138,13 @@ landing read on the full page sample.
   `cresc` +3, `arco` +1 (blue). Every near-miss word is written BLUE. Blue marks 969 -> 967 and 509 -> 513; red unchanged.
 - NOT JUDGED by any answer of his: 32 word moves on Litolff, 10 on Brahms (pages he has not marked), all of the kinds above.
 - MEETS THE GENERAL CRITERIA (DECISIONS 12-14): to land, five switches ON; the fast tier on the merged tree is the landing's gate.
+
+## LANDED 2026-12-19 (main 2c7bef7fe; a fresh Sonnet landing agent; the manager checked the tree)
+- Five switches ON by default (unset = ON, `0` = OFF). Merge of `lane-2.602-r3` had no conflicts. Fast tier on the merged tree
+  13,972 passed, 2 failed (the flags-doc default column; the stale data-flow page) -- fixed, five test files re-run (72 pass), the
+  whole tier not run again. `staged.check` 246, ok (247 until three comments still saying OFF were corrected).
+- One change beyond the five: `OMR_WORD_INK_ECHO_ALL_WORDS` (already ON) now reads its value the way ON switches do
+  (`test_flag_default_direction`); only an empty or mistyped value behaves differently.
+- TO THE LEDGER (2.601), not another round: letter width, s/z ink and letter gaps as near-miss witnesses (all failed in round 2);
+  the closest-staff prior (3 wrong of 10; Sean's "Maybe?"); short words under five letters; `1.` has no reader; a word crossing a
+  barline; `a 2` above the top staff; the Oboe `f` at Litolff p6 bar 168; one `f` boxed twice.
