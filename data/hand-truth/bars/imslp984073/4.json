@@ -2504,9 +2504,9 @@
      1151.6
     ]
    },
-   "events": "G4~+E5/2",
-   "marks": "ff@0 slur-start@0",
-   "note": "E5 to bar 95's D5 is a slur (his tile 64), the G4 tied",
+   "events": "G4+D5/2~",
+   "marks": "ff@0",
+   "note": null,
    "kinds_complete": [
     "notes",
     "rests",
@@ -2522,7 +2522,7 @@
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
     "sheets": "batch-02 f8b64ba6d",
     "n": 63,
-    "said": "61-63 good"
+    "said": "61-63 good. Then, 2026-12-19, asked by the manager session (shown the tile with its clef, no key) 'is Horn 94 on the second line from the top (D)?': \"The horn note is a D\""
    }
   },
   {
@@ -2540,8 +2540,8 @@
     ]
    },
    "events": "G4+D5/4 G3+G4/4",
-   "marks": "slur-stop@0",
-   "note": "slur from bar 94's E5 into the D5",
+   "marks": "",
+   "note": null,
    "kinds_complete": [
     "notes",
     "rests",
