@@ -1,0 +1,8 @@
+{
+ "what": "Sean's answer on `pesante` printed between two staves. Sheet: out/print/2602-r1/pesante_between_staves.png (lane 2.602 round 1): five Brahms p4 tiles from the page raster, each showing the staff above and the staff below, one thin red box of ours on the word; nothing else drawn. Not blind: told that his earlier rule keeps expression words on the upper staff, and that his truth gives the bar 59 `pesante` to the staff below and the bar 64 one to the staff above.",
+ "date": "2026-12-19",
+ "question_as_asked": "Does each boxed pesante belong to the staff above it or the staff below it? If it differs by tile, give me the tile numbers.",
+ "sean_verbatim": "1-3 look like they belong to staff below them. 4-5 look like they are underneath their staff. Going to bed. Make any progress you can. Don't be afraid of multiple rounds",
+ "ours": "Tiles 1, 2, 3: the staff BELOW. Tiles 4, 5: the staff ABOVE (the word hangs under its staff, beside that staff's `più f`). The 2026-10-08 fact 'expression words keep the upper staff' does not decide alone. Our reading, not confirmed by him: the word belongs to the staff it is printed against (nearer to; tile 1's upper staff rests). To be put back to him in his words before it is a page fact.",
+ "recorded_by": "manager session, 2026-12-19"
+}
