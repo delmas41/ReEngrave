@@ -653,3 +653,25 @@ settled quietly for the new reader.
 - NOT A PAGE READ YET: the witness facts were filed by the replay script. A real gather files none, so in the pipeline the reorder
   is silent and only the near-step blue fires. Tests pass, `staged.check` 246.
 - ROUND 16 (open): file the facts where the page is read; one head boxed twice is one head (Horn 94); merge main; then the landing read.
+
+## Round 16, part 1: the second look is filed where the page is read; "boxed twice" is not Horn 94's fault (2026-12-19, Opus; `origin/lane-2.593-r16` 3a2e3da21; the lane's numbers; tables and scripts in `r16/`)
+- CAUSE (the lane's): Horn 94 is not two boxes reading two places -- both boxes read the SAME ink, and that ink reads D where Sean
+  reads E. "Read the head once, from its ink" cannot fix it. PROCESS LESSON: count a rule both ways before blaming the group --
+  Probe S's "a step apart" was box against box; ink against ink it is one step.
+- FILED WHERE THE PAGE IS READ: `gather.gather_head_place_second_look` runs once per page at the end of
+  `gather_notehead_positions` and files `Q.HEAD_PLACE_SECOND_LOOK` (the candidate steps and what each witness names), computed by
+  `head_place_second.page_facts` -- one implementation, which the replay script now calls. The second look itself stays in
+  ADJUDICATE. The witnesses are sized from each page's own line thickness and staff space: on Litolff and Brahms p4 that equals
+  round 15's fixed sizes; on other Brahms pages the lines are 7 px, not 6, so 50 facts differ and 11 heads off his pages change order.
+- PROOF (Litolff pp 8 and 10, Brahms p4 read the way the lane read takes pages, 22 min, 11.4 GB): the filed facts match the
+  replay's on every head (129 + 12); p10 Violin 289 is written E-flat 4 and p8 Bassoon 245 A-flat 2, both right, both blue.
+- BOXED TWICE, both ways on his pages (Litolff / Brahms p4): one outline and the ink says nothing 334 (15 wrong today) / 77; one
+  outline at the step written 102 (3 wrong, Horn 94 among them) / 34; the rule would move ONE note, right -> wrong (Clarinet 244);
+  two outlines, left as today, 314 / 57. Nothing wrong -> right. NOT BUILT.
+- SMALL ANSWERS: p2 Oboes 48 lost its tie because the note became a guess carrying two steps (a guess stays a guess downstream,
+  round 5), not through `_ink_end_step`. The p10 slash is Violin 289's tremolo stroke: the scorer matches a slash through its
+  note's pitch -- accounted. The four Brahms notes off his pages, by the print: p12 Violin 76 a box over tremolo strokes (both
+  arms invent a note), p12 bar 80 and p25 bar 141 right, p25 bar 153 cannot tell.
+- The lane STOPPED before the merge and the landing read because the manager's brief said to stop if the boxed-twice dry run
+  failed -- a condition that was too tight (the wiring was the gate for the read, not Horn 94). PART 2: merge main, fast tier,
+  check, the landing read; Horn 94 goes to Sean as a tile (the ink reads D, he reads E, the first look and its neighbour say E).
