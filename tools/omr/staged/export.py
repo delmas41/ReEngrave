@@ -677,11 +677,14 @@ def stacked_upper_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
     supersedes it and is its own matter."""
     from . import stacked_upper as _su
     from . import head_place_ink as _hpi
+    from . import head_place_second as _hps
     v = rec.verdict(Q.PITCH, sub)
     # ROADMAP 2.593 r2: a head whose own ink allows two steps (`head_place_candidates`) is the same kind of guess, from its own reader
     rules = {_su.GUESS_PITCH_REASON: _su.GUESS_REASON, _hpi.GUESS_PITCH_REASON: _hpi.GUESS_REASON,
              # r13: a passed ink reading whose step differs from the box's (main's today): both steps, the ink's first
-             _hpi.DISAGREE_PITCH_REASON: _hpi.DISAGREE_REASON}
+             _hpi.DISAGREE_PITCH_REASON: _hpi.DISAGREE_REASON,
+             # r15: the second look chose which carried step is written first; or the ink's near steps carried (`head_place_second`)
+             _hps.PITCH_REASON: _hps.REASON, _hps.NEAR_PITCH_REASON: _hps.NEAR_REASON}
     if v is None or v.get("outcome") != "decided" or v.get("reason") not in rules:
         return None
     src = list((v.get("detail") or {}).get("candidate_sources") or ())

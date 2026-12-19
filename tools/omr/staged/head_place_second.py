@@ -1,0 +1,277 @@
+"""ROADMAP 2.593 round 15 -- THE SECOND LOOK at a head that carries two steps (rides `OMR_HEAD_PLACE_FROM_INK`; `SECOND_LOOK` turns it off
+for the control arm). Sean 2026-12-19: "There has to be a way to mimic what the human eye and brain does to identify these notes in the
+right place ... Multiple passes on blue notes?"
+
+THE RULE (ours, in a musician's words). A head the first look left with two steps is looked at again by two witnesses of different
+sources; where both name the SAME one of its steps, that step is written first. The note stays GUESSED (blue) and carries both steps:
+the second look only chooses which of its own two steps is written first. Never a step that is not one of its candidates; never a head
+the first look read with one step that agrees with its box; never beyond the first space outside the five lines (there the ledger
+lines decide, page-facts "The ledger lines name the owner"); never from a box's centre, edge or size (a box only says which ink is the
+head's).
+
+THE TWO WITNESSES (both measured on the page's own ink, sized from the page's own staff space and its own heads, staff lines taken at the
+head's own x):
+ - WHERE THE LINE ENTERS THE HEAD (source: the head's own outline). Just above and just below a line, how wide is the head's own ink?
+   A head on that line is wide on both sides; a head in the space above it is wide only above, in the space below only below. Never
+   where the line is not printed beside the head.
+ - THE PAGE'S OWN HEADS (source: the other heads on this page). The head's ink, stems set aside, is laid over the average of this
+   page's heads that the first look placed plainly (the same kind -- hollow or filled by their own ink -- and the same line-or-space),
+   once at each candidate step; the step whose picture matches clearly better (by `PAGE_MARGIN`) is the witness's step.
+
+THE NUMBERS (measured both ways on his seven sample truth pages, Litolff pp 2,4,6,8,9,10 and Brahms p4; round 15 FINDINGS):
+ two-step heads with his step among the candidates: Litolff 142, Brahms 7; together the two witnesses name a step on 58 (Litolff) and 1
+ (Brahms), his on 56 and 1 (the two others: one box over two printed heads a second apart, glyph/2/1/1/14/3 -- both its rows; Violin
+ 106, whose answer is with Sean). On EVERY head written plain that he says is right (Litolff 1810, Brahms 498) the two never both name
+ another step (0). Third publisher (Mozart 40, Baerenreiter pp 0, 6, 7, 1180 plainly read heads): both against the plain read on 5, four
+ of them far heads on ledger lines (now silent by the never) and one a stacked pair below the staff.
+
+PLAIN is NOT earned (bar b): where the first look and two further witnesses of different sources agree (W0 + page heads + the
+neighbour ruler) 30 Litolff two-step heads qualify, 29 his; the one against is Violin 106 (UNSETTLED), and one plain head today
+(glyph/10/1/5/8/9) has all three against his answer. It would return 4 of the 32 right-by-ink notes to plain. Not built.
+
+NEAR STEPS (`NEAR_STEPS_BLUE`): a head none of whose ink readings fits is written as today at the box's step (r12's never) and its PITCH
+was written PLAIN although its ink's near steps (`head_place_ink_steps`) name two or more steps -- uncertain by our own evidence. With
+this ON it is written GUESSED carrying them, the box's step first unless the second look names another of them.
+"""
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+import numpy as np
+
+SECOND_LOOK = True
+NEAR_STEPS_BLUE = True
+FACTS_KEY = "head_place_second_look"
+PITCH_REASON = "position_and_clef_head_place_second_look"
+REASON = "head_place_second_look: line entry and the page's own heads agree"
+NEAR_PITCH_REASON = "position_and_clef_head_place_near_steps"
+NEAR_REASON = "head_place_near_steps: no reading of the head's ink fits; its near steps carried"
+SOURCE = "head_ink_second_look"
+
+#: never beyond the first space outside the five lines (0 = top line, 8 = bottom line; steps grow downward)
+STAFF_STEPS = (-1, 9)
+#: line entry: the rows looked at sit this share of a space beyond the line's own half-thickness
+ENTRY_OFFSET = 0.22
+#: ... the head is WIDE there at this share of its own width, NARROW at or under this
+ENTRY_WIDE, ENTRY_NARROW = 0.45, 0.20
+#: the line is printed beside the head where a row of its band is inked over this share, 0.1-0.6 spaces out from the head
+LINE_PRINTED = 0.6
+#: page heads: a picture 2 spaces wide and 3 tall on a 21 x 31 grid, stems set aside; the better step wins by this correlation margin
+GRID = (21, 31)
+PAGE_MARGIN = 0.05
+#: the head's own outline: a stem is a vertical run leaving the head by this many spaces (a head stack never does)
+STEM_LEAVES = 1.5
+MIN_AREA = 0.3      # an outline smaller than this (sq. spaces) is a speck, not a head
+
+
+def enabled() -> bool:
+    from . import head_place_ink as _hpi
+    return SECOND_LOOK and _hpi.enabled()
+
+
+def yof(lines: Sequence[float], p: float) -> float:
+    """the y of step `p` against the five lines AT the head (beyond them, on the lines' own spacing)"""
+    L = list(lines); g = (L[4] - L[0]) / 4.0
+    if p <= 0:
+        return L[0] + p * g / 2
+    if p >= 8:
+        return L[4] + (p - 8) * g / 2
+    i = min(3, int(p // 2))
+    return L[i] + (p - 2 * i) / 2 * (L[i + 1] - L[i])
+
+
+# ---------------------------------------------------------------- GATHER side: what the ink shows (decides nothing)
+def own_outline(ink: np.ndarray, box: Sequence[float], lines: Sequence[float], th: int) -> Optional[Dict[str, Any]]:
+    """The head's own outline: the ink inside where the box says to look, the staff lines bridged only where ink stands above and below
+    them (a head across a line), stems set aside, holes filled; the piece nearest where the box points. Its centre, width, height, fill
+    and the stems beside it -- all from the ink. None where nothing is there."""
+    from scipy import ndimage as ndi
+    sp = (lines[4] - lines[0]) / 4.0
+    x0, y0, x1, y1 = box
+    wx0, wx1 = max(0, int(x0 - 1.5 * sp)), min(ink.shape[1], int(x1 + 1.5 * sp))
+    wy0, wy1 = max(0, int(y0 - 5 * sp)), min(ink.shape[0], int(y1 + 5 * sp))
+    sub = ink[wy0:wy1, wx0:wx1].copy()
+    half = int(np.ceil(th / 2)) + 1
+    for k in range(-9, 14):
+        ly = lines[0] + k * sp
+        a, b = int(round(ly - half - 1)) - wy0, int(round(ly + half + 1)) - wy0
+        if a < 0 or b >= sub.shape[0]:
+            continue
+        sub[a + 1:b, :] = (sub[a, :] & sub[b, :])[None, :]
+    uy0, uy1, ux0, ux1 = int(y0 - wy0), int(y1 - wy0), x0 - wx0, x1 - wx0
+    stems_x = []
+    for x in range(max(0, int(ux0 - 0.6 * sp)), min(sub.shape[1], int(ux1 + 0.6 * sp))):
+        col = sub[:, x]
+        if not col[max(0, uy0):uy1].any():
+            continue
+        edges = np.where(np.diff(np.r_[0, col.astype(np.int8), 0]) != 0)[0]
+        if any(b > uy0 and a < uy1 and max(uy0 - a, b - uy1, 0) >= STEM_LEAVES * sp for a, b in zip(edges[0::2], edges[1::2])):
+            stems_x.append(x)
+    ns = sub.copy()
+    for x in stems_x:
+        ns[:, x] = False
+    stems = [float(np.mean(g)) + wx0 for g in np.split(np.array(stems_x), np.where(np.diff(stems_x) > 1)[0] + 1)] if stems_x else []
+    rx0, rx1 = max(0, int(ux0 - 0.3 * sp)), min(ns.shape[1], int(ux1 + 0.3 * sp))
+    ry0, ry1 = max(0, int(uy0 - 0.2 * sp)), min(ns.shape[0], int(uy1 + 0.2 * sp))
+    reg = np.zeros_like(ns); reg[ry0:ry1, rx0:rx1] = ns[ry0:ry1, rx0:rx1]
+    lab, n = ndi.label(ndi.binary_fill_holes(reg), structure=np.ones((3, 3)))
+    cx0, cy0 = (x0 + x1) / 2.0, (y0 + y1) / 2.0
+    best = None
+    for i in range(1, n + 1):
+        ys, xs = np.where(lab == i)
+        area = len(ys) / sp ** 2
+        if area < MIN_AREA:
+            continue
+        c = dict(cx=float(xs.mean() + wx0), cy=float((ys.max() + ys.min()) / 2 + wy0), w=(xs.max() - xs.min() + 1) / sp,
+                 h=(ys.max() - ys.min() + 1) / sp, fill=float(reg[lab == i].sum() / sp ** 2 / area), stems=stems, sp=float(sp))
+        d = (c["cx"] - cx0) ** 2 + (c["cy"] - cy0) ** 2
+        if best is None or d < best[0]:
+            best = (d, c)
+    return None if best is None else best[1]
+
+
+def _width_at(ink, y, x0, x1, stems, th) -> float:
+    r = int(round(y))
+    if not (0 <= r < ink.shape[0]):
+        return 0.0
+    row = ink[r, max(0, int(x0)):int(x1) + 1].copy()
+    for sx in stems:
+        a, b = int(sx - th - x0), int(sx + th - x0) + 1
+        row[max(0, a):max(0, b)] = False
+    idx = np.flatnonzero(row)
+    return 0.0 if len(idx) == 0 else (idx[-1] - idx[0] + 1) / max(1.0, x1 - x0)
+
+
+def line_entry(ink, head, lines, th, e: int) -> Optional[str]:
+    """Where line `e` (an even step) enters the head: 'on' (the head's ink wide just above AND just below the line), 'above' / 'below'
+    (wide on that side only), None (not clear, or the line not printed beside the head)."""
+    sp = head["sp"]; yl = yof(lines, e); hw = head["w"] * sp
+    x0, x1 = head["cx"] - hw / 2, head["cx"] + hw / 2
+
+    def printed(side):
+        xs = range(int(x0 - 0.6 * sp), int(x0 - 0.1 * sp)) if side < 0 else range(int(x1 + 0.1 * sp), int(x1 + 0.6 * sp))
+        xs = [x for x in xs if 0 <= x < ink.shape[1]]
+        return bool(xs) and any(ink[int(round(yl)) + dy, xs].mean() > LINE_PRINTED
+                                for dy in range(-th // 2 - 1, th // 2 + 2) if 0 <= int(round(yl)) + dy < ink.shape[0])
+    if not (printed(-1) or printed(1)):
+        return None
+    off = th / 2 + ENTRY_OFFSET * sp
+    a = _width_at(ink, yl - off, x0, x1, head["stems"], th)
+    b = _width_at(ink, yl + off, x0, x1, head["stems"], th)
+    if a >= ENTRY_WIDE and b >= ENTRY_WIDE:
+        return "on"
+    if a >= ENTRY_WIDE and b <= ENTRY_NARROW:
+        return "above"
+    if b >= ENTRY_WIDE and a <= ENTRY_NARROW:
+        return "below"
+    return None
+
+
+def line_entry_step(ink, head, lines, th, cands: Sequence[int]) -> Optional[int]:
+    """two candidates a step apart (one a line e, one a space): the one the line's entry names, or None"""
+    cs = sorted(set(int(c) for c in cands))
+    ev = [c for c in cs if c % 2 == 0]
+    if len(cs) != 2 or cs[1] - cs[0] != 1 or len(ev) != 1:
+        return None
+    e = ev[0]; o = cs[0] if cs[1] == e else cs[1]
+    v = line_entry(ink, head, lines, th, e)
+    if v is None:
+        return None
+    if v == "on":
+        return e
+    return o if (v == "above") == (o < e) else None
+
+
+def picture(ink, head, lines, th, step: int) -> np.ndarray:
+    """the head's ink on a fixed grid (2 spaces wide, 3 tall) centred on its own centre across and on `step` down; stems set aside"""
+    sp = head["sp"]; yc = yof(lines, step)
+    xs = head["cx"] + (np.arange(GRID[0]) - GRID[0] // 2) * (2.0 * sp / GRID[0])
+    ys = yc + (np.arange(GRID[1]) - GRID[1] // 2) * (3.0 * sp / GRID[1])
+    xi = np.clip(np.round(xs).astype(int), 0, ink.shape[1] - 1); yi = np.clip(np.round(ys).astype(int), 0, ink.shape[0] - 1)
+    P = ink[np.ix_(yi, xi)].astype(float)
+    for sx in head["stems"]:
+        P[:, np.abs(xs - sx) <= th] = 0.0
+    return P
+
+
+def _kind(head) -> bool:
+    return head["fill"] < 0.8
+
+
+def page_pictures(ink, plain: Sequence[Tuple[Dict[str, Any], Sequence[float], int]], th) -> Dict[Tuple[bool, int], Tuple[np.ndarray, int]]:
+    """the page's own heads the first look placed plainly, (head outline, lines at it, its one step): summed pictures by kind and
+    line-or-space"""
+    T: Dict[Tuple[bool, int], List[np.ndarray]] = {}
+    for h, L, st in plain:
+        T.setdefault((_kind(h), st % 2), []).append(picture(ink, h, L, th, st))
+    return {k: (np.sum(v, axis=0), len(v)) for k, v in T.items()}
+
+
+def _corr(a, b) -> float:
+    a = a - a.mean(); b = b - b.mean(); n = np.sqrt((a * a).sum() * (b * b).sum())
+    return 0.0 if n == 0 else float((a * b).sum() / n)
+
+
+def page_heads_step(ink, head, lines, th, cands: Sequence[int], pics, own_step: Optional[int] = None) -> Optional[int]:
+    """the candidate whose picture matches the page's own heads clearly better; a head among the page's pictures is taken out of its own"""
+    sc = {}
+    for c in sorted(set(int(c) for c in cands)):
+        k = (_kind(head), c % 2)
+        if k not in pics:
+            return None
+        tsum, n = pics[k]
+        if own_step is not None and own_step % 2 == c % 2:
+            tsum = tsum - picture(ink, head, lines, th, own_step); n -= 1
+        if n <= 0:
+            return None
+        sc[c] = _corr(picture(ink, head, lines, th, c), tsum / n)
+    if len(sc) < 2:
+        return None
+    o = sorted(sc.items(), key=lambda z: -z[1])
+    return o[0][0] if o[0][1] - o[1][1] >= PAGE_MARGIN else None
+
+
+def second_look(ink, head, lines, th, cands: Sequence[int], pics) -> Dict[str, Any]:
+    """the facts filed on a two-step head's ink row (GATHER): each witness's step or None, and the candidates looked at"""
+    cs = sorted(set(int(c) for c in cands))
+    if not cs or cs[0] < STAFF_STEPS[0] or cs[-1] > STAFF_STEPS[1]:
+        return {"candidates": cs, "line_entry": None, "page_heads": None, "silent": "beyond the staff: the ledger lines decide"}
+    return {"candidates": cs, "line_entry": line_entry_step(ink, head, lines, th, cs),
+            "page_heads": page_heads_step(ink, head, lines, th, cs, pics)}
+
+
+# ---------------------------------------------------------------- ADJUDICATE side: which carried step is written first
+def chosen(facts: Optional[Dict[str, Any]], cands: Sequence[int]) -> Optional[int]:
+    """the candidate both witnesses name, or None (disagree, silent, or not a candidate)"""
+    if not facts:
+        return None
+    a, b = facts.get("line_entry"), facts.get("page_heads")
+    if a is None or b is None or a != b:
+        return None
+    a = int(a)
+    cs = [int(c) for c in cands]
+    if a not in cs or cs[0] < STAFF_STEPS[0] or max(cs) > STAFF_STEPS[1] or min(cs) < STAFF_STEPS[0]:
+        return None
+    return a
+
+
+def order(cands: Sequence[int], facts: Optional[Dict[str, Any]]) -> Tuple[List[int], Optional[int]]:
+    """the carried steps with the one both witnesses name first (the rest in their order); (cands, None) where they do not agree"""
+    cs = [int(c) for c in cands]
+    c = chosen(facts, cs)
+    if c is None:
+        return cs, None
+    return [c] + [x for x in cs if x != c], c
+
+
+def near_steps(detail: Dict[str, Any], rounded: int) -> Optional[List[int]]:
+    """`NEAR_STEPS_BLUE`: a head written as today (no reading of its ink fits) whose ink's near steps name two or more steps -- the box's
+    step (today's) first, then the others; None otherwise"""
+    if not NEAR_STEPS_BLUE or not detail.get("head_place_refused") or detail.get("head_place_candidates"):
+        return None
+    st = [int(v) for v in (detail.get("head_place_ink_steps") or ())]
+    if len(set(st)) < 2 or int(rounded) not in st:
+        return None
+    out = [int(rounded)]
+    for v in st:
+        if v not in out:
+            out.append(v)
+    return out
