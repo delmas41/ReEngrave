@@ -125,3 +125,46 @@ def test_a_technique_or_tempo_near_miss_follows_todays_staff_below_rule():
     from tools.omr.staged.adjudicators.text import _printed_above_its_staff_word
     assert _printed_above_its_staff_word("pizz") and _printed_above_its_staff_word("arco")
     assert not _printed_above_its_staff_word("cresc") and not _printed_above_its_staff_word("dolce")
+
+
+# ---- round 3: pizz. / arco are never COPIED onto a staff that is not a string staff (Sean 2026-12-12) ----
+# Controls are REAL rows: Brahms p1 bar 9 (the copied `A PIZZ.` / `pizz.` stood on the Flute and Oboe), Brahms p1 Violin and Litolff p9 Cello `Pizz`.
+
+def _copy_check(monkeypatch, family, text, on=True, by_part=None):
+    from tools.omr.staged.adjudicators import text as T
+    if on:
+        monkeypatch.setenv(WN.STRING_WORDS_ONLY_ON_STRINGS_ENV, "1")
+    else:
+        monkeypatch.delenv(WN.STRING_WORDS_ONLY_ON_STRINGS_ENV, raising=False)
+    monkeypatch.setattr(T, "_staff_family", lambda ev, s: family)
+    monkeypatch.setattr(T, "_staff_family_by_part", lambda ev, s: by_part)
+    ev = SimpleNamespace(subject=SimpleNamespace(at=lambda kind: "staff"))
+    return T._string_word_copied_off_the_strings(ev, {"text": text})
+
+
+def test_pizz_copy_switch_is_off_by_default(monkeypatch):
+    monkeypatch.delenv(WN.STRING_WORDS_ONLY_ON_STRINGS_ENV, raising=False)
+    assert not WN.string_words_only_on_strings_enabled()
+    assert not _copy_check(monkeypatch, "woodwind", "pizz.", on=False)
+
+
+@pytest.mark.parametrize("text", ["pizz.", "PIZZ.", "A PIZZ.", "arco"])
+@pytest.mark.parametrize("family", ["woodwind", "brass", "percussion"])
+def test_pizz_and_arco_are_not_copied_onto_a_staff_that_is_not_strings(monkeypatch, text, family):
+    assert _copy_check(monkeypatch, family, text)           # Brahms p1 bar 9 Flute / Oboe
+
+
+@pytest.mark.parametrize("text", ["pizz.", "Pizz", "arco"])
+def test_pizz_and_arco_stay_on_a_string_staff(monkeypatch, text):
+    assert not _copy_check(monkeypatch, "string", text)     # Brahms p1 Violin; Litolff Cello `Pizz`
+
+
+def test_a_staff_with_no_name_is_cannot_tell_and_keeps_the_copy(monkeypatch):
+    assert not _copy_check(monkeypatch, None, "pizz.")
+    assert _copy_check(monkeypatch, None, "pizz.", by_part="woodwind")   # its part's named staves speak for it
+    assert not _copy_check(monkeypatch, None, "pizz.", by_part="string")
+
+
+def test_another_word_is_never_refused_by_this_rule(monkeypatch):
+    assert not _copy_check(monkeypatch, "woodwind", "dolce")
+    assert not _copy_check(monkeypatch, "woodwind", "cresc.")

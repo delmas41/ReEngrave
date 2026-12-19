@@ -1598,6 +1598,8 @@ def _unread_line_extras(ev: Evidence) -> Dict[str, Any]:
         w = ln["witness"]
         if w is not None and _copy_refused_by_ink(ev, w, mine, ln["box"]):
             unread.append({**item, "why": "copy_not_on_this_staffs_ink", "sibling_texts": ln["witness_texts"]})
+        elif w is not None and _string_word_copied_off_the_strings(ev, w):
+            unread.append({**item, "why": "pizz_arco_not_copied_to_a_staff_that_is_not_strings", "sibling_texts": ln["witness_texts"]})
         elif w is not None:
             guessed.append({**item, "text": w["text"], "witness": {"row": w["row"], "staff": w["staff"], "box": w["box"], "text": w["text"]},
                             "guess_candidates": [{"value": w["text"], "support": None}]})
@@ -1621,6 +1623,18 @@ def _unread_line_extras(ev: Evidence) -> Dict[str, Any]:
     if echo:
         out["guessed_words"] = list(out.get("guessed_words") or []) + echo
     return out
+
+
+def _string_word_copied_off_the_strings(ev: Evidence, w: Dict[str, Any]) -> bool:
+    """ROADMAP 2.602 round 3 (flag `OMR_COPY_PIZZ_ARCO_ONLY_TO_STRING_STAVES`, OFF; page-facts "pizz. and arco name only a STRING staff", Sean
+    2026-12-12). True when the sibling's word `w` is `pizz.` / `arco` and THIS staff's instrument is KNOWN (its own name, else its part's) to be
+    a family other than strings. NEVER where the staff has no name (cannot tell: left as today), never for a string staff, never for any other word."""
+    from .. import word_near_miss as WN
+    if not WN.string_words_only_on_strings_enabled() or not WN.is_string_only_word(str(w.get("text") or "")):
+        return False
+    staff = ev.subject.at(Kind.STAFF)
+    family = _staff_family(ev, staff) or _staff_family_by_part(ev, staff)
+    return family is not None and family != "string"
 
 
 def _copy_refused_by_ink(ev: Evidence, w: Dict[str, Any], mine: str, box: Sequence[float]) -> bool:

@@ -131,6 +131,17 @@ def is_string_only_word(text: str) -> bool:
     return fold(text).startswith(STRING_ONLY_WORD_STARTS)
 
 
+#: ROADMAP 2.602 round 3 (default OFF). `pizz.` / `arco` are never COPIED onto a staff whose instrument is KNOWN not to be a string staff
+#: (Sean 2026-12-12: "Pizz can only belong to strings - never a timp"): the 2.303 part-1 copy (`OMR_UNREAD_WORD_SIBLING`) of a sibling staff's
+#: `pizz.` onto a wind, brass or timpani staff's unread text line is refused and the line stays UNREAD (marked). A staff with no name, and a
+#: string staff, are left as before.
+STRING_WORDS_ONLY_ON_STRINGS_ENV = "OMR_COPY_PIZZ_ARCO_ONLY_TO_STRING_STAVES"
+
+
+def string_words_only_on_strings_enabled() -> bool:
+    return os.environ.get(STRING_WORDS_ONLY_ON_STRINGS_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+
+
 def echo_reaches(text: str) -> bool:
     """Whether the echo may write `text`: a dynamic word always; any other playing word only when `ECHO_ALL_PLAYING_WORDS` or the round-4
     switch `OMR_WORD_INK_ECHO_ALL_WORDS` is on."""
