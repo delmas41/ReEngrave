@@ -102,9 +102,9 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
     from ..pitch_resolver import _pitch_from_position
 
     out: List[Verdict] = []
-    rows = (log.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject,
-                    scope=Scope.SELF_AND_DESCENDANTS) if _ink_place_on() else log.rows(Q.NOTEHEAD_STAFF_POSITION, subject,
-                    scope=Scope.SELF_AND_DESCENDANTS))
+    from . import head_place_ink as _hpi_rows
+    rows = _hpi_rows.place_rows(log.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject, scope=Scope.SELF_AND_DESCENDANTS),
+                                log.rows(Q.NOTEHEAD_STAFF_POSITION, subject, scope=Scope.SELF_AND_DESCENDANTS))
     # ROADMAP 2.251 step 2 (flag OMR_CLEF_CARRY, default OFF): the clefs printed INSIDE this staff (step 1's page-wide claims), so each
     # head is pitched from the clef printed LAST before it (Sean 2026-11-01 "Build both"); none before it -> the header clef, as before.
     changes = _clef_changes(log, subject)

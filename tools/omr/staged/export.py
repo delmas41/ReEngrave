@@ -4783,7 +4783,7 @@ def _tie_end_unsure(rec: Record, start: str, stop: str) -> List[Dict[str, Any]]:
         if v is not None and (v.get("outcome") != "decided" or v.get("value") is None):
             out.append({"end": end, "why": "far_head_ledger_unread"})
             continue
-        rows = (rec.obs(Q.NOTEHEAD_STAFF_POSITION_INK, end) if _ink_place_on() else rec.obs(Q.NOTEHEAD_STAFF_POSITION, end))
+        rows = _hpi_words.place_rows(rec.obs(Q.NOTEHEAD_STAFF_POSITION_INK, end), rec.obs(Q.NOTEHEAD_STAFF_POSITION, end))
         if rows:
             c = _hhp.contested_position(rows[-1].get("detail"), rows[-1].get("value"))
             if c is not None:
@@ -4802,8 +4802,13 @@ def _head_place_refusals(rec: Record) -> Dict[str, Dict[str, Any]]:
     idx = rec.__dict__.get("_head_place_refusals")
     if idx is None:
         idx = {}
+        # the landing's one rule (`head_place_ink.place_rows`): a head with no ink place on the record is read as with the flag OFF
+        inked = ({str(o.get("subject")) for o in rec.obs_of(Q.NOTEHEAD_STAFF_POSITION_INK)}
+                 | {str(a.get("subject")) for a in rec.abstentions or () if a.get("quantity") == Q.NOTEHEAD_STAFF_POSITION_INK}
+                 ) if _ink_place_on() else set()
         for a in rec.abstentions or ():
-            if a.get("quantity") == (Q.NOTEHEAD_STAFF_POSITION_INK if _ink_place_on() else Q.NOTEHEAD_STAFF_POSITION) and a.get("reason") == "head_place_no_reading":
+            if (a.get("quantity") == _hpi_words.place_refusals_quantity_of(str(a.get("subject")) in inked)
+                    and a.get("reason") == "head_place_no_reading"):
                 idx[str(a.get("subject"))] = a.get("detail") or {}
         rec.__dict__["_head_place_refusals"] = idx
     return idx

@@ -60,6 +60,8 @@ def test_the_pass_rides_the_place_flag_and_its_own_switch(monkeypatch):
     assert not HPS.enabled()
     monkeypatch.setattr(HPS, "SECOND_LOOK", True)
     monkeypatch.delenv("OMR_HEAD_PLACE_FROM_INK")
+    assert HPS.enabled()                      # ON when unset since the 2026-12-19 landing
+    monkeypatch.setenv("OMR_HEAD_PLACE_FROM_INK", "0")
     assert not HPS.enabled()
 
 

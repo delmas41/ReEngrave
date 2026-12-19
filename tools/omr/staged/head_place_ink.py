@@ -127,9 +127,44 @@ INK_READERS = (
     "ownership.adjudicate_arc_kind",
     "ownership._ink_end_step",                     # r14: the arc binder's end step is the place the note was read at from its ink (`_page_binding`)
     "gather.gather_head_place_second_look",        # r16: the second look's facts -- which heads the first look placed plainly, which carry two steps
+    "export._head_place_refusals",                 # landing: which heads carry an ink place at all (`place_refusals_quantity_of`)
 )
 #: handed an ink row (or its abstention) by a reader above, never reading the place themselves
-INK_DETAIL_READERS = ("consequences._stacked_upper_verdict", "export._head_place_refusals")
+INK_DETAIL_READERS = ("consequences._stacked_upper_verdict",)
+
+
+def place_rows(ink_rows, plain_rows) -> list:
+    """ROADMAP 2.593 landing -- THE ONE DEFINITION every `INK_READERS` reader takes a head's place through (each reader reads both rows
+    itself and hands them here; no reader keeps its own copy of the test). As a musician says it: a head whose ink was read is at its ink's
+    place; a head with no ink place on the record is read exactly as before the lane (the flag `0`).
+
+    With the flag OFF: the place every reader shares (`plain_rows`). With it ON: every ink row (`ink_rows`), and -- PER HEAD -- the shared
+    place of each head that carries no ink row at all. A record gathered with the flag carries an ink row for every head that has a shared
+    one (the ink pass files a reading, a narrowing, or -- where the ink cannot tell -- the shared row copied with its refusal riding on it,
+    `gather._place_as_today`), so on such a record this returns its ink rows unchanged; a record gathered before the lane carries none, so
+    this returns its shared rows unchanged, in their order. Connects the earlier decided reading; never a new answer."""
+    plain = list(plain_rows or ())
+    if not enabled():
+        return plain
+    ink = list(ink_rows or ())
+    if not plain:
+        return ink
+    have = {_row_head(r) for r in ink}
+    return ink + [r for r in plain if _row_head(r) not in have]
+
+
+def _row_head(r) -> str:
+    """The head a place row (a log row or a saved record's row dict) belongs to."""
+    s = r.get("subject") if isinstance(r, dict) else getattr(r, "subject", None)
+    to_key = getattr(s, "to_key", None)
+    return to_key() if callable(to_key) else str(s)
+
+
+def place_refusals_quantity_of(head_has_ink_place: bool) -> str:
+    """ROADMAP 2.593 landing (`place_rows`'s rule, for abstentions): the quantity whose refusal of a head's place a reader takes -- the ink's
+    with the flag ON where the head carries an ink place on the record, else the shared one, exactly as with the flag OFF."""
+    from .record import Q
+    return Q.NOTEHEAD_STAFF_POSITION_INK if (enabled() and head_has_ink_place) else Q.NOTEHEAD_STAFF_POSITION
 
 
 def place_q() -> str:
