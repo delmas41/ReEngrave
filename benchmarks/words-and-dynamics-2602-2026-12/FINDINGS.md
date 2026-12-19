@@ -118,3 +118,23 @@ landing read on the full page sample.
   baseline was made naming it (`OMR_KEEP_REFUSED_WORD_READINGS`, 2.588's recording switch, default OFF). MANAGER: the near miss
   cannot work without the kept readings, so the near-miss switch itself keeps them -- one switch to land, and the lane read no
   longer names the old one. Part 2: that change, then the landing read.
+
+## Round 3, part 2: the landing read (2026-12-19; Sonnet; `origin/lane-2.602-r3` 36a618db2; the read in scratchpad `r2602read`; the lane's numbers except where MANAGER)
+- CAUSE of part 1's refusal, and the lesson: the shared baseline refuses any switch that exists on its tree and was not named at its
+  OFF value. The near miss needs the kept refused readings, so `OMR_WORD_NEAR_MISS_CATALOG` now keeps them itself
+  (`word_near_miss.keep_readings_enabled`, the one definition; `OMR_KEEP_REFUSED_WORD_READINGS` alone works as before). A switch
+  that depends on a second switch turns that one on itself -- one idea, one flag.
+- THE LANDING READ: five switches ON (`OMR_WORD_NEAR_MISS_CATALOG`, `OMR_NO_WORD_OUTSIDE_SCORE_LANGUAGES`, `OMR_NO_LONE_A`,
+  `OMR_BASSO_ON_THE_LOWEST_STAFF`, `OMR_COPY_PIZZ_ARCO_ONLY_TO_STRING_STAVES`), the full frozen page sample from GATHER against the
+  shared reading of main d1f8983df (11,300 s, 41 GB peak). Both check pages IDENTICAL to the baseline's (Litolff p2 1,017 marks,
+  Brahms p0 515); no stalled reads; judged right -> wrong 0, unwritten -> wrong 0; red bars 82 -> 82, 69 -> 69; every note and rest
+  paired and unchanged (5,950 and 6,863). Lane tests 53 pass; `staged.check` 246, ok.
+- MANAGER'S OWN SCORE per truth page (the same as the lane's): right -> wrong 0 and unwritten -> wrong 0 for every kind on Litolff
+  pp 2, 3, 4, 6, 8, 9, 10 and Brahms pp 1, 4. Words wrong -> right: p4 1, p6 6, Brahms p1 3 (the two Flute/Oboe `pizz` copies gone);
+  unwritten -> right: p4 2, p6 2, p9 1. Dynamics unwritten -> right 5 on p6 (the `f` each refused `faster` had covered).
+  Nothing else moved: no note, rest, tie or slur.
+- WHAT THE FILES SAY (manager's diff of every written word): Litolff `faster` 6 -> 0, `sempre A` -> `sempre`, `Crésc`/`Cresc.` ->
+  `cresc` (blue), `bassi` +1 and `assai / bassi` +1 (blue, both candidates carried), `pizz` +1 (blue); Brahms `piu a` -> `piu`,
+  `cresc` +3, `arco` +1 (blue). Every near-miss word is written BLUE. Blue marks 969 -> 967 and 509 -> 513; red unchanged.
+- NOT JUDGED by any answer of his: 32 word moves on Litolff, 10 on Brahms (pages he has not marked), all of the kinds above.
+- MEETS THE GENERAL CRITERIA (DECISIONS 12-14): to land, five switches ON; the fast tier on the merged tree is the landing's gate.
