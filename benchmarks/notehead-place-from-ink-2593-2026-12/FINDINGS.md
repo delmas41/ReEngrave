@@ -675,3 +675,25 @@ settled quietly for the new reader.
 - The lane STOPPED before the merge and the landing read because the manager's brief said to stop if the boxed-twice dry run
   failed -- a condition that was too tight (the wiring was the gate for the read, not Horn 94). PART 2: merge main, fast tier,
   check, the landing read; Horn 94 goes to Sean as a tile (the ink reads D, he reads E, the first look and its neighbour say E).
+
+## Round 16, part 2: main merged, the landing read (2026-12-19; `origin/lane-2.593-r16` 6e87feb48; the lane's numbers except where MANAGER; scores in `r16/landing/`, the read in scratchpad `r16read`)
+- MERGE of main: one conflict, the generated `docs/data-flow.md` (regenerated); `gather.py` and `ownership.py` merged on their own.
+  Fast tier 14,031 passed, 0 failed. `staged.check` TOTAL 247 against main's 246: the one over is flow_map's "filed only behind an
+  OFF flag" for the new second-look row -- it goes when the switch is ON by default (to be confirmed at the landing).
+- THE LANDING READ: the four switches ON, the full frozen page sample from GATHER, against the shared reading of main d1f8983df
+  (184 min, 41.6 GB peak; companions 32 min). Both check pages identical to the baseline's own; no stalled reads in the logs.
+  Judged answers right -> wrong 0 (263 tiles).
+- MANAGER'S OWN SCORE of the files, per truth page: pitch wrong -> right Litolff p2 5, p4 7, p6 5, p8 4, p9 3, p10 7 (31) and
+  companion p3 6; Brahms p4 and p1 none. Pitch right -> wrong 3 on p4, all blue: Bassoon 89 and Violin 106 are RIGHT by Sean's
+  12-18 "Cb" and 12-19 "Eb" (truth not yet rebuilt; Violin 106's slur follows it); HORN 94 (E5 written D5) is the one note a step
+  off -- by the manager's look at the tile too the head sits in the top space, so the ink reading is what is wrong.
+  Ties wrong -> right 6, unwritten -> right 7 + 4 on p3; seven "unwritten -> wrong", all BLUE and all the same thing: the note is
+  now right and its tie is still unread and marked (p2 Oboes, Clarinets, Bassoons 48; p6 Violin 157; p10 Oboe 288, Clarinet 292;
+  p3 Clarinets 49). Slurs wrong -> right 3 + 1, unwritten -> right 1 + 3 (Litolff) and 3 + 2 (Brahms p4, p1); right -> gone 1 in a
+  marked bar (p3 Bassoons 73, NOT yet traced). Clefs: the Bassoon clef change on pp 4, 6, 10 now stands in the bar where it is
+  printed. p2 Oboes 48 (one box over two heads): F5 written for G5. No dot, rest, flag, beam or accidental moved (lane's).
+- MARKS (manager's count of the files): blue Litolff 969 -> 1,202, Brahms 509 -> 567; red labels "arc: tie or slur unread"
+  164 -> 209 and 120 -> 137, everything else red unchanged; red bars 82 -> 82, 69 -> 69 (lane's).
+- THE SCORER: main's `bar_truth` counts our blue label "tie or slur: follows a guessed note" as a wrong word (22 on his Litolff
+  pages); the lane's label skip (b850f4347, in the truth session's file) goes in with the landing.
+- NOT CLEAN by the 12-17 bar on exactly: Horn 94 (one note right -> wrong, blue); the p3 Bassoons 73 slur (to trace). Put to Sean.
