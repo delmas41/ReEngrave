@@ -101,3 +101,20 @@ line-of-type grouping.
 
 **ROUND 3 (open):** connect the 12-12 fact to the copy (never `pizz` / `arco` on a staff that is not a string staff), then the
 landing read on the full page sample.
+
+## Round 3, part 1 (2026-12-19; Sonnet; `origin/lane-2.602-r3` 012a0dd8f; the lane's numbers): pizz. and arco are never copied onto a staff that is not strings; the landing read was refused by the tool
+- CAUSE: the 2.303 part-1 copy (`OMR_UNREAD_WORD_SIBLING`, ON since 2026-11-12; STAGED ADJUDICATE `text._unread_line_extras`)
+  writes a sibling staff's read word onto a staff's unread text line and never asked whether that staff is a string staff. The
+  ink echo (2.588 round 4) already asks. PROCESS LESSON: when a page fact is connected, check EVERY path that can write that mark.
+- COUNT on the saved baseline files (not all sixteen gathered records): `pizz` / `arco` read on a staff's own ink -- all on string
+  staves, 0 elsewhere; copied -- 8 on string staves (blue), 2 on non-string staves (Brahms p1 bar 9 Flute and Oboe). No unnamed staff.
+- BUILT `OMR_COPY_PIZZ_ARCO_ONLY_TO_STRING_STAVES`, OFF (`text._string_word_copied_off_the_strings`): the copy is refused where
+  the staff's family is known and is not strings; that line stays UNREAD and marked; never dropped from a string staff, never
+  applied to a staff with no name, never another word. The staff's family comes from its name (INK OR BOX: neither -- a name).
+- PROOF: Brahms pp 0, 1, 4 all switches ON against an OFF read of the same pages -- p1 and p4 right -> wrong 0, unwritten -> wrong
+  0; p1 three words wrong -> right (1 plain, 2 blue). Companion pages against the shared reading's: Brahms p1 right -> wrong 0
+  (was 2), Litolff p3 no moves. Fast tier 13,971 passed (one stale generated page regenerated); `staged.check` 246, all ok.
+- LANDING READ NOT RUN: `lane_report --baseline shared` refuses a switch that already exists on the baseline's tree unless the
+  baseline was made naming it (`OMR_KEEP_REFUSED_WORD_READINGS`, 2.588's recording switch, default OFF). MANAGER: the near miss
+  cannot work without the kept readings, so the near-miss switch itself keeps them -- one switch to land, and the lane read no
+  longer names the old one. Part 2: that change, then the landing read.
