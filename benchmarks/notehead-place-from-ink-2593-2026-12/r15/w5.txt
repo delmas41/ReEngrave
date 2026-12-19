@@ -1,0 +1,12 @@
+litolff cuts {2: np.float64(1.0), 4: np.float64(1.0), 6: np.float64(1.0), 8: np.float64(1.0), 9: np.float64(1.0), 10: np.float64(1.0)}
+   1890 ('boxed filled', 'print filled', 'ink filled')
+   2 ('boxed filled', 'print filled', 'ink hollow')
+   51 ('boxed filled', 'print hollow', 'ink filled')
+   22 ('boxed filled', 'print hollow', 'ink hollow')
+   1 ('boxed hollow', 'print filled', 'ink hollow')
+   291 ('boxed hollow', 'print hollow', 'ink filled')
+   178 ('boxed hollow', 'print hollow', 'ink hollow')
+brahms cuts {4: np.float64(0.78)}
+   542 ('boxed filled', 'print filled', 'ink filled')
+   4 ('boxed hollow', 'print hollow', 'ink filled')
+   7 ('boxed hollow', 'print hollow', 'ink hollow')
