@@ -447,3 +447,19 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
 - Gate: line 1 cannot be written on both publishers; line 3 invents. NO LANE. Leftovers: the reader's refused strings kept with
   the saved reading (2.588 has the code, OFF); 27 rows that are the scorer's or the truth's (kinds filed under "word", `a 2`
   against `a2`, `piu f`) -- with the truth session; whether `1.` and `a2` stand in his truth at every bar is his to say.
+
+## Probe X (2026-12-19 midday; Sonnet, read-only, about ten minutes of machine; the probe's numbers by its own script, one crop sheet looked at; ties and slurs mixed; `probe-X/` in the manager's scratchpad): does a slur's end, continued at the angle it ends in, run into its note? (Sean 12-19, page-facts)
+- NOT A LANE YET. As the probe could build it -- the arc's ink traced column by column inside its detector boxes, a STRAIGHT line
+  fitted to the last two spaces, run on four spaces to the first head ink -- it reads 32 of 141 lost ends on Litolff and 5 of 31
+  on Breitkopf, would CHANGE 147 of 761 and 95 of 315 ends we bind right today, and lands on a note for 18 of 44 traced arcs his
+  truth does not have. It did not reproduce his own case: the Cello 88-89 slur is drawn as two detector boxes, the trace stopped
+  at the join and the rule gave no answer.
+- WHAT THAT SAYS (OURS): the dry run failed on what it was given, not on his sentence. Three things stood between the rule and a
+  fair count: (1) an arc's ink from end to end is not one mark anywhere we keep it -- the saved record holds boxes and verdicts,
+  no ink end and no direction, and a long slur is several boxes; (2) "the angle that it's at" on a curve is a curve carried on,
+  and a straight ray off a levelled-off end passes over the head to the next note; (3) the trace is sometimes another stacked
+  arc's. The failures share: flat final angle, a clef or stem in the way, slurs over chords, long slurs split across boxes.
+- TO THE LEDGER: "an arc's own ink, end to end, kept as one stroke with the direction it ends in" (GATHER) -- the same gap as
+  2.595 round 9's "the tracer runs past the curve's end". Until that exists his extension rule cannot be counted fairly, and no
+  round is spent on it. Ends on his pages today (the probe's): Litolff 866 right / 83 wrong / 111 unbound, Breitkopf 484 / 23 / 15;
+  his arcs with no ink of ours matched: 216 and 176 ends.
