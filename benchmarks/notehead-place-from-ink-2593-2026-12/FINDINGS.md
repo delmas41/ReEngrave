@@ -705,3 +705,7 @@ settled quietly for the new reader.
   Nothing there is wrong and unmarked. ACCOUNTED: a slur main got right by 0.005 of a space is now honestly unread and marked --
   the 0.435 cut-off is a number tuned on box places and is owed a re-measure against ink places (to the ledger, with 2.595's
   Bassoons 67 at 0.27).
+- CORRECTION, 2026-12-19 midday: HORN 94 IS D. Sean, shown the tile: *"The horn note is a D"* (DECISIONS 12-19;
+  `answers/answers-2593-r16-horn-94.json`). His truth's E5 was a slip; our ink reading is right; the manager's look ("the head sits
+  in the top space") was wrong. The landing read therefore has NO pitch right -> wrong on his pages, and round 16's "boxed twice"
+  count loses one of its three wrong cases. The truth session is told.

@@ -1,0 +1,10 @@
+{
+ "date": "2026-12-19",
+ "asked": "Litolff p4, Cello, bars 88-89 (tile out/print/questions-1219/2595_cello_88_slur_end.png; the thin box ours, sized to the slur): Does the boxed slur end on the first note of bar 89 or the second? And if something on the page tells you, say what.",
+ "sean": "The slur is meant to reach the second quarter. One way to help determine that is to create an imaginary extension of the slur, continuing the angle that it's at, and it will run into the correct note. So even though it stops short of the note, if it were to continue, it would run into the note that it's supposed to connect to.",
+ "ours": "The slur's right end is the second quarter of bar 89 (his truth already has it there). His aid, one level up to the symbol: where a slur's ink stops short of its note, continue the curve at the angle it ends at; the note it runs into is the note it reaches. He called it 'one way to help determine' -- a witness, not yet a deciding rule; its never is not his yet.",
+ "recorded_in": [
+  "docs/DECISIONS.md 2026-12-19",
+  "docs/page-facts.md (arcs)"
+ ]
+}
