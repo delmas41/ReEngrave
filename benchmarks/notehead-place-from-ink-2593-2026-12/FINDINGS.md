@@ -697,3 +697,11 @@ settled quietly for the new reader.
 - THE SCORER: main's `bar_truth` counts our blue label "tie or slur: follows a guessed note" as a wrong word (22 on his Litolff
   pages); the lane's label skip (b850f4347, in the truth session's file) goes in with the landing.
 - NOT CLEAN by the 12-17 bar on exactly: Horn 94 (one note right -> wrong, blue); the p3 Bassoons 73 slur (to trace). Put to Sean.
+- THE p3 BASSOONS 73 SLUR, TRACED (a small read-only agent, from the saved records; the page not looked at): it is the upper arc,
+  F3 in bar 73 to G3 in bar 74. On main its two ends' places sat 0.44 space apart, just over the 0.435 "two different places"
+  cut-off, so it was written a slur (`page_binding_different_pitch`). With the right end's place read from its INK they sit 0.28
+  apart, so `_page_binding` refuses it (`step_between`) and the arc is marked red "arc: tie or slur unread" on its first note;
+  the other slur there is written right as before. The extra plain C3 main wrote in that bar is now a blue second B-flat.
+  Nothing there is wrong and unmarked. ACCOUNTED: a slur main got right by 0.005 of a space is now honestly unread and marked --
+  the 0.435 cut-off is a number tuned on box places and is owed a re-measure against ink places (to the ledger, with 2.595's
+  Bassoons 67 at 0.27).
