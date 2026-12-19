@@ -3975,7 +3975,7 @@
     ]
    },
    "events": "Eb4/4 F4/4",
-   "marks": "slur-stop@1",
+   "marks": "slur-through@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4010,7 +4010,7 @@
     ]
    },
    "events": "Gb4/4 F4/4",
-   "marks": "slur-start@0",
+   "marks": "slur-through@0",
    "note": null,
    "kinds_complete": [
     "notes",

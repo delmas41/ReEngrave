@@ -133,8 +133,8 @@
 88: Gb4/4 F4/4  {slur-start@0}
 89: Eb4/4 F4/4  {slur-stop@1}
 90: Gb4/4 F4/4  {slur-start@0}
-91: Eb4/4 F4/4  {slur-stop@1}
-92: Gb4/4 F4/4  {slur-start@0}
+91: Eb4/4 F4/4  {slur-through@0}
+92: Gb4/4 F4/4  {slur-through@0}
 93: Gb4/4 An4/4  {slur-stop@1}
 94: Bb4+Bb5/2~  {ff@0}
 95: Bb4+Bb5/8 C6/8 Bb5/8 Ab5!/8  {staccato@0.5 staccato@1 staccato@1.5}
