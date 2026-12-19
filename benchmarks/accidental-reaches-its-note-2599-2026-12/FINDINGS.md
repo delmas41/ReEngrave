@@ -217,3 +217,26 @@ passed; `staged.check` 246. No page gather ran.
 answers), two rounds with nothing. The lane stops taking rounds here; what it owes is its LANDING -- the natural rule
 read with the rule on over the full page sample, after 2.593 lands and the shared baseline is re-saved. The lane's
 branch now carries 2.593's branch, so it lands after 2.593 or is re-cut without it.
+
+## The full page-sample read and landing (2026-12-18; filed by the manager; the lane's files, the manager's tally and scores)
+- READ: `lane_report --from gather`, flag off against on, BOTH halves on the lane's tree (the shared reading 6937ae882 was refused by
+  the proof step's own bug, ROADMAP 2.328 round 2, so the tool read its own OFF half: 5 h 50 instead of about 2 h 40).
+- WHAT MOVED, tallied from `unjudged.txt` by page and kind. Brahms: nothing but one word's spelling (`Cresc.` / `cresc.`, p4) --
+  the rule reads nothing on Breitkopf. Litolff, every page but p2: ONLY `accidental gained natural` (p4 6, p6 11, p8 8, p9 3, p10 5,
+  p11 4, p16 2 = 39), the pitches they correct, and blue gained -- no note, rest, tie, beam, dot or dynamic moved.
+- LITOLFF p2 IN THE ON HALF WAS A SPOILED READ, NOT THE RULE: three staves of system 1 lost 36 notes, 35 rests, 11 dynamics, 6 ties.
+  The ON gather log has `surya: session job failed (worker silent for 20.0s) ... crop abandoned` on page 2; the OFF half does not,
+  and the OFF file scores identical to the shared reading on p2. p2 re-read alone ([1, 2], rule ON, no stall): against the shared
+  reading's file his bars show pitch wrong->right 4, everything else 0; against the baseline's own alone flag-off read of p2
+  (775 marks each): 2 naturals gained, 4 pitches changed, 1 blue gained, 0 words, NO accidental lost (the "1 sharp lost" was the stall).
+- AGAINST SEAN: judged right->wrong 0, unwritten->wrong 0; `BAR TRUTH CHECK: right->wrong 0, unwritten->wrong 0 (scored: litolff
+  p2,4,6,8,9,10; brahms p4; NOT SEEN: litolff p3; brahms p1)`; pitch wrong->right on his pages p2 4, p4 7, p6 19, p8 7, p9 3, p10 8 =
+  48, right->wrong 0 on every page; p10 also 3 ties unwritten->right. His 12 judged naturals: Litolff unchanged, Brahms still 5 at
+  another pitch (wrong->wrong: the rule does not reach them). Naturals on p11 and p16 (6) are on no truth page: not checked.
+- INK OR BOX (the lane's statement): the sign being a natural, its note and its place are read from ink; the reference natural size
+  is measured on ink but chosen by box; the "free of other marks" refusal is by box.
+- LANDED default ON, main 4a8383f03. At the landing nine rest-reader tests failed because their fake strokes carried no `joined_to`
+  (the natural reader reads it; real strokes always carry it): the test helper was fixed, the four affected files re-run (28 pass).
+- PROCESS LESSON: a word-reader stall in ONE half of a two-gather compare removes whole staves and reads as a regression; a compare
+  of two gathers is only as good as both logs -- grep each gather log for `session job failed` / `crop abandoned` before reading a
+  loss, and re-read that page alone. (The tool should say so itself: to the ledger of tool faults, ROADMAP 2.328.)

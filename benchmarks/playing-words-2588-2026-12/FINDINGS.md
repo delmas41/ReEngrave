@@ -190,3 +190,24 @@ round-3 leftovers.
 - Brahms p5 Timpani `Cresc`: written in the same bar as its witness (staff 5, bar index 2). The witness itself may be
   filed a bar early (the word starts 6 px left of the barline) -- the word reader's bar, to the ledger.
 - Sent to land: `OMR_WORD_INK_ECHO` ON, dynamic words only (`brief_land_2588_echo.md`).
+
+## Round 4 (2026-12-18; `lane-2.588-r4`; new switch `OMR_WORD_INK_ECHO_ALL_WORDS`, default OFF; the lane's numbers)
+**Cause.** A playing word lost on one staff and read on a sibling is lost because the word reader reads one word per staff and the lexicon refuses a garbled or unboxed reading; the closer look (ink echo, GATHER) is what finds it again, and since round 3c it was held to dynamic words only because Sean had not been asked. He was (2026-12-18, "yes any word"). **Lesson:** two page gathers of the same page under machine load are not the same read (Litolff p8 ON gathered with an OCR timeout and differed in pitches, red bars and the instrument names); the switch is ADJUDICATE-only, so both arms are re-adjudicated from ONE gathered record (the re-adjudicated OFF arm equals the gathered OFF file byte for byte on Brahms p1 and Litolff p8).
+**Which mechanism wrote the earlier wrong copies:** `faster` x5 and `a pizz` x2 were the 2.303 unread-word-sibling copy (`OMR_UNREAD_WORD_SIBLING`, STAGED ADJUDICATE, default ON), not the echo; the echo skips tempo words and readings with a dynamic. `dolce sempre` was refused by the 2.303 ink test (`OMR_COPIED_WORD_FOUND_ON_ITS_STAFF`, OFF). The new switch touches only `_ink_echo_words`; it cannot write any of them.
+**Built.** The echo may write any playing word read on a sibling; for the words the switch adds: never `pizz.`/`arco` unless the target staff is KNOWN to be strings, never a technique word of another family (`_held_back`), never where a detected notehead/flag/rest/accidental covers a quarter of the place. Place, extent and letters are ink (the read word's own bitmap matched at >= 0.80 on both sides); the claimed-glyph test and the family are boxes/verdicts. Weakness named: the ink test is a bitmap likeness, as strong as the word is long.
+**Small pages, re-adjudicated from one gather (words only).** Brahms p1: +6 words, all blue, all right by his truth (arco Violin I and II bar 11, Viola, Cello, Violin II bar 15; espr Viola bar 11), right->wrong 0, unwritten->wrong 0. Litolff p8: nothing moved. Litolff p9: nothing moved (bar 254 `Pizz`, 0.849 on the Cello staff, printed in his truth; the page gathered alone names none of its string staves, so the string rule abstains).
+**Full-sample replays and landing (2026-12-18; filed by the manager).** Both halves re-adjudicated from the shared reading's gathered
+record (6937ae882), switch off against on. FIRST replay (68 min, peak 18.7 GB): words only moved, but the ON file LOST two landed
+`cresc.` on Litolff p11 bar 231 (Violin II, Contrabass) -- a cut-short read `Cres` is not "dynamic" by prefix, the switch admitted it, it
+echoed onto the place of `cresc.` and "two different words fit" dropped both. Fix: a group of words only the switch adds is never a rival
+of a dynamic word (the switch can only add); test from the real p11 rows. The replay also showed a fault in the LANDED echo: with
+spellings tied, `max(set(texts), key=texts.count)` picked by hash order (`CRESC.` one process, `Crésc.` the next). Fix: most staves,
+then the sibling whose ink matched this staff best, then the staff above; test from the real p6 bar-100 rows under six hash seeds.
+SECOND replay (60 min, peak 22.8 GB): words only; Litolff +1 (`Pizz` p9 Cello bar 153, right by his bar truth), Brahms +2 (`pizz.` p25
+Violin II bar 137; `cres` p8 Contrabass bar 69 -- neither on a truth page), nothing lost, the p11 pair back; red bars 82->82 and
+69->69; judged right->wrong 0; `BAR TRUTH CHECK: right->wrong 0, unwritten->wrong 0 (scored: litolff p2,4,6,8,9,10; brahms p4; NOT SEEN:
+litolff p3; brahms p1)` -- the manager's own `bar_truth compare` per truth page agrees (the scorer prints "HIDDEN 1" for the blue `Pizz`:
+a scorer label, passed to the truth session). Four blue `cresc.` spellings differ from the shared reading's file because of the
+repeatable pick (Litolff Cello bar 18, Horn bar 18, Contrabass bar 100; Brahms Contrabass bar 21). LANDED default ON, main 38716c2a6.
+TO THE LEDGER (text reader, not this lane): cut-short readings echoed as read -- `Cres` Litolff p9 system 1 staff 2 bar 5 and p11 system
+1 staff 8 bar 11; `cres` Brahms p8 system 1 staves 6 and 7 bar 10. Never completed to `cresc.` (that would supply letters nobody read).

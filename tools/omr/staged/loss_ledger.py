@@ -105,6 +105,11 @@ MISSING = {
     "words": "the direction_word observations (the text reader's reads; no detector class carries a word)",
     "arc_trace": "the page_arc / page_span observations (an arc's ink seen and not traced)",
     "slash": "the stem_slash / tremolo observations",
+    "tremolo_binding": "the binder's tremolo_binding verdict (which stem a slash was bound to, or why not) with its per-stem list",
+    "tremolo_claim": "the page tremolo claims (claimed_area, owner tremolo) with their place, for a slash stem that binds no head",
+    "wedge_anchor": "the wedge_anchor verdicts / abstentions (where a read hairpin was bound, or why not)",
+    "refused_reading": "the string a text reader read and the lexicon gate refused (2.588 keeps it; OFF)",
+    "direction_word": "the text reader's observation or abstention at the place (none filed there)",
     "ink_reads": "the reads with no box (page_heads, unboxed ink, Q.INK) at GATHER",
     "owner": "the glyph_owner / arc_owner verdicts (which staff a mark was given to)",
     "grace": "a grace-note reader's output (no saved field names grace notes)",
@@ -1246,19 +1251,125 @@ def page_arc_at(ctx: Ctx, hs: Sequence[dict]) -> Optional[Tuple[str, str, str]]:
     return None
 
 
+def bar_range(ctx: Ctx, place: Tuple[int, int, int, int]) -> Optional[Tuple[float, float]]:
+    """The x-range of HIS bar (page, system, cell): where the bar's glyph boxes stand. A box says where to look; the wedge it holds is read."""
+    return ctx.geo.cellx.get((place[0], place[1], place[3]))
+
+
+def wedge_kind_ok(his: str, value: Any) -> bool:
+    """A crescendo is his `hairpin-cresc`, a diminuendo `hairpin-dim`; a wedge of the other kind is not his."""
+    v = str(value or "").lower()
+    h = str(his or "").lower()
+    if "cresc" in h:
+        return v.startswith("cresc")
+    if "dim" in h:
+        return v.startswith("dim") or v.startswith("decresc")
+    return True
+
+
+def hairpin_reads(ctx: Ctx, it: dict, place: Tuple[int, int, int, int], how: str, ev: dict) -> Optional[dict]:
+    """ROADMAP 2.601 r4 (Probe I). A hairpin of his is READ only where a wedge of his kind (`wedge_box`, the page-wide ink reader) lies in HIS bar's
+    x-range on his staff -- never because some wedge is read somewhere on that staff. Then the stage and reason come from the wedge's own
+    anchoring verdict (`adjudicate_wedge_anchor`); a saved read that lacks it says `cannot tell`, `missing: wedge_anchor`. Never a guessed stage."""
+    if it["verdict"] == "wrong" and it.get("truth") in ("none", None, ""):
+        return None         # our extra wedge: the detector-box path names it
+    rng = bar_range(ctx, place)
+    if rng is None:
+        return fate(CANNOT, None, "his bar's x-range is not known", how=how, **ev)
+
+    def on_staff(o: dict) -> bool:
+        sj = o.get("subject") or ""
+        pl = place_of(sj)
+        return sj == "staff/%d/%d/%d" % place[:3] or (pl is not None and pl[:3] == place[:3])
+
+    def in_bar(o: dict) -> bool:
+        bb = lean_det(o).get("bbox_page_px")
+        if not (isinstance(bb, list) and len(bb) == 4):
+            return False
+        cx = (float(bb[0]) + float(bb[2])) / 2
+        return rng[0] <= cx <= rng[1]
+
+    rows = [o for o in ctx.rec.lean_rows.get((place[0], "wedge_box"), ()) if on_staff(o) and in_bar(o)]
+    seen = sorted((o for o in rows if o.get("row") == "observation" and wedge_kind_ok(it.get("truth") or it.get("sub"), o.get("value"))),
+                  key=lambda o: lean_det(o)["bbox_page_px"][0])
+    if not seen:
+        refused = [o for o in rows if o.get("row") == "abstention"]
+        if refused:
+            return fate(NEVER, refused[0].get("reader") or "cv_hairpins", "no wedge read in his bar: a candidate refused (%s)" % refused[0].get("reason"),
+                        how=how, **dict(ev, why=lean_det(refused[0]).get("why")))
+        if rows:
+            return fate(NEVER, rows[0].get("reader") or "cv_hairpins", "no wedge of his kind in his bar (a %s is read there)" % rows[0].get("value"), how=how, **ev)
+        return fate(NEVER, "cv_hairpins", "no wedge read in his bar", how=how + "; the wedge reader filed no wedge, kept or refused, in his bar on his staff", **ev)
+    # His bar may hold several wedges of one kind: the scorer counts them by kind, so a lost one is a wedge of his the file does not hold. Where the reader
+    # read no more wedges of his kind in his bar than the file holds of his kind right, the lost one was never read (the read ones are the written ones).
+    cresc = "cresc" in str(it.get("truth") or it.get("sub"))
+    mine = [j for j in ctx.items_by_cell.get(place, []) if j["kind"] == "mark:hairpin" and not j["sub"].startswith("extra")
+            and ("cresc" in str(j.get("truth") or j["sub"])) == cresc]
+    right_here = sum(1 for j in mine if j["verdict"] == "right")
+    if len(seen) <= right_here:
+        return fate(NEVER, "cv_hairpins", "fewer wedges of his kind read in his bar (%d) than of his that are written right (%d): the lost one was never read" % (len(seen), right_here),
+                    how=how, **ev)
+    cands = []
+    for o in seen:
+        sj = o["subject"]
+        cands.append((o, ctx.rec.standing(sj, "wedge_anchor"), [r for r in ctx.rec.LO.get((sj, "wedge_anchor"), ()) if r.get("row") == "abstention"]))
+    have = [c for c in cands if c[1] is not None or c[2]]
+    if not have:
+        return fate(CANNOT, "cv_hairpins", "a wedge is read in his bar; the saved read has no anchoring verdict for it", how=how,
+                    missing=["wedge_anchor"], wedge=seen[0]["subject"], **ev)
+    # several read wedges of his kind in his bar and fewer written: the lost ones are, in his order, those whose anchoring did not decide first, then the rest
+    # (the saved read cannot say which decided one is the written one; the rank is ours)
+    lost_here = sorted(j["sub"] for j in mine if j["verdict"] != "right")
+    rank = lost_here.index(it["sub"]) if it["sub"] in lost_here else 0
+    have.sort(key=lambda c: 0 if (c[1] is None or c[1]["outcome"] != "decided") else 1)
+    o, v, ab = have[min(rank, len(have) - 1)]
+    if ab and not (v is not None and v["outcome"] == "decided"):
+        r = ab[0]
+        return fate(REFUSED, r.get("decider") or "adjudicate_wedge_anchor", "the wedge read in his bar was not anchored: %s" % r.get("reason"),
+                    how=how + "; its anchoring abstained: %s" % r.get("reason"), wedge=o["subject"], **ev)
+    if v is not None and v["outcome"] == "decided":
+        if it["verdict"] == "wrong":
+            return fate(WRONG, v["decider"], "the wedge read in his bar was anchored %s" % short(v.get("raw"), 60), how=how, wedge=o["subject"], **ev)
+        return fate(NOT_WRITTEN, "export", "the wedge read in his bar was anchored (%s), not written" % v["reason"], how=how + "; anchored %s" % short(v.get("raw"), 60),
+                    wedge=o["subject"], **ev)
+    return fate(OPEN, (v or {}).get("decider") or "adjudicate_wedge_anchor", "the wedge anchoring left open: %s" % (v or {}).get("reason"), how=how,
+                wedge=o["subject"], **ev)
+
+
 def slash_loss(ctx: Ctx, it: dict) -> dict:
+    """ROADMAP 2.601 r4 (Probe I). A slash is read where the binder (`adjudicate_tremolo_binding`, one page verdict whose `stems` each name the head they
+    touch or why they bind nothing) says so; `cv_stem_slash` is not the reader the binder uses and is no proof of a read. A saved read without that
+    verdict says `cannot tell`, `missing: tremolo_binding`."""
     place = (it["page"], it["system"], it["staff"], it["cell"])
     if not ctx.rec.lean:
         return fate(CANNOT, None, "no tremolo read saved", missing=["slash"])
-    rows = [o for o in ctx.rec.lean_in(place, "stem_slash") if o.get("row") == "observation"]
-    n = [o.get("value") for o in rows if isinstance(o.get("value"), (int, float))]
-    if it["verdict"] == "wrong":
-        return fate(WRONG, "cv_stem_slash", "slash strokes read: %s" % (max(n) if n else "none"), how="his %r written %r" % (it.get("truth"), it.get("got")))
-    if n and max(n) > 0:
-        return fate(BOXED_LATER, "cv_stem_slash", "slash strokes read on its bar's stems, not written", how="%d stroke(s) read in its bar" % max(n))
-    if rows:
-        return fate(NEVER, "cv_stem_slash", "no slash stroke read on its bar's stems", how="the stem-slash reader read its bar: 0 strokes")
-    return fate(NEVER, "cv_stem_slash", "no stem-slash read in its bar", how="the stem-slash reader filed nothing in its bar")
+    tb = [o for o in ctx.rec.lean_rows.get((place[0], "tremolo_binding"), ()) if o.get("row") == "verdict"]
+    how = "his %r" % it.get("truth") + (" written %r" % it.get("got") if it["verdict"] == "wrong" else "")
+    if not tb:
+        return fate(CANNOT, None, "the saved read has no tremolo binding verdict for its page", how=how, missing=["tremolo_binding"])
+    stems = [e for o in tb for e in (lean_det(o).get("stems") or ())]
+    if not stems:
+        if any("stems" in (lean_det(o).get("_dropped") or ()) for o in tb):
+            return fate(CANNOT, "adjudicate_tremolo_binding", "the binder's per-stem detail was too long to keep", how=how, missing=["tremolo_binding"])
+        return fate(NEVER, "cv_page_tremolo", "no slash was claimed on its page (the binder saw none)", how=how)
+    mine, other = [], []
+    for e in stems:
+        keys = [e.get("head")] + list(e.get("heads") or ()) + list(e.get("head_at_slash") or ())
+        pls = [place_of(k) for k in keys if k]
+        (mine if any(pl and pl[:3] == place[:3] and pl[3] == place[3] for pl in pls) else other).append(e)
+    if mine:
+        e = mine[0]
+        if e.get("status") == "bound":
+            if it["verdict"] == "wrong":
+                return fate(WRONG, "adjudicate_tremolo_binding", "a slash bound to a head in his bar: %s stroke(s) read" % e.get("strokes"), how=how)
+            return fate(NOT_WRITTEN, "export", "a slash bound to a head in his bar, not written", how=how + "; %s stroke(s)" % e.get("strokes"))
+        return fate(REFUSED, "adjudicate_tremolo_binding", "a slash in his bar bound nothing: %s" % e.get("status"), how=how)
+    # no stem the binder names stands at a head in his bar: a stem with no head named (no_head_on_its_stem, heads_refused, count_not_told) has no place
+    unplaced = [e for e in other if not (e.get("head") or e.get("heads") or e.get("head_at_slash"))]
+    if unplaced:
+        return fate(CANNOT, "adjudicate_tremolo_binding", "the page has %d slash stem(s) bound to no head (%s); the saved read does not place them in a bar"
+                    % (len(unplaced), ", ".join(sorted({str(e.get("status")) for e in unplaced}))), how=how, missing=["tremolo_claim"])
+    return fate(NEVER, "cv_page_tremolo", "no slash claimed on a stem of his bar", how=how + "; the binder names no stem at a head in his bar")
 
 
 def mark_reads(ctx: Ctx, k: str, it: dict, place: Tuple[int, int, int, int], near: Sequence[Box], x: Optional[float], sp: float,
@@ -1313,20 +1424,12 @@ def mark_reads(ctx: Ctx, k: str, it: dict, place: Tuple[int, int, int, int], nea
             return fate(NOT_WRITTEN, "export", "a word read, not written", how=how + "; read %r" % o.get("value"), **ev)
         if miss:
             o = miss[0]
-            return fate(NEVER, o.get("reader") or "text reader", "the text reader read nothing there: %s" % o.get("reason"), how=how, **ev)
-        return fate(NEVER, "text reader", "no word read in its bar", how=how + "; the text readers filed nothing in its bar", **ev)
+            # ROADMAP 2.601 r4 (Probe G): the abstention is the text reader's own word for the place; a `no_reading` kept no string of what was seen
+            return fate(NEVER, o.get("reader") or "text reader", "the text reader read nothing there: %s" % o.get("reason"), how=how,
+                        missing=["refused_reading"] if o.get("reason") == "no_reading" else [], **ev)
+        return fate(NEVER, "text reader", "no word read in its bar", how=how + "; the text readers filed nothing in its bar", missing=["direction_word"], **ev)
     if k == "hairpin":
-        def on_staff(o: dict) -> bool:
-            sj = o.get("subject") or ""
-            pl = place_of(sj)
-            return sj == "staff/%d/%d/%d" % place[:3] or (pl is not None and pl[:3] == place[:3])
-        rows = [o for o in ctx.rec.lean_rows.get((place[0], "wedge_box"), ()) if on_staff(o)]
-        seen = [o for o in rows if o.get("row") == "observation"]
-        if seen:
-            return fate(BOXED_LATER, seen[0].get("reader") or "cv_hairpins", "a wedge read on its staff, not written here", how=how, **ev)
-        if rows:
-            return fate(NEVER, rows[0].get("reader") or "cv_hairpins", "no wedge read on its staff: %s" % rows[0].get("reason"), how=how, **ev)
-        return None
+        return hairpin_reads(ctx, it, place, how, ev)
     if k == "clef":
         cv = ctx.rec.standing("staff/%d/%d/%d" % place[:3], "clef")
         if cv is None:

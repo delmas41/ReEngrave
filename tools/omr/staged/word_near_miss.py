@@ -66,6 +66,14 @@ def edits(a: str, b: str) -> int:
 # height against the target staff's own lines as the read word stands against its own); what it says -- the read word's OCR (a
 # different staff's ink, its own reading); which staff -- the target staff's own lines (the word stands to them as the read word stands to
 # its staff, which the reader filed); the bar -- the target staff's own bar spans at the echo's left edge.
+# ROUND 4 (flag `OMR_WORD_INK_ECHO_ALL_WORDS`, default ON since 2026-12-18; Sean 2026-12-18 "yes any word"): the same look may write ANY playing word, not
+# only dynamic words. The sibling staff says WHERE to look, never WHAT is printed; the letters are the target staff's own ink (the best
+# match of the read word's own ink: both sides of the match, recall and precision, at least ECHO_MIN). NEVER over blank paper; NEVER over
+# another mark's ink (a detected notehead, flag, rest or accidental covering a quarter of the place -- the touching ink is the note's);
+# NEVER `pizz.` / `arco` on a staff not KNOWN to be strings (Sean 2026-12-12: "Pizz can only belong to strings - never a timp"); never a
+# technique word on a staff of another family; never where this staff already READ a word there. The ink test is a likeness of one
+# staff's bitmap to another's, so it is only as strong as the word is long: a short word (`espr`) is a small template, weakest against
+# a clump of beam, slur or head ink of the same size -- the added guards above exist for that, and the cost is measured, not assumed.
 # CUT-OFFS ARE MEASUREMENTS (Litolff p6, Brahms p1, 2026-12-17): lost words 0.81-0.97, places with no such word at most 0.73; so the
 # rule may only GUESS (blue).
 # ---------------------------------------------------------------------------------------------------------------------------------
@@ -103,9 +111,30 @@ def is_dynamic_word(text: str) -> bool:
     return fold(text).startswith(DYNAMIC_WORD_STARTS)
 
 
+#: 2.588 round 4 (Sean 2026-12-18, asked whether the closer look may be used for arco and espr.: "yes any word"). Its own switch, default ON
+#: (landed 2026-12-18; unset is ON, `0` turns it off; allow-list: only 1, true, yes or on is ON). ON: the echo may write any playing word the text path accepted (its read rows are the
+#: lexicon's), under the nevers in `_ink_echo_words`. OFF (`0`): the earlier reach, byte for byte (dynamic words only).
+ALL_WORDS_ENV = "OMR_WORD_INK_ECHO_ALL_WORDS"
+
+
+def echo_all_words_enabled() -> bool:
+    return os.environ.get(ALL_WORDS_ENV, "1").strip().lower() in ("1", "true", "yes", "on")
+
+
+#: words only a STRING staff prints (Sean 2026-12-12: "Pizz can only belong to strings - never a timp"), by their first letters (folded):
+#: pizz., a pizz., arco, col arco. The echo writes them only where the target staff's family is KNOWN to be strings.
+STRING_ONLY_WORD_STARTS = ("pizz", "apizz", "arco", "colarco", "collarco")
+
+
+def is_string_only_word(text: str) -> bool:
+    """`pizz.` or `arco` (and `a pizz.`, `col arco`): a word only a string staff prints."""
+    return fold(text).startswith(STRING_ONLY_WORD_STARTS)
+
+
 def echo_reaches(text: str) -> bool:
-    """Whether the echo may write `text`: a dynamic word always; any other playing word only when `ECHO_ALL_PLAYING_WORDS`."""
-    return ECHO_ALL_PLAYING_WORDS or is_dynamic_word(text)
+    """Whether the echo may write `text`: a dynamic word always; any other playing word only when `ECHO_ALL_PLAYING_WORDS` or the round-4
+    switch `OMR_WORD_INK_ECHO_ALL_WORDS` is on."""
+    return ECHO_ALL_PLAYING_WORDS or echo_all_words_enabled() or is_dynamic_word(text)
 
 
 #: 2.588 r3c (default OFF). A copied word must be found again on the staff's own ink: the 2.303 part-1 copy (`OMR_UNREAD_WORD_SIBLING`)

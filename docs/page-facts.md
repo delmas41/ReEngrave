@@ -186,6 +186,7 @@ machine-readable form.
   from the arithmetic, and a bar that would only add up under an unmarked
   tuplet gives no confirmation (Sean, 2026-10-13).
 - **Arcs and hairpins are READ PAGE-WIDE** (Sean, 2026-10-30: *"the actual symbols reach past cell and should be read page wide."*; scope: general): a slur, tie or hairpin runs past its bar and its staff's padded crop, so the page-wide pass reads and claims each one whole; a detector box in a cell is only a witness to it, never the mark (ROADMAP 2.240; plan-2026-10-28-page-claim-order §10).
+- **A hairpin printed across a barline is ONE hairpin** (Sean, 2026-12-18, shown Brahms p1 bars 17-19 Flute and Bassoon and asked whether each hairpin that crosses a barline is one hairpin, not two: *"That should just be 1 hairpin each."*; scope: general -- ours, one level up from the tiles): it begins in the bar where its ink begins and continues into the next bar; it is never a second hairpin in the bar it runs into. In the bar truth the continuing bar carries `hairpin-<kind>-cont` and `hairpin-stop`, never a bare second `hairpin-<kind>` (ROADMAP 2.589, 2.448).
 - **An arc ends at the notes standing where its ink ends** (reworded 2026-11-15, ROADMAP 2.310; scope: general, both plates).
   - CONVENTION (Sean, 2026-11-15, "Perfect" to this sentence; it joins his 2026-11-05 *"Often arcs stop short. Closest note works"* and his 2026-11-13 *"if there are any notes in a chord at the same point where an arc ends then that is where it should end"*): an arc ends at the notes standing where its ink ends, on the staff it sits over. It often stops a little short of them; then it belongs to the closest of those notes.
   - NEVER: it never reaches past a nearer note to a farther one, and never to a note on another staff. Where two notes are about equally close, we don't choose (abstain, counted).
@@ -256,6 +257,20 @@ machine-readable form.
   A dynamic on a note anchors to it; between notes, to the NEXT one. Any other
   mark between two staves with nothing more specific to decide it belongs to
   the staff BELOW (2026-10-11, *"Yes, it's a convention"*).
+  **An expression word between two staves is NOT always the upper staff's** (Sean, 2026-12-19, shown five
+  `pesante` in the gap between two staves on Brahms p4 and asked whether each belongs to the staff above or below:
+  *"1-3 look like they belong to staff below them. 4-5 look like they are underneath their staff."* SCOPE: those
+  five places, Breitkopf; this narrows "expression and dynamic words keep the upper staff" above -- it is not a rule
+  that decides alone). OURS, not confirmed, to be put back to him in his words before it is a fact: the word belongs
+  to the staff it is printed AGAINST -- 1-3 stand just over the lower staff's notes, far from the staff above (which
+  rests in tile 1); 4-5 hang directly under their staff beside its `più f`. Until confirmed, a reader that cannot
+  tell which staff the word is printed against writes it marked, never plain on the upper staff by rule (ROADMAP 2.602).
+  **Where they are not crowded, a word between two staves generally belongs to the staff it is closest to** (Sean,
+  2026-12-19, told our reading of his five `pesante` answers -- "the word belongs to the staff it is printed against" --
+  *"When they are not crowded they generally will belong to the staff they are closest to? Maybe?"*; SCOPE: general, but
+  HIS OWN HEDGE STANDS -- "generally", "Maybe?": a prior that may NARROW or order two candidates, never decide plain
+  alone; where the gap is crowded nothing is ruled). OURS: "closest" is measured ink to ink, the word's own ink against
+  each staff's lines, locally; "crowded" is not defined yet and must be before a rule uses it (ROADMAP 2.602).
   **A dynamic is under its staff, unless the bar holds more than one voice**
   (Sean, 2026-12-15, shown Brahms p1 Flutes bar 13 in print -- two flutes on
   one staff, a `p` above the upper flute's high D-flat -- and asked *"Is that
@@ -294,7 +309,8 @@ machine-readable form.
   of one system -- it widens the fact above from dynamic letters and dynamic words). OURS, unchanged from above: the
   staves that have the word say WHERE to look on the others, never WHAT is printed there; a word is written on a staff
   only from ink read on that staff. The fact below still binds it: pizz. and arco name only a STRING staff. Built and ON
-  for dynamic words only (2.588 round 3, `OMR_WORD_INK_ECHO`); the widening to any word is not landed yet.
+  for dynamic words (2.588 round 3, `OMR_WORD_INK_ECHO`); ON for any playing word since 2026-12-18 (2.588 round 4,
+  `OMR_WORD_INK_ECHO_ALL_WORDS`).
   **pizz. and arco name only a STRING staff** (Sean, 2026-12-12, Brahms p1 tile 34, asked whether a "pizz." printed between the timpani and violin I staves belongs to the violins or the timpani: *"Pizz can only belong to strings - never a timp. Those markings were being written above the staff they correspond to."*; scope: general; ROADMAP 2.448). It confirms the rule above for pizz./arco: printed above the staff it governs, so in the gap it is the LOWER staff's -- and never a wind, brass or timpani staff's, whichever is nearer.
 
 ## 2. Header: clef, key, meter
@@ -512,6 +528,7 @@ machine-readable form.
 
 ## 4. Identity: which instrument is on which staff
 
+- **`Basso` and `Bassi` printed inside a system name the LOWEST staff, whichever side of it they are printed on; for the other part names between two staves (`Vcl.`) there is no fixed side** (Sean, 2026-12-19, shown six Litolff part names between two staves -- `Vcl.`, `Basso`, `Bassi.`, `Basso pizz.`, `Basso. arco`, a `Bassi.` under the bottom staff -- and asked whether each belongs to the staff below it or the staff above it: *"No real consultancy here just that basso and basso can only ever refer to the lowest staff. Not exactly sure on the others"* -- voice-typed; OURS: "consistency", and "basso and bassi"). Scope: ours, one level up from the tiles -- the string basses' staff, the lowest of the system, on these plates; not confirmed on another publisher. So a `Basso` / `Bassi` read between the cello staff and the bass staff is written on the bass staff, and one under the bottom staff on that staff; a `Vcl.` between two staves is NOT settled by its side -- it is written where today's rule puts it and marked, never moved by a guess (ROADMAP 2.602).
 - **The label lexicon** (`instruments.py`): aliases are GLOBAL, so a widening
   admitted for one score is admitted for every score; cross products are
   DERIVED; `Tp.` is Timpani in German and Trumpet in English and is resolved

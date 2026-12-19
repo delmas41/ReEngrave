@@ -238,6 +238,7 @@ def detect_hairpins(
     two_arms: bool = False,
     one_stroke: list | None = None,
     straight_arms: bool = False,
+    reach_iso_without_points: bool = False,
 ) -> list[Hairpin]:
     """Find the hairpins on one page.
 
@@ -249,6 +250,9 @@ def detect_hairpins(
 
     `two_arms` (ROADMAP 2.366 (a), STAGED): a candidate whose open end is not two arms (`mouth_two_arms` below `TWO_ARMS_MIN_SHARE`) is
     one stroke, not a hairpin; it is refused in every pass and listed once in `one_stroke` as `(Hairpin, share)`. False: unchanged.
+
+    `reach_iso_without_points` (ROADMAP 2.589, STAGED only; `staged/hairpin_reach.reach_isolated_without_point_marks_enabled`): the REACH
+    passes judge isolation on `blanked_ink` (point detections set aside) instead of the raw page; the plain pass is untouched. False: unchanged.
     """
     if not staves:
         return []
@@ -265,7 +269,7 @@ def detect_hairpins(
     # Pass 0 is the reader as it stands: the reach only ADDS reads (a hairpin the plain reader keeps -- Litolff p10 -- the rejoin can
     # glue to a neighbour).
     out = _search_bands(page_ink, search, staves, reach=False, **ta)
-    search, iso_ink = reach_inks(page_ink, search, staves)
+    search, iso_ink = reach_inks(search if reach_iso_without_points else page_ink, search, staves)
     sps = sorted(float(s["spacing"]) for s in staves if s.get("spacing"))
     sp = sps[len(sps) // 2]
     spacing_of = {int(s["index"]): float(s["spacing"]) for s in staves}

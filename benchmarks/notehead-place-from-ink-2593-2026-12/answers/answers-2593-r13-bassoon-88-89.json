@@ -1,0 +1,8 @@
+{
+ "what": "Sean's answer on Litolff p4 Bassoon bars 88-89. Sheet: out/print/questions-1218/litolff4_bassoon_88_89.png (lane-2.593 a017cd0c3, out/print/2593-r13/litolff4_bassoon_88_89_for_sean.png): the Bassoon staff from the system's left edge (bass clef, three flats) through bar 89, from the pipeline's page raster; two thin red boxes of ours sized to the ink -- the lower note of bar 88 with its flat, the lower note of bar 89; nothing else drawn. Not blind: he was told his bar truth has bar 89 as C natural and that his 2026-10-30 rule says a tie carries an accidental across a bar line.",
+ "date": "2026-12-18",
+ "question_as_asked": "Is the tied lower note in bar 89 a C-flat -- C-flat or C natural?",
+ "sean_verbatim": "Cb",
+ "ours": "Bar 89's lower Bassoon note is C-flat: the tie from bar 88's C-flat carries the flat over the barline, nothing printed in bar 89. His bar truth for Litolff p4 has it as C natural -- a slip in the truth, for the truth session to rebuild (the file is generated; never edited by hand). Lane 2.593 round 13 counted this note among its four right->wrong (blue); by his answer it is wrong->right.",
+ "recorded_by": "manager session, 2026-12-18"
+}
