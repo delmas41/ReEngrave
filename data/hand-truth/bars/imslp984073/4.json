@@ -9749,7 +9749,7 @@
      3261.0
     ]
    },
-   "events": "F5/8 D5/8 Bb4/8 G4/8",
+   "events": "F5/8 Eb5/8 Bb4/8 G4/8",
    "marks": "slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5",
    "note": null,
    "kinds_complete": [
@@ -10274,7 +10274,7 @@
      3394.0
     ]
    },
-   "events": "F5/8 D5/8 Bb4/8 G4/8",
+   "events": "F5/8 Eb5/8 Bb4/8 G4/8",
    "marks": "slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5",
    "note": null,
    "kinds_complete": [
@@ -10292,7 +10292,7 @@
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
     "sheets": "batch-07 dcc911f67",
     "n": 252,
-    "said": "Same with 252."
+    "said": "Same with 252. Then, 2026-12-19, shown the bar enlarged with its clef and key and asked by the manager session 'In Violin bar 106, is the boxed note E-flat (top space) or D (the line below)?': \"Eb\""
    }
   },
   {
@@ -10799,7 +10799,7 @@
      3527.0
     ]
    },
-   "events": "F4/8 D4/8 Bb3/8 G3/8",
+   "events": "F4/8 Eb4/8 Bb3/8 G3/8",
    "marks": "slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5",
    "note": null,
    "kinds_complete": [
