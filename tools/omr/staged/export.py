@@ -3378,6 +3378,10 @@ def _decide_wind_voice_bars(rec: Record, runs: Dict[str, "StaffRun"], stats: Dic
         partner.setdefault(a_, []).append(b_)
         partner.setdefault(b_, []).append(a_)
     for curve, sl in reading["slurs"].items():      # a slur is paired within one voice too (`_page_bound_slur_spans`), ends as the pairing moves them
+        if sl.get("drawn_only"):
+            # ROADMAP 2.595 r10: an arc drawn only because its kind is unread (`OMR_ARC_UNREAD_KIND_DRAWN`) is a mark: the bar's voices are decided as
+            # with the switch off (Litolff p11 Oboe 220, p9 Bassoon 150, p10 Horn 194: a dashed arc from the lower voice folded two voices into one chord)
+            continue
         a_, b_ = sl["start"], sl["stop"]
         if alias and str(curve).startswith("page_arc/"):
             a_, b_ = alias.get(a_, a_), alias.get(b_, b_)
@@ -4191,7 +4195,9 @@ def _arc_reading(rec: Record) -> Dict[str, Any]:
             n = 0
             for r_ in plan["runs"]:
                 if r_.get("kind_unread") and r_.get("start") and r_.get("stop") and r_.get("row") is not None and str(r_["start"]) != str(r_["stop"]):
-                    slurs["page_arc/%s" % r_["row"]] = {"start": str(r_["start"]), "stop": str(r_["stop"]), "pieces": 1, "unread_kind": True}
+                    # `drawn_only`: a MARK added by this switch -- it never moves a note (r10: `_decide_wind_voice_bars` does not let it give a bar back)
+                    slurs["page_arc/%s" % r_["row"]] = {"start": str(r_["start"]), "stop": str(r_["stop"]), "pieces": 1, "unread_kind": True,
+                                                         "drawn_only": True}
                     n += 1
             counts.append(("page_arc_kind_unread_runs_to_draw", n))
     return {"plan": plan, "record_ties": record_ties, "ties": ties, "pa_ties": pa_ties, "slurs": slurs, "counts": counts}
