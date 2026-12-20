@@ -7128,7 +7128,7 @@ def _chord_note_own_ties(ev: Evidence, ctx: Dict[int, Dict[str, Any]], used: Lis
                 if en.get("head") and (en.get("outside_window") or en.get("via_stem_tip")):
                     refused = False          # its other end reached its note from afar: not a tie hanging at its chord
         slur = e.get("status") == PB.WRITTEN and e.get("kind") == "slur"
-        # ROADMAP 2.595 way 2 (a) (`OMR_ARC_TWO_AT_ONE_NOTE`, OFF): a written TIE bound to the very two notes another written tie on the OTHER side binds -- a cap and a
+        # ROADMAP 2.595 way 2 (a) (`OMR_ARC_TWO_AT_ONE_NOTE`, ON): a written TIE bound to the very two notes another written tie on the OTHER side binds -- a cap and a
         # cup on one note pair, the two ties of a two-note chord read onto one note -- is asked again with its twin (the arc away from its own note is re-bound)
         dup_tie = (PB.two_at_one_note_enabled() and e.get("status") == PB.WRITTEN and e.get("kind") == "tie" and c.get("side") in ("above", "below")
                    and any(o is not c and o["entry"].get("status") == PB.WRITTEN and o["entry"].get("kind") == "tie" and o.get("side") in ("above", "below")
@@ -7197,7 +7197,7 @@ STACKED_SAME_NOTES_SPACES = 1.0
 
 
 def _stacked_tie_and_slur(ctx: Dict[int, Dict[str, Any]]) -> None:
-    """ROADMAP 2.595 way 2 (b) (`OMR_ARC_TWO_AT_ONE_NOTE`, OFF; the rule is `page_arc_bind.ENV_TWO_AT_ONE_NOTE`'s block): two written TIES bound to the same two notes, on
+    """ROADMAP 2.595 way 2 (b) (`OMR_ARC_TWO_AT_ONE_NOTE`, ON; the rule is `page_arc_bind.ENV_TWO_AT_ONE_NOTE`'s block): two written TIES bound to the same two notes, on
     the same side, whose INK runs apart all along their common stretch (blank paper wider than the thicker stroke between them: `stacked_apart`, on each run's own traced
     points and thickness) are a tie and a slur over one pair of notes -- the nearer the notes stays the tie (page-facts, ROADMAP 2.75), the farther becomes a slur over
     the same two notes. Read from the ink: which is nearer is the side of the gap (above: the lower curve is nearer). Two runs whose ink touches are left as they are

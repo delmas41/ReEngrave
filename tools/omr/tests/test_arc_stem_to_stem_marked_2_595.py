@@ -46,11 +46,11 @@ def test_never_a_curve_with_an_end_at_its_head():
     assert not PB.touches_only_stems(ONE_END_AT_ITS_HEAD)
 
 
-def test_switch_is_off_by_default(monkeypatch):
+def test_switch_is_on_by_default(monkeypatch):
     monkeypatch.delenv(PB.ENV_STEM_TO_STEM_MARKED, raising=False)
-    assert not PB.stem_to_stem_marked_enabled()
-    monkeypatch.setenv(PB.ENV_STEM_TO_STEM_MARKED, "1")
     assert PB.stem_to_stem_marked_enabled()
+    monkeypatch.setenv(PB.ENV_STEM_TO_STEM_MARKED, "0")
+    assert not PB.stem_to_stem_marked_enabled()
 
 
 def test_the_reading_draws_it_unread_only_with_the_switch(monkeypatch):
@@ -72,10 +72,7 @@ def test_the_reading_draws_it_unread_only_with_the_switch(monkeypatch):
     monkeypatch.setattr(E._page_arc_bind, "plan_of", lambda details: plan)
     monkeypatch.setattr(E, "_page_bound_slurs", lambda rec, p: {})
     for on in (False, True):
-        if on:
-            monkeypatch.setenv(PB.ENV_STEM_TO_STEM_MARKED, "1")
-        else:
-            monkeypatch.delenv(PB.ENV_STEM_TO_STEM_MARKED, raising=False)
+        monkeypatch.setenv(PB.ENV_STEM_TO_STEM_MARKED, "1" if on else "0")
         entry = E._arc_reading(_Rec())["slurs"]["page_arc/obs:098127"]
         assert bool(entry.get("unread_kind")) is on
         assert bool(entry.get("unread_words")) is on

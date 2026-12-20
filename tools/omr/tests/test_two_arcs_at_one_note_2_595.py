@@ -32,11 +32,11 @@ def _c(row, pts, side, start="glyph/1/0/3/3/15", stop="glyph/1/0/3/4/9", kind="t
             "d": {"points": pts, "space_page_px": SP, "thickness_spaces": thick}}
 
 
-def test_flag_off_by_default(monkeypatch):
+def test_flag_on_by_default(monkeypatch):
     monkeypatch.delenv(PB.ENV_TWO_AT_ONE_NOTE, raising=False)
-    assert not PB.two_at_one_note_enabled()
-    monkeypatch.setenv(PB.ENV_TWO_AT_ONE_NOTE, "1")
     assert PB.two_at_one_note_enabled()
+    monkeypatch.setenv(PB.ENV_TWO_AT_ONE_NOTE, "0")
+    assert not PB.two_at_one_note_enabled()
 
 
 def test_the_two_caps_run_apart_by_their_ink():          # Bassoon bar 11: blank paper all along between the two curves

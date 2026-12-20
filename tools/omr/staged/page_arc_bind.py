@@ -130,7 +130,7 @@ CHORD_DX_WIDTHS = 1.5
 
 
 #: ROADMAP 2.595 way 2 (Sean 2026-12-16: "it is very common for there to be ties and slurs together"; page-facts: of two stacked arcs the nearer is the tie, ROADMAP
-#: 2.75), default OFF: two arcs whose ink is read apart and that are bound to the SAME two notes are two arcs, never one. (a) On the two sides of a two-note chord
+#: 2.75), default ON (landed 2026-12-20): two arcs whose ink is read apart and that are bound to the SAME two notes are two arcs, never one. (a) On the two sides of a two-note chord
 #: (a cap and a cup): each note its own tie -- the arc on the side away from its note is re-bound with its twin (`chord_twin`, the 2.474 rule, unchanged).
 #: (b) On one side, one over the other with blank paper between them: the nearer the notes is the tie, the farther a slur over the same two notes.
 #: NEVER: one curve read twice (two runs whose ink touches anywhere along their common stretch stay as they are); a third arc (three and more: unchanged).
@@ -138,8 +138,8 @@ ENV_TWO_AT_ONE_NOTE = "OMR_ARC_TWO_AT_ONE_NOTE"
 
 
 def two_at_one_note_enabled() -> bool:
-    """`OMR_ARC_TWO_AT_ONE_NOTE` (ROADMAP 2.595 way 2), default OFF: on only for 1/true/yes/on."""
-    return os.environ.get(ENV_TWO_AT_ONE_NOTE, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_ARC_TWO_AT_ONE_NOTE` (ROADMAP 2.595 way 2), ON by default (landed 2026-12-20): off only when 0/empty/false/no/off."""
+    return os.environ.get(ENV_TWO_AT_ONE_NOTE, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def stacked_apart(a_pts: Sequence[Sequence[float]], b_pts: Sequence[Sequence[float]], thick_px: float) -> Optional[Tuple[float, float]]:
@@ -193,28 +193,28 @@ def where_ink_ends_enabled() -> bool:
     return os.environ.get(ENV_WHERE_INK_ENDS, "").strip().lower() in ("1", "true", "yes", "on")
 
 
-#: ROADMAP 2.595 r3 (Sean's idea 1, 2026-12-16; he approves the look before it is a default), default OFF: an arc bound at both ends to written notes whose kind
+#: ROADMAP 2.595 r3 (Sean's idea 1, 2026-12-16; he approved the look), ON by default (landed 2026-12-20): an arc bound at both ends to written notes whose kind
 #: is not read (`kind_unread`) is DRAWN -- a slur with its kind left open: dashed, in the unread red (`export.UNREAD_BAR_MARK_COLOR`), beside the words
 #: `arc: tie or slur unread` -- never plain, never where an end is open (the red words alone stay), and its kind is never read off any head.
 ENV_UNREAD_KIND_DRAWN = "OMR_ARC_UNREAD_KIND_DRAWN"
 
 
 def unread_kind_drawn_enabled() -> bool:
-    """`OMR_ARC_UNREAD_KIND_DRAWN` (ROADMAP 2.595 r3), default OFF: on only for 1/true/yes/on."""
-    return os.environ.get(ENV_UNREAD_KIND_DRAWN, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_ARC_UNREAD_KIND_DRAWN` (ROADMAP 2.595 r3), ON by default (landed 2026-12-20): off only when 0/empty/false/no/off."""
+    return os.environ.get(ENV_UNREAD_KIND_DRAWN, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
-#: ROADMAP 2.595 r3 (map entry 1, mark only), default OFF: two written page-ink runs bound to the same two notes are never merged into one tie in silence --
+#: ROADMAP 2.595 r3 (map entry 1, mark only), ON by default (landed 2026-12-20): two written page-ink runs bound to the same two notes are never merged into one tie in silence --
 #: the pair's first note says `arc: tie or slur unread`.
 ENV_TWO_RUNS_ONE_PAIR_MARKED = "OMR_ARC_TWO_RUNS_ONE_PAIR_MARKED"
 
 
 def two_runs_one_pair_marked_enabled() -> bool:
-    """`OMR_ARC_TWO_RUNS_ONE_PAIR_MARKED` (ROADMAP 2.595 r3), default OFF: on only for 1/true/yes/on."""
-    return os.environ.get(ENV_TWO_RUNS_ONE_PAIR_MARKED, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_ARC_TWO_RUNS_ONE_PAIR_MARKED` (ROADMAP 2.595 r3), ON by default (landed 2026-12-20): off only when 0/empty/false/no/off."""
+    return os.environ.get(ENV_TWO_RUNS_ONE_PAIR_MARKED, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
-#: ROADMAP 2.595 r7 (group c, mark only), default OFF: A STROKE THAT TOUCHES NO HEAD, ONLY TWO STEMS, IS NOT READ AS A SLUR. A page-ink run no detector box
+#: ROADMAP 2.595 r7 (group c, mark only), ON by default (landed 2026-12-20): A STROKE THAT TOUCHES NO HEAD, ONLY TWO STEMS, IS NOT READ AS A SLUR. A page-ink run no detector box
 #: witnesses, written with BOTH ends bound only by reaching a stem's ink after the end stood far beyond its note (`by_ink` "stem", `was`
 #: end_far_beyond_head) -- a curve that comes near no notehead at either end and meets the notes only along their stems, as a beam or a hairpin's leg
 #: does -- is drawn as an arc whose kind is unread (dashed, unread red, the words `arc: tie or slur unread`), never plain. NEVER: a run a detector box
@@ -225,8 +225,8 @@ ENV_STEM_TO_STEM_MARKED = "OMR_ARC_STEM_TO_STEM_MARKED"
 
 
 def stem_to_stem_marked_enabled() -> bool:
-    """`OMR_ARC_STEM_TO_STEM_MARKED` (ROADMAP 2.595 r7), default OFF: on only for 1/true/yes/on."""
-    return os.environ.get(ENV_STEM_TO_STEM_MARKED, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_ARC_STEM_TO_STEM_MARKED` (ROADMAP 2.595 r7), ON by default (landed 2026-12-20): off only when 0/empty/false/no/off."""
+    return os.environ.get(ENV_STEM_TO_STEM_MARKED, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def touches_only_stems(run: Dict[str, Any]) -> bool:
@@ -256,8 +256,8 @@ ENV_EDGE_TO_NEXT_FIRST_NOTE = "OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE"
 
 
 def edge_to_next_first_note_enabled() -> bool:
-    """`OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE` (ROADMAP 2.595 r4), default OFF: on only for 1/true/yes/on."""
-    return os.environ.get(ENV_EDGE_TO_NEXT_FIRST_NOTE, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE` (ROADMAP 2.595 r4), ON by default (landed 2026-12-20): off only when 0/empty/false/no/off."""
+    return os.environ.get(ENV_EDGE_TO_NEXT_FIRST_NOTE, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def edge_to_first_note(leave: Dict[str, Any], leave_chord: Sequence[Dict[str, Any]], next_chord: Sequence[Dict[str, Any]]) -> Dict[str, Any]:

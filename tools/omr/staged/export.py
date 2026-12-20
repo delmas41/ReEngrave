@@ -5447,7 +5447,7 @@ def _across_system_spans(rec: Record, part: Sequence[StaffRun], measures, breaks
         if not ls:
             counters["arc_across_systems_no_pickup"] += len(rs)
             if _page_arc_bind.edge_to_next_first_note_enabled():
-                # ROADMAP 2.595 r4 (`OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE`, default OFF): no pickup piece traced -- the leaving piece ends at the first note
+                # ROADMAP 2.595 r4 (`OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE`, default ON): no pickup piece traced -- the leaving piece ends at the first note
                 for c, ma in rs:
                     _x_slur, _x_tie = _edge_to_next_first_note(c, ma, r, index, voice_of, taken, positions, measures, first_m, last_m, counters)
                     if _x_slur is not None:

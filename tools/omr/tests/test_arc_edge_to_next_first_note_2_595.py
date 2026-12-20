@@ -19,11 +19,11 @@ def N(key, pos, pitch):
     return {"key": key, "pos": pos, "pitch": pitch}
 
 
-def test_switch_off_by_default(monkeypatch):
+def test_switch_on_by_default(monkeypatch):
     monkeypatch.delenv(PB.ENV_EDGE_TO_NEXT_FIRST_NOTE, raising=False)
-    assert not PB.edge_to_next_first_note_enabled()
-    monkeypatch.setenv(PB.ENV_EDGE_TO_NEXT_FIRST_NOTE, "1")
     assert PB.edge_to_next_first_note_enabled()
+    monkeypatch.setenv(PB.ENV_EDGE_TO_NEXT_FIRST_NOTE, "0")
+    assert not PB.edge_to_next_first_note_enabled()
 
 
 def test_horns_64_one_pitch_is_a_tie():

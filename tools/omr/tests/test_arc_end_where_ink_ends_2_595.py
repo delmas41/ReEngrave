@@ -21,13 +21,16 @@ HORNS_44 = [H("glyph/2/1/4/10/3", 1976.7, 2731.9, 24.7, 18.1), H("glyph/2/1/4/10
 P3_CHORD = [H("glyph/3/0/0/1/2", 673.4, 390.2, 21.7, 22.9), H("glyph/3/0/0/1/8", 674.8, 416.7, 22.8, 15.8), H("glyph/3/0/0/1/11", 672.3, 403.8, 17.7, 14.0)]
 
 
-def test_switches_off_by_default(monkeypatch):
-    for env, fn in ((PB.ENV_WHERE_INK_ENDS, PB.where_ink_ends_enabled), (PB.ENV_UNREAD_KIND_DRAWN, PB.unread_kind_drawn_enabled),
-                    (PB.ENV_TWO_RUNS_ONE_PAIR_MARKED, PB.two_runs_one_pair_marked_enabled)):
+def test_switches_by_default(monkeypatch):
+    monkeypatch.delenv(PB.ENV_WHERE_INK_ENDS, raising=False)
+    assert not PB.where_ink_ends_enabled()          # the ink-end switch stays OFF
+    monkeypatch.setenv(PB.ENV_WHERE_INK_ENDS, "1")
+    assert PB.where_ink_ends_enabled()
+    for env, fn in ((PB.ENV_UNREAD_KIND_DRAWN, PB.unread_kind_drawn_enabled), (PB.ENV_TWO_RUNS_ONE_PAIR_MARKED, PB.two_runs_one_pair_marked_enabled)):
         monkeypatch.delenv(env, raising=False)
+        assert fn()                                  # ON when unset (landed 2026-12-20)
+        monkeypatch.setenv(env, "0")
         assert not fn()
-        monkeypatch.setenv(env, "1")
-        assert fn()
 
 
 def test_horns_44_the_ink_runs_into_its_own_head():
