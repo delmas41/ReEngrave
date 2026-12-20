@@ -257,3 +257,35 @@ def test_export_only_after_a_head_this_switch_found(monkeypatch):
     monkeypatch.setenv(POH.ENV, "1")
     assert E._mark_onsets_after_a_guessed_note(evs, None, frozenset()) == 0
     assert E._mark_onsets_after_a_guessed_note(evs, None, frozenset({"glyph/4/1/8/2/9"})) == 4
+
+
+# ── round 3: a time signature's numeral is the meter's ink, never a head (`numeral_partner`, `stem_run`) ─────────────────────────────────────
+#: the `9` of Brahms p1's 9/8 is found by the pipeline's own picture at 0.67 (round 2); this slice's picture (Study Z's page setup) gives it 0.44,
+#: so its controls read at 0.42 -- the cut is not what refuses it
+METER_ACCEPT = 0.42
+
+
+def test_r3_a_meter_numeral_refused_no_stem_and_its_partner_below():
+    """Brahms p1, a system start (no meter claim stands there: the column has no detector witness): the 9's lower bowl on the second line."""
+    found, ref = _read("meter_nine", accept=METER_ACCEPT)
+    assert not _at("meter_nine", found)
+    got = [r for r in _at("meter_nine", ref) if r["why"] == POH.WHY_METER]
+    assert got and got[0]["stem_sp"] < POH.METER_STEM_MIN_SP and got[0]["meter_partner"] >= POH.METER_PARTNER_MIN
+
+
+@pytest.mark.parametrize("attr,val", [("METER_PARTNER_MIN", 1.01), ("METER_STEM_MIN_SP", 0.0)])
+def test_r3_a_meter_numeral_can_fail_without_the_meter_rule(monkeypatch, attr, val):
+    monkeypatch.setattr(POH, attr, val)
+    found, _ref = _read("meter_nine", accept=METER_ACCEPT)
+    assert _at("meter_nine", found)
+
+
+@pytest.mark.parametrize("name", FOUND + ["sharp_box_head"])
+def test_r3_his_heads_are_no_numeral(name):
+    """Every real head of the fixture is still found with the meter rule in place (its stem runs, or no numeral stands above or below it)."""
+    found, _ref = _read(name)
+    assert _at(name, found)
+
+
+# ── round 3: a found head a second from its read stem mate is no arc end (`second_on_one_stem`, `ownership._found_heads_withheld_from_arcs`) ───
+CELLS = pathlib.Path(__file__).parent / "fixtures" / "page_own_hollow_heads_2603_cells.json"

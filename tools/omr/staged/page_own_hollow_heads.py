@@ -11,7 +11,8 @@ another head on the same stem.
 THE RULE (OURS, on his tiles; CONVENTION ASSUMED): a half-note head is a mark on a line or in a space that looks like this page's own
 half-note heads. The picture is learned from the heads the page reads plainly (the detector's own half-note boxes at its production floor,
 each re-centred on its ink), one picture for a head on a line and one for a head in a space, sized from the page's own staff space.
-NEVER: inside the clef's, the key signature's or the meter's mark, or a tremolo slash's box;
+NEVER: inside the clef's, the key signature's or the meter's mark, or a tremolo slash's box; a time signature's numeral -- no stem touches it
+and the other numeral stands above or below it (round 3, `numeral_partner`, read on the ink);
 a solid block on one line with the other half of its space empty -- a half rest sitting on a line, a whole rest hanging from one (round 2,
 `rims`); a flat's bowl, whose upright rises on its left and stops at its foot, nothing on its right (round 2, `flat_upright`: read on the
 ink, never by the accidental's box);
@@ -104,6 +105,21 @@ FLAT_BAND_SP = 0.35
 FLAT_RISE_MIN_SP = 1.5
 FLAT_FOOT_MAX_SP = 1.0
 FLAT_RIGHT_MAX_SP = 1.5
+#: ROUND 3, THE METER NEVER, BY INK. As a musician says it: a time signature is two numerals one above the other in the staff, and no stem
+#: touches them; a half-note head has its stem. A mark no stem's ink touches (`stem_run`, the longest upright beside it, under
+#: `METER_STEM_MIN_SP`) with the other numeral's ink at its place two spaces above or below it inside the staff (`numeral_partner`, at least
+#: `METER_PARTNER_MIN` of its columns) is the meter's ink, never a head: refused `WHY_METER`. Where the meter reader CLAIMS the numerals
+#: (`gather_meter_object`, owner `meter`, filed later in GATHER) ADJUDICATE refuses an ink-only head inside the claim as it does inside any
+#: claim; this never is for the meter the reader cannot know yet -- the claim is filed after it, and is missing where the column has no detector
+#: witness (Brahms p1: the 9/8 at the start of the systems, the `9`'s lower bowl found twice, likeness 0.67, kept out in round 2 only because
+#: the key signature's claim read four slots for three flats and reached over it). Both sides measured on the pipeline's own ink: the two
+#: numerals' bowls run 1.79 sp upright, their partner (the `8`) fills the band; the 31 heads found on Litolff pp 4, 6, 10 run 3.94 sp and more
+#: but one -- Oboe bar 293's F, a second on a worn, broken stem (1.46 sp) -- whose partner band at the middle line is blank (0.0). A whole note
+#: has no stem either, but it has no numeral above or below it. NOT MEASURED: a stemless chord of whole notes a fourth or more apart (the
+#: partner band would hold its mate): none on either publisher's truth pages.
+METER_STEM_MIN_SP = 2.5
+METER_PARTNER_HALF_SP = 0.5
+METER_PARTNER_MIN = 0.5
 
 #: the counted reasons a find (or a page) is refused
 WHY_TOO_FEW = "too_few_plain_heads_to_learn"
@@ -116,6 +132,7 @@ WHY_FILLED = "thick_as_a_filled_head"
 WHY_NO_LEDGER = "beyond_the_staff_without_its_ledger_lines"
 WHY_ONE_RIM = "a_solid_block_on_one_line_like_a_rest"
 WHY_FLAT = "a_flats_bowl_its_upright_on_the_left"
+WHY_METER = "a_time_signatures_numeral_no_stem_its_partner_above_or_below"
 
 
 def enabled() -> bool:
@@ -284,6 +301,34 @@ def flat_upright(ink: Any, cx: float, cy: float, sp: float) -> Dict[str, Any]:
     flat = L[0] >= FLAT_RISE_MIN_SP and L[1] <= FLAT_FOOT_MAX_SP and max(R) <= FLAT_RIGHT_MAX_SP
     return {"left": list(L), "right": list(R), "is_flat": bool(flat),
             "margin": round(min(L[0] - FLAT_RISE_MIN_SP, FLAT_FOOT_MAX_SP - L[1], FLAT_RIGHT_MAX_SP - max(R)), 3)}
+
+
+def stem_run(uprights: Dict[str, Any]) -> float:
+    """Pure: the longest upright ink beside a mark (`flat_upright`'s `left` / `right` runs, rise + fall), in staff spaces: a stem touching its
+    ink runs a stem's length; a numeral's own curves do not."""
+    L, R = uprights.get("left") or (0.0, 0.0), uprights.get("right") or (0.0, 0.0)
+    return round(max(float(L[0]) + float(L[1]), float(R[0]) + float(R[1])), 3)
+
+
+def numeral_partner(ink: Any, cx: float, lines: Sequence[float], step: int, sp: float, lt: float) -> float:
+    """Pure: a time signature's numerals stand one above the other, each two spaces tall, the upper on the second line and the lower on the
+    fourth. The share of the mark's columns (`RIM_HALF_W_SP` either side of `cx`) that hold ink at the OTHER numeral's place -- two spaces
+    below a mark in the staff's upper half, two above one in its lower half -- over a band one space tall (`METER_PARTNER_HALF_SP` either side
+    of that place), the rows of any staff line set aside (as `rims`). Outside the staff: 0."""
+    import numpy as np
+    if not (0 <= step <= 8):
+        return 0.0
+    H, W = ink.shape
+    half = (lines[-1] - lines[0]) / 8.0
+    other = step + 4 if step <= 4 else step - 4
+    y0 = lines[0] + other * half
+    line_ys = [lines[0] + k * 2.0 * half for k in range(0, 5)]
+    xa, xb = max(0, int(round(cx - RIM_HALF_W_SP * sp))), min(W, int(round(cx + RIM_HALF_W_SP * sp)) + 1)
+    rows = [y for y in range(int(round(y0 - METER_PARTNER_HALF_SP * sp)), int(round(y0 + METER_PARTNER_HALF_SP * sp)) + 1)
+            if 0 <= y < H and min(abs(y - L) for L in line_ys) > 0.75 * lt]
+    if not rows or xb <= xa:
+        return 0.0
+    return round(float(np.asarray(ink[rows][:, xa:xb]).any(axis=0).mean()), 3)
 
 
 def ledgers_printed(ink: Any, cx: float, lines: Sequence[float], step: int, sp: float, lt: float) -> Tuple[bool, List[int]]:
@@ -467,6 +512,12 @@ def read_page(ink: Any, taught: Dict[str, Any], staves: Sequence[Dict[str, Any]]
         if fl["is_flat"]:
             refused.append(dict(c, why=WHY_FLAT, margin=fl["margin"]))
             continue
+        c["stem_sp"] = stem_run(fl)
+        if c["stem_sp"] < METER_STEM_MIN_SP:
+            c["meter_partner"] = numeral_partner(inkb, cx, ys, int(round(st)), sp, lt)
+            if c["meter_partner"] >= METER_PARTNER_MIN:
+                refused.append(dict(c, why=WHY_METER, margin=round(c["meter_partner"] - METER_PARTNER_MIN, 4)))
+                continue
         ok, missing = ledgers_printed(inkb, cx, ys, int(round(st)), sp, lt)
         if not ok:
             refused.append(dict(c, why=WHY_NO_LEDGER, missing=missing))
@@ -477,6 +528,35 @@ def read_page(ink: Any, taught: Dict[str, Any], staves: Sequence[Dict[str, Any]]
         if not any(abs(c["cx"] - k["cx"]) <= 1.2 * PEAK_SP * sp and abs(c["cy"] - k["cy"]) <= 0.8 * PEAK_SP * sp for k in kept):
             refused.append(c)
     return found, refused
+
+
+#: ROUND 3, THE ARCS AT A SECOND (the manager's ruling on round 2's fault, OURS). As a musician says it: two heads a step apart on one stem
+#: are one chord, the higher one on the other side of the stem. Where a FOUND head makes a second with a READ head on the stem whose ink both
+#: heads touch, the found head is no end an arc may take: the arcs there bind exactly as they do without this reader, and the found head
+#: carries no tie or slur of its own. NEVER: by box overlap or box centre (the stem is the stroke whose ink both heads touch); a found head
+#: that is NOT in a second with a read stem mate (a third, an octave, a lone head) stays an arc end as before. The cause (Litolff p10, eight
+#: right -> wrong): the binder sorts arc ends into columns by x; at a second the two heads stand on either side of the stem and become two
+#: columns, and a shared stem tip let it skip its "two equally near columns" refusal. Counted per page under this reason.
+WHY_SECOND_ARCS_AS_READ = "a_found_head_a_second_from_its_stem_mate_arcs_left_as_read"
+
+
+def second_on_one_stem(views: Sequence[Any], found_box: Sequence[float], mate_box: Sequence[float]) -> Optional[Any]:
+    """Pure: the stem stroke whose INK both heads touch -- the found head at `found_box` and its read stem mate at `mate_box` (cell canonical
+    `x, y, w, h`), on the cell's stroke map `views` (`beam_strokes.StrokeView`s) -- or None. The candidates are the stems the ink finder
+    (`beam_strokes.stems_by_ink`) names for either head; one is shared only where `stem_ink_join.touches_head_ink` holds for BOTH heads (a
+    stroke that only passes near a head, across paper, is not a touch). That the two stand a step apart is the caller's (their read steps)."""
+    from . import beam_strokes as BS
+    from . import stem_ink_join as SIJ
+    cands: List[Any] = []
+    for box in (found_box, mate_box):
+        for st, _side in (BS.stems_by_ink(views, box, None).get("stems") or ()):
+            if all(st is not c for c in cands):
+                cands.append(st)
+    for st in cands:
+        # each head's OWN ink (never reached by way of the other head's)
+        if SIJ.touches_head_ink(views, st, found_box, [mate_box]) and SIJ.touches_head_ink(views, st, mate_box, [found_box]):
+            return st
+    return None
 
 
 def head_class(step: int) -> str:
