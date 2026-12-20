@@ -297,12 +297,31 @@ def test_a_directory_with_no_server_stops_nothing(tmp_path, monkeypatch):
 def test_the_session_never_reads_the_shared_sentinel(monkeypatch):
     """OLD: the teardown compared the SHARED sentinel's pid before and after
     and stopped one that had changed -- another run's server, with two runs."""
-    import inspect
-    src = inspect.getsource(SU.worker_session)
-    assert "resident_server" not in src and "stop_server()" not in src
+    class Proc:
+        pid, returncode = 1, None
+        def __init__(self):
+            self.stdin = SimpleNamespace(close=lambda: None, write=lambda x: None, flush=lambda: None)
+            self.stdout = SimpleNamespace(readline=lambda: json.dumps({"ready": True}) + "\n")
+        def poll(self):
+            return None
+        def wait(self, timeout=None):
+            return 0
+        def kill(self):
+            pass
+    cmds, touched, stopped = [], [], []
+    monkeypatch.setattr(SU, "available", lambda: True)
     monkeypatch.setattr(SU, "interpreter", lambda: Path("/py"))
-    assert SU._worker_cmd("/x", serve=True)[-2:] == ["--state-dir", "/x"]
-    assert not hasattr(SU, "_stop_server_this_session_started")
+    monkeypatch.setattr(SU.subprocess, "Popen", lambda cmd, **k: (cmds.append(cmd), Proc())[1])
+    monkeypatch.setattr(SU, "resident_server", lambda: touched.append("read") or {"pid": 999})
+    monkeypatch.setattr(SU, "stop_server", lambda: touched.append("stop"))
+    real_stop = SU._stop_private_server
+    monkeypatch.setattr(SU, "_stop_private_server", lambda d: (stopped.append(d), real_stop(d)))
+    with SU.worker_session() as st:
+        assert st["state_dir"]
+    assert touched == []                                # the shared sentinel is never read or stopped
+    assert cmds[0][-2:] == ["--state-dir", st["state_dir"]]
+    assert stopped == [st["state_dir"]]
+    assert not os.path.exists(st["state_dir"])
 
 
 def test_a_one_shot_worker_gets_a_private_dir_unless_keep_alive(monkeypatch):
