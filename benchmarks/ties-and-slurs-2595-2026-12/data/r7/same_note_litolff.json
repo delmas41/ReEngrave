@@ -1,0 +1,859 @@
+{
+ "counts": {
+  "one note (head + its own tip) / bound to the shared note | not written": 2,
+  "two notes (a stem claimed by both) / bound to the shared note | off his bars": 1,
+  "two notes (a stem claimed by both) / bound to the shared note | not written": 16,
+  "one note (head + its own tip) / bound to the shared note | off his bars": 2,
+  "two notes (a stem claimed by both) / bound to the shared note | right": 35,
+  "two notes (a stem claimed by both) / bound to ANOTHER note than the shared one | wrong": 2,
+  "two notes (a stem claimed by both) / bound to ANOTHER note than the shared one | right": 5,
+  "two notes (a stem claimed by both) / bound to ANOTHER note than the shared one | not written": 2
+ },
+ "rows": [
+  {
+   "row": "obs:015056",
+   "status": "abstained",
+   "side": "left",
+   "head": "glyph/1/0/2/3/1",
+   "margin": -0.005,
+   "waiver": "one note (head + its own tip) / bound to the shared note",
+   "arc": [
+    "glyph/1/0/2/3/1",
+    "glyph/1/0/2/4/1"
+   ],
+   "label": "not written"
+  },
+  {
+   "row": "obs:015056",
+   "status": "abstained",
+   "side": "right",
+   "head": "glyph/1/0/2/4/1",
+   "margin": -0.253,
+   "waiver": "one note (head + its own tip) / bound to the shared note",
+   "arc": [
+    "glyph/1/0/2/3/1",
+    "glyph/1/0/2/4/1"
+   ],
+   "label": "not written"
+  },
+  {
+   "row": "obs:015058",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/1/0/3/7/3",
+   "margin": -0.127,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/1/0/3/6/7",
+    "glyph/1/0/3/7/3"
+   ],
+   "label": "off his bars"
+  },
+  {
+   "row": "obs:015072",
+   "status": "abstained",
+   "side": "right",
+   "head": "glyph/1/0/7/13/3",
+   "margin": -0.245,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    null,
+    null
+   ],
+   "label": "not written"
+  },
+  {
+   "row": "obs:015076",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/1/0/3/12/2",
+   "margin": -0.154,
+   "waiver": "one note (head + its own tip) / bound to the shared note",
+   "arc": [
+    "glyph/1/0/3/11/1",
+    "glyph/1/0/3/12/2"
+   ],
+   "label": "off his bars"
+  },
+  {
+   "row": "obs:064920",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/2/1/4/12/7",
+   "margin": -0.204,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/2/1/4/11/1",
+    "glyph/2/1/4/12/7"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:064922",
+   "status": "written",
+   "side": "left",
+   "head": "glyph/2/1/2/11/1",
+   "margin": -0.038,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/2/1/2/11/1",
+    "glyph/2/1/2/12/3"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:064925",
+   "status": "written",
+   "side": "left",
+   "head": "glyph/2/1/3/12/6",
+   "margin": -0.038,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/2/1/3/12/6",
+    "glyph/2/1/3/13/2"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:064929",
+   "status": "abstained",
+   "side": "left",
+   "head": "glyph/2/1/0/14/7",
+   "margin": -0.08,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    null,
+    null
+   ],
+   "label": "not written"
+  },
+  {
+   "row": "obs:064934",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/2/1/9/1/2",
+   "margin": -0.419,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/2/1/9/0/4",
+    "glyph/2/1/9/1/2"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:064941",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/2/1/7/4/1",
+   "margin": -0.468,
+   "waiver": "two notes (a stem claimed by both) / bound to ANOTHER note than the shared one",
+   "arc": [
+    "glyph/2/1/7/4/5",
+    "glyph/2/1/7/4/1"
+   ],
+   "label": "wrong:Violin I bar 38:wrong notes"
+  },
+  {
+   "row": "obs:064942",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/2/1/7/5/4",
+   "margin": -0.307,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/2/1/7/5/2",
+    "glyph/2/1/7/5/4"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:064951",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/2/0/1/7/4",
+   "margin": -0.078,
+   "waiver": "one note (head + its own tip) / bound to the shared note",
+   "arc": [
+    "glyph/2/0/1/6/3",
+    "glyph/2/0/1/7/4"
+   ],
+   "label": "off his bars"
+  },
+  {
+   "row": "obs:064955",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/2/1/7/6/4",
+   "margin": -0.324,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/2/1/7/6/3",
+    "glyph/2/1/7/6/4"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:064956",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/2/1/7/7/3",
+   "margin": -0.161,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/2/1/7/7/4",
+    "glyph/2/1/7/7/3"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:064958",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/2/1/7/8/3",
+   "margin": -0.363,
+   "waiver": "two notes (a stem claimed by both) / bound to ANOTHER note than the shared one",
+   "arc": [
+    "glyph/2/1/7/8/0",
+    "glyph/2/1/7/8/3"
+   ],
+   "label": "wrong:Violin I bar 42:wrong notes"
+  },
+  {
+   "row": "obs:064961",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/2/1/7/9/5",
+   "margin": -0.196,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/2/1/7/9/3",
+    "glyph/2/1/7/9/5"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:064967",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/2/1/3/11/7",
+   "margin": -0.129,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/2/1/3/10/6",
+    "glyph/2/1/3/11/7"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:064969",
+   "status": "written",
+   "side": "left",
+   "head": "glyph/2/1/3/10/11",
+   "margin": -0.469,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/2/1/3/10/11",
+    "glyph/2/1/3/11/5"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:064979",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/2/1/0/13/5",
+   "margin": -0.495,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/2/1/0/12/8",
+    "glyph/2/1/0/13/5"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:064980",
+   "status": "written",
+   "side": "left",
+   "head": "glyph/2/1/1/12/4",
+   "margin": -0.183,
+   "waiver": "two notes (a stem claimed by both) / bound to ANOTHER note than the shared one",
+   "arc": [
+    "glyph/2/1/1/12/4",
+    "glyph/2/1/1/13/1"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098903",
+   "status": "written",
+   "side": "left",
+   "head": "glyph/3/1/2/10/2",
+   "margin": -0.088,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/1/2/10/2",
+    "glyph/3/1/2/11/2"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098904",
+   "status": "written",
+   "side": "left",
+   "head": "glyph/3/1/2/16/2",
+   "margin": -0.252,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/1/2/16/2",
+    "glyph/3/1/2/17/6"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098906",
+   "status": "written",
+   "side": "left",
+   "head": "glyph/3/0/2/1/3",
+   "margin": -0.171,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/0/2/1/3",
+    "glyph/3/0/2/2/7"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098912",
+   "status": "written",
+   "side": "left",
+   "head": "glyph/3/1/2/10/2",
+   "margin": -0.149,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/1/2/10/2",
+    "glyph/3/1/2/11/2"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098913",
+   "status": "abstained",
+   "side": "right",
+   "head": "glyph/3/1/2/3/0",
+   "margin": -0.099,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/1/2/2/9",
+    "glyph/3/1/2/3/0"
+   ],
+   "label": "not written"
+  },
+  {
+   "row": "obs:098920",
+   "status": "written",
+   "side": "left",
+   "head": "glyph/3/0/4/4/12",
+   "margin": -0.06,
+   "waiver": "two notes (a stem claimed by both) / bound to ANOTHER note than the shared one",
+   "arc": [
+    "glyph/3/0/4/4/12",
+    "glyph/3/0/4/5/11"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098921",
+   "status": "abstained",
+   "side": "right",
+   "head": "glyph/3/1/2/7/1",
+   "margin": -0.46,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    null,
+    null
+   ],
+   "label": "not written"
+  },
+  {
+   "row": "obs:098922",
+   "status": "written",
+   "side": "left",
+   "head": "glyph/3/1/2/10/2",
+   "margin": -0.12,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/1/2/10/2",
+    "glyph/3/1/2/11/2"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098923",
+   "status": "abstained",
+   "side": "left",
+   "head": "glyph/3/1/2/16/2",
+   "margin": -0.161,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    null,
+    null
+   ],
+   "label": "not written"
+  },
+  {
+   "row": "obs:098933",
+   "status": "abstained",
+   "side": "right",
+   "head": "glyph/3/0/1/1/3",
+   "margin": -0.076,
+   "waiver": "two notes (a stem claimed by both) / bound to ANOTHER note than the shared one",
+   "arc": [
+    null,
+    null
+   ],
+   "label": "not written"
+  },
+  {
+   "row": "obs:098940",
+   "status": "abstained",
+   "side": "right",
+   "head": "glyph/3/0/4/2/0",
+   "margin": -0.184,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    null,
+    null
+   ],
+   "label": "not written"
+  },
+  {
+   "row": "obs:098943",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/3/0/4/2/3",
+   "margin": -0.457,
+   "waiver": "two notes (a stem claimed by both) / bound to ANOTHER note than the shared one",
+   "arc": [
+    "glyph/3/0/4/1/4",
+    "glyph/3/0/4/2/3"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098952",
+   "status": "abstained",
+   "side": "right",
+   "head": "glyph/3/1/2/3/0",
+   "margin": -0.34,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/1/2/2/9",
+    "glyph/3/1/2/3/0"
+   ],
+   "label": "not written"
+  },
+  {
+   "row": "obs:098959",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/3/1/2/5/2",
+   "margin": -0.221,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/1/2/4/2",
+    "glyph/3/1/2/5/2"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098961",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/3/0/1/4/10",
+   "margin": -0.112,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/0/1/3/10",
+    "glyph/3/0/1/4/10"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098978",
+   "status": "written",
+   "side": "left",
+   "head": "glyph/3/1/2/6/3",
+   "margin": -0.414,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/1/2/6/3",
+    "glyph/3/1/2/7/1"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098978",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/3/1/2/7/1",
+   "margin": -0.38,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/1/2/6/3",
+    "glyph/3/1/2/7/1"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098989",
+   "status": "written",
+   "side": "left",
+   "head": "glyph/3/0/1/5/10",
+   "margin": -0.454,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/0/1/5/10",
+    "glyph/3/0/1/6/3"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098990",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/3/0/4/6/6",
+   "margin": -0.019,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/0/4/5/6",
+    "glyph/3/0/4/6/6"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:099003",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/3/1/2/9/2",
+   "margin": -0.43,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/1/2/8/8",
+    "glyph/3/1/2/9/2"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:099011",
+   "status": "abstained",
+   "side": "right",
+   "head": "glyph/3/1/2/13/3",
+   "margin": -0.384,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    null,
+    null
+   ],
+   "label": "not written"
+  },
+  {
+   "row": "obs:099015",
+   "status": "abstained",
+   "side": "right",
+   "head": "glyph/3/1/2/15/2",
+   "margin": -0.198,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    null,
+    null
+   ],
+   "label": "not written"
+  },
+  {
+   "row": "obs:098903",
+   "status": "written",
+   "side": "left",
+   "head": "glyph/3/1/2/10/2",
+   "margin": -0.088,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/1/2/10/2",
+    "glyph/3/1/2/11/2"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098904",
+   "status": "written",
+   "side": "left",
+   "head": "glyph/3/1/2/16/2",
+   "margin": -0.252,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/1/2/16/2",
+    "glyph/3/1/2/17/6"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098906",
+   "status": "written",
+   "side": "left",
+   "head": "glyph/3/0/2/1/3",
+   "margin": -0.171,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/0/2/1/3",
+    "glyph/3/0/2/2/7"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098912",
+   "status": "written",
+   "side": "left",
+   "head": "glyph/3/1/2/10/2",
+   "margin": -0.149,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/1/2/10/2",
+    "glyph/3/1/2/11/2"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098913",
+   "status": "abstained",
+   "side": "right",
+   "head": "glyph/3/1/2/3/0",
+   "margin": -0.099,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/1/2/2/9",
+    "glyph/3/1/2/3/0"
+   ],
+   "label": "not written"
+  },
+  {
+   "row": "obs:098920",
+   "status": "written",
+   "side": "left",
+   "head": "glyph/3/0/4/4/12",
+   "margin": -0.06,
+   "waiver": "two notes (a stem claimed by both) / bound to ANOTHER note than the shared one",
+   "arc": [
+    "glyph/3/0/4/4/12",
+    "glyph/3/0/4/5/11"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098921",
+   "status": "abstained",
+   "side": "right",
+   "head": "glyph/3/1/2/7/1",
+   "margin": -0.46,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    null,
+    null
+   ],
+   "label": "not written"
+  },
+  {
+   "row": "obs:098922",
+   "status": "written",
+   "side": "left",
+   "head": "glyph/3/1/2/10/2",
+   "margin": -0.12,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/1/2/10/2",
+    "glyph/3/1/2/11/2"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098923",
+   "status": "abstained",
+   "side": "left",
+   "head": "glyph/3/1/2/16/2",
+   "margin": -0.161,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    null,
+    null
+   ],
+   "label": "not written"
+  },
+  {
+   "row": "obs:098933",
+   "status": "abstained",
+   "side": "right",
+   "head": "glyph/3/0/1/1/3",
+   "margin": -0.076,
+   "waiver": "two notes (a stem claimed by both) / bound to ANOTHER note than the shared one",
+   "arc": [
+    null,
+    null
+   ],
+   "label": "not written"
+  },
+  {
+   "row": "obs:098940",
+   "status": "abstained",
+   "side": "right",
+   "head": "glyph/3/0/4/2/0",
+   "margin": -0.184,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    null,
+    null
+   ],
+   "label": "not written"
+  },
+  {
+   "row": "obs:098943",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/3/0/4/2/3",
+   "margin": -0.457,
+   "waiver": "two notes (a stem claimed by both) / bound to ANOTHER note than the shared one",
+   "arc": [
+    "glyph/3/0/4/1/4",
+    "glyph/3/0/4/2/3"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098952",
+   "status": "abstained",
+   "side": "right",
+   "head": "glyph/3/1/2/3/0",
+   "margin": -0.34,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/1/2/2/9",
+    "glyph/3/1/2/3/0"
+   ],
+   "label": "not written"
+  },
+  {
+   "row": "obs:098959",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/3/1/2/5/2",
+   "margin": -0.221,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/1/2/4/2",
+    "glyph/3/1/2/5/2"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098961",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/3/0/1/4/10",
+   "margin": -0.112,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/0/1/3/10",
+    "glyph/3/0/1/4/10"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098978",
+   "status": "written",
+   "side": "left",
+   "head": "glyph/3/1/2/6/3",
+   "margin": -0.414,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/1/2/6/3",
+    "glyph/3/1/2/7/1"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098978",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/3/1/2/7/1",
+   "margin": -0.38,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/1/2/6/3",
+    "glyph/3/1/2/7/1"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098989",
+   "status": "written",
+   "side": "left",
+   "head": "glyph/3/0/1/5/10",
+   "margin": -0.454,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/0/1/5/10",
+    "glyph/3/0/1/6/3"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:098990",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/3/0/4/6/6",
+   "margin": -0.019,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/0/4/5/6",
+    "glyph/3/0/4/6/6"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:099003",
+   "status": "written",
+   "side": "right",
+   "head": "glyph/3/1/2/9/2",
+   "margin": -0.43,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    "glyph/3/1/2/8/8",
+    "glyph/3/1/2/9/2"
+   ],
+   "label": "right"
+  },
+  {
+   "row": "obs:099011",
+   "status": "abstained",
+   "side": "right",
+   "head": "glyph/3/1/2/13/3",
+   "margin": -0.384,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    null,
+    null
+   ],
+   "label": "not written"
+  },
+  {
+   "row": "obs:099015",
+   "status": "abstained",
+   "side": "right",
+   "head": "glyph/3/1/2/15/2",
+   "margin": -0.198,
+   "waiver": "two notes (a stem claimed by both) / bound to the shared note",
+   "arc": [
+    null,
+    null
+   ],
+   "label": "not written"
+  }
+ ]
+}

@@ -296,6 +296,14 @@ def red_marks_of(m: ET.Element) -> List[str]:
     return out
 
 
+def _drawn_unread_arc(note: ET.Element, sl: ET.Element) -> bool:
+    """ROADMAP 2.595 r3 (`OMR_ARC_UNREAD_KIND_DRAWN`): a slur end the file drew DASHED in the unread red (`export.UNREAD_BAR_MARK_COLOR`; both its start and
+    its stop carry it) is an arc whose kind was not read -- scored as MARKED (its bar carries `arc: tie or slur unread`), never as a slur right or wrong.
+    A file with no such arc scores byte-identical."""
+    from .export import UNREAD_BAR_MARK_COLOR
+    return sl.get("line-type") == "dashed" and (sl.get("color") or "").upper() == UNREAD_BAR_MARK_COLOR.upper()
+
+
 def slur_ends_of(m: ET.Element, divisions: Optional[int] = None) -> List[dict]:
     """ROADMAP 2.507 round 2. Every slur END the file wrote in one bar: type (start / stop), number, onset `t` (quarters, in the SAME time
     frame as `written_events`: each voice counts its own written values, so a slur end and the note it sits on agree), the note's pitch
@@ -333,7 +341,7 @@ def slur_ends_of(m: ET.Element, divisions: Optional[int] = None) -> List[dict]:
         p = el.find("pitch")
         if p is not None:
             for sl in el.findall("notations/slur"):
-                if sl.get("type") in ("start", "stop"):
+                if sl.get("type") in ("start", "stop") and not _drawn_unread_arc(el, sl):
                     out.append(dict(type=sl.get("type"), number=sl.get("number") or "1", t=round(on, 4), voice=v,
                                     pitch=pname(p.findtext("step"), int(p.findtext("octave")), int(float(p.findtext("alter") or 0)))))
                     if flag_of(sl) == "blue":
@@ -508,6 +516,8 @@ def part_marks(part: ET.Element) -> List[List[str]]:
             elif el.tag == "note":
                 on = last if el.find("chord") is not None else t
                 for sl in el.findall("notations/slur"):
+                    if _drawn_unread_arc(el, sl):
+                        continue          # ROADMAP 2.595 r3: an arc with its kind unread is a MARK, not a slur reading
                     key = (sl.get("type"), sl.get("number") or "1", on)
                     if key not in slurs:
                         slurs.add(key)
