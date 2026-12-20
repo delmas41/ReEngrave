@@ -6,7 +6,7 @@
 
 ## Summary
 
-1. **642 rule exits** are sorted (654 declared reasons on 65 decisions, less 69 positive exits and 65 stubs, plus 29 EVALUATE/INFER/post-pass rules and 93 guard modules): **190 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **181 OTHER** (D), **149 UNSURE** (U).
+1. **643 rule exits** are sorted (654 declared reasons on 65 decisions, less 69 positive exits and 65 stubs, plus 29 EVALUATE/INFER/post-pass rules and 94 guard modules): **191 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **181 OTHER** (D), **149 UNSURE** (U).
 2. **Fires** (Litolff / Brahms verdicts, all stages): CONVENTION 48,267 / 110,992; ERASURE 695 / 3,759; DOUBLE-COUNT 7,464 / 24,156; OTHER 51,123 / 127,450; UNSURE 5,275 / 20,547. A fire is a verdict, not a note lost: most OTHER fires are bookkeeping ("nothing to decide here").
 3. **The conventions the new path must carry** are the A rows below. The ones that fire most: an arc belongs to the staff whose heads it hugs (17,458), a chord is one onset (11,753), the ledger lines name the owner (11,452), voices follow the bar (11,023), augmentation right of the head, staccato above or below (10,012), a ledger line stands outside the staff (7,391), ledgers not read: abstain and count (6,924).
 4. **The workarounds that fire most** (B, C): the neighbour staff's padded crop boxed this note [C] (5,019), no ink left under a narrow box [B] (2,830), accidental box absorbed into its stronger twin [C] (1,404), same head boxed twice [C] (1,002), same rest boxed twice [C] (888), stem's beam level not read [B] (887).
@@ -415,6 +415,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `stacked_upper.py` | U | NOT YET CLASSIFIED | - | open |
 | `staff_family.py` | U | NOT YET CLASSIFIED | - | open |
 | `stem_end_heads.py` | A | a stem with no head is a note we have not seen: look at its end | Sean 2026-10-01 (2.179 "if there are stems then there are notes") | kept |
+| `stem_end_ledger_ink.py` | A | a head found at a stem's end beyond the staff is kept where the short lines it has passed are printed at its own place, counted from the ink at its x, never from ledger boxes; only adds, never moves a step (ROADMAP 2.604, OFF) | Sean 2026-09-29 (page-facts: a head outside the staff touches a ledger line or has one through it) + 2026-11-17 (count the printed lines outward) | kept |
 | `stem_group_ink.py` | U | NOT YET CLASSIFIED | - | open |
 | `stem_ink_join.py` | A | a head's stem is the stem whose ink touches the head's ink (never across paper, never through a neighbour's ink, never two stems drawn in one line); a tall chord's stem touches two heads (flag OMR_CHORD_BY_STEM_INK, ROADMAP 2.375, default OFF) | Sean 2026-11-18 ('when joining things ... we use the ink'), 2026-11-30 chord-value sheets | new: OFF |
 | `stem_strokes.py` | U | NOT YET CLASSIFIED | - | open |

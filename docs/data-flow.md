@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 156 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 26 gaps; 376 flag predicates; 31 record calls this map cannot resolve.
+Today: 156 LIVE, 9 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 27 gaps; 377 flag predicates; 31 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -159,15 +159,17 @@ The oval of a note; the line or space it sits on is the pitch.
 The short line above or below the staff that names a far note's pitch.
 
 - **found from**: box, box+ink, ink
-- **readers** (GATHER): `gather.py:_file_far_head_reading` [box+ink] runs; `gather.py:_file_owner_ledger_readings` [box+ink] runs; `gather.py:gather_ledger_ink` [box+ink] runs; `gather.py:_observe_ledger_rung_ink` [ink] runs; `gather.py:_observe_ledger_owner_density` [ink] runs; `gather.py:_observe_ladder` [box] runs
+- **readers** (GATHER): `gather.py:_file_far_head_reading` [box+ink] runs; `gather.py:_file_owner_ledger_readings` [box+ink] runs; `gather.py:gather_ledger_ink` [box+ink] runs; `gather.py:_observe_ledger_rung_ink` [ink] runs; `gather.py:_observe_ledger_owner_density` [ink] runs; `gather.py:_observe_ladder` [box] runs; `gather.py:gather_stem_end_ledger_ink` [ink] OFF by default
 - **claims**: `ledger` (stroke-owner tier 3 of 8, claim order 9 of 13 (head)) OWNS its ink (a later box on it is refused)
-- **hands on** (facts): `far_head_ledger_position`, `far_head_owner_ledger`, `glyph_ladder`, `ledger_ink_under`, `ledger_is_not_a_ledger`, `ledger_owner_density`, `ledger_rung_ink`
+- **hands on** (facts): `far_head_ledger_position`, `far_head_owner_ledger`, `glyph_ladder`, `ledger_ink_under`, `ledger_is_not_a_ledger`, `ledger_owner_density`, `ledger_rung_ink`, `stem_end_head_ledger_ink` (ONLY-BEHIND-AN-OFF-FLAG)
 - **decided by** (ADJUDICATE): `adjudicate_ledger_is_not_a_ledger` -> `ledger_is_not_a_ledger`
 - **read by GATHER** (1): `page_owner.py:ledger_reading`
 - **read by ADJUDICATE** (13): `adjudicators/family_precision.py:_ink_under_the_rung`, `adjudicators/notehead_precision.py:_belongs_to_a_nearer_staff`, `adjudicators/notehead_precision.py:_ledger_rungs_in_cell`, `adjudicators/ownership.py:_ink_clean_negative_ys`, `adjudicators/ownership.py:_ink_refutes_side`, `adjudicators/ownership.py:_ladder_complete`, `adjudicators/ownership.py:_ledger_owner_comparison`, `adjudicators/ownership.py:_note_first_ledger_owner` +5 more
 - **read by EVALUATE** (1): `consequences.py:move_glyph`
 - **written** (declared): no element of its own: it places a far head (plain where the count decides, blue where it abstains).
-- **open gaps**: none derived
+- **flags on its readers' paths** (as the code resolves them today): `stem_end_ledger_ink.enabled()=OFF`
+- **open gaps** (1):
+  - OFF_FLAG: `stem_end_head_ledger_ink` is filed only by code off by default, and nothing reads it
 
 ### Stem -- `--mark stem`
 
@@ -602,7 +604,7 @@ Which edition and movement this is; scanned or engraved.
 ## PART 2 -- by fact
 
 - **LIVE** (156): `accidental`, `accidental_is_not_an_accidental`, `accidental_owner`, `accidental_staff_position`, `arc_box`, `arc_ink_shape`, `arc_is_not_an_arc`, `arc_kind`, `arc_owner`, `arpeggiato_is_not_an_arpeggiato`, `articulation_is_not_an_articulation`, `articulation_mark`, `articulation_owner`, `aug_dot`, `barline_column`, `beam_ink_at_stem`, `beam_stroke`, `beam_stroke_ink`, `bracket_block`, `cell_box`, `cell_ink_pieces`, `cell_staff_space`, `claimed_area`, `clef`, `clef_seed`, `direction`, `direction_word`, `document_identity`, `dot_role`, `dot_staff_position`, `dot_stroke_ink`, `duration`, `dynamic`, `dynamic_anchor`, `dynamic_is_not_a_dynamic`, `dynamic_letter`, `dynamic_letter_neighbours`, `empty_bar_rest_search`, `empty_bar_whole_rest`, `endings`, `event`, `far_head_ledger_position`, `far_head_owner_ledger`, `fermata_mark`, `fermata_owner`, `flag`, `flag_is_not_a_flag`, `glyph_band_distance`, `glyph_box`, `glyph_conf`, `glyph_ladder`, `glyph_owner`, `glyph_strokes`, `group_symbol`, `head_ink`, `head_ink_is_a_rest`, `head_line_cut`, `head_oval`, `head_place_second_look`, `head_stem`, `head_stem_reach`, `ink`, `input_domain`, `instrument`, `key_change`, `key_change_group`, `key_signature`, `keysig_clef_fit`, `keysig_marker`, `keysig_marker_is_not_a_marker`, `keysig_run_position`, `keysig_template_fit`, `ledger_ink_under`, `ledger_is_not_a_ledger`, `ledger_owner_density`, `ledger_rung_ink`, `letter_look_cover`, `margin_label`, `mark_group`, `mark_shape`, `marking`, `measure_partition`, `meter`, `meter_cut_sign`, `meter_glyph`, `meter_ocr`, `meter_template`, `meter_template_at_bar`, `movement_spans`, `narrow_box_shape`, `notehead_class`, `notehead_ink`, `notehead_is_a_whole_rest`, `notehead_is_an_eighth_rest`, `notehead_is_not_a_notehead`, `notehead_letter_ink`, `notehead_position`, `notehead_recentre`, `notehead_staff_position`, `notehead_staff_position_ink`, `notehead_stem_cross_ink`, `onset_column`, `ornament_mark`, `ornament_owner`, `ottava_owner`, `page_arc`, `page_arc_binding`, `page_mark`, `page_mark_owner`, `page_span`, `page_stroke`, `part_key`, `part_name`, `part_partition`, `pedal_owner`, `pitch`, `printed_bar_number`, `repeat_barline`, `repeat_dots`, `rest`, `rest_ink_contact`, `rest_is_not_a_rest`, `roster_entry`, `slot_index`, `stacked_head_fit`, `staff_extent`, `staff_group`, `staff_lines`, `staff_ordinal`, `staff_skew`, `staff_spacing`, `stem`, `stem_direction`, `stem_head_contact`, `stem_slash`, `stem_tip_ink`, `stem_value`, `stroke`, `stroke_owner`, `system_arc`, `system_key`, `system_staff_count`, `tie_pair`, `tremolo_binding`, `tuplet_marker`, `tuplet_marker_is_not_a_marker`, `tuplet_ratio`, `unboxed_ink_is_a_rest`, `unboxed_rest_shape`, `unison_voices`, `unread_mark`, `voices`, `volta_bracket`, `volta_numeral`, `wedge_anchor`, `wedge_box`
-- **ONLY-BEHIND-AN-OFF-FLAG** (8): `dynamic_band_position`, `meter_glyph_position`, `meter_ocr_at_bar`, `page_beam`, `page_beam_tip`, `page_stem`, `second_hollow`, `wedge_band_position`
+- **ONLY-BEHIND-AN-OFF-FLAG** (9): `dynamic_band_position`, `meter_glyph_position`, `meter_ocr_at_bar`, `page_beam`, `page_beam_tip`, `page_stem`, `second_hollow`, `stem_end_head_ledger_ink`, `wedge_band_position`
 - **FILED-BUT-NEVER-READ** (7): `barline_column_fit`, `beam_stem_join`, `beam_stem_levels`, `gap_bridging`, `page_beam_ink`, `system_membership`, `vertical_run`
 - **READ-ONLY-INSIDE-GATHER** (1): `dossier_fact`
 - **FILED-ONLY-OUTSIDE-THE-PIPELINE** (3): `clef_glyph`, `clef_position`, `human_box_verdict`
@@ -1112,7 +1114,7 @@ Which edition and movement this is; scanned or engraved.
 - `glyph_box` read by INFER: `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `inferences.py:_events_with_x`, `inferences.py:_simultaneous_heads`
 - `glyph_box` read by EXPORT: `export.py:_attach_unplaced`, `export.py:_bar_has_other_head_or_rest_box`, `export.py:_clipped_piece_of_the_next_staff`, `export.py:_detector_view_census`, `export.py:_file_dropped_heads`, `export.py:_head_touches_a_letter_or_whole_rest`, `export.py:_notehead_page_boxes`, `export.py:_other_mark_boxes`, `export.py:_place_notes`, `export.py:_rest_box_is_the_found_rest_or_the_next_staffs`, `export.py:_rest_twin_in_bar`, `export.py:_settle_folded_pitches`, `export.py:_step_rule_heads`, `export.py:coverage`, `export_unison.py:arc_side`
 - `glyph_box` read by tools: `ink_owner.py:_mark_claims`, `not_dropped.py:_boxes_on_claim_ink`, `trace.py:empty_claims`, `trace.py:population_of`
-- `glyph_box` read only OFF by default: `adjudicators/family_precision.py:_rest_off_center_refusal`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/ownership.py:adjudicate_wedge_anchor`, `adjudicators/rhythm.py:_whole_head`, `adjudicators/rhythm.py:stem_reach_equivalent`, `adjudicators/stroke_owner.py:_ink_consult`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `adjudicators/text.py:_near_miss_words`
+- `glyph_box` read only OFF by default: `adjudicators/family_precision.py:_rest_off_center_refusal`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/ownership.py:adjudicate_wedge_anchor`, `adjudicators/rhythm.py:_whole_head`, `adjudicators/rhythm.py:stem_reach_equivalent`, `adjudicators/stroke_owner.py:_ink_consult`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `adjudicators/text.py:_near_miss_words`, `gather.py:gather_stem_end_ledger_ink`
 - `glyph_box` belongs to: `--mark notehead`, `--mark arc`, `--mark hairpin`, `--mark dynamic`, `--mark box`
 
 ### `glyph_conf` (Q.GLYPH_CONF) -- LIVE
@@ -1851,7 +1853,7 @@ Which edition and movement this is; scanned or engraved.
 - `staff_lines` read by ADJUDICATE: `adjudicators/family_precision.py:_ledger_geometry`, `adjudicators/family_precision.py:_rest_line_shape`, `adjudicators/family_precision.py:_staff_page_geometry`, `adjudicators/identity.py:_staves_printed`, `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/notehead_precision.py:_staff_geometry`, `adjudicators/ownership.py:_hairpin_separates`, `adjudicators/ownership.py:_unread_head_ink`, `adjudicators/ownership.py:_wedge_page_binding.lines`, `adjudicators/ownership.py:adjudicate_ottava_owner`, `adjudicators/ownership.py:adjudicate_page_arc_binding`, `adjudicators/ownership.py:staff_geometry`, `adjudicators/rhythm.py:_rest_hangs_from_own_line`, `adjudicators/rhythm.py:_rest_slot`, `adjudicators/rhythm.py:adjudicate_notehead_is_a_whole_rest`, `adjudicators/unread_mark.py:_staff_lines_page`
 - `staff_lines` read by EVALUATE: `consequences.py:_bar_heads_are_clean`
 - `staff_lines` read by EXPORT: `export.py:_beyond_owner_view.lines`, `export.py:_clipped_piece_of_the_next_staff`, `export.py:build`
-- `staff_lines` read only OFF by default: `adjudicators/identity.py:adjudicate_slot_index`
+- `staff_lines` read only OFF by default: `adjudicators/identity.py:adjudicate_slot_index`, `gather.py:gather_stem_end_ledger_ink`
 - `staff_lines` belongs to: `--mark staff`
 
 ### `staff_ordinal` (Q.STAFF_ORDINAL) -- LIVE
@@ -1899,6 +1901,14 @@ Which edition and movement this is; scanned or engraved.
 - `stem_direction` read by EVALUATE: `consequences.py:_voice_count`
 - `stem_direction` read by EXPORT: `export.py:_stem_facts_of`
 - `stem_direction` belongs to: `--mark stem`
+
+### `stem_end_head_ledger_ink` (Q.STEM_END_HEAD_LEDGER_INK) -- ONLY-BEHIND-AN-OFF-FLAG
+
+- `stem_end_head_ledger_ink` filed OFF by default: `gather.py:gather_stem_end_ledger_ink` (called only from gather.py:gather where if _SLI.enabled() is False by default)
+- `stem_end_head_ledger_ink` abstained by (not a producer): `gather.py:gather_stem_end_ledger_ink`
+- `stem_end_head_ledger_ink` declared in `wants` (not a read): `adjudicate_notehead_is_not_a_notehead`
+- `stem_end_head_ledger_ink` read only OFF by default: `adjudicators/notehead_precision.py:_stem_end_ledger_ink_kept`
+- `stem_end_head_ledger_ink` belongs to: `--mark ledger`
 
 ### `stem_head_contact` (Q.STEM_HEAD_CONTACT) -- LIVE
 
@@ -2166,12 +2176,13 @@ none
 - `system_membership` is filed and read by no stage -- at `ADJUDICATE adjudicators/structure.py:adjudicate_system_membership`
 - `vertical_run` is filed and read by no stage -- at `gather.py:_emit_vertical_runs`
 
-### PRODUCER ONLY BEHIND AN OFF FLAG: a fact filed only by code that does not run by default (5)
+### PRODUCER ONLY BEHIND AN OFF FLAG: a fact filed only by code that does not run by default (6)
 
 - `meter_glyph_position` is filed only by code off by default, and nothing reads it -- at `positions.py:gather_meter_positions (called only from positions.py:gather_family_positions where after `if not positions_enabled(): return` (True by default))`
 - `page_beam` is filed only by code off by default, and nothing reads it -- at `page_beams.py:gather_page_beam_views (called only from page_beams.py:gather_page_beams where after `if not enabled(): return` (True by default))`, `page_beams.py:gather_page_beams (after `if not enabled(): return` (True by default))`
 - `page_beam_tip` is filed only by code off by default, and nothing reads it -- at `page_beams.py:gather_page_beams (after `if not enabled(): return` (True by default))`
 - `page_stem` is filed only by code off by default, and nothing reads it -- at `page_stems.py:gather_page_stems (after `if not enabled() or page_map is None or one_heads is None or (not getattr(page_map, 'strokes': return` (True by default))`
+- `stem_end_head_ledger_ink` is filed only by code off by default, and nothing reads it -- at `gather.py:gather_stem_end_ledger_ink (called only from gather.py:gather where if _SLI.enabled() is False by default)`
 - `wedge_band_position` is filed only by code off by default, and nothing reads it -- at `positions.py:gather_band_positions (called only from positions.py:gather_family_positions where after `if not positions_enabled(): return` (True by default))`
 
 ### STALE FLAG TEXT: a docstring says a flag's default is the opposite of what the code returns (1)
