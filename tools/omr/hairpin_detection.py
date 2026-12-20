@@ -202,6 +202,21 @@ def mouth_two_arms(mask: np.ndarray, kind: str) -> float:
     return two / float(len(half))
 
 
+#: ROADMAP 2.483 (flag `OMR_HAIRPIN_STRAIGHT_ARMS`, STAGED, default OFF). A hairpin's two arms are straight; a speck of ink at the tip or the
+#: mouth does not bend them. The PLAIN pass (the reader before the 2.254 reach) tests the arms' straightness over EVERY column, so a few ragged
+#: end columns (a blot at the apex, a ragged mouth) refuse a clean wedge: on Sean's Brahms p1, 10 hairpins no wider than 4.3 sp, each alone and
+#: isolated, are refused at rms 0.104-0.159 sp (limit 0.10) while their outline is straight to 0.013-0.022 sp once the worst 15% of columns
+#: are set aside -- and the reach passes cannot read them because closing the 0.5 sp gap glues each to the hairpin beside it (`<>`), so
+#: the pair is neither straight nor a hairpin. With this on, the plain pass accepts an outline that is straight after the same trim the reach
+#: passes use (`robust_outline_rms`), for a find WIDER THAN AN ACCENT (3 sp, `hairpin_reach.ACCENT_MAX_W_SP`) whose arms converge.
+#: NEVER: a slur (it bows in EVERY column: trimmed, it stays 0.27-0.88 sp, 2.254), a beam or stem (not isolated), a letter or an accent (not
+#: wider than 3 sp: with the cut at 1.6 sp the flag added 8 accents on Brahms p5 and 3 letters of 'dim.' on p12 / p14 -- all 2.3 sp or less --
+#: and every one of the 10 hairpins it reads on Brahms p1 is 3.3 sp or wider).
+#: CONVENTION ASSUMED: a printed hairpin's arms are straight lines meeting at the apex. WHAT WOULD FALSIFY IT: a mark that is not a hairpin
+#: filed by the trimmed test on the print (an accent, a letter's serif, a flag). NOT CONFIRMED beyond Brahms p1.
+STRAIGHT_ARMS_MIN_W_SP = 3.0
+
+
 def _band_bounds(staves: list[dict], i: int) -> tuple[int, int]:
     s = staves[i]
     sp = s["spacing"]
@@ -222,6 +237,8 @@ def detect_hairpins(
     refused: list | None = None,
     two_arms: bool = False,
     one_stroke: list | None = None,
+    straight_arms: bool = False,
+    reach_iso_without_points: bool = False,
 ) -> list[Hairpin]:
     """Find the hairpins on one page.
 
@@ -233,11 +250,14 @@ def detect_hairpins(
 
     `two_arms` (ROADMAP 2.366 (a), STAGED): a candidate whose open end is not two arms (`mouth_two_arms` below `TWO_ARMS_MIN_SHARE`) is
     one stroke, not a hairpin; it is refused in every pass and listed once in `one_stroke` as `(Hairpin, share)`. False: unchanged.
+
+    `reach_iso_without_points` (ROADMAP 2.589, STAGED only; `staged/hairpin_reach.reach_isolated_without_point_marks_enabled`): the REACH
+    passes judge isolation on `blanked_ink` (point detections set aside) instead of the raw page; the plain pass is untouched. False: unchanged.
     """
     if not staves:
         return []
     search = page_ink if blanked_ink is None else blanked_ink
-    ta = {"two_arms": two_arms, "one_stroke": [] if two_arms else None}
+    ta = {"two_arms": two_arms, "one_stroke": [] if two_arms else None, "straight_arms": straight_arms}
     if not reach:
         out0 = _search_bands(page_ink, search, staves, reach=False, **ta)
         _report_one_stroke(ta["one_stroke"], one_stroke)
@@ -249,7 +269,7 @@ def detect_hairpins(
     # Pass 0 is the reader as it stands: the reach only ADDS reads (a hairpin the plain reader keeps -- Litolff p10 -- the rejoin can
     # glue to a neighbour).
     out = _search_bands(page_ink, search, staves, reach=False, **ta)
-    search, iso_ink = reach_inks(page_ink, search, staves)
+    search, iso_ink = reach_inks(search if reach_iso_without_points else page_ink, search, staves)
     sps = sorted(float(s["spacing"]) for s in staves if s.get("spacing"))
     sp = sps[len(sps) // 2]
     spacing_of = {int(s["index"]): float(s["spacing"]) for s in staves}
@@ -286,7 +306,7 @@ def _report_one_stroke(got: list | None, into: list | None, kept: list | None = 
 
 def _search_bands(iso_ink: np.ndarray, search: np.ndarray, staves: list[dict], *, reach: bool,
                   min_width_spaces: float = MIN_WIDTH_SPACES, two_arms: bool = False,
-                  one_stroke: list | None = None) -> list[Hairpin]:
+                  one_stroke: list | None = None, straight_arms: bool = False) -> list[Hairpin]:
     """One search of every staff's band (the reader's three tests, and with `reach` the 2.254 ones)."""
     _n, full_lab, full_stats, _c = cv2.connectedComponentsWithStats(iso_ink, 8)
 
@@ -311,7 +331,7 @@ def _search_bands(iso_ink: np.ndarray, search: np.ndarray, staves: list[dict], *
             if m["open_spaces"] < MIN_OPEN_SPACES:
                 continue
             if m["outline_rms_spaces"] > MAX_OUTLINE_RMS_SPACES:
-                if not reach:
+                if not reach and not (straight_arms and w > STRAIGHT_ARMS_MIN_W_SP * sp and converges(m)):
                     continue
                 r = robust_outline_rms(mask, sp)
                 if r is None or r > MAX_OUTLINE_RMS_SPACES:

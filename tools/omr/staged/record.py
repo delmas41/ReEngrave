@@ -402,6 +402,16 @@ class Q(_Vocab):
     LEDGER_OWNER_DENSITY = "ledger_owner_density"
     GLYPH_LADDER = "glyph_ladder"            # ledger rung completeness
     NOTEHEAD_STAFF_POSITION = "notehead_staff_position"   # pos_float, CLEF-FREE
+    #: ROADMAP 2.593 r10 (flag `OMR_HEAD_PLACE_FROM_INK`, ON since 2026-12-19): the head's place READ FROM ITS OWN INK, in `NOTEHEAD_STAFF_POSITION`'s
+    #: unit, filed beside it (never over it). Read only by the readers that eight rounds measured -- the pitch and the tie/slur kind that
+    #: follows it (`head_place_ink.INK_READERS`, via `head_place_ink.place_q()`); every other reader keeps `NOTEHEAD_STAFF_POSITION`, which
+    #: with the flag ON is filed exactly as with it OFF.
+    NOTEHEAD_STAFF_POSITION_INK = "notehead_staff_position_ink"
+    #: ROADMAP 2.593 r16 (rides `OMR_HEAD_PLACE_FROM_INK`, ON since 2026-12-19): THE SECOND LOOK's gathered facts at a head whose ink place carries
+    #: two or more steps -- value: the steps looked at; detail: the step each witness names (`line_entry`, `page_heads`) or None. Filed on
+    #: the page-wide pass after every head of the page has its ink place (`gather.gather_head_place_second_look`); read only by
+    #: `consequences._stacked_upper_verdict` (which carried step is written first). Decides nothing.
+    HEAD_PLACE_SECOND_LOOK = "head_place_second_look"
     #: ROADMAP 2.56. A head OUTSIDE its staff's first space, read from its own
     #: printed LEDGERS (`tools/omr/annotate/far_head_reader.py`: round 8 + the
     #: exclusion rules + the template-sized head box, Sean's accepted arm E3).
@@ -1009,6 +1019,13 @@ class Q(_Vocab):
     #: arc per `written` run and drops the detector arcs of its witnesses (one mark, one arc).
     PAGE_ARC_BINDING = "page_arc_binding"
 
+    #: ROADMAP 2.458 (flag `OMR_SLASH_TREMOLO_ON_ITS_NOTE`, default ON; `adjudicators/tremolo_binding.adjudicate_tremolo_binding`, rule in `tremolo_note`): ONE VERDICT
+    #: PER PAGE, AFTER the heads are read: each stem's tremolo slashes (the 2.276 page claims, owner `tremolo`) bound BY INK to the head whose ink the stem touches.
+    #: `value` = `{"stems": n, "bound": n}`; `detail["stems"]` one entry per stem: `status` (`bound` | `slash_touches_a_head` | `no_head_on_its_stem` |
+    #: `heads_refused`), `slashes` (claim row ids), `strokes` (how many slashes), `heads` (every usable glyph key on the stem), `head` (the one key the tremolo
+    #: is written on), `stem` (the stem's page stroke ordinals). EXPORT writes `<tremolo type="single">strokes</tremolo>` on `head`. Decides no note, value or pitch.
+    TREMOLO_BINDING = "tremolo_binding"
+
     #: ⚠️ RETIRED READER, KEPT DECLARED (ROADMAP 2.332: no code files or reads it; a record gathered with the old flag on still reloads).
     #: ROADMAP 2.260e M6a (flag `OMR_PAGE_HEADS`, default OFF; `page_heads.file_page_heads`): ONE ROW PER HEAD of the PAGE, notehead boxes of every cell folded to one
     #: (IoU), its ink the page strokes the box stands on: `value` = `box` | `ink_only` (head-shaped ink no detector box stands on, census only: no Glyph, no note)
@@ -1462,6 +1479,14 @@ class Q(_Vocab):
     #: `detail["cell"]`, filed on the CELL subject (the window is a
     #: per-bar fact, unlike the header window which is per-staff).
     METER_OCR_AT_BAR = "meter_ocr_at_bar"
+    #: ROADMAP 2.528 (flag `OMR_METER_CUT_SIGN`, default ON). What the INK shows through the `C` a staff's header window holds: the
+    #: plain-`C` match's score and place and the share of its height inked down its centre (a cut-time sign is a `C` with a stroke
+    #: through it), filed on the STAFF subject whether or not the match cleared `Q.METER_TEMPLATE`'s floor. ⚠️ A SEPARATE QUANTITY,
+    #: NOT A ROW OF `Q.METER_TEMPLATE`: `adjudicate_meter` takes every template row as a vote on the system's reading, and a staff
+    #: whose match missed the floor must not vote there -- it is read only by the one rule that asks whether the system's staves
+    #: show ONE sign at ONE place. Value `"cut"` (stroke through it) or `"plain"` (no stroke); detail `score`, `fill`, `x_page`,
+    #: `space_page_px`, `cleared` (the template reader read it), `best_is_c` (a `C` beats every digit meter here).
+    METER_CUT_SIGN = "meter_cut_sign"
 
     # ── text (measurements) ─────────────────────────────────────────────────
     MARGIN_LABEL = "margin_label"            # the STRING, before the lexicon
@@ -2404,6 +2429,8 @@ CLAIMS: "dict[str, str]" = {
     #: pair is how sure that reading is, not a second claim.
     "METER_OCR": CLAIM.IDENTIFICATION,
     "METER_OCR_AT_BAR": CLAIM.IDENTIFICATION,
+    #: ROADMAP 2.528: the VALUE is what the ink through a `C` shows (a stroke or none), the score and fill are how clearly.
+    "METER_CUT_SIGN": CLAIM.IDENTIFICATION,
     #: ⚠️ A JUDGEMENT CALL, NAMED. A CV stem is scoreless and is a pair of
     #: endpoints, which reads like a ruler -- but the rung has already decided
     #: the run of ink IS a stem, and `_stem_joined` consumes it as one. It is
@@ -2434,6 +2461,8 @@ CLAIMS: "dict[str, str]" = {
     "BEAM_INK_AT_STEM": CLAIM.MEASUREMENT,
     "PAGE_ARC": CLAIM.MEASUREMENT,
     "PAGE_ARC_BINDING": CLAIM.INTERPRETATION,
+    #: ROADMAP 2.458: which note a tremolo slash belongs to -- a reading of meaning (the stem it crosses, the head that stem touches).
+    "TREMOLO_BINDING": CLAIM.INTERPRETATION,
     #: ROADMAP 2.306: which page stroke a head's stem is (engraving side) -- a reading of geometry; the value is decided later.
     "PAGE_STEM": CLAIM.MEASUREMENT,
     "PAGE_HEAD": CLAIM.MEASUREMENT,
@@ -2616,6 +2645,8 @@ CLAIMS: "dict[str, str]" = {
 
     # ── the family POSITION facts: rulers on their own ink ─────────────────
     "NOTEHEAD_STAFF_POSITION": CLAIM.MEASUREMENT,
+    "NOTEHEAD_STAFF_POSITION_INK": CLAIM.MEASUREMENT,
+    "HEAD_PLACE_SECOND_LOOK": CLAIM.MEASUREMENT,
     #: ROADMAP 2.56: a position COUNTED OFF PRINTED LEDGERS -- the ledgers
     #: found, kept or refused, and the line-or-space call are all
     #: interpretations of the ink, so unlike the geometry row it is not a
@@ -3274,6 +3305,9 @@ class ABSTAIN(_Vocab):
     #: -- `trace --empty-claims` is the instrument. The three words below are
     #: what those readers actually knew.
     NO_INK = "no_ink"
+    #: ROADMAP 2.593 r2 (flag OMR_HEAD_PLACE_FROM_INK): no reading of the head's own ink against its own lines fits (or one fits and
+    #: another is unsure); the position is not read -- never the box centre's.
+    HEAD_PLACE_NO_READING = "head_place_no_reading"
     #: The DETECTOR fired nothing at all on this subject. Honest, and the
     #: contrast that makes the three words below necessary.
     NO_DETECTIONS = "no_detections"

@@ -1,0 +1,1492 @@
+{
+"counts": {
+"black blue": 22,
+"black same": 486,
+"black unread": 50,
+"hollow blue": 9,
+"hollow same": 50
+},
+"rows": [
+{
+"subj": "glyph/0/0/0/4/2",
+"kind": "black",
+"fate": "blue",
+"record": 4.9523809523809526,
+"ink": null,
+"cands": [
+4,
+6
+],
+"why": "no reading fits",
+"box": [
+3579.5619047619048,
+1065.2761904761905,
+3585.638095238095,
+1084.057142857143
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/5/0/10",
+"kind": "black",
+"fate": "unread",
+"record": 2.7155963302752295,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+760.4954128440367,
+2010.3577981651376,
+773.1192660550458,
+2026.532110091743
+],
+"sp": 21.5,
+"page": 0
+},
+{
+"subj": "glyph/0/0/5/1/10",
+"kind": "black",
+"fate": "unread",
+"record": 7.105431309904153,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+1902.2140575079873,
+2056.88178913738,
+1907.7092651757189,
+2082.1597444089457
+],
+"sp": 21.5,
+"page": 0
+},
+{
+"subj": "glyph/0/0/5/3/12",
+"kind": "black",
+"fate": "unread",
+"record": 4.990595611285267,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+3014.733542319749,
+2034.652037617555,
+3020.12539184953,
+2059.1849529780566
+],
+"sp": 21.5,
+"page": 0
+},
+{
+"subj": "glyph/0/0/6/1/12",
+"kind": "black",
+"fate": "unread",
+"record": 4.996845425867508,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+1901.5804416403785,
+2226.813880126183,
+1907.069400630915,
+2250.141955835962
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/6/1/15",
+"kind": "black",
+"fate": "unread",
+"record": 3.1798107255520507,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+1901.5804416403785,
+2207.328075709779,
+1907.069400630915,
+2230.1072555205046
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/6/1/16",
+"kind": "black",
+"fate": "unread",
+"record": 7.116719242902208,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+1901.3059936908517,
+2248.769716088328,
+1907.069400630915,
+2274.2933753943216
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/6/2/9",
+"kind": "black",
+"fate": "unread",
+"record": 2.9022082018927446,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+2463.3059936908517,
+2206.230283911672,
+2468.794952681388,
+2225.441640378549
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/6/3/11",
+"kind": "black",
+"fate": "unread",
+"record": 4.829721362229102,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+3013.702786377709,
+2225.7492260061917,
+3019.628482972136,
+2247.5665634674924
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/6/3/12",
+"kind": "hollow",
+"fate": "blue",
+"record": 6.0928792569659445,
+"ink": null,
+"cands": [
+6,
+7,
+5
+],
+"why": "no reading fits",
+"box": [
+2496.012383900929,
+2238.139318885449,
+2525.371517027864,
+2262.3808049535605
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/6/3/13",
+"kind": "black",
+"fate": "unread",
+"record": 2.625386996904025,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+3013.97213622291,
+2203.9318885448915,
+3019.628482972136,
+2221.4396284829722
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/6/3/14",
+"kind": "black",
+"fate": "unread",
+"record": 3.071207430340557,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+3014.2414860681115,
+2205.547987616099,
+3019.628482972136,
+2229.2507739938083
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/6/3/15",
+"kind": "black",
+"fate": "unread",
+"record": 6.835913312693498,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+3013.702786377709,
+2248.374613003096,
+3019.628482972136,
+2268.306501547988
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/6/3/16",
+"kind": "black",
+"fate": "unread",
+"record": 8.594427244582043,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+3014.2414860681115,
+2269.3839009287926,
+3019.628482972136,
+2285.814241486068
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/7/0/26",
+"kind": "black",
+"fate": "unread",
+"record": 7.203619909502263,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+1338.7149321266968,
+2473.4117647058824,
+1344.2262443438913,
+2497.031674208145
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/7/0/27",
+"kind": "black",
+"fate": "unread",
+"record": 8.868778280542987,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+1339.1085972850678,
+2493.8823529411766,
+1344.2262443438913,
+2512.7782805429865
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/7/1/7",
+"kind": "black",
+"fate": "blue",
+"record": 7.0157728706624605,
+"ink": null,
+"cands": [
+7,
+6,
+8
+],
+"why": "no reading fits",
+"box": [
+1438.0378548895899,
+2476.769716088328,
+1466.0315457413249,
+2499.8233438485804
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/7/1/9",
+"kind": "black",
+"fate": "blue",
+"record": 4.89589905362776,
+"ink": null,
+"cands": [
+5,
+4,
+6
+],
+"why": "no reading fits",
+"box": [
+1437.2145110410095,
+2453.716088328076,
+1465.2082018927445,
+2477.044164037855
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/7/1/21",
+"kind": "black",
+"fate": "unread",
+"record": 2.8012618296529967,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+1901.5804416403785,
+2431.211356466877,
+1907.069400630915,
+2453.9905362776026
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/7/1/22",
+"kind": "black",
+"fate": "unread",
+"record": 6.914826498422713,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+1901.5804416403785,
+2475.1230283911673,
+1907.069400630915,
+2499.274447949527
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/7/1/23",
+"kind": "black",
+"fate": "unread",
+"record": 1.1861198738170347,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+1901.5804416403785,
+2414.1955835962144,
+1907.069400630915,
+2435.602523659306
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/7/1/24",
+"kind": "black",
+"fate": "unread",
+"record": 5.097791798107256,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+1901.5804416403785,
+2457.0094637223974,
+1907.069400630915,
+2477.8675078864353
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/7/2/4",
+"kind": "black",
+"fate": "blue",
+"record": 0.07570977917981073,
+"ink": null,
+"cands": [
+-1,
+0
+],
+"why": "2 readings fit",
+"box": [
+2059.044164037855,
+2400.7476340694006,
+2087.5867507886437,
+2425.4479495268138
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/7/2/14",
+"kind": "black",
+"fate": "blue",
+"record": 0.050473186119873815,
+"ink": null,
+"cands": [
+-1,
+0
+],
+"why": "2 readings fit",
+"box": [
+2126.832807570978,
+2400.198738170347,
+2156.7476340694006,
+2425.7223974763406
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/7/2/18",
+"kind": "black",
+"fate": "blue",
+"record": 0.10094637223974763,
+"ink": null,
+"cands": [
+-1,
+0
+],
+"why": "2 readings fit",
+"box": [
+2315.652996845426,
+2401.2965299684543,
+2345.2933753943216,
+2425.7223974763406
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/7/2/19",
+"kind": "black",
+"fate": "blue",
+"record": 0.07570977917981073,
+"ink": null,
+"cands": [
+-1,
+0
+],
+"why": "2 readings fit",
+"box": [
+2380.422712933754,
+2400.7476340694006,
+2410.3375394321765,
+2425.7223974763406
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/7/2/21",
+"kind": "black",
+"fate": "unread",
+"record": 6.586750788643533,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+2463.3059936908517,
+2473.4763406940065,
+2468.794952681388,
+2494.3343848580444
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/7/2/22",
+"kind": "black",
+"fate": "unread",
+"record": 3.003154574132492,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+2462.4826498422713,
+2433.955835962145,
+2468.794952681388,
+2455.91167192429
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/0/7/3/21",
+"kind": "black",
+"fate": "unread",
+"record": 6.613003095975232,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+3013.702786377709,
+2474.219814241486,
+3019.628482972136,
+2493.8823529411766
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/1/0/1/2",
+"kind": "black",
+"fate": "unread",
+"record": 2.5964912280701755,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+1386.2163742690059,
+3088.8538011695905,
+1390.9941520467837,
+3108.970760233918
+],
+"sp": 21.5,
+"page": 0
+},
+{
+"subj": "glyph/0/1/0/2/2",
+"kind": "black",
+"fate": "unread",
+"record": 5.04,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+1972.3600000000001,
+3118.0133333333333,
+1978.0933333333332,
+3136.9333333333334
+],
+"sp": 21.5,
+"page": 0
+},
+{
+"subj": "glyph/0/1/0/2/3",
+"kind": "black",
+"fate": "unread",
+"record": 6.88,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+1972.9333333333334,
+3136.9333333333334,
+1978.0933333333332,
+3157.5733333333333
+],
+"sp": 21.5,
+"page": 0
+},
+{
+"subj": "glyph/0/1/0/3/2",
+"kind": "black",
+"fate": "unread",
+"record": 4.612813370473537,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+2461.857938718663,
+3109.688022284123,
+2467.3676880222843,
+3131.4874651810583
+],
+"sp": 21.5,
+"page": 0
+},
+{
+"subj": "glyph/0/1/2/5/1",
+"kind": "black",
+"fate": "unread",
+"record": 2.658753709198813,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+3571.255192878338,
+3446.6498516320476,
+3577.635014836795,
+3464.7685459940653
+],
+"sp": 21.5,
+"page": 0
+},
+{
+"subj": "glyph/0/1/2/5/2",
+"kind": "black",
+"fate": "unread",
+"record": 0.5459940652818991,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+3571.255192878338,
+3425.979228486647,
+3577.635014836795,
+3440.0148367952524
+],
+"sp": 21.5,
+"page": 0
+},
+{
+"subj": "glyph/0/1/5/5/11",
+"kind": "black",
+"fate": "unread",
+"record": 4.771513353115727,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+3571.255192878338,
+4099.213649851632,
+3577.635014836795,
+4119.118694362018
+],
+"sp": 21.5,
+"page": 0
+},
+{
+"subj": "glyph/0/1/5/5/12",
+"kind": "black",
+"fate": "unread",
+"record": 6.623145400593472,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+3570.744807121662,
+4118.608308605341,
+3577.635014836795,
+4139.789317507419
+],
+"sp": 21.5,
+"page": 0
+},
+{
+"subj": "glyph/0/1/6/4/9",
+"kind": "hollow",
+"fate": "blue",
+"record": 4.884488448844884,
+"ink": null,
+"cands": [
+5,
+4,
+6
+],
+"why": "no reading fits",
+"box": [
+2888.930693069307,
+4288.207920792079,
+2919.079207920792,
+4310.60396039604
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/1/6/5/11",
+"kind": "black",
+"fate": "unread",
+"record": 2.7294117647058824,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+3572.1382352941177,
+4266.214705882353,
+3579.0470588235294,
+4285.917647058824
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/1/6/5/12",
+"kind": "black",
+"fate": "unread",
+"record": 4.8,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+3572.394117647059,
+4289.244117647058,
+3579.0470588235294,
+4307.923529411764
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/1/7/0/26",
+"kind": "hollow",
+"fate": "blue",
+"record": 2.129277566539924,
+"ink": null,
+"cands": [
+3,
+2,
+1
+],
+"why": "no reading fits",
+"box": [
+583.0646387832699,
+4500.273764258555,
+612.5057034220532,
+4525.083650190114
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/1/7/2/8",
+"kind": "black",
+"fate": "blue",
+"record": 5.894736842105263,
+"ink": null,
+"cands": [
+6,
+5,
+7
+],
+"why": "no reading fits",
+"box": [
+1438.7927631578948,
+4545.730263157895,
+1469.7006578947369,
+4570.628289473684
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/1/7/2/13",
+"kind": "black",
+"fate": "blue",
+"record": 3.8421052631578947,
+"ink": null,
+"cands": [
+4,
+3,
+5
+],
+"why": "no reading fits",
+"box": [
+1435.9309210526317,
+4524.266447368421,
+1465.407894736842,
+4547.161184210527
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/1/7/3/3",
+"kind": "black",
+"fate": "blue",
+"record": 0.11019283746556474,
+"ink": null,
+"cands": [
+-1,
+0
+],
+"why": "2 readings fit",
+"box": [
+2116.96694214876,
+4480.876033057852,
+2146.9256198347107,
+4505.561983471074
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/1/7/3/6",
+"kind": "black",
+"fate": "blue",
+"record": 0.06611570247933884,
+"ink": null,
+"cands": [
+-1,
+0
+],
+"why": "2 readings fit",
+"box": [
+2171.371900826446,
+4480.396694214876,
+2202.528925619835,
+4505.082644628099
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/1/7/3/13",
+"kind": "black",
+"fate": "blue",
+"record": 0.0440771349862259,
+"ink": null,
+"cands": [
+-1,
+0
+],
+"why": "2 readings fit",
+"box": [
+2333.628099173554,
+4479.917355371901,
+2364.0661157024792,
+4505.082644628099
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/1/7/3/15",
+"kind": "black",
+"fate": "blue",
+"record": 0.0440771349862259,
+"ink": null,
+"cands": [
+-1,
+0
+],
+"why": "2 readings fit",
+"box": [
+2387.793388429752,
+4479.917355371901,
+2418.471074380165,
+4504.842975206611
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/1/7/5/6",
+"kind": "black",
+"fate": "blue",
+"record": -0.11730205278592376,
+"ink": null,
+"cands": [
+-1,
+0
+],
+"why": "2 readings fit",
+"box": [
+3198.8944281524928,
+4478.08504398827,
+3228.4897360703812,
+4503.087976539589
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/1/7/5/8",
+"kind": "black",
+"fate": "blue",
+"record": -0.07038123167155426,
+"ink": null,
+"cands": [
+-1,
+0
+],
+"why": "2 readings fit",
+"box": [
+3426.982404692082,
+4479.360703812316,
+3457.0879765395894,
+4503.087976539589
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/1/7/5/12",
+"kind": "black",
+"fate": "blue",
+"record": -0.11730205278592376,
+"ink": null,
+"cands": [
+-1,
+0
+],
+"why": "2 readings fit",
+"box": [
+3253.492668621701,
+4478.340175953079,
+3283.0879765395894,
+4503.087976539589
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/1/7/5/16",
+"kind": "black",
+"fate": "blue",
+"record": -0.093841642228739,
+"ink": null,
+"cands": [
+-1,
+0
+],
+"why": "2 readings fit",
+"box": [
+3484.3870967741937,
+4478.595307917889,
+3515.0029325513196,
+4503.087976539589
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/1/7/5/21",
+"kind": "black",
+"fate": "unread",
+"record": 4.551319648093842,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+3570.6217008797653,
+4531.91788856305,
+3577.5102639296188,
+4551.052785923754
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/1/7/5/22",
+"kind": "black",
+"fate": "unread",
+"record": 2.533724340175953,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+3570.6217008797653,
+4508.956011730205,
+3577.5102639296188,
+4529.876832844575
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/0/1/7/5/24",
+"kind": "black",
+"fate": "unread",
+"record": 6.709677419354839,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+3571.642228739003,
+4554.114369501466,
+3577.5102639296188,
+4575.545454545455
+],
+"sp": 21.75,
+"page": 0
+},
+{
+"subj": "glyph/1/0/0/6/16",
+"kind": "black",
+"fate": "blue",
+"record": 7.076115485564304,
+"ink": null,
+"cands": [
+8,
+6
+],
+"why": "no reading fits",
+"box": [
+3670.0551181102364,
+494.6036745406824,
+3677.278215223097,
+516.0472440944882
+],
+"sp": 21.5,
+"page": 1
+},
+{
+"subj": "glyph/1/0/1/3/10",
+"kind": "hollow",
+"fate": "blue",
+"record": 4.1,
+"ink": null,
+"cands": [
+4,
+3,
+5
+],
+"why": "no reading fits",
+"box": [
+1996.955,
+687.53,
+2027.27,
+714.62
+],
+"sp": 21.5,
+"page": 1
+},
+{
+"subj": "glyph/1/0/2/4/8",
+"kind": "hollow",
+"fate": "blue",
+"record": -0.88,
+"ink": null,
+"cands": [
+-1,
+0
+],
+"why": "no reading fits",
+"box": [
+2599.5025,
+876.9225,
+2636.9125,
+906.0675
+],
+"sp": 21.75,
+"page": 1
+},
+{
+"subj": "glyph/1/0/4/5/2",
+"kind": "hollow",
+"fate": "blue",
+"record": 2.92,
+"ink": null,
+"cands": [
+3,
+2,
+4
+],
+"why": "no reading fits",
+"box": [
+3005.205,
+1332.93,
+3037.24,
+1355.72
+],
+"sp": 21.5,
+"page": 1
+},
+{
+"subj": "glyph/1/0/4/6/4",
+"kind": "hollow",
+"fate": "blue",
+"record": 2.8136482939632548,
+"ink": null,
+"cands": [
+3,
+2,
+4
+],
+"why": "no reading fits",
+"box": [
+3448.170603674541,
+1330.6377952755906,
+3480.223097112861,
+1355.9186351706037
+],
+"sp": 21.5,
+"page": 1
+},
+{
+"subj": "glyph/1/0/5/3/1",
+"kind": "black",
+"fate": "unread",
+"record": 6.94,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+2371.485,
+1637.995,
+2376.86,
+1661.215
+],
+"sp": 21.5,
+"page": 1
+},
+{
+"subj": "glyph/1/0/5/3/6",
+"kind": "black",
+"fate": "unread",
+"record": 4.92,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+2371.485,
+1616.495,
+2376.86,
+1639.285
+],
+"sp": 21.5,
+"page": 1
+},
+{
+"subj": "glyph/1/0/5/4/7",
+"kind": "black",
+"fate": "unread",
+"record": 1.02,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+2787.65,
+1576.29,
+2792.81,
+1595.6399999999999
+],
+"sp": 21.5,
+"page": 1
+},
+{
+"subj": "glyph/1/0/5/4/11",
+"kind": "black",
+"fate": "unread",
+"record": 2.98,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+2787.65,
+1594.78,
+2792.81,
+1619.29
+],
+"sp": 21.5,
+"page": 1
+},
+{
+"subj": "glyph/1/0/6/3/7",
+"kind": "black",
+"fate": "unread",
+"record": 7.1,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+2371.43,
+1843.9025,
+2376.8675,
+1866.5225
+],
+"sp": 21.75,
+"page": 1
+},
+{
+"subj": "glyph/1/0/6/4/5",
+"kind": "black",
+"fate": "unread",
+"record": 4.82,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+2787.4225,
+1821.935,
+2792.86,
+1838.9
+],
+"sp": 21.75,
+"page": 1
+},
+{
+"subj": "glyph/1/0/6/4/9",
+"kind": "black",
+"fate": "unread",
+"record": 2.78,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+2787.64,
+1798.88,
+2792.86,
+1817.8025
+],
+"sp": 21.75,
+"page": 1
+},
+{
+"subj": "glyph/1/0/6/5/6",
+"kind": "black",
+"fate": "unread",
+"record": 6.98,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+3209.0775,
+1842.1625,
+3214.95,
+1865.87
+],
+"sp": 21.75,
+"page": 1
+},
+{
+"subj": "glyph/1/0/6/5/7",
+"kind": "black",
+"fate": "unread",
+"record": 3.08,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+3209.5125,
+1799.75,
+3214.95,
+1823.4575
+],
+"sp": 21.75,
+"page": 1
+},
+{
+"subj": "glyph/1/0/7/2/6",
+"kind": "black",
+"fate": "unread",
+"record": 4.76,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+1940.5625,
+2029.2375,
+1945.7825,
+2052.2925
+],
+"sp": 21.75,
+"page": 1
+},
+{
+"subj": "glyph/1/0/7/3/9",
+"kind": "black",
+"fate": "unread",
+"record": 8.52,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+2370.125,
+2071.65,
+2376.8675,
+2091.66
+],
+"sp": 21.75,
+"page": 1
+},
+{
+"subj": "glyph/1/0/7/4/6",
+"kind": "black",
+"fate": "unread",
+"record": 6.98,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+2787.64,
+2051.8575,
+2792.86,
+2078.175
+],
+"sp": 21.75,
+"page": 1
+},
+{
+"subj": "glyph/1/0/7/5/6",
+"kind": "black",
+"fate": "unread",
+"record": 2.92,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+3209.5125,
+2011.4025,
+3214.95,
+2034.24
+],
+"sp": 21.75,
+"page": 1
+},
+{
+"subj": "glyph/1/1/0/4/5",
+"kind": "black",
+"fate": "unread",
+"record": 6.8125,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+2715.9140625,
+3037.5859375,
+2722.3333333333335,
+3055.2942708333335
+],
+"sp": 21.25,
+"page": 1
+},
+{
+"subj": "glyph/1/1/0/4/6",
+"kind": "black",
+"fate": "unread",
+"record": 4.770833333333333,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+2715.6927083333335,
+3015.4505208333335,
+2722.3333333333335,
+3034.265625
+],
+"sp": 21.25,
+"page": 1
+},
+{
+"subj": "glyph/1/1/1/1/9",
+"kind": "hollow",
+"fate": "blue",
+"record": 3.66,
+"ink": null,
+"cands": [
+3,
+4
+],
+"why": "no reading fits",
+"box": [
+1152.23,
+3244.2125,
+1182.0275,
+3255.5225
+],
+"sp": 21.75,
+"page": 1
+},
+{
+"subj": "glyph/1/1/5/4/11",
+"kind": "black",
+"fate": "unread",
+"record": 1.0282776349614395,
+"ink": null,
+"cands": null,
+"why": "no reading fits",
+"box": [
+2716.6863753213365,
+4102.457583547558,
+2721.771208226221,
+4129.429305912597
+],
+"sp": 21.5,
+"page": 1
+},
+{
+"subj": "glyph/1/1/7/3/5",
+"kind": "black",
+"fate": "blue",
+"record": 0.0,
+"ink": null,
+"cands": [
+-1,
+0
+],
+"why": "2 readings fit",
+"box": [
+1949.7922077922078,
+4512.857142857143,
+1978.051948051948,
+4536.701298701299
+],
+"sp": 21.25,
+"page": 1
+},
+{
+"subj": "glyph/1/1/7/3/7",
+"kind": "black",
+"fate": "blue",
+"record": 0.02077922077922078,
+"ink": null,
+"cands": [
+-1,
+0
+],
+"why": "2 readings fit",
+"box": [
+1999.025974025974,
+4513.077922077922,
+2028.3896103896104,
+4536.922077922078
+],
+"sp": 21.25,
+"page": 1
+},
+{
+"subj": "glyph/1/1/7/3/9",
+"kind": "black",
+"fate": "blue",
+"record": 0.04155844155844156,
+"ink": null,
+"cands": [
+-1,
+0
+],
+"why": "2 readings fit",
+"box": [
+2146.948051948052,
+4513.519480519481,
+2176.753246753247,
+4537.142857142857
+],
+"sp": 21.25,
+"page": 1
+},
+{
+"subj": "glyph/1/1/7/3/17",
+"kind": "black",
+"fate": "blue",
+"record": -0.02077922077922078,
+"ink": null,
+"cands": [
+-1,
+0
+],
+"why": "2 readings fit",
+"box": [
+2199.2727272727275,
+4512.415584415585,
+2228.857142857143,
+4536.922077922078
+],
+"sp": 21.25,
+"page": 1
+},
+{
+"subj": "glyph/1/1/8/0/12",
+"kind": "hollow",
+"fate": "blue",
+"record": 3.9076923076923076,
+"ink": null,
+"cands": [
+4,
+5,
+3
+],
+"why": "no reading fits",
+"box": [
+822.4038461538462,
+4742.115384615385,
+854.1153846153846,
+4768.2692307692305
+],
+"sp": 21.25,
+"page": 1
+}
+]
+}

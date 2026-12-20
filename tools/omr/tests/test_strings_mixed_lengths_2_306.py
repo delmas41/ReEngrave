@@ -190,7 +190,8 @@ def _runs(dets):
 
 
 @pytest.mark.parametrize("name", ["brahms_5_1_10_7", "brahms_5_1_9_2"])
-def test_the_chord_is_written_as_one_chord_each_note_its_own_length_longest_first(name, flag_on):
+def test_the_chord_is_written_as_one_chord_each_note_its_own_length_longest_first(name, flag_on, monkeypatch):
+    monkeypatch.setenv("OMR_STRING_CHORD_REPRINT", "0")   # pins 2.306's own writing (each note its own <duration>); 2.449 landed ON 2026-12-12 reprints the shorter note on the chord's value
     chord = _fx()["chords"][name]
     dets = _dets(chord)
     cell, runs = _runs(dets)

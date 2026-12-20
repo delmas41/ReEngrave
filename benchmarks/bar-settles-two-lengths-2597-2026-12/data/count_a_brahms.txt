@@ -1,0 +1,5 @@
+brahms: narrowed notes in bars passing the structural guards: 10, by lengths held:
+      7  other two lengths | narrowed heads in bar: 1
+      2  other two lengths | narrowed heads in bar: 2
+      1  quarter|eighth | narrowed heads in bar: 1
+  (an UPPER BOUND: meter, tuplet, one voice, event grouping, the stem reader and the fill itself are not in this file)

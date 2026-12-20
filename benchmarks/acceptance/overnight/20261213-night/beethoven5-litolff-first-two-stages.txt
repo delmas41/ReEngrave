@@ -1,0 +1,513 @@
+READOUT DIFF at GATHER + ADJUDICATE   20261210-night=/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/beethoven5-litolff-mvt1-whole-20261210-night.record.json
+                                      20261213-night=/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/beethoven5-litolff-mvt1-whole-20261213-night.record.json
+
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!! PROVENANCE: the two records differ in
+!!   code      commit: 20261210-night='7a8d548451f950189d550a81b1d3ce912b06125b'  20261213-night='adb758760451ea8793c461ef0846e5f064556e22'
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
+== family (other classes): gathered 20261210-night 15168 / 20261213-night 15168; matched 15168 (0 in another bar); only 20261210-night 0, only 20261213-night 0
+   classes no export family claims: {'ledgerLine': 7659, 'staff': 2600, 'beam': 2563, 'arpeggiato': 1900, 'flag8thUp': 170, 'flag8thDown': 101, 'stem': 78, 'brace': 43} ...
+   GATHER     page_mark: 10854 of 15168 changed
+           7  906 -> 908
+           5  297 -> 298
+           5  838 -> 839
+           5  1395 -> 1397
+           5  1961 -> 1974
+           5  1257 -> 1259
+   ADJUDICATE ledger_is_not_a_ledger: 0 of 7659 changed answer, 4 same answer by another reason
+   e.g. page_mark: glyph/1/0/9/13/0 ~ glyph/1/0/9/13/0, glyph/1/0/9/13/2 ~ glyph/1/0/9/13/2, glyph/1/0/9/14/5 ~ glyph/1/0/9/14/5, glyph/1/0/9/14/6 ~ glyph/1/0/9/14/6, glyph/1/0/9/14/7 ~ glyph/1/0/9/14/7
+
+== family accidental: gathered 20261210-night 1511 / 20261213-night 1511; matched 1511 (0 in another bar); only 20261210-night 0, only 20261213-night 0
+   ADJUDICATE status 20261210-night -> 20261213-night: {'kept -> refused': 1}
+   GATHER     mark_group: 784 of 1511 changed
+           5  "mg/7/0/574" -> "mg/7/0/576"
+           5  "mg/7/0/161" -> "mg/7/0/163"
+           4  "mg/4/0/178" -> "mg/4/0/183"
+           4  "mg/5/1/73" -> "mg/5/1/76"
+           4  "mg/7/0/357" -> "mg/7/0/359"
+           4  "mg/7/0/130" -> "mg/7/0/132"
+   GATHER     page_mark: 1069 of 1511 changed
+           5  663 -> 665
+           4  312 -> 315
+           4  658 -> 660
+           4  947 -> 949
+           4  1981 -> 1994
+           4  633 -> 634
+   ADJUDICATE accidental_is_not_an_accidental: 1 of 1511 changed answer
+           1  decided:false -> decided:true
+   ADJUDICATE accidental_owner: 6 of 1390 changed answer, 1 same answer by another reason
+           1  abstained:null -> decided:"glyph/6/1/3/3/10"
+           1  abstained:null -> decided:"glyph/11/0/7/6/4"
+           1  abstained:null -> decided:"glyph/11/1/3/7/5"
+           1  abstained:null -> decided:"glyph/11/1/7/6/3"
+           1  abstained:null -> decided:"glyph/13/0/8/8/7"
+           1  abstained:null -> decided:"glyph/13/1/2/9/7"
+   e.g. mark_group: glyph/1/0/2/12/1 ~ glyph/1/0/2/12/1, glyph/1/0/2/15/0 ~ glyph/1/0/2/15/0, glyph/1/0/10/14/0 ~ glyph/1/0/10/14/0, glyph/2/1/0/9/4 ~ glyph/2/1/0/9/4, glyph/2/1/1/5/4 ~ glyph/2/1/1/5/4
+   e.g. page_mark: glyph/1/0/10/0/10 ~ glyph/1/0/10/0/10, glyph/1/0/10/14/0 ~ glyph/1/0/10/14/0, glyph/1/0/11/0/9 ~ glyph/1/0/11/0/9, glyph/1/0/11/0/13 ~ glyph/1/0/11/0/13, glyph/2/1/1/5/4 ~ glyph/2/1/1/5/4
+   e.g. accidental_owner: glyph/6/1/3/3/7 ~ glyph/6/1/3/3/7, glyph/11/0/7/6/2 ~ glyph/11/0/7/6/2, glyph/11/1/3/7/1 ~ glyph/11/1/3/7/1, glyph/11/1/7/6/1 ~ glyph/11/1/7/6/1, glyph/13/0/8/8/0 ~ glyph/13/0/8/8/0
+   e.g. accidental_is_not_an_accidental: glyph/13/0/8/8/3 ~ glyph/13/0/8/8/3
+
+== family articulation: gathered 20261210-night 21 / 20261213-night 21; matched 21 (0 in another bar); only 20261210-night 0, only 20261213-night 0
+   GATHER     page_mark: 10 of 21 changed
+           1  574 -> 579
+           1  1034 -> 1039
+           1  1049 -> 1054
+           1  682 -> 690
+           1  665 -> 668
+           1  62 -> 63
+   e.g. page_mark: glyph/6/0/6/0/9 ~ glyph/6/0/6/0/9, glyph/6/1/0/6/2 ~ glyph/6/1/0/6/2, glyph/6/1/0/8/3 ~ glyph/6/1/0/8/3, glyph/8/0/7/0/6 ~ glyph/8/0/7/0/6, glyph/11/1/0/8/6 ~ glyph/11/1/0/8/6
+
+== family clef: gathered 20261210-night 505 / 20261213-night 505; matched 505 (0 in another bar); only 20261210-night 0, only 20261213-night 0
+   GATHER     page_mark: 346 of 505 changed
+           3  1503 -> 1506
+           3  418 -> 419
+           3  1406 -> 1417
+           3  1716 -> 1727
+           3  1905 -> 1907
+           3  2002 -> 2005
+   e.g. page_mark: glyph/1/0/10/0/1 ~ glyph/1/0/10/0/1, glyph/1/0/10/2/3 ~ glyph/1/0/10/2/3, glyph/1/0/11/0/0 ~ glyph/1/0/11/0/0, glyph/1/0/11/3/0 ~ glyph/1/0/11/3/0, glyph/1/0/11/4/1 ~ glyph/1/0/11/4/1
+
+== family dot: gathered 20261210-night 619 / 20261213-night 619; matched 619 (0 in another bar); only 20261210-night 0, only 20261213-night 0
+   GATHER     page_mark: 360 of 619 changed
+           3  1850 -> 1856
+           2  1662 -> 1665
+           2  1669 -> 1672
+           2  1680 -> 1683
+           2  1685 -> 1688
+           2  1702 -> 1705
+   ADJUDICATE dot_role: 1 of 619 changed answer
+           1  abstained:null -> decided:"augmentation"
+   e.g. page_mark: glyph/2/1/6/4/1 ~ glyph/2/1/6/4/1, glyph/2/1/6/5/3 ~ glyph/2/1/6/5/3, glyph/2/1/6/6/4 ~ glyph/2/1/6/6/4, glyph/2/1/6/6/7 ~ glyph/2/1/6/6/7, glyph/2/1/6/7/4 ~ glyph/2/1/6/7/4
+   e.g. dot_role: glyph/5/0/2/4/1 ~ glyph/5/0/2/4/1
+
+== family dynamic: gathered 20261210-night 1602 / 20261213-night 1602; matched 1602 (0 in another bar); only 20261210-night 0, only 20261213-night 0
+   GATHER     dynamic_letter_neighbours: 2 of 1602 changed
+           2  {"left": false, "left_spaces": null, "right": false, "right_spaces"... -> {"left": false, "left_spaces": null, "right": false, "right_spaces"...
+   GATHER     page_mark: 1106 of 1602 changed
+           7  2291 -> 2298
+           6  1347 -> 1350
+           6  1429 -> 1432
+           6  2073 -> 2076
+           6  351 -> 354
+           6  1088 -> 1093
+   e.g. page_mark: glyph/1/0/10/0/0 ~ glyph/1/0/10/0/0, glyph/1/0/10/0/7 ~ glyph/1/0/10/0/7, glyph/1/0/10/6/0 ~ glyph/1/0/10/6/0, glyph/1/0/11/0/1 ~ glyph/1/0/11/0/1, glyph/1/0/11/0/2 ~ glyph/1/0/11/0/2
+   e.g. dynamic_letter_neighbours: glyph/10/1/3/8/3 ~ glyph/10/1/3/8/3, glyph/10/1/3/8/5 ~ glyph/10/1/3/8/5
+
+== family fermata: gathered 20261210-night 178 / 20261213-night 178; matched 178 (0 in another bar); only 20261210-night 0, only 20261213-night 0
+   GATHER     page_mark: 57 of 178 changed
+           2  621 -> 623
+           2  640 -> 642
+           2  1344 -> 1349
+           2  314 -> 315
+           2  718 -> 720
+           2  1851 -> 1857
+   ADJUDICATE fermata_owner: 4 of 178 changed answer
+           2  decided:"glyph/1/0/7/1/1" -> decided:"glyph/1/0/7/1/7"
+           2  decided:"glyph/9/0/3/5/9" -> decided:"glyph/9/0/3/5/3"
+   e.g. fermata_owner: glyph/1/0/7/1/0 ~ glyph/1/0/7/1/0, glyph/1/0/7/1/6 ~ glyph/1/0/7/1/6, glyph/9/0/3/5/0 ~ glyph/9/0/3/5/0, glyph/9/0/3/5/1 ~ glyph/9/0/3/5/1
+   e.g. page_mark: glyph/1/0/10/1/0 ~ glyph/1/0/10/1/0, glyph/1/0/10/1/1 ~ glyph/1/0/10/1/1, glyph/1/0/10/4/0 ~ glyph/1/0/10/4/0, glyph/1/0/10/4/1 ~ glyph/1/0/10/4/1, glyph/1/0/11/1/0 ~ glyph/1/0/11/1/0
+
+== family key: gathered 20261210-night 540 / 20261213-night 540; matched 540 (0 in another bar); only 20261210-night 0, only 20261213-night 0
+   GATHER     mark_group: 56 of 528 changed
+           1  "mg/1/0/296" -> "mg/1/0/298"
+           1  "mg/3/0/320" -> "mg/3/0/321"
+           1  "mg/3/0/257" -> "mg/3/0/258"
+           1  "mg/3/0/234" -> "mg/3/0/235"
+           1  "mg/3/0/280" -> "mg/3/0/281"
+           1  "mg/3/1/91" -> "mg/3/1/92"
+   GATHER     page_mark: 385 of 540 changed
+           3  1721 -> 1732
+           3  2442 -> 2460
+           2  1463 -> 1465
+           2  1737 -> 1743
+           2  1206 -> 1215
+           2  2565 -> 2584
+   e.g. page_mark: glyph/1/0/10/0/8 ~ glyph/1/0/10/0/8, glyph/1/0/10/0/11 ~ glyph/1/0/10/0/11, glyph/1/0/10/14/2 ~ glyph/1/0/10/14/2, glyph/1/0/11/0/11 ~ glyph/1/0/11/0/11, glyph/1/0/11/0/14 ~ glyph/1/0/11/0/14
+   e.g. mark_group: glyph/1/0/10/14/2 ~ glyph/1/0/10/14/2, glyph/3/0/1/9/4 ~ glyph/3/0/1/9/4, glyph/3/0/2/7/3 ~ glyph/3/0/2/7/3, glyph/3/0/4/6/1 ~ glyph/3/0/4/6/1, glyph/3/0/4/7/4 ~ glyph/3/0/4/7/4
+
+== family note: gathered 20261210-night 12039 / 20261213-night 12192; matched 12031 (0 in another bar); only 20261210-night 8, only 20261213-night 161
+   only in 20261210-night, as ADJUDICATE left them: {'refused': 7, 'kept': 1}
+   only in 20261213-night, as ADJUDICATE left them: {'kept': 126, 'refused': 34, 'narrowed': 1}
+   GATHER class  noteheadBlackInSpace -> noteheadHalfInSpace: 9
+   GATHER class  noteheadHalfOnLine -> noteheadHalfInSpace: 2
+   GATHER class  noteheadHalfInSpace -> noteheadHalfOnLine: 2
+   GATHER class  noteheadBlackOnLine -> noteheadHalfInSpace: 2
+   GATHER class  noteheadBlackOnLine -> noteheadHalfOnLine: 1
+   ADJUDICATE status 20261210-night -> 20261213-night: {'refused -> kept': 27, 'narrowed -> kept': 27, 'kept -> refused': 5, 'narrowed -> refused': 1, 'kept -> narrowed': 1}
+   GATHER     far_head_ledger_position: 6 of 2164 changed
+           2  none -> -8
+           1  none -> -5
+           1  none -> -6
+           1  -7 -> -6
+           1  -4 -> -3
+   GATHER     far_head_owner_ledger: 7 of 3530 changed
+           2  none -> -8
+           1  none -> -2
+           1  none -> -5
+           1  none -> -6
+           1  -7 -> -6
+           1  -4 -> -3
+   GATHER     glyph_band_distance: 2 of 4616 changed
+           1  1.4 -> 1.7
+           1  2.4 -> 2.7
+   GATHER     glyph_strokes: 16 of 12031 changed
+           1  [2, 3, 4, 5, 6, 7, 8, 9] -> [2, 3, 4, 5, 7]
+           1  [13] -> [9, 10, 13]
+           1  [5, 6, 7, 8, 9, 10, 11, 12] -> [5, 6, 7, 8, 9, 11]
+           1  [1, 2, 4, 6, 7, 9, 11] -> [1, 2, 11]
+           1  [11, 12] -> [5, 12]
+           1  [5, 6, 7, 10, 14] -> [10, 14, 15]
+   GATHER     head_ink: 2 of 10482 changed
+           2  none -> "hollow"
+   GATHER     head_oval: 1 of 243 changed
+           1  1.7 -> none
+   GATHER     mark_group: 6815 of 12031 changed
+           6  "mg/6/1/526" -> "mg/6/1/533"
+           4  "mg/3/1/239" -> "mg/3/1/240"
+           4  "mg/4/0/183" -> "mg/4/0/188"
+           4  "mg/4/0/84" -> "mg/4/0/87"
+           4  "mg/5/0/103" -> "mg/5/0/104"
+           4  "mg/6/0/322" -> "mg/6/0/325"
+   GATHER     narrow_box_shape: 8 of 318 changed
+           6  0.0 -> none
+           1  none -> 1.5
+           1  6.4 -> none
+   GATHER     notehead_class: 16 of 12031 changed
+           9  "noteheadBlackInSpace" -> "noteheadHalfInSpace"
+           2  "noteheadHalfOnLine" -> "noteheadHalfInSpace"
+           2  "noteheadHalfInSpace" -> "noteheadHalfOnLine"
+           2  "noteheadBlackOnLine" -> "noteheadHalfInSpace"
+           1  "noteheadBlackOnLine" -> "noteheadHalfOnLine"
+   GATHER     notehead_ink: 5 of 12031 changed
+           2  0.8 -> 0.9
+           1  0.6 -> 0.9
+           1  0.9 -> 0.8
+           1  1.0 -> 0.9
+   GATHER     notehead_recentre: 9 of 815 changed
+           4  [-0.3, -0.3] -> none
+           2  [-0.2, -0.4] -> none
+           1  none -> [0.0, 0.0]
+           1  none -> [-0.4, -0.2]
+           1  [-0.3, -0.2] -> none
+   GATHER     notehead_staff_position: 16 of 12031 changed
+           2  5.5 -> 4.9
+           1  5.1 -> 5.0
+           1  5.4 -> 4.9
+           1  6.0 -> 6.1
+           1  10.7 -> 11.4
+           1  3.1 -> 3.0
+   GATHER     notehead_stem_cross_ink: 20 of 5906 changed
+           4  none -> [0.7, 0.4]
+           1  [0.8, 0.6] -> [0.4, 0.2]
+           1  [0.7, 0.3] -> [0.5, 0.2]
+           1  [0.7, 0.6] -> [0.5, 0.4]
+           1  [0.5, 0.3] -> [0.8, 0.4]
+           1  [0.8, 0.6] -> [0.9, 0.8]
+   GATHER     page_mark: 9002 of 12031 changed
+           6  677 -> 679
+           6  1796 -> 1798
+           6  1079 -> 1084
+           6  717 -> 719
+           6  768 -> 770
+           6  1960 -> 1973
+   GATHER     stacked_head_fit: 108 of 4656 changed
+          10  none -> [2, 0, 0.0, -0.0]
+           8  none -> [2, 0, -7.0, -0.0]
+           7  none -> [2, 0, -1.0, -0.0]
+           7  [2, 0, -1.0, -0.0] -> [3, 0, -1.0, -0.0]
+           6  none -> [2, 0, 1.0, -0.0]
+           5  none -> [2, 0, -3.0, -0.0]
+   ADJUDICATE duration: 103 of 12031 changed answer, 6 same answer by another reason
+          28  narrowed:[{"beam_levels": 0, "beats": 1.0, "dots": 0, "written": 1.... -> decided:{"beam_levels": 0, "beats": 1.0, "dots": 0, "written": 1.0}
+          20  decided:{"beam_levels": 0, "beats": 1.0, "dots": 0, "written": 1.0} -> decided:{"beam_levels": 1, "beats": 0.5, "dots": 0, "written": 0.5}
+          13  narrowed:[{"beam_levels": 0, "beats": 1.0, "dots": 0, "written": 1.... -> decided:{"beam_levels": 1, "beats": 0.5, "dots": 0, "written": 0.5}
+           9  decided:{"beam_levels": 0, "beats": 2.0, "dots": 0, "head_fill": "h... -> decided:{"beam_levels": 0, "beats": 2.0, "dots": 0, "written": 2.0}
+           7  decided:{"beam_levels": 0, "beats": 1.0, "dots": 0, "written": 1.0} -> decided:{"beam_levels": 0, "beats": 2.0, "dots": 0, "written": 2.0}
+           4  narrowed:[{"beam_levels": 0, "beats": 1.0, "dots": 0, "written": 1.... -> decided:{"beam_levels": 0, "beats": 2.0, "dots": 0, "written": 2.0}
+           2  decided:{"beam_levels": 0, "beats": 2.0, "dots": 0, "written": 2.0} -> abstained:null
+           2  decided:{"beam_levels": 0, "beats": 2.0, "dots": 0, "written": 2.0} -> decided:{"beam_levels": 0, "beats": 1.0, "dots": 0, "written": 1.0}
+   ADJUDICATE glyph_owner: 0 of 4616 changed answer, 8 same answer by another reason
+   ADJUDICATE head_stem: 21 of 12031 changed answer, 19 same answer by another reason
+          13  decided:"<row>" -> narrowed:["<row>", "<row>", "<row>"]
+           5  decided:"<row>" -> narrowed:["<row>", "<row>"]
+           2  narrowed:["<row>", "<row>"] -> narrowed:["<row>", "<row>", "<row>"]
+           1  decided:"<row>" -> abstained:null
+   ADJUDICATE notehead_is_a_whole_rest: 0 of 12031 changed answer, 2 same answer by another reason
+   ADJUDICATE notehead_is_an_eighth_rest: 8 of 318 changed answer
+           7  abstained:null -> none
+           1  none -> abstained:null
+   ADJUDICATE notehead_is_not_a_notehead: 37 of 12031 changed answer, 5 same answer by another reason
+          19  decided:true -> decided:false
+           8  decided:true -> narrowed:[false, true]
+           5  decided:false -> decided:true
+           4  decided:false -> narrowed:[false, true]
+           1  narrowed:[false, true] -> decided:true
+   ADJUDICATE notehead_position: 6 of 4275 changed answer
+           2  abstained:null -> decided:-8
+           1  abstained:null -> decided:-5
+           1  abstained:null -> decided:-6
+           1  decided:-7 -> decided:-6
+           1  decided:-4 -> decided:-3
+   ADJUDICATE stem_direction: 49 of 12031 changed answer
+          27  decided:"down" -> abstained:null
+           7  decided:"down" -> decided:"up"
+           6  abstained:null -> decided:"up"
+           5  decided:"up" -> abstained:null
+           2  decided:"up" -> decided:"down"
+           2  abstained:null -> decided:"down"
+   ADJUDICATE stem_value: 106 of 12031 changed answer, 40 same answer by another reason
+          76  abstained:null -> decided:{"beam_levels": 0, "beats": 2.0, "dots": 0, "head_fill": "h...
+          11  decided:{"beam_levels": 0, "beats": 1.0, "dots": 0, "head_fill": "b... -> decided:{"beam_levels": 1, "beats": 0.5, "dots": 0, "head_fill": "b...
+           9  decided:{"beam_levels": 0, "beats": 2.0, "dots": 0, "head_fill": "h... -> abstained:null
+           4  narrowed:[{"beam_levels": 0, "beats": 1.0, "dots": 0, "head_fill": ... -> decided:{"beam_levels": 0, "beats": 1.0, "dots": 0, "head_fill": "b...
+           2  decided:{"beam_levels": 0, "beats": 2.0, "dots": 0, "head_fill": "h... -> decided:{"beam_levels": 0, "beats": 1.0, "dots": 0, "head_fill": "b...
+           2  abstained:null -> decided:{"beam_levels": 0, "beats": 3.0, "dots": 1, "head_fill": "h...
+           2  decided:{"beam_levels": 1, "beats": 0.5, "dots": 0, "head_fill": "b... -> decided:{"beam_levels": 0, "beats": 2.0, "dots": 0, "head_fill": "h...
+   ADJUDICATE unison_voices: 10 of 12031 changed answer, 1 same answer by another reason
+           3  decided:{"agree": true, "voices": {"down": {"beam_levels": 1, "beat... -> decided:{"agree": true, "voices": {"down": {"beam_levels": 1, "beat...
+           3  abstained:null -> decided:{"agree": true, "voices": {"down": {"beam_levels": 0, "beat...
+           3  decided:{"agree": true, "voices": {"down": {"beam_levels": 0, "beat... -> abstained:null
+           1  decided:{"agree": true, "voices": {"down": {"beam_levels": 1, "beat... -> abstained:null
+   e.g. only_a: glyph/1/0/11/3/1, glyph/5/0/4/14/1, glyph/8/1/6/4/0, glyph/10/1/10/1/3, glyph/11/0/2/6/2
+   e.g. only_b: glyph/1/0/7/1/7, glyph/1/0/9/12/1, glyph/1/0/9/13/3, glyph/1/0/10/7/2, glyph/1/0/11/3/1
+   e.g. mark_group: glyph/1/0/0/15/1 ~ glyph/1/0/0/15/1, glyph/1/0/2/15/5 ~ glyph/1/0/2/15/5, glyph/1/0/3/12/2 ~ glyph/1/0/3/12/2, glyph/1/0/3/13/0 ~ glyph/1/0/3/13/0, glyph/1/0/3/14/0 ~ glyph/1/0/3/14/0
+   e.g. stacked_head_fit: glyph/1/0/7/1/1 ~ glyph/1/0/7/1/1, glyph/1/0/10/7/1 ~ glyph/1/0/10/7/1, glyph/2/1/0/11/2 ~ glyph/2/1/0/11/2, glyph/2/1/1/2/2 ~ glyph/2/1/1/2/2, glyph/3/0/2/5/4 ~ glyph/3/0/2/5/4
+   e.g. stem_value: glyph/1/0/7/1/1 ~ glyph/1/0/7/1/1, glyph/2/1/0/11/2 ~ glyph/2/1/0/11/2, glyph/2/1/1/2/2 ~ glyph/2/1/1/2/2, glyph/2/1/1/14/2 ~ glyph/2/1/1/14/2, glyph/2/1/9/14/2 ~ glyph/2/1/9/14/2
+   e.g. page_mark: glyph/1/0/9/14/0 ~ glyph/1/0/9/14/0, glyph/1/0/9/14/1 ~ glyph/1/0/9/14/1, glyph/1/0/9/14/2 ~ glyph/1/0/9/14/2, glyph/1/0/9/14/3 ~ glyph/1/0/9/14/3, glyph/1/0/9/14/4 ~ glyph/1/0/9/14/4
+   e.g. unison_voices: glyph/2/0/2/5/3 ~ glyph/2/0/2/5/3, glyph/4/1/3/13/5 ~ glyph/4/1/3/13/5, glyph/4/1/3/14/12 ~ glyph/4/1/3/14/12, glyph/4/1/5/4/3 ~ glyph/4/1/5/4/3, glyph/5/0/3/15/5 ~ glyph/5/0/3/15/5
+   e.g. stem_direction: glyph/2/1/0/11/2 ~ glyph/2/1/0/11/2, glyph/2/1/9/14/1 ~ glyph/2/1/9/14/1, glyph/3/1/2/3/0 ~ glyph/3/1/2/3/0, glyph/4/0/2/2/0 ~ glyph/4/0/2/2/0, glyph/4/1/1/5/10 ~ glyph/4/1/1/5/10
+   e.g. far_head_owner_ledger: glyph/2/1/0/14/4 ~ glyph/2/1/0/14/4, glyph/3/0/0/6/2 ~ glyph/3/0/0/6/2, glyph/10/1/0/0/10 ~ glyph/10/1/0/0/10, glyph/10/1/0/11/3 ~ glyph/10/1/0/11/3, glyph/14/1/0/15/1 ~ glyph/14/1/0/15/1
+   e.g. duration: glyph/2/1/8/1/4 ~ glyph/2/1/8/1/4, glyph/2/1/9/14/2 ~ glyph/2/1/9/14/2, glyph/3/0/6/2/4 ~ glyph/3/0/6/2/4, glyph/4/0/6/0/5 ~ glyph/4/0/6/0/5, glyph/4/1/3/4/7 ~ glyph/4/1/3/4/7
+   e.g. notehead_stem_cross_ink: glyph/2/1/9/14/2 ~ glyph/2/1/9/14/2, glyph/2/1/9/14/8 ~ glyph/2/1/9/14/8, glyph/2/1/9/14/9 ~ glyph/2/1/9/14/9, glyph/5/0/7/2/6 ~ glyph/5/0/7/2/6, glyph/6/0/3/3/6 ~ glyph/6/0/3/3/6
+   e.g. notehead_is_not_a_notehead: glyph/2/1/9/14/2 ~ glyph/2/1/9/14/2, glyph/3/0/0/0/7 ~ glyph/3/0/0/0/7, glyph/4/0/3/4/0 ~ glyph/4/0/3/4/0, glyph/4/1/0/4/1 ~ glyph/4/1/0/4/1, glyph/5/0/2/4/3 ~ glyph/5/0/2/4/3
+   e.g. far_head_ledger_position: glyph/3/0/0/6/2 ~ glyph/3/0/0/6/2, glyph/10/1/0/0/10 ~ glyph/10/1/0/0/10, glyph/10/1/0/11/3 ~ glyph/10/1/0/11/3, glyph/14/1/0/15/1 ~ glyph/14/1/0/15/1, glyph/14/1/0/15/4 ~ glyph/14/1/0/15/4
+   e.g. notehead_position: glyph/3/0/0/6/2 ~ glyph/3/0/0/6/2, glyph/10/1/0/0/10 ~ glyph/10/1/0/0/10, glyph/10/1/0/11/3 ~ glyph/10/1/0/11/3, glyph/14/1/0/15/1 ~ glyph/14/1/0/15/1, glyph/14/1/0/15/4 ~ glyph/14/1/0/15/4
+   e.g. head_stem: glyph/3/1/2/3/0 ~ glyph/3/1/2/3/0, glyph/4/0/2/2/0 ~ glyph/4/0/2/2/0, glyph/4/1/1/5/10 ~ glyph/4/1/1/5/10, glyph/5/1/0/10/5 ~ glyph/5/1/0/10/5, glyph/6/0/3/3/7 ~ glyph/6/0/3/3/7
+   e.g. glyph_strokes: glyph/5/0/7/2/6 ~ glyph/5/0/7/2/6, glyph/7/0/10/2/0 ~ glyph/7/0/10/2/0, glyph/7/1/7/3/3 ~ glyph/7/1/7/3/3, glyph/7/1/10/10/2 ~ glyph/7/1/10/10/2, glyph/9/0/3/5/9 ~ glyph/9/0/3/5/9
+   e.g. notehead_class: glyph/5/0/7/2/6 ~ glyph/5/0/7/2/6, glyph/7/0/10/2/0 ~ glyph/7/0/10/2/0, glyph/7/1/7/3/3 ~ glyph/7/1/7/3/3, glyph/7/1/10/10/2 ~ glyph/7/1/10/10/2, glyph/9/0/3/5/9 ~ glyph/9/0/3/5/9
+   e.g. notehead_ink: glyph/5/0/7/2/6 ~ glyph/5/0/7/2/6, glyph/10/1/10/3/2 ~ glyph/10/1/10/3/2, glyph/11/0/6/13/0 ~ glyph/11/0/6/13/0, glyph/13/0/10/0/11 ~ glyph/13/0/10/0/11, glyph/15/1/9/18/4 ~ glyph/15/1/9/18/4
+   e.g. notehead_staff_position: glyph/5/0/7/2/6 ~ glyph/5/0/7/2/6, glyph/7/0/10/2/0 ~ glyph/7/0/10/2/0, glyph/7/1/7/3/3 ~ glyph/7/1/7/3/3, glyph/9/0/3/5/9 ~ glyph/9/0/3/5/9, glyph/10/0/2/1/5 ~ glyph/10/0/2/1/5
+   e.g. narrow_box_shape: glyph/7/0/10/2/0 ~ glyph/7/0/10/2/0, glyph/10/1/10/3/2 ~ glyph/10/1/10/3/2, glyph/11/0/2/5/2 ~ glyph/11/0/2/5/2, glyph/11/0/6/13/0 ~ glyph/11/0/6/13/0, glyph/11/0/7/6/4 ~ glyph/11/0/7/6/4
+   e.g. notehead_recentre: glyph/7/0/10/2/0 ~ glyph/7/0/10/2/0, glyph/7/1/10/10/2 ~ glyph/7/1/10/10/2, glyph/10/1/10/3/2 ~ glyph/10/1/10/3/2, glyph/11/0/2/5/2 ~ glyph/11/0/2/5/2, glyph/11/0/6/13/0 ~ glyph/11/0/6/13/0
+   e.g. notehead_is_an_eighth_rest: glyph/7/0/10/2/0 ~ glyph/7/0/10/2/0, glyph/10/1/10/3/2 ~ glyph/10/1/10/3/2, glyph/11/0/2/5/2 ~ glyph/11/0/2/5/2, glyph/11/0/6/13/0 ~ glyph/11/0/6/13/0, glyph/11/0/7/6/4 ~ glyph/11/0/7/6/4
+   e.g. glyph_band_distance: glyph/9/0/3/5/9 ~ glyph/9/0/3/5/9, glyph/16/0/5/7/5 ~ glyph/16/0/5/7/5
+   e.g. head_oval: glyph/9/0/3/5/9 ~ glyph/9/0/3/5/9
+   e.g. head_ink: glyph/10/1/2/2/4 ~ glyph/10/1/2/2/3, glyph/16/0/5/7/5 ~ glyph/16/0/5/7/5
+
+== family ornament: gathered 20261210-night 3 / 20261213-night 3; matched 3 (0 in another bar); only 20261210-night 0, only 20261213-night 0
+   GATHER     page_mark: 2 of 3 changed
+           1  1130 -> 1135
+           1  506 -> 507
+   e.g. page_mark: glyph/4/0/9/1/4 ~ glyph/4/0/9/1/4, glyph/7/0/4/4/9 ~ glyph/7/0/4/4/9
+
+== family rest: gathered 20261210-night 2980 / 20261213-night 2980; matched 2980 (0 in another bar); only 20261210-night 0, only 20261213-night 0
+   GATHER     mark_group: 1621 of 2980 changed
+           3  "mg/4/1/327" -> "mg/4/1/328"
+           3  "mg/12/1/336" -> "mg/12/1/339"
+           2  "mg/2/1/173" -> "mg/2/1/174"
+           2  "mg/2/1/353" -> "mg/2/1/356"
+           2  "mg/3/0/344" -> "mg/3/0/345"
+           2  "mg/3/0/328" -> "mg/3/0/329"
+   GATHER     page_mark: 2055 of 2980 changed
+           4  710 -> 712
+           3  689 -> 691
+           3  696 -> 698
+           3  699 -> 701
+           3  1892 -> 1911
+           3  1716 -> 1718
+   e.g. mark_group: glyph/1/0/0/12/0 ~ glyph/1/0/0/12/0, glyph/1/0/0/13/0 ~ glyph/1/0/0/13/0, glyph/1/0/0/14/0 ~ glyph/1/0/0/14/0, glyph/1/0/0/15/0 ~ glyph/1/0/0/15/0, glyph/1/0/1/12/0 ~ glyph/1/0/1/12/0
+   e.g. page_mark: glyph/1/0/10/0/9 ~ glyph/1/0/10/0/9, glyph/1/0/10/0/13 ~ glyph/1/0/10/0/13, glyph/1/0/10/0/15 ~ glyph/1/0/10/0/15, glyph/1/0/10/2/6 ~ glyph/1/0/10/2/6, glyph/1/0/10/5/0 ~ glyph/1/0/10/5/0
+
+== family slur: gathered 20261210-night 1989 / 20261213-night 1989; matched 1989 (0 in another bar); only 20261210-night 0, only 20261213-night 0
+   GATHER     page_mark: 1448 of 1989 changed
+           4  354 -> 357
+           4  586 -> 591
+           4  2515 -> 2522
+           4  470 -> 475
+           4  1170 -> 1179
+           4  1924 -> 1926
+   GATHER     system_arc: 14 of 1074 changed
+           5  "end_unanchored" -> "two_heads_one_position_adjacent"
+           4  "two_positions" -> "two_heads_one_position_adjacent"
+           2  "end_unanchored" -> "two_positions"
+           1  "two_heads_one_position_adjacent" -> "two_positions"
+           1  "end_unanchored" -> "one_position_heads_between"
+           1  "two_positions" -> "one_position_heads_between"
+   ADJUDICATE arc_kind: 144 of 1989 changed answer
+         134  decided:"slur" -> decided:"tie"
+           4  decided:"slur" -> abstained:null
+           3  decided:"tie" -> decided:"slur"
+           3  abstained:null -> decided:"tie"
+   ADJUDICATE arc_owner: 11 of 1989 changed answer, 27 same answer by another reason
+           5  decided:"staff/13/0/7" -> decided:"staff/13/0/8"
+           2  decided:"staff/11/0/0" -> decided:"staff/11/0/1"
+           2  decided:"staff/12/1/0" -> decided:"staff/12/1/1"
+           1  decided:"staff/7/0/2" -> decided:"staff/7/0/3"
+           1  decided:"staff/10/1/3" -> decided:"staff/10/1/2"
+   ADJUDICATE tie_pair: 150 of 1989 changed answer, 52 same answer by another reason
+           5  abstained:null -> decided:{"start": "glyph/14/0/1/3/6", "stop": "glyph/14/0/1/4/2"}
+           4  abstained:null -> decided:{"start": "glyph/4/0/1/1/7", "stop": "glyph/4/0/1/2/3"}
+           4  abstained:null -> decided:{"start": "glyph/4/0/3/3/8", "stop": "glyph/4/0/3/4/0"}
+           4  abstained:null -> decided:{"start": "glyph/7/1/7/3/3", "stop": "glyph/7/1/7/4/3"}
+           4  abstained:null -> decided:{"start": "glyph/9/0/3/12/1", "stop": "glyph/9/0/3/13/1"}
+           4  abstained:null -> decided:{"start": "glyph/11/0/3/11/3", "stop": "glyph/11/0/3/12/3"}
+           4  abstained:null -> decided:{"start": "glyph/11/0/3/15/4", "stop": "glyph/11/0/3/16/1"}
+           4  abstained:null -> decided:{"start": "glyph/12/1/3/1/7", "stop": "glyph/12/1/3/2/6"}
+   e.g. page_mark: glyph/1/0/9/13/1 ~ glyph/1/0/9/13/1, glyph/2/1/0/11/0 ~ glyph/2/1/0/11/0, glyph/2/1/0/11/1 ~ glyph/2/1/0/11/1, glyph/2/1/0/12/0 ~ glyph/2/1/0/12/0, glyph/2/1/0/12/1 ~ glyph/2/1/0/12/1
+   e.g. arc_kind: glyph/2/0/7/10/2 ~ glyph/2/0/7/10/2, glyph/2/0/7/11/3 ~ glyph/2/0/7/11/3, glyph/2/1/1/2/3 ~ glyph/2/1/1/2/3, glyph/3/0/10/1/4 ~ glyph/3/0/10/1/4, glyph/3/1/3/3/8 ~ glyph/3/1/3/3/8
+   e.g. tie_pair: glyph/2/0/7/10/2 ~ glyph/2/0/7/10/2, glyph/2/0/7/11/3 ~ glyph/2/0/7/11/3, glyph/2/1/1/2/3 ~ glyph/2/1/1/2/3, glyph/3/0/0/1/14 ~ glyph/3/0/0/1/14, glyph/3/0/10/1/4 ~ glyph/3/0/10/1/4
+   e.g. system_arc: glyph/2/1/0/10/3 ~ glyph/2/1/0/10/3, glyph/4/0/4/4/4 ~ glyph/4/0/4/4/4, glyph/5/0/4/13/0 ~ glyph/5/0/4/13/0, glyph/5/1/0/10/2 ~ glyph/5/1/0/10/2, glyph/5/1/6/7/0 ~ glyph/5/1/6/7/0
+   e.g. arc_owner: glyph/7/0/2/2/5 ~ glyph/7/0/2/2/5, glyph/10/1/3/4/3 ~ glyph/10/1/3/4/3, glyph/11/0/0/9/9 ~ glyph/11/0/0/9/9, glyph/11/0/0/10/1 ~ glyph/11/0/0/10/1, glyph/12/1/0/1/0 ~ glyph/12/1/0/1/0
+
+== family tie: gathered 20261210-night 1523 / 20261213-night 1523; matched 1523 (0 in another bar); only 20261210-night 0, only 20261213-night 0
+   ADJUDICATE status 20261210-night -> 20261213-night: {'refused -> kept': 1}
+   GATHER     page_mark: 1153 of 1523 changed
+           3  337 -> 338
+           3  773 -> 778
+           3  972 -> 977
+           3  1870 -> 1877
+           3  2508 -> 2515
+           3  2511 -> 2518
+   GATHER     system_arc: 11 of 493 changed
+           6  "end_unanchored" -> "two_positions"
+           2  "two_positions" -> "two_heads_one_position_adjacent"
+           2  "end_unanchored" -> "two_heads_one_position_adjacent"
+           1  "two_heads_one_position_adjacent" -> "two_positions"
+   ADJUDICATE arc_is_not_an_arc: 1 of 1523 changed answer
+           1  decided:true -> decided:false
+   ADJUDICATE arc_kind: 34 of 1523 changed answer
+          15  decided:"tie" -> decided:"slur"
+           9  decided:"slur" -> decided:"tie"
+           5  abstained:null -> decided:"tie"
+           3  decided:"tie" -> abstained:null
+           2  abstained:null -> decided:"slur"
+   ADJUDICATE arc_owner: 4 of 1523 changed answer, 17 same answer by another reason
+           2  decided:"staff/6/1/4" -> decided:"staff/6/1/3"
+           2  decided:"staff/7/0/2" -> decided:"staff/7/0/3"
+   ADJUDICATE tie_pair: 58 of 1523 changed answer, 38 same answer by another reason
+           4  abstained:null -> decided:{"start": "glyph/5/0/5/14/3", "stop": "glyph/5/0/5/15/3"}
+           3  decided:{"start": "glyph/3/0/4/4/10", "stop": "glyph/3/0/4/5/6"} -> decided:{"start": "glyph/3/0/4/4/12", "stop": "glyph/3/0/4/5/11"}
+           3  abstained:null -> decided:{"start": "glyph/7/0/1/1/6", "stop": "glyph/7/0/1/2/1"}
+           2  decided:{"start": "glyph/1/0/3/7/3", "stop": "glyph/1/0/3/8/1"} -> decided:{"start": "glyph/1/0/3/7/2", "stop": "glyph/1/0/3/8/1"}
+           2  abstained:null -> decided:{"start": "glyph/7/0/3/0/2", "stop": "glyph/7/0/3/2/3"}
+           2  decided:{"start": "glyph/7/0/4/1/6", "stop": "glyph/7/0/4/2/7"} -> decided:{"start": "glyph/7/0/4/1/7", "stop": "glyph/7/0/4/2/7"}
+           2  abstained:null -> decided:{"start": "glyph/8/1/6/3/3", "stop": "glyph/8/1/6/4/0"}
+           2  abstained:null -> decided:{"start": "glyph/9/0/3/12/1", "stop": "glyph/9/0/3/13/1"}
+   e.g. tie_pair: glyph/1/0/3/7/5 ~ glyph/1/0/3/7/5, glyph/1/0/3/7/6 ~ glyph/1/0/3/7/6, glyph/2/1/1/2/4 ~ glyph/2/1/1/2/4, glyph/3/0/0/0/5 ~ glyph/3/0/0/0/5, glyph/3/0/4/4/5 ~ glyph/3/0/4/4/5
+   e.g. page_mark: glyph/1/0/10/1/3 ~ glyph/1/0/10/1/3, glyph/1/0/10/6/5 ~ glyph/1/0/10/6/5, glyph/2/1/0/12/2 ~ glyph/2/1/0/12/2, glyph/2/1/0/14/6 ~ glyph/2/1/0/14/6, glyph/2/1/1/2/4 ~ glyph/2/1/1/2/4
+   e.g. arc_kind: glyph/2/1/1/2/4 ~ glyph/2/1/1/2/4, glyph/4/1/1/4/7 ~ glyph/4/1/1/4/7, glyph/5/0/5/1/5 ~ glyph/5/0/5/1/5, glyph/6/0/2/4/4 ~ glyph/6/0/2/4/4, glyph/6/1/4/2/9 ~ glyph/6/1/4/2/9
+   e.g. system_arc: glyph/5/0/7/1/1 ~ glyph/5/0/7/1/1, glyph/6/1/3/10/2 ~ glyph/6/1/3/10/2, glyph/7/0/3/1/4 ~ glyph/7/0/3/1/4, glyph/10/1/2/0/3 ~ glyph/10/1/2/0/3, glyph/11/0/2/4/4 ~ glyph/11/0/2/4/4
+   e.g. arc_owner: glyph/6/1/4/2/9 ~ glyph/6/1/4/2/9, glyph/6/1/4/3/7 ~ glyph/6/1/4/3/7, glyph/7/0/2/1/0 ~ glyph/7/0/2/1/0, glyph/7/0/2/1/4 ~ glyph/7/0/2/1/4
+   e.g. arc_is_not_an_arc: glyph/12/1/3/1/4 ~ glyph/12/1/3/1/4
+
+== family time: gathered 20261210-night 84 / 20261213-night 84; matched 84 (0 in another bar); only 20261210-night 0, only 20261213-night 0
+   GATHER     page_mark: 66 of 84 changed
+           1  672 -> 674
+           1  702 -> 704
+           1  2183 -> 2186
+           1  403 -> 404
+           1  668 -> 669
+           1  1358 -> 1363
+   e.g. page_mark: glyph/1/0/11/0/12 ~ glyph/1/0/11/0/12, glyph/1/0/11/13/1 ~ glyph/1/0/11/13/1, glyph/2/1/10/0/6 ~ glyph/2/1/10/0/6, glyph/3/0/3/11/2 ~ glyph/3/0/3/11/2, glyph/3/0/6/11/1 ~ glyph/3/0/6/11/1
+
+== family tuplet: gathered 20261210-night 12 / 20261213-night 12; matched 12 (0 in another bar); only 20261210-night 0, only 20261213-night 0
+   GATHER     page_mark: 8 of 12 changed
+           1  854 -> 856
+           1  619 -> 624
+           1  2036 -> 2039
+           1  549 -> 550
+           1  623 -> 624
+           1  1809 -> 1818
+   e.g. page_mark: glyph/5/0/8/6/7 ~ glyph/5/0/8/6/7, glyph/6/0/6/7/4 ~ glyph/6/0/6/7/4, glyph/12/1/4/4/7 ~ glyph/12/1/4/4/7, glyph/13/0/3/0/19 ~ glyph/13/0/3/0/19, glyph/13/0/3/5/17 ~ glyph/13/0/3/5/17
+
+== family wedge: gathered 20261210-night 1 / 20261213-night 1; matched 1 (0 in another bar); only 20261210-night 0, only 20261213-night 0
+
+== staves, bars, systems (ADJUDICATE, by key)
+   dynamic_anchor: 14 of 331 changed
+        staff/2/1/0: decided:[{"anchor": "glyph/2/1/0/5/2", "anchor_cell": 5, "carrier": "notehead", "detected_in_cell": 5, "letters": ["<... -> decided:[{"anchor": "glyph/2/1/0/5/2", "anchor_cell": 5, "carrier": "notehead", "detected_in_cell": 5, "letters": ["<...
+        staff/3/0/0: decided:[{"anchor": "glyph/3/0/0/0/15", "anchor_cell": 0, "carrier": "notehead", "detected_in_cell": 0, "letters": ["... -> decided:[{"anchor": "glyph/3/0/0/0/15", "anchor_cell": 0, "carrier": "notehead", "detected_in_cell": 0, "letters": ["...
+        staff/4/1/0: decided:[{"anchor": "glyph/4/1/0/4/8", "anchor_cell": 4, "carrier": "notehead", "detected_in_cell": 4, "letters": ["<... -> decided:[{"anchor": "glyph/4/1/0/4/1", "anchor_cell": 4, "carrier": "notehead", "detected_in_cell": 4, "letters": ["<...
+   event: 160 of 5218 changed
+        cell/1/0/7/1: decided:{"events": [{"glyphs": [1], "kind": "chord", "x": 197.0}]} -> decided:{"events": [{"glyphs": [1, 7], "kind": "chord", "x": 198.75}]}
+        cell/1/0/9/12: none -> decided:{"events": [{"glyphs": [1], "kind": "chord", "x": 120.5}]}
+        cell/1/0/9/13: none -> decided:{"events": [{"glyphs": [3], "kind": "chord", "x": 136.5}]}
+   key_signature: 7 of 331 changed
+        staff/2/1/2: abstained:null -> decided:-1
+        staff/2/1/9: abstained:null -> decided:-3
+        staff/4/1/1: abstained:null -> decided:-3
+   onset_column: 27 of 31 changed
+        system/1/0: decided:{"bars": [{"alone": [654.12, 748.5, 787.31, 836.05, 892.31, 895.6, 903.98], "columns": [{"n_witness": 1, "res... -> decided:{"bars": [{"alone": [654.12, 748.5, 787.31, 836.05, 892.31, 895.6, 903.98], "columns": [{"n_witness": 1, "res...
+        system/2/1: decided:{"bars": [{"alone": [344.12, 388.6, 455.88, 519.27, 550.2, 586.39, 608.32, 625.9], "columns": [{"n_witness": ... -> decided:{"bars": [{"alone": [344.12, 388.6, 455.88, 519.27, 550.2, 586.39, 608.32, 625.9], "columns": [{"n_witness": ...
+        system/3/0: decided:{"bars": [{"alone": [401.2, 496.68, 515.96, 519.62, 523.22, 526.17, 533.48, 536.29, 538.62, 545.19, 558.76, 5... -> decided:{"bars": [{"alone": [401.2, 496.68, 515.96, 519.62, 523.22, 526.17, 533.48, 536.29, 538.62, 543.45, 558.76, 5...
+   page_arc_binding: 16 of 16 changed
+        page/1: decided:{"abstained": 15, "not_witnessed": 0, "runs": 38, "written": 23} -> decided:{"abstained": 12, "not_witnessed": 0, "runs": 38, "written": 26}
+        page/2: decided:{"abstained": 30, "not_witnessed": 0, "runs": 78, "written": 48} -> decided:{"abstained": 27, "not_witnessed": 0, "runs": 78, "written": 51}
+        page/3: decided:{"abstained": 64, "not_witnessed": 0, "runs": 132, "written": 68} -> decided:{"abstained": 52, "not_witnessed": 0, "runs": 131, "written": 79}
+   part_key: 1 of 1 changed
+        document: decided:{"changes": [], "document": [{"fifths": -3, "from": null, "read": 215, "rows": 215, "support": 209, "tally": ... -> decided:{"changes": [], "document": [{"fifths": -3, "from": null, "read": 220, "rows": 220, "support": 215, "tally": ...
+   stem_head_contact: 27 of 5343 changed
+        cell/1/0/9/12: abstained:null -> decided:[]
+        cell/1/0/9/13: abstained:null -> decided:[]
+        cell/2/1/0/10: abstained:null -> decided:[]
+   stroke_owner: 72 of 5343 changed
+        cell/1/0/9/12: decided:{"contested": [], "owned": [3, 10]} -> decided:{"contested": [], "owned": [2, 3, 4, 10]}
+        cell/1/0/9/13: decided:{"contested": [], "owned": [8, 9]} -> decided:{"contested": [], "owned": [5, 7, 8, 9]}
+        cell/2/1/0/10: decided:{"contested": [], "owned": [0, 1, 2, 8, 10, 12, 13, 15, 16, 19, 20, 23, 26, 27, 29, 30, "...+1 more"]} -> decided:{"contested": [], "owned": [0, 1, 2, 4, 8, 10, 12, 13, 15, 16, 19, 20, 23, 26, 27, 29, "...+2 more"]}
+   system_key: 3 of 31 changed
+        system/4/1: decided:{"corroborated": [-3], "tally": {"-3": 2}} -> decided:{"corroborated": [-3], "tally": {"-3": 3}}
+        system/5/0: decided:{"corroborated": [-3], "tally": {"-1": 1, "-3": 2}} -> decided:{"corroborated": [-3], "tally": {"-3": 3}}
+        system/6/1: decided:{"corroborated": [-3], "tally": {"-3": 2}} -> decided:{"corroborated": [-3], "tally": {"-3": 3}}
+   tremolo_binding: 16 of 16 changed
+        page/1: none -> decided:{"bound": 0, "stems": 0}
+        page/2: none -> decided:{"bound": 6, "stems": 6}
+        page/3: none -> decided:{"bound": 8, "stems": 9}
+   voices: 141 of 5343 changed
+        cell/1/0/7/1: decided:{"n_voices": 1, "rests_displaced_by_position": {}, "rests_in_every_voice": [], "voices": [[1]]} -> decided:{"n_voices": 1, "rests_displaced_by_position": {}, "rests_in_every_voice": [], "voices": [[1, 7]]}
+        cell/1/0/9/12: abstained:null -> decided:{"n_voices": 1, "rests_displaced_by_position": {}, "rests_in_every_voice": [], "voices": [[1]]}
+        cell/1/0/9/13: abstained:null -> decided:{"n_voices": 1, "rests_displaced_by_position": {}, "rests_in_every_voice": [], "voices": [[3]]}
+   (bar-level values that NAME glyph indexes (event, voices) change whenever the detector's output order changes; read the glyph lines above for what moved)
+
+== matched glyphs that changed (40 shown of 29551)
+   glyph/1/0/0/12/0 ~ glyph/1/0/0/12/0 (iou 1.0): GATHER mark_group: "mg/1/0/260" -> "mg/1/0/261"
+   glyph/1/0/0/13/0 ~ glyph/1/0/0/13/0 (iou 1.0): GATHER mark_group: "mg/1/0/274" -> "mg/1/0/276"
+   glyph/1/0/0/14/0 ~ glyph/1/0/0/14/0 (iou 1.0): GATHER mark_group: "mg/1/0/293" -> "mg/1/0/295"
+   glyph/1/0/0/15/0 ~ glyph/1/0/0/15/0 (iou 1.0): GATHER mark_group: "mg/1/0/313" -> "mg/1/0/315"
+   glyph/1/0/0/15/1 ~ glyph/1/0/0/15/1 (iou 1.0): GATHER mark_group: "mg/1/0/314" -> "mg/1/0/316"
+   glyph/1/0/1/12/0 ~ glyph/1/0/1/12/0 (iou 1.0): GATHER mark_group: "mg/1/0/259" -> "mg/1/0/260"
+   glyph/1/0/1/13/0 ~ glyph/1/0/1/13/0 (iou 1.0): GATHER mark_group: "mg/1/0/273" -> "mg/1/0/275"
+   glyph/1/0/1/14/0 ~ glyph/1/0/1/14/0 (iou 1.0): GATHER mark_group: "mg/1/0/291" -> "mg/1/0/293"
+   glyph/1/0/1/15/1 ~ glyph/1/0/1/15/1 (iou 1.0): GATHER mark_group: "mg/1/0/307" -> "mg/1/0/309"
+   glyph/1/0/2/12/0 ~ glyph/1/0/2/12/0 (iou 1.0): GATHER mark_group: "mg/1/0/257" -> "mg/1/0/258"
+   glyph/1/0/2/12/1 ~ glyph/1/0/2/12/1 (iou 1.0): GATHER mark_group: "mg/1/0/261" -> "mg/1/0/262"
+   glyph/1/0/2/13/0 ~ glyph/1/0/2/13/0 (iou 1.0): GATHER mark_group: "mg/1/0/271" -> "mg/1/0/273"
+   glyph/1/0/2/14/0 ~ glyph/1/0/2/14/0 (iou 1.0): GATHER mark_group: "mg/1/0/289" -> "mg/1/0/291"
+   glyph/1/0/2/15/0 ~ glyph/1/0/2/15/0 (iou 1.0): GATHER mark_group: "mg/1/0/305" -> "mg/1/0/307"
+   glyph/1/0/2/15/2 ~ glyph/1/0/2/15/2 (iou 1.0): GATHER mark_group: "mg/1/0/308" -> "mg/1/0/310"
+   glyph/1/0/2/15/5 ~ glyph/1/0/2/15/5 (iou 1.0): GATHER mark_group: "mg/1/0/309" -> "mg/1/0/311"
+   glyph/1/0/3/3/0 ~ glyph/1/0/3/3/0 (iou 1.0): GATHER mark_group: "mg/1/0/111" -> "mg/1/0/110"
+   glyph/1/0/3/7/5 ~ glyph/1/0/3/7/5 (iou 1.0): tie_pair: decided:{"start": "glyph/1/0/3/7/3", "stop": "glyph/1/0/3/8/1"} -> decided:{"start": "glyph/1/0/3/7/2", "stop": "glyph/1/0/3/8/1"}
+   glyph/1/0/3/7/6 ~ glyph/1/0/3/7/6 (iou 1.0): tie_pair: decided:{"start": "glyph/1/0/3/7/3", "stop": "glyph/1/0/3/8/1"} -> decided:{"start": "glyph/1/0/3/7/2", "stop": "glyph/1/0/3/8/1"}
+   glyph/1/0/3/12/2 ~ glyph/1/0/3/12/2 (iou 1.0): GATHER mark_group: "mg/1/0/256" -> "mg/1/0/257"
+   glyph/1/0/3/13/0 ~ glyph/1/0/3/13/0 (iou 1.0): GATHER mark_group: "mg/1/0/266" -> "mg/1/0/268"
+   glyph/1/0/3/14/0 ~ glyph/1/0/3/14/0 (iou 1.0): GATHER mark_group: "mg/1/0/283" -> "mg/1/0/285"
+   glyph/1/0/3/15/1 ~ glyph/1/0/3/15/1 (iou 1.0): GATHER mark_group: "mg/1/0/302" -> "mg/1/0/304"
+   glyph/1/0/4/12/0 ~ glyph/1/0/4/12/0 (iou 1.0): GATHER mark_group: "mg/1/0/258" -> "mg/1/0/259"
+   glyph/1/0/4/13/0 ~ glyph/1/0/4/13/0 (iou 1.0): GATHER mark_group: "mg/1/0/269" -> "mg/1/0/271"
+   glyph/1/0/4/14/0 ~ glyph/1/0/4/14/0 (iou 1.0): GATHER mark_group: "mg/1/0/288" -> "mg/1/0/290"
+   glyph/1/0/4/14/1 ~ glyph/1/0/4/14/1 (iou 1.0): GATHER mark_group: "mg/1/0/276" -> "mg/1/0/278"
+   glyph/1/0/4/15/1 ~ glyph/1/0/4/15/1 (iou 1.0): GATHER mark_group: "mg/1/0/311" -> "mg/1/0/313"
+   glyph/1/0/5/12/0 ~ glyph/1/0/5/12/0 (iou 1.0): GATHER mark_group: "mg/1/0/255" -> "mg/1/0/256"
+   glyph/1/0/5/13/0 ~ glyph/1/0/5/13/0 (iou 1.0): GATHER mark_group: "mg/1/0/270" -> "mg/1/0/272"
+   glyph/1/0/5/14/0 ~ glyph/1/0/5/14/0 (iou 1.0): GATHER mark_group: "mg/1/0/286" -> "mg/1/0/288"
+   glyph/1/0/5/15/2 ~ glyph/1/0/5/15/2 (iou 1.0): GATHER mark_group: "mg/1/0/310" -> "mg/1/0/312"
+   glyph/1/0/6/12/0 ~ glyph/1/0/6/12/0 (iou 1.0): GATHER mark_group: "mg/1/0/254" -> "mg/1/0/255"
+   glyph/1/0/6/13/0 ~ glyph/1/0/6/13/0 (iou 1.0): GATHER mark_group: "mg/1/0/268" -> "mg/1/0/270"
+   glyph/1/0/6/14/0 ~ glyph/1/0/6/14/0 (iou 1.0): GATHER mark_group: "mg/1/0/287" -> "mg/1/0/289"
+   glyph/1/0/6/14/1 ~ glyph/1/0/6/14/1 (iou 1.0): GATHER mark_group: "mg/1/0/277" -> "mg/1/0/279"
+   glyph/1/0/6/15/2 ~ glyph/1/0/6/15/2 (iou 1.0): GATHER mark_group: "mg/1/0/306" -> "mg/1/0/308"
+   glyph/1/0/7/1/0 ~ glyph/1/0/7/1/0 (iou 1.0): fermata_owner: decided:"glyph/1/0/7/1/1" -> decided:"glyph/1/0/7/1/7"
+   glyph/1/0/7/1/1 ~ glyph/1/0/7/1/1 (iou 1.0): GATHER stacked_head_fit: none -> [2, 1, 9.0, -0.0]; stem_value: abstained:null -> decided:{"beam_levels": 0, "beats": 2.0, "dots": 0, "head_fill": "h...
+   glyph/1/0/7/1/6 ~ glyph/1/0/7/1/6 (iou 1.0): fermata_owner: decided:"glyph/1/0/7/1/1" -> decided:"glyph/1/0/7/1/7"
+
+30204 differences at GATHER + ADJUDICATE (glyphs in one run only + matched glyphs that changed + structural verdicts that changed).

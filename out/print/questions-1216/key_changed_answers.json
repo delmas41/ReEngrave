@@ -1,0 +1,109 @@
+{
+ "asked": "2026-12-16: the start of each of the 23 staves whose key changed under ROADMAP 2.556 (key_changed_sheet1..3), print only: is any key signature printed after the clef?",
+ "answer_verbatim": "Those all correctly read no key signature",
+ "judged": {
+  "litolff (Beethoven 5, pages 2, 5)": {
+   "staff/2/0/4": {
+    "printed_key": 0,
+    "right": true
+   },
+   "staff/2/1/4": {
+    "printed_key": 0,
+    "right": true
+   },
+   "staff/5/0/4": {
+    "printed_key": 0,
+    "right": true
+   },
+   "staff/5/1/2": {
+    "printed_key": 0,
+    "right": true
+   }
+  },
+  "mozart 40 (Barenreiter, page 7)": {
+   "staff/7/1/3": {
+    "printed_key": 0,
+    "right": true
+   }
+  },
+  "tchaikovsky 4 (Jurgenson, pages 142-144)": {
+   "staff/142/0/4": {
+    "printed_key": 0,
+    "right": true
+   },
+   "staff/142/1/4": {
+    "printed_key": 0,
+    "right": true
+   },
+   "staff/142/1/6": {
+    "printed_key": 0,
+    "right": true
+   },
+   "staff/142/1/7": {
+    "printed_key": 0,
+    "right": true
+   },
+   "staff/142/1/8": {
+    "printed_key": 0,
+    "right": true
+   },
+   "staff/143/0/3": {
+    "printed_key": 0,
+    "right": true
+   },
+   "staff/143/0/4": {
+    "printed_key": 0,
+    "right": true
+   },
+   "staff/143/1/2": {
+    "printed_key": 0,
+    "right": true
+   },
+   "staff/143/1/3": {
+    "printed_key": 0,
+    "right": true
+   },
+   "staff/143/1/4": {
+    "printed_key": 0,
+    "right": true
+   },
+   "staff/144/0/1": {
+    "printed_key": 0,
+    "right": true
+   },
+   "staff/144/0/2": {
+    "printed_key": 0,
+    "right": true
+   },
+   "staff/144/0/3": {
+    "printed_key": 0,
+    "right": true
+   },
+   "staff/144/0/4": {
+    "printed_key": 0,
+    "right": true
+   },
+   "staff/144/1/1": {
+    "printed_key": 0,
+    "right": true
+   },
+   "staff/144/1/2": {
+    "printed_key": 0,
+    "right": true
+   },
+   "staff/144/1/3": {
+    "printed_key": 0,
+    "right": true
+   },
+   "staff/144/1/4": {
+    "printed_key": 0,
+    "right": true
+   }
+  }
+ },
+ "sheets": [
+  "key_changed_sheet1_litolff_mozart.png",
+  "key_changed_sheet2_tchaikovsky.png",
+  "key_changed_sheet3_tchaikovsky.png"
+ ]
+}

@@ -1,0 +1,16 @@
+litolff
+  a n= 176  ink right  152 wrong  24 | box right  137 wrong  39 | ink wrong & box right 0 | ink right & box wrong 15
+  b n= 257  ink right  245 wrong  12 | box right  243 wrong  14 | ink wrong & box right 1 | ink right & box wrong 3
+  c n=  25  ink right   21 wrong   4 | box right   21 wrong   4 | ink wrong & box right 1 | ink right & box wrong 1
+  d n=   5  ink right    5 wrong   0 | box right    5 wrong   0 | ink wrong & box right 0 | ink right & box wrong 0
+  e n=1883  ink right 1746 wrong 125 | box right 1738 wrong 133 | ink wrong & box right 2 | ink right & box wrong 10
+brahms
+  a n=  11  ink right   11 wrong   0 | box right   11 wrong   0 | ink wrong & box right 0 | ink right & box wrong 0
+  b n=   6  ink right    6 wrong   0 | box right    6 wrong   0 | ink wrong & box right 0 | ink right & box wrong 0
+  c n=   1  ink right    1 wrong   0 | box right    1 wrong   0 | ink wrong & box right 0 | ink right & box wrong 0
+  d n=   2  ink right    2 wrong   0 | box right    2 wrong   0 | ink wrong & box right 0 | ink right & box wrong 0
+  e n= 530  ink right  522 wrong   8 | box right  522 wrong   8 | ink wrong & box right 0 | ink right & box wrong 0
+ink wrong, box right: {'plate': 'litolff', 's': 'glyph/4/0/3/6/4', 'sit': 'b', 'ink': 'wrong', 'box': 'right', 'agree': True, 'ink_step': 5, 'box_step': 5}
+ink wrong, box right: {'plate': 'litolff', 's': 'glyph/4/0/4/11/7', 'sit': 'c', 'ink': 'wrong', 'box': 'right', 'agree': False, 'ink_step': 2, 'box_step': 1}
+ink wrong, box right: {'plate': 'litolff', 's': 'glyph/4/1/8/8/10', 'sit': 'e', 'ink': 'wrong', 'box': 'right', 'agree': False, 'ink_step': 1, 'box_step': 2}
+ink wrong, box right: {'plate': 'litolff', 's': 'glyph/10/1/8/1/1', 'sit': 'e', 'ink': 'wrong', 'box': 'right', 'agree': False, 'ink_step': 9, 'box_step': 8}

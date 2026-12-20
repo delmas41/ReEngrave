@@ -1,0 +1,56 @@
+brahms {'NOTE': 11, 'FAR NOTE': 4, 'EDGE': 4, 'BOUND ELSEWHERE': 2, 'WRITTEN WRONG': 14, 'END OPEN': 7, 'KIND WRONG': 3, 'KIND UNREAD': 2}
+== BOUND ELSEWHERE 2
+   p1 tie   tie missing                          HIDDEN       Bassoon bar 14       beat 0 E4                    written None L=bound R=bound; abstained system_edge L=bound R=edge 
+   p1 slur  not written                          MARKED-ARC   Violin bar 12        slur beat 1 -> bar 12 beat 2 written None L=bound R=bound; written None L=bound R=bound 
+== EDGE 4
+   p1 tie   tie missing                          MARKED-ARC   Flute bar 14         beat 2 Db5                   L=bound R=edge 
+   p1 tie   tie missing                          MARKED-ARC   Clarinet bar 14      beat 0 Eb4                   L=bound R=edge 
+   p1 tie   tie missing                          MARKED-ARC   Horn bar 22          beat 0 C5                    L=bound R=edge 
+   p1 tie   tie missing                          MARKED-ARC   Horn bar 22          beat 0 E4                    L=bound R=edge 
+== END OPEN 7
+   p1 tie   wrong kind (slur)                    MARKED-ARC   Viola bar 11         beat 2.5 Ab3                 unread_ink_at_end STACKED
+   p1 tie   wrong kind (slur)                    HIDDEN       Violin bar 16        beat 2.5 C4                  two_columns_at_end STACKED
+   p1 slur  not written (his tie stacked on it)  MARKED-ARC   Flute bar 11         slur beat 0.5 -> bar 11 beat two_columns_at_end STACKED
+   p1 slur  not written (his tie stacked on it)  MARKED-ARC   Flute bar 11         slur beat 0.5 -> bar 11 beat two_columns_at_end STACKED
+   p1 slur  not written                          MARKED-ARC   Violin bar 22        slur beat 0 -> bar 22 beat 2 end_far_beyond_head 
+   p1 slur  not written                          MARKED-ARC   Violin bar 8         slur beat 0 -> bar 8 beat 1. two_columns_at_end 
+   p1 slur  not written (his tie stacked on it)  MARKED-ARC   Viola bar 17         slur beat 2.5 -> bar 18 beat two_columns_at_end STACKED
+== FAR NOTE 4
+   p1 tie   tie missing                          MARKED-ARC   Flute bar 11         beat 0.5 Ab5                 run written tie, not in the file STACKED
+   p1 slur  not written (his tie stacked on it)  MARKED-ARC   Flute bar 11         slur beat 2.5 -> bar 12 beat run written slur, not in the file STACKED
+   p1 slur  not written (his tie stacked on it)  MARKED-OTHER Flute bar 12         slur beat 1 -> bar 12 beat 2 run written slur, not in the file STACKED
+   p1 slur  not written (his tie stacked on it)  MARKED-ARC   Bassoon bar 11       slur beat 0.5 -> bar 11 beat run written slur, not in the file STACKED
+== KIND UNREAD 2
+   p1 slur  not written (his tie stacked on it)  MARKED-ARC   Violin bar 18        slur beat 1 -> bar 18 beat 2 step_between STACKED
+   p1 slur  not written (his tie stacked on it)  MARKED-ARC   Viola bar 16         slur beat 1 -> bar 16 beat 2 step_between STACKED
+== KIND WRONG 3
+   p1 slur  not written (his tie stacked on it)  MARKED-ARC   Bassoon bar 11       slur beat 2.5 -> bar 12 beat run written tie STACKED
+   p1 slur  not written (his tie stacked on it)  MARKED-ARC   Bassoon bar 11       slur beat 2.5 -> bar 12 beat run written tie STACKED
+   p1 slur  not written (his tie stacked on it)  HIDDEN       Violin bar 12        slur beat 1 -> bar 12 beat 2 run written tie STACKED
+== NOTE 11
+   p1 tie   note lost                            MARKED-ARC   Flute bar 9          beat 2 B5                    rest or value 
+   p1 tie   note lost                            MARKED-ARC   Oboe bar 9           beat 2 B4                    note written as a rest 
+   p1 tie   note lost                            MARKED-ARC   Clarinet bar 10      beat 0 Bb4                   note written as a rest 
+   p1 tie   note lost                            MARKED-ARC   Clarinet bar 10      beat 0.5 G4                  note written as a rest 
+   p1 tie   note lost                            MARKED-ARC   Clarinet bar 10      beat 1.5 G4                  note written as a rest 
+   p1 tie   note lost                            MARKED-ARC   Bassoon bar 12       beat 1 B3                    note missing alone 
+   p1 tie   note lost                            MARKED-ARC   Bassoon bar 12       beat 1 F3                    note missing alone 
+   p1 tie   note lost                            MARKED-ARC   Horn bar 8           beat 0 C4                    note two or more steps off CHORD
+   p1 tie   note lost                            MARKED-ARC   Horn bar 8           beat 2.5 C5                  rest or value 
+   p1 tie   note lost                            MARKED-ARC   Horn bar 8           beat 2.5 C4                  note missing alone 
+   p1 tie   note lost                            MARKED-ARC   Violin bar 12        beat 1 F4                    note missing alone 
+== WRITTEN WRONG 14
+   p1 tie   extra                                BLUE         Horn bar 8           beat 3 C5                    tie's own 
+   p1 slur  extra                                HIDDEN       Flute bar 18         extra slur beat 1.5 -> bar 1 slur's own 
+   p1 slur  wrong notes                          HIDDEN       Oboe bar 8           slur beat 0 -> bar 8 beat 4  slur's own CHORD
+   p1 slur  extra                                HIDDEN       Oboe bar 8           extra slur beat 0 -> bar 8 b slur's own CHORD
+   p1 slur  extra                                HIDDEN       Oboe bar 8           extra slur beat 2.5 -> bar 8 slur's own CHORD
+   p1 slur  extra                                MARKED-ARC   Clarinet bar 10      extra slur beat 3.5 -> bar 1 note written as a rest 
+   p1 slur  wrong notes                          MARKED-ARC   Bassoon bar 12       slur beat 1 -> bar 12 beat 2 note missing alone 
+   p1 slur  wrong notes                          MARKED-ARC   Bassoon bar 12       slur beat 1 -> bar 12 beat 2 note missing alone 
+   p1 slur  wrong notes                          HIDDEN       Bassoon bar 18       slur beat 2.5 -> bar 20 beat slur's own STACKED
+   p1 slur  wrong notes                          MARKED-ARC   Horn bar 8           slur beat 2.5 -> bar 8 beat  note missing alone 
+   p1 slur  wrong notes                          MARKED-ARC   Violin bar 8         slur beat 0.25 -> bar 8 beat slur's own 
+   p1 slur  extra                                HIDDEN       Violin bar 18        extra slur beat 1 -> bar 18  slur's own 
+   p1 slur  wrong notes                          MARKED-ARC   Viola bar 18         slur beat 1 -> bar 18 beat 2 slur's own 
+   p1 slur  extra                                HIDDEN       Viola bar 8          extra slur beat 0 -> bar 8 b slur's own CHORD

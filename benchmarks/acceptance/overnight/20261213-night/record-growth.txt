@@ -1,0 +1,40 @@
+== beethoven5-litolff
+file size MB: BASE 782  TAG 787   (x1.01)
+  observations  rows   632390 ->   634446   ~MB    298 ->    299
+  abstentions   rows    77994 ->    78631   ~MB     26 ->     27
+  verdicts      rows   207359 ->   208705   ~MB    485 ->    489
+biggest growth by ~bytes (array / quantity: rows, ~MB):
+  verdicts      tremolo_binding                    rows        0 ->       16   ~MB    0.0 ->    1.5
+  verdicts      notehead_is_not_a_notehead         rows    12039 ->    12192   ~MB   58.2 ->   59.2
+  verdicts      duration                           rows    16698 ->    16849   ~MB   51.4 ->   52.1
+  verdicts      arc_kind                           rows     3514 ->     3514   ~MB   54.0 ->   54.6
+  verdicts      stem_direction                     rows    12039 ->    12192   ~MB   13.6 ->   13.9
+  verdicts      stem_value                         rows    12039 ->    12192   ~MB    9.8 ->   10.0
+  verdicts      head_stem                          rows    12039 ->    12192   ~MB   10.4 ->   10.5
+  observations  glyph_box                          rows    38775 ->    38928   ~MB   14.7 ->   14.8
+  verdicts      glyph_owner                        rows    10145 ->    10181   ~MB   26.8 ->   26.9
+  observations  notehead_ink                       rows    12039 ->    12191   ~MB    7.8 ->    7.9
+  verdicts      notehead_is_a_whole_rest           rows    12039 ->    12192   ~MB    8.1 ->    8.2
+  observations  glyph_strokes                      rows    38775 ->    38928   ~MB   16.5 ->   16.6
+  verdicts      stroke_owner                       rows     5343 ->     5343   ~MB   66.0 ->   66.1
+  observations  beam_ink_at_stem                   rows    28269 ->    28269   ~MB   22.0 ->   22.0
+== brahms1-breitkopf
+file size MB: BASE 2416  TAG 2422   (x1.00)
+  observations  rows  1518835 ->  1518711   ~MB    721 ->    721
+  abstentions   rows   165733 ->   165687   ~MB     57 ->     57
+  verdicts      rows   480330 ->   480214   ~MB   1729 ->   1735
+biggest growth by ~bytes (array / quantity: rows, ~MB):
+  verdicts      tremolo_binding                    rows        0 ->       27   ~MB    0.0 ->    5.3
+  verdicts      duration                           rows    35275 ->    35210   ~MB  220.5 ->  221.1
+  verdicts      arc_owner                          rows    16697 ->    16698   ~MB  372.2 ->  372.4
+  verdicts      arc_kind                           rows    16741 ->    16743   ~MB  194.8 ->  194.9
+  verdicts      glyph_owner                        rows    36316 ->    36319   ~MB  190.5 ->  190.5
+  verdicts      stem_direction                     rows    24454 ->    24460   ~MB   37.3 ->   37.3
+  observations  beam_ink_at_stem                   rows    48255 ->    48224   ~MB   36.9 ->   36.9
+  verdicts      dynamic                            rows     6699 ->     6685   ~MB   10.2 ->   10.2
+  observations  glyph_strokes                      rows   102494 ->   102511   ~MB   43.2 ->   43.2
+  observations  glyph_box                          rows   102494 ->   102511   ~MB   39.2 ->   39.2
+  verdicts      direction                          rows     6699 ->     6685   ~MB    7.6 ->    7.6
+  verdicts      notehead_is_a_whole_rest           rows    24454 ->    24460   ~MB   17.1 ->   17.1
+  observations  system_arc                         rows     4666 ->     4667   ~MB   28.0 ->   28.0
+  abstentions   page_mark_owner                    rows    20744 ->    20763   ~MB    8.6 ->    8.6

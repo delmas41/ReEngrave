@@ -1,0 +1,16 @@
+judged answers against the written file /private/tmp/claude-501/s/939606582134/scratchpad/read2593r5b/on/brahms.on.musicxml (doc=brahms)
+kind                           right       wrong not written      marked    no place
+written value                     10           0          10           6         153
+rest                               2           0           0           0          38
+not a note                         2           0           0           0          75
+arc kind (tie / slur)              0           0           2           0          12
+TOTAL                             14           0          12           6         278
+marked: blue, would be right: 6
+  no place (77): the box is a tile window, not the mark's own box
+  no place (63): no page box in the gallery (the old key alone is one gather's detector order)
+  no place (22): no glyph or cell subject in the gallery
+  no place (19): several values in one answer: not one note's value
+  no place (11): the file holds no note of page 14
+  no place (10): the file holds no note of page 19
+  no place (10): a bar-level answer about a note's value
+answers of kinds a file cannot show (not in the table): other 81

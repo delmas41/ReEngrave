@@ -1,0 +1,293 @@
+brahms p1 tie   note lost              MARKED-ARC   Flute bar 9          beat 2 B5                      loss=rest or value
+    note: NOT WRITTEN at 2.0
+    run in the bar  obs:098086 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098096 written   why=None                               kind=tie L=bound R=bound
+    boxes in bar: slur:tie, slur:tie, slur:tie, tie:tie, slur:tie
+brahms p1 tie   tie missing            MARKED-ARC   Flute bar 11         beat 0.5 Ab5                   loss=tie's own
+    note: glyph/1/0/0/3/10 Ab5 tie=[] slur=[] 
+    run at the note obs:098134 written   why=None                               kind=tie L=bound R=bound
+    run at the note obs:098140 abstained why=end_unbound                        kind=None L=bound(at_its_stem,by_ink) R=unbound:two_columns_at_end
+    run in the bar  obs:098141 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098143 abstained why=end_unbound                        kind=None L=bound R=unbound:two_columns_at_end
+    boxes in bar: slur:tie, slur:tie, slur:slur, tie:tie, slur:slur, slur:slur, tie(untraced):tie, slur:tie, tie:tie, slur:tie, tie:tie, tie(untraced):tie, slur:tie
+brahms p1 tie   tie missing            MARKED-ARC   Flute bar 14         beat 2 Db5                     loss=tie's own
+    note: glyph/1/0/0/6/5 Db5 tie=[] slur=[] 
+    run at the note obs:098213 abstained why=system_edge                        kind=None L=bound R=edge
+    run in the bar  obs:098204 written   why=None                               kind=tie L=bound R=bound
+    boxes in bar: slur:tie, slur:tie, slur:slur
+brahms p1 tie   note lost              MARKED-ARC   Oboe bar 9           beat 2 B4                      loss=note written as a rest
+    note: NOT WRITTEN at 2.0
+    run in the bar  obs:098007 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098085 written   why=None                               kind=tie L=bound R=bound
+    boxes in bar: slur:tie, tie:tie
+brahms p1 tie   note lost              MARKED-ARC   Clarinet bar 10      beat 0 Bb4                     loss=note written as a rest
+    note: NOT WRITTEN at 0.0
+    run in the bar  obs:098117 abstained why=end_unbound                        kind=None L=unbound:continues_in_another_curve R=bound
+    run in the bar  obs:098119 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098120 written   why=None                               kind=tie L=bound R=bound
+    boxes in bar: slur:tie, tie(untraced):tie, tie(untraced):tie, tie:slur, tie:slur, tie:slur, slur:slur, tie:slur
+brahms p1 tie   note lost              MARKED-ARC   Clarinet bar 10      beat 0.5 G4                    loss=note written as a rest
+    note: glyph/1/0/2/2/10 Bb4 tie=['stop'] slur=[] 
+    run in the bar  obs:098117 abstained why=end_unbound                        kind=None L=unbound:continues_in_another_curve R=bound
+    run in the bar  obs:098119 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098120 written   why=None                               kind=tie L=bound R=bound
+    boxes in bar: slur:tie, tie(untraced):tie, tie(untraced):tie, tie:slur, tie:slur, tie:slur, slur:slur, tie:slur
+brahms p1 tie   note lost              MARKED-ARC   Clarinet bar 10      beat 1.5 G4                    loss=note written as a rest
+    note: NOT WRITTEN at 1.5
+    run in the bar  obs:098117 abstained why=end_unbound                        kind=None L=unbound:continues_in_another_curve R=bound
+    run in the bar  obs:098119 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098120 written   why=None                               kind=tie L=bound R=bound
+    boxes in bar: slur:tie, tie(untraced):tie, tie(untraced):tie, tie:slur, tie:slur, tie:slur, slur:slur, tie:slur
+brahms p1 tie   tie missing            MARKED-ARC   Clarinet bar 14      beat 0 Eb4                     loss=tie's own
+    note: glyph/1/0/2/6/20 Eb4 tie=['stop'] slur=[] 
+    run at the note obs:098212 abstained why=system_edge                        kind=None L=bound R=edge
+    run in the bar  obs:098209 abstained why=system_edge                        kind=None L=unbound:head_on_the_arcs_far_side R=edge
+    run in the bar  obs:098215 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098216 abstained why=system_edge                        kind=None L=bound R=edge
+    boxes in bar: slur:slur, slur:slur, slur:tie, slur:slur, slur:slur, slur:tie, slur:tie, tie(untraced):tie, tie(untraced):tie, slur:tie, tie:tie
+brahms p1 tie   note lost              MARKED-ARC   Bassoon bar 12       beat 1 B3                      loss=note missing alone
+    note: NOT WRITTEN at 1.0
+    run in the bar  obs:098168 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098170 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098177 written   why=None                               kind=slur L=bound R=bound(by_ink)
+    run in the bar  obs:098179 written   why=None                               kind=slur L=bound R=bound(at_its_stem,by_ink)
+    boxes in bar: slur:slur, slur:tie, tie:tie, slur:tie, tie:tie, tie:tie, slur:tie
+brahms p1 tie   note lost              MARKED-ARC   Bassoon bar 12       beat 1 F3                      loss=note missing alone
+    note: NOT WRITTEN at 1.0
+    run in the bar  obs:098168 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098170 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098177 written   why=None                               kind=slur L=bound R=bound(by_ink)
+    run in the bar  obs:098179 written   why=None                               kind=slur L=bound R=bound(at_its_stem,by_ink)
+    boxes in bar: slur:slur, slur:tie, tie:tie, slur:tie, tie:tie, tie:tie, slur:tie
+brahms p1 tie   tie missing            HIDDEN       Bassoon bar 14       beat 0 E4                      loss=tie's own
+    note: glyph/1/0/3/6/12 E4 tie=['stop'] slur=[] 
+    run in the bar  obs:098203 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098214 abstained why=system_edge                        kind=None L=bound R=edge
+    boxes in bar: slur:slur, tie:tie, tie:tie, tie:tie, tie:tie, tie(untraced):tie, tie(untraced):tie, tie:tie, slur:tie, slur:slur
+brahms p1 tie   note lost              MARKED-ARC   Horn bar 8           beat 0 C4                      loss=note two or more steps off
+    note: glyph/1/0/5/0/32 D5 tie=[] slur=[] 
+    run in the bar  obs:098015 abstained why=end_unbound                        kind=None L=unbound:one_head_both_ends R=unbound:one_head_both_ends
+    run in the bar  obs:098041 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098042 written   why=None                               kind=tie L=bound R=bound
+    boxes in bar: tie:tie, tie:tie, slur:tie, tie:tie, tie:tie, tie(untraced):tie
+brahms p1 tie   note lost              MARKED-ARC   Horn bar 8           beat 2.5 C5                    loss=rest or value
+    note: NOT WRITTEN at 2.5
+    run in the bar  obs:098052 abstained why=end_unbound                        kind=None L=unbound:two_columns_at_end R=bound
+    run in the bar  obs:098065 written   why=None                               kind=slur L=bound(by_ink) R=bound
+    run x in the bar obs:098040 abstained why=system_edge                        kind=None L=edge R=unbound:continues_in_another_curve
+    boxes in bar: tie:tie, tie:tie, tie:tie, tie(untraced):tie, tie(untraced):tie, tie:tie
+brahms p1 tie   extra                  BLUE         Horn bar 8           beat 3 C5                      loss=tie's own
+    note: glyph/1/0/6/0/3 C5 tie=['start'] slur=['start'] #1F6FEB
+    run at the note obs:098052 abstained why=end_unbound                        kind=None L=unbound:two_columns_at_end R=bound
+    run at the note obs:098065 written   why=None                               kind=slur L=bound(by_ink) R=bound
+    run x in the bar obs:098040 abstained why=system_edge                        kind=None L=edge R=unbound:continues_in_another_curve
+    boxes in bar: tie:tie, tie:tie, tie:tie, tie(untraced):tie, tie(untraced):tie, tie:tie
+brahms p1 tie   note lost              MARKED-ARC   Horn bar 8           beat 2.5 C4                    loss=note missing alone
+    note: NOT WRITTEN at 2.5
+    run in the bar  obs:098052 abstained why=end_unbound                        kind=None L=unbound:two_columns_at_end R=bound
+    run in the bar  obs:098065 written   why=None                               kind=slur L=bound(by_ink) R=bound
+    run x in the bar obs:098040 abstained why=system_edge                        kind=None L=edge R=unbound:continues_in_another_curve
+    boxes in bar: tie:tie, tie:tie, tie:tie, tie(untraced):tie, tie(untraced):tie, tie:tie
+brahms p1 tie   note lost              MARKED-ARC   Violin bar 12        beat 1 F4                      loss=note missing alone
+    note: NOT WRITTEN at 1.0
+    run in the bar  obs:098171 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098180 written   why=None                               kind=slur L=bound R=bound
+    boxes in bar: tie:tie, tie(untraced):tie, tie:tie, slur:slur, slur:slur
+brahms p1 tie   wrong kind (slur)      MARKED-ARC   Viola bar 11         beat 2.5 Ab3                   loss=tie's own
+    note: glyph/1/0/11/3/4 Ab3 tie=[] slur=['start'] 
+    run at the note obs:098158 abstained why=end_unbound                        kind=None L=unbound:unread_ink_at_end R=bound
+    run at the note obs:098163 written   why=None                               kind=slur L=bound(at_its_stem,by_ink) R=bound
+    run in the bar  obs:098003 abstained why=end_unbound                        kind=None L=unbound:two_columns_at_end R=bound
+    run in the bar  obs:098137 written   why=None                               kind=tie L=bound R=bound
+    boxes in bar: tie:tie, tie(untraced):tie, tie:tie, slur:slur
+brahms p1 tie   tie missing            MARKED-ARC   Horn bar 22          beat 0 C5                      loss=tie's own
+    note: glyph/1/1/6/7/3 C5 tie=[] slur=[] 
+    run at the note obs:098218 abstained why=system_edge                        kind=None L=bound R=edge
+    run in the bar  obs:098217 abstained why=system_edge                        kind=None L=bound R=edge
+    boxes in bar: slur:slur, tie:tie, tie(untraced):tie, tie(untraced):tie, tie(untraced):tie, tie(untraced):tie, slur:slur, slur:tie
+brahms p1 tie   tie missing            MARKED-ARC   Horn bar 22          beat 0 E4                      loss=tie's own
+    note: glyph/1/1/6/7/2 E4 tie=['stop'] slur=[] 
+    run at the note obs:098217 abstained why=system_edge                        kind=None L=bound R=edge
+    run in the bar  obs:098218 abstained why=system_edge                        kind=None L=bound R=edge
+    boxes in bar: slur:slur, tie:tie, tie(untraced):tie, tie(untraced):tie, tie(untraced):tie, tie(untraced):tie, slur:slur, slur:tie
+brahms p1 tie   wrong kind (slur)      HIDDEN       Violin bar 16        beat 2.5 C4                    loss=tie's own
+    note: glyph/1/1/9/1/5 C4 tie=[] slur=['start'] 
+    run at the note obs:098087 abstained why=end_unbound                        kind=None L=bound R=unbound:two_columns_at_end
+    run at the note obs:098091 written   why=None                               kind=slur L=bound R=bound
+    run in the bar  obs:098058 abstained why=end_unbound                        kind=None L=unbound:end_far_beyond_head R=unbound:end_far_beyond_head
+    run in the bar  obs:098074 written   why=None                               kind=tie L=bound R=bound
+    boxes in bar: tie:tie, slur:slur, slur:slur, tie:tie, tie:tie, tie(untraced):tie, slur:tie, slur:slur, slur:slur
+brahms p1 slur  not written (his tie s MARKED-ARC   Flute bar 11         slur beat 0.5 -> bar 11 beat 2 loss=slur's own
+    note: glyph/1/0/0/3/19 Cb6 tie=['start'] slur=[] 
+    run at the note obs:098141 written   why=None                               kind=tie L=bound R=bound
+    run at the note obs:098143 abstained why=end_unbound                        kind=None L=bound R=unbound:two_columns_at_end
+    run in the bar  obs:098134 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098140 abstained why=end_unbound                        kind=None L=bound(at_its_stem,by_ink) R=unbound:two_columns_at_end
+    boxes in bar: slur:tie, slur:tie, slur:slur, tie:tie, slur:slur, slur:slur, tie(untraced):tie, slur:tie, tie:tie, slur:tie, tie:tie, tie(untraced):tie, slur:tie
+brahms p1 slur  not written (his tie s MARKED-ARC   Flute bar 11         slur beat 0.5 -> bar 11 beat 2 loss=slur's own
+    note: glyph/1/0/0/3/19 Cb6 tie=['start'] slur=[] 
+    run at the note obs:098141 written   why=None                               kind=tie L=bound R=bound
+    run at the note obs:098143 abstained why=end_unbound                        kind=None L=bound R=unbound:two_columns_at_end
+    run in the bar  obs:098134 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098140 abstained why=end_unbound                        kind=None L=bound(at_its_stem,by_ink) R=unbound:two_columns_at_end
+    boxes in bar: slur:tie, slur:tie, slur:slur, tie:tie, slur:slur, slur:slur, tie(untraced):tie, slur:tie, tie:tie, slur:tie, tie:tie, tie(untraced):tie, slur:tie
+brahms p1 slur  not written (his tie s MARKED-ARC   Flute bar 11         slur beat 2.5 -> bar 12 beat 0 loss=slur's own
+    note: glyph/1/0/0/3/16 Ab5 tie=['start'] slur=['start'] 
+    run at the note obs:098155 written   why=None                               kind=tie L=bound R=bound
+    run at the note obs:098161 written   why=None                               kind=slur L=bound(by_ink) R=bound
+    run in the bar  obs:098134 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098140 abstained why=end_unbound                        kind=None L=bound(at_its_stem,by_ink) R=unbound:two_columns_at_end
+    boxes in bar: slur:tie, slur:tie, slur:slur, tie:tie, slur:slur, slur:slur, tie(untraced):tie, slur:tie, tie:tie, slur:tie, tie:tie, tie(untraced):tie, slur:tie
+brahms p1 slur  not written (his tie s MARKED-OTHER Flute bar 12         slur beat 1 -> bar 12 beat 2.5 loss=slur's own
+    note: glyph/1/0/0/4/20 Ab5 tie=['start'] slur=['start'] 
+    run at the note obs:098172 abstained why=end_unbound                        kind=None L=unbound:unread_ink_at_end R=bound
+    run at the note obs:098173 written   why=None                               kind=tie L=bound R=bound
+    run at the note obs:098176 written   why=None                               kind=slur L=bound R=bound(by_ink)
+    run in the bar  obs:098178 written   why=None                               kind=slur L=bound R=bound(at_its_stem,by_ink)
+    boxes in bar: slur:slur, slur:tie, slur:tie, slur:slur, tie:tie, tie:tie
+brahms p1 slur  extra                  HIDDEN       Flute bar 18         extra slur beat 1.5 -> bar 18  loss=slur's own
+    note: glyph/1/1/0/3/5 Ab5 tie=['stop'] slur=['start'] #1F6FEB
+    run at the note obs:098127 written   why=None                               kind=slur L=bound(by_ink) R=bound(by_ink)
+    run in the bar  obs:098124 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098128 written   why=None                               kind=slur L=bound R=bound
+    run in the bar  obs:098149 written   why=None                               kind=tie L=bound R=bound
+    boxes in bar: slur:slur, slur:tie, tie:tie, slur:slur, tie:tie, slur:tie, tie(untraced):slur
+brahms p1 slur  wrong notes            HIDDEN       Oboe bar 8           slur beat 0 -> bar 8 beat 4    loss=slur's own
+    note: glyph/1/0/1/0/11 G5 tie=[] slur=['start', 'start'] 
+    run at the note obs:098036 abstained why=end_unbound                        kind=None L=bound R=unbound:continues_in_another_curve
+    run in the bar  obs:098006 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098023 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098048 written   why=None                               kind=tie L=bound R=bound
+    boxes in bar: tie:tie, tie:tie, slur:slur, tie:tie, slur:slur, tie(untraced):tie, tie:tie, tie:tie
+brahms p1 slur  extra                  HIDDEN       Oboe bar 8           extra slur beat 0 -> bar 8 bea loss=slur's own
+    note: glyph/1/0/1/0/11 G5 tie=[] slur=['start', 'start'] 
+    run at the note obs:098036 abstained why=end_unbound                        kind=None L=bound R=unbound:continues_in_another_curve
+    run in the bar  obs:098006 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098023 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098048 written   why=None                               kind=tie L=bound R=bound
+    boxes in bar: tie:tie, tie:tie, slur:slur, tie:tie, slur:slur, tie(untraced):tie, tie:tie, tie:tie
+brahms p1 slur  extra                  HIDDEN       Oboe bar 8           extra slur beat 2.5 -> bar 8 b loss=slur's own
+    note: glyph/1/0/1/0/15 C6 tie=['start'] slur=['stop', 'start'] 
+    run at the note obs:098048 written   why=None                               kind=tie L=bound R=bound
+    run at the note obs:098060 abstained why=end_unbound                        kind=None L=unbound:continues_in_another_curve R=bound
+    run in the bar  obs:098006 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098023 written   why=None                               kind=tie L=bound R=bound
+    boxes in bar: tie:tie, tie:tie, slur:slur, tie:tie, slur:slur, tie(untraced):tie, tie:tie, tie:tie
+brahms p1 slur  extra                  MARKED-ARC   Clarinet bar 10      extra slur beat 3.5 -> bar 11  loss=note written as a rest
+    note: glyph/1/0/2/2/4 G4 tie=['start'] slur=['start'] 
+    run at the note obs:098117 abstained why=end_unbound                        kind=None L=unbound:continues_in_another_curve R=bound
+    run at the note obs:098119 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098120 written   why=None                               kind=tie L=bound R=bound
+    boxes in bar: slur:tie, tie(untraced):tie, tie(untraced):tie, tie:slur, tie:slur, tie:slur, slur:slur, tie:slur
+brahms p1 slur  not written (his tie s MARKED-ARC   Bassoon bar 11       slur beat 0.5 -> bar 11 beat 2 loss=slur's own
+    note: glyph/1/0/3/3/6 Cb4 tie=['start'] slur=['start'] 
+    run at the note obs:098139 written   why=None                               kind=tie L=bound R=bound
+    run at the note obs:098145 written   why=None                               kind=slur L=bound R=bound(at_its_stem,by_ink)
+    run in the bar  obs:098002 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098135 written   why=None                               kind=tie L=bound R=bound
+    boxes in bar: slur:slur, tie:tie, tie:tie, tie:tie, tie:tie, tie(untraced):tie, tie(untraced):tie, tie(untraced):tie, tie:tie, tie(untraced):tie, slur:tie, slur:tie, tie:tie, slur:tie
+brahms p1 slur  not written (his tie s MARKED-ARC   Bassoon bar 11       slur beat 2.5 -> bar 12 beat 0 loss=note two or more steps off
+    note: glyph/1/0/3/3/15 Cb4 tie=['start'] slur=[] 
+    run at the note obs:098160 written   why=None                               kind=tie L=bound R=bound
+    run at the note obs:098166 written   why=None                               kind=tie L=bound(at_its_stem,by_ink) R=bound
+    run in the bar  obs:098002 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098135 written   why=None                               kind=tie L=bound R=bound
+    boxes in bar: slur:slur, tie:tie, tie:tie, tie:tie, tie:tie, tie(untraced):tie, tie(untraced):tie, tie(untraced):tie, tie:tie, tie(untraced):tie, slur:tie, slur:tie, tie:tie, slur:tie
+brahms p1 slur  not written (his tie s MARKED-ARC   Bassoon bar 11       slur beat 2.5 -> bar 12 beat 0 loss=note two or more steps off
+    note: glyph/1/0/3/3/15 Cb4 tie=['start'] slur=[] 
+    run at the note obs:098160 written   why=None                               kind=tie L=bound R=bound
+    run at the note obs:098166 written   why=None                               kind=tie L=bound(at_its_stem,by_ink) R=bound
+    run in the bar  obs:098002 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098135 written   why=None                               kind=tie L=bound R=bound
+    boxes in bar: slur:slur, tie:tie, tie:tie, tie:tie, tie:tie, tie(untraced):tie, tie(untraced):tie, tie(untraced):tie, tie:tie, tie(untraced):tie, slur:tie, slur:tie, tie:tie, slur:tie
+brahms p1 slur  wrong notes            MARKED-ARC   Bassoon bar 12       slur beat 1 -> bar 12 beat 2.5 loss=note missing alone
+    note: NOT WRITTEN at 1.0
+    run in the bar  obs:098168 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098170 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098177 written   why=None                               kind=slur L=bound R=bound(by_ink)
+    run in the bar  obs:098179 written   why=None                               kind=slur L=bound R=bound(at_its_stem,by_ink)
+    boxes in bar: slur:slur, slur:tie, tie:tie, slur:tie, tie:tie, tie:tie, slur:tie
+brahms p1 slur  wrong notes            MARKED-ARC   Bassoon bar 12       slur beat 1 -> bar 12 beat 2.5 loss=note missing alone
+    note: NOT WRITTEN at 1.0
+    run in the bar  obs:098168 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098170 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098177 written   why=None                               kind=slur L=bound R=bound(by_ink)
+    run in the bar  obs:098179 written   why=None                               kind=slur L=bound R=bound(at_its_stem,by_ink)
+    boxes in bar: slur:slur, slur:tie, tie:tie, slur:tie, tie:tie, tie:tie, slur:tie
+brahms p1 slur  wrong notes            HIDDEN       Bassoon bar 18       slur beat 2.5 -> bar 20 beat 2 loss=slur's own
+    note: glyph/1/1/3/3/2 Ab4 tie=['start'] slur=['start'] 
+    run at the note obs:098150 written   why=None                               kind=tie L=bound R=bound
+    run at the note obs:098189 written   why=None                               kind=slur L=bound R=bound
+    run in the bar  obs:098126 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098130 written   why=None                               kind=slur L=bound R=bound
+    boxes in bar: slur:slur, tie:tie, slur:tie, slur:tie, tie:tie, tie(untraced):tie, slur:slur
+brahms p1 slur  wrong notes            MARKED-ARC   Horn bar 8           slur beat 2.5 -> bar 8 beat 4  loss=note missing alone
+    note: NOT WRITTEN at 2.5
+    run in the bar  obs:098052 abstained why=end_unbound                        kind=None L=unbound:two_columns_at_end R=bound
+    run in the bar  obs:098065 written   why=None                               kind=slur L=bound(by_ink) R=bound
+    run x in the bar obs:098040 abstained why=system_edge                        kind=None L=edge R=unbound:continues_in_another_curve
+    boxes in bar: tie:tie, tie:tie, tie:tie, tie(untraced):tie, tie(untraced):tie, tie:tie
+brahms p1 slur  wrong notes            MARKED-ARC   Violin bar 8         slur beat 0.25 -> bar 8 beat 1 loss=slur's own
+    note: glyph/1/0/9/0/11 Ab5 tie=[] slur=[] #1F6FEB
+    run in the bar  obs:098020 written   why=None                               kind=slur L=bound R=bound
+    run in the bar  obs:098067 written   why=None                               kind=slur L=bound R=bound(at_its_stem,by_ink)
+    run x in the bar obs:098012 abstained why=system_edge                        kind=None L=edge R=bound
+    boxes in bar: tie:slur, tie:tie, slur:slur, tie(untraced):tie
+brahms p1 slur  not written (his tie s HIDDEN       Violin bar 12        slur beat 1 -> bar 12 beat 2.5 loss=slur's own
+    note: glyph/1/0/9/4/8 B4 tie=['start'] slur=[] 
+    run at the note obs:098174 written   why=None                               kind=tie L=bound R=bound
+    boxes in bar: tie:tie, tie:tie, slur:slur
+brahms p1 slur  not written (his tie s MARKED-ARC   Violin bar 18        slur beat 1 -> bar 18 beat 2   loss=slur's own
+    note: glyph/1/1/8/3/4 Ab4 tie=['start'] slur=[] 
+    run at the note obs:098123 written   why=None                               kind=tie L=bound R=bound
+    run at the note obs:098129 abstained why=step_between                       kind=None KIND_UNREAD L=bound R=bound
+    run in the bar  obs:098152 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098184 written   why=None                               kind=slur L=bound R=bound(at_its_stem,by_ink)
+    boxes in bar: tie:tie, tie:tie, tie:tie, tie(untraced):tie, tie:tie, tie(untraced):tie, tie:tie
+brahms p1 slur  not written            MARKED-ARC   Violin bar 22        slur beat 0 -> bar 22 beat 2.5 loss=slur's own
+    note: glyph/1/1/8/7/2 Eb4 tie=[] slur=[] 
+    run at the note obs:098206 abstained why=end_unbound                        kind=None L=unbound:end_far_beyond_head R=bound
+    boxes in bar: slur:slur
+brahms p1 slur  not written            MARKED-ARC   Violin bar 8         slur beat 0 -> bar 8 beat 1.25 loss=slur's own
+    note: glyph/1/0/10/0/7 Bb4 tie=['stop'] slur=[] 
+    run at the note obs:098022 abstained why=end_unbound                        kind=None L=unbound:two_columns_at_end R=bound
+    run in the bar  obs:098070 abstained why=end_unbound                        kind=None L=bound R=unbound:unread_ink_at_end
+    run x in the bar obs:098013 abstained why=system_edge                        kind=None L=edge R=bound
+    boxes in bar: tie:tie, slur:tie, tie:tie, slur(untraced):slur, slur:slur, tie(untraced):tie
+brahms p1 slur  not written            MARKED-ARC   Violin bar 12        slur beat 1 -> bar 12 beat 2.5 loss=note missing alone
+    note: NOT WRITTEN at 1.0
+    run in the bar  obs:098171 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098180 written   why=None                               kind=slur L=bound R=bound
+    boxes in bar: tie:tie, tie(untraced):tie, tie:tie, slur:slur, slur:slur
+brahms p1 slur  extra                  HIDDEN       Violin bar 18        extra slur beat 1 -> bar 18 be loss=slur's own
+    note: glyph/1/1/9/3/9 Eb4 tie=[] slur=['start', 'start'] 
+    run at the note obs:098125 written   why=None                               kind=slur L=bound R=bound
+    run at the note obs:098131 written   why=None                               kind=slur L=bound R=bound
+    run in the bar  obs:098151 written   why=None                               kind=slur L=bound R=bound
+    boxes in bar: slur:slur, tie:tie, tie:slur, tie:tie, tie(untraced):tie, slur:slur, tie(untraced):tie, slur:slur, slur:slur
+brahms p1 slur  not written (his tie s MARKED-ARC   Viola bar 16         slur beat 1 -> bar 16 beat 2   loss=slur's own
+    note: glyph/1/1/10/1/10 Bb3 tie=['start'] slur=[] 
+    run at the note obs:098072 written   why=None                               kind=tie L=bound R=bound
+    run at the note obs:098077 abstained why=step_between                       kind=None KIND_UNREAD L=bound R=bound
+    run in the bar  obs:098083 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098089 written   why=None                               kind=slur L=bound R=bound
+    boxes in bar: tie:tie, tie:tie, slur:slur, slur:slur, slur:slur, tie:tie, tie(untraced):tie, tie:tie
+brahms p1 slur  not written (his tie s MARKED-ARC   Viola bar 17         slur beat 2.5 -> bar 18 beat 0 loss=slur's own
+    note: glyph/1/1/10/2/1 F3 tie=['start'] slur=[] 
+    run at the note obs:098112 abstained why=end_unbound                        kind=None L=bound R=unbound:two_columns_at_end
+    run in the bar  obs:098095 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098104 abstained why=end_unbound                        kind=None L=unbound:end_far_beyond_head R=bound(at_its_stem,by_ink)
+    boxes in bar: tie:slur, tie:tie, tie:tie, tie:tie, slur:slur, slur(untraced):slur
+brahms p1 slur  wrong notes            MARKED-ARC   Viola bar 18         slur beat 1 -> bar 18 beat 2   loss=slur's own
+    note: glyph/1/1/10/3/4 C4 tie=[] slur=['start'] 
+    run at the note obs:098001 written   why=None                               kind=slur L=bound R=bound
+    run at the note obs:098132 abstained why=end_unbound                        kind=None L=unbound:two_columns_at_end R=bound(at_its_stem,by_ink)
+    run in the bar  obs:098148 abstained why=end_unbound                        kind=None L=bound R=unbound:end_far_beyond_head
+    boxes in bar: slur:slur, tie:slur, tie:slur, tie:tie
+brahms p1 slur  extra                  HIDDEN       Viola bar 8          extra slur beat 0 -> bar 8 bea loss=slur's own
+    note: glyph/1/0/11/0/9 E4 tie=[] slur=['start', 'start'] 
+    run at the note obs:098062 written   why=None                               kind=slur L=bound(by_ink) R=bound(by_ink)
+    run in the bar  obs:098005 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098033 written   why=None                               kind=tie L=bound R=bound
+    run in the bar  obs:098045 written   why=None                               kind=tie L=bound(lands_on) R=bound
+    boxes in bar: slur:slur, tie:tie, tie:tie, tie:tie, tie:tie, tie:tie, slur:slur, tie:tie

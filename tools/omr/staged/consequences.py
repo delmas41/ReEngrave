@@ -23,6 +23,12 @@ from .evaluate import Consequence, rule
 from .record import Candidate, Kind, Log, Outcome, Q, Scope, Subject, Verdict
 
 
+def _ink_place_on() -> bool:
+    """ROADMAP 2.593 r10: whether a reader in `head_place_ink.INK_READERS` reads the head\'s place from its ink (`Q.NOTEHEAD_STAFF_POSITION_INK`)."""
+    from . import head_place_ink as _hpi_seam
+    return _hpi_seam.enabled()
+
+
 def _verdict(log: Log, subject: Subject, quantity: str, value: Any,
              *, decider: str, reason: str, basis) -> Verdict:
     """Append a consequence as an EVENT.
@@ -96,8 +102,9 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
     from ..pitch_resolver import _pitch_from_position
 
     out: List[Verdict] = []
-    rows = log.rows(Q.NOTEHEAD_STAFF_POSITION, subject,
-                    scope=Scope.SELF_AND_DESCENDANTS)
+    from . import head_place_ink as _hpi_rows
+    rows = _hpi_rows.place_rows(log.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject, scope=Scope.SELF_AND_DESCENDANTS),
+                                log.rows(Q.NOTEHEAD_STAFF_POSITION, subject, scope=Scope.SELF_AND_DESCENDANTS))
     # ROADMAP 2.251 step 2 (flag OMR_CLEF_CARRY, default OFF): the clefs printed INSIDE this staff (step 1's page-wide claims), so each
     # head is pitched from the clef printed LAST before it (Sean 2026-11-01 "Build both"); none before it -> the header clef, as before.
     changes = _clef_changes(log, subject)
@@ -108,7 +115,8 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
     header = str(clef.value) if settled else None
     if not settled and not changes:
         return out
-    for row in rows:
+    for row_in in rows:
+        row = row_in
         if log.verdict(Q.PITCH, row.subject) is not None:
             # ⚠️⚠️ IT NEVER OVERTURNS A PITCH THAT ALREADY STANDS, and the
             # guard is a PROVABLE NO-OP ON THE FIRST PASS: this rule is the
@@ -130,6 +138,12 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
             continue
         pos = int(round(float(row.value)))
         pos_basis = row.id
+        # ROADMAP 2.516 round 4, NEVER 3 (Sean 2026-12-14: "3 is a tenor clef"): a stacked-head move is never made on a box the record has
+        # decided is not a notehead (a clef's bulb, a time-signature digit), nor on a pair one of whose boxes is. GATHER filed the move before that
+        # verdict existed (the clef and meter claims are read after the heads); here, where the verdict exists, the box's own step stands.
+        row = _stacked_move_undone(log, row)
+        if row is not row_in:
+            pos = int(round(float(row.value)))   # the move, made (or undone) here
         # ⚠️ ROADMAP 2.56. A far head's position DECIDED from its printed
         # ledgers (`adjudicate_notehead_position`) replaces the geometry
         # extrapolation above for that head only; where the decision
@@ -158,6 +172,10 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
                 continue
             name = _pitch_from_position(pos, str(kind))
             if name is None:
+                continue
+            sv = _stacked_upper_verdict(log, row, pos_basis, str(kind), (pos_basis, crow.id))
+            if sv is not None:
+                out.append(sv)
                 continue
             out.append(_verdict(
                 log, row.subject, Q.PITCH, name,
@@ -196,11 +214,103 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
                             box_position=pos, ink_position=(int(round(float(ink))) if ink is not None else None),
                             ink_centre_why=(row.detail or {}).get("ink_centre_why")))))
             continue
+        sv = _stacked_upper_verdict(log, row, pos_basis, str(clef.value), (pos_basis, clef.id))
+        if sv is not None:
+            out.append(sv)
+            continue
         out.append(_verdict(
             log, row.subject, Q.PITCH, name,
             decider="restate_pitch", reason="position_and_clef",
             basis=(pos_basis, clef.id)))
     return out
+
+
+def _stacked_move_undone(log: Log, row: Any) -> Any:
+    """ROADMAP 2.516 round 4, NEVER 3: the row as it is to be pitched. GATHER moved the row (and names the move, `stacked_move_step`, with
+    the box's own step as `detector_position_float`); HERE, where the record's verdict exists, the move is undone if the record has decided the box (or the other box of its pair) is not a notehead (a clef's bulb, a time-signature
+    digit): then the box's own step stands, plain as before. A row with no named move is returned as it is."""
+    from . import head_extent as _HE
+    import copy
+    d = row.detail or {}
+    mv = d.get("stacked_move_step")
+    if mv is None:
+        return row
+    refused = _HE.refused_as_head(log, row.subject)
+    partner = d.get("stacked_pair_with")
+    if not refused and partner:
+        try:
+            refused = _HE.refused_as_head(log, Subject.from_key(str(partner)))
+        except Exception:
+            refused = False
+    r2 = copy.copy(row)
+    if refused:
+        d2 = {k: v for k, v in d.items() if k not in ("stacked_upper_candidates", "from_stacked_upper", "stacked_pair_with", "from_stacked_pair", "stacked_move_step")}
+        d2["stacked_move_undone"] = "box_not_a_notehead"
+        object.__setattr__(r2, "detail", d2)
+        if d.get("detector_position_float") is not None:
+            object.__setattr__(r2, "value", float(d["detector_position_float"]))
+        return r2
+    return row
+
+
+def _stacked_upper_verdict(log: Log, row: Any, pos_basis: str, kind: str, basis: tuple) -> Optional[Verdict]:
+    """ROADMAP 2.516 (flag `OMR_STACKED_UPPER_SHARES_INK`; the row carries `stacked_upper_candidates` only with the flag ON): a stacked upper head
+    whose position the whole-head middle moved and no hole confirmed is PITCHED at that step and carries both steps -- the whole head's and the
+    box's -- as candidates, so EXPORT writes it GUESSED (blue; `export.stacked_upper_guess_of`). None for any other head, and for a head a decided
+    far-head ledger count placed (`pos_basis` is then the ledger verdict, never this row)."""
+    from ..pitch_resolver import _pitch_from_position
+    from . import stacked_upper as _SU
+    from . import head_place_ink as _HPI
+    d = row.detail or {}
+    hc = d.get("head_place_candidates")
+    # ROADMAP 2.593 r15 (`head_place_second`, rides `OMR_HEAD_PLACE_FROM_INK`): a head carrying two or more steps gets a second look --
+    # where two witnesses of different sources (the line's entry into the head; the page's own heads) name the same one of ITS steps,
+    # that step is written first, still GUESSED (blue) with every step carried. A head written as today whose ink's near steps name two
+    # or more (`NEAR_STEPS_BLUE`) is carried the same way, the box's step first unless the second look names another.
+    from . import head_place_second as _HPS
+    second, near, look = None, None, None
+    if pos_basis == row.id and _HPS.enabled():
+        # r16: the facts are GATHERED (`Q.HEAD_PLACE_SECOND_LOOK`, filed on the page-wide pass after every head has its ink place)
+        look = _HPS.facts_of(log.rows(Q.HEAD_PLACE_SECOND_LOOK, row.subject))
+        if hc and len(hc) >= 2:
+            hc2, second = _HPS.order(hc, look)
+            if second is not None:
+                hc = hc2
+        elif not hc:
+            near = _HPS.near_steps(d, int(d.get("rounded", int(round(float(row.value))))))
+            if near:
+                hc, second = _HPS.order(near, look)
+    if hc and pos_basis == row.id and (len(hc) >= 2 or d.get("head_place_bound")):
+        # r4: a head no reading of its ink passed carries the steps its own ink covers -- even ONE is a guess, never written plain
+        # ROADMAP 2.593 r2 (flag `OMR_HEAD_PLACE_FROM_INK`): two readings of the head's own ink fit -- the steps they allow, first the one
+        # the row is filed at; written GUESSED (blue; `export.stacked_upper_guess_of` reads either reason)
+        hn = [_pitch_from_position(int(s), kind) for s in hc]
+        if hn[0] is None:
+            return None
+        hcands, seen = [], set()
+        for n in hn:
+            if n is not None and n not in seen:
+                seen.add(n); hcands.append(Candidate(n, 1.0))
+        return log.record(Verdict(
+            id=log._next_id("vrd"), subject=row.subject, quantity=Q.PITCH, outcome=Outcome.DECIDED, value=hn[0],
+            decider="restate_pitch", reason=(_HPS.PITCH_REASON if second is not None else _HPS.NEAR_PITCH_REASON if near else
+                                             _HPI.DISAGREE_PITCH_REASON if d.get("head_place_box_disagrees") is not None else _HPI.GUESS_PITCH_REASON),
+            considered=basis, basis=basis, candidates=tuple(hcands),
+            detail=dict(head_place_candidates=[int(s) for s in hc], candidate_sources=[_HPI.SOURCE] * len(hcands),
+                        **({_HPS.FACTS_KEY: look, "second_look_first": second} if (second is not None or near) else {}))))
+    sc = d.get("stacked_upper_candidates")
+    if not sc or pos_basis != row.id or len(sc) != 2:
+        return None
+    names = [_pitch_from_position(int(s), kind) for s in sc]
+    if names[0] is None:
+        return None
+    cands = [Candidate(names[0], 1.0)]
+    if names[1] is not None and names[1] != names[0]:
+        cands.append(Candidate(names[1], 1.0))
+    return log.record(Verdict(
+        id=log._next_id("vrd"), subject=row.subject, quantity=Q.PITCH, outcome=Outcome.DECIDED, value=names[0],
+        decider="restate_pitch", reason=_SU.GUESS_PITCH_REASON, considered=basis, basis=basis, candidates=tuple(cands),
+        detail=dict(stacked_upper=True, candidate_sources=list(_SU.SOURCES), whole_head_step=int(sc[0]), box_step=int(sc[1]))))
 
 
 def _clef_changes(log: Log, staff: Subject) -> list:
@@ -551,6 +661,34 @@ def lone_event_fills_bar_enabled() -> bool:
     return raw.strip().lower() not in ("0", "false", "no", "off", "")
 
 
+#: ROADMAP 2.597, default OFF (built OFF; Sean 2026-12-17 "Yes build both"). THE RULE, as a musician says it: where every other note and rest in the
+#: bar is read, and one note could be one of two lengths, and the longer of the two fills the bar exactly, write the longer, in blue. Never where
+#: anything else in the bar is unread, guessed or left out; never a length the note's own marks do not offer; never move a note that is read.
+#: His words, 2026-10-17: *"I don't think the bar total should lengthen a note except under 1 very specific condition: if all of the other notes are
+#: confident and the one note in question has 2 options - one shorter and one longer - if the longer one fills the bar then it can lengthen it. If
+#: anything else is unsure it could easily start making up durations"*. STAGED INFER, `inferences.two_lengths_decline` / `_two_length_guesses`
+#: (beside 2.158's lone-event rule, `collapse_narrowed_by_bar`); reason `bar_fills_with_the_longer`. Allow-list: only `1/true/yes/on` turns it on.
+BAR_FILLS_WITH_THE_LONGER_ENV = "OMR_BAR_FILLS_WITH_THE_LONGER"
+
+
+def bar_fills_with_the_longer_enabled() -> bool:
+    import os
+    return os.environ.get(BAR_FILLS_WITH_THE_LONGER_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+#: ROADMAP 2.597, default OFF, its own switch (judged apart). THE ONE WIDENING, his words 2026-12-09, asked "a black head with ink beside it and no
+#: stem joined: quarter or eighth?": *"with no stem it could be either. Probably best to determine with measure math if everything else is sure."*
+#: OURS (labelled ours, DECISIONS 2026-12-09): for that note only -- a black head the stem reader found no stem for, narrowed to exactly a quarter or
+#: an eighth -- the bar may choose EITHER of the two, whichever one fills the bar exactly (never both, never neither), the note written GUESSED (blue);
+#: every other note and rest of the bar read, as above. Reason `bar_settles_stemless_black_head`. Allow-list.
+BAR_SETTLES_STEMLESS_BLACK_HEAD_ENV = "OMR_BAR_SETTLES_STEMLESS_BLACK_HEAD"
+
+
+def bar_settles_stemless_black_head_enabled() -> bool:
+    import os
+    return os.environ.get(BAR_SETTLES_STEMLESS_BLACK_HEAD_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 #: ROADMAP 2.168, default ON (Sean 2026-10-18, DECISIONS: the bar MARKS, never moves, a decided note it disagrees with). Where
 #: `reconcile_duration` (meter known, a bar holding NO narrowed note) would have moved a DECIDED note -- one unique landing, the
 #: move 2.162's block now declines -- the note keeps its value and is written GUESSED (blue) carrying the bar's alternative as a
@@ -731,9 +869,124 @@ def _same_value(own: Any, stem: Any) -> bool:
 def _stem_value_also_reads(log: Log, subject: Subject,
                            stem_value: Verdict) -> List[str]:
     """Declared for `run_over`: this rule's effect is its OWN head's standing
-    duration, which it reads beside its cause."""
+    duration, which it reads beside its cause; with 2.447's flag on, also the
+    staff's identity verdicts that name its family."""
     own = log.verdict(Q.DURATION, subject)
-    return [own.id] if own is not None else []
+    out = [own.id] if own is not None else []
+    if string_note_keeps_its_length_enabled():
+        from . import staff_family as _SF
+        staff = subject.at(Kind.STAFF)
+        if staff is not None:
+            out += _SF.family_on_log(log, staff)[1]
+        for key in (stem_value.detail or {}).get("members") or [] if isinstance(stem_value.detail, dict) else []:
+            try:
+                v = _read_duration(log, Subject.from_key(str(key)))
+            except Exception:
+                v = None
+            if v is not None and v.id not in out:
+                out.append(v.id)
+    return out
+
+
+#: ROADMAP 2.447 (Sean 2026-12-12 "Start it"): the flag of `_string_note_keeps_its_length`. Default ON since 2026-12-12 (Sean "Land both"); unset = ON, 0/false/no/off/empty disables.
+STRING_NOTE_KEEPS_ITS_LENGTH_ENV = "OMR_STRING_NOTE_KEEPS_ITS_LENGTH"
+
+
+def string_note_keeps_its_length_enabled() -> bool:
+    import os
+    return os.environ.get(STRING_NOTE_KEEPS_ITS_LENGTH_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def _string_note_keeps_its_length(log: Log, subject: Subject, own: Verdict, value: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.447 (flag `OMR_STRING_NOTE_KEEPS_ITS_LENGTH`, default ON since 2026-12-12). THE RULE, as a musician says it: on a string staff, a note
+    printed on one stem with others keeps the length its own head and its own dot show; it is not given a dot it does not have, and it is
+    not made open or black against its own ink. The beams and flags hang at the stem's tip and stay the stem's.
+
+    WHY (cause, 2026-12-12): "one stem, one value" (2.78, Sean 2026-10-09 "no exceptions", on mostly wind tiles) was scoped by Sean on
+    2026-11-21 to woodwinds and brass -- "it doesn't work for strings" -- and that scope reached ADJUDICATE only behind flags that never
+    landed alone (`OMR_STRING_STOPS_OWN_VALUE`, built and measured only with the page stem reader) or only for stems the ink join made (2.375).
+    EXPORT already writes a string stem's heads each with its own length (`export._settle_by_stem`, ON), but this EVALUATE rule moved the
+    DECIDED head first, so EXPORT never saw the disagreement: Brahms violin triple stops, two heads dotted and the lowest printed without a
+    dot, were all written dotted (census 2.447, `benchmarks/decided-value-kept-2026-12/FINDINGS.md`).
+
+    Returns the reason detail when the head keeps its value, else None (the stem's value is shared as before). NEVER on a woodwind, brass,
+    percussion, other or unknown staff (one stem, one value holds there, or the family is not known -- page-facts 2026-11-21); never where the
+    head and the stem differ in beams or flags; never where the head's open/black reading is not what its own ink shows (a black class read
+    hollow by its ink, a blue guess -- those are misreads the stem corrects); never a whole note (no stem carries one)."""
+    if not string_note_keeps_its_length_enabled() or own.outcome is not Outcome.DECIDED or not isinstance(own.value, dict):
+        return None
+    from .adjudicators import stem_value as _SV
+    mine, stem = _SV._parts(own.value), _SV._parts(value)
+    if mine is None or stem is None or mine[1] != stem[1]:
+        return None                     # the beams and flags are the stem's
+    if mine[0] >= _SV.WHOLE_BASE or stem[0] >= _SV.WHOLE_BASE:
+        return None
+    if mine[0] != stem[0]:
+        # the head's own open/black reading, only where its own ink shows that fill and it is not a blue guess
+        d = own.detail or {}
+        hi = d.get("head_ink") if isinstance(d, dict) else None
+        g = d.get("head_ink_guess") if isinstance(d, dict) else None
+        if not isinstance(hi, dict) or hi.get("value") not in ("hollow", "filled"):
+            return None
+        if isinstance(g, dict) and g.get("marks_blue"):
+            return None
+        if (mine[0] >= _SV.HOLLOW_BASE_MIN) != (hi["value"] == "hollow"):
+            return None
+    from . import staff_family as _SF
+    staff = subject.at(Kind.STAFF)
+    if staff is None:
+        return None
+    fam, _used = _SF.family_on_log(log, staff)
+    if fam.get("family") != _SF.STRINGS:
+        return None
+    if mine[2] < stem[2] and _dot_read_by_its_second_box(log, subject, own, stem[2]) is not None:
+        return None
+    return {"family": fam, "own": list(mine), "stem": list(stem)}
+
+
+def _read_duration(log: Log, sub: Subject) -> Optional[Verdict]:
+    """The head's duration as ADJUDICATE read it off its own marks (never a value a stem gave it on this pass)."""
+    read = [v for v in log.verdicts(Q.DURATION, sub) if v.decider == "adjudicate_duration"]
+    return read[-1] if read else None
+
+
+def _staff_step(log: Log, sub: Subject) -> Optional[int]:
+    """The line or space a head stands on (its `Q.NOTEHEAD_STAFF_POSITION` row, rounded), or None when it has none or several that differ."""
+    steps = set()
+    for row in log.rows(Q.NOTEHEAD_STAFF_POSITION, sub):
+        try:
+            steps.add(int(round(float(row.value))))
+        except (TypeError, ValueError):
+            continue
+    return steps.pop() if len(steps) == 1 else None
+
+
+def _dot_read_by_its_second_box(log: Log, subject: Subject, own: Verdict, dots: int) -> Optional[str]:
+    """ROADMAP 2.447: a dot printed beside a head is that head's own dot, whichever of its boxes read it. Where the detector boxed ONE head
+    twice, the stem's dot may come from the second box -- a stem-mate standing on the SAME line or space (census 2.447: Brahms 8/1/9/5/9,
+    11/1/11/5/9, 16/1/9/1/14, each a printed dotted note whose first box read no dot). Returns the mate's key, so the head still takes the
+    stem's dot. Matched by the line or space the two stand on, never by their boxes; never a mate at another line or space (that is another
+    note of the chord, whose dot is its own)."""
+    sv = log.verdict(Q.STEM_VALUE, subject)
+    members = list(((sv.detail or {}).get("members") or [])) if sv is not None and isinstance(sv.detail, dict) else []
+    me = _staff_step(log, subject)
+    if me is None:
+        return None
+    for key in members:
+        if key == subject.to_key():
+            continue
+        try:
+            mate = Subject.from_key(str(key))
+        except Exception:
+            continue
+        v = _read_duration(log, mate)
+        if v is None or v.outcome is not Outcome.DECIDED or not isinstance(v.value, dict):
+            continue
+        if int(v.value.get("dots") or 0) < dots:
+            continue
+        if _staff_step(log, mate) == me:
+            return mate.to_key()
+    return None
 
 
 def _white_guess_settled_by_the_stem(log: Log, subject: Subject, own: Verdict, stem_value: Verdict) -> bool:
@@ -819,6 +1072,8 @@ def share_stem_value(log: Log, subject: Subject,
     if own.outcome is Outcome.DECIDED and _same_value(own.value, value):
         if not _white_guess_settled_by_the_stem(log, subject, own, stem_value):
             return []
+    if _string_note_keeps_its_length(log, subject, own, value) is not None:
+        return []       # ROADMAP 2.447: on a string staff the head keeps its own length; EXPORT `_settle_by_stem` writes the stop
     base = dict(own.value) if (own.outcome is Outcome.DECIDED
                                and isinstance(own.value, dict)) else {}
     new_value = {**base,
@@ -2231,7 +2486,8 @@ def _supersede(log: Log, subject: Subject, alteration: str, *, reason: str,
 @rule(consequence=Consequence.NAME_PART,
       cause=Q.INSTRUMENT, effect=Q.PART_NAME, scope=Kind.STAFF,
       bound="Writes a name onto a staff. Changes no note, no clef and no "
-            "structure.")
+            "structure.",
+      fires_unsettled=True)     # ROADMAP 2.547: a staff whose own name is unread asks its part (flag OFF: returns [] exactly as the skip did)
 def name_part(log: Log, subject: Subject, instrument: Verdict) -> List[Verdict]:
     """The instrument settles, so the part gets its name.
 
@@ -2247,11 +2503,19 @@ def name_part(log: Log, subject: Subject, instrument: Verdict) -> List[Verdict]:
     run. That is why the name's `basis` carries the slot: the blast radius is
     traceable rather than merely large.
     """
-    if not isinstance(instrument.value, dict):
-        return []
+    if instrument.outcome is not Outcome.DECIDED or not isinstance(instrument.value, dict) or not instrument.value.get("name"):
+        # ROADMAP 2.547 (`OMR_NAMELESS_STAFF_TAKES_ITS_PARTS_NAME`, OFF -> []): the staff prints no name of its own; it is the part it continues. The
+        # name the part's named staves read, only where this staff is in their clef and its slot rests on a printed name or a lineup carried
+        # from one (`staff_family.name_backed`). NEVER over a name of its own, never from the staff's count or position, never a clef.
+        from . import staff_family as _SF
+        if not _SF.name_from_part_enabled() or log.verdict(Q.PART_NAME, subject) is not None:
+            return []
+        part, used = _SF.name_backed_part_on_log(log, subject)
+        if not part.get("name"):
+            return []
+        return [_verdict(log, subject, Q.PART_NAME, part["name"], decider="name_part", reason="from_part",
+                         basis=tuple(dict.fromkeys(used)))]
     name = instrument.value.get("name")
-    if not name:
-        return []
     slot = log.verdict(Q.SLOT_INDEX, subject)
     basis = (instrument.id,) + ((slot.id,) if slot is not None else ())
     return [_verdict(log, subject, Q.PART_NAME, name,

@@ -1,0 +1,47 @@
+[
+ {
+  "i": 0,
+  "bar": [
+   4,
+   0,
+   8,
+   6
+  ],
+  "measure": 7,
+  "words": "does not add up: should hold 4, counted 2 (quarters)",
+  "want": 4.0,
+  "counted": [
+   2.0
+  ]
+ },
+ {
+  "i": 1,
+  "bar": [
+   4,
+   0,
+   14,
+   6
+  ],
+  "measure": 7,
+  "words": "does not add up: should hold 4, counted 2 (quarters)",
+  "want": 4.0,
+  "counted": [
+   2.0
+  ]
+ },
+ {
+  "i": 2,
+  "bar": [
+   4,
+   0,
+   14,
+   3
+  ],
+  "measure": 4,
+  "words": "does not add up: should hold 4, counted 3 (quarters)",
+  "want": 4.0,
+  "counted": [
+   3.0
+  ]
+ }
+]

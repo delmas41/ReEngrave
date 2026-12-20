@@ -1,0 +1,12 @@
+verdicts changed by quantity: {'accidental': 43, 'system_key': 11, 'key_signature': 11, 'clef': 11, 'part_key': 1}
+staff/0/1/7 OFF ('decided', 'alto', 'infer:fill_clef_gap') -> ON ('decided', 'alto', 'adjudicate_clef')
+staff/10/0/7 OFF ('decided', 'alto', 'infer:fill_clef_gap') -> ON ('decided', 'alto', 'adjudicate_clef')
+staff/17/1/7 OFF ('decided', 'alto', 'infer:fill_clef_gap') -> ON ('decided', 'alto', 'adjudicate_clef')
+staff/19/1/7 OFF ('decided', 'alto', 'infer:fill_clef_gap') -> ON ('decided', 'alto', 'adjudicate_clef')
+staff/2/1/7 OFF ('decided', 'alto', 'infer:fill_clef_gap') -> ON ('decided', 'alto', 'adjudicate_clef')
+staff/20/1/7 OFF ('decided', 'alto', 'infer:fill_clef_gap') -> ON ('decided', 'alto', 'adjudicate_clef')
+staff/3/0/7 OFF ('decided', 'alto', 'infer:fill_clef_gap') -> ON ('decided', 'alto', 'adjudicate_clef')
+staff/3/1/7 OFF ('decided', 'alto', 'infer:fill_clef_gap') -> ON ('decided', 'alto', 'adjudicate_clef')
+staff/4/1/7 OFF ('decided', 'alto', 'infer:fill_clef_gap') -> ON ('decided', 'alto', 'adjudicate_clef')
+staff/9/0/7 OFF ('decided', 'alto', 'infer:fill_clef_gap') -> ON ('decided', 'alto', 'adjudicate_clef')
+staff/9/1/7 OFF ('decided', 'alto', 'infer:fill_clef_gap') -> ON ('decided', 'alto', 'adjudicate_clef')

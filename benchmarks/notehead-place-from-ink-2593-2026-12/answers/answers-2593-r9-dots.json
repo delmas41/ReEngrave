@@ -1,0 +1,14 @@
+{
+  "what": "Sean's answers on the six bars where OMR_HEAD_PLACE_FROM_INK gained or lost a dot on the frozen page sample (lane-2.593 at 42f65a2f8). Sheet: dot_bars_sheet.png -- crops from the print, a thin blue box (the detector's box) on the note in question, nothing else drawn; the off/on values were printed under each tile, so the tiles were NOT blind.",
+  "date": "2026-12-17",
+  "sean_verbatim": "Tile 1, I can see where it might think that it gains a dot because there's a tie that crosses over a staff line, leaving a little piece of it. Tile 2, there's definitely no dot. Tile 3, there is a dot. Tile 4, there is a dot. Tile 5, there's a dot. Tile 6, there's a dot.",
+  "tiles": [
+    {"tile": 1, "plate": "litolff", "page": 11, "part": "Oboe", "bar": 212, "ids": ["glyph/11/0/1/10/7", "glyph/11/0/1/10/8"], "off": "half", "on": "dotted half", "sean": "no dot: a piece of a tie left where it crosses a staff line", "dot": false, "on_is": "wrong", "note": "he had already judged glyph/11/0/1/10/7 as 2 beats (2.158-review tile 12)"},
+    {"tile": 2, "plate": "brahms", "page": 5, "part": "Cello", "bar": 45, "ids": ["glyph/5/1/12/9/12"], "off": "quarter", "on": "dotted quarter", "sean": "definitely no dot", "dot": false, "on_is": "wrong"},
+    {"tile": 3, "plate": "brahms", "page": 8, "part": "Clarinet", "bar": 46, "ids": ["glyph/8/0/2/0/10"], "off": "half", "on": "dotted half (blue)", "sean": "there is a dot", "dot": true, "on_is": "right"},
+    {"tile": 4, "plate": "brahms", "page": 8, "part": "Bassoon", "bar": 51, "ids": ["glyph/8/0/3/5/19"], "off": "not written", "on": "dotted half (blue)", "sean": "there is a dot", "dot": true, "on_is": "right"},
+    {"tile": 5, "plate": "brahms", "page": 8, "part": "Violin", "bar": 58, "ids": ["glyph/8/0/7/12/0"], "off": "dotted quarter (blue)", "on": "quarter", "sean": "there's a dot", "dot": true, "on_is": "wrong (the dot was lost)"},
+    {"tile": 6, "plate": "brahms", "page": 8, "part": "Viola", "bar": 56, "ids": ["glyph/8/0/8/10/4"], "off": "quarter", "on": "dotted quarter (blue)", "sean": "there's a dot", "dot": true, "on_is": "right"}
+  ],
+  "ours": "With the switch ON three of six are right, three wrong (tiles 1, 2, 5); with it OFF tiles 1, 2, 5 are right and 3, 4, 6 wrong or unwritten. Neither arm reads all six: the dot's owner is owed its own round by ink (ROADMAP 2.593 round 10 leaves the dot readers on the place they read today)."
+}

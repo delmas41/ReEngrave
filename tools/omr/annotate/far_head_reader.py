@@ -109,6 +109,28 @@ EXCLUSION_RULES: Dict[str, bool] = dict(connected=True, one_sided=True,
 #: the reader ABSTAINS (`no_page_shape`) rather than borrow a size.
 MIN_PAGE_SHAPE_HEADS = 8
 
+#: ROADMAP 2.480 (flag `OMR_FARHEAD_CLEAN_HEAD_BY_PAGE`, default ON, deny-list). As a musician says it: a clean head is one oval of ink alone on its line,
+#: about the size of the page's other such heads; never two heads touching, never a head joined to its accidental or a stem's blob. The
+#: constant ceiling `AREA_SP2[1]` (1.45) sits inside Litolff's own single heads (p2 1.47-1.64, p3 1.35-1.56 sp2; Sean's bar truth says each is
+#: one note), so its pages offer 0-5 clean heads. Where the constant leaves a page with fewer than `MIN_PAGE_SHAPE_HEADS`, the ceiling is
+#: taken from the page's own heads instead: `PAGE_BAND` times the median area of the page's isolated on-line heads that pass every other test
+#: (isolated, symbol gate, oval, long axis, solidity), needing at least `MIN_PAGE_SHAPE_HEADS` of them. Single heads sit within +8% of that
+#: median on the judged pages; fused ink measured +22% or more. A page the constant already serves is unchanged.
+CLEAN_HEAD_BY_PAGE_ENV = "OMR_FARHEAD_CLEAN_HEAD_BY_PAGE"
+PAGE_BAND = 1.15
+
+
+def page_clean_ceiling(areas: Sequence[float]) -> Optional[float]:
+    """The page's own ceiling for a clean head's area (sp2): `PAGE_BAND` times the median of the page's heads that pass every other test; `None`
+    below `MIN_PAGE_SHAPE_HEADS` of them (the page then has no measured shape, as before)."""
+    if len(areas) < MIN_PAGE_SHAPE_HEADS:
+        return None
+    return PAGE_BAND * float(np.median(list(areas)))
+
+
+def clean_head_by_page_enabled() -> bool:
+    return os.environ.get(CLEAN_HEAD_BY_PAGE_ENV, "1").strip().lower() not in ("0", "false", "no", "off", "")
+
 ACCIDENTAL_CLASSES = frozenset({
     "accidentalFlat", "accidentalSharp", "accidentalNatural",
     "accidentalDoubleFlat", "accidentalDoubleSharp"})
@@ -504,8 +526,9 @@ def _head_blob(gray, box, lines, spacing, thickness_px) -> Dict[str, Any]:
     return dict(ok=True, outer=outer, solidity=solidity)
 
 
-def measure_clean_head(gray, box, lines, spacing, thickness_px) -> Dict[str, Any]:
-    """Blob + gate + moments in staff spaces; `ok` only for a plausible head."""
+def measure_clean_head(gray, box, lines, spacing, thickness_px, area_max: Optional[float] = None) -> Dict[str, Any]:
+    """Blob + gate + moments in staff spaces; `ok` only for a plausible head. `area_max` (ROADMAP 2.480, flag `OMR_FARHEAD_CLEAN_HEAD_BY_PAGE`)
+    replaces the constant ceiling `AREA_SP2[1]`; the head's area is returned either way (`area_sp2`)."""
     b = _head_blob(gray, box, lines, spacing, thickness_px)
     if not b["ok"]:
         return dict(ok=False, reason=b.get("reason", ""))
@@ -523,13 +546,13 @@ def measure_clean_head(gray, box, lines, spacing, thickness_px) -> Dict[str, Any
     reason = ""
     if ell_iou < ELLIPSE_IOU_MIN:
         reason = "not_oval"
-    elif not (AREA_SP2[0] <= area_sp2 <= AREA_SP2[1]):
+    elif not (AREA_SP2[0] <= area_sp2 <= (AREA_SP2[1] if area_max is None else area_max)):
         reason = "area"
     elif not (LONG_AXIS_SP[0] <= long_sp <= LONG_AXIS_SP[1]):
         reason = "long_axis"
     elif b["solidity"] < SOLIDITY_MIN:
         reason = "solidity"
-    return dict(ok=(reason == ""), reason=reason, long_sp=long_sp, short_sp=short_sp,
+    return dict(ok=(reason == ""), reason=reason, long_sp=long_sp, short_sp=short_sp, area_sp2=area_sp2,
                 tilt=ms["tilt_up_right_deg"], angle_defined=ms["ecc"] >= ECC_MIN_FOR_ANGLE)
 
 
@@ -657,7 +680,8 @@ class FarHeadPage:
         self.artic_boxes = [tuple(b) for (_s, c, b) in self.page_boxes if lg.is_articulation_class(c)]
         self.thickness = page_line_thickness_px(gray, staff_lines_by_key, self.nh)
         in_staff = [h for h in heads if 0 <= h["pos"] <= 8 and head_kind(h.get("cls"))]
-        spacings, on = [], []
+        spacings, on, wide = [], [], []
+        by_page = clean_head_by_page_enabled()
         for h in in_staff:
             lines = frame_lines_for_head(gray, h["global_lines"], h["box"])
             sp = (max(lines) - min(lines)) / 4.0
@@ -669,9 +693,20 @@ class FarHeadPage:
                 continue
             if not _symbol_gate(gray, hh, self.page_boxes):
                 continue
-            meas = measure_clean_head(gray, h["box"], lines, sp, self.thickness)
-            if meas["ok"] and meas["angle_defined"]:
+            meas = measure_clean_head(gray, h["box"], lines, sp, self.thickness,
+                                      area_max=float("inf") if by_page else None)
+            if by_page:
+                wide.append(meas)
+                if meas["ok"] and meas["angle_defined"] and meas["area_sp2"] <= AREA_SP2[1]:
+                    on.append(meas)
+            elif meas["ok"] and meas["angle_defined"]:
                 on.append(meas)
+        self.page_ceiling = None
+        if by_page and len(on) < MIN_PAGE_SHAPE_HEADS:
+            cand = [m for m in wide if m["ok"] and m["angle_defined"]]
+            self.page_ceiling = page_clean_ceiling([m["area_sp2"] for m in cand])
+            if self.page_ceiling is not None:
+                on = [m for m in cand if m["area_sp2"] <= self.page_ceiling]
         self.samples = on                       # this page's clean on-line heads
         self.n_on_line = len(on)
         if not spacings:

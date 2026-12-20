@@ -1,0 +1,66 @@
+litolff hollow  was right: stays right    0  GOES WRONG   0  cannot tell   0 | was a step off: FIXED   0  still wrong   0  cannot tell   0
+litolff black   was right: stays right    0  GOES WRONG   0  cannot tell   0 | was a step off: FIXED   0  still wrong   0  cannot tell   0
+brahms  hollow  was right: stays right    0  GOES WRONG   0  cannot tell   0 | was a step off: FIXED   0  still wrong   0  cannot tell   0
+brahms  black   was right: stays right    0  GOES WRONG   0  cannot tell   0 | was a step off: FIXED   0  still wrong   0  cannot tell   0
+
+ ('right', 'wrong') 0
+
+
+ ('wrong', 'right') 0
+
+
+ ('wrong', 'wrong') 0
+
+
+ ('wrong', 'abstain') 0
+
+                was                 right              WRONGblue, written right    blue, right 2nd    blue, NOT among             unread
+litolff hollow  right                 166                  0                  5                  0                  0                  1
+litolff hollow  wrong                   6                  0                  3                  0                  0                  0
+litolff black   right                 351                  0                  6                  0                  0                  0
+litolff black   wrong                   8                  0                  0                  0                  0                  0
+brahms  hollow  right                   2                  0                  0                  0                  0                  0
+brahms  hollow  wrong                   0                  0                  0                  0                  0                  0
+brahms  black   right                 390                  0                  0                  0                  0                  0
+brahms  black   wrong                   0                  0                  0                  0                  0                  0
+
+ ('litolff', 'black', 'right', 'blue, written right')
+   Oboes bar 20 glyph/2/0/1/3/0 truth 0 -> [0, -1, 1] (no reading fits)
+   Oboes bar 21 glyph/2/0/1/4/0 truth -1 -> [-1, 0] (no reading fits)
+   Violin II bar 38 glyph/2/1/8/4/8 truth 5 -> [5, 4, 6] (no reading fits)
+   Viola bar 40 glyph/2/1/9/6/4 truth 6 -> [6, 7, 5] (no reading fits)
+   Violin I bar 22 glyph/2/0/7/5/10 truth 5 -> [5, 4] (no reading fits)
+   Viola bar 50 glyph/3/0/9/1/5 truth 8 -> [8, 7] (no reading fits)
+
+ ('litolff', 'black', 'wrong', 'right')
+   Oboes bar 18 G5 wrote F5 [SETTLED F: All F] glyph/2/0/1/1/4 truth 0 -> 0 (one reading fits)
+   Oboes bar 32 G5 wrote F5 [SETTLED F: All F] glyph/2/0/1/15/1 truth 0 -> 0 (one reading fits)
+   Oboes bar 32 G5 wrote F5 [SETTLED F: All F] glyph/2/0/1/15/5 truth 0 -> 0 (one reading fits)
+   Oboes bar 32 G5 wrote F5 [SETTLED F: All F] glyph/2/0/1/15/7 truth 0 -> 0 (one reading fits)
+   Violin II bar 19 Eb5 wrote F5 glyph/2/0/8/2/15 truth 1 -> 1 (one reading fits)
+   Violin II bar 20 F#4 wrote E#4 glyph/2/0/8/3/3 truth 7 -> 7 (one reading fits)
+   Clarinets bar 54 F5 wrote G5 glyph/3/0/2/5/4 truth 0 -> 0 (one reading fits)
+   Trumpets bar 51 C5 wrote D5 glyph/3/0/5/2/7 truth 3 -> 3 (one reading fits)
+
+ ('litolff', 'hollow', 'right', 'blue, written right')
+   Viola bar 23 glyph/2/0/9/6/2 truth 8 -> [8, 7, 9] (no reading fits)
+   Bassoons bar 55 glyph/3/0/3/6/4 truth 3 -> [3, 2, 4] (no reading fits)
+   Bassoons bar 73 glyph/3/1/2/8/4 truth 2 -> [2, 3, 1] (no reading fits)
+   Bassoons bar 73 glyph/3/1/2/8/8 truth 6 -> [6, 7, 5] (no reading fits)
+   Horns bar 73 glyph/3/1/3/8/4 truth 6 -> [6, 7, 5] (no reading fits)
+
+ ('litolff', 'hollow', 'right', 'unread')
+   Oboes bar 53 glyph/3/0/1/4/13 truth -1 -> [-1] (no reading fits)
+
+ ('litolff', 'hollow', 'wrong', 'blue, written right')
+   Viola bar 48 F3 wrote G3 glyph/2/1/9/14/8 truth 8 -> [8, 7, 6] (no reading fits)
+   Horns bar 23 D5 wrote C5 glyph/2/0/4/6/6 truth 2 -> [2, 3, 4] (no reading fits)
+   Bassoons bar 52 A3 wrote B#3 glyph/3/0/3/3/8 truth 0 -> [0, -1] (no reading fits)
+
+ ('litolff', 'hollow', 'wrong', 'right')
+   Clarinets bar 48 G4 wrote A4 glyph/2/1/2/14/13 truth 6 -> 6 (one reading fits)
+   Violin I bar 36 D5 wrote Eb5 glyph/2/1/7/2/0 truth 2 -> 2 (own hole)
+   Bassoons bar 48 B2 wrote C3 glyph/2/1/3/14/6 truth 6 -> 6 (own hole)
+   Clarinets bar 49 G4 wrote A4 glyph/3/0/2/0/7 truth 6 -> 6 (one reading fits)
+   Clarinets bar 49 E4 wrote F4 glyph/3/0/2/0/9 truth 8 -> 8 (one reading fits)
+   Bassoons bar 49 D3 wrote Eb3 glyph/3/0/3/0/17 truth 4 -> 4 (one reading fits)

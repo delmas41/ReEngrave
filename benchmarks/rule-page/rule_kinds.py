@@ -296,7 +296,7 @@ RULES = [
     R(KEYS, "system_key", "read", "ok", "key of a system", "-", "-", "-"),
     R(KEYS, "system_key", "one_staff_only,no_staff_read_a_key", "D:honesty", "too few staves read a key", "-", RULE8, "kept"),
     R(KEYS, "meter", "voted,carried,carried_uncontested,derived_from_bars,change_only", "A", "a meter is printed on every staff and holds", "a meter change is printed at one bar on every staff and holds until the printed return", "Sean 2026-09-28 and 2026-09-30 (page-facts s1, s2)", "kept"),
-    R(KEYS, "meter", "no_agreement,no_evidence,too_few_staves_read_it,carry_not_corroborated,carry_source_uncorroborated,bars_name_a_length_without_a_form,opening_disagrees_with_prior_cautionary,meter_return_not_read,meter_change_digits_misread,template_ocr_disagree", "D:honesty", "meter not agreed", "the staves disagree or only the bars speak: never switch silently", "Sean 2026-09-28 (a missed return: label and mark)", "kept"),
+    R(KEYS, "meter", "no_agreement,no_evidence,too_few_staves_read_it,carry_not_corroborated,carry_source_uncorroborated,bars_name_a_length_without_a_form,opening_disagrees_with_prior_cautionary,meter_return_not_read,meter_change_digits_misread,template_ocr_disagree,staves_disagree_about_the_stroke,cut_sign_without_an_anchor,bars_outweigh_the_cut_sign", "D:honesty", "meter not agreed", "the staves disagree or only the bars speak: never switch silently", "Sean 2026-09-28 (a missed return: label and mark)", "kept"),
     R(KEYS, "meter", "carry_outweighed_by_the_bars", "A", "the bars overturn a carried meter", "the carry is weighed by the bars; where overturned a return was missed", "Sean 2026-09-28", "kept"),
 
     # ================================================================================== ARCS
@@ -314,6 +314,8 @@ RULES = [
     R(ARCS, "tie_pair", "paired,paired_by_system_arc,paired_by_page_binding", "ok", "tie joins two heads", "found by the heads just outside its two ends", "Sean 2026-10-01 (\"next to each other regardless of barlines and the same pitch\", 2.54)", "-"),
     R(ARCS, "tie_pair", "not_adjacent,no_pair_at_one_position,more_than_one_pair,no_start_head,no_stop_head,no_head_near_the_arc,spans_a_whole_bar", "A", "a tie joins adjacent same-pitch heads", "nothing between the heads in time, same staff position", "Sean 2026-10-01 (page-facts s1)", "kept"),
     R(ARCS, "page_arc_binding", "bound,none_bound", "ok", "a page-ink arc run bound to notes", "each end of a run a detector box witnesses binds to the closest note (page-facts 2026-11-05), the kind by the tie rule (OMR_PAGE_ARC_WRITE, default OFF; ROADMAP 2.274 step 2)", "Sean 2026-11-08 \"Try 1\"; page-facts s1", "-"),
+    R(HEADS, "tremolo_binding", "bound,none_bound", "A", "a tremolo slash belongs to the note its stem grows from", "a slash crosses one stem; it is bound by ink to the head that stem touches and written as `<tremolo type=\"single\">N</tremolo>` (N slashes); a slash whose ink touches a head binds nothing; a stem with unread ink in its slashes' reach writes nothing (the count is not told) (OMR_SLASH_TREMOLO_ON_ITS_NOTE, default OFF; ROADMAP 2.458)", "page-facts (Sean 2026-10-15, 2.49/2.71); CLAUDE s4 (Sean 2026-11-18, join by ink)", "-"),
+    R(HEADS, "tremolo_binding", "no_slash", "D:honesty", "a page with no tremolo slash claim", "-", "-", "kept"),
     R(ARCS, "page_arc_binding", "no_witnessed_run", "D:honesty", "no run a detector box agrees with", "a run with no witnessing box is not written in step 2", "CLAUDE rule 8", "kept"),
     R(ARCS, "tie_pair", "enters_from_previous_system,runs_off_the_system", "A", "a tie may cross a system break", "the other end is on the next / previous system", "page-facts s1", "kept"),
     R(ARCS, "tie_pair", "not_a_tie,not_an_arc", "D:bookkeeping", "arc is a slur or not an arc", "the domain is every arc (`not_an_arc` includes staff-line boxes)", "-", "kept"),
@@ -447,6 +449,7 @@ PASSES = {
 # guards.  name -> (family, kind, meaning, evidence, fate)
 # ======================================================================================================
 MODULES = {
+    "tremolo_note.py": (HEADS, "A", "a tremolo slash bound by ink to the note its stem grows from and written as the repeat it means (pure helpers for `adjudicate_tremolo_binding` and the exporter)", "ROADMAP 2.458 (flag OMR_SLASH_TREMOLO_ON_ITS_NOTE, OFF)", "kept"),
     "adjudicators/ink_consult.py": (HEADS, "C", "the ONE consult (2.284 r5, flag OMR_PAGE_LEDGER_OWNS): every box family asks the page ledger's one owner per page stroke; the register's rule table, the ledger's finding and the owner's shape answer in one answer", "Sean 2026-11-09 (Fix 2), 2026-11-10", "open: tiles"),
     "adjudicators/claimed_by.py": (HEADS, "C", "the ONE consult of the claimed-area register: a head or rest box on ink a clef / leading column / key already owns is refused", "Sean 2026-10-20 claimed-area plan (2.181, default ON)", "retires with 2.205"),
     "claims.py": (HEADS, "C", "the claimed-area register: who owns which ink (clef, leading column, key, meter)", "2.181", "retires with 2.205"),
@@ -483,6 +486,7 @@ MODULES = {
     "bar_length.py": (BEAMS, "A", "a bar's length from the durations standing in it", "Sean 2026-10-17 (2.162/2.165)", "kept"),
     "movements.py": (STRUCT, "A", "a meter or key carry never crosses a movement boundary", "ROADMAP 4.2", "kept"),
     "margins.py": (STRUCT, "D:honesty", "every threshold refusal records how close it came", "Sean 2026-10-12 (inference principles)", "kept"),
+    "head_place_ink.py": (HEADS, "A", "a head's line or space is read from its own ink, the box only says where to look; two readings that fit are written blue with both steps, no reading that fits writes the place as today, and an ink reading that disagrees with the box's step is written at the ink's step, blue, carrying both (flag OMR_HEAD_PLACE_FROM_INK, ROADMAP 2.593, default OFF)", "Sean 2026-12-16 ('boxes are only for identifying and the read must come from the ink itself')", "new: OFF"),
     "groups.py": (STRUCT, "D:honesty", "several witnesses to ONE fact and whether they agree (a second witness must be from a different source)", "page-facts s2", "kept"),
 }
 
@@ -490,7 +494,7 @@ MODULES = {
 INFRA = {
     "__init__.py", "__main__.py", "adjudicate.py", "brakes.py", "budget.py", "capture.py", "cell_map.py", "check.py", "flow_map.py", "claim_readout.py", "check_helpers.py",
     "consequences.py", "counted_marks.py", "evaluate.py", "export.py", "gather.py", "gather_coverage.py", "health.py", "infer.py", "inferences.py",
-    "inventory.py", "judged.py", "judged_claims.py", "lane_report.py", "one_test.py", "legacy.py", "letter_look_report.py", "lilypond.py", "meaning.py",
+    "inventory.py", "judged.py", "judged_claims.py", "lane_report.py", "bar_truth.py", "red_bar_reasons.py", "one_test.py", "legacy.py", "letter_look_report.py", "lilypond.py", "meaning.py",
     "pipeline.py", "positions.py", "producers.py", "reach.py", "readout.py", "record.py", "record_coverage.py", "record_io.py",
     "record_slim.py", "regather_report.py", "run_meter.py", "trace.py", "weight_routing.py", "wiring.py",
 }

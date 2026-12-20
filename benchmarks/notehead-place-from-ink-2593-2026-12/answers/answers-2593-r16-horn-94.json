@@ -1,0 +1,10 @@
+{
+ "date": "2026-12-19",
+ "asked": "Litolff p4, Horn, bar 94 (tile out/print/questions-1219/2593_horn_94.png; the clef shown, no key signature; the thin red box our detector's head box): On this tile, is Horn 94 on the second line from the top (D)?",
+ "sean_before_the_tile": "I just looked at horn 94 and it looks like it is on the second to top line. - if I am looking at the right tile",
+ "sean": "The horn note is a D",
+ "ours": "His bar truth has E5 there: a slip in the truth, like Violin 106. Our ink reading (D5, written blue) is right. The manager's own earlier look at this tile ('the head sits in the top space') was WRONG and had been told to Sean as fact.",
+ "recorded_in": [
+  "docs/DECISIONS.md 2026-12-19"
+ ]
+}

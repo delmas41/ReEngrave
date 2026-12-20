@@ -1,0 +1,79 @@
+litolff {'END OPEN': 13, 'NOTE': 23, 'FAR NOTE': 1, 'KIND UNREAD': 10, 'EDGE': 6, 'BOUND ELSEWHERE': 4, 'WRITTEN WRONG': 9, 'KIND WRONG': 1, 'NOT TRACED': 2}
+== BOUND ELSEWHERE 4
+   p2 tie   tie missing                          HIDDEN       Oboes bar 44         beat 0 Eb5                   written None L=bound R=bound CHORD
+   p2 tie   tie missing                          BLUE         Oboes bar 48         beat 0 G5                    abstained system_edge L=bound R=edge; abstained system_edge L=bound R= CHORD
+   p2 tie   tie missing                          HIDDEN       Clarinets bar 46     beat 0 A4                    written None L=bound R=bound CHORD
+   p2 tie   tie missing                          HIDDEN       Bassoons bar 46      beat 0 Eb3                   written None L=bound R=bound CHORD
+== EDGE 6
+   p2 tie   wrong kind (slur)                    HIDDEN       Flutes bar 48        beat 0 F6                    L=bound R=edge CHORD
+   p2 tie   tie missing                          MARKED-ARC   Clarinets bar 48     beat 0 E4                    L=bound R=edge CHORD
+   p2 tie   tie missing                          BLUE         Horns bar 48         beat 0 D5                    L=bound R=edge CHORD
+   p2 tie   tie missing                          MARKED-ARC   Horns bar 48         beat 0 E5                    L=bound R=edge CHORD
+   p3 tie   tie missing                          MARKED-ARC   Horns bar 64         beat 0 G4                    L=bound R=edge 
+   p3 slur  not written                          MARKED-ARC   Violin I bar 63      slur beat 0 -> bar 65 beat 1 L=unbound:two_columns_at_end R=edge 
+== END OPEN 13
+   p2 tie   tie missing                          MARKED-ARC   Bassoons bar 23      beat 0 F2                    one_head_both_ends + one_head_both_ends 
+   p2 tie   tie missing                          MARKED-ARC   Flutes bar 46        beat 0 C6                    continues_in_another_curve CHORD
+   p2 tie   tie missing                          MARKED-ARC   Horns bar 44         beat 0 C5                    unread_ink_at_end CHORD
+   p3 tie   tie missing                          BLUE         Flutes bar 49        beat 0 D6                    end_far_beyond_head CHORD
+   p3 tie   tie missing                          MARKED-ARC   Flutes bar 50        beat 0 D6                    end_far_beyond_head CHORD
+   p3 tie   tie missing                          MARKED-ARC   Flutes bar 50        beat 0 F6                    end_far_beyond_head CHORD
+   p3 tie   tie missing                          HIDDEN       Flutes bar 52        beat 0 C6                    continues_in_another_curve CHORD
+   p3 tie   tie missing                          BLUE         Oboes bar 50         beat 0 F5                    unread_ink_at_end CHORD
+   p3 tie   wrong kind (slur)                    HIDDEN       Horns bar 49         beat 0 D5                    continues_in_another_curve CHORD
+   p3 slur  not written                          MARKED-ARC   Flutes bar 71        slur beat 0 -> bar 73 beat 1 end_far_beyond_head 
+   p3 slur  not written                          MARKED-ARC   Violin I bar 75      slur beat 0 -> bar 76 beat 1 two_columns_at_end + two_columns_at_end 
+   p3 slur  not written                          MARKED-ARC   Violin I bar 81      slur beat 0 -> bar 82 beat 1 two_columns_at_end 
+   p3 slur  not written                          MARKED-ARC   Viola bar 77         slur beat 0 -> bar 78 beat 0 unread_ink_at_end 
+== FAR NOTE 1
+   p2 tie   tie missing                          MARKED-ARC   Violin I bar 26      beat 0 F4                    run written tie, not in the file 
+== KIND UNREAD 10
+   p2 tie   tie missing                          MARKED-ARC   Violin II bar 31     beat 0 B3                    step_conflict 
+   p3 tie   tie missing                          MARKED-ARC   Flutes bar 53        beat 0 Eb6                   step_conflict CHORD
+   p3 tie   tie missing                          BLUE         Clarinets bar 54     beat 0 Ab4                   chord_twin_note_unread CHORD
+   p3 slur  not written                          MARKED-ARC   Flutes bar 74        slur beat 0 -> bar 74 beat 1 step_conflict 
+   p3 slur  not written                          MARKED-ARC   Bassoons bar 67      slur beat 0 -> bar 68 beat 0 step_between CHORD
+   p3 slur  not written                          MARKED-ARC   Bassoons bar 67      slur beat 0 -> bar 68 beat 0 step_between CHORD
+   p3 slur  not written                          MARKED-ARC   Violin II bar 63     slur beat 0 -> bar 64 beat 0 step_between 
+   p3 slur  not written                          MARKED-ARC   Violin II bar 73     slur beat 0 -> bar 74 beat 0 step_between 
+   p3 slur  not written                          MARKED-ARC   Violin II bar 77     slur beat 0 -> bar 78 beat 0 step_between 
+   p3 slur  not written                          MARKED-ARC   Viola bar 63         slur beat 0 -> bar 64 beat 0 step_between 
+== KIND WRONG 1
+   p3 tie   tie missing                          MARKED-ARC   Clarinets bar 52     beat 0 F5                    run written slur CHORD
+== NOT TRACED 2
+   p3 tie   wrong kind (slur)                    HIDDEN       Horns bar 62         beat 0 G4                    box untraced 
+   p3 slur  not written                          HIDDEN       Violin I bar 66      slur beat 0 -> bar 66 beat 1 box untraced 
+== NOTE 23
+   p2 tie   note lost                            MARKED-ARC   Horns bar 23         beat 0 D5                    note one step off 
+   p2 tie   note lost                            MARKED-ARC   Violin I bar 27      beat 0 F4                    note missing alone 
+   p2 tie   note lost                            MARKED-ARC   Flutes bar 44        beat 0 C6                    note missing alone 
+   p2 tie   note lost                            MARKED-ARC   Flutes bar 44        beat 0 Eb6                   note missing alone 
+   p2 tie   note lost                            MARKED-ARC   Flutes bar 45        beat 0 C6                    note one step off CHORD
+   p2 tie   note lost                            HIDDEN       Flutes bar 48        beat 0 D6                    note one step off CHORD
+   p2 tie   note lost                            MARKED-ARC   Oboes bar 48         beat 0 F5                    chord member missing CHORD
+   p2 tie   note lost                            MARKED-ARC   Clarinets bar 48     beat 0 G4                    note one step off CHORD
+   p2 tie   note lost                            MARKED-ARC   Bassoons bar 48      beat 0 B2                    note one step off CHORD
+   p2 tie   note lost                            MARKED-ARC   Bassoons bar 48      beat 0 D3                    chord member missing CHORD
+   p3 tie   note lost                            MARKED-ARC   Flutes bar 53        beat 0 C6                    note one step off CHORD
+   p3 tie   note lost                            MARKED-ARC   Flutes bar 54        beat 0 Eb6                   note one step off CHORD
+   p3 tie   note lost                            HIDDEN       Oboes bar 49         beat 0 F5                    note one step off CHORD
+   p3 tie   note lost                            HIDDEN       Oboes bar 49         beat 0 G5                    chord member missing CHORD
+   p3 tie   note lost                            MARKED-ARC   Clarinets bar 49     beat 0 E4                    note one step off CHORD
+   p3 tie   note lost                            MARKED-ARC   Clarinets bar 49     beat 0 G4                    note one step off CHORD
+   p3 tie   note lost                            MARKED-OTHER Clarinets bar 53     beat 0 F5                    chord member missing CHORD
+   p3 tie   note lost                            MARKED-ARC   Clarinets bar 54     beat 0 F5                    note one step off CHORD
+   p3 tie   note lost                            MARKED-ARC   Bassoons bar 49      beat 0 D3                    note one step off CHORD
+   p3 tie   note lost                            MARKED-ARC   Bassoons bar 52      beat 0 A3                    note one step off CHORD
+   p3 tie   note lost                            HIDDEN       Bassoons bar 53      beat 0 A3                    note: accidental only CHORD
+   p3 tie   note lost                            HIDDEN       Bassoons bar 54      beat 0 A3                    note: accidental only CHORD
+   p3 tie   note lost                            HIDDEN       Horns bar 50         beat 0 D5                    chord member missing CHORD
+== WRITTEN WRONG 9
+   p2 slur  extra                                HIDDEN       Flutes bar 48        extra slur beat 0            note one step off CHORD
+   p2 slur  wrong notes                          HIDDEN       Violin I bar 38      slur beat 0 -> bar 38 beat 0 slur's own 
+   p2 slur  wrong notes                          HIDDEN       Violin I bar 42      slur beat 0 -> bar 42 beat 0 slur's own 
+   p3 slur  extra                                MARKED-ARC   Flutes bar 49        extra slur beat 0            slur's own CHORD
+   p3 slur  extra                                MARKED-ARC   Oboes bar 49         extra slur beat 0 -> bar 50  note one step off CHORD
+   p3 slur  wrong notes                          HIDDEN       Bassoons bar 77      slur beat 0 -> bar 78 beat 0 slur's own CHORD
+   p3 slur  extra                                HIDDEN       Horns bar 49         extra slur beat 0 -> bar 50  chord member missing CHORD
+   p3 slur  extra                                HIDDEN       Horns bar 50         extra slur beat 0 -> bar 51  chord member missing CHORD
+   p3 slur  extra                                MARKED-ARC   Horns bar 62         extra slur beat 0 -> bar 64  slur's own 

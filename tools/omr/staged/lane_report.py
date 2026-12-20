@@ -55,6 +55,8 @@ from fractions import Fraction
 from typing import Any, Dict, Iterable, Iterator, List, Optional, Sequence, Tuple
 
 from tools.omr.staged import counter_kinds as _CK     # ROADMAP 2.440
+from tools.omr.staged import red_bar_reasons as _RBR     # ROADMAP 2.464
+from tools.omr.staged import bar_truth as _BT     # ROADMAP 2.475: Sean's answered bars, by place, pitch included
 
 DERIVED_CHECK = False
 ROOT = pathlib.Path(__file__).resolve().parents[3]
@@ -84,6 +86,29 @@ STORED_QUANTITIES = ("duration", "rest_is_not_a_rest", "notehead_is_not_a_notehe
                      "notehead_is_an_eighth_rest", "arc_kind")
 #: Verdict quantities an arm saves in full next to its MusicXML (`<plate>.<arm>.extra.json`) -- not scored, read by a lane's own per-item readout.
 EXTRA_QUANTITIES = ("page_arc_binding",)
+#: ROADMAP 2.601 round 2: the reads the loss ledger needs to name where a mark was first lost, kept LEAN in the arm's
+#: mini-record under `lean_reads` (after every older key, so a reader of `observations` / `verdicts` sees the same bytes):
+#: every verdict, observation and abstention of these quantities on the counted pages, without its evidence lists.
+LEAN_GROUPS: Dict[str, Tuple[str, ...]] = {
+    "accidental": ("accidental", "accidental_owner", "accidental_is_not_an_accidental", "accidental_staff_position"),
+    "pitch": ("notehead_staff_position", "notehead_position", "pitch"),
+    "mark_reading": ("dynamic", "direction", "dynamic_is_not_a_dynamic", "dynamic_letter", "wedge_box",
+                     "wedge_anchor"),   # 2.601 r4: where a read wedge was bound / why it was not (Probe I)
+    "words": ("direction_word",),
+    "ink_reads": ("ink", "head_ink", "cell_ink_pieces", "unboxed_rest_shape", "empty_bar_rest_search"),
+    "arc_trace": ("page_arc", "page_span", "system_arc"),
+    "articulation": ("dot_role", "fermata_owner"),
+    "slash": ("stem_slash", "tremolo_binding"),   # 2.601 r4: the binder's page verdict (Probe I)
+    "clef": ("clef",),
+    "rest_refusal": ("rest_is_not_a_rest",),
+}
+LEAN_QUANTITIES = frozenset(q for qs in LEAN_GROUPS.values() for q in qs)
+#: The evidence lists a lean read drops (they name other rows; the ledger never follows them).
+LEAN_DROP = ("considered", "used", "correlated", "basis", "excluded", "basis_from")
+#: A detail value longer than this (as JSON) is dropped and its name listed under `detail["_dropped"]`.
+LEAN_DETAIL_CHARS = 400
+#: Detail keys kept whole whatever their length (ROADMAP 2.601 r4): the binder's per-stem list is the only record of which stem a slash bound to, or why not.
+LEAN_DETAIL_WHOLE = {"tremolo_binding": ("stems",)}
 #: Modules whose code runs in GATHER: a flag named in one of them cannot show in an ADJUDICATE-only replay.
 GATHER_MODULES = ("gather.py", "positions.py", "arcs_system.py", "detector_views.py", "second_hollow.py",
                   "stem_end_heads.py", "legacy.py", "page_marks.py", "page_owner.py", "barline_columns.py", "page_strokes.py", "page_heads.py",
@@ -472,6 +497,25 @@ def own_direction_box(d: dict, boxes: Dict[str, dict]) -> Optional[list]:
     return d.get("box")
 
 
+_LONG_TYPES = ("whole", "half")
+
+
+def printed_type(el: "ET.Element") -> str:
+    """ROADMAP 2.455: the value a written note's OWN head shows, from its `<type>` and `<notehead filled>`.
+
+    A note of a string chord reprinted as printed (2.449, `_string_chord_reprint`) is written on the chord's `<type>` with
+    `<notehead filled="yes">` where its printed head is black: a black head on a whole or a half is the quarter head it is printed with,
+    not the half the `<type>` says. Read from `<type>` alone, the counters showed such a note as "value changed half (was quarter)".
+    Every other note is its `<type>`. The file holds no more than that: a black head says "a quarter or shorter", and the head's own shape
+    on a half or a whole is the quarter's (a shorter note shows its flag or beam, which the note keeps); a hollow head shorter than the chord
+    (a half under a whole) carries no mark, so it reads as the chord's type. Reads the file, changes no byte of it."""
+    typ = el.findtext("type") or "?"
+    nh = el.find("notehead")
+    if nh is not None and nh.get("filled") == "yes" and typ in _LONG_TYPES and el.find("rest") is None:
+        return "quarter"
+    return typ
+
+
 def parse_symbols(xml: str, boxes: Dict[str, dict]) -> Dict[str, Any]:
     """The written file as symbols: `hosts` (notes / rests with their sub-marks), `loose` (directions anchored to the
     next note, and attributes) -- each with page and centre where the glyph key gives one."""
@@ -549,12 +593,13 @@ def parse_symbols(xml: str, boxes: Dict[str, dict]) -> Dict[str, Any]:
                     if acc:
                         sub["accidental"].append(acc)
                     sub["dot"].extend(["."] * len(el.findall("dot")))
-                    typ = el.findtext("type") or "?"
+                    xml_type = el.findtext("type") or "?"
+                    typ = printed_type(el)
                     beams = [b.text for b in el.findall("beam")]
                     if beams:
                         sub["beam"].append("/".join(beams))
-                    elif typ in SHORT and not is_rest:
-                        sub["flag"].append(typ)
+                    elif xml_type in SHORT and not is_rest:
+                        sub["flag"].append(xml_type)
                     for t in el.findall("tie"):
                         sub["tie"].append(t.get("type"))
                     tm = el.find("time-modification")
@@ -643,6 +688,36 @@ def reparse_arm(plate: str, arm: str, tag: str, work: pathlib.Path, count_pages:
     return old
 
 
+def lean_reads(record: Dict[str, Any], pages: Iterable[int]) -> List[Dict[str, Any]]:
+    """ROADMAP 2.601 round 2: every row of a `LEAN_QUANTITIES` quantity on `pages` (verdicts, observations, abstentions),
+    each tagged `row` = which list it came from, without the `LEAN_DROP` evidence lists, and with any detail value longer
+    than `LEAN_DETAIL_CHARS` dropped (its name kept in `detail["_dropped"]`). Reads the record; changes nothing in it."""
+    cp = set(pages)
+    out: List[Dict[str, Any]] = []
+    for row, key in (("observation", "observations"), ("abstention", "abstentions"), ("verdict", "verdicts")):
+        for r in record.get(key) or ():
+            if r.get("quantity") not in LEAN_QUANTITIES or page_of(r.get("subject")) not in cp:
+                continue
+            lean = {k: v for k, v in r.items() if k not in LEAN_DROP and k != "detail"}
+            lean["row"] = row
+            det = r.get("detail")
+            if isinstance(det, dict):
+                keep: Dict[str, Any] = {}
+                dropped: List[str] = []
+                for k, v in det.items():
+                    if len(json.dumps(v, default=str)) > LEAN_DETAIL_CHARS and k not in LEAN_DETAIL_WHOLE.get(r.get("quantity"), ()):
+                        dropped.append(k)
+                    else:
+                        keep[k] = v
+                if dropped:
+                    keep["_dropped"] = dropped
+                lean["detail"] = keep
+            elif det is not None:
+                lean["detail"] = det
+            out.append(lean)
+    return out
+
+
 def run_arm(plate: str, arm: str, flags: Sequence[Tuple[str, str, str]], mode: str, tag: str,
             work: pathlib.Path, count_pages: Sequence[int], gather_record: Optional[pathlib.Path] = None) -> Dict[str, Any]:
     """One (plate, arm) in THIS process: set the flags, replay or load, export traced, write the arm's files."""
@@ -690,16 +765,19 @@ def run_arm(plate: str, arm: str, flags: Sequence[Tuple[str, str, str]], mode: s
         diff = [k for k in stored if k not in set(same)]
         control = dict(stored=len(stored), same=len(same), differ=len(diff), first_differ=sorted(k[0] for k in diff)[:10])
     mini = {"observations": glyph_obs, "abstentions": [], "verdicts": [v for v in vs if v["quantity"] in JQ]}
+    mini["lean_reads"] = lean_reads(result["record"], cp)       # ROADMAP 2.601 r2: last key, so older readers see the same arrays
     work.mkdir(parents=True, exist_ok=True)
     stem = "%s.%s" % (plate, arm)
     (work / (stem + ".musicxml")).write_text(xml)
     extra = [v for v in vs if v["quantity"] in EXTRA_QUANTITIES]
-    if extra:       # ROADMAP 2.274 step 2: the page-arc binding verdicts (per-run status / ends) next to the arm's file, for the per-arc readout
-        (work / (stem + ".extra.json")).write_text(json.dumps(extra, default=str))
+    # ROADMAP 2.274 step 2: the page-arc binding verdicts (per-run status / ends) next to the arm's file, for the per-arc readout.
+    # ROADMAP 2.601 r2: written even when empty, so "no arc binding on these pages" is told from "not saved".
+    (work / (stem + ".extra.json")).write_text(json.dumps(extra, default=str))
     (work / (stem + ".mini-record.json")).write_text(json.dumps(mini, default=str))
     out = dict(plate=plate, arm=arm, mode=mode, flags=[list(f) for f in flags], hosts=sym["hosts"], loose=sym["loose"],
                red_bars=_count(red.get("bars") if isinstance(red, dict) else red), bars_held_out=_count(report.get("bars_held_out_sum")),
                notes_not_written=report.get("notes_not_written_total"), control=control,
+               red_bar_reasons=_RBR.restrict(report["red_bar_reasons"], cp),      # ROADMAP 2.464: unread / red / partial by first-loss reason
                # ROADMAP 2.323: not-printed copies (print-object="no", counted on the sample pages) and `<forward>` elements (the whole file)
                unprinted=sym["unprinted"], part_names=sym.get("part_names"),
                unprinted_copies=sum(1 for u in sym["unprinted"] if u["page"] is None or u["page"] in cp), forwards=sym["forwards"],
@@ -1482,6 +1560,18 @@ def gather_one(plate: str, arm: str, flag_env: Dict[str, str], pages: Sequence[i
 
 BASELINE_ROOT = RECORDS / "sample-baselines"
 BASELINE_MAIN_REF = "origin/main"
+#: ROADMAP 2.328 r2: paths under `tools/omr` whose later main commits do NOT change what a reader reads, so merging one in
+#: after the baseline does not stale it. Anything else under `tools/omr` still refuses.
+NON_READER_PATHS = (
+    "tools/omr/tests",                     # tests read the tree; they are never read by a reader
+    "tools/omr/staged/lane_report.py",    # report-only: compares two readings, reads no page
+    "tools/omr/staged/loss_ledger.py",    # report-only: counts what the readings lost, reads no page
+    "tools/omr/staged/bar_truth.py",      # report-only: scores the written bars against Sean's truth, reads no page
+)
+READER_PATHSPEC = ("tools/omr",) + tuple(":(exclude)%s" % x for x in NON_READER_PATHS)
+#: ROADMAP 2.328 r3: the page each plate's baseline also reads ALONE, flag-off, when it is saved (a page read among the whole sample is
+#: not the same reading as that page read alone: staff names and carried meter come from neighbouring pages). Overridable by --check-page.
+DEFAULT_CHECK_PAGES = {"litolff": 2, "brahms": 0}
 BASELINE_FILES = ("symbols.json", "mini-record.json", "musicxml")
 BASELINE_OPTIONAL = ("extra.json",)
 #: Env vars `gather_one` sets itself; not part of the comparison.
@@ -1538,6 +1628,19 @@ def save_baseline(plate: str, work: pathlib.Path, commit: str, pages: Sequence[i
     return d
 
 
+def save_alone_check(d: pathlib.Path, plate: str, page: int, symbols: Dict[str, Any], seconds: float) -> pathlib.Path:
+    """ROADMAP 2.328 r3: store the plate's check page read ALONE (flag-off, this tree) beside the baseline files, and record page, file hash and
+    seconds in the manifest (`alone[str(page)]`)."""
+    sub = d / "check"
+    sub.mkdir(exist_ok=True)
+    f = sub / ("%s.p%d.symbols.json" % (plate, page))
+    f.write_text(json.dumps(symbols))
+    man = json.loads((d / "manifest.json").read_text())
+    man.setdefault("alone", {})[str(page)] = dict(file="check/%s" % f.name, sha=_sha(f), seconds=round(seconds), date=time.strftime("%Y-%m-%d %H:%M:%S"))
+    (d / "manifest.json").write_text(json.dumps(man, indent=1) + "\n")
+    return f
+
+
 def baseline_refusals(man: Dict[str, Any], d: pathlib.Path, plate: str, pages: Sequence[int], loaded: Sequence[int], tag: str,
                       cell_map: Optional[str], cell_ver: Optional[str], env: Dict[str, str], flags: Sequence[Tuple[str, str, str]],
                       repo: pathlib.Path = ROOT, main_ref: str = BASELINE_MAIN_REF) -> List[str]:
@@ -1549,14 +1652,14 @@ def baseline_refusals(man: Dict[str, Any], d: pathlib.Path, plate: str, pages: S
     if _git(["merge-base", "--is-ancestor", c, "HEAD"], repo).returncode != 0:
         why.append("baseline commit %s is not an ancestor of this lane's HEAD" % c[:9])
     else:
-        later = git_out(["rev-list", "%s..%s" % (c, main_ref), "--", "tools/omr"], repo)
-        mine = git_out(["rev-list", "%s..HEAD" % c, "--", "tools/omr"], repo)
+        later = git_out(["rev-list", "%s..%s" % (c, main_ref), "--"] + list(READER_PATHSPEC), repo)
+        mine = git_out(["rev-list", "%s..HEAD" % c, "--"] + list(READER_PATHSPEC), repo)
         if later is None or mine is None:
             why.append("cannot tell whether main moved the readers after %s (%s or HEAD unreadable)" % (c[:9], main_ref))
         else:
             merged = sorted(set(later.split()) & set(mine.split()))
             if merged:
-                why.append("this branch has merged %d main commit(s) after the baseline that touch tools/omr (%s)"
+                why.append("this branch has merged %d main commit(s) after the baseline that touch a reader under tools/omr (%s)"
                            % (len(merged), ", ".join(m[:9] for m in merged[:4])))
     if list(man.get("pages") or ()) != list(pages):
         why.append("page list differs: baseline %s, this run %s" % (man.get("pages"), list(pages)))
@@ -1619,19 +1722,81 @@ def find_baseline(plate: str, pages: Sequence[int], loaded: Sequence[int], tag: 
     return None, cands[0][2], first
 
 
-def compare_check(base_off: Dict[str, Any], check: Dict[str, Any], page: int, tol: float) -> Dict[str, Any]:
+def _measure_no(m: Any) -> Optional[int]:
+    try:
+        return int(str(m))
+    except (TypeError, ValueError):
+        return None
+
+
+def page_rows(a: Dict[str, Any], page: int) -> Tuple[Dict[str, Any], int]:
+    """ROADMAP 2.328 r2: the rows of ONE page of a reading, with `(rows, rows left out)`. A row with a page of its own is that page's.
+    A row with none (clef / key / meter, a padding rest, a direction with no note after it) is keyed by bar only; its page is the page
+    the SAME FILE's notes put that bar number on. A bar no note of the file sits on cannot be attributed: it is left out (never
+    compared, and counted by the caller). Bar numbers are then made relative to the page's first bar, because a two-page gather and a
+    sixteen-page gather number the same bar differently."""
+    mp: Dict[int, Any] = {}
+    amb = set()
+    first: Optional[int] = None
+    for h in a["hosts"]:
+        n = _measure_no(h.get("measure"))
+        if n is None:
+            continue
+        if n in mp and mp[n] != h.get("page"):
+            amb.add(n)
+        mp.setdefault(n, h.get("page"))
+        if h.get("page") == page:
+            first = n if first is None else min(first, n)
+
+    def rel(d: dict, n: Optional[int]) -> dict:
+        d = dict(d)
+        if n is not None and first is not None:
+            d["measure"] = str(n - first)
+        return d
+    hosts = [rel(h, _measure_no(h.get("measure"))) for h in a["hosts"] if h.get("page") == page]
+    loose: List[dict] = []
+    left = 0
+    for d in a["loose"]:
+        n = _measure_no(d.get("measure"))
+        p = d.get("page")
+        if p is None:
+            p = None if n is None or n in amb else mp.get(n)
+        if p is None or n is None or (p == page and first is None):
+            left += 1
+        elif p == page:
+            loose.append(rel(d, n))
+    return dict(hosts=hosts, loose=loose), left
+
+
+def compare_check(base_off: Dict[str, Any], check: Dict[str, Any], page: int, tol: float, words: str = "lenient") -> Dict[str, Any]:
     """The control that can fail: the shared OFF reading of ONE page against this lane's own flag-off reading of that page.
     `equal` only when the exported marks are identical (nothing gained, lost or changed, by kind); a page with no written
-    mark proves nothing and is refused too."""
-    def sub(a: Dict[str, Any]) -> Dict[str, Any]:
-        return dict(hosts=[h for h in a["hosts"] if h.get("page") in (None, page)],
-                    loose=[d for d in a["loose"] if d.get("page") in (None, page)])
-    b, c = sub(base_off), sub(check)
+    mark proves nothing and is refused too. Rows are those of THIS page in each file (`page_rows`): a row with no page of its own is
+    attributed through its bar, or left out on both sides (`left_out`), never compared against another page's. `words`: the text
+    reader is not repeatable run to run, so by default a difference ONLY in `words` does not refuse (`words_only` carries it, to be
+    printed); `words="strict"` refuses it too."""
+    b, lb = page_rows(base_off, page)
+    c, lc = page_rows(check, page)
+    bn, cn = base_off.get("part_names") or {}, check.get("part_names") or {}
+    on_page = {h["part"] for h in b["hosts"] + c["hosts"]}
+    names = {p: [bn.get(p), cn.get(p)] for p in sorted(on_page) if bn and cn and bn.get(p) != cn.get(p)}
+    if names:       # the page's staves are named from pages the check did not load: say so, count no marks
+        return dict(page=page, equal=False, differs={}, words_only=None, names=names, marks=len(b["hosts"]) + len(b["loose"]),
+                    hosts=[len(b["hosts"]), len(c["hosts"])], left_out=[lb, lc], empty=False)
     d = diff_arms(b, c, tol)
     moved = {k: v for k, v in d["counts"].items() if any(v.values())}
+    wmoved = moved.pop("words", None)
     n = len(b["hosts"]) + len(b["loose"])
-    return dict(page=page, equal=not moved and len(b["hosts"]) == len(c["hosts"]) and n > 0, differs=moved,
-                marks=n, hosts=[len(b["hosts"]), len(c["hosts"])], empty=(n == 0 and not c["hosts"] and not c["loose"]))
+    wd: Optional[Dict[str, Any]] = None
+    if wmoved:
+        wd = dict(gained=wmoved["gained"], lost=wmoved["lost"], changed=wmoved["changed"],
+                  gained_words=sorted(str(x["value"]) for x in d["changes"] if x["kind"] == "words" and x["side"] == "gained"),
+                  lost_words=sorted(str(x["value"]) for x in d["changes"] if x["kind"] == "words" and x["side"] == "lost"))
+        if words == "strict":
+            moved["words"] = wmoved
+    return dict(page=page, equal=not moved and len(b["hosts"]) == len(c["hosts"]) and n > 0, differs=moved, words_only=wd,
+                marks=n, hosts=[len(b["hosts"]), len(c["hosts"])], left_out=[lb, lc],
+                empty=(n == 0 and not c["hosts"] and not c["loose"]))
 
 
 def read_check_page(plate: str, page: int, flags: Sequence[Tuple[str, str, str]], sample: Dict[str, Any], tag: str,
@@ -1664,6 +1829,13 @@ def resolve_check_page(spec: str, plates: Sequence[str], sample: Dict[str, Any])
         plate = hit[0]
     if plate not in plates or page not in sample["plates"][plate]["pages"]:
         raise SystemExit("--check-page %s: not one of %s's counted sample pages %s" % (spec, plate, sample["plates"].get(plate, {}).get("pages")))
+    pages = sample["plates"][plate]["pages"]
+    near = sorted(n for n in (page - 1, page + 1) if n in pages)
+    if near:
+        free = [n for n in pages if n - 1 not in pages and n + 1 not in pages]
+        raise SystemExit("--check-page %s: page %s of %s sits next to sample page(s) %s, so the shared reading carries marks that reach across "
+                         "the page edge (ties, arcs) that a page-sized check gather cannot -- not a fair single-page proof. Name one of "
+                         "%s's pages with no sample neighbour: %s" % (spec, page, plate, near, plate, free))
     return plate, page
 
 
@@ -1687,9 +1859,24 @@ def resolve_shared_off(plate: str, flags: Sequence[Tuple[str, str, str]], sample
         info["refused"] = ["no --check-page for %s: the control that can fail was not run" % plate]
         return info, None
     base = json.loads((d / ("%s.off.symbols.json" % plate)).read_text())
+    against = "sample"
+    alone = (man.get("alone") or {}).get(str(page))
+    if alone:       # ROADMAP 2.328 r3: like with like -- the page read alone then, against the page read alone now
+        af = d / alone["file"]
+        if not af.exists() or _sha(af) != alone["sha"]:
+            info["refused"] = ["the baseline's saved alone read of page %d is missing or changed since it was made" % page]
+            return info, None
+        base_chk, against = json.loads(af.read_text()), "alone"
+    else:
+        base_chk = base
     chk = (baseline.get("read_check") or read_check_page)(plate, page, flags, sample, tag, work)
-    res = compare_check(base, chk, page, 0.5 * PLATES[plate]["unit"])
-    info["check"] = dict(page=page, equal=res["equal"], differs=res["differs"], marks=res["marks"])
+    res = compare_check(base_chk, chk, page, 0.5 * PLATES[plate]["unit"], words=baseline.get("words") or "lenient")
+    info["check"] = dict(page=page, equal=res["equal"], differs=res["differs"], marks=res["marks"], words_only=res["words_only"],
+                         left_out=res["left_out"], names=res.get("names"), against=against)
+    if res.get("names"):
+        info["refused"] = ["page %d takes staff names from pages this check did not load (%s): choose a page whose staves are named on it "
+                           "or on the plate's context page" % (page, "; ".join("%s: %s vs %s" % (p, a, b) for p, (a, b) in res["names"].items()))]
+        return info, None
     if not res["equal"]:
         info["refused"] = ["check page %d read flag-off on this tree DIFFERS from the shared reading: %s" % (
             page, ", ".join("%s %s" % (k, "/".join("%s %d" % (s, n) for s, n in v.items() if n)) for k, v in res["differs"].items())
@@ -1704,7 +1891,8 @@ def resolve_shared_off(plate: str, flags: Sequence[Tuple[str, str, str]], sample
 
 def make_baseline(flags: Sequence[Tuple[str, str, str]], plates: Sequence[str], out: pathlib.Path, tag: str, workers: int,
                   sample: Dict[str, Any], repo: pathlib.Path = ROOT, root: Optional[pathlib.Path] = None,
-                  main_ref: str = BASELINE_MAIN_REF) -> List[pathlib.Path]:
+                  main_ref: str = BASELINE_MAIN_REF, check_pages: Optional[Dict[str, int]] = None,
+                  read_check: Optional[Any] = None) -> List[pathlib.Path]:
     """`--make-baseline`: read the OFF arm only, on a CLEAN checkout of a main commit, and save it. Refuses a dirty `tools/omr`
     or a HEAD that is not on main (a baseline from a lane's tree would be the very thing the compare must never trust)."""
     head = git_out(["rev-parse", "HEAD"], repo)
@@ -1720,6 +1908,12 @@ def make_baseline(flags: Sequence[Tuple[str, str, str]], plates: Sequence[str], 
                                    cell_map_version(p), omr_env(dict(os.environ), [f[0] for f in flags]),
                                    {n: off for n, off, _on in flags}, repo=repo, root=root))
         print("baseline saved: %s" % saved[-1])
+        pg = (check_pages or {}).get(p, DEFAULT_CHECK_PAGES.get(p))
+        if pg is not None:      # ROADMAP 2.328 r3: and the plate's check page read ALONE on this same tree, kept beside it
+            t0 = time.time()
+            sym = (read_check or read_check_page)(p, pg, flags, sample, tag, work)
+            save_alone_check(saved[-1], p, pg, sym, time.time() - t0)
+            print("baseline alone read of %s page %d saved (%d s)" % (p, pg, time.time() - t0))
     return saved
 
 
@@ -1727,8 +1921,17 @@ def baseline_lines(plate: str, info: Dict[str, Any]) -> List[str]:
     """The control line(s) the report prints for a plate that asked for the shared baseline."""
     if info["used"]:
         c = info["check"]
-        return ["  baseline: SHARED OFF reading from main %s (read %s); check page %d read flag-off on THIS tree: IDENTICAL (%d marks)"
-                % ((info["commit"] or "?")[:9], info["date"], c["page"], c["marks"])]
+        w = c.get("words_only")
+        same = "IDENTICAL (%d marks)" % c["marks"]
+        if w:
+            same = ("IDENTICAL (%d marks) except words: gained %d, lost %d: lost %s, gained %s; the text reader is not repeatable run to run"
+                    % (c["marks"], w["gained"], w["lost"], w["lost_words"], w["gained_words"]))
+        lo = c.get("left_out") or [0, 0]
+        vs = ("against the baseline's own alone read of page %d" if c.get("against") == "alone"
+              else "against the page's rows in the sample read (page %d)") % c["page"]
+        return ["  baseline: SHARED OFF reading from main %s (read %s); check page %d read flag-off on THIS tree, %s: %s; "
+                "page-less rows with no page to be attributed to, left out on both sides: %d in the shared file, %d in the check file"
+                % ((info["commit"] or "?")[:9], info["date"], c["page"], vs, same, lo[0], lo[1])]
     out = ["  baseline: SHARED READING REFUSED -- this plate's OFF arm was read on THIS tree (as without --baseline)%s"
            % (" [baseline main %s, %s]" % ((info["commit"] or "?")[:9], info["date"]) if info["commit"] else "")]
     out += ["      refused: " + r for r in info["refused"]]
@@ -1805,6 +2008,10 @@ def run_report(flags: Sequence[Tuple[str, str, str]], plates: Sequence[str], mod
                 pre[(p, "off")] = off_sym
             else:
                 notes.append("SHARED BASELINE REFUSED for %s -- reading this lane's OWN off arm: %s" % (p, "; ".join(info["refused"])))
+            for ln in baseline_lines(p, info):      # at once, not only in the final report (ROADMAP 2.328 r2)
+                print(ln, flush=True)
+            if off_sym is None and baseline.get("required"):
+                raise SystemExit("--baseline-required: the shared OFF reading was refused for %s (above); not reading this lane's own OFF arm" % p)
     done = read_arms(flags, plates, mode, work, tag, workers, sample, reuse=reuse, preloaded=pre)
     rep: Dict[str, Any] = dict(flags=[list(f) for f in flags], mode=mode, plates={}, notes=notes)
     if bl:
@@ -1815,13 +2022,15 @@ def run_report(flags: Sequence[Tuple[str, str, str]], plates: Sequence[str], mod
         d = diff_arms(off, on, tol=0.5 * PLATES[p]["unit"])
         jm = judged_moves(work / ("%s.off.mini-record.json" % p), work / ("%s.on.mini-record.json" % p), p,
                           off["hosts"], on["hosts"])
+        btm = _BT.moves_for_arms(p, work / ("%s.off.musicxml" % p), work / ("%s.on.musicxml" % p), off["hosts"], on["hosts"])      # ROADMAP 2.475
         all_changes[p], all_same[p] = d["changes"], d["same"]
         un = unjudged_for_plate(p, d["changes"], work / ("%s.on.mini-record.json" % p))
         all_unjudged[p] = un["unjudged"]
         rep["plates"][p] = dict(pages=pages[p], counts=d["counts"], hosts=d["hosts"], paired=d["paired"],
                                 red_bars=[off["red_bars"], on["red_bars"]],
                                 notes_not_written=[off["notes_not_written"], on["notes_not_written"]],
-                                control=control_of(off["control"], on["control"]), judged=jm, seconds=[off["seconds"], on["seconds"]],
+                                red_bar_reasons=[off.get("red_bar_reasons"), on.get("red_bar_reasons")],
+                                control=control_of(off["control"], on["control"]), judged=jm, bar_truth=btm, seconds=[off["seconds"], on["seconds"]],
                                 unjudged=dict(n=len(un["unjudged"]), judged=un["judged"], no_place=un["no_place"],
                                               by_kind=dict(collections.Counter(c["kind"] for c in un["unjudged"])),
                                               places=unjudged_lines(p, un["unjudged"])))
@@ -1853,6 +2062,31 @@ def landing_line(rep: Dict[str, Any]) -> str:
     return "LANDING CHECK FAILS: judged right->wrong " + rwt + ", UNWRITTEN->WRONG %d (a note OFF left unwritten that ON writes against Sean's answer) -- must be 0 to land (wrong->right %s)" % (uw, bt)
 
 
+_RED_KIND_SAYS = (("unread", "UNREAD  (nothing read in the bar; written empty, marked)"),
+                  ("red", "RED     (written, every note red: does not add up)"),
+                  ("partial", "PARTIAL (read part kept, red gap)"))
+
+
+def red_reason_lines(pair: Optional[Sequence[Optional[Dict[str, Any]]]], top: int = 6) -> List[str]:
+    """ROADMAP 2.464: every bar the file marks red, by kind and the reason it was FIRST lost (`red_bar_reasons.py`), counted on the
+    sample's pages, OFF -> ON. The `red bars` line above counts only the RED kind (and says so); this is the whole table."""
+    if not pair or not pair[0] or not pair[1]:
+        return ["  every red bar by first-loss reason: not in this report (an arm written before 2.464)"]
+    off, on = pair
+    tot = [sum(a[k]["bars"] for k in a) for a in (off, on)]
+    L = ["  EVERY RED BAR, by kind and the reason it was first lost (sample pages; OFF -> ON): %d -> %d" % tuple(tot)]
+    for kind, says in _RED_KIND_SAYS:
+        L.append("    %s %d -> %d" % (says, off[kind]["bars"], on[kind]["bars"]))
+        names = sorted(set(off[kind]["by_reason"]) | set(on[kind]["by_reason"]),
+                       key=lambda n: -max(off[kind]["by_reason"].get(n, 0), on[kind]["by_reason"].get(n, 0)))
+        for n in names[:top]:
+            L.append("        %-46s %3d -> %3d" % (n, off[kind]["by_reason"].get(n, 0), on[kind]["by_reason"].get(n, 0)))
+        if len(names) > top:
+            L.append("        (%d more reasons: %d -> %d bars)" % (len(names) - top, sum(off[kind]["by_reason"].get(n, 0) for n in names[top:]),
+                                                               sum(on[kind]["by_reason"].get(n, 0) for n in names[top:])))
+    return L
+
+
 def render_text(rep: Dict[str, Any]) -> str:
     L = []
     flags = ", ".join("%s (OFF=%s ON=%s)" % tuple(f) for f in rep["flags"]) or "(no flag)"
@@ -1865,9 +2099,10 @@ def render_text(rep: Dict[str, Any]) -> str:
         L.append("  file:   " + format_counts(r["counts"]))
         # ROADMAP 2.440: say what each counter counts (counter_kinds.py) -- red bars are a LOSS shown on the print; `notes not written` is a
         # SUM of reasons (duplicates, another staff's copy, refusals and real misses together), never a count of lost notes
-        L.append("  red bars %s -> %s %s | notes not written (a sum of reasons, %s: NOT lost notes) %s -> %s"
+        L.append("  red bars (the RED kind only, whole file: bars written with every note red; NOT unread bars, NOT partial bars -- see below) %s -> %s %s | notes not written (a sum of reasons, %s: NOT lost notes) %s -> %s"
                  % (r["red_bars"][0], r["red_bars"][1], _CK.tag("bars_written_red", "bars"), _CK.kind_of("notes_not_written_total"),
                     r["notes_not_written"][0], r["notes_not_written"][1]))
+        L.extend(red_reason_lines(r.get("red_bar_reasons")))
         c = r["control"]
         if c is None:
             L.append("  control: no saved verdicts to compare (re-gather mode) -- OFF==record NOT CHECKED")
@@ -1896,6 +2131,7 @@ def render_text(rep: Dict[str, Any]) -> str:
         if m:
             L.append("  judged tiles found by place %d (at another id than asked %d) | by id key, no position %d | position but no mark here %d"
                      % (m.get("place", 0), m.get("place_moved_id", 0), m.get("key", 0), m.get("place_no_mark", 0) + m.get("place_no_box", 0)))
+        L.extend(_BT.lines_for_report(r.get("bar_truth")))      # ROADMAP 2.475: Sean's answered BARS, pitch included, by place
         u = r.get("unjudged")
         if u:
             L.append("  NOT JUDGED: %d changed places no tile of Sean's covers (%d are covered; %d have no page place): %s -> unjudged.txt"
@@ -1908,6 +2144,7 @@ def render_text(rep: Dict[str, Any]) -> str:
             L.append("      NOT FOUND (no written event at its place; neither right nor wrong)  %s tile %s %s  was %s" % (w["item"], w["tile"], w["subject"], w["was"]))
     L.append("")
     L.append(landing_line(rep))
+    L.append(_BT.landing_line({p: r.get("bar_truth") for p, r in rep["plates"].items()}))
     t = rep["tiles"]
     L.append("")
     L.append("tiles: %d (%d from the changes, %d controls), seed %d -> tiles/ (sheet.png), key.json outside the folder"
@@ -2008,10 +2245,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                          "(needs --from gather --cell-map master; --flag NAME sets that flag at its OFF value for the reading)")
     ap.add_argument("--baseline", default=None, choices=("shared",),
                     help="ROADMAP 2.328: --from gather: take the OFF arm from the saved shared reading and read only ON, if every condition holds "
-                         "(else REFUSED, loudly, and the OFF arm is read as usual); needs --check-page")
+                         "(else REFUSED, loudly, at once, and the OFF arm is read as usual unless --baseline-required); needs --check-page, "
+                         "a page with no sample page next to it")
+    ap.add_argument("--baseline-required", action="store_true",
+                    help="--baseline shared: exit when the shared reading is refused instead of reading this lane's own OFF arm (the refusal is printed at once either way)")
+    ap.add_argument("--check-words", default="lenient", choices=("lenient", "strict"),
+                    help="--baseline shared: `lenient` (default) lets the check page differ from the shared reading in `words` ONLY (printed, not refused: the text "
+                         "reader is not repeatable run to run); `strict` refuses on words too -- a lane that changes the words reader must pass it")
     ap.add_argument("--baseline-commit", default=None, metavar="SHA", help="--baseline shared: use only the reading made at this main commit")
     ap.add_argument("--check-page", action="append", default=[], metavar="[PLATE:]N",
-                    help="--baseline shared: the sample page (per plate) that this lane's own flag-off tree re-reads and must equal the shared reading on")
+                    help="--baseline shared: the sample page (per plate) that this lane's own flag-off tree re-reads and must equal the shared reading on; "
+                         "--make-baseline: the page each plate's baseline ALSO reads alone (default litolff:2, brahms:0)")
     ap.add_argument("--reuse", action="store_true", help="development: re-parse the arms already in DIR/work")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--work")
@@ -2094,16 +2338,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if mode != "gather" or CELL_MAP is None:
             raise SystemExit("--make-baseline / --baseline shared need --from gather and --cell-map (the shared reading is a re-gather from the master cells)")
     if a.make_baseline:
-        make_baseline(flags, plates, out, tag, min(4, max(1, a.workers)), sample)
+        make_baseline(flags, plates, out, tag, min(4, max(1, a.workers)), sample,
+                      check_pages=dict(resolve_check_page(c, plates, sample) for c in a.check_page))
         return 0
     baseline = None
     if a.baseline:
         checks = dict(resolve_check_page(c, plates, sample) for c in a.check_page)
         if not checks:
             raise SystemExit("--baseline shared needs --check-page [PLATE:]N: the one page this tree re-reads flag-off to prove the shared reading (rule 7)")
-        baseline = dict(check_pages=checks, commit=a.baseline_commit)
-    elif a.check_page:
-        raise SystemExit("--check-page only goes with --baseline shared")
+        baseline = dict(check_pages=checks, commit=a.baseline_commit, required=a.baseline_required, words=a.check_words)
+    elif a.check_page or a.baseline_required:
+        raise SystemExit("--check-page and --baseline-required only go with --baseline shared")
     rep = run_report(flags, plates, mode, out, tag, a.seed, min(4, max(1, a.workers)), sample, notes, reuse=a.reuse,
                      unjudged_tiles=min(12, max(0, a.unjudged_tiles)), baseline=baseline)
     print(render_text(rep))

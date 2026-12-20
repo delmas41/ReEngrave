@@ -1,0 +1,113 @@
+== commits
+BASE 7a8d548451f950189d550a81b1d3ce912b06125b  TAG adb758760451ea8793c461ef0846e5f064556e22
+git log --oneline 7a8d54845..adb758760: 189 commits (39 merges, 150 non-merge)
+changed under tools/omr: 90 files changed, 14920 insertions(+), 104 deletions(-)
+files changed by area: tests 58, staged 31, tools/omr/measure_extractor.py 1
+
+== ROADMAP items named in commit subjects (oldest first; a subject names it, the tree decides whether it is ON)
+  0.38    6c4f5f6ba 2.446: one-sign cut at 0.85 sp (signs 0.38-0.76, barline+stem 0.95-1.43), measured both sides
+  0.62    d2554dbf4 2.453: real-pixel controls, flag row, candidate cut 0.62 from the whole-plate probe
+  0.76    6c4f5f6ba 2.446: one-sign cut at 0.85 sp (signs 0.38-0.76, barline+stem 0.95-1.43), measured both sides
+  0.85    6c4f5f6ba 2.446: one-sign cut at 0.85 sp (signs 0.38-0.76, barline+stem 0.95-1.43), measured both sides
+  0.95    6c4f5f6ba 2.446: one-sign cut at 0.85 sp (signs 0.38-0.76, barline+stem 0.95-1.43), measured both sides
+  1.43    6c4f5f6ba 2.446: one-sign cut at 0.85 sp (signs 0.38-0.76, barline+stem 0.95-1.43), measured both sides
+  2.148   f502c2030 2.450: the hollow direction is marked as main marks a black box read hollow (plain where 2.148 read it, blue where only the trimmed ink did)
+  2.386   46e379adb Land ROADMAP 2.386 OMR_STEM_FROM_PAGE_INK ON (manager, under Sean's 12-12 handover); clear 2.458's two open findings
+  2.407   5b19fb30f ROADMAP: claim 2.407 round 6 (a tremolo slash is not a beam) and 2.421 (read-only trace of ties and slurs read and not written)
+  2.421   5b19fb30f ROADMAP: claim 2.407 round 6 (a tremolo slash is not a beam) and 2.421 (read-only trace of ties and slurs read and not written)
+  2.422   d8e2a31bd ROADMAP: claim 2.422 (an arc across a system break is one arc; build 1 of 2.421)
+  2.423   b5644b78a ROADMAP: claim 2.423-2.426 (false page beams; arc ends by touching ink; stacked arcs at a system break; blue/unwritten census)
+  2.426   b5644b78a ROADMAP: claim 2.423-2.426 (false page beams; arc ends by touching ink; stacked arcs at a system break; blue/unwritten census)
+  2.427   99fc89d2d ROADMAP: claim 2.427-2.429 (stem joins beam by ink; printed key read before filled; arc tip along a staff line)
+  2.428   42c45f6b3 2.428: a printed key read by where its signs stand; a header-ink raise stands only where the page's other printings confirm it (OMR_KEY_READ_BEFORE_FI
+  2.429   99fc89d2d ROADMAP: claim 2.427-2.429 (stem joins beam by ink; printed key read before filled; arc tip along a staff line)
+  2.430   238dcd6ee ROADMAP: claim 2.430-2.432 (staff line as a mark study; who claims first; clarinet in A key fill)
+  2.432   238dcd6ee ROADMAP: claim 2.430-2.432 (staff line as a mark study; who claims first; clarinet in A key fill)
+  2.433   7c851440d ROADMAP: claim 2.433 (staff line claimed first; beams read from the page claim their ink)
+  2.434   bbc6527ed ROADMAP: claim 2.434 (a sharp boxed as a dynamic is still read as a sharp)
+  2.435   82da44550 ROADMAP: claim 2.435 (the scoreboard: what the file gets wrong, by general cause); 2.434 stopped before build
+  2.436   5b8cfd6cd ROADMAP: claim 2.436 (a small test run sees what the whole movement sees, or says what it cannot)
+  2.437   f25d03950 ROADMAP: claim 2.437 (value marks joined by ink) and 2.438 (a hollow head is a head) -- Sean: Themes 1 and 2
+  2.438   f25d03950 ROADMAP: claim 2.437 (value marks joined by ink) and 2.438 (a hollow head is a head) -- Sean: Themes 1 and 2
+  2.439   864d41d97 ROADMAP: claim 2.439 (theme 3: two players placed by x before voices are counted)
+  2.440   f243ed492 ROADMAP: claim 2.440 (every counter says what it counts); DECISIONS: a lane that finds a counter misleads fixes the counter (Sean: Yes)
+  2.441   fbaab5383 ROADMAP: claim 2.441 (hollow heads the detector boxed, refused at ADJUDICATE; Sean: All of it)
+  2.442   e14d05fba ROADMAP: claim 2.442 (stem ends at its own beam) and 2.443 (decided half notes reach the file); Sean: All of it
+  2.443   e14d05fba ROADMAP: claim 2.442 (stem ends at its own beam) and 2.443 (decided half notes reach the file); Sean: All of it
+  2.444   c57f15857 ROADMAP: claim 2.444 (the remaining Litolff half notes; Sean: Start the lane on the remaining half notes)
+  2.445   d468199c5 ROADMAP: claim 2.445 (false bars and unwritten whole-bar rests; Sean: Yes, start it)
+  2.446   c3f9c2c5f ROADMAP: claim 2.446 (false bars: one repeat sign is one barline, a key-change slot is no bar; Sean: Both)
+  2.447   f0392eb43 ROADMAP: claim 2.447 (a decided note keeps its length; EVALUATE share_stem_value / reconcile_duration; Sean: Start it)
+  2.448   f32931ac9 ROADMAP: claim 2.448 (a larger truth: Sean judges bars side by side; gather all his labels first; Litolff page first)
+  2.449   231fb5892 ROADMAP: claim 2.449-2.452 (string chord layout, one head one note, clef change is a clef, dot binds its head; Sean: Let's get 4 more lanes running)
+  2.450   f09ddfa2e 2.450: twin boxes of one printed head take its fill from its ink (OMR_TWIN_FILL_FROM_INK, default OFF), real-mark controls
+  2.452   231fb5892 ROADMAP: claim 2.449-2.452 (string chord layout, one head one note, clef change is a clef, dot binds its head; Sean: Let's get 4 more lanes running)
+  2.453   c9b2f56d1 ROADMAP: claim 2.453 (mid-line clef changes read from their ink; Sean: Start it)
+  2.454   f3e8606e8 ROADMAP: claim 2.454 (Litolff pitches by cause), 2.455 (other staves as voices), 2.456 (a note keeps its dot); DECISIONS: Sean approves a lane queue o
+  2.455   f3e8606e8 ROADMAP: claim 2.454 (Litolff pitches by cause), 2.455 (other staves as voices), 2.456 (a note keeps its dot); DECISIONS: Sean approves a lane queue o
+  2.456   f3e8606e8 ROADMAP: claim 2.454 (Litolff pitches by cause), 2.455 (other staves as voices), 2.456 (a note keeps its dot); DECISIONS: Sean approves a lane queue o
+  2.457   cb05ddef7 ROADMAP: claim 2.457 (what still keeps a bar red, by cause; next in Sean's approved queue)
+  2.458   1e5f3b9af ROADMAP: claim 2.458 (a tremolo slash is never a note; next in Sean's approved queue)
+  2.459   62c23e29c ROADMAP: claim 2.459 (value-narrowed gaps), 2.460 (same-pitch arc is a tie); DECISIONS: second lane queue (Sean: Run it)
+  2.460   62c23e29c ROADMAP: claim 2.459 (value-narrowed gaps), 2.460 (same-pitch arc is a tie); DECISIONS: second lane queue (Sean: Run it)
+  2.461   3574569ac ROADMAP: claim 2.461 (a chord's half-seen second note is read on its mate's stem; next in Sean's second queue)
+  2.462   2d48b486e ROADMAP: 2.463 stopped at census (FINDINGS), folded into 2.462; claim 2.462 (a head against the barline is read; the barline claims only its own ink)
+  2.463   90b31638a ROADMAP: claim 2.463 (an eighth at a bar's end keeps its printed flag; overnight queue)
+  2.464   8098c4779 ROADMAP: claim 2.464 (every red bar counted with its first-loss reason; overnight queue)
+  2.465   40b25a656 DECISIONS + page-facts: in a two-voice bar a tie bends away from the middle (Sean); claim ROADMAP 2.465 to fix it
+  (50 items)
+
+== 'Land' commits (the ones that flip a default)
+  3e4ac7e2c Land ROADMAP 2.407 r6 ON (OMR_TREMOLO_SLASH_IS_NOT_A_BEAM; Sean: Land it and start the arcs build)
+  1d14cbc3a Land ROADMAP 2.422 ON (OMR_ARC_PIECE_AT_SYSTEM_EDGE; Sean: Yes)
+  a30bb2de6 Land ROADMAP 2.423 ON (OMR_BEAM_JOINS_STEMS; Sean: Yes)
+  cf9156d32 Land ROADMAP 2.428 ON (OMR_KEY_READ_BEFORE_FILL; Sean: Yes)
+  6ce70aae8 Land ROADMAP 2.432 ON (OMR_FILL_KEEPS_OWN_KEY; Sean: A)
+  bc11543f5 Land ROADMAP 2.439 ON (OMR_VOICES_PLACED_BY_X; Sean: Yes)
+  41b627028 Land ROADMAP 2.437, 2.438 ON, 2.440 (Sean: All of it)
+  625deab95 Land ROADMAP 2.441 ON: OMR_TWO_HEADS_ON_ONE_STEM default ON (Sean: All of it)
+  0138ab078 Land ROADMAP 2.442 ON: OMR_STEM_ENDS_AT_ITS_OWN_BEAM default ON (Sean: Land it)
+  44a4bd308 Land ROADMAP 2.445 ON: OMR_FOUND_REST_PAST_REST_BOXES default ON (Sean: Both)
+  388f14c3d Land ROADMAP 2.444 + 2.446 ON: OMR_CHORD_HEAD_RINGS, OMR_ONE_SIGN_ONE_BARLINE, OMR_SIGNATURE_SLOT_IS_NO_BAR default ON (Sean: Land both.)
+  f26589d4d Land ROADMAP 2.450 ON: OMR_TWIN_FILL_FROM_INK default ON (Sean: Land it); detail key twins renamed same_head_boxes (name collided with Q.CLAIMED_AREA.twins and closed its
+  49bb916f4 Land ROADMAP 2.447 + 2.449 ON (OMR_STRING_NOTE_KEEPS_ITS_LENGTH, OMR_STRING_CHORD_REPRINT default ON) and 2.452 counter split (Sean: Land both)
+  f3777447b Land ROADMAP 2.453 ON (OMR_CLEF_CHANGE_FROM_INK default ON; Sean: Land clef reader)
+  d33665083 Land ROADMAP 2.458 ON (OMR_SLASH_TREMOLO_ON_ITS_NOTE default ON) + 2.455 counter (manager, under Sean's 12-12 overnight handover)
+  76f3f6fbb Land ROADMAP 2.460 ON (OMR_ARC_EQUAL_STEPS_ONE_POSITION default ON; manager, under Sean's 12-12 overnight handover)
+  46e379adb Land ROADMAP 2.386 OMR_STEM_FROM_PAGE_INK ON (manager, under Sean's 12-12 handover); clear 2.458's two open findings
+  2b45e8e46 Land ROADMAP 2.465 OMR_ARC_OTHER_VOICE_IS_NOT_BETWEEN ON (manager, under Sean's 12-12 handover)
+  adb758760 Land ROADMAP 2.464 red-bar reasons counter (counter only; overnight, manager)
+
+== flag DEFAULTS that differ (same AST scanner on both trees; ON = the default state)
+flag                               BASE     TAG      GATHER? read in (TAG tree)
+OMR_ARC_PIECE_AT_SYSTEM_EDGE       absent   ON       no      page_arc_bind.py
+OMR_BEAM_JOINS_STEMS               absent   ON       no      beam_ink.py
+OMR_CHORD_HEAD_RINGS               absent   ON       YES     gather.py, stem_end_heads.py, wiring.py
+OMR_CLEF_CHANGE_FROM_INK           absent   ON       YES     clef_pagewide.py, gather.py
+OMR_DOT_JOINS_BY_INK               absent   ON       no      adjudicators/aug_dot_join.py, adjudicators/rhythm.py
+OMR_FILL_KEEPS_OWN_KEY             absent   ON       no      inferences.py
+OMR_FOUND_REST_PAST_REST_BOXES     absent   ON       no      export.py
+OMR_HOLLOW_HEAD_AT_STEM_END        absent   ON       YES     gather.py, stem_end_heads.py
+OMR_KEY_READ_BEFORE_FILL           absent   ON       no      adjudicators/header.py, key_kind_slots.py
+OMR_ONE_SIGN_ONE_BARLINE           absent   ON       no      measure_extractor.py
+OMR_SIGNATURE_SLOT_IS_NO_BAR       absent   ON       no      adjudicators/structure.py
+OMR_SLASH_TREMOLO_ON_ITS_NOTE      absent   ON       no      adjudicate.py, adjudicators/tremolo_binding.py, export.py
+OMR_STEM_ENDS_AT_ITS_OWN_BEAM      absent   ON       no      beam_strokes.py
+OMR_STEM_FROM_PAGE_INK             OFF      ON       no      adjudicators/rhythm.py
+OMR_STRING_CHORD_REPRINT           absent   ON       no      export.py
+OMR_STRING_NOTE_KEEPS_ITS_LENGTH   absent   ON       no      consequences.py
+OMR_TREMOLO_SLASH_IS_NOT_A_BEAM    absent   ON       no      beam_ink.py
+OMR_TWIN_FILL_FROM_INK             absent   ON       no      adjudicators/rhythm.py
+OMR_TWO_HEADS_ON_ONE_STEM          absent   ON       no      adjudicators/notehead_precision.py
+OMR_VOICES_PLACED_BY_X             absent   ON       no      export.py
+(20 flags changed default; 259 flags seen by the scan at BASE, 278 at TAG)
+
+== every OMR_* NAME in non-test source: added since BASE (21) / gone (0)  [catches value flags the scan misses]
+  + OMR_ARC_EQUAL_STEPS_ONE_POSITION   staged/adjudicators/ownership.py
+      not seen by the default scan; read as: (no environ line; named only)
+      docs/flags-2026-09.md default column: **ON** (roadmap 2.460, landed ON 2026-12-12, manager under Sean's 12-12 overnight handover; deny-list: set to 0/false/no/off to disable)
+  + OMR_ARC_OTHER_VOICE_IS_NOT_BETWEEN staged/adjudicators/ownership.py
+      not seen by the default scan; read as: (no environ line; named only)
+      docs/flags-2026-09.md default column: **ON** (roadmap 2.465, landed ON 2026-12-12, manager under Sean's 12-12 overnight handover; deny-list: set to 0/false/no/off to disable)
+
+blind spot: a flag read through a path the scan cannot parse and already present at BASE is NOT listed even if its default moved.

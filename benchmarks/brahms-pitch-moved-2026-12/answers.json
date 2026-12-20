@@ -1,0 +1,179 @@
+{
+ "roadmap": "2.467",
+ "sheet": "out/print/2467-natural-beside-a-sign/sheet.png (lane-2.467 worktree; crops.py regenerates)",
+ "asked": "In several the natural beside the sharp is clearly printed; tell me if any boxed note is not a natural. (Sheet README: what accidental is in force on the boxed note, and which printed sign gives it?)",
+ "answered_by": "Sean",
+ "date": "2026-12-13",
+ "answer_verbatim": "all of those boxed notes are naturals",
+ "our_reading": "each of the 12 boxed notes carries a natural (ours: he was not asked, and did not say, which printed sign gives it)",
+ "tiles": [
+  {
+   "tile": 1,
+   "plate": "brahms",
+   "page": 4,
+   "rg": "glyph/4/0/0/6/24",
+   "box": [
+    3471.955,
+    526.95,
+    3508.8625,
+    561.0825
+   ],
+   "label": "brahms p4 staff0 bar65 E5 truth +0 -> wrote E-15 blue",
+   "truth_accidental": "natural"
+  },
+  {
+   "tile": 2,
+   "plate": "brahms",
+   "page": 4,
+   "rg": "glyph/4/0/0/7/12",
+   "box": [
+    3735.6375,
+    434.5425,
+    3770.88,
+    465.6225
+   ],
+   "label": "brahms p4 staff0 bar66 E6 truth +0 -> wrote E-16 plain",
+   "truth_accidental": "natural"
+  },
+  {
+   "tile": 3,
+   "plate": "brahms",
+   "page": 5,
+   "rg": "glyph/5/0/11/5/2",
+   "box": [
+    4051.1787109375,
+    3189.2646484375,
+    4090.13330078125,
+    3222.5693359375
+   ],
+   "label": "brahms p5 staff11 bar84 E3 truth +0 -> wrote E-13 plain",
+   "truth_accidental": "natural"
+  },
+  {
+   "tile": 4,
+   "plate": "brahms",
+   "page": 12,
+   "rg": "glyph/12/0/9/2/3",
+   "box": [
+    1570.7875,
+    2579.9025,
+    1611.8575,
+    2613.2025
+   ],
+   "label": "brahms p12 staff9 bar217 B4 truth +0 -> wrote B14 blue",
+   "truth_accidental": "natural"
+  },
+  {
+   "tile": 5,
+   "plate": "brahms",
+   "page": 12,
+   "rg": "glyph/12/0/10/11/2",
+   "box": [
+    4389.8375,
+    2839.02,
+    4424.2475,
+    2871.765
+   ],
+   "label": "brahms p12 staff10 bar226 E4 truth +0 -> wrote E-14 plain",
+   "truth_accidental": "natural"
+  },
+  {
+   "tile": 6,
+   "plate": "brahms",
+   "page": 19,
+   "rg": "glyph/19/1/0/4/15",
+   "box": [
+    3074.57,
+    4132.2275,
+    3108.6325,
+    4158.66
+   ],
+   "label": "brahms p19 staff0 bar366 E5 truth +0 -> wrote E-15 plain",
+   "truth_accidental": "natural"
+  },
+  {
+   "tile": 7,
+   "plate": "brahms",
+   "page": 19,
+   "rg": "glyph/19/1/1/3/7",
+   "box": [
+    2318.305,
+    4354.1775,
+    2357.0,
+    4380.8825
+   ],
+   "label": "brahms p19 staff1 bar365 E5 truth +0 -> wrote E-15 plain",
+   "truth_accidental": "natural"
+  },
+  {
+   "tile": 8,
+   "plate": "brahms",
+   "page": 19,
+   "rg": "glyph/19/1/1/4/10",
+   "box": [
+    2849.2125,
+    4347.365,
+    2888.4525,
+    4378.975
+   ],
+   "label": "brahms p19 staff1 bar366 E5 truth +0 -> wrote E-15 blue",
+   "truth_accidental": "natural"
+  },
+  {
+   "tile": 9,
+   "plate": "brahms",
+   "page": 19,
+   "rg": "glyph/19/1/1/4/1",
+   "box": [
+    2849.2125,
+    4305.4,
+    2892.2675,
+    4339.4625
+   ],
+   "label": "brahms p19 staff1 bar366 A5 truth +0 -> wrote A-15 plain",
+   "truth_accidental": "natural"
+  },
+  {
+   "tile": 10,
+   "plate": "brahms",
+   "page": 19,
+   "rg": "glyph/19/1/1/5/4",
+   "box": [
+    3599.5525,
+    4387.4225,
+    3634.705,
+    4421.485
+   ],
+   "label": "brahms p19 staff1 bar367 B4 truth +0 -> wrote B-14 plain",
+   "truth_accidental": "natural"
+  },
+  {
+   "tile": 11,
+   "plate": "brahms",
+   "page": 19,
+   "rg": "glyph/19/1/9/6/12",
+   "box": [
+    3906.8425,
+    6222.97,
+    3944.175,
+    6258.1225
+   ],
+   "label": "brahms p19 staff9 bar368 B4 truth +0 -> wrote B-14 plain",
+   "truth_accidental": "natural"
+  },
+  {
+   "tile": 12,
+   "plate": "litolff",
+   "page": 2,
+   "rg": "glyph/2/1/7/5/4",
+   "box": [
+    1259.01,
+    3114.1375,
+    1281.06,
+    3133.9825
+   ],
+   "label": "litolff p2 staff7 bar39 E5 truth +0 -> wrote E-15 plain",
+   "truth_accidental": "natural"
+  }
+ ]
+}

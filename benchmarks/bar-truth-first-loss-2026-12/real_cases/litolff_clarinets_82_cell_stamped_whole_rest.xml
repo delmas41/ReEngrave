@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<score-partwise><part-list/>
+<part id="P2">
+<measure number="82"><attributes><divisions>24</divisions></attributes><note>
+        <rest measure="yes" />
+        <duration>48</duration>
+        <voice>1</voice>
+      </note>
+    </measure>
+</part>
+<part id="P3">
+<measure number="82"><attributes><divisions>24</divisions></attributes><note rg="cell/3/1/1/17" color="#1F6FEB">
+        <rest measure="yes" />
+        <duration>48</duration>
+        <voice>1</voice>
+      
+        <notations>
+          <other-notation type="single">reengrave:guessed {"candidates":[{"support":1.0,"value":"whole_bar_rest"},{"support":0.0,"value":"unread"}],"chosen":{"value":"whole_bar_rest"},"quantity":"empty_bar_whole_rest","rule":"empty_bar_whole_rest_found","stage":"ADJUDICATE"}</other-notation>
+        </notations>
+      </note>
+    </measure>
+</part>
+<part id="P4">
+<measure number="82"><attributes><divisions>24</divisions></attributes><note rg="glyph/3/1/2/17/6" color="#1F6FEB">
+        <pitch>
+          <step>C</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>48</duration>
+        <voice>1</voice>
+        <type>half</type>
+        <notations>
+          <slur number="1" type="stop" />
+          <slur number="2" type="stop" />
+          <other-notation type="single">reengrave:guessed {"candidates":[{"beam_levels":0,"beats":1.0,"dots":0,"support":1.0,"written":1.0},{"beam_levels":0,"beats":2.0,"dots":0,"support":1.0,"written":2.0}],"chosen":{"beam_levels":0,"beats":2.0,"dots":0,"written":2.0},"quantity":"duration","rule":"collapse_narrowed_by_bar","stage":"INFER"}</other-notation>
+        </notations>
+      </note>
+    </measure>
+</part>
+</score-partwise>

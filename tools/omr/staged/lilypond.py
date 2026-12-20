@@ -195,6 +195,12 @@ class _Bar:
     #: ROADMAP 2.345. The 2.333 spot words (`SX.DROPPED_HEAD_SPOT_WORD`) of a decided whole-bar rest bar: that bar's rest is built from the meter
     #: alone (`_lily_measure_rest`), so the words an unwritten head filed on it cannot ride the event and are carried here.
     spot_words: Tuple[str, ...] = ()
+    #: ROADMAP 2.481. True on a run's first bar when its header clef rests on no clef mark read (`SX.header_clef_guessed_at`):
+    #: the `\\clef` written there is blue, and a blue "clef" stands over the bar on every line the guess governs.
+    clef_guess: bool = False
+    #: ROADMAP 2.593 r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`): a clef change printed after this bar's marks -- written after them (an event
+    #: carries it, `ev["clef_after"]`; a decided whole-bar rest, which is rebuilt from the meter, carries it here)
+    clef_after: Optional[str] = None
 
 
 def _lily_gap_text(gap_units: int, divisions: int,
@@ -515,6 +521,8 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                   counters: Dict[str, int],
                   divisions: int,
                   drops: Optional[Any] = None,
+                  held_systems: Optional[set] = None,
+                  mark_unsized: bool = False,
                   ) -> Tuple[List[_Bar], List[Dict[str, Any]], List[Dict[str, Any]]]:
     """This part's bars in DOCUMENT order, plus the two LilyPond "lanes" a
     hairpin plan is built over.
@@ -561,10 +569,33 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
     lane1: List[Dict[str, Any]] = []
     in_force: Optional[Dict[str, Any]] = None
     for sys_key, maybe_run, sys_bars in SX._tacet_walk(part, offsets, spans):
+        if maybe_run is None and held_systems and sys_key in held_systems:
+            # ROADMAP 2.527: the twin of `staged.export._held_out_span` -- the join held this part's staff out here, so every bar is
+            # UNREAD (red), never a tacet rest; clef and key are the part's last ones (it states none of its own).
+            sys_meter = meters.get(sys_key)
+            last = bars[-1] if bars else None
+            clef = last.clef if last is not None else (part[0].clef if part else None)
+            key = last.key if last is not None else (SX._key_dict(part[0].fifths) if part else None)
+            for i in range(sys_bars):
+                meter = SX._meter_dict(meter_at(sys_meter, i)) or in_force
+                bars.append(_Bar("empty", meter, clef, key, reason=SX.UNREAD_BAR_MARK_REASON_UNREAD))
+                counters["bars_unread_held_out_system"] += 1
+                if meter is not None:
+                    in_force = meter
+            continue
         if maybe_run is None:
             sys_meter = meters.get(sys_key)
             for i in range(sys_bars):
                 meter = SX._meter_dict(meter_at(sys_meter, i))
+                if meter is None and mark_unsized:
+                    # ROADMAP 2.551: the twin of `staged.export._pad_tacet_span`'s `unsized_unread` -- the bar stands, UNREAD (red),
+                    # sized by the meter in force; clef and key are the part's last ones (it states none of its own).
+                    last = bars[-1] if bars else None
+                    clef = last.clef if last is not None else (part[0].clef if part else None)
+                    key = last.key if last is not None else (SX._key_dict(part[0].fifths) if part else None)
+                    bars.append(_Bar("empty", in_force, clef, key, reason=SX.UNREAD_BAR_MARK_REASON_UNREAD))
+                    counters["tacet_bars_unread_without_meter"] += 1
+                    continue
                 if meter is None:
                     # ⚠️ NOT WRITTEN, exactly as `staged.export._pad_tacet_
                     # span` refuses: a MusicXML rest -- and a LilyPond one --
@@ -597,6 +628,11 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
             if meter is not None:
                 in_force = meter
             cell = run.cells.get(i)
+            # ROADMAP 2.593 r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`): the clef of each bar, the changes read inside the line included (the MusicXML's
+            # `_clef_at_bar`), and a change printed after some of the bar's marks written after them; OFF: the line's header clef, as before
+            _ink_clef = SX.clef_bar_from_ink_enabled()
+            _clef_i = SX._clef_at_bar(run, i) if _ink_clef else run.clef
+            _clef_mid = (run.clef_mid_bar or {}).get(i) if _ink_clef else None
             # ROADMAP 2.314 r4: the SAME per-bar decline `_part_xml` makes, so the two files cannot disagree
             SX.one_chord.bar_declines(False)
             SX.one_chord.bar_declines(SX._two_stems_declined(rec, run, i, cell, judged, divisions))
@@ -611,6 +647,7 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                     events = _sized
             _hoist_fermata(events)
             _merge_dot_role_marks(events)
+            _clef_after = _clef_mid[0] if (_clef_mid and events and SX.mark_clef_after(events, _clef_mid)) else None
 
             if not events:
                 # ⚠️ AN EVENTLESS BAR IS A BAR WE READ NOTHING IN, not a bar
@@ -623,7 +660,7 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                 counters["empty_bars_padded"] += 1
                 counters["empty_bars_padded_without_meter"] += (
                     1 if judged is None else 0)
-                bars.append(_Bar("empty", judged, run.clef, key,
+                bars.append(_Bar("empty", judged, _clef_i, key,
                                  directions=directions, condensed=condensed,
                                  reason=SX.UNREAD_BAR_MARK_REASON_UNREAD))
                 continue
@@ -694,7 +731,7 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                         shared_rests)
                     counters["fermatas_duplicated_across_voices"] += sum(
                         1 for e in shared_rests if e.get("fermata"))
-                bars.append(_Bar("partial", meter, run.clef, key,
+                bars.append(_Bar("partial", meter, _clef_i, key,
                                  directions=directions, pieces=pieces,
                                  condensed=condensed,
                                  where=(run.page, run.system, run.staff, i)))
@@ -743,7 +780,7 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                     if drops is not None:
                         for _ in range(n_rows):
                             drops(SX._BAR_SUM_REFUSAL, run.page, run.system)
-                bars.append(_Bar("empty", judged, run.clef, key,
+                bars.append(_Bar("empty", judged, _clef_i, key,
                                  directions=directions, condensed=condensed,
                                  reason=SX._BAR_SUM_REFUSAL))
                 continue
@@ -769,10 +806,10 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                 bars.append(_Bar(
                     "empty",
                     judged if carried_meter_rest_enabled() else meter,
-                    run.clef, key, directions=directions,
+                    _clef_i, key, directions=directions,
                     condensed=condensed,
                     fermata=bool(events[0].get("fermata")),
-                    spot_words=tuple(events[0].get("unread_spot_words") or ())))
+                    spot_words=tuple(events[0].get("unread_spot_words") or ()), clef_after=_clef_after))
                 continue
 
             # ⚠️ `streams` IS ALREADY COMPUTED, ABOVE, FOR THE HOLD-OUT CHECK
@@ -789,7 +826,7 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
 
             if streams is None:
                 lane0.extend(events)
-                bars.append(_Bar("single", meter, run.clef, key,
+                bars.append(_Bar("single", meter, _clef_i, key,
                                  events=events, directions=directions,
                                  condensed=condensed,
                                  meter_return=meter_return, red=red,
@@ -807,7 +844,7 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                 counters["rests_duplicated_across_voices"] += len(shared_rests)
             counters["fermatas_duplicated_across_voices"] += sum(
                 1 for e in shared_rests if e.get("fermata"))
-            bars.append(_Bar("two_voice", meter, run.clef, key,
+            bars.append(_Bar("two_voice", meter, _clef_i, key,
                              streams=(v1, v2), directions=directions,
                              condensed=condensed, meter_return=meter_return,
                              red=red,
@@ -822,6 +859,9 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                     % (run.page, run.system, run.staff, len(bars) - _run_first_bar, run.n_measures))
             bars[_run_first_bar + meter_unread_cell].meter_unread = True
             counters["meters_not_read"] += 1
+        if SX.header_clef_guessed_at(run, 0) and len(bars) > _run_first_bar:
+            # ROADMAP 2.481: the run's header clef rests on no clef mark read -- its first bar says so in blue (as MusicXML does)
+            bars[_run_first_bar].clef_guess = True
     SX.one_chord.bar_declines(False)
     return bars, lane0, lane1
 
@@ -886,11 +926,31 @@ def _unread_marks_suffix(ev: Dict[str, Any], counters: Optional[Dict[str, int]])
     `arc: tie or slur unread` (`unread_arc_words`, set on the heads by `export._mark_half_written_arcs`, the same words read, never re-listed)
     and 2.333's `unread note` spot (`unread_spot_words`). Red words above the event; no note, rest or time is written."""
     arc = list(dict.fromkeys(w for h in (ev.get("noteheads") or ()) for w in (h.get("unread_arc_words") or ())))
+    from . import not_dropped as _ND      # ROADMAP 2.594 rule 2 (default ON since 2026-12-17): an arc left open, on a note with no arc -- the same words as the MusicXML
+    arc += [w for w in _ND.open_arc_words(ev) if w not in arc]
     spot = list(ev.get("unread_spot_words") or ())
     if counters is not None:
         counters["arcs_marked_for_an_unread_note"] = counters.get("arcs_marked_for_an_unread_note", 0) + len(arc)
         counters["dropped_head_spots_marked"] = counters.get("dropped_head_spots_marked", 0) + len(spot)
     return _red_words_markup(arc + spot)
+
+
+def _tweak_first(text: str, ch: str) -> str:
+    """ROADMAP 2.593 r8: `-\\tweak color #guessedColor` before the first `ch` (`~` a tie, `(` a slur start) the legacy text writes as a
+    post-event -- outside any `{...}` markup and any quoted text, never an escaped `\\(`. The text unchanged where there is none."""
+    depth, quoted = 0, False
+    for i, c in enumerate(text):
+        if c == '"' and (i == 0 or text[i - 1] != "\\"):
+            quoted = not quoted
+        elif quoted:
+            continue
+        elif c == "{":
+            depth += 1
+        elif c == "}":
+            depth -= 1
+        elif c == ch and depth == 0 and (i == 0 or text[i - 1] != "\\"):
+            return text[:i] + "-\\tweak color #guessedColor " + text[i:]
+    return text
 
 
 def _lily_event_marked(ev: Dict[str, Any], wedges: Dict[int, str],
@@ -901,7 +961,29 @@ def _lily_event_marked(ev: Dict[str, Any], wedges: Dict[int, str],
     text = _lily_event_status(ev, wedges, dyns, counters, plain)
     if ev.get("kind") in SX._NOT_A_PRINTED_MARK:
         return text
-    return text + _unread_marks_suffix(ev, counters)
+    blue = ""
+    if not plain:
+        # ROADMAP 2.593 r8: a tie or slur whose kind follows a guessed note is DRAWN blue (a LilyPond tie or slur is one object, coloured at its
+        # start): `-\tweak color` on the first `~` / `(` the legacy text wrote after the note
+        kinds = {k_ for h in (ev.get("noteheads") or ()) for k_, role_, _r in SX.arc_guess_ends(h.get("guess")) if role_ == "start"}
+        if "tie" in kinds:
+            text = _tweak_first(text, "~")
+        if "slur" in kinds:
+            text = _tweak_first(text, "(")
+    if any(SX.arc_guess_starts(h.get("guess")) for h in (ev.get("noteheads") or ())):
+        # ROADMAP 2.593 r7: the MusicXML's blue words at the first note of an arc whose kind follows a guessed note (the notes are blue as guesses)
+        from . import head_place_ink as _HPI
+        blue = '^\\markup { \\with-color #guessedColor "%s" }' % _ly_escape(_HPI.ARC_FOLLOWS_GUESS_WORD)
+    clef = (" \\clef %s" % _legacy._clef_to_lily(ev["clef_after"])) if ev.get("clef_after") else ""      # ROADMAP 2.593 r7: after this event's ink
+    if SX.unread_slur_numbers(ev):
+        # ROADMAP 2.595 r3 (`OMR_ARC_UNREAD_KIND_DRAWN`): an arc whose kind is unread starts here -- drawn dashed in the unread red (the MusicXML twin:
+        # `export._dashed_unread_slurs`); the colour is the export's own constant, not a new red
+        hx = SX.UNREAD_BAR_MARK_COLOR.lstrip("#")
+        rgb = " ".join("%.3f" % (int(hx[k:k + 2], 16) / 255.0) for k in (0, 2, 4))
+        text = "\\once \\slurDashed \\once \\override Slur.color = #(rgb-color %s) " % rgb + text
+        if counters is not None:
+            counters["arcs_kind_unread_drawn"] = counters.get("arcs_kind_unread_drawn", 0) + 1
+    return text + _unread_marks_suffix(ev, counters) + blue + clef
 
 
 def _lily_event_status(ev: Dict[str, Any], wedges: Dict[int, str],
@@ -1185,9 +1267,11 @@ def _staff_block(rec: SX.Record, part: Sequence[SX.StaffRun], name: str,
                  spans: Optional[Sequence[Tuple[Tuple[int, int], int]]],
                  meters: Dict[Tuple[int, int], Any],
                  counters: Dict[str, int], divisions: int,
-                 indent: str = "    ", drops: Optional[Any] = None) -> str:
+                 indent: str = "    ", drops: Optional[Any] = None,
+                 held_systems: Optional[set] = None, mark_unsized: bool = False) -> str:
     bars, lane0, lane1 = _collect_bars(rec, part, offsets, spans, meters,
-                                       counters, divisions, drops=drops)
+                                       counters, divisions, drops=drops, held_systems=held_systems,
+                                       mark_unsized=mark_unsized)
     wedges: Dict[int, str] = {}
     wedges.update(_legacy._lily_wedge_plan(lane0))
     wedges.update(_legacy._lily_wedge_plan(lane1))
@@ -1217,9 +1301,15 @@ def _staff_block(rec: SX.Record, part: Sequence[SX.StaffRun], name: str,
             # the next REAL bar's directive change is computed against
             # whatever the LAST REAL bar left standing.
             if bar.clef != prev_clef:
+                if bar.clef_guess:
+                    lines.append(f'{indent}  \\once \\override Staff.Clef.color = #guessedColor')
                 lines.append(f'{indent}  \\clef '
                             f'{_legacy._clef_to_lily(bar.clef or "treble")}')
                 prev_clef = bar.clef
+            if bar.clef_guess:
+                # ROADMAP 2.481: said on every line the guessed clef governs, written anew or carried
+                lines.append(f'{indent}  <>^\\markup {{ \\with-color #guessedColor "clef" }}')
+                counters["clef_guess_marks"] += 1
             if bar.key != prev_key:
                 lines.append(f'{indent}  \\key '
                             f'{_legacy._lily_key_name(bar.key or {})} \\major')
@@ -1231,6 +1321,14 @@ def _staff_block(rec: SX.Record, part: Sequence[SX.StaffRun], name: str,
                 lines.append(f'{indent}  \\time {n}/{d}')
             prev_meter = bar.meter
         lines.append(f'{indent}  ' + _render_bar(bar, wedges, counters))
+        # ROADMAP 2.593 r7: a clef printed after this bar's marks -- written after the bar's rest (a decided whole-bar rest carries it here), or
+        # after the event that carried it; either way it is the clef in force from the next bar, so the next bar does not state it again
+        evs = list(bar.events or ()) + [e for st in (bar.streams or ()) for e in st]
+        carried = next((e["clef_after"] for e in evs if e.get("clef_after")), None)
+        if bar.clef_after is not None and carried is None:
+            lines.append(f'{indent}  \\clef {_legacy._clef_to_lily(bar.clef_after)}')
+        if (bar.clef_after or carried) is not None:
+            prev_clef = bar.clef_after or carried
     lines.append(f'{indent}}}')
     return "\n".join(lines)
 
@@ -1271,12 +1369,17 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
         SX._pair_arcs(rec, parts, counters))
     wedges_dropped = collections.Counter(SX._place_wedges(rec, parts, counters))
 
-    offsets, numbering = SX._document_bar_offsets(parts)
+    offsets, numbering = SX._document_bar_offsets(parts, SX._number_line_held_runs(rec))     # held staves: 2.527 + 2.551 (empty when turned off)
     spans = None if offsets is None else SX._spans_from_numbering(numbering)
+    unnamed_parts = set(provenance.get("unidentified_parts") or ())
+    held_by_part: Dict[int, set] = SX._held_places_by_part(provenance)       # ROADMAP 2.527 / 2.551 (empty with both flags turned off)
     meters: Dict[Tuple[int, int], Any] = {}
     for p in parts:
         for r in p:
             meters[(r.page, r.system)] = r.meter
+    if SX.held_out_is_marked_enabled():         # ROADMAP 2.551: the twin of `staged.export.to_musicxml`'s own lines
+        for r in rec.__dict__.get("_held_out_marked_runs") or ():
+            meters.setdefault((r.page, r.system), r.meter)
     # ⚠️⚠️ ROADMAP 2.8/3.5: THE SAME RULER THE MUSICXML EXPORTER USES, over
     # the SAME `parts` -- `_divisions` is a pure function of the document's
     # own tuplet ratios, so calling it a second time here can never disagree
@@ -1286,11 +1389,13 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
     divisions = SX._divisions(parts)
 
     part_blocks: List[str] = []
-    for part in parts:
+    for pi, part in enumerate(parts):
         name = next((r.name for r in part if r.name), None) or SX._default_name(part)
         part_blocks.append(
             _staff_block(rec, part, name, offsets, spans, meters, counters,
-                        divisions, drops=_drop_at_render))
+                        divisions, drops=_drop_at_render, held_systems=held_by_part.get(pi),
+                        # ROADMAP 2.551: an unsized tacet bar is marked unread only in a part the join NAMED (as MusicXML pads only those)
+                        mark_unsized=SX.held_out_is_marked_enabled() and pi not in unnamed_parts))
 
     version = _lilypond_version()
     # ⚠️ THE SAME FALLBACK `_legacy._score_partwise` USES, over the SAME
@@ -1301,7 +1406,8 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
 
     n_guessed = int(counters.get("guessed_notes", 0)
                     + counters.get("guessed_rests", 0)
-                    + counters.get("guessed_dynamics", 0))
+                    + counters.get("guessed_dynamics", 0)
+                    + counters.get("clef_guess_marks", 0))     # ROADMAP 2.481: a guessed clef is a blue symbol too
     lines = [f'\\version "{version}"', ""]
     if n_guessed:
         lines += [f"guessedColor = #{SX.GUESS_COLOR_LILY}", ""]
@@ -1401,7 +1507,12 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
         "written": int(counters.get("unread_bar_marks_written", 0)),
     }
     _ubm = report["unread_bar_marks"]
-    _ubm_expected = _ubm["unread"] + _ubm["held_out_sum"] + _ubm["partial"]
+    if counters.get("bars_unread_held_out_system"):     # ROADMAP 2.527 (absent with the flag turned off)
+        _ubm["held_out_system"] = int(counters["bars_unread_held_out_system"])
+    if counters.get("tacet_bars_unread_without_meter"):     # ROADMAP 2.551 (absent with the flag turned off)
+        _ubm["tacet_without_meter"] = int(counters["tacet_bars_unread_without_meter"])
+    _ubm_expected = (_ubm["unread"] + _ubm["held_out_sum"] + _ubm["partial"] + _ubm.get("held_out_system", 0)
+                     + _ubm.get("tacet_without_meter", 0))
     if _ubm["written"] != _ubm_expected:
         raise SX.Unbalanced(
             "lilypond unread-bar marks written (%d) do not equal unread "

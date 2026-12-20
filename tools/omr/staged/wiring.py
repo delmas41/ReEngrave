@@ -259,12 +259,6 @@ KNOWN_GAPS: Dict[str, str] = {
         "the lane's audit of the bands, read by nothing."),
     "DETAIL Q.PAGE_BEAM_TIP.tip_clean": (
         "same as `Q.PAGE_BEAM.views_filed` above: the page beam reader's tip reading (M4a, `OMR_PAGE_BEAMS` OFF), read by nothing since 2.319."),
-    "DETAIL Q.EMPTY_BAR_REST_SEARCH.bar_width_px": (
-        "⚠️ RECORDED-ONLY BY DESIGN -- ROADMAP 2.52. The bar's own canonical "
-        "width, so a crop pass can draw the bar's extent without re-deriving "
-        "it from `cell.image_no_staff` a second time. No code consumes it; "
-        "it is recorded for the crop/report script, not threaded to a "
-        "decision."),
     "DETAIL Q.EMPTY_BAR_REST_SEARCH.n_components": (
         "how many connected-ink components this cell's search considered, "
         "written only on the `not_rest_shaped_or_positioned` miss so a "
@@ -332,12 +326,6 @@ KNOWN_GAPS: Dict[str, str] = {
         "probability taxonomy, and an uncalibrated number consumed as "
         "evidence measured ECE 0.1277 — worse than none. Opening it means "
         "deciding what a tier is FOR, which is a judgement and not a wire."),
-    "DETAIL Q.MARGIN_LABEL.reader_alias": (
-        "the alias the READER's own lexicon fired on, beside the raw text. "
-        "⚠️ WORTH OPENING: `adjudicate_instrument` deliberately re-runs the "
-        "lexicon on the STRING so the resolution is re-interpretable, and "
-        "this field is the reader's competing answer — a second reading of "
-        "the same ink, which is what the record exists to keep apart."),
     "DETAIL Q.DIRECTION_WORD.page_n_read": (
         "⚠️ RANKED WORK, and CLAUDE.md already names it: *the ranked next "
         "step is to move the two OCR rungs into the record as INDEPENDENT "

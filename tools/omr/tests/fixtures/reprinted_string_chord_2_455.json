@@ -1,0 +1,12 @@
+{
+ "source": "Brahms 1 (Breitkopf) page 0, system 0, staff 13 (Contrabass), cell 1 bar: 20261210-night record re-adjudicated, OMR_STRING_NOTE_KEEPS_ITS_LENGTH=1, OMR_STRING_CHORD_REPRINT=1 (lane-2.449 86830887f); the exporter's own _measure_events_xml lines for the stop",
+ "divisions": 16,
+ "glyphs": [
+  "glyph/0/0/13/1/1",
+  "glyph/0/0/13/1/4"
+ ],
+ "note_lines": [
+  "      <note rg=\"glyph/0/0/13/1/1\">\n        <pitch>\n          <step>C</step>\n          <octave>3</octave>\n        </pitch>\n        <duration>48</duration>\n        <voice>1</voice>\n        <type>half</type>\n        <dot/>\n      </note>",
+  "      <note rg=\"glyph/0/0/13/1/4\">\n        <chord/>\n        <pitch>\n          <step>B</step>\n          <alter>-1</alter>\n          <octave>3</octave>\n        </pitch>\n        <duration>48</duration>\n        <voice>1</voice>\n        <type>half</type>\n        <notehead filled=\"yes\">normal</notehead>\n      </note>"
+ ]
+}

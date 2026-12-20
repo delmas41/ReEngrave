@@ -1,0 +1,76 @@
+diff --git a/tools/omr/staged/head_place_ink.py b/tools/omr/staged/head_place_ink.py
+index 8d988c43a..00ece0556 100644
+--- a/tools/omr/staged/head_place_ink.py
++++ b/tools/omr/staged/head_place_ink.py
+@@ -52,6 +52,8 @@ OWN_ROWS_KEPT = True
+ #: round 4: where no reading passes, the steps the head's own ink covers are filed as candidates (blue), at most this many
+ BOUND_CANDIDATES = True
+ BOUND_MAX = 3
++#: a claim takes a column's run only up to this many times the claiming arc's own stroke (the page's median traced run)
++CLAIM_RUN_MAX = 1.5
+ #: how far from a step's centre (sp) the head's own ink is looked for: under half a head's height
+ BOUND_REACH = 0.35
+ #: the head's own rows near a step must add up to this share of a staff space (a line's ragged edge is one or two rows)
+@@ -84,7 +86,7 @@ def arc_claimed(log, page: int, shape):
+     from . import record as R
+     from .record import Q, Scope
+     H, W = int(shape[0]), int(shape[1])
+-    m = None
++    m = None; runs = []
+     for r in log.rows(Q.SYSTEM_ARC, R.page(int(page)), scope=Scope.SELF_AND_DESCENDANTS):
+         for t in ((getattr(r, "detail", None) or {}).get("trace") or ()):
+             try:
+@@ -95,9 +97,19 @@ def arc_claimed(log, page: int, shape):
+                 if m is None:
+                     m = np.zeros((H, W), bool)
+                 m[max(0, a):min(H, b + 1), x] = True
++                runs.append(b - a + 1)
++    if m is not None:
++        # round 4: the arcs' own stroke on THIS page (the median traced run, px) -- a claim never takes a run thicker than the arc's stroke
++        m = m.view(Claimed); m.stroke = float(np.median(runs))
+     return m
+ 
+ 
++class Claimed(np.ndarray):
++    """A claimed-pixel page mask that carries the claiming marks' own stroke thickness (`stroke`, px; the median traced run)."""
++    def __array_finalize__(self, obj):
++        self.stroke = getattr(obj, "stroke", None)
++
++
+ def local_lines(ink, lines, sp, x):
+     """The five lines measured AT x: the one vertical shift (within LOCAL_REACH_SPACES) of the given lines that puts the most ink under all
+     five together over LOCAL_WINDOW_SPACES either side of x (CLAUDE.md section 5: never a staff-wide value)."""
+@@ -220,7 +232,7 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
+         # round 3: ink another mark has ALREADY CLAIMED (the arc trace's own pixel runs) is set aside before the head is read -- but a claim
+         # takes a run of a column's ink only where it holds that run WHOLE, a staff line's rows seen through (a line separates runs, it is
+         # never held): where the run also holds ink nobody claimed (a head's outline, a stem), the run stays, so a claim never eats a head
+-        cw=claimed[ya:yb,xa:xb]
++        cw=np.asarray(claimed[ya:yb,xa:xb]); stroke=getattr(claimed,"stroke",None)
+         if (cw&loc).any():
+             # a run that walls a hollow head's hole (white enclosed by ink across the row beside it) is the head's outline: never taken
+             def _walls(k):
+@@ -235,7 +247,11 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
+                     if not c[k0] or isline[k0]: k0+=1; continue
+                     k1=k0
+                     while k1+1<n and c[k1+1] and not isline[k1+1]: k1+=1
+-                    if cw[k0:k1+1,j].all() and not ((k0>0 and wall[k0-1] and not isline[k0-1]) or (k1+1<n and wall[k1+1] and not isline[k1+1])):
++                    # round 4: and never a run thicker than the claiming arc's own stroke (measured on this page): a head's half beside a
++                    # staff line is thicker than a slur's stroke, so an arc trace that walked through a head never takes it (Brahms p1
++                    # Clarinet bar 9: the slur's trace took both halves of a head on a line, and the head went unread)
++                    thick=(k1-k0+1)>CLAIM_RUN_MAX*stroke if stroke else False
++                    if cw[k0:k1+1,j].all() and not thick and not ((k0>0 and wall[k0-1] and not isline[k0-1]) or (k1+1<n and wall[k1+1] and not isline[k1+1])):
+                         c[k0:k1+1]=False
+                     k0=k1+1
+     keep=column_profile(ink,xa,xb,ytop,ybot,sp)
+@@ -457,9 +473,8 @@ def head_place(ink, xa, xb, seeds, lines, sp, occ_thr=0.25, show=None, clear=Non
+             n=sum(1 for kk in range(k-w,k+w+1) if 0<=kk<len(ys) and occ[kk] and not isline[kk] and _head_wide(kk+ya))
+             return n>=max(2,BOUND_MIN_ROWS*sp)
+         def _head_wide(y):
+-            x0=max(0,int(xa-0.5*sp)); x1=min(W,int(xb+0.5*sp))
+-            row=ink[y,x0:x1].copy()
+-            if claimed is not None: row&=~claimed[y,x0:x1]
++            # the row of the head's own window, after the claims were set aside (a claim never takes a head's run, so the head stays whole)
++            row=loc[y-ya] if 0<=y-ya<loc.shape[0] else np.zeros(0,bool)
+             idx=np.flatnonzero(row)
+             if not len(idx): return False
+             gap=max(1,int(0.6*sp)) if hollow else 1

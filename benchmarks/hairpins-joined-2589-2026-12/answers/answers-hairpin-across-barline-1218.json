@@ -1,0 +1,25 @@
+{
+ "what": "Sean's answer on hairpins that cross a barline, Brahms p1 (Breitkopf, imslp317803) bars 17-19. Sheet: out/print/questions-1218/brahms1_hairpins_across_barline.png -- three tiles cut from the pipeline's 600-dpi page raster, one staff each with the gap below it: (1) Flute, (2) Bassoon, (3) for comparison 1st Violin; nothing of ours drawn on the music, only a caption above each tile and bar numbers below it. Not blind: he was told his bar truth lists a hairpin in both bars it touches in tiles 1 and 2 (crescendo in 17 and again in 18, diminuendo in 18 and again in 19), that tile 3's diminuendo is in his truth as one hairpin continuing over the barline, and the manager's own look (one crescendo from the mf at the end of bar 17 through bar 18, one diminuendo from the f at the end of bar 18 into bar 19).",
+ "date": "2026-12-18",
+ "question_as_asked": "In tiles 1 and 2, is each hairpin that crosses a barline one hairpin, not two -- One hairpin each or Two each?",
+ "sean_verbatim": "That should just be 1 hairpin each.",
+ "ours": "A hairpin printed across a barline is ONE hairpin: it starts in the bar where its ink starts and continues into the next. The bare second `hairpin-cresc@0` / `hairpin-dim@0` in his bar truth at Flute bars 18 and 19 and Bassoon bar 18 are slips of the truth format (the continuing form is `hairpin-<kind>-cont` + `hairpin-stop`); the truth session rebuilds Brahms p1. The loss ledger's 3 'truth counts one barline-crossing hairpin in both bars' rows (2.589 FINDINGS, cause 4) are not our losses. Whether the 1st Violin's long crescendo over the 17|18 barline needs a `-cont` in bar 18 was not asked.",
+ "truth_tokens_before": {
+  "Flute": {
+   "17": "hairpin-cresc@2.5",
+   "18": "hairpin-dim@2.5 hairpin-cresc@0",
+   "19": "hairpin-dim@0"
+  },
+  "Bassoon": {
+   "17": "hairpin-cresc@2.5",
+   "18": "hairpin-dim@2.5 hairpin-cresc@0",
+   "19": "hairpin-dim-cont@0 hairpin-stop@1"
+  },
+  "1st Violin": {
+   "17": "hairpin-cresc@1",
+   "18": "hairpin-dim@2.5",
+   "19": "hairpin-dim-cont@0 hairpin-stop@1"
+  }
+ },
+ "recorded_by": "manager session, 2026-12-18"
+}

@@ -1,0 +1,1193 @@
+{
+ "rows": [
+  {
+   "break_": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "staff": [
+    1,
+    0,
+    8
+   ],
+   "name": null,
+   "staff_next": [
+    2,
+    0,
+    8
+   ],
+   "truth_cross": null,
+   "truth_arrive": {
+    "stops": [
+     [
+      0,
+      0.0
+     ]
+    ],
+    "first_cell": 0,
+    "first_pitches": [
+     "G4"
+    ],
+    "judged_s": true
+   },
+   "last_notes": [
+    [
+     "glyph/1/0/8/15/2",
+     "G4",
+     "1",
+     [
+      "start"
+     ],
+     []
+    ]
+   ],
+   "first_notes": [
+    [
+     "glyph/2/0/8/0/3",
+     "G4",
+     "1",
+     [
+      "stop"
+     ],
+     []
+    ]
+   ],
+   "leaving": [
+    {
+     "row": "obs:015079",
+     "head": "glyph/1/0/8/15/2",
+     "in_file": true,
+     "pitch": "G4",
+     "is_last": true,
+     "target": "glyph/2/0/8/0/3",
+     "target_pitch": "G4",
+     "rule_kind": "tie",
+     "pickup_piece": [
+      [
+       "obs:064931",
+       "glyph/2/0/8/0/3"
+      ]
+     ],
+     "pickup_piece_other": [],
+     "pickup_ink": "traced",
+     "file_now": [
+      [
+       "tie",
+       "glyph/2/0/8/0/3"
+      ]
+     ],
+     "file_now_right": true
+    }
+   ],
+   "arriving": [
+    [
+     "obs:064931",
+     "glyph/2/0/8/0/3"
+    ]
+   ],
+   "arriving_eval": [
+    {
+     "row": "obs:064931",
+     "head": "glyph/2/0/8/0/3",
+     "in_file": true,
+     "has_leaving_partner": true
+    }
+   ]
+  },
+  {
+   "break_": [
+    [
+     1,
+     0
+    ],
+    [
+     2,
+     0
+    ]
+   ],
+   "staff": [
+    1,
+    0,
+    9
+   ],
+   "name": null,
+   "staff_next": [
+    2,
+    0,
+    9
+   ],
+   "truth_cross": null,
+   "truth_arrive": {
+    "stops": [],
+    "first_cell": 0,
+    "first_pitches": [
+     "G4"
+    ],
+    "judged_s": true
+   },
+   "last_notes": [
+    [
+     "glyph/1/0/9/15/2",
+     "G4",
+     "1",
+     [],
+     []
+    ]
+   ],
+   "first_notes": [
+    [
+     "glyph/2/0/9/0/0",
+     "G4",
+     "1",
+     [],
+     []
+    ]
+   ],
+   "leaving": [
+    {
+     "row": "obs:015080",
+     "head": "glyph/1/0/9/15/2",
+     "in_file": true,
+     "pitch": "G4",
+     "is_last": true,
+     "target": "glyph/2/0/9/0/0",
+     "target_pitch": "G4",
+     "rule_kind": "tie",
+     "pickup_piece": [],
+     "pickup_piece_other": [],
+     "pickup_ink": null,
+     "file_now": [],
+     "file_now_right": false
+    }
+   ],
+   "arriving": [],
+   "arriving_eval": []
+  },
+  {
+   "break_": [
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "staff": [
+    2,
+    1,
+    0
+   ],
+   "name": "Flutes",
+   "staff_next": [
+    3,
+    0,
+    0
+   ],
+   "truth_cross": {
+    "ties": [
+     "D6",
+     "F6"
+    ],
+    "judged_t": true,
+    "slurs": 0,
+    "judged_s": true,
+    "last_cell": 14,
+    "slur_from": null
+   },
+   "truth_arrive": {
+    "stops": [],
+    "first_cell": 0,
+    "first_pitches": [
+     "D6",
+     "F6"
+    ],
+    "judged_s": true
+   },
+   "last_notes": [
+    [
+     "glyph/2/1/0/14/5",
+     "F6",
+     "1",
+     [],
+     [
+      [
+       "start",
+       null
+      ]
+     ]
+    ],
+    [
+     "glyph/2/1/0/14/7",
+     "C6",
+     "2",
+     [],
+     []
+    ]
+   ],
+   "first_notes": [
+    [
+     "glyph/3/0/0/0/15",
+     "D6",
+     "1",
+     [],
+     [
+      [
+       "stop",
+       null
+      ]
+     ]
+    ],
+    [
+     "glyph/3/0/0/0/7",
+     "F6",
+     "1",
+     [
+      "start"
+     ],
+     []
+    ]
+   ],
+   "leaving": [
+    {
+     "row": "obs:064929",
+     "head": "glyph/2/1/0/14/7",
+     "in_file": true,
+     "pitch": "C6",
+     "is_last": true,
+     "target": "glyph/3/0/0/0/15",
+     "target_pitch": "D6",
+     "rule_kind": "slur",
+     "pickup_piece": [
+      [
+       "obs:098927",
+       "glyph/3/0/0/0/15"
+      ]
+     ],
+     "pickup_piece_other": [
+      [
+       "obs:098924",
+       "glyph/3/0/0/0/7"
+      ]
+     ],
+     "pickup_ink": "traced",
+     "file_now": [],
+     "file_now_right": false,
+     "truth": "tie at another pitch (note read wrong?)"
+    },
+    {
+     "row": "obs:064987",
+     "head": "glyph/2/1/0/14/5",
+     "in_file": true,
+     "pitch": "F6",
+     "is_last": true,
+     "target": "glyph/3/0/0/0/7",
+     "target_pitch": "F6",
+     "rule_kind": "tie",
+     "pickup_piece": [
+      [
+       "obs:098924",
+       "glyph/3/0/0/0/7"
+      ]
+     ],
+     "pickup_piece_other": [
+      [
+       "obs:098927",
+       "glyph/3/0/0/0/15"
+      ]
+     ],
+     "pickup_ink": "traced",
+     "file_now": [
+      [
+       "slur",
+       "glyph/3/0/0/0/15"
+      ]
+     ],
+     "file_now_right": false,
+     "truth": "tie",
+     "truth_target_ok": true
+    }
+   ],
+   "arriving": [
+    [
+     "obs:098924",
+     "glyph/3/0/0/0/7"
+    ],
+    [
+     "obs:098927",
+     "glyph/3/0/0/0/15"
+    ]
+   ],
+   "arriving_eval": [
+    {
+     "row": "obs:098924",
+     "head": "glyph/3/0/0/0/7",
+     "in_file": true,
+     "has_leaving_partner": true
+    },
+    {
+     "row": "obs:098927",
+     "head": "glyph/3/0/0/0/15",
+     "in_file": true,
+     "has_leaving_partner": true
+    }
+   ]
+  },
+  {
+   "break_": [
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "staff": [
+    2,
+    1,
+    1
+   ],
+   "name": "Oboes",
+   "staff_next": [
+    3,
+    0,
+    1
+   ],
+   "truth_cross": {
+    "ties": [
+     "F5",
+     "G5"
+    ],
+    "judged_t": true,
+    "slurs": 0,
+    "judged_s": true,
+    "last_cell": 14,
+    "slur_from": null
+   },
+   "truth_arrive": {
+    "stops": [],
+    "first_cell": 0,
+    "first_pitches": [
+     "F5",
+     "G5"
+    ],
+    "judged_s": true
+   },
+   "last_notes": [
+    [
+     "glyph/2/1/1/14/2",
+     "G5",
+     "1",
+     [],
+     []
+    ]
+   ],
+   "first_notes": [
+    [
+     "glyph/3/0/1/0/10",
+     "Eb5",
+     "1",
+     [],
+     [
+      [
+       "start",
+       null
+      ]
+     ]
+    ]
+   ],
+   "leaving": [
+    {
+     "row": "obs:064927",
+     "head": "glyph/2/1/1/14/5",
+     "in_file": false
+    },
+    {
+     "row": "obs:064984",
+     "head": "glyph/2/1/1/14/2",
+     "in_file": true,
+     "pitch": "G5",
+     "is_last": true,
+     "target": "glyph/3/0/1/0/10",
+     "target_pitch": "Eb5",
+     "rule_kind": "slur",
+     "pickup_piece": [],
+     "pickup_piece_other": [],
+     "pickup_ink": null,
+     "file_now": [],
+     "file_now_right": false,
+     "truth": "tie",
+     "truth_target_ok": false
+    }
+   ],
+   "arriving": [],
+   "arriving_eval": []
+  },
+  {
+   "break_": [
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "staff": [
+    2,
+    1,
+    2
+   ],
+   "name": "Clarinets",
+   "staff_next": [
+    3,
+    0,
+    2
+   ],
+   "truth_cross": {
+    "ties": [
+     "E4",
+     "G4"
+    ],
+    "judged_t": true,
+    "slurs": 0,
+    "judged_s": true,
+    "last_cell": 14,
+    "slur_from": null
+   },
+   "truth_arrive": {
+    "stops": [],
+    "first_cell": 0,
+    "first_pitches": [
+     "E4",
+     "G4"
+    ],
+    "judged_s": true
+   },
+   "last_notes": [
+    [
+     "glyph/2/1/2/14/13",
+     "A4",
+     "1",
+     [],
+     []
+    ],
+    [
+     "glyph/2/1/2/14/3",
+     "E4",
+     "2",
+     [],
+     []
+    ]
+   ],
+   "first_notes": [
+    [
+     "glyph/3/0/2/0/7",
+     "A4",
+     "1",
+     [],
+     []
+    ],
+    [
+     "glyph/3/0/2/0/9",
+     "F4",
+     "2",
+     [],
+     []
+    ]
+   ],
+   "leaving": [
+    {
+     "row": "obs:064926",
+     "head": "glyph/2/1/2/14/13",
+     "in_file": true,
+     "pitch": "A4",
+     "is_last": true,
+     "target": "glyph/3/0/2/0/7",
+     "target_pitch": "A4",
+     "rule_kind": "tie",
+     "pickup_piece": [],
+     "pickup_piece_other": [],
+     "pickup_ink": null,
+     "file_now": [],
+     "file_now_right": false,
+     "truth": "tie at another pitch (note read wrong?)"
+    },
+    {
+     "row": "obs:064986",
+     "head": "glyph/2/1/2/14/3",
+     "in_file": true,
+     "pitch": "E4",
+     "is_last": true,
+     "target": "glyph/3/0/2/0/9",
+     "target_pitch": "F4",
+     "rule_kind": "slur",
+     "pickup_piece": [],
+     "pickup_piece_other": [],
+     "pickup_ink": {
+      "w_sp": 2.79,
+      "h_sp": 0.7,
+      "thick_sp": 0.34
+     },
+     "file_now": [],
+     "file_now_right": false,
+     "truth": "tie",
+     "truth_target_ok": false
+    }
+   ],
+   "arriving": [],
+   "arriving_eval": []
+  },
+  {
+   "break_": [
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "staff": [
+    2,
+    1,
+    3
+   ],
+   "name": "Bassoons",
+   "staff_next": [
+    3,
+    0,
+    3
+   ],
+   "truth_cross": {
+    "ties": [
+     "B2",
+     "D3"
+    ],
+    "judged_t": true,
+    "slurs": 0,
+    "judged_s": true,
+    "last_cell": 14,
+    "slur_from": null
+   },
+   "truth_arrive": {
+    "stops": [],
+    "first_cell": 0,
+    "first_pitches": [
+     "B2",
+     "D3"
+    ],
+    "judged_s": true
+   },
+   "last_notes": [
+    [
+     "glyph/2/1/3/14/6",
+     "C3",
+     "1",
+     [],
+     []
+    ],
+    [
+     "glyph/2/1/3/14/6",
+     "C3",
+     "2",
+     [],
+     []
+    ]
+   ],
+   "first_notes": [
+    [
+     "glyph/3/0/3/0/17",
+     "Eb3",
+     "1",
+     [],
+     []
+    ],
+    [
+     "glyph/3/0/3/0/11",
+     "B2",
+     "2",
+     [
+      "start"
+     ],
+     []
+    ]
+   ],
+   "leaving": [
+    {
+     "row": "obs:064914",
+     "head": "glyph/2/1/3/14/6",
+     "in_file": true,
+     "pitch": "C3",
+     "is_last": true,
+     "target": "glyph/3/0/3/0/11",
+     "target_pitch": "B2",
+     "rule_kind": "slur",
+     "pickup_piece": [
+      [
+       "obs:098926",
+       "glyph/3/0/3/0/11"
+      ]
+     ],
+     "pickup_piece_other": [],
+     "pickup_ink": "traced",
+     "file_now": [],
+     "file_now_right": false,
+     "truth": "tie at another pitch (note read wrong?)"
+    },
+    {
+     "row": "obs:064928",
+     "head": "glyph/2/1/3/14/6",
+     "in_file": true,
+     "pitch": "C3",
+     "is_last": true,
+     "target": "glyph/3/0/3/0/11",
+     "target_pitch": "B2",
+     "rule_kind": "slur",
+     "pickup_piece": [
+      [
+       "obs:098926",
+       "glyph/3/0/3/0/11"
+      ]
+     ],
+     "pickup_piece_other": [],
+     "pickup_ink": "traced",
+     "file_now": [],
+     "file_now_right": false,
+     "truth": "tie at another pitch (note read wrong?)"
+    },
+    {
+     "row": "obs:064988",
+     "head": "glyph/2/1/3/14/6",
+     "in_file": true,
+     "pitch": "C3",
+     "is_last": true,
+     "target": "glyph/3/0/3/0/11",
+     "target_pitch": "B2",
+     "rule_kind": "slur",
+     "pickup_piece": [
+      [
+       "obs:098926",
+       "glyph/3/0/3/0/11"
+      ]
+     ],
+     "pickup_piece_other": [],
+     "pickup_ink": "traced",
+     "file_now": [],
+     "file_now_right": false,
+     "truth": "tie at another pitch (note read wrong?)"
+    }
+   ],
+   "arriving": [
+    [
+     "obs:098926",
+     "glyph/3/0/3/0/11"
+    ]
+   ],
+   "arriving_eval": [
+    {
+     "row": "obs:098926",
+     "head": "glyph/3/0/3/0/11",
+     "in_file": true,
+     "has_leaving_partner": true
+    }
+   ]
+  },
+  {
+   "break_": [
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "staff": [
+    2,
+    1,
+    4
+   ],
+   "name": "Horns",
+   "staff_next": [
+    3,
+    0,
+    4
+   ],
+   "truth_cross": {
+    "ties": [
+     "D5",
+     "E5"
+    ],
+    "judged_t": true,
+    "slurs": 0,
+    "judged_s": true,
+    "last_cell": 14,
+    "slur_from": null
+   },
+   "truth_arrive": {
+    "stops": [],
+    "first_cell": 0,
+    "first_pitches": [
+     "D5",
+     "E5"
+    ],
+    "judged_s": true
+   },
+   "last_notes": [
+    [
+     "glyph/2/1/4/14/6",
+     "D5",
+     "1",
+     [],
+     []
+    ],
+    [
+     "glyph/2/1/4/14/8",
+     "E5",
+     "1",
+     [],
+     []
+    ]
+   ],
+   "first_notes": [
+    [
+     "glyph/3/0/4/0/8",
+     "D5",
+     "1",
+     [],
+     [
+      [
+       "start",
+       null
+      ]
+     ]
+    ],
+    [
+     "glyph/3/0/4/0/7",
+     "E5",
+     "1",
+     [
+      "start"
+     ],
+     []
+    ]
+   ],
+   "leaving": [
+    {
+     "row": "obs:064930",
+     "head": "glyph/2/1/4/14/6",
+     "in_file": true,
+     "pitch": "D5",
+     "is_last": true,
+     "target": "glyph/3/0/4/0/8",
+     "target_pitch": "D5",
+     "rule_kind": "tie",
+     "pickup_piece": [],
+     "pickup_piece_other": [],
+     "pickup_ink": null,
+     "file_now": [],
+     "file_now_right": false,
+     "truth": "tie",
+     "truth_target_ok": true
+    },
+    {
+     "row": "obs:064985",
+     "head": "glyph/2/1/4/14/8",
+     "in_file": true,
+     "pitch": "E5",
+     "is_last": true,
+     "target": "glyph/3/0/4/0/7",
+     "target_pitch": "E5",
+     "rule_kind": "tie",
+     "pickup_piece": [],
+     "pickup_piece_other": [],
+     "pickup_ink": null,
+     "file_now": [],
+     "file_now_right": false,
+     "truth": "tie",
+     "truth_target_ok": true
+    }
+   ],
+   "arriving": [],
+   "arriving_eval": []
+  },
+  {
+   "break_": [
+    [
+     2,
+     1
+    ],
+    [
+     3,
+     0
+    ]
+   ],
+   "staff": [
+    2,
+    1,
+    10
+   ],
+   "name": "Cello & Bass",
+   "staff_next": [
+    3,
+    0,
+    10
+   ],
+   "truth_cross": {
+    "ties": [
+     "G2"
+    ],
+    "judged_t": true,
+    "slurs": 0,
+    "judged_s": true,
+    "last_cell": 14,
+    "slur_from": null
+   },
+   "truth_arrive": {
+    "stops": [],
+    "first_cell": 0,
+    "first_pitches": [
+     "G2"
+    ],
+    "judged_s": true
+   },
+   "last_notes": [
+    [
+     "glyph/2/1/10/14/2",
+     "G2",
+     "1",
+     [
+      "start"
+     ],
+     []
+    ]
+   ],
+   "first_notes": [
+    [
+     "glyph/3/0/10/0/5",
+     "G2",
+     "1",
+     [
+      "stop",
+      "start"
+     ],
+     []
+    ]
+   ],
+   "leaving": [
+    {
+     "row": "obs:064989",
+     "head": "glyph/2/1/10/14/2",
+     "in_file": true,
+     "pitch": "G2",
+     "is_last": true,
+     "target": "glyph/3/0/10/0/5",
+     "target_pitch": "G2",
+     "rule_kind": "tie",
+     "pickup_piece": [
+      [
+       "obs:098946",
+       "glyph/3/0/10/0/5"
+      ]
+     ],
+     "pickup_piece_other": [],
+     "pickup_ink": "traced",
+     "file_now": [
+      [
+       "tie",
+       "glyph/3/0/10/0/5"
+      ]
+     ],
+     "file_now_right": true,
+     "truth": "tie",
+     "truth_target_ok": true
+    }
+   ],
+   "arriving": [
+    [
+     "obs:098946",
+     "glyph/3/0/10/0/5"
+    ]
+   ],
+   "arriving_eval": [
+    {
+     "row": "obs:098946",
+     "head": "glyph/3/0/10/0/5",
+     "in_file": true,
+     "has_leaving_partner": true
+    }
+   ]
+  },
+  {
+   "break_": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "staff": [
+    3,
+    0,
+    4
+   ],
+   "name": "Horns",
+   "staff_next": [
+    3,
+    1,
+    3
+   ],
+   "truth_cross": {
+    "ties": [
+     "G4"
+    ],
+    "judged_t": true,
+    "slurs": 0,
+    "judged_s": true,
+    "last_cell": 15,
+    "slur_from": null
+   },
+   "truth_arrive": {
+    "stops": [],
+    "first_cell": 0,
+    "first_pitches": [
+     "G4"
+    ],
+    "judged_s": true
+   },
+   "last_notes": [
+    [
+     "glyph/3/0/4/15/1",
+     "G4",
+     "1",
+     [
+      "stop"
+     ],
+     [
+      [
+       "stop",
+       null
+      ]
+     ]
+    ]
+   ],
+   "first_notes": [
+    [
+     "glyph/3/1/3/0/7",
+     "G4",
+     "1",
+     [
+      "start"
+     ],
+     []
+    ]
+   ],
+   "leaving": [
+    {
+     "row": "obs:099027",
+     "head": "glyph/3/0/4/15/1",
+     "in_file": true,
+     "pitch": "G4",
+     "is_last": true,
+     "target": "glyph/3/1/3/0/7",
+     "target_pitch": "G4",
+     "rule_kind": "tie",
+     "pickup_piece": [],
+     "pickup_piece_other": [],
+     "pickup_ink": {
+      "w_sp": 5.02,
+      "h_sp": 0.76,
+      "thick_sp": 0.22
+     },
+     "file_now": [],
+     "file_now_right": false,
+     "truth": "tie",
+     "truth_target_ok": true
+    }
+   ],
+   "arriving": [],
+   "arriving_eval": []
+  },
+  {
+   "break_": [
+    [
+     3,
+     0
+    ],
+    [
+     3,
+     1
+    ]
+   ],
+   "staff": [
+    3,
+    0,
+    7
+   ],
+   "name": "Violin I",
+   "staff_next": [
+    3,
+    1,
+    4
+   ],
+   "truth_cross": {
+    "ties": [],
+    "judged_t": true,
+    "slurs": 1,
+    "judged_s": true,
+    "last_cell": 15,
+    "slur_from": [
+     14,
+     0.0
+    ]
+   },
+   "truth_arrive": {
+    "stops": [
+     [
+      0,
+      1.0
+     ]
+    ],
+    "first_cell": 0,
+    "first_pitches": [
+     "F5"
+    ],
+    "judged_s": true
+   },
+   "last_notes": [
+    [
+     "glyph/3/0/7/15/1",
+     "Eb5",
+     "1",
+     [],
+     []
+    ]
+   ],
+   "first_notes": [
+    [
+     "glyph/3/1/4/0/4",
+     "F5",
+     "1",
+     [],
+     []
+    ]
+   ],
+   "leaving": [],
+   "arriving": [
+    [
+     "obs:098928",
+     "glyph/3/1/4/0/10"
+    ]
+   ],
+   "arriving_eval": [
+    {
+     "row": "obs:098928",
+     "head": "glyph/3/1/4/0/10",
+     "in_file": true,
+     "has_leaving_partner": false,
+     "pitch": "C5",
+     "source": "glyph/3/0/7/15/1",
+     "source_pitch": "Eb5",
+     "rule_kind": "slur",
+     "file_now": [],
+     "is_first": false,
+     "truth": "slur",
+     "truth_slur_from": [
+      14,
+      0.0
+     ],
+     "source_cell_on": [
+      15,
+      1.0
+     ],
+     "truth_stops": [
+      [
+       0,
+       1.0
+      ]
+     ],
+     "arrive_cell_on": [
+      0,
+      1.0
+     ]
+    }
+   ]
+  }
+ ],
+ "open_edges": [
+  {
+   "row": "obs:098925",
+   "left": {
+    "edge": true
+   },
+   "right": {
+    "unbound": "nearer_note_on_another_staff",
+    "candidates": [
+     [
+      "glyph/3/0/3/0/17",
+      "glyph/3/0/3/0/11",
+      "glyph/3/0/3/0/17"
+     ],
+     "glyph/3/0/2/0/9"
+    ],
+    "margin_spaces": -1.942
+   },
+   "home": "staff/3/0/3"
+  },
+  {
+   "row": "obs:098955",
+   "left": {
+    "edge": true
+   },
+   "right": {
+    "unbound": "nearer_note_on_another_staff",
+    "candidates": [
+     [
+      "glyph/3/1/0/6/1",
+      "glyph/3/1/0/6/1"
+     ],
+     "glyph/3/1/1/4/2"
+    ],
+    "margin_spaces": -12.547
+   },
+   "home": "staff/3/1/0"
+  },
+  {
+   "row": "obs:099029",
+   "left": {
+    "unbound": "two_columns_at_end",
+    "candidates": [
+     [
+      "glyph/3/0/7/14/2",
+      "glyph/3/0/7/14/2"
+     ],
+     [
+      "glyph/3/0/7/14/0",
+      "glyph/3/0/7/14/0"
+     ]
+    ],
+    "margin_spaces": -0.059
+   },
+   "right": {
+    "edge": true
+   },
+   "home": "staff/3/0/7"
+  }
+ ]
+}

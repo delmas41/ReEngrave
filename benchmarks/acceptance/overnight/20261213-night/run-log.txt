@@ -1,0 +1,9 @@
+compare_20261029 20261213-night vs 20261210-night docs [beethoven5-litolff brahms1-breitkopf] tree adb758760451ea8793c461ef0846e5f064556e22 start 2026-12-13T19:08:54Z
+comparing: beethoven5-litolff brahms1-breitkopf
+tree under test: tools/ identical to the TAG commit adb758760451ea8793c461ef0846e5f064556e22
+compare 20261213-night vs 20261210-night, tree adb758760451ea8793c461ef0846e5f064556e22 start 2026-12-13T19:08:54Z
+beethoven5-litolff: readout diff exit 1 = the records differ (expected)
+brahms1-breitkopf: readout diff exit 1 = the records differ (expected)
+done 2026-12-13T19:42:33Z
+wrote /Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/compare-20261213/benchmarks/acceptance/overnight/20261213-night/README.txt 233 lines; 13 candidate(s) under Surprising / worse
+done 2026-12-13T20:09:31Z

@@ -251,6 +251,33 @@ def meter_slot_enabled() -> bool:
     return os.environ.get(ENV_METER_SLOT, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
+#: ROADMAP 2.477 flag, default OFF (STAGED `gather_meter`'s HEADER read only; LEGACY, the bar-head readers and every
+#: plausibility list built from `DEFAULT_METERS` unchanged).
+ENV_METER_LINE_START = "OMR_METER_LINE_START"
+
+#: ROADMAP 2.477: the meters a line's opening may print, with the flag ON. `4/8` is a real opening (Dvorak 9 / Simrock,
+#: Adagio, "4 over 8" on every staff; the Dvorak 9 dossier names 4/8 from bar 1) that was not in the vocabulary, so the
+#: stack matched it as `7/8` / `4/4` at 0.43-0.50 and every staff refused; with it, 14 of 15 staves read `4/8` at
+#: 0.57-0.74 against a runner-up of 0.46-0.50. The boundary against `4/4` is the LOWER digit's shape, and the lower half
+#: is the half `_split_reading` re-reads against the denominators a `4` can have (`2`, `4`, `8`).
+LINE_START_METERS: tuple[tuple[int, int, str], ...] = DEFAULT_METERS + ((4, 8, "4/8"),)
+
+#: ROADMAP 2.477: the clef is the first sign of a line, so the meter slot's clef is looked for only this far (staff
+#: spaces) from the header window's left edge; a clef-shaped match further right is other ink (on Dvorak 8 / Novello p4
+#: the clef template's best match on 10 of 17 staves was the `C` meter itself, at 10.9-11.3 spaces, which pushed the
+#: slot past the meter). Both sides measured (2.477): the printed clef's left edge stands at up to 7.4 spaces on Litolff
+#: (a wide window at p2/1, p7/0), and at 6 a Litolff staff's slot opened onto ink that read `C` where nothing is printed
+#: (5 staves); the Novello `C` taken for a clef starts at 10.9. 8.0 sits in that gap -- a number from three plates
+#: (Litolff, Brahms, Novello), so it may only NARROW where the clef is looked for, never decide a meter.
+LINE_START_CLEF_WITHIN_SPACES = 8.0
+
+
+def meter_line_start_enabled() -> bool:
+    """ROADMAP 2.477: ON unless `OMR_METER_LINE_START` is 0/false/no/off/empty (default ON)."""
+    import os
+    return os.environ.get(ENV_METER_LINE_START, "1").strip().lower() not in ("0", "false", "no", "off", "")
+
+
 @dataclass(frozen=True)
 class LocatedTimeSignature:
     numerator: int
@@ -407,31 +434,27 @@ def _meter_templates(
     return tuple(out)
 
 
-def _looks_cut(
+def _stroke_fill(
     strip: np.ndarray,
     origin: tuple[int, int],
     shape: tuple[int, int],
     config: TimeSignatureLocatorConfig,
-) -> bool:
-    """Is there a vertical stroke through the middle of this matched `C`?
+) -> float | None:
+    """The share of the matched `C`'s own height that is inked down its centre column, or None where the box is empty.
 
-    `origin` is the match's `(x, y)` in `strip`, `shape` its `(h, w)`. The
-    template is four staff spaces tall and the letter glyph occupies the middle
-    two of them (`_meter_templates` pads it there), so the glyph's own height is
-    the middle half of the box — which is what the fill is measured over, not the
-    padded box, or the padding would halve every reading.
+    `origin` is the match's `(x, y)` in `strip`, `shape` its `(h, w)`. The template is four staff spaces tall and the letter glyph
+    occupies the middle two of them (`_meter_templates` pads it there), so the glyph's own height is the middle half of the box --
+    which is what the fill is measured over, not the padded box, or the padding would halve every reading.
 
-    A row counts as inked if anything in the centre column is inked, not if the
-    mean is high: the stroke is thin and a degraded print thins it further, while
-    a mean would make the answer depend on stroke weight, which is exactly the
-    kind of quantity the 08 work found moves with the printing rather than the
-    answer (see the ink-coverage discriminator it rejected).
+    A row counts as inked if anything in the centre column is inked, not if the mean is high: the stroke is thin and a degraded
+    print thins it further, while a mean would make the answer depend on stroke weight, which is exactly the kind of quantity the 08
+    work found moves with the printing rather than the answer (see the ink-coverage discriminator it rejected).
     """
     x, y = origin
     height, width = shape
     box = strip[y:y + height, x:x + width]
     if box.size == 0:
-        return False
+        return None
     glyph_top = int(round(height * 0.25))
     glyph_bottom = int(round(height * 0.75))
     half = config.cut_stroke_centre_frac
@@ -439,9 +462,79 @@ def _looks_cut(
     x1 = int(round(width * (0.5 + half)))
     column = box[glyph_top:glyph_bottom, x0:x1]
     if column.size == 0:
-        return False
-    inked_rows = (column.max(axis=1) > 127).mean()
-    return bool(inked_rows >= config.cut_stroke_min_fill)
+        return None
+    return float((column.max(axis=1) > 127).mean())
+
+
+def _looks_cut(
+    strip: np.ndarray,
+    origin: tuple[int, int],
+    shape: tuple[int, int],
+    config: TimeSignatureLocatorConfig,
+) -> bool:
+    """Is there a vertical stroke through the middle of this matched `C`? (`_stroke_fill` against `cut_stroke_min_fill`.)"""
+    fill = _stroke_fill(strip, origin, shape, config)
+    return bool(fill is not None and fill >= config.cut_stroke_min_fill)
+
+
+#: ROADMAP 2.528 flag, default ON (STAGED `gather_meter` only; LEGACY and every other reader unchanged). With it ON the header reader
+#: also FILES (`Q.METER_CUT_SIGN`) where a staff's best match is a `C` and what its own ink shows through that `C`, whether or not the
+#: match cleared `min_score`; nothing else it reads or writes changes.
+ENV_METER_CUT_SIGN = "OMR_METER_CUT_SIGN"
+
+#: ROADMAP 2.528: the lowest score a `C` match may have and still be MEASURED for its stroke. Below it the staff's best match is no
+#: letter at all. Mozart 40 / Baerenreiter prints a thin, small cut-time sign whose nine staves match the Bravura `C` at 0.447-0.512
+#: (two clear `min_score`, seven miss it by 0.006-0.053); this sits under the lowest of them. A number from ONE plate, so it may only
+#: NARROW where a stroke is looked for, never decide a meter alone (the rule that uses it needs a staff that cleared the floor).
+CUT_SIGN_NEAR_SCORE = 0.40
+
+
+def meter_cut_sign_enabled() -> bool:
+    """ROADMAP 2.528: ON unless `OMR_METER_CUT_SIGN` is 0/false/no/off/empty (default ON, landed 2026-12-15)."""
+    import os
+    return os.environ.get(ENV_METER_CUT_SIGN, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def measure_cut_sign(
+    cell: MeasureCell,
+    *,
+    config: TimeSignatureLocatorConfig = DEFAULT_LOCATOR_CONFIG,
+    x_min_canonical: float | None = None,
+    near_score: float = CUT_SIGN_NEAR_SCORE,
+) -> dict | None:
+    """ROADMAP 2.528. Where this staff's header window holds a `C`, what the ink through it shows.
+
+    The plain `C` template is matched across the meter slot exactly as `locate_time_signature` does (same strip, same left edge); the
+    best match's score, left edge (header-cell canonical px) and STROKE FILL (`_stroke_fill`, the same measure `_looks_cut` takes its
+    cut from) are returned whether or not the score cleared `min_score` -- a thin print's sign can sit just under it. None where the
+    cell has no staff, no `C` template, or the best match scores under `near_score`.
+
+    MEASURES, DECIDES NOTHING: that this `C` is the staff's best reading at all is `locate_time_signature`'s trace (`scores[0]`), and
+    that a system prints cut time is `adjudicate_meter`'s question.
+    """
+    prepared = _ink_strip(cell, config)
+    if prepared is None:
+        return None
+    strip, _pad, scale = prepared
+    for (_n, _d, _raw), template in _meter_templates(config.template_em_px, ((4, 4, "C"),)):
+        if template.shape[0] > strip.shape[0] or template.shape[1] > strip.shape[1]:
+            continue
+        response = cv2.matchTemplate(strip, template, cv2.TM_CCOEFF_NORMED)
+        if x_min_canonical is not None:
+            cut = int(np.ceil(x_min_canonical * scale))
+            if cut >= response.shape[1]:
+                continue
+            response[:, :max(cut, 0)] = -1.0
+        _, score, _, location = cv2.minMaxLoc(response)
+        if score < near_score:
+            return None
+        fill = _stroke_fill(strip, location, template.shape, config)
+        if fill is None:
+            return None
+        return {"score": float(score), "fill": float(fill),
+                "x_canonical": float(location[0]) / scale,
+                "width_canonical": float(template.shape[1]) / scale}
+    return None
 
 
 @lru_cache(maxsize=8)

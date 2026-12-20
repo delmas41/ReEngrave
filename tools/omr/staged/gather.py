@@ -1672,6 +1672,149 @@ def gather_dyad_head_rescue(log: Log, cells: Sequence[Any],
             n_filed += 1
         if progress:
             print(f"  gather dyad heads {cell_key}: {n_filed} box(es) of {len(kept)} candidate(s)")
+    # ROADMAP 2.461 (flag `OMR_CHORD_HEAD_AT_ITS_STEP`, default ON): the candidates this rescue could not read in the detector's box are
+    # read again at their staff step on a read head's stem. AFTER the rescue above (its boxes count as read), same cells, same re-run.
+    if DHR.step_enabled():
+        gather_chord_heads_at_step(log, cells, local, detections, detector=detector, imgsz=imgsz, progress=progress, pws=pws)
+
+
+def gather_chord_heads_at_step(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]], *,
+                               detector: Any = None, imgsz: Optional[int] = None, progress: bool = False, pws: Any = None) -> None:
+    """ROADMAP 2.461 (flag `OMR_CHORD_HEAD_AT_ITS_STEP`, default ON; `gather_dyad_head_rescue` calls it). STAGED GATHER; decides nothing.
+
+    A chord's half-seen other note: every head-class candidate the detector scored below the production cut (the dyad rescue's own
+    shared re-run, `dyad_head_rescue.FLOOR`) that no head box of its cell already holds at its own step is read again WHERE THE HEAD
+    MUST BE -- at each staff step its box covers, beside the stem it shares BY INK with a head of the cell already read, its ink measured
+    in that head's place (`dyad_head_rescue.chord_heads_at_step` holds the rule). Each read is APPENDED to the cell's `detections` under
+    `READERS.RESCUE_STEM_HEAD` (`source` `dyad_head_rescue`, `read_as` `chord_head_at_its_step`, so ADJUDICATE treats it as the dyad
+    rescue's: GUESSED, refused where a later claim holds its ink); every refusal is filed as an abstention with why (`dyad_step:...`).
+    Production boxes and every glyph index already filed are unchanged."""
+    from . import dyad_head_rescue as DHR
+    from . import stem_end_heads as SEH
+    from ..template_matcher import SymbolDetection
+    if detector is None:
+        return
+    page_binary = getattr(getattr(pws, "page", None), "binary", None)
+    if page_binary is None:
+        return
+    for p in sorted({c.page_index for c in cells or ()}):
+        home_of = _staff_home_finder(pws, cells, local, p)
+        seen: List[Sequence[float]] = []
+        for c2 in cells:
+            k2 = local.get(c2.staff_index)
+            if c2.page_index != p or k2 is None:
+                continue
+            for d2 in detections.get(R.cell(p, k2[0], k2[1], c2.measure_index).to_key()) or ():
+                if SEH.is_head(d2.smufl_name):
+                    pb = _page_box(c2, d2)
+                    if pb is not None:
+                        seen.append(pb)
+        for c in cells:
+            key = local.get(c.staff_index)
+            bbox = getattr(c, "bbox_page_px", None)
+            up = getattr(c, "upscale_factor", None)
+            grid = _cell_grid(c)
+            lines_c = list(getattr(c, "staff_line_ys_canonical", None) or ())
+            if c.page_index != p or key is None or grid is None or not bbox or not up or len(lines_c) < 2:
+                continue
+            sys_idx, st_idx = key
+            cell_sub = R.cell(p, sys_idx, st_idx, c.measure_index)
+            cell_key = cell_sub.to_key()
+            frame = frame_cell(c.measure_index)
+            existing = list(detections.get(cell_key) or [])
+            heads_c = [pb for pb in (_page_box(c, d) for d in existing if SEH.is_head(d.smufl_name)) if pb is not None]
+            if not heads_c:
+                continue
+            up = float(up)
+            space = 2.0 * grid[1]
+            sp_page = space / up
+            line_ys = [bbox[1] + y / up for y in lines_c]
+            foreign = [pb for pb in (_page_box(c, d) for d in existing
+                                     if str(d.smufl_name).startswith(SEH._OTHER_FAMILY_PREFIXES)
+                                     and not str(d.smufl_name).startswith(SEH.BLOCK_RESTS) and float(d.confidence) >= SEH.CLAIM_FLOOR)
+                       if pb is not None]
+            header = [pb for pb in (_page_box(c, d) for d in existing
+                                    if str(d.smufl_name).lower().startswith(DHR.HEADER_PREFIXES) and float(d.confidence) >= SEH.CLAIM_FLOOR)
+                      if pb is not None] if c.measure_index == 0 else []
+            header_right = max((pb[2] for pb in header), default=None)
+            rerun = _rescue_detect(detector, c, DHR.FLOOR, imgsz)
+            sub_cut = sorted((d for d in rerun if SEH.is_head(d.smufl_name) and not str(d.smufl_name).startswith("noteheadWhole")
+                              and float(d.confidence) < DHR.CUT), key=lambda d: -float(d.confidence))
+            lst = detections.get(cell_key)
+            if lst is None:
+                lst = []
+                detections[cell_key] = lst
+            n_filed = 0
+            cell_reads: List[Dict[str, Any]] = []
+            for d in sub_cut:
+                cb = _page_box(c, d)
+                if cb is None:
+                    continue
+                ccy = (cb[1] + cb[3]) / 2.0
+                # a candidate a head box already holds at its own step is that head, boxed again
+                if any(SEH.same_ink(cb, h) and abs(ccy - (h[1] + h[3]) / 2.0) < DHR.STEP_NEAR_SPACES * sp_page for h in heads_c):
+                    continue
+                reads, refused = DHR.chord_heads_at_step(page_binary, cb, heads_c, seen, foreign, sp_page, line_ys,
+                                                         head_interior_white, notehead_ink_under, bar_span=(bbox[0], bbox[2]),
+                                                         header_right=header_right)
+                for rf in refused:
+                    log.abstain(cell_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame, reason=ABSTAIN.AMBIGUOUS,
+                                why="dyad_step:" + str(rf["why"]), step=rf["step"], candidate_class=d.smufl_name, score=float(d.confidence),
+                                box_canonical=[d.x_canonical, d.y_canonical, d.width_canonical, d.height_canonical])
+                for rd in reads:
+                    rd["candidate"] = d
+                cell_reads.extend(reads)
+            # one head, one place, across every candidate of the bar
+            dropped: List[Dict[str, Any]] = []
+            cell_reads, dropped = DHR.one_head_per_place(cell_reads, dropped)
+            for rf in dropped:
+                log.abstain(cell_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame, reason=ABSTAIN.AMBIGUOUS,
+                            why="dyad_step:" + str(rf["why"]), step=rf["step"])
+            for rd in cell_reads:
+                d = rd["candidate"]
+                bx0, by0, bx1, by1 = rd["box"]
+                if home_of((bx0 + bx1) / 2.0, (by0 + by1) / 2.0, c) is not None:
+                    log.abstain(cell_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame, reason=ABSTAIN.AMBIGUOUS,
+                                why="dyad_step:on_another_staff", step=rd["step"], candidate_class=d.smufl_name,
+                                score=float(d.confidence))
+                    continue
+                cx0, cy0, cx1, cy1 = (bx0 - bbox[0]) * up, (by0 - bbox[1]) * up, (bx1 - bbox[0]) * up, (by1 - bbox[1]) * up
+                # ROADMAP 2.469: the step was counted off the staff and ledger lines AT the head (page-facts: a far head is placed by its
+                # ledger lines only); the box is written at that step in the cell's own grid, so the position read from it later is
+                # that step (round 1 wrote the ink's y, and p2 Fl 48's D above two widely set ledgers came back a step high off the grid)
+                ink_cy_page = (by0 + by1) / 2.0
+                shift = float(grid[0]) + float(rd["step"]) * float(grid[1]) - (cy0 + cy1) / 2.0
+                cy0, cy1 = cy0 + shift, cy1 + shift
+                name = SEH.ink_head_class(rd["value"], (cy0 + cy1) / 2.0, grid[0], grid[1])
+                nd = SymbolDetection(cell=c, smufl_name=name, category="notehead", x_canonical=int(round(cx0)),
+                                     y_canonical=int(round(cy0)), width_canonical=int(round(cx1 - cx0)),
+                                     height_canonical=int(round(cy1 - cy0)), confidence=float(d.confidence))
+                g = R.glyph(p, sys_idx, st_idx, c.measure_index, len(lst))
+                partner = heads_c[rd["partner"]]
+                box_detail: Dict[str, Any] = {
+                    "category": "notehead", "source": "dyad_head_rescue", "read_as": DHR.STEP_SOURCE_READ,
+                    "read_from": str(d.smufl_name), "detector_score": float(d.confidence),
+                    "detector_box_canonical": [d.x_canonical, d.y_canonical, d.width_canonical, d.height_canonical],
+                    "partner_bbox_page_px": [float(v) for v in partner], "step": rd["step"], "stem_page": rd["stem"],
+                    "ink_fill": rd["value"], "ink_extent_sp": rd["extent_sp"], "ink_core": rd["core"], "slit": rd["slit"],
+                    "off_centre_sp": rd["off_centre_sp"], "centre_from": rd.get("centre_from"),
+                    "ink_box_page_px": [float(v) for v in rd["box"]], "ink_cy_page": ink_cy_page}
+                page_box = _page_box(c, nd)
+                if page_box is not None:
+                    px0, py0, px1, py1 = page_box
+                    box_detail.update(bbox_page_px=[px0, py0, px1, py1], x_center_page=(px0 + px1) / 2.0,
+                                      y_center_page=(py0 + py1) / 2.0)
+                    seen.append([float(v) for v in rd["box"]])
+                log.observe(g, Q.GLYPH_BOX, (nd.smufl_name, nd.x_canonical, nd.y_canonical, nd.width_canonical, nd.height_canonical),
+                            reader=READERS.RESCUE_STEM_HEAD, frame=frame, score=float(nd.confidence), **box_detail)
+                log.observe(g, Q.GLYPH_CONF, float(nd.confidence), reader=READERS.RESCUE_STEM_HEAD, frame=frame,
+                            score=float(nd.confidence))
+                log.observe(g, Q.NOTEHEAD_CLASS, nd.smufl_name, reader=READERS.RESCUE_STEM_HEAD, frame=frame,
+                            score=float(nd.confidence))
+                lst.append(nd)
+                n_filed += 1
+            if progress and n_filed:
+                print(f"  gather chord heads at their step {cell_key}: {n_filed} box(es)")
 
 
 def gather_chord_head_rings(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]], *,
@@ -1895,6 +2038,136 @@ def gather_second_hollow(log: Log, cells: Sequence[Any],
 def gather_notehead_positions(log: Log, cells: Sequence[Any],
                               local: Dict[int, Tuple[int, int]],
                               detections: Dict[str, List[Any]], pws: Any = None) -> None:
+    """Files `Q.NOTEHEAD_STAFF_POSITION` for every head (see `_notehead_positions`). ROADMAP 2.593 r10 (flag `OMR_HEAD_PLACE_FROM_INK`):
+    with the flag ON the head's place read from its ink is filed BESIDE it as `Q.NOTEHEAD_STAFF_POSITION_INK` (read only by
+    `head_place_ink.INK_READERS`: the pitch and the tie/slur kind), and `Q.NOTEHEAD_STAFF_POSITION` is filed exactly as with the flag OFF."""
+    from . import head_place_ink as _hpi
+    # r12: the place every reader shares first, so the ink pass can hand a head no reading of its ink fits back EXACTLY that place
+    _notehead_positions(log, cells, local, detections, pws, place_on=False, ink_pass=False, file_other=True)
+    if _hpi.enabled():
+        _notehead_positions(log, cells, local, detections, pws, place_on=True, ink_pass=True, file_other=False)
+        gather_head_place_second_look(log, cells, local, detections, pws)
+
+
+def gather_head_place_second_look(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]],
+                                  detections: Dict[str, List[Any]], pws: Any) -> None:
+    """ROADMAP 2.593 r16 (`head_place_second`, rides `OMR_HEAD_PLACE_FROM_INK`): THE SECOND LOOK's facts, filed where the page is read.
+    Both witnesses need the page raster and EVERY head of the page the first look placed plainly, so this runs once per page, after both
+    passes of `gather_notehead_positions` (every head has its ink place). One `Q.HEAD_PLACE_SECOND_LOOK` row per head whose ink place carries
+    two or more steps: value the steps looked at, detail each witness's step or None. Decides nothing; which carried step is written first
+    is ADJUDICATE's (`consequences._stacked_upper_verdict`). The page's own line thickness and staff space size the witnesses."""
+    import numpy as np
+    from . import head_place_second as _hps
+    if not _hps.enabled():
+        return
+    page_binary = getattr(getattr(pws, "page", None), "binary", None)
+    if page_binary is None or getattr(page_binary, "ndim", 0) != 2:
+        return
+    ink = (page_binary == 0)
+    staves = list(getattr(pws, "staves", None) or [])
+    ths = [float(np.median(t)) for t in (getattr(st, "line_thickness_px", None) for st in staves) if t]
+    sps = [float(v) for v in (_spacing(st) for st in staves) if v]
+    if not ths or not sps:
+        return
+    th, sp = int(round(float(np.median(ths)))), float(np.median(sps))
+    heads: List[Tuple[str, Any, Optional[float], Dict[str, Any], Any]] = []
+    staff_y: Dict[Tuple[int, int, int], Optional[float]] = {}
+    for cell_key, dets in detections.items():
+        sub = Subject.from_key(cell_key)
+        for gi, d in enumerate(dets):
+            if not d.smufl_name.startswith(_NOTEHEAD_PREFIX):
+                continue
+            g = R.glyph(sub.page, sub.system, sub.staff, sub.cell, gi)
+            ink_rows = log.rows(Q.NOTEHEAD_STAFF_POSITION_INK, g)
+            boxes = [r for r in log.rows(Q.GLYPH_BOX, g) if (r.detail or {}).get("bbox_page_px")]
+            if not ink_rows or not boxes:
+                continue
+            k = (sub.page, sub.system, sub.staff)
+            if k not in staff_y:
+                ls = log.rows(Q.STAFF_LINES, R.staff(*k))
+                staff_y[k] = float(np.mean(ls[-1].value)) if ls and ls[-1].value else None
+            heads.append((g.to_key(), boxes[-1].detail["bbox_page_px"], staff_y[k], dict(ink_rows[-1].detail or {}), g))
+    if not heads:
+        return
+    facts = _hps.page_facts(ink, [h[:4] for h in heads], th, sp)
+    for key, _bb, _sy, _d, g in heads:
+        f = facts.get(key)
+        if f is None:
+            continue
+        log.observe(g, Q.HEAD_PLACE_SECOND_LOOK, [int(v) for v in f["candidates"]], reader=READERS.GEOMETRY, frame=FRAME_PAGE,
+                    line_entry=f.get("line_entry"), page_heads=f.get("page_heads"), silent=f.get("silent"),
+                    line_thickness_px=th, staff_space_px=round(sp, 3))
+
+
+def _ink_box_disagree(log: Log, g: Any, step: int) -> Dict[str, Any]:
+    """2.593 r13 (`head_place_ink.INK_BOX_DISAGREE_GUESSED`): a reading of this head's own ink passed at `step`. Where the place every other
+    reader reads (main's today, filed first) rounds to ANOTHER step, the head is a guess: both steps ride on the ink row as its candidates, the
+    ink's first, the box's second, and `restate_pitch` writes it blue (`head_place_ink.DISAGREE_PITCH_REASON`). {} where they agree, where
+    there is no such place, or with the switch off."""
+    from . import head_place_ink as _hpi
+    if not _hpi.INK_BOX_DISAGREE_GUESSED:
+        return {}
+    rows = log.rows(Q.NOTEHEAD_STAFF_POSITION, g)
+    if not rows:
+        return {}
+    main = int(round(float(rows[-1].value)))
+    if main == int(step):
+        return {}
+    return {"head_place_candidates": [int(step), main], "head_place_box_disagrees": main}
+
+
+def _ink_place_as_today(log: Log, g: Any, got: Optional[Dict[str, Any]], box_pos: float) -> bool:
+    """2.593 r12, the never, on the ink pass: True (and the place filed as today, `_place_as_today`) where no reading of this head's own ink
+    fits -- it could not be measured, it is outside the staff, or the ink only bounds it (`bound`) -- so its ink chooses no step. False where a
+    reading passed (`step`) or two readings fit (a narrowing written blue): the ink pass files those itself."""
+    from . import head_place_ink as _hpi
+    if not _hpi.NO_READING_WRITES_AS_TODAY:
+        return False
+    if got is not None and (got.get("step") is not None or (not got.get("bound") and len(got.get("candidates") or ()) >= 2)):
+        return False
+    why = (_hpi.NO_READING_WORDS if got is not None else
+           (_hpi.NOT_MEASURABLE_WORDS if -1.5 < box_pos < 9.5 else "outside the staff: placed as every reader places it"))
+    _place_as_today(log, g, why, got)
+    return True
+
+
+def _place_as_today(log: Log, g: Any, why: str, got: Optional[Dict[str, Any]]) -> None:
+    """2.593 r12 (the never, `head_place_ink.NO_READING_WRITES_AS_TODAY`): no reading of this head's own ink fits, so its ink chooses no step.
+    The ink place is filed as the very row every other reader reads (`Q.NOTEHEAD_STAFF_POSITION`, filed first: same value, same detail, so
+    the head is written as today), with the refusal, the steps the ink allowed and how close each came riding on it. Where that place was
+    itself refused, the ink place is refused for the same reason."""
+    rows = log.rows(Q.NOTEHEAD_STAFF_POSITION, g)
+    ref = {"head_place_refused": why, "head_place_ink_margin": (got or {}).get("margin")}
+    if got and got.get("candidates"):
+        ref["head_place_ink_steps"] = [int(v) for v in got["candidates"]]
+    if rows:
+        r = rows[-1]
+        _file_place(log, True, g, r.value, reader=r.reader, frame=r.frame, **dict(r.detail or {}, **ref))
+        return
+    refs = log.refusals(Q.NOTEHEAD_STAFF_POSITION, g)
+    if refs:
+        a = refs[-1]
+        _refuse_place(log, True, g, reader=a.reader, frame=a.frame, reason=a.reason, **dict(a.detail or {}, **ref))
+
+
+def _file_place(log: Log, ink_pass: bool, sub: Any, value: float, **kw: Any) -> None:
+    """2.593 r10: a head's place -- the ink's (`Q.NOTEHEAD_STAFF_POSITION_INK`) on the ink pass, else the one every other reader reads."""
+    if ink_pass:
+        log.observe(sub, Q.NOTEHEAD_STAFF_POSITION_INK, value, **kw)
+    else:
+        log.observe(sub, Q.NOTEHEAD_STAFF_POSITION, value, **kw)
+
+
+def _refuse_place(log: Log, ink_pass: bool, sub: Any, **kw: Any) -> None:
+    """2.593 r10: the place not read, on the pass it belongs to (see `_file_place`)."""
+    if ink_pass:
+        log.abstain(sub, Q.NOTEHEAD_STAFF_POSITION_INK, **kw)
+    else:
+        log.abstain(sub, Q.NOTEHEAD_STAFF_POSITION, **kw)
+
+
+def _notehead_positions(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]],
+                        pws: Any, place_on: bool, ink_pass: bool, file_other: bool) -> None:
     """The notehead's fractional STAFF POSITION -- clef-free, and kept.
 
     ⚠️ THIS IS THE THESIS OF THE WHOLE ARCHITECTURE IN ONE FUNCTION.
@@ -1920,7 +2193,19 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
     # elsewhere (`head_hole_position`).
     from . import head_hole_position as _hole_pos
     hole_on = _hole_pos.enabled()
-    page_binary = getattr(getattr(pws, "page", None), "binary", None) if (ink_pos_on or far_guess_on or hole_on) else None
+    # ROADMAP 2.516 (flag OMR_STACKED_UPPER_SHARES_INK, default ON): the upper of two stacked heads, measured as a whole head
+    from . import stacked_upper as _stacked_upper
+    stacked_on = _stacked_upper.enabled()
+    # ROADMAP 2.593 (flag OMR_HEAD_PLACE_FROM_INK, ON since 2026-12-19): a head inside the staff is placed by its own ink against its own lines; the box
+    # only says where to look. Where the ink places it, no box-centre patch below runs for it. Round 2 (Sean 2026-12-16: "Why do the 76 still
+    # use the box center?!"): where two readings of the ink fit, the row carries the ink's steps as candidates (`head_place_candidates`,
+    # written GUESSED by `restate_pitch`); where none fits, the position ABSTAINS (`head_place_no_reading`, the head unread). With the flag
+    # ON no in-staff position row comes from the box centre.
+    from . import head_place_ink as _hpi
+    page_binary = getattr(getattr(pws, "page", None), "binary", None) if (ink_pos_on or far_guess_on or hole_on or stacked_on or place_on) else None
+    page_ink = (page_binary == 0) if (place_on and page_binary is not None and getattr(page_binary, "ndim", 0) == 2) else None
+    # 2.593 r3: the arcs' traced runs, claimed before this reader -- set aside where a claim holds a run of the column's ink whole
+    arc_claimed = _hpi.arc_claimed(log, getattr(getattr(pws, "page", None), "page_index", 0), page_ink.shape) if page_ink is not None else None
 
     def foreign_by_cell(c: Any, dets: Sequence[Any]) -> List[Any]:
         return [pb for pb in (_page_box(c, od) for od in dets if head_ink.is_foreign_class(od.smufl_name)) if pb is not None]
@@ -1939,16 +2224,19 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
             continue
         grid = _cell_grid(c)
         if grid is None:
-            log.abstain(sub, Q.NOTEHEAD_STAFF_POSITION,
-                        reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
-                        reason=ABSTAIN.NO_STAFF_GEOMETRY)
+            if not ink_pass:    # 2.593 r10: a cell with no grid is refused once, on the place every reader shares
+                log.abstain(sub, Q.NOTEHEAD_STAFF_POSITION,
+                            reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
+                            reason=ABSTAIN.NO_STAFF_GEOMETRY)
             # ⚠️ A ONE-LINE PERCUSSION CELL HAS NO POSITION AND STILL HAS A
             # UNIT. `measure_extractor` writes `staff_line_spacing_canonical`
             # for exactly this case, in exactly this frame, because a consumer
             # deriving the unit from the GAPS between rows gets nothing from
             # one row and falls back to a constant written for another frame.
             one_line = getattr(c, "staff_line_spacing_canonical", None)
-            if one_line:
+            if not file_other:
+                pass
+            elif one_line:
                 log.observe(sub, Q.CELL_STAFF_SPACE, float(one_line),
                             reader=READERS.GEOMETRY,
                             frame=frame_cell(sub.cell), lines=1)
@@ -1965,15 +2253,63 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
         # distance" had nothing to ask with -- and `adjudicate_duration`'s dot
         # window, expressed in staff spaces since 2026-09-01, could not be
         # evaluated at all. It is not a constant: see `Q.CELL_STAFF_SPACE`.
-        log.observe(sub, Q.CELL_STAFF_SPACE, float(half_step) * 2.0,
+        if file_other:
+            log.observe(sub, Q.CELL_STAFF_SPACE, float(half_step) * 2.0,
                     reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                     half_step=float(half_step), lines=len(
                         list(getattr(c, "staff_line_ys_canonical", None) or [])))
+        held: Dict[int, Tuple[Any, float, Dict[str, Any]]] = {}
+        placed = _head_places_from_ink(c, dets, page_ink, float(top_y), float(half_step), claimed=arc_claimed) if page_ink is not None else {}
         for gi, d in enumerate(dets):
             if not d.smufl_name.startswith(_NOTEHEAD_PREFIX):
                 continue
             pos_float = (d.y_center - top_y) / half_step
+            box_pos = pos_float
             g = R.glyph(sub.page, sub.system, sub.staff, sub.cell, gi)
+            got = placed.get(gi)
+            if ink_pass and _ink_place_as_today(log, g, got, box_pos):
+                continue
+            if got is not None and got.get("step") is not None:
+                # 2.593: the ink placed it; the detector's own reading rides on the row
+                extra_p = {"head_place_from_ink": int(got["step"]), "detector_position_float": round(float(box_pos), 3),
+                           }
+                if ink_pass:
+                    extra_p.update(_ink_box_disagree(log, g, int(got["step"])))
+                pos_float = float(got["step"])
+                if stacked_on:
+                    held[gi] = (g, pos_float, extra_p)
+                    continue
+                _file_place(log, ink_pass, g, pos_float, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
+                            residual=0.0, rounded=int(got["step"]), **extra_p)
+                continue
+            if got is not None and (len(got.get("candidates") or ()) >= 2 or (got.get("bound") and got.get("candidates"))):
+                # 2.593 r2: two readings of the ink fit -- a NARROWING from ink, written GUESSED (blue) carrying every step. r3: the row is
+                # filed at the step whose reading the ink fits best (`head_place_ink` orders them by margin); the box chooses nothing
+                cands = [int(v) for v in got["candidates"]]
+                first = cands[0]
+                # r4: where NO reading passed, the candidates are the steps the head's own ink covers (`head_place_ink` BOUND_CANDIDATES), one
+                # to three, ordered by how close each came; written GUESSED all the same -- the note, its ties, chord and accidental kept
+                extra_c = {"head_place_candidates": cands, "head_place_bound": bool(got.get("bound")),
+                           "detector_position_float": round(float(box_pos), 3)}
+                pos_float = float(first)
+                if stacked_on:
+                    held[gi] = (g, pos_float, extra_c)
+                    continue
+                _file_place(log, ink_pass, g, pos_float, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
+                            residual=0.0, rounded=first, **extra_c)
+                continue
+            if got is None and place_on and -1.5 < box_pos < 9.5:
+                # 2.593 r2: the flag is on and this in-staff head could not be measured at all (no page raster, a cell without its five
+                # lines or page box): unread, never the box centre
+                got = {"why": "not_measurable", "margin": None, "readings": []}
+            if got is not None:
+                # 2.593 r2: no reading of the ink fits (or one fits and another is unsure): the position is NOT read -- never the box centre.
+                # The abstention says how close it came (the best reading's signed margin, and every reading the ink did not rule out).
+                ab_extra = {"dot_ink_position": got["dot_ink_position"]} if got.get("dot_ink_position") is not None else {}
+                _refuse_place(log, ink_pass, g, reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
+                            reason=ABSTAIN.HEAD_PLACE_NO_READING, head_place_margin=got.get("margin"),
+                            detector_position_float=round(float(box_pos), 3), **ab_extra)
+                continue
             # ⚠️ ROADMAP 2.73. A box that is half a hollow head cut by a line
             # centres half a head off the head: ITS centre reads a space where
             # the head sits ON the line. Where `gather_head_line_cut` found the
@@ -2024,6 +2360,12 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                             extra = {"from_head_ink": [round(v, 1) for v in got["extent"]],
                                      "detector_position_float": round(pos_float, 3)}
                             pos_float = moved
+            # ROADMAP 2.516 (flag OMR_STACKED_UPPER_SHARES_INK, default ON): the UPPER of two heads stacked on one stem is measured as a whole head
+            # -- the ink between the two heads is shared -- see `stacked_upper`. `box_pos` is the detector's own position, kept on the row.
+            if stacked_on and page_binary is not None and not cut_rows and "from_head_ink" not in extra:
+                su = _stacked_upper_position(c, dets, gi, d, page_binary, half_step, top_y, box_pos, pos_float, extra)
+                if su is not None:
+                    pos_float, extra = su
             if far_guess_on and page_binary is not None and not cut_rows and (int(round(pos_float)) < -1 or int(round(pos_float)) > 9):
                 # r3: the ink centre of a FAR head, as a candidate only (the row's value stays the box centre's)
                 pbf = _page_box(c, d)
@@ -2040,10 +2382,184 @@ def gather_notehead_positions(log: Log, cells: Sequence[Any],
                                          ink_centre_extent=[round(v, 1) for v in gotf["extent"]])
                     else:
                         extra = dict(extra, ink_centre_why=gotf["why"])
-            log.observe(g, Q.NOTEHEAD_STAFF_POSITION, pos_float,
+            if stacked_on:
+                # ROADMAP 2.516 round 4: the pair rule needs both heads of a stack decided before either is filed
+                held[gi] = (g, pos_float, extra)
+                continue
+            _file_place(log, ink_pass, g, pos_float,
                         reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
                         residual=abs(pos_float - round(pos_float)),
                         rounded=int(round(pos_float)), **extra)
+        if stacked_on:
+            for _gi, (g, pos_float, extra) in sorted(_stacked_pair_resolve(held).items()):
+                _file_place(log, ink_pass, g, pos_float,
+                            reader=READERS.GEOMETRY, frame=frame_cell(sub.cell),
+                            residual=abs(pos_float - round(pos_float)),
+                            rounded=int(round(pos_float)), **extra)
+
+
+def _head_places_from_ink(c: Any, dets: Sequence[Any], page_ink: Any, top_y: float, half_step: float, claimed: Any = None) -> Dict[int, Dict[str, Any]]:
+    """ROADMAP 2.593 (`head_place_ink`): `{det index: {"step": int or None, "why": str, "readings": [...]}}` for every notehead box of the
+    cell whose box says it is inside the staff (steps -1..9). The cell's own lines, in page px, measured again AT the column's x; the boxes
+    only identify the heads and where to look; another head's box beside the column is masked. Far heads are not touched (page-facts: a far
+    head is placed by its ledger lines only)."""
+    from . import head_place_ink as H
+    bbox = getattr(c, "bbox_page_px", None); up = getattr(c, "upscale_factor", None)
+    lines_c = list(getattr(c, "staff_line_ys_canonical", None) or [])
+    if not bbox or not up or len(lines_c) != 5:
+        return {}
+    idx = [gi for gi, d in enumerate(dets) if d.smufl_name.startswith(_NOTEHEAD_PREFIX)]
+    boxes = [_page_box(c, dets[gi]) for gi in idx]
+    if any(b is None for b in boxes):
+        return {}
+    sp = 2.0 * half_step / float(up)
+    lines_p = [float(bbox[1]) + float(v) / float(up) for v in lines_c]
+    hollow_kind = ("noteheadHalf", "noteheadWhole", "noteheadDoubleWhole")
+    box_steps = [(dets[gi].y_center - top_y) / half_step for gi in idx]
+    # a far head is another mark (placed by its ledger lines): it joins no column inside the staff
+    groups = H.columns(boxes, sp, inside=[-1.5 < v < 9.5 for v in box_steps])
+    out: Dict[int, Dict[str, Any]] = {}
+    done: Dict[Tuple[int, ...], Dict[str, Any]] = {}
+    for k, gi in enumerate(idx):
+        box_step = box_steps[k]
+        if not (-1.5 < box_step < 9.5):
+            continue
+        col, others = groups[k]
+        key = tuple(sorted(col))
+        if key not in done:
+            xa = min(boxes[j][0] for j in col); xb = max(boxes[j][2] for j in col)
+            L = H.local_lines(page_ink, lines_p, sp, (xa + xb) / 2.0)
+            try:
+                done[key] = H.head_place(page_ink, xa, xb, [(boxes[j][1], boxes[j][3]) for j in key], L, sp,
+                                         others=[boxes[j] for j in others],
+                                         hollow=any(dets[idx[j]].smufl_name.startswith(hollow_kind) for j in key), claimed=claimed)
+            except Exception as e:  # a measure that fails says so; it never decides
+                done[key] = {"place": None, "why": f"measure_failed:{type(e).__name__}", "hyp": []}
+        r = done[key]; at = key.index(k)
+        step = r["place"][at] if r.get("place") else ((r.get("agree") or [None] * len(key))[at])
+        cands = (r.get("candidates") or [None] * len(key))[at] if step is None else None
+        out[gi] = {"step": step, "why": r["why"], "candidates": cands, "margin": r.get("margin"), "bound": bool(r.get("bound")),
+                   "readings": [[list(h[0]), h[1]] for h in r.get("hyp", []) if h[1] != "no"]}
+        bx = boxes[k]
+        if step is None and not cands and (bx[2] - bx[0]) <= H.DOT_BOX_MAX * sp and (bx[3] - bx[1]) <= H.DOT_BOX_MAX * sp:
+            # r5: no head fits a dot-sized box -- it may be a dot boxed as a head; its place is read from its own ink, as a dot's
+            Ld = H.local_lines(page_ink, lines_p, sp, (bx[0] + bx[2]) / 2.0)
+            dp = H.dot_place(page_ink, bx, Ld, sp, claimed=claimed)
+            if dp is not None:
+                out[gi]["dot_ink_position"] = round(float(dp), 3)
+    return out
+
+
+def _stacked_pair_resolve(held: Dict[int, Tuple[Any, float, Dict[str, Any]]]) -> Dict[int, Tuple[Any, float, Dict[str, Any]]]:
+    """ROADMAP 2.516 round 4 (flag `OMR_STACKED_UPPER_SHARES_INK`), the PAIR RULE, as a musician says it (Sean 2026-12-14, his seven chords): on one
+    side of a stem two heads are never a second. Where the upper head's ink says a step lower and that would make a second with the head below, the
+    chord is a step high AS A WHOLE, and only if the lower head's own ink also says a step lower: then both move down one step together, both
+    written blue carrying both steps. Where the lower head's ink does not say so (or it was placed by the line cut, the hole reader or its own ink,
+    or it is itself the upper of another stack, or a head stands below it), NOTHING moves: the upper keeps the row it had before this reading and
+    the row says why (`stacked_upper_refused`: counted). NEVER the lower alone, never more than one step, never across the stem."""
+    out = dict(held)
+    for gi, (g, pos, extra) in held.items():
+        plan = extra.get("stacked_pair")
+        if not plan:
+            continue
+        lg = plan["lower_gi"]
+        ent = out.get(lg)
+        lex = ent[2] if ent else {}
+        new_low = int(plan["lower_step"]) + 1
+        ok = bool(plan["says"]) and ent is not None and not any(k in lex for k in ("from_head_cut", "from_head_hole", "from_head_ink", "stacked_pair",
+                                                                        "head_place_from_ink", "head_place_candidates")) \
+            and 0 <= new_low <= 9 and not plan["head_below"] and int(round(float(ent[1]))) == int(plan["lower_step"])
+        if ok:
+            lg_id = ent[0]
+            low_extra = dict(lex, detector_position_float=round(float(ent[1]), 3), stacked_upper_candidates=[new_low, int(plan["lower_step"])],
+                             stacked_pair_with=str(g), from_stacked_pair="lower", stacked_pair_lower_ink_step=round(float(plan["lower_c"]), 2))
+            low_extra["stacked_move_step"] = new_low
+            out[lg] = (lg_id, float(new_low), low_extra)
+            up_extra = {k: v for k, v in extra.items() if k != "stacked_pair"}
+            up_extra.update(stacked_pair_with=str(lg_id), from_stacked_pair="upper", stacked_upper_candidates=[int(extra["stacked_move_step"]), int(plan["box_step"])],
+                            stacked_pair_lower_ink_step=round(float(plan["lower_c"]), 2))
+            out[gi] = (g, float(pos), up_extra)
+        else:
+            fpos, fextra = plan["fallback"]
+            out[gi] = (g, fpos, dict(fextra, stacked_upper_refused="second_with_lower_not_moved", stacked_upper_step=int(extra["stacked_move_step"])))
+    return out
+
+
+def _stacked_upper_position(c: Any, dets: Sequence[Any], gi: int, d: Any, page_binary: Any, half_step: float, top_y: float,
+                            box_pos: float, pos_float: float, extra: Dict[str, Any]) -> Optional[Tuple[float, Dict[str, Any]]]:
+    """ROADMAP 2.516 round 2 (flag `OMR_STACKED_UPPER_SHARES_INK`; see `stacked_upper`): the UPPER of two hollow heads stacked on one stem is read
+    from the PAIR's one printed shape, not from its own cut-short box. As a musician says it: the box of the upper head sits high; the pair's ink
+    says where the head is, and can only say LOWER, by one step. Returns the new `(pos_float, extra)` or None where nothing changes.
+
+    NEVER: for a head with no boxed head in its column below it, for a pair that is not one piece of ink (paper between: a fifth), for a black
+    head below, higher than the box, more than a step, as low as the head below, outside the staff (a far head is ledger-placed), over a row
+    2.73's cut, the hole reader or 2.248's ink placed. The lower head is not touched (this runs for the upper head's own row only).
+    WRITTEN: PLAIN where the pair's ink top and the whole head's middle both say it (or the one hole read stands there); GUESSED (blue, both
+    steps carried as `stacked_upper_candidates`) where one measure says it and the other does not -- they are two measures of ONE ink."""
+    from . import stacked_upper as SU
+    from .head_extent import STAFF_POSITIONS
+    up = getattr(c, "upscale_factor", None)
+    pbu = _page_box(c, d)
+    if pbu is None or not up or not half_step:
+        return None
+    lower, lower_det, best, best_gi = None, None, None, None
+    for oj, od in enumerate(dets):
+        if oj == gi or not od.smufl_name.startswith(_NOTEHEAD_PREFIX):
+            continue
+        pbl = _page_box(c, od)
+        # the head BELOW stands with its centre under the upper box's bottom edge: a second box drawn over the same head (a twin) is the same head
+        if pbl is None or (pbl[1] + pbl[3]) / 2.0 <= pbu[3]:
+            continue
+        # a head in the same column only (a nearer head to one side is not the one below)
+        if min(pbu[2], pbl[2]) - max(pbu[0], pbl[0]) < SU.MIN_X_OVERLAP_SHARE * min(pbu[2] - pbu[0], pbl[2] - pbl[0]):
+            continue
+        dy = (pbl[1] + pbl[3]) / 2.0 - (pbu[1] + pbu[3]) / 2.0
+        if best is None or dy < best:
+            best, lower, lower_det, best_gi = dy, pbl, od, oj
+    if lower is None:
+        return None
+    hs_page = float(half_step) / float(up)
+    lower_step = int(round((lower_det.y_center - top_y) / half_step))
+    lo, hi = STAFF_POSITIONS
+    dec = SU.decide(page_binary, pbu, lower, hs_page, box_pos, lower_step, lo, hi)
+    cur_step, box_step = int(round(pos_float)), int(round(box_pos))
+    if dec["kind"] == "none" or dec["step"] == cur_step:
+        return None
+    new_step = dec["step"]
+    if "from_head_hole" in extra:
+        return pos_float, dict(extra, stacked_upper_kept="hole_placed", stacked_upper_step=new_step)
+    dn = dec
+    detail = {"from_stacked_upper": [round(float(pbu[1]), 1), round(float(lower[1]), 1)],
+              "detector_position_float": extra.get("detector_position_float", round(float(box_pos), 3)),
+              "stacked_upper_ink_top_step": dn["ink_top_step"], "stacked_upper_middle_step": dn["middle_step"]}
+    # the row is the new STEP, exactly (the box's own centre stays on the row as `detector_position_float`): a residual carried over could sit on
+    # a half step and round back (-0.5 rounds to 0)
+    # ROUND 4: the row is the new step (the tie reader and the other readers of the position need it, as in round 2) and NAMES the move
+    # (`stacked_move_step`); where the record later decides the box is not a notehead (NEVER 3), `restate_pitch` pitches it at its own box's step.
+    new_pos = float(new_step)
+    detail["stacked_move_step"] = new_step
+    # ROUND 4, NEVER 2 (Sean 2026-12-14): on one side of the stem two heads are never a second. The new step one above the head below, the two heads
+    # standing in one column (one side of the stem), is the pair rule: the chord is a step high as a whole or nothing moves (`_stacked_pair_resolve`)
+    if dec["kind"] == "pair":
+        lower_c = dec["lower_c"]
+        head_below = False
+        for oj, od in enumerate(dets):
+            if oj in (gi, best_gi) or not od.smufl_name.startswith(_NOTEHEAD_PREFIX):
+                continue
+            pbo = _page_box(c, od)
+            if pbo is not None and (pbo[1] + pbo[3]) / 2.0 > (lower[1] + lower[3]) / 2.0 \
+                    and min(lower[2], pbo[2]) - max(lower[0], pbo[0]) >= SU.MIN_X_OVERLAP_SHARE * min(lower[2] - lower[0], pbo[2] - pbo[0]):
+                head_below = True
+        plan = {"lower_gi": best_gi, "lower_step": lower_step, "says": dec["says"], "lower_c": lower_c if lower_c is not None else float("nan"),
+                "head_below": head_below, "box_step": box_step, "fallback": (pos_float, extra)}
+        return new_pos, dict(extra, **detail, stacked_pair=plan, stacked_upper_candidates=[new_step, box_step])
+    holes = extra.get("hole_steps") if extra.get("hole_refused") else None
+    hole_says = None if not holes else {int(round(float(h))) for h in holes}
+    # a refused hole read on ANOTHER step is a reading that disagrees (it shares the box's cause, so it is not a second witness, but it is not
+    # silent either): the head is then written blue with both steps, however the ink measures agree
+    if (dn["plain"] and not (hole_says and new_step not in hole_says)) or (not dn["plain"] and hole_says == {new_step}):
+        return new_pos, dict(extra, **detail)
+    return new_pos, dict(extra, **detail, stacked_upper_candidates=[new_step, box_step])
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -5219,7 +5735,9 @@ def gather_wedge_boxes(log: Log, pws: Any, cells: Sequence[Any],
         _one_stroke: list = []          # ROADMAP 2.366 (a), flag OMR_HAIRPIN_TWO_ARMS (OFF: stays empty, the call is unchanged)
         found = detect_hairpins(page_ink, staff_rows, blanked, reach=reach_on,
                                 no_beams=reach_on and _hairpin_reach.not_a_beam_enabled(), refused=_beam_refused,
-                                two_arms=_hairpin_reach.two_arms_enabled(), one_stroke=_one_stroke)
+                                two_arms=_hairpin_reach.two_arms_enabled(), one_stroke=_one_stroke,
+                                straight_arms=_hairpin_reach.straight_arms_enabled(),   # ROADMAP 2.483 (flag OMR_HAIRPIN_STRAIGHT_ARMS, ON)
+                                reach_iso_without_points=_hairpin_reach.reach_isolated_without_point_marks_enabled())   # ROADMAP 2.589 (flag OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS, ON)
     except Exception as exc:                                  # noqa: BLE001
         for st_key in sorted(bands):
             log.abstain(Subject.from_key(st_key), Q.WEDGE_BOX,
@@ -13862,7 +14380,7 @@ def _gather_keysig_template(log: Log, sub: Subject, crop: Any) -> None:
     # ⚠️ ROADMAP 2.60: a reader that cannot import, or THROWS on a candidate,
     # abstains `READER_UNAVAILABLE` with the exception class.
     try:
-        from ..key_signature_template import read_key_signature
+        from ..key_signature_template import at_clef_enabled, read_key_signature
     except Exception as exc:                                  # noqa: BLE001
         log.abstain(sub, Q.KEYSIG_TEMPLATE_FIT, reader=READERS.TEMPLATE,
                     frame=FRAME_HEADER_WINDOW,
@@ -13871,7 +14389,8 @@ def _gather_keysig_template(log: Log, sub: Subject, crop: Any) -> None:
         return
     for candidate in _SLOT_TABLE_CLEFS:
         try:
-            read = read_key_signature(crop, candidate)
+            # ROADMAP 2.556 r5: the at-clef rule is STAGED-only; this is the one caller that may turn it on (flag read here, never in the reader).
+            read = read_key_signature(crop, candidate, at_clef=at_clef_enabled())
         except Exception as exc:                              # noqa: BLE001
             log.abstain(sub, Q.KEYSIG_TEMPLATE_FIT, reader=READERS.TEMPLATE,
                         frame=FRAME_HEADER_WINDOW,
@@ -14023,6 +14542,15 @@ def _gather_keysig_markers(log: Log, sub: Subject, detections, p: int,
 _METER_CLASSES = ("timeSigCommon", "timeSigCutCommon")
 
 
+from .. import time_signature_locator as _TSL
+
+
+def _TSL_LINE_START_CONFIG():
+    """ROADMAP 2.477: the header reader's config with `LINE_START_METERS` (flag `OMR_METER_LINE_START`)."""
+    import dataclasses
+    return dataclasses.replace(_TSL.DEFAULT_LOCATOR_CONFIG, meters=_TSL.LINE_START_METERS)
+
+
 def gather_meter(log: Log, pws: Any, cells: Sequence[Any],
                  local: Dict[int, Tuple[int, int]],
                  detections: Dict[str, List[Any]]) -> None:
@@ -14080,17 +14608,24 @@ def gather_meter(log: Log, pws: Any, cells: Sequence[Any],
             from ..time_signature_locator import meter_slot_enabled
             if meter_slot_enabled():
                 from ..key_signature_template import claimed_header_edge
-                x_min = claimed_header_edge(crop)
+                # ROADMAP 2.477 (flag `OMR_METER_LINE_START`, ON since 2026-12-14): the clef is the line's first sign, looked for only near its start
+                x_min = claimed_header_edge(crop, clef_within_spaces=(_TSL.LINE_START_CLEF_WITHIN_SPACES
+                                                                      if _TSL.meter_line_start_enabled() else None))
                 trace["x_min_claimed"] = None if x_min is None else round(float(x_min), 1)
         except Exception:                                     # noqa: BLE001
             x_min = None
         try:
-            found = locate_time_signature(crop, trace=trace, x_min_canonical=x_min)
+            # ROADMAP 2.477 (flag `OMR_METER_LINE_START`, ON since 2026-12-14): a line's opening may print 4 over 8
+            found = (locate_time_signature(crop, trace=trace, x_min_canonical=x_min, config=_TSL_LINE_START_CONFIG())
+                     if _TSL.meter_line_start_enabled()
+                     else locate_time_signature(crop, trace=trace, x_min_canonical=x_min))
         except Exception:                                     # noqa: BLE001
             log.abstain(sub, Q.METER_TEMPLATE, reader=READERS.TEMPLATE,
                         frame=FRAME_HEADER_WINDOW,
                         reason=ABSTAIN.READER_UNAVAILABLE)
             continue
+        # ROADMAP 2.528 (flag `OMR_METER_CUT_SIGN`, default ON): what the ink through this staff's best `C` shows, read or not.
+        _gather_meter_cut_sign(log, sub, crop, found, trace, x_min)
         if found is None:
             # ⚠️ A page that prints no meter at all is the COMMON case -- a
             # meter is printed at the start of a movement and nowhere else --
@@ -14109,6 +14644,40 @@ def gather_meter(log: Log, pws: Any, cells: Sequence[Any],
                     score_margin=found.score_margin)
 
         _gather_meter_ocr_header(log, sub, crop)
+
+
+def _gather_meter_cut_sign(log: Log, sub: Subject, crop: Any, found: Any, trace: Dict[str, Any], x_min: Optional[float]) -> None:
+    """`Q.METER_CUT_SIGN` per staff -- ROADMAP 2.528, flag `OMR_METER_CUT_SIGN`, default ON (nothing is filed with it off).
+
+    PATH: STAGED GATHER, the header window `gather_meter` already cut. A cut-time sign is a `C` with a stroke down through it; this
+    files, for the staff's best plain-`C` match in the meter slot, its score, where it stands on the PAGE, and how much of its height is
+    inked down its centre -- whether or not the match cleared the template reader's floor (a thin print's sign can sit just under it,
+    which is how Mozart 40 / Baerenreiter lost seven of nine staves). It decides nothing: whether a system prints one sign at one
+    place is `adjudicate_meter`'s question. A staff whose best reading is a digit meter, or whose `C` scores under
+    `time_signature_locator.CUT_SIGN_NEAR_SCORE`, files an abstention.
+    """
+    if not _TSL.meter_cut_sign_enabled():
+        return
+    try:
+        from ..header_ink import staff_metrics
+        best_is_c = bool(found is not None and found.raw in ("C", "C|")) or bool(
+            found is None and (trace.get("scores") or [{}])[0].get("raw") == "C")
+        got = _TSL.measure_cut_sign(crop, x_min_canonical=x_min) if best_is_c else None
+        metrics = staff_metrics(crop)
+        up = float(getattr(crop, "upscale_factor", 0) or 0)
+        box = getattr(crop, "bbox_page_px", None)
+    except Exception:                                         # noqa: BLE001
+        log.abstain(sub, Q.METER_CUT_SIGN, reader=READERS.TEMPLATE, frame=FRAME_HEADER_WINDOW, reason=ABSTAIN.READER_UNAVAILABLE)
+        return
+    if got is None or metrics is None or up <= 0 or not box:
+        log.abstain(sub, Q.METER_CUT_SIGN, reader=READERS.TEMPLATE, frame=FRAME_HEADER_WINDOW, reason=ABSTAIN.BELOW_THRESHOLD,
+                    best_is_c=best_is_c)
+        return
+    log.observe(sub, Q.METER_CUT_SIGN,
+                "cut" if got["fill"] >= _TSL.DEFAULT_LOCATOR_CONFIG.cut_stroke_min_fill else "plain",
+                reader=READERS.TEMPLATE, frame=FRAME_HEADER_WINDOW, score=float(got["score"]),
+                fill=round(got["fill"], 3), x_page=round(float(box[0]) + got["x_canonical"] / up, 1),
+                space_page_px=round(float(metrics[0]) / up, 3), cleared=bool(found is not None), best_is_c=True)
 
 
 def _gather_meter_ocr_header(log: Log, sub: Subject, crop: Any) -> None:
@@ -16482,6 +17051,8 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
                     # it takes no ink; `area` is the body, for a tile only
                     near.append({"x0": float(mb[0]), "family": "F", "why": "f_body_no_dots", "box": None, "area": list(mb),
                                  "body_score": bs["match"]["score"]})
+            if CP.from_ink_enabled():
+                _clef_f_from_ink(ink, lines, sp, x_head0, x_hi, templates, found, near, held)
             # (b): a `clef*` box too small to be a clef-sized claim is still ink that may be a clef (Litolff Vc bar 411: a 0.7 sp
             # `clefF` box on a real bass clef)
             for k in order:
@@ -16518,10 +17089,27 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
                     continue
                 inside.update(_claim_boxes_inside(binary, area, detections.get(R.cell(p, sys_idx, li, kk).to_key(), ()), cc,
                                                   lambda j, kk=kk: R.glyph(p, sys_idx, li, kk, j).to_key(), lines, sp))
+            ink_order: Dict[str, Any] = {}
+            if change and ink is not None:
+                if os.environ.get("OMR_CLEF_CHANGE_BAR_FROM_ITS_INK", "1").strip().lower() not in ("", "0", "false", "no", "off"):
+                    # ROADMAP 2.593 r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, ON since 2026-12-19): which marks of the clef's own bar stand LEFT of its ink -- each mark's own
+                    # ink (its rightmost inked column off the lines, `head_place_ink.ink_right_edge`) against the clef's claimed ink's left edge. EXPORT writes
+                    # the clef after the last of them; the box only says where each mark's ink is looked for
+                    from . import head_place_ink as _HPIc
+                    left_of, right_of = [], []
+                    for j, d in enumerate(detections.get(R.cell(p, sys_idx, li, k).to_key(), ())):
+                        pb = _page_box(mycells[k], d)
+                        if pb is None or CL.overlaps(area, pb) and _overlap_share(pb, area) >= 0.5:
+                            continue                           # the clef's own box(es)
+                        xr = _HPIc.ink_right_edge(ink, pb, CP.local_lines(ink, lines, sp, 0.5 * (pb[0] + pb[2])), sp)
+                        if xr is None:
+                            continue
+                        (left_of if xr <= area[0] else right_of).append(R.glyph(p, sys_idx, li, k, j).to_key())
+                    ink_order = {"ink_left_of_clef": left_of, "ink_right_of_clef": right_of}
             log.observe(ssub, Q.CLAIMED_AREA, area, reader=READERS.CV_CLAIMED_REGISTER, frame=frame_cell(k), cell=k,
                         owner=CL.OWNER_CLEF, owner_row=None, owner_glyph=None, unit="area", standing="READ", source=CP.SOURCE,
                         change=bool(change), kind=f["kind"], family=f["family"], line=f["line"], residual=f["residual"],
-                        witnesses=list(f["witnesses"]), detector_box=f["box"], shape=f["shape"], boxes_inside=inside,
+                        witnesses=list(f["witnesses"]), detector_box=f["box"], shape=f["shape"], boxes_inside=inside, **ink_order,
                         **({"barline_ink_px": f["barline_px"]} if f.get("barline_px") else {}),
                         space_page_px=round(sp, 3))
             if stroke_cells:
@@ -16598,6 +17186,36 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
     _gather_clef_header_by_ink(log, pws, cells_of, local, detections, ink, binary, p, stroke_cells)
 
 
+def _clef_f_from_ink(ink: Any, lines: Sequence[float], sp: float, x0: float, x1: float, templates: Sequence[Dict[str, Any]],
+                     found: List[Dict[str, Any]], near: List[Dict[str, Any]], held: Sequence[Sequence[float]] = ()) -> None:
+    """ROADMAP 2.453 (`OMR_CLEF_CHANGE_FROM_INK`, default ON): an F clef printed inside the line, read from its OWN INK wherever the
+    detector drew no box (Brahms: 5 bass clefs with no box and no candidate) or a box whose dot fill came out near its cut (2): the page's
+    own F body laid along the staff (`clef_pagewide.f_joint_scan`) and, where it fits, its two dots where that body puts them, no stem
+    through it, no G's or C's ink (`f_joint_read`). Read plain -> one READ claim in `found` (the near-misses at the same place then stand
+    on a read clef and stop nothing); passed near its cuts -> a STRONG candidate in `near`; refused -> nothing (the ink is no clef).
+    Never on a clef already found here (a box or the no-box reader read it first). STAGED GATHER; measures and files nothing itself."""
+    from . import claims as CL
+    from . import clef_pagewide as CP
+    if not templates:
+        return
+    prepared = CP.f_joint_prepare(templates, sp)
+    for fit in CP.f_joint_scan(ink, lines, sp, x0, x1, prepared):
+        if any(CL.overlaps(f["area"], fit["box"]) for f in found) or any(_overlap_share(fit["box"], h) >= 0.3 for h in held):
+            continue                                       # a reading of this ink stands, or a key / meter / column owns it
+        got = CP.f_joint_read(ink, lines, sp, fit)
+        if not got["passed"]:
+            continue                                       # a never broken (a stem, a G's or C's ink, no dots): no clef, no candidate
+        if got["plain"]:
+            found.append({"area": CP.f_claim_area(got, fit["box"], sp), "family": "F", "kind": "bass", "line": 4, "residual": None,
+                          "witnesses": ["f_body_template", "f_dot_places"],
+                          "shape": {"body_score": fit["score"], "cover": fit["cover"], "paper_ink": fit["paper_ink"],
+                                    "scale": fit["scale"], "dots": got.get("dots"), "longest_upright": got.get("longest_upright")},
+                          "box": None})
+        else:
+            near.append({"x0": float(fit["box"][0]), "family": "F", "why": "f_body_and_dots_near_cut", "box": None,
+                         "body_score": fit["score"], "strong": True, "area": list(fit["box"])})
+
+
 def _gather_clef_header_by_ink(log: Log, pws: Any, cells_of: Dict[int, Dict[int, Any]], local: Dict[int, Tuple[int, int]],
                                detections: Dict[str, List[Any]], ink: Any, binary: Any, p: int,
                                stroke_cells: Optional[Dict[Tuple[int, int, int, int], Any]]) -> None:
@@ -16636,7 +17254,8 @@ def _gather_clef_header_by_ink(log: Log, pws: Any, cells_of: Dict[int, Dict[int,
             if not got["passed"] or not got.get("plain") or not got.get("kind"):
                 log.abstain(ssub, Q.CLAIMED_AREA, reader=READERS.CV_CLAIMED_REGISTER, frame=frame_cell(0), reason=ABSTAIN.NO_CLUSTERS,
                             owner=CL.OWNER_CLEF, source=CP.SOURCE, why=got.get("why") or "read_near_its_cuts", family=got.get("family"),
-                            x_page=round(xa, 1), detector_box=None, header=True, candidate=False)
+                            x_page=round(xa, 1), detector_box=None, header=True, candidate=False,
+                            **({"candidates": list(got["candidates"]), "uprights": got.get("uprights")} if got.get("candidates") else {}))
                 continue
             area = CP.f_claim_area(got, got["box"], sp) if got["family"] == "F" else list(got["box"])
             area = [round(float(v), 1) for v in area]
@@ -17509,6 +18128,70 @@ def gather_margin_labels(log: Log, pws: Any, cells, local, *,
                     **({"bbox_page_px": [round(v, 1) for v in label_boxes[int(lab.staff_index)]]}
                        if int(lab.staff_index) in label_boxes else {}))
 
+    from . import name_above as _NA
+    if _NA.enabled():
+        gather_name_above_staff(log, pws, cells, local, by_staff)
+
+
+def gather_name_above_staff(log: Log, pws: Any, cells, local, by_staff: Dict[int, Any], *, readers: Any = None) -> int:
+    """ROADMAP 2.542 (flag `OMR_NAME_ABOVE_STAFF`, default ON; STAGED GATHER). A short instrument name printed just above the left end of a
+    staff names that staff (`name_above`: the rule and its nevers). Filed as one more `Q.MARGIN_LABEL` row on the staff (the margin read, if
+    any, stays beside it), `detail.placement == "above_staff_left"`. Where the left margin already names the staff by the lexicon, nothing is
+    filed from above if they agree and an abstention naming both if they disagree: a name read in the margin outranks one above the staff.
+    A word the lexicon does not resolve to one instrument is filed as a refusal with what was read. Small crops only (a handful per system);
+    no whole-page read. Returns the number of names filed."""
+    from . import name_above as NA
+    from ..instruments import lookup
+    import cv2
+    page = getattr(pws, "page", None)
+    rgb = getattr(page, "rgb", None)
+    if rgb is None:
+        return 0
+    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+    first_bar: Dict[int, float] = {}
+    page_of: Dict[int, int] = {}
+    for c in cells:
+        page_of[c.staff_index] = c.page_index
+        box = getattr(c, "bbox_page_px", None)
+        if box and len(box) == 4 and int(getattr(c, "measure_index", -1)) == 0:
+            first_bar[c.staff_index] = float(box[2])
+    by_sys: Dict[int, List[Any]] = {}
+    for st in pws.staves:
+        key = local.get(st.staff_index)
+        if key is not None and st.staff_index in page_of:
+            by_sys.setdefault(key[0], []).append(st)
+    filed = 0
+    for sys_idx, sts in sorted(by_sys.items()):
+        sts = sorted(sts, key=lambda s: s.top_y)
+        geo = [dict(index=s.staff_index, top=float(s.top_y), bot=float(s.bottom_y), sp=float(s.line_spacing_px),
+                    x_start=float(s.x_start), first_bar_x1=first_bar.get(s.staff_index)) for s in sts if s.line_spacing_px]
+        for idx, d in NA.read_system(gray, geo, readers=readers).items():
+            key = local.get(idx)
+            sub = R.staff(page_of[idx], key[0], key[1])
+            lab = by_staff.get(idx)
+            margin_hit = lookup(lab.text) if (lab is not None and (lab.text or "").strip()) else None
+            common = dict(frame=FRAME_MARGIN, placement="above_staff_left", bbox_page_px=d["box"], dx_spaces=d["dx"], dy_spaces=d["dy"],
+                          surya_text=d["surya"], tesseract_text=d["tesseract"])
+            if not d["name"]:
+                if d["why"] in ("ambiguous", "not_in_lexicon", "voice_refused"):
+                    log.abstain(sub, Q.MARGIN_LABEL, reader=READERS.SURYA,
+                                reason=ABSTAIN.NOT_IN_LEXICON if d["why"] == "not_in_lexicon" else ABSTAIN.AMBIGUOUS,
+                                candidates=list(d.get("candidates") or []),
+                                **(dict(why="voice_refused") if d["why"] == "voice_refused" else {}), **common)
+                continue
+            if margin_hit is not None:
+                if margin_hit.instrument.name != d["instrument"]:
+                    log.abstain(sub, Q.MARGIN_LABEL, reader=READERS.SURYA, reason=ABSTAIN.AMBIGUOUS,
+                                candidates=[margin_hit.instrument.name, d["instrument"]], why="margin_and_above_disagree", **common)
+                continue
+            hit = lookup(d["name"])
+            log.observe(sub, Q.MARGIN_LABEL, d["name"],
+                        reader=READERS.SURYA if d["why"] in ("both_read", "surya") else READERS.TESSERACT,
+                        reader_confidence=d.get("confidence", ""), reader_alias=hit.alias if hit else "",
+                        rung="surya" if d["why"] in ("both_read", "surya") else "tesseract", read_by=d["why"], **common)
+            filed += 1
+    return filed
+
 
 def _labels_abstain_per_staff(log: Log, cells: Sequence[Any],
                               local: Dict[int, Tuple[int, int]],
@@ -17701,6 +18384,35 @@ def direction_text_enabled() -> bool:
     """
     return os.environ.get("OMR_DIRECTION_TEXT", "1").strip().lower() not in (
         "0", "", "false", "no", "off")
+
+
+from . import word_near_miss as _word_near_miss
+from . import word_admission as _word_admission
+
+
+def _word_ink_echoes(pws: Any, page_dict: Dict[str, Any], cand: Any, d: Any, key_of_page_staff: Dict[int, Tuple[int, int]],
+                     p: int, state: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """ROADMAP 2.588 r3 (flag `OMR_WORD_INK_ECHO`, default ON; `word_near_miss` module doc). Where a READ word's own ink stands again
+    on the other staves of its system: `{staff, cell, box, score, recall, precision}` per staff, the staff and bar read from that staff's
+    own lines and bar spans. Recorded for every READ word (2.588 r3c: the 2.303 copy of a tempo word is confirmed by the same ink); the
+    echo itself never writes a tempo word, a part name or a reading that carries a dynamic (`text._ink_echo_words`)."""
+    from .. import direction_text as DT
+    rgb = getattr(getattr(pws, "page", None), "rgb", None)       # the form of `gather_page_ink_marks` (`gather_far_head_ledger_positions`): a page with no raster has no ink to read
+    if rgb is None or getattr(rgb, "ndim", 0) < 2:
+        return []
+    if "ink" not in state:
+        page = pws.page
+        state["ink"] = DT._page_ink(page) > 0
+        state["sd"] = DT._staff_dicts(page_dict)
+    out = []
+    for e in _word_near_miss.ink_echoes(state["ink"], pws.staves, cand.bbox_page, int(cand.staff_index)):
+        key = key_of_page_staff.get(int(e["staff_on_page"]))
+        sd = state["sd"].get(int(e["staff_on_page"]))
+        m = DT._measure_at(DT._measure_spans(sd), int(e["box"][0])) if sd else None
+        if key is None or m is None:
+            continue
+        out.append(dict(e, staff=R.staff(p, key[0], key[1]).to_key(), cell=int(m)))
+    return out
 
 
 def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
@@ -17900,6 +18612,13 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
                                  error=type(exc).__name__)
         return
 
+    # ROADMAP 2.602 r2 (flags OMR_NO_WORD_OUTSIDE_SCORE_LANGUAGES, OMR_NO_LONE_A, OMR_BASSO_ON_THE_LOWEST_STAFF; all ON since 2026-12-19): three rules on the
+    # READ words, here where their facts exist (`word_admission`). Off: nothing below runs and `found` is untouched.
+    _admission_notes: Dict[int, Dict[str, Any]] = {}
+    if _word_admission.any_enabled():
+        info.setdefault("candidates", list(candidates))
+        found, _admission_notes = _word_admission.apply(pws, page_dict, found, info)
+
     # ⚠️ JOINED ON THE THREE FIELDS A `DirectionText` COPIES STRAIGHT OFF ITS
     # CANDIDATE (`read_directions`: `staff_index`, `measure_index`,
     # `x_page=candidate.x_page`), never on list position. The two calls run
@@ -17927,6 +18646,7 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
 
     n_read = int(info.get("n_read") or 0)
     n_obs = 0
+    _echo_state: Dict[str, Any] = {}       # ROADMAP 2.588 r3: the page's ink and staff-line rows, made once
     touched = set()
     for ci, cand in enumerate(candidates):
         key = key_of_page_staff.get(int(cand.staff_index))
@@ -17945,6 +18665,8 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
             "n_components": int(cand.n_components),
             "page_staff_index": int(cand.staff_index),
         }
+        if ci in _admission_notes:      # ROADMAP 2.602 r2: what a word-admission rule did to this candidate's reading
+            shared["admission"] = _admission_notes[ci]
         hits = (by_candidate.get(ci) if by_candidate else accepted.get(
             (int(cand.staff_index), int(cand.measure_index),
              int(cand.x_page))))
@@ -17965,7 +18687,13 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
                         page_n_candidates=len(candidates),
                         page_n_rejected_by_lexicon=len(
                             info.get("rejected") or ()),
-                        split_is_page_level=True, **shared)
+                        split_is_page_level=True,
+                        # ROADMAP 2.588 r2 (flag OMR_KEEP_REFUSED_WORD_READINGS, OFF): every string the OCR gave for this candidate, as read. Recording only.
+                        **({"readings": [str(t) for t in ((info.get("seen") or {}).get(ci) or ())]} if _word_near_miss.keep_readings_enabled() else {}),
+                        # ROADMAP 2.602 r2 (flag OMR_WORD_NEAR_MISS_CATALOG, ON since 2026-12-19): the languages this score's words are read in, for the catalog near miss.
+                        **({"scope_languages": (sorted(scope.languages) if scope is not None and scope.languages is not None else None)}
+                           if _word_near_miss.catalog_near_miss_enabled() else {}),
+                        **shared)
             continue
         if hits and page_dict.get("erase_ink"):
             # ROADMAP 2.254 r3 (flag OMR_HAIRPIN_REACH; `erase_ink` is only filled under it): where a hairpin read runs through the OCR box,
@@ -17978,6 +18706,10 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
             if ib is not None:
                 shared = {**shared, "ink_boxes": ib}
         for d in hits:
+            # ROADMAP 2.588 r3 (flag OMR_WORD_INK_ECHO, ON): where this READ word's own ink stands again on the other staves of the
+            # system (`word_near_miss.ink_echoes`). Recording only; ADJUDICATE (`text._ink_echo_words`) writes it, blue.
+            _echoes = _word_ink_echoes(pws, page_dict, cand, d, key_of_page_staff, p, _echo_state) \
+                if _word_near_miss.echoes_wanted() else None   # the echo, and the two copies confirmed by the same ink test
             reader = (READERS.TESSERACT if d.reader == "tesseract"
                       else READERS.SURYA)
             log.observe(g, Q.DIRECTION_WORD, d.text, reader=reader,
@@ -18010,6 +18742,7 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
                         # independent rows is the obvious next step and is
                         # deliberately not taken here.
                         page_conflicts=len(info.get("conflicts") or ()),
+                        **({"ink_echoes": _echoes} if _echoes is not None else {}),
                         **shared)
             n_obs += 1
 

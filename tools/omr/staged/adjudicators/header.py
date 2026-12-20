@@ -256,6 +256,213 @@ def _in_fixed_order(marks, space: float, clef):
 ORDER_TOL_STEPS = 0.6
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.556 round 2 -- RULE A: a key signature is the signs next to the clef, on the staff's own lines
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Flag `OMR_KEY_OWN_SIGNS` (default ON since 2026-12-16; "0"/"false"/"no"/"off"/empty disables). STAGED ADJUDICATE; reads rows already on the record.
+#
+# CAUSE (benchmarks/no-key-signature-2556-2026-12/FINDINGS.md): `_marker_run` counted any accidental-shaped box of the first bar, up to 14.5 spaces
+# in, as slot 1 of the signature, so a horn, trumpet or timpani staff that prints NO signature was decided one sharp or one flat from the accidental
+# before its first note (27 of 40 wrong keys on Mahler 5, Tchaikovsky 4 and Brahms 1), or from a NEIGHBOUR staff's ink inside the padded cell (5).
+#
+# THE RULE, as a musician reads it: a key signature stands directly after the clef, on the staff's own lines, in the fixed order, before any note.
+# A sign that stands against a notehead belongs to the note; a sign on another staff's ink belongs to that staff; nothing but the clef stands
+# before the key. So a marker is NOT this staff's key sign when it (a) lies outside the staff's own height by more than a ledger's reach, (b)
+# stands left of the clef's right edge, or (c) the first sign of the run does not start next to the clef (`key_signature_locator`'s measured
+# 2.0 spaces: *"a key signature is printed hard against its clef"*; the 85 real one-sharp / one-flat signatures on Mahler, Brahms and Litolff stand
+# 0.21-1.64 spaces from it, the wrong ones 2.9 and up). (c) is a NARROWING and carries the number; (a) and (b) are the convention. The by-place
+# reader's `no_order_fits` is recorded, NOT used alone: 15 of the 85 real signatures carry it too (a crushed Litolff run), so as the only reason it
+# would refuse real keys.
+#
+# ROUND 3 (2026-12-15): the rule above refused 13 REAL signatures on Litolff and Barenreiter (the markers' own reason went from read to carried) because
+# it measured "next to the clef" from the first BOX, and the detector boxes some signatures from slot 2 or 3 (the flat hard against the clef is merged into
+# the clef's ink and unboxed), or sets the first flat into the clef's tail. As a musician: *a key signature stands directly after its clef -- on the
+# staff's own lines, before any note; a sign that stands against a notehead belongs to that note. Never a key from another staff, part or system;
+# never a real signature refused.* So: (1) the clef edge for the distance is the clef's OWN INK (the page-wide reader's claim), the box only where
+# there is no claim; (2) a sign is "before the clef" when its CENTRE is left of the clef BOX's edge (not its left edge: a flat set into the tail has its
+# left edge in the box) and only where a clef box was found (the clef's ink claim is NOT the test: it overreaches a bass clef's first sharp, and a flat box
+# inside an alto clef's ink was counted by the OFF run in a way its refusal breaks: Litolff p4 s1 staff 9, measured); (3) a run first boxed past 2.0 spaces still stands next to the clef where the system key object's own raster pieces (a different
+# source: the ink read from the clef's edge outward) begin hard against the clef and the sign stands on one of them. Each refusal records its signed
+# margin (`own_signs_margin`). The 2.0 stays a cut-off measured on other plates, and only ever NARROWS: it refuses a run the ink does not support.
+# NEVER: a marker whose step was not measured is not judged by (a); no clef box found = (b) and (c) are not judged (rule 8: cannot tell, unchanged);
+# a real signature (first sign within 2.0 spaces of the clef) is never touched; no key is taken from the part, a sister staff or another system here.
+# When the run is refused the staff is read as a staff with no marker: the fitters speak, then `_no_signature_read` decides 0 where the header ink
+# next to the clef was READ and holds no sign, else the staff abstains `own_signs_refused` with the refused key as its candidate.
+OWN_SIGNS_ENV = "OMR_KEY_OWN_SIGNS"
+#: how far outside the five lines a sign's centre may stand and still be this staff's: three ledger lines
+LEDGER_REACH_SPACES = 3.0
+#: how far right of the clef's edge the first sign of a key may start (`key_signature_locator.max_start_after_clef_spaces`)
+KEY_FIRST_SLOT_MAX_GAP_SPACES = 2.0
+#: a clef box and a sign box may overlap by this much (spaces) without the sign standing "left of the clef"
+BEFORE_CLEF_TOLERANCE_SPACES = 0.3
+
+
+def own_signs_enabled() -> bool:
+    return os.environ.get(OWN_SIGNS_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def clef_right_x(boxes, marks, space: float):
+    """The canonical x of the right edge of THIS staff's system-start clef, from its `Q.GLYPH_BOX` rows of the first cell, or None.
+
+    The own staff's centre is derived from the markers' own measurements (`y_center` and `step` in the cell's frame); a clef box whose centre is not
+    within 2.5 spaces of it belongs to a neighbour staff (the padded cell reaches it) and is not this staff's."""
+    if space <= 0:
+        return None
+    centres = []
+    for m in marks:
+        d = m.detail or {}
+        if d.get("step") is not None and d.get("y_center") is not None:
+            centres.append(float(d["y_center"]) - float(d["step"]) * space / 2.0 + 2.0 * space)
+    if not centres:
+        return None
+    centre = sum(centres) / len(centres)
+    best = None
+    for row in boxes or ():
+        v = getattr(row, "value", None)
+        if str(getattr(row, "frame", "")) != "cell:0" or not isinstance(v, (list, tuple)) or len(v) != 5:
+            continue
+        name, x, y, w, h = v
+        if not str(name).startswith("clef"):
+            continue
+        if abs(float(y) + float(h) / 2.0 - centre) > 2.5 * space:
+            continue
+        if best is None or float(x) < best[0]:
+            best = (float(x), float(x) + float(w))
+    return best[1] if best else None
+
+
+def clef_own_ink_right(claim_rows, boxes):
+    """ROADMAP 2.556 round 3: the right edge, in the cell's canonical frame, of THIS staff's system-start clef as the page-wide clef reader CLAIMED it
+    (`Q.CLAIMED_AREA`, owner `clef`, source `clef_pagewide`, standing READ, cell 0): the clef's own ink, never a detector box. The claim is in page
+    px; the cell's own glyph rows give the frame (`key_slots._cell_frame`). Returns `(right, left)` or None where there is no read claim or no frame."""
+    from . import key_slots as KS
+    glyph_rows = [r for r in boxes or () if str(getattr(r, "frame", "")) == "cell:0"]
+    frame = KS._cell_frame(glyph_rows)
+    if frame is None:
+        return None
+    ox, _oy, up = frame
+    best = None
+    for r in claim_rows or ():
+        d = getattr(r, "detail", None) or {}
+        a = getattr(r, "value", None)
+        if d.get("owner") != "clef" or d.get("source") != "clef_pagewide" or d.get("standing") != "READ" or d.get("unit") != "area" \
+                or d.get("cell") not in (0, None) or not isinstance(a, (list, tuple)) or len(a) != 4:
+            continue
+        try:
+            lo, hi = (float(a[0]) - ox) * up, (float(a[2]) - ox) * up
+        except (TypeError, ValueError):
+            continue
+        if best is None or lo < best[1]:
+            best = (hi, lo)
+    return best
+
+
+def key_pieces_canonical(ko, boxes):
+    """ROADMAP 2.556 round 3: the centres (cell canonical x) of the key signature's own RASTER pieces the system key object read on this staff
+    (`key_object.by_staff[..].pieces`, filed as `read_pieces` on the key object's detail, page px). A different source from the detector's boxes:
+    the ink read from the clef's edge outward. [] where there is no key object, no read piece or no frame."""
+    from . import key_slots as KS
+    pcs = (ko or {}).get("read_pieces") or []
+    if not pcs:
+        return []
+    frame = KS._cell_frame([r for r in boxes or () if str(getattr(r, "frame", "")) == "cell:0"])
+    if frame is None:
+        return []
+    ox, _oy, up = frame
+    out = []
+    for p in pcs:
+        try:
+            out.append((float(p["cx"]) - ox) * up)
+        except (KeyError, TypeError, ValueError):
+            continue
+    return out
+
+
+def marker_box_width(boxes, m):
+    """The detector box width (canonical) of a marker row: the `Q.GLYPH_BOX` row of its own class standing at its x, or None."""
+    d = m.detail or {}
+    cls, x = d.get("detector_class") or str(m.value), d.get("x")
+    if x is None:
+        return None
+    for r in boxes or ():
+        v = getattr(r, "value", None)
+        if str(getattr(r, "frame", "")) != "cell:0" or not isinstance(v, (list, tuple)) or len(v) != 5:
+            continue
+        if str(v[0]) == cls and abs(float(v[1]) - float(x)) < 0.5:
+            return float(v[3])
+    return None
+
+
+#: a sign stands ON one of the key signature's own read pieces when its centre is this close (spaces) to the piece's centre: half a slot's pitch
+ON_PIECE_SPACES = 0.6
+
+
+def own_sign_split(marks, space: float, clef_right, pieces=(), widths=None, box_right=None, margins=None, before_from_box=False):
+    """`(kept, refused)`: `refused` is `[(mark, why)]`. PURE. See the block comment above for the rule and its nevers.
+
+    Round 3: `clef_right` is the clef's OWN INK edge where the page-wide reader read it (`clef_own_ink_right`), else the detector box's. A sign is
+    "before the clef" when its CENTRE (`widths[id]` known) stands at or left of that edge -- never its left edge: a flat set into the clef's tail has
+    its left edge in the clef's box and its body right of the clef's ink. A run that starts more than 2.0 spaces from the clef is still next to it when
+    its first sign stands ON one of the key object's own read pieces (`pieces`, canonical x, read from the ink starting at the clef's edge): the
+    detector boxed slot 2 or 3 and missed the flat hard against the clef (Litolff). Each refusal carries `gap` and `margin` (spaces, signed)."""
+    widths = widths or {}
+    kept, refused = [], []
+    for m in marks:
+        d = m.detail or {}
+        st = d.get("step")
+        if st is not None and max(0.0, -float(st), float(st) - 8.0) / 2.0 > LEDGER_REACH_SPACES:
+            refused.append((m, "outside_own_height"))
+            continue
+        edge = box_right if (box_right is not None or before_from_box) else clef_right
+        if edge is not None and space > 0:
+            w = widths.get(id(m))
+            if w is not None:
+                before = (float(d.get("x") or 0.0) + w / 2.0 - edge) / space <= 0.0
+            else:
+                before = (float(d.get("x") or 0.0) - edge) / space < -BEFORE_CLEF_TOLERANCE_SPACES
+            if before:
+                refused.append((m, "before_the_clef"))
+                continue
+        kept.append(m)
+    if clef_right is not None and space > 0 and kept:
+        first = min(float(m.detail.get("x") or 0.0) for m in kept)
+        gap = (first - clef_right) / space
+        if gap > KEY_FIRST_SLOT_MAX_GAP_SPACES:
+            # the key object's own pieces are a chain read from the clef's edge outward; the chain starts hard against the clef where its first
+            # piece's left edge (centre less half a slot) is within the key's own reach of it
+            chain_at_clef = any((c - clef_right) / space - 0.5 <= KEY_FIRST_SLOT_MAX_GAP_SPACES for c in pieces)
+            on = [m for m in kept if chain_at_clef and any(
+                abs((float(m.detail.get("x") or 0.0) + widths.get(id(m), 0.0) / 2.0) - c) / space <= ON_PIECE_SPACES for c in pieces)]
+            refused += [(m, "not_next_to_clef") for m in kept if m not in on]
+            if margins is not None:
+                margins["gap_spaces"], margins["margin_spaces"] = round(gap, 2), round(KEY_FIRST_SLOT_MAX_GAP_SPACES - gap, 2)
+            kept = on
+    return kept, refused
+
+
+def own_sign_marks(ev: Evidence, subject, marks, space: float = 0.0, claims=None):
+    """`(kept marks, refused [(mark, why)])` for one staff's markers under Rule A; flag off -> `(marks, [])`.
+
+    `claims`: the staff's `Q.CLAIMED_AREA` rows where the caller has already read them (the accidental owner does, for the same staff); else read here."""
+    if not own_signs_enabled() or not marks:
+        return tuple(marks), []
+    sub = subject if subject is not None else ev.subject
+    space = space if space and space > 0 else _cell0_space(ev, subject)
+    boxes = ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=sub)
+    if claims is None:
+        claims = ev.rows(Q.CLAIMED_AREA, subject=sub)
+    ink = clef_own_ink_right(claims, boxes)
+    clef_right = ink[0] if ink is not None else clef_right_x(boxes, marks, space)
+    pieces = key_pieces_canonical(_key_header_ink.key_object_of(claims), boxes)
+    widths = {id(m): marker_box_width(boxes, m) for m in marks}
+    margins = {}
+    kept, refused = own_sign_split(marks, space, clef_right, pieces, {k: v for k, v in widths.items() if v is not None},
+                                   box_right=clef_right_x(boxes, marks, space), margins=margins, before_from_box=True)
+    own_sign_marks.last_margins = margins      # the signed margin of the last "not next to the clef" refusal, for the record (read by `_staff_reading`)
+    return tuple(kept), refused
+
+
 def marker_run_members(marks, space: float, clef=None):
     """The `Q.KEYSIG_MARKER` rows the key reader COUNTED as its signature.
 
@@ -440,7 +647,15 @@ def _staff_reading(ev: Evidence, subject=None) -> Optional[Ruling]:
     marks = tuple(m for m in ev.rows(Q.KEYSIG_MARKER, subject=subject)
                  if not _keysig_marker_glyph_refused(ev, subject, m))
     space0 = _cell0_space(ev, subject)
+    # ROADMAP 2.556 (flag `OMR_KEY_OWN_SIGNS`): the signs that are not this staff's key (another staff's ink, left of the clef, not next to it)
+    marks, own_refused = own_sign_marks(ev, subject, marks, space0)
+    own_note = {"own_signs_refused": [
+        {"x": (m.detail or {}).get("x"), "step": (m.detail or {}).get("step"), "kind": str(m.value), "why": why}
+        for m, why in own_refused]} if own_refused else {}
+    if own_refused and getattr(own_sign_marks, "last_margins", None):
+        own_note["own_signs_margin"] = dict(own_sign_marks.last_margins)
     fifths, reason, detail = _marker_run(marks, space0, clef.value)
+    detail = dict(detail, **own_note)
 
     # ROADMAP 2.428 (flag `OMR_KEY_READ_BEFORE_FILL`, default ON): the signs the detector boxed, read by WHERE they stand -- the first is the
     # key's first sign, a later one is the k-th where it stands k-1 slots right at the k-th sign's step, and the last one names the count
@@ -540,6 +755,7 @@ def _staff_reading(ev: Evidence, subject=None) -> Optional[Ruling]:
     if reason != "no_markers":
         # An incoherent run is a refusal with its evidence named, not a gap.
         return Ruling.abstain(reason, **detail)
+    own_slots_refused = bool(own_note) and not marks
 
     # ── no markers at all: the FITTERS speak alone, exactly as before ───────
     # ⚠️⚠️ THIS BRANCH IS WHY THE MARKER RULE IS SURVIVABLE ON A SCAN. Litolff
@@ -571,6 +787,17 @@ def _staff_reading(ev: Evidence, subject=None) -> Optional[Ruling]:
     # table is UNKNOWN. Neither branch below may speak: `no_run` and
     # `no_evidence` describe a fit that ran, and `run_fits_no_slot_table` is a
     # contradiction implicating the clef (rule 8).
+    if own_slots_refused:
+        # ROADMAP 2.556 (flag `OMR_KEY_OWN_SIGNS`): every sign the detector boxed was refused as not this staff's key. "No signature" is an answer
+        # where the header ink next to the clef was READ and holds no sign (the system key object's window, measured against this staff's clef:
+        # `own_slots` 0 and no piece read); where it could not be read the staff abstains and names the refused key as its candidate.
+        ko = _key_header_ink.key_object_of(ev.rows(Q.CLAIMED_AREA, subject=subject))
+        if ko and ko.get("own_slots") == 0 and not ko.get("read_pieces") \
+                and str(ko.get("clef_measured")) == str(clef.value):
+            return Ruling(value=0, reason="no_signature_read", used=(clef.id,),
+                          detail=dict(own_note, key_object_own_slots=0, key_object_system_count=ko.get("system_count")))
+        return Ruling.abstain("own_signs_refused", **own_note, **_marker_ink(ev, subject))
+
     unknown = _unknown_fit_candidates(ev, fits, subject=subject)
     if str(clef.value) in unknown:
         return Ruling.abstain("keysig_fit_unknown", clef=str(clef.value),
@@ -612,9 +839,41 @@ def _concert(ev: Evidence, subject, written: Optional[int]):
     disagreeing with the whole page.
     """
     name, offset = _transposition(ev, subject)
+    if name is None and offset is None:
+        name, offset = _transposition_of_part(ev, ev.subject if subject is None else subject)
     if offset is None or written is None:
         return None, name
     return written - offset, name
+
+
+def _transposition_of_part(ev: Evidence, staff):
+    """ROADMAP 2.530 (`OMR_ONE_READER_OF_THE_PART`, off -> `(None, None)`, the old answer). `(instrument name, fifths offset)` a staff whose own
+    margin prints no name takes from its PART (`staff_family.part_of`): the transposition every named staff of its DECIDED slot reads off its
+    own margin label, where they all read one and this staff is printed in the clef they read. The offset is None (a part that may not speak
+    about the key: horns, trumpets, timpani, harp) exactly as `_transposition` says it of those staves.
+    NEVER: a staff with a name of its own (its own label rules, read or not); a slot that is not decided; named staves of the part that read
+    different transpositions; a clef that differs from theirs or was not read (a cello in tenor clef gives no transposition); percussion and
+    unknown kinds."""
+    from .. import staff_family as SF
+    if not SF.one_reader_enabled() or staff is None or staff.kind is not Kind.STAFF:
+        return None, None
+    from .. import staff_family as _SF2
+    own, clef, slot, mates = _SF2.part_mates_from(
+        lambda s: ev.verdict(Q.INSTRUMENT, subject=s), lambda s: ev.verdict(Q.SLOT_INDEX, subject=s),
+        lambda d: ev.verdicts(Q.SLOT_INDEX, scope=Scope.SELF_AND_DESCENDANTS, subject=d),
+        lambda s: ev.verdict(Q.CLEF, subject=s), staff)
+    part = SF.part_of(own, clef, slot, mates)
+    if part.get("source") != SF.SOURCE_SAME_PART or not part.get("clef_agrees") or not part.get("name"):
+        return None, None
+    from ..record import Subject
+    read = set()
+    for key, _n, _c in mates:
+        n, off = _transposition(ev, Subject.from_key(key))
+        if n is not None:
+            read.add((n, None if off is None else int(off)))
+    if len(read) != 1:
+        return None, None
+    return next(iter(read))
 
 
 def _transposition(ev: Evidence, subject):
@@ -1448,7 +1707,7 @@ def adjudicate_part_key(ev: Evidence) -> Ruling:
                    Q.CLEF, Q.MARGIN_LABEL, Q.GLYPH_BOX,
                    Q.KEYSIG_MARKER_IS_NOT_A_MARKER),
     scope=Kind.SYSTEM,
-    wants=_KEY_WANTS,
+    wants=_KEY_WANTS + (Q.SLOT_INDEX, Q.INSTRUMENT),     # ROADMAP 2.530: a staff's transposition from its part (`_transposition_of_part`)
     reasons=("read", "one_staff_only", "no_staff_read_a_key"),
     mode=Mode.ADDITIVE,
 )
@@ -1542,7 +1801,9 @@ def adjudicate_system_key(ev: Evidence) -> Ruling:
              "mixed_marker_kinds",
              "natural_markers", "too_many_markers", "no_cell_scale",
              "disagrees_with_system", "disagrees_with_document",
-             "disagrees_with_part", "no_evidence"),
+             "disagrees_with_part", "no_evidence",
+             # ROADMAP 2.556 (flag OMR_KEY_OWN_SIGNS)
+             "no_signature_read", "own_signs_refused"),
     mode=Mode.ADDITIVE,
 )
 def adjudicate_key_signature(ev: Evidence) -> Ruling:

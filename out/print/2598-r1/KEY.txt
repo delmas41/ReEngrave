@@ -1,0 +1,13 @@
+2.598 r1 -- print crops, 600 dpi; the red box is OURS on every tile; whose box: the detector's box of the mark, except tiles 5, 6, 11 (no detector box: the box of the unread ink blob).
+Sheet 1 = the six bars he judged (tiles 1-6). Sheet 2 = tiles 7-11.
+1  Litolff p11 Oboe bar 212: the speck right of the half note. Sean: no dot, the end of a tie cut by the staff line  head glyph/11/0/1/10/7, mark box [1648, 624, 1654, 629] (ours: detector box)
+2  Brahms p5 Cello bar 45: the knob right of the quarter. Sean: definitely no dot (it is the eighth rest's)  head glyph/5/1/12/9/12, mark box [5369, 6831, 5387, 6849] (ours: detector box)
+3  Brahms p8 Clarinet bar 46: Sean: there is a dot  head glyph/8/0/2/0/10, mark box [1013, 1274, 1026, 1290] (ours: detector box)
+4  Brahms p8 Bassoon bar 51: Sean: there is a dot  head glyph/8/0/3/5/19, mark box [2870, 1575, 2884, 1590] (ours: detector box)
+5  Brahms p8 Violin bar 58: Sean: there is a dot (no detector box; box = its ink blob)  head glyph/8/0/7/12/0, mark box [5344, 2697, 5358, 2718] (ours: box of the page-stroke blob)
+6  Brahms p8 Viola bar 56: Sean: there is a dot (no detector box; box = its ink blob)  head glyph/8/0/8/10/4, mark box [4619, 2952, 4635, 2975] (ours: box of the page-stroke blob)
+7  Litolff p3 Bassoons bar 50: the speck right of the half note. His bar: plain half notes (no dot)  head glyph/3/0/3/1/11, mark box [705, 882, 714, 889] (ours: detector box)
+8  Brahms p1 bar 13 (staff 13): the round box right of the note. 2.151 tile 11, Sean: part of an eighth rest  head glyph/1/0/13/5/11, mark box [4547, 3784, 4566, 3802] (ours: detector box)
+9  Litolff p2 Viola bar 18: a dot he prints, standing farthest from its note on the judged plates (0.63 sp)  head glyph/2/0/9/1/0, mark box [678, 1727, 686, 1735] (ours: detector box)
+10  Brahms p1 Violin bar 8: a dot he prints, 0.55 sp from its note  head glyph/1/0/9/0/13, mark box [1624, 2717, 1641, 2730] (ours: detector box)
+11  Brahms p1 Horn bar 22, lower voice: a dot he prints that main does not write (no detector box; box = its ink blob)  head glyph/1/1/6/7/2, mark box [5075, 5612, 5090, 5626] (ours: box of the page-stroke blob)

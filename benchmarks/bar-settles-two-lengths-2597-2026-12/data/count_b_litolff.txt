@@ -1,0 +1,5 @@
+litolff: value_narrowed bars 60 ({'unread': 8, 'red': 27, 'partial': 25})
+  keep the word (a note the bar owns is open): 18  by kind {'partial': 16, 'red': 2}
+  lose the word: 42  by kind {'red': 25, 'partial': 9, 'unread': 8}
+    of which hold only another staff's / a refused box with an open length: 39; hold no open box at all (a chord vote: the export keeps the word): 3
+  kept_total (own open + chord-vote bars): 21

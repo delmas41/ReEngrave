@@ -1,0 +1,16 @@
+== litolff pop 154 his-among 142 control Counter({'filled': 1471, 'hollow': 339})
+  W0  pop his  74 other  15 silent  53 | filled spoke 1062 contra 7; hollow spoke 179 contra 15;  {('A', 'his'): 16, ('A', 'other'): 7, ('A', 'silent'): 13, ('B', 'his'): 53, ('B', 'other'): 8, ('B', 'silent'): 37, ('D', 'his'): 5, ('D', 'silent'): 3}
+  W1  pop his  52 other   8 silent  82 | filled spoke 904 contra 53; hollow spoke 193 contra 30;  {('A', 'his'): 10, ('A', 'other'): 2, ('A', 'silent'): 24, ('B', 'his'): 39, ('B', 'other'): 6, ('B', 'silent'): 53, ('D', 'his'): 3, ('D', 'silent'): 5}
+  W2  pop his  62 other   9 silent  71 | filled spoke 1467 contra 79; hollow spoke 306 contra 53;  {('A', 'his'): 28, ('A', 'other'): 4, ('A', 'silent'): 4, ('B', 'his'): 29, ('B', 'other'): 4, ('B', 'silent'): 65, ('D', 'his'): 5, ('D', 'other'): 1, ('D', 'silent'): 2}
+  W3  pop his  98 other  12 silent  32 | filled spoke 1432 contra 63; hollow spoke 259 contra 6;  {('A', 'his'): 25, ('A', 'other'): 1, ('A', 'silent'): 10, ('B', 'his'): 68, ('B', 'other'): 9, ('B', 'silent'): 21, ('D', 'his'): 5, ('D', 'other'): 2, ('D', 'silent'): 1}
+  W4  pop his  19 other  11 silent 112 | filled spoke 686 contra 87; hollow spoke 132 contra 27;  {('A', 'his'): 3, ('A', 'other'): 4, ('A', 'silent'): 29, ('B', 'his'): 16, ('B', 'other'): 7, ('B', 'silent'): 75, ('D', 'silent'): 8}
+  Wb  pop his   6 other   3 silent 133 | filled spoke 245 contra 42; hollow spoke 49 contra 34;  {('A', 'other'): 1, ('A', 'silent'): 35, ('B', 'his'): 5, ('B', 'other'): 2, ('B', 'silent'): 91, ('D', 'his'): 1, ('D', 'silent'): 7}
+  Ws  pop his   0 other   0 silent 142 | filled spoke 28 contra 12; hollow spoke 1 contra 0;  {('A', 'silent'): 36, ('B', 'silent'): 98, ('D', 'silent'): 8}
+== brahms pop 7 his-among 7 control Counter({'filled': 487, 'hollow': 11})
+  W0  pop his   7 other   0 silent   0 | filled spoke 345 contra 0; hollow spoke 8 contra 0;  {('B', 'his'): 5, ('D', 'his'): 1, ('F', 'his'): 1}
+  W1  pop his   6 other   0 silent   1 | filled spoke 312 contra 9; hollow spoke 10 contra 2;  {('B', 'his'): 4, ('B', 'silent'): 1, ('D', 'his'): 1, ('F', 'his'): 1}
+  W2  pop his   1 other   0 silent   6 | filled spoke 487 contra 53; hollow spoke 6 contra 0;  {('B', 'his'): 1, ('B', 'silent'): 4, ('D', 'silent'): 1, ('F', 'silent'): 1}
+  W3  pop his   4 other   0 silent   3 | filled spoke 430 contra 9; hollow spoke 3 contra 0;  {('B', 'his'): 4, ('B', 'silent'): 1, ('D', 'silent'): 1, ('F', 'silent'): 1}
+  W4  pop his   2 other   0 silent   5 | filled spoke 281 contra 5; hollow spoke 5 contra 0;  {('B', 'his'): 2, ('B', 'silent'): 3, ('D', 'silent'): 1, ('F', 'silent'): 1}
+  Wb  pop his   2 other   0 silent   5 | filled spoke 146 contra 0; hollow spoke 7 contra 0;  {('B', 'his'): 2, ('B', 'silent'): 3, ('D', 'silent'): 1, ('F', 'silent'): 1}
+  Ws  pop his   0 other   0 silent   7 | filled spoke 0 contra 0; hollow spoke 0 contra 0;  {('B', 'silent'): 5, ('D', 'silent'): 1, ('F', 'silent'): 1}

@@ -1,0 +1,30 @@
+litolff ranking, fix-actions per page over 8 loaded pages, biggest first by TAG (BASE=base TAG=tag)
+kind                                             BASE/pg    TAG/pg    delta   10-29 rank   (totals BASE -> TAG)
+ties and slurs not written (arcs)                   46.0      41.2     -4.8            -   368 -> 330
+printed notes not written (candidate lost)          18.0      17.8     -0.2            -   144 -> 142
+red bars                                            10.6      10.1     -0.5         27.3   85 -> 81
+dots abstained (dot_role_ambiguous, specks out; mostly non-dot ink, 2.234)       4.5       4.5     +0.0            -   36 -> 36
+unread empty bars                                    6.2       3.8     -2.5         31.0   50 -> 30
+blue notes (check load)                             90.8      91.1     +0.4        138.4   726 -> 729
+blue rests (check load)                              7.5       7.0     -0.5          3.8   60 -> 56
+-- named apart, not ranked (counted once elsewhere, or not a loss; nothing dropped) --
+old tie-pairing refusals no page run witnesses (not lost ties: that path writes nothing since 2.305; ~9 real arcs of 96 sampled)      10.2       9.2     -1.0            -   82 -> 74
+second halves of arcs across a system break (one arc, counted once above)       0.6       0.6     +0.0            -   5 -> 5
+boxes refused as too narrow (mostly not notes: 0 real of 24 sampled; STILL inside the notes row)       3.8       2.8     -1.0            -   30 -> 22
+-- old figures, kept for comparison with earlier nights (boxes; not fix-actions, not additive) --
+ties and slurs not written (boxes, old figure)     206.1     203.6     -2.5         83.0   1649 -> 1629
+pitched heads not written (boxes, old figure)       12.6      11.8     -0.9         34.3   101 -> 94
+BASE old figure 'pitched heads not written (boxes)' 101; the same heads inside the notes row above: value_undecided 71 + no_pitch 0 lost notes (clusters of boxes)
+BASE notes: written 4188 of 4332 printed; named apart (never lost notes): duplicates of a written note 1169 boxes, non-note ink 369 boxes, duplicate with no written twin 14 boxes; candidate lost by fate {'value_undecided': 71, 'owned_no_twin': 3, 'clipped': 12, 'too_narrow': 30, 'other': 28}
+BASE arcs: old-box refusals 50 + page runs read and not written 318; named apart: old tie-pairing refusals 82, system-break second halves 5, boxes replaced by a written page arc 830, old box path retired 549 (bookkeeping boxes), boxes that are no arc 311, unwitnessed page runs 0 (mostly fakes; counting them: 368)
+TAG old figure 'pitched heads not written (boxes)' 94; the same heads inside the notes row above: value_undecided 65 + no_pitch 0 lost notes (clusters of boxes)
+TAG notes: written 4262 of 4404 printed; named apart (never lost notes): duplicates of a written note 1187 boxes, non-note ink 375 boxes, duplicate with no written twin 4 boxes; candidate lost by fate {'value_undecided': 65, 'owned_no_twin': 2, 'clipped': 12, 'too_narrow': 22, 'other': 41}
+TAG arcs: old-box refusals 39 + page runs read and not written 291; named apart: old tie-pairing refusals 74, system-break second halves 5, boxes replaced by a written page arc 912, old box path retired 476 (bookkeeping boxes), boxes that are no arc 311, unwitnessed page runs 0 (mostly fakes; counting them: 330)
+BASE dots row: 53 abstained dot_role_ambiguous, 17 of them dot-class boxes under the stroke floor (specks) -> 36 counted
+TAG dots row: 53 abstained dot_role_ambiguous, 17 of them dot-class boxes under the stroke floor (specks) -> 36 counted
+BASE counter kinds: dot_role_not_placed 102 = UNSORTED 102
+BASE counter kinds: arcs_not_written 1960 = ROUTE 1582 + UNSORTED 378  (ROUTE is bookkeeping, not a loss; UNSORTED is not yet shown either way)
+BASE dots row counter [UNSORTED]; red bars [LOSS], unread empty bars [LOSS] (print-checked, 2.435)
+TAG counter kinds: dot_role_not_placed 102 = UNSORTED 102
+TAG counter kinds: arcs_not_written 1940 = ROUTE 1573 + UNSORTED 367  (ROUTE is bookkeeping, not a loss; UNSORTED is not yet shown either way)
+TAG dots row counter [UNSORTED]; red bars [LOSS], unread empty bars [LOSS] (print-checked, 2.435)

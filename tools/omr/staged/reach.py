@@ -110,14 +110,6 @@ KNOWN_GAPS: Dict[str, str] = {
         "PRODUCER ONLY BY DESIGN -- ROADMAP 2.260c M4a: the beam levels at each stem tip on the page map; read by NOTHING until M4c (levels and join retire the "
         "cell reads). Byte-identical export with `OMR_PAGE_BEAMS` on is the proof. A reader that appears removes this entry."),
     # ROADMAP 2.240 step 3: Q.PAGE_MARK / Q.PAGE_MARK_OWNER / Q.PAGE_SPAN are read by `glyph_owner` / `arc_owner` (OMR_PAGE_OWNER_READ).
-    Q.DYNAMIC_ANCHOR: (
-        "⚠️ PRODUCER ONLY, SCOPED TO THIS LANE DELIBERATELY -- ROADMAP 2.68 "
-        "(Sean 2026-10-09: a dynamic is anchored to ONE note) is GATHER+"
-        "ADJUDICATE only. What EXPORT needs to read it: the anchored note's "
-        "MEASURE and the mark's offset from that note's onset (so a dynamic "
-        "printed on a barline is written in the bar it announces, not the one "
-        "that detected it), and for a hairpin a start and a stop in different "
-        "measures. The entry LEAVES this list the day `export.py` reads it."),
     Q.HUMAN_VERDICT_STANCE: (
         "⚠️ PRODUCER ONLY BY DESIGN, NOT AN UNCLOSED GAP — roadmap 3.4. A "
         "human's `agree`/`disagree` is filed AGAINST a verdict and must never "
@@ -393,6 +385,7 @@ STAGE_OF_FILE = {
     # ROADMAP 2.378 stage 5 (flag OMR_WORD_OWN_INK, default ON since 2026-12-03): the PURE naming of a printed word's own letters as page strokes (`name_letters`); `gather.gather_page_claims` calls it and files the result on the word's claim row.
     "word_ink.py": "GATHER",
     "word_ink_5c.py": "GATHER",
+    "rest_flag.py": "ADJUDICATE",           # 2.567 (flag OMR_REST_NEVER_ON_A_FLAG, default OFF): the pure question "is this rest box's ink the flag hanging from the free end of a stem that carries a notehead?", called by `adjudicators/family_precision._rest_is_the_flag_of_a_stem`
     "ink_attachment.py": "GATHER",          # 2.288 r4: pure shared questions of the stroke map (what the ink hangs from, which side of its line, two long verticals), called by GATHER readers
     # ROADMAP 2.240 step 2: files `Q.PAGE_MARK_OWNER` / `Q.PAGE_SPAN` from its one hook line in `gather.gather()`.
     "page_owner.py": "GATHER",
@@ -447,6 +440,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.118: the detailed re-gather report. Reads a saved record, the
     # exporter's own report and the MusicXML; runs no stage, decides nothing.
     "regather_report.py",
+    # ROADMAP 2.606. The place map between two scans of one engraving (pocket Litolff imslp984073 -> full-size imslp575951):
+    # carries a place from one page render to the other; files no row, names no quantity, decides nothing.
+    "plate_map.py",
     "check_helpers.py", "margins.py", "judged.py",
     # ⚠️ ROADMAP 2.114. Pure helpers for `gather.gather_second_hollow` (the flag, the class list, box matching): files no row, names
     # no quantity, so it is neither a reader nor a decider.
@@ -491,6 +487,10 @@ NOT_A_STAGE = frozenset({
     "hairpin_bind.py",
     # ROADMAP 2.274 step 2: pure helpers for `adjudicators/page_arc.adjudicate_page_arc_binding` and the exporter's page-arc plan (the flag, the curve detail, the plan); files no row.
     "page_arc_bind.py",
+    # ROADMAP 2.594: pure helpers and the switches (`OMR_NOT_DROPPED_*`, default ON since 2026-12-17) for the exporter's 'nothing we had in hand is dropped without a trace'; files no row.
+    "not_dropped.py",
+    # ROADMAP 2.458: pure helpers for `adjudicators/tremolo_binding.adjudicate_tremolo_binding` and the exporter's slash tremolos (the flag, the binder, the plan); files no row.
+    "tremolo_note.py",
     # ROADMAP 2.254. The OMR_HAIRPIN_REACH flag (read by `gather.gather_wedge_boxes` and `ownership._wedge_page_binding`): files no row.
     "hairpin_reach.py",
     # ROADMAP 2.188. The shared lane report: replays a saved record OFF vs ON and counts the exported file; runs no stage of
@@ -502,6 +502,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.440. The counter-kinds registry: labels every export counter a real LOSS or BOOKKEEPING for the reports that print
     # them; files no row, names no quantity, decides nothing.
     "counter_kinds.py",
+    # ROADMAP 2.464. The red-bar reasons readout: counts unread / red / partial bars per plate with the stage and reason of the first loss;
+    # reads the export's report, files no row, names no quantity, decides nothing.
+    "red_bar_reasons.py",
     # ROADMAP 2.231. The master cell map: freezes / loads / compares what `pipeline.prepare_pages` cut (before GATHER);
     # files no row, names no quantity, decides nothing.
     "cell_map.py",
@@ -523,6 +526,16 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.295. The judged-claims replay: Sean's answers about what a boxed ink IS, replayed over a saved slice's page ledger;
     # reads the ledger canvas, files no row, names no quantity, decides nothing.
     "judged_claims.py",
+    # ROADMAP 2.475. Sean's answered bars (pitch, value, rest, ties, slurs) scored against a written file BY PLACE, OFF -> ON: reads MusicXML and the
+    # truth copies under data/hand-truth/bars; files no row, names no quantity, decides nothing, changes no exported byte.
+    "bar_truth.py",
+    # ROADMAP 2.601. The loss ledger: every item of Sean's bar truth a saved read loses, with the stage, reader and reason it was first lost, read from the
+    # saved read's files (its `companion` command reads truth pages outside the frozen sample through lane_report's arm worker); files no row, names no
+    # quantity, decides nothing, changes no exported byte.
+    "loss_ledger.py",
+    # ROADMAP 2.526. Sean's judged answers scored against a written file BY PLACE (`judged score-file`), OFF -> ON: reads MusicXML, the judged index and
+    # the arm's page boxes; files no row, names no quantity, decides nothing, changes no exported byte.
+    "judged_file.py",
     # ROADMAP 2.241. The claim-order check beside the capture readout: reads the same claims and asks whether the earliest READ layer
     # owns each piece of ink; files no row, names no quantity, decides nothing.
     "claim_order.py",
@@ -702,6 +715,13 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.150b. `rest_ink.py` is PURE (a staff-erased ink mask and boxes in, numbers out: no log, no cell, no
     # quantity named) -- `gather.gather_rest_ink_contact` is its stage; `family_precision` reads only its flag.
     "rest_ink.py",
+    # ROADMAP 2.588. `word_near_miss.py` is PURE (readings, a word, an ink raster and staves in; a match, echoes or a yes/no out: no log,
+    # no cell, no quantity named) -- `gather.gather_direction_words` (via `_word_ink_echoes`) and ADJUDICATE `text._near_miss_words` /
+    # `text._ink_echo_words` are its stages, and they declare what they read and file.
+    "word_near_miss.py",
+    # ROADMAP 2.602 r2. `word_admission.py` is PURE (a page's READ words, its staves and the reader's info in; the words kept, mended or moved
+    # and a note per candidate out: no log, no cell, no quantity named) -- `gather.gather_direction_words` is its stage.
+    "word_admission.py",
     # ROADMAP 2.162 / 2.165. `bar_length.py` is the ONE bar-length helper: given a caller's log, cell and the standing
     # duration verdicts the caller already chose, it sums them per `Q.EVENT` (known / a range over narrowed candidates /
     # unknown). It writes nothing and runs no stage; its callers (ADJUDICATE `rhythm._bar_lengths_for`, EVALUATE
@@ -722,12 +742,25 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.252 r4. `head_hole_position.py` is PURE (a cell raster, a box and the grid in, a hole-read position out; no log, no
     # quantity named) -- `gather.gather_notehead_positions` is its stage, behind OMR_HEAD_HOLE_POSITION.
     "head_hole_position.py",
+    # ROADMAP 2.516. `stacked_upper.py` is PURE (a page raster and two boxes in, the middle of the whole upper head or a refusal out; no log,
+    # no cell, no quantity named) -- `gather.gather_notehead_positions` is its stage, behind OMR_STACKED_UPPER_SHARES_INK.
+    "stacked_upper.py",
+    # ROADMAP 2.593. `head_place_ink.py` is PURE (page ink, a column's seeds and the five lines at x in, a place per head or a refusal
+    # out; no log, no cell, no quantity named) -- `gather.gather_notehead_positions` is its stage, behind OMR_HEAD_PLACE_FROM_INK (ON since 2026-12-19).
+    "head_place_ink.py",
+    # ROADMAP 2.593 r15. `head_place_second.py` is PURE on its GATHER side (page ink, a head's box and the five lines at it in, two witnesses'
+    # steps out; no log, no quantity) and a pure ordering on its ADJUDICATE side -- `consequences._stacked_upper_verdict` is its stage,
+    # riding OMR_HEAD_PLACE_FROM_INK (ON since 2026-12-19); r16: its facts are gathered by `gather.gather_head_place_second_look` (`Q.HEAD_PLACE_SECOND_LOOK`).
+    "head_place_second.py",
     # ROADMAP 2.177. `meter_object.py` is PURE (a page raster, five line rows and a staff space in, an area out: no log, no cell, no
     # quantity named) -- `gather.gather_meter_object` is its stage; the refusals read its flag.
     "meter_object.py",
     # ROADMAP 2.181. `claims.py` is PURE (a raster and boxes in, numbers out; no log, no cell, no quantity named) --
     # `gather.gather_claimed_register` is its stage; `adjudicators/claimed_by.py` is the consult.
     "claims.py",
+    # ROADMAP 2.542. `name_above.py` is PURE (a page raster, staff geometry and two crop readers in; a name or a refusal per staff out; the
+    # flag): it files no row -- `gather.gather_name_above_staff` is its stage.
+    "name_above.py",
     # ROADMAP 2.251. `clef_pagewide.py` is PURE (a page raster, a staff's five lines and a staff space in; candidates, names and the clef
     # in force out; no log, no quantity named) -- `gather.gather_clef_pagewide` is its stage, `consequences.restate_pitch` and the
     # exporter read its step-2 helpers.

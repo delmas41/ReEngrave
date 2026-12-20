@@ -1,0 +1,12 @@
+135,136c135,136
+<       aes8\f g8) aes8~( aes8 g8) aes'8~( |
+<       aes'8_\markup { \italic "dim." } g'8 f'8 ees'8 des'8 bes8 |
+---
+>       aes8\f g8) aes8~( aes8 g8) \clef tenor aes'8~( |
+>       aes'8_\markup { \italic "dim." } g'8 f'8 ees'8 des'8 bes8 \clef bass |
+408c408
+<       f'8. ees'16 ees16 c'16 ees'4 d'8~) |
+---
+>       f'8. \clef bass ees'16 ees16 c'16 ees'4 d'8~) |
+410d409
+<       \clef bass

@@ -1,0 +1,56 @@
+ROADMAP 2.563 round 2 -- the reader's REAL boxes (for the manager; nothing here is drawn on the sheets)
+
+r2_sheetA.png = his sheet 3, the same twelve marks, same numbers.
+r2_sheetB.png = sheet 3's group, the three he was not shown (13-15), and his sheet 1 tiles 1, 2, 9 (S1-1, S1-2, S1-9).
+Colours: green = the reader's box the file wrote; orange = a detector box refused or dropped; blue = a rescue reader's box not
+written (stem-end head, low-confidence look, empty-bar rest search); one red tick above the staff = the lost mark.
+Every box is at its recorded size and place (`glyph_box` bbox_page_px). A head of the next staff seen in this bar's cut and given
+to its own staff is not drawn, unless it stands unread. Box-by-box list: KEY_boxes.txt.
+"box off its ink" = the box centre against the head's own ink centre (ours, found without the truth), in staff spaces.
+Brahms: the 2026-12-16 night record's pages 0-1 export byte-identical to the older read used here.
+
+1  Brahms Timpani bar 8, the 7th eighth (C3). Box right on the head (0.01 sp off). The stem was joined to the head, but the beam
+   counter found no stem ink touching THIS head's ink, so it counted no beam: length left open, quarter or eighth. The other eight
+   eighths each had their beam counted on their own stem. No rule shares a beam's value with a head whose stem the counter did not
+   join; the bar may not supply the eighth. Export: bar partly written (a quarter-rest box in the bar was refused), this note left out.
+2  Brahms Violin bar 12, F4 eighth. Box right on the head (0.04 sp off). No stem found by projection; one stem joined by ink, and
+   two flag boxes on it, one saying one hook and one saying two: eighth or sixteenth. Export: bar partly written, note left out.
+3  Litolff p2 Violin I bar 27, F4 half (tied). The detector's only box is 3.0 x 2.8 spaces round the head and the tie. Inside it
+   the head-ink reader found the head (1.75 x 1.44 sp) and read it hollow, but the wide-box reader found no head-shaped piece to
+   split out, so the box stays unread. Export: dropped as unread; the bar is marked red.
+4  Litolff p2 Violin II bar 20, C5 (top of a three-note chord). The only box over the C5 runs 7 spaces from C5 down to the F#4. Its
+   own head ink was measured at the F#4, so GATHER took it and the F#4's own box as ONE mark. Export: the more confident box
+   written, this one dropped as the group's duplicate. No mark in the file, only a count in the report.
+5  Litolff p2 Horns bar 48, D5 half (D5+E5, a second, tied). The box sits half on the E5 (0.55 sp right of the D5's ink).
+   Head read black (no hole seen), no stem joined, so the half-note rule (a hollow head with nothing on its stem is a half) never
+   applied. The page beam reader saw up to two beams possible: length left open. Export: dropped, length not settled.
+6  Litolff p2 Trumpets bar 46, whole-bar rest. No rest box; the empty-bar search found the rest and decided it. But a 4-space-wide,
+   0.6-space-tall notehead box on the Horns' tie, found in the Trumpets' cut and given to the Horns, stayed unread, and at export it
+   still held the TRUMPET bar unread: the bar is red and the rest is not written.
+7  Litolff p2 Violin II bar 35, the 4th eighth F4. No box at all; only three of the four stems were found. Nothing proposed at
+   its place at GATHER. Export: bar red, short.
+8  Litolff p2 Viola bar 38, B3 eighth. Box right on the head (0.01 sp off), stem joined. The stem's own stroke count read one beam;
+   the page beam reader said 3 or 4 ("open") and overrode it: 32nd or 64th, length left open. Export: bar partly written, note out.
+9  Litolff p3 Horns bar 50, D5 half (D5+E5, a second). Only the E5 is boxed (written). The rescue reader proposed a head at the D5
+   and held it back: it sits on the other side of the stem ("across the stem"), the side a second's other head is printed on.
+10 Litolff p3 Horns bar 59, G5 eighth. Box right on the head; decided an eighth from its beam. Then a dot beside it whose role
+   could not be told reopened it: eighth or dotted eighth. Export: bar partly written, note out.
+11 Litolff p3 Viola bar 49, F3 half (D3+F3, a hollow third). Both heads have stem-end rescue boxes (D3 green, F3 blue); the F3's
+   step was read right. The two hollow heads touch, so GATHER took the two boxes as ONE mark. Export: D3 written, F3 dropped as the
+   group's duplicate. No mark in the file.
+12 Litolff p3 Bassoons bar 82, Ab3 half (Ab3+C4). Two low-confidence rescue boxes on the chord: the green one written as C4; the
+   blue one, tall over both heads, refused as a duplicate of the same stacked head. The rescue also proposed heads and held them
+   back ("too wide", "a stem through it", "centred on another step").
+13 Litolff p2 Flutes bar 44, C6 half (above the staff, ledger lines). Two stem-end rescue boxes, both refused by the ledger
+   checks (stem-end ink disagrees; no ledger rungs read). Nothing written.
+14 Litolff p2 Violin I bar 35, Bb4 eighth. Box on the head (0.10 sp off); no stem joined, length left open. Export: note out.
+15 Litolff p3 Clarinets bar 55, Ab4 half (lower head of the chord). No box on the Ab4; the upper head is boxed twice, one written.
+S1-1 Litolff p2 Clarinets bar 18, C#4 eighth (A3+C#4, crowded). Box near the head (0.11 sp off, 1.95 sp tall). GATHER took four
+   boxes (two staves' cuts) over the two heads as ONE mark; ledger lines not read, so the step is wrong too. Export: one head written
+   (as Bb3), this one dropped as the group's duplicate. He said this ink is crowded and fine to fix by hand.
+S1-2 Litolff p2 Horns bar 32, E5 eighth. The detector boxed the E5 head as a WHOLE REST, twice, and drew no notehead box. One rest
+   box was refused because a stem touches it (a rest with a stem is a note), the other as its duplicate; refusing a box only removes
+   it, nothing makes a note from it. The stem-end rescue found the next two E5s on their stems; here it proposed heads and held them
+   all back (cannot tell its step). Nothing written.
+S1-9 Litolff p2 Viola bar 48, D3 half (below the staff). A rescue-size box (detector 0.05) on the head, refused: a head at a stem's
+   end beyond the staff with no ledger rungs read.

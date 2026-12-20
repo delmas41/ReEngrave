@@ -1683,6 +1683,67 @@ def thin_beam_ends_at_its_stems(strokes: Sequence[StrokeView], s: StrokeView, si
 CHORD_STEM_COUNT_ENV = "OMR_CHORD_STEM_COUNT"
 
 
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# ROADMAP 2.568 (flag `OMR_CANNOT_TELL_NEVER_OVERTURNS`, landed ON 2026-12-16): A NOTE'S LENGTH ONCE READ IS NOT REOPENED BY A READER THAT CANNOT TELL
+# (Sean 2026-12-16, of Brahms p1 Timpani bar 8: "a simple eighth note, and if we've read every other eighth note in that bar, there's no
+# reason why we shouldn't be reading that one").
+#
+# THE RULES, as a musician says them:
+#   1. Where the stem's own stroke count read the beams at its tip, and the page beam band reader looking at the same tip cannot tell (it
+#      says "this many or more"), the count stands. NEVER where the band reader reads a count of its own (two readings that both answer
+#      are not chosen between here), never where the stem's own count was itself open.
+#   2. One question, one answer: where the stem reader has joined a stem to the head and the beam counter's own search finds no stroke
+#      touching the head, the counter counts the beams on THAT stem. NEVER a stem the stem reader did not join, never a stem in place of
+#      one the counter found, never a stroke the map does not hold at the joined stem's place.
+#   Neither rule supplies a length: the count is still the beams SEEN at the tip (CLAUDE.md section 4), the bar's arithmetic is not asked.
+#
+# WHY (step 1, benchmarks/length-reopened-2568-2026-12/count.txt, the 20261216-night records): of 249 notes held back for their length,
+# 60 had the stem's own count settled and the page band open, 29 a joined stem the counter did not find. On Sean's pages the stem's own
+# count matched his bar wherever the band reader could not tell (5 of 5 held back, 4 of 4 decided); on a seeded 12 of the 60 on the print,
+# the band's doubt is a slur, a hairpin or a dynamic at the tip.
+CANNOT_TELL_ENV = "OMR_CANNOT_TELL_NEVER_OVERTURNS"
+
+
+def cannot_tell_never_overturns_enabled() -> bool:
+    """`OMR_CANNOT_TELL_NEVER_OVERTURNS` (ROADMAP 2.568), default ON, landed 2026-12-16 (deny-list: unset = ON, disabled by 0/false/no/off/empty). ADJUDICATE only."""
+    return os.environ.get(CANNOT_TELL_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def joined_stem_stroke(strokes: Sequence[StrokeView], head_box: Sequence[float], side: Optional[str],
+                       joined_stem_boxes: Sequence[Sequence[float]]) -> Optional[Tuple[StrokeView, str]]:
+    """2.568 rule 2: the stroke of the map that IS a stem the stem reader joined to this head (`find_stem_stroke` on its box), with its side
+    (the head's decided side, else where the stem runs from the head: above it up, below it down). None where no joined stem's place holds a
+    vertical stroke in the map, or the stroke runs neither way from the head. Pure."""
+    hx, hy, hw, hh = (float(v) for v in head_box)
+    for box in joined_stem_boxes or ():
+        if not box or len(box) < 4:
+            continue
+        v = find_stem_stroke(strokes, box)
+        if v is None:
+            continue
+        bx, by, bw, bh = v.box
+        sp = v.space_px if v.space_px > 0 else max(hh, 1.0)
+        above = hy - by                    # how far the stroke runs above the head's top
+        below = (by + bh) - (hy + hh)      # how far it runs below the head's bottom
+        sd = side if side in ("up", "down") else ("up" if above > below else "down")
+        if (above if sd == "up" else below) < 1.5 * sp:
+            continue                       # the stroke does not run on from the head the way its stem goes: not this head's stem
+        return v, sd
+    return None
+
+
+def _any_claimed_ink_at_tip(strokes: Sequence[StrokeView], stem: StrokeView, side: str) -> bool:
+    """2.568 rule 2: does the stem's own ink touch, in the first-level zone of its tip, any stroke another mark owns or two marks contest?"""
+    sp = stem.space_px if stem.space_px > 0 else 1.0
+    bx, by, bw, bh = stem.box
+    tip_y = by if side == "up" else by + bh
+    lo, hi = ((tip_y - TIP_OUTWARD_SPACES * sp, tip_y + STACK_FIRST_SPACES * sp) if side == "up"
+              else (tip_y - STACK_FIRST_SPACES * sp, tip_y + TIP_OUTWARD_SPACES * sp))
+    touching = {j for j, _c in stem.touches}
+    return any(s.ordinal != stem.ordinal and s.kind in ("owned", "contested") and s.ordinal in touching
+               and not (s.box[1] + s.box[3] < lo or s.box[1] > hi) for s in strokes)
+
+
 def chord_stem_count_enabled() -> bool:
     """`OMR_CHORD_STEM_COUNT` (ROADMAP 2.381), default ON since 2026-12-02 (`0`/false/no/off switches it off). ADJUDICATE only."""
     return os.environ.get(CHORD_STEM_COUNT_ENV, "").strip().lower() not in ("0", "false", "no", "off")
@@ -1715,7 +1776,8 @@ def chord_stem_with_tip(strokes: Sequence[StrokeView], head_box: Sequence[float]
 
 
 def beam_count(strokes: Sequence[StrokeView], role_by_ord: Dict[int, Dict[str, object]], head_box: Sequence[float], side: Optional[str],
-               finder_stem: bool = True, other_heads: Sequence[Sequence[float]] = ()) -> Dict[str, object]:
+               finder_stem: bool = True, other_heads: Sequence[Sequence[float]] = (),
+               joined_stem_boxes: Sequence[Sequence[float]] = ()) -> Dict[str, object]:
     """THE ONE BEAM COUNT of the stem(s) of the head at `head_box`. Pure.
 
     `{"state": "read" | "narrowed" | "silent", "certain", "possible", "why", "stems": [per stem], "side"}`; `silent` has no count (the stem was
@@ -1727,6 +1789,14 @@ def beam_count(strokes: Sequence[StrokeView], role_by_ord: Dict[int, Dict[str, o
         tall = chord_stem_with_tip(strokes, head_box, side, other_heads)       # 2.381: a chord's one long stem (block above)
         if tall is not None:
             found = {"stems": [tall], "why": ""}
+    stem_from_join = False
+    if (not found["stems"] and joined_stem_boxes and found["why"] == "no_vertical_touches_the_head"
+            and cannot_tell_never_overturns_enabled()):
+        # 2.568 rule 2: the stem reader joined a stem to this head; the count reads THAT stem's tip (module note above `CANNOT_TELL_ENV`)
+        picked = joined_stem_stroke(strokes, head_box, side, joined_stem_boxes)
+        if picked is not None:
+            found = {"stems": [picked], "why": ""}
+            stem_from_join = True
     if not found["stems"]:
         if not finder_stem and found["why"] == "no_vertical_touches_the_head" and not beam_over_the_column(strokes, role_by_ord, head_box):
             # NO stem by either reader (the finder's and the ink's) and no beam over the head's column: a head with no stem carries no beam.
@@ -1825,6 +1895,11 @@ def beam_count(strokes: Sequence[StrokeView], role_by_ord: Dict[int, Dict[str, o
             elif CUT_TIP and (("t" if sd == "up" else "b") in (stem.cut or "")):
                 causes.append("stem_cut_by_cell")
                 extra += 1
+        if stem_from_join and n == 0 and "claimed_ink_at_tip" not in causes and _any_claimed_ink_at_tip(strokes, stem, sd):
+            # 2.568 rule 2: on a stem the counter did not find itself, ANY ink another mark holds where the stem's ink ends may hide a beam:
+            # cannot tell, never "no beam" (rule 8)
+            causes.append("claimed_ink_at_joined_tip")
+            extra += 1
         sp = stem.space_px if stem.space_px > 0 else 1.0
         bx, _by, bw, _bh = stem.box
         sx = bx + bw / 2.0
@@ -1885,4 +1960,7 @@ def beam_count(strokes: Sequence[StrokeView], role_by_ord: Dict[int, Dict[str, o
                     "stem_beamed": bool(tip["stem_beamed"]), "own_head": list(tip["own_head"]), "thick_at_stem": thick, "tip_y": tip["tip_y"]})
     certain = min(int(p["certain"]) for p in per)
     possible = max(int(p["possible"]) for p in per)
-    return {"state": "read" if possible == certain else "narrowed", "certain": certain, "possible": possible, "why": "", "stems": per, "side": side}
+    out = {"state": "read" if possible == certain else "narrowed", "certain": certain, "possible": possible, "why": "", "stems": per, "side": side}
+    if stem_from_join:
+        out["stem_from_join"] = True          # 2.568 rule 2: the stem the stem reader joined, counted here
+    return out

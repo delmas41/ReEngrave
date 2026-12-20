@@ -188,6 +188,7 @@ SOURCES: List[Dict[str, Any]] = [
     {"lane": "2.288 r1", "file": "rests-claim-first-2026-11/answers/answers-2.288-r1.json"},
     {"lane": "2.288 r2", "file": "rests-claim-first-2026-11/answers/answers-2.288-r2.json"},
     {"lane": "2.288 r3", "file": "rests-claim-first-2026-11/answers/answers-2.288-r3.json"},
+    {"lane": "2.531 r3", "file": "rest-line-and-side-2531-2026-12/answers/answers-2.531-r3.json"},
     {"lane": "2.289 r1", "file": "note-loss-look-2026-11/answers/answers-2.289-r1.json"},
     {"lane": "2.290 r1", "file": "page-heads-ledger-2026-11/answers/answers-2.290-r1.json"},
     {"lane": "2.292 r1", "file": "why-key-clef-inferred-2026-11/answers/answers-2.292-r1.json", "staff_start": True},

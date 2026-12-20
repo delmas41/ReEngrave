@@ -1,0 +1,415 @@
+{
+ "mahler 4/0/3": {
+  "kind": "wrong",
+  "cellsp": 59.25,
+  "markers": [
+   {
+    "v": "keySharp",
+    "d": {
+     "x": 748,
+     "y_center": 582,
+     "step": 11.89,
+     "detector_class": "accidentalSharp",
+     "detector_role": "accidental",
+     "cell_staff_space": 59.25,
+     "family_type": "sharp"
+    }
+   }
+  ],
+  "clef_boxes": [
+   [
+    "clefG",
+    156,
+    103,
+    161,
+    463
+   ],
+   [
+    "clefF",
+    1901,
+    240,
+    122,
+    142
+   ],
+   [
+    "clefG",
+    191,
+    645,
+    154,
+    67
+   ]
+  ],
+  "decided": 1,
+  "reason": "markers"
+ },
+ "mahler 9/0/5": {
+  "kind": "wrong",
+  "cellsp": 56.5,
+  "markers": [
+   {
+    "v": "keySharp",
+    "d": {
+     "x": 669,
+     "y_center": 608,
+     "step": 13.06,
+     "detector_class": "accidentalSharp",
+     "detector_role": "accidental",
+     "cell_staff_space": 56.5,
+     "family_type": "sharp"
+    }
+   }
+  ],
+  "clef_boxes": [
+   [
+    "clefG",
+    153,
+    124,
+    154,
+    434
+   ],
+   [
+    "clefG",
+    157,
+    0,
+    137,
+    48
+   ]
+  ],
+  "decided": 1,
+  "reason": "markers"
+ },
+ "tchai 144/0/3": {
+  "kind": "wrong",
+  "cellsp": 68.5,
+  "markers": [
+   {
+    "v": "keySharp",
+    "d": {
+     "x": 780,
+     "y_center": 597,
+     "step": 9.62,
+     "detector_class": "accidentalSharp",
+     "detector_role": "accidental",
+     "cell_staff_space": 68.5,
+     "family_type": "sharp"
+    }
+   },
+   {
+    "v": "keySharp",
+    "d": {
+     "x": 838,
+     "y_center": 431,
+     "step": 4.81,
+     "detector_class": "accidentalSharp",
+     "detector_role": "accidental",
+     "cell_staff_space": 68.5,
+     "family_type": "sharp"
+    }
+   }
+  ],
+  "clef_boxes": [
+   [
+    "clefG",
+    154,
+    186,
+    168,
+    471
+   ]
+  ],
+  "decided": 2,
+  "reason": "markers"
+ },
+ "tchai 145/0/7": {
+  "kind": "wrong",
+  "cellsp": 77.25,
+  "markers": [
+   {
+    "v": "keyFlat",
+    "d": {
+     "x": 925,
+     "y_center": 585,
+     "step": 7.24,
+     "detector_class": "accidentalFlat",
+     "detector_role": "accidental",
+     "cell_staff_space": 77.25,
+     "family_type": "flat"
+    }
+   },
+   {
+    "v": "keyFlat",
+    "d": {
+     "x": 927,
+     "y_center": 301,
+     "step": -0.12,
+     "detector_class": "accidentalFlat",
+     "detector_role": "accidental",
+     "cell_staff_space": 77.25,
+     "family_type": "flat"
+    }
+   }
+  ],
+  "clef_boxes": [
+   [
+    "clefG",
+    153,
+    215,
+    184,
+    509
+   ]
+  ],
+  "decided": -1,
+  "reason": "markers"
+ },
+ "brahms 11/0/7": {
+  "kind": "wrong_neighbour_ink",
+  "cellsp": 82.0,
+  "markers": [
+   {
+    "v": "keyFlat",
+    "d": {
+     "x": 730,
+     "y_center": 61,
+     "step": -6.56,
+     "detector_class": "accidentalFlat",
+     "detector_role": "accidental",
+     "cell_staff_space": 82.0,
+     "family_type": "unclear"
+    }
+   }
+  ],
+  "clef_boxes": [
+   [
+    "clefG",
+    139,
+    224,
+    204,
+    564
+   ],
+   [
+    "clefG",
+    141,
+    0,
+    199,
+    189
+   ],
+   [
+    "clefF",
+    120,
+    842,
+    205,
+    134
+   ]
+  ],
+  "decided": -1,
+  "reason": "markers"
+ },
+ "brahms 11/1/6": {
+  "kind": "wrong",
+  "cellsp": 70.0,
+  "markers": [
+   {
+    "v": "keyFlat",
+    "d": {
+     "x": 629,
+     "y_center": 530,
+     "step": 6.29,
+     "detector_class": "accidentalFlat",
+     "detector_role": "accidental",
+     "cell_staff_space": 70.0,
+     "family_type": "flat"
+    }
+   },
+   {
+    "v": "keyFlat",
+    "d": {
+     "x": 635,
+     "y_center": 279,
+     "step": -0.4,
+     "detector_class": "accidentalFlat",
+     "detector_role": "accidental",
+     "cell_staff_space": 70.0,
+     "family_type": "flat"
+    }
+   }
+  ],
+  "clef_boxes": [
+   [
+    "clefG",
+    124,
+    193,
+    182,
+    497
+   ]
+  ],
+  "decided": -1,
+  "reason": "markers"
+ },
+ "mahler 3/0/0": {
+  "kind": "real",
+  "cellsp": 76.75,
+  "markers": [
+   {
+    "v": "keySharp",
+    "d": {
+     "x": 486,
+     "y_center": 462,
+     "step": 0.01,
+     "detector_class": "keySharp",
+     "detector_role": "key",
+     "cell_staff_space": 76.75,
+     "family_type": "sharp"
+    }
+   }
+  ],
+  "clef_boxes": [
+   [
+    "clefG",
+    220,
+    298,
+    205,
+    601
+   ]
+  ],
+  "decided": 1,
+  "reason": "markers"
+ },
+ "mahler 0/0/2": {
+  "kind": "real",
+  "cellsp": 89.75,
+  "markers": [
+   {
+    "v": "keySharp",
+    "d": {
+     "x": 579,
+     "y_center": 346,
+     "step": 0.16,
+     "detector_class": "keySharp",
+     "detector_role": "key",
+     "cell_staff_space": 89.75,
+     "family_type": "sharp"
+    }
+   }
+  ],
+  "clef_boxes": [
+   [
+    "clefG",
+    244,
+    186,
+    247,
+    670
+   ],
+   [
+    "clefG",
+    245,
+    0,
+    211,
+    89
+   ]
+  ],
+  "decided": 1,
+  "reason": "markers"
+ },
+ "tchai 136/0/12": {
+  "kind": "real",
+  "cellsp": 100.0,
+  "markers": [
+   {
+    "v": "keyFlat",
+    "d": {
+     "x": 565,
+     "y_center": 557,
+     "step": 2.95,
+     "detector_class": "keyFlat",
+     "detector_role": "key",
+     "cell_staff_space": 100.0,
+     "family_type": "flat"
+    }
+   }
+  ],
+  "clef_boxes": [
+   [
+    "clefG",
+    175,
+    297,
+    247,
+    682
+   ]
+  ],
+  "decided": -1,
+  "reason": "markers"
+ },
+ "brahms 0/0/2": {
+  "kind": "real",
+  "cellsp": 73.5,
+  "markers": [
+   {
+    "v": "keyFlat",
+    "d": {
+     "x": 392,
+     "y_center": 549,
+     "step": 2.96,
+     "detector_class": "keyFlat",
+     "detector_role": "key",
+     "cell_staff_space": 73.5,
+     "family_type": "flat"
+    }
+   }
+  ],
+  "clef_boxes": [
+   [
+    "clefG",
+    115,
+    319,
+    205,
+    538
+   ]
+  ],
+  "decided": -1,
+  "reason": "markers"
+ },
+ "beet 1/0/2": {
+  "kind": "real",
+  "cellsp": 91.0,
+  "markers": [],
+  "clef_boxes": [
+   [
+    "clefG",
+    225,
+    226,
+    268,
+    657
+   ]
+  ],
+  "decided": -1,
+  "reason": "fitted_no_markers"
+ },
+ "beet 5/1/0": {
+  "kind": "real",
+  "cellsp": 100.0,
+  "markers": [
+   {
+    "v": "keyFlat",
+    "d": {
+     "x": 1383,
+     "y_center": 606,
+     "step": 0.15,
+     "detector_class": "accidentalFlat",
+     "detector_role": "accidental",
+     "cell_staff_space": 100.0,
+     "family_type": "flat"
+    }
+   }
+  ],
+  "clef_boxes": [
+   [
+    "clefG",
+    224,
+    435,
+    310,
+    763
+   ]
+  ],
+  "decided": -1,
+  "reason": "markers"
+ }
+}

@@ -1,0 +1,17 @@
+  moved 1 ('extra', 'wrong/hidden -> wrong/marked')
+  moved 2 ('mark:staccato', 'wrong/hidden -> wrong/marked')
+  moved 2 ('pitch', 'wrong/hidden -> wrong/marked')
+  moved 6 ('slur', 'unread/hidden -> unread/marked')
+  moved 2 ('slur', 'wrong/hidden -> wrong/marked')
+  moved 3 ('tie', 'unread/hidden -> unread/marked')
+  moved 2 ('tie', 'wrong/hidden -> wrong/marked')
+   ('OFF', 'unread', 'hidden') 35
+   ('OFF', 'unread', 'marked') 22
+   ('OFF', 'wrong', 'blue') 16
+   ('OFF', 'wrong', 'hidden') 32
+   ('OFF', 'wrong', 'marked') 6
+   ('ON', 'unread', 'hidden') 26
+   ('ON', 'unread', 'marked') 31
+   ('ON', 'wrong', 'blue') 16
+   ('ON', 'wrong', 'hidden') 23
+   ('ON', 'wrong', 'marked') 15

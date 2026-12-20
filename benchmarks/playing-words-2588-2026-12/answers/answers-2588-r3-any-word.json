@@ -1,0 +1,8 @@
+{
+ "what": "Sean's answer on whether the closer look across a system (lane 2.588 round 3, `OMR_WORD_INK_ECHO`: a word read on one staff is looked for, in its own ink, at the same place on the other staves of that system) may be used for any playing word, not only dynamic words. Sheet: out/print/2588-r3/same_word_up_and_down_the_system.png (key: same_word_up_and_down_the_system.key.json -- tiles from the print, one thin box of ours on the word; the key says for each tile whether the box is the echo's or a READ word box).",
+ "date": "2026-12-18",
+ "question_as_asked": "May the closer look across a system be used for words like arco and espr., not only dynamics? -- Yes, any word / Dynamics only",
+ "sean_verbatim": "yes any word",
+ "ours": "The echo may look for ANY playing word read on a sibling staff (arco, pizz., espr., dolce, ...), not only dynamic words. Unchanged, and ours: the sibling staff says WHERE to look, never WHAT is printed; a word is written on a staff only from ink read on that staff; a staff where the look reads nothing gets nothing and no mark. His earlier rule still binds the widened look: pizz. and arco name only a STRING staff (2026-12-12). Landed code today has the look ON for dynamic words only (`word_near_miss.ECHO_ALL_PLAYING_WORDS = False`); widening it is a code change that needs its own read of the frozen sample before it lands.",
+ "recorded_by": "manager session, 2026-12-18"
+}

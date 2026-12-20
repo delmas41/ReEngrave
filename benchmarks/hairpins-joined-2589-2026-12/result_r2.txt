@@ -1,0 +1,60 @@
+bar truth (litolff): Sean's answered bars on page(s) 2, 3 (352+320 bars)
+  held by BOTH files and scored: page(s) 2 | NOT SEEN (a truth page one of the files does not hold): 3
+  cannot see: every bar he has not answered; stems/beams/flags/dots as their own kind; clef/key/meter where his bars carry none; pitch where his answer left a bar a question; marks where his answer did not sweep marks
+  OFF -> ON, by kind (moved items only; every other item of his bars is the same in both):
+  pitch          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  value          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  rest           right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  extra          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  tie            right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  slash          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  slur (each)    right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:dynamic   right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:word      right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:fermata   right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:staccato  right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  BAR TRUTH CHECK (litolff): right->wrong 0, unwritten->wrong 0 on page(s) 2; NOT SEEN: page(s) 3
+bar truth (litolff): Sean's answered bars on page(s) 2, 3 (352+320 bars)
+  held by BOTH files and scored: page(s) 3 | NOT SEEN (a truth page one of the files does not hold): 2
+  cannot see: every bar he has not answered; stems/beams/flags/dots as their own kind; clef/key/meter where his bars carry none; pitch where his answer left a bar a question; marks where his answer did not sweep marks
+  OFF -> ON, by kind (moved items only; every other item of his bars is the same in both):
+  pitch          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  value          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  rest           right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  extra          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  tie            right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  slash          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  slur (each)    right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:dynamic   right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:word      right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:hairpin   right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:staccato  right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:clef      right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  BAR TRUTH CHECK (litolff): right->wrong 0, unwritten->wrong 0 on page(s) 3; NOT SEEN: page(s) 2
+bar truth (brahms): Sean's answered bars on page(s) 1 (105 bars)
+  held by BOTH files and scored: page(s) 1
+  cannot see: every bar he has not answered; stems/beams/flags/dots as their own kind; clef/key/meter where his bars carry none; pitch where his answer left a bar a question; marks where his answer did not sweep marks
+  OFF -> ON, by kind (moved items only; every other item of his bars is the same in both):
+  pitch          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  value          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  rest           right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  extra          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  tie            right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  slash          right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  slur (each)    right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:dynamic   right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:word      right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:hairpin   right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   3 (HIDDEN 3)
+  mark:staccato  right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:clef      right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:grace     right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:trill     right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  mark:rehearsal right->wrong   0 | wrong->right   0 | unwritten->wrong   0 | right->gone   0 | unwritten->right   0
+  BAR TRUTH CHECK (brahms): right->wrong 0, unwritten->wrong 0 on page(s) 1
+OFF -> ON, by answer: RIGHT -> WRONG 0 | right -> marked, and the mark's reading is wrong 0 | right -> marked 0 | right -> not written 0 | wrong / marked / not written -> right 0 | other changes 0
+OFF -> ON, by answer: RIGHT -> WRONG 0 | right -> marked, and the mark's reading is wrong 0 | right -> marked 0 | right -> not written 0 | wrong / marked / not written -> right 0 | other changes 0
+brahms off blue=113 wedges=116 red=9
+litolff off blue=186 wedges=0 red=17
+brahms on blue=113 wedges=122 red=9
+litolff on blue=186 wedges=0 red=17
+SCORED

@@ -1,0 +1,20 @@
+== litolff
+  W2+W3                                      speaks  58 his  56 | moves 6: wrong->right 5 right->wrong 1 ['glyph/2/1/1/14/3'] | control 1810 heads: both against 0 Counter()
+      w->r ['glyph/6/0/3/8/22', 'glyph/8/1/3/17/10', 'glyph/10/1/8/1/1', 'glyph/2/1/1/14/3', 'glyph/8/1/3/17/10'] 
+  W0+W3                                      speaks  57 his  56 | moves 4: wrong->right 4 right->wrong 0 [] | control 1810 heads: both against 1 Counter({'filled': 1})
+      w->r ['glyph/6/0/2/12/2', 'glyph/6/0/3/8/22', 'glyph/8/1/3/17/10', 'glyph/8/1/3/17/10'] 
+  Wx+W3                                      speaks  35 his  33 | moves 6: wrong->right 5 right->wrong 1 ['glyph/2/1/1/14/3'] | control 1810 heads: both against 2 Counter({'filled': 2})
+      w->r ['glyph/6/0/3/8/22', 'glyph/8/1/3/17/10', 'glyph/10/1/8/1/1', 'glyph/2/1/1/14/3', 'glyph/8/1/3/17/10'] 
+  W0+Wx                                      speaks  20 his  18 | moves 4: wrong->right 3 right->wrong 1 ['glyph/2/1/3/14/6'] | control 1810 heads: both against 0 Counter()
+      w->r ['glyph/6/0/3/8/22', 'glyph/8/1/3/17/10', 'glyph/8/1/3/17/10'] 
+  outline(any of W0,W2,Wx, none against)+W3  speaks  80 his  78 | moves 7: wrong->right 6 right->wrong 1 ['glyph/2/1/1/14/3'] | control 1810 heads: both against 2 Counter({'filled': 2})
+      w->r ['glyph/6/0/2/12/2', 'glyph/6/0/3/8/22', 'glyph/8/1/3/17/10', 'glyph/10/1/8/1/1', 'glyph/2/1/1/14/3', 'glyph/8/1/3/17/10'] 
+  W1+W3                                      speaks  41 his  39 | moves 4: wrong->right 3 right->wrong 1 ['glyph/2/1/1/14/3'] | control 1810 heads: both against 13 Counter({'filled': 12, 'hollow': 1})
+      w->r ['glyph/6/0/2/12/2', 'glyph/6/0/3/8/22', 'glyph/2/1/1/14/3'] 
+== brahms
+  W2+W3                                      speaks   1 his   1 | moves 0: wrong->right 0 right->wrong 0 [] | control 498 heads: both against 0 Counter()
+  W0+W3                                      speaks   4 his   4 | moves 0: wrong->right 0 right->wrong 0 [] | control 498 heads: both against 0 Counter()
+  Wx+W3                                      speaks   1 his   1 | moves 0: wrong->right 0 right->wrong 0 [] | control 498 heads: both against 0 Counter()
+  W0+Wx                                      speaks   1 his   1 | moves 0: wrong->right 0 right->wrong 0 [] | control 498 heads: both against 0 Counter()
+  outline(any of W0,W2,Wx, none against)+W3  speaks   4 his   4 | moves 0: wrong->right 0 right->wrong 0 [] | control 498 heads: both against 0 Counter()
+  W1+W3                                      speaks   3 his   3 | moves 0: wrong->right 0 right->wrong 0 [] | control 498 heads: both against 0 Counter()

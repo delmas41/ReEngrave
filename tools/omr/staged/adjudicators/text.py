@@ -38,6 +38,69 @@ DYNAMIC_OWN_BAND_MIN_SPACES = -0.52
 DYNAMIC_ABOVE_BAND_MAX_SPACES = -3.04
 
 
+#: ROADMAP 2.487 (flag `OMR_DYNAMIC_LETTER_SPELLING`, default ON since 2026-12-14). A printed dynamic is spelled from its letters, left to right as they stand, one letter per printed letter.
+#: Written out on its own line so the AST scan in `test_flag_default_direction.py` sees this flag's own `os.environ.get`.
+DYNAMIC_LETTER_SPELLING_ENV = "OMR_DYNAMIC_LETTER_SPELLING"
+#: ROADMAP 2.550 (default ON since 2026-12-15): a dynamic is one mark on the page -- assembled from its letters' ink whichever barline crosses it -- and is written at the note it
+#: stands at (STAGED ADJUDICATE `adjudicate_dynamic_anchor` + the EXPORT placement that reads it, `export._relocate_dynamics_to_their_notes`).
+DYNAMIC_AT_ITS_NOTE_ENV = "OMR_DYNAMIC_AT_ITS_NOTE"
+
+
+def dynamic_at_its_note_enabled() -> bool:
+    """Default ON (2.550, landed 2026-12-15): off only for 0/false/no/off/empty."""
+    return os.environ.get(DYNAMIC_AT_ITS_NOTE_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def dynamic_letter_spelling_enabled() -> bool:
+    """Default ON (2.487, landed 2026-12-14): off only for 0/false/no/off/empty."""
+    return os.environ.get(DYNAMIC_LETTER_SPELLING_ENV, "1").strip().lower() not in ("0", "false", "no", "off", "")
+
+
+#: a box that two other, separate letter boxes both stand inside (by this share of their own width) is drawn over those two letters, not a third letter
+UNION_INSIDE_SHARE = 0.7
+#: the two boxes it covers are separate letters where they overlap each other by no more than this share of the narrower (a printed `ff` overlaps by about half)
+UNION_PAIR_MAX_OVERLAP = 0.6
+#: after the drop, two boxes of one letter overlapping by more than this share of the narrower are still one letter boxed twice (Litolff p13 s1 staff 4: five boxes over a printed `ff`)
+UNION_LEFT_TWIN_OVERLAP = 0.85
+
+
+def _letter_order_key(e: Tuple[float, float, float, str, Any]) -> Tuple[float, float, float, str]:
+    """Order by the box CENTRE, not its left edge. The ink's own x is not in the record (GATHER files height and width of the ink, not where it stands), so the box centre is the
+    nearest measure of where the letter is: the s of a printed `sf` is tucked into the foot of the f, so the two boxes start at the same x and the left edge cannot tell which comes first."""
+    return ((e[0] + e[1]) / 2.0, e[0], e[1], e[3])
+
+
+def _spelling_order(run):
+    """The letters of ONE assembled run, in the order they stand (box centre). The runs themselves are formed exactly as before, so a letter at another height is never pulled in between."""
+    return sorted(run, key=_letter_order_key) if dynamic_letter_spelling_enabled() else run
+
+
+def _drop_union_boxes(kept: List[Tuple[float, float, float, str, Any]]) -> Tuple[List[Tuple[float, float, float, str, Any]], int]:
+    """ROADMAP 2.487. A box wider than one printed letter, with two other letter boxes standing side by side inside it, is drawn over those two letters (the detector boxes the left `f`,
+    the right `f` and the pair): it is those two, never a third letter. NEVER: a wide box with fewer than two separate letters in it is a lone wide letter and stays; a letter that is
+    the only reading of its ink is never dropped. Pure over the kept letters, in page pixels."""
+    out = list(kept)
+    dropped = 0
+    for e in sorted(kept, key=lambda t: -(t[1] - t[0])):
+        sp = (e[4].detail or {}).get("staff_spacing_px")
+        if not sp:
+            continue
+        one = SINGLE_LETTER_MAX_WIDTH_SPACES * float(sp)
+        if (e[1] - e[0]) <= one:
+            continue
+        inside = [o for o in out if o is not e and (o[1] - o[0]) <= one
+                  and (min(o[1], e[1]) - max(o[0], e[0])) >= UNION_INSIDE_SHARE * (o[1] - o[0])]
+        pair = any(min(a[1], b[1]) - max(a[0], b[0]) <= UNION_PAIR_MAX_OVERLAP * min(a[1] - a[0], b[1] - b[0])
+                   for i, a in enumerate(inside) for b in inside[i + 1:])
+        if pair:
+            out = [o for o in out if o is not e]
+            dropped += 1
+    if dropped and any(a[3] == b[3] and min(a[1], b[1]) - max(a[0], b[0]) > UNION_LEFT_TWIN_OVERLAP * min(a[1] - a[0], b[1] - b[0])
+                       for i, a in enumerate(out) for b in out[i + 1:]):
+        return list(kept), 0        # what is left still holds boxes that are one letter boxed twice: cannot tell, so nothing is dropped (rule 8)
+    return out, dropped
+
+
 def _staff_above(subject: Subject) -> Optional[str]:
     """The key of the staff immediately above `subject`'s own staff, in the
     SAME system, or None where there is no staff above (the top staff of a
@@ -300,6 +363,15 @@ UNREAD_OWN_WORD_X_SHARE = 0.2
 UNREAD_LINE_MIN_WIDTH_LETTERS = 4.0
 
 
+#: ROADMAP 2.588 (flag `OMR_UNREAD_LINE_PRINTED_LETTERS`, default OFF): an unread text line needs `UNREAD_LINE_MIN_LETTERS` PRINTED letters, not detector boxes. Three twin boxes on the one `p` of
+#: Brahms p1 bar 9 (Flute, Oboe) counted as three letters, so that `p` was taken as an unread word and written `A PIZZ.` (blue) from the violins' `A PIZZ.`; the printed `p` was lost.
+UNREAD_LINE_PRINTED_LETTERS_ENV = "OMR_UNREAD_LINE_PRINTED_LETTERS"
+
+
+def unread_line_printed_letters_enabled() -> bool:
+    return os.environ.get(UNREAD_LINE_PRINTED_LETTERS_ENV, "0").strip().lower() in ("1", "true", "yes", "on")
+
+
 def _box_share(a: Sequence[float], b: Sequence[float]) -> float:
     """Share of `a`'s area inside `b`."""
     ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
@@ -356,6 +428,10 @@ def unread_text_lines(ev: Evidence, system: Subject) -> List[Dict[str, Any]]:
         ln["letters"] = [r.id for r in inside]
         if len(inside) < UNREAD_LINE_MIN_LETTERS:
             continue
+        if unread_line_printed_letters_enabled():
+            _gm = _same_ink_groups(inside)
+            if len({frozenset(g.id for g in (_gm.get(r.id) or [r])) for r in inside}) < UNREAD_LINE_MIN_LETTERS:
+                continue                    # one printed letter boxed several times (twin boxes) is one letter, and one lone letter is a dynamic
         _widths = sorted(b[2] - b[0] for r, b in letters if r in inside)
         if (ln["box"][2] - ln["box"][0]) < UNREAD_LINE_MIN_WIDTH_LETTERS * _widths[len(_widths) // 2]:
             continue
@@ -894,6 +970,10 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
             empty_detail["letters_of_the_word_ink"] = letters_of_the_word
         return Ruling(value=[], reason="no_letters", detail=empty_detail)
 
+    if dynamic_letter_spelling_enabled():
+        kept, union_dropped = _drop_union_boxes(kept)
+    else:
+        union_dropped = 0
     kept.sort()
     width = max(x1 - x0 for x0, x1, _y, _l, _r in kept) or 1.0
 
@@ -906,10 +986,10 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
         if x0 - prev_right <= width and abs(y - run[0][2]) <= width:
             run.append(entry)
         else:
-            words.append(_close(run, alts_of, alt_scores))
+            words.append(_close(_spelling_order(run), alts_of, alt_scores))
             run = [entry]
         prev_right = x1
-    words.append(_close(run, alts_of, alt_scores))
+    words.append(_close(_spelling_order(run), alts_of, alt_scores))
     for w in words:
         # ⚠️ KEPT PER RUN AS `letters` (ROADMAP 2.68): `used` flattens every
         # run's letters into one list, and the pairing of a word with ITS
@@ -922,6 +1002,7 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
     unspellable = [w for w in words if not w["spelled"]]
     detail: Dict[str, Any] = {
         "words": words, "letters": len(kept),
+        **({"letters_union_box_dropped": union_dropped} if union_dropped else {}),
         "letters_dropped_as_duplicate": dup_dropped,
         "letters_moved_out": moved_out,
         "letters_without_page_box": no_frame,
@@ -1100,7 +1181,7 @@ def _onset_columns(heads: Sequence[Tuple[str, int, str, Tuple[float, float]]]
 HALVES_TOUCH_SPACES = 0.25
 
 
-def _join_letter_halves(marks: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any]], int]:
+def _join_letter_halves(marks: List[Dict[str, Any]], two_letters: bool = False) -> Tuple[List[Dict[str, Any]], int]:
     """A letter printed ON a barline is cut by it: the left piece is detected
     by the bar before, the right piece by the bar after, and each cell spells
     its own `f` (Litolff p2, staff 3: `f` [762, 774] + `f` [774, 801], one
@@ -1119,9 +1200,29 @@ def _join_letter_halves(marks: List[Dict[str, Any]]) -> Tuple[List[Dict[str, Any
                 and m["x0"] - prev["x1"] <= HALVES_TOUCH_SPACES * sp
                 and (max(m["x1"], prev["x1"]) - min(m["x0"], prev["x0"]))
                 <= SINGLE_LETTER_MAX_WIDTH_SPACES * sp):
+            prev["_cut"] = prev["x1"]
             prev["x0"], prev["x1"] = min(prev["x0"], m["x0"]), max(prev["x1"], m["x1"])
             prev["letters"] = list(prev["letters"]) + list(m["letters"])
             prev["also_detected_in_cell"] = m["detected_in_cell"]
+            prev["_sources"] = list(prev.get("_sources") or ()) + list(m.get("_sources") or ())
+            joined += 1
+            continue
+        if (two_letters and prev is not None and sp and prev["text"] and m["text"]
+                and abs(int(prev["detected_in_cell"]) - int(m["detected_in_cell"])) == 1
+                and prev["detected_in_cell"] != m["detected_in_cell"]
+                and len(prev["text"]) == 1 and len(m["text"]) == 1
+                and prev["text"] + m["text"] in DYNAMIC_WORDS
+                and m["x0"] - prev["x1"] <= HALVES_TOUCH_SPACES * sp
+                and (max(m["x1"], prev["x1"]) - min(m["x0"], prev["x0"]))
+                <= 2 * SINGLE_LETTER_MAX_WIDTH_SPACES * sp):
+            # ROADMAP 2.550 (flag OMR_DYNAMIC_AT_ITS_NOTE): a printed `ff` / `pp` across a barline is two letters touching, one in each bar's crop;
+            # they are ONE dynamic (never `f` in one bar and `f` in the next). Two letters that stand apart, or whose union is no known dynamic, stay two.
+            prev["text"] = prev["text"] + m["text"]
+            prev["_cut"] = prev["x1"]
+            prev["x0"], prev["x1"] = min(prev["x0"], m["x0"]), max(prev["x1"], m["x1"])
+            prev["letters"] = list(prev["letters"]) + list(m["letters"])
+            prev["also_detected_in_cell"] = m["detected_in_cell"]
+            prev["_sources"] = list(prev.get("_sources") or ()) + list(m.get("_sources") or ())
             joined += 1
             continue
         out.append(dict(m))
@@ -1207,10 +1308,12 @@ def adjudicate_dynamic_anchor(ev: Evidence) -> Ruling:
                           "spelled": bool(w.get("spelled")),
                           "x0": min(b[0] for b in boxes), "x1": max(b[2] for b in boxes),
                           "detected_in_cell": c, "letters": list(w.get("letters") or ()),
-                          "_sp": spacings[0] if spacings else None})
+                          "_sp": spacings[0] if spacings else None,
+                          "_sources": [{"cell": c, "text": w.get("text"), "x_page": w.get("x_page")}]})
     if not marks:
         return Ruling(value=[], reason="no_marks", detail={"marks": 0})
-    marks, halves_joined = _join_letter_halves(marks)
+    at_its_note = dynamic_at_its_note_enabled()
+    marks, halves_joined = _join_letter_halves(marks, two_letters=at_its_note)
 
     heads: List[Tuple[str, int, str, Tuple[float, float]]] = []
     for row in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
@@ -1234,12 +1337,24 @@ def adjudicate_dynamic_anchor(ev: Evidence) -> Ruling:
         heads.append((row.subject.to_key(), int(row.subject.cell), category,
                       (float(box[0]), float(box[2]))))
     columns = _onset_columns(heads)
+    cells_with_notes = {int(h[1]) for h in heads}
 
     out: List[Dict[str, Any]] = []
     at_note = next_onset = equal = no_next = 0
     for m in sorted(marks, key=lambda m: (m["x0"], m["x1"])):
         choice = anchor_for_extent(m["x0"], m["x1"], columns)
-        entry = {k: v for k, v in m.items() if k != "_sp"}
+        if at_its_note and m.get("_cut") is not None:
+            # a mark whose letters the BARLINE cut stands across it: it is the note right of the barline's (the engraver sets a dynamic from the note it announces,
+            # its foot hanging back over the line -- a head of the bar before that the left half touches is not its note). `_cut` is where the two crops' pieces meet.
+            nxt = next((c for c in sorted(columns, key=lambda c: (c.x0 + c.x1, c.keys)) if (c.x0 + c.x1) / 2.0 >= m["_cut"]), None)
+            choice = (AnchorChoice(nxt, "next_onset", None) if nxt is not None
+                      else AnchorChoice(None, None, "no_following_note_in_system"))
+        entry = {k: v for k, v in m.items() if k not in ("_sp", "_sources", "_cut")}
+        if at_its_note:
+            # the cells the letters were read in and the words each cell spelled: what the exporter takes back out of those bars
+            entry["sources"] = list(m["_sources"])
+            # a bar with no note or rest read in it cannot say the mark is after its last note: the exporter leaves such a mark where it was read
+            entry["own_bar_has_notes"] = int(m["detected_in_cell"]) in cells_with_notes
         if choice.column is None:
             entry.update(anchor=None, anchor_cell=None, relation=None, why=choice.why)
             equal += choice.why == "equally_plausible"
@@ -1481,7 +1596,11 @@ def _unread_line_extras(ev: Evidence) -> Dict[str, Any]:
             continue
         item = {"x_page": ln["box"][0], "box": ln["box"], "letters": list(ln["letters"]), "withheld": ln["withheld"], "candidates_refused": list(ln["candidates"])}
         w = ln["witness"]
-        if w is not None:
+        if w is not None and _copy_refused_by_ink(ev, w, mine, ln["box"]):
+            unread.append({**item, "why": "copy_not_on_this_staffs_ink", "sibling_texts": ln["witness_texts"]})
+        elif w is not None and _string_word_copied_off_the_strings(ev, w):
+            unread.append({**item, "why": "pizz_arco_not_copied_to_a_staff_that_is_not_strings", "sibling_texts": ln["witness_texts"]})
+        elif w is not None:
             guessed.append({**item, "text": w["text"], "witness": {"row": w["row"], "staff": w["staff"], "box": w["box"], "text": w["text"]},
                             "guess_candidates": [{"value": w["text"], "support": None}]})
         else:
@@ -1491,6 +1610,320 @@ def _unread_line_extras(ev: Evidence) -> Dict[str, Any]:
         out["guessed_words"] = guessed
     if unread:
         out["unread_lines"] = unread
+    # ROADMAP 2.588 r2 (flag OMR_WORD_NEAR_MISS_SIBLING, OFF): the candidates whose own reading is a near miss of a sibling staff's READ word.
+    near = _near_miss_words(ev, mine)
+    if near:
+        out["guessed_words"] = list(out.get("guessed_words") or []) + near
+    # ROADMAP 2.602 r2 (flag OMR_WORD_NEAR_MISS_CATALOG, ON since 2026-12-19): a refused candidate whose own reading is close to a word the score can print.
+    cat_near = _catalog_near_miss_words(ev, mine, [g["box"] for g in (out.get("guessed_words") or []) if g.get("box")])
+    if cat_near:
+        out["guessed_words"] = list(out.get("guessed_words") or []) + cat_near
+    # ROADMAP 2.588 r3 (flag OMR_WORD_INK_ECHO, ON): the same printed word found by its ink on this staff, where it was read on another.
+    echo = _ink_echo_words(ev, mine, [g["box"] for g in (out.get("guessed_words") or []) if g.get("box")])
+    if echo:
+        out["guessed_words"] = list(out.get("guessed_words") or []) + echo
+    return out
+
+
+def _string_word_copied_off_the_strings(ev: Evidence, w: Dict[str, Any]) -> bool:
+    """ROADMAP 2.602 round 3 (flag `OMR_COPY_PIZZ_ARCO_ONLY_TO_STRING_STAVES`, ON since 2026-12-19; page-facts "pizz. and arco name only a STRING staff", Sean
+    2026-12-12). True when the sibling's word `w` is `pizz.` / `arco` and THIS staff's instrument is KNOWN (its own name, else its part's) to be
+    a family other than strings. NEVER where the staff has no name (cannot tell: left as today), never for a string staff, never for any other word."""
+    from .. import word_near_miss as WN
+    if not WN.string_words_only_on_strings_enabled() or not WN.is_string_only_word(str(w.get("text") or "")):
+        return False
+    staff = ev.subject.at(Kind.STAFF)
+    family = _staff_family(ev, staff) or _staff_family_by_part(ev, staff)
+    return family is not None and family != "string"
+
+
+def _copy_refused_by_ink(ev: Evidence, w: Dict[str, Any], mine: str, box: Sequence[float]) -> bool:
+    """2.588 r3c (flag `OMR_COPIED_WORD_FOUND_ON_ITS_STAFF`, default OFF): a copied word must be found again on the staff's own ink. The
+    2.303 copy of the sibling word `w` onto this staff's unread line at `box` is refused unless GATHER found that word's letters on THIS
+    staff there (`word_near_miss.ink_confirms` over the witness row's `ink_echoes`). Never confirmed by the reading or the place alone.
+    False (no refusal) when the flag is off."""
+    from .. import word_near_miss as WN
+    if not WN.copy_confirm_enabled():
+        return False
+    row = next((r for r in ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=ev.subject.at(Kind.SYSTEM)) if r.id == w["row"]), None)
+    echoes = list(((row.detail or {}).get("ink_echoes") or ())) if row is not None else []
+    return not WN.ink_confirms(echoes, mine, box, floor=WN.COPY_CONFIRM_MIN)
+
+
+#: 2.588 round 4: detected glyphs whose ink is another mark's (a word is never written over them), by the first letters of their SMuFL name
+_ECHO_CLAIMING_GLYPHS = ("notehead", "flag", "rest", "accidental")
+
+
+def _ink_echo_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]) -> List[Dict[str, Any]]:
+    """ROADMAP 2.588 round 3 (flag `OMR_WORD_INK_ECHO`, default ON; the rule in `word_near_miss`'s module doc). A word READ on another
+    staff of the system whose own ink GATHER found again on THIS staff, in THIS bar (`ink_echoes`, score >= `ECHO_MIN`), is that word,
+    GUESSED (blue). NEVER where this staff READ a word at that place, never where a guess already stands there, never where two
+    different read words fit (rule 8), never over blank paper or other ink (the score is the smaller of the two sides)."""
+    from .. import word_near_miss as WN
+    if not WN.echo_enabled():
+        return []
+    system = ev.subject.at(Kind.SYSTEM)
+    read, hits = [], {}
+    for w in ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+        d = w.detail or {}
+        bb = d.get("bbox_page_px")
+        if isinstance(bb, (list, tuple)) and len(bb) == 4 and isinstance(w.value, str) and w.value.strip():
+            read.append(dict(box=[float(v) for v in bb], staff=w.subject.at(Kind.STAFF).to_key()))
+        if d.get("category") in ("tempo", "part") or d.get("dynamics"):
+            continue                                       # never a tempo word, a part name, or a reading that carries a dynamic
+        for e in d.get("ink_echoes") or ():
+            if e.get("staff") != mine or int(e.get("cell", -1)) != ev.subject.cell or float(e.get("score") or 0.0) < WN.ECHO_MIN:
+                continue
+            if WN.echo_reaches(str(w.value)):                  # the echo's reach: dynamic words, or (round 4 switch) every playing word
+                hits.setdefault(WN.fold(str(w.value)), []).append((w, e))
+    if not hits:
+        return []
+    # ROADMAP 2.588 round 4 (flag `OMR_WORD_INK_ECHO_ALL_WORDS`): the nevers that belong to the words the switch adds (a dynamic word is
+    # written as landed, byte for byte). A word that is not a dynamic word is dropped where THIS staff is not known to print it:
+    # `pizz.` / `arco` unless this staff's family is STRINGS (Sean 2026-12-12: never a timp); any technique word on a staff of another
+    # family (`_held_back`, the terms library); and where a detected notehead, flag, rest or accidental covers a quarter of the echo's place
+    # (the touching ink is that mark's -- page-facts: a stem or head is the note's).
+    if WN.echo_all_words_enabled():
+        staff = ev.subject.at(Kind.STAFF)
+        family = _staff_family(ev, staff) or _staff_family_by_part(ev, staff)
+        solids = []
+        for g in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+            v, gb = g.value, (g.detail or {}).get("bbox_page_px")
+            if isinstance(v, (list, tuple)) and v and str(v[0]).startswith(_ECHO_CLAIMING_GLYPHS) and gb and len(gb) == 4:
+                solids.append([float(x) for x in gb])
+        for k in list(hits):
+            kept = []
+            for w, e in hits[k]:
+                if WN.is_dynamic_word(str(w.value)):
+                    kept.append((w, e))
+                    continue
+                if WN.is_string_only_word(str(w.value)) and family != "string":
+                    continue                               # never pizz./arco on a staff not KNOWN to be strings
+                if _held_back(ev, {"text": str(w.value)}) is not None:
+                    continue                               # a technique word of another family
+                if any(_box_share([float(v) for v in e["box"]], s_) >= 0.25 for s_ in solids):
+                    continue                               # another mark's ink: a head, flag, rest or accidental stands there
+                kept.append((w, e))
+            if kept:
+                hits[k] = kept
+            else:
+                del hits[k]
+        if not hits:
+            return []
+    out = []
+    groups = sorted(hits.values(), key=lambda g: min(e["box"][0] for _w, e in g))
+    for g in groups:
+        b = max(g, key=lambda we: we[1]["score"])[1]["box"]
+        b = [float(v) for v in b]
+
+        def _over(o: Sequence[float]) -> bool:
+            return min(b[3], o[3]) > max(b[1], o[1]) and min(b[2], o[2]) - max(b[0], o[0]) >= UNREAD_OWN_WORD_X_SHARE * (b[2] - b[0])
+        if any(r["staff"] == mine and _over(r["box"]) for r in read) or any(_over(t) for t in taken):
+            continue                                       # this staff's own READ word, or a guess, stands there
+        # round 4: a group of words only the switch adds (a truncated `Cres`, `espr`, ...) never counts as a rival of a dynamic word the landed
+        # echo writes -- the switch may add words, never take one away (Litolff p11 bar 231: a read `Cres` made two `cresc.` copies "cannot tell")
+        _g_dyn = any(WN.is_dynamic_word(str(w.value)) for w, _e in g)
+        rivals = [h for h in groups if h is not g and any(_over([float(v) for v in e["box"]]) for _w, e in h)
+                  and not (_g_dyn and not any(WN.is_dynamic_word(str(w.value)) for w, _e in h))]
+        if rivals:
+            continue                                       # two different read words fit this ink: cannot tell (rule 8)
+        texts = [str(w.value) for w, _e in g]
+        # The spelling most staves print; where staves tie, the spelling of the sibling whose own ink matched THIS staff's ink best (its bitmap was
+        # the template), then the staff nearest above. Never hash order: two runs of one record write one spelling (2.588 r4).
+        def _pick(t: str):
+            hits_t = [(we[1]["score"], we[0].subject.staff) for we in g if str(we[0].value) == t]
+            return (texts.count(t), max(sc for sc, _st in hits_t), -min(st for _sc, st in hits_t), t)
+        text = max(set(texts), key=_pick)
+        w, e = max(((w, e) for w, e in g if str(w.value) == text), key=lambda we: we[1]["score"])
+        taken = list(taken) + [b]
+        out.append({"x_page": b[0], "box": b, "letters": [], "withheld": 0, "candidates_refused": [], "text": text,
+                    "witness": {"row": w.id, "staff": w.subject.at(Kind.STAFF).to_key(), "box": (w.detail or {}).get("bbox_page_px"), "text": text,
+                                "ink_score": e["score"], "recall": e.get("recall"), "precision": e.get("precision")},
+                    "guess_candidates": [{"value": text, "support": e["score"]}], "rule": "same_word_by_its_ink"})
+    return out
+
+
+def _printed_above_its_staff_word(folded: str) -> bool:
+    """A catalog word (folded) that is printed ABOVE the staff it governs: a technique word of `direction_text.ABOVE_STAFF_TERMS` or a tempo
+    word of the lexicon (the same words `direction_text._printed_above_its_staff` moves to the staff below)."""
+    from ...direction_text import ABOVE_STAFF_TERMS
+    from ...direction_lexicon import TERMS
+    from .. import word_near_miss as WN
+    return folded in {WN.fold(t) for t in ABOVE_STAFF_TERMS} or any(WN.fold(t) == folded and c == "tempo" for t, c in TERMS.items())
+
+
+def _catalog_near_miss_words(ev: Evidence, mine: str, taken: Sequence[Sequence[float]]) -> List[Dict[str, Any]]:
+    """ROADMAP 2.602 round 2 (flag `OMR_WORD_NEAR_MISS_CATALOG`, default ON since 2026-12-19; it keeps the refused readings itself, `word_near_miss.keep_readings_enabled`). The reader saw almost
+    a word the score can print: a candidate of THIS bar of THIS staff that the lexicon refused, whose own reading is close
+    (`word_near_miss.catalog_near_miss`) to a catalog word of the score's languages, is that word, GUESSED (blue), carrying every catalog
+    word it is close to. NEVER a word of four letters or fewer unless another staff of the system READ that word at the same place; NEVER
+    a word across a barline (the candidate's box must lie inside its own bar); NEVER plain; close to two words stays two candidates, both
+    written, neither chosen; close to nothing stays refused. Never where the staff READ a word at that place, never over a note's head or
+    flag, never twice over one place (`taken`: a word another rule, or a second window, already wrote here). A tempo or technique word found
+    in the gap under a staff goes to the staff below, as today's rule does for a READ one. `Basso`/`Bassi` follow
+    `OMR_BASSO_ON_THE_LOWEST_STAFF` (written on the system's lowest staff, else not at all by this rule); any other part name stays on the
+    staff the band rule gives (2.602 r2: the staff of a `Vcl.` between two staves is not settled)."""
+    from .. import word_near_miss as WN
+    from .. import word_admission as WA
+    if not WN.catalog_near_miss_enabled():
+        return []
+    system = ev.subject.at(Kind.SYSTEM)
+    cands = []
+    for a in ev.refusals(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+        d = a.detail or {}
+        bb, rd = d.get("bbox_page_px"), d.get("readings")
+        if a.reason == ABSTAIN.NO_READING and rd and "scope_languages" in d and isinstance(bb, (list, tuple)) and len(bb) == 4:
+            cands.append(dict(box=[float(v) for v in bb], staff=a.subject.at(Kind.STAFF).to_key(), cell=a.subject.cell, id=a.id,
+                              readings=list(rd), languages=d.get("scope_languages"), placement=d.get("placement")))
+    if not cands:
+        return []
+    read = []
+    for w in ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+        bb = (w.detail or {}).get("bbox_page_px")
+        if isinstance(bb, (list, tuple)) and len(bb) == 4 and isinstance(w.value, str) and w.value.strip():
+            read.append(dict(box=[float(v) for v in bb], staff=w.subject.at(Kind.STAFF).to_key(), folds={WN.fold(t) for t in w.value.split()}))
+    solids = []
+    for g in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+        v = g.value
+        bb = (g.detail or {}).get("bbox_page_px")
+        if isinstance(v, (list, tuple)) and v and str(v[0]).startswith(("notehead", "flag")) and bb and len(bb) == 4:
+            solids.append([float(x) for x in bb])
+    # the system's lowest staff, from its decided staff count (unknown -> no Basso/Bassi near miss is written)
+    _count = ev.verdict(Q.SYSTEM_STAFF_COUNT, subject=system)
+    n_staves = getattr(_count, "value", None) if _count is not None else None
+    lowest = ("%s/%d" % ("/".join(str(mine).split("/")[:-1]), n_staves - 1)) if isinstance(n_staves, int) and n_staves > 0 else None
+    cell_box = None
+    for r in ev.rows(Q.CELL_BOX):
+        if isinstance(r.value, (list, tuple)) and len(r.value) == 4:
+            cell_box = [float(v) for v in r.value]
+    out = []
+    for c in cands:
+        if c["cell"] != ev.subject.cell:
+            continue
+        b = c["box"]
+        if any(_box_share(t, b) > 0 for t in taken):
+            continue                                           # another rule already wrote a word here
+        if any(r["staff"] == c["staff"] and min(b[3], r["box"][3]) > max(b[1], r["box"][1])
+               and min(b[2], r["box"][2]) - max(b[0], r["box"][0]) > 0 for r in read):
+            continue                                           # the staff's own READ word stands there
+        if any(_box_share(s_, b) >= 0.25 for s_ in solids):
+            continue                                           # the window holds a note's head or flag
+        words = WN.catalog_near_miss(c["readings"], WN.catalog(c["languages"]))
+        if not words:
+            continue                                           # close to nothing: stays refused
+        keep = []
+        for w in words:
+            if len(w) >= WN.CATALOG_MIN_LETTERS:
+                keep.append(w)
+                continue
+            if any(r["staff"] != c["staff"] and w in r["folds"] and min(b[2], r["box"][2]) - max(b[0], r["box"][0])
+                   >= 0.5 * min(b[2] - b[0], r["box"][2] - r["box"][0]) for r in read):
+                keep.append(w)                                 # a short word, read on another staff at the same place
+        if not keep:
+            continue
+        lowest_name = all(w in WA.LOWEST_STAFF_NAMES for w in keep)
+        target = c["staff"]
+        if c.get("placement") == "below" and all(_printed_above_its_staff_word(w) for w in keep):
+            # today's rule for a READ tempo or technique word (`direction_text._give_tempo_to_the_staff_below`, Sean 2026-10-08): found in
+            # the gap under a staff, it is the next staff's -- unless this is the system's last staff
+            nxt = int(str(c["staff"]).split("/")[-1]) + 1
+            if lowest is None:
+                continue                                       # the next staff cannot be told: write nothing
+            if nxt <= int(str(lowest).split("/")[-1]):
+                target = "%s/%d" % ("/".join(str(c["staff"]).split("/")[:-1]), nxt)
+        if lowest_name:
+            if not WA.basso_enabled() or lowest is None:
+                continue                                       # a Basso/Bassi near miss is written only where its staff is known
+            target = lowest
+        if target != mine:
+            continue
+        if cell_box is None or b[0] < cell_box[0] or b[2] > cell_box[2]:
+            continue                                           # never across a barline (nor where the bar's edges are unknown)
+        texts = [WN.catalog(c["languages"]).get(w, w) for w in keep]
+        taken = list(taken) + [b]                              # a second window over the same printed word writes nothing
+        out.append({"x_page": b[0], "box": b, "letters": [], "withheld": 0, "candidates_refused": [c["id"]],
+                    "text": texts[0] if len(texts) == 1 else " / ".join(texts), "reading": c["readings"][0],
+                    "witness": None, "guess_candidates": [{"value": t, "support": None} for t in texts],
+                    "rule": "near_miss_of_a_catalog_word"})
+    return out
+
+
+def _near_miss_words(ev: Evidence, mine: str) -> List[Dict[str, Any]]:
+    """ROADMAP 2.588 round 2 (flag `OMR_WORD_NEAR_MISS_SIBLING`, default OFF). Dynamics and words stand up and down a system at one place (Sean 2026-12-16): a text candidate the lexicon refused
+    whose OWN reading (recorded by `OMR_KEEP_REFUSED_WORD_READINGS`) is within one letter of a word READ on another staff of the system, over the same x, is that word, GUESSED (blue). NEVER from a
+    neighbour's ink alone, never where two sibling words fit, never a word of four letters or fewer, never over a window that holds a note's flag or head, never a pizz./arco/tempo word,
+    and (2.588 r3b) never where the sibling word's own letters are not found on THIS staff's ink at the candidate's place (`word_near_miss.ink_confirms`: a near reading of a wrong word copies the wrong word)."""
+    from .. import word_near_miss as WN
+    if not WN.near_miss_enabled():
+        return []
+    from ...direction_text import ABOVE_STAFF_TERMS
+    system = ev.subject.at(Kind.SYSTEM)
+    cands = []
+    for a in ev.refusals(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+        d = a.detail or {}
+        bb, rd = d.get("bbox_page_px"), d.get("readings")
+        if a.reason == ABSTAIN.NO_READING and rd and isinstance(bb, (list, tuple)) and len(bb) == 4:
+            cands.append(dict(box=[float(v) for v in bb], staff=a.subject.at(Kind.STAFF).to_key(), cell=a.subject.cell, id=a.id, readings=list(rd)))
+    if not cands:
+        return []
+    read, witnesses = [], []
+    for w in ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+        d = w.detail or {}
+        bb = d.get("bbox_page_px")
+        if not (isinstance(bb, (list, tuple)) and len(bb) == 4 and isinstance(w.value, str) and w.value.strip()):
+            continue
+        r = dict(box=[float(v) for v in bb], staff=w.subject.at(Kind.STAFF).to_key(), text=str(w.value), row=w.id, cell=w.subject.cell,
+                 echoes=list(d.get("ink_echoes") or ()))
+        read.append(r)
+        if d.get("category") == "tempo" or ABOVE_STAFF_TERMS & set(d.get("terms") or ()):
+            continue
+        toks = r["text"].split()
+        i, j = 0, len(toks)
+        from ...direction_lexicon import _DYNAMIC_LETTERS, _normalise
+        while i < j and _normalise(toks[i]) in _DYNAMIC_LETTERS:
+            i += 1
+        while j > i and _normalise(toks[j - 1]) in _DYNAMIC_LETTERS:
+            j -= 1
+        core = " ".join(toks[i:j])
+        if core and len(WN.fold(core)) >= WN.MIN_WORD_LETTERS:
+            witnesses.append(dict(r, core=core))
+    solids = []
+    for g in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+        v = g.value
+        bb = (g.detail or {}).get("bbox_page_px")
+        if isinstance(v, (list, tuple)) and v and str(v[0]).startswith(("notehead", "flag")) and bb and len(bb) == 4:
+            solids.append([float(x) for x in bb])
+    out, taken = [], []
+    for c in sorted(cands, key=lambda c: (c["staff"], c["box"][0])):
+        b = c["box"]
+        if any(r["staff"] == c["staff"] and min(b[3], r["box"][3]) > max(b[1], r["box"][1])
+               and min(b[2], r["box"][2]) - max(b[0], r["box"][0]) >= UNREAD_OWN_WORD_X_SHARE * (b[2] - b[0]) for r in read):
+            continue                                           # the staff's own READ word stands there
+        if any(_box_share(s_, b) >= 0.25 for s_ in solids):
+            continue                                           # the window holds a note's flag or head
+        hits = {}
+        for w in witnesses:
+            if w["staff"] == c["staff"]:
+                continue
+            ox = min(b[2], w["box"][2]) - max(b[0], w["box"][0])
+            if ox < 0.5 * min(b[2] - b[0], w["box"][2] - w["box"][0]):
+                continue                                       # not at the same place
+            seen = WN.near_miss(c["readings"], w["core"])
+            if seen is not None and WN.ink_confirms(w["echoes"], c["staff"], b):     # 2.588 r3b: the letters stand there, by the staff's own ink
+                hits.setdefault(WN.fold(w["core"]), []).append((w, seen))
+        if len(hits) != 1:
+            continue                                           # none fits, or two different words fit: cannot tell (rule 8)
+        _group = next(iter(hits.values()))
+        _best = max((x[0]["core"] for x in _group), key=lambda t: sum(1 for x in _group if x[0]["core"] == t))   # the spelling most sibling staves print
+        w, seen = next(x for x in _group if x[0]["core"] == _best)
+        if any(t["staff"] == c["staff"] and min(b[2], t["box"][2]) - max(b[0], t["box"][0]) > 0 for t in taken):
+            continue                                           # a second window over the same printed word
+        taken.append(c)
+        if c["staff"] != mine or w["cell"] != ev.subject.cell:     # the bar is the sibling word's own bar: a wide window may start left of the barline
+            continue
+        out.append({"x_page": b[0], "box": b, "letters": [], "withheld": 0, "candidates_refused": [c["id"]], "text": w["core"], "reading": seen,
+                    "witness": {"row": w["row"], "staff": w["staff"], "box": w["box"], "text": w["text"]},
+                    "guess_candidates": [{"value": w["core"], "support": None}], "rule": "near_miss_of_a_sibling_word"})
     return out
 
 
@@ -1499,7 +1932,8 @@ def _unread_line_extras(ev: Evidence) -> Dict[str, Any]:
     checkable=Checkable.UNCHECKABLE,
     composed_from=(Q.DIRECTION_WORD,),
     scope=Kind.CELL,
-    wants=(Q.DIRECTION_WORD, Q.INSTRUMENT, Q.SYSTEM_STAFF_COUNT, Q.DYNAMIC_LETTER, Q.DYNAMIC_LETTER_NEIGHBOURS),
+    wants=(Q.DIRECTION_WORD, Q.INSTRUMENT, Q.SYSTEM_STAFF_COUNT, Q.DYNAMIC_LETTER, Q.DYNAMIC_LETTER_NEIGHBOURS,
+           Q.SLOT_INDEX, Q.CLEF, Q.GLYPH_BOX, Q.CELL_BOX),   # ROADMAP 2.602 r2 (CELL_BOX: a near-miss word never crosses its barline)       # ROADMAP 2.588 r2 (GLYPH_BOX: a window that holds a note); ROADMAP 2.530 (flag OMR_ONE_READER_OF_THE_PART): the staff's kind from its part (`_staff_family`)
     # ⚠️ The subjects are the cells `Q.DIRECTION_WORD` speaks about --
     # OBSERVATIONS AND ABSTENTIONS ALIKE, because `subjects_for` reads
     # `log.all_rows()`. That is what makes the reader-unavailable state
@@ -1678,6 +2112,26 @@ def _staff_family(ev: Evidence, subject) -> Optional[str]:
     return None
 
 
+#: `staff_family` kind -> the `instruments.Instrument.family` word `musical_terms.FAMILY_OF` speaks in.
+_PART_KIND_TO_FAMILY = {"strings": "string", "woodwind": "woodwind", "brass": "brass"}
+
+
+def _staff_family_by_part(ev: Evidence, subject) -> Optional[str]:
+    """ROADMAP 2.530 (`OMR_ONE_READER_OF_THE_PART`, off -> None, the old answer). A staff with no name of its own takes the KIND of the part it
+    continues (`staff_family.part_of`: its DECIDED slot's named staves, all one of strings / woodwind / brass). NEVER from position alone,
+    never where the part's named staves disagree, never percussion or an unknown kind; a staff's own name always wins (asked first, above)."""
+    from .. import staff_family as SF
+    if not SF.one_reader_enabled() or subject is None:
+        return None
+    part = SF.part_of(*SF.part_mates_from(
+        lambda s: ev.verdict(Q.INSTRUMENT, subject=s), lambda s: ev.verdict(Q.SLOT_INDEX, subject=s),
+        lambda d: ev.verdicts(Q.SLOT_INDEX, scope=Scope.SELF_AND_DESCENDANTS, subject=d),
+        lambda s: ev.verdict(Q.CLEF, subject=s), subject))
+    if part.get("source") != SF.SOURCE_SAME_PART:
+        return None
+    return _PART_KIND_TO_FAMILY.get(part.get("family"))
+
+
 def _held_back(ev: Evidence, word: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     """Why this word is not where its kind is printed, or None to keep it.
 
@@ -1693,7 +2147,7 @@ def _held_back(ev: Evidence, word: Dict[str, Any]) -> Optional[Dict[str, Any]]:
     if not groups:
         return None
     staff = ev.subject.at(Kind.STAFF)
-    family = _staff_family(ev, staff)
+    family = _staff_family(ev, staff) or _staff_family_by_part(ev, staff)      # ROADMAP 2.530: else its part
 
     allowed = None
     for group in groups:
@@ -1723,7 +2177,7 @@ def _held_back(ev: Evidence, word: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         return None
     below = Subject(Kind.STAFF, page=staff.page, system=staff.system,
                     staff=staff.staff + 1)
-    below_family = _staff_family(ev, below)
+    below_family = _staff_family(ev, below) or _staff_family_by_part(ev, below)
     if family is None or below_family is None:
         return None
     if below_family == "string" and family != "string":

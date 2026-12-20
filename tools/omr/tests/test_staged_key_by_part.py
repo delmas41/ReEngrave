@@ -332,6 +332,10 @@ class TestThePartsTranspositionTravels(unittest.TestCase):
         return log, R.staff(0, 3, 4)
 
     def test_a_label_on_system_0_judges_the_same_part_on_system_3(self):
+        with mock.patch.dict(os.environ, {"OMR_ONE_READER_OF_THE_PART": "0"}):   # the document check, 2.530 OFF
+            self._label_on_system_0_judges_the_same_part_on_system_3()
+
+    def _label_on_system_0_judges_the_same_part_on_system_3(self):
         log, last = self._movement()
         _run(log)
         v = log.verdict(Q.KEY_SIGNATURE, last)
@@ -342,6 +346,27 @@ class TestThePartsTranspositionTravels(unittest.TestCase):
         filled = log.verdict(Q.KEY_SIGNATURE, last)
         self.assertEqual(filled.value, -1)
         self.assertEqual(filled.reason, "key_from_document_majority")
+
+    def test_a_label_on_system_0_judges_the_same_part_on_system_3_one_reader_on(self):
+        """ROADMAP 2.530 (flag ON, the default): under 2.530 the unnamed staff takes its transposition from its part, so its own system
+        judges it first -- the refusal is `disagrees_with_system` and says how close it came in `system_tally`; after INFER the value and its
+        reason are the document arm's."""
+        with mock.patch.dict(os.environ, {"OMR_ONE_READER_OF_THE_PART": "1"}):
+            log, last = self._movement()
+            _run(log)
+            v = log.verdict(Q.KEY_SIGNATURE, last)
+            self.assertIs(v.outcome, Outcome.ABSTAINED)
+            self.assertEqual(v.reason, "disagrees_with_system")
+            tally = v.detail["system_tally"]
+            own = str(v.detail["concert_fifths"])
+            majority = max(tally, key=lambda k: tally[k])
+            self.assertNotEqual(majority, own)
+            self.assertIn(own, tally)
+            self.assertGreater(tally[majority], tally[own])
+            _infer(log)
+            filled = log.verdict(Q.KEY_SIGNATURE, last)
+            self.assertEqual(filled.value, -1)
+            self.assertEqual(filled.reason, "key_from_document_majority")
 
     def test_with_no_label_anywhere_the_PART_tier_judges_it_instead(self):
         """⚠️ And it reaches a different answer for a different reason: the

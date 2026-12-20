@@ -1,0 +1,11 @@
+slur  extra                  5  HIDDEN 5
+slur  not written            2  MARKED-ARC 2
+slur  not written (his tie stacked on it)   8  HIDDEN 1, MARKED-ARC 6, MARKED-OTHER 1
+slur  right                 55  
+slur  wrong notes            6  HIDDEN 2, MARKED-ARC 4
+tie   extra                  1  BLUE 1
+tie   note lost             11  MARKED-ARC 11
+tie   right (blue)          10  
+tie   right (plain)         93  
+tie   tie missing            4  HIDDEN 1, MARKED-ARC 3
+tie   wrong kind (slur)      2  HIDDEN 1, MARKED-ARC 1

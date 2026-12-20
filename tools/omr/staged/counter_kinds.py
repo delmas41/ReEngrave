@@ -94,7 +94,8 @@ _s("written", "everything the file holds, and a few tallies of how it got there 
    accidentals_printed_on_a_doubled_copy bars_held_out_sum notes_held_out_sum bars_held_out_sum_on_a_doubled_staff
    bars_held_out_unread_mark notes_held_out_unread_mark bars_held_out_unread_mark_on_a_doubled_staff two_voice_bars_held_out_by_unread_mark
    bars_with_a_possible_unread_mark parts divisions wedges tuplet_notes notes_in_partial_gaps
-   arc_across_systems_other_kind_span_replaced fermatas_duplicated_across_voices""",
+   arc_across_systems_other_kind_span_replaced fermatas_duplicated_across_voices voices_placed_by_x_bars slash_tremolos
+   slash_tremolos_on_a_doubled_copy string_chord_notes_reprinted""",
    ROUTE="page_arc_boxes_replaced old_tie_pairing_retired page_arc_boxes_shared_with_an_unwritten_run_kept "
          "tie_arcs_naming_an_already_named_pair slur_bound_same_two_notes_as_another_reading arc_across_systems_end_already_spanned",
    LOSS="bars_written_red",
@@ -107,12 +108,14 @@ _s("written", "everything the file holds, and a few tallies of how it got there 
    arcs_marked_for_an_unread_note two_voice_bars_refused_a_stream_has_no_written_note unread_mates_marked
    two_voice_bars_refused_event_straddles_two_streams two_voice_bars_not_placed_the_fuller_voice_does_not_come_to_the_bar
    two_voice_bars_not_placed_a_value_was_not_read tie_carry_undone_not_written bars_marked_clef_unread bars_marked_key_unread
-   rests_duplicated_across_voices""")
+   rests_duplicated_across_voices voices_placed_by_x_refused two_voice_bars_refused_a_stream_is_another_staffs_heads""")
 _s("guessed", "blue marks (GUESSED): the file carries them flagged; a guess may still be wrong", COUNT="notes rests dynamics total by_rule")
 _s("guess_guard_hits", "where a later step met a note already carrying a guess (2.412)", COUNT="hits log")
 _s("part_join", "which staff is which part, and what was relocated, reinstated or doubled at export",
    COUNT="unidentified_parts held_out_staves relocated_at_export unboxed_rests_placed divisi_at_export refusals_reinstated "
-         "marks_census join_decided join_used join_reason systems staves_per_system parts fragmented slots stranded condensed_doubling")
+         "marks_census join_decided join_used join_reason systems staves_per_system parts fragmented slots stranded condensed_doubling slash_tremolos")
+_s("slash_tremolo_balance", "tremolo slashes (2.458): bound to a note's stem -> written, held in a bar, or counted unwritten (a ledger split, not a loss count)",
+   COUNT="bound attached written held_in_a_bar balanced", UNSORTED="head_not_written same_head_as_another_stem")
 _s("marks_census", "marks by family: read, written, and where the rest went", COUNT="notehead accidental rest")
 _s("measure_numbering", "bar numbers the file carries", COUNT="systems document_bars scheme endings printed_bar_check")
 _s("tacet_padding", "silent bars padded so parts line up", COUNT="tacet_bar_total parts_tacet_somewhere bars_padded balanced spans",
@@ -132,7 +135,7 @@ _s("notes_not_written", "reasons a note or rest box did not reach the file, ONE 
    not_a_notehead:claimed_by:clef not_a_notehead:taller_than_a_head relocation_not_a_head_by_ink not_a_notehead:claimed_by:beam
    not_a_notehead:claimed_by:bracket not_a_notehead:tremolo_slash_crosses_stem not_a_notehead:is_an_arc_tail rest_duration_abstained
    rest_duration_narrowed not_a_notehead:claimed_by:dynamic relocation_inside_owner_view not_a_notehead:head_cut_piece
-   not_a_rest:rest_stroke_into_a_head relocation_on_another_mark not_a_notehead:stem_end_ink_disagrees not_a_notehead:wider_than_a_head
+   not_a_rest:rest_stroke_into_a_head relocation_on_another_mark not_a_notehead:stem_end_ink_disagrees not_a_notehead:wider_than_a_head cell_past_the_last_bar
    not_a_rest:rest_overlaps_a_notehead not_a_notehead:is_a_rest_shape not_a_notehead:stem_end_ink_claimed
    not_a_rest:rest_touches_two_staff_lines not_a_notehead:claimed_by:articulation not_a_rest:rest_is_a_slashed_stem duration_abstained
    ink_is_a_whole_rest chord_value_undecided not_a_notehead:on_a_read_meter not_a_notehead:claimed_by:dot
@@ -157,6 +160,8 @@ _s("partial_bars", "bars written with an unread gap (PARTIAL_BARS): the read par
 _s("dropped_head_marks", "spots marked where a head was dropped", COUNT="flag mode filed bars bars_marked spots_marked list")
 _s("bars_written_red", "bars written red: the durations do not add up, a cleanup action each (2.435 sampled what makes a bar red)",
    COUNT="flag color noteheads_and_rests read guessed two_voice bars_list", LOSS="bars")
+_s("red_bar_reasons", "every unread / red / partial bar with the reason it was FIRST lost (2.464; a counter over the three bar lists, writes nothing)",
+   COUNT="unread red partial")
 _s("possibly_unread_mark", "bars with a possible unread mark", UNSORTED="bars holds_out of_bars_with_events marked")
 _s("bars_held_out_sum", "bars held out because the bar sum fails", UNSORTED="bars bars_on_a_doubled_staff of_bars_with_events "
    "bars_with_events_without_a_meter bars_judged_by_a_carried_meter fraction noteheads_and_rests held held_doubled_staff_copies")
@@ -192,8 +197,8 @@ _s("articulations_not_written_total", "sum of articulations_not_written", UNSORT
 _s("articulation_balance", "articulation marks in the log -> written + not written", COUNT="marks_in_log written balanced",
    UNSORTED="not_written")
 _s("dot_role_not_placed", "dots (augmentation and staccato) the file did not place, by the fate of the dot's ROLE verdict",
-   ROUTE="augmentation_decided_but_unattached",
-   UNSORTED="abstained_ink_owned_by_another_mark abstained_dot_role_ambiguous abstained_on_a_barline abstained_on_a_stroke "
+   ROUTE="augmentation_decided_but_unattached augmentation_same_dot_carried_by_its_other_box",
+   UNSORTED="augmentation_head_not_written augmentation_note_already_dotted augmentation_unattached abstained_ink_owned_by_another_mark abstained_dot_role_ambiguous abstained_on_a_barline abstained_on_a_stroke "
             "staccato_owning_notehead_not_written abstained_no_notehead_or_rest_in_cell abstained_wedge_points_away "
             "abstained_wedge_without_a_head bar_does_not_add_up")
 _s("dot_role_not_placed_total", "sum of dot_role_not_placed: includes augmentation_decided_but_unattached, so it is NOT a count of "
@@ -242,7 +247,20 @@ NOTES: Dict[Tuple[str, str], Tuple[str, str]] = {
         "LEDGER, not the file. 2.127 (Brahms 1,108): 555 name a ghost head another staff owns (the real head carries the dot in 385), 377 are "
         "the SAME dot a head already carries from its own cell, 149 name a head whose duration is narrowed, 16 real-or-flag-curl, 11 other. "
         "2.437 (Brahms 1,260): 635 foreign ghost heads whose real head IS dotted, 547 heads another staff owns (533 of those owners dotted), "
-        "38 duplicate/superseded rows; ~30 real. Third time it misled a lane (2.127, 2.234, 2.435). Size dotted notes from the written file."),
+        "38 duplicate/superseded rows; ~30 real. Third time it misled a lane (2.127, 2.234, 2.435). Size dotted notes from the written file. "
+        "2.452 (main 231fb5892, Brahms 1,260 reproduced): SPLIT by the export into the four names below; a 40-row seeded print look found 0 of 40 "
+        "a dotted note written plain (38 the other box of a dot whose note IS dotted, 1 dot carried by another row, 1 a flag tip)."),
+    ("dot_role_not_placed", "augmentation_same_dot_carried_by_its_other_box"): (
+        "print: lane-2.452 (ours, 40 seeded Brahms rows, crops out/print/2452/seed40)",
+        "The same printed dot (one page mark, or one stroke of the cell) is attached through its other box: NOT a loss. Brahms 1,184 of 1,260."),
+    ("dot_role_not_placed", "augmentation_note_already_dotted"): (
+        "print: lane-2.452 (ours)", "The note this dot names is written dotted through another dot row: NOT a loss. Brahms ~25."),
+    ("dot_role_not_placed", "augmentation_head_not_written"): (
+        "print: lane-2.452 (ours, Brahms p0-8)", "The note the dot names was not written (a ghost copy another staff owns, or a head the file lost): a head question "
+        "first; a dot loss only where the written note beside the dot is plain. Brahms 35."),
+    ("dot_role_not_placed", "augmentation_unattached"): (
+        "print: lane-2.452 (ours, Brahms p0-8: 9 rows)", "Nothing carries it: p0-8 5 of 9 an eighth's flag tip (file right), 1 inside a rest, 2 real dots whose "
+        "note is written dotted, 1 pair whose head is not written. Brahms ~16."),
     ("dot_role_not_placed", "abstained_dot_role_ambiguous"): (
         "findings: benchmarks/omr-aug-dots-2026-10/FINDINGS.md; benchmarks/acceptance/FINDINGS.md ranking row 5 (2.234)",
         "An abstention, not a decision (2.234 counted it as decided). 2.127: of 596 Brahms dots ~65 sit beside a decided-plain head (the real "
@@ -301,9 +319,15 @@ REASON_NOTES: Dict[str, Tuple[str, str]] = {
     "beams_ambiguous": ("findings: lane-2.427 benchmarks/beams-on-the-page-2026-12/FINDINGS.md",
                         "a duration verdict filed for ANY box that reaches the duration decider (clef, letter, slash included): of the 125 boxes sampled, 69 were already refused as "
                         "notes (a label, not a loss); of the rest ~20 are not notes; over four pages about a quarter are real notes, a third of those unbeamed quarters."),
-    "augmentation_decided_but_unattached": ("findings: omr-aug-dots-2026-10 + lane-2.437", "a ledger count; ~30 real of 1,260 (see NOTES)."),
+    "augmentation_decided_but_unattached": ("findings: omr-aug-dots-2026-10 + lane-2.437; print: lane-2.452",
+                                            "a ledger count; 0 of 40 seeded Brahms rows a dotted note written plain (2.452 split it into four names; see NOTES)."),
     "too_narrow": ("findings: lane-2.435", "19/20 Brahms sampled are not notes."),
 }
+
+
+# ROADMAP 2.452: counters a lane renamed or split AFTER the last night export, so no night report holds them yet. The registry test
+# accepts these as known until a night export carries them (then the entry is deleted); the old name stays labelled until then.
+AWAITING_NIGHT: Dict[Tuple[str, str], str] = {}
 
 
 # ---------------------------------------------------------------- the lookup

@@ -36,6 +36,7 @@ machine-readable form.
   solo marking is printed. OUR READING (not his words): "solo marking" covers "1.", "2.", "Solo"; no engraving
   manual was reached, the Brahms print agrees where it can be checked (horns bars 91/93, one stem and two
   ties; `benchmarks/voice-line-of-time-2026-11/FINDINGS.md`).
+- **Players sharing one staff: one line is unison unless a "1." is printed; two voices are the players divided, upper and lower; back to one line is unison again** (Sean, 2026-12-16, SCOPE: general, any staff of more than one player; unprompted, on lane 2.569's finding): *"If there is a single line and multiple players and somewhere on the staff, it has an A1 or a number one than it is a single player, otherwise all of the instrumentalist play the single line in unison where breaks into two voices those instrumentalist automatically divide up one takes a lower line and the other takes the higher line and when it goes back to a single line, it is implied unison unless there is an A1 or a 1."* NEVER: never read a single line as one player alone without a printed marking; never fold two printed voices into one line. THE MARKINGS, his words the same day when told our reading: *"It can be \"a1\" solo or soli"* -- so "a 1" / "a1", "Solo", "Soli", and "a number one" ("1."). OUR READING (not his words): "I." as the roman form, and "2." / "II." for the second player alone; the marking may stand anywhere on the staff before the passage; how long it holds was not said. No reader of these markings is built. ROADMAP 2.572.
 - **Notes on one stem, on a staff shared by two players: one note each -- unless the instrument can play
   several notes at once** (Sean, 2026-11-19, SCOPE: general). Shown Brahms bassoons bar 80 (two dotted notes
   on one stem, two ties): *"One note each"*. Then: *The exception to the chords going to different players would be if the instrument is able to play multiple notes at one time. None of the woodwinds can, but the strings obviously can play double stops and triple stops and quadruple stops.*
@@ -45,6 +46,8 @@ machine-readable form.
 - **Timpani, harp and piano are one player per staff** (Sean, 2026-11-19, SCOPE: general): *Timpani is one player as long as it is on one staff. Harp and piano are only one player per staff.*
   NEVER: never two players read from one timpani, harp or piano staff. OUR READING: no unison copy and no
   sharing-out there; two stems at one place are one player's two lines.
+- **A rest rectangle above a line is a half rest; below a line it is a whole rest** (Sean, 2026-12-15: *"If the rectangle is above a line, it's a half. If it's below a line, then it's a whole."*; SCOPE: general). Whichever line it is: the side of the line decides, never which line, never the detector's class (the two are the same rectangle). Never a rest from a tie's or slur's ink (his tile 1, same day).
+- **In a bar with two voices a half rest moves to another line and is still a half rest; each voice adds up on its own** (Sean, 2026-12-15, on five boxed Mozart rests, `2531-sheets/answers.json`: *"Tile 2 is a half note rest. It's above the line."* ... *"All of those are because there's multiple voices in those measures, and the lower voice adds up and the top voice adds up separately."*; SCOPE: his five Mozart (Barenreiter) tiles; the general wording is OURS). For the reader: which line a rest block stands on does not say its kind; a block sitting on top of a line is a half rest, one hanging under a line a whole rest (2.531's edge rule, OURS, confirmed on those five). Never: a bar's sum taken across both voices to decide the kind.
 - **Two silent voices on one staff share ONE whole rest** (Sean, 2026-11-17, SCOPE: general). His words, given
   to replace our vaguer wording: *"When two voices on the same staff both have a full measure of silence, it is
   standard to simplify to a single whole rest centered in the measure. Keeping two stacked whole rests in an
@@ -115,6 +118,7 @@ machine-readable form.
   carries no stem of its own.
 - **An augmentation dot always stands in a SPACE, never on a line** (Sean, 2026-10-14: *"Always in a space"*; scope: general engraving; ROADMAP 2.128): in its note's own space; after a note on a line, in the space **above** by default, and **below** for the lower (stems-down) voice of two on one staff or the lower note of a second in a chord (Sean, same day, *"Yes"* to the researched rule; PROVISIONAL for 19th-c. German plates -- Brahms p.0 labels: 41 above, 15 apparent "below" are the lower chord partner's above-dot, 4 are a lower voice, 0 contradictions). Registry: `docs/engraving-conventions.md`.
 - **A double dot is two dots side by side on one line; dots stacked one above the other belong to two notes of a chord** (Sean, 2026-12-08: *"Yes that is the convention"*; asked: "Is a double dot always two dots side by side, with stacked dots belonging to two chord notes?"; scope: general engraving; ROADMAP 2.406).
+- **A dot stands close beside its note, a little more than half a notehead's width at most -- and further where there are several dots** (Sean, 2026-12-17: *"not sure about distance. Maybe a bit more but not much. When there are multiple dots they can go further"*; asked: "can a real dot stand more than about half a notehead's width from its note, for example pushed right by a flag or by the other head of a second?"; scope: general engraving, given as NOT SURE; ROADMAP 2.598). OURS: distance may only NARROW a dot (raise doubt), never decide or refuse one alone; "multiple dots" is read by us as the second dot of a double dot and the dots of a chord set in one column -- not put back to him. Measured on the dots he has judged, from ink: real dots 0.07-0.42 head widths from the head's edge (`benchmarks/dot-belongs-to-its-note-2598-2026-12/FINDINGS.md`).
 - **A tremolo slash is never oval: always a thick diagonal line** (Sean, 2026-10-15: *"They are never oval shaped - always thick diagonal lines"*; scope: general engraving; ROADMAP 2.137). **Its ends are square-cut, a head's are round** (Sean, 2026-10-27: *"The slash is octogonal and the notehead is oval. Both at a slant. The slash is a thick line without rounded edges."*; scope: general engraving; ROADMAP 2.214): slant and length do not separate them, the corners do. It crosses one stem and joins no other note (2.49, 2.71), so a box over one is never a notehead, and a slash never changes the written value.
 - **A grace note never counts in the bar sum, and is significantly smaller than a regular note** (Sean, 2026-10-16: *"Grace Notes never take up math in the measure. They are significantly smaller by proportion to the regular note size. Som have a little slash through them but nit always."*; scope: general engraving; ROADMAP 2.156). **CORRECTION 2026-10-16 (Sean):** the slash being optional was his guess, not a confirmed fact (*"I am not sure the slash is optional… I was guessing. I don't know about notes after a trill. Your research would be the most reliable info we have."*) -- what a slash (or its absence) means, and where notes after a trill belong, rest on the 2.156 research (`benchmarks/omr-grace-notes-2026-10/RESEARCH.md`), each rule CONVENTION ASSUMED / NOT CONFIRMED until the sources and the print check it; no rule may yet treat a missing slash as evidence either way.
 - **A dot may touch a flag but not mostly overlap it** (Sean, 2026-10-09;
@@ -158,8 +162,13 @@ machine-readable form.
   note only with a small head, otherwise it is a full-size note whose beam
   passes close to it in a beamed group (stems shorten toward the beam).
 - **On a WOODWIND or BRASS staff every note on one stem shares one written value; on a STRING staff it need not** (Sean, 2026-11-21, SCOPE: woodwinds and brass for the rule, strings for the exception; ROADMAP 2.78, 2.306). Shown two chords in context -- Brahms second violins about bar 94 (*"two dotted quarters, and at the bottom there is a quarter note that's not dotted"*) and Beethoven 5 first violins bar 21 (*"three quarter notes with a half note on top"*): *Both of those examples are string section parts, which allow for a lot more flexibility because the section can be divided up or individual players can play double stops or triple stops and then keep certain notes going. So whereas the rule is definitely true before for brass and woodwinds, it doesn't work for strings.*
-  OUR READING (not his words): on a string staff, notes printed together with different lengths are written sounding together, each with its own length -- never forced to one value, never one after another; on a woodwind or brass staff a disagreement among the notes of one stem is a misread (held and marked; his 2026-10-09 "yes, one stem one value, no exceptions" answered mostly wind tiles and stands there). The reader must KNOW the staff is strings (staff identity) before it writes mixed lengths; where the instrument is unknown the chord is held and marked. Timpani, harp and keyboard were not asked.
-  NEVER: never share one value across a string chord whose notes are printed with different lengths; never write mixed lengths on one stem for a wind or brass staff. A whole note never has a stem (2.78).
+  **READ vs WRITE (Sean, 2026-12-12, SCOPE: string staves for the reprint, every other staff for voices; ROADMAP 2.447, 2.449).** After his own research (Gould: different lengths on one stem is an old engraving shortcut, no longer advised; modern Urtext editions split it into voices), asked how a string chord with mixed lengths should be written: *"If I am a violinist, it would make more sense for me to read that as a quadruple stop and have it the same length of a half note implying that the earlier notes are obviously shorter and can't be sustained... What is there and just re-printing that but only allowing that for the string instruments, the rest should all be split into multiple voices."* Then *"Yes"* to the manager's restatement:
+  - READ: every note is recorded exactly as printed (head fill, dot, its own length); nothing is forced to share a value at reading.
+  - WRITE, STRING staff: reprinted as printed -- ONE chord on one stem, lasting its longest printed note (a double/triple/quadruple stop); the shorter notes keep their printed look (a black notehead on the chord's longer value, no dot where none is printed), never written as a second voice.
+  - WRITE, every OTHER staff (woodwind, brass, and any staff not known to be strings): notes of different lengths printed together are separate voices, each with its own length and its own rests.
+  - **WOODWIND and BRASS: any notes printed together are different voices, whether they share one stem or stand on two** (Sean, 2026-12-14, SCOPE: woodwind and brass staves, general; strings excepted). Shown Brahms p1 bar 9 (Flute, Oboe, Clarinet: a two-note chord on one stem, then rests for one player) -- *"Woodwinds and brass can only play one note at a time. So whenever there are multiple notes, it has to be a different voice. That is not the case for strings, as you noted. You can proceed that way."* So a wind or brass chord is never written as one player's chord: each note is its own voice with its own rests, equal lengths included (this widens the line above, which spoke only of different lengths). OURS, not put back to him: upper note first voice, lower second; three notes, three voices; a staff whose instrument is NOT known is not touched by this rule (it stays as the line above writes it). NEVER on a string staff; never invent a rest to fill a voice (a voice that does not fill its bar leaves the bar marked). ROADMAP 2.519.
+  The instrument must be KNOWN (staff identity) before the string reprint is used; where it is unknown the chord is held and marked (unchanged). Timpani, harp and keyboard were not asked.
+  NEVER: never change a note's printed length in the READING to match its stem-mates on a string staff; never write mixed lengths on one stem for a wind or brass staff (they become voices); never invent a rest in the string reprint. A whole note never has a stem (2.78).
 - **A note is an eighth (or shorter) ONLY on positive evidence on the page**
   -- a flag or a beam read on its stem, or a value shared from its stem
   (Sean, 2026-10-12: *"only when we see evidence of an eigth should it be
@@ -177,14 +186,17 @@ machine-readable form.
   from the arithmetic, and a bar that would only add up under an unmarked
   tuplet gives no confirmation (Sean, 2026-10-13).
 - **Arcs and hairpins are READ PAGE-WIDE** (Sean, 2026-10-30: *"the actual symbols reach past cell and should be read page wide."*; scope: general): a slur, tie or hairpin runs past its bar and its staff's padded crop, so the page-wide pass reads and claims each one whole; a detector box in a cell is only a witness to it, never the mark (ROADMAP 2.240; plan-2026-10-28-page-claim-order §10).
+- **A hairpin printed across a barline is ONE hairpin** (Sean, 2026-12-18, shown Brahms p1 bars 17-19 Flute and Bassoon and asked whether each hairpin that crosses a barline is one hairpin, not two: *"That should just be 1 hairpin each."*; scope: general -- ours, one level up from the tiles): it begins in the bar where its ink begins and continues into the next bar; it is never a second hairpin in the bar it runs into. In the bar truth the continuing bar carries `hairpin-<kind>-cont` and `hairpin-stop`, never a bare second `hairpin-<kind>` (ROADMAP 2.589, 2.448).
 - **An arc ends at the notes standing where its ink ends** (reworded 2026-11-15, ROADMAP 2.310; scope: general, both plates).
   - CONVENTION (Sean, 2026-11-15, "Perfect" to this sentence; it joins his 2026-11-05 *"Often arcs stop short. Closest note works"* and his 2026-11-13 *"if there are any notes in a chord at the same point where an arc ends then that is where it should end"*): an arc ends at the notes standing where its ink ends, on the staff it sits over. It often stops a little short of them; then it belongs to the closest of those notes.
   - NEVER: it never reaches past a nearer note to a farther one, and never to a note on another staff. Where two notes are about equally close, we don't choose (abstain, counted).
   - EVIDENCE (beside the rule, not in it): our earlier wording "binds to the CLOSEST note ... no fixed reach cut-off" once bound a head 83 staff spaces away (`page_arc_bind.py`); every reach number in the binder is a measurement on Litolff and Brahms, never the rule; 2.305 r1 tile 5 (an arc written between two notes with no arc between them) is the judged "never" case.
   - An arc running off one system joins the piece that picks up on the next (Sean, 2026-11-05: *"Anything that needs to be done to connect arc separated by systems is fine"*; ROADMAP 2.271; see "An arc across a system break is ONE arc in two pieces" below).
 - An arc is drawn OVER its notes, a hairpin BETWEEN them. A tie's two heads
-  are at one staff position (empty interval 0.168 vs 0.435 spaces,
-  `benchmarks/omr-arc-grammar-2026-09/FINDINGS.md`). Of two stacked arcs
+  are at one staff position. Our measurement (September 2026, `benchmarks/omr-arc-grammar-2026-09/FINDINGS.md`, Brahms and the first Litolff pages) found an empty interval between one position
+  (<= 0.168 sp) and two (>= 0.435 sp); SCOPE: not general -- on Litolff pp 2-3, 25 arc ends sit inside it (0.08-0.42 sp, scan tilt). Where both
+  ends read to the SAME step, 8 of 8 are ties in Sean's bar truth, so equal steps under 0.435 sp are one note (ROADMAP 2.460); where the steps
+  differ by one (7 ties and 6 slurs in truth) position cannot tell them and the arc stays unread. Of two stacked arcs
   the one NEARER the noteheads is the tie (ROADMAP 2.75). *"There is never a
   tie between 2 notes on the same beat"* (Sean, 2026-10-02; scope: general):
   a tie's heads are at different onsets.
@@ -193,10 +205,15 @@ machine-readable form.
   staff on the next system (or the next page). Its ends are the last note under the first piece and the first
   note under the second; both on the same pitch = a tie, otherwise a slur. Staves are matched by instrument,
   never by staff index (ROADMAP 2.305 r4).
+- **A tie and a slur very often stand together** (Sean, 2026-12-17, told that our reading allows one arc per place and loses a tie nested inside a slur and the second tie of a tied chord: *"whatever the rule is, it's not allowing the two arcs to encompass the same space is a big find because it is very common for there to be ties and slurs together"*; scope: general). OURS, one level up and not yet put back to him as a sentence: one note may carry a tie AND a slur, and each note of a tied chord its own tie; no reader may allow only one arc at a place or one arc per note (ROADMAP 2.595). Which of two stacked arcs is the tie is the line above: the nearer.
 - **A tie joins exactly TWO ADJACENT notes of the SAME pitch; anything else is a slur** (Sean, 2026-10-29: *"a tie only ever happens between 2 adjacent notes of the same pitch. Different pitch or spanning multiple notes is always slur. When there are multiple arcs the tie is always closer to the staff than the slur."*; scope: general engraving). So the arc KIND follows from its two end heads once they are read: same pitch and adjacent -> tie; different pitch, or more than two notes under it -> slur. The detector's tie/slur class is a prior, never the decision. **Same pitch is read from POSITION** (Sean, 2026-11-03: *"Tiles 2,3 and 9 are clearly ties going from the same note to the same note. No way that can be confused as a slur"*; scope: general): two end heads at the same staff position on one staff, measured locally at each head, are the same note whether or not a ledger count (absolute pitch) was read; an unread pitch is doubt only where the two positions differ, never evidence of a different pitch.
 - **A tie carries its accidental across the barline** (Sean, 2026-10-30: *"A tie carries an accidental even across a bar line."*; scope: general): the tied-to note keeps the start note's pitch, printed accidental or not; an unprinted accidental at the stop of a tie is not a pitch change (ROADMAP 2.223; `tie_spelling_differs` must not refuse it).
 - **An arc between the same notes is a tie** (Sean, 2026-11-24: *"That is definitely a tie. Those are the same notes. The rule should be as simple as the same notes. And if the tie carries over to the next measure, there may or may not be an accidental but if there is not one, it is implied."*; scope: general): a printed accidental on the tied-to note is a restatement, never a reason to call the arc a slur; never a tie between notes of different pitch. Our reading, ROADMAP 2.344 round 2 (ours, not put to Sean): "the same notes" means the same SOUNDING pitch -- a stop that prints none after a start that prints one is the same note (the tie carries it, above); a stop that prints one the start does not is a courtesy and a tie where the start already sounds it (the key, or an accidental earlier in its bar) and a slur where it changes the pitch (E-flat under a 3-flat key, then a printed natural); an accidental or a key nobody read decides nothing and the arc is marked "arc: tie or slur unread".
+- **In a bar of two voices, a tie or slur bends AWAY from the middle: the upper voice's arcs go up, the lower voice's down** (Sean, 2026-12-12, asked of two Litolff arcs -- p4 top staff, two half notes on one ledger note; p16, two black notes at one height, stems up, each arc ending at the second note's stem -- "tie or slur?": *"Those are both ties and the reason their ties is above connecting where the stems are is because there's multiple voices in that measure and so when there's multiple voices, the tie arc arcs away from the middle the top voice arcs up and the bottom voice arcs down. That sounds like it could be a confusing rule for other cases definitely worth fixing."*; scope: general; ROADMAP 2.460, 2.465). So an upper voice's tie can sit above its stems and END AT THE STEM TIP, not beside the head: it still joins the two heads of that stem's voice, and is still a tie when they are the same note. Never read an arc's end at a stem tip as a slur for that reason alone.
+- **Which side an arc is drawn on never decides tie or slur** (Sean, 2026-12-12, after the two-voice ruling above: *"The rule that ties are note side and slurs are stem side is way too simple and strict. There are plenty of instances like multiple voices or range where the slur and tie might be on the same side or on a side that they don't normally go on"*; scope: general; ROADMAP 2.465). Ties and slurs may stand on the head side or the stem side, above or below, for voices or for range. The kind follows from the notes the arc joins (two adjacent notes of the same pitch = a tie, anything else a slur), never from its side, and an end binds to the note whose head OR stem ink it reaches (2.338). Our 2.338 wording "a tie sits beside the ONE head it ties" is too strict where it decides kind or refuses an end.
+- **A slur that stops short of its note points at it: continue the curve at the angle it ends at, and it runs into the note it reaches** (Sean, 2026-12-19, asked of one boxed slur at Litolff p4 Cello bars 88-89, "does it end on the first note of bar 89 or the second, and what on the page tells you": *"The slur is meant to reach the second quarter. One way to help determine that is to create an imaginary extension of the slur, continuing the angle that it's at, and it will run into the correct note. So even though it stops short of the note, if it were to continue, it would run into the note that it's supposed to connect to."*; SCOPE: a slur's end where its ink stops short of any note; general as far as we know, one plate asked). OURS: "one way to help" -- a witness read from the slur's own ink, not a rule that decides alone; its never is not his yet; not built (ROADMAP 2.595 leftovers, loss ledger). **He trusts it** (Sean, 2026-12-20, asked "is there any place where continuing the slur's curve would point at the wrong note?", choices no, trust it / yes, I'll explain: *"No, trust it"*; and the same day, restating the rule: *"a continuation of the curve of the slur would run into the note that it belongs to"*). OURS: so where the continued curve lands on a note his truth does not give, the fault is looked for first in our following of the slur's ink (the stroke not followed tip to tip, a straight line where the curve turns, another arc's ink) and only then put to him as a case; it is the CURVE that is continued, never a straight line off its tip; and it is a different rule from ours "the end takes the note its tip stands over" (`OMR_ARC_END_WHERE_ITS_INK_ENDS`, failed, OFF). Not built; Probe AI (ledger FINDINGS) is its first fair count.
 - **A natural sign is read by its shape: two staggered stems with the box between** (Sean, 2026-11-04, on the 12 2.263 tiles, all natural: *"Those all seem pretty clearly readable to me."*; scope: the natural sign in the engraved font of both acceptance plates, Brahms and Litolff; a cut-off on the stagger margin is a measurement on these two plates and may only NARROW elsewhere until a second publisher confirms it). A natural the family reader reads from its own stems (`accidental_family`, ROADMAP 2.263b) may be written READ; flats and sharps are not covered by this ruling.
+- **A natural is a squared box with ink standing up on its left and hanging down on its right; its window may be filled; it is never rounded like a notehead** (Sean, 2026-12-17, after lane 2.599 found 33 naturals on the Litolff truth pages printed filled-in solid and read by no reader, and after naming one of them on a tile (*"a Nat"*): *"We should have. Rule that some sort of rectangular box with an ink on the left side above and the right side below is a natural sign. It is not rounded like a notehead and may or may not have the hollow window due to vas ink."*; scope: the natural sign, general -- his words name no publisher). OURS: "vas ink" is his dictation for the ink having filled the window in (bad or heavy ink). OURS, the boundary it names: a natural and a notehead can both be a solid black blob of about a head's size, so the test between them is SHAPE -- squared and upright with a stub up at the left and a tail down at the right (a natural), against rounded, an oval lying on its side (a notehead). It extends the line above (two staggered stems with the box between): the box is still there, open or filled. What it does not say: the sizes (ours, taken from the page's own naturals; a cut-off fitted on Litolff only NARROWS until another publisher confirms it), and nothing about flats or sharps. A natural read this way from a filled-in block is written GUESSED (blue) until Sean's tiles or a second publisher say otherwise (ours). ROADMAP 2.599.
 - **An accidental stands in the same bar as its note** (Sean, 2026-11-25, answering "does a sharp, flat or natural ever stand before a barline for the first note of the next bar, or is it always in the same bar as its note?": *"Always same bar"*; scope: general, an accidental printed for a note -- key and cancelling accidentals belong to the signature, below). A barline between a mark and the note it would alter means the mark is not that note's accidental; never an accidental taken from the other side of a barline (ROADMAP 2.352).
 - **One head with two stems is one written value** (Sean, 2026-11-29, SCOPE: general; said of the unison
   eighths on the quarter-or-eighth sheet `out/print/tip-ink-2/`). His words: *"In the previous sheet - Some of those unison 8ths have the top stems going really high off the page. If one direction of the stem is visible and readable, there is only one written unison note and another stem goes up in a different direction they will match in duration."*
@@ -241,6 +258,61 @@ machine-readable form.
   A dynamic on a note anchors to it; between notes, to the NEXT one. Any other
   mark between two staves with nothing more specific to decide it belongs to
   the staff BELOW (2026-10-11, *"Yes, it's a convention"*).
+  **An expression word between two staves is NOT always the upper staff's** (Sean, 2026-12-19, shown five
+  `pesante` in the gap between two staves on Brahms p4 and asked whether each belongs to the staff above or below:
+  *"1-3 look like they belong to staff below them. 4-5 look like they are underneath their staff."* SCOPE: those
+  five places, Breitkopf; this narrows "expression and dynamic words keep the upper staff" above -- it is not a rule
+  that decides alone). OURS, not confirmed, to be put back to him in his words before it is a fact: the word belongs
+  to the staff it is printed AGAINST -- 1-3 stand just over the lower staff's notes, far from the staff above (which
+  rests in tile 1); 4-5 hang directly under their staff beside its `più f`. Until confirmed, a reader that cannot
+  tell which staff the word is printed against writes it marked, never plain on the upper staff by rule (ROADMAP 2.602).
+  **Where they are not crowded, a word between two staves generally belongs to the staff it is closest to** (Sean,
+  2026-12-19, told our reading of his five `pesante` answers -- "the word belongs to the staff it is printed against" --
+  *"When they are not crowded they generally will belong to the staff they are closest to? Maybe?"*; SCOPE: general, but
+  HIS OWN HEDGE STANDS -- "generally", "Maybe?": a prior that may NARROW or order two candidates, never decide plain
+  alone; where the gap is crowded nothing is ruled). OURS: "closest" is measured ink to ink, the word's own ink against
+  each staff's lines, locally; "crowded" is not defined yet and must be before a rule uses it (ROADMAP 2.602).
+  **A dynamic is under its staff, unless the bar holds more than one voice**
+  (Sean, 2026-12-15, shown Brahms p1 Flutes bar 13 in print -- two flutes on
+  one staff, a `p` above the upper flute's high D-flat -- and asked *"Is that
+  `p` the flutes' dynamic in this bar?"*: *"That is a p. Dynamics always are
+  under the staff unless there are multiple voices in the measure - then
+  there is more freedom around that rule"*; SCOPE: general, instrumental
+  staves). This narrows "dynamic words keep the upper staff" above: it holds
+  wherever the bar has ONE voice. OURS, one level up, not put to him: where a
+  staff's bar holds two voices, a dynamic printed ABOVE that staff may be its
+  upper voice's; in the gap between two staves, a dynamic is the upper
+  staff's when the lower staff's bar has one voice, and where the lower
+  staff's bar has two voices BOTH readings fit -- that is a boundary, to be
+  narrowed and marked, never decided by distance. BUILT ALREADY for the gap
+  (ROADMAP 2.68, 2026-10-09, *"It sits below the staff it belongs to"*; counted
+  again by 2.558 on 2026-12-16: STAGED `adjudicate_dynamic` writes all 239 gap
+  dynamics on the saved pages on the staff they are printed under, by position,
+  never by distance). NOT built: the two-voice boundary. OPEN, not put to him:
+  a dynamic under a staff that RESTS in that bar while the staff below plays
+  (3 on those pages; written on the resting staff today).
+  **Dynamics are printed up and down a system at one place** (Sean, 2026-12-16, on reading the manager's list
+  of dynamics and words still lost on his pages -- `sf` written `f`, a printed `p` or `cresc.` not written on
+  some staves of a bar where others have it: *"oftentimes there will be different dynamics for different parts.
+  But what is most common is that dynamic markings are written up and down a system on different staffs. And
+  even if they're slightly different, they're generally in the same place. So we should have a part of the
+  reader that once it identifies a few dynamics like crescendo words or letters like P or F, that it takes a
+  closer look in those same bars throughout the rest of the system."*; SCOPE: general, dynamic letters and
+  dynamic words such as `cresc.`, the staves of one system). OURS, one level up, not put to him: the staves
+  that have a dynamic say WHERE to look on the others, never WHAT is printed there (his own words: the parts
+  may differ); a dynamic is written on a staff only from ink read on that staff; a staff where the closer look
+  reads nothing gets nothing, and no mark for it. A sibling staff's READ word naming an UNREAD text line at the
+  same place is already built, GUESSED (2.303 part 1, `OMR_UNREAD_WORD_SIBLING`). NOT built: the closer look
+  for dynamic letters and for words never boxed (ROADMAP 2.587, 2.588).
+  **Words are printed up and down a system at one place, too** (Sean, 2026-12-18, shown the sheet
+  `out/print/2588-r3/same_word_up_and_down_the_system.png` and asked *"May the closer look across a system be used
+  for words like arco and espr., not only dynamics?"*: *"yes any word"*; SCOPE: general, any playing word, the staves
+  of one system -- it widens the fact above from dynamic letters and dynamic words). OURS, unchanged from above: the
+  staves that have the word say WHERE to look on the others, never WHAT is printed there; a word is written on a staff
+  only from ink read on that staff. The fact below still binds it: pizz. and arco name only a STRING staff. Built and ON
+  for dynamic words (2.588 round 3, `OMR_WORD_INK_ECHO`); ON for any playing word since 2026-12-18 (2.588 round 4,
+  `OMR_WORD_INK_ECHO_ALL_WORDS`).
+  **pizz. and arco name only a STRING staff** (Sean, 2026-12-12, Brahms p1 tile 34, asked whether a "pizz." printed between the timpani and violin I staves belongs to the violins or the timpani: *"Pizz can only belong to strings - never a timp. Those markings were being written above the staff they correspond to."*; scope: general; ROADMAP 2.448). It confirms the rule above for pizz./arco: printed above the staff it governs, so in the gap it is the LOWER staff's -- and never a wind, brass or timpani staff's, whichever is nearer.
 
 ## 2. Header: clef, key, meter
 
@@ -279,6 +351,11 @@ machine-readable form.
   carry is WEIGHED by the bars, not gated.
 - Sean's middle-line convention is strong and where it looks wrong it is
   measuring the grid.
+- **A clef nobody saw is a guess** (Sean 2026-12-13: *"Clef blue from instrument name"*, answering whether a
+  clef taken only from the instrument's name should be written blue instead of plain; found on Novello, where
+  the bassoon and trombone lines print C clefs and the name alone said bass). The instrument's usual clef is a
+  prior, never a reading: written, flagged blue, and it stays a guess wherever it is carried. SCOPE: general.
+  Ours, not yet put to him: the same for a clef resting only on a key-signature fit (ROADMAP 2.481).
 - **A page truth is not an encoding truth**: a clef prints per system and is
   declared once; MusicXML writes a slur at each end; Verovio draws one
   accidental per `<alter>`. Do not divide one by the other.
@@ -386,6 +463,8 @@ machine-readable form.
   a hollow head whose one hole and own ink centre stand at another position than its box centre is placed at the hole, scope: in-staff heads, hollow classes,
   Litolff + Brahms; the 2026-10-01 line stands for every head the hole read refuses, and outside the staff the ledger lines alone place a head). Stale until the
   2.260e M6a commit: this line said the hole was never used. A reader that re-centres a head on any other ink needs Sean's tiles first (2.212 did, unasked).
+- **On a worn plate the upper head of a hollow third may be no more than a single stroke: one line on one side of the stem, one space up from the lower hollow head on the same side, about the head's width, not oval** (Sean, 2026-12-14, SCOPE: Litolff's worn stacked hollow heads; ours to extend to nothing else until another publisher shows it): *"These hollow heads in 3rds are really rough. Lots of ink missing. I am not sure what we can do other than imply the best possible outcome. Visually I can see that the upper line is about the same width and spacing as the lower head but it is not oval and missing a lot of ink. Maybe deduction because nothing else would look like that. A beam would connect other notes and be at the stems tip. A trem slash lives on both sides of the stem. This is a single line on one side of the stem up one space from the lower note on the same side and about the same width as the note."* It is read by deduction -- nothing else looks like that: a beam joins other notes and sits at the stem's tip; a tremolo slash lives on both sides of the stem. OURS: such a head is GUESSED (blue), a third above the lower head, never plain and never another interval; never a stroke that is a staff or ledger line, an arc's end or an articulation. NOT BUILT (ROADMAP 2.516 round 3).
+- **On a worn older plate a hollow head's ink may stop short of the stem, or stay open on the side away from the stem; it is still a hollow head** (Sean, 2026-12-16, SCOPE: worn older editions, shown Litolff p3 Horns bar 50 and Bassoons bar 82, the lower heads of a second and a third; not confirmed on another publisher): *"7 is a second, heads on either side of the stem, and 9 is a third apart. Regardless of the distance, it just looks like a lot of the ink on these white note heads either doesn't come all the way to the stem or doesn't close on the side away from the stem with the slit. So it looks like it could be a very thin quarter note or a tremolo slash style shape just on one side of the stem. I think we need to get a little bit looser on how we interpret reading a half note or a hollow note head. The newer editions will be much easier, but these older editions, there's a lot of ink that just doesn't connect, and we still need to be able to read them. I don't know if that's a retrain issue for YOLO, or if we just need a second reader that goes through and identifies these notes. There's really nothing else they could be. But figuring out all the appropriate rules and ways of identifying them is the complexity here."* NEVER (ours, to be measured on his judged marks by ROADMAP 2.574 before any rule decides): never a filled black head, never a flag, never a tremolo slash across a stem, never over blank paper. OUR READING (not his words): this widens the single-stroke fact above from the upper head of a third to any head of a hollow chord, and lets a worn hollow head stand a hair clear of its stem (the one exception to joining by ink, 2026-11-18).
 - **A cell index restarts per system**; key a bar on (page, system, cell).
 - **A canonical cell frame cannot answer a cross-staff question**; page
   pixels are carried beside it, DECLINED rather than defaulted.
@@ -450,6 +529,7 @@ machine-readable form.
 
 ## 4. Identity: which instrument is on which staff
 
+- **`Basso` and `Bassi` printed inside a system name the LOWEST staff, whichever side of it they are printed on; for the other part names between two staves (`Vcl.`) there is no fixed side** (Sean, 2026-12-19, shown six Litolff part names between two staves -- `Vcl.`, `Basso`, `Bassi.`, `Basso pizz.`, `Basso. arco`, a `Bassi.` under the bottom staff -- and asked whether each belongs to the staff below it or the staff above it: *"No real consultancy here just that basso and basso can only ever refer to the lowest staff. Not exactly sure on the others"* -- voice-typed; OURS: "consistency", and "basso and bassi"). Scope: ours, one level up from the tiles -- the string basses' staff, the lowest of the system, on these plates; not confirmed on another publisher. So a `Basso` / `Bassi` read between the cello staff and the bass staff is written on the bass staff, and one under the bottom staff on that staff; a `Vcl.` between two staves is NOT settled by its side -- it is written where today's rule puts it and marked, never moved by a guess (ROADMAP 2.602).
 - **The label lexicon** (`instruments.py`): aliases are GLOBAL, so a widening
   admitted for one score is admitted for every score; cross products are
   DERIVED; `Tp.` is Timpani in German and Trumpet in English and is resolved
@@ -465,6 +545,37 @@ machine-readable form.
   two staves. The brace by itself names nothing -- it also groups
   Fag./K-Fag. and 1./2. Viol., which are different parts (ROADMAP 2.95;
   reading the brace is the named gap).
+- **A five-staff string system starts its line treble, treble, alto, bass,
+  bass** (Sean, 2026-12-15, asked *"At the start of a line, does a five-staff
+  string system always read treble, treble, alto, bass, bass (allowing the
+  cello an occasional tenor or treble clef)?"* -- *"Yes, at a line's start"*).
+  SCOPE: general; at a SYSTEM START only (a clef may change inside the line);
+  the cello's occasional tenor or treble clef was part of the question he
+  agreed to. OURS, one level up, not put to him: an unnamed five-staff system
+  whose middle staff does not read alto is therefore not known to be the
+  strings, and staff COUNT alone never names a system (ROADMAP 2.541; the
+  case that exposed it, Tchaikovsky 4 scherzo pdf 141, is evidence, not the
+  rule).
+- **A score's first page usually names every instrument that plays in the
+  movement -- usually, not always** (Sean, 2026-12-15, asked *"does a score's
+  first page name every instrument that plays in the movement? (Yes, always /
+  Usually, not always)"* -- *"Usually it does have all instruments"*, with two
+  common exceptions in his words: **doubling instruments** -- *"If a player
+  switches instruments later in the movement (e.g., Flute 2 doubling Piccolo),
+  the first page typically lists only the primary instrument (Flute 2) or
+  indicates the doubling (Flute 2 / Piccolo), rather than creating a separate
+  empty staff for the auxiliary instrument from measure one"*; and **massive
+  orchestras (cut-away / condensed scores)** -- *"In very large 20th- and
+  21st-century orchestral works (30+ staves) ... Some modern publishers omit
+  instruments that do not enter until much later, provided there is a clear
+  Instrumentation Page at the very front of the bound score"*).
+  SCOPE: general. OURS, one level up, not put to him: the first page is the
+  first place to take a movement's lineup from, but it is a PRIOR and never
+  proof that the lineup is complete -- an instrument named later that the
+  first page did not name is a doubling or a late entry, not a misreading; a
+  staff whose name changes mid-movement to a doubling instrument is the same
+  player's staff; and an instrumentation page before the music, where one is
+  printed, is a second source for the lineup (ROADMAP 2.555, 2.552).
 - **The condensed count cannot come from the page** (`Viola` = 1 part in one
   edition, 2 in another); it is an encoding property. **Identity loss on the
   staged path is PLACEMENT, never naming**: every part on both shared

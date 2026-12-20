@@ -1,0 +1,8 @@
+{
+ "what": "Sean's answer on part names printed between two staves. Sheet: out/print/2602-r1/part_names_between_staves.png (lane 2.602 round 1): six Litolff tiles from the page raster, each showing the staff above and the staff below, one thin red box of ours on the name -- 1 `Vcl.`, 2 `Basso`, 3 `Bassi.`, 4 `Basso pizz.`, 5 `Basso.` over `arco`, 6 `Bassi.` under the bottom staff; nothing else drawn. Not blind: told that we read the names right but file some on the wrong staff, and that his truth gives `Bassi.` to the cello once from above it and once from below it.",
+ "date": "2026-12-19",
+ "question_as_asked": "Does each boxed part name belong to the staff below it or the staff above it? If it differs by tile, give me the tile numbers.",
+ "sean_verbatim": "No real consultancy here just that basso and basso can only ever refer to the lowest staff.  Not exactly sure on the others",
+ "ours": "Voice-typed: 'no real consistency', 'basso and bassi'. The side a part name is printed on is not a rule. `Basso` / `Bassi` name the lowest staff of the system (the string basses), wherever printed -- tiles 2, 3, 4, 5, 6. `Vcl.` (tile 1) is not settled: written where today's rule puts it, marked. Where his bar truth files a `Bassi.` on the cello staff, that is for the truth session to look at.",
+ "recorded_by": "manager session, 2026-12-19"
+}
