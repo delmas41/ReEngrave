@@ -958,6 +958,11 @@ def _lily_event_marked(ev: Dict[str, Any], wedges: Dict[int, str],
                        counters: Optional[Dict[str, int]] = None,
                        plain: bool = False) -> str:
     """`_lily_event_status`, then the red words that name an unread note (ROADMAP 2.345; `_unread_marks_suffix`)."""
+    for n_, h_ in enumerate(ev.get("noteheads") or ()):
+        if isinstance(h_, dict) and h_.get(SX.FOUND_BY_THE_PAGE):
+            # ROADMAP 2.603 r4: the MusicXML twin (`export._measure_events_xml`): every tie and slur on a found head's note is a guess, drawn blue
+            # below -- the same carrier, the same one function, so the two files never disagree on an arc's colour
+            h_["guess"] = SX._with_found_head_arcs(h_, ev if n_ == 0 else None, counters)
     text = _lily_event_status(ev, wedges, dyns, counters, plain)
     if ev.get("kind") in SX._NOT_A_PRINTED_MARK:
         return text

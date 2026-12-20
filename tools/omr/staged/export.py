@@ -1912,6 +1912,11 @@ def _stem_facts_of(rec: Record, sub: str) -> Dict[str, Any]:
     guard hears it (unknown never blocks a merge).
     """
     out: Dict[str, Any] = {"stem_direction": None, "stem_id": None}
+    if sub in _page_own_heads(rec):
+        out[FOUND_BY_THE_PAGE] = True        # ROADMAP 2.603 r3: its arcs are written blue (`_with_found_head_arcs`)
+    mate = _found_head_stem_mates(rec).get(sub)
+    if mate:
+        out[FOUND_STEM_MATE] = mate          # ROADMAP 2.603 r3: a found head a second from this read head, on the stem whose ink both touch
     d = rec.verdict(Q.STEM_DIRECTION, sub)
     if d and d.get("outcome") == "decided" and d.get("value") in ("up", "down"):
         out["stem_direction"] = d["value"]
@@ -7175,6 +7180,109 @@ def _meter_dict(meter: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     return out
 
 
+#: ROADMAP 2.603 r3: the detection key naming a FOUND head's read stem mate (its glyph), set by `_stem_facts_of` from `_found_head_stem_mates`.
+FOUND_STEM_MATE = "found_stem_mate"
+_FOUND_STEM_MATES: Dict[int, Tuple[Any, Dict[str, str]]] = {}
+
+
+#: ROADMAP 2.603 r3: the detection key of a head the page's own picture found (`_stem_facts_of`, from `_page_own_heads`).
+FOUND_BY_THE_PAGE = "found_by_the_page"
+FOUND_HEAD_ARC_RULE = "an_arc_at_a_head_the_page_found"
+
+
+def _with_found_head_arcs(head: Dict[str, Any], ev: Optional[Dict[str, Any]], counters: Optional[Dict[str, int]] = None) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.603 r3 (Litolff p10 Clarinet bars 298-299: a tie and a slur at two found G's written plain). The head's guess, with every tie
+    and slur the file writes ON this found head's note -- its own ties, and the chord's slurs where it is the chord's first note (`ev`) -- named
+    as arcs that follow a guess (the 2.593 r7 carrier `arc_guess_ends`: the element drawn blue). As a musician says it: a note we are not sure is
+    there makes every arc we hang on it a guess too; never plain. Any other head: its guess unchanged."""
+    g = head.get("guess")
+    if not head.get(FOUND_BY_THE_PAGE) or not g:
+        return g
+    ends: List[Tuple[str, str]] = []
+    if head.get("tied_from_prev"):
+        ends.append(("tie", "stop"))
+    if head.get("tied_to_next"):
+        ends.append(("tie", "start"))
+    # a slur whose kind is unread is written dashed red (2.595 r3, `_dashed_unread_slurs`) -- left to that marking, and so is every slur on its
+    # side of the note (the blue carrier names a kind and a side, not a number: it would take the red one's element)
+    unread = {"start": unread_slur_numbers(ev), "stop": unread_slur_numbers(ev, "unread_slur_stop_numbers")}
+    for st in ((ev or {}).get("slur_states") or ()):
+        role = st[1] if isinstance(st, (list, tuple)) and len(st) > 1 else None
+        if role in ("start", "stop") and not unread[role]:
+            ends.append(("slur", role))
+    have = list(arc_guess_ends(g))
+    new = []
+    for k_, role in ends:
+        if any(h_[0] == k_ and h_[1] == role for h_ in have):
+            have.remove(next(h_ for h_ in have if h_[0] == k_ and h_[1] == role))
+            continue
+        new.append({"role": role, "run": "found-%s-%s-%d" % (str(head.get("glyph") or "").replace("/", "."), k_, len(new)), "chosen": {"value": k_}})
+    if not new:
+        return g
+    g = dict(g)
+    g["also"] = list(g.get("also") or ()) + [{"stage": "ADJUDICATE", "rule": FOUND_HEAD_ARC_RULE, "quantity": Q.ARC_KIND, "arcs": new,
+                                              "candidates": [{"value": "tie", "support": 1.0}, {"value": "slur", "support": 1.0}],
+                                              "chosen": {"value": new[0]["chosen"]["value"]}}]
+    if counters is not None:
+        counters["arcs_at_a_found_head_written_blue"] = counters.get("arcs_at_a_found_head_written_blue", 0) + len(new)
+    return g
+
+
+def _found_head_stem_mates(rec: "Record") -> Dict[str, str]:
+    """ROADMAP 2.603 r3: `{found head glyph: its read stem mate's glyph}` -- the heads found by the page's own picture that make a second with a
+    READ head on the stem whose ink both touch, as ADJUDICATE filed them (`Q.PAGE_ARC_BINDING` detail `found_heads_withheld`,
+    `ownership._found_heads_withheld_from_arcs`). Read once per record; empty with `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` off (no head is found)."""
+    hit = _FOUND_STEM_MATES.get(id(rec))
+    if hit is not None and hit[0] is rec:
+        return hit[1]
+    out: Dict[str, str] = {}
+    for v in rec.verdicts_of(Q.PAGE_ARC_BINDING):
+        if rec.verdict(Q.PAGE_ARC_BINDING, v["subject"]) is not v:
+            continue
+        for k, w in (((v.get("detail") or {}).get("found_heads_withheld") or {}).get("heads") or {}).items():
+            if isinstance(w, dict) and w.get("mate"):
+                out[str(k)] = str(w["mate"])
+    _FOUND_STEM_MATES.clear()
+    _FOUND_STEM_MATES[id(rec)] = (rec, out)
+    return out
+
+
+def _found_head_joins_its_stem_mate(events: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """ROADMAP 2.603 r3 (Litolff p10 Oboe bar 294: the found F, left of the stem, was its own event at beat 0 and the read G a second above it,
+    right of the stem, was pushed to beat 2). THE RULE, as a musician says it: the two heads of a second on one stem stand on both sides of it
+    and sound at one beat (page-facts: up-stem heads right, down-stem left; a second puts one head on the other side). A found head on a read
+    head's stem (`FOUND_STEM_MATE`, by the stem's ink) takes that stem's beat -- it joins the event its mate stands in; never a beat of its own.
+    NEVER: a found head with no read stem mate (moved nothing), a mate standing in no other event, an event holding a read head (the found head
+    is then already in a chord). Each join is marked on the event (`found_head_joined_its_stem_mate`). Order kept."""
+    where: Dict[str, int] = {}
+    for i, ev in enumerate(events):
+        for h in ev.get("noteheads") or ():
+            if h.get("glyph"):
+                where[str(h["glyph"])] = i
+    moves: List[Tuple[int, int]] = []
+    for i, ev in enumerate(events):
+        heads = [h for h in (ev.get("noteheads") or ()) if isinstance(h, dict)]
+        if ev.get("kind") != "chord" or not heads or not all(h.get(FOUND_STEM_MATE) for h in heads):
+            continue
+        targets = {where.get(str(h[FOUND_STEM_MATE])) for h in heads}
+        if len(targets) != 1 or None in targets or i in targets:
+            continue
+        moves.append((i, targets.pop()))
+    if not moves:
+        return events
+    gone = set()
+    for i, j in moves:
+        tgt = events[j]
+        merged = group_chords_in_measure(list(tgt["noteheads"]) + list(events[i]["noteheads"]), chord_x_tolerance=1e9)
+        if len(merged) != 1:
+            continue
+        merged[0]["x_position"] = tgt["x_position"]
+        merged[0]["found_head_joined_its_stem_mate"] = True
+        events[j] = merged[0]
+        gone.add(i)
+    return [e for k, e in enumerate(events) if k not in gone]
+
+
 def _group_chords(detections: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """`voicing.group_chords_in_measure` on a bar's detections; with `OMR_ONE_CHORD_ONE_EVENT` (ROADMAP 2.300, default ON) the
     two heads of a second on one stem are one chord. ONE place, so `_events`, the 2.89 value refusal and the 2.90 divisi
@@ -7187,6 +7295,8 @@ def _group_chords(detections: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     events = group_chords_in_measure(detections, merge_seconds_on_one_stem=one_chord.enabled(), keep_stems_apart=one_chord.stems_apart_enabled())
     if second_touching_one_stem_one_beat_enabled():
         events = _join_seconds_touching_one_stem(events)
+    if any(d.get(FOUND_STEM_MATE) for d in detections):
+        events = _found_head_joins_its_stem_mate(events)          # ROADMAP 2.603 r3 (only with `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` on)
     return _order_string_stops(events)
 
 
@@ -8256,6 +8366,12 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                         split = (_placed, split[1])
             held = (_bar_holds_out(events, split[0], divisions, judged)
                     if events else None)
+            if held is None and events and _bar_quarters(judged) is None:
+                # ROADMAP 2.603 r2 (rides `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`): a bar no meter judges, where a note the ink alone read stands as its
+                # own event -- every later onset in its voice rests on that guess, so those notes are GUESSED too, never plain
+                _n_after = _mark_onsets_after_a_guessed_note(events, split[0], _page_own_heads(rec))
+                if _n_after:
+                    counters["notes_after_a_guessed_note_in_an_unjudged_bar"] = counters.get("notes_after_a_guessed_note_in_an_unjudged_bar", 0) + _n_after
             # ⚠️⚠️ ROADMAP 2.4c, AND IT IS TESTED ONLY WHERE `held` IS NONE.
             # A bar the bar-sum hold-out already refuses is refused once, for
             # its own stated reason -- `held is not None` below already takes
@@ -11040,6 +11156,63 @@ def _scrub_cut_beams(portion: List[Dict[str, Any]]) -> None:
         g.pop("beam_states", None)
 
 
+_PAGE_OWN_HEADS: Dict[int, Tuple[Any, frozenset]] = {}
+
+
+def _page_own_heads(rec: "Record") -> frozenset:
+    """ROADMAP 2.603 r2: the subjects of the heads found by their likeness to the page's own half-note heads (`Q.GLYPH_BOX` source
+    `page_own_hollow_head`), read once per record. Empty with `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` off (none is filed)."""
+    hit = _PAGE_OWN_HEADS.get(id(rec))
+    if hit is not None and hit[0] is rec:
+        return hit[1]
+    subs = frozenset(str(o["subject"]) for o in rec.obs_of(Q.GLYPH_BOX) if (o.get("detail") or {}).get("source") == "page_own_hollow_head")
+    _PAGE_OWN_HEADS.clear()
+    _PAGE_OWN_HEADS[id(rec)] = (rec, subs)
+    return subs
+
+
+def _head_existence_guessed(h: Dict[str, Any]) -> bool:
+    """ROADMAP 2.603 r2: the head's own existence is a guess -- the page ink alone read it (`STEM_END_INK_ONLY_REASON`, a NARROWED
+    `Q.NOTEHEAD_IS_NOT_A_NOTEHEAD`: a stem-end head, a chord ring, or a head found by the page's own picture)."""
+    g = h.get("guess") or {}
+    return any(x.get("quantity") == Q.NOTEHEAD_IS_NOT_A_NOTEHEAD and x.get("rule") == STEM_END_INK_ONLY_REASON
+               for x in [g] + [y for y in (g.get("also") or ()) if isinstance(y, dict)])
+
+
+def _mark_onsets_after_a_guessed_note(events: List[Dict[str, Any]], streams: Optional[List[List[Dict[str, Any]]]],
+                                      page_own: Optional[frozenset] = None) -> int:
+    """ROADMAP 2.603 r2 (Brahms p4 Timpani bar 72, round 1: a half rest found as a half note, blue, and the four eighths after it written PLAIN
+    two beats late). THE RULE: in a bar no meter judges (`_bar_holds_out` gives no verdict), an event whose every head the ink alone read (its
+    existence a guess, `_head_existence_guessed`) takes time no sum confirms, so every later event of its voice has its onset from that guess:
+    GUESSED (blue, `onset_after_a_guessed_note`), never plain. A guessed head in a chord with a read head takes no time of its own and moves
+    nothing. Never in a bar a meter judges (the sum confirms or holds the bar). Only with `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` on (OFF: 0,
+    the file unchanged), and only after a head that switch found (`page_own`, `_page_own_heads`; None: any existence-guessed head) -- the
+    same fault after 2.438's stem-end heads and 2.444's chord rings is the loss ledger's, not this switch's. Returns how many it marked."""
+    from . import page_own_hollow_heads as _POH
+    if not _POH.enabled():
+        return 0
+    n = 0
+    for stream in (streams if streams is not None else [events]):
+        after = False
+        for ev in sorted(stream, key=lambda e: float(e.get("x_position") or 0)):
+            if after:
+                g = {"stage": "EXPORT", "rule": "onset_after_a_guessed_note", "quantity": "onset", "candidates": [], "chosen": {}}
+                if ev.get("kind") == "rest":
+                    det = ev.get("rest")
+                    if isinstance(det, dict) and _add_guess(det, dict(g), "onset_after_guessed_note"):
+                        n += 1
+                    continue
+                for h in ev.get("noteheads") or ():
+                    if _add_guess(h, dict(g), "onset_after_guessed_note"):
+                        n += 1
+                continue
+            heads = [h for h in (ev.get("noteheads") or ()) if isinstance(h, dict)]
+            if ev.get("kind") != "rest" and heads and all(_head_existence_guessed(h) and (page_own is None or str(h.get("glyph")) in page_own)
+                                                         for h in heads):
+                after = True
+    return n
+
+
 def _mark_kept_onsets(plan: Dict[str, Any]) -> None:
     """Sean, 2026-10-14: *"write kept notes blue"*. Every event kept in a
     partial bar's prefix/suffix is GUESSED (2.103): its beat rests on no note
@@ -11262,6 +11435,9 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
     out: List[str] = []
     units = 0
     for ev in events:
+        for n_, h_ in enumerate(ev.get("noteheads") or ()):
+            if isinstance(h_, dict) and h_.get(FOUND_BY_THE_PAGE):
+                h_["guess"] = _with_found_head_arcs(h_, ev if n_ == 0 else None, counters)      # ROADMAP 2.603 r3: its arcs are guesses too
         if ev.get("kind") == FORWARD_KIND:
             # ROADMAP 2.314 r3: this voice prints nothing here -- MusicXML's `<forward>`, never a rest (rule 8)
             out.append("      <forward>\n"
@@ -12976,6 +13152,35 @@ def _non_detector_ink(rec: "Record", quantity: Optional[str]) -> int:
                if str(o.get("reader")) not in _DETECTOR_READERS)
 
 
+#: ROADMAP 2.603 r2: how many of the closest refusals below the likeness cut the census lists one by one (all are counted)
+PAGE_OWN_HOLLOW_NEAR_MISSES_LISTED = 10
+
+
+def _page_own_hollow_census(rec: "Record") -> Dict[str, Any]:
+    """ROADMAP 2.603 (flag `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`): `{"page_own_hollow_heads": {...}}` -- the hollow heads read by their likeness to the
+    page's own half-note heads and the finds refused, from the `page_own` detail of the `Q.GLYPH_BOX` rows and abstentions
+    `gather.gather_page_own_hollow_heads` files; `{}` when none was filed (flag off), so a flag-off report is unchanged. Reports only; no decision
+    reads it. A refusal says how close it came (CLAUDE.md §4): every refusal is counted by its reason, and the closest below the cut are listed with
+    their likeness and signed margin, the near misses a tile to Sean starts from (keep working / wrong axis)."""
+    found = [o for o in rec.obs_of(Q.GLYPH_BOX) if isinstance((o.get("detail") or {}).get("page_own"), dict)]
+    refused = [a for a in rec.abstentions if a.get("quantity") == Q.GLYPH_BOX and isinstance((a.get("detail") or {}).get("page_own"), dict)]
+    if not found and not refused:
+        return {}
+    why: Dict[str, int] = {}
+    for a in refused:
+        w = str((a.get("detail") or {}).get("why") or "")
+        why[w] = why.get(w, 0) + 1
+    near = sorted((a for a in refused if ((a.get("detail") or {}).get("page_own") or {}).get("margin") is not None),
+                  key=lambda a: -float(a["detail"]["page_own"]["margin"]))
+    return {"page_own_hollow_heads": {
+        "found": len(found),
+        "found_likeness_min": min((float(o["detail"]["page_own"].get("likeness") or 0.0) for o in found), default=None),
+        "refused_by_why": dict(sorted(why.items())),
+        "closest_refusals": [{"subject": a.get("subject"), "why": a["detail"].get("why"), "likeness": a["detail"]["page_own"].get("likeness"),
+                              "margin": a["detail"]["page_own"].get("margin"), "centre_page": a["detail"]["page_own"].get("centre_page")}
+                             for a in near[:PAGE_OWN_HOLLOW_NEAR_MISSES_LISTED]]}}
+
+
 def _detector_view_census(rec: "Record") -> Dict[str, Any]:
     """ROADMAP 2.172 follow-up: what each `OMR_DETECTOR_VIEWS` view found. Reports only; no decision reads it.
 
@@ -13216,6 +13421,9 @@ def coverage(result: Dict[str, Any],
         # ROADMAP 2.205 (`OMR_STROKE_OWNER`): who owns the ink -- strokes by state (the CONTESTED ones are ink nobody may read as a beam or a
         # stem, counted here and never written as anything), boxes that own none of their ink. Present only when the decision ran.
         **_stroke_owner_census(rec),
+        # ROADMAP 2.603 (`OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`): the hollow heads found by the page's own picture, the refusals by reason and the closest
+        # near misses (`page_own`). Present only when the reader ran.
+        **_page_own_hollow_census(rec),
         # ⚠️ Ink of a kind no family and no reason accounts for. Derived, so a
         # class nobody has thought about appears here the first time the
         # detector emits one.

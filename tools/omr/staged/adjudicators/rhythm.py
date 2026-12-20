@@ -160,6 +160,10 @@ HEAD_RAW_CENTER_FLOOR = 0.2
 HEAD_RAW_RING_GAP_MIN = 0.15
 
 
+
+#: ROADMAP 2.603 r2: `page_own_hollow_heads.SOURCE` (a head found by its likeness to the page's own half-note heads), restated (no import cycle)
+_PAGE_OWN_HOLLOW_SOURCE = "page_own_hollow_head"
+
 def _raw_reads_firmly_hollow(ink_detail: Dict[str, Any]) -> bool:
     """The `ink_raw` window pair: centre not blank (>= `HEAD_RAW_CENTER_FLOOR`), at most 2.23's `HEAD_FILL_HOLLOW_CENTER_MAX`, ring above it by
     `HEAD_RAW_RING_GAP_MIN`. ROADMAP 2.88."""
@@ -2066,6 +2070,13 @@ def adjudicate_dot_role(ev: Evidence) -> Ruling:
         for r in ev.rows(q, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
             n_raw += 1
             box_row = boxes.get(r.subject.to_key())
+            if q == Q.NOTEHEAD_CLASS and box_row is not None \
+                    and (box_row.detail or {}).get("source") == _PAGE_OWN_HOLLOW_SOURCE:
+                # ROADMAP 2.603 r2: a head found by the page's own picture is a GUESS (written blue); a guess decides nothing its absence
+                # would not (rule 8). The dot's role is read as if that head were not there -- never a dot DECIDED by a guessed head and
+                # handed plain to its read stem-mate (Litolff p10 Bassoon bar 289: the found Eb3 made a stray dot "augmentation" and the
+                # read C3 beside it was written a dotted half, plain). Only with `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` on: OFF files no such head.
+                continue
             if keep_foreign and q == Q.NOTEHEAD_CLASS \
                     and _refused_as_a_notehead(ev, r.subject):
                 # a refused fragment is not a note: it is the LAST resort for
