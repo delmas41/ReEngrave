@@ -675,3 +675,25 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
   these 21 are what it left: a probe of its own (AH) writes the three lines for it.
 - TO SEAN, one at a time, later: is "più f" one marking or a word and a dynamic (18 rows turn on it)? Are accent marks words (10)?
 - Leftovers: p4 bar 78 (ten cells of mixed kinds at a system's edge); unread `1.` player numbers.
+
+## Probe AH (2026-12-20 afternoon; Opus, read-only; the probe's numbers from its own script on his truth against the e56c4c8ce files, its look at all 27 lost crops and 8 of 24 right ones, and a dry run on the page raster; `probe-AH/` in the manager's scratchpad): a tie and a slur on the same note -- NOT A LANE
+- CAUSE: the shared note is not where they are lost. Since 2.595 two arcs at one note are allowed; each of the nine Breitkopf
+  places where both arcs were read loses an arc at its OTHER end, and in six of the nine the slur's far end stops over or under a
+  beamed two-voice chord (Flute 11, Bassoon 11, Viola 17): the binder (STAGED `page_arc_bind`) finds two columns about equally
+  near and refuses. That is the far-end binding 2.595 closed in round 9.
+- PROCESS LESSON: a group named by where two marks MEET hid that the loss is where one of them ENDS; trace each lost arc to the
+  end that was refused before a probe opens. (The manager opened this probe on Probe AG's by-script count.)
+- Recount (one event where one of his ties and one of his slurs start or stop): Breitkopf 76 places, 54 right, 22 lost; Litolff
+  6, 1 right, 5 lost. Lost by where: second arc never read 0; both read, one not bound 9 + 1; kinds swapped 0 + 2 (Litolff Horn
+  94-95, a slur between different heads read as a tie); two bound slurs written as one 1 (Flute 12); THE NOTE lost or misread
+  first 10 + 1 (Contrabass 59-62 F-flat read as F four times, Bassoon 12 twice, Horn 8, Violin 12, Viola 63, Flute 11); other 2
+  (Bassoon 18: print and his truth differ; Clarinet 72: both arcs bound right, scored unread, unexplained).
+- His words: "of stacked arcs the nearer is the tie" and 2026-12-17 "ties and slurs together" are built and cover nothing lost
+  today; his 2026-12-19 "imaginary extension of the slur" is the only sentence aimed at the far end and its never is not his yet
+  (the open Cello 88 question of 2.595 round 9).
+- Dry run ("the far end takes the note whose column its ink end stands in"): reads 4 of the 9; changes 13 slur ends and 34 tie
+  ends we bind today out of 1,121; would bind 186 run ends we leave open, unchecked. Fails as rounds 8-9 did.
+- Leftovers: far end between two chord columns (Breitkopf 6); note upstream (10 + 1); Flute 12's two slurs written as one at
+  EXPORT; Clarinet 72; Bassoon 18 for the truth session. COUNTED ON THE SIDE, NOT EXAMINED: the second tie of a tied chord --
+  Breitkopf 19 right, 7 lost; Litolff 62 right, 110 lost (the pocket plate: recount on the full-size plate before it steers
+  anything).
