@@ -1912,6 +1912,8 @@ def _stem_facts_of(rec: Record, sub: str) -> Dict[str, Any]:
     guard hears it (unknown never blocks a merge).
     """
     out: Dict[str, Any] = {"stem_direction": None, "stem_id": None}
+    if sub in _page_own_heads(rec):
+        out[FOUND_BY_THE_PAGE] = True        # ROADMAP 2.603 r3: its arcs are written blue (`_with_found_head_arcs`)
     mate = _found_head_stem_mates(rec).get(sub)
     if mate:
         out[FOUND_STEM_MATE] = mate          # ROADMAP 2.603 r3: a found head a second from this read head, on the stem whose ink both touch
@@ -7183,6 +7185,46 @@ FOUND_STEM_MATE = "found_stem_mate"
 _FOUND_STEM_MATES: Dict[int, Tuple[Any, Dict[str, str]]] = {}
 
 
+#: ROADMAP 2.603 r3: the detection key of a head the page's own picture found (`_stem_facts_of`, from `_page_own_heads`).
+FOUND_BY_THE_PAGE = "found_by_the_page"
+FOUND_HEAD_ARC_RULE = "an_arc_at_a_head_the_page_found"
+
+
+def _with_found_head_arcs(head: Dict[str, Any], ev: Optional[Dict[str, Any]], counters: Optional[Dict[str, int]] = None) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.603 r3 (Litolff p10 Clarinet bars 298-299: a tie and a slur at two found G's written plain). The head's guess, with every tie
+    and slur the file writes ON this found head's note -- its own ties, and the chord's slurs where it is the chord's first note (`ev`) -- named
+    as arcs that follow a guess (the 2.593 r7 carrier `arc_guess_ends`: the element drawn blue). As a musician says it: a note we are not sure is
+    there makes every arc we hang on it a guess too; never plain. Any other head: its guess unchanged."""
+    g = head.get("guess")
+    if not head.get(FOUND_BY_THE_PAGE) or not g:
+        return g
+    ends: List[Tuple[str, str]] = []
+    if head.get("tied_from_prev"):
+        ends.append(("tie", "stop"))
+    if head.get("tied_to_next"):
+        ends.append(("tie", "start"))
+    for st in ((ev or {}).get("slur_states") or ()):
+        role = st[1] if isinstance(st, (list, tuple)) and len(st) > 1 else None
+        if role in ("start", "stop"):
+            ends.append(("slur", role))
+    have = list(arc_guess_ends(g))
+    new = []
+    for k_, role in ends:
+        if any(h_[0] == k_ and h_[1] == role for h_ in have):
+            have.remove(next(h_ for h_ in have if h_[0] == k_ and h_[1] == role))
+            continue
+        new.append({"role": role, "run": "found-%s-%s-%d" % (str(head.get("glyph") or "").replace("/", "."), k_, len(new)), "chosen": {"value": k_}})
+    if not new:
+        return g
+    g = dict(g)
+    g["also"] = list(g.get("also") or ()) + [{"stage": "ADJUDICATE", "rule": FOUND_HEAD_ARC_RULE, "quantity": Q.ARC_KIND, "arcs": new,
+                                              "candidates": [{"value": "tie", "support": 1.0}, {"value": "slur", "support": 1.0}],
+                                              "chosen": {"value": new[0]["chosen"]["value"]}}]
+    if counters is not None:
+        counters["arcs_at_a_found_head_written_blue"] = counters.get("arcs_at_a_found_head_written_blue", 0) + len(new)
+    return g
+
+
 def _found_head_stem_mates(rec: "Record") -> Dict[str, str]:
     """ROADMAP 2.603 r3: `{found head glyph: its read stem mate's glyph}` -- the heads found by the page's own picture that make a second with a
     READ head on the stem whose ink both touch, as ADJUDICATE filed them (`Q.PAGE_ARC_BINDING` detail `found_heads_withheld`,
@@ -11390,6 +11432,9 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
     out: List[str] = []
     units = 0
     for ev in events:
+        for n_, h_ in enumerate(ev.get("noteheads") or ()):
+            if isinstance(h_, dict) and h_.get(FOUND_BY_THE_PAGE):
+                h_["guess"] = _with_found_head_arcs(h_, ev if n_ == 0 else None, counters)      # ROADMAP 2.603 r3: its arcs are guesses too
         if ev.get("kind") == FORWARD_KIND:
             # ROADMAP 2.314 r3: this voice prints nothing here -- MusicXML's `<forward>`, never a rest (rule 8)
             out.append("      <forward>\n"

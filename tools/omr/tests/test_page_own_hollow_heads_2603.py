@@ -369,3 +369,47 @@ def test_r3_a_found_head_with_no_stem_mate_is_not_moved():
     assert len(E._group_chords(_oboe_294(mate=False))) == 2
     lone = _oboe_294()[1:]                                   # its mate is not in the bar: nothing to join
     assert _heads(E._group_chords(lone)) == [["glyph/10/1/1/6/12"]]
+
+
+# ── round 3: every arc on a found head's note is written blue (`export._with_found_head_arcs`) ───────────────────────────────────────────────
+_EXISTENCE_GUESS = {"stage": "ADJUDICATE", "rule": "stem_end_ink_only", "quantity": "notehead_is_not_a_notehead",
+                    "candidates": [{"value": "symbol", "support": 1.0}, {"value": "not_a_head", "support": 1.0}], "chosen": {"value": "symbol"}}
+
+
+def _clarinet_298_note(found=True):
+    """Litolff p10 Clarinet bar 298 as the round-3 file wrote it: the found G4 (glyph/10/1/2/10/7), the chord's lowest note, carrying a tie
+    start and the chord's slur start -- both plain before this rule."""
+    from tools.omr.staged import export as E
+    head = {"glyph": "glyph/10/1/2/10/7", "pitch": "G4", "tied_to_next": True, "guess": dict(_EXISTENCE_GUESS)}
+    if found:
+        head[E.FOUND_BY_THE_PAGE] = True
+    ev = {"slur_states": [(1, "start")], "noteheads": [head]}
+    return head, ev
+
+
+def _note_xml(head, ev):
+    from tools.omr.staged import export as E
+    xml = E._legacy._mxl_note(head["pitch"], "", "half", 0, 2.0, 4, is_chord=False, is_rest=False, indent="      ", voice=1,
+                              slur_states=ev["slur_states"], tied_to_next=True, tied_from_prev=False)
+    return E.mark_guessed_note_xml(xml, E._with_found_head_arcs(head, ev))
+
+
+def test_r3_every_arc_on_a_found_head_is_blue():
+    head, ev = _clarinet_298_note()
+    xml = _note_xml(head, ev)
+    assert '<tied color="#1F6FEB"' in xml and '<slur color="#1F6FEB"' in xml
+
+
+def test_r3_arcs_on_a_found_head_can_fail_without_the_rule():
+    """The same note with the head not marked found: its tie and slur are plain (what round 3's first file wrote)."""
+    head, ev = _clarinet_298_note(found=False)
+    xml = _note_xml(head, ev)
+    assert "<tied " in xml and "<slur " in xml and 'color="#1F6FEB" id=' not in xml
+
+
+def test_r3_found_head_arcs_named_once():
+    from tools.omr.staged import export as E
+    head, ev = _clarinet_298_note()
+    once = E._with_found_head_arcs(head, ev)
+    head["guess"] = once
+    assert E._with_found_head_arcs(head, ev) is once          # a second write adds nothing
