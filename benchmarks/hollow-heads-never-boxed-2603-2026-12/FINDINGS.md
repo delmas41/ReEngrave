@@ -35,3 +35,36 @@ its scripts are in the manager's scratchpad `study-curve/`. The gate's three lin
   over a rest" (crop `out/print/2603-r1/brahms_p4_timpani_bar72.png`).
 - NOT READY. Round 2 brings what is built to its landing: the rest never, the arc at a found head in a second, the accidental
   and the dot at a found head, the flat never from the accidental's own ink, check back to 246.
+
+## Round 2 (2026-12-20 early morning; Opus; `origin/lane-2.603` 7e4030921; the lane's numbers, from fresh small gathers read beside the full re-gather)
+- CAUSE: a head found from the ink alone was still treated as fully read in three places downstream -- alone in a bar nothing
+  could sum it pushed the notes after it; a dot beside it was decided by it and handed plain to its read stem mate; at a second
+  an arc end could bind to it. PROCESS LESSON: ADJUDICATE writes "this head is a guess", but every later rule that counts heads
+  has to ask that question itself.
+- FIXED, by ink: (1) the half rest (Brahms p4 Timpani 72): a head has ink both above and below its middle; a solid block on
+  one line with ink on one side only is refused (`page_own_hollow_heads.rims`, reason `a_solid_block_on_one_line_like_a_rest`;
+  control from the real rest's pixels, found again with the cut at 0). The four plain extra notes came from the found half
+  note pushing the bar two beats late with no meter to judge it; notes after a lone guessed note in an unjudged bar are now
+  written blue (`export._mark_onsets_after_a_guessed_note`). (5) the flat never is read from the ink (`flat_upright`: the
+  upright stands on the left; rise 1.81-2.19, foot <= 0.81, right side <= 0.63 measured on Breitkopf's flats; no Litolff head
+  passes) and the accidental-box refusal is gone; Clarinet 88 is kept (blue B flat where he has B: a natural boxed as a sharp).
+  (4) a dot is never decided by a found head (`rhythm.py`); Bassoon 289 is two plain halves again.
+- NOT OURS, to the ledger: Clarinet 296 (its sharp swallowed inside an `ff` box); Clarinet 299 (its sharp arrives over a tie
+  lost to the arc fault); Violin 94 (INFER's part majority overrode its own key reading); Cello and Contrabass 169 (a found head
+  joins a chord with a quarter head, the bar marked red); Bassoon 168 (its sharp is boxed as two black heads that take beat 0;
+  the found head, real -- Sean's tile 10 -- goes to beat 0.5 in blue).
+- STILL OPEN: (2) LITOLFF p10, EIGHT right -> wrong (7 ties and slurs plain, Oboe 294's G blue). The binder sorts arc ends into
+  columns by x; at a second the heads on either side of the stem become two columns, and a shared stem tip lets it skip its
+  "two equally near columns" refusal. The lane stopped under the brief's stop rule (a binder change, not "a guessed head is a
+  candidate like any head"). Brahms p1: two "heads" found on the `3` of the 3/8 time signature -- not written, but found.
+- PAGES (his truth; u = unwritten): Litolff p2 nothing moved; p4 notes u -> right 1, pitch u -> wrong 2 (blue), ties/slurs +3;
+  p6 u -> right 6, one extra in blue (Bassoon 168), ties/slurs +4; p10 u -> right 16, u -> wrong 2 (blue), 8 right -> wrong,
+  ties/slurs +18 and -7; Brahms p4 nothing moved (the invention is gone). Brahms p1: not a valid compare (an OCR timeout in
+  the OFF gather lost the Horn label). Found: Litolff 31 (28 written; 23 at his pitch, 4 wrong in blue, 2 he lacks at that beat).
+- Checks: `staged.check` 246, ok (the refusal's "how close" detail is read by an export census); fast tier 14,149 passed, 2
+  failed (a counter registry and the stale data-flow page; fixed, 66 tests re-run; the whole tier not re-run after); old
+  record identical ON and OFF.
+- MANAGER'S RULING ON FAULT 2 (OURS): the binder is not redesigned inside this lane. Where a found head makes a second with a
+  READ head on its stem, it is withheld from the arc ends' columns -- the arcs there bind exactly as with the switch OFF, the
+  found head keeps no tie of its own, counted by reason. "Arc ends at a second on one stem: one chord, each arc to the note on
+  its own side" goes to the ledger with its both-ways count owed (how many tied seconds we read right today, how many lost).
