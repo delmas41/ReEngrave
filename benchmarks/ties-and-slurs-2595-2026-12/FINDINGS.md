@@ -421,3 +421,11 @@ the step-apart re-measure, its landing test.
   were only a word -- and its gains come where a page is read with its neighbour (the edge rule). The sample's pages are not
   neighbours, so the sample shows the marking and not the gain. MEETS THE GENERAL CRITERIA; to land, five switches ON.
 - OWED, to the ledger: a control for fix (2) from the real p11 Oboe 220 rows (its proof today is a replay, not a test); Oboe 262.
+
+## LANDED 2026-12-20 (main 57432a5ac; five switches ON by default, `OMR_ARC_END_WHERE_ITS_INK_ENDS` stays OFF)
+Landing agent (Sonnet): merge without conflict; the five `*_enabled()` in `page_arc_bind.py` read unset as ON; four of the lane's
+tests re-pinned (ON when unset, OFF at `0`); fast tier 14,116 passed, 1 failed (the flags page's wording of the new rows; fixed,
+100 flag/doc/flow tests re-run); `staged.check` 246, ok. MANAGER on the landed tree: each of the five reads ON with nothing set,
+the ink-end switch OFF; `71d8ec434` is an ancestor of main. What moved, per plate: `~/Desktop/ReEngrave-manager-briefs/landing_tally.md`.
+The full re-gather 20261220-night (Sean: *"After this landing run a regather while the hollow note head lane builds and works."*)
+is pinned to this commit -- the first whole-movement reading with the edge rule, note place and the words rules ON together.
