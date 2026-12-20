@@ -731,3 +731,27 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
 - The curve against a straight tangent: the curve changes fewer right ends (47 against 56; 15 against 23) and reads as many.
 - NEXT (Probe AJ): the same count with the PIPELINE'S OWN stroke (the arc reader run on the raster, its points kept), a stem or
   beam of a note counted as that note, and every "changed" right end opened -- so the count measures his rule and not a tracer.
+
+## Probe AJ (2026-12-20 evening; Opus, read-only, twenty minutes; the probe's numbers on the PIPELINE'S OWN stroke -- `page_arcs.read_runs` and `seed_read` run on the nine truth pages, 957 of 968 saved arc rows reproduced exactly, the other 11 beside page claims the saved read does not keep and left out; its own look at 30 arcs and 48 opened ends; `probe-AJ/` in the manager's scratchpad): his continued-curve rule on our own stroke. NOT A LANE YET -- and still no case against his rule
+- WHERE AN END REALLY STOPS SHORT HIS RULE NEVER POINTED AT A WRONG NOTE. Of 48 opened ends (32 right ends changed, 16 lost ends
+  read wrong) the fault is: the STROKE runs on past the arc's own end -- along the head's rim, into a stem or accidental, into the
+  next tie -- 21 (almost all the tie failures); OUR "tip over a head" test looked only for heads, so the curve was carried on past
+  a note the slur had already reached at its stem top or beam, the head's edge, or two touching heads a second apart, 19; a stem
+  tied to the wrong head 1; matching of our arc to his or a slip in his truth, not settled, 7; the curve fit 0; right by
+  coincidence 0; NONE OF THOSE 0.
+- PROCESS LESSON: a rule for ends that stop short needs first a test of what counts as REACHING the note -- head, stem or beam --
+  and a reader's end is checked where it meets other ink: 29 of 30 arcs looked whole, the trouble is within a space or two of the
+  tip.
+- Slur ends, both rules together (a tip over one head takes it, else the curve is carried on): Breitkopf 21 lost -> 12 right, 4
+  wrong, 3 silent, 11 right ends changed; Litolff 41 -> 32 / 5 / 4, 5 changed. Ties: Breitkopf 6 -> 2 (8 of 254 changed), Litolff
+  35 -> 27 (8 of 535). Where the tip stands over no single head (his situation): Breitkopf 7 -> 1 right, 3 wrong, 11 of 35
+  changed; Litolff 10 -> 6, 0 wrong, 2 of 49. A variant tuned after seeing the crops (stem and beam count as the note): slurs 12 of
+  21 and 33 of 41, still 4 + 4 right ends changed.
+- 125 ends would be newly bound on runs his truth has no arc for (98 + 27): many are the second tie of a tied chord, which the
+  probe's truth list keeps once per chord; of 20 opened 19 are real arcs, 1 a hairpin leg; the note each binds to unchecked.
+- WHAT A LANE WOULD BUILD: (1) GATHER `page_arcs.read_runs` ends the stroke where the arc's own ink stops (2.595 round 9's "runs
+  past the curve's end"); (2) the rule scoped to ends that stop short, a note's stem and beam counted as the note; the witness
+  read from `core_ends` in `page_arc_bind.settle_by_ink`. The stroke's points are ALREADY filed at GATHER (`Q.PAGE_ARC` detail
+  `points`); only the lean saved record drops them (`lane_report.LEAN_DETAIL_CHARS`).
+- NEXT (Probe AK, the last before a lane or a close): those two faults mended in the dry run, tuned on half the pages and counted
+  on the other half, every remaining changed end opened; the 7 unsettled matching-or-truth cases settled.
