@@ -432,6 +432,16 @@ def main(argv=None) -> int:
             print(f"ROSTER: {roster.work_id if roster else 'none'}"
                   f"{'' if roster else ' (this PDF is not in the catalog)'}")
 
+    # ROADMAP 2.607: ONE plain line when the source is a pocket-size printing
+    # (a warning from the library's own measurement; nothing is refused or changed).
+    try:
+        from tools.library.printing import pocket_notice
+        _pocket = pocket_notice(args.pdf)
+        if _pocket:
+            print(_pocket, file=sys.stderr)
+    except Exception:  # noqa: BLE001 - a library lookup must never stop a read
+        pass
+
     # ⚠️ ONE gather, including under `--against`. The legacy side is loaded
     # BEFORE the run and handed in, so the divergence table is built from the
     # same log the adjudication report describes. Until 2026-09-08 this
