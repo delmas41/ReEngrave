@@ -1,0 +1,21 @@
+{
+ "date": "2026-12-19",
+ "sheet": "out/print/questions-1219/hollow_heads_never_boxed.png (twelve tiles, each one staff with its clef and key; the thin red box the study reader's, at the page's usual head size; key in sheet-key.json)",
+ "asked": "Does anything on this plate look like a half-note head sitting on a line or in a space but isn't one? (odd tiles 1-11: heads the new reader finds; 2, 4, 6, 8, 10: heads it misses; 12: its one mistake, a filled head it calls hollow)",
+ "sean": "1-11 hollow heads 12 is an 8th note and a slur",
+ "ours": "Each of tiles 1-11 is a hollow notehead by his eye, the five the reader misses included (tile 8's box sat on an unclear spot). Tile 12 is not one: an eighth note with a slur. He named the marks; he did not answer whether anything ELSE on the plate looks like a half-note head, so the never is his only by this example: never a filled head, never where a slur crosses a filled head.",
+ "tiles": {
+  "1": "hollow head",
+  "2": "hollow head",
+  "3": "hollow head",
+  "4": "hollow head",
+  "5": "hollow head",
+  "6": "hollow head",
+  "7": "hollow head",
+  "8": "hollow head",
+  "9": "hollow head",
+  "10": "hollow head",
+  "11": "hollow head",
+  "12": "an 8th note and a slur"
+ }
+}
