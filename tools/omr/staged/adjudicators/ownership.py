@@ -3210,7 +3210,7 @@ def _found_heads_withheld_from_arcs(ev: Evidence, page: Optional[int]) -> Dict[s
             by_cell.setdefault(r.subject.at(Kind.CELL).to_key(), []).append(r)
     from .. import page_own_hollow_heads as _POH
     from . import rhythm as _R
-    from .stem_value import _ink_join_views
+    from . import stem_value as _SVJ          # sibling alias: `inventory._body_reads` follows `_SVJ._ink_join_views`' reads of the stroke map
     for ck, rows_ in by_cell.items():
         found = [r for r in rows_ if (r.detail or {}).get("source") == _PAGE_OWN_HOLLOW_SOURCE and _head_usable(pev, r.subject.to_key())]
         if not found:
@@ -3241,7 +3241,7 @@ def _found_heads_withheld_from_arcs(ev: Evidence, page: Optional[int]) -> Dict[s
                 if ms is None or mb is None or abs(int(fs) - int(ms)) != 1:
                     continue
                 if views is None:
-                    views = _ink_join_views(pev, R.Subject.from_key(ck))
+                    views = _SVJ._ink_join_views(pev, R.Subject.from_key(ck))
                 if not views:
                     break
                 st = _POH.second_on_one_stem(views, fb, mb)
