@@ -627,3 +627,34 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
   pixels to a staff space) a sign, a rung or a flag fused with its neighbours measures like one that is not; Breitkopf at twice
   the size loses 16 signs of 385 where Litolff loses 105 of 439. The Litolff losses left are less a missing rule than this
   scan's size; what the detector could learn there is a training question, and training is Sean's to open.
+
+## The ledger on the shared reading of main e56c4c8ce (2026-12-20 midday; a runner's serial run after 2.595 landed: Litolff 3,553 s, Breitkopf 7,158 s, companion pages and ledger after; no word-reader stall in any log; `summary_baseline_e56c4c8ce.txt`)
+- FIRST LOSSES 880 (hidden 364), 620 hanging, right 12,997 -- against 885 (373) / 12,995 on 7983839f4. By stage the table is
+  the 7983 one within a row or two (arc binding left open Breitkopf 16 -> 14, Litolff 56 -> 55): 2.595 marked what it could not
+  bind and bound a few; it did not move the note rows. The manager's check of the clean read: `bar_truth compare` 7983 -> e56c on
+  Brahms p1 (companion) ties 2 and slurs 2 wrong -> right, nothing else; Brahms p4 nothing moved.
+- This is the baseline for the landing reads of 2.603 and 2.604 (both queued on it) and for the next probes.
+
+## The full re-gather 20261220-night against 20261216-night (2026-12-20; Sean: *"After this landing run a regather while the hollow note head lane builds and works."*; pinned to main 57432a5ac; a Sonnet runner's report, files under `~/Desktop/ReEngrave-measure-raw-1220/report/`; a comparison of what CHANGED, judged only where his bars cover it)
+- CONTROL: 12-16 both logs clean; 12-20 Litolff clean; 12-20 BRAHMS HAS TWO WORD-CROP STALLS (`session job failed`, `crop
+  abandoned`), by the log's order inside the gathers of pages 1 and 4 -- both truth pages.
+- WHAT THE STALL COST (the manager's check): on Brahms p1 the night's file has 8 Violin bars (15-22, 46 notes) and some Horn
+  bars empty and red where 12-16 had them -- 132 items right -> gone; Brahms staves not named 7 -> 26, held out 0 -> 3, and the
+  red-marks equation no longer balances (121 against 89). The SAME code read cleanly (the e56c companion p1, no stall) loses
+  none of them. So this is the stalled crop, not a landed lane -- and the second time in two days (2.603 round 2's Brahms p1
+  lost its Horn label the same way). LESSON, to the ledger as its own row: an abandoned word crop is "cannot tell", and today
+  it becomes "no name", which holds a staff's bars out. A crop that timed out is read again before the page is closed, and a
+  page whose label crop never answered says so in the report. Not built; the cost is one page's worth of right notes a night.
+- HIS BARS, 12-16 -> 12-20 (traced files; Litolff pp 2, 3, 4, 6, 8, 9, 10; Brahms pp 1, 4): Litolff wrong -> right 154,
+  unwritten -> right 139, right -> wrong 12 (three of them the truth slips he has since corrected by word: Bassoon 89, Horn
+  94, Violin 106), unwritten -> wrong 16, right -> gone 17. Brahms wrong -> right 62, unwritten -> right 70, right -> wrong 10,
+  unwritten -> wrong 10, right -> gone 134 (132 of them the stall above). Named right -> wrong: Litolff extra notes in bars
+  marked as not adding up (p10 Timpani 295, p4 Horn 111 two, p4 Violin 99, p9 Trumpet 250, p6 Oboe 168 blue), extra slurs p4
+  Bassoon 102-103 and p6 Oboe 168-169; Brahms plain p4 Bassoon 67 B written B flat and Bassoon 71 a tie lost, the rest inside
+  red bars (p1 Flute 9; p4 Horn 68, Contrabass 78, Clarinet 73). Unwritten -> wrong written PLAIN: Litolff p4 Clarinet 102 B
+  written B flat, p6 Violin 169 A written F with the wrong length. Judged tiles: right -> wrong 0 on both; one tile each
+  moved toward right.
+- THE WHOLE MOVEMENT (change, not verdict): Litolff bars red 140 -> 134, notes plain 8,062 -> 7,735, blue 1,582 -> 1,932, not
+  written 4,145 -> 4,123, ties 606 -> 654, slurs 246 -> 243 solid + 31 dashed-unread, pitches changed 211, words +524 / -88,
+  key signatures read 267 -> 299. Brahms bars red 102 -> 121 (the stall), notes plain 15,225 -> 15,082, blue 1,142 -> 1,278,
+  ties 1,825 -> 1,844, slurs 1,006 -> 1,028 + 20 dashed, words +593 / -124, wedges +23 / -4.
