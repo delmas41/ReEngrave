@@ -8259,7 +8259,7 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
             if held is None and events and _bar_quarters(judged) is None:
                 # ROADMAP 2.603 r2 (rides `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`): a bar no meter judges, where a note the ink alone read stands as its
                 # own event -- every later onset in its voice rests on that guess, so those notes are GUESSED too, never plain
-                _n_after = _mark_onsets_after_a_guessed_note(events, split[0])
+                _n_after = _mark_onsets_after_a_guessed_note(events, split[0], _page_own_heads(rec))
                 if _n_after:
                     counters["notes_after_a_guessed_note_in_an_unjudged_bar"] = counters.get("notes_after_a_guessed_note_in_an_unjudged_bar", 0) + _n_after
             # ⚠️⚠️ ROADMAP 2.4c, AND IT IS TESTED ONLY WHERE `held` IS NONE.
@@ -11046,6 +11046,21 @@ def _scrub_cut_beams(portion: List[Dict[str, Any]]) -> None:
         g.pop("beam_states", None)
 
 
+_PAGE_OWN_HEADS: Dict[int, Tuple[Any, frozenset]] = {}
+
+
+def _page_own_heads(rec: "Record") -> frozenset:
+    """ROADMAP 2.603 r2: the subjects of the heads found by their likeness to the page's own half-note heads (`Q.GLYPH_BOX` source
+    `page_own_hollow_head`), read once per record. Empty with `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` off (none is filed)."""
+    hit = _PAGE_OWN_HEADS.get(id(rec))
+    if hit is not None and hit[0] is rec:
+        return hit[1]
+    subs = frozenset(str(o["subject"]) for o in rec.obs_of(Q.GLYPH_BOX) if (o.get("detail") or {}).get("source") == "page_own_hollow_head")
+    _PAGE_OWN_HEADS.clear()
+    _PAGE_OWN_HEADS[id(rec)] = (rec, subs)
+    return subs
+
+
 def _head_existence_guessed(h: Dict[str, Any]) -> bool:
     """ROADMAP 2.603 r2: the head's own existence is a guess -- the page ink alone read it (`STEM_END_INK_ONLY_REASON`, a NARROWED
     `Q.NOTEHEAD_IS_NOT_A_NOTEHEAD`: a stem-end head, a chord ring, or a head found by the page's own picture)."""
@@ -11054,13 +11069,15 @@ def _head_existence_guessed(h: Dict[str, Any]) -> bool:
                for x in [g] + [y for y in (g.get("also") or ()) if isinstance(y, dict)])
 
 
-def _mark_onsets_after_a_guessed_note(events: List[Dict[str, Any]], streams: Optional[List[List[Dict[str, Any]]]]) -> int:
+def _mark_onsets_after_a_guessed_note(events: List[Dict[str, Any]], streams: Optional[List[List[Dict[str, Any]]]],
+                                      page_own: Optional[frozenset] = None) -> int:
     """ROADMAP 2.603 r2 (Brahms p4 Timpani bar 72, round 1: a half rest found as a half note, blue, and the four eighths after it written PLAIN
     two beats late). THE RULE: in a bar no meter judges (`_bar_holds_out` gives no verdict), an event whose every head the ink alone read (its
     existence a guess, `_head_existence_guessed`) takes time no sum confirms, so every later event of its voice has its onset from that guess:
     GUESSED (blue, `onset_after_a_guessed_note`), never plain. A guessed head in a chord with a read head takes no time of its own and moves
     nothing. Never in a bar a meter judges (the sum confirms or holds the bar). Only with `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` on (OFF: 0,
-    the file unchanged). Returns how many notes and rests it marked."""
+    the file unchanged), and only after a head that switch found (`page_own`, `_page_own_heads`; None: any existence-guessed head) -- the
+    same fault after 2.438's stem-end heads and 2.444's chord rings is the loss ledger's, not this switch's. Returns how many it marked."""
     from . import page_own_hollow_heads as _POH
     if not _POH.enabled():
         return 0
@@ -11080,7 +11097,8 @@ def _mark_onsets_after_a_guessed_note(events: List[Dict[str, Any]], streams: Opt
                         n += 1
                 continue
             heads = [h for h in (ev.get("noteheads") or ()) if isinstance(h, dict)]
-            if ev.get("kind") != "rest" and heads and all(_head_existence_guessed(h) for h in heads):
+            if ev.get("kind") != "rest" and heads and all(_head_existence_guessed(h) and (page_own is None or str(h.get("glyph")) in page_own)
+                                                         for h in heads):
                 after = True
     return n
 

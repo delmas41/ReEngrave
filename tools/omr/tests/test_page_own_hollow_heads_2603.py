@@ -248,3 +248,12 @@ def test_export_a_guessed_head_in_a_chord_with_a_read_head_moves_nothing(monkeyp
     monkeypatch.setenv(POH.ENV, "1")
     evs[1]["noteheads"].append({"glyph": "glyph/4/1/8/2/99"})        # a read head on the same stem: the event's time is read
     assert E._mark_onsets_after_a_guessed_note(evs, None) == 0
+
+
+def test_export_only_after_a_head_this_switch_found(monkeypatch):
+    """The same fault after 2.438's stem-end heads is the loss ledger's: with the record's own page-own heads named, a guessed head this
+    switch did not find moves nothing (an old record reads the same ON and OFF)."""
+    E, evs = _bar72()
+    monkeypatch.setenv(POH.ENV, "1")
+    assert E._mark_onsets_after_a_guessed_note(evs, None, frozenset()) == 0
+    assert E._mark_onsets_after_a_guessed_note(evs, None, frozenset({"glyph/4/1/8/2/9"})) == 4
