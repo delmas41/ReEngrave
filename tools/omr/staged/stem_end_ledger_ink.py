@@ -228,3 +228,47 @@ def keeps(fact_value: Any, fact_detail: Optional[Dict[str, Any]], expected: Opti
     except (TypeError, ValueError):
         return False
     return printed >= expected
+
+
+#: ROADMAP 2.604 r2: the binder's `relation_source` where an arc's kind is left unread at a kept head (`arc_relation_at_kept_head`)
+KEPT_HEAD_POSITIONS_DIFFER = "kept_head_step_unread_positions_differ"
+
+
+def arc_relation_at_kept_head(relation: str, source: Optional[str], left: Sequence[Any], right: Sequence[Any], kept: Any) -> str:
+    """ROADMAP 2.604 r2 (Litolff p2 Flutes 44-45: his tie E flat to E flat written as a slur once the kept head let the arc bind). Pure.
+
+    A head kept by its printed ledger ink has its STEP unread (the box ledger reader abstained); its position is its box's. His rule
+    (page-facts, 2026-11-03): two heads at one position are one note whether or not a ledger count was read; an unread pitch is DOUBT where
+    the positions differ, never evidence of a different pitch. So where the binder read "different" from POSITIONS (`positions_local` /
+    `boxes_only`, a step unread) and an end whose step is unread is a kept head, the relation is "unread": no slur, the arc marked as with the
+    switch off. Positions that agree still make the tie. `left` / `right` = (head key, step or None); `kept` = the page's kept heads."""
+    if relation != "different" or source not in ("positions_local", "boxes_only") or not kept:
+        return relation
+    if any(k in kept and st is None for k, st in (left, right)):
+        return "unread"
+    return relation
+
+
+def ink_step(detail: Any) -> Optional[int]:
+    """ROADMAP 2.604 r2: the head's place on the staff as its own INK puts it (`read`'s `side` and `dist_sp`, the head centre's distance past
+    the outer line at its x, in local spaces): half-steps from the top line, as `Q.NOTEHEAD_POSITION` counts them (negative above, 8 + below).
+    None where the read did not place it."""
+    d = detail or {}
+    side, dist = d.get("side"), d.get("dist_sp")
+    if side not in (-1, 1) or not isinstance(dist, (int, float)):
+        return None
+    k = int(math.floor(2.0 * float(dist) + 0.5))
+    return -k if side == -1 else 8 + k
+
+
+def doubles_a_read_head(step: Optional[int], stem: Any, mates: Sequence[Any]) -> Optional[str]:
+    """ROADMAP 2.604 r2 (Litolff p4 Oboe bar 94: the kept ring box is the printed A flat a detector box above it already writes). Pure.
+    A chord never prints one note twice on one stem (two voices at one note take a stem each way): a kept head whose own ink puts it at
+    the place of a READ head on ITS stem is that head seen again -- not a second note. `mates` = (subject, stem, decided step) of the
+    page's other heads. Returns the read head's subject, or None. NEVER where the kept head's ink place is unread or its stem unknown."""
+    if step is None or stem is None:
+        return None
+    for sub, st, pos in mates:
+        if st == stem and pos is not None and int(pos) == int(step):
+            return str(sub)
+    return None

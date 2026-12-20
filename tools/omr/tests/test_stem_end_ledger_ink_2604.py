@@ -158,3 +158,52 @@ def test_lost_heads_rungs_all_stop_within_reach(name):
     ink, head, ys, sp, _ = _case(name)
     f = SL.read(ink, head, ys, sp)
     assert all(max(r["reach_sp"]) <= SL.REACH_MAX_SP for r in f["rungs"] if "reach_sp" in r)
+
+
+# ROADMAP 2.604 round 2, fault A -- the real rows of Litolff p2 Flutes bars 44-45 (round 1's ON re-adjudication of the saved gather):
+# run 51 (`glyph/2/1/0/10/3`, the arc over the two chords) bound its left end to the KEPT head `glyph/2/1/0/10/9` (step unread:
+# `far_head_ledger_unread`, the ledger-box reader "count does not fit"; local position -6.04, its box's) and its right end to the read
+# `glyph/2/1/0/11/2` (ledger step -6, local position -7.16): local_dy 0.56 sp >= 0.435 -> "different" -> a slur where Sean has his tie
+# E flat to E flat. With the switch OFF the left end was open (`unread_ink_at_end`, the kept head's own ink), so the kept head took no
+# held end; the kind came from a place the pipeline marks unread.
+P2_LEFT, P2_RIGHT = ("glyph/2/1/0/10/9", None), ("glyph/2/1/0/11/2", -6)
+
+
+def test_p2_flutes_44_45_slur_from_a_kept_heads_box_place_is_unread():
+    kept = frozenset({"glyph/2/1/0/10/9"})
+    # round 1 (no kept set reaches the binder): the slur stands -- the control fails without the rule
+    assert SL.arc_relation_at_kept_head("different", "positions_local", P2_LEFT, P2_RIGHT, frozenset()) == "different"
+    assert SL.arc_relation_at_kept_head("different", "positions_local", P2_LEFT, P2_RIGHT, kept) == "unread"
+
+
+def test_kept_head_relation_never_touches_what_it_should_not():
+    kept = frozenset({"glyph/2/1/0/10/9"})
+    # positions that agree still make the tie (round 1's p10 ties at kept heads)
+    assert SL.arc_relation_at_kept_head("same", "positions_local", P2_LEFT, P2_RIGHT, kept) == "same"
+    # two READ steps that differ stay a slur; an arc with no kept head is untouched
+    assert SL.arc_relation_at_kept_head("different", None, ("glyph/2/1/0/10/9", -7), P2_RIGHT, kept) == "different"
+    assert SL.arc_relation_at_kept_head("different", "positions_local", ("glyph/x", None), P2_RIGHT, kept) == "different"
+
+
+# ROADMAP 2.604 round 2, small item -- Litolff p4 Oboe bar 94 (his "F5+Ab5/2~"): the kept ring box `glyph/4/0/1/11/14` is the printed
+# A flat that the detector box `glyph/4/0/1/11/12` (decided ledger place -2, stem obs:090423) already writes. Round 1 left it unwritten only
+# because GATHER's box-overlap twin rule grouped it with `glyph/4/0/1/11/13` -- the F5 dyad head, ANOTHER note -- and the F5 box was the
+# more confident: had the ring box been the more confident, the F5 would have gone and the A flat been written twice. The real rows:
+P4_KEPT_READ = {"head_from": "ink", "source": "chord_head_ring", "side": -1, "dist_sp": 0.921, "needed": 1, "space_px": 15.75, "edge_y": 566.5}
+P4_STEM = "obs:090423"
+
+
+def test_p4_kept_ring_box_is_the_read_ab_seen_again_by_its_ink():
+    assert SL.ink_step(P4_KEPT_READ) == -2
+    mates = [("glyph/4/0/1/11/12", P4_STEM, -2), ("glyph/4/0/1/11/13", P4_STEM, 0)]
+    assert SL.doubles_a_read_head(SL.ink_step(P4_KEPT_READ), P4_STEM, mates) == "glyph/4/0/1/11/12"
+    # the never: another place, another stem, or an unread place is no double
+    assert SL.doubles_a_read_head(-1, P4_STEM, mates) is None
+    assert SL.doubles_a_read_head(-2, "obs:other", mates) is None
+    assert SL.doubles_a_read_head(None, P4_STEM, mates) is None
+
+
+def test_ink_step_below_the_staff():
+    assert SL.ink_step({"side": 1, "dist_sp": 1.03}) == 10
+    assert SL.ink_step({"side": 1, "dist_sp": 0.48}) == 9
+    assert SL.ink_step({}) is None
