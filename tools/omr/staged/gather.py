@@ -1922,6 +1922,132 @@ def gather_chord_head_rings(log: Log, cells: Sequence[Any], local: Dict[int, Tup
                 print(f"  gather chord head rings {cell_key}: {n_filed} box(es)")
 
 
+#: ROADMAP 2.603: of the refusals below the likeness cut-off, only the closest this many per page are filed one by one (all are counted)
+PAGE_OWN_HOLLOW_NEAR_MISSES_FILED = 20
+
+
+def gather_page_own_hollow_heads(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]], *,
+                                 conf_threshold: float = 0.25, progress: bool = False, pws: Any = None) -> Dict[int, Dict[str, Any]]:
+    """ROADMAP 2.603 (flag `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, default OFF; the caller gates). STAGED GATHER; decides nothing.
+
+    A hollow head the detector never boxed, read from its own ink by its likeness to THIS PAGE'S OWN half-note heads
+    (`page_own_hollow_heads`, which holds the rule, its nevers and what would falsify it). Per page: the picture is learned from the
+    detector's half-note boxes at the production floor (each re-centred on its ink); every mark on a line or in a space that looks like
+    it, where no head box of any reader stands, is APPENDED to its bar's `detections` under `READERS.RESCUE_STEM_HEAD` (`source`
+    `page_own_hollow_head`) -- the path 2.444's chord rings take, so every per-box GATHER reader below (re-centre, place, ink, stem,
+    ownership) reads it as it reads any head; the box is the head's size round its ink centre (it identifies; every value is read from
+    the ink). The ink alone read it, so ADJUDICATE refuses it where any claim holds its ink and writes the rest GUESSED (blue).
+    A page with too few plain heads to learn from reads nothing and says so; every refusal at or above the cut-off is filed with why,
+    its likeness and its nearest read head; below the cut-off the closest are filed and all are counted. Returns the per-page counts."""
+    import numpy as np
+    from . import page_own_hollow_heads as POH
+    from . import stem_end_heads as SEH
+    from ..template_matcher import SymbolDetection
+    page_binary = getattr(getattr(pws, "page", None), "binary", None)
+    out: Dict[int, Dict[str, Any]] = {}
+    if page_binary is None:
+        return out
+    ink = np.asarray(page_binary) == 0
+    for p in sorted({c.page_index for c in cells or ()}):
+        pcells = [c for c in cells if c.page_index == p and local.get(c.staff_index) is not None and getattr(c, "bbox_page_px", None)
+                  and getattr(c, "upscale_factor", None) and len(list(getattr(c, "staff_line_ys_canonical", None) or ())) == 5]
+        if not pcells:
+            continue
+        staves: List[Dict[str, Any]] = []
+        for c in pcells:
+            up, bb = float(c.upscale_factor), c.bbox_page_px
+            staves.append({"x0": float(bb[0]), "x1": float(bb[2]), "ys": [float(bb[1]) + float(y) / up for y in c.staff_line_ys_canonical],
+                           "cell": c})
+        sp = float(np.median([(s["ys"][4] - s["ys"][0]) / 4.0 for s in staves]))
+        heads: List[Tuple[float, float, float, float]] = []
+        plain_hollow: List[Tuple[float, float, float, float]] = []
+        plain_black: List[Tuple[float, float, float, float]] = []
+        others: List[Tuple[Tuple[float, float, float, float], str]] = []
+
+        def _new(boxes: List[Any], pb: Any) -> bool:      # a padded bar repeats its neighbour's edge boxes: one mark counts once
+            cx, cy = (pb[0] + pb[2]) / 2.0, (pb[1] + pb[3]) / 2.0
+            return not any(abs((b[0] + b[2]) / 2.0 - cx) < 0.3 * sp and abs((b[1] + b[3]) / 2.0 - cy) < 0.3 * sp for b in boxes)
+        for c in pcells:
+            k = local[c.staff_index]
+            for d in detections.get(R.cell(p, k[0], k[1], c.measure_index).to_key()) or ():
+                pb = _page_box(c, d)
+                if pb is None:
+                    continue
+                name = str(d.smufl_name)
+                if SEH.is_head(name):
+                    heads.append(pb)
+                    if float(d.confidence) >= conf_threshold and POH.is_hollow_class(name) and _new(plain_hollow, pb):
+                        plain_hollow.append(pb)
+                    elif float(d.confidence) >= conf_threshold and POH.is_black_class(name) and _new(plain_black, pb):
+                        plain_black.append(pb)
+                elif name.startswith(POH.OTHER_MARK_PREFIXES) and float(d.confidence) >= POH.OTHER_MARK_FLOOR:
+                    others.append((pb, name))
+        first = min(pcells, key=lambda c: (local[c.staff_index], c.measure_index))
+        fk = local[first.staff_index]
+        first_sub = R.cell(p, fk[0], fk[1], first.measure_index)
+        taught = POH.learn_page(ink, staves, plain_hollow, plain_black, sp)
+        learned = {"line": taught["learned_from"].get(0, 0), "space": taught["learned_from"].get(1, 0),
+                   "half_note_boxes": len(plain_hollow), "black_boxes": len(plain_black),
+                   "thick_cut_sp": None if taught.get("thick_cut") is None else round(float(taught["thick_cut"]), 3)}
+        counts: Dict[str, int] = {}
+        if taught.get("why"):
+            counts[taught["why"]] = 1
+            log.abstain(first_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame_cell(first.measure_index),
+                        reason=ABSTAIN.AMBIGUOUS, why="page_own_hollow:" + taught["why"], page_own={"learned": learned})
+            out[p] = {"found": 0, "refused": counts, "learned": learned}
+            continue
+        found, refused = POH.read_page(ink, taught, staves, heads, others, sp)
+        below = sorted([r for r in refused if r["why"] == POH.WHY_BELOW], key=lambda r: -r["score"])
+        for r in refused:
+            counts[r["why"]] = counts.get(r["why"], 0) + 1
+        for r in [r for r in refused if r["why"] != POH.WHY_BELOW] + below[:PAGE_OWN_HOLLOW_NEAR_MISSES_FILED]:
+            s = r.get("staff")
+            c = s["cell"] if s else first
+            kk = local[c.staff_index]
+            log.abstain(R.cell(p, kk[0], kk[1], c.measure_index), Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD,
+                        frame=frame_cell(c.measure_index), reason=ABSTAIN.AMBIGUOUS, why="page_own_hollow:" + r["why"],
+                        page_own={"likeness": r["score"], "accept": POH.ACCEPT, "margin": round(r["score"] - POH.ACCEPT, 4),
+                                  "centre_page": [round(r["cx"], 1), round(r["cy"], 1)], "step_read": r.get("step_float"),
+                                  "nearest_read_head_sp": r.get("nearest_head_sp"), "other": r.get("other"),
+                                  "thick_sp": r.get("thick_sp"), "missing_ledgers": r.get("missing")})
+        n_filed = 0
+        for f in found:
+            c = f["staff"]["cell"]
+            kk = local[c.staff_index]
+            up, bb = float(c.upscale_factor), c.bbox_page_px
+            bx0, by0, bx1, by1 = f["box"]
+            cell_sub = R.cell(p, kk[0], kk[1], c.measure_index)
+            lst = detections.get(cell_sub.to_key())
+            if lst is None:
+                lst = []
+                detections[cell_sub.to_key()] = lst
+            nd = SymbolDetection(cell=c, smufl_name=POH.head_class(f["step"]), category="notehead",
+                                 x_canonical=int(round((bx0 - bb[0]) * up)), y_canonical=int(round((by0 - bb[1]) * up)),
+                                 width_canonical=int(round((bx1 - bx0) * up)), height_canonical=int(round((by1 - by0) * up)),
+                                 confidence=SEH.FLOOR)
+            g = R.glyph(p, kk[0], kk[1], c.measure_index, len(lst))
+            frame = frame_cell(c.measure_index)
+            page_box = _page_box(c, nd)
+            box_detail: Dict[str, Any] = {
+                "category": "notehead", "source": POH.SOURCE, "read_from": "page_ink",
+                "page_own": {"likeness": f["score"], "accept": POH.ACCEPT, "picture": "line" if f["picture"] == 0 else "space",
+                             "step_read": f["step_float"], "thick_sp": f.get("thick_sp"), "nearest_read_head_sp": f.get("nearest_head_sp"),
+                             "centre_page": [round(f["cx"], 1), round(f["cy"], 1)], "learned": learned}}
+            if page_box is not None:
+                px0, py0, px1, py1 = page_box
+                box_detail.update(bbox_page_px=[px0, py0, px1, py1], x_center_page=(px0 + px1) / 2.0, y_center_page=(py0 + py1) / 2.0)
+            log.observe(g, Q.GLYPH_BOX, (nd.smufl_name, nd.x_canonical, nd.y_canonical, nd.width_canonical, nd.height_canonical),
+                        reader=READERS.RESCUE_STEM_HEAD, frame=frame, score=float(nd.confidence), **box_detail)
+            log.observe(g, Q.GLYPH_CONF, float(nd.confidence), reader=READERS.RESCUE_STEM_HEAD, frame=frame, score=float(nd.confidence))
+            log.observe(g, Q.NOTEHEAD_CLASS, nd.smufl_name, reader=READERS.RESCUE_STEM_HEAD, frame=frame, score=float(nd.confidence))
+            lst.append(nd)
+            n_filed += 1
+        out[p] = {"found": n_filed, "refused": counts, "learned": learned}
+        if progress:
+            print(f"  gather page-own hollow heads p{p}: {n_filed} found, refused {counts}, learned {learned}")
+    return out
+
+
 def _staff_home_finder(pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], p: int) -> Any:
     """Round 2 (lane-stem-end-head): `home_of(x, y, c)` -> the cell of page `p` whose STAFF LINES stand around the page point (its top
     line to its bottom line, half a space of slack: a head in the top or bottom space) and whose x span holds it, when that is NOT the
@@ -19284,6 +19410,14 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         # both rescues (their boxes count as seen), BEFORE every `detections` walker, for the rescue's reason: a kept box is appended in place.
         if _SEH.chord_rings_enabled():
             gather_chord_head_rings(log, cells, local, detections, progress=progress, pws=pws)
+
+        # ROADMAP 2.603 (flag `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, default OFF): a hollow head no box holds, by its likeness to the page's own
+        # half-note heads. AFTER every head rescue (their boxes count as standing: it only adds), BEFORE every `detections` walker, for the
+        # rescue's reason: a found head is appended in place so every per-box reader reads it. The claims (clef, key, arcs, words) are filed
+        # later in GATHER: ADJUDICATE meets them on the found head's ink (`stem_end_heads.is_ink_only`), as for the chord rings.
+        from . import page_own_hollow_heads as _POH
+        if _POH.enabled():
+            gather_page_own_hollow_heads(log, cells, local, detections, conf_threshold=conf_threshold, progress=progress, pws=pws)
 
         # ⚠️ ROADMAP 2.114 (flag `OMR_SECOND_HOLLOW_DETECTOR`, default OFF, allow-list; landed OFF 2026-10-14). After the rescue, BEFORE every reader that walks `detections`.
         # No parameter: the flag alone builds the detector (`second_hollow.default_detector`), so the CLI, the web app and the tests

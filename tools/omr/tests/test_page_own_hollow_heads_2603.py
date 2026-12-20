@@ -1,0 +1,139 @@
+"""ROADMAP 2.603 -- a hollow head the detector never boxes, read by its likeness to the page's own half-note heads
+(STAGED GATHER, `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, default OFF).
+
+Controls are REAL pixels (`fixtures/page_own_hollow_heads_2603.npz`): slices of the Litolff plate (Beethoven 5/i) and of Mozart 40
+(Baerenreiter) cut round marks, with the page's own pictures learned on the whole page by `learn_page` from the detector's half-note
+boxes, the staff's five lines, the head boxes the record held there and the other marks' boxes:
+
+* (a) six of Sean's tiles he named hollow heads ("1-11 hollow heads", 2026-12-19; tiles 1, 3, 5, 7, 9, 11) -- no head box holds any of
+  them, so with the switch OFF nothing reads them; ON each is found on its line or space;
+* (b) his tile 12, "an 8th note and a slur" -- refused (as thick as the page's filled heads);
+* (c) a G clef's lower loop (refused: the clef's box) and a tremolo slash across a stem (refused: below the likeness cut-off);
+* (d) a half-note head the detector boxed -- nothing is added.
+Each guard is shown able to fail: the thickness cut, the clef's box, the likeness cut-off and the head box taken away.
+"""
+import json
+import pathlib
+
+import numpy as np
+import pytest
+
+from tools.omr.staged import page_own_hollow_heads as POH
+from tools.omr.staged import stem_end_heads as SEH
+
+FIX = pathlib.Path(__file__).parent / "fixtures" / "page_own_hollow_heads_2603.npz"
+
+
+def _load():
+    z = np.load(FIX)
+    meta = json.loads(str(z["meta"]))
+    taught = {}
+    for k, t in meta["taught"].items():
+        pics = {par: z["pic_%s_%d" % (k, par)] for par in (0, 1) if ("pic_%s_%d" % (k, par)) in z.files}
+        taught[k] = dict(pictures=pics, thick_cut=t["thick_cut"], sp=t["sp"], lt=t["lt"])
+    cases = {}
+    for m in meta["cases"]:
+        h, w = m["shape"]
+        ink = np.unpackbits(z["ink_" + m["name"]])[: h * w].reshape(h, w).astype(bool)
+        cases[m["name"]] = (m, ink)
+    return cases, taught
+
+
+CASES, TAUGHT = _load()
+
+
+def _read(name, accept=POH.ACCEPT, thick_cut=None, heads=None, others=None):
+    m, ink = CASES[name]
+    t = dict(TAUGHT[m["taught"]])
+    if thick_cut is not None:
+        t["thick_cut"] = thick_cut
+    return POH.read_page(ink, t, m["staves"], m["heads"] if heads is None else heads,
+                         [(tuple(b), c) for b, c in m["others"]] if others is None else others, t["sp"], lt=t["lt"], accept=accept)
+
+
+def _at(name, got):
+    m, _ink = CASES[name]
+    sp = TAUGHT[m["taught"]]["sp"]
+    tx, ty = m["target"]
+    return [f for f in got if abs(f["cx"] - tx) <= 0.6 * sp and abs(f["cy"] - ty) <= 0.5 * sp]
+
+
+FOUND = ["tile1", "tile3", "tile5", "tile7", "tile9", "tile11"]
+
+
+def test_switch_default_off(monkeypatch):
+    monkeypatch.delenv(POH.ENV, raising=False)
+    assert not POH.enabled()
+    monkeypatch.setenv(POH.ENV, "1")
+    assert POH.enabled()
+
+
+@pytest.mark.parametrize("name", FOUND)
+def test_a_his_hollow_heads_off_nothing_on_found(name):
+    m, _ink = CASES[name]
+    sp = TAUGHT[m["taught"]]["sp"]
+    tx, ty = m["target"]
+    # OFF: no head box of any reader stands on it, so nothing in the record reads it
+    assert not [b for b in m["heads"] if b[0] - 0.2 * sp <= tx <= b[2] + 0.2 * sp and b[1] - 0.2 * sp <= ty <= b[3] + 0.2 * sp]
+    found, _ref = _read(name)
+    at = _at(name, found)
+    assert len(at) == 1, (name, [(round(f["cx"]), round(f["cy"]), f["score"]) for f in found])
+    f = at[0]
+    assert f["score"] >= POH.ACCEPT and abs(f["step_float"] - f["step"]) <= POH.STEP_TOL
+    assert POH.head_class(f["step"]).startswith("noteheadHalf")
+
+
+def test_b_tile12_eighth_with_slur_refused():
+    found, ref = _read("tile12")
+    assert not _at("tile12", found)
+    assert any(r["why"] == POH.WHY_FILLED for r in _at("tile12", ref))
+
+
+def test_b_can_fail_with_the_thickness_cut_loosened():
+    found, _ref = _read("tile12", thick_cut=10.0)
+    assert _at("tile12", found)
+
+
+def test_c_clef_loop_refused_by_the_clef():
+    found, ref = _read("clef_loop")
+    assert not _at("clef_loop", found)
+    assert any(r["why"] == POH.WHY_OTHER_MARK and str(r.get("other", "")).startswith("clef") for r in _at("clef_loop", ref))
+
+
+def test_c_clef_loop_can_fail_without_the_clef():
+    found, _ref = _read("clef_loop", others=[])
+    assert _at("clef_loop", found)
+
+
+def test_c_tremolo_slash_refused_below_the_cut():
+    found, ref = _read("tremolo")
+    assert not _at("tremolo", found)
+    assert any(r["why"] == POH.WHY_BELOW and r["score"] < POH.ACCEPT for r in _at("tremolo", ref))
+
+
+def test_c_tremolo_can_fail_with_the_cut_loosened():
+    found, _ref = _read("tremolo", accept=0.55)
+    assert _at("tremolo", found)
+
+
+def test_d_a_boxed_head_adds_nothing():
+    found, _ref = _read("boxed")
+    assert not _at("boxed", found)
+
+
+def test_d_can_fail_without_the_head_box():
+    found, _ref = _read("boxed", heads=[])
+    assert _at("boxed", found)
+
+
+def test_found_head_is_ink_only_so_written_guessed():
+    """ADJUDICATE holds an ink-only head NARROWED (written blue) and refuses it where a claim holds its ink."""
+    assert SEH.PAGE_OWN_HOLLOW_SOURCE == POH.SOURCE
+    assert SEH.is_ink_only({"source": POH.SOURCE})
+
+
+def test_too_few_plain_heads_reads_nothing():
+    m, ink = CASES["tile1"]
+    t = POH.learn_page(ink, m["staves"], [], [], TAUGHT[m["taught"]]["sp"])
+    assert t["why"] == POH.WHY_TOO_FEW and not t["pictures"]
+    assert POH.read_page(ink, t, m["staves"], [], [], TAUGHT[m["taught"]]["sp"]) == ([], [])
