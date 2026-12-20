@@ -697,3 +697,15 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
   EXPORT; Clarinet 72; Bassoon 18 for the truth session. COUNTED ON THE SIDE, NOT EXAMINED: the second tie of a tied chord --
   Breitkopf 19 right, 7 lost; Litolff 62 right, 110 lost (the pocket plate: recount on the full-size plate before it steers
   anything).
+
+## MANAGER'S CORRECTION (2026-12-20 evening): two different slur-end rules were being spoken of as one
+- Sean, told that Probe AH's dry run of "the slur's end takes the note it stands over" failed: *"that seems different than what I
+  last suggested to you, which was that a continuation of the curve of the slur would run into the note that it belongs to. Are
+  you confusing the two? Is this just a language issue?"* -- It is not language; they are two rules, and the manager's message ran
+  them together. OURS ("the end takes the note whose column its ink end stands in", `OMR_ARC_END_WHERE_ITS_INK_ENDS`) is what
+  2.595 rounds 8-9 and Probe AH dry-ran and what failed. HIS (the curve continued runs into its note, 2026-12-19) was tried once,
+  by Probe X, with a straight line off a trace that stopped at the detector's box joins -- it could not reproduce his own Cello
+  88-89 case. His rule has had no fair test. Probe AI gives it one: the slur's ink followed end to end as one stroke, its CURVE
+  continued to the first head ink, counted both ways on both publishers, his case first on both printings.
+- LESSON: a rule is named by whose it is and what it measures every time it is reported; "the same result as rounds 8-9" was true
+  of our rule and said nothing about his.
