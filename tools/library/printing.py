@@ -6,18 +6,24 @@ staged CLI can call :func:`pocket_notice` for one line without loading anything 
 
 THE RULE, in a musician's words (the numbers stand beside it, never in it):
 
-    A pocket score is a page printed small -- about half the size of a conductor's
-    score page.  It is told by the PAGE as printed on paper (its size, and the staff
-    space in millimetres on paper), never by the scan: a coarse scan of a large page
-    is a large printing, and a fine scan of a small page is still a pocket one.
-    How fine the scan is (pixels to a staff space) is a separate fact, reported
-    beside it and never part of the class.
+    A pocket score is a page printed small -- a paperback's page, well under a
+    conductor's score page.  It is told by the PAGE as printed on paper, never by
+    the scan: a coarse scan of a large page is a large printing, and a fine scan of
+    a small page is still a pocket one.  How fine the scan is (pixels to a staff
+    space) is a separate fact, reported beside it and never part of the class.
+    The staff space in millimetres on paper is reported beside the class too, but
+    does not decide it: pocket scores print 0.6-1.0 mm and conductor's scores
+    0.6-1.5 mm, so it overlaps (a dense 9.6 in page of Rachmaninoff holds 0.60).
 
-    The class WARNS and orders; it never refuses.  The numbers below are tuned on
-    the editions this library holds (CLAUDE.md §4: a cut-off is a measurement), so a
-    source is called pocket only where BOTH the page is short and the printed staff
-    space is small, and a source that fits only one of the two is called "unclear"
-    and is left where it was.
+    A page under 5 in is not called a printing at all: every such PDF we hold is a
+    thumbnail scan whose resolution label is a placeholder, so its printed size
+    cannot be known from the file ("unknown", never "pocket").
+
+    The class WARNS and orders; it never refuses.  The boundary is tuned on the
+    editions this library holds and there is no gap in them (CLAUDE.md §4: a
+    cut-off is a measurement): the long side of the page runs continuously from
+    6.4 in to 13 in with its sparsest stretch at 9.0 in, so the boundary sits
+    there and a page within half an inch of it is said to be "near the boundary".
 """
 from __future__ import annotations
 
@@ -27,35 +33,35 @@ from typing import Iterable, Optional
 
 from tools.library import score_library as lib
 
-#: Boundary numbers (see benchmarks/library-printing-size-2026-12/FINDINGS.md for how
-#: they were measured).  A page shorter than this is a small page; a conductor's
-#: score page is 11-14 in.
-POCKET_PAGE_HEIGHT_IN = 9.0
-#: A staff space smaller than this on paper (millimetres) is small print.
-POCKET_STAFF_SPACE_MM = 0.9
+#: Boundary numbers (benchmarks/library-printing-size-2026-12/FINDINGS.md).
+#: A page whose long side is under this is a small page; a conductor's score page is 11-14 in.
+POCKET_PAGE_LONG_SIDE_IN = 9.0
+#: Within this of the boundary the class is a guess either way and says so.
+NEAR_BOUNDARY_IN = 0.5
+#: Under this the PDF's page size is a placeholder (thumbnail scans), not a printing.
+CREDIBLE_PAGE_LONG_SIDE_IN = 5.0
 
-POCKET, FULL, UNCLEAR, UNKNOWN = "pocket", "full", "unclear", "unknown"
+POCKET, FULL, UNKNOWN = "pocket", "full", "unknown"
 
 
 def printed_class(scan: Optional[dict]) -> str:
-    """"pocket" / "full" / "unclear" (the two printed measures disagree) / "unknown"
-    (not measured, or not enough in the file to say).  Never reads the scan's pixels."""
+    """"pocket" / "full" / "unknown" (not measured, or not a credible printed page).
+    Decided by the printed page alone; never reads the scan's pixels."""
     if not scan or scan.get("kind") in (None, "empty", "unreadable"):
         return UNKNOWN
     page = scan.get("page_in")
     if not page:
         return UNKNOWN
-    height = max(page)                       # a landscape page is still the long side
-    small_page = height < POCKET_PAGE_HEIGHT_IN
-    mm = scan.get("staff_space_mm")
-    if mm is None:                           # staff space owed / not found: the page alone
-        return POCKET if small_page else UNKNOWN
-    small_print = mm < POCKET_STAFF_SPACE_MM
-    if small_page and small_print:
-        return POCKET
-    if not small_page and not small_print:
-        return FULL
-    return UNCLEAR
+    long_side = max(page)                    # a landscape page is still the long side
+    if long_side < CREDIBLE_PAGE_LONG_SIDE_IN:
+        return UNKNOWN
+    return POCKET if long_side < POCKET_PAGE_LONG_SIDE_IN else FULL
+
+
+def near_boundary(scan: Optional[dict]) -> bool:
+    page = (scan or {}).get("page_in")
+    return bool(page) and printed_class(scan) != UNKNOWN and \
+        abs(max(page) - POCKET_PAGE_LONG_SIDE_IN) <= NEAR_BOUNDARY_IN
 
 
 def printed_area_in2(scan: Optional[dict]) -> float:
@@ -81,7 +87,7 @@ def describe(scan: Optional[dict]) -> str:
     if cls == UNKNOWN or not scan or not scan.get("page_in"):
         return "printing not measured"
     w, h = scan["page_in"]
-    bits = [f"{cls} {w:.1f} x {h:.1f} in"]
+    bits = [f"{cls} {w:.1f} x {h:.1f} in" + (" (near the boundary)" if near_boundary(scan) else "")]
     if scan.get("staff_space_mm") is not None:
         bits.append(f"staff space {scan['staff_space_mm']:.2f} mm")
     if fineness(scan):
@@ -164,7 +170,7 @@ def pocket_notice(pdf_path: str | Path) -> Optional[str]:
     mine = f"{pdf.name} is a POCKET-SIZE printing ({describe(scan)})"
     better = [e for e in _siblings(pdf)
               if e.get("work_id") == data.get("work_id") and e["_pdf"].resolve() != pdf
-              and printed_class(e.get("scan")) in (FULL, UNCLEAR)
+              and printed_class(e.get("scan")) == FULL
               and printed_area_in2(e.get("scan")) > printed_area_in2(scan)]
     better.sort(key=lambda e: printing_key(e.get("scan")), reverse=True)
     if better:

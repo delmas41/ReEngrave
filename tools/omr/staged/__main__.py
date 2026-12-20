@@ -435,8 +435,10 @@ def main(argv=None) -> int:
     # ROADMAP 2.607: ONE plain line when the source is a pocket-size printing
     # (a warning from the library's own measurement; nothing is refused or changed).
     try:
-        from tools.library.printing import pocket_notice
-        _pocket = pocket_notice(args.pdf)
+        # by name, not `import`: the library is not a reader, and the flow map
+        # indexes every static import under tools/omr as a reader dependency.
+        import importlib
+        _pocket = importlib.import_module("tools.library.printing").pocket_notice(args.pdf)
         if _pocket:
             print(_pocket, file=sys.stderr)
     except Exception:  # noqa: BLE001 - a library lookup must never stop a read

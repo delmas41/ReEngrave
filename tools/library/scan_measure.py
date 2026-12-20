@@ -250,11 +250,18 @@ def iter_editions(work: str = "", root: Path | None = None):
 
 def measure_all(*, work: str = "", staff_space: bool = True, force: bool = False,
                 limit: int | None = None, root: Path | None = None,
-                progress: bool = False) -> dict:
+                progress: bool = False, max_long_side: float | None = None) -> dict:
+    """Measure every held edition.  ``max_long_side`` (inches) restricts the slow
+    staff-space pass to editions already measured as that small or smaller -- the
+    zone where pocket and full size are told apart."""
     counts = {"measured": 0, "current": 0, "failed": 0}
-    for i, (path, _data) in enumerate(iter_editions(work, root)):
+    for i, (path, data) in enumerate(iter_editions(work, root)):
         if limit is not None and i >= limit:
             break
+        if max_long_side is not None:
+            page = (data.get("scan") or {}).get("page_in")
+            if not page or max(page) > max_long_side:
+                continue
         result = measure_edition(path, staff_space=staff_space, force=force)
         counts[result] += 1
         if progress and result != "current":

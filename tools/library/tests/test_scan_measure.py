@@ -118,7 +118,7 @@ def _scan_block(w, h, mm, px=None):
 
 
 class TestThePocketRule(unittest.TestCase):
-    """Both sides of the boundary, on the two real Beethoven numbers and their neighbours."""
+    """Both sides of the boundary, on the two real Beethoven printings and their neighbours."""
 
     def test_the_two_beethoven_printings(self):
         self.assertEqual(printing.printed_class(_scan_block(4.83, 6.35, 0.67, 15.8)), "pocket")
@@ -131,9 +131,22 @@ class TestThePocketRule(unittest.TestCase):
     def test_a_fine_scan_of_a_small_page_is_still_pocket(self):
         self.assertEqual(printing.printed_class(_scan_block(4.8, 6.4, 0.68, 60.0)), "pocket")
 
-    def test_where_the_two_printed_measures_disagree_it_is_unclear_not_pocket(self):
-        self.assertEqual(printing.printed_class(_scan_block(4.8, 6.4, 1.3)), "unclear")
-        self.assertEqual(printing.printed_class(_scan_block(9.5, 12.0, 0.6)), "unclear")
+    def test_the_boundary_sits_between_the_nearest_held_pages_and_says_when_it_is_near(self):
+        small = _scan_block(6.0, 8.99, 1.33, 26.4)       # Glinka, the largest pocket page we hold
+        large = _scan_block(6.38, 9.01, 1.11, 6.2)       # Haydn, the smallest full page we hold
+        self.assertEqual(printing.printed_class(small), "pocket")
+        self.assertEqual(printing.printed_class(large), "full")
+        self.assertTrue(printing.near_boundary(small) and printing.near_boundary(large))
+        self.assertIn("near the boundary", printing.describe(small))
+        self.assertFalse(printing.near_boundary(_scan_block(9.02, 12.02, 1.29)))
+
+    def test_the_staff_space_on_paper_does_not_decide_the_class(self):
+        # Rachmaninoff, The Bells: a dense 9.6 in page printed at 0.60 mm.
+        self.assertEqual(printing.printed_class(_scan_block(6.41, 9.57, 0.60, 10.7)), "full")
+        self.assertEqual(printing.printed_class(_scan_block(5.2, 7.5, 1.40, 30)), "pocket")
+
+    def test_a_thumbnail_scan_with_a_placeholder_resolution_is_unknown_not_pocket(self):
+        self.assertEqual(printing.printed_class(_scan_block(2.38, 2.82, 0.25, 3.9)), "unknown")
 
     def test_unmeasured_is_unknown(self):
         self.assertEqual(printing.printed_class(None), "unknown")
@@ -238,7 +251,7 @@ class TestBackfill(unittest.TestCase):
 class TestThePocketWarning(unittest.TestCase):
     def _store(self):
         store = _Store(self)
-        small = store.add("small", make_scan, w_in=2.4, h_in=3.2, spacing=16)
+        small = store.add("small", make_scan, w_in=3.4, h_in=5.2, spacing=16)
         big = store.add("big", make_coarse_large_page)
         # A large page printed with ordinary spacing, made cheaply: record the block, not the pixels.
         lib.set_sidecar_block(big, "scan", _scan_block(9.02, 12.02, 1.29, 30.5))
@@ -256,14 +269,38 @@ class TestThePocketWarning(unittest.TestCase):
         small, big = self._store()
         self.assertIsNone(printing.pocket_notice(big))
         with tempfile.TemporaryDirectory() as d:
-            self.assertIsNone(printing.pocket_notice(make_scan(Path(d) / "x.pdf", 2.4, 3.2, 16)))
+            self.assertIsNone(printing.pocket_notice(make_scan(Path(d) / "x.pdf", 3.4, 5.2, 16)))
 
     def test_with_no_larger_printing_held_it_says_so(self):
         store = _Store(self)
-        small = store.add("small", make_scan, w_in=2.4, h_in=3.2, spacing=16)
+        small = store.add("small", make_scan, w_in=3.4, h_in=5.2, spacing=16)
         scan_measure.measure_edition(small)
         self.assertIn("no larger printing", printing.pocket_notice(small))
 
 
 if __name__ == "__main__":
     unittest.main()
+
+
+@unittest.skipUnless((lib.MACHINE_ROOT / "library" / "editions" / "beethoven" / "symphony-5-op67").exists(),
+                     "the Beethoven 5 editions are not held on this machine")
+class TestTheTwoRealBeethovenPrintings(unittest.TestCase):
+    """SLOW (reads the two real files): the pocket Litolff and the full-size Litolff, one engraving."""
+
+    def test_pocket_and_full_size_litolff(self):
+        folder = lib.MACHINE_ROOT / "library" / "editions" / "beethoven" / "symphony-5-op67"
+        pocket = next(folder.glob("*imslp984073.pdf"))
+        full = next(folder.glob("*imslp575951.pdf"))
+        a, b = scan_measure.measure_pdf(pocket), scan_measure.measure_pdf(full)
+        self.assertEqual((a["page_in"], a["image_px"]), ([4.83, 6.35], [2897, 3813]))
+        self.assertEqual((b["page_in"], b["image_px"]), ([9.02, 12.02], [5409, 7207]))
+        self.assertAlmostEqual(a["staff_space_px_render"], 15.8, delta=1.5)
+        self.assertAlmostEqual(b["staff_space_px_render"], 30.5, delta=1.5)
+        self.assertEqual((printing.printed_class(a), printing.printed_class(b)), ("pocket", "full"))
+
+
+try:
+    import pytest as _pytest
+    TestTheTwoRealBeethovenPrintings = _pytest.mark.slow(TestTheTwoRealBeethovenPrintings)
+except ImportError:  # pragma: no cover
+    pass

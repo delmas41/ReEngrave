@@ -922,6 +922,8 @@ def main() -> int:
     p.add_argument("--no-staff-space", action="store_true",
                    help="page size and scan pixels only (fast); the staff space stays owed")
     p.add_argument("--force", action="store_true", help="re-measure editions already measured")
+    p.add_argument("--max-long-side", type=float, default=None,
+                   help="only editions already measured with a page this many inches or smaller")
     p.add_argument("--limit", type=int, default=None)
 
     sub.add_parser("reorganize", help="re-derive names and repair the layout in place")
@@ -961,7 +963,8 @@ def main() -> int:
         from tools.library import scan_measure
 
         counts = scan_measure.measure_all(work=args.work, staff_space=not args.no_staff_space,
-                                          force=args.force, limit=args.limit, progress=True)
+                                          force=args.force, limit=args.limit, progress=True,
+                                          max_long_side=args.max_long_side)
         print(json.dumps(counts))
         return 1 if counts["failed"] else 0
     if args.cmd == "reorganize":

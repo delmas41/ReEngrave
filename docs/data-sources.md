@@ -16,6 +16,22 @@ registry. Moved out of `CLAUDE.md` §8 on 2026-10-13
   are manual through IMSLP's JavaScript gate (do not defeat it, pace
   requests). `verify` checks presence; nothing yet checks the mirror question
   (54 held editions were unindexed until 2026-09-20).
+- **How large each edition is printed** (ROADMAP 2.607; `tools/library/scan_measure.py`,
+  `printing.py`): every edition sidecar carries a `scan` block measured from the PDF, never
+  from IMSLP's words (`image_type` is a crowd label for colour mode and says nothing about
+  page size): page size in inches, the scan image's pixels / bit depth / effective dpi, and
+  pixels to a staff space (the gather's own 600 dpi render + the shared `detect_staves`),
+  at render scale, at the scan's native scale and in mm on paper. Sampled from the middle
+  half of the book (5 pages; staves on the 2 densest). Fill it with
+  `python3 -m tools.library.ingest measure-scans [--work W] [--no-staff-space]
+  [--max-long-side IN] [--force]` (safe to re-run: a block whose sha256 and schema match is
+  left byte for byte). THE POCKET RULE (ours; warns and orders, never refuses): a pocket
+  score is a page printed small, told by the printed page alone (long side under 9 in; no
+  gap exists in what we hold, so a page within half an inch says "near the boundary"),
+  never by how coarse the scan is; under 5 in is "unknown" (thumbnail scans with a
+  placeholder dpi). Listing: `python3 -m tools.library.printing --work W`;
+  `reengrave import` ranks a held pocket source last and names it; the staged CLI prints
+  one NOTE line for a pocket source and names the larger printing held.
 - **Rosters** (`works` tier, `edition_instrumentation`): what a work is
   scored for, parsed from the IMSLP page; N instruments is not N staves. The
   roster HOLDS over a whole work and costs nothing; instrument doubling is
