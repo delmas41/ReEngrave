@@ -7203,9 +7203,12 @@ def _with_found_head_arcs(head: Dict[str, Any], ev: Optional[Dict[str, Any]], co
         ends.append(("tie", "stop"))
     if head.get("tied_to_next"):
         ends.append(("tie", "start"))
+    # a slur whose kind is unread is written dashed red (2.595 r3, `_dashed_unread_slurs`) -- left to that marking, and so is every slur on its
+    # side of the note (the blue carrier names a kind and a side, not a number: it would take the red one's element)
+    unread = {"start": unread_slur_numbers(ev), "stop": unread_slur_numbers(ev, "unread_slur_stop_numbers")}
     for st in ((ev or {}).get("slur_states") or ()):
         role = st[1] if isinstance(st, (list, tuple)) and len(st) > 1 else None
-        if role in ("start", "stop"):
+        if role in ("start", "stop") and not unread[role]:
             ends.append(("slur", role))
     have = list(arc_guess_ends(g))
     new = []

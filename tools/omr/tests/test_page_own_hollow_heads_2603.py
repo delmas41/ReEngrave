@@ -413,3 +413,14 @@ def test_r3_found_head_arcs_named_once():
     once = E._with_found_head_arcs(head, ev)
     head["guess"] = once
     assert E._with_found_head_arcs(head, ev) is once          # a second write adds nothing
+
+
+def test_r3_an_unread_slur_on_a_found_head_stays_red():
+    """Litolff p10 Horn bar 294: the found D's slur has its kind unread (dashed red, 2.595 r3); it is never made blue."""
+    from tools.omr.staged import export as E
+    head, ev = _clarinet_298_note()
+    head["unread_slur_numbers"] = [1]
+    g = E._with_found_head_arcs(head, ev)
+    assert ("slur", "start") not in [(k, r) for k, r, _ in E.arc_guess_ends(g)]
+    xml = E._dashed_unread_slurs(ev, _note_xml(head, ev))
+    assert 'line-type="dashed"' in xml and '<tied color="#1F6FEB"' in xml
