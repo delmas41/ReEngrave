@@ -473,3 +473,17 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
   (4 / 38), a rest never boxed (1 / 24, 45 hanging -- what 2.600's landed shape left), a word the text reader read nothing at
   (19 / 18), a staccato dot never boxed (8 / 13).
 - Arcs, before 2.595's five switches: binding left open 16 / 56, never boxed 1 / 10, bound otherwise 3 / 8, slur bound as a tie 6 / 2.
+
+## Probe Y (2026-12-19 evening; Sonnet, read-only, minutes not an hour; the probe's numbers by script and its own look at 24 of 25 places; `probe-Y/` in the manager's scratchpad): rests "never boxed" (group 4 on 7983839f4: Breitkopf 1 / Litolff 24, 45 hanging)
+- NOT A LANE. The group is not one ink situation; it is what 2.600 left, sorted by what the ink shows: 10 an EIGHTH REST AT THE
+  BAR'S START, a small mark just right of the barline, left of or touching the first stem or beam (Litolff p2 Flute 18, Oboe 18,
+  22; p4 Viola 92, Horn 111; p6 Viola 154, Violin 164; p8 Flute 241, Oboe 241; Breitkopf p1 Clarinet 10); 8 a QUARTER REST AFTER A
+  NOTE, beside or touching a head, a sign or a marking; 5 the whole-rest block hanging from a lower line that 2.600's landed rule
+  still misses (p6 Oboe 155, Clarinet 165; p8 Flute 211, Clarinet 211; p2 Trumpets 46 found by the search and not written); 2 not seen.
+- The largest counted both ways (the probe's script; Breitkopf's side unreliable, page numbering unconfirmed): of 112 Litolff bars
+  whose truth starts with an eighth rest, 93 carry a rest in the saved reading, 12 are lost. No reader's rule separates lost from
+  right; "small and joined to a stem" is the probe's impression, not measured. A first dry run (staff lines and long stems
+  removed, a rest-sized blob in the bar's left half) read 0 of the 12.
+- No words of Sean's for a rest touching its neighbour's ink; 2.585 tried that family and is held OFF. BACK TO THE LEDGER as one
+  family, "a small rest touching its neighbour's ink" (18), with the 5 whole-rest leftovers apart. LESSON (the probe's): the ledger
+  groups by reader and reason; a group that looks like a lane can be several small ink situations -- look at the crops first.
