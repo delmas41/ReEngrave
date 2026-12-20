@@ -11,6 +11,12 @@ boxes, the staff's five lines, the head boxes the record held there and the othe
 * (c) a G clef's lower loop (refused: the clef's box) and a tremolo slash across a stem (refused: below the likeness cut-off);
 * (d) a half-note head the detector boxed -- nothing is added.
 Each guard is shown able to fail: the thickness cut, the clef's box, the likeness cut-off and the head box taken away.
+
+Round 2 (2026-12-20): the nevers a box held are read on the ink -- (e) round 1's invention, a half rest sitting on a line (Brahms p4 Timpani
+bar 72), refused by its one rim (`rims`); (f) a flat's bowl (Breitkopf p1) refused by what a flat is (`flat_upright`), no longer by its
+accidental box, so (g) the real head inside a sharp's box (Litolff p4 Clarinet bar 88) is found; and (h) at EXPORT, in a bar no meter
+judges, the notes after a head whose existence is a guess are GUESSED too (`export._mark_onsets_after_a_guessed_note`), never plain.
+Each shown failing with its rule taken away.
 """
 import json
 import pathlib
@@ -204,3 +210,41 @@ def test_a_his_heads_have_both_rims_and_are_no_flat(name):
     found, _ref = _read(name)
     f = _at(name, found)[0]
     assert min(f["rims"]) >= POH.RIM_MIN and not POH.flat_upright(ink, f["cx"], f["cy"], TAUGHT[m["taught"]]["sp"])["is_flat"]
+
+
+# ── round 2: a guessed head never makes its neighbours plain (EXPORT, `export._mark_onsets_after_a_guessed_note`) ─────────────────────────
+# The real rows of Brahms p4 Timpani bar 72 (round 1's ON record, `glyph/4/1/8/2/*`): a quarter rest, the half rest found as a half note
+# (its existence a guess, `stem_end_ink_only`), then four eighths on G2. No meter judges the bar (`_bar_holds_out`: no verdict), so round 1
+# wrote the four eighths PLAIN two beats late.
+def _bar72():
+    from tools.omr.staged import export as E
+    from tools.omr.staged.record import Q
+    guess = {"stage": "ADJUDICATE", "rule": E.STEM_END_INK_ONLY_REASON, "quantity": Q.NOTEHEAD_IS_NOT_A_NOTEHEAD,
+             "candidates": [{"value": "symbol", "support": 1.0}, {"value": "not_a_head", "support": 1.0}], "chosen": {"value": "symbol"}}
+    evs = [{"kind": "rest", "x_position": 175, "duration_beats": 1.0, "rest": {"glyph": "glyph/4/1/8/2/4"}},
+           {"kind": "chord", "x_position": 389, "duration_beats": 2.0, "noteheads": [{"glyph": "glyph/4/1/8/2/9", "guess": dict(guess)}]}]
+    for x, g in ((710, 1), (998, 3), (1214, 0), (1428, 2)):
+        evs.append({"kind": "chord", "x_position": x, "duration_beats": 0.5, "noteheads": [{"glyph": "glyph/4/1/8/2/%d" % g}]})
+    return E, evs
+
+
+def test_export_notes_after_a_lone_guessed_head_are_guessed(monkeypatch):
+    E, evs = _bar72()
+    monkeypatch.setenv(POH.ENV, "1")
+    assert E._mark_onsets_after_a_guessed_note(evs, None) == 4
+    assert all(e["noteheads"][0]["guess"]["rule"] == "onset_after_a_guessed_note" for e in evs[2:])
+    assert "guess" not in evs[0]["rest"]                       # before the guessed note: its onset rests on nothing guessed
+
+
+def test_export_notes_after_a_lone_guessed_head_can_fail_with_the_switch_off(monkeypatch):
+    E, evs = _bar72()
+    monkeypatch.delenv(POH.ENV, raising=False)
+    assert E._mark_onsets_after_a_guessed_note(evs, None) == 0
+    assert not any("guess" in e["noteheads"][0] for e in evs[2:])
+
+
+def test_export_a_guessed_head_in_a_chord_with_a_read_head_moves_nothing(monkeypatch):
+    E, evs = _bar72()
+    monkeypatch.setenv(POH.ENV, "1")
+    evs[1]["noteheads"].append({"glyph": "glyph/4/1/8/2/99"})        # a read head on the same stem: the event's time is read
+    assert E._mark_onsets_after_a_guessed_note(evs, None) == 0

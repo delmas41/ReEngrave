@@ -236,9 +236,6 @@ KNOWN_GAPS: Dict[str, str] = {
     # ROADMAP 2.444 (flag `OMR_CHORD_HEAD_RINGS`, ON): the ring row `gather_chord_head_rings` files carries the boxed head it was found beside and the ink it trimmed.
     "DETAIL Q.GLYPH_BOX.anchor_glyph": (
         "STATED GAP (ROADMAP 2.444, landed 2026-12-12; a record of which boxed head a chord-ring head was found on, for a tile to Sean and the lane report, no production stage reads it)."),
-    # ROADMAP 2.603 (flag `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, OFF): a head found by its likeness to the page's own half-note heads carries its likeness, picture, step read, thickness and what the page learned from.
-    "DETAIL Q.GLYPH_BOX.page_own": (
-        "STATED GAP (ROADMAP 2.603, built 2026-12-20, OFF; the likeness and the refusals' how-close, kept for the lane report and a tile to Sean, no production stage reads it)."),
     "DETAIL Q.GLYPH_BOX.ink_trimmed": (
         "STATED GAP (ROADMAP 2.444, landed 2026-12-12; the ring's trimmed ink, kept beside `ink_fill` for a tile to Sean, no production stage reads it)."),
     "DETAIL Q.PAGE_BEAM.views_filed": (

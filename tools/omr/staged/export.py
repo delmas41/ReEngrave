@@ -8256,6 +8256,12 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                         split = (_placed, split[1])
             held = (_bar_holds_out(events, split[0], divisions, judged)
                     if events else None)
+            if held is None and events and _bar_quarters(judged) is None:
+                # ROADMAP 2.603 r2 (rides `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`): a bar no meter judges, where a note the ink alone read stands as its
+                # own event -- every later onset in its voice rests on that guess, so those notes are GUESSED too, never plain
+                _n_after = _mark_onsets_after_a_guessed_note(events, split[0])
+                if _n_after:
+                    counters["notes_after_a_guessed_note_in_an_unjudged_bar"] = counters.get("notes_after_a_guessed_note_in_an_unjudged_bar", 0) + _n_after
             # ⚠️⚠️ ROADMAP 2.4c, AND IT IS TESTED ONLY WHERE `held` IS NONE.
             # A bar the bar-sum hold-out already refuses is refused once, for
             # its own stated reason -- `held is not None` below already takes
@@ -11040,6 +11046,45 @@ def _scrub_cut_beams(portion: List[Dict[str, Any]]) -> None:
         g.pop("beam_states", None)
 
 
+def _head_existence_guessed(h: Dict[str, Any]) -> bool:
+    """ROADMAP 2.603 r2: the head's own existence is a guess -- the page ink alone read it (`STEM_END_INK_ONLY_REASON`, a NARROWED
+    `Q.NOTEHEAD_IS_NOT_A_NOTEHEAD`: a stem-end head, a chord ring, or a head found by the page's own picture)."""
+    g = h.get("guess") or {}
+    return any(x.get("quantity") == Q.NOTEHEAD_IS_NOT_A_NOTEHEAD and x.get("rule") == STEM_END_INK_ONLY_REASON
+               for x in [g] + [y for y in (g.get("also") or ()) if isinstance(y, dict)])
+
+
+def _mark_onsets_after_a_guessed_note(events: List[Dict[str, Any]], streams: Optional[List[List[Dict[str, Any]]]]) -> int:
+    """ROADMAP 2.603 r2 (Brahms p4 Timpani bar 72, round 1: a half rest found as a half note, blue, and the four eighths after it written PLAIN
+    two beats late). THE RULE: in a bar no meter judges (`_bar_holds_out` gives no verdict), an event whose every head the ink alone read (its
+    existence a guess, `_head_existence_guessed`) takes time no sum confirms, so every later event of its voice has its onset from that guess:
+    GUESSED (blue, `onset_after_a_guessed_note`), never plain. A guessed head in a chord with a read head takes no time of its own and moves
+    nothing. Never in a bar a meter judges (the sum confirms or holds the bar). Only with `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` on (OFF: 0,
+    the file unchanged). Returns how many notes and rests it marked."""
+    from . import page_own_hollow_heads as _POH
+    if not _POH.enabled():
+        return 0
+    n = 0
+    for stream in (streams if streams is not None else [events]):
+        after = False
+        for ev in sorted(stream, key=lambda e: float(e.get("x_position") or 0)):
+            if after:
+                g = {"stage": "EXPORT", "rule": "onset_after_a_guessed_note", "quantity": "onset", "candidates": [], "chosen": {}}
+                if ev.get("kind") == "rest":
+                    det = ev.get("rest")
+                    if isinstance(det, dict) and _add_guess(det, dict(g), "onset_after_guessed_note"):
+                        n += 1
+                    continue
+                for h in ev.get("noteheads") or ():
+                    if _add_guess(h, dict(g), "onset_after_guessed_note"):
+                        n += 1
+                continue
+            heads = [h for h in (ev.get("noteheads") or ()) if isinstance(h, dict)]
+            if ev.get("kind") != "rest" and heads and all(_head_existence_guessed(h) for h in heads):
+                after = True
+    return n
+
+
 def _mark_kept_onsets(plan: Dict[str, Any]) -> None:
     """Sean, 2026-10-14: *"write kept notes blue"*. Every event kept in a
     partial bar's prefix/suffix is GUESSED (2.103): its beat rests on no note
@@ -12976,6 +13021,35 @@ def _non_detector_ink(rec: "Record", quantity: Optional[str]) -> int:
                if str(o.get("reader")) not in _DETECTOR_READERS)
 
 
+#: ROADMAP 2.603 r2: how many of the closest refusals below the likeness cut the census lists one by one (all are counted)
+PAGE_OWN_HOLLOW_NEAR_MISSES_LISTED = 10
+
+
+def _page_own_hollow_census(rec: "Record") -> Dict[str, Any]:
+    """ROADMAP 2.603 (flag `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`): `{"page_own_hollow_heads": {...}}` -- the hollow heads read by their likeness to the
+    page's own half-note heads and the finds refused, from the `page_own` detail of the `Q.GLYPH_BOX` rows and abstentions
+    `gather.gather_page_own_hollow_heads` files; `{}` when none was filed (flag off), so a flag-off report is unchanged. Reports only; no decision
+    reads it. A refusal says how close it came (CLAUDE.md §4): every refusal is counted by its reason, and the closest below the cut are listed with
+    their likeness and signed margin, the near misses a tile to Sean starts from (keep working / wrong axis)."""
+    found = [o for o in rec.obs_of(Q.GLYPH_BOX) if isinstance((o.get("detail") or {}).get("page_own"), dict)]
+    refused = [a for a in rec.abstentions if a.get("quantity") == Q.GLYPH_BOX and isinstance((a.get("detail") or {}).get("page_own"), dict)]
+    if not found and not refused:
+        return {}
+    why: Dict[str, int] = {}
+    for a in refused:
+        w = str((a.get("detail") or {}).get("why") or "")
+        why[w] = why.get(w, 0) + 1
+    near = sorted((a for a in refused if ((a.get("detail") or {}).get("page_own") or {}).get("margin") is not None),
+                  key=lambda a: -float(a["detail"]["page_own"]["margin"]))
+    return {"page_own_hollow_heads": {
+        "found": len(found),
+        "found_likeness_min": min((float(o["detail"]["page_own"].get("likeness") or 0.0) for o in found), default=None),
+        "refused_by_why": dict(sorted(why.items())),
+        "closest_refusals": [{"subject": a.get("subject"), "why": a["detail"].get("why"), "likeness": a["detail"]["page_own"].get("likeness"),
+                              "margin": a["detail"]["page_own"].get("margin"), "centre_page": a["detail"]["page_own"].get("centre_page")}
+                             for a in near[:PAGE_OWN_HOLLOW_NEAR_MISSES_LISTED]]}}
+
+
 def _detector_view_census(rec: "Record") -> Dict[str, Any]:
     """ROADMAP 2.172 follow-up: what each `OMR_DETECTOR_VIEWS` view found. Reports only; no decision reads it.
 
@@ -13216,6 +13290,9 @@ def coverage(result: Dict[str, Any],
         # ROADMAP 2.205 (`OMR_STROKE_OWNER`): who owns the ink -- strokes by state (the CONTESTED ones are ink nobody may read as a beam or a
         # stem, counted here and never written as anything), boxes that own none of their ink. Present only when the decision ran.
         **_stroke_owner_census(rec),
+        # ROADMAP 2.603 (`OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`): the hollow heads found by the page's own picture, the refusals by reason and the closest
+        # near misses (`page_own`). Present only when the reader ran.
+        **_page_own_hollow_census(rec),
         # ⚠️ Ink of a kind no family and no reason accounts for. Derived, so a
         # class nobody has thought about appears here the first time the
         # detector emits one.

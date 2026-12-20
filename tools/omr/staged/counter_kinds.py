@@ -54,6 +54,8 @@ _s("detector_views", "detector boxes by view (2.3xx): kept, found, refused", COU
    UNSORTED="refused_near_miss_by_view_class refused_with_canonical_box")
 _s("stroke_ownership", "the shared ink map: every stroke claimed once (2.223)",
    COUNT="unclaimed decided merged refused_claims contested strokes unaccounted owned_by_family boxes_owning_none_of_their_ink cells")
+_s("page_own_hollow_heads", "hollow heads found by their likeness to the page's own half-note heads (2.603), and the finds refused, by reason",
+   COUNT="found found_likeness_min", UNSORTED="refused_by_why closest_refusals")
 _s("unclaimed_classes", "detector classes no family reads (ink printed, nothing represents it)", UNSORTED="arpeggiato stringsDownBow "
    "caesura segno ottavaBracket")
 _s("detected_and_unrepresented", "detected boxes no family represents (a check; should be empty)", UNSORTED=SELF)
@@ -105,6 +107,7 @@ _s("written", "everything the file holds, and a few tallies of how it got there 
    tacet_bars_not_padded_without_meter tacet_spans_declined_unidentified_part bars_with_events_without_a_meter
    bars_judged_by_a_carried_meter two_stems_bars_declined empty_bars_padded_without_meter unread_bar_marks_written
    dropped_head_spots_marked two_voice_bars_not_placed_a_glyph_of_the_bar_was_not_written claimed_gap_events_kept_blue
+   notes_after_a_guessed_note_in_an_unjudged_bar
    arcs_marked_for_an_unread_note two_voice_bars_refused_a_stream_has_no_written_note unread_mates_marked
    two_voice_bars_refused_event_straddles_two_streams two_voice_bars_not_placed_the_fuller_voice_does_not_come_to_the_bar
    two_voice_bars_not_placed_a_value_was_not_read tie_carry_undone_not_written bars_marked_clef_unread bars_marked_key_unread
