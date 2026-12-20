@@ -394,3 +394,30 @@ the step-apart re-measure, its landing test.
   continuing the angle that it's at, and it will run into the correct note."* OURS: a witness from the slur's own ink -- the
   direction its curve ends in -- for the 5 wrong of round 9's 21 answered ends and the ends left unbound; "one way to help", so a
   probe counts it both ways on both publishers before anything is built.
+
+## Round 10: merged onto the landed tree, two faults fixed, the landing read (2026-12-19/20; Opus; `origin/lane-2.595-r10` 71d8ec434 on main 7983839f4; the lane's numbers except where MANAGER; the read in scratchpad `r2595r10`)
+- CAUSE of the round's two fixes, both a switch-ON path turning a reading into another answer: (1) the edge rule tied a leaving
+  piece to a note where the join had already refused two pickups at that note as ambiguous -- found only by the fast tier run WITH
+  the switches on; the refusal now stands. (2) a dashed unread arc (`OMR_ARC_UNREAD_KIND_DRAWN`) fed `_decide_wind_voice_bars`
+  and folded two voices into one chord at Litolff p11 Oboe 220, p9 Bassoon 150, p10 Horn 194 (pitches the same, voices not) --
+  found by the landing read; an arc drawn only because its kind is unread now changes no note. LESSON: a new mark is checked
+  against every reader that CONSUMES that kind of mark, not only its writer; and "notes identical" compares voice and chord
+  grouping too -- the scorer sees neither.
+- MERGE: one conflict (the generated data-flow page). No lane function reads a head's place directly; the edge rule takes places
+  from main's `across_positions`. Fast tier 14,118 passed with the five switches ON and with nothing set; `staged.check` 246, ok.
+  Old saved slices read byte-identical ON and OFF, but they hold no page-arc facts, so that check cannot fail here (said plainly).
+- THE LANDING READ: five switches ON, the frozen sample from GATHER, against the shared reading of main 7983839f4 (3 h; accepted;
+  both check pages IDENTICAL; no stalls). Judged right -> wrong 0; red bars 82 -> 82, 69 -> 69. It predates fix (2); the same ON
+  gather re-read on the final tree moves no note.
+- MANAGER'S OWN CHECKS: every note of the final Litolff file and of the Brahms ON file equals the saved reading of main in pitch,
+  value, voice, chord, dots, accidental and colour (7,057 and 7,583 notes); the replay's OFF arm equals the baseline too. Arcs,
+  final tree: Litolff tie ends 700 -> 706, solid slur ends 202 -> 196, dashed (unread, drawn) 0 -> 30; Brahms ties 1,070 -> 1,074,
+  slurs 628 -> 638 with 10 dashed. Blue unchanged (1,200; 571); red words +46 and +30 (the dashed arcs' labels).
+  AGAINST HIS TRUTH (the lane's scorer, traced files): on the six Litolff sample truth pages and Brahms p4 NOTHING of his moves
+  except one slur right -> unread on p9 (Oboe 262: `OMR_ARC_STEM_TO_STEM_MARKED` draws it dashed because its ends touch only
+  stems); on the two companion pages, read beside their neighbours: Litolff p3 tie 1 and slur 1 wrong -> right, Brahms p1 ties 2
+  and slurs 2 wrong -> right. Nothing right -> wrong, nothing unwritten -> wrong anywhere.
+- WHAT THIS LANDING IS, said plainly (OURS): on single pages it marks -- the arcs we cannot tell are DRAWN, dashed red, where they
+  were only a word -- and its gains come where a page is read with its neighbour (the edge rule). The sample's pages are not
+  neighbours, so the sample shows the marking and not the gain. MEETS THE GENERAL CRITERIA; to land, five switches ON.
+- OWED, to the ledger: a control for fix (2) from the real p11 Oboe 220 rows (its proof today is a replay, not a test); Oboe 262.
