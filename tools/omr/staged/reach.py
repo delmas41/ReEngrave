@@ -440,6 +440,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.118: the detailed re-gather report. Reads a saved record, the
     # exporter's own report and the MusicXML; runs no stage, decides nothing.
     "regather_report.py",
+    # ROADMAP 2.606. The place map between two scans of one engraving (pocket Litolff imslp984073 -> full-size imslp575951):
+    # carries a place from one page render to the other; files no row, names no quantity, decides nothing.
+    "plate_map.py",
     "check_helpers.py", "margins.py", "judged.py",
     # ⚠️ ROADMAP 2.114. Pure helpers for `gather.gather_second_hollow` (the flag, the class list, box matching): files no row, names
     # no quantity, so it is neither a reader nor a decider.
