@@ -137,3 +137,16 @@ def test_too_few_plain_heads_reads_nothing():
     t = POH.learn_page(ink, m["staves"], [], [], TAUGHT[m["taught"]]["sp"])
     assert t["why"] == POH.WHY_TOO_FEW and not t["pictures"]
     assert POH.read_page(ink, t, m["staves"], [], [], TAUGHT[m["taught"]]["sp"]) == ([], [])
+
+
+def test_c_flat_bowl_refused_by_its_accidental():
+    """Breitkopf p1: a flat's bowl looks like a half note's head (the page's picture takes it at 0.70); the flat's own box holds it.
+    The guard is the detector's accidental box, not an ink rule (an upright on the left did not separate it from Litolff's heads)."""
+    found, ref = _read("flat")
+    assert not _at("flat", found)
+    assert any(r["why"] == POH.WHY_OTHER_MARK and str(r.get("other", "")).startswith("accidental") for r in _at("flat", ref))
+
+
+def test_c_flat_bowl_can_fail_without_its_box():
+    found, _ref = _read("flat", others=[])
+    assert _at("flat", found)
