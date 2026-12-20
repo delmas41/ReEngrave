@@ -47,8 +47,10 @@ def _read(name, accept=POH.ACCEPT, thick_cut=None, heads=None, others=None):
     t = dict(TAUGHT[m["taught"]])
     if thick_cut is not None:
         t["thick_cut"] = thick_cut
+    # the gather hands the reader only the boxes of `OTHER_MARK_PREFIXES` (round 2: no accidental's, no rest's box)
     return POH.read_page(ink, t, m["staves"], m["heads"] if heads is None else heads,
-                         [(tuple(b), c) for b, c in m["others"]] if others is None else others, t["sp"], lt=t["lt"], accept=accept)
+                         [(tuple(b), c) for b, c in m["others"] if c.startswith(POH.OTHER_MARK_PREFIXES)] if others is None else others,
+                         t["sp"], lt=t["lt"], accept=accept)
 
 
 def _at(name, got):
@@ -111,7 +113,13 @@ def test_c_tremolo_slash_refused_below_the_cut():
     assert any(r["why"] == POH.WHY_BELOW and r["score"] < POH.ACCEPT for r in _at("tremolo", ref))
 
 
-def test_c_tremolo_can_fail_with_the_cut_loosened():
+def test_c_tremolo_can_fail_with_the_cut_loosened(monkeypatch):
+    # round 2: at 0.55 the slash is refused by a second never as well (a stroke across a stem leaves one side of its place empty) ...
+    found, ref = _read("tremolo", accept=0.55)
+    assert not _at("tremolo", found)
+    assert any(r["why"] == POH.WHY_ONE_RIM for r in _at("tremolo", ref))
+    # ... so the cut is shown failing with that never taken away too
+    monkeypatch.setattr(POH, "RIM_MIN", 0.0)
     found, _ref = _read("tremolo", accept=0.55)
     assert _at("tremolo", found)
 
@@ -139,14 +147,60 @@ def test_too_few_plain_heads_reads_nothing():
     assert POH.read_page(ink, t, m["staves"], [], [], TAUGHT[m["taught"]]["sp"]) == ([], [])
 
 
-def test_c_flat_bowl_refused_by_its_accidental():
-    """Breitkopf p1: a flat's bowl looks like a half note's head (the page's picture takes it at 0.70); the flat's own box holds it.
-    The guard is the detector's accidental box, not an ink rule (an upright on the left did not separate it from Litolff's heads)."""
+def test_c_flat_bowl_refused_by_what_a_flat_is():
+    """Breitkopf p1: a flat's bowl looks like a half note's head (the page's picture takes it at 0.70). Round 2: refused by the ink -- its
+    upright rises on its left (2.07 sp) and stops at its foot (0.70), nothing on its right (0.59) -- never by the accidental's box."""
     found, ref = _read("flat")
     assert not _at("flat", found)
-    assert any(r["why"] == POH.WHY_OTHER_MARK and str(r.get("other", "")).startswith("accidental") for r in _at("flat", ref))
+    got = [r for r in _at("flat", ref) if r["why"] == POH.WHY_FLAT]
+    assert got and got[0]["uprights"]["left"][0] >= POH.FLAT_RISE_MIN_SP
 
 
-def test_c_flat_bowl_can_fail_without_its_box():
-    found, _ref = _read("flat", others=[])
+def test_c_flat_bowl_can_fail_without_the_flat_rule(monkeypatch):
+    monkeypatch.setattr(POH, "FLAT_RISE_MIN_SP", 99.0)
+    found, _ref = _read("flat")
     assert _at("flat", found)
+
+
+def test_a_head_inside_a_sharps_box_is_found():
+    """Litolff p4 Clarinet bar 88: a real hollow head inside a sharp's detector box. Round 1 refused it by the box; read on the ink it is
+    no flat (the sharp's upright on its left falls 2.9 sp below it) and it is found."""
+    m, _ink = CASES["sharp_box_head"]
+    assert any(c.startswith("accidentalSharp") for _b, c in m["others"])
+    found, _ref = _read("sharp_box_head")
+    at = _at("sharp_box_head", found)
+    assert len(at) == 1 and not POH.flat_upright(_ink, at[0]["cx"], at[0]["cy"], TAUGHT[m["taught"]]["sp"])["is_flat"]
+
+
+def test_a_sharp_box_head_can_fail_with_the_box_refusal_back():
+    m, _ink = CASES["sharp_box_head"]
+    found, ref = _read("sharp_box_head", others=[(tuple(b), c) for b, c in m["others"]])
+    assert not _at("sharp_box_head", found)
+    assert any(r["why"] == POH.WHY_OTHER_MARK for r in _at("sharp_box_head", ref))
+
+
+#: the half rest is found by the pipeline's own picture at 0.656 (round 1); this slice's picture (Study Z's page setup) gives it 0.636, so its
+#: controls read at 0.60 -- the cut is not what refuses it
+REST_ACCEPT = 0.60
+
+
+def test_b_half_rest_on_a_line_refused_by_its_one_rim():
+    """Brahms p4 Timpani bar 72 (round 1's invention): a half rest sitting on the middle line, ink below its place's middle only."""
+    found, ref = _read("half_rest", accept=REST_ACCEPT)
+    assert not _at("half_rest", found)
+    got = [r for r in _at("half_rest", ref) if r["why"] == POH.WHY_ONE_RIM]
+    assert got and min(got[0]["rims"]) < POH.RIM_MIN and max(got[0]["rims"]) > POH.RIM_MIN
+
+
+def test_b_half_rest_can_fail_without_the_rim_rule(monkeypatch):
+    monkeypatch.setattr(POH, "RIM_MIN", 0.0)
+    found, _ref = _read("half_rest", accept=REST_ACCEPT)
+    assert _at("half_rest", found)
+
+
+@pytest.mark.parametrize("name", FOUND)
+def test_a_his_heads_have_both_rims_and_are_no_flat(name):
+    m, ink = CASES[name]
+    found, _ref = _read(name)
+    f = _at(name, found)[0]
+    assert min(f["rims"]) >= POH.RIM_MIN and not POH.flat_upright(ink, f["cx"], f["cy"], TAUGHT[m["taught"]]["sp"])["is_flat"]

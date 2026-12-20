@@ -11,7 +11,10 @@ another head on the same stem.
 THE RULE (OURS, on his tiles; CONVENTION ASSUMED): a half-note head is a mark on a line or in a space that looks like this page's own
 half-note heads. The picture is learned from the heads the page reads plainly (the detector's own half-note boxes at its production floor,
 each re-centred on its ink), one picture for a head on a line and one for a head in a space, sized from the page's own staff space.
-NEVER: inside the clef's, the key signature's or the meter's mark (or any other mark's box: rest, accidental, dynamic, flag, tremolo ...);
+NEVER: inside the clef's, the key signature's or the meter's mark, or a tremolo slash's box;
+a solid block on one line with the other half of its space empty -- a half rest sitting on a line, a whole rest hanging from one (round 2,
+`rims`); a flat's bowl, whose upright rises on its left and stops at its foot, nothing on its right (round 2, `flat_upright`: read on the
+ink, never by the accidental's box);
 on a filled head (his tile 12: an eighth note with a slur across it) -- a mark whose thickest ink is nearer this page's own black heads than
 its own half-note heads; a tremolo slash across a stem; where a head box already stands (it only ADDS); off a line or a space; beyond the
 staff where the ledger lines are not printed. Ink another reader claims later in GATHER (arcs, words, the header column) is met at
@@ -67,12 +70,40 @@ THICK_HALF_H_SP = 0.45
 LEDGER_HALF_SP = 0.75
 LEDGER_COVER = 0.8
 #: the marks whose box at the production floor a find may not stand in: the clef, the key signature, the meter (Study Z: the clef's
-#: lower loop fooled the picture three times until these claimed first), a tremolo slash across a stem, and an accidental (a flat's
-#: bowl is a half note's shape: on Breitkopf p1 the picture took 22 flats, every one inside its `accidentalFlat` box; the cost, one
-#: Litolff head inside a sharp's box, p4 Clarinet bar 88). Any other mark's ink (a dynamic, an arc, a word) is met at ADJUDICATE by
-#: its claim on the ink, never by its box here: lost heads stand inside an `f`'s box (Litolff p4 Clarinet bar 94, p8 Bassoon bar 233)
-OTHER_MARK_PREFIXES = ("clef", "keyFlat", "keySharp", "keyNatural", "timeSig", "tremolo", "accidental")
+#: lower loop fooled the picture three times until these claimed first) and a tremolo slash across a stem. Round 2: NOT an accidental's
+#: box any more -- a flat's bowl is refused by what a flat IS, read on the ink (`flat_upright`, `WHY_FLAT`): round 1's box refusal cost a
+#: real head inside a sharp's box (Litolff p4 Clarinet bar 88). Any other mark's ink (a dynamic, an arc, a word, an accidental's claimed
+#: page ink) is met at ADJUDICATE by its claim on the ink, never by its box here: lost heads stand inside an `f`'s box (Litolff p4
+#: Clarinet bar 94, p8 Bassoon bar 233)
+OTHER_MARK_PREFIXES = ("clef", "keyFlat", "keySharp", "keyNatural", "timeSig", "tremolo")
 OTHER_MARK_FLOOR = 0.25
+
+#: ROUND 2, THE REST NEVER (Brahms p4 Timpani bar 72: a half rest sitting on the middle line was found as a head in the space above it,
+#: likeness 0.656). As a musician says it: a head fills its place from rim to rim -- ink above its middle AND below it; a half rest sits on a
+#: line, a whole rest hangs from one, as a solid block that leaves the other half of the space empty. Measured, off the staff lines' own
+#: rows: the share of the head's columns (`RIM_HALF_W_SP` either side of its centre) holding ink in the band above its middle and in the
+#: band below (`RIM_BAND_SP`, staff spaces from the middle); a find whose emptier band holds less than `RIM_MIN` is refused `WHY_ONE_RIM`.
+#: Both sides measured: the half rest 0.00 / 0.56; the 31 heads round 1 found (Litolff pp 4, 6, 10) at least 0.47 in their emptier band;
+#: every half-note box of the page's own likeness on Breitkopf pp 1, 4 and Litolff pp 2, 4, 6, 10 at least 0.42 (the boxes below 0.3 are
+#: clef / bracket ink the detector boxed as a half note, likeness 0.2-0.44, which the picture never takes)
+RIM_HALF_W_SP = 0.45
+RIM_BAND_SP = (0.12, 0.55)
+RIM_MIN = 0.25
+#: ROUND 2, THE FLAT NEVER, BY INK (it replaces round 1's box). As a musician says it: a flat is a bowl whose upright rises well above it on
+#: its LEFT and stops at its foot, with nothing standing on its right; a head's stem runs past it -- a down-stem on its left reaches below
+#: it, an up-stem stands on its right, a second's shared stem reaches its mate. Measured: the longest vertical ink run through the mark's
+#: middle (+- 0.35 sp) in the columns on its left (`FLAT_SIDE_SP` out), how far it rises above the centre and falls below it, and the same on
+#: its right. A find whose left upright rises at least `FLAT_RISE_MIN_SP`, falls no more than `FLAT_FOOT_MAX_SP` and whose right holds no run
+#: longer than `FLAT_RIGHT_MAX_SP` either way is refused `WHY_FLAT`. Both sides measured: the 23 flats the picture took on Breitkopf p1
+#: rise 1.81-2.19, fall 0.11-0.81, right at most 0.63; of the 35 heads it finds on Litolff pp 4, 6, 10 (Study Z's page setup) none passes
+#: all three -- the one whose left rises 2.17 and stops (p10 x1236, a second under its mate) has its stem on its right, 4.47 up; the head
+#: inside a sharp's box (p4 Clarinet bar 88) falls 2.94 on its left (the sharp's upright) and is kept. NOT MEASURED: a natural or a sharp
+#: found as a head (none on either publisher's truth pages); their claimed page ink is met at ADJUDICATE.
+FLAT_SIDE_SP = 0.85
+FLAT_BAND_SP = 0.35
+FLAT_RISE_MIN_SP = 1.5
+FLAT_FOOT_MAX_SP = 1.0
+FLAT_RIGHT_MAX_SP = 1.5
 
 #: the counted reasons a find (or a page) is refused
 WHY_TOO_FEW = "too_few_plain_heads_to_learn"
@@ -83,6 +114,8 @@ WHY_OFF_STEP = "not_on_a_line_or_in_a_space"
 WHY_OTHER_MARK = "inside_another_marks_box"
 WHY_FILLED = "thick_as_a_filled_head"
 WHY_NO_LEDGER = "beyond_the_staff_without_its_ledger_lines"
+WHY_ONE_RIM = "a_solid_block_on_one_line_like_a_rest"
+WHY_FLAT = "a_flats_bowl_its_upright_on_the_left"
 
 
 def enabled() -> bool:
@@ -194,6 +227,63 @@ def thickest_ink(ink: Any, cx: float, cy: float, sp: float) -> float:
     sub = _crop(ink, cx, cy, hw + pad, hh + pad).astype(np.uint8)
     d = cv2.distanceTransform(sub, cv2.DIST_L2, 5)
     return float(d[pad:-pad, pad:-pad].max()) / float(sp)
+
+
+def rims(ink: Any, cx: float, cy: float, lines: Sequence[float], step: int, sp: float, lt: float) -> Tuple[float, float]:
+    """Pure: `(above, below)` -- the share of the head's columns (`RIM_HALF_W_SP` either side of `cx`) holding ink in the band above the
+    middle of its place and in the band below (`RIM_BAND_SP` from the middle), the rows within three quarters of a line's thickness of any
+    staff or ledger line's height set aside. A head has a rim on both sides of its hole; a half or whole rest is a block on one side only."""
+    import numpy as np
+    H, W = ink.shape
+    half = (lines[-1] - lines[0]) / 8.0
+    y0 = lines[0] + step * half
+    line_ys = [lines[0] + k * 2.0 * half for k in range(-6, 11)]
+    xa, xb = max(0, int(round(cx - RIM_HALF_W_SP * sp))), min(W, int(round(cx + RIM_HALF_W_SP * sp)) + 1)
+    out = []
+    for a, b in ((-RIM_BAND_SP[1], -RIM_BAND_SP[0]), (RIM_BAND_SP[0], RIM_BAND_SP[1])):
+        rows = [y for y in range(int(round(y0 + a * sp)), int(round(y0 + b * sp)) + 1)
+                if 0 <= y < H and min(abs(y - L) for L in line_ys) > 0.75 * lt]
+        if not rows or xb <= xa:
+            out.append(0.0)
+            continue
+        out.append(round(float(np.asarray(ink[rows][:, xa:xb]).any(axis=0).mean()), 3))
+    return out[0], out[1]
+
+
+def upright(ink: Any, cx: float, cy: float, sp: float, side: int) -> Tuple[float, float]:
+    """Pure: the longest vertical ink run through the mark's middle (+- `FLAT_BAND_SP`) in the columns on one side (`side` -1 left, +1 right,
+    out to `FLAT_SIDE_SP`): `(rise above cy, fall below cy)` in staff spaces, (0, 0) where none."""
+    H, W = ink.shape
+    best = (0.0, 0.0)
+    if side < 0:
+        xs = range(max(0, int(round(cx - FLAT_SIDE_SP * sp))), min(W, int(round(cx - 0.05 * sp))))
+    else:
+        xs = range(max(0, int(round(cx + 0.05 * sp))), min(W, int(round(cx + FLAT_SIDE_SP * sp))))
+    ya, yb = max(0, int(round(cy - FLAT_BAND_SP * sp))), min(H - 1, int(round(cy + FLAT_BAND_SP * sp)))
+    for x in xs:
+        col = ink[:, x]
+        for y in range(ya, yb + 1):
+            if col[y]:
+                a = b = y
+                while a > 0 and col[a - 1]:
+                    a -= 1
+                while b < H - 1 and col[b + 1]:
+                    b += 1
+                up, dn = (cy - a) / sp, (b - cy) / sp
+                if up + dn > best[0] + best[1]:
+                    best = (up, dn)
+                break
+    return round(float(best[0]), 3), round(float(best[1]), 3)
+
+
+def flat_upright(ink: Any, cx: float, cy: float, sp: float) -> Dict[str, Any]:
+    """Pure: what a flat is, read on the ink round a find -- `left` / `right` (rise, fall) uprights and `is_flat`: the left upright rises at
+    least `FLAT_RISE_MIN_SP` and falls no more than `FLAT_FOOT_MAX_SP`, and nothing on the right runs longer than `FLAT_RIGHT_MAX_SP`."""
+    L = upright(ink, cx, cy, sp, -1)
+    R = upright(ink, cx, cy, sp, +1)
+    flat = L[0] >= FLAT_RISE_MIN_SP and L[1] <= FLAT_FOOT_MAX_SP and max(R) <= FLAT_RIGHT_MAX_SP
+    return {"left": list(L), "right": list(R), "is_flat": bool(flat),
+            "margin": round(min(L[0] - FLAT_RISE_MIN_SP, FLAT_FOOT_MAX_SP - L[1], FLAT_RIGHT_MAX_SP - max(R)), 3)}
 
 
 def ledgers_printed(ink: Any, cx: float, lines: Sequence[float], step: int, sp: float, lt: float) -> Tuple[bool, List[int]]:
@@ -366,6 +456,16 @@ def read_page(ink: Any, taught: Dict[str, Any], staves: Sequence[Dict[str, Any]]
         c["thick_sp"] = round(th, 3)
         if th >= taught["thick_cut"]:
             refused.append(dict(c, why=WHY_FILLED, margin=round(taught["thick_cut"] - th, 4)))
+            continue
+        rim = rims(inkb, cx, cy, ys, int(round(st)), sp, lt)
+        c["rims"] = list(rim)
+        if min(rim) < RIM_MIN:
+            refused.append(dict(c, why=WHY_ONE_RIM, margin=round(min(rim) - RIM_MIN, 4)))
+            continue
+        fl = flat_upright(inkb, cx, cy, sp)
+        c["uprights"] = {"left": fl["left"], "right": fl["right"]}
+        if fl["is_flat"]:
+            refused.append(dict(c, why=WHY_FLAT, margin=fl["margin"]))
             continue
         ok, missing = ledgers_printed(inkb, cx, ys, int(round(st)), sp, lt)
         if not ok:

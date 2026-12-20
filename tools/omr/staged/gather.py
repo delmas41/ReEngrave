@@ -2009,7 +2009,8 @@ def gather_page_own_hollow_heads(log: Log, cells: Sequence[Any], local: Dict[int
                         page_own={"likeness": r["score"], "accept": POH.ACCEPT, "margin": round(r["score"] - POH.ACCEPT, 4),
                                   "centre_page": [round(r["cx"], 1), round(r["cy"], 1)], "step_read": r.get("step_float"),
                                   "nearest_read_head_sp": r.get("nearest_head_sp"), "other": r.get("other"),
-                                  "thick_sp": r.get("thick_sp"), "missing_ledgers": r.get("missing")})
+                                  "thick_sp": r.get("thick_sp"), "missing_ledgers": r.get("missing"),
+                                  "rims": r.get("rims"), "uprights": r.get("uprights")})
         n_filed = 0
         for f in found:
             c = f["staff"]["cell"]
@@ -2032,7 +2033,8 @@ def gather_page_own_hollow_heads(log: Log, cells: Sequence[Any], local: Dict[int
                 "category": "notehead", "source": POH.SOURCE, "read_from": "page_ink",
                 "page_own": {"likeness": f["score"], "accept": POH.ACCEPT, "picture": "line" if f["picture"] == 0 else "space",
                              "step_read": f["step_float"], "thick_sp": f.get("thick_sp"), "nearest_read_head_sp": f.get("nearest_head_sp"),
-                             "centre_page": [round(f["cx"], 1), round(f["cy"], 1)], "learned": learned}}
+                             "centre_page": [round(f["cx"], 1), round(f["cy"], 1)], "rims": f.get("rims"), "uprights": f.get("uprights"),
+                             "learned": learned}}
             if page_box is not None:
                 px0, py0, px1, py1 = page_box
                 box_detail.update(bbox_page_px=[px0, py0, px1, py1], x_center_page=(px0 + px1) / 2.0, y_center_page=(py0 + py1) / 2.0)
