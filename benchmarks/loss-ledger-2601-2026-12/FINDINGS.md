@@ -709,3 +709,25 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
   continued to the first head ink, counted both ways on both publishers, his case first on both printings.
 - LESSON: a rule is named by whose it is and what it measures every time it is reported; "the same result as rounds 8-9" was true
   of our rule and said nothing about his.
+
+## Probe AI (2026-12-20 evening; Opus, read-only, twelve minutes; the probe's numbers by its own tracer and script on the page rasters, its own look at 30 traced arcs and 48 crops; `probe-AI/` in the manager's scratchpad): Sean's rule -- the slur's curve continued runs into its note -- given a fairer test. NOT A LANE YET; the rule is not what fails
+- HIS CASE PASSES ON BOTH PRINTINGS: Litolff p4 Cello 88-89 traced tip to tip on the pocket scan and on the full-size scan
+  (imslp575951 page 3); the continued curve meets bar 89's second quarter about 1.1 staff spaces past the tip. Today our binder
+  leaves that end unbound (two columns).
+- CAUSE of the failures elsewhere (the probe's, by its look): our tools, in three kinds -- the probe's tracer stops short, covers
+  part of the stroke or runs on into a stem or accidental (traced whole: 19 of 30 arcs; Breitkopf 12 of 15, pocket Litolff 7 of
+  15, mostly arcs lying along staff lines); the "note" the curve meets is a STEM or BEAM where the slur ends on the stem side
+  (about 6); one arc matched to a stacked tie's ink. Trace whole, curve fitted well and still another note than his truth: NONE
+  among the crops opened.
+- PROCESS LESSON: a rule read from a stroke's tip cannot be counted until the stroke is kept end to end. The pipeline's own arc
+  reader (STAGED GATHER `cv_page_arcs`) already follows each arc across box joins -- and the saved read DROPS its points
+  (`_dropped: ["points"]`), so every probe rebuilds a tracer and measures the tracer.
+- Slur ends, both ways, the curve alone (lost today: rule right / wrong / silent; right today: kept / changed / silent / no
+  trace): Breitkopf 19: 6 / 5 / 8 and 179: 37 / 47 / 85 / 10; Litolff 35: 9 / 11 / 15 and 152: 59 / 15 / 72 / 6. Ends that
+  really stop short of any head: Breitkopf 4 lost -> 3 right, 9 of 44 right changed; Litolff 7 -> 2, 6 of 53.
+- THE TWO RULES TOGETHER (ours, not his): a tip standing over ONE head takes it, otherwise the curve is carried on -- Breitkopf
+  19 lost -> 16 right, 14 of 169 right changed; Litolff 35 -> 22, 12 of 146. Ties apart: Breitkopf 6 -> 2 (13 of 254 changed),
+  Litolff 35 -> 18 (4 of 535). Would newly bind 17 + 50 ends on runs his truth has no arc for, unchecked.
+- The curve against a straight tangent: the curve changes fewer right ends (47 against 56; 15 against 23) and reads as many.
+- NEXT (Probe AJ): the same count with the PIPELINE'S OWN stroke (the arc reader run on the raster, its points kept), a stem or
+  beam of a note counted as that note, and every "changed" right end opened -- so the count measures his rule and not a tracer.
