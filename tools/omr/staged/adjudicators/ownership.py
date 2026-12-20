@@ -3192,7 +3192,9 @@ def _found_heads_withheld_from_arcs(ev: Evidence, page: Optional[int]) -> Dict[s
     so the arcs there bind as they do with the switch off. `{glyph key: {mate, stem stroke, steps}}`; empty where no head was found. Read once
     per page through the page decision's own declared reads (`Q.PAGE_ARC_BINDING` wants the stroke map) and memoised on the log."""
     from ..adjudicate import Evidence as _Ev, REGISTRY
-    log = ev.log
+    log = getattr(ev, "log", None)
+    if log is None:
+        return {}                      # an evidence that holds no log (a test's stand-in) has no page to read
     if _WITHHELD_MEMO["log"] is not log:
         _WITHHELD_MEMO["log"] = log
         _WITHHELD_MEMO["pages"] = {}
@@ -3813,6 +3815,14 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
             for k_ in ("kind", "rule", "why", "accidental", "start_alteration", "stop_alteration"):
                 b.pop(k_, None)
             b.update(relation=follows_guess, relation_source="head_place_guessed", why="step_" + follows_guess)
+    if (b.get("kind") in ("tie", "slur") and not b.get("kind_follows_guessed_head") and contested is None
+            and any((getattr(rows[k_], "detail", None) or {}).get("source") == _PAGE_OWN_HOLLOW_SOURCE for k_ in (lk, rk))):
+        # ROADMAP 2.603 r3 (Litolff p6 Bassoon bar 168: the found A-flat's tie to bar 169 was written plain between two blue notes): an arc at a
+        # head the page's own picture found is a guess that follows a guess -- the head's existence is one -- so it is written blue with the other
+        # kind its candidate, by the 2.593 r7 carrier (`kind_follows_guessed_head`); never plain. Only with `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` on
+        # (no head is found with it off).
+        b["kind_follows_guessed_head"] = {"chosen": b["kind"], "candidates": [b["kind"], "slur" if b["kind"] == "tie" else "tie"],
+                                          "why": "an_arc_at_a_head_the_page_found"}
     return b
 
 
