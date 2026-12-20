@@ -603,3 +603,27 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
 - BACK TO THE LEDGER (not "many small causes" -- uncounted): the 12 Litolff `beams_ambiguous` and the 8 + 2 eighths written as
   quarters both turn on which stem a beam's ink meets; a count of that one question on the ink (the beam meets this stem: read
   right / not read / read on the neighbour), both publishers, is the probe that would say whether they are one thing.
+
+## Probe AD (2026-12-20 morning; Sonnet, read-only, nine minutes; the probe's numbers by its own scripts on the saved read of 7983839f4 and the 600-dpi rasters -- "printed" is ITS rule (his pitch differs from the sign in force by our own key read, and is not tied in), crops looked at only at 3x, nothing seen by Sean; `probe-AD/` in the manager's scratchpad): a printed sharp, flat or natural that never reaches its note (groups 2, 26, 37 -- what 2.599 left)
+- Cause: the lost signs are not one situation, and their ink measures the same as the ink of the signs we read right (unboxed
+  Litolff signs: lost, median ink area 1.04 and reach 3.29 spaces left of the head; right, 1.10 and 3.35; "squeezed against the
+  barline" 30% of lost against 28% of all). Process lesson: a group named "never boxed" is one reader's silence, not an ink
+  likeness -- look for the contrast in the ink first; here it is not there.
+- LINE 1, both ways, per publisher: Litolff 439 printed signs, 334 right, 105 lost (naturals 221 / 60, sharps 53 / 33 -- the
+  worst, 38% lost -- flats 60 / 12); Breitkopf 385, 369 right, 16 lost (naturals 206 / 8, sharps 62 / 4, flats 101 / 4). Split by
+  whether a detector accidental box stands left of the head (a box split, the probe's): Litolff unboxed 50 lost / 129 right,
+  boxed 36 lost / 204 right; Breitkopf unboxed 4 / 42. No sub-group of one mark counted both ways is separated by its ink.
+- LINE 2: his words exist only for the natural (2026-12-17); nothing for a sharp or a flat. No sheet justified.
+- LINE 3 FAILS: "sign-sized ink left of the head" reads 70 of 86 lost on Litolff and fires on 1,161 of 2,746 places where he
+  prints nothing (Breitkopf 295 of 861); a kind test for a natural boxed as a flat (two tall uprights) reads 5 of 7 and turns 2
+  of 53 right flats into naturals. NOT A LANE.
+- The five blue wrong-sign notes of 2.603 / 2.604 are four different things: Clarinet 88 a filled natural fused with staff lines
+  (2.599's mark); Clarinet 296 and 299 a sharp fused with `ff` ink and one pressed on the barline; Violin 94 no sign printed --
+  the flat is in the key and we wrote a natural we invented or carried; Flute 232 a natural tied in from 231 with the tie unread.
+- BACK TO THE LEDGER: 36 lost signs that HAVE a detector box (naturals 23 -- 14 of them boxed as flats -- sharps 11, flats 2);
+  6 Litolff owner-left-open rows (box reach, not ink); 42 tied-in rows + 5 tie-not-carried; 13 rows where the probe finds no
+  printed sign (possible truth slips, unchecked).
+- MANAGER (OURS, not put to Sean yet): AA, AC, AD and AE end at the same wall from four sides -- on the Litolff scan (about 17
+  pixels to a staff space) a sign, a rung or a flag fused with its neighbours measures like one that is not; Breitkopf at twice
+  the size loses 16 signs of 385 where Litolff loses 105 of 439. The Litolff losses left are less a missing rule than this
+  scan's size; what the detector could learn there is a training question, and training is Sean's to open.
