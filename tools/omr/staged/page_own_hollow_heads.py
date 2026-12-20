@@ -539,6 +539,14 @@ def read_page(ink: Any, taught: Dict[str, Any], staves: Sequence[Dict[str, Any]]
 #: columns, and a shared stem tip let it skip its "two equally near columns" refusal. Counted per page under this reason.
 WHY_SECOND_ARCS_AS_READ = "a_found_head_a_second_from_its_stem_mate_arcs_left_as_read"
 
+#: ROUND 4, CANNOT TELL IS NOT "NOT A SECOND" (the manager's ruling on round 3's Clarinet 298, OURS). As a musician says it: where the found head
+#: shares its stem with a read note whose place on the staff we could not read, we cannot tell whether the two make a second, so the found head
+#: is no arc end either. NEVER: decided by box overlap or centre (the stem is the one whose ink both heads touch, as above); a read stem mate
+#: whose place IS read and is not a step away (a third, an octave) leaves the found head an arc end as before. The cause (Litolff p10 Clarinet
+#: bar 299): the stem mate is a far head below the staff whose step is unread; round 3 skipped it as "not a second", and the slur 298 -> 299
+#: bound the found G, written blue where the switch off wrote none. Counted per page under this reason, apart from the second.
+WHY_STEM_MATE_STEP_UNREAD = "a_found_head_on_the_stem_of_a_note_whose_place_is_unread_arcs_left_as_read"
+
 
 def found_head_step(detail: Optional[Dict[str, Any]]) -> Optional[int]:
     """Pure: the place a FOUND head was read at by this reader on its own ink (its `page_own.step_read`, rounded to the step), or None for any
@@ -568,6 +576,25 @@ def second_on_one_stem(views: Sequence[Any], found_box: Sequence[float], mate_bo
         if SIJ.touches_head_ink(views, st, found_box, [mate_box]) and SIJ.touches_head_ink(views, st, mate_box, [found_box]):
             return st
     return None
+
+
+def may_be_a_second(found_step: int, mate_step: Optional[int]) -> bool:
+    """Pure (round 4): the two read places a step apart -- or the mate's place unread, where a second cannot be ruled out
+    (`WHY_STEM_MATE_STEP_UNREAD`: "cannot tell" is not "not a second")."""
+    return mate_step is None or abs(int(found_step) - int(mate_step)) == 1
+
+
+def arcs_withheld_why(views: Sequence[Any], found_box: Sequence[float], found_step: int, mate_box: Sequence[float],
+                      mate_step: Optional[int]) -> Tuple[Optional[str], Optional[Any]]:
+    """Pure: `(reason, stem stroke)` where the found head at `found_box` is withheld from arc ends by its read stem mate at `mate_box` -- the two
+    touch one stem by ink (`second_on_one_stem`) and either stand a step apart (`WHY_SECOND_ARCS_AS_READ`) or the mate's place is unread
+    (`WHY_STEM_MATE_STEP_UNREAD`, round 4); `(None, None)` otherwise (a third, an octave, no shared stem)."""
+    if not may_be_a_second(found_step, mate_step):
+        return None, None
+    st = second_on_one_stem(views, found_box, mate_box)
+    if st is None:
+        return None, None
+    return (WHY_STEM_MATE_STEP_UNREAD if mate_step is None else WHY_SECOND_ARCS_AS_READ), st
 
 
 def head_class(step: int) -> str:

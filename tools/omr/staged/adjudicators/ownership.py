@@ -3239,7 +3239,8 @@ def _found_heads_withheld_from_arcs(ev: Evidence, page: Optional[int]) -> Dict[s
             for m in mates:
                 ms = step_of(m)
                 mb = _R._xywh_head(m.value)
-                if ms is None or mb is None or abs(int(fs) - int(ms)) != 1:
+                # round 4: a mate whose step is UNREAD may be a second -- "cannot tell" is not "not a second" (`WHY_STEM_MATE_STEP_UNREAD`)
+                if mb is None or not _POH.may_be_a_second(fs, ms):
                     continue
                 if views is None:
                     # ROADMAP 2.603 r4: the stroke map is read where every other reader of it reads it -- at the HEAD, through the decision that
@@ -3249,8 +3250,13 @@ def _found_heads_withheld_from_arcs(ev: Evidence, page: Optional[int]) -> Dict[s
                     views = _ink_join_views(hev, R.Subject.from_key(ck))
                 if not views:
                     break
-                st = _POH.second_on_one_stem(views, fb, mb)
+                why, st = _POH.arcs_withheld_why(views, fb, fs, mb, ms)
                 if st is not None:
+                    if why == _POH.WHY_STEM_MATE_STEP_UNREAD:
+                        # the mate's place is unread: withheld from the arc ends only -- no `mate`, so EXPORT joins nothing to it by beat
+                        out[f.subject.to_key()] = {"why": _POH.WHY_STEM_MATE_STEP_UNREAD, "stem_mate_step_unread": m.subject.to_key(),
+                                                   "stem_stroke": st.ordinal, "steps": [int(fs), None]}
+                        continue                   # a read mate a step away, later in the list, still makes it a second
                     out[f.subject.to_key()] = {"why": _POH.WHY_SECOND_ARCS_AS_READ, "mate": m.subject.to_key(), "stem_stroke": st.ordinal,
                                                "steps": [int(fs), int(ms)]}
                     break
@@ -7577,6 +7583,7 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
     det: Dict[str, Any] = {"runs": out}
     if withheld:
         det["found_heads_withheld"] = {"why": "a_found_head_a_second_from_its_stem_mate_arcs_left_as_read", "count": len(withheld),
+                                       "by_reason": dict(Counter(str(v.get("why")) for v in withheld.values())),     # round 4
                                        "heads": {k: dict(v) for k, v in sorted(withheld.items())}}
     if n_w:
         return Ruling(value=value, reason="bound", used=tuple(dict.fromkeys(used)), detail=det)

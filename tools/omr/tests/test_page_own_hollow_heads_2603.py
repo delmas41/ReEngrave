@@ -18,6 +18,7 @@ accidental box, so (g) the real head inside a sharp's box (Litolff p4 Clarinet b
 judges, the notes after a head whose existence is a guess are GUESSED too (`export._mark_onsets_after_a_guessed_note`), never plain.
 Each shown failing with its rule taken away.
 """
+import collections
 import json
 import pathlib
 
@@ -424,3 +425,77 @@ def test_r3_an_unread_slur_on_a_found_head_stays_red():
     assert ("slur", "start") not in [(k, r) for k, r, _ in E.arc_guess_ends(g)]
     xml = E._dashed_unread_slurs(ev, _note_xml(head, ev))
     assert 'line-type="dashed"' in xml and '<tied color="#1F6FEB"' in xml
+
+
+# ── round 4: "cannot tell" is not "not a second" (`page_own_hollow_heads.arcs_withheld_why`, `WHY_STEM_MATE_STEP_UNREAD`) ──────────────────────
+#: Litolff p10 Clarinet bar 299 (cell/10/1/2/11, the round-2 ON record re-adjudicated in round 4): the found G (glyph 3, step 6) shares its stem,
+#: by ink, with a far head below the staff read at the stem's end (glyph 2, `stem_end_head`) whose place is unread. Round 3 skipped that mate as
+#: "not a second" and the slur 298 -> 299 bound the found G (written blue where the switch off wrote none).
+_CL299 = ("cell/10/1/2/11", "glyph/10/1/2/11/3", "glyph/10/1/2/11/2")
+
+
+def test_r4_a_found_head_on_the_stem_of_an_unread_place_is_withheld():
+    views, heads = _cell(_CL299[0])
+    f, m = heads[_CL299[1]], heads[_CL299[2]]
+    assert f["step"] == 6 and m["step"] is None and m["read"]
+    why, st = POH.arcs_withheld_why(views, f["box"], f["step"], m["box"], m["step"])
+    assert why == POH.WHY_STEM_MATE_STEP_UNREAD and st is not None and st.ordinal == 6
+
+
+def test_r4_the_round_3_rule_lets_the_real_case_through():
+    """The control fails where the fault was: round 3's rule (an unread mate step is no second) withholds nothing on the same real cell."""
+    views, heads = _cell(_CL299[0])
+    f, m = heads[_CL299[1]], heads[_CL299[2]]
+    round3 = m["step"] is not None and abs(f["step"] - m["step"]) == 1 and POH.second_on_one_stem(views, f["box"], m["box"]) is not None
+    assert not round3
+
+
+def test_r4_unread_place_with_no_shared_stem_is_not_withheld():
+    """The same two heads with the shared stem's stroke taken off the map: nothing ties them, the found head stays an arc end."""
+    views, heads = _cell(_CL299[0])
+    f, m = heads[_CL299[1]], heads[_CL299[2]]
+    views = [v for v in views if v.ordinal != 6]
+    assert POH.arcs_withheld_why(views, f["box"], f["step"], m["box"], m["step"]) == (None, None)
+
+
+def test_r4_a_read_place_a_third_away_stays_an_arc_end():
+    """A read mate whose place IS read and is not a step away (a third) leaves the found head an arc end, as before."""
+    views, heads = _cell(_CL299[0])
+    f, m = heads[_CL299[1]], heads[_CL299[2]]
+    assert POH.arcs_withheld_why(views, f["box"], f["step"], m["box"], f["step"] + 2) == (None, None)
+    assert POH.may_be_a_second(6, None) and POH.may_be_a_second(6, 5) and not POH.may_be_a_second(6, 8)
+
+
+def test_r4_the_second_rule_is_unchanged_on_the_round_3_cells():
+    for cell, found, mate in (("cell/10/1/1/6", "glyph/10/1/1/6/12", "glyph/10/1/1/6/3"), ("cell/10/1/4/4", "glyph/10/1/4/4/5", "glyph/10/1/4/4/2"),
+                              ("cell/10/1/4/6", "glyph/10/1/4/6/5", "glyph/10/1/4/6/3")):
+        views, heads = _cell(cell)
+        f, m = heads[found], heads[mate]
+        why, st = POH.arcs_withheld_why(views, f["box"], POH.found_head_step({"source": POH.SOURCE, "page_own": {"step_read": m["step"] + 1}}),
+                                        m["box"], m["step"])
+        assert why == POH.WHY_SECOND_ARCS_AS_READ and st is not None
+
+
+# ── round 4: the LilyPond file draws a found head's arcs blue too (`lilypond._lily_event_marked`) ──────────────────────────────────────────────
+def _ly_event(found=True):
+    head, ev = _clarinet_298_note(found)
+    head.update(duration_type="half", class_name="noteheadHalf")
+    ev.update(kind="note", duration_beats=2.0, duration_type="half", dots=0, x_position=100.0, tied_to_next=True)
+    return ev
+
+
+def test_r4_lilypond_draws_a_found_heads_tie_and_slur_blue():
+    from tools.omr.staged import lilypond as LY
+    text = LY._lily_event_marked(_ly_event(), {}, None, collections.Counter())
+    assert "-\\tweak color #guessedColor ~" in text and "-\\tweak color #guessedColor (" in text
+
+
+def test_r4_lilypond_found_head_arcs_can_fail_without_the_rule(monkeypatch):
+    """Without the rule (what the LilyPond side did through round 3: `_with_found_head_arcs` was called by the MusicXML writer only) the same
+    found head's tie and slur are drawn plain; the note itself stays blue (a guess)."""
+    from tools.omr.staged import export as SX
+    from tools.omr.staged import lilypond as LY
+    monkeypatch.setattr(SX, "_with_found_head_arcs", lambda head, ev, counters=None: head.get("guess"))
+    text = LY._lily_event_marked(_ly_event(), {}, None, collections.Counter())
+    assert "~" in text and "(" in text
+    assert "-\\tweak color #guessedColor ~" not in text and "-\\tweak color #guessedColor (" not in text
