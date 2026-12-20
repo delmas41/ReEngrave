@@ -463,3 +463,13 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
   2.595 round 9's "the tracer runs past the curve's end". Until that exists his extension rule cannot be counted fairly, and no
   round is spent on it. Ends on his pages today (the probe's): Litolff 866 right / 83 wrong / 111 unbound, Breitkopf 484 / 23 / 15;
   his arcs with no ink of ours matched: 216 and 176 ends.
+
+## The ledger on the shared reading of main 7983839f4 (2026-12-19 evening; a runner's serial run after 2.602 and 2.593 landed: Litolff 3,839 s / 20 GB, Breitkopf 7,673 s / 26 GB; no word-reader stall in any log; `summary_baseline_7983839f4.txt`)
+- FIRST LOSSES 945 -> 885 (hidden 413 -> 373), hanging 649 -> 620, right 12,923 -> 12,995, against d1f8983df the night before. His truth
+  still carries three slips he has corrected (Litolff p4 Bassoon 89, Violin 106, Horn 94), so three "wrong" pitches here are right.
+- "Decided to another value" fell most (Litolff 191 -> 152, Breitkopf 54 -> 48): the heads a step off. GATHER "never boxed" is now
+  the largest stage (Breitkopf 52, Litolff 164, 197 hanging), and its largest groups are unchanged: a note the detector never boxes
+  (2 / 52, 119 hanging -- Probe B: ink alone cannot tell it; the detector question is Sean's), a sign never read before its note
+  (4 / 38), a rest never boxed (1 / 24, 45 hanging -- what 2.600's landed shape left), a word the text reader read nothing at
+  (19 / 18), a staccato dot never boxed (8 / 13).
+- Arcs, before 2.595's five switches: binding left open 16 / 56, never boxed 1 / 10, bound otherwise 3 / 8, slur bound as a tie 6 / 2.
