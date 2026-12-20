@@ -658,3 +658,20 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
   written 4,145 -> 4,123, ties 606 -> 654, slurs 246 -> 243 solid + 31 dashed-unread, pitches changed 211, words +524 / -88,
   key signatures read 267 -> 299. Brahms bars red 102 -> 121 (the stall), notes plain 15,225 -> 15,082, blue 1,142 -> 1,278,
   ties 1,825 -> 1,844, slurs 1,006 -> 1,028 + 20 dashed, words +593 / -124, wedges +23 / -4.
+
+## Probe AG (2026-12-20 afternoon; Sonnet, read-only, five minutes; the probe's numbers from `ledger.csv` of e56c4c8ce and its own look at 9 of 17 contact sheets of the 129 Breitkopf staff-bars with a first loss, the detector's boxes drawn -- the rest sorted by script from the ledger's labels, unchecked on the print; `probe-AG/` in the manager's scratchpad): the BREITKOPF side of the ledger only, sorted by what is printed, across kinds (opened after Sean moved the Beethoven plate off the pocket scan: Brahms is full size, so a loss there is not the scan's size)
+- No one fault crosses kinds. The 215 Breitkopf first-loss rows (his lost marks and our extras), by what is printed: arcs (tie or
+  slur kind, binding, system edge) 33; words (`accent`, `a2`, `1.`, spelling, rehearsal) 28; dynamics outside bar 63, 26 (12 our
+  extras); a note box and a rest box confused where both are printed, and rests, 25 with 34 hanging; note pitch, value or head
+  missing 21 with 55 hanging; hairpins 21; staccato 20; the "più f" stack of p4 bar 63 (a word and a dynamic on one phrase, counted
+  once per kind) 18; printed signs 10; grace, trill, slash, rehearsal 13.
+- By place: system first bars on p1 and last bars on p4 are heavy, in mixed kinds -- a place, not a cause. A bar with more marks
+  loses more often (50-65% against 38% for note-only bars): more chances, not a likeness.
+- Largest situation no earlier probe settled: a note or rest box confused with its neighbour in a bar holding both (p1 Oboe 9,
+  Clarinet 10, Horn 8; p4 Horn 68) -- counted only at bar level (6 of 156 such Breitkopf bars); line 2 has only *"a clear 8th
+  rest should be read as one"* (2026-12-17); line 3 not run. NOT A LANE as written.
+- COUNTED IN PASSING, AND THE BEST LEAD: a tie and a slur starting on the same note -- Breitkopf 69 places, 48 right, 21 not
+  (Litolff 2, both lost). His words exist (page-facts: of stacked arcs the nearer is the tie). 2.595 landed on this ground and
+  these 21 are what it left: a probe of its own (AH) writes the three lines for it.
+- TO SEAN, one at a time, later: is "più f" one marking or a word and a dynamic (18 rows turn on it)? Are accent marks words (10)?
+- Leftovers: p4 bar 78 (ten cells of mixed kinds at a system's edge); unread `1.` player numbers.
