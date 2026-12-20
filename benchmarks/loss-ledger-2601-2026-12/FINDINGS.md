@@ -585,3 +585,21 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
   (MANAGER, checked: the Litolff scan itself is 2,897 x 3,813 px for the whole page -- a miniature score -- so 17 px a space is
   all the ink there is; Breitkopf's scan is 5,272 px wide, which is why the same reader changes only 2 there). Probe AB's own situation (12 stem-end
   hollow heads refused for want of a boxed rung; its dry run reads 11, changes 0, invents 0) STANDS on its own three lines.
+
+## Probe AE (2026-12-20 morning; Sonnet, read-only, four minutes; the probe's numbers from `ledger.csv` of 7983839f4 and its own look at crops of all 49 rows with the detector's boxes drawn -- no rule-checked sort, nothing seen by Sean; `probe-AE/` in the manager's scratchpad): a note whose head we have and whose LENGTH is written wrong or left open (groups 12, 13, 35 and the other value rows)
+- Cause, as far as a look goes: the reason words group these rows by which READER refused, not by what is printed. Process lesson:
+  a lane is cut by the printed mark; a group of reader reasons is opened on the crops before it is counted as one thing.
+- Rows: 49 first losses (Litolff 40, Breitkopf 9), 72 hanging. By the probe's look: an eighth written as a quarter, its flag or
+  beam ink missed -- Litolff 8, Breitkopf 2 (against his eighths read right 1,797 of 1,873 and 866 of 885); dots -- Litolff 7 (4
+  read where he has none, 3 left open beside a plain note), Breitkopf 2, with only ONE dotted note in his Litolff truth on these
+  pages, so a dot rule cannot be counted both ways there; left open with the stem or beam not read -- Litolff 20 (12
+  `beams_ambiguous`, 5 flag ink unread or disagreeing, 2 head fill, 1 whole-class head on a stem), Breitkopf 3; 5 others.
+- LINE 1 FAILS (no one printed situation with its lost and right cases on both publishers); lines 2 and 3 not written. NOT A LANE.
+- MANAGER'S CHECK (the tree): the probe read the six Litolff `bar_disagrees_with_decided` rows as the bar rule MOVING a decided
+  eighth to a quarter. It does not: `consequences.py` files that reason as an EXPORT marking only -- the reader itself decided
+  quarter and the bar, disagreeing, turned it blue (all six are blue in the file). So those six are the same loss as the other
+  two: a flag or beam not read at ADJUDICATE. THE LEDGER'S LABEL IS WRONG for them ("EVALUATE: changed by a rule"): owed to the
+  ledger tool, with the stage put back to the reader that decided the value.
+- BACK TO THE LEDGER (not "many small causes" -- uncounted): the 12 Litolff `beams_ambiguous` and the 8 + 2 eighths written as
+  quarters both turn on which stem a beam's ink meets; a count of that one question on the ink (the beam meets this stem: read
+  right / not read / read on the neighbour), both publishers, is the probe that would say whether they are one thing.
