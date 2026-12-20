@@ -581,6 +581,7 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
 - LINE 3 FAILS: reads 6 of 46, changes 37 right on Litolff. NO LANE. The 37 are mostly hollow heads with a rung through or
   against them (the hole breaks the measure of the head's top and bottom), hollow chords on one stem, perhaps clef bookkeeping.
 - BACK TO THE LEDGER as: "a far head on Litolff: on the last line or in the space beyond -- not readable at the head on this
-  raster" (about 46 + 21). What could reopen it: a finer render of the head's own neighbourhood (the pipeline's scale is the
-  limit, not the print), or a measure of a hollow head's extent that a rung does not break. Probe AB's own situation (12 stem-end
+  raster" (about 46 + 21). What could reopen it: a measure of a hollow head's extent that a rung does not break. NOT a finer render
+  (MANAGER, checked: the Litolff scan itself is 2,897 x 3,813 px for the whole page -- a miniature score -- so 17 px a space is
+  all the ink there is; Breitkopf's scan is 5,272 px wide, which is why the same reader changes only 2 there). Probe AB's own situation (12 stem-end
   hollow heads refused for want of a boxed rung; its dry run reads 11, changes 0, invents 0) STANDS on its own three lines.
