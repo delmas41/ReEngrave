@@ -755,3 +755,26 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
   `points`); only the lean saved record drops them (`lane_report.LEAN_DETAIL_CHARS`).
 - NEXT (Probe AK, the last before a lane or a close): those two faults mended in the dry run, tuned on half the pages and counted
   on the other half, every remaining changed end opened; the 7 unsettled matching-or-truth cases settled.
+
+## Probe AK (2026-12-20 evening; Opus, read-only, twenty minutes; rules fixed on four TUNE pages -- Breitkopf p1, Litolff p3, p4, p6 -- and run ONCE on five HELD-OUT pages -- Breitkopf p4, Litolff p2, p8, p9, p10; the probe's numbers by its own scripts and matching, its own look at the crops; `probe-AK/` in the manager's scratchpad, the frozen rule in `ak_frozen.py`): THE GATE'S THREE LINES ARE WRITTEN -- a lane (ROADMAP 2.608), on one condition
+- CAUSE: most of the "lost" arc ends never stopped short of their note -- the tip already touched it or stood straight over or
+  under it. Two faults of ours made them look lost: the stroke ran on past the arc's real end, and the test for "this end has
+  reached its note" looked only for heads. With both mended, Sean's carried curve is needed for 13 tune-page and 18 held-out
+  ends; the rest are read by the tip itself. PROCESS LESSON: ask "has this end reached a note?" of the ink before asking where
+  the end points.
+- LINE 1, one situation counted both ways on both publishers: a slur or tie end today's binder leaves UNBOUND.
+- LINE 2, the rule (the tip and reaching sentences are OURS; the carried curve is his, 2026-12-19 and "No, trust it" 12-20):
+  "The slur ends where its own line ends. If it touches or stands over one note, that note is the end; only otherwise does its
+  curve, carried on, run into its note. Never where two notes are within reach, never over another stroke's ink, never to bind an
+  end that is already bound." The tip, from the arc's own stroke: blank paper along it, ink more than twice the slur's own middle
+  thickness, or a line that turns sharply away and keeps turning, is not the slur. A note's ink is its head, its stem or its beam.
+- LINE 3, the dry run on the held-out pages, the rule filling only unbound ends: READS 53 (Breitkopf 6, Litolff 47; tune pages
+  69), CHANGES 0 right ends, writes 0 lost ends wrong. THE CONDITION, NOT MET: on arcs his truth has no arc for it would newly
+  bind 44 held-out ends; of 30 opened all are real arcs, 18 look bound to the right note, 9 doubtful (mostly arcs under a staff
+  carried to notes above), 3 look wrong. Unrestricted (also overriding today's bindings) it changes 3 of 566 right held-out ends
+  and reads 7 lost ones wrong -- so it never overrides.
+- Controls for the tip: 9 of 10 of Probe AJ's tune-page run-on ends now end at the true tip; 643 of 722 right tips move a quarter
+  space or less; of 8 opened among the 79 that moved more, 5 were run-ons rightly cut, 3 cut early but still bound right.
+- Probe AJ's 7 unsettled ends: our arc matched to the wrong one of his 3, ours 3, and ONE FOR THE TRUTH SESSION -- Brahms p1
+  Violin I bar 8: his slur starts at beat 0.25, the print looks like the first sixteenth (nothing edited).
+- Not verified: every "right" is by the probe's own matching of our arcs to his; the inventions judged by eye; a third publisher.
