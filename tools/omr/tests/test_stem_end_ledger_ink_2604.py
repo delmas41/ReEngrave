@@ -82,7 +82,8 @@ def test_beam_piece_refused_and_found_if_short_is_loosened(monkeypatch):
     ink, head, ys, sp, _ = _case("beam_piece_brahms_1_0_4_0_28")
     f = SL.read(ink, head, ys, sp)
     assert f["read"] and f["needed"] >= 1 and f["printed"] < f["needed"] and f["stopped"] == "a_long_stroke"
-    monkeypatch.setattr(SL, "FAR_INK_MAX", 1.01)            # the never loosened: a long stroke counted as a rung
+    monkeypatch.setattr(SL, "FAR_INK_MAX", 1.01)            # the nevers loosened: a long stroke counted as a rung
+    monkeypatch.setattr(SL, "REACH_MAX_SP", 99.0)           # (round 2: the reach refuses it too)
     g = SL.read(ink, head, ys, sp)
     assert g["printed"] >= g["needed"]                       # the control can fail
 
@@ -117,3 +118,43 @@ def test_flag_is_an_allow_list(monkeypatch):
         assert SL.enabled() is on
     monkeypatch.delenv(SL.ENV, raising=False)
     assert SL.enabled() is False
+
+
+# ROADMAP 2.604 round 2 -- the never written INTO the rung reader: a ledger line is a short LEVEL stroke centred on its head and stops a
+# little past it on both sides; a hairpin's two strokes come together at its tip and run on, on one side, far past a head's width.
+# Real pixels (fixture `stem_end_ledger_ink_2604_r2.npz`): Brahms p1 1/0/4/4/22, a decrescendo's closed tip at a stem end (round 1's
+# reader read 2 printed rungs there -- only an earlier beam-piece refusal kept it out); Litolff p4 4/1/7/11/2, the longest real rung
+# measured (one ledger under the two heads of a second, written right today: 2.41 spaces on one side).
+FIX2 = pathlib.Path(__file__).parent / "fixtures" / "stem_end_ledger_ink_2604_r2.npz"
+
+
+def _case2(name):
+    z = np.load(FIX2)
+    sh = tuple(int(v) for v in z[name + "__shape"])
+    ink = np.unpackbits(z[name + "__ink"], axis=1)[:, :sh[1]].astype(bool)
+    return ink, [float(v) for v in z[name + "__head"]], [float(v) for v in z[name + "__ys"]], float(z[name + "__sp"])
+
+
+def test_hairpin_tip_kept_by_round_one_refused_by_the_reach(monkeypatch):
+    ink, head, ys, sp = _case2("hairpin_tip_brahms_1_0_4_4_22")
+    monkeypatch.setattr(SL, "REACH_MAX_SP", 99.0)          # round 1's reader: "a rung is short" by the averaged far paper alone
+    r1 = SL.read(ink, head, ys, sp)
+    assert r1["needed"] == 2 and r1["printed"] == 2 and SL.keeps(r1["printed"], r1, 2)      # the control fails without the never
+    monkeypatch.undo()
+    f = SL.read(ink, head, ys, sp)
+    assert f["printed"] == 0 and f["stopped"] == "runs_on_past_the_head" and not SL.keeps(f["printed"], f, 2)
+    assert max(f["rungs"][0]["reach_sp"]) > SL.REACH_MAX_SP
+
+
+def test_longest_real_rung_still_counted():
+    ink, head, ys, sp = _case2("second_on_one_ledger_4_1_7_11_2")
+    f = SL.read(ink, head, ys, sp)
+    assert f["printed"] == f["needed"] == 2 and f["stopped"] is None
+    assert 2.0 < max(f["rungs"][0]["reach_sp"]) <= SL.REACH_MAX_SP
+
+
+@pytest.mark.parametrize("name", LOST)
+def test_lost_heads_rungs_all_stop_within_reach(name):
+    ink, head, ys, sp, _ = _case(name)
+    f = SL.read(ink, head, ys, sp)
+    assert all(max(r["reach_sp"]) <= SL.REACH_MAX_SP for r in f["rungs"] if "reach_sp" in r)

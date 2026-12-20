@@ -11,7 +11,9 @@ THE RULE, his words: a head outside the staff touches the outer line, touches a 
 a stem's end beyond the staff is a head when the short lines it has passed are PRINTED at its own place.
 NEVER (ours): a stem end with no head (a beam piece, a flag or beam end -- the head is the stem-end reader's, this reads only the lines);
 another note's ledger line (the rung must cover the head's own column); a long stroke (a beam, a slur, a hairpin, the next staff's line
--- a rung is short: blank paper a little way out on both sides); the count only ADDS -- it never refuses a head today's boxes keep, and it
+-- a rung is short: blank paper a little way out on both sides); a stroke that runs on (round 2: a ledger line is a short LEVEL stroke
+centred on its head, stopping a little past it on BOTH sides; a hairpin's two strokes come together at its tip and run on, on one side,
+far past a head's width -- followed along its own rows, a rung never reaches past `REACH_MAX_SP` from the head on either side); the count only ADDS -- it never refuses a head today's boxes keep, and it
 NEVER MOVES A HEAD'S STEP (Study AC: on the Litolff scan, 17 px to a space, "on the last line or in the space beyond" cannot be read at
 the head) -- the step stays today's readers', and ADJUDICATE compares this count with the rungs THAT step needs.
 
@@ -60,6 +62,14 @@ COVER_MIN = 0.75
 FAR_NEAR_SP = 1.6
 FAR_FAR_SP = 4.0
 FAR_INK_MAX = 0.3
+#: ROADMAP 2.604 r2 -- a rung STOPS a little past its head on both sides: its ink, followed along its own rows (the rung's row and one
+#: either side: a level stroke stays on them), reaches no further than this from the head's centre on either side. Measured both ways
+#: (r2, the rung reader on the saved pp gathers): the real rungs of 574 far heads written right today run at most 2.41 spaces (Litolff
+#: p4 4/1/7/11/2, one ledger under the two heads of a second) and 2.04 on Breitkopf, the 14 rungs of the kept heads at most 1.59;
+#: Brahms p1 1/0/4/4/22, a decrescendo's closed tip at a stem end, runs 3.35 (2.98 a row off), a beam piece 8.0.
+REACH_MAX_SP = 2.75
+#: the rows either side of the rung's own row that its run may use (a level stroke a pixel thick or thicker stays on them)
+REACH_ROWS = 1
 #: rungs are never counted past this many (a head six ledger lines out is not read here)
 MAX_RUNGS = 6
 
@@ -107,6 +117,32 @@ def _run_len(ink: np.ndarray, y: int, x: float) -> int:
     while right + 1 < w and (row[right + 1] or (right + 2 < w and row[right + 2])):
         right += 1
     return right - left + 1 if row[xi] or right > left else 0
+
+
+def reach(ink: np.ndarray, y: int, x: float, space: float, max_sp: float = 8.0) -> Dict[str, float]:
+    """ROADMAP 2.604 r2: how far the rung's ink runs from the head's centre `x` along its OWN rows (`y` +- `REACH_ROWS`; a gap of one
+    pixel bridged), each side, in local spaces (never past `max_sp`). A ledger line stops a little past its head on both sides; a stroke
+    that runs on (a hairpin's, a beam's) does not stop."""
+    h, w = ink.shape
+    rows = [yy for yy in range(int(y) - REACH_ROWS, int(y) + REACH_ROWS + 1) if 0 <= yy < h]
+    if not rows or space <= 0:
+        return {"left_sp": 0.0, "right_sp": 0.0}
+    col = ink[rows, :].any(axis=0)
+    out = {}
+    for name, step in (("left_sp", -1), ("right_sp", 1)):
+        xi, n, miss, lim = int(round(x)), 0, 0, int(max_sp * space)
+        while 0 <= xi + step < w and n < lim:
+            xi += step
+            n += 1
+            if col[xi]:
+                miss = 0
+            else:
+                miss += 1
+                if miss > 1:
+                    n -= miss
+                    break
+        out[name] = round(n / space, 3)
+    return out
 
 
 def read(ink: np.ndarray, head: Sequence[float], model_ys: Sequence[float], space: float,
@@ -165,6 +201,14 @@ def read(ink: np.ndarray, head: Sequence[float], model_ys: Sequence[float], spac
                              "at_head": at_head})
         if far >= FAR_INK_MAX:
             out["stopped"] = "a_long_stroke"
+            break
+        # ROADMAP 2.604 r2 (Brahms p1 1/0/4/4/22, a decrescendo's closed tip read as two rungs): a ledger line is a short LEVEL stroke centred on
+        # its head and stops a little past it on both sides; a hairpin's strokes come together at its tip and run on, on one side, far past a
+        # head's width. Followed along its own rows, a rung reaching past `REACH_MAX_SP` from the head on either side is no rung.
+        ru = reach(ink, best_y, cx, sp)
+        out["rungs"][-1]["reach_sp"] = [ru["left_sp"], ru["right_sp"]]
+        if max(ru["left_sp"], ru["right_sp"]) > REACH_MAX_SP:
+            out["stopped"] = "runs_on_past_the_head"
             break
         printed += 1
         last = float(best_y)
