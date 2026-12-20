@@ -45,6 +45,76 @@ def _text_of(block) -> str:
     return unescape(re.sub(r"<[^>]+>", " ", html)).replace("\xa0", " ").strip()
 
 
+class Unread(Exception):
+    """ROADMAP 2.605. The reader was asked and never answered: a request to
+    the llama.cpp server failed, or the server is gone. NOT "no text" --
+    surya's client swallows a failed request and hands back an EMPTY block
+    list with no flag of its own, which is how a dead server read as a blank
+    margin and the label cascade fell to Tesseract (rule 8: a fallback never
+    turns "cannot tell" into an answer)."""
+
+
+class _WatchedManager:
+    """The inference manager, watched: every request that came back FAILED is
+    counted, and a server that no longer answers its own health check is
+    seen BEFORE a crop is asked.
+
+    The evidence is the request itself -- `BatchOutputItem.error`, which surya
+    sets only when the HTTP call raised after its own retries
+    (`openai_client._generate_one`) -- never the emptiness of the answer: a
+    blank crop on a live server is an honest empty reading and stays one.
+    """
+
+    def __init__(self, manager):
+        self._manager = manager
+        self.failed = 0
+        self.server_gone = False
+
+    def __getattr__(self, name):                      # capacity(), start(), ...
+        return getattr(self._manager, name)
+
+    def _health_url(self):
+        handle = getattr(getattr(self._manager, "backend", None), "handle", None)
+        base = getattr(handle, "base_url", None)
+        if not base:
+            return None                                # not started yet
+        return base[:-len("/v1")] if base.endswith("/v1") else base
+
+    def alive(self) -> bool:
+        url = self._health_url()
+        if url is None:
+            return True
+        from surya.inference.backends.spawn import probe_health  # noqa: PLC0415
+        return probe_health(url)
+
+    def generate(self, batch):
+        if self.server_gone or not self.alive():
+            self.server_gone = True
+            raise Unread("server unreachable")
+        outputs = self._manager.generate(batch)
+        bad = sum(1 for o in outputs if getattr(o, "error", False))
+        if bad:
+            self.failed += bad
+            if not self.alive():
+                self.server_gone = True
+                raise Unread("server unreachable")
+        return outputs
+
+
+def _ask(predictor, image):
+    """`predictor([image], full_page=True)`, raising `Unread` when any request
+    it made failed (the read may be missing blocks it never got back)."""
+    watch = getattr(predictor, "manager", None)
+    before = getattr(watch, "failed", 0)
+    pages = predictor([image], full_page=True)
+    if isinstance(watch, _WatchedManager):
+        if watch.server_gone:
+            raise Unread("server unreachable")
+        if watch.failed > before:
+            raise Unread("request failed")
+    return pages
+
+
 def _lines_with_boxes(predictor, image) -> list[tuple[str, float, float, float]]:
     """`(text, y_centre, x_left, height)` for every block Surya reads.
 
@@ -57,7 +127,7 @@ def _lines_with_boxes(predictor, image) -> list[tuple[str, float, float, float]]
     block's own size says so; its y-centre looks like an ordinary label.
     """
     out: list[tuple[str, float, float, float]] = []
-    for page in predictor([image], full_page=True):
+    for page in _ask(predictor, image):
         for block in getattr(page, "blocks", []) or []:
             if getattr(block, "skipped", False) or getattr(block, "error", None):
                 continue
@@ -189,6 +259,9 @@ def _read_crops(predictor, Image, crops: list[str]) -> list[dict]:
         image = Image.open(io.BytesIO(base64.standard_b64decode(b64))).convert("RGB")
         try:
             lines = _lines_with_boxes(predictor, image)
+        except Unread as exc:
+            out.append({"text": "", "unread": str(exc)})
+            continue
         except Exception as exc:                            # noqa: BLE001
             out.append({"text": "", "error": f"{type(exc).__name__}: {exc}"})
             continue
@@ -242,6 +315,10 @@ def _handle(job, predictor, Image) -> dict:
 
         try:
             lines = _lines(predictor, margin)
+        except Unread as exc:
+            results.append({"labels": {}, "between": [], "raw_lines": [],
+                            "unread": str(exc)})
+            continue
         except Exception as exc:                            # noqa: BLE001
             results.append({"labels": {}, "raw_lines": [],
                             "error": f"{type(exc).__name__}: {exc}"})
@@ -261,6 +338,32 @@ def _handle(job, predictor, Image) -> dict:
         })
 
     return {"systems": results}
+
+
+def _use_private_state(argv) -> None:
+    """`--state-dir DIR`: surya keeps its server's sentinel and lock in DIR, not
+    in the machine-wide `~/.cache/datalab/surya` (ROADMAP 2.605).
+
+    surya decides whether to ATTACH to a running server or SPAWN its own by
+    reading the sentinel in `spawn._cache_dir()`, which is hardcoded with no
+    setting. One shared sentinel meant every run on the machine attached to
+    whichever run had started the server -- and that run's atexit stopped it
+    under the others. With a directory of its own, a worker finds no sentinel,
+    spawns its own server on a free port, never advertises it to another run,
+    and its atexit stops only that one. Done here, at run time, in OUR process:
+    the installed package is not edited. Without the argument nothing changes
+    (the `--serve` keep-alive CLI still shares on purpose).
+    """
+    if "--state-dir" not in argv:
+        return
+    i = argv.index("--state-dir")
+    if i + 1 >= len(argv):
+        return
+    from pathlib import Path                                # noqa: PLC0415
+    from surya.inference.backends import spawn              # noqa: PLC0415
+    state = Path(argv[i + 1])
+    state.mkdir(parents=True, exist_ok=True)
+    spawn._cache_dir = lambda: state
 
 
 def main() -> int:
@@ -291,8 +394,10 @@ def main() -> int:
     from surya.inference import SuryaInferenceManager      # noqa: PLC0415
     from surya.recognition import RecognitionPredictor     # noqa: PLC0415
 
+    _use_private_state(sys.argv[1:])
+
     if "--serve" in sys.argv[1:]:
-        predictor = RecognitionPredictor(SuryaInferenceManager())
+        predictor = RecognitionPredictor(_WatchedManager(SuryaInferenceManager()))
         # Tell the client the model is up BEFORE it sends anything, so a slow
         # load is distinguishable from a hung worker.
         sys.stdout.write(json.dumps({"ready": True}) + "\n")
@@ -310,7 +415,7 @@ def main() -> int:
         return 0
 
     job = json.load(sys.stdin)
-    predictor = RecognitionPredictor(SuryaInferenceManager())
+    predictor = RecognitionPredictor(_WatchedManager(SuryaInferenceManager()))
     payload = _handle(job, predictor, Image)
     json.dump(payload, sys.stdout)
     return 2 if payload.get("error") == "no systems supplied" else 0
