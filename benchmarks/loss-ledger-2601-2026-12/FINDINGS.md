@@ -536,3 +536,27 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
   that are right refusals or duplicates of a head already written.
 - MANAGER (OURS): not opened as its own lane yet -- 2.603's found heads take this same path and meet this same refusal, and
   Probe AA (notes a step off) may name the same cause (ledger lines never read from the ink at the head's own x); decide when AA is in.
+
+## Probe AA (2026-12-20 night; Sonnet, read-only, ten minutes; the probe's numbers from the ledger's evidence fields and its own ink staff-line finder -- it did not trace the mini-record, and its right counts take the step from each staff's most common clef offset, unchecked on the print; `probe-AA/` in the manager's scratchpad): notes written a step off, the `restate_pitch` groups (14, 17, 38, 39, 40 and the smaller ones; 89 Litolff rows, 5 Breitkopf)
+- CAUSE: 54 of the 89 Litolff rows are HEADS BEYOND THE STAFF, and 51 of those are exactly one step off; in 33 of the 51 the box
+  already stood at his height and a later reader moved it. Two ways: where the ledger count ABSTAINED (23 rows, blue) the head
+  is written at the rounded grid place, and Litolff's ledger lines sit 0.03 to 0.1 space further out per line than the staff's
+  spacing continued, so the grid drifts a step; where the count was DECIDED (28 rows, mostly plain and so hidden) the reader
+  writes the step of the line count and never asks whether the head sits ON the outermost printed line or IN THE SPACE BEYOND
+  it -- the question 2.575 left open. LESSON: 2.593 reads a head's place from its ink only inside the staff; a head placed by
+  the ledger count or by the box-centre fallback was not reached -- "a fix that still answers from a box's centre is not finished".
+- LINE 1: a far head that sits on a printed ledger line or in the space beyond the outermost one: 43 lost on Litolff (27 in a
+  space, 16 on a line; 8 more are heads in the first space, which has no ledger line) against about 409 right (241 + 168; 41
+  more written wrong by the same count). Breitkopf: none of its 5 rows is this situation; right heads there not recounted.
+- LINE 2: his words exist -- page-facts 2026-09-29: a head outside the staff touches the outer line, touches a ledger line, or
+  has one through it. The never (OURS): never from the box centre, never from the staff's spacing continued, never from a line
+  that is not printed. (The probe's sheet has four tiles whose box spans neighbouring heads -- not fit to send, and not needed.)
+- LINE 3 FAILS as the probe could build it: its crude ink rule reads his step on 7 of the 54, ours on 3, a third step on 16,
+  abstains on 28; not run on the right heads. NOT A LANE YET. (2.575's probe: an ink count where the reader already reads broke
+  7 right ones and fixed 2 of 8.)
+- NOT this situation: 35 in-staff rows (12 `near_steps`, 6 `second_look`, about 11 with no ledger read, clef and two-voice cases);
+  three of them are his slips where we are right (Horn 94, Violin 106 twice; Viola 106 looks like another, unchecked); far rows
+  that are clef or octave moves (Bassoon 110, Violin 109, Cello 296, Bassoon 102); the 5 Breitkopf rows (clef or octave).
+- MANAGER (OURS): Probes AA and AB name ONE cause from two sides -- a head beyond the staff is placed, and kept or refused, by
+  boxes and a grid, never by its own ledger lines' ink at its own x. Together about 55 notes on Litolff and their hanging rows:
+  the largest note group left. Line 3 is owed by a proper study (Opus, outside the pipeline, both publishers and a third).
