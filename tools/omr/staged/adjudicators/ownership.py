@@ -3218,13 +3218,23 @@ def _found_heads_withheld_from_arcs(ev: Evidence, page: Optional[int]) -> Dict[s
         if not mates:
             continue
         views = None
+
+        def step_of(row: Any) -> Optional[int]:
+            # a found head: the place its own reader read on its ink (`page_own.step_read`); a read head: the place its own ink read
+            # (`_ink_end_step`, 2.593 r14's arc-end rule), else the binder's own step. Litolff p10 Horn bar 294: at a second the two heads'
+            # ink runs together and the ink-place reader put the found D at the read E's place; the found head's own reading is a step apart
+            own = _POH.found_head_step(row.detail)
+            if own is not None:
+                return own
+            ink_step = _ink_end_step(pev, row)
+            return ink_step if ink_step is not None else _head_step(pev, row)[0]
         for f in found:
-            fs, _how = _head_step(pev, f)
+            fs = step_of(f)
             fb = _R._xywh_head(f.value)
             if fs is None or fb is None:
                 continue
             for m in mates:
-                ms, _how2 = _head_step(pev, m)
+                ms = step_of(m)
                 mb = _R._xywh_head(m.value)
                 if ms is None or mb is None or abs(int(fs) - int(ms)) != 1:
                     continue

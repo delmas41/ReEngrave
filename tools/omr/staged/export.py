@@ -1912,6 +1912,9 @@ def _stem_facts_of(rec: Record, sub: str) -> Dict[str, Any]:
     guard hears it (unknown never blocks a merge).
     """
     out: Dict[str, Any] = {"stem_direction": None, "stem_id": None}
+    mate = _found_head_stem_mates(rec).get(sub)
+    if mate:
+        out[FOUND_STEM_MATE] = mate          # ROADMAP 2.603 r3: a found head a second from this read head, on the stem whose ink both touch
     d = rec.verdict(Q.STEM_DIRECTION, sub)
     if d and d.get("outcome") == "decided" and d.get("value") in ("up", "down"):
         out["stem_direction"] = d["value"]
@@ -7175,6 +7178,66 @@ def _meter_dict(meter: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     return out
 
 
+#: ROADMAP 2.603 r3: the detection key naming a FOUND head's read stem mate (its glyph), set by `_stem_facts_of` from `_found_head_stem_mates`.
+FOUND_STEM_MATE = "found_stem_mate"
+_FOUND_STEM_MATES: Dict[int, Tuple[Any, Dict[str, str]]] = {}
+
+
+def _found_head_stem_mates(rec: "Record") -> Dict[str, str]:
+    """ROADMAP 2.603 r3: `{found head glyph: its read stem mate's glyph}` -- the heads found by the page's own picture that make a second with a
+    READ head on the stem whose ink both touch, as ADJUDICATE filed them (`Q.PAGE_ARC_BINDING` detail `found_heads_withheld`,
+    `ownership._found_heads_withheld_from_arcs`). Read once per record; empty with `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` off (no head is found)."""
+    hit = _FOUND_STEM_MATES.get(id(rec))
+    if hit is not None and hit[0] is rec:
+        return hit[1]
+    out: Dict[str, str] = {}
+    for v in rec.verdicts_of(Q.PAGE_ARC_BINDING):
+        if rec.verdict(Q.PAGE_ARC_BINDING, v["subject"]) is not v:
+            continue
+        for k, w in (((v.get("detail") or {}).get("found_heads_withheld") or {}).get("heads") or {}).items():
+            if isinstance(w, dict) and w.get("mate"):
+                out[str(k)] = str(w["mate"])
+    _FOUND_STEM_MATES.clear()
+    _FOUND_STEM_MATES[id(rec)] = (rec, out)
+    return out
+
+
+def _found_head_joins_its_stem_mate(events: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """ROADMAP 2.603 r3 (Litolff p10 Oboe bar 294: the found F, left of the stem, was its own event at beat 0 and the read G a second above it,
+    right of the stem, was pushed to beat 2). THE RULE, as a musician says it: the two heads of a second on one stem stand on both sides of it
+    and sound at one beat (page-facts: up-stem heads right, down-stem left; a second puts one head on the other side). A found head on a read
+    head's stem (`FOUND_STEM_MATE`, by the stem's ink) takes that stem's beat -- it joins the event its mate stands in; never a beat of its own.
+    NEVER: a found head with no read stem mate (moved nothing), a mate standing in no other event, an event holding a read head (the found head
+    is then already in a chord). Each join is marked on the event (`found_head_joined_its_stem_mate`). Order kept."""
+    where: Dict[str, int] = {}
+    for i, ev in enumerate(events):
+        for h in ev.get("noteheads") or ():
+            if h.get("glyph"):
+                where[str(h["glyph"])] = i
+    moves: List[Tuple[int, int]] = []
+    for i, ev in enumerate(events):
+        heads = [h for h in (ev.get("noteheads") or ()) if isinstance(h, dict)]
+        if ev.get("kind") != "chord" or not heads or not all(h.get(FOUND_STEM_MATE) for h in heads):
+            continue
+        targets = {where.get(str(h[FOUND_STEM_MATE])) for h in heads}
+        if len(targets) != 1 or None in targets or i in targets:
+            continue
+        moves.append((i, targets.pop()))
+    if not moves:
+        return events
+    gone = set()
+    for i, j in moves:
+        tgt = events[j]
+        merged = group_chords_in_measure(list(tgt["noteheads"]) + list(events[i]["noteheads"]), chord_x_tolerance=1e9)
+        if len(merged) != 1:
+            continue
+        merged[0]["x_position"] = tgt["x_position"]
+        merged[0]["found_head_joined_its_stem_mate"] = True
+        events[j] = merged[0]
+        gone.add(i)
+    return [e for k, e in enumerate(events) if k not in gone]
+
+
 def _group_chords(detections: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """`voicing.group_chords_in_measure` on a bar's detections; with `OMR_ONE_CHORD_ONE_EVENT` (ROADMAP 2.300, default ON) the
     two heads of a second on one stem are one chord. ONE place, so `_events`, the 2.89 value refusal and the 2.90 divisi
@@ -7187,6 +7250,8 @@ def _group_chords(detections: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     events = group_chords_in_measure(detections, merge_seconds_on_one_stem=one_chord.enabled(), keep_stems_apart=one_chord.stems_apart_enabled())
     if second_touching_one_stem_one_beat_enabled():
         events = _join_seconds_touching_one_stem(events)
+    if any(d.get(FOUND_STEM_MATE) for d in detections):
+        events = _found_head_joins_its_stem_mate(events)          # ROADMAP 2.603 r3 (only with `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` on)
     return _order_string_stops(events)
 
 

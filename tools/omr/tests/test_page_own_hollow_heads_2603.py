@@ -289,3 +289,83 @@ def test_r3_his_heads_are_no_numeral(name):
 
 # ── round 3: a found head a second from its read stem mate is no arc end (`second_on_one_stem`, `ownership._found_heads_withheld_from_arcs`) ───
 CELLS = pathlib.Path(__file__).parent / "fixtures" / "page_own_hollow_heads_2603_cells.json"
+#: the real stroke maps and head boxes of three Litolff p10 bars (re-adjudicated round-2 ON record): Oboe 294 (found F under the read G, one
+#: down stem), Horn 292 (found E over the read D, one down stem), Horn 294 (found D under the read E)
+
+
+def _cell(key):
+    from tools.omr.staged import beam_strokes as BS
+    c = json.loads(CELLS.read_text())[key]
+    views = []
+    for v in c["views"]:
+        v = dict(v)
+        for k in ("box", "ends", "end_steps", "touches", "tip_columns", "profile"):
+            if isinstance(v.get(k), list):
+                v[k] = tuple(tuple(x) if isinstance(x, list) else x for x in v[k])
+        views.append(BS.StrokeView(**v))
+    heads = {h["key"]: h for h in c["heads"]}
+    return views, heads
+
+
+@pytest.mark.parametrize("cell,found,mate,stroke", [
+    ("cell/10/1/1/6", "glyph/10/1/1/6/12", "glyph/10/1/1/6/3", 13),     # Oboe bar 294
+    ("cell/10/1/4/4", "glyph/10/1/4/4/5", "glyph/10/1/4/4/2", 7),       # Horn bar 292
+    ("cell/10/1/4/6", "glyph/10/1/4/6/5", "glyph/10/1/4/6/3", 9),       # Horn bar 294
+])
+def test_r3_a_found_head_and_its_mate_touch_one_stem(cell, found, mate, stroke):
+    views, heads = _cell(cell)
+    st = POH.second_on_one_stem(views, heads[found]["box"], heads[mate]["box"])
+    assert st is not None and st.ordinal == stroke
+
+
+def test_r3_one_stem_can_fail_where_the_stem_is_gone():
+    """The control fails where the stem's ink is not there: the same two heads with the stem stroke taken off the map share no stem."""
+    views, heads = _cell("cell/10/1/1/6")
+    views = [v for v in views if v.ordinal != 13]
+    assert POH.second_on_one_stem(views, heads["glyph/10/1/1/6/12"]["box"], heads["glyph/10/1/1/6/3"]["box"]) is None
+
+
+def test_r3_a_found_head_is_placed_by_its_own_reading():
+    """Horn bar 294: the found D was read at 1.9 on its own ink; the joined ink of the second gave both heads the E's place (1), which is no
+    second and left the D an arc end (the round-2 slur 294->295, right->wrong). Its own reading puts it a step from the E."""
+    detail = {"source": POH.SOURCE, "page_own": {"step_read": 1.898}}
+    assert POH.found_head_step(detail) == 2
+    assert POH.found_head_step({"source": "detector", "page_own": {"step_read": 1.898}}) is None
+    assert abs(POH.found_head_step(detail) - 1) == 1          # the read E's step: a second
+
+
+# ── round 3: a found head on a read head's stem takes that stem's beat (`export._found_head_joins_its_stem_mate`) ────────────────────────────
+def _oboe_294(mate=True):
+    """Litolff p10 Oboe bar 294 as EXPORT holds it (the re-adjudicated round-2 ON record's two detections): the read G right of the down stem,
+    the found F left of it, a second below; both on stem obs:197216, both halves."""
+    from tools.omr.staged import export as E
+    g = dict(category="notehead", class_name="noteheadHalf", glyph="glyph/10/1/1/6/3", bbox=[228, 260, 159, 99], pitch="G5",
+             duration_beats=2.0, duration_type="half", dots=0, stem_id="obs:197216", stem_direction="down")
+    f = dict(category="notehead", class_name="noteheadHalf", glyph="glyph/10/1/1/6/12", bbox=[94, 350, 130, 100], pitch="F5",
+             duration_beats=2.0, duration_type="half", dots=0, stem_id="obs:197216", stem_direction=None)
+    if mate:
+        f[E.FOUND_STEM_MATE] = "glyph/10/1/1/6/3"
+    return [g, f]
+
+
+def _heads(events):
+    return [sorted(h["glyph"] for h in e["noteheads"]) for e in events]
+
+
+def test_r3_a_found_head_takes_its_stem_mates_beat():
+    from tools.omr.staged import export as E
+    assert _heads(E._group_chords(_oboe_294())) == [["glyph/10/1/1/6/12", "glyph/10/1/1/6/3"]]
+
+
+def test_r3_a_found_head_beat_can_fail_without_the_join(monkeypatch):
+    """Without the join the two heads are two events (the F at beat 0, the G pushed to beat 2: round 2's right->wrong)."""
+    from tools.omr.staged import export as E
+    monkeypatch.setattr(E, "_found_head_joins_its_stem_mate", lambda ev: ev)
+    assert len(E._group_chords(_oboe_294())) == 2
+
+
+def test_r3_a_found_head_with_no_stem_mate_is_not_moved():
+    from tools.omr.staged import export as E
+    assert len(E._group_chords(_oboe_294(mate=False))) == 2
+    lone = _oboe_294()[1:]                                   # its mate is not in the bar: nothing to join
+    assert _heads(E._group_chords(lone)) == [["glyph/10/1/1/6/12"]]

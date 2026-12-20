@@ -540,6 +540,17 @@ def read_page(ink: Any, taught: Dict[str, Any], staves: Sequence[Dict[str, Any]]
 WHY_SECOND_ARCS_AS_READ = "a_found_head_a_second_from_its_stem_mate_arcs_left_as_read"
 
 
+def found_head_step(detail: Optional[Dict[str, Any]]) -> Optional[int]:
+    """Pure: the place a FOUND head was read at by this reader on its own ink (its `page_own.step_read`, rounded to the step), or None for any
+    other head. At a second the two heads' ink runs together, so a reader of the joined ink can put both at one place (Litolff p10 Horn bar
+    294: the found D read 1.9, the ink-place reader gave it the read E's 1); the found head's own reading is the one that tells them apart."""
+    d = detail or {}
+    po = d.get("page_own") or {}
+    if d.get("source") != SOURCE or po.get("step_read") is None:
+        return None
+    return int(round(float(po["step_read"])))
+
+
 def second_on_one_stem(views: Sequence[Any], found_box: Sequence[float], mate_box: Sequence[float]) -> Optional[Any]:
     """Pure: the stem stroke whose INK both heads touch -- the found head at `found_box` and its read stem mate at `mate_box` (cell canonical
     `x, y, w, h`), on the cell's stroke map `views` (`beam_strokes.StrokeView`s) -- or None. The candidates are the stems the ink finder
