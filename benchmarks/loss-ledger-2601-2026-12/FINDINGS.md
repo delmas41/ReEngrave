@@ -514,3 +514,74 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
   on them) ONCE HE HAS ANSWERED. Owed in the lane: the cut-off is a number (0.65) chosen on these pages -- a found head is written
   GUESSED (blue) until another publisher confirms it; each found head's pitch step against his truth; whole notes (none here);
   the re-find floor of 72%.
+
+## Probe AB (2026-12-20 night; Sonnet, read-only, eight minutes; the probe's numbers by its own script on the 600-dpi raster and the saved mini-record of 7983839f4; it looked at all 29 refused crops, not the 100-odd other stem-end boxes; `probe-AB/` in the manager's scratchpad): heads found at a stem's end and then refused, groups 23 and 29 (`stem_end_ink_unladdered` 9, `stem_end_ink_disagrees` 7; 35 hanging)
+- CAUSE: the stem-end reader (GATHER, `stem_end_heads.py`, 2.438) finds hollow heads the detector did not box; ADJUDICATE
+  (`adjudicate_notehead_is_not_a_notehead`) then refuses them by asking BOXES about ink: `_unladdered` counts only the detector's
+  `ledgerLine` boxes, and where a rung runs through a hollow head the detector boxes none -- so a head beyond the staff reads as
+  having no ledger lines (2.575's "mechanism B" again); "disagrees" is the per-box head-ink reader saying "not one head" on the
+  same fused ink. All 16 lost rows are plain hollow heads on the print: every one of those refusals was wrong.
+  LESSON: a refusal that asks a box detector about ink that fusion hides from boxes is a box answer; boxes identify, the ink is read.
+- LINE 1, one ink situation: A HOLLOW HEAD BEYOND THE STAFF, FOUND AT A STEM'S END, WITH ITS LEDGER LINES PRINTED. Litolff:
+  12 lost (9 unladdered + 3 disagrees), 18 written right, 3 written with a wrong pitch or sign. Breitkopf: 0 and 0 (its five far
+  stem-end boxes are beam pieces, rightly refused) -- a Litolff situation; the gate's "both publishers" is met only as 0 / 0.
+- LINE 2, his words exist: page-facts 2026-09-29 (a head outside the staff touches the outer line, touches a ledger line or has
+  one through it) and DECISIONS 2026-11-17 (count the printed lines outward until you reach the head). The never (OURS): a stem
+  end with no head (a beam piece, a flag or beam end); another note's ledger line; a rung is short, never a long stroke.
+- LINE 3, dry run on the ink at each box's place: reads 11 of the 12 (misses Bassoon 296, the head on its own rung with the slit
+  hiding it); changes 0 of the 18 right (it only adds -- it under-counts rungs on 4 of them, so it may never REPLACE the gate or
+  refuse a head); invents 0: 15 non-head far boxes read "not laddered", 136 places beside real far heads read nothing.
+- SIZE: 11 or 12 notes and part of the 35 hanging rows. NOT this situation, back to the ledger: five real hollow heads INSIDE
+  the staff refused (Oboe 111, Cello 210, Oboe 272, Clarinet 289, Clarinet 83); p2 Viola 48 refused twice; ten refused rows
+  that are right refusals or duplicates of a head already written.
+- MANAGER (OURS): not opened as its own lane yet -- 2.603's found heads take this same path and meet this same refusal, and
+  Probe AA (notes a step off) may name the same cause (ledger lines never read from the ink at the head's own x); decide when AA is in.
+
+## Probe AA (2026-12-20 night; Sonnet, read-only, ten minutes; the probe's numbers from the ledger's evidence fields and its own ink staff-line finder -- it did not trace the mini-record, and its right counts take the step from each staff's most common clef offset, unchecked on the print; `probe-AA/` in the manager's scratchpad): notes written a step off, the `restate_pitch` groups (14, 17, 38, 39, 40 and the smaller ones; 89 Litolff rows, 5 Breitkopf)
+- CAUSE: 54 of the 89 Litolff rows are HEADS BEYOND THE STAFF, and 51 of those are exactly one step off; in 33 of the 51 the box
+  already stood at his height and a later reader moved it. Two ways: where the ledger count ABSTAINED (23 rows, blue) the head
+  is written at the rounded grid place, and Litolff's ledger lines sit 0.03 to 0.1 space further out per line than the staff's
+  spacing continued, so the grid drifts a step; where the count was DECIDED (28 rows, mostly plain and so hidden) the reader
+  writes the step of the line count and never asks whether the head sits ON the outermost printed line or IN THE SPACE BEYOND
+  it -- the question 2.575 left open. LESSON: 2.593 reads a head's place from its ink only inside the staff; a head placed by
+  the ledger count or by the box-centre fallback was not reached -- "a fix that still answers from a box's centre is not finished".
+- LINE 1: a far head that sits on a printed ledger line or in the space beyond the outermost one: 43 lost on Litolff (27 in a
+  space, 16 on a line; 8 more are heads in the first space, which has no ledger line) against about 409 right (241 + 168; 41
+  more written wrong by the same count). Breitkopf: none of its 5 rows is this situation; right heads there not recounted.
+- LINE 2: his words exist -- page-facts 2026-09-29: a head outside the staff touches the outer line, touches a ledger line, or
+  has one through it. The never (OURS): never from the box centre, never from the staff's spacing continued, never from a line
+  that is not printed. (The probe's sheet has four tiles whose box spans neighbouring heads -- not fit to send, and not needed.)
+- LINE 3 FAILS as the probe could build it: its crude ink rule reads his step on 7 of the 54, ours on 3, a third step on 16,
+  abstains on 28; not run on the right heads. NOT A LANE YET. (2.575's probe: an ink count where the reader already reads broke
+  7 right ones and fixed 2 of 8.)
+- NOT this situation: 35 in-staff rows (12 `near_steps`, 6 `second_look`, about 11 with no ledger read, clef and two-voice cases);
+  three of them are his slips where we are right (Horn 94, Violin 106 twice; Viola 106 looks like another, unchecked); far rows
+  that are clef or octave moves (Bassoon 110, Violin 109, Cello 296, Bassoon 102); the 5 Breitkopf rows (clef or octave).
+- MANAGER (OURS): Probes AA and AB name ONE cause from two sides -- a head beyond the staff is placed, and kept or refused, by
+  boxes and a grid, never by its own ledger lines' ink at its own x. Together about 55 notes on Litolff and their hanging rows:
+  the largest note group left. Line 3 is owed by a proper study (Opus, outside the pipeline, both publishers and a third).
+
+## Study AC (2026-12-20 night; Opus, read-only, nine minutes; the study's numbers by its own scripts outside the pipeline, no change settled note by note on the print; `study-AC/` in the manager's scratchpad): can a head beyond the staff be placed from its own ledger lines' ink? (line 3 for Probes AA and AB)
+- CAUSE, and it closes the question for now: ON THE LITOLFF RASTER A LEDGER LINE THROUGH A FILLED HEAD CANNOT BE SEEN AT THE
+  HEAD. A space is about 17 px and a head about 1.3 spaces tall; the rung through it shows as a nub of 1 to 3 px on each side or
+  not at all. "On the line or in the space beyond" can only be read from the clear rungs between the staff and the head plus the
+  head's distance from the last printed one. LESSON: before a page rule is built, measure how big the mark is on that plate's
+  raster -- Probe AA's own crops could have shown this in ten minutes.
+- EARLIER WORK: 2.575 limited the printed count to abstentions (an ink count where the reader already reads broke 7 right, fixed
+  2); 2.255 (`OMR_LEDGER_READ`, OFF) dropped the white-gap, stubs-on-both-sides and one-sided-jut rules for moving right heads;
+  2.480's guess was abstain-and-mark; the September studies measured Litolff's ledger spacing drifting outward.
+- THREE WAYS (far heads written right today: Litolff 1,031, Breitkopf 419 by the study's count -- not Probe AA's 409):
+  strips just outside both sides of the head: his step 266 / changes 11 right / abstains 769 (Litolff);
+  a nub on both sides of the head's row profile: 250 / 40 / 766;
+  BEST -- the head from its middle columns, the clear rungs counted, a head a full space past the last printed rung is on a rung
+  hidden in its ink: Litolff 407 / CHANGES 37 RIGHT / 587; Breitkopf 301 / changes 2 / 116.
+- ON THE LOST: of 46 Litolff heads a step off it reads his step on 6, ours on 4, abstains on 36; the other 21 wrong far heads:
+  ours 8, abstains 13. The 12 refused stem-end heads (Probe AB) were not run. Inventions: 0 rungs at 1,424 + 1,731 blank places
+  (a control that cannot fail); the beam-piece boxes and Mozart not run.
+- LINE 3 FAILS: reads 6 of 46, changes 37 right on Litolff. NO LANE. The 37 are mostly hollow heads with a rung through or
+  against them (the hole breaks the measure of the head's top and bottom), hollow chords on one stem, perhaps clef bookkeeping.
+- BACK TO THE LEDGER as: "a far head on Litolff: on the last line or in the space beyond -- not readable at the head on this
+  raster" (about 46 + 21). What could reopen it: a measure of a hollow head's extent that a rung does not break. NOT a finer render
+  (MANAGER, checked: the Litolff scan itself is 2,897 x 3,813 px for the whole page -- a miniature score -- so 17 px a space is
+  all the ink there is; Breitkopf's scan is 5,272 px wide, which is why the same reader changes only 2 there). Probe AB's own situation (12 stem-end
+  hollow heads refused for want of a boxed rung; its dry run reads 11, changes 0, invents 0) STANDS on its own three lines.
