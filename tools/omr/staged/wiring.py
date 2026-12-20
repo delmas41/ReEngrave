@@ -157,11 +157,6 @@ KNOWN_GAPS: Dict[str, str] = {
         "declared at the system it runs at, filed on the glyphs -- the read is correct, the frame check cannot see `subject=`."),
     "SCOPE-LATENT adjudicate_meter declares Q.NOTEHEAD_IS_AN_EIGHTH_REST": (
         "same as `Q.REST_IS_NOT_A_REST` above: read per glyph with `subject=` (a refused box read as an eighth rest stays in its bar)."),
-    "SCOPE-LATENT adjudicate_page_arc_binding declares Q.STROKE": (
-        "ROADMAP 2.603 r3 (rides OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN): a found head a second from its read stem mate is withheld from the "
-        "page's arc ends (`ownership._found_heads_withheld_from_arcs`); the stem whose ink both heads touch is read from each bar's stroke "
-        "map and its owners (this key also covers `Q.STROKE_OWNER`) with `subject=` the cell (`stem_value._ink_join_views`) -- declared at the page it runs at, filed on the cells' strokes; the "
-        "read is correct, the frame check cannot see `subject=`."),
     "SCOPE-LATENT adjudicate_meter declares Q.DOSSIER_FACT": (
         "the meter's dossier tier, inert for the same reason as the key "
         "signature's and with the same frame trap waiting under it."),

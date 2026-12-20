@@ -3189,8 +3189,9 @@ def _found_heads_withheld_from_arcs(ev: Evidence, page: Optional[int]) -> Dict[s
     FOUND head filed (source `page_own_hollow_head`, only with `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` on) and that make a SECOND -- read steps one
     apart -- with a READ head of their own bar on the stem whose ink both heads touch (`page_own_hollow_heads.second_on_one_stem`, the cell's
     stroke map). Each is withheld from the arc binding (its candidate ends, its columns, the heads a run dips to, the read head ink at an end),
-    so the arcs there bind as they do with the switch off. `{glyph key: {mate, stem stroke, steps}}`; empty where no head was found. Read once
-    per page through the page decision's own declared reads (`Q.PAGE_ARC_BINDING` wants the stroke map) and memoised on the log."""
+    so the arcs there bind as they do with the switch off. `{glyph key: {mate, stem stroke, steps}}`; empty where no head was found. The heads
+    are read once per page through the page decision's own declared reads, the stroke map at the found head (`Q.HEAD_STEM`'s glyph-scope
+    reads, round 4); memoised on the log."""
     from ..adjudicate import Evidence as _Ev, REGISTRY
     log = getattr(ev, "log", None)
     if log is None:
@@ -3210,7 +3211,7 @@ def _found_heads_withheld_from_arcs(ev: Evidence, page: Optional[int]) -> Dict[s
             by_cell.setdefault(r.subject.at(Kind.CELL).to_key(), []).append(r)
     from .. import page_own_hollow_heads as _POH
     from . import rhythm as _R
-    from . import stem_value as _SVJ          # sibling alias: `inventory._body_reads` follows `_SVJ._ink_join_views`' reads of the stroke map
+    from .stem_value import _ink_join_views
     for ck, rows_ in by_cell.items():
         found = [r for r in rows_ if (r.detail or {}).get("source") == _PAGE_OWN_HOLLOW_SOURCE and _head_usable(pev, r.subject.to_key())]
         if not found:
@@ -3241,7 +3242,11 @@ def _found_heads_withheld_from_arcs(ev: Evidence, page: Optional[int]) -> Dict[s
                 if ms is None or mb is None or abs(int(fs) - int(ms)) != 1:
                     continue
                 if views is None:
-                    views = _SVJ._ink_join_views(pev, R.Subject.from_key(ck))
+                    # ROADMAP 2.603 r4: the stroke map is read where every other reader of it reads it -- at the HEAD, through the decision that
+                    # asks which stem a head's ink touches (`Q.HEAD_STEM`, glyph scope, which declares `Q.STROKE` / `Q.STROKE_OWNER`); the cell
+                    # holding them is the head's own ancestor, so the read lines up with where the strokes are filed (never at the page)
+                    hev = _Ev(log, f.subject, REGISTRY[Q.HEAD_STEM])
+                    views = _ink_join_views(hev, R.Subject.from_key(ck))
                 if not views:
                     break
                 st = _POH.second_on_one_stem(views, fb, mb)
@@ -7340,8 +7345,7 @@ def _stacked_tie_and_slur(ctx: Dict[int, Dict[str, Any]]) -> None:
     scope=Kind.PAGE,
     wants=(Q.PAGE_ARC, Q.ARC_BOX, Q.NOTEHEAD_STAFF_POSITION, Q.NOTEHEAD_STAFF_POSITION_INK, Q.GLYPH_BOX, Q.STEM, Q.ARC_OWNER, Q.ARC_IS_NOT_AN_ARC, Q.GLYPH_OWNER,
            Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_BOX, Q.NOTEHEAD_POSITION, Q.ACCIDENTAL_STAFF_POSITION, Q.ACCIDENTAL_OWNER, Q.CELL_STAFF_SPACE,
-           Q.MARK_GROUP, Q.PAGE_STROKE, Q.CLAIMED_AREA, Q.STAFF_LINES,
-           Q.STROKE, Q.STROKE_OWNER),          # ROADMAP 2.603 r3: the stroke map, for a found head's stem mate by ink (`_found_heads_withheld_from_arcs`)
+           Q.MARK_GROUP, Q.PAGE_STROKE, Q.CLAIMED_AREA, Q.STAFF_LINES),
     subjects_from=Q.PAGE_ARC,
     reasons=("bound", "none_bound", "no_witnessed_run"),
     mode=Mode.ADDITIVE,
