@@ -68,3 +68,32 @@ its scripts are in the manager's scratchpad `study-curve/`. The gate's three lin
   READ head on its stem, it is withheld from the arc ends' columns -- the arcs there bind exactly as with the switch OFF, the
   found head keeps no tie of its own, counted by reason. "Arc ends at a second on one stem: one chord, each arc to the note on
   its own side" goes to the ledger with its both-ways count owed (how many tied seconds we read right today, how many lost).
+
+## Round 3 (2026-12-20 morning; Opus; `origin/lane-2.603` 1043889fb; the lane's numbers, re-adjudicated saved gathers and fresh small gathers beside the full re-gather)
+- CAUSE: round 2 placed a found head well and then let it act on what it does not own -- arcs, beats and the meter's ink. One
+  gap behind all three: the reader decides a head EXISTS and every later stage treated it as READ. LESSON: a new source of heads
+  is checked at every place a head is USED, not only where it is read.
+- A, Litolff p10: seven of the eight right -> wrong are back. A found head a step from a read head, both touching one stem by
+  ink, is withheld from arc ends (`ownership._found_heads_withheld_from_arcs`, `page_own_hollow_heads.second_on_one_stem`;
+  the found head placed by its own reading, `found_head_step`, since the joined ink of two heads gave both one place). Oboe
+  294's G was a GROUPING fault: the found F stood as its own event and pushed the G to beat 2; a found head on a read head's
+  stem now joins that chord (`export._found_head_joins_its_stem_mate`). Controls from the real stroke maps of three p10 bars.
+  LEFT under the stop rule: Clarinet 298 -- the slur 298 -> 299 binds the found G in bar 299, whose stem mate is a far head
+  with no step read, so "a second" cannot be told; written blue.
+- B, Brahms p1: the two "heads" were the lower bowl of the 9 of 9/8 at a system start, kept out of the file by luck (the key
+  signature's claim reached over the numeral). Now refused from the ink: a mark with less than 2.5 spaces of stem is refused
+  where numeral ink stands a third above or below it (`stem_run`, `numeral_partner`); control from the real 9's pixels. A fresh
+  Brahms p1, OFF and ON, no stall in either log: 0 found, 0 moved.
+- C, Bassoon 168 (p6): OFF a plain eighth rest at beat 0 (he has F sharp), a blue F half, a plain slur to 169; ON the same rest,
+  the F blue, the found A flat blue in a chord with it, its tie to 169 blue, the slur gone. Every tie or slur on a found head's
+  note is now blue (`_with_found_head_arcs`).
+- PAGES, OFF -> ON: Litolff p2 nothing; p4 one note unwritten -> right, two pitches unwritten -> wrong blue (Clarinet 88,
+  Violin 94: the sign), a tie and a slur gained; p6 six notes unwritten -> right, ONE right -> wrong (Bassoon 168's A flat,
+  blue), Cello 169's value right -> gone in a marked bar, three ties and a slur gained; p10 sixteen notes unwritten -> right,
+  ONE right -> wrong (the Clarinet 298 slur, blue), two pitches and four ties unwritten -> wrong blue (Clarinet 296, 299 G for G
+  sharp; the ties at Oboe 293, 294 and Horn 292, 294 -- what the withholding costs), 14 ties and 2 slurs gained; Brahms p1, p4
+  nothing. Found: Litolff 31 (27 at a note he has); Breitkopf 0.
+- Fast tier 14,173 passed ON and unset; old record identical; `staged.check` 248 (two new scope findings for the binder's
+  stroke-map reads) -- must be 246. ROUND 4 (short): the check, Clarinet 298 (withhold where the stem mate's step is unread:
+  "cannot tell" is not "not a second"), what exactly is written at the four blue ties, the LilyPond side; then the landing read
+  against a fresh shared reading of main e56c4c8ce.
