@@ -97,3 +97,30 @@ its scripts are in the manager's scratchpad `study-curve/`. The gate's three lin
   stroke-map reads) -- must be 246. ROUND 4 (short): the check, Clarinet 298 (withhold where the stem mate's step is unread:
   "cannot tell" is not "not a second"), what exactly is written at the four blue ties, the LilyPond side; then the landing read
   against a fresh shared reading of main e56c4c8ce.
+
+## Round 4 (2026-12-20 morning; Opus; `origin/lane-2.603` 54b24fbd4, which holds main e56c4c8ce; the lane's numbers, re-adjudicated saved gathers)
+- CAUSE: round 3's rule asked only "is this a second?" and skipped the case it could not answer -- where the stem mate's place
+  is unread the skip turned "cannot tell" into "not a second". And the colour of an arc on a found head was set by the MusicXML
+  writer alone, so LilyPond drew it plain. LESSON: a rule's "cannot tell" branch needs its own control; a colour rule lives
+  where both writers read it.
+- THE CHECK: the page arc decision declared the stroke map though strokes are filed per bar, excused in round 3 by a known-gaps
+  entry. The stroke map is now read at the found head through the head-stem decision's glyph-scope reads, as every other reader
+  of it does; the entry is gone (`ownership._found_heads_withheld_from_arcs`). `staged.check` 246, ok; nothing suppressed.
+- CLARINET 298: in bar 299 the found G shares a stem, by ink, with a head below the staff read at the stem's end whose place is
+  unread; that found head is now withheld from arc ends under its own reason
+  (`a_found_head_on_the_stem_of_a_note_whose_place_is_unread_arcs_left_as_read`; `page_own_hollow_heads.arcs_withheld_why`,
+  `may_be_a_second`). The slur 298 -> 299 and the G tie are back exactly as OFF. Control from bar 299's real cell (round 3's
+  rule lets it through; fails with the stem removed or the mate a third away). Ties and slurs gained unchanged (p4 3, p6 4,
+  p10 16); every other scored row as round 3.
+- THE FOUR BLUE TIES (Oboe 293, 294; Horn 292, 294): the found head is written blue and carries NO tie; each mate's tie is plain
+  and exactly as OFF. The "wrong" is his tie on the found head, not written -- what withholding costs. Side effect left: at Oboe
+  294 and Horn 294 the chord's own slur sits on the found head (the chord's first note): blue at Oboe 294, dashed red at Horn 294.
+- LILYPOND: ties and slurs on found heads now blue there too (`lilypond._lily_event_marked`), test and control; the Litolff ON
+  export compiles.
+- PAGES, OFF -> ON: Litolff p2 nothing; p4 one note unwritten -> right, two pitches unwritten -> wrong blue (Clarinet 88, Violin
+  94), ties/slurs +3; p6 six notes unwritten -> right, ONE right -> wrong blue (Bassoon 168's A flat), one right -> gone in a
+  marked bar (Cello 169's length), +4; p10 sixteen notes unwritten -> right, right -> wrong 0, two pitches blue (Clarinet 296,
+  299) and the four ties, +16, lost 0; Brahms p1 and p4 nothing.
+- Fast tier 14,179 passed ON and unset; old record identical. LANDING READ QUEUED against the shared reading of main e56c4c8ce
+  (`scratchpad/l2603r4/land.sh`; waits for the baseline, then the heavy lock). Open for the landing: Bassoon 168's A flat (a
+  real head, his tile 10, scored wrong at its beat in blue; the bar's sharp is boxed as two black heads -- ledger).
