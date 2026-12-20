@@ -1,0 +1,14 @@
+brahms pages [1] reach 1.00 sp: 430 ends
+  head and stem both right                           260
+  no stem within reach (head right)                  76
+  neither right                                      29
+  no stem within reach (no head)                     28
+  not judged (bar not his)                           12
+  stem WRONG where head right (cost)                 8
+  ONLY THE STEM right (gain) [head unbound]          6
+  stem with NO head on it (no head)                  4
+  no stem within reach (head wrong)                  3
+  ONLY THE STEM right (gain) [head wrong]            2
+  no stem within reach (head not judged)             2
+  ends at a stem shared by a chord: 63; the arc's side picks the right member's event 51, wrong 7, no side 0
+  two stems within 0.25 sp of each other at the end: 9

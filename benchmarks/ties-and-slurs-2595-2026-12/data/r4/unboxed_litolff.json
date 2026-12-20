@@ -1,0 +1,928 @@
+[
+ {
+  "page": 2,
+  "row": "obs:064919",
+  "side": "left",
+  "word": "unread_ink_at_end",
+  "ink": "BLOB",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": [
+   [
+    "glyph/2/1/0/11/2",
+    "glyph/2/1/0/11/9",
+    "glyph/2/1/0/11/2",
+    "glyph/2/1/0/11/2"
+   ],
+   "page_stroke:3220"
+  ],
+  "margin": -6.684,
+  "truth": null,
+  "end": [
+   1976,
+   2136
+  ],
+  "sp": 15.75,
+  "why": "end_unbound",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 0.38,
+    "w_sp": 0.63,
+    "fill": 0.6,
+    "area_sp2": 0.15
+   },
+   {
+    "h_sp": 0.7,
+    "w_sp": 3.87,
+    "fill": 0.36,
+    "area_sp2": 0.97
+   }
+  ],
+  "head_like": [],
+  "bar": "44",
+  "staff_name": "Flutes",
+  "cell": [
+   2,
+   1,
+   0,
+   10
+  ],
+  "truth_events": "C6+Eb6/2~",
+  "truth_marks": "f@0",
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [
+   [
+    0.0,
+    "C6",
+    "half"
+   ],
+   [
+    0.0,
+    "Eb6",
+    "half"
+   ]
+  ],
+  "missing_x_from_end_sp": [],
+  "extra_in_file": [],
+  "nearest_file": null
+ },
+ {
+  "page": 2,
+  "row": "obs:064919",
+  "side": "right",
+  "word": "end_far_beyond_head",
+  "ink": "BLOB",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": [
+   "glyph/2/1/0/11/9"
+  ],
+  "margin": -0.097,
+  "truth": null,
+  "end": [
+   2065,
+   2144
+  ],
+  "sp": 15.75,
+  "why": "end_unbound",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 0.38,
+    "w_sp": 3.43,
+    "fill": 0.24,
+    "area_sp2": 0.31
+   },
+   {
+    "h_sp": 0.7,
+    "w_sp": 2.79,
+    "fill": 0.47,
+    "area_sp2": 0.91
+   }
+  ],
+  "head_like": [],
+  "bar": "44",
+  "staff_name": "Flutes",
+  "cell": [
+   2,
+   1,
+   0,
+   10
+  ],
+  "truth_events": "C6+Eb6/2~",
+  "truth_marks": "f@0",
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [
+   [
+    0.0,
+    "C6",
+    "half"
+   ],
+   [
+    0.0,
+    "Eb6",
+    "half"
+   ]
+  ],
+  "missing_x_from_end_sp": [],
+  "extra_in_file": [],
+  "nearest_file": null
+ },
+ {
+  "page": 2,
+  "row": "obs:064926",
+  "side": "right",
+  "word": "edge",
+  "ink": "BLOB",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": null,
+  "margin": null,
+  "truth": null,
+  "end": [
+   2595,
+   2442
+  ],
+  "sp": 15.75,
+  "why": "system_edge",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 0.83,
+    "w_sp": 4.51,
+    "fill": 0.47,
+    "area_sp2": 1.75
+   },
+   {
+    "h_sp": 0.76,
+    "w_sp": 2.22,
+    "fill": 0.31,
+    "area_sp2": 0.52
+   }
+  ],
+  "head_like": [],
+  "bar": "48",
+  "staff_name": "Clarinets",
+  "cell": [
+   2,
+   1,
+   2,
+   14
+  ],
+  "truth_events": "E4+G4/2~",
+  "truth_marks": null,
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [
+   [
+    0.0,
+    "G4",
+    "half"
+   ]
+  ],
+  "missing_x_from_end_sp": [
+   [
+    [
+     0.0,
+     "G4",
+     "half"
+    ],
+    -6.6
+   ]
+  ],
+  "extra_in_file": [
+   [
+    0.0,
+    "A4"
+   ]
+  ],
+  "nearest_file": [
+   "glyph/2/1/2/14/13",
+   "A4",
+   0.0,
+   7.6
+  ]
+ },
+ {
+  "page": 2,
+  "row": "obs:064927",
+  "side": "right",
+  "word": "edge",
+  "ink": "BLOB",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": null,
+  "margin": null,
+  "truth": null,
+  "end": [
+   2595,
+   2294
+  ],
+  "sp": 15.75,
+  "why": "system_edge",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 0.83,
+    "w_sp": 4.44,
+    "fill": 0.29,
+    "area_sp2": 1.07
+   }
+  ],
+  "head_like": [],
+  "bar": "48",
+  "staff_name": "Oboes",
+  "cell": [
+   2,
+   1,
+   1,
+   14
+  ],
+  "truth_events": "F5+G5/2~",
+  "truth_marks": null,
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [
+   [
+    0.0,
+    "F5",
+    "half"
+   ]
+  ],
+  "missing_x_from_end_sp": [
+   [
+    [
+     0.0,
+     "F5",
+     "half"
+    ],
+    -8.0
+   ]
+  ],
+  "extra_in_file": [
+   [
+    2.0,
+    "G5"
+   ]
+  ],
+  "nearest_file": [
+   "glyph/2/1/1/14/2",
+   "G5",
+   2.0,
+   8.0
+  ]
+ },
+ {
+  "page": 2,
+  "row": "obs:064930",
+  "side": "right",
+  "word": "edge",
+  "ink": "BLOB",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": null,
+  "margin": null,
+  "truth": null,
+  "end": [
+   2604,
+   2730
+  ],
+  "sp": 15.75,
+  "why": "system_edge",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 0.89,
+    "w_sp": 4.13,
+    "fill": 0.35,
+    "area_sp2": 1.27
+   }
+  ],
+  "head_like": [],
+  "bar": "48",
+  "staff_name": "Horns",
+  "cell": [
+   2,
+   1,
+   4,
+   14
+  ],
+  "truth_events": "D5+E5/2~",
+  "truth_marks": null,
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [],
+  "missing_x_from_end_sp": [],
+  "extra_in_file": [],
+  "nearest_file": [
+   "glyph/2/1/4/14/8",
+   "E5",
+   0.0,
+   7.9
+  ]
+ },
+ {
+  "page": 2,
+  "row": "obs:064943",
+  "side": "right",
+  "word": "one_head_both_ends",
+  "ink": "STEM",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": [
+   "glyph/2/0/3/6/1"
+  ],
+  "margin": null,
+  "truth": null,
+  "end": [
+   1303,
+   934
+  ],
+  "sp": 15.75,
+  "why": "end_unbound",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 3.24,
+    "w_sp": 4.38,
+    "fill": 0.21,
+    "area_sp2": 2.95
+   }
+  ],
+  "head_like": [],
+  "bar": "24",
+  "staff_name": "Bassoons",
+  "cell": [
+   2,
+   0,
+   3,
+   7
+  ],
+  "truth_events": "F2/2 || F2/2",
+  "truth_marks": "fermata@0",
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [
+   [
+    0.0,
+    "F2",
+    "half"
+   ],
+   [
+    0.0,
+    "F2",
+    "half"
+   ]
+  ],
+  "missing_x_from_end_sp": [],
+  "extra_in_file": [],
+  "nearest_file": null
+ },
+ {
+  "page": 2,
+  "row": "obs:064952",
+  "side": "left",
+  "word": "one_head_both_ends",
+  "ink": "BLOB",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": [
+   "glyph/2/0/3/6/1"
+  ],
+  "margin": null,
+  "truth": null,
+  "end": [
+   1261,
+   879
+  ],
+  "sp": 15.75,
+  "why": "end_unbound",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 0.7,
+    "w_sp": 2.67,
+    "fill": 0.58,
+    "area_sp2": 1.09
+   }
+  ],
+  "head_like": [],
+  "bar": "23",
+  "staff_name": "Bassoons",
+  "cell": [
+   2,
+   0,
+   3,
+   6
+  ],
+  "truth_events": "F2/2~ || F2/2~",
+  "truth_marks": null,
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [],
+  "missing_x_from_end_sp": [],
+  "extra_in_file": [],
+  "nearest_file": [
+   "glyph/2/0/3/6/1",
+   "F2",
+   0.0,
+   2.7
+  ]
+ },
+ {
+  "page": 2,
+  "row": "obs:064952",
+  "side": "right",
+  "word": "one_head_both_ends",
+  "ink": "BLOB",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": [
+   "glyph/2/0/3/6/1"
+  ],
+  "margin": null,
+  "truth": null,
+  "end": [
+   1326,
+   888
+  ],
+  "sp": 15.75,
+  "why": "end_unbound",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 0.76,
+    "w_sp": 1.33,
+    "fill": 0.27,
+    "area_sp2": 0.28
+   },
+   {
+    "h_sp": 0.7,
+    "w_sp": 2.98,
+    "fill": 0.5,
+    "area_sp2": 1.04
+   }
+  ],
+  "head_like": [],
+  "bar": "24",
+  "staff_name": "Bassoons",
+  "cell": [
+   2,
+   0,
+   3,
+   7
+  ],
+  "truth_events": "F2/2 || F2/2",
+  "truth_marks": "fermata@0",
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [
+   [
+    0.0,
+    "F2",
+    "half"
+   ],
+   [
+    0.0,
+    "F2",
+    "half"
+   ]
+  ],
+  "missing_x_from_end_sp": [],
+  "extra_in_file": [],
+  "nearest_file": null
+ },
+ {
+  "page": 2,
+  "row": "obs:064986",
+  "side": "right",
+  "word": "edge",
+  "ink": "STEM",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": null,
+  "margin": null,
+  "truth": null,
+  "end": [
+   2609,
+   2488
+  ],
+  "sp": 15.75,
+  "why": "system_edge",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 2.92,
+    "w_sp": 3.75,
+    "fill": 0.15,
+    "area_sp2": 1.65
+   },
+   {
+    "h_sp": 1.27,
+    "w_sp": 2.54,
+    "fill": 0.27,
+    "area_sp2": 0.87
+   }
+  ],
+  "head_like": [],
+  "bar": "48",
+  "staff_name": "Clarinets",
+  "cell": [
+   2,
+   1,
+   2,
+   14
+  ],
+  "truth_events": "E4+G4/2~",
+  "truth_marks": null,
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [
+   [
+    0.0,
+    "G4",
+    "half"
+   ]
+  ],
+  "missing_x_from_end_sp": [
+   [
+    [
+     0.0,
+     "G4",
+     "half"
+    ],
+    -7.4
+   ]
+  ],
+  "extra_in_file": [
+   [
+    0.0,
+    "A4"
+   ]
+  ],
+  "nearest_file": [
+   "glyph/2/1/2/14/3",
+   "E4",
+   0.0,
+   7.9
+  ]
+ },
+ {
+  "page": 3,
+  "row": "obs:098917",
+  "side": "right",
+  "word": "end_far_beyond_head",
+  "ink": "BLOB",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": [
+   "glyph/3/0/0/1/8"
+  ],
+  "margin": -1.513,
+  "truth": null,
+  "end": [
+   623,
+   472
+  ],
+  "sp": 15.75,
+  "why": "end_unbound",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 0.7,
+    "w_sp": 1.65,
+    "fill": 0.29,
+    "area_sp2": 0.34
+   },
+   {
+    "h_sp": 0.7,
+    "w_sp": 3.68,
+    "fill": 0.62,
+    "area_sp2": 1.6
+   }
+  ],
+  "head_like": [],
+  "bar": "49",
+  "staff_name": "Flutes",
+  "cell": [
+   3,
+   0,
+   0,
+   0
+  ],
+  "truth_events": "D6+F6/2~",
+  "truth_marks": null,
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [],
+  "missing_x_from_end_sp": [],
+  "extra_in_file": [],
+  "nearest_file": [
+   "glyph/3/0/0/0/15",
+   "D6",
+   0.0,
+   10.2
+  ]
+ },
+ {
+  "page": 3,
+  "row": "obs:098944",
+  "side": "right",
+  "word": "end_far_beyond_head",
+  "ink": "BLOB",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": [
+   "glyph/3/0/0/2/9"
+  ],
+  "margin": -0.931,
+  "truth": null,
+  "end": [
+   791,
+   454
+  ],
+  "sp": 15.75,
+  "why": "end_unbound",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 0.7,
+    "w_sp": 4.95,
+    "fill": 0.33,
+    "area_sp2": 1.14
+   }
+  ],
+  "head_like": [],
+  "bar": "50",
+  "staff_name": "Flutes",
+  "cell": [
+   3,
+   0,
+   0,
+   1
+  ],
+  "truth_events": "D6+F6/2~",
+  "truth_marks": null,
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [],
+  "missing_x_from_end_sp": [],
+  "extra_in_file": [
+   [
+    0.0,
+    "Eb6"
+   ]
+  ],
+  "nearest_file": [
+   "glyph/3/0/0/1/8",
+   "D6",
+   0.0,
+   9.7
+  ]
+ },
+ {
+  "page": 3,
+  "row": "obs:099011",
+  "side": "left",
+  "word": "continues_in_another_curve",
+  "ink": "STEM",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": [
+   "glyph/3/1/2/12/3"
+  ],
+  "margin": null,
+  "truth": null,
+  "end": [
+   1921,
+   2634
+  ],
+  "sp": 15.75,
+  "why": "end_unbound",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 2.41,
+    "w_sp": 0.51,
+    "fill": 0.65,
+    "area_sp2": 0.79
+   },
+   {
+    "h_sp": 0.76,
+    "w_sp": 1.52,
+    "fill": 0.52,
+    "area_sp2": 0.61
+   }
+  ],
+  "head_like": [],
+  "bar": "76",
+  "staff_name": "Bassoons",
+  "cell": [
+   3,
+   1,
+   2,
+   11
+  ],
+  "truth_events": "En3+G3/2",
+  "truth_marks": "slur2-stop@0",
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [],
+  "missing_x_from_end_sp": [],
+  "extra_in_file": [],
+  "nearest_file": [
+   "glyph/3/1/2/11/1",
+   "G3",
+   0.0,
+   4.1
+  ]
+ },
+ {
+  "page": 3,
+  "row": "obs:099027",
+  "side": "right",
+  "word": "edge",
+  "ink": "STEM",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": null,
+  "margin": null,
+  "truth": null,
+  "end": [
+   2593,
+   1098
+  ],
+  "sp": 15.75,
+  "why": "system_edge",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 2.98,
+    "w_sp": 3.87,
+    "fill": 0.11,
+    "area_sp2": 1.23
+   },
+   {
+    "h_sp": 0.89,
+    "w_sp": 2.54,
+    "fill": 0.33,
+    "area_sp2": 0.74
+   }
+  ],
+  "head_like": [],
+  "bar": "64",
+  "staff_name": "Horns",
+  "cell": [
+   3,
+   0,
+   4,
+   15
+  ],
+  "truth_events": "G4/2~",
+  "truth_marks": null,
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [],
+  "missing_x_from_end_sp": [],
+  "extra_in_file": [],
+  "nearest_file": [
+   "glyph/3/0/4/15/1",
+   "G4",
+   0.0,
+   6.1
+  ]
+ }
+]

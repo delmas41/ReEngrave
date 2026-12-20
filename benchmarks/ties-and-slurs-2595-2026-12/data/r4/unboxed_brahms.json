@@ -1,0 +1,1322 @@
+[
+ {
+  "page": 1,
+  "row": "obs:098003",
+  "side": "left",
+  "word": "two_columns_at_end",
+  "ink": "STEM",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": [
+   [
+    "glyph/1/0/11/3/2",
+    "glyph/1/0/11/3/2"
+   ],
+   [
+    "glyph/1/0/11/3/5",
+    "glyph/1/0/11/3/5"
+   ]
+  ],
+  "margin": -0.142,
+  "truth": null,
+  "end": [
+   3266,
+   3426
+  ],
+  "sp": 27.5,
+  "why": "end_unbound",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 0.62,
+    "w_sp": 3.93,
+    "fill": 0.36,
+    "area_sp2": 0.87
+   },
+   {
+    "h_sp": 0.98,
+    "w_sp": 4.95,
+    "fill": 0.29,
+    "area_sp2": 1.42
+   },
+   {
+    "h_sp": 2.22,
+    "w_sp": 4.0,
+    "fill": 0.5,
+    "area_sp2": 4.43
+   }
+  ],
+  "head_like": [],
+  "bar": "11",
+  "staff_name": "Viola",
+  "cell": [
+   1,
+   0,
+   11,
+   3
+  ],
+  "truth_events": "r/8 Ab3/4~ Ab3/8 Bb3/8 Ab3/8~",
+  "truth_marks": "arco@0.5 espr.@0.5 hairpin-cresc@0.5 hairpin-dim@1.5 hairpin-cresc@2.5 slur-start@0.5 slur-stop@2 slur-start@2.5",
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [],
+  "missing_x_from_end_sp": [],
+  "extra_in_file": [],
+  "nearest_file": [
+   "glyph/1/0/11/3/2",
+   "Ab3",
+   1.5,
+   4.4
+  ]
+ },
+ {
+  "page": 1,
+  "row": "obs:098009",
+  "side": "left",
+  "word": "edge",
+  "ink": "BLOB",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": null,
+  "margin": null,
+  "truth": null,
+  "end": [
+   883,
+   5015
+  ],
+  "sp": 27.5,
+  "why": "system_edge",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 0.11,
+    "w_sp": 0.58,
+    "fill": 0.62,
+    "area_sp2": 0.04
+   },
+   {
+    "h_sp": 0.8,
+    "w_sp": 3.64,
+    "fill": 0.5,
+    "area_sp2": 1.44
+   }
+  ],
+  "head_like": [],
+  "bar": "15",
+  "staff_name": "Bassoon",
+  "cell": [
+   1,
+   1,
+   3,
+   0
+  ],
+  "truth_events": "En4/8 Fb3/4~ Fb3/8 Eb3/8 Fb3/8~ || Db3/8 s/8 s/4 s/8 s/8",
+  "truth_marks": "1.@0.5 hairpin-cresc@0.5 hairpin-dim@1.5 hairpin-cresc@2.5 slur-start@0.5 slur-stop@2 slur-start@2.5",
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [],
+  "missing_x_from_end_sp": [],
+  "extra_in_file": [],
+  "nearest_file": [
+   "glyph/1/1/3/0/17",
+   "Db3",
+   0.0,
+   3.9
+  ]
+ },
+ {
+  "page": 1,
+  "row": "obs:098036",
+  "side": "right",
+  "word": "continues_in_another_curve",
+  "ink": "BLOB",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": [
+   "glyph/1/0/1/0/15"
+  ],
+  "margin": null,
+  "truth": null,
+  "end": [
+   1447,
+   707
+  ],
+  "sp": 27.5,
+  "why": "end_unbound",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 0.04,
+    "w_sp": 0.29,
+    "fill": 1.0,
+    "area_sp2": 0.01
+   },
+   {
+    "h_sp": 0.04,
+    "w_sp": 0.62,
+    "fill": 1.0,
+    "area_sp2": 0.02
+   },
+   {
+    "h_sp": 0.22,
+    "w_sp": 4.11,
+    "fill": 0.69,
+    "area_sp2": 0.62
+   }
+  ],
+  "head_like": [],
+  "bar": "8",
+  "staff_name": "Flute",
+  "cell": [
+   1,
+   0,
+   0,
+   0
+  ],
+  "truth_events": "En5+G5/8 F5+Ab5/8 Eb5+C6/8~ Eb5+C6/8 D5+Bn5/8 Eb5+C6/8~ Eb5+C6/8 D5+Bb5/8 C5+Ab5/8",
+  "truth_marks": "hairpin-cresc@0 slur-start@0 slur-stop@4",
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [],
+  "missing_x_from_end_sp": [],
+  "extra_in_file": [],
+  "nearest_file": [
+   "glyph/1/0/0/0/16",
+   "D5",
+   2.0,
+   5.1
+  ]
+ },
+ {
+  "page": 1,
+  "row": "obs:098052",
+  "side": "left",
+  "word": "two_columns_at_end",
+  "ink": "BLOB",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": [
+   [
+    "glyph/1/0/6/0/2",
+    "glyph/1/0/6/0/5",
+    "glyph/1/0/6/0/2"
+   ],
+   [
+    "glyph/1/0/6/0/3",
+    "glyph/1/0/6/0/3"
+   ]
+  ],
+  "margin": -0.419,
+  "truth": null,
+  "end": [
+   1537,
+   2077
+  ],
+  "sp": 27.5,
+  "why": "end_unbound",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 0.76,
+    "w_sp": 3.71,
+    "fill": 0.45,
+    "area_sp2": 1.27
+   }
+  ],
+  "head_like": [],
+  "bar": "8",
+  "staff_name": "Horn",
+  "cell": [
+   1,
+   0,
+   6,
+   0
+  ],
+  "truth_events": "r/4 r/8 r/4 C5/8~ C5/8 B4/8 A4/8 || r/4 r/8 r/4 C4/8~ C4/8 G4/8 A4/8",
+  "truth_marks": "hairpin-cresc@2.5 slur-start@2.5 slur-stop@4",
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [
+   [
+    2.5,
+    "C5",
+    "eighth"
+   ],
+   [
+    2.5,
+    "C4",
+    "eighth"
+   ]
+  ],
+  "missing_x_from_end_sp": [
+   [
+    [
+     2.5,
+     "C5",
+     "eighth"
+    ],
+    -1.7
+   ],
+   [
+    [
+     2.5,
+     "C4",
+     "eighth"
+    ],
+    -1.7
+   ]
+  ],
+  "extra_in_file": [
+   [
+    3.5,
+    "C5"
+   ]
+  ],
+  "nearest_file": [
+   "glyph/1/0/6/0/3",
+   "C5",
+   3.0,
+   2.7
+  ]
+ },
+ {
+  "page": 1,
+  "row": "obs:098059",
+  "side": "right",
+  "word": "edge",
+  "ink": "STEM",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": null,
+  "margin": null,
+  "truth": null,
+  "end": [
+   1731,
+   2251
+  ],
+  "sp": 27.5,
+  "why": "system_edge",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 2.62,
+    "w_sp": 2.8,
+    "fill": 0.33,
+    "area_sp2": 2.4
+   },
+   {
+    "h_sp": 1.13,
+    "w_sp": 2.55,
+    "fill": 0.24,
+    "area_sp2": 0.68
+   }
+  ],
+  "head_like": [],
+  "bar": "8",
+  "staff_name": "Horn",
+  "cell": [
+   1,
+   0,
+   6,
+   0
+  ],
+  "truth_events": "r/4 r/8 r/4 C5/8~ C5/8 B4/8 A4/8 || r/4 r/8 r/4 C4/8~ C4/8 G4/8 A4/8",
+  "truth_marks": "hairpin-cresc@2.5 slur-start@2.5 slur-stop@4",
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [
+   [
+    2.5,
+    "C5",
+    "eighth"
+   ],
+   [
+    2.5,
+    "C4",
+    "eighth"
+   ]
+  ],
+  "missing_x_from_end_sp": [
+   [
+    [
+     2.5,
+     "C5",
+     "eighth"
+    ],
+    -8.7
+   ],
+   [
+    [
+     2.5,
+     "C4",
+     "eighth"
+    ],
+    -8.7
+   ]
+  ],
+  "extra_in_file": [
+   [
+    3.5,
+    "C5"
+   ]
+  ],
+  "nearest_file": [
+   "glyph/1/0/6/0/13",
+   "A4",
+   4.0,
+   5.0
+  ]
+ },
+ {
+  "page": 1,
+  "row": "obs:098068",
+  "side": "left",
+  "word": "edge",
+  "ink": "BLOB",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": null,
+  "margin": null,
+  "truth": null,
+  "end": [
+   1757,
+   5070
+  ],
+  "sp": 27.5,
+  "why": "system_edge",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 0.04,
+    "w_sp": 0.04,
+    "fill": 1.0,
+    "area_sp2": 0.0
+   },
+   {
+    "h_sp": 0.04,
+    "w_sp": 0.04,
+    "fill": 1.0,
+    "area_sp2": 0.0
+   },
+   {
+    "h_sp": 1.31,
+    "w_sp": 3.2,
+    "fill": 0.55,
+    "area_sp2": 2.32
+   }
+  ],
+  "head_like": [
+   {
+    "cx": 1788,
+    "cy": 5078,
+    "h_sp": 1.2,
+    "w_sp": 1.05,
+    "fill": 0.52,
+    "dist_sp": 1.14,
+    "boxed": []
+   }
+  ],
+  "bar": "16",
+  "staff_name": "Bassoon",
+  "cell": [
+   1,
+   1,
+   3,
+   1
+  ],
+  "truth_events": "Fb3/8 Eb3/8 En3/8~ E3/8 Fn3/8 Gb3/8~",
+  "truth_marks": "hairpin-dim@0 cresc.@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5",
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [],
+  "missing_x_from_end_sp": [],
+  "extra_in_file": [],
+  "nearest_file": [
+   "glyph/1/1/3/1/13",
+   "E3",
+   1.0,
+   3.8
+  ]
+ },
+ {
+  "page": 1,
+  "row": "obs:098068",
+  "side": "right",
+  "word": "edge",
+  "ink": "BLOB",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": null,
+  "margin": null,
+  "truth": null,
+  "end": [
+   1815,
+   5068
+  ],
+  "sp": 27.5,
+  "why": "system_edge",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 1.27,
+    "w_sp": 3.05,
+    "fill": 0.49,
+    "area_sp2": 1.92
+   },
+   {
+    "h_sp": 0.04,
+    "w_sp": 0.04,
+    "fill": 1.0,
+    "area_sp2": 0.0
+   }
+  ],
+  "head_like": [
+   {
+    "cx": 1788,
+    "cy": 5078,
+    "h_sp": 1.2,
+    "w_sp": 1.05,
+    "fill": 0.52,
+    "dist_sp": 1.06,
+    "boxed": []
+   }
+  ],
+  "bar": "16",
+  "staff_name": "Bassoon",
+  "cell": [
+   1,
+   1,
+   3,
+   1
+  ],
+  "truth_events": "Fb3/8 Eb3/8 En3/8~ E3/8 Fn3/8 Gb3/8~",
+  "truth_marks": "hairpin-dim@0 cresc.@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5",
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [],
+  "missing_x_from_end_sp": [],
+  "extra_in_file": [],
+  "nearest_file": [
+   "glyph/1/1/3/1/11",
+   "E3",
+   1.5,
+   5.3
+  ]
+ },
+ {
+  "page": 1,
+  "row": "obs:098070",
+  "side": "right",
+  "word": "unread_ink_at_end",
+  "ink": "STEM",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": [
+   [
+    "glyph/1/0/10/0/43",
+    "glyph/1/0/10/0/43"
+   ],
+   "page_stroke:1927"
+  ],
+  "margin": -0.736,
+  "truth": null,
+  "end": [
+   1851,
+   3078
+  ],
+  "sp": 27.5,
+  "why": "end_unbound",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 2.55,
+    "w_sp": 1.16,
+    "fill": 0.61,
+    "area_sp2": 1.81
+   },
+   {
+    "h_sp": 0.84,
+    "w_sp": 1.56,
+    "fill": 0.51,
+    "area_sp2": 0.67
+   }
+  ],
+  "head_like": [],
+  "bar": "9",
+  "staff_name": "Violin",
+  "cell": [
+   1,
+   0,
+   10,
+   1
+  ],
+  "truth_events": "Bn3+G4/8 r/8 r/8 r/8 Bn4/8 B4/8",
+  "truth_marks": "f@0 staccato@0 pizz.@2 p@2",
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [
+   [
+    0.0,
+    "B3",
+    "eighth"
+   ]
+  ],
+  "missing_x_from_end_sp": [
+   [
+    [
+     0.0,
+     "B3",
+     "eighth"
+    ],
+    5.6
+   ]
+  ],
+  "extra_in_file": [
+   [
+    0.0,
+    "Bb3"
+   ]
+  ],
+  "nearest_file": [
+   "glyph/1/0/10/1/9",
+   "G4",
+   0.0,
+   6.8
+  ]
+ },
+ {
+  "page": 1,
+  "row": "obs:098140",
+  "side": "right",
+  "word": "two_columns_at_end",
+  "ink": "BLOB",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": [
+   [
+    "glyph/1/0/0/3/12",
+    "glyph/1/0/0/3/11",
+    "glyph/1/0/0/3/12"
+   ],
+   [
+    "glyph/1/0/0/3/16",
+    "glyph/1/0/0/3/15",
+    "glyph/1/0/0/3/16"
+   ]
+  ],
+  "margin": -0.437,
+  "truth": null,
+  "end": [
+   3384,
+   648
+  ],
+  "sp": 27.5,
+  "why": "end_unbound",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 0.04,
+    "w_sp": 1.09,
+    "fill": 1.0,
+    "area_sp2": 0.04
+   },
+   {
+    "h_sp": 0.55,
+    "w_sp": 3.16,
+    "fill": 0.7,
+    "area_sp2": 1.22
+   },
+   {
+    "h_sp": 0.55,
+    "w_sp": 2.87,
+    "fill": 0.43,
+    "area_sp2": 0.68
+   }
+  ],
+  "head_like": [],
+  "bar": "11",
+  "staff_name": "Flute",
+  "cell": [
+   1,
+   0,
+   0,
+   3
+  ],
+  "truth_events": "Ab5/8 Cb6/4~ Cb6/8 Bb5/8 Cb6/8~ || r/8 Ab5/4~ Ab5/8 Gb5/8 Ab5/8~",
+  "truth_marks": "p@0.5 hairpin-cresc@0.5 hairpin-dim@1.5 hairpin-cresc@2.5 slur2-start@0.5 slur2-stop@2 slur2-start@2.5",
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [],
+  "missing_x_from_end_sp": [],
+  "extra_in_file": [],
+  "nearest_file": [
+   "glyph/1/0/0/3/26",
+   "Gb5",
+   2.0,
+   4.6
+  ]
+ },
+ {
+  "page": 1,
+  "row": "obs:098142",
+  "side": "right",
+  "word": "two_columns_at_end",
+  "ink": "BLOB",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": [
+   [
+    "glyph/1/0/3/3/14",
+    "glyph/1/0/3/3/15",
+    "glyph/1/0/3/3/14"
+   ],
+   [
+    "glyph/1/0/3/3/11",
+    "glyph/1/0/3/3/11",
+    "glyph/1/0/3/3/12"
+   ]
+  ],
+  "margin": -0.195,
+  "truth": null,
+  "end": [
+   3393,
+   1484
+  ],
+  "sp": 27.5,
+  "why": "end_unbound",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 0.29,
+    "w_sp": 2.95,
+    "fill": 0.59,
+    "area_sp2": 0.5
+   },
+   {
+    "h_sp": 0.69,
+    "w_sp": 2.51,
+    "fill": 0.33,
+    "area_sp2": 0.57
+   }
+  ],
+  "head_like": [],
+  "bar": "11",
+  "staff_name": "Bassoon",
+  "cell": [
+   1,
+   0,
+   3,
+   3
+  ],
+  "truth_events": "B3/8 Cb4/4~ Cb4/8 Bb3/8 Cb4/8~ || Ab2/8 F3/4~ F3/8 Gb3/8 F3/8~",
+  "truth_marks": "hairpin-cresc@0.5 hairpin-dim@1.5 hairpin-cresc@2.5 slur2-start@0.5 slur2-stop@2 slur2-start@2.5",
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [],
+  "missing_x_from_end_sp": [],
+  "extra_in_file": [],
+  "nearest_file": [
+   "glyph/1/0/3/3/17",
+   "Gb3",
+   2.0,
+   4.9
+  ]
+ },
+ {
+  "page": 1,
+  "row": "obs:098143",
+  "side": "right",
+  "word": "two_columns_at_end",
+  "ink": "STEM",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": [
+   [
+    "glyph/1/0/0/3/16",
+    "glyph/1/0/0/3/15"
+   ],
+   [
+    "glyph/1/0/0/3/11"
+   ]
+  ],
+  "margin": -0.216,
+  "truth": null,
+  "end": [
+   3420,
+   419
+  ],
+  "sp": 27.5,
+  "why": "end_unbound",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 1.16,
+    "w_sp": 2.55,
+    "fill": 0.26,
+    "area_sp2": 0.76
+   },
+   {
+    "h_sp": 2.51,
+    "w_sp": 2.95,
+    "fill": 0.29,
+    "area_sp2": 2.11
+   }
+  ],
+  "head_like": [],
+  "bar": "11",
+  "staff_name": "Flute",
+  "cell": [
+   1,
+   0,
+   0,
+   3
+  ],
+  "truth_events": "Ab5/8 Cb6/4~ Cb6/8 Bb5/8 Cb6/8~ || r/8 Ab5/4~ Ab5/8 Gb5/8 Ab5/8~",
+  "truth_marks": "p@0.5 hairpin-cresc@0.5 hairpin-dim@1.5 hairpin-cresc@2.5 slur2-start@0.5 slur2-stop@2 slur2-start@2.5",
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [],
+  "missing_x_from_end_sp": [],
+  "extra_in_file": [],
+  "nearest_file": [
+   "glyph/1/0/0/3/6",
+   "Bb5",
+   2.0,
+   4.0
+  ]
+ },
+ {
+  "page": 1,
+  "row": "obs:098148",
+  "side": "right",
+  "word": "end_far_beyond_head",
+  "ink": "BLOB",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": [
+   "glyph/1/1/10/4/2"
+  ],
+  "margin": -0.218,
+  "truth": null,
+  "end": [
+   3450,
+   6528
+  ],
+  "sp": 27.5,
+  "why": "end_unbound",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 0.8,
+    "w_sp": 2.8,
+    "fill": 0.37,
+    "area_sp2": 0.83
+   },
+   {
+    "h_sp": 0.04,
+    "w_sp": 0.07,
+    "fill": 1.0,
+    "area_sp2": 0.0
+   },
+   {
+    "h_sp": 0.04,
+    "w_sp": 0.15,
+    "fill": 1.0,
+    "area_sp2": 0.01
+   },
+   {
+    "h_sp": 0.8,
+    "w_sp": 2.36,
+    "fill": 0.26,
+    "area_sp2": 0.5
+   }
+  ],
+  "head_like": [],
+  "bar": "19",
+  "staff_name": "Violin",
+  "cell": [
+   1,
+   1,
+   9,
+   4
+  ],
+  "truth_events": "Db4/8 Db4/8 r/8 r/4 r/8",
+  "truth_marks": "slur-stop@0",
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [],
+  "missing_x_from_end_sp": [],
+  "extra_in_file": [],
+  "nearest_file": [
+   "glyph/1/1/9/4/5",
+   "Db4",
+   0.0,
+   8.2
+  ]
+ },
+ {
+  "page": 1,
+  "row": "obs:098158",
+  "side": "left",
+  "word": "unread_ink_at_end",
+  "ink": "BLOB",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": true,
+  "cands": [
+   [
+    "glyph/1/0/11/3/4",
+    "glyph/1/0/11/3/4"
+   ],
+   "page_stroke:4218"
+  ],
+  "margin": -1.456,
+  "truth": null,
+  "end": [
+   3542,
+   3330
+  ],
+  "sp": 27.5,
+  "why": "end_unbound",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 0.76,
+    "w_sp": 0.33,
+    "fill": 0.68,
+    "area_sp2": 0.17
+   },
+   {
+    "h_sp": 0.76,
+    "w_sp": 3.85,
+    "fill": 0.46,
+    "area_sp2": 1.36
+   }
+  ],
+  "head_like": [],
+  "bar": "11",
+  "staff_name": "Viola",
+  "cell": [
+   1,
+   0,
+   11,
+   3
+  ],
+  "truth_events": "r/8 Ab3/4~ Ab3/8 Bb3/8 Ab3/8~",
+  "truth_marks": "arco@0.5 espr.@0.5 hairpin-cresc@0.5 hairpin-dim@1.5 hairpin-cresc@2.5 slur-start@0.5 slur-stop@2 slur-start@2.5",
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [],
+  "missing_x_from_end_sp": [],
+  "extra_in_file": [],
+  "nearest_file": [
+   "glyph/1/0/11/3/4",
+   "Ab3",
+   2.5,
+   3.1
+  ]
+ },
+ {
+  "page": 1,
+  "row": "obs:098167",
+  "side": "right",
+  "word": "two_columns_at_end",
+  "ink": "BLOB",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": [
+   [
+    "glyph/1/0/3/4/19",
+    "glyph/1/0/3/4/15",
+    "glyph/1/0/3/4/19"
+   ],
+   [
+    "glyph/1/0/3/4/3",
+    "glyph/1/0/3/4/9",
+    "glyph/1/0/3/4/3"
+   ]
+  ],
+  "margin": -0.099,
+  "truth": null,
+  "end": [
+   3747,
+   1466
+  ],
+  "sp": 27.5,
+  "why": "end_unbound",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 0.8,
+    "w_sp": 2.84,
+    "fill": 0.61,
+    "area_sp2": 1.38
+   },
+   {
+    "h_sp": 0.15,
+    "w_sp": 0.33,
+    "fill": 0.64,
+    "area_sp2": 0.03
+   },
+   {
+    "h_sp": 0.04,
+    "w_sp": 0.11,
+    "fill": 1.0,
+    "area_sp2": 0.0
+   },
+   {
+    "h_sp": 0.84,
+    "w_sp": 2.18,
+    "fill": 0.29,
+    "area_sp2": 0.52
+   }
+  ],
+  "head_like": [],
+  "bar": "12",
+  "staff_name": "Bassoon",
+  "cell": [
+   1,
+   0,
+   3,
+   4
+  ],
+  "truth_events": "Cb4/8 Bb3/8 Bn3/8~ B3/8 Cn4/8 Eb3/8 || F3/8 Ab3/8 F3/8~ F3/8 Eb3/8 C3/8",
+  "truth_marks": "hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 slur2-stop@0.5 slur2-start@1 slur2-stop@2.5",
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [
+   [
+    0.5,
+    "Bb3",
+    "eighth"
+   ],
+   [
+    1.0,
+    "B3",
+    "eighth"
+   ],
+   [
+    0.5,
+    "Ab3",
+    "eighth"
+   ],
+   [
+    1.0,
+    "F3",
+    "eighth"
+   ]
+  ],
+  "missing_x_from_end_sp": [
+   [
+    [
+     0.5,
+     "Bb3",
+     "eighth"
+    ],
+    4.2
+   ],
+   [
+    [
+     1.0,
+     "B3",
+     "eighth"
+    ],
+    6.3
+   ],
+   [
+    [
+     0.5,
+     "Ab3",
+     "eighth"
+    ],
+    4.2
+   ],
+   [
+    [
+     1.0,
+     "F3",
+     "eighth"
+    ],
+    6.3
+   ]
+  ],
+  "extra_in_file": [
+   [
+    0.5,
+    "B3"
+   ],
+   [
+    0.5,
+    "F3"
+   ]
+  ],
+  "nearest_file": [
+   "glyph/1/0/3/4/3",
+   "F3",
+   0.0,
+   6.3
+  ]
+ },
+ {
+  "page": 1,
+  "row": "obs:098190",
+  "side": "left",
+  "word": "nearer_note_on_another_staff",
+  "ink": "STEM",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": [
+   [
+    "glyph/1/1/12/4/0",
+    "glyph/1/1/12/4/0"
+   ],
+   "glyph/1/1/11/6/0"
+  ],
+  "margin": -19.078,
+  "truth": null,
+  "end": [
+   4462,
+   7231
+  ],
+  "sp": 27.5,
+  "why": "system_edge",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 3.38,
+    "w_sp": 2.47,
+    "fill": 0.2,
+    "area_sp2": 1.69
+   }
+  ],
+  "head_like": []
+ },
+ {
+  "page": 1,
+  "row": "obs:098190",
+  "side": "right",
+  "word": "edge",
+  "ink": "STEM",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": null,
+  "margin": null,
+  "truth": null,
+  "end": [
+   4620,
+   7244
+  ],
+  "sp": 27.5,
+  "why": "system_edge",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 2.91,
+    "w_sp": 2.91,
+    "fill": 0.2,
+    "area_sp2": 1.7
+   }
+  ],
+  "head_like": []
+ },
+ {
+  "page": 1,
+  "row": "obs:098213",
+  "side": "right",
+  "word": "edge",
+  "ink": "STEM",
+  "head": null,
+  "head_gap_sp": null,
+  "chain": false,
+  "cands": null,
+  "margin": null,
+  "truth": null,
+  "end": [
+   5484,
+   567
+  ],
+  "sp": 27.5,
+  "why": "system_edge",
+  "kind_unread": null,
+  "comps": [
+   {
+    "h_sp": 3.45,
+    "w_sp": 3.05,
+    "fill": 0.36,
+    "area_sp2": 3.84
+   }
+  ],
+  "head_like": [],
+  "bar": "14",
+  "staff_name": "Flute",
+  "cell": [
+   1,
+   0,
+   0,
+   6
+  ],
+  "truth_events": "E5/8 Bb5/4~ Bb5/8 Db5/4~ || R",
+  "truth_marks": null,
+  "judged": [
+   "notes",
+   "rests",
+   "pitch",
+   "written_value",
+   "dots",
+   "ties",
+   "accidentals_in_force",
+   "stem_slash",
+   "marks"
+  ],
+  "missing_in_file": [],
+  "missing_x_from_end_sp": [],
+  "extra_in_file": [],
+  "nearest_file": [
+   "glyph/1/0/0/6/5",
+   "Db5",
+   2.0,
+   6.7
+  ]
+ }
+]

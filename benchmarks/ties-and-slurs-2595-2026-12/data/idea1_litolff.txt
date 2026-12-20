@@ -1,0 +1,40 @@
+litolff pages [2, 3]: runs not written today 71
+  both ends at written notes           witnessed=True  17
+  both, one by its stem (IDEA 2)       witnessed=False 2
+  both, one by its stem (IDEA 2)       witnessed=True  7
+  edge piece                           witnessed=False 2
+  edge piece                           witnessed=True  20
+  no end at a written note             witnessed=False 2
+  no end at a written note             witnessed=True  4
+  one end only                         witnessed=False 3
+  one end only                         witnessed=True  14
+  drawable (both ends at written notes): 26; his truth there: {'tie': 18, 'slur': 8}
+  PITCH      settles 26 of 26 judged: right 12, wrong 14 (blue pitch in 12)
+  STEP       settles 11 of 26 judged: right 6, wrong 5 (blue pitch in 4)
+  file already writes an arc at the start note of a drawable one: 3
+    p2 ord 2 end_unbound                        truth=tie   pitch=tie  step=None dy=None file=
+    p2 ord 8 end_unbound                        truth=tie   pitch=slur(blue) step=None dy=None file=
+    p2 ord 10 end_unbound                        truth=tie   pitch=tie  step=None dy=None file=
+    p2 ord 41 step_between                       truth=tie   pitch=slur step=slur dy=0.35 file=
+    p2 ord 68 step_conflict                      truth=tie   pitch=slur(blue) step=None dy=None file=
+    p3 ord 11 step_between                       truth=slur  pitch=slur step=slur dy=0.27 file=
+    p3 ord 13 step_between                       truth=tie   pitch=slur(blue) step=slur dy=0.36 file=
+    p3 ord 14 step_conflict_one_end_contested    truth=tie   pitch=slur(blue) step=None dy=None file=
+    p3 ord 29 end_unbound                        truth=tie   pitch=slur(blue) step=None dy=None file=
+    p3 ord 32 step_between                       truth=tie   pitch=slur(blue) step=slur dy=0.36 file=
+    p3 ord 37 end_unbound                        truth=tie   pitch=tie (blue) step=None dy=None file=
+    p3 ord 38 end_unbound                        truth=tie   pitch=slur step=None dy=None file=tieslur
+    p3 ord 47 end_unbound                        truth=tie   pitch=tie  step=None dy=None file=tie
+    p3 ord 50 step_between                       truth=slur  pitch=slur step=slur dy=0.27 file=
+    p3 ord 65 step_between                       truth=tie   pitch=slur(blue) step=slur dy=0.26 file=
+    p3 ord 70 end_unbound                        truth=tie   pitch=slur step=None dy=None file=
+    p3 ord 74 step_conflict                      truth=tie   pitch=slur(blue) step=None dy=None file=
+    p3 ord 92 step_conflict                      truth=tie   pitch=slur(blue) step=None dy=None file=
+    p3 ord 93 step_between                       truth=tie   pitch=slur step=slur dy=0.35 file=
+    p3 ord 97 chord_twin_note_unread             truth=tie   pitch=slur(blue) step=None dy=None file=
+    p3 ord 98 step_between                       truth=slur  pitch=slur step=slur dy=0.38 file=
+    p3 ord 104 step_conflict                      truth=slur  pitch=slur step=None dy=None file=
+    p3 ord 109 end_unbound                        truth=slur  pitch=slur step=None dy=None file=slur
+    p3 ord 110 step_between                       truth=slur  pitch=slur step=slur dy=0.41 file=
+    p3 ord 121 step_between                       truth=slur  pitch=slur step=slur dy=0.42 file=
+    p3 ord 123 step_between                       truth=slur  pitch=slur(blue) step=slur dy=0.22 file=
