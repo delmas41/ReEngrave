@@ -487,3 +487,30 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
 - No words of Sean's for a rest touching its neighbour's ink; 2.585 tried that family and is held OFF. BACK TO THE LEDGER as one
   family, "a small rest touching its neighbour's ink" (18), with the 5 whole-rest leftovers apart. LESSON (the probe's): the ledger
   groups by reader and reason; a group that looks like a lane can be several small ink situations -- look at the crops first.
+
+## Study Z (2026-12-19 night; Opus, read-only, about half an hour; Sean: *"Put an opus agent on exploring ways to read the slight curve of the broken hollow noteheads."*; the study's numbers by its own scripts, its own look at all 52 lost places, 15 read-right, every new claim and miss; `study-curve/` in the manager's scratchpad): the noteheads the detector never boxes (group 1 on 7983839f4: Breitkopf 2 / Litolff 52 = 40 hollow, 12 black)
+- CAUSE, and it overturns the label: THE LOST HOLLOW HEADS ARE MOSTLY NOT BROKEN. Measured at the head's own centre the outline is open
+  on 4 of 27 found lost heads against 71 of 860 read-right ones (8%). What the lost share is A CHORD MATE ON THE SAME STEM: a lone
+  half note is lost 1.4% of the time, one with a mate a third or an octave away about 6%, a mate a second away 17%. By the study's
+  look the 40 are about 22 clean closed heads (often stacked a third apart), 6 open or thin, 8 buried in other ink (ledger
+  clusters, sharps, `ff`, beams), 4 fine on the print with the ledger's height for them off by half a space or more.
+  LESSON: a group's label ("broken") is measured on lost and right side by side before anything is built against it -- Probe B's
+  sort and the manager's question to Sean both carried the label unmeasured.
+- THE CURVE, as built, does worse than a plainer reader. Two facing arcs: finds 27 of 40, re-finds 682 of 860, INVENTS 235
+  (tightened 9 / 289 / 24). An oval outline with gaps allowed at the thin ends: 25 / 665 / 142 (tightened 7 / 255 / 4). Strokes
+  alone: 28 / 722 / 426. Short outline pieces voting for a centre: 0 of 33 on three pages -- half the read heads give no facing
+  pair at 16 px a space while letters, slur ends and beam corners give thousands. The stem as anchor cuts the arcs' inventions
+  388 -> 235 and finds nothing new.
+- THE BEST READER: each place is matched against a picture of THIS PAGE'S OWN already-read half-note heads, and only a mark on a
+  line or in a space is taken. Litolff, seven truth pages: finds 28 of 40, re-finds 616 of 860, invents 0, and once calls a
+  filled head (in a blob, p4) hollow. Learned from other pages: 26 / 602 / 0 + 1. Breitkopf pp 1, 4: nothing lost there, re-finds
+  17 of 28, invents 0. Mozart 40 Baerenreiter pp 0, 6, 7 (no truth): re-finds 70 of 85 hollow boxes, adds nothing; at a lower
+  cut-off (0.60 for 0.65) three tremolo slashes. The clef's lower loop fooled it three times until the clef and key claimed
+  their ink first. It still misses heads in ledger clusters, beside sharps and under slurs.
+- THE GATE: (1) a hollow head with no head box: 40 lost / 860 right; (2) the rule is OURS so far -- "a half-note head is a mark on a
+  line or in a space that looks like this plate's other half-note heads; never inside the clef or key, never on a filled head,
+  never a tremolo slash across a stem" -- put to Sean on the study's sheet (`out/print/questions-1219/hollow_heads_never_boxed.png`);
+  (3) dry run: reads 28, changes 0 right (it adds only where no head box stands), invents 0 + 1. A LANE OF ABOUT 28 (and what hangs
+  on them) ONCE HE HAS ANSWERED. Owed in the lane: the cut-off is a number (0.65) chosen on these pages -- a found head is written
+  GUESSED (blue) until another publisher confirms it; each found head's pitch step against his truth; whole notes (none here);
+  the re-find floor of 72%.
