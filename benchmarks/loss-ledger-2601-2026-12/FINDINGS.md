@@ -560,3 +560,27 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
 - MANAGER (OURS): Probes AA and AB name ONE cause from two sides -- a head beyond the staff is placed, and kept or refused, by
   boxes and a grid, never by its own ledger lines' ink at its own x. Together about 55 notes on Litolff and their hanging rows:
   the largest note group left. Line 3 is owed by a proper study (Opus, outside the pipeline, both publishers and a third).
+
+## Study AC (2026-12-20 night; Opus, read-only, nine minutes; the study's numbers by its own scripts outside the pipeline, no change settled note by note on the print; `study-AC/` in the manager's scratchpad): can a head beyond the staff be placed from its own ledger lines' ink? (line 3 for Probes AA and AB)
+- CAUSE, and it closes the question for now: ON THE LITOLFF RASTER A LEDGER LINE THROUGH A FILLED HEAD CANNOT BE SEEN AT THE
+  HEAD. A space is about 17 px and a head about 1.3 spaces tall; the rung through it shows as a nub of 1 to 3 px on each side or
+  not at all. "On the line or in the space beyond" can only be read from the clear rungs between the staff and the head plus the
+  head's distance from the last printed one. LESSON: before a page rule is built, measure how big the mark is on that plate's
+  raster -- Probe AA's own crops could have shown this in ten minutes.
+- EARLIER WORK: 2.575 limited the printed count to abstentions (an ink count where the reader already reads broke 7 right, fixed
+  2); 2.255 (`OMR_LEDGER_READ`, OFF) dropped the white-gap, stubs-on-both-sides and one-sided-jut rules for moving right heads;
+  2.480's guess was abstain-and-mark; the September studies measured Litolff's ledger spacing drifting outward.
+- THREE WAYS (far heads written right today: Litolff 1,031, Breitkopf 419 by the study's count -- not Probe AA's 409):
+  strips just outside both sides of the head: his step 266 / changes 11 right / abstains 769 (Litolff);
+  a nub on both sides of the head's row profile: 250 / 40 / 766;
+  BEST -- the head from its middle columns, the clear rungs counted, a head a full space past the last printed rung is on a rung
+  hidden in its ink: Litolff 407 / CHANGES 37 RIGHT / 587; Breitkopf 301 / changes 2 / 116.
+- ON THE LOST: of 46 Litolff heads a step off it reads his step on 6, ours on 4, abstains on 36; the other 21 wrong far heads:
+  ours 8, abstains 13. The 12 refused stem-end heads (Probe AB) were not run. Inventions: 0 rungs at 1,424 + 1,731 blank places
+  (a control that cannot fail); the beam-piece boxes and Mozart not run.
+- LINE 3 FAILS: reads 6 of 46, changes 37 right on Litolff. NO LANE. The 37 are mostly hollow heads with a rung through or
+  against them (the hole breaks the measure of the head's top and bottom), hollow chords on one stem, perhaps clef bookkeeping.
+- BACK TO THE LEDGER as: "a far head on Litolff: on the last line or in the space beyond -- not readable at the head on this
+  raster" (about 46 + 21). What could reopen it: a finer render of the head's own neighbourhood (the pipeline's scale is the
+  limit, not the print), or a measure of a hollow head's extent that a rung does not break. Probe AB's own situation (12 stem-end
+  hollow heads refused for want of a boxed rung; its dry run reads 11, changes 0, invents 0) STANDS on its own three lines.
