@@ -1,6 +1,6 @@
 """ROADMAP 2.604 -- a hollow head beyond the staff, found at a stem's end, is kept when its ledger lines are PRINTED (counted from the ink
 at the head's own x). STAGED: `stem_end_ledger_ink.read` (GATHER's fact) and `notehead_precision._stem_end_ledger_ink_kept` (the one
-exception to the `stem_end_ink_unladdered` refusal), flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK` (built OFF).
+exception to the `stem_end_ink_unladdered` refusal), flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK` (landed ON 2026-12-21: deny-list, unset = ON).
 
 Every control is REAL page pixels (fixture `stem_end_ledger_ink_2604.npz`, cut from the 600-dpi raster around boxes the pipeline filed):
  - six heads Probe AB found lost on Sean's Litolff truth pages, refused `stem_end_ink_unladdered` today (p10 Violin II 1/9/5/1 and
@@ -60,8 +60,8 @@ def test_lost_head_kept_on_refused_off(name, monkeypatch):
     ink, head, ys, sp, _ = _case(name)
     f = SL.read(ink, head, ys, sp)
     ev = _Ev([_Row(f["printed"], {k: v for k, v in f.items() if k != "printed"})])
-    monkeypatch.delenv(SL.ENV, raising=False)
-    assert NP._stem_end_ledger_ink_kept(ev, {"ledger_expected": EXPECTED[name]}) is None        # OFF: refused as today
+    monkeypatch.setenv(SL.ENV, "0")
+    assert NP._stem_end_ledger_ink_kept(ev, {"ledger_expected": EXPECTED[name]}) is None        # OFF: refused as before
     monkeypatch.setenv(SL.ENV, "1")
     kept = NP._stem_end_ledger_ink_kept(ev, {"ledger_expected": EXPECTED[name]})
     assert kept is not None and kept[0] == SL.KEPT_DETAIL
@@ -112,12 +112,12 @@ def test_inside_the_staff_is_not_read():
     assert SL.read(ink, h, ys, sp) == {"read": False, "why": "inside_the_staff"}
 
 
-def test_flag_is_an_allow_list(monkeypatch):
-    for v, on in (("", False), ("0", False), ("no", False), ("1", True), ("on", True)):
+def test_flag_is_a_deny_list(monkeypatch):
+    for v, on in (("", False), ("0", False), ("no", False), ("off", False), ("false", False), ("1", True), ("on", True)):
         monkeypatch.setenv(SL.ENV, v)
         assert SL.enabled() is on
     monkeypatch.delenv(SL.ENV, raising=False)
-    assert SL.enabled() is False
+    assert SL.enabled() is True      # landed ON 2026-12-21: unset = ON
 
 
 # ROADMAP 2.604 round 2 -- the never written INTO the rung reader: a ledger line is a short LEVEL stroke centred on its head and stops a

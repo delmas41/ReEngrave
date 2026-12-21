@@ -412,7 +412,7 @@ class Q(_Vocab):
     #: the page-wide pass after every head of the page has its ink place (`gather.gather_head_place_second_look`); read only by
     #: `consequences._stacked_upper_verdict` (which carried step is written first). Decides nothing.
     HEAD_PLACE_SECOND_LOOK = "head_place_second_look"
-    #: ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, built OFF; filed only with it ON): at a head the stem-end reader found
+    #: ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, ON since 2026-12-21; filed only with it ON): at a head the stem-end reader found
     #: beyond its staff, the PRINTED ledger rungs between the staff's outer line and the head, counted outward from the ink at the head's own
     #: x (`stem_end_ledger_ink.read`), the lines and the space measured locally. value: rungs printed (int); detail: rungs the ink distance
     #: needs, side, each rung's cover / far ink / length, the weakest rung's length, why the count stopped. Filed by

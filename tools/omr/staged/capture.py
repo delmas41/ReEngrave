@@ -271,7 +271,7 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "note"),
     "STEM_END_HEAD_LEDGER_INK": (
         RAW_INK,
-        "ROADMAP 2.604 (flag OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK, built OFF): the printed ledger rungs between the staff and a head "
+        "ROADMAP 2.604 (flag OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK, ON since 2026-12-21): the printed ledger rungs between the staff and a head "
         "the stem-end reader found beyond it, counted from the ink at the head's own x; read only by the `stem_end_ink_unladdered` "
         "refusal (`notehead_precision`). A count of ink rows, never a step.",
         "note"),

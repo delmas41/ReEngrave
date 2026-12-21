@@ -1517,7 +1517,7 @@ def gather_stem_end_heads(log: Log, cells: Sequence[Any],
 
 
 def gather_stem_end_ledger_ink(log: Log, detections: Dict[str, List[Any]], pws: Any) -> None:
-    """ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, built OFF; the caller gates). STAGED GATHER; decides nothing.
+    """ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, ON since 2026-12-21; the caller gates). STAGED GATHER; decides nothing.
 
     For every head the head rescues read at a stem from the page's ink (`READERS.RESCUE_STEM_HEAD`, `source` in
     `stem_end_ledger_ink.SOURCES`: the stem-end reader, the dyad rescue, the chord rings -- not 2.603's page-own heads) that stands beyond
@@ -19482,7 +19482,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         if _POH.enabled():
             gather_page_own_hollow_heads(log, cells, local, detections, conf_threshold=conf_threshold, progress=progress, pws=pws)
 
-        # ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, built OFF): the printed ledger rungs at each head the three rescues
+        # ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, ON since 2026-12-21): the printed ledger rungs at each head the three rescues
         # above read beyond its staff, counted from the ink at the head's own x. AFTER all three (each files heads it reads), files a fact only.
         from . import stem_end_ledger_ink as _SLI
         if _SLI.enabled():

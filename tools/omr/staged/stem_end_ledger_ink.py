@@ -75,8 +75,8 @@ MAX_RUNGS = 6
 
 
 def enabled() -> bool:
-    """`OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, default OFF (allow-list: 1/true/yes/on)."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK` (ROADMAP 2.604), ON by default (landed 2026-12-21): off only when 0/empty/false/no/off."""
+    return os.environ.get(ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 def _row_share(ink: np.ndarray, y: int, x0: float, x1: float) -> float:

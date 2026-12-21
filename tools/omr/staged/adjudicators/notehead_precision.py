@@ -3790,7 +3790,7 @@ def _stem_end_box_ink_disagrees(ev: Evidence, box_row) -> Optional[Ruling]:
 
 
 def _stem_end_ledger_ink_kept(ev: Evidence, ladder_detail: Dict[str, Any]):
-    """ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, built OFF: None). The `stem_end_ink_unladdered` refusal's one
+    """ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, default ON since 2026-12-21; with it off: None). The `stem_end_ink_unladdered` refusal's one
     exception: GATHER's ink count of the printed rungs at the head's own x (`Q.STEM_END_HEAD_LEDGER_INK`, `stem_end_ledger_ink.read`)
     reaches the rungs today's step needs (`_unladdered`'s own `ledger_expected`). Returns (detail key, what was read, row id) or None.
     His words: a head outside the staff touches the outer line, touches a ledger line or has one through it (page-facts 2026-09-29);
@@ -4487,7 +4487,7 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
                       used=tuple(used), detail=detail)
     if ink_only and would_unladder:
         # page-facts (the ledger lines name the owner): there is no far note without a ledger line, and the ink is this head's one witness
-        # ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, built OFF): the rungs counted from the INK at the head's own x
+        # ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, ON since 2026-12-21): the rungs counted from the INK at the head's own x
         # (`Q.STEM_END_HEAD_LEDGER_INK`, GATHER) -- where every rung today's step needs is printed there, the box count's "no rung" is a box
         # answer (the detector boxes no rung through or against a hollow head) and does not refuse; the head goes on to the rules below and is
         # written GUESSED (`stem_end_ink_only`). Never refuses, never moves the step; every other refusal stands.

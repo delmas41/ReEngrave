@@ -757,7 +757,7 @@ NOT_A_STAGE = frozenset({
     "head_place_second.py",
     # ROADMAP 2.604. `stem_end_ledger_ink.py` is PURE (page ink, a head's box, the staff model's five rows in; the printed rungs out: no log,
     # no quantity) -- `gather.gather_stem_end_ledger_ink` is its GATHER stage (`Q.STEM_END_HEAD_LEDGER_INK`), and
-    # `notehead_precision._stem_end_ledger_ink_kept` its ADJUDICATE reader; both read its flag (OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK, OFF).
+    # `notehead_precision._stem_end_ledger_ink_kept` its ADJUDICATE reader; both read its flag (OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK, ON since 2026-12-21).
     "stem_end_ledger_ink.py",
     # ROADMAP 2.177. `meter_object.py` is PURE (a page raster, five line rows and a staff space in, an area out: no log, no cell, no
     # quantity named) -- `gather.gather_meter_object` is its stage; the refusals read its flag.
