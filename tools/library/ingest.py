@@ -915,6 +915,17 @@ def main() -> int:
     p.add_argument("--only-hinted", action="store_true")
     p.add_argument("--refetch", action="store_true", help="re-read recorded editions")
 
+    p = sub.add_parser("measure-scans",
+                       help="measure how large each edition is printed and how fine its scan is "
+                            "(sidecar `scan` block; safe to re-run)")
+    p.add_argument("--work", default="", help="only this work_id, e.g. beethoven--symphony-5")
+    p.add_argument("--no-staff-space", action="store_true",
+                   help="page size and scan pixels only (fast); the staff space stays owed")
+    p.add_argument("--force", action="store_true", help="re-measure editions already measured")
+    p.add_argument("--max-long-side", type=float, default=None,
+                   help="only editions already measured with a page this many inches or smaller")
+    p.add_argument("--limit", type=int, default=None)
+
     sub.add_parser("reorganize", help="re-derive names and repair the layout in place")
 
     sub.add_parser("catalog", help="rebuild data/score-library/catalog.json from sidecars")
@@ -948,6 +959,14 @@ def main() -> int:
                                 refetch=args.refetch, only_hinted=args.only_hinted)
         print(json.dumps(report, indent=2, ensure_ascii=False))
         return 1 if report["errors"] else 0
+    if args.cmd == "measure-scans":
+        from tools.library import scan_measure
+
+        counts = scan_measure.measure_all(work=args.work, staff_space=not args.no_staff_space,
+                                          force=args.force, limit=args.limit, progress=True,
+                                          max_long_side=args.max_long_side)
+        print(json.dumps(counts))
+        return 1 if counts["failed"] else 0
     if args.cmd == "reorganize":
         return cmd_reorganize(args.dry_run)
     if args.cmd == "refresh":

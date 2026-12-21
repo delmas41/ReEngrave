@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-20 -- ROADMAP 2.605 LANDED (lane-2.605, 7d24cf557): a run owns its own word-reader server
+
+STAGED/shared word reader (`_surya_worker.py`, `staff_labels_surya.py`, `contextual.py`, `run_meter.py`): a failed read is UNREAD and asked again on a fresh server, never handed to Tesseract or read as "no text"; unread crops counted per page. No switch flipped, no new variable. Normal and forced-outage reads of Brahms p1 were identical to the shared reading of e56c4c8ce. Fast tier on the merged tree: 14122 passed, 15 skipped, 6 xfailed.
+
 ## 2026-12-20 -- ROADMAP 2.595 LANDED (ties and slurs): five switches DEFAULT ON, the ink-end switch stays OFF
 
 Lane `lane-2.595-r10` (71d8ec434) merged; `OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE`, `OMR_ARC_TWO_AT_ONE_NOTE`, `OMR_ARC_UNREAD_KIND_DRAWN`, `OMR_ARC_TWO_RUNS_ONE_PAIR_MARKED`, `OMR_ARC_STEM_TO_STEM_MARKED` flipped ON (unset = ON; `0`/empty/`false`/`no`/`off` turn each off; all five are read only in `page_arc_bind.py`'s `*_enabled()`). `OMR_ARC_END_WHERE_ITS_INK_ENDS` stays OFF. The scorer (`bar_truth.py`) knows a dashed, unread arc. Four 2.595 tests that pinned "OFF when unset" now pin ON when unset and OFF at `0`; `docs/flags-2026-09.md` rows and the stale "default OFF" comments corrected; `docs/data-flow.md` regenerated. No new gather (the lane ran the fast tier with the five ON: 14,118 passed).
