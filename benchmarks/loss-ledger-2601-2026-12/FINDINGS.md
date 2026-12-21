@@ -824,3 +824,25 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
   checks each one's frame and dry-runs the hole reading on the full-size ink.
 - LOST ON BOTH SCANS, the same first fact on both (true reader gaps, 90 of 120): a tie left unpaired 38 (8 at a system's edge),
   a pitch decided wrong for the same reason 20, no box on either 13, a clef change never read 6, a value 6, other 7.
+
+## Probe AM (2026-12-20 evening; Opus with a helper, read-only, thirteen minutes; the reader's own `head_place` run on the page ink of all three plates; the frames of the pixel cut-offs traced by the helper and not re-checked; `probe-AM/` in the manager's scratchpad): the pixel cut-offs and the hollow head's place on the full-size ink. NOT A LANE
+- CAUSE of the hollow heads a step off on the full-size scan: not a pixel cut-off. A hollow head ON A LINE shows its hole as two
+  white parts, above and below the line; `head_place_ink.HOLE_ACROSS_LINE_MAX = 1.0` staff spaces joins them only when the joined
+  height is at most one space -- a number sized on the pocket scan's ink. Joined height on single line-heads: pocket median 0.88
+  (3 of 88 over), FULL SIZE 1.00 (34 of 65 over), Brahms 0.76 (2 of 14). The larger scan draws a thinner ring and a taller hole;
+  the hole splits into two half-holes half a step either side. Heads in a space read alike on all three plates (no offset).
+- PROCESS LESSON: stating a cut-off in staff spaces does not make it hold on another scan if it was sized on one scan's ink;
+  both sides of it are measured on each plate (CLAUDE.md section 4: "a number that refuses is a decision too").
+- Dry run of the one mend tried (join up to 1.3 spaces), plain right / blue right / off / not read: pocket 271 / 16 / 9 / 0 ->
+  269 / 17 / 10 / 0; full size 233 / 49 / 29 / 2 -> 243 / 42 / 26 / 2; Brahms unchanged. It turns 2 right heads wrong on each
+  Litolff scan (two hollow heads a third apart touching at a line: the hole joins the neighbour's white). The rule it points to
+  (ours): the two white parts are one hole when the SAME RING walls them on both sides; never a height. Not built, not asked.
+- THE LEDGER FLIPS (Probe AL's 15 / 17): on the full-size read 5 of the 7 lost there read "in the space beyond ledger N" because
+  a rung stands within 0.20 space of the detector BOX's staff-side edge (`annotate/ledger_grid.find_note_line`,
+  `TOUCH_TOL_SPACES`); the winning twin reads "through the middle". A box edge deciding a pitch -- against "boxes identify; the
+  ink is read". To the ledger as its own row.
+- CUT-OFFS IN PAGE PIXELS, live (value in staff spaces on the 16 / 25 / 31 px plates): `measure_extractor.BARLINE_MIN_DISTANCE_PX`
+  60 (3.75 / 2.4 / 1.94); the binarize window 25 (1.56 / 1.0 / 0.81); `SPAN_TOUCH_TOLERANCE_PX` 6; `ink_attachment.LINE_FLANK_PX`
+  5; the meter line slacks; `beam_ink.LINE_SIDE_MIN_PX` 3; several 2-px slacks; `page_owner.NOT_LEDGER_ROW_SLACK_PX` 1.5. None
+  measured against truth: each was sized on the pocket and Brahms plates, which disagree about which value is "right". Restating
+  them is a bug-fix item for the new plate (2.606), each checked on Brahms and the full-size pages before it changes.
