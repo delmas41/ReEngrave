@@ -7,7 +7,10 @@ still hid the ink from the "unread ink at the arc's end" guard; the binder then 
 (`fixtures/withheld_head_ink_2603r7_litolff_p10.json.gz`: the landing read's saved ON gather of Litolff p10, cut to the Oboe staff's bars
 around 293-294 and the page's rows, closed over every row they name, the page strokes and arc runs of other staves dropped): the found head
 `10/1/1/5/9` sits a second below the read `10/1/1/5/4`. With the switch OFF both arcs that end there stop at unread ink and are written
-unread (drawn, marked); with the leak the landing read wrote both as TIES on the stem mate. Shown failing with the rule disarmed.
+unread (drawn, marked); with the leak the landing read wrote both as TIES on the stem mate. And Litolff p3 Oboes bar 49
+(`fixtures/withheld_head_ink_2603r7_litolff_p3.json.gz`, a fresh companion read with the switch ON on the round-7 tree, cut the same way):
+his answer is the G5 at beat 0 TIED into bar 50; the found G5 `3/0/1/0/12` is withheld, and with the leak its arc was written as a PLAIN
+SLUR from the F5's duplicate box `3/0/1/0/11` -- a wrong arc written plain. Each shown failing with the rule disarmed.
 """
 import gzip
 import json
@@ -53,3 +56,40 @@ def test_CONTROL_with_the_rule_disarmed_the_head_claim_hides_the_ink_and_the_mat
     _withheld, a, b, _tie, end = _runs(monkeypatch, disarm=True)
     assert end(a, "left") == MATE and a["status"] == "written" and a.get("kind") == "tie"
     assert end(b, "right") == MATE and b["status"] == "written" and b.get("kind") == "tie"
+
+
+P3 = pathlib.Path(__file__).parent / "fixtures" / "withheld_head_ink_2603r7_litolff_p3.json.gz"
+
+
+def _p3_runs(monkeypatch, disarm: bool = False):
+    from tools.omr.staged import page_own_hollow_heads as POH
+    from tools.omr.staged.adjudicators import ownership as O
+    from tools.omr.staged.review import rerun as RR
+    monkeypatch.setenv(POH.ENV, "1")
+    if disarm:
+        monkeypatch.setattr(O, "_claim_of_a_withheld_head", lambda *a, **k: False)
+    rec = json.loads(gzip.decompress(P3.read_bytes()))["record"]
+    log, _ = RR.rebuild_gather(rec)
+    RR.run_stages(log)
+    det = [v for v in log.to_json()["verdicts"] if v["quantity"] == "page_arc_binding"][-1].get("detail") or {}
+    return ((det.get("found_heads_withheld") or {}).get("heads") or {}), {r.get("ordinal"): r for r in det["runs"]}
+
+
+def _end(r, side):
+    e = r.get(side) or {}
+    return e.get("head") or e.get("unbound")
+
+
+def test_p3_oboes_bar_49_the_g5s_arc_ends_at_unread_ink_never_a_plain_slur(monkeypatch):
+    withheld, by = _p3_runs(monkeypatch)
+    assert "glyph/3/0/1/0/12" in withheld
+    a = by[30]          # the arc from the G5's place in bar 49 into bar 50
+    assert (_end(a, "left"), _end(a, "right"), a["status"]) == ("unread_ink_at_end", "glyph/3/0/1/1/3", "abstained")
+    t = by[26]          # the never: the F5's own tie into bar 50 stays a tie
+    assert (_end(t, "left"), _end(t, "right"), t["status"], t.get("kind")) == ("glyph/3/0/1/0/10", "glyph/3/0/1/1/6", "written", "tie")
+
+
+def test_CONTROL_p3_with_the_rule_disarmed_the_arc_is_a_plain_slur_from_the_f5s_duplicate_box(monkeypatch):
+    _w, by = _p3_runs(monkeypatch, disarm=True)
+    a = by[30]
+    assert (_end(a, "left"), _end(a, "right"), a["status"], a.get("kind")) == ("glyph/3/0/1/0/11", "glyph/3/0/1/1/3", "written", "slur")
