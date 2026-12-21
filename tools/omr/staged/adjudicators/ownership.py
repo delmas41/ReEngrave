@@ -7300,11 +7300,11 @@ def _open_end_witness(ev: Evidence, page: Any, run: Dict[str, Any], piece: Dict[
     notes = _open_end_notes(ev, page)
     if not notes:
         return None
-    rc = run.get("core_ends") or [p[:2] for p in (run.get("ends") or [])]
-    pc = piece.get("core_ends") or rc
+    rp, pp = run.get("points") or [], piece.get("points") or []
     sides = {}
     for k, s_ in enumerate(("left", "right")):
-        if not piece.get("trimmed") or (rc and pc and len(rc) == 2 and len(pc) == 2 and abs(float(rc[k][0]) - float(pc[k][0])) < 0.5):
+        # a cut piece keeps only the run's own outer end(s): its points end where the run's do
+        if not piece.get("trimmed") or (rp and pp and abs(float(rp[-k][0]) - float(pp[-k][0])) < 0.5):
             sides[s_] = ink.get(s_)
     if not sides:
         return None

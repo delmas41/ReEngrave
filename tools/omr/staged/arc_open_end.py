@@ -527,4 +527,5 @@ def fill_open_ends(b: Dict[str, Any], d: Dict[str, Any], heads: Sequence[Dict[st
 
 def guessed_sides(entry: Dict[str, Any]) -> List[str]:
     """The ends of a written run bound ONLY by the carried curve (GUESSED, blue)."""
-    return [s_ for s_ in ("left", "right") if ((entry.get(s_) or {}).get("open_end") == BY_CARRY)]
+    filled = entry.get("open_end") or {}
+    return [s_ for s_ in ("left", "right") if filled.get(s_) == BY_CARRY]
