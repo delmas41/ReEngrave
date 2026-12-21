@@ -181,3 +181,22 @@ its scripts are in the manager's scratchpad `study-curve/`. The gate's three lin
 - LESSON: a candidate withheld from a reader is withheld from every list that reader checks -- its heads AND its ink guards.
 - NOT LANDED: a plain slur where the print has a tie is "unwritten -> wrong, written plain". Round 7 builds the one change
   (a withheld found head leaves the guard's boxes too) and proves it on the saved gathers and a fresh read of Litolff p3.
+
+## Round 7 (2026-12-20 night; Opus; `origin/lane-2.603` 46b8171f3, main merged in; the saved ON gathers re-adjudicated and a fresh companion read of Litolff p3; files in the manager's scratchpad `l2603r7/`, scored and diffed by the manager): a withheld found head stays unread ink for the arc binder
+- CAUSE (STAGED ADJUDICATE, ours; round 6's account corrected): the withheld head's box had already left the guard; its own
+  oval claim on the page ink (`page_head_one`, the found head its only member) still marked the ink as claimed, so the guard
+  saw no unread ink at the arc's end and the binder took the next head. FIX: a head claim whose read members are all withheld
+  claims nothing (`ownership._claim_of_a_withheld_head`); a withheld head is also no other-staff note. LESSON: a withheld
+  candidate is withheld from every CLAIM it made, not only from the reader's lists of heads. (Left as it was, and not on any
+  case seen: the old detector-curve path `adjudicate_arc_kind` / `_flank_search` never withheld.)
+- CONTROLS from real record rows (Litolff p10 Oboe 293-294; p3 Oboes bar 49): disarmed, p10 writes both arcs as ties on the
+  stem mate and p3 a plain slur; armed, the arc ends at unread ink.
+- PROOF (manager's diff and score): against round 5's fixed files Brahms changes in 0 bars and Litolff in 1 (the "arc: tie or
+  slur unread" mark returns at the p10 Oboe bar, as OFF has it); his bars exactly as round 5 -- Litolff pitch unwritten->right
+  24, values 28, ties wrong->right 11 and unwritten->right 7, slurs wrong->right 4, a slash 1; right->wrong 1, blue (Bassoon
+  168, accepted by Sean 2026-12-20 "Land it"); unwritten->wrong 8, seven blue and one in a marked bar, none plain; Brahms p4
+  zeros. Litolff p3 beside its neighbours: pitches and values unwritten->right 3 each, a tie wrong->right 1; Oboes bar 49 the
+  G5 written blue, NO plain slur, its arc unread and marked as OFF has it (tie unwritten->wrong 1, blue); right->wrong 0. No
+  word-reader stall. Fast tier 14,192 passed with the switch ON and unset; check 246.
+- READY TO LAND by the general criteria and his "Land it": nothing right->wrong but the accepted blue Bassoon 168; nothing
+  unwritten->wrong written plain; judged right->wrong 0 (round 4's read); Brahms p19 proven by a fresh read (round 6).
