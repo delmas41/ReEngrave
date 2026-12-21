@@ -144,3 +144,63 @@ def test_off_by_default_files_no_new_field(monkeypatch):
     monkeypatch.delenv(A.ENV, raising=False)
     from tools.omr.staged import page_arcs
     assert page_arcs._AOE.enabled() is False
+
+
+# ── round 2: the whole chain on REAL ends of his truth page (Litolff p4, the page stroke map's own pixels and the page's heads, cut from the gather) ──
+
+STAFF = {"violin100": "glyph/4/1/8/", "viola107": "glyph/4/1/9/", "violin104": "glyph/4/1/8/", "violin94": "glyph/4/0/6/",
+         "violin101": "glyph/4/1/7/", "cello88": "glyph/4/0/9/"}
+
+
+def _end(name):
+    meta = json.loads((FIX / "arc_open_end_ends_2_608.json").read_text())[name]
+    lab = np.load(FIX / "arc_open_end_ends_2_608.npz")["lab_" + name].astype(np.int32)
+    tip = dict(meta["tip"], own=np.array(meta["tip"]["own"], float))
+    ink = A.ink_at_tip(tip, lab, 1.0, meta["sp"], [np.array(o, float) for o in meta["others"]])
+    notes = A.notes_of_page({int(k): v for k, v in meta["strokes"].items()}, meta["heads"])
+    side = meta["side"]
+    wit = A.witness_of_run({side: ink[side], "own": ink["own"]}, notes, {"left": meta["tip"]["left"], "right": meta["tip"]["right"]}, meta["sp"])
+    home = {k for h in meta["heads"] for k in h["members"] if k.startswith(STAFF[name])}
+    r = A.decide_open_end(wit[side], wit["keys"], home)
+    hd = A.member_of(r.get("member_keys") or (), [{"key": k} for k in sorted(home)], None) if r.get("note") else None
+    return (hd or {}).get("key"), r, meta["expect"]
+
+
+@pytest.mark.parametrize("name", ["violin100", "viola107"])
+def test_a_short_slur_ends_on_the_note_its_tip_stands_under_not_the_next(name):
+    got, r, want = _end(name)
+    assert got == want and r["by"] == A.BY_OVER
+
+
+@pytest.mark.parametrize("name", ["violin100", "viola107"])
+def test_without_standing_over_first_the_curve_takes_the_next_note(name, monkeypatch):
+    """The control can fail: with the look straight over or under taken out, the carried curve runs on into the NEXT head (round 1's fault)."""
+    monkeypatch.setattr(A, "ORDER", ("at", "carry"))
+    got, r, want = _end(name)
+    assert got is not None and got != want
+
+
+def test_ink_two_heads_share_leaves_violin_104_open_and_fails_without_it(monkeypatch):
+    got, r, _ = _end("violin104")
+    assert got is None and r.get("refused") == A.TWO_NOTES
+    monkeypatch.setattr(A, "SHARED_INK_NAMES_NEITHER", False)
+    got2, r2, _ = _end("violin104")
+    assert got2 == "glyph/4/1/8/6/5"                       # the F (beat 1): wrong by his truth -- the guard is what keeps it open
+
+
+def test_a_curve_meeting_an_unread_head_stays_open_and_fails_without_it(monkeypatch):
+    got, r, _ = _end("violin94")
+    assert got is None and r.get("refused") == A.OTHER_INK
+    monkeypatch.setattr(A, "CURVE_STOPS_AT_ANY_INK", False)
+    _got2, r2, _ = _end("violin94")
+    assert r2.get("refused") != A.OTHER_INK                # carried on past the unread head (on the page, to the stem of the note above: a slur he never printed)
+
+
+def test_three_heads_in_one_piece_of_ink_stay_open():
+    got, r, _ = _end("violin101")
+    assert got is None
+
+
+def test_seans_own_example_cello_88_89_the_carried_curve_meets_the_second_quarter():
+    got, r, want = _end("cello88")
+    assert got == want and r["by"] == A.BY_CARRY

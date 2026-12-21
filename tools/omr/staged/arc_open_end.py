@@ -72,6 +72,12 @@ FIT_SP = 1.5               # the curve is fitted to at least this much of the st
 BEAM_THICK_SP = 0.4        # a stroke at least this thick, touched by a stem, is a beam
 BEAM_DX_SP = 1.0           # the stem the beam belongs to, at the tip, stands within this of the tip
 
+#: round 2's three guards, each a rule (named so a control can take it out and fail): the order the end is looked for in (on its note, straight over or
+#: under it, the carried curve); ink two heads share names neither; the carried curve stops at the first ink it meets, a note's or not
+ORDER = ("at", "over", "carry")
+SHARED_INK_NAMES_NEITHER = True
+CURVE_STOPS_AT_ANY_INK = True
+
 #: the reason word of an end bound by the tip touching its note, standing over it, and by the carried curve
 BY_TOUCH = "tip_touches_its_note"
 BY_OVER = "tip_over_its_note"
@@ -372,7 +378,7 @@ def notes_of_page(strokes: Dict[int, Dict[str, Any]], heads: Sequence[Dict[str, 
     # read on two staves) is the same head, not a second one.
     claimed = {int(o) for h in hs for o in h["strokes"]}
     by_id = {h["id"]: h for h in hs}
-    for o, who in list(owner.items()):
+    for o, who in list(owner.items()) if SHARED_INK_NAMES_NEITHER else ():
         if o in claimed or len(who) != 1 or o not in strokes:
             continue
         b = strokes[o]["box"]
@@ -540,7 +546,7 @@ def witness_of_run(ink: Dict[str, Any], notes: Dict[str, Any], tips: Dict[str, A
             if (word, col) not in cols or g < cols[(word, col)][0]:
                 cols[(word, col)] = (g, o)
         res["over"] = {word: sorted((item(g, o) for (wd, _c), (g, o) in cols.items() if wd == word), key=lambda it: (it[0], it[3])) for word in ("up", "down")}
-        carry = [(float(a), int(o)) for o, a in (w.get("carry") or ()) if not is_own(int(o))]
+        carry = [(float(a), int(o)) for o, a in (w.get("carry") or ()) if not is_own(int(o)) and (CURVE_STOPS_AT_ANY_INK or name(int(o)))]
         if carry:
             a0 = min(a for a, _o in carry)
             res["carry"] = [item(a, o) for a, o in sorted(carry) if a <= a0 + first_step]
@@ -575,14 +581,14 @@ def decide_open_end(w: Dict[str, Any], keys: Dict[str, List[str]], home_keys: Se
         if not set(keys.get(it[1]) or ()) & home_keys:
             return {"refused": OTHER_STAFF, "candidates": [it[1]], "margin_spaces": None}
         return {"note": it[1], "by": by, "gap_spaces": it[0], "how": it[2], "member_keys": list(it[4] or ())}
-    at = w.get("at") or []
+    at = (w.get("at") or []) if "at" in ORDER else []
     if any(it[1] or it[2] == "shared" for it in at):
         it, ns = _one(at)
         if it is None:
             return {"refused": TWO_NOTES, "candidates": sorted(ns), "margin_spaces": None, "part": "at"}
         return bind(it, BY_TOUCH)
     got: Dict[str, Sequence[Any]] = {}
-    for word in ("up", "down"):
+    for word in (("up", "down") if "over" in ORDER else ()):
         col = (w.get("over") or {}).get(word) or []
         if not col or not (col[0][1] or col[0][2] == "shared"):
             continue                                      # nothing that way, or other ink stands first
