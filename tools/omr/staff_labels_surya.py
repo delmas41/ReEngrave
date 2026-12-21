@@ -54,8 +54,11 @@ import os
 import re
 import select
 import shutil
+import signal
 import subprocess
 import sys
+import tempfile
+import time
 from pathlib import Path
 from typing import Any
 
@@ -170,6 +173,70 @@ class SuryaLabelError(RuntimeError):
     """The reader could not run — bad input, or the venv is missing."""
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.605: a crop the reader never answered is UNREAD, never "no text"
+# ─────────────────────────────────────────────────────────────────────────────
+
+class UnreadText(str):
+    """A word crop the reader never answered: equal to `""` (so every caller
+    writes no word, exactly as before) but told apart by `isinstance` and
+    carrying its `reason`."""
+
+    reason: str = ""
+
+    def __new__(cls, reason: str = ""):
+        obj = super().__new__(cls, "")
+        obj.reason = reason
+        return obj
+
+
+class UnreadLabels(dict):
+    """A margin crop the reader never answered: an empty `{staff: label}` that
+    is told apart from a crop that was read and printed nothing."""
+
+    def __init__(self, reason: str = ""):
+        super().__init__()
+        self.reason = reason
+
+
+class SuryaUnread(SuryaLabelError):
+    """Some of the page's margin crops were never answered, after a second ask
+    on a fresh server. `labels` holds what the answered crops read;
+    `unread_staff` the staves of the crops that were not. The label cascade
+    must not treat those staves as read-and-blank (it would hand them to
+    Tesseract): they are "cannot tell"."""
+
+    def __init__(self, reason: str, labels, unread_staff):
+        super().__init__(f"unread: {reason} on {len(unread_staff)} staves")
+        self.reason = reason
+        self.labels = list(labels)
+        self.unread_staff = frozenset(unread_staff)
+
+
+#: Every crop that came back unread in this process, in order: `kind`
+#: (`staff_label` for a margin crop, `text_crop` for a word-sized one),
+#: `reason`, `retried`, and whether the second ask READ it. Drained per page
+#: by `staged.run_meter.page_done`, which only reports it.
+_UNREAD_EVENTS: list[dict] = []
+
+
+def drain_unread_events() -> list[dict]:
+    """The unread events since the last drain (and forget them)."""
+    out = list(_UNREAD_EVENTS)
+    del _UNREAD_EVENTS[:]
+    return out
+
+
+def _entry_unread(entry: dict) -> str | None:
+    """Why a worker entry was never answered, or None if it was answered.
+    A worker-side exception ("error") is also an answer nobody gave."""
+    if entry.get("unread"):
+        return str(entry["unread"])
+    if entry.get("error"):
+        return "reader error: " + str(entry["error"])[:120]
+    return None
+
+
 def interpreter() -> Path:
     """The Python that has surya, or an error saying how to make one."""
     override = os.environ.get("OMR_SURYA_PYTHON")
@@ -255,6 +322,110 @@ def stop_server() -> bool:
     return True
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.605: every worker this run starts owns its OWN llama-server
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# A worker is started with `--state-dir DIR` (a fresh temporary directory per
+# worker), and surya keeps that server's sentinel there instead of in the
+# machine-wide SENTINEL above. So a run never attaches to another run's
+# server, never advertises its own, and the stop below can only ever name a
+# pid that the sentinel in OUR directory names. The shared SENTINEL is now
+# used only by the `--serve` / keep-alive path, which shares on purpose.
+
+_PRIVATE_SENTINEL = "llamacpp_server.json"
+
+
+def _new_state_dir() -> str:
+    return tempfile.mkdtemp(prefix="omr-surya-run-")
+
+
+def _worker_cmd(state_dir: str | None, *, serve: bool) -> list[str]:
+    cmd = [str(interpreter()), str(_WORKER)]
+    if serve:
+        cmd.append("--serve")
+    if state_dir:
+        cmd += ["--state-dir", state_dir]
+    return cmd
+
+
+def _private_server(state_dir: str | None) -> dict | None:
+    """The server named in OUR state directory, or None."""
+    if not state_dir:
+        return None
+    try:
+        return json.loads((Path(state_dir) / _PRIVATE_SENTINEL).read_text())
+    except (OSError, ValueError):
+        return None
+
+
+def _private_server_alive(state_dir: str | None) -> bool | None:
+    """True/False: does OUR server answer its health check; None: no server."""
+    info = _private_server(state_dir)
+    if not info or not info.get("port"):
+        return None
+    import urllib.request                                   # noqa: PLC0415
+    try:
+        with urllib.request.urlopen(
+                f"http://127.0.0.1:{int(info['port'])}/health", timeout=2) as r:
+            return r.status == 200
+    except Exception:                                         # noqa: BLE001
+        return False
+
+
+def _stderr_file(state_dir: str):
+    """The serving worker's error output goes to a file in its own state
+    directory, never to a pipe nobody reads: a pipe fills (64 KB) with surya's
+    per-request warnings against a dead server and then BLOCKS the worker,
+    which reads exactly like a hung read. The parent's handle is closed when
+    the child has it; the count of failed requests in it is logged at stop."""
+    return open(Path(state_dir) / "worker.stderr.log", "ab")
+
+
+def _is_llama_server(pid: int) -> bool:
+    try:
+        out = subprocess.run(["ps", "-p", str(pid), "-o", "comm="],
+                             capture_output=True, text=True, timeout=5).stdout
+    except Exception:                                         # noqa: BLE001
+        return False
+    return "llama-server" in out
+
+
+def _stop_private_server(state_dir: str | None) -> None:
+    """Stop the server OUR worker started (named only in our own directory),
+    then remove the directory. A worker closed cleanly has already stopped it
+    (surya's atexit); one that was KILLED has not, and this is what keeps it
+    from outliving the run. Never touches a pid our directory does not name,
+    and checks the pid is still a llama-server before signalling it."""
+    if not state_dir:
+        return
+    info = _private_server(state_dir)
+    pid = None
+    try:
+        pid = int(info["pid"]) if info and info.get("pid") else None
+    except (TypeError, ValueError):
+        pid = None
+    if pid and _is_llama_server(pid):
+        try:
+            os.kill(pid, signal.SIGTERM)
+            for _ in range(40):
+                time.sleep(0.25)
+                os.kill(pid, 0)
+            os.kill(pid, signal.SIGKILL)
+        except OSError:
+            pass
+        logger.info("surya: stopped this run's own server (pid %s)", pid)
+    try:
+        log = (Path(state_dir) / "worker.stderr.log").read_text(errors="replace")
+        n_fail = log.count("Inference error")
+        if n_fail:
+            logger.warning("surya: %d failed request(s) in this worker's log",
+                           n_fail)
+    except OSError:
+        pass
+    shutil.rmtree(state_dir, ignore_errors=True)
+
+
 #: Surya writes a STACKED pair of numerals as a LaTeX fraction, because a stack
 #: is what the page prints: Breitkopf's Brahms 1 puts the horn part numbers
 #: "1." over "2." beside "in C", and the reader returns `in C \frac{1}{2}`.
@@ -338,23 +509,24 @@ def worker_session(*, enabled: bool = True):
     if not enabled or _SESSION is not None or not available():
         yield None
         return
-    # ⚠️⚠️ WHOSE SERVER WAS ALREADY THERE. Recorded BEFORE the worker starts,
-    # because the teardown below has to tell a server WE caused from one that
-    # was already running for somebody else -- and `pkill` and a blind
-    # `--stop` both get that wrong, which CLAUDE.md records costing a sibling
-    # agent a multi-hour run.
-    before = resident_server()
-    before_pid = None if before is None else str(before.get("pid"))
+    # ROADMAP 2.605: the worker gets a state directory of its own, so the
+    # server it spawns is this run's alone (see `_stop_private_server`). The
+    # old teardown compared the SHARED sentinel's pid before and after and
+    # stopped any pid that had changed -- which, with two runs on the machine,
+    # stops the OTHER run's server.
+    state_dir = _new_state_dir()
     proc = None
     try:
-        proc = subprocess.Popen(
-            [str(interpreter()), str(_WORKER), "--serve"],
-            stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE, text=True, env=dict(os.environ))
+        with _stderr_file(state_dir) as err:
+            proc = subprocess.Popen(
+                _worker_cmd(state_dir, serve=True),
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                stderr=err, text=True, env=dict(os.environ))
         ready = proc.stdout.readline()
         if not ready or "ready" not in ready:
             raise _SessionGone("worker did not report ready")
-        _SESSION = {"proc": proc, "jobs": 0, "fell_back": 0}
+        _SESSION = {"proc": proc, "jobs": 0, "fell_back": 0,
+                    "state_dir": state_dir}
         logger.info("surya: worker session open (pid %s) -- the model load is "
                     "paid once for this run", proc.pid)
         yield _SESSION
@@ -368,20 +540,23 @@ def worker_session(*, enabled: bool = True):
         if st is not None:
             logger.info("surya: worker session closing after %d job(s), "
                         "%d fell back", st["jobs"], st["fell_back"])
-            if st["proc"] is not proc and st["proc"].poll() is None:
-                # a session re-opened by `_reopen_session` after a crop guard
-                try:
-                    st["proc"].stdin.close()
-                    st["proc"].wait(timeout=30)
-                except Exception:                             # noqa: BLE001
-                    st["proc"].kill()
-        if proc is not None and proc.poll() is None:
-            try:
-                proc.stdin.close()
-                proc.wait(timeout=30)
-            except Exception:                                 # noqa: BLE001
-                proc.kill()
-        _stop_server_this_session_started(before_pid)
+            if st["proc"] is not proc:
+                # a session re-opened by `_reopen_session`
+                _close_worker(st["proc"])
+                _stop_private_server(st.get("state_dir"))
+        if proc is not None:
+            _close_worker(proc)
+        _stop_private_server(state_dir)
+
+
+def _close_worker(proc) -> None:
+    if proc.poll() is not None:
+        return
+    try:
+        proc.stdin.close()
+        proc.wait(timeout=30)
+    except Exception:                                         # noqa: BLE001
+        proc.kill()
 
 
 def _reopen_session(timeout_s: float = 120.0) -> bool:
@@ -392,60 +567,26 @@ def _reopen_session(timeout_s: float = 120.0) -> bool:
     global _SESSION
     if _SESSION is not None or not available():
         return _SESSION is not None
+    state_dir = _new_state_dir()
     try:
-        proc = subprocess.Popen(
-            [str(interpreter()), str(_WORKER), "--serve"],
-            stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-            stderr=subprocess.PIPE, text=True, env=dict(os.environ))
+        with _stderr_file(state_dir) as err:
+            proc = subprocess.Popen(
+                _worker_cmd(state_dir, serve=True),
+                stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+                stderr=err, text=True, env=dict(os.environ))
         ready, _, _ = select.select([proc.stdout], [], [], timeout_s)
         line = proc.stdout.readline() if ready else ""
         if "ready" not in (line or ""):
             proc.kill()
+            _stop_private_server(state_dir)
             return False
-        _SESSION = {"proc": proc, "jobs": 0, "fell_back": 0}
+        _SESSION = {"proc": proc, "jobs": 0, "fell_back": 0,
+                    "state_dir": state_dir}
         return True
     except Exception as exc:                                  # noqa: BLE001
         logger.warning("surya: could not re-open the session (%s)", exc)
+        _stop_private_server(state_dir)
         return False
-
-
-def _stop_server_this_session_started(before_pid: str | None) -> None:
-    """Stop a `llama-server` that appeared DURING this session, and only that.
-
-    ⚠️⚠️ THIS EXISTS BECAUSE THE FIRST VERSION OF THE SESSION TRUSTED surya's
-    ATEXIT AND THAT CLAIM WAS WITHDRAWN. The merge commit said the session
-    "left no llama-server and no sentinel", on a check taken straight after
-    the run; half an hour later one was resident whose start time and pid sat
-    inside that very test's range. An atexit does not run when a process is
-    killed rather than closed, and the check was simply taken too early --
-    so the cleanup was never established, only believed.
-
-    ⚠️ IT IS NARROW ON PURPOSE. A server whose pid is the one that was already
-    there when the session opened is SOMEBODY ELSE'S and is left alone; only
-    a sentinel that appeared, or that names a different pid, is ours to stop.
-    That is the discipline CLAUDE.md states as "never blanket-kill by name"
-    and "only when you know nothing else is reading", made mechanical instead
-    of remembered.
-    """
-    try:
-        after = resident_server()
-    except Exception:                                         # noqa: BLE001
-        return
-    if after is None:
-        return
-    after_pid = str(after.get("pid"))
-    if before_pid is not None and after_pid == before_pid:
-        logger.debug("surya: leaving the pre-existing server (pid %s) alone",
-                     after_pid)
-        return
-    logger.info("surya: stopping the server this session started (pid %s)",
-                after_pid)
-    try:
-        stop_server()
-    except Exception as exc:                                  # noqa: BLE001
-        logger.warning("surya: could not stop pid %s (%s) -- it is an ORPHAN "
-                       "and the next run's precheck will refuse on it",
-                       after_pid, exc)
 
 
 def _session_dispatch(job: dict, timeout_s: float) -> dict | None:
@@ -474,8 +615,18 @@ def _session_dispatch(job: dict, timeout_s: float) -> dict | None:
         logger.warning("surya: session job failed (%s); falling back to a "
                        "one-shot spawn and closing the session", exc)
         st["fell_back"] += 1
+        global _LAST_BREAK
+        # ROADMAP 2.605: asked BEFORE the session (and its server) is closed,
+        # so a crop the guard abandoned can say whether the server was gone.
+        _LAST_BREAK = ("server unreachable"
+                       if _private_server_alive(st.get("state_dir")) is False
+                       else f"no answer in {timeout_s:.0f}s")
         _close_broken_session()
         return None
+
+
+#: Why the last session job failed (ROADMAP 2.605), for the per-crop guard.
+_LAST_BREAK = ""
 
 
 def _close_broken_session() -> None:
@@ -489,6 +640,56 @@ def _close_broken_session() -> None:
             proc.kill()
         except Exception:                                     # noqa: BLE001
             pass
+    # A killed worker's atexit never runs: stop its server ourselves.
+    _stop_private_server(st.get("state_dir"))
+
+
+def _fresh_reader() -> None:
+    """Before a second ask: throw away the worker AND its server, and start a
+    new pair (ROADMAP 2.605). With no session open the second ask is a
+    one-shot spawn, which is a fresh pair by construction."""
+    if _SESSION is None:
+        return
+    _close_broken_session()
+    if not _reopen_session():
+        logger.warning("surya: could not start a fresh worker for the second "
+                       "ask; it goes one-shot")
+
+
+def _dispatch_answered(job: dict, key: str, kind: str, *,
+                       timeout_s: float | None, keep_alive: bool | None,
+                       one_shot_fallback: bool = True) -> list[dict]:
+    """`_dispatch(job)[key]`, with every entry the reader never answered asked
+    ONCE more on a fresh worker and server (ROADMAP 2.605). An entry still
+    unanswered keeps its `unread` reason; each one is counted in
+    `_UNREAD_EVENTS`."""
+    entries = list(_dispatch(job, timeout_s=timeout_s, keep_alive=keep_alive,
+                             one_shot_fallback=one_shot_fallback
+                             ).get(key, []))
+    bad = [i for i, e in enumerate(entries) if _entry_unread(e)]
+    if not bad:
+        return entries
+    reasons = {i: _entry_unread(entries[i]) for i in bad}
+    logger.warning("surya: %d of %d %s crop(s) unread (%s); asking again on a "
+                   "fresh server", len(bad), len(entries), kind,
+                   sorted(set(reasons.values())))
+    _fresh_reader()
+    again: list[dict] = []
+    try:
+        again = list(_dispatch(dict(job, **{key: [job[key][i] for i in bad]}),
+                               timeout_s=timeout_s, keep_alive=keep_alive,
+                               one_shot_fallback=one_shot_fallback
+                               ).get(key, []))
+    except SuryaLabelError as exc:
+        logger.warning("surya: the second ask failed too (%s)", exc)
+    for n, i in enumerate(bad):
+        second = again[n] if n < len(again) else {"unread": "no second answer"}
+        why = _entry_unread(second)
+        _UNREAD_EVENTS.append({"kind": kind, "reason": reasons[i],
+                               "retried": True, "read_on_retry": why is None,
+                               **({} if why is None else {"reason_retry": why})})
+        entries[i] = second if why is None else dict(second, unread=why)
+    return entries
 
 
 def _dispatch(job: dict, *, timeout_s: float | None,
@@ -512,18 +713,24 @@ def _dispatch(job: dict, *, timeout_s: float | None,
         # is NOT re-asked from scratch (that would double the wait).
         raise SuryaLabelError(f"surya session gave no answer in {timeout}s")
 
-    python = interpreter()
     env = dict(os.environ)
-    if KEEP_ALIVE if keep_alive is None else keep_alive:
+    shared = KEEP_ALIVE if keep_alive is None else keep_alive
+    # ROADMAP 2.605: a one-shot worker owns its server too, unless keep-alive
+    # was asked for -- the one case that shares the machine-wide server on
+    # purpose (`--serve`, OMR_SURYA_KEEP_ALIVE=1).
+    state_dir = None if shared else _new_state_dir()
+    if shared:
         env["SURYA_INFERENCE_KEEP_ALIVE"] = "true"
     try:
         proc = subprocess.run(
-            [str(python), str(_WORKER)],
+            _worker_cmd(state_dir, serve=False),
             input=json.dumps(job), capture_output=True, text=True, env=env,
             timeout=timeout,
         )
     except subprocess.TimeoutExpired as exc:
         raise SuryaLabelError(f"surya timed out after {exc.timeout}s") from exc
+    finally:
+        _stop_private_server(state_dir)
     if proc.returncode != 0 and not proc.stdout.strip():
         raise SuryaLabelError(
             f"surya worker failed (exit {proc.returncode}):\n"
@@ -570,14 +777,17 @@ def read_crops_surya_full(crops: list[MarginCrop], *,
         "gutter_px": crop.gutter_px,
     } for crop in crops]}
 
-    payload: dict[str, Any] = _dispatch(job, timeout_s=timeout_s,
-                                        keep_alive=keep_alive)
+    entries = _dispatch_answered(job, "systems", "staff_label",
+                                 timeout_s=timeout_s, keep_alive=keep_alive)
 
     out: list[tuple[dict[int, str], list[dict]]] = []
-    for entry in payload.get("systems", []):
-        if entry.get("error"):
-            logger.warning("surya failed on one system: %s", entry["error"])
-            out.append(({}, []))
+    for entry in entries:
+        why = _entry_unread(entry)
+        if why:
+            # ROADMAP 2.605: never answered, even on a fresh server -- an
+            # empty dict that says so, not a margin that printed nothing.
+            logger.warning("surya: margin crop UNREAD: %s", why)
+            out.append((UnreadLabels(why), []))
             continue
         out.append(({int(k): _plain_text(v)
                      for k, v in (entry.get("labels") or {}).items()},
@@ -699,8 +909,8 @@ def read_crops_text(crops: list, *,
     if callable(max_tokens) and crop_timeout_s is None:
         job["max_tokens"] = max(int(max_tokens(c)) for c in crops)
     if crop_timeout_s is None:
-        entries = _dispatch(job, timeout_s=timeout_s,
-                            keep_alive=keep_alive).get("crops", [])
+        entries = _dispatch_answered(job, "crops", "text_crop",
+                                     timeout_s=timeout_s, keep_alive=keep_alive)
     else:
         entries = []
         had_session = _SESSION is not None
@@ -711,20 +921,46 @@ def read_crops_text(crops: list, *,
             if had_session and _SESSION is None:
                 _reopen_session()
             try:
-                got = _dispatch(one, timeout_s=crop_timeout_s,
-                                keep_alive=keep_alive,
-                                one_shot_fallback=False).get("crops", [])
+                got = _dispatch_answered(one, "crops", "text_crop",
+                                         timeout_s=crop_timeout_s,
+                                         keep_alive=keep_alive,
+                                         one_shot_fallback=False)
                 entries.append(got[0] if got else {"text": ""})
             except SuryaLabelError as exc:
-                logger.warning("surya: crop abandoned (%s)", exc)
-                entries.append({"text": "", "error": "crop wall-time guard"})
+                # ROADMAP 2.605: the guard's crop is UNREAD, with why. A dead
+                # server is asked again once on a fresh one; a live server
+                # that was merely slow is not (that would double the wait).
+                why = _LAST_BREAK or "no answer"
+                logger.warning("surya: crop abandoned (%s; %s)", exc, why)
+                entry = {"text": "", "unread": why}
+                if why == "server unreachable":
+                    if _SESSION is None:
+                        _reopen_session()
+                    try:
+                        got = _dispatch(one, timeout_s=crop_timeout_s,
+                                        keep_alive=keep_alive,
+                                        one_shot_fallback=False
+                                        ).get("crops", [])
+                        if got and not _entry_unread(got[0]):
+                            entry = got[0]
+                    except SuryaLabelError:
+                        pass
+                    _UNREAD_EVENTS.append({
+                        "kind": "text_crop", "reason": why, "retried": True,
+                        "read_on_retry": "unread" not in entry})
+                else:
+                    _UNREAD_EVENTS.append({"kind": "text_crop", "reason": why,
+                                           "retried": False,
+                                           "read_on_retry": False})
+                entries.append(entry)
 
     out = []
     n_runaway = 0
     for entry in entries:
-        if entry.get("error"):
-            logger.warning("surya failed on one crop: %s", entry["error"])
-            out.append("")
+        why = _entry_unread(entry)
+        if why:
+            logger.warning("surya: word crop UNREAD: %s", why)
+            out.append(UnreadText(why))
             continue
         text = entry.get("text") or ""
         # Refused LOUDLY and per crop, never quietly and never for the batch:
@@ -789,7 +1025,13 @@ def read_staff_labels_surya(pws: PageWithStaves, *,
                                      keep_alive=keep_alive)
 
     out: list[StaffLabel] = []
+    unread_staff: set[int] = set()
+    unread_why = ""
     for staves, (texts, between) in zip(staves_for_crop, per_crop):
+        if isinstance(texts, UnreadLabels):
+            unread_staff.update(s.staff_index for s in staves)
+            unread_why = texts.reason
+            continue
         # ROADMAP 2.95: a word printed between two braced staves that each
         # carry only a crook names both. No flag (rule 9): it only ever fills
         # a staff that read a bare crook.
@@ -809,6 +1051,8 @@ def read_staff_labels_surya(pws: PageWithStaves, *,
                 alias=hit.alias if hit else "",
                 shared_word=shared.get(staff.staff_index, ""),
             ))
+    if unread_staff:
+        raise SuryaUnread(unread_why, out, unread_staff)
     return out
 
 
