@@ -160,6 +160,10 @@ HEAD_RAW_CENTER_FLOOR = 0.2
 HEAD_RAW_RING_GAP_MIN = 0.15
 
 
+
+#: ROADMAP 2.603 r2: `page_own_hollow_heads.SOURCE` (a head found by its likeness to the page's own half-note heads), restated (no import cycle)
+_PAGE_OWN_HOLLOW_SOURCE = "page_own_hollow_head"
+
 def _raw_reads_firmly_hollow(ink_detail: Dict[str, Any]) -> bool:
     """The `ink_raw` window pair: centre not blank (>= `HEAD_RAW_CENTER_FLOOR`), at most 2.23's `HEAD_FILL_HOLLOW_CENTER_MAX`, ring above it by
     `HEAD_RAW_RING_GAP_MIN`. ROADMAP 2.88."""
@@ -2066,6 +2070,13 @@ def adjudicate_dot_role(ev: Evidence) -> Ruling:
         for r in ev.rows(q, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
             n_raw += 1
             box_row = boxes.get(r.subject.to_key())
+            if q == Q.NOTEHEAD_CLASS and box_row is not None \
+                    and (box_row.detail or {}).get("source") == _PAGE_OWN_HOLLOW_SOURCE:
+                # ROADMAP 2.603 r2: a head found by the page's own picture is a GUESS (written blue); a guess decides nothing its absence
+                # would not (rule 8). The dot's role is read as if that head were not there -- never a dot DECIDED by a guessed head and
+                # handed plain to its read stem-mate (Litolff p10 Bassoon bar 289: the found Eb3 made a stray dot "augmentation" and the
+                # read C3 beside it was written a dotted half, plain). Only with `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` on: OFF files no such head.
+                continue
             if keep_foreign and q == Q.NOTEHEAD_CLASS \
                     and _refused_as_a_notehead(ev, r.subject):
                 # a refused fragment is not a note: it is the LAST resort for
@@ -6458,7 +6469,8 @@ def _second_group_of(g, groups, second_ok):
     # (`stem_evidence`); the second is what the guard actually runs on. A bar
     # whose stems were read and whose directions all abstained is a real state
     # and the two fields are how it is told from a bar with no stems at all.
-    wants=(Q.GLYPH_BOX, Q.NOTEHEAD_CLASS, Q.REST, Q.STEM, Q.STEM_DIRECTION, Q.UNISON_VOICES, Q.HEAD_STEM, Q.GLYPH_OWNER),
+    wants=(Q.GLYPH_BOX, Q.NOTEHEAD_CLASS, Q.REST, Q.STEM, Q.STEM_DIRECTION, Q.UNISON_VOICES, Q.HEAD_STEM, Q.GLYPH_OWNER,
+           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),     # ROADMAP 2.603 r5: a refused FOUND head takes no part (only with the switch on)
     reasons=("x_clustered", "nothing_to_group"),
     mode=Mode.ADDITIVE,
     subjects_from=(Q.NOTEHEAD_CLASS, Q.REST),
@@ -6496,7 +6508,20 @@ def adjudicate_event(ev: Evidence) -> Ruling:
     """
     heads = ev.rows(Q.NOTEHEAD_CLASS, scope=Scope.SELF_AND_DESCENDANTS)
     rests = ev.rows(Q.REST, scope=Scope.SELF_AND_DESCENDANTS)
-    boxes = _box_of(ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS))
+    box_rows = ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS)
+    boxes = _box_of(box_rows)
+    # ROADMAP 2.603 r5 (Brahms p19 Bassoon bar 123: a candidate found at a quarter rest's tail, refused `claimed_by:rest`, still stood here as a
+    # head of this staff, so `Q.VOICES` kept a second voice holding only the shared rests and the read F was written in voice 2, blue, the bar
+    # red). THE RULE: a head the page's own picture found and ADJUDICATE refused is another mark's ink -- it never sounds, so it takes no part
+    # in which marks sound together; the bar's events are the ones it has with the switch off. NEVER a refused head the detector boxed (its
+    # refusal leaves it in as before), never a found head that is written. Only with `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` on: OFF finds none.
+    refused_found = set()
+    for r in box_rows:
+        if (r.detail or {}).get("source") == _PAGE_OWN_HOLLOW_SOURCE and r.subject.glyph is not None:
+            nv = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=r.subject)
+            if nv is not None and nv.outcome == "decided" and nv.value is True:
+                refused_found.add(r.subject.glyph)
+    heads = [r for r in heads if r.subject.glyph not in refused_found]
 
     head_ids = sorted({r.subject.glyph for r in heads
                        if r.subject.glyph is not None and r.subject.glyph in boxes})

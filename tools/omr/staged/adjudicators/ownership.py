@@ -3179,6 +3179,88 @@ def _page_head_groups(ev: Evidence, heads: List[Dict[str, Any]], rows: Dict[str,
 
 
 _UNREAD_MEMO: Dict[str, Any] = {"log": None, "pages": {}}
+_WITHHELD_MEMO: Dict[str, Any] = {"log": None, "pages": {}}
+#: ROADMAP 2.603: `page_own_hollow_heads.SOURCE` (a head found by its likeness to the page's own half-note heads), restated (no import cycle)
+_PAGE_OWN_HOLLOW_SOURCE = "page_own_hollow_head"
+
+
+def _found_heads_withheld_from_arcs(ev: Evidence, page: Optional[int]) -> Dict[str, Dict[str, Any]]:
+    """ROADMAP 2.603 round 3 (the rule and its never: `page_own_hollow_heads.WHY_SECOND_ARCS_AS_READ`): the notehead boxes of page `page` that a
+    FOUND head filed (source `page_own_hollow_head`, only with `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` on) and that make a SECOND -- read steps one
+    apart -- with a READ head of their own bar on the stem whose ink both heads touch (`page_own_hollow_heads.second_on_one_stem`, the cell's
+    stroke map). Each is withheld from the arc binding (its candidate ends, its columns, the heads a run dips to, the read head ink at an end),
+    so the arcs there bind as they do with the switch off. `{glyph key: {mate, stem stroke, steps}}`; empty where no head was found. The heads
+    are read once per page through the page decision's own declared reads, the stroke map at the found head (`Q.HEAD_STEM`'s glyph-scope
+    reads, round 4); memoised on the log."""
+    from ..adjudicate import Evidence as _Ev, REGISTRY
+    log = getattr(ev, "log", None)
+    if log is None:
+        return {}                      # an evidence that holds no log (a test's stand-in) has no page to read
+    if _WITHHELD_MEMO["log"] is not log:
+        _WITHHELD_MEMO["log"] = log
+        _WITHHELD_MEMO["pages"] = {}
+    if page in _WITHHELD_MEMO["pages"]:
+        return _WITHHELD_MEMO["pages"][page]
+    out: Dict[str, Dict[str, Any]] = {}
+    _WITHHELD_MEMO["pages"][page] = out
+    psub = R.Subject(Kind.PAGE, page)
+    pev = _Ev(log, psub, REGISTRY[Q.PAGE_ARC_BINDING])
+    by_cell: Dict[str, List[Any]] = {}
+    for r in pev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=psub):
+        if (r.detail or {}).get("category") == "notehead" and r.subject.cell is not None:
+            by_cell.setdefault(r.subject.at(Kind.CELL).to_key(), []).append(r)
+    from .. import page_own_hollow_heads as _POH
+    from . import rhythm as _R
+    from .stem_value import _ink_join_views
+    for ck, rows_ in by_cell.items():
+        found = [r for r in rows_ if (r.detail or {}).get("source") == _PAGE_OWN_HOLLOW_SOURCE and _head_usable(pev, r.subject.to_key())]
+        if not found:
+            continue
+        mates = [r for r in rows_ if (r.detail or {}).get("source") != _PAGE_OWN_HOLLOW_SOURCE and _head_usable(pev, r.subject.to_key())
+                 and _head_read(pev, r.subject.to_key())]
+        if not mates:
+            continue
+        views = None
+
+        def step_of(row: Any) -> Optional[int]:
+            # a found head: the place its own reader read on its ink (`page_own.step_read`); a read head: the place its own ink read
+            # (`_ink_end_step`, 2.593 r14's arc-end rule), else the binder's own step. Litolff p10 Horn bar 294: at a second the two heads'
+            # ink runs together and the ink-place reader put the found D at the read E's place; the found head's own reading is a step apart
+            own = _POH.found_head_step(row.detail)
+            if own is not None:
+                return own
+            ink_step = _ink_end_step(pev, row)
+            return ink_step if ink_step is not None else _head_step(pev, row)[0]
+        for f in found:
+            fs = step_of(f)
+            fb = _R._xywh_head(f.value)
+            if fs is None or fb is None:
+                continue
+            for m in mates:
+                ms = step_of(m)
+                mb = _R._xywh_head(m.value)
+                # round 4: a mate whose step is UNREAD may be a second -- "cannot tell" is not "not a second" (`WHY_STEM_MATE_STEP_UNREAD`)
+                if mb is None or not _POH.may_be_a_second(fs, ms):
+                    continue
+                if views is None:
+                    # ROADMAP 2.603 r4: the stroke map is read where every other reader of it reads it -- at the HEAD, through the decision that
+                    # asks which stem a head's ink touches (`Q.HEAD_STEM`, glyph scope, which declares `Q.STROKE` / `Q.STROKE_OWNER`); the cell
+                    # holding them is the head's own ancestor, so the read lines up with where the strokes are filed (never at the page)
+                    hev = _Ev(log, f.subject, REGISTRY[Q.HEAD_STEM])
+                    views = _ink_join_views(hev, R.Subject.from_key(ck))
+                if not views:
+                    break
+                why, st = _POH.arcs_withheld_why(views, fb, fs, mb, ms)
+                if st is not None:
+                    if why == _POH.WHY_STEM_MATE_STEP_UNREAD:
+                        # the mate's place is unread: withheld from the arc ends only -- no `mate`, so EXPORT joins nothing to it by beat
+                        out[f.subject.to_key()] = {"why": _POH.WHY_STEM_MATE_STEP_UNREAD, "stem_mate_step_unread": m.subject.to_key(),
+                                                   "stem_stroke": st.ordinal, "steps": [int(fs), None]}
+                        continue                   # a read mate a step away, later in the list, still makes it a second
+                    out[f.subject.to_key()] = {"why": _POH.WHY_SECOND_ARCS_AS_READ, "mate": m.subject.to_key(), "stem_stroke": st.ordinal,
+                                               "steps": [int(fs), int(ms)]}
+                    break
+    return out
 
 
 def _head_read(ev: Evidence, key: str) -> bool:
@@ -3202,6 +3284,25 @@ def _head_read(ev: Evidence, key: str) -> bool:
     return v.outcome is not Outcome.NARROWED
 
 
+def _claim_of_a_withheld_head(ev: Evidence, d: Dict[str, Any], withheld: Dict[str, Dict[str, Any]]) -> bool:
+    """ROADMAP 2.603 round 7 (round 6's leak; Litolff p10 Oboe `10/1/1/5/9`, bars 293-294; Litolff p3 Oboes bar 49): a notehead we keep out of the arc
+    reader's hands stays, for the arc reader, exactly the unread ink it was before we found it -- never a blank, never a head. A found head withheld from the
+    arcs (`_found_heads_withheld_from_arcs`) still claims its oval's page ink at GATHER (2.290's head claim, `page_head_one`, members = the found head); that
+    claim hid the ink from the "unread ink at the arc's end" guard, so the binder took the NEXT head (the stem mate: a tie, or a plain slur). True where `d`
+    is a head claim (`Q.CLAIMED_AREA` detail) every READ member of which is withheld: the guard then reads its ink as unread. The never: a claim that also
+    holds a read head the arcs may end at is that head's and stays claimed."""
+    if not withheld or d.get("owner") != "head" or not d.get("members"):
+        return False
+    read = [str(m) for m in d["members"] if _head_read(ev, str(m))]
+    return bool(read) and all(m in withheld for m in read)
+
+
+def _withheld_from_the_staff_beside(key: str, withheld: Dict[str, Dict[str, Any]]) -> bool:
+    """ROADMAP 2.603 round 7: a found head withheld from the arcs is no note of the staff beside either ("never to a note on another staff", the guard's
+    other-staff list) -- with the switch off it is not there at all, and its ink is its own staff's unread ink."""
+    return bool(withheld) and key in withheld
+
+
 def _unread_head_ink(ev: Evidence, home: Any, sp: float) -> List[Dict[str, Any]]:
     """ROADMAP 2.305 r6 (`arc_claim.unread_head_ink`): the head-shaped page ink no detector box stands on, on the staff `home` (`Q.PAGE_STROKE` rows are
     GATHER's, filed per page whatever the arc flags; `staff` = [system, staff] each stroke is read against). Read once per page through the page decision's
@@ -3220,6 +3321,7 @@ def _unread_head_ink(ev: Evidence, home: Any, sp: float) -> List[Dict[str, Any]]
             if r.value in ("blob", "vertical"):
                 strokes.append(dict(r.detail or {}, kind=r.value, id=r.id))
         boxes, head_boxes, ledger_boxes = [], [], []
+        withheld = _found_heads_withheld_from_arcs(ev, pg)
         for r in pev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=psub):
             b = (r.detail or {}).get("bbox_page_px")
             cls = r.value[0] if isinstance(r.value, (list, tuple)) and r.value else r.value
@@ -3234,6 +3336,8 @@ def _unread_head_ink(ev: Evidence, home: Any, sp: float) -> List[Dict[str, Any]]
                 # did not read its ink as a note -- that ink stays unread; a box held in doubt (narrowed) is no read note either
                 if not _head_read(pev, r.subject.to_key()):
                     continue
+                if r.subject.to_key() in withheld:
+                    continue          # ROADMAP 2.603 r3: a found head withheld from the arcs leaves its ink as it was with the switch off
                 head_boxes.append((bb, st))
             if _arc_claim.reads_ink(cls):
                 boxes.append(bb)
@@ -3243,6 +3347,8 @@ def _unread_head_ink(ev: Evidence, home: Any, sp: float) -> List[Dict[str, Any]]
             if dd.get("owner") == "head" and dd.get("members") and not any(_head_read(pev, str(m)) for m in dd["members"]):
                 # r7 (Sean's r6 tile 1): 2.290's claim on a head's ink, made for boxes ADJUDICATE then refused as notes, is no reading of a note
                 pass
+            elif _claim_of_a_withheld_head(pev, dd, withheld):
+                continue          # ROADMAP 2.603 r7: neither its strokes nor its area are claimed -- the ink stays unread, as with the switch off
             elif dd.get("page_strokes"):
                 # a page-ink claim (a rest, a head's oval, a tremolo, an accidental) and an arc's or hairpin's traced ink (`page_strokes` on its ink claim)
                 claimed.update(int(o[0] if isinstance(o, (list, tuple)) else o) for o in dd["page_strokes"])
@@ -3354,6 +3460,7 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
     rows: Dict[str, Any] = {}
     heads: List[Dict[str, Any]] = []
     stems: List[Tuple[float, float, float, float]] = []
+    withheld = _found_heads_withheld_from_arcs(ev, staff.page)          # ROADMAP 2.603 r3: a found head a second from its read stem mate is no arc end
     for row in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=staff):
         cat = (row.detail or {}).get("category")
         if cat == "stem":
@@ -3362,6 +3469,8 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
                 stems.append(tuple(float(v) for v in sb))
             continue
         if cat != "notehead":
+            continue
+        if withheld and row.subject.to_key() in withheld:
             continue
         b = row.detail.get("bbox_page_px")
         if not b or len(b) != 4:
@@ -3464,6 +3573,8 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
                 nbx = row.detail.get("bbox_page_px")
                 if not nbx or len(nbx) != 4 or not _head_usable(ev, row.subject.to_key()):
                     continue
+                if _withheld_from_the_staff_beside(row.subject.to_key(), withheld):
+                    continue          # ROADMAP 2.603 r7: as with the switch off
                 nov = ev.verdict(Q.GLYPH_OWNER, subject=row.subject)
                 if nov is not None and nov.value == home:
                     continue          # a box of the neighbour's cell that ADJUDICATE gave to THIS staff is this staff's note
@@ -3738,6 +3849,14 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
             for k_ in ("kind", "rule", "why", "accidental", "start_alteration", "stop_alteration"):
                 b.pop(k_, None)
             b.update(relation=follows_guess, relation_source="head_place_guessed", why="step_" + follows_guess)
+    if (b.get("kind") in ("tie", "slur") and not b.get("kind_follows_guessed_head") and contested is None
+            and any((getattr(rows[k_], "detail", None) or {}).get("source") == _PAGE_OWN_HOLLOW_SOURCE for k_ in (lk, rk))):
+        # ROADMAP 2.603 r3 (Litolff p6 Bassoon bar 168: the found A-flat's tie to bar 169 was written plain between two blue notes): an arc at a
+        # head the page's own picture found is a guess that follows a guess -- the head's existence is one -- so it is written blue with the other
+        # kind its candidate, by the 2.593 r7 carrier (`kind_follows_guessed_head`); never plain. Only with `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` on
+        # (no head is found with it off).
+        b["kind_follows_guessed_head"] = {"chosen": b["kind"], "candidates": [b["kind"], "slur" if b["kind"] == "tie" else "tie"],
+                                          "why": "an_arc_at_a_head_the_page_found"}
     return b
 
 
@@ -7278,9 +7397,11 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
     no_ink: List[Tuple[Any, Dict[str, Any]]] = []
     # ROADMAP 2.305 r2: the page's notehead boxes not refused as heads -- where one traced run dips to a head between its ends, it is two arcs meeting there
     head_boxes = []
+    withheld = _found_heads_withheld_from_arcs(ev, page.page)          # ROADMAP 2.603 r3 (`page_own_hollow_heads.WHY_SECOND_ARCS_AS_READ`)
     for hrow in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=page):
         hb = (hrow.detail or {}).get("bbox_page_px")
-        if (hrow.detail or {}).get("category") == "notehead" and hb and len(hb) == 4 and _head_usable(ev, hrow.subject.to_key()):
+        if (hrow.detail or {}).get("category") == "notehead" and hb and len(hb) == 4 and _head_usable(ev, hrow.subject.to_key()) \
+                and hrow.subject.to_key() not in withheld:
             head_boxes.append([float(v) for v in hb])
     for r in rows:
         dt0 = dict(r.detail or {})
@@ -7482,6 +7603,11 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
     if not any(e["witnesses"] or e.get("unwitnessed") for e in out):
         return Ruling.abstain("no_witnessed_run", runs=out)
     value = {"runs": len(out), "written": n_w, "abstained": n_a, "not_witnessed": len(out) - n_w - n_a}
+    det: Dict[str, Any] = {"runs": out}
+    if withheld:
+        det["found_heads_withheld"] = {"why": "a_found_head_a_second_from_its_stem_mate_arcs_left_as_read", "count": len(withheld),
+                                       "by_reason": dict(Counter(str(v.get("why")) for v in withheld.values())),     # round 4
+                                       "heads": {k: dict(v) for k, v in sorted(withheld.items())}}
     if n_w:
-        return Ruling(value=value, reason="bound", used=tuple(dict.fromkeys(used)), detail={"runs": out})
-    return Ruling(value=value, reason="none_bound", used=tuple(dict.fromkeys(used)), detail={"runs": out})
+        return Ruling(value=value, reason="bound", used=tuple(dict.fromkeys(used)), detail=det)
+    return Ruling(value=value, reason="none_bound", used=tuple(dict.fromkeys(used)), detail=det)
