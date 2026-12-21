@@ -799,3 +799,28 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
 - Not verified: the pocket read used the master cell map, the full-size read cut its own cells (some of the difference may be
   the cells); p4's "Bassi" staff filed under Contrabass on the full-size read; no tiles to Sean. The plate still moves (his
   decision; fewer guesses, ink that separates), but nothing is promised from the move itself.
+
+## Probe AL (2026-12-20 evening; Opus, read-only, fourteen minutes; the probe's labels by script over Probe AF's 431 twins, places carried with `plate_map`; the pocket record is the lean one, so value and tie stages are coarse; `probe-AL/` in the manager's scratchpad, `labels_g.json`, four sheets): where the two reads of the same engraving part
+- CAUSE: THE SCAN'S SIZE NEVER REACHES THE DETECTOR. Every cell is resized so the detector sees about 16 px to a staff space
+  (`yolo_detector.imgsz_for_cell`, `TARGET_STAFF_SPACE_PX = 16`): measured 16.0 px on the moved cells of BOTH scans, from page
+  staff spaces of 15.8 and 30.8 px. What differs is the detail the picture carried into that resize, and the readers that work
+  on the page's own pixels afterwards. PROCESS LESSON: when the same ink is read two ways, look at the boundaries the readers
+  decide on, not at the scale.
+- The bar cuts are not it: 31 of the 431 twins sit in a bar cut differently on the two reads (6% of all paired items do).
+- Groups by the first stage where the twins part (lost on pocket -> right on full size / right on pocket -> lost on full size):
+  a hollow head with no detector box or a weak one, then refused or guessed at the stem-end check 25 / 7 (hollow heads are 23%
+  of his heads and 46% of the twins; pocket detector confidence on them median 0.38 against 0.48); a head on ledger lines, the
+  ledger reader one step out or abstaining on one scan only 15 / 17; a filled head's value, a beam or dot counted on one scan
+  only 17 / 15; dynamics, words, staccatos 20 / 13; ties 15 / 12; A HOLLOW HEAD MOVED A STEP ON THE FULL-SIZE SCAN ONLY 0 / 16
+  with 10 knock-ons; a printed sign lost on the pocket scan only 11 / 0; a filled head or rest with no box 9 / 2; every reading
+  agrees and the file differs (not traced past ADJUDICATE) 21 / 16.
+- THE LEAD (not yet a lane): on the full-size scan 94% of hollow-head hole readings land 0.3-0.5 of a step BETWEEN two staff
+  steps, against 57% on the pocket scan -- a place measure that does not follow the scan's size. The probe lists a dozen cut-offs
+  stated in PIXELS (`head_place_ink.CLAIM_WALL_PX`, `page_owner.NOT_LEDGER_ROW_SLACK_PX`, `page_ledger.RULE_TOUCH_PX`,
+  `page_arcs.LEDGER_THIN_PX`, `ownership.TIE_FLANK_MIN_DY_PX = 30`, `accidental_shape.MIN_SIDE_PX`,
+  `ink_owner.STEM_ON_HEAD_SLACK_PX`, `gather.SHAPE_MIN_INK_PX`, `claim_order.SPLIT_PIECE_MIN_PX`, `ink_attachment.LINE_FLANK_PX`,
+  `measure_extractor.BARLINE_MIN_DISTANCE_PX`, `SPAN_TOUCH_TOLERANCE_PX`), the frame each is measured in unchecked. A cut-off in
+  page pixels is a rule sized for one scan (CLAUDE.md section 4; Sean 2026-12-16: rules sized from the page's own ink). Probe AM
+  checks each one's frame and dry-runs the hole reading on the full-size ink.
+- LOST ON BOTH SCANS, the same first fact on both (true reader gaps, 90 of 120): a tie left unpaired 38 (8 at a system's edge),
+  a pitch decided wrong for the same reason 20, no box on either 13, a clef change never read 6, a value 6, other 7.
