@@ -124,3 +124,20 @@ its scripts are in the manager's scratchpad `study-curve/`. The gate's three lin
 - Fast tier 14,179 passed ON and unset; old record identical. LANDING READ QUEUED against the shared reading of main e56c4c8ce
   (`scratchpad/l2603r4/land.sh`; waits for the baseline, then the heavy lock). Open for the landing: Bassoon 168's A flat (a
   real head, his tile 10, scored wrong at its beat in blue; the bar's sharp is boxed as two black heads -- ledger).
+
+## The landing read of round 4 (2026-12-20, 14:05-17:12; `scratchpad/l2603r4/read`; switch ON from GATHER on the frozen sample against the shared reading of main e56c4c8ce; 11,216 s; no word-reader stall in its log; both check pages IDENTICAL): clean on his answers, NOT LANDED -- two side effects on a Brahms page he has not answered
+- `lane_report`'s numbers. Litolff (pocket): notes +35 -2, ties +42, slurs +10 -16, red bars 82 -> 79; judged right -> wrong 0;
+  his bars (pp 2, 4, 6, 8, 9, 10): pitch unwritten -> right 24, value unwritten -> right 28, ties wrong -> right 11 and unwritten
+  -> right 7, slurs wrong -> right 4, a slash 1; right -> wrong 1 (Bassoon 168's real head half a beat late, blue -- accepted by
+  Sean, *"Land it"*); unwritten -> wrong 8, all blue (4 pitches, 4 ties). Brahms: notes +5 (dotted halves, blue), red bars
+  69 -> 69, his p4 unchanged. Companion pages (Litolff p3, Brahms p1) still to run.
+- THE MANAGER'S LOOK at the Brahms changes no answer covers (crops by a helper, `scratchpad/l2603r4-look/`; a manager's look is
+  not the print): p8 `8/0/8/7` is a GAIN (OFF had invented a staccato quarter from a tremolo stroke; ON writes the printed dotted
+  half with its flat and tremolo, blue); p8 `8/1/0/11` adds the chord's second hollow head, blue. But on p19, where no head is
+  found: `19/0/13/4` LOSES A PRINTED FLAT and writes D natural PLAIN where OFF had D-flat (blue), and `19/0/4/9` turns a plain bar
+  blue and moves its note to a second voice. A wrong note written unmarked is what he cannot fix; one in eight sample pages is
+  several in a movement.
+- So "otherwise clean" does not hold and his "Land it" is not used. ROUND 5 (fresh Opus): the cause of both, how often it
+  happens in the read's own files, the fix at the cause, proof by re-adjudicating the read's saved ON gathers (no new read).
+- LESSON (manager): a landing read's "not judged" list is opened on the plate the lane said little about, before the truth
+  numbers are believed; the landing check only sees his answered pages.
