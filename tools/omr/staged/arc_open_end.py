@@ -39,6 +39,14 @@ THE RULE, as a musician says it (the numbers stand beside it, never in it; each 
     different pitches -- the KIND is the binder's existing rule, untouched here.
   * An end bound by the carried curve is GUESSED (blue, its candidates carried, "slur end: its curve carried on"); just past its note, GUESSED ("slur
     end: its tip just past this note"); on its note, READ.
+  * ROUND 5 (three nevers the rule already had, now built; each from a real end that went wrong): THE CARRIED CURVE NAMES A NOTE, NEVER WHICH HEAD OF A
+    CHORD -- the head is the arc's kind (one pitch: a tie; two: a slur), and a guess never chooses it (full-size Litolff p3 Clarinet 84: the upper tie of
+    a two-head chord, the detector's boxes called slurs, its curve carried into the LOWER head, written as a slur that replaced his tie); THE CARRIED
+    CURVE NEVER ANSWERS THE BINDER'S "A HEAD NOBODY READ STANDS AT THIS END" (rule 8; pocket Litolff p6 Horn 168: the curve dived past the unread upper C
+    to the lower one); THE READER FINISHES AN ARC THE BINDER BEGAN -- a run neither of whose ends the binder bound (nor the system's edge) is not asked
+    (Breitkopf p1 Violin 16: a beam's ink). Not mended: a tip that stands UNDER its note's own ink but short of its box's middle is not "just past" it
+    (full-size p8 Oboe 268, blue): finding that note by its ink's inner edge instead breaks three judged ends (Breitkopf p1 Violin 8, Flute 12's tie,
+    pocket Violin 104) -- the box's middle there is the known cost, left to the loss ledger.
 
 INK OR BOX, per value: the tip -- ink (the run's own points walked on the page raster); the slur's own ink -- ink (the map's strokes under its points, and
 their connected pieces); what is at the tip / straight over or under it / met by the curve -- ink (the page stroke map's own pixels,

@@ -355,3 +355,75 @@ def test_flute_12_the_detector_called_its_tie_a_slur_and_the_end_stays_open_on_i
     got, r, _p, _k, m = _r4("flute12tie")
     assert not _witnesses_a_tie(_Ev(m), {"witnesses": sorted(m["witness_class"])})
     assert got is None and r.get("refused") == A.OTHER_INK
+
+
+# ── round 5: three guards, each from a REAL end that went wrong at full size or on his nine pages (the page arc as GATHER filed it, the page stroke map's
+#    strokes and heads around it, and the binder's own two ends for that run as the ON re-adjudication found them: `benchmarks/.../r5/fix.py`) ──
+
+def _r5(name):
+    m = json.loads((FIX / "arc_open_end_r5_2_608.json").read_text())[name]
+    notes = A.notes_of_page({int(k): v for k, v in m["strokes"].items()}, m["heads"])
+    t = m["tip_ends"]
+    wit = A.witness_of_run({"left": m["tip_ink"]["left"], "right": m["tip_ink"]["right"], "own": m["tip_ink"].get("own") or []}, notes,
+                           {"left": t[0], "right": t[1]}, m["sp"])
+    home = sorted({k for h in m["heads"] for k in h["members"] if k.startswith(m["home"])})
+    heads = [{"key": k} for k in home]
+    b = {s_: dict(m["binder"][s_]) for s_ in ("left", "right")}
+    out = A.fill_open_ends(b, {"open_ends": wit}, heads, None)
+    return out, wit, m
+
+
+def test_clarinet_84_the_carried_curve_names_no_head_of_a_chord():
+    """Full-size Litolff p3 Clarinet 84-85 (his answer: D5+F5 half notes, BOTH tied). The run is the UPPER tie's own ink (the detector called its boxes
+    slurs; the box path's tie pair wrote his F5 tie with the switch OFF). The binder left its left end open (two heads of one chord equally near); the
+    curve carried on from the tip met the LOWER head (D5) first, the run was written D5 -> F5 as a slur, and EXPORT (one mark, one arc) replaced his
+    F5 tie with it. The curve names the note -- a chord -- never which of its heads: open."""
+    out, wit, m = _r5("clarinet84tie")
+    assert out["left"].get("head") is None and out["left"].get("open_end_refused") == A.CHORD_HEAD_UNREAD
+    assert m["on_written"][:2] == ["written", "slur"]           # what round 4 wrote there
+
+
+def test_clarinet_84_without_the_chord_guard_binds_the_lower_head(monkeypatch):
+    """The control can fail: without the guard the carried curve binds the chord's lower head (glyph/3/0/2/1/15, D5) -- the slur that cost his tie."""
+    monkeypatch.setattr(A, "CARRY_NAMES_NO_CHORD_HEAD", False)
+    out, _w, _m = _r5("clarinet84tie")
+    assert out["left"].get("head") == "glyph/3/0/2/1/15" and out["left"].get("open_end") == A.BY_CARRY
+
+
+def test_horn_168_the_carried_curve_never_answers_a_head_nobody_read():
+    """Pocket Litolff p6 Horn 168-169 (his answer: C4+C5 half notes tied; our read has no upper C in 169). The binder refused the right end: head-shaped
+    ink nobody read stands at it (the unread C5). The carried curve dived past it to the C4 below -- a slur he never printed. A guess never turns the
+    binder's "cannot tell" into an answer (rule 8): open."""
+    out, _w, m = _r5("horn168")
+    assert m["binder"]["right"]["unbound"] == A.UNREAD_INK_AT_END
+    assert out["right"].get("head") is None and out["right"].get("open_end_refused") == A.UNREAD_HEAD_AT_END
+
+
+def test_horn_168_without_the_guard_binds_the_lower_c(monkeypatch):
+    monkeypatch.setattr(A, "CARRY_NEVER_PAST_UNREAD_HEAD", False)
+    out, _w, _m = _r5("horn168")
+    assert out["right"].get("head") == "glyph/6/1/4/11/0" and out["right"].get("open_end") == A.BY_CARRY
+
+
+def test_violin_16_a_run_neither_of_whose_ends_the_binder_bound_is_not_this_readers():
+    """Breitkopf p1 Violin 16: the run is a beam's ink (the detector boxed it a beam three times, no arc box), both its ends left open by the binder;
+    round 4 bound both by the tip just past a note and wrote a slur he never printed. The reader finishes an arc the binder began: open."""
+    out, _w, m = _r5("violin16beam")
+    assert m["witness_class"] == {}
+    assert all(out[s_].get("head") is None for s_ in ("left", "right"))
+    assert out["left"].get("open_end_refused") == A.NO_END_BOUND
+
+
+def test_violin_16_without_the_guard_both_ends_are_bound(monkeypatch):
+    monkeypatch.setattr(A, "NEEDS_ONE_BOUND_END", False)
+    out, _w, _m = _r5("violin16beam")
+    assert all(out[s_].get("head") for s_ in ("left", "right"))
+
+
+def test_oboe_268_known_cost_the_tip_under_its_note_left_of_its_box_middle():
+    """Full-size Litolff p8 Oboe 268 (his answer: the slur from the F, beat 2, to the end of the bar). KNOWN COST, not mended: the tip stands under the
+    F's own ink but left of its box's middle, so "the note just passed" does not see it and the carried curve takes the G before it (blue). Finding the
+    passed note by its ink's inner edge reads it right -- and breaks three judged ends (Breitkopf p1 Violin 8, Flute 12's tie, pocket Violin 104), so
+    it is not this round's. Pinned so a change here is seen."""
+    out, _w, _m = _r5("oboe268")
+    assert out["left"].get("head") == "glyph/8/1/1/6/1" and out["left"].get("open_end") == A.BY_CARRY
