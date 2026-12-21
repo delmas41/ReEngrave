@@ -164,3 +164,20 @@ its scripts are in the manager's scratchpad `study-curve/`. The gate's three lin
   a marked bar (right->wrong 1, marked).
 - NOT YET PROVEN: fault A in the written file -- the cut-down flat is saved inside the ON gather, so bar 118 needs a fresh read
   of Brahms p19 (round 6). Brahms 25/0/7/1 (an "unread note" word lost beside a found head on the staff below) unexplained.
+
+## Round 6 (2026-12-20 evening; Opus; no code change, lane-2.603 still 4408902d0; one fresh read of Brahms p19 with p0 as context, switch ON then OFF, master cell map; files in the manager's scratchpad `l2603r6/`; the manager diffed the two written files): the page-19 proof passes; one more leak found at arcs
+- PAGE 19: P14 bar 118 carries its printed flat again -- D-flat 3 dotted quarter, flat printed, blue, equal to OFF (the landing
+  read's ON had D3, no accidental, plain). P5 bar 123 equal to OFF. The fresh ON file equals the fresh OFF file in every mark
+  of page 19 (one trace line differs in a witness box's coordinates); OFF equals the landing read's OFF. No stall lines; staff
+  names unchanged.
+- Brahms `25/0/7/1` is CORRECT: the OFF "unread note" was a detector box on the tremolo stroke of the cello's C3 dotted half
+  (bar 135), filed under the staff above. ON finds the half note, its tremolo claims the stroke, the false mark goes.
+- A THIRD FACE OF ROUND 5'S CAUSE (ours, at ADJUDICATE): round 3 withholds a found head that sits a second from its stem mate
+  from the tie and slur binder, but `ownership._unread_head_ink` still lets the withheld head's box hide its ink from the
+  "unread ink at the arc's end" guard. The binder then takes the next head: Litolff p3 Oboes bar 49, the G5's tie is written
+  as a PLAIN SLUR on the F5's duplicate box; p10 Oboe, two arcs written as ties on the stem mate. (p10 Horn 292 / 294 is the
+  binder's own limit, unread in both reads.) Counted: arcs ending at a found head that IS offered to the binder have their
+  kind read 27 of 28 times, against 588 of 743 at boxed hollow heads; 8 found heads are withheld, at 3 the arc moves.
+- LESSON: a candidate withheld from a reader is withheld from every list that reader checks -- its heads AND its ink guards.
+- NOT LANDED: a plain slur where the print has a tie is "unwritten -> wrong, written plain". Round 7 builds the one change
+  (a withheld found head leaves the guard's boxes too) and proves it on the saved gathers and a fresh read of Litolff p3.
