@@ -38,6 +38,7 @@ from . import box_kind as _box_kind
 from . import accidental_shape as _acc_shape
 from . import accidental_family as _acc_family
 from .. import natural_candidate as _natural_candidate
+from .page_own_hollow_heads import is_found as _POH_found
 from .geometry import standard_head_box as _standard_head_box_general
 from .geometry import (STANDARD_HEAD_WIDTH_SPACES,
                        STANDARD_HEAD_HEIGHT_SPACES, is_regular_notehead)
@@ -2027,6 +2028,7 @@ def gather_page_own_hollow_heads(log: Log, cells: Sequence[Any], local: Dict[int
                                  x_canonical=int(round((bx0 - bb[0]) * up)), y_canonical=int(round((by0 - bb[1]) * up)),
                                  width_canonical=int(round((bx1 - bx0) * up)), height_canonical=int(round((by1 - by0) * up)),
                                  confidence=SEH.FLOOR)
+            POH.mark_found(nd)           # round 5: the readers after it know a found head from a read one (it takes no other mark's ink)
             g = R.glyph(p, kk[0], kk[1], c.measure_index, len(lst))
             frame = frame_cell(c.measure_index)
             page_box = _page_box(c, nd)
@@ -9319,6 +9321,15 @@ def gather_accidental_family(cells: Sequence[Any], local: Dict[int, Tuple[int, i
                                                   and m.y_canonical <= h.y_canonical + h.height_canonical / 2.0 <= m.y_canonical + m.height_canonical for m in meters)]
         blocked = set()
         for h in heads:
+            if _POH_found(h):
+                # ROADMAP 2.603 r5 (Brahms p19 bar 118, the flat before the low D: a candidate found at the flat's bowl blocked the bowl's strokes,
+                # the flat's extent shrank to its upright, its type went unclear and its owner abstained -- the flat was lost and the D written
+                # plain). A head the page's own picture found is a candidate, not a read mark: it never takes a stroke from an accidental's
+                # own ink. ADJUDICATE meets it on the accidental's claim and refuses it there. NEVER the cut: the stroke map still parts a
+                # found head's ink from an accidental's at the boundary of their two boxes (`_split_touch_boxes`), as for any head -- each keeps
+                # its own ink (Litolff p11 bar 210: the natural before two found half notes reads natural only with that cut; taking the cut
+                # away too lost it in the dry run). Only with `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` on (OFF finds no head).
+                continue
             for i, sh in SM.strokes_in_box(res, (h.x_canonical, h.y_canonical, h.x_canonical + h.width_canonical, h.y_canonical + h.height_canonical)):
                 if sh >= SM.COVER_SHARE_MIN:
                     blocked.add(i)

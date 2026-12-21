@@ -140,6 +140,21 @@ def enabled() -> bool:
     return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
+#: ROUND 5: the attribute a found head's detection carries in GATHER (`mark_found`), so a later per-box reader tells it from a read head
+FOUND_ATTR = "page_own_hollow_found"
+
+
+def mark_found(d: Any) -> None:
+    """ROUND 5: mark a detection as a head this module found (a candidate the ink alone read, not a read mark)."""
+    setattr(d, FOUND_ATTR, True)
+
+
+def is_found(d: Any) -> bool:
+    """ROUND 5 (Brahms p19 bar 118: a candidate at a flat's bowl took the bowl from the flat). A found head is a CANDIDATE: it never takes,
+    hides or marks ink another reader owns -- only a mark already read keeps its ink. True only for a detection `mark_found` marked."""
+    return bool(getattr(d, FOUND_ATTR, False))
+
+
 def is_hollow_class(name: str) -> bool:
     n = str(name)
     return n.startswith("noteheadHalf") and not n.endswith("Small")
