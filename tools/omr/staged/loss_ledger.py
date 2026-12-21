@@ -63,7 +63,7 @@ DERIVED_CHECK = True
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 BASELINES = pathlib.Path("/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/sample-baselines")
-PUBLISHER = {"litolff": "Litolff", "brahms": "Breitkopf"}
+PUBLISHER = {"litolff": "Litolff", "brahms": "Breitkopf", "litolff-fullsize": "Litolff (full size)"}
 VERDICT_QUANTITIES = ("duration", "notehead_is_not_a_notehead", "unboxed_ink_is_a_rest", "notehead_is_an_eighth_rest", "arc_kind")
 
 # ───────────────────────────── the stage vocabulary ─────────────────────────────
