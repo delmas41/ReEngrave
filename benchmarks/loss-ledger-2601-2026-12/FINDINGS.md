@@ -778,3 +778,24 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
 - Probe AJ's 7 unsettled ends: our arc matched to the wrong one of his 3, ours 3, and ONE FOR THE TRUTH SESSION -- Brahms p1
   Violin I bar 8: his slur starts at beat 0.25, the print looks like the first sixteenth (nothing edited).
 - Not verified: every "right" is by the probe's own matching of our arcs to his; the inventions judged by eye; a third publisher.
+
+## Probe AF (2026-12-20, 15:00-18:10 with a pause; Opus, read-only; one gather of the FULL-SIZE Litolff `imslp575951` pdf pages 0-3 through INFER, no stalls; scored by its own scorer by staff name and bar number -- a control: on the pocket file it equals `bar_truth score` on every kind it scores, pp 2-4; `probe-AF/` in the manager's scratchpad, `bothways.txt`, `full.musicxml`, `full.record.json`): the same engraving read from the larger scan. THE SCAN'S SIZE IS NOT THE WALL
+- Same plates (staff space 15.9 px pocket, 30.6 px full size; full-size pdf pages 1, 2, 3 = his pages 2, 3, 4, bars 17-112). His
+  4,374 items on those pages: pocket 3,953 right, full size 4,030 right (+2%). THE MOVES GO BOTH WAYS: 254 pocket-lost are right
+  on the full-size read, and 177 pocket-right are LOST on it.
+- By kind (his / pocket right / full right / lost->right / right->lost): plain heads 1,129 / 1,036 / 1,053 / 58 / 41; printed
+  signs 142 / 118 / 127 / 18 / 9; heads on ledger lines 362 / 322 / 321 / 29 / 30; note values 1,633 / 1,548 / 1,583 / 73 / 38;
+  rests 551 / 536 / 541 / 11 / 6; ties 231 / 152 / 142 / 29 / 39; slashes 32 / 18 / 29 / 12 / 1; other marks 294 / 223 / 234 /
+  24 / 13. Fewer blue guesses on the full-size read (plain heads right-and-blue 97 against 167), but MORE wrong notes written
+  unmarked (plain heads 17 against 15, signs 7 against 11, ledger heads 12 against 5) and more notes where he has none (32
+  against 22).
+- On the crops (the probe's look, 14 cases): on the larger scan stacked ledger lines and flats stand apart where the pocket scan
+  fills them into one blob; naturals that touch their head touch on both; and several marks clean on both are read right on one
+  scan and wrong on the other.
+- WHAT IT SAYS (OURS): Probes AA, AD and AE ended "the pocket scan cannot show it", and the manager told Sean the pocket size was
+  the wall. It is not: with twice the pixels the same reader gains a net 77 of 4,374. A mark read right at one size and wrong at
+  the other, from the same engraving, is a READER that depends on scale or on chance -- 431 such marks on three pages, each with
+  its twin, is the cleanest set of cases we have had (Probe AL sorts them by the stage and fact where the two reads part).
+- Not verified: the pocket read used the master cell map, the full-size read cut its own cells (some of the difference may be
+  the cells); p4's "Bassi" staff filed under Contrabass on the full-size read; no tiles to Sean. The plate still moves (his
+  decision; fewer guesses, ink that separates), but nothing is promised from the move itself.
