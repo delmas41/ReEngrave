@@ -141,3 +141,26 @@ its scripts are in the manager's scratchpad `study-curve/`. The gate's three lin
   happens in the read's own files, the fix at the cause, proof by re-adjudicating the read's saved ON gathers (no new read).
 - LESSON (manager): a landing read's "not judged" list is opened on the plate the lane said little about, before the truth
   numbers are believed; the landing check only sees his answered pages.
+
+## Round 5 (2026-12-20 evening; Opus; `origin/lane-2.603` 4408902d0; no new gather -- the landing read's saved ON gathers re-adjudicated on the fixed and the unfixed tree; the manager re-scored the fixed files and diffed them bar by bar): a refused candidate still acted as a head in two readers
+- CAUSE of the two Brahms p19 side effects, both this lane's code. (A, STAGED GATHER) a candidate was found on the bowl of a
+  printed flat (bar 118); the accidental reader kept the bowl's ink away from the flat, the flat shrank to its upright and moved
+  two steps, nothing owned it and the D was written plain -- the candidate's refusal came later. (B, STAGED ADJUDICATE) a
+  candidate at a quarter rest's tail (bar 123) was refused but still counted among the bar's notes: a second voice of rests, F4
+  in voice 2, the bar not adding up, blue. PROCESS LESSON: a reader that counts heads by box or class instead of by verdict
+  sees a refused candidate as a head; every reader of heads is checked for it when a new kind of candidate is added.
+- FIX: `gather.gather_accidental_family` no longer lets a found head block an accidental's strokes
+  (`page_own_hollow_heads.mark_found`); `rhythm.adjudicate_event` leaves a refused found head out of the bar's notes. The
+  stroke-map cut at a found head's box STAYS (a dry run over every found-head cell: dropping it loses a natural at Litolff p11
+  bar 210). Controls on the real pixels and record rows (`test_found_head_takes_no_ink_2603r5.py`, 7, each fails with its fix
+  out). Fast tier 14,186 passed with the switch ON and unset; check 246.
+- PROOF (manager's own diff and score): the fixed replay differs from the landing read's ON file in ONE bar on Brahms (P5 bar
+  123, now equal to OFF) and in none on Litolff; his bars exactly as in the landing read (Litolff pitch unwritten->right 24,
+  values 28, ties wrong->right 11 and unwritten->right 7, slurs wrong->right 4; unwritten->wrong 8, seven blue and one in a
+  marked bar; right->wrong 1 blue, Bassoon 168; Brahms p4 zeros).
+- THE COMPANION PAGES of the round-4 read (manager's score, against the shared companion; 0 stall lines): Brahms p1 nothing
+  moved; Litolff p3 pitch and value unwritten->right 3 each, a tie wrong->right 1 (blue), and Oboes bar 49: the G5's tie is
+  now drawn as an arc marked "tie or slur unread" and counted not tied (blue) -- the scorer counts the arc as an extra slur in
+  a marked bar (right->wrong 1, marked).
+- NOT YET PROVEN: fault A in the written file -- the cut-down flat is saved inside the ON gather, so bar 118 needs a fresh read
+  of Brahms p19 (round 6). Brahms 25/0/7/1 (an "unread note" word lost beside a found head on the staff below) unexplained.
