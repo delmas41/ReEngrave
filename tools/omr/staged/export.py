@@ -719,6 +719,24 @@ def _arc_follows_guess_index(rec: "Record") -> Dict[str, List[Dict[str, Any]]]:
                         "word": _hpi.ARC_FOLLOWS_GUESS_WORD, "run": str(r_.get("row")),
                         "candidates": [{"value": k, "support": 1.0} for k in fg.get("candidates") or ()],
                         "chosen": {"value": fg.get("chosen")}})
+    from . import arc_open_end as _aoe
+    if _aoe.enabled():
+        # ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default OFF): a WRITTEN run an end of which only the carried curve bound is GUESSED -- its two
+        # notes carry the guess (the note the curve met, or the end left open as before) and the arc's own element is drawn blue, by 2.593's marking
+        for v in rec.verdicts_of(Q.PAGE_ARC_BINDING):
+            if rec.verdict(Q.PAGE_ARC_BINDING, v["subject"]) is not v:
+                continue
+            for r_ in (v.get("detail") or {}).get("runs") or ():
+                og = r_.get("open_end_guessed")
+                if not og or r_.get("status") != _page_arc_bind.WRITTEN or not r_.get("start") or not r_.get("stop"):
+                    continue
+                for role in ("start", "stop"):
+                    idx.setdefault(str(r_[role]), []).append({
+                        "stage": "ADJUDICATE", "rule": _aoe.GUESS_RULE, "quantity": Q.ARC_KIND, "role": role, "word": _aoe.GUESS_WORD,
+                        "run": str(r_.get("row")), "ends": list(og.get("sides") or ()),
+                        "candidates": [{"value": k, "support": 1.0} for k in og.get("candidates") or ()],
+                        "chosen": {"value": r_.get("kind")}})
+    if idx:
         # r8: an end named by one box of a head several boxes read (`Q.MARK_GROUP`) is written on whichever of them reached the file -- the
         # arc already moves there (`export_unison.written_member`); its guess goes with it (Litolff p3 Horns bar 73: the runs name 8/5, the
         # file writes 8/4, and the slurs there were left plain)
@@ -793,6 +811,25 @@ def arc_guess_starts(guess: Optional[Dict[str, Any]]) -> bool:
         if g.get("quantity") == Q.ARC_KIND and any(a.get("role") == "start" for a in (g.get("arcs") or [g])):
             return True
     return False
+
+
+def arc_guess_start_words(guesses: Iterable[Optional[Dict[str, Any]]]) -> List[str]:
+    """The blue reason words of the arcs that START on these notes and whose ends are guessed, once each, in order: 2.593's `tie or slur: follows a
+    guessed note`, and ROADMAP 2.608's `arc_open_end.GUESS_WORD` (an end only its carried curve bound). A guess with no word of its own is 2.593's."""
+    from . import head_place_ink as _hpi_w
+    out: List[str] = []
+    for guess in guesses:
+        if not guess:
+            continue
+        for g in [guess] + [x for x in (guess.get("also") or ()) if isinstance(x, dict)]:
+            if g.get("quantity") != Q.ARC_KIND:
+                continue
+            arcs = g.get("arcs") or [g]
+            if any(a.get("role") == "start" for a in arcs):
+                w = str(g.get("word") or _hpi_w.ARC_FOLLOWS_GUESS_WORD)
+                if w not in out:
+                    out.append(w)
+    return out
 
 
 UNREAD_CARRY_INFER_DECIDER = "infer:carry_clef_past_unread_mark"
@@ -11333,8 +11370,10 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
                 counters["open_arcs_marked"] += 1
         if any(arc_guess_starts(h.get("guess")) for h in heads):
             # ROADMAP 2.593 r7 (`OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`): an arc whose kind follows a guessed note -- blue words at its first note, once
-            out.append(_blue_word_xml(_hpi_words.ARC_FOLLOWS_GUESS_WORD))
-            counters["arcs_following_a_guessed_note"] += 1
+            # (ROADMAP 2.608: an arc whose end only its carried curve bound has its own words, `arc_open_end.GUESS_WORD`)
+            for _w in arc_guess_start_words(h.get("guess") for h in heads):
+                out.append(_blue_word_xml(_w))
+                counters["arcs_following_a_guessed_note" if _w == _hpi_words.ARC_FOLLOWS_GUESS_WORD else "arcs_end_by_carried_curve"] += 1
         for n, head in enumerate(heads):
             # ⚠️ LOWEST NOTE FIRST — `group_chords_in_measure` already sorts
             # the group that way and the order is load-bearing: MusicXML takes

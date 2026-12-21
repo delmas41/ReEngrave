@@ -23,6 +23,7 @@ from ..adjudicate import Checkable, Evidence, Mode, Ruling, Term, decision, tall
 from .. import record as R
 from .. import one_ink as _one_ink
 from .. import arc_claim as _arc_claim
+from .. import arc_open_end as _AOE
 from .. import hairpin_bind as _hairpin_bind
 from .. import accidental_shape as _acc_shape
 from .. import accidental_family as _acc_family
@@ -7243,6 +7244,73 @@ def _stacked_tie_and_slur(ctx: Dict[int, Dict[str, Any]]) -> None:
                   stacked_gap_spaces=round(_gap / sp, 3))
 
 
+_OPEN_END_MEMO: Dict[str, Any] = {"log": None, "pages": {}}
+
+
+def _open_end_notes(ev: Evidence, page: Any) -> Dict[str, Any]:
+    """ROADMAP 2.608: the page's note ink (`arc_open_end.notes_of_page`) from the page stroke map (`Q.PAGE_STROKE`) and the page's heads -- the head
+    claims' own strokes and the notehead boxes no claim holds, `adjudicators/tremolo_binding`'s construction (the box is where to look, the ink decides).
+    Memoised per log and page."""
+    from .. import arc_open_end as AOE
+    if _OPEN_END_MEMO["log"] is not ev.log:
+        _OPEN_END_MEMO["log"] = ev.log
+        _OPEN_END_MEMO["pages"] = {}
+    pk = page.to_key()
+    if pk in _OPEN_END_MEMO["pages"]:
+        return _OPEN_END_MEMO["pages"][pk]
+    heads: List[Dict[str, Any]] = []
+    for r in ev.rows(Q.CLAIMED_AREA, subject=page):
+        dd = r.detail or {}
+        if dd.get("standing", "READ") != "READ":
+            continue
+        if dd.get("owner") == "head" and dd.get("page_strokes") and dd.get("members"):
+            heads.append({"strokes": [int(o) for o in dd["page_strokes"]], "members": [str(k) for k in dd["members"]], "rep": dd.get("rep"), "box": dd.get("oval")})
+    strokes: Dict[int, Dict[str, Any]] = {}
+    for r in ev.rows(Q.PAGE_STROKE, subject=page):
+        dd = r.detail or {}
+        if dd.get("ordinal") is None or not dd.get("bbox_page_px"):
+            continue
+        strokes[int(dd["ordinal"])] = {"kind": r.value, "box": [float(v) for v in dd["bbox_page_px"]], "touches": dd.get("touches") or (),
+                                       "thickness": float(dd.get("thickness_spaces") or 0.0)}
+    gbox: Dict[str, List[float]] = {}
+    for r in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=page):
+        dd = r.detail or {}
+        bb = dd.get("bbox_page_px")
+        if dd.get("category") == "notehead" and bb and len(bb) == 4:
+            gbox[r.subject.to_key()] = [float(v) for v in bb]
+    claimed = {k for h in heads for k in h["members"]}
+    for h in heads:
+        bs = [bb for bb in [h.get("box")] + [gbox.get(k) for k in h["members"]] if bb]
+        h["box"] = [min(x[0] for x in bs), min(x[1] for x in bs), max(x[2] for x in bs), max(x[3] for x in bs)] if bs else None
+    heads = [h for h in heads if h["box"]]
+    for k, bb in sorted(gbox.items()):
+        if k not in claimed:
+            heads.append({"strokes": [], "members": [k], "rep": k, "box": bb})
+    notes = AOE.notes_of_page(strokes, heads) if strokes else None
+    _OPEN_END_MEMO["pages"][pk] = notes
+    return notes
+
+
+def _open_end_witness(ev: Evidence, page: Any, run: Dict[str, Any], piece: Dict[str, Any], sp: float) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.608: the witness of the run's own two tips, for the sides where this piece's end IS the run's end (a cut piece's inner end has no tip)."""
+    from .. import arc_open_end as AOE
+    tips, ink = run.get("tip_ends"), run.get("tip_ink")
+    if not tips or not ink or len(tips) != 2:
+        return None
+    notes = _open_end_notes(ev, page)
+    if not notes:
+        return None
+    rc = run.get("core_ends") or [p[:2] for p in (run.get("ends") or [])]
+    pc = piece.get("core_ends") or rc
+    sides = {}
+    for k, s_ in enumerate(("left", "right")):
+        if not piece.get("trimmed") or (rc and pc and len(rc) == 2 and len(pc) == 2 and abs(float(rc[k][0]) - float(pc[k][0])) < 0.5):
+            sides[s_] = ink.get(s_)
+    if not sides:
+        return None
+    return AOE.witness_of_run(sides, notes, {"left": tips[0], "right": tips[1]}, sp)
+
+
 @decision(
     quantity=Q.PAGE_ARC_BINDING,
     checkable=Checkable.MIXED,
@@ -7348,6 +7416,12 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
         if d is None:
             entry.update(status=PB.ABSTAINED, why="no_ends")
             continue
+        if _AOE.enabled():
+            # ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default OFF): the ink at the run's own tips (GATHER's `tip_ink`) named as the notes it is --
+            # head, stem or beam, by the page stroke map's ink (`arc_open_end.witness_of_run`); the binder asks it only of an end it leaves open
+            wit = _open_end_witness(ev, page, r.detail or {}, dt, sp)
+            if wit:
+                d["open_ends"] = wit
         cells_ = {}
         for crow in ev.rows(Q.CELL_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=R.Subject.from_key(home)):
             if isinstance(crow.value, (list, tuple)) and len(crow.value) == 4:
@@ -7436,6 +7510,16 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
                          closest=[s_ for s_ in ("left", "right") if b[s_].get("outside_window")])
             if b.get("kind_follows_guessed_head"):
                 entry["kind_follows_guessed_head"] = b["kind_follows_guessed_head"]          # ROADMAP 2.593 r7: written GUESSED (blue)
+            if _AOE.enabled():
+                filled = {s_: b[s_].get("open_end") for s_ in ("left", "right") if (b[s_] or {}).get("open_end")}
+                if filled:
+                    entry["open_end"] = filled          # ROADMAP 2.608: which ends the arc's own line bound, and how
+                carried = _AOE.guessed_sides(entry)
+                if carried:
+                    # ROADMAP 2.608: an end bound ONLY by the carried curve is written GUESSED (blue), carrying its candidates: the note the curve met, or
+                    # the end left open as before
+                    entry["open_end_guessed"] = {"sides": carried, "kind": b["kind"],
+                                                 "candidates": [x for s_ in carried for x in (b[s_]["head"], "open:" + str(b[s_].get("was")))]}
             used.extend(b.get("head_ids") or ())
         else:
             why = b.get("why") or next((b[s_].get("unbound") for s_ in ("left", "right") if b[s_].get("unbound")), None) or "no_kind"
