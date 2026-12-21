@@ -1,5 +1,5 @@
 """ROADMAP 2.603 -- a hollow head the detector never boxes, read by its likeness to the page's own half-note heads
-(STAGED GATHER, `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, default OFF).
+(STAGED GATHER, `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, ON by default since 2026-12-20).
 
 Controls are REAL pixels (`fixtures/page_own_hollow_heads_2603.npz`): slices of the Litolff plate (Beethoven 5/i) and of Mozart 40
 (Baerenreiter) cut round marks, with the page's own pictures learned on the whole page by `learn_page` from the detector's half-note
@@ -70,9 +70,12 @@ def _at(name, got):
 FOUND = ["tile1", "tile3", "tile5", "tile7", "tile9", "tile11"]
 
 
-def test_switch_default_off(monkeypatch):
+def test_switch_default_on(monkeypatch):
     monkeypatch.delenv(POH.ENV, raising=False)
-    assert not POH.enabled()
+    assert POH.enabled()
+    for off in ("0", "", "false", "no", "off"):
+        monkeypatch.setenv(POH.ENV, off)
+        assert not POH.enabled()
     monkeypatch.setenv(POH.ENV, "1")
     assert POH.enabled()
 
@@ -239,7 +242,7 @@ def test_export_notes_after_a_lone_guessed_head_are_guessed(monkeypatch):
 
 def test_export_notes_after_a_lone_guessed_head_can_fail_with_the_switch_off(monkeypatch):
     E, evs = _bar72()
-    monkeypatch.delenv(POH.ENV, raising=False)
+    monkeypatch.setenv(POH.ENV, "0")
     assert E._mark_onsets_after_a_guessed_note(evs, None) == 0
     assert not any("guess" in e["noteheads"][0] for e in evs[2:])
 

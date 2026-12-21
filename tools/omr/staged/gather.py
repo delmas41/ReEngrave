@@ -1929,7 +1929,7 @@ PAGE_OWN_HOLLOW_NEAR_MISSES_FILED = 20
 
 def gather_page_own_hollow_heads(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]], *,
                                  conf_threshold: float = 0.25, progress: bool = False, pws: Any = None) -> Dict[int, Dict[str, Any]]:
-    """ROADMAP 2.603 (flag `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, default OFF; the caller gates). STAGED GATHER; decides nothing.
+    """ROADMAP 2.603 (flag `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, ON by default; the caller gates). STAGED GATHER; decides nothing.
 
     A hollow head the detector never boxed, read from its own ink by its likeness to THIS PAGE'S OWN half-note heads
     (`page_own_hollow_heads`, which holds the rule, its nevers and what would falsify it). Per page: the picture is learned from the
@@ -19425,7 +19425,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         if _SEH.chord_rings_enabled():
             gather_chord_head_rings(log, cells, local, detections, progress=progress, pws=pws)
 
-        # ROADMAP 2.603 (flag `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, default OFF): a hollow head no box holds, by its likeness to the page's own
+        # ROADMAP 2.603 (flag `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, ON by default): a hollow head no box holds, by its likeness to the page's own
         # half-note heads. AFTER every head rescue (their boxes count as standing: it only adds), BEFORE every `detections` walker, for the
         # rescue's reason: a found head is appended in place so every per-box reader reads it. The claims (clef, key, arcs, words) are filed
         # later in GATHER: ADJUDICATE meets them on the found head's ink (`stem_end_heads.is_ink_only`), as for the chord rings.

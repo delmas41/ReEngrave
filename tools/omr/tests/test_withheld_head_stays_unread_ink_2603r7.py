@@ -1,5 +1,5 @@
 """ROADMAP 2.603 round 7 -- a notehead we keep out of the arc reader's hands stays, for the arc reader, exactly the unread ink it was before we
-found it: never a blank, never a head (STAGED ADJUDICATE, `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, default OFF).
+found it: never a blank, never a head (STAGED ADJUDICATE, `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, ON by default since 2026-12-20).
 
 Round 3 withholds a FOUND hollow head that makes a second with its read stem mate from the tie-and-slur binder. Its glyph box already left
 the guard's boxes, but the found head's own claim on its oval's page ink (2.290's head claim, `page_head_one`, members = the found head)

@@ -1,5 +1,5 @@
 """ROADMAP 2.603 round 5 -- a head the page's own picture found is a CANDIDATE: it never takes, hides or marks ink another reader owns,
-and a candidate ADJUDICATE refuses leaves the bar as it was (STAGED, `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, default OFF).
+and a candidate ADJUDICATE refuses leaves the bar as it was (STAGED, `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, ON by default since 2026-12-20).
 
 The landing read's two side effects on Brahms p19, where the switch gained no note, each a control from the REAL page:
 

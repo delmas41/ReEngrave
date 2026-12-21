@@ -455,7 +455,7 @@ NOT_A_STAGE = frozenset({
     "stem_end_heads.py",
     # ROADMAP 2.268 (trial). Pure helpers for `gather.gather_dyad_head_rescue`; files no row, names no quantity.
     "dyad_head_rescue.py",
-    # ROADMAP 2.603 (`OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, OFF). Pure helpers for `gather.gather_page_own_hollow_heads` (the flag, the page's
+    # ROADMAP 2.603 (`OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, ON). Pure helpers for `gather.gather_page_own_hollow_heads` (the flag, the page's
     # pictures, the likeness, the nevers): files no row, names no quantity; the rows are `gather_page_own_hollow_heads`'s own.
     "page_own_hollow_heads.py",
     # ROADMAP 2.300. Pure geometry for the second's stem join (`stem_value._stem_of_a_second`) and the one-stem grouping

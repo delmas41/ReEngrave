@@ -1,4 +1,4 @@
-"""ROADMAP 2.603 (flag `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, default OFF, allow-list) -- a hollow head the detector never boxes, read from
+"""ROADMAP 2.603 (flag `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, ON by default since 2026-12-20, deny-list) -- a hollow head the detector never boxes, read from
 its own ink by its likeness to THIS PAGE'S OWN half-note heads. STAGED GATHER; decides nothing.
 
 Sean, 2026-12-19: *"Put an opus agent on exploring ways to read the slight curve of the broken hollow noteheads."* Shown the study's
@@ -136,8 +136,8 @@ WHY_METER = "a_time_signatures_numeral_no_stem_its_partner_above_or_below"
 
 
 def enabled() -> bool:
-    """`OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` (ROADMAP 2.603), default OFF (allow-list): 1/true/yes/on turns it on."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` (ROADMAP 2.603), ON by default (landed 2026-12-20): off only when 0/empty/false/no/off."""
+    return os.environ.get(ENV, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
 #: ROUND 5: the attribute a found head's detection carries in GATHER (`mark_found`), so a later per-box reader tells it from a read head
