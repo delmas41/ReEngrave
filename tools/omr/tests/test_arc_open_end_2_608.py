@@ -333,20 +333,25 @@ class _Ev:
         return _V({"start": "a", "stop": "b"}) if q == Q.TIE_PAIR and subject.to_key() in self.tp else None
 
 
-@pytest.mark.parametrize("name", ["viola17tie", "flute12tie"])
-def test_a_tie_is_not_this_readers(name):
-    """Breitkopf p1 Viola 17 and Flute 12 (his ties; round 2 re-bound each tie's run and EXPORT wrote a slur in place of the detector's tie): the run
-    witnesses a box that is a tie -- by the detector's class (Viola 17) or by the tie pair decided on it (Flute 12, a box the detector called a slur)."""
+def test_a_tie_is_not_this_readers_viola_17():
+    """Breitkopf p1 Viola 17 (his tie; round 2 re-bound the tie's run and EXPORT wrote a slur in place of the detector's tie): the run witnesses a box the
+    detector read as a tie -- left as the binder left it."""
     from tools.omr.staged.adjudicators.ownership import _witnesses_a_tie
-    _g, _r, _p, _k, m = _r4(name)
+    _g, _r, _p, _k, m = _r4("viola17tie")
     assert _witnesses_a_tie(_Ev(m), {"witnesses": sorted(m["witness_class"])})
 
 
 def test_without_the_tie_guard_viola_17s_run_is_re_bound():
-    """The control can fail: Viola 17's open end, asked by the rule, binds a note (the tie's run re-bound -- what the guard prevents); and Flute 12 is
-    caught only by its tie pair (the detector called its box a slur)."""
-    from tools.omr.staged.adjudicators.ownership import _witnesses_a_tie
+    """The control can fail: Viola 17's open end, asked by the rule, binds a note -- the tie's run re-bound, what the guard prevents."""
     got, r, *_ = _r4("viola17tie")
     assert got is not None
-    _g, _r, _p, _k, m = _r4("flute12tie")
-    assert not _witnesses_a_tie(_Ev(m, with_pairs=False), {"witnesses": sorted(m["witness_class"])})
+
+
+def test_flute_12_the_detector_called_its_tie_a_slur_and_the_end_stays_open_on_its_own():
+    """Breitkopf p1 Flute 12 (his tie): the detector called the box a slur (the tie pair decided on it is not read here: it would close a loop with
+    `settle_page_arc_by_sounding`), so the tie guard does not see it -- and with the look straight over the tip gone (round 2's fault here) the end stays
+    open on its own: the carried curve meets ink that is no note's."""
+    from tools.omr.staged.adjudicators.ownership import _witnesses_a_tie
+    got, r, _p, _k, m = _r4("flute12tie")
+    assert not _witnesses_a_tie(_Ev(m), {"witnesses": sorted(m["witness_class"])})
+    assert got is None and r.get("refused") == A.OTHER_INK

@@ -7230,8 +7230,8 @@ def _open_ends_after_all(ev: Evidence, page: Any, ctx: Dict[int, Dict[str, Any]]
         if not any(((e.get(s_) or {}).get("unbound") and not (e.get(s_) or {}).get("edge")) for s_ in ("left", "right")):
             continue
         if e.get("kind_unread") or e.get("kind") == "tie" or _witnesses_a_tie(ev, e):
-            # round 4: A TIE IS NOT THIS READER'S. A run one of whose witnessing boxes is a tie (`_witnesses_a_tie`: the detector's class, filed at GATHER;
-            # a tie or tie pair decided on the box before this pass), or whose kind is already the binder's, is left exactly as the binder left it (Breitkopf p1 Viola 17,
+            # round 4: A TIE IS NOT THIS READER'S. A run one of whose witnessing boxes is a tie (`_witnesses_a_tie`: the detector's class, filed at
+            # GATHER), or whose kind is already the binder's, is left exactly as the binder left it (Breitkopf p1 Viola 17,
             # Flute 12: round 2 re-bound a tie's run to another head and EXPORT wrote it as a slur in place of the detector's tie)
             e["open_end_tried"] = {"refused": "a_tie_is_not_this_readers"}
             continue
@@ -7432,21 +7432,16 @@ _OPEN_END_MEMO: Dict[str, Any] = {"log": None, "pages": {}}
 
 
 def _witnesses_a_tie(ev: Evidence, entry: Dict[str, Any]) -> bool:
-    """ROADMAP 2.608 round 4: one of the run's witnessing boxes is a TIE -- by the detector's class on its `Q.ARC_BOX` row (filed at GATHER), by a tie
-    DECIDED on that box (`Q.ARC_KIND`), or by a tie pair DECIDED on it (`Q.TIE_PAIR`, what EXPORT writes as the detector's tie); both verdicts are
-    decided in ADJUDICATE before the page binding (`adjudicate.ORDER`)."""
+    """ROADMAP 2.608 round 4: one of the run's witnessing boxes is a TIE by the detector's class on its `Q.ARC_BOX` row -- filed at GATHER, the one kind
+    fact this pass may read: `Q.ARC_KIND` and `Q.TIE_PAIR` are decided before the page binding, but `settle_page_arc_by_sounding` (EVALUATE, caused by
+    this binding) overturns `Q.ARC_KIND`, so reading either would close a loop (`test_staged_cause_reads_effect_2_356`). A tie the detector called a
+    slur (Breitkopf p1 Flute 12) is not seen here: the re-bound run's own kind (one pitch, neighbours) is the second guard."""
     for w in entry.get("witnesses") or ():
         try:
             sub = R.Subject.from_key(str(w))
         except Exception:
             continue
         if any(str(r_.value) == "tie" for r_ in ev.rows(Q.ARC_BOX, subject=sub)):
-            return True
-        kv = ev.verdict(Q.ARC_KIND, subject=sub)
-        if kv is not None and kv.outcome is Outcome.DECIDED and kv.value == "tie":
-            return True
-        tv = ev.verdict(Q.TIE_PAIR, subject=sub)
-        if tv is not None and tv.outcome is Outcome.DECIDED and tv.value:
             return True
     return False
 
@@ -7528,7 +7523,7 @@ def _open_end_witness(ev: Evidence, page: Any, run: Dict[str, Any], piece: Dict[
     scope=Kind.PAGE,
     wants=(Q.PAGE_ARC, Q.ARC_BOX, Q.NOTEHEAD_STAFF_POSITION, Q.NOTEHEAD_STAFF_POSITION_INK, Q.GLYPH_BOX, Q.STEM, Q.ARC_OWNER, Q.ARC_IS_NOT_AN_ARC, Q.GLYPH_OWNER,
            Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_BOX, Q.NOTEHEAD_POSITION, Q.ACCIDENTAL_STAFF_POSITION, Q.ACCIDENTAL_OWNER, Q.CELL_STAFF_SPACE,
-           Q.MARK_GROUP, Q.PAGE_STROKE, Q.CLAIMED_AREA, Q.STAFF_LINES, Q.ARC_KIND, Q.TIE_PAIR),
+           Q.MARK_GROUP, Q.PAGE_STROKE, Q.CLAIMED_AREA, Q.STAFF_LINES),
     subjects_from=Q.PAGE_ARC,
     reasons=("bound", "none_bound", "no_witnessed_run"),
     mode=Mode.ADDITIVE,
