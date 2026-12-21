@@ -893,3 +893,12 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
 - THE MANAGER'S READING OF THE PROBE'S ROWS (OURS; not a dry run): of his arcs the binder bound at both ends and then held back for a height reason, 36 are ties and 7 slurs; drawing ONLY those held-back arcs in blue as ties would reach 26 of the 28, write 3 of his slurs as ties, and draw up to 30 blue ties where he has none (an upper bound: his 36 unmatched arcs are among them).
 - BACK TO THE LEDGER: the head read a step off (Sheet A of `out/print/questions-1221/`: half notes in held, tied wind chords) -- ROADMAP 2.610's situation; the scorer crediting an arc by the two notes it joins, apart from pitch (the truth session's tool).
 
+## The step-off notes on the full-size plate, by how the height was decided (2026-12-21 afternoon; the manager's script on the ledger's 105 first-loss rows `note one step off` and the readers' saved verdicts for each row's box, cut from the whole-movement record by Probe AR (`probe-AR/cut/fs.json`); STAGED; his pages carried, provisional; no dry run; three cases looked at in close-up, DECISIONS 2026-12-21 "SHEET A")
+
+- 34 -- a head ON the staff whose ink reading was refused ("no reading of this head's ink fits"; the hole off the grid or disagreeing): written at the BOX's step with the two neighbouring steps as candidates (`restate_pitch / position_and_clef_head_place_near_steps`). 33 hollow; his pitch is among our candidates in 33; 33 ties hang on them. ROADMAP 2.610's situation.
+- 42 -- a head OFF the staff: the ledger lines read and a step wrong 27 (found at the box's staff-side edge 17, through the middle 8; 19 hollow; 20 ties hang), or not read and the head placed by the box centre 15 (the count does not fit the gaps 6, no line at the box 3, no rungs 3, the line not beyond the staff edge 3; 10 ties hang). ROADMAP 2.609's situation.
+- 16 -- on the staff, ink and box agree and both are a step off (11 hollow; 5 ties hang).
+- 5 -- on the staff, ink and box disagree and the ink was taken; the box had his pitch in all 5 (7 ties hang).
+- 8 -- other (placed plain with no ink reading named 6; a clef change 1; the stacked upper head 1).
+- NOT COUNTED: the right side (how many right heads each reader's rule holds) -- that is the probe's line 1 for 2.609 and 2.610 before either opens.
+
