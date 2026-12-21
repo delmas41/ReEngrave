@@ -1516,6 +1516,55 @@ def gather_stem_end_heads(log: Log, cells: Sequence[Any],
             print(f"  gather stem-end heads {cell_key}: {len(kept)} box(es), {n_orph} orphan stem(s)")
 
 
+def gather_stem_end_ledger_ink(log: Log, detections: Dict[str, List[Any]], pws: Any) -> None:
+    """ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, ON since 2026-12-21; the caller gates). STAGED GATHER; decides nothing.
+
+    For every head the head rescues read at a stem from the page's ink (`READERS.RESCUE_STEM_HEAD`, `source` in
+    `stem_end_ledger_ink.SOURCES`: the stem-end reader, the dyad rescue, the chord rings -- not 2.603's page-own heads) that stands beyond
+    its staff: the printed ledger rungs between the staff's outer line and the head, counted from the ink at the head's own x
+    (`stem_end_ledger_ink.read`; the five lines and the space measured locally there, the model's rows only saying where to look), filed
+    as `Q.STEM_END_HEAD_LEDGER_INK` (value: rungs printed) with how close it came. Where the staff is not read at the head: an abstention
+    with why. Runs after all three rescues have filed their heads, before any reader that walks `detections`; read only by
+    `notehead_precision.adjudicate_notehead_is_not_a_notehead`."""
+    import numpy as np
+    from . import stem_end_ledger_ink as SLI
+    page_binary = getattr(getattr(pws, "page", None), "binary", None)
+    if page_binary is None or getattr(page_binary, "ndim", 0) != 2:
+        return
+    ink = None
+    ths = [float(np.median(t)) for t in (getattr(st, "line_thickness_px", None) for st in getattr(pws, "staves", None) or ()) if t]
+    th = round(float(np.median(ths)), 2) if ths else None
+    for cell_key, dets in detections.items():
+        sub = Subject.from_key(cell_key)
+        for gi in range(len(dets)):
+            g = R.glyph(sub.page, sub.system, sub.staff, sub.cell, gi)
+            rows = [r for r in log.rows(Q.GLYPH_BOX, g) if r.reader == READERS.RESCUE_STEM_HEAD]
+            if not rows:
+                continue
+            d = rows[-1].detail or {}
+            if d.get("source") not in SLI.SOURCES:
+                continue
+            head = d.get("ink_trimmed") or d.get("ink_rim_box") or d.get("ink_box_page_px")     # the head's own ink (the dyad at-step box is moved)
+            head_from = "ink"
+            if not head:
+                head, head_from = d.get("bbox_page_px"), "box"
+            ls = log.rows(Q.STAFF_LINES, R.staff(sub.page, sub.system, sub.staff))
+            if not head or not ls or not ls[-1].value or len(ls[-1].value) != 5:
+                continue
+            ys = [float(v) for v in ls[-1].value]
+            if ink is None:
+                ink = (page_binary == 0)
+            f = SLI.read(ink, head, ys, (ys[-1] - ys[0]) / 4.0, th)
+            if not f.get("read"):
+                if f.get("why") != "inside_the_staff":
+                    log.abstain(g, Q.STEM_END_HEAD_LEDGER_INK, reader=READERS.CV_LEDGER, frame=FRAME_PAGE, reason=ABSTAIN.NO_READING,
+                                why=f.get("why"), head_from=head_from, source=d.get("source"))
+                continue
+            detail = {k: v for k, v in f.items() if k not in ("read", "printed")}
+            log.observe(g, Q.STEM_END_HEAD_LEDGER_INK, int(f["printed"]), reader=READERS.CV_LEDGER, frame=FRAME_PAGE,
+                        head_from=head_from, source=d.get("source"), **detail)
+
+
 def gather_dyad_head_rescue(log: Log, cells: Sequence[Any],
                             local: Dict[int, Tuple[int, int]],
                             detections: Dict[str, List[Any]], *,
@@ -19432,6 +19481,12 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         from . import page_own_hollow_heads as _POH
         if _POH.enabled():
             gather_page_own_hollow_heads(log, cells, local, detections, conf_threshold=conf_threshold, progress=progress, pws=pws)
+
+        # ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, ON since 2026-12-21): the printed ledger rungs at each head the three rescues
+        # above read beyond its staff, counted from the ink at the head's own x. AFTER all three (each files heads it reads), files a fact only.
+        from . import stem_end_ledger_ink as _SLI
+        if _SLI.enabled():
+            gather_stem_end_ledger_ink(log, detections, pws)
 
         # ⚠️ ROADMAP 2.114 (flag `OMR_SECOND_HOLLOW_DETECTOR`, default OFF, allow-list; landed OFF 2026-10-14). After the rescue, BEFORE every reader that walks `detections`.
         # No parameter: the flag alone builds the detector (`second_hollow.default_detector`), so the CLI, the web app and the tests

@@ -3412,6 +3412,34 @@ def _header_right(ev: Evidence, staff: Any) -> Optional[float]:
     return right
 
 
+_KEPT_MEMO: Dict[str, Any] = {"log": None, "pages": {}}
+
+
+def _kept_by_ledger_ink(ev: Evidence, page: Optional[int]) -> frozenset:
+    """ROADMAP 2.604 r2: the notehead boxes of page `page` ADJUDICATE kept by their printed ledger ink (`Q.NOTEHEAD_IS_NOT_A_NOTEHEAD` detail
+    `stem_end_ledger_ink.KEPT_DETAIL`; only with `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK` on). Read through the page decision's declared reads."""
+    from .. import stem_end_ledger_ink as _SLI
+    from ..adjudicate import Evidence as _Ev, REGISTRY
+    log = getattr(ev, "log", None)
+    if log is None or page is None or not _SLI.enabled():
+        return frozenset()
+    if _KEPT_MEMO["log"] is not log:
+        _KEPT_MEMO["log"], _KEPT_MEMO["pages"] = log, {}
+    if page in _KEPT_MEMO["pages"]:
+        return _KEPT_MEMO["pages"][page]
+    psub = R.Subject(Kind.PAGE, page)
+    pev = _Ev(log, psub, REGISTRY[Q.PAGE_ARC_BINDING])
+    out = set()
+    for r in pev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=psub):
+        if (r.detail or {}).get("source") not in _SLI.SOURCES:
+            continue
+        v = pev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=r.subject)
+        if v is not None and _SLI.KEPT_DETAIL in (v.detail or {}):
+            out.add(r.subject.to_key())
+    _KEPT_MEMO["pages"][page] = frozenset(out)
+    return _KEPT_MEMO["pages"][page]
+
+
 def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.223 (`OMR_ARC_BIND_PAGEWIDE`): the CURVE this arc box is a piece of, bound at both ends to notes AFTER the heads are read,
     and the kind Sean's tie rule makes of the two bound heads. None where GATHER traced no curve through this box (the OFF path stands).
@@ -3734,6 +3762,15 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
                 relation, rsrc = "between", "positions_local"
     if rsrc:
         b["relation_source"] = rsrc
+    if relation == "different" and rsrc in ("positions_local", "boxes_only"):
+        # ROADMAP 2.604 r2 (Litolff p2 Flutes 44-45: his tie E flat to E flat written as a slur): a head kept by its printed ledger ink has its STEP unread
+        # (the ledger-box reader abstained), and its position is its box's. Page-facts (Sean 2026-11-03): two heads at one position are one note whether or not a ledger count was read;
+        # an unread pitch is DOUBT where the positions differ, never evidence of a different pitch. So positions that differ at a kept head whose step is
+        # unread leave the kind unread (marked, as with the switch off), never a slur; positions that agree still make the tie.
+        from .. import stem_end_ledger_ink as _SLI_k
+        r_ = _SLI_k.arc_relation_at_kept_head(relation, rsrc, (lk, sa), (rk, sb), _kept_by_ledger_ink(ev, staff.page))
+        if r_ != relation:
+            relation, b["relation_source"], b["positions_relation"] = r_, _SLI_k.KEPT_HEAD_POSITIONS_DIFFER, "different"
     lone = [s_ for s_ in ("left", "right") if b[s_].get("tall_lone")]
     if end_pitch and lone:
         # ROADMAP 2.250 round 2: a LONE tall box (no second box in its column) may be one head (its centre is the head: the plain reading

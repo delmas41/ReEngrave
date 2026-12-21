@@ -7578,3 +7578,7 @@ Ink we have already read as an eighth rest or as a tie or slur is never also rea
 ## 2026-12-18 -- ROADMAP 2.600 SWITCHED ON (main 5f57b2632): the other player's whole rest is read
 
 In a bar where one player plays and the other rests, the resting player's whole rest is printed hanging from the middle, second or bottom line; our search only looked under the fourth line. It is now read wherever a filled block as wide as a whole rest hangs under a lower line with nothing touching it, and written blue in its own voice; taken back where the playing line does not fill the bar by itself. On the full page sample: Litolff 17 rests gained (all right by his bar truth), nothing else moved; Brahms unchanged; six such rests on a Mozart page all right by his look. Switch `OMR_OTHER_PLAYERS_WHOLE_REST`, default ON (only 0, false, no or off turns it off); the frozen LEGACY path does not read it.
+
+## 2026-12-21 -- ROADMAP 2.604 SWITCHED ON: a hollow head at a stem's end beyond the staff is kept when its ledger lines are printed
+
+`OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK` is now default ON (deny-list: unset = ON; 0, empty, false, no, off disable); STAGED only. Proof on the merged tree beside 2.603 ON, Litolff pp 2, 4, 8, 9, 10: on Sean's answered bars right->wrong 0, right->gone 0, unwritten->right 8 pitches and 9 lengths, four unwritten->wrong all written blue. Fast tier 14225 passed; `staged.check` TOTAL 245. Generated docs (flags, ink-rules, data-flow) regenerated.
