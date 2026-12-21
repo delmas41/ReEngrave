@@ -3284,6 +3284,25 @@ def _head_read(ev: Evidence, key: str) -> bool:
     return v.outcome is not Outcome.NARROWED
 
 
+def _claim_of_a_withheld_head(ev: Evidence, d: Dict[str, Any], withheld: Dict[str, Dict[str, Any]]) -> bool:
+    """ROADMAP 2.603 round 7 (round 6's leak; Litolff p10 Oboe `10/1/1/5/9`, bars 293-294; Litolff p3 Oboes bar 49): a notehead we keep out of the arc
+    reader's hands stays, for the arc reader, exactly the unread ink it was before we found it -- never a blank, never a head. A found head withheld from the
+    arcs (`_found_heads_withheld_from_arcs`) still claims its oval's page ink at GATHER (2.290's head claim, `page_head_one`, members = the found head); that
+    claim hid the ink from the "unread ink at the arc's end" guard, so the binder took the NEXT head (the stem mate: a tie, or a plain slur). True where `d`
+    is a head claim (`Q.CLAIMED_AREA` detail) every READ member of which is withheld: the guard then reads its ink as unread. The never: a claim that also
+    holds a read head the arcs may end at is that head's and stays claimed."""
+    if not withheld or d.get("owner") != "head" or not d.get("members"):
+        return False
+    read = [str(m) for m in d["members"] if _head_read(ev, str(m))]
+    return bool(read) and all(m in withheld for m in read)
+
+
+def _withheld_from_the_staff_beside(key: str, withheld: Dict[str, Dict[str, Any]]) -> bool:
+    """ROADMAP 2.603 round 7: a found head withheld from the arcs is no note of the staff beside either ("never to a note on another staff", the guard's
+    other-staff list) -- with the switch off it is not there at all, and its ink is its own staff's unread ink."""
+    return bool(withheld) and key in withheld
+
+
 def _unread_head_ink(ev: Evidence, home: Any, sp: float) -> List[Dict[str, Any]]:
     """ROADMAP 2.305 r6 (`arc_claim.unread_head_ink`): the head-shaped page ink no detector box stands on, on the staff `home` (`Q.PAGE_STROKE` rows are
     GATHER's, filed per page whatever the arc flags; `staff` = [system, staff] each stroke is read against). Read once per page through the page decision's
@@ -3328,6 +3347,8 @@ def _unread_head_ink(ev: Evidence, home: Any, sp: float) -> List[Dict[str, Any]]
             if dd.get("owner") == "head" and dd.get("members") and not any(_head_read(pev, str(m)) for m in dd["members"]):
                 # r7 (Sean's r6 tile 1): 2.290's claim on a head's ink, made for boxes ADJUDICATE then refused as notes, is no reading of a note
                 pass
+            elif _claim_of_a_withheld_head(pev, dd, withheld):
+                continue          # ROADMAP 2.603 r7: neither its strokes nor its area are claimed -- the ink stays unread, as with the switch off
             elif dd.get("page_strokes"):
                 # a page-ink claim (a rest, a head's oval, a tremolo, an accidental) and an arc's or hairpin's traced ink (`page_strokes` on its ink claim)
                 claimed.update(int(o[0] if isinstance(o, (list, tuple)) else o) for o in dd["page_strokes"])
@@ -3552,6 +3573,8 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
                 nbx = row.detail.get("bbox_page_px")
                 if not nbx or len(nbx) != 4 or not _head_usable(ev, row.subject.to_key()):
                     continue
+                if _withheld_from_the_staff_beside(row.subject.to_key(), withheld):
+                    continue          # ROADMAP 2.603 r7: as with the switch off
                 nov = ev.verdict(Q.GLYPH_OWNER, subject=row.subject)
                 if nov is not None and nov.value == home:
                     continue          # a box of the neighbour's cell that ADJUDICATE gave to THIS staff is this staff's note
