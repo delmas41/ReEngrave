@@ -1912,8 +1912,11 @@ def _stem_facts_of(rec: Record, sub: str) -> Dict[str, Any]:
     guard hears it (unknown never blocks a merge).
     """
     out: Dict[str, Any] = {"stem_direction": None, "stem_id": None}
-    if sub in _page_own_heads(rec):
-        out[FOUND_BY_THE_PAGE] = True        # ROADMAP 2.603 r3: its arcs are written blue (`_with_found_head_arcs`)
+    if sub in _page_own_heads(rec) or sub in _kept_by_ledger_ink_heads(rec):
+        # ROADMAP 2.603 r3: its arcs are written blue (`_with_found_head_arcs`). ROADMAP 2.604 r2: the one rule for a head GUESSED TO EXIST --
+        # a stem-end head kept by its printed ledger ink is one too (its existence a guess, written blue), so every tie and slur on its note is
+        # a guess, in MusicXML and LilyPond alike (the same carrier)
+        out[FOUND_BY_THE_PAGE] = True
     mate = _found_head_stem_mates(rec).get(sub)
     if mate:
         out[FOUND_STEM_MATE] = mate          # ROADMAP 2.603 r3: a found head a second from this read head, on the stem whose ink both touch
@@ -2352,8 +2355,13 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
     queued: List[Tuple[Optional[str], float, str, StaffRun, int,
                        Dict[str, Any], Dict[str, Any]]] = []
 
+    seen_again = _kept_heads_seen_again(rec)          # ROADMAP 2.604 r2: a kept head that is a read head of its stem seen again
+
     def _emit(run: StaffRun, ci: int, det: Dict[str, Any],
               s: Dict[str, Any], sub: str, conf: float) -> None:
+        if sub in seen_again:
+            _drop("mark_group_duplicate", s)
+            return
         if not group_of:
             run.cells.setdefault(
                 ci, Cell(run.page, run.system, run.staff, ci)
@@ -11169,6 +11177,69 @@ def _page_own_heads(rec: "Record") -> frozenset:
     _PAGE_OWN_HEADS.clear()
     _PAGE_OWN_HEADS[id(rec)] = (rec, subs)
     return subs
+
+
+_KEPT_BY_LEDGER_INK: Dict[int, Tuple[Any, frozenset]] = {}
+
+
+def _kept_by_ledger_ink_heads(rec: "Record") -> frozenset:
+    """ROADMAP 2.604 r2: the subjects of the stem-end heads ADJUDICATE kept by their printed ledger ink (`Q.NOTEHEAD_IS_NOT_A_NOTEHEAD` detail
+    `stem_end_ledger_ink.KEPT_DETAIL`, only with `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK` on), read once per record. Empty with it off."""
+    hit = _KEPT_BY_LEDGER_INK.get(id(rec))
+    if hit is not None and hit[0] is rec:
+        return hit[1]
+    from .stem_end_ledger_ink import KEPT_DETAIL
+    subs = frozenset(str(v["subject"]) for v in rec.verdicts_of(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD)
+                     if KEPT_DETAIL in (v.get("detail") or {}) and rec.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, v["subject"]) is v)
+    _KEPT_BY_LEDGER_INK.clear()
+    _KEPT_BY_LEDGER_INK[id(rec)] = (rec, subs)
+    return subs
+
+
+def _kept_heads_seen_again(rec: "Record") -> Dict[str, str]:
+    """ROADMAP 2.604 r2: kept head -> the READ head on its stem it doubles (`stem_end_ledger_ink.doubles_a_read_head`): the kept head's place from
+    its own ink (`Q.STEM_END_HEAD_LEDGER_INK`, `ink_step`), its stem as ADJUDICATE joined it by ink (`Q.HEAD_STEM`), the mate's decided place
+    (`Q.NOTEHEAD_POSITION`, else the head's own inside-staff geometry). Such a head is the same printed mark: never written a second time,
+    counted `mark_group_duplicate` (`_place_noteheads`). Empty with the switch off."""
+    kept = _kept_by_ledger_ink_heads(rec)
+    if not kept:
+        return {}
+    from . import stem_end_ledger_ink as _SLI
+
+    def stem_of(sub):
+        v = rec.verdict(Q.HEAD_STEM, sub)
+        return v.get("value") if v is not None and v.get("outcome") == "decided" else None
+
+    def step_of(sub):
+        v = rec.verdict(Q.NOTEHEAD_POSITION, sub)
+        if v is not None:
+            return v.get("value") if v.get("outcome") == "decided" else None
+        for o in rec.obs_of(Q.NOTEHEAD_STAFF_POSITION):
+            if o["subject"] == sub:
+                r = (o.get("detail") or {}).get("rounded")
+                return r if isinstance(r, int) and 0 <= r <= 8 else None
+        return None
+    ink = {o["subject"]: o for o in rec.obs_of(Q.STEM_END_HEAD_LEDGER_INK) if o["subject"] in kept}
+    by_stem: Dict[Any, List[str]] = {}
+    for v in rec.verdicts_of(Q.HEAD_STEM):
+        if v.get("outcome") == "decided" and rec.verdict(Q.HEAD_STEM, v["subject"]) is v:
+            by_stem.setdefault(v.get("value"), []).append(str(v["subject"]))
+    out: Dict[str, str] = {}
+    for sub in kept:
+        st = stem_of(sub)
+        if st is None or sub not in ink:
+            continue
+        mates = [(m, st, step_of(m)) for m in by_stem.get(st, ()) if m != sub and m not in kept and _is_read_head(rec, m)]
+        hit = _SLI.doubles_a_read_head(_SLI.ink_step(ink[sub].get("detail")), st, mates)
+        if hit:
+            out[sub] = hit
+    return out
+
+
+def _is_read_head(rec: "Record", sub: str) -> bool:
+    """A head ADJUDICATE kept as a notehead with no doubt on its existence (no NARROWED / refused `Q.NOTEHEAD_IS_NOT_A_NOTEHEAD`)."""
+    v = rec.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, sub)
+    return v is None or (v.get("outcome") == "decided" and v.get("value") is False)
 
 
 def _head_existence_guessed(h: Dict[str, Any]) -> bool:

@@ -480,6 +480,7 @@ MODULES = {
     "head_oval.py": (HEADS, "C", "does a notehead box hold a head-shaped oval? (boxes at a bar's left edge were tie ends or barlines)", "Sean 2026-10-17 (2.164)", "retires with 2.205"),
     "second_hollow.py": (HEADS, "U", "a SECOND detector at GATHER for hollow heads only", "ROADMAP 2.114", "open: a second reading of the same ink"),
     "arc_strip.py": (ARCS, "C", "the far half of an arc a barline cuts, boxed by the same detector on the whole staff row and kept only where its far side is one continuous arc stroke; ON by default since 2026-11-06", "Sean 2026-11-06 (2.273 \"Yes build\", \"Land it.\")", "landed ON 2026-11-06"),
+    "stem_end_ledger_ink.py": (HEADS, "A", "a head found at a stem's end beyond the staff is kept where the short lines it has passed are printed at its own place, counted from the ink at its x, never from ledger boxes; only adds, never moves a step (ROADMAP 2.604, OFF)", "Sean 2026-09-29 (page-facts: a head outside the staff touches a ledger line or has one through it) + 2026-11-17 (count the printed lines outward)", "kept"),
     "stem_end_heads.py": (STEMS, "A", "a stem with no head is a note we have not seen: look at its end", "Sean 2026-10-01 (2.179 \"if there are stems then there are notes\")", "kept"),
     "detector_views.py": (HEADS, "D:gather", "the detector looks at each symbol family at its own size", "Sean 2026-10-19 (2.172)", "kept"),
     "geometry.py": (HEADS, "A", "the standard notehead box: all regular heads are the same size", "Sean 2026-09-29 (2.39)", "kept"),

@@ -3789,6 +3789,27 @@ def _stem_end_box_ink_disagrees(ev: Evidence, box_row) -> Optional[Ruling]:
                                          {"value": "not_a_notehead", "witness": "head_ink:" + str(hi.get("not_one_head"))}]})
 
 
+def _stem_end_ledger_ink_kept(ev: Evidence, ladder_detail: Dict[str, Any]):
+    """ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, built OFF: None). The `stem_end_ink_unladdered` refusal's one
+    exception: GATHER's ink count of the printed rungs at the head's own x (`Q.STEM_END_HEAD_LEDGER_INK`, `stem_end_ledger_ink.read`)
+    reaches the rungs today's step needs (`_unladdered`'s own `ledger_expected`). Returns (detail key, what was read, row id) or None.
+    His words: a head outside the staff touches the outer line, touches a ledger line or has one through it (page-facts 2026-09-29);
+    count the printed lines outward until you reach the head (DECISIONS 2026-11-17)."""
+    from .. import stem_end_ledger_ink as _SLI
+    if not _SLI.enabled():
+        return None
+    rows = ev.rows(Q.STEM_END_HEAD_LEDGER_INK)
+    if not rows:
+        return None
+    row = rows[-1]
+    expected = ladder_detail.get("ledger_expected")
+    if not _SLI.keeps(row.value, row.detail, expected):
+        return None
+    d = row.detail or {}
+    return (_SLI.KEPT_DETAIL, {"printed": row.value, "expected": expected, "needed_by_ink": d.get("needed"),
+                               "weakest_len_sp": d.get("weakest_len_sp"), "head_from": d.get("head_from")}, row.id)
+
+
 def _taller_than_one_head(ev: Evidence, box_row, spacing: float, detail: Dict[str, Any]) -> Optional[Ruling]:
     """ROADMAP 2.372 rule 2 (flag `OMR_ONE_HEAD_SIZE`, default ON). STAGED ADJUDICATE.
 
@@ -3915,6 +3936,8 @@ def _taller_than_one_head(ev: Evidence, box_row, spacing: float, detail: Dict[st
                   Q.GLYPH_STROKES,
                   # lane-stem-end-head round 3: a stem-end box's own head-ink read -- `_stem_end_box_ink_disagrees`.
                   Q.HEAD_INK,
+                  # ROADMAP 2.604: the printed rungs counted from the ink at a stem-end head's x -- `_stem_end_ledger_ink_kept`.
+                  Q.STEM_END_HEAD_LEDGER_INK,
                   # ROADMAP 2.383 r2 (flag `OMR_INK_GATE_MORE_DECIDERS`): the head asks the READ dynamic boxes' ink -- `ink_owner.dynamic_ink_claims`.
                   Q.PAGE_MARK),
     scope=Kind.GLYPH,
@@ -3929,7 +3952,7 @@ def _taller_than_one_head(ev: Evidence, box_row, spacing: float, detail: Dict[st
           Q.BEAM_STROKE, Q.BEAM_STROKE_INK, Q.LETTER_LOOK_COVER, Q.REST,
           Q.UNBOXED_REST_SHAPE, Q.HEAD_OVAL, Q.ARC_BOX, Q.CLAIMED_AREA,
           Q.METER_TEMPLATE, Q.METER_OCR, Q.METER_TEMPLATE_AT_BAR, Q.METER_OCR_AT_BAR,
-          Q.CLEF, Q.SLOT_INDEX, Q.PART_KEY, Q.MARGIN_LABEL, Q.STROKE_OWNER, Q.GLYPH_STROKES, Q.HEAD_INK, Q.PAGE_MARK,
+          Q.CLEF, Q.SLOT_INDEX, Q.PART_KEY, Q.MARGIN_LABEL, Q.STROKE_OWNER, Q.GLYPH_STROKES, Q.HEAD_INK, Q.PAGE_MARK, Q.STEM_END_HEAD_LEDGER_INK,
           # ROADMAP 2.372 rule 2 (flag `OMR_ONE_HEAD_SIZE`): the box's own strokes and the measured edition -- `_taller_than_one_head`.
           Q.STROKE, Q.DOCUMENT_IDENTITY),
     subjects_from=Q.NOTEHEAD_CLASS,
@@ -4464,7 +4487,15 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
                       used=tuple(used), detail=detail)
     if ink_only and would_unladder:
         # page-facts (the ledger lines name the owner): there is no far note without a ledger line, and the ink is this head's one witness
-        return Ruling(value=True, reason="stem_end_ink_unladdered", used=tuple(used), detail=detail)
+        # ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, built OFF): the rungs counted from the INK at the head's own x
+        # (`Q.STEM_END_HEAD_LEDGER_INK`, GATHER) -- where every rung today's step needs is printed there, the box count's "no rung" is a box
+        # answer (the detector boxes no rung through or against a hollow head) and does not refuse; the head goes on to the rules below and is
+        # written GUESSED (`stem_end_ink_only`). Never refuses, never moves the step; every other refusal stands.
+        kept = _stem_end_ledger_ink_kept(ev, ladder_detail)
+        if kept is None:
+            return Ruling(value=True, reason="stem_end_ink_unladdered", used=tuple(used), detail=detail)
+        detail[kept[0]] = kept[1]
+        used.append(kept[2])
     # ROADMAP 2.245 (flag `OMR_BOX_KIND_SIZE`, default OFF): a head-class box wider than any one head is printed is not a head (Brahms p5
     # `glyph/5/0/4/4/15`, a 5.2-space box on a slur four other boxes name). The box's own size against its own class; `box_kind`.
     # LAST of the refusals: it speaks only where every other rule would KEEP the box. First in the chain it re-labelled boxes already

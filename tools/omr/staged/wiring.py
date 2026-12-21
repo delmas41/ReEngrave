@@ -236,8 +236,7 @@ KNOWN_GAPS: Dict[str, str] = {
     # ROADMAP 2.444 (flag `OMR_CHORD_HEAD_RINGS`, ON): the ring row `gather_chord_head_rings` files carries the boxed head it was found beside and the ink it trimmed.
     "DETAIL Q.GLYPH_BOX.anchor_glyph": (
         "STATED GAP (ROADMAP 2.444, landed 2026-12-12; a record of which boxed head a chord-ring head was found on, for a tile to Sean and the lane report, no production stage reads it)."),
-    "DETAIL Q.GLYPH_BOX.ink_trimmed": (
-        "STATED GAP (ROADMAP 2.444, landed 2026-12-12; the ring's trimmed ink, kept beside `ink_fill` for a tile to Sean, no production stage reads it)."),
+    # ROADMAP 2.604: `Q.GLYPH_BOX.ink_trimmed` LEFT this list -- `gather.gather_stem_end_ledger_ink` reads it (the head's own ink place).
     "DETAIL Q.PAGE_BEAM.views_filed": (
         "ORPHANED BY ROADMAP 2.319 (the bar-crop beam reader retired): EXPORT's `_beam_boxes_by_cell` read this marker to choose the page beam "
         "views over the cell reader's strokes (`OMR_PAGE_BEAMS_RETIRE_A`); the one beam count groups beams from the stroke map and reads neither. "

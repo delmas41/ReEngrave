@@ -412,6 +412,13 @@ class Q(_Vocab):
     #: the page-wide pass after every head of the page has its ink place (`gather.gather_head_place_second_look`); read only by
     #: `consequences._stacked_upper_verdict` (which carried step is written first). Decides nothing.
     HEAD_PLACE_SECOND_LOOK = "head_place_second_look"
+    #: ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, built OFF; filed only with it ON): at a head the stem-end reader found
+    #: beyond its staff, the PRINTED ledger rungs between the staff's outer line and the head, counted outward from the ink at the head's own
+    #: x (`stem_end_ledger_ink.read`), the lines and the space measured locally. value: rungs printed (int); detail: rungs the ink distance
+    #: needs, side, each rung's cover / far ink / length, the weakest rung's length, why the count stopped. Filed by
+    #: `gather.gather_stem_end_ledger_ink`; read only by `notehead_precision.adjudicate_notehead_is_not_a_notehead` (the
+    #: `stem_end_ink_unladdered` refusal). Never a step; it only ADDS.
+    STEM_END_HEAD_LEDGER_INK = "stem_end_head_ledger_ink"
     #: ROADMAP 2.56. A head OUTSIDE its staff's first space, read from its own
     #: printed LEDGERS (`tools/omr/annotate/far_head_reader.py`: round 8 + the
     #: exclusion rules + the template-sized head box, Sean's accepted arm E3).
@@ -2647,6 +2654,7 @@ CLAIMS: "dict[str, str]" = {
     "NOTEHEAD_STAFF_POSITION": CLAIM.MEASUREMENT,
     "NOTEHEAD_STAFF_POSITION_INK": CLAIM.MEASUREMENT,
     "HEAD_PLACE_SECOND_LOOK": CLAIM.MEASUREMENT,
+    "STEM_END_HEAD_LEDGER_INK": CLAIM.MEASUREMENT,
     #: ROADMAP 2.56: a position COUNTED OFF PRINTED LEDGERS -- the ledgers
     #: found, kept or refused, and the line-or-space call are all
     #: interpretations of the ink, so unlike the geometry row it is not a

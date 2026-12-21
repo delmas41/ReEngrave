@@ -417,6 +417,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `stacked_upper.py` | U | NOT YET CLASSIFIED | - | open |
 | `staff_family.py` | U | NOT YET CLASSIFIED | - | open |
 | `stem_end_heads.py` | A | a stem with no head is a note we have not seen: look at its end | Sean 2026-10-01 (2.179 "if there are stems then there are notes") | kept |
+| `stem_end_ledger_ink.py` | A | a head found at a stem's end beyond the staff is kept where the short lines it has passed are printed at its own place, counted from the ink at its x, never from ledger boxes; only adds, never moves a step (ROADMAP 2.604, OFF) | Sean 2026-09-29 (page-facts: a head outside the staff touches a ledger line or has one through it) + 2026-11-17 (count the printed lines outward) | kept |
 | `stem_group_ink.py` | U | NOT YET CLASSIFIED | - | open |
 | `stem_ink_join.py` | A | a head's stem is the stem whose ink touches the head's ink (never across paper, never through a neighbour's ink, never two stems drawn in one line); a tall chord's stem touches two heads (flag OMR_CHORD_BY_STEM_INK, ROADMAP 2.375, default OFF) | Sean 2026-11-18 ('when joining things ... we use the ink'), 2026-11-30 chord-value sheets | new: OFF |
 | `stem_strokes.py` | U | NOT YET CLASSIFIED | - | open |
