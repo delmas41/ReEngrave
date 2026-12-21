@@ -98,6 +98,15 @@ BEAM_DX_SP = 1.0           # the stem the beam belongs to, at the tip, stands wi
 ORDER = ("at", "passed", "carry")          # round 4: "over" (the look straight over or under the tip, up to OVER_SP) is gone
 SHARED_INK_NAMES_NEITHER = True
 CURVE_STOPS_AT_ANY_INK = True
+#: round 5's three guards (each a rule, named so a control can take it out and fail) --
+#:   the carried curve names a NOTE, never which head of a chord (full-size Litolff p3 Clarinet 84: the upper tie of a two-head chord, its curve carried
+#:   on into the LOWER head, written as a slur that displaced his tie);
+#:   the carried curve never answers the binder's "a head nobody read stands at this end" (rule 8: a guess never turns "cannot tell" into an answer;
+#:   pocket Litolff p6 Horn 168, the unread upper C of bar 169);
+#:   the reader finishes an arc the binder began: a run NEITHER of whose ends the binder bound is not this reader's (Breitkopf p1 Violin 16, a beam's ink)
+CARRY_NAMES_NO_CHORD_HEAD = True
+CARRY_NEVER_PAST_UNREAD_HEAD = True
+NEEDS_ONE_BOUND_END = True
 
 #: the reason word of an end bound by the tip touching its note, standing over it, and by the carried curve
 BY_TOUCH = "tip_touches_its_note"
@@ -112,6 +121,10 @@ OVER_ANOTHER_ARC = "curve_meets_another_arc"
 OTHER_INK = "curve_meets_ink_of_no_note"
 TWO_PASSED = "two_notes_just_passed"
 PASSED_NO_INK = "note_just_passed_has_no_ink_of_its_own"
+#: round 5 refusals
+CHORD_HEAD_UNREAD = "carried_curve_names_no_head_of_a_chord"
+UNREAD_HEAD_AT_END = "carried_curve_never_answers_a_head_nobody_read"
+NO_END_BOUND = "neither_end_bound_by_the_binder"
 #: the blue words of a guessed end (written once, at the arc's first note) and the guess's rule name
 GUESS_RULE = "arc_end_by_its_carried_curve"
 GUESS_WORD = "slur end: its curve carried on"
@@ -563,7 +576,10 @@ def witness_of_run(ink: Dict[str, Any], notes: Dict[str, Any], tips: Dict[str, A
     def comp(o: int) -> Any:
         c = (strokes.get(int(o)) or {}).get("component")
         return None if c is None or int(c) < 0 else int(c)
-    out: Dict[str, Any] = {"keys": {}}
+    out: Dict[str, Any] = {"keys": {}, "heads": {}}
+    n_heads: Dict[str, int] = {}
+    for _i, _nid in (notes.get("note_of_head") or {}).items():
+        n_heads[_nid] = n_heads.get(_nid, 0) + 1
     first_step = 1.5 / max(sp, 1e-6) + 1e-6
     places = note_places(notes)
     for side in ("left", "right"):
@@ -593,6 +609,7 @@ def witness_of_run(ink: Dict[str, Any], notes: Dict[str, Any], tips: Dict[str, A
                 return [round(float(g), 3), None, "shared" if len(sh) > 1 else None, int(o), sorted(sh)]
             ks = _member_keys(notes, o, got[0], got[1])
             out["keys"][got[0]] = list(notes["keys"].get(got[0]) or ())
+            out["heads"][got[0]] = n_heads.get(got[0], 1)          # round 5: how many heads the note has (a chord: more than one)
             return [round(float(g), 3), got[0], got[1], int(o), ks]
         res: Dict[str, Any] = {"tip": tip, "carry_stop": w.get("carry_stop"), "sp": sp}
         at: Dict[int, float] = {}
@@ -661,7 +678,8 @@ def _one(items: Sequence[Sequence[Any]]) -> Tuple[Optional[Sequence[Any]], Set[s
     return next(it for it in items if it[1]), ns
 
 
-def decide_open_end(w: Dict[str, Any], keys: Dict[str, List[str]], home_keys: Set[str], side: Optional[str] = None) -> Dict[str, Any]:
+def decide_open_end(w: Dict[str, Any], keys: Dict[str, List[str]], home_keys: Set[str], side: Optional[str] = None,
+                    heads_of: Optional[Dict[str, int]] = None) -> Dict[str, Any]:
     """THE RULE (module doc) on one open end's witness (`witness_of_run`'s side), round 4's order:
       1. ON ITS NOTE: note ink at the tip itself -- one note: that note (READ); two: open.
       2. JUST PAST ITS NOTE (Sean 2026-12-20: a slur ends on the last note its ink stands over, even if the tip runs a little past it): the note of the
@@ -700,6 +718,10 @@ def decide_open_end(w: Dict[str, Any], keys: Dict[str, List[str]], home_keys: Se
     it, ns = _one(cs)
     if it is None:
         return {"refused": TWO_NOTES if ns else OTHER_INK, "candidates": sorted(ns), "margin_spaces": None, "part": "carry"}
+    if CARRY_NAMES_NO_CHORD_HEAD and int((heads_of or {}).get(it[1], 1)) > 1:
+        # round 5: the carried curve names the NOTE, never which of a chord's heads -- and the head decides the arc's kind (one pitch: a tie; two: a
+        # slur). Full-size Litolff p3 Clarinet 84: the upper tie of a two-head chord, its curve carried on, met the LOWER head first. Open.
+        return {"refused": CHORD_HEAD_UNREAD, "candidates": [it[1]], "margin_spaces": None, "part": "carry"}
     return bind(it, BY_CARRY)
 
 
@@ -719,6 +741,8 @@ def member_of(member_keys: Sequence[str], heads: Sequence[Dict[str, Any]], usabl
 
 
 ASKED_NOT = ("edge",)
+#: the binder's refusal "head-shaped ink nobody read stands at this end" (`arc_claim.UNREAD_INK_AT_END`; kept as a string: this module imports no pipeline)
+UNREAD_INK_AT_END = "unread_ink_at_end"
 
 
 def fill_open_ends(b: Dict[str, Any], d: Dict[str, Any], heads: Sequence[Dict[str, Any]], usable: Any) -> Dict[str, Any]:
@@ -729,6 +753,15 @@ def fill_open_ends(b: Dict[str, Any], d: Dict[str, Any], heads: Sequence[Dict[st
     wit = d.get("open_ends") or {}
     keys = wit.get("keys") or {}
     home_keys = {h["key"] for h in heads if not h.get("tip")}
+    if NEEDS_ONE_BOUND_END and not any((b.get(s_) or {}).get("head") is not None or (b.get(s_) or {}).get("edge") for s_ in ("left", "right")):
+        # round 5: the reader finishes an arc the binder began -- a run neither of whose ends the binder bound (nor the system's edge) is no arc the
+        # binder read on these notes; whether a run is a slur at all is not this reader's question (Breitkopf p1 Violin 16: a beam's ink, both ends
+        # bound by this reader alone, written as a slur he never printed)
+        for s_ in ("left", "right"):
+            e = b.get(s_) or {}
+            if e.get("unbound"):
+                b[s_] = dict(e, open_end_refused=NO_END_BOUND)
+        return b
     for s_ in ("left", "right"):
         e = b.get(s_) or {}
         if e.get("head") is not None or not e.get("unbound") or any(e.get(k) for k in ASKED_NOT):
@@ -736,7 +769,11 @@ def fill_open_ends(b: Dict[str, Any], d: Dict[str, Any], heads: Sequence[Dict[st
         w = wit.get(s_)
         if not w:
             continue
-        r = decide_open_end(w, keys, home_keys, s_)
+        r = decide_open_end(w, keys, home_keys, s_, wit.get("heads"))
+        if CARRY_NEVER_PAST_UNREAD_HEAD and r.get("by") == BY_CARRY and e.get("unbound") == UNREAD_INK_AT_END:
+            # round 5: the binder found head-shaped ink nobody read standing at this end ("cannot tell", `arc_claim.UNREAD_INK_AT_END`); the carried
+            # curve is a guess and never turns that into an answer (rule 8). Ink AT the tip, or the note just passed, still reads it.
+            r = {"refused": UNREAD_HEAD_AT_END, "candidates": [r["note"]] + [str(c) for c in (e.get("candidates") or ())], "margin_spaces": None}
         if r.get("note") is None:
             b[s_] = dict(e, open_end_refused=r.get("refused"), open_end_candidates=r.get("candidates"), open_end_margin_spaces=r.get("margin_spaces"))
             continue
