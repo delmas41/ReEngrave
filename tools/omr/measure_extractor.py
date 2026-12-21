@@ -198,6 +198,10 @@ _DETECT_BARLINES_COUNTER_KEYS = frozenset({
     "n_barline_columns_rejected_no_through_ink",
     "n_barline_columns_abstained",
     "n_barline_strokes_joined_one_sign",
+    "n_barline_columns_broken_for_a_word",
+    "n_barline_columns_broken_near_miss",
+    "n_barline_columns_stems_beside_a_barline",
+    "n_barline_columns_close_pair_unsettled",
 })
 _EXTRACT_MEASURES_COUNTER_KEYS = frozenset({
     "n_one_line_staves_excluded_from_cells",
@@ -1077,14 +1081,21 @@ def detect_barlines(pws: PageWithStaves) -> PageWithStaves:
               len(clusters) - len(accepted))
         n_before_outliers = len(accepted)
         # ROADMAP 2.221 m2 (`OMR_BARLINE_SYSTEM_COLUMNS`, default ON): the system's columns read once, through-ink first.
-        _sys_cols = (_system_barline_columns(bin_img, staves, clusters, cluster_obs, _x_by_staff, _drop_close_outliers(accepted), counts)
+        # ROADMAP 2.612 (both OFF, STAGED page-wide pass only): a barline broken for a word is read; a row of stems beside a barline is not
+        # a second one, and `_drop_close_outliers` no longer decides where system columns are read. Unset: the call is the one above it was.
+        _may_break = _barline_may_break_for_a_word_enabled(pws)
+        _stems_beside = _stems_beside_a_barline_enabled(pws)
+        _census: list | None = [] if (_may_break or _stems_beside) else None
+        _sys_cols = (_system_barline_columns(bin_img, staves, clusters, cluster_obs, _x_by_staff, _drop_close_outliers(accepted), counts,
+                                             may_break=_may_break, stems_beside=_stems_beside,
+                                             accepted_raw=list(accepted) if _stems_beside else None, census=_census)
                      if _system_columns_enabled(pws) and n_staves >= 3 else None)
         if _sys_cols is not None:
             accepted = _sys_cols[0]
             for _x, _ev in _sys_cols[1].items():
                 evidence[_x] = {**evidence.get(_x, {}), "n_votes": _ev["n_votes"], "n_staves_in_system": n_staves,
                                 "min_votes": min_votes, "connectivity": _ev["coverage"], "span_ink": None,
-                                "accept_prong": "system_column"}
+                                "accept_prong": _ev.get("reason", "system_column")}
             n_before_outliers = len(accepted)
         # THE ONE STRUCTURE PASS (Sean 2026-10-29: no new reading pass per symbol): this system's columns and left-edge rules, once, for
         # every claimant to read (`pws.system_structure[system_index]`; 2.221 m1b claims brackets and braces from it).
@@ -1095,6 +1106,9 @@ def detect_barlines(pws: PageWithStaves) -> PageWithStaves:
                 "columns": [{"x": x, **{k: v for k, v in e.items() if k in ("span", "staff_indices", "reinforced", "n_votes")}}
                             for x, e in sorted((_sys_cols[1] if _sys_cols is not None else {}).items())],
                 "left_edge": _left_edge_read(bin_img, staves, edge_by_left=_left_edge_by_left(pws))}
+            if _census is not None:
+                # ROADMAP 2.612: one line per column the two switches read or could not settle (only with a switch on)
+                pws.system_structure[sys_idx]["barline_census"] = list(_census)
         # Second pass: outlier-small-gap rejection. Real measure widths
         # cluster tightly; false-positive columns produce abnormally small
         # gaps. Remove the smaller member of any adjacent pair whose gap is
@@ -1156,6 +1170,58 @@ def _one_sign_enabled(pws=None) -> bool:
     if pws is not None and not getattr(pws, "staged_page_wide", False):
         return False
     return os.environ.get(ONE_SIGN_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+# ─── ROADMAP 2.612: a barline the printer breaks for a word is still a barline; a row of stems beside a barline is never a second one ───
+#
+# THE RULE (wording ours, Sean 2026-12-21, shown Sheet B: "Yes, build it"; page-facts, DECISIONS): "A barline runs from the top line to the
+# bottom line of every staff in the system, whether the staff holds notes or rests. Between the staves the printer may break it for a word. A
+# row of stems stands only where there are notes, and each stem ends at a notehead. A row of stems right beside a real barline is never a
+# second barline." NEVER a barline from stems alone, however many staves they stand on; never a barline refused only because a word breaks it
+# between the staves; never a silent choice where the rule cannot tell (counted). Both switches STAGED page-wide pass only, both OFF.
+BREAK_FOR_A_WORD_ENV = "OMR_BARLINE_MAY_BREAK_FOR_A_WORD"
+STEMS_BESIDE_ENV = "OMR_STEMS_BESIDE_A_BARLINE_ARE_NOT_A_BARLINE"
+
+#: "Runs through, broken": in a gap the system's own barlines run through, the rule's line is inked on at least this share of the rows the
+#: system's SURE barlines (through-ink columns) ink in that same gap -- in EVERY such gap. The number beside the rule, never the rule:
+#: measured 2026-12-21 on 32 systems of three scans (full-size Litolff pp 1-3, 5, 7-9; Brahms pp 1, 4; pocket Litolff pp 2-4, 6, 8-10):
+#: every real barline the gap test misses or half-misses fills its worst usual gap at 0.64-0.75 of the sure barlines' fill (11 columns;
+#: full-size p7 s0 x=3155, the missed one, 0.75); every majority look-alike leaves its worst usual gap at 0.25 or less (19 columns; the
+#: nearest, the chord stems at full-size p8 s1 x=2854, 0.25). "Most gaps" instead of every gap would read that chord (6 of 7 gaps >= 0.5).
+BROKEN_RULE_SHARE_OF_SURE = 0.5
+
+
+def _staged_allow(env: str, pws=None) -> bool:
+    """Allow-list switch (1/true/yes/on enables), read only for a page the STAGED page-wide pass reads (`pws.staged_page_wide`): a LEGACY
+    caller never sees it, whatever the environment says."""
+    if pws is None or not getattr(pws, "staged_page_wide", False):
+        return False
+    return os.environ.get(env, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _barline_may_break_for_a_word_enabled(pws=None) -> bool:
+    """ROADMAP 2.612: `OMR_BARLINE_MAY_BREAK_FOR_A_WORD`, default OFF (allow-list). STAGED page-wide pass only."""
+    return _staged_allow(BREAK_FOR_A_WORD_ENV, pws)
+
+
+def _stems_beside_a_barline_enabled(pws=None) -> bool:
+    """ROADMAP 2.612: `OMR_STEMS_BESIDE_A_BARLINE_ARE_NOT_A_BARLINE`, default OFF (allow-list). STAGED page-wide pass only."""
+    return _staged_allow(STEMS_BESIDE_ENV, pws)
+
+
+def _gap_rule_fill(bin_img: np.ndarray, upper: Staff, lower: Staff, x_up: float, x_low: float) -> float | None:
+    """ROADMAP 2.612. How much of the gap between two staves the rule's own line inks: the share of the gap's rows inked on the ONE best
+    column within +-8 px of the line (the same window `_gap_has_rule` reads; one column, never a window, so a stem beside a slur does not
+    add up). Read from the INK; None where the gap is too narrow to read."""
+    top, bot = upper.bottom_y + 1, lower.top_y
+    if bot - top < 3:
+        return None
+    w = bin_img.shape[1]
+    c = int(round((x_up + x_low) / 2.0))
+    lo, hi = max(0, c - 8), min(w, c + 9)
+    if lo >= hi:
+        return None
+    return float((bin_img[top:bot, lo:hi] < 128).mean(axis=0).max())
 
 
 def _stroke_runs(share: np.ndarray, floor: float = 0.9) -> list[tuple[int, int]]:
@@ -1388,7 +1454,8 @@ def _gap_has_rule(bin_img: np.ndarray, upper: Staff, lower: Staff, x_up: float, 
     return any((b - a + 1) <= 0.7 * sp for a, b in runs)
 
 
-def _system_barline_columns(bin_img, staves, clusters, cluster_obs, x_by_staff_of, accepted_old, counts):
+def _system_barline_columns(bin_img, staves, clusters, cluster_obs, x_by_staff_of, accepted_old, counts, *,
+                            may_break: bool = False, stems_beside: bool = False, accepted_raw=None, census=None):
     """Read the system's barline columns ONCE, on the page raster, through-ink first (Sean 2026-10-29: "sometimes the barlines extend
     the length of the whole system"). Returns (accepted xs, {x: evidence}) or None = leave the old columns alone.
 
@@ -1404,11 +1471,30 @@ def _system_barline_columns(bin_img, staves, clusters, cluster_obs, x_by_staff_o
       * no through-ink, a MAJORITY show a rule and NO gap holds it: a stem alignment in a system whose barlines run through the gaps;
         REJECTED if cut.
       * anything else (half-and-half; a majority with some through-ink): ABSTAIN, the old decision stands (counted).
+
+    ROADMAP 2.612 (both OFF; STAGED only; the caller reads the switches). The rule, as a musician says it: "A barline runs from the top line
+    to the bottom line of every staff in the system, whether the staff holds notes or rests. Between the staves the printer may break it for
+    a word. A row of stems stands only where there are notes, and each stem ends at a notehead. A row of stems right beside a real barline is
+    never a second barline."
+      * `may_break` (`OMR_BARLINE_MAY_BREAK_FOR_A_WORD`): a column a MAJORITY of the staves see as a rule, which is no through-ink column, is
+        a barline where it RUNS THROUGH, BROKEN, every gap the system's other barlines run through: in each, its line is inked on at least
+        `BROKEN_RULE_SHARE_OF_SURE` of the rows this system's sure (through-ink) barlines ink there (`_gap_rule_fill`). Whether the break IS
+        a word is not known here: the words are read later on the page (GATHER, after `extract_measures`), so the ink test alone decides.
+        Never from stems alone: a column that leaves any usual gap less than that share filled is not read by this rule; one that fills
+        most (75%) but not all is a near miss, kept as today and COUNTED.
+      * `stems_beside` (`OMR_STEMS_BESIDE_A_BARLINE_ARE_NOT_A_BARLINE`): `_drop_close_outliers` no longer decides here (`accepted_raw`, the
+        columns before it, is the old decision read). A column kept only on the old rule's word (ABSTAIN) that does not run through the
+        usual gaps even broken, standing nearer a barline that does than this system's narrowest bar between such barlines, is not a second
+        barline (counted). A column that does not fill the gaps but has no such neighbour, or a pair where neither runs through: kept as
+        today (the old rule's choice), COUNTED as unsettled.
+    `census`, when given, receives one line per column these switches read or could not settle.
     """
     ordered = sorted(staves, key=lambda s: s.top_y)
     n = len(ordered)
     pos = {s.staff_index: i for i, s in enumerate(ordered)}
+    reads_fill = may_break or stems_beside
     cands = []
+    fills_of: list[list[float | None]] = []
     for ci, cl in enumerate(clusters):
         x = int(round(sum(cl) / len(cl)))
         votes = {pos[si] for _x, si in cluster_obs[ci] if si in pos}
@@ -1427,12 +1513,16 @@ def _system_barline_columns(bin_img, staves, clusters, cluster_obs, x_by_staff_o
         def _x_at(y: float, _s=slope, _i=icpt, _have=bool(pts), _x=x) -> float:
             return _s * y + _i if _have else float(_x)
         crossed = set()
+        fills: list[float | None] = []
         for g in range(n - 1):
             xu = _x_at(float(ordered[g].bottom_y))
             xl = _x_at(float(ordered[g + 1].top_y))
             if _gap_has_rule(bin_img, ordered[g], ordered[g + 1], xu, xl):
                 crossed.add(g)
+            if reads_fill:
+                fills.append(_gap_rule_fill(bin_img, ordered[g], ordered[g + 1], xu, xl))
         cands.append((x, votes, crossed))
+        fills_of.append(fills)
     core = [c for c in cands if c[2] and len(c[1]) >= 0.75 * n]
     if not core:
         return None
@@ -1440,49 +1530,134 @@ def _system_barline_columns(bin_img, staves, clusters, cluster_obs, x_by_staff_o
     consensus = {g for g, k in gcount.items() if k * 2 >= len(core)}
     if not consensus:
         return None
-    old = list(accepted_old)
+    old = list(accepted_raw) if (stems_beside and accepted_raw is not None) else list(accepted_old)
+    today = list(accepted_old)
 
-    def was_cut(x: int) -> bool:
-        return any(abs(a - x) <= 12 for a in old)
+    def was_cut(x: int, _old=old) -> bool:
+        return any(abs(a - x) <= 12 for a in _old)
+
+    def was_cut_today(x: int) -> bool:
+        return any(abs(a - x) <= 12 for a in today)
 
     out: list[int] = []
     ev: dict[int, dict[str, object]] = {}
     x_lo = float(np.median([s.x_start for s in ordered]))
-    edge = 4.0 * float(np.median([s.line_spacing_px for s in ordered]))
-    for x, votes, crossed in cands:
-        if x - x_lo < edge:
-            # the system's header column (brace, bracket, opening rule, clef): no bar stands here, `_measure_x_boundaries` drops it
-            # whatever; this reader leaves what the old rule did.
-            continue
+    sp_sys = float(np.median([s.line_spacing_px for s in ordered]))
+    edge = 4.0 * sp_sys
+
+    def _through(votes, crossed):
         coverage = len(crossed & consensus) / len(consensus)
         joined: set[int] = set()
         for g in crossed:
             joined.update((g, g + 1))
         # Ink through three or more gaps in a row on the rule's own line is a rule, not a stem: the staves that show no rule of their own
         # (clipped, faint) are reinforced. A rule through only one or two gaps must ALSO be seen on half the staves it joins.
-        if (coverage >= 0.75 and len(votes) >= 2 and joined
-                and (len(crossed) >= 3 or len(votes & joined) * 2 >= len(joined))):
+        ok = (coverage >= 0.75 and len(votes) >= 2 and joined
+              and (len(crossed) >= 3 or len(votes & joined) * 2 >= len(joined)))
+        return bool(ok), coverage, joined
+
+    # ROADMAP 2.612: this system's own measure of "runs through" -- how its SURE barlines fill each usual gap (read only with a switch on)
+    broken_share: list[float | None] = [None] * len(cands)
+    broken_frac: list[float] = [0.0] * len(cands)
+    if reads_fill:
+        sure = [i for i, (x, votes, crossed) in enumerate(cands) if x - x_lo >= edge and _through(votes, crossed)[0]]
+        sure_fill = {}
+        for g in consensus:
+            vals = [fills_of[i][g] for i in sure if fills_of[i][g] is not None]
+            sure_fill[g] = float(np.median(vals)) if vals else None
+        if sure and all(v for v in sure_fill.values()):
+            for i in range(len(cands)):
+                r = [(fills_of[i][g] or 0.0) / sure_fill[g] for g in sorted(consensus)]
+                broken_share[i] = min(r)
+                broken_frac[i] = sum(1 for v in r if v >= BROKEN_RULE_SHARE_OF_SURE) / len(r)
+
+    def _runs_through_broken(i: int) -> bool:
+        return broken_share[i] is not None and broken_share[i] >= BROKEN_RULE_SHARE_OF_SURE
+
+    def _line(i: int, x: int, votes, what: str, **kw) -> None:
+        if census is not None:
+            census.append({"x": int(x), "n_votes": len(votes), "n_staves": n, "what": what,
+                           "worst_gap_share_of_sure": None if broken_share[i] is None else round(broken_share[i], 3),
+                           "gaps_at_share": round(broken_frac[i], 3), **kw})
+
+    # the barlines that run through (sure, and -- with `may_break` -- broken for a word): the neighbours a row of stems is measured against
+    running: list[int] = []
+    if stems_beside:
+        for i, (x, votes, crossed) in enumerate(cands):
+            if x - x_lo < edge:
+                continue
+            if _through(votes, crossed)[0] or (may_break and len(votes) / n > 0.5 and _runs_through_broken(i)):
+                running.append(x)
+        running.sort()
+    narrowest = min((b - a for a, b in zip(running, running[1:])), default=None)
+
+    for i, (x, votes, crossed) in enumerate(cands):
+        if x - x_lo < edge:
+            # the system's header column (brace, bracket, opening rule, clef): no bar stands here, `_measure_x_boundaries` drops it
+            # whatever; this reader leaves what the old rule did.
+            continue
+        ok, coverage, joined = _through(votes, crossed)
+        if ok:
             out.append(x)
             ev[x] = {"n_votes": len(votes), "coverage": round(coverage, 3),
                      "span": "through_system" if len(crossed) == n - 1 else "through_group",
-                     "staff_indices": [ordered[i].staff_index for i in sorted(joined)],
-                     "reinforced": [ordered[i].staff_index for i in sorted(joined - votes)]}
+                     "staff_indices": [ordered[i_].staff_index for i_ in sorted(joined)],
+                     "reinforced": [ordered[i_].staff_index for i_ in sorted(joined - votes)]}
             _bump(counts, "n_barline_columns_through_ink")
             _bump(counts, "n_barline_columns_reinforced_staves", len(joined - votes))
             if not was_cut(x):
                 _bump(counts, "n_barline_columns_added_missed")
             continue
         frac = len(votes) / n
+        if may_break and frac > 0.5:
+            if _runs_through_broken(i):
+                # a barline the printer breaks for a word: it runs top line to bottom line on the staves and through every usual gap
+                span_staves: set[int] = set(votes)
+                for g in consensus:
+                    span_staves.update((g, g + 1))
+                out.append(x)
+                ev[x] = {"n_votes": len(votes), "coverage": round(coverage, 3),
+                         "span": "through_system" if len(consensus) == n - 1 else "through_group",
+                         "staff_indices": [ordered[i_].staff_index for i_ in sorted(span_staves)],
+                         "reinforced": [ordered[i_].staff_index for i_ in sorted(span_staves - votes)],
+                         "reason": "system_column_broken_for_a_word"}
+                _bump(counts, "n_barline_columns_broken_for_a_word")
+                if not was_cut(x):
+                    _bump(counts, "n_barline_columns_added_missed")
+                _line(i, x, votes, "broken_for_a_word", was_cut=was_cut(x))
+                continue
+            if broken_frac[i] >= 0.75:
+                # fills most of the usual gaps but leaves one under the share: the rule cannot tell -- kept as today, counted
+                _bump(counts, "n_barline_columns_broken_near_miss")
+                _line(i, x, votes, "broken_near_miss", was_cut=was_cut(x))
         if frac < 0.5 or (frac > 0.5 and not crossed):
             if was_cut(x):
                 _bump(counts, "n_barline_columns_rejected_no_through_ink")
+            if frac > 0.5:
+                _line(i, x, votes, "refused_no_gap_holds_it", was_cut=was_cut(x))
             continue
         if was_cut(x):
+            if stems_beside and not _runs_through_broken(i):
+                near = min((abs(x - r) for r in running), default=None)
+                if near is not None and narrowest is not None and near < narrowest:
+                    # a row of stems right beside a real barline is never a second barline
+                    _bump(counts, "n_barline_columns_stems_beside_a_barline")
+                    _line(i, x, votes, "stems_beside_a_barline", beside_sp=round(near / sp_sys, 2),
+                          narrowest_bar_sp=round(narrowest / sp_sys, 2))
+                    continue
+            if stems_beside and not was_cut_today(x):
+                # the old rule's blind tie-break dropped it today; neither the ink nor a neighbour settles it -- kept as today, counted
+                _bump(counts, "n_barline_columns_close_pair_unsettled")
+                _line(i, x, votes, "close_pair_unsettled")
+                continue
             out.append(x)
             ev[x] = {"n_votes": len(votes), "coverage": round(coverage, 3), "span": "per_staff",
-                     "staff_indices": [ordered[i].staff_index for i in sorted(votes)], "reinforced": []}
+                     "staff_indices": [ordered[i_].staff_index for i_ in sorted(votes)], "reinforced": []}
             _bump(counts, "n_barline_columns_abstained")
-    for a in old:
+            _line(i, x, votes, "abstained_kept")
+        elif frac > 0.5:
+            _line(i, x, votes, "refused_old_rule_did_not_cut")
+    for a in today:
         if a - x_lo < edge:
             out.append(a)
             ev[a] = {"n_votes": 0, "coverage": 0.0}
