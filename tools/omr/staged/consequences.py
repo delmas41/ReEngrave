@@ -267,6 +267,8 @@ def _stacked_upper_verdict(log: Log, row: Any, pos_basis: str, kind: str, basis:
     # where two witnesses of different sources (the line's entry into the head; the page's own heads) name the same one of ITS steps,
     # that step is written first, still GUESSED (blue) with every step carried. A head written as today whose ink's near steps name two
     # or more (`NEAR_STEPS_BLUE`) is carried the same way, the box's step first unless the second look names another.
+    # ROADMAP 2.610 (`OMR_BOXED_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, OFF): "a half note sits where it looks like this page's own half notes" --
+    # where the two witnesses do not agree, the page's own half-note pictures (gathered on the same row) choose among its own steps; blue.
     from . import head_place_second as _HPS
     second, near, look = None, None, None
     if pos_basis == row.id and _HPS.enabled():
@@ -293,7 +295,8 @@ def _stacked_upper_verdict(log: Log, row: Any, pos_basis: str, kind: str, basis:
                 seen.add(n); hcands.append(Candidate(n, 1.0))
         return log.record(Verdict(
             id=log._next_id("vrd"), subject=row.subject, quantity=Q.PITCH, outcome=Outcome.DECIDED, value=hn[0],
-            decider="restate_pitch", reason=(_HPS.PITCH_REASON if second is not None else _HPS.NEAR_PITCH_REASON if near else
+            decider="restate_pitch", reason=(_HPS.PICTURES_PITCH_REASON if (second is not None and _HPS.chosen_by(look, hc)[1] == "pictures")
+                                             else _HPS.PITCH_REASON if second is not None else _HPS.NEAR_PITCH_REASON if near else
                                              _HPI.DISAGREE_PITCH_REASON if d.get("head_place_box_disagrees") is not None else _HPI.GUESS_PITCH_REASON),
             considered=basis, basis=basis, candidates=tuple(hcands),
             detail=dict(head_place_candidates=[int(s) for s in hc], candidate_sources=[_HPI.SOURCE] * len(hcands),

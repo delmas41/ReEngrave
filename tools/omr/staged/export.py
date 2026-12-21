@@ -684,7 +684,9 @@ def stacked_upper_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
              # r13: a passed ink reading whose step differs from the box's (main's today): both steps, the ink's first
              _hpi.DISAGREE_PITCH_REASON: _hpi.DISAGREE_REASON,
              # r15: the second look chose which carried step is written first; or the ink's near steps carried (`head_place_second`)
-             _hps.PITCH_REASON: _hps.REASON, _hps.NEAR_PITCH_REASON: _hps.NEAR_REASON}
+             _hps.PITCH_REASON: _hps.REASON, _hps.NEAR_PITCH_REASON: _hps.NEAR_REASON,
+             # 2.610 (`OMR_BOXED_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`): the page's own half-note pictures chose which carried step is first
+             _hps.PICTURES_PITCH_REASON: _hps.PICTURES_REASON}
     if v is None or v.get("outcome") != "decided" or v.get("reason") not in rules:
         return None
     src = list((v.get("detail") or {}).get("candidate_sources") or ())
