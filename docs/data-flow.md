@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 156 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 26 gaps; 377 flag predicates; 31 record calls this map cannot resolve.
+Today: 156 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 26 gaps; 378 flag predicates; 31 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -828,7 +828,7 @@ Which edition and movement this is; scanned or engraved.
 - `claimed_area` read by INFER: `infer rule carry_clef_past_unread_mark`, `infer rule collapse_slot_index_to_family_block`, `inferences.py:_clef_read_on`
 - `claimed_area` read by EXPORT: `export.py:_after_unread_clef`, `export.py:_clef_changes_by_bar`, `export.py:_clef_mid_bars`
 - `claimed_area` read by tools: `ink_owner.py:ask`, `ink_owner.py:head_read_sets_aside`, `page_ledger.py:GatherLedger.absorb`
-- `claimed_area` read only OFF by default: `adjudicators/family_precision.py:adjudicate_rest_is_not_a_rest`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `gather.py:gather_key_object`, `page_beams.py:gather_page_beams`, `page_claim_names.py:gather_page_claim_names`
+- `claimed_area` read only OFF by default: `adjudicators/family_precision.py:adjudicate_rest_is_not_a_rest`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `adjudicators/ownership.py:_open_end_notes`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `gather.py:gather_key_object`, `page_beams.py:gather_page_beams`, `page_claim_names.py:gather_page_claim_names`
 - `claimed_area` belongs to: `--mark clef`, `--mark key`, `--mark meter`, `--mark header`, `--mark notehead`, `--mark stem`, `--mark accidental`, `--mark arc`, `--mark hairpin`, `--mark word`, `--mark tremolo`, `--mark barline`, `--mark bracket`, `--mark ink`
 
 ### `clef` (Q.CLEF) -- LIVE
@@ -1112,7 +1112,7 @@ Which edition and movement this is; scanned or engraved.
 - `glyph_box` read by INFER: `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `inferences.py:_events_with_x`, `inferences.py:_simultaneous_heads`
 - `glyph_box` read by EXPORT: `export.py:_attach_unplaced`, `export.py:_bar_has_other_head_or_rest_box`, `export.py:_clipped_piece_of_the_next_staff`, `export.py:_detector_view_census`, `export.py:_file_dropped_heads`, `export.py:_head_touches_a_letter_or_whole_rest`, `export.py:_notehead_page_boxes`, `export.py:_other_mark_boxes`, `export.py:_page_own_heads`, `export.py:_page_own_hollow_census`, `export.py:_place_notes`, `export.py:_rest_box_is_the_found_rest_or_the_next_staffs`, `export.py:_rest_twin_in_bar`, `export.py:_settle_folded_pitches`, `export.py:_step_rule_heads`, `export.py:coverage`, `export_unison.py:arc_side`
 - `glyph_box` read by tools: `ink_owner.py:_mark_claims`, `not_dropped.py:_boxes_on_claim_ink`, `trace.py:empty_claims`, `trace.py:population_of`
-- `glyph_box` read only OFF by default: `adjudicators/family_precision.py:_rest_off_center_refusal`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/ownership.py:adjudicate_wedge_anchor`, `adjudicators/rhythm.py:_whole_head`, `adjudicators/rhythm.py:stem_reach_equivalent`, `adjudicators/stroke_owner.py:_ink_consult`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `adjudicators/text.py:_near_miss_words`
+- `glyph_box` read only OFF by default: `adjudicators/family_precision.py:_rest_off_center_refusal`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/ownership.py:_open_end_notes`, `adjudicators/ownership.py:adjudicate_wedge_anchor`, `adjudicators/rhythm.py:_whole_head`, `adjudicators/rhythm.py:stem_reach_equivalent`, `adjudicators/stroke_owner.py:_ink_consult`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `adjudicators/text.py:_near_miss_words`
 - `glyph_box` belongs to: `--mark notehead`, `--mark arc`, `--mark hairpin`, `--mark dynamic`, `--mark box`
 
 ### `glyph_conf` (Q.GLYPH_CONF) -- LIVE
@@ -1635,6 +1635,7 @@ Which edition and movement this is; scanned or engraved.
 - `page_arc_binding` decided by: ADJUDICATE `adjudicators/ownership.py:adjudicate_page_arc_binding`
 - `page_arc_binding` read by EVALUATE: `rule settle_page_arc_by_sounding`
 - `page_arc_binding` read by EXPORT: `export.py:_arc_follows_guess_index`, `export.py:_arc_reading`, `export.py:_found_head_stem_mates`
+- `page_arc_binding` read only OFF by default: `export.py:_arc_follows_guess_index`
 - `page_arc_binding` belongs to: `--mark arc`
 
 ### `page_beam` (Q.PAGE_BEAM) -- ONLY-BEHIND-AN-OFF-FLAG
@@ -1697,6 +1698,7 @@ Which edition and movement this is; scanned or engraved.
 - `page_stroke` filed by: GATHER `page_strokes.py:gather_page_strokes`
 - `page_stroke` declared in `wants` (not a read): `adjudicate_arc_kind`, `adjudicate_duration`, `adjudicate_empty_bar_whole_rest`, `adjudicate_page_arc_binding`, `adjudicate_rest_is_not_a_rest`, `adjudicate_tremolo_binding`
 - `page_stroke` read by ADJUDICATE: `adjudicators/family_precision.py:_rest_flag_page_strokes`, `adjudicators/ownership.py:_unread_head_ink`, `adjudicators/rest_search.py:_page_blocks`, `adjudicators/rhythm.py:_missed_dot_page`, `adjudicators/rhythm.py:_page_ink`, `adjudicators/tremolo_binding.py:adjudicate_tremolo_binding`
+- `page_stroke` read only OFF by default: `adjudicators/ownership.py:_open_end_notes`
 - `page_stroke` belongs to: `--mark ink`
 
 ### `part_key` (Q.PART_KEY) -- LIVE
