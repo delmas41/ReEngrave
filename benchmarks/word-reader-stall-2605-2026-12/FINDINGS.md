@@ -30,3 +30,24 @@ staff without its name and eight Violin bars empty and red).
 - ROUND 2 (the fix): the worker reports a failed request as UNREAD and asks again on a fresh server; a run owns its own server
   and never stops one it did not start; the label cascade never falls to the second reader because the first was unreachable;
   unread crops are counted in the run's summary.
+
+## Round 2 (2026-12-20 afternoon and evening; Opus; `origin/lane-2.605` 7d24cf557, two commits; shared readers `_surya_worker.py`, `staff_labels_surya.py`, the label read in `contextual._read_labels_for_page`, `staged/run_meter.py`; no new switch; proof = Brahms p1 read three ways, files in the manager's scratchpad `l2605r2/`, compared by the manager): a run owns its own reader; a failed read is unread, asked again, never handed on as "no text"
+- CAUSE, confirmed and widened: round 1's shared server, plus two more ways in found in the code -- the old session teardown
+  stopped any shared-server pid that had changed (another run's server), and the worker's error output went to a pipe nobody
+  read (a full pipe blocks the worker and looks like a stalled read). PROCESS LESSON: a reader that fails without saying so
+  looks exactly like a blank margin; "no text" and "no answer" are two different facts and travel as two.
+- BUILT: (1) a request the reader marks failed, or a server failing its health check, makes the crop UNREAD (a blank crop on a
+  live server is still an empty answer); (2) an unread crop is asked once more on a fresh worker and server; (3) still unread
+  is `UnreadText` / `UnreadLabels` / `SuryaUnread` and Tesseract never fills a staff the reader could not read; (4) each worker
+  has its own state folder and server, and the stop names only that server (the shared state file is left to keep-alive);
+  (5) `run_meter` counts unread crops per page and kind into the run summary, and the page record carries a "reader
+  unavailable" row. Controls each fail on the old code (`test_surya_unread_2605.py`). Lane's fast tier 14,113 passed; check 246.
+- PROOF (manager's own compare against the shared reading of e56c4c8ce, Brahms p1): the NORMAL read and the read with its
+  server stopped at the page's label read (asked again, read) are both identical in the written file and in every symbol
+  (only the run's fingerprint and timings differ); the outage cost 28 s. The normal read ran beside a second read of the same
+  lane, each on its own server -- two runs at once, neither harmed. With the second ask ALSO failing: 27 staves reported
+  unread, the summary says so, nothing is invented and nothing is taken from Tesseract -- five staves of the page's short
+  system (bars 15-22) are held out (68 more notes not written) and one Horn part carries a placeholder name.
+- LEFT (to the ledger, not this lane): a system whose labels are unread is not named from the systems around it. Held out and
+  counted is the rule today (CLAUDE.md section 1, rule 8); naming it from its neighbours is a naming design change.
+- Not verified: a server dying in the middle of a request; Litolff; a run killed outright leaves an empty temporary folder.
