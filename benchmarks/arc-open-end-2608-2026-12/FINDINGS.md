@@ -28,3 +28,27 @@ STAGED path only. Switch `OMR_ARC_OPEN_END_FROM_ITS_LINE`, OFF.
   page stroke map, and did not carry over. A dry run that opens a lane names the notes with the pipeline's own ink.
 - NEXT (round 2, bringing what is built to a landing): the end is the note the continued curve runs into -- "stands over" and
   the curve's direction before any reach; real-pixel controls from the three; then every one of his answered pages both ways.
+
+## Round 2 (2026-12-20 night; Opus; `origin/lane-2.608` a17f497ed, main merged; switch OFF; nine truth pages each gathered once with the switch ON and re-adjudicated OFF and ON on the same gather; the lane's table, not yet re-scored by the manager): two of the three mended; the count on every answered page; one real question
+- CAUSE of round 1's three, corrected: not only the order of the tests. On Violin 100 and Viola 107 the slur's own ink curls
+  on past where the tracker stopped; that upturn was filed as a separate stroke, so the look straight up from the tip stopped
+  on it. And on Litolff one blob of ink can hold two noteheads and was credited to one. PROCESS LESSON: account for ALL of a
+  mark's own ink, and say whose each piece is, before reading where it points.
+- THE RULE AS BUILT: (1) the tip on its note's ink -- READ; (2) else the first ink straight over or under the tip, if it is
+  one note's -- READ; (3) else the first ink the carried curve meets, if it is one note's -- GUESSED, blue. Open whenever two
+  notes, ink two heads share, ink that is no note's, or a chord met at its stem. Round 1's 0.7-space reach chooses nothing;
+  a chord's member is read by ink (the box-centre fallback is gone). Controls on the real pixels of six cases (24 tests).
+- TWO NUMBERS REMAIN AND ONE DOES NOT HOLD: "straight over" may reach 2.0 spaces -- on Brahms p1 right ends (1.08, 1.14, 1.59,
+  1.78) and wrong ends (1.31, 1.63, 1.69) INTERLEAVE: a distance does not separate them (wrong axis; not tuned). The curve
+  is carried up to 4.0 spaces: right ends to 1.40; the wrong ones (0.83 to 2.22) are all blue.
+- THE COUNT, nine truth pages (his slurs 249, his ties 676): slur ends unwritten -> right 14, wrong -> right 1; unwritten ->
+  wrong 2 (Litolff p3 Viola 77 plain: both ends at his beats, the start note itself blue at a wrong pitch; Brahms p1, one in
+  a marked bar); right -> wrong 4 (three blue extras: a flag read as an arc, a curve that misses its own unread hollow note,
+  ink that is no slur; one plain, Brahms p1 Viola 18, two stacked slurs on one figure); ties +5, -2 (Brahms p1 Viola 17 and
+  Flute 12, the tie's end over a two-note chord). No note, pitch or value moved. Fast tier 14,146 ON and unset; check 246.
+  THE LANE'S SIZE IS ABOUT TWENTY ENDS ON NINE PAGES, not Probe AK's 53 on five.
+- A REAL QUESTION FOR SEAN (asked 2026-12-20 night with a crop of the full-size scan, `out/print/questions-1220/`): Litolff p4
+  Violin bar 104 (and 106, the same shape). His answer: "slur over the first 2, staccato over the next". The slur's tip has
+  passed just beyond the second note's head, and its continued curve runs down into the THIRD note. His rule's recorded scope
+  is a slur that STOPS SHORT of any note; this one does not stop short. Left open and unwritten until he says what on the
+  page tells him.
