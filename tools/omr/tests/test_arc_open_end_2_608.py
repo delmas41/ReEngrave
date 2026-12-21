@@ -64,41 +64,76 @@ def test_without_its_guards_the_tip_runs_on_to_the_old_end(monkeypatch):
         assert abs(t[side][0] - core_x) < 0.5 * sp, k
 
 
-# ── the rule on one open end (`decide_open_end`), on the witnesses of real ends (Probe AK's tables; the note ids are the page's own) ──
+# ── the rule on one open end (`decide_open_end`, round 2's order: on its note, stands over, the carried curve; no reach chooses) ──
 
-def _w(touch=(), over=(), carry=(), stop=None):
-    return {"touch": [list(x) for x in touch], "over": [list(x) for x in over], "carry": [list(x) for x in carry], "carry_stop": stop}
+def _it(g, nid, how="head", o=1, keys=None):
+    return [g, nid, how, o, list(keys if keys is not None else KEYS.get(nid, []))]
+
+
+def _w(at=(), up=(), down=(), carry=(), stop=None):
+    return {"at": [list(x) for x in at], "over": {"up": [list(x) for x in up], "down": [list(x) for x in down]},
+            "carry": [list(x) for x in carry], "carry_stop": stop}
 
 
 KEYS = {"n1": ["h1"], "n2": ["h2"], "far": ["h9"]}
 HOME = {"h1", "h2"}
 
 
-def test_a_tip_touching_one_note_binds_it_plain():
-    d = A.decide_open_end(_w(touch=[(0.1, "n1", "head")]), KEYS, HOME)
+def test_a_tip_on_one_note_binds_it_plain():
+    d = A.decide_open_end(_w(at=[_it(0.06, "n1")]), KEYS, HOME)
     assert d.get("note") == "n1" and d.get("by") == A.BY_TOUCH
 
 
-def test_two_notes_in_reach_stay_silent_and_fail_without_the_guard(monkeypatch):
-    w = _w(touch=[(0.1, "n1", "head"), (0.3, "n2", "stem")])
+def test_two_notes_at_the_tip_stay_open():
+    assert A.decide_open_end(_w(at=[_it(0.06, "n1"), _it(0.2, "n2", "stem")]), KEYS, HOME).get("note") is None
+
+
+def test_standing_over_comes_before_the_carried_curve_and_no_nearer_note_wins():
+    """Round 1's fault (Litolff p4 Violin 100): the next note's head within reach of the tip was taken before the note the tip stands under."""
+    w = _w(up=[_it(0.7, "n1", "stem")], carry=[_it(0.69, "n2")])
+    d = A.decide_open_end(w, KEYS, HOME)
+    assert d.get("note") == "n1" and d.get("by") == A.BY_OVER
+
+
+def test_ink_two_heads_share_in_the_column_leaves_the_end_open():
+    """Litolff p4 Violin 104: the ink straight under the tip is one piece holding the G and the F -- two notes; open, never the curve's F."""
+    w = _w(down=[[0.8, None, "shared", 7, ["n1", "n2"]]], carry=[_it(0.57, "n2")])
     assert A.decide_open_end(w, KEYS, HOME).get("note") is None
-    monkeypatch.setattr(A, "TWO_NOTES_SP", -1.0)          # guard off: the nearer would be taken
-    assert A.decide_open_end(w, KEYS, HOME).get("note") == "n1"
+
+
+def test_other_ink_first_in_the_column_hands_on_to_the_curve():
+    w = _w(down=[[0.3, None, None, 7, []], _it(0.9, "n1")], carry=[_it(1.2, "n2")])
+    d = A.decide_open_end(w, KEYS, HOME)
+    assert d.get("note") == "n2" and d.get("by") == A.BY_CARRY
+
+
+def test_the_curve_meeting_ink_of_no_note_first_stays_open():
+    """Litolff p4 Violin 94: the curve meets a head nobody read before the stem of the note above it."""
+    d = A.decide_open_end(_w(carry=[[0.63, None, None, 3, []]]), KEYS, HOME)
+    assert d.get("note") is None and d.get("refused") == A.OTHER_INK
 
 
 def test_another_staffs_note_is_never_an_end():
-    d = A.decide_open_end(_w(carry=[(1.0, "far", "head")]), KEYS, HOME)
-    assert d.get("note") is None
+    assert A.decide_open_end(_w(carry=[_it(1.0, "far")]), KEYS, HOME).get("note") is None
 
 
-def test_carried_curve_binds_only_when_nothing_touches_and_is_guessed():
-    d = A.decide_open_end(_w(carry=[(1.2, "n2", "head")]), KEYS, HOME)
+def test_carried_curve_binds_only_when_nothing_stands_over_and_is_guessed():
+    d = A.decide_open_end(_w(carry=[_it(1.2, "n2")]), KEYS, HOME)
     assert d.get("note") == "n2" and d.get("by") == A.BY_CARRY
+    assert A.guessed_sides({"open_end": {"right": d["by"]}}) == ["right"]
+
+
+def test_which_head_by_ink_never_by_nearness():
+    heads = [{"key": "h1", "cx": 0, "cy": 0}, {"key": "h2", "cx": 10, "cy": 0}, {"key": "t1", "cx": 0, "cy": 0, "head_id": "x"},
+             {"key": "t2", "cx": 3, "cy": 0, "head_id": "x"}]
+    assert A.member_of(["h2"], heads, None)["key"] == "h2"           # a head's own ink names that head
+    assert A.member_of(["h1", "h2"], heads, None) is None           # a chord met at its stem: which head is unread, open
+    assert A.member_of(["t1", "t2"], heads, None)["key"] == "t1"    # two boxes of one head: the same head
 
 
 def test_fill_never_touches_a_bound_end():
     b = {"left": {"head": "h1"}, "right": {"head": None, "unbound": "no_head_reached"}}
-    d = {"open_ends": {"left": _w(touch=[(0.1, "n2", "head")]), "right": _w(touch=[(0.1, "n1", "head")]), "keys": KEYS}}
+    d = {"open_ends": {"left": _w(at=[_it(0.06, "n2")]), "right": _w(at=[_it(0.06, "n1")]), "keys": KEYS}}
     heads = [{"key": "h1", "cx": 0, "cy": 0}, {"key": "h2", "cx": 10, "cy": 0}]
     out = A.fill_open_ends(b, d, heads, None)
     assert out["left"]["head"] == "h1"                     # bound end untouched

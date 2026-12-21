@@ -14,23 +14,33 @@ never at the note's stem or the beam where its stem meets it.
 THE RULE, as a musician says it (the numbers stand beside it, never in it; each is sized from THIS arc's own stroke and the local staff space):
   * THE TIP (ours): the slur ends where its own line ends -- blank paper along it, ink more than about twice the slur's own middle thickness, or a line that
     turns sharply away and keeps turning, is not the slur. Never cut near the arc's middle.
-  * REACHED (ours): the tip touches ONE note's ink -- its head, its stem, or the beam where that stem meets it -- or stands straight over or under one note's
-    ink close by: that note is the end. Heads on one stem (a chord, two heads a second apart) are one note.
+  * THE SLUR'S OWN INK (round 2, ours): every stroke its line lies on and every other piece of the same connected ink that is no note's -- the little
+    upturn at a slur's end that the tracker did not follow is still the slur (Litolff p4 Violin 100, Viola 107: the tip stood under its note, and the
+    upturn hid the note from the look straight up).
+  * ON ITS NOTE (ours): note ink at the tip itself -- its head, its stem, or the beam where that stem meets it: that note is the end (READ). Heads on one
+    stem (a chord, two heads a second apart) are one note.
+  * STANDS OVER (ours): the first ink straight above or below the tip, the slur's own set aside, is ONE note's: that note (READ). Never a note chosen
+    because it is merely nearer (round 1's "touches within 0.7 of a space" took the NEXT note on three short slurs: Litolff p4 Violin 100, 104, Viola 107).
   * THE CARRIED CURVE (Sean 2026-12-19: *"create an imaginary extension of the slur, continuing the angle that it's at, and it will run into the correct
-    note"*; 2026-12-20, asked whether the continued curve would ever point at the wrong note: *"No, trust it"*): only where the tip reached no note, the CURVE
-    (never a straight line off the tip) is carried on a short way to the first note ink it meets.
-  * NEVER: two notes' ink both within reach (silent: the refusal records both candidates and how close); never carried over another arc's own ink; never a
-    note of another staff (silent); NEVER TO CHANGE AN END THE BINDER ALREADY BINDS (Probe AK: overriding changes 3 of 566 right ends and writes 7 wrong;
-    filling only open ends changes 0); never a tie between two different pitches -- the KIND is the binder's existing rule, untouched here.
-  * An end bound ONLY by the carried curve is GUESSED (blue, its candidates carried): Sean's "No, trust it" is not recorded as making it READ (DECIDED says
-    nothing is built on it before a both-ways count), so it stays blue.
+    note"*; 2026-12-20, asked whether the continued curve would ever point at the wrong note: *"No, trust it"*): only where nothing stands over or under
+    the tip, the CURVE (never a straight line off the tip) is carried on a short way; the FIRST ink it meets, if one note's, is the end (GUESSED).
+  * NEVER: where the tip, the column or the curve meets two notes -- or one piece of ink two heads share (Litolff merges: Violin 104's G and F) -- the end
+    stays open, the candidates recorded; never carried through ink that is no note's (a head nobody read, an accidental, a dot: Litolff p4 Violin 94,
+    whose curve met an unread head before the stem of the note above it); never carried over another arc's own ink; never a note of another staff;
+    NEVER TO CHANGE AN END THE BINDER ALREADY BINDS (Probe AK: overriding changes 3 of 566 right ends and writes 7 wrong); never a tie between two
+    different pitches -- the KIND is the binder's existing rule, untouched here.
+  * An end bound ONLY by the carried curve is GUESSED (blue, its candidates carried, "slur end: its curve carried on"); on its note or standing over it is
+    READ.
 
-INK OR BOX, per value: the tip -- ink (the run's own points walked on the page raster); what the tip touches / stands over / the curve meets -- ink (the page
-stroke map's own pixels, `page_strokes.PageMap.masks`); whose note that ink is -- ink (a head's own strokes, `page_stems.head_ink`, the box only says where to
-look; a stem is a vertical stroke whose ink touches the head's ink, `tremolo_note.stem_ink`; a beam is a thick stroke a stem's ink touches); which member of a
-chord -- the member whose ink centre is nearest the tip (ink where the page head found ink, else the box centre: a box answering, said so).
+INK OR BOX, per value: the tip -- ink (the run's own points walked on the page raster); the slur's own ink -- ink (the map's strokes under its points, and
+their connected pieces); what is at the tip / straight over or under it / met by the curve -- ink (the page stroke map's own pixels,
+`page_strokes.PageMap.masks`, every stroke of each pixel column filed); whose note that ink is -- ink (a head's CLAIMED strokes; a piece no head claims is
+a head's where its middle lies in that head's place -- the box says where to look -- and is the ink of EVERY head whose place lies inside it, so names no
+one note; a stem is a vertical stroke whose ink touches the head's ink, `tremolo_note.stem_ink`; a beam is a thick stroke a stem's ink touches, that stem
+standing at the tip by its own ink's column); which head of the note -- ink (the head whose own ink was met; a chord met at its stem leaves the end open;
+round 1's ink-centre-else-box-centre choice is gone).
 
-The numbers are Probe AK's, fixed on its four tune pages before its held-out count (`probe-AK/ak_frozen.py`); they are measurements, not conventions.
+The numbers are Probe AK's, fixed on its four tune pages before its held-out count (`probe-AK/ak_frozen.py`); they are measurements, not conventions. Round 2\nremoved the one that chose between notes (TOUCH_SP as a decider, TWO_NOTES_SP); what remains -- how far straight over (OVER_SP), how wide the column\n(COLUMN_SP), how far and how near the curve is carried (CARRY_SP, BAND_SP, FIT_SP) -- each says where to look, never which of two notes.
 """
 from __future__ import annotations
 
