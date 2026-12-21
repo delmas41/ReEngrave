@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-20 -- ROADMAP 2.603 LANDED (lane-2.603, tip 46b8171f3): hollow heads the detector never boxed, read by likeness to the page's own
+
+`OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` is now ON by default (deny-list: 0/empty/false/no/off disables). On Sean's Litolff pages it turns 24 pitches, 28 values, 18 ties and 4 slurs from unwritten/wrong to right on the sample, plus 3 pitches on p3; right->wrong is 1 blue (Bassoon 168, accepted). Rounds 5-7 fixed three leaks: a refused or withheld found head took ink, counted as a note, and hid its ink from the arc binder; it now takes none and claims nothing. Fast tier on the merged tree, switch ON: 14,194 passed, 1 failed (the stale data-flow page, regenerated; re-run 14 passed); open findings 246.
+
 ## 2026-12-20 -- ROADMAP 2.605 LANDED (lane-2.605, 7d24cf557): a run owns its own word-reader server
 
 STAGED/shared word reader (`_surya_worker.py`, `staff_labels_surya.py`, `contextual.py`, `run_meter.py`): a failed read is UNREAD and asked again on a fresh server, never handed to Tesseract or read as "no text"; unread crops counted per page. No switch flipped, no new variable. Normal and forced-outage reads of Brahms p1 were identical to the shared reading of e56c4c8ce. Fast tier on the merged tree: 14122 passed, 15 skipped, 6 xfailed.
