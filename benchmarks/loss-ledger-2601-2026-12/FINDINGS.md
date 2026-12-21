@@ -585,3 +585,264 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
   (MANAGER, checked: the Litolff scan itself is 2,897 x 3,813 px for the whole page -- a miniature score -- so 17 px a space is
   all the ink there is; Breitkopf's scan is 5,272 px wide, which is why the same reader changes only 2 there). Probe AB's own situation (12 stem-end
   hollow heads refused for want of a boxed rung; its dry run reads 11, changes 0, invents 0) STANDS on its own three lines.
+
+## Probe AE (2026-12-20 morning; Sonnet, read-only, four minutes; the probe's numbers from `ledger.csv` of 7983839f4 and its own look at crops of all 49 rows with the detector's boxes drawn -- no rule-checked sort, nothing seen by Sean; `probe-AE/` in the manager's scratchpad): a note whose head we have and whose LENGTH is written wrong or left open (groups 12, 13, 35 and the other value rows)
+- Cause, as far as a look goes: the reason words group these rows by which READER refused, not by what is printed. Process lesson:
+  a lane is cut by the printed mark; a group of reader reasons is opened on the crops before it is counted as one thing.
+- Rows: 49 first losses (Litolff 40, Breitkopf 9), 72 hanging. By the probe's look: an eighth written as a quarter, its flag or
+  beam ink missed -- Litolff 8, Breitkopf 2 (against his eighths read right 1,797 of 1,873 and 866 of 885); dots -- Litolff 7 (4
+  read where he has none, 3 left open beside a plain note), Breitkopf 2, with only ONE dotted note in his Litolff truth on these
+  pages, so a dot rule cannot be counted both ways there; left open with the stem or beam not read -- Litolff 20 (12
+  `beams_ambiguous`, 5 flag ink unread or disagreeing, 2 head fill, 1 whole-class head on a stem), Breitkopf 3; 5 others.
+- LINE 1 FAILS (no one printed situation with its lost and right cases on both publishers); lines 2 and 3 not written. NOT A LANE.
+- MANAGER'S CHECK (the tree): the probe read the six Litolff `bar_disagrees_with_decided` rows as the bar rule MOVING a decided
+  eighth to a quarter. It does not: `consequences.py` files that reason as an EXPORT marking only -- the reader itself decided
+  quarter and the bar, disagreeing, turned it blue (all six are blue in the file). So those six are the same loss as the other
+  two: a flag or beam not read at ADJUDICATE. THE LEDGER'S LABEL IS WRONG for them ("EVALUATE: changed by a rule"): owed to the
+  ledger tool, with the stage put back to the reader that decided the value.
+- BACK TO THE LEDGER (not "many small causes" -- uncounted): the 12 Litolff `beams_ambiguous` and the 8 + 2 eighths written as
+  quarters both turn on which stem a beam's ink meets; a count of that one question on the ink (the beam meets this stem: read
+  right / not read / read on the neighbour), both publishers, is the probe that would say whether they are one thing.
+
+## Probe AD (2026-12-20 morning; Sonnet, read-only, nine minutes; the probe's numbers by its own scripts on the saved read of 7983839f4 and the 600-dpi rasters -- "printed" is ITS rule (his pitch differs from the sign in force by our own key read, and is not tied in), crops looked at only at 3x, nothing seen by Sean; `probe-AD/` in the manager's scratchpad): a printed sharp, flat or natural that never reaches its note (groups 2, 26, 37 -- what 2.599 left)
+- Cause: the lost signs are not one situation, and their ink measures the same as the ink of the signs we read right (unboxed
+  Litolff signs: lost, median ink area 1.04 and reach 3.29 spaces left of the head; right, 1.10 and 3.35; "squeezed against the
+  barline" 30% of lost against 28% of all). Process lesson: a group named "never boxed" is one reader's silence, not an ink
+  likeness -- look for the contrast in the ink first; here it is not there.
+- LINE 1, both ways, per publisher: Litolff 439 printed signs, 334 right, 105 lost (naturals 221 / 60, sharps 53 / 33 -- the
+  worst, 38% lost -- flats 60 / 12); Breitkopf 385, 369 right, 16 lost (naturals 206 / 8, sharps 62 / 4, flats 101 / 4). Split by
+  whether a detector accidental box stands left of the head (a box split, the probe's): Litolff unboxed 50 lost / 129 right,
+  boxed 36 lost / 204 right; Breitkopf unboxed 4 / 42. No sub-group of one mark counted both ways is separated by its ink.
+- LINE 2: his words exist only for the natural (2026-12-17); nothing for a sharp or a flat. No sheet justified.
+- LINE 3 FAILS: "sign-sized ink left of the head" reads 70 of 86 lost on Litolff and fires on 1,161 of 2,746 places where he
+  prints nothing (Breitkopf 295 of 861); a kind test for a natural boxed as a flat (two tall uprights) reads 5 of 7 and turns 2
+  of 53 right flats into naturals. NOT A LANE.
+- The five blue wrong-sign notes of 2.603 / 2.604 are four different things: Clarinet 88 a filled natural fused with staff lines
+  (2.599's mark); Clarinet 296 and 299 a sharp fused with `ff` ink and one pressed on the barline; Violin 94 no sign printed --
+  the flat is in the key and we wrote a natural we invented or carried; Flute 232 a natural tied in from 231 with the tie unread.
+- BACK TO THE LEDGER: 36 lost signs that HAVE a detector box (naturals 23 -- 14 of them boxed as flats -- sharps 11, flats 2);
+  6 Litolff owner-left-open rows (box reach, not ink); 42 tied-in rows + 5 tie-not-carried; 13 rows where the probe finds no
+  printed sign (possible truth slips, unchecked).
+- MANAGER (OURS, not put to Sean yet): AA, AC, AD and AE end at the same wall from four sides -- on the Litolff scan (about 17
+  pixels to a staff space) a sign, a rung or a flag fused with its neighbours measures like one that is not; Breitkopf at twice
+  the size loses 16 signs of 385 where Litolff loses 105 of 439. The Litolff losses left are less a missing rule than this
+  scan's size; what the detector could learn there is a training question, and training is Sean's to open.
+
+## The ledger on the shared reading of main e56c4c8ce (2026-12-20 midday; a runner's serial run after 2.595 landed: Litolff 3,553 s, Breitkopf 7,158 s, companion pages and ledger after; no word-reader stall in any log; `summary_baseline_e56c4c8ce.txt`)
+- FIRST LOSSES 880 (hidden 364), 620 hanging, right 12,997 -- against 885 (373) / 12,995 on 7983839f4. By stage the table is
+  the 7983 one within a row or two (arc binding left open Breitkopf 16 -> 14, Litolff 56 -> 55): 2.595 marked what it could not
+  bind and bound a few; it did not move the note rows. The manager's check of the clean read: `bar_truth compare` 7983 -> e56c on
+  Brahms p1 (companion) ties 2 and slurs 2 wrong -> right, nothing else; Brahms p4 nothing moved.
+- This is the baseline for the landing reads of 2.603 and 2.604 (both queued on it) and for the next probes.
+
+## The full re-gather 20261220-night against 20261216-night (2026-12-20; Sean: *"After this landing run a regather while the hollow note head lane builds and works."*; pinned to main 57432a5ac; a Sonnet runner's report, files under `~/Desktop/ReEngrave-measure-raw-1220/report/`; a comparison of what CHANGED, judged only where his bars cover it)
+- CONTROL: 12-16 both logs clean; 12-20 Litolff clean; 12-20 BRAHMS HAS TWO WORD-CROP STALLS (`session job failed`, `crop
+  abandoned`), by the log's order inside the gathers of pages 1 and 4 -- both truth pages.
+- WHAT THE STALL COST (the manager's check): on Brahms p1 the night's file has 8 Violin bars (15-22, 46 notes) and some Horn
+  bars empty and red where 12-16 had them -- 132 items right -> gone; Brahms staves not named 7 -> 26, held out 0 -> 3, and the
+  red-marks equation no longer balances (121 against 89). The SAME code read cleanly (the e56c companion p1, no stall) loses
+  none of them. So this is the stalled crop, not a landed lane -- and the second time in two days (2.603 round 2's Brahms p1
+  lost its Horn label the same way). LESSON, to the ledger as its own row: an abandoned word crop is "cannot tell", and today
+  it becomes "no name", which holds a staff's bars out. A crop that timed out is read again before the page is closed, and a
+  page whose label crop never answered says so in the report. Not built; the cost is one page's worth of right notes a night.
+- HIS BARS, 12-16 -> 12-20 (traced files; Litolff pp 2, 3, 4, 6, 8, 9, 10; Brahms pp 1, 4): Litolff wrong -> right 154,
+  unwritten -> right 139, right -> wrong 12 (three of them the truth slips he has since corrected by word: Bassoon 89, Horn
+  94, Violin 106), unwritten -> wrong 16, right -> gone 17. Brahms wrong -> right 62, unwritten -> right 70, right -> wrong 10,
+  unwritten -> wrong 10, right -> gone 134 (132 of them the stall above). Named right -> wrong: Litolff extra notes in bars
+  marked as not adding up (p10 Timpani 295, p4 Horn 111 two, p4 Violin 99, p9 Trumpet 250, p6 Oboe 168 blue), extra slurs p4
+  Bassoon 102-103 and p6 Oboe 168-169; Brahms plain p4 Bassoon 67 B written B flat and Bassoon 71 a tie lost, the rest inside
+  red bars (p1 Flute 9; p4 Horn 68, Contrabass 78, Clarinet 73). Unwritten -> wrong written PLAIN: Litolff p4 Clarinet 102 B
+  written B flat, p6 Violin 169 A written F with the wrong length. Judged tiles: right -> wrong 0 on both; one tile each
+  moved toward right.
+- THE WHOLE MOVEMENT (change, not verdict): Litolff bars red 140 -> 134, notes plain 8,062 -> 7,735, blue 1,582 -> 1,932, not
+  written 4,145 -> 4,123, ties 606 -> 654, slurs 246 -> 243 solid + 31 dashed-unread, pitches changed 211, words +524 / -88,
+  key signatures read 267 -> 299. Brahms bars red 102 -> 121 (the stall), notes plain 15,225 -> 15,082, blue 1,142 -> 1,278,
+  ties 1,825 -> 1,844, slurs 1,006 -> 1,028 + 20 dashed, words +593 / -124, wedges +23 / -4.
+
+## Probe AG (2026-12-20 afternoon; Sonnet, read-only, five minutes; the probe's numbers from `ledger.csv` of e56c4c8ce and its own look at 9 of 17 contact sheets of the 129 Breitkopf staff-bars with a first loss, the detector's boxes drawn -- the rest sorted by script from the ledger's labels, unchecked on the print; `probe-AG/` in the manager's scratchpad): the BREITKOPF side of the ledger only, sorted by what is printed, across kinds (opened after Sean moved the Beethoven plate off the pocket scan: Brahms is full size, so a loss there is not the scan's size)
+- No one fault crosses kinds. The 215 Breitkopf first-loss rows (his lost marks and our extras), by what is printed: arcs (tie or
+  slur kind, binding, system edge) 33; words (`accent`, `a2`, `1.`, spelling, rehearsal) 28; dynamics outside bar 63, 26 (12 our
+  extras); a note box and a rest box confused where both are printed, and rests, 25 with 34 hanging; note pitch, value or head
+  missing 21 with 55 hanging; hairpins 21; staccato 20; the "più f" stack of p4 bar 63 (a word and a dynamic on one phrase, counted
+  once per kind) 18; printed signs 10; grace, trill, slash, rehearsal 13.
+- By place: system first bars on p1 and last bars on p4 are heavy, in mixed kinds -- a place, not a cause. A bar with more marks
+  loses more often (50-65% against 38% for note-only bars): more chances, not a likeness.
+- Largest situation no earlier probe settled: a note or rest box confused with its neighbour in a bar holding both (p1 Oboe 9,
+  Clarinet 10, Horn 8; p4 Horn 68) -- counted only at bar level (6 of 156 such Breitkopf bars); line 2 has only *"a clear 8th
+  rest should be read as one"* (2026-12-17); line 3 not run. NOT A LANE as written.
+- COUNTED IN PASSING, AND THE BEST LEAD: a tie and a slur starting on the same note -- Breitkopf 69 places, 48 right, 21 not
+  (Litolff 2, both lost). His words exist (page-facts: of stacked arcs the nearer is the tie). 2.595 landed on this ground and
+  these 21 are what it left: a probe of its own (AH) writes the three lines for it.
+- TO SEAN, one at a time, later: is "più f" one marking or a word and a dynamic (18 rows turn on it)? Are accent marks words (10)?
+- Leftovers: p4 bar 78 (ten cells of mixed kinds at a system's edge); unread `1.` player numbers.
+
+## Probe AH (2026-12-20 afternoon; Opus, read-only; the probe's numbers from its own script on his truth against the e56c4c8ce files, its look at all 27 lost crops and 8 of 24 right ones, and a dry run on the page raster; `probe-AH/` in the manager's scratchpad): a tie and a slur on the same note -- NOT A LANE
+- CAUSE: the shared note is not where they are lost. Since 2.595 two arcs at one note are allowed; each of the nine Breitkopf
+  places where both arcs were read loses an arc at its OTHER end, and in six of the nine the slur's far end stops over or under a
+  beamed two-voice chord (Flute 11, Bassoon 11, Viola 17): the binder (STAGED `page_arc_bind`) finds two columns about equally
+  near and refuses. That is the far-end binding 2.595 closed in round 9.
+- PROCESS LESSON: a group named by where two marks MEET hid that the loss is where one of them ENDS; trace each lost arc to the
+  end that was refused before a probe opens. (The manager opened this probe on Probe AG's by-script count.)
+- Recount (one event where one of his ties and one of his slurs start or stop): Breitkopf 76 places, 54 right, 22 lost; Litolff
+  6, 1 right, 5 lost. Lost by where: second arc never read 0; both read, one not bound 9 + 1; kinds swapped 0 + 2 (Litolff Horn
+  94-95, a slur between different heads read as a tie); two bound slurs written as one 1 (Flute 12); THE NOTE lost or misread
+  first 10 + 1 (Contrabass 59-62 F-flat read as F four times, Bassoon 12 twice, Horn 8, Violin 12, Viola 63, Flute 11); other 2
+  (Bassoon 18: print and his truth differ; Clarinet 72: both arcs bound right, scored unread, unexplained).
+- His words: "of stacked arcs the nearer is the tie" and 2026-12-17 "ties and slurs together" are built and cover nothing lost
+  today; his 2026-12-19 "imaginary extension of the slur" is the only sentence aimed at the far end and its never is not his yet
+  (the open Cello 88 question of 2.595 round 9).
+- Dry run ("the far end takes the note whose column its ink end stands in"): reads 4 of the 9; changes 13 slur ends and 34 tie
+  ends we bind today out of 1,121; would bind 186 run ends we leave open, unchecked. Fails as rounds 8-9 did.
+- Leftovers: far end between two chord columns (Breitkopf 6); note upstream (10 + 1); Flute 12's two slurs written as one at
+  EXPORT; Clarinet 72; Bassoon 18 for the truth session. COUNTED ON THE SIDE, NOT EXAMINED: the second tie of a tied chord --
+  Breitkopf 19 right, 7 lost; Litolff 62 right, 110 lost (the pocket plate: recount on the full-size plate before it steers
+  anything).
+
+## MANAGER'S CORRECTION (2026-12-20 evening): two different slur-end rules were being spoken of as one
+- Sean, told that Probe AH's dry run of "the slur's end takes the note it stands over" failed: *"that seems different than what I
+  last suggested to you, which was that a continuation of the curve of the slur would run into the note that it belongs to. Are
+  you confusing the two? Is this just a language issue?"* -- It is not language; they are two rules, and the manager's message ran
+  them together. OURS ("the end takes the note whose column its ink end stands in", `OMR_ARC_END_WHERE_ITS_INK_ENDS`) is what
+  2.595 rounds 8-9 and Probe AH dry-ran and what failed. HIS (the curve continued runs into its note, 2026-12-19) was tried once,
+  by Probe X, with a straight line off a trace that stopped at the detector's box joins -- it could not reproduce his own Cello
+  88-89 case. His rule has had no fair test. Probe AI gives it one: the slur's ink followed end to end as one stroke, its CURVE
+  continued to the first head ink, counted both ways on both publishers, his case first on both printings.
+- LESSON: a rule is named by whose it is and what it measures every time it is reported; "the same result as rounds 8-9" was true
+  of our rule and said nothing about his.
+
+## Probe AI (2026-12-20 evening; Opus, read-only, twelve minutes; the probe's numbers by its own tracer and script on the page rasters, its own look at 30 traced arcs and 48 crops; `probe-AI/` in the manager's scratchpad): Sean's rule -- the slur's curve continued runs into its note -- given a fairer test. NOT A LANE YET; the rule is not what fails
+- HIS CASE PASSES ON BOTH PRINTINGS: Litolff p4 Cello 88-89 traced tip to tip on the pocket scan and on the full-size scan
+  (imslp575951 page 3); the continued curve meets bar 89's second quarter about 1.1 staff spaces past the tip. Today our binder
+  leaves that end unbound (two columns).
+- CAUSE of the failures elsewhere (the probe's, by its look): our tools, in three kinds -- the probe's tracer stops short, covers
+  part of the stroke or runs on into a stem or accidental (traced whole: 19 of 30 arcs; Breitkopf 12 of 15, pocket Litolff 7 of
+  15, mostly arcs lying along staff lines); the "note" the curve meets is a STEM or BEAM where the slur ends on the stem side
+  (about 6); one arc matched to a stacked tie's ink. Trace whole, curve fitted well and still another note than his truth: NONE
+  among the crops opened.
+- PROCESS LESSON: a rule read from a stroke's tip cannot be counted until the stroke is kept end to end. The pipeline's own arc
+  reader (STAGED GATHER `cv_page_arcs`) already follows each arc across box joins -- and the saved read DROPS its points
+  (`_dropped: ["points"]`), so every probe rebuilds a tracer and measures the tracer.
+- Slur ends, both ways, the curve alone (lost today: rule right / wrong / silent; right today: kept / changed / silent / no
+  trace): Breitkopf 19: 6 / 5 / 8 and 179: 37 / 47 / 85 / 10; Litolff 35: 9 / 11 / 15 and 152: 59 / 15 / 72 / 6. Ends that
+  really stop short of any head: Breitkopf 4 lost -> 3 right, 9 of 44 right changed; Litolff 7 -> 2, 6 of 53.
+- THE TWO RULES TOGETHER (ours, not his): a tip standing over ONE head takes it, otherwise the curve is carried on -- Breitkopf
+  19 lost -> 16 right, 14 of 169 right changed; Litolff 35 -> 22, 12 of 146. Ties apart: Breitkopf 6 -> 2 (13 of 254 changed),
+  Litolff 35 -> 18 (4 of 535). Would newly bind 17 + 50 ends on runs his truth has no arc for, unchecked.
+- The curve against a straight tangent: the curve changes fewer right ends (47 against 56; 15 against 23) and reads as many.
+- NEXT (Probe AJ): the same count with the PIPELINE'S OWN stroke (the arc reader run on the raster, its points kept), a stem or
+  beam of a note counted as that note, and every "changed" right end opened -- so the count measures his rule and not a tracer.
+
+## Probe AJ (2026-12-20 evening; Opus, read-only, twenty minutes; the probe's numbers on the PIPELINE'S OWN stroke -- `page_arcs.read_runs` and `seed_read` run on the nine truth pages, 957 of 968 saved arc rows reproduced exactly, the other 11 beside page claims the saved read does not keep and left out; its own look at 30 arcs and 48 opened ends; `probe-AJ/` in the manager's scratchpad): his continued-curve rule on our own stroke. NOT A LANE YET -- and still no case against his rule
+- WHERE AN END REALLY STOPS SHORT HIS RULE NEVER POINTED AT A WRONG NOTE. Of 48 opened ends (32 right ends changed, 16 lost ends
+  read wrong) the fault is: the STROKE runs on past the arc's own end -- along the head's rim, into a stem or accidental, into the
+  next tie -- 21 (almost all the tie failures); OUR "tip over a head" test looked only for heads, so the curve was carried on past
+  a note the slur had already reached at its stem top or beam, the head's edge, or two touching heads a second apart, 19; a stem
+  tied to the wrong head 1; matching of our arc to his or a slip in his truth, not settled, 7; the curve fit 0; right by
+  coincidence 0; NONE OF THOSE 0.
+- PROCESS LESSON: a rule for ends that stop short needs first a test of what counts as REACHING the note -- head, stem or beam --
+  and a reader's end is checked where it meets other ink: 29 of 30 arcs looked whole, the trouble is within a space or two of the
+  tip.
+- Slur ends, both rules together (a tip over one head takes it, else the curve is carried on): Breitkopf 21 lost -> 12 right, 4
+  wrong, 3 silent, 11 right ends changed; Litolff 41 -> 32 / 5 / 4, 5 changed. Ties: Breitkopf 6 -> 2 (8 of 254 changed), Litolff
+  35 -> 27 (8 of 535). Where the tip stands over no single head (his situation): Breitkopf 7 -> 1 right, 3 wrong, 11 of 35
+  changed; Litolff 10 -> 6, 0 wrong, 2 of 49. A variant tuned after seeing the crops (stem and beam count as the note): slurs 12 of
+  21 and 33 of 41, still 4 + 4 right ends changed.
+- 125 ends would be newly bound on runs his truth has no arc for (98 + 27): many are the second tie of a tied chord, which the
+  probe's truth list keeps once per chord; of 20 opened 19 are real arcs, 1 a hairpin leg; the note each binds to unchecked.
+- WHAT A LANE WOULD BUILD: (1) GATHER `page_arcs.read_runs` ends the stroke where the arc's own ink stops (2.595 round 9's "runs
+  past the curve's end"); (2) the rule scoped to ends that stop short, a note's stem and beam counted as the note; the witness
+  read from `core_ends` in `page_arc_bind.settle_by_ink`. The stroke's points are ALREADY filed at GATHER (`Q.PAGE_ARC` detail
+  `points`); only the lean saved record drops them (`lane_report.LEAN_DETAIL_CHARS`).
+- NEXT (Probe AK, the last before a lane or a close): those two faults mended in the dry run, tuned on half the pages and counted
+  on the other half, every remaining changed end opened; the 7 unsettled matching-or-truth cases settled.
+
+## Probe AK (2026-12-20 evening; Opus, read-only, twenty minutes; rules fixed on four TUNE pages -- Breitkopf p1, Litolff p3, p4, p6 -- and run ONCE on five HELD-OUT pages -- Breitkopf p4, Litolff p2, p8, p9, p10; the probe's numbers by its own scripts and matching, its own look at the crops; `probe-AK/` in the manager's scratchpad, the frozen rule in `ak_frozen.py`): THE GATE'S THREE LINES ARE WRITTEN -- a lane (ROADMAP 2.608), on one condition
+- CAUSE: most of the "lost" arc ends never stopped short of their note -- the tip already touched it or stood straight over or
+  under it. Two faults of ours made them look lost: the stroke ran on past the arc's real end, and the test for "this end has
+  reached its note" looked only for heads. With both mended, Sean's carried curve is needed for 13 tune-page and 18 held-out
+  ends; the rest are read by the tip itself. PROCESS LESSON: ask "has this end reached a note?" of the ink before asking where
+  the end points.
+- LINE 1, one situation counted both ways on both publishers: a slur or tie end today's binder leaves UNBOUND.
+- LINE 2, the rule (the tip and reaching sentences are OURS; the carried curve is his, 2026-12-19 and "No, trust it" 12-20):
+  "The slur ends where its own line ends. If it touches or stands over one note, that note is the end; only otherwise does its
+  curve, carried on, run into its note. Never where two notes are within reach, never over another stroke's ink, never to bind an
+  end that is already bound." The tip, from the arc's own stroke: blank paper along it, ink more than twice the slur's own middle
+  thickness, or a line that turns sharply away and keeps turning, is not the slur. A note's ink is its head, its stem or its beam.
+- LINE 3, the dry run on the held-out pages, the rule filling only unbound ends: READS 53 (Breitkopf 6, Litolff 47; tune pages
+  69), CHANGES 0 right ends, writes 0 lost ends wrong. THE CONDITION, NOT MET: on arcs his truth has no arc for it would newly
+  bind 44 held-out ends; of 30 opened all are real arcs, 18 look bound to the right note, 9 doubtful (mostly arcs under a staff
+  carried to notes above), 3 look wrong. Unrestricted (also overriding today's bindings) it changes 3 of 566 right held-out ends
+  and reads 7 lost ones wrong -- so it never overrides.
+- Controls for the tip: 9 of 10 of Probe AJ's tune-page run-on ends now end at the true tip; 643 of 722 right tips move a quarter
+  space or less; of 8 opened among the 79 that moved more, 5 were run-ons rightly cut, 3 cut early but still bound right.
+- Probe AJ's 7 unsettled ends: our arc matched to the wrong one of his 3, ours 3, and ONE FOR THE TRUTH SESSION -- Brahms p1
+  Violin I bar 8: his slur starts at beat 0.25, the print looks like the first sixteenth (nothing edited).
+- Not verified: every "right" is by the probe's own matching of our arcs to his; the inventions judged by eye; a third publisher.
+
+## Probe AF (2026-12-20, 15:00-18:10 with a pause; Opus, read-only; one gather of the FULL-SIZE Litolff `imslp575951` pdf pages 0-3 through INFER, no stalls; scored by its own scorer by staff name and bar number -- a control: on the pocket file it equals `bar_truth score` on every kind it scores, pp 2-4; `probe-AF/` in the manager's scratchpad, `bothways.txt`, `full.musicxml`, `full.record.json`): the same engraving read from the larger scan. THE SCAN'S SIZE IS NOT THE WALL
+- Same plates (staff space 15.9 px pocket, 30.6 px full size; full-size pdf pages 1, 2, 3 = his pages 2, 3, 4, bars 17-112). His
+  4,374 items on those pages: pocket 3,953 right, full size 4,030 right (+2%). THE MOVES GO BOTH WAYS: 254 pocket-lost are right
+  on the full-size read, and 177 pocket-right are LOST on it.
+- By kind (his / pocket right / full right / lost->right / right->lost): plain heads 1,129 / 1,036 / 1,053 / 58 / 41; printed
+  signs 142 / 118 / 127 / 18 / 9; heads on ledger lines 362 / 322 / 321 / 29 / 30; note values 1,633 / 1,548 / 1,583 / 73 / 38;
+  rests 551 / 536 / 541 / 11 / 6; ties 231 / 152 / 142 / 29 / 39; slashes 32 / 18 / 29 / 12 / 1; other marks 294 / 223 / 234 /
+  24 / 13. Fewer blue guesses on the full-size read (plain heads right-and-blue 97 against 167), but MORE wrong notes written
+  unmarked (plain heads 17 against 15, signs 7 against 11, ledger heads 12 against 5) and more notes where he has none (32
+  against 22).
+- On the crops (the probe's look, 14 cases): on the larger scan stacked ledger lines and flats stand apart where the pocket scan
+  fills them into one blob; naturals that touch their head touch on both; and several marks clean on both are read right on one
+  scan and wrong on the other.
+- WHAT IT SAYS (OURS): Probes AA, AD and AE ended "the pocket scan cannot show it", and the manager told Sean the pocket size was
+  the wall. It is not: with twice the pixels the same reader gains a net 77 of 4,374. A mark read right at one size and wrong at
+  the other, from the same engraving, is a READER that depends on scale or on chance -- 431 such marks on three pages, each with
+  its twin, is the cleanest set of cases we have had (Probe AL sorts them by the stage and fact where the two reads part).
+- Not verified: the pocket read used the master cell map, the full-size read cut its own cells (some of the difference may be
+  the cells); p4's "Bassi" staff filed under Contrabass on the full-size read; no tiles to Sean. The plate still moves (his
+  decision; fewer guesses, ink that separates), but nothing is promised from the move itself.
+
+## Probe AL (2026-12-20 evening; Opus, read-only, fourteen minutes; the probe's labels by script over Probe AF's 431 twins, places carried with `plate_map`; the pocket record is the lean one, so value and tie stages are coarse; `probe-AL/` in the manager's scratchpad, `labels_g.json`, four sheets): where the two reads of the same engraving part
+- CAUSE: THE SCAN'S SIZE NEVER REACHES THE DETECTOR. Every cell is resized so the detector sees about 16 px to a staff space
+  (`yolo_detector.imgsz_for_cell`, `TARGET_STAFF_SPACE_PX = 16`): measured 16.0 px on the moved cells of BOTH scans, from page
+  staff spaces of 15.8 and 30.8 px. What differs is the detail the picture carried into that resize, and the readers that work
+  on the page's own pixels afterwards. PROCESS LESSON: when the same ink is read two ways, look at the boundaries the readers
+  decide on, not at the scale.
+- The bar cuts are not it: 31 of the 431 twins sit in a bar cut differently on the two reads (6% of all paired items do).
+- Groups by the first stage where the twins part (lost on pocket -> right on full size / right on pocket -> lost on full size):
+  a hollow head with no detector box or a weak one, then refused or guessed at the stem-end check 25 / 7 (hollow heads are 23%
+  of his heads and 46% of the twins; pocket detector confidence on them median 0.38 against 0.48); a head on ledger lines, the
+  ledger reader one step out or abstaining on one scan only 15 / 17; a filled head's value, a beam or dot counted on one scan
+  only 17 / 15; dynamics, words, staccatos 20 / 13; ties 15 / 12; A HOLLOW HEAD MOVED A STEP ON THE FULL-SIZE SCAN ONLY 0 / 16
+  with 10 knock-ons; a printed sign lost on the pocket scan only 11 / 0; a filled head or rest with no box 9 / 2; every reading
+  agrees and the file differs (not traced past ADJUDICATE) 21 / 16.
+- THE LEAD (not yet a lane): on the full-size scan 94% of hollow-head hole readings land 0.3-0.5 of a step BETWEEN two staff
+  steps, against 57% on the pocket scan -- a place measure that does not follow the scan's size. The probe lists a dozen cut-offs
+  stated in PIXELS (`head_place_ink.CLAIM_WALL_PX`, `page_owner.NOT_LEDGER_ROW_SLACK_PX`, `page_ledger.RULE_TOUCH_PX`,
+  `page_arcs.LEDGER_THIN_PX`, `ownership.TIE_FLANK_MIN_DY_PX = 30`, `accidental_shape.MIN_SIDE_PX`,
+  `ink_owner.STEM_ON_HEAD_SLACK_PX`, `gather.SHAPE_MIN_INK_PX`, `claim_order.SPLIT_PIECE_MIN_PX`, `ink_attachment.LINE_FLANK_PX`,
+  `measure_extractor.BARLINE_MIN_DISTANCE_PX`, `SPAN_TOUCH_TOLERANCE_PX`), the frame each is measured in unchecked. A cut-off in
+  page pixels is a rule sized for one scan (CLAUDE.md section 4; Sean 2026-12-16: rules sized from the page's own ink). Probe AM
+  checks each one's frame and dry-runs the hole reading on the full-size ink.
+- LOST ON BOTH SCANS, the same first fact on both (true reader gaps, 90 of 120): a tie left unpaired 38 (8 at a system's edge),
+  a pitch decided wrong for the same reason 20, no box on either 13, a clef change never read 6, a value 6, other 7.
+
+## Probe AM (2026-12-20 evening; Opus with a helper, read-only, thirteen minutes; the reader's own `head_place` run on the page ink of all three plates; the frames of the pixel cut-offs traced by the helper and not re-checked; `probe-AM/` in the manager's scratchpad): the pixel cut-offs and the hollow head's place on the full-size ink. NOT A LANE
+- CAUSE of the hollow heads a step off on the full-size scan: not a pixel cut-off. A hollow head ON A LINE shows its hole as two
+  white parts, above and below the line; `head_place_ink.HOLE_ACROSS_LINE_MAX = 1.0` staff spaces joins them only when the joined
+  height is at most one space -- a number sized on the pocket scan's ink. Joined height on single line-heads: pocket median 0.88
+  (3 of 88 over), FULL SIZE 1.00 (34 of 65 over), Brahms 0.76 (2 of 14). The larger scan draws a thinner ring and a taller hole;
+  the hole splits into two half-holes half a step either side. Heads in a space read alike on all three plates (no offset).
+- PROCESS LESSON: stating a cut-off in staff spaces does not make it hold on another scan if it was sized on one scan's ink;
+  both sides of it are measured on each plate (CLAUDE.md section 4: "a number that refuses is a decision too").
+- Dry run of the one mend tried (join up to 1.3 spaces), plain right / blue right / off / not read: pocket 271 / 16 / 9 / 0 ->
+  269 / 17 / 10 / 0; full size 233 / 49 / 29 / 2 -> 243 / 42 / 26 / 2; Brahms unchanged. It turns 2 right heads wrong on each
+  Litolff scan (two hollow heads a third apart touching at a line: the hole joins the neighbour's white). The rule it points to
+  (ours): the two white parts are one hole when the SAME RING walls them on both sides; never a height. Not built, not asked.
+- THE LEDGER FLIPS (Probe AL's 15 / 17): on the full-size read 5 of the 7 lost there read "in the space beyond ledger N" because
+  a rung stands within 0.20 space of the detector BOX's staff-side edge (`annotate/ledger_grid.find_note_line`,
+  `TOUCH_TOL_SPACES`); the winning twin reads "through the middle". A box edge deciding a pitch -- against "boxes identify; the
+  ink is read". To the ledger as its own row.
+- CUT-OFFS IN PAGE PIXELS, live (value in staff spaces on the 16 / 25 / 31 px plates): `measure_extractor.BARLINE_MIN_DISTANCE_PX`
+  60 (3.75 / 2.4 / 1.94); the binarize window 25 (1.56 / 1.0 / 0.81); `SPAN_TOUCH_TOLERANCE_PX` 6; `ink_attachment.LINE_FLANK_PX`
+  5; the meter line slacks; `beam_ink.LINE_SIDE_MIN_PX` 3; several 2-px slacks; `page_owner.NOT_LEDGER_ROW_SLACK_PX` 1.5. None
+  measured against truth: each was sized on the pocket and Brahms plates, which disagree about which value is "right". Restating
+  them is a bug-fix item for the new plate (2.606), each checked on Brahms and the full-size pages before it changes.

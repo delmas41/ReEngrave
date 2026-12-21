@@ -814,13 +814,31 @@ def _read_labels_for_page(pws, pdf_path: Path, page_index: int, *,
     if not quality_merge_enabled() and _well_covered(labels, pws):
         return labels
 
+    # ROADMAP 2.605: staves whose margin crop Surya was asked about and NEVER
+    # ANSWERED (its server unreachable, even on a second ask). "Cannot tell",
+    # so no later rung may read them as though Surya had looked and found
+    # nothing -- Tesseract named such staves badly enough on 20261220 that a
+    # system was held out.
+    surya_unread: frozenset = frozenset()
     if surya_fallback:
         from . import staff_labels_surya
         # `available()` keeps this silent on a machine that never built the
         # venv, so the free rung costs nothing to leave switched on.
         if staff_labels_surya.available():
             try:
-                read = staff_labels_surya.read_staff_labels_surya(pws)
+                try:
+                    read = staff_labels_surya.read_staff_labels_surya(pws)
+                except staff_labels_surya.SuryaUnread as unread:
+                    surya_unread = unread.unread_staff
+                    logger.warning("surya labels UNREAD on page %s: %s",
+                                   page_index, unread)
+                    if failures is not None:
+                        failures.append({
+                            "rung": "surya", "error": "SuryaUnread",
+                            "note": str(unread)[:200],
+                            "page_index": int(page_index),
+                            "unread_staff": sorted(surya_unread)})
+                    read = unread.labels
             except Exception as exc:                      # noqa: BLE001
                 # ⚠️ A RUNG THAT CRASHED IS "CANNOT TELL", NOT "NO INK", AND
                 # UNTIL 2026-09-16 IT LEFT NO TRACE BUT A LOG LINE. The
@@ -914,6 +932,8 @@ def _read_labels_for_page(pws, pdf_path: Path, page_index: int, *,
             held = {lab.staff_index: lab for lab in labels}
 
             def _tesseract_may_take(lab) -> bool:
+                if lab.staff_index in surya_unread:
+                    return False                 # 2.605: cannot tell, not blank
                 standing = held.get(lab.staff_index)
                 if standing is None:
                     return True                  # empty staff — as it always was

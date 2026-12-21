@@ -410,6 +410,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `page_stems.py` | U | NOT YET CLASSIFIED | - | open |
 | `page_strokes.py` | C | the PAGE stroke map: the cell finders on one raster assembled from each staff's erased band + the page, barline columns carved out first; records, decides nothing | Sean 2026-11-03 (2.260a M2) | open: M3 / M4 read it |
 | `page_tremolo.py` | U | NOT YET CLASSIFIED | - | open |
+| `plate_map.py` | U | NOT YET CLASSIFIED | - | open |
 | `rest_flag.py` | U | NOT YET CLASSIFIED | - | open |
 | `rest_ink.py` | C | does a rest box's own ink run on into a notehead? (measure for the rest/head pair rule) | Sean 2026-10-16 (2.150b) | retires with 2.205 |
 | `second_hollow.py` | U | a SECOND detector at GATHER for hollow heads only | ROADMAP 2.114 | open: a second reading of the same ink |
@@ -514,6 +515,7 @@ I could not tell the kind of these from the code and the docs, and did not guess
 - **`page_pass.py`**: not classified.
 - **`page_stems.py`**: not classified.
 - **`page_tremolo.py`**: not classified.
+- **`plate_map.py`**: not classified.
 - **`rest_flag.py`**: not classified.
 - **`second_hollow.py`**: a SECOND detector at GATHER for hollow heads only.
 - **`stacked_upper.py`**: not classified.
