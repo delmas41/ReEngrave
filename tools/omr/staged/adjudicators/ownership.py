@@ -7321,7 +7321,7 @@ def _open_end_notes(ev: Evidence, page: Any) -> Dict[str, Any]:
         if dd.get("ordinal") is None or not dd.get("bbox_page_px"):
             continue
         strokes[int(dd["ordinal"])] = {"kind": r.value, "box": [float(v) for v in dd["bbox_page_px"]], "touches": dd.get("touches") or (),
-                                       "thickness": float(dd.get("thickness_spaces") or 0.0)}
+                                       "thickness": float(dd.get("thickness_spaces") or 0.0), "component": dd.get("component")}
     gbox: Dict[str, List[float]] = {}
     for r in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=page):
         dd = r.detail or {}
@@ -7358,6 +7358,7 @@ def _open_end_witness(ev: Evidence, page: Any, run: Dict[str, Any], piece: Dict[
             sides[s_] = ink.get(s_)
     if not sides:
         return None
+    sides["own"] = ink.get("own") or []          # round 2: the strokes the slur's own line lies on (a gather before round 2 has none)
     return AOE.witness_of_run(sides, notes, {"left": tips[0], "right": tips[1]}, sp)
 
 

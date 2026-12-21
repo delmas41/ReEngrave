@@ -51,10 +51,9 @@ TURN_DEG = 40.0            # the line turning away this sharply ...
 TURN_WIN_SP = 0.5          # ... over this stretch, and again over the next, is not the slur
 MIN_KEEP_SP = 0.5          # never cut within this of the stroke's middle
 #: REACHED
-TOUCH_SP = 0.7             # the tip touches note ink within this
+TOUCH_SP = 0.7             # GATHER files the ink within this of the tip (a window to look in; round 2: it decides nothing -- only ink within BAND_SP is AT the tip)
 OVER_SP = 2.0              # the tip stands straight over or under note ink within this
 COLUMN_SP = 0.1            # half the width of the tip's column
-TWO_NOTES_SP = 0.7         # a second note's ink this little farther than the first: two notes within reach, silent
 #: THE CARRIED CURVE (Probe AI's)
 CARRY_SP = 4.0             # how far the curve is carried
 BAND_SP = 0.25             # how near the carried curve a note's ink must be
@@ -72,6 +71,7 @@ TWO_NOTES = "two_notes_in_reach"
 OTHER_STAFF = "note_in_reach_on_another_staff"
 NO_NOTE = "no_note_reached"
 OVER_ANOTHER_ARC = "curve_meets_another_arc"
+OTHER_INK = "curve_meets_ink_of_no_note"
 #: the blue words of a guessed end (written once, at the arc's first note) and the guess's rule name
 GUESS_RULE = "arc_end_by_its_carried_curve"
 GUESS_WORD = "slur end: its curve carried on"
@@ -272,24 +272,27 @@ def ink_at_tip(tip: Dict[str, Any], lab: np.ndarray, scale: float, sp_page: floa
             for o, g in zip(win[sel].tolist(), dt[sel].tolist()):
                 if o not in touch or g < touch[o]:
                     touch[o] = g
-        # over / under
+        # over / under: round 2 -- EVERY stroke in each pixel column of the tip's column (its first gap there), not only the first: the slur's own
+        # ink (a little upturn the tracker did not follow, Litolff p4 Viola 107) is set aside at ADJUDICATE, where note ink is known, and the
+        # column read on past it; `dx` = the column, so the first ink of each column is still known
         over: List[List[Any]] = []
         cw = max(1, int(round(COLUMN_SP * sp)))
         for sg, word in ((-1, "up"), (1, "down")):
             for x in range(int(round(tx)) - cw, int(round(tx)) + cw + 1):
                 if not (0 <= x < W):
                     continue
+                seen_c: Set[int] = set()
                 for k in range(0, int(OVER_SP * sp) + 1):
                     y = int(round(ty)) + sg * k
                     if not (0 <= y < H):
                         break
                     o = int(lab[y, x])
-                    if o < 0:
+                    if o < 0 or o in seen_c:
                         continue
                     if len(near) and float(np.min(np.hypot(near[:, 0] - x, near[:, 1] - y))) <= mine_r:
                         continue
-                    over.append([o, round(k / sp, 3), word])
-                    break
+                    seen_c.add(o)
+                    over.append([o, round(k / sp, 3), word, x - int(round(tx))])
         # the carried curve
         carry: List[List[Any]] = []
         stop = None
@@ -319,7 +322,15 @@ def ink_at_tip(tip: Dict[str, Any], lab: np.ndarray, scale: float, sp_page: floa
                         seen.add(o)
                         carry.append([int(o), round(k / sp, 3)])
         out[side] = {"touch": [[int(o), round(g / sp, 3)] for o, g in sorted(touch.items(), key=lambda kv: kv[1])][:8],
-                     "over": over[:16], "carry": carry[:12], "carry_stop": stop}
+                     "over": over[:48], "carry": carry[:12], "carry_stop": stop}
+    # round 2: the strokes the slur's own line lies on (the map's pixel under each of its points); with their components they are the slur's own
+    # ink at ADJUDICATE, its little upturn past the tracker's tip included
+    mine: Set[int] = set()
+    for px, py in own:
+        xi, yi = int(round(px)), int(round(py))
+        if 0 <= xi < W and 0 <= yi < H and lab[yi, xi] >= 0:
+            mine.add(int(lab[yi, xi]))
+    out["own"] = sorted(mine)
     return out
 
 
@@ -345,6 +356,24 @@ def notes_of_page(strokes: Dict[int, Dict[str, Any]], heads: Sequence[Dict[str, 
     for i, mine in ink.items():
         for o in mine:
             owner.setdefault(int(o), set()).add(int(i))
+    # round 2 -- INK SHARED BY TWO HEADS NAMES NEITHER (Litolff merges: one piece of ink holds a G and the F beside it, Litolff p4 Violin 104; three heads
+    # of bar 102, Violin 101-102): a piece no head CLAIMS (the claims are ink, 2.290) that a head took only because its middle lies in that head's place
+    # is also the ink of every other head whose place lies inside the piece -- `note_of_ink` then names no note. A second box at the same place (one head
+    # read on two staves) is the same head, not a second one.
+    claimed = {int(o) for h in hs for o in h["strokes"]}
+    by_id = {h["id"]: h for h in hs}
+    for o, who in list(owner.items()):
+        if o in claimed or len(who) != 1 or o not in strokes:
+            continue
+        b = strokes[o]["box"]
+        hb = by_id[next(iter(who))]["box"]
+        for h in hs:
+            cx, cy = (h["box"][0] + h["box"][2]) / 2.0, (h["box"][1] + h["box"][3]) / 2.0
+            if h["id"] in who or not (b[0] <= cx <= b[2] and b[1] <= cy <= b[3]):
+                continue
+            if hb[0] <= cx <= hb[2] and hb[1] <= cy <= hb[3]:
+                continue                                    # the same place: one head read twice
+            owner[o].add(int(h["id"]))
     stem_of: Dict[int, int] = {}
     stem_heads: Dict[int, List[int]] = {}
     for o, s in strokes.items():
@@ -416,77 +445,170 @@ def note_of_ink(notes: Dict[str, Any], ordinal: int, tip_x: float, sp: float) ->
     return (next(iter(ns)), "beam") if len(ns) == 1 else None
 
 
+def _member_keys(notes: Dict[str, Any], ordinal: int, nid: str, how: str) -> List[str]:
+    """The glyph keys a stroke of note ink names: for a HEAD'S OWN ink, that head's own keys (the head the ink is, never chosen by nearness); for a
+    stem or a beam, every head of the note (a chord at the stem: which of its heads is the end is left to `member_of`)."""
+    if how == "head":
+        out: List[str] = []
+        for i in sorted(notes["owner"].get(int(ordinal)) or ()):
+            for k in notes["heads"][i].get("members") or ():
+                if str(k) not in out:
+                    out.append(str(k))
+        return out
+    return list(notes["keys"].get(nid) or ())
+
+
+def _shared_notes(notes: Dict[str, Any], ordinal: int) -> Set[str]:
+    """The notes a stroke is the ink of when it is the ink of MORE than one (`note_of_ink` names none): a head piece two heads share, or a stem whose
+    ink touches heads of two notes. Empty or one for any other ink."""
+    o = int(ordinal)
+    hl = set(notes["owner"].get(o) or ())
+    sid = notes["stem_of"].get(o)
+    if sid is not None:
+        hl |= set(notes["stem_heads"].get(sid) or ())
+    return {notes["note_of_head"][i] for i in hl if i in notes["note_of_head"]}
+
+
 def witness_of_run(ink: Dict[str, Any], notes: Dict[str, Any], tips: Dict[str, Any], sp: float) -> Dict[str, Any]:
-    """Each side's ink at the tip (`ink_at_tip`'s `touch` / `over` / `carry`) turned into the notes it is: `{side: {"touch": [[gap, note, how]], "over":
-    [[gap, note, how]], "carry": [[along, note, how]], "carry_stop": ..., "tip": [x, y]}}` -- each note once, nearest first; `keys` = `{note: [glyph
-    keys]}` for every note named."""
+    """Each side's ink at the tip (`ink_at_tip`) turned into what it is, the slur's OWN ink set aside. Round 2: the slur's own ink is every stroke its
+    line lies on (`ink["own"]`; a gather from before round 2: the strokes its carried curve meets at its first step that are no note's ink) and every
+    other piece of the same connected ink that is no note's ink -- the little upturn at a slur's end the tracker did not follow is the slur, not a
+    reason to stop looking. Per side: `{"tip", "at": [[gap, note|None, how, ordinal, keys]] (ink at the tip itself: touching within `BAND_SP`, or met
+    by the carried curve's first step), "over": {"up"|"down": [[gap, note|None, how, ordinal, keys]] (the first ink of each pixel column of the tip's
+    column, nearest first)}, "carry": [[along, note|None, how, ordinal, keys]] (every stroke at the curve's FIRST meeting with ink), "carry_stop"}`
+    -- `note` None = ink that is no note's (an accidental, a dot, a head nobody read, another arc)."""
+    strokes = notes.get("strokes") or {}
+
+    def comp(o: int) -> Any:
+        c = (strokes.get(int(o)) or {}).get("component")
+        return None if c is None or int(c) < 0 else int(c)
     out: Dict[str, Any] = {"keys": {}}
+    first_step = 1.5 / max(sp, 1e-6) + 1e-6
     for side in ("left", "right"):
         w = (ink or {}).get(side) or {}
         tip = (tips or {}).get(side)
         if not tip:
             continue
         tx = float(tip[0])
+        named: Dict[int, Optional[Tuple[str, str]]] = {}
+
+        def name(o: int) -> Optional[Tuple[str, str]]:
+            if o not in named:
+                named[o] = note_of_ink(notes, o, tx, sp)
+            return named[o]
+        own = {int(o) for o in ((ink or {}).get("own") or ())}
+        if not own:
+            own = {int(c[0]) for c in (w.get("carry") or ()) if float(c[1]) <= first_step and name(int(c[0])) is None}
+        own_c = {comp(o) for o in own} - {None}
+
+        def is_own(o: int) -> bool:
+            return o in own or (comp(o) in own_c and name(o) is None)
+
+        def item(g: float, o: int) -> List[Any]:
+            got = name(o)
+            if got is None:
+                sh = _shared_notes(notes, o)
+                return [round(float(g), 3), None, "shared" if len(sh) > 1 else None, int(o), sorted(sh)]
+            ks = _member_keys(notes, o, got[0], got[1])
+            out["keys"][got[0]] = list(notes["keys"].get(got[0]) or ())
+            return [round(float(g), 3), got[0], got[1], int(o), ks]
         res: Dict[str, Any] = {"tip": tip, "carry_stop": w.get("carry_stop")}
-        for part in ("touch", "over", "carry"):
-            best: Dict[str, Tuple[float, str]] = {}
-            for item in w.get(part) or ():
-                got = note_of_ink(notes, int(item[0]), tx, sp)
-                if got is None:
-                    continue
-                nid, how = got
-                g = float(item[1])
-                if nid not in best or g < best[nid][0]:
-                    best[nid] = (g, how)
-                out["keys"][nid] = list(notes["keys"].get(nid) or ())
-            res[part] = sorted([[round(g, 3), nid, how] for nid, (g, how) in best.items()])
+        at: Dict[int, float] = {}
+        for o, g in (w.get("touch") or ()):
+            if float(g) <= BAND_SP and not is_own(int(o)):
+                at[int(o)] = min(float(g), at.get(int(o), 9e9))
+        for o, a in (w.get("carry") or ()):
+            if float(a) <= first_step and not is_own(int(o)):
+                at[int(o)] = min(float(a), at.get(int(o), 9e9))
+        res["at"] = sorted((item(g, o) for o, g in at.items()), key=lambda it: (it[0], it[3]))
+        cols: Dict[Tuple[str, Any], Tuple[float, int]] = {}
+        for n, e in enumerate(w.get("over") or ()):
+            o, g, word = int(e[0]), float(e[1]), str(e[2])
+            col = e[3] if len(e) > 3 else ("n%d" % n)       # a gather before round 2 filed only each column's first ink
+            if is_own(o):
+                continue
+            if (word, col) not in cols or g < cols[(word, col)][0]:
+                cols[(word, col)] = (g, o)
+        res["over"] = {word: sorted((item(g, o) for (wd, _c), (g, o) in cols.items() if wd == word), key=lambda it: (it[0], it[3])) for word in ("up", "down")}
+        carry = [(float(a), int(o)) for o, a in (w.get("carry") or ()) if not is_own(int(o))]
+        if carry:
+            a0 = min(a for a, _o in carry)
+            res["carry"] = [item(a, o) for a, o in sorted(carry) if a <= a0 + first_step]
+        else:
+            res["carry"] = []
         out[side] = res
     return out
 
 
 # ───────────────────────────── the rule, at the binder, for an end it left open ─────────────────────────────
 
+def _one(items: Sequence[Sequence[Any]]) -> Tuple[Optional[Sequence[Any]], Set[str]]:
+    """The notes a set of ink names: `(the item of the one note, {notes})`; None where the ink names no note or two (ink two heads share counts as
+    both)."""
+    ns = {it[1] for it in items if it[1]} | {n for it in items if it[2] == "shared" for n in it[4]}
+    if len(ns) != 1:
+        return None, ns
+    return next(it for it in items if it[1]), ns
+
+
 def decide_open_end(w: Dict[str, Any], keys: Dict[str, List[str]], home_keys: Set[str]) -> Dict[str, Any]:
-    """THE RULE (module doc) on one open end's witness (`witness_of_run`'s side). Returns `{"note": id, "by": BY_*, "gap_spaces": g}` or
-    `{"refused": why, "candidates": [...], "margin_spaces": m}`. A note none of whose heads is of the arc's own staff (`home_keys`) is another staff's: the
-    end stays open (silent), never bound there."""
-    def first(part: str) -> Optional[Dict[str, Any]]:
-        cs = w.get(part) or []
-        if not cs:
-            return None
-        if part != "carry" and len(cs) > 1 and cs[1][0] - cs[0][0] < TWO_NOTES_SP:
-            return {"refused": TWO_NOTES, "candidates": [c[1] for c in cs[:3]], "margin_spaces": round(cs[1][0] - cs[0][0] - TWO_NOTES_SP, 3), "part": part}
-        g, nid, how = cs[0]
-        if not set(keys.get(nid) or ()) & home_keys:
-            return {"refused": OTHER_STAFF, "candidates": [nid], "margin_spaces": None, "part": part}
-        return {"note": nid, "by": BY_TOUCH if part == "touch" else BY_OVER if part == "over" else BY_CARRY, "gap_spaces": g, "how": how}
-    for part in ("touch", "over"):
-        r = first(part)
-        if r is not None:
-            return r
+    """THE RULE (module doc) on one open end's witness (`witness_of_run`'s side), round 2's order -- no reach in staff spaces ever chooses between two
+    notes:
+      1. ON ITS NOTE: note ink at the tip itself -- one note: that note (READ); two: open.
+      2. STANDS OVER: the first ink straight above or below the tip (each direction's nearest column-first ink): ONE note's ink -- that note (READ);
+         other ink first (a dot, an accidental, a head nobody read): nothing that way; a note each way, or two notes in the column: open.
+      3. THE CARRIED CURVE: the first ink the curve meets -- one note's: that note (GUESSED); ink that is no note's, two notes, another arc first, or
+         nothing within `CARRY_SP`: open.
+    Returns `{"note", "by", "gap_spaces", "how", "member_keys"}` or `{"refused", "candidates", "margin_spaces"}`. A note none of whose heads is of the
+    arc's own staff (`home_keys`) is another staff's: open, never bound there."""
+    def bind(it: Sequence[Any], by: str) -> Dict[str, Any]:
+        if not set(keys.get(it[1]) or ()) & home_keys:
+            return {"refused": OTHER_STAFF, "candidates": [it[1]], "margin_spaces": None}
+        return {"note": it[1], "by": by, "gap_spaces": it[0], "how": it[2], "member_keys": list(it[4] or ())}
+    at = w.get("at") or []
+    if any(it[1] or it[2] == "shared" for it in at):
+        it, ns = _one(at)
+        if it is None:
+            return {"refused": TWO_NOTES, "candidates": sorted(ns), "margin_spaces": None, "part": "at"}
+        return bind(it, BY_TOUCH)
+    got: Dict[str, Sequence[Any]] = {}
+    for word in ("up", "down"):
+        col = (w.get("over") or {}).get(word) or []
+        if not col or not (col[0][1] or col[0][2] == "shared"):
+            continue                                      # nothing that way, or other ink stands first
+        it, ns = _one(col)
+        if it is None:
+            return {"refused": TWO_NOTES, "candidates": sorted(ns), "margin_spaces": None, "part": "over"}
+        got[word] = it
+    if len({it[1] for it in got.values()}) > 1:
+        return {"refused": TWO_NOTES, "candidates": sorted(it[1] for it in got.values()), "margin_spaces": None, "part": "over"}
+    if got:
+        return bind(min(got.values(), key=lambda it: it[0]), BY_OVER)
     cs = w.get("carry") or []
+    if not cs:
+        return {"refused": NO_NOTE, "candidates": [], "margin_spaces": None}
     stop = w.get("carry_stop")
-    if cs and stop is not None and float(cs[0][0]) >= float(stop):
-        return {"refused": OVER_ANOTHER_ARC, "candidates": [cs[0][1]], "margin_spaces": round(float(stop) - float(cs[0][0]), 3)}
-    r = first("carry")
-    if r is not None:
-        return r
-    return {"refused": NO_NOTE, "candidates": [], "margin_spaces": None}
+    if stop is not None and float(cs[0][0]) >= float(stop):
+        return {"refused": OVER_ANOTHER_ARC, "candidates": [c[1] for c in cs if c[1]], "margin_spaces": round(float(stop) - float(cs[0][0]), 3)}
+    it, ns = _one(cs)
+    if it is None:
+        return {"refused": TWO_NOTES if ns else OTHER_INK, "candidates": sorted(ns), "margin_spaces": None, "part": "carry"}
+    return bind(it, BY_CARRY)
 
 
-def member_nearest(note_keys: Sequence[str], heads: Sequence[Dict[str, Any]], usable: Any, tip: Sequence[float]) -> Optional[Dict[str, Any]]:
-    """The binder's head (of the arc's own staff, usable) of the note whose ink centre (else its box centre) stands nearest the tip."""
-    ks = set(note_keys)
+def member_of(member_keys: Sequence[str], heads: Sequence[Dict[str, Any]], usable: Any) -> Optional[Dict[str, Any]]:
+    """The binder's head the end is, BY INK (round 2; round 1 chose by the ink centre else the BOX centre nearest the tip): the head of the arc's own
+    staff, usable, among the keys the met ink names (`witness_of_run`: a head's own ink names that head; a stem or a beam names every head of its
+    note). One head -- it; several boxes of ONE head (one `head_id`) -- the same head, the first key; two heads (a chord met at its stem) -- None:
+    the end stays open, never chosen by nearness."""
+    ks = set(member_keys)
     cand = [h for h in heads if not h.get("tip") and h["key"] in ks and (usable is None or usable(h["key"]))]
     if not cand:
         return None
-    tx, ty = float(tip[0]), float(tip[1])
-
-    def d(h: Dict[str, Any]) -> float:
-        cx = float(h.get("ink_cx") if h.get("ink_cx") is not None else h["cx"])
-        cy = float(h.get("ink_cy") if h.get("ink_cy") is not None else h["cy"])
-        return math.hypot(cx - tx, cy - ty)
-    return min(cand, key=d)
+    ids = {h.get("head_id") or h["key"] for h in cand}
+    if len(ids) > 1:
+        return None
+    return sorted(cand, key=lambda h: h["key"])[0]
 
 
 ASKED_NOT = ("edge",)
@@ -511,9 +633,9 @@ def fill_open_ends(b: Dict[str, Any], d: Dict[str, Any], heads: Sequence[Dict[st
         if r.get("note") is None:
             b[s_] = dict(e, open_end_refused=r.get("refused"), open_end_candidates=r.get("candidates"), open_end_margin_spaces=r.get("margin_spaces"))
             continue
-        hd = member_nearest(keys.get(r["note"]) or (), heads, usable, w.get("tip") or [0, 0])
+        hd = member_of(r.get("member_keys") or keys.get(r["note"]) or (), heads, usable)
         if hd is None:
-            b[s_] = dict(e, open_end_refused="note_not_usable", open_end_candidates=[r["note"]])
+            b[s_] = dict(e, open_end_refused="note_not_usable_or_which_head_unread", open_end_candidates=[r["note"]])
             continue
         o_ = b.get("right" if s_ == "left" else "left") or {}
         if o_.get("head") is not None and (o_["head"] == hd["key"] or (hd.get("head_id") and hd.get("head_id") == next(
