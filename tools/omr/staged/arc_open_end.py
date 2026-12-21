@@ -19,8 +19,16 @@ THE RULE, as a musician says it (the numbers stand beside it, never in it; each 
     upturn hid the note from the look straight up).
   * ON ITS NOTE (ours): note ink at the tip itself -- its head, its stem, or the beam where that stem meets it: that note is the end (READ). Heads on one
     stem (a chord, two heads a second apart) are one note.
-  * STANDS OVER (ours): the first ink straight above or below the tip, the slur's own set aside, is ONE note's: that note (READ). Never a note chosen
-    because it is merely nearer (round 1's "touches within 0.7 of a space" took the NEXT note on three short slurs: Litolff p4 Violin 100, 104, Viola 107).
+  * JUST PAST ITS NOTE (Sean 2026-12-20, confirmed "Yes that's right": *a slur ends on the last note its ink stands over, even if the tip runs a little
+    past that note*): where no note's ink is at the tip, the note of the staff the tip has just passed is the end if the tip has gone only a little past
+    that note's OWN ink -- GUESSED (blue), the next note its other candidate. The number beside the rule, `PASSED_SP` (half a staff space), with the
+    nearest of his judged ends each side: Litolff ends on the note up to 0.25 (p2 Violin I 38, p3 Flutes 74; p4 Violin 106 at 0.19), goes on from 0.57
+    (p4 Violin 100's left end) and 0.63 (p4 Cello 88-89); Breitkopf ends on the note up to 0.48 (p1 Violin 8), goes on from 0.64 (p1 Cello 8). Fitted
+    on our two plates: it narrows, never decides. NEVER where two notes stand at that place (two voices), and never where the note has no ink of its own
+    (Litolff merges a head into its neighbour: how far the tip has passed it cannot be read, and the box is never used to read it). Round 2's look
+    "straight over or under the tip, up to 2.0 spaces" is gone: right and wrong ends interleaved on it, and it re-bound two TIES' runs to the wrong head.
+  * A TIE IS NOT THIS READER'S (round 4, `ownership._open_ends_after_all`): a run witnessed by a box that is a tie, or that re-binds to one pitch on two
+    neighbouring notes, is left exactly as the binder left it; the passed-note number does not separate tie ends (Breitkopf Clarinet 10, 0.17).
   * THE CARRIED CURVE (Sean 2026-12-19: *"create an imaginary extension of the slur, continuing the angle that it's at, and it will run into the correct
     note"*; 2026-12-20, asked whether the continued curve would ever point at the wrong note: *"No, trust it"*): only where nothing stands over or under
     the tip, the CURVE (never a straight line off the tip) is carried on a short way; the FIRST ink it meets, if one note's, is the end (GUESSED).
@@ -29,8 +37,8 @@ THE RULE, as a musician says it (the numbers stand beside it, never in it; each 
     whose curve met an unread head before the stem of the note above it); never carried over another arc's own ink; never a note of another staff;
     NEVER TO CHANGE AN END THE BINDER ALREADY BINDS (Probe AK: overriding changes 3 of 566 right ends and writes 7 wrong); never a tie between two
     different pitches -- the KIND is the binder's existing rule, untouched here.
-  * An end bound ONLY by the carried curve is GUESSED (blue, its candidates carried, "slur end: its curve carried on"); on its note or standing over it is
-    READ.
+  * An end bound by the carried curve is GUESSED (blue, its candidates carried, "slur end: its curve carried on"); just past its note, GUESSED ("slur
+    end: its tip just past this note"); on its note, READ.
 
 INK OR BOX, per value: the tip -- ink (the run's own points walked on the page raster); the slur's own ink -- ink (the map's strokes under its points, and
 their connected pieces); what is at the tip / straight over or under it / met by the curve -- ink (the page stroke map's own pixels,
@@ -38,7 +46,8 @@ their connected pieces); what is at the tip / straight over or under it / met by
 a head's where its middle lies in that head's place -- the box says where to look -- and is the ink of EVERY head whose place lies inside it, so names no
 one note; a stem is a vertical stroke whose ink touches the head's ink, `tremolo_note.stem_ink`; a beam is a thick stroke a stem's ink touches, that stem
 standing at the tip by its own ink's column); which head of the note -- ink (the head whose own ink was met; a chord met at its stem leaves the end open;
-round 1's ink-centre-else-box-centre choice is gone).
+round 1's ink-centre-else-box-centre choice is gone); the note the tip has just passed -- BOX to find it (the middle of its heads' boxes says where the
+note is along the line), INK to measure it (how far past is read from the outer edge of the note's own unshared ink, `note_places`; no such ink, open).
 
 The numbers are Probe AK's, fixed on its four tune pages before its held-out count (`probe-AK/ak_frozen.py`); they are measurements, not conventions. Round 2\nremoved the one that chose between notes (TOUCH_SP as a decider, TWO_NOTES_SP); what remains -- how far straight over (OVER_SP), how wide the column\n(COLUMN_SP), how far and how near the curve is carried (CARRY_SP, BAND_SP, FIT_SP) -- each says where to look, never which of two notes.
 """
@@ -62,25 +71,38 @@ TURN_WIN_SP = 0.5          # ... over this stretch, and again over the next, is 
 MIN_KEEP_SP = 0.5          # never cut within this of the stroke's middle
 #: REACHED
 TOUCH_SP = 0.7             # GATHER files the ink within this of the tip (a window to look in; round 2: it decides nothing -- only ink within BAND_SP is AT the tip)
-OVER_SP = 2.0              # the tip stands straight over or under note ink within this
+OVER_SP = 2.0              # GATHER still files the ink straight over or under the tip within this (round 4: ADJUDICATE no longer reads it -- `ORDER`)
 COLUMN_SP = 0.1            # half the width of the tip's column
 #: THE CARRIED CURVE (Probe AI's)
 CARRY_SP = 4.0             # how far the curve is carried
 BAND_SP = 0.25             # how near the carried curve a note's ink must be
 FIT_SP = 1.5               # the curve is fitted to at least this much of the stroke's end (or a third of the stroke)
+#: round 4 -- THE TIP JUST PAST ITS NOTE (Sean 2026-12-20, confirmed "Yes that's right": a slur ends on the last note its ink stands over, even if the tip
+#: runs a little past it). The number stands beside the rule, never in it: how far the tip has gone past that note's OWN ink, in the arc's staff
+#: spaces, measured (round 3, `benchmarks/arc-open-end-2608-2026-12/r3/`) on his answered slur ends of nine pages, both publishers, nearest judged case
+#: each side --
+#:   Litolff (pocket):   ends ON the note up to 0.25 (p4 Violin 104, the tip just past the second eighth);  goes ON from 0.57 (p4 Violin 90-93);
+#:   Breitkopf:          ends ON the note up to 0.48;                                                          goes ON from 0.64.
+#: Fitted on our two plates, so it NARROWS and never decides (CLAUDE.md section 4): an end it binds is always GUESSED (blue) and carries the next note
+#: as its other candidate.
+PASSED_SP = 0.5
+#: notes whose places stand within this of each other across the line are one column (two voices at one beat): two notes there leave the end open
+COLUMN_X_SP = 0.5
+
 #: whose note: a beam
 BEAM_THICK_SP = 0.4        # a stroke at least this thick, touched by a stem, is a beam
 BEAM_DX_SP = 1.0           # the stem the beam belongs to, at the tip, stands within this of the tip
 
 #: round 2's three guards, each a rule (named so a control can take it out and fail): the order the end is looked for in (on its note, straight over or
 #: under it, the carried curve); ink two heads share names neither; the carried curve stops at the first ink it meets, a note's or not
-ORDER = ("at", "over", "carry")
+ORDER = ("at", "passed", "carry")          # round 4: "over" (the look straight over or under the tip, up to OVER_SP) is gone
 SHARED_INK_NAMES_NEITHER = True
 CURVE_STOPS_AT_ANY_INK = True
 
 #: the reason word of an end bound by the tip touching its note, standing over it, and by the carried curve
 BY_TOUCH = "tip_touches_its_note"
-BY_OVER = "tip_over_its_note"
+BY_OVER = "tip_over_its_note"              # round 2's; no longer bound (round 4)
+BY_PASSED = "tip_just_past_its_note"       # round 4: GUESSED
 BY_CARRY = "carried_curve_meets_its_note"
 #: refusals (the end stays open; each records candidates and margin)
 TWO_NOTES = "two_notes_in_reach"
@@ -88,9 +110,12 @@ OTHER_STAFF = "note_in_reach_on_another_staff"
 NO_NOTE = "no_note_reached"
 OVER_ANOTHER_ARC = "curve_meets_another_arc"
 OTHER_INK = "curve_meets_ink_of_no_note"
+TWO_PASSED = "two_notes_just_passed"
+PASSED_NO_INK = "note_just_passed_has_no_ink_of_its_own"
 #: the blue words of a guessed end (written once, at the arc's first note) and the guess's rule name
 GUESS_RULE = "arc_end_by_its_carried_curve"
 GUESS_WORD = "slur end: its curve carried on"
+PASSED_WORD = "slur end: its tip just past this note"
 
 
 def enabled() -> bool:
@@ -485,14 +510,54 @@ def _shared_notes(notes: Dict[str, Any], ordinal: int) -> Set[str]:
     return {notes["note_of_head"][i] for i in hl if i in notes["note_of_head"]}
 
 
+def note_places(notes: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
+    """Round 4: each note's place along the line and its OWN ink's extent across it, for "the tip has passed this note". Per note id: `{"cx"}` -- where to
+    look, the middle of its heads' boxes (a box says where the note is, never how far the tip has gone); `{"ink": [x0, x1] | None}` -- the extent of the
+    heads' OWN ink: the strokes that are one head's alone (`notes["owner"]`, ink two heads share already set aside) and whose box holds no other note's
+    head (a claimed piece that runs on over the next head -- Litolff merges -- is not this head's alone). None where no head of the note has such ink:
+    then how far the tip has passed it cannot be read, and an end that would rest on it stays open (never the box). Memoised in `notes`."""
+    if "_places" in notes:
+        return notes["_places"]
+    heads, strokes, nh = notes["heads"], notes["strokes"], notes["note_of_head"]
+    ctr = {}
+    for i, h in enumerate(heads):
+        b = h.get("box")
+        if b:
+            ctr[i] = ((b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0)
+    own: Dict[int, List[int]] = {}
+    for o, who in notes["owner"].items():
+        if len(who) != 1 or o not in strokes:
+            continue
+        i = next(iter(who))
+        b = strokes[o]["box"]
+        if any(nh.get(j) != nh.get(i) and b[0] <= c[0] <= b[2] and b[1] <= c[1] <= b[3] for j, c in ctr.items() if j != i):
+            continue
+        own.setdefault(i, []).append(o)
+    out: Dict[str, Dict[str, Any]] = {}
+    for i, nid in nh.items():
+        if i not in ctr:
+            continue
+        p = out.setdefault(nid, {"xs": [], "ink": None})
+        p["xs"].append(ctr[i][0])
+        for o in own.get(i, ()):
+            b = strokes[o]["box"]
+            p["ink"] = [b[0], b[2]] if p["ink"] is None else [min(p["ink"][0], b[0]), max(p["ink"][1], b[2])]
+    for p in out.values():
+        xs = p.pop("xs")
+        p["cx"] = sum(xs) / len(xs)
+    notes["_places"] = out
+    return out
+
+
 def witness_of_run(ink: Dict[str, Any], notes: Dict[str, Any], tips: Dict[str, Any], sp: float) -> Dict[str, Any]:
     """Each side's ink at the tip (`ink_at_tip`) turned into what it is, the slur's OWN ink set aside. Round 2: the slur's own ink is every stroke its
     line lies on (`ink["own"]`; a gather from before round 2: the strokes its carried curve meets at its first step that are no note's ink) and every
     other piece of the same connected ink that is no note's ink -- the little upturn at a slur's end the tracker did not follow is the slur, not a
     reason to stop looking. Per side: `{"tip", "at": [[gap, note|None, how, ordinal, keys]] (ink at the tip itself: touching within `BAND_SP`, or met
-    by the carried curve's first step), "over": {"up"|"down": [[gap, note|None, how, ordinal, keys]] (the first ink of each pixel column of the tip's
-    column, nearest first)}, "carry": [[along, note|None, how, ordinal, keys]] (every stroke at the curve's FIRST meeting with ink), "carry_stop"}`
-    -- `note` None = ink that is no note's (an accidental, a dot, a head nobody read, another arc)."""
+    by the carried curve's first step), "carry": [[along, note|None, how, ordinal, keys]] (every stroke at the curve's FIRST meeting with ink),
+    "carry_stop", "beside": [[note, cx, ink_x0|None, ink_x1|None, keys]] (round 4: the notes near the tip along the line, `note_places`)}` -- `note`
+    None = ink that is no note's (an accidental, a dot, a head nobody read, another arc). Round 4: the look straight over or under the tip is gone
+    (GATHER's `over` is no longer read)."""
     strokes = notes.get("strokes") or {}
 
     def comp(o: int) -> Any:
@@ -500,6 +565,7 @@ def witness_of_run(ink: Dict[str, Any], notes: Dict[str, Any], tips: Dict[str, A
         return None if c is None or int(c) < 0 else int(c)
     out: Dict[str, Any] = {"keys": {}}
     first_step = 1.5 / max(sp, 1e-6) + 1e-6
+    places = note_places(notes)
     for side in ("left", "right"):
         w = (ink or {}).get(side) or {}
         tip = (tips or {}).get(side)
@@ -528,7 +594,7 @@ def witness_of_run(ink: Dict[str, Any], notes: Dict[str, Any], tips: Dict[str, A
             ks = _member_keys(notes, o, got[0], got[1])
             out["keys"][got[0]] = list(notes["keys"].get(got[0]) or ())
             return [round(float(g), 3), got[0], got[1], int(o), ks]
-        res: Dict[str, Any] = {"tip": tip, "carry_stop": w.get("carry_stop")}
+        res: Dict[str, Any] = {"tip": tip, "carry_stop": w.get("carry_stop"), "sp": sp}
         at: Dict[int, float] = {}
         for o, g in (w.get("touch") or ()):
             if float(g) <= BAND_SP and not is_own(int(o)):
@@ -537,22 +603,50 @@ def witness_of_run(ink: Dict[str, Any], notes: Dict[str, Any], tips: Dict[str, A
             if float(a) <= first_step and not is_own(int(o)):
                 at[int(o)] = min(float(a), at.get(int(o), 9e9))
         res["at"] = sorted((item(g, o) for o, g in at.items()), key=lambda it: (it[0], it[3]))
-        cols: Dict[Tuple[str, Any], Tuple[float, int]] = {}
-        for n, e in enumerate(w.get("over") or ()):
-            o, g, word = int(e[0]), float(e[1]), str(e[2])
-            col = e[3] if len(e) > 3 else ("n%d" % n)       # a gather before round 2 filed only each column's first ink
-            if is_own(o):
-                continue
-            if (word, col) not in cols or g < cols[(word, col)][0]:
-                cols[(word, col)] = (g, o)
-        res["over"] = {word: sorted((item(g, o) for (wd, _c), (g, o) in cols.items() if wd == word), key=lambda it: (it[0], it[3])) for word in ("up", "down")}
         carry = [(float(a), int(o)) for o, a in (w.get("carry") or ()) if not is_own(int(o)) and (CURVE_STOPS_AT_ANY_INK or name(int(o)))]
         if carry:
             a0 = min(a for a, _o in carry)
             res["carry"] = [item(a, o) for a, o in sorted(carry) if a <= a0 + first_step]
         else:
             res["carry"] = []
+        beside = []
+        for nid, p in places.items():
+            if abs(p["cx"] - tx) <= CARRY_SP * sp:
+                ks = list(notes["keys"].get(nid) or ())
+                out["keys"][nid] = ks
+                beside.append([nid, round(p["cx"], 1)] + ([round(p["ink"][0], 1), round(p["ink"][1], 1)] if p["ink"] else [None, None]) + [ks])
+        res["beside"] = sorted(beside, key=lambda b: b[1])
         out[side] = res
+    return out
+
+
+def passed_note(w: Dict[str, Any], side: str, keys: Dict[str, List[str]], home_keys: Set[str]) -> Dict[str, Any]:
+    """Round 4: the note of the arc's own staff the tip has just passed along the line (the last whose place stands behind the tip), how far the tip has
+    gone past that note's OWN ink (staff spaces; negative = the tip still stands over the ink), and the next note outward (the other candidate) with the
+    paper between the two notes' ink (his witness "the notes close together": recorded, chooses nothing). `{"note", "past_spaces", "next", "gap_spaces"}`;
+    `{"refused": TWO_PASSED | PASSED_NO_INK}`; `{}` where no note of the staff stands behind the tip."""
+    tip = w.get("tip")
+    sp = float(w.get("sp") or 0.0)
+    if not tip or sp <= 0:
+        return {}
+    tx = float(tip[0])
+    dr = 1 if side == "right" else -1
+    mine = [b for b in (w.get("beside") or ()) if set(keys.get(b[0]) or b[4] or ()) & home_keys]
+    behind = [b for b in mine if (b[1] - tx) * dr <= 0]
+    if not behind:
+        return {}
+    p = max(behind, key=lambda b: b[1] * dr)
+    col = [b for b in mine if abs(b[1] - p[1]) < COLUMN_X_SP * sp]
+    if len({b[0] for b in col}) > 1:
+        return {"refused": TWO_PASSED, "candidates": sorted({b[0] for b in col})}
+    ahead = sorted((b for b in mine if (b[1] - tx) * dr > 0), key=lambda b: b[1] * dr)
+    nxt = ahead[0] if ahead else None
+    if p[2] is None:
+        return {"refused": PASSED_NO_INK, "candidates": [p[0]] + ([nxt[0]] if nxt else [])}
+    outer = p[3] if dr == 1 else p[2]
+    out = {"note": p[0], "past_spaces": round((tx - outer) * dr / sp, 3), "next": nxt[0] if nxt else None}
+    if nxt and nxt[2] is not None:
+        out["gap_spaces"] = round(((nxt[2] if dr == 1 else nxt[3]) - outer) * dr / sp, 3)
     return out
 
 
@@ -567,16 +661,18 @@ def _one(items: Sequence[Sequence[Any]]) -> Tuple[Optional[Sequence[Any]], Set[s
     return next(it for it in items if it[1]), ns
 
 
-def decide_open_end(w: Dict[str, Any], keys: Dict[str, List[str]], home_keys: Set[str]) -> Dict[str, Any]:
-    """THE RULE (module doc) on one open end's witness (`witness_of_run`'s side), round 2's order -- no reach in staff spaces ever chooses between two
-    notes:
+def decide_open_end(w: Dict[str, Any], keys: Dict[str, List[str]], home_keys: Set[str], side: Optional[str] = None) -> Dict[str, Any]:
+    """THE RULE (module doc) on one open end's witness (`witness_of_run`'s side), round 4's order:
       1. ON ITS NOTE: note ink at the tip itself -- one note: that note (READ); two: open.
-      2. STANDS OVER: the first ink straight above or below the tip (each direction's nearest column-first ink): ONE note's ink -- that note (READ);
-         other ink first (a dot, an accidental, a head nobody read): nothing that way; a note each way, or two notes in the column: open.
-      3. THE CARRIED CURVE: the first ink the curve meets -- one note's: that note (GUESSED); ink that is no note's, two notes, another arc first, or
-         nothing within `CARRY_SP`: open.
-    Returns `{"note", "by", "gap_spaces", "how", "member_keys"}` or `{"refused", "candidates", "margin_spaces"}`. A note none of whose heads is of the
-    arc's own staff (`home_keys`) is another staff's: open, never bound there."""
+      2. JUST PAST ITS NOTE (Sean 2026-12-20: a slur ends on the last note its ink stands over, even if the tip runs a little past it): the note of the
+         staff the tip has just passed (`passed_note`), its own ink passed by no more than `PASSED_SP` -- that note, GUESSED, the next note its other
+         candidate. Two notes in that column, or a note with no ink of its own: open. Passed by more: on to 3.
+      3. THE CARRIED CURVE (the tip out in the gap, short of the next note, or between two notes): the first ink the curve meets -- one note's: that
+         note (GUESSED); ink that is no note's, two notes, another arc first, or nothing within `CARRY_SP`: open.
+    Round 4: the look straight over or under the tip (round 2's step 2, reaching `OVER_SP`) is gone -- it had no boundary and bound two ties' runs to the
+    wrong head (Breitkopf p1 Viola 17, Flute 12). Returns `{"note", "by", "gap_spaces", "how", "member_keys"}` (+ `past_spaces`, `other`, `gap_to_next_spaces`
+    for step 2) or `{"refused", "candidates", "margin_spaces"}`. A note none of whose heads is of the arc's own staff (`home_keys`) is another staff's: open,
+    never bound there."""
     def bind(it: Sequence[Any], by: str) -> Dict[str, Any]:
         if not set(keys.get(it[1]) or ()) & home_keys:
             return {"refused": OTHER_STAFF, "candidates": [it[1]], "margin_spaces": None}
@@ -587,19 +683,14 @@ def decide_open_end(w: Dict[str, Any], keys: Dict[str, List[str]], home_keys: Se
         if it is None:
             return {"refused": TWO_NOTES, "candidates": sorted(ns), "margin_spaces": None, "part": "at"}
         return bind(it, BY_TOUCH)
-    got: Dict[str, Sequence[Any]] = {}
-    for word in (("up", "down") if "over" in ORDER else ()):
-        col = (w.get("over") or {}).get(word) or []
-        if not col or not (col[0][1] or col[0][2] == "shared"):
-            continue                                      # nothing that way, or other ink stands first
-        it, ns = _one(col)
-        if it is None:
-            return {"refused": TWO_NOTES, "candidates": sorted(ns), "margin_spaces": None, "part": "over"}
-        got[word] = it
-    if len({it[1] for it in got.values()}) > 1:
-        return {"refused": TWO_NOTES, "candidates": sorted(it[1] for it in got.values()), "margin_spaces": None, "part": "over"}
-    if got:
-        return bind(min(got.values(), key=lambda it: it[0]), BY_OVER)
+    if "passed" in ORDER and side in ("left", "right"):
+        pn = passed_note(w, side, keys, home_keys)
+        if pn.get("refused"):
+            return {"refused": pn["refused"], "candidates": pn.get("candidates") or [], "margin_spaces": None, "part": "passed"}
+        if pn.get("note") is not None and float(pn["past_spaces"]) <= PASSED_SP:
+            return {"note": pn["note"], "by": BY_PASSED, "gap_spaces": pn["past_spaces"], "how": "head", "member_keys": list(keys.get(pn["note"]) or ()),
+                    "past_spaces": pn["past_spaces"], "other": pn.get("next"), "gap_to_next_spaces": pn.get("gap_spaces"),
+                    "margin_spaces": round(PASSED_SP - float(pn["past_spaces"]), 3)}
     cs = w.get("carry") or []
     if not cs:
         return {"refused": NO_NOTE, "candidates": [], "margin_spaces": None}
@@ -645,7 +736,7 @@ def fill_open_ends(b: Dict[str, Any], d: Dict[str, Any], heads: Sequence[Dict[st
         w = wit.get(s_)
         if not w:
             continue
-        r = decide_open_end(w, keys, home_keys)
+        r = decide_open_end(w, keys, home_keys, s_)
         if r.get("note") is None:
             b[s_] = dict(e, open_end_refused=r.get("refused"), open_end_candidates=r.get("candidates"), open_end_margin_spaces=r.get("margin_spaces"))
             continue
@@ -660,10 +751,23 @@ def fill_open_ends(b: Dict[str, Any], d: Dict[str, Any], heads: Sequence[Dict[st
             continue
         b[s_] = {"head": hd["key"], "by_rule": True, "open_end": r["by"], "open_end_how": r.get("how"), "open_end_gap_spaces": r.get("gap_spaces"),
                  "was": e.get("unbound"), "candidates_was": e.get("candidates"), "tip": w.get("tip")}
+        if r["by"] == BY_PASSED:
+            # round 4: the guess's other candidate (the next note outward) and his witness, the paper between the two notes -- recorded, choosing nothing
+            b[s_].update(open_end_past_spaces=r.get("past_spaces"), open_end_other=r.get("other"), open_end_gap_to_next_spaces=r.get("gap_to_next_spaces"),
+                         open_end_margin_spaces=r.get("margin_spaces"))
     return b
 
 
+GUESSED_BY = (BY_CARRY, BY_PASSED)
+
+
 def guessed_sides(entry: Dict[str, Any]) -> List[str]:
-    """The ends of a written run bound ONLY by the carried curve (GUESSED, blue)."""
+    """The ends of a written run bound by the carried curve or by the tip just past its note (GUESSED, blue)."""
     filled = entry.get("open_end") or {}
-    return [s_ for s_ in ("left", "right") if filled.get(s_) == BY_CARRY]
+    return [s_ for s_ in ("left", "right") if filled.get(s_) in GUESSED_BY]
+
+
+def guess_word(entry: Dict[str, Any]) -> str:
+    """The blue words of a guessed run: the carried curve's where any end was carried, else the tip just past its note's."""
+    filled = entry.get("open_end") or {}
+    return GUESS_WORD if any(filled.get(s_) == BY_CARRY for s_ in ("left", "right")) else PASSED_WORD

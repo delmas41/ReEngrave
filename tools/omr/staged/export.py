@@ -721,8 +721,9 @@ def _arc_follows_guess_index(rec: "Record") -> Dict[str, List[Dict[str, Any]]]:
                         "chosen": {"value": fg.get("chosen")}})
     from . import arc_open_end as _aoe
     if _aoe.enabled():
-        # ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default OFF): a WRITTEN run an end of which only the carried curve bound is GUESSED -- its two
-        # notes carry the guess (the note the curve met, or the end left open as before) and the arc's own element is drawn blue, by 2.593's marking
+        # ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default OFF): a WRITTEN run an end of which only the carried curve, or (round 4) the tip just
+        # past its note, bound is GUESSED -- its two notes carry the guess (the note bound, and the next note or the end left open as before) and the arc's
+        # own element is drawn blue, by 2.593's marking, with its own words (`og["word"]`)
         for v in rec.verdicts_of(Q.PAGE_ARC_BINDING):
             if rec.verdict(Q.PAGE_ARC_BINDING, v["subject"]) is not v:
                 continue
@@ -732,7 +733,7 @@ def _arc_follows_guess_index(rec: "Record") -> Dict[str, List[Dict[str, Any]]]:
                     continue
                 for role in ("start", "stop"):
                     idx.setdefault(str(r_[role]), []).append({
-                        "stage": "ADJUDICATE", "rule": _aoe.GUESS_RULE, "quantity": Q.ARC_KIND, "role": role, "word": _aoe.GUESS_WORD,
+                        "stage": "ADJUDICATE", "rule": _aoe.GUESS_RULE, "quantity": Q.ARC_KIND, "role": role, "word": og.get("word") or _aoe.GUESS_WORD,
                         "run": str(r_.get("row")), "ends": list(og.get("sides") or ()),
                         "candidates": [{"value": k, "support": 1.0} for k in og.get("candidates") or ()],
                         "chosen": {"value": r_.get("kind")}})

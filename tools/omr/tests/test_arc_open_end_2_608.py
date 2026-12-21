@@ -70,9 +70,9 @@ def _it(g, nid, how="head", o=1, keys=None):
     return [g, nid, how, o, list(keys if keys is not None else KEYS.get(nid, []))]
 
 
-def _w(at=(), up=(), down=(), carry=(), stop=None):
+def _w(at=(), up=(), down=(), carry=(), stop=None, beside=(), tip=None, sp=10.0):
     return {"at": [list(x) for x in at], "over": {"up": [list(x) for x in up], "down": [list(x) for x in down]},
-            "carry": [list(x) for x in carry], "carry_stop": stop}
+            "carry": [list(x) for x in carry], "carry_stop": stop, "beside": [list(x) for x in beside], "tip": tip, "sp": sp}
 
 
 KEYS = {"n1": ["h1"], "n2": ["h2"], "far": ["h9"]}
@@ -88,17 +88,51 @@ def test_two_notes_at_the_tip_stay_open():
     assert A.decide_open_end(_w(at=[_it(0.06, "n1"), _it(0.2, "n2", "stem")]), KEYS, HOME).get("note") is None
 
 
-def test_standing_over_comes_before_the_carried_curve_and_no_nearer_note_wins():
-    """Round 1's fault (Litolff p4 Violin 100): the next note's head within reach of the tip was taken before the note the tip stands under."""
-    w = _w(up=[_it(0.7, "n1", "stem")], carry=[_it(0.69, "n2")])
-    d = A.decide_open_end(w, KEYS, HOME)
-    assert d.get("note") == "n1" and d.get("by") == A.BY_OVER
+def test_the_look_straight_over_the_tip_is_gone():
+    """Round 4: round 2's step 2 (the first ink straight over or under the tip, up to 2.0 spaces) chooses nothing -- it had no boundary and re-bound two
+    ties' runs to the wrong head (Breitkopf p1 Viola 17, Flute 12)."""
+    w = _w(up=[_it(0.7, "n1", "stem")])
+    assert A.decide_open_end(w, KEYS, HOME, "right").get("note") is None
+    assert "over" not in A.ORDER
 
 
-def test_ink_two_heads_share_in_the_column_leaves_the_end_open():
-    """Litolff p4 Violin 104: the ink straight under the tip is one piece holding the G and the F -- two notes; open, never the curve's F."""
-    w = _w(down=[[0.8, None, "shared", 7, ["n1", "n2"]]], carry=[_it(0.57, "n2")])
-    assert A.decide_open_end(w, KEYS, HOME).get("note") is None
+def test_ink_two_heads_share_at_the_tip_leaves_the_end_open():
+    """Litolff p4 Violin 104: one piece of ink holds the G and the F -- two notes; open, never the curve's F."""
+    w = _w(at=[[0.1, None, "shared", 7, ["n1", "n2"]]], carry=[_it(0.57, "n2")])
+    assert A.decide_open_end(w, KEYS, HOME, "right").get("note") is None
+
+
+# beside: [note, place x, own ink x0, own ink x1, keys]; sp = 10 px
+_B = [["n1", 100.0, 95.0, 105.0, ["h1"]], ["n2", 130.0, 125.0, 135.0, ["h2"]]]
+
+
+def test_a_tip_just_past_its_note_ends_there_guessed_with_the_next_note_its_other_candidate():
+    d = A.decide_open_end(_w(beside=_B, tip=[108.0, 80.0], carry=[_it(1.2, "n2")]), KEYS, HOME, "right")
+    assert d.get("note") == "n1" and d.get("by") == A.BY_PASSED and d["other"] == "n2"
+    assert abs(d["past_spaces"] - 0.3) < 1e-6 and abs(d["gap_to_next_spaces"] - 2.0) < 1e-6
+    assert A.guessed_sides({"open_end": {"right": d["by"]}}) == ["right"]
+
+
+def test_a_tip_well_past_its_note_carries_the_curve_on():
+    d = A.decide_open_end(_w(beside=_B, tip=[112.0, 80.0], carry=[_it(1.2, "n2")]), KEYS, HOME, "right")
+    assert d.get("note") == "n2" and d.get("by") == A.BY_CARRY
+
+
+def test_the_left_end_reads_the_other_way():
+    d = A.decide_open_end(_w(beside=_B, tip=[122.0, 80.0]), KEYS, HOME, "left")
+    assert d.get("note") == "n2" and d.get("by") == A.BY_PASSED and d["other"] == "n1"
+
+
+def test_a_note_just_passed_with_no_ink_of_its_own_stays_open_never_the_box():
+    b = [["n1", 100.0, None, None, ["h1"]], _B[1]]
+    d = A.decide_open_end(_w(beside=b, tip=[104.0, 80.0], carry=[_it(1.2, "n2")]), KEYS, HOME, "right")
+    assert d.get("note") is None and d.get("refused") == A.PASSED_NO_INK
+
+
+def test_two_notes_at_the_place_just_passed_stay_open():
+    b = [_B[0], ["n2", 102.0, 97.0, 107.0, ["h2"]]]
+    d = A.decide_open_end(_w(beside=b, tip=[108.0, 80.0]), KEYS, HOME, "right")
+    assert d.get("note") is None and d.get("refused") == A.TWO_PASSED
 
 
 def test_other_ink_first_in_the_column_hands_on_to_the_curve():
@@ -161,31 +195,33 @@ def _end(name):
     side = meta["side"]
     wit = A.witness_of_run({side: ink[side], "own": ink["own"]}, notes, {"left": meta["tip"]["left"], "right": meta["tip"]["right"]}, meta["sp"])
     home = {k for h in meta["heads"] for k in h["members"] if k.startswith(STAFF[name])}
-    r = A.decide_open_end(wit[side], wit["keys"], home)
+    r = A.decide_open_end(wit[side], wit["keys"], home, side)
     hd = A.member_of(r.get("member_keys") or (), [{"key": k} for k in sorted(home)], None) if r.get("note") else None
     return (hd or {}).get("key"), r, meta["expect"]
 
 
 @pytest.mark.parametrize("name", ["violin100", "viola107"])
-def test_a_short_slur_ends_on_the_note_its_tip_stands_under_not_the_next(name):
+def test_a_short_slur_ends_on_the_note_its_tip_has_just_passed_not_the_next(name):
+    """Round 4: the tip stands just past its note's own ink (0.19 and 0.13 of a space) -- that note, GUESSED (round 2 read it by the look straight
+    over or under, now gone)."""
     got, r, want = _end(name)
-    assert got == want and r["by"] == A.BY_OVER
+    assert got == want and r["by"] == A.BY_PASSED and r["past_spaces"] <= A.PASSED_SP
 
 
 @pytest.mark.parametrize("name", ["violin100", "viola107"])
-def test_without_standing_over_first_the_curve_takes_the_next_note(name, monkeypatch):
-    """The control can fail: with the look straight over or under taken out, the carried curve runs on into the NEXT head (round 1's fault)."""
+def test_without_the_note_just_passed_the_curve_takes_the_next_note(name, monkeypatch):
+    """The control can fail: with "just past its note" taken out, the carried curve runs on into the NEXT head (round 1's fault)."""
     monkeypatch.setattr(A, "ORDER", ("at", "carry"))
     got, r, want = _end(name)
     assert got is not None and got != want
 
 
-def test_ink_two_heads_share_leaves_violin_104_open_and_fails_without_it(monkeypatch):
+def test_violin_104_stays_open_where_merged_ink_leaves_its_note_none_of_its_own():
+    """Litolff p4 Violin 104 (his answer: the slur over the first two eighths). The tip has just passed the G -- but Litolff merged the G into the F
+    beside it, and the G has no ink of its own: how far past it the tip stands cannot be read from ink, so the end stays OPEN (never read off the
+    box). Round 4's known cost: his answer is the G; the box would have found it. Without "the note just passed", the carried curve is no better."""
     got, r, _ = _end("violin104")
-    assert got is None and r.get("refused") == A.TWO_NOTES
-    monkeypatch.setattr(A, "SHARED_INK_NAMES_NEITHER", False)
-    got2, r2, _ = _end("violin104")
-    assert got2 == "glyph/4/1/8/6/5"                       # the F (beat 1): wrong by his truth -- the guard is what keeps it open
+    assert got is None and r.get("refused") == A.PASSED_NO_INK
 
 
 def test_a_curve_meeting_an_unread_head_stays_open_and_fails_without_it(monkeypatch):
@@ -202,5 +238,115 @@ def test_three_heads_in_one_piece_of_ink_stay_open():
 
 
 def test_seans_own_example_cello_88_89_the_carried_curve_meets_the_second_quarter():
+    """His "continue the curve" case: the tip has gone 0.63 of a space past the first quarter's own ink -- well past (Litolff's nearest going-on end
+    but one, beside Violin 100's left end at 0.57): the curve is carried on and meets the second quarter."""
     got, r, want = _end("cello88")
     assert got == want and r["by"] == A.BY_CARRY
+
+
+def test_cello_88_89_with_the_number_widened_ends_on_the_wrong_note(monkeypatch):
+    """The control can fail: with "a little past" widened to a whole space the end is taken on the first quarter, which his answer rejects."""
+    monkeypatch.setattr(A, "PASSED_SP", 1.0)
+    got, r, want = _end("cello88")
+    assert got is not None and got != want and r["by"] == A.BY_PASSED
+
+
+# ── round 4: the tip just past its note (`PASSED_SP`), and a tie is not this reader's -- REAL ends cut from the nine saved gathers (the page arc as
+#    GATHER filed it: its tip and the ink at it; the page stroke map's strokes and the page's heads around it) ──
+
+def _r4(name):
+    m = json.loads((FIX / "arc_open_end_r4_2_608.json").read_text())[name]
+    notes = A.notes_of_page({int(k): v for k, v in m["strokes"].items()}, m["heads"])
+    side, t = m["side"], m["tip_ends"]
+    wit = A.witness_of_run({side: m["tip_ink"][side], "own": m["tip_ink"].get("own") or []}, notes, {"left": t[0], "right": t[1]}, m["sp"])
+    home = {k for h in m["heads"] for k in h["members"] if k.startswith(m["home"])}
+    pn = A.passed_note(wit[side], side, wit["keys"], home)
+    r = A.decide_open_end(wit[side], wit["keys"], home, side)
+    hd = A.member_of(r.get("member_keys") or (), [{"key": k} for k in sorted(home)], None) if r.get("note") else None
+    return (hd or {}).get("key"), r, pn, wit["keys"], m
+
+
+@pytest.mark.parametrize("name, past", [("violinI38", 0.254), ("violin8", 0.484)])
+def test_the_nearest_judged_end_on_the_note_on_each_plate_is_inside_the_number(name, past):
+    """His ends ON the note nearest the number: Litolff p2 Violin I bar 38 (0.25) and Breitkopf p1 Violin bar 8 (0.48): the note just passed, GUESSED."""
+    got, r, pn, keys, m = _r4(name)
+    assert abs(pn["past_spaces"] - past) < 0.01 and pn["past_spaces"] <= A.PASSED_SP
+    assert m["expect"] in keys[pn["note"]]
+    if name == "violinI38":                          # an open end of the binder's: the whole chain binds his note
+        assert got == m["expect"] and r["by"] == A.BY_PASSED
+
+
+@pytest.mark.parametrize("name, past", [("violin100L", 0.571), ("violin90", 0.698), ("cello8", 0.64)])
+def test_the_nearest_judged_ends_that_go_on_are_outside_the_number(name, past, monkeypatch):
+    """His ends that go ON past the note nearest the number: Litolff p4 Violin 100 left end (0.57), Violin 90-93 (0.70), Breitkopf p1 Cello 8 (0.64):
+    never the note just passed. The control can fail: widen the number to a whole space and each is taken on the note his answer rejects."""
+    got, r, pn, keys, m = _r4(name)
+    assert abs(pn["past_spaces"] - past) < 0.01 and pn["past_spaces"] > A.PASSED_SP
+    assert r.get("by") != A.BY_PASSED and m["expect"] not in keys[pn["note"]]
+    monkeypatch.setattr(A, "PASSED_SP", 1.0)
+    _g, r2, _p, _k, _m = _r4(name)
+    assert r2.get("by") == A.BY_PASSED and m["expect"] not in (r2.get("member_keys") or ())
+
+
+def test_violin_90_93_goes_on_and_the_carried_curve_meets_his_note():
+    got, r, pn, keys, m = _r4("violin90")
+    assert got == m["expect"] and r["by"] == A.BY_CARRY
+
+
+def test_violin_106_stays_open_where_merged_ink_leaves_its_note_none_of_its_own():
+    """Litolff p4 Violin 106 (his answer: over the first two notes, like 104): the note just passed has no ink of its own (merged into its
+    neighbour), so the end stays open, never read off the box -- round 2's carried curve took the third note (wrong)."""
+    got, r, pn, keys, m = _r4("violin106")
+    assert got is None and r.get("refused") == A.PASSED_NO_INK
+    monkeypatch_order = A.ORDER
+    try:
+        A.ORDER = ("at", "carry")                    # the control can fail: without "the note just passed", the curve takes the wrong note
+        g2, r2, *_ = _r4("violin106")
+        assert g2 is not None and g2 != m["expect"]
+    finally:
+        A.ORDER = monkeypatch_order
+
+
+class _Row:
+    def __init__(self, v):
+        self.value = v
+
+
+class _V:
+    def __init__(self, v):
+        from tools.omr.staged.record import Outcome
+        self.outcome, self.value = Outcome.DECIDED, v
+
+
+class _Ev:
+    """The two facts `_witnesses_a_tie` reads, from the real record: each witness box's detector class (`Q.ARC_BOX`) and its tie pair (`Q.TIE_PAIR`)."""
+    def __init__(self, m, with_pairs=True):
+        self.cls, self.tp = m["witness_class"], set(m.get("witness_tie_pair") or ()) if with_pairs else set()
+
+    def rows(self, q, subject=None):
+        from tools.omr.staged.record import Q
+        k = subject.to_key()
+        return [_Row(self.cls[k])] if q == Q.ARC_BOX and k in self.cls else []
+
+    def verdict(self, q, subject=None):
+        from tools.omr.staged.record import Q
+        return _V({"start": "a", "stop": "b"}) if q == Q.TIE_PAIR and subject.to_key() in self.tp else None
+
+
+@pytest.mark.parametrize("name", ["viola17tie", "flute12tie"])
+def test_a_tie_is_not_this_readers(name):
+    """Breitkopf p1 Viola 17 and Flute 12 (his ties; round 2 re-bound each tie's run and EXPORT wrote a slur in place of the detector's tie): the run
+    witnesses a box that is a tie -- by the detector's class (Viola 17) or by the tie pair decided on it (Flute 12, a box the detector called a slur)."""
+    from tools.omr.staged.adjudicators.ownership import _witnesses_a_tie
+    _g, _r, _p, _k, m = _r4(name)
+    assert _witnesses_a_tie(_Ev(m), {"witnesses": sorted(m["witness_class"])})
+
+
+def test_without_the_tie_guard_viola_17s_run_is_re_bound():
+    """The control can fail: Viola 17's open end, asked by the rule, binds a note (the tie's run re-bound -- what the guard prevents); and Flute 12 is
+    caught only by its tie pair (the detector called its box a slur)."""
+    from tools.omr.staged.adjudicators.ownership import _witnesses_a_tie
+    got, r, *_ = _r4("viola17tie")
+    assert got is not None
+    _g, _r, _p, _k, m = _r4("flute12tie")
+    assert not _witnesses_a_tie(_Ev(m, with_pairs=False), {"witnesses": sorted(m["witness_class"])})

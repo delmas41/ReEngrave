@@ -645,7 +645,7 @@ Which edition and movement this is; scanned or engraved.
 - `arc_box` declared in `wants` (not a read): `adjudicate_arc_is_not_an_arc`, `adjudicate_arc_kind`, `adjudicate_arc_owner`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_page_arc_binding`, `adjudicate_tie_pair`
 - `arc_box` read by ADJUDICATE: `adjudicators/family_precision.py:adjudicate_arc_is_not_an_arc`, `adjudicators/notehead_precision.py:_arc_tail_refusal`, `adjudicators/ownership.py:_joins_not_at_a_barline`, `adjudicators/ownership.py:_stack_reading`, `adjudicators/ownership.py:_witness_by_ink`, `adjudicators/ownership.py:adjudicate_arc_kind`, `adjudicators/ownership.py:adjudicate_arc_owner`, `adjudicators/ownership.py:adjudicate_tie_pair`
 - `arc_box` read by EXPORT: `export.py:_page_bound_slurs`, `export.py:_place_arcs`
-- `arc_box` read only OFF by default: `export.py:_anchored_slur_spans`, `export.py:_edge_curves`
+- `arc_box` read only OFF by default: `adjudicators/ownership.py:_witnesses_a_tie`, `export.py:_anchored_slur_spans`, `export.py:_edge_curves`
 - `arc_box` belongs to: `--mark arc`
 
 ### `arc_ink_shape` (Q.ARC_INK_SHAPE) -- LIVE
@@ -669,11 +669,11 @@ Which edition and movement this is; scanned or engraved.
 
 - `arc_kind` decided by: ADJUDICATE `adjudicators/ownership.py:adjudicate_arc_kind`
 - `arc_kind` revised by: EVALUATE `settle_page_arc_by_sounding`
-- `arc_kind` declared in `wants` (not a read): `adjudicate_tie_pair`
+- `arc_kind` declared in `wants` (not a read): `adjudicate_page_arc_binding`, `adjudicate_tie_pair`
 - `arc_kind` read by ADJUDICATE: `adjudicators/ownership.py:adjudicate_tie_pair`
 - `arc_kind` read by EVALUATE: `rule settle_arc_by_sounding`
 - `arc_kind` read by EXPORT: `export.py:_kind_unread_same_pitch_runs`, `export.py:_page_bound_slurs`, `export.py:_place_arcs`
-- `arc_kind` read only OFF by default: `export.py:_edge_curves`
+- `arc_kind` read only OFF by default: `adjudicators/ownership.py:_witnesses_a_tie`, `export.py:_edge_curves`
 - `arc_kind` belongs to: `--mark arc`
 
 ### `arc_owner` (Q.ARC_OWNER) -- LIVE
@@ -1996,8 +1996,10 @@ Which edition and movement this is; scanned or engraved.
 
 - `tie_pair` decided by: ADJUDICATE `adjudicators/ownership.py:adjudicate_tie_pair`
 - `tie_pair` revised by: EVALUATE `settle_arc_by_sounding`
+- `tie_pair` declared in `wants` (not a read): `adjudicate_page_arc_binding`
 - `tie_pair` read by EVALUATE: `consequences.py:settle_arc_by_sounding`
 - `tie_pair` read by EXPORT: `export.py:_arc_reading`, `export.py:_record_tie_pairs`
+- `tie_pair` read only OFF by default: `adjudicators/ownership.py:_witnesses_a_tie`
 - `tie_pair` belongs to: `--mark arc`
 
 ### `tremolo_binding` (Q.TREMOLO_BINDING) -- LIVE

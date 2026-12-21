@@ -52,7 +52,8 @@ BLUE = "#1F6FEB"
 RED = "#D00000"
 #: ROADMAP 2.593 r8: OUR OWN reason words, drawn blue beside a guess -- a flag of ours, never a word of the page, so never scored as a mark
 #: (`head_place_ink.ARC_FOLLOWS_GUESS_WORD`, spelled here so the scorer reads no pipeline module).
-OUR_BLUE_REASON_WORDS = frozenset({"tie or slur: follows a guessed note", "slur end: its curve carried on"})   # (2.608: `arc_open_end.GUESS_WORD`)
+OUR_BLUE_REASON_WORDS = frozenset({"tie or slur: follows a guessed note", "slur end: its curve carried on",
+                                   "slur end: its tip just past this note"})   # (2.608: `arc_open_end.GUESS_WORD`, `PASSED_WORD`)
 EDITION_OF = {"litolff": "imslp984073", "brahms": "imslp317803"}
 PLATE_OF_EDITION = {v: k for k, v in EDITION_OF.items()}
 
