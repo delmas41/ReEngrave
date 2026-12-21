@@ -7094,6 +7094,56 @@ def _seen_by(binder: Any, ctx: Dict[str, Any]) -> Any:
     return f
 
 
+def _open_ends_after_all(ev: Evidence, page: Any, ctx: Dict[int, Dict[str, Any]], used: List[str]) -> None:
+    """ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default OFF; the rule is `arc_open_end`'s): AFTER every run of the page is bound and the chord's own ties
+    are asked (`_chord_note_own_ties`), a run still left with an OPEN end (`unbound`, never the system's edge) is bound again with the same binder, its open ends
+    read from the arc's own line: its tip touching or standing over one note's ink (head, stem, beam), else its curve carried on to the first note it meets. The
+    re-bound run is written only where `_page_binding` (unchanged) reads its kind on the two notes it now binds; otherwise it stays as it was (`open_end_tried`).
+    An end bound only by the carried curve is written GUESSED (blue), carrying its candidates. A run any earlier rule wrote is never asked."""
+    from .. import page_arc_bind as PB
+    taken = {(c["entry"].get("start"), c["entry"].get("stop")) for c in ctx.values() if c.get("entry") and c["entry"].get("status") == PB.WRITTEN}
+    for i, c in ctx.items():
+        e = c.get("entry")
+        if e is None or c.get("binder") is None or e.get("status") != PB.ABSTAINED:
+            continue
+        if not any(((e.get(s_) or {}).get("unbound") and not (e.get(s_) or {}).get("edge")) for s_ in ("left", "right")):
+            continue
+        d, r = c["d"], c["row"]
+        wit = _open_end_witness(ev, page, r.detail or {}, c.get("run") or d, float(d.get("space_page_px") or (c.get("run") or {}).get("space_page_px") or 0.0))
+        if not wit:
+            continue
+        orig = c["binder"]
+
+        def filled(heads_, sp_, usable_, end_pitch_, alt_, d_, unread_=None, _o=orig, _w=wit):
+            return _o(heads_, sp_, usable_, end_pitch_, alt_, dict(d_, open_ends=_w), unread_)
+        b = _page_binding(ev, None, page_run=(d, c["home"], "page_arc/%s" % r.id, r.id,
+                                              lambda heads_, sp_, usable_, end_pitch_, alt_, unread_=None, _b=filled, _d=d: _b(heads_, sp_, usable_, end_pitch_, alt_, _d, unread_)))
+        if not b:
+            continue
+        got = {s_: (b.get(s_) or {}).get("open_end") for s_ in ("left", "right") if (b.get(s_) or {}).get("open_end")}
+        if not got:
+            ref = {s_: (b.get(s_) or {}).get("open_end_refused") for s_ in ("left", "right") if (b.get(s_) or {}).get("open_end_refused")}
+            if ref:
+                e["open_end_tried"] = {"refused": ref}
+            continue
+        if not (b.get("kind") in ("tie", "slur") and b.get("start") and b.get("stop") and b["start"] != b["stop"]) or (b["start"], b["stop"]) in taken:
+            e["open_end_tried"] = {"bound": got, "kind": b.get("kind"), "why": b.get("why"), "start": b.get("start"), "stop": b.get("stop")}
+            continue
+        was = e.get("why")
+        for k in ("rule", "relation", "closest", "why", "unbound", "kind_unread", "kind_evidence", "guessed_end", "local_positions"):
+            e.pop(k, None)
+        e.update(status=PB.WRITTEN, kind=b["kind"], start=b["start"], stop=b["stop"], relation=b.get("relation"), crosses_barline=b.get("crosses_barline"),
+                 rule=b.get("rule"), left=b.get("left"), right=b.get("right"), was=was, open_end=got)
+        if b.get("kind_follows_guessed_head"):
+            e["kind_follows_guessed_head"] = b["kind_follows_guessed_head"]
+        carried = _AOE.guessed_sides(e)
+        if carried:
+            e["open_end_guessed"] = {"sides": carried, "kind": b["kind"],
+                                     "candidates": [x for s_ in carried for x in (b[s_]["head"], "open:" + str(b[s_].get("was")))]}
+        taken.add((b["start"], b["stop"]))
+        used.extend(b.get("head_ids") or ())
+
+
 def _chord_note_own_ties(ev: Evidence, ctx: Dict[int, Dict[str, Any]], used: List[str]) -> None:
     """ROADMAP 2.474 (`OMR_ARC_CHORD_NOTE_OWN_TIE`; the rule is `page_arc_bind.chord_twin`'s block): after every run of the page is bound ALONE, an arc whose end the binder
     refused for "which note" (`page_arc_bind.TWIN_ANSWERS`), or a slur that binds the very note its twin binds, is bound again with its TWIN -- the arc on the other side
@@ -7416,12 +7466,6 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
         if d is None:
             entry.update(status=PB.ABSTAINED, why="no_ends")
             continue
-        if _AOE.enabled():
-            # ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default OFF): the ink at the run's own tips (GATHER's `tip_ink`) named as the notes it is --
-            # head, stem or beam, by the page stroke map's ink (`arc_open_end.witness_of_run`); the binder asks it only of an end it leaves open
-            wit = _open_end_witness(ev, page, r.detail or {}, dt, sp)
-            if wit:
-                d["open_ends"] = wit
         cells_ = {}
         for crow in ev.rows(Q.CELL_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=R.Subject.from_key(home)):
             if isinstance(crow.value, (list, tuple)) and len(crow.value) == 4:
@@ -7510,16 +7554,6 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
                          closest=[s_ for s_ in ("left", "right") if b[s_].get("outside_window")])
             if b.get("kind_follows_guessed_head"):
                 entry["kind_follows_guessed_head"] = b["kind_follows_guessed_head"]          # ROADMAP 2.593 r7: written GUESSED (blue)
-            if _AOE.enabled():
-                filled = {s_: b[s_].get("open_end") for s_ in ("left", "right") if (b[s_] or {}).get("open_end")}
-                if filled:
-                    entry["open_end"] = filled          # ROADMAP 2.608: which ends the arc's own line bound, and how
-                carried = _AOE.guessed_sides(entry)
-                if carried:
-                    # ROADMAP 2.608: an end bound ONLY by the carried curve is written GUESSED (blue), carrying its candidates: the note the curve met, or
-                    # the end left open as before
-                    entry["open_end_guessed"] = {"sides": carried, "kind": b["kind"],
-                                                 "candidates": [x for s_ in carried for x in (b[s_]["head"], "open:" + str(b[s_].get("was")))]}
             used.extend(b.get("head_ids") or ())
         else:
             why = b.get("why") or next((b[s_].get("unbound") for s_ in ("left", "right") if b[s_].get("unbound")), None) or "no_kind"
@@ -7559,6 +7593,8 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
                                           if b.get(k) is not None}
     if twin_on:
         _chord_note_own_ties(ev, twin_ctx, used)
+        if _AOE.enabled():
+            _open_ends_after_all(ev, page, twin_ctx, used)          # ROADMAP 2.608: after every other rule, the chord's own ties included
         if PB.two_at_one_note_enabled():
             _stacked_tie_and_slur(twin_ctx)          # ROADMAP 2.595 way 2 (b): after every arc is bound, the chord's own ties included
     n_w = sum(1 for e in out if e["status"] == PB.WRITTEN)
