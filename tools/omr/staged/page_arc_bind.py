@@ -1220,12 +1220,6 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
                     continue
                 if out_by > ANCHOR_OUT_SPACES * sp or out_by < -ANCHOR_IN_SPACES * sp or abs(hd["cy"] - float(d[yk])) > ANCHOR_DY_SPACES * sp:
                     b[s_]["outside_window"] = True          # the head stands outside 2.166's window: the end "stops short" (or overshoots) and the closest-note rule bound it
-        if d.get("open_ends"):
-            # ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default OFF; the rule is `arc_open_end`'s): an end this binder left OPEN is read from the arc's own
-            # line -- its tip touching or standing over one note's ink (head, stem, beam), else its curve carried on. An end bound above is never touched.
-            from . import arc_open_end as _AOE
-            if _AOE.enabled():
-                b = _AOE.fill_open_ends(b, d, heads, usable)
         before = {"left": b["left"], "right": b["right"]}
         if b["left"].get("head") is not None and b["left"].get("head") == b["right"].get("head"):
             b["left"] = b["right"] = {"unbound": "one_head_both_ends", "candidates": [b["left"]["head"]], "margin_spaces": None}
@@ -1255,6 +1249,13 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
                 # equally near (its second within WHERE_OTHER_END_SURE_SPACES) without the side-and-height rule choosing it; this end keeps its refusal
                 if b[s_].get("where_ink_ends") and other_end_unsure(b[o_] or {}):
                     b[s_] = {"unbound": b[s_]["where_ink_ends"], "candidates": [b[s_]["head"]], "margin_spaces": None, "other_end_unsure": True}
+        if d.get("open_ends"):
+            # ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default OFF; the rule is `arc_open_end`'s): an end EVERY rule above left OPEN is read from the
+            # arc's own line -- its tip touching or standing over one note's ink (head, stem, beam), else its curve carried on. An end bound above, or the
+            # system's edge, is never touched; never both ends on one note (`fill_open_ends`).
+            from . import arc_open_end as _AOE
+            if _AOE.enabled():
+                b = _AOE.fill_open_ends(b, d, heads, usable)
         return b
     return binder
 
