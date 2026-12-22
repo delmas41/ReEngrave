@@ -1,0 +1,1 @@
+Each sheet: the print above (nothing drawn on it), our LilyPond engraving (switch OMR_ARC_SEEN_NOT_JOINED_DRAWN on) below. BLUE DASHED curve + blue words "arc: ends not joined" = an arc we saw but could not join to its notes, tie or slur left open; red = not read; other blue = a guess; black = read.
