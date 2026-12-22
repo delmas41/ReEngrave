@@ -3737,9 +3737,11 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
             # a fused box's head-sized END is a box edge, not the head's centre: its `dy` is good to a few pixels, not to 0.25 sp, so the
             # two STEPS are the witness here (the box-grain position cannot contradict a half-step it was used to compute)
             near_ = sa_ == sb_
-        if sa_ is not None and sb_ is not None and "ink_place" in (sra, srb) and sa_ == sb_:
+        if sa_ is not None and sb_ is not None and ("ink_place" in (sra, srb) or "half_note_head_ink" in (sra, srb)) and sa_ == sb_:
             # ROADMAP 2.593 r14: two notes whose ink places are the same are at one place, however far apart their boxes' centres sit; where
-            # the ink places differ and the notes still sit at one height it stays a contradiction (no kind) -- the ink never makes a slur alone
+            # the ink places differ and the notes still sit at one height it stays a contradiction (no kind) -- the ink never makes a slur alone.
+            # ROADMAP 2.614 r7 (only with `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`): a place read along its stem is a place read from the ink too
+            # (pocket p4 Clarinet 84-85, his D5 tie: both ends read at one place, their boxes' centres 0.74 space apart)
             near_ = True
         if sa_ is None or sb_ is None:
             # ⚠️ A STEP UNREAD (a far head whose ledgers the reader could not count) is not a POSITION unread: whether two heads of ONE
