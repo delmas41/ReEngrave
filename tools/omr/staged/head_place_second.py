@@ -568,12 +568,43 @@ def page_facts(ink: np.ndarray, heads: Sequence[Tuple[str, Sequence[float], Opti
 # cut, which needs both half-holes; the page claim (`page_heads.file_one_claims`) files one claim per box.
 SAME_FIND_SP = 0.15
 ONE_HEAD_PICTURES_REASON = "one_head_by_the_pages_own_pictures"
+#: NEVER two voices on one head (Sean: page-facts 2026-11-29 "One head with two stems is one written value", DECISIONS 2026-11-19: the
+#: Litolff heads written as an up event and a down event all have both stems; his Litolff tile "a unison with stems going in both
+#: directions"): a head whose own ink is met by a stem going UP at its right and a stem going DOWN at its left carries two notes, and
+#: its boxes are never joined. Read from the ink: a column at the head's side that is ink without a break from the head's middle for
+#: at least `STEM_MIN_SP` (a stem touches its head); never from a box edge.
+STEM_MIN_SP = 1.8
+STEM_SIDE_IN_SP, STEM_SIDE_OUT_SP = 0.35, 0.25
+
+
+def _stem_from(inkb: np.ndarray, x0: float, x1: float, fy: float, sp: float, up: bool) -> bool:
+    """is there a column in [x0, x1] that is ink without a break from the head's middle (`fy`, within half a space) for STEM_MIN_SP,
+    upward (`up`) or downward?"""
+    H, W = inkb.shape
+    need = int(round(STEM_MIN_SP * sp))
+    for x in range(max(0, int(np.floor(x0))), min(W, int(np.ceil(x1)) + 1)):
+        col = inkb[:, x]
+        for y_start in range(int(round(fy - 0.5 * sp)), int(round(fy + 0.5 * sp)) + 1):
+            ys = range(y_start, y_start - need - 1, -1) if up else range(y_start, y_start + need + 1)
+            if all(0 <= y < H and col[y] for y in ys):
+                return True
+    return False
+
+
+def stems_both_ways(ink: np.ndarray, fx: float, fy: float, sp: float) -> bool:
+    """GATHER, pure: is the head found at (fx, fy) met by stem ink going up at its right AND down at its left (two voices)?"""
+    from . import page_own_hollow_heads as POH
+    inkb = np.asarray(ink).astype(bool)
+    hw = POH.HEAD_W_SP * sp / 2.0
+    up_right = _stem_from(inkb, fx + hw - STEM_SIDE_IN_SP * sp, fx + hw + STEM_SIDE_OUT_SP * sp, fy, sp, up=True)
+    down_left = _stem_from(inkb, fx - hw - STEM_SIDE_OUT_SP * sp, fx - hw + STEM_SIDE_IN_SP * sp, fy, sp, up=False)
+    return bool(up_right and down_left)
 
 
 def picture_heads(ink: np.ndarray, taught: Optional[Dict[str, Any]], head: Dict[str, Any], lines: Sequence[float],
                   steps: Sequence[int], sp: float) -> List[List[float]]:
     """GATHER, pure: where the page's own hollow-head picture fits at one of `steps` on THIS head's ink -- [[step, find x, find y,
-    likeness, share of this head's own ink inside the find, its own ink pixels inside], ...]; a find on ink as thick as the page's black
+    likeness, share of this head's own ink inside the find, its own ink pixels inside, 1 where stems meet it both ways], ...]; a find on ink as thick as the page's black
     heads is left out (never a black head). Decides nothing."""
     from . import page_own_hollow_heads as POH
     if not taught or not taught.get("pictures") or taught.get("thick_cut") is None:
@@ -588,7 +619,8 @@ def picture_heads(ink: np.ndarray, taught: Optional[Dict[str, Any]], head: Dict[
         if s < POH.ACCEPT or POH.thickest_ink(inkb, fx, fy, sp) >= float(taught["thick_cut"]):
             continue
         share = _share_inside(own, fx, fy, sp)
-        out.append([int(c), round(fx, 2), round(fy, 2), round(float(s), 4), round(share, 3), int(round(share * len(own[0])))])
+        out.append([int(c), round(fx, 2), round(fy, 2), round(float(s), 4), round(share, 3), int(round(share * len(own[0]))),
+                    int(stems_both_ways(inkb, fx, fy, sp))])
     return out
 
 
@@ -646,6 +678,8 @@ def one_head(me: str, rows: Dict[str, Dict[str, Any]], sp: float) -> Optional[Di
                  and _same_find(f, v["finds"][0], sp)]
         if not twins:
             return None
+        if any(len(rows[k]["finds"][0]) > 6 and rows[k]["finds"][0][6] for k in [me] + twins):
+            return None             # never: a head met by a stem up at its right and a stem down at its left is two voices' notes
         group = sorted([me] + twins)
         at = int(f[0])
         writing = [k for k in group if rows[k].get("writes") == at]
@@ -656,8 +690,9 @@ def one_head(me: str, rows: Dict[str, Dict[str, Any]], sp: float) -> Optional[Di
     # a box between heads: every fit is a head another box holds as its own, and its own ink lies in them
     held = []
     for f in mine:
+        # the head is held by a box written at the find's step (the never above: else the head the box stands on may be lost)
         hit = [k for k, v in others.items() if len(v["finds"]) == 1 and v["finds"][0][4] >= OWN_INK_SHARE
-               and _same_find(f, v["finds"][0], sp)]
+               and _same_find(f, v["finds"][0], sp) and v.get("writes") == int(f[0])]
         if not hit:
             return None
         held.append(hit[0])

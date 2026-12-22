@@ -1221,8 +1221,7 @@ Which edition and movement this is; scanned or engraved.
 ### `hollow_head_picture_finds` (Q.HOLLOW_HEAD_PICTURE_FINDS) -- FILED-BUT-NEVER-READ
 
 - `hollow_head_picture_finds` filed by: GATHER `gather.py:gather_head_place_second_look`
-- `hollow_head_picture_finds` declared in `wants` (not a read): `adjudicate_notehead_is_not_a_notehead`
-- `hollow_head_picture_finds` read only OFF by default: `adjudicators/notehead_precision.py:_one_head_by_the_pages_own_pictures`
+- `hollow_head_picture_finds` read only OFF by default: `export.py:_one_head_boxed_twice`
 - `hollow_head_picture_finds` belongs to: `--mark notehead`
 
 ### `human_box_verdict` (Q.HUMAN_BOX_VERDICT) -- FILED-ONLY-OUTSIDE-THE-PIPELINE
@@ -1540,6 +1539,7 @@ Which edition and movement this is; scanned or engraved.
 - `notehead_is_not_a_notehead` read by INFER: `infer rule collapse_narrowed_by_bar`, `inferences.py:_real_refusal_in_bar`
 - `notehead_is_not_a_notehead` read by EXPORT: `export.py:_is_read_head`, `export.py:_kept_by_ledger_ink_heads`, `export.py:_place_notes`, `export.py:claim_guess_of`
 - `notehead_is_not_a_notehead` read by tools: `head_extent.py:refused_as_head`, `ink_owner.py:ask`, `not_dropped.py:same_mark_boxes`
+- `notehead_is_not_a_notehead` read only OFF by default: `export.py:_one_head_boxed_twice`
 - `notehead_is_not_a_notehead` belongs to: `--mark notehead`
 
 ### `notehead_letter_ink` (Q.NOTEHEAD_LETTER_INK) -- LIVE

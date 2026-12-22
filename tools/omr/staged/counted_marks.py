@@ -50,8 +50,7 @@ DERIVED_CHECK = True
 #: the exporter's own refusal names for a head box that is a COPY of another box (`export._place_notes`)
 DUPLICATE_FATES = frozenset({
     "mark_group_duplicate", "not_a_notehead:notehead_is_a_duplicate_box", "not_a_notehead:stacked_head_duplicate",
-    "not_a_notehead:is_a_rest_twin", "not_a_notehead:belongs_to_a_nearer_staff", "not_a_notehead:head_cut_piece",
-    "not_a_notehead:one_head_by_the_pages_own_pictures"})   # ROADMAP 2.610 r2 (OFF): a head boxed twice, written once
+    "not_a_notehead:is_a_rest_twin", "not_a_notehead:belongs_to_a_nearer_staff", "not_a_notehead:head_cut_piece"})
 #: refusals that say the ink is something else (the adjudicator named what); `claimed_by:*` is any earlier layer's claim
 NON_NOTE_FATES = frozenset({
     "not_a_notehead:on_a_rest", "not_a_notehead:is_a_rest_shape", "ink_is_a_whole_rest", "not_a_notehead:is_a_beam_piece",

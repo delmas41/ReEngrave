@@ -570,8 +570,7 @@ def split_children(path: pathlib.Path, subjects: Iterable[str]) -> Dict[str, Lis
 
 #: ROADMAP 2.441 (counter fix, DECISIONS 2026-12-12 "a lane that finds a counter misleads fixes the counter itself"): refusals that say
 #: "this box is a second box on a head another box writes" -- the head is written from `detail.duplicate_of`'s box
-TWIN_REFUSALS = frozenset({"notehead_is_a_duplicate_box", "stacked_head_duplicate", "head_cut_piece",
-                           "one_head_by_the_pages_own_pictures"})   # ROADMAP 2.610 r2 (OFF)
+TWIN_REFUSALS = frozenset({"notehead_is_a_duplicate_box", "stacked_head_duplicate", "head_cut_piece"})
 #: two boxes are the same ink when at least this share of the smaller lies inside the other (the 2.441 measure on the Litolff
 #: 20261210-night record: boxes over one head share 0.74-1.00, a second head on the stem 0.00-0.28)
 TWIN_SHARE_MIN = 0.5
