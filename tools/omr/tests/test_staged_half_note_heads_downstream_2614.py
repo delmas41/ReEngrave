@@ -297,3 +297,4 @@ def test_one_head_boxed_twice_the_stem_reading_governs_the_boxes_it_decided(monk
     assert got["glyph/1/1/2/14/3"] == "glyph/1/1/2/14/2"
     assert got["glyph/1/0/9/6/9"] == "glyph/1/0/9/6/5"           # not decided by the stem: the pictures' keeper, moved to its writer
     assert "glyph/1/0/9/6/5" not in got                          # a writer is never dropped
+

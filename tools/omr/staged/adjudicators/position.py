@@ -69,6 +69,7 @@ def adjudicate_notehead_position(ev: Evidence) -> Ruling:
 
 
 #: ROADMAP 2.614 reasons
+# the Ruling sites of `adjudicate_half_note_head_place` spell these reasons out (staged.brakes reads only literal reasons); the tests compare the returned reasons against these names
 HALF_NOTE_READ = "half_note_head_read"
 HALF_NOTE_SEEN_AGAIN = "half_note_head_seen_again"
 HALF_NOTE_CONTESTED = "half_note_head_place_contested"
@@ -112,11 +113,11 @@ def adjudicate_half_note_head_place(ev: Evidence) -> Ruling:
     would be left with no box standing (another reader refused every box of it: how many heads the unit holds is then left as it is)."""
     rows = ev.rows(Q.HALF_NOTE_HEADS_ALONG_STEM)
     if not rows:
-        return Ruling.abstain(HALF_NOTE_SILENT)
+        return Ruling.abstain("half_note_head_reader_silent")
     row = rows[-1]
     d = row.detail or {}
     if d.get("why"):
-        return Ruling.abstain(HALF_NOTE_SILENT, why=d.get("why"))
+        return Ruling.abstain("half_note_head_reader_silent", why=d.get("why"))
     heads = d.get("heads") or []
     # every box of the unit: which head it is, and whether ADJUDICATE already refused it as a head
     from ..record import Outcome, Subject
@@ -134,7 +135,7 @@ def adjudicate_half_note_head_place(ev: Evidence) -> Ruling:
         # round 6: a box the far-head reader took (`Q.NOTEHEAD_POSITION`, decided or not) is placed by its ledger lines only (page-facts): the
         # unit is left as it is, never moved to the staff's edge from beyond it (full-size p8 Trumpet 252 and pocket p1: a ledger-unread head
         # lost its blue)
-        return Ruling.abstain(HALF_NOTE_FAR_HEAD, far=far)
+        return Ruling.abstain("half_note_far_head_left_to_its_ledgers", far=far)
     writer = {}
     for k in unit:                                   # the unit's order: the reader's keeper comes first among a head's boxes
         j = head_of[k]
@@ -144,7 +145,7 @@ def adjudicate_half_note_head_place(ev: Evidence) -> Ruling:
     if any(b - a == 1 for a, b in zip(steps, steps[1:])):
         # round 6: a second on one stem is two notes (Sean 2026-12-22), but the file writes the head beside the stem as a LATER note
         # (the onset reader does not join it to its chord): moving its boxes turned a right note into a lost one (p2 Horns 49). Left as it is.
-        return Ruling.abstain(HALF_NOTE_SECOND, steps=steps)
+        return Ruling.abstain("half_note_second_left_as_it_is", steps=steps)
     cell = Subject.from_key("cell/%d/%d/%d/%d" % (row.subject.page, row.subject.system, row.subject.staff, row.subject.cell))
     unbound = [v.subject.to_key() for v in ev.verdicts(Q.ACCIDENTAL_OWNER, scope=Scope.SELF_AND_DESCENDANTS, subject=cell)
                if v.outcome is not Outcome.DECIDED]
@@ -158,21 +159,21 @@ def adjudicate_half_note_head_place(ev: Evidence) -> Ruling:
         # slur only: whether two heads stand at one place is asked of their stems' ink, whatever their alteration (full-size p2 Clarinets
         # 49-50: his G4 tie, the bar-49 head read at the G4 place, its box's centre a step off). The pitch is never written from it.
         if not lost and hd is not None and not hd.get("contested"):
-            return Ruling.abstain(HALF_NOTE_ACCIDENTAL_UNBOUND, accidentals=unbound, place_read=int(hd["step"]))
-        return Ruling.abstain(HALF_NOTE_ACCIDENTAL_UNBOUND, accidentals=unbound)
+            return Ruling.abstain("half_note_accidental_beside_it_unbound", accidentals=unbound, place_read=int(hd["step"]))
+        return Ruling.abstain("half_note_accidental_beside_it_unbound", accidentals=unbound)
     if lost:
-        return Ruling.abstain(HALF_NOTE_HEAD_UNWRITTEN, lost=[heads[j]["step"] for j in lost],
+        return Ruling.abstain("half_note_head_read_has_no_box_left", lost=[heads[j]["step"] for j in lost],
                               refused=[k for k in unit if refused[k]])
     if hd is None:
-        return Ruling.abstain(HALF_NOTE_NO_HEAD)
+        return Ruling.abstain("half_note_box_holds_no_read_head")
     if hd.get("contested"):
-        return Ruling.abstain(HALF_NOTE_CONTESTED, step=hd["step"], also=list(hd["contested"]), margin=hd.get("margin"))
+        return Ruling.abstain("half_note_head_place_contested", step=hd["step"], also=list(hd["contested"]), margin=hd.get("margin"))
     # the reader's own keeper writes the head where it still stands; else the first box of the head still standing
     keeper = d.get("keeper")
     if not keeper or refused.get(keeper, True) or head_of.get(keeper) != i:
         keeper = writer[int(i)]
     if keeper != me:
-        return Ruling(value=int(hd["step"]), reason=HALF_NOTE_SEEN_AGAIN, used=(row.id,),
+        return Ruling(value=int(hd["step"]), reason="half_note_head_seen_again", used=(row.id,),
                       detail=dict(keeper=keeper, side=hd.get("side"), margin=hd.get("margin")))
-    return Ruling(value=int(hd["step"]), reason=HALF_NOTE_READ, used=(row.id,),
+    return Ruling(value=int(hd["step"]), reason="half_note_head_read", used=(row.id,),
                   detail=dict(side=hd.get("side"), margin=hd.get("margin"), heads_in_unit=len(heads), boxes_in_unit=len(unit)))

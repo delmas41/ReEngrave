@@ -1532,7 +1532,7 @@ def gather_half_note_heads_along_stem(log: Log, pws: Any, local: Dict[int, Tuple
     for k, r in sorted(found.items()):
         hd = r.get("head")
         val = int(r["heads"][hd]["step"]) if hd is not None and not r.get("why") else HN.NO_HEAD
-        log.observe(Subject.from_key(k), Q.HALF_NOTE_HEADS_ALONG_STEM, val, reader=READERS.GEOMETRY, frame=FRAME_PAGE, **r)
+        log.observe(R.glyph(*(int(x) for x in k.split("/")[1:])), Q.HALF_NOTE_HEADS_ALONG_STEM, val, reader=READERS.GEOMETRY, frame=FRAME_PAGE, **r)
         n += 1
     if progress:
         print(f"  gather half-note heads along stem p{p}: {n} boxes; " + ", ".join(f"{k} {v}" for k, v in summary.items() if isinstance(v, int)), flush=True)
