@@ -37,3 +37,9 @@ Filed by the manager from the lane's report (a hook keeps lane agents out of FIN
 - INK OR BOX: stem length = ink (the stem stroke); what the flag ink joins = ink (stroke contact); boxes say where to look.
 - NOT VERIFIED: no judged index for the full-size plate; the 2.5-space bound was not met from below by any real flag here (every real read stands on a stem of 4.1 spaces or more) -- a flagged note on a shortened stem would be left a quarter, never invented; a third publisher.
 
+
+## The landing (2026-12-22 06:10-07:10; a fresh small Sonnet agent in its own worktree; flip 037d07ed8, main da5f38fb5; checked by the manager on main) -- LANDED ON
+- `OMR_FLAG_READ_FROM_ITS_INK_AT_A_JOINED_STEM` is default ON (deny-list: unset = ON; 0 / false / no / off / empty = off). The lane is an ancestor of main; only ROADMAP.md conflicted (main's kept, twice); `rhythm.py` merged with no code conflict.
+- GATE: the fast tier on the merged tree, nothing set: 14,335 passed, 0 failed, once. AFTER it, one line under `tools/` changed: the ruling's reason is written as the literal `"flag_ink_at_joined_stem"` where it was the constant of the same value, because the brakes vocabulary check could not resolve the constant and `staged.check` read 246; it is 245 again (the manager's run on main). Only the lane's tests, `test_brakes.py` and the doc checks were re-run after that line -- the whole tier was not.
+- WHAT MOVED PER PLATE (the lane's read from saved gathered records, before the merge; nothing gathered at the landing): full-size Litolff pp 1, 7, 8, 9 six quarters -> blue eighths, five checked right against his bars (carried truth), one not in his bars, 0 checked wrong; pp 2, 3, 5 nothing. Brahms pp 1, 4: nothing. Pocket Litolff pp 1, 4: no length changes. Red bars and unread marks: none moved.
+- NOT MEASURED: no judged index for the full-size plate; no real flag on a stem under 2.5 spaces in these pages; a third publisher; the merged tree was not read.
