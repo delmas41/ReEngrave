@@ -1014,7 +1014,7 @@ def build_pairing(w: "Written", boxes: Dict[str, Tuple[float, float, float, floa
                     rel, group = "merged", list(span[os_[0]])
                 else:
                     rel, group = "split", [h]
-                P.his[(page, sy, h)] = dict(rel=rel, ours=os_, group=group)
+                P.his[(page, sy, h)] = dict(rel=rel, ours=os_, group=group, bars=[hbar.get((sy, g)) for g in group])
                 if rel != "same" or os_ != [h]:
                     ident = False
                 if rel == "split" or (rel == "merged" and not any(c["kind"] == "merged" and c["ours"] == os_ for c in cuts)):
@@ -1120,7 +1120,7 @@ def bar_at(w: "Written", page: int, system: int, staff: int, cell: int) -> Tuple
         return w.bars.get((page, system, staff, cell)), None
     pr = P.his.get((page, system, cell))
     if pr is None or pr["rel"] is None:
-        return None, dict(rel=None, ours=[], group=[])
+        return None, dict(rel=None, ours=[], group=[], bars=[])
     if pr["rel"] == "same":
         return w.bars.get((page, system, staff, pr["ours"][0])), pr
     if CUT_SCORING == "held":
@@ -1584,6 +1584,7 @@ def _stamp_cut(items: List[dict], pr: dict) -> None:
         if pr["rel"] != "same":
             it["cut"] = pr["rel"] or "not placed"
             it["cut_group"] = list(pr["group"])
+            it["cut_bars"] = list(pr.get("bars") or [])
 
 
 # ───────────────────────────── ROADMAP 2.507 round 2: a SLUR is one item, paired by its two ends ─────────────────────────────
