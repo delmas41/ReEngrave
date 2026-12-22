@@ -18,7 +18,7 @@ FIX = pathlib.Path(__file__).parent / "fixtures" / "one_head_boxed_twice_2610.np
 TH = 8
 
 
-def _drops(name, monkeypatch=None):
+def _drops(name, monkeypatch=None, on_its_stem=None):
     """the boxes of the case's cell the rule drops: {subject: one_head's answer}"""
     z = np.load(FIX)
     meta = json.loads(str(z["meta"]))[name]
@@ -34,7 +34,7 @@ def _drops(name, monkeypatch=None):
     rows = HPS.page_picture_heads(ink, heads, th, sp, pages_own, facts)
     out = {}
     for s in rows:
-        got = HPS.one_head(s, rows, sp)
+        got = HPS.one_head(s, rows, sp, on_its_stem)
         if got is not None and got["refuse"]:
             out[s] = got
     return out, rows
@@ -79,9 +79,9 @@ def _guard_out_same_head(monkeypatch):
     monkeypatch.setattr(HPS, "_same_find", lambda f, g, sp: True)
     monkeypatch.setattr(HPS, "stems_both_ways", lambda *a, **k: False)
 
-    def loose(me, rows, sp):
+    def loose(me, rows, sp, on_its_stem=None):
         at = int(rows[me]["finds"][0][0])
-        return orig(me, {k: dict(v, writes=at) for k, v in rows.items()}, sp)
+        return orig(me, {k: dict(v, writes=at) for k, v in rows.items()}, sp, on_its_stem)
     monkeypatch.setattr(HPS, "one_head", loose)
 
 
@@ -109,11 +109,24 @@ def test_p2_bassoons_68_a_head_held_by_a_box_written_elsewhere_keeps_its_own_box
     # guard removed (a holder need not be written at the find's step): the Ab3 box is dropped -- his Ab3 lost
     orig = HPS.one_head
 
-    def loose(me, rows, sp):
+    def loose(me, rows, sp, on_its_stem=None):
         rows2 = {k: dict(v, writes=(v["finds"][0][0] if len(v["finds"]) == 1 else v.get("writes"))) for k, v in rows.items()}
-        return orig(me, rows2, sp)
+        return orig(me, rows2, sp, on_its_stem)
     monkeypatch.setattr(HPS, "one_head", loose)
     assert "glyph/2/1/2/3/6" in _drops("p2_bassoons_68_held_elsewhere")[0]
+
+
+def test_p2_oboes_49_the_stem_joined_to_a_box_written_elsewhere_keeps_both(monkeypatch):
+    # his F5+G5 (a second); the F5 head is boxed twice: box 12 read at F5, box 9 (written E flat) the one ADJUDICATE joined to the stem
+    # (the record's Q.HEAD_STEM, decided by the head's ink). Dropping box 9 moved the G5 a beat late (the chord parted): nothing changes.
+    stem = {"glyph/2/0/1/0/9", "glyph/2/0/1/0/8"}
+    drops, rows = _drops("p2_oboes_49_stem_on_the_other_box", on_its_stem=stem)
+    assert drops == {}
+    # guard removed (the stem not consulted): box 9 is dropped -- the chord parted, as the first run of round 2 wrote it
+    assert "glyph/2/0/1/0/9" in _drops("p2_oboes_49_stem_on_the_other_box")[0]
+    # and where the stem is joined to the box written at the pictures' step, that one stays
+    d2, _ = _drops("p2_oboes_49_stem_on_the_other_box", on_its_stem={"glyph/2/0/1/0/12", "glyph/2/0/1/0/8"})
+    assert set(d2) == {"glyph/2/0/1/0/9"}
 
 
 def test_switch_off_the_export_drops_nothing(monkeypatch):

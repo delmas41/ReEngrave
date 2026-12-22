@@ -215,6 +215,12 @@ def written_member(rec, index) -> Dict[str, str]:
         for s in subs:
             if s not in index:
                 out[s] = written[0]
+    # ROADMAP 2.610 r2 (`OMR_BOXED_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, OFF): one hollow head boxed twice is written once; an arc bound to the box
+    # not written ends on the box that is (the same ink). Empty with the switch off.
+    from . import export as _E
+    for s, k in _E._one_head_boxed_twice(rec).items():
+        if s not in index and k in index:
+            out.setdefault(s, k)
     return out
 
 

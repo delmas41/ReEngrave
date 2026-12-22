@@ -33,7 +33,7 @@ NEAR STEPS (`NEAR_STEPS_BLUE`): a head none of whose ink readings fits is writte
 was written PLAIN although its ink's near steps (`head_place_ink_steps`) name two or more steps -- uncertain by our own evidence. With
 this ON it is written GUESSED carrying them, the box's step first unless the second look names another of them.
 """
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 import numpy as np
 
@@ -662,10 +662,14 @@ def _same_find(f: Sequence[float], g: Sequence[float], sp: float) -> bool:
     return int(f[0]) == int(g[0]) and abs(f[1] - g[1]) <= SAME_FIND_SP * sp and abs(f[2] - g[2]) <= SAME_FIND_SP * sp
 
 
-def one_head(me: str, rows: Dict[str, Dict[str, Any]], sp: float) -> Optional[Dict[str, Any]]:
-    """ADJUDICATE, pure: `rows` {subject key: {"finds", "writes"}} for the heads of one cell (this one's included). Returns
+def one_head(me: str, rows: Dict[str, Dict[str, Any]], sp: float, on_its_stem: Optional[Set[str]] = None) -> Optional[Dict[str, Any]]:
+    """Pure: `rows` {subject key: {"finds", "writes"}} for the standing heads of one cell (this one's included); `on_its_stem` the boxes ADJUDICATE
+    joined to a stem by the head's own ink (`Q.HEAD_STEM` decided), or None where not known. Returns
     {"refuse": True, "kind": "same_head"|"between_heads", "with": [keys]} where this box is not the head's one note,
-    {"refuse": False, "kind": "same_head", "with": [keys]} where this box is the one note of a head boxed more than once, None otherwise."""
+    {"refuse": False, "kind": "same_head", "with": [keys]} where this box is the one note of a head boxed more than once, None otherwise.
+    The note that stays is the box written at the pictures' step, and of those the one its stem was joined to: the chord, the ties and
+    slurs bound to the head stay on it. NEVER where the stem was joined only to a box written at another step (moving the note off its
+    stem would part a chord)."""
     mine = (rows.get(me) or {}).get("finds") or []
     if not mine or not sp:
         return None
@@ -685,7 +689,10 @@ def one_head(me: str, rows: Dict[str, Dict[str, Any]], sp: float) -> Optional[Di
         writing = [k for k in group if rows[k].get("writes") == at]
         if not writing:
             return None             # the head that would stay is not written at the find's step: nothing changes
-        keeper = sorted(writing, key=lambda k: (-int(rows[k]["finds"][0][5]), k))[0]
+        stem = set(on_its_stem or ())
+        if stem and any(k in stem for k in group) and not any(k in stem for k in writing):
+            return None             # never: the stem stands on a box written at another step; dropping it parts the chord
+        keeper = sorted(writing, key=lambda k: (k not in stem, -int(rows[k]["finds"][0][5]), k))[0]
         return {"refuse": me != keeper, "kind": "same_head", "with": [k for k in group if k != me], "keeper": keeper, "step": at}
     # a box between heads: every fit is a head another box holds as its own, and its own ink lies in them
     held = []

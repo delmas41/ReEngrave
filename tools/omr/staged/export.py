@@ -11203,8 +11203,9 @@ def _one_head_boxed_twice(rec: "Record") -> Dict[str, str]:
     """ROADMAP 2.610 r2 (`OMR_BOXED_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, OFF): head box -> the box that writes its head instead, among the head
     boxes ADJUDICATE KEPT (applied here, where it is known which boxes stand: at ADJUDICATE a keeper chosen among twins could be one another
     rule refuses, and the head would be lost). The rule and its nevers are `head_place_second.one_head`'s, read from GATHER's
-    `Q.HOLLOW_HEAD_PICTURE_FINDS` (the page's own hollow-head picture on each head's ink). Never written a second time, counted
-    `mark_group_duplicate` (`_place_noteheads`). Empty with the switch off."""
+    `Q.HOLLOW_HEAD_PICTURE_FINDS` (the page's own hollow-head picture on each head's ink); the note that stays is the one ADJUDICATE joined to
+    the stem (`Q.HEAD_STEM`). Never written a second time, counted `mark_group_duplicate` (`_place_noteheads`); an arc bound to the box not
+    written is moved to the box that is (`export_unison.written_member`). Empty with the switch off."""
     from . import head_place_second as _hps
     if not _hps.pages_own_enabled():
         return {}
@@ -11220,10 +11221,12 @@ def _one_head_boxed_twice(rec: "Record") -> Dict[str, str]:
             continue
         rows.setdefault(sub.rsplit("/", 1)[0], {})[sub] = {"finds": [list(f) for f in (o.get("value") or [])], "writes": d.get("writes")}
         sp_of[sub] = float(d["staff_space_px"])
+    on_its_stem = {str(v["subject"]) for v in rec.verdicts_of(Q.HEAD_STEM)
+                   if v.get("outcome") == "decided" and rec.verdict(Q.HEAD_STEM, v["subject"]) is v}
     out: Dict[str, str] = {}
     for cell, rr in rows.items():
         for sub in rr:
-            got = _hps.one_head(sub, rr, sp_of[sub])
+            got = _hps.one_head(sub, rr, sp_of[sub], on_its_stem)
             if got is not None and got["refuse"]:
                 out[sub] = got.get("keeper") or got["with"][0]
     return out

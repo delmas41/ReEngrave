@@ -1208,6 +1208,7 @@ Which edition and movement this is; scanned or engraved.
 - `head_stem` read by EVALUATE: `consequences.py:_on_one_stem`
 - `head_stem` read by INFER: `infer rule collapse_narrowed_by_bar`, `inferences.py:_is_guessed_length`, `inferences.py:_stemless_black_head`
 - `head_stem` read by EXPORT: `export.py:_kept_heads_seen_again`, `export.py:_kept_heads_seen_again.stem_of`, `export.py:_stem_facts_of`, `export.py:claim_guess_of`, `export.py:no_stem_guess_of`
+- `head_stem` read only OFF by default: `export.py:_one_head_boxed_twice`
 - `head_stem` belongs to: `--mark stem`
 
 ### `head_stem_reach` (Q.HEAD_STEM_REACH) -- LIVE
