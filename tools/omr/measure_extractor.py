@@ -1184,10 +1184,12 @@ STEMS_BESIDE_ENV = "OMR_STEMS_BESIDE_A_BARLINE_ARE_NOT_A_BARLINE"
 
 #: "Runs through, broken": in a gap the system's own barlines run through, the rule's line is inked on at least this share of the rows the
 #: system's SURE barlines (through-ink columns) ink in that same gap -- in EVERY such gap. The number beside the rule, never the rule:
-#: measured 2026-12-21 on 32 systems of three scans (full-size Litolff pp 1-3, 5, 7-9; Brahms pp 1, 4; pocket Litolff pp 2-4, 6, 8-10):
-#: every real barline the gap test misses or half-misses fills its worst usual gap at 0.64-0.75 of the sure barlines' fill (11 columns;
-#: full-size p7 s0 x=3155, the missed one, 0.75); every majority look-alike leaves its worst usual gap at 0.25 or less (19 columns; the
-#: nearest, the chord stems at full-size p8 s1 x=2854, 0.25). "Most gaps" instead of every gap would read that chord (6 of 7 gaps >= 0.5).
+#: measured 2026-12-21 by the page-wide pass itself (no detector) on every system of the truth pages (full-size Litolff pp 1-3, 5, 7-9;
+#: Brahms pp 1, 4; pocket Litolff pp 2-4, 6, 8-10), the whole full-size movement (pp 0-15) and Brahms mvt 1 (pp 0-26): every column a
+#: majority of staves see that this reads fills its worst usual gap at 0.64-0.75 of the sure barlines' fill (full size 0.64, pocket 0.64,
+#: Brahms 0.71; full-size p7 s0 x=3155, the missed one, 0.75); every majority column it leaves fills its worst usual gap at 0.33 or less
+#: (full size 0.33 at p3 s0 x=3948, pocket 0.17, Brahms 0.11; the chord stems at full-size p8 s1 x=2854, 0.25). "Most gaps" instead of
+#: every gap would read that chord (6 of its 7 gaps at 0.5 or more): it is counted as a near miss instead.
 BROKEN_RULE_SHARE_OF_SURE = 0.5
 
 
