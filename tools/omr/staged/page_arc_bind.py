@@ -1250,7 +1250,7 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
                 if b[s_].get("where_ink_ends") and other_end_unsure(b[o_] or {}):
                     b[s_] = {"unbound": b[s_]["where_ink_ends"], "candidates": [b[s_]["head"]], "margin_spaces": None, "other_end_unsure": True}
         if d.get("open_ends"):
-            # ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default OFF; the rule is `arc_open_end`'s): an end EVERY rule above left OPEN is read from the
+            # ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default ON (landed 2026-12-22); the rule is `arc_open_end`'s): an end EVERY rule above left OPEN is read from the
             # arc's own line -- its tip touching or standing over one note's ink (head, stem, beam), else its curve carried on. An end bound above, or the
             # system's edge, is never touched; never both ends on one note (`fill_open_ends`).
             from . import arc_open_end as _AOE

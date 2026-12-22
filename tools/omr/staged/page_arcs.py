@@ -1240,7 +1240,7 @@ def read_runs(canvas: np.ndarray, sp_page: float, line_ys: Sequence[float], boxe
         info = dict(info, src=("thick" if t.get("thick") else "linked" if t.get("linked") else "ragged" if t.get("ragged") else "plain"), core=core)
         out.append(_run_row(t, info, scale, len(out)))
         if _AOE.enabled():
-            # ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default OFF): where the slur's OWN line ends, walked from its middle on the page ink
+            # ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default ON (landed 2026-12-22)): where the slur's OWN line ends, walked from its middle on the page ink
             # (`arc_open_end.tip_of`); filed beside the run's old ends, which nothing here moves
             tip = _AOE.tip_of(out[-1]["pts"], out[-1].get("core_ends"), ink, (raw == 0) if raw is not None else ink, sp_page)
             if tip is not None:

@@ -7251,7 +7251,7 @@ def _seen_by(binder: Any, ctx: Dict[str, Any]) -> Any:
 
 
 def _open_ends_after_all(ev: Evidence, page: Any, ctx: Dict[int, Dict[str, Any]], used: List[str]) -> None:
-    """ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default OFF; the rule is `arc_open_end`'s): AFTER every run of the page is bound and the chord's own ties
+    """ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default ON (landed 2026-12-22); the rule is `arc_open_end`'s): AFTER every run of the page is bound and the chord's own ties
     are asked (`_chord_note_own_ties`), a run still left with an OPEN end (`unbound`, never the system's edge) is bound again with the same binder, its open ends
     read from the arc's own line: its tip on one note's ink (head, stem, beam); else the note its tip has only just passed (round 4, GUESSED); else the first ink
     its curve carried on meets, if one note's (no reach chooses between two notes; ink two heads share names neither). A TIE IS NOT THIS READER'S (round 4): a

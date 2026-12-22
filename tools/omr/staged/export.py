@@ -721,7 +721,7 @@ def _arc_follows_guess_index(rec: "Record") -> Dict[str, List[Dict[str, Any]]]:
                         "chosen": {"value": fg.get("chosen")}})
     from . import arc_open_end as _aoe
     if _aoe.enabled():
-        # ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default OFF): a WRITTEN run an end of which only the carried curve, or (round 4) the tip just
+        # ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default ON (landed 2026-12-22)): a WRITTEN run an end of which only the carried curve, or (round 4) the tip just
         # past its note, bound is GUESSED -- its two notes carry the guess (the note bound, and the next note or the end left open as before) and the arc's
         # own element is drawn blue, by 2.593's marking, with its own words (`og["word"]`)
         for v in rec.verdicts_of(Q.PAGE_ARC_BINDING):

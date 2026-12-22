@@ -24,10 +24,11 @@ def _tips():
         yield k, m, raw, ink
 
 
-def test_switch_is_off_unless_named(monkeypatch):
+def test_switch_is_on_unless_turned_off(monkeypatch):
+    """Default ON since 2026-12-22 (Sean: "Land it"): deny-list -- 0/false/no/off and the empty string turn it off."""
     monkeypatch.delenv(A.ENV, raising=False)
-    assert not A.enabled()
-    for v in ("", "0", "no", "off", "ture"):
+    assert A.enabled()
+    for v in ("", "0", "no", "off", "false"):
         monkeypatch.setenv(A.ENV, v)
         assert not A.enabled()
     monkeypatch.setenv(A.ENV, "1")
@@ -174,8 +175,9 @@ def test_fill_never_touches_a_bound_end():
     assert out["right"]["head"] is None                    # the open end would land on the other end's own note: refused
 
 
-def test_off_by_default_files_no_new_field(monkeypatch):
-    monkeypatch.delenv(A.ENV, raising=False)
+def test_switched_off_files_no_new_field(monkeypatch):
+    """Default ON since 2026-12-22; set to 0 it is the old reading."""
+    monkeypatch.setenv(A.ENV, "0")
     from tools.omr.staged import page_arcs
     assert page_arcs._AOE.enabled() is False
 

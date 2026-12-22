@@ -1,6 +1,6 @@
 """ROADMAP 2.608 -- A SLUR OR TIE END THE BINDER LEAVES OPEN IS READ FROM THE ARC'S OWN LINE. PATH: STAGED. PURE helpers (numpy only, no pipeline import).
 
-Switch `OMR_ARC_OPEN_END_FROM_ITS_LINE`, default OFF (allow-list). Callers: GATHER `page_arcs.read_runs` / `gather_page_arcs` (the tip and the ink at it,
+Switch `OMR_ARC_OPEN_END_FROM_ITS_LINE`, default ON (deny-list; landed 2026-12-22). Callers: GATHER `page_arcs.read_runs` / `gather_page_arcs` (the tip and the ink at it,
 filed beside the run's old ends in `Q.PAGE_ARC`), ADJUDICATE `ownership.adjudicate_page_arc_binding` (whose note that ink is: `notes_of_page`, `witness_of_run`)
 and `page_arc_bind.closest_binder` (the rule, `decide_open_end`, asked ONLY of an end the binder left open), EXPORT (an end bound only by the carried curve is
 written GUESSED, `export._arc_follows_guess_index`).
@@ -140,8 +140,9 @@ PASSED_WORD = "slur end: its tip just past this note"
 
 
 def enabled() -> bool:
-    """`OMR_ARC_OPEN_END_FROM_ITS_LINE` (ROADMAP 2.608), default OFF (allow-list: an empty value or a typo cannot switch a document onto it)."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_ARC_OPEN_END_FROM_ITS_LINE` (ROADMAP 2.608), default ON since 2026-12-22 (Sean: "Land it"); deny-list: unset = ON,
+    0/false/no/off and the empty string turn it off."""
+    return os.environ.get(ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 # ───────────────────────────── GATHER: the tip, walked on the raster ─────────────────────────────
