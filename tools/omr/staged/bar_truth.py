@@ -478,8 +478,37 @@ def canon(marks: List[str]) -> List[str]:
         elif clef_of(kl):
             out.append("clef-" + {("C", 4): "tenor", ("C", 3): "alto", ("F", 4): "bass", ("G", 2): "treble"}.get(clef_of(kl), kl))
         else:
-            out.append(norm_mark(kl) or norm_word(kl))
+            # ROADMAP 2.617 r2: `cre sc`, `cresc`, `'cresc.'` are his `cresc.` (spaces, quotes and the stop are ignored; `dim.` likewise)
+            out.append(norm_mark(kl) or norm_mark(norm_word(kl)) or norm_word(kl))
     return out
+
+
+def _hyphenless(w: str) -> str:
+    """ROADMAP 2.617 r2. A word with its hyphens taken out, for comparing two words only. His hyphen between the words of a phrase is our
+    space (`sempre-piu` is `sempre piu`): his truth keeps its spelling, ours is joined to it where only a hyphen differs. NEVER another
+    letter: `sempre-piu` is not `sempre`, not `piu`, not `sempre-poco`."""
+    return w.replace("-", "")
+
+
+def _join_hyphens(truth_names: Counter, got: Counter, flags: Dict[str, str]) -> Counter:
+    """ROADMAP 2.617 r2. A word the file wrote that differs from one of his words ONLY by hyphens is his word, spelled as he spells it (the
+    same row, the same blue flag). Only a word with no exact twin on his side is joined, and each of his words is joined once."""
+    out: Counter = Counter()
+    free = Counter(truth_names - got)            # his words still lacking a match
+    for g_, n in got.items():
+        for _ in range(n):
+            name = g_
+            if free.get(g_, 0) <= 0:
+                for t_ in sorted(free):
+                    if free[t_] > 0 and t_ != g_ and _hyphenless(t_) == _hyphenless(g_):
+                        name = t_
+                        break
+            if name != g_:
+                free[name] -= 1
+                if g_ in flags and name not in flags:
+                    flags[name] = flags[g_]
+            out[name] += 1
+    return +out
 
 
 def mark_kind(k: str) -> str:
@@ -1091,6 +1120,9 @@ def score_marks(truth: List[str], got: List[str], page: int, pl: dict, out: List
     for kind in kinds:
         tc = Counter(k for k in truth if mark_kind(k) == kind)
         gc = Counter(k for k in got if mark_kind(k) == kind)
+        if kind == "word":
+            flags = dict(flags)
+            gc = _join_hyphens(tc, gc, flags)      # ROADMAP 2.617 r2: his hyphen is our space
         same = tc & gc
         for name, n in sorted(same.items()):
             for i in range(n):

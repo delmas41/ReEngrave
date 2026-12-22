@@ -185,3 +185,85 @@ def test_the_other_kinds_score_the_same_with_and_without_the_pair():
 def test_piu_f_is_a_dynamic_by_kind_and_sempre_piu_stays_a_word():
     assert BT.mark_kind("piu-f") == "dynamic" and BT.mark_kind("piu-p") == "dynamic" and BT.mark_kind("piu-ff") == "dynamic"
     assert BT.mark_kind("sempre-piu") == "word" and BT.mark_kind("piu-x") == "word" and BT.mark_kind("accent") == "accent"
+
+
+# ───────────────────────── round 2: his hyphen is a space; `cre sc` is `cresc.` ─────────────────────────
+# Real cases of the full-size Litolff written file (l2614/out4/fs057, plate litolff-fullsize): p7 `sempre piu` / `sempre più` / `sempre piu.`
+# (Flute, Oboe, Clarinet, Bassoon bar 217; Violin x2 and Viola bar 218; the Violin/Viola ones sit in one direction with a `p`), p5 Viola bar 166
+# `Cre sc.` (his `cresc.`), and a blue guessed `cresc`.
+
+SEMPRE_PIU_P = ('<direction placement="below"><direction-type><words>sempre più</words></direction-type>'
+                '<direction-type><dynamics><p /></dynamics></direction-type></direction>')          # Violin bar 218, as written
+SEMPRE_PIU_F = SEMPRE_PIU_P.replace("<p />", "<f />")
+BLUE_CRESC = ('<direction placement="below"><direction-type><words color="#1F6FEB">cresc</words></direction-type>'
+              '<direction-type><other-direction>reengrave:guessed {"candidates":[{"value":"cresc"}]}</other-direction></direction-type></direction>')
+
+
+def _word_rows(body, marks):
+    return _rows(body + PLAIN_NOTE, marks, "word")
+
+
+def test_his_hyphen_is_our_space_sempre_piu_Flute_217_Violin_218():
+    for txt in ("sempre piu", "sempre più", "sempre piu.", "sempre p'iù", "Sempre-piu"):
+        assert _word_rows(_word(txt), "sempre-piu") == [("sempre-piu #0", "right", "sempre-piu", "sempre-piu")], txt
+
+
+def test_sempre_piu_beside_a_p_is_his_word_and_the_p_stays_its_own_dynamic_Violin_218():
+    body = SEMPRE_PIU_P + PLAIN_NOTE
+    assert _rows(body, "sempre-piu p@0", "word") == [("sempre-piu #0", "right", "sempre-piu", "sempre-piu")]
+    assert _rows(body, "sempre-piu p@0", "dynamic") == [("p #0", "right", "p", "p")]
+
+
+def test_a_word_of_other_letters_is_never_his_sempre_piu():
+    for txt, got in (("sempre", "sempre"), ("piu", "piu"), ("sempre poco", "semprepoco"), ("sempre piu piu", "semprepiupiu")):
+        rows = _word_rows(_word(txt), "sempre-piu")
+        assert rows[0][1] == "wrong" and rows[0][2] == "sempre-piu" and rows[0][3] == got, (txt, rows)
+
+
+def test_a_hyphen_joins_a_word_only_once_and_only_to_a_word_he_wrote():
+    body = _word("sempre piu") + _word("sempre piu") + PLAIN_NOTE
+    rows = _rows(body, "sempre-piu", "word")
+    assert [r[:2] for r in rows] == [("extra semprepiu #0", "wrong"), ("sempre-piu #0", "right")]
+    # nothing of his to join to: the file's word stands as it is written, and his word is unread-by-another-word, never joined
+    assert _word_rows(_word("sempre piu"), "pesante") == [("pesante #0", "wrong", "pesante", "semprepiu")]
+
+
+def test_sempre_piu_with_an_f_is_NOT_his_piu_f():
+    # `sempre più` + `f` in one direction (the real Violin 218 pair with an f): the modifier is `piu` alone, so it is a word and a dynamic
+    body = SEMPRE_PIU_F + PLAIN_NOTE
+    assert _rows(body, "piu-f@0", "dynamic") == [("piu-f #0", "wrong", "piu-f", "f")]
+    assert _rows(body, "sempre-piu f@0", "dynamic") == [("f #0", "right", "f", "f")]
+    assert _rows(body, "sempre-piu f@0", "word") == [("sempre-piu #0", "right", "sempre-piu", "sempre-piu")]
+
+
+def test_piu_f_is_still_decided_before_words_and_is_never_a_word_row():
+    assert _rows(PIU_F + PLAIN_NOTE, "piu-f@1.5", "dynamic") == [("piu-f #0", "right", "piu-f", "piu-f")]
+    assert _rows(PIU_F + PLAIN_NOTE, "piu-f@1.5", "word") == []
+    assert BT.mark_kind("piu-f") == "dynamic" and BT.mark_kind("sempre-piu") == "word"
+
+
+def test_a_blue_sempre_piu_keeps_its_blue_flag_on_his_row():
+    body = ('<direction placement="below"><direction-type><words color="#1F6FEB">sempre piu</words></direction-type></direction>' + PLAIN_NOTE)
+    its = BT.score_file(_file(body), "brahms", truth=_truth("sempre-piu"))["items"]
+    w = [i for i in its if i["kind"] == "mark:word"]
+    assert [(i["verdict"], i["flag"]) for i in w] == [("right", "blue")]
+
+
+def test_cre_sc_is_his_cresc_Viola_bar_166():
+    for txt in ("Cre sc.", "cresc", "'cresc.'", "cresc.", "CRESC."):
+        assert _word_rows(_word(txt), "cresc.@0") == [("cresc. #0", "right", "cresc.", "cresc.")], txt
+
+
+def test_a_blue_guessed_cresc_without_its_stop_is_his_cresc_and_stays_blue():
+    its = BT.score_file(_file(BLUE_CRESC + PLAIN_NOTE), "brahms", truth=_truth("cresc.@0"))["items"]
+    w = [i for i in its if i["kind"] == "mark:word"]
+    assert [(i["verdict"], i["flag"]) for i in w] == [("right", "blue")]
+
+
+def test_dim_with_a_space_is_his_dim_and_cresc_is_never_dim_or_another_word():
+    assert _word_rows(_word("di m."), "dim.@0") == [("dim. #0", "right", "dim.", "dim.")]
+    assert _word_rows(_word("cresc."), "dim.@0")[0][1] == "wrong"
+    assert _word_rows(_word("dim."), "cresc.@0")[0][1] == "wrong"
+    assert _word_rows(_word("cre sc."), "dim.@0")[0][1] == "wrong"
+    assert _word_rows(_word("cres"), "cresc.@0")[0][1] == "wrong"          # `cres` is not `cresc`
+    assert _word_rows(_word("pesante"), "cresc.@0")[0][1] == "wrong"
