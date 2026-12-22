@@ -13,6 +13,13 @@ measurement; this file is the WHEN and WHAT of each commit.
 
 `OMR_ARC_OPEN_END_FROM_ITS_LINE` is now ON by default (deny-list: 0/false/no/off/empty disables; Sean: "Land it"). An end the binder leaves open binds to the one note whose ink the slur's own tip touches or stands over, else to the note its carried curve meets (GUESSED, blue). Round 5 also carries the fix to `export.mark_guessed_note_xml` (the blue goes on the arc's own slur number, not the first slur on the note). Known, not fixed here: `lilypond.py` still marks the first `(` on a note blue (same class of fault). Tests: `test_arc_open_end_2_608.py` default assertions reworded to ON.
 
+## 2026-12-22 -- ROADMAP 2.448 round 3 LANDED: Sean's later answers on Brahms p1 and Litolff p4 and p6
+
+Sean 2026-12-22, "Yes" to "Should I put Brahms page 1 and Litolff pages 4 and 6 on main?". Data only, no pictures: the
+answers, filled pages and built truth for Brahms (imslp317803) p1 and Litolff (imslp984073) p4 and p6, from branch
+`claude/bar-truth-2448-e2cf67`. Brahms p1 bars 17-19: one hairpin across the barline. Litolff p6 Oboe 168: the other player's whole rest. Litolff p4: bar 106 second note Eb (three staves), Violin II slur 90-93, Horn 94 D tied
+into 95, Bassoon 89 Cb. The full-size carry (imslp575951) is not in this landing. Tests that read the bar truth: 241 passed.
+
 ## 2026-12-21 -- ROADMAP 2.612 LANDED (lane-2.612, f2dded750; merge 797f16cd0): a barline broken for a word is still a barline; stems beside a real barline are not a second one
 
 `OMR_BARLINE_MAY_BREAK_FOR_A_WORD` and `OMR_STEMS_BESIDE_A_BARLINE_ARE_NOT_A_BARLINE` are now ON by default (deny-list: 0/false/no/off/empty disables), STAGED page-wide pass only; LEGACY never sees either. On the full-size Litolff plate exactly two barline places change (p7 system 0 x~3155 gained, p8 system 1 x~2854 dropped). Known limit: a real broken barline that bounds the system's narrowest bar is left to the old rule. Fast tier on the merged tree: 14235 passed; check 245.
