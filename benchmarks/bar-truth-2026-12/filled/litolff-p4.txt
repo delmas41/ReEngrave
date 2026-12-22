@@ -62,8 +62,8 @@
 85: A2+Ab3/2
 86: Bb2+Bb3/2~
 87: Bb2+Bb3/2
-88: Cb3+Cb4/2~
-89: C3+D4/2
+88: Cb3~+Cb4/2  {slur-start@0}
+89: Cb3+D4/2  {slur-stop@0}
 90: Cn3~+Dn4/2  {slur-start@0}
 91: C3+C4/2~  {slur-stop@0}
 92: C3+C4/4 C3+C4/4
@@ -85,8 +85,8 @@
 91: C4+C5/2~
 92: C4+C5/4 C4+C5/4
 93: C4+C5/4 C4+C5/4
-94: G4~+E5/2  {ff@0 slur-start@0}
-95: G4+D5/4 G3+G4/4  {slur-stop@0}
+94: G4+D5/2~  {ff@0}
+95: G4+D5/4 G3+G4/4
 96: G3+G4/4 r/4
 97: G3+G4/4 r/4
 
@@ -133,8 +133,8 @@
 88: Gb4/4 F4/4  {slur-start@0}
 89: Eb4/4 F4/4  {slur-stop@1}
 90: Gb4/4 F4/4  {slur-start@0}
-91: Eb4/4 F4/4  {slur-stop@1}
-92: Gb4/4 F4/4  {slur-start@0}
+91: Eb4/4 F4/4  {slur-through@0}
+92: Gb4/4 F4/4  {slur-through@0}
 93: Gb4/4 An4/4  {slur-stop@1}
 94: Bb4+Bb5/2~  {ff@0}
 95: Bb4+Bb5/8 C6/8 Bb5/8 Ab5!/8  {staccato@0.5 staccato@1 staccato@1.5}
@@ -320,7 +320,7 @@
 103: Bb5/8 C6/8 Bb5/8 Ab5!/8  {staccato@0 staccato@0.5 staccato@1 staccato@1.5}
 104: Ab5/8 G5/8 F5/8 Eb5/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
 105: Eb5/8 D5/8 C5/8 D5/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
-106: F5/8 D5/8 Bb4/8 G4/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
+106: F5/8 Eb5/8 Bb4/8 G4/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
 107: D5/8 C5/8 Ab4/8 F4/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
 108: C5/8 Bb4/8 G4/8 Eb4/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
 109: Bb3/8 Bb4/8 Bb5/8*2
@@ -337,7 +337,7 @@
 103: Bb4/8 C6/8 Bb5/8 Ab5!/8  {staccato@0 staccato@0.5 staccato@1 staccato@1.5}
 104: Ab5/8 G5/8 F5/8 Eb5/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
 105: Eb5/8 D5/8 C5/8 D5/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
-106: F5/8 D5/8 Bb4/8 G4/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
+106: F5/8 Eb5/8 Bb4/8 G4/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
 107: D5/8 C5/8 Ab4/8 F4/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
 108: C5/8 Bb4/8 G4/8 Eb4/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
 109: Bb3/8 Bb4/8 Bb5/8*2
@@ -354,7 +354,7 @@
 103: F3/8*2 Bb3/8*2
 104: G3/8*2 Bb3/8*2
 105: Ab3/8*2 Bb3/8*2
-106: F4/8 D4/8 Bb3/8 G3/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
+106: F4/8 Eb4/8 Bb3/8 G3/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
 107: D4/8 C4/8 Ab3/8 F3/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
 108: C4/8 Bb3/8 G3/8 Eb3/8  {slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5}
 109: D3/8 F3+D4/8 Ab3+F4/8 F3+D4/8

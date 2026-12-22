@@ -5339,7 +5339,7 @@
      2265.0
     ]
    },
-   "events": "r/8 G5/8 A5/8 Bb5/8",
+   "events": "r/8 G5/8 A5/8 Bb5/8 || R",
    "marks": "cresc.@0",
    "note": null,
    "kinds_complete": [
@@ -5355,9 +5355,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
-    "sheets": "batch-04 09cb2f4d5",
+    "sheets": "2600 tile out/print/2600-r1/litolff_p6_s1_st1_bar9.png (origin/lane-2.600 9a4941bbb)",
     "n": 121,
-    "said": "121 good"
+    "said": "Asked on one tile (lane 2.600, 2026-12-18, Oboe staff from clef and key, bars 166-168, one box on a filled block hanging under a line beneath the bar's notes): \"Is the boxed block the other player's whole rest?\" Sean: \"Yes whole rest.\""
    }
   },
   {

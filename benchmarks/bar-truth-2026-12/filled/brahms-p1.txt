@@ -135,8 +135,8 @@
 15: Db5/8 r/8 r/8 r/4 r/8 || R
 16: R
 17: r/4 r/8 r/4 Ab5/8~  {1.@2.5 mf@2.5 hairpin-cresc@2.5 slur-start@2.5}
-18: Ab5/8 G5/8 Ab5/8~ Ab5/8 G5/8 Ab6/8~  {f@2.5 hairpin-dim@2.5 hairpin-cresc@0 slur-stop@0.5 slur-start@1 slur-stop@2}
-19: Ab6/8 G6/8 F6/8 Eb6/8 Db6/8 Bb5/8  {dim.@1.5 hairpin-dim@0}
+18: Ab5/8 G5/8 Ab5/8~ Ab5/8 G5/8 Ab6/8~  {f@2.5 hairpin-dim@2.5 hairpin-cresc-cont@0 hairpin-stop@2 slur-stop@0.5 slur-start@1 slur-stop@2}
+19: Ab6/8 G6/8 F6/8 Eb6/8 Db6/8 Bb5/8  {dim.@1.5 hairpin-dim-cont@0 hairpin-stop@1}
 20: Ab5/8 G5/8 F5/8 Eb5/8 Db5/8 Ab4/8  {slur-stop@2.5}
 21: G4/4 r/8 r/4 r/8  {pp@0 rehearsal-A@0 slur-stop@0}
 22: R
@@ -165,7 +165,7 @@
 15: En4/8 Fb3/4~ Fb3/8 Eb3/8 Fb3/8~ || Db3/8 s/8 s/4 s/8 s/8  {1.@0.5 hairpin-cresc@0.5 hairpin-dim@1.5 hairpin-cresc@2.5 slur-start@0.5 slur-stop@2 slur-start@2.5}
 16: Fb3/8 Eb3/8 En3/8~ E3/8 Fn3/8 Gb3/8~  {hairpin-dim@0 cresc.@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5}
 17: Gb3/8 F3/8 F#3/8~ F#3/8 Gn3/8 Ab3/8~  {mf@2.5 hairpin-cresc@2.5 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5}
-18: Ab3/8 G3/8 Ab3/8~ Ab3/8 G3/8 Ab4/8~  {clef-tenor@2.5 f@2.5 hairpin-dim@2.5 hairpin-cresc@0 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5}
+18: Ab3/8 G3/8 Ab3/8~ Ab3/8 G3/8 Ab4/8~  {clef-tenor@2.5 f@2.5 hairpin-dim@2.5 hairpin-cresc-cont@0 hairpin-stop@2 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5}
 19: Ab4/8 G4/8 F4/8 Eb4/8 Db4/8 Bb3/8  {dim.@1.5 clef-bass@3 hairpin-dim-cont@0 hairpin-stop@1 slur-through@0}
 20: Ab3/8 G3/8 F3/8 Eb3/8 Db3/8 Ab2/8  {slur-stop@2.5}
 21: G2/4 r/8 r/4 r/8  {pp@0 slur-stop@0}
@@ -215,7 +215,7 @@
 15: r/8 Fb4/4~ Fb4/8 Eb4/8 Fb4/8~  {arco@0.5 hairpin-cresc@0.5 hairpin-dim@1 hairpin-cresc@2.5 slur-start@0.5 slur-stop@2 slur-start@2.5}
 16: Fb4/8 Eb4/8 En4/8~ E4/8 Fn4/8 Gb4/8~  {hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 cresc.@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5}
 17: Gb4/8 F4/8 F#4/8~ F#4/8 Gn4/8 Ab4/8~  {hairpin-cresc@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5}
-18: Ab4/8 G4/8 Ab4/8~ Ab4/8 G4/8 Ab5/8~  {f@2.5 hairpin-dim@2.5 slur-start@2.5 slur-stop@0.5 slur-start@1 slur-stop@2}
+18: Ab4/8 G4/8 Ab4/8~ Ab4/8 G4/8 Ab5/8~  {f@2.5 hairpin-dim@2.5 hairpin-cresc-cont@0 hairpin-stop@2 slur-start@2.5 slur-stop@0.5 slur-start@1 slur-stop@2}
 19: Ab5/8 G5/8 F5/8 Eb5/8 Db5/8 Bb4/8  {dim.@1.5 hairpin-dim-cont@0 hairpin-stop@1 slur-through@0}
 20: Ab4/8 G4/8 F4/8 Eb4/8 Db4/8 Ab3/8  {slur-stop@2.5}
 21: G3/4 Eb4/8 G4/4.  {pp@0 slur-start@0 slur-stop@1.5}
@@ -225,7 +225,7 @@
 15: Db4/8 Bb3/4~ Bb3/8 Cb4/8 Bb3/8~  {arco@0.5 hairpin-cresc@0.5 hairpin-dim@1 hairpin-cresc@2.5 slur-start@0.5 slur-stop@2 slur-start@2.5}
 16: Bb3/8 Db4/8 Db4/8~ Db4/8 C4/8 C4/8~  {hairpin-dim@0 hairpin-cresc@1 hairpin-dim@1.5 cresc.@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5}
 17: C4/8 Eb4/8 Eb4/8~ Eb4/8 Dn4/8 D4/8~  {hairpin-cresc@1 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5}
-18: D4/8 F4/8 Eb4/8 F4/8 F4/8 Eb4/8  {f@2.5 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5}
+18: D4/8 F4/8 Eb4/8 F4/8 F4/8 Eb4/8  {f@2.5 hairpin-cresc-cont@0 hairpin-stop@2 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5}
 19: Db4/8 Db4/8 r/8 r/4 r/8  {slur-stop@0}
 20: R
 21: G3/4 Eb4/8 G4/4.  {pp@0 slur-start@0 slur-stop@1.5}
