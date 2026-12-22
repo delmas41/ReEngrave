@@ -384,6 +384,7 @@ machine-readable form.
 
 ## 3. Geometry and ownership
 
+- **An accidental goes with its note, never with the nearer staff** (Sean, 2026-12-22, asked "does a sign printed just before a note on ledger lines always belong to that note, even when it sits closer to the staff above?": *"accidentals should go with notes not proximity to staff lines"*; scope: general). The sign belongs to the note it stands before and so to that note's staff; where the note sits on ledger lines its staff is the one its ledger lines name, and how near the sign's box lies to another staff decides nothing. Found on Breitkopf p4 (Contrabass bars 59-62, Horn bar 74: a flat before a ledger-line note given to the staff above; ledger FINDINGS 'Probe BE'). This sharpens the entry below: "the staff it stands on" is its note's staff.
 - **An accidental belongs to a note of the staff it stands on** (scope:
   general; Sean, 2026-10-23: "Every accidental belongs to the same note that
   the staff belongs to"): the note to its right on that staff, never a note
