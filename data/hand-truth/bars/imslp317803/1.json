@@ -3555,7 +3555,7 @@
     ]
    },
    "events": "Ab5/8 G5/8 Ab5/8~ Ab5/8 G5/8 Ab6/8~",
-   "marks": "f@2.5 hairpin-dim@2.5 hairpin-cresc@0 slur-stop@0.5 slur-start@1 slur-stop@2",
+   "marks": "f@2.5 hairpin-dim@2.5 hairpin-cresc-cont@0 hairpin-stop@2 slur-stop@0.5 slur-start@1 slur-stop@2",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3570,9 +3570,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
-    "sheets": "batch-02 160af9983",
+    "sheets": "manager sheet out/print/questions-1218/brahms1_hairpins_across_barline.png (2026-12-18)",
     "n": 70,
-    "said": "70, it's just missing a slur coming in that goes to the 2nd eighth note, and then another slur that goes from the 3rd to the 5th eighth note. And it is missing a hairpin underneath it that goes from the 1st to the 5th eighth note, and then a hairpin that's a decrescendo in the other direction that starts right on that 6th eighth note."
+    "said": "Shown Brahms p1 bars 17-19 (Flute, Bassoon, and 1st Violin for comparison) and asked \"In tiles 1 and 2, is each hairpin that crosses a barline one hairpin, not two?\" Sean: \"That should just be 1 hairpin each.\""
    }
   },
   {
@@ -3590,7 +3590,7 @@
     ]
    },
    "events": "Ab6/8 G6/8 F6/8 Eb6/8 Db6/8 Bb5/8",
-   "marks": "dim.@1.5 hairpin-dim@0",
+   "marks": "dim.@1.5 hairpin-dim-cont@0 hairpin-stop@1",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3605,9 +3605,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
-    "sheets": "batch-02 160af9983",
+    "sheets": "manager sheet out/print/questions-1218/brahms1_hairpins_across_barline.png (2026-12-18)",
     "n": 71,
-    "said": "71, it's good except that it's missing a hairpin, a decrescendo over the first 3 eighth notes."
+    "said": "Shown Brahms p1 bars 17-19 (Flute, Bassoon, and 1st Violin for comparison) and asked \"In tiles 1 and 2, is each hairpin that crosses a barline one hairpin, not two?\" Sean: \"That should just be 1 hairpin each.\""
    }
   },
   {
@@ -4395,7 +4395,7 @@
     ]
    },
    "events": "Ab3/8 G3/8 Ab3/8~ Ab3/8 G3/8 Ab4/8~",
-   "marks": "clef-tenor@2.5 f@2.5 hairpin-dim@2.5 hairpin-cresc@0 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5",
+   "marks": "clef-tenor@2.5 f@2.5 hairpin-dim@2.5 hairpin-cresc-cont@0 hairpin-stop@2 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4410,9 +4410,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
-    "sheets": "batch-02 160af9983",
+    "sheets": "manager sheet out/print/questions-1218/brahms1_hairpins_across_barline.png (2026-12-18)",
     "n": 79,
-    "said": "79. Same slur that goes into the second note, a slur that goes from the third to the fifth, and a slur that goes from the last one out. The tenor clef is in the right spot there, that's good. The F dynamic is good. It is missing a hairpin. From the beginning of that measure all the way to the F should be a crescendo, and then right after the F a decrescendo starts."
+    "said": "Shown Brahms p1 bars 17-19 (Flute, Bassoon, and 1st Violin for comparison) and asked \"In tiles 1 and 2, is each hairpin that crosses a barline one hairpin, not two?\" Sean: \"That should just be 1 hairpin each.\""
    }
   },
   {
@@ -5795,7 +5795,7 @@
     ]
    },
    "events": "Ab4/8 G4/8 Ab4/8~ Ab4/8 G4/8 Ab5/8~",
-   "marks": "f@2.5 hairpin-dim@2.5 slur-start@2.5 slur-stop@0.5 slur-start@1 slur-stop@2",
+   "marks": "f@2.5 hairpin-dim@2.5 hairpin-cresc-cont@0 hairpin-stop@2 slur-start@2.5 slur-stop@0.5 slur-start@1 slur-stop@2",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -5810,9 +5810,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
-    "sheets": "batch-03 a207460d6",
+    "sheets": "manager sheet out/print/questions-1218/brahms1_hairpins_across_barline.png (2026-12-18)",
     "n": 90,
-    "said": "90, same thing, slurs into the second, slur from the third to the fifth, and a slur out of the last one. Oh, it looks like it does have the slur out of the last one. That's good. That's 90."
+    "said": "Shown Brahms p1 bars 17-19 (Flute, Bassoon, and 1st Violin for comparison) and asked \"In tiles 1 and 2, is each hairpin that crosses a barline one hairpin, not two?\" Sean: \"That should just be 1 hairpin each.\""
    }
   },
   {
@@ -6075,8 +6075,8 @@
     ]
    },
    "events": "D4/8 F4/8 Eb4/8 F4/8 F4/8 Eb4/8",
-   "marks": "f@2.5 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5",
-   "note": "the one arc off the last eighth (E-flat) goes to bar 19's first note (D-flat): different pitches, so a slur (print crop checked)",
+   "marks": "f@2.5 hairpin-cresc-cont@0 hairpin-stop@2 slur-stop@0.5 slur-start@1 slur-stop@2 slur-start@2.5",
+   "note": null,
    "kinds_complete": [
     "notes",
     "rests",
@@ -6090,9 +6090,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p1.jsonl",
-    "sheets": "batch-03 a207460d6",
+    "sheets": "manager sheet out/print/questions-1218/brahms1_hairpins_across_barline.png (2026-12-18)",
     "n": 98,
-    "said": "98 is the same going into the second and from the third to the fifth, but I can't tell what the last one is, if that's just a tie or a slur. But there's only one arc coming off that last eighth note."
+    "said": "Shown Brahms p1 bars 17-19 (Flute, Bassoon, and 1st Violin for comparison) and asked \"In tiles 1 and 2, is each hairpin that crosses a barline one hairpin, not two?\" Sean: \"That should just be 1 hairpin each.\""
    }
   },
   {

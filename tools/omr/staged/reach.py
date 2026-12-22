@@ -490,6 +490,9 @@ NOT_A_STAGE = frozenset({
     "hairpin_bind.py",
     # ROADMAP 2.274 step 2: pure helpers for `adjudicators/page_arc.adjudicate_page_arc_binding` and the exporter's page-arc plan (the flag, the curve detail, the plan); files no row.
     "page_arc_bind.py",
+    # ROADMAP 2.608: pure helpers and the switch (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default ON (landed 2026-12-22)) for an arc end the page binder leaves open -- the tip and
+    # its ink for `page_arcs.gather_page_arcs`, the rule for `page_arc_bind.closest_binder`; files no row of its own.
+    "arc_open_end.py",
     # ROADMAP 2.594: pure helpers and the switches (`OMR_NOT_DROPPED_*`, default ON since 2026-12-17) for the exporter's 'nothing we had in hand is dropped without a trace'; files no row.
     "not_dropped.py",
     # ROADMAP 2.458: pure helpers for `adjudicators/tremolo_binding.adjudicate_tremolo_binding` and the exporter's slash tremolos (the flag, the binder, the plan); files no row.
