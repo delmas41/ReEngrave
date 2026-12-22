@@ -274,6 +274,10 @@ def trim_head(page_binary: Any, box: Sequence[float], space_px: float,
     head = np.zeros_like(clean)
     head[ey0:ey1, ex0:ex1] = clean[ey0:ey1, ex0:ex1]
     max_h = MAX_HEIGHT_SPACES_V2 if trim_line_only_v2() else MAX_HEIGHT_SPACES
+    from . import head_extent as _he
+    _grow = _he.trim_height_slack_spaces()      # ROADMAP 2.616 r3: the page's own head height in force (far half / whole heads only, flag OFF)
+    if _grow is not None:
+        max_h = max(max_h, _grow)
     if (ey1 - ey0) / sp > max_h and (by1 - by0) / sp <= max_h:
         c = int(round(STACK_CLIP_SPACES * sp))
         r0, r1 = max(0, int(round(by0)) - y0 - c), min(head.shape[0], int(round(by1)) - y0 + c)
