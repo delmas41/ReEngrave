@@ -144,7 +144,7 @@ The oval of a note; the line or space it sits on is the pitch.
 - **read by ADJUDICATE** (122): `adjudicators/accidental_twin_ink.py:refusal`, `adjudicators/aug_dot_join.py:dot_is_another_marks_ink`, `adjudicators/aug_dot_join.py:reconcile_unjoined_dots`, `adjudicators/family_precision.py:_candidate_owners`, `adjudicators/family_precision.py:_cell_notehead_boxes`, `adjudicators/family_precision.py:_cell_staff_space`, `adjudicators/family_precision.py:_human_refusal`, `adjudicators/family_precision.py:_ink_owner_gate` +114 more
 - **read by EVALUATE** (12): `consequences.py:_bar_heads_are_clean`, `consequences.py:_contest_group`, `consequences.py:_left_the_bar`, `consequences.py:_narrowed_chords`, `consequences.py:_size_measure_rest_also_reads`, `consequences.py:_stacked_upper_verdict`, `consequences.py:_staff_step`, `consequences.py:apply_printed_accidental` +4 more
 - **read by INFER** (12): `infer rule carry_clef_past_unread_mark`, `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `infer rule collapse_narrowed_by_bar`, `inferences.py:_events_with_x`, `inferences.py:_missed_dot_basis`, `inferences.py:_real_refusal_in_bar`, `inferences.py:_walk` +4 more
-- **read by EXPORT** (26): `export.py:_arc_follows_guess_index`, `export.py:_file_dropped_heads`, `export.py:_fold_far_positions`, `export.py:_fold_has_printed_accidental`, `export.py:_half_note_heads_seen_again`, `export.py:_half_note_heads_seen_again.stands`, `export.py:_head_place_refusals`, `export.py:_is_read_head` +18 more
+- **read by EXPORT** (24): `export.py:_arc_follows_guess_index`, `export.py:_file_dropped_heads`, `export.py:_fold_far_positions`, `export.py:_fold_has_printed_accidental`, `export.py:_head_place_refusals`, `export.py:_is_read_head`, `export.py:_kept_by_ledger_ink_heads`, `export.py:_kept_heads_seen_again.step_of` +16 more
 - **read by tools** (4): `bar_length.py:bar_length`, `head_extent.py:refused_as_head`, `ink_owner.py:ask`, `not_dropped.py:same_mark_boxes`
 - **written** (declared): one `<note>` per head: plain when READ, blue when GUESSED; a bar it cannot read is marked red and nothing is invented.
 - **flags on its readers' paths** (as the code resolves them today): `dyad_head_rescue.step_enabled()=ON`, `gather.stems_from_strokes_retires_scans()=OFF`, `half_note_heads_along_stem.enabled()=OFF`, `head_place_ink.enabled()=ON`, `page_own_hollow_heads.enabled()=ON`, `page_pass.ledger_enabled()=ON`, `second_hollow.enabled()=OFF`, `stacked_upper.enabled()=ON`, `stem_end_heads.chord_rings_enabled()=ON`, `stem_end_heads.ink_enabled()=ON`
@@ -185,7 +185,7 @@ The vertical line on a head; up on the right, down on the left.
 - **read by ADJUDICATE** (29): `adjudicators/claimed_by.py:_stemmed`, `adjudicators/family_precision.py:_rest_has_a_stem_refusal`, `adjudicators/family_precision.py:_rest_on_a_slashed_stem_refusal`, `adjudicators/family_precision.py:_stems_connected_to_a_head`, `adjudicators/head_on_mark.py:read._stemmed`, `adjudicators/head_rest_shape.py:read_head_ink`, `adjudicators/inside_meter.py:read`, `adjudicators/notehead_precision.py:_beam_piece_refusal` +21 more
 - **read by EVALUATE** (5): `consequences.py:_dot_read_by_its_second_box`, `consequences.py:_on_one_stem`, `consequences.py:_voice_count`, `consequences.py:share_stem_value`, `rule share_stem_value`
 - **read by INFER** (3): `infer rule collapse_narrowed_by_bar`, `inferences.py:_is_guessed_length`, `inferences.py:_stemless_black_head`
-- **read by EXPORT** (8): `export.py:_half_note_heads_seen_again.stemmed`, `export.py:_kept_heads_seen_again`, `export.py:_kept_heads_seen_again.stem_of`, `export.py:_one_head_boxed_twice`, `export.py:_stem_boxes_by_cell`, `export.py:_stem_facts_of`, `export.py:claim_guess_of`, `export.py:no_stem_guess_of`
+- **read by EXPORT** (7): `export.py:_kept_heads_seen_again`, `export.py:_kept_heads_seen_again.stem_of`, `export.py:_one_head_boxed_twice_by_pictures`, `export.py:_stem_boxes_by_cell`, `export.py:_stem_facts_of`, `export.py:claim_guess_of`, `export.py:no_stem_guess_of`
 - **written** (declared): `<stem>` direction; every note on one stem shares one value.
 - **flags on its readers' paths** (as the code resolves them today): `gather.stems_from_strokes_retires_scans()=OFF`, `page_pass.ledger_enabled()=ON`, `page_stems.enabled()=OFF`
 - **open gaps** (3):
@@ -1167,8 +1167,7 @@ Which edition and movement this is; scanned or engraved.
 - `half_note_head_place` declared in `wants` (not a read): `adjudicate_arc_kind`, `adjudicate_page_arc_binding`
 - `half_note_head_place` read by ADJUDICATE: `adjudicators/ownership.py:_head_step`
 - `half_note_head_place` read by EVALUATE: `consequences.py:restate_pitch`
-- `half_note_head_place` read by EXPORT: `export.py:_half_note_heads_seen_again`
-- `half_note_head_place` read only OFF by default: `export.py:_pair_arcs`
+- `half_note_head_place` read only OFF by default: `export.py:_half_note_heads_decided`, `export.py:_half_note_heads_seen_again`, `export.py:_pair_arcs`
 - `half_note_head_place` belongs to: `--mark notehead`
 
 ### `half_note_heads_along_stem` (Q.HALF_NOTE_HEADS_ALONG_STEM) -- LIVE
@@ -1224,7 +1223,8 @@ Which edition and movement this is; scanned or engraved.
 - `head_stem` read by ADJUDICATE: `adjudicators/rhythm.py:_second_evidence`, `adjudicators/stem_value.py:adjudicate_stem_value`, `adjudicators/unison_two.py:adjudicate_unison_voices`
 - `head_stem` read by EVALUATE: `consequences.py:_on_one_stem`
 - `head_stem` read by INFER: `infer rule collapse_narrowed_by_bar`, `inferences.py:_is_guessed_length`, `inferences.py:_stemless_black_head`
-- `head_stem` read by EXPORT: `export.py:_half_note_heads_seen_again.stemmed`, `export.py:_kept_heads_seen_again`, `export.py:_kept_heads_seen_again.stem_of`, `export.py:_one_head_boxed_twice`, `export.py:_stem_facts_of`, `export.py:claim_guess_of`, `export.py:no_stem_guess_of`
+- `head_stem` read by EXPORT: `export.py:_kept_heads_seen_again`, `export.py:_kept_heads_seen_again.stem_of`, `export.py:_one_head_boxed_twice_by_pictures`, `export.py:_stem_facts_of`, `export.py:claim_guess_of`, `export.py:no_stem_guess_of`
+- `head_stem` read only OFF by default: `export.py:_half_note_heads_seen_again.stemmed`
 - `head_stem` belongs to: `--mark stem`
 
 ### `head_stem_reach` (Q.HEAD_STEM_REACH) -- LIVE
@@ -1238,7 +1238,7 @@ Which edition and movement this is; scanned or engraved.
 ### `hollow_head_picture_finds` (Q.HOLLOW_HEAD_PICTURE_FINDS) -- LIVE
 
 - `hollow_head_picture_finds` filed by: GATHER `gather.py:gather_head_place_second_look`
-- `hollow_head_picture_finds` read by EXPORT: `export.py:_one_head_boxed_twice`
+- `hollow_head_picture_finds` read by EXPORT: `export.py:_one_head_boxed_twice_by_pictures`
 - `hollow_head_picture_finds` belongs to: `--mark notehead`
 
 ### `human_box_verdict` (Q.HUMAN_BOX_VERDICT) -- FILED-ONLY-OUTSIDE-THE-PIPELINE
@@ -1554,8 +1554,9 @@ Which edition and movement this is; scanned or engraved.
 - `notehead_is_not_a_notehead` read by ADJUDICATE: `adjudicators/aug_dot_join.py:dot_is_another_marks_ink`, `adjudicators/aug_dot_join.py:reconcile_unjoined_dots`, `adjudicators/family_precision.py:_ink_owner_gate`, `adjudicators/family_precision.py:_ledger_reading`, `adjudicators/family_precision.py:_rest_is_the_flag_of_a_stem`, `adjudicators/family_precision.py:_rest_overlaps_notehead_refusal`, `adjudicators/head_rest_shape.py:adjudicate_head_ink_is_a_rest`, `adjudicators/narrow_rest.py:adjudicate_narrow_box_is_an_eighth_rest`, `adjudicators/ownership.py:_flank_search.usable`, `adjudicators/ownership.py:_head_extent`, `adjudicators/ownership.py:_head_read`, `adjudicators/ownership.py:_head_usable`, `adjudicators/ownership.py:_kept_by_ledger_ink`, `adjudicators/ownership.py:_page_binding`, `adjudicators/ownership.py:_page_owner_ruling`, `adjudicators/ownership.py:_refused_as_a_note`, `adjudicators/ownership.py:_two_note_reading._column`, `adjudicators/ownership.py:_wedge_page_binding`, `adjudicators/ownership.py:adjudicate_accidental_owner`, `adjudicators/ownership.py:reconcile_dot_owners`, `adjudicators/position.py:adjudicate_half_note_head_place`, `adjudicators/rhythm.py:_attached_dots`, `adjudicators/rhythm.py:_glyph_left_the_bar`, `adjudicators/rhythm.py:_kept_other_heads`, `adjudicators/rhythm.py:_meter_digit_witness_cells`, `adjudicators/rhythm.py:_page_strokes_that_are_no_beam`, `adjudicators/rhythm.py:_players_apart_at_a_rest.real`, `adjudicators/rhythm.py:_refused_as_a_notehead`, `adjudicators/rhythm.py:_without_refused_heads`, `adjudicators/rhythm.py:adjudicate_duration`, `adjudicators/rhythm.py:adjudicate_event`, `adjudicators/stem_value.py:_head_stem_by_ink`, `adjudicators/stem_value.py:_member_of`, `adjudicators/stem_value.py:_one_stem_per_head`, `adjudicators/stem_value.py:_stem_of_a_second`, `adjudicators/text.py:adjudicate_dynamic_anchor`, `adjudicators/tremolo_binding.py:_usable`, `adjudicators/unboxed_rest.py:_head_is_a_rest_piece`, `adjudicators/unison_two.py:adjudicate_unison_voices`
 - `notehead_is_not_a_notehead` read by EVALUATE: `consequences.py:_left_the_bar`
 - `notehead_is_not_a_notehead` read by INFER: `infer rule collapse_narrowed_by_bar`, `inferences.py:_real_refusal_in_bar`
-- `notehead_is_not_a_notehead` read by EXPORT: `export.py:_half_note_heads_seen_again.stands`, `export.py:_is_read_head`, `export.py:_kept_by_ledger_ink_heads`, `export.py:_one_head_boxed_twice`, `export.py:_place_notes`, `export.py:claim_guess_of`
+- `notehead_is_not_a_notehead` read by EXPORT: `export.py:_is_read_head`, `export.py:_kept_by_ledger_ink_heads`, `export.py:_one_head_boxed_twice_by_pictures`, `export.py:_place_notes`, `export.py:claim_guess_of`
 - `notehead_is_not_a_notehead` read by tools: `head_extent.py:refused_as_head`, `ink_owner.py:ask`, `not_dropped.py:same_mark_boxes`
+- `notehead_is_not_a_notehead` read only OFF by default: `export.py:_half_note_heads_seen_again.stands`
 - `notehead_is_not_a_notehead` belongs to: `--mark notehead`
 
 ### `notehead_letter_ink` (Q.NOTEHEAD_LETTER_INK) -- LIVE

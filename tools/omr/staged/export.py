@@ -2422,8 +2422,7 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
                        Dict[str, Any], Dict[str, Any]]] = []
 
     seen_again = _kept_heads_seen_again(rec)          # ROADMAP 2.604 r2: a kept head that is a read head of its stem seen again
-    seen_again.update(_half_note_heads_seen_again(rec))   # ROADMAP 2.614 (OFF): a half-note head read along its stem, boxed twice, written once
-    seen_again.update(_one_head_boxed_twice(rec))     # ROADMAP 2.610 r2 (OFF): one hollow head boxed twice is written once
+    seen_again.update(_one_head_boxed_twice(rec))     # ROADMAP 2.610 r2 (ON) / 2.614 (OFF): one head boxed twice is written once
 
     def _emit(run: StaffRun, ci: int, det: Dict[str, Any],
               s: Dict[str, Any], sub: str, conf: float) -> None:
@@ -4281,29 +4280,6 @@ def _arc_reading(rec: Record) -> Dict[str, Any]:
                                                          "drawn_only": True}
                     n += 1
             counts.append(("page_arc_kind_unread_runs_to_draw", n))
-    # ROADMAP 2.614 (OFF): an arc bound to a half-note head box that is that head SEEN AGAIN (written once, by its keeper) is bound to the keeper
-    again = _half_note_heads_seen_again(rec)
-    if again:
-        n = 0
-        for t in (ties, record_ties):
-            if t is None:
-                continue
-            for key in list(t["pairs"]):
-                new = (again.get(key[0], key[0]), again.get(key[1], key[1]))
-                if new != key and new[0] != new[1]:
-                    t["pairs"].setdefault(new, []).extend(t["pairs"].pop(key))
-                    if key in t.get("reasons", {}):
-                        t["reasons"].setdefault(new, set()).update(t["reasons"].pop(key))
-                    n += t is ties
-        for k, sl in slurs.items():
-            for end in ("start", "stop"):
-                if sl.get(end) in again:
-                    sl[end] = again[sl[end]]; n += 1
-        for key in list(pa_ties):
-            new = (again.get(key[0], key[0]), again.get(key[1], key[1]))
-            if new != key:
-                pa_ties[new] = pa_ties.pop(key)
-        counts.append(("arc_end_moved_to_the_head_its_box_doubles", n))
     return {"plan": plan, "record_ties": record_ties, "ties": ties, "pa_ties": pa_ties, "slurs": slurs, "counts": counts}
 
 
@@ -5722,10 +5698,11 @@ def _join_one_pair(a, ma, b, mb, r, index, voice_of, taken, positions, measures,
         counters["tie_spans_across_systems"] += 1
         return None, span
     from . import half_note_heads_along_stem as _HN
-    if _HN.enabled() and not after and not before and pa is not None and pa == pz and first.get("pitch") and last.get("pitch") \
-            and str(first["pitch"])[:1] == str(last["pitch"])[:1] and str(first["pitch"])[-1:] == str(last["pitch"])[-1:]:
-        # ROADMAP 2.614 (OFF): two adjacent notes at ONE place whose written pitches differ only by an alteration (a guessed accidental, a carried
-        # one): tie or slur is not read from the two pitches -- drawn with its kind unread, the words on its first note; never a plain slur
+    if _HN.enabled() and not after and not before and pa is not None and pa == pz and first.get("pitch") and last.get("pitch"):
+        # ROADMAP 2.614 (OFF): two adjacent notes at ONE place whose written pitches differ (round 6: only by an alteration -- a guessed accidental,
+        # a carried one; round 7: in any way -- a head whose place was read along its stem while its written pitch is still its box's): tie or
+        # slur is not read from the two pitches -- drawn with its kind unread, the words on its first note; never a plain slur (full-size p1
+        # Bassoons 48 D3 -> p2 49, his tie: the p2 head read at D3, written Eb3 from its box)
         first.setdefault("unread_kind_arc_to", []).append(id(last))
         if ARC_KIND_UNREAD_WORD not in (first.get("unread_arc_words") or ()):
             first.setdefault("unread_arc_words", []).append(ARC_KIND_UNREAD_WORD)
@@ -5908,9 +5885,13 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
             if r_ is not None:
                 across_positions[o["subject"]] = r_
         # ROADMAP 2.614 (OFF): a half-note head's place read along its stem is the place its pitch is written at -- an arc across the break asks that one
+        from .adjudicators.position import half_note_place_for_arcs as _hn_place
         for v in rec.verdicts_of(Q.HALF_NOTE_HEAD_PLACE):
-            if v.get("outcome") == "decided" and v.get("value") is not None and rec.verdict(Q.HALF_NOTE_HEAD_PLACE, v["subject"]) is v:
-                across_positions[str(v["subject"])] = int(v["value"])
+            if rec.verdict(Q.HALF_NOTE_HEAD_PLACE, v["subject"]) is not v:
+                continue
+            place = _hn_place(v.get("outcome"), v.get("value"), v.get("reason"), v.get("detail"))
+            if place is not None:
+                across_positions[str(v["subject"])] = place
     for part in parts:
         measures, per_measure_arcs, kinds, spacings, tops, breaks = \
             _flatten_part(part)
@@ -11357,7 +11338,34 @@ def _one_head_boxed_twice(rec: "Record") -> Dict[str, str]:
     rule refuses, and the head would be lost). The rule and its nevers are `head_place_second.one_head`'s, read from GATHER's
     `Q.HOLLOW_HEAD_PICTURE_FINDS` (the page's own hollow-head picture on each head's ink); the note that stays is the one ADJUDICATE joined to
     the stem (`Q.HEAD_STEM`). Never written a second time, counted `mark_group_duplicate` (`_place_noteheads`); an arc bound to the box not
-    written is moved to the box that is (`export_unison.written_member`). Empty with the switch off."""
+    written is moved to the box that is (`export_unison.written_member`). Empty with the switch off.
+
+    ROADMAP 2.614 (`OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, OFF): the SAME rule's second witness -- a half-note head read along its stem
+    (`_half_note_heads_seen_again`). Where that reading DECIDED a box, it says which box writes the head (every box of one read head stands at
+    one step); a box it did not decide keeps the pictures' answer, moved on to the box that writes its keeper. Empty with that switch off,
+    so the map is exactly 2.610's."""
+    out = _one_head_boxed_twice_by_pictures(rec)
+    from . import half_note_heads_along_stem as _HN
+    if not _HN.enabled():
+        return out
+    hn = _half_note_heads_seen_again(rec)
+    if not hn:
+        return out
+    decided = _half_note_heads_decided(rec)
+    joined = {s: hn.get(k, k) for s, k in out.items() if s not in decided}
+    joined = {s: k for s, k in joined.items() if s != k}
+    joined.update(hn)
+    return joined
+
+
+def _half_note_heads_decided(rec: "Record") -> frozenset:
+    """ROADMAP 2.614: the head boxes whose place the reader along the stem DECIDED (`Q.HALF_NOTE_HEAD_PLACE`). Empty with its switch off."""
+    return frozenset(str(v["subject"]) for v in rec.verdicts_of(Q.HALF_NOTE_HEAD_PLACE)
+                     if v.get("outcome") == "decided" and v.get("value") is not None and rec.verdict(Q.HALF_NOTE_HEAD_PLACE, v["subject"]) is v)
+
+
+def _one_head_boxed_twice_by_pictures(rec: "Record") -> Dict[str, str]:
+    """ROADMAP 2.610 r2: `_one_head_boxed_twice`'s first witness, the page's own hollow-head pictures. Empty with its switch off."""
     from . import head_place_second as _hps
     if not _hps.pages_own_enabled():
         return {}

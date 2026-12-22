@@ -23,6 +23,8 @@ verdict ahead of the geometry row where one is DECIDED.
 """
 from __future__ import annotations
 
+from typing import Any, Optional
+
 from ..adjudicate import Evidence, Mode, Ruling, decision
 from ..record import ABSTAIN, Kind, Q, Scope
 
@@ -76,6 +78,18 @@ HALF_NOTE_HEAD_UNWRITTEN = "half_note_head_read_has_no_box_left"
 HALF_NOTE_SECOND = "half_note_second_left_as_it_is"
 HALF_NOTE_ACCIDENTAL_UNBOUND = "half_note_accidental_beside_it_unbound"
 HALF_NOTE_FAR_HEAD = "half_note_far_head_left_to_its_ledgers"
+
+
+def half_note_place_for_arcs(outcome: Any, value: Any, reason: Any, detail: Any) -> Optional[int]:
+    """ROADMAP 2.614 r7: the place a half-note head stands at for a TIE OR SLUR -- the place read along its stem where it was decided, and
+    where only an unbound accidental beside it held the pitch back (`place_read`); else None. Never a pitch: `restate_pitch` reads the decided
+    verdict alone."""
+    o = getattr(outcome, "value", outcome)
+    if o == "decided" and value is not None:
+        return int(value)
+    if o == "abstained" and reason == HALF_NOTE_ACCIDENTAL_UNBOUND and (detail or {}).get("place_read") is not None:
+        return int(detail["place_read"])
+    return None
 
 
 @decision(
@@ -134,18 +148,23 @@ def adjudicate_half_note_head_place(ev: Evidence) -> Ruling:
     cell = Subject.from_key("cell/%d/%d/%d/%d" % (row.subject.page, row.subject.system, row.subject.staff, row.subject.cell))
     unbound = [v.subject.to_key() for v in ev.verdicts(Q.ACCIDENTAL_OWNER, scope=Scope.SELF_AND_DESCENDANTS, subject=cell)
                if v.outcome is not Outcome.DECIDED]
+    lost = [j for j in range(len(heads)) if j not in writer]
+    i = head_of.get(me)
+    hd = heads[int(i)] if i is not None and 0 <= int(i) < len(heads) else None
     if unbound:
         # round 6: the step would be read but an accidental beside it is not bound: the written pitch would be plain with an alteration
         # nobody read. Left as it is (marked as today).
+        # round 7: the PLACE was still read along the stem -- where every other test below passes it is said (`place_read`), for a tie or
+        # slur only: whether two heads stand at one place is asked of their stems' ink, whatever their alteration (full-size p2 Clarinets
+        # 49-50: his G4 tie, the bar-49 head read at the G4 place, its box's centre a step off). The pitch is never written from it.
+        if not lost and hd is not None and not hd.get("contested"):
+            return Ruling.abstain(HALF_NOTE_ACCIDENTAL_UNBOUND, accidentals=unbound, place_read=int(hd["step"]))
         return Ruling.abstain(HALF_NOTE_ACCIDENTAL_UNBOUND, accidentals=unbound)
-    lost = [j for j in range(len(heads)) if j not in writer]
     if lost:
         return Ruling.abstain(HALF_NOTE_HEAD_UNWRITTEN, lost=[heads[j]["step"] for j in lost],
                               refused=[k for k in unit if refused[k]])
-    i = head_of.get(me)
-    if i is None or not (0 <= int(i) < len(heads)):
+    if hd is None:
         return Ruling.abstain(HALF_NOTE_NO_HEAD)
-    hd = heads[int(i)]
     if hd.get("contested"):
         return Ruling.abstain(HALF_NOTE_CONTESTED, step=hd["step"], also=list(hd["contested"]), margin=hd.get("margin"))
     # the reader's own keeper writes the head where it still stands; else the first box of the head still standing

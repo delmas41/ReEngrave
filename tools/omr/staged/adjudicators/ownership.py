@@ -2485,8 +2485,12 @@ def _head_step(ev: Evidence, head_row: Any) -> Tuple[Optional[int], str]:
     # ROADMAP 2.614 (flag OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM, OFF; no verdict without it): a half-note head's place read from the ink along its stem,
     # the place `restate_pitch` writes -- so a tie is asked of the steps the file will hold
     hn = ev.verdict(Q.HALF_NOTE_HEAD_PLACE, subject=head_row.subject) if Q.HALF_NOTE_HEAD_PLACE in ev._spec.wants else None
-    if hn is not None and hn.outcome is Outcome.DECIDED and hn.value is not None:
-        return int(hn.value), "half_note_head_ink"
+    if hn is not None:
+        # r7: also where only an unbound accidental beside it held the PITCH back -- a tie or slur asks the place, not the alteration
+        from .position import half_note_place_for_arcs
+        place = half_note_place_for_arcs(hn.outcome, hn.value, hn.reason, hn.detail)
+        if place is not None:
+            return place, "half_note_head_ink"
     for p in _place_rows(ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=head_row.subject), ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject)):
         r = (p.detail or {}).get("rounded")
         if r is None:
@@ -7559,6 +7563,21 @@ def _open_end_witness(ev: Evidence, page: Any, run: Dict[str, Any], piece: Dict[
     return AOE.witness_of_run(sides, notes, {"left": tips[0], "right": tips[1]}, sp)
 
 
+def kind_unread_drawn(why: Optional[str], b: Dict[str, Any]) -> bool:
+    """Whether a page-arc run whose kind was not read is still DRAWN, with its kind unread and its notes marked (`arc: tie or slur unread`),
+    never dropped: both ends are bound notes, and the kind was refused because the two places do not tell tie from slur -- a step between
+    (2.305 r2), an end whose place is only guessed (2.593 r5), or (ROADMAP 2.614 r6, only with `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, whose
+    places are the `half_note_head_ink` source) an end whose place was read along its stem while the boxes or another reading disagree.
+    NEVER: an end not bound to a note; any other refusal (an end off the system, one head at both ends ...)."""
+    if not (b.get("start") and b.get("stop")):
+        return False
+    if why == "step_between":
+        return True
+    if why == "step_unread" and b.get("relation_source") == "head_place_guessed":
+        return True
+    return why in ("step_conflict", "step_unread") and "half_note_head_ink" in (b.get("start_step_source"), b.get("stop_step_source"))
+
+
 @decision(
     quantity=Q.PAGE_ARC_BINDING,
     checkable=Checkable.MIXED,
@@ -7758,9 +7777,7 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
         else:
             why = b.get("why") or next((b[s_].get("unbound") for s_ in ("left", "right") if b[s_].get("unbound")), None) or "no_kind"
             entry.update(status=PB.ABSTAINED, why=why)
-            half_note_conflict = why in ("step_conflict", "step_unread") and "half_note_head_ink" in (b.get("start_step_source"), b.get("stop_step_source"))
-            if (why == "step_between" or half_note_conflict
-                    or (why == "step_unread" and b.get("relation_source") == "head_place_guessed")) and b.get("start") and b.get("stop"):
+            if kind_unread_drawn(why, b):
                 # ROADMAP 2.614 r6 (only with `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, whose places are the `half_note_head_ink` source): an end's
                 # place read along its stem, but the boxes or a tall end's readings do not agree with it -- the kind is unread and the arc is drawn
                 # and marked, never dropped (full-size p8 Horn 251-252: the dashed arc was lost; p2 Horns 67-68: the arc left unmarked)
