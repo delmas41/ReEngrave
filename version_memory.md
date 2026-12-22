@@ -13,7 +13,7 @@ measurement; this file is the WHEN and WHAT of each commit.
 
 Sean 2026-12-22, "Yes" to "Should I put Brahms page 1 and Litolff pages 4 and 6 on main?". Data only, no pictures: the
 answers, filled pages and built truth for Brahms (imslp317803) p1 and Litolff (imslp984073) p4 and p6, from branch
-`claude/bar-truth-2448-e2cf67`. Litolff p4: bar 106 second note Eb (three staves), Violin II slur 90-93, Horn 94 D tied
+`claude/bar-truth-2448-e2cf67`. Brahms p1 bars 17-19: one hairpin across the barline. Litolff p6 Oboe 168: the other player's whole rest. Litolff p4: bar 106 second note Eb (three staves), Violin II slur 90-93, Horn 94 D tied
 into 95, Bassoon 89 Cb. The full-size carry (imslp575951) is not in this landing. Tests that read the bar truth: 241 passed.
 
 ## 2026-12-21 -- ROADMAP 2.612 LANDED (lane-2.612, f2dded750; merge 797f16cd0): a barline broken for a word is still a barline; stems beside a real barline are not a second one
