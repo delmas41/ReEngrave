@@ -26,7 +26,7 @@ def _case(name):
     c = DATA[name]
     st = c["stem"]
     sp = float(st["sp"])
-    views = [BS.StrokeView(ordinal=int(st["ordinal"]), kind="vertical", box=tuple(st["box"]), length=st["box"][3] / sp, thickness=0.25, sagitta=None,
+    views = [BS.StrokeView(ordinal=int(st["ordinal"]), kind="vertical", box=tuple(st["box"]), length=st.get("length", st["box"][3] / sp), thickness=0.25, sagitta=None,
                            angle=90.0, touches=tuple((int(j), 0.0) for j in st["touches"]), space_px=sp, row_id="obs:stem")]
     role = {}
     for n in c["near"]:
@@ -124,8 +124,36 @@ class EachCutCanFail(unittest.TestCase):
             self.assertTrue(_read("quarter_sliver_brahms_p1_bassoon_b15")["read"])
 
     def test_without_the_left_cut_the_two_sided_ink_reads(self):
+        # round 5: the ink on the left of this stem is also joined to another mark, so the join never refuses it too; the left cut alone no longer decides it.
         with mock.patch.object(R, "FLAG_INK_LEFT_SPACES", 9.0):
-            self.assertTrue(_read("quarter_ink_left_brahms_p1_flute_b11")["read"])
+            got = _read("quarter_ink_left_brahms_p1_flute_b11")
+            self.assertFalse(got["read"])
+            self.assertEqual(got["why"], "flag_ink_joined_to_another_mark")
+
+
+class AFlagHangsFromAStemAndEndsInPaper(unittest.TestCase):
+    """Round 5. The two pocket reads of round 4 (real strokes of the saved gather) that are not flags, and the never that refuses each."""
+
+    def test_the_blot_beside_a_stem_of_1_8_spaces_is_not_a_flag(self):
+        got = _read("pocket_p1_blot_quarter")
+        self.assertFalse(got["read"])
+        self.assertEqual(got["why"], "stem_shorter_than_a_stem")
+
+    def test_the_ornament_piece_joined_to_two_heads_is_not_a_flag(self):
+        got = _read("pocket_p4_ornament_quarter")
+        self.assertFalse(got["read"])
+        self.assertIn(got["why"], ("stem_shorter_than_a_stem", "flag_ink_joined_to_another_mark"))
+
+    def test_the_checks_can_fail(self):
+        """Take each never away and the case it guards reads (the blot by the stem length alone; the ornament by the joins alone)."""
+        with mock.patch.object(R._BS, "SHORT_STEM_SPACES", 0.0):
+            self.assertTrue(_read("pocket_p1_blot_quarter")["read"])
+            self.assertEqual(_read("pocket_p4_ornament_quarter")["why"], "flag_ink_joined_to_another_mark")
+
+    def test_the_real_flags_still_stand_on_stems_of_4_spaces_or_more(self):
+        for name in ("read_p7_violin_b246_F5", "read_p8_violin_b255_G4", "read_p1_viola_b18_D4", "read_p9_violin_b289_C6"):
+            views, role, stem, side = _case(name)
+            self.assertGreaterEqual(stem.length, R._BS.SHORT_STEM_SPACES)
 
 
 class TheBlueGuessIsNotDisplaced(unittest.TestCase):

@@ -1221,6 +1221,8 @@ def _flags_on_ink_stem(ev: Evidence, cell, one_beam: Optional[Dict[str, Any]]):
 # THE RULE, as a musician would say it: a flag is ink that leaves the free tip of the stem on its RIGHT, hangs back toward the head, and reaches out
 # past the stem's own width. It touches the stem (directly, or through the pieces of its own stroke: Litolff SHATTERS a flag into a blob that
 # touches the stem and a curve that does not). The pieces are read from the stroke map, where every other mark's ink is already claimed.
+# (round 5) A flag IS: ink that hangs from the free tip of a stem a stem long, ends in open paper and joins nothing but stems. NEVER off a stem shorter than a stem
+# (`beam_strokes.SHORT_STEM_SPACES`), never ink that is also joined to a head, barline, ledger line or any other mark's stroke.
 # THE NEVER: never a beam, thick or thin (a stem that touches a stroke running across several stems is a beamed note's: the beam count's), never ink another mark owns (a head, a word, a ledger
 # line, a slur), never ink on the stem's left as well (a ledger line, a slash crosses both sides), never a piece that rises AWAY from the head (a
 # hairpin's end touching the tip), never a sliver that hugs the stem, never where the old tip reader already saw a hook (it COUNTS the hooks; this
@@ -1288,6 +1290,11 @@ def flag_ink_at_stem_tip(views: Sequence[Any], role: Dict[int, Dict[str, object]
             inward = (y0_ - tip_y) / sp if side == "up" else (tip_y - (y0_ + h_)) / sp
             if inward <= FLAG_INK_START_SPACES:
                 return {"read": False, "why": "a_beam_on_the_stem", "margins": {}}
+    # ROADMAP 2.615 r5: a flag hangs from a STEM. A vertical stroke shorter than the tree's own short-stem figure (`beam_strokes.SHORT_STEM_SPACES`, 2.5 staff
+    # spaces: an octave is 3.5) is a piece of a stem or a blot, not a stem; its tip is not a free end (pocket Litolff p1 1/0/9/0/10: a 1.8-space stem beside a
+    # head the ink says is smaller than one head; p4 4/1/3/3/6: 1.7 spaces beside an ornament). Every real read stands on a stem of 4.1 spaces or more.
+    if stem.length < _BS.SHORT_STEM_SPACES:
+        return {"read": False, "why": "stem_shorter_than_a_stem", "margins": {"stem_length": round(stem.length - _BS.SHORT_STEM_SPACES, 3)}}
     near: Dict[int, Dict[str, Any]] = {}
     for v in views:
         if v.ordinal == stem.ordinal:
@@ -1340,6 +1347,14 @@ def flag_ink_at_stem_tip(views: Sequence[Any], role: Dict[int, Dict[str, object]
         return {"read": False, "why": "too_short_along_the_stem", "margins": margins}
     if far_in is None or far_in < FLAG_INK_FAR_END_SPACES:
         return {"read": False, "why": "rises_away_from_the_head", "margins": margins}
+    # ROADMAP 2.615 r5: the flag ends in paper. Its ink joins nothing but its own stem (and, where it curls toward the next note, that note's STEM: a vertical
+    # stroke): ink that is also joined to a head, a barline, a ledger line or any other mark's stroke is that mark's, not a flag (pocket p4 4/1/3/3/6: a piece
+    # joined to two heads and a barline).
+    for o in chain:
+        for j, _c in near[o]["v"].touches:
+            u = by_o.get(j)
+            if j != stem.ordinal and j not in chain and u is not None and u.kind != "vertical":
+                return {"read": False, "why": "flag_ink_joined_to_another_mark", "margins": {}}
     return {"read": True, "why": "read", "margins": margins, "chain": sorted(chain), "stem_ordinal": stem.ordinal}
 
 
