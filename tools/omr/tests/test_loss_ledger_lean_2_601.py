@@ -166,11 +166,13 @@ def test_r3_a_tied_in_note_whose_origin_is_right_keeps_its_own_reason(brahms4):
 
 
 def test_r3_our_extra_marks_are_split_from_his_lost_ones(brahms4):
-    """Brahms p4 Bassoon bar 63: a dynamicF box of ours kept as an extra `f` (his truth has none there) is OUR extra, not a mark of his lost."""
+    """Brahms p4 Clarinet bar 73: a slur of ours his truth has not (`extra slur`) is OUR extra, not a mark of his lost; Violin bar 68 his accent is his.
+    (ROADMAP 2.617: the old example, Bassoon bar 63 `extra f` + `piu-f`, was the check counting one `piu f` marking twice; it is now one right dynamic.)"""
     led, _ = brahms4
-    x = pick(led, "Bassoon bar 63", "extra f #0", first=True)
+    x = pick(led, "Clarinet bar 73", "extra slur beat 1", first=True)
     assert x["who"] == "ours-extra"
-    assert pick(led, "Bassoon bar 63", "piu-f #0", first=True)["who"] == "his"
+    assert pick(led, "Violin bar 68", "accent #0", first=True)["who"] == "his"
+    assert not [y for y in led["rows"] if y["where"] == "Bassoon bar 63"]
     text = LL.summary(led, [])
     assert "OUR extra marks" in text and "| extra " in text
     assert "who" in LL.CSV_COLS

@@ -40,6 +40,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import unicodedata
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
@@ -59,7 +60,7 @@ PLATE_OF_EDITION = {v: k for k, v in EDITION_OF.items()}
 
 #: the kinds, in the order a report lists them
 EVENT_KINDS = ("pitch", "value", "rest", "extra", "tie", "slash")
-MARK_KINDS = ("dynamic", "word", "hairpin", "fermata", "slur", "staccato", "clef", "grace", "trill", "rehearsal")
+MARK_KINDS = ("dynamic", "word", "hairpin", "fermata", "slur", "staccato", "accent", "clef", "grace", "trill", "rehearsal")
 ALL_KINDS = EVENT_KINDS + ("slur",) + tuple("mark:" + k for k in MARK_KINDS if k != "slur") + ("natural",)
 
 # ───────────────────────────── the note grammar (2.448 session's fill.py, copied) ─────────────────────────────
@@ -149,8 +150,44 @@ def parse_marks(s: str) -> List[Tuple[str, Optional[float]]]:
     return out
 
 
+#: ROADMAP 2.617. A word printed as a MODIFIER of the dynamic after it: `più f` is ONE dynamic marking (Sean 2026-12-22, page-facts "`più f` is ONE
+#: dynamic"). His truth spells it `<modifier>-<dynamic>` (`piu-f`); only `piu` is his so far (`poco f`, `sempre f` are ours by likeness, not built).
+MODIFIER_WORDS = frozenset({"piu"})
+_QUOTES = re.compile(r"[\s'\"`\u2018\u2019\u201c\u201d\u00b4]+")
+
+
+def _unaccent(w: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", w) if not unicodedata.combining(c))
+
+
+def norm_word(w: str) -> str:
+    """ROADMAP 2.617. How a printed word is compared, the same for his truth and our file: lower case, no accents or diacritics (`pesant\u00e9` =
+    `pesante`), no spaces anywhere in the string (`a 2` = `a2`, `pesan te` = `pesante`), no quote marks (`'cresc.'`), no final stop. NEVER another
+    letter: `pesant` is not `pesante`, `a3` is not `a2`, `cresc.` is not `dim.`; nothing inside the word is dropped but a space or a quote."""
+    return _QUOTES.sub("", _unaccent((w or "").strip().lower())).rstrip(".")
+
+
+def modifier_dynamic(direction: ET.Element) -> Optional[Tuple[str, str]]:
+    """ROADMAP 2.617. `(modifier, dynamic)` when ONE `<direction>` holds a modifier word (`piu`) and exactly one plain dynamic letter -- how
+    `export._place_markings` writes the pair EVALUATE's `Q.MARKING` made (`<words>piu</words>` + `<dynamics><f/></dynamics>` in one direction):
+    that is one marking, the dynamic `piu-f`. NEVER a lone word, a lone dynamic, a word and a dynamic in two directions (two marks that
+    happen to share an onset), a red word, or a direction with more than one dynamic or more than one word."""
+    words = direction.findall("direction-type/words")
+    dyns = direction.findall("direction-type/dynamics/*")
+    if len(words) != 1 or len(dyns) != 1:
+        return None
+    w = words[0]
+    if (w.get("color") or "").upper() == RED.upper():
+        return None
+    mod, dyn = norm_word(w.text or ""), norm_mark(dyns[0].tag)
+    if mod in MODIFIER_WORDS and dyn in DYNAMICS:
+        return mod, dyn
+    return None
+
+
 def norm_mark(w: str) -> Optional[str]:
-    w = (w or "").strip().lower().replace("é", "e")
+    w = _unaccent((w or "").strip().lower())
+    w = re.sub(r"['\"`\u2018\u2019\u201c\u201d\u00b4]+", "", w).strip()      # ROADMAP 2.617: a quoted `'cresc.'` is `cresc.`
     if w in DYNAMICS:
         return w
     if w.startswith("cresc"):
@@ -305,6 +342,48 @@ def _drawn_unread_arc(note: ET.Element, sl: ET.Element) -> bool:
     return sl.get("line-type") == "dashed" and (sl.get("color") or "").upper() == UNREAD_BAR_MARK_COLOR.upper()
 
 
+def accent_onsets_of(m: ET.Element, divisions: Optional[int] = None) -> List[float]:
+    """ROADMAP 2.617 r2 (ACCENT ON ITS OWN NOTE). The onset (quarters, the SAME time frame as `slur_ends_of` and `written_events`) of every note
+    or chord that carries a written `<accent/>`, one per onset (a chord's members share one). A staccato, a strong-accent (marcato) or a
+    tenuto is never an accent. A note printed `print-object="no"` is not read."""
+    div = _divisions_of(m, divisions)
+    vt: Dict[str, float] = {}
+    last_on: Dict[str, float] = {}
+    cur = "1"
+    out: List[float] = []
+    for el in m:
+        if el.tag == "forward":
+            v = el.findtext("voice") or cur
+            dur = el.findtext("duration")
+            if div and dur:
+                vt[v] = vt.get(v, 0.0) + float(dur) / div
+            continue
+        if el.tag != "note":
+            continue
+        v = el.findtext("voice") or "1"
+        cur = v
+        chord = el.find("chord") is not None
+        r = el.find("rest")
+        if el.get("print-object") == "no":
+            if chord:
+                continue
+            if r is not None and r.get("measure") == "yes":
+                q = float(el.findtext("duration")) / div if div and el.findtext("duration") else 0.0
+            else:
+                q = _type_q(el.findtext("type") or "", len(el.findall("dot"))) or (
+                    float(el.findtext("duration")) / div if div and el.findtext("duration") else 0.0)
+            vt[v] = vt.get(v, 0.0) + (q or 0.0)
+            continue
+        q = 0.0 if (r is not None and r.get("measure") == "yes") else (_type_q(el.findtext("type") or "", len(el.findall("dot"))) or 0.0)
+        on = last_on.get(v, vt.get(v, 0.0)) if (chord and r is None and v in last_on) else vt.get(v, 0.0)
+        if r is None and el.find("notations/articulations/accent") is not None and round(on, 4) not in out:
+            out.append(round(on, 4))
+        if not chord or r is not None:
+            last_on[v] = vt.get(v, 0.0)
+            vt[v] = vt.get(v, 0.0) + q
+    return out
+
+
 def slur_ends_of(m: ET.Element, divisions: Optional[int] = None) -> List[dict]:
     """ROADMAP 2.507 round 2. Every slur END the file wrote in one bar: type (start / stop), number, onset `t` (quarters, in the SAME time
     frame as `written_events`: each voice counts its own written values, so a slur end and the note it sits on agree), the note's pitch
@@ -390,6 +469,10 @@ def _program_marks(m: ET.Element, divisions: int) -> List[Tuple[str, float]]:
         elif el.tag == "forward":
             t += int(el.findtext("duration") or 0)
         elif el.tag == "direction":
+            pair = modifier_dynamic(el)
+            if pair:        # ROADMAP 2.617: `piu` + `f` written as one marking is the one dynamic `piu-f`
+                out.append(("%s-%s" % pair, round(t / divisions, 4)))
+                continue
             for d in el.findall("direction-type/dynamics/*"):
                 k = norm_mark(d.tag)
                 if k:
@@ -424,6 +507,8 @@ def canon(marks: List[str]) -> List[str]:
             out.append("slur-stop")
         elif kl in ("slur?", "dyn?"):
             out.append(kl)
+        elif kl == "accent":
+            out.append("accent")
         elif kl.startswith("slur") or kl.startswith("stacc") or kl == "fermata" or k0 in DYNAMICS:
             out.append("staccato" if kl.startswith("stacc") else k0 if k0 in DYNAMICS else kl)
         elif kl == "hairpin-stop" or kl.endswith("-cont"):
@@ -435,8 +520,37 @@ def canon(marks: List[str]) -> List[str]:
         elif clef_of(kl):
             out.append("clef-" + {("C", 4): "tenor", ("C", 3): "alto", ("F", 4): "bass", ("G", 2): "treble"}.get(clef_of(kl), kl))
         else:
-            out.append(norm_mark(kl) or kl.rstrip("."))
+            # ROADMAP 2.617 r2: `cre sc`, `cresc`, `'cresc.'` are his `cresc.` (spaces, quotes and the stop are ignored; `dim.` likewise)
+            out.append(norm_mark(kl) or norm_mark(norm_word(kl)) or norm_word(kl))
     return out
+
+
+def _hyphenless(w: str) -> str:
+    """ROADMAP 2.617 r2. A word with its hyphens taken out, for comparing two words only. His hyphen between the words of a phrase is our
+    space (`sempre-piu` is `sempre piu`): his truth keeps its spelling, ours is joined to it where only a hyphen differs. NEVER another
+    letter: `sempre-piu` is not `sempre`, not `piu`, not `sempre-poco`."""
+    return w.replace("-", "")
+
+
+def _join_hyphens(truth_names: Counter, got: Counter, flags: Dict[str, str]) -> Counter:
+    """ROADMAP 2.617 r2. A word the file wrote that differs from one of his words ONLY by hyphens is his word, spelled as he spells it (the
+    same row, the same blue flag). Only a word with no exact twin on his side is joined, and each of his words is joined once."""
+    out: Counter = Counter()
+    free = Counter(truth_names - got)            # his words still lacking a match
+    for g_, n in got.items():
+        for _ in range(n):
+            name = g_
+            if free.get(g_, 0) <= 0:
+                for t_ in sorted(free):
+                    if free[t_] > 0 and t_ != g_ and _hyphenless(t_) == _hyphenless(g_):
+                        name = t_
+                        break
+            if name != g_:
+                free[name] -= 1
+                if g_ in flags and name not in flags:
+                    flags[name] = flags[g_]
+            out[name] += 1
+    return +out
 
 
 def mark_kind(k: str) -> str:
@@ -452,6 +566,12 @@ def mark_kind(k: str) -> str:
         return "slur"
     if k.startswith("stacc"):
         return "staccato"
+    if k == "accent":
+        return "accent"
+    # ROADMAP 2.617: `piu-f` is ONE dynamic (`<modifier>-<dynamic>`), not a word and a dynamic
+    mod, _, dyn = k.partition("-")
+    if mod in MODIFIER_WORDS and dyn in DYNAMICS:
+        return "dynamic"
     if k.startswith("hairpin"):
         return "hairpin"
     if k.startswith("clef-"):
@@ -495,7 +615,10 @@ def part_marks(part: ET.Element) -> List[List[str]]:
                         ks.append("clef-" + nm)
                     clef_now = nm
             elif el.tag == "direction":
+                paired = modifier_dynamic(el) is not None          # ROADMAP 2.617: its word is part of the one `piu-f` dynamic
                 for w in el.findall("direction-type/words"):
+                    if paired:
+                        continue
                     txt = (w.text or "").strip()
                     col = (w.get("color") or "").upper()
                     if col == RED.upper():
@@ -532,8 +655,13 @@ def part_marks(part: ET.Element) -> List[List[str]]:
                 if el.find("notations/articulations/staccato") is not None and on not in stacc:
                     stacc.add(on)
                     ks.append("staccato")
+                # ROADMAP 2.617 (ACCENT): a written `<accent/>` is the truth's `accent`, one per onset (a chord's members share one) -- the
+                # same way a staccato is read; a staccato, a strong-accent (marcato) or a tenuto is never an accent.
+                if el.find("notations/articulations/accent") is not None and ("accent", on) not in stacc:
+                    stacc.add(("accent", on))
+                    ks.append("accent")
                 # ROADMAP 2.507 round 3 (TRILL): a written `<trill-mark/>` is the truth's `tr`, one per onset (a chord's members share one).
-                # Not read, because Sean's truth has no kind for them: accent, strong-accent, tenuto, staccatissimo, turn, inverted-turn, mordent
+                # Not read, because Sean's truth has no kind for them: strong-accent, tenuto, staccatissimo, turn, inverted-turn, mordent
                 # (the other marks `_MXL_ARTICULATION` / `_MXL_ORNAMENT` write); `<tremolo>` is read as the slash.
                 if el.find("notations/ornaments/trill-mark") is not None and on not in trills:
                     trills.add(on)
@@ -554,6 +682,11 @@ def part_mark_flags(part: ET.Element) -> List[Dict[str, str]]:
     for m in part.findall("measure"):
         fl: Dict[str, str] = {}
         for d in m.findall("direction"):
+            pair = modifier_dynamic(d)
+            if pair:        # ROADMAP 2.617: a guessed `piu` written with its dynamic is a guessed `piu-f`
+                if any((w.get("color") or "").upper() == BLUE.upper() for w in d.findall("direction-type/words")):
+                    fl["%s-%s" % pair] = "blue"
+                continue
             for w in d.findall("direction-type/words"):
                 if (w.get("color") or "").upper() != BLUE.upper():
                     continue
@@ -730,7 +863,8 @@ def read_written(xml: str, legacy_chord_tie: bool = False) -> Written:
             keep = w.bars.get(cell)
             if keep is None or rank > keep["rank"]:
                 w.bars[cell] = dict(voices=voices, marks=marks[mi], part=part.get("id"), rank=rank, number=m.get("number"), filled=seq[mi] is None,
-                                    red_marks=red_marks_of(m), mark_flags=mflags[mi], slur_ends=slur_ends_of(m, div_now))
+                                    red_marks=red_marks_of(m), mark_flags=mflags[mi], slur_ends=slur_ends_of(m, div_now),
+                                    accent_t=accent_onsets_of(m, div_now))
     return w
 
 
@@ -1020,6 +1154,35 @@ def _shifted_overlay(tn: list, tr: list, pair: Dict[int, tuple], exact: set, loc
                         it.pop("hang", None)
 
 
+def score_accents(marks: str, got_t: Sequence[float], page: int, pl: dict, out: List[dict], bar) -> None:
+    """ROADMAP 2.617 r2 (Sean, 2026-12-22: "Getting accents correct is important. Those need to fall in the correct notes"). His `accent@<beat>`
+    is RIGHT only when the file wrote an accent on the note or chord that STARTS at his beat (`_same_t`, the slur ends' tolerance, in the same
+    time frame); each written accent answers one of his. His accent with no written accent at its beat is `unread` and a written accent no
+    accent of his answers is an `extra accent`: both show. NEVER by count, never a staccato, never another staff's (a bar is one staff's).
+    An accent of his with no beat (`accent` without `@`) takes any written accent left over."""
+    truth = [t for k, t in parse_marks(marks) if canon([k]) == ["accent"]]
+    free = list(got_t)
+    match: Dict[int, bool] = {}
+    for n, t in enumerate(truth):
+        if t is None:
+            continue
+        hit = next((g for g in free if _same_t(g, t)), None)
+        if hit is not None:
+            free.remove(hit)
+            match[n] = True
+    for n, t in enumerate(truth):
+        if t is None and free:
+            free.pop(0)
+            match[n] = True
+    for n in range(len(truth)):
+        if match.get(n):
+            out.append(_item("mark:accent", page, pl, "accent #%d" % n, "right", "plain", "accent", "accent", bar))
+        else:
+            out.append(_item("mark:accent", page, pl, "accent #%d" % n, "unread", None, "accent", "", bar))
+    for j in range(len(free)):
+        out.append(_item("mark:accent", page, pl, "extra accent #%d" % j, "wrong", "plain", "none", "accent", bar))
+
+
 def score_marks(truth: List[str], got: List[str], page: int, pl: dict, out: List[dict], kinds: Sequence[str],
                 flags: Optional[Dict[str, str]] = None) -> None:
     """Marks in a bar, matched by what they are (2.448): same mark = right; another mark of the same kind (fff for ff) = wrong; a truth mark
@@ -1029,6 +1192,9 @@ def score_marks(truth: List[str], got: List[str], page: int, pl: dict, out: List
     for kind in kinds:
         tc = Counter(k for k in truth if mark_kind(k) == kind)
         gc = Counter(k for k in got if mark_kind(k) == kind)
+        if kind == "word":
+            flags = dict(flags)
+            gc = _join_hyphens(tc, gc, flags)      # ROADMAP 2.617 r2: his hyphen is our space
         same = tc & gc
         for name, n in sorted(same.items()):
             for i in range(n):
@@ -1109,8 +1275,13 @@ def score_file(xml: str, plate: str, pages: Optional[Iterable[int]] = None, trut
             score_bar(parse_bar(b["events"]), got["voices"] if got else [], page, pl, is_string_staff(pl.get("staff_name")), items)
             if "marks" in (b.get("kinds_complete") or []):
                 n1 = len(items)
-                score_marks(canon([k for k, _ in parse_marks(b.get("marks") or "")]), got["marks"] if got else [], page, pl, items, mk,
-                            got["mark_flags"] if got else None)
+                tmarks = canon([k for k, _ in parse_marks(b.get("marks") or "")])
+                gmarks = got["marks"] if got else []
+                if "accent" in mk:      # ROADMAP 2.617 r2: an accent is scored by its own note below, never by count
+                    tmarks, gmarks = [k for k in tmarks if k != "accent"], [k for k in gmarks if k != "accent"]
+                score_marks(tmarks, gmarks, page, pl, items, mk, got["mark_flags"] if got else None)
+                if "accent" in mk:
+                    score_accents(b.get("marks") or "", got["accent_t"] if got else [], page, pl, items, pl.get("bar"))
                 _mark_onsets(b.get("marks") or "", items[n1:])
             _stamp(items, n0, got["red_marks"] if got else [])
         bars[page] = dict(answered=len(tbars), found=n_found)
