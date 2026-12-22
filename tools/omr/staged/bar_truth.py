@@ -11,7 +11,10 @@ session; the note grammar `parse_bar`, the bar scoring, `canon` / mark scoring a
 three changes:
   * PLACE, not number. A written note carries `rg="glyph/<page>/<system>/<staff>/<cell>/<n>"` (the traced export, `lane_report.traced_export`;
     the night's `*-all.musicxml` and every lane arm's `.musicxml` keep it). A written bar is the part's measure whose notes carry one
-    cell; it is Sean's bar when (page, system, staff, cell) agree. Nothing is matched by measure number. A measure none of whose notes
+    cell; it is Sean's bar when (page, system, staff, cell) agree. Nothing is matched by measure number. ROADMAP 2.618: where the read's
+    record stands beside the file (`X.mini-record.json`), his bar is the bar of ours whose notes STAND IN HIS BAR'S BOX on the page
+    (`build_pairing`): a system our read cut into a bar too few or too many is reported (`cuts`), and every later bar of it is paired
+    with the bar really standing there; without a record the cell numbers pair them, and the result says so (`paired_by`). A measure none of whose notes
     has a glyph (padding, unread-bar gaps) has no place and is scored as unwritten there.
   * every outcome is an ITEM with a stable id (kind, place, key), the verdict (right / wrong / unread) and how the written mark was
     drawn (plain / blue / red), so two arms compare item by item: right->wrong, wrong->right, unwritten->wrong, right->gone.
@@ -894,10 +897,11 @@ def read_written(xml: str, legacy_chord_tie: bool = False) -> Written:
 #: the wrong bar (full-size Litolff p7 system 0, p8 system 1 on 12-21). The place of a written note is its glyph's box on the page (the
 #: read's record, `glyph_box` -> `bbox_page_px`): a box only says where the note was found; it decides nothing about the note. A cut is the
 #: SYSTEM's (every staff of a system holds the same bars); each note is located on its OWN staff's bar box, never another staff's.
-#: How the notes of a bar of ours that holds two of his (MERGED) or of his bar we wrote as two (SPLIT) are scored: each note at its own
-#: place, against the bar of his it stands in (`CUT_SCORING = "place"`); `"held"` scores his bar as if nothing were written there. Only
-#: the round-2 dry run reads "held" (`benchmarks`-free, scratch); the scorer keeps "place".
-CUT_SCORING = "place"
+#: The notes of a bar of ours that holds two of his (MERGED) or of his bar we wrote as two (SPLIT) are scored each at its own place, against
+#: the bar of his it stands in -- so a mark printed, read and written right at its place is right; every lost item of such a bar hangs on
+#: ONE first loss per staff, the barline (`name_first_losses`). (Lane 2.618's dry run also tried holding the whole bar as "cut wrong":
+#: on the 12-21 full-size p8 it turned 36 more items right->not-right than placing them did, every one a note or mark of his bar 268
+#: written right at its place; on p7 it left 10 notes of his bar 219 unscored that stand right at their place.)
 CUT_WORDS = {"merged": "barline missed", "split": "barline invented"}
 
 
@@ -1021,7 +1025,7 @@ def build_pairing(w: "Written", boxes: Dict[str, Tuple[float, float, float, floa
                     cuts.append(dict(page=page, system=sy, kind=rel, ours=os_, his_cells=list(group),
                                      his_bars=[hbar.get((sy, g)) for g in group]))
             extra_ours = sorted(o for o in range(w.ncells.get((page, sy), 0)) if o not in span)
-            if ident and not extra_ours:
+            if ident:           # every bar of his is the bar of ours of its own number (a bar of ours he did not answer stands in no box of his)
                 P.identity.add((page, sy))
             else:
                 off_ = [h for h in sorted(hcells[sy]) if P.his[(page, sy, h)]["rel"] != "same" or P.his[(page, sy, h)]["ours"] != [h]]
@@ -1123,8 +1127,6 @@ def bar_at(w: "Written", page: int, system: int, staff: int, cell: int) -> Tuple
         return None, dict(rel=None, ours=[], group=[], bars=[])
     if pr["rel"] == "same":
         return w.bars.get((page, system, staff, pr["ours"][0])), pr
-    if CUT_SCORING == "held":
-        return None, pr
     key = (page, system, staff, cell)
     cache = w.__dict__.setdefault("_pieces", {})
     if key not in cache:
@@ -1968,7 +1970,7 @@ def name_first_losses(items: List[dict]) -> None:
     # barline, carried by the first lost item of the cut (in bar, beat and kind order)
     cut_root: Dict[tuple, dict] = {}
     for it in sorted((i for i in items if i.get("cut") and i["verdict"] != "right"),
-                     key=lambda i: (i["cell"], i.get("t") if i.get("t") is not None else -1, i["kind"], i["sub"])):
+                     key=lambda i: (i["cell"], i.get("t") if i.get("t") is not None else 1e9, i["kind"], i["sub"])):
         g = (it["page"], it["system"], it["staff"], it["cut"], tuple(it.get("our_cells") or ()), tuple(it.get("cut_group") or ()))
         if g not in cut_root:
             cut_root[g] = it

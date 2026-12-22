@@ -19,7 +19,9 @@ WHAT IT READS (nothing else; read-only; no reader, flag or written file changes;
 
 HOW A TRUTH MARK MEETS THE RECORD: by PLACE -- (page, system, staff, cell) from the glyph subject, then the position in the bar: the
 beat's x from the written notes of the same system and bar (every staff of a system stands in one column), the height from the written
-notes of the same staff (their box centres against their written pitch). Never by box id alone. A box only says where to look; where
+notes of the same staff (their box centres against their written pitch). Never by box id alone. ROADMAP 2.618: his bar is the bar of
+ours standing in his bar's box (`bar_truth.build_pairing`); on a system our read cut otherwise, the record and symbols are read in his
+bars (`_HIS_CELL`), and a bar of ours holding two of his, or his bar written as two of ours, is ONE first loss: the barline. A box only says where to look; where
 the place cannot be found the row says so ("cell only").
 
 THE STAGE OF A FIRST LOSS (the vocabulary of `STAGES`): never boxed at GATHER / boxed as another kind / a candidate refused or left open
