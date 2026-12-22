@@ -1,4 +1,4 @@
-"""lane-dot-by-ink (`OMR_DOT_BY_HEAD_INK`, default OFF): an augmentation dot is placed against its head's OWN oval of ink
+"""lane-dot-by-ink (`OMR_DOT_BY_HEAD_INK`, default ON): an augmentation dot is placed against its head's OWN oval of ink
 where the detector box holds only part of the head.
 
 Every control is a REAL cell: the GATHER rows of the 2026-11-21 frozen-sample record (`lr-r7-frozen`, the arm with main's

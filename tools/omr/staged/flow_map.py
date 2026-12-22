@@ -1472,23 +1472,53 @@ def detail_gaps(an: Analysis) -> List[Tuple[str, List[str]]]:
     """Detail keys a live stage reads off a row's `detail` that no code anywhere files under that name (a kwarg of `observe`/`abstain`/a
     Ruling, or any dict key or subscript store in a stage module). Bare-name matching, so this can only UNDER-report."""
     filed: Set[str] = set(an.detail_filed)
+    # A key filed through a module-level string constant (`{**d, HEAD_INK_GUESS_KEY: g}`) is filed under the constant's VALUE: resolve a
+    # bare name in its own module, and `mod.NAME` by the name where one value owns it everywhere (2.619).
+    consts: Dict[str, Dict[str, str]] = {}
+    owners: Dict[str, Set[str]] = collections.defaultdict(set)
+    for m in an.by_rel.values():
+        c: Dict[str, str] = {}
+        for n in m.tree.body:
+            tgt, val = (n.targets[0], n.value) if isinstance(n, ast.Assign) and len(n.targets) == 1 else \
+                       (n.target, n.value) if isinstance(n, ast.AnnAssign) and n.value is not None else (None, None)
+            if isinstance(tgt, ast.Name) and isinstance(val, ast.Constant) and isinstance(val.value, str):
+                c[tgt.id] = val.value
+                owners[tgt.id].add(val.value)
+        consts[m.rel] = c
+
+    def key_of(node: ast.AST, rel: str) -> Optional[str]:
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            return node.value
+        if isinstance(node, ast.Name):
+            return consts.get(rel, {}).get(node.id)
+        if isinstance(node, ast.Attribute) and len(owners.get(node.attr, ())) == 1:
+            return next(iter(owners[node.attr]))
+        return None
+
     for m in an.by_rel.values():
         if m.stage in (None, "tools"):
             continue
         for n in ast.walk(m.tree):
             if isinstance(n, ast.Dict):
                 for k in n.keys:
-                    if isinstance(k, ast.Constant) and isinstance(k.value, str):
-                        filed.add(k.value)
-            elif isinstance(n, ast.Subscript) and isinstance(n.ctx, ast.Store) and isinstance(n.slice, ast.Constant):
-                filed.add(str(n.slice.value))
+                    kv = key_of(k, m.rel) if k is not None else None
+                    if kv is not None:
+                        filed.add(kv)
+            elif isinstance(n, ast.Subscript) and isinstance(n.ctx, ast.Store):
+                if isinstance(n.slice, ast.Constant):
+                    filed.add(str(n.slice.value))
+                else:
+                    kv = key_of(n.slice, m.rel)
+                    if kv is not None:
+                        filed.add(kv)
             elif isinstance(n, ast.Call):
                 for k in n.keywords:
                     if k.arg:
                         filed.add(k.arg)
-                if isinstance(n.func, ast.Attribute) and n.func.attr in ("setdefault", "update", "__setitem__") and n.args and \
-                        isinstance(n.args[0], ast.Constant) and isinstance(n.args[0].value, str):
-                    filed.add(n.args[0].value)
+                if isinstance(n.func, ast.Attribute) and n.func.attr in ("setdefault", "update", "__setitem__") and n.args:
+                    kv = key_of(n.args[0], m.rel)
+                    if kv is not None:
+                        filed.add(kv)
     skip = {m.rel for m in an.by_rel.values() if m.derived_check}
     out = []
     for k, where in sorted(an.detail_read.items()):
@@ -1570,7 +1600,7 @@ MARKS: Tuple[Mark, ...] = (
          {G + "gather_cv_lines": "ink:only=beam_stroke", G + "_stub_cv_lines": "record:only=beam_stroke", G + "gather_detector_beams": "box",
           G + "gather_beam_stem_levels": "ink", G + "gather_beam_stroke_ink": "ink", G + "_observe_beam_stem_join": "ink",
           "page_beams.py:gather_page_beams": "ink", "page_beams.py:gather_page_beam_views": "ink",
-          "beam_ink.py:gather_beam_ink": "ink"},           # ROADMAP 2.402 (OMR_BEAMS_READ_ON_THE_PAGE, built OFF): beams read once on the page from their ink
+          "beam_ink.py:gather_beam_ink": "ink"},           # ROADMAP 2.402 (OMR_BEAMS_READ_ON_THE_PAGE, built OFF, now default ON): beams read once on the page from their ink
          ("adjudicate_duration",), ("beam",), (),
          "`<beam>` groups (2.319: notes whose stems hang on the same beam ink of the one beam count) and the note values; a note the count "
          "cannot settle is narrowed and marked."),

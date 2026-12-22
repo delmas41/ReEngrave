@@ -1,4 +1,4 @@
-"""ROADMAP 2.340 (flag `OMR_ACCIDENTAL_BOXED_AS_OTHER`, default OFF; STAGED GATHER, `page_claim_names.rest_standing` / `rest_box_verdict`): an accidental the
+"""ROADMAP 2.340 (flag `OMR_ACCIDENTAL_BOXED_AS_OTHER`, default ON; STAGED GATHER, `page_claim_names.rest_standing` / `rest_box_verdict`): an accidental the
 detector boxed as a rest is still an accidental. THE RULE: a sharp or natural stands just left of the note it alters, at that note's height; whatever the
 detector called it, that ink is the note's accidental and never a rest -- the rest box files no claim and the existing 2.285 / 2.336 accidental reader, which
 runs next, reads and claims it. THE NEVER: a rest that stands alone, a rest whose ink the reader does not call a sharp or natural, a flat.

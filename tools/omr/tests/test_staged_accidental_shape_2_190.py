@@ -1,4 +1,4 @@
-"""ROADMAP 2.190 -- the accidental SHAPE check (flag `OMR_ACCIDENTAL_SHAPE`, default OFF), on top of 2.186's merge.
+"""ROADMAP 2.190 -- the accidental SHAPE check (flag `OMR_ACCIDENTAL_SHAPE`, default ON), on top of 2.186's merge.
 
 Every test that says the shape CHOOSES has a twin that says it must not (an unclear shape, a shape the detector did not offer, a single class,
 the flag OFF), and the shape reader has a control that fails when its windows are broken."""

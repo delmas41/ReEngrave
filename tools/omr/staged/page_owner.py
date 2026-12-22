@@ -8,7 +8,7 @@ on the same page ink are one mark). But "whose mark is it?" is still asked per c
 later rules (`glyph_owner`'s `distance`, `owned_by_another_staff`, `belongs_to_a_nearer_staff`, the twin rules) pick the copy to keep. Here
 the question is asked ONCE, of the mark, from what the page shows.
 
-WHAT IT FILES (flag `OMR_PAGE_OWNER`, default OFF, allow-list; needs `OMR_PAGE_MARKS`):
+WHAT IT FILES (flag `OMR_PAGE_OWNER`, default ON, deny-list; needs `OMR_PAGE_MARKS`):
 
 * `Q.PAGE_MARK_OWNER`, one row per page mark, on its first member's glyph subject. `value` = the owner staff key; `detail` = `status`
   (`decided` | `guessed`), `reason`, `candidates` (both staves when guessed), `members`, `family`, `witnesses` (what each view said). A mark
@@ -741,7 +741,7 @@ def hairpin_boxes(spans: Sequence[Dict[str, Any]]) -> List[List[float]]:
 
 def gather_page_owners(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], marks: Any, *,
                        progress: bool = False) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.240 step 2 (flag `OMR_PAGE_OWNER`, default OFF): `Q.PAGE_MARK_OWNER` per page mark and `Q.PAGE_SPAN` per page-wide arc /
+    """ROADMAP 2.240 step 2 (flag `OMR_PAGE_OWNER`, default ON): `Q.PAGE_MARK_OWNER` per page mark and `Q.PAGE_SPAN` per page-wide arc /
     hairpin (module doc). After the far-head ledger readings and the stem reach (it reads them) and the CV wedges; files rows only."""
     if not enabled() or marks is None or not getattr(marks, "boxes", None):
         return None

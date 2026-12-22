@@ -1,4 +1,4 @@
-"""ROADMAP 2.370 r2 (`OMR_DECIDED_VOICES_STAND`, default OFF), STAGED EXPORT.
+"""ROADMAP 2.370 r2 (`OMR_DECIDED_VOICES_STAND`, default ON), STAGED EXPORT.
 
 Two voices the page has already decided stay two voices when each fills the same time. The settle step (`_settle_divisi_pairs`) counted
 EVERY rest in BOTH streams (`voicing.split_events_into_voices`, a V1 rendering convenience) and took the stem directions off a bar the

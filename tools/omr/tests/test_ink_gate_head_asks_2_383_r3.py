@@ -1,4 +1,4 @@
-"""ROADMAP 2.383 r3 -- the head asks the gate about a read dynamic's ink and a read rest's ink (flag `OMR_INK_GATE_MORE_DECIDERS`, default OFF), on the REAL rows of Sean's judged marks.
+"""ROADMAP 2.383 r3 -- the head asks the gate about a read dynamic's ink and a read rest's ink (flag `OMR_INK_GATE_MORE_DECIDERS`, default ON), on the REAL rows of Sean's judged marks.
 
 THE RULES, as a musician says them.
   * A piece of a dynamic letter that stands clear of any note is never a notehead; a real note a letter's tail touches stays a note.

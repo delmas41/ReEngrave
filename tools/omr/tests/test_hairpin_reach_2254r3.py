@@ -1,4 +1,4 @@
-"""ROADMAP 2.254 round 3 (STAGED, flag OMR_HAIRPIN_REACH, default OFF) -- synthetic shapes whose answer is known by construction:
+"""ROADMAP 2.254 round 3 (STAGED, flag OMR_HAIRPIN_REACH, default ON) -- synthetic shapes whose answer is known by construction:
 (1) a barline / staff line coming into a word's box is whited out of the OCR crop, a letter's own stroke never is
 (`direction_text.through_line_mask`); (2) a READ word's box is cut to its own ink round a hairpin it holds (`hairpin_reach.word_ink_boxes`);
 (3) the claim readout reads a word's `ink_boxes` in place of its OCR box."""

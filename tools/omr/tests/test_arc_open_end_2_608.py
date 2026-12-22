@@ -1,4 +1,4 @@
-"""ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, built OFF): a slur or tie end the binder leaves open is read from the arc's own line.
+"""ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, built OFF, now default ON): a slur or tie end the binder leaves open is read from the arc's own line.
 
 Controls from REAL marks (CLAUDE §2 rule 7): the pixels are cut from Litolff p4 at 600 dpi (Probe AK's page ink, `benchmarks/loss-ledger`), each a
 mark in his truth page; every control is shown to fail without its guard."""

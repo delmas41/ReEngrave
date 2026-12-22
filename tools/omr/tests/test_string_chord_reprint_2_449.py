@@ -1,4 +1,4 @@
-"""ROADMAP 2.449 -- a string chord with mixed lengths is reprinted as printed (flag `OMR_STRING_CHORD_REPRINT`, default OFF). STAGED EXPORT
+"""ROADMAP 2.449 -- a string chord with mixed lengths is reprinted as printed (flag `OMR_STRING_CHORD_REPRINT`, default ON). STAGED EXPORT
 `export._settle_string_stems_first`, `_event_duration_certain`, `_string_chord_reprint` / `_measure_events_xml`.
 
 Sean 2026-12-12 (page-facts, stem / string staff entry): on a string staff a chord whose printed notes differ in length is ONE chord on one stem,

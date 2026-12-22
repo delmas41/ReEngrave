@@ -1,4 +1,4 @@
-"""ROADMAP 2.593 r10 -- a clef is never written LATER than its ink (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF). STAGED EXPORT
+"""ROADMAP 2.593 r10 -- a clef is never written LATER than its ink (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF, now default ON). STAGED EXPORT
 (`export._clef_at_bar` / `clef_mid_at_bar_start`).
 
 THE ROWS ARE REAL: `data_clef_mid_bar_2593.json.gz`, every GATHER row of Litolff p11 system 0 staff 2 (Bassoons) bars 0, 1, 11, 12 of the

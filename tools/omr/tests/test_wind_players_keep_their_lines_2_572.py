@@ -1,4 +1,4 @@
-"""ROADMAP 2.572 (flag `OMR_WIND_PLAYERS_KEEP_THEIR_LINES`, default OFF): on a woodwind or brass staff of two players, a note printed at
+"""ROADMAP 2.572 (flag `OMR_WIND_PLAYERS_KEEP_THEIR_LINES`, default ON): on a woodwind or brass staff of two players, a note printed at
 a beat where the other player's REST is printed belongs to one player -- its stem's (up the upper, down the lower) -- and the rest to the
 other (STAGED ADJUDICATE `adjudicate_voices`, reason `players_apart_at_a_rest`). Every other lone note is NOT given a player by its stem:
 where the line goes back to one, it is both players' unison (Sean 2026-12-16: "when it goes back to a single line, it is implied unison

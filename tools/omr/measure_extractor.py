@@ -1777,7 +1777,7 @@ def _first_bar_at_opening_rule_enabled() -> bool:
 def _first_bar_at_opening_rule(
     x_lo: int, xs: list[int], staves: list[Staff], spacing: float, counts: dict[str, int] | None = None,
 ) -> tuple[int, int | None]:
-    """ROADMAP 2.479 (flag `OMR_FIRST_BAR_AT_OPENING_RULE`, default OFF): THE FIRST BAR OF A LINE BEGINS AT THE LINE'S OPENING RULE.
+    """ROADMAP 2.479 (flag `OMR_FIRST_BAR_AT_OPENING_RULE`, default ON): THE FIRST BAR OF A LINE BEGINS AT THE LINE'S OPENING RULE.
 
     The rule, as a musician says it: a line of score opens with one rule joining all its staves at the left (beside the bracket and
     braces), and the staff lines begin at that rule. The first bar is everything from there to the first barline. NEVER a bar made of the

@@ -1426,7 +1426,7 @@ def _key_witnesses(log: Log, want: int, *, slot: Optional[int],
     return tuple(out)
 
 
-# ROADMAP 2.432 (flag `OMR_FILL_KEEPS_OWN_KEY`, default OFF; only 1/true/yes/on enable). STAGED INFER.
+# ROADMAP 2.432 (flag `OMR_FILL_KEEPS_OWN_KEY`, default ON; only 0/false/no/off disable). STAGED INFER.
 # THE RULE, as a musician says it (Sean 2026-12-02, page-facts "A staff that prints no new key keeps its own last printed key",
 # *"make it a general rule"*): where the other staves print a key change and this staff goes on printing the key it printed
 # before, it keeps that key; the fill never hands it the concert change moved by its crook. Never over a staff whose own
@@ -1648,7 +1648,7 @@ def fill_part_key(log: Log, document: Subject) -> List[Proposal]:
             for g in part_key_census(log)
             if g.outcome in ("key_from_document_majority",
                              "key_from_other_systems",
-                             # ROADMAP 2.432 (OMR_FILL_KEEPS_OWN_KEY, OFF): only filed with the flag on
+                             # ROADMAP 2.432 (OMR_FILL_KEEPS_OWN_KEY, ON): only filed with the flag on
                              "key_kept_own_printed")]
 
 

@@ -169,7 +169,7 @@ def measure_component(mask: np.ndarray, spacing: float) -> dict[str, float] | No
     }
 
 
-#: ROADMAP 2.366 (a) (STAGED only, `two_arms=True`; flag `OMR_HAIRPIN_TWO_ARMS` in `staged/hairpin_reach.py`, default OFF). A hairpin is two
+#: ROADMAP 2.366 (a) (STAGED only, `two_arms=True`; flag `OMR_HAIRPIN_TWO_ARMS` in `staged/hairpin_reach.py`, default ON). A hairpin is two
 #: thin arms with paper between them at its open end; a beam is one thick stroke. Sean 2026-11-27, asked what tells a hairpin from a beam:
 #: "Beams are thicker and are a single stroke ... A hair pin is a specific. Symbol with thinner ink that forms a v shape on its side".
 #: CAUSE (Litolff p13 sys1 staff10 bars 1-2, his tiles 19 and 24 "a beam"; reproduced from the reader's own captured GATHER inputs): the
@@ -202,7 +202,7 @@ def mouth_two_arms(mask: np.ndarray, kind: str) -> float:
     return two / float(len(half))
 
 
-#: ROADMAP 2.483 (flag `OMR_HAIRPIN_STRAIGHT_ARMS`, STAGED, default OFF). A hairpin's two arms are straight; a speck of ink at the tip or the
+#: ROADMAP 2.483 (flag `OMR_HAIRPIN_STRAIGHT_ARMS`, STAGED, default ON). A hairpin's two arms are straight; a speck of ink at the tip or the
 #: mouth does not bend them. The PLAIN pass (the reader before the 2.254 reach) tests the arms' straightness over EVERY column, so a few ragged
 #: end columns (a blot at the apex, a ragged mouth) refuse a clean wedge: on Sean's Brahms p1, 10 hairpins no wider than 4.3 sp, each alone and
 #: isolated, are refused at rms 0.104-0.159 sp (limit 0.10) while their outline is straight to 0.013-0.022 sp once the worst 15% of columns

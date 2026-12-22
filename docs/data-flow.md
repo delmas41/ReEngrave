@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 160 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 26 gaps; 385 flag predicates; 31 record calls this map cannot resolve.
+Today: 160 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 385 flag predicates; 31 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -2192,9 +2192,8 @@ Every line is derived from the code. What the code cannot show (a rule that read
 
 none
 
-### DETAIL KEY READ, NEVER FILED: a stage reads a detail key no code files (2)
+### DETAIL KEY READ, NEVER FILED: a stage reads a detail key no code files (1)
 
-- detail key `head_ink_guess` is read and filed by nothing -- at `consequences.py:_white_guess_settled_by_the_stem`
 - detail key `trimmed` is read and filed by nothing -- at `adjudicators/aug_dot_join.py:head_oval_from_ink`
 
 ### FILED, NEVER READ BY A STAGE: a live producer whose fact no stage reads (a human or a tool may) (7)
@@ -2215,9 +2214,9 @@ none
 - `page_stem` is filed only by code off by default, and nothing reads it -- at `page_stems.py:gather_page_stems (after `if not enabled() or page_map is None or one_heads is None or (not getattr(page_map, 'strokes': return` (True by default))`
 - `wedge_band_position` is filed only by code off by default, and nothing reads it -- at `positions.py:gather_band_positions (called only from positions.py:gather_family_positions where after `if not positions_enabled(): return` (True by default))`
 
-### STALE FLAG TEXT: a docstring says a flag's default is the opposite of what the code returns (1)
+### STALE FLAG TEXT: a docstring says a flag's default is the opposite of what the code returns (0)
 
-- `export.py:no_stem_guess_of` says `OMR_NO_STEM_SEEN_IS_NOT_READ` is default OFF; the code returns ON
+none
 
 ## Record calls this map cannot resolve
 

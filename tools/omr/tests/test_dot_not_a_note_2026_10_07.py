@@ -8,7 +8,7 @@ BELOW, and the dot, filed in the strip above, could not find its note
 (`owned_by_another_staff`) so the reading went from "lengthens" to "cannot
 tell".
 
-`OMR_DOT_FOLLOWS_NOTE` (default OFF, allow-list) switches all three rules.
+`OMR_DOT_FOLLOWS_NOTE` (default ON, deny-list) switches all three rules.
 Every refusal here has its positive control in the same class, and every new
 rule is shown RED with the flag off.
 """

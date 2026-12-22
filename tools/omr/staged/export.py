@@ -641,7 +641,7 @@ def head_ink_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
 
 
 def no_stem_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.399 (flag `OMR_NO_STEM_SEEN_IS_NOT_READ`, default OFF): a decided quarter of a BLACK head whose stem reader (`head_stem`) abstained
+    """ROADMAP 2.399 (flag `OMR_NO_STEM_SEEN_IS_NOT_READ`, default ON): a decided quarter of a BLACK head whose stem reader (`head_stem`) abstained
     (no stem found for the head) is written GUESSED (blue, the eighth beside it), value unchanged -- the pure rule is `rhythm.no_stem_found_guess`.
     Applied here because the stem verdict is filed after the duration. None with the flag OFF."""
     from .adjudicators import rhythm as _R
@@ -3134,7 +3134,7 @@ def _settle_divisi_pairs(runs: Dict[str, "StaffRun"],
                 elif (sum(_event_units(e, 720) for e in streams[0])
                       != sum(_event_units(e, 720) for e in streams[1])):
                     reason = "streams_carry_unequal_time"
-                    # ROADMAP 2.370 r2 (`OMR_DECIDED_VOICES_STAND`, default OFF): the bar's two streams as the RECORD decided them
+                    # ROADMAP 2.370 r2 (`OMR_DECIDED_VOICES_STAND`, default ON): the bar's two streams as the RECORD decided them
                     if (rec is not None and decided_voices_stand_enabled()
                             and _recorded_streams_carry_equal_time(rec, run, cell_index, events)):
                         reason = None
@@ -3207,7 +3207,7 @@ def _tag_wind_voice_cells(runs: Dict[str, "StaffRun"], rec: Optional[Record], st
             cols = _wind_columns(_group_chords(cell.detections))
             multi = [c for c in cols if sum(len(e["noteheads"]) for e in c) >= 2]
             if not multi:
-                # ROADMAP 2.572 (`OMR_WIND_PLAYERS_KEEP_THEIR_LINES`, OFF): a bar ADJUDICATE found holding one player's note at the other
+                # ROADMAP 2.572 (`OMR_WIND_PLAYERS_KEEP_THEIR_LINES`, ON): a bar ADJUDICATE found holding one player's note at the other
                 # player's printed rest (`Q.VOICES` players_apart_at_a_rest) is two players though no two heads stand at one beat
                 if (wind_players_keep_their_lines_enabled() and rec is not None
                         and _recorded_reason(rec, run, cell_index) == PLAYERS_APART_AT_A_REST):
@@ -8531,7 +8531,7 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
             # ⚠️⚠️ ROADMAP 2.117, DECIDED before any line of the bar is
             # written, as 2.8's own test above is. Planned for every held bar
             # when the flag is `measure` or `on`; only `on` writes it.
-            # ⚠️ ROADMAP 2.173 (flag `OMR_RED_BARS`, OFF): a bar the 2.117
+            # ⚠️ ROADMAP 2.173 (flag `OMR_RED_BARS`, ON): a bar the 2.117
             # planner cannot keep in part is WRITTEN red, not held out.
             red = _red_bar_applies(held)
             partial = None

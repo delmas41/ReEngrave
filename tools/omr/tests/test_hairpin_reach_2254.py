@@ -1,4 +1,4 @@
-"""ROADMAP 2.254 -- hairpin reach (STAGED GATHER, flag OMR_HAIRPIN_REACH, default OFF).
+"""ROADMAP 2.254 -- hairpin reach (STAGED GATHER, flag OMR_HAIRPIN_REACH, default ON).
 
 Synthetic shapes whose answer is known by construction: a hairpin crossed by a barline, touched by a stem, crossed by a slur; and the
 things the reach must still refuse (a beam pair stripped of its stems, a word glued into a band, an arc). Plus the one-note wedge

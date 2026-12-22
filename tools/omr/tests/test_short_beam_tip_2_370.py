@@ -1,4 +1,4 @@
-"""ROADMAP 2.370 (A) -- a short beam at a stem's tip is still a beam. STAGED ADJUDICATE, `OMR_SHORT_BEAM_AT_THE_TIP_IS_A_BEAM`, default OFF.
+"""ROADMAP 2.370 (A) -- a short beam at a stem's tip is still a beam. STAGED ADJUDICATE, `OMR_SHORT_BEAM_AT_THE_TIP_IS_A_BEAM`, default ON.
 
 Controls from REAL rows (CLAUDE rule 7): `data/short_beam_tip_2_370.json.gz` holds the 20261127-night `Q.STROKE` rows and the cell's `Q.STROKE_OWNER` verdict of
 Sean's tile 11 (Brahms p3 1/13/0: a sixteenth we wrote as a quarter -- the case that FAILS with the flag off) and of the 12 other stems the ink-only first build

@@ -975,14 +975,14 @@ class Q(_Vocab):
     #: nothing and NOTHING READS IT yet (`claims.covering`'s `ink` branch is its first reader, called by no stage).
     GLYPH_STROKES = "glyph_strokes"
 
-    #: ROADMAP 2.240 step 1 (flag `OMR_PAGE_MARKS`, default OFF; `page_marks.gather_page_marks`): ONE ROW PER DETECTOR BOX of every pass, on the
+    #: ROADMAP 2.240 step 1 (flag `OMR_PAGE_MARKS`, default ON; `page_marks.gather_page_marks`): ONE ROW PER DETECTOR BOX of every pass, on the
     #: box's glyph subject: `value` = the PAGE-MARK ordinal (per page). Boxes of one family from two padded cells whose page boxes stand on the
     #: same page ink (shared ink >= `detail.share_min` of the smaller box's, one-to-one per pair of cells, never two boxes of one cell in a mark)
     #: share the ordinal: one mark seen by two views. `detail`: family, members, cells, ink_px, why, pairs (every same-family box of another cell
     #: overlapping it: [key, share, iou, merged, reason]). Decides nothing and NOTHING READS IT yet (step 2, one owner per page mark, is its reader).
     PAGE_MARK = "page_mark"
 
-    #: ROADMAP 2.240 step 2 (flag `OMR_PAGE_OWNER`, default OFF; `page_owner.gather_page_owners`): ONE ROW PER PAGE MARK, on its first
+    #: ROADMAP 2.240 step 2 (flag `OMR_PAGE_OWNER`, default ON; `page_owner.gather_page_owners`): ONE ROW PER PAGE MARK, on its first
     #: member's glyph subject: `value` = the owner staff key, `detail.status` decided | guessed (both staves in `candidates`), `reason`
     #: (inside_staff, ledger, ledger_and_stem, ledger_over_stem, stem, ledger_views_disagree), `witnesses`. An abstention names why no
     #: witness spoke. Never nearness. NOTHING READS IT yet (step 3 retires the cell-copy rules where it agrees with them, on tiles).
@@ -3175,7 +3175,7 @@ class READERS(_Vocab):
     CV_KEY_OBJECT = "cv_key_object"
     #: ROADMAP 2.380: `gather.gather_key_change` -- a key printed inside the line, read off the detector's key-shaped boxes and the page raster.
     CV_KEY_CHANGE = "cv_key_change"
-    #: `gather.gather_clef_slot_claim` -- ROADMAP 2.208 (flag `OMR_CLEF_SLOT_CLAIM`, default OFF). A staff whose clef nothing located and the
+    #: `gather.gather_clef_slot_claim` -- ROADMAP 2.208 (flag `OMR_CLEF_SLOT_CLAIM`, default ON). A staff whose clef nothing located and the
     #: detector never boxed (a clef we carry from other systems) still has the clef's INK at its start: the slot between the system's clef
     #: offset and the key claim, drawn as the clef's claim (area, and strokes where the stroke map is on).
     CV_CLEF_SLOT_CLAIM = "cv_clef_slot_claim"

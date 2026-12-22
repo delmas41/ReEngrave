@@ -1,4 +1,4 @@
-"""ROADMAP 2.168 -- the bar MARKS, never moves, a decided note it disagrees with: `OMR_BAR_DISAGREES_BLUE`, default OFF
+"""ROADMAP 2.168 -- the bar MARKS, never moves, a decided note it disagrees with: `OMR_BAR_DISAGREES_BLUE`, default ON
 (Sean 2026-10-18, DECISIONS). STAGED EVALUATE (`reconcile_duration`'s blocked branch) + EXPORT (`guess_of`).
 
 Under 2.162's block a decided note is never moved. Under this flag the note the old rule WOULD have moved keeps its value and

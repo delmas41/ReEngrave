@@ -1,4 +1,4 @@
-"""ROADMAP 2.419 (STAGED GATHER `beam_ink.read_end` / `_column_stack`, behind 2.402's flag `OMR_BEAMS_READ_ON_THE_PAGE`, built OFF).
+"""ROADMAP 2.419 (STAGED GATHER `beam_ink.read_end` / `_column_stack`, behind 2.402's flag `OMR_BEAMS_READ_ON_THE_PAGE`, built OFF, now default ON).
 A BEAM IS TOLD FROM A STAFF LINE BY ITS THICKNESS, ITS LENGTH AND ITS STEMS (Sean 2026-12-10).
 
 Controls are REAL marks (CLAUDE rule 7), `fixtures/beam_ink_2_419/` (`benchmarks/beams-on-the-page-2026-12/dev/make_fixture_2419.py`):

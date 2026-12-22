@@ -242,7 +242,7 @@ KNOWN_GAPS: Dict[str, str] = {
         "views over the cell reader's strokes (`OMR_PAGE_BEAMS_RETIRE_A`); the one beam count groups beams from the stroke map and reads neither. "
         "Its producer `page_beams.gather_page_beam_views` (flag `OMR_PAGE_BEAMS`, default OFF) is a GATHER change to remove, left to the "
         "page-beam reader's own row (M4b-e) rather than taken out by a landing with no re-gather."),
-    # ROADMAP 2.378 stage 4c (flag `OMR_HEADER_OWN_INK`, default OFF): the companion rows `header_ink.after` files say, beside the strokes they name, what the mark also holds
+    # ROADMAP 2.378 stage 4c (flag `OMR_HEADER_OWN_INK`, default ON): the companion rows `header_ink.after` files say, beside the strokes they name, what the mark also holds
     # (`overlap`), the strokes it stood against by half or more that an earlier mark held (`twins`) and the near misses (`refused_near`: a refusal says how close it came).
     "DETAIL Q.CLAIMED_AREA.overlap": (
         "STATED GAP (ROADMAP 2.378 stage 4c, filed 2026-12-01; the reader is stage 4b's one-ink readout, not scheduled -- no production stage is meant to read it). WRITTEN FOR THE ONE-INK READOUT, NOT READ YET: the labelled ink (a staff line, a barline's rule) a header mark's own page strokes stand across or against "

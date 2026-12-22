@@ -493,7 +493,7 @@ def label_share(page_map: Any, rect: Sequence[float]) -> Dict[str, Any]:
 # owner; the order lives in two places.
 #
 # `GatherLedger` is that running list, by PAGE stroke (`Q.PAGE_STROKE` ordinal; a carved barline rule stands at `len(strokes) + k`, as the record files it). It is
-# built by `page_pass.run_page_pass` (flag `OMR_GATHER_LEDGER`, default OFF) from the claim rows each step filed, in memory only: NO row of the record, NOTHING
+# built by `page_pass.run_page_pass` (flag `OMR_GATHER_LEDGER`, default ON) from the claim rows each step filed, in memory only: NO row of the record, NOTHING
 # READS IT YET (stage 6a), so the written file is the same with it ON or OFF. `left` is the question a reader will ask: what of this rectangle did nobody earlier
 # hold, with the staff lines and barlines seen through (stage 4b's `piece_ink`).
 #

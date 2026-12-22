@@ -1,4 +1,4 @@
-"""ROADMAP 2.247: accidentals labelled by their SHAPE (flag `OMR_ACCIDENTAL_KIND`, default OFF). Sean 2026-10-31: "Sometimes the line that goes
+"""ROADMAP 2.247: accidentals labelled by their SHAPE (flag `OMR_ACCIDENTAL_KIND`, default ON). Sean 2026-10-31: "Sometimes the line that goes
 off the bottom of the natural is hard to see." 2.201's flat test ("one stem + a piece low to its right") calls a STUB of a natural (a short piece
 of its left upright + a bit of a bar, its right upright faint or cut away) a flat. With the flag a one-stem flat must be FLAT-SIZED (SMuFL glyph,
 0.7 share); a smaller reading is `unclear`, written GUESSED with natural AND flat. Synthetic marks of KNOWN shape through the real stroke map;

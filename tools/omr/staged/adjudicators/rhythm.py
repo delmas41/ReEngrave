@@ -2487,7 +2487,7 @@ def adjudicate_dot_role(ev: Evidence) -> Ruling:
                           reason="right_of_and_level_with_a_head",
                           used=used, detail={**detail, "head": best,
                                              "head_refused": True})
-    # ROADMAP 2.243 (`OMR_DOTS_HONOUR_CLAIMS`, default OFF): the role reader found no head for this box. If the ink it stands on was DECIDED
+    # ROADMAP 2.243 (`OMR_DOTS_HONOUR_CLAIMS`, default ON): the role reader found no head for this box. If the ink it stands on was DECIDED
     # to another mark (a slur's tip, a hairpin's end, a word's full stop, a clef's piece) it is not a dot: an abstention with its own reason,
     # never `dot_role_ambiguous` (which 2.127 reads as "a dot was SEEN beside this note" and narrows the note to). Only this last abstention:
     # a role already DECIDED above is never overturned by the owner (Litolff: 3 staccatos the arc trace claimed are real; rule 8).
@@ -3774,7 +3774,7 @@ def _stroke_views(ev: Evidence, cell, page_beams: bool = False) -> list:
     # having been asked (its `beam_ink` candidate is how a beam shows), so it acts only with `OMR_BEAM_INK_NOT_HELD` on too.
     from .. import stroke_owner as _SO_
     settle_on = bool(mask) and _BS.tip_ink_is_its_mark_enabled() and _SO_.beam_ink_enabled()
-    # ROADMAP 2.402 (`OMR_BEAMS_READ_ON_THE_PAGE`, built OFF): the beams each end of a stroke carries, read once on the page from the band ink
+    # ROADMAP 2.402 (`OMR_BEAMS_READ_ON_THE_PAGE`, built OFF, now default ON): the beams each end of a stroke carries, read once on the page from the band ink
     page_beam: Dict[Any, Any] = {}
     if page_beams and _BI.enabled():          # only the one beam count asks (it declares `Q.BEAM_INK_AT_STEM`)
         for r in ev.rows(Q.BEAM_INK_AT_STEM, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
@@ -4025,7 +4025,7 @@ def _with_page_stem(ev: Evidence, cell, views: Sequence[Any], head_box, side, fi
 
 
 # ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
-# ROADMAP 2.520 (flag `OMR_BEAM_IS_A_BEAM`, default OFF): A STROKE AT THE TIP OF A STEM IS A BEAM ONLY IF IT IS A BEAM.
+# ROADMAP 2.520 (flag `OMR_BEAM_IS_A_BEAM`, default ON): A STROKE AT THE TIP OF A STEM IS A BEAM ONLY IF IT IS A BEAM.
 #
 # THE RULE, as a musician says it: a beam joins the stems of the notes it groups -- it runs from this note's stem to the stem of another note, and
 # that stem stands on a notehead of its own. A stroke that touches this stem's tip and some other upright that carries no note (the stem of a
@@ -4648,7 +4648,7 @@ def stem_reach_equivalent(ev: Evidence, stroke_rows=None, mask=None):
                    Q.STROKE, Q.GLYPH_STROKES, Q.STROKE_OWNER,
                    # ROADMAP 2.220 m2 (flag `OMR_FILL_FROM_STROKES`): the trimmed head's own fill turns an unread black hollow.
                    Q.HEAD_INK,
-                   # ROADMAP 2.402 (`OMR_BEAMS_READ_ON_THE_PAGE`, built OFF): the beams the stem's tip carries, read once on the page from the band ink
+                   # ROADMAP 2.402 (`OMR_BEAMS_READ_ON_THE_PAGE`, built OFF, now default ON): the beams the stem's tip carries, read once on the page from the band ink
                    Q.BEAM_INK_AT_STEM),
     scope=Kind.GLYPH,
     # ⚠️ `Q.STEM_SLASH` JOINS AT ROADMAP 2.71: a beam stroke that is a read
@@ -4819,7 +4819,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         why = _not_a_note_mark(ev, refusal)
         if why is not None:
             return Ruling.abstain("not_a_note_mark", why=why, head=str(head))
-        # ⚠️ ROADMAP 2.143 (flag `OMR_REFUSED_HEAD_NO_DURATION`, default ON), RULE 8: a head ADJUDICATE refused as not a notehead
+        # ⚠️ ROADMAP 2.143 (flag `OMR_REFUSED_HEAD_NO_DURATION`, default OFF), RULE 8: a head ADJUDICATE refused as not a notehead
         # for ANY other reason (too_narrow, is_a_beam_piece, a duplicate box, a clef...) is out of its bar, so it has no
         # duration either -- the verdict stays on the record only as "not a note", never as a value a tile, a report or a
         # chord-mate rule (`reconcile_chord_duration`) can read. Filed `refused_as_a_notehead`; decides nothing.
@@ -8424,7 +8424,7 @@ METER_CARRY_FROM_A_READ_CHANGE_ENV = "OMR_METER_CARRY_FROM_A_READ_CHANGE"
 
 
 def _read_change_at_end(found: Any) -> Optional[dict]:
-    """ROADMAP 2.477 (flag `OMR_METER_CARRY_FROM_A_READ_CHANGE`, default OFF; STAGED ADJUDICATE `_carry_meter`). A change
+    """ROADMAP 2.477 (flag `OMR_METER_CARRY_FROM_A_READ_CHANGE`, default ON; STAGED ADJUDICATE `_carry_meter`). A change
     HOLDS until the printed return, so a line whose OPENING was carried but which READ a change on its own staves is the
     source of the meter after it: the change is ink on that line. Returns the corroborated change segment in force at
     the line's end (`from_cell` > 0), or None -- never the carried opening (a carry still never chains onto a carry).
@@ -11227,7 +11227,7 @@ def adjudicate_voices(ev: Evidence) -> Ruling:
                   and e["stem_direction"] == "down"]
 
     own = _rest_own_voice_split(ev, events) if _whole_rest_own_staff_on() else None
-    # ROADMAP 2.572 (`OMR_WIND_PLAYERS_KEEP_THEIR_LINES`, OFF): on a woodwind or brass staff, a beat holding one player's note and the other
+    # ROADMAP 2.572 (`OMR_WIND_PLAYERS_KEEP_THEIR_LINES`, ON): on a woodwind or brass staff, a beat holding one player's note and the other
     # player's rest is two players -- also where the players never share a beat with opposite stems (rule 1 still decides where they do;
     # never a unison bar, 2.175's own).
     apart, apart_detail, at_rest = None, None, None

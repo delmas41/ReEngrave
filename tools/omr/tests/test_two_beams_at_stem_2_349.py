@@ -1,5 +1,5 @@
 """ROADMAP 2.349 (STAGED: GATHER `stroke_map.tip_columns` behind `OMR_STEM_TIP_COLUMNS`, ADJUDICATE `beam_strokes.two_bars_at_stem` behind
-`OMR_TWO_BEAMS_AT_STEM`; both default OFF). TWO BEAMS ARE READ FROM THE INK AT THE NOTE'S OWN STEM.
+`OMR_TWO_BEAMS_AT_STEM`; both default ON). TWO BEAMS ARE READ FROM THE INK AT THE NOTE'S OWN STEM.
 
 Controls are REAL: `fixtures/two_beams_at_stem_2_349/` holds the full-resolution erased-raster crop (600 dpi master cell map) around the tip of each
 judged control stem of the 2.318 fixture (Sean's 24 beam tiles of 2.317, Litolff p2 bar 13, and the other judged notes there) plus Brahms p0

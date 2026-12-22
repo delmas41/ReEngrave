@@ -1,4 +1,4 @@
-"""ROADMAP 2.323 r2 (`OMR_UNISON_KEPT_FOR_BOTH`, built OFF) -- a TWO-note chord in a two-voice bar is one note each.
+"""ROADMAP 2.323 r2 (`OMR_UNISON_KEPT_FOR_BOTH`, built OFF, now default ON) -- a TWO-note chord in a two-voice bar is one note each.
 
 Sean 2026-11-19, shown Brahms bassoons bar 80 (two dotted notes on one stem, two ties) and asked whether the two players take one note each
 or both play both: "One note each". His unison rule covers "a single note or a single rest" only. OUR READING (the manager's, not his words):
