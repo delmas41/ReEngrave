@@ -9,7 +9,7 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
-## 2026-12-21 -- ROADMAP 2.612 LANDED (lane-2.612, f2dded750; merge 6286472b7): a barline broken for a word is still a barline; stems beside a real barline are not a second one
+## 2026-12-21 -- ROADMAP 2.612 LANDED (lane-2.612, f2dded750; merge 797f16cd0): a barline broken for a word is still a barline; stems beside a real barline are not a second one
 
 `OMR_BARLINE_MAY_BREAK_FOR_A_WORD` and `OMR_STEMS_BESIDE_A_BARLINE_ARE_NOT_A_BARLINE` are now ON by default (deny-list: 0/false/no/off/empty disables), STAGED page-wide pass only; LEGACY never sees either. On the full-size Litolff plate exactly two barline places change (p7 system 0 x~3155 gained, p8 system 1 x~2854 dropped). Known limit: a real broken barline that bounds the system's narrowest bar is left to the old rule. Fast tier on the merged tree: 14235 passed; check 245.
 
