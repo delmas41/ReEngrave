@@ -75,15 +75,16 @@ HALF_NOTE_NO_HEAD = "half_note_box_holds_no_read_head"
 HALF_NOTE_HEAD_UNWRITTEN = "half_note_head_read_has_no_box_left"
 HALF_NOTE_SECOND = "half_note_second_left_as_it_is"
 HALF_NOTE_ACCIDENTAL_UNBOUND = "half_note_accidental_beside_it_unbound"
+HALF_NOTE_FAR_HEAD = "half_note_far_head_left_to_its_ledgers"
 
 
 @decision(
     quantity=Q.HALF_NOTE_HEAD_PLACE,
     scope=Kind.GLYPH,
-    wants=(Q.HALF_NOTE_HEADS_ALONG_STEM, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.ACCIDENTAL_OWNER),
+    wants=(Q.HALF_NOTE_HEADS_ALONG_STEM, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.ACCIDENTAL_OWNER, Q.NOTEHEAD_POSITION),
     subjects_from=Q.HALF_NOTE_HEADS_ALONG_STEM,
     reasons=(HALF_NOTE_READ, HALF_NOTE_SEEN_AGAIN, HALF_NOTE_CONTESTED, HALF_NOTE_SILENT, HALF_NOTE_NO_HEAD, HALF_NOTE_HEAD_UNWRITTEN,
-             HALF_NOTE_SECOND, HALF_NOTE_ACCIDENTAL_UNBOUND),
+             HALF_NOTE_SECOND, HALF_NOTE_ACCIDENTAL_UNBOUND, HALF_NOTE_FAR_HEAD),
     mode=Mode.ADDITIVE,
     composed_from=(Q.HALF_NOTE_HEADS_ALONG_STEM,),
 )
@@ -114,6 +115,12 @@ def adjudicate_half_note_head_place(ev: Evidence) -> Ruling:
         head_of[k] = (rr[-1].detail or {}).get("head") if rr else None
         v = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=sub)
         refused[k] = v is not None and v.outcome == Outcome.DECIDED and v.value is True
+    far = [k for k in unit if ev.verdict(Q.NOTEHEAD_POSITION, subject=row.subject if k == me else Subject.from_key(k)) is not None]
+    if far:
+        # round 6: a box the far-head reader took (`Q.NOTEHEAD_POSITION`, decided or not) is placed by its ledger lines only (page-facts): the
+        # unit is left as it is, never moved to the staff's edge from beyond it (full-size p8 Trumpet 252 and pocket p1: a ledger-unread head
+        # lost its blue)
+        return Ruling.abstain(HALF_NOTE_FAR_HEAD, far=far)
     writer = {}
     for k in unit:                                   # the unit's order: the reader's keeper comes first among a head's boxes
         j = head_of[k]

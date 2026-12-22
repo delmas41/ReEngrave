@@ -3700,6 +3700,12 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
             # not at its box's extent, tall end or centre; an end whose place was not read from ink is as before
             box_steps = (sa, sb)
             ia, ib = _ink_end_step(ev, rows[lk]), _ink_end_step(ev, rows[rk])
+            # ROADMAP 2.614 r6 (only with its switch): a half-note head whose place was read along its stem is WRITTEN at that place (`restate_pitch`);
+            # the arc is asked of the place the file holds, never of another reader's (full-size p2 Horns 67-68: G4 written, A4 asked)
+            if src_a == "half_note_head_ink":
+                ia = None
+            if src_b == "half_note_head_ink":
+                ib = None
             if ia is not None:
                 sa, src_a = ia, _hpi_end.ARC_END_INK_SOURCE
             if ib is not None:
@@ -7752,7 +7758,12 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
         else:
             why = b.get("why") or next((b[s_].get("unbound") for s_ in ("left", "right") if b[s_].get("unbound")), None) or "no_kind"
             entry.update(status=PB.ABSTAINED, why=why)
-            if (why == "step_between" or (why == "step_unread" and b.get("relation_source") == "head_place_guessed")) and b.get("start") and b.get("stop"):
+            half_note_conflict = why in ("step_conflict", "step_unread") and "half_note_head_ink" in (b.get("start_step_source"), b.get("stop_step_source"))
+            if (why == "step_between" or half_note_conflict
+                    or (why == "step_unread" and b.get("relation_source") == "head_place_guessed")) and b.get("start") and b.get("stop"):
+                # ROADMAP 2.614 r6 (only with `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, whose places are the `half_note_head_ink` source): an end's
+                # place read along its stem, but the boxes or a tall end's readings do not agree with it -- the kind is unread and the arc is drawn
+                # and marked, never dropped (full-size p8 Horn 251-252: the dashed arc was lost; p2 Horns 67-68: the arc left unmarked)
                 # ROADMAP 2.593 r5: an end whose place is GUESSED and whose candidates do not all give one kind -- the same: the kind is unread and the
                 # notes are marked (`arc: tie or slur unread`), never a tie broken or a slur written from a first guess
                 # ROADMAP 2.305 r2: both ends name two heads, and their positions do not tell tie from slur: the arc is this ink's and its KIND is unread. Its

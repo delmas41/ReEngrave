@@ -161,6 +161,25 @@ def test_adjudicate_leaves_a_head_with_an_unbound_accidental_beside_it():
     assert run(Outcome.DECIDED).outcome == Outcome.DECIDED
 
 
+def test_adjudicate_leaves_a_far_heads_unit_to_its_ledgers():
+    """full-size p8 Trumpet 252 (the reader's own rows): the far-head reader took the upper box (its ledger count unread): the unit is left
+    as it is, never moved to the staff's edge; the control: with no far-head verdict the same unit is read"""
+    unit = ["glyph/8/0/5/5/2", "glyph/8/0/5/5/4"]
+    heads = [dict(step=-1, side="R", x=2239.5, y=1805.8, margin=0.246, contested=[]),
+             dict(step=6, side="R", x=2234.5, y=1909.7, margin=0.101, contested=[])]
+    def run(far):
+        log = Log()
+        for j, k in enumerate(unit):
+            log.observe(Subject.from_key(k), Q.HALF_NOTE_HEADS_ALONG_STEM, heads[j]["step"], reader="geometry", frame="page", unit=list(unit),
+                        staff=5, heads=heads, head=j, keeper=k, why=None, merged=[], refused=[])
+        if far:
+            log.record(Verdict(id=log._next_id("vrd"), subject=Subject.from_key(unit[0]), quantity=Q.NOTEHEAD_POSITION, outcome=Outcome.ABSTAINED,
+                               value=None, decider="test", reason="test", considered=(), basis=()))
+        return [adjudicate_one(log, REGISTRY[Q.HALF_NOTE_HEAD_PLACE], Subject.from_key(k)) for k in unit]
+    assert all(v.outcome == Outcome.ABSTAINED and v.reason == P.HALF_NOTE_FAR_HEAD for v in run(True))
+    assert all(v.outcome == Outcome.DECIDED for v in run(False))
+
+
 def test_switch_is_off_unless_set(monkeypatch):
     monkeypatch.delenv(H.ENV, raising=False)
     assert not H.enabled()

@@ -277,7 +277,7 @@ A sharp, flat or natural in front of a head.
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`
 - **decided by** (ADJUDICATE): `adjudicate_accidental_is_not_an_accidental` -> `accidental_is_not_an_accidental`; `adjudicate_accidental_owner` -> `accidental_owner`
 - **read by GATHER** (1): `not_a_note_first.py:box_shapes`
-- **read by ADJUDICATE** (5): `adjudicators/ownership.py:_accidental_state`, `adjudicators/ownership.py:_column_signs`, `adjudicators/ownership.py:_printed_alteration`, `adjudicators/stroke_owner.py:_acc_on_rest_vetoes`, `adjudicators/unboxed_rest.py:_cover_left`
+- **read by ADJUDICATE** (6): `adjudicators/ownership.py:_accidental_state`, `adjudicators/ownership.py:_column_signs`, `adjudicators/ownership.py:_printed_alteration`, `adjudicators/position.py:adjudicate_half_note_head_place`, `adjudicators/stroke_owner.py:_acc_on_rest_vetoes`, `adjudicators/unboxed_rest.py:_cover_left`
 - **read by EVALUATE** (3): `consequences.py:_sounding_of`, `consequences.py:apply_printed_accidental`, `rule apply_printed_accidental`
 - **read by EXPORT** (2): `export.py:_accidental_census`, `export.py:_has_printed_accidental`
 - **written** (declared): `<accidental>` and the sounding `<alter>`, READ or GUESSED.
@@ -626,8 +626,8 @@ Which edition and movement this is; scanned or engraved.
 ### `accidental_owner` (Q.ACCIDENTAL_OWNER) -- LIVE
 
 - `accidental_owner` decided by: ADJUDICATE `adjudicators/ownership.py:adjudicate_accidental_owner`
-- `accidental_owner` declared in `wants` (not a read): `adjudicate_arc_kind`, `adjudicate_page_arc_binding`
-- `accidental_owner` read by ADJUDICATE: `adjudicators/ownership.py:_accidental_state`, `adjudicators/ownership.py:_printed_alteration`
+- `accidental_owner` declared in `wants` (not a read): `adjudicate_arc_kind`, `adjudicate_half_note_head_place`, `adjudicate_page_arc_binding`
+- `accidental_owner` read by ADJUDICATE: `adjudicators/ownership.py:_accidental_state`, `adjudicators/ownership.py:_printed_alteration`, `adjudicators/position.py:adjudicate_half_note_head_place`
 - `accidental_owner` read by EVALUATE: `consequences.py:_sounding_of`, `consequences.py:apply_printed_accidental`, `rule apply_printed_accidental`
 - `accidental_owner` read by EXPORT: `export.py:_accidental_census`, `export.py:_has_printed_accidental`
 - `accidental_owner` belongs to: `--mark accidental`
@@ -1168,6 +1168,7 @@ Which edition and movement this is; scanned or engraved.
 - `half_note_head_place` read by ADJUDICATE: `adjudicators/ownership.py:_head_step`
 - `half_note_head_place` read by EVALUATE: `consequences.py:restate_pitch`
 - `half_note_head_place` read by EXPORT: `export.py:_half_note_heads_seen_again`
+- `half_note_head_place` read only OFF by default: `export.py:_pair_arcs`
 - `half_note_head_place` belongs to: `--mark notehead`
 
 ### `half_note_heads_along_stem` (Q.HALF_NOTE_HEADS_ALONG_STEM) -- LIVE
@@ -1561,8 +1562,8 @@ Which edition and movement this is; scanned or engraved.
 ### `notehead_position` (Q.NOTEHEAD_POSITION) -- LIVE
 
 - `notehead_position` decided by: ADJUDICATE `adjudicators/position.py:adjudicate_notehead_position`
-- `notehead_position` declared in `wants` (not a read): `adjudicate_arc_kind`, `adjudicate_page_arc_binding`
-- `notehead_position` read by ADJUDICATE: `adjudicators/ownership.py:_head_step`
+- `notehead_position` declared in `wants` (not a read): `adjudicate_arc_kind`, `adjudicate_half_note_head_place`, `adjudicate_page_arc_binding`
+- `notehead_position` read by ADJUDICATE: `adjudicators/ownership.py:_head_step`, `adjudicators/position.py:adjudicate_half_note_head_place`
 - `notehead_position` read by EVALUATE: `consequences.py:restate_pitch`
 - `notehead_position` read by EXPORT: `export.py:_fold_far_positions`, `export.py:_kept_heads_seen_again.step_of`, `export.py:_step_of`, `export.py:_tie_end_unsure`
 - `notehead_position` belongs to: `--mark notehead`
