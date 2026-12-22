@@ -2298,6 +2298,16 @@ def gather_head_place_second_look(log: Log, cells: Sequence[Any], local: Dict[in
         log.observe(g, Q.HEAD_PLACE_SECOND_LOOK, [int(v) for v in f["candidates"]], reader=READERS.GEOMETRY, frame=FRAME_PAGE,
                     line_entry=f.get("line_entry"), page_heads=f.get("page_heads"), silent=f.get("silent"),
                     line_thickness_px=th, staff_space_px=round(sp, 3), **extra)
+    # ROADMAP 2.610 r2 (same switch): where the page's own hollow-head picture fits on EVERY head's ink at its box's step or a
+    # neighbour -- the witness of "one head boxed twice" read at ADJUDICATE (`notehead_precision._one_head_by_the_pages_own_pictures`)
+    if pages_own is not None and pages_own.get("taught"):
+        ph = _hps.page_picture_heads(ink, [h[:4] for h in heads], th, sp, pages_own, facts)
+        for key, _bb, _sy, _d, g in heads:
+            f = ph.get(key)
+            if f is None:
+                continue
+            log.observe(g, Q.HOLLOW_HEAD_PICTURE_FINDS, f["finds"], reader=READERS.GEOMETRY, frame=FRAME_PAGE,
+                        writes=f["writes"], staff_space_px=round(float(pages_own.get("sp") or sp), 3))
 
 
 def _ink_box_disagree(log: Log, g: Any, step: int) -> Dict[str, Any]:

@@ -552,6 +552,120 @@ def page_facts(ink: np.ndarray, heads: Sequence[Tuple[str, Sequence[float], Opti
     return out
 
 
+# ---------------------------------------------------------------- 2.610 r2: one head boxed twice is written once
+# THE RULE (ours, from Sean's 2.204 tiles, page-facts 2026-10-26: "a second puts heads on BOTH sides of it"): two hollow heads a step
+# apart never stand stacked on one side of a stem, so two boxes this page's own half-note pictures place on ONE and the same head -- the
+# same picture at the same step, found on the same ink -- are one head and one note; and a box whose every fit is a head another box
+# already holds as its own (a box drawn between the two heads of a third) holds no head of its own. NEVER a second (its heads stand on
+# both sides of the stem: two finds a head apart across); never a third (two finds two steps apart, each box holding its own ring);
+# never where a box's own ink is not mostly inside the shared find; never a black head (no find is kept where the ink is as thick as the
+# page's black heads); never where the pictures are silent or the head that stays is not written at the find's step (nothing changes).
+# The step and the "same head" are read from the INK (the picture's fit on the page's own ink, at the lines at the head's x); the boxes
+# only say where to look (the steps tried are the box's own step and its neighbours) and which box carries the one note.
+# CAUSE (round 1 + this round's look at the record): every older "one head" decision reads the boxes -- 2.30 (box overlap + centres),
+# 2.42 (`Q.STACKED_HEAD_FIT`, a box-template ink fit that counted THREE heads in E4/F4/G4 boxes over a third), 2.232/2.441 (box
+# centres 0.75 sp or more apart are two heads -- a half note boxed as two halves puts its centres 0.7-1.05 sp apart), and 2.73's line
+# cut, which needs both half-holes; the page claim (`page_heads.file_one_claims`) files one claim per box.
+SAME_FIND_SP = 0.15
+ONE_HEAD_PICTURES_REASON = "one_head_by_the_pages_own_pictures"
+
+
+def picture_heads(ink: np.ndarray, taught: Optional[Dict[str, Any]], head: Dict[str, Any], lines: Sequence[float],
+                  steps: Sequence[int], sp: float) -> List[List[float]]:
+    """GATHER, pure: where the page's own hollow-head picture fits at one of `steps` on THIS head's ink -- [[step, find x, find y,
+    likeness, share of this head's own ink inside the find, its own ink pixels inside], ...]; a find on ink as thick as the page's black
+    heads is left out (never a black head). Decides nothing."""
+    from . import page_own_hollow_heads as POH
+    if not taught or not taught.get("pictures") or taught.get("thick_cut") is None:
+        return []
+    own = head.get("ink_yx")
+    if own is None or len(own[0]) == 0:
+        return []
+    cs = sorted({int(s) for s in steps if STAFF_STEPS[0] <= int(s) <= STAFF_STEPS[1]})
+    inkb = np.asarray(ink).astype(bool)
+    out: List[List[float]] = []
+    for c, (s, fx, fy) in sorted(picture_finds(ink, taught, head, lines, cs, sp).items()):
+        if s < POH.ACCEPT or POH.thickest_ink(inkb, fx, fy, sp) >= float(taught["thick_cut"]):
+            continue
+        share = _share_inside(own, fx, fy, sp)
+        out.append([int(c), round(fx, 2), round(fy, 2), round(float(s), 4), round(share, 3), int(round(share * len(own[0])))])
+    return out
+
+
+def page_picture_heads(ink: np.ndarray, heads: Sequence[Tuple[str, Sequence[float], Optional[float], Dict[str, Any]]], th: int,
+                       sp: float, pages_own: Dict[str, Any], facts: Dict[str, Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+    """GATHER, pure: for every head of ONE page, the page's own hollow-head picture finds at its box's step and both neighbours (and
+    at its carried steps), and `writes` -- the step the head will be written at where that is already known (the first look's plain
+    step, or the step the pictures name at a two-step head), else None. {key: {"finds": [...], "writes": step|None}}; heads with no
+    find are left out."""
+    taught = pages_own.get("taught")
+    psp = float(pages_own.get("sp") or sp)
+    out: Dict[str, Dict[str, Any]] = {}
+    if not taught:
+        return out
+    for key, bb, sy, d in heads:
+        cx, cy = (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2
+        L = page_lines_at(ink, cx, sy if sy is not None else cy, sp)
+        if L is None:
+            continue
+        L = [float(v) for v in L]
+        h = own_outline(ink, bb, L, th, with_ink=True)
+        if h is None:
+            continue
+        half = (L[4] - L[0]) / 8.0
+        s0 = int(round((cy - L[0]) / half))            # the box only says where to look
+        steps = {s0 - 1, s0, s0 + 1} | set(candidates_of(d) or ())
+        finds = picture_heads(ink, taught, h, L, sorted(steps), psp)
+        if not finds:
+            continue
+        writes = plain_step_of(d)
+        if writes is None and facts.get(key):
+            f = facts[key]
+            writes = chosen_by(f, f.get("candidates") or [])[0]      # the step the second look writes first, where it chooses
+        out[key] = {"finds": finds, "writes": None if writes is None else int(writes)}
+    return out
+
+
+def _same_find(f: Sequence[float], g: Sequence[float], sp: float) -> bool:
+    return int(f[0]) == int(g[0]) and abs(f[1] - g[1]) <= SAME_FIND_SP * sp and abs(f[2] - g[2]) <= SAME_FIND_SP * sp
+
+
+def one_head(me: str, rows: Dict[str, Dict[str, Any]], sp: float) -> Optional[Dict[str, Any]]:
+    """ADJUDICATE, pure: `rows` {subject key: {"finds", "writes"}} for the heads of one cell (this one's included). Returns
+    {"refuse": True, "kind": "same_head"|"between_heads", "with": [keys]} where this box is not the head's one note,
+    {"refuse": False, "kind": "same_head", "with": [keys]} where this box is the one note of a head boxed more than once, None otherwise."""
+    mine = (rows.get(me) or {}).get("finds") or []
+    if not mine or not sp:
+        return None
+    others = {k: v for k, v in rows.items() if k != me and (v.get("finds") or [])}
+    if len(mine) == 1:
+        f = mine[0]
+        if f[4] < OWN_INK_SHARE:
+            return None
+        twins = [k for k, v in others.items() if len(v["finds"]) == 1 and v["finds"][0][4] >= OWN_INK_SHARE
+                 and _same_find(f, v["finds"][0], sp)]
+        if not twins:
+            return None
+        group = sorted([me] + twins)
+        at = int(f[0])
+        writing = [k for k in group if rows[k].get("writes") == at]
+        if not writing:
+            return None             # the head that would stay is not written at the find's step: nothing changes
+        keeper = sorted(writing, key=lambda k: (-int(rows[k]["finds"][0][5]), k))[0]
+        return {"refuse": me != keeper, "kind": "same_head", "with": [k for k in group if k != me], "keeper": keeper, "step": at}
+    # a box between heads: every fit is a head another box holds as its own, and its own ink lies in them
+    held = []
+    for f in mine:
+        hit = [k for k, v in others.items() if len(v["finds"]) == 1 and v["finds"][0][4] >= OWN_INK_SHARE
+               and _same_find(f, v["finds"][0], sp)]
+        if not hit:
+            return None
+        held.append(hit[0])
+    if len(set(held)) != len(mine) or sum(f[4] for f in mine) < OWN_INK_SHARE:
+        return None
+    return {"refuse": True, "kind": "between_heads", "with": sorted(set(held))}
+
+
 def facts_of(rows: Sequence[Any]) -> Optional[Dict[str, Any]]:
     """ADJUDICATE: the second look's facts from the head's `Q.HEAD_PLACE_SECOND_LOOK` row (value = the candidates looked at)"""
     if not rows:

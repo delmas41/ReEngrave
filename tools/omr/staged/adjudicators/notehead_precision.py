@@ -2274,6 +2274,47 @@ def _two_heads_a_step_apart(a, b, spacing: float) -> bool:
     return _box_centres_a_step_apart(a, b, spacing)
 
 
+def _one_head_by_the_pages_own_pictures(ev: Evidence, detail: Dict[str, Any]) -> Optional[Ruling]:
+    """ROADMAP 2.610 r2 (`OMR_BOXED_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, OFF): one hollow head boxed twice is written once; a box between
+    the two heads of a third holds no head of its own. Read from GATHER's `Q.HOLLOW_HEAD_PICTURE_FINDS` (where this page's own
+    hollow-head picture fits on each head's ink) -- the rule and its nevers are `head_place_second.one_head`'s. The box this keeps as
+    the head's one note is marked (`detail["one_head_keeper"]`) so the older box-pair rules do not then refuse it in favour of the
+    box this refused."""
+    from .. import head_place_second as _hps
+    if not _hps.pages_own_enabled():
+        return None
+    cell = ev.subject.at(Kind.CELL)
+    if cell is None:
+        return None
+    rows: Dict[str, Dict[str, Any]] = {}
+    used = []
+    sp = None
+    for r in ev.rows(Q.HOLLOW_HEAD_PICTURE_FINDS, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        k = r.subject.to_key()
+        rows[k] = {"finds": [list(f) for f in (r.value or [])], "writes": (r.detail or {}).get("writes")}
+        used.append(r.id)
+        if r.subject == ev.subject:
+            sp = (r.detail or {}).get("staff_space_px")
+    me = ev.subject.to_key()
+    if me not in rows or sp is None:
+        return None
+    got = _hps.one_head(me, rows, float(sp))
+    if got is None:
+        return None
+    detail["one_head_by_pictures"] = got
+    if not got["refuse"]:
+        detail["one_head_keeper"] = True
+        return None
+    # the box that writes the head (`judged.TWIN_REFUSALS` reads it): the keeper of a head boxed twice; for a box between heads, the
+    # nearest of the heads it lies between
+    boxes = _cell_notehead_boxes(ev, cell)
+    by_key = {s.to_key(): r for s, r in boxes.items()}
+    dup = got.get("keeper") or (got.get("with") or [None])[0]
+    if dup in by_key:
+        detail["duplicate_of"] = by_key[dup].id
+    return Ruling(value=True, reason=_hps.ONE_HEAD_PICTURES_REASON, used=tuple(used), detail=detail)
+
+
 def _stacked_head_duplicate_refusal(ev: Evidence, this_row,
                                     detail: Dict[str, Any]
                                     ) -> Optional[Ruling]:
@@ -3938,6 +3979,8 @@ def _taller_than_one_head(ev: Evidence, box_row, spacing: float, detail: Dict[st
                   Q.HEAD_INK,
                   # ROADMAP 2.604: the printed rungs counted from the ink at a stem-end head's x -- `_stem_end_ledger_ink_kept`.
                   Q.STEM_END_HEAD_LEDGER_INK,
+                  # ROADMAP 2.610 r2 (OFF): the page's own hollow-head picture finds -- `_one_head_by_the_pages_own_pictures`.
+                  Q.HOLLOW_HEAD_PICTURE_FINDS,
                   # ROADMAP 2.383 r2 (flag `OMR_INK_GATE_MORE_DECIDERS`): the head asks the READ dynamic boxes' ink -- `ink_owner.dynamic_ink_claims`.
                   Q.PAGE_MARK),
     scope=Kind.GLYPH,
@@ -3952,7 +3995,7 @@ def _taller_than_one_head(ev: Evidence, box_row, spacing: float, detail: Dict[st
           Q.BEAM_STROKE, Q.BEAM_STROKE_INK, Q.LETTER_LOOK_COVER, Q.REST,
           Q.UNBOXED_REST_SHAPE, Q.HEAD_OVAL, Q.ARC_BOX, Q.CLAIMED_AREA,
           Q.METER_TEMPLATE, Q.METER_OCR, Q.METER_TEMPLATE_AT_BAR, Q.METER_OCR_AT_BAR,
-          Q.CLEF, Q.SLOT_INDEX, Q.PART_KEY, Q.MARGIN_LABEL, Q.STROKE_OWNER, Q.GLYPH_STROKES, Q.HEAD_INK, Q.PAGE_MARK, Q.STEM_END_HEAD_LEDGER_INK,
+          Q.CLEF, Q.SLOT_INDEX, Q.PART_KEY, Q.MARGIN_LABEL, Q.STROKE_OWNER, Q.GLYPH_STROKES, Q.HEAD_INK, Q.PAGE_MARK, Q.STEM_END_HEAD_LEDGER_INK, Q.HOLLOW_HEAD_PICTURE_FINDS,
           # ROADMAP 2.372 rule 2 (flag `OMR_ONE_HEAD_SIZE`): the box's own strokes and the measured edition -- `_taller_than_one_head`.
           Q.STROKE, Q.DOCUMENT_IDENTITY),
     subjects_from=Q.NOTEHEAD_CLASS,
@@ -3965,6 +4008,7 @@ def _taller_than_one_head(ev: Evidence, box_row, spacing: float, detail: Dict[st
                                      NOTEHEAD_SAME_SIDE_REASON,
                                      STACKED_HEAD_REASON,
                                      HEAD_CUT_REASON,
+                                     "one_head_by_the_pages_own_pictures",   # ROADMAP 2.610 r2 (OFF)
                                      "belongs_to_a_nearer_staff",
                                      "is_a_meter_digit",
                                      "notehead_in_a_key_signature_slot",
@@ -4396,6 +4440,11 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
     # ink boxed as pieces, and the pair-wise and slot-wise keep choices below
     # compare ink in windows of the pieces' own sizes -- the partial box wins
     # them. One decision per head, from the ink's own mirror hole, first.
+    # ROADMAP 2.610 r2 (OFF): one hollow head boxed twice, read by the page's own hollow-head pictures on the ink, before the box rules
+    one = _one_head_by_the_pages_own_pictures(ev, detail)
+    if one is not None:
+        return one
+    keeps_one_head = bool(detail.get("one_head_keeper"))
     cut_piece = _head_cut_piece_refusal(ev, box_row, spacing, detail)
     if cut_piece is not None:
         return cut_piece
@@ -4404,7 +4453,7 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
     # this one already settled (Brahms 317803 pdf 0: both boxes of a cut head
     # were refused, one by each rule, and the head was lost)
     keeps_a_cut_head = "head_cut_signal" in detail
-    dup = (None if keeps_a_cut_head
+    dup = (None if keeps_a_cut_head or keeps_one_head
            else _notehead_duplicate_box_refusal(ev, box_row, spacing, detail))
     if dup is not None:
         return dup
@@ -4422,7 +4471,7 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
     hole_head = isinstance(_tall, dict) and ("split_from" in _tall or "covers_hole_of" in _tall)
     if hole_head:
         detail["tall_split"] = _tall
-    stacked = (None if keeps_a_cut_head or hole_head
+    stacked = (None if keeps_a_cut_head or hole_head or keeps_one_head
                else _stacked_head_duplicate_refusal(ev, box_row, detail))
     if stacked is not None:
         return stacked

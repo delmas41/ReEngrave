@@ -412,6 +412,12 @@ class Q(_Vocab):
     #: the page-wide pass after every head of the page has its ink place (`gather.gather_head_place_second_look`); read only by
     #: `consequences._stacked_upper_verdict` (which carried step is written first). Decides nothing.
     HEAD_PLACE_SECOND_LOOK = "head_place_second_look"
+    #: ROADMAP 2.610 r2 (flag `OMR_BOXED_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, OFF; filed only with it ON): where this page's own hollow-head
+    #: picture (2.603) fits on the head's ink at its box's step or a neighbour -- value: [[step, find x, find y, likeness, share of the
+    #: head's own ink inside the find, own ink px inside], ...]; detail `writes`: the step the head is written at where already known.
+    #: Filed by `gather.gather_head_place_second_look`; read only by `notehead_precision._one_head_by_the_pages_own_pictures` (one head
+    #: boxed twice is written once). Decides nothing.
+    HOLLOW_HEAD_PICTURE_FINDS = "hollow_head_picture_finds"
     #: ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, ON since 2026-12-21; filed only with it ON): at a head the stem-end reader found
     #: beyond its staff, the PRINTED ledger rungs between the staff's outer line and the head, counted outward from the ink at the head's own
     #: x (`stem_end_ledger_ink.read`), the lines and the space measured locally. value: rungs printed (int); detail: rungs the ink distance
@@ -2654,6 +2660,7 @@ CLAIMS: "dict[str, str]" = {
     "NOTEHEAD_STAFF_POSITION": CLAIM.MEASUREMENT,
     "NOTEHEAD_STAFF_POSITION_INK": CLAIM.MEASUREMENT,
     "HEAD_PLACE_SECOND_LOOK": CLAIM.MEASUREMENT,
+    "HOLLOW_HEAD_PICTURE_FINDS": CLAIM.MEASUREMENT,
     "STEM_END_HEAD_LEDGER_INK": CLAIM.MEASUREMENT,
     #: ROADMAP 2.56: a position COUNTED OFF PRINTED LEDGERS -- the ledgers
     #: found, kept or refused, and the line-or-space call are all
