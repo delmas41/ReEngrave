@@ -3168,6 +3168,8 @@ def _with_head_ink_guess(ruling: Ruling) -> Ruling:
     if not isinstance(v, dict) or not head_ink_consumer_enabled() or v.get("is_rest"):
         return ruling
     d = ruling.detail or {}
+    if (d.get(HEAD_INK_GUESS_KEY) or {}).get("rule") == FLAG_INK_RULE:
+        return ruling         # ROADMAP 2.615: the flag read from its own ink is already written GUESSED (blue); `head_ink_not_one_head` marks nothing and must not take its place (pocket Litolff p4 4/1/3/12/5)
     hi, hf = d.get("head_ink"), d.get("head_fill_first") or {}
     written, dots = float(v.get("written") or 0.0), int(v.get("dots") or 0)
     head_w = written / (2.0 - 0.5 ** dots) if written else None

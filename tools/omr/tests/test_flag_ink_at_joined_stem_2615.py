@@ -128,6 +128,31 @@ class EachCutCanFail(unittest.TestCase):
             self.assertTrue(_read("quarter_ink_left_brahms_p1_flute_b11")["read"])
 
 
+class TheBlueGuessIsNotDisplaced(unittest.TestCase):
+    """Pocket Litolff p4 4/1/3/12/5 (real): the head's ink reads `not_one_head` (too tall: a chord's two heads), a guess that marks nothing. With the switch ON the
+    first ON run wrote this eighth UNMARKED because `_with_head_ink_guess` put that guess in the flag-ink guess's place (round 4, item 5)."""
+
+    def _ruling(self):
+        from tools.omr.staged.adjudicate import Ruling
+        chosen = {"beats": 0.5, "written": 0.5, "dots": 0, "beam_levels": 1}
+        mine = {"rule": R.FLAG_INK_RULE, "chosen": chosen, "marks_blue": True, "files_under": "duration", "candidates": [dict(chosen, support=2.0)]}
+        hi = {"value": None, "why": "not_one_head", "row": "abs:064681", "margin": None, "slit": 0.0, "extent_sp": [1.46, 1.841], "not_one_head": "too_tall"}
+        return Ruling(value=dict(chosen), reason=R.FLAG_INK_RULE, used=(), detail={"head_ink": hi, "head_fill_first": {}, R.HEAD_INK_GUESS_KEY: mine})
+
+    def test_the_flag_ink_guess_stays_blue(self):
+        got = R._with_head_ink_guess(self._ruling())
+        self.assertEqual(got.detail[R.HEAD_INK_GUESS_KEY]["rule"], R.FLAG_INK_RULE)
+        self.assertTrue(got.detail[R.HEAD_INK_GUESS_KEY]["marks_blue"])
+
+    def test_the_check_can_fail(self):
+        """Without the guard the not-one-head guess (marks nothing) takes the key: build the same ruling WITHOUT the flag-ink guess and it does."""
+        r = self._ruling()
+        d = {k: v for k, v in r.detail.items() if k != R.HEAD_INK_GUESS_KEY}
+        import dataclasses
+        got = R._with_head_ink_guess(dataclasses.replace(r, detail=d))
+        self.assertFalse(got.detail[R.HEAD_INK_GUESS_KEY]["marks_blue"])
+
+
 class TheSwitchIsOffByDefault(unittest.TestCase):
     def test_off_unless_asked(self):
         with mock.patch.dict("os.environ", {}, clear=False):
