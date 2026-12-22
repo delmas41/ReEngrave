@@ -1769,8 +1769,8 @@
      997.0
     ]
    },
-   "events": "Cb3+Cb4/2~",
-   "marks": "",
+   "events": "Cb3~+Cb4/2",
+   "marks": "slur-start@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1785,9 +1785,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
-    "sheets": "batch-02 f8b64ba6d",
+    "sheets": "2593 tile out/print/2593-r13/litolff4_bassoon_88_89_for_sean.png (origin/lane-2.593)",
     "n": 42,
-    "said": "41-43 good"
+    "said": "Seen on the same tile as tile 43 (Sean: \"Cb\" for bar 89 lower note); bar 88 itself was answered \"41-43 good\" (batch-02 f8b64ba6d)"
    }
   },
   {
@@ -1804,8 +1804,8 @@
      1003.0
     ]
    },
-   "events": "C3+D4/2",
-   "marks": "",
+   "events": "Cb3+D4/2",
+   "marks": "slur-stop@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -1820,9 +1820,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
-    "sheets": "batch-02 f8b64ba6d",
+    "sheets": "2593 tile out/print/2593-r13/litolff4_bassoon_88_89_for_sean.png (origin/lane-2.593)",
     "n": 43,
-    "said": "41-43 good"
+    "said": "Asked on one tile (lane 2.593 r13, 2026-12-18, Bassoon staff from clef and key through bar 89, a box on each tied lower note): \"Is the tied lower note in bar 89 a C-flat -- C-flat or C natural?\" Sean: \"Cb\""
    }
   },
   {
@@ -2504,9 +2504,9 @@
      1151.6
     ]
    },
-   "events": "G4~+E5/2",
-   "marks": "ff@0 slur-start@0",
-   "note": "E5 to bar 95's D5 is a slur (his tile 64), the G4 tied",
+   "events": "G4+D5/2~",
+   "marks": "ff@0",
+   "note": null,
    "kinds_complete": [
     "notes",
     "rests",
@@ -2522,7 +2522,7 @@
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
     "sheets": "batch-02 f8b64ba6d",
     "n": 63,
-    "said": "61-63 good"
+    "said": "61-63 good. Then, 2026-12-19, asked by the manager session (shown the tile with its clef, no key) 'is Horn 94 on the second line from the top (D)?': \"The horn note is a D\""
    }
   },
   {
@@ -2540,8 +2540,8 @@
     ]
    },
    "events": "G4+D5/4 G3+G4/4",
-   "marks": "slur-stop@0",
-   "note": "slur from bar 94's E5 into the D5",
+   "marks": "",
+   "note": null,
    "kinds_complete": [
     "notes",
     "rests",
@@ -3975,7 +3975,7 @@
     ]
    },
    "events": "Eb4/4 F4/4",
-   "marks": "slur-stop@1",
+   "marks": "slur-through@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -4010,7 +4010,7 @@
     ]
    },
    "events": "Gb4/4 F4/4",
-   "marks": "slur-start@0",
+   "marks": "slur-through@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -9749,7 +9749,7 @@
      3261.0
     ]
    },
-   "events": "F5/8 D5/8 Bb4/8 G4/8",
+   "events": "F5/8 Eb5/8 Bb4/8 G4/8",
    "marks": "slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5",
    "note": null,
    "kinds_complete": [
@@ -10274,7 +10274,7 @@
      3394.0
     ]
    },
-   "events": "F5/8 D5/8 Bb4/8 G4/8",
+   "events": "F5/8 Eb5/8 Bb4/8 G4/8",
    "marks": "slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5",
    "note": null,
    "kinds_complete": [
@@ -10292,7 +10292,7 @@
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
     "sheets": "batch-07 dcc911f67",
     "n": 252,
-    "said": "Same with 252."
+    "said": "Same with 252. Then, 2026-12-19, shown the bar enlarged with its clef and key and asked by the manager session 'In Violin bar 106, is the boxed note E-flat (top space) or D (the line below)?': \"Eb\""
    }
   },
   {
@@ -10799,7 +10799,7 @@
      3527.0
     ]
    },
-   "events": "F4/8 D4/8 Bb3/8 G3/8",
+   "events": "F4/8 Eb4/8 Bb3/8 G3/8",
    "marks": "slur-start@0 slur-stop@0.5 staccato@1 staccato@1.5",
    "note": null,
    "kinds_complete": [

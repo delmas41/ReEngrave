@@ -23,6 +23,7 @@ from ..adjudicate import Checkable, Evidence, Mode, Ruling, Term, decision, tall
 from .. import record as R
 from .. import one_ink as _one_ink
 from .. import arc_claim as _arc_claim
+from .. import arc_open_end as _AOE
 from .. import hairpin_bind as _hairpin_bind
 from .. import accidental_shape as _acc_shape
 from .. import accidental_family as _acc_family
@@ -7249,6 +7250,71 @@ def _seen_by(binder: Any, ctx: Dict[str, Any]) -> Any:
     return f
 
 
+def _open_ends_after_all(ev: Evidence, page: Any, ctx: Dict[int, Dict[str, Any]], used: List[str]) -> None:
+    """ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default ON (landed 2026-12-22); the rule is `arc_open_end`'s): AFTER every run of the page is bound and the chord's own ties
+    are asked (`_chord_note_own_ties`), a run still left with an OPEN end (`unbound`, never the system's edge) is bound again with the same binder, its open ends
+    read from the arc's own line: its tip on one note's ink (head, stem, beam); else the note its tip has only just passed (round 4, GUESSED); else the first ink
+    its curve carried on meets, if one note's (no reach chooses between two notes; ink two heads share names neither). A TIE IS NOT THIS READER'S (round 4): a
+    run witnessed by a box read as a tie, or that re-binds to one pitch on neighbouring notes, is left as the binder left it. The
+    re-bound run is written only where `_page_binding` (unchanged) reads its kind on the two notes it now binds; otherwise it stays as it was (`open_end_tried`).
+    An end bound only by the carried curve is written GUESSED (blue), carrying its candidates. A run any earlier rule wrote is never asked."""
+    from .. import page_arc_bind as PB
+    taken = {(c["entry"].get("start"), c["entry"].get("stop")) for c in ctx.values() if c.get("entry") and c["entry"].get("status") == PB.WRITTEN}
+    for i, c in ctx.items():
+        e = c.get("entry")
+        if e is None or c.get("binder") is None or e.get("status") != PB.ABSTAINED:
+            continue
+        if not any(((e.get(s_) or {}).get("unbound") and not (e.get(s_) or {}).get("edge")) for s_ in ("left", "right")):
+            continue
+        if e.get("kind_unread") or e.get("kind") == "tie" or _witnesses_a_tie(ev, e):
+            # round 4: A TIE IS NOT THIS READER'S. A run one of whose witnessing boxes is a tie (`_witnesses_a_tie`: the detector's class, filed at
+            # GATHER), or whose kind is already the binder's, is left exactly as the binder left it (Breitkopf p1 Viola 17,
+            # Flute 12: round 2 re-bound a tie's run to another head and EXPORT wrote it as a slur in place of the detector's tie)
+            e["open_end_tried"] = {"refused": "a_tie_is_not_this_readers"}
+            continue
+        d, r = c["d"], c["row"]
+        wit = _open_end_witness(ev, page, r.detail or {}, c.get("run") or d, float(d.get("space_page_px") or (c.get("run") or {}).get("space_page_px") or 0.0))
+        if not wit:
+            continue
+        orig = c["binder"]
+
+        def filled(heads_, sp_, usable_, end_pitch_, alt_, d_, unread_=None, _o=orig, _w=wit):
+            return _o(heads_, sp_, usable_, end_pitch_, alt_, dict(d_, open_ends=_w), unread_)
+        b = _page_binding(ev, None, page_run=(d, c["home"], "page_arc/%s" % r.id, r.id,
+                                              lambda heads_, sp_, usable_, end_pitch_, alt_, unread_=None, _b=filled, _d=d: _b(heads_, sp_, usable_, end_pitch_, alt_, _d, unread_)))
+        if not b:
+            continue
+        got = {s_: (b.get(s_) or {}).get("open_end") for s_ in ("left", "right") if (b.get(s_) or {}).get("open_end")}
+        if not got:
+            ref = {s_: (b.get(s_) or {}).get("open_end_refused") for s_ in ("left", "right") if (b.get(s_) or {}).get("open_end_refused")}
+            if ref:
+                e["open_end_tried"] = {"refused": ref}
+            continue
+        if b.get("kind") == "tie":
+            # round 4: the re-bound run's two notes are one pitch and neighbours -- a tie, and a tie is not this reader's: left as the binder left it
+            e["open_end_tried"] = {"bound": got, "kind": "tie", "refused": "a_tie_is_not_this_readers", "start": b.get("start"), "stop": b.get("stop")}
+            continue
+        if not (b.get("kind") in ("tie", "slur") and b.get("start") and b.get("stop") and b["start"] != b["stop"]) or (b["start"], b["stop"]) in taken:
+            e["open_end_tried"] = {"bound": got, "kind": b.get("kind"), "why": b.get("why"), "start": b.get("start"), "stop": b.get("stop")}
+            continue
+        was = e.get("why")
+        for k in ("rule", "relation", "closest", "why", "unbound", "kind_unread", "kind_evidence", "guessed_end", "local_positions"):
+            e.pop(k, None)
+        e.update(status=PB.WRITTEN, kind=b["kind"], start=b["start"], stop=b["stop"], relation=b.get("relation"), crosses_barline=b.get("crosses_barline"),
+                 rule=b.get("rule"), left=b.get("left"), right=b.get("right"), was=was, open_end=got)
+        if b.get("kind_follows_guessed_head"):
+            e["kind_follows_guessed_head"] = b["kind_follows_guessed_head"]
+        carried = _AOE.guessed_sides(e)
+        if carried:
+            # the guess carries its candidates: the note bound, and the other -- the next note outward where the tip had just passed its note (round 4),
+            # else the end left open as before
+            e["open_end_guessed"] = {"sides": carried, "kind": b["kind"], "word": _AOE.guess_word(e),
+                                     "candidates": [x for s_ in carried for x in (b[s_]["head"], (("note:" + str(b[s_]["open_end_other"]))
+                                                    if b[s_].get("open_end_other") else "open:" + str(b[s_].get("was"))))]}
+        taken.add((b["start"], b["stop"]))
+        used.extend(b.get("head_ids") or ())
+
+
 def _chord_note_own_ties(ev: Evidence, ctx: Dict[int, Dict[str, Any]], used: List[str]) -> None:
     """ROADMAP 2.474 (`OMR_ARC_CHORD_NOTE_OWN_TIE`; the rule is `page_arc_bind.chord_twin`'s block): after every run of the page is bound ALONE, an arc whose end the binder
     refused for "which note" (`page_arc_bind.TWIN_ANSWERS`), or a slur that binds the very note its twin binds, is bound again with its TWIN -- the arc on the other side
@@ -7397,6 +7463,89 @@ def _stacked_tie_and_slur(ctx: Dict[int, Dict[str, Any]]) -> None:
             continue
         oe.update(kind="slur", was="tie", rule="stacked_outer_is_slur", stacked_over=inner["row"].id,
                   stacked_gap_spaces=round(_gap / sp, 3))
+
+
+_OPEN_END_MEMO: Dict[str, Any] = {"log": None, "pages": {}}
+
+
+def _witnesses_a_tie(ev: Evidence, entry: Dict[str, Any]) -> bool:
+    """ROADMAP 2.608 round 4: one of the run's witnessing boxes is a TIE by the detector's class on its `Q.ARC_BOX` row -- filed at GATHER, the one kind
+    fact this pass may read: `Q.ARC_KIND` and `Q.TIE_PAIR` are decided before the page binding, but `settle_page_arc_by_sounding` (EVALUATE, caused by
+    this binding) overturns `Q.ARC_KIND`, so reading either would close a loop (`test_staged_cause_reads_effect_2_356`). A tie the detector called a
+    slur (Breitkopf p1 Flute 12) is not seen here: the re-bound run's own kind (one pitch, neighbours) is the second guard."""
+    for w in entry.get("witnesses") or ():
+        try:
+            sub = R.Subject.from_key(str(w))
+        except Exception:
+            continue
+        if any(str(r_.value) == "tie" for r_ in ev.rows(Q.ARC_BOX, subject=sub)):
+            return True
+    return False
+
+
+def _open_end_notes(ev: Evidence, page: Any) -> Dict[str, Any]:
+    """ROADMAP 2.608: the page's note ink (`arc_open_end.notes_of_page`) from the page stroke map (`Q.PAGE_STROKE`) and the page's heads -- the head
+    claims' own strokes and the notehead boxes no claim holds, `adjudicators/tremolo_binding`'s construction (the box is where to look, the ink decides).
+    Memoised per log and page."""
+    from .. import arc_open_end as AOE
+    if _OPEN_END_MEMO["log"] is not ev.log:
+        _OPEN_END_MEMO["log"] = ev.log
+        _OPEN_END_MEMO["pages"] = {}
+    pk = page.to_key()
+    if pk in _OPEN_END_MEMO["pages"]:
+        return _OPEN_END_MEMO["pages"][pk]
+    heads: List[Dict[str, Any]] = []
+    for r in ev.rows(Q.CLAIMED_AREA, subject=page):
+        dd = r.detail or {}
+        if dd.get("standing", "READ") != "READ":
+            continue
+        if dd.get("owner") == "head" and dd.get("page_strokes") and dd.get("members"):
+            heads.append({"strokes": [int(o) for o in dd["page_strokes"]], "members": [str(k) for k in dd["members"]], "rep": dd.get("rep"), "box": dd.get("oval")})
+    strokes: Dict[int, Dict[str, Any]] = {}
+    for r in ev.rows(Q.PAGE_STROKE, subject=page):
+        dd = r.detail or {}
+        if dd.get("ordinal") is None or not dd.get("bbox_page_px"):
+            continue
+        strokes[int(dd["ordinal"])] = {"kind": r.value, "box": [float(v) for v in dd["bbox_page_px"]], "touches": dd.get("touches") or (),
+                                       "thickness": float(dd.get("thickness_spaces") or 0.0), "component": dd.get("component")}
+    gbox: Dict[str, List[float]] = {}
+    for r in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=page):
+        dd = r.detail or {}
+        bb = dd.get("bbox_page_px")
+        if dd.get("category") == "notehead" and bb and len(bb) == 4:
+            gbox[r.subject.to_key()] = [float(v) for v in bb]
+    claimed = {k for h in heads for k in h["members"]}
+    for h in heads:
+        bs = [bb for bb in [h.get("box")] + [gbox.get(k) for k in h["members"]] if bb]
+        h["box"] = [min(x[0] for x in bs), min(x[1] for x in bs), max(x[2] for x in bs), max(x[3] for x in bs)] if bs else None
+    heads = [h for h in heads if h["box"]]
+    for k, bb in sorted(gbox.items()):
+        if k not in claimed:
+            heads.append({"strokes": [], "members": [k], "rep": k, "box": bb})
+    notes = AOE.notes_of_page(strokes, heads) if strokes else None
+    _OPEN_END_MEMO["pages"][pk] = notes
+    return notes
+
+
+def _open_end_witness(ev: Evidence, page: Any, run: Dict[str, Any], piece: Dict[str, Any], sp: float) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.608: the witness of the run's own two tips, for the sides where this piece's end IS the run's end (a cut piece's inner end has no tip)."""
+    from .. import arc_open_end as AOE
+    tips, ink = run.get("tip_ends"), run.get("tip_ink")
+    if not tips or not ink or len(tips) != 2:
+        return None
+    notes = _open_end_notes(ev, page)
+    if not notes:
+        return None
+    rp, pp = run.get("points") or [], piece.get("points") or []
+    sides = {}
+    for k, s_ in enumerate(("left", "right")):
+        # a cut piece keeps only the run's own outer end(s): its points end where the run's do
+        if not piece.get("trimmed") or (rp and pp and abs(float(rp[-k][0]) - float(pp[-k][0])) < 0.5):
+            sides[s_] = ink.get(s_)
+    if not sides:
+        return None
+    sides["own"] = ink.get("own") or []          # round 2: the strokes the slur's own line lies on (a gather before round 2 has none)
+    return AOE.witness_of_run(sides, notes, {"left": tips[0], "right": tips[1]}, sp)
 
 
 @decision(
@@ -7633,6 +7782,8 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
                                           if b.get(k) is not None}
     if twin_on:
         _chord_note_own_ties(ev, twin_ctx, used)
+        if _AOE.enabled():
+            _open_ends_after_all(ev, page, twin_ctx, used)          # ROADMAP 2.608: after every other rule, the chord's own ties included
         if PB.two_at_one_note_enabled():
             _stacked_tie_and_slur(twin_ctx)          # ROADMAP 2.595 way 2 (b): after every arc is bound, the chord's own ties included
     n_w = sum(1 for e in out if e["status"] == PB.WRITTEN)
