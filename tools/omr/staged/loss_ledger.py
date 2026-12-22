@@ -19,7 +19,9 @@ WHAT IT READS (nothing else; read-only; no reader, flag or written file changes;
 
 HOW A TRUTH MARK MEETS THE RECORD: by PLACE -- (page, system, staff, cell) from the glyph subject, then the position in the bar: the
 beat's x from the written notes of the same system and bar (every staff of a system stands in one column), the height from the written
-notes of the same staff (their box centres against their written pitch). Never by box id alone. A box only says where to look; where
+notes of the same staff (their box centres against their written pitch). Never by box id alone. ROADMAP 2.618: his bar is the bar of
+ours standing in his bar's box (`bar_truth.build_pairing`); on a system our read cut otherwise, the record and symbols are read in his
+bars (`_HIS_CELL`), and a bar of ours holding two of his, or his bar written as two of ours, is ONE first loss: the barline. A box only says where to look; where
 the place cannot be found the row says so ("cell only").
 
 THE STAGE OF A FIRST LOSS (the vocabulary of `STAGES`): never boxed at GATHER / boxed as another kind / a candidate refused or left open
@@ -87,13 +89,18 @@ BOXED_LATER = "after GATHER: boxed, then lost (cannot tell where)"
 CANNOT = "cannot tell from the saved record"
 NO_RECORD = "not traceable: no record"
 HANGS = "hangs on another loss"
+#: ROADMAP 2.618: a bar of ours that holds two of his (a barline missed), his bar written as two of ours (a barline invented), or his bar with
+#: no bar of ours standing in its box -- found by place (`bar_truth.build_pairing`); every lost item of such a bar hangs on ONE first loss.
+BAR_MISSED = "GATHER: barline missed"
+BAR_INVENTED = "GATHER: barline invented"
+BAR_UNPLACED = "cannot tell: no bar of ours stands in his bar"
 STAGES = (NEVER, OTHER_KIND, UNDER, REFUSED, OPEN, OTHER_STAFF, WRONG, KEPT, ARC_OPEN, ARC_OTHER, EVAL, INFER, NOT_WRITTEN, COPY,
-          ELSEWHERE, BOXED_LATER, CANNOT, NO_RECORD)
+          ELSEWHERE, BOXED_LATER, CANNOT, NO_RECORD, BAR_MISSED, BAR_INVENTED, BAR_UNPLACED)
 #: stage -> the pipeline stage it names (for the one-line split)
 STAGE_OF = {NEVER: "GATHER", OTHER_KIND: "GATHER", UNDER: "GATHER", REFUSED: "ADJUDICATE", OPEN: "ADJUDICATE", OTHER_STAFF: "ADJUDICATE",
             WRONG: "ADJUDICATE", KEPT: "ADJUDICATE", ARC_OPEN: "ADJUDICATE", ARC_OTHER: "ADJUDICATE", EVAL: "EVALUATE", INFER: "INFER",
             NOT_WRITTEN: "EXPORT", COPY: "EXPORT", ELSEWHERE: "EXPORT", BOXED_LATER: "after GATHER", CANNOT: "cannot tell",
-            NO_RECORD: "no record"}
+            NO_RECORD: "no record", BAR_MISSED: "GATHER", BAR_INVENTED: "GATHER", BAR_UNPLACED: "cannot tell"}
 
 #: The fields a saved read lacks, by the name a row gives, and what keeping each would cost (filled in from a full record's sizes
 #: when `--cost RECORD` is given; otherwise the quantity names only).
@@ -127,9 +134,31 @@ ARC_CLASSES = ("tie", "slur")
 STRUCTURAL = {"staff", "ledgerLine", "beam", "stem", "brace", "bracket", "tie", "slur", "augmentationDot", "arpeggiato"}
 
 
+#: ROADMAP 2.618: on a system our read cut otherwise than the print, (page, system, our cell) -> his cell, so the record and the symbols
+#: are read in HIS bars (the bar of ours that stands in his box), as the scorer pairs them. Set for one read by `ledger_for_read` only.
+_HIS_CELL: Dict[Tuple[int, int, int], int] = {}
+
+
+def his_cell_map(our_to_his: Dict[str, List[int]]) -> Dict[Tuple[int, int, int], int]:
+    """`bar_truth.score_file`'s `our_to_his` ("page/system/our cell" -> his cells) -> (page, system, our cell) -> his cell: a bar of ours
+    that holds two of his reads in the first; a bar of ours that stands in none of his is kept apart (1000 + its cell), never on his."""
+    out: Dict[Tuple[int, int, int], int] = {}
+    for k, hs in (our_to_his or {}).items():
+        pg, sy, ce = (int(x) for x in k.split("/"))
+        out[(pg, sy, ce)] = hs[0] if hs else 1000 + ce
+    return out
+
+
+def _his(pl: Optional[Tuple[int, int, int, int]]) -> Optional[Tuple[int, int, int, int]]:
+    if pl is None or not _HIS_CELL:
+        return pl
+    pg, sy, st, ce = pl
+    return (pg, sy, st, _HIS_CELL.get((pg, sy, ce), ce))
+
+
 def place_of(subject: Optional[str]) -> Optional[Tuple[int, int, int, int]]:
     m = _SUBJ.match(subject or "") or _CELLSUBJ.match(subject or "")
-    return tuple(int(x) for x in m.groups()[:4]) if m else None
+    return _his(tuple(int(x) for x in m.groups()[:4])) if m else None
 
 
 def subject_page(subject: Optional[str]) -> Optional[int]:
@@ -458,6 +487,8 @@ class Symbols:
         for sect, block in (d.get("red_bar_reasons") or {}).items():
             for b in (block or {}).get("list") or []:
                 k = (b.get("page"), b.get("system"), b.get("staff"), b.get("cell"))
+                if None not in k:
+                    k = _his(k)
                 if k[0] in keep:
                     self.red[k].append("%s:%s" % (sect, b.get("reason")))
 
@@ -1571,8 +1602,30 @@ def ikey(it: dict) -> list:
 
 def ledger_for_read(r: Read, truth=None, pages_taken: Optional[set] = None, log=print) -> Tuple[List[dict], List[dict], dict]:
     """(rows: every item not right, right items, info). Items of pages in `pages_taken` are skipped (another read holds them)."""
+    global _HIS_CELL
     xml = r.xml.read_text()
-    res = BT.score_file(xml, r.plate, r.pages, truth=truth)
+    res = BT.score_file(xml, r.plate, r.pages, truth=truth, record=r.record)
+    _HIS_CELL = his_cell_map(res.get("our_to_his"))
+    try:
+        return _ledger_for_read(r, res, pages_taken, log)
+    finally:
+        _HIS_CELL = {}
+
+
+def cut_fate(i: dict) -> dict:
+    """ROADMAP 2.618: the first loss of a bar our read cut otherwise than the print."""
+    g = ", ".join(str(c) for c in (i.get("our_cells") or []))
+    if i["cut"] == "merged":
+        return fate(BAR_MISSED, "page-wide barlines", "his bars %s are one bar of ours (cell %s): no barline read between them" % (
+            " and ".join(str(c) for c in i.get("cut_bars") or []), g), how="found by place: our notes stand in both of his bar boxes",
+            his_cells=i.get("cut_group"), our_cells=i.get("our_cells"))
+    if i["cut"] == "split":
+        return fate(BAR_INVENTED, "page-wide barlines", "his bar %s is %d bars of ours (cells %s): a barline read inside it" % (
+            "".join(str(c) for c in i.get("cut_bars") or []), len(i.get("our_cells") or []), g), how="found by place: our notes of each stand in his one bar box", our_cells=i.get("our_cells"))
+    return fate(BAR_UNPLACED, None, "no written note of ours stands in his bar box, and its neighbours cannot say which bar of ours it is")
+
+
+def _ledger_for_read(r: Read, res: Dict[str, Any], pages_taken: Optional[set], log) -> Tuple[List[dict], List[dict], dict]:
     pages = [p for p in res["covered"] if not pages_taken or p not in pages_taken]
     info = dict(plate=r.plate, source=r.source, xml=str(r.xml), record=str(r.record) if r.record else None,
                 symbols=str(r.symbols) if r.symbols else None, extra=str(r.extra) if r.extra else None, pages=pages,
@@ -1602,6 +1655,9 @@ def ledger_for_read(r: Read, truth=None, pages_taken: Optional[set] = None, log=
         base.update(first_loss=first, root=i.get("root"), hangs_on=i.get("hangs_on"))
         if not first:
             base.update(fate(HANGS, None, "hangs on %s %s" % (i["root"][0], i["root"][-1])))
+        elif i.get("cut_root"):
+            base.update(cut_fate(i))
+            base["hanging"] = roots_hang.get(BT._ikey(i), 0)
         elif not traceable:
             base.update(fate(NO_RECORD, None, "no record beside the written file", how="the read has a written file and no %s"
                              % ("record" if r.record is None else "symbols file")))
@@ -1826,7 +1882,8 @@ def score_counts(reads_info: Sequence[dict], truth=None) -> Dict[Tuple[str, int,
     for info in reads_info:
         if not info["pages"]:
             continue
-        res = BT.score_file(pathlib.Path(info["xml"]).read_text(), info["plate"], info["pages"], truth=truth)
+        res = BT.score_file(pathlib.Path(info["xml"]).read_text(), info["plate"], info["pages"], truth=truth,
+                            record=pathlib.Path(info["record"]) if info.get("record") else None)
         for i in res["items"]:
             out[(info["plate"], i["page"], i["kind"])]["right" if i["verdict"] == "right" else "lost"] += 1
     return out
