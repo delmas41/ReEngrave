@@ -1173,3 +1173,27 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
 
 Full-size pp 1, 2, 3: 782 far heads read; his far notes 374 (332 right, 17 a step off, 20 abstained, 5 further). Taking the staff finder's line thickness (the far-head reader's own measure reads 4 for 8 on p1, 4 for 6 on p2, 5 for 7 on p3): 0 positions changed. The four scaled ledger slacks: 0 changed. Both together: 0. So on every truth page with a saved record (Brahms pp 1, 4; full-size pp 1, 2, 3, 5, 7) both far-head arms read 0, change 0 right, invent 0 -- DEAD as a cost. A measure wrong by half (4 for 8) that changes no answer is still two measures of one thing: the tidy-up stands, the lane does not. Still not replayed: the black-and-white window; full-size pp 8, 9.
 
+## Probe BD (2026-12-22 afternoon; Opus, twelve minutes, read-only, nothing built; Sean: *"Start those other 3 lanes"*; the code read's item B.7; dry runs on lane-2.614 + main with the head reader ON, from the saved records, `head_extent.ink_extent` called the way GATHER calls it; Brahms pp 1, 4 and full-size Litolff pp 1, 2, 3, 5, 7, 8, 9, truth carried and PROVISIONAL; the probe's numbers by its scripts in the manager's scratchpad `probe-BD/`, NOT re-run by the manager; twelve Brahms crops looked at by the probe, a look and not a count) -- OTHER MARKS' INK TAKEN OUT BEFORE A HEAD IS MEASURED: NOT A LANE
+
+**Cause.** The notes still wrong or extra are mostly not wrong because a reader measured a head together with another mark's ink. Of 75 notes written a step or more off, 28 (all full size) already read as one clean head today and are still wrong. What the record claims for other marks touches almost no measured head (2 of 75 lost, 97 of 4,498 right). Stems, beams, ledger pieces and arcs are inside the measured head nearly everywhere -- on the RIGHT side as much as the lost (full size: 63 of 70 lost, 2,924 of 3,184 right).
+
+**Process lesson.** Ink in the blob is not a situation unless it is rarer among the right heads than the lost ones: count both sides before naming a cause.
+
+**The dry runs** (Brahms 5 lost / 7 extra / 1,314 right; full size 70 lost / 66 extra / 3,184 right):
+
+| taken out as pixels first | Brahms | full-size Litolff |
+|---|---|---|
+| what the record claims for other marks (arcs, accidentals, key, clef, rests) | reads 0; 21 right answers change | reads 0; 35 right change, 1 moves off his place |
+| that, and every line stroke not this head's own | reads 0; 173 right change, 1 loses its head ink | reads 1; 1,004 right change, 36 lose their head ink, 9 move off his place |
+| that, and other heads' claimed strokes | 1 reads one head at his place but the ink rule would not write it there; 255 right change | reads 1; 1,135 right change, 10 move off his place |
+
+Proof of reach: line 1 cannot be written (the ink situation is not more common among the lost), line 2 has no rule to ask him, line 3 reads at most 1 and changes up to 1,135 right answers. **DEAD: "strip claimed or line ink, then measure the head" as a lane for lost places or extra notes.**
+
+**NOT CLOSED (a use, not tested).** Taking the line strokes out turns many RIGHT heads that are refused today as too tall into one clean head (Brahms 118 of 268, full size 245 of 619). They are already written right from the box, so no pitch is gained; but a head refused only for its stem or ledger line is a sure single head -- a witness for one-head-or-several (2.610 / 2.614) or for the head's size as a page fact.
+
+**What the losses share instead.** Of 31 too-tall heads lost or extra today, in 18 the measured ink reaches ANOTHER HEAD (Brahms 1, full size 17) -- touching heads of one chord, as the code read's "Kill" line predicted; 8 become one head once line strokes are out. Most step losses are big jumps, not measuring errors: the box sits on a word's letter, a flag or a neighbouring head. Of the 70 full-size step losses 26 were placed by the detector box's centre, 41 by the ink rule, 3 by the head reader. Back to the ledger: separating two touching heads by their ink -- a dry-run splitter counted both ways before any lane (2.614's reader is the nearest tool).
+
+**Ink or box today.** A head's place inside the staff: the box centre, moved to the ink centre only when the ink is one head (`gather.py:2580-2597`); other marks there are held out as detector RECTANGLES (`foreign_by_cell`, `gather.py:2443-2444`). Its size: ink against a fixed bound (`head_extent.py:28, 155`; the page's own bound only beyond the staff). One head or several: ink (`head_ink.trim_head`), but "runs into another head" is a BOX overlap (`head_extent.py:162-169`).
+
+**Not measured.** The unread pitches -- 440 at full size, 12 on Brahms: no written box to measure, and by far the larger number; the 40 + 5 extras the probe could not tie to a written box; the other head readers (far heads, second head, dyad rescue, stem-end ledger, page's-own hollow heads). The loss ledger gave no stage on these files (no stages on Brahms without the record trace, no truth found for full size): the probe matched notes to boxes by its own script.
+
