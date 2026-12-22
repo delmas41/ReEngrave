@@ -105,7 +105,7 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
     from . import head_place_ink as _hpi_rows
     rows = _hpi_rows.place_rows(log.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject, scope=Scope.SELF_AND_DESCENDANTS),
                                 log.rows(Q.NOTEHEAD_STAFF_POSITION, subject, scope=Scope.SELF_AND_DESCENDANTS))
-    # ROADMAP 2.251 step 2 (flag OMR_CLEF_CARRY, default OFF): the clefs printed INSIDE this staff (step 1's page-wide claims), so each
+    # ROADMAP 2.251 step 2 (flag OMR_CLEF_CARRY, default ON): the clefs printed INSIDE this staff (step 1's page-wide claims), so each
     # head is pitched from the clef printed LAST before it (Sean 2026-11-01 "Build both"); none before it -> the header clef, as before.
     changes = _clef_changes(log, subject)
     from . import clef_pagewide as _CPc
@@ -171,7 +171,7 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
             if kind is None:
                 # ⚠️ 2.251: a clef printed before this head whose kind could not be read: the head gets NO pitch (unread, red),
                 # never the header clef's (rule 8)
-                # ROADMAP 2.374 (b) (flag OMR_CLEF_UNREAD_CARRY, default OFF): "a clef holds until a clef that was READ replaces it; a clef-shaped
+                # ROADMAP 2.374 (b) (flag OMR_CLEF_UNREAD_CARRY, default ON): "a clef holds until a clef that was READ replaces it; a clef-shaped
                 # mark we could not read is a place to look, it is not a new clef and not silence." EVALUATE does not pick: the pitch is
                 # NARROWED between the carried clef's and the mark's family's clefs, and INFER (`carry_clef_past_unread_mark`) writes the guess.
                 if _CPc.unread_carry_enabled():

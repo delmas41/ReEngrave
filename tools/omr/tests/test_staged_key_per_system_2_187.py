@@ -1,4 +1,4 @@
-"""ROADMAP 2.187: the KEY SIGNATURE read ONCE PER SYSTEM -- flag `OMR_KEY_PER_SYSTEM` (default OFF; files into the 2.183 key claim).
+"""ROADMAP 2.187: the KEY SIGNATURE read ONCE PER SYSTEM -- flag `OMR_KEY_PER_SYSTEM` (default ON; files into the 2.183 key claim).
 
 CAUSE (2.183): a staff's key window was drawn from that staff's own detector key boxes, so a flat the detector boxed as a rest, past the last
 drawn slot, stood in no window. The page prints one signature per system; its COUNT is read from the staves' agreement. Each CONTROL passes

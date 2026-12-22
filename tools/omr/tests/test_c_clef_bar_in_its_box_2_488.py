@@ -1,5 +1,5 @@
 """ROADMAP 2.488 -- a C clef at the start of a line is its thick bar and its mirrored bowls; where the thin bar beside the thick one is too
-faint for the scan to keep, the detector's C-clef box over the bar is its second witness (`OMR_C_CLEF_BAR_IN_ITS_BOX`, default OFF;
+faint for the scan to keep, the detector's C-clef box over the bar is its second witness (`OMR_C_CLEF_BAR_IN_ITS_BOX`, default ON;
 STAGED GATHER `clef_pagewide.c_bars` / `read_box`).
 
 THE CAUSE (replayed on Simrock p4 s0 staff 12 with the 2.479 grid ON): the thick bar measures 0.44 space, under the 0.45 cut measured on

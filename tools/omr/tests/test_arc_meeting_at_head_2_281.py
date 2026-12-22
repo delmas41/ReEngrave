@@ -1,4 +1,4 @@
-"""ROADMAP 2.281 (`OMR_ARC_MEETING_AT_HEAD`, default OFF): two arcs that MEET at a note are not "half of one arc".
+"""ROADMAP 2.281 (`OMR_ARC_MEETING_AT_HEAD`, default ON): two arcs that MEET at a note are not "half of one arc".
 
 `arc_claim.bind_end` refuses an end with `continues_in_another_curve` when another curve begins nearer this end than the closest head stands. On legato the next arc begins ON the head
 this one ends on, so its start is always nearer: the refusal fired on 22 of 33 ends on Brahms p0, all of them two arcs meeting at a note. The flag releases an end whose closest head has

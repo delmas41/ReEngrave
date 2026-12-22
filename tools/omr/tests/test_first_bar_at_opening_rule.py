@@ -1,4 +1,4 @@
-"""ROADMAP 2.479 (`OMR_FIRST_BAR_AT_OPENING_RULE`, default OFF): the first bar of a line begins at the line's opening rule.
+"""ROADMAP 2.479 (`OMR_FIRST_BAR_AT_OPENING_RULE`, default ON): the first bar of a line begins at the line's opening rule.
 
 SHARED extraction (`measure_extractor._measure_x_boundaries`, STAGED and LEGACY). Every case is a REAL system start: its staves' x extent
 and spacing and every barline the page-wide pass accepted, read off the raster by `detect_staves` + `detect_barlines` on today's tree

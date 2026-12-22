@@ -1,4 +1,4 @@
-"""ROADMAP 2.369 r2 (a) -- a head touching an end's head, one step off, is that chord's second, not a note between (flag `OMR_ARC_SECOND_IS_NOT_BETWEEN`, default OFF). STAGED ADJUDICATE.
+"""ROADMAP 2.369 r2 (a) -- a head touching an end's head, one step off, is that chord's second, not a note between (flag `OMR_ARC_SECOND_IS_NOT_BETWEEN`, default ON). STAGED ADJUDICATE.
 
 Controls from REAL marks (CLAUDE rule 7): the heads of every binder call with a head "between" on Brahms p0 / p15 / p19 (`data/arc_second_2_369r2.json.gz`, 81 calls of a
 re-adjudication of the 20261127-night slice on main 62e485b54), and Sean's new-arcs sheet tile 7 (Brahms p19 `19/0/1/5/10 -> 19/0/1/6/10`, both A-flat4, his answer "tie",

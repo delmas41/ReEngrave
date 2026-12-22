@@ -1,4 +1,4 @@
-"""ROADMAP 2.383 r4 -- why the ink gate removed REAL notes, and the fix, on the REAL rows of Sean's judged marks (flag `OMR_INK_GATE_MORE_DECIDERS`, default OFF).
+"""ROADMAP 2.383 r4 -- why the ink gate removed REAL notes, and the fix, on the REAL rows of Sean's judged marks (flag `OMR_INK_GATE_MORE_DECIDERS`, default ON).
 
 CAUSE (STAGED ADJUDICATE, `ink_owner._mark_claims`): a read dynamic's or rest's claim was every page stroke its detector BOX touched, and "the head has a stem of its own" was asked of that same
 set -- so a note's stem welded to an f's top hook (one page stroke running far past the letter), or a thin / bar-long rest box laid over a note's strokes, "held" the stem and the note became

@@ -1260,7 +1260,7 @@ def stem_ends(log: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]])
 
 def gather_beam_ink(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], page_map: Any, *,
                     progress: bool = False) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.402 (flag `OMR_BEAMS_READ_ON_THE_PAGE`, built OFF), STAGED GATHER, once per page on the page-wide pass AFTER every page-wide claim it sets
+    """ROADMAP 2.402 (flag `OMR_BEAMS_READ_ON_THE_PAGE`, built OFF, now default ON), STAGED GATHER, once per page on the page-wide pass AFTER every page-wide claim it sets
     aside and after the cell stroke maps (it reads their `Q.STROKE` rows for the stems' ends). Files `Q.PAGE_BEAM_INK` (each band a stem end counts, and
     a `census`) and `Q.BEAM_INK_AT_STEM` (per vertical `Q.STROKE` row long enough to be a stem, on its own glyph subject: {"top": reading, "bottom":
     reading}). Decides nothing. Returns the census."""

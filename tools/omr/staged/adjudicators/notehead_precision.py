@@ -784,7 +784,7 @@ def _too_narrow(box_row, spacing_canonical: float,
     return w_spaces < TOO_NARROW_MIN_SPACES
 
 
-#: ROADMAP 2.59 (lane-dot-not-a-note, `OMR_DOT_FOLLOWS_NOTE`, default OFF).
+#: ROADMAP 2.59 (lane-dot-not-a-note, `OMR_DOT_FOLLOWS_NOTE`, default ON).
 #: A notehead-class box no larger than this on BOTH sides, in staff spaces, is
 #: a DOT, whatever class the detector gave it. STATED BEFORE ANY COUNT: a
 #: printed dot is ~0.3-0.5 sp round (the detector's `augmentationDot` box is
@@ -4304,7 +4304,7 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
     rest_twin = _rest_twin_refusal(ev, box_row, detail, spacing)
     if rest_twin is not None:
         return rest_twin
-    # ROADMAP 2.177 (flag `OMR_METER_OBJECT`, default OFF): a box of ANY head class whose own ink lies inside the meter's claimed area.
+    # ROADMAP 2.177 (flag `OMR_METER_OBJECT`, default ON): a box of ANY head class whose own ink lies inside the meter's claimed area.
     in_meter = (None if _claimed_by.enabled()
                 else _inside_meter.read(ev, box_row, ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS), head=True))
     if in_meter is not None:
@@ -4341,7 +4341,7 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
     # into the owner, and the 2.205 per-stroke fit "owned" a quarter rest's zigzag as a whole note's blob
     if whole_refusal is not None:
         return whole_refusal
-    # ROADMAP 2.145 (flag `OMR_HEAD_INK_IS_A_REST`, default OFF): a stemless head box whose INK reads as a
+    # ROADMAP 2.145 (flag `OMR_HEAD_INK_IS_A_REST`, default ON): a stemless head box whose INK reads as a
     # rest by 2.99's windows (no rest box beside it: the twin rule above cannot see it).
     if _head_rest_shape.enabled() and not owner_decides:
         _cell = ev.subject.at(Kind.CELL)

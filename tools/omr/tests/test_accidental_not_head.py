@@ -1,4 +1,4 @@
-"""accidental-not-head lane (flag `OMR_ACCIDENTAL_FUSED_INK`, default OFF; `staged/page_accidental_ink.py`): a sharp, flat or natural is never written
+"""accidental-not-head lane (flag `OMR_ACCIDENTAL_FUSED_INK`, default ON; `staged/page_accidental_ink.py`): a sharp, flat or natural is never written
 as a note. Two thick-ink shapes the 2.285 reader could not see -- a natural whose bars are lost (two close uprights, staggered the natural's way) and a
 sharp filled in to one block (a stack of blobs the stroke map cut as stacked heads) -- and the claim that takes ALL of a twice-seen accidental's ink.
 

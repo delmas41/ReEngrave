@@ -57,7 +57,7 @@ class GuessedRunMarksBothNotes(unittest.TestCase):
 
 
 class OpenArcNamesEveryChordMember(unittest.TestCase):
-    """r6 (`OMR_OPEN_ARC_CHORD_MEMBERS`, built OFF; EXPORT): the real run of Litolff p3 Clarinets bars 49 -> 50 (Sean: E4 tied, G4 tied). Its
+    """r6 (`OMR_OPEN_ARC_CHORD_MEMBERS`, built OFF, now default ON; EXPORT): the real run of Litolff p3 Clarinets bars 49 -> 50 (Sean: E4 tied, G4 tied). Its
     left end is unbound (unread ink at the end) with the chord's two heads as candidates, the G4 first; the G4 carries its own written tie,
     so the open mark on it was not drawn and the E4's missing tie was hidden."""
     RUN = {"ordinal": 29, "row": "obs:098980", "status": "abstained", "witnesses": ["glyph/3/0/2/0/3", "glyph/3/0/3/0/1"],
@@ -129,7 +129,7 @@ class ClefChangeBarFromItsInk(unittest.TestCase):
 
 
 class ClefAtItsInkInTheBar(unittest.TestCase):
-    """r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF; GATHER files which marks of the clef's bar stand LEFT of its own ink, EXPORT writes the
+    """r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF, now default ON; GATHER files which marks of the clef's bar stand LEFT of its own ink, EXPORT writes the
     clef after the last of them). Real rows of Litolff p2 Bassoons (staff/2/1/3, the round-7 ON record): a tenor clef claimed at the end of bar 35
     (cell 1, a whole-bar rest before it) and a bass clef at the end of bar 37 (cell 3). A clef before a barline announces the next bar: the
     marks before it keep the old clef, the next bar starts in the new one, no pitch moves."""

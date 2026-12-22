@@ -1,4 +1,4 @@
-"""ROADMAP 2.378 stage 5 -- a printed word holds the ink of its own letters, not the OCR rectangle (flag `OMR_WORD_OWN_INK`, default OFF).
+"""ROADMAP 2.378 stage 5 -- a printed word holds the ink of its own letters, not the OCR rectangle (flag `OMR_WORD_OWN_INK`, default ON).
 
 THE RULE, as a musician says it: a printed word holds the ink of its own letters -- every letter, and nothing that is not a letter. NEVER a notehead, stem, beam, slur or
 staff line because it lies inside the rectangle; never a note read as a letter; never a letter left out because the rectangle stopped short of it; never over blank paper;

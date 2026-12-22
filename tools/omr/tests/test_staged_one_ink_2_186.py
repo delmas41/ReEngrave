@@ -1,4 +1,4 @@
-"""ROADMAP 2.186 -- ONE INK, ONE MARK (flag `OMR_ONE_INK_ONE_MARK`, default OFF). STAGED GATHER merge + ADJUDICATE + EXPORT.
+"""ROADMAP 2.186 -- ONE INK, ONE MARK (flag `OMR_ONE_INK_ONE_MARK`, default ON). STAGED GATHER merge + ADJUDICATE + EXPORT.
 
 CONVENTION ASSUMED: of two classes of one family the detector boxed on one ink (IoU >= 0.5), the more confident is right more often than
 not (Sean's 2.182a tiles: 6 of 7 real rest pairs), and the ink belongs to the staff `glyph_owner` names. WHAT WOULD FALSIFY IT: blind tiles

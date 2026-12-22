@@ -1,4 +1,4 @@
-"""ROADMAP 2.374 r2 (b), STAGED ADJUDICATE (`aug_dot_join.dot_head_compatible`), flag `OMR_DOT_HEAD_STEP_BY_CLASS`, default OFF.
+"""ROADMAP 2.374 r2 (b), STAGED ADJUDICATE (`aug_dot_join.dot_head_compatible`), flag `OMR_DOT_HEAD_STEP_BY_CLASS`, default ON.
 
 THE RULE, as a musician says it: "a dot belongs to the notehead it stands just right of, in that head's own space (or the space next to a head
 on a line)". The head's place is known from two sources (the detector's on-a-line / in-a-space class, the measure on the staff); where they agree

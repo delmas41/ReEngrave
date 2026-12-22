@@ -1,5 +1,5 @@
 """ROADMAP 2.374 r3, STAGED (EVALUATE `respell_accidental` / `apply_printed_accidental`, brought back over the heads INFER pitched by
-`carry_clef_past_unread_mark`), flag `OMR_UNREAD_CARRY_ACCIDENTAL`, default OFF.
+`carry_clef_past_unread_mark`), flag `OMR_UNREAD_CARRY_ACCIDENTAL`, default ON.
 
 THE RULE, as a musician says it: "a note sharps or flats exactly as the key and the accidental printed on it say, whoever named its letter."
 Never on a pitch still narrowed between two letters; never the header's key after a key printed mid-staff that nobody read.

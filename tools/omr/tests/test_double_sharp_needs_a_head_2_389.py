@@ -1,4 +1,4 @@
-"""ROADMAP 2.389 (c), STAGED ADJUDICATE (flag `OMR_DOUBLE_SHARP_NEEDS_A_HEAD`, default OFF).
+"""ROADMAP 2.389 (c), STAGED ADJUDICATE (flag `OMR_DOUBLE_SHARP_NEEDS_A_HEAD`, default ON).
 
 Rule (as a musician says it): a double sharp is a small x standing just left of a notehead, at that head's height. Never a mark alone with no head to its
 right, never part of a rest's stroke.

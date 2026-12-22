@@ -1,4 +1,4 @@
-"""ROADMAP 2.390 round 2 (flag `OMR_ACCIDENTAL_FOLLOWS_THE_WRITTEN_TWIN`, default OFF), a control from REAL rows (CLAUDE rule 7).
+"""ROADMAP 2.390 round 2 (flag `OMR_ACCIDENTAL_FOLLOWS_THE_WRITTEN_TWIN`, default ON), a control from REAL rows (CLAUDE rule 7).
 
 THE RULE, as a musician says it: an accidental belongs to the notehead it stands in front of, on that notehead's own line or space; where we hold two boxes for
 one notehead, it belongs to the one we write. NEVER an accidental moved to another notehead (another step, another staff, another bar), never written twice.

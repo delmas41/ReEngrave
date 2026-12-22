@@ -162,7 +162,7 @@ def _left_edge_split_enabled() -> bool:
     )
 
 
-# ── Cue B: pair-local left-edge merge (`OMR_CHOIR_GROUPING`, default OFF) ─────
+# ── Cue B: pair-local left-edge merge (`OMR_CHOIR_GROUPING`, default ON) ─────
 # The wide window and cue A's narrow band are both anchored on the MEDIAN
 # x_start across the page's staves — robust to a single broken staff, and
 # poisoned outright on a page whose systems are indented DIFFERENTLY: on the
@@ -654,7 +654,7 @@ def assign_systems(
     see the comment at the exemption site). See the cue-B comment block and
     `pair_left_edge_count`.
 
-    `OMR_BRACKET_COLUMNS` (default OFF) changes only the last step, the
+    `OMR_BRACKET_COLUMNS` (default ON) changes only the last step, the
     bracket-GROUP split inside each system: the comparison is made over
     systemic COLUMNS rather than crossing pixels, and a system with too little
     column evidence abstains to one group. System boundaries — everything

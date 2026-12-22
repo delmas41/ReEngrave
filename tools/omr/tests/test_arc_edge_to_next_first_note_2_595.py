@@ -1,4 +1,4 @@
-"""ROADMAP 2.595 r4: an arc that runs off a system ends at the first note of its staff on the next system (`OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE`, built OFF;
+"""ROADMAP 2.595 r4: an arc that runs off a system ends at the first note of its staff on the next system (`OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE`, built OFF, now default ON;
 `page_arc_bind.edge_to_first_note`), and the round-3 rule `OMR_ARC_END_WHERE_ITS_INK_ENDS` never binds where the other end is itself unsure.
 Real notes (box keys, written pitch, the place reader's rounded staff place) from the 20261214 gathered records re-adjudicated on this tree
 (benchmarks/ties-and-slurs-2595-2026-12, r4):

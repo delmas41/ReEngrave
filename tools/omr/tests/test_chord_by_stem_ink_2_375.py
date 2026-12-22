@@ -1,4 +1,4 @@
-"""ROADMAP 2.375 -- a chord is the heads on one stem (flag `OMR_CHORD_BY_STEM_INK`, default OFF). STAGED ADJUDICATE `stem_value.adjudicate_head_stem`
+"""ROADMAP 2.375 -- a chord is the heads on one stem (flag `OMR_CHORD_BY_STEM_INK`, default ON). STAGED ADJUDICATE `stem_value.adjudicate_head_stem`
 (`stem_ink_join.join`) + `adjudicate_stem_value` (`_string_stem_own_values`), EXPORT `export._chords_whose_value_would_be_voted` (`_settle_by_stem`).
 
 Controls from REAL rows (CLAUDE rule 7). `data/chord_by_stem_ink_2_375.json.gz` holds, from the 20261127-night records re-adjudicated on this lane's

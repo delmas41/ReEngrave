@@ -1,4 +1,4 @@
-"""ROADMAP 2.369 -- a tie or slur traced on the page needs no detector box to be written (flag `OMR_ARC_NEEDS_NO_DETECTOR_BOX`, default OFF). STAGED ADJUDICATE.
+"""ROADMAP 2.369 -- a tie or slur traced on the page needs no detector box to be written (flag `OMR_ARC_NEEDS_NO_DETECTOR_BOX`, default ON). STAGED ADJUDICATE.
 
 Controls from REAL judged marks (CLAUDE rule 7): Sean's 48 unwitnessed runs of 2026-11-29 (`out/print/arc-ledger/answers_not_witnessed_{brahms,litolff}.json`,
 the two manifests). `data/arc_unwitnessed_2_369.json.gz` holds, per tile, the run's own `Q.PAGE_ARC` row of the 20261127-night record and the binder's

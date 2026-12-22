@@ -1,5 +1,5 @@
 """ROADMAP 2.374 (b), STAGED (EVALUATE `restate_pitch`, INFER `carry_clef_past_unread_mark`, EXPORT `unread_carry_guess_of`), flag
-`OMR_CLEF_UNREAD_CARRY`, default OFF.
+`OMR_CLEF_UNREAD_CARRY`, default ON.
 
 THE RULE, as a musician says it: "a clef holds until a clef that was READ replaces it; a clef-shaped mark we could not read is a place to look,
 not a new clef and not silence." A head after such a mark is written GUESSED (blue) with the other clefs' pitches as candidates.

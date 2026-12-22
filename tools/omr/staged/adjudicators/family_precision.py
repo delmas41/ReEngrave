@@ -2161,7 +2161,7 @@ def _ink_owner_gate(ev: Evidence, family: str, box_row: Any, detail: Dict[str, A
 
 
 def _ink_owner_gate_more(ev: Evidence, family: str, detail: Dict[str, Any]) -> Optional[Ruling]:
-    """ROADMAP 2.383 (flag `OMR_INK_GATE_MORE_DECIDERS`, default OFF: None, nothing read): the dynamic, articulation, ledger, tuplet-marker and arpeggiato
+    """ROADMAP 2.383 (flag `OMR_INK_GATE_MORE_DECIDERS`, default ON; with it OFF: None, nothing read): the dynamic, articulation, ledger, tuplet-marker and arpeggiato
     deciders ask THE ONE GATE exactly as the head, rest and accidental deciders do (`_ink_owner_gate`: same call, same refusal wording, the owner named in
     the detail). Asked AFTER the register's own consult, so a claim the register already ruled on is its answer and is never asked twice."""
     from .. import ink_owner as _IO
@@ -2328,7 +2328,7 @@ def adjudicate_rest_is_not_a_rest(ev: Evidence) -> Ruling:
         dup = _duplicate_box_refusal(ev, box_row, detail)
         if dup is not None:
             return dup
-        # ROADMAP 2.238 (`OMR_OWNER_SHAPE`, default OFF): the reworked stroke owner decides the cross-family questions ONCE, here, where
+        # ROADMAP 2.238 (`OMR_OWNER_SHAPE`, default ON): the reworked stroke owner decides the cross-family questions ONCE, here, where
         # the first of them stood: refused -> refused; owns -> the covered rules below (`rest_on_a_dynamic_letter`,
         # `rest_overlaps_a_notehead`, `rest_stroke_into_a_head`) do not decide; contested / silent -> they decide as before (rule 8).
         owner_says, owner_lost, owner_vid = ic.shape if ic is not None else _stroke_owner.box_says(ev, ev.subject.to_key())

@@ -1,7 +1,7 @@
 """ROADMAP 2.58 -- a head that belongs to another staff is WRITTEN there.
 
 Sean, 2026-10-06: *"All note heads should be found and written on their
-staff."* `OMR_RELOCATE_AT_EXPORT` (default OFF) relocates a head whose decided
+staff."* `OMR_RELOCATE_AT_EXPORT` (default ON) relocates a head whose decided
 owner is another staff and which that staff holds no copy of; a head the owner
 holds a twin of is still dropped, and a head that lands on one the owner's
 cell already has is COUNTED (`relocation_collides`), never written twice.

@@ -1,4 +1,4 @@
-"""ROADMAP 2.404 -- A HEAD BOX ON AN ACCIDENTAL'S OWN INK IS THE ACCIDENTAL, NEVER A NOTE (STAGED ADJUDICATE; flag `OMR_HEAD_TWIN_OF_AN_ACCIDENTAL`, built OFF).
+"""ROADMAP 2.404 -- A HEAD BOX ON AN ACCIDENTAL'S OWN INK IS THE ACCIDENTAL, NEVER A NOTE (STAGED ADJUDICATE; flag `OMR_HEAD_TWIN_OF_AN_ACCIDENTAL`, built OFF, now default ON).
 
 THE RULE, as a musician says it: a sharp, flat or natural is not also a note. Where the detector drew BOTH an accidental box and a notehead box on the very same ink,
 and that ink is not one head (the box's own head-ink read says it is not one oval), the notehead box is the accidental read twice -- it is refused, BY the accidental.

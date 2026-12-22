@@ -382,16 +382,16 @@ STAGE_OF_FILE = {
     "not_a_note_first.py": "GATHER",
     # ROADMAP 2.269 step 1: files `unit: page_ink` `Q.CLAIMED_AREA` rows from its hook line in `gather.gather()`.
     "page_claim_names.py": "GATHER",
-    # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): files `unit: page_ink` `Q.CLAIMED_AREA` rows from its hook lines in `gather.gather()`, and hands the header readers the raster minus the barline / earlier marks' ink.
+    # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default ON): files `unit: page_ink` `Q.CLAIMED_AREA` rows from its hook lines in `gather.gather()`, and hands the header readers the raster minus the barline / earlier marks' ink.
     "header_ink.py": "GATHER",
     # ROADMAP 2.378 stage 6c (flag OMR_BRACKET_OWN_INK, default ON since 2026-12-06): files the bracket's `Q.CLAIMED_AREA` rows (the branch lifted out of `gather_page_claims`) and a `unit: page_ink` companion naming the mark's own page strokes, from its one call line in `gather.gather()`.
     "bracket_ink.py": "GATHER",
-    # ROADMAP 2.378 stage 6a (flag OMR_GATHER_LEDGER, default OFF): the one driver of the page-wide claims; `gather.gather()` calls it under the flag (OFF = the same call lines) and the replay calls it; files no row, the ledger it fills is in memory.
+    # ROADMAP 2.378 stage 6a (flag OMR_GATHER_LEDGER, default ON): the one driver of the page-wide claims; `gather.gather()` calls it under the flag (OFF = the same call lines) and the replay calls it; files no row, the ledger it fills is in memory.
     "page_pass.py": "GATHER",
     # ROADMAP 2.378 stage 5 (flag OMR_WORD_OWN_INK, default ON since 2026-12-03): the PURE naming of a printed word's own letters as page strokes (`name_letters`); `gather.gather_page_claims` calls it and files the result on the word's claim row.
     "word_ink.py": "GATHER",
     "word_ink_5c.py": "GATHER",
-    "rest_flag.py": "ADJUDICATE",           # 2.567 (flag OMR_REST_NEVER_ON_A_FLAG, default OFF): the pure question "is this rest box's ink the flag hanging from the free end of a stem that carries a notehead?", called by `adjudicators/family_precision._rest_is_the_flag_of_a_stem`
+    "rest_flag.py": "ADJUDICATE",           # 2.567 (flag OMR_REST_NEVER_ON_A_FLAG, default ON): the pure question "is this rest box's ink the flag hanging from the free end of a stem that carries a notehead?", called by `adjudicators/family_precision._rest_is_the_flag_of_a_stem`
     "ink_attachment.py": "GATHER",          # 2.288 r4: pure shared questions of the stroke map (what the ink hangs from, which side of its line, two long verticals), called by GATHER readers
     # ROADMAP 2.240 step 2: files `Q.PAGE_MARK_OWNER` / `Q.PAGE_SPAN` from its one hook line in `gather.gather()`.
     "page_owner.py": "GATHER",

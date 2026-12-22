@@ -1,4 +1,4 @@
-"""ROADMAP 2.595 way 2: two arcs from one note are two arcs (`OMR_ARC_TWO_AT_ONE_NOTE`, built OFF). Sean 2026-12-16: "it is very common for there to be ties and slurs
+"""ROADMAP 2.595 way 2: two arcs from one note are two arcs (`OMR_ARC_TWO_AT_ONE_NOTE`, built OFF, now default ON). Sean 2026-12-16: "it is very common for there to be ties and slurs
 together"; page-facts: of two stacked arcs the nearer is the tie (ROADMAP 2.75).
 
 Controls are REAL traced points (page px, 600 dpi) of the 20261214 gathered records re-adjudicated on this tree (benchmarks/ties-and-slurs-2595-2026-12):

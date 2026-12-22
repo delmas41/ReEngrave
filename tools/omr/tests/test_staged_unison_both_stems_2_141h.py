@@ -1,5 +1,5 @@
 """ROADMAP 2.141h fix 2 (STAGED ADJUDICATE `rhythm.adjudicate_duration` / `_own_stem_side`), flag
-`OMR_OWN_STEM_UNISON_BOTH`, default OFF.
+`OMR_OWN_STEM_UNISON_BOTH`, default ON.
 
 Litolff p5 tile 6 g0: the CV `Q.HEAD_STEM` verdict reads a stem each way (`unison_two_voices`) but `Q.HEAD_STEM_REACH`
 reads ONE direction (the up stem stands at the head's right edge: `up_ext` ~ 0), and `_own_stem_side` took the ruler's

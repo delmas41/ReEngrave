@@ -343,7 +343,7 @@ def _hairpin_claims(ev: Evidence, cell) -> List[SO.Claim]:
 
 
 def _hairpin_claims_folded(ev: Evidence, cell, idx) -> List[SO.Claim]:
-    """ROADMAP 2.378 stage 6n (`OMR_HAIRPIN_STAFF_ABOVE`, default OFF): a hairpin met by two staves' crops is ONE row, filed on the staff above it; the strokes the crop of THIS
+    """ROADMAP 2.378 stage 6n (`OMR_HAIRPIN_STAFF_ABOVE`, default ON): a hairpin met by two staves' crops is ONE row, filed on the staff above it; the strokes the crop of THIS
     staff (below it) cut from the wedge ride on that row's `also` under this staff's `page/system/staff`. They are claimed here exactly as the staff-below's own row claimed them
     (tier 0, the hairpin's): the staff below must never read a wedge's arm as a beam, stem or rest. The row is found by its `also`, never by distance; a row of a cell not in
     its `also` is no claim of this one."""
@@ -390,7 +390,7 @@ def _found_whole_rests(ev: Evidence, cell, page: Dict[int, Tuple[float, ...]], c
     return out
 
 
-# ── ROADMAP 2.238 (`OMR_OWNER_SHAPE`, default OFF): the old pair rules' SHAPE evidence, read off their own GATHER rows ───────────────────
+# ── ROADMAP 2.238 (`OMR_OWNER_SHAPE`, default ON): the old pair rules' SHAPE evidence, read off their own GATHER rows ───────────────────
 #: The measured re-read noise on a verdict's own margin (2.232: ink re-read moves a median 0.0, p95 0.064, 6% over 0.05): a 2.150b
 #: "stroke into a head" whose margin is under it is a near-tie, left to the stroke map's own touches.
 REREAD_NOISE = 0.05

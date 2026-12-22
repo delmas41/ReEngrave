@@ -1,5 +1,5 @@
 """ROADMAP 2.383 r2 -- the ink gate answers by the ink a word NAMES, never by the word's rectangle; the head asks the read dynamic's ink (flags `OMR_INK_GATE_NAMED_INK`,
-`OMR_INK_GATE_MORE_DECIDERS`, both default OFF).
+`OMR_INK_GATE_MORE_DECIDERS`, both default ON).
 
 CAUSE. A word claim row files a rectangle (`value`, `unit` area) and, under `OMR_WORD_OWN_INK`, the letters it names (`detail.own_ink.page_strokes`, nested). The gate
 (`ink_owner.claims_by_page_stroke` / `area_claims_by_ink`) read only a TOP-LEVEL `page_strokes` and otherwise held every stroke wholly inside the rectangle: each word fix

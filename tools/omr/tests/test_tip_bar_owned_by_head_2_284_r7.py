@@ -1,4 +1,4 @@
-"""ROADMAP 2.284 r7 (STAGED ADJUDICATE `rhythm._tips_from_strokes`, flag `OMR_PAGE_LEDGER_OWNS`, default OFF).
+"""ROADMAP 2.284 r7 (STAGED ADJUDICATE `rhythm._tips_from_strokes`, flag `OMR_PAGE_LEDGER_OWNS`, default ON).
 
 A bar a HEAD box owns at a stem tip (Litolff p2 2/1/5/13/0: a noteheadDoubleWholeInSpace box over a printed beam) is not "another mark's ink":
 under the flag it stays at the tip, so the 2.235 conversion does not read the tip clean (a quarter where the print has a beam). The twin

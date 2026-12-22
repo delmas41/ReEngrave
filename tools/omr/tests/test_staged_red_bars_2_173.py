@@ -1,7 +1,7 @@
 """ROADMAP 2.173: a bar that does not add up is WRITTEN in red, never held out.
 
 Sean, 2026-10-19: *"Written in red instead of held out is the way to go."*
-STAGED EXPORT, behind `OMR_RED_BARS` (OFF). Each pair below differs by the
+STAGED EXPORT, behind `OMR_RED_BARS` (ON). Each pair below differs by the
 flag only, so the rule is a test and not a switch.
 """
 
