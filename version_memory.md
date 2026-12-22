@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-21 -- ROADMAP 2.612 LANDED (lane-2.612, f2dded750; merge 6286472b7): a barline broken for a word is still a barline; stems beside a real barline are not a second one
+
+`OMR_BARLINE_MAY_BREAK_FOR_A_WORD` and `OMR_STEMS_BESIDE_A_BARLINE_ARE_NOT_A_BARLINE` are now ON by default (deny-list: 0/false/no/off/empty disables), STAGED page-wide pass only; LEGACY never sees either. On the full-size Litolff plate exactly two barline places change (p7 system 0 x~3155 gained, p8 system 1 x~2854 dropped). Known limit: a real broken barline that bounds the system's narrowest bar is left to the old rule. Fast tier on the merged tree: 14235 passed; check 245.
+
 ## 2026-12-20 -- ROADMAP 2.603 LANDED (lane-2.603, tip 46b8171f3): hollow heads the detector never boxed, read by likeness to the page's own
 
 `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` is now ON by default (deny-list: 0/empty/false/no/off disables). On Sean's Litolff pages it turns 24 pitches, 28 values, 18 ties and 4 slurs from unwritten/wrong to right on the sample, plus 3 pitches on p3; right->wrong is 1 blue (Bassoon 168, accepted). Rounds 5-7 fixed three leaks: a refused or withheld found head took ink, counted as a note, and hid its ink from the arc binder; it now takes none and claims nothing. Fast tier on the merged tree, switch ON: 14,194 passed, 1 failed (the stale data-flow page, regenerated; re-run 14 passed); open findings 246.
