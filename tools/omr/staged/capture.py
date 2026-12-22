@@ -269,6 +269,12 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "two witnesses names (where the line enters the head; the page's own plainly placed heads), in the exemplar's unit; filed on the "
         "page-wide pass after every head has its ink place; read only by `consequences._stacked_upper_verdict`.",
         "note"),
+    "HALF_NOTE_HEADS_ALONG_STEM": (
+        RAW_INK,
+        "ROADMAP 2.614 (flag OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM, built OFF): the half-note heads read along a unit's stems at each "
+        "line and space against the page's own half-note pictures, filed on each head box; read only by "
+        "`adjudicate_half_note_head_place`. Its place is a step read from ink, never a box centre.",
+        "note"),
     "HOLLOW_HEAD_PICTURE_FINDS": (
         RAW_INK,
         "ROADMAP 2.610 r2 (flag OMR_BOXED_HOLLOW_HEAD_LIKE_THE_PAGES_OWN, ON): where this page's own hollow-head picture fits on a head's ink "

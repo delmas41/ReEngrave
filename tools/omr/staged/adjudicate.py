@@ -1025,6 +1025,8 @@ ORDER: Tuple[str, ...] = (
     # here and the rule would read "unread" for every head.
     Q.ACCIDENTAL_OWNER,
     Q.NOTEHEAD_POSITION,
+    # ROADMAP 2.614, BESIDE THE FAR HEAD'S PLACE AND FOR ITS REASON: it reads GATHER rows only, and `Q.ARC_KIND` reads heads' places.
+    Q.HALF_NOTE_HEAD_PLACE,
     Q.ARC_KIND,
     # ⚠️ ROADMAP 3.2b, AFTER ALL THREE IT READS: `Q.ARC_KIND` (only a tie is
     # paired), `Q.ARC_OWNER` (the staff whose heads are searched) and
