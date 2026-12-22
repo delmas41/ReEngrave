@@ -294,7 +294,7 @@ def written_events(m: ET.Element, legacy_chord_tie: bool = False, divisions: Opt
             whole = r.get("measure") == "yes"
             voices.setdefault(v, []).append(dict(rest=True, whole=whole, pitches=[], flag=fl,
                                                  dur_q=None if whole else _type_q(el.findtext("type") or "", len(el.findall("dot"))),
-                                                 type=el.findtext("type"), dots=len(el.findall("dot")), tie=False, trem=False))
+                                                 type=el.findtext("type"), dots=len(el.findall("dot")), tie=False, trem=False, rg=el.get("rg")))
             continue
         p = el.find("pitch")
         if p is None:
@@ -309,7 +309,8 @@ def written_events(m: ET.Element, legacy_chord_tie: bool = False, divisions: Opt
         last = voices.get(v) and voices[v][-1]
         if el.find("chord") is not None and last:
             if last.get("hidden"):      # a visible head on an invisible one's time: it takes that time
-                last.update(rest=False, hidden=False, pitches=[pit], flag=fl, type=el.findtext("type"), dots=len(el.findall("dot")), tie=tie)
+                last.update(rest=False, hidden=False, pitches=[pit], flag=fl, type=el.findtext("type"), dots=len(el.findall("dot")), tie=tie,
+                            rg=el.get("rg"))
                 last["dur_q"] = _type_q(el.findtext("type") or "", len(el.findall("dot"))) or last["dur_q"]
                 continue
             last["pitches"].append(pit)
@@ -318,7 +319,7 @@ def written_events(m: ET.Element, legacy_chord_tie: bool = False, divisions: Opt
             continue
         voices.setdefault(v, []).append(dict(rest=False, whole=False, pitches=[pit], flag=fl,
                                              dur_q=_type_q(el.findtext("type") or "", len(el.findall("dot"))),
-                                             type=el.findtext("type"), dots=len(el.findall("dot")), tie=tie, trem=trem))
+                                             type=el.findtext("type"), dots=len(el.findall("dot")), tie=tie, trem=trem, rg=el.get("rg")))
     return [voices[k] for k in sorted(voices)]
 
 
@@ -590,10 +591,17 @@ def mark_kind(k: str) -> str:
 
 
 def part_marks(part: ET.Element) -> List[List[str]]:
-    """Every mark the file wrote, per bar of one part IN ORDER (a list aligned with the part's measures), spelled as the truth names
+    """The names of `part_marks_timed`, per bar (what a bar's marks are scored on)."""
+    return [[k for k, _t in ms] for ms in part_marks_timed(part)]
+
+
+def part_marks_timed(part: ET.Element) -> List[List[Tuple[str, Optional[float]]]]:
+    """ROADMAP 2.618: each mark with the onset it is written at (quarters from the bar's start, the voice time of `_program_marks`; None for a
+    slur still open over the whole bar), so a bar of ours that holds two of his can give each of his bars the marks written inside it.
+    Every mark the file wrote, per bar of one part IN ORDER (a list aligned with the part's measures), spelled as the truth names
     them: dynamics, words, fermatas, trills (`tr`), each `<slur>` start/stop (one per slur number and onset), a slur still open over a whole bar =
     slur-through, one staccato per event, each wedge's start, a clef change. (2.448 `program_part_marks`, keyed by position, not number.)"""
-    out: List[List[str]] = []
+    out: List[List[Tuple[str, Optional[float]]]] = []
     open_: set = set()
     clef_now = None
     div = 1
@@ -601,7 +609,7 @@ def part_marks(part: ET.Element) -> List[List[str]]:
         d_ = m.find("attributes/divisions")
         if d_ is not None:
             div = int(d_.text)
-        ks = [k for k, _ in _program_marks(m, div)]
+        ks: List[Tuple[str, Optional[float]]] = list(_program_marks(m, div))
         slurs, stacc, trills, t, last = set(), set(), set(), 0, 0
         touched = set()
         for el in m:
@@ -613,7 +621,7 @@ def part_marks(part: ET.Element) -> List[List[str]]:
                 for c in el.findall("clef"):
                     nm = CLEF_NAME.get((c.findtext("sign"), c.findtext("line")), "%s%s" % (c.findtext("sign"), c.findtext("line")))
                     if clef_now is not None and nm != clef_now:
-                        ks.append("clef-" + nm)
+                        ks.append(("clef-" + nm, round(t / div, 4)))
                     clef_now = nm
             elif el.tag == "direction":
                 paired = modifier_dynamic(el) is not None          # ROADMAP 2.617: its word is part of the one `piu-f` dynamic
@@ -624,20 +632,20 @@ def part_marks(part: ET.Element) -> List[List[str]]:
                     col = (w.get("color") or "").upper()
                     if col == RED.upper():
                         if txt.startswith("arc") or txt.startswith("slur"):
-                            ks.append("slur?")
+                            ks.append(("slur?", round(t / div, 4)))
                         continue
                     if col == BLUE.upper() and txt.lower().startswith("dyn"):
-                        ks.append("dyn?")
+                        ks.append(("dyn?", round(t / div, 4)))
                         continue
                     if col == BLUE.upper() and txt in OUR_BLUE_REASON_WORDS:
                         continue
                     if txt and not norm_mark(txt):
-                        ks.append(txt)
+                        ks.append((txt, round(t / div, 4)))
                 for rh in el.findall("direction-type/rehearsal"):
-                    ks.append("rehearsal-" + (rh.text or "").strip())
+                    ks.append(("rehearsal-" + (rh.text or "").strip(), round(t / div, 4)))
                 for wd in el.findall("direction-type/wedge"):
                     if wd.get("type") in ("crescendo", "diminuendo"):
-                        ks.append("hairpin-" + ("cresc" if wd.get("type") == "crescendo" else "dim"))
+                        ks.append(("hairpin-" + ("cresc" if wd.get("type") == "crescendo" else "dim"), round(t / div, 4)))
             elif el.tag == "note":
                 on = last if el.find("chord") is not None else t
                 for sl in el.findall("notations/slur"):
@@ -648,30 +656,30 @@ def part_marks(part: ET.Element) -> List[List[str]]:
                         slurs.add(key)
                         touched.add(key[1])
                         if sl.get("type") == "start":
-                            ks.append("slur-start")
+                            ks.append(("slur-start", round(on / div, 4)))
                             open_.add(key[1])
                         elif sl.get("type") == "stop":
-                            ks.append("slur-stop")
+                            ks.append(("slur-stop", round(on / div, 4)))
                             open_.discard(key[1])
                 if el.find("notations/articulations/staccato") is not None and on not in stacc:
                     stacc.add(on)
-                    ks.append("staccato")
+                    ks.append(("staccato", round(on / div, 4)))
                 # ROADMAP 2.617 (ACCENT): a written `<accent/>` is the truth's `accent`, one per onset (a chord's members share one) -- the
                 # same way a staccato is read; a staccato, a strong-accent (marcato) or a tenuto is never an accent.
                 if el.find("notations/articulations/accent") is not None and ("accent", on) not in stacc:
                     stacc.add(("accent", on))
-                    ks.append("accent")
+                    ks.append(("accent", round(on / div, 4)))
                 # ROADMAP 2.507 round 3 (TRILL): a written `<trill-mark/>` is the truth's `tr`, one per onset (a chord's members share one).
                 # Not read, because Sean's truth has no kind for them: strong-accent, tenuto, staccatissimo, turn, inverted-turn, mordent
                 # (the other marks `_MXL_ARTICULATION` / `_MXL_ORNAMENT` write); `<tremolo>` is read as the slash.
                 if el.find("notations/ornaments/trill-mark") is not None and on not in trills:
                     trills.add(on)
-                    ks.append("tr")
+                    ks.append(("tr", round(on / div, 4)))
                 if el.find("chord") is None:
                     last = t
                     t += int(el.findtext("duration") or 0)
-        ks += ["slur-through"] * len([n for n in open_ if n not in touched])
-        out.append(canon(ks))
+        ks += [("slur-through", None)] * len([n for n in open_ if n not in touched])
+        out.append([(name, t_) for k, t_ in ks for name in canon([k])])
     return out
 
 
@@ -734,6 +742,9 @@ class Written:
         self.cell_stamped = 0     # ROADMAP 2.522 (2): measures placed by their cell stamp (a whole-bar rest with no glyph)
         self.measures = 0
         self.multi_cell = 0
+        self.glyphs: Dict[str, Tuple[int, int, int, int]] = {}     # ROADMAP 2.618: every written note's glyph stamp -> its (page, system, staff, cell)
+        self.ncells: Dict[Tuple[int, int], int] = {}
+        self.pairing: Optional["Pairing"] = None                   # set by `score_file` when the read's record gives the notes' places
 
 
 def _next_cell(c, ncells, nsys, pages):
@@ -829,6 +840,7 @@ def read_written(xml: str, legacy_chord_tie: bool = False) -> Written:
                 if c:
                     cells[c] += 1
                     w.pages.add(c[0])
+                    w.glyphs[el.get("rg")] = c
             if len(cells) > 1:
                 w.multi_cell += 1
             cell = cells.most_common(1)[0][0] if cells else None
@@ -841,7 +853,9 @@ def read_written(xml: str, legacy_chord_tie: bool = False) -> Written:
             cc: Counter = Counter(c for c in (cell_of_cell_rg(el.get("rg")) for el in m.iter("note")) if c)
             cseq.append(cc.most_common(1)[0][0] if (cc and not cells) else None)
         parts.append((part, ms, marks, seq, mflags, cseq))
+    w.ncells = dict(ncells)
     for part, ms, marks, seq, mflags, cseq in parts:
+        tmarks = None
         full = _fill_gaps([g if g is not None else c for g, c in zip(seq, cseq)], ncells, nsys, w.pages)
         div_now: Optional[int] = None
         for mi, m in enumerate(ms):
@@ -863,10 +877,260 @@ def read_written(xml: str, legacy_chord_tie: bool = False) -> Written:
             rank = (sum(1 for e in stamped if e.find("pitch") is not None), len(stamped), sum(len(v) for v in voices))
             keep = w.bars.get(cell)
             if keep is None or rank > keep["rank"]:
+                if tmarks is None:
+                    tmarks = part_marks_timed(part)
                 w.bars[cell] = dict(voices=voices, marks=marks[mi], part=part.get("id"), rank=rank, number=m.get("number"), filled=seq[mi] is None,
                                     red_marks=red_marks_of(m), mark_flags=mflags[mi], slur_ends=slur_ends_of(m, div_now),
-                                    accent_t=accent_onsets_of(m, div_now), staccato_t=accent_onsets_of(m, div_now, "staccato"))
+                                    accent_t=accent_onsets_of(m, div_now), staccato_t=accent_onsets_of(m, div_now, "staccato"),
+                                    marks_t=tmarks[mi])
     return w
+
+
+# ───────────────────────────── ROADMAP 2.618: his bar found by its PLACE on the page ─────────────────────────────
+
+#: ROADMAP 2.618 (Sean 2026-12-22, "Start those other 3 lanes"; Probe AV). His bar is the bar printed inside the box he answered; ours is his
+#: only when its own notes and rests stand at that place on the page. Before, his bar was paired with ours by CELL NUMBER, so where our read
+#: cut a system into one bar too few (a barline missed) or too many (a barline invented) every later bar of that system was scored against
+#: the wrong bar (full-size Litolff p7 system 0, p8 system 1 on 12-21). The place of a written note is its glyph's box on the page (the
+#: read's record, `glyph_box` -> `bbox_page_px`): a box only says where the note was found; it decides nothing about the note. A cut is the
+#: SYSTEM's (every staff of a system holds the same bars); each note is located on its OWN staff's bar box, never another staff's.
+#: How the notes of a bar of ours that holds two of his (MERGED) or of his bar we wrote as two (SPLIT) are scored: each note at its own
+#: place, against the bar of his it stands in (`CUT_SCORING = "place"`); `"held"` scores his bar as if nothing were written there. Only
+#: the round-2 dry run reads "held" (`benchmarks`-free, scratch); the scorer keeps "place".
+CUT_SCORING = "place"
+CUT_WORDS = {"merged": "barline missed", "split": "barline invented"}
+
+
+def glyph_boxes(record: Any, pages: Iterable[int], wanted: Iterable[str]) -> Dict[str, Tuple[float, float, float, float]]:
+    """The page box of every written note's glyph (`wanted`: the file's glyph stamps) on `pages`, streamed from the read's record (never
+    loaded whole)."""
+    from .judged import iter_array
+    keep, want = set(pages), set(wanted)
+    out: Dict[str, Tuple[float, float, float, float]] = {}
+    for o in iter_array(pathlib.Path(record), "observations"):
+        if o.get("quantity") != "glyph_box" or o.get("subject") not in want:
+            continue
+        c = cell_of_rg(o["subject"])
+        bb = (o.get("detail") or {}).get("bbox_page_px")
+        if c and c[0] in keep and isinstance(bb, list) and len(bb) == 4:
+            out[o["subject"]] = tuple(float(v) for v in bb)
+    return out
+
+
+def sibling_record(xml_path: Any) -> Optional[pathlib.Path]:
+    """`X.musicxml` -> `X.mini-record.json` beside it (`lane_report.run_arm`), else None."""
+    p = pathlib.Path(xml_path)
+    r = p.with_name(p.name[:-len(".musicxml")] + ".mini-record.json") if p.name.endswith(".musicxml") else None
+    return r if r is not None and r.exists() else None
+
+
+class Pairing:
+    """ROADMAP 2.618. Per page and system: which bar of ours stands in each of his bar boxes.
+    `his[(page, system, his_cell)]` = dict(rel, ours, group): rel `same` (one bar of ours, standing in this box only), `merged` (one bar of
+    ours whose notes stand in this box AND the next: a barline missed; `group` = his cells it holds), `split` (two or more bars of ours stand
+    in this box: a barline invented; `ours` in order), or None (no bar of ours stands there). `loc[rg]` = the his cell a written note's
+    glyph centre stands in, on its own staff. `ours[(page, system, our_cell)]` = his cells that bar of ours stands in."""
+
+    def __init__(self) -> None:
+        self.his: Dict[Tuple[int, int, int], dict] = {}
+        self.ours: Dict[Tuple[int, int, int], List[int]] = {}
+        self.loc: Dict[str, int] = {}
+        self.cut_systems: List[dict] = []
+        self.identity: set = set()          # (page, system) whose every bar of ours stands in his bar of the same number
+        self.stray = 0                      # written notes standing in a box another bar of ours owns (reported, never moved)
+        self.no_box = 0                     # written notes whose glyph has no box in the record
+        self.outside = 0                    # written notes standing in none of his boxes on their staff
+
+    def same_cell(self, page: int, system: int) -> bool:
+        return (page, system) in self.identity
+
+
+def build_pairing(w: "Written", boxes: Dict[str, Tuple[float, float, float, float]], truth_pages: Dict[int, List[dict]]) -> Pairing:
+    P = Pairing()
+    for page, tbars in truth_pages.items():
+        hbox: Dict[Tuple[int, int], List[Tuple[int, float, float]]] = defaultdict(list)
+        hcells: Dict[int, set] = defaultdict(set)
+        hbar: Dict[Tuple[int, int], str] = {}
+        for b in tbars:
+            pl = b["place"]
+            bb = pl.get("cell_box_page_px")
+            hcells[pl["system"]].add(pl["cell"])
+            hbar.setdefault((pl["system"], pl["cell"]), str(pl.get("bar")))
+            if bb:
+                hbox[(pl["system"], pl["staff"])].append((pl["cell"], float(bb[0]), float(bb[2])))
+        edges: Dict[int, Dict[int, Counter]] = defaultdict(lambda: defaultdict(Counter))
+        for rg, (pg, sy, st, ce) in w.glyphs.items():
+            if pg != page or sy not in hcells:
+                continue
+            bb = boxes.get(rg)
+            if bb is None:
+                P.no_box += 1
+                continue
+            cx = (bb[0] + bb[2]) / 2
+            hit = [h for h, x0, x1 in hbox.get((sy, st), ()) if x0 <= cx < x1]
+            if not hit:
+                P.outside += 1
+                continue
+            P.loc[rg] = hit[0]
+            edges[sy][ce][hit[0]] += 1
+        for sy in sorted(hcells):
+            by_o = edges[sy]
+            home = {o: max(c.items(), key=lambda kv: (kv[1], -kv[0]))[0] for o, c in by_o.items()}
+            owner: Dict[int, set] = defaultdict(set)
+            for o, h in home.items():
+                owner[h].add(o)
+            span = {o: sorted({home[o]} | {h for h in by_o[o] if not owner.get(h)}) for o in by_o}
+            P.stray += sum(n for o in by_o for h, n in by_o[o].items() if h not in span[o])
+            # a bar of ours with no glyph of its own (whole-bar rests stamped by their cell on every staff) stands where its neighbours say,
+            # only when the bars of ours and his between them run one for one
+            placed = sorted(span)
+            for o in range(w.ncells.get((page, sy), 0)):
+                if o in span:
+                    continue
+                lo = [a for a in placed if a < o]
+                hi = [b for b in placed if b > o]
+                h = None
+                if lo and hi and (hi[0] - lo[-1]) == (span[hi[0]][0] - span[lo[-1]][-1]):
+                    h = span[lo[-1]][-1] + (o - lo[-1])
+                elif lo and not hi:
+                    h = span[lo[-1]][-1] + (o - lo[-1])
+                elif hi and not lo:
+                    h = span[hi[0]][0] - (hi[0] - o)
+                if h is not None and h in hcells[sy] and not owner.get(h):
+                    span[o] = [h]
+                    owner[h].add(o)
+            for o, hs in span.items():
+                P.ours[(page, sy, o)] = hs
+            ident = True
+            cuts = []
+            for h in sorted(hcells[sy]):
+                os_ = sorted(o for o, hs in span.items() if h in hs)
+                if not os_:
+                    rel = None
+                    group: List[int] = []
+                elif len(os_) == 1 and len(span[os_[0]]) == 1:
+                    rel, group = "same", [h]
+                elif len(os_) == 1:
+                    rel, group = "merged", list(span[os_[0]])
+                else:
+                    rel, group = "split", [h]
+                P.his[(page, sy, h)] = dict(rel=rel, ours=os_, group=group)
+                if rel != "same" or os_ != [h]:
+                    ident = False
+                if rel == "split" or (rel == "merged" and not any(c["kind"] == "merged" and c["ours"] == os_ for c in cuts)):
+                    cuts.append(dict(page=page, system=sy, kind=rel, ours=os_, his_cells=list(group),
+                                     his_bars=[hbar.get((sy, g)) for g in group]))
+            extra_ours = sorted(o for o in range(w.ncells.get((page, sy), 0)) if o not in span)
+            if ident and not extra_ours:
+                P.identity.add((page, sy))
+            else:
+                off_ = [h for h in sorted(hcells[sy]) if P.his[(page, sy, h)]["rel"] != "same" or P.his[(page, sy, h)]["ours"] != [h]]
+                first_off = off_[0] if off_ else None
+                P.cut_systems.append(dict(page=page, system=sy, ours=w.ncells.get((page, sy), 0), his=len(hcells[sy]), cuts=cuts,
+                                          from_bar=hbar.get((sy, first_off)) if first_off is not None else None, unplaced_ours=extra_ours,
+                                          his_unplaced=[hbar.get((sy, h)) for h in sorted(hcells[sy]) if P.his[(page, sy, h)]["rel"] is None]))
+    return P
+
+
+def _voice_len(v: List[dict]) -> float:
+    return sum(e["dur_q"] or 0.0 for e in v)
+
+
+def _piece_of_merged(w: "Written", page: int, system: int, staff: int, o: int, group: List[int], h: int) -> Optional[dict]:
+    """ROADMAP 2.618 (MERGED, scored by place). His bar `h` of the bars `group` that our bar `o` holds: the written notes and rests of `o` that
+    stand inside his box `h` (each by its own glyph; a note with no glyph of its own -- an invisible time-keeper -- goes with the note before
+    it in its voice, else the one after), timed from where his bar starts in ours (the earliest onset of a note standing in it); the marks,
+    slur ends and accents written inside that time span. A voice none of whose notes has a place goes to none of his bars."""
+    B = w.bars.get((page, system, staff, o))
+    if B is None:
+        return None
+    loc = w.pairing.loc
+    placed_voices = []
+    for v in B["voices"]:
+        pl = [loc.get(e.get("rg")) if e.get("rg") else None for e in v]
+        for i in range(len(pl)):
+            if pl[i] is None and i > 0:
+                pl[i] = pl[i - 1]
+        for i in range(len(pl) - 2, -1, -1):
+            if pl[i] is None:
+                pl[i] = pl[i + 1]
+        placed_voices.append((v, pl, onsets(v)))
+    start: Dict[int, Optional[float]] = {}
+    for g in group:
+        ts = [t for v, pl, on in placed_voices for e, p_, t in zip(v, pl, on) if p_ == g and not e.get("hidden")]
+        start[g] = min(ts) if ts else None
+    start[group[0]] = 0.0
+    if start.get(h) is None:
+        return dict(B, voices=[], marks=[], marks_t=[], slur_ends=[], accent_t=[], staccato_t=[], piece_of=o)
+    T0 = start[h]
+    later = [start[g] for g in group if g > h and start.get(g) is not None]
+    T1 = min(later) if later else float("inf")
+    voices = []
+    for v, pl, on in placed_voices:
+        evs = [(e, t) for e, p_, t in zip(v, pl, on) if p_ == h]
+        if not evs:
+            continue
+        lead = evs[0][1] - T0
+        voices.append(([_hidden_event(round(lead, 4))] if lead > 1e-6 else []) + [e for e, _t in evs])
+    inside = lambda t: t is None or (T0 - 1e-6 <= t < T1 - 1e-6)      # noqa: E731
+    mt = [(k, t) for k, t in B.get("marks_t") or [] if inside(t)]
+    return dict(B, voices=voices, marks=[k for k, _t in mt], marks_t=[(k, None if t is None else round(t - T0, 4)) for k, t in mt],
+                slur_ends=[dict(e, t=round(e["t"] - T0, 4)) for e in B["slur_ends"] if inside(e["t"])],
+                accent_t=[round(t - T0, 4) for t in B["accent_t"] if inside(t)],
+                staccato_t=[round(t - T0, 4) for t in B["staccato_t"] if inside(t)], piece_of=o)
+
+
+def _join_split(w: "Written", page: int, system: int, staff: int, ours: List[int]) -> Optional[dict]:
+    """ROADMAP 2.618 (SPLIT). His one bar that our bars `ours` divide: our bars played one after the other, each later one timed from where
+    the one before it ends (its longest voice); marks and slur ends likewise."""
+    bars = [w.bars.get((page, system, staff, o)) for o in ours]
+    if all(b is None for b in bars):
+        return None
+    voices: List[List[dict]] = []
+    marks, marks_t, slur_ends, acc, sta, red, flags = [], [], [], [], [], [], {}
+    off = 0.0
+    for B in bars:
+        if B is None:
+            continue
+        for k, v in enumerate(B["voices"]):
+            if k >= len(voices):
+                voices.append([])
+            gap = off - _voice_len(voices[k])
+            if gap > 1e-6:
+                voices[k].append(_hidden_event(round(gap, 4)))
+            voices[k].extend(v)
+        marks += B["marks"]
+        marks_t += [(m_, None if t is None else round(t + off, 4)) for m_, t in B.get("marks_t") or []]
+        slur_ends += [dict(e, t=round(e["t"] + off, 4)) for e in B["slur_ends"]]
+        acc += [round(t + off, 4) for t in B["accent_t"]]
+        sta += [round(t + off, 4) for t in B["staccato_t"]]
+        red += B["red_marks"]
+        flags.update(B["mark_flags"])
+        off += max([_voice_len(v) for v in B["voices"]] or [0.0])
+    first = next(b for b in bars if b is not None)
+    return dict(first, voices=voices, marks=marks, marks_t=marks_t, slur_ends=slur_ends, accent_t=acc, staccato_t=sta, red_marks=red,
+                mark_flags=flags, joined=list(ours))
+
+
+def bar_at(w: "Written", page: int, system: int, staff: int, cell: int) -> Tuple[Optional[dict], Optional[dict]]:
+    """ROADMAP 2.618. (the written bar that stands in his bar box (page, system, staff, cell), how it was paired). With no pairing (no record
+    beside the file) or where the system's cut agrees bar for bar, the bar of the same cell number, exactly as before."""
+    P = w.pairing
+    if P is None or P.same_cell(page, system):
+        return w.bars.get((page, system, staff, cell)), None
+    pr = P.his.get((page, system, cell))
+    if pr is None or pr["rel"] is None:
+        return None, dict(rel=None, ours=[], group=[])
+    if pr["rel"] == "same":
+        return w.bars.get((page, system, staff, pr["ours"][0])), pr
+    if CUT_SCORING == "held":
+        return None, pr
+    key = (page, system, staff, cell)
+    cache = w.__dict__.setdefault("_pieces", {})
+    if key not in cache:
+        cache[key] = (_piece_of_merged(w, page, system, staff, pr["ours"][0], pr["group"], cell) if pr["rel"] == "merged"
+                      else _join_split(w, page, system, staff, pr["ours"]))
+    return cache[key], pr
 
 
 # ───────────────────────────── Sean's answered bars ─────────────────────────────
@@ -1254,11 +1518,18 @@ def _stamp(items: List[dict], n0: int, bar_marks: Sequence[str]) -> None:
 
 
 def score_file(xml: str, plate: str, pages: Optional[Iterable[int]] = None, truth: Optional[Dict[Tuple[str, int], List[dict]]] = None,
-               legacy_chord_tie: bool = False) -> Dict[str, Any]:
+               legacy_chord_tie: bool = False, record: Any = None) -> Dict[str, Any]:
     """Score one written file against Sean's answered bars of `plate` (the pages he answered, or `pages`). Returns {items, covered,
-    not_covered, bars, unplaced}: a truth page the file holds no note of is `not_covered` and gets no items."""
+    not_covered, bars, unplaced}: a truth page the file holds no note of is `not_covered` and gets no items.
+    ROADMAP 2.618: `record` (the read's `.mini-record.json`) gives each written note's place on the page; his bar is then paired with the
+    bar of ours that stands in its box (`build_pairing`, `bar_at`), and a system we cut otherwise is reported (`cuts`). With no record the
+    bars are paired by cell number, as before, and `paired_by` says so."""
     truth = load_truth(plate) if truth is None else truth
     w = read_written(xml, legacy_chord_tie)
+    if record is not None:
+        want = set(pages) if pages is not None else None
+        tp = {page: tb for (pl_, page), tb in truth.items() if pl_ == plate and (want is None or page in want) and page in w.pages}
+        w.pairing = build_pairing(w, glyph_boxes(record, tp, w.glyphs), tp)
     items: List[dict] = []
     covered, not_covered, bars = [], [], {}
     for (pl_, page), tbars in sorted(truth.items()):
@@ -1273,7 +1544,7 @@ def score_file(xml: str, plate: str, pages: Optional[Iterable[int]] = None, trut
         n_found = 0
         for b in tbars:
             pl = b["place"]
-            got = w.bars.get((page, pl["system"], pl["staff"], pl["cell"]))
+            got, pr = bar_at(w, page, pl["system"], pl["staff"], pl["cell"])
             n_found += got is not None
             n0 = len(items)
             score_bar(parse_bar(b["events"]), got["voices"] if got else [], page, pl, is_string_staff(pl.get("staff_name")), items)
@@ -1290,12 +1561,29 @@ def score_file(xml: str, plate: str, pages: Optional[Iterable[int]] = None, trut
                         score_accents(b.get("marks") or "", got[art + "_t"] if got else [], page, pl, items, pl.get("bar"), art)
                 _mark_onsets(b.get("marks") or "", items[n1:])
             _stamp(items, n0, got["red_marks"] if got else [])
+            if pr is not None:
+                _stamp_cut(items[n0:], pr)
         bars[page] = dict(answered=len(tbars), found=n_found)
     sl_items, unpaired, sl_counts = score_slurs(truth, w, plate, covered)
     items.extend(sl_items)
     name_first_losses(items)
+    P = w.pairing
     return dict(plate=plate, items=items, covered=covered, not_covered=not_covered, bars=bars, unplaced=w.unplaced, measures=w.measures,
-                multi_cell=w.multi_cell, unpaired_slurs=unpaired, slur_counts=sl_counts)
+                multi_cell=w.multi_cell, unpaired_slurs=unpaired, slur_counts=sl_counts,
+                paired_by="place" if P is not None else "cell number (no record beside the file)",
+                cuts=P.cut_systems if P is not None else [],
+                place_counts=dict(no_box=P.no_box, outside=P.outside, stray=P.stray) if P is not None else None,
+                our_to_his={"%d/%d/%d" % k: v for k, v in sorted(P.ours.items()) if not P.same_cell(k[0], k[1])} if P is not None else {})
+
+
+def _stamp_cut(items: List[dict], pr: dict) -> None:
+    """ROADMAP 2.618: the items of his bar paired with a bar of ours of ANOTHER number carry `our_cells`; those of a cut bar (our bar holds
+    two of his: merged; his bar is two of ours: split; no bar of ours stands in his box: not placed) carry `cut` and the bars it joins."""
+    for it in items:
+        it["our_cells"] = list(pr["ours"])
+        if pr["rel"] != "same":
+            it["cut"] = pr["rel"] or "not placed"
+            it["cut_group"] = list(pr["group"])
 
 
 # ───────────────────────────── ROADMAP 2.507 round 2: a SLUR is one item, paired by its two ends ─────────────────────────────
@@ -1488,7 +1776,7 @@ def score_slurs(truth: Dict[Tuple[str, int], List[dict]], w: "Written", plate: s
 
     for chain in chains.values():
         chain.sort(key=lambda b: (b["page"], b["place"]["system"], b["place"]["cell"]))
-        wbars = [w.bars.get(_cellkey(b)) for b in chain]
+        wbars = [bar_at(w, *_cellkey(b))[0] for b in chain]
 
         def d(s, e):
             """`bar 48 beat 0 -> bar 50 beat 0.5` for a start and an end given as (pos, t, ...), either may be None."""
@@ -1501,7 +1789,7 @@ def score_slurs(truth: Dict[Tuple[str, int], List[dict]], w: "Written", plate: s
             dup[k] += 1
             it = _item("slur", b["page"], p, sub if dup[k] == 1 else "%s #%d" % (sub, dup[k]), verdict,
                        ("blue" if blue else "plain") if verdict != "unread" else None, truth_s, got_s, p.get("bar"))
-            red = [x for rb in red_bars for x in (w.bars.get(_cellkey(rb)) or {}).get("red_marks", [])]
+            red = [x for rb in red_bars for x in (bar_at(w, *_cellkey(rb))[0] or {}).get("red_marks", [])]
             # ROADMAP 2.593 r8: a slur the file wrote GUESSED (blue on the element) is seen blue, as a guessed note is
             it.update(t=t, seen=None if verdict == "right" else ("blue" if blue else "marked" if red else "hidden"), bar_marked=bool(red),
                       bar_marks=sorted(set(red)),
@@ -1595,6 +1883,8 @@ ROW_ORDER = ("note written as a rest", "note one step off", "note two or more st
 def _category(it: dict) -> str:
     """The first loss's own kind, in the words of the ranking. An item that hangs on a shifted run with no early event is the run's own."""
     k = it["kind"]
+    if it.get("cut_root"):
+        return CUT_WORDS.get(it["cut"], "bar not found by place")
     if it.get("via") == "shifted" and "hang" not in it:
         return "shifted: no early event found"
     if k == "pitch":
@@ -1673,7 +1963,21 @@ def name_first_losses(items: List[dict]) -> None:
             nxt = (it["page"], it["system"] + 1, it["staff"], 0)
         return byk.get(("pitch",) + nxt + ("beat 0 %s" % p,)) if nxt else None
 
+    # ROADMAP 2.618: every lost item of a bar we cut otherwise (merged, split, not placed) hangs on ONE first loss per staff and cut: the
+    # barline, carried by the first lost item of the cut (in bar, beat and kind order)
+    cut_root: Dict[tuple, dict] = {}
+    for it in sorted((i for i in items if i.get("cut") and i["verdict"] != "right"),
+                     key=lambda i: (i["cell"], i.get("t") if i.get("t") is not None else -1, i["kind"], i["sub"])):
+        g = (it["page"], it["system"], it["staff"], it["cut"], tuple(it.get("our_cells") or ()), tuple(it.get("cut_group") or ()))
+        if g not in cut_root:
+            cut_root[g] = it
+            it["cut_root"] = True
+
     def parent(it) -> Optional[dict]:
+        if it.get("cut") and it["verdict"] != "right":
+            if it.get("cut_root"):
+                return None
+            return cut_root.get((it["page"], it["system"], it["staff"], it["cut"], tuple(it.get("our_cells") or ()), tuple(it.get("cut_group") or ())))
         if "hang" in it:
             return byk.get(it["hang"])
         k = it["kind"]
@@ -1917,11 +2221,12 @@ def tally(items: Sequence[dict]) -> Dict[str, Dict[str, int]]:
 
 
 def compare_files(off_xml: str, on_xml: str, plate: str, pages: Optional[Iterable[int]] = None, truth=None,
-                  legacy_chord_tie: bool = False) -> Dict[str, Any]:
-    """Score both files, keep the pages BOTH hold, compare item by item."""
+                  legacy_chord_tie: bool = False, off_record: Any = None, on_record: Any = None) -> Dict[str, Any]:
+    """Score both files, keep the pages BOTH hold, compare item by item (ROADMAP 2.618: each file's bars found by place where its record is
+    given)."""
     truth = load_truth(plate) if truth is None else truth
-    a = score_file(off_xml, plate, pages, truth, legacy_chord_tie)
-    b = score_file(on_xml, plate, pages, truth, legacy_chord_tie)
+    a = score_file(off_xml, plate, pages, truth, legacy_chord_tie, record=off_record)
+    b = score_file(on_xml, plate, pages, truth, legacy_chord_tie, record=on_record)
     both = sorted(set(a["covered"]) & set(b["covered"]))
     ai = [i for i in a["items"] if i["page"] in both]
     bi = [i for i in b["items"] if i["page"] in both]
@@ -1930,7 +2235,8 @@ def compare_files(off_xml: str, on_xml: str, plate: str, pages: Optional[Iterabl
     return dict(plate=plate, pages_truth=all_pages, pages_both=both, pages_not_both=[p for p in all_pages if p not in both],
                 off=dict(tally=tally(ai), bars=a["bars"], unplaced=a["unplaced"], not_covered=a["not_covered"], unpaired_slurs=a["unpaired_slurs"]),
                 on=dict(tally=tally(bi), bars=b["bars"], unplaced=b["unplaced"], not_covered=b["not_covered"], unpaired_slurs=b["unpaired_slurs"]),
-                **cmp_, answered_bars={str(p): len(truth[(plate, p)]) for p in all_pages})
+                **cmp_, answered_bars={str(p): len(truth[(plate, p)]) for p in all_pages},
+                paired_by=dict(off=a["paired_by"], on=b["paired_by"]), cuts=dict(off=a["cuts"], on=b["cuts"]))
 
 
 def compare_naturals(off_hosts: Sequence[dict], on_hosts: Sequence[dict], plate: str, answers=None) -> Optional[Dict[str, Any]]:
@@ -1957,9 +2263,27 @@ def covered_lines(res: Dict[str, Any]) -> List[str]:
     L.append("  held by BOTH files and scored: page(s) %s%s" % (", ".join(map(str, res["pages_both"])) or "none",
                                                               "" if not res["pages_not_both"] else
                                                               " | NOT SEEN (a truth page one of the files does not hold): %s" % ", ".join(map(str, res["pages_not_both"]))))
+    pb = res.get("paired_by") or {}
+    if pb:
+        L.append("  his bar found: OFF by %s, ON by %s%s" % (pb.get("off"), pb.get("on"), "".join(
+            " | %s: %s" % (arm.upper(), "; ".join(cut_line(c) for c in cs)) for arm, cs in sorted((res.get("cuts") or {}).items()) if cs)))
     L.append("  cannot see: every bar he has not answered; stems/beams/flags/dots as their own kind; clef/key/meter where his bars carry none; pitch where his answer "
              "left a bar a question; marks where his answer did not sweep marks")
     return L
+
+
+def cut_line(c: dict) -> str:
+    """ROADMAP 2.618: one system we cut otherwise than the print, in words."""
+    parts = []
+    for k in c["cuts"]:
+        if k["kind"] == "merged":
+            parts.append("his bars %s written as ONE bar of ours (a barline missed)" % " and ".join(map(str, k["his_bars"])))
+        else:
+            parts.append("his bar %s written as %d bars of ours (a barline invented)" % (k["his_bars"][0], len(k["ours"])))
+    if c.get("his_unplaced"):
+        parts.append("no bar of ours stands in his bar(s) %s" % ", ".join(map(str, c["his_unplaced"])))
+    return "p%d system %d: ours %d bars, his %d; %s; from his bar %s on, each of his bars is paired with the bar of ours standing in its box" % (
+        c["page"], c["system"], c["ours"], c["his"], "; ".join(parts) or "bars numbered otherwise", c.get("from_bar"))
 
 
 SEEN_WORDS = (("hidden", "HIDDEN"), ("marked", "in a marked bar"), ("blue", "blue"), ("red", "red"))
@@ -2048,7 +2372,8 @@ def moves_for_arms(plate: str, off_xml: pathlib.Path, on_xml: pathlib.Path, off_
     """The lane report's call: two arms' written files and hosts -> the bar-truth moves (and the 12 naturals when the hosts are given).
     Never raises into the report: a failure is returned as `error` and printed by `lines_for_report`."""
     try:
-        res = compare_files(pathlib.Path(off_xml).read_text(), pathlib.Path(on_xml).read_text(), plate)
+        res = compare_files(pathlib.Path(off_xml).read_text(), pathlib.Path(on_xml).read_text(), plate,
+                            off_record=sibling_record(off_xml), on_record=sibling_record(on_xml))
         if off_hosts is not None and on_hosts is not None and NATURALS_PATH.exists():
             res["naturals"] = compare_naturals(off_hosts, on_hosts, plate)      # None on a plate he answered none for
         return res
@@ -2146,6 +2471,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     s.add_argument("--page", type=int, action="append")
     s.add_argument("--legacy-chord-tie", action="store_true")
     s.add_argument("--json")
+    s.add_argument("--record", help="the read's .mini-record.json (default: the one beside FILE): each written note's place on the page")
+    s.add_argument("--no-record", action="store_true", help="pair his bars with ours by cell number (before 2.618)")
     c = sub.add_parser("compare")
     c.add_argument("off")
     c.add_argument("on")
@@ -2155,6 +2482,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     c.add_argument("--off-symbols", help="the OFF arm's symbols.json (hosts with boxes), to score the single-note answers")
     c.add_argument("--on-symbols")
     c.add_argument("--json")
+    c.add_argument("--no-record", action="store_true", help="pair his bars with ours by cell number (before 2.618)")
     n = sub.add_parser("naturals")
     n.add_argument("symbols")
     n.add_argument("--plate", default="brahms")
@@ -2166,10 +2494,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print("bar truth refreshed from %s: %s" % (SESSION_BRANCH, ", ".join(ch) or "no change"))
         return 0
     if a.cmd == "score":
-        res = score_file(pathlib.Path(a.file).read_text(), a.plate, a.page, legacy_chord_tie=a.legacy_chord_tie)
+        rec = None if a.no_record else (a.record or sibling_record(a.file))
+        res = score_file(pathlib.Path(a.file).read_text(), a.plate, a.page, legacy_chord_tie=a.legacy_chord_tie, record=rec)
         t = tally(res["items"])
         print("bar truth, %s, page(s) held %s (not held: %s); bars found by place %s; %d measures, %d with no glyph"
               % (a.plate, res["covered"], res["not_covered"], res["bars"], res["measures"], res["unplaced"]))
+        print("  his bar paired with ours by %s%s" % (res["paired_by"], "" if not res["place_counts"] else
+              " (written notes with no box in the record %(no_box)d, standing in none of his boxes %(outside)d, in a box another bar of ours owns %(stray)d)" % res["place_counts"]))
+        for c in res["cuts"]:
+            print("  CUT OTHERWISE " + cut_line(c))
         print("  (wrong = HIDDEN: written plain in a bar with no red mark | in a marked bar: plain, but the file marks that bar red | blue | red;"
               " unread = nothing written, split the same way)")
         for k in ALL_KINDS:
@@ -2193,7 +2526,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             pathlib.Path(a.json).write_text(json.dumps(res, default=str))
         return 0
     if a.cmd == "compare":
-        res = compare_files(pathlib.Path(a.off).read_text(), pathlib.Path(a.on).read_text(), a.plate, a.page, legacy_chord_tie=a.legacy_chord_tie)
+        res = compare_files(pathlib.Path(a.off).read_text(), pathlib.Path(a.on).read_text(), a.plate, a.page, legacy_chord_tie=a.legacy_chord_tie,
+                            off_record=None if a.no_record else sibling_record(a.off), on_record=None if a.no_record else sibling_record(a.on))
         nat = None
         if a.off_symbols and a.on_symbols:
             nat = compare_naturals(json.loads(pathlib.Path(a.off_symbols).read_text())["hosts"], json.loads(pathlib.Path(a.on_symbols).read_text())["hosts"], a.plate)
