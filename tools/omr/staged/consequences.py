@@ -149,11 +149,20 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
         # extrapolation above for that head only; where the decision
         # abstained, or the head was never in its domain, the row stands
         # exactly as before.
+        hn_first = None
         far = log.verdict(Q.NOTEHEAD_POSITION, row.subject)
         if far is not None and far.outcome == Outcome.DECIDED \
                 and far.value is not None:
             pos = int(far.value)
             pos_basis = far.id
+        else:
+            # ROADMAP 2.614 (flag OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM, OFF): a half-note head's place DECIDED from its ink along its stem
+            # (`adjudicate_half_note_head_place`) replaces the box's row for that head only, as a far head's ledger place does; never a far head
+            hn = log.verdict(Q.HALF_NOTE_HEAD_PLACE, row.subject)
+            if hn is not None and hn.outcome == Outcome.DECIDED and hn.value is not None:
+                pos = int(hn.value)
+                pos_basis = hn.id
+                hn_first = pos
         in_force = _clef_change_at(log, row.subject, changes, candidates, header)
         if in_force is None and not settled:
             continue                                        # before any change, on a staff whose opening clef is unknown: unread
@@ -173,7 +182,7 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
             name = _pitch_from_position(pos, str(kind))
             if name is None:
                 continue
-            sv = _stacked_upper_verdict(log, row, pos_basis, str(kind), (pos_basis, crow.id))
+            sv = _stacked_upper_verdict(log, row, pos_basis, str(kind), (pos_basis, crow.id), first_step=hn_first)
             if sv is not None:
                 out.append(sv)
                 continue
@@ -214,7 +223,7 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
                             box_position=pos, ink_position=(int(round(float(ink))) if ink is not None else None),
                             ink_centre_why=(row.detail or {}).get("ink_centre_why")))))
             continue
-        sv = _stacked_upper_verdict(log, row, pos_basis, str(clef.value), (pos_basis, clef.id))
+        sv = _stacked_upper_verdict(log, row, pos_basis, str(clef.value), (pos_basis, clef.id), first_step=hn_first)
         if sv is not None:
             out.append(sv)
             continue
@@ -253,7 +262,7 @@ def _stacked_move_undone(log: Log, row: Any) -> Any:
     return row
 
 
-def _stacked_upper_verdict(log: Log, row: Any, pos_basis: str, kind: str, basis: tuple) -> Optional[Verdict]:
+def _stacked_upper_verdict(log: Log, row: Any, pos_basis: str, kind: str, basis: tuple, first_step: Optional[int] = None) -> Optional[Verdict]:
     """ROADMAP 2.516 (flag `OMR_STACKED_UPPER_SHARES_INK`; the row carries `stacked_upper_candidates` only with the flag ON): a stacked upper head
     whose position the whole-head middle moved and no hole confirmed is PITCHED at that step and carries both steps -- the whole head's and the
     box's -- as candidates, so EXPORT writes it GUESSED (blue; `export.stacked_upper_guess_of`). None for any other head, and for a head a decided
@@ -270,6 +279,11 @@ def _stacked_upper_verdict(log: Log, row: Any, pos_basis: str, kind: str, basis:
     # ROADMAP 2.610 (`OMR_BOXED_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, ON): "a half note sits where it looks like this page's own half notes" --
     # where the two witnesses do not agree, the page's own half-note pictures (gathered on the same row) choose among its own steps; blue.
     from . import head_place_second as _HPS
+    # ROADMAP 2.614 r6 (`first_step`, only with `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`): the head's place was read along its stem and stands
+    # FIRST, but the doubt the box's own readers had stays on the note (GUESSED, blue, their steps carried after it) -- the switch never makes a
+    # marked note plain (full-size p5 Viola 165, p9 Violin 268-269: the step read right, an alteration nobody read, written plain otherwise)
+    if first_step is not None:
+        pos_basis = row.id
     second, near, look = None, None, None
     if pos_basis == row.id and _HPS.enabled():
         # r16: the facts are GATHERED (`Q.HEAD_PLACE_SECOND_LOOK`, filed on the page-wide pass after every head has its ink place)
@@ -286,6 +300,8 @@ def _stacked_upper_verdict(log: Log, row: Any, pos_basis: str, kind: str, basis:
         # r4: a head no reading of its ink passed carries the steps its own ink covers -- even ONE is a guess, never written plain
         # ROADMAP 2.593 r2 (flag `OMR_HEAD_PLACE_FROM_INK`): two readings of the head's own ink fit -- the steps they allow, first the one
         # the row is filed at; written GUESSED (blue; `export.stacked_upper_guess_of` reads either reason)
+        if first_step is not None:
+            hc = [int(first_step)] + [int(s) for s in hc if int(s) != int(first_step)]
         hn = [_pitch_from_position(int(s), kind) for s in hc]
         if hn[0] is None:
             return None
@@ -304,6 +320,10 @@ def _stacked_upper_verdict(log: Log, row: Any, pos_basis: str, kind: str, basis:
     sc = d.get("stacked_upper_candidates")
     if not sc or pos_basis != row.id or len(sc) != 2:
         return None
+    if first_step is not None:
+        sc = [int(first_step)] + [int(s) for s in sc if int(s) != int(first_step)][:1]
+        if len(sc) < 2:
+            sc = sc + [int(first_step)]
     names = [_pitch_from_position(int(s), kind) for s in sc]
     if names[0] is None:
         return None

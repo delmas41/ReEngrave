@@ -1516,6 +1516,28 @@ def gather_stem_end_heads(log: Log, cells: Sequence[Any],
             print(f"  gather stem-end heads {cell_key}: {len(kept)} box(es), {n_orph} orphan stem(s)")
 
 
+def gather_half_note_heads_along_stem(log: Log, pws: Any, local: Dict[int, Tuple[int, int]], page_map: Any, *, progress: bool = False) -> None:
+    """ROADMAP 2.614 (flag `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, OFF; the caller gates). STAGED GATHER; decides nothing.
+
+    Every half-note unit of the page (head boxes of one cell joined by their ink): the half-note heads along its stems, read at each line
+    and space against this page's own half-note pictures (`half_note_heads_along_stem.read_page`), filed on each box as
+    `Q.HALF_NOTE_HEADS_ALONG_STEM`. Reads the page's ink, the page stroke map, and the page's stroke, glyph-stroke and claim rows; read only
+    by `adjudicators.position.adjudicate_half_note_head_place`. Nothing where the page stroke map was not made."""
+    from . import half_note_heads_along_stem as HN
+    if page_map is None or getattr(getattr(pws, "page", None), "binary", None) is None:
+        return
+    p = pws.page.page_index if hasattr(pws.page, "page_index") else 0
+    found, summary = HN.read_from(pws, page_map, local, HN.rows_from_log(log, p))
+    n = 0
+    for k, r in sorted(found.items()):
+        hd = r.get("head")
+        val = int(r["heads"][hd]["step"]) if hd is not None and not r.get("why") else HN.NO_HEAD
+        log.observe(R.glyph(*(int(x) for x in k.split("/")[1:])), Q.HALF_NOTE_HEADS_ALONG_STEM, val, reader=READERS.GEOMETRY, frame=FRAME_PAGE, **r)
+        n += 1
+    if progress:
+        print(f"  gather half-note heads along stem p{p}: {n} boxes; " + ", ".join(f"{k} {v}" for k, v in summary.items() if isinstance(v, int)), flush=True)
+
+
 def gather_stem_end_ledger_ink(log: Log, detections: Dict[str, List[Any]], pws: Any) -> None:
     """ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, ON since 2026-12-21; the caller gates). STAGED GATHER; decides nothing.
 
@@ -19867,6 +19889,11 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # are claimed or blanked). Files `Q.PAGE_ARC` rows only; claims nothing, decides nothing, NOTHING READS THE ROWS (step 2 binds them).
             from . import page_arcs as _page_arcs
             _page_arcs.gather_page_arcs(log, pws, cells, local, page_map_pre, progress=progress)
+        # ROADMAP 2.614 (flag OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM, default OFF): a half note's head read along its stem, at each line and space,
+        # against this page's own half-note pictures. AFTER every claim and the glyph strokes (it reads them), on the page stroke map; decides nothing.
+        from . import half_note_heads_along_stem as _HN
+        if _HN.enabled():
+            gather_half_note_heads_along_stem(log, pws, local, page_map_pre, progress=progress)
         # ⚠️ AFTER EVERYTHING, AND THAT IS A HARD EDGE OF ITS OWN. Two of the
         # ten position rows are PROMOTED off rows already on the record -- the
         # CV hairpins and the direction words, whose ink no detection carries
