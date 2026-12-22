@@ -19397,7 +19397,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         from . import barline_ink as _barline_ink
         if _barline_ink.enabled():
             from .stroke_map import split_joins_enabled as _sje
-            _barline_ink.attach(pws, local, {k: _left_edge_marks(pws, k) for k in {v[0] for v in local.values()}} if _sje() else None)
+            _barline_ink.attach(pws, local, {k: _left_edge_marks(pws, k) for k in {v[0] for v in local.values()}} if _sje() else None, cells)
         from . import barline_columns as _barline_columns            # ROADMAP 2.260a M1 (flag OMR_BARLINE_COLUMN_FACT, default ON): the columns' tilted lines, a fact
         barline_cols = _barline_columns.gather_barline_columns(log, pws, progress=progress)
         # ⚠️ ROADMAP 2.13. Pure geometry + OCR, no detections needed --
