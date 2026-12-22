@@ -425,7 +425,7 @@ class Q(_Vocab):
     #: `gather.gather_stem_end_ledger_ink`; read only by `notehead_precision.adjudicate_notehead_is_not_a_notehead` (the
     #: `stem_end_ink_unladdered` refusal). Never a step; it only ADDS.
     STEM_END_HEAD_LEDGER_INK = "stem_end_head_ledger_ink"
-    #: ROADMAP 2.614 (flag `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, built OFF; filed only with it ON): on each head box of a HALF-NOTE unit
+    #: ROADMAP 2.614 (flag `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, ON since 2026-12-22; filed only with it ON): on each head box of a HALF-NOTE unit
     #: (head boxes of one cell joined by their ink), the half-note heads read along the unit's stems at each line and space against this
     #: page's own half-note pictures (`half_note_heads_along_stem.read_page`). value: the step of the read head this box is (0 = the top
     #: line, counted at the stem's own x), or None (left as it is); detail: the unit, every head read (step, side, x, y, margin over the

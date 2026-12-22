@@ -1517,7 +1517,7 @@ def gather_stem_end_heads(log: Log, cells: Sequence[Any],
 
 
 def gather_half_note_heads_along_stem(log: Log, pws: Any, local: Dict[int, Tuple[int, int]], page_map: Any, *, progress: bool = False) -> None:
-    """ROADMAP 2.614 (flag `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, OFF; the caller gates). STAGED GATHER; decides nothing.
+    """ROADMAP 2.614 (flag `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, ON; the caller gates). STAGED GATHER; decides nothing.
 
     Every half-note unit of the page (head boxes of one cell joined by their ink): the half-note heads along its stems, read at each line
     and space against this page's own half-note pictures (`half_note_heads_along_stem.read_page`), filed on each box as
@@ -19889,7 +19889,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # are claimed or blanked). Files `Q.PAGE_ARC` rows only; claims nothing, decides nothing, NOTHING READS THE ROWS (step 2 binds them).
             from . import page_arcs as _page_arcs
             _page_arcs.gather_page_arcs(log, pws, cells, local, page_map_pre, progress=progress)
-        # ROADMAP 2.614 (flag OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM, default OFF): a half note's head read along its stem, at each line and space,
+        # ROADMAP 2.614 (flag OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM, default ON): a half note's head read along its stem, at each line and space,
         # against this page's own half-note pictures. AFTER every claim and the glyph strokes (it reads them), on the page stroke map; decides nothing.
         from . import half_note_heads_along_stem as _HN
         if _HN.enabled():

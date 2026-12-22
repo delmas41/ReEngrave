@@ -156,7 +156,7 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
             pos = int(far.value)
             pos_basis = far.id
         else:
-            # ROADMAP 2.614 (flag OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM, OFF): a half-note head's place DECIDED from its ink along its stem
+            # ROADMAP 2.614 (flag OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM, ON): a half-note head's place DECIDED from its ink along its stem
             # (`adjudicate_half_note_head_place`) replaces the box's row for that head only, as a far head's ledger place does; never a far head
             hn = log.verdict(Q.HALF_NOTE_HEAD_PLACE, row.subject)
             if hn is not None and hn.outcome == Outcome.DECIDED and hn.value is not None:

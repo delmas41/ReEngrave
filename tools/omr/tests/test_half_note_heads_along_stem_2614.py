@@ -1,4 +1,4 @@
-"""ROADMAP 2.614 (STAGED; flag `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, built OFF): a half note's head is read along its stem.
+"""ROADMAP 2.614 (STAGED; flag `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, landed ON 2026-12-22): a half note's head is read along its stem.
 
 Rule (ours, in a musician's words): at each line and space the stem passes, a head is there where the ink beside the stem looks like
 this page's own half-note heads; two heads a second apart on opposite sides of the stem are two notes, on the same side one head seen
@@ -180,11 +180,13 @@ def test_adjudicate_leaves_a_far_heads_unit_to_its_ledgers():
     assert all(v.outcome == Outcome.DECIDED for v in run(False))
 
 
-def test_switch_is_off_unless_set(monkeypatch):
+def test_switch_default_is_on_and_deny_list(monkeypatch):
+    """landed 2026-12-22: unset = ON; 0/false/no/off and the empty string turn it off."""
     monkeypatch.delenv(H.ENV, raising=False)
-    assert not H.enabled()
+    assert H.enabled()
+    for v in ("0", "", "false", "no", "off", " OFF "):
+        monkeypatch.setenv(H.ENV, v)
+        assert not H.enabled(), v
     for v in ("1", "true", "yes", "on"):
         monkeypatch.setenv(H.ENV, v)
-        assert H.enabled()
-    monkeypatch.setenv(H.ENV, "0")
-    assert not H.enabled()
+        assert H.enabled(), v

@@ -1,4 +1,4 @@
-"""ROADMAP 2.614 -- A HALF NOTE'S HEAD IS READ ALONG ITS STEM (flag `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, default OFF). STAGED.
+"""ROADMAP 2.614 -- A HALF NOTE'S HEAD IS READ ALONG ITS STEM (flag `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, default ON since 2026-12-22). STAGED.
 
 THE RULE (ours, in Sean's words on seconds; built from Probe AY rounds 1-7 and lane 2.614 rounds 1-2, loss-ledger FINDINGS):
     Along every stem that touches the note, at each line and space the stem passes, a half note's head is there where the ink at that
@@ -64,8 +64,8 @@ WHY_BEYOND = "a_head_beyond_the_staff"
 
 
 def enabled() -> bool:
-    """`OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM` (ROADMAP 2.614), OFF by default: on only for 1/true/yes/on."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM` (ROADMAP 2.614), ON by default (landed 2026-12-22; deny-list: 0, empty, false, no or off disables)."""
+    return os.environ.get(ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _poh():

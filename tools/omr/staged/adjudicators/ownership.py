@@ -2482,7 +2482,7 @@ def _head_step(ev: Evidence, head_row: Any) -> Tuple[Optional[int], str]:
         if v.outcome is Outcome.DECIDED and v.value is not None:
             return int(v.value), "ledger"
         return None, "far_head_ledger_unread"
-    # ROADMAP 2.614 (flag OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM, OFF; no verdict without it): a half-note head's place read from the ink along its stem,
+    # ROADMAP 2.614 (flag OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM, ON; no verdict without it): a half-note head's place read from the ink along its stem,
     # the place `restate_pitch` writes -- so a tie is asked of the steps the file will hold
     hn = ev.verdict(Q.HALF_NOTE_HEAD_PLACE, subject=head_row.subject) if Q.HALF_NOTE_HEAD_PLACE in ev._spec.wants else None
     if hn is not None:

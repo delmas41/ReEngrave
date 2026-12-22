@@ -1,4 +1,4 @@
-"""ROADMAP 2.614 round 7 controls (STAGED; flag `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, built OFF): what hangs on a half-note head
+"""ROADMAP 2.614 round 7 controls (STAGED; flag `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, landed ON 2026-12-22): what hangs on a half-note head
 read along its stem -- its tie or slur, its doubt, an alteration a tie carries.
 
 Every control is built from the RECORD ROWS of a real mark on Sean's full-size Litolff truth pages (copied from the lane's replay of the
@@ -37,7 +37,7 @@ def on(monkeypatch):
 
 @pytest.fixture
 def off(monkeypatch):
-    monkeypatch.delenv(H.ENV, raising=False)
+    monkeypatch.setenv(H.ENV, "0")
 
 
 # ── (a1) p8 Horn 251-252: the binder's own evidence for the run (litB record, `Q.PAGE_ARC_BINDING` kind_evidence) ──────────────────────
@@ -268,14 +268,14 @@ def test_c_the_control_fails_with_the_switch_off(off):
 
 # ── one rule in one place: the head boxed twice ─────────────────────────────────────────────────────────────────────────────────────────
 def test_one_head_boxed_twice_reads_the_stem_only_with_its_switch(monkeypatch):
-    """switch unset: the map is 2.610's pictures alone, and the reading along the stem is never asked (the file byte-identical to main's)"""
+    """switch off ("0"): the map is 2.610's pictures alone, and the reading along the stem is never asked (the file byte-identical to main's)"""
     pic = {"glyph/1/1/2/14/3": "glyph/1/1/2/14/11"}
 
     def never(rec):
         raise AssertionError("the reading along the stem is not asked with its switch off")
     monkeypatch.setattr(E, "_one_head_boxed_twice_by_pictures", lambda rec: dict(pic))
     monkeypatch.setattr(E, "_half_note_heads_seen_again", never)
-    monkeypatch.delenv(H.ENV, raising=False)
+    monkeypatch.setenv(H.ENV, "0")
     assert E._one_head_boxed_twice(object()) == pic
     monkeypatch.setenv(H.ENV, "1")
     with pytest.raises(AssertionError):

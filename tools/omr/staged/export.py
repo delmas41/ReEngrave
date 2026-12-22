@@ -11299,7 +11299,7 @@ def _kept_by_ledger_ink_heads(rec: "Record") -> frozenset:
 
 
 def _half_note_heads_seen_again(rec: "Record") -> Dict[str, str]:
-    """ROADMAP 2.614 (`OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, OFF): head box -> the box that writes its head instead. ADJUDICATE read the
+    """ROADMAP 2.614 (`OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, ON): head box -> the box that writes its head instead. ADJUDICATE read the
     boxes of one half-note head (`Q.HALF_NOTE_HEAD_PLACE`: `half_note_head_read` and the `half_note_head_seen_again` boxes naming it as
     `keeper`) -- every one at the same step, so which box is written changes no value: the one its stem joins by ink (`Q.HEAD_STEM` decided)
     writes it, else ADJUDICATE's keeper; never a box refused as a head. Empty with the switch off (no rows)."""
@@ -11340,7 +11340,7 @@ def _one_head_boxed_twice(rec: "Record") -> Dict[str, str]:
     the stem (`Q.HEAD_STEM`). Never written a second time, counted `mark_group_duplicate` (`_place_noteheads`); an arc bound to the box not
     written is moved to the box that is (`export_unison.written_member`). Empty with the switch off.
 
-    ROADMAP 2.614 (`OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, OFF): the SAME rule's second witness -- a half-note head read along its stem
+    ROADMAP 2.614 (`OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, ON): the SAME rule's second witness -- a half-note head read along its stem
     (`_half_note_heads_seen_again`). Where that reading DECIDED a box, it says which box writes the head (every box of one read head stands at
     one step); a box it did not decide keeps the pictures' answer, moved on to the box that writes its keeper. Empty with that switch off,
     so the map is exactly 2.610's."""

@@ -136,4 +136,7 @@ def test_switch_off_the_export_drops_nothing(monkeypatch):
     class Rec:
         def obs_of(self, q):
             raise AssertionError("not read with the switch off")
+
+        def verdicts_of(self, q):          # the real record's (export.py `_Rec.verdicts_of`): a record holding no verdicts of a kind answers []
+            return []                      # 2.614 (default ON since 2026-12-22) asks it; 2.610's switch off still reads no observation
     assert export._one_head_boxed_twice(Rec()) == {}
