@@ -2481,6 +2481,11 @@ def _head_step(ev: Evidence, head_row: Any) -> Tuple[Optional[int], str]:
         if v.outcome is Outcome.DECIDED and v.value is not None:
             return int(v.value), "ledger"
         return None, "far_head_ledger_unread"
+    # ROADMAP 2.614 (flag OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM, OFF; no verdict without it): a half-note head's place read from the ink along its stem,
+    # the place `restate_pitch` writes -- so a tie is asked of the steps the file will hold
+    hn = ev.verdict(Q.HALF_NOTE_HEAD_PLACE, subject=head_row.subject) if Q.HALF_NOTE_HEAD_PLACE in ev._spec.wants else None
+    if hn is not None and hn.outcome is Outcome.DECIDED and hn.value is not None:
+        return int(hn.value), "half_note_head_ink"
     for p in _place_rows(ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=head_row.subject), ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject)):
         r = (p.detail or {}).get("rounded")
         if r is None:
@@ -3923,7 +3928,7 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
     # `Q.ACCIDENTAL_OWNER` (which head a printed accidental alters).
     wants=(Q.ARC_BOX, Q.NOTEHEAD_STAFF_POSITION, Q.NOTEHEAD_STAFF_POSITION_INK, Q.GLYPH_BOX, Q.STEM,
            Q.ARC_OWNER, Q.ARC_IS_NOT_AN_ARC, Q.GLYPH_OWNER,
-           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_BOX, Q.NOTEHEAD_POSITION,
+           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_BOX, Q.NOTEHEAD_POSITION, Q.HALF_NOTE_HEAD_PLACE,
            Q.ACCIDENTAL_STAFF_POSITION, Q.ACCIDENTAL_OWNER,
            Q.CELL_STAFF_SPACE, Q.SYSTEM_ARC, Q.DIRECTION_WORD, Q.WEDGE_BOX,
            # ROADMAP 2.305 r6 (read only with `OMR_PAGE_ARC_WRITE` ON, `arc_claim.rule_enabled`): a head's ink centre (2.290) and the unread head ink
@@ -7410,8 +7415,8 @@ def _stacked_tie_and_slur(ctx: Dict[int, Dict[str, Any]]) -> None:
     composed_from=(Q.PAGE_ARC, Q.GLYPH_BOX, Q.NOTEHEAD_STAFF_POSITION),
     scope=Kind.PAGE,
     wants=(Q.PAGE_ARC, Q.ARC_BOX, Q.NOTEHEAD_STAFF_POSITION, Q.NOTEHEAD_STAFF_POSITION_INK, Q.GLYPH_BOX, Q.STEM, Q.ARC_OWNER, Q.ARC_IS_NOT_AN_ARC, Q.GLYPH_OWNER,
-           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_BOX, Q.NOTEHEAD_POSITION, Q.ACCIDENTAL_STAFF_POSITION, Q.ACCIDENTAL_OWNER, Q.CELL_STAFF_SPACE,
-           Q.MARK_GROUP, Q.PAGE_STROKE, Q.CLAIMED_AREA, Q.STAFF_LINES),
+           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_BOX, Q.NOTEHEAD_POSITION, Q.HALF_NOTE_HEAD_PLACE, Q.ACCIDENTAL_STAFF_POSITION, Q.ACCIDENTAL_OWNER,
+           Q.CELL_STAFF_SPACE, Q.MARK_GROUP, Q.PAGE_STROKE, Q.CLAIMED_AREA, Q.STAFF_LINES),
     subjects_from=Q.PAGE_ARC,
     reasons=("bound", "none_bound", "no_witnessed_run"),
     mode=Mode.ADDITIVE,

@@ -4214,6 +4214,29 @@ def _arc_reading(rec: Record) -> Dict[str, Any]:
                                                          "drawn_only": True}
                     n += 1
             counts.append(("page_arc_kind_unread_runs_to_draw", n))
+    # ROADMAP 2.614 (OFF): an arc bound to a half-note head box that is that head SEEN AGAIN (written once, by its keeper) is bound to the keeper
+    again = _half_note_heads_seen_again(rec)
+    if again:
+        n = 0
+        for t in (ties, record_ties):
+            if t is None:
+                continue
+            for key in list(t["pairs"]):
+                new = (again.get(key[0], key[0]), again.get(key[1], key[1]))
+                if new != key and new[0] != new[1]:
+                    t["pairs"].setdefault(new, []).extend(t["pairs"].pop(key))
+                    if key in t.get("reasons", {}):
+                        t["reasons"].setdefault(new, set()).update(t["reasons"].pop(key))
+                    n += t is ties
+        for k, sl in slurs.items():
+            for end in ("start", "stop"):
+                if sl.get(end) in again:
+                    sl[end] = again[sl[end]]; n += 1
+        for key in list(pa_ties):
+            new = (again.get(key[0], key[0]), again.get(key[1], key[1]))
+            if new != key:
+                pa_ties[new] = pa_ties.pop(key)
+        counts.append(("arc_end_moved_to_the_head_its_box_doubles", n))
     return {"plan": plan, "record_ties": record_ties, "ties": ties, "pa_ties": pa_ties, "slurs": slurs, "counts": counts}
 
 
@@ -11198,21 +11221,36 @@ def _kept_by_ledger_ink_heads(rec: "Record") -> frozenset:
 
 
 def _half_note_heads_seen_again(rec: "Record") -> Dict[str, str]:
-    """ROADMAP 2.614 (`OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, OFF): head box -> the box that writes its head instead, where ADJUDICATE
-    read the box as a half-note head another box of its unit already writes (`Q.HALF_NOTE_HEAD_PLACE`, reason `half_note_head_seen_again`,
-    from the head's own ink along its stem). Only where the keeper itself stands (not refused as a head). Empty with the switch off (no rows)."""
+    """ROADMAP 2.614 (`OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, OFF): head box -> the box that writes its head instead. ADJUDICATE read the
+    boxes of one half-note head (`Q.HALF_NOTE_HEAD_PLACE`: `half_note_head_read` and the `half_note_head_seen_again` boxes naming it as
+    `keeper`) -- every one at the same step, so which box is written changes no value: the one its stem joins by ink (`Q.HEAD_STEM` decided)
+    writes it, else ADJUDICATE's keeper; never a box refused as a head. Empty with the switch off (no rows)."""
     from .adjudicators import position as _pos
-    out: Dict[str, str] = {}
+    groups: Dict[str, List[str]] = {}
     for v in rec.verdicts_of(Q.HALF_NOTE_HEAD_PLACE):
-        if v.get("outcome") != "decided" or v.get("reason") != _pos.HALF_NOTE_SEEN_AGAIN:
+        if v.get("outcome") != "decided" or rec.verdict(Q.HALF_NOTE_HEAD_PLACE, v["subject"]) is not v:
             continue
-        keeper = (v.get("detail") or {}).get("keeper")
-        if not keeper:
+        if v.get("reason") == _pos.HALF_NOTE_READ:
+            groups.setdefault(str(v["subject"]), []).insert(0, str(v["subject"]))
+        elif v.get("reason") == _pos.HALF_NOTE_SEEN_AGAIN and (v.get("detail") or {}).get("keeper"):
+            groups.setdefault(str(v["detail"]["keeper"]), []).append(str(v["subject"]))
+
+    def stands(sub):
+        kv = rec.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, sub)
+        return not (kv is not None and kv.get("outcome") == "decided" and kv.get("value") is True)
+
+    def stemmed(sub):
+        hv = rec.verdict(Q.HEAD_STEM, sub)
+        return hv is not None and hv.get("outcome") == "decided" and hv.get("value") is not None
+    out: Dict[str, str] = {}
+    for keeper, members in groups.items():
+        live = [m for m in members if stands(m)]
+        if len(live) < 2:
             continue
-        kv = rec.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, keeper)
-        if kv is not None and kv.get("outcome") == "decided" and kv.get("value") is True:
-            continue                                  # the keeper is refused: this box stays the head's
-        out[v["subject"]] = keeper
+        writer = next((m for m in live if stemmed(m)), keeper if keeper in live else live[0])
+        for m in live:
+            if m != writer:
+                out[m] = writer
     return out
 
 
