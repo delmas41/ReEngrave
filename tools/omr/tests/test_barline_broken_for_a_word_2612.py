@@ -5,14 +5,16 @@ The rule (wording ours, Sean 2026-12-21 shown Sheet B: "Yes, build it"): "A barl
 in the system, whether the staff holds notes or rests. Between the staves the printer may break it for a word. A row of stems stands only
 where there are notes, and each stem ends at a notehead. A row of stems right beside a real barline is never a second barline."
 
-Controls from REAL page ink (`fixtures/barline_broken_for_a_word_2612.json.gz`, cut by the lane from the 600 dpi render: the system's full
-height and an x window, with the page-wide pass's own clusters, votes and per-staff x, and the old rule's lists for that system):
+Controls from REAL page ink (`fixtures/barline_broken_for_a_word_2612.json.gz`, cut by the lane from the 600 dpi render: each WHOLE system
+(full height and width, so its own narrowest bar is read as on the page), with the page-wide pass's own clusters, votes and per-staff x, and the old rule's lists for that system):
   * the missed barline -- full-size Litolff (imslp575951) p7 s0 x=3155, his 218|219, stopped between the staves for "sempre piu p": READ;
   * the invented column and its real neighbour -- full-size p8 s1 x=2854, a tutti chord's stems 3.5 spaces right of the barline at 2746:
     ONE barline;
   * two barlines broken in some gaps that read right today (full-size p1 s0 x=1407, pocket imslp984073 p2 s0 x=774): STAY;
   * two refused look-alikes, chord stems on many staves (full-size p1 s0 x=1688 and 1891; Breitkopf imslp317803 p1 s0 x=2022): STAY
-    REFUSED.
+    REFUSED;
+  * round 2: Eulenburg (imslp575952) p17 s1 x=1083, a chord's stems 3.5 spaces beside its barline, worst gap 0.49: never read as a
+    second barline, even with the share lowered to 0.45.
 Each control is shown to fail with its guard removed (the share raised or lowered past the measured fills, or the switch off).
 """
 from __future__ import annotations
@@ -140,9 +142,29 @@ class TestBarlineBrokenForAWord(unittest.TestCase):
                 xs, _e, _c, _ = _read(name, may_break=True, stems_beside=True)
                 self.assertFalse(_has(xs0, x), (name, x))
                 self.assertFalse(_has(xs, x), (name, x))
-                with mock.patch.object(M, "BROKEN_RULE_SHARE_OF_SURE", 0.0):
+                with mock.patch.object(M, "BROKEN_RULE_SHARE_OF_SURE", 0.0), mock.patch.object(M, "BROKEN_NEVER_BESIDE_A_BARLINE", False):
                     xs1, _e, _c, _ = _read(name, may_break=True)
                 self.assertTrue(_has(xs1, x), (name, x))
+
+    def test_stems_beside_a_barline_are_never_read_as_a_broken_barline(self):
+        """Round 2, Eulenburg (imslp575952) p17 s1 x=1083: a chord's stems and heads 3.5 spaces left of the real barline (x=1196), worst usual
+        gap 0.49 of the sure fill -- 0.01 under the share. With the share lowered to 0.45 and the never removed it is READ as a second
+        barline (the control fails); with the never in place it is refused and counted; at the real share it is refused as today."""
+        name = "stems_beside_broken_share_eulenburg"
+        xs0, _e, _c, _ = _read(name)
+        xs, _e, _c, _ = _read(name, may_break=True, stems_beside=True)
+        self.assertFalse(_has(xs0, 1083))
+        self.assertFalse(_has(xs, 1083))
+        self.assertTrue(_has(xs, 1196))
+        with mock.patch.object(M, "BROKEN_RULE_SHARE_OF_SURE", 0.45), mock.patch.object(M, "BROKEN_NEVER_BESIDE_A_BARLINE", False):
+            xs1, _e, _c, _ = _read(name, may_break=True, stems_beside=True)
+        self.assertTrue(_has(xs1, 1083) and _has(xs1, 1196))
+        with mock.patch.object(M, "BROKEN_RULE_SHARE_OF_SURE", 0.45):
+            xs2, _e, counts, census = _read(name, may_break=True, stems_beside=True)
+        self.assertFalse(_has(xs2, 1083))
+        self.assertTrue(_has(xs2, 1196))
+        self.assertEqual(counts.get("n_barline_columns_broken_beside_a_barline"), 1)
+        self.assertTrue(any(l["what"] == "broken_beside_a_barline" for l in census))
 
     def test_unset_is_the_old_reading(self):
         """Both switches unset: the call is the old call -- same columns, same evidence, same counters, on every cut-out."""

@@ -202,6 +202,8 @@ _DETECT_BARLINES_COUNTER_KEYS = frozenset({
     "n_barline_columns_broken_near_miss",
     "n_barline_columns_stems_beside_a_barline",
     "n_barline_columns_close_pair_unsettled",
+    "n_barline_columns_broken_beside_a_barline",
+    "n_barline_columns_broken_unsettled",
 })
 _EXTRACT_MEASURES_COUNTER_KEYS = frozenset({
     "n_one_line_staves_excluded_from_cells",
@@ -1192,6 +1194,11 @@ STEMS_BESIDE_ENV = "OMR_STEMS_BESIDE_A_BARLINE_ARE_NOT_A_BARLINE"
 #: every gap would read that chord (6 of its 7 gaps at 0.5 or more): it is counted as a near miss instead.
 BROKEN_RULE_SHARE_OF_SURE = 0.5
 
+#: ROADMAP 2.612 r2: the never of switch 1 -- "a row of stems right beside a real barline is never a second barline" -- held. A module
+#: constant only so the control can show the never doing the work (Eulenburg p17 s1 x=1083, read with the share lowered to 0.45 and
+#: this False); never a switch.
+BROKEN_NEVER_BESIDE_A_BARLINE = True
+
 
 def _staged_allow(env: str, pws=None) -> bool:
     """Allow-list switch (1/true/yes/on enables), read only for a page the STAGED page-wide pass reads (`pws.staged_page_wide`): a LEGACY
@@ -1483,10 +1490,13 @@ def _system_barline_columns(bin_img, staves, clusters, cluster_obs, x_by_staff_o
         `BROKEN_RULE_SHARE_OF_SURE` of the rows this system's sure (through-ink) barlines ink there (`_gap_rule_fill`). Whether the break IS
         a word is not known here: the words are read later on the page (GATHER, after `extract_measures`), so the ink test alone decides.
         Never from stems alone: a column that leaves any usual gap less than that share filled is not read by this rule; one that fills
-        most (75%) but not all is a near miss, kept as today and COUNTED.
+        most (75%) but not all is a near miss, kept as today and COUNTED. And never beside a real barline (r2, the rule's own second
+        sentence): a candidate nearer a sure barline than this system's narrowest bar between sure barlines is a row of stems, left as today
+        and counted; where that nearness cannot be read (fewer than two sure barlines) or two candidates stand nearer each other than a bar
+        can be, the rule does not pick: both left as today, counted.
       * `stems_beside` (`OMR_STEMS_BESIDE_A_BARLINE_ARE_NOT_A_BARLINE`): `_drop_close_outliers` no longer decides here (`accepted_raw`, the
         columns before it, is the old decision read). A column kept only on the old rule's word (ABSTAIN) that does not run through the
-        usual gaps even broken, standing nearer a barline that does than this system's narrowest bar between such barlines, is not a second
+        usual gaps even broken, standing nearer a barline that does than this system's narrowest bar between SURE barlines, is not a second
         barline (counted). A column that does not fill the gaps but has no such neighbour, or a pair where neither runs through: kept as
         today (the old rule's choice), COUNTED as unsettled.
     `census`, when given, receives one line per column these switches read or could not settle.
@@ -1582,16 +1592,41 @@ def _system_barline_columns(bin_img, staves, clusters, cluster_obs, x_by_staff_o
                            "worst_gap_share_of_sure": None if broken_share[i] is None else round(broken_share[i], 3),
                            "gaps_at_share": round(broken_frac[i], 3), **kw})
 
-    # the barlines that run through (sure, and -- with `may_break` -- broken for a word): the neighbours a row of stems is measured against
+    # "Nearer than a bar can be" (ROADMAP 2.612 r2), read the same way for both switches: nearer a SURE barline (a through-ink column) than
+    # this system's narrowest bar between two sure barlines. Sized from the system's own sure barlines only, so a broken-read candidate
+    # never narrows it.
+    sure_x = sorted(x for x, votes, crossed in cands if x - x_lo >= edge and _through(votes, crossed)[0]) if reads_fill else []
+    narrowest = min((b - a for a, b in zip(sure_x, sure_x[1:])), default=None)
+
+    def _nearest_sure(x: int):
+        return min((abs(x - r) for r in sure_x), default=None)
+
+    # switch 1's candidates and what the never says of each: "read", "beside" (a row of stems right beside a real barline is never a
+    # second barline -- switch 1 obeys it too), "unsettled" (the nearness cannot be read: fewer than two sure barlines, or two broken
+    # candidates nearer each other than a bar can be -- the rule does not pick; both left as today, counted)
+    broken_fate: dict[int, str] = {}
+    if may_break:
+        bc = [i for i, (x, votes, crossed) in enumerate(cands)
+              if x - x_lo >= edge and not _through(votes, crossed)[0] and len(votes) / n > 0.5 and _runs_through_broken(i)]
+        for i in bc:
+            x = cands[i][0]
+            near = _nearest_sure(x)
+            if narrowest is None or near is None:
+                broken_fate[i] = "unsettled"
+            elif near < narrowest and BROKEN_NEVER_BESIDE_A_BARLINE:
+                broken_fate[i] = "beside"
+            else:
+                broken_fate[i] = "read"
+        for i in bc:
+            for j in bc:
+                if i != j and broken_fate[i] != "beside" and broken_fate[j] != "beside" and narrowest is not None \
+                        and abs(cands[i][0] - cands[j][0]) < narrowest and BROKEN_NEVER_BESIDE_A_BARLINE:
+                    broken_fate[i] = "unsettled"
+
+    # the barlines that run through (sure, and -- with `may_break` -- broken for a word, read): the neighbours a row of stems is measured against
     running: list[int] = []
     if stems_beside:
-        for i, (x, votes, crossed) in enumerate(cands):
-            if x - x_lo < edge:
-                continue
-            if _through(votes, crossed)[0] or (may_break and len(votes) / n > 0.5 and _runs_through_broken(i)):
-                running.append(x)
-        running.sort()
-    narrowest = min((b - a for a, b in zip(running, running[1:])), default=None)
+        running = sorted(set(sure_x) | {cands[i][0] for i, f in broken_fate.items() if f == "read"})
 
     for i, (x, votes, crossed) in enumerate(cands):
         if x - x_lo < edge:
@@ -1612,7 +1647,17 @@ def _system_barline_columns(bin_img, staves, clusters, cluster_obs, x_by_staff_o
             continue
         frac = len(votes) / n
         if may_break and frac > 0.5:
-            if _runs_through_broken(i):
+            fate = broken_fate.get(i)
+            if fate == "beside":
+                # a row of stems right beside a real barline is never a second barline: left as today, counted
+                _bump(counts, "n_barline_columns_broken_beside_a_barline")
+                near = _nearest_sure(x)
+                _line(i, x, votes, "broken_beside_a_barline", was_cut=was_cut(x), beside_sp=round(near / sp_sys, 2),
+                      narrowest_bar_sp=round(narrowest / sp_sys, 2))
+            elif fate == "unsettled":
+                _bump(counts, "n_barline_columns_broken_unsettled")
+                _line(i, x, votes, "broken_unsettled", was_cut=was_cut(x))
+            elif fate == "read":
                 # a barline the printer breaks for a word: it runs top line to bottom line on the staves and through every usual gap
                 span_staves: set[int] = set(votes)
                 for g in consensus:
@@ -1626,9 +1671,11 @@ def _system_barline_columns(bin_img, staves, clusters, cluster_obs, x_by_staff_o
                 _bump(counts, "n_barline_columns_broken_for_a_word")
                 if not was_cut(x):
                     _bump(counts, "n_barline_columns_added_missed")
-                _line(i, x, votes, "broken_for_a_word", was_cut=was_cut(x))
+                near = _nearest_sure(x)
+                _line(i, x, votes, "broken_for_a_word", was_cut=was_cut(x),
+                      nearest_sure_in_narrowest_bars=None if (near is None or not narrowest) else round(near / narrowest, 3))
                 continue
-            if broken_frac[i] >= 0.75:
+            elif broken_frac[i] >= 0.75:
                 # fills most of the usual gaps but leaves one under the share: the rule cannot tell -- kept as today, counted
                 _bump(counts, "n_barline_columns_broken_near_miss")
                 _line(i, x, votes, "broken_near_miss", was_cut=was_cut(x))
@@ -1645,7 +1692,8 @@ def _system_barline_columns(bin_img, staves, clusters, cluster_obs, x_by_staff_o
                     # a row of stems right beside a real barline is never a second barline
                     _bump(counts, "n_barline_columns_stems_beside_a_barline")
                     _line(i, x, votes, "stems_beside_a_barline", beside_sp=round(near / sp_sys, 2),
-                          narrowest_bar_sp=round(narrowest / sp_sys, 2))
+                          narrowest_bar_sp=round(narrowest / sp_sys, 2),
+                          nearest_sure_in_narrowest_bars=round(near / narrowest, 3))
                     continue
             if stems_beside and not was_cut_today(x):
                 # the old rule's blind tie-break dropped it today; neither the ink nor a neighbour settles it -- kept as today, counted
