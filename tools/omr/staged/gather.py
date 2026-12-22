@@ -1528,7 +1528,12 @@ def gather_half_note_heads_along_stem(log: Log, pws: Any, local: Dict[int, Tuple
         return
     p = pws.page.page_index if hasattr(pws.page, "page_index") else 0
     found, summary = HN.read_from(pws, page_map, local, HN.rows_from_log(log, p))
-    n = HN.file_rows(log, found, reader=READERS.GEOMETRY, frame=FRAME_PAGE)
+    n = 0
+    for k, r in sorted(found.items()):
+        hd = r.get("head")
+        val = int(r["heads"][hd]["step"]) if hd is not None and not r.get("why") else HN.NO_HEAD
+        log.observe(Subject.from_key(k), Q.HALF_NOTE_HEADS_ALONG_STEM, val, reader=READERS.GEOMETRY, frame=FRAME_PAGE, **r)
+        n += 1
     if progress:
         print(f"  gather half-note heads along stem p{p}: {n} boxes; " + ", ".join(f"{k} {v}" for k, v in summary.items() if isinstance(v, int)), flush=True)
 

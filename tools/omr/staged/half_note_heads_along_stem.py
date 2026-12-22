@@ -715,7 +715,8 @@ def read_from(pws: Any, page_map: Any, local: Dict[int, Tuple[int, int]], rows: 
 
 
 def file_rows(log: Any, found: Dict[str, Dict[str, Any]], *, reader: str, frame: str) -> int:
-    """file `Q.HALF_NOTE_HEADS_ALONG_STEM` on each box of a unit the reader looked at; value the step of the head the box is, -1000 none"""
+    """the replay's copy of `gather.gather_half_note_heads_along_stem`'s filing (a saved record, no page gather): `Q.HALF_NOTE_HEADS_ALONG_STEM`
+    on each box of a unit the reader looked at; value the step of the head the box is, `NO_HEAD` none"""
     from .record import Q, Subject
     n = 0
     for k, r in sorted(found.items()):
