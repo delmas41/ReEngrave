@@ -1207,25 +1207,23 @@ def _written_slurs(chain: List[dict], wbars: List[Optional[dict]]) -> List[dict]
             ev.append((pos, e["t"], 0 if e["type"] == "stop" else 1, n, e))
     ev.sort(key=lambda x: x[:4])
     open_: Dict[str, tuple] = {}
-    blue: set = set()          # ROADMAP 2.593 r8: ends (as tuples) the file drew blue; a slur is blue where either end is
     out: List[dict] = []
+    # ROADMAP 2.593 r8 / 2.608 r5: a slur is blue where either of ITS OWN ends is drawn blue -- by the slur number it was paired on, never by the note: two
+    # arcs may start (or stop) on one note and only the guessed arc's element is blue (Brahms p1 Viola bar 18)
     for pos, t, _o, _n, e in ev:
         end = (pos, t, e.get("pitch"))
-        if e.get("blue"):
-            blue.add(end)
+        isb = bool(e.get("blue"))
         if e["type"] == "start":
             if e["number"] in open_:
-                out.append(dict(start=open_.pop(e["number"]), stop=None))
-            open_[e["number"]] = end
+                s_, b_ = open_.pop(e["number"])
+                out.append(dict(start=s_, stop=None, **({"blue": True} if b_ else {})))
+            open_[e["number"]] = (end, isb)
         elif e["number"] in open_:
-            out.append(dict(start=open_.pop(e["number"]), stop=end))
+            s_, b_ = open_.pop(e["number"])
+            out.append(dict(start=s_, stop=end, **({"blue": True} if (b_ or isb) else {})))
         else:
-            out.append(dict(start=None, stop=end))
-    out.extend(dict(start=s, stop=None) for s in open_.values())
-    if blue:
-        for ws in out:
-            if ws["start"] in blue or ws["stop"] in blue:
-                ws["blue"] = True
+            out.append(dict(start=None, stop=end, **({"blue": True} if isb else {})))
+    out.extend(dict(start=s_, stop=None, **({"blue": True} if b_ else {})) for s_, b_ in open_.values())
     return out
 
 
