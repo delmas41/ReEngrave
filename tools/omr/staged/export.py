@@ -719,6 +719,25 @@ def _arc_follows_guess_index(rec: "Record") -> Dict[str, List[Dict[str, Any]]]:
                         "word": _hpi.ARC_FOLLOWS_GUESS_WORD, "run": str(r_.get("row")),
                         "candidates": [{"value": k, "support": 1.0} for k in fg.get("candidates") or ()],
                         "chosen": {"value": fg.get("chosen")}})
+    from . import arc_open_end as _aoe
+    if _aoe.enabled():
+        # ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default OFF): a WRITTEN run an end of which only the carried curve, or (round 4) the tip just
+        # past its note, bound is GUESSED -- its two notes carry the guess (the note bound, and the next note or the end left open as before) and the arc's
+        # own element is drawn blue, by 2.593's marking, with its own words (`og["word"]`)
+        for v in rec.verdicts_of(Q.PAGE_ARC_BINDING):
+            if rec.verdict(Q.PAGE_ARC_BINDING, v["subject"]) is not v:
+                continue
+            for r_ in (v.get("detail") or {}).get("runs") or ():
+                og = r_.get("open_end_guessed")
+                if not og or r_.get("status") != _page_arc_bind.WRITTEN or not r_.get("start") or not r_.get("stop"):
+                    continue
+                for role in ("start", "stop"):
+                    idx.setdefault(str(r_[role]), []).append({
+                        "stage": "ADJUDICATE", "rule": _aoe.GUESS_RULE, "quantity": Q.ARC_KIND, "role": role, "word": og.get("word") or _aoe.GUESS_WORD,
+                        "run": str(r_.get("row")), "ends": list(og.get("sides") or ()),
+                        "candidates": [{"value": k, "support": 1.0} for k in og.get("candidates") or ()],
+                        "chosen": {"value": r_.get("kind")}})
+    if idx:
         # r8: an end named by one box of a head several boxes read (`Q.MARK_GROUP`) is written on whichever of them reached the file -- the
         # arc already moves there (`export_unison.written_member`); its guess goes with it (Litolff p3 Horns bar 73: the runs name 8/5, the
         # file writes 8/4, and the slurs there were left plain)
@@ -793,6 +812,25 @@ def arc_guess_starts(guess: Optional[Dict[str, Any]]) -> bool:
         if g.get("quantity") == Q.ARC_KIND and any(a.get("role") == "start" for a in (g.get("arcs") or [g])):
             return True
     return False
+
+
+def arc_guess_start_words(guesses: Iterable[Optional[Dict[str, Any]]]) -> List[str]:
+    """The blue reason words of the arcs that START on these notes and whose ends are guessed, once each, in order: 2.593's `tie or slur: follows a
+    guessed note`, and ROADMAP 2.608's `arc_open_end.GUESS_WORD` (an end only its carried curve bound). A guess with no word of its own is 2.593's."""
+    from . import head_place_ink as _hpi_w
+    out: List[str] = []
+    for guess in guesses:
+        if not guess:
+            continue
+        for g in [guess] + [x for x in (guess.get("also") or ()) if isinstance(x, dict)]:
+            if g.get("quantity") != Q.ARC_KIND:
+                continue
+            arcs = g.get("arcs") or [g]
+            if any(a.get("role") == "start" for a in arcs):
+                w = str(g.get("word") or _hpi_w.ARC_FOLLOWS_GUESS_WORD)
+                if w not in out:
+                    out.append(w)
+    return out
 
 
 UNREAD_CARRY_INFER_DECIDER = "infer:carry_clef_past_unread_mark"
@@ -925,7 +963,26 @@ def guessed_report(counters: Dict[str, int]) -> Dict[str, Any]:
             "by_rule": dict(sorted(by_rule.items()))}
 
 
-def mark_guessed_note_xml(xml: str, guess: Optional[Dict[str, Any]]) -> str:
+def _tag_slur_run_number(number: int, first: Dict[str, Any], last: Dict[str, Any]) -> None:
+    """ROADMAP 2.608 r5 fix: the number a written page run's slur was given, kept on both its notes -- so a mark that follows the ARC (blue for a guessed end)
+    is put on that arc's own `<slur>` and not on the first slur of its side (`mark_guessed_note_xml`). Any other slur: nothing kept."""
+    run = (first.get("slur_run_of") or {}).get(id(last))
+    if run is not None:
+        first.setdefault("slur_run_numbers", []).append(("start", run, number))
+        last.setdefault("slur_run_numbers", []).append(("stop", run, number))
+
+
+def note_slur_runs(ev: Optional[Dict[str, Any]], heads: Iterable[Dict[str, Any]] = ()) -> Dict[Tuple[str, str], int]:
+    """`{(role, run): slur number}` for the slurs this note's event starts or stops that are written page runs (`_pair_arcs` keeps it on the two notes a
+    run joins) -- the number is the arc's own, so a mark that follows an arc finds that arc's `<slur>` and not the first one on its side."""
+    out: Dict[Tuple[str, str], int] = {}
+    for d in [ev or {}] + [h for h in (heads or ()) if isinstance(h, dict)] + [h for h in ((ev or {}).get("noteheads") or ()) if isinstance(h, dict)]:
+        for role, run, number in (d.get("slur_run_numbers") or ()):
+            out.setdefault((str(role), str(run)), int(number))
+    return out
+
+
+def mark_guessed_note_xml(xml: str, guess: Optional[Dict[str, Any]], slur_runs: Optional[Dict[Tuple[str, str], int]] = None) -> str:
     """Flag one rendered `<note>` as GUESSED.
 
     TWO CARRIERS, EACH FOR ONE READER. `color=` on `<note>` is what a person
@@ -953,7 +1010,14 @@ def mark_guessed_note_xml(xml: str, guess: Optional[Dict[str, Any]]) -> str:
         # colour, and an id naming its run and side (the same run and role the `reengrave:guessed` record lists). Only that arc's own element:
         # the first not yet marked of its kind on its side -- another tie or slur on the note keeps its own colour.
         tag = "tied" if k_ == "tie" else "slur"
-        pat = re.compile(r'<%s (?![^>]*\bcolor=)([^>]*\btype="%s")' % (tag, role_))
+        num_ = (slur_runs or {}).get((role_, run_)) if tag == "slur" else None
+        if num_ is not None:
+            # a slur that is a written page run: the element carrying THAT run's number (two arcs may start, or stop, on one note)
+            pat = re.compile(r'<slur (?![^>]*\bcolor=)(?=[^>]*\bnumber="%d")([^>]*\btype="%s")' % (num_, role_))
+            if not pat.search(xml):
+                pat = re.compile(r'<%s (?![^>]*\bcolor=)([^>]*\btype="%s")' % (tag, role_))
+        else:
+            pat = re.compile(r'<%s (?![^>]*\bcolor=)([^>]*\btype="%s")' % (tag, role_))
         xml = pat.sub(lambda m_: '<%s color="%s" id="%s" %s' % (tag, GUESS_COLOR, arc_guess_element_id(run_, role_), m_.group(1)), xml, count=1)
     if "</notations>" in xml:
         return xml.replace("</notations>",
@@ -5347,6 +5411,9 @@ def _page_bound_slur_spans(measures, bound: Dict[str, Dict[str, Any]], voice_of:
             (sm, xa, first), (tm, xz, last) = (tm, xz, last), (sm, xa, first)
         out.append(((sm, xa), (tm, xz), first, last))
         counters["slur_spans_from_page_binding"] += 1
+        if str(curve).startswith("page_arc/"):
+            # which printed arc this span is, for the arc's own mark (`_note_slur_runs`): its run's row, kept by the two notes it joins
+            first.setdefault("slur_run_of", {})[id(last)] = str(curve)[len("page_arc/"):]
         if c.get("unread_kind"):
             first.setdefault("unread_kind_arc_to", []).append(id(last))          # ROADMAP 2.595 r3: numbered in `_pair_arcs`, drawn dashed red
             counters["arc_kind_unread_drawn"] += 1
@@ -5929,6 +5996,7 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
                 if id(last) in (first.get("unread_kind_arc_to") or ()):
                     first.setdefault("unread_slur_numbers", []).append(number)          # ROADMAP 2.595 r3: this number's slur is drawn dashed, unread red
                     last.setdefault("unread_slur_stop_numbers", []).append(number)
+                _tag_slur_run_number(number, first, last)
                 part_slurs.append((number, first, last, _a))
                 counters["slur_spans_marked"] += 1
         if part_slurs and part_ties and _page_arc_bind.unread_kind_drawn_enabled():
@@ -11580,8 +11648,10 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
                 counters["open_arcs_marked"] += 1
         if any(arc_guess_starts(h.get("guess")) for h in heads):
             # ROADMAP 2.593 r7 (`OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`): an arc whose kind follows a guessed note -- blue words at its first note, once
-            out.append(_blue_word_xml(_hpi_words.ARC_FOLLOWS_GUESS_WORD))
-            counters["arcs_following_a_guessed_note"] += 1
+            # (ROADMAP 2.608: an arc whose end only its carried curve bound has its own words, `arc_open_end.GUESS_WORD`)
+            for _w in arc_guess_start_words(h.get("guess") for h in heads):
+                out.append(_blue_word_xml(_w))
+                counters["arcs_following_a_guessed_note" if _w == _hpi_words.ARC_FOLLOWS_GUESS_WORD else "arcs_end_by_carried_curve"] += 1
         for n, head in enumerate(heads):
             # ⚠️ LOWEST NOTE FIRST — `group_chords_in_measure` already sorts
             # the group that way and the order is load-bearing: MusicXML takes
@@ -11664,7 +11734,7 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
                 # altered still passes NOTHING here, and a note this glyph
                 # carried to in the bar passes nothing either.
                 accidental=head.get("printed_accidental"),
-                ), head.get("guess")))))
+                ), head.get("guess"), (note_slur_runs(ev, heads) if n == 0 and head.get("guess") else None)))))
             counters["notes"] += 1
             if head.get("unison_twin") and not doubled:
                 # ROADMAP 2.175: the second voice of a head with a stem each way; subtracted in `to_musicxml`'s balance

@@ -977,8 +977,8 @@ def _lily_event_marked(ev: Dict[str, Any], wedges: Dict[int, str],
             text = _tweak_first(text, "(")
     if any(SX.arc_guess_starts(h.get("guess")) for h in (ev.get("noteheads") or ())):
         # ROADMAP 2.593 r7: the MusicXML's blue words at the first note of an arc whose kind follows a guessed note (the notes are blue as guesses)
-        from . import head_place_ink as _HPI
-        blue = '^\\markup { \\with-color #guessedColor "%s" }' % _ly_escape(_HPI.ARC_FOLLOWS_GUESS_WORD)
+        blue = "".join('^\\markup { \\with-color #guessedColor "%s" }' % _ly_escape(w)
+                       for w in SX.arc_guess_start_words(h.get("guess") for h in (ev.get("noteheads") or ())))          # (ROADMAP 2.608: each arc's own words)
     clef = (" \\clef %s" % _legacy._clef_to_lily(ev["clef_after"])) if ev.get("clef_after") else ""      # ROADMAP 2.593 r7: after this event's ink
     if SX.unread_slur_numbers(ev):
         # ROADMAP 2.595 r3 (`OMR_ARC_UNREAD_KIND_DRAWN`): an arc whose kind is unread starts here -- drawn dashed in the unread red (the MusicXML twin:
