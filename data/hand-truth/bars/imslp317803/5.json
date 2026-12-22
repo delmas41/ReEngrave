@@ -20,7 +20,7 @@
     ]
    },
    "events": "Ab5+F6/4. Fb6/4. || s/4. Fb6/4.",
-   "marks": "slur-start@0",
+   "marks": "slur-through@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -37,7 +37,7 @@
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p5.jsonl",
     "sheets": "batch-01 cfd761493",
     "n": 1,
-    "said": "1, the second dotted quarter is a unison with stems going in both directions."
+    "said": "1, the second dotted quarter is a unison with stems going in both directions. ... [asked: do the flute and bassoon slurs in bar 79 come from page 4 and run through the bar, like the oboe and clarinet?] Yes, they come from page 4 like the others"
    }
   },
   {
@@ -825,7 +825,7 @@
     ]
    },
    "events": "Ab3+F4/4. Fb4/4. || s/4. Fb4/4.",
-   "marks": "slur-start@0",
+   "marks": "slur-through@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -842,7 +842,7 @@
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p5.jsonl",
     "sheets": "batch-01 cfd761493",
     "n": 24,
-    "said": "24. Second dotted quarter is unison, stems in both directions."
+    "said": "24. Second dotted quarter is unison, stems in both directions. ... [asked: do the flute and bassoon slurs in bar 79 come from page 4 and run through the bar, like the oboe and clarinet?] Yes, they come from page 4 like the others"
    }
   },
   {
