@@ -2837,11 +2837,13 @@ def _file_far_head_reading(log: Log, job: Dict[str, Any], page_ctx: Any) -> bool
                     geometry_position=job["geometry_position"])
         _file_owner_ledger_readings(log, job, page_ctx, res)
         return False
+    # ROADMAP 2.616 r3 (OMR_HALF_NOTE_HEAD_AS_TALL_AS_THE_PAGE_PRINTS, default ON since 2026-12-22): the page's own half-note head height the read was judged against, only where it was
+    _hh = {"page_head_height_sp": res["page_head_height_sp"]} if res.get("page_head_height_sp") is not None else {}
     log.observe(g, Q.FAR_HEAD_LEDGER_POSITION, int(res["pos"]),
                 reader=READERS.LEDGER_FARHEAD, frame=frame,
                 ledger_reason=res["reason"], box_source=res["box_source"],
                 shape_source=res.get("shape_source"),
-                geometry_position=job["geometry_position"])
+                geometry_position=job["geometry_position"], **_hh)
     _file_owner_ledger_readings(log, job, page_ctx, res)
     return True
 
@@ -3054,6 +3056,10 @@ def gather_far_head_ledger_positions(log: Log, pws: Any, cells: Sequence[Any],
     gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY) if rgb.ndim == 3 else rgb
     ctx = FH.FarHeadPage(gray, heads, page_boxes, used_staves,
                          not_a_note=_far_head_not_a_note_evidence(log, jobs, cell_by_key))
+    # ROADMAP 2.616 r3 (flag OMR_HALF_NOTE_HEAD_AS_TALL_AS_THE_PAGE_PRINTS, default ON since 2026-12-22; needs OMR_PAGE_FILES_ITS_OWN_SIZES): a half / whole note's head is
+    # judged one head against THIS page's own half-note heads' height (its `Q.PAGE_SIZE` row, filed before this reader), not the black-head bound
+    from . import page_sizes as _page_sizes
+    ctx.hollow_height_sp = _page_sizes.far_hollow_height(log, int(jobs[0]["page"]))
     state.pool.extend(ctx.samples)
     pooled = FH.pooled_shape(state.pool)
     if ctx.shape is None and pooled is not None:
@@ -19551,6 +19557,11 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         # page map and the glyph strokes; BEFORE `page_marks` and `gather_mark_groups`. Reads only. None with the flag OFF.
         from . import page_heads as _page_heads
         _one_heads = _page_heads.gather_one_heads(pws, cells, local, detections, page_map_pre, progress=progress)
+        # ROADMAP 2.616 (flag OMR_PAGE_FILES_ITS_OWN_SIZES, default ON since 2026-12-22): this page's own sizes by kind (black / half / whole head, staff line), read ONCE from its clean
+        # lone heads' own ink, right AFTER the page head read (its input) and BEFORE every reader that uses a fixed head size today (the far-head reader below), so the
+        # fact exists where a reader would ask for it. Needs no claim (it reads each head's own piece of ink). Files `Q.PAGE_SIZE` on the page; claims nothing; NOTHING READS IT.
+        from . import page_sizes as _page_sizes
+        _page_sizes.gather_page_sizes(log, pws, cells, local, _one_heads, progress=progress)
         # ROADMAP 2.240 step 1 (flag OMR_PAGE_MARKS, default ON since 2026-11-02): one page-mark id per detector box -- boxes of one family from two padded
         # cells on the same page ink are one mark. The box set is final and the stroke map is built; files rows only, nothing reads them.
         from . import page_marks as _page_marks
@@ -19840,5 +19851,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         from . import page_owner as _page_owner
         for _d in _deferred_owners:
             _page_owner.file_deferred_page_owners(log, _d, progress=progress)
+    from . import page_sizes as _page_sizes
+    _page_sizes.file_document(log)      # ROADMAP 2.616 (OMR_PAGE_FILES_ITS_OWN_SIZES, default ON since 2026-12-22): every page's clean heads of each kind pooled, on the DOCUMENT
     log.freeze()
     return log

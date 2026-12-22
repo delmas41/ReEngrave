@@ -1002,6 +1002,11 @@ class Q(_Vocab):
     #: "band": one row per band of beam ink a stem end counts (detail `label`, `bbox_page_px`, `ink_px`, `levels_apart`, `stem_ends`); "census": one per page
     #: (the page's measured beam thickness `t` and pitch `p`, counts by reading state, the claimed strokes set aside). Read by nothing (the per-stem readings are).
     PAGE_BEAM_INK = "page_beam_ink"
+    #: ROADMAP 2.616 (flag `OMR_PAGE_FILES_ITS_OWN_SIZES`, default ON since 2026-12-22; `page_sizes.gather_page_sizes` / `file_document`): THIS PAGE'S OWN SIZES, read once
+    #: from its clean lone heads' own ink. On the PAGE, `value` = the kind ("black" / "half" / "whole"): detail `width_sp` / `height_sp` (median, mad, p10, p95,
+    #: p90, n), `n`, `floor`, `values`, `left_out`; an ABSTENTION (`below_threshold`) where fewer than `floor` clean marks stand, with the same detail; and
+    #: `value` "staff_line": the staff finder's own line thickness (px and spaces). On the DOCUMENT: the pages' marks of each kind pooled. Read by nothing.
+    PAGE_SIZE = "page_size"
     #: ROADMAP 2.402: ONE ROW PER vertical `Q.STROKE` row long enough to be a stem, on that stroke's own glyph subject: `value` = {"top": reading,
     #: "bottom": reading}, a reading = the beams that END carries read off the page's band ink (`beam_ink.read_end`: `state` read | narrowed, `certain`,
     #: `possible`, `why`, `tip_y`, the two sides' stacks `L` / `R`). Read by `adjudicate_duration` (`rhythm._one_beam_count`) with the flag on.
@@ -2465,6 +2470,8 @@ CLAIMS: "dict[str, str]" = {
     "PAGE_BEAM_TIP": CLAIM.MEASUREMENT,
     #: ROADMAP 2.402: bands of beam ink and the beams each stem end carries, read off the page's ink -- measurements, naming no note.
     "PAGE_BEAM_INK": CLAIM.MEASUREMENT,
+    #: ROADMAP 2.616: the page's own sizes by kind -- a measurement of the heads' ink, naming no note.
+    "PAGE_SIZE": CLAIM.MEASUREMENT,
     "BEAM_INK_AT_STEM": CLAIM.MEASUREMENT,
     "PAGE_ARC": CLAIM.MEASUREMENT,
     "PAGE_ARC_BINDING": CLAIM.INTERPRETATION,
@@ -3102,6 +3109,8 @@ class READERS(_Vocab):
     #: `beam_ink.gather_beam_ink` -- ROADMAP 2.402. The page canvas the page stroke map is built on (staff-erased bands, barline columns carved), less the
     #: ink earlier page-wide claims name, and the cells' vertical `Q.STROKE` rows (the stems' ends).
     PAGE_BEAM_INK = "page_beam_ink"
+    #: `page_sizes.gather_page_sizes` -- ROADMAP 2.616. The page render and the 2.290 page head read (its heads, their ink centres); the staves' own lines.
+    PAGE_SIZES = "page_sizes"
     CV_PAGE_ARCS = "cv_page_arcs"
     #: `page_stems.gather_page_stems` -- ROADMAP 2.306. The page map's vertical strokes and the 2.290 page heads (no raster; a view's tip ink is read
     #: off the cell raster by `_observe_stem_tip_ink`, as the cell reader's stems are).

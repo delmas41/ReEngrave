@@ -3752,7 +3752,7 @@ def head_ink_box(img_gray: "np.ndarray", head_box, spacing: float, exclude_boxes
         e = list(ext)
         trimmed_line = []
         for side in (sign, -sign):
-            if (e[3] - e[1]) <= HE.MAX_INK_HEIGHT_SPACES * float(spacing):
+            if (e[3] - e[1]) <= HE.max_ink_height_spaces() * float(spacing):
                 break
             sl = staff_side_line_on_ink(img_gray, tuple(e), side, spacing)
             if not sl["ok"]:
@@ -3764,12 +3764,12 @@ def head_ink_box(img_gray: "np.ndarray", head_box, spacing: float, exclude_boxes
                 e[1] = float(b + 1)
             trimmed_line.append(dict(sl, side="staff" if side == sign else "far"))
         cy = (float(head_box[1]) + float(head_box[3])) / 2.0
-        if trimmed_line and 0 < (e[3] - e[1]) <= HE.MAX_INK_HEIGHT_SPACES * float(spacing) and not (e[1] <= cy <= e[3]):
+        if trimmed_line and 0 < (e[3] - e[1]) <= HE.max_ink_height_spaces() * float(spacing) and not (e[1] <= cy <= e[3]):
             # 2.312 r3 (Litolff p10 glyph/10/1/3/11/5, a head on its second ledger at the top of a chord stack): the ink left
             # between the two trimmed lines no longer holds the place the box marks -- it is the chord mate's ink, not this
             # head's. The same test `head_extent.ink_extent` applies to an untrimmed extent; the box reading stands.
             ext, why, trimmed_line = tuple(e), "box_centre_outside_after_trim", None
-        elif trimmed_line and 0 < (e[3] - e[1]) <= HE.MAX_INK_HEIGHT_SPACES * float(spacing):
+        elif trimmed_line and 0 < (e[3] - e[1]) <= HE.max_ink_height_spaces() * float(spacing):
             ext, why = tuple(e), None
         else:
             trimmed_line = None
