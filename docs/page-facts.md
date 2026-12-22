@@ -153,6 +153,7 @@ machine-readable form.
   voices. One of the voices may not have stems if it has rests."*; scope:
   general; ROADMAP 2.306 r9); a long stem through stacked heads is a chord stem, never a
   barline (2.204c: all 3 "barline" tiles were chord stems).
+- **A barline runs from the top line to the bottom line of every staff in the system, whether the staff holds notes or rests; between the staves the printer may break it for a word. A row of stems stands only where there are notes, and each stem ends at a notehead; a row of stems right beside a real barline is never a second barline** (Sean, 2026-12-21, shown Sheet B -- full-size Litolff p7 bars 218|219, a barline stopped between the staves for "sempre piu p", and p8 near 268-269, a tutti chord's stems beside the real barline -- and this wording of OURS, asked "Is that right?": *"Yes, build it"*; scope: general engraving). Never a barline from stems alone, however many staves they stand on; never a barline refused only because a word breaks it between the staves. The numbers beside it are ours and measured, not his (ROADMAP 2.612; loss-ledger FINDINGS Probe AX).
 - **A chord's stem can run in both directions past its notes, and a short
   stem is not by itself a grace note** (Sean, 2026-10-26: "In a chord the stem
   can go in both directions"; a ~1-space stem beside a note "is either a grace
