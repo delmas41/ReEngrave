@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-22 -- ROADMAP 2.618 LANDED (lane-2.618, 83e29d2a5): the bar-truth check and the loss ledger find his bar by its place on the page
+
+SCORER AND LEDGER ONLY (`tools/omr/staged/bar_truth.py`, `loss_ledger.py`, tests with real full-size p7/p8 cuts); no reader, GATHER, ADJUDICATE or EXPORT changed, no switch. His bar is found by the place of our notes on the page, from the mini-record beside the written file (without one: bar count, said in `paired_by`); a merged or split bar is reported by name and each mark scored in the bar it stands in; the ledger names the barline as the first loss. On today's files one system is cut wrong (full-size p7 system 0): that page right 1,109 -> 1,231; counts on a mis-cut system are not comparable across this commit. Fast tier on the merged tree: 14,433 passed, 16 skipped, 6 xfailed; check TOTAL open 246.
+
 ## 2026-12-22 -- ROADMAP 2.617 LANDED (lane-2.617 d5280a524 + lane-2.617-r3 05bcca8ce): the bar-truth check counts words, accents and staccato as he writes them
 
 SCORER ONLY (`tools/omr/staged/bar_truth.py`); no reader, GATHER, ADJUDICATE or EXPORT changed, no switch. An accent is its own kind, and accents and staccato are both matched on the note at his beat, a chord counting once (Sean: "Stacato and accents need to be attached to a specific note. It doesn't matter what pitch they are or how many heads are on the stem."). `piu` plus one dynamic in one direction is the one dynamic `piu-f`. Words are compared ignoring case, diacritics, spaces, quotes, a final stop and his hyphen as a space; `cresc.` / `dim.` likewise. Fast tier on the merged tree: 14,420 passed, 16 skipped, 6 xfailed; check TOTAL open 246.
