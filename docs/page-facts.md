@@ -253,6 +253,13 @@ machine-readable form.
   note"* -- a wedge longer than one note is a hairpin; a one-note wedge may be
   either, and position alone does not decide it (an accent may be above or
   below; a hairpin is below its own staff).
+- **A staccato dot or an accent is attached to ONE specific note -- the note on its stem, whatever its pitch and however
+  many heads the stem carries** (Sean, 2026-12-22, asked whether staccato dots should be checked note by note as
+  accents now are: *"Stacato and accents need to be attached to a specific note. It doesn't matter what pitch they
+  are or how many heads are on the stem."*; the same day, of accents: *"Those need to fall in the correct notes"*;
+  scope: general). OURS: "a specific note" is the note or chord at one place in the bar -- one stem; a chord takes
+  the mark once; the mark is right only at that place, never by count within the bar, and never moved to a
+  neighbour because the count comes out.
 - **`più f` is ONE dynamic; `più` is a modifier** (Sean, 2026-12-22, told that nine `più f` on Brahms p4 were lost
   and asked whether `più f` is one marking or a word plus a dynamic: *"Piu F is a unified dynamic (piu almost always
   comes before something else as a modifier - rarely it is seen by itself meaning more tempo.)"*; scope: general.
