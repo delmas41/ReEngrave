@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-22 -- ROADMAP 2.613 LANDED (lane-2.613, 3fd1d62ae): a barline's five staff lines are measured where it stands
+
+`OMR_BARLINE_STAFF_LINES_WHERE_IT_STANDS` is now ON by default (deny-list: 0/false/no/off/empty disables), STAGED GATHER (`barline_ink`) only; LEGACY never sees it. Where the page-wide re-measure of a barline's staff lines slipped a space (15 slipped calls of 2,337 in the probe), it is made again from the bar's own lines. Written files were byte-identical, unset vs ON, on Brahms pp 0, 1 and full-size Litolff pp 0, 3, 5; bar truth 0 in every column; judged right->wrong 0. Not measured: full-size Litolff pp 8, 9, and a third publisher. Tests: `test_barline_staff_lines_2613.py` default assertions reworded to ON (the slip is reproduced with the switch set to 0).
+
 ## 2026-12-22 -- ROADMAP 2.608 LANDED (lane-2.608-r5, 67d9df788; merge 6b3d7a55c): a slur's open end is read from its own line
 
 `OMR_ARC_OPEN_END_FROM_ITS_LINE` is now ON by default (deny-list: 0/false/no/off/empty disables; Sean: "Land it"). An end the binder leaves open binds to the one note whose ink the slur's own tip touches or stands over, else to the note its carried curve meets (GUESSED, blue). Round 5 also carries the fix to `export.mark_guessed_note_xml` (the blue goes on the arc's own slur number, not the first slur on the note). Known, not fixed here: `lilypond.py` still marks the first `(` on a note blue (same class of fault). Tests: `test_arc_open_end_2_608.py` default assertions reworded to ON.

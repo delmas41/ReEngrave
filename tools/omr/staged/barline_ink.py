@@ -72,6 +72,49 @@ def enabled() -> bool:
     return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
+#: ROADMAP 2.613 (STAGED GATHER, default ON since 2026-12-22): a barline's staff lines are the staff's own five lines where the barline stands, never the staff's
+#: one page-wide height (CLAUDE.md section 5: measure against the staff locally, at the subject's x)
+ENV_WHERE_IT_STANDS = "OMR_BARLINE_STAFF_LINES_WHERE_IT_STANDS"
+#: the re-measure's answer stands while it is within this of the bar's own lines (staff spaces); farther, it has slipped a whole space and the re-measure
+#: is made again from the bar's own lines. Both sides measured (Brahms pp 1, 4; full-size Litolff pp 1, 2, 3, 5, 7): 2,322 right calls stand at most 0.17
+#: from the bar's own lines, 15 slipped calls stand 0.81 to 1.0 -- half a space is the middle of the gap
+OWN_LINES_KEEP_SPACES = 0.5
+
+
+def where_it_stands_enabled() -> bool:
+    """`OMR_BARLINE_STAFF_LINES_WHERE_IT_STANDS` (ROADMAP 2.613), default ON since 2026-12-22; deny-list: unset = ON,
+    0/false/no/off and the empty string turn it off."""
+    return os.environ.get(ENV_WHERE_IT_STANDS, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def bar_own_lines(cells: Optional[Sequence[Any]], staff_index: int, x: float) -> Optional[List[float]]:
+    """The five lines of the bar this staff's cell cut at page x (`MeasureCell.staff_line_ys_canonical`, page px) -- the cell holding x, else the
+    staff's nearest cell by x (a barline stands on a cell's edge); None where the staff has no cell with a five-line grid."""
+    best: Optional[Tuple[float, List[float]]] = None
+    for c in cells or ():
+        bb, up = getattr(c, "bbox_page_px", None), getattr(c, "upscale_factor", None)
+        ys = list(getattr(c, "staff_line_ys_canonical", None) or ())
+        if getattr(c, "staff_index", None) != staff_index or not bb or not up or len(ys) != 5:
+            continue
+        d = 0.0 if bb[0] <= x <= bb[2] else min(abs(x - bb[0]), abs(x - bb[2]))
+        if best is None or d < best[0]:
+            best = (d, [float(bb[1]) + float(v) / float(up) for v in ys])
+    return None if best is None else best[1]
+
+
+def lines_where_it_stands(ink: np.ndarray, lines: Sequence[float], sp: float, x: float, own: Optional[Sequence[float]]) -> List[float]:
+    """The staff's five lines at the barline's x. Today's call (`clef_pagewide.local_lines`, the five lines moved together from the staff's page-wide
+    heights); where its answer stands more than `OWN_LINES_KEEP_SPACES` from the bar's own lines the page-wide heights were a space off, so the same
+    re-measure is made again from the bar's own lines. Never a line moved alone; never a different measure; no bar's own lines, today's answer."""
+    from . import clef_pagewide as CP
+    got = CP.local_lines(ink, lines, sp, x)
+    if own is None or len(own) != 5:
+        return got
+    if max(abs(a - float(b)) for a, b in zip(got, own)) <= OWN_LINES_KEEP_SPACES * sp:
+        return got
+    return CP.local_lines(ink, [float(v) for v in own], sp, x)
+
+
 def _longest_run(col: np.ndarray) -> Tuple[int, int]:
     if not col.any():
         return 0, 0
@@ -296,10 +339,10 @@ def ink_mask(ink: np.ndarray, pieces: Sequence[Dict[str, Any]]) -> np.ndarray:
     return m
 
 
-def page_pieces(pws: Any, local: Dict[int, Tuple[int, int]], left_marks: Optional[Dict[int, List[Dict[str, Any]]]] = None
-                ) -> Dict[int, List[Dict[str, Any]]]:
+def page_pieces(pws: Any, local: Dict[int, Tuple[int, int]], left_marks: Optional[Dict[int, List[Dict[str, Any]]]] = None,
+                cells: Optional[Sequence[Any]] = None) -> Dict[int, List[Dict[str, Any]]]:
     """Every interior system column of the page (`pws.barlines`), per staff: {page staff index: [pieces...]}. Lines are measured at the
-    column (`clef_pagewide.local_lines`, CLAUDE §5). A column standing on a left-edge mark the bracket reader read (`left_marks`, by
+    column (`clef_pagewide.local_lines`, CLAUDE §5; with `OMR_BARLINE_STAFF_LINES_WHERE_IT_STANDS` started from the bar's own lines, `lines_where_it_stands`). A column standing on a left-edge mark the bracket reader read (`left_marks`, by
     system) is the bracket's ink, never the barline's (the same test as `gather.gather_barline_claim`)."""
     from . import clef_pagewide as CP
     binary = getattr(getattr(pws, "page", None), "binary", None)
@@ -312,6 +355,7 @@ def page_pieces(pws: Any, local: Dict[int, Tuple[int, int]], left_marks: Optiona
         if key is not None and len(getattr(st, "line_ys", ()) or ()) == 5 and float(getattr(st, "line_spacing_px", 0) or 0) > 0:
             by_sys.setdefault(key[0], []).append(st)
     out: Dict[int, List[Dict[str, Any]]] = {}
+    where_it_stands = where_it_stands_enabled()
     for bl in getattr(pws, "barlines", ()) or ():
         sts = by_sys.get(bl.system_index, [])
         if not sts:
@@ -322,14 +366,19 @@ def page_pieces(pws: Any, local: Dict[int, Tuple[int, int]], left_marks: Optiona
                 b = mk.get("box")
                 if b and b[0] - 6 <= bl.x <= b[2] + 6 and b[1] < float(st.bottom_y) and b[3] > float(st.top_y):
                     skip.append(st.staff_index)
-        staves = [(st.staff_index, CP.local_lines(ink, [float(v) for v in st.line_ys], float(st.line_spacing_px), float(bl.x)),
-                   float(st.line_spacing_px)) for st in sts]
+        if where_it_stands and cells:
+            staves = [(st.staff_index, lines_where_it_stands(ink, [float(v) for v in st.line_ys], float(st.line_spacing_px), float(bl.x),
+                                                             bar_own_lines(cells, st.staff_index, float(bl.x))), float(st.line_spacing_px)) for st in sts]
+        else:
+            staves = [(st.staff_index, CP.local_lines(ink, [float(v) for v in st.line_ys], float(st.line_spacing_px), float(bl.x)),
+                       float(st.line_spacing_px)) for st in sts]
         for si, pc in system_pieces(ink, staves, float(bl.x), skip=skip).items():
             out.setdefault(si, []).append(pc)
     return out
 
 
-def attach(pws: Any, local: Dict[int, Tuple[int, int]], left_marks: Optional[Dict[int, List[Dict[str, Any]]]] = None) -> None:
+def attach(pws: Any, local: Dict[int, Tuple[int, int]], left_marks: Optional[Dict[int, List[Dict[str, Any]]]] = None,
+           cells: Optional[Sequence[Any]] = None) -> None:
     """Measure the page's barline ink once, at the barline step of the page-wide pass (before every clef, key or meter reader), and keep
     it on the page: `pws.barline_ink` ({staff index: pieces}) and `pws.barline_ink_mask` (page mask). Nothing when the flag is off."""
     if not enabled():
@@ -338,7 +387,7 @@ def attach(pws: Any, local: Dict[int, Tuple[int, int]], left_marks: Optional[Dic
     ink = CP._ink(getattr(getattr(pws, "page", None), "binary", None))
     if ink is None:
         return
-    pieces = page_pieces(pws, local, left_marks)
+    pieces = page_pieces(pws, local, left_marks, cells)
     pws.barline_ink = pieces
     pws.barline_ink_mask = ink_mask(ink, [pc for v in pieces.values() for pc in v])
 
