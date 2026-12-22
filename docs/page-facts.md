@@ -253,6 +253,13 @@ machine-readable form.
   note"* -- a wedge longer than one note is a hairpin; a one-note wedge may be
   either, and position alone does not decide it (an accent may be above or
   below; a hairpin is below its own staff).
+- **`più f` is ONE dynamic; `più` is a modifier** (Sean, 2026-12-22, told that nine `più f` on Brahms p4 were lost
+  and asked whether `più f` is one marking or a word plus a dynamic: *"Piu F is a unified dynamic (piu almost always
+  comes before something else as a modifier - rarely it is seen by itself meaning more tempo.)"*; scope: general.
+  It sharpens his 2026-10-08 *"they only mean something together"*: the pair is not a word beside a dynamic, it is
+  the dynamic). OURS: `più` followed by a dynamic letter is written and counted as one dynamic marking; a `più`
+  read with nothing after it is a place to look again for what it modifies before it is taken as a tempo word;
+  whether `più p`, `sempre f`, `poco f` follow the same rule is ours by likeness and not yet his.
 - **Words and marks between staves** (Sean, 2026-10-08/09/11; scope: general;
   ROADMAP 2.66, 2.68, 2.12m): tempo and technique words are printed ABOVE
   the staff they govern, so one in the gap belongs to the LOWER staff
