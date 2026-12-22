@@ -88,3 +88,14 @@ Right -> wrong 0, right -> gone 0, nothing new wrong and plain. This is the repl
 
 **Verdict (manager): meets the landing criteria** -- judged right -> wrong 0; on his bars nothing right -> wrong and nothing unwritten -> wrong written plain. Sent to a landing agent under Sean's *"Land the head reader when ready"*.
 
+## The landing (2026-12-22 afternoon; a Sonnet landing agent; main b3e086b47, merge commit a7864e26d; Sean: *"Land the head reader when ready"*; verified by the manager on main: the lane is an ancestor, `enabled()` is ON unset and off for 0 / empty / false / no / off, the ROADMAP rows stand once each, the three 2.614 / 2.610 test files pass, the lock is released)
+
+- No conflict; no function changed on both sides of the merge (main had moved only in the scorer, the ledger and docs).
+- `half_note_heads_along_stem.enabled()` is deny-list ON; all four callers (`export.py` three, `gather.py` one) go through it.
+- Tests: the lane's off arms set the switch to "0"; `test_switch_default_is_on_and_deny_list` added; 2.610's `test_switch_off_the_export_drops_nothing` -- its stand-in record gained `verdicts_of` returning nothing, as the real record does; the assertion unchanged.
+- Fast tier on the final tree 14,464 passed / 0 failed; check TOTAL 246; `docs/data-flow.md` regenerated (the reader's rows now filed by default).
+
+**What moved, and a correction.** On the saved records that already carry 2.610's finds (so: what this reader adds to main), unset -> ON over full-size pp 1, 2, 3, 5, 7, 8, 9: wrong -> right 36 (ties 26, pitches 4, slurs 3, extra notes gone 3), unwritten -> right 3 (a pitch and its length on p7, a tie on p8), one tie unwritten -> wrong in blue (p1 Bassoons 48). The real read of pp 1, 2 agrees (p1 ties 5 for 3, a slur more; p2 slurs 3 for 2). Brahms and pocket p4: nothing. THE MANAGER TOLD SEAN "67 wrong -> right and 12 unwritten -> right" earlier in the day: that was the round-7 report's total over BOTH record sets, which cover the same pages twice (once with and once without 2.610's finds). The figure for what the landing adds to main is 36 + 3.
+
+**Not read on the landed tree:** full-size pp 3, 5, 7, 9 and Brahms through a real gather (replay only). The next re-gather is the first whole read.
+
