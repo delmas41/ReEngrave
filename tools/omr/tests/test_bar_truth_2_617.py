@@ -321,3 +321,70 @@ def test_an_accent_on_another_staff_is_never_his_accent():
 def test_a_chord_accent_counts_at_the_chords_onset_Horn_74():
     second = NOTE.replace("%s", ACC).replace("<pitch>", "<chord /><pitch>", 1)
     assert _acc(QUARTER + EIGHTH + NOTE.replace("%s", ACC) + second) == [("accent #0", "right", "accent", "accent")]
+
+
+# ───────────── round 3: a staccato is right only on its own note (Sean 2026-12-22: "attached to a specific note ... doesn't matter what pitch
+# they are or how many heads are on the stem") -- the same bar 66 notes, and the real Brahms P1 bar 32 chord (D5 + B5 on one eighth, the B5 dotted) ─────────────
+
+def _stac(body, marks="staccato@1.5"):
+    return _rows(body, marks, "staccato")
+
+
+def test_a_staccato_on_his_note_at_1_5_is_right():
+    assert _stac(_bar66(third=STAC)) == [("staccato #0", "right", "staccato", "staccato")]
+
+
+def test_a_staccato_on_the_wrong_note_of_the_right_bar_is_never_right():
+    for body in (_bar66(first=STAC), _bar66(second=STAC)):      # same count (one), another note: his is unread AND ours is extra
+        assert _stac(body) == [("extra staccato #0", "wrong", "none", "staccato"), ("staccato #0", "unread", "staccato", "")]
+
+
+def test_the_right_staccato_and_a_stray_one_both_show():
+    assert _stac(_bar66(first=STAC, third=STAC)) == [("extra staccato #0", "wrong", "none", "staccato"),
+                                                     ("staccato #0", "right", "staccato", "staccato")]
+
+
+def test_an_accent_is_never_a_staccato_and_a_staccato_never_an_accent():
+    assert _stac(_bar66(third=ACC)) == [("staccato #0", "unread", "staccato", "")]
+    assert _acc(_bar66(third=STAC)) == [("accent #0", "unread", "accent", "")]
+    assert _rows(_bar66(third=ACC), "staccato@1.5", "accent") == [("extra accent #0", "wrong", "none", "accent")]      # his printed none: the extra shows
+
+
+def test_a_staccato_on_another_staff_is_never_his_staccato():
+    other = NOTE.replace("glyph/4/0/9/7/2", "glyph/4/0/8/7/2")           # the staff above: same cell, its own notes
+    this_staff = QUARTER + EIGHTH + NOTE.replace("%s", "")
+    other_staff = QUARTER + EIGHTH + other.replace("%s", STAC)
+    xml = ('<?xml version="1.0"?><score-partwise><part-list/>'
+           '<part id="P1"><measure number="66"><attributes><divisions>4</divisions></attributes>%s</measure></part>'
+           '<part id="P2"><measure number="66"><attributes><divisions>4</divisions></attributes>%s</measure></part></score-partwise>'
+           % (this_staff.replace("%s", ""), other_staff.replace("%s", "")))
+    its = BT.score_file(xml, "brahms", truth=_truth("staccato@1.5"))["items"]
+    assert [(i["sub"], i["verdict"]) for i in its if i["kind"] == "mark:staccato"] == [("staccato #0", "unread")]
+
+
+def test_a_chord_with_a_dot_counts_once_whatever_its_heads_Brahms_P1_bar_32():
+    eighth_d5 = EIGHTH.replace("F", "D").replace("<alter>1</alter>", "").replace("<accidental>sharp</accidental>", "")
+    b5 = EIGHTH.replace("F", "B").replace("<alter>1</alter>", "").replace("<accidental>sharp</accidental>", "").replace("<pitch>", "<chord /><pitch>", 1)
+    body = QUARTER + eighth_d5 + b5.replace("</note>", STAC + "</note>") + QUARTER      # the dot on ONE member of the chord at beat 1.0
+    assert _stac(body, "staccato@1") == [("staccato #0", "right", "staccato", "staccato")]
+    both = QUARTER + eighth_d5.replace("</note>", STAC + "</note>") + b5.replace("</note>", STAC + "</note>") + QUARTER
+    assert _stac(both, "staccato@1") == [("staccato #0", "right", "staccato", "staccato")]        # two dotted heads, one mark, no extra
+
+
+def test_two_dots_on_two_notes_count_twice_only_at_his_two_beats():
+    assert [r[1] for r in _stac(_bar66(first=STAC, third=STAC), "staccato@0 staccato@1.5")] == ["right", "right"]
+    assert _stac(_bar66(first=STAC, second=STAC), "staccato@0 staccato@1.5") == [
+        ("extra staccato #0", "wrong", "none", "staccato"), ("staccato #0", "right", "staccato", "staccato"), ("staccato #1", "unread", "staccato", "")]
+
+
+def test_his_staccato_with_no_beat_takes_any_written_one():
+    assert _stac(_bar66(second=STAC), "staccato") == [("staccato #0", "right", "staccato", "staccato")]
+    assert _stac(_bar66(), "staccato") == [("staccato #0", "unread", "staccato", "")]
+
+
+def test_an_augmentation_dot_is_never_a_staccato():
+    """The real dotted quarter F#5 (`<dot />`, no articulation) is the file's note at 1.5: his dot there is not written."""
+    from xml.etree import ElementTree as ET
+    m = ET.fromstring(_file(_bar66()).split("<part-list/>")[1].replace("<part id=\"P1\">", "").replace("</part>", "").replace("</score-partwise>", ""))
+    assert BT.accent_onsets_of(m, 4, "staccato") == []
+    assert _stac(_bar66()) == [("staccato #0", "unread", "staccato", "")]

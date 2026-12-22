@@ -342,8 +342,9 @@ def _drawn_unread_arc(note: ET.Element, sl: ET.Element) -> bool:
     return sl.get("line-type") == "dashed" and (sl.get("color") or "").upper() == UNREAD_BAR_MARK_COLOR.upper()
 
 
-def accent_onsets_of(m: ET.Element, divisions: Optional[int] = None) -> List[float]:
-    """ROADMAP 2.617 r2 (ACCENT ON ITS OWN NOTE). The onset (quarters, the SAME time frame as `slur_ends_of` and `written_events`) of every note
+def accent_onsets_of(m: ET.Element, divisions: Optional[int] = None, articulation: str = "accent") -> List[float]:
+    """(ROADMAP 2.617 r3: `articulation="staccato"` gives a staccato's onsets by the same code, never a second one.)
+    ROADMAP 2.617 r2 (ACCENT ON ITS OWN NOTE). The onset (quarters, the SAME time frame as `slur_ends_of` and `written_events`) of every note
     or chord that carries a written `<accent/>`, one per onset (a chord's members share one). A staccato, a strong-accent (marcato) or a
     tenuto is never an accent. A note printed `print-object="no"` is not read."""
     div = _divisions_of(m, divisions)
@@ -376,7 +377,7 @@ def accent_onsets_of(m: ET.Element, divisions: Optional[int] = None) -> List[flo
             continue
         q = 0.0 if (r is not None and r.get("measure") == "yes") else (_type_q(el.findtext("type") or "", len(el.findall("dot"))) or 0.0)
         on = last_on.get(v, vt.get(v, 0.0)) if (chord and r is None and v in last_on) else vt.get(v, 0.0)
-        if r is None and el.find("notations/articulations/accent") is not None and round(on, 4) not in out:
+        if r is None and el.find("notations/articulations/" + articulation) is not None and round(on, 4) not in out:
             out.append(round(on, 4))
         if not chord or r is not None:
             last_on[v] = vt.get(v, 0.0)
@@ -864,7 +865,7 @@ def read_written(xml: str, legacy_chord_tie: bool = False) -> Written:
             if keep is None or rank > keep["rank"]:
                 w.bars[cell] = dict(voices=voices, marks=marks[mi], part=part.get("id"), rank=rank, number=m.get("number"), filled=seq[mi] is None,
                                     red_marks=red_marks_of(m), mark_flags=mflags[mi], slur_ends=slur_ends_of(m, div_now),
-                                    accent_t=accent_onsets_of(m, div_now))
+                                    accent_t=accent_onsets_of(m, div_now), staccato_t=accent_onsets_of(m, div_now, "staccato"))
     return w
 
 
@@ -1154,13 +1155,16 @@ def _shifted_overlay(tn: list, tr: list, pair: Dict[int, tuple], exact: set, loc
                         it.pop("hang", None)
 
 
-def score_accents(marks: str, got_t: Sequence[float], page: int, pl: dict, out: List[dict], bar) -> None:
+def score_accents(marks: str, got_t: Sequence[float], page: int, pl: dict, out: List[dict], bar, kind: str = "accent") -> None:
     """ROADMAP 2.617 r2 (Sean, 2026-12-22: "Getting accents correct is important. Those need to fall in the correct notes"). His `accent@<beat>`
     is RIGHT only when the file wrote an accent on the note or chord that STARTS at his beat (`_same_t`, the slur ends' tolerance, in the same
     time frame); each written accent answers one of his. His accent with no written accent at its beat is `unread` and a written accent no
     accent of his answers is an `extra accent`: both show. NEVER by count, never a staccato, never another staff's (a bar is one staff's).
-    An accent of his with no beat (`accent` without `@`) takes any written accent left over."""
-    truth = [t for k, t in parse_marks(marks) if canon([k]) == ["accent"]]
+    An accent of his with no beat (`accent` without `@`) takes any written accent left over.
+    ROADMAP 2.617 r3 (Sean, 2026-12-22: "Stacato and accents need to be attached to a specific note. It doesn't matter what pitch they are or
+    how many heads are on the stem."): `kind="staccato"` is the same rule, by this same code, for his `staccato@<beat>` and the file's
+    `<staccato/>`; a chord takes the mark once, whatever its pitches or heads; an accent is never a staccato and a staccato never an accent."""
+    truth = [t for k, t in parse_marks(marks) if canon([k]) == [kind]]
     free = list(got_t)
     match: Dict[int, bool] = {}
     for n, t in enumerate(truth):
@@ -1176,11 +1180,11 @@ def score_accents(marks: str, got_t: Sequence[float], page: int, pl: dict, out: 
             match[n] = True
     for n in range(len(truth)):
         if match.get(n):
-            out.append(_item("mark:accent", page, pl, "accent #%d" % n, "right", "plain", "accent", "accent", bar))
+            out.append(_item("mark:" + kind, page, pl, "%s #%d" % (kind, n), "right", "plain", kind, kind, bar))
         else:
-            out.append(_item("mark:accent", page, pl, "accent #%d" % n, "unread", None, "accent", "", bar))
+            out.append(_item("mark:" + kind, page, pl, "%s #%d" % (kind, n), "unread", None, kind, "", bar))
     for j in range(len(free)):
-        out.append(_item("mark:accent", page, pl, "extra accent #%d" % j, "wrong", "plain", "none", "accent", bar))
+        out.append(_item("mark:" + kind, page, pl, "extra %s #%d" % (kind, j), "wrong", "plain", "none", kind, bar))
 
 
 def score_marks(truth: List[str], got: List[str], page: int, pl: dict, out: List[dict], kinds: Sequence[str],
@@ -1277,11 +1281,13 @@ def score_file(xml: str, plate: str, pages: Optional[Iterable[int]] = None, trut
                 n1 = len(items)
                 tmarks = canon([k for k, _ in parse_marks(b.get("marks") or "")])
                 gmarks = got["marks"] if got else []
-                if "accent" in mk:      # ROADMAP 2.617 r2: an accent is scored by its own note below, never by count
-                    tmarks, gmarks = [k for k in tmarks if k != "accent"], [k for k in gmarks if k != "accent"]
+                for art in ("accent", "staccato"):      # ROADMAP 2.617 r2/r3: an accent or a staccato is scored by its own note below, never by count
+                    if art in mk:
+                        tmarks, gmarks = [k for k in tmarks if k != art], [k for k in gmarks if k != art]
                 score_marks(tmarks, gmarks, page, pl, items, mk, got["mark_flags"] if got else None)
-                if "accent" in mk:
-                    score_accents(b.get("marks") or "", got["accent_t"] if got else [], page, pl, items, pl.get("bar"))
+                for art in ("accent", "staccato"):
+                    if art in mk:
+                        score_accents(b.get("marks") or "", got[art + "_t"] if got else [], page, pl, items, pl.get("bar"), art)
                 _mark_onsets(b.get("marks") or "", items[n1:])
             _stamp(items, n0, got["red_marks"] if got else [])
         bars[page] = dict(answered=len(tbars), found=n_found)
