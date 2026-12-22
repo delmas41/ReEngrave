@@ -19847,11 +19847,11 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         _positions.gather_family_positions(log, pws, cells, local, detections)
 
     finish_far_head_ledger_positions(log, far_head_state)
-    from . import page_sizes as _page_sizes
-    _page_sizes.file_document(log)      # ROADMAP 2.616 (OMR_PAGE_FILES_ITS_OWN_SIZES, built OFF): every page's clean heads of each kind pooled, on the DOCUMENT
     if _deferred_owners:
         from . import page_owner as _page_owner
         for _d in _deferred_owners:
             _page_owner.file_deferred_page_owners(log, _d, progress=progress)
+    from . import page_sizes as _page_sizes
+    _page_sizes.file_document(log)      # ROADMAP 2.616 (OMR_PAGE_FILES_ITS_OWN_SIZES, built OFF): every page's clean heads of each kind pooled, on the DOCUMENT
     log.freeze()
     return log

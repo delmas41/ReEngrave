@@ -548,6 +548,11 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "ROADMAP 2.402: a band of beam ink read off the page canvas (less earlier page-wide claims' ink), with the stem ends that count it, and the page's census (measured beam thickness and pitch); scoreless, a measurement of ink; nothing reads it.",
         None),
 
+    "PAGE_SIZE": (
+        RAW_INK,
+        "ROADMAP 2.616: this page's own sizes by kind (black / half / whole notehead width and height in staff spaces, read from the clean lone heads' own ink on the page raster, with count and spread; the staff finder's line thickness); scoreless, a measurement of ink; read only by the far-head reader's hollow bound (its own flag, built OFF).",
+        None),
+
     "BEAM_INK_AT_STEM": (
         RAW_INK,
         "ROADMAP 2.402: the beams each end of a stem-length vertical stroke carries, read off the page's band ink (stacked from the tip inward); scoreless, a measurement of ink; read by the one beam count with OMR_BEAMS_READ_ON_THE_PAGE on.",
@@ -1017,6 +1022,7 @@ READER_RASTER: Dict[str, Optional[Tuple[str, str]]] = {
     "CV_PAGE_TREMOLO": ("staged/page_tremolo.py", "gather_page_tremolo"),
     # ROADMAP 2.402: the PAGE canvas (staff-erased bands, barline columns carved) less the page-wide claims' ink, read once for the beams' bands.
     "PAGE_BEAM_INK": ("staged/beam_ink.py", "gather_beam_ink"),
+    "PAGE_SIZES": ("staged/page_sizes.py", "gather_page_sizes"),
     # ROADMAP 2.285: the page map's strokes and the detector's boxes (no raster of its own).
     "CV_PAGE_ACCIDENTAL_INK": None,
     # ROADMAP 2.404 r2: the page map's strokes, the detector's accidental / notehead boxes, the page head read and the position rows' shape (no raster of its own).
