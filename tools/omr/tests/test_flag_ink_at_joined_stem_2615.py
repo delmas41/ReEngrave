@@ -1,0 +1,113 @@
+"""ROADMAP 2.615 (`OMR_FLAG_READ_FROM_ITS_INK_AT_A_JOINED_STEM`, built OFF): an eighth standing alone whose flag the detector never boxed is read
+from its own ink at the tip of the stem the head's ink touches.
+
+⚠️ THE CONTROLS ARE REAL CASES (CLAUDE.md rule 7): `data_flag_ink_2615.json` holds, for eleven real heads of Sean's truth pages (full-size Litolff pp 1, 2, 3, 5,
+7, 8, 9; Breitkopf Brahms p1), the saved stroke-map strokes standing in the tip window of the head's ink-joined stem -- kind, role, box, touches, ends, as the
+tree's own `one_beam_count` saw them. Nothing is drawn: four lost eighths that must be read (and one already-right eighth that must read the same), three real
+quarters that must NOT gain a flag (a hairpin's end touching the tip; two slivers of ink hugging the stem), a quarter with ink on both sides of its stem, and two
+beamed eighths (a beam on the stem is the beam count's, never a flag).
+
+⚠️ A CONTROL MUST BE ABLE TO FAIL: each refusing cut is loosened in turn and the case it guards then READS (so the cut, and not luck, holds it).
+"""
+
+import json
+import pathlib
+import unittest
+from unittest import mock
+
+from tools.omr.staged import beam_strokes as BS
+from tools.omr.staged.adjudicators import rhythm as R
+
+DATA = json.loads((pathlib.Path(__file__).resolve().parent / "data_flag_ink_2615.json").read_text())
+
+
+def _case(name):
+    c = DATA[name]
+    st = c["stem"]
+    sp = float(st["sp"])
+    views = [BS.StrokeView(ordinal=int(st["ordinal"]), kind="vertical", box=tuple(st["box"]), length=st["box"][3] / sp, thickness=0.25, sagitta=None,
+                           angle=90.0, touches=tuple((int(j), 0.0) for j in st["touches"]), space_px=sp, row_id="obs:stem")]
+    role = {}
+    for n in c["near"]:
+        views.append(BS.StrokeView(ordinal=int(n["o"]), kind=n["kind"], box=tuple(n["box"]), length=n["len"], thickness=n["th"], sagitta=n["sag"], angle=n["ang"],
+                                   touches=tuple((int(j), 0.0) for j in n["tl"]), space_px=sp, row_id="obs:%d" % n["o"], ends=tuple(n["ends"]), family=n["fam"] or ""))
+        role[int(n["o"])] = {"role": n["role"]}
+    return views, role, views[0], st["side"]
+
+
+def _read(name):
+    views, role, stem, side = _case(name)
+    return R.flag_ink_at_stem_tip(views, role, stem, side)
+
+
+class TheFlagIsReadFromItsInk(unittest.TestCase):
+    """Real lost eighths: the flag's ink touches the stem near its tip, hangs on the right and curls back toward the head."""
+
+    def test_the_lost_eighths_are_read(self):
+        for name in ("read_p7_violin_b246_F5", "read_p8_violin_b255_G4", "read_p1_viola_b18_D4", "read_p9_violin_b289_C6"):
+            with self.subTest(name):
+                got = _read(name)
+                self.assertTrue(got["read"], got)
+                self.assertEqual(DATA[name]["truth"], "0.5")           # his length: an eighth
+
+    def test_an_eighth_already_right_is_read_the_same(self):
+        self.assertTrue(_read("read_p2_violin_b55_C5_right")["read"])
+
+
+class ARealQuarterNeverGainsAFlag(unittest.TestCase):
+    def test_a_hairpins_end_on_the_tip_rises_away_from_the_head(self):
+        got = _read("quarter_hairpin_tip_brahms_p1_cello_b21")
+        self.assertFalse(got["read"])
+        self.assertEqual(got["why"], "rises_away_from_the_head")
+        self.assertLess(got["margins"]["far_end_inward"], 0)             # the refusal says how close it came (and which side)
+
+    def test_slivers_hugging_the_stem_are_not_a_flag(self):
+        for name in ("quarter_sliver_brahms_p1_bassoon_b15", "quarter_sliver_lit_p3_flute_b106"):
+            with self.subTest(name):
+                got = _read(name)
+                self.assertFalse(got["read"])
+                self.assertEqual(got["why"], "a_sliver_hugging_the_stem")
+
+    def test_ink_on_both_sides_of_the_stem_is_not_a_flag(self):
+        got = _read("quarter_ink_left_brahms_p1_flute_b11")
+        self.assertFalse(got["read"])
+        self.assertEqual(got["why"], "ink_left_of_the_stem")
+
+    def test_a_beam_on_the_stem_is_the_beam_counts_never_a_flag(self):
+        for name in ("beamed_eighth_lit_p1_oboes_b18", "beamed_eighth_lit_p5_cello_b157"):
+            with self.subTest(name):
+                got = _read(name)
+                self.assertFalse(got["read"])
+                self.assertEqual(got["why"], "a_beam_on_the_stem")
+
+
+class EachCutCanFail(unittest.TestCase):
+    """A control that cannot fail proves nothing: loosen the cut and the real quarter it guards reads a flag."""
+
+    def test_without_the_far_end_cut_the_hairpin_tip_reads(self):
+        with mock.patch.object(R, "FLAG_INK_FAR_END_SPACES", -9.0):
+            self.assertTrue(_read("quarter_hairpin_tip_brahms_p1_cello_b21")["read"])
+
+    def test_without_the_reach_cut_the_slivers_read(self):
+        with mock.patch.object(R, "FLAG_INK_REACH_SPACES", -9.0):
+            self.assertTrue(_read("quarter_sliver_brahms_p1_bassoon_b15")["read"])
+
+    def test_without_the_left_cut_the_two_sided_ink_reads(self):
+        with mock.patch.object(R, "FLAG_INK_LEFT_SPACES", 9.0):
+            self.assertTrue(_read("quarter_ink_left_brahms_p1_flute_b11")["read"])
+
+
+class TheSwitchIsOffByDefault(unittest.TestCase):
+    def test_off_unless_asked(self):
+        with mock.patch.dict("os.environ", {}, clear=False):
+            import os
+            os.environ.pop(R.FLAG_READ_FROM_ITS_INK_ENV, None)
+            self.assertFalse(R.flag_read_from_its_ink_enabled())
+        with mock.patch.dict("os.environ", {R.FLAG_READ_FROM_ITS_INK_ENV: "1"}):
+            self.assertTrue(R.flag_read_from_its_ink_enabled())
+        with mock.patch.dict("os.environ", {R.FLAG_READ_FROM_ITS_INK_ENV: "0"}):
+            self.assertFalse(R.flag_read_from_its_ink_enabled())
+
+
+if __name__ == "__main__":
+    unittest.main()

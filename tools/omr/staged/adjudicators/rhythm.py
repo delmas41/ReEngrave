@@ -1213,6 +1213,155 @@ def _flags_on_ink_stem(ev: Evidence, cell, one_beam: Optional[Dict[str, Any]]):
     return out, levels, used
 
 
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# ROADMAP 2.615 (`OMR_FLAG_READ_FROM_ITS_INK_AT_A_JOINED_STEM`, built OFF). AN EIGHTH STANDING ALONE WHOSE FLAG THE DETECTOR NEVER BOXED: the flag is
+# read from its OWN INK at the tip of the stem the head's ink touches (the one beam count's stem, joined by ink: Sean 2026-11-18, "when joining things
+# or separating things, we use the ink to distinguish or connect, not the boxes"). STAGED ADJUDICATE, in the flag join of `adjudicate_duration`.
+#
+# THE RULE, as a musician would say it: a flag is ink that leaves the free tip of the stem on its RIGHT, hangs back toward the head, and reaches out
+# past the stem's own width. It touches the stem (directly, or through the pieces of its own stroke: Litolff SHATTERS a flag into a blob that
+# touches the stem and a curve that does not). The pieces are read from the stroke map, where every other mark's ink is already claimed.
+# THE NEVER: never a beam (a stem that touches a beam is a beamed note's: the beam count's), never ink another mark owns (a head, a word, a ledger
+# line, a slur), never ink on the stem's left as well (a ledger line, a slash crosses both sides), never a piece that rises AWAY from the head (a
+# hairpin's end touching the tip), never a sliver that hugs the stem, never where the old tip reader already saw a hook (it COUNTS the hooks; this
+# reader says only "a flag is there"). Where any of these holds the answer is "cannot tell" and NOTHING changes; a plain quarter stays a quarter.
+# WRITTEN: an eighth GUESSED (blue), the sixteenth and the quarter beside it -- not READ, because no judged mark of Sean's holds it yet.
+#
+# Where each value is read from: place on the staff and size of every piece, the stem's tip and the side it hangs on -- INK (the stroke map's strokes
+# and their `touches`, the one beam count's stem stroke). The detector's boxes say only where the head is. Nothing is read from a box's centre or edge.
+# What was tried and dropped on this symbol: 2.83 (the ruler's stem), 2.146, 2.319 r2 (`_flags_on_ink_stem`: a flag BOX whose ink touches the stem),
+# 2.318 r5 / 2.437 (the stem-tip window read a ledger line and the word `Vcl.` as hooks; 549 unread Litolff tips, mostly real quarters).
+# CONVENTION ASSUMED / WHAT WOULD FALSIFY IT / NOT CONFIRMED: the cuts below are in staff spaces of the page's own ink, measured on 20 lost lone
+# eighths (10 with a flag, 10 beamed) and 1,179 quarters of Sean's on two plates (Litolff full size, Breitkopf); a third publisher has not been read.
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+FLAG_READ_FROM_ITS_INK_ENV = "OMR_FLAG_READ_FROM_ITS_INK_AT_A_JOINED_STEM"
+FLAG_INK_RULE = "flag_ink_at_joined_stem"
+#: the flag leaves the stem AT its tip: the ink chain starts within this many staff spaces of the stem stroke's end (toward the head)
+FLAG_INK_START_SPACES = 1.3
+#: and hangs on the stem's RIGHT only: no piece of the chain reaches left of the stem's centre by more than this
+FLAG_INK_LEFT_SPACES = 0.30
+#: it reaches out past the stem's own edge by at least a stem's thickness on these plates, and is at least this tall along the stem
+FLAG_INK_REACH_SPACES = 0.25
+FLAG_INK_MIN_HEIGHT_SPACES = 0.8
+#: the flag's farthest point to the right stands on the head's side of the tip (it curls back toward the head), never beyond it
+FLAG_INK_FAR_END_SPACES = 0.0
+#: the window the pieces are looked for in, staff spaces from the stem's tip (outward -OUT, inward IN) and from the stem's centre line
+FLAG_INK_WINDOW_OUT = 1.5
+FLAG_INK_WINDOW_IN = 4.0
+FLAG_INK_WINDOW_X = 3.0
+_FLAG_INK_BEAMS = ("beam", "beam_stub", "beam_doubt")
+
+
+def flag_read_from_its_ink_enabled() -> bool:
+    """`OMR_FLAG_READ_FROM_ITS_INK_AT_A_JOINED_STEM`, built OFF (ROADMAP 2.615): only an explicit on-word enables it."""
+    return os.environ.get(FLAG_READ_FROM_ITS_INK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def flag_ink_at_stem_tip(views: Sequence[Any], role: Dict[int, Dict[str, object]], stem: Any, side: str) -> Dict[str, Any]:
+    """ROADMAP 2.615. Is there a flag's ink at the tip of this stem? `stem` is the stem's `StrokeView` (the one beam count's stem, joined by ink), `side`
+    its direction ("up": the tip is the top). Returns `{"read": bool, "why": reason word, "margins": {...}}`; `"read"` only where EVERY condition holds, and
+    `why`/`margins` always say how close a refusal came. Pure: reads only the stroke views and their roles; decides nothing.
+    `why`: `no_ink_at_the_tip` (nothing attached to the stem in the tip window: the ordinary quarter), `a_beam_on_the_stem`, `ink_left_of_the_stem`,
+    `starts_too_far_from_the_tip`, `a_sliver_hugging_the_stem`, `too_short_along_the_stem`, `rises_away_from_the_head`, or `read`."""
+    sp = stem.space_px if stem.space_px > 0 else 1.0
+    sx, sy, sw, sh = stem.box
+    tip_y = sy if side == "up" else sy + sh
+    cx = sx + sw / 2.0
+    stem_w = sw / sp
+    by_o = {v.ordinal: v for v in views}
+    # a stem that touches a beam anywhere is a beamed note's stem: the beam count's, never a flag's
+    for j, _c in stem.touches:
+        v = by_o.get(j)
+        if v is not None and role.get(j, {}).get("role") in _FLAG_INK_BEAMS:
+            return {"read": False, "why": "a_beam_on_the_stem", "margins": {}}
+    near: Dict[int, Dict[str, Any]] = {}
+    for v in views:
+        if v.ordinal == stem.ordinal:
+            continue
+        x0, y0, w, h = v.box
+        if side == "up":
+            i0, i1 = (y0 - tip_y) / sp, (y0 + h - tip_y) / sp
+        else:
+            i0, i1 = (tip_y - (y0 + h)) / sp, (tip_y - y0) / sp
+        if i1 < -FLAG_INK_WINDOW_OUT or i0 > FLAG_INK_WINDOW_IN:
+            continue
+        dx0, dx1 = (x0 - cx) / sp, (x0 + w - cx) / sp
+        if dx1 < -FLAG_INK_WINDOW_X or dx0 > FLAG_INK_WINDOW_X:
+            continue
+        if v.kind not in ("blob", "curve", "horizontal", "other") or role.get(v.ordinal, {}).get("role") in _FLAG_INK_BEAMS:
+            continue                        # a head / word / ledger line / slur another mark owns, a vertical (a stem), a beam: not a flag's ink
+        near[v.ordinal] = {"i0": i0, "i1": i1, "dx0": dx0, "dx1": dx1, "v": v}
+    frontier = [o for o, n in near.items() if any(j == stem.ordinal for j, _c in n["v"].touches)]
+    chain = set(frontier)
+    while frontier:
+        o = frontier.pop()
+        for j, _c in near[o]["v"].touches:
+            if j in near and j not in chain:
+                chain.add(j)
+                frontier.append(j)
+    if not chain:
+        return {"read": False, "why": "no_ink_at_the_tip", "margins": {}}
+    nodes = [near[o] for o in chain]
+    i0 = min(n["i0"] for n in nodes)
+    i1 = max(n["i1"] for n in nodes)
+    dx0 = min(n["dx0"] for n in nodes)
+    dx1 = max(n["dx1"] for n in nodes)
+    far_x, far_in = None, None
+    for n in nodes:
+        e = n["v"].ends or ()
+        for k in (0, 2):
+            if len(e) >= k + 2 and (far_x is None or e[k] > far_x):
+                far_x = e[k]
+                far_in = (e[k + 1] - tip_y) / sp if side == "up" else (tip_y - e[k + 1]) / sp
+    margins = {"starts_within": round(FLAG_INK_START_SPACES - i0, 3), "left": round(dx0 + FLAG_INK_LEFT_SPACES, 3),
+               "reach": round(dx1 - stem_w / 2.0 - FLAG_INK_REACH_SPACES, 3), "height": round((i1 - i0) - FLAG_INK_MIN_HEIGHT_SPACES, 3),
+               "far_end_inward": None if far_in is None else round(far_in - FLAG_INK_FAR_END_SPACES, 3), "pieces": len(chain)}
+    if dx0 < -FLAG_INK_LEFT_SPACES:
+        return {"read": False, "why": "ink_left_of_the_stem", "margins": margins}
+    if i0 > FLAG_INK_START_SPACES:
+        return {"read": False, "why": "starts_too_far_from_the_tip", "margins": margins}
+    if dx1 - stem_w / 2.0 < FLAG_INK_REACH_SPACES:
+        return {"read": False, "why": "a_sliver_hugging_the_stem", "margins": margins}
+    if (i1 - i0) < FLAG_INK_MIN_HEIGHT_SPACES:
+        return {"read": False, "why": "too_short_along_the_stem", "margins": margins}
+    if far_in is None or far_in < FLAG_INK_FAR_END_SPACES:
+        return {"read": False, "why": "rises_away_from_the_head", "margins": margins}
+    return {"read": True, "why": "read", "margins": margins, "chain": sorted(chain), "stem_ordinal": stem.ordinal}
+
+
+def _flag_from_its_ink_at_joined_stem(ev: Evidence, cell, one_beam: Optional[Dict[str, Any]], head_beams_clear: bool) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.615 (`OMR_FLAG_READ_FROM_ITS_INK_AT_A_JOINED_STEM`). The ink flag read at the tip of the stem the one beam count joined to this head by
+    ink (`one_beam["stems"]`, the stem stroke and its side), via `flag_ink_at_stem_tip`. None where there is no ink stem or the count is not a clean "no
+    beam" (`head_beams_clear`); a head with two ink stems reads only where both stems' tips read (one stem's tip is not the other's). The dict carries
+    `read`, the reason word, the margins, and `rows` (the `Q.STROKE` row ids the reading stands on)."""
+    if one_beam is None or one_beam.get("state") != "read" or not head_beams_clear:
+        return None
+    stems = [st for st in one_beam.get("stems") or () if st.get("stem") is not None and st.get("side") in ("up", "down")]
+    if not stems:
+        return None
+    views = _stroke_views(ev, cell)
+    if not views:
+        return None
+    role = _BS.roles(views, face_join=True, trough=True, one_count=True)
+    by_o = {v.ordinal: v for v in views}
+    reads = []
+    for st in stems:
+        sv = by_o.get(st["stem"])
+        if sv is None:
+            return None
+        reads.append((sv, flag_ink_at_stem_tip(views, role, sv, st["side"])))
+    if not reads:
+        return None
+    worst = next((r for _sv, r in reads if not r["read"]), None)
+    pick = worst if worst is not None else reads[0][1]
+    rows: List[str] = []
+    if worst is None:
+        for sv, r in reads:
+            rows.append(sv.row_id)
+            rows.extend(by_o[o].row_id for o in r.get("chain", ()) if by_o.get(o) is not None and by_o[o].row_id)
+    return {"read": worst is None, "why": pick["why"], "margins": pick["margins"], "stems": len(reads), "rows": [r for r in rows if r]}
+
+
 def _right_of_within_reach(dot_box, head_box):
     """The horizontal half of `_in_augmentation_window` alone: the head lies
     wholly LEFT of the dot and no more than five dot-widths away. A staccato
@@ -4536,6 +4685,7 @@ def stem_reach_equivalent(ev: Evidence, stroke_rows=None, mask=None):
              "tip_readers_disagree",
              # ROADMAP 2.341 (OFF by default): the two head reads disagree; a hook seen at the tip in a beamless cell.
              "head_reads_disagree", "flag_ink_in_beamless_cell",
+             "flag_ink_at_joined_stem",     # ROADMAP 2.615 (`OMR_FLAG_READ_FROM_ITS_INK_AT_A_JOINED_STEM`, built OFF): == FLAG_INK_RULE
              "head_fill_from_ink", "hollow_head_bare_stem", "no_notehead",
              "unknown_head", "rest_class", "unreadable_rest",
              "rest_slot_contradicts_class", "rest_stands_where_no_rest_hangs", "rest_hangs_from_own_line",
@@ -4913,6 +5063,15 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         if flags:
             flag_on_ink_stem = True
             used.extend(r.id for r in _gs_rows)
+    # ROADMAP 2.615 (`OMR_FLAG_READ_FROM_ITS_INK_AT_A_JOINED_STEM`, built OFF): a head the ink joined a stem to, with no flag box and no beam, whose flag
+    # the detector never boxed: the flag is read from its own ink at that stem's tip (`flag_ink_at_stem_tip`). Never where the old tip reader saw a hook
+    # (it counts them) or its two witnesses dispute; never a hollow or open-class head; never a second-detector-only box.
+    ink_flag_read = None
+    if (flag_read_from_its_ink_enabled() and not flags and not flag_levels and not levels and not hollow and not open_by_class
+            and head_box is not None and not _is_second_only(ev)):
+        _tip_seen, _tip_seen_rows = _stem_tip_flag_ink(ev, cell, own_stems, side)
+        if _tip_seen is not True and not _stem_tip_disputed(ev, cell, own_stems, side):
+            ink_flag_read = _flag_from_its_ink_at_joined_stem(ev, cell, one_beam, not one_beam_pending and not certain and not possible)
     # ⚠️⚠️ ROADMAP 2.18b, RULE 8: FLAGS THAT DISAGREE NARROW. `_attached_flags`
     # returns the MAX of its flags' levels, which is right while they agree
     # (two boxes, one glyph). Where one mark is boxed as `flag8th*` AND
@@ -4995,6 +5154,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
               "stems_attached": len(attached), "beam_strokes": list(one_beam.get("beam_rows") or ()) if (one_beam is not None and levels and not hollow) else [],
               "flags_attached": len(flags), "flag_levels": flag_levels,
               **({"flag_on_ink_stem": True} if flag_on_ink_stem else {}),
+              **({"flag_read_from_its_ink": {k: v for k, v in ink_flag_read.items() if k != "rows"}} if ink_flag_read is not None else {}),
               "dots_attached": n_dots,
               **({"dots_not_side_by_side": dots_not_side_by_side} if dots_not_side_by_side > 0 else {}),
               **({"dots_refused_another_marks_ink": dots_refused} if dots_refused else {}),
@@ -5009,6 +5169,19 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
               **_flag_direction(ev, flags)}
     if hooks_over_class is not None:
         shared["flag_hooks_counted"], shared["flag_class_levels"] = hooks_over_class
+
+    if ink_flag_read is not None and ink_flag_read["read"]:
+        # ROADMAP 2.615: a flag read from its own ink at the tip of the ink-joined stem. WRITTEN GUESSED (blue) -- the eighth chosen, the sixteenth and the
+        # quarter beside it -- never READ plain: nothing of Sean's judged marks holds this reader yet. The quarter stays a candidate: nothing is invented.
+        used.extend(ink_flag_read["rows"])
+        _ink_chosen = {"beats": _scale(_at_level_value(base, 1, n_dots), ratio, ev), "written": _at_level_value(base, 1, n_dots), "dots": n_dots, "beam_levels": 1}
+
+        def _ink_cand(lv):
+            t_ = _at_level_value(base, lv, n_dots)
+            return {"beats": _scale(t_, ratio, ev), "written": t_, "dots": n_dots, "beam_levels": lv}
+        _ink_guess = {"rule": FLAG_INK_RULE, "chosen": _ink_chosen, "marks_blue": True, "files_under": str(Q.DURATION),
+                      "candidates": [dict(_ink_chosen, support=2.0), dict(_ink_cand(2), support=1.0), dict(_ink_cand(0), support=1.0)]}
+        return Ruling(value=_ink_chosen, reason=FLAG_INK_RULE, used=tuple(used), detail={**shared, HEAD_INK_GUESS_KEY: _ink_guess})
 
     # ⚠️⚠️ ROADMAP 2.114: A HEAD ONLY THE SECOND DETECTOR BOXED. Production saw nothing here, so there is no production class to
     # disagree with -- the second detector's hollow class is the only claim, and the head's own ink and marks test it. NEVER DECIDED (see the
