@@ -2837,11 +2837,13 @@ def _file_far_head_reading(log: Log, job: Dict[str, Any], page_ctx: Any) -> bool
                     geometry_position=job["geometry_position"])
         _file_owner_ledger_readings(log, job, page_ctx, res)
         return False
+    # ROADMAP 2.616 r3 (OMR_HALF_NOTE_HEAD_AS_TALL_AS_THE_PAGE_PRINTS, built OFF): the page's own half-note head height the read was judged against, only where it was
+    _hh = {"page_head_height_sp": res["page_head_height_sp"]} if res.get("page_head_height_sp") is not None else {}
     log.observe(g, Q.FAR_HEAD_LEDGER_POSITION, int(res["pos"]),
                 reader=READERS.LEDGER_FARHEAD, frame=frame,
                 ledger_reason=res["reason"], box_source=res["box_source"],
                 shape_source=res.get("shape_source"),
-                geometry_position=job["geometry_position"])
+                geometry_position=job["geometry_position"], **_hh)
     _file_owner_ledger_readings(log, job, page_ctx, res)
     return True
 
@@ -3054,6 +3056,10 @@ def gather_far_head_ledger_positions(log: Log, pws: Any, cells: Sequence[Any],
     gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY) if rgb.ndim == 3 else rgb
     ctx = FH.FarHeadPage(gray, heads, page_boxes, used_staves,
                          not_a_note=_far_head_not_a_note_evidence(log, jobs, cell_by_key))
+    # ROADMAP 2.616 r3 (flag OMR_HALF_NOTE_HEAD_AS_TALL_AS_THE_PAGE_PRINTS, built OFF; needs OMR_PAGE_FILES_ITS_OWN_SIZES): a half / whole note's head is
+    # judged one head against THIS page's own half-note heads' height (its `Q.PAGE_SIZE` row, filed before this reader), not the black-head bound
+    from . import page_sizes as _page_sizes
+    ctx.hollow_height_sp = _page_sizes.far_hollow_height(log, int(jobs[0]["page"]))
     state.pool.extend(ctx.samples)
     pooled = FH.pooled_shape(state.pool)
     if ctx.shape is None and pooled is not None:

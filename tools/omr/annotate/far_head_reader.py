@@ -809,9 +809,28 @@ class FarHeadPage:
             cache[key] = lg.local_gap_max(gaps)
         return cache[key]
 
+    #: ROADMAP 2.616 r3 (`OMR_HALF_NOTE_HEAD_AS_TALL_AS_THE_PAGE_PRINTS`, built OFF): this page's own height for a half / whole note's head
+    #: (sp; the page's filed `Q.PAGE_SIZE` half row, 95th percentile, plus its staff line's thickness), handed in by
+    #: `gather.gather_far_head_ledger_positions`; None = today's fixed bound for every head.
+    hollow_height_sp: Optional[float] = None
+
     def _read_once(self, subject: str, box: Sequence[float], cls: Optional[str],
                    global_lines: Sequence[float], not_ledger: Optional[Any] = None,
                    gap_max: Optional[float] = None) -> Dict[str, Any]:
+        """`_read_once_at`; for a half or whole note's head on a page whose own hollow-head height is known (ROADMAP 2.616 r3), read with that
+        height as the one-head bound and the trim's cap together (`head_extent.page_head_height`). A black head is never touched."""
+        h = self.hollow_height_sp
+        if h is not None and head_kind(cls) == "hollow":
+            from ..staged import head_extent as _he
+            with _he.page_head_height(h):
+                r = self._read_once_at(subject, box, cls, global_lines, not_ledger, gap_max)
+            r["page_head_height_sp"] = round(float(h), 3)
+            return r
+        return self._read_once_at(subject, box, cls, global_lines, not_ledger, gap_max)
+
+    def _read_once_at(self, subject: str, box: Sequence[float], cls: Optional[str],
+                      global_lines: Sequence[float], not_ledger: Optional[Any] = None,
+                      gap_max: Optional[float] = None) -> Dict[str, Any]:
         """The far head's absolute position: `dict(pos, reason, box_source,
         fit)`. `pos` is `None` (with a reason word) where the reader cannot
         say -- never a default. A box the record's own evidence says is not a

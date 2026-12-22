@@ -30,6 +30,9 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 import numpy as np
 
 ENV = "OMR_PAGE_FILES_ITS_OWN_SIZES"
+#: ROADMAP 2.616 r3, the first reader of the fact (built OFF; needs `ENV` on, so the row exists): beyond the staff, a half or whole note's head is
+#: one head while it is no taller than this page's own half-note heads (the far-head reader's one-head bound and its trim's cap, together).
+HOLLOW_BOUND_ENV = "OMR_HALF_NOTE_HEAD_AS_TALL_AS_THE_PAGE_PRINTS"
 
 #: the kinds measured, and the notehead classes that name each (the detector's box identifies the kind; the ink then confirms its fill)
 KINDS = ("black", "half", "whole")
@@ -457,3 +460,36 @@ def size_of(log: Any, page: int, kind: str) -> Tuple[Optional[Dict[str, Any]], s
             if getattr(row, "value", None) == kind and d.get("kind") == kind:
                 return d, src
     return None, "cannot_tell"
+
+
+def hollow_bound_enabled() -> bool:
+    """`OMR_HALF_NOTE_HEAD_AS_TALL_AS_THE_PAGE_PRINTS` (ROADMAP 2.616 r3), built OFF: "1"/"true"/"yes"/"on" turns it on."""
+    return os.environ.get(HOLLOW_BOUND_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def far_hollow_height(log: Any, page: int) -> Optional[float]:
+    """ROADMAP 2.616 r3. THE RULE (a musician's words): a half note's head beyond the staff is ONE head while its ink is no taller than this
+    page's own half-note heads are printed -- the tallest usual one (95th percentile of the page's clean half-note heads) with a ledger line's
+    thickness on it (the staff finder's line on this page). NEVER: a black head's bound moved; a size from another page or publisher (only this
+    page's own row; the document pool is filed after this reader runs); a bound lower than today's 1.35 sp (the page may only widen it); a page
+    with too few clean half-note heads (its row is an abstention) -- None, today's bound. Returns the height in staff spaces, or None."""
+    if not hollow_bound_enabled() or log is None:
+        return None
+    from . import record as R
+    from .record import Q
+    from . import head_extent as HE
+    sub = R.page(int(page))
+    half = line = None
+    for row in log.rows(Q.PAGE_SIZE, sub):
+        d = getattr(row, "detail", None) or {}
+        if row.value == "half":
+            half = d
+        elif row.value == "staff_line":
+            line = d
+    if not half or int(half.get("n") or 0) < MIN_MARKS or not line:
+        return None
+    h = (half.get("height_sp") or {})
+    t = (line.get("thickness_sp") or {})
+    if h.get("p95") is None or int(h.get("n") or 0) < MIN_MARKS or t.get("median") is None:
+        return None
+    return round(max(HE.MAX_INK_HEIGHT_SPACES, float(h["p95"]) + float(t["median"])), 3)
