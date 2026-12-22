@@ -5,7 +5,8 @@ from its own ink at the tip of the stem the head's ink touches.
 7, 8, 9; Breitkopf Brahms p1), the saved stroke-map strokes standing in the tip window of the head's ink-joined stem -- kind, role, box, touches, ends, as the
 tree's own `one_beam_count` saw them. Nothing is drawn: four lost eighths that must be read (and one already-right eighth that must read the same), three real
 quarters that must NOT gain a flag (a hairpin's end touching the tip; two slivers of ink hugging the stem), a quarter with ink on both sides of its stem, and two
-beamed eighths (a beam on the stem is the beam count's, never a flag).
+beamed eighths (a beam on the stem is the beam count's, never a flag) and one more beamed note of full-size p8 whose stem stands under two THIN beams
+(`span_thin`: the first ON run read it a flag; Sean's truth for it is not matched, the print shows the double beam).
 
 ⚠️ A CONTROL MUST BE ABLE TO FAIL: each refusing cut is loosened in turn and the case it guards then READS (so the cut, and not luck, holds it).
 """
@@ -74,7 +75,7 @@ class ARealQuarterNeverGainsAFlag(unittest.TestCase):
         self.assertEqual(got["why"], "ink_left_of_the_stem")
 
     def test_a_beam_on_the_stem_is_the_beam_counts_never_a_flag(self):
-        for name in ("beamed_eighth_lit_p1_oboes_b18", "beamed_eighth_lit_p5_cello_b157"):
+        for name in ("beamed_eighth_lit_p1_oboes_b18", "beamed_eighth_lit_p5_cello_b157", "beamed_unmatched_lit_p8_gio"):
             with self.subTest(name):
                 got = _read(name)
                 self.assertFalse(got["read"])

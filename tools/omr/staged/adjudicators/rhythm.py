@@ -1221,7 +1221,7 @@ def _flags_on_ink_stem(ev: Evidence, cell, one_beam: Optional[Dict[str, Any]]):
 # THE RULE, as a musician would say it: a flag is ink that leaves the free tip of the stem on its RIGHT, hangs back toward the head, and reaches out
 # past the stem's own width. It touches the stem (directly, or through the pieces of its own stroke: Litolff SHATTERS a flag into a blob that
 # touches the stem and a curve that does not). The pieces are read from the stroke map, where every other mark's ink is already claimed.
-# THE NEVER: never a beam (a stem that touches a beam is a beamed note's: the beam count's), never ink another mark owns (a head, a word, a ledger
+# THE NEVER: never a beam, thick or thin (a stem that touches a stroke running across several stems is a beamed note's: the beam count's), never ink another mark owns (a head, a word, a ledger
 # line, a slur), never ink on the stem's left as well (a ledger line, a slash crosses both sides), never a piece that rises AWAY from the head (a
 # hairpin's end touching the tip), never a sliver that hugs the stem, never where the old tip reader already saw a hook (it COUNTS the hooks; this
 # reader says only "a flag is there"). Where any of these holds the answer is "cannot tell" and NOTHING changes; a plain quarter stays a quarter.
@@ -1252,6 +1252,15 @@ FLAG_INK_WINDOW_X = 3.0
 _FLAG_INK_BEAMS = ("beam", "beam_stub", "beam_doubt")
 
 
+def _flag_ink_beamish(v: Any, role: Dict[int, Dict[str, object]]) -> bool:
+    """A stroke that is a beam's, never a flag's: a beam role, or a THIN stroke running across stems (`span_thin`) that is flat (`horizontal`) or crosses three
+    or more stems. A short curve that touches this stem and the next note's (a flag curling toward its neighbour) is not."""
+    r = role.get(v.ordinal, {})
+    if r.get("role") in _FLAG_INK_BEAMS:
+        return True
+    return r.get("role") == "span_thin" and (v.kind == "horizontal" or int(r.get("stems") or 0) >= 3)
+
+
 def flag_read_from_its_ink_enabled() -> bool:
     """`OMR_FLAG_READ_FROM_ITS_INK_AT_A_JOINED_STEM`, built OFF (ROADMAP 2.615): only an explicit on-word enables it."""
     return os.environ.get(FLAG_READ_FROM_ITS_INK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
@@ -1272,7 +1281,7 @@ def flag_ink_at_stem_tip(views: Sequence[Any], role: Dict[int, Dict[str, object]
     # a stem that touches a beam anywhere is a beamed note's stem: the beam count's, never a flag's
     for j, _c in stem.touches:
         v = by_o.get(j)
-        if v is not None and role.get(j, {}).get("role") in _FLAG_INK_BEAMS:
+        if v is not None and _flag_ink_beamish(v, role):
             return {"read": False, "why": "a_beam_on_the_stem", "margins": {}}
     near: Dict[int, Dict[str, Any]] = {}
     for v in views:
@@ -1288,7 +1297,7 @@ def flag_ink_at_stem_tip(views: Sequence[Any], role: Dict[int, Dict[str, object]
         dx0, dx1 = (x0 - cx) / sp, (x0 + w - cx) / sp
         if dx1 < -FLAG_INK_WINDOW_X or dx0 > FLAG_INK_WINDOW_X:
             continue
-        if v.kind not in ("blob", "curve", "horizontal", "other") or role.get(v.ordinal, {}).get("role") in _FLAG_INK_BEAMS:
+        if v.kind not in ("blob", "curve", "horizontal", "other") or _flag_ink_beamish(v, role):
             continue                        # a head / word / ledger line / slur another mark owns, a vertical (a stem), a beam: not a flag's ink
         near[v.ordinal] = {"i0": i0, "i1": i1, "dx0": dx0, "dx1": dx1, "v": v}
     frontier = [o for o, n in near.items() if any(j == stem.ordinal for j, _c in n["v"].touches)]
