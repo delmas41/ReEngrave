@@ -425,6 +425,13 @@ class Q(_Vocab):
     #: `gather.gather_stem_end_ledger_ink`; read only by `notehead_precision.adjudicate_notehead_is_not_a_notehead` (the
     #: `stem_end_ink_unladdered` refusal). Never a step; it only ADDS.
     STEM_END_HEAD_LEDGER_INK = "stem_end_head_ledger_ink"
+    #: ROADMAP 2.614 (flag `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, built OFF; filed only with it ON): on each head box of a HALF-NOTE unit
+    #: (head boxes of one cell joined by their ink), the half-note heads read along the unit's stems at each line and space against this
+    #: page's own half-note pictures (`half_note_heads_along_stem.read_page`). value: the step of the read head this box is (0 = the top
+    #: line, counted at the stem's own x), or None (left as it is); detail: the unit, every head read (step, side, x, y, margin over the
+    #: cut, contested neighbour), why the reader was silent, refusals with how close they came. Filed by
+    #: `gather.gather_half_note_heads_along_stem`; read only by `adjudicate_half_note_head_place`. Decides nothing.
+    HALF_NOTE_HEADS_ALONG_STEM = "half_note_heads_along_stem"
     #: ROADMAP 2.56. A head OUTSIDE its staff's first space, read from its own
     #: printed LEDGERS (`tools/omr/annotate/far_head_reader.py`: round 8 + the
     #: exclusion rules + the template-sized head box, Sean's accepted arm E3).
@@ -439,6 +446,11 @@ class Q(_Vocab):
     #: position is not silently substituted for a head that needed a ledger
     #: read (CLAUDE.md §2 rule 8). Only far heads are in its domain.
     NOTEHEAD_POSITION = "notehead_position"
+    #: ROADMAP 2.614: a half-note head box's place, read from the ink along its stem (`adjudicate_half_note_head_place`, from
+    #: `Q.HALF_NOTE_HEADS_ALONG_STEM`): value the staff step (0 = the top line) of the head this box is; reason `half_note_head_read` (the
+    #: box writes that head) or `half_note_head_seen_again` (another box of the unit writes it; detail `keeper`). `restate_pitch` reads a
+    #: decided place ahead of the box's own row; EXPORT writes a head seen again once.
+    HALF_NOTE_HEAD_PLACE = "half_note_head_place"
     #: ROADMAP 2.58b (Sean, 2026-10-06: *"give each note or symbol some sort of
     #: identifier that allows us to make sure that it only shows up once"*).
     #: The id of the PHYSICAL MARK a detector box belongs to: boxes of one
@@ -2669,6 +2681,7 @@ CLAIMS: "dict[str, str]" = {
     "HEAD_PLACE_SECOND_LOOK": CLAIM.MEASUREMENT,
     "HOLLOW_HEAD_PICTURE_FINDS": CLAIM.MEASUREMENT,
     "STEM_END_HEAD_LEDGER_INK": CLAIM.MEASUREMENT,
+    "HALF_NOTE_HEADS_ALONG_STEM": CLAIM.MEASUREMENT,
     #: ROADMAP 2.56: a position COUNTED OFF PRINTED LEDGERS -- the ledgers
     #: found, kept or refused, and the line-or-space call are all
     #: interpretations of the ink, so unlike the geometry row it is not a
@@ -2679,6 +2692,7 @@ CLAIMS: "dict[str, str]" = {
     "MARK_GROUP": CLAIM.MEASUREMENT,
     #: ROADMAP 2.56: the weighing of the two position witnesses for a far head.
     "NOTEHEAD_POSITION": CLAIM.INTERPRETATION,
+    "HALF_NOTE_HEAD_PLACE": CLAIM.INTERPRETATION,
     #: ROADMAP 2.56b: a ledger chain read toward each candidate staff -- the
     #: line the note rests on, the ledgers counted, the fit of the gaps are all
     #: interpretations of the ink.

@@ -2482,6 +2482,15 @@ def _head_step(ev: Evidence, head_row: Any) -> Tuple[Optional[int], str]:
         if v.outcome is Outcome.DECIDED and v.value is not None:
             return int(v.value), "ledger"
         return None, "far_head_ledger_unread"
+    # ROADMAP 2.614 (flag OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM, OFF; no verdict without it): a half-note head's place read from the ink along its stem,
+    # the place `restate_pitch` writes -- so a tie is asked of the steps the file will hold
+    hn = ev.verdict(Q.HALF_NOTE_HEAD_PLACE, subject=head_row.subject) if Q.HALF_NOTE_HEAD_PLACE in ev._spec.wants else None
+    if hn is not None:
+        # r7: also where only an unbound accidental beside it held the PITCH back -- a tie or slur asks the place, not the alteration
+        from .position import half_note_place_for_arcs
+        place = half_note_place_for_arcs(hn.outcome, hn.value, hn.reason, hn.detail)
+        if place is not None:
+            return place, "half_note_head_ink"
     for p in _place_rows(ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=head_row.subject), ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=head_row.subject)):
         r = (p.detail or {}).get("rounded")
         if r is None:
@@ -3695,6 +3704,12 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
             # not at its box's extent, tall end or centre; an end whose place was not read from ink is as before
             box_steps = (sa, sb)
             ia, ib = _ink_end_step(ev, rows[lk]), _ink_end_step(ev, rows[rk])
+            # ROADMAP 2.614 r6 (only with its switch): a half-note head whose place was read along its stem is WRITTEN at that place (`restate_pitch`);
+            # the arc is asked of the place the file holds, never of another reader's (full-size p2 Horns 67-68: G4 written, A4 asked)
+            if src_a == "half_note_head_ink":
+                ia = None
+            if src_b == "half_note_head_ink":
+                ib = None
             if ia is not None:
                 sa, src_a = ia, _hpi_end.ARC_END_INK_SOURCE
             if ib is not None:
@@ -3722,9 +3737,11 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
             # a fused box's head-sized END is a box edge, not the head's centre: its `dy` is good to a few pixels, not to 0.25 sp, so the
             # two STEPS are the witness here (the box-grain position cannot contradict a half-step it was used to compute)
             near_ = sa_ == sb_
-        if sa_ is not None and sb_ is not None and "ink_place" in (sra, srb) and sa_ == sb_:
+        if sa_ is not None and sb_ is not None and ("ink_place" in (sra, srb) or "half_note_head_ink" in (sra, srb)) and sa_ == sb_:
             # ROADMAP 2.593 r14: two notes whose ink places are the same are at one place, however far apart their boxes' centres sit; where
-            # the ink places differ and the notes still sit at one height it stays a contradiction (no kind) -- the ink never makes a slur alone
+            # the ink places differ and the notes still sit at one height it stays a contradiction (no kind) -- the ink never makes a slur alone.
+            # ROADMAP 2.614 r7 (only with `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`): a place read along its stem is a place read from the ink too
+            # (pocket p4 Clarinet 84-85, his D5 tie: both ends read at one place, their boxes' centres 0.74 space apart)
             near_ = True
         if sa_ is None or sb_ is None:
             # ⚠️ A STEP UNREAD (a far head whose ledgers the reader could not count) is not a POSITION unread: whether two heads of ONE
@@ -3924,7 +3941,7 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
     # `Q.ACCIDENTAL_OWNER` (which head a printed accidental alters).
     wants=(Q.ARC_BOX, Q.NOTEHEAD_STAFF_POSITION, Q.NOTEHEAD_STAFF_POSITION_INK, Q.GLYPH_BOX, Q.STEM,
            Q.ARC_OWNER, Q.ARC_IS_NOT_AN_ARC, Q.GLYPH_OWNER,
-           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_BOX, Q.NOTEHEAD_POSITION,
+           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_BOX, Q.NOTEHEAD_POSITION, Q.HALF_NOTE_HEAD_PLACE,
            Q.ACCIDENTAL_STAFF_POSITION, Q.ACCIDENTAL_OWNER,
            Q.CELL_STAFF_SPACE, Q.SYSTEM_ARC, Q.DIRECTION_WORD, Q.WEDGE_BOX,
            # ROADMAP 2.305 r6 (read only with `OMR_PAGE_ARC_WRITE` ON, `arc_claim.rule_enabled`): a head's ink centre (2.290) and the unread head ink
@@ -7548,6 +7565,21 @@ def _open_end_witness(ev: Evidence, page: Any, run: Dict[str, Any], piece: Dict[
     return AOE.witness_of_run(sides, notes, {"left": tips[0], "right": tips[1]}, sp)
 
 
+def kind_unread_drawn(why: Optional[str], b: Dict[str, Any]) -> bool:
+    """Whether a page-arc run whose kind was not read is still DRAWN, with its kind unread and its notes marked (`arc: tie or slur unread`),
+    never dropped: both ends are bound notes, and the kind was refused because the two places do not tell tie from slur -- a step between
+    (2.305 r2), an end whose place is only guessed (2.593 r5), or (ROADMAP 2.614 r6, only with `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, whose
+    places are the `half_note_head_ink` source) an end whose place was read along its stem while the boxes or another reading disagree.
+    NEVER: an end not bound to a note; any other refusal (an end off the system, one head at both ends ...)."""
+    if not (b.get("start") and b.get("stop")):
+        return False
+    if why == "step_between":
+        return True
+    if why == "step_unread" and b.get("relation_source") == "head_place_guessed":
+        return True
+    return why in ("step_conflict", "step_unread") and "half_note_head_ink" in (b.get("start_step_source"), b.get("stop_step_source"))
+
+
 @decision(
     quantity=Q.PAGE_ARC_BINDING,
     checkable=Checkable.MIXED,
@@ -7559,8 +7591,8 @@ def _open_end_witness(ev: Evidence, page: Any, run: Dict[str, Any], piece: Dict[
     composed_from=(Q.PAGE_ARC, Q.GLYPH_BOX, Q.NOTEHEAD_STAFF_POSITION),
     scope=Kind.PAGE,
     wants=(Q.PAGE_ARC, Q.ARC_BOX, Q.NOTEHEAD_STAFF_POSITION, Q.NOTEHEAD_STAFF_POSITION_INK, Q.GLYPH_BOX, Q.STEM, Q.ARC_OWNER, Q.ARC_IS_NOT_AN_ARC, Q.GLYPH_OWNER,
-           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_BOX, Q.NOTEHEAD_POSITION, Q.ACCIDENTAL_STAFF_POSITION, Q.ACCIDENTAL_OWNER, Q.CELL_STAFF_SPACE,
-           Q.MARK_GROUP, Q.PAGE_STROKE, Q.CLAIMED_AREA, Q.STAFF_LINES),
+           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.CELL_BOX, Q.NOTEHEAD_POSITION, Q.HALF_NOTE_HEAD_PLACE, Q.ACCIDENTAL_STAFF_POSITION, Q.ACCIDENTAL_OWNER,
+           Q.CELL_STAFF_SPACE, Q.MARK_GROUP, Q.PAGE_STROKE, Q.CLAIMED_AREA, Q.STAFF_LINES),
     subjects_from=Q.PAGE_ARC,
     reasons=("bound", "none_bound", "no_witnessed_run"),
     mode=Mode.ADDITIVE,
@@ -7747,7 +7779,10 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
         else:
             why = b.get("why") or next((b[s_].get("unbound") for s_ in ("left", "right") if b[s_].get("unbound")), None) or "no_kind"
             entry.update(status=PB.ABSTAINED, why=why)
-            if (why == "step_between" or (why == "step_unread" and b.get("relation_source") == "head_place_guessed")) and b.get("start") and b.get("stop"):
+            if kind_unread_drawn(why, b):
+                # ROADMAP 2.614 r6 (only with `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, whose places are the `half_note_head_ink` source): an end's
+                # place read along its stem, but the boxes or a tall end's readings do not agree with it -- the kind is unread and the arc is drawn
+                # and marked, never dropped (full-size p8 Horn 251-252: the dashed arc was lost; p2 Horns 67-68: the arc left unmarked)
                 # ROADMAP 2.593 r5: an end whose place is GUESSED and whose candidates do not all give one kind -- the same: the kind is unread and the
                 # notes are marked (`arc: tie or slur unread`), never a tie broken or a slur written from a first guess
                 # ROADMAP 2.305 r2: both ends name two heads, and their positions do not tell tie from slur: the arc is this ink's and its KIND is unread. Its
