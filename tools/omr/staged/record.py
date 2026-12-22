@@ -1003,7 +1003,7 @@ class Q(_Vocab):
     #: (the page's measured beam thickness `t` and pitch `p`, counts by reading state, the claimed strokes set aside). Read by nothing (the per-stem readings are).
     PAGE_BEAM_INK = "page_beam_ink"
     #: ROADMAP 2.616 (flag `OMR_PAGE_FILES_ITS_OWN_SIZES`, built OFF; `page_sizes.gather_page_sizes` / `file_document`): THIS PAGE'S OWN SIZES, read once
-    #: from its clean lone heads' own ink. On the PAGE, `value` = the kind ("black" / "half" / "whole"): detail `width_sp` / `height_sp` (median, mad, p10,
+    #: from its clean lone heads' own ink. On the PAGE, `value` = the kind ("black" / "half" / "whole"): detail `width_sp` / `height_sp` (median, mad, p10, p95,
     #: p90, n), `n`, `floor`, `values`, `left_out`; an ABSTENTION (`below_threshold`) where fewer than `floor` clean marks stand, with the same detail; and
     #: `value` "staff_line": the staff finder's own line thickness (px and spaces). On the DOCUMENT: the pages' marks of each kind pooled. Read by nothing.
     PAGE_SIZE = "page_size"

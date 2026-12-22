@@ -365,7 +365,7 @@ STAGE_OF_FILE = {
     # ROADMAP 2.402: files `Q.PAGE_BEAM_INK` / `Q.BEAM_INK_AT_STEM` from its hook line in `gather.gather()`; its `join_count` / `reading_for` are pure
     # functions ADJUDICATE's `rhythm._one_beam_count` calls.
     "beam_ink.py": "GATHER",
-    # ROADMAP 2.616: files `Q.PAGE_SIZE` from its hook line in `gather.gather()` (after the page-wide pass) and once per document at its end.
+    # ROADMAP 2.616: files `Q.PAGE_SIZE` from its hook line in `gather.gather()` (right after the page head read) and once per document at its end.
     "page_sizes.py": "GATHER",
     # ROADMAP 2.274 step 1: files `Q.PAGE_ARC` from its hook line in `gather.gather()`.
     "page_arcs.py": "GATHER",

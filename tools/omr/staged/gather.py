@@ -19551,6 +19551,11 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         # page map and the glyph strokes; BEFORE `page_marks` and `gather_mark_groups`. Reads only. None with the flag OFF.
         from . import page_heads as _page_heads
         _one_heads = _page_heads.gather_one_heads(pws, cells, local, detections, page_map_pre, progress=progress)
+        # ROADMAP 2.616 (flag OMR_PAGE_FILES_ITS_OWN_SIZES, built OFF): this page's own sizes by kind (black / half / whole head, staff line), read ONCE from its clean
+        # lone heads' own ink, right AFTER the page head read (its input) and BEFORE every reader that uses a fixed head size today (the far-head reader below), so the
+        # fact exists where a reader would ask for it. Needs no claim (it reads each head's own piece of ink). Files `Q.PAGE_SIZE` on the page; claims nothing; NOTHING READS IT.
+        from . import page_sizes as _page_sizes
+        _page_sizes.gather_page_sizes(log, pws, cells, local, _one_heads, progress=progress)
         # ROADMAP 2.240 step 1 (flag OMR_PAGE_MARKS, default ON since 2026-11-02): one page-mark id per detector box -- boxes of one family from two padded
         # cells on the same page ink are one mark. The box set is final and the stroke map is built; files rows only, nothing reads them.
         from . import page_marks as _page_marks
@@ -19825,10 +19830,6 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # are claimed or blanked). Files `Q.PAGE_ARC` rows only; claims nothing, decides nothing, NOTHING READS THE ROWS (step 2 binds them).
             from . import page_arcs as _page_arcs
             _page_arcs.gather_page_arcs(log, pws, cells, local, page_map_pre, progress=progress)
-        # ROADMAP 2.616 (flag OMR_PAGE_FILES_ITS_OWN_SIZES, built OFF): this page's own sizes by kind (black / half / whole head, staff line), read ONCE from its clean
-        # lone heads' own ink, AFTER the page-wide pass (the head read is its input; whichever branch ran it). Files `Q.PAGE_SIZE` on the page; claims nothing; NOTHING READS IT.
-        from . import page_sizes as _page_sizes
-        _page_sizes.gather_page_sizes(log, pws, cells, local, _one_heads, progress=progress)
         # ⚠️ AFTER EVERYTHING, AND THAT IS A HARD EDGE OF ITS OWN. Two of the
         # ten position rows are PROMOTED off rows already on the record -- the
         # CV hairpins and the direction words, whose ink no detection carries

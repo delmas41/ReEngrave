@@ -1,4 +1,4 @@
-"""ROADMAP 2.616 (STAGED GATHER, `page_sizes.gather_page_sizes` after the page-wide pass, flag `OMR_PAGE_FILES_ITS_OWN_SIZES`, built OFF).
+"""ROADMAP 2.616 (STAGED GATHER, `page_sizes.gather_page_sizes` right after the page head read, flag `OMR_PAGE_FILES_ITS_OWN_SIZES`, built OFF).
 THIS PAGE'S OWN SIZES, MEASURED ONCE AND FILED FOR EVERY READER.
 
 The rule (Sean 2026-12-21: *"a notehead of a particular type, any particular symbol, generally Should have a relatively predictable [size]"*; *"I was not

@@ -1,5 +1,5 @@
-"""ROADMAP 2.616 -- THIS PAGE'S OWN SIZES, MEASURED ONCE AND FILED FOR EVERY READER (STAGED GATHER, the page-wide pass after the heads claim
-their ink; flag `OMR_PAGE_FILES_ITS_OWN_SIZES`, built OFF -- nothing reads the rows).
+"""ROADMAP 2.616 -- THIS PAGE'S OWN SIZES, MEASURED ONCE AND FILED FOR EVERY READER (STAGED GATHER, right after the page head read, before the
+readers that use a fixed head size; flag `OMR_PAGE_FILES_ITS_OWN_SIZES`, built OFF -- nothing reads the rows).
 
 THE RULE, as a musician would say it (Sean 2026-12-21: *"a notehead of a particular type, any particular symbol, generally Should have a
 relatively predictable [size] and the box match that"*; *"I was not saying that hollow and black no hands [noteheads] were the same size"*):
@@ -328,7 +328,7 @@ def _stat(vals: Sequence[float]) -> Optional[Dict[str, float]]:
     a = np.asarray(vals, float)
     med = float(np.median(a))
     return dict(median=round(med, 4), mad=round(float(np.median(np.abs(a - med))), 4), p10=round(float(np.percentile(a, 10)), 4),
-                p90=round(float(np.percentile(a, 90)), 4), n=int(len(a)))
+                p90=round(float(np.percentile(a, 90)), 4), p95=round(float(np.percentile(a, 95)), 4), n=int(len(a)))
 
 
 def summarize(rows: Sequence[Dict[str, Any]], min_marks: int = MIN_MARKS) -> Dict[str, Dict[str, Any]]:
@@ -375,8 +375,8 @@ def gather_page_sizes(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int,
     """ROADMAP 2.616 (flag `OMR_PAGE_FILES_ITS_OWN_SIZES`, built OFF), STAGED GATHER, decides nothing: this page's own sizes, filed on the PAGE as
     `Q.PAGE_SIZE` -- per kind (black / half / whole) an observation with the width and height in staff spaces (median, spread, count, the
     measured values), or, where fewer than `MIN_MARKS` clean marks of that kind stand on the page, an abstention (`below_threshold`) that
-    carries the count and values it had; and one `staff_line` observation (the staff finder's thickness). AFTER the page-wide pass (the page
-    head read is its input); nothing reads the rows."""
+    carries the count and values it had; and one `staff_line` observation (the staff finder's thickness). Right AFTER the page head read (its
+    input), before the far-head reader; nothing reads the rows."""
     if not enabled():
         return None
     from . import record as R
