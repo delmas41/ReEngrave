@@ -166,8 +166,15 @@ class TestBarlineBrokenForAWord(unittest.TestCase):
         self.assertEqual(counts.get("n_barline_columns_broken_beside_a_barline"), 1)
         self.assertTrue(any(l["what"] == "broken_beside_a_barline" for l in census))
 
-    def test_unset_is_the_old_reading(self):
-        """Both switches unset: the call is the old call -- same columns, same evidence, same counters, on every cut-out."""
+    def test_both_switches_set_to_zero_is_the_old_reading(self):
+        """Both switches set to 0 (they are default ON since 2026-12-21): the call is the old call -- same columns, same evidence,
+        same counters, on every cut-out."""
+        staged = mock.Mock(staged_page_wide=True)
+        with mock.patch.dict(os.environ, {M.BREAK_FOR_A_WORD_ENV: "0", M.STEMS_BESIDE_ENV: "0"}):
+            may_break = M._barline_may_break_for_a_word_enabled(staged)
+            stems_beside = M._stems_beside_a_barline_enabled(staged)
+        self.assertFalse(may_break)
+        self.assertFalse(stems_beside)
         for name in CASES:
             c, img, staves = CASES[name]
             xb = [{int(k): v for k, v in d.items()} for d in c["x_by_staff"]]
@@ -175,23 +182,29 @@ class TestBarlineBrokenForAWord(unittest.TestCase):
             c1, c2 = {}, {}
             a = M._system_barline_columns(img, staves, c["clusters"], obs, lambda ci: xb[ci], c["accepted_old"], c1)
             b = M._system_barline_columns(img, staves, c["clusters"], obs, lambda ci: xb[ci], c["accepted_old"], c2,
-                                          may_break=False, stems_beside=False, accepted_raw=None, census=None)
+                                          may_break=may_break, stems_beside=stems_beside, accepted_raw=None, census=None)
             self.assertEqual(a, b, name)
             self.assertEqual(c1, c2, name)
 
-    def test_switches_are_staged_only_and_off_by_default(self):
+    def test_switches_are_staged_only_and_on_by_default(self):
         staged, legacy = mock.Mock(staged_page_wide=True), mock.Mock(staged_page_wide=False)
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop(M.BREAK_FOR_A_WORD_ENV, None)
             os.environ.pop(M.STEMS_BESIDE_ENV, None)
-            self.assertFalse(M._barline_may_break_for_a_word_enabled(staged))
-            self.assertFalse(M._stems_beside_a_barline_enabled(staged))
-        with mock.patch.dict(os.environ, {M.BREAK_FOR_A_WORD_ENV: "1", M.STEMS_BESIDE_ENV: "1"}):
             self.assertTrue(M._barline_may_break_for_a_word_enabled(staged))
             self.assertTrue(M._stems_beside_a_barline_enabled(staged))
             self.assertFalse(M._barline_may_break_for_a_word_enabled(legacy))
             self.assertFalse(M._stems_beside_a_barline_enabled(legacy))
             self.assertFalse(M._barline_may_break_for_a_word_enabled(None))
+        for off in ("0", "false", "no", "off", ""):
+            with mock.patch.dict(os.environ, {M.BREAK_FOR_A_WORD_ENV: off, M.STEMS_BESIDE_ENV: off}):
+                self.assertFalse(M._barline_may_break_for_a_word_enabled(staged), off)
+                self.assertFalse(M._stems_beside_a_barline_enabled(staged), off)
+        with mock.patch.dict(os.environ, {M.BREAK_FOR_A_WORD_ENV: "1", M.STEMS_BESIDE_ENV: "1"}):
+            self.assertTrue(M._barline_may_break_for_a_word_enabled(staged))
+            self.assertTrue(M._stems_beside_a_barline_enabled(staged))
+            self.assertFalse(M._barline_may_break_for_a_word_enabled(legacy))
+            self.assertFalse(M._stems_beside_a_barline_enabled(legacy))
 
 
 if __name__ == "__main__":

@@ -1180,7 +1180,7 @@ def _one_sign_enabled(pws=None) -> bool:
 # bottom line of every staff in the system, whether the staff holds notes or rests. Between the staves the printer may break it for a word. A
 # row of stems stands only where there are notes, and each stem ends at a notehead. A row of stems right beside a real barline is never a
 # second barline." NEVER a barline from stems alone, however many staves they stand on; never a barline refused only because a word breaks it
-# between the staves; never a silent choice where the rule cannot tell (counted). Both switches STAGED page-wide pass only, both OFF.
+# between the staves; never a silent choice where the rule cannot tell (counted). Both switches STAGED page-wide pass only, both default ON (deny-list; landed 2026-12-21, Sean: "Land it").
 BREAK_FOR_A_WORD_ENV = "OMR_BARLINE_MAY_BREAK_FOR_A_WORD"
 STEMS_BESIDE_ENV = "OMR_STEMS_BESIDE_A_BARLINE_ARE_NOT_A_BARLINE"
 
@@ -1200,22 +1200,23 @@ BROKEN_RULE_SHARE_OF_SURE = 0.5
 BROKEN_NEVER_BESIDE_A_BARLINE = True
 
 
-def _staged_allow(env: str, pws=None) -> bool:
-    """Allow-list switch (1/true/yes/on enables), read only for a page the STAGED page-wide pass reads (`pws.staged_page_wide`): a LEGACY
-    caller never sees it, whatever the environment says."""
+def _staged_deny(env: str, pws=None) -> bool:
+    """Deny-list switch, default ON (unset = ON; 0/false/no/off and the empty string turn it off), landed 2026-12-21 (Sean: "Land it").
+    Read only for a page the STAGED page-wide pass reads (`pws.staged_page_wide`): a LEGACY caller never sees it, whatever the
+    environment says (LEGACY is frozen)."""
     if pws is None or not getattr(pws, "staged_page_wide", False):
         return False
-    return os.environ.get(env, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(env, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _barline_may_break_for_a_word_enabled(pws=None) -> bool:
-    """ROADMAP 2.612: `OMR_BARLINE_MAY_BREAK_FOR_A_WORD`, default OFF (allow-list). STAGED page-wide pass only."""
-    return _staged_allow(BREAK_FOR_A_WORD_ENV, pws)
+    """ROADMAP 2.612: `OMR_BARLINE_MAY_BREAK_FOR_A_WORD`, default ON (deny-list), landed 2026-12-21 (Sean: "Land it"). STAGED page-wide pass only."""
+    return _staged_deny(BREAK_FOR_A_WORD_ENV, pws)
 
 
 def _stems_beside_a_barline_enabled(pws=None) -> bool:
-    """ROADMAP 2.612: `OMR_STEMS_BESIDE_A_BARLINE_ARE_NOT_A_BARLINE`, default OFF (allow-list). STAGED page-wide pass only."""
-    return _staged_allow(STEMS_BESIDE_ENV, pws)
+    """ROADMAP 2.612: `OMR_STEMS_BESIDE_A_BARLINE_ARE_NOT_A_BARLINE`, default ON (deny-list), landed 2026-12-21 (Sean: "Land it"). STAGED page-wide pass only."""
+    return _staged_deny(STEMS_BESIDE_ENV, pws)
 
 
 def _gap_rule_fill(bin_img: np.ndarray, upper: Staff, lower: Staff, x_up: float, x_low: float) -> float | None:
