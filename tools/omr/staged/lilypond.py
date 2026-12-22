@@ -988,6 +988,15 @@ def _lily_event_marked(ev: Dict[str, Any], wedges: Dict[int, str],
         text = "\\once \\slurDashed \\once \\override Slur.color = #(rgb-color %s) " % rgb + text
         if counters is not None:
             counters["arcs_kind_unread_drawn"] = counters.get("arcs_kind_unread_drawn", 0) + 1
+    elif SX.seen_slur_numbers(ev):
+        # ROADMAP 2.621 (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`): an arc line seen and not joined starts here -- drawn dashed in the GUESS blue (the MusicXML twin:
+        # `export._dashed_seen_slurs`), its words in blue; where an unread red arc starts at the same event the red one above holds the slur's colour
+        text = "\\once \\slurDashed \\once \\override Slur.color = #guessedColor " + text
+        if counters is not None:
+            counters["arcs_seen_not_joined_drawn"] = counters.get("arcs_seen_not_joined_drawn", 0) + 1
+    seen_words = [str(g.get("word") or "") for h in (ev.get("noteheads") or ()) for g in (h.get("seen_arc_words") or ())]
+    if seen_words and not plain:
+        blue += "".join('^\\markup { \\with-color #guessedColor "%s" }' % _ly_escape(w) for w in dict.fromkeys(seen_words))
     return text + _unread_marks_suffix(ev, counters) + blue + clef
 
 
