@@ -1976,6 +1976,10 @@ def gather_chord_head_rings(log: Log, cells: Sequence[Any], local: Dict[int, Tup
 PAGE_OWN_HOLLOW_NEAR_MISSES_FILED = 20
 
 
+#: ROADMAP 2.610: where `gather_page_own_hollow_heads` leaves the page's own half-note pictures for the second look (on the page's `pws`)
+PAGES_OWN_TAUGHT_ATTR = "_pages_own_half_note_pictures_2610"
+
+
 def gather_page_own_hollow_heads(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]], *,
                                  conf_threshold: float = 0.25, progress: bool = False, pws: Any = None) -> Dict[int, Dict[str, Any]]:
     """ROADMAP 2.603 (flag `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, ON by default; the caller gates). STAGED GATHER; decides nothing.
@@ -2036,6 +2040,13 @@ def gather_page_own_hollow_heads(log: Log, cells: Sequence[Any], local: Dict[int
         fk = local[first.staff_index]
         first_sub = R.cell(p, fk[0], fk[1], first.measure_index)
         taught = POH.learn_page(ink, staves, plain_hollow, plain_black, sp)
+        from . import head_place_second as _hps
+        if _hps.pages_own_enabled() and pws is not None:
+            # ROADMAP 2.610 (`OMR_BOXED_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, ON): the SAME pictures are the second look's third witness
+            # (`gather_head_place_second_look`), learned once here, before this reader appends its own finds to `detections`
+            _taught_by_page = dict(getattr(pws, PAGES_OWN_TAUGHT_ATTR, None) or {})
+            _taught_by_page[p] = {"taught": taught, "sp": sp}
+            setattr(pws, PAGES_OWN_TAUGHT_ATTR, _taught_by_page)
         learned = {"line": taught["learned_from"].get(0, 0), "space": taught["learned_from"].get(1, 0),
                    "half_note_boxes": len(plain_hollow), "black_boxes": len(plain_black),
                    "thick_cut_sp": None if taught.get("thick_cut") is None else round(float(taught["thick_cut"]), 3)}
@@ -2269,14 +2280,34 @@ def gather_head_place_second_look(log: Log, cells: Sequence[Any], local: Dict[in
             heads.append((g.to_key(), boxes[-1].detail["bbox_page_px"], staff_y[k], dict(ink_rows[-1].detail or {}), g))
     if not heads:
         return
-    facts = _hps.page_facts(ink, [h[:4] for h in heads], th, sp)
+    # ROADMAP 2.610 (`OMR_BOXED_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, ON): the page's own half-note pictures (2.603's, learned once on this
+    # page by `gather_page_own_hollow_heads`) look at each two-step head too; OFF passes None and files exactly what it filed before
+    pages_own = None
+    if _hps.pages_own_enabled():
+        pg = sorted({Subject.from_key(k).page for k in detections})
+        taught = (getattr(pws, PAGES_OWN_TAUGHT_ATTR, None) or {}).get(pg[0]) if len(pg) == 1 else None
+        pages_own = taught or {"taught": None, "sp": sp}
+    facts = _hps.page_facts(ink, [h[:4] for h in heads], th, sp, pages_own=pages_own)
     for key, _bb, _sy, _d, g in heads:
         f = facts.get(key)
         if f is None:
             continue
+        extra = ({} if pages_own is None else
+                 dict(pictures=f.get("pictures"), pictures_why=f.get("pictures_why"), pictures_fit=list(f.get("pictures_fit") or []),
+                      pictures_likeness=dict(f.get("pictures_likeness") or {})))
         log.observe(g, Q.HEAD_PLACE_SECOND_LOOK, [int(v) for v in f["candidates"]], reader=READERS.GEOMETRY, frame=FRAME_PAGE,
                     line_entry=f.get("line_entry"), page_heads=f.get("page_heads"), silent=f.get("silent"),
-                    line_thickness_px=th, staff_space_px=round(sp, 3))
+                    line_thickness_px=th, staff_space_px=round(sp, 3), **extra)
+    # ROADMAP 2.610 r2 (same switch): where the page's own hollow-head picture fits on EVERY head's ink at its box's step or a
+    # neighbour -- the witness of "one head boxed twice" read at ADJUDICATE (`notehead_precision._one_head_by_the_pages_own_pictures`)
+    if pages_own is not None and pages_own.get("taught"):
+        ph = _hps.page_picture_heads(ink, [h[:4] for h in heads], th, sp, pages_own, facts)
+        for key, _bb, _sy, _d, g in heads:
+            f = ph.get(key)
+            if f is None:
+                continue
+            log.observe(g, Q.HOLLOW_HEAD_PICTURE_FINDS, f["finds"], reader=READERS.GEOMETRY, frame=FRAME_PAGE,
+                        writes=f["writes"], staff_space_px=round(float(pages_own.get("sp") or sp), 3))
 
 
 def _ink_box_disagree(log: Log, g: Any, step: int) -> Dict[str, Any]:

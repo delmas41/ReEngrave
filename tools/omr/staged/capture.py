@@ -269,6 +269,12 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "two witnesses names (where the line enters the head; the page's own plainly placed heads), in the exemplar's unit; filed on the "
         "page-wide pass after every head has its ink place; read only by `consequences._stacked_upper_verdict`.",
         "note"),
+    "HOLLOW_HEAD_PICTURE_FINDS": (
+        RAW_INK,
+        "ROADMAP 2.610 r2 (flag OMR_BOXED_HOLLOW_HEAD_LIKE_THE_PAGES_OWN, ON): where this page's own hollow-head picture fits on a head's ink "
+        "at its box's step or a neighbour, and how much of the head's own ink lies inside each find; read only by the one-head refusal "
+        "(`notehead_precision._one_head_by_the_pages_own_pictures`). Never a step of its own.",
+        "note"),
     "STEM_END_HEAD_LEDGER_INK": (
         RAW_INK,
         "ROADMAP 2.604 (flag OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK, ON since 2026-12-21): the printed ledger rungs between the staff and a head "

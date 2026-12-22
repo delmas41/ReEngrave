@@ -684,7 +684,9 @@ def stacked_upper_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
              # r13: a passed ink reading whose step differs from the box's (main's today): both steps, the ink's first
              _hpi.DISAGREE_PITCH_REASON: _hpi.DISAGREE_REASON,
              # r15: the second look chose which carried step is written first; or the ink's near steps carried (`head_place_second`)
-             _hps.PITCH_REASON: _hps.REASON, _hps.NEAR_PITCH_REASON: _hps.NEAR_REASON}
+             _hps.PITCH_REASON: _hps.REASON, _hps.NEAR_PITCH_REASON: _hps.NEAR_REASON,
+             # 2.610 (`OMR_BOXED_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`): the page's own half-note pictures chose which carried step is first
+             _hps.PICTURES_PITCH_REASON: _hps.PICTURES_REASON}
     if v is None or v.get("outcome") != "decided" or v.get("reason") not in rules:
         return None
     src = list((v.get("detail") or {}).get("candidate_sources") or ())
@@ -2420,6 +2422,7 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
                        Dict[str, Any], Dict[str, Any]]] = []
 
     seen_again = _kept_heads_seen_again(rec)          # ROADMAP 2.604 r2: a kept head that is a read head of its stem seen again
+    seen_again.update(_one_head_boxed_twice(rec))     # ROADMAP 2.610 r2 (OFF): one hollow head boxed twice is written once
 
     def _emit(run: StaffRun, ci: int, det: Dict[str, Any],
               s: Dict[str, Any], sub: str, conf: float) -> None:
@@ -11262,6 +11265,39 @@ def _kept_by_ledger_ink_heads(rec: "Record") -> frozenset:
     _KEPT_BY_LEDGER_INK.clear()
     _KEPT_BY_LEDGER_INK[id(rec)] = (rec, subs)
     return subs
+
+
+def _one_head_boxed_twice(rec: "Record") -> Dict[str, str]:
+    """ROADMAP 2.610 r2 (`OMR_BOXED_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, ON): head box -> the box that writes its head instead, among the head
+    boxes ADJUDICATE KEPT (applied here, where it is known which boxes stand: at ADJUDICATE a keeper chosen among twins could be one another
+    rule refuses, and the head would be lost). The rule and its nevers are `head_place_second.one_head`'s, read from GATHER's
+    `Q.HOLLOW_HEAD_PICTURE_FINDS` (the page's own hollow-head picture on each head's ink); the note that stays is the one ADJUDICATE joined to
+    the stem (`Q.HEAD_STEM`). Never written a second time, counted `mark_group_duplicate` (`_place_noteheads`); an arc bound to the box not
+    written is moved to the box that is (`export_unison.written_member`). Empty with the switch off."""
+    from . import head_place_second as _hps
+    if not _hps.pages_own_enabled():
+        return {}
+    rows: Dict[str, Dict[str, Dict[str, Any]]] = {}
+    sp_of: Dict[str, float] = {}
+    for o in rec.obs_of(Q.HOLLOW_HEAD_PICTURE_FINDS):
+        sub = o["subject"]
+        v = rec.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, sub)
+        if v is not None and v.get("outcome") == "decided" and v.get("value") is True:
+            continue                                    # refused by ADJUDICATE: not standing
+        d = o.get("detail") or {}
+        if d.get("staff_space_px") is None:
+            continue
+        rows.setdefault(sub.rsplit("/", 1)[0], {})[sub] = {"finds": [list(f) for f in (o.get("value") or [])], "writes": d.get("writes")}
+        sp_of[sub] = float(d["staff_space_px"])
+    on_its_stem = {str(v["subject"]) for v in rec.verdicts_of(Q.HEAD_STEM)
+                   if v.get("outcome") == "decided" and rec.verdict(Q.HEAD_STEM, v["subject"]) is v}
+    out: Dict[str, str] = {}
+    for cell, rr in rows.items():
+        for sub in rr:
+            got = _hps.one_head(sub, rr, sp_of[sub], on_its_stem)
+            if got is not None and got["refuse"]:
+                out[sub] = got.get("keeper") or got["with"][0]
+    return out
 
 
 def _kept_heads_seen_again(rec: "Record") -> Dict[str, str]:
