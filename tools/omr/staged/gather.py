@@ -19825,6 +19825,10 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # are claimed or blanked). Files `Q.PAGE_ARC` rows only; claims nothing, decides nothing, NOTHING READS THE ROWS (step 2 binds them).
             from . import page_arcs as _page_arcs
             _page_arcs.gather_page_arcs(log, pws, cells, local, page_map_pre, progress=progress)
+        # ROADMAP 2.616 (flag OMR_PAGE_FILES_ITS_OWN_SIZES, built OFF): this page's own sizes by kind (black / half / whole head, staff line), read ONCE from its clean
+        # lone heads' own ink, AFTER the page-wide pass (the head read is its input; whichever branch ran it). Files `Q.PAGE_SIZE` on the page; claims nothing; NOTHING READS IT.
+        from . import page_sizes as _page_sizes
+        _page_sizes.gather_page_sizes(log, pws, cells, local, _one_heads, progress=progress)
         # ⚠️ AFTER EVERYTHING, AND THAT IS A HARD EDGE OF ITS OWN. Two of the
         # ten position rows are PROMOTED off rows already on the record -- the
         # CV hairpins and the direction words, whose ink no detection carries
@@ -19836,6 +19840,8 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         _positions.gather_family_positions(log, pws, cells, local, detections)
 
     finish_far_head_ledger_positions(log, far_head_state)
+    from . import page_sizes as _page_sizes
+    _page_sizes.file_document(log)      # ROADMAP 2.616 (OMR_PAGE_FILES_ITS_OWN_SIZES, built OFF): every page's clean heads of each kind pooled, on the DOCUMENT
     if _deferred_owners:
         from . import page_owner as _page_owner
         for _d in _deferred_owners:

@@ -345,3 +345,115 @@ def summarize(rows: Sequence[Dict[str, Any]], min_marks: int = MIN_MARKS) -> Dic
                       left_out={w: sum(1 for r in rows if r.get("kind") == k and not r.get("ok") and r.get("why") == w)
                                 for w in sorted({r.get("why") for r in rows if r.get("kind") == k and not r.get("ok")} - {None})})
     return out
+
+
+def staff_line_row(staves: Sequence[Any]) -> Optional[Dict[str, Any]]:
+    """The page's staff-line thickness as the staff finder measured it on every staff (`Staff.line_thickness_px`, its own line-by-line
+    measure), in px and in each staff's own spaces -- one place to take it from, not a new measure."""
+    px: List[float] = []
+    sp_: List[float] = []
+    for st in staves or ():
+        t = getattr(st, "line_thickness_px", None)
+        ys = list(getattr(st, "line_ys", None) or ())
+        v = [float(x) for x in (t if isinstance(t, (list, tuple)) else [t]) if x is not None] if t is not None else []
+        if not v or len(ys) != 5:
+            continue
+        m = float(np.median(v))
+        px.append(m)
+        sp_.append(m / ((ys[4] - ys[0]) / 4.0))
+    if not px:
+        return None
+    return dict(thickness_px=_stat(px), thickness_sp=_stat(sp_), n=len(px), source="staff_finder")
+
+
+def _values(rows: Sequence[Dict[str, Any]], kind: str) -> List[List[float]]:
+    return [[r["w_sp"], r["h_sp"]] for r in rows if r.get("ok") and r.get("kind") == kind]
+
+
+def gather_page_sizes(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], oh: Any, *,
+                      progress: bool = False) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.616 (flag `OMR_PAGE_FILES_ITS_OWN_SIZES`, built OFF), STAGED GATHER, decides nothing: this page's own sizes, filed on the PAGE as
+    `Q.PAGE_SIZE` -- per kind (black / half / whole) an observation with the width and height in staff spaces (median, spread, count, the
+    measured values), or, where fewer than `MIN_MARKS` clean marks of that kind stand on the page, an abstention (`below_threshold`) that
+    carries the count and values it had; and one `staff_line` observation (the staff finder's thickness). AFTER the page-wide pass (the page
+    head read is its input); nothing reads the rows."""
+    if not enabled():
+        return None
+    from . import record as R
+    from .record import Q, READERS, ABSTAIN
+    from .gather import FRAME_PAGE
+    p = int(getattr(pws.page, "page_index", 0))
+    sub = R.page(p)
+    binary = getattr(getattr(pws, "page", None), "binary", None)
+    if oh is None or binary is None:
+        log.abstain(sub, Q.PAGE_SIZE, reader=READERS.PAGE_SIZES, frame=FRAME_PAGE, reason=ABSTAIN.NO_MASK,
+                    note="no page head read or no page raster")
+        return None
+    ink = np.asarray(binary) == 0
+    heads = head_list(oh, cells, local, ink, staff_thickness(getattr(pws, "staves", ()), local))
+    rows = measure_page(ink, heads)
+    summ = summarize(rows)
+    for k in KINDS:
+        s = summ[k]
+        det = dict(kind=k, n=s["n"], floor=MIN_MARKS, width_sp=s["width_sp"], height_sp=s["height_sp"], looked_at=sum(1 for r in rows if r.get("kind") == k),
+                   left_out=s["left_out"], values=_values(rows, k), measured_on="clean lone heads on a staff line; one oval fitted to the head's own edge")
+        if s["n"] >= MIN_MARKS:
+            log.observe(sub, Q.PAGE_SIZE, k, reader=READERS.PAGE_SIZES, frame=FRAME_PAGE, **det)
+        else:
+            log.abstain(sub, Q.PAGE_SIZE, reader=READERS.PAGE_SIZES, frame=FRAME_PAGE, reason=ABSTAIN.BELOW_THRESHOLD, **det)
+    line = staff_line_row(getattr(pws, "staves", ()))
+    if line is not None:
+        log.observe(sub, Q.PAGE_SIZE, "staff_line", reader=READERS.PAGE_SIZES, frame=FRAME_PAGE, **line)
+    if progress:
+        print("  gather page sizes (2.616) p%d: %s" % (p, {k: (summ[k]["n"], summ[k]["width_sp"] and summ[k]["width_sp"]["median"],
+                                                            summ[k]["height_sp"] and summ[k]["height_sp"]["median"]) for k in KINDS}))
+    return summ
+
+
+def file_document(log: Any) -> None:
+    """ROADMAP 2.616: AFTER every page, the document's pool per kind (`far_head_reader`'s own pattern for black heads, `far_head_reader.py`
+    `pooled_shape`): every page's clean marks of that kind together, filed on the DOCUMENT as `Q.PAGE_SIZE` -- an observation where the pool
+    holds `MIN_MARKS`, else an abstention with its count. A reader asks its page first and the document second; where both say too few, it
+    keeps what it does today."""
+    if not enabled():
+        return
+    from . import record as R
+    from .record import Q, READERS, ABSTAIN, Scope
+    from .gather import FRAME_PAGE
+    by_kind: Dict[str, List[List[float]]] = {k: [] for k in KINDS}
+    pages: Dict[str, List[int]] = {k: [] for k in KINDS}
+    seen = False
+    # a page with too few marks of a kind filed an abstention: its marks still count in the pool
+    for row in list(log.rows(Q.PAGE_SIZE, R.DOCUMENT, scope=Scope.SELF_AND_DESCENDANTS)) + list(log.refusals(Q.PAGE_SIZE, R.DOCUMENT, scope=Scope.SELF_AND_DESCENDANTS)):
+        d = getattr(row, "detail", None) or {}
+        k = d.get("kind")
+        if k not in by_kind or row.subject.kind != R.Kind.PAGE:
+            continue
+        seen = True
+        vals = d.get("values") or []
+        by_kind[k].extend(vals)
+        if vals:
+            pages[k].append(int(row.subject.page))
+    if not seen:
+        return
+    for k in KINDS:
+        v = by_kind[k]
+        det = dict(kind=k, n=len(v), floor=MIN_MARKS, pages=sorted(pages[k]), width_sp=_stat([x[0] for x in v]), height_sp=_stat([x[1] for x in v]),
+                   measured_on="every page's clean lone heads of this kind, pooled")
+        if len(v) >= MIN_MARKS:
+            log.observe(R.DOCUMENT, Q.PAGE_SIZE, k, reader=READERS.PAGE_SIZES, frame=FRAME_PAGE, **det)
+        else:
+            log.abstain(R.DOCUMENT, Q.PAGE_SIZE, reader=READERS.PAGE_SIZES, frame=FRAME_PAGE, reason=ABSTAIN.BELOW_THRESHOLD, **det)
+
+
+def size_of(log: Any, page: int, kind: str) -> Tuple[Optional[Dict[str, Any]], str]:
+    """For a reader: this page's size of `kind` (`width_sp`, `height_sp` stats), else the document's pool, else None -- and where it came from
+    ("page", "document", "cannot_tell"). Reads the rows `gather_page_sizes` / `file_document` filed."""
+    from . import record as R
+    from .record import Q
+    for sub, src in ((R.page(int(page)), "page"), (R.DOCUMENT, "document")):
+        for row in log.rows(Q.PAGE_SIZE, sub):
+            d = getattr(row, "detail", None) or {}
+            if getattr(row, "value", None) == kind and d.get("kind") == kind:
+                return d, src
+    return None, "cannot_tell"
