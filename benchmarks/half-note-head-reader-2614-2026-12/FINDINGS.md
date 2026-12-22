@@ -73,3 +73,18 @@ Brahms pp 1, 4 and pocket Litolff p4: nothing moved. (Pocket p1 is not a truth p
 
 **Leftovers for the ledger.** p1 bar 48 -> p2 ties across the system break written kind-unread (the p2 pitches still come from the box: B#2 from a family guess, Eb3 from the box; ADJUDICATE, accidental family and position). p2 Bassoons 49: a printed natural read as a sharp by 0.01 and carried along the tie chain (blue now, still wrong). p7 Horn 236: a box the reader says holds no head is still written (EXPORT). Brahms: the two arms' files are not byte-identical though nothing moves against truth -- not traced.
 
+## The page read before the landing (2026-12-22 afternoon; lane-2.614 4a2793e00 + main, tree a65c924be; two reads; the manager's scratchpad `l2614read/` and `l2614read2/`)
+
+**The first read was set up wrongly by the manager, twice over.** A small agent gathered full-size pp 1, 2 and p 8 with the switch ON and exported each record twice (ON, unset). (1) Page 0 was left out, and it prints the meter: with no meter known the file holds no time signature, 124 whole-bar rests on p1 are written as four beats ("4.0", plain) and extra rests appear -- so pp 1, 2 could not be compared with the replay. (2) Both arms came from the ON-gathered record, and this reader files its rows at GATHER only when ON: "unset" was not an off arm (one slur a page moved). What that read did show: GATHER's own filing path ran clean on three pages with the switch ON; p8, real read against replay, is nearly the same (one extra Timpani note bar 252 written plain, one blue slur). **Process lessons:** a read of some pages needs the page that prints the meter; a reader that files at GATHER needs its off arm from its own gather. **For the ledger:** with no meter known a whole-bar rest is written as four beats, plain -- a whole rest means the bar whatever the meter.
+
+**The second read (the manager's own script): full-size pp 0, 1, 2 gathered twice at once -- switch ON and unset -- each record exported with its own switch; 42 minutes; both files carry the meter.**
+
+| page | unset -> ON, each from its own real gather |
+|---|---|
+| p1 | pitch wrong -> right 1; tie wrong -> right 5; slur wrong -> right 1; tie unwritten -> wrong 1 (Bassoons 48 B2, blue, "tie or slur unread") |
+| p2 | extra note gone 2; tie wrong -> right 6; slur wrong -> right 3 |
+
+Right -> wrong 0, right -> gone 0, nothing new wrong and plain. This is the replay's table (round 7: p1 pitch 1, ties 3 and the same blue tie; p2 extras 2, ties 6, slurs 2) with a little more. Real read against replay on p1, ON to ON: ties +4 right, one length right -> gone in a marked bar, one extra open slur at Flutes 48 in a marked bar -- and the unset arms differ the same way, so that is the four lanes landed since the saved records (or the real filing path), not this reader. NOT read: pp 3, 5, 7, 9 on the merged tree (p8 only in the first read); Brahms on the merged tree (replay: nothing moves).
+
+**Verdict (manager): meets the landing criteria** -- judged right -> wrong 0; on his bars nothing right -> wrong and nothing unwritten -> wrong written plain. Sent to a landing agent under Sean's *"Land the head reader when ready"*.
+
