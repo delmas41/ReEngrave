@@ -123,6 +123,44 @@ def test_adjudicate_contested_place_is_never_chosen():
     assert v.outcome == Outcome.ABSTAINED and v.reason == P.HALF_NOTE_CONTESTED
 
 
+# Round 6: the reader's own rows on two real units (copied from its read of the pages, nothing drawn): full-size Litolff p2 Horns 49
+# (a second on one down-stem: D5 right of it, E5 left) and Brahms p1 staff 5 cell 1/0/5/0 (a head with an unbound accidental beside it).
+_HORNS_49 = ["glyph/2/0/4/0/5", "glyph/2/0/4/0/6", "glyph/2/0/4/0/7"]
+_HORNS_49_HEADS = [dict(step=1, side="R", x=909.0, y=1604.0, margin=0.286, contested=[]),
+                   dict(step=2, side="L", x=868.0, y=1621.3, margin=0.283, contested=[])]
+
+
+def test_adjudicate_leaves_a_second_as_it_is():
+    """a second on one stem is two notes, but the file writes the one beside the stem as a later note: never move its boxes (p2 E5 was
+    lost when they moved). The control: the same unit with the heads a third apart is read."""
+    def run(heads):
+        log = Log()
+        for k, j, keep in zip(_HORNS_49, (1, 1, 0), (_HORNS_49[1], _HORNS_49[1], _HORNS_49[2])):
+            log.observe(Subject.from_key(k), Q.HALF_NOTE_HEADS_ALONG_STEM, heads[j]["step"], reader="geometry", frame="page",
+                        unit=list(_HORNS_49), staff=4, heads=heads, head=j, keeper=keep, why=None, merged=[], refused=[])
+        return [adjudicate_one(log, REGISTRY[Q.HALF_NOTE_HEAD_PLACE], Subject.from_key(k)) for k in _HORNS_49]
+    for v in run(_HORNS_49_HEADS):
+        assert v.outcome == Outcome.ABSTAINED and v.reason == P.HALF_NOTE_SECOND
+    third = [dict(_HORNS_49_HEADS[0]), dict(_HORNS_49_HEADS[1], step=3)]
+    assert all(v.outcome == Outcome.DECIDED for v in run(third))
+
+
+def test_adjudicate_leaves_a_head_with_an_unbound_accidental_beside_it():
+    """an accidental in the bar whose owner nobody decided: the head is left as it is (marked as today), never written plain"""
+    k, acc = "glyph/1/0/5/0/32", "glyph/1/0/5/0/360000"
+    def run(acc_outcome):
+        log = Log()
+        log.observe(Subject.from_key(k), Q.HALF_NOTE_HEADS_ALONG_STEM, 2, reader="geometry", frame="page", unit=[k], staff=5,
+                    heads=[dict(step=2, side="c", x=899.4, y=1784.1, margin=0.044, contested=[])], head=0, keeper=k, why=None,
+                    merged=[], refused=[])
+        log.record(Verdict(id=log._next_id("vrd"), subject=Subject.from_key(acc), quantity=Q.ACCIDENTAL_OWNER, outcome=acc_outcome,
+                           value=k if acc_outcome == Outcome.DECIDED else None, decider="test", reason="test", considered=(), basis=()))
+        return adjudicate_one(log, REGISTRY[Q.HALF_NOTE_HEAD_PLACE], Subject.from_key(k))
+    v = run(Outcome.ABSTAINED)
+    assert v.outcome == Outcome.ABSTAINED and v.reason == P.HALF_NOTE_ACCIDENTAL_UNBOUND
+    assert run(Outcome.DECIDED).outcome == Outcome.DECIDED
+
+
 def test_switch_is_off_unless_set(monkeypatch):
     monkeypatch.delenv(H.ENV, raising=False)
     assert not H.enabled()

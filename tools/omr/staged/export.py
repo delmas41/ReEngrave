@@ -5174,6 +5174,19 @@ def _record_tie_spans(measures: Sequence[Dict[str, Any]],
             for d in carried:
                 d["pitch_before_tie_carry"] = p1
                 d["pitch"] = p0
+            from . import half_note_heads_along_stem as _HN
+            if _HN.enabled() and carried:
+                # ROADMAP 2.614 (OFF; the carry itself is 2.252's): an alteration that came from a GUESS stays a guess wherever a tie carries it
+                g0 = one_ink_guess_of(rec, start)
+                if g0 is None or g0.get("quantity") != Q.ACCIDENTAL:
+                    # a chain of ties: the start's alteration was itself carried from a guess (on its note, not in the record)
+                    g0 = next((dict(x, carried_from=x.get("carried_from")) for x in ([first.get("guess")] + list((first.get("guess") or {}).get("also") or ()))
+                               if isinstance(x, dict) and x.get("rule") == "tie_carries_a_guessed_alteration"), None)
+                if g0 is not None and g0.get("quantity") == Q.ACCIDENTAL:
+                    for d in carried:
+                        if _add_guess(d, dict(g0, stage="EXPORT", rule="tie_carries_a_guessed_alteration", carried_from=start), "tie_carry"):
+                            if counters is not None:
+                                counters["tie_carried_a_guessed_alteration"] = counters.get("tie_carried_a_guessed_alteration", 0) + 1
             p1 = p0
         else:
             carried = []
@@ -5705,6 +5718,15 @@ def _join_one_pair(a, ma, b, mb, r, index, voice_of, taken, positions, measures,
     if is_tie:
         counters["tie_spans_across_systems"] += 1
         return None, span
+    from . import half_note_heads_along_stem as _HN
+    if _HN.enabled() and not after and not before and pa is not None and pa == pz and first.get("pitch") and last.get("pitch") \
+            and str(first["pitch"])[:1] == str(last["pitch"])[:1] and str(first["pitch"])[-1:] == str(last["pitch"])[-1:]:
+        # ROADMAP 2.614 (OFF): two adjacent notes at ONE place whose written pitches differ only by an alteration (a guessed accidental, a carried
+        # one): tie or slur is not read from the two pitches -- drawn with its kind unread, the words on its first note; never a plain slur
+        first.setdefault("unread_kind_arc_to", []).append(id(last))
+        if ARC_KIND_UNREAD_WORD not in (first.get("unread_arc_words") or ()):
+            first.setdefault("unread_arc_words", []).append(ARC_KIND_UNREAD_WORD)
+        counters["arc_across_systems_one_place_two_alterations_unread"] += 1
     counters["slur_spans_across_systems"] += 1
     return span, None
 
@@ -5882,6 +5904,10 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
             r_ = (o.get("detail") or {}).get("rounded")
             if r_ is not None:
                 across_positions[o["subject"]] = r_
+        # ROADMAP 2.614 (OFF): a half-note head's place read along its stem is the place its pitch is written at -- an arc across the break asks that one
+        for v in rec.verdicts_of(Q.HALF_NOTE_HEAD_PLACE):
+            if v.get("outcome") == "decided" and v.get("value") is not None and rec.verdict(Q.HALF_NOTE_HEAD_PLACE, v["subject"]) is v:
+                across_positions[str(v["subject"])] = int(v["value"])
     for part in parts:
         measures, per_measure_arcs, kinds, spacings, tops, breaks = \
             _flatten_part(part)

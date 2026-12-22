@@ -24,7 +24,7 @@ verdict ahead of the geometry row where one is DECIDED.
 from __future__ import annotations
 
 from ..adjudicate import Evidence, Mode, Ruling, decision
-from ..record import ABSTAIN, Kind, Q
+from ..record import ABSTAIN, Kind, Q, Scope
 
 @decision(
     quantity=Q.NOTEHEAD_POSITION,
@@ -73,14 +73,17 @@ HALF_NOTE_CONTESTED = "half_note_head_place_contested"
 HALF_NOTE_SILENT = "half_note_head_reader_silent"
 HALF_NOTE_NO_HEAD = "half_note_box_holds_no_read_head"
 HALF_NOTE_HEAD_UNWRITTEN = "half_note_head_read_has_no_box_left"
+HALF_NOTE_SECOND = "half_note_second_left_as_it_is"
+HALF_NOTE_ACCIDENTAL_UNBOUND = "half_note_accidental_beside_it_unbound"
 
 
 @decision(
     quantity=Q.HALF_NOTE_HEAD_PLACE,
     scope=Kind.GLYPH,
-    wants=(Q.HALF_NOTE_HEADS_ALONG_STEM, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),
+    wants=(Q.HALF_NOTE_HEADS_ALONG_STEM, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.ACCIDENTAL_OWNER),
     subjects_from=Q.HALF_NOTE_HEADS_ALONG_STEM,
-    reasons=(HALF_NOTE_READ, HALF_NOTE_SEEN_AGAIN, HALF_NOTE_CONTESTED, HALF_NOTE_SILENT, HALF_NOTE_NO_HEAD, HALF_NOTE_HEAD_UNWRITTEN),
+    reasons=(HALF_NOTE_READ, HALF_NOTE_SEEN_AGAIN, HALF_NOTE_CONTESTED, HALF_NOTE_SILENT, HALF_NOTE_NO_HEAD, HALF_NOTE_HEAD_UNWRITTEN,
+             HALF_NOTE_SECOND, HALF_NOTE_ACCIDENTAL_UNBOUND),
     mode=Mode.ADDITIVE,
     composed_from=(Q.HALF_NOTE_HEADS_ALONG_STEM,),
 )
@@ -116,6 +119,18 @@ def adjudicate_half_note_head_place(ev: Evidence) -> Ruling:
         j = head_of[k]
         if j is not None and not refused[k] and j not in writer:
             writer[j] = k
+    steps = sorted(int(h["step"]) for h in heads)
+    if any(b - a == 1 for a, b in zip(steps, steps[1:])):
+        # round 6: a second on one stem is two notes (Sean 2026-12-22), but the file writes the head beside the stem as a LATER note
+        # (the onset reader does not join it to its chord): moving its boxes turned a right note into a lost one (p2 Horns 49). Left as it is.
+        return Ruling.abstain(HALF_NOTE_SECOND, steps=steps)
+    cell = Subject.from_key("cell/%d/%d/%d/%d" % (row.subject.page, row.subject.system, row.subject.staff, row.subject.cell))
+    unbound = [v.subject.to_key() for v in ev.verdicts(Q.ACCIDENTAL_OWNER, scope=Scope.SELF_AND_DESCENDANTS, subject=cell)
+               if v.outcome is not Outcome.DECIDED]
+    if unbound:
+        # round 6: the step would be read but an accidental beside it is not bound: the written pitch would be plain with an alteration
+        # nobody read. Left as it is (marked as today).
+        return Ruling.abstain(HALF_NOTE_ACCIDENTAL_UNBOUND, accidentals=unbound)
     lost = [j for j in range(len(heads)) if j not in writer]
     if lost:
         return Ruling.abstain(HALF_NOTE_HEAD_UNWRITTEN, lost=[heads[j]["step"] for j in lost],
