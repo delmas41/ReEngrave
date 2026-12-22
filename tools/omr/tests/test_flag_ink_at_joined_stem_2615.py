@@ -33,6 +33,15 @@ def _case(name):
         views.append(BS.StrokeView(ordinal=int(n["o"]), kind=n["kind"], box=tuple(n["box"]), length=n["len"], thickness=n["th"], sagitta=n["sag"], angle=n["ang"],
                                    touches=tuple((int(j), 0.0) for j in n["tl"]), space_px=sp, row_id="obs:%d" % n["o"], ends=tuple(n["ends"]), family=n["fam"] or ""))
         role[int(n["o"])] = {"role": n["role"]}
+    have = {v.ordinal for v in views}
+    for n in c.get("touching", ()):          # the strokes the stem touches, with the REAL role dict (its stem count: `role["stems"]`) from the pipeline's own stroke map
+        if int(n["o"]) in have:
+            role[int(n["o"])] = dict(n["role"])
+            continue
+        views.append(BS.StrokeView(ordinal=int(n["o"]), kind=n["kind"], box=tuple(n["box"]), length=n["len"], thickness=n["th"], sagitta=n["sag"], angle=n["ang"],
+                                   touches=tuple((int(j), 0.0) for j in n["tl"]), space_px=sp, row_id="obs:%d" % n["o"], ends=tuple(n["ends"]), family=n["fam"] or ""))
+        role[int(n["o"])] = dict(n["role"])
+        have.add(int(n["o"]))
     return views, role, views[0], st["side"]
 
 
@@ -53,6 +62,27 @@ class TheFlagIsReadFromItsInk(unittest.TestCase):
 
     def test_an_eighth_already_right_is_read_the_same(self):
         self.assertTrue(_read("read_p2_violin_b55_C5_right")["read"])
+
+
+class ALedgerLineAtTheHeadIsNotABeam(unittest.TestCase):
+    """Full-size p9 Violin b289 C6: a down stem; a flat thin stroke (the ledger line, 3 stems wide) touches it at the HEAD's end. The beamed-stem refusal
+    first read it as a beam and turned the real flag away (round 4 item 2). A beam stands at the tip."""
+
+    def test_the_ledger_line_does_not_turn_the_flag_away(self):
+        self.assertTrue(_read("read_p9_violin_b289_C6")["read"])
+
+    def test_a_thin_double_beam_at_the_tip_does_(self):
+        """The p8 double-beamed stem: two thin strokes, `role["stems"]` 4 each (the real field, printed from the pipeline), both at the tip."""
+        got = _read("beamed_unmatched_lit_p8_gio")
+        self.assertEqual(got["why"], "a_beam_on_the_stem")
+        views, role, stem, side = _case("beamed_unmatched_lit_p8_gio")
+        self.assertTrue(all(r.get("stems") == 4 for r in role.values() if r.get("role") == "span_thin"))
+
+    def test_the_count_branch_alone_turns_a_curved_thin_stroke_across_three_stems_away(self):
+        views, role, stem, side = _case("beamed_unmatched_lit_p8_gio")
+        import dataclasses
+        views = [dataclasses.replace(v, kind="curve") if v.ordinal in (35, 37) else v for v in views]   # leave only the stem-count branch (`stems >= 3`)
+        self.assertEqual(R.flag_ink_at_stem_tip(views, role, stem, side)["why"], "a_beam_on_the_stem")
 
 
 class ARealQuarterNeverGainsAFlag(unittest.TestCase):

@@ -1282,7 +1282,12 @@ def flag_ink_at_stem_tip(views: Sequence[Any], role: Dict[int, Dict[str, object]
     for j, _c in stem.touches:
         v = by_o.get(j)
         if v is not None and _flag_ink_beamish(v, role):
-            return {"read": False, "why": "a_beam_on_the_stem", "margins": {}}
+            # a beam stands at the stem's TIP; a flat thin stroke touching the stem far from the tip (a ledger line at the head's end of a long stem: full-size
+            # p9 Violin b289 C6) is not this stem's beam. Same ink, same tip reach as the flag's own start.
+            x0_, y0_, w_, h_ = v.box
+            inward = (y0_ - tip_y) / sp if side == "up" else (tip_y - (y0_ + h_)) / sp
+            if inward <= FLAG_INK_START_SPACES:
+                return {"read": False, "why": "a_beam_on_the_stem", "margins": {}}
     near: Dict[int, Dict[str, Any]] = {}
     for v in views:
         if v.ordinal == stem.ordinal:
