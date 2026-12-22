@@ -5621,6 +5621,204 @@ _ACC_MAX_DY_POSITIONS = 1.4
 _ACC_AMBIGUOUS_MARGIN_POSITIONS = 0.5
 
 
+#: ── ROADMAP 2.622, a sign goes with its note (flag `OMR_SIGN_GOES_WITH_ITS_NOTE`, default OFF; allow-list) ───────────────
+#:
+#: THE RULE, as a musician says it (Sean 2026-12-22: *"accidentals should go with notes not proximity to staff lines"*; page-facts
+#: §3): a sign belongs to the note it stands before, and so to that note's staff. NEVER to a staff because its box lies nearer.
+#: Where no note stands directly after the sign, at its line or space, the sign is moved to no staff: today's answer stands. A
+#: neighbouring staff's copy of the same sign never becomes a second owner: where the other staff ALSO has a note directly after
+#: its copy (a note of each of two staves at the sign's place: two readings both fit), the sign abstains as today and the case
+#: is counted (`sign_goes_with_its_note.why = "a note of each staff at the sign"`).
+#: WHERE IT ACTS: only on a sign whose own staff lost it on nearness alone (`glyph_owner` reason in `NEARNESS_ONLY_OWNER_REASONS`);
+#: every other sign is read exactly as before.
+#: READ FROM THE INK, the box only says where to look: the sign's right edge and the note's left and right edges are the strokes
+#: each mark owns (`Q.STROKE_OWNER`, `Q.STROKE`); a note beyond the staff stands at the line or space its ledger lines name
+#: (`Q.FAR_HEAD_LEDGER_POSITION`); the note's staff is its own `glyph_owner` (the page owner: its ledger lines and stem). Where any
+#: of these is not read for a note the box puts within reach, the sign abstains as today (rule 8).
+#: "DIRECTLY AFTER" is the reader's own reach (`_ACC_MAX_DX_SPACES`, `_ACC_MAX_DY_POSITIONS`), the number beside the rule and
+#: never in it. Measured (Probe BF, ledger FINDINGS): sign to note on the right cases, Breitkopf median 0.37 of a space, widest
+#: 1.70; full-size Litolff median 0.41, widest 0.96; the five lost 0.16-0.37.
+SIGN_GOES_WITH_ITS_NOTE_ENV = "OMR_SIGN_GOES_WITH_ITS_NOTE"
+
+
+def sign_goes_with_its_note_enabled() -> bool:
+    """`OMR_SIGN_GOES_WITH_ITS_NOTE` (ROADMAP 2.622), default OFF: on only for 1/true/yes/on."""
+    return os.environ.get(SIGN_GOES_WITH_ITS_NOTE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _own_ink_extents(ev: Evidence, cell: Any) -> Tuple[Dict[str, Tuple[float, float, float, float]], Dict[str, List[str]], Optional[str]]:
+    """ROADMAP 2.622: each box's OWN ink in this cell -- the union of the strokes the cell's stroke owner gave it (decided, or merged
+    with its copies) -- as (x0, y0, x1, y1) in the cell's canonical frame; the stroke rows used per box; the owner verdict's id.
+    Empty where the cell has no stroke-owner verdict (flag off, no strokes)."""
+    so = ev.verdict(Q.STROKE_OWNER, subject=cell)
+    strokes = ((getattr(so, "detail", None) or {}).get("strokes") or {}) if so is not None else {}
+    if not strokes:
+        return {}, {}, None
+    rows = {}
+    for r in ev.rows(Q.STROKE, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        g = getattr(r.subject, "glyph", None)
+        box = (r.detail or {}).get("stroke_box")
+        if g is None or not (R.STROKE_GLYPH_BASE <= g < 400_000) or not box or len(box) < 4:
+            continue
+        rows[g - R.STROKE_GLYPH_BASE] = r
+    ext: Dict[str, Tuple[float, float, float, float]] = {}
+    used: Dict[str, List[str]] = {}
+    for o, w in strokes.items():
+        if not isinstance(w, (list, tuple)) or len(w) < 3 or w[0] not in ("decided", "merged"):
+            continue
+        r = rows.get(int(o))
+        if r is None:
+            continue
+        x, y, bw, bh = (float(v) for v in r.detail["stroke_box"][:4])
+        for k in w[2] or ():
+            k = str(k)
+            if not k.startswith("glyph/"):
+                continue
+            e = ext.get(k)
+            ext[k] = (x, y, x + bw, y + bh) if e is None else (min(e[0], x), min(e[1], y), max(e[2], x + bw), max(e[3], y + bh))
+            used.setdefault(k, []).append(r.id)
+    return ext, used, str(so.id)
+
+
+def _note_place_by_ink(ev: Evidence, key: str, sub: Any, pos_row: Any) -> Tuple[Optional[float], str, Optional[str]]:
+    """ROADMAP 2.622: the line or space a note stands at, for the sign rule -- (place, where it was read from, row id). A note beyond
+    its staff (a ledger-line note) stands where its ledger lines name (page-facts: a far head is placed by its ledger lines only);
+    where they were not read it has no place here (None). A note on or by the staff keeps its filed place."""
+    if pos_row is None or not isinstance(pos_row.value, (int, float)):
+        return None, "no place filed", None
+    rounded = int(round(float(pos_row.value)))
+    if -1 <= rounded <= 9:
+        return float(pos_row.value), "its filed place (on or by the staff)", pos_row.id
+    led = ev.rows(Q.FAR_HEAD_LEDGER_POSITION, subject=sub)
+    if led and isinstance(led[-1].value, (int, float)):
+        return float(led[-1].value), "its ledger lines", led[-1].id
+    return None, "its ledger lines were not read", None
+
+
+def _notes_after_the_sign(ev: Evidence, cell: Any, staff_key: str, sign_key: str, apos: float, space: float,
+                          ink: Dict[str, Tuple[float, float, float, float]]) -> Dict[str, Any]:
+    """ROADMAP 2.622: the notes of `staff_key` in `cell` standing directly after the sign `sign_key` at its line or space, read from
+    the ink. Returns {"found": [(dpos, gap, key, (x0, x1), place, place_from, place_row, refused_as)], "unread": [(key, why)]}:
+    `unread` a note the box puts within reach whose ink or place was not read (the caller abstains as today)."""
+    out: Dict[str, Any] = {"found": [], "unread": []}
+    sign = ink.get(sign_key)
+    if sign is None:
+        out["unread"].append((sign_key, "the sign's own ink is not claimed"))
+        return out
+    sx1 = sign[2]
+    pos_of = {r.subject.to_key(): r for r in ev.rows(Q.NOTEHEAD_STAFF_POSITION, scope=Scope.SELF_AND_DESCENDANTS, subject=cell)}
+    for r in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+        if (r.detail or {}).get("category") != "notehead" or not isinstance(r.value, (list, tuple)) or len(r.value) < 5:
+            continue
+        sub = r.subject
+        key = sub.to_key()
+        refused_as = None
+        npv = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=sub)
+        if npv is not None and npv.outcome is Outcome.DECIDED and npv.value is True:
+            if npv.reason != "belongs_to_a_nearer_staff":
+                continue                    # not a note at all
+            refused_as = "belongs_to_a_nearer_staff"
+        owner = ev.verdict(Q.GLYPH_OWNER, subject=sub)
+        if owner is not None and owner.outcome is Outcome.DECIDED and isinstance(owner.value, str) and owner.value != staff_key:
+            continue                        # another staff's note: its own staff's copy speaks for it
+        # the box only says where to look: within reach of the sign by the box, the note is then read from its ink
+        _c, bx, _by, bw, _bh = r.value[:5]
+        box_near = float(bx) + float(bw) >= sx1 and max(0.0, float(bx) - sx1) / space <= _ACC_MAX_DX_SPACES
+        place, place_from, place_row = _note_place_by_ink(ev, key, sub, pos_of.get(key))
+        box_place = pos_of.get(key)
+        box_level = box_place is not None and isinstance(box_place.value, (int, float)) \
+            and abs(float(box_place.value) - apos) <= _ACC_MAX_DY_POSITIONS
+        h = ink.get(key)
+        if h is None or place is None:
+            if box_near and box_level:
+                out["unread"].append((key, "the note's own ink is not claimed" if h is None else place_from))
+            continue
+        if h[2] < sx1:
+            continue                        # the note's ink does not reach past the sign
+        gap = max(0.0, h[0] - sx1) / space
+        if gap > _ACC_MAX_DX_SPACES:
+            continue
+        dpos = abs(place - apos)
+        if dpos > _ACC_MAX_DY_POSITIONS:
+            continue
+        out["found"].append((dpos, gap, key, (h[0], h[2]), place, place_from, place_row, refused_as))
+    out["found"].sort(key=lambda t: (t[0], t[1]))
+    return out
+
+
+def _sign_goes_with_its_note(ev: Evidence, cell: Any, acc: Any, alteration: Any, apos: float, space: float,
+                             gown: Any) -> Tuple[Optional[Dict[str, Any]], Dict[str, Any]]:
+    """ROADMAP 2.622 (the rule above `SIGN_GOES_WITH_ITS_NOTE_ENV`): for a sign its own staff lost on nearness alone, the note it
+    stands before, read from the ink. Returns (the decided note's facts, or None; the record of what the rule saw, for the verdict)."""
+    me = ev.subject.to_key()
+    own_staff = ev.subject.at(Kind.STAFF).to_key()
+    seen: Dict[str, Any] = {"nearness_said": gown.value, "owner_verdict": gown.id}
+    ink, ink_rows, so_id = _own_ink_extents(ev, cell)
+    if so_id is None:
+        seen["why"] = "no stroke owner in this cell"
+        return None, seen
+    got = _notes_after_the_sign(ev, cell, own_staff, me, apos, space, ink)
+    if got["unread"]:
+        seen["why"] = "not read: " + "; ".join("%s (%s)" % u for u in got["unread"])
+        return None, seen
+    found = got["found"]
+    if not found:
+        seen["why"] = "no note directly after the sign"
+        return None, seen
+    best = found[0]
+    if best[7] is not None:
+        seen["why"] = "the note after it is another staff's"
+        seen["note"] = best[2]
+        return None, seen
+    widths = sorted(f[3][1] - f[3][0] for f in found) or [1.0]
+    nh_width = widths[len(widths) // 2] or 1.0
+    for other in found[1:]:
+        if other[0] - best[0] >= _ACC_AMBIGUOUS_MARGIN_POSITIONS:
+            break
+        same_column = abs((other[3][0] + other[3][1]) / 2.0 - (best[3][0] + best[3][1]) / 2.0) <= nh_width
+        if same_column and abs(other[4] - best[4]) < 0.5:
+            continue                        # one note boxed twice, or a unison: the sign governs that pitch either way
+        seen["why"] = "two notes fit"
+        seen["notes"] = [best[2], other[2]]
+        return None, seen
+    # A COPY IS NEVER A SECOND OWNER (2.186 / 2.201): the other staves' boxes of this same sign (its page mark's members). Where one
+    # of them also has a note of its own staff directly after it, two readings both fit: abstain as today, counted.
+    pm = ev.rows(Q.PAGE_MARK)
+    if not pm:
+        seen["why"] = "the sign's copies are not known (no page mark)"
+        return None, seen
+    twins = [m for m in ((pm[-1].detail or {}).get("members") or ()) if m != me]
+    for t in twins:
+        tsub = R.Subject.from_key(t)
+        tstaff = tsub.at(Kind.STAFF).to_key()
+        if tstaff == own_staff:
+            continue
+        trow = ev.rows(Q.ACCIDENTAL_STAFF_POSITION, subject=tsub)
+        tcell = tsub.at(Kind.CELL)
+        tunit = ev.rows(Q.CELL_STAFF_SPACE, scope=Scope.SELF_AND_ANCESTORS, subject=tcell)
+        if not trow or not isinstance(trow[0].value, (int, float)) or not tunit or not tunit[0].value:
+            seen["why"] = "a copy of the sign could not be read (%s)" % t
+            return None, seen
+        tink, _tr, _tso = _own_ink_extents(ev, tcell)
+        tgot = _notes_after_the_sign(ev, tcell, tstaff, t, float(trow[0].value), float(tunit[0].value), tink)
+        if tgot["unread"] and not tgot["found"]:
+            # the copy's staff may have a note there and its ink or place was not read: two readings may fit, so it abstains as today
+            seen["why"] = "a copy of the sign, or a note after it, not read: " + "; ".join("%s (%s)" % u for u in tgot["unread"])
+            seen["copy"] = t
+            return None, seen
+        if tgot["found"]:
+            seen["why"] = "a note of each staff at the sign"
+            seen["copy"] = t
+            seen["copy_notes"] = [f[2] for f in tgot["found"]] + [u[0] for u in tgot["unread"]]
+            return None, seen
+    dpos, gap, key, (hx0, hx1), place, place_from, place_row, _r = best
+    seen.update({"note": key, "gap_spaces": round(gap, 3), "dy_positions": round(dpos, 3), "note_place": place,
+                 "note_place_from": place_from, "sign_ink_right": round(ink[me][2], 1), "note_ink": [round(hx0, 1), round(hx1, 1)],
+                 "copies": twins, "stroke_owner": so_id})
+    used = [acc.id] + list(ink_rows.get(me) or ()) + list(ink_rows.get(key) or ()) + ([place_row] if place_row else [])
+    return {"key": key, "dx": gap, "dpos": dpos, "used": tuple(used)}, seen
+
+
 @decision(
     quantity=Q.ACCIDENTAL_OWNER,
     composed_from=(Q.ACCIDENTAL_STAFF_POSITION, Q.NOTEHEAD_STAFF_POSITION,
@@ -5643,7 +5841,10 @@ _ACC_AMBIGUOUS_MARGIN_POSITIONS = 0.5
            Q.ACCIDENTAL_IS_NOT_AN_ACCIDENTAL,
            Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.GLYPH_OWNER,
            Q.KEYSIG_MARKER, Q.REST_IS_NOT_A_REST, Q.CLEF, Q.STROKE_OWNER,
-           Q.CLAIMED_AREA),      # ROADMAP 2.556 r3: `own_sign_marks` reads the clef's own-ink claim and the key object's pieces (flag OMR_KEY_OWN_SIGNS)
+           Q.CLAIMED_AREA,       # ROADMAP 2.556 r3: `own_sign_marks` reads the clef's own-ink claim and the key object's pieces (flag OMR_KEY_OWN_SIGNS)
+           # ROADMAP 2.622 (flag OMR_SIGN_GOES_WITH_ITS_NOTE, OFF): the strokes each mark owns, a ledger-line note's place by its ledger
+           # lines, and the sign's copies in other staves -- read only for a sign its own staff lost on nearness alone
+           Q.STROKE, Q.FAR_HEAD_LEDGER_POSITION, Q.PAGE_MARK),
     subjects_from=Q.ACCIDENTAL_STAFF_POSITION,
     reasons=("immediately_right_same_position", "ambiguous_height",
              "no_candidate", "no_unit", "no_evidence",
@@ -5763,6 +5964,15 @@ def adjudicate_accidental_owner(ev: Evidence) -> Ruling:
     # ink belongs to. The copy in the OTHER staff's cell is the same raster read twice, never a witness: it owns no head here. Where the
     # contest has NOT decided, the glyph abstains and is counted -- the stronger box of either cell never wins by confidence alone.
     # Uncontested glyphs carry no verdict or `no_contest` for their own staff and pass.
+    nearness_lost = None                    # ROADMAP 2.622: (today's abstention, the owner verdict) for a sign lost on nearness alone
+
+    def _today(r: Ruling) -> Ruling:
+        """ROADMAP 2.622: a sign lost on nearness that another rule refuses on the way keeps today's answer, saying why."""
+        if nearness_lost is None:
+            return r
+        return Ruling.abstain("owned_by_another_staff", **nearness_lost[0],
+                              sign_goes_with_its_note={"nearness_said": nearness_lost[1].value, "why": r.reason})
+
     if _one_ink.enabled():
         if detail.get("one_ink_absorbed"):
             # the merge kept this box (its glyph index is unchanged) but a stronger class of the SAME ink in this cell stands for it
@@ -5771,8 +5981,12 @@ def adjudicate_accidental_owner(ev: Evidence) -> Ruling:
         if gown is not None:
             if gown.outcome is Outcome.DECIDED and isinstance(gown.value, str):
                 if gown.value != ev.subject.at(Kind.STAFF).to_key():
-                    return Ruling.abstain("owned_by_another_staff", alteration=alteration, owner=gown.value,
-                                          owner_verdict=gown.id, owner_reason=gown.reason)
+                    today = dict(alteration=alteration, owner=gown.value, owner_verdict=gown.id, owner_reason=gown.reason)
+                    if not (sign_goes_with_its_note_enabled() and gown.reason in NEARNESS_ONLY_OWNER_REASONS):
+                        return Ruling.abstain("owned_by_another_staff", **today)
+                    # ROADMAP 2.622: nearness alone said another staff. The sign goes with the note it stands before, read below
+                    # (`_sign_goes_with_its_note`); every refusal on the way keeps today's answer.
+                    nearness_lost = (today, gown)
             else:
                 return Ruling.abstain("ownership_undecided", alteration=alteration, owner_verdict=gown.id,
                                       owner_outcome=gown.outcome.value)
@@ -5840,11 +6054,11 @@ def adjudicate_accidental_owner(ev: Evidence) -> Ruling:
     owner_says, owner_lost, owner_vid = _stroke_owner.box_says(
         ev, ev.subject.to_key(), ev.verdict(Q.STROKE_OWNER, subject=ev.subject.at(Kind.CELL)) if _stroke_owner.SO.owner_shape_enabled() else None)
     if owner_says == "refused" and _stroke_owner.veto_rule(ev, ev.subject.to_key()) == "acc_on_a_rest":
-        return Ruling.abstain("on_a_rest", alteration=alteration, detector_class=detail.get("detector_class"), lost=owner_lost,
-                              owner=owner_vid, decided_by="stroke_owner")
+        return _today(Ruling.abstain("on_a_rest", alteration=alteration, detector_class=detail.get("detector_class"), lost=owner_lost,
+                                     owner=owner_vid, decided_by="stroke_owner"))
     if owner_says == "refused":
-        return Ruling.abstain("owner_refused", alteration=alteration, detector_class=detail.get("detector_class"), lost=owner_lost,
-                              owner=owner_vid)
+        return _today(Ruling.abstain("owner_refused", alteration=alteration, detector_class=detail.get("detector_class"), lost=owner_lost,
+                                     owner=owner_vid))
     if _acc_shape.on_rest_enabled() and str(detail.get("detector_class") or "").lower() in _acc_shape.ON_REST_CLASSES \
             and owner_says != "owns":
         mine = ev.rows(Q.GLYPH_BOX)
@@ -5867,10 +6081,10 @@ def adjudicate_accidental_owner(ev: Evidence) -> Ruling:
                 sh = _acc_shape.classify(srow if srow.get("bl") is not None else None)
                 vd = _acc_shape.on_rest_verdict(str(detail.get("detector_class")), sh)
                 if not vd["keep"]:
-                    return Ruling.abstain("on_a_rest", alteration=alteration, detector_class=detail.get("detector_class"),
-                                          rest=contested[1].subject.to_key(), rest_class=contested[1].value[0],
-                                          iou=round(contested[0], 3), why=vd["why"], measured=sh["shape"],
-                                          bl=srow.get("bl"), tr=srow.get("tr"))
+                    return _today(Ruling.abstain("on_a_rest", alteration=alteration, detector_class=detail.get("detector_class"),
+                                                 rest=contested[1].subject.to_key(), rest_class=contested[1].value[0],
+                                                 iou=round(contested[0], 3), why=vd["why"], measured=sh["shape"],
+                                                 bl=srow.get("bl"), tr=srow.get("tr")))
 
     cell = ev.subject.at(Kind.CELL)
     unit_rows = ev.rows(Q.CELL_STAFF_SPACE, scope=Scope.SELF_AND_ANCESTORS,
@@ -5880,8 +6094,32 @@ def adjudicate_accidental_owner(ev: Evidence) -> Ruling:
         # staff spaces precisely so it survives a rescaled cell; substituting
         # a constant would make the bound mean a different distance on every
         # staff, which is the frame fault `Q.ONSET_COLUMN` paid for.
-        return Ruling.abstain("no_unit")
+        return _today(Ruling.abstain("no_unit"))
     space = float(unit_rows[0].value)
+
+    if nearness_lost is not None:
+        # ⚠️⚠️ ROADMAP 2.622 (flag OMR_SIGN_GOES_WITH_ITS_NOTE): a sign belongs to the note it stands before, and so to that note's
+        # staff -- NEVER to a staff because its box lies nearer. Read from the ink (`_sign_goes_with_its_note`); where no note of this
+        # staff stands directly after it, or a copy's staff has one too, today's answer stands and says why.
+        today, gown_v = nearness_lost
+        papos = float(acc.value) if apos_override is None else apos_override
+        took, seen = _sign_goes_with_its_note(ev, cell, acc, alteration, papos, space, gown_v)
+        if took is None:
+            return Ruling.abstain("owned_by_another_staff", **today, sign_goes_with_its_note=seen)
+        return Ruling(
+            value=took["key"], reason="immediately_right_same_position", used=took["used"],
+            detail={"alteration": alteration,
+                    "detector_class": detail.get("detector_class"),
+                    "dx_spaces": round(took["dx"], 3),
+                    "dy_positions": round(took["dpos"], 3),
+                    "accidental_position": round(papos, 3),
+                    "anchor_fraction": detail.get("anchor_fraction"),
+                    "confidence": detail.get("confidence"),
+                    "heads_excluded": None,
+                    **({"one_ink": detail["one_ink"]} if detail.get("one_ink") else {}),
+                    **({"shape_check": shape_choice} if shape_choice else {}),
+                    **({"family": family} if family else {}),
+                    "sign_goes_with_its_note": seen})
 
     own_staff = ev.subject.at(Kind.STAFF).to_key()
     heads = {}
