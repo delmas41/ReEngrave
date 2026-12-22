@@ -39,3 +39,37 @@ Filed by the manager from the lane's report (a hook keeps lane agents out of FIN
 - FAST TIER (the lane's, final tree): unset and ON each 14,302 passed, 0 failed.
 - NOT VERIFIED / OPEN: the two arc fixes in `ownership.py` and the `restate_pitch` change have NO unit control -- only the page replays prove them (rule 7 wants a control from a real judged case before a landing); p3 Trumpet 94 -> 95, a tie nobody writes or marks in either arm (binder "system_edge", older); the branch does not hold 2.613; the union with 2.610 has not been run.
 
+## Round 7 (2026-12-22 day; Opus; `origin/lane-2.614` 4a2793e00, main merged with 2.610 ON, switch still OFF; Sean: *"Land the head reader when ready"*; no page gather -- both arms replayed on the merged tree from saved gathered records; the lane's numbers; the manager RE-RAN every compare below, unset against ON, and got the lane's table on every page) -- JOINED TO 2.610; ONE REAL PAGE READ OUT BEFORE THE LANDING
+
+**Cause.** The lane and 2.610 each kept their own map of "one head boxed twice", and the arc binder measured each end of an arc by a different reader -- one end the place read along its stem, the other the box (or 2.593's ink place). Two notes at one place looked a step apart whenever one end's box sat high (full-size p2 Clarinets/Bassoons 49, his G4/D3 ties; pocket p4 Clarinet 84, his D5 tie, boxes 0.74 space apart). The binder's rule "two places read from ink are one place" named its sources by string, so the new source slipped past it.
+
+**Process lesson.** When a reader adds a new source for a value, every consumer that branches on the value's source has to be found and checked. And a replay on one page set hid a loss only the pocket page showed: run every page set both ways each round.
+
+**What changed in the written file (unset -> ON, same merged tree).** The unset arm is byte-identical to plain origin/main on all seven saved records.
+
+Beyond 2.610 (records that carry 2.610's picture finds; 2.610 ON in both arms):
+
+| page | change |
+|---|---|
+| p1 | pitch wrong->right 1; tie wrong->right 3; tie unwritten->wrong 1 (Bassoons 48 B2, blue, "tie or slur unread") |
+| p2 | extra note gone 2; tie wrong->right 6; slur wrong->right 2 |
+| p3 | tie wrong->right 3 |
+| p5 | pitch wrong->right 1; tie wrong->right 1 |
+| p7 | pitch and length unwritten->right 1; tie wrong->right 1 |
+| p8 | pitch wrong->right 2; tie wrong->right 5, unwritten->right 1; slur wrong->right 1 |
+| p9 | extra note gone 1; tie wrong->right 7 |
+
+The stem reader alone (records with no picture finds): p1 pitch 4, extra 4, tie wrong->right 2, unwritten->right 1, **unwritten->wrong 3** (Clarinets 48 G4, Bassoons 48 B2 and D3; all blue, kind unread); p2 pitch 4, extra 4, tie 4 + 3 unwritten->right, slur 2; p3 pitch 1, tie 1 + 1; p5 pitch 1, tie 1, slash 1; p7 pitch 2 + 1 unwritten->right, length 1, tie 1, and **one extra right->wrong beside one wrong->right** (Horn 236: the same extra box is written in both arms, G5 unset, E5 ON, blue; the bar's F5 turns right, so the bar holds one wrong mark where it held two).
+
+Brahms pp 1, 4 and pocket Litolff p4: nothing moved. (Pocket p1 is not a truth page: not checked.) Judged tiles: identical totals in both arms, right->wrong 0. Nothing wrong is written plain that was not before: all four unwritten->wrong ties are blue and marked.
+
+**Ink or box (the lane's own account).** Head place: ink, read along the stem. Which box writes a head boxed twice: ink (2.610's pictures stand only where the stem reader decided nothing). Arc end place and "one place": ink. STILL BOX, not finished: the written pitch of a head held back by an unbound accidental (the p1 bar 48 losses); an extra box the reader says holds no head is still written from its box (p7 Horn 236).
+
+**Controls** (`tools/omr/tests/test_staged_half_note_heads_downstream_2614.py`), each built from real record rows and run where it fails: drawn never dropped (p8 Horn 251-252); one place, two written pitches across the system break (p1 Bassoons 48 -> p2); place read under an unbound accidental (p2 Clarinets 49); a read place keeps the box readers' doubt (p5 Horn 145, his E4 written blue); the tie carry carries the guess along a chain (p2 Bassoons 49-51, blue where main writes B#2 plain). NO unit control yet for the binder's "two ink-read places are one place" (a nested closure; shown only by replay: pocket p4 +4 ties right, 0 lost).
+
+**Gate numbers (the lane's).** Fast tier unset 14,402 passed / 0 failed; switch forced ON 14,401 passed / 1 failed -- 2.610's `test_switch_off_the_export_drops_nothing`, whose stand-in record has no `verdicts_of` (to be fixed at the landing, since the landing turns the switch on). Check TOTAL 246 (it read 249 until the lane's own two quantities were registered; no written file changes).
+
+**NOT verified, and why a page read is out.** No saved record holds the GATHER facts of 2.613 or 2.616, and the replay does not run `gather.py`'s own filing path for this reader. A small agent is reading full-size pp 1, 2 and 8 on lane + main with the switch ON (manager's scratchpad `l2614read/`): unset against ON from one real gather, and the replay's ON against the real read's ON.
+
+**Leftovers for the ledger.** p1 bar 48 -> p2 ties across the system break written kind-unread (the p2 pitches still come from the box: B#2 from a family guess, Eb3 from the box; ADJUDICATE, accidental family and position). p2 Bassoons 49: a printed natural read as a sharp by 0.01 and carried along the tie chain (blue now, still wrong). p7 Horn 236: a box the reader says holds no head is still written (EXPORT). Brahms: the two arms' files are not byte-identical though nothing moves against truth -- not traced.
+
