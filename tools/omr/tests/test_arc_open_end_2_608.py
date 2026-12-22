@@ -377,8 +377,10 @@ def test_clarinet_84_the_carried_curve_names_no_head_of_a_chord():
     """Full-size Litolff p3 Clarinet 84-85 (his answer: D5+F5 half notes, BOTH tied). The run is the UPPER tie's own ink (the detector called its boxes
     slurs; the box path's tie pair wrote his F5 tie with the switch OFF). The binder left its left end open (two heads of one chord equally near); the
     curve carried on from the tip met the LOWER head (D5) first, the run was written D5 -> F5 as a slur, and EXPORT (one mark, one arc) replaced his
-    F5 tie with it. The curve names the note -- a chord -- never which of its heads: open."""
+    F5 tie with it. The curve names the note -- a chord -- never which of the heads the binder found equally near: open."""
     out, wit, m = _r5("clarinet84tie")
+    from tools.omr.staged import arc_claim
+    assert m["binder"]["left"]["unbound"] == A.CHORD_END_EQUIDISTANT and arc_claim.UNREAD_INK_AT_END == A.UNREAD_INK_AT_END
     assert out["left"].get("head") is None and out["left"].get("open_end_refused") == A.CHORD_HEAD_UNREAD
     assert m["on_written"][:2] == ["written", "slur"]           # what round 4 wrote there
 

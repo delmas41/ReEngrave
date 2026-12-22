@@ -40,7 +40,7 @@ THE RULE, as a musician says it (the numbers stand beside it, never in it; each 
   * An end bound by the carried curve is GUESSED (blue, its candidates carried, "slur end: its curve carried on"); just past its note, GUESSED ("slur
     end: its tip just past this note"); on its note, READ.
   * ROUND 5 (three nevers the rule already had, now built; each from a real end that went wrong): THE CARRIED CURVE NAMES A NOTE, NEVER WHICH HEAD OF A
-    CHORD -- the head is the arc's kind (one pitch: a tie; two: a slur), and a guess never chooses it (full-size Litolff p3 Clarinet 84: the upper tie of
+    CHORD THE BINDER FOUND EQUALLY NEAR -- the head is the arc's kind (one pitch: a tie; two: a slur), and a guess never chooses it (full-size Litolff p3 Clarinet 84: the upper tie of
     a two-head chord, the detector's boxes called slurs, its curve carried into the LOWER head, written as a slur that replaced his tie); THE CARRIED
     CURVE NEVER ANSWERS THE BINDER'S "A HEAD NOBODY READ STANDS AT THIS END" (rule 8; pocket Litolff p6 Horn 168: the curve dived past the unread upper C
     to the lower one); THE READER FINISHES AN ARC THE BINDER BEGAN -- a run neither of whose ends the binder bound (nor the system's edge) is not asked
@@ -107,7 +107,7 @@ ORDER = ("at", "passed", "carry")          # round 4: "over" (the look straight 
 SHARED_INK_NAMES_NEITHER = True
 CURVE_STOPS_AT_ANY_INK = True
 #: round 5's three guards (each a rule, named so a control can take it out and fail) --
-#:   the carried curve names a NOTE, never which head of a chord (full-size Litolff p3 Clarinet 84: the upper tie of a two-head chord, its curve carried
+#:   the carried curve names a NOTE, never which head of a chord the binder found equally near (full-size Litolff p3 Clarinet 84: the upper tie of a two-head chord, its curve carried
 #:   on into the LOWER head, written as a slur that displaced his tie);
 #:   the carried curve never answers the binder's "a head nobody read stands at this end" (rule 8: a guess never turns "cannot tell" into an answer;
 #:   pocket Litolff p6 Horn 168, the unread upper C of bar 169);
@@ -584,10 +584,7 @@ def witness_of_run(ink: Dict[str, Any], notes: Dict[str, Any], tips: Dict[str, A
     def comp(o: int) -> Any:
         c = (strokes.get(int(o)) or {}).get("component")
         return None if c is None or int(c) < 0 else int(c)
-    out: Dict[str, Any] = {"keys": {}, "heads": {}}
-    n_heads: Dict[str, int] = {}
-    for _i, _nid in (notes.get("note_of_head") or {}).items():
-        n_heads[_nid] = n_heads.get(_nid, 0) + 1
+    out: Dict[str, Any] = {"keys": {}}
     first_step = 1.5 / max(sp, 1e-6) + 1e-6
     places = note_places(notes)
     for side in ("left", "right"):
@@ -617,7 +614,6 @@ def witness_of_run(ink: Dict[str, Any], notes: Dict[str, Any], tips: Dict[str, A
                 return [round(float(g), 3), None, "shared" if len(sh) > 1 else None, int(o), sorted(sh)]
             ks = _member_keys(notes, o, got[0], got[1])
             out["keys"][got[0]] = list(notes["keys"].get(got[0]) or ())
-            out["heads"][got[0]] = n_heads.get(got[0], 1)          # round 5: how many heads the note has (a chord: more than one)
             return [round(float(g), 3), got[0], got[1], int(o), ks]
         res: Dict[str, Any] = {"tip": tip, "carry_stop": w.get("carry_stop"), "sp": sp}
         at: Dict[int, float] = {}
@@ -686,8 +682,7 @@ def _one(items: Sequence[Sequence[Any]]) -> Tuple[Optional[Sequence[Any]], Set[s
     return next(it for it in items if it[1]), ns
 
 
-def decide_open_end(w: Dict[str, Any], keys: Dict[str, List[str]], home_keys: Set[str], side: Optional[str] = None,
-                    heads_of: Optional[Dict[str, int]] = None) -> Dict[str, Any]:
+def decide_open_end(w: Dict[str, Any], keys: Dict[str, List[str]], home_keys: Set[str], side: Optional[str] = None) -> Dict[str, Any]:
     """THE RULE (module doc) on one open end's witness (`witness_of_run`'s side), round 4's order:
       1. ON ITS NOTE: note ink at the tip itself -- one note: that note (READ); two: open.
       2. JUST PAST ITS NOTE (Sean 2026-12-20: a slur ends on the last note its ink stands over, even if the tip runs a little past it): the note of the
@@ -726,10 +721,6 @@ def decide_open_end(w: Dict[str, Any], keys: Dict[str, List[str]], home_keys: Se
     it, ns = _one(cs)
     if it is None:
         return {"refused": TWO_NOTES if ns else OTHER_INK, "candidates": sorted(ns), "margin_spaces": None, "part": "carry"}
-    if CARRY_NAMES_NO_CHORD_HEAD and int((heads_of or {}).get(it[1], 1)) > 1:
-        # round 5: the carried curve names the NOTE, never which of a chord's heads -- and the head decides the arc's kind (one pitch: a tie; two: a
-        # slur). Full-size Litolff p3 Clarinet 84: the upper tie of a two-head chord, its curve carried on, met the LOWER head first. Open.
-        return {"refused": CHORD_HEAD_UNREAD, "candidates": [it[1]], "margin_spaces": None, "part": "carry"}
     return bind(it, BY_CARRY)
 
 
@@ -751,6 +742,8 @@ def member_of(member_keys: Sequence[str], heads: Sequence[Dict[str, Any]], usabl
 ASKED_NOT = ("edge",)
 #: the binder's refusal "head-shaped ink nobody read stands at this end" (`arc_claim.UNREAD_INK_AT_END`; kept as a string: this module imports no pipeline)
 UNREAD_INK_AT_END = "unread_ink_at_end"
+#: the binder's refusal "two heads of one chord equally near this end" (`arc_claim`'s `chord_end_equidistant`)
+CHORD_END_EQUIDISTANT = "chord_end_equidistant"
 
 
 def fill_open_ends(b: Dict[str, Any], d: Dict[str, Any], heads: Sequence[Dict[str, Any]], usable: Any) -> Dict[str, Any]:
@@ -777,11 +770,17 @@ def fill_open_ends(b: Dict[str, Any], d: Dict[str, Any], heads: Sequence[Dict[st
         w = wit.get(s_)
         if not w:
             continue
-        r = decide_open_end(w, keys, home_keys, s_, wit.get("heads"))
+        r = decide_open_end(w, keys, home_keys, s_)
         if CARRY_NEVER_PAST_UNREAD_HEAD and r.get("by") == BY_CARRY and e.get("unbound") == UNREAD_INK_AT_END:
             # round 5: the binder found head-shaped ink nobody read standing at this end ("cannot tell", `arc_claim.UNREAD_INK_AT_END`); the carried
             # curve is a guess and never turns that into an answer (rule 8). Ink AT the tip, or the note just passed, still reads it.
             r = {"refused": UNREAD_HEAD_AT_END, "candidates": [r["note"]] + [str(c) for c in (e.get("candidates") or ())], "margin_spaces": None}
+        elif CARRY_NAMES_NO_CHORD_HEAD and r.get("by") == BY_CARRY and e.get("unbound") == CHORD_END_EQUIDISTANT:
+            # round 5: the binder found the end at a CHORD, two of its heads equally near ("which head" -- and the head is the arc's kind: one pitch a
+            # tie, two a slur). The carried curve names the note, never which of its heads (full-size Litolff p3 Clarinet 84: the upper tie, its
+            # curve carried on, met the LOWER head first and was written as a slur that replaced his tie). Open. A curve that meets a chord where
+            # the binder's question was not "which head" still binds it (full-size p2 Clarinet 12-13, his slur).
+            r = {"refused": CHORD_HEAD_UNREAD, "candidates": [r["note"]] + [str(c) for c in (e.get("candidates") or ())], "margin_spaces": None}
         if r.get("note") is None:
             b[s_] = dict(e, open_end_refused=r.get("refused"), open_end_candidates=r.get("candidates"), open_end_margin_spaces=r.get("margin_spaces"))
             continue
