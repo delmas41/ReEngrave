@@ -61,7 +61,6 @@ WHY_NO_PICTURE = "page_has_no_half_note_picture_for_this_place"
 WHY_NO_HEAD = "no_half_note_head_read"
 WHY_MORE_HEADS = "more_heads_read_than_boxes"
 WHY_BEYOND = "a_head_beyond_the_staff"
-WHY_BLACK = "a_black_head_in_the_unit"
 
 
 def enabled() -> bool:
@@ -82,7 +81,7 @@ class PageInk:
     strokes, the staff at x). Built from rows the same way at GATHER and in a replay (`from_rows`)."""
 
     def __init__(self, ink: Any, lab: Any, scale: float, rows: Sequence[Dict[str, Any]], frames: Dict[int, Tuple[Any, Any]],
-                 staff_of: Dict[Tuple[int, int], int]):
+                 staff_of: Dict[Tuple[int, int], int], tot: Any = None):
         self.ink = ink
         self.inkf = ink.astype(np.float32)
         self.lab = lab
@@ -91,7 +90,8 @@ class PageInk:
         self.staff_of = staff_of                  # (system, staff in system) -> page staff index
         F = facts_from_rows(rows)
         self.F = F
-        tot = np.bincount(lab[lab >= 0].ravel()) if (lab >= 0).any() else np.zeros(1, int)
+        if tot is None:          # each page stroke's whole ink (a control built from a crop of the page passes the page's own)
+            tot = np.bincount(lab[lab >= 0].ravel()) if (lab >= 0).any() else np.zeros(1, int)
         self.tot = tot
         self.heads = {k: g for k, g in F["glyph"].items() if str(g["cls"]).startswith("notehead") and g["bbox"]}
 
@@ -590,11 +590,12 @@ def _units(page: PageInk, sp: float) -> List[Tuple[int, List[str]]]:
     return out
 
 
-def read_page(page: PageInk, staves: Sequence[Dict[str, Any]], sp: float) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, Any]]:
+def read_page(page: PageInk, staves: Sequence[Dict[str, Any]], sp: float,
+              model: Optional[Dict[str, Any]] = None) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, Any]]:
     """Every hollow unit of the page: head box -> its row (`Q.HALF_NOTE_HEADS_ALONG_STEM`): the unit's boxes, the heads read, which head
     this box is (by its own ink), or why the reader is silent. Returns (rows by subject, a page summary)."""
     POH = _poh()
-    Mdl = page_model(page, staves, sp)
+    Mdl = page_model(page, staves, sp) if model is None else model      # a control built from a crop passes the whole page's pictures
     summary: Dict[str, Any] = collections.Counter()
     rows: Dict[str, Dict[str, Any]] = {}
     if Mdl is None:
@@ -624,12 +625,12 @@ def read_page(page: PageInk, staves: Sequence[Dict[str, Any]], sp: float) -> Tup
         if why is None and any(not (EDGE_STEPS[0] <= h["step"] <= EDGE_STEPS[1]) for h in heads):
             why = WHY_BEYOND
         in_staff = {k: EDGE_STEPS[0] - 0.5 <= st <= EDGE_STEPS[1] + 0.5 for k, st in zip(subs, bsteps)}
-        own = _which_head(page, Mdl, subs, heads, in_staff) if why is None else {}
+        own, keeper = _which_head(page, Mdl, subs, heads, in_staff) if why is None else ({}, {})
         # a box beyond the staff stays the ledger reader's (its `head` is None: left as it is) unless its own ink is MOSTLY one head read
         # inside the staff -- that head seen again
         summary[why or "read"] += 1
         for k in subs:
-            rows[k] = dict(unit=list(subs), staff=staff, heads=heads, head=own.get(k), why=why, merged=res["merged"],
+            rows[k] = dict(unit=list(subs), staff=staff, heads=heads, head=own.get(k), keeper=keeper.get(own.get(k)), why=why, merged=res["merged"],
                            refused=res["refused"][:8], walks=res["walks"], stems=res["stems"])
     summary["model"] = {k: v for k, v in Mdl["sides"].items()}
     summary["hollow_half_w"] = round(float(Mdl["hollow_half_w"]), 2)
@@ -638,7 +639,7 @@ def read_page(page: PageInk, staves: Sequence[Dict[str, Any]], sp: float) -> Tup
 
 
 def _which_head(page: PageInk, Mdl: Dict[str, Any], subs: Sequence[str], heads: Sequence[Dict[str, Any]],
-                in_staff: Dict[str, bool]) -> Dict[str, Optional[int]]:
+                in_staff: Dict[str, bool]) -> Tuple[Dict[str, Optional[int]], Dict[int, str]]:
     """each HOLLOW box -> the read head it is (boxes identify; the ink joins): the share of the ink inside the box that lies in each head's
     oval. First every head takes the box holding the largest share of its ink (one box per head, a box inside the staff); then a box
     left over is that head seen again where at least `BOX_INK_SHARE` of its ink lies in the head's oval. A black box, and any box no head
@@ -665,6 +666,7 @@ def _which_head(page: PageInk, Mdl: Dict[str, Any], subs: Sequence[str], heads: 
             row.append(int((M[dy[ok], dx[ok]] > 0).sum()) / float(len(xs)))
         share[k] = row
     out: Dict[str, Optional[int]] = {k: None for k in subs}
+    keeper: Dict[int, str] = {}
     taken = set()
     # one box per head: nearest by the centre of the ink inside the box, where the head's oval holds some of that ink
     pairs = sorted(((float(np.hypot(cen[k][0] - heads[j]["x"], cen[k][1] - heads[j]["y"])), k, j)
@@ -672,10 +674,57 @@ def _which_head(page: PageInk, Mdl: Dict[str, Any], subs: Sequence[str], heads: 
     for _d, k, j in pairs:
         if j in taken or out[k] is not None:
             continue
-        out[k] = j; taken.add(j)
+        out[k] = j; taken.add(j); keeper[j] = k
     for k, row in share.items():
         if out[k] is None and row:
             j = int(np.argmax(row))
-            if row[j] >= BOX_INK_SHARE:
+            if row[j] >= BOX_INK_SHARE and j in keeper:
                 out[k] = j
+    return out, keeper
+
+
+# ---------------------------------------------------------------- filing (GATHER) and the replay
+
+
+def rows_from_log(log: Any, page: int) -> List[Dict[str, Any]]:
+    """the log's observation rows of one page as plain dicts, the shape a saved record holds"""
+    from .record import Observation
+    want = {"page_stroke", "glyph_box", "glyph_strokes", "claimed_area"}
+    out = []
+    for o in log.all_rows():
+        if not isinstance(o, Observation) or o.quantity not in want:
+            continue
+        key = o.subject.to_key()
+        parts = key.split("/")
+        if len(parts) < 2 or parts[0] == "document" or parts[1] != str(page):
+            continue
+        out.append(dict(quantity=o.quantity, subject=key, value=o.value, detail=dict(o.detail or {}), score=o.score))
     return out
+
+
+def read_from(pws: Any, page_map: Any, local: Dict[int, Tuple[int, int]], rows: Sequence[Dict[str, Any]]):
+    """the reader on one page: its ink and staves (`pws`), the page stroke map, and the page's rows -> (rows by subject, summary)"""
+    ink = (pws.page.binary == 0)
+    lab = label_map(page_map, ink.shape)
+    frames = staff_frames(pws, page_map)
+    staff_of = {tuple(v): k for k, v in local.items()}
+    page = PageInk(ink, lab, page_map.scale, rows, frames, staff_of)
+    staves = [{"x0": 0.0, "x1": float(ink.shape[1]), "ys": [float(v) for v in st.line_ys]} for st in pws.staves]
+    sp = float(np.median([(s["ys"][4] - s["ys"][0]) / 4.0 for s in staves]))
+    return read_page(page, staves, sp)
+
+
+def file_rows(log: Any, found: Dict[str, Dict[str, Any]], *, reader: str, frame: str) -> int:
+    """file `Q.HALF_NOTE_HEADS_ALONG_STEM` on each box of a unit the reader looked at; value the step of the head the box is, -1000 none"""
+    from .record import Q, Subject
+    n = 0
+    for k, r in sorted(found.items()):
+        hd = r.get("head")
+        val = int(r["heads"][hd]["step"]) if hd is not None and not r.get("why") else NO_HEAD
+        log.observe(Subject.from_key(k), Q.HALF_NOTE_HEADS_ALONG_STEM, val, reader=reader, frame=frame, **r)
+        n += 1
+    return n
+
+
+#: the row's value where the box is no read head's (left as it is) or the reader was silent
+NO_HEAD = -1000

@@ -2356,6 +2356,7 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
                        Dict[str, Any], Dict[str, Any]]] = []
 
     seen_again = _kept_heads_seen_again(rec)          # ROADMAP 2.604 r2: a kept head that is a read head of its stem seen again
+    seen_again.update(_half_note_heads_seen_again(rec))   # ROADMAP 2.614 (OFF): a half-note head read along its stem, boxed twice, written once
 
     def _emit(run: StaffRun, ci: int, det: Dict[str, Any],
               s: Dict[str, Any], sub: str, conf: float) -> None:
@@ -11194,6 +11195,25 @@ def _kept_by_ledger_ink_heads(rec: "Record") -> frozenset:
     _KEPT_BY_LEDGER_INK.clear()
     _KEPT_BY_LEDGER_INK[id(rec)] = (rec, subs)
     return subs
+
+
+def _half_note_heads_seen_again(rec: "Record") -> Dict[str, str]:
+    """ROADMAP 2.614 (`OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, OFF): head box -> the box that writes its head instead, where ADJUDICATE
+    read the box as a half-note head another box of its unit already writes (`Q.HALF_NOTE_HEAD_PLACE`, reason `half_note_head_seen_again`,
+    from the head's own ink along its stem). Only where the keeper itself stands (not refused as a head). Empty with the switch off (no rows)."""
+    from .adjudicators import position as _pos
+    out: Dict[str, str] = {}
+    for v in rec.verdicts_of(Q.HALF_NOTE_HEAD_PLACE):
+        if v.get("outcome") != "decided" or v.get("reason") != _pos.HALF_NOTE_SEEN_AGAIN:
+            continue
+        keeper = (v.get("detail") or {}).get("keeper")
+        if not keeper:
+            continue
+        kv = rec.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, keeper)
+        if kv is not None and kv.get("outcome") == "decided" and kv.get("value") is True:
+            continue                                  # the keeper is refused: this box stays the head's
+        out[v["subject"]] = keeper
+    return out
 
 
 def _kept_heads_seen_again(rec: "Record") -> Dict[str, str]:

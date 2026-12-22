@@ -759,6 +759,10 @@ NOT_A_STAGE = frozenset({
     # no quantity) -- `gather.gather_stem_end_ledger_ink` is its GATHER stage (`Q.STEM_END_HEAD_LEDGER_INK`), and
     # `notehead_precision._stem_end_ledger_ink_kept` its ADJUDICATE reader; both read its flag (OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK, ON since 2026-12-21).
     "stem_end_ledger_ink.py",
+    # ROADMAP 2.614. `half_note_heads_along_stem.py` reads a page's ink, stroke map and rows and returns a row per half-note box (no log
+    # written by the reader itself) -- `gather.gather_half_note_heads_along_stem` is its GATHER stage (`Q.HALF_NOTE_HEADS_ALONG_STEM`) and
+    # `adjudicators.position.adjudicate_half_note_head_place` its ADJUDICATE reader; behind OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM (OFF).
+    "half_note_heads_along_stem.py",
     # ROADMAP 2.177. `meter_object.py` is PURE (a page raster, five line rows and a staff space in, an area out: no log, no cell, no
     # quantity named) -- `gather.gather_meter_object` is its stage; the refusals read its flag.
     "meter_object.py",

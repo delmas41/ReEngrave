@@ -64,3 +64,74 @@ def adjudicate_notehead_position(ev: Evidence) -> Ruling:
             return Ruling.abstain(ABSTAIN.NO_MASK, ledger_reason=why)
         return Ruling.abstain(ABSTAIN.LEDGER_NOT_READ, ledger_reason=why)
     return Ruling.abstain(ABSTAIN.LEDGER_NOT_READ)
+
+
+#: ROADMAP 2.614 reasons
+HALF_NOTE_READ = "half_note_head_read"
+HALF_NOTE_SEEN_AGAIN = "half_note_head_seen_again"
+HALF_NOTE_CONTESTED = "half_note_head_place_contested"
+HALF_NOTE_SILENT = "half_note_head_reader_silent"
+HALF_NOTE_NO_HEAD = "half_note_box_holds_no_read_head"
+HALF_NOTE_HEAD_UNWRITTEN = "half_note_head_read_has_no_box_left"
+
+
+@decision(
+    quantity=Q.HALF_NOTE_HEAD_PLACE,
+    scope=Kind.GLYPH,
+    wants=(Q.HALF_NOTE_HEADS_ALONG_STEM, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),
+    subjects_from=Q.HALF_NOTE_HEADS_ALONG_STEM,
+    reasons=(HALF_NOTE_READ, HALF_NOTE_SEEN_AGAIN, HALF_NOTE_CONTESTED, HALF_NOTE_SILENT, HALF_NOTE_NO_HEAD, HALF_NOTE_HEAD_UNWRITTEN),
+    mode=Mode.ADDITIVE,
+    composed_from=(Q.HALF_NOTE_HEADS_ALONG_STEM,),
+)
+def adjudicate_half_note_head_place(ev: Evidence) -> Ruling:
+    """ROADMAP 2.614 (flag `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`; the row is filed only ON): where is this half-note head box's head,
+    read along its stem? The reader's own answer (`half_note_heads_along_stem.read_page`), turned into this box's place: the step of the
+    read head the box's ink lies in. Of the unit's boxes in one head, the first still standing as a head writes it (`half_note_head_read`);
+    the rest are that head seen again (`half_note_head_seen_again`, detail `keeper`). ABSTAINS where the reader was silent, where the box
+    holds no read head (it is left as it is), where a neighbouring line or space on the same side of the stem also looked like the page's
+    own heads (which of two fitting places is the head is never chosen here), and -- for every box of the unit -- where a head it read
+    would be left with no box standing (another reader refused every box of it: how many heads the unit holds is then left as it is)."""
+    rows = ev.rows(Q.HALF_NOTE_HEADS_ALONG_STEM)
+    if not rows:
+        return Ruling.abstain(HALF_NOTE_SILENT)
+    row = rows[-1]
+    d = row.detail or {}
+    if d.get("why"):
+        return Ruling.abstain(HALF_NOTE_SILENT, why=d.get("why"))
+    heads = d.get("heads") or []
+    # every box of the unit: which head it is, and whether ADJUDICATE already refused it as a head
+    from ..record import Outcome, Subject
+    me = row.subject.to_key()
+    unit = [str(k) for k in d.get("unit") or [me]]
+    head_of, refused = {}, {}
+    for k in unit:
+        sub = row.subject if k == me else Subject.from_key(k)
+        rr = ev.rows(Q.HALF_NOTE_HEADS_ALONG_STEM, subject=sub)
+        head_of[k] = (rr[-1].detail or {}).get("head") if rr else None
+        v = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=sub)
+        refused[k] = v is not None and v.outcome == Outcome.DECIDED and v.value is True
+    writer = {}
+    for k in unit:                                   # the unit's order: the reader's keeper comes first among a head's boxes
+        j = head_of[k]
+        if j is not None and not refused[k] and j not in writer:
+            writer[j] = k
+    lost = [j for j in range(len(heads)) if j not in writer]
+    if lost:
+        return Ruling.abstain(HALF_NOTE_HEAD_UNWRITTEN, lost=[heads[j]["step"] for j in lost],
+                              refused=[k for k in unit if refused[k]])
+    i = head_of.get(me)
+    if i is None or not (0 <= int(i) < len(heads)):
+        return Ruling.abstain(HALF_NOTE_NO_HEAD)
+    hd = heads[int(i)]
+    if hd.get("contested"):
+        return Ruling.abstain(HALF_NOTE_CONTESTED, step=hd["step"], also=list(hd["contested"]), margin=hd.get("margin"))
+    # the reader's own keeper writes the head where it still stands; else the first box of the head still standing
+    keeper = d.get("keeper")
+    if not keeper or refused.get(keeper, True) or head_of.get(keeper) != i:
+        keeper = writer[int(i)]
+    if keeper != me:
+        return Ruling(value=int(hd["step"]), reason=HALF_NOTE_SEEN_AGAIN, used=(row.id,),
+                      detail=dict(keeper=keeper, side=hd.get("side"), margin=hd.get("margin")))
+    return Ruling(value=int(hd["step"]), reason=HALF_NOTE_READ, used=(row.id,),
+                  detail=dict(side=hd.get("side"), margin=hd.get("margin"), heads_in_unit=len(heads), boxes_in_unit=len(unit)))
