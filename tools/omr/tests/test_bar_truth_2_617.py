@@ -168,7 +168,7 @@ def test_a_written_accent_he_did_not_print_is_an_extra_accent():
 
 def test_two_accents_in_a_bar_are_counted_twice():
     two = PLAIN_NOTE + ACCENT_NOTE + ACCENT_NOTE
-    assert [r[1] for r in _rows(two, "accent@1.5 accent@2.5", "accent")] == ["right", "right"]
+    assert [r[1] for r in _rows(two, "accent@1.5 accent@3", "accent")] == ["right", "right"]
 
 
 # ───────────────────────────── only word / dynamic / accent rows move ─────────────────────────────
@@ -267,3 +267,57 @@ def test_dim_with_a_space_is_his_dim_and_cresc_is_never_dim_or_another_word():
     assert _word_rows(_word("cre sc."), "dim.@0")[0][1] == "wrong"
     assert _word_rows(_word("cres"), "cresc.@0")[0][1] == "wrong"          # `cres` is not `cresc`
     assert _word_rows(_word("pesante"), "cresc.@0")[0][1] == "wrong"
+
+
+# ───────────────────── round 2b: an accent is right only on its own note (Sean 2026-12-22) ─────────────────────
+# Brahms p4 Violin bar 66 / Viola 66: E5/4 D#5/8 F#5/4. with his `accent@1.5` (the F#5 dotted quarter); written at onsets 0 / 1 / 1.5 today.
+
+QUARTER = NOTE.replace("<duration>6</duration>", "<duration>4</duration>").replace("<dot />", "")
+EIGHTH = QUARTER.replace("<duration>4</duration>", "<duration>2</duration>").replace("<type>quarter</type>", "<type>eighth</type>")
+ACC = '<notations><articulations><accent /></articulations></notations>'
+STAC = '<notations><articulations><staccato /></articulations></notations>'
+
+
+def _bar66(first="", second="", third=""):
+    """The real bar's three notes (quarter at 0, eighth at 1, dotted quarter at 1.5), each with its own articulation."""
+    return (QUARTER.replace("</note>", first + "</note>") + EIGHTH.replace("</note>", second + "</note>") +
+            NOTE.replace("%s", "").replace("</note>", third + "</note>"))
+
+
+def _acc(body, marks="accent@1.5"):
+    return _rows(body, marks, "accent")
+
+
+def test_an_accent_on_his_note_at_1_5_is_right_Violin_66_Viola_66():
+    assert _acc(_bar66(third=ACC)) == [("accent #0", "right", "accent", "accent")]
+
+
+def test_an_accent_on_the_wrong_note_of_the_right_bar_is_never_right():
+    for body in (_bar66(first=ACC), _bar66(second=ACC)):        # the quarter at 0, the eighth at 1: a bar with his count of one accent
+        assert _acc(body) == [("accent #0", "unread", "accent", ""), ("extra accent #0", "wrong", "none", "accent")]
+
+
+def test_the_right_accent_and_a_stray_one_both_show():
+    assert _acc(_bar66(first=ACC, third=ACC)) == [("accent #0", "right", "accent", "accent"), ("extra accent #0", "wrong", "none", "accent")]
+
+
+def test_a_staccato_on_his_note_is_never_an_accent_and_an_accent_elsewhere_stays_wrong():
+    assert _acc(_bar66(third=STAC)) == [("accent #0", "unread", "accent", "")]
+    assert _acc(_bar66(first=ACC, third=STAC)) == [("accent #0", "unread", "accent", ""), ("extra accent #0", "wrong", "none", "accent")]
+
+
+def test_an_accent_on_another_staff_is_never_his_accent():
+    other = NOTE.replace("glyph/4/0/9/7/2", "glyph/4/0/8/7/2")           # the staff above: same cell, its own notes
+    this_staff = QUARTER + EIGHTH + NOTE.replace("%s", "")
+    other_staff = (QUARTER + EIGHTH + other.replace("%s", ACC))
+    xml = ('<?xml version="1.0"?><score-partwise><part-list/>'
+           '<part id="P1"><measure number="66"><attributes><divisions>4</divisions></attributes>%s</measure></part>'
+           '<part id="P2"><measure number="66"><attributes><divisions>4</divisions></attributes>%s</measure></part></score-partwise>'
+           % (this_staff.replace("%s", ""), other_staff.replace("%s", "")))
+    its = BT.score_file(xml, "brahms", truth=_truth("accent@1.5"))["items"]
+    assert [(i["sub"], i["verdict"]) for i in its if i["kind"] == "mark:accent"] == [("accent #0", "unread")]
+
+
+def test_a_chord_accent_counts_at_the_chords_onset_Horn_74():
+    second = NOTE.replace("%s", ACC).replace("<pitch>", "<chord /><pitch>", 1)
+    assert _acc(QUARTER + EIGHTH + NOTE.replace("%s", ACC) + second) == [("accent #0", "right", "accent", "accent")]
