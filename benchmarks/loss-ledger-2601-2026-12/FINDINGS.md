@@ -1169,3 +1169,7 @@ today's right set; and nearly half the "lost words" are not the reader's at all.
 
 **What it leaves.** No lane. A tidy-up at most: the far-head reader takes the page's filed line thickness (`Q.PAGE_SIZE`) -- one measure instead of two; it buys nothing measurable on the pages counted. The full table (groups A-F, file and line for each number) is `probe-BB/table.md` in the manager's scratchpad.
 
+## Probe BB, the last replay (2026-12-22 afternoon; scored by the manager with the probe's own `far_score.py`): full-size pp 1-3 CLOSED -- nothing reaches there either
+
+Full-size pp 1, 2, 3: 782 far heads read; his far notes 374 (332 right, 17 a step off, 20 abstained, 5 further). Taking the staff finder's line thickness (the far-head reader's own measure reads 4 for 8 on p1, 4 for 6 on p2, 5 for 7 on p3): 0 positions changed. The four scaled ledger slacks: 0 changed. Both together: 0. So on every truth page with a saved record (Brahms pp 1, 4; full-size pp 1, 2, 3, 5, 7) both far-head arms read 0, change 0 right, invent 0 -- DEAD as a cost. A measure wrong by half (4 for 8) that changes no answer is still two measures of one thing: the tidy-up stands, the lane does not. Still not replayed: the black-and-white window; full-size pp 8, 9.
+
