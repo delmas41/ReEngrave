@@ -301,7 +301,11 @@ one sheet of six lost and six right: "what makes these the same mark?"; (3) a dr
 every right case, outside the pipeline: reads X, changes 0 right, invents 0. The lane's size is X; where the three
 cannot be written it is not a lane yet. A lane's leftovers go back to the loss ledger (ROADMAP 2.601), never to
 another round on the same lane; rounds are only for bringing what is built to its landing. The next lane is chosen
-from the ledger of BOTH publishers' truth pages side by side, by the stage and reason we lost each mark.
+from the ledger of BOTH publishers' truth pages side by side, by the stage and reason we lost each mark. **Every loss is counted
+by what caused it** (Sean, 2026-12-22: *"If it is notes that they are attacthed to that are wrong then the issue isnt ties and
+slurs it is a notehead issue ... Every loss or miss needs to be counted by what caused it to go wrong - that is how we should
+group biggest losses and determine where to focus"*): a ranking, a lane's size and a landing's "what moved" put each lost mark
+under its first cause with everything that hangs on it; a table by kind of mark is a description, never the ranking.
 
 **Landing.** Every lane report is a ledger: check its claims against the
 tree with one command before believing it. Merge main first; an `A/B` on a
