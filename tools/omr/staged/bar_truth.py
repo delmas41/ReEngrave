@@ -40,6 +40,7 @@ import pathlib
 import re
 import subprocess
 import sys
+import unicodedata
 import xml.etree.ElementTree as ET
 from collections import Counter, defaultdict
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
@@ -59,7 +60,7 @@ PLATE_OF_EDITION = {v: k for k, v in EDITION_OF.items()}
 
 #: the kinds, in the order a report lists them
 EVENT_KINDS = ("pitch", "value", "rest", "extra", "tie", "slash")
-MARK_KINDS = ("dynamic", "word", "hairpin", "fermata", "slur", "staccato", "clef", "grace", "trill", "rehearsal")
+MARK_KINDS = ("dynamic", "word", "hairpin", "fermata", "slur", "staccato", "accent", "clef", "grace", "trill", "rehearsal")
 ALL_KINDS = EVENT_KINDS + ("slur",) + tuple("mark:" + k for k in MARK_KINDS if k != "slur") + ("natural",)
 
 # ───────────────────────────── the note grammar (2.448 session's fill.py, copied) ─────────────────────────────
@@ -149,8 +150,44 @@ def parse_marks(s: str) -> List[Tuple[str, Optional[float]]]:
     return out
 
 
+#: ROADMAP 2.617. A word printed as a MODIFIER of the dynamic after it: `più f` is ONE dynamic marking (Sean 2026-12-22, page-facts "`più f` is ONE
+#: dynamic"). His truth spells it `<modifier>-<dynamic>` (`piu-f`); only `piu` is his so far (`poco f`, `sempre f` are ours by likeness, not built).
+MODIFIER_WORDS = frozenset({"piu"})
+_QUOTES = re.compile(r"[\s'\"`\u2018\u2019\u201c\u201d\u00b4]+")
+
+
+def _unaccent(w: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFD", w) if not unicodedata.combining(c))
+
+
+def norm_word(w: str) -> str:
+    """ROADMAP 2.617. How a printed word is compared, the same for his truth and our file: lower case, no accents or diacritics (`pesant\u00e9` =
+    `pesante`), no spaces anywhere in the string (`a 2` = `a2`, `pesan te` = `pesante`), no quote marks (`'cresc.'`), no final stop. NEVER another
+    letter: `pesant` is not `pesante`, `a3` is not `a2`, `cresc.` is not `dim.`; nothing inside the word is dropped but a space or a quote."""
+    return _QUOTES.sub("", _unaccent((w or "").strip().lower())).rstrip(".")
+
+
+def modifier_dynamic(direction: ET.Element) -> Optional[Tuple[str, str]]:
+    """ROADMAP 2.617. `(modifier, dynamic)` when ONE `<direction>` holds a modifier word (`piu`) and exactly one plain dynamic letter -- how
+    `export._place_markings` writes the pair EVALUATE's `Q.MARKING` made (`<words>piu</words>` + `<dynamics><f/></dynamics>` in one direction):
+    that is one marking, the dynamic `piu-f`. NEVER a lone word, a lone dynamic, a word and a dynamic in two directions (two marks that
+    happen to share an onset), a red word, or a direction with more than one dynamic or more than one word."""
+    words = direction.findall("direction-type/words")
+    dyns = direction.findall("direction-type/dynamics/*")
+    if len(words) != 1 or len(dyns) != 1:
+        return None
+    w = words[0]
+    if (w.get("color") or "").upper() == RED.upper():
+        return None
+    mod, dyn = norm_word(w.text or ""), norm_mark(dyns[0].tag)
+    if mod in MODIFIER_WORDS and dyn in DYNAMICS:
+        return mod, dyn
+    return None
+
+
 def norm_mark(w: str) -> Optional[str]:
-    w = (w or "").strip().lower().replace("é", "e")
+    w = _unaccent((w or "").strip().lower())
+    w = re.sub(r"['\"`\u2018\u2019\u201c\u201d\u00b4]+", "", w).strip()      # ROADMAP 2.617: a quoted `'cresc.'` is `cresc.`
     if w in DYNAMICS:
         return w
     if w.startswith("cresc"):
@@ -390,6 +427,10 @@ def _program_marks(m: ET.Element, divisions: int) -> List[Tuple[str, float]]:
         elif el.tag == "forward":
             t += int(el.findtext("duration") or 0)
         elif el.tag == "direction":
+            pair = modifier_dynamic(el)
+            if pair:        # ROADMAP 2.617: `piu` + `f` written as one marking is the one dynamic `piu-f`
+                out.append(("%s-%s" % pair, round(t / divisions, 4)))
+                continue
             for d in el.findall("direction-type/dynamics/*"):
                 k = norm_mark(d.tag)
                 if k:
@@ -424,6 +465,8 @@ def canon(marks: List[str]) -> List[str]:
             out.append("slur-stop")
         elif kl in ("slur?", "dyn?"):
             out.append(kl)
+        elif kl == "accent":
+            out.append("accent")
         elif kl.startswith("slur") or kl.startswith("stacc") or kl == "fermata" or k0 in DYNAMICS:
             out.append("staccato" if kl.startswith("stacc") else k0 if k0 in DYNAMICS else kl)
         elif kl == "hairpin-stop" or kl.endswith("-cont"):
@@ -435,7 +478,7 @@ def canon(marks: List[str]) -> List[str]:
         elif clef_of(kl):
             out.append("clef-" + {("C", 4): "tenor", ("C", 3): "alto", ("F", 4): "bass", ("G", 2): "treble"}.get(clef_of(kl), kl))
         else:
-            out.append(norm_mark(kl) or kl.rstrip("."))
+            out.append(norm_mark(kl) or norm_word(kl))
     return out
 
 
@@ -452,6 +495,12 @@ def mark_kind(k: str) -> str:
         return "slur"
     if k.startswith("stacc"):
         return "staccato"
+    if k == "accent":
+        return "accent"
+    # ROADMAP 2.617: `piu-f` is ONE dynamic (`<modifier>-<dynamic>`), not a word and a dynamic
+    mod, _, dyn = k.partition("-")
+    if mod in MODIFIER_WORDS and dyn in DYNAMICS:
+        return "dynamic"
     if k.startswith("hairpin"):
         return "hairpin"
     if k.startswith("clef-"):
@@ -495,7 +544,10 @@ def part_marks(part: ET.Element) -> List[List[str]]:
                         ks.append("clef-" + nm)
                     clef_now = nm
             elif el.tag == "direction":
+                paired = modifier_dynamic(el) is not None          # ROADMAP 2.617: its word is part of the one `piu-f` dynamic
                 for w in el.findall("direction-type/words"):
+                    if paired:
+                        continue
                     txt = (w.text or "").strip()
                     col = (w.get("color") or "").upper()
                     if col == RED.upper():
@@ -532,8 +584,13 @@ def part_marks(part: ET.Element) -> List[List[str]]:
                 if el.find("notations/articulations/staccato") is not None and on not in stacc:
                     stacc.add(on)
                     ks.append("staccato")
+                # ROADMAP 2.617 (ACCENT): a written `<accent/>` is the truth's `accent`, one per onset (a chord's members share one) -- the
+                # same way a staccato is read; a staccato, a strong-accent (marcato) or a tenuto is never an accent.
+                if el.find("notations/articulations/accent") is not None and ("accent", on) not in stacc:
+                    stacc.add(("accent", on))
+                    ks.append("accent")
                 # ROADMAP 2.507 round 3 (TRILL): a written `<trill-mark/>` is the truth's `tr`, one per onset (a chord's members share one).
-                # Not read, because Sean's truth has no kind for them: accent, strong-accent, tenuto, staccatissimo, turn, inverted-turn, mordent
+                # Not read, because Sean's truth has no kind for them: strong-accent, tenuto, staccatissimo, turn, inverted-turn, mordent
                 # (the other marks `_MXL_ARTICULATION` / `_MXL_ORNAMENT` write); `<tremolo>` is read as the slash.
                 if el.find("notations/ornaments/trill-mark") is not None and on not in trills:
                     trills.add(on)
@@ -554,6 +611,11 @@ def part_mark_flags(part: ET.Element) -> List[Dict[str, str]]:
     for m in part.findall("measure"):
         fl: Dict[str, str] = {}
         for d in m.findall("direction"):
+            pair = modifier_dynamic(d)
+            if pair:        # ROADMAP 2.617: a guessed `piu` written with its dynamic is a guessed `piu-f`
+                if any((w.get("color") or "").upper() == BLUE.upper() for w in d.findall("direction-type/words")):
+                    fl["%s-%s" % pair] = "blue"
+                continue
             for w in d.findall("direction-type/words"):
                 if (w.get("color") or "").upper() != BLUE.upper():
                     continue
