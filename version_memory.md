@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-22 -- ROADMAP 2.615 LANDED (lane-2.615): a lone eighth's flag is read from its own ink
+
+`OMR_FLAG_READ_FROM_ITS_INK_AT_A_JOINED_STEM` is now ON by default (deny-list: 0/false/no/off/empty disables), STAGED ADJUDICATE (`rhythm.adjudicate_duration` flag join) only; LEGACY never sees it. An eighth standing alone, black head, a stem the ink joined, no flag box and no beam, whose flag the detector never boxed is read from the flag's own ink at the stem's tip and written an eighth GUESSED (blue). What moved (unset vs ON on saved gathers): six quarters become blue eighths on full-size Litolff pp 1, 7, 8, 9 (five right by Sean's truth); nothing on Brahms or pocket Litolff; judged right->wrong 0. Landing detail: the one `Ruling(reason=...)` now carries the literal word (was the constant `FLAG_INK_RULE`) so the brakes vocabulary check still resolves `duration` (check stays 245). Not measured: no judged index for the full-size plate; no real flag on a stem under 2.5 spaces in the sample; a third publisher. Tests: `test_flag_ink_at_joined_stem_2615.py` default assertion reworded to ON (switch-off cases set "0").
+
 ## 2026-12-22 -- ROADMAP 2.613 LANDED (lane-2.613, 3fd1d62ae): a barline's five staff lines are measured where it stands
 
 `OMR_BARLINE_STAFF_LINES_WHERE_IT_STANDS` is now ON by default (deny-list: 0/false/no/off/empty disables), STAGED GATHER (`barline_ink`) only; LEGACY never sees it. Where the page-wide re-measure of a barline's staff lines slipped a space (15 slipped calls of 2,337 in the probe), it is made again from the bar's own lines. Written files were byte-identical, unset vs ON, on Brahms pp 0, 1 and full-size Litolff pp 0, 3, 5; bar truth 0 in every column; judged right->wrong 0. Not measured: full-size Litolff pp 8, 9, and a third publisher. Tests: `test_barline_staff_lines_2613.py` default assertions reworded to ON (the slip is reproduced with the switch set to 0).
