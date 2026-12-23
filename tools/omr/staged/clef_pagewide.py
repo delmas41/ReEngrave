@@ -362,7 +362,7 @@ NOT_A_CLEF = MID_F_NOT_A_CLEF + ("box_on_another_staff", "g_no_ink", "g_box_too_
                                  "box_on_barline_ink",
                                  # ROADMAP 2.624 (OMR_C_CLEF_READ_BY_ITS_SHAPE): no shape moving away from a dip, or one side only (a
                                  # flat against a bar). The near miss `c_shape_dip_near_its_cut` stays a possible clef.
-                                 "c_no_shape_from_a_dip", "c_shape_one_side_only")
+                                 "c_no_shape_from_a_dip", "c_shape_one_side_only", "c_same_clef_as_its_neighbour")
 #: r8b: the refusal of a mid-line detector `clefG` box whose ink runs past the staff both sides with no curl seen -- a POSSIBLE clef
 G_BOX_NO_CURL = "g_box_says_g_no_curl_seen"
 
@@ -735,12 +735,17 @@ C_SHAPE_BAR_MIN_SPACES = 0.25
 C_SHAPE_TWIN_MAX_SPACES = 0.5
 #: the shape is looked for this far right of the uprights (`C_BOWL_REACH_SPACES`)
 C_SHAPE_WINDOW_SPACES = 2.2
+#: round 4: a staff line's own ink is looked for within this distance of the line handed in (the header grid stood 4 px = 0.13 sp off on
+#: Novello p4; Jurgenson's page-wide lines 7-9 px = 0.25-0.3 sp); under half a space so the next line is never taken
+C_LINE_FIND_SPACES = 0.35
 #: the shape's refusals: NOT_A_CLEF words (no shape, one side only) and the one near miss (both parts there, the dip shallower than the cut)
 C_SHAPE_NONE = "c_no_shape_from_a_dip"
 C_SHAPE_ONE_SIDE = "c_shape_one_side_only"
 C_SHAPE_NEAR = "c_shape_dip_near_its_cut"
 #: a stroke thinner than `C_BAR_MIN_WIDTH_SPACES` standing alone (no twin with paper between): a stem's width, never a clef's only upright
 C_SHAPE_ONE_UPRIGHT = "c_thin_upright_alone"
+#: round 4: a second passing candidate inside a read clef's own span (its other upright): the same clef, never a second read
+C_SHAPE_SAME_CLEF = "c_same_clef_as_its_neighbour"
 
 
 def c_shape_enabled() -> bool:
@@ -778,6 +783,24 @@ def page_line_px(ink: np.ndarray, lines: Sequence[float], sp: float, cols: Seque
                 if e - s <= 0.5 * sp and any(abs((s + e - 1) / 2.0 - float(L)) <= 0.25 * sp for L in lines):
                     th.append(e - s)
     return float(np.median(th)) if th else None
+
+
+def lines_at_the_clef(ink: np.ndarray, lines: Sequence[float], sp: float, cols: Sequence[int]) -> List[float]:
+    """ROADMAP 2.624 round 4: each of the five staff lines where its own ink runs in the given page columns beside the clef -- the
+    median middle of the column runs no thicker than half a space whose middle stands within `C_LINE_FIND_SPACES` of the line handed in.
+    A line with no such run keeps the value handed in. Measures (ink); decides nothing."""
+    H, W = ink.shape
+    out = []
+    for L in lines:
+        mids: List[float] = []
+        for x in cols:
+            if 0 <= x < W:
+                for s, e in _ink_runs(ink[:, x]):
+                    m = (s + e - 1) / 2.0
+                    if e - s <= 0.5 * sp and abs(m - float(L)) <= C_LINE_FIND_SPACES * sp:
+                        mids.append(m)
+        out.append(float(np.median(mids)) if mids else float(L))
+    return out
 
 
 def c_shape_uprights(ink: np.ndarray, bx0: int, bx1: int, y0: int, y1: int, lines: Sequence[float], sp: float, th: float) -> Dict[str, Any]:
@@ -847,9 +870,12 @@ def c_shape(ink: np.ndarray, cand: Dict[str, Any], lines: Sequence[float], sp: f
     H, W = ink.shape
     y0, y1 = int(round(float(cand["y0"]))), int(round(float(cand["y1"])))
     bx0, bx1 = int(cand["x0"]), int(cand["x1"])
-    ll = [float(v) for v in lines]
-    th = page_line_px(ink, ll, sp, list(range(max(0, bx0 - int(sp) - int(C_THIN_GAP_SPACES * sp)), max(0, bx0 - int(C_THIN_GAP_SPACES * sp))))
-                      + list(range(min(W, bx1 + int((C_SHAPE_WINDOW_SPACES + 1.0) * sp)), min(W, bx1 + int((C_SHAPE_WINDOW_SPACES + 2.0) * sp)))))
+    cols = (list(range(max(0, bx0 - int(sp) - int(C_THIN_GAP_SPACES * sp)), max(0, bx0 - int(C_THIN_GAP_SPACES * sp))))
+            + list(range(min(W, bx1 + int((C_SHAPE_WINDOW_SPACES + 1.0) * sp)), min(W, bx1 + int((C_SHAPE_WINDOW_SPACES + 2.0) * sp)))))
+    # round 4: each staff line is cut where ITS OWN INK runs at the clef (`lines_at_the_clef`), never where the grid handed in says --
+    # the header cell's traced lines stood 4 px above Novello's printed lines (p4 bassoon), and a line left uncut was read as shape
+    ll = lines_at_the_clef(ink, [float(v) for v in lines], sp, cols)
+    th = page_line_px(ink, ll, sp, cols)
     if th is None:
         th = max(2.0, 0.15 * sp)
     up = c_shape_uprights(ink, bx0, bx1, y0, y1, ll, sp, th)
@@ -1365,6 +1391,16 @@ def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int,
         cand["why"] = why
         out.append(cand)
         j = k
+    if shape_on:
+        # round 4: ONE CLEF, ONE READ -- with the shape asked, the clef's thin upright and its thick bar can each pass as the upright the
+        # same shape stands against (Novello: the thin line LEFT of the thick bar); a later passing candidate standing inside an earlier
+        # one's uprights-to-shape span is that clef's own ink, never a second clef (refused `c_same_clef_as_its_neighbour`)
+        kept: List[Dict[str, Any]] = []
+        for c in out:
+            if c.get("passed") and any(float(k["x0"]) <= float(c["x0"]) <= float(k.get("x_right", k["x1"])) for k in kept):
+                c["passed"], c["why"] = False, C_SHAPE_SAME_CLEF
+            elif c.get("passed"):
+                kept.append(c)
     return out
 
 

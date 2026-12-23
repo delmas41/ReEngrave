@@ -142,3 +142,31 @@ def test_switch_is_an_allow_list(monkeypatch):
         assert not CP.c_shape_enabled()
     monkeypatch.setenv(CP.ENV_C_SHAPE, "1")
     assert CP.c_shape_enabled()
+
+
+def test_the_staff_lines_are_cut_where_their_own_ink_runs(monkeypatch):
+    """Round 4, found in the gather (not in the dry run): the reader was handed the header cell's traced lines (page px 2482.2, 2512.8,
+    2543.9, 2575.0, 2608.2 at the Novello p4 bassoon clef), the dry run the record's staff lines (2486..2612, about 3 px below the print);
+    the print's own lines there run at about 2483, 2514, 2545, 2577, 2609. Cutting each line where the HANDED-IN value said, the read
+    flipped on a fraction of a pixel (the fourth line's run left uncut was read as shape: `c_shape_one_side_only` in the gather). The
+    lines are now found in their own ink beside the clef: with either set handed in, the clef is the same tenor."""
+    _switch(True, monkeypatch)
+    ink, _, sp, m = _lines("nov_tenor_lost_p4_s4")
+    grid = [v - 2391.0 for v in (2482.173828125, 2512.8203125, 2543.8984375, 2574.9765625, 2608.212890625)]
+    for handed in (grid, m["lines"]):
+        got = [CP.name_c_bar(c, handed)[0] for c in CP.c_bars(ink, handed, sp, 0, ink.shape[1], line_start=True) if c.get("passed")]
+        assert got and set(got) == {"tenor"}, (handed, got)
+        found = CP.lines_at_the_clef(ink, handed, sp, list(range(16, 36)) + list(range(200, 214)))
+        assert all(abs(a - b) <= 1.5 for a, b in zip(found, (92.0, 123.0, 154.0, 186.0, 218.0))), (handed, found)
+
+
+@pytest.mark.parametrize("name", C_CLEFS)
+def test_one_clef_one_read(name, monkeypatch):
+    """Round 4, found in the gather: Novello's thin upright LEFT of the thick bar and the thick bar each passed as the upright the same
+    shape stands against, and the gather filed the one clef twice. A second passing candidate inside a read clef's span is refused
+    (`c_same_clef_as_its_neighbour`): one read per clef, per pass."""
+    _switch(True, monkeypatch)
+    ink, ll, sp, _ = _lines(name)
+    for pin in (False, True):
+        got = [c for c in CP.c_bars(ink, ll, sp, 0, ink.shape[1], pinholed=pin, line_start=True) if c.get("passed")]
+        assert len(got) == 1, (name, pin, [(c["x0"], c.get("x_right")) for c in got])
