@@ -333,6 +333,16 @@ machine-readable form.
   `OMR_WORD_INK_ECHO_ALL_WORDS`).
   **pizz. and arco name only a STRING staff** (Sean, 2026-12-12, Brahms p1 tile 34, asked whether a "pizz." printed between the timpani and violin I staves belongs to the violins or the timpani: *"Pizz can only belong to strings - never a timp. Those markings were being written above the staff they correspond to."*; scope: general; ROADMAP 2.448). It confirms the rule above for pizz./arco: printed above the staff it governs, so in the gap it is the LOWER staff's -- and never a wind, brass or timpani staff's, whichever is nearer.
 
+- **A note read in a bar that has an unread hole: its beat may be confirmed by the other instruments in the same column -- before
+  the hole only** (Sean, 2026-12-23: *"Use it for notes before the hole. But keep the notes after the hole blue."*, answering:
+  when a note we read in a bar with an unread hole lines up with other instruments' plainly read notes on the same beat, may it
+  be written black -- with the choices before the hole only / before and after / keep all blue, and told that on his pages the
+  column agreed 53 times right and twice wrong, both wrong ones standing after the hole). OURS: a note standing BEFORE the hole
+  in its bar, whose place in the column agrees with plainly read notes of other staves on that beat, is written plain; a note
+  AFTER the hole stays blue whatever the column says; the bar stays marked red for its hole either way; a note with a doubt of
+  its own (place, sign, length) stays blue for that. The column is a second witness from a different source (other staves'
+  ink), which is why it may confirm. SCOPE: general. Not built yet (ROADMAP 2.630).
+
 ## 2. Header: clef, key, meter
 
 - **Only a clef stands before the key accidentals**; no rest or note is ever
