@@ -1976,3 +1976,29 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   itself is flagged on all eight filled staff-lines; Brahms beyond pages 1 and 4; the column dry run skipped rests; blue curves,
   dynamics, stem-end heads and near-places heads were counted, not traced.
 
+## Probe BT (2026-12-23 15:15; Opus, read-only, ten minutes; Sean: "go ahead and start the probe on the larger group of real dots on the wrong note"; STAGED; reused Probe BS's saved records; scored by the checker's own rule on the written file, `probe-BT/` in the manager's scratchpad (`dry.py`, `evalmv.py`, `bars.py`); no sheet made, nothing pushed; nothing checked by the manager): NOT A LANE ON ITS OWN (about 4) -- THE "ABOUT 20" WAS A DOUBLE COUNT; FOLD IT INTO PROBE BS'S LANE AS ITS SECOND RULE
+- CAUSE (the probe's): `adjudicate_dot_role` tries the heads of the dot's own staff first, picks the nearest box centre and has
+  no limit on how far. A dot printed between two staves is boxed in BOTH staves' strips, so the copy in the wrong strip goes to a
+  home head 2 to 9 sp away although a head of the other staff stands within 1 sp of it. PROCESS LESSON: Probe BS counted dots in
+  the record -- one printed dot boxed in two strips counted twice, and copies landing on notes that carry their own staccato
+  counted as errors; a group's size has to come from the CHECKER'S ITEMS on the written file.
+- THE CHECKER TODAY (rebuilt from the file's note stamps; matches the score files): Litolff right 77, unwritten 9, extra 24;
+  Brahms right 191, unwritten 14, extra 9.
+- BOTH WAYS (a real round dot where some head stands nearer its ink, 0.1 to 0.9 sp, than the head it was given, 2 to 9 sp; the
+  ranges do not overlap): Litolff 18 of 124 dots -- lost 1 (Oboe 103), 1 not confirmed (Bassoon 233, a dot-sized mark by a pp), 2
+  hanging on misread notes (Violin 95), the rest harmless (the far note carries his staccato anyway); Brahms 58 of 311 -- lost 3
+  (Cello 71 twice, the viola's staccatos; Trumpet 70, gone to the timpani), 1 hanging on a note (Horn 68), 53 harmless.
+- THE RULE IS HIS: a staccato belongs to the note whose head stands nearest it, above or below, on either staff; never to a
+  farther head while a nearer one stands in the same column. 2026-10-12 "stacato mark belonging to the staff above"; 2026-10-07
+  "9 belongs to viola staff"; 2026-12-22 "attached to a specific note". Dot and head placed from their own ink (5 Brahms heads by
+  box where the ink was not found); "same printed head" by box overlap, for identification.
+- DRY RUN: Litolff moves 18, extras 24 -> 22, right 77 -> 77, changed 0, INVENTS 2 (the full stops of "cresc." and "Vcl." moved
+  onto the staff below: an "is this a dot at all" refusal has to run first); Brahms moves 58, extras 9 -> 5, unwritten 14 -> 13,
+  right 191 -> 192, changed 0, invented 0.
+- THE BARS WITH OUR STACCATOS WHERE HE HAS NONE (Litolff 21, Brahms 5) are mostly NOT this: Litolff f/sf knobs 8, full stops 3,
+  specks 4, pieces of other marks 5. FOUR TRUTH QUESTIONS for Sean, not yet put: the ink shows a dot at a note where his truth
+  has none at Brahms Viola 70 beat 2.5, Cello 78, Contrabass 76, Clarinet 78.
+- ONE LANE, NOT TWO: in `adjudicate_dot_role`, first "is this a dot at all" (Probe BS's knobs, plus full stops), then "which
+  note" by the nearest head's ink across both staves; underneath both, each dot is decided once per STRIP, not once per printed
+  dot. Size by the checker: of Litolff's 24 extras, knobs 8 + full stops 3 + this 2; Brahms 4 extras + 1 unwritten.
+
