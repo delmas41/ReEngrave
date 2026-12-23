@@ -1770,3 +1770,28 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   "cannot tell"; an `OMR_CLAIM_ORDER` file in the old order is refused with the switch on. Left for the ledger: the stem at
   the crossing (Cello 168, 279, 281), Timpani 52, the three slashes read and not written.
 
+## Probe BO (2026-12-23 14:45; Opus, read-only, eight minutes; Sean: "Yes, start the four probes"; STAGED; the cause "dynamics written wrong" of the 12-23 recount; the probe's counts from the boxes of the 12-22 gathered records matched to his truth cells, its dry run outside the pipeline; nothing checked by the manager; files `probe-BO/` in the manager's scratchpad, sheet `out/print/probe-BO/on_the_lines.png` on branch `probe-BO` cf4fc1d53): NOT YET -- THE LARGEST SITUATION IS A DYNAMIC PRINTED ACROSS THE STAFF'S LINES, AND THE DRY RUN FAILS AS 2.107'S DID
+- CAUSE (the probe's): the written spelling is the detector's letter boxes read left to right by box centre in
+  `adjudicate_dynamic` (twins merged by box overlap); the ink is never asked (it only picks a letter where one ink was boxed as
+  two classes, and in 2.107's blue second look). On full-size Litolff the largest single situation is a wind dynamic set INSIDE
+  the staff: the lines cut the letters, the detector never boxes the `s` or boxes one `f` or `p` two or three times. PROCESS
+  LESSON: 2.107 met exactly this in October and filed it as a reader weakness; it was never counted as a situation and sat
+  spread over three ledger causes.
+- BOTH WAYS: Litolff on the lines 15 lost (10 of them `sf`), 11 right; Brahms 1 lost, 1 right. All 80 right `sf` printed clear
+  of the staff have a detector `s` box. The 8 lost `sf` clear of the lines: 4 have an `s` box that ADJUDICATE drops as a twin of
+  the `f` or moves to another staff (a box-overlap rule; Bassoons 39), 4 have none where the `s` touches a barline. Brahms's
+  largest dynamics situation is another one (the `piu f` letters, 13 rows).
+- WHAT THE SLASH LANE'S FINDING DOES NOT EXPLAIN: `word_ink.letter_parts` is the claim mask, not the spelling; a mask that
+  swallows a neighbour's ink is not why `ff` is written `fff`.
+- THE RULE (OURS, not his): a dynamic's letters are counted from their own strokes; a staff line passing through a letter is
+  not a letter and does not cut one in two; never a stem, barline, flag or neighbouring note counted as a letter. His nearest
+  words: 2026-10-13 "sf should be read as a dynamic - it is letters".
+- DRY RUN (erase the line rows, restore a column where ink stands just above and below, count pieces; tuned once on these
+  pages): Litolff reads 3 of 14 lost, abstains 2, wrong or unchanged 9, CHANGES 3 of 11 right; Brahms reads 0 of 1, changes 1 of
+  1. FAILS. Erasing the lines leaves stubs and splits or fuses letters.
+- WHAT WOULD HAVE TO EXIST FIRST: a reader that takes the staff lines out of letter ink locally and gives back the strokes that
+  cross them (2.402 r5's `staff_line_rows` / `restore_on_lines` may serve), then a stroke reader for letters. CHEAPEST NEXT
+  PROBE: the 4 `s` boxes that exist and are dropped as twins of the `f`.
+- NOT VERIFIED: the on-the-lines reading of what the lost share (a look at crops); four Flute rows not in the dry run; nothing
+  shown to Sean.
+
