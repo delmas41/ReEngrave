@@ -1012,7 +1012,8 @@ def c_shape_joined_along_lines(lab: np.ndarray, ids: np.ndarray, win0: np.ndarra
     Dvorak 9 p4: the upper bowl's arc meets the rest of the clef only on the top line and across the middle line). Never across paper (a
     broken line, a gap between two marks), never further than a line's thickness along a line, never a chain: only a piece joined
     straight to the ink that stands against the uprights (full-size Litolff p4: a chain along a thick line's ragged edge reached the key's
-    flat). Returns (ids, the paper-free line px between each join). Measures (ink)."""
+    flat), never the line's own ragged edge (a piece that stays inside the line's rows, a pixel either side: Breitkopf p22 s1 staff 3,
+    where such a bump at the window's edge raised the tenor clef's dip past its cut). Returns (ids, the paper-free line px between each join). Measures (ink)."""
     H, Wd = lab.shape
     own_ids = set(int(v) for v in ids)
     lim = int(round(th)) + C_SHAPE_LINE_JOIN_SLACK_PX
@@ -1026,6 +1027,9 @@ def c_shape_joined_along_lines(lab: np.ndarray, ids: np.ndarray, win0: np.ndarra
         # the line's own ink in each column (any ink in its rows before the cut)
         line_cols = win0[core, :].any(axis=0)
         bands.append((ext, line_cols))
+    # a piece that stays inside one line's rows (a pixel either side) is that line's own ragged edge, never a stroke that met it
+    rows_of = {int(pid): (int(ys.min()), int(ys.max())) for pid, ys in
+               ((pid, np.nonzero(lab == pid)[0]) for pid in np.unique(lab) if pid)}
     joins: List[int] = []
     first = sorted(own_ids)                    # one step from the ink that stands against the uprights: never a chain along a line
     for ext, line_cols in bands:
@@ -1037,6 +1041,8 @@ def c_shape_joined_along_lines(lab: np.ndarray, ids: np.ndarray, win0: np.ndarra
             pid = int(pid)
             if pid == 0 or pid in own_ids:
                 continue
+            if ext[0] <= rows_of[pid][0] and rows_of[pid][1] <= ext[-1]:
+                continue                       # the line's own edge (full-size Litolff, Breitkopf: thick lines with ragged edges)
             pcols = np.flatnonzero((sub == pid).any(axis=0))
             best = None
             for c in pcols:
