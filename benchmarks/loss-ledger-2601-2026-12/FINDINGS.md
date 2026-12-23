@@ -1721,3 +1721,18 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   dynamics, at p7 bars 216-222 and p8 bar 268); hanging rows sum 320 in the file against the summary's 314; a triplet's "3"
   cannot be counted (the ledger has no row kind for tuplets).
 
+## The full re-gather 20261223-night, the Brahms half, against 20261220 (2026-12-23 14:30; the manager's run, `~/Desktop/ReEngrave-measure-raw-1223/report/run_brahms.sh`, both records extracted and exported by tree 3a381caed, serial, peak 18 GB a step, 25 minutes; outputs `report/brahms/`: `regather-report/report.report.md`, `truth/cmp.p1|p4.*` night against night, `truth/cmp_page.p1|p4.*` a clean page read on main 5a6ab8846 against the night, `new|old/judged.json`)
+- THE NIGHT: Brahms pp 0-26 exit 0, 426 min, peak 15.4 GB, stalls 0 (the 12-20 night had two word-crop stalls on pp 1 and 4,
+  so night against night OVERSTATES the gains on p1).
+- HIS BARS, night against night. p4: pitch wrong -> right 11, ties unwritten -> right 5, slurs wrong -> right 4 (+1 seen ->
+  right); right -> wrong 0, unwritten -> wrong 0. p1: unwritten -> right pitch 45, value 44, rests 15, ties 11, slurs 9, dynamics
+  3, words 3, hairpins 4 (mostly the stall undone); WRONG WAY 5: Horn bar 22 an extra pp (plain) and a length 3 -> 2 (plain) on a
+  note newly written; Horn bar 21 a bar rest written as a rest of four with an extra rest (in a red bar); Viola bar 18 an extra
+  slur (marked). Not traced.
+- HIS BARS, the clean page read against the night (the like-for-like check that the night reproduces a page read): p1 ties
+  wrong -> right 2, p4 ties wrong -> right 3; nothing else moves; right -> wrong 0, unwritten -> wrong 0.
+- JUDGED TILES: 197 right, 14 wrong on both nights; no tile moved.
+- WHOLE MOVEMENT (change, not verdict): red bars 121 -> 86; bars with nothing read 50 -> 15; staves held out 3 -> 0; bars
+  written plain 5,885 -> 5,880 of 7,182, with guesses 1,216, partial 71; clefs 688 read of 691, keys 667 read + 19 guessed, both
+  nights; red + blue items 2,077 -> 2,116 (about 78 a page; more is written, so more is blue).
+
