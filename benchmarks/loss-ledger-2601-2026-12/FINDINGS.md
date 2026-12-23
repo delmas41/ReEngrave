@@ -1514,3 +1514,47 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: any look from Sean; the header `read_box` path in the dry run; Mozart and Jurgenson gathered; that the
   one-clef-one-read control fails without its rule; the 0.35-space line-find width beyond these plates.
 
+## 2.623, round 4 (2026-12-23 08:55; Opus, dry runs only, one hour; STAGED GATHER, outside the pipeline, nothing under `tools/` changed, no gather; the lane's numbers, NOT re-run by the manager, who looked at `l2623/r4/look/t52.png` and `p7inv.png`; files `l2623/r4/` in the manager's scratchpad: `RULE.txt` with its freeze line, `shape7_frozen.py`, `run7_frozen.py`, `w3/`, `h1/`, `noslash.py`, `adj/`, `q1.py`, `q2.py`, `marks/`, `heads/`, `look/`): THE ORDER AND THE INK -- GATE MISSED BY ONE INVENTION; READS 11 OF THE 18 LOST, CHANGES NONE, AND REMOVES FOUR OF TODAY'S FALSE SLASHES
+- CAUSE (the lane's): the slash is read before the head CLAIM but after the page head READ. On full-size Litolff pp 1, 2, 5, 9
+  the head read had built a head entirely on slash ink at 20 of 39 slash claims (Brahms and Novello 11 of 12). The slash
+  survives only because its claim lands first, and that claim is checked by detector boxes: it wins by its turn and its boxes,
+  not by its ink; where an earlier reader over-claimed, it is lost. PROCESS LESSON: the order was settled by asking "who claims
+  first", never "who has already read this ink".
+- WITHOUT A SLASH CLAIM (re-adjudicated, `noslash.py`): Litolff pp 1, 2, 5, 9 lose 54 slashes and gain 6 wrong notes; Brahms p4
+  loses 4. On Brahms p1 removing today's FALSE slash at 0/3/4 makes Bassoon bar 12 right again (4 pitches, 2 lengths, 2 ties, 2
+  slurs).
+- THE ORDER RECOMMENDED (not built): the slash reads AFTER the head claim, accidental ink and beam ink -- his 2026-10-16 order.
+  The head reader declines a head when two thirds or more of its own ink lies on a straight slanted bar crossing a stem
+  (slashes' false heads hold 0.67-1.00 of their ink on the bar; the one real hollow head beside a bar 0.48; all 33 heads
+  declined on 10 pages lie under a slash then read). Functions that would move: the call order in `gather.gather`;
+  `page_heads.file_one_claims` (the decline); `page_tremolo.read_page` / `gather_page_tremolo` (drop `held_boxes`,
+  `HELD_SHARE_MIN` and the detector head boxes; take the claimed-ink mask and the page's heads); `claim_order.CLAIM_ORDER`
+  tremolo (asks, needs, unit ink); `beam_ink` asks tremolo; `stem_slashes`.
+- BOX OR INK, EACH EARLIER CLAIM (five working pages): dynamic letters hold ink (`letter_ink_runs`) -- and that ink has
+  SWALLOWED the slash at Timpani 52 (its right half; the manager's look at `look/t52.png` agrees), 168 and 296 (both halves):
+  the letter reader's over-claim (2.407). Words, rests, heads, arcs, accidental ink, header ink hold ink. RECTANGLE ONLY: a key
+  change inside a line (`key_signature/detector_key_run`, 19; it holds Cello 53), `system_key_object` 36, `leading_column` 64,
+  `word/direction_word` 22, `bracket` 11. Beams: band rows plus a box. The slash's own claim: filed as ink, settled as a
+  rectangle. The give-way `held_boxes`: boxes only.
+- ONE SIDE OR BOTH (Sean 12-23), as a test: a slash is one straight bar whose ink carries on unbroken across the stem; never
+  paper between the bar and the stem, never a mark on one side only. Measured as the emptiest column between the bar's pieces:
+  real slashes at least 0.62 (most 0.78 or more); inventions at most 0.47 (hollow and dotted heads 0.00). Cut 0.5 -- OURS, on
+  our pages: it may only narrow. The old "one line" gap did not separate them.
+- THE GATE (rule frozen 08:43 before the held-out run; three changes on the working pages after `RULE.txt`, named in its freeze
+  line). WORKING full-size pp 1, 2, 3, 5: reads 6 of 10 (p5 Cello 169, Contrabass 163, Bassoon 163, 165, Violin 168, 169),
+  changes 0, invents 0; removes today's false reads at Litolff p1 1/7/9 and Brahms p1 0/3/4. HELD OUT pp 7, 8, 9: reads 5 of 8
+  (p9 Cello 277, 291, Violin 289, Viola 289, 290), changes 0, INVENTS 1 (p7 1/6/15, a filled head between beamed heads, 0.59,
+  just over the cut); removes today's false read at p8 1/6/6. Brahms p0: 15 of his 16 as today, today's false 792 gone, 1317
+  still passes off his boxes as today; Brahms p4 2 = 2. Stacked, no truth, unscored: Brahms p11 45 stems, 15 counted
+  differently from today, 6 new; Novello p8 4 stems, 2 differently, 1 new.
+- LEFT, BY CAUSE: the letter reader's over-claim -- Timpani 52, 168, 296; the key change's rectangle (and its read of a slash
+  as a flat) -- Cello 53; the stem cut at the crossing, claimed by nothing -- Cello 168, 281; a head claim lying on the slash --
+  Cello 279; inventions -- p7 1/6/15, Brahms p0 1317; bound and written yet scored unread, outside GATHER -- Contrabass 167,
+  Viola 169, Viola 294.
+- NOT VERIFIED: the stacked counts; the check total; the new-only reads on Brahms p11 (by the lane's look clef dots and dotted
+  heads); any whole-movement effect; the 0.5 and two-thirds cuts on a third publisher's judged marks. The held-out pages have
+  now been seen once by this rule.
+- NEXT (manager): round 5, front end again -- the one invention closed from ink (no cut moved), the letter reader's and the
+  key change's claims dry-run as ink of their own marks only, the stem at the crossing and Cello 279, the three "written yet
+  scored unread" traced; then the build plan.
+
