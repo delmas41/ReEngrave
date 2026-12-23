@@ -1819,3 +1819,29 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: nothing on the print; the probe's right counts carry chord-matching noise (255 "right" heads whose box sits at
   neither place); no sheet, no branch.
 
+## Probe BN (2026-12-23 14:50; Opus, read-only, ten minutes; Sean: "Yes, start the four probes"; STAGED; the cause "a notehead not written because another mark took its ink" of the 12-23 recount; the probe's counts on the 12-22 gathered records against his truth, its dry run `probe-BN/dry.py` outside the pipeline; nothing checked by the manager): LANE, SIZE 8 -- A HOLLOW HEAD TOUCHING AN f OR ff IS GIVEN TO THE DYNAMIC; THE DRY RUN READS 8 OF 8, CHANGES 0 RIGHT, INVENTS 0, WITH FOUR SECOND BOXES TO CHECK IN THE PIPELINE
+- CAUSE (the probe's): two box-led rules give the head's ink to the dynamic. ADJUDICATE `on_a_dynamic_letter` looks only at
+  heads whose box sits 40% or more inside a detector letter box (some of those boxes are 5.1 to 7.4 spaces tall), then asks
+  whether the widest filled spot of ink is 0.9 to 1.1 spaces across -- a cut measured only on BLACK heads (1.13 to 1.27); a
+  hollow head's ring measures 0.52 to 0.72 and is read as a letter's stroke. And the dynamic's word claim
+  (`word_ink.letter_parts`) keeps every short row of ink inside its box as letter (the slash lane's fault). PROCESS LESSON: a
+  cut measured on one kind of mark was applied to every kind; hollow heads were never in the measured population.
+- BOTH WAYS (full-size pp 1, 2, 3, 5, 7, 8, 9; Brahms pp 1, 4; every head box on a dynamic's letter box or letter ink): LOST
+  Litolff 7, all at the bar's first beat -- Bassoon 94, Violin 94, Viola 94, Cello 168, Clarinet 296, Bassoon 296 (hollow),
+  Violin 268 (black); Brahms 1, Clarinet 69 (hollow). RIGHT today in the same situation 5 (4 + 1). Letter pieces rightly
+  refused today 12 (6 + 6: a letter's tail or hook boxed as a head, slivers boxed twice).
+- THE RULE IS HIS: 2026-12-02 "My gut is that it should go to whichever symbol would be harder to read without the ink. Since
+  words are pretty easy to read, I think they should give up the ink?", and "Yes" to ours -- where a dynamic's ink runs into a
+  notehead the touching ink is the NOTE's. OURS, the wording for this: a head whose own ink is a filled oval, or for a hollow
+  head a ring closed round paper, keeps it and the letter gives it up; never ink with neither (a letter's tail or hook); never a
+  box holding 40% or more of the letter's ink (a p's bowl). It only gives ink back; a worn open ring stays as today.
+- DRY RUN, ink only: Litolff reads 7 of 7, the 5 right unchanged, the 6 letter pieces still refused (0 invented); Brahms 1 of 1,
+  6 letter pieces still refused. AT RISK: four SECOND boxes of the same heads (filed on the neighbouring staff: Bassoon 94,
+  Cello 168, Timpani 168, Brahms Clarinet 69) are no longer refused -- whether the same-mark and nearer-staff rules keep them
+  unwritten needs a check in the pipeline. Hanging marks that could come right: at most 20 of 37 (Litolff), 1 of 28 (Brahms).
+- NOT REACHED: the 12 rows where the detector boxed the head as another kind (the head never has a head box); `ff` written
+  `fff` in the same bars (p3 bar 94: three `dynamicF` boxes, two letters and one over both, spelled as three letters --
+  `adjudicate_dynamic`, another reader).
+- NOT VERIFIED: the four second boxes; the cuts (filled oval 1.1 spaces, hole 0.1 square spaces) are from our own pages and may
+  only narrow; the harm population is small (about 17 cases); nothing on the print.
+
