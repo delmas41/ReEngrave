@@ -329,3 +329,20 @@ def test_control_with_paper_taken_for_the_dip_the_drawing_reads_alto(monkeypatch
     ink, L, sp = _drawn_one_upright()
     got = CP.read_header_ink(ink, [30, 80, 140, 200], L, sp)
     assert got["passed"] and got["kind"] == "alto"
+
+
+def test_the_dip_stands_where_the_bowls_meet_even_on_a_cut_line(monkeypatch):
+    """Full-size Litolff 14/1/9 (real pixels, `data_c_clef_by_its_shape_2624_r6.npz`; an alto clef by our look, read alto on main and on
+    round 5): the bowls meet the uprights only on the middle line, which is cut, so the rows nearest the uprights at the centre are paper.
+    The rise is measured on the shape's own ink (0.55 space: a C clef), but WHERE the dip stands is read from every row -- taken from the
+    ink rows only (round 6's first try) the waist rose 0.36 space above the middle line and the clef went unnamed."""
+    z = np.load(_TESTS / "data_c_clef_by_its_shape_2624_r6.npz")
+    m = json.loads(str(z["meta"]))["litw_alto_read_p14_s1_st9"]
+    h, w = (int(v) for v in z["litw_alto_read_p14_s1_st9_shape"])
+    ink = np.unpackbits(z["litw_alto_read_p14_s1_st9"], axis=1)[:, :w].astype(bool)
+    L = [float(v) for v in m["lines"]]
+    sp = (L[4] - L[0]) / 4
+    for shape in ("0", "1"):
+        monkeypatch.setenv(CP.ENV_C_SHAPE, shape)
+        got = [CP.name_c_bar(c, L)[0] for c in CP.c_bars(ink, L, sp, m["x"][0], m["x"][1], line_start=True) if c["passed"]]
+        assert got == ["alto"], (shape, got)

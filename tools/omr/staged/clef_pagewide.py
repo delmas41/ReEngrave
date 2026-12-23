@@ -771,8 +771,8 @@ def c_shape_enabled() -> bool:
     stroke that runs on past the clef's own height (a stem, a barline) counted as the shape; round 5: never the shape's own ink taken for an
     upright (an upright stands through the clef's middle; the K's arms where they meet leave it bare), never a stroke running a space past
     the staff (a treble clef's spine) as an upright; round 6: never the shape's stroke lost where it meets a staff line (a piece joined to the
-    clef only through a line is the clef's, `c_shape_joined_along_lines`), never paper between two parts taken for the dip (two blocks with
-    paper at the middle have no dip, `c_shape_dip_rows`). CONVENTION: Sean's words above (2026-12-22,
+    clef only through a line is the clef's, `c_shape_joined_along_lines`), never a shape that does not come in at its centre in its own
+    ink (two blocks with paper at the middle rise from no dip, `c_shape_dip_rows`). CONVENTION: Sean's words above (2026-12-22,
     page-facts section 2); OURS: B and K are one mark, the dip names the line. STAGED GATHER."""
     return os.environ.get(ENV_C_SHAPE, "").strip().lower() in ("1", "true", "yes", "on")
 
@@ -953,11 +953,14 @@ def c_shape(ink: np.ndarray, cand: Dict[str, Any], lines: Sequence[float], sp: f
     if hi <= lo or not has.any():
         return out
     seg = R[lo:hi]
-    # round 6: THE DIP IS THE SHAPE'S OWN INK (`c_shape_dip_rows`) -- paper between two parts is never the dip
-    seg = c_shape_dip_rows(seg, has[lo:hi])
-    if not np.isfinite(seg).any():
+    # round 6: THE SHAPE COMES IN AT THE DIP IN ITS OWN INK (`c_shape_dip_rows`): the rise is measured from the nearest the shape's ink
+    # comes to the uprights there -- paper between two parts is no dip it moves away from. Where the dip stands (and the line it names) is
+    # still read from every row: the point a B's bowls meet at is often on the staff line, which is cut (full-size Litolff 14/1/9)
+    seg_ink = c_shape_dip_rows(seg, has[lo:hi])
+    if not np.isfinite(seg_ink).any():
         out["dip_no_ink"] = True
         return out
+    dmin_ink = float(seg_ink.min())
     dmin = float(seg.min())
     rows_min = np.flatnonzero(seg <= dmin + 0.05 * sp) + lo
     runs: List[List[int]] = [[int(rows_min[0])]]
@@ -979,6 +982,7 @@ def c_shape(ink: np.ndarray, cand: Dict[str, Any], lines: Sequence[float], sp: f
     cols = np.flatnonzero(own.any(axis=0))
     out.update(ok=True, dip_y=round(ya + (d0 + d1) / 2.0, 1), dip_spaces=round(dmin / sp, 3),
                rise_upper_spaces=round((U - dmin) / sp, 3), rise_lower_spaces=round((L - dmin) / sp, 3),
+               dip_ink_spaces=round(dmin_ink / sp, 3), rise_ink_spaces=round((min(U, L) - dmin_ink) / sp, 3),
                rows_upper_spaces=round(float(has[:d0].sum()) / sp, 3), rows_lower_spaces=round(float(has[d1 + 1:].sum()) / sp, 3),
                reach_upper_spaces=round(U / sp, 3), reach_lower_spaces=round(L / sp, 3),
                waist_y=round(ya + (w0 + w1) / 2.0, 1), x_right=int(ux0 + cols.max() + 1) if cols.size else int(ux1))
@@ -991,10 +995,11 @@ C_SHAPE_LINE_JOIN_SLACK_PX = 1
 
 
 def c_shape_dip_rows(seg: np.ndarray, inked: np.ndarray) -> np.ndarray:
-    """ROADMAP 2.624 round 6: THE DIP IS THE SHAPE'S OWN INK. Of the right-side profile over the dip band (`seg`, how far right of the
-    uprights the shape reaches in each row), the rows where the shape has ink (`inked`); a row with none is paper between two parts and is
-    never the dip (inf). Two blocks above and below the clef's middle with paper between them have no dip: their right side does not move
-    away from one, it stands straight (2.554's drawn never: one upright and two rectangles). Measures (ink)."""
+    """ROADMAP 2.624 round 6: THE SHAPE COMES IN AT ITS DIP IN ITS OWN INK. Of the right-side profile over the dip band (`seg`, how far right
+    of the uprights the shape reaches in each row), the rows where the shape has ink (`inked`); a row with none (inf) is paper, never how
+    near the shape comes. Two blocks above and below the clef's middle with paper between them never rise from a dip: their right side
+    stands straight (2.554's drawn never: one upright and two rectangles). The rise the verdict asks (`rise_ink_spaces`) is measured from
+    it; where the dip stands is not (`c_shape`). Measures (ink)."""
     return np.where(np.asarray(inked, dtype=bool), np.asarray(seg, dtype=float), np.inf)
 
 
@@ -1058,7 +1063,7 @@ def c_shape_verdict(sh: Dict[str, Any]) -> Optional[str]:
     if min(sh["rows_upper_spaces"], sh["rows_lower_spaces"]) < C_SHAPE_PART_ROWS_SPACES \
             or min(sh["reach_upper_spaces"], sh["reach_lower_spaces"]) < C_SHAPE_REACH_SPACES:
         return C_SHAPE_ONE_SIDE
-    rise = min(sh["rise_upper_spaces"], sh["rise_lower_spaces"])
+    rise = min(sh["rise_upper_spaces"], sh["rise_lower_spaces"], sh.get("rise_ink_spaces", float("inf")))
     if rise >= C_SHAPE_RISE_SPACES:
         return None
     return C_SHAPE_NEAR if rise >= 0.5 * C_SHAPE_RISE_SPACES else C_SHAPE_NONE
@@ -1441,7 +1446,8 @@ def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int,
                 shape_why = c_shape_verdict(sh)
                 cand["c_shape"] = {k: sh.get(k) for k in ("line_px", "uprights", "twin_left", "twin_right", "dip_spaces", "rise_upper_spaces",
                                                           "rise_lower_spaces", "rows_upper_spaces", "rows_lower_spaces",
-                                                          "reach_upper_spaces", "reach_lower_spaces", "waist_y", "x_right")}
+                                                          "reach_upper_spaces", "reach_lower_spaces", "waist_y", "x_right",
+                                                          "dip_ink_spaces", "rise_ink_spaces")}
             if shape_on and shape_why is None and float(cand["bar_run_spaces"]) > C_SHAPE_UPRIGHT_MAX_RUN_SPACES:
                 shape_why = C_SHAPE_PAST_STAFF                        # round 5: a treble clef's spine, never a C clef's upright
             if shape_on and shape_bar and shape_why is None and not (sh.get("twin_left") or sh.get("twin_right")):
