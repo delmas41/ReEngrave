@@ -1,5 +1,5 @@
 """ROADMAP 2.611 -- a tie carries its accidental inside the bar too (STAGED EXPORT, `export._record_tie_spans`, switch
-`OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR`, default OFF).
+`OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR`, default ON).
 
 THE RULE, as a musician says it: a note tied from another is the same note -- it keeps the first note's pitch whether the tie crosses a
 barline or stays inside the bar, however many ties in a row. NEVER where the tied-to note prints an accidental of its own; NEVER through an
@@ -78,7 +78,7 @@ class TestTheRealCase(unittest.TestCase):
         self.assertFalse(SX._fold_has_printed_accidental(rec, B69_15))        # and bar 69's second note prints nothing
 
     def test_off_is_the_old_answer_the_inside_tie_is_dropped(self):
-        for sw in (None, "", "0", "off", "true-ish"):
+        for sw in ("", "0", "false", "no", "off"):
             heads, spans, dropped, counters, _ = _run(sw)
             self.assertEqual(heads[B69_0]["pitch"], "B4")                      # the barline carry (2.252 r4) still works
             self.assertEqual(heads[B69_15]["pitch"], "Bb4", sw)                # nothing carried inside the bar
@@ -86,7 +86,7 @@ class TestTheRealCase(unittest.TestCase):
             self.assertNotIn("tie_carries_the_accidental_within_a_bar", counters)
 
     def test_on_the_inside_tie_carries_and_is_written(self):
-        for sw in ("1", "true", "yes", "on", "ON"):
+        for sw in (None, "1", "true", "yes", "on", "ON"):
             heads, spans, dropped, counters, ties = _run(sw)
             self.assertEqual(heads[B69_0]["pitch"], "B4")
             self.assertEqual(heads[B69_15]["pitch"], "B4", sw)                 # the same note
@@ -147,13 +147,13 @@ class TestChainOrder(unittest.TestCase):
 
 
 class TestSwitch(unittest.TestCase):
-    def test_allow_list_only(self):
-        for v, want in (("1", True), ("true", True), ("yes", True), ("on", True), (" On ", True), ("", False), ("0", False), ("off", False), ("2", False), ("enable", False)):
+    def test_default_on_deny_list(self):
+        for v, want in (("1", True), ("true", True), ("yes", True), ("on", True), (" On ", True), ("2", True), ("", False), ("0", False), ("false", False), ("no", False), ("off", False), (" OFF ", False)):
             with mock.patch.dict(os.environ, {SW: v}):
                 self.assertIs(SX.tie_carry_within_bar_enabled(), want, v)
         with mock.patch.dict(os.environ):
             os.environ.pop(SW, None)
-            self.assertIs(SX.tie_carry_within_bar_enabled(), False)
+            self.assertIs(SX.tie_carry_within_bar_enabled(), True)
 
 
 if __name__ == "__main__":

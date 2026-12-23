@@ -4867,18 +4867,18 @@ def tie_carry_enabled() -> bool:
     return os.environ.get(TIE_CARRY_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
-#: ROADMAP 2.611 (default OFF; "1"/"true"/"yes"/"on" turns it on, anything else leaves it off): a tie carries its accidental within the bar too.
+#: ROADMAP 2.611 (default ON since 2026-12-22; an explicit 0/empty/false/no/off disables): a tie carries its accidental within the bar too.
 TIE_CARRY_WITHIN_BAR_ENV = "OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR"
 
 
 def tie_carry_within_bar_enabled() -> bool:
-    """ROADMAP 2.611 (`OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR`, default OFF; STAGED EXPORT). THE RULE, as a musician would say it: a note tied from
+    """ROADMAP 2.611 (`OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR`, default ON; STAGED EXPORT). THE RULE, as a musician would say it: a note tied from
     another is the same note -- it keeps the first note's pitch whether the tie crosses a barline or stays inside the bar, however many ties in a row
     (page-facts, Sean 2026-10-30 "A tie carries an accidental even across a bar line"; 2026-11-24 "The rule should be as simple as the same notes").
     NEVER where the tied-to note prints an accidental of its own (that disagreement is EVALUATE's `settle_arc_by_sounding`); NEVER through an arc that is
     not a decided tie (only `Q.TIE_PAIR` verdicts reach `_record_tie_spans`); NEVER by changing the first note; never a pitch invented -- the carried
     pitch is the first note's own, connected. It rides `OMR_TIE_CARRIES_ACCIDENTAL` (the cross-barline carry): off there, off here."""
-    return os.environ.get(TIE_CARRY_WITHIN_BAR_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(TIE_CARRY_WITHIN_BAR_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _tie_pairs_in_chain_order(pairs: Dict[Tuple[str, str], Any], alias: Dict[str, str]) -> List[Tuple[Tuple[str, str], Any]]:
@@ -5190,7 +5190,7 @@ def _record_tie_spans(measures: Sequence[Dict[str, Any]],
             # start's pitch; counted, and the stop's own reading kept on the note.
             # The head's unison twin (2.175: one head, two voices) is the same head: it carries too. Undone below where no link
             # of this pair is written (the carry exists only through a written tie).
-            # ROADMAP 2.611 (`OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR`, default OFF): the same carry where both notes stand in ONE bar -- the first note's
+            # ROADMAP 2.611 (`OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR`, default ON): the same carry where both notes stand in ONE bar -- the first note's
             # pitch came through an earlier tie, so no sign of THIS bar reached the second note at EVALUATE. Pairs run chain by chain
             # (`_tie_pairs_in_chain_order`), so `first`'s pitch is already its own carried one. Counted apart below.
             carried = [d for d in (last, twins.get(stop)) if d is not None and d.get("pitch") == p1]
