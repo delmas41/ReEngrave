@@ -759,7 +759,7 @@ C_SHAPE_PAST_STAFF = "c_upright_runs_past_the_staff"
 
 
 def c_shape_enabled() -> bool:
-    """`OMR_C_CLEF_READ_BY_ITS_SHAPE` (ROADMAP 2.624), default OFF (an allow-list: only 1 / true / yes / on). A C CLEF IS ONE OR TWO UPRIGHT
+    """`OMR_C_CLEF_READ_BY_ITS_SHAPE` (ROADMAP 2.624), default ON (landed 2026-12-23; Sean: "Land the clef lane when the fix round is clean"; unset = ON; 0 / false / no / off / empty disables). A C CLEF IS ONE OR TWO UPRIGHT
     STROKES AND, AGAINST THEM ON THEIR RIGHT, A SHAPE THAT MOVES AWAY FROM A DIP AT ITS CENTRE -- a B (the arms curled round into bowls,
     Litolff, Breitkopf) or a K (the arms springing straight out, Novello). With it on, AT A LINE'S START ONLY (`c_bars(line_start=True)`:
     the header read; round 4 fence -- inside a line the clef is printed smaller and has its own rule, 2.453), `c_bars` asks the shape (`c_shape`) in place of the
@@ -774,7 +774,7 @@ def c_shape_enabled() -> bool:
     clef only through a line is the clef's, `c_shape_joined_along_lines`), never a shape that does not come in at its centre in its own
     ink (two blocks with paper at the middle rise from no dip, `c_shape_dip_rows`). CONVENTION: Sean's words above (2026-12-22,
     page-facts section 2); OURS: B and K are one mark, the dip names the line. STAGED GATHER."""
-    return os.environ.get(ENV_C_SHAPE, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(ENV_C_SHAPE, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _off_line_rows(lines: Sequence[float], y0: int, y1: int, th: float) -> np.ndarray:

@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-23 -- ROADMAP 2.624 LANDED (lane-2.624-r6, f4f576fa6; branch land-2.624-r6): a C clef is read by its shape at a line's start, default ON
+
+- STAGED GATHER (`clef_pagewide.c_bars(line_start=True)`, `c_shape_enabled`): at a line's start a C clef is read by its shape -- one or two upright lines and, against them, a shape that moves away from a dip at its centre; the line the dip sits on names alto or tenor. An upright stands through the clef's middle and stands the staff's height; a bowl that meets the clef only through a staff line is the clef's. Never two blocks with paper at the middle; never inside a line, where the 2.453 rule reads a changed clef. Switch `OMR_C_CLEF_READ_BY_ITS_SHAPE` default ON (deny-list: 0/empty/false/no/off turns it off). Measures: `benchmarks/loss-ledger-2601-2026-12/FINDINGS.md`, sections "2.624, round 4", "round 5", "the landing HELD" and "round 6".
+
 ## 2026-12-22 -- ROADMAP 2.611 LANDED (lane-2.611, cfd5b07c6; merge 23e39e424): a tie carries its accidental within the bar too, default ON
 
 - STAGED EXPORT (`export._record_tie_spans`, `tie_carry_within_bar_enabled`): a note tied from another keeps the first note's pitch inside one bar too, however many ties in a row; never where the tied-to note prints a sign of its own, never through an arc that is not a decided tie. Switch `OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR` default ON (deny-list: 0/empty/false/no/off; rides `OMR_TIE_CARRIES_ACCIDENTAL`). Moved: Brahms p4 pitch 1 and tie 1 wrong -> right; full-size Litolff p3 pitch 2 wrong -> right and tie 1 unwritten -> right, p9 pitch 1 wrong -> right; right -> wrong 0. Fast tier 14514 passed / 1 failed (flow_map page, environment-only: this worktree's .venv-surya symlink; passes without it); check TOTAL 244.

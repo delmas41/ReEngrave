@@ -135,11 +135,11 @@ def test_the_fence_holds_where_the_unfenced_rule_was_wrong(monkeypatch):
     assert passed("fence_brw_stem_dotted_head_p6_s3", True, True) != []                     # unfenced, without that never: invented
 
 
-def test_switch_is_an_allow_list(monkeypatch):
-    """THE DEFAULT (OFF while the lane is built OFF): the one test the landing flips when the switch goes ON."""
+def test_switch_is_a_deny_list(monkeypatch):
+    """THE DEFAULT (ON, landed 2026-12-23): unset = ON; 0 / false / no / off / empty disables."""
     monkeypatch.delenv(CP.ENV_C_SHAPE, raising=False)
-    assert not CP.c_shape_enabled()
-    for v in ("0", "off", "", "no"):
+    assert CP.c_shape_enabled()
+    for v in ("0", "false", "no", "off", ""):
         monkeypatch.setenv(CP.ENV_C_SHAPE, v)
         assert not CP.c_shape_enabled()
     monkeypatch.setenv(CP.ENV_C_SHAPE, "1")
