@@ -397,6 +397,12 @@ machine-readable form.
   lose that information to a Blue reading"*, answering whether the notes under a clef guessed from the instrument's
   name should be blue too; shown Novello, the bassoons' tenor clef written bass). A note's blue speaks for its own
   line or space and its own sign; the guessed clef is flagged once, at the clef. SCOPE: general.
+- **Under a guessed key only the key is blue; the notes under it stay plain** (Sean, 2026-12-23: *"Yes, just the key in blue"*,
+  answering: under a guessed key signature -- one we could not read on a line and filled in from the same instrument's other
+  lines -- should only the key be blue, the same as for a guessed clef; told that on his pages the notes blue only for this were
+  right 48, wrong 2 for other reasons, and that a wrong key is harder to spot by eye than a wrong clef). The filled key itself
+  is written and flagged blue with its candidates; a note with a doubt of its own stays blue for that. SCOPE: general. Not built
+  yet (ROADMAP 2.628, round 2).
 - **A C clef is one or two upright lines and a shape that moves away from a dip at its centre -- a B or a K**
   (Sean 2026-12-22, shown twelve print-only C clefs, alto and tenor, from Novello, Litolff and Breitkopf, six that
   we read and six that we lose, not told which, and asked what makes them the same mark and what is never one:
