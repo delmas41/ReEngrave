@@ -1,0 +1,57 @@
+[
+ {
+  "n": 1,
+  "page_key": "fs_p6",
+  "box": [
+   1510.0,
+   2821.0,
+   1566.0,
+   2861.0
+  ],
+  "what": "rule reads, today not (p6 0-8-2 stem 852)"
+ },
+ {
+  "n": 2,
+  "page_key": "fs_p6",
+  "box": [
+   1536.0,
+   2146.0,
+   1601.0,
+   2186.0
+  ],
+  "what": "rule reads, today not (p6 0-6-2 stem 902)"
+ },
+ {
+  "n": 3,
+  "page_key": "fs_p6",
+  "box": [
+   1540.0,
+   3164.0,
+   1608.0,
+   3205.0
+  ],
+  "what": "rule reads, today not (p6 0-10-2 stem 919)"
+ },
+ {
+  "n": 4,
+  "page_key": "fs_p11",
+  "box": [
+   3535.0,
+   3177.0,
+   3574.0,
+   3216.0
+  ],
+  "what": "today reads, rule not (p11 0-10-10 stem 3181)"
+ },
+ {
+  "n": 5,
+  "page_key": "nov_p8",
+  "box": [
+   2425.0,
+   6378.0,
+   2472.0,
+   6417.0
+  ],
+  "what": "today reads, rule not (Novello p8 stem 1271, held out, no truth)"
+ }
+]
