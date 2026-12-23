@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 160 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 388 flag predicates; 31 record calls this map cannot resolve.
+Today: 160 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 389 flag predicates; 31 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -409,7 +409,7 @@ A trill, turn or mordent sign.
 A slash through a stem that repeats the note.
 
 - **found from**: ink
-- **readers** (GATHER): `page_tremolo.py:gather_page_tremolo` [ink] runs; `gather.py:_observe_stem_slashes` [ink] runs
+- **readers** (GATHER): `page_tremolo.py:gather_page_tremolo` [ink] runs; `slash_in_order.py:gather_in_order` [ink] OFF by default; `gather.py:_observe_stem_slashes` [ink] runs
 - **claims**: `tremolo` (claim order 7 of 13 (tremolo)) OWNS its ink (a later box on it is refused); filed by `page_tremolo.py:gather_page_tremolo`
 - **hands on** (facts): `stem_slash`, `tremolo_binding`
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`
@@ -417,7 +417,7 @@ A slash through a stem that repeats the note.
 - **read by ADJUDICATE** (2): `adjudicators/family_precision.py:_rest_on_a_slashed_stem_refusal`, `adjudicators/notehead_precision.py:_slash_read_under_box`
 - **read by EXPORT** (1): `export.py:_place_slash_tremolos`
 - **written** (declared): `<tremolo type="single">N</tremolo>` on the note its stem grows from (ROADMAP 2.458, flag OMR_SLASH_TREMOLO_ON_ITS_NOTE, default ON; OFF: never written).
-- **flags on its readers' paths** (as the code resolves them today): `page_pass.ledger_enabled()=ON`
+- **flags on its readers' paths** (as the code resolves them today): `page_pass.ledger_enabled()=ON`, `page_tremolo.in_order_enabled()=OFF`
 - **open gaps**: none derived
 
 ### Tuplet -- `--mark tuplet`
@@ -821,7 +821,7 @@ Which edition and movement this is; scanned or engraved.
 ### `claimed_area` (Q.CLAIMED_AREA) -- LIVE
 
 - `claimed_area` filed by: GATHER `bracket_ink.py:gather_bracket_claim._file`, GATHER `gather.py:gather_barline_claim`, GATHER `gather.py:gather_meter_object`, GATHER `gather.py:_file_ink_claim`, GATHER `gather.py:gather_arc_claim`, GATHER `gather.py:gather_hairpin_claim`, GATHER `gather.py:gather_claimed_register`, GATHER `gather.py:gather_key_signature_claim`, GATHER `gather.py:gather_key_object`, GATHER `gather.py:gather_key_change`, GATHER `gather.py:gather_clef_slot_claim`, GATHER `gather.py:gather_clef_pagewide`, GATHER `gather.py:_gather_clef_header_by_ink`, GATHER `gather.py:gather_page_claims._file`, GATHER `header_ink.py:after`, GATHER `not_a_note_first.py:gather_not_a_note_first`, GATHER `page_accidental_ink.py:gather_page_accidental_ink`, GATHER `page_claim_names.py:gather_page_claim_boxes`, GATHER `page_heads.py:file_one_claims`, GATHER `page_tremolo.py:gather_page_tremolo`
-- `claimed_area` filed OFF by default: `page_claim_names.py:gather_page_claim_names` (after `if not enabled(): return` (True by default)); `page_stems.py:gather_page_stems` (after `if not enabled() or page_map is None or one_heads is None or (not getattr(page_map, 'strokes': return` (True by default))
+- `claimed_area` filed OFF by default: `page_claim_names.py:gather_page_claim_names` (after `if not enabled(): return` (True by default)); `page_stems.py:gather_page_stems` (after `if not enabled() or page_map is None or one_heads is None or (not getattr(page_map, 'strokes': return` (True by default)); `slash_in_order.py:gather_in_order` (called only from page_tremolo.py:gather_page_tremolo where if in_order_enabled() is False by default)
 - `claimed_area` abstained by (not a producer): `bracket_ink.py:gather_bracket_claim`, `gather.py:_file_ink_claim`, `gather.py:_gather_clef_header_by_ink`, `gather.py:gather_arc_claim`, `gather.py:gather_barline_claim`, `gather.py:gather_claimed_register`, `gather.py:gather_clef_pagewide`, `gather.py:gather_clef_slot_claim`, `gather.py:gather_hairpin_claim`, `gather.py:gather_key_object`, `gather.py:gather_meter_object`, `gather.py:gather_page_claims`, `page_claim_names.py:gather_page_claim_names`
 - `claimed_area` declared in `wants` (not a read): `adjudicate_accidental_is_not_an_accidental`, `adjudicate_accidental_owner`, `adjudicate_arc_is_not_an_arc`, `adjudicate_arpeggiato_is_not_an_arpeggiato`, `adjudicate_articulation_is_not_an_articulation`, `adjudicate_clef`, `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_dynamic_is_not_a_dynamic`, `adjudicate_empty_bar_whole_rest`, `adjudicate_flag_is_not_a_flag`, `adjudicate_key_signature`, `adjudicate_ledger_is_not_a_ledger`, `adjudicate_movement_start`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_page_arc_binding`, `adjudicate_part_key`, `adjudicate_rest_is_not_a_rest`, `adjudicate_slot_index`, `adjudicate_stroke_owner`, `adjudicate_system_key`, `adjudicate_tremolo_binding`, `adjudicate_tuplet_marker_is_not_a_marker`, `adjudicate_wedge_anchor`
 - `claimed_area` read by GATHER: `beam_ink.py:_claimed_mask`, `gather.py:_gather_clef_header_by_ink`, `gather.py:gather_claimed_register`, `gather.py:gather_clef_pagewide`, `gather.py:gather_clef_slot_claim`, `gather.py:gather_key_object`, `gather.py:gather_key_signature_claim`, `gather.py:gather_page_claims`, `gather.py:gather_page_claims._own_ink`, `header_ink.py:_companions`, `header_ink.py:after`, `not_a_note_first.py:earlier_held`, `page_accidental_ink.py:earlier_claims`, `page_accidental_ink.py:earlier_owners`, `page_accidental_ink.py:header_claims`, `page_accidental_ink.py:word_rects`, `page_arcs.py:gather_page_arcs`, `page_claim_names.py:gather_page_claim_boxes`, `page_heads.py:file_one_claims`, `page_stems.py:head_claimed_boxes`, `page_stems.py:held_strokes`
@@ -830,7 +830,7 @@ Which edition and movement this is; scanned or engraved.
 - `claimed_area` read by INFER: `infer rule carry_clef_past_unread_mark`, `infer rule collapse_slot_index_to_family_block`, `inferences.py:_clef_read_on`
 - `claimed_area` read by EXPORT: `export.py:_after_unread_clef`, `export.py:_clef_changes_by_bar`, `export.py:_clef_mid_bars`, `export.py:_draw_seen_not_joined`
 - `claimed_area` read by tools: `ink_owner.py:ask`, `ink_owner.py:head_read_sets_aside`, `page_ledger.py:GatherLedger.absorb`
-- `claimed_area` read only OFF by default: `adjudicators/family_precision.py:adjudicate_rest_is_not_a_rest`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `gather.py:gather_key_object`, `page_beams.py:gather_page_beams`, `page_claim_names.py:gather_page_claim_names`
+- `claimed_area` read only OFF by default: `adjudicators/family_precision.py:adjudicate_rest_is_not_a_rest`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `gather.py:gather_key_object`, `page_beams.py:gather_page_beams`, `page_claim_names.py:gather_page_claim_names`, `slash_in_order.py:_heads_claimed_ink`, `slash_in_order.py:earlier_claimed_ink`, `slash_in_order.py:gather_in_order`
 - `claimed_area` belongs to: `--mark clef`, `--mark key`, `--mark meter`, `--mark header`, `--mark notehead`, `--mark stem`, `--mark accidental`, `--mark arc`, `--mark hairpin`, `--mark word`, `--mark tremolo`, `--mark barline`, `--mark bracket`, `--mark ink`
 
 ### `clef` (Q.CLEF) -- LIVE
