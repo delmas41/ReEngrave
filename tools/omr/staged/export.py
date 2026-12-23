@@ -3200,6 +3200,18 @@ def _wind_columns(events: Sequence[Dict[str, Any]]) -> List[List[Dict[str, Any]]
     return cols
 
 
+def _column_top(col: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """The upper event of a wind column: by the walk's steps (ink) where the column is the two heads of one one-stem second (ROADMAP 2.625),
+    else by the boxes' height as before."""
+    if len(col) == 2:
+        a, b = col
+        uid = _ink_second_id(a)
+        la, lb = a["noteheads"][0].get(INK_SECOND_LOWER), b["noteheads"][0].get(INK_SECOND_LOWER)
+        if uid is not None and uid == _ink_second_id(b) and la != lb:
+            return b if la else a
+    return min(col, key=lambda e: _head_y(e["noteheads"][0]))
+
+
 def _same_ink_second(e: Dict[str, Any], col: Sequence[Dict[str, Any]]) -> bool:
     """ROADMAP 2.625: `e` is one head of a one-stem second whose other head stands alone in `col` (the unit id on both, by the ink). None
     with the switch off (no head carries the id)."""
@@ -3503,7 +3515,7 @@ def _decide_wind_voice_bars(rec: Record, runs: Dict[str, "StaffRun"], stats: Dic
                 low = set()
                 for col in _wind_columns(_group_chords(cell.detections)):
                     if len(col) >= 2:
-                        top = min(col, key=lambda e: _head_y(e["noteheads"][0]))
+                        top = _column_top(col)
                         low |= {id(h) for e in col if e is not top for h in e["noteheads"]}
                 _pl = _recorded_players(rec, run, idx)          # ROADMAP 2.572: a lone note in the line of its player (flag OFF: None)
                 if _pl:
@@ -7682,17 +7694,19 @@ _INK_SECONDS: Dict[int, Tuple[Any, Dict[str, Tuple[str, bool]]]] = {}
 
 def _ink_seconds_of(rec: "Record") -> Dict[str, Tuple[str, bool]]:
     """ROADMAP 2.625: head box -> (the one-stem second's unit id, is it the lower head), for every box ADJUDICATE decided in such a unit
-    (`Q.HALF_NOTE_HEAD_PLACE` detail `second_on_one_stem`, read and seen again alike). Empty with the switch off (no such detail)."""
+    (`Q.HALF_NOTE_HEAD_PLACE` detail `second_on_one_stem`, read and seen again alike, or held back only by an unbound accidental:
+    `second_on_one_stem.unit_of`). Empty with the switch off (no such detail)."""
     hit = _INK_SECONDS.get(id(rec))
     if hit is not None and hit[0] is rec:
         return hit[1]
     out: Dict[str, Tuple[str, bool]] = {}
+    from . import second_on_one_stem as _S1
     for v in rec.verdicts_of(Q.HALF_NOTE_HEAD_PLACE):
-        if v.get("outcome") != "decided" or rec.verdict(Q.HALF_NOTE_HEAD_PLACE, v["subject"]) is not v:
+        if rec.verdict(Q.HALF_NOTE_HEAD_PLACE, v["subject"]) is not v:
             continue
-        d = v.get("detail") or {}
-        if d.get("second_on_one_stem"):
-            out[str(v["subject"])] = (str(d["second_on_one_stem"]), bool(d.get("second_lower")))
+        u = _S1.unit_of(v.get("outcome"), v.get("reason"), v.get("detail"))
+        if u is not None:
+            out[str(v["subject"])] = u
     _INK_SECONDS.clear()
     _INK_SECONDS[id(rec)] = (rec, out)
     return out

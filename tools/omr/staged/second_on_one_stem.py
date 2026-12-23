@@ -30,7 +30,7 @@ two notes one after the other. NOT CONFIRMED: the musician's wording as a whole 
 from __future__ import annotations
 
 import os
-from typing import Any, Dict, Optional
+from typing import Any, Dict, Optional, Tuple
 
 ENV = "OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER"
 
@@ -81,3 +81,20 @@ def read_second(detail: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     if not unit:
         return None
     return {"stem": w.get("stem"), "steps": (sa, sb), "id": "%s@stem%s" % (unit[0], w.get("stem"))}
+
+
+#: the `Q.HALF_NOTE_HEAD_PLACE` abstention that still names the unit: only the PITCH waits on an accidental nobody bound
+#: (`position.HALF_NOTE_ACCIDENTAL_UNBOUND`; spelled here so this module imports nothing of ADJUDICATE)
+_UNIT_STILL_NAMED = "half_note_accidental_beside_it_unbound"
+
+
+def unit_of(outcome: Any, reason: Any, detail: Optional[Dict[str, Any]]) -> Optional[Tuple[str, bool]]:
+    """(unit id, is the lower head) of a `Q.HALF_NOTE_HEAD_PLACE` verdict that names a one-stem second: DECIDED, or abstained only because
+    an accidental beside it is unbound (which heads sound together does not wait on the alteration; the pitch does). Else None."""
+    o = getattr(outcome, "value", outcome)
+    d = detail or {}
+    if not d.get("second_on_one_stem"):
+        return None
+    if o == "decided" or (o == "abstained" and reason == _UNIT_STILL_NAMED):
+        return str(d["second_on_one_stem"]), bool(d.get("second_lower"))
+    return None

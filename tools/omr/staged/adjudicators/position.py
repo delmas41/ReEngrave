@@ -166,9 +166,13 @@ def adjudicate_half_note_head_place(ev: Evidence) -> Ruling:
         # round 7: the PLACE was still read along the stem -- where every other test below passes it is said (`place_read`), for a tie or
         # slur only: whether two heads stand at one place is asked of their stems' ink, whatever their alteration (full-size p2 Clarinets
         # 49-50: his G4 tie, the bar-49 head read at the G4 place, its box's centre a step off). The pitch is never written from it.
+        # ROADMAP 2.625: which heads SOUND TOGETHER does not wait on an alteration -- a one-stem second's unit is said here too
+        # (`second_on_one_stem`, read by the event and the grouping only; the pitch is never written from it)
+        sec_x = {} if second is None or hd is None else {"second_on_one_stem": second["id"],
+                                                         "second_lower": int(hd["step"]) == int(second["steps"][1])}
         if not lost and hd is not None and not hd.get("contested"):
-            return Ruling.abstain("half_note_accidental_beside_it_unbound", accidentals=unbound, place_read=int(hd["step"]))
-        return Ruling.abstain("half_note_accidental_beside_it_unbound", accidentals=unbound)
+            return Ruling.abstain("half_note_accidental_beside_it_unbound", accidentals=unbound, place_read=int(hd["step"]), **sec_x)
+        return Ruling.abstain("half_note_accidental_beside_it_unbound", accidentals=unbound, **sec_x)
     if lost:
         return Ruling.abstain("half_note_head_read_has_no_box_left", lost=[heads[j]["step"] for j in lost],
                               refused=[k for k in unit if refused[k]])

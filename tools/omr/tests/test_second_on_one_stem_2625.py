@@ -213,3 +213,37 @@ def test_c_never_where_the_values_differ(on):
     dets[0]["duration_beats"], dets[0]["duration_type"] = 1.0, "quarter"
     ev = E._group_chords(dets)
     assert len(ev) == 2 and all(e.get("ink_second_values_differ") for e in ev)
+
+
+# ── (d) the arc binder: an end's second mate is never a note the arc passes ─────────────────────────────────────────────────────────────
+def _two_bar_log():
+    """p2 Horns 49 + 50: both cells' real rows, each box's place adjudicated as the pipeline does"""
+    log = Log()
+    for cell in ("cell/2/0/4/0", "cell/2/0/4/1"):
+        for r in FIX[cell]["rows"]:
+            log.observe(Subject.from_key(r["subject"]), r["quantity"], r["value"], reader="geometry", frame="page" if r["quantity"] ==
+                        "half_note_heads_along_stem" else "cell:0", **(r["detail"] or {}))
+    for cell in ("cell/2/0/4/0", "cell/2/0/4/1"):
+        for r in _hn_rows(cell):
+            adjudicate_one(log, REGISTRY[Q.HALF_NOTE_HEAD_PLACE], Subject.from_key(r["subject"]))
+    return log
+
+
+def _mates(log, ends):
+    from tools.omr.staged.adjudicate import Evidence
+    from tools.omr.staged.adjudicators import ownership as OW
+    pool = [r["subject"] for c in ("cell/2/0/4/0", "cell/2/0/4/1") for r in _hn_rows(c)]
+    ev = Evidence(log, Subject.from_key("page/2"), REGISTRY[Q.PAGE_ARC_BINDING])
+    return OW._ink_second_mates(ev, ends, pool)
+
+
+def test_d_his_d5_tie_49_to_50_passes_no_note(on):
+    """the binder's run 9 on the replay: start 2/0/4/0/5 (his D5, bar 49), stop 2/0/4/1/10 (his D5, bar 50); the note 'between' it found
+    was 2/0/4/0/7 -- the E5 of the same stem's second -- so his tie was written as a slur"""
+    m = _mates(_two_bar_log(), ("glyph/2/0/4/0/5", "glyph/2/0/4/1/10"))
+    assert "glyph/2/0/4/0/7" in m and "glyph/2/0/4/1/4" in m                 # each end's E5 mate
+    assert "glyph/2/0/4/0/5" not in m and "glyph/2/0/4/1/10" not in m
+
+
+def test_d_the_control_fails_with_the_switch_off(off):
+    assert not _mates(_two_bar_log(), ("glyph/2/0/4/0/5", "glyph/2/0/4/1/10"))

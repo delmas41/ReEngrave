@@ -6662,7 +6662,8 @@ def _join_ink_seconds(ev: Evidence, groups: List[List[int]]) -> int:
     on both sides of the stem"* (2026-10-26); *"any 2 notes that are a step away will always be on opposite sides of the stem"*
     (2026-12-22). OURS, as a musician says it: two heads a line and the next space apart, found along ONE stem's ink on opposite sides of
     it (the higher on the right), sound together -- one event at that stem. Read from INK: `Q.HALF_NOTE_HEAD_PLACE` decided with
-    `second_on_one_stem` (the unit GATHER's walk read, `second_on_one_stem.read_second`); every box of the unit -- a head boxed twice or cut
+    `second_on_one_stem` (the unit GATHER's walk read, `second_on_one_stem.read_second`; also where only the pitch waits on an unbound
+    accidental, `second_on_one_stem.unit_of`); every box of the unit -- a head boxed twice or cut
     in pieces is the same head by its ink -- joins the one event, whatever its box's centre. NEVER a box the walk did not decide; never
     where two of the groups also hold heads outside the unit (cannot tell which event the stem's is: left as it is). Joins in place;
     returns how many groups were folded in."""
@@ -6671,8 +6672,9 @@ def _join_ink_seconds(ev: Evidence, groups: List[List[int]]) -> int:
         for g in grp:
             sub = Subject(Kind.GLYPH, page=ev.subject.page, system=ev.subject.system, staff=ev.subject.staff, cell=ev.subject.cell, glyph=g)
             v = ev.verdict(Q.HALF_NOTE_HEAD_PLACE, subject=sub)
-            if v is not None and v.outcome is Outcome.DECIDED and (v.detail or {}).get("second_on_one_stem"):
-                unit_of[g] = str(v.detail["second_on_one_stem"])
+            u = _second_on_one_stem.unit_of(v.outcome, v.reason, v.detail) if v is not None else None
+            if u is not None:
+                unit_of[g] = u[0]
     joined = 0
     for uid in sorted(set(unit_of.values())):
         idx = [i for i, grp in enumerate(groups) if any(unit_of.get(g) == uid for g in grp)]
