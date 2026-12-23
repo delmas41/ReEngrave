@@ -379,6 +379,18 @@ machine-readable form.
   lose that information to a Blue reading"*, answering whether the notes under a clef guessed from the instrument's
   name should be blue too; shown Novello, the bassoons' tenor clef written bass). A note's blue speaks for its own
   line or space and its own sign; the guessed clef is flagged once, at the clef. SCOPE: general.
+- **A C clef is one or two upright lines and a shape that moves away from a dip at its centre -- a B or a K**
+  (Sean 2026-12-22, shown twelve print-only C clefs, alto and tenor, from Novello, Litolff and Breitkopf, six that
+  we read and six that we lose, not told which, and asked what makes them the same mark and what is never one:
+  *"They are very different but they all have a vertical line or 2 and a shape that moves away from a dip in the
+  center. They look like a B or a K  - The B is like a K that doesn't circle around."*; sheet
+  `out/print/questions-1222/c_clefs_sheet.png`). SCOPE: general (three publishers on the sheet). OURS, not his
+  words: the K is Novello's form, two arms springing from the centre and not curling back; the B is Litolff's and
+  Breitkopf's, the same two arms curled round into bowls -- one mark; the dip at the centre is the point the clef
+  is placed by (the line it sits on names alto or tenor); the uprights may be one or two, thin or thick, in either
+  order. His answer gave no never. OURS, for the reader: never a staff line counted as part of the shape; never an
+  upright alone with nothing springing from a centre. The reader today (`clef_pagewide.py`, `c_bars`) asks for a
+  share of ink in a fixed box and for the thin upright on one side only (ledger FINDINGS 'Probe BK').
 - **A page truth is not an encoding truth**: a clef prints per system and is
   declared once; MusicXML writes a slur at each end; Verovio draws one
   accidental per `<alter>`. Do not divide one by the other.
