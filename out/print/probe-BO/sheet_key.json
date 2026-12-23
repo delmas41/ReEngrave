@@ -1,0 +1,110 @@
+[
+ {
+  "tile": 1,
+  "page": 1,
+  "bar": "32",
+  "staff": "Clarinets",
+  "his": "p",
+  "today": "p",
+  "lost": false
+ },
+ {
+  "tile": 2,
+  "page": 9,
+  "bar": "296",
+  "staff": "Oboe",
+  "his": "ff",
+  "today": "ff",
+  "lost": false
+ },
+ {
+  "tile": 3,
+  "page": 1,
+  "bar": "42",
+  "staff": "Flutes",
+  "his": "sf",
+  "today": "f",
+  "lost": true
+ },
+ {
+  "tile": 4,
+  "page": 5,
+  "bar": "153",
+  "staff": "Flute",
+  "his": "p",
+  "today": "p",
+  "lost": false
+ },
+ {
+  "tile": 5,
+  "page": 2,
+  "bar": "71",
+  "staff": "Flutes",
+  "his": "p",
+  "today": "p",
+  "lost": false
+ },
+ {
+  "tile": 6,
+  "page": 9,
+  "bar": "285",
+  "staff": "Flute",
+  "his": "sf",
+  "today": "f",
+  "lost": true
+ },
+ {
+  "tile": 7,
+  "page": 3,
+  "bar": "102",
+  "staff": "Oboe",
+  "his": "ff",
+  "today": "ff",
+  "lost": false
+ },
+ {
+  "tile": 8,
+  "page": 1,
+  "bar": "40",
+  "staff": "Flutes",
+  "his": "sf",
+  "today": "ff",
+  "lost": true
+ },
+ {
+  "tile": 9,
+  "page": 1,
+  "bar": "39",
+  "staff": "Flutes",
+  "his": "sf",
+  "today": "f",
+  "lost": true
+ },
+ {
+  "tile": 10,
+  "page": 1,
+  "bar": "32",
+  "staff": "Oboes",
+  "his": "p",
+  "today": "p",
+  "lost": false
+ },
+ {
+  "tile": 11,
+  "page": 1,
+  "bar": "41",
+  "staff": "Flutes",
+  "his": "sf",
+  "today": "f",
+  "lost": true
+ },
+ {
+  "tile": 12,
+  "page": 9,
+  "bar": "296",
+  "staff": "Flute",
+  "his": "ff",
+  "today": "",
+  "lost": true
+ }
+]
