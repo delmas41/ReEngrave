@@ -830,7 +830,7 @@ def gather_in_order(log: Any, pws: Any, pm: Any, *, file: bool = True, progress:
         log.observe(sub, Q.CLAIMED_AREA, won, reader=READERS.CV_PAGE_TREMOLO, frame=FRAME_PAGE, owner=OWNER, unit=UNIT, standing="READ", source=SOURCE,
                     how="slash_in_order_by_ink", page_strokes=won, contested=[], marked=marked, area=[round(float(v), 1) for v in area],
                     centreline=s.get("centreline"), stem=s["stem"], stem_box=s["stem_box"], angle_deg=s.get("angle_deg"), thickness_px=s.get("thickness_px"),
-                    thickness_ratio=s.get("thickness_ratio"), bridge=s.get("bridge"), end=s.get("end"))
+                    thickness_ratio=s.get("thickness_ratio"), end=s.get("end"))
     if progress:
         print("  gather page tremolo in order (2.623) p%s: %d slashes of %d stems (%d held by earlier ink), heads declined %d, refusals %s, %.2f s"
               % (p, len(slashes), len(ctx["stems"]), len(ctx["stems"]) - len(stems), len(ctx.get("declined") or ()), refs, time.time() - t0))
