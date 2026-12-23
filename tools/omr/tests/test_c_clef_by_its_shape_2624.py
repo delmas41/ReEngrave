@@ -80,7 +80,8 @@ READ_TODAY = [n for n in C_CLEFS if "_read_" in n]
 def test_the_cases_are_all_there():
     assert {"nov_tenor_lost_p4_s4", "nov_tenor_lost_p5_s4", "nov_alto_lost_p5_s8", "litw_alto_lost_p4_s7"} <= set(C_CLEFS)
     assert {"litw_alto_read_p1_s9", "litw_tenor_read_p5_s3", "brw_alto_read_p0_s11", "brw_tenor_read_p2_s12"} <= set(READ_TODAY)
-    assert {"nov_bass_p4_s9", "nov_treble_p4_s0", "brw_bass_rule_p9_s3", "brw_treble_rule_p24_s9"} <= set(NEVERS)
+    assert {"nov_bass_p4_s9", "nov_treble_p4_s0", "brw_bass_rule_p9_s3", "brw_treble_rule_p24_s9", "nov_treble_spine_p5_s3"} <= set(NEVERS)
+    assert "nov_alto_read_p5_s14" in READ_TODAY
     assert len(FENCE) == 2
 
 
@@ -131,7 +132,9 @@ def test_the_fence_holds_where_the_unfenced_rule_was_wrong(monkeypatch):
     assert passed("fence_brw_tenor_inside_line_p3_s3", True, True) != clef_today            # unfenced: lost
     assert passed("fence_brw_stem_dotted_head_p6_s3", False, False) == []
     assert passed("fence_brw_stem_dotted_head_p6_s3", True, False) == []
-    assert passed("fence_brw_stem_dotted_head_p6_s3", True, True) != []                     # unfenced: invented
+    assert passed("fence_brw_stem_dotted_head_p6_s3", True, True) == []                     # round 5: its stem runs past the staff
+    monkeypatch.setattr(CP, "C_SHAPE_UPRIGHT_MAX_RUN_SPACES", 99.0)
+    assert passed("fence_brw_stem_dotted_head_p6_s3", True, True) != []                     # unfenced, without that never: invented
 
 
 def test_switch_is_an_allow_list(monkeypatch):
@@ -217,3 +220,15 @@ def test_an_upright_stands_through_the_clefs_middle():
     arms = CP.c_twin_bare_at_middle(ink, 415 - 250, 429 - 250, 5390 - 5244, 5518 - 5244, L, 30.25, 8.0)
     thin = CP.c_twin_bare_at_middle(ink, 363 - 250, 374 - 250, 5390 - 5244, 5518 - 5244, L, 30.25, 8.0)
     assert arms > CP.C_SHAPE_TWIN_MID_SPACES and thin <= CP.C_SHAPE_TWIN_MID_SPACES, (arms, thin)
+
+
+def test_a_c_clefs_uprights_stand_the_staffs_height(monkeypatch):
+    """Round 5, found in the five-plate dry run: with the K's arms no longer taken for an upright, the Novello p5 staff 3 TREBLE clef (its
+    spine thin, its curl left of it taken for a twin) read as a tenor C clef -- round 4 had refused it only by a false twin on its right.
+    A C clef's uprights stand the staff's height; a treble clef's spine runs on a space past it (5.6 spaces against 4.0-4.4 for every C
+    clef read at a line's start on five plates). The control can fail: without the never, the treble is read as a C clef."""
+    head, bars, _ = _read("nov_treble_spine_p5_s3", True, monkeypatch)
+    assert not (head.get("passed") and head.get("family") == "C") and not bars, (head, bars)
+    monkeypatch.setattr(CP, "C_SHAPE_UPRIGHT_MAX_RUN_SPACES", 99.0)
+    head, bars, _ = _read("nov_treble_spine_p5_s3", True, monkeypatch)
+    assert head.get("passed") and head.get("family") == "C" and bars, (head, bars)

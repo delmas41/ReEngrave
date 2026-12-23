@@ -750,6 +750,12 @@ C_SHAPE_NEAR = "c_shape_dip_near_its_cut"
 C_SHAPE_ONE_UPRIGHT = "c_thin_upright_alone"
 #: round 4: a second passing candidate inside a read clef's own span (its other upright): the same clef, never a second read
 C_SHAPE_SAME_CLEF = "c_same_clef_as_its_neighbour"
+#: round 5: A C CLEF'S UPRIGHTS STAND THE STAFF'S HEIGHT -- a stroke running on a space or more past the staff (a treble clef's spine, from
+#: its top curl to its tail) is never a C clef's upright. Its ink run, top to bottom, in staff spaces (the staff is 4): every C clef read at a
+#: line's start on the five plates 4.00-4.44; the Novello p5 treble clef's spine 5.61. Not in NOT_A_CLEF: like `g_clef_shape`, the stroke may
+#: well be a clef (a treble's), only never a C clef's upright
+C_SHAPE_UPRIGHT_MAX_RUN_SPACES = 5.0
+C_SHAPE_PAST_STAFF = "c_upright_runs_past_the_staff"
 
 
 def c_shape_enabled() -> bool:
@@ -762,7 +768,9 @@ def c_shape_enabled() -> bool:
     NEVER a staff line counted as part of the shape (each line cut at the page's own thickness measured at the clef); never an upright with
     nothing standing against it that comes in at the centre and goes out above and below (a barline, a thick double bar, the opening
     rule); never a shape on one side only (a flat against a bar), nor one that bulges at the centre (a notehead, a sharp); never a
-    stroke that runs on past the clef's own height (a stem, a barline) counted as the shape. CONVENTION: Sean's words above (2026-12-22,
+    stroke that runs on past the clef's own height (a stem, a barline) counted as the shape; round 5: never the shape's own ink taken for an
+    upright (an upright stands through the clef's middle; the K's arms where they meet leave it bare), never a stroke running a space past
+    the staff (a treble clef's spine) as an upright. CONVENTION: Sean's words above (2026-12-22,
     page-facts section 2); OURS: B and K are one mark, the dip names the line. STAGED GATHER."""
     return os.environ.get(ENV_C_SHAPE, "").strip().lower() in ("1", "true", "yes", "on")
 
@@ -1358,6 +1366,8 @@ def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int,
                 cand["c_shape"] = {k: sh.get(k) for k in ("line_px", "uprights", "twin_left", "twin_right", "dip_spaces", "rise_upper_spaces",
                                                           "rise_lower_spaces", "rows_upper_spaces", "rows_lower_spaces",
                                                           "reach_upper_spaces", "reach_lower_spaces", "waist_y", "x_right")}
+            if shape_on and shape_why is None and float(cand["bar_run_spaces"]) > C_SHAPE_UPRIGHT_MAX_RUN_SPACES:
+                shape_why = C_SHAPE_PAST_STAFF                        # round 5: a treble clef's spine, never a C clef's upright
             if shape_on and shape_bar and shape_why is None and not (sh.get("twin_left") or sh.get("twin_right")):
                 shape_why = C_SHAPE_ONE_UPRIGHT                       # a thin stroke alone is a stem: never a clef's only upright
             if g_shape:
