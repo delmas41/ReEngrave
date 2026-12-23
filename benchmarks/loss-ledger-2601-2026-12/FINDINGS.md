@@ -1845,3 +1845,34 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: the four second boxes; the cuts (filled oval 1.1 spaces, hole 0.1 square spaces) are from our own pages and may
   only narrow; the harm population is small (about 17 cases); nothing on the print.
 
+## Probe BP (2026-12-23 14:52; Opus, read-only, ten minutes; Sean: "Yes, start the four probes"; STAGED; the cause "a second's outside head written as the next note" of the 12-23 recount; the probe's trace on the 12-22 page reads and its dry run on the saved ink rows, `probe-BP/dry_rows.json` in the manager's scratchpad; nothing checked by the manager; no raster looked at): LANE -- GATHER ALREADY READS BOTH HEADS OF THE SECOND FROM THE INK; NOTHING DOWNSTREAM USES IT; THE DRY RUN READS 13 OF 14, CHANGES 0 RIGHT, INVENTS 0
+- CAUSE (the probe's): the along-the-stem half-note reader (2.610 / 2.614, `half_note_heads_along_stem`) walks one stem and
+  finds both heads of a hollow second -- neighbouring places, one on each side, the higher on the right. But
+  `adjudicate_half_note_head_place` deliberately abstains `half_note_second_left_as_it_is`, and which heads sound together is
+  decided from BOXES alone (`rhythm.adjudicate_event`: box x-centres within 0.6 of a head width plus the 2.300 second join on
+  box centres; export's `voicing._second_group`). The left head of a hollow second is usually boxed two or three times (cut by
+  its staff line or a tie end) or a place off, so the box test splits the chord and the outside head is written at a later
+  beat. PROCESS LESSON: when an ink reader lands, every decision about the same fact has to read it; parking the case at the
+  consumer kept the box decision and the loss.
+- NOT 2.573: that lane hunted outside heads never boxed; here every outside head is boxed, kept and pitched right, and is lost
+  only at the grouping.
+- BOTH WAYS: Litolff hollow seconds 14 -- lost at the grouping 9, lost to a refused head 1 (Oboes 48), chord written a pitch off
+  2 (Oboes 49, Oboe 294), right 2; Litolff black seconds 10, all grouped right; Brahms 1 hollow second (Horn 69), right. Of
+  the 9: 7 have a left head carrying two or three boxes, 1 a single box a place low (Horns 48), 1 above the staff where the ink
+  reader is silent by design (Flute 230).
+- THE RULE IS HIS: 2026-10-26 "stem shares seconds which put note heads on both sides of the stem"; 2026-11-13 "Yes, always"
+  (the higher note on the right; higher on the left is two voices); 2026-12-22 "any 2 notes that are a step away will always be
+  on opposite sides of the stem"; on a wind or brass staff written as two voices at that onset (2026-12-14). NEVERS: two heads on
+  the same side; higher on the left; heads reached from two different stems; beyond the staff (ledger lines place it); a black
+  head (already right by its boxes).
+- DRY RUN on the saved ink rows: Litolff fires on 14 units, 13 his seconds, the 14th (Trumpet 102) refused by two nevers; READS
+  13 of 14 -- 8 of the 9 grouping losses plus Oboes 48's G5, Oboes 49's F5, Oboe 294's G5; changes 0 right; invents 0 (control:
+  422 neighbouring single notes a place apart and about 300 other multi-head units, none pulled into a chord). Brahms fires
+  once, on Horn 69, rightly; changes 0, invents 0. Would come right: 17 of the 19 first losses, up to 26 of the 27 hanging, 8
+  of the 9 red bars, plus 3 losses counted under other causes.
+- WHAT A LANE WOULD CHANGE: a wiring change at ADJUDICATE -- `Q.EVENT` and export's voicing grouping read the ink unit, and the
+  abstention in `adjudicate_half_note_head_place` is lifted for one-stem opposite-side seconds. Two rows cross another rule's
+  verdict (Oboe 294's G5 taken by the far-head reader; Oboes 48's G5 box refused).
+- LEFT: Flute 230. NOT VERIFIED: whether the hanging ties come right and the red clears; Brahms at ADJUDICATE; Litolff only --
+  the second publisher has one case.
+
