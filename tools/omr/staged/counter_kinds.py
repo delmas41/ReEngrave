@@ -336,6 +336,8 @@ AWAITING_NIGHT: Dict[Tuple[str, str], str] = {
     ("page_own_hollow_heads", "refused_by_why"): "2.603 r2 census (only with OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN on)",
     ("page_own_hollow_heads", "closest_refusals"): "2.603 r2 census (only with OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN on)",
     ("written", "notes_after_a_guessed_note_in_an_unjudged_bar"): "2.603 r2 (only with OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN on)",
+    ("written", "tie_carries_the_accidental_within_a_bar"): "2.611 (only with OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR on)",
+    ("written", "tie_carry_within_a_bar_undone_not_written"): "2.611 (only with OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR on)",
 }
 
 
