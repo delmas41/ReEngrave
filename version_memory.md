@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-22 -- ROADMAP 2.611 LANDED (lane-2.611, cfd5b07c6; merge 23e39e424): a tie carries its accidental within the bar too, default ON
+
+- STAGED EXPORT (`export._record_tie_spans`, `tie_carry_within_bar_enabled`): a note tied from another keeps the first note's pitch inside one bar too, however many ties in a row; never where the tied-to note prints a sign of its own, never through an arc that is not a decided tie. Switch `OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR` default ON (deny-list: 0/empty/false/no/off; rides `OMR_TIE_CARRIES_ACCIDENTAL`). Moved: Brahms p4 pitch 1 and tie 1 wrong -> right; full-size Litolff p3 pitch 2 wrong -> right and tie 1 unwritten -> right, p9 pitch 1 wrong -> right; right -> wrong 0. Fast tier 14514 passed / 1 failed (flow_map page, environment-only: this worktree's .venv-surya symlink; passes without it); check TOTAL 244.
+
 ## 2026-12-22 -- ROADMAP 2.621 LANDED (lane-2.621, d90007714; merge c5d89db84): an arc seen and not joined is drawn blue, default ON
 
 - STAGED EXPORT: an arc line the page reader traced that is in no arc of our file is drawn once as a blue dashed slur, words "arc: ends not joined"; tie or slur left open, never a tie, no note changed. `OMR_ARC_SEEN_NOT_JOINED_DRAWN` default ON (deny-list: 0/empty/false/no/off). `bar_truth` scores such a curve "seen", never right, never an extra. 57 curves on the nine truth pages. Fast tier 14503 passed / 0 failed; check TOTAL 244. Generated docs (data-flow, ink-rules, rule page) regenerated.
