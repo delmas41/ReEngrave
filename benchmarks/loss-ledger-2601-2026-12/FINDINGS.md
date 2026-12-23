@@ -1481,3 +1481,36 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   page's read stems instead of detector boxes; the false head box on a slash then has to be refused another way (a head
   stands at a stem's end, a slash across its middle). A dry run first; put to Sean.
 
+## 2.624, round 4 (2026-12-23 08:20; Opus lane agent, about seven hours, most of it page reads; STAGED GATHER page-wide clef reader; the lane's numbers except where marked; branch `origin/lane-2.624-r4` head e54fbb99a; files `l2624/r4/` in the manager's scratchpad: `sheet/changed_clefs_first_bar.png`, `nearest_nonc.png`, `trap/diff.png`, `trap/diff5.png`, `g/` every arm's exports and logs): BUILT OFF, FENCED TO THE LINE'S START; READS SEVEN LOST C CLEFS ON TWO PUBLISHERS, MOVES NOTHING ON HIS BARS -- AND LOSES ONE NOVELLO CLEF THAT READS TODAY, SO IT IS NOT LANDED YET
+- CAUSE (the lane's): round 3's dry run handed the shape rule the record's staff lines and raw ink; the real header pass hands it
+  the header cell's grid lines, 3-4 px off, and ink with barlines cleared. The rule cuts at a staff line's edge, so a fraction of a
+  pixel in the handed-in line decided the read (the Novello p4 bassoon was still lost in the first real gather). Fix, from ink:
+  `lines_at_the_clef` reads each line's place and thickness from its own ink at the clef. PROCESS LESSON: a dry run uses the
+  pipeline's own inputs (the lane trapped the real gather's calls); a line position used at a line's edge is read at the mark.
+- THE FENCE: `c_bars(line_start=...)`, False by default. True only from `read_header_ink` (both calls), the header-window scan in
+  `gather.py`, and `read_box`'s C branch for a header box; the scan inside a line, the three F-veto calls and
+  `barline_ink._is_c_clef_bar` are as today. Switch `OMR_C_CLEF_READ_BY_ITS_SHAPE`, an allow-list, OFF. Also new: one clef files
+  one read (`c_same_clef_as_its_neighbour`).
+- DRY RUN, final code against main, every staff of five plates: inside lines 0 differences (103,940 chunks); at line starts with
+  the switch off 0 differences (1,606 rows); with it on GAINED Novello 4/0/4 and 5/0/4 tenor, 5/0/8 alto, Litolff 4/0/7, 7/0/7,
+  15/1/9 alto, Jurgenson 139/2/2 alto; Breitkopf and Mozart 0 changed; Jurgenson 137/0/2 now unchanged. 505 candidates put to
+  the rule, 20 on staves with no C clef, none passed. MARGIN: nearest refused non-clef 0.241 of a space short (a Breitkopf key
+  flat); nearest real C clef read only 0.025 above the rise cut (Litolff 5/0/7, 12/1/9) -- little room.
+- THE TOUCHED PAGES, switch on, fresh gathers: Novello pp 4, 5 -- 4/0/4 bassoon bass by name -> tenor READ (31 pitches change),
+  5/0/4 bass by fill -> tenor READ (33), 5/0/8 alto fill -> READ (11 notes lose blue); notes not written 140 -> 136, blue 141 ->
+  130. Litolff pp 4, 7, 15 -- 4/0/7 and 7/0/7 alto fill -> READ (33 notes lose blue), 15/1/9 bass by name -> alto READ (22
+  pitches change); red 27 -> 27. The manager's look at `sheet/changed_clefs_first_bar.png` agrees with all seven names (Novello
+  has no truth; Litolff p15 is not a truth page).
+- NOT RIGHT YET: (i) Novello 5/0/14 viola, alto READ today, is REFUSED with the switch on (`c_shape_one_side_only`): the arm
+  junction of the K is taken as a second right upright and the reach measured beyond it; it flips on half a pixel of a found
+  line. The clef falls to INFER's fill (alto, right) and 30 notes turn blue. (ii) one new red bar, NOT traced: Novello p4
+  bassoon bar 5, "should hold 4, counted 5" (red 21 -> 22).
+- HIS BARS AND THE CONTROLS: Brahms pp 0, 1, 4 switch-on export byte-identical to switch-off (the manager's `cmp`); full-size
+  Litolff f013 and f0259 byte-identical to the baseline, f078 differing in row numbers only (the manager's compare of pp 1, 2, 3,
+  5, 7, 8, 9: every kind 0 moved); judged Brahms right -> wrong 0; fast tier on the lane 14,558 passed, 0 failed; check 244.
+- MANAGER'S DECISION (ours): not landed. The lane's own test is "changes none that read right", and one does, on the publisher
+  the rule was written for. Round 5 (a fresh agent on the same branch): the lost viola clef fixed from ink, the red bar traced,
+  the rise cut's two sides measured; then Novello pp 4, 5 read again and the five-plate dry run; land if clean.
+- NOT VERIFIED: any look from Sean; the header `read_box` path in the dry run; Mozart and Jurgenson gathered; that the
+  one-clef-one-read control fails without its rule; the 0.35-space line-find width beyond these plates.
+
