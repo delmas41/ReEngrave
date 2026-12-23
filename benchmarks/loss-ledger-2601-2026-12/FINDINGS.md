@@ -1928,3 +1928,51 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - LEFT: about 20 real dots bound to the wrong note (Litolff 9, Brahms 11) -- the note is chosen by nearest box centre; not
   traced. NOT VERIFIED: bars where we wrote staccatos and his truth has none at all (Litolff 10, Brahms 16) were not judged.
 
+## The blue guesses studied BY CAUSE (2026-12-23 15:10; a Fable agent, read-only, twenty minutes; Sean: "Can you have a fable agent look at our blue guesses and see if it can come up with some causes for why those are just guesses and how we can turn them black. Just propose suggestions."; STAGED; the 20261223-night whole-movement files and his nine truth pages; scripts in the manager's scratchpad `blue-study/` (`rescore.py`, `master.py`, `truthtab.py`, `keywit.py`, `doubling.py`, `column.py`); PROPOSALS ONLY, nothing built, nothing checked by the manager)
+- IN ONE LINE (the study's): on his nine pages about nine blue items in ten are right (Litolff 1,131 right | 131 wrong; Brahms
+  305 | 23). About a third of blue notes are blue for something UPSTREAM of them (a clef, a key, a sign earlier in the bar, the
+  bar's count), not for their own ink; most of the rest were read once from ink and lack a SECOND WITNESS, not ink.
+- CAUSES, whole movement, blue notes and rests by first reason (Litolff | Brahms; right | wrong on his pages):
+  beat of a note kept in a bar with a red gap or a wrong count, inherited, 130 | 393 (61 | 13; EXPORT `onset_from_partial_bar_*`);
+  which sign, on the sign's own note, own, 132 | 424 (67 | 17; `accidental_family`); line or space where two places fit and the
+  second look chose, own, 359 | 37 (159 | 21 -- the PLACE right 179 of 180; `head_place_second_look`); notes under a clef filled
+  from other systems, inherited, 265 | 0 (39 | 2; INFER `fill_clef_gap`); head at a stem's end by ink only, own, 143 | 74
+  (56 | 17); length from shape, own, 72 | 167 (28 | 6); whole rest found in a bar holding other boxes, own, 56 | 157 (34 | 0);
+  a guessed sign carried along the bar or over a tie, inherited, 63 | 131 (42 | 11); line or space where no ink reading fits,
+  own, 75 | 115 (18 | 12); length or voice settled by the bar, 53 | 84 (20 | 3); notes under a key filled for the part,
+  inherited, 58 | 67 (48 | 2; `fill_part_key`); far head with ledger lines unread, own, 82 | 42 (15 | 26); clef carried past an
+  unread mark, inherited, 14 | 4 (1 | 13). Besides: blue curves 158 | 161; blue dynamics and words 28 | 113.
+- SUGGESTIONS, by reach ("wrong turned black" = his judged blue-and-wrong marks it would have turned black):
+  1. UNDER A FILLED CLEF, FLAG THE CLEF, NOT THE NOTES. Reach 214 | 0. His ruling exists and is NOT true in the file today:
+     2026-12-22 "Just the clef in blue - I know that will impact everything on that line, but if the other notes are on the right
+     spaces or line that I don't wanna lose that information to a Blue reading"; `export.guess_of` still paints every note whose
+     pitch rests on an inferred clef (eight Litolff staff-lines, pages 4, 7, 9, 15). Stays blue: notes after an unread clef-like
+     mark; any note with its own doubt. Wrong turned black 1 (Viola 212, a flat nobody read -- not the clef). Prior: 2.257,
+     2.481.
+  2. SHARPS AND NATURALS READ FROM INK ALONE GET A READ BAR. Reach about 30 | 80 signs plus the notes carrying them (a guess).
+     Ink-only naturals 14 of 14 right, sharps 11 of 11; flats stay blue (3 of 4). His 2026-11-04 "All 12 are naturals" set the
+     stagger bar; the fused-ink reader files it and withholds it as the margin. Needs a third publisher before any flip. Wrong
+     turned black 0.
+  3. THE SCORE COLUMN CONFIRMS A KEPT NOTE'S BEAT. Reach about 12 | 70 before the gap, 72 | 60 after it (a guess). Dry run: the
+     column agrees 53 right, 2 wrong. Wrong turned black 0 before the gap, 2 after it (so notes after a gap stay blue unless the
+     gap holds no sign). ASK HIM: "When a kept note lines up with other instruments' notes on the same beat, may it be black?"
+  4. ANOTHER INSTRUMENT'S NOTE CONFIRMS LINE OR SPACE. Reach 104 | 10 plus 16 | 17. Where another concert-pitch staff plainly
+     plays one of the head's two places at that moment the written place was right 58 of 58; wrong places turned black 0 (seven
+     wrong items of other causes sit on those notes). No prior attempt found. ASK HIM: "May another instrument's plain note at
+     the same moment confirm a line-or-space?"
+  5. UNDER A FILLED KEY, FLAG THE KEY ONCE. Reach 48 | 65. OURS by his clef words. ASK HIM: "Same for a guessed key signature:
+     just the key in blue?" Wrong turned black 2, both in one red-marked bar.
+  6. A FOUND WHOLE REST IS PLAIN WHEN THE BAR'S OTHER BOXES ARE NOT THIS STAFF'S. Reach about 22 | 65 (a guess). 17 of 18 traced
+     held only another staff's heads or refused boxes; all right. His 2026-10-01 "If it finds it then the bar is complete."
+     Wrong turned black 0.
+  7. A FLAT WHOSE BOWL READS AS A SECOND UPRIGHT. Reach about 15 | 25 (a guess); 14 of 14 right. Wrong turned black 0.
+  8. NOTES AFTER A CARRIED CLEF LOSE THE KEY'S FLATS (Bassoon 111-112 written B, E, A natural in three flats): 14 | 4 notes that
+     would become RIGHT, not black. Seen in the file only.
+- WHAT SHOULD STAY BLUE: far heads with unread ledger lines (15 | 26); heads no ink reading fits, without a second witness;
+  stem-end heads; signs where ink and label disagree (above all where the key says natural and we wrote a flat or sharp: 3 | 10);
+  stemless black heads (his 2026-12-09); notes after a red gap; curves with an end not joined; dynamics with an unread letter;
+  a guessed sign carried along the bar (11 wrong).
+- NOT VERIFIED (the study's): Litolff traces used the 12-22 page records matched to the 12-23 file by glyph id; whether the clef
+  itself is flagged on all eight filled staff-lines; Brahms beyond pages 1 and 4; the column dry run skipped rests; blue curves,
+  dynamics, stem-end heads and near-places heads were counted, not traced.
+
