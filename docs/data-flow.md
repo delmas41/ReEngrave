@@ -1709,7 +1709,7 @@ Which edition and movement this is; scanned or engraved.
 - `page_size` abstained by (not a producer): `page_sizes.py:file_document`, `page_sizes.py:gather_page_sizes`
 - `page_size` declared in `wants` (not a read): `adjudicate_notehead_is_not_a_notehead`
 - `page_size` read by GATHER: `page_sizes.py:far_hollow_height`, `page_sizes.py:file_document`, `page_sizes.py:size_of`
-- `page_size` read only OFF by default: `adjudicators/notehead_precision.py:_page_head_size`
+- `page_size` read only OFF by default: `adjudicators/notehead_precision.py:_hollow_ring_kept`
 - `page_size` belongs to: `--mark notehead`
 
 ### `page_span` (Q.PAGE_SPAN) -- LIVE

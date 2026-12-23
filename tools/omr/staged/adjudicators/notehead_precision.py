@@ -3254,18 +3254,6 @@ def closed_ring_of_its_own(kind: Optional[str], hole_share: Optional[float], box
             "holds_the_letters_body": body, "kept": bool(of_head >= HOLLOW_RING_HOLE_OF_PAGE_HEAD and not body)}
 
 
-def _page_head_size(ev: Evidence, kind: str) -> Tuple[Optional[Tuple[float, float]], str]:
-    """THIS page's own head of `kind` (`Q.PAGE_SIZE`, ROADMAP 2.616): (width_sp, height_sp) medians, page first, then the document's
-    pool; (None, "cannot_tell") where neither is filed (an abstention files no observation)."""
-    for sub, src in ((R.page(int(ev.subject.page)), "page"), (R.DOCUMENT, "document")):
-        for r in ev.rows(Q.PAGE_SIZE, subject=sub):
-            d = r.detail or {}
-            w, h = d.get("width_sp") or {}, d.get("height_sp") or {}
-            if r.value == kind and w.get("median") and h.get("median"):
-                return (float(w["median"]), float(h["median"])), src
-    return None, "cannot_tell"
-
-
 def _hollow_ring_kept(ev: Evidence, box_row, share: float, sp: Optional[float]) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.626 for one head the stroke cut would refuse: the closed-ring reading (`closed_ring_of_its_own`) from the filed rows,
     with where the page size came from; None where it cannot tell."""
@@ -3276,7 +3264,18 @@ def _hollow_ring_kept(ev: Evidence, box_row, share: float, sp: Optional[float]) 
         return None
     ink_rows = ev.rows(Q.NOTEHEAD_INK)
     iw = ((ink_rows[-1].detail or {}).get("interior_white") or {}) if ink_rows else {}
-    size, src = _page_head_size(ev, kind)
+    # THIS page's own head of `kind` (`Q.PAGE_SIZE`, ROADMAP 2.616): width x height medians, page first, then the document's pool; neither
+    # filed (an abstention files no observation) = cannot tell. Read here, not in a helper of its own: `staged.inventory` follows a
+    # decision's helpers three deep.
+    size, src = None, "cannot_tell"
+    for sub, where in ((R.page(int(ev.subject.page)), "page"), (R.DOCUMENT, "document")):
+        for r in ev.rows(Q.PAGE_SIZE, subject=sub):
+            pd = r.detail or {}
+            w, h = pd.get("width_sp") or {}, pd.get("height_sp") or {}
+            if size is None and r.value == kind and w.get("median") and h.get("median"):
+                size, src = (float(w["median"]), float(h["median"])), where
+        if size is not None:
+            break
     got = closed_ring_of_its_own(kind, iw.get("hole_share"), (box_row.detail or {}).get("bbox_page_px"), float(sp),
                                  share, size)
     if got is not None:
