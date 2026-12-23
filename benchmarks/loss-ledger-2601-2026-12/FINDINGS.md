@@ -2002,3 +2002,34 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   note" by the nearest head's ink across both staves; underneath both, each dot is decided once per STRIP, not once per printed
   dot. Size by the checker: of Litolff's 24 extras, knobs 8 + full stops 3 + this 2; Brahms 4 extras + 1 unwritten.
 
+## Probe BQ (2026-12-23 15:25; Opus, read-only, thirty-nine minutes; Sean: "Open the 2 lanes and start the 3 probes"; STAGED; the causes C08a/C08b of the 12-23 recount; his bar truth against the 12-22 page reads re-adjudicated; dry run by two monkeypatches, `probe-BQ/` in the manager's scratchpad (`dry.py`, `an2.py`, `diff.py`); no sheet, no branch; nothing checked by the manager): LANE, SIZE 14 (Litolff; Brahms 0) -- THE RESTING PLAYER'S WHOLE REST IS ALREADY READ RIGHT FROM ITS INK; TWO WIRING FAULTS THROW THE READING AWAY
+- CAUSE (the probe's): on a staff two players share, the resting player's whole rest hangs from a line other than the usual one.
+  His line-and-side rule (2.531; 2026-12-15 "If it's below a line, then it's a whole") measures "hangs" on every one. Then:
+  (a) ADJUDICATE -- the page-box rest claim (2.269) records its owner as `whole_rest` but sets no `family`; `rhythm._page_ink`
+  falls back to the claim's stroke list, the family reads as text like "[2332]", `_rest_by_line_and_side` sees no "rest" in it,
+  takes the ink for another mark's and abstains: `rest_stands_where_no_rest_hangs`, 10 of its 11 rows. (b) EXPORT -- a decided
+  whole rest among notes gets its own voice only through `_own_voice_from_written_events` (2.257), which needs the notes to fill
+  the bar, a chord, and no stem down; Litolff flutes are stemmed down and any other slip in the bar fails it, so the rest stays
+  in the notes' line at its BOX's x and holds four beats: "written at a later beat". PROCESS LESSON: two readers named the owner
+  differently (`owner` against `family`) and the fallback turned "not filed" into "another mark's"; no control ever had a real
+  rest whose own claim was present.
+- 2.600 (ON) reads only blocks with no rest box; every one of these has a `restWhole` box, so none went through it. At Flute
+  167 its search read the same block a second time and the own-voice rule, seeing two rests, refused both.
+- BOTH WAYS, from his truth (every shared-staff bar written `notes || R`): Litolff pp 1,2,3,5,7,8,9 -- 105 bars, right 87, lost
+  18 (5 written in the notes' line, 13 never written); Brahms pp 1,4 -- 8 bars, right 8, lost 0 (Horn 8, the one Brahms C08b row,
+  is not this: quarter rests in both voices).
+- THE RULE IS HIS: a whole rest hanging below a line in a bar where the other player plays is that player's whole bar -- from
+  beat 1, in its own voice, sized to the meter. "A whole rest means the BAR whatever the meter"; the 12-15 rectangle ruling;
+  2026-12-18 on Oboe 167 "Yes whole rest". NEVER written into the playing player's line; never a rest from ink a head, word or
+  dynamic owns; one printed block seen twice is one rest (2026-11-17). No question arose.
+- INK OR BOX: whole against half from ink; where the rest stands in time from its BOX (its x among the notes) -- the lane makes
+  that the bar, by the rule.
+- DRY RUN (the claim's owner taken as its family, for rest owners; the own-voice step without its chord, stem-down and
+  fills-the-bar conditions; one rest where the box and 2.600 read the same block): Litolff reads 14 of 18, 14 bars lost -> right,
+  no other bar changed, 0 right -> wrong, 0 invented; Brahms 0 bars changed. Hanging (by hand): about 14 of the 28 (Oboe 268's
+  13 slid notes back on their beats).
+- LEFT, to the ledger: Flute 160 (boxed as a quarter rest); Flute 284 (the ink claimed by a real dynamic); Clarinet 277 (decided,
+  not written, not traced); Clarinet 163 (an eighth rest at the bar's start never read -- the first cause there, 12 of the 28
+  hanging marks). NOT VERIFIED: the ledger not re-run on the dry-run files; other owners also fall back to the stroke list (not
+  measured); Oboe 268's bar holds 9 quarters in 2/4 in his carried truth; no third publisher.
+
