@@ -1795,3 +1795,27 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: the on-the-lines reading of what the lost share (a look at crops); four Flute rows not in the dry run; nothing
   shown to Sean.
 
+## Probe BM (2026-12-23 14:50; Opus, read-only, ten minutes; Sean: "Yes, start the four probes"; STAGED; the cause "a notehead placed a line or space off" of the 12-23 recount; the probe's own matching of written far heads to his notes and its dry run outside the pipeline; nothing checked by the manager; scripts in `probe-BM/` in the manager's scratchpad): NOT YET -- THE LARGEST SITUATION IS A HEAD BEYOND THE STAFF WRITTEN ONE PLACE OFF, AND THE DRY RUN CHANGES MORE RIGHT HEADS THAN IT READS LOST ONES
+- CAUSE (the probe's): 43 of the 60 Litolff rows are heads BEYOND the staff one place off (26 hollow, 17 black); Brahms has 1.
+  For these the place comes from the ledger count where it decides (`ledger_grid.find_note_line`, whose "on the line or in the
+  space beyond" test uses the BOX's edge), else from the box's centre on the staff spacing continued outward
+  (`position_and_clef_ledger_unread`). 2.593 reads a head's place from its ink only INSIDE the staff. Of 37 lost far heads
+  traced, the box centre already stands at his place in 19 (the ledger count moved it off) and at ours in about 16 (the box is
+  off and nothing reads the ink). PROCESS LESSON: this is the FOURTH probe to stop at the same step (AA, AC, AT, BM) -- finding
+  the head's own ink and its own ledger lines at the head; no placing rule goes to a dry run again until that finder is shown
+  to work on the RIGHT heads first. (The manager proposed this cause without naming AA, AC and AT: a prior-work miss.)
+- BOTH WAYS: Litolff 48 one place off, 6 other, 914 right (134 left out of the dry run); Brahms 1, 1 other, about 297 right --
+  the second publisher cannot test it. No likeness found that the lost have and the right lack (not hollow against black; not
+  "a ledger line missed": 23 of 37 lost, about 406 of 750 right).
+- THE RULE IS HIS ALREADY (page-facts 2026-10-27, "ledger lines are the ONLY far-head position witness"; a ledger line through
+  a head with stubs on both sides means the head is ON it; a head outside the staff touches the outer line, touches a ledger
+  line, or has one through it). Today's reader breaks it where the box edge or box centre answers.
+- DRY RUN (lines re-measured at each head, sizes from the page's ink; the band shares chosen by the probe): Litolff reads 9 of
+  37 lost at his place, writes 5 at ours, does not read 23, CHANGES 44 right and does not read 416 of about 780; Brahms reads 0
+  of 1 and changes 16 of 297. A variant by the head's extent is worse (124 and 34 right changed). FAILS: two heads a third
+  apart touching one ledger line from either side read as "on" it; a slur or neighbour touching the head lengthens its ink;
+  the stubs beside a head are short on Litolff and are not found (Study AC's finding holds at full size).
+- LEFT: 17 Litolff rows -- 9 hollow and 5 black INSIDE the staff, 3 far heads two or more places off.
+- NOT VERIFIED: nothing on the print; the probe's right counts carry chord-matching noise (255 "right" heads whose box sits at
+  neither place); no sheet, no branch.
+
