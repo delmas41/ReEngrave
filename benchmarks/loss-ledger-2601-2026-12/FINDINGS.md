@@ -1653,3 +1653,37 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   ink, find why the five-plate dry run did not show them, add the `read_box` header path to the dry run; then the whole clef
   test set with the switch on, and only then the landing.
 
+## 2.624, round 6 (2026-12-23 13:50; Opus lane agent, two and a half hours; STAGED GATHER page-wide clef reader; the lane's numbers except where marked; branch `origin/lane-2.624-r6` head f4f576fa6, merges clean with main; files `l2624/r6/` in the manager's scratchpad): THE SEVEN SORTED -- ONE REAL CLEF LOST (FIXED FROM INK), SIX TESTS OF THE OLD MECHANISM; THE WHOLE SUITE PASSES WITH THE RULE ON AND OFF; THE LANDING WAITS ONLY ON PAGE READS OF THE FINAL CODE
+- CAUSE (the lane's): round 5 measured the clef on two silent assumptions -- that every stroke stays joined to the uprights once
+  the staff lines are cut, and that the dip may be measured over every row, blank paper included. On Simrock's Dvorak 9 p4 staff
+  12 (the `alto_refused_st12` fixture; NOT Brahms, as the landing report had it) the upper bowl meets the clef only through the
+  top line; with the line cut the bowl fell away and the shape measured too small. On 2.554's drawing of two blocks there is no
+  dip at all, and round 5 read the paper between as one. PROCESS LESSON: the five-plate dry run replayed only the header-window
+  scan; the detector-box path (`read_box`) carries 179 of the header C clefs on those plates and was never measured; the seven
+  old tests were the cheapest real-case check we had and ran only after the lane called itself clean.
+- THE SEVEN: (1) 2.488 `alto_refused_st12` -- a real clef lost, now alto on all three paths (reach 0.80 -> 1.68). (2) 2.554's real
+  Mozart altos, (4) r11's "never a thick bar as thin as a barline", (5-7) r11's three controls -- tests of the OLD mechanism: each
+  is pinned to the shape switch off and gains an assertion that with it ON the same real pixels read the fixture's recorded clef
+  (alto; alto; alto, alto, tenor). (3) 2.554's "never a C clef from one upright" -- a never on a DRAWING; Sean's 12-22 words allow
+  one upright, and what the drawing lacks is the dip: refused with the switch on by a new never (two blocks with paper at the
+  middle). No disagreement between the old never and his words; no question for Sean. The manager read the three test diffs:
+  nothing weakened.
+- THREE RULES ADDED, all from the clef's own ink: a bowl that meets the clef only through a staff line is the clef's (never
+  across paper, never further along the line than its thickness, never a chain of joins; joined gaps 0-3 px, nearest unjoined
+  6 px against 5); the dip is measured on the shape's own ink, never on paper between two blocks (rise cut 0.3 unmoved, lowest
+  real 0.325, refused by rise alone 0); never join a staff line's own ragged edge (Breitkopf p22 s1 staff 3, found on the rerun).
+- LINE STARTS BY PATH, five plates, 1,629 in all: box C or scan+box C 111, scan C 33, header ink 40; the rest G and F boxes.
+- DRY RUN, final code, `read_box` now replayed: switch off 0 differences from main on every path; switch on, round 5 -> round 6,
+  0 changes on every path; every round-4/5 gain kept; `read_box` off -> on gains 12 (Novello 1, Litolff 4, Brahms 1, Mozart 5,
+  Tchaikovsky 1), loses 0.
+- TESTS on f4f576fa6: whole clef set 1,066 passed with the switch on (THE MANAGER'S OWN RUN) and unset; fast tier 14,577 passed,
+  0 failed, twice -- switch ON and unset (the lane's logs `ft.on.txt`, `ft.unset.txt`, read by the manager); check 244;
+  data-flow current. The one test the landing flips: `test_switch_is_an_allow_list`.
+- PAGE READS: round-5 code, switch on, the manager's: Brahms pp 0, 1, 4 and full-size pp 0, 7, 8 BYTE-IDENTICAL to round 4's ON
+  files (`l2624/r5mgr/status.txt`). Round-6 code: Novello pp 4, 5 ON equals round 5's ON file apart from row numbers (clefs
+  changed 0, notes 0, red 22, not written 136, blue 100 -- the manager's diff and the lane's `m6.py`). STILL RUNNING AT FILING:
+  Simrock pp 0, 4 off and on (the lane's), Brahms pp 0, 1, 4 and full-size pp 0, 2, 5, 9 on round-6 code (the manager's,
+  `l2624/r6mgr/status.txt`).
+- NOT VERIFIED: any plate outside the five plus Simrock. Seen and left for the ledger: on full-size Litolff the upright finder
+  takes the B's inner balls as a second upright (4/0/7, 14/1/9); it reads right from the wrong ink.
+
