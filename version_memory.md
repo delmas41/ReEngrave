@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-22 -- ROADMAP 2.621 LANDED (lane-2.621, d90007714; merge c5d89db84): an arc seen and not joined is drawn blue, default ON
+
+- STAGED EXPORT: an arc line the page reader traced that is in no arc of our file is drawn once as a blue dashed slur, words "arc: ends not joined"; tie or slur left open, never a tie, no note changed. `OMR_ARC_SEEN_NOT_JOINED_DRAWN` default ON (deny-list: 0/empty/false/no/off). `bar_truth` scores such a curve "seen", never right, never an extra. 57 curves on the nine truth pages. Fast tier 14503 passed / 0 failed; check TOTAL 244. Generated docs (data-flow, ink-rules, rule page) regenerated.
+
 ## 2026-12-22 -- ROADMAP 2.622 LANDED (lane-2.622, 4779ada32; merge 50c7db4ac): a sign goes with its note, default ON
 
 STAGED ADJUDICATE (`ownership.adjudicate_accidental_owner`), switch `OMR_SIGN_GOES_WITH_ITS_NOTE` deny-list, unset = ON (0, empty, false, no, off disable). A sign whose own staff was lost on nearness alone now goes with the note it stands before, read from the ink (the strokes each mark owns, a ledger-line note's place by its ledger lines), never with the staff whose box lies nearer; where a note of each staff stands at the sign it abstains as before. Brahms p4: ten pitches, five ties and four slurs right, nothing right -> wrong; full-size Litolff unchanged. Fast tier 14480 passed / 0 failed; check TOTAL 244.

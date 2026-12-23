@@ -1,6 +1,6 @@
 """ROADMAP 2.621 -- AN ARC WE SEE IS DRAWN EVEN WHERE WE CANNOT JOIN IT TO ITS NOTES: one blue curve, its kind left open. PATH: STAGED, EXPORT only.
 PURE helpers (numpy only, no pipeline import); the one caller is `export._draw_seen_not_joined`, run by `export._pair_arcs` after every part's arcs are
-paired. Switch `OMR_ARC_SEEN_NOT_JOINED_DRAWN`, default OFF (allow-list: only 1/true/yes/on enables); unset, the file is byte for byte what it was.
+paired. Switch `OMR_ARC_SEEN_NOT_JOINED_DRAWN`, default ON (deny-list: 0/empty/false/no/off turns it off; Sean 2026-12-22, "Yes turn it on"); set to 0, the file is byte for byte what it was before 2.621.
 
 THE CAUSE (ROADMAP 2.620 / 2.621 round 1, `benchmarks/loss-ledger-2601-2026-12/FINDINGS.md`): an arc line the page reader traced, but the binder could not
 join to its two notes (an end refused, an end on a note not written, a kind the writer refused), leaves NOTHING in the file -- at most red words on one note.
@@ -86,8 +86,8 @@ COUNT_PREFIX = "seen_line_not_drawn:"
 
 
 def enabled() -> bool:
-    """`OMR_ARC_SEEN_NOT_JOINED_DRAWN` (ROADMAP 2.621), default OFF: only 1/true/yes/on enables (Sean wants a page seen before it goes on)."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_ARC_SEEN_NOT_JOINED_DRAWN` (ROADMAP 2.621), default ON: 0/empty/false/no/off disables (deny-list)."""
+    return os.environ.get(ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 # ───────────────────────────── the record's ink, read once ─────────────────────────────

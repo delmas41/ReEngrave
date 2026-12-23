@@ -1,5 +1,5 @@
 """ROADMAP 2.621 (STAGED, EXPORT): an arc line the page reader traced, whose ink ends up in no arc of our file, is drawn once as a BLUE dashed
-curve with its kind left open (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`, default OFF).
+curve with its kind left open (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`, default ON).
 
 Every control is a REAL line of Brahms p1 (`imslp317803`, the saved 2.620 record `l2620/logd/br014.base.result.pkl`), cut to its own ink, the
 written notes near it (their claimed head and stem ink), the word and hairpin claims on its page and the file's own curves by notes
@@ -130,11 +130,11 @@ class TheWords(unittest.TestCase):
 
 
 class TheSwitch(unittest.TestCase):
-    def test_off_unless_set(self):
+    def test_on_unless_denied(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop(S.ENV, None)
-            self.assertFalse(S.enabled())
-        for v, want in (("1", True), ("on", True), ("0", False), ("", False), ("no", False)):
+            self.assertTrue(S.enabled())
+        for v, want in (("1", True), ("on", True), ("0", False), ("", False), ("false", False), ("no", False), ("off", False)):
             with mock.patch.dict(os.environ, {S.ENV: v}):
                 self.assertEqual(S.enabled(), want, v)
 

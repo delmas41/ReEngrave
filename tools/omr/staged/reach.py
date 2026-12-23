@@ -499,7 +499,7 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.608: pure helpers and the switch (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default ON (landed 2026-12-22)) for an arc end the page binder leaves open -- the tip and
     # its ink for `page_arcs.gather_page_arcs`, the rule for `page_arc_bind.closest_binder`; files no row of its own.
     "arc_open_end.py",
-    # ROADMAP 2.621: pure helpers and the switch (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`, default OFF) for the exporter's arc line seen and not joined -- drawn
+    # ROADMAP 2.621: pure helpers and the switch (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`, default ON) for the exporter's arc line seen and not joined -- drawn
     # once as a blue dashed curve with its kind open (`export._draw_seen_not_joined`); files no row of its own.
     "arc_seen_not_joined.py",
     # ROADMAP 2.594: pure helpers and the switches (`OMR_NOT_DROPPED_*`, default ON since 2026-12-17) for the exporter's 'nothing we had in hand is dropped without a trace'; files no row.

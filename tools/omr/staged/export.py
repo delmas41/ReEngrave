@@ -65,7 +65,7 @@ from . import adjudicate as A
 from . import arc_claim as _arc_claim
 from . import page_arc_bind as _page_arc_bind
 from . import head_place_ink as _hpi_words
-from . import arc_seen_not_joined as _arc_seen     # ROADMAP 2.621 (OFF): an arc we see is drawn blue where we cannot join it
+from . import arc_seen_not_joined as _arc_seen     # ROADMAP 2.621 (ON): an arc we see is drawn blue where we cannot join it
 from . import not_dropped as _not_dropped        # ROADMAP 2.594: the switches (default ON since 2026-12-17) of 'nothing we had in hand is dropped without a trace'
 # ⚠️ Imported as a bare module name, not through the dotted module path:
 # `wiring.details` matches a detail key by bare substring, and a dot followed
@@ -5843,7 +5843,7 @@ def _draw_seen_not_joined(rec: Record, parts: Sequence[Sequence[StaffRun]], pa_p
                           slur_spans: Dict[int, List[Tuple[int, Any, Any]]], voice_maps: Dict[int, Dict[int, int]],
                           open_runs: Sequence[Dict[str, Any]], dropped: Dict[str, int], counters: Dict[str, int],
                           tie_report: Optional[Dict[str, Any]] = None) -> None:
-    """ROADMAP 2.621 (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`, default OFF; the rule and its nevers are `arc_seen_not_joined`'s). STAGED EXPORT, after every part's
+    """ROADMAP 2.621 (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`, default ON; the rule and its nevers are `arc_seen_not_joined`'s). STAGED EXPORT, after every part's
     arcs: each traced page-arc line the file draws in no arc is drawn ONCE as a blue dashed slur (`seen_slur_numbers`, written by `_dashed_seen_slurs`; the
     LilyPond twin in `lilypond._lily_event_marked`) with blue words on its first note (`seen_arc_words`, `_seen_arc_word_xml`), its kind open. Only
     `slur_states` and these marks are added to the two notes: no note, voice, chord, length or accidental is touched, and nothing here is read by
@@ -6247,7 +6247,7 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
         if merged > n_spans:
             dropped["arc_binds_fewer_than_two_notes"] += merged - n_spans
     if pa_plan is not None and _arc_seen.enabled():
-        # ROADMAP 2.621 (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`, default OFF): a traced arc line whose ink is in no arc of the file is drawn once, blue, its kind
+        # ROADMAP 2.621 (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`, default ON): a traced arc line whose ink is in no arc of the file is drawn once, blue, its kind
         # open -- AFTER every part's arcs, so the file's own curves are known (the guard by notes) and no note, voice or chord is touched
         _draw_seen_not_joined(rec, parts, pa_plan, seen_slur_spans, seen_voice_maps, open_runs, dropped, counters, tie_report)
     if across_edges:
