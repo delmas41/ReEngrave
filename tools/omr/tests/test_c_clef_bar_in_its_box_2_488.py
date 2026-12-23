@@ -37,8 +37,10 @@ def _read(name, cls=None, header=True):
 
 def test_the_alto_clef_with_a_faint_thin_bar_reads_alto(monkeypatch):
     monkeypatch.setenv(CP.ENV_C_BAR_IN_BOX, "1")
-    got = _read("alto_refused_st12")
-    assert got["passed"] and got["family"] == "C" and got["kind"] == "alto", got
+    for shape in ("0", "1"):                                  # 2.624: read alto with the shape switch off AND on (round 6)
+        monkeypatch.setenv(CP.ENV_C_SHAPE, shape)
+        got = _read("alto_refused_st12")
+        assert got["passed"] and got["family"] == "C" and got["kind"] == "alto", (shape, got)
 
 
 def test_control_flag_off_refuses_it_and_the_by_ink_reader_reads_bass(monkeypatch):
@@ -46,6 +48,7 @@ def test_control_flag_off_refuses_it_and_the_by_ink_reader_reads_bass(monkeypatc
     monkeypatch.setenv(CP.ENV_C_BAR_IN_BOX, "0")
     monkeypatch.setenv(CP.ENV_F_NEVER_ON_C_UPRIGHTS, "0")      # 2.539 now ON refuses the bass misreading this control reproduces
     monkeypatch.setenv(CP.ENV_C_BY_INK, "0")                  # 2.554 now ON would read the clef from its own ink; this control is the old reading
+    monkeypatch.setenv(CP.ENV_C_SHAPE, "0")                   # 2.624 ON reads it by its shape (test_c_clef_by_its_shape_2624); this control is 2.488's
     got = _read("alto_refused_st12")
     assert not got["passed"] and got["why"] == "c_no_bar_and_bowls", got
     ink, m = _case("alto_refused_st12")

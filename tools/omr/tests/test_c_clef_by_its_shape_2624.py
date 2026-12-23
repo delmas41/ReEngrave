@@ -34,10 +34,8 @@ CASES = _cases()
 
 
 def _switch(on, monkeypatch):
-    if on:
-        monkeypatch.setenv(CP.ENV_C_SHAPE, "1")
-    else:
-        monkeypatch.delenv(CP.ENV_C_SHAPE, raising=False)
+    # round 6: OFF is pinned to "0", never left to the default -- the tests hold whatever the default is
+    monkeypatch.setenv(CP.ENV_C_SHAPE, "1" if on else "0")
 
 
 def _lines(name):
@@ -138,6 +136,7 @@ def test_the_fence_holds_where_the_unfenced_rule_was_wrong(monkeypatch):
 
 
 def test_switch_is_an_allow_list(monkeypatch):
+    """THE DEFAULT (OFF while the lane is built OFF): the one test the landing flips when the switch goes ON."""
     monkeypatch.delenv(CP.ENV_C_SHAPE, raising=False)
     assert not CP.c_shape_enabled()
     for v in ("0", "off", "", "no"):
@@ -232,3 +231,101 @@ def test_a_c_clefs_uprights_stand_the_staffs_height(monkeypatch):
     monkeypatch.setattr(CP, "C_SHAPE_UPRIGHT_MAX_RUN_SPACES", 99.0)
     head, bars, _ = _read("nov_treble_spine_p5_s3", True, monkeypatch)
     assert head.get("passed") and head.get("family") == "C" and bars, (head, bars)
+
+
+# ---- round 6: the earlier lanes' real clefs and nevers, with the switch ON (the landing was held on seven of them) ----
+import pathlib
+
+_TESTS = pathlib.Path(__file__).parent
+
+
+def _simrock_alto():
+    """2.488's real Simrock (Dvorak 9, 1894) p4 s0 staff 12 alto clef at a line's start, its thin bar broken into flecks, with its C-clef
+    detector box and lines (`data_c_clef_bar_in_its_box_2_488.npz`; who says it is an alto clef: the print, 2.488's look)."""
+    z = np.load(_TESTS / "data_c_clef_bar_in_its_box_2_488.npz")
+    m = json.loads(str(z["meta"]))["alto_refused_st12"]
+    ink = np.unpackbits(z["alto_refused_st12"])[: m["shape"][0] * m["shape"][1]].reshape(m["shape"]).astype(bool)
+    ll = CP.local_lines(ink, m["lines"], m["sp"], m["box"][0])
+    return ink, ll, m["sp"], m
+
+
+def _simrock_reads(monkeypatch):
+    monkeypatch.setenv(CP.ENV_C_SHAPE, "1")
+    ink, ll, sp, m = _simrock_alto()
+    b = m["box"]
+    box = CP.read_box(m["cls"], b, ink, ll, sp, header=True)
+    scan = [CP.name_c_bar(c, ll)[0] for c in CP.c_bars(ink, ll, sp, b[0] - 0.5 * sp, b[2], c_box=b, line_start=True) if c["passed"]]
+    head = CP.read_header_ink(ink, [b[0] - 0.3 * sp, ll[0] - 2.5 * sp, b[2] + 0.3 * sp, ll[4] + 2.5 * sp], ll, sp)
+    return box, scan, head
+
+
+def test_a_bowl_meeting_the_clef_only_on_a_staff_line_is_the_clefs_simrock_alto_reads_alto(monkeypatch):
+    """The upper bowl's arc meets the rest of the clef only on the top line and across the middle line; each line is cut where it runs by
+    itself, so round 5 measured the upper part by its ball alone (reach 0.8 space, rise 0.24) and refused the clef near its cut -- through
+    its detector box, the header scan and the by-ink reader alike, an alto clef 2.488 reads lost. Joined through the lines it reads alto."""
+    box, scan, head = _simrock_reads(monkeypatch)
+    assert box["passed"] and (box["family"], box["kind"]) == ("C", "alto"), box
+    assert scan == ["alto"]
+    assert head["passed"] and (head["family"], head["kind"]) == ("C", "alto"), head
+
+
+def test_control_without_the_join_along_the_line_the_simrock_alto_is_lost(monkeypatch):
+    """The control can fail: round 5's measure (no piece joined through a staff line) refuses the same pixels on every line-start path."""
+    monkeypatch.setattr(CP, "c_shape_joined_along_lines", lambda lab, ids, win0, lines_win, th: (ids, []))
+    box, scan, head = _simrock_reads(monkeypatch)
+    assert not box["passed"] and box["why"] == "c_no_bar_and_bowls"
+    assert scan == []
+    assert not head["passed"]
+
+
+def test_the_join_never_crosses_paper(monkeypatch):
+    """Never across paper: the Simrock window with one column of the top line's ink between the ball and the arc blanked -- the stretch
+    along the line is no longer line ink in every column -- joins nothing along that line."""
+    lab = np.zeros((20, 30), dtype=int)
+    lab[2:6, 2:8] = 1                          # the clef's own piece, touching the line (rows 6-8) from above
+    lab[2:6, 11:16] = 2                        # a second piece touching it 3 px further along
+    win0 = np.zeros((20, 30), dtype=bool)
+    win0[6:9, :] = True                        # the line
+    win0[lab > 0] = True
+    ids, joins = CP.c_shape_joined_along_lines(lab, np.array([1]), win0, [7.0], 3.0)
+    assert 2 in ids.tolist() and joins == [3]
+    win0[6:9, 9] = False                       # paper in the line between them
+    ids, joins = CP.c_shape_joined_along_lines(lab, np.array([1]), win0, [7.0], 3.0)
+    assert ids.tolist() == [1] and joins == []
+    win0[6:9, 9] = True
+    lab[2:6, 11:16] = 0
+    lab[2:6, 14:19] = 2                        # 6 px along the line: further than the line is thick (3 + 1)
+    win0[:] = False; win0[6:9, :] = True; win0[lab > 0] = True
+    ids, _ = CP.c_shape_joined_along_lines(lab, np.array([1]), win0, [7.0], 3.0)
+    assert ids.tolist() == [1]
+
+
+def _drawn_one_upright():
+    """2.554's drawn never (`test_c_clef_by_its_ink_2554._alto(with_twin=False, bowls_x=62)`): one bar the staff's height and, beside
+    it, two solid rectangles above and below the middle line with paper between them -- a drawing, not real pixels."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("t2554", _TESTS / "test_c_clef_by_its_ink_2554.py")
+    t = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(t)
+    return t._alto(t._staff(), with_twin=False, bowls_x=62), t.LINES, t.SP
+
+
+def test_never_two_blocks_with_paper_at_the_middle_with_the_switch_on(monkeypatch):
+    """By Sean's words one upright may be a C clef's ("a vertical line or 2"); what 2.554's drawing lacks is the DIP: its right side
+    stands straight above and below, and at the middle there is only paper. The dip is the shape's own ink: no C clef."""
+    monkeypatch.setenv(CP.ENV_C_SHAPE, "1")
+    monkeypatch.setenv(CP.ENV_C_BY_INK, "1")
+    ink, L, sp = _drawn_one_upright()
+    cands = CP.c_bars(ink, L, sp, 30, 140, pinholed=True, line_start=True)
+    assert not any(c["passed"] for c in cands) and CP.C_SHAPE_NONE in {c["why"] for c in cands}
+    assert not CP.read_header_ink(ink, [30, 80, 140, 200], L, sp)["passed"]
+
+
+def test_control_with_paper_taken_for_the_dip_the_drawing_reads_alto(monkeypatch):
+    """The control can fail: round 5's dip (the nearest row, ink or paper) reads the drawing as an alto clef."""
+    monkeypatch.setenv(CP.ENV_C_SHAPE, "1")
+    monkeypatch.setenv(CP.ENV_C_BY_INK, "1")
+    monkeypatch.setattr(CP, "c_shape_dip_rows", lambda seg, inked: np.asarray(seg, dtype=float))
+    ink, L, sp = _drawn_one_upright()
+    got = CP.read_header_ink(ink, [30, 80, 140, 200], L, sp)
+    assert got["passed"] and got["kind"] == "alto"

@@ -770,7 +770,9 @@ def c_shape_enabled() -> bool:
     rule); never a shape on one side only (a flat against a bar), nor one that bulges at the centre (a notehead, a sharp); never a
     stroke that runs on past the clef's own height (a stem, a barline) counted as the shape; round 5: never the shape's own ink taken for an
     upright (an upright stands through the clef's middle; the K's arms where they meet leave it bare), never a stroke running a space past
-    the staff (a treble clef's spine) as an upright. CONVENTION: Sean's words above (2026-12-22,
+    the staff (a treble clef's spine) as an upright; round 6: never the shape's stroke lost where it meets a staff line (a piece joined to the
+    clef only through a line is the clef's, `c_shape_joined_along_lines`), never paper between two parts taken for the dip (two blocks with
+    paper at the middle have no dip, `c_shape_dip_rows`). CONVENTION: Sean's words above (2026-12-22,
     page-facts section 2); OURS: B and K are one mark, the dip names the line. STAGED GATHER."""
     return os.environ.get(ENV_C_SHAPE, "").strip().lower() in ("1", "true", "yes", "on")
 
@@ -935,6 +937,12 @@ def c_shape(ink: np.ndarray, cand: Dict[str, Any], lines: Sequence[float], sp: f
     lab, _ = ndi.label(win, structure=np.ones((3, 3), dtype=bool))
     ids = np.unique(lab[:, : min(win.shape[1], nu + int(round(C_SHAPE_GAP_SPACES * sp)) + 1)])
     ids = ids[ids > 0]
+    if ids.size:
+        # round 6: a stroke of the shape that runs into a staff line is cut with the line -- a piece joined to the clef's own ink only
+        # ALONG a line, across no more paper-free line than the line is thick, is still the clef's (`c_shape_joined_along_lines`)
+        ids, joins = c_shape_joined_along_lines(lab, ids, ink[ya:yb, ux0:xb], [L - ya for L in ll], th)
+        if joins:
+            out["joined_along_line_px"] = joins
     own = np.isin(lab, ids) if ids.size else np.zeros_like(win)
     own[:, :nu] = False
     has = own.any(axis=1)
@@ -945,6 +953,11 @@ def c_shape(ink: np.ndarray, cand: Dict[str, Any], lines: Sequence[float], sp: f
     if hi <= lo or not has.any():
         return out
     seg = R[lo:hi]
+    # round 6: THE DIP IS THE SHAPE'S OWN INK (`c_shape_dip_rows`) -- paper between two parts is never the dip
+    seg = c_shape_dip_rows(seg, has[lo:hi])
+    if not np.isfinite(seg).any():
+        out["dip_no_ink"] = True
+        return out
     dmin = float(seg.min())
     rows_min = np.flatnonzero(seg <= dmin + 0.05 * sp) + lo
     runs: List[List[int]] = [[int(rows_min[0])]]
@@ -970,6 +983,69 @@ def c_shape(ink: np.ndarray, cand: Dict[str, Any], lines: Sequence[float], sp: f
                reach_upper_spaces=round(U / sp, 3), reach_lower_spaces=round(L / sp, 3),
                waist_y=round(ya + (w0 + w1) / 2.0, 1), x_right=int(ux0 + cols.max() + 1) if cols.size else int(ux1))
     return out
+
+
+#: round 6: a piece of the shape joined to the clef's own ink only along a staff line is the clef's where the stretch of line between them,
+#: with no other ink, is no longer than the line is thick (`th`, measured at the clef) plus this many px of the scan's own ragged edge
+C_SHAPE_LINE_JOIN_SLACK_PX = 1
+
+
+def c_shape_dip_rows(seg: np.ndarray, inked: np.ndarray) -> np.ndarray:
+    """ROADMAP 2.624 round 6: THE DIP IS THE SHAPE'S OWN INK. Of the right-side profile over the dip band (`seg`, how far right of the
+    uprights the shape reaches in each row), the rows where the shape has ink (`inked`); a row with none is paper between two parts and is
+    never the dip (inf). Two blocks above and below the clef's middle with paper between them have no dip: their right side does not move
+    away from one, it stands straight (2.554's drawn never: one upright and two rectangles). Measures (ink)."""
+    return np.where(np.asarray(inked, dtype=bool), np.asarray(seg, dtype=float), np.inf)
+
+
+def c_shape_joined_along_lines(lab: np.ndarray, ids: np.ndarray, win0: np.ndarray, lines_win: Sequence[float], th: float) -> Tuple[np.ndarray, List[int]]:
+    """ROADMAP 2.624 round 6: A STROKE THAT MEETS A STAFF LINE IS CUT WITH IT. In the shape's window (`lab`: the pieces left once each
+    staff line was cut where it runs by itself; `win0`: the same window's ink before the cut), a piece that is not yet the clef's (`ids`)
+    joins it where, at one staff line, the clef's own ink and the piece both touch the line (in the line's rows or the row just past them)
+    -- across it in the same columns (the stroke crossed the line), or along it with a stretch of line between them that is line ink in
+    every column and no longer than the line is thick (`th` + `C_SHAPE_LINE_JOIN_SLACK_PX`): the line took the stroke with it (Simrock
+    Dvorak 9 p4: the upper bowl's arc meets the rest of the clef only on the top line and across the middle line). Never across paper (a
+    broken line, a gap between two marks), never further than a line's thickness along a line, never a chain: only a piece joined
+    straight to the ink that stands against the uprights (full-size Litolff p4: a chain along a thick line's ragged edge reached the key's
+    flat). Returns (ids, the paper-free line px between each join). Measures (ink)."""
+    H, Wd = lab.shape
+    own_ids = set(int(v) for v in ids)
+    lim = int(round(th)) + C_SHAPE_LINE_JOIN_SLACK_PX
+    bands = []
+    for L in lines_win:
+        r0, r1 = int(np.floor(L - 0.5 * th - 1)), int(np.ceil(L + 0.5 * th + 1))
+        core = [r for r in range(max(0, r0), min(H, r1 + 1))]
+        if not core:
+            continue
+        ext = [r for r in range(max(0, r0 - 1), min(H, r1 + 2))]
+        # the line's own ink in each column (any ink in its rows before the cut)
+        line_cols = win0[core, :].any(axis=0)
+        bands.append((ext, line_cols))
+    joins: List[int] = []
+    first = sorted(own_ids)                    # one step from the ink that stands against the uprights: never a chain along a line
+    for ext, line_cols in bands:
+        sub = lab[ext, :]
+        own_cols = np.flatnonzero(np.isin(sub, first).any(axis=0))
+        if own_cols.size == 0:
+            continue
+        for pid in np.unique(sub):
+            pid = int(pid)
+            if pid == 0 or pid in own_ids:
+                continue
+            pcols = np.flatnonzero((sub == pid).any(axis=0))
+            best = None
+            for c in pcols:
+                left = own_cols[own_cols < c]
+                right = own_cols[own_cols > c]
+                for o in ([int(left.max())] if left.size else []) + ([int(right.min())] if right.size else []):
+                    a, b = (o, int(c)) if o < c else (int(c), o)
+                    gap = b - a - 1
+                    if gap <= lim and bool(line_cols[a + 1:b].all()):
+                        best = gap if best is None else min(best, gap)
+            if best is not None:
+                own_ids.add(pid)
+                joins.append(int(best))
+    return np.asarray(sorted(own_ids), dtype=int), joins
 
 
 def c_shape_verdict(sh: Dict[str, Any]) -> Optional[str]:
