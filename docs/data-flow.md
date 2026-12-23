@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 160 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 388 flag predicates; 31 record calls this map cannot resolve.
+Today: 160 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 389 flag predicates; 31 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -1164,11 +1164,11 @@ Which edition and movement this is; scanned or engraved.
 ### `half_note_head_place` (Q.HALF_NOTE_HEAD_PLACE) -- LIVE
 
 - `half_note_head_place` decided by: ADJUDICATE `adjudicators/position.py:adjudicate_half_note_head_place`
-- `half_note_head_place` declared in `wants` (not a read): `adjudicate_arc_kind`, `adjudicate_page_arc_binding`
+- `half_note_head_place` declared in `wants` (not a read): `adjudicate_arc_kind`, `adjudicate_event`, `adjudicate_page_arc_binding`
 - `half_note_head_place` read by ADJUDICATE: `adjudicators/ownership.py:_head_step`
 - `half_note_head_place` read by EVALUATE: `consequences.py:restate_pitch`
 - `half_note_head_place` read by EXPORT: `export.py:_half_note_heads_decided`, `export.py:_half_note_heads_seen_again`
-- `half_note_head_place` read only OFF by default: `export.py:_pair_arcs`
+- `half_note_head_place` read only OFF by default: `adjudicators/ownership.py:_ink_second_mates.uid`, `adjudicators/rhythm.py:_join_ink_seconds`, `export.py:_ink_seconds_of`, `export.py:_pair_arcs`
 - `half_note_head_place` belongs to: `--mark notehead`
 
 ### `half_note_heads_along_stem` (Q.HALF_NOTE_HEADS_ALONG_STEM) -- LIVE
