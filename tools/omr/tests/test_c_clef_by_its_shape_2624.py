@@ -170,3 +170,50 @@ def test_one_clef_one_read(name, monkeypatch):
     for pin in (False, True):
         got = [c for c in CP.c_bars(ink, ll, sp, 0, ink.shape[1], pinholed=pin, line_start=True) if c.get("passed")]
         assert len(got) == 1, (name, pin, [(c["x0"], c.get("x_right")) for c in got])
+
+
+def test_one_clef_one_read_control_can_fail(monkeypatch):
+    """Round 5: the one-clef-one-read control above can fail -- without its rule (`c_one_clef_one_read` made to do nothing) the Novello
+    p5 alto files its one clef twice (the thin upright left of the thick bar and the bar each pass as the shape's upright)."""
+    _switch(True, monkeypatch)
+    ink, ll, sp, _ = _lines("nov_alto_lost_p5_s8")
+    monkeypatch.setattr(CP, "c_one_clef_one_read", lambda out: None)
+    got = [c for c in CP.c_bars(ink, ll, sp, 0, ink.shape[1], line_start=True) if c.get("passed")]
+    assert len(got) == 2, [(c["x0"], c.get("x_right")) for c in got]
+
+
+# Round 5 (Novello p5 system 0 staff 14, viola: an alto clef read today and REFUSED by round 4's shape rule, `c_shape_one_side_only`):
+# the gather's own calls, trapped in round 4 -- the header grid's lines and window, then the header ink pass's (crop px, origin x 250,
+# y 5244). The K's arms, where they meet beside the thick bar, filled their columns just over a twin's share and were taken as a second
+# upright RIGHT of the bar, so the shape's reach was measured from beyond them. AN UPRIGHT STANDS THROUGH THE CLEF'S MIDDLE; ink right
+# of the bar that leaves the middle bare beside the staff line is the shape springing away from its dip, never a second upright.
+_P5_14_CALLS = [
+    ([5394.1484375, 5423.9873046875, 5455.10498046875, 5484.94384765625, 5515.208984375], 271.0, 452.5, False),
+    ([5396.1484375, 5425.9873046875, 5457.10498046875, 5486.94384765625, 5517.208984375], 345.925, 523.775, False),
+    ([5396.1484375, 5425.9873046875, 5457.10498046875, 5486.94384765625, 5517.208984375], 345.925, 523.775, True),
+]
+
+
+@pytest.mark.parametrize("handed,xa,xb,pin", _P5_14_CALLS)
+def test_novello_k_alto_read_on_the_gathers_own_inputs(handed, xa, xb, pin, monkeypatch):
+    _switch(True, monkeypatch)
+    ink, _ = CASES["nov_alto_read_p5_s14"]
+    L = [v - 5244.0 for v in handed]
+    sp = 30.25                                    # the gather's own staff space at this staff
+    got = [c for c in CP.c_bars(ink, L, sp, int(xa - 250), int(xb - 250), pinholed=pin, line_start=True) if c.get("passed")]
+    assert len(got) == 1 and CP.name_c_bar(got[0], L)[0] == "alto", [(c["x0"], c.get("why"), c.get("c_shape")) for c in
+                                                                     CP.c_bars(ink, L, sp, int(xa - 250), int(xb - 250), pinholed=pin, line_start=True)]
+    assert got[0]["c_shape"]["twin_right"] is None and got[0]["c_shape"]["twin_left"] is not None   # the thin line LEFT is the twin
+    if not pin:
+        head = CP.read_header_ink(ink, [xa - 250, L[0] - 2.5 * sp, xb - 250, L[4] + 2.5 * sp], L, sp)
+        assert head["passed"] and head.get("plain") and head["family"] == "C" and head["kind"] == "alto", head
+
+
+def test_an_upright_stands_through_the_clefs_middle():
+    """The measure the rule reads, on the real ink: the K's arms where they meet (page columns 415-429) leave about a third of a space
+    bare at the middle beside the middle line; the thin upright left of the bar (363-374) leaves none."""
+    ink, _ = CASES["nov_alto_read_p5_s14"]
+    L = CP.lines_at_the_clef(ink, [v - 5244.0 for v in _P5_14_CALLS[0][0]], 30.25, list(range(80, 95)) + list(range(290, 310)))
+    arms = CP.c_twin_bare_at_middle(ink, 415 - 250, 429 - 250, 5390 - 5244, 5518 - 5244, L, 30.25, 8.0)
+    thin = CP.c_twin_bare_at_middle(ink, 363 - 250, 374 - 250, 5390 - 5244, 5518 - 5244, L, 30.25, 8.0)
+    assert arms > CP.C_SHAPE_TWIN_MID_SPACES and thin <= CP.C_SHAPE_TWIN_MID_SPACES, (arms, thin)
