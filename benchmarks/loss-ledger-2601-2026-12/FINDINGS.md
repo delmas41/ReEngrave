@@ -1901,3 +1901,30 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   open 4. WHAT WOULD HAVE TO EXIST FIRST: which chord note each arc end TOUCHES, read from the arc's own ink tip, and the count
   of right chord ties beside the lost.
 
+## Probe BS (2026-12-23 14:57; Opus, read-only, nineteen minutes; Sean: "Open the 2 lanes and start the 3 probes"; STAGED; the cause "staccato and accents written wrong" of the 12-23 recount; the probe's trace on re-adjudicated 12-22 page records and its dry run from the dot's own ink, `probe-BS/` in the manager's scratchpad; sheet on branch `origin/probe-BS` 82ff172f6, `out/print/probe-BS/`, NOT yet put to Sean; nothing checked by the manager): LANE, SMALL (11) -- A "STACCATO" THAT IS ONE PIECE WITH A LARGER MARK (the knob of an f or sf); THE LARGER GROUP, A REAL DOT BOUND TO THE WRONG NOTE (about 20), NEEDS ITS OWN PROBE
+- CAUSE (the probe's): `adjudicate_dot_role` (`rhythm.py`) decides "staccato" from where the BOX sits and nothing else: any
+  small-dot box centred over a head and at least 0.75 sp above or below it, with no limit on how far; the note is the head whose
+  box centre is nearest; the dot's ink owner is asked only when no head is found, and 2.243 chose never to overturn a decided
+  role. So the top knob of an f or sf under the staff becomes a staccato on the note above. `Q.AUG_DOT` pools both dot classes:
+  the recount's "13 written with no staccato box" are `augmentationDot` boxes turned into staccatos, written by
+  `export._place_dot_role_marks`. PROCESS LESSON: a ledger reason is a claim -- "written from no box of its kind" meant an
+  augmentation-dot box, and the Brahms accents' "no detector class" was wrong (`loss_ledger.py` has no family for accents).
+- BOTH WAYS (12-22 page records, seam rows set apart): Litolff 28 wrong staccatos -- one piece with a larger mark 10 (8 f/sf
+  knobs, 2 pieces of a tie or beam), specks 6, full stops of words 3 ("Vcl.", "cresc."), real dots on the WRONG NOTE 9; right
+  105. Brahms 12 wrong -- one piece with a larger mark 1, real dots on the wrong note 11; right 294. Lost, never boxed: Litolff 9,
+  Brahms 14 (a GATHER situation of its own).
+- THE RULE: a staccato is a small round dot standing on its own, just above or below its note; a dot that is one piece with
+  another mark is never a staccato. Sean's nearest ruling, 2026-10-09: "a dot can not fully or mostly overlap a flag but it can
+  touch it"; a staccato may touch a staff line (2026-11-26), so staff lines are removed before measuring. Extending the flag
+  ruling to letters is OURS and not put back to him; the sheet's question: "Is the mark inside the red box a staccato dot? If
+  not, what is it?"
+- DRY RUN from the dot's ink (staff lines and stems removed; the head still found by its box): Litolff removes 10 of 28 wrong,
+  changes 0 right, invents 0; Brahms removes 1 of 12, changes 1 "right" (p4 4/1/1/4, on the crop also an f knob, right only
+  because a chord counts once). TRIED AND DROPPED: a smallest dot size and a distance limit removed 17 on Litolff and changed 19
+  right on Brahms, whose dots are smaller -- a cut from one plate that does not travel.
+- ACCENTS are read and then dropped, not "never read": Brahms p4 holds 14 of his, the detector boxed 16 `articAccentAbove`; 5
+  right; 8 (Cello and Contrabass bars 59-62) abstained at `articulation_owner` with `no_notehead`; 1 (Violin 68) with
+  `stem_direction_unread`. One situation for a later probe.
+- LEFT: about 20 real dots bound to the wrong note (Litolff 9, Brahms 11) -- the note is chosen by nearest box centre; not
+  traced. NOT VERIFIED: bars where we wrote staccatos and his truth has none at all (Litolff 10, Brahms 16) were not judged.
+
