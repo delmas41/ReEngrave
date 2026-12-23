@@ -1876,3 +1876,28 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - LEFT: Flute 230. NOT VERIFIED: whether the hanging ties come right and the red clears; Brahms at ADJUDICATE; Litolff only --
   the second publisher has one case.
 
+## Probe BR (2026-12-23 afternoon; Opus, read-only, nine minutes; Sean: "Open the 2 lanes and start the 3 probes"; STAGED; the cause "a tie not joined" of the 12-23 recount; the probe's trace on the saved binder runs and the written file, dry run `probe-BR/dry.py` in the manager's scratchpad; nothing on the print; nothing checked by the manager): NOT YET -- THE CLEAN SITUATION READS 3 WITHOUT INVENTING; THE LARGER ONE, A TIE ON A CHORD OF TWO PLAYERS, STILL HAS NO RULE
+- CAUSE (the probe's): most ties lost with both notes right stand on a staff two players share: the tied note is in a two-note
+  chord and two ties sit side by side; the binder puts the arc on the chord's OTHER note, or reads the two notes' heights from
+  different sources and refuses "same". PROCESS LESSON: the 72 ledger rows are not 72 ties -- 16 are "seen arc" rows counting
+  the same tie twice and at least 3 are ties we wrote where he has none; and the ledger spells Eb6 where the file's note list
+  spells E-6: normalise before any dry run.
+- WHAT NONE OF 2.595 / 2.608 / 2.620 / Probe AN LOOKED AT: the binder's same-height test reads each end's note from a different
+  source than the one the file writes the pitch from (five lost ends: "geometry" or the half-note reader at one end, the
+  ink-place reader at the other; three: both ends from ledger lines, equal places, box centres over a quarter space apart).
+  Each end's note is chosen by BOX distance from the traced end; tie against slur by box centre or extent, not by the written
+  place.
+- THE CLEAN SITUATION, both ways (an arc joined at both ends, both notes written at one pitch, no written note between, not
+  written as a tie): Litolff 12 arcs -- 9 his ties lost (Flutes 44, Horns 53, 54, Horn 101, 103, Viola 251, Bassoon 254, Trumpet
+  297, 298), 2 his ties on notes we wrote a semitone off, 1 his slur on a note we guessed wrong; right in the same situation 324
+  (Litolff), 147 (Brahms); Brahms lost 0.
+- THE RULE IS HIS: 2026-10-09 "two notes of one pitch can only be a tie"; "of stacked arcs the nearer is the tie". OPEN BOUNDARY,
+  not asked: may a note whose pitch is our GUESS carry a blue tie?
+- DRY RUN: with no guard reads 9 of 9, changes 0 right, INVENTS 1 on each publisher; with both pitches plain and the stacked-arc
+  guard reads 3 (Flutes 44, Viola 251, Bassoon 254), invents 0. Only the guarded version passes, at size 3.
+- LEFT, the larger part: a tie put on the other note of a chord, about 13 Litolff and 2 Brahms rows, often plain (Flute 94, 251,
+  296, Bassoon 251, Flute 244, Horn 102, Horn 89, Timpani 251, Flute 288) -- the question 2.595 round 9 and 2.620 could not
+  settle; ties across a line break with two candidates 4 | 2; the other player's head counted as a note between 6; an end left
+  open 4. WHAT WOULD HAVE TO EXIST FIRST: which chord note each arc end TOUCHES, read from the arc's own ink tip, and the count
+  of right chord ties beside the lost.
+
