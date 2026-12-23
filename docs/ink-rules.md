@@ -6,7 +6,7 @@
 
 ## Summary
 
-1. **659 rule exits** are sorted (665 declared reasons on 66 decisions, less 69 positive exits and 66 stubs, plus 29 EVALUATE/INFER/post-pass rules and 100 guard modules): **194 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **181 OTHER** (D), **162 UNSURE** (U).
+1. **660 rule exits** are sorted (665 declared reasons on 66 decisions, less 69 positive exits and 66 stubs, plus 29 EVALUATE/INFER/post-pass rules and 101 guard modules): **195 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **181 OTHER** (D), **162 UNSURE** (U).
 2. **Fires** (Litolff / Brahms verdicts, all stages): CONVENTION 48,267 / 110,992; ERASURE 695 / 3,759; DOUBLE-COUNT 7,464 / 24,156; OTHER 51,123 / 127,450; UNSURE 5,275 / 20,547. A fire is a verdict, not a note lost: most OTHER fires are bookkeeping ("nothing to decide here").
 3. **The conventions the new path must carry** are the A rows below. The ones that fire most: an arc belongs to the staff whose heads it hugs (17,458), a chord is one onset (11,753), the ledger lines name the owner (11,452), voices follow the bar (11,023), augmentation right of the head, staccato above or below (10,012), a ledger line stands outside the staff (7,391), ledgers not read: abstain and count (6,924).
 4. **The workarounds that fire most** (B, C): the neighbour staff's padded crop boxed this note [C] (5,019), no ink left under a narrow box [B] (2,830), accidental box absorbed into its stronger twin [C] (1,404), same head boxed twice [C] (1,002), same rest boxed twice [C] (888), stem's beam level not read [B] (887).
@@ -419,6 +419,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `rest_flag.py` | U | NOT YET CLASSIFIED | - | open |
 | `rest_ink.py` | C | does a rest box's own ink run on into a notehead? (measure for the rest/head pair rule) | Sean 2026-10-16 (2.150b) | retires with 2.205 |
 | `second_hollow.py` | U | a SECOND detector at GATHER for hollow heads only | ROADMAP 2.114 | open: a second reading of the same ink |
+| `second_on_one_stem.py` | A | the two heads of a second found along one stem's ink, the higher on the right, sound together: one chord at one onset, the tie follows each head, on a wind staff the lower head is the lower voice; never two heads on the same side, never the higher on the left, never heads from two stems, never beyond the staff, never a black head (ROADMAP 2.625, OFF) | Sean 2026-10-26 (stem shares seconds which put note heads on both sides of the stem) + 2026-11-13 (higher on the right: Yes, always) + 2026-12-22 (a step apart: always opposite sides) + 2026-12-14 (winds: several notes are different voices) | kept |
 | `stacked_upper.py` | U | NOT YET CLASSIFIED | - | open |
 | `staff_family.py` | U | NOT YET CLASSIFIED | - | open |
 | `stem_end_heads.py` | A | a stem with no head is a note we have not seen: look at its end | Sean 2026-10-01 (2.179 "if there are stems then there are notes") | kept |
