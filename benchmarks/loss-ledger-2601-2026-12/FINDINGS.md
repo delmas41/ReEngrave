@@ -1633,3 +1633,23 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   head with a dot? The manager cannot tell from the crop.
 - NOT VERIFIED: any whole-movement effect; the check total; Brahms p11; Timpani 52; the tremolo-balance gap in E.
 
+## 2.624, the landing HELD (2026-12-23 10:15; a Sonnet landing agent stopped before the fast tier and pushed nothing; the manager re-ran the clef tests on 72a9d3cb4 with the switch on): NOT CLEAN -- SEVEN EXISTING CLEF TESTS FAIL WITH THE RULE ON, REAL BRAHMS AND MOZART CLEFS AMONG THEM
+- WHAT FAILED (`OMR_C_CLEF_READ_BY_ITS_SHAPE=1 pytest -m "not slow" -k clef tools/omr/tests`, lane head 72a9d3cb4: 1,050 passed,
+  7 failed): `test_c_clef_bar_in_its_box_2_488::test_the_alto_clef_with_a_faint_thin_bar_reads_alto` (a real Brahms alto,
+  through `read_box` in the header window: C family, kind unread, `c_no_bar_and_bowls`);
+  `test_c_clef_by_its_ink_2554::test_real_mozart_alto_clefs_with_a_ragged_bar_read_alto_by_the_convention` (real Mozart altos);
+  two NEVER tests -- `test_c_clef_by_its_ink_2554::test_never_a_c_clef_from_one_upright` and
+  `test_clef_c_pair_2_324_r11::test_never_a_thick_bar_as_thin_as_a_barline`; and three
+  `test_clef_c_pair_2_324_r11::test_control_main_before_r11_misreads_it[...]` (Brahms p3, p10 alto, p17 tenor). Not yet sorted
+  into a real mark lost, a never broken, or a test of the old mechanism only.
+- CAUSE, OURS, THE MANAGER'S FAULT IN PART: both rounds ran the fast tier with the switch UNSET, so no existing clef test ever
+  ran against the new rule; the five-plate dry run did not cover the header `read_box` path (named "not verified" in both
+  reports and passed over by the manager); and the manager called round 5 clean on the lane's own new tests. PROCESS LESSON
+  (to DECISIONS): a lane built OFF runs its symbol's WHOLE existing test set with its switch ON before it is called clean --
+  those tests are the judged real cases of earlier lanes.
+- STATE: nothing landed; main unchanged; the landing agent's worktree holds an uncommitted default flip (left alone). The
+  manager's confirmation read of Brahms pp 0, 1, 4 and full-size pp 0, 7, 8 on 72a9d3cb4 with the switch on is still running.
+- NEXT: round 6, a fresh agent on the round-5 branch: sort the seven, fix every real mark lost and every never broken from
+  ink, find why the five-plate dry run did not show them, add the `read_box` header path to the dry run; then the whole clef
+  test set with the switch on, and only then the landing.
+
