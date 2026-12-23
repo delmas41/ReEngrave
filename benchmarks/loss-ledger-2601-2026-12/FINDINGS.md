@@ -1653,3 +1653,120 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   ink, find why the five-plate dry run did not show them, add the `read_box` header path to the dry run; then the whole clef
   test set with the switch on, and only then the landing.
 
+## 2.624, round 6 (2026-12-23 13:50; Opus lane agent, two and a half hours; STAGED GATHER page-wide clef reader; the lane's numbers except where marked; branch `origin/lane-2.624-r6` head f4f576fa6, merges clean with main; files `l2624/r6/` in the manager's scratchpad): THE SEVEN SORTED -- ONE REAL CLEF LOST (FIXED FROM INK), SIX TESTS OF THE OLD MECHANISM; THE WHOLE SUITE PASSES WITH THE RULE ON AND OFF; THE LANDING WAITS ONLY ON PAGE READS OF THE FINAL CODE
+- CAUSE (the lane's): round 5 measured the clef on two silent assumptions -- that every stroke stays joined to the uprights once
+  the staff lines are cut, and that the dip may be measured over every row, blank paper included. On Simrock's Dvorak 9 p4 staff
+  12 (the `alto_refused_st12` fixture; NOT Brahms, as the landing report had it) the upper bowl meets the clef only through the
+  top line; with the line cut the bowl fell away and the shape measured too small. On 2.554's drawing of two blocks there is no
+  dip at all, and round 5 read the paper between as one. PROCESS LESSON: the five-plate dry run replayed only the header-window
+  scan; the detector-box path (`read_box`) carries 179 of the header C clefs on those plates and was never measured; the seven
+  old tests were the cheapest real-case check we had and ran only after the lane called itself clean.
+- THE SEVEN: (1) 2.488 `alto_refused_st12` -- a real clef lost, now alto on all three paths (reach 0.80 -> 1.68). (2) 2.554's real
+  Mozart altos, (4) r11's "never a thick bar as thin as a barline", (5-7) r11's three controls -- tests of the OLD mechanism: each
+  is pinned to the shape switch off and gains an assertion that with it ON the same real pixels read the fixture's recorded clef
+  (alto; alto; alto, alto, tenor). (3) 2.554's "never a C clef from one upright" -- a never on a DRAWING; Sean's 12-22 words allow
+  one upright, and what the drawing lacks is the dip: refused with the switch on by a new never (two blocks with paper at the
+  middle). No disagreement between the old never and his words; no question for Sean. The manager read the three test diffs:
+  nothing weakened.
+- THREE RULES ADDED, all from the clef's own ink: a bowl that meets the clef only through a staff line is the clef's (never
+  across paper, never further along the line than its thickness, never a chain of joins; joined gaps 0-3 px, nearest unjoined
+  6 px against 5); the dip is measured on the shape's own ink, never on paper between two blocks (rise cut 0.3 unmoved, lowest
+  real 0.325, refused by rise alone 0); never join a staff line's own ragged edge (Breitkopf p22 s1 staff 3, found on the rerun).
+- LINE STARTS BY PATH, five plates, 1,629 in all: box C or scan+box C 111, scan C 33, header ink 40; the rest G and F boxes.
+- DRY RUN, final code, `read_box` now replayed: switch off 0 differences from main on every path; switch on, round 5 -> round 6,
+  0 changes on every path; every round-4/5 gain kept; `read_box` off -> on gains 12 (Novello 1, Litolff 4, Brahms 1, Mozart 5,
+  Tchaikovsky 1), loses 0.
+- TESTS on f4f576fa6: whole clef set 1,066 passed with the switch on (THE MANAGER'S OWN RUN) and unset; fast tier 14,577 passed,
+  0 failed, twice -- switch ON and unset (the lane's logs `ft.on.txt`, `ft.unset.txt`, read by the manager); check 244;
+  data-flow current. The one test the landing flips: `test_switch_is_an_allow_list`.
+- PAGE READS: round-5 code, switch on, the manager's: Brahms pp 0, 1, 4 and full-size pp 0, 7, 8 BYTE-IDENTICAL to round 4's ON
+  files (`l2624/r5mgr/status.txt`). Round-6 code: Novello pp 4, 5 ON equals round 5's ON file apart from row numbers (clefs
+  changed 0, notes 0, red 22, not written 136, blue 100 -- the manager's diff and the lane's `m6.py`). STILL RUNNING AT FILING:
+  Simrock pp 0, 4 off and on (the lane's), Brahms pp 0, 1, 4 and full-size pp 0, 2, 5, 9 on round-6 code (the manager's,
+  `l2624/r6mgr/status.txt`).
+- NOT VERIFIED: any plate outside the five plus Simrock. Seen and left for the ledger: on full-size Litolff the upright finder
+  takes the B's inner balls as a second upright (4/0/7, 14/1/9); it reads right from the wrong ink.
+
+## The ledger recounted BY CAUSE on the 20261223-night read, both publishers (2026-12-23 14:20; Opus, read-only, eight minutes; Sean: *"Let's start a recount of the loss ledger and then bring me the biggest causes"*; main's `loss_ledger` on the night's traced exports -- full-size Litolff pp 1, 2, 3, 5, 7, 8, 9 and Brahms pp 1, 4 -- no record loaded; the sort into causes is the agent's, OURS, nothing checked on the print; the manager read `table.fs_bra.txt` against the report; files `ledger-1223/` in the manager's scratchpad: `run.sh fs|bra`, `cause.py`, `fs/summary.txt`, `bra/summary.txt`, `causes.fs_bra.json`, `table.fs_bra.txt`, `table.old.txt`)
+- TOTALS: Litolff 520 first losses + 320 hanging on them, 236 of the 520 written wrong PLAIN (hidden); Brahms 197 + 91, 91 hidden.
+  Both agree with the bar-truth scorer on every kind and page.
+- THE TABLE (first + hanging, Litolff | Brahms; hidden/blue/marked of the first losses):
+  note length 32+63 | 9+24 (0/10/22 | 1/0/8); head placed a step or more off 60+42 | 5+17 (28/24/8 | 1/3/1); head not written,
+  its ink taken by another mark 18+37 | 6+28 (9/0/9 | 1/0/5); tie not joined 60 | 12 (7/41/12 | 3/4/5); slur not joined 47 | 25
+  (16/25/6 | 8/10/7); head not written, other refusal or never boxed 19+29 | 4+9; extra note 25+16 | 7+6; rest lost or wrong
+  23+21 | 9+0 (13 hidden on Litolff); staccato 30 | 21 (23 | 17 hidden); a second's outside head written as the next note
+  19+27 | 0 (all in red bars, eight bars); whole-bar rest written at a later beat 6+28 | 1+5; sign never read 18+17 | 4+1 (13 | 3
+  hidden); words 23 | 16 (17 | 13 hidden); sign read as another sign 12+17 | 3+1; dynamic written where none is printed 15 | 13
+  (13 | 8 hidden); slash 25 | 1 (lane 2.623 open; 21 hidden); accidental not carried through a tie 7+17 | 0; dynamic letters
+  miscounted 17 | 5 (15 | 5 hidden); sf with the s not read 18 | 3 (14 | 3 hidden); sign bound to another note or left open
+  14+6 | 0; dynamic not read 9 | 11; hairpin 2 | 18; extra rest 6 | 5; trill 5 | 4; accent 0 | 9; fermata 8 | 0; grace 0 | 6;
+  clef 2 | 0 (lane 2.624 landing: p3 Bassoon 111, p5 Bassoon 157). Unsorted: none; "other refusal" 23 first losses (3%).
+- ROLLED UP BY CAUSE (the agent's grouping): note length 128; head a step off 124 (40 of the 61 Litolff rows have the detector's
+  box itself a step off and the pitch taken from the box; 19 are heads past the staff whose ledger lines were misread or not
+  read); accidentals 117 in four situations; rests 93; dynamics 91 with nothing hanging and 66 HIDDEN, the most of any cause; ink
+  taken by another mark 89 (a dynamic, accidental, word or slash claim refused the head 13 times; the detector boxed the head as
+  a rest, accidental, fermata or dynamic 12 times); staccato / accent / grace / trill / fermata 83 with 63 hidden; ties 72;
+  slurs 72; seconds 46.
+- AGAINST THE 12-21 LEDGER ON THE 12-20 READ (Litolff; not comparable at the p7/p8 seam, 2.618 changed the pairing): head a
+  step off 225 -> 102; head not written, other 157 -> 48; rests 124 -> 44; ink taken 109 -> 55; extra notes 91 -> 41; extra
+  dynamics 39 -> 15; fermatas 19 -> 8. FLAT: accidentals' first losses 48 -> 51; not carried through a tie 7 -> 7 (2.611 landed
+  -- NOT CHECKED why it did not shrink); length 103 -> 95; sf 18 -> 18; seconds 40 -> 46; slurs 46 -> 47. GREW: ties 43 -> 60
+  (partly 2.621's blue curves, partly notes now written without their tie); staccato 25 -> 30. Brahms (old count a page read):
+  accidentals 34 -> 9, rests 17 -> 10, ties 16 -> 12, slurs 19 -> 25.
+- THE MANAGER'S CORRECTIONS TO THE AGENT'S "NEVER TRIED": the second's outside head was tried as 2.573 (12-16, the chord's other
+  hollow head; not landed -- its cases died on the ledger ladder, a duplicate, worn rings); the dynamic letters were tried as
+  2.107 (10-13: the ink picked the wrong letter on line-broken letters) and 2.602's probes on the letter count (12-19: none
+  passed); note length was Probe AP (12-21, closed as not one situation).
+- NOT VERIFIED: anything on the print; the reading "black head written as a half"; the seam rows (35 first losses, 16 of them
+  dynamics, at p7 bars 216-222 and p8 bar 268); hanging rows sum 320 in the file against the summary's 314; a triplet's "3"
+  cannot be counted (the ledger has no row kind for tuplets).
+
+## The full re-gather 20261223-night, the Brahms half, against 20261220 (2026-12-23 14:30; the manager's run, `~/Desktop/ReEngrave-measure-raw-1223/report/run_brahms.sh`, both records extracted and exported by tree 3a381caed, serial, peak 18 GB a step, 25 minutes; outputs `report/brahms/`: `regather-report/report.report.md`, `truth/cmp.p1|p4.*` night against night, `truth/cmp_page.p1|p4.*` a clean page read on main 5a6ab8846 against the night, `new|old/judged.json`)
+- THE NIGHT: Brahms pp 0-26 exit 0, 426 min, peak 15.4 GB, stalls 0 (the 12-20 night had two word-crop stalls on pp 1 and 4,
+  so night against night OVERSTATES the gains on p1).
+- HIS BARS, night against night. p4: pitch wrong -> right 11, ties unwritten -> right 5, slurs wrong -> right 4 (+1 seen ->
+  right); right -> wrong 0, unwritten -> wrong 0. p1: unwritten -> right pitch 45, value 44, rests 15, ties 11, slurs 9, dynamics
+  3, words 3, hairpins 4 (mostly the stall undone); WRONG WAY 5: Horn bar 22 an extra pp (plain) and a length 3 -> 2 (plain) on a
+  note newly written; Horn bar 21 a bar rest written as a rest of four with an extra rest (in a red bar); Viola bar 18 an extra
+  slur (marked). Not traced.
+- HIS BARS, the clean page read against the night (the like-for-like check that the night reproduces a page read): p1 ties
+  wrong -> right 2, p4 ties wrong -> right 3; nothing else moves; right -> wrong 0, unwritten -> wrong 0.
+- JUDGED TILES: 197 right, 14 wrong on both nights; no tile moved.
+- WHOLE MOVEMENT (change, not verdict): red bars 121 -> 86; bars with nothing read 50 -> 15; staves held out 3 -> 0; bars
+  written plain 5,885 -> 5,880 of 7,182, with guesses 1,216, partial 71; clefs 688 read of 691, keys 667 read + 19 guessed, both
+  nights; red + blue items 2,077 -> 2,116 (about 78 a page; more is written, so more is blue).
+
+## 2.623, round 6 (2026-12-23 14:15; Opus lane agent, four hours twenty; STAGED GATHER; BUILT OFF behind `OMR_SLASH_READ_IN_ORDER_BY_INK`, an allow-list; branch `origin/lane-2.623-r6` head a98078c5c, merges clean with main; the lane's numbers except where marked; files `l2623/r6/` in the manager's scratchpad: `g/f0259.off|on.*`, `g/cmp.pN.*`, `replay/`, `mgr/cmp.pN.*` the manager's own compares): THE SLASH IN HIS ORDER AND FROM INK IS BUILT -- 17 SLASHES OF HIS GAINED ON THREE PAGES, NOTHING THE WRONG WAY
+- CAUSE of what the build found that the dry run had not (the lane's): in his order the beams are read BEFORE the slash, so the
+  old "a slash is not a beam" rule (2.407 r6) has no slash claim to set aside; handing the beam reader the head's-turn bars moved
+  4 of 1,648 stems' beam readings on p5 (three to "cannot tell"), handing nothing moved one, so the build hands nothing.
+  PROCESS LESSON: a dry run that keeps a later reader's saved rows cannot show what moving an earlier reader does to it; the
+  replay on the pipeline's own inputs showed it before any gather.
+- THE FIVE STEPS, each with a real-mark control that fails without it (`test_slash_in_order_2_623r6.py`, 31 tests, fixture
+  `data_slash_in_order_2623r6.npz`; new module `slash_in_order.py`): (1) `page_heads.file_one_claims` -- a head with two thirds or
+  more of its own ink on a straight slanted bar crossing a stem is declined; never a rounded head at its stem's end; a fused
+  head holds the ink inside its oval (Brahms p0 heads 198/199 declined; full-size p7 head 292, 0.52, stays). (2)
+  `word_ink.letter_parts(not_letters=)` -- a dynamic gives back only the band of a bar running on through a stem; never an f's
+  curve or crossbar (Timpani 168; six other dynamics unchanged bit for bit). (3) the slash's turn gives way only to the claimed
+  ink of earlier READ claims; `held_boxes` and the detector head boxes are not asked (Cello & Bass 53) -- a claim that names
+  only a rectangle still counts as the ink inside it, WHICH IS A BOX. (4) `head_end_verdict(heads=)` -- the head end is where
+  a claimed head's ink stands (Timpani 168; all 16 of his Brahms p0 boxes read). (5) the order: the slash right after the beam
+  ink; `claim_order.check()` clean in both states. The one-side-or-both cut (0.5) is labelled ours, may only narrow. STILL BOX:
+  the stem's ends are read from the stroke's box; the slash's own claim is settled as a rectangle.
+- CONTROL LINE (the manager's `cmp`): the switch-UNSET export of full-size pp 0, 2, 5, 9 is byte-identical to the baseline
+  `fs-title-1222/main2/f0259.musicxml`.
+- HIS PAGES, switch off -> on (THE MANAGER'S OWN `score.py compare` on the lane's two files): p2 slash unwritten -> right 1;
+  p5 slash unwritten -> right 6, lengths wrong -> right 2 (blue), an extra note gone 1; p9 slash unwritten -> right 10, extra
+  notes gone 2; right -> wrong 0, unwritten -> wrong 0, right -> gone 0 on all three. 12 of the 17 slashes had been missing with
+  no mark. The lane's counts: red bars 31 -> 29, notes not written 644 -> 647 (three detector head boxes on slashes, none a
+  note of his), blue 470 -> 466, tremolos written 33 -> 51.
+- TESTS: with the switch on the symbol set had 3 failures, none a real mark lost or a never broken (two tests of the old order,
+  pinned to the switch off with a new assertion; one missing reach entry). The fast tier ran on c3306834a: unset 3 failed (the
+  stale generated `ink-rules` page), on 5 failed (those 3 and two page-pass order tests); all five fixed in a98078c5c; THE WHOLE
+  FAST TIER WAS NOT RE-RUN AFTER THE FIXES. Check 244.
+- THE MANAGER'S FLAG: the switch-ON gather of four pages peaked at 17.8 GB against 9.7 GB with it unset (same pages, same
+  length of run). Not explained; round 7 finds out before any landing.
+- NOT VERIFIED: Brahms, Novello, full-size pp 1, 3, 7, 8 gathered with the switch on; one p5 stem whose beam reading is now
+  "cannot tell"; an `OMR_CLAIM_ORDER` file in the old order is refused with the switch on. Left for the ledger: the stem at
+  the crossing (Cello 168, 279, 281), Timpani 52, the three slashes read and not written.
+
