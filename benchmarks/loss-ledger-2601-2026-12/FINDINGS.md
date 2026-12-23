@@ -2033,3 +2033,34 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   hanging marks). NOT VERIFIED: the ledger not re-run on the dry-run files; other owners also fall back to the stroke list (not
   measured); Oboe 268's bar holds 9 quarters in 2/4 in his carried truth; no third publisher.
 
+## 2.625, round 1 (2026-12-23 afternoon; Opus lane, 87 minutes; `origin/lane-2.625` 6e9e20a01; switch `OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, an allow-list, OFF; STAGED; the lane's own re-adjudications of the saved page records and its compares in the manager's scratchpad `l2625/g/`; the manager checked only the branch head and the switch's predicate): BUILT, NOT CLEAN YET -- 8 RED BARS CLEAR AND THE TIES COME RIGHT, BUT THREE ROWS ON p9 GO THE WRONG WAY, ONE OF THEM HIDDEN
+- CAUSE (the lane's, verified in the code): GATHER already reads both heads of a second along one stem (2.614); THREE later
+  steps still went by boxes -- ADJUDICATE refused the pair (`half_note_second_left_as_it_is`); `Q.EVENT` and EXPORT grouped heads
+  by box x, so the head on the stem's far side became a later note; and the ARC BINDER counted the second's other head as a "note
+  between", turning the tie into a slur (the probe had not seen this third one). PROCESS LESSON: a GATHER read pays only when
+  every later stage reads the same unit -- wiring a read through means listing every function that decides "same event".
+- BUILT (each with real-row controls from f0259 / f013 that fail with the switch off; 23 tests): (a) ADJUDICATE
+  `position.adjudicate_half_note_head_place` no longer refuses a one-stem opposite-side second, each head keeps the place the ink
+  walk read; (b) `rhythm._join_ink_seconds`: heads of one ink unit are one event; (c) EXPORT: one chord, and on a wind staff the
+  lower voice from the stem walk, never the box y; (d) `ownership._page_binding`: the second's other head is never a "note
+  between" for a tie on its partner. Predicate, from ink: exactly two heads one place apart, opposite sides, the higher on the
+  right, neither contested, both inside the staff, exactly one stem walk reaching both. Trumpet 102 stays refused.
+- SWITCH UNSET: the three Litolff exports byte-identical to the baseline; Brahms equal but for run serial numbers. Switch ON:
+  f078 and Brahms byte-identical to off.
+- WHAT MOVED, switch ON (the lane's compares): red bars f0259 31 -> 24, f013 23 -> 22; blue 470 -> 460, 358 -> 355. p1: Horns
+  48 pitch and length right, the extra note gone. p2: pitch +2, extras 2 gone, ties wrong -> right 5 (2 of them hidden) and
+  unwritten -> right 2, slurs wrong -> right 4, wrong way 0. p9: pitch and length unwritten -> right 5 each, extras 5 gone, ties
+  wrong -> right 2 and unwritten -> right 3, slurs wrong -> right 5. pp 3, 5, 7, 8 and Brahms pp 1, 4: nothing moved.
+- WRONG WAY: p1 Horns 48 D5/E5 ties unwritten -> wrong in a marked bar (newly written notes; the arc at the system's edge is
+  unread as today); p9 Horn 293 slur right -> wrong in a marked bar (the 293 D5 box is refused `head_cut_piece`, in 2.626's
+  fenced function); p9 Horn 293 E5 tie unwritten -> wrong HIDDEN (probably the same refused D5; NOT traced); p9 Oboe 293 G5 tie
+  unwritten -> wrong in a marked bar (the note waits on an unbound accidental). One more note not written: the whole-note box
+  9/1/4/6/8 now abstains on its value (not traced). The hidden row fails the landing criteria as they stand.
+- TESTS: the symbol's set with the switch ON 3,663 passed, 1 failed (the reach test: the new module not accounted for; fixed);
+  fast tier ON and unset each 14,536 passed, 3 failed (the rule page did not name the new module; fixed). The whole fast tier
+  was NOT re-run after the two fixes. Check 244; `flow_map --check` current. The branch is behind main, not merged.
+- LEFT, to the ledger: Horns 49 and 50 are tagged two voices and then untagged
+  (`bar_untagged_a_tie_or_slur_would_join_two_voices`) and written as a one-voice chord, which the checker scores right though
+  his 2026-12-14 rule says two voices; Oboe 294 (the far head left to its ledger lines); Oboes 49, 50, 293 (unbound
+  accidentals); Oboes 48 G5 (box refused); Clarinet 94 (one box for two heads); Flute 230 (above the staff).
+
