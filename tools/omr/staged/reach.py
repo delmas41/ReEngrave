@@ -106,10 +106,6 @@ KNOWN_GAPS: Dict[str, str] = {
     Q.PAGE_BEAM_INK: (
         "PRODUCER ONLY BY DESIGN -- ROADMAP 2.402: the bands of beam ink the page read (and its census); the readings per stem end (`Q.BEAM_INK_AT_STEM`) "
         "are what the count reads. A reader that appears removes this entry."),
-    Q.PAGE_SIZE: (
-        "READ ONLY INSIDE GATHER BY DESIGN -- ROADMAP 2.616 (OMR_PAGE_FILES_ITS_OWN_SIZES, default ON since 2026-12-22): the page's own sizes by kind, filed once for the readers "
-        "that today use a fixed size; the first reader is the far-head reader's half-note bound (OMR_HALF_NOTE_HEAD_AS_TALL_AS_THE_PAGE_PRINTS), in GATHER. "
-        "A reader past GATHER removes this entry."),
     Q.PAGE_BEAM_TIP: (
         "PRODUCER ONLY BY DESIGN -- ROADMAP 2.260c M4a: the beam levels at each stem tip on the page map; read by NOTHING until M4c (levels and join retire the "
         "cell reads). Byte-identical export with `OMR_PAGE_BEAMS` on is the proof. A reader that appears removes this entry."),
