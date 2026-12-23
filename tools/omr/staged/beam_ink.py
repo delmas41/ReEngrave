@@ -1279,17 +1279,6 @@ def gather_beam_ink(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, T
         return None
     ink = canvas == 0
     claimed, by_owner, word_areas, letters, slashes = _claimed_mask(log, sub, page_map, ink.shape)
-    from . import page_tremolo as _PTR
-    if _PTR.in_order_enabled():
-        # ROADMAP 2.623 round 6 (switch OMR_SLASH_READ_IN_ORDER_BY_INK, built OFF): the beams are read BEFORE the slash claims (his order), so no tremolo claim
-        # stands here; the bars the head's turn read -- a straight slanted bar running on through ONE stem, the slash's own shape on the ink -- are the slash
-        # ink a beam is not (2.407 r6), set aside as the claim's ink was. OURS: the same reads, handed on in memory; nothing is read again.
-        from . import slash_in_order as _SIO
-        _bars = _SIO.slash_ink_for_the_beams(pws, page_map)
-        if _bars is not None and getattr(_bars, "shape", None) == ink.shape:
-            _bars = _bars & ink
-            slashes = slashes | _bars
-            claimed = claimed | _bars
     if word_areas:
         la = letters_in_areas(ink, word_areas)
         claimed |= la

@@ -24,7 +24,10 @@ R8_HEADEND on; no cut moved):
     `held_boxes`, `HELD_SHARE_MIN` and the detector head boxes are not consulted;
   * the head's turn (`page_heads.file_one_claims`) declines a head when two thirds of its own ink lies on a straight slanted bar crossing a stem
     (`head_turn`), and a head the stroke map fused holds the read ink inside its oval;
-  * the stem's head end is where a claimed head stands (`head_end_verdict(..., heads=...)`).
+  * the stem's head end is where a claimed head stands (`head_end_verdict(..., heads=...)`);
+  * the beam ink is read before any slash claim stands (his order: beam, then slash), so `beam_ink`'s 2.407 r6 rule ("a slash is not a beam") has no
+    slash claim to set aside there. OURS, measured on the full-size p5 replay: handing it the head turn's bars instead moved four stems' beam readings
+    (three to "cannot tell"), handing it nothing moved one (to "cannot tell"); nothing is handed.
 Switch unset: nothing here runs; `page_tremolo`, `page_heads`, `word_ink`, `beam_ink`, `claim_order` and `gather` run exactly as before.
 
 WHAT EACH VALUE IS READ FROM (the brief's "ink or box"): the staff space and line thickness -- the page's staff finder (ink); the stem's width and centre
@@ -62,7 +65,7 @@ CLAIMED_COLUMN_SHARE = 0.5
 SIDE_MAX_SP = 3.0
 #: a stem shorter than this (spaces) carries no slash claim
 IN_ORDER_STEM_MIN_SP = 2.5
-#: memory only (never saved): what the head's turn leaves for the beam ink and the slash's turn (`pws.<attr>`)
+#: memory only (never saved): what the head's turn leaves for the slash's turn (`pws.<attr>`)
 TURN_ATTR = "slash_turn_in_order"
 
 
@@ -294,7 +297,8 @@ def _end_taper(pts: Sequence[Tuple[Any, ...]], h_med: float) -> float:
 def slash_bridge_fill(ink: Any, L: Sequence[Tuple[Any, ...]], R: Sequence[Tuple[Any, ...]]) -> float:
     """ROUND 4, the one-side-or-both test (Sean 2026-12-23, "slashes are on both sides"; ours: ONE bar running on through the stem): the emptiest column
     between the two pieces' inner ends, as the share of the bar's own band (the line through both pieces' column centres, the pieces' own median height)
-    that is INK. 1.0 where the pieces touch. Pure."""
+    that is INK. 1.0 where the pieces touch. A bar is read only where this is at least `BRIDGE_MIN` (0.5, OURS, set on our pages: it may only NARROW --
+    it refuses a mark the shape test would take, never makes one). NEVER paper between the bar and the stem; never a mark on one side only. Pure."""
     import numpy as np
     L = [p for p in L if p[3] == "c"] or list(L)
     R = [p for p in R if p[3] == "c"] or list(R)
@@ -667,16 +671,27 @@ def letters_not_through_a_stem(pws: Any, pm: Any, area: Sequence[float]) -> Any:
     ctx = _page_inputs(pws, pm)
     if ctx is None:
         return None
-    from . import stroke_map as SM
     sp, line_px, stems = ctx["sp"], ctx["line_px"], ctx["stems"]
-    cross = [(o, b) for o, b in stems if b[0] + b[2] >= area[0] - 2 and b[0] <= area[2] + 2 and b[1] < area[3] and b[1] + b[3] > area[1]
-             and (b[1] <= area[1] - sp or b[1] + b[3] >= area[3] + sp)]
+    cross = stems_through_area(stems, area, sp)
+    return bars_through_stems(ctx["read_ink"], cross, sp, line_px, ctx["lm"])
+
+
+def stems_through_area(stems: Sequence[Tuple[int, Tuple[float, float, float, float]]], area: Sequence[float], sp: float) -> List[Tuple[int, Tuple[float, float, float, float]]]:
+    """The uprights (stroke BOXES: where to look) crossing the rectangle `area` and running on a full space past its top or bottom -- a note's stem, never a
+    letter's own upright. Pure."""
+    return [(o, b) for o, b in stems if b[0] + b[2] >= area[0] - 2 and b[0] <= area[2] + 2 and b[1] < area[3] and b[1] + b[3] > area[1]
+            and (b[1] <= area[1] - sp or b[1] + b[3] >= area[3] + sp)]
+
+
+def bars_through_stems(read_ink: Any, cross: Sequence[Tuple[int, Tuple[float, float, float, float]]], sp: float, line_px: float, lm: Any) -> Any:
+    """The INK band of every straight slanted bar the slash's shape test reads on the stems `cross` (no claim handed in, no head-end test). None = none. Pure."""
+    import numpy as np
+    from . import stroke_map as SM
     if not cross:
         return None
-    import numpy as np
-    out = np.zeros(ctx["printed"].shape, bool)
+    out = np.zeros(read_ink.shape, bool)
     for _o, b in cross:
-        got, _axis = slash_read_stem(ctx["read_ink"], b, sp, line_px, SM.STEM_THIN_SPACES * sp, lm=ctx["lm"], eb=None)
+        got, _axis = slash_read_stem(read_ink, b, sp, line_px, SM.STEM_THIN_SPACES * sp, lm=lm, eb=None)
         for s in got:
             if s["reason"] is None:
                 out |= slash_bar_pixels(s, out.shape)
@@ -689,7 +704,7 @@ def head_turn(log: Any, pws: Any, pm: Any, heads: Sequence[Dict[str, Any]]) -> O
     stroke map fused (no stroke of its own) the read ink inside its oval. A notehead stands on ONE side of its stem (Sean 2026-12-23): a head with two thirds
     or more of its ink on such a bar is DECLINED (it claims nothing; its ink is left to the slash). NEVER a rounded head at its stem's end: its ink there
     is its oval's, not a bar's (the bar refuses at the head end, and a head whose ink lies mostly off the bar is kept). Returns `{declined: set of head
-    ordinals, share: {ordinal: share}}` and keeps the bars for the beam ink (memory only); None where there is no page map."""
+    ordinals, share: {ordinal: share}}` and keeps the bars in memory for the slash's turn; None where there is no page map."""
     import numpy as np
     ctx = _page_inputs(pws, pm)
     if ctx is None:
@@ -700,12 +715,8 @@ def head_turn(log: Any, pws: Any, pm: Any, heads: Sequence[Dict[str, Any]]) -> O
     stems = free_stems(ctx["stems"], ids, mask, printed)
     got, _refs = read_slashes_in_order(ctx["read_ink"], ctx["end_ink"], printed, stems, ctx["sp"], ctx["line_px"], mask, ctx["lm"], heads=None)
     bars = [s for s in got if s["reason"] is None]
-    bm = np.zeros(printed.shape, bool)
-    for s in bars:
-        bm |= slash_bar_pixels(s, printed.shape)
-    declined: set = set()
-    share: Dict[int, float] = {}
-    fused = np.zeros(printed.shape, bool)
+    bm = bars_mask(bars, printed.shape)
+    inks = []
     for h in heads:
         st = list(h.get("strokes") or [])
         oval = h.get("oval")
@@ -716,16 +727,39 @@ def head_turn(log: Any, pws: Any, pm: Any, heads: Sequence[Dict[str, Any]]) -> O
             hp = head_oval_ink(oval, ctx["read_ink"])
         else:
             continue
+        inks.append((int(h["ordinal"]), hp, bool(st)))
+    declined, share, fused = heads_on_bars(inks, bm)
+    ctx.update(bars=bm, declined=sorted(declined), fused_ink=fused, early_mask=mask, early_ids=ids, free_stems=stems, early_counts=counts)
+    return dict(declined=declined, share=share, bars=len(bars))
+
+
+def bars_mask(bars: Sequence[Dict[str, Any]], shape: Tuple[int, int]) -> Any:
+    """The union of the read bars' own INK bands. Pure."""
+    import numpy as np
+    bm = np.zeros(shape, bool)
+    for s in bars:
+        bm |= slash_bar_pixels(s, shape)
+    return bm
+
+
+def heads_on_bars(inks: Sequence[Tuple[int, Any, bool]], bm: Any) -> Tuple[set, Dict[int, float], Any]:
+    """STEP 1's decision on each head's own INK (`(ordinal, pixels, has strokes of its own)`): its share on the bars' band `bm`; two thirds or more
+    (`HEAD_DECLINE_SHARE`) -> declined. NEVER a rounded head at its stem's end (its ink is mostly its oval's, off the bar). Returns (declined ordinals,
+    {ordinal: share}, the fused kept heads' oval ink -- held for the slash's turn). Pure."""
+    import numpy as np
+    declined: set = set()
+    share: Dict[int, float] = {}
+    fused = np.zeros(bm.shape, bool)
+    for o, hp, has_strokes in inks:
         n = int(hp.sum())
         sh = float((hp & bm).sum()) / n if n else 0.0
         if sh > 0:
-            share[int(h["ordinal"])] = round(sh, 3)
+            share[o] = round(sh, 3)
         if sh >= HEAD_DECLINE_SHARE:
-            declined.add(int(h["ordinal"]))
-        elif not st and oval:
+            declined.add(o)
+        elif not has_strokes:
             fused |= hp
-    ctx.update(bars=bm, declined=sorted(declined), fused_ink=fused, early_mask=mask, early_ids=ids, free_stems=stems, early_counts=counts)
-    return dict(declined=declined, share=share, bars=len(bars))
+    return declined, share, fused
 
 
 def _strokes_window(pm: Any, ids: Sequence[int], pad: int = 3) -> List[int]:
@@ -733,20 +767,6 @@ def _strokes_window(pm: Any, ids: Sequence[int], pad: int = 3) -> List[int]:
     if not bs:
         return [0, 0, 0, 0]
     return [int(min(b[0] for b in bs)) - pad, int(min(b[1] for b in bs)) - pad, int(max(b[0] + b[2] for b in bs)) + pad + 1, int(max(b[1] + b[3] for b in bs)) + pad + 1]
-
-
-def slash_ink_for_the_beams(pws: Any, pm: Any) -> Any:
-    """OURS (round 6): the bars the head's turn read (a straight slanted bar running on through ONE stem: the slash's own shape on the ink) handed to the beam
-    ink reader as slash ink -- with the switch on the beams are read before the slash claims, and a slash is not a beam (2.407 r6). Nothing is read here;
-    None where the head's turn did not run."""
-    ctx = getattr(pws, TURN_ATTR, None)
-    if not isinstance(ctx, dict) or ctx.get("pm") is not pm or ctx.get("bars") is None:
-        return None
-    if ctx.get("bars_for_beams") is None:
-        # the bar's band less the uprights' own ink (a slash claim never names its stem: `own_strokes_by_ink`), so a stem is walked through the crossing as before
-        ups = strokes_ink(ctx["lab"], ctx["scale"], [o for o, _b in ctx["stems"]], ctx["printed"].shape)
-        ctx["bars_for_beams"] = ctx["bars"] & ~ups
-    return ctx["bars_for_beams"]
 
 
 def _heads_claimed_ink(log: Any, page: int, ctx: Dict[str, Any]) -> Tuple[Any, set]:
