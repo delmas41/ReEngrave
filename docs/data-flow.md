@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 160 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 388 flag predicates; 31 record calls this map cannot resolve.
+Today: 160 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 389 flag predicates; 31 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -1525,6 +1525,7 @@ Which edition and movement this is; scanned or engraved.
 - `notehead_ink` abstained by (not a producer): `gather.py:gather_notehead_ink`
 - `notehead_ink` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_notehead_is_not_a_notehead`
 - `notehead_ink` read by ADJUDICATE: `adjudicators/notehead_precision.py:_hollow_ink_reading`, `adjudicators/notehead_precision.py:_notehead_ink_net`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `adjudicators/rhythm.py:_bridged_stem`, `adjudicators/rhythm.py:_head_is_open`, `adjudicators/rhythm.py:_head_reads_hollow_first`, `adjudicators/rhythm.py:_head_reads_hollow_on_bridged_box`, `adjudicators/rhythm.py:_head_reads_hollow_on_located_box`, `adjudicators/rhythm.py:_twin_class_from_ink`, `adjudicators/rhythm.py:adjudicate_duration`
+- `notehead_ink` read only OFF by default: `adjudicators/notehead_precision.py:_hollow_ring_kept`
 - `notehead_ink` belongs to: `--mark notehead`
 
 ### `notehead_is_a_whole_rest` (Q.NOTEHEAD_IS_A_WHOLE_REST) -- LIVE
@@ -1706,7 +1707,9 @@ Which edition and movement this is; scanned or engraved.
 
 - `page_size` filed by: GATHER `page_sizes.py:gather_page_sizes`, GATHER `page_sizes.py:file_document`
 - `page_size` abstained by (not a producer): `page_sizes.py:file_document`, `page_sizes.py:gather_page_sizes`
+- `page_size` declared in `wants` (not a read): `adjudicate_notehead_is_not_a_notehead`
 - `page_size` read by GATHER: `page_sizes.py:far_hollow_height`, `page_sizes.py:file_document`, `page_sizes.py:size_of`
+- `page_size` read only OFF by default: `adjudicators/notehead_precision.py:_page_head_size`
 - `page_size` belongs to: `--mark notehead`
 
 ### `page_span` (Q.PAGE_SPAN) -- LIVE
