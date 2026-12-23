@@ -1649,7 +1649,7 @@ MARKS: Tuple[Mark, ...] = (
     Mark("ornament", "Ornament", "A trill, turn or mordent sign.", {G + "gather_glyph_families": "box:only=ornament_mark"},
          ("adjudicate_ornament_owner",), (), (), ""),
     Mark("tremolo", "Tremolo slash", "A slash through a stem that repeats the note.",
-         {"page_tremolo.py:gather_page_tremolo": "ink", "slash_in_order.py:gather_in_order": "ink", G + "_observe_stem_slashes": "ink"}, ("adjudicate_tremolo_binding",), ("tremolo",), (),
+         {"page_tremolo.py:gather_page_tremolo": "ink", "slash_in_order.py:_gather_in_order": "ink", G + "_observe_stem_slashes": "ink"}, ("adjudicate_tremolo_binding",), ("tremolo",), (),
          "`<tremolo type=\"single\">N</tremolo>` on the note its stem grows from (ROADMAP 2.458, flag OMR_SLASH_TREMOLO_ON_ITS_NOTE, default ON; OFF: never written)."),
     Mark("tuplet", "Tuplet", "The 3 (or 5, 6 ...) over a group; a tuplet exists only where its marking is seen.",
          {G + "gather_rhythm_marks": "box:only=tuplet_marker"}, ("adjudicate_tuplet", "adjudicate_tuplet_marker_is_not_a_marker"), (), (), ""),
