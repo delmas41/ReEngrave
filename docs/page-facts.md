@@ -373,6 +373,11 @@ machine-readable form.
   the bassoon and trombone lines print C clefs and the name alone said bass). The instrument's usual clef is a
   prior, never a reading: written, flagged blue, and it stays a guess wherever it is carried. SCOPE: general.
   Ours, not yet put to him: the same for a clef resting only on a key-signature fit (ROADMAP 2.481).
+  **Only the clef is blue; the notes under it stay plain** (Sean 2026-12-22: *"Just the clef in blue - I know that
+  will impact everything on that line, but if the other notes are on the right spaces or line that I don't wanna
+  lose that information to a Blue reading"*, answering whether the notes under a clef guessed from the instrument's
+  name should be blue too; shown Novello, the bassoons' tenor clef written bass). A note's blue speaks for its own
+  line or space and its own sign; the guessed clef is flagged once, at the clef. SCOPE: general.
 - **A page truth is not an encoding truth**: a clef prints per system and is
   declared once; MusicXML writes a slur at each end; Verovio draws one
   accidental per `<alter>`. Do not divide one by the other.
