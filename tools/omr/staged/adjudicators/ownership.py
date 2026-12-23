@@ -5680,7 +5680,7 @@ def _own_ink_extents(ev: Evidence, cell: Any) -> Tuple[Dict[str, Tuple[float, fl
     return ext, used, str(so.id)
 
 
-def _note_place_by_ink(ev: Evidence, key: str, sub: Any, pos_row: Any) -> Tuple[Optional[float], str, Optional[str]]:
+def _note_place_by_ink(pos_row: Any, led: Sequence[Any]) -> Tuple[Optional[float], str, Optional[str]]:
     """ROADMAP 2.622: the line or space a note stands at, for the sign rule -- (place, where it was read from, row id). A note beyond
     its staff (a ledger-line note) stands where its ledger lines name (page-facts: a far head is placed by its ledger lines only);
     where they were not read it has no place here (None). A note on or by the staff keeps its filed place."""
@@ -5689,7 +5689,6 @@ def _note_place_by_ink(ev: Evidence, key: str, sub: Any, pos_row: Any) -> Tuple[
     rounded = int(round(float(pos_row.value)))
     if -1 <= rounded <= 9:
         return float(pos_row.value), "its filed place (on or by the staff)", pos_row.id
-    led = ev.rows(Q.FAR_HEAD_LEDGER_POSITION, subject=sub)
     if led and isinstance(led[-1].value, (int, float)):
         return float(led[-1].value), "its ledger lines", led[-1].id
     return None, "its ledger lines were not read", None
@@ -5724,7 +5723,7 @@ def _notes_after_the_sign(ev: Evidence, cell: Any, staff_key: str, sign_key: str
         # the box only says where to look: within reach of the sign by the box, the note is then read from its ink
         _c, bx, _by, bw, _bh = r.value[:5]
         box_near = float(bx) + float(bw) >= sx1 and max(0.0, float(bx) - sx1) / space <= _ACC_MAX_DX_SPACES
-        place, place_from, place_row = _note_place_by_ink(ev, key, sub, pos_of.get(key))
+        place, place_from, place_row = _note_place_by_ink(pos_of.get(key), ev.rows(Q.FAR_HEAD_LEDGER_POSITION, subject=sub))
         box_place = pos_of.get(key)
         box_level = box_place is not None and isinstance(box_place.value, (int, float)) \
             and abs(float(box_place.value) - apos) <= _ACC_MAX_DY_POSITIONS

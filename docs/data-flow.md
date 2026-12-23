@@ -1040,7 +1040,7 @@ Which edition and movement this is; scanned or engraved.
 - `far_head_ledger_position` filed by: GATHER `gather.py:_file_far_head_reading`
 - `far_head_ledger_position` abstained by (not a producer): `gather.py:_file_far_head_reading`
 - `far_head_ledger_position` declared in `wants` (not a read): `adjudicate_accidental_owner`, `adjudicate_notehead_position`
-- `far_head_ledger_position` read by ADJUDICATE: `adjudicators/ownership.py:_note_place_by_ink`, `adjudicators/position.py:adjudicate_notehead_position`
+- `far_head_ledger_position` read by ADJUDICATE: `adjudicators/ownership.py:_notes_after_the_sign`, `adjudicators/position.py:adjudicate_notehead_position`
 - `far_head_ledger_position` belongs to: `--mark ledger`
 
 ### `far_head_owner_ledger` (Q.FAR_HEAD_OWNER_LEDGER) -- LIVE
