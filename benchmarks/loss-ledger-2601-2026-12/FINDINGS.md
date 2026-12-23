@@ -1687,3 +1687,37 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: any plate outside the five plus Simrock. Seen and left for the ledger: on full-size Litolff the upright finder
   takes the B's inner balls as a second upright (4/0/7, 14/1/9); it reads right from the wrong ink.
 
+## The ledger recounted BY CAUSE on the 20261223-night read, both publishers (2026-12-23 14:20; Opus, read-only, eight minutes; Sean: *"Let's start a recount of the loss ledger and then bring me the biggest causes"*; main's `loss_ledger` on the night's traced exports -- full-size Litolff pp 1, 2, 3, 5, 7, 8, 9 and Brahms pp 1, 4 -- no record loaded; the sort into causes is the agent's, OURS, nothing checked on the print; the manager read `table.fs_bra.txt` against the report; files `ledger-1223/` in the manager's scratchpad: `run.sh fs|bra`, `cause.py`, `fs/summary.txt`, `bra/summary.txt`, `causes.fs_bra.json`, `table.fs_bra.txt`, `table.old.txt`)
+- TOTALS: Litolff 520 first losses + 320 hanging on them, 236 of the 520 written wrong PLAIN (hidden); Brahms 197 + 91, 91 hidden.
+  Both agree with the bar-truth scorer on every kind and page.
+- THE TABLE (first + hanging, Litolff | Brahms; hidden/blue/marked of the first losses):
+  note length 32+63 | 9+24 (0/10/22 | 1/0/8); head placed a step or more off 60+42 | 5+17 (28/24/8 | 1/3/1); head not written,
+  its ink taken by another mark 18+37 | 6+28 (9/0/9 | 1/0/5); tie not joined 60 | 12 (7/41/12 | 3/4/5); slur not joined 47 | 25
+  (16/25/6 | 8/10/7); head not written, other refusal or never boxed 19+29 | 4+9; extra note 25+16 | 7+6; rest lost or wrong
+  23+21 | 9+0 (13 hidden on Litolff); staccato 30 | 21 (23 | 17 hidden); a second's outside head written as the next note
+  19+27 | 0 (all in red bars, eight bars); whole-bar rest written at a later beat 6+28 | 1+5; sign never read 18+17 | 4+1 (13 | 3
+  hidden); words 23 | 16 (17 | 13 hidden); sign read as another sign 12+17 | 3+1; dynamic written where none is printed 15 | 13
+  (13 | 8 hidden); slash 25 | 1 (lane 2.623 open; 21 hidden); accidental not carried through a tie 7+17 | 0; dynamic letters
+  miscounted 17 | 5 (15 | 5 hidden); sf with the s not read 18 | 3 (14 | 3 hidden); sign bound to another note or left open
+  14+6 | 0; dynamic not read 9 | 11; hairpin 2 | 18; extra rest 6 | 5; trill 5 | 4; accent 0 | 9; fermata 8 | 0; grace 0 | 6;
+  clef 2 | 0 (lane 2.624 landing: p3 Bassoon 111, p5 Bassoon 157). Unsorted: none; "other refusal" 23 first losses (3%).
+- ROLLED UP BY CAUSE (the agent's grouping): note length 128; head a step off 124 (40 of the 61 Litolff rows have the detector's
+  box itself a step off and the pitch taken from the box; 19 are heads past the staff whose ledger lines were misread or not
+  read); accidentals 117 in four situations; rests 93; dynamics 91 with nothing hanging and 66 HIDDEN, the most of any cause; ink
+  taken by another mark 89 (a dynamic, accidental, word or slash claim refused the head 13 times; the detector boxed the head as
+  a rest, accidental, fermata or dynamic 12 times); staccato / accent / grace / trill / fermata 83 with 63 hidden; ties 72;
+  slurs 72; seconds 46.
+- AGAINST THE 12-21 LEDGER ON THE 12-20 READ (Litolff; not comparable at the p7/p8 seam, 2.618 changed the pairing): head a
+  step off 225 -> 102; head not written, other 157 -> 48; rests 124 -> 44; ink taken 109 -> 55; extra notes 91 -> 41; extra
+  dynamics 39 -> 15; fermatas 19 -> 8. FLAT: accidentals' first losses 48 -> 51; not carried through a tie 7 -> 7 (2.611 landed
+  -- NOT CHECKED why it did not shrink); length 103 -> 95; sf 18 -> 18; seconds 40 -> 46; slurs 46 -> 47. GREW: ties 43 -> 60
+  (partly 2.621's blue curves, partly notes now written without their tie); staccato 25 -> 30. Brahms (old count a page read):
+  accidentals 34 -> 9, rests 17 -> 10, ties 16 -> 12, slurs 19 -> 25.
+- THE MANAGER'S CORRECTIONS TO THE AGENT'S "NEVER TRIED": the second's outside head was tried as 2.573 (12-16, the chord's other
+  hollow head; not landed -- its cases died on the ledger ladder, a duplicate, worn rings); the dynamic letters were tried as
+  2.107 (10-13: the ink picked the wrong letter on line-broken letters) and 2.602's probes on the letter count (12-19: none
+  passed); note length was Probe AP (12-21, closed as not one situation).
+- NOT VERIFIED: anything on the print; the reading "black head written as a half"; the seam rows (35 first losses, 16 of them
+  dynamics, at p7 bars 216-222 and p8 bar 268); hanging rows sum 320 in the file against the summary's 314; a triplet's "3"
+  cannot be counted (the ledger has no row kind for tuplets).
+
