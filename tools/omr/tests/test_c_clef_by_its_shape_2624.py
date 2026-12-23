@@ -1,10 +1,13 @@
-"""ROADMAP 2.624 (`OMR_C_CLEF_READ_BY_ITS_SHAPE`, STAGED GATHER `clef_pagewide.c_bars` / `read_header_ink`): a C clef is read by its
-shape -- one or two uprights and, against them, a shape moving away from a dip at its centre (Sean 2026-12-22, page-facts section 2).
+"""ROADMAP 2.624 (`OMR_C_CLEF_READ_BY_ITS_SHAPE`, STAGED GATHER `clef_pagewide.c_bars(line_start=True)` / `read_header_ink`): a C clef
+AT A LINE'S START is read by its shape -- one or two uprights and, against them, a shape moving away from a dip at its centre (Sean
+2026-12-22, page-facts section 2). Round 4 fences it to the line's start: the clef inside a line (its own rule, 2.453), the F-clef veto and
+the barline reader keep today's test, switch on or off.
 
 Every case is the real pixels of a printed mark (crops of the page raster, `data_c_clef_by_its_shape_2624.npz`; the source page and
-place of each is in its `meta`): the C clefs from Sean's 12-22 sheet the reader lost (Novello tenor and alto, full-size Litolff alto) and
-ones read today (Novello, Litolff, Breitkopf); the never side: Novello and Breitkopf bass and treble clefs with the opening rule
-beside them, and a Novello stem with a beam below and a head above, which an earlier round of this lane took for a C clef."""
+place of each is in its `meta`): the C clefs at a line's start the reader lost (Novello tenor and alto, full-size Litolff alto) and ones
+read today (Novello, Litolff and Breitkopf, alto and tenor); the never side: Novello and Breitkopf bass and treble clefs with the opening
+rule beside them, and a Novello stem with a beam below and a head above; the fence: a Breitkopf tenor clef printed INSIDE a line (read
+today, lost by the unfenced shape rule in round 3) and a Breitkopf stem beside a dotted head (read as a C clef by the unfenced rule)."""
 import json
 import os
 
@@ -30,30 +33,59 @@ def _cases():
 CASES = _cases()
 
 
-def _read(name, on, monkeypatch):
-    ink, m = CASES[name]
+def _switch(on, monkeypatch):
     if on:
         monkeypatch.setenv(CP.ENV_C_SHAPE, "1")
     else:
         monkeypatch.delenv(CP.ENV_C_SHAPE, raising=False)
+
+
+def _lines(name):
+    ink, m = CASES[name]
     L = [float(v) for v in m["lines"]]
     sp = (L[4] - L[0]) / 4
-    ll = CP.local_lines(ink, L, sp, 3 * sp)
+    return ink, CP.local_lines(ink, L, sp, 3 * sp), sp, m
+
+
+def _read(name, on, monkeypatch):
+    """The line-start readers: `read_header_ink`, and the header window's `c_bars(line_start=True)` named by `name_c_bar`."""
+    _switch(on, monkeypatch)
+    ink, ll, sp, m = _lines(name)
     head = CP.read_header_ink(ink, [0.0, ll[0] - 2.5 * sp, float(ink.shape[1]), ll[4] + 2.5 * sp], ll, sp)
     bars = []
     for pin in (False, True):
-        for c in CP.c_bars(ink, ll, sp, 0, ink.shape[1], pinholed=pin):
+        for c in CP.c_bars(ink, ll, sp, 0, ink.shape[1], pinholed=pin, line_start=True):
             if c.get("passed"):
                 bars.append(CP.name_c_bar(c, ll)[0])
     return head, bars, m["expect"]
 
 
-C_CLEFS = [n for n, (_, m) in CASES.items() if m["expect"]]
-NEVERS = [n for n, (_, m) in CASES.items() if not m["expect"]]
+def _all_bars(name, on, line_start, monkeypatch):
+    """Every candidate `c_bars` returns (strict and pinholed), whole, with its name: what every caller reads."""
+    _switch(on, monkeypatch)
+    ink, ll, sp, _ = _lines(name)
+    out = []
+    for pin in (False, True):
+        for c in CP.c_bars(ink, ll, sp, 0, ink.shape[1], pinholed=pin, line_start=line_start):
+            out.append((json.dumps(c, sort_keys=True, default=lambda v: v.item() if hasattr(v, "item") else list(v)), CP.name_c_bar(c, ll)))
+    return out
+
+
+FENCE = [n for n in CASES if n.startswith("fence_")]
+C_CLEFS = [n for n, (_, m) in CASES.items() if m["expect"] and n not in FENCE]
+NEVERS = [n for n, (_, m) in CASES.items() if not m["expect"] and n not in FENCE]
+READ_TODAY = [n for n in C_CLEFS if "_read_" in n]
+
+
+def test_the_cases_are_all_there():
+    assert {"nov_tenor_lost_p4_s4", "nov_tenor_lost_p5_s4", "nov_alto_lost_p5_s8", "litw_alto_lost_p4_s7"} <= set(C_CLEFS)
+    assert {"litw_alto_read_p1_s9", "litw_tenor_read_p5_s3", "brw_alto_read_p0_s11", "brw_tenor_read_p2_s12"} <= set(READ_TODAY)
+    assert {"nov_bass_p4_s9", "nov_treble_p4_s0", "brw_bass_rule_p9_s3", "brw_treble_rule_p24_s9"} <= set(NEVERS)
+    assert len(FENCE) == 2
 
 
 @pytest.mark.parametrize("name", C_CLEFS)
-def test_a_c_clef_is_read_by_its_shape_and_named_by_its_dip(name, monkeypatch):
+def test_a_c_clef_at_a_line_start_is_read_by_its_shape_and_named_by_its_dip(name, monkeypatch):
     head, bars, expect = _read(name, True, monkeypatch)
     assert head["passed"] and head.get("plain") and head["family"] == "C" and head["kind"] == expect, (name, head.get("why"))
     assert bars and set(bars) == {expect}, (name, bars)
@@ -66,7 +98,7 @@ def test_never_a_c_clef_from_a_bass_treble_rule_or_stem(name, monkeypatch):
     assert not bars, (name, bars)
 
 
-@pytest.mark.parametrize("name", NEVERS + ["nov_alto_read_p4_s8", "litw_tenor_read_p5_s3", "brw_alto_read_p0_s11"])
+@pytest.mark.parametrize("name", NEVERS + READ_TODAY)
 def test_switch_on_changes_nothing_read_today(name, monkeypatch):
     off, _, _ = _read(name, False, monkeypatch)
     on, _, _ = _read(name, True, monkeypatch)
@@ -74,9 +106,32 @@ def test_switch_on_changes_nothing_read_today(name, monkeypatch):
 
 
 def test_switch_unset_leaves_the_lost_clefs_lost(monkeypatch):
-    """The control can fail: with the switch unset, the lost Novello tenor is not read as a C clef (today's reader)."""
-    head, bars, _ = _read("nov_tenor_lost_p4_s4", False, monkeypatch)
-    assert not (head.get("passed") and head.get("family") == "C") and not bars
+    """The control can fail: with the switch unset, the lost Novello tenors are not read as C clefs (today's reader)."""
+    for name in ("nov_tenor_lost_p4_s4", "nov_tenor_lost_p5_s4"):
+        head, bars, _ = _read(name, False, monkeypatch)
+        assert not (head.get("passed") and head.get("family") == "C") and not bars, name
+
+
+@pytest.mark.parametrize("name", FENCE + ["nov_tenor_lost_p4_s4", "brw_alto_read_p0_s11"])
+def test_the_fence_every_other_caller_reads_exactly_as_today(name, monkeypatch):
+    """Round 4: a caller that is not reading a line's start (`line_start` False: the clef inside a line, the F-clef veto, the barline
+    reader) gets every candidate, whole, exactly as with the switch off."""
+    assert _all_bars(name, True, False, monkeypatch) == _all_bars(name, False, False, monkeypatch), name
+    assert _all_bars(name, False, True, monkeypatch) == _all_bars(name, False, False, monkeypatch), name   # unset: line_start changes nothing
+
+
+def test_the_fence_holds_where_the_unfenced_rule_was_wrong(monkeypatch):
+    """The fence control can fail: on these two marks inside a line the shape rule, asked as at a line's start, reads differently from
+    today (it loses the solid tenor clef and reads the stem beside a dotted head as a C clef); asked as the line's inside, it does not."""
+    def passed(name, on, ls):
+        return [nm[0] for c, nm in _all_bars(name, on, ls, monkeypatch) if json.loads(c).get("passed")]
+    clef_today = passed("fence_brw_tenor_inside_line_p3_s3", False, False)
+    assert clef_today and set(clef_today) == {"tenor"}
+    assert passed("fence_brw_tenor_inside_line_p3_s3", True, False) == clef_today
+    assert passed("fence_brw_tenor_inside_line_p3_s3", True, True) != clef_today            # unfenced: lost
+    assert passed("fence_brw_stem_dotted_head_p6_s3", False, False) == []
+    assert passed("fence_brw_stem_dotted_head_p6_s3", True, False) == []
+    assert passed("fence_brw_stem_dotted_head_p6_s3", True, True) != []                     # unfenced: invented
 
 
 def test_switch_is_an_allow_list(monkeypatch):

@@ -746,7 +746,8 @@ C_SHAPE_ONE_UPRIGHT = "c_thin_upright_alone"
 def c_shape_enabled() -> bool:
     """`OMR_C_CLEF_READ_BY_ITS_SHAPE` (ROADMAP 2.624), default OFF (an allow-list: only 1 / true / yes / on). A C CLEF IS ONE OR TWO UPRIGHT
     STROKES AND, AGAINST THEM ON THEIR RIGHT, A SHAPE THAT MOVES AWAY FROM A DIP AT ITS CENTRE -- a B (the arms curled round into bowls,
-    Litolff, Breitkopf) or a K (the arms springing straight out, Novello). With it on, `c_bars` asks the shape (`c_shape`) in place of the
+    Litolff, Breitkopf) or a K (the arms springing straight out, Novello). With it on, AT A LINE'S START ONLY (`c_bars(line_start=True)`:
+    the header read; round 4 fence -- inside a line the clef is printed smaller and has its own rule, 2.453), `c_bars` asks the shape (`c_shape`) in place of the
     share of ink in a fixed box (`C_BOWL_MIN_FILL`, which on a page with thick staff lines counted staff line: Probe BK), the uprights may
     be one or two in either order (Novello prints the thin one LEFT), and the line the dip sits on names alto or tenor (`name_c_bar`).
     NEVER a staff line counted as part of the shape (each line cut at the page's own thickness measured at the clef); never an upright with
@@ -962,14 +963,14 @@ def read_header_ink(ink: np.ndarray, place: Sequence[float], lines: Sequence[flo
     bl = barline_left_of(ink, lines, sp, float(place[0]) - 0.5 * sp, float(place[0]) + 0.8 * sp)
     if bl is not None and bl + 1 < float(place[2]):
         place = [float(bl + 1), place[1], place[2], place[3]]
-    cs = [c for c in c_bars(ink, lines, sp, place[0], place[2]) if c["passed"]]
+    cs = [c for c in c_bars(ink, lines, sp, place[0], place[2], line_start=True) if c["passed"]]
     if cs:
         nm, ln, res = name_c_bar(cs[0], lines)
         return {"passed": True, "plain": nm is not None, "family": "C", "kind": nm, "line": ln, "residual": res,
                 "box": c_area(cs[0], sp), "witness": "c_bar_and_bowls"}
     if c_by_its_ink_enabled():
         # ROADMAP 2.554: the strict test read no C clef -- read the bars by how much of each column is ink (a pinholed bar is still a bar)
-        allp = c_bars(ink, lines, sp, place[0], place[2], pinholed=True)
+        allp = c_bars(ink, lines, sp, place[0], place[2], pinholed=True, line_start=True)
         cp = [c for c in allp if c["passed"]]
         if cp:
             nm, ln, res = name_c_bar(cp[0], lines)
@@ -1101,14 +1102,21 @@ def _own_past_ink(ink: np.ndarray, lines: Sequence[float], sp: float, ya: int, y
 
 
 def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int, *,
-           c_box: Optional[Sequence[float]] = None, pinholed: bool = False) -> List[Dict[str, Any]]:
+           c_box: Optional[Sequence[float]] = None, pinholed: bool = False, line_start: bool = False) -> List[Dict[str, Any]]:
     """Every C-clef thick bar on one staff between page columns x0..x1 (see the module doc), with its bowls measured. Measures;
     decides nothing beyond the shape test each candidate passed or failed (`passed`, `why`).
 
     `c_box` (ROADMAP 2.488, `OMR_C_CLEF_BAR_IN_ITS_BOX`; given only for a C-clef detector box in a line's header): a bar standing in the
     left part of that box (its left edge within `C_BOX_BAR_REACH_SPACES` of the box's) and at least `C_PAIR_MIN_WIDTH_SPACES` wide is
-    the clef's thick bar though no thin bar is measured beside it -- the box is the second witness for the bar; the bowls still decide."""
+    the clef's thick bar though no thin bar is measured beside it -- the box is the second witness for the bar; the bowls still decide.
+
+    `line_start` (ROADMAP 2.624 round 4): the caller is reading the clef printed AT A LINE'S START -- the header read (`read_header_ink`,
+    the page-wide pass's header window, a C-clef detector box in that window). Only there, and only with `OMR_C_CLEF_READ_BY_ITS_SHAPE`
+    on, does the shape against the uprights (`c_shape`) replace the share of ink in a fixed box. Every other caller -- the clef inside a
+    line (its own rule, 2.453), the F-clef veto (`F_NEVER_C_REACH_SPACES`), the barline reader (`barline_ink`) -- leaves it False and gets
+    today's test, switch on or off: the clef inside a line is printed smaller (and solid on Breitkopf), and there the shape rule was worse."""
     H, W = ink.shape
+    shape_on = bool(line_start) and c_shape_enabled()
     top, bot = float(lines[0]), float(lines[4])
     # a thin twin is at least this wide: the strict test's floor, or (2.554, by ink) two pixel columns -- more than a one-pixel sliver
     thin_min = max(2.0 / sp, 0.0) if pinholed else C_THIN_MIN_SPACES
@@ -1225,7 +1233,7 @@ def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int,
             thick_thin = (thin_beside is not None and thin_beside >= C_THIN_MIN_SPACES and w >= C_BAR_THICK_RATIO * thin_beside)
         # ROADMAP 2.624 (`OMR_C_CLEF_READ_BY_ITS_SHAPE`): "a vertical line or 2" -- a stroke too thin for the old pair tests (the full-size
         # Litolff thick bar, 0.30-0.36 sp) is still the clef's upright where the shape against it reads; where it does not, it stays too thin
-        shape_bar = (c_shape_enabled() and w < C_BAR_MIN_WIDTH_SPACES and not pair and not in_box and not thick_thin
+        shape_bar = (shape_on and w < C_BAR_MIN_WIDTH_SPACES and not pair and not in_box and not thick_thin
                      and w >= C_SHAPE_BAR_MIN_SPACES)
         if w < C_BAR_MIN_WIDTH_SPACES and not pair and not in_box and not thick_thin and not shape_bar:
             why = "bar_too_thin"
@@ -1288,7 +1296,6 @@ def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int,
                 # never a treble clef's curl or tail. The bowls still decide below.
                 cand["g_shape_is_another_marks"] = True
                 g_shape = False
-            shape_on = c_shape_enabled()
             sh: Dict[str, Any] = {}
             shape_why = None
             if shape_on and not g_shape:
@@ -1348,7 +1355,7 @@ def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int,
                     cand.update(outside_top=int(top_e), outside_bottom=int(bot_e), outside_middle=round((top_e + bot_e) / 2.0, 1))
         if shape_bar and why is not None:
             why = "bar_too_thin"                                   # 2.624: no shape against it -- the old verdict on the stroke stands
-        if pinholed and why is None and not c_shape_enabled():
+        if pinholed and why is None and not shape_on:
             # ROADMAP 2.554: NEVER A C CLEF FROM ONE UPRIGHT (2.624, the shape on: "a vertical line or 2", the shape is the second witness) -- the thin twin stands right of the thick bar within `C_THIN_GAP_SPACES`
             # (`okt`: columns filling `C_TWIN_FILL` of the staff's height), at least two pixel columns wide
             cand["twin_by_fill_spaces"] = round(float(thin_beside or 0.0), 3)
@@ -1693,7 +1700,9 @@ def read_box(name: str, box: Sequence[float], ink: np.ndarray, lines: Sequence[f
         return dict(out, passed=False, why="g_no_second_witness")
     elif fam == "C":
         # 2.488 (`OMR_C_CLEF_BAR_IN_ITS_BOX`): in a line's header the C-clef box is the bar's second witness (`c_bars(c_box=...)`)
-        bars = [b for b in c_bars(ink, lines, sp, box[0] - 0.5 * sp, box[2], c_box=box if header else None) if b["passed"]]
+        # 2.624 round 4: a C box in the header window is a clef at the line's start (`line_start`); inside the line, today's test
+        bars = [b for b in c_bars(ink, lines, sp, box[0] - 0.5 * sp, box[2], c_box=box if header else None, line_start=bool(header))
+                if b["passed"]]
         if not bars:
             return dict(out, passed=False, why="c_no_bar_and_bowls")
         nm, ln, res = name_c_bar(dict(bars[0], lines_local=None), lines)

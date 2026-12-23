@@ -17174,7 +17174,9 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
         # reaches only 0.6 (15 start-of-staff clefs refused). Inside the system nothing changes (the 2.251 reader as it was).
         head_lines = CP.cell_lines_page(mycells[order[0]]) or lines
         x_head_end = x_lo + CP.HEADER_WINDOW_SPACES * sp
-        c_scan = CP.c_bars(ink, head_lines, sp, x_lo, x_head_end) + CP.c_bars(ink, lines, sp, x_head_end, x_hi)
+        # 2.624 round 4: the header window is the clef at the line's start (`line_start`, `OMR_C_CLEF_READ_BY_ITS_SHAPE`); inside the line,
+        # today's test whatever the switch (the clef inside a line has its own rule, 2.453)
+        c_scan = CP.c_bars(ink, head_lines, sp, x_lo, x_head_end, line_start=True) + CP.c_bars(ink, lines, sp, x_head_end, x_hi)
         # -- C clefs by shape (no box needed)
         for cand in c_scan:
             if cand["why"] == "bar_too_thin":
