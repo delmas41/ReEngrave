@@ -98,12 +98,21 @@ def test_the_switch_is_an_allow_list(monkeypatch, v, on):
 
 
 def test_switch_unset_the_old_reader_runs(monkeypatch):
-    """Unset: `gather_page_tremolo` never reaches `slash_in_order` (the old reader, its held boxes and its turn are today's)."""
+    """Unset: `gather_page_tremolo` never reaches `slash_in_order` (the old reader, its held boxes and its turn are today's); set: it does."""
+    calls = []
+    monkeypatch.setattr(S, "gather_in_order", lambda *a, **k: calls.append(1) or ("in_order", {}))
+    monkeypatch.setattr(PT, "read_page", lambda *a, **k: calls.append(0) or ([], {}))
+    from types import SimpleNamespace as NS
+    pm = NS(strokes=[NS(kind="vertical", length_sp=6.0, box=(10, 10, 3, 120))], sp=20.0, assembly=NS(canvas=np.full((200, 200), 255, np.uint8)))
+    pws = NS(page=NS(page_index=0), staves=[NS(median_line_thickness_px=3.0)])
+    from tools.omr.staged.record import Log
+    monkeypatch.setenv(PT.ENV, "1")
     monkeypatch.setenv(SWITCH, "0")
-    import inspect
-    src = inspect.getsource(PT.gather_page_tremolo)
-    assert "if in_order_enabled():" in src
-    assert not PT.in_order_enabled()
+    PT.gather_page_tremolo(Log(), pws, [], {}, {}, pm)
+    assert 1 not in calls
+    monkeypatch.setenv(SWITCH, "1")
+    assert PT.gather_page_tremolo(Log(), pws, [], {}, {}, pm) == ("in_order", {})
+    assert calls[-1] == 1
 
 
 # ── step 1: the head's turn ──
