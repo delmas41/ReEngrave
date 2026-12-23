@@ -263,3 +263,60 @@ def test_step5_the_order_control_can_fail(monkeypatch):
     bad[2] = "page_arcs"
     monkeypatch.setattr(CO, "TREMOLO_ORDER_WITH", tuple(bad))
     assert any("a3:order_with" in f or "order" in f for f in CO.check())
+
+
+# ── round 7: the head's turn holds no page-sized mask per head (the 17.5 GB peak) ──
+
+def _crops(heads):
+    out = []
+    for o, m, h in heads:
+        ys, xs = np.nonzero(m)
+        if not len(ys):
+            out.append((o, np.zeros((0, 0), bool), h, (0, 0)))
+            continue
+        y0, x0 = int(ys.min()), int(xs.min())
+        out.append((o, m[y0:int(ys.max()) + 1, x0:int(xs.max()) + 1].copy(), h, (y0, x0)))
+    return out
+
+
+@pytest.mark.parametrize("name", ["br_p0_slashes", "fs_p7_head292"])
+def test_round7_heads_as_crops_decide_as_the_page_masks(z, name):
+    """Each head's ink handed as the crop of its window with its origin gives the same declines, shares and fused ink as the page-sized mask (round 6)."""
+    c = case(z, name)
+    args = (c["read_ink"], c["end_ink"], c["printed"], c["stems_read"], c["sp"], c["line_px"])
+    got, _ = S.read_slashes_in_order(*args, c["mask_read"], c["lm"], heads=None)
+    bm = S.bars_mask([s for s in got if s["reason"] is None], c["shape"])
+    d1, s1, f1 = S.heads_on_bars(c["heads"], bm)
+    d2, s2, f2 = S.heads_on_bars(_crops(c["heads"]), bm)
+    assert d1 == d2 and s1 == s2 and bool((f1 == f2).all())
+    assert s1, "the control needs a head on a bar"
+
+
+def test_round7_crop_readers_equal_the_page_readers():
+    """`strokes_ink_crop` and `head_oval_ink_crop` are the page readers' pixels cut at their windows (a window over the page edge included)."""
+    rng = np.random.default_rng(7)
+    lab = rng.integers(0, 6, size=(60, 80)).astype(np.int32)
+    shape, scale = (120, 160), 0.5
+    for win in ([10, 12, 70, 50], [150, 100, 200, 140], [-5, -5, 20, 20]):
+        full = S.strokes_ink(lab, scale, [1, 3], shape, window=win)
+        crop, (y0, x0) = S.strokes_ink_crop(lab, scale, [1, 3], shape, win)
+        back = np.zeros(shape, bool)
+        back[y0:y0 + crop.shape[0], x0:x0 + crop.shape[1]] = crop
+        assert (back == full).all()
+    ink = rng.random(shape) > 0.4
+    for oval in ([20, 30, 45, 48], [150, 110, 175, 130], [-3, -2, 10, 9]):
+        full = S.head_oval_ink(oval, ink)
+        crop, (y0, x0) = S.head_oval_ink_crop(oval, ink)
+        back = np.zeros(shape, bool)
+        back[y0:y0 + crop.shape[0], x0:x0 + crop.shape[1]] = crop
+        assert (back == full).all()
+
+
+def test_round7_the_page_working_set_is_released_after_the_slash_turn(monkeypatch):
+    """The slash's turn drops the page's working set from `pws` when it is done (round 6 kept it on every page for the whole run)."""
+    from types import SimpleNamespace as NS
+    pws = NS()
+    setattr(pws, S.TURN_ATTR, {"printed": np.zeros((4, 4), bool)})
+    monkeypatch.setattr(S, "_gather_in_order", lambda *a, **k: ([], {}))
+    assert S.gather_in_order(None, pws, None) == ([], {})
+    assert not hasattr(pws, S.TURN_ATTR)

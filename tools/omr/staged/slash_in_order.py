@@ -482,6 +482,20 @@ def head_oval_ink(oval: Sequence[float], read_ink: Any) -> Any:
     return m
 
 
+def head_oval_ink_crop(oval: Sequence[float], read_ink: Any) -> Tuple[Any, Tuple[int, int]]:
+    """`head_oval_ink` as the crop of its oval's window and that crop's origin `(y0, x0)` -- the same pixels, no page-sized mask (round 7). Pure."""
+    import numpy as np
+    x0, y0, x1, y1 = [int(round(v)) for v in oval]
+    x0, y0 = max(0, x0), max(0, y0)
+    if x1 <= x0 or y1 <= y0:
+        return np.zeros((0, 0), bool), (y0, x0)
+    yy, xx = np.mgrid[y0:y1 + 1, x0:x1 + 1]
+    cx, cy, ax, ay = (x0 + x1) / 2.0, (y0 + y1) / 2.0, max(1.0, (x1 - x0) / 2.0), max(1.0, (y1 - y0) / 2.0)
+    e = (((xx - cx) / ax) ** 2 + ((yy - cy) / ay) ** 2) <= 1.0
+    sub = read_ink[y0:y1 + 1, x0:x1 + 1]
+    return e[:sub.shape[0], :sub.shape[1]] & sub, (y0, x0)
+
+
 def read_slashes_in_order(read_ink: Any, end_ink: Any, printed: Any, stems: Sequence[Tuple[int, Tuple[float, float, float, float]]], sp: float, line_px: float,
                           claimed: Any, lm: Any, heads: Any = None) -> Tuple[List[Dict[str, Any]], Dict[str, int]]:
     """Every stem of the page read for slashes (the frozen dry run's `read_all`): `read_ink` the page as printed with its thin level lines set aside,
@@ -582,6 +596,18 @@ def strokes_ink(lab: Any, scale: float, ids: Sequence[int], shape: Tuple[int, in
     sel = np.isin(lab, np.array(sorted(int(i) + 1 for i in ids)))
     out[y0:y1, x0:x1] = sel[ys][:, xs]
     return out
+
+
+def strokes_ink_crop(lab: Any, scale: float, ids: Sequence[int], shape: Tuple[int, int], window: Sequence[int]) -> Tuple[Any, Tuple[int, int]]:
+    """`strokes_ink(..., window=window)` as the crop of the window (clipped to the page) and its origin `(y0, x0)`: the same pixels, read only on the
+    label rows and columns the window maps to -- no page-sized mask (round 7). Pure."""
+    import numpy as np
+    x0, y0, x1, y1 = max(0, int(window[0])), max(0, int(window[1])), min(shape[1], int(window[2])), min(shape[0], int(window[3]))
+    if x1 <= x0 or y1 <= y0 or not len(ids):
+        return np.zeros((max(0, y1 - y0), max(0, x1 - x0)), bool), (y0, x0)
+    ys = np.minimum((np.arange(y0, y1) * scale).astype(int), lab.shape[0] - 1)
+    xs = np.minimum((np.arange(x0, x1) * scale).astype(int), lab.shape[1] - 1)
+    return np.isin(lab[ys][:, xs], np.array(sorted(int(i) + 1 for i in ids))), (y0, x0)
 
 
 def earlier_claimed_ink(log: Any, page: int, lab: Any, scale: float, printed: Any) -> Tuple[Any, set, Dict[str, int]]:
@@ -720,14 +746,16 @@ def head_turn(log: Any, pws: Any, pm: Any, heads: Sequence[Dict[str, Any]]) -> O
     for h in heads:
         st = list(h.get("strokes") or [])
         oval = h.get("oval")
+        # ROUND 7 (the memory peak): each head's ink is kept as the crop of its own window with its origin -- never a page-sized mask per head
+        # (round 6 kept one per head: 17.5 GB on full-size p5's 582 heads). The pixels are the same.
         if st:
-            win = _strokes_window(pm, st)
-            hp = strokes_ink(ctx["lab"], ctx["scale"], st, printed.shape, window=win) & printed
+            hp, org = strokes_ink_crop(ctx["lab"], ctx["scale"], st, printed.shape, _strokes_window(pm, st))
+            hp &= printed[org[0]:org[0] + hp.shape[0], org[1]:org[1] + hp.shape[1]]
         elif oval:
-            hp = head_oval_ink(oval, ctx["read_ink"])
+            hp, org = head_oval_ink_crop(oval, ctx["read_ink"])
         else:
             continue
-        inks.append((int(h["ordinal"]), hp, bool(st)))
+        inks.append((int(h["ordinal"]), hp, bool(st), org))
     declined, share, fused = heads_on_bars(inks, bm)
     ctx.update(bars=bm, declined=sorted(declined), fused_ink=fused, early_mask=mask, early_ids=ids, free_stems=stems, early_counts=counts)
     return dict(declined=declined, share=share, bars=len(bars))
@@ -742,23 +770,28 @@ def bars_mask(bars: Sequence[Dict[str, Any]], shape: Tuple[int, int]) -> Any:
     return bm
 
 
-def heads_on_bars(inks: Sequence[Tuple[int, Any, bool]], bm: Any) -> Tuple[set, Dict[int, float], Any]:
-    """STEP 1's decision on each head's own INK (`(ordinal, pixels, has strokes of its own)`): its share on the bars' band `bm`; two thirds or more
+def heads_on_bars(inks: Sequence[Tuple[Any, ...]], bm: Any) -> Tuple[set, Dict[int, float], Any]:
+    """STEP 1's decision on each head's own INK (`(ordinal, pixels, has strokes of its own)`, or with a fourth item `(y0, x0)`: `pixels` is then the crop
+    of the page at that origin -- round 7, so no page-sized mask is held per head): its share on the bars' band `bm`; two thirds or more
     (`HEAD_DECLINE_SHARE`) -> declined. NEVER a rounded head at its stem's end (its ink is mostly its oval's, off the bar). Returns (declined ordinals,
     {ordinal: share}, the fused kept heads' oval ink -- held for the slash's turn). Pure."""
     import numpy as np
     declined: set = set()
     share: Dict[int, float] = {}
     fused = np.zeros(bm.shape, bool)
-    for o, hp, has_strokes in inks:
+    for it in inks:
+        o, hp, has_strokes = it[0], it[1], it[2]
+        y0, x0 = it[3] if len(it) > 3 else (0, 0)
+        hh, ww = hp.shape
+        bsub = bm[y0:y0 + hh, x0:x0 + ww]
         n = int(hp.sum())
-        sh = float((hp & bm).sum()) / n if n else 0.0
+        sh = float((hp & bsub).sum()) / n if n else 0.0
         if sh > 0:
             share[o] = round(sh, 3)
         if sh >= HEAD_DECLINE_SHARE:
             declined.add(o)
         elif not has_strokes:
-            fused |= hp
+            fused[y0:y0 + hh, x0:x0 + ww] |= hp
     return declined, share, fused
 
 
@@ -789,7 +822,25 @@ def _heads_claimed_ink(log: Any, page: int, ctx: Dict[str, Any]) -> Tuple[Any, s
     return hm, ids
 
 
+def release_page_inputs(pws: Any) -> None:
+    """ROUND 7: the page's working set (`_page_inputs`, eight page-sized arrays) is dropped once the slash's turn -- its last reader -- is done, so a
+    page's memory is freed with the page (round 6 kept it on every page's `pws` for the whole run). Memory only."""
+    try:
+        if hasattr(pws, TURN_ATTR):
+            delattr(pws, TURN_ATTR)
+    except Exception:
+        pass
+
+
 def gather_in_order(log: Any, pws: Any, pm: Any, *, file: bool = True, progress: bool = False) -> Optional[Tuple[List[Dict[str, Any]], Dict[str, int]]]:
+    """The slash's turn (`_gather_in_order`); afterwards the page's working set is released (round 7)."""
+    try:
+        return _gather_in_order(log, pws, pm, file=file, progress=progress)
+    finally:
+        release_page_inputs(pws)
+
+
+def _gather_in_order(log: Any, pws: Any, pm: Any, *, file: bool = True, progress: bool = False) -> Optional[Tuple[List[Dict[str, Any]], Dict[str, int]]]:
     """STEP 3 + 5, the slash's turn with the switch on (AFTER the head claim, the accidental ink and the beam ink): every stem read for slashes on the ink the
     earlier READ claims and the claimed heads leave; the head end told by the claimed heads (step 4). A slash claims the page strokes its ink owns
     (`own_strokes_by_ink`) less any an earlier READ claim names -- those it MARKS (`marked`), never takes. Returns `(slashes, reasons)`."""
