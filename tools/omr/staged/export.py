@@ -7712,6 +7712,27 @@ def _ink_seconds_of(rec: "Record") -> Dict[str, Tuple[str, bool]]:
     return out
 
 
+def _written_second_head_holds(rec: "Record", fates: Dict[str, str], sub: str, box: Sequence[float]) -> bool:
+    """ROADMAP 2.625 r2 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, built OFF; 2.333's never "a second box on a head that IS written", by INK):
+    `box` (a refused head box of `sub`'s own bar) holds the centre of exactly one head of a one-stem second as the walk read it along the
+    stem's ink (`second_on_one_stem.boxes_on_its_heads`), and that head's own box is WRITTEN. False with the switch off (no unit)."""
+    seconds = _ink_seconds_of(rec)
+    if not seconds:
+        return False
+    from . import second_on_one_stem as _S1
+    bar = str(sub).split("/")[1:5]
+    for m in seconds:
+        if fates.get(m) not in ("written", "written_relocated") or str(m).split("/")[1:5] != bar:
+            continue
+        v = rec.verdict(Q.HALF_NOTE_HEAD_PLACE, m)
+        if v is None or v.get("value") is None:
+            continue
+        got = _S1.boxes_on_its_heads((v.get("detail") or {}).get("second_heads_ink"), {sub: tuple(box)})
+        if sub in got and int(got[sub]) == int(v["value"]):
+            return True
+    return False
+
+
 def _ink_second_id(e: Dict[str, Any]) -> Optional[str]:
     """ROADMAP 2.625: the one-stem second unit every head of this chord event belongs to, else None (none, or two units)."""
     from . import second_on_one_stem as _S1
@@ -11358,6 +11379,11 @@ def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str,
         pg, b = page_box[sub]
         if any(boxes_overlap(b, w)[0] for w in written[pg]):
             out["a_written_note_on_its_ink"] += 1
+            continue
+        if _written_second_head_holds(rec, fates, sub, b):
+            # ROADMAP 2.625 r2: the box holds the ink of a one-stem second's head that IS written (full-size p9 Horn 294: the D5 boxed
+            # once half and twice whole, the high whole box refused for its value; no box overlap with the written one)
+            out["a_written_second_head_on_its_ink"] += 1
             continue
         if any(boxes_overlap(b, k)[0] for k in kept[pg]):
             out["second_box_on_a_dropped_head"] += 1

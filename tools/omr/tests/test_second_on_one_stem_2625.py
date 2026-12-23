@@ -216,25 +216,36 @@ def test_c_never_where_the_values_differ(on):
 
 
 # ── (d) the arc binder: an end's second mate is never a note the arc passes ─────────────────────────────────────────────────────────────
-def _two_bar_log():
-    """p2 Horns 49 + 50: both cells' real rows, each box's place adjudicated as the pipeline does"""
+def _two_bar_log(cells=("cell/2/0/4/0", "cell/2/0/4/1")):
+    """p2 Horns 49 + 50 (or the cells named): the cells' real rows, each box's place adjudicated as the pipeline does"""
     log = Log()
-    for cell in ("cell/2/0/4/0", "cell/2/0/4/1"):
+    for cell in cells:
         for r in FIX[cell]["rows"]:
             log.observe(Subject.from_key(r["subject"]), r["quantity"], r["value"], reader="geometry", frame="page" if r["quantity"] ==
                         "half_note_heads_along_stem" else "cell:0", **(r["detail"] or {}))
-    for cell in ("cell/2/0/4/0", "cell/2/0/4/1"):
+    for cell in cells:
         for r in _hn_rows(cell):
             adjudicate_one(log, REGISTRY[Q.HALF_NOTE_HEAD_PLACE], Subject.from_key(r["subject"]))
     return log
 
 
-def _mates(log, ends):
+def _head_pool(cells):
+    """the binder's head dicts (`ownership._page_binding`): every notehead box of the cells, from its real `glyph_box` row"""
+    out = []
+    for c in cells:
+        for r in FIX[c]["rows"]:
+            if r["quantity"] == "glyph_box" and (r["detail"] or {}).get("category") == "notehead":
+                x0, y0, x1, y1 = r["detail"]["bbox_page_px"]
+                out.append({"key": r["subject"], "cx": (x0 + x1) / 2.0, "cy": (y0 + y1) / 2.0, "w": x1 - x0, "h": y1 - y0})
+    return out
+
+
+def _mates(log, ends, cells=("cell/2/0/4/0", "cell/2/0/4/1")):
     from tools.omr.staged.adjudicate import Evidence
     from tools.omr.staged.adjudicators import ownership as OW
-    pool = [r["subject"] for c in ("cell/2/0/4/0", "cell/2/0/4/1") for r in _hn_rows(c)]
-    ev = Evidence(log, Subject.from_key("page/2"), REGISTRY[Q.PAGE_ARC_BINDING])
-    return OW._ink_second_mates(ev, ends, pool)
+    page = ends[0].split("/")[1]
+    ev = Evidence(log, Subject.from_key("page/%s" % page), REGISTRY[Q.PAGE_ARC_BINDING])
+    return OW._ink_second_mates(ev, ends, _head_pool(cells))
 
 
 def test_d_his_d5_tie_49_to_50_passes_no_note(on):
@@ -247,3 +258,85 @@ def test_d_his_d5_tie_49_to_50_passes_no_note(on):
 
 def test_d_the_control_fails_with_the_switch_off(off):
     assert not _mates(_two_bar_log(), ("glyph/2/0/4/0/5", "glyph/2/0/4/1/10"))
+
+
+# ── (d) r2: a head of the second boxed again OUTSIDE the walk's unit is that head by its ink (p9 Horn 293 -> 294, his E5 tie) ────────────
+P9 = ("cell/9/1/4/5", "cell/9/1/4/6")
+P9_ENDS = ("glyph/9/1/4/5/7", "glyph/9/1/4/6/3")          # the binder's run 83: his E5 at 293 -> his E5 at 294
+
+
+def test_d_r2_his_e5_tie_293_to_294_passes_no_note(on):
+    """run 83 was written a SLUR (`page_binding_same_pitch_notes_between`): the 294 D5 is boxed three times -- 6/6 (half, in the walk's
+    unit), 6/8 and 6/10 (whole, outside it) -- and the two whole boxes were counted as notes the tie passes. Each holds the D5's ink
+    centre as the walk read it, so each is the second's other head; none is between. His tie (D5+E5/2~, 293 -> 294) is the E5's."""
+    m = _mates(_two_bar_log(P9), P9_ENDS, P9)
+    assert {"glyph/9/1/4/6/6", "glyph/9/1/4/6/8", "glyph/9/1/4/6/10"} <= m
+    assert {"glyph/9/1/4/5/5", "glyph/9/1/4/5/6"} <= m                        # the 293 D5 and its cut piece (by the unit / by its ink)
+    assert not (set(P9_ENDS) & m)
+
+
+def test_d_r2_the_control_fails_without_the_ink_test(on, monkeypatch):
+    """round 1's test (the walk's unit alone) misses the two whole boxes -- the control the r2 rule must beat"""
+    monkeypatch.setattr(S1, "boxes_on_its_heads", lambda ink, boxes: {})
+    m = _mates(_two_bar_log(P9), P9_ENDS, P9)
+    assert "glyph/9/1/4/6/8" not in m and "glyph/9/1/4/6/10" not in m
+    assert "glyph/9/1/4/6/6" in m
+
+
+def test_d_r2_the_control_fails_with_the_switch_off(off):
+    assert not _mates(_two_bar_log(P9), P9_ENDS, P9)
+
+
+def test_d_r2_never_a_box_holding_both_heads_or_neither():
+    """the clause each never guards, on the walk's real heads of 294: a box over both heads' centres cannot say which head it is; a box
+    over neither is no head of the second (the 294 E5 box 6/3 holds only the E5's centre -- it is that head, step 1)"""
+    row = next(r for r in FIX["cell/9/1/4/6"]["rows"] if r["quantity"] == "half_note_heads_along_stem")
+    ink = S1.read_second(row["detail"])["heads_ink"]
+    box = {r["subject"]: r["detail"]["bbox_page_px"] for r in FIX["cell/9/1/4/6"]["rows"] if r["quantity"] == "glyph_box"}
+    e5, d5 = box["glyph/9/1/4/6/3"], box["glyph/9/1/4/6/6"]
+    both = (min(e5[0], d5[0]), min(e5[1], d5[1]), max(e5[2], d5[2]), max(e5[3], d5[3]))
+    got = S1.boxes_on_its_heads(ink, {"e5": e5, "d5": d5, "both": both, "away": (0.0, 0.0, 10.0, 10.0)})
+    assert got == {"e5": 1, "d5": 2}
+
+
+# ── (e) r2: a refused box on a WRITTEN head of the second is not a dropped note (2.333's never, by ink) ──────────────────────────────────
+class _Rec:
+    """the two record calls `export._ink_seconds_of` / `_written_second_head_holds` make, over verdicts adjudicated from the real rows"""
+    def __init__(self, places):
+        self._v = {k: {"subject": k, "outcome": r.outcome.value if hasattr(r.outcome, "value") else r.outcome, "reason": r.reason,
+                       "value": r.value, "detail": dict(r.detail or {})} for k, r in places.items()}
+
+    def verdicts_of(self, q):
+        return list(self._v.values()) if q == Q.HALF_NOTE_HEAD_PLACE else []
+
+    def verdict(self, q, sub):
+        return self._v.get(str(sub)) if q == Q.HALF_NOTE_HEAD_PLACE else None
+
+
+def _p9_294():
+    _, places = _places("cell/9/1/4/6")
+    box = {r["subject"]: r["detail"]["bbox_page_px"] for r in FIX["cell/9/1/4/6"]["rows"] if r["quantity"] == "glyph_box"}
+    return _Rec(places), box
+
+
+def test_e_the_high_whole_box_on_his_written_d5_is_no_dropped_note(on):
+    """p9 Horn 294: 6/8 (whole, refused for its value) holds the D5's ink centre; 6/6, the D5's box in the walk's unit, is written --
+    round 1 marked the bar 'unread note' over a note that is in the file"""
+    E._INK_SECONDS.clear()
+    rec, box = _p9_294()
+    fates = {"glyph/9/1/4/6/6": "written", "glyph/9/1/4/6/3": "written", "glyph/9/1/4/6/8": "duration_abstained"}
+    assert E._written_second_head_holds(rec, fates, "glyph/9/1/4/6/8", box["glyph/9/1/4/6/8"])
+
+
+def test_e_never_where_that_head_is_not_written(on):
+    E._INK_SECONDS.clear()
+    rec, box = _p9_294()
+    fates = {"glyph/9/1/4/6/6": "duration_abstained", "glyph/9/1/4/6/3": "written", "glyph/9/1/4/6/8": "duration_abstained"}
+    assert not E._written_second_head_holds(rec, fates, "glyph/9/1/4/6/8", box["glyph/9/1/4/6/8"])     # only the E5 is written: not its head
+
+
+def test_e_the_control_fails_with_the_switch_off(off):
+    E._INK_SECONDS.clear()
+    rec, box = _p9_294()
+    fates = {"glyph/9/1/4/6/6": "written", "glyph/9/1/4/6/3": "written"}
+    assert not E._written_second_head_holds(rec, fates, "glyph/9/1/4/6/8", box["glyph/9/1/4/6/8"])

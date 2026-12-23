@@ -169,7 +169,8 @@ def adjudicate_half_note_head_place(ev: Evidence) -> Ruling:
         # ROADMAP 2.625: which heads SOUND TOGETHER does not wait on an alteration -- a one-stem second's unit is said here too
         # (`second_on_one_stem`, read by the event and the grouping only; the pitch is never written from it)
         sec_x = {} if second is None or hd is None else {"second_on_one_stem": second["id"],
-                                                         "second_lower": int(hd["step"]) == int(second["steps"][1])}
+                                                         "second_lower": int(hd["step"]) == int(second["steps"][1]),
+                                                         "second_heads_ink": second.get("heads_ink") or []}
         if not lost and hd is not None and not hd.get("contested"):
             return Ruling.abstain("half_note_accidental_beside_it_unbound", accidentals=unbound, place_read=int(hd["step"]), **sec_x)
         return Ruling.abstain("half_note_accidental_beside_it_unbound", accidentals=unbound, **sec_x)
@@ -184,7 +185,9 @@ def adjudicate_half_note_head_place(ev: Evidence) -> Ruling:
     keeper = d.get("keeper")
     if not keeper or refused.get(keeper, True) or head_of.get(keeper) != i:
         keeper = writer[int(i)]
-    extra = {} if second is None else {"second_on_one_stem": second["id"], "second_lower": int(hd["step"]) == int(second["steps"][1])}
+    # r2: the two heads' places as the walk read them on the ink (`second_heads_ink`), so a later reader can tell a box of the unit's own head by its ink
+    extra = {} if second is None else {"second_on_one_stem": second["id"], "second_lower": int(hd["step"]) == int(second["steps"][1]),
+                                       "second_heads_ink": second.get("heads_ink") or []}
     if keeper != me:
         return Ruling(value=int(hd["step"]), reason="half_note_head_seen_again", used=(row.id,),
                       detail=dict(keeper=keeper, side=hd.get("side"), margin=hd.get("margin"), **extra))

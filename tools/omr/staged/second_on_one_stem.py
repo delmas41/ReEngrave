@@ -80,7 +80,28 @@ def read_second(detail: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
     unit = sorted(str(k) for k in (d.get("unit") or []))
     if not unit:
         return None
-    return {"stem": w.get("stem"), "steps": (sa, sb), "id": "%s@stem%s" % (unit[0], w.get("stem"))}
+    ink = [[round(float(h["x"]), 1), round(float(h["y"]), 1), int(h["step"])] for h in (a, b)
+           if h.get("x") is not None and h.get("y") is not None]
+    return {"stem": w.get("stem"), "steps": (sa, sb), "id": "%s@stem%s" % (unit[0], w.get("stem")),
+            "heads_ink": ink if len(ink) == 2 else []}
+
+
+def boxes_on_its_heads(heads_ink: Any, boxes: Dict[str, Tuple[float, float, float, float]]) -> Dict[str, int]:
+    """ROADMAP 2.625 r2. Which of `boxes` (key -> page box x0, y0, x1, y1, all of the unit's own bar) are a head of this second BY ITS INK: the
+    box holds the centre of exactly ONE of the two heads the walk read along the stem's ink (`heads_ink`, `[x, y, step]` page px) -- a head
+    boxed two or three times, or boxed a little high or low, is that head whatever its box's class or centre (full-size p9 Horn 294: the
+    second's D5 boxed once half and twice whole). The box only says where to look; the head's place is the walk's. NEVER a box holding both
+    heads' centres (cannot tell which head it is) or neither. Returns key -> the head's step. Pure."""
+    hs = [h for h in (heads_ink or ()) if isinstance(h, (list, tuple)) and len(h) == 3]
+    if len(hs) != 2:
+        return {}
+    out: Dict[str, int] = {}
+    for k, b in boxes.items():
+        x0, y0, x1, y1 = (float(v) for v in b)
+        inside = [int(h[2]) for h in hs if x0 <= float(h[0]) <= x1 and y0 <= float(h[1]) <= y1]
+        if len(inside) == 1:
+            out[k] = inside[0]
+    return out
 
 
 #: the `Q.HALF_NOTE_HEAD_PLACE` abstention that still names the unit: only the PITCH waits on an accidental nobody bound
