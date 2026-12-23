@@ -23,7 +23,7 @@ verdict ahead of the geometry row where one is DECIDED.
 """
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Any, Dict, Optional
 
 from ..adjudicate import Evidence, Mode, Ruling, decision
 from ..record import ABSTAIN, Kind, Q, Scope
@@ -142,10 +142,18 @@ def adjudicate_half_note_head_place(ev: Evidence) -> Ruling:
         if j is not None and not refused[k] and j not in writer:
             writer[j] = k
     steps = sorted(int(h["step"]) for h in heads)
+    second = None
     if any(b - a == 1 for a, b in zip(steps, steps[1:])):
         # round 6: a second on one stem is two notes (Sean 2026-12-22), but the file writes the head beside the stem as a LATER note
         # (the onset reader does not join it to its chord): moving its boxes turned a right note into a lost one (p2 Horns 49). Left as it is.
-        return Ruling.abstain("half_note_second_left_as_it_is", steps=steps)
+        # ROADMAP 2.625 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, built OFF): the onset readers now join the two heads of a second found
+        # along ONE stem's ink, on opposite sides of it, the higher on the right ("stem shares seconds which put note heads on both sides
+        # of the stem", Sean 2026-10-26; "Yes, always", 2026-11-13) -- `rhythm.adjudicate_event` and EXPORT `_group_chords` /
+        # `_wind_columns` read the unit named here -- so for such a unit only the abstention is lifted and each box takes the place the
+        # walk read (ink). NEVER the same side, the higher on the left, two stems, beyond the staff, a black head.
+        second = _second_on_one_stem(d)
+        if second is None:
+            return Ruling.abstain("half_note_second_left_as_it_is", steps=steps)
     cell = Subject.from_key("cell/%d/%d/%d/%d" % (row.subject.page, row.subject.system, row.subject.staff, row.subject.cell))
     unbound = [v.subject.to_key() for v in ev.verdicts(Q.ACCIDENTAL_OWNER, scope=Scope.SELF_AND_DESCENDANTS, subject=cell)
                if v.outcome is not Outcome.DECIDED]
@@ -172,8 +180,19 @@ def adjudicate_half_note_head_place(ev: Evidence) -> Ruling:
     keeper = d.get("keeper")
     if not keeper or refused.get(keeper, True) or head_of.get(keeper) != i:
         keeper = writer[int(i)]
+    extra = {} if second is None else {"second_on_one_stem": second["id"], "second_lower": int(hd["step"]) == int(second["steps"][1])}
     if keeper != me:
         return Ruling(value=int(hd["step"]), reason="half_note_head_seen_again", used=(row.id,),
-                      detail=dict(keeper=keeper, side=hd.get("side"), margin=hd.get("margin")))
+                      detail=dict(keeper=keeper, side=hd.get("side"), margin=hd.get("margin"), **extra))
     return Ruling(value=int(hd["step"]), reason="half_note_head_read", used=(row.id,),
-                  detail=dict(side=hd.get("side"), margin=hd.get("margin"), heads_in_unit=len(heads), boxes_in_unit=len(unit)))
+                  detail=dict(side=hd.get("side"), margin=hd.get("margin"), heads_in_unit=len(heads), boxes_in_unit=len(unit), **extra))
+
+
+def _second_on_one_stem(d: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.625: the one-stem second GATHER's walk read in this unit (`second_on_one_stem.read_second`, the INK row) where the switch is
+    on, else None. Never a black head: the walk reads heads only against the page's own HOLLOW heads and files only hollow boxes, so a black
+    second is never a unit here (it is right by its boxes and left alone); a black box the walk gave no head is left as it is."""
+    from .. import second_on_one_stem as _S1
+    if not _S1.enabled():
+        return None
+    return _S1.read_second(d)

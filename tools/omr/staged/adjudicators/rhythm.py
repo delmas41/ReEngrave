@@ -35,6 +35,7 @@ from ... import voicing as _legacy_voicing
 
 from .. import margins as _margins
 from .. import one_chord as _one_chord
+from .. import second_on_one_stem as _second_on_one_stem
 from .. import movements as _movements
 from ..record import (ABSTAIN, DOCUMENT, Kind, Outcome, Q, READERS, Scope,
                       State, Subject, meter_at)
@@ -6656,6 +6657,40 @@ def _second_group_of(g, groups, second_ok):
     return found
 
 
+def _join_ink_seconds(ev: Evidence, groups: List[List[int]]) -> int:
+    """ROADMAP 2.625 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, built OFF). THE RULE, Sean's: *"stem shares seconds which put note heads
+    on both sides of the stem"* (2026-10-26); *"any 2 notes that are a step away will always be on opposite sides of the stem"*
+    (2026-12-22). OURS, as a musician says it: two heads a line and the next space apart, found along ONE stem's ink on opposite sides of
+    it (the higher on the right), sound together -- one event at that stem. Read from INK: `Q.HALF_NOTE_HEAD_PLACE` decided with
+    `second_on_one_stem` (the unit GATHER's walk read, `second_on_one_stem.read_second`); every box of the unit -- a head boxed twice or cut
+    in pieces is the same head by its ink -- joins the one event, whatever its box's centre. NEVER a box the walk did not decide; never
+    where two of the groups also hold heads outside the unit (cannot tell which event the stem's is: left as it is). Joins in place;
+    returns how many groups were folded in."""
+    unit_of: Dict[int, str] = {}
+    for grp in groups:
+        for g in grp:
+            sub = Subject(Kind.GLYPH, page=ev.subject.page, system=ev.subject.system, staff=ev.subject.staff, cell=ev.subject.cell, glyph=g)
+            v = ev.verdict(Q.HALF_NOTE_HEAD_PLACE, subject=sub)
+            if v is not None and v.outcome is Outcome.DECIDED and (v.detail or {}).get("second_on_one_stem"):
+                unit_of[g] = str(v.detail["second_on_one_stem"])
+    joined = 0
+    for uid in sorted(set(unit_of.values())):
+        idx = [i for i, grp in enumerate(groups) if any(unit_of.get(g) == uid for g in grp)]
+        if len(idx) < 2:
+            continue
+        mixed = [i for i in idx if any(unit_of.get(g) != uid for g in groups[i])]
+        if len(mixed) > 1:
+            continue
+        keep = mixed[0] if mixed else idx[0]
+        for i in idx:
+            if i != keep:
+                groups[keep].extend(groups[i])
+                groups[i] = []
+                joined += 1
+        groups[:] = [grp for grp in groups if grp]
+    return joined
+
+
 @decision(
     quantity=Q.EVENT,
     checkable=Checkable.CHECKABLE,
@@ -6675,7 +6710,7 @@ def _second_group_of(g, groups, second_ok):
     # whose stems were read and whose directions all abstained is a real state
     # and the two fields are how it is told from a bar with no stems at all.
     wants=(Q.GLYPH_BOX, Q.NOTEHEAD_CLASS, Q.REST, Q.STEM, Q.STEM_DIRECTION, Q.UNISON_VOICES, Q.HEAD_STEM, Q.GLYPH_OWNER,
-           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),     # ROADMAP 2.603 r5: a refused FOUND head takes no part (only with the switch on)
+           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.HALF_NOTE_HEAD_PLACE),     # ROADMAP 2.625: a one-stem second read along its stem (switch on only)     # ROADMAP 2.603 r5: a refused FOUND head takes no part (only with the switch on)
     reasons=("x_clustered", "nothing_to_group"),
     mode=Mode.ADDITIVE,
     subjects_from=(Q.NOTEHEAD_CLASS, Q.REST),
@@ -6808,6 +6843,7 @@ def adjudicate_event(ev: Evidence) -> Ruling:
                 separated += 1
         else:
             target.append(g)
+    ink_seconds_joined = _join_ink_seconds(ev, groups) if _second_on_one_stem.enabled() else 0
 
     events = [{"glyphs": sorted(grp),
                "x": round(sum(boxes[i][0] for i in grp) / len(grp), 2),
@@ -6863,6 +6899,7 @@ def adjudicate_event(ev: Evidence) -> Ruling:
                 "directions_decided": len(directions),
                 **({"unison_split": unison_split, "unison_kept_whole": unison_kept_whole}
                    if (unison_split or unison_kept_whole) else {}),
+                **({"ink_seconds_joined": ink_seconds_joined} if ink_seconds_joined else {}),
                 "stem_evidence": stem_state.value},
     )
 
