@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-22 -- ROADMAP 2.622 LANDED (lane-2.622, 4779ada32; merge 50c7db4ac): a sign goes with its note, default ON
+
+STAGED ADJUDICATE (`ownership.adjudicate_accidental_owner`), switch `OMR_SIGN_GOES_WITH_ITS_NOTE` deny-list, unset = ON (0, empty, false, no, off disable). A sign whose own staff was lost on nearness alone now goes with the note it stands before, read from the ink (the strokes each mark owns, a ledger-line note's place by its ledger lines), never with the staff whose box lies nearer; where a note of each staff stands at the sign it abstains as before. Brahms p4: ten pitches, five ties and four slurs right, nothing right -> wrong; full-size Litolff unchanged. Fast tier 14480 passed / 0 failed; check TOTAL 244.
+
 ## 2026-12-22 -- ROADMAP 2.619 LANDED (lane-2.619, 6ac2316e2): comments that stated the wrong default now state the code's
 
 WORDS ONLY apart from `tools/omr/staged/flow_map.py` (its detail-key gap check now sees a key filed through a module-level string constant, so the `head_ink_guess` false alarm is gone) and one data string in `wiring.py` (`OMR_INK_GATE_MORE_DECIDERS` read `default OFF`; the code reads ON). 142 comment lines corrected, two cells of `docs/flags-2026-09.md`, `docs/data-flow.md` regenerated; the code of the other 21 touched `.py` files is identical with comments and docstrings stripped. Fast tier on the merged tree 14466 passed, 0 failed; check TOTAL 244. Not mended, reported to Sean: the LilyPond writer puts in treble clef and C major, plain, where a staff's clef or key is unread.

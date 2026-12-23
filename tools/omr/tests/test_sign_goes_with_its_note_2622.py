@@ -1,4 +1,4 @@
-"""ROADMAP 2.622 (STAGED ADJUDICATE, flag `OMR_SIGN_GOES_WITH_ITS_NOTE`, default OFF): an accidental goes with its note, never with the
+"""ROADMAP 2.622 (STAGED ADJUDICATE, flag `OMR_SIGN_GOES_WITH_ITS_NOTE`, default ON): an accidental goes with its note, never with the
 nearer staff.
 
 Sean 2026-12-22, asked whether a sign printed just before a note on ledger lines always belongs to that note even when it sits closer to
@@ -84,7 +84,7 @@ def _owner(cells, glyph: str, on: bool, monkeypatch):
     if on:
         monkeypatch.setenv(OW.SIGN_GOES_WITH_ITS_NOTE_ENV, "1")
     else:
-        monkeypatch.delenv(OW.SIGN_GOES_WITH_ITS_NOTE_ENV, raising=False)
+        monkeypatch.setenv(OW.SIGN_GOES_WITH_ITS_NOTE_ENV, "0")
     v = _log(*cells).verdict(Q.ACCIDENTAL_OWNER, Subject.from_key(glyph))
     return (v.value if v.outcome is Outcome.DECIDED else None), v.reason, dict(v.detail or {})
 
@@ -103,9 +103,9 @@ LOST = [
 ]
 
 
-def test_flag_is_off_by_default(monkeypatch):
+def test_flag_is_on_by_default(monkeypatch):
     monkeypatch.delenv(OW.SIGN_GOES_WITH_ITS_NOTE_ENV, raising=False)
-    assert OW.sign_goes_with_its_note_enabled() is False
+    assert OW.sign_goes_with_its_note_enabled() is True
     for v in ("0", "", "no", "false", "off"):
         monkeypatch.setenv(OW.SIGN_GOES_WITH_ITS_NOTE_ENV, v)
         assert OW.sign_goes_with_its_note_enabled() is False

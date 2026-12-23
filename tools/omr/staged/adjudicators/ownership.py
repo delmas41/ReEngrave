@@ -5621,7 +5621,7 @@ _ACC_MAX_DY_POSITIONS = 1.4
 _ACC_AMBIGUOUS_MARGIN_POSITIONS = 0.5
 
 
-#: ── ROADMAP 2.622, a sign goes with its note (flag `OMR_SIGN_GOES_WITH_ITS_NOTE`, default OFF; allow-list) ───────────────
+#: ── ROADMAP 2.622, a sign goes with its note (flag `OMR_SIGN_GOES_WITH_ITS_NOTE`, default ON; deny-list) ───────────────
 #:
 #: THE RULE, as a musician says it (Sean 2026-12-22: *"accidentals should go with notes not proximity to staff lines"*; page-facts
 #: §3): a sign belongs to the note it stands before, and so to that note's staff. NEVER to a staff because its box lies nearer.
@@ -5642,8 +5642,8 @@ SIGN_GOES_WITH_ITS_NOTE_ENV = "OMR_SIGN_GOES_WITH_ITS_NOTE"
 
 
 def sign_goes_with_its_note_enabled() -> bool:
-    """`OMR_SIGN_GOES_WITH_ITS_NOTE` (ROADMAP 2.622), default OFF: on only for 1/true/yes/on."""
-    return os.environ.get(SIGN_GOES_WITH_ITS_NOTE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_SIGN_GOES_WITH_ITS_NOTE` (ROADMAP 2.622), default ON (deny-list): off only for 0/empty/false/no/off."""
+    return os.environ.get(SIGN_GOES_WITH_ITS_NOTE_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def _own_ink_extents(ev: Evidence, cell: Any) -> Tuple[Dict[str, Tuple[float, float, float, float]], Dict[str, List[str]], Optional[str]]:
@@ -5841,7 +5841,7 @@ def _sign_goes_with_its_note(ev: Evidence, cell: Any, acc: Any, alteration: Any,
            Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.GLYPH_OWNER,
            Q.KEYSIG_MARKER, Q.REST_IS_NOT_A_REST, Q.CLEF, Q.STROKE_OWNER,
            Q.CLAIMED_AREA,       # ROADMAP 2.556 r3: `own_sign_marks` reads the clef's own-ink claim and the key object's pieces (flag OMR_KEY_OWN_SIGNS)
-           # ROADMAP 2.622 (flag OMR_SIGN_GOES_WITH_ITS_NOTE, OFF): the strokes each mark owns, a ledger-line note's place by its ledger
+           # ROADMAP 2.622 (flag OMR_SIGN_GOES_WITH_ITS_NOTE, default ON): the strokes each mark owns, a ledger-line note's place by its ledger
            # lines, and the sign's copies in other staves -- read only for a sign its own staff lost on nearness alone
            Q.STROKE, Q.FAR_HEAD_LEDGER_POSITION, Q.PAGE_MARK),
     subjects_from=Q.ACCIDENTAL_STAFF_POSITION,
