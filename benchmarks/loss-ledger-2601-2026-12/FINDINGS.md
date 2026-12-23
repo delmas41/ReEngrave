@@ -1460,3 +1460,24 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   clefs 315 read + 8 guessed, keys 309 + 21, both nights alike.
 - PROCESS LESSON: pairing his bars by place made a fixed barline look like six marks gone wrong; a compare across a changed
   barline is read at the seam before it is counted.
+
+## The slash and the claim order, read in the tree (2026-12-23 morning; the manager, code and crops only, nothing run; Sean: *"For slashes. It sounds like it may need to move on the order in which it reads? Are we claiming ink they way I want it to? A dynamic or word should already be claimed. How is this happening?"*)
+- THE TURN (STAGED GATHER, `claim_order.CLAIM_ORDER`): clef, key, key change, word and dynamic (11), rests (14), THE SLASH
+  (15), accidental ink (16-17), heads (19-20), page stems (21), page beams (22). His reading order (2026-10-16, page-facts
+  section 1) is notehead, stem, beam or flag, chord, THEN the slash. The slash was put before the heads on 2026-11-08/09
+  (2.276) because the detector draws a notehead box on a slash and the slash's claim is what refuses that box.
+- WHAT IT KNOWS AT ITS TURN: `page_tremolo` asks NO claim row (`asks=()`). It is handed the detector's notehead boxes and
+  (`held_boxes`) the detector's dynamic-letter, beam and flag boxes; a candidate with half its box inside one of those boxes
+  is given up. It finds its own stem (`_stem_core`). It never sees the heads, stems or beams the page reads from ink, which
+  are read after it. BOX OR INK: the give-up test is a box test.
+- DYNAMICS: a spelled dynamic has held its letters' INK since 2026-12-10 (2.407, `letter_ink_runs` on the claim row), and
+  the slash reader was never connected to it. The crops of Timpani 52 and 296 (`l2623/r3/leftovers/15.png`, `14.png`) show
+  the ff's foot touching the slash, so the letter's box covers the slash's left side. NOT TRACED: whether today's reader
+  loses Timpani 52, 168, 296 by that test (the dry run did, with boxes handed in).
+- NOT AN ORDER MATTER: Cello 53 -- the key reader, which stands earlier, read the slash on a half note's stem as a flat of a
+  key change (a key change claims its rectangle); Bassoon 163 -- the natural's five-space box was handed in by the dry run
+  only; in the pipeline accidentals claim after the slash.
+- OURS, NOT BUILT: read the slash where he put it (after the page's heads, stems and beams), asking the claims' ink and the
+  page's read stems instead of detector boxes; the false head box on a slash then has to be refused another way (a head
+  stands at a stem's end, a slash across its middle). A dry run first; put to Sean.
+
