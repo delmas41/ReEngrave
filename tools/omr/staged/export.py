@@ -65,6 +65,7 @@ from . import adjudicate as A
 from . import arc_claim as _arc_claim
 from . import page_arc_bind as _page_arc_bind
 from . import head_place_ink as _hpi_words
+from . import arc_seen_not_joined as _arc_seen     # ROADMAP 2.621 (OFF): an arc we see is drawn blue where we cannot join it
 from . import not_dropped as _not_dropped        # ROADMAP 2.594: the switches (default ON since 2026-12-17) of 'nothing we had in hand is dropped without a trace'
 # ⚠️ Imported as a bare module name, not through the dotted module path:
 # `wiring.details` matches a detail key by bare substring, and a dot followed
@@ -5816,6 +5817,205 @@ def _mark_slur_over_its_own_tie(slurs: Sequence[Tuple[int, Any, Any, Any]], ties
         counters["slur_over_its_own_tie_drawn_unread"] = counters.get("slur_over_its_own_tie_drawn_unread", 0) + 1
 
 
+def _seen_line_in_file(run: Dict[str, Any], marks: Dict[str, Dict[str, bool]], runs: Sequence[Dict[str, Any]]) -> bool:
+    """ROADMAP 2.621: does the FILE already draw this traced run (round 1's `drawn`)? A written run whose kind's mark is on its notes (a tie: its first note
+    tied on or its second tied from; a slur: its first note's chord starts or ends a slur; or both notes carry an arc and another written run of the kind
+    shares a note); a kind-unread run bound at both ends (2.595 r3 draws it dashed red); an edge run whose note carries an arc. `marks` is the file's arcs
+    per written note BEFORE this rule draws anything."""
+    st, sp = marks.get(str(run.get("start"))), marks.get(str(run.get("stop")))
+    if run.get("status") == _page_arc_bind.WRITTEN:
+        k = run.get("kind")
+        ok = bool(st and sp and ((k == "tie" and (st["tie_start"] or sp["tie_stop"])) or (k == "slur" and st["slur"])))
+        if not ok and st and sp and (st["tie"] or st["slur"]) and (sp["tie"] or sp["slur"]):
+            ok = any(o is not run and o.get("status") == _page_arc_bind.WRITTEN and o.get("kind") == k
+                     and {o.get("start"), o.get("stop")} & {run.get("start"), run.get("stop")} for o in runs)
+        return ok
+    if run.get("kind_unread") and run.get("start") and run.get("stop"):
+        return True
+    if run.get("edge"):
+        eh = marks.get(str(run.get("edge_head") or ""))
+        if eh and (eh["slur"] or eh["tie"]):
+            return True
+    return False
+
+
+def _draw_seen_not_joined(rec: Record, parts: Sequence[Sequence[StaffRun]], pa_plan: Dict[str, Any],
+                          slur_spans: Dict[int, List[Tuple[int, Any, Any]]], voice_maps: Dict[int, Dict[int, int]],
+                          open_runs: Sequence[Dict[str, Any]], dropped: Dict[str, int], counters: Dict[str, int],
+                          tie_report: Optional[Dict[str, Any]] = None) -> None:
+    """ROADMAP 2.621 (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`, default OFF; the rule and its nevers are `arc_seen_not_joined`'s). STAGED EXPORT, after every part's
+    arcs: each traced page-arc line the file draws in no arc is drawn ONCE as a blue dashed slur (`seen_slur_numbers`, written by `_dashed_seen_slurs`; the
+    LilyPond twin in `lilypond._lily_event_marked`) with blue words on its first note (`seen_arc_words`, `_seen_arc_word_xml`), its kind open. Only
+    `slur_states` and these marks are added to the two notes: no note, voice, chord, length or accidental is touched, and nothing here is read by
+    `_decide_wind_voice_bars` (2.595 r10: a mark never gives a bar's voices back). Every line not drawn is counted in `arcs_not_written` by its reason."""
+    index = _arc_seen.ink_index(list(rec.obs_of(Q.PAGE_ARC)) + list(rec.obs_of(Q.GLYPH_STROKES)) + list(rec.obs_of(Q.PAGE_STROKE))
+                                + list(rec.obs_of(Q.CLAIMED_AREA)))
+    # the WRITTEN notes, by glyph: each copy (a staff written in two parts has two), its part, bar, event
+    heads: Dict[str, List[Dict[str, Any]]] = {}
+    ev_dets: Dict[Tuple[int, int, int], List[Dict[str, Any]]] = {}
+    for pi, part in enumerate(parts):
+        measures = _flatten_part(part)[0]
+        for m_idx, m in enumerate(measures):
+            dets = m["detections"] or []
+            if not any(d.get("category") == "notehead" for d in dets):
+                continue
+            for e_i, ev in enumerate(_group_chords(dets)):
+                hs = [d for d in (ev.get("noteheads") or ()) if d.get("glyph") and not d.get("unison_twin")]
+                ev_dets[(pi, m_idx, e_i)] = list(ev.get("noteheads") or ())
+                for d in hs:
+                    heads.setdefault(str(d["glyph"]), []).append(dict(pi=pi, m=m_idx, det=d, ev=(pi, m_idx, e_i)))
+    # the file's own arcs per written note, before anything is drawn here (a slur hangs on the chord; a tie on its head)
+    marks: Dict[str, Dict[str, bool]] = {}
+    for g, copies in heads.items():
+        mk = dict(slur=False, tie=False, tie_start=False, tie_stop=False)
+        for c in copies:
+            if any(x.get("slur_states") for x in ev_dets[c["ev"]]):
+                mk["slur"] = True
+            mk["tie_start"] |= bool(c["det"].get("tied_to_next"))
+            mk["tie_stop"] |= bool(c["det"].get("tied_from_prev"))
+        mk["tie"] = mk["tie_start"] or mk["tie_stop"]
+        marks[g] = mk
+    notes = {g: dict(staff=_arc_seen.staff_of_glyph(g), boxes=_arc_seen.note_ink_boxes(index, g)) for g in heads}
+    runs: List[Dict[str, Any]] = []
+    seen_keys = set()
+    for r_ in pa_plan["runs"]:
+        key = (r_.get("row"), r_.get("piece"))
+        if r_.get("row") is None or key in seen_keys:
+            continue
+        seen_keys.add(key)
+        runs.append(r_)
+    lines = []
+    for r_ in runs:
+        ik = _arc_seen.line_ink(index, r_)
+        home = _arc_seen.staff_of_glyph(str(r_.get("home") or "").replace("staff/", "glyph/"))
+        if ik is None or home is None:
+            if not _seen_line_in_file(r_, marks, runs):
+                dropped[_arc_seen.COUNT_PREFIX + "line_has_no_points_in_the_record"] += 1
+            continue
+        lines.append(dict(key=(r_.get("row"), r_.get("piece")), run=r_, page=home[0], home=home, ink=ik, in_file=_seen_line_in_file(r_, marks, runs)))
+
+    def _x(d: Dict[str, Any]) -> float:
+        x = _head_x_centre(d)
+        return float(x) if x is not None else 0.0
+
+    def same_note(a: str, b: str) -> bool:
+        if {c["ev"] for c in heads[a]} & {c["ev"] for c in heads[b]}:
+            return True
+        # two voices at one beat (a bar the wind rule split) are written as two events: still one place in time
+        ga, gb = a.split("/"), b.split("/")
+        if ga[:5] != gb[:5]:
+            return False
+        da, db = heads[a][0]["det"], heads[b][0]["det"]
+        try:
+            w = max(float(da["bbox_page"][2]), float(db["bbox_page"][2]))
+        except (KeyError, TypeError, ValueError, IndexError):
+            return False
+        return abs(_x(da) - _x(db)) <= 0.6 * w
+
+    def order(g: str) -> Tuple[int, float]:
+        q = g.split("/")
+        return (int(q[4]) if len(q) > 4 and q[4].isdigit() else 0, _x(heads[g][0]["det"]))
+
+    def curve_on(a: str, b: str) -> bool:
+        """BY NOTES: one curve of the file joins a's note to b's note -- a slur number started at a's chord and stopped at b's in one part, or a tie
+        from a head of a's chord to a head of b's."""
+        for ca in heads[a]:
+            for cb in heads[b]:
+                if ca["pi"] != cb["pi"]:
+                    continue
+                da, db = ev_dets[ca["ev"]], ev_dets[cb["ev"]]
+                starts = {s_[0] for x in da for s_ in (x.get("slur_states") or ()) if s_[1] == "start"}
+                stops = {s_[0] for x in db for s_ in (x.get("slur_states") or ()) if s_[1] == "stop"}
+                if starts & stops:
+                    return True
+                if any(x.get("tied_to_next") for x in da) and any(x.get("tied_from_prev") for x in db):
+                    return True
+        return False
+
+    def loose(a: str, b: str) -> bool:
+        return (any(x.get("slur_states") or x.get("tied_to_next") for c in heads[a] for x in ev_dets[c["ev"]])
+                and any(x.get("slur_states") or x.get("tied_from_prev") for c in heads[b] for x in ev_dets[c["ev"]]))
+
+    def draw(dec: Dict[str, Any]) -> Optional[str]:
+        a, b = dec["first"], dec["last"]
+        both = sorted({c["pi"] for c in heads[a]} & {c["pi"] for c in heads[b]})
+        if not both:
+            return _arc_seen.NO_PART_HOLDS_BOTH_NOTES
+        why = None
+        for pi in both:
+            ca = next(c for c in heads[a] if c["pi"] == pi)
+            cb = next(c for c in heads[b] if c["pi"] == pi)
+            first, last = ca["det"], cb["det"]
+            vm = voice_maps.get(pi)
+            if vm is None:
+                vm = voice_maps[pi] = _voice_of_notehead(rec, parts[pi])
+            if not _slur_in_one_voice(vm, first, last):
+                why = _arc_seen.ENDS_IN_TWO_VOICES
+                continue
+            xa, xz = _head_x_centre(first), _head_x_centre(last)
+            if xa is None or xz is None:
+                why = _arc_seen.HEAD_X_UNKNOWN
+                continue
+            if (first.get("unison_head") or last.get("unison_head")) and first.get("pitch") and first.get("pitch") == last.get("pitch"):
+                why = _arc_seen.UNISON_SAME_PITCH          # as `_drop_unison_same_pitch_slurs`: the unison's two ties, never a slur on voice 1
+                continue
+            p0, p1 = (ca["m"], xa), (cb["m"], xz)
+            if p0 > p1:
+                p0, p1, first, last = p1, p0, last, first
+            busy = {n for n, s0, s1 in slur_spans.get(pi, ()) if not (s1 < p0 or p1 < s0)}
+            # a number already on either chord, whichever x its own head stands at: one number starting and stopping on one chord is dropped as a
+            # curve to nowhere (`voicing._chord_span_states`), taking the other slur's end with it (Litolff p2 Flute bar 5)
+            busy |= {int(st_[0]) for c_ in (ca, cb) for x_ in ev_dets[c_["ev"]] for st_ in (x_.get("slur_states") or ())}
+            number = next((n for n in range(1, _legacy._MAX_SLUR_NUMBER + 1) if n not in busy), None)
+            if number is None:
+                why = _arc_seen.PAST_THE_SLUR_NUMBER_CEILING
+                continue
+            slur_spans.setdefault(pi, []).append((number, p0, p1))
+            first.setdefault("slur_states", []).append((number, "start"))
+            last.setdefault("slur_states", []).append((number, "stop"))
+            first.setdefault("seen_slur_numbers", []).append((number, dec["row"]))
+            last.setdefault("seen_slur_stop_numbers", []).append((number, dec["row"]))
+            first.setdefault("seen_arc_words", []).append(_arc_seen.guess_of(dec))
+            for c_, role_ in ((ca, "start"), (cb, "stop")) if ca["det"] is first else ((cb, "start"), (ca, "stop")):
+                # a curve drawn here is one the page wrote at this note: another open arc's red words on it stay (`not_dropped.open_arc_words`
+                # counts the chord's slurs against each head's written runs, so every head of the chord counts it)
+                for d_ in ev_dets[c_["ev"]]:
+                    d_.setdefault("arc_runs_written", {})
+                    d_["arc_runs_written"][role_] = d_["arc_runs_written"].get(role_, 0) + 1
+            dec["part"] = pi
+            return None
+        return why
+
+    decisions = _arc_seen.choose(lines, notes, same_note=same_note, order=order, curve_on=curve_on, draw=draw, index=index, loose=loose)
+    drawn_rows = {d["row"] for d in decisions if d["drawn"]}
+    # an open run now drawn blue: its own red words go (the blue curve and its words stand for it); another open run's words at that note stay
+    if drawn_rows and open_runs:
+        still: Dict[Tuple[str, str], int] = collections.Counter()
+        for r_ in open_runs:
+            if str(r_.get("row")) not in drawn_rows:
+                for g_, role_ in _not_dropped.open_run_notes(r_):
+                    still[(str(g_), role_)] += 1
+        for r_ in open_runs:
+            if str(r_.get("row")) not in drawn_rows:
+                continue
+            for g_, role_ in _not_dropped.open_run_notes(r_):
+                if still[(str(g_), role_)]:
+                    continue
+                for c in heads.get(str(g_), ()):
+                    w_ = c["det"].get("open_arc_words")
+                    if w_ and (ARC_KIND_UNREAD_WORD, role_) in w_:
+                        w_.remove((ARC_KIND_UNREAD_WORD, role_))
+                        counters["seen_arc_red_words_replaced_by_its_blue_curve"] += 1
+    for d in decisions:
+        if d["drawn"]:
+            counters["arc_seen_not_joined_drawn"] += 1
+            counters["slur_spans_marked"] += 1          # a slur span marked like any other: `arcs_not_written`'s "marked less written" stays a partition
+        else:
+            dropped[_arc_seen.COUNT_PREFIX + str(d["why"])] += 1
+    if tie_report is not None:
+        tie_report["seen_not_joined"] = decisions
+
+
 def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
                counters: Dict[str, int],
                tie_report: Optional[Dict[str, Any]] = None
@@ -5892,7 +6092,9 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
             place = _hn_place(v.get("outcome"), v.get("value"), v.get("reason"), v.get("detail"))
             if place is not None:
                 across_positions[str(v["subject"])] = place
-    for part in parts:
+    seen_slur_spans: Dict[int, List[Tuple[int, Any, Any]]] = {}       # ROADMAP 2.621: each part's numbered slurs, (number, from, to)
+    seen_voice_maps: Dict[int, Dict[int, int]] = {}
+    for part_i, part in enumerate(parts):
         measures, per_measure_arcs, kinds, spacings, tops, breaks = \
             _flatten_part(part)
         if not measures or not (any(per_measure_arcs) or bound_slurs or across_edges or pa_ties or unread_runs or open_runs):
@@ -5902,6 +6104,7 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
             _mark_open_runs(measures, open_runs, counters,
                             written=[r_ for r_ in (pa_plan["runs"] if pa_plan is not None else ()) if r_.get("status") == "written"])
         voice_of = _voice_of_notehead(rec, part)
+        seen_voice_maps[part_i] = voice_of
         # ⚠️ An arc is drawn to a note's STEM, not to its head. See
         # `_stem_probes`: this is the `_beam_levels` fault one family over,
         # and the pad that would otherwise have to grow sits in an interval
@@ -6032,6 +6235,7 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
                     last.setdefault("unread_slur_stop_numbers", []).append(number)
                 _tag_slur_run_number(number, first, last)
                 part_slurs.append((number, first, last, _a))
+                seen_slur_spans.setdefault(part_i, []).append((number, _a, _b))
                 counters["slur_spans_marked"] += 1
         if part_slurs and part_ties and _page_arc_bind.unread_kind_drawn_enabled():
             _mark_slur_over_its_own_tie(part_slurs, part_ties, counters)
@@ -6042,6 +6246,10 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
         # READING shortfall and belongs in the record, not in the silence.
         if merged > n_spans:
             dropped["arc_binds_fewer_than_two_notes"] += merged - n_spans
+    if pa_plan is not None and _arc_seen.enabled():
+        # ROADMAP 2.621 (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`, default OFF): a traced arc line whose ink is in no arc of the file is drawn once, blue, its kind
+        # open -- AFTER every part's arcs, so the file's own curves are known (the guard by notes) and no note, voice or chord is touched
+        _draw_seen_not_joined(rec, parts, pa_plan, seen_slur_spans, seen_voice_maps, open_runs, dropped, counters, tie_report)
     if across_edges:
         counters["arc_across_systems_edge_pieces"] = len(across_edges)
     for curve, c in bound_slurs.items():
@@ -9504,6 +9712,55 @@ def _dashed_unread_slurs(ev: Optional[Dict[str, Any]], xml: str) -> str:
                           '<slur number="%d" type="stop" line-type="dashed" color="%s"/>' % (num, UNREAD_BAR_MARK_COLOR))
     return xml
 
+def seen_slur_numbers(ev: Optional[Dict[str, Any]], field: str = "seen_slur_numbers") -> List[Tuple[int, str]]:
+    """ROADMAP 2.621: `(number, run)` of the slurs this event starts (`field` "seen_slur_stop_numbers": stops) that are arc lines seen and not joined
+    (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`; set by `_draw_seen_not_joined` on the head)."""
+    if not ev:
+        return []
+    out: List[Tuple[int, str]] = []
+    for d in [ev] + [h for h in (ev.get("noteheads") or ()) if isinstance(h, dict)]:
+        for num, run in (d.get(field) or ()):
+            if (int(num), str(run)) not in out:
+                out.append((int(num), str(run)))
+    return out
+
+
+def seen_arc_element_id(run: str, role: str) -> str:
+    """ROADMAP 2.621: the `id=` of a seen-not-joined curve's `<slur>` -- its run and side (the `reengrave:guessed` record of its words names the run)."""
+    return "rg-arc-seen-%s-%s" % (re.sub(r"[^A-Za-z0-9_.-]", "", run), role)
+
+
+def _dashed_seen_slurs(ev: Optional[Dict[str, Any]], xml: str, counters: Optional[Dict[str, int]] = None) -> str:
+    """ROADMAP 2.621 (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`): a slur this note starts or stops that is an arc line seen and not joined is written DASHED in the
+    GUESS blue, with its own id -- told apart from 2.595's dashed unread RED curve by its colour. Retouched BEFORE `mark_guessed_note_xml` (whose blue
+    marking takes only an element with no colour), so it never takes this element. A file with no such curve is byte-identical."""
+    for role, field in (("start", "seen_slur_numbers"), ("stop", "seen_slur_stop_numbers")):
+        for num, run in seen_slur_numbers(ev, field):
+            old = '<slur number="%d" type="%s"/>' % (num, role)
+            if old not in xml:
+                if counters is not None:
+                    counters["seen_arc_slur_element_not_found"] += 1
+                continue
+            xml = xml.replace(old, '<slur number="%d" type="%s" line-type="dashed" color="%s" id="%s"/>'
+                              % (num, role, GUESS_COLOR, seen_arc_element_id(run, role)), 1)
+    return xml
+
+
+def _seen_arc_word_xml(guess: Dict[str, Any], indent: str = "      ") -> str:
+    """ROADMAP 2.621: the blue words at a seen-not-joined curve's first note, and the `<other-direction>reengrave:guessed {json}` twin keeping the
+    notes considered at each end and the kind's two candidates (as a guessed word or dynamic keeps its candidates, `_word_guess_xml`)."""
+    body = json.dumps(guess, sort_keys=True, separators=(",", ":"), ensure_ascii=False, default=str)
+    body = body.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    return (f'{indent}<direction placement="above">\n'
+            f"{indent}  <direction-type>\n"
+            f'{indent}    <words color="{GUESS_COLOR}">{_legacy._xml_escape(str(guess.get("word") or _arc_seen.WORD))}</words>\n'
+            f"{indent}  </direction-type>\n"
+            f"{indent}  <direction-type>\n"
+            f"{indent}    <other-direction>reengrave:guessed {body}</other-direction>\n"
+            f"{indent}  </direction-type>\n"
+            f"{indent}</direction>")
+
+
 #: The eventless branch (`_part_xml`'s `elif not events:`) has no refusal
 #: name of its own -- nothing was ever DECIDED there to refuse, which is
 #: exactly why it is the "unread" case rather than a "held" one. A TACET
@@ -11774,6 +12031,10 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
             if _word not in {w for h in heads for w in (h.get("unread_arc_words") or ())}:
                 out.append(_red_bar_word_xml(_word))
                 counters["open_arcs_marked"] += 1
+        for _g in (g_ for h in heads for g_ in (h.get("seen_arc_words") or ())):
+            # ROADMAP 2.621 (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`): an arc line seen and not joined, drawn blue from here -- its words and its candidates
+            out.append(_seen_arc_word_xml(_g))
+            counters["arcs_seen_not_joined_words"] += 1
         if any(arc_guess_starts(h.get("guess")) for h in heads):
             # ROADMAP 2.593 r7 (`OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`): an arc whose kind follows a guessed note -- blue words at its first note, once
             # (ROADMAP 2.608: an arc whose end only its carried curve bound has its own words, `arc_open_end.GUESS_WORD`)
@@ -11807,7 +12068,7 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
                 beats = float(ev["duration_beats"])
                 _lily, xml_type, _chord_dots = _legacy._duration_to_lily_xml(_reprint[0], int(ev.get("dots") or 0))
                 counters["string_chord_notes_reprinted"] += 1
-            out.append((_with_filled_notehead if (_reprint is not None and _reprint[1]) else (lambda x: x))(_dashed_unread_slurs(ev if n == 0 else None, mark_guessed_note_xml(_legacy._mxl_note(
+            out.append((_with_filled_notehead if (_reprint is not None and _reprint[1]) else (lambda x: x))(_dashed_unread_slurs(ev if n == 0 else None, mark_guessed_note_xml(_dashed_seen_slurs(ev if n == 0 else None, _legacy._mxl_note(
                 head["pitch"], "", xml_type, dots, beats, divisions,
                 is_chord=(n > 0), is_rest=False, indent="      ",
                 voice=voice,
@@ -11862,7 +12123,7 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
                 # altered still passes NOTHING here, and a note this glyph
                 # carried to in the bar passes nothing either.
                 accidental=head.get("printed_accidental"),
-                ), head.get("guess"), (note_slur_runs(ev, heads) if n == 0 and head.get("guess") else None)))))
+                ), counters), head.get("guess"), (note_slur_runs(ev, heads) if n == 0 and head.get("guess") else None)))))
             counters["notes"] += 1
             if head.get("unison_twin") and not doubled:
                 # ROADMAP 2.175: the second voice of a head with a stem each way; subtracted in `to_musicxml`'s balance
@@ -12505,6 +12766,9 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     report["tie_pairing"] = tie_report.get("tie_pairing")
     report["tie_contradictions"] = tie_report.get("tie_contradictions", [])
     report["tie_links"] = tie_report.get("tie_links", [])
+    if "seen_not_joined" in tie_report:
+        # ROADMAP 2.621 (switch ON only): every traced line the file drew in no arc, drawn blue or counted by its reason
+        report["arc_lines_seen_not_joined"] = tie_report["seen_not_joined"]
     report["arcs_not_written_total"] = sum(arcs_dropped.values())
     # ⚠️ A THIRD PARTITION, AND IT IS ASSERTED RATHER THAN HOPED FOR. Every
     # gathered articulation mark is either written onto a note or counted here

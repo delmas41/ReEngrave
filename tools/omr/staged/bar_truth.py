@@ -57,7 +57,8 @@ RED = "#D00000"
 #: ROADMAP 2.593 r8: OUR OWN reason words, drawn blue beside a guess -- a flag of ours, never a word of the page, so never scored as a mark
 #: (`head_place_ink.ARC_FOLLOWS_GUESS_WORD`, spelled here so the scorer reads no pipeline module).
 OUR_BLUE_REASON_WORDS = frozenset({"tie or slur: follows a guessed note", "slur end: its curve carried on",
-                                   "slur end: its tip just past this note"})   # (2.608: `arc_open_end.GUESS_WORD`, `PASSED_WORD`)
+                                   "slur end: its tip just past this note",     # (2.608: `arc_open_end.GUESS_WORD`, `PASSED_WORD`)
+                                   "arc: ends not joined"})     # (2.621: `arc_seen_not_joined.WORD`, the words on an arc seen and not joined)
 EDITION_OF = {"litolff": "imslp984073", "brahms": "imslp317803"}
 PLATE_OF_EDITION = {v: k for k, v in EDITION_OF.items()}
 
@@ -309,6 +310,8 @@ def written_events(m: ET.Element, legacy_chord_tie: bool = False, divisions: Opt
             pit["tie"] = tie
         if any(flag_of(a) == "blue" and a.get("type") == "start" for a in el.findall("notations/tied") + el.findall("notations/slur")):
             pit["arc_blue"] = True          # ROADMAP 2.593 r8: the note STARTS a tie or slur the file wrote GUESSED
+        if any(_seen_arc_drawn(a) and a.get("type") == "start" for a in el.findall("notations/slur")):
+            pit["arc_seen"] = True          # ROADMAP 2.621: the note STARTS an arc seen and not joined (kind open)
         last = voices.get(v) and voices[v][-1]
         if el.find("chord") is not None and last:
             if last.get("hidden"):      # a visible head on an invisible one's time: it takes that time
@@ -344,6 +347,12 @@ def _drawn_unread_arc(note: ET.Element, sl: ET.Element) -> bool:
     A file with no such arc scores byte-identical."""
     from .export import UNREAD_BAR_MARK_COLOR
     return sl.get("line-type") == "dashed" and (sl.get("color") or "").upper() == UNREAD_BAR_MARK_COLOR.upper()
+
+
+def _seen_arc_drawn(sl: ET.Element) -> bool:
+    """ROADMAP 2.621 (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`): a slur end the file drew DASHED in the guess BLUE is an arc line we saw and could not join -- its
+    kind left open (tie or slur). Scored apart (`seen`), never right and never a plain extra. A file with no such curve scores byte-identical."""
+    return sl.get("line-type") == "dashed" and (sl.get("color") or "").upper() == BLUE.upper()
 
 
 def accent_onsets_of(m: ET.Element, divisions: Optional[int] = None, articulation: str = "accent") -> List[float]:
@@ -431,6 +440,8 @@ def slur_ends_of(m: ET.Element, divisions: Optional[int] = None) -> List[dict]:
                                     pitch=pname(p.findtext("step"), int(p.findtext("octave")), int(float(p.findtext("alter") or 0)))))
                     if flag_of(sl) == "blue":
                         out[-1]["blue"] = True          # ROADMAP 2.593 r8: the file wrote this slur GUESSED (the element's own colour)
+                    if _seen_arc_drawn(sl):
+                        out[-1]["seen"] = True          # ROADMAP 2.621: an arc seen and not joined, its kind open
         if not chord or r is not None:
             last_on[v] = vt.get(v, 0.0)
             vt[v] = vt.get(v, 0.0) + q
@@ -1195,6 +1206,9 @@ def score_bar(truth: List[List[dict]], got: List[List[dict]], page: int, pl: dic
     # file did not write as a tie is seen BLUE (the file wrote a guessed arc there), never hidden
     arc_blue = {(round(t_, 4), pname(p_["step"], p_["octave"], p_["alter"])) for v_ in got for t_, e_ in zip(onsets(v_), v_)
                 if not e_["rest"] for p_ in e_["pitches"] if p_.get("arc_blue")}
+    # ROADMAP 2.621: the written notes that start an arc seen and not joined (kind open): his tie there, not written as a tie, is SEEN, never wrong
+    arc_seen = {(round(t_, 4), pname(p_["step"], p_["octave"], p_["alter"])) for v_ in got for t_, e_ in zip(onsets(v_), v_)
+                if not e_["rest"] for p_ in e_["pitches"] if p_.get("arc_seen")}
     n0 = len(out)
 
     def add(kind, sub, verdict, flag, tru, gt, t=None, **kw):
@@ -1240,7 +1254,9 @@ def score_bar(truth: List[List[dict]], got: List[List[dict]], page: int, pl: dic
                 add("value", sub, "right", g[5], "%g" % q, "%g" % g[2], t)
             else:
                 add("value", sub, "wrong", g[5], "%g" % q, "%g" % g[2], t)
-            if tie or g[3]:
+            if tie and not g[3] and (g[0], g[1]) in arc_seen:
+                add("tie", sub, "seen", "blue", "tied", "seen arc (kind open)", t, seen_how="on his note")
+            elif tie or g[3]:
                 add("tie", sub, "right" if tie == g[3] else "wrong", "blue" if (tie != g[3] and (g[0], g[1]) in arc_blue) else g[5],
                     "tied" if tie else "not tied", "tied" if g[3] else "not tied", t)
             if sl:
@@ -1678,20 +1694,26 @@ def _written_slurs(chain: List[dict], wbars: List[Optional[dict]]) -> List[dict]
     out: List[dict] = []
     # ROADMAP 2.593 r8 / 2.608 r5: a slur is blue where either of ITS OWN ends is drawn blue -- by the slur number it was paired on, never by the note: two
     # arcs may start (or stop) on one note and only the guessed arc's element is blue (Brahms p1 Viola bar 18)
+    # ROADMAP 2.621: a slur is SEEN (kind open) where either of its own ends is drawn dashed blue, by its number like the blue above
+    def _f(b_: bool, s_: bool) -> dict:
+        return dict(**({"blue": True} if b_ else {}), **({"seen": True} if s_ else {}))
+    seen_open: Dict[str, bool] = {}
     for pos, t, _o, _n, e in ev:
         end = (pos, t, e.get("pitch"))
         isb = bool(e.get("blue"))
+        iss = bool(e.get("seen"))
         if e["type"] == "start":
             if e["number"] in open_:
                 s_, b_ = open_.pop(e["number"])
-                out.append(dict(start=s_, stop=None, **({"blue": True} if b_ else {})))
+                out.append(dict(start=s_, stop=None, **_f(b_, seen_open.pop(e["number"], False))))
             open_[e["number"]] = (end, isb)
+            seen_open[e["number"]] = iss
         elif e["number"] in open_:
             s_, b_ = open_.pop(e["number"])
-            out.append(dict(start=s_, stop=end, **({"blue": True} if (b_ or isb) else {})))
+            out.append(dict(start=s_, stop=end, **_f(b_ or isb, seen_open.pop(e["number"], False) or iss)))
         else:
-            out.append(dict(start=None, stop=end, **({"blue": True} if isb else {})))
-    out.extend(dict(start=s_, stop=None, **({"blue": True} if b_ else {})) for s_, b_ in open_.values())
+            out.append(dict(start=None, stop=end, **_f(isb, iss)))
+    out.extend(dict(start=s_, stop=None, **_f(b_, seen_open.get(num, False))) for num, (s_, b_) in open_.items())
     return out
 
 
@@ -1704,16 +1726,18 @@ def _end_score(a: Optional[tuple], b: Optional[tuple]) -> int:
 
 def _match_slurs(tslurs: List[dict], wslurs: List[dict]) -> List[Tuple[int, int, Tuple[int, int]]]:
     """Truth slur <-> written slur, the most alike first (both ends the same, then one end the same, then both ends in the right bars at the
-    wrong beats). One end alone, in the right bar at the wrong beat, is another slur."""
+    wrong beats). One end alone, in the right bar at the wrong beat, is another slur. ROADMAP 2.621: a plain (read) slur is paired first; an arc
+    seen and not joined (`seen`, drawn blue with its kind open) takes only a slur of his no plain slur took, so it never moves a plain slur's verdict
+    (a file with no such curve pairs exactly as before)."""
     cand = []
     for i, ts in enumerate(tslurs):
         for j, ws in enumerate(wslurs):
             a, b = _end_score(ts["start"], ws["start"]), _end_score(ts["stop"], ws["stop"])
             if a + b >= 2:
-                cand.append((-(a + b), i, j, (a, b)))
+                cand.append((1 if ws.get("seen") else 0, -(a + b), i, j, (a, b)))
     cand.sort()
     used_i, used_j, out = set(), set(), []
-    for _s, i, j, sc in cand:
+    for _seen, _s, i, j, sc in cand:
         if i in used_i or j in used_j:
             continue
         used_i.add(i)
@@ -1739,6 +1763,31 @@ def _end_on_another_note(chain: List[dict], end: dict, wend: Optional[tuple]) ->
     notes, _rests = _items_of(parse_bar(b["events"]))
     here = {n[1] for n in notes if abs(n[0] - end["t"]) < SLUR_TOL}
     return bool(here) and wend[2] not in here
+
+
+def _his_onsets(chain: List[dict]) -> List[Tuple[int, float]]:
+    """ROADMAP 2.621: every onset (chain position, beat) at which his bars print a note, in order."""
+    out = []
+    for pos, b in enumerate(chain):
+        notes, _r = _items_of(parse_bar(b["events"]))
+        out.extend((pos, t) for t in sorted({n[0] for n in notes}))
+    return out
+
+
+def _one_note_off(chain: List[dict], ws: dict, ts: dict, end: str) -> bool:
+    """ROADMAP 2.621: the written end stands on the note NEXT to his (no note of his strictly between the two)."""
+    w_ = ws["start"] if end == "start" else ws["stop"]
+    t_ = ts["start"] if end == "start" else ts["stop"]
+    if w_ is None or t_ is None:
+        return False
+    a, b = sorted([(w_[0], w_[1]), (t_[0], t_[1])])
+    return not any(a < o < b and not (o[0] == a[0] and _same_t(o[1], a[1])) and not (o[0] == b[0] and _same_t(o[1], b[1])) for o in _his_onsets(chain))
+
+
+def _truth_tie_at(chain: List[dict], e: tuple) -> bool:
+    """ROADMAP 2.621: does his bar print a TIED note at this written end's bar and beat?"""
+    notes, _r = _items_of(parse_bar(chain[e[0]]["events"]))
+    return any(n[3] and _same_t(n[0], e[1]) for n in notes)
 
 
 def _names_an_arc(red_mark: str) -> bool:
@@ -1817,6 +1866,15 @@ def score_slurs(truth: Dict[Tuple[str, int], List[dict]], w: "Written", plate: s
             j, sc = matched[i]
             ws = wslurs[j]
             red_bars = [b0, b1] + [chain[e[0]] for e in (ws["start"], ws["stop"]) if e]
+            if ws.get("seen"):
+                # ROADMAP 2.621: his arc, seen -- drawn blue with its kind open: never right, never a plain wrong
+                off = [e for e, x, wend in zip(ends, sc, (ws["start"], ws["stop"])) if x != 2 or _end_on_another_note(chain, e, wend)]
+                how = ("both ends his notes" if not off else "one note off" if len(off) == 1 and _one_note_off(chain, ws, s, off[0]["end"])
+                       else "further")
+                make(b0, sub, "seen", tru, "seen arc " + d(ws["start"], ws["stop"]), red_bars, s["start"][1], blue=True, lost=None, ends=off,
+                     ambiguous=s["ambiguous"], seen_how=how)
+                cnt["seen, kind open: " + how] += 1
+                continue
             if sc == (2, 2):
                 # ROADMAP 2.522 (1): right only when BOTH ends sit on his notes. An end at his beat on a note of another pitch than any he
                 # printed there is that end's own fault (`on_note`), never right; it hangs on the pitch error where every note there is wrong.
@@ -1848,6 +1906,16 @@ def score_slurs(truth: Dict[Tuple[str, int], List[dict]], w: "Written", plate: s
                 continue
             e0 = ws["start"] or ws["stop"]
             b0 = chain[e0[0]]
+            if ws.get("seen"):
+                # ROADMAP 2.621: an arc seen where he prints no slur -- his TIE at its first note (scored on the tie), or none: apart from plain extras
+                beside = any(_end_score(ts["start"], ws["start"]) + _end_score(ts["stop"], ws["stop"]) >= 2 for ts in tslurs)
+                how = ("beside his arc (already given to a plain slur)" if beside else "his tie at its first note" if _truth_tie_at(chain, e0)
+                       else "he has none")
+                sub = "seen arc beat %g" % e0[1] + (" -> bar %s beat %g" % (chain[ws["stop"][0]]["place"]["bar"], ws["stop"][1]) if ws["start"] and ws["stop"] else "")
+                make(b0, sub, "seen", {"he has none": "none", "his tie at its first note": "tie"}.get(how, "slur"), "seen arc " + d(ws["start"], ws["stop"]), [chain[p] for p in poss], e0[1],
+                     blue=True, lost=None, ends=[], ambiguous=False, seen_how=how)
+                cnt["seen, kind open: " + how] += 1
+                continue
             sub = "extra slur beat %g" % e0[1] + (" -> bar %s beat %g" % (chain[ws["stop"][0]]["place"]["bar"], ws["stop"][1]) if ws["start"] and ws["stop"] else "")
             make(b0, sub, "wrong", "none", "slur " + d(ws["start"], ws["stop"]), [chain[p] for p in poss], e0[1], blue=bool(ws.get("blue")), lost=None,
                  ends=[], ambiguous=False,
@@ -2167,11 +2235,17 @@ def transition(a: Optional[str], b: Optional[str]) -> str:
     b = b or "right"
     if a == b:
         return "wrong->wrong" if a == "wrong" else "same"
+    if "seen" in (a, b):
+        # ROADMAP 2.621: an arc seen and drawn blue with its kind open is its own verdict, counted apart from right and wrong
+        nm = {"unread": "unwritten"}
+        return "%s->%s" % (nm.get(a, a), nm.get(b, b))
     return {("right", "wrong"): "right->wrong", ("wrong", "right"): "wrong->right", ("unread", "wrong"): "unwritten->wrong",
             ("right", "unread"): "right->gone", ("wrong", "unread"): "wrong->gone", ("unread", "right"): "unwritten->right"}[(a, b)]
 
 
 MOVES = ("right->wrong", "wrong->right", "unwritten->wrong", "right->gone", "wrong->gone", "unwritten->right")
+#: ROADMAP 2.621: the moves to and from an arc seen and drawn blue, kind open (only in a file that draws one)
+SEEN_MOVES = ("unwritten->seen", "wrong->seen", "right->seen", "seen->right", "seen->wrong", "seen->unwritten")
 
 
 def _seen_label(it: Optional[dict]) -> str:
@@ -2323,6 +2397,9 @@ def moves_table(res: Dict[str, Any], kinds: Optional[Sequence[str]] = None) -> L
         # was left out of this table (2.511 round 1 read "0" from it when 2 notes had come right). Printed last, with the same split.
         L.append("  %-14s right->wrong %s | wrong->right %s | unwritten->wrong %s | right->gone %s | unwritten->right %s" % (
             KIND_LABEL.get(k, k), sp("right->wrong"), sp("wrong->right"), sp("unwritten->wrong"), sp("right->gone"), sp("unwritten->right")))
+        if any(v.get(m) for m in SEEN_MOVES):
+            # ROADMAP 2.621: an arc seen and drawn blue, kind open -- its own line, only where a file draws one
+            L.append("  %-14s seen (drawn blue, kind open): " % "" + " | ".join("%s %s" % (m, sp(m)) for m in SEEN_MOVES if v.get(m)))
     return L
 
 
@@ -2513,6 +2590,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 v = t[k]
                 print("  %-14s wrong %4d (%s)  unread %4d (%s)  right %4d" % (
                     KIND_LABEL.get(k, k), v.get("wrong", 0), _split_text(v, "wrong") or "-", v.get("unread", 0), _split_text(v, "unread") or "-", v.get("right", 0)))
+        seen_ = Counter("%s %s" % (i["kind"], i.get("seen_how")) for i in res["items"] if i["verdict"] == "seen")
+        if seen_:
+            # ROADMAP 2.621: arcs seen and drawn blue with their kind open -- never right, counted apart (his arc: both ends his notes / one note off / further;
+            # a curve where he prints no slur: his tie at its first note / he has none)
+            print("  seen (drawn blue, kind open): " + "; ".join("%s %d" % (k, n) for k, n in sorted(seen_.items())))
         print("  (slur (each) counts SLURS, one per start-and-stop pair; before 2.507 round 2 `mark:slur` counted slur ENDS. wrong = a wrong end "
               "(or an end at his beat on a pitch he did not print there: it hangs on that note) or a slur written where none is printed. A slur he printed without a pair the truth can pair is counted apart: %d, never an error.)"
               % len(res["unpaired_slurs"]))
