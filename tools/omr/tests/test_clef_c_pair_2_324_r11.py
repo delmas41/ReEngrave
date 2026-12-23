@@ -55,6 +55,7 @@ def _before_r11(monkeypatch):
     monkeypatch.setattr(CP, "F_NEVER_C_REACH_SPACES", 0.5)
     monkeypatch.setenv(CP.ENV_FROM_INK, "0")      # 2.453 now ON reads this tenor clef itself; this control checks r11 alone
     monkeypatch.setenv(CP.ENV_F_NEVER_ON_C_UPRIGHTS, "0")      # 2.539 now ON refuses the bass misreading this control reproduces
+    monkeypatch.setenv(CP.ENV_C_SHAPE, "0")       # 2.624: the shape rule (switch ON) reads these clefs by their shape; this control is r11's pair
 
 
 def _read(name):
@@ -76,6 +77,17 @@ def test_control_main_before_r11_misreads_it(name, monkeypatch):
     was = META[name]["read_main_5634884a4"]
     assert (bool(got["passed"]), got.get("family"), got.get("kind")) == (bool(was["passed"]), was.get("family"), was.get("kind"))
     assert got.get("kind") != META[name]["kind"]
+
+
+@pytest.mark.parametrize("name", ["alto_brahms_p3_s1_st11", "alto_brahms_p10_s1_st11", "tenor_brahms_p17_s1_st3"])
+def test_with_r11_undone_the_shape_switch_on_reads_the_recorded_clef(name, monkeypatch):
+    """2.624 (`OMR_C_CLEF_READ_BY_ITS_SHAPE` ON): r11's bar pair undone, the same real Breitkopf pixels still read the clef the fixture
+    records -- the shape against the bars is the second witness the pair was. (Not Litolff p13: there r11's other rule, the treble's own
+    ink past the staff, is what reads it; with it undone the bar is refused as a treble clef's spine before any shape is asked.)"""
+    _before_r11(monkeypatch)
+    monkeypatch.setenv(CP.ENV_C_SHAPE, "1")
+    on = _read(name)
+    assert on["passed"] and (on["family"], on["kind"]) == ("C", META[name]["kind"]), on
 
 
 @pytest.mark.parametrize("name", ["alto_brahms_p3_s1_st11", "alto_brahms_p10_s1_st11", "tenor_brahms_p17_s1_st3"])
@@ -104,6 +116,14 @@ def test_never_a_thick_bar_as_thin_as_a_barline(monkeypatch):
     monkeypatch.setattr(CP, "C_PAIR_MIN_WIDTH_SPACES", 0.40)
     monkeypatch.setenv(CP.ENV_F_NEVER_ON_C_UPRIGHTS, "0")      # 2.539 now ON would abstain here naming the C family; this checks the width alone
     monkeypatch.setenv(CP.ENV_C_BY_INK, "0")                  # 2.554 now ON would read the clef from its own ink; this control is the old reading
+    monkeypatch.setenv(CP.ENV_C_SHAPE, "0")                   # 2.624: the shape rule has its own width never (below)
+    assert _read("alto_brahms_p3_s1_st11").get("family") != "C"
+    # 2.624, switch ON: the shape is a witness for a bar thinner than the pair's (`C_SHAPE_BAR_MIN_SPACES`), so the clef still reads alto ...
+    monkeypatch.setenv(CP.ENV_C_SHAPE, "1")
+    got = _read("alto_brahms_p3_s1_st11")
+    assert got["passed"] and (got["family"], got["kind"]) == ("C", "alto"), got
+    # ... and the shape rule's own width never can fail: raise it past the bar Sean named and the clef is lost
+    monkeypatch.setattr(CP, "C_SHAPE_BAR_MIN_SPACES", 0.40)
     assert _read("alto_brahms_p3_s1_st11").get("family") != "C"
 
 
