@@ -406,6 +406,33 @@ def barline_first_on() -> bool:
     return os.environ.get(ENV_BARLINE_FIRST, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
+#: ROADMAP 2.623 round 6 (switch `OMR_SLASH_READ_IN_ORDER_BY_INK`, built OFF): with it ON the tremolo slash is read and claims in Sean's reading order (2026-10-16:
+#: notehead, stem, beam or flag, chords sharing a stem, then a tremolo slash) -- RIGHT AFTER the beam ink, so after the head claim and the accidental ink --
+#: by the claimed INK of the earlier READ claims. `(the flag predicate, the claimant that moves, the claimant it follows, {claimant: its asks with the flag ON},
+#: {claimant: its needs with the flag ON})`: the slash asks every earlier claim it gives way to and the heads; the readers it now follows no longer ask it (their
+#: asks were the old order's). The written list above still describes the default; `page_pass.written_names()` takes this order under the flag, and
+#: `gather.gather()`'s OFF-ledger call lines carry it in the branch `_slash_in_order` (`gather_call_sequence(slash_in_order=True)`). The settle's rank is untouched:
+#: the slash claim stays a tier-0 layer claim, filed as page ink and settled as a rectangle; a stroke an earlier READ claim names it MARKS, never takes.
+TREMOLO_ORDER_WITH: Tuple[str, str, str, Dict[str, Tuple[str, ...]], Dict[str, Tuple[str, ...]]] = (
+    "tools.omr.staged.page_tremolo:in_order_enabled", "tremolo", "beam_ink",
+    {"tremolo": ("key_signature", "clef", "leading_column", "meter", "word", "bracket", "rest", "whole_rest", "accidental_ink", "arc", "hairpin", "head"),
+     "accidental_ink": ("barline", "meter", "clef", "leading_column", "key_signature", "word", "bracket", "arc", "whole_rest", "rest"),
+     "boxed_accidental_ink": ("barline", "meter", "clef", "leading_column", "key_signature", "word", "bracket", "arc", "whole_rest", "rest", "accidental_ink"),
+     "page_heads": ("accidental_ink", "whole_rest", "rest"),
+     "page_stems": ("arc", "accidental_ink", "whole_rest", "rest", "head"),
+     "page_beams": ("arc", "accidental_ink", "whole_rest", "rest", "head", "stem"),
+     "beam_ink": ("arc", "hairpin", "accidental_ink", "whole_rest", "rest", "word", "clef", "key_signature", "meter", "leading_column")},
+    {"tremolo": ("the stems", "page_heads", "beam_ink")},
+)
+#: the name of `gather.gather()`'s local that holds the switch (its OFF-ledger call lines branch on it)
+TREMOLO_ORDER_BRANCH = "_slash_in_order"
+
+
+def tremolo_in_order_on() -> bool:
+    mod, _, fn = TREMOLO_ORDER_WITH[0].partition(":")
+    return bool(getattr(importlib.import_module(mod), fn)())
+
+
 def _move_before(order: Sequence[Claimant], moved: str, before: str) -> Tuple[Claimant, ...]:
     ent = {c.name: c for c in order}
     rest = [c for c in order if c.name != moved]
@@ -751,18 +778,20 @@ def settle_reads_rank(root: Optional[pathlib.Path] = None) -> Dict[str, bool]:
     return out
 
 
-def _own_order_branch(test: ast.expr) -> Optional[bool]:
-    """True where an `if` test is the flag name `_own_order` (its body runs with `OMR_HEADER_OWN_INK` ON), False where it is `not _own_order`, else None."""
-    if isinstance(test, ast.Name) and test.id == "_own_order":
+def _own_order_branch(test: ast.expr, name: str = "_own_order") -> Optional[bool]:
+    """True where an `if` test is the flag name `name` (default `_own_order`: its body runs with `OMR_HEADER_OWN_INK` ON), False where it is `not name`, else None.
+    ROADMAP 2.623 round 6: `name` "_slash_in_order" is `OMR_SLASH_READ_IN_ORDER_BY_INK`'s branch (`TREMOLO_ORDER_WITH`)."""
+    if isinstance(test, ast.Name) and test.id == name:
         return True
-    if isinstance(test, ast.UnaryOp) and isinstance(test.op, ast.Not) and isinstance(test.operand, ast.Name) and test.operand.id == "_own_order":
+    if isinstance(test, ast.UnaryOp) and isinstance(test.op, ast.Not) and isinstance(test.operand, ast.Name) and test.operand.id == name:
         return False
     return None
 
 
-def gather_call_sequence(names: Iterable[str], path: Optional[pathlib.Path] = None, own_ink: bool = False) -> List[Tuple[str, int]]:
+def gather_call_sequence(names: Iterable[str], path: Optional[pathlib.Path] = None, own_ink: bool = False, slash_in_order: bool = False) -> List[Tuple[str, int]]:
     """`[(function name, line)]`, in source order, of every call to one of `names` inside `gather.gather()` -- the order the readers RUN in, read from the AST.
-    `own_ink` (ROADMAP 2.378 stage 4e): False = the order with `OMR_HEADER_OWN_INK` OFF (calls under `if _own_order:` left out), True = ON (calls under `if not _own_order:` left out)."""
+    `own_ink` (ROADMAP 2.378 stage 4e): False = the order with `OMR_HEADER_OWN_INK` OFF (calls under `if _own_order:` left out), True = ON (calls under `if not _own_order:` left out).
+    `slash_in_order` (ROADMAP 2.623 round 6): the same for `OMR_SLASH_READ_IN_ORDER_BY_INK` and the branch name `_slash_in_order` (default OFF)."""
     want = set(names)
     fn = _func(_tree(path or _STAGED_DIR / "gather.py"), "gather")
     if fn is None:
@@ -770,10 +799,11 @@ def gather_call_sequence(names: Iterable[str], path: Optional[pathlib.Path] = No
     skip: Set[int] = set()
     for n in ast.walk(fn):
         if isinstance(n, ast.If):
-            branch = _own_order_branch(n.test)
-            if branch is not None and branch != own_ink:
-                for b in n.body:
-                    skip |= {id(c) for c in ast.walk(b)}
+            for nm, on in (("_own_order", own_ink), (TREMOLO_ORDER_BRANCH, slash_in_order)):
+                branch = _own_order_branch(n.test, nm)
+                if branch is not None and branch != on:
+                    for b in n.body:
+                        skip |= {id(c) for c in ast.walk(b)}
     hits = sorted((n.lineno, n.col_offset, _callee(n)) for n in ast.walk(fn) if isinstance(n, ast.Call) and _callee(n) in want and id(n) not in skip)
     return [(nm, ln) for ln, _c, nm in hits]
 
@@ -886,6 +916,14 @@ def findings(order: Optional[Sequence[Claimant]] = None, *, calls: Optional[Sequ
                 filed = [i for i, m in enumerate(_names) if o in ent[m].owners]
                 if not filed or min(filed) > _names.index(n):
                     out["a2:asks_with:%s>%s" % (n, o)] = "%s asks for the %s claim with %s ON, but nothing filed it before %s runs" % (n, o, _flag, n)
+    # (a3) ROADMAP 2.623 round 6: with OMR_SLASH_READ_IN_ORDER_BY_INK ON, gather.gather() calls the slash reader once, right after the beam ink (TREMOLO_ORDER_WITH)
+    _tflag, _moved, _after, _tasks, _tneeds = TREMOLO_ORDER_WITH
+    if calls is None and _moved in ent and _after in ent:
+        on_t = [nm for nm, _ln in gather_call_sequence(wanted, slash_in_order=True)]
+        mr, ar = ent[_moved].reader, ent[_after].reader
+        if on_t.count(mr) != 1 or ar not in on_t or on_t.index(mr) != on_t.index(ar) + 1:
+            out["a3:order_with"] = "gather.gather() with %s ON calls %s at %s, but TREMOLO_ORDER_WITH puts it right after %s" % (
+                _tflag, mr, [i for i, n in enumerate(on_t) if n == mr], ar)
     # where each claimant READS its mark and where it FILES, in the call sequence
     at = {nm: i for i, nm in enumerate(seq)}
 
