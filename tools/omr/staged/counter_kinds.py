@@ -78,7 +78,7 @@ _s("written", "everything the file holds, and a few tallies of how it got there 
    COUNT="""page_arc_runs page_arc_runs_not_witnessed page_arc_tie_pairs_replaced arc_notes_reachable_at_a_stem
    arc_across_systems_edge_pieces_in_a_part arc_across_systems_end_inside_its_run arc_across_systems_joined_by_height
    arc_across_systems_ambiguous slur_spans_across_systems arc_across_systems_two_voices arc_across_systems_no_pickup
-   slur_spans_from_page_binding slur_spans_marked tie_carries_the_accidental tie_links_marked tie_links_crossing_a_barline
+   slur_spans_from_page_binding slur_spans_marked tie_carries_the_accidental tie_carries_the_accidental_within_a_bar tie_links_marked tie_links_crossing_a_barline
    tie_chains_marked tie_chains_over_two_notes tie_spans_marked slur_bound_ends_in_two_voices slur_end_moved_to_its_heads_written_box
    tie_end_moved_to_its_marks_written_box tie_spans_across_systems tie_links_crossing_a_system_break arc_across_systems_edge_pieces
    page_arc_slurs_in_file page_arc_ties_in_file tacet_bars_padded bars_with_events direction_words measure_rests_read fermatas
@@ -110,7 +110,7 @@ _s("written", "everything the file holds, and a few tallies of how it got there 
    notes_after_a_guessed_note_in_an_unjudged_bar
    arcs_marked_for_an_unread_note two_voice_bars_refused_a_stream_has_no_written_note unread_mates_marked
    two_voice_bars_refused_event_straddles_two_streams two_voice_bars_not_placed_the_fuller_voice_does_not_come_to_the_bar
-   two_voice_bars_not_placed_a_value_was_not_read tie_carry_undone_not_written bars_marked_clef_unread bars_marked_key_unread
+   two_voice_bars_not_placed_a_value_was_not_read tie_carry_undone_not_written tie_carry_within_a_bar_undone_not_written bars_marked_clef_unread bars_marked_key_unread
    rests_duplicated_across_voices voices_placed_by_x_refused two_voice_bars_refused_a_stream_is_another_staffs_heads""")
 _s("guessed", "blue marks (GUESSED): the file carries them flagged; a guess may still be wrong", COUNT="notes rests dynamics total by_rule")
 _s("guess_guard_hits", "where a later step met a note already carrying a guess (2.412)", COUNT="hits log")
@@ -336,6 +336,8 @@ AWAITING_NIGHT: Dict[Tuple[str, str], str] = {
     ("page_own_hollow_heads", "refused_by_why"): "2.603 r2 census (only with OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN on)",
     ("page_own_hollow_heads", "closest_refusals"): "2.603 r2 census (only with OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN on)",
     ("written", "notes_after_a_guessed_note_in_an_unjudged_bar"): "2.603 r2 (only with OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN on)",
+    ("written", "tie_carries_the_accidental_within_a_bar"): "2.611 (only with OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR on)",
+    ("written", "tie_carry_within_a_bar_undone_not_written"): "2.611 (only with OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR on)",
 }
 
 

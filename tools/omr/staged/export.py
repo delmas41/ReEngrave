@@ -4867,6 +4867,45 @@ def tie_carry_enabled() -> bool:
     return os.environ.get(TIE_CARRY_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
+#: ROADMAP 2.611 (default OFF; "1"/"true"/"yes"/"on" turns it on, anything else leaves it off): a tie carries its accidental within the bar too.
+TIE_CARRY_WITHIN_BAR_ENV = "OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR"
+
+
+def tie_carry_within_bar_enabled() -> bool:
+    """ROADMAP 2.611 (`OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR`, default OFF; STAGED EXPORT). THE RULE, as a musician would say it: a note tied from
+    another is the same note -- it keeps the first note's pitch whether the tie crosses a barline or stays inside the bar, however many ties in a row
+    (page-facts, Sean 2026-10-30 "A tie carries an accidental even across a bar line"; 2026-11-24 "The rule should be as simple as the same notes").
+    NEVER where the tied-to note prints an accidental of its own (that disagreement is EVALUATE's `settle_arc_by_sounding`); NEVER through an arc that is
+    not a decided tie (only `Q.TIE_PAIR` verdicts reach `_record_tie_spans`); NEVER by changing the first note; never a pitch invented -- the carried
+    pitch is the first note's own, connected. It rides `OMR_TIE_CARRIES_ACCIDENTAL` (the cross-barline carry): off there, off here."""
+    return os.environ.get(TIE_CARRY_WITHIN_BAR_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _tie_pairs_in_chain_order(pairs: Dict[Tuple[str, str], Any], alias: Dict[str, str]) -> List[Tuple[Tuple[str, str], Any]]:
+    """ROADMAP 2.611: the decided tie pairs, each pair AFTER the pair whose stop is its start -- a chain of ties carries link by link, so the first
+    link's carried pitch is what the second link carries on. Enforced by the chain, not by the clock: a pair's depth is the number of pairs before it
+    along its chain; pairs sort by depth, ties kept in the order the record gave them (stable). A cycle (never seen) stops at the pair that closes it."""
+    key = [(alias.get(a, a), alias.get(b, b)) for (a, b) in pairs]
+    stop_of: Dict[str, str] = {}
+    for a, b in key:
+        stop_of.setdefault(b, a)                    # note -> the start of the pair that ENDS at it
+    depth: Dict[str, int] = {}
+
+    def depth_of(note: str, path: Tuple[str, ...] = ()) -> int:
+        if note in depth:
+            return depth[note]
+        before = stop_of.get(note)
+        if before is None or before in path or before == note:
+            depth[note] = 0
+        else:
+            depth[note] = 1 + depth_of(before, path + (note,))
+        return depth[note]
+
+    items = list(pairs.items())
+    order = sorted(range(len(items)), key=lambda i: (depth_of(key[i][1]), i))
+    return [items[i] for i in order]
+
+
 #: ROADMAP 2.536 step 2 (default OFF; "1"/"true"/"yes"/"on" turns it on): a tie the record decides follows its heads into whatever voices they are written in.
 TIE_FOLLOWS_HEAD_ENV = "OMR_TIE_FOLLOWS_ITS_HEAD"
 
@@ -5108,7 +5147,8 @@ def _record_tie_spans(measures: Sequence[Dict[str, Any]],
     alias = _export_unison.written_member(rec, index) if (voice_on or _one_id) else {}
     seen_spans: set = set()
     spans = []
-    for (start, stop), arcs in ties["pairs"].items():
+    within_bar = rec is not None and tie_carry_enabled() and tie_carry_within_bar_enabled()
+    for (start, stop), arcs in (_tie_pairs_in_chain_order(ties["pairs"], alias) if within_bar else ties["pairs"].items()):
         orig = (start, stop)
         if voice_on or _one_id:
             # ROADMAP 2.252 r3 (and 2.290 r4: under the one head identity always): an end bound to a box the one-mark-one-note rule (2.58b) did not write is the mark
@@ -5142,7 +5182,7 @@ def _record_tie_spans(measures: Sequence[Dict[str, Any]],
             dropped["tie_pair_names_one_note"] += 1
             continue
         p0, p1 = first.get("pitch"), last.get("pitch")
-        if (p0 != p1 and rec is not None and tie_carry_enabled() and sm != tm and p0 and p1
+        if (p0 != p1 and rec is not None and tie_carry_enabled() and (sm != tm or within_bar) and p0 and p1
                 and _legacy._pitch_step(p0) == _legacy._pitch_step(p1)
                 and str(p0)[-1:] == str(p1)[-1:] and not _fold_has_printed_accidental(rec, stop)):
             # ROADMAP 2.252 r4 (`OMR_TIE_CARRIES_ACCIDENTAL`, default ON; page-facts, Sean 2026-10-30, general: "A tie carries an
@@ -5150,6 +5190,9 @@ def _record_tie_spans(measures: Sequence[Dict[str, Any]],
             # start's pitch; counted, and the stop's own reading kept on the note.
             # The head's unison twin (2.175: one head, two voices) is the same head: it carries too. Undone below where no link
             # of this pair is written (the carry exists only through a written tie).
+            # ROADMAP 2.611 (`OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR`, default OFF): the same carry where both notes stand in ONE bar -- the first note's
+            # pitch came through an earlier tie, so no sign of THIS bar reached the second note at EVALUATE. Pairs run chain by chain
+            # (`_tie_pairs_in_chain_order`), so `first`'s pitch is already its own carried one. Counted apart below.
             carried = [d for d in (last, twins.get(stop)) if d is not None and d.get("pitch") == p1]
             for d in carried:
                 d["pitch_before_tie_carry"] = p1
@@ -5224,8 +5267,12 @@ def _record_tie_spans(measures: Sequence[Dict[str, Any]],
                 for d in carried:
                     d["pitch"] = d.pop("pitch_before_tie_carry")
                 key_ = "tie_carry_undone_not_written"
+                if sm == tm:
+                    key_ = "tie_carry_within_a_bar_undone_not_written"
             else:
                 key_ = "tie_carries_the_accidental"
+                if sm == tm:
+                    key_ = "tie_carries_the_accidental_within_a_bar"       # ROADMAP 2.611, beside the cross-barline count
             if counters is not None:
                 counters[key_] = counters.get(key_, 0) + 1
         ties["linked"].append({"start": start, "stop": stop,
