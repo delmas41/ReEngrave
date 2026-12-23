@@ -1736,3 +1736,37 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   written plain 5,885 -> 5,880 of 7,182, with guesses 1,216, partial 71; clefs 688 read of 691, keys 667 read + 19 guessed, both
   nights; red + blue items 2,077 -> 2,116 (about 78 a page; more is written, so more is blue).
 
+## 2.623, round 6 (2026-12-23 14:15; Opus lane agent, four hours twenty; STAGED GATHER; BUILT OFF behind `OMR_SLASH_READ_IN_ORDER_BY_INK`, an allow-list; branch `origin/lane-2.623-r6` head a98078c5c, merges clean with main; the lane's numbers except where marked; files `l2623/r6/` in the manager's scratchpad: `g/f0259.off|on.*`, `g/cmp.pN.*`, `replay/`, `mgr/cmp.pN.*` the manager's own compares): THE SLASH IN HIS ORDER AND FROM INK IS BUILT -- 17 SLASHES OF HIS GAINED ON THREE PAGES, NOTHING THE WRONG WAY
+- CAUSE of what the build found that the dry run had not (the lane's): in his order the beams are read BEFORE the slash, so the
+  old "a slash is not a beam" rule (2.407 r6) has no slash claim to set aside; handing the beam reader the head's-turn bars moved
+  4 of 1,648 stems' beam readings on p5 (three to "cannot tell"), handing nothing moved one, so the build hands nothing.
+  PROCESS LESSON: a dry run that keeps a later reader's saved rows cannot show what moving an earlier reader does to it; the
+  replay on the pipeline's own inputs showed it before any gather.
+- THE FIVE STEPS, each with a real-mark control that fails without it (`test_slash_in_order_2_623r6.py`, 31 tests, fixture
+  `data_slash_in_order_2623r6.npz`; new module `slash_in_order.py`): (1) `page_heads.file_one_claims` -- a head with two thirds or
+  more of its own ink on a straight slanted bar crossing a stem is declined; never a rounded head at its stem's end; a fused
+  head holds the ink inside its oval (Brahms p0 heads 198/199 declined; full-size p7 head 292, 0.52, stays). (2)
+  `word_ink.letter_parts(not_letters=)` -- a dynamic gives back only the band of a bar running on through a stem; never an f's
+  curve or crossbar (Timpani 168; six other dynamics unchanged bit for bit). (3) the slash's turn gives way only to the claimed
+  ink of earlier READ claims; `held_boxes` and the detector head boxes are not asked (Cello & Bass 53) -- a claim that names
+  only a rectangle still counts as the ink inside it, WHICH IS A BOX. (4) `head_end_verdict(heads=)` -- the head end is where
+  a claimed head's ink stands (Timpani 168; all 16 of his Brahms p0 boxes read). (5) the order: the slash right after the beam
+  ink; `claim_order.check()` clean in both states. The one-side-or-both cut (0.5) is labelled ours, may only narrow. STILL BOX:
+  the stem's ends are read from the stroke's box; the slash's own claim is settled as a rectangle.
+- CONTROL LINE (the manager's `cmp`): the switch-UNSET export of full-size pp 0, 2, 5, 9 is byte-identical to the baseline
+  `fs-title-1222/main2/f0259.musicxml`.
+- HIS PAGES, switch off -> on (THE MANAGER'S OWN `score.py compare` on the lane's two files): p2 slash unwritten -> right 1;
+  p5 slash unwritten -> right 6, lengths wrong -> right 2 (blue), an extra note gone 1; p9 slash unwritten -> right 10, extra
+  notes gone 2; right -> wrong 0, unwritten -> wrong 0, right -> gone 0 on all three. 12 of the 17 slashes had been missing with
+  no mark. The lane's counts: red bars 31 -> 29, notes not written 644 -> 647 (three detector head boxes on slashes, none a
+  note of his), blue 470 -> 466, tremolos written 33 -> 51.
+- TESTS: with the switch on the symbol set had 3 failures, none a real mark lost or a never broken (two tests of the old order,
+  pinned to the switch off with a new assertion; one missing reach entry). The fast tier ran on c3306834a: unset 3 failed (the
+  stale generated `ink-rules` page), on 5 failed (those 3 and two page-pass order tests); all five fixed in a98078c5c; THE WHOLE
+  FAST TIER WAS NOT RE-RUN AFTER THE FIXES. Check 244.
+- THE MANAGER'S FLAG: the switch-ON gather of four pages peaked at 17.8 GB against 9.7 GB with it unset (same pages, same
+  length of run). Not explained; round 7 finds out before any landing.
+- NOT VERIFIED: Brahms, Novello, full-size pp 1, 3, 7, 8 gathered with the switch on; one p5 stem whose beam reading is now
+  "cannot tell"; an `OMR_CLAIM_ORDER` file in the old order is refused with the switch on. Left for the ledger: the stem at
+  the crossing (Cello 168, 279, 281), Timpani 52, the three slashes read and not written.
+
