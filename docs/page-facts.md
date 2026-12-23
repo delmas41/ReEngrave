@@ -343,6 +343,13 @@ machine-readable form.
   its own (place, sign, length) stays blue for that. The column is a second witness from a different source (other staves'
   ink), which is why it may confirm. SCOPE: general. Not built yet (ROADMAP 2.630).
 
+- **Another instrument's note never makes a close-call line-or-space plain** (Sean, 2026-12-23: *"Keep it blue - As harmony gets
+  more complex and more dissonant, there could be all kinds of notes falling in the same place at seconds. So blue is the best we
+  could do."*, answering: when our close look chooses a line or space and another instrument plainly playing that same note at
+  that moment agrees, may the note be written black -- told it was right 58 of 58 on his pages). Harmony is not evidence for a
+  note's place on the staff: a head whose place is a close call stays blue unless its own ink settles it. SCOPE: general. Do not
+  rebuild (the blue-guess study's suggestion 4).
+
 ## 2. Header: clef, key, meter
 
 - **Only a clef stands before the key accidentals**; no rest or note is ever
