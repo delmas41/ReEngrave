@@ -1434,3 +1434,29 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NEXT (manager): round 4 BUILDS from 9cf713f1a with the shape rule fenced to the line's start (the header read), every other caller of `c_bars` left as today, then the lane's measures on the touched pages.
 - NOT VERIFIED: any pipeline measure (nothing gathered, exported or scored); the fast tier beyond the clef subset; Novello against a gathered record. The lane once used `pkill -P` on its own job's parent pid (its own process only; against the brief).
 
+## The full re-gather 20261223-night, the Litolff half, against 20261220 (2026-12-23 morning; Sean: *"Run comparison and give me status on lanes"*; pinned to main 5a6ab8846; the manager's run, files under `~/Desktop/ReEngrave-measure-raw-1223/report/`; a comparison of what CHANGED, judged only where his bars cover it; the Brahms half was still gathering)
+- CONTROL: full-size Litolff pp 0-15, exit 0, 370 min, no stalled word crop (`worker silent for` / `session job failed` / `crop
+  abandoned`: 0). BOTH records written out by ONE tree (main 29e5ca373: `regather_report extract` + `export`, and the traced
+  export `ledger-fs2/export.py` for his pages), no re-adjudication: each night's own verdicts, today's exporter.
+- THE NIGHT REPRODUCES THE PAGE READS: on his seven pages (1, 2, 3, 5, 7, 8, 9) the night's file scores pitch right 3,589 /
+  wrong 158 / unread 84 -- the same three numbers as the page-read baseline (`fs-title-1222/main2/`).
+- HIS BARS, 12-20 -> 12-23 (rows of `truth/cmp.pN.json`, every wrong-way row read by the manager): wrong -> right 132,
+  unwritten -> right 61, right -> wrong 13, unwritten -> wrong 8, right -> gone 5. By kind, right 12-20 -> 12-23: pitch 3,524
+  -> 3,589 (wrong 215 -> 158, unread 92 -> 84); length 3,698 -> 3,712; rests 1,238 -> 1,252 (wrong 17 -> 6); ties 320 -> 371
+  (unread 86 -> 49); slurs 66 -> 73; extra notes 95 -> 67; slashes 53 -> 54; dynamics 296 -> 298 (wrong 46 both; wrong written
+  plain in an unmarked bar 34 -> 41); staccato right 77 both, wrong 21 -> 24.
+- THE WRONG-WAY ROWS, BY CAUSE: (a) 10 of the 13 right -> wrong and one right -> gone stand at two places where the BARLINES
+  changed: 12-20 had missed a barline on p7 (his bars 218 and 219 one bar of ours) and invented one on p8 (his bar 268 two of
+  ours); 12-23 has both right, and the marks around them now sit in a different bar: p7 Flute 217 / Violin 218 / Viola 218 an
+  extra p, Viola 220 p written mp, Violin 218 an extra D4 and its "sempre piu" gone; p8 bar 268 Trumpet f written p, Flute an
+  extra fermata, Oboe two and Violin one extra staccato. NOT traced whether each was wrong before under the other bar's
+  number: the old pairing by box could hide them. (b) a tie written as a slur: p2 Horns 49 (extra slur 49 -> 50, written
+  plain). (c) 8 unwritten -> wrong are all TIES on notes that were not written on 12-20 and are written now without their tie
+  (7 blue or in a marked bar; p2 Flutes 52 plain) -- the note is a gain, its tie is the older loss. (d) p8 Timpani 252 an extra
+  D2 plain; p7 Horn 236 an extra E5 blue; notes gone: p1 Oboes 48 G5, p9 Oboe 292-293 G5 (three rows, one voice).
+- THE WHOLE MOVEMENT (change, not verdict): bars red 57 -> 51; bars written plain 4,862 -> 4,879, with a guess 1,105 -> 1,094,
+  partial 46 -> 44, empty unread 11 -> 7 (of 6,024); notes written 9,818 -> 9,781 (1,509 blue); ties written 697 -> 787,
+  slurs 505 -> 440 (slurs abstained 58 -> 16); blue by "its near places carried" 313 -> 84. Parts 12, staves held out 0,
+  clefs 315 read + 8 guessed, keys 309 + 21, both nights alike.
+- PROCESS LESSON: pairing his bars by place made a fixed barline look like six marks gone wrong; a compare across a changed
+  barline is read at the seam before it is counted.
