@@ -818,12 +818,25 @@ def _dump_held(held: Dict[int, str], page: int) -> None:
         np.savez_compressed(f, **z)
 
 
-def file_one_claims(log: Any, pws: Any, oh: Optional[OneHeads], *, progress: bool = False) -> None:
+def file_one_claims(log: Any, pws: Any, oh: Optional[OneHeads], *, progress: bool = False, page_map: Any = None) -> None:
     """ROADMAP 2.290 step 4 (flag `OMR_PAGE_HEAD_LEDGER`): one `Q.CLAIMED_AREA` row per head that claims a stroke (section doc), and one census row.
     AFTER every earlier page-wide claim (accidental ink, 2.285, is the last before the heads); the ledger's one settle in ADJUDICATE keeps every earlier
-    claim's ink (tier 0 / 1), so nothing here re-reads them."""
+    claim's ink (tier 0 / 1), so nothing here re-reads them.
+    ROADMAP 2.623 round 6, step 1 (switch `OMR_SLASH_READ_IN_ORDER_BY_INK`, built OFF; `page_map` is read only with it on): the slash is read AFTER the heads, so
+    the head's turn asks the ink first (`slash_in_order.head_turn`). Sean 2026-12-23: *"It shouldn't be confused with hollow notehead that are disconnected
+    because they only run in one side of the stem - slashes are on both sides"*. RULE (ours, in his words' direction): a notehead stands on ONE side of its
+    stem; a head with two thirds or more of its own ink (its page strokes; for a head the stroke map fused with a staff line or a neighbour, the read ink
+    inside its oval -- the oval says where to look, the ink is read) lying on a straight slanted bar that runs on through a stem is DECLINED: it claims
+    nothing and its ink is left to the slash. NEVER a rounded head at its stem's end (its ink is its oval's; a head mostly off the bar is kept).
+    The two-thirds cut is OURS, set on our pages: it may only narrow. Unset: exactly as before."""
     if oh is None or not ledger_enabled():
         return
+    declined: set = set()
+    from . import page_tremolo as _PT
+    if _PT.in_order_enabled() and page_map is not None:
+        from . import slash_in_order as _SIO
+        turn = _SIO.head_turn(log, pws, page_map, oh.heads)
+        declined = set((turn or {}).get("declined") or ())
     from . import record as R
     from .record import Q, READERS
     from .gather import FRAME_PAGE
@@ -840,6 +853,9 @@ def file_one_claims(log: Any, pws: Any, oh: Optional[OneHeads], *, progress: boo
                 held.setdefault(int(i), str(d.get("owner") or ""))
     filed = marked = 0
     for h in oh.heads:
+        if declined and int(h["ordinal"]) in declined:
+            h["declined_on_a_slash"] = True                       # ROADMAP 2.623 r6 step 1: its ink is left to the slash (switch on only)
+            continue
         mine = [i for i in h["strokes"] if i not in held]
         h["marked"] = [[i, held[i]] for i in h["strokes"] if i in held]
         marked += len(h["marked"])
@@ -852,6 +868,8 @@ def file_one_claims(log: Any, pws: Any, oh: Optional[OneHeads], *, progress: boo
         filed += 1
     _dump_held(held, p)
     cen = dict(oh.census, rows=filed, marked_earlier_claim=marked)
+    if declined:
+        cen["declined_on_a_slash"] = len(declined)              # ROADMAP 2.623 r6 step 1 (switch on only)
     log.observe(sub, Q.CLAIMED_AREA, "census", reader=READERS.CV_PAGE_HEADS, frame=FRAME_PAGE, owner=ONE_SOURCE, unit="page_ink_census", standing="READ",
                 source=ONE_SOURCE, **cen)
     if progress:

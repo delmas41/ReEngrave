@@ -127,7 +127,7 @@ CALLS: Dict[str, Callable[[Ctx], Any]] = {
     # ROADMAP 2.404 r2 (flag OMR_NOT_A_NOTE_CLAIMS_FIRST, default ON): a BOXED accidental's own ink, claimed after the unboxed ones and before the page head claim
     "gather_not_a_note_first": lambda c: _m("not_a_note_first", "gather_not_a_note_first")(c.log, c.pws, c.cells, c.local, c.detections, c.page_map, c.one_heads,
                                                                                           progress=c.progress),
-    "file_one_claims": lambda c: _m("page_heads", "file_one_claims")(c.log, c.pws, c.one_heads, progress=c.progress),
+    "file_one_claims": lambda c: _m("page_heads", "file_one_claims")(c.log, c.pws, c.one_heads, progress=c.progress, page_map=c.page_map),
     "gather_page_stems": lambda c: _m("page_stems", "gather_page_stems")(c.log, c.pws, c.cells, c.local, c.page_map, c.one_heads, c.detections, progress=c.progress),
     "gather_page_beams": lambda c: _m("page_beams", "gather_page_beams")(c.log, c.pws, c.cells, c.local, c.page_map, c.detections, progress=c.progress),
     "gather_beam_ink": lambda c: _m("beam_ink", "gather_beam_ink")(c.log, c.pws, c.cells, c.local, c.page_map, progress=c.progress),    # ROADMAP 2.402 (OFF)
@@ -227,6 +227,10 @@ def written_names() -> List[str]:
         _flag_b, moved, after = CO.BRACKET_ORDER_WITH
         names.remove(moved)
         names.insert(names.index(after) + 1, moved)
+    if CO.tremolo_in_order_on():                       # ROADMAP 2.623 round 6 (switch OMR_SLASH_READ_IN_ORDER_BY_INK, built OFF): the slash right after the beam ink (`TREMOLO_ORDER_WITH`)
+        _flag_t, moved_t, after_t = CO.TREMOLO_ORDER_WITH[:3]
+        names.remove(moved_t)
+        names.insert(names.index(after_t) + 1, moved_t)
     return names
 
 
@@ -242,7 +246,19 @@ def _asked_owners(c: Any) -> Tuple[str, ...]:
     flag, _seq, asks = CO.HEADER_ORDER_WITH
     if c.name in asks and _flag_on(flag):
         return tuple(asks[c.name])
+    t_asks = CO.TREMOLO_ORDER_WITH[3]
+    if c.name in t_asks and CO.tremolo_in_order_on():        # ROADMAP 2.623 round 6: who asks whom with the slash read in his order
+        return tuple(t_asks[c.name])
     return tuple(c.asks)
+
+
+def _needs_of(c: Any) -> Tuple[str, ...]:
+    """A claimant's true needs: `Claimant.needs`, or `TREMOLO_ORDER_WITH`'s with its switch ON (ROADMAP 2.623 round 6)."""
+    CO = _co()
+    t_needs = CO.TREMOLO_ORDER_WITH[4]
+    if c.name in t_needs and CO.tremolo_in_order_on():
+        return tuple(t_needs[c.name])
+    return tuple(c.needs)
 
 
 def plan(order: Optional[Sequence[str]] = None, *, check: bool = True) -> List[str]:
@@ -294,7 +310,7 @@ def _needs(step: str, steps: Dict[str, Step]) -> List[Tuple[str, str, str]]:
     if step in steps:
         for n in steps[step].claimants:
             c = ent[n]
-            for need in c.needs:
+            for need in _needs_of(c):
                 if need in by_claimant and by_claimant[need] != step:
                     out.append((by_claimant[need], "hard", "%s needs %s" % (n, need)))
             for o in _asked_owners(c):

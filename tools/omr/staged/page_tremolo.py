@@ -162,10 +162,17 @@ def _end_blob(ink: Any, stem: Tuple[float, float, float, float], sp: float, end:
     return False
 
 
-def head_end_verdict(ink: Any, stem: Tuple[float, float, float, float], slash_y: float, sp: float) -> str:
+def head_end_verdict(ink: Any, stem: Tuple[float, float, float, float], slash_y: float, sp: float, *, heads: Any = None) -> str:
     """The stem end test (module doc): "refuse" where the slash's centre `slash_y` lies within `END_ZONE_SP` of the stem's HEAD end or past it, "ok" where the head end
     was told and the slash lies on the shaft away from it, "abstain" where the ink cannot tell the head end (a blob at both ends: a chord or a fused neighbour; at neither).
-    It never refuses on a guess."""
+    It never refuses on a guess.
+    ROADMAP 2.623 round 6, step 4 (`heads`, given only under `OMR_SLASH_READ_IN_ORDER_BY_INK`, at the slash's turn after the head claim): the head end is the end where a
+    CLAIMED head's INK stands against the stem (`head_end_by_claimed_heads`); where a claimed head stands at both ends or neither, the ink-blob test below decides as today.
+    `heads` None = exactly as before."""
+    if heads is not None:
+        told = head_end_by_claimed_heads(stem, slash_y, sp, heads)
+        if told is not None:
+            return told
     x, y, w, h = stem
     top, bot = _end_blob(ink, stem, sp, "top"), _end_blob(ink, stem, sp, "bottom")
     if top == bot:
@@ -453,6 +460,11 @@ def gather_page_tremolo(log: Any, pws: Any, cells: Sequence[Any], local: Dict[in
     Returns `(slashes, reasons)`, or None where the flag is off or there is no page map."""
     if not enabled() or pm is None or not getattr(pm, "strokes", None):
         return None
+    if in_order_enabled():
+        # ROADMAP 2.623 round 6 (switch `OMR_SLASH_READ_IN_ORDER_BY_INK`, built OFF): read in his order -- this call stands AFTER the head claim, the accidental
+        # ink and the beam ink (`claim_order.TREMOLO_ORDER_WITH`) -- by the claimed INK of earlier READ claims; no detector box is consulted
+        from . import slash_in_order as _SIO
+        return _SIO.gather_in_order(log, pws, pm, file=file, progress=progress)
     import numpy as np
     from . import record as R
     from .record import Q, READERS
@@ -490,3 +502,31 @@ def gather_page_tremolo(log: Any, pws: Any, cells: Sequence[Any], local: Dict[in
         print("  gather page tremolo p%s: %d slashes of %d stems, %d heads known, %d earlier reads held, refusals %s, head end told/both/neither %s, %s s"
               % (p, len(slashes), len(stems), len(heads), len(held), reasons, ends, seconds))
     return res
+
+
+# ═══════════════════════ ROADMAP 2.623 round 6: THE SLASH READ IN SEAN'S ORDER, FROM INK (switch `OMR_SLASH_READ_IN_ORDER_BY_INK`, built OFF) ═══════════════════════
+# The reader lives in `slash_in_order.py` (its module doc: Sean's words, the cause, the rule, ink or box for every value). Here: the switch, and step 4's head
+# end told by the claimed heads (`head_end_verdict(..., heads=...)`). Switch off (0, empty, false, no, off): nothing of it runs.
+IN_ORDER_ENV = "OMR_SLASH_READ_IN_ORDER_BY_INK"
+def in_order_enabled() -> bool:
+    """`OMR_SLASH_READ_IN_ORDER_BY_INK` (ROADMAP 2.623, landed 2026-12-23), ON: a deny-list -- unset = ON; 0, empty, false, no or off disables it."""
+    return os.environ.get(IN_ORDER_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def head_end_by_claimed_heads(box: Sequence[float], slash_y: float, sp: float, heads: Any) -> Optional[str]:
+    """ROUND 5 (step 4): the stem's head end is the end where a CLAIMED head's INK stands against the stem: "refuse" where the slash lies within
+    `END_ZONE_SP` of that end or past it, "ok" where it lies on the shaft away from it; None where a claimed head stands at both ends or at neither (the
+    ink-blob test then decides). The stem's ends are its stroke's box ends (box, as today). Pure."""
+    x, yy, w, h = box
+    H, W = heads.shape
+    pad, zone, slack = int(round(END_WINDOW_SP * sp)), int(round(END_ZONE_SP * sp)), int(round(0.3 * sp))
+    xa, xb = max(0, int(x) - pad), min(W, int(x + w) + pad)
+    top = bool(heads[max(0, int(yy) - slack):min(H, int(yy) + zone), xa:xb].any())
+    bot = bool(heads[max(0, int(yy + h) - zone):min(H, int(yy + h) + slack), xa:xb].any())
+    if top == bot:
+        return None
+    if top:
+        return "refuse" if slash_y <= yy + END_ZONE_SP * sp else "ok"
+    return "refuse" if slash_y >= yy + h - END_ZONE_SP * sp else "ok"
+
+

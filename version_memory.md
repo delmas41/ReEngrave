@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-23 -- ROADMAP 2.623 LANDED (lane-2.623-r7, 6d8ed70a1; branch land-2.623): the tremolo slash is read in its own turn, by ink, default ON
+
+- STAGED GATHER (`slash_in_order`, `page_tremolo.in_order_enabled`, `claim_order.TREMOLO_ORDER_WITH`): the tremolo slash is read on the page in its own turn in the claim order, by ink. A slash is a short thick bar whose ink crosses its stem; a ledger line, a beam or a word's letter is never one; heads on a slash's ink are declined. Round 7 removed a 17 GB memory peak (one page-sized mask per head, now a crop). On Sean's bars nothing goes right -> wrong, and his 16 Brahms p0 slash boxes still read. Switch `OMR_SLASH_READ_IN_ORDER_BY_INK` default ON (deny-list: 0/empty/false/no/off turns it off). Measures: `benchmarks/loss-ledger-2601-2026-12/FINDINGS.md`, "2.623, round 6" and "round 7".
+
 ## 2026-12-23 -- ROADMAP 2.624 LANDED (lane-2.624-r6, f4f576fa6; branch land-2.624-r6): a C clef is read by its shape at a line's start, default ON
 
 - STAGED GATHER (`clef_pagewide.c_bars(line_start=True)`, `c_shape_enabled`): at a line's start a C clef is read by its shape -- one or two upright lines and, against them, a shape that moves away from a dip at its centre; the line the dip sits on names alto or tenor. An upright stands through the clef's middle and stands the staff's height; a bowl that meets the clef only through a staff line is the clef's. Never two blocks with paper at the middle; never inside a line, where the 2.453 rule reads a changed clef. Switch `OMR_C_CLEF_READ_BY_ITS_SHAPE` default ON (deny-list: 0/empty/false/no/off turns it off). Measures: `benchmarks/loss-ledger-2601-2026-12/FINDINGS.md`, sections "2.624, round 4", "round 5", "the landing HELD" and "round 6".

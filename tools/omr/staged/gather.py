@@ -17646,6 +17646,8 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
     _canv = getattr(getattr(page_map, "assembly", None), "canvas", None) if (_letters_on and page_map is not None) else None
     # ROADMAP 2.407 r3: a dynamic's letters are read on the page canvas (staff lines erased: a letter crossing a line is not one run with it), the beam and stems on the render
     letter_canvas = (_canv == 0) if (_canv is not None and getattr(_canv, "shape", None) == getattr(binary, "shape", None)) else None
+    from . import page_tremolo as _PTR
+    _slash_letters_on = _PTR.in_order_enabled()                    # ROADMAP 2.623 round 6 step 2 (switch OMR_SLASH_READ_IN_ORDER_BY_INK, built OFF)
 
     def _own_ink(sys_idx: int, area: Sequence[float], source: str, bi: Dict[str, Any], own: Iterable[str], metronome_note: Optional[Sequence[float]] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
         """ROADMAP 2.378 stage 5: the word's own letters (`word_ink.name_letters`) as page strokes, and the register's `boxes_inside` cut to the boxes whose ink the
@@ -17749,7 +17751,12 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
             # whole dynamic was spared and nobody claimed it (Litolff 16/1/7/2: the "ff" read as a second beam)
             sp_ = _sp(sys_idx)
             marks = _page_boxes(sys_idx, lambda n: n.startswith(DYNAMIC_SPARES) and not n.startswith(("stem", "beam")))
-            m, stems = _WI.letter_parts(binary == 0, area, sp_, canvas=letter_canvas)
+            _nl = None
+            if _slash_letters_on and page_map is not None:
+                # ROADMAP 2.623 round 6, step 2 (switch OMR_SLASH_READ_IN_ORDER_BY_INK, built OFF): a straight slanted bar running on through a note's stem is no letter's stroke
+                from . import slash_in_order as _SIO
+                _nl = _SIO.letters_not_through_a_stem(pws, page_map, area)
+            m, stems = _WI.letter_parts(binary == 0, area, sp_, canvas=letter_canvas, not_letters=_nl)
             kept, spared = _WI.spare_marks(m, marks, sp_, stems=stems)
             if spared:
                 extra["marks_left_out"] = spared
@@ -19858,7 +19865,11 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # ROADMAP 2.276 (flag OMR_PAGE_TREMOLO, default ON): every tremolo slash read ONCE on the page map and claimed (owner `tremolo`, layer "tremolo" in
             # `claim_order.LAYERS`, BEFORE the head layer). The READ is handed the detector's head boxes (the micro test's winner); the CLAIM stands before the head claim.
             from . import page_tremolo as _page_tremolo
-            _page_tremolo.gather_page_tremolo(log, pws, cells, local, detections, page_map_pre, progress=progress)
+            # ROADMAP 2.623 round 6 (switch OMR_SLASH_READ_IN_ORDER_BY_INK, built OFF): with it ON the slash is read in Sean's order -- after the head claim, the accidental
+            # ink and the beam ink (the call below `gather_beam_ink`; `claim_order.TREMOLO_ORDER_WITH`). OFF: here, exactly as before.
+            _slash_in_order = _page_tremolo.in_order_enabled()
+            if not _slash_in_order:
+                _page_tremolo.gather_page_tremolo(log, pws, cells, local, detections, page_map_pre, progress=progress)
             # ROADMAP 2.285 (flag OMR_ACCIDENTAL_OWN_INK, default ON): an accidental the detector drew no box for is read ONCE from its own ink by the family reader and claimed
             # (owner `accidental_ink`, layer before the heads), AFTER every earlier page-wide claim it must not take and BEFORE the page heads claim.
             from . import page_accidental_ink as _page_accidental_ink
@@ -19869,7 +19880,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             _not_a_note_first.gather_not_a_note_first(log, pws, cells, local, detections, page_map_pre, _one_heads, progress=progress)
             # ROADMAP 2.290 step 4 (flag OMR_PAGE_HEAD_LEDGER, needs OMR_PAGE_HEAD_ONE; default ON since the landing flip): one claim per head on the page strokes of its oval, layer `head` of
             # `claim_order.LAYERS` -- AFTER every earlier page-wide claim (accidental ink last), BEFORE the page beams; ADJUDICATE's ledger settles it at the head tier.
-            _page_heads.file_one_claims(log, pws, _one_heads, progress=progress)
+            _page_heads.file_one_claims(log, pws, _one_heads, progress=progress, page_map=page_map_pre)
             # ROADMAP 2.306 (flag OMR_PAGE_STEMS, default OFF): every head's stem read ONCE on the page map (the vertical stroke at its engraving side), claimed
             # once (owner `stem`), each glyph key handed the cell `Q.STEM` row that IS that stroke (a view where the cell reader has none). AFTER every earlier
             # page-wide claim and the head claims (CLAUDE §3: heads -> stems -> beams), AFTER `gather_cv_lines` (its rows), BEFORE the page beams.
@@ -19886,6 +19897,9 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # stroke maps; reads the in-memory canvas; ADJUDICATE's one beam count reads the rows with the flag on.
             from . import beam_ink as _beam_ink
             _beam_ink.gather_beam_ink(log, pws, cells, local, page_map_pre, progress=progress)
+            if _slash_in_order:
+                # ROADMAP 2.623 round 6: the slash, read and claimed AFTER the heads, the accidental ink and the beams (his order, 2026-10-16), by the earlier claims' ink
+                _page_tremolo.gather_page_tremolo(log, pws, cells, local, detections, page_map_pre, progress=progress)
             # ROADMAP 2.274 step 1 (flag OMR_PAGE_ARCS, default OFF): the arcs read from the PAGE ink, one run each, across barlines / stems / heads; the detector's arc
             # boxes are only witnesses. LAST of the page-wide ink readers (claim order: after staff lines, barlines, clef / key / meter, words, hairpins and heads
             # are claimed or blanked). Files `Q.PAGE_ARC` rows only; claims nothing, decides nothing, NOTHING READS THE ROWS (step 2 binds them).
