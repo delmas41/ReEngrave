@@ -87,6 +87,7 @@ _s("written", "everything the file holds, and a few tallies of how it got there 
    page_arc_slurs_in_file page_arc_ties_in_file tacet_bars_padded bars_with_events direction_words measure_rests_read fermatas
    two_voice_bars_written_as_flag_off dynamics notes_written_in_red_bars beam_groups_from_the_one_count notes articulations
    dot_role_articulations ornaments beams beamed_events guessed_notes pitches_altered_by_the_key rests two_voice_bars_placed_in_time
+   two_voice_bars_placed_past_a_cut_off_piece two_voice_cut_off_pieces_not_counted
    two_voice_forwards_written two_voice_unison_copies_kept two_voice_unison_copies_kept_rest two_voice_unison_bars_one_note_at_a_time
    two_voice_bars two_voice_bars_from_exporter_stems notes_unison_second_voice unison_copies_written unison_copy_notes_written
    accidentals_printed ties measure_rests_sized_by_the_file_meter measure_rests_sized_by_a_carried_meter guessed_rests
@@ -349,6 +350,8 @@ AWAITING_NIGHT: Dict[Tuple[str, str], str] = {
     ("written", "notes_before_the_hole_blue_column_witness_is_a_guess"): "2.630 (only with OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN on)",
     ("written", "notes_after_the_hole_stay_blue"): "2.630 (only with OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN on)",
     ("written", "rests_in_a_kept_bar_stay_blue"): "2.630 (only with OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN on)",
+    ("written", "two_voice_bars_placed_past_a_cut_off_piece"): "2.633 (unless OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS is off)",
+    ("written", "two_voice_cut_off_pieces_not_counted"): "2.633 (unless OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS is off)",
 }
 
 
