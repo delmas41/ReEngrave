@@ -502,6 +502,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.621: pure helpers and the switch (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`, default ON) for the exporter's arc line seen and not joined -- drawn
     # once as a blue dashed curve with its kind open (`export._draw_seen_not_joined`); files no row of its own.
     "arc_seen_not_joined.py",
+    # ROADMAP 2.629: pure rules and the switch (`OMR_STACCATO_DOT_ON_ITS_OWN`, built OFF) for a staccato dot standing on its own and the head nearest it,
+    # read by `rhythm._staccato_on_its_own` and `export._place_dot_role_marks`; files no row of its own.
+    "staccato_ink.py",
     # ROADMAP 2.594: pure helpers and the switches (`OMR_NOT_DROPPED_*`, default ON since 2026-12-17) for the exporter's 'nothing we had in hand is dropped without a trace'; files no row.
     "not_dropped.py",
     # ROADMAP 2.458: pure helpers for `adjudicators/tremolo_binding.adjudicate_tremolo_binding` and the exporter's slash tremolos (the flag, the binder, the plan); files no row.

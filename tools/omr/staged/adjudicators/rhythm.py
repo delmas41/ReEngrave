@@ -2625,14 +2625,14 @@ def _staccato_on_its_own(ev: Evidence, r: Ruling) -> Ruling:
         return r
     words, dyns = _staccato_claims(ev, sub)
     if how == "one_piece":
-        return Ruling(value=None, reason=_SI.ONE_PIECE_REASON, used=r.used, detail={**(r.detail or {}), "dot_ink": det})
+        return Ruling(value=None, reason="one_piece_with_another_mark", used=r.used, detail={**(r.detail or {}), "dot_ink": det})
     ink = det["ink"]
     stop = _SI.words_full_stop(ink, words)
     if stop is not None:
-        return Ruling(value=None, reason=_SI.FULL_STOP_REASON, used=r.used, detail={**(r.detail or {}), "dot_ink": det, "word": stop})
+        return Ruling(value=None, reason="a_words_full_stop", used=r.used, detail={**(r.detail or {}), "dot_ink": det, "word": stop})
     dyn = _SI.dynamic_read(ink, dyns)
     if dyn is not None:
-        return Ruling(value=None, reason=_SI.DYNAMIC_REASON, used=r.used, detail={**(r.detail or {}), "dot_ink": det, "dynamic": dyn})
+        return Ruling(value=None, reason="ink_of_a_read_dynamic", used=r.used, detail={**(r.detail or {}), "dot_ink": det, "dynamic": dyn})
     # RULE B: the dot's place on the page from its ink, against each head's ink; the staff space at page scale from the box's own two sizes
     cb, cell = box_row.value, ev.subject.at(Kind.CELL)
     sr = ev.rows(Q.CELL_STAFF_SPACE, scope=Scope.SELF_AND_ANCESTORS, subject=cell)
