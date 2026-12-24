@@ -1,0 +1,133 @@
+('Brahms', 'chord ties (right, named)') {'chord of 2, arcs leaving its column 3': 6, 'chord of 3, arcs leaving its column 3': 1, 'chord of 2, arcs leaving its column 2': 39, 'chord of 3, arcs leaving its column 2': 5, 'chord of 2, arcs leaving its column 4': 4, 'chord of 2, arcs leaving its column 1': 6, 'chord of 4, arcs leaving its column 2': 1, 'chord of 2, arcs leaving its column 0': 1, 'chord of 4, arcs leaving its column 1': 1}
+('Brahms', 'slur') {'decided right': 65, 'not named by ink (silent)': 10, 'blue (cost)': 11}
+('Brahms', 'tie') {'decided right': 121, 'blue (cost)': 32, 'not named by ink (silent)': 8}
+('Brahms', 'tie ink places') {'not merged: one place': 142, 'merged with a chord neighbour: one place': 11}
+('Litolff', 'chord ties (right, named)') {'chord of 2, arcs leaving its column 2': 166, 'chord of 2, arcs leaving its column 1': 41, 'chord of 3, arcs leaving its column 1': 3, 'chord of 2, arcs leaving its column 3': 4, 'chord of 3, arcs leaving its column 2': 7, 'chord of 3, arcs leaving its column 3': 1, 'chord of 2, arcs leaving its column 0': 2, 'chord of 2, arcs leaving its column 4': 2, 'chord of 4, arcs leaving its column 2': 2}
+('Litolff', 'slur') {'not named by ink (silent)': 14, 'decided right': 49, 'blue (cost)': 11}
+('Litolff', 'tie') {'decided right': 179, 'blue (cost)': 185, 'not named by ink (silent)': 21, 'DECIDED WRONG': 1}
+('Litolff', 'tie ink places') {'merged with a chord neighbour: one place': 116, 'not merged: one place': 225, 'not merged: two places': 1}
+
+CURVE END HEIGHT DIFFERENCE (lines-or-spaces), right arcs named both ends by ink:
+  ('Brahms', 'slur, 1 apart') n 50 median 1.02 p90 2.0 max 2.83 | under 0.50: 10 at or over: 40
+  ('Brahms', 'slur, 2 apart') n 10 median 1.69 p90 2.41 max 2.41 | under 0.50: 1 at or over: 9
+  ('Brahms', 'slur, 3 apart') n 8 median 6.38 p90 7.73 max 7.73 | under 0.50: 0 at or over: 8
+  ('Brahms', 'slur, one written place') n 8 median 0.38 p90 4.48 max 4.48 | under 0.50: 5 at or over: 3
+  ('Brahms', 'tie') n 150 median 0.25 p90 0.76 max 1.48 | under 0.50: 120 at or over: 30
+  ('Litolff', 'slur, 1 apart') n 45 median 1.13 p90 1.79 max 2.38 | under 0.50: 10 at or over: 35
+  ('Litolff', 'slur, 2 apart') n 5 median 1.63 p90 2.63 max 2.63 | under 0.50: 1 at or over: 4
+  ('Litolff', 'slur, 3 apart') n 5 median 1.38 p90 3.81 max 3.81 | under 0.50: 0 at or over: 5
+  ('Litolff', 'slur, one written place') n 5 median 0.32 p90 1.01 max 1.01 | under 0.50: 3 at or over: 2
+  ('Litolff', 'tie') n 363 median 0.47 p90 1.27 max 2.86 | under 0.50: 189 at or over: 174
+
+blue Litolff 196
+   ('f013', 'tie', 'Oboes bar 23', 'beat 0 F5', 'heads say one place, curve says not level', 'glyph/1/0/1/6/3', 'glyph/1/0/1/7/2')
+   ('f013', 'tie', 'Bassoons bar 23', 'beat 0 F2', 'heads say one place, curve says not level', 'glyph/1/0/3/6/1', 'glyph/1/0/3/7/3')
+   ('f013', 'tie', 'Violin I bar 27', 'beat 0 F4', 'heads say one place, curve says not level', 'glyph/1/0/7/10/3', 'glyph/1/0/7/11/2')
+   ('f013', 'tie', 'Violin I bar 30', 'beat 0 F4', 'heads say one place, curve says not level', 'glyph/1/0/7/13/2', 'glyph/1/0/7/14/4')
+   ('f013', 'tie', 'Violin I bar 31', 'beat 0 F4', 'heads say one place, curve says not level', 'glyph/1/0/7/14/4', 'glyph/1/0/7/15/0')
+   ('f013', 'tie', 'Violin II bar 23', 'beat 0 F4', 'heads say one place, curve says not level', 'glyph/1/0/8/6/0', 'glyph/1/0/8/7/2')
+   ('f013', 'tie', 'Oboes bar 36', 'beat 0 G5', 'heads say one place, curve says not level', 'glyph/1/1/1/2/3', 'glyph/1/1/1/3/0')
+   ('f013', 'tie', 'Oboes bar 44', 'beat 0 Eb5', 'heads say one place, curve says not level', 'glyph/1/1/1/10/6', 'glyph/1/1/1/11/3')
+   ('f013', 'tie', 'Oboes bar 44', 'beat 0 G5', 'a witness missing', 'glyph/1/1/1/10/5', 'glyph/1/1/1/11/5')
+   ('f013', 'tie', 'Oboes bar 45', 'beat 0 G5', 'heads say one place, curve says not level', 'glyph/1/1/1/11/5', 'glyph/1/1/1/12/4')
+   ('f013', 'tie', 'Oboes bar 46', 'beat 0 Eb5', 'heads say one place, curve says not level', 'glyph/1/1/1/12/2', 'glyph/1/1/1/13/2')
+   ('f013', 'tie', 'Clarinets bar 45', 'beat 0 A4', 'heads say one place, curve says not level', 'glyph/1/1/2/11/2', 'glyph/1/1/2/12/5')
+   ('f013', 'tie', 'Clarinets bar 46', 'beat 0 F4', 'heads say one place, curve says not level', 'glyph/1/1/2/12/6', 'glyph/1/1/2/13/0')
+   ('f013', 'tie', 'Bassoons bar 36', 'beat 0 Eb4', 'a witness missing', 'glyph/1/1/3/2/8', 'glyph/1/1/3/3/1')
+   ('f013', 'tie', 'Bassoons bar 36', 'beat 0 G4', 'heads say one place, curve says not level', 'glyph/1/1/3/2/3', 'glyph/1/1/3/3/0')
+   ('f013', 'tie', 'Bassoons bar 46', 'beat 0 Eb3', 'heads say one place, curve says not level', 'glyph/1/1/3/12/6', 'glyph/1/1/3/13/2')
+   ('f013', 'tie', 'Horns bar 44', 'beat 0 C5', 'heads say one place, curve says not level', 'glyph/1/1/4/10/7', 'glyph/1/1/4/11/2')
+   ('f013', 'tie', 'Horns bar 45', 'beat 0 E5', 'heads say one place, curve says not level', 'glyph/1/1/4/11/5', 'glyph/1/1/4/12/1')
+   ('f013', 'tie', 'Horns bar 46', 'beat 0 C5', 'heads say one place, curve says not level', 'glyph/1/1/4/12/2', 'glyph/1/1/4/13/1')
+   ('f013', 'tie', 'Horns bar 46', 'beat 0 E5', 'heads say one place, curve says not level', 'glyph/1/1/4/12/1', 'glyph/1/1/4/13/2')
+   ('f013', 'tie', 'Cello & Bass bar 44', 'beat 0 C3', 'heads say one place, curve says not level', 'glyph/1/1/10/10/10', 'glyph/1/1/10/11/0')
+   ('f013', 'tie', 'Cello & Bass bar 46', 'beat 0 C3', 'heads say one place, curve says not level', 'glyph/1/1/10/12/2', 'glyph/1/1/10/13/3')
+   ('f013', 'tie', 'Flute bar 94', 'beat 0 F6', 'heads say one place, curve says not level', 'glyph/3/0/0/11/6', 'glyph/3/0/0/12/1')
+   ('f013', 'tie', 'Oboe bar 88', 'beat 0 A5', 'heads say one place, curve says not level', 'glyph/3/0/1/5/9', 'glyph/3/0/1/6/8')
+   ('f013', 'tie', 'Clarinet bar 83', 'beat 0 D5', 'a witness missing', 'glyph/3/0/2/0/11', 'glyph/3/0/2/1/15')
+   ('f013', 'tie', 'Clarinet bar 83', 'beat 0 F5', 'a witness missing', 'glyph/3/0/2/0/7', 'glyph/3/0/2/1/4')
+   ('f013', 'tie', 'Clarinet bar 84', 'beat 0 D5', 'a witness missing', 'glyph/3/0/2/1/15', 'glyph/3/0/2/2/3')
+   ('f013', 'tie', 'Clarinet bar 84', 'beat 0 F5', 'a witness missing', 'glyph/3/0/2/1/4', 'glyph/3/0/2/2/0')
+   ('f013', 'tie', 'Clarinet bar 86', 'beat 0 C5', 'heads say one place, curve says not level', 'glyph/3/0/2/3/12', 'glyph/3/0/2/4/1')
+   ('f013', 'tie', 'Clarinet bar 86', 'beat 0 F5', 'heads say one place, curve says not level', 'glyph/3/0/2/3/2', 'glyph/3/0/2/4/2')
+   ('f013', 'tie', 'Clarinet bar 88', 'beat 0 B4', 'a witness missing', 'glyph/3/0/2/5/13', 'glyph/3/0/2/6/7')
+   ('f013', 'tie', 'Clarinet bar 88', 'beat 0 F5', 'a witness missing', 'glyph/3/0/2/5/5', 'glyph/3/0/2/6/5')
+   ('f013', 'tie', 'Clarinet bar 89', 'beat 0 F5', 'a witness missing', 'glyph/3/0/2/6/5', 'glyph/3/0/2/7/6')
+   ('f013', 'tie', 'Clarinet bar 90', 'beat 0 F5', 'a witness missing', 'glyph/3/0/2/7/6', 'glyph/3/0/2/8/4')
+   ('f013', 'tie', 'Clarinet bar 91', 'beat 0 F5', 'heads say one place, curve says not level', 'glyph/3/0/2/8/4', 'glyph/3/0/2/9/1')
+   ('f013', 'tie', 'Bassoon bar 84', 'beat 0 A2', 'heads say one place, curve says not level', 'glyph/3/0/3/1/6', 'glyph/3/0/3/2/3')
+   ('f013', 'tie', 'Bassoon bar 91', 'beat 0 C4', 'heads say one place, curve says not level', 'glyph/3/0/3/8/3', 'glyph/3/0/3/9/0')
+   ('f013', 'tie', 'Horn bar 84', 'beat 0 C5', 'heads say one place, curve says not level', 'glyph/3/0/4/1/7', 'glyph/3/0/4/2/8')
+   ('f013', 'tie', 'Horn bar 85', 'beat 0 C4', 'heads say one place, curve says not level', 'glyph/3/0/4/2/3', 'glyph/3/0/4/3/10')
+   ('f013', 'tie', 'Horn bar 87', 'beat 0 C5', 'heads say one place, curve says not level', 'glyph/3/0/4/4/7', 'glyph/3/0/4/5/9')
+   ('f013', 'tie', 'Horn bar 88', 'beat 0 C4', 'heads say one place, curve says not level', 'glyph/3/0/4/5/10', 'glyph/3/0/4/6/9')
+   ('f013', 'tie', 'Horn bar 88', 'beat 0 C5', 'heads say one place, curve says not level', 'glyph/3/0/4/5/9', 'glyph/3/0/4/6/3')
+   ('f013', 'tie', 'Horn bar 89', 'beat 0 C5', 'heads say one place, curve says not level', 'glyph/3/0/4/6/3', 'glyph/3/0/4/7/8')
+   ('f013', 'tie', 'Horn bar 90', 'beat 0 C5', 'heads say one place, curve says not level', 'glyph/3/0/4/7/8', 'glyph/3/0/4/8/10')
+   ('f013', 'tie', 'Horn bar 91', 'beat 0 C4', 'heads say one place, curve says not level', 'glyph/3/0/4/8/1', 'glyph/3/0/4/9/0')
+   ('f013', 'tie', 'Horn bar 94', 'beat 0 G4', 'heads say one place, curve says not level', 'glyph/3/0/4/11/8', 'glyph/3/0/4/12/3')
+   ('f013', 'tie', 'Trumpet bar 94', 'beat 0 F5', 'heads say one place, curve says not level', 'glyph/3/0/5/11/6', 'glyph/3/0/5/12/2')
+   ('f013', 'tie', 'Violin bar 94', 'beat 0 Bb5', 'heads say one place, curve says not level', 'glyph/3/0/6/11/5', 'glyph/3/0/6/12/2')
+   ('f013', 'tie', 'Violin bar 94', 'beat 0 Bb4', 'heads say one place, curve says not level', 'glyph/3/0/7/11/6', 'glyph/3/0/7/12/7')
+   ('f013', 'tie', 'Contrabass bar 94', 'beat 0 D4', 'heads say one place, curve says not level', 'glyph/3/0/10/11/2', 'glyph/3/0/10/12/0')
+   ('f013', 'tie', 'Flute bar 102', 'beat 0 Bb5', 'heads say one place, curve says not level', 'glyph/3/1/0/4/11', 'glyph/3/1/0/5/5')
+   ('f013', 'tie', 'Bassoon bar 102', 'beat 0 F4', 'heads say one place, curve says not level', 'glyph/3/1/3/4/10', 'glyph/3/1/3/5/5')
+   ('f013', 'tie', 'Horn bar 102', 'beat 0 G4', 'a witness missing', 'glyph/3/1/4/4/15', 'glyph/3/1/4/5/5')
+   ('f013', 'tie', 'Violin bar 110', 'beat 0 Eb5', 'heads say one place, curve says not level', 'glyph/3/1/7/12/3', 'glyph/3/1/7/13/2')
+   ('f013', 'tie', 'Violin bar 111', 'beat 0 Eb5', 'heads say one place, curve says not level', 'glyph/3/1/7/13/2', 'glyph/3/1/7/14/4')
+   ('f013', 'tie', 'Viola bar 111', 'beat 0 G3', 'heads say one place, curve says not level', 'glyph/3/1/9/13/3', 'glyph/3/1/9/14/3')
+   ('f013', 'tie', 'Cello bar 111', 'beat 0 Eb3', 'heads say one place, curve says not level', 'glyph/3/1/10/13/1', 'glyph/3/1/10/14/3')
+   ('f013', 'slur', 'Violin bar 83', 'slur beat 0 -> bar 85 beat 1', 'heads say two places, curve says level', 'glyph/3/0/6/0/5', 'glyph/3/0/6/2/0')
+   ('f013', 'slur', 'Violin bar 90', 'slur beat 0 -> bar 93 beat 1', 'heads say two places, curve says level', 'glyph/3/0/6/7/1', 'glyph/3/0/6/10/2')
+   ('f013', 'slur', 'Violin bar 90', 'slur beat 0 -> bar 93 beat 1', 'heads say two places, curve says level', 'glyph/3/0/7/7/2', 'glyph/3/0/7/10/4')
+
+wall1 two places 1
+   ('f078', 'Bassoon bar 243', 'beat 0 F3', 'glyph/7/1/3/15/5', 'glyph/7/1/3/16/7', 3, 2, False, 0.5612903225806334)
+
+decided wrong 1
+   ('f078', 'tie', 'Bassoon bar 243', 'beat 0 F3', 'two places, curve not level', 'glyph/7/1/3/15/5', 'glyph/7/1/3/16/7', 3, 2, 0.5612903225806334)
+
+blue Brahms 43
+   ('br014', 'tie', 'Flute bar 10', 'beat 0.5 F6', 'heads say one place, curve says not level', 'glyph/1/0/0/2/19', 'glyph/1/0/0/2/5')
+   ('br014', 'tie', 'Flute bar 10', 'beat 2 Ab5', 'heads say one place, curve says not level', 'glyph/1/0/0/2/2', 'glyph/1/0/0/3/8')
+   ('br014', 'tie', 'Flute bar 11', 'beat 0.5 Cb6', 'heads say one place, curve says not level', 'glyph/1/0/0/3/19', 'glyph/1/0/0/3/11')
+   ('br014', 'tie', 'Flute bar 11', 'beat 2.5 Cb6', 'heads say one place, curve says not level', 'glyph/1/0/0/3/15', 'glyph/1/0/0/4/24')
+   ('br014', 'tie', 'Flute bar 13', 'beat 2 E5', 'heads say one place, curve says not level', 'glyph/1/0/0/5/8', 'glyph/1/0/0/6/3')
+   ('br014', 'tie', 'Flute bar 14', 'beat 0.5 Bb5', 'heads say one place, curve says not level', 'glyph/1/0/0/6/2', 'glyph/1/0/0/6/4')
+   ('br014', 'tie', 'Oboe bar 8', 'beat 1 C6', 'heads say one place, curve says not level', 'glyph/1/0/1/0/17', 'glyph/1/0/1/0/19')
+   ('br014', 'tie', 'Oboe bar 10', 'beat 0.5 F5', 'heads say one place, curve says not level', 'glyph/1/0/1/2/0', 'glyph/1/0/1/2/3')
+   ('br014', 'tie', 'Oboe bar 14', 'beat 2 Db4', 'a witness missing', 'glyph/1/0/1/6/1', 'glyph/1/1/1/0/3')
+   ('br014', 'tie', 'Clarinet bar 8', 'beat 2.5 D5', 'heads say one place, curve says not level', 'glyph/1/0/2/0/16', 'glyph/1/0/2/0/18')
+   ('br014', 'tie', 'Clarinet bar 9', 'beat 1.5 Bb4', 'heads say one place, curve says not level', 'glyph/1/0/2/1/15', 'glyph/1/0/2/2/10')
+   ('br014', 'tie', 'Clarinet bar 13', 'beat 0.5 Eb5', 'heads say one place, curve says not level', 'glyph/1/0/2/5/7', 'glyph/1/0/2/5/12')
+   ('br014', 'tie', 'Clarinet bar 13', 'beat 1.5 Eb5', 'heads say one place, curve says not level', 'glyph/1/0/2/5/12', 'glyph/1/0/2/6/13')
+   ('br014', 'tie', 'Clarinet bar 13', 'beat 0.5 Eb4', 'heads say one place, curve says not level', 'glyph/1/0/2/5/6', 'glyph/1/0/2/5/9')
+   ('br014', 'tie', 'Clarinet bar 13', 'beat 1.5 Eb4', 'heads say one place, curve says not level', 'glyph/1/0/2/5/9', 'glyph/1/0/2/6/20')
+   ('br014', 'tie', 'Clarinet bar 14', 'beat 1.5 C5', 'a witness missing', 'glyph/1/0/2/6/8', 'glyph/1/1/2/0/15')
+   ('br014', 'tie', 'Bassoon bar 10', 'beat 0 B3', 'heads say one place, curve says not level', 'glyph/1/0/3/2/12', 'glyph/1/0/3/3/0')
+   ('br014', 'tie', 'Bassoon bar 11', 'beat 2.5 Cb4', 'heads say one place, curve says not level', 'glyph/1/0/3/3/15', 'glyph/1/0/3/4/9')
+   ('br014', 'tie', 'Bassoon bar 14', 'beat 2 Db3', 'a witness missing', 'glyph/1/0/3/6/3', 'glyph/1/1/3/0/17')
+   ('br014', 'tie', 'Violin bar 11', 'beat 2.5 Cb5', 'heads say one place, curve says not level', 'glyph/1/0/9/3/11', 'glyph/1/0/9/4/11')
+   ('br014', 'tie', 'Viola bar 8', 'beat 1 Eb4', 'heads say one place, curve says not level', 'glyph/1/0/11/0/4', 'glyph/1/0/11/0/18')
+   ('br014', 'tie', 'Viola bar 8', 'beat 1 C5', 'heads say one place, curve says not level', 'glyph/1/0/11/0/28', 'glyph/1/0/11/0/10')
+   ('br014', 'tie', 'Viola bar 16', 'beat 1 Bb3', 'heads say one place, curve says not level', 'glyph/1/1/10/1/10', 'glyph/1/1/10/1/11')
+   ('br014', 'tie', 'Horn bar 66', 'beat 1.5 Eb5', 'heads say one place, curve says not level', 'glyph/4/0/6/7/5', 'glyph/4/0/6/8/0')
+   ('br014', 'tie', 'Horn bar 67', 'beat 1.5 E5', 'heads say one place, curve says not level', 'glyph/4/0/6/8/6', 'glyph/4/0/6/9/1')
+   ('br014', 'tie', 'Contrabass bar 61', 'beat 1.5 Fb4', 'heads say one place, curve says not level', 'glyph/4/0/13/2/4', 'glyph/4/0/13/3/2')
+   ('br014', 'tie', 'Clarinet bar 74', 'beat 1.5 G5', 'heads say one place, curve says not level', 'glyph/4/1/2/4/12', 'glyph/4/1/2/5/12')
+   ('br014', 'tie', 'Bassoon bar 71', 'beat 0 G3', 'heads say one place, curve says not level', 'glyph/4/1/3/1/5', 'glyph/4/1/3/1/14')
+   ('br014', 'tie', 'Bassoon bar 74', 'beat 1.5 F4', 'heads say one place, curve says not level', 'glyph/4/1/3/4/13', 'glyph/4/1/3/5/3')
+   ('br014', 'tie', 'Cello bar 70', 'beat 1.5 C3', 'heads say one place, curve says not level', 'glyph/4/1/12/0/4', 'glyph/4/1/12/1/8')
+   ('br014', 'tie', 'Contrabass bar 75', 'beat 0 D3', 'heads say one place, curve says not level', 'glyph/4/1/13/5/0', 'glyph/4/1/13/5/4')
+   ('br014', 'tie', 'Contrabass bar 76', 'beat 0 F3', 'heads say one place, curve says not level', 'glyph/4/1/13/6/0', 'glyph/4/1/13/6/1')
+   ('br014', 'slur', 'Bassoon bar 16', 'slur beat 1 -> bar 16 beat 2', 'heads say two places, curve says level', 'glyph/1/1/3/1/13', 'glyph/1/1/3/1/1')
+   ('br014', 'slur', 'Horn bar 64', 'slur beat 1.5 -> bar 65 beat 1', 'heads say two places, curve says level', 'glyph/4/0/5/5/4', 'glyph/4/0/5/6/0')
+   ('br014', 'slur', 'Violin bar 15', 'slur beat 2.5 -> bar 16 beat 0.5', 'heads say two places, curve says level', 'glyph/1/1/8/0/9', 'glyph/1/1/8/1/6')
+   ('br014', 'slur', 'Violin bar 16', 'slur beat 2.5 -> bar 17 beat 0.5', 'heads say two places, curve says level', 'glyph/1/1/8/1/3', 'glyph/1/1/8/2/8')
+   ('br014', 'slur', 'Violin bar 18', 'slur beat 1 -> bar 18 beat 2', 'heads say two places, curve says level', 'glyph/1/1/8/3/4', 'glyph/1/1/8/3/1')
+   ('br014', 'slur', 'Violin bar 63', 'slur beat 1.5 -> bar 64 beat 1', 'heads say two places, curve says level', 'glyph/4/0/9/4/5', 'glyph/4/0/9/5/1')
+   ('br014', 'slur', 'Violin bar 64', 'slur beat 1.5 -> bar 65 beat 1', 'heads say two places, curve says level', 'glyph/4/0/9/5/8', 'glyph/4/0/9/6/3')
+   ('br014', 'slur', 'Violin bar 65', 'slur beat 1.5 -> bar 66 beat 1', 'heads say two places, curve says level', 'glyph/4/0/9/6/6', 'glyph/4/0/9/7/1')
+   ('br014', 'slur', 'Violin bar 16', 'slur beat 1 -> bar 16 beat 2', 'heads say two places, curve says level', 'glyph/1/1/9/1/23', 'glyph/1/1/9/1/3')
+   ('br014', 'slur', 'Viola bar 18', 'slur beat 2.5 -> bar 19 beat 0', 'heads say two places, curve says level', 'glyph/1/1/10/3/11', 'glyph/1/1/10/4/2')
+   ('br014', 'slur', 'Cello bar 8', 'slur beat 0 -> bar 8 beat 1.25', 'heads say two places, curve says level', 'glyph/1/0/12/0/1', 'glyph/1/0/12/0/4')
