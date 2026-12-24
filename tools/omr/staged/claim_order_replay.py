@@ -418,6 +418,1273 @@ def verdict_lines(v: Dict[str, Any]) -> List[str]:
             "(benchmarks/claim-order-2026-12/stage6h_resave.py) or name a newer set with --slices."] + ["  " + w for w in v["why"]]
 
 
+# ── ROADMAP 2.632: the page-wide pass re-run FROM ONE STEP TO ITS END on a lane's own saved gathered record ──────────────────────────────
+#
+#     python3 -m tools.omr.staged.claim_order_replay --record X.gathered.json --from gather_page_tremolo --out OUT.gathered.json [--page N]
+#                                                    [--changed-switch OMR_X ...] [--force]
+#     python3 -m tools.omr.staged.claim_order_replay --list-steps
+#
+# THE CAUSE it answers: a first-stage (GATHER) change was proven by a fresh page read, 5 to 30 minutes a page, because nothing could re-run
+# the readers after the change on the inputs the read already had. Each reader on the page-wide pass reads the ink claimed before it, so the
+# safe rule is "the changed step and EVERY step after it" -- this does exactly that, from a lane's own `--through gather --out` record.
+#
+# WHAT IT DOES, per page (all pages of the record, or `--page N`):
+#   1 REFUSES (says why) unless the record's code, settings and inputs are the ones this run would use for everything BEFORE the step:
+#     `code_check` (every top-level definition under tools/omr that differs between the record's commit and this tree must be unreachable
+#     from the code that runs before the step -- `CodeGraph`, derived from the source; a changed module-level statement, a changed non-python
+#     file or a dirty record refuses), `env_check` (every OMR_* setting equal to the record's but the ones named `--changed-switch`), the
+#     page read again from the PDF / cell map at the record's dpi must give the record's staff geometry and page strokes (`rebuild_inputs`).
+#   2 REBUILDS what the record does not hold, by calling the SAME functions `gather.gather()` calls, in its order (`rebuild_inputs`; the
+#     call lines are pinned to `gather()`'s source by `gather_shape`): the page and its cells (cell map, else `prepare_pages`), the barline
+#     ink, the barline columns, the boxes WITH the facts the detector pass kept on them in memory (`detections_from_record`: one-ink rivals,
+#     the absorbed box's winner, the tall box read for its heads, the found hollow head), the page stroke map, the bracket's "filed" mark,
+#     the cell stroke maps, the page head read, the header ink map, the accidental family. Each rebuilt input that files rows is filed on a
+#     scratch log and its rows compared with the record's (`checks` in the report): a rebuilt input that differs is named, never used.
+#   3 FINDS the page's page-wide rows in the record (`page_region`): from the row after the last row of the finds that open the pass (the
+#     clef seed, the key signature, the meter readers: they read no claim) to the last row of the page's loop; the quantities each of those
+#     readers files are read off their source (`filed_quantities`).
+#   4 RE-RUNS, on a log holding the record's rows before that region (ids kept), every page-wide step from the first claim step to the end
+#     (`page_pass.run_page_pass`, the driver `gather()` calls), then the two readers `gather()` calls after the pass (half-note heads along
+#     the stem; family positions). Steps BEFORE `--from` must give back the record's rows exactly (they are kept; a step that does not
+#     reproduce refuses the run); steps from `--from` on are FILED AFRESH. The two steps that read an outside source (the margin labels and
+#     the direction words: OCR, the roster) are never re-run: their saved rows are filed again in their place (they read no claim).
+#   5 FILES the rest of the record after it (later pages, the rows `gather()` files after its page loop), ids re-pointed, and writes a
+#     gathered record in the same format (`record_io.dump_to_file`), stamped `provenance.replay` (what was re-run, what was refiled, the
+#     checks, `proof: true|false`). A lane goes on with the usual adjudicate + export helper.
+#
+# NOT COVERED (refused, or said in the stamp): a change to a reader BEFORE the pass (the detector, the rescues, the far-head reader, the cv
+# lines -- most of a page's time: needs a fresh read); a change to the boxes; the finds that open the pass (`--from` names a claim step or
+# later); a pass reader that files a row off its page; cross-page channels (a later page's pre-pass reader that reads an earlier page's
+# page-wide rows is not re-run; the far-head size pool and the page sizes are pre-pass and kept).
+
+#: the readers `gather()` calls AFTER the page-wide pass, inside its page loop, in order (pinned to `gather()`'s source by `gather_shape`)
+POST_PASS: Tuple[str, ...] = ("gather_half_note_heads_along_stem", "gather_family_positions")
+#: the rebuilt inputs' calls, in `gather()`'s order (pinned by `gather_shape`: each must stand in `gather()`'s page loop before the pass, in this order)
+REBUILD_CALLS: Tuple[str, ...] = ("gather_geometry", "attach", "gather_barline_columns", "gather_page_strokes", "gather_bracket_claim", "gather_stroke_map",
+                                  "gather_one_heads", "attach", "gather_accidental_family")
+#: the `page_pass.Ctx` fields a replay cannot supply from a record: a step whose call reads one is an OUTSIDE-SOURCE step (its saved rows are filed again)
+OUTSIDE_FIELDS: Tuple[str, ...] = ("dossier", "sources", "roster", "work_id", "pdf_path", "surya_fallback", "ocr_fallback")
+#: detection fields the record does not hold (never rebuilt): a reader of step K onward that reads one refuses the run (`code_check`)
+#: (`pitch` is not one: the detector leaves it None, as the rebuilt box does)
+UNREBUILT_DETECTION_FIELDS: Tuple[str, ...] = ("natural_score", "detector_role")
+#: detail keys that measure the MACHINE (wall-clock time, the run's peak memory, `page_arcs`' census): the one thing two equal reads may differ in
+#: (set aside in `compare_records` and said; no reader after GATHER reads one)
+TIMING_KEYS: Tuple[str, ...] = ("seconds", "seconds_runs", "peak_rss_gb")
+EXIT_REFUSED = 2
+_OMR = pathlib.Path(__file__).resolve().parents[1]                  # tools/omr
+_REPO = _OMR.parents[1]
+
+
+class Refused(RuntimeError):
+    """The replay will not run (or its output is not a proof): the message says why."""
+
+
+# ── the steps ──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+def _call_fields(step: str) -> List[str]:
+    """The `Ctx` fields a step's call line reads (`page_pass.CALLS[step]`, read off its source)."""
+    import ast
+    import inspect
+    from . import page_pass as PP
+    try:
+        src = inspect.getsource(PP.CALLS[step]).strip()
+    except (OSError, TypeError, KeyError):
+        return []
+    src = src[src.index("lambda"):] if "lambda" in src else src
+    for cut in range(len(src), 0, -1):                     # the lambda text up to the end of its expression (a dict entry's line)
+        try:
+            tree = ast.parse(src[:cut].rstrip().rstrip(","), mode="eval")
+            break
+        except SyntaxError:
+            continue
+    else:
+        return []
+    return sorted({n.attr for n in ast.walk(tree) if isinstance(n, ast.Attribute) and isinstance(n.value, ast.Name) and n.value.id == "c"})
+
+
+def pass_steps() -> List[str]:
+    """The page-wide steps `gather()` makes through the driver, in order (`page_pass.plan()` less the `EARLY` steps `gather()` calls on their own lines)."""
+    from . import page_pass as PP
+    return [s for s in PP.plan() if s not in PP.EARLY]
+
+
+def opening_finds() -> List[str]:
+    """The finds that open the pass (`page_pass.FIND_PLACE` "first"): they read the raster and the boxes and no claim; the replay keeps their rows."""
+    from . import page_pass as PP
+    return [s for s in pass_steps() if PP.FIND_PLACE.get(s) == "first"]
+
+
+def outside_source_steps() -> List[str]:
+    """The pass steps whose call reads an input a record cannot supply (`OUTSIDE_FIELDS`): their saved rows are filed again, never re-run."""
+    return [s for s in pass_steps() if set(_call_fields(s)) & set(OUTSIDE_FIELDS)]
+
+
+def from_steps() -> List[str]:
+    """The steps `--from` may name: every pass step after the opening finds that is not an outside-source step, then the post-pass readers."""
+    first, outside = set(opening_finds()), set(outside_source_steps())
+    return [s for s in pass_steps() if s not in first and s not in outside] + list(POST_PASS)
+
+
+def list_steps() -> str:
+    """`--list-steps`: the page-wide steps in order, with what each reads and files, from the declared registries (`page_pass.CALLS` / `FIND_PLACE` /
+    `NEEDS_FIND` / `EARLY`, `claim_order.CLAIM_ORDER`)."""
+    from . import claim_order as CO
+    from . import page_pass as PP
+    by_step: Dict[str, List[Any]] = {}
+    for c in CO.CLAIM_ORDER:
+        by_step.setdefault(PP.step_reader(c), []).append(c)
+    first, outside, starts = set(opening_finds()), set(outside_source_steps()), set(from_steps())
+    out = ["THE PAGE-WIDE PASS, in the order a gather runs it (page_pass.plan(); EARLY steps are called by gather() on their own lines, before the pass).",
+           "  --from may name a step marked [from]. kept = the replay keeps its saved rows; refiled = an outside source, its saved rows are filed again.", ""]
+    for i, s in enumerate(PP.plan()):
+        tag = "EARLY (pre-pass, kept)" if s in PP.EARLY else ("opening find (kept)" if s in first else ("outside source (refiled)" if s in outside else "[from]"))
+        kind = "find" if s in PP.FIND_PLACE else "claim"
+        cl = by_step.get(s, [])
+        owners = sorted({o for c in cl for o in c.owners})
+        asks = sorted({a for c in cl for a in c.asks})
+        needs = sorted(set(PP.NEEDS_FIND.get(s, ())) | {n for c in cl for n in c.needs})
+        out.append("%2d %-28s %-6s %s" % (i, s, kind, tag))
+        out.append("     reads: %s%s%s" % (", ".join(_call_fields(s)) or "-", ("; asks the claims of " + ", ".join(asks)) if asks else "",
+                                           ("; needs " + ", ".join(needs)) if needs else ""))
+        if cl or kind == "claim":
+            out.append("     files: claims for %s (claimants %s)" % (", ".join(owners) or "-", ", ".join(c.name for c in cl) or "-"))
+        else:
+            out.append("     files: its own rows (claims nothing)")
+    for s in POST_PASS:
+        out.append("   %-28s after the pass [from]" % s)
+        out.append("     reads: the page stroke map and every claim (half-note heads), every row before it (family positions); files its own rows")
+    return "\n".join(out)
+
+
+# ── gather()'s shape: the call lines this replay mirrors ───────────────────────────────────────────────────────────────────────────────
+
+def _gather_ast() -> Any:
+    import ast
+    from . import gather as G
+    tree = ast.parse(pathlib.Path(G.__file__).read_text())
+    for n in tree.body:
+        if isinstance(n, ast.FunctionDef) and n.name == "gather":
+            return n
+    raise Refused("gather.py has no function gather()")
+
+
+def _is_pass_stmt(st: Any) -> bool:
+    """`if _page_pass.ledger_enabled(): ... run_page_pass(...)` -- the statement in gather()'s page loop that makes the page-wide pass."""
+    import ast
+    return isinstance(st, ast.If) and any(isinstance(n, ast.Attribute) and n.attr == "run_page_pass" for n in ast.walk(st))
+
+
+def _calls_in(stmts: Sequence[Any]) -> List[str]:
+    import ast
+    out: List[Tuple[int, int, str]] = []
+    for st in stmts:
+        for n in ast.walk(st):
+            if isinstance(n, ast.Call):
+                f = n.func
+                name = f.attr if isinstance(f, ast.Attribute) else (f.id if isinstance(f, ast.Name) else None)
+                if name:
+                    out.append((n.lineno, n.col_offset, name))
+    return [x[2] for x in sorted(out)]
+
+
+def gather_shape() -> Dict[str, Any]:
+    """`gather()`'s page loop as this replay needs it, read off its source: the statements before the pass, the pass statement, the calls after it.
+    REFUSES where the loop is not the shape the replay mirrors (a reader added after the pass, a rebuilt input moved or gone)."""
+    import ast
+    fn = _gather_ast()
+    loop = next((n for n in fn.body if isinstance(n, ast.For)), None)
+    if loop is None:
+        raise Refused("gather() has no page loop")
+    idx = [i for i, st in enumerate(loop.body) if _is_pass_stmt(st)]
+    if len(idx) != 1:
+        raise Refused("gather()'s page loop has %d page-wide pass statements (run_page_pass), not one" % len(idx))
+    pre, post = loop.body[:idx[0]], loop.body[idx[0] + 1:]
+    after = [c for c in _calls_in(post) if c not in ("enabled",)]
+    if after != list(POST_PASS):
+        raise Refused("gather() calls %s after the page-wide pass; this replay re-runs %s -- teach it the new reader (POST_PASS) before using it" % (after, list(POST_PASS)))
+    pre_calls = _calls_in(pre)
+    pos, missing = 0, []
+    for want in REBUILD_CALLS:
+        try:
+            pos = pre_calls.index(want, pos) + 1
+        except ValueError:
+            missing.append(want)
+    if missing:
+        raise Refused("gather()'s page loop no longer calls %s before the pass in the order this replay rebuilds its inputs (%s)" % (missing, list(REBUILD_CALLS)))
+    return dict(loop=loop, pre=pre, pass_stmt=loop.body[idx[0]], post=post, after_loop=fn.body[fn.body.index(loop) + 1:], fn=fn)
+
+
+# ── the code check: what differs between the record's commit and this tree, and whether the code before the step reaches it ─────────────
+
+def _git(*args: str) -> str:
+    import subprocess
+    return subprocess.check_output(["git", *args], cwd=str(_REPO), stderr=subprocess.DEVNULL).decode()
+
+
+def _strip_doc(node: Any) -> Any:
+    """A def / class with its docstring taken out (a changed docstring changes no reading)."""
+    import ast
+    import copy
+    n = copy.deepcopy(node)
+    for x in ast.walk(n):
+        if isinstance(x, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef, ast.Module)) and x.body and isinstance(x.body[0], ast.Expr) \
+                and isinstance(getattr(x.body[0], "value", None), ast.Constant) and isinstance(x.body[0].value.value, str):
+            x.body = x.body[1:] or [ast.Pass()]
+    return n
+
+
+def _top_nodes(tree: Any) -> Dict[str, Any]:
+    """A module's top-level definitions by name: defs, classes, assigned names; every other statement (an import aside) under "<module>"."""
+    import ast
+    out: Dict[str, Any] = {}
+    rest: List[Any] = []
+    for st in tree.body:
+        if isinstance(st, (ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)):
+            out[st.name] = st
+        elif isinstance(st, (ast.Assign, ast.AnnAssign, ast.AugAssign)):
+            tg = st.targets if isinstance(st, ast.Assign) else [st.target]
+            names = [t.id for t in tg if isinstance(t, ast.Name)]
+            if names:
+                for nm in names:
+                    out[nm] = st
+            else:
+                rest.append(st)
+        elif isinstance(st, (ast.Import, ast.ImportFrom)):
+            continue
+        elif isinstance(st, ast.Expr) and isinstance(getattr(st, "value", None), ast.Constant):
+            continue                                         # the module docstring
+        else:
+            rest.append(st)
+    if rest:
+        out["<module>"] = ast.Module(body=rest, type_ignores=[])
+    return out
+
+
+def _dump(n: Any) -> str:
+    import ast
+    return ast.dump(_strip_doc(n), include_attributes=False)
+
+
+def _modname(path: pathlib.Path) -> str:
+    rel = path.resolve().relative_to(_REPO).with_suffix("")
+    parts = list(rel.parts)
+    if parts[-1] == "__init__":
+        parts = parts[:-1]
+    return ".".join(parts)
+
+
+class CodeGraph:
+    """Every top-level definition under tools/omr (tests set aside) and the definitions it names: a def's body names a same-module
+    definition (`foo`), an imported one (`from .x import foo`), a module attribute (`G.foo`, `importlib`-free), `getattr(G, "foo")`, the
+    page driver's `_g("foo")` / `_m("mod", "foo")`; a method call `x.foo(...)` names EVERY class under tools/omr that defines `foo`
+    (over-reaching, never under: a wider reach only refuses more). DERIVED from the source each run; nothing is listed by hand."""
+
+    def __init__(self, root: pathlib.Path = _OMR) -> None:
+        import ast
+        self.mods: Dict[str, Dict[str, Any]] = {}
+        self.alias: Dict[str, Dict[str, Tuple[str, Optional[str]]]] = {}
+        self.methods: Dict[str, set] = {}
+        files = sorted(p for p in root.rglob("*.py") if "tests" not in p.relative_to(root).parts)
+        self.files = {_modname(p): p for p in files}
+        for mod, p in self.files.items():
+            try:
+                tree = ast.parse(p.read_text())
+            except (SyntaxError, UnicodeDecodeError):
+                continue
+            self.mods[mod] = _top_nodes(tree)
+            self.alias[mod] = self._aliases(mod, tree, p)
+            for name, n in self.mods[mod].items():
+                if isinstance(n, ast.ClassDef):
+                    for m in n.body:
+                        if isinstance(m, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                            self.methods.setdefault(m.name, set()).add((mod, name))
+        self._edges: Dict[Tuple[str, str], set] = {}
+
+    def _resolve_from(self, mod: str, p: pathlib.Path, node: Any) -> Optional[str]:
+        if node.level:
+            pkg = mod.split(".") if p.name == "__init__.py" else mod.split(".")[:-1]
+            base = pkg[: len(pkg) - (node.level - 1)] if node.level > 1 else pkg
+            return ".".join(base + ([node.module] if node.module else []))
+        return node.module
+
+    def _aliases(self, mod: str, tree: Any, p: pathlib.Path) -> Dict[str, Tuple[str, Optional[str]]]:
+        """name -> (module, None) for a module alias, (module, symbol) for an imported symbol: every import in the file, at any depth."""
+        import ast
+        out: Dict[str, Tuple[str, Optional[str]]] = {}
+        for n in ast.walk(tree):
+            if isinstance(n, ast.Import):
+                for a in n.names:
+                    if a.asname:
+                        out[a.asname] = (a.name, None)
+            elif isinstance(n, ast.ImportFrom):
+                base = self._resolve_from(mod, p, n)
+                if not base:
+                    continue
+                for a in n.names:
+                    full = base + "." + a.name
+                    out[a.asname or a.name] = (full, None) if full in self.files else (base, a.name)
+        return out
+
+    def edges(self, mod: str, name: str) -> set:
+        """The definitions `mod.name`'s body names."""
+        import ast
+        key = (mod, name)
+        if key in self._edges:
+            return self._edges[key]
+        node = self.mods.get(mod, {}).get(name)
+        out: set = set()
+        if node is not None:
+            out = self.edges_of(mod, [node])
+        self._edges[key] = out
+        return out
+
+    def edges_of(self, mod: str, nodes: Sequence[Any]) -> set:
+        import ast
+        top = self.mods.get(mod, {})
+        al = self.alias.get(mod, {})
+        out: set = set()
+
+        def sym(m: str, s: str) -> None:
+            if m in self.mods and s in self.mods[m]:
+                out.add((m, s))
+
+        for node in nodes:
+            for n in ast.walk(node):
+                if isinstance(n, ast.Name):
+                    if n.id in top:
+                        out.add((mod, n.id))
+                    a = al.get(n.id)
+                    if a and a[1]:
+                        sym(a[0], a[1])
+                elif isinstance(n, ast.Attribute):
+                    v = n.value
+                    a = al.get(v.id) if isinstance(v, ast.Name) else None
+                    if a and a[1] is None:
+                        sym(a[0], n.attr)
+                    else:
+                        for cm in self.methods.get(n.attr, ()):
+                            out.add(cm)
+                elif isinstance(n, ast.Call) and isinstance(n.func, ast.Name):
+                    args = [x.value for x in n.args if isinstance(x, ast.Constant) and isinstance(x.value, str)]
+                    if n.func.id == "getattr" and len(n.args) >= 2 and isinstance(n.args[0], ast.Name) and args:
+                        a = al.get(n.args[0].id)
+                        if a and a[1] is None:
+                            sym(a[0], args[0])
+                    elif n.func.id == "_g" and args and mod.endswith("page_pass"):
+                        sym("tools.omr.staged.gather", args[0])
+                    elif n.func.id == "_m" and len(args) >= 2 and mod.endswith("page_pass"):
+                        sym("tools.omr.staged." + args[0], args[1])
+        out.discard(("tools.omr.staged.page_pass", "CALLS"))       # the step table: each step is its own root (`roots_before`)
+        return out
+
+    def reach(self, roots: Sequence[Tuple[str, str]], extra: Sequence[Tuple[str, Sequence[Any]]] = ()) -> set:
+        """Every definition reachable from `roots` (and from the AST statements in `extra`: (module, [nodes]))."""
+        seen: set = set()
+        todo = [r for r in roots if r[0] in self.mods]
+        for mod, nodes in extra:
+            todo += sorted(self.edges_of(mod, nodes))
+        while todo:
+            k = todo.pop()
+            if k in seen:
+                continue
+            seen.add(k)
+            todo += [e for e in self.edges(*k) if e not in seen]
+        return seen
+
+
+def _step_target(step: str) -> List[Tuple[str, str]]:
+    """The definition(s) a pass step's call line calls (`page_pass.CALLS`, read off its source like the driver's own `_g` / `_m`)."""
+    import ast
+    import inspect
+    from . import page_pass as PP
+    try:
+        src = inspect.getsource(PP.CALLS[step])
+    except (OSError, TypeError, KeyError):
+        return []
+    out = []
+    for m in re.finditer(r'_g\("(\w+)"\)', src):
+        out.append(("tools.omr.staged.gather", m.group(1)))
+    for m in re.finditer(r'_m\("(\w+)",\s*"(\w+)"\)', src):
+        out.append(("tools.omr.staged." + m.group(1), m.group(2)))
+    return out
+
+
+#: the OMR_* settings a switch in gather()'s own lines is read under (`_live_branches`): the record's and this run's (set by `replay_record`)
+SWITCH_ENVS: List[Dict[str, str]] = []
+
+
+def _switch_answers(test: Any) -> Optional[set]:
+    """A gather() `if` whose test is a switch -- `X.f()` or `not X.f()`, X a module gather.py imports, f a zero-argument function of it -- read
+    under every setting in `SWITCH_ENVS` (the record's and this run's); None where the test is anything else (both branches then count)."""
+    import ast
+    import importlib
+    neg = False
+    t = test
+    if isinstance(t, ast.UnaryOp) and isinstance(t.op, ast.Not):
+        neg, t = True, t.operand
+    if not (isinstance(t, ast.Call) and not t.args and not t.keywords and isinstance(t.func, ast.Attribute) and isinstance(t.func.value, ast.Name)):
+        return None
+    if not SWITCH_ENVS:
+        return None
+    from . import gather as G
+    al = _gather_aliases()
+    a = al.get(t.func.value.id)
+    if not a or a[1] is not None:
+        return None
+    try:
+        fn = getattr(importlib.import_module(a[0]), t.func.attr)
+    except Exception:                                                  # noqa: BLE001
+        return None
+    out = set()
+    saved = {k: v for k, v in os.environ.items() if k.startswith("OMR_")}
+    try:
+        for env in SWITCH_ENVS:
+            for k in [k for k in os.environ if k.startswith("OMR_")]:
+                del os.environ[k]
+            os.environ.update(env)
+            v = fn()
+            if not isinstance(v, bool):
+                return None
+            out.add((not v) if neg else v)
+    except Exception:                                                  # noqa: BLE001
+        return None
+    finally:
+        for k in [k for k in os.environ if k.startswith("OMR_")]:
+            del os.environ[k]
+        os.environ.update(saved)
+    return out
+
+
+_GATHER_ALIASES: List[Any] = []
+
+
+def _gather_aliases() -> Dict[str, Tuple[str, Optional[str]]]:
+    if not _GATHER_ALIASES:
+        import ast
+        from . import gather as G
+        p = pathlib.Path(G.__file__)
+        g = CodeGraph.__new__(CodeGraph)
+        g.files = {_modname(x): x for x in _OMR.rglob("*.py")}
+        _GATHER_ALIASES.append(g._aliases(_modname(p), ast.parse(p.read_text()), p))
+    return _GATHER_ALIASES[0]
+
+
+def _live_branches(stmts: Sequence[Any]) -> List[Any]:
+    """gather()'s lines with the branch of each switch `if` that cannot run under the record's or this run's settings taken out (`_switch_answers`):
+    e.g. `if not page_strokes.claims_on(): ...` with the switch ON in both. Anything not a plain switch keeps both branches."""
+    import ast
+    import copy
+
+    class _Prune(ast.NodeTransformer):
+        def visit_If(self, node: Any) -> Any:
+            self.generic_visit(node)
+            ans = _switch_answers(node.test)
+            if ans is None:
+                return node
+            keep = (list(node.body) if True in ans else []) + (list(node.orelse) if False in ans else [])
+            return keep or ast.Pass()
+    out = []
+    for st in stmts:
+        n = _Prune().visit(copy.deepcopy(st))
+        out += n if isinstance(n, list) else [n]
+    return out
+
+
+def roots_before(step: str, shape: Optional[Dict[str, Any]] = None) -> Tuple[List[Tuple[str, str]], List[Tuple[str, Sequence[Any]]]]:
+    """The code that runs BEFORE `step` in a gather, plus what this replay itself uses to rebuild its inputs and to keep rows: gather()'s page
+    loop before the pass and everything after its loop; the pass steps before `step`; the outside-source steps (refiled, never re-run);
+    the page driver (it makes the calls); the page cut (`prepare_pages`, the cell map) and the row rebuild (`rerun.rebuild_gather`)."""
+    shape = shape or gather_shape()
+    G = "tools.omr.staged.gather"
+    steps = pass_steps() + list(POST_PASS)
+    before = steps[: steps.index(step)] if step in steps else steps
+    roots: List[Tuple[str, str]] = []
+    for s in list(before) + outside_source_steps():
+        roots += _step_target(s)
+    roots += [("tools.omr.staged.page_pass", n) for n in ("run_page_pass", "run_early", "plan", "Ctx", "_ledger_of")]
+    roots += [("tools.omr.staged.pipeline", "prepare_pages"), ("tools.omr.staged.cell_map", "load_prepared"), ("tools.omr.staged.review.rerun", "rebuild_gather"),
+              ("tools.omr.staged.record_io", "load_record"), ("tools.omr.staged.record_io", "dump_to_file")]
+    extra: List[Tuple[str, Sequence[Any]]] = [(G, _live_branches(shape["pre"])), (G, _live_branches(shape["after_loop"])),
+                                             (G, _live_branches([n for n in shape["fn"].body if n is not shape["loop"]]))]
+    return roots, extra
+
+
+def _switch_equal(mod: str, old_node: Any, new_fn: Any) -> bool:
+    """A changed zero-argument function (a switch: `enabled()`) whose old body gives the SAME answer as the new one under this run's settings
+    (a default flipped while the record's env sets the switch explicitly). Runs the old body in the new module's namespace; False on any doubt."""
+    import ast
+    if not (isinstance(old_node, ast.FunctionDef) and not old_node.args.args and not old_node.args.vararg and not old_node.args.kwonlyargs and callable(new_fn)):
+        return False
+    try:
+        import importlib
+        m = importlib.import_module(mod)
+        ns = dict(vars(m))
+        exec(compile(ast.Module(body=[old_node], type_ignores=[]), "<old %s>" % mod, "exec"), ns)
+        a, b = ns[old_node.name](), new_fn()
+        return isinstance(a, (bool, int, str, type(None))) and a == b
+    except Exception:                                                  # noqa: BLE001 -- unsure: not equal
+        return False
+
+
+def changed_definitions(commit: str) -> Dict[str, Any]:
+    """What differs under tools/omr between `commit` and this working tree (tracked and untracked; tests set aside): per python file the
+    top-level definitions whose code differs (docstrings set aside), added or removed; the non-python files. A switch whose old body gives
+    this run's answer is not counted (`_switch_equal`), and said."""
+    import ast
+    import importlib
+    names = [x for x in _git("diff", "--name-only", commit, "--", "tools/omr").split("\n") if x]
+    names += [x for x in _git("ls-files", "--others", "--exclude-standard", "--", "tools/omr").split("\n") if x]
+    defs: List[Tuple[str, str]] = []
+    other: List[str] = []
+    same_switch: List[str] = []
+    for f in sorted(set(names)):
+        parts = pathlib.Path(f).parts
+        if "tests" in parts or f.endswith((".md", ".txt")) or "__pycache__" in parts:
+            continue
+        p = _REPO / f
+        if not f.endswith(".py"):
+            other.append(f)
+            continue
+        mod = _modname(p)
+        if mod == __name__ or mod.endswith(".claim_order_replay"):
+            continue                                                   # this tool: not run by a gather; its rebuild is proven by the identity control
+        try:
+            old_src = _git("show", "%s:%s" % (commit, f))
+            old = _top_nodes(ast.parse(old_src))
+        except Exception:                                              # noqa: BLE001 -- a file the commit does not hold: all new
+            old = {}
+        new = _top_nodes(ast.parse(p.read_text())) if p.exists() else {}
+        for nm in sorted(set(old) | set(new)):
+            if nm in old and nm in new and _dump(old[nm]) == _dump(new[nm]):
+                continue
+            if nm in old and nm in new:
+                try:
+                    fn = getattr(importlib.import_module(mod), nm, None)
+                except Exception:                                      # noqa: BLE001
+                    fn = None
+                if _switch_equal(mod, old[nm], fn):
+                    same_switch.append("%s.%s" % (mod, nm))
+                    continue
+            defs.append((mod, nm))
+    return dict(definitions=defs, other_files=other, same_switch=same_switch)
+
+
+def switch_readers(name: str, graph: CodeGraph) -> List[Tuple[str, str]]:
+    """The top-level definitions under tools/omr whose code spells the setting `name` (`ENV = "OMR_X"`, `os.environ.get("OMR_X")`): a
+    definition that reaches one of them reads the switch."""
+    import ast
+    out = []
+    for mod, defs in graph.mods.items():
+        for nm, node in defs.items():
+            if any(isinstance(n, ast.Constant) and n.value == name for n in ast.walk(node)):
+                out.append((mod, nm))
+    return out
+
+
+def switch_check(changed: Sequence[str], step: str, graph: CodeGraph) -> List[str]:
+    """REFUSES a `--changed-switch` that code BEFORE `step` reads (the rows kept from the record were read under its old value), or that no code spells."""
+    roots, extra = roots_before(step)
+    before = graph.reach(roots, extra)
+    problems = []
+    for name in changed:
+        rd = switch_readers(name, graph)
+        if not rd:
+            problems.append("--changed-switch %s: no code under tools/omr spells it" % name)
+        hit = [("%s.%s" % d) for d in rd if d in before]
+        if hit:
+            problems.append("--changed-switch %s is read by code that runs BEFORE %s (%s): the rows kept from the record were read under its old value" % (
+                name, step, ", ".join(hit[:4])))
+    return problems
+
+
+def code_check(commit: Optional[str], step: str, graph: Optional[CodeGraph] = None) -> Dict[str, Any]:
+    """REFUSES (problems listed) where code that runs before `step` (`roots_before`) differs from the record's commit, or where a reader of
+    `step` onward reads a detection field the record does not hold. Returns what differs and where it stands."""
+    import ast
+    if not commit:
+        return dict(problems=["the record names no commit: what code read it is unknown"], changed=[])
+    try:
+        _git("cat-file", "-t", commit)
+    except Exception:                                                  # noqa: BLE001
+        return dict(problems=["commit %s is not in this repository" % commit], changed=[])
+    graph = graph or CodeGraph()
+    ch = changed_definitions(commit)
+    roots, extra = roots_before(step)
+    before = graph.reach(roots, extra)
+    problems = []
+    for f in ch["other_files"]:
+        problems.append("a non-python file under tools/omr differs from the record's commit (%s): which reader reads it is not known" % f)
+    hit = [("%s.%s" % d) for d in ch["definitions"] if d in before or d[1] == "<module>"]
+    for h in hit:
+        problems.append("%s differs from the record's commit and runs BEFORE %s (or at import): the record's rows before the step are not this tree's" % (h, step))
+    # a reader of the step onward that reads a detection field the record does not hold
+    steps = pass_steps() + list(POST_PASS)
+    after_roots: List[Tuple[str, str]] = []
+    for s in steps[steps.index(step):]:
+        after_roots += _step_target(s) or [("tools.omr.staged.gather", s), ("tools.omr.staged.positions", s)]
+    after = graph.reach(after_roots)
+    reads_unrebuilt: List[str] = []                 # code the step onward MAY reach that reads a field the record does not hold: guarded at run time
+    for mod, nm in sorted(after):
+        node = graph.mods.get(mod, {}).get(nm)
+        if node is None:
+            continue
+        for n in ast.walk(node):
+            fld = n.attr if isinstance(n, ast.Attribute) else None
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in ("getattr", "hasattr") and len(n.args) >= 2 \
+                    and isinstance(n.args[1], ast.Constant):
+                fld = n.args[1].value
+            if fld in UNREBUILT_DETECTION_FIELDS:
+                reads_unrebuilt.append("%s.%s reads %s" % (mod, nm, fld))
+                break
+    changed_after = [("%s.%s" % d) for d in ch["definitions"] if d not in before and d[1] != "<module>"]
+    return dict(problems=problems, changed=[("%s.%s" % d) for d in ch["definitions"]], changed_from_step_on=changed_after,
+                same_switch=ch["same_switch"], other_files=ch["other_files"], reach_before=len(before),
+                may_read_unrebuilt_fields=reads_unrebuilt)
+
+
+def filed_quantities(targets: Sequence[Tuple[str, str]], graph: CodeGraph) -> set:
+    """The quantities a reader can FILE: every `Q.X` named in a `.observe(` / `.abstain(` call in it or anything it reaches (read off the source)."""
+    import ast
+    from .record import Q
+    out: set = set()
+    for mod, nm in graph.reach(list(targets)):
+        node = graph.mods.get(mod, {}).get(nm)
+        if node is None:
+            continue
+        for n in ast.walk(node):
+            if isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute) and n.func.attr in ("observe", "abstain"):
+                for a in list(n.args) + [k.value for k in n.keywords]:
+                    for x in ast.walk(a):
+                        if isinstance(x, ast.Attribute) and isinstance(x.value, ast.Name) and x.value.id == "Q" and hasattr(Q, x.attr):
+                            out.add(getattr(Q, x.attr))
+    return out
+
+
+# ── settings ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+def _omr_env() -> Dict[str, str]:
+    from . import __main__ as M
+    return {k: v for k, v in sorted(os.environ.items()) if k.startswith("OMR_") and k not in M._PERFORMANCE_ONLY_ENV}
+
+
+def env_check(prov: Dict[str, Any], changed: Sequence[str]) -> Dict[str, Any]:
+    """Every OMR_* setting of this run equal to the record's (`provenance.settings.env_overrides`), except the switches named `--changed-switch`
+    -- and each of those must differ (a named switch that equals the record's changes nothing). Returns the problems and the switches changed."""
+    rec_env = dict(((prov.get("settings") or {}).get("env_overrides")) or {})
+    now = _omr_env()
+    problems, moved = [], {}
+    for k in sorted(set(rec_env) | set(now) | set(changed)):
+        a, b = rec_env.get(k), now.get(k)
+        if a == b:
+            if k in changed:
+                problems.append("--changed-switch %s names a setting this run holds as the record did (%r): nothing changed" % (k, a))
+            continue
+        if k in changed:
+            moved[k] = [a, b]
+        else:
+            problems.append("%s is %r in this run and %r in the record; name it with --changed-switch %s if that is the change under test" % (k, b, a, k))
+    for k in changed:
+        if not k.startswith("OMR_"):
+            problems.append("--changed-switch %s is not an OMR_* setting" % k)
+    return dict(problems=problems, changed=moved, record_env=rec_env)
+
+
+# ── the rows: order, pages, comparison ─────────────────────────────────────────────────────────────────────────────────────────────────
+
+def rows_in_order(rec: Dict[str, Any]) -> List[Tuple[dict, str]]:
+    """The record's GATHER rows in the order they were filed (one id counter for observations and abstentions)."""
+    from .review import rerun as RR
+    rows = [(r, "obs") for r in rec.get("observations") or ()] + [(r, "abs") for r in rec.get("abstentions") or ()]
+    rows.sort(key=lambda t: RR._row_no(t[0]["id"]))
+    return rows
+
+
+def page_of(row: Dict[str, Any]) -> Optional[int]:
+    """The page a row's subject is on (None for the document)."""
+    s = str(row.get("subject") or "").split("/")
+    if len(s) >= 2 and s[0] != "document":
+        try:
+            return int(s[1])
+        except ValueError:
+            return None
+    return None
+
+
+def _strip_timing(x: Any) -> Any:
+    if isinstance(x, dict):
+        return {k: (None if k in TIMING_KEYS else _strip_timing(v)) for k, v in x.items()}
+    if isinstance(x, list):
+        return [_strip_timing(v) for v in x]
+    return x
+
+
+def row_text(row: Dict[str, Any], timing: bool = True) -> str:
+    """A row as compared: every field, ids included, through JSON; `timing=False` sets the wall-clock detail keys aside (`TIMING_KEYS`)."""
+    r = json.loads(json.dumps(row, default=str))
+    if not timing:
+        r = _strip_timing(r)
+    return json.dumps(r, sort_keys=True)
+
+
+def compare_records(saved: Dict[str, Any], replayed: Dict[str, Any], limit: int = 12) -> Dict[str, Any]:
+    """Row for row, in filing order: equal ids, equal fields. `exact` = byte-equal JSON per row; `equal_but_timing` = equal once the
+    wall-clock keys are set aside. Lists the first rows that differ."""
+    a, b = rows_in_order(saved), rows_in_order(replayed)
+    n_exact = n_timing = 0
+    diffs: List[Dict[str, Any]] = []
+    timing_only: Dict[str, int] = {}
+    for i in range(max(len(a), len(b))):
+        x = a[i][0] if i < len(a) else None
+        y = b[i][0] if i < len(b) else None
+        if x is not None and y is not None and a[i][1] == b[i][1]:
+            if row_text(x) == row_text(y):
+                n_exact += 1
+                continue
+            if row_text(x, False) == row_text(y, False):
+                n_timing += 1
+                k = "%s:%s" % (x.get("reader"), x.get("quantity"))
+                timing_only[k] = timing_only.get(k, 0) + 1
+                continue
+        if len(diffs) < limit:
+            d = _diff(x, y) if (x is not None and y is not None) else [("row", x and x.get("id"), y and y.get("id"))]
+            diffs.append({"at": i, "saved": x and x.get("id"), "replayed": y and y.get("id"), "quantity": (x or y or {}).get("quantity"),
+                          "reader": (x or y or {}).get("reader"), "diff": [[p, str(u)[:160], str(v)[:160]] for p, u, v in d[:4]]})
+    n_diff = max(len(a), len(b)) - n_exact - n_timing
+    return dict(rows_saved=len(a), rows_replayed=len(b), exact=n_exact, equal_but_timing=n_timing, differ=n_diff, timing_only=timing_only,
+                identical=n_diff == 0, first_differences=diffs)
+
+
+class _Appender:
+    """Files saved rows onto a log in order, ids re-pointed (`rerun.remap_row_ids`, the rebuild `rerun.rebuild_gather` makes, one row at a time)."""
+
+    def __init__(self, log: Any) -> None:
+        self.log = log
+        self.id_map: Dict[str, str] = {}
+
+    def add(self, r: Dict[str, Any], kind: str) -> str:
+        from .record import Subject
+        from .review import rerun as RR
+        sub = Subject.from_key(r["subject"])
+        where = "row %s (%s)" % (r["id"], r["quantity"])
+        detail = RR.remap_row_ids(dict(r.get("detail") or {}), self.id_map, where=where)
+        if kind == "obs":
+            basis = RR.remap_row_ids(tuple(r.get("basis") or ()), self.id_map, where=where + " basis")
+            new = self.log.observe(sub, r["quantity"], RR.remap_row_ids(r["value"], self.id_map, where=where), reader=r["reader"], frame=r["frame"],
+                                   score=r.get("score"), derived_from=basis, **detail)
+        else:
+            new = self.log.abstain(sub, r["quantity"], reader=r["reader"], frame=r["frame"], reason=r["reason"], **detail)
+        self.id_map[r["id"]] = new.id
+        return new.id
+
+
+# ── the inputs a record does not hold ──────────────────────────────────────────────────────────────────────────────────────────────────
+
+#: reads of a box field the record does not hold, by the step that made them (`_rebuilt_box_class`); a re-run step that reads one refuses the run
+UNREBUILT_READS: List[str] = []
+_STEP_NOW: List[str] = ["(rebuilding the inputs)"]
+_REBUILT_CLS: List[Any] = []
+
+
+def _rebuilt_box_class() -> Any:
+    """`SymbolDetection` for a box rebuilt from its row: the fields the record does not hold (`UNREBUILT_DETECTION_FIELDS`: the detector's sub-floor
+    natural score, its role) read as None and are COUNTED (`UNREBUILT_READS`), so a step that reads one -- where the gathered box held a value -- refuses
+    the run instead of reading None silently. The dataclass's own __eq__ / __repr__ are not reads."""
+    if _REBUILT_CLS:
+        return _REBUILT_CLS[0]
+    from tools.omr.template_matcher import SymbolDetection
+
+    def _prop(name: str) -> Any:
+        store = "_unrebuilt_" + name
+
+        def get(self: Any) -> Any:
+            caller = sys._getframe(1).f_code.co_name
+            if caller not in ("__eq__", "__repr__", "__hash__", "__lt__", "__le__", "__gt__", "__ge__", "replace", "_replace", "asdict", "astuple",
+                              "_asdict_inner", "_astuple_inner"):
+                UNREBUILT_READS.append("%s read %s (%s)" % (_STEP_NOW[0], name, caller))
+            return getattr(self, store, None)
+
+        def put(self: Any, v: Any) -> None:
+            object.__setattr__(self, store, v)
+        return property(get, put)
+
+    cls = type("RebuiltDetection", (SymbolDetection,), {f: _prop(f) for f in UNREBUILT_DETECTION_FIELDS})
+    _REBUILT_CLS.append(cls)
+    return cls
+
+
+def detections_from_record(page_rows: Sequence[Tuple[dict, str]], cells: Sequence[Any], local: Dict[int, Tuple[int, int]]) -> Dict[str, List[Any]]:
+    """The page's final box set as `gather()` held it before the pass: per cell key (in the order the cells were first boxed), the boxes in
+    glyph order, each with the facts the detector pass set on it IN MEMORY and filed in the box's row detail: the one-ink winner's rivals and
+    margin, the absorbed box's winner (`one_ink_absorbed_by`), a tall box read for its heads (`box_kind.TALL_READ_ATTR`, detail
+    `tall_split.read`), a hollow head found by its likeness to the page's own (`page_own_hollow_heads.mark_found`, detail `source`).
+    RAISES on a gap or a repeat in a cell's glyph indices. ROADMAP 2.632: the slash lane's hand replay (and `detections_from_rows`) built the
+    boxes without the tall mark, and the page head read merged two tall boxes with a neighbour (630 heads, not 632)."""
+    from . import box_kind as BK
+    from . import page_own_hollow_heads as POH
+    Box = _rebuilt_box_class()
+    from . import record as R
+    by_key = {}
+    for c in cells:
+        k = local.get(c.staff_index)
+        if k is not None:
+            by_key[R.cell(c.page_index, k[0], k[1], c.measure_index).to_key()] = c
+    box: Dict[str, Dict[int, dict]] = {}
+    for o, kind in page_rows:
+        if kind != "obs" or o.get("quantity") != "glyph_box":
+            continue
+        s = R.Subject.from_key(o["subject"])
+        ck = s.at(R.Kind.CELL).to_key()
+        gl = box.setdefault(ck, {})
+        if int(s.glyph) in gl:
+            raise Refused("cell %s: two glyph_box rows for glyph %s" % (ck, s.glyph))
+        gl[int(s.glyph)] = o
+    out: Dict[str, List[Any]] = {}
+    for ck, gl in box.items():
+        c = by_key.get(ck)
+        if c is None:
+            raise Refused("a glyph_box row names cell %s that the page's cells do not hold" % ck)
+        if sorted(gl) != list(range(len(gl))):
+            raise Refused("cell %s: glyph indices are not 0..%d" % (ck, len(gl) - 1))
+        dets = []
+        for gi in range(len(gl)):
+            o = gl[gi]
+            name, x, y, w, h = o["value"]
+            d = o.get("detail") or {}
+            oi = d.get("one_ink") or {}
+            kw: Dict[str, Any] = {}
+            if oi.get("rivals"):
+                kw.update(one_ink_rivals=tuple((r["class"], r["conf"]) for r in oi["rivals"]), one_ink_margin=oi.get("margin"))
+            if d.get("one_ink_absorbed_by"):
+                kw["one_ink_absorbed_by"] = int(R.Subject.from_key(d["one_ink_absorbed_by"]).glyph)
+            det = Box(cell=c, smufl_name=name, category=d.get("category", ""), x_canonical=int(x), y_canonical=int(y),
+                                  width_canonical=int(w), height_canonical=int(h), confidence=float(o.get("score") or 0.0), **kw)
+            if (d.get("tall_split") or {}).get("read"):
+                setattr(det, BK.TALL_READ_ATTR, True)
+            if d.get("source") == POH.SOURCE:
+                POH.mark_found(det)
+            dets.append(det)
+        out[ck] = dets
+    return out
+
+
+def _rows_of(log: Any) -> List[Dict[str, Any]]:
+    j = _as_saved(log.to_json())
+    return sorted(list(j["observations"]) + list(j["abstentions"]), key=lambda r: int(r["id"].split(":")[1]))
+
+
+def _same_rows(name: str, scratch_rows: Sequence[dict], saved_page: Sequence[Tuple[dict, str]], checks: Dict[str, Any]) -> None:
+    """A rebuilt input's rows (filed on a scratch log) against the record's rows of the same (reader, quantity) on the page, content only (ids set aside, order kept)."""
+    keys = {_key(r) for r in scratch_rows}
+    at = next((i for i, (r, _k) in enumerate(saved_page) if _key(r) in keys), len(saved_page))
+    saved = []
+    for r, _k in saved_page[at:]:                  # the record's run of those kinds of row, from the first one (one reader's rows are one run)
+        if _key(r) not in keys:
+            break
+        saved.append(r)
+    a = [_ID.sub("#", row_text({k: v for k, v in r.items() if k != "id"}, False)) for r in scratch_rows]
+    b = [_ID.sub("#", row_text({k: v for k, v in r.items() if k != "id"}, False)) for r in saved]
+    ok = a == b
+    first = next((i for i, (x, y) in enumerate(zip(a, b)) if x != y), None if len(a) == len(b) else min(len(a), len(b)))
+    checks[name] = dict(rows=len(a), saved=len(b), equal=ok, **({} if ok else {"first_difference": first,
+                                                                                "rebuilt": (a[first][:300] if first is not None and first < len(a) else None),
+                                                                                "saved_row": (b[first][:300] if first is not None and first < len(b) else None)}))
+
+
+def rebuild_inputs(result: Dict[str, Any], page: int, page_rows: Sequence[Tuple[dict, str]], progress: bool = False) -> Dict[str, Any]:
+    """What `gather()` held in memory when its page-wide pass began on `page`, rebuilt by the SAME calls in `gather()`'s order (`REBUILD_CALLS`,
+    pinned by `gather_shape`). Each call that files rows files them on a scratch log, compared with the record's (`checks`)."""
+    from . import barline_columns as BCOL
+    from . import barline_ink as BI
+    from . import bracket_ink as BRI
+    from . import gather as G
+    from . import header_ink as HI
+    from . import page_heads as PH
+    from . import page_strokes as PST
+    from .record import Log
+    prov = result.get("provenance") or {}
+    args = ((prov.get("settings") or {}).get("args")) or {}
+    pdf, dpi, cmap = args.get("pdf"), int(args.get("dpi") or 600), args.get("cell_map")
+    if not pdf or not pathlib.Path(pdf).exists():
+        raise Refused("the record's PDF %s is not on this machine" % pdf)
+    t = {}
+    t0 = time.time()
+    checks: Dict[str, Any] = {}
+    if cmap:
+        from . import cell_map as CM
+        n0 = len(CM.loaded())
+        [(pws, cells)] = CM.load_prepared(pdf, [page], dpi=dpi, root=cmap)
+        got = CM.loaded()[n0:]
+        want = [m for m in (prov.get("cell_map") or []) if page in (m.get("pages") or [])]
+        if not want or not got or got[-1]["version"] != want[-1]["version"]:
+            raise Refused("cell map: this run loads %s, the record read %s" % (got[-1]["version"] if got else None, want[-1]["version"] if want else None))
+        checks["cell_map"] = dict(version=got[-1]["version"], equal=True)
+    else:
+        from .pipeline import prepare_pages
+        [(pws, cells)] = list(prepare_pages(pdf, [page], dpi=dpi))
+        checks["cell_map"] = dict(version=None, note="the record read no cell map: the page was cut afresh (prepare_pages) at %d dpi" % dpi)
+    t["page"] = round(time.time() - t0, 1)
+    scratch = Log()
+    local = G.gather_geometry(scratch, pws)                    # the staff geometry from THIS cut: equal to the record's or the PDF / cut differ
+    _same_rows("staff_geometry", _rows_of(scratch), page_rows, checks)
+    if BI.enabled():                                           # gather(): the barline's own ink, kept on the page (ROADMAP 2.376)
+        from .stroke_map import split_joins_enabled as _sje
+        BI.attach(pws, local, {k: G._left_edge_marks(pws, k) for k in {v[0] for v in local.values()}} if _sje() else None, cells)
+    scratch = Log()
+    cols = BCOL.gather_barline_columns(scratch, pws)
+    _same_rows("barline_columns", _rows_of(scratch), page_rows, checks)
+    t1 = time.time()
+    detections = detections_from_record(page_rows, cells, local)
+    t["boxes"] = round(time.time() - t1, 1)
+    if not PST.claims_on():
+        raise Refused("OMR_PAGE_CLAIMS is off in this run: gather() builds the page map late then, which this replay does not mirror")
+    t1 = time.time()
+    scratch = Log()
+    pm = PST.gather_page_strokes(scratch, pws, cells, local, detections, cols or None)
+    _same_rows("page_strokes", _rows_of(scratch), page_rows, checks)
+    t["page_map"] = round(time.time() - t1, 1)
+    scratch = Log()
+    BRI.gather_bracket_claim(scratch, pws, cells, local, detections, page_map=pm)
+    bracket_filed = getattr(pws, BRI.FILED_ATTR, None) is scratch           # gather(): the bracket held its ink early; the words' claim files the words alone
+    _same_rows("bracket_claim", _rows_of(scratch), page_rows, checks)
+    from . import arcs_system as ARCS
+    if ARCS.erase_enabled():
+        raise Refused("OMR_SYSTEM_ARCS_ERASE is on: the arc trace erased its strokes from the cells before the stroke maps, which this replay does not rebuild")
+    t1 = time.time()
+    scratch = Log()
+    stroke_cells = G.gather_stroke_map(scratch, cells, local, detections=detections, page_shape=getattr(getattr(getattr(pws, "page", None), "binary", None), "shape", None),
+                                       page_map=pm)
+    _same_rows("cell_stroke_maps", _rows_of(scratch), page_rows, checks)
+    del scratch
+    t["stroke_maps"] = round(time.time() - t1, 1)
+    t1 = time.time()
+    one_heads = PH.gather_one_heads(pws, cells, local, detections, pm)
+    t["head_read"] = round(time.time() - t1, 1)
+    if HI.enabled():
+        HI.attach(pws, pm)
+    G.gather_accidental_family(cells, local, detections, stroke_cells)
+    t["total"] = round(time.time() - t0, 1)
+    return dict(pws=pws, cells=cells, local=local, detections=detections, page_map=pm, stroke_cells=stroke_cells, one_heads=one_heads,
+                bracket_filed=bracket_filed, checks=checks, seconds=t,
+                heads=(len(one_heads.groups) if one_heads is not None else None))
+
+
+# ── the page's page-wide rows in the record ────────────────────────────────────────────────────────────────────────────────────────────
+
+def page_region(rows: Sequence[Tuple[dict, str]], page: int, graph: CodeGraph, shape: Dict[str, Any]) -> Dict[str, Any]:
+    """Where `page`'s page-wide pass stands in the record's row order: `start` = the row after the last row the opening finds filed (their
+    quantities read off their source, `filed_quantities`); `end` = the first row after it off the page, or one the readers after gather()'s page loop
+    file. `outside` = the rows of the outside-source steps inside it (contiguous, else refused)."""
+    G = "tools.omr.staged.gather"
+    q_first = filed_quantities([t for s in opening_finds() for t in _step_target(s)], graph)
+    after_loop = graph.edges_of(G, list(shape["after_loop"]))
+    q_after = filed_quantities(sorted(after_loop), graph)
+    q_out = filed_quantities([t for s in outside_source_steps() for t in _step_target(s)], graph)
+    order: List[int] = []                                          # the pages in the order the record read them (each page's loop opens on its first row)
+    first_row: Dict[int, int] = {}
+    for i, (r, _k) in enumerate(rows):
+        p = page_of(r)
+        if p is not None and p not in first_row:
+            first_row[p] = i
+            order.append(p)
+    if page not in first_row:
+        raise Refused("the record holds no row on page %d" % page)
+    lo = first_row[page]
+    nxt = [first_row[p] for p in order if first_row[p] > lo]
+    hi = min(nxt) if nxt else len(rows)                            # the page's loop: up to the next page's first row (or the end)
+    if not nxt:                                                    # the last page: its loop ends where the rows gather() files after its loop begin
+        k = lo
+        while k < len(rows) and not (rows[k][0]["quantity"] in q_after and page_of(rows[k][0]) != page):
+            k += 1
+        hi = k
+    last_first = [i for i in range(lo, hi) if rows[i][0]["quantity"] in q_first and page_of(rows[i][0]) == page]
+    if not last_first:
+        raise Refused("page %d: no row of the opening finds (%s): where the page-wide pass begins cannot be found" % (page, ", ".join(sorted(q_first))))
+    start = last_first[-1] + 1
+    end = start
+    while end < hi and page_of(rows[end][0]) == page:
+        end += 1
+    stray = [i for i in range(end, hi) if page_of(rows[i][0]) == page]
+    if stray:
+        x = rows[stray[0]][0]
+        raise Refused("page %d: a row on the page (%s %s, %s) stands after the page-wide pass's rows inside the page's loop: the region cannot be told" % (
+            page, x["reader"], x["quantity"], x["id"]))
+    outside = [i for i in range(start, end) if rows[i][0]["quantity"] in q_out]
+    if outside and outside != list(range(outside[0], outside[-1] + 1)):
+        raise Refused("page %d: the outside-source rows (%s) are not one run in the record" % (page, ", ".join(sorted(q_out))))
+    return dict(start=start, end=end, outside=(outside[0], outside[-1] + 1) if outside else None, page_rows=(lo, hi),
+                q_first=sorted(q_first), q_after=sorted(q_after), q_outside=sorted(q_out))
+
+
+# ── the OCR guard: a re-run step must never reach an outside source ────────────────────────────────────────────────────────────────────
+
+class _Guard:
+    """While on: a subprocess or a URL opened by a re-run step is refused and counted (tesseract, the Surya worker, its server)."""
+
+    def __init__(self) -> None:
+        self.tripped: List[str] = []
+
+    def __enter__(self) -> "_Guard":
+        import subprocess
+        import urllib.request
+        self._p, self._u = subprocess.Popen, urllib.request.urlopen
+        g = self
+
+        class _NoPopen(self._p):                                   # type: ignore[misc, valid-type]
+            def __init__(self, cmd: Any, *a: Any, **k: Any) -> None:
+                g.tripped.append("subprocess %s" % str(cmd)[:120])
+                raise OSError("claim_order_replay: no outside process during a replay")
+
+        def _no_url(url: Any, *a: Any, **k: Any) -> Any:
+            g.tripped.append("url %s" % str(getattr(url, "full_url", url))[:120])
+            raise OSError("claim_order_replay: no outside source during a replay")
+
+        subprocess.Popen = _NoPopen                                 # type: ignore[misc]
+        urllib.request.urlopen = _no_url                            # type: ignore[assignment]
+        return self
+
+    def __exit__(self, *exc: Any) -> None:
+        import subprocess
+        import urllib.request
+        subprocess.Popen = self._p                                  # type: ignore[misc]
+        urllib.request.urlopen = self._u                            # type: ignore[assignment]
+
+
+# ── the replay ─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+def _run_page(app: _Appender, rows: Sequence[Tuple[dict, str]], reg: Dict[str, Any], inp: Dict[str, Any], step: str, progress: bool) -> Dict[str, Any]:
+    """The pass on one page: the steps from the first claim step on, through the driver; outside-source steps refile their saved rows; the steps
+    before `step` must give back the record's rows. Returns per step: rows filed, kept or fresh, seconds."""
+    from . import bracket_ink as BRI
+    from . import gather as G
+    from . import half_note_heads_along_stem as HN
+    from . import page_pass as PP
+    from . import positions as POS
+    log = app.log
+    pws = inp["pws"]
+    if inp["bracket_filed"]:
+        setattr(pws, BRI.FILED_ATTR, log)
+    first, outside = set(opening_finds()), set(outside_source_steps())
+    steps = [s for s in pass_steps() if s not in first]
+    order = steps + list(POST_PASS)
+    k = order.index(step)
+    ctx = PP.Ctx(log=log, pws=pws, cells=inp["cells"], local=inp["local"], detections=inp["detections"], stroke_cells=inp["stroke_cells"],
+                 page_map=inp["page_map"], one_heads=inp["one_heads"], progress=progress)
+    saved = [rows[i] for i in range(reg["start"], reg["end"])]
+    o_rows = [rows[i] for i in range(*reg["outside"])] if reg["outside"] else []
+    per: List[Dict[str, Any]] = []
+    pos = 0                                                     # where in the saved region the steps filed so far reach (valid while equal)
+    refiled_done = False
+    real_calls = dict(PP.CALLS)
+    n_before = _row_ids(log)
+    guard = _Guard()
+
+    def mark(name: str, kept: bool, t: float, n0: int) -> None:
+        nonlocal pos
+        new = _rows_of_since(log, n0)
+        ent: Dict[str, Any] = dict(step=name, rows=len(new), seconds=round(time.time() - t, 2), role="kept" if kept else "fresh")
+        if kept:
+            want = saved[pos: pos + len(new)]
+            same = len(want) == len(new) and all(row_text(a, False) == row_text(b, False) and ka == ("obs" if b["id"].startswith("obs") else "abs")
+                                                for (a, ka), b in zip(want, new))
+            ent["equal_to_record"] = same
+            if not same:
+                ent["first_difference"] = next(({"saved": a.get("id"), "replayed": b.get("id"), "diff": [[p, str(u)[:120], str(v)[:120]] for p, u, v in _diff(a, b)[:3]]}
+                                                for (a, _ka), b in zip(want, new) if row_text(a, False) != row_text(b, False)), {"saved_n": len(want), "replayed_n": len(new)})
+        pos += len(new)
+        per.append(ent)
+
+    def refile(c: Any) -> None:                                  # an outside-source step: its saved rows, in their place
+        nonlocal refiled_done
+        if refiled_done:
+            return None
+        refiled_done = True
+        for r, kind in o_rows:
+            app.add(r, kind)
+        return None
+
+    try:
+        for s in outside:
+            PP.CALLS[s] = refile
+        with guard:
+            for i, s in enumerate(order):
+                t, n0 = time.time(), _row_ids(log)
+                _STEP_NOW[0] = s
+                n_unrebuilt = len(UNREBUILT_READS)
+                if s in PP.CALLS or s in outside:
+                    PP.run_page_pass(ctx, only={s})
+                elif s == "gather_half_note_heads_along_stem":
+                    if HN.enabled():
+                        G.gather_half_note_heads_along_stem(log, pws, inp["local"], inp["page_map"], progress=progress)
+                elif s == "gather_family_positions":
+                    POS.gather_family_positions(log, pws, inp["cells"], inp["local"], inp["detections"])
+                mark(s, i < k, t, n0)
+                if s in outside:
+                    per[-1]["role"] = "refiled"
+                if len(UNREBUILT_READS) > n_unrebuilt:
+                    raise Refused("step %s read a box field the record does not hold (%s): its answer on the rebuilt boxes could differ" % (s, UNREBUILT_READS[n_unrebuilt]))
+                if guard.tripped:
+                    raise Refused("step %s reached an outside source (%s): it cannot be re-run from a record" % (s, guard.tripped[0]))
+    finally:
+        PP.CALLS.clear()
+        PP.CALLS.update(real_calls)
+    fresh = _rows_of_since(log, n_before)
+    off = [r["subject"] for r in fresh if page_of(r) != reg_page(reg)]
+    if off:
+        raise Refused("a step filed a row off the page (%s): the page's region in the record cannot be told by its page" % off[0])
+    return dict(steps=per, fresh=fresh, n_saved=len(saved))
+
+
+def reg_page(reg: Dict[str, Any]) -> Optional[int]:
+    return reg.get("page")
+
+
+def _row_ids(log: Any) -> int:
+    return int(getattr(log, "_n", 0))
+
+
+def _rows_of_since(log: Any, n0: int) -> List[Dict[str, Any]]:
+    """The rows filed on `log` after its row counter stood at `n0`, as JSON, in filing order (each table is in filing order: read from its end)."""
+    rows = []
+    for coll in (log._obs, log._abs):
+        for rid in reversed(coll):
+            if int(rid.split(":")[1]) <= n0:
+                break
+            rows.append(coll[rid])
+    rows.sort(key=lambda r: int(r.id.split(":")[1]))
+    return [_as_saved(r.to_json()) for r in rows]
+
+
+def replay_record(record: str, out: str, step: str, pages: Optional[Sequence[int]] = None, changed: Sequence[str] = (), force: bool = False,
+                  progress: bool = False, skip_code_check: bool = False) -> Dict[str, Any]:
+    """THE REPLAY (module section above). Writes `out` (a gathered record) and `out`.replay.json (the report); returns the report.
+    Raises `Refused` before any work where the record's code, settings or inputs are not this run's (with `force`, goes on and stamps the
+    output `proof: false`)."""
+    from . import record_io as RIO
+    from .record import Log
+    t0 = time.time()
+    if step not in from_steps():
+        raise Refused("--from %s: not a step the replay can start from; one of %s" % (step, ", ".join(from_steps())))
+    shape = gather_shape()
+    result = RIO.load_record(record)
+    if result.get("stopped_after") != "gather":
+        raise Refused("%s is not a gathered record (stopped_after=%r): replay a `--through gather --out` file" % (record, result.get("stopped_after")))
+    prov = result.get("provenance") or {}
+    problems: List[str] = []
+    if prov.get("dirty"):
+        problems.append("the record was read on a dirty tree: its code is not its commit's")
+    env = env_check(prov, changed)
+    problems += env["problems"]
+    SWITCH_ENVS[:] = [dict(env["record_env"]), _omr_env()]        # gather()'s switch branches are read under both (`_live_branches`)
+    graph = CodeGraph()
+    code = {"skipped": True} if skip_code_check else code_check(prov.get("commit"), step, graph)
+    problems += code.get("problems") or []
+    problems += switch_check(list(env["changed"]), step, graph)
+    if problems and not force:
+        raise Refused("REFUSED:\n  " + "\n  ".join(problems))
+    t_check = round(time.time() - t0, 1)
+    rec = result["record"]
+    rows = rows_in_order(rec)
+    all_pages = sorted({p for p in (page_of(r) for r, _k in rows) if p is not None})
+    todo = sorted(pages) if pages else all_pages
+    bad = [p for p in todo if p not in all_pages]
+    if bad:
+        raise Refused("the record holds no page %s (it holds %s)" % (bad, all_pages))
+    regions = {}
+    for p in todo:
+        regions[p] = page_region(rows, p, graph, shape)
+        regions[p]["page"] = p
+    log = Log()
+    app = _Appender(log)
+    report: Dict[str, Any] = dict(record=record, out=out, step=step, pages=todo, commit=prov.get("commit"), env=env, code=code, problems=problems,
+                                  force=force, regions={p: {k: v for k, v in r.items() if k not in ("q_first", "q_after", "q_outside")} for p, r in regions.items()},
+                                  quantities={k: regions[todo[0]][k] for k in ("q_first", "q_after", "q_outside")}, pages_detail={})
+    cursor = 0
+    ok_inputs = True
+    for p in todo:
+        reg = regions[p]
+        t1 = time.time()
+        for r, kind in rows[cursor: reg["start"]]:
+            app.add(r, kind)
+        t_rows = round(time.time() - t1, 1)
+        page_rows = [rows[i] for i in range(*reg["page_rows"])]
+        inp = rebuild_inputs(result, p, page_rows, progress=progress)
+        bad_in = [k for k, v in inp["checks"].items() if v.get("equal") is False]
+        if bad_in:
+            ok_inputs = False
+            if not force:
+                raise Refused("page %d: the rebuilt input(s) %s differ from what the record read: %s" % (p, bad_in, json.dumps({k: inp["checks"][k] for k in bad_in}, default=str)[:1500]))
+        t2 = time.time()
+        got = _run_page(app, rows, reg, inp, step, progress)
+        # the saved rows of the region map to the fresh ones that equal them (in order), so a later row naming one is re-pointed
+        saved = [rows[i] for i in range(reg["start"], reg["end"])]
+        bucket: Dict[str, List[dict]] = {}
+        for f in got["fresh"]:
+            bucket.setdefault(_ID.sub("#", row_text({k: v for k, v in f.items() if k != "id"}, False)), []).append(f)
+        for r, _kind in saved:
+            hit = bucket.get(_ID.sub("#", row_text({k: v for k, v in r.items() if k != "id"}, False)))
+            if hit:
+                app.id_map[r["id"]] = hit.pop(0)["id"]
+        kept_bad = [s for s in got["steps"] if s["role"] == "kept" and not s.get("equal_to_record", True)]
+        report["pages_detail"][p] = dict(steps=got["steps"], rows_saved=got["n_saved"], rows_replayed=len(got["fresh"]), checks=inp["checks"],
+                                        head_read_heads=inp["heads"], seconds=dict(rows=t_rows, inputs=inp["seconds"], passes=round(time.time() - t2, 1)),
+                                        kept_steps_not_reproduced=[s["step"] for s in kept_bad])
+        if kept_bad and not force:
+            raise Refused("page %d: steps before --from did not give back the record's rows: %s" % (p, json.dumps(kept_bad, default=str)[:1500]))
+        del inp
+        cursor = reg["end"]
+    for r, kind in rows[cursor:]:
+        try:
+            app.add(r, kind)
+        except Exception as e:                                         # noqa: BLE001 -- a kept row naming a re-filed row the change altered
+            raise Refused("row %s (%s), kept from the record, names a row the replay filed differently: %s" % (r["id"], r["quantity"], e))
+    log.freeze()
+    proof = not problems and ok_inputs and not any(d["kept_steps_not_reproduced"] for d in report["pages_detail"].values())
+    stamp = dict(tool="claim_order_replay --record (ROADMAP 2.632)", from_step=step, pages_replayed=todo, pages_kept=[p for p in all_pages if p not in todo],
+                 record=str(record), record_commit=prov.get("commit"), tree_commit=_git("rev-parse", "HEAD").strip(), changed_switches=env["changed"],
+                 changed_definitions_from_step_on=code.get("changed_from_step_on"), proof=bool(proof),
+                 refused_but_forced=problems if force else [], outside_source_steps_refiled=outside_source_steps(),
+                 note="steps before --from re-run and checked equal to the record; steps from --from on filed afresh; outside-source steps refiled from the record")
+    out_result = {k: v for k, v in result.items() if k != "record"}
+    out_result["record"] = log.to_json()
+    out_result["summary"] = log.summary()
+    out_result["provenance"] = dict(prov, replay=stamp)
+    RIO.dump_to_file(out_result, out)
+    report.update(stamp=stamp, seconds=dict(checks=t_check, total=round(time.time() - t0, 1)))
+    pathlib.Path(str(out) + ".replay.json").write_text(json.dumps(report, indent=1, default=str))
+    return report
+
+
+def main_record(argv: Sequence[str]) -> int:
+    ap = argparse.ArgumentParser(prog="claim_order_replay", description="ROADMAP 2.632: re-run the page-wide pass from one step to its end on a saved gathered record")
+    ap.add_argument("--record", help="a `--through gather --out` record")
+    ap.add_argument("--from", dest="step", help="the page-wide step to start from (--list-steps)")
+    ap.add_argument("--out", help="the gathered record to write")
+    ap.add_argument("--page", type=int, action="append", default=[], help="replay only this page (repeat); the other pages' rows are kept")
+    ap.add_argument("--changed-switch", action="append", default=[], metavar="OMR_NAME", help="an OMR_* setting this run changes on purpose (repeat)")
+    ap.add_argument("--force", action="store_true", help="go on past a refusal; the output is stamped proof: false")
+    ap.add_argument("--list-steps", action="store_true")
+    ap.add_argument("--progress", action="store_true")
+    a = ap.parse_args(list(argv))
+    if a.list_steps:
+        print(list_steps())
+        return 0
+    if not (a.record and a.step and a.out):
+        ap.error("--record, --from and --out are needed (or --list-steps)")
+    try:
+        rep = replay_record(a.record, a.out, a.step, a.page or None, a.changed_switch, a.force, a.progress)
+    except Refused as e:
+        print("claim_order_replay: %s" % e, file=sys.stderr)
+        return EXIT_REFUSED
+    for p, d in rep["pages_detail"].items():
+        fresh = [s for s in d["steps"] if s["role"] == "fresh"]
+        print("page %s: %d rows saved in the pass, %d replayed; kept steps reproduced: %s; inputs %s; %.0f s" % (
+            p, d["rows_saved"], d["rows_replayed"], "all" if not d["kept_steps_not_reproduced"] else d["kept_steps_not_reproduced"],
+            ", ".join("%s %s" % (k, "ok" if v.get("equal", True) else "DIFFERS") for k, v in d["checks"].items()),
+            d["seconds"]["inputs"]["total"] + d["seconds"]["passes"]))
+    print("proof: %s; wrote %s (+ .replay.json); %.0f s" % (rep["stamp"]["proof"], a.out, rep["seconds"]["total"]))
+    return 0
+
+
 # ── the command ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 
 def run_replay(plate: str, page: int, env: Dict[str, str], out: pathlib.Path, cap: int, moves: Sequence[Tuple[str, str, str]] = (),
@@ -492,6 +1759,9 @@ def run_replay(plate: str, page: int, env: Dict[str, str], out: pathlib.Path, ca
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if any(a in ("--record", "--list-steps") or a.startswith("--record=") for a in argv):
+        return main_record(argv)                                    # ROADMAP 2.632: replay from a saved gathered record
     ap = argparse.ArgumentParser(prog="claim_order replay", description="re-read the page-wide header pass of ONE saved page and replay it through the bench")
     ap.add_argument("plate", choices=sorted(("brahms", "litolff")))
     ap.add_argument("page", type=int)
