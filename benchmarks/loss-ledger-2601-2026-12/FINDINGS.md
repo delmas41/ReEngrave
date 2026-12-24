@@ -3202,3 +3202,39 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   passed / 3 failed, all three the generated rule page not naming the new reason -- named, regenerated, those tests pass (the
   whole tier not repeated). Check 244.
 
+## 2.635, the dry runs (2026-12-24 00:00-01:40; Opus lane; `origin/lane-2.635` 7c4fc35a5 -- the switch and part C's gated branch only, NOTHING TO LAND; scratch `l2635/`; the lane's counts; the manager looked at the two right heads part C moved on a wider cut of the page): PART A PASSES WITH THE FINDER'S READING (8 OF 11 AT HIS PLACE, 0 RIGHT MOVED, SILENT ON 3); PART C STOPS -- IT MOVES A RIGHT HEAD IT CANNOT TELL FROM ITS LOST ONES
+- CAUSE (the lane's): the far-head reader never asks about a note whose box middle says "first space", and it trusts any mark it
+  finds inside a head as the head's own line; Litolff's first-ledger stubs are tiny (median 0.16 of a space; 33 of 199 measure
+  nothing past the head), so reading the head's own ink works only with a reader that stays silent where it cannot say. PROCESS
+  LESSON (the lane's): asked to reuse the round-6 finder, it first tried two readers of its own; both moved right heads, the
+  finder none. START FROM THE READER THAT HAS ALREADY SHOWN IT ABSTAINS.
+- A, THE SITUATION BOTH WAYS (his place first space or ledger 1; box says first space or ledger 1): lost 11, all Litolff (7 on
+  ledger 1 read as first space, 4 the reverse); right Litolff 345 first space + 260 ledger 1, Brahms 133 + 103. THE RULE (ours):
+  where the finder's reading of the head's ink speaks, its answer stands; where it is silent, today's answer stands unchanged;
+  never the box middle, never a ledger invented. DRY RUN (the saved round-6 rows cover every head; matched by page and box):
+  READS 8 OF 11 AT HIS PLACE (Trumpet 278, Viola 228, Viola 231, Cello 249; Oboe 156, 289, 294, Trumpet 252); silent on 3 lost
+  (Trumpets 44, Trumpet 288, Viola 293) and on 88 right Litolff + 6 right Brahms heads; CHANGES 0 RIGHT HEADS, INVENTS 0. One
+  recorded pitch differs -- p8 Oboe 249, first space with no ledger = G5, his 12-23 correction: the finder is right, the recorded
+  bar was not.
+- A, TWO READERS THAT FAILED (kept as findings): (i) the pipeline's own far-head reader, asked about box-first-space heads,
+  reads 6 of 8 but MOVES 20 RIGHT HEADS, every one by `ink:rung_through_the_middle` -- it finds a "line" inside heads that sit
+  in the first space (Litolff Bassoons 24, Violin I 45, Violin 88, Oboe 110 twice, Horn 111, Violin I 54, Bassoon 159, Violin
+  274, 276, Viola 290, 297, Oboe 248, Violin 252; Brahms Bassoon 10, 11, Violin 61, Clarinet 74, 75, Horn 78 -- Clarinet 74/75
+  are fused chords whose stub is the chord mate's); (ii) the lane's own "a stub on both sides" test reads 4 of 8 and moves
+  Brahms Horn 78. `ink:rung_through_the_middle` is the same fault as group C: to the ledger.
+- C, THE RULE TRIED (ours): a ledger at the head's staff-side edge with no paper between it and the head's ink only touches
+  the head, so the note is in the space beyond. DRY RUN (the pipeline's reader, switch off against on, his pages, both
+  publishers): reads 3 of 7 lost at his place (Flute 213, Flute 219, Violin 157; Trumpets 18, Oboe 87, Bassoons 79, Flute 245
+  unchanged); Brahms nothing moves (290 right, 6 lost); MOVES 2 Litolff heads labelled right: p1 Violin I 43 (-4 read -3) and
+  p8 Flute 250 (-8 read -7). Both are rows round 7 named as comparison rows (an earlier lost head shifts the bar's pairing), so
+  their "right" label is weak -- but looked at with the whole staff (manager), Violin I 43 has a ledger stub through its lower
+  part and a second ledger beneath it, like its neighbour on ledger 2: the rule's -3 is WRONG there on the print. Flute 250 the
+  manager reads as the lower head of a pair sitting on ledger 3 (the rule's -7), not settled. WHY THE RULE CANNOT SEPARATE THEM
+  (the lane's): the head-ink trim takes off the fused ledger, so on Violin I 43, Flute 250 and the lost Flute 213 alike the line
+  sits just past the trimmed ink; "through the bottom of the head" against "touching it" needs the UNTRIMMED outline -- the
+  stub-against-rows reading of finder rounds 5-6. C GOES BACK TO THE LEDGER with that as its next question; its branch code is
+  not to land.
+- NOT VERIFIED: a third publisher; reach beyond his pages; nothing built or tested for A.
+- MANAGER: A is built next in the same lane (a fresh agent, branch `lane-2.635-a` off main), as a port of the finder's reading
+  for heads the box puts at the first space or ledger 1, today's answer kept on silence.
+
