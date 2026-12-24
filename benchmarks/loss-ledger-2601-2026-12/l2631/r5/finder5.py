@@ -210,6 +210,16 @@ def find(B, box, lines, side, sz, debug=False):
         ka0, kb0 = ka, kb
         if abs(ka0 - hs[0][0]) <= 0.5 * H: hs[0][0] = min(hs[0][0], ka0)
         if abs(kb0 - hs[-1][1]) <= 0.5 * H: hs[-1][1] = max(hs[-1][1], kb0)
+        if os.environ.get("R5_STUB", "0") == "1" and os.environ.get("R5_TIPS", "0") == "1":
+            # r5: a head's tip never runs over a line: growing out from the core's own rows stops at the first row where a line's stub
+            # stands beside the head on either side (a ledger the head touches is the line, not the head's tip)
+            # (searched from the solid core's own edge: the half-pen padding round the core is not yet the head's ink)
+            Dh = int(round(lt))
+            c0, c1 = hs0[0][0] + Dh, hs0[-1][1] - Dh
+            for k_ in range(c0 - 1, hs[0][0] - 1, -1):
+                if kl[k_] == "stub" or kr[k_] == "stub": hs[0][0] = k_ + 1; break
+            for k_ in range(c1 + 1, hs[-1][1] + 1):
+                if kl[k_] == "stub" or kr[k_] == "stub": hs[-1][1] = k_ - 1; break
         n = len(hs)
         holes = hole_read(B, rows, hs[0][0], hs[-1][1], raw, hl, hr, W, H, lt) if sz["kind"] == "hollow" else None
         if holes is not None: out["holes"] = [(float(rows[h["k0"]]), float(rows[h["k1"]]), h["cut"]) for h in holes]
@@ -451,7 +461,7 @@ def find(B, box, lines, side, sz, debug=False):
             # nothing but lines and paper may stand between the staff and the stack in the head's columns: another head there (a
             # chord mate that does not touch ours) may hide lines in its ink
             if another_between(): out["why"] = "another_head_between_the_staff_and_ours"; return out
-            if R5 and GIVEN is not None and end_is_line(ka, +1):
+            if R5 and GIVEN is not None and (end_is_line(ka, +1) or os.environ.get("R5_ENDALWAYS", "0") == "1"):
                 # r5: a stroke at the head's staff-side end is a LINE only where it shows a stub on both sides (or on one side with
                 # the other covered by ink) in rows level with the head's top edge; then the head touches it and hangs in the space
                 # beyond. No such stubs: it is the head's own tip, and the head sits on the next line out (clear_inner).
@@ -479,7 +489,9 @@ def find(B, box, lines, side, sz, debug=False):
                 end_fired = end_is_line(ka, +1)
                 mine = "touch" if st2 else "through"
                 out["r5_end"] = dict(stubs=len(st2), fired=bool(end_fired), dist=round(dist, 2), dw=dw, mine=mine)
-                if dw != mine:
+                if not end_fired and mine == "through":
+                    pass                                   # nothing at the head's edge: round 4's reading stands (clear_inner)
+                elif dw != mine:
                     out["why"] = "r5:end_line_witnesses_disagree_" + mine + "_vs_" + dw; out["q_if_line"] = 2 * K + 1; return out
                 if mine == "touch":
                     wit.append(("space", 0, 2 * K + 1, "line_at_end_touch"))

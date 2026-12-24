@@ -8,16 +8,16 @@ sys.path.insert(0, "/private/tmp/claude-501/s/939606582134/scratchpad/l2631/r4")
 sys.path.insert(0, "/private/tmp/claude-501/s/939606582134/scratchpad/l2631/r5")
 import numpy as np
 import finder5 as F
-import count4 as C4
+import count5 as C4
 import inkkind as IK
 import s3helper
 L = "/private/tmp/claude-501/s/939606582134/scratchpad/l2631"
 PL, TAG = sys.argv[1], sys.argv[2]
-PF = {"fs": {1: "f013", 3: "f013", 2: "f0259", 5: "f0259", 9: "f0259", 7: "f078", 8: "f078"}, "bra": {1: "br014", 4: "br014"}}[PL]
+PF = {"fs": {1: "f013", 3: "f013", 2: "f0259", 5: "f0259", 9: "f0259", 7: "f078", 8: "f078"}, "bra": {1: "br014", 4: "br014"}, "nov": {4: "nov", 5: "nov"}}[PL]
 pf = {k: json.load(open(f"{L}/pf.{k}.json")) for k in set(PF.values())}
 r3 = json.load(open(f"{L}/r3/run.{PL}.fin.json"))
-A = json.load(open(f"{L}/r4/m.{PL}.{os.environ.get('STEPA_TAG', 't')}.json"))
-key = lambda r: (r["page"], r["sys"], r["staff"], r["cell"], r["t"], r.get("his"), str(r["box"]))
+A = json.load(open(f"{L}/r4/m.{PL}.{os.environ.get('STEPA_TAG', 't')}.json") if PL != "nov" else open(f"{L}/r5/m.nov.json"))
+key = lambda r: (r["page"], r["sys"], r["staff"], r["cell"], r.get("t"), r.get("his"), str(r["box"]))
 AM = {key(a): a for a in A}
 import pickle
 CP = f"{L}/r4/cache.{PL}.pkl"
@@ -55,8 +55,8 @@ for p in sorted(set(r["page"] for r in r3)):
             F.GIVEN = None
             f["stepA_n"] = n
         f["enc"] = enc_; f["ink_kind"] = ik_
-        out.append(dict({k_: r[k_] for k_ in ("page", "sys", "staff", "cell", "t", "his", "got", "lab", "where", "box", "type", "kind", "side",
-                                               "clef_used", "q_his", "q_ours", "his_mass")}, f=f, f3=r["f"], hc=a["hc"] if a else None, m=m))
+        out.append(dict({k_: r.get(k_) for k_ in ("page", "sys", "staff", "cell", "t", "his", "got", "lab", "where", "box", "type", "kind", "side",
+                                               "clef_used", "q_his", "q_ours", "his_mass", "ours", "ours_pos", "rg")}, f=f, f3=r["f"], hc=a["hc"] if a else None, m=m))
     print(p, len(out), file=sys.stderr, flush=True)
     del B, z
 pickle.dump(F.CACHE, open(CP, "wb"))
