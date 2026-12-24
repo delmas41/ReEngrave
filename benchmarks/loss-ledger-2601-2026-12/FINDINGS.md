@@ -2629,3 +2629,243 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   changes 0 right lengths, invents 0 heads -- and the bar-truth gate still shows one right -> wrong (p9) and one unwritten ->
   wrong in blue (p3), both from the two older faults above.
 
+## 2.633, round 1 (2026-12-23 evening; Sonnet lane, ninety minutes, then a read-only trace; `origin/lane-2.633` 802f83ef5; switch `OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS`, an allow-list, OFF; STAGED EXPORT wiring only (`_place_items_in_time`); each record adjudicated once and exported unset and ON on the lane's head; the manager read the lane's saved score files for all nine pages -- they agree): BUILT; BRAHMS CLARINET 10 AND HORN 68 COME RIGHT, LITOLFF'S JUDGED BARS UNMOVED; ONE ROW STOPS IT -- A WRONG SLUR IN CLARINET 10 LOSES ITS RED-BAR COVER. THAT SLUR IS ONE PRINTED ARC WRITTEN TWICE (an older fault). ROUND 2 FIXES IT AT THE CAUSE
+- CAUSE (the lane's, verified in the code by it): a neighbouring staff's tip or rest at the edge of a bar's strip is rightly
+  refused as cut off; EXPORT's `_place_items_in_time` counted that refusal as "a note of this bar not written" and would not
+  place the two players in time. LESSON: EXPORT trusted "a refusal exists" and never asked why it was refused.
+- HIS RULING: DECISIONS 2026-09-22 (the six `clipped_fragment` boxes "are the tips of notes belonging to the NEIGHBOURING staff,
+  each of which is fully boxed in its own staff's cell") covers HEADS; the rest form (`rest_clipped_by_crop`) is OURS, not
+  confirmed. "CUT OFF" IS DECIDED BY THE BOX today (the glyph box's edge within 1 px of the cell's crop edge;
+  `notehead_precision._clipped_fragment`, `family_precision._rest_clipped_by_crop_refusal`) -- a weakness carried to the ledger;
+  the lane connected the decision, it did not rebuild the reader.
+- THE RULE: a mark cut off at the strip's edge is another bar's mark and does not stop the two players being placed in time;
+  NEVER a refused piece of the bar's own ink (a cut head inside the strip, an open value, a rest taken for a flag). Only the two
+  fates `not_a_notehead:clipped_fragment` and `not_a_rest:rest_clipped_by_crop` are skipped, and counted
+  (`two_voice_bars_placed_past_a_cut_off_piece`, `two_voice_cut_off_pieces_not_counted`). Ten tests on seven real saved bars;
+  with the fate list emptied Horn 68 and Clarinet 10 are refused again.
+- WHAT MOVED, ON against unset (unset byte-identical to main on all four records): Brahms p1 Clarinet 10 -- pitch wrong -> right
+  2, unwritten -> right 1; value 1 + 1; rest unwritten -> right 1; extras gone 2; ties unwritten -> right 2. Brahms p4 Horn 68 --
+  pitch 2 + 1, value 1, rests 2 + 1, staccatos 2 + 1, extras gone 2. Litolff pp 1, 2, 3, 5, 7, 8, 9: nothing on his judged bars.
+  Red bars Brahms 16 -> 14; Litolff unchanged; blue 358 -> 355 on one record (p3 bar 78, unjudged: an "unread" word gone, three
+  notes blue -> plain; the scrap was the staff below's cut-off head, crop checked by the lane). Bars placed past a cut-off
+  piece: Brahms 22, Litolff 16 + 13 + 6; only Clarinet 10 and Horn 68 change a note's beat. In 20 unjudged Litolff bars a one-line
+  chord becomes two placed voices with the same pitches and beats; three dynamics there take another note as host. Judged scores
+  identical off and on, all four records.
+- THE ONE ROW (Brahms p1 Clarinet 10, "slur right -> wrong, HIDDEN"), TRACED: the lower player's long curve under the two G4s of
+  bar 10 into bar 11's G4 is printed as two ties. The record reads its ink TWICE: page-arc runs 120 and 121 write the two ties
+  (right, his truth) and the arc-kind verdict on the same boxes writes a SLUR from the first G4 to bar 11's G4. Both arms write
+  the same ties and the same slur on the same notes; only the beat label differs (3.5 inside the red bar unset, 0.5 with the
+  switch on), so the scorer shows one wrong slur as a gone / appeared pair. The dedup at `export.py` about line 5465 drops a slur
+  joining exactly the same two notes as another reading; a slur spanning a three-note tie chain survives. AN OLDER FAULT: ONE
+  ARC'S INK WRITTEN TWICE (the north star: all ink is accounted for one time). `crop_br_p1_clarinet_10_11.png` in `l2633/`.
+- TESTS: the whole fast tier ONCE, ON: 14,586 passed / 1 failed (the two new counters needed their AWAITING_NIGHT entry; added;
+  81 related tests re-run, the whole tier not). The symbol's set unset 760 passed / 1 failed (`test_staged_meaning`, fails on a
+  clean main too). Check 244.
+- LEFT: Brahms Oboe 9 (two flag boxes on one stem); Flute 9 (next refusal: a value not read); Litolff Clarinet 163 not found in
+  these records. NOT VERIFIED: that every skipped piece lies well beyond its own staff; the per-arc count over all 57 bars.
+
+## 2.631, round 3 (2026-12-23 evening; a fresh Opus lane, 45 minutes; `origin/lane-2.631-r3` f9a8a49c8; nothing under `tools/` changed; the finder outside the pipeline, `l2631/r3/`; sheets `out/print/2631-r3/`; the lane's counts and its own look at the sheets): NOT PROVEN -- PLACING IS NOW ALMOST ALL COUNTING, AND THE WALL IS THE FIRST STEP: HOW MANY HEADS ARE IN A LUMP OF INK. HOLES AND NARROWINGS COUNT HEADS RIGHT ONLY 72-86% OF THE TIME; ABOUT 30 OF THE 36 DISAGREEMENTS ARE A WRONG HEAD COUNT
+- CAUSE (the lane's): on Litolff two black heads a third apart often merge with NO narrowing between them (read as one head
+  touching a line at each end); two hollow heads a third apart meeting at a line have their white centres lined up along the
+  slant, exactly like one hollow head with a line cut through its centre. PROCESS LESSON (the lane's): the head count against
+  his number of notes should have been the gate BEFORE any placing; a count that agrees 72-86% cannot carry a rule that needs
+  zero wrong. MANAGER'S OWN MISS: the round-3 brief asked for a head count by holes and waists and did not name the work already
+  done on exactly this -- Probe AY's seven rounds ("one head or several, read from the ink": ask each line and space along a
+  stem whether a head like the page's own sits there; a yes can be trusted, a no cannot), Probe BA (hollow heads are wider than
+  black ones), and lane 2.614, LANDED 12-22, which reads the hollow heads along a stem at GATHER
+  (`Q.HALF_NOTE_HEADS_ALONG_STEM`). Round 4 starts from those.
+- THE GATE after each step (agree / disagree / cannot tell; Litolff of 1,213, Brahms of 428): round 2 960 / 32 / 221 and 399 /
+  3 / 26; heads counted by holes and narrowings 816 / 139 / 258; + the third rule and "a line at the head's staff-side end not
+  read is cannot tell" 775 / 108 / 330 and 349 / 7 / 72; + a stub on one free side 778 / 111 / 324; + a line through a hollow
+  head crosses its hole 770 / 112 / 331; + a place only from a line through or touching 748 / 53 / 412; + another head between
+  the staff and ours is cannot tell 705 / 39 / 469 and 297 / 7 / 124; + touching means no paper between, a slanted hole's halves
+  joined: 721 / 29 / 463 and 297 / 7 / 124.
+- THE HEAD COUNT against his notes at the stem: hollow, by holes -- Litolff 232 of 323 (two heads read as one hole 45; no closed
+  hole 41); black, by narrowings -- Litolff 763 of 890 (74 two-head lumps read as one, 47 single heads read as two), Brahms 347
+  of 421 (51 read as one). The narrowing's depth does not separate one head from two on his heads (single heads reach 0.71
+  line-thicknesses at the 90th percentile; the median two-head lump is 0.71).
+- THE THIRD RULE (Sean 12-23) placed 53 Litolff heads (49 agree, 4 disagree) and 24 Brahms (22, 2).
+- THE 36 DISAGREEMENTS: two black heads merged, counted as one 11 + 3; one black head given a narrowing too many 2 + 2 (a ledger
+  line's ragged edge); two hollow heads read as one hole 6, a three-head stack read as two 1; count right but lines off 9 + 2 (a
+  ledger running on into the neighbouring heads of a beamed run read as touching 3; a line lost inside a chord mate 1; a line
+  too many above a hollow D6 2; unexplained 3 + 2).
+- CANNOT TELL (463 | 124): two readings disagree 155 | 64; another head between the staff and ours 98 | 54; a line at the head's
+  staff-side end not read 97 | 3 (reading it as a line would be right on 64 and wrong on 33); the head meets no line 53 | 1; no
+  closed hole 38 | 2.
+- NUMBERS STILL DECIDING: sizes from the page's own ink (line thickness, head width) -- allowed; CUTS with no clean boundary on
+  his heads: a narrowing deeper than one line thickness; half-holes joined within a line's thickness; "through" a black head =
+  nearer its middle than its edge; inherited: smallest hole 3% of a head's area, smallest stub 0.10 head width, staff slide 0.6
+  of a space. Gone: the head count from height; the thickness and tolerance tests for through / touching.
+- NOT A RESULT (the gate failed): lost Litolff heads one place off (47) -- speaks on 15: 8 at his place, 4 at ours, 3 elsewhere.
+  His seven 12-15 far heads: silent on all it could see. Novello pp 4-5 (no truth): speaks on 54 of 68, 50 at our written place.
+- THE LANE'S QUESTION (not put to Sean: page-facts already holds his 12-14 words on the hollow third on one stem, and 2.614 reads
+  it): is the height of the pair -- two notes tall against one -- the way to tell two hollow heads a third apart from one head
+  with a line through it?
+
+## 2.633, round 2 (2026-12-23 night; a fresh Opus lane, 25 minutes; NOTHING BUILT -- `origin/lane-2.633-r2` 4e007aea1 is round 1 with main merged in; STAGED; each record re-adjudicated once on the merged tree, the rule applied by a scratch wrapper; `l2633/r2/proto.py`, `proto2.py`, `boxslurs.py`): ROUND 1'S TRACE OF THE CLARINET 10 SLUR IS WITHDRAWN -- IT IS NOT ONE CURVE WRITTEN TWICE. IT IS THE UPPER PLAYER'S LONG TIE WITH ITS LEFT END BOUND TO THE WRONG NOTE, BY THE OLD BOX PATH, AFTER THE PAGE PASS ABSTAINED. "AN ARC'S INK IS WRITTEN ONCE" REACHES NOTHING ON EITHER PUBLISHER
+- CAUSE (the lane's): the wrong slur is the upper player's long tie, the dotted-half Bb4 into bar 11's Bb4. The page pass read
+  that curve as run 118 and ABSTAINED: its left end was left open (`continues_in_another_curve`, candidate `2/2/4`). Under the
+  existing rule that a box seen only by an abstained run keeps its old arc, the BOX path wrote the curve anyway (`arc_kind`
+  decided slur on `2/2/18`), putting the left end on the lower player's G4 over the dotted half by a margin of 0.018 of a space
+  (the record keeps the runner-up). The two ends then differ in pitch, so it is a slur G4 -> Bb4. The lower player's two ties
+  (runs 120, 121) are a different curve in different ink: slur strokes {3191, 3497}; ties {3165, 3209, 3214, 3289, 3324} and
+  {3366, 3374, 3532, 3548, 3562}; no overlap. RULE 8's fault (a fallback converts "cannot tell" into an answer) -- and the old
+  reader standing beside the new one (Sean 2026-11-13). PROCESS LESSON: round 1's trace matched the readings by the NOTES they
+  join and the boxes nearby, not by their INK; the record already carries the ink (page strokes per reading) and comparing it
+  would have caught it.
+- THE DRY RUN OF "ONE PRINTED CURVE IS WRITTEN ONCE" ("the same ink" = every page stroke of the slur is among the strokes of the
+  written ties; by ink, no box test; all written tie runs carry their strokes): slurs bound at both ends whose ink is wholly in
+  written ties -- 0 on Brahms pp 0, 1, 4 and 0 on full-size Litolff pp 0, 1, 2, 3, 5, 7, 8, 9. Eight Brahms slurs share ONE
+  stroke with a tie (a slur touching its tie where they meet): kept. Six single boxes decided slur whose ink is wholly in ties
+  were not being written anyway (files byte-identical). REACH 0: no lane, nothing built.
+- WHERE 2.633 STANDS: round 1's gains (Clarinet 10, Horn 68) stand; the one failing row stands -- an older binding fault the
+  cut-off switch uncovers. The two ways on, neither proven, neither in 2.633's fence: where the page pass abstained on an end and
+  the old path's end won by a near-tie, write the arc with that end unread; or mark such an arc blue from the margin the record
+  keeps. The ground of 2.620 / 2.621 and of the abstained-run fallback measured in 2.305 r3.
+- NOT VERIFIED: whether his truth's upper Bb4 tie is lost today because its ink went to this slur (likely); that `page_strokes`
+  and `tip_ink.own` mean the curve's own ink in every case.
+
+## 2.627, round 1 (2026-12-23, 15:30-20:00; Opus lane; `origin/lane-2.627` 541a6255d, 69 commits behind main, not merged; switch `OMR_RESTING_PLAYERS_WHOLE_BAR`, an allow-list, OFF; STAGED ADJUDICATE (`rhythm._page_ink`, `_rest_by_line_and_side`) + EXPORT (`_resting_players_whole_bar`); re-adjudications of the saved page records, both arms the lane's own; the manager scored the lane's saved compare files for full-size pp 1, 2, 3, 5, 7, 8, 9 -- they agree): BUILT -- THE RESTING PLAYER'S WHOLE REST IS THAT PLAYER'S WHOLE BAR; ON HIS PAGES 29 ITEMS MOVE TO RIGHT, 0 RIGHT GO WRONG; ONE OLDER WRONG PITCH (Flute 167, C6 for his D6) LOSES ITS COVER AND STANDS PLAIN
+- CAUSE (the lane's): the 2.531 rule (a rest hanging from a line is a whole rest, one sitting on it a half) is right, but on
+  EVERY saved record no page claim that carries `page_strokes` has a `family`, so `rhythm._page_ink` named the rest's own
+  claimed ink by its stroke-list text and the rule refused it as `ink_owned_by:whole_rest`. Where the rest was read, 2.257's
+  three conditions refused it its own voice whenever the notes did not fill the bar. At Flute 167 the boxed rest and the 2.600
+  search read ONE block twice (the stroke's centre lies half a pixel above the box's top edge, so a box-centre test missed it).
+  PROCESS LESSON: a field that is empty on every record makes a correct rule look as if it misfires -- count a field on a real
+  record before tuning the rule that reads it; joining marks by box centre fails by a fraction of a pixel, join by shared ink.
+- THE RULE, three steps: (a) a claim with no family whose owner is the whole rest or a rest is the rest's OWN ink (never ink
+  owned by a dynamic, an arc, a head); (b) a decided whole rest beside a chord on a shared wind staff is the resting player's
+  whole bar, its own voice from beat 1, sized to the meter in force (never a half rest, a one-player staff, or notes stemmed
+  both ways; the size from the meter, never the bar sum); (c) one block seen twice is one rest -- joined by shared stroke,
+  never by box. 2.257's "the others fill the meter" is replaced by the ink reading plus "a whole rest is the bar"; "no stem
+  down" is dropped (one line is stemmed by pitch), its case kept as a never.
+- HIS PAGES, ON against unset (unset byte-identical to the baselines; Brahms ON = OFF): rests unwritten -> right 15 (p5 nine);
+  extras gone 7; pitch wrong -> right 2, unwritten -> right 2; values unwritten -> right 3. right -> wrong 0, right -> gone 0.
+  TWO WRONG-WAY ROWS: p5 Oboe 159 a wrong whole rest gone (his eighth rest is never read: the same first cause as Clarinet 163);
+  p5 FLUTE 167 beat 1.5 -- pitch unwritten -> wrong, PLAIN, HIDDEN: the head is read C6 (his D6) in both arms; unset it was
+  written four beats late inside a red bar, ON it stands at its beat in a bar no longer red. An older far-head misread (one
+  place off beyond the staff: 2.631's ground), uncovered. Red bars 31 -> 29 on the pp 2, 5, 9 record; notes not written -1,
+  -8, -1; blue +2 (Oboe 159).
+- TESTS: controls on real rows (Flute 166, 223, 167, Oboe 268/33; the nevers Flute 284 a dynamic, a Brahms arc, Mozart half
+  rests; the one-player and two-voice nevers are DERIVED from real bars, not his marks); the symbol's set unset 1,376 passed; ON
+  one old synthetic test of 2.257's bar-sum rule pinned to the switch off with the new rule asserted on the real Oboe 268 bar;
+  the whole fast tier ONCE, ON, final head: 14,530 passed / 0 failed. Check 244.
+- LEFT FOR THE LEDGER: Flute 160 (boxed as a quarter rest); Flute 284 (its stroke's owner calls the ink a dynamic though a
+  whole-rest claim also names it); Clarinet 277 not traced; Clarinet 163 and Oboe 159 (an eighth rest never read); about 18
+  Brahms whole-rest blocks that hang but are refused as owned by an arc, head, ledger line or accidental (not checked); 2.600's
+  exclusion by box centre (`rest_search._other_players_whole_rest`) should go by ink.
+- NOT VERIFIED: a resting player in the UPPER voice (Brahms Horn 21: the rule always puts the rest in the lower voice); pp 4
+  and 6; nothing run against today's main.
+- A LIKENESS ACROSS TONIGHT'S LANES (manager, OURS): 2.627 (Flute 167's pitch), 2.633 (Clarinet 10's slur) and 2.625 round 1
+  (Horn 293's tie) each make a bar add up and thereby strip the red bar from an OLDER wrong reading inside it, which the
+  checker then counts as hidden. The red bar was the only mark those readings had.
+
+## 2.629, round 1 (2026-12-23, 15:30-20:30; Opus lane; `origin/lane-2.629` 4707a0f99; switch `OMR_STACCATO_DOT_ON_ITS_OWN`, an allow-list, OFF; STAGED ADJUDICATE (`rhythm.adjudicate_dot_role`, new `staccato_ink.py`) + EXPORT (`_place_dot_role_marks`); re-adjudications of the saved page records; the manager scored the lane's saved compare files for full-size pp 1, 2, 3, 5, 7, 8, 9 and Brahms pp 1, 4 -- they agree): CLEAN -- 17 WRONG STACCATOS COME RIGHT (Litolff 13, Brahms 4) AND ONE UNWRITTEN ONE IS WRITTEN RIGHT; NOTHING ELSE MOVES, NOTHING RIGHT GOES WRONG. TO LAND
+- CAUSE (the lane's): `adjudicate_dot_role` decided "staccato" from where the dot's BOX sat and nothing else -- it gave the dot
+  to the head whose box centre was nearest, the home staff first with no distance limit, and never asked whether the ink under
+  the box is a dot at all. So an f's knob and the full stop of "cresc." became staccatos, and a dot printed between two staves
+  went to a home head 2-13 spaces away while a head of the other staff stood within one. PROCESS LESSON (the lane's): its first
+  dry run refused a dot wherever a word claim held its ink and lost two real Brahms staccatos (a word reader listing the dot
+  among the letters of "a 2"; a word-claim box never read) -- a claim made from a rectangle or a reader's letter list is not
+  evidence about a dot; only what a reader actually READ is.
+- THE RULES (OURS except where quoted; they run only on a dot already decided "staccato"; augmentation dots and abstentions are
+  never asked): A. IS IT A DOT AT ALL -- a small round dot standing on its own; refused where its ink runs on past the dot or is
+  more than one piece, where it is the full stop of a READ word ending in ".", or where all its ink lies inside a dynamic the
+  letters reader READ (f, ff, sf). NEVER refused for touching a staff line or another mark at a point (Sean 2026-10-09,
+  2026-11-26); never on a word's rectangle or letter list; never on an unread dynamic. B. WHICH NOTE -- the head whose INK stands
+  nearest the dot's ink in its column, on this staff or the one above or below in the same bar; it moves only where that head is
+  strictly nearer than today's owner (on both publishers the right head is 0-1 space away, the far one 2-13; no cut-off number).
+  C. ONE PRINTED DOT IS WRITTEN ONCE -- a note carries one staccato however many copies of the dot name it. INK OR BOX: the dot's
+  shape and place from stroke ink; a head's place from its own ink, or its box where none was filed (labelled "box").
+- HIS PAGES, ON against unset (unset byte-identical to the baseline on all four records; the Litolff ON files byte-identical to
+  the dry run): staccato wrong -> right Litolff p1 6, p3 2, p5 2, p8 1, p9 2; Brahms p4 4, and unwritten -> right 1; pp 2, 7 and
+  Brahms p1 nothing. Every other kind 0 moved. right -> wrong 0, right -> gone 0, unwritten -> wrong 0. Litolff wrong staccatos
+  24 -> 11, right 77 kept; Brahms 9 -> 5, right 191 -> 192.
+- CONTROLS: 15 real marks with their pixels (two sf knobs, the ff knob, the "cresc." stop refused; staff-line touches and two
+  dots touching another stroke kept; Oboe 103 and Cello 71 moved between staves; own-staff and the twin copy unchanged; "a 2" and
+  the unread dynamic kept), each shown failing without its guard. GAP: no real staccato on these pages touches a slur or beam in
+  its pixels, so that never has no real-mark control. TESTS: the symbol's set 628 passed ON and 628 unset; the whole fast tier
+  ONCE, ON, final head: 14,551 passed / 0 failed; two old 2.124 tests (several dot rows on one head) pinned to the switch off
+  with the new rule asserted beside them. Check 244.
+- LEFT FOR THE LEDGER: Litolff still wrong 11 (p1 1, p3 2, p5 3, p7 2, p8 2, p9 1); Brahms Horn 68; Horn 78 (the dot's ink is
+  held by its own note's claim); a piece at share 0.56 against the 0.5 cut (Litolff p7); staccatos never boxed Litolff 9, Brahms
+  14; the Brahms p4 accents dropped at `articulation_owner` not looked at; truth questions Brahms Viola 70, Cello 78, Contrabass
+  76, Clarinet 78. NOT VERIFIED: whole movements; a third publisher; that "a letter's knob is not a staccato" has been put to
+  Sean in words (his truth pages mark the four knob cases as no staccato).
+
+## 2.631, round 4 (2026-12-23 night; a fresh Opus lane, 37 minutes; `origin/lane-2.631-r4` e15c92a50; nothing under `tools/` changed; the finder outside the pipeline, `l2631/r4/`; 15 sheets `out/print/2631-r4/`; the lane's counts; the manager looked at the wrong-count sheet and read his truth for those bars): NOT YET PROVEN, BUT THE WALL MOVED -- THE HEAD COUNT IS NOW RIGHT (0 wrong on black heads, both publishers; 2 "wrong" hollow counts are one chord where the PRINT shows two heads and his truth three). THE GATE: Litolff 762 agree / 7 disagree / 444 cannot tell (round 3: 721 / 29 / 463), Brahms 350 / 1 / 77 (297 / 7 / 124)
+- CAUSE (the lane's): round 3 counted heads by holes and waists, which miss when two heads touch, a ring is worn open or a line
+  crosses the head, and a wrong count put the whole stack a third off. Round 4 counts heads from their SOLID CORES: the ink in
+  the head's own columns with lines, stems, slurs and ties worn away by a disk one staff line thick, in units of THIS PAGE'S own
+  head height (black and hollow each against its own). Holes and waists only confirm. PROCESS LESSON: a count is its own stage
+  with its own gate -- most of round 3's disagreements were count errors showing up as line errors (6 of its 36 remain).
+- TAKEN FROM THE EARLIER WORK: Probe AY -- "a head like this page's own sits here", a yes trusted, a no never (an unsettled gap
+  is cannot tell); Probe BA -- hollow and black heads differ in size, each counted against its own; 2.614 -- its hollow-hole
+  reader confirms a count, never places.
+- STEP A, THE HEAD COUNT (right / wrong / cannot tell): Litolff black 835 / 0 / 55, hollow 269 / 2 / 52; Brahms black 401 / 0 /
+  20, hollow 2 / 0 / 5; the lost heads' stems Litolff 48 / 0 / 5, Brahms 2 / 0 / 1. (Round 3: hollow 232 of 323; black 763 of
+  890 and 347 of 421.) A third and a fourth inside one two-head lump overlap in length (two merged black fourths, p1 Flutes 18,
+  p3 Flute 101), so a two-head lump is not trusted to tell a third from a fourth.
+- THE TWO "WRONG" COUNTS ARE A TRUTH QUESTION: full-size p5 Flute, the tiles labelled bar 169 -- the print shows two hollow
+  heads, on the first and third ledger lines, the second ledger line empty between them. His truth (generated, carried from the
+  pocket page; `imslp984073/6.json`): bar 168 `An5+C6+Eb6/2~`, bar 169 `A5+C6+Eb6/2` (his words: "112 Nat sign only on the A",
+  "113 good"), bar 170 `An5+Eb6/4`. To put to him with a proper whole-staff crop: is a C6 printed on that stem?
+- STEPS B-D: two rules added (OURS): two printed lines never stand closer than half a space (of two strokes that close keep the
+  one seen with both ends); a head may stand right against the staff's outer line and hide no ledger line only where it stays
+  clear of the next ledger line out and that line stands one space from the staff. "Another head between the staff and ours"
+  98 | 54 -> 49 | 23.
+- THE 8 DISAGREEMENTS LEFT: a tilted hollow head whose ring reads as a line (Flute D6 221, 230 -- round 3's fault too); a line
+  at the head's edge decided by a fraction of a space (Flutes C6 74, Flute G6 250, Violin A5 297, Brahms Bassoon Cb4 12);
+  Bassoon 278 (black ink typed as a half note; the stack a third low); Bassoon 281 (his two notes on one stem carry two clefs:
+  the comparison's error, not the finder's).
+- STEP D, "a line at the head's near end not read" (111 cases), DRY RUN ONLY, not in the gate: ledger lines stand a space
+  apart -- the head's near end a full space out from the last line read means the stroke at its end is the next ledger line and
+  the head hangs beyond it; half a space out means that line runs through the head (stubs both sides of its middle). On his
+  heads: "on the line" 0.29-0.65 of a space (median 0.44), "space beyond" median 0.90 (mostly 0.59-1.36). Cut 0.55 / 0.70 with
+  cannot tell between: Litolff 84 agree / 15 cannot / 7 disagree (6 of the 7 are the dry run scoring the wrong head of a
+  two-head stack), Brahms 4 / 0 / 1; real misses Oboe 247 (0.79), Brahms Bassoon 75 (0.29).
+- NUMBERS STILL DECIDING: sizes from the page's own ink (line spacing, line thickness, the page's head height and width per
+  kind); CUTS, each with both sides shown on his heads: one head or two by lump length past one head (one head to 0.47 | 0.34 |
+  0.32, two from 0.97 | 0.90 | 0.92, cannot tell between); the paper gap that chains the next oval (under 0.40 of a space;
+  cannot tell 0.40-1.00); crumbs; two lines never closer than 0.5; the next line out within 1.25 of the staff.
+- INK OR BOX: count, head rows, lines, through or touching, gaps -- ink; the box gives the columns to look in and the starting
+  row. BLACK OR HOLLOW STILL COMES FROM THE RECORD'S TYPE (a box value): the share of hole does not separate the kinds on
+  Litolff's thin slits.
+- NOT A RESULT (the gate is not passed): lost Litolff heads one place off (47) -- at his place 14, at ours 7, elsewhere 1,
+  silent 25; further off (6) ours 1, elsewhere 1, silent 4; Brahms (3) at his place 1, silent 2.
+- NOT VERIFIED: step D inside the finder; a third publisher; Brahms hollow (7 cases); the cannot-tell sheets beyond the first of
+  each group.
+
+## Probe BY (2026-12-23 night; the 2.633 round-2 agent, Opus, twenty minutes, read-only, nothing built, no commits; STAGED; the four saved records re-adjudicated once, a scratch wrapper at export; `l2633/r2/probe/`; the probe's counts, "right" by the scorer's place-matching, no crop looked at): AN ARC WRITTEN PLAIN THOUGH THE PAGE PASS ABSTAINED ON IT -- 59 ON HIS PAGES: 37 RIGHT, 13 WRONG, 9 NOT JUDGED. PROOF OF REACH: NOT YET -- nothing in the record tells the wrong from the right; marking them all costs 32 right arcs for 11 wrong ones
+- CAUSE (the probe's): where the page pass abstains on an arc, the 2.223 box-curve binder still writes it plain (it traces the
+  same ink, from GATHER's system curve on the detector box; `ARC_KIND` page binding, `TIE_PAIR` `paired_by_page_binding`). It is
+  a second reader of ours, not the retired old box path. WHAT WAS TRIED: 2.305 round 3 -- dropping every arc of a box tied to
+  an abstained run removed 43 arcs a plate, 11 of them his right Brahms p0 arcs, so they were kept "until the fallback is
+  retired (Sean's call)"; Sean 2026-11-13, of keeping the old binder for what the page arc reader declines: "I don't want to use
+  old methods because new ones don't work - that is patchwork that doesn't help us actually work better" -- on 11-16 the old box
+  path and tie pairing were retired, the 2.223 curve binder was counted as our own reader and kept; 2.608 reads an open end from
+  the arc's own line but refuses ties; 2.620 stopped with no buildable rule; 2.621 draws every traced line not already in the
+  file, its "never twice" checked only by the notes an arc joins.
+- COUNTED BOTH WAYS (59 fallback arcs on his truth pages): RIGHT 37 -- Brahms 15 (10 slurs, 5 ties), Litolff 22 (6 slurs, 16
+  ties); WRONG 13 -- Brahms 5, Litolff 8; not judged 9. Why the page pass abstained: `end_far_beyond_head` 19, no page run 10,
+  `continues_in_another_curve` 9 (+2 at a system's edge), `two_columns_at_end` 9, `head_on_the_arcs_far_side` 3,
+  `nearer_note_on_another_staff` 2.
+- THE MARGIN BY WHICH THE CURVE BINDER CHOSE ITS END IS NOT A BOUNDARY (right | wrong): under 0.05 of a space 2 | 1; 0.05-0.1
+  1 | 0; 0.1-0.25 0 | 2; 0.25 and over 34 | 10.
+- THE 13 WRONG (hidden = plain in an unmarked bar): Brahms p1 Oboe 8 three slurs, hidden; Brahms p1 Clarinet 10 a slur where he
+  has none (in a red bar today, hidden with 2.633's switch on); Brahms p1 Horn 8 a tie for his slur, blue; Litolff p2 Bassoons
+  81 a slur on another note, hidden; p2 Violin I 81 a slur one note short, hidden; p5 Violin 148, 160 slurs where he has none,
+  hidden; p8 Bassoon 251 the same, hidden; p9 Bassoon 296 the same, hidden; p9 Bassoon 298 a slur for his tie, blue; p9 Cello
+  283 a tie where he has none, hidden. TEN OF THE 13 ARE HIDDEN ON MAIN TODAY.
+- THE RULE CANDIDATES, DRY: (a) every fallback arc blue -- marks 11 wrong plain arcs (Brahms 4, Litolff 7), turns 32 right
+  plain arcs blue (15, 17); right -> wrong 0, invents 0, with the cut-off switch off and on; (b) blue only under a margin --
+  DEAD (no boundary); (c) the abstained end unread -- the same 11 at best, 32 right arcs lose an end; slurs only -- marks 10,
+  costs 16; "a fallback slur whose page run said continues in another curve" -- 4 wrong | 0 right on Brahms, 0 | 0 on Litolff,
+  all four in two bars of one page: one publisher, not proof.
+- CLARINET 10's UPPER TIE: in his truth (bar 10 `Bb4/2.~ || r/8 G4/4~ G4/4.~`; his note on bar 11: both players "tied in from
+  bar 10, one tie above and one below") and LOST today -- its ink (run 118) is written twice instead, as the wrong plain slur
+  from G4 and as 2.621's dashed blue "seen" curve from the dotted half.
+- WHERE THIS LEAVES IT (manager): no lane -- the reach is 13 wrong arcs and no rule separates them. The first cause is the page
+  pass ABSTAINING (59 times on nine pages): each abstain reason is its own ink situation for the ledger recount
+  (`end_far_beyond_head` 19 the largest). 2.633's one failing row is one of a family of ten already hidden on main.
+
