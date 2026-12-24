@@ -778,6 +778,10 @@ NOT_A_STAGE = frozenset({
     # written by the reader itself) -- `gather.gather_half_note_heads_along_stem` is its GATHER stage (`Q.HALF_NOTE_HEADS_ALONG_STEM`) and
     # `adjudicators.position.adjudicate_half_note_head_place` its ADJUDICATE reader; behind OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM (ON).
     "half_note_heads_along_stem.py",
+    # ROADMAP 2.625. `second_on_one_stem.py` is PURE (a `Q.HALF_NOTE_HEADS_ALONG_STEM` row's detail in, the one-stem second or None out; no
+    # log, no quantity filed) -- read by `adjudicators.position.adjudicate_half_note_head_place`, `rhythm.adjudicate_event`,
+    # `ownership._page_binding` and EXPORT's grouping; behind OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER (built OFF).
+    "second_on_one_stem.py",
     # ROADMAP 2.177. `meter_object.py` is PURE (a page raster, five line rows and a staff space in, an area out: no log, no cell, no
     # quantity named) -- `gather.gather_meter_object` is its stage; the refusals read its flag.
     "meter_object.py",

@@ -522,6 +522,7 @@ machine-readable form.
   head's staff-side edge beats a "rung" hidden inside the head (2026-10-06,
   24 of 24); nothing lies above a tenuto, so a dash with a head on it or
   beyond it is a ledger (2026-10-10; ROADMAP 2.84).
+  **Two heads on one stem standing straight above one another and touching are a third apart** (Sean, 2026-12-23, asked *"When two heads on one stem stand straight above one another and touch, are they always a third apart, so that if one is on a ledger line the other must be on the next line?"*: *"I think so. I can't imagine. 4th touching"*; SCOPE general, his "I think so"). OURS: a third is line-to-line or space-to-space, so where one head of such a pair is on a ledger line the other is on the next line even when the first head's ink covers that line's ends; a second stands on the other side of the stem, a fourth does not touch. Used by the far-head finder (ROADMAP 2.631 round 3); never to place a head that does not touch its neighbour.
 - **A hollow head's position is its detector box centre, except where its one hole says another** (Sean, 2026-10-01, on the 2.50 sheet: *"The red is almost
   always right and better"*; scope: Litolff + Brahms; **superseded in part 2026-11-03**: `OMR_HEAD_HOLE_POSITION` landed ON, 11 of 11 tiles right, ROADMAP 2.252 r4 --
   a hollow head whose one hole and own ink centre stand at another position than its box centre is placed at the hole, scope: in-staff heads, hollow classes,
