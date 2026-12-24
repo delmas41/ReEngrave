@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 160 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 394 flag predicates; 31 record calls this map cannot resolve.
+Today: 160 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 395 flag predicates; 31 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -93,7 +93,7 @@ The sharps or flats after the clef, in their fixed order.
 - **read by ADJUDICATE** (11): `adjudicators/clef.py:_unknown_fit_candidates`, `adjudicators/clef.py:adjudicate_clef`, `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_keysig_marker_glyph_refused`, `adjudicators/header.py:_marker_ink`, `adjudicators/header.py:_part_checked`, `adjudicators/header.py:_staff_reading`, `adjudicators/header.py:_system_checked` +3 more
 - **read by EVALUATE** (3): `consequences.py:_cause_for_key`, `consequences.py:_key_changes_of`, `rule respell_accidental`
 - **read by INFER** (4): `infer rule fill_part_key`, `inferences.py:_key_witnesses`, `inferences.py:_own_key_kept`, `inferences.py:part_key_census`
-- **read by EXPORT** (3): `export.py:_key_changes_by_bar`, `export.py:_place_notes`, `export.py:build`
+- **read by EXPORT** (4): `export.py:_key_changes_by_bar`, `export.py:_place_notes`, `export.py:build`, `export.py:key_filled`
 - **written** (declared): `<key>` (and, with OMR_KEY_CHANGE_MIDLINE, again at a bar where a key printed inside the line changes it; red `key?` after one it could not read); the sounding `<alter>` of every note follows it.
 - **flags on its readers' paths** (as the code resolves them today): `page_pass.ledger_enabled()=ON`
 - **open gaps**: none derived
@@ -1299,7 +1299,7 @@ Which edition and movement this is; scanned or engraved.
 - `key_signature` collapsed by: INFER `fill_part_key`
 - `key_signature` read by EVALUATE: `consequences.py:_cause_for_key`, `rule respell_accidental`
 - `key_signature` read by INFER: `infer rule fill_part_key`, `inferences.py:_key_witnesses`, `inferences.py:_own_key_kept`, `inferences.py:part_key_census`
-- `key_signature` read by EXPORT: `export.py:_place_notes`, `export.py:build`
+- `key_signature` read by EXPORT: `export.py:_place_notes`, `export.py:build`, `export.py:key_filled`
 - `key_signature` belongs to: `--mark key`
 
 ### `keysig_clef_fit` (Q.KEYSIG_CLEF_FIT) -- LIVE
