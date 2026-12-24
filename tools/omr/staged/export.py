@@ -2311,7 +2311,9 @@ def _stands_on_that_staffs_lines_by_its_ink(rec: "Record", box_sub: str, owner: 
     """ROADMAP 2.636: True when the same printed head (`Q.PAGE_MARK`: boxes joined by the ink they share) was also boxed in `owner`'s own bar
     and that box's place was read FROM ITS INK on `owner`'s lines, measured at the head's own x (2.593 `head_place_from_ink`, filed on
     `Q.NOTEHEAD_STAFF_POSITION_INK`): one step, or every step the ink allows, on those lines or in the space just outside them. The box only
-    says where to look; no box centre is read."""
+    says where to look; no box centre is read. With 2.593's switch off (`head_place_ink.enabled`) no reader takes a place from ink, nor this."""
+    if not _hpi_words.enabled():
+        return False
     rows = rec.obs(Q.PAGE_MARK, box_sub)
     members = list(((rows[-1].get("detail") or {}).get("members") or ())) if rows else []
     lo, hi = _ON_ITS_STAFFS_LINES
