@@ -10893,7 +10893,7 @@ def _size_rest_alone_in_its_voice_core(rec: Record, run: StaffRun, cell_index: i
     ROADMAP 2.439 (`OMR_VOICES_PLACED_BY_X`): a one-line bar this leaves as one line is offered to `_x_placed_streams` (a rest standing over
     a note is the other player's), which returns the bar already placed in time or nothing."""
     if streams is None and voices_placed_by_x_enabled():
-        ev2, st2 = (_own_voice_from_written_events(rec, events, judged, counters, divisions) if _whole_rest_own_staff_on()
+        ev2, st2 = (_own_voice_from_written_events(rec, events, judged, counters, divisions, run=run) if _whole_rest_own_staff_on()
                     else (events, None))
         if st2 is None:
             placed = _x_placed_streams(rec, run, cell_index, events, judged, counters, divisions)
@@ -10903,7 +10903,7 @@ def _size_rest_alone_in_its_voice_core(rec: Record, run: StaffRun, cell_index: i
     if not _whole_rest_own_staff_on():
         return events, streams
     if streams is None:
-        return _own_voice_from_written_events(rec, events, judged, counters, divisions)
+        return _own_voice_from_written_events(rec, events, judged, counters, divisions, run=run)
     v = rec.verdict(Q.VOICES, R_cell_key(run, cell_index))
     named = {int(g) for g in (((v or {}).get("value") or {}).get("rest_own_voice") or ())}
     if not named or (v or {}).get("outcome") != "decided":
@@ -10925,7 +10925,22 @@ def _size_rest_alone_in_its_voice_core(rec: Record, run: StaffRun, cell_index: i
 
 
 def _own_voice_from_written_events(rec: Record, events: List[Dict[str, Any]],
-                                   judged: Optional[Dict[str, Any]], counters, divisions: int):
+                                   judged: Optional[Dict[str, Any]], counters, divisions: int, run: Any = None):
+    """ROADMAP 2.257 r2 (`_own_voice_2257`), then ROADMAP 2.627 (`OMR_RESTING_PLAYERS_WHOLE_BAR`, default ON since 2026-12-23): where 2.257 gives the rest no voice of
+    its own, `_resting_players_whole_bar` reads the bar by the rule a whole rest is the bar. Flag switched off (0): exactly `_own_voice_2257`."""
+    ev2, st2 = _own_voice_2257(rec, events, judged, counters, divisions)
+    if st2 is None and _rs_flag_on():
+        return _resting_players_whole_bar(rec, events, judged, counters, divisions, run)
+    return ev2, st2
+
+
+def _rs_flag_on() -> bool:
+    from .adjudicators.rhythm import resting_players_whole_bar_enabled
+    return resting_players_whole_bar_enabled()
+
+
+def _own_voice_2257(rec: Record, events: List[Dict[str, Any]],
+                    judged: Optional[Dict[str, Any]], counters, divisions: int):
     """ROADMAP 2.257 r2, the bars `Q.VOICES` could not carve out because EVALUATE adds events after it is decided (a reinstated
     or unboxed rest is in the file and not in `Q.EVENT`): the same evidence on the events EXPORT really writes. ONE whole
     rest whose duration was read only by the hang test (`rest_hangs_from_own_line`: below the default whole-rest band, i.e.
@@ -10964,6 +10979,99 @@ def _own_voice_from_written_events(rec: Record, events: List[Dict[str, Any]],
     counters["measure_rests_sized_alone_in_their_voice"] += 1
     counters["own_voice_rest_bars_from_exporter_sum"] += 1
     return [sized[0] if e is rest else e for e in events], [others, [sized[0]]]
+
+
+def _rest_block_strokes(rec: Record, ev: Dict[str, Any]) -> Set[int]:
+    """ROADMAP 2.627: the page strokes (the page stroke map's ordinals) a written whole rest was read from -- the ink, never its box. A detector
+    box's rest: the strokes its own box holds (`Q.GLYPH_STROKES` `page_ink`); the 2.600 search's rest: the one stroke it read
+    (`Q.EMPTY_BAR_WHOLE_REST` detail `page_stroke`). Empty = not known."""
+    det = ev.get("rest") or {}
+    g = det.get("glyph")
+    if not g:
+        return set()
+    if det.get("other_players_whole_rest"):
+        v = rec.verdict(Q.EMPTY_BAR_WHOLE_REST, g) or {}
+        o = (v.get("detail") or {}).get("page_stroke")
+        return {int(o)} if isinstance(o, (int, float)) else set()
+    rows = rec.obs(Q.GLYPH_STROKES, g)
+    out: Set[int] = set()
+    for p in ((rows[-1].get("detail") or {}).get("page_ink") or ()) if rows else ():
+        if isinstance(p, (list, tuple)) and len(p) >= 2 and int(p[0]) >= 0:
+            out.add(int(p[0]))
+    return out
+
+
+def _resting_players_whole_bar(rec: Record, events: List[Dict[str, Any]], judged: Optional[Dict[str, Any]], counters, divisions: int,
+                               run: Any = None):
+    """ROADMAP 2.627 (`OMR_RESTING_PLAYERS_WHOLE_BAR`, default ON since 2026-12-23). STAGED EXPORT. THE RESTING PLAYER'S WHOLE REST IS THAT PLAYER'S WHOLE BAR.
+
+    Sean: *"A whole rest means the BAR whatever the meter"* (page-facts §1); 2026-12-15 *"If it's below a line, then it's a whole."*; 2026-12-18 on
+    the Oboe bar 167 block hanging under a line beneath the notes, *"Yes whole rest."*; 2026-11-17 (page-facts §1, his confirmed wording) two
+    whole-rest readings in one bar are one printed rest seen twice. THE RULE in a musician's words: a whole rest hanging below a line, in a bar
+    where the other player plays, is the resting player's whole bar -- written from beat 1, in its own voice, sized to the meter in force.
+
+    Where each value comes from: whole against half from the rest's INK (2.531's line and side, the decided `Q.DURATION` reason
+    `rest_hangs_from_own_line`; or 2.270 / 2.600's ink readers, `whole_rest_from_ink`); its beat and its length from the RULE (a whole rest is the
+    bar: beat 1, the `<time>` the file has in force, `_lone_whole_rest_is_the_bar`), never from its box's x; one block seen twice by the INK both
+    readings were read from (`_rest_block_strokes`), never by their boxes.
+
+    What 2.257's `_own_voice_2257` asked beside this and why it is not asked here (OURS): (1) the other events fill the meter alone -- the bar
+    sum was the witness that the rest is not part of the notes' rhythm; here the ink says whole and a whole rest is the bar, and the notes' line
+    is still judged on its own by `_bar_holds_out` (a line that does not add up is held out, never padded); (2) a chord among the others -- kept:
+    the other player must play (at least one note); (3) no chord's stem down -- one line of notes on a shared staff is stemmed by its pitch
+    (the Litolff flutes, stems down), so the direction says nothing about the players; what it guarded, notes that are already two voices, is
+    kept as a never (stems both ways).
+
+    NEVER: a rest the ink did not read as a whole (a half rest sitting on a line, an abstained or narrowed rest); a bar with no note (a bar of
+    rests is not two players); notes stemmed both ways (the notes are two players already: not this rule's third line); a one-player staff
+    (timpani, harp, piano: Sean 2026-11-19); two different blocks (not this rule's to choose); a second rest for one printed block -- where the
+    2.600 search read the very ink a box's rest was read from, the search's reading is dropped and counted. Returns `(events, streams)`;
+    `(events, None)` = nothing changes."""
+    want_q = _bar_quarters(judged)
+    if want_q is None or len(events) < 2:
+        return events, None
+    cands = []
+    for e in events:
+        det = e.get("rest") or {}
+        if (e.get("kind") != "rest" or det.get("class") != "restWhole" or det.get("measure_rest")
+                or int(e.get("dots") or 0) or int(det.get("dots") or 0) or not det.get("glyph")):
+            continue
+        d = rec.verdict(Q.DURATION, det["glyph"])
+        if (d and d.get("outcome") == "decided" and d.get("reason") == "rest_hangs_from_own_line") or det.get("whole_rest_from_ink"):
+            cands.append(e)
+    if not cands:
+        return events, None
+    if run is not None and run_unison_family(run) == FAMILY_ONE_PLAYER:
+        counters["resting_players_whole_bar_refused_one_player_staff"] += 1
+        return events, None
+    if len(cands) > 1:
+        found = [e for e in cands if (e.get("rest") or {}).get("other_players_whole_rest")]
+        boxed = [e for e in cands if not (e.get("rest") or {}).get("other_players_whole_rest")]
+        inks = [_rest_block_strokes(rec, e) for e in boxed]
+        if len(boxed) != 1 or not found or not inks[0] or not all(_rest_block_strokes(rec, e) & inks[0] for e in found):
+            counters["resting_players_whole_bar_refused_two_blocks"] += 1
+            return events, None
+        drop = {id(e) for e in found}           # one printed block seen twice: the box's reading speaks for it (Sean 2026-11-17)
+        kept = [e for e in events if id(e) not in drop]
+    else:
+        found, kept = [], events
+    rest = (boxed if found else cands)[0]
+    others = [e for e in kept if e is not rest]
+    if not any(e.get("kind") == "chord" for e in others):
+        return events, None
+    dirs = {e.get("stem_direction") for e in others if e.get("kind") == "chord"}
+    if "up" in dirs and "down" in dirs:
+        counters["resting_players_whole_bar_refused_notes_two_voices"] += 1
+        return events, None
+    sized = _lone_whole_rest_is_the_bar([rest], judged)
+    if sized is None:
+        return events, None
+    if found:
+        counters["resting_players_whole_bar_one_block_seen_twice"] += 1
+        counters["other_players_whole_rests_not_given_a_voice"] += len(found)
+    counters["measure_rests_sized_alone_in_their_voice"] += 1
+    counters["resting_players_whole_bars"] += 1
+    return [sized[0] if e is rest else e for e in kept], [others, [sized[0]]]
 
 
 WHOLE_REST_OWN_STAFF_ENV = "OMR_WHOLE_REST_OWN_STAFF"      # == rhythm.WHOLE_REST_OWN_STAFF_ENV
