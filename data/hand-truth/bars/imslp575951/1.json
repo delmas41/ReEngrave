@@ -1740,7 +1740,7 @@
      ]
     }
    },
-   "events": "r/8 A3+C#4/8 A3+C#4/8 E4+A4/8",
+   "events": "r/8 A3+C#4/8 C#4+E4/8 E4+A4/8",
    "marks": "p@0.5 cresc.@0.5",
    "note": null,
    "kinds_complete": [
@@ -1756,9 +1756,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
-    "sheets": "02d79000c",
+    "sheets": "full-size strip 2026-12-23 + full-size print page 3 at 600 dpi (Sean 2026-12-24 by voice)",
     "n": 17,
-    "said": "17 should have a P under the first note and then a CRESC crescendo after that. It looks like the first two notes that you filled in are a third too high. So they should be on the second ledger line below the staff and the first ledger line below the staff. And the sharp should be on the first ledger line note, the C there. And then the following one that looks right, actually."
+    "said": "In the clarinets on page 18, there's an 8th note rest, and then an 8th note with an A and a C sharp, followed by a C sharp and an E on the next 8th note. That is what the box is around. The E in that second 8th note. After the A and C sharp."
    }
   },
   {

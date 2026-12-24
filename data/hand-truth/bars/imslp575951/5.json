@@ -6942,9 +6942,9 @@
      ]
     }
    },
-   "events": "A5+C6+Eb6/2",
+   "events": "A5+Eb6/2",
    "marks": "",
-   "note": "the tied chord's E follows 112: E-flat (changed after his 'good', to stay the note tied from 168)",
+   "note": "tied in from 168's A natural + E flat; no sign printed (the tie carries it)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -6958,9 +6958,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
-    "sheets": "batch-03 2dd7326dc",
+    "sheets": "full-size strip 2026-12-23 + full-size print page 3 at 600 dpi (Sean 2026-12-24 by voice)",
     "n": 113,
-    "said": "113 good"
+    "said": "Flute 169. Is a large box around two heads. One is an A natural and the other is an E flat. E flat is on top."
    }
   },
   {

@@ -1769,9 +1769,9 @@
      997.0
     ]
    },
-   "events": "Cb3~+Cb4/2",
-   "marks": "slur-start@0",
-   "note": null,
+   "events": "Cb3+Cb4/2~",
+   "marks": "",
+   "note": "both arcs into bar 89 join two C's: ties, the upper one too (the print, full-size p3)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -1785,9 +1785,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
-    "sheets": "2593 tile out/print/2593-r13/litolff4_bassoon_88_89_for_sean.png (origin/lane-2.593)",
+    "sheets": "full-size strip 2026-12-23 + full-size print page 3 at 600 dpi (Sean 2026-12-24 by voice)",
     "n": 42,
-    "said": "Seen on the same tile as tile 43 (Sean: \"Cb\" for bar 89 lower note); bar 88 itself was answered \"41-43 good\" (batch-02 f8b64ba6d)"
+    "said": "Bassoon bar 89 is some kind of C but it has a tie so I don't know what is carrying over."
    }
   },
   {
@@ -1804,9 +1804,9 @@
      1003.0
     ]
    },
-   "events": "Cb3+C4/2",
-   "marks": "slur-stop@0",
-   "note": "the lower C flat is his 2.593 answer (12-18); the upper note is C",
+   "events": "Cb3+Cb4/2",
+   "marks": "",
+   "note": "both notes tied in from bar 88's C-flats; no sign printed",
    "kinds_complete": [
     "notes",
     "rests",
@@ -1820,9 +1820,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
-    "sheets": "full-size strip 2026-12-23 (manager sheet out/print/questions-1223/print_differs_from_answers.png; DECISIONS main dc553d764)",
+    "sheets": "full-size strip 2026-12-23 + full-size print page 3 at 600 dpi (Sean 2026-12-24 by voice)",
     "n": 43,
-    "said": "There is a sheet with 9 tiles and then one with 4 all of the answers look different than what it says I said. Oboes bar 32 F bassoon bar 89 C oboe 249 G flute 168 is a box around 2 notes A Nat and Eb."
+    "said": "Bassoon bar 89 is some kind of C but it has a tie so I don't know what is carrying over."
    }
   },
   {
@@ -1839,9 +1839,9 @@
      1003.0
     ]
    },
-   "events": "Cn3~+Dn4/2",
-   "marks": "slur-start@0",
-   "note": "the print has a natural before both notes (courtesy, after bar 88's flats); the top note's arc goes to bar 91's C4: a slur, the low C tied",
+   "events": "Cn3+Cn4/2~",
+   "marks": "",
+   "note": "naturals before both notes (his 12-15 answer); both arcs to bar 91 join C to C: ties",
    "kinds_complete": [
     "notes",
     "rests",
@@ -1855,9 +1855,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
-    "sheets": "batch-02 f8b64ba6d",
+    "sheets": "full-size strip 2026-12-23 + full-size print page 3 at 600 dpi (Sean 2026-12-24 by voice)",
     "n": 44,
-    "said": "44 has naturals in front of both notes (unnecessary)"
+    "said": "90 is a C with a natural sign."
    }
   },
   {
@@ -1875,8 +1875,8 @@
     ]
    },
    "events": "C3+C4/2~",
-   "marks": "slur-stop@0",
-   "note": "slur from bar 90's D4 into the top C4",
+   "marks": "",
+   "note": "both notes tied in from bar 90 (the arc into the top note is a tie: C to C)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -1890,9 +1890,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
-    "sheets": "batch-02 f8b64ba6d",
+    "sheets": "full-size strip 2026-12-23 + full-size print page 3 at 600 dpi (Sean 2026-12-24 by voice)",
     "n": 45,
-    "said": "45 missing arc into top note from previous bar."
+    "said": "90 is a C with a natural sign."
    }
   },
   {
