@@ -1,0 +1,30 @@
+{
+ "off": 7,
+ "on": 5,
+ "differ": [
+  {
+   "page": 4,
+   "stem": 1699,
+   "area": [
+    2676.0,
+    5547.0,
+    2743.0,
+    5606.0
+   ],
+   "how": "stem_slash",
+   "which": "OFF only"
+  },
+  {
+   "page": 8,
+   "stem": 1271,
+   "area": [
+    2425.0,
+    6378.0,
+    2474.0,
+    6417.0
+   ],
+   "how": "stem_slash",
+   "which": "OFF only"
+  }
+ ]
+}
