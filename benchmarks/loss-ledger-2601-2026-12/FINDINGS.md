@@ -3898,3 +3898,62 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   `INK_READERS`).
 - NOT VERIFIED: the Litolff truth is carried; whole-movement reach (at most 24 | 72 by Probe CA) not measured; bar numbers
   from Probe CA's judged list; `check` not compared with main.
+
+## 2.639, THE AUDIT: all ink accounted for and all ink claimed -- what is seen and dropped, and what is never claimed (2026-12-24 13:30-14:55; Opus, read-only, with its own read-only sub-agents sweeping the code; STAGED; the four saved records re-adjudicated on main 5813f7a51, every switch unset; counts on the 7 + 2 truth pages only; "lost here" = a lost item of his truth in the same page, system, staff and bar -- CO-LOCATION, not proof of cause, except the 9 Brahms accents which were traced; the manager checked the code citations for `file_accidental_position` (returns False, files nothing), `gather_glyph_families` (a chain with no else), `unread_mark` (abstains `no_ink_component_rows`) and `loss_ledger.py:1174` ("no detector class" printed whenever no family row exists), and nothing else; files `audit-2639/` in the manager's scratchpad: `arms/*.audit.json`, `rows_*.json`, `post.py`, `post_report.json`, `halfb.py`, `hb_*.json`, `looks/sheet_0..7.png`): THE PIPELINE NOTICES DROPPED INK ONLY THROUGH COUNTERS -- A REFUSAL OR ABSTENTION GOES INTO A TALLY AND THE EXPORT BALANCE CHECKS THAT THE COUNT ADDS UP, NEVER THAT SOMETHING WAS WRITTEN AT THE MARK'S SPOT. AND SEVERAL KINDS OF MARK NEVER CLAIM THEIR OWN INK, SO "UNCLAIMED INK" IS MOSTLY INK NOBODY IS ASSIGNED TO READ
+- PROCESS LESSON (the audit's): a count that balances is not proof the ink was accounted for. The balance has to be "written,
+  or marked at its spot", checked per mark.
+- HALF A, SEEN AND DROPPED, by shared mechanism (fires Litolff | Brahms; in brackets lost-here):
+  (A) THE READER BUILT TO MARK UNBOXED INK NEVER RUNS: `unread_mark` abstains `no_ink_component_rows` (the Q.INK component
+  rows are OFF by default) 2314 | 482 (295 | 100); `possibly_unread_mark` bars = 0 on all four records.
+  (B) REFUSED HEADS AND RESTS, decided in ADJUDICATE, never marked by EXPORT (`_NOT_A_GAP_REASONS` export.py:11370,
+  `_dropped_head_may_be_a_note` :11550): refused as claimed, duplicate, clipped fragment, cut piece 211 | 421 (43 | 34);
+  other not-a-notehead reasons, marked only if the bar fails 344 | 51 (30 | 4); rests -- a refused rest is never given a spot
+  76 | 222 (4 | 12); `mark_group_duplicate` 120 | 5 (18 | 2). `owned_by_another_staff` 592 | 208 is mostly a true twin
+  (`a_written_note_on_its_ink`): correct, not a loss.
+  (C) AN OWNER ABSTAINS LOOKING ONLY AT ITS OWN STAFF, counted in a `*_not_written` tally, no mark: `articulation_owner`
+  `no_notehead` 0 | 12 -- TRACED: THE 9 HIDDEN BRAHMS ACCENTS ARE THIS SITE (Cello and Contrabass 59-62: the accent boxes are
+  filed to the staff above and the owner finds no head there; the notes are right; the ledger's "no detector class for an
+  accent" was WRONG); `accidental_owner` one_ink_absorbed 113 | 122 (20 | 7), no_candidate 163 | 22 (19 | 4),
+  owned_by_another_staff 106 | 51 (14 | 3), refused_not_an_accidental 15 | 5, ambiguous_height 7 | 0;
+  `half_note_head_place` reader_silent 660, accidental_beside_it_unbound 177 (Litolff only); fermatas not written 23 | 0
+  (`glyph_owner` moved the box after `fermata_owner` had decided); articulations `ledger_between_staff_and_note` 16 | 4;
+  hairpins anchor-note-not-written 1 | 4, tip unbound 0 | 4, inside a word 1 | 2; ornament no notehead 5 | 2; `dot_role`
+  abstained 61 | 42; `dynamic` unspellable 9 | 6 (every one beside a loss).
+  (D) GATHER FILES NOTHING AT ALL: `file_accidental_position` gather.py:3366 returns False 36 | 10 (17 | 1) -- lane 2.638's
+  site; `gather_glyph_families` gather.py:5306 has no else -- boxes with no family row: arpeggiato 53 | 105 (what these boxes
+  really are is NOT known), fingering 1 | 9, repeat dot 4 | 2, ottava 0 | 2, caesura 0 | 1, and ACCIDENTAL boxes with no
+  family row: natural 10, sharp 7, flat 3, double sharp 12 | 4 -- counted nowhere; `gather_cell_ink_pieces`
+  gather.py:9625-9645 drops pieces by area, width or band with no count; two page readers' returns are discarded
+  (gather.py:20031, :19706) -- read in code only.
+  (E) CENSUSES DISCARDED: adjudicate.py:1370-1402 throws away `reconcile_group_owners` / `reconcile_unjoined_dots` returns;
+  `_place_arcs` export.py:4474 `old_box_path_retired` 440 | 217, a counter only; `_place_directions` :7171 a non-list dynamic
+  -> continue; `placed_but_not_rendered` comes out NEGATIVE on all four records -- THE DIRECTION BALANCE IS BROKEN.
+  (F) NO WRITER AT ALL (from the sub-agents' read, not counted): grace notes, rehearsal letters, a2 / 1. / solo, breath
+  marks, LilyPond tremolo.
+  Probe CD's 32 "EXPORT: decided, not written" rows re-sorted: most are misreads or one owner overruling another; only 3
+  are true export drops (hairpins bound page-wide and never written: Brahms Flute 12, Cello 8; Litolff Horn 62).
+- HALF B, NEVER CLAIMED. Who claims its own ink today: noteheads yes; rests yes; accidentals yes; ties and slurs yes;
+  hairpins yes; clef, key, meter, header ink; dynamics and words a box or rectangle; augmentation dots, articulations,
+  fermatas, trills box only; stems, beams, flags only as leftovers at the ADJUDICATE settle (page stems and beams exist,
+  OFF); tremolo slashes a box filed as ink; barlines a box of staff height only -- THE CONNECTORS BETWEEN STAVES ARE CLAIMED
+  BY NOBODY; rehearsal letters no; repeat dots no. Unclaimed ink (the audit's own partition and staff-line mask, not
+  `claim_readout`): Litolff 13.4% of non-staff ink on 7 pages, Brahms 8.6% on 2; ABOUT 79% | 58% OF IT IS AT A BARLINE'S X
+  (the connectors); the rest mostly stem, beam and flag pieces and their junctions. In 80 page looks the real symbols with no
+  claim and no box were few: 2 whole or half rests on a line, about 7 dots, a rehearsal "A", a repeat dot, a ledger line, a
+  meter digit piece, a beam. THIS EXPLAINS PROBE CD's 545 REDDENED CLEAN BARS: the "unexplained" in-staff ink is stems, beams
+  and flags, which claim only after that check looks.
+- FOUR STRUCTURAL CHANGES (none dry-run; costs NOT COUNTED): (1) ONE EXPORT RULE, "WRITTEN, OR A RED WORD AT ITS SPOT", driven
+  from the counters that already exist and the existing spot writers (`_dropped_head_spot_xml`, `_red_words_markup`,
+  `_attach_dropped_head_spots`): closes C, E and the boxed part of D -- fermatas 23 | 0, articulations about 16 | 18 (the 9
+  Brahms accents), hairpins 2 | 11, ornaments 5 | 2, dots about 61 | 42, accidentals with no row about 68 | 14, repeat dot,
+  fingering, caesura, ottava. (2) feed `unread_mark` from the page claim map's leftovers instead of the OFF component rows
+  (closes A). (3) the unclaimed kinds claim their own ink: barline connectors, stems, beams and flags at GATHER, dots,
+  articulations and fermatas by ink (2.378-scale). (4) owners ask the neighbouring staff by ink before abstaining (the 9
+  accents come out PLAIN rather than red). Plus: every GATHER early return files a reason row (2.638 is the first).
+- WHAT MUST NOT BE MARKED, and how the record knows: a box whose ink a WRITTEN mark already holds (twins, duplicates, key
+  slots, meter digits). The guard is "its claimant was WRITTEN", not "it was claimed": a head claimed inside a whole rest
+  that was never written is itself a loss.
+- DISCLOSED by the audit: it used `pkill -f` once on its own waiting script (the pattern matched only that script).
+- NOT VERIFIED: "lost here" is co-location only; Half B is the audit's own pixel partition; the GATHER filters and discarded
+  returns were read, not counted; the arpeggiato boxes are unidentified; the sub-agents' sites not named above and the
+  no-writer list were not checked by the audit agent; no dry run of any change; the carried Litolff truth.
