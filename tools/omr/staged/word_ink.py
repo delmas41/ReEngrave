@@ -678,6 +678,168 @@ def letter_parts(ink: np.ndarray, area: Sequence[float], sp: float, canvas: Opti
     return out, stem
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.626 round 2 (switch `OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING`, built OFF; the predicate is
+# `adjudicators.notehead_precision.hollow_head_on_a_dynamic_enabled`): A NOTEHEAD THAT TOUCHES A DYNAMIC KEEPS ITS OWN INK -- the dynamic's
+# word claim gives it back.
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# STAGED, GATHER. THE CAUSE (lane 2.626 round 1, loss-ledger FINDINGS): `letter_parts` keeps every short row of ink inside the dynamic's box as
+# the letter's, so where a head's ink runs into an `f` or `ff` the head's own oval or ring is filed in the claim's `letter_ink_runs`, and the
+# ADJUDICATE ink owner then refuses the head as the word's (full-size Litolff p3 Viola bar 94, `claimed_by:page_claim`; p8 Violin bar 268,
+# `claimed_by:word`). Round 1 gave the hollow head back at ADJUDICATE; these two never reached it.
+#
+# THE RULE. Sean 2026-12-02 (`docs/DECISIONS.md`, words touching notes): *"My gut is that it should go to whichever symbol would be harder to
+# read without the ink. Since words are pretty easy to read, I think they should give up the ink?"*, and "Yes" to ours: where a dynamic's ink
+# runs into a notehead the touching ink is the NOTE's. OURS (the wording): a head's own ink -- for a hollow head the ring closed round paper,
+# for a black head the filled oval -- is the note's, and the letters give it up. NEVER ink with neither (a letter's tail or hook boxed as a
+# head: no closed hole, no filled oval); NEVER a box holding the bulk of a letter's ink (a `p`'s bowl: 0.4 of the letters' ink, the cut
+# `notehead_precision.DYNAMIC_LETTER_BODY_SHARE`); a worn open ring has no closed hole and stays as today; no page size = cannot tell = today.
+#
+# WHERE EACH VALUE IS READ FROM. The head's kind: the detector's class (the box says what to look for). The SEED: INK -- the largest white
+# piece the head's ink closes (it may not reach past the box by more than a pixel), or the ink where a disc this page's head would hold fits
+# (`HEAD_OVAL_CORE_OF_PAGE_HEAD` of the page's own black-head height as a radius; an `f`'s stroke is thinner). The head's own ink: the seed
+# grown one pixel at a time through ink until it is as wide or as tall as THIS page's own head of that kind (`Q.PAGE_SIZE`, ROADMAP 2.616) --
+# the size from the page's own measured heads, never a number tuned on one publisher; the box only says where to look.
+# BOTH SIDES (lane 2.626 r2 dry run, every READ dynamic claim on his truth pages, full-size Litolff pp 1-3, 5, 7-9, Brahms pp 1, 4): the closed
+# holes of the given-back hollow heads hold 0.09-0.18 of the page's head; every letter piece boxed as a head 0.000. The widest disc in the black
+# heads given back has radius 0.55-0.61 sp against a seed of 0.52 (Litolff) / 0.48 (Brahms); the black letter pieces 0.26-0.39. ⚠️ BOTH ARE
+# CUTS SET ON OUR TWO PUBLISHERS' PAGES: they may only NARROW (give back less) until a third publisher confirms them.
+
+#: a hollow head's closed hole: at least this share of THIS page's own head of its kind (width x height medians) -- the same floor as ADJUDICATE's
+#: `notehead_precision.HOLLOW_RING_HOLE_OF_PAGE_HEAD` (a test holds them equal)
+HEAD_RING_HOLE_OF_PAGE_HEAD = 0.05
+#: a black head's filled oval: a disc of radius this share of THIS page's own black-head height fits in its ink (an `f`'s stroke: at most 0.42 sp)
+HEAD_OVAL_CORE_OF_PAGE_HEAD = 0.40
+#: never a box holding this share of the letters' ink (`notehead_precision.DYNAMIC_LETTER_BODY_SHARE`; a test holds them equal)
+HEAD_HOLDS_LETTERS_BODY_SHARE = 0.4
+#: a head's own ink lies in its own box: never ink of which less than this share stands inside the box (the p's bowl of Sean's 2026-10-09 tile 10,
+#: "Not a note - dynamic p": the disc fits in the p's stem-and-bowl join and grows out along the stroke, 0.23 inside the box; the heads given back
+#: on his truth pages 0.47-1.00)
+HEAD_OWN_INK_IN_ITS_BOX_MIN = 0.4
+
+
+def head_own_ink(ink: np.ndarray, box: Sequence[float], kind: Optional[str], sp: float, page_head: Optional[Sequence[float]],
+                 letters: Optional[np.ndarray] = None) -> Tuple[Optional[np.ndarray], Dict[str, Any]]:
+    """ROADMAP 2.626 r2. PURE. The head's OWN ink, as a page-shaped bool mask: its ring closed round paper (`kind` half / whole) or its filled
+    oval (`kind` black), grown from that seed through ink to this page's own head size (`page_head` = (width_sp, height_sp) of that kind on this
+    page). `ink` bool page (True = ink); `box` the head box (page px), only where to look; `sp` page px per staff space; `letters` the dynamic's
+    letter ink, for the never. `(mask, info)`; mask None where the head has no ink of its own of that shape (a letter's tail or hook), where its
+    box holds the bulk of the letters' ink, or where it cannot tell (no page size) -- info says why (`why`) and how close it came."""
+    from scipy import ndimage
+    info: Dict[str, Any] = {}
+    if kind not in ("black", "half", "whole") or not page_head or not page_head[0] or not page_head[1] or not sp or sp <= 0:
+        info["why"] = "cannot_tell"
+        return None, info
+    H, W = ink.shape
+    hw, hh = float(page_head[0]) * float(sp), float(page_head[1]) * float(sp)
+    x0, y0, x1, y1 = (float(v) for v in box)
+    g = int(round(0.5 * hh)) + 2
+    wx0, wy0 = max(0, int(np.floor(x0)) - g), max(0, int(np.floor(y0)) - g)
+    wx1, wy1 = min(W, int(np.ceil(x1)) + g), min(H, int(np.ceil(y1)) + g)
+    win = np.asarray(ink[wy0:wy1, wx0:wx1], dtype=bool)
+    if win.size == 0 or not win.any():
+        info["why"] = "no_ink"
+        return None, info
+    bx0, by0, bx1, by1 = int(np.floor(x0)) - wx0, int(np.floor(y0)) - wy0, int(np.ceil(x1)) - wx0, int(np.ceil(y1)) - wy0
+    if kind in ("half", "whole"):
+        holes = ndimage.binary_fill_holes(win) & ~win
+        lab, _n = ndimage.label(holes)
+        best, area = 0, 0
+        for k, sl in enumerate(ndimage.find_objects(lab), start=1):
+            if sl is None:
+                continue
+            ys, xs = sl
+            if xs.start >= bx0 - 1 and xs.stop <= bx1 + 1 and ys.start >= by0 - 1 and ys.stop <= by1 + 1:
+                a = int((lab[sl] == k).sum())
+                if a > area:
+                    best, area = k, a
+        of_head = area / (hw * hh)
+        info.update(hole_px=area, hole_of_page_head=round(of_head, 3), floor=HEAD_RING_HOLE_OF_PAGE_HEAD,
+                    margin=round(of_head - HEAD_RING_HOLE_OF_PAGE_HEAD, 3))
+        if not best or of_head < HEAD_RING_HOLE_OF_PAGE_HEAD:
+            info["why"] = "no_closed_ring"
+            return None, info
+        seed = lab == best
+    else:
+        dt = ndimage.distance_transform_edt(win)
+        r = HEAD_OVAL_CORE_OF_PAGE_HEAD * hh
+        inside = dt[max(0, by0):max(0, by1), max(0, bx0):max(0, bx1)]
+        widest = float(inside.max()) if inside.size else 0.0
+        info.update(widest_radius_sp=round(widest / float(sp), 3), core_radius_sp=round(r / float(sp), 3), margin=round((widest - r) / float(sp), 3))
+        core = dt >= r
+        core[:max(0, by0), :] = False
+        core[max(0, by1):, :] = False
+        core[:, :max(0, bx0)] = False
+        core[:, max(0, bx1):] = False
+        if not core.any():
+            info["why"] = "no_filled_oval"
+            return None, info
+        lab, n = ndimage.label(core)
+        if n > 1:
+            sizes = ndimage.sum(core, lab, range(1, n + 1))
+            core = lab == (int(np.argmax(sizes)) + 1)
+        seed = core
+    # the seed grown one pixel ring at a time through ink (and its own hole) until it is as wide or as tall as this page's own head of the kind
+    region = seed.copy()
+    allowed = win | seed
+    st = np.ones((3, 3), dtype=bool)
+    for _ in range(int(hh + hw) + 1):
+        ys, xs = np.nonzero(region)
+        if xs.max() - xs.min() + 1 >= hw or ys.max() - ys.min() + 1 >= hh:
+            break
+        nxt = ndimage.binary_dilation(region, structure=st) & allowed
+        if int(nxt.sum()) == int(region.sum()):
+            break
+        region = nxt
+    out = np.zeros(ink.shape, dtype=bool)
+    out[wy0:wy1, wx0:wx1] = region & win
+    info["own_px"] = int(out[wy0:wy1, wx0:wx1].sum())
+    in_box = int(region[max(0, by0):max(0, by1), max(0, bx0):max(0, bx1)].__and__(win[max(0, by0):max(0, by1), max(0, bx0):max(0, bx1)]).sum())
+    info["in_its_box"] = round(in_box / max(1, info["own_px"]), 3)
+    if info["in_its_box"] < HEAD_OWN_INK_IN_ITS_BOX_MIN:
+        info["why"] = "beside_its_box"
+        return None, info
+    if letters is not None:
+        lt = int(np.asarray(letters, dtype=bool).sum())
+        took = int((out & np.asarray(letters, dtype=bool)).sum())
+        info.update(letter_px=lt, from_letters_px=took, of_letters=round(took / max(1, lt), 3))
+        if lt and took >= HEAD_HOLDS_LETTERS_BODY_SHARE * lt:
+            info["why"] = "holds_the_letters_body"
+            return None, info
+    info["why"] = "own_ink"
+    return out, info
+
+
+def heads_given_back(ink: np.ndarray, letters: np.ndarray, boxes: Sequence[Tuple[Sequence[float], str]], sp: float,
+                     page_head_of: Any) -> Tuple[np.ndarray, List[Dict[str, Any]]]:
+    """ROADMAP 2.626 r2. PURE. Of the note-mark `boxes` (`(page box, detector class)`), every notehead box the dynamic's `letters` reach into:
+    its own ink (`head_own_ink`), the mask to hold out of the letters -- the same as `letter_parts(..., not_letters=)`, applied last -- and one
+    entry per head asked (`box`, `class`, `kind`, `given` px, `why` and the measures). `page_head_of(kind)` gives this page's own (width_sp,
+    height_sp) of that kind, or None."""
+    from . import page_sizes as _ps
+    held = np.zeros(letters.shape, dtype=bool)
+    asked: List[Dict[str, Any]] = []
+    if not letters.any():
+        return held, asked
+    H, W = letters.shape
+    for b, name in boxes:
+        if not str(name).startswith("notehead"):
+            continue
+        x0, y0 = max(0, int(round(float(b[0])))), max(0, int(round(float(b[1]))))
+        x1, y1 = min(W, int(round(float(b[2])))), min(H, int(round(float(b[3]))))
+        if x1 <= x0 or y1 <= y0 or not letters[y0:y1, x0:x1].any():
+            continue
+        kind = _ps.kind_of(name)
+        m, info = head_own_ink(ink, b, kind, sp, page_head_of(kind) if kind else None, letters=letters)
+        given = 0
+        if m is not None:
+            given = int((m & letters).sum())
+            held |= m
+        asked.append(dict(box=[round(float(v), 1) for v in b], cls=str(name), kind=kind, given_px=given, **info))
+    return held, asked
+
+
 def spare_marks(mask: np.ndarray, boxes: Sequence[Tuple[Sequence[float], str]], sp: float, stems: Optional[np.ndarray] = None) -> Tuple[np.ndarray, List[List[float]]]:
     """ROADMAP 2.407 r3: the letter ink `mask` less the pieces of it (8-connected, on the letters' OWN ink, after the beams and stems were split off by ink) that are a note mark's -- by INK, the
     box saying only where to look (Sean 2026-11-18): a piece at least half of whose ink lies in a note mark's box (`boxes` = `(page box, detector class)`: a head, flag, rest, accidental, dot or

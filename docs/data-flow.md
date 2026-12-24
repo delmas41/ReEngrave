@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 161 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 400 flag predicates; 33 record calls this map cannot resolve.
+Today: 161 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 403 flag predicates; 33 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -140,7 +140,7 @@ The oval of a note; the line or space it sits on is the pitch.
 - **hands on** (facts): `cell_staff_space`, `event`, `glyph_band_distance`, `glyph_owner`, `half_note_head_place`, `half_note_heads_along_stem`, `head_ink`, `head_line_cut`, `head_oval`, `head_place_second_look`, `head_stem_reach`, `hollow_head_picture_finds`, `mark_group`, `narrow_box_shape`, `notehead_class`, `notehead_ink`, `notehead_is_not_a_notehead`, `notehead_letter_ink`, `notehead_position`, `notehead_recentre`, `notehead_staff_position`, `notehead_staff_position_ink`, `notehead_stem_cross_ink`, `onset_column`, `page_size` (READ-ONLY-INSIDE-GATHER), `second_hollow` (ONLY-BEHIND-AN-OFF-FLAG), `stacked_head_fit`
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`, `glyph_box`, `glyph_conf`
 - **decided by** (ADJUDICATE): `adjudicate_event` -> `event`; `adjudicate_glyph_owner` -> `glyph_owner`; `adjudicate_half_note_head_place` -> `half_note_head_place`; `adjudicate_notehead_is_not_a_notehead` -> `notehead_is_not_a_notehead`; `adjudicate_notehead_position` -> `notehead_position`; `adjudicate_onset_column` -> `onset_column`
-- **read by GATHER** (13): `gather.py:_far_head_not_a_note_evidence`, `gather.py:_gather_keysig_markers`, `gather.py:_ink_box_disagree`, `gather.py:_is_second_only_head`, `gather.py:_notehead_boxes_for_cell`, `gather.py:_observe_ledger_owner_density`, `gather.py:_observe_ledger_rung_ink`, `gather.py:_off_staff_own_ink_page` +5 more
+- **read by GATHER** (14): `gather.py:_far_head_not_a_note_evidence`, `gather.py:_gather_keysig_markers`, `gather.py:_ink_box_disagree`, `gather.py:_is_second_only_head`, `gather.py:_notehead_boxes_for_cell`, `gather.py:_observe_ledger_owner_density`, `gather.py:_observe_ledger_rung_ink`, `gather.py:_off_staff_own_ink_page` +6 more
 - **read by ADJUDICATE** (129): `adjudicators/accidental_twin_ink.py:refusal`, `adjudicators/aug_dot_join.py:dot_is_another_marks_ink`, `adjudicators/aug_dot_join.py:reconcile_unjoined_dots`, `adjudicators/family_precision.py:_candidate_owners`, `adjudicators/family_precision.py:_cell_notehead_boxes`, `adjudicators/family_precision.py:_cell_staff_space`, `adjudicators/family_precision.py:_human_refusal`, `adjudicators/family_precision.py:_ink_owner_gate` +121 more
 - **read by EVALUATE** (12): `consequences.py:_bar_heads_are_clean`, `consequences.py:_contest_group`, `consequences.py:_left_the_bar`, `consequences.py:_narrowed_chords`, `consequences.py:_size_measure_rest_also_reads`, `consequences.py:_stacked_upper_verdict`, `consequences.py:_staff_step`, `consequences.py:apply_printed_accidental` +4 more
 - **read by INFER** (12): `infer rule carry_clef_past_unread_mark`, `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `infer rule collapse_narrowed_by_bar`, `inferences.py:_events_with_x`, `inferences.py:_missed_dot_basis`, `inferences.py:_real_refusal_in_bar`, `inferences.py:_walk` +4 more
@@ -1399,6 +1399,7 @@ Which edition and movement this is; scanned or engraved.
 - `mark_group` read by ADJUDICATE: `adjudicators/ownership.py:_page_binding`, `adjudicators/ownership.py:_page_head_groups`, `adjudicators/ownership.py:reconcile_group_owners`, `adjudicators/rhythm.py:_twin_class_from_ink`, `adjudicators/rhythm.py:adjudicate_duration`, `adjudicators/stem_value.py:_same_page_head`
 - `mark_group` read by EXPORT: `export.py:_arc_follows_guess_index`, `export.py:_fold_has_printed_accidental`, `export.py:_owner_in_mark_group`, `export.py:_place_notes`, `export.py:_settle_folded_pitches`, `export.py:marks_census`, `export_unison.py:written_member`
 - `mark_group` read by tools: `not_dropped.py:same_mark_boxes`
+- `mark_group` read only OFF by default: `adjudicators/ownership.py:_tall_box_ends_to_their_heads`
 - `mark_group` belongs to: `--mark notehead`
 
 ### `mark_shape` (Q.MARK_SHAPE) -- LIVE
@@ -1525,6 +1526,7 @@ Which edition and movement this is; scanned or engraved.
 - `notehead_ink` abstained by (not a producer): `gather.py:gather_notehead_ink`
 - `notehead_ink` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_notehead_is_not_a_notehead`
 - `notehead_ink` read by ADJUDICATE: `adjudicators/notehead_precision.py:_hollow_ink_reading`, `adjudicators/notehead_precision.py:_notehead_ink_net`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `adjudicators/rhythm.py:_beam_keeps_head_black_inputs`, `adjudicators/rhythm.py:_bridged_stem`, `adjudicators/rhythm.py:_head_is_open`, `adjudicators/rhythm.py:_head_reads_hollow_first`, `adjudicators/rhythm.py:_head_reads_hollow_on_bridged_box`, `adjudicators/rhythm.py:_head_reads_hollow_on_located_box`, `adjudicators/rhythm.py:_twin_class_from_ink`, `adjudicators/rhythm.py:adjudicate_duration`
+- `notehead_ink` read only OFF by default: `adjudicators/notehead_precision.py:_hollow_ring_kept`
 - `notehead_ink` belongs to: `--mark notehead`
 
 ### `notehead_is_a_whole_rest` (Q.NOTEHEAD_IS_A_WHOLE_REST) -- LIVE
@@ -1562,6 +1564,7 @@ Which edition and movement this is; scanned or engraved.
 - `notehead_letter_ink` filed by: GATHER `gather.py:gather_notehead_letter_ink`
 - `notehead_letter_ink` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_stroke_owner`
 - `notehead_letter_ink` read by ADJUDICATE: `adjudicators/notehead_precision.py:_on_a_dynamic_letter_refusal`, `adjudicators/rhythm.py:_head_reads_hollow_on_bridged_box`, `adjudicators/rhythm.py:_head_reads_hollow_on_located_box`, `adjudicators/rhythm.py:_own_ink_hollow_guards_hold`, `adjudicators/stroke_owner.py:_letter_vetoes`
+- `notehead_letter_ink` read only OFF by default: `adjudicators/notehead_precision.py:_dynamic_ink_ring_kept`
 - `notehead_letter_ink` belongs to: `--mark notehead`
 
 ### `notehead_position` (Q.NOTEHEAD_POSITION) -- LIVE
@@ -1714,7 +1717,9 @@ Which edition and movement this is; scanned or engraved.
 
 - `page_size` filed by: GATHER `page_sizes.py:gather_page_sizes`, GATHER `page_sizes.py:file_document`
 - `page_size` abstained by (not a producer): `page_sizes.py:file_document`, `page_sizes.py:gather_page_sizes`
-- `page_size` read by GATHER: `gather.py:_off_staff_own_ink_page`, `page_sizes.py:far_hollow_height`, `page_sizes.py:file_document`, `page_sizes.py:size_of`
+- `page_size` declared in `wants` (not a read): `adjudicate_notehead_is_not_a_notehead`
+- `page_size` read by GATHER: `gather.py:_off_staff_own_ink_page`, `gather.py:gather_page_claims._page_head`, `page_sizes.py:far_hollow_height`, `page_sizes.py:file_document`, `page_sizes.py:size_of`
+- `page_size` read only OFF by default: `adjudicators/notehead_precision.py:_hollow_ring_kept`
 - `page_size` belongs to: `--mark notehead`
 
 ### `page_span` (Q.PAGE_SPAN) -- LIVE

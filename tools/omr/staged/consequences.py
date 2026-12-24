@@ -18,6 +18,7 @@ from collections import Counter
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import head_extent as _head_extent
+from . import half_note_heads_along_stem as _hns_undecided
 from . import record as R
 from .evaluate import Consequence, rule
 from .record import Candidate, Kind, Log, Outcome, Q, Scope, Subject, Verdict
@@ -150,6 +151,7 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
         # abstained, or the head was never in its domain, the row stands
         # exactly as before.
         hn_first = None
+        hn_undecided = None
         far = log.verdict(Q.NOTEHEAD_POSITION, row.subject)
         if far is not None and far.outcome == Outcome.DECIDED \
                 and far.value is not None:
@@ -163,6 +165,9 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
                 pos = int(hn.value)
                 pos_basis = hn.id
                 hn_first = pos
+            elif hn is not None and _hns_undecided.undecided_blue_enabled():
+                # ROADMAP 2.626 r3 (`OMR_HALF_NOTE_PLACE_UNDECIDED_IS_BLUE`, built OFF): read along the stem, not decided, ONE place named
+                hn_undecided = (_hns_undecided.undecided_place(hn.outcome, hn.reason, hn.detail), hn)
         in_force = _clef_change_at(log, row.subject, changes, candidates, header)
         if in_force is None and not settled:
             continue                                        # before any change, on a staff whose opening clef is unknown: unread
@@ -185,6 +190,10 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
             sv = _stacked_upper_verdict(log, row, pos_basis, str(kind), (pos_basis, crow.id), first_step=hn_first)
             if sv is not None:
                 out.append(sv)
+                continue
+            gv = _half_note_undecided_verdict(log, row, pos, pos_basis, str(kind), (pos_basis, crow.id), hn_undecided)
+            if gv is not None:
+                out.append(gv)
                 continue
             out.append(_verdict(
                 log, row.subject, Q.PITCH, name,
@@ -227,11 +236,40 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
         if sv is not None:
             out.append(sv)
             continue
+        gv = _half_note_undecided_verdict(log, row, pos, pos_basis, str(clef.value), (pos_basis, clef.id), hn_undecided)
+        if gv is not None:
+            out.append(gv)
+            continue
         out.append(_verdict(
             log, row.subject, Q.PITCH, name,
             decider="restate_pitch", reason="position_and_clef",
             basis=(pos_basis, clef.id)))
     return out
+
+
+def _half_note_undecided_verdict(log: Log, row: Any, pos: int, pos_basis: str, clef_kind: str, basis: Tuple[str, ...],
+                                 hn_undecided: Any) -> Optional[Verdict]:
+    """ROADMAP 2.626 round 3 (`OMR_HALF_NOTE_PLACE_UNDECIDED_IS_BLUE`, built OFF; `half_note_heads_along_stem.undecided_place` holds the rule and
+    its nevers). A half-note head whose place was read along its stem (INK) but not decided -- held back only by an unbound accidental -- and
+    whose box's place (BOX) gives ANOTHER name: written GUESSED, the ink's name first, the box's beside it (full-size p9 Clarinet 296: his G#4,
+    the box's A4 went out plain; the ink read G4). None -- today's plain verdict stands -- with the switch off, where nothing was read, where the
+    two places give one name, beyond the staff, or on a box ADJUDICATE refused as a head."""
+    from ..pitch_resolver import _pitch_from_position as _pfp
+    if not hn_undecided or hn_undecided[0] is None:
+        return None
+    ink_pos, hn = hn_undecided
+    if pos < _hns_undecided.EDGE_STEPS[0] or pos > _hns_undecided.EDGE_STEPS[1] or _head_extent.refused_as_head(log, row.subject):
+        return None
+    box_name, ink_name = _pfp(int(pos), clef_kind), _pfp(int(ink_pos), clef_kind)
+    if box_name is None or ink_name is None or box_name == ink_name:
+        return None
+    basis = tuple(basis) + (hn.id,)
+    return log.record(Verdict(
+        id=log._next_id("vrd"), subject=row.subject, quantity=Q.PITCH, outcome=Outcome.DECIDED, value=ink_name,
+        decider="restate_pitch", reason=_hns_undecided.UNDECIDED_PITCH_REASON, considered=basis, basis=basis,
+        candidates=(Candidate(ink_name, 1.0), Candidate(box_name, 1.0)),
+        detail=dict(candidate_sources=list(_hns_undecided.UNDECIDED_SOURCES), box_position=int(pos), ink_position=int(ink_pos),
+                    held_by=hn.reason, accidentals=list((hn.detail or {}).get("accidentals") or ()))))
 
 
 def _stacked_move_undone(log: Log, row: Any) -> Any:

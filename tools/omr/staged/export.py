@@ -715,6 +715,7 @@ def stacked_upper_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
     from . import stacked_upper as _su
     from . import head_place_ink as _hpi
     from . import head_place_second as _hps
+    from . import half_note_heads_along_stem as _hnas
     v = rec.verdict(Q.PITCH, sub)
     # ROADMAP 2.593 r2: a head whose own ink allows two steps (`head_place_candidates`) is the same kind of guess, from its own reader
     rules = {_su.GUESS_PITCH_REASON: _su.GUESS_REASON, _hpi.GUESS_PITCH_REASON: _hpi.GUESS_REASON,
@@ -723,7 +724,9 @@ def stacked_upper_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
              # r15: the second look chose which carried step is written first; or the ink's near steps carried (`head_place_second`)
              _hps.PITCH_REASON: _hps.REASON, _hps.NEAR_PITCH_REASON: _hps.NEAR_REASON,
              # 2.610 (`OMR_BOXED_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`): the page's own half-note pictures chose which carried step is first
-             _hps.PICTURES_PITCH_REASON: _hps.PICTURES_REASON}
+             _hps.PICTURES_PITCH_REASON: _hps.PICTURES_REASON,
+             # 2.626 r3 (`OMR_HALF_NOTE_PLACE_UNDECIDED_IS_BLUE`): a half-note place read along its stem, not decided, another name than the box's
+             _hnas.UNDECIDED_PITCH_REASON: _hnas.UNDECIDED_REASON}
     if v is None or v.get("outcome") != "decided" or v.get("reason") not in rules:
         return None
     src = list((v.get("detail") or {}).get("candidate_sources") or ())

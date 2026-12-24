@@ -3486,6 +3486,28 @@ def _ink_second_mates(ev: Evidence, ends: Sequence[str], pool: Sequence[Dict[str
     return frozenset(out)
 
 
+def _tall_box_ends_to_their_heads(ev: Evidence, b: Dict[str, Any], heads: List[Dict[str, Any]], rows: Dict[str, Any], sp: float, usable: Any) -> None:
+    """ROADMAP 2.626 round 3 (`OMR_ARC_END_ON_A_TALL_BOX_TAKES_ITS_HEAD`, built OFF; the rule and its nevers: `arc_claim.head_for_a_tall_box_end`). Each
+    bound end of `b` on a notehead box too tall to be one head is moved to the one head-sized box of the same page head (2.290 `Q.MARK_GROUP`
+    page_head) on this staff; the moved end keeps the box it was bound to as `from_tall_box`. Reads the record only; changes nothing else of `b`."""
+    from .. import head_ink as _HIt          # the least a head-sized box measures, never restated
+    by_key = {h["key"]: h for h in heads if "key" in h}
+    if not by_key:
+        return
+    max_h = TALL_BOX_HEAD_HEIGHTS * sum(float(h["h"]) for h in by_key.values()) / len(by_key)          # the binder's own "taller than a head" (`tall`)
+    for side_ in ("left", "right"):
+        k = b.get(side_, {}).get("head")
+        if not k or k not in rows:
+            continue
+        mg = ev.rows(Q.MARK_GROUP, subject=rows[k].subject)
+        md = (mg[-1].detail or {}) if mg else {}
+        if md.get("identity") != "page_head":
+            continue
+        to = _arc_claim.head_for_a_tall_box_end(k, by_key, [str(m) for m in md.get("members") or ()], usable, max_h, float(_HIt.MIN_SPACES) * sp)
+        if to is not None:
+            b[side_] = dict(b[side_], head=to, from_tall_box=k)
+
+
 def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.223 (`OMR_ARC_BIND_PAGEWIDE`): the CURVE this arc box is a piece of, bound at both ends to notes AFTER the heads are read,
     and the kind Sean's tie rule makes of the two bound heads. None where GATHER traced no curve through this box (the OFF path stands).
@@ -3678,6 +3700,8 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
             b["why"] = "joined_not_at_a_barline"
             b["junctions"] = bad
             return b
+    if _arc_claim.tall_box_end_enabled():
+        _tall_box_ends_to_their_heads(ev, b, heads, rows, sp, usable)
     lk, rk = b["left"].get("head"), b["right"].get("head")
     if lk is None or rk is None:
         b["why"] = ("system_edge" if b["left"].get("edge") or b["right"].get("edge") else "end_unbound")

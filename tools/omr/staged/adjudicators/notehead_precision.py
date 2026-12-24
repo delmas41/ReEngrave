@@ -85,7 +85,7 @@ CONFIRMED, NOT BUILT.
 from __future__ import annotations
 
 import os
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from ... import transcribe as _legacy
 from ..adjudicate import Evidence, Mode, Ruling, decision
@@ -623,7 +623,12 @@ def _ink_owner_refusal(ev: Evidence, box_row, register: Any = None) -> Optional[
     got = _IO.ask(ev, box_row, "head", register_ruled=tuple(getattr(register, "used", ()) or ()), marks_of=lambda sub: ev.rows(Q.PAGE_MARK, subject=sub))
     if not got or not got.get("refuse"):
         return None
+    ring = _dynamic_ink_ring_kept(ev, box_row, got)
+    if ring is not None and ring.get("kept"):
+        return None
     detail = {"class": box_row.value[0], "ink_owner": {k: got[k] for k in ("owner", "share", "held_px", "own_px", "margin")}}
+    if ring is not None:
+        detail["closed_ring"] = ring
     used = tuple([box_row.id] + list(got.get("claims") or ()) + list(got.get("glyph_strokes") or ()))
     owner = got["owner"]
     if owner == "whole_rest":
@@ -636,6 +641,26 @@ def _ink_owner_refusal(ev: Evidence, box_row, register: Any = None) -> Optional[
         r = Ruling(value=True, reason="claimed_by:page_claim", used=used, detail=detail)
     return _margins.attach(r, margin=float(got["margin"]), axis="ink_share_held", unit="fraction of the box's own ink an earlier claim holds",
                            band=None, would_choose=(True,))
+
+
+def _dynamic_ink_ring_kept(ev: Evidence, box_row, got: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.626 round 3 (switch `OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING`, built OFF): where `ink_owner.ask` gives a HOLLOW head's ink to a
+    DYNAMIC (the head's ring and the letter one piece of ink, a wide dynamic box over both: full-size p3 Viola 94, his D4), round 1's rule is asked
+    of the head first -- its own ink closes a ring round paper as big as this page's own heads' (`closed_ring_of_its_own`, the hole from GATHER's
+    `Q.NOTEHEAD_INK`, the size from `Q.PAGE_SIZE`, the letter share from `Q.NOTEHEAD_LETTER_INK`): then the ring is the note's and the dynamic gives
+    it up. None (today's refusal) with the switch off, another owner, a black head (no ring), no letter row, no page size; never kept for a box
+    holding the bulk of the letter's ink."""
+    if not hollow_head_on_a_dynamic_enabled() or str(got.get("owner") or "") != "dynamic":
+        return None
+    rows = ev.rows(Q.NOTEHEAD_LETTER_INK)
+    if not rows:
+        return None
+    d = rows[-1].detail or {}
+    try:
+        share = float(d["letter_ink_share"])
+    except (TypeError, ValueError, KeyError):
+        return None
+    return _hollow_ring_kept(ev, box_row, share, d.get("sp"))
 
 
 def _claim_final_refusal(cf, box_row) -> Ruling:
@@ -3167,6 +3192,16 @@ def _on_a_dynamic_letter_refusal(ev: Evidence, box_row,
         detail["dynamic_letter_signal"] = signal
         return None
     if disc < stroke_disc_cut(on):
+        # ROADMAP 2.626 (built OFF): a hollow head's ring is thinner than the black-head cut; where its own ink closes round paper the
+        # head keeps it and the letter gives it up (`closed_ring_of_its_own`). Never a tail or hook (no closed ring), never a p's bowl.
+        if hollow_head_on_a_dynamic_enabled():
+            ring = _hollow_ring_kept(ev, box_row, share, d.get("sp"))
+            if ring is not None:
+                signal["closed_ring"] = ring
+                if ring["kept"]:
+                    signal["spared"] = "a_closed_ring_of_its_own"
+                    detail["dynamic_letter_signal"] = signal
+                    return None
         signal["why"] = "stroke_not_a_filled_head"
     elif share >= DYNAMIC_LETTER_BODY_SHARE:
         signal["why"] = "head_holds_the_letters_body"
@@ -3179,6 +3214,99 @@ def _on_a_dynamic_letter_refusal(ev: Evidence, box_row,
     # `reason=` slot's AST and a computed one leaves the whole module unresolved.
     return Ruling(value=True, reason="on_a_dynamic_letter",
                   used=(box_row.id, row.id), detail=detail)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.626 (flag `OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING`, built OFF; allow-list): A NOTEHEAD THAT TOUCHES A DYNAMIC KEEPS ITS
+# OWN INK -- the hollow head's half of it.
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# STAGED, ADJUDICATE. THE CAUSE (Probe BN, loss-ledger FINDINGS): the stroke cut above (`DYNAMIC_LETTER_STROKE_DISC_SPACES`, 2026-10-09)
+# was measured on BLACK heads only (the two notes at an `sf`, a note under an `f`, a Brahms beamed head: 1.13-1.29) against `f` hooks
+# (0.66-0.84). A HOLLOW head's widest filled disc is its ring's thickness, 0.52-0.73 on every half note lost on his truth pages, so the
+# rule read every hollow head touching an `f` as the letter's stroke and gave its ink to the letter.
+#
+# THE RULE. Sean 2026-12-02 (`docs/DECISIONS.md`, words touching notes): *"My gut is that it should go to whichever symbol would be
+# harder to read without the ink. Since words are pretty easy to read, I think they should give up the ink?"*, and "Yes" to our
+# reading: where a dynamic's ink runs into a notehead, the touching ink is the NOTE's. 2026-11-18: *"We use the boxes to identify
+# something, but then claim only the ink."* OURS (not his words): a head the detector names hollow whose own ink is a RING CLOSED ROUND
+# PAPER keeps that ink, and the letter gives it up. NEVER ink with no closed ring (a letter's tail or hook boxed as a head: its hole is
+# nothing); NEVER a box holding the bulk of a letter's ink (a `p`'s bowl: `DYNAMIC_LETTER_BODY_SHARE`, today's cut, unchanged); a worn
+# hollow head whose ring is open (Sean 2026-12-16) has no closed hole and stays exactly as today. It only gives ink BACK to a note; it
+# never refuses anything today keeps, and a black head is untouched (today's disc rule decides it).
+#
+# WHERE EACH VALUE IS READ FROM. Hollow: the detector's class (the box identifies what to look for). The ring: GATHER's own
+# `head_interior_white` (2.148, `Q.NOTEHEAD_INK` detail `interior_white.hole_share`) -- the largest white piece enclosed by INK, centred
+# in the head, never touching the box's edge: INK, the box only says where to look. Its size in staff spaces: that share times the
+# box's area -- the hole itself is ink-bounded. The letter's share: `Q.NOTEHEAD_LETTER_INK` (INK). The floor: THIS PAGE'S OWN head of
+# that kind (`Q.PAGE_SIZE`, ROADMAP 2.616: width x height medians of the page's clean lone heads, page first, then the document's pool);
+# no filed size = cannot tell = today's answer.
+#
+# BOTH SIDES OF THE FLOOR, measured on marks his truth pages judge (full-size Litolff pp 1-9, Brahms pp 1, 4; Probe BN's population and
+# the pipeline's own rows): the closed rings of the lost half and whole notes hold 0.08-0.24 of the page's own head (0.15-0.52 sp^2);
+# every letter piece the rule rightly refuses holds 0.000 (12 of 12, including both Brahms half-head boxes on an `f`'s tail). The
+# floor, `HOLLOW_RING_HOLE_OF_PAGE_HEAD`, sits in that gap. ⚠️ IT IS A CUT SET ON OUR TWO PUBLISHERS' PAGES: it may only NARROW (keep
+# the refusal) until a third publisher confirms it, and it never refuses on its own.
+
+HOLLOW_HEAD_ON_A_DYNAMIC_ENV = "OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING"
+#: the closed hole a hollow head keeps its ink by: at least this share of THIS page's own head of its kind (width x height medians)
+HOLLOW_RING_HOLE_OF_PAGE_HEAD = 0.05
+
+
+def hollow_head_on_a_dynamic_enabled() -> bool:
+    """`OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING` (ROADMAP 2.626), built OFF; allow-list: ON only for 1/true/yes/on."""
+    return os.environ.get(HOLLOW_HEAD_ON_A_DYNAMIC_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def closed_ring_of_its_own(kind: Optional[str], hole_share: Optional[float], box_page: Optional[Sequence[float]], sp: float,
+                           letter_ink_share: float, page_head: Optional[Tuple[float, float]]) -> Optional[Dict[str, Any]]:
+    """Pure. Does this hollow head's OWN ink close a ring round paper big enough to be a head of this page's? `kind` the box's head kind
+    (`page_sizes.kind_of`); `hole_share` GATHER's `interior_white.hole_share` (the enclosed white, a share of the box); `box_page` the box
+    in page px; `sp` page px per staff space; `page_head` this page's own (width_sp, height_sp) of that kind, or None.
+    Returns None where it cannot tell or the rule does not apply (a black head, no filed hole, no page size: today's answer), else the
+    measures with `kept` -- NEVER kept for a box holding the bulk of the letter's ink (`DYNAMIC_LETTER_BODY_SHARE`)."""
+    if kind not in ("half", "whole") or hole_share is None or not box_page or sp <= 0 or not page_head:
+        return None
+    head_sp2 = float(page_head[0]) * float(page_head[1])
+    if head_sp2 <= 0:
+        return None
+    x0, y0, x1, y1 = (float(v) for v in box_page)
+    hole_sp2 = float(hole_share) * max(0.0, x1 - x0) * max(0.0, y1 - y0) / (sp * sp)
+    of_head = hole_sp2 / head_sp2
+    body = float(letter_ink_share) >= DYNAMIC_LETTER_BODY_SHARE
+    return {"hole_sp2": round(hole_sp2, 3), "page_head_sp2": round(head_sp2, 3), "hole_of_page_head": round(of_head, 3),
+            "floor": HOLLOW_RING_HOLE_OF_PAGE_HEAD, "margin": round(of_head - HOLLOW_RING_HOLE_OF_PAGE_HEAD, 3),
+            "holds_the_letters_body": body, "kept": bool(of_head >= HOLLOW_RING_HOLE_OF_PAGE_HEAD and not body)}
+
+
+def _hollow_ring_kept(ev: Evidence, box_row, share: float, sp: Optional[float]) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.626 for one head the stroke cut would refuse: the closed-ring reading (`closed_ring_of_its_own`) from the filed rows,
+    with where the page size came from; None where it cannot tell."""
+    from .. import page_sizes as _ps
+    v = box_row.value
+    kind = _ps.kind_of(v[0] if isinstance(v, (list, tuple)) and v else None)
+    if kind not in ("half", "whole") or not sp:
+        return None
+    ink_rows = ev.rows(Q.NOTEHEAD_INK)
+    iw = ((ink_rows[-1].detail or {}).get("interior_white") or {}) if ink_rows else {}
+    # THIS page's own head of `kind` (`Q.PAGE_SIZE`, ROADMAP 2.616): width x height medians, page first, then the document's pool; neither
+    # filed (an abstention files no observation) = cannot tell. Read here, not in a helper of its own: `staged.inventory` follows a
+    # decision's helpers three deep.
+    size, src = None, "cannot_tell"
+    for sub, where in ((R.page(int(ev.subject.page)), "page"), (R.DOCUMENT, "document")):
+        for r in ev.rows(Q.PAGE_SIZE, subject=sub):
+            pd = r.detail or {}
+            w, h = pd.get("width_sp") or {}, pd.get("height_sp") or {}
+            if size is None and r.value == kind and w.get("median") and h.get("median"):
+                size, src = (float(w["median"]), float(h["median"])), where
+        if size is not None:
+            break
+    got = closed_ring_of_its_own(kind, iw.get("hole_share"), (box_row.detail or {}).get("bbox_page_px"), float(sp),
+                                 share, size)
+    if got is not None:
+        got["page_size_from"] = src
+        got["notehead_ink_row"] = ink_rows[-1].id
+    return got
 
 
 def _ledger_rungs_in_cell(ev: Evidence) -> List[Tuple[float, float, float]]:
@@ -3939,7 +4067,9 @@ def _taller_than_one_head(ev: Evidence, box_row, spacing: float, detail: Dict[st
                   # ROADMAP 2.604: the printed rungs counted from the ink at a stem-end head's x -- `_stem_end_ledger_ink_kept`.
                   Q.STEM_END_HEAD_LEDGER_INK,
                   # ROADMAP 2.383 r2 (flag `OMR_INK_GATE_MORE_DECIDERS`): the head asks the READ dynamic boxes' ink -- `ink_owner.dynamic_ink_claims`.
-                  Q.PAGE_MARK),
+                  Q.PAGE_MARK,
+                  # ROADMAP 2.626: this page's own head size, the floor a hollow head's closed ring is held to -- `_hollow_ring_kept`.
+                  Q.PAGE_SIZE),
     scope=Kind.GLYPH,
     wants=(Q.GLYPH_BOX, Q.CELL_BOX, Q.CELL_STAFF_SPACE,
           Q.NOTEHEAD_STAFF_POSITION, Q.GLYPH_CONF,
@@ -3954,7 +4084,9 @@ def _taller_than_one_head(ev: Evidence, box_row, spacing: float, detail: Dict[st
           Q.METER_TEMPLATE, Q.METER_OCR, Q.METER_TEMPLATE_AT_BAR, Q.METER_OCR_AT_BAR,
           Q.CLEF, Q.SLOT_INDEX, Q.PART_KEY, Q.MARGIN_LABEL, Q.STROKE_OWNER, Q.GLYPH_STROKES, Q.HEAD_INK, Q.PAGE_MARK, Q.STEM_END_HEAD_LEDGER_INK,
           # ROADMAP 2.372 rule 2 (flag `OMR_ONE_HEAD_SIZE`): the box's own strokes and the measured edition -- `_taller_than_one_head`.
-          Q.STROKE, Q.DOCUMENT_IDENTITY),
+          Q.STROKE, Q.DOCUMENT_IDENTITY,
+          # ROADMAP 2.626 (flag `OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING`): this page's own head size -- `_hollow_ring_kept`.
+          Q.PAGE_SIZE),
     subjects_from=Q.NOTEHEAD_CLASS,
     reasons=HUMAN_REFUSAL_REASONS + ("clipped_fragment",
                                      "too_narrow", "is_a_dot", "on_a_barline",
