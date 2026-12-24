@@ -2353,3 +2353,32 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   disagree_litolff_pp7-9.png` tile 7 and the last tile of `disagree_litolff_pp1-5.png`): where a second head sits a third away
   on the same stem and the ledger line crosses where the two overlap, what tells which head it goes through?
 
+## Probe BX, round 2 (2026-12-23 evening; the same Opus agent, read-only; Sean: "Send them all back"; STAGED; both arms re-adjudicated from the same 12-22 gathered records on today's tree; the probe's counts, nothing checked by the manager; `probe-BX/doubt.py`, `job2.py`, `doubt.*.json`, `job2.json`): MARKING THE DOUBT CATCHES ABOUT HALF OF THE HIDDEN DYNAMICS ON LITOLFF AND A THIRD ON BRAHMS -- THE LARGEST HIDDEN GROUP CARRIES NO DOUBT AT ALL (an `sf` whose `s` was never boxed is one clean `f` box)
+- CAUSE / LESSON (the probe's): "the doubt is on record" was true only for faults of TOO MANY boxes; a fault of too few boxes
+  leaves no trace in the record and needs a look at the ink. Each signal is counted on the right dynamics before it is trusted.
+- THE UNIVERSE (12-22 reads): wrong and plain -- Litolff 28 wrong words + 7 extras = 35 (of the night's 46 hidden), Brahms 6 + 8
+  = 14 (of 20); right and plain 297 | 85. Box sizes against each publisher's own right single f and p boxes.
+- EACH SIGNAL ALONE (marked wrong + extra Litolff | Brahms; right turned blue): lowest letter score under 0.45 13 | 6; 45 | 15.
+  A letter dropped as a duplicate 22 | 10; 237 | 72 (useless). Same-ink collapse 3 | 3; 21 | 20. A box bigger than the page's
+  letters 8 | 4; 27 | 8. A box smaller 8 | 2; 22 | 3. A letter inside or beside a read or refused word 8 | 1; 12 | 5. Letters at
+  two heights 3 | 1; 1 | 0. `fff`, `ffff` or `ppp` written 4 | 2; 0 | 0.
+- TOGETHER: two heights or a triple letter 5 | 2 for 1 | 0 (nearly free); PROPOSED smaller box or beside a word or two heights
+  or a triple letter 17 of 35 | 4 of 14 for 32 (11%) | 8 (9%) right turned blue -- the only one that catches the extras (6 of
+  Litolff's 7); adding the bigger box 22 | 6 for 56 | 16.
+- STILL PLAIN UNDER EVERY COMBINATION: `sf` written `f`, the s never boxed or dropped (Litolff 10); `pp` written `p` on the
+  staff lines; Brahms Viola 69 `ff` as `f`, the `piu f` Cello, the Bassoon `sf` as `mf`; real dynamics on the wrong horn staff.
+- CANDIDATES A BLUE DYNAMIC WOULD CARRY: the word and the word one letter shorter; the runs apart or joined; for a small box or
+  word ink, "the dynamic, or no dynamic at all" -- a NEW kind of candidate, Sean's call. His 10-13 ruling ("land with blue dyn
+  only") covers narrowed dynamics, not a doubtful word shown with its own letters in blue.
+- WHERE: `adjudicators/text.py::adjudicate_dynamic` (`_close` would put a doubt and candidates on each word; today a spelled
+  word returns plain); EXPORT `_place_directions` -> `_dynamic_guess` writes blue only for a narrowed or unspellable verdict or
+  an INFER choice; dynamics have no per-word path like a note's `export.guess_of`.
+- WORD INK, THE RIGHT SIDE: letter boxes withheld today by the word-ink rules Litolff 55, Brahms 47 (boxes, not marks; 3 known
+  wrong withholds). Written instead: the text reader READ the word and the letter was kept anyway 3 | 3 (2.331 should have
+  fired; not traced); it found a text candidate and refused it with no reading 3 | 8 (`dim.`, `sempre`, `pizz.`; `piu` x5, `1.`,
+  `cresc.`); it found no text at all 2 | 3 (`tr` x3, the rehearsal A, a notehead). No ornament box stood on the three `tr`; no
+  reader of rehearsal letters or player numbers exists but the text reader. "Standing beside a read or refused word" catches 9
+  of 10 | 10 of 11 written word-ink letters and 71 of 297 | 18 of 85 right dynamics: usable as a doubt, FAILS as a rule to
+  withhold. PROOF OF REACH NOT YET (marks not counted on the withheld side; `tr`, numbers, rehearsal letters not ruled; the
+  refused readings keep no text so no dry run).
+
