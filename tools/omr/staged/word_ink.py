@@ -620,11 +620,16 @@ def letter_ink(ink: np.ndarray, area: Sequence[float], sp: float, canvas: Option
     return letter_parts(ink, area, sp, canvas=canvas)[0]
 
 
-def letter_parts(ink: np.ndarray, area: Sequence[float], sp: float, canvas: Optional[np.ndarray] = None) -> Tuple[np.ndarray, np.ndarray]:
+def letter_parts(ink: np.ndarray, area: Sequence[float], sp: float, canvas: Optional[np.ndarray] = None,
+                 not_letters: Optional[np.ndarray] = None) -> Tuple[np.ndarray, np.ndarray]:
     """`letter_ink` and the stem ink it set aside near the box (column runs that run on a full space past the box's top or bottom, read up to a beam's edge): `(letters, stems)`. PURE.
     r3: `canvas` (bool, the page canvas the page stroke map and the beam reader read: staff lines erased, `page_strokes.Assembly`), when given, is where the letters' rows are read -- a
     letter's stroke crossing a staff line is one run with the line on the render, run on past the box, and was lost to the letter there (Litolff 2/0/5/5: the tops of an "ff" on a line), and
-    the beam's band is read there (`beam_bands`); the stems are followed on the render `ink` (the eraser cuts a stem at each line)."""
+    the beam's band is read there (`beam_bands`); the stems are followed on the render `ink` (the eraser cuts a stem at each line).
+    ROADMAP 2.623 round 6, step 2 (`not_letters`, given only under `OMR_SLASH_READ_IN_ORDER_BY_INK`: `slash_in_order.letters_not_through_a_stem`): a dynamic claims its
+    letters' strokes and nothing else -- a straight slanted bar running on through a note's stem is no letter's stroke, and its band (that mask: the bar's own INK
+    band, read by the slash's shape test) is given back from the letters, last, after every step above. NEVER an f's curve or crossbar: only the bar's band is
+    taken, and a bar is only one that crosses a stem on both sides as one straight band (the f's curve and crossbar are not). None = exactly as before."""
     h, w = ink.shape
     x0, y0, x1, y1 = (int(round(float(v))) for v in area)
     x0, y0, x1, y1 = max(0, x0), max(0, y0), min(w, x1), min(h, y1)
@@ -668,6 +673,8 @@ def letter_parts(ink: np.ndarray, area: Sequence[float], sp: float, canvas: Opti
             grow = sorted((touch - border) - {0})
             if grow:
                 out[gy0:gy1, gx0:gx1] |= np.isin(lab, grow)
+    if not_letters is not None and getattr(not_letters, "shape", None) == out.shape:
+        out &= ~np.asarray(not_letters, dtype=bool)               # ROADMAP 2.623 r6 step 2: the bar through a stem is given back (switch on only)
     return out, stem
 
 

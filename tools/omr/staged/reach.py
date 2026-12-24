@@ -376,6 +376,9 @@ STAGE_OF_FILE = {
     "page_heads.py": "GATHER",
     # ROADMAP 2.276: files the `owner: tremolo` `Q.CLAIMED_AREA` rows from its hook line in `gather.gather()`.
     "page_tremolo.py": "GATHER",
+    # ROADMAP 2.623 round 6 (switch OMR_SLASH_READ_IN_ORDER_BY_INK, built OFF): the slash read in Sean's order and from ink; files the `owner: tremolo`
+    # `Q.CLAIMED_AREA` rows from `page_tremolo.gather_page_tremolo` with the switch on.
+    "slash_in_order.py": "GATHER",
     # ROADMAP 2.285: files the `owner: accidental_ink` `Q.CLAIMED_AREA` rows from its hook line in `gather.gather()`.
     "page_accidental_ink.py": "GATHER",
     # ROADMAP 2.404 r2: files the BOXED accidentals' own-ink `owner: accidental_ink` claims from its line on the page-wide pass (`page_pass.CALLS`).

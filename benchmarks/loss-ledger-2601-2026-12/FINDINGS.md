@@ -3107,3 +3107,46 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   lost ones as plain notes like their neighbours. NEXT IS NOT ANOTHER INK RULE: the 41 are traced through the pipeline's own
   stages beside neighbours read right (round 8, read-only).
 
+## 2.631, round 8 -- THE TRACE (2026-12-23, 23:25-23:50; a fresh Opus agent, read-only, 26 minutes; `origin/lane-2.631-r8` 89d5b3278; nothing under `tools/` or `data/`; the saved records re-adjudicated once on main; `l2631/r8/groups.json`; sheets `out/print/2631-r8/`; the agent's counts -- the manager looked at the group-A sheet: each lost note and its right twin are the same mark): THE LOST NOTES OFF THE STAFF ARE LOST UPSTREAM OF THE LEDGER READER -- ON 27 OF 41 THE PLACE IS A BOX ANSWER. THE LARGEST GROUP: THE BOX'S MIDDLE DECIDES WHETHER A NOTE'S LEDGER LINES ARE COUNTED AT ALL
+- CAUSE (the agent's): for 11 of Litolff's 41 the place of the BOX'S MIDDLE decides whether the note counts as beyond the staff
+  (GATHER `gather_far_head_ledger_positions`, gate `far_head_needs_ledger_read`). A note on the first ledger line whose box
+  middle falls just short is treated as a note in the first space: nobody counts its ledger lines and it is written one place
+  toward the staff. The reverse too: a note in the first space whose box middle reaches past is sent to the ledger reader, which
+  finds no ledger, refuses, and the box's guess is written blue. PROCESS LESSON: seven rounds sharpened a ledger reader that
+  never sees the heads the box shuts out. TRACE A LOST MARK'S ROUTE THROUGH THE SAVED RECORD BEFORE REFINING ITS READER. Sean,
+  shown the 23: "All of those notes look very easy to read, and we are reading other notes around them that look very similar."
+- NOT A LOSS: Litolff p3 Bassoon 90 (the print has a ledger line through the head: C4, as we write; recorded D4 carried from bar
+  89). Questionable, kept: p1 Trumpets 44 (not settled on the page image), p1 Violin I 43, p5 Flute 168's A5 row. 41 Litolff + 1
+  Brahms (Bassoon 62) traced.
+- THE GROUPS, by the first place a lost head and its right twin part ways (lost | right heads down the very same route,
+  Litolff; Brahms; what the finder reads for the lost ones):
+  A1 the box puts a note that is on ledger 1 in the first space; no ledger count is ever asked (GATHER gate, then
+     `restate_pitch`): 7 | 346; 0 | 133; finder 4 at his place, 3 silent. All seven below the staff; box middles 9.02-9.42
+     against the right twins' 9.67-10.56; of all Litolff heads truly on ledger 1 that take this route, 7 of 10 are written
+     wrong; six written PLAIN.
+  A2 the box puts a note in the first space on ledger 1; the count refuses; box written blue: 4 | 3; finder all 4 at his place.
+  B  the count refuses for another reason; box middle written blue (`adjudicate_notehead_position` -> `restate_pitch`
+     fallback): 9 | 13; 0 | 2; finder 4 at his place, 5 silent. Six of nine in chords stacked in thirds.
+  C  a "line" found inside the head is taken as its own, and the real ledger at the head's edge is counted as one in between
+     -- always one place too far out (`find_note_line_on_ink`, `ledger_grid.py`): 7 | 78; 0 | 11; finder 6 at his place. ONE
+     FACT SEPARATES: the last ledger counted "in between" touches the head's edge on 6 of 7 lost and 1 of 76 right (0 Brahms).
+  D  counted from the box because the head's ink was not one head (`derive_note_first_step`, box path): 7 | 146; 1 | 58; wrong
+     about 9% of the time against about 2% when the ink is read.
+  E  counted on the head's ink at its edge, and wrong (the ink path): 7 | 628; five of seven are chord heads. D and E are
+     leftovers, mostly stacked heads where it is unclear which line is whose.
+- INK OR BOX FOR THE PLACE: A1, A2, B, D -- BOX (27 of 41); C, E -- ink, the wrong line chosen.
+- IS THE DECIDING FACT ON THE RECORD WHERE THE DECISION IS MADE: A -- no (ledger rows are filed only for heads the box already
+  puts beyond the first space; the line would have to be read); B -- no; C -- yes (the edge ledger and the head's ink outline are
+  both on the rows the decision reads); D -- the "not one head" fact is there (`head_ink`), the box reading stands anyway; E -- no.
+- WHAT OWNS THE VALUE AND WHAT WAS TRIED: page-facts section 3 (a far head is placed by its ledger lines only), ROADMAP 2.56
+  (commit 6b76e6ad). A: page-facts "a head touching the outer line with no ledger is an on-staff note", applied through the box
+  middle; 2.312 and 2.255 work inside the reader, AFTER this gate. B: 2.248 r3 made these blue. C: Sean's 2026-10-06 rule ("a
+  visible ledger at the head's staff-side edge beats a rung hidden inside the head") is built as `edge_vs_through_evidence`,
+  measured in fixed bands on the BOX, and did not fire on these seven. D: the chord-blob split (bcd0ca800). E: 2.631 rounds 3-7.
+- NOT VERIFIED (the agent's): no crop read for each of C, D, E; Trumpets 44's print; why the box middle sits low on the A1
+  heads; how often A happens on a third publisher.
+- MANAGER: A and C together are 18 of 41 with one likeness -- the note's own ink is not asked (A: whether it has a ledger line
+  at all; C: which line is the head's own), against his 2026-12-16 rule that boxes identify and the read comes from the ink. The
+  finder (outside the pipeline) already reads 14 of those 18 at his place. Proposed to Sean as one lane; B, D, E stay on the
+  ledger.
+
