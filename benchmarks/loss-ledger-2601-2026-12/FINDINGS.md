@@ -2161,3 +2161,42 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: whether 2.572 round 2 writes the four Brahms notes; the two Brahms p4 heads on whole-rest boxes; the both-ways
   rules are approximate; nothing shown to Sean.
 
+## Probe BV (2026-12-23 evening; Opus, read-only, eleven minutes; Sean: "Send out 4 probes accidentals, note lengths, ink given to another mark, and dynamics. Have them all report back to you and see if you can find similarities."; STAGED; the cause "a note's length wrong" of the 12-23 recount, traced head by head on the 12-22 page reads; the probe's counts and readings, nothing checked by the manager; files `probe-BV/` in the manager's scratchpad -- `g1_hollow.png`, `g1_beam_both_ways.png`, `g2_dot.png`, `g3_quarter.png`, `g45_open.png`, `heads.*.json`, `hollow_rows.json`, `both.py`, `summ.py`): TWO THINGS RECUR -- THE HEAD IS READ BEFORE THE BEAM AND THE HEAD WINS (a black head with a speck or a staff line through it is read hollow and its beam thrown away); AND ONE WRONG HEAD OVERWRITES ITS STEM-MATES. A SMALL LANE OF 5 + 3 ON LITOLFF, WITH A QUESTION FOR SEAN
+- CAUSE (the probe's): (i) `rhythm.adjudicate_duration` reads the head's fill first (2.148 `_head_reads_hollow_first`, 2.220
+  head ink); a black head with a white speck inside or a staff line through it reads hollow BEFORE any beam is read; his rule
+  "open noteheads are never beamed except tremolo" (2026-09-30) is then applied in one direction only -- the beam read on that
+  stem is thrown away and the note written a half. (ii) EVALUATE `share_stem_value` copies one head's wrong value onto heads of
+  the same stem that had read their own value right: 9 of the 32 Litolff first losses, 3 of them on violin staves, against his
+  2026-11-21 string rule. PROCESS LESSON: Probe AP grouped by reason word (`head_and_marks` holds five ink situations);
+  grouping by WHICH MARK CARRIED THE LENGTH (head fill, beam, dot, flag) separates them. A convention coded in one direction
+  loses to whichever reader runs first.
+- ALREADY TRIED: Probe AP (12-21, "not one situation"); Probe AQ (stem-to-head join by box, 0 at full size); 2.615 (a lone
+  eighth's flag from its own ink, landed 12-22); `omr-head-fill-2026-09` noticed "a hollow reading on a beamed stem is the
+  misreading", not built; 2.418 / 2.400 (white inside the head).
+- GROUPS, first losses (Litolff 32 | Brahms 9): (1) a black head read hollow, written a half 13 | 0 -- 8 heads (5 by the fill
+  reader on a black box, 3 boxed as halves by the detector) + 5 stem-mates overwritten; (2) a dot 7 | 2 -- a tie's end curl read
+  as a dot (Horn 88) and spread to its stem-mate, staccato read as an augmentation dot (Violin I 50, Viola 167: lane 2.629),
+  Bassoons 52 and Violin 169 x2 dotted by `share_stem_value`, Brahms a speck as a second dot (Viola 63) and a real dot not
+  joined (Horn 22); (3) an eighth written a quarter 7 | 2 -- beam ink at the stem but a count of 0 (Oboes 18 x2, Violin 109 x2,
+  Viola 284), a flag never boxed and touched by a slur or another note (Viola 296 x2, Brahms Flute 9, Viola 11); (4) length left
+  open 5 | 3 (no stem found by ink at the head, several stems, one-or-two beams, flag ink unread); (5) too many hooks counted
+  0 | 2 (Brahms Flute 11, Contrabass 78). Flags are the Brahms story: 6 of its 9.
+- HANGING: 63 | 24 lengths hang on those 41; another 67 | 21 wrong lengths hang on other causes (head not written 35 | 9,
+  rests 13 | 1, the second's outside head 8 | 0, extra notes 7 | 3).
+- TAGS (first losses, Litolff | Brahms): T1 box answered 7 | 0; T2 0 | 0; T3 staff line, barline or stem through it 5 | 1; T4
+  two marks touch 4 | 4; T5 never boxed or boxed as another kind 6 | 4; T6 wrong note 4 | 1; T7 hangs on a stem-mate 9 | 0; T8
+  0 | 0; T9 read then dropped (`share_stem_value`) 9 | 0; T10 0 | 0; T11 no mark 0 | 1 (Brahms Horn 22, a dotted half written a
+  half); T12 6 | 3.
+- PROOF OF REACH, group 1's beamed part: (1) a head turned hollow whose own stem carries beam ink joined to it (`stem_beamed`):
+  Litolff lost 5 (Violin 95, Bassoon 278, Violin 281, Violin 243, Bassoon 248) with 3 stem-mates hanging; right 7 (five eighths
+  already right through another box, two real halves -- Bassoon 102, Clarinet 149 -- whose beam count came from the page reading
+  only, no beam ink at the stem); Brahms 0 | 0, cannot test. (2) His: "open noteheads are never beamed except tremolo"; the
+  other direction is OURS -- a head on a stem that carries a beam is black; never on a stem crossed by a tremolo slash; never
+  from a beam counted only from the page reading. QUESTION FOR SEAN: "A beamed note whose head shows a white speck -- is it
+  always a black note, unless it is a tremolo?" (3) Dry run on the saved fields: reads 5 of 5, changes 0 of the 2 real halves,
+  invents 0; the pipeline not re-run. The unbeamed half of the group (Litolff 3 lost / 17 right, Brahms 2) NOT YET: no separator.
+- BELONGS ELSEWHERE: a tie's curl taken as a dot; staccatos as augmentation dots (2.629); slurs touching flags; Brahms flags
+  beside an f; the detector's box covers only part of the head and the fill is read from a share of the BOX (Probe AS again).
+- NOT VERIFIED: the head-to-note matching (361 Litolff, 62 Brahms heads unmatched); the right side of groups 2 to 5; which head
+  carried the dot on Bassoons 52 and Violin 169; nothing shown to Sean.
+
