@@ -2938,3 +2938,100 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   A's cuts, the half-head tip growth.
 - NOT VERIFIED: the Novello reading; the kind disagreements in grey; the lost-heads sheet beyond the manager's look.
 
+## Uncovered losses, counted by cause (2026-12-23 night; Sean: "Land the land and count the loss", DECISIONS 2026-12-23; the manager's list -- each row is a wrong reading written THE SAME with the lane's switch off and on, that lost its red bar when the lane made the bar add up; for the recount, ROADMAP 2.601)
+- full-size p5 Flute bar 167, beat 1.5: C6 written for his D6, plain (uncovered by 2.627). FIRST CAUSE: a far head read one
+  place off beyond the staff (the ground of the finder, 2.631; one of Litolff's 47 "one place off").
+- Brahms p1 Clarinet bar 10: a slur G4 -> bar 11 Bb4 where he has none, plain (uncovered by 2.633), and the upper player's
+  Bb4 tie into bar 11 not written. FIRST CAUSE: the page pass abstained on the curve's left end
+  (`continues_in_another_curve`) and the 2.223 box-curve binder bound it to the wrong note (Probe BY: one of 13 wrong among 59
+  arcs written after an abstain; ten of the 13 already hidden on main).
+- full-size p9 Horns bar 293 / Oboe 293 (2.625, landed earlier tonight): ties written wrong inside bars still marked -- NOT
+  hidden; listed here only because the same thing will happen when those bars come right.
+- full-size p3 Violin bars 109 and 112 (2.628 round 2): a Bb an octave low, an extra Bb5, a tie not written -- blue lifted,
+  the bars still marked; causes not traced.
+
+## 2.632 -- the replay tool for a first-stage change (2026-12-23, 15:30-21:40; Opus lane; `origin/lane-2.632` d3a6679fb, 58 commits behind main; STAGED GATHER tooling only: `tools/omr/staged/claim_order_replay.py`, two test files, a paragraph in `docs/running.md`; the manager read the lane's `chain.out`): BUILT AND PROVEN BY IDENTITY -- replaying both publishers' saved page reads on unchanged code gives back EVERY ROW of the record and a BYTE-IDENTICAL MusicXML; a page takes 1 to 5.5 minutes instead of a 5 to 30 minute fresh read. TO LAND (a tool; no switch, no default)
+- CAUSE (the lane's): a first-stage change could only be proven by a fresh page read because nothing could rebuild what the
+  reading held in memory when the page-wide pass started. The slash lane's hand replay rebuilt the boxes from their saved rows
+  but dropped one in-memory mark ("this tall box was read for its heads"), so two tall boxes merged into a neighbour (630
+  heads, not 632) and 9 rows drifted. PROCESS LESSON: a replay is proven by giving the saved record back exactly, row for row
+  -- never by agreeing with itself; every input it rebuilds is re-filed and compared with the record, and every in-memory fact
+  that lives in a row's detail is restored.
+- WHAT IT DOES (`python3 -m tools.omr.staged.claim_order_replay --record X --from STEP --out Y [--page N] [--changed-switch
+  OMR_X] [--force]`; `--list-steps`): rebuilds each page's inputs by the gather's own calls in the gather's order (checked
+  against the gather's source; refuses if a reader is added after the pass); restores the boxes with every fact kept in memory;
+  re-runs the pass through the gather's own driver and the two readers after it -- steps before `--from` must give back their
+  saved rows, steps from it on are filed afresh; NEVER re-runs the OCR and roster steps (their saved rows are filed again);
+  stamps `provenance.replay` `proof: true / false`.
+- THE IDENTITY CONTROL (every row in filing order, ids and every field; only wall-clock and memory keys set aside): full-size
+  Litolff pp 0, 2, 5, 9 -- 154,782 rows, 0 differ, MusicXML byte-identical, from the first step, from the tremolo step and from
+  the clef step; Brahms pp 0, 1, 4 -- 175,671 rows, 0 differ, byte-identical, the same three starts.
+- SHOWN FAILING: an undeclared `OMR_PAGE_TREMOLO=0` is refused; declared, the 11 slashes of Litolff p2 go and 230 beam rows + 4
+  head claims change; `OMR_KEY_PER_SYSTEM` declared is refused (code before every replayable step reads it); the hand replay's
+  omission planted on Litolff p5 gives 630 heads and 8 of the slash lane's 9 drifting rows (the ninth, a beam-ink census row,
+  not reproduced or chased).
+- TIMINGS (seconds a page, fresh read | replay): Litolff p0 291 | 71, p2 1,237 | 136, p5 1,649 | 260, p9 1,848 | 245; Brahms
+  p0 881 | 105, p1 650 | 251, p4 864 | 323. Peak memory 9.6 GB. `--from` does not shorten it (the earlier steps re-run as the
+  self-check).
+- IT REFUSES: a dirty record; any `OMR_*` setting different from the record's other than those named; a named switch nothing
+  spells, or that code before the step reads; a definition under `tools/omr` changed since the record's commit and reachable
+  from code before the step (worked out from the source each run); a rebuilt input that does not match the record; a step that
+  reaches an outside process. `--force` goes on and stamps `proof: false`.
+- NOT COVERED: readers BEFORE the pass (the detector, rescues, far heads -- most of a page's time; a fresh read still); a
+  change to the boxes; cross-page readers (kept, not re-run). NOT VERIFIED: the slow identity test run under pytest itself; a
+  real code change (only switches were planted); a record from another commit.
+- TESTS: 22 unit tests, each control planted to fail; the whole fast tier once: 14,591 passed / 0 failed; check 244.
+- WHAT IT CHANGES FOR A LANE (manager): a GATHER lane whose change sits at or after the page-wide pass proves itself with a
+  replay of the saved records (minutes, 10 GB) and a fresh read only for what the replay refuses.
+
+## 2.631, round 6 (2026-12-23 night; a fresh Opus lane, 37 minutes; `origin/lane-2.631-r6` 256147776; nothing under `tools/` changed; the finder outside the pipeline, `l2631/r6/`; sheets `out/print/2631-r6/`; the lane's counts; the manager looked at the sheet of the nine and read his truth for those bars): THE PROOF OF REACH IS WRITTEN -- on the right far heads Litolff 965 agree / 0 disagree / 244 cannot tell, Brahms 394 / 0 / 34; on Litolff's 52 LOST far heads the finder reads 21 at his place, 7 at ours, 1 elsewhere, silent 23 (Brahms 3: 1 at his place, 2 silent). ON THE 7 "AT OURS" THE PRINT SEEMS TO SIDE WITH THE FINDER: two are the comparison, the rest are questions about his truth
+- CAUSE (the lane's): looked at on the page image with the whole staff, in none of round 5's nine was the finder misreading the
+  print into a wrong pitch -- two were the COMPARISON (our file lost an eighth rest or a head, so the bar's notes are shifted
+  one eighth and the boxed head was paired with his previous note: p1 Flutes 18, p1 Violin I 43); one a box drawn over two
+  heads (p3 Oboe 102: the finder's two heads are his F5+A5; WHICH head the box means is still a box answer); one a real gap
+  (p7 Viola 231: Litolff's ledger lines stop at the stem, so a line through the head shows its end on one side only); the
+  others places where the print seems to differ from his bars. PROCESS LESSON (the lane's): round 5, and the manager, judged
+  these from binarised tight tiles and read them as finder faults -- a lost head is a reader fault only after the page image,
+  whole staff, has been read against both his truth and our pairing.
+- CONTROL: round 5 reproduces exactly (906 / 0 / 303, 368 / 0 / 60; lost 16 / 8 / 1 / 27 and 1 / 0 / 0 / 2).
+- THE STEPS (Litolff | Brahms; lost Litolff his / ours / elsewhere / silent): a ledger end seen on one side only with the stem
+  at the other edge counts as a line, hollow heads only (the same for black heads cost 8 right Brahms heads; "a line through
+  beats a line at the edge" broke Brahms Horn 78 and goes against his 2026-10-06 ruling): 903 / 0 / 306 | 368 / 0 / 60, lost
+  16 / 7 / 1 / 28. The half-head tip growth REMOVED and the thirds rule ON, with one counting rule added (a gap filled only by
+  a ledger line running between two heads is not the heads touching: p2 Bassoons 79, a fourth): 932 / 0 / 277 | 383 / 0 / 45,
+  lost 17 / 7 / 1 / 27. The count carried up the stem from the lower head's own place (never past a head two heads tall or
+  nearer than a fourth): 959 / 0 / 250 | 394 / 0 / 34, lost 18 / 7 / 1 / 26. A line through the OUTERMOST head on its stem is
+  that head's own (never where a head stands further out: Horn 78): 965 / 0 / 244 | 394 / 0 / 34, lost 21 / 7 / 1 / 23.
+- THE 23 STILL SILENT: another head between 6 (thirds whose lower head cannot be placed, an octave with the lower note in the
+  staff, a fourth, a merged fourth, an "f" beside the head); a worn ring cut by its line 5 (hole and line-ends disagree; no
+  counting rule found); the box sits on an in-staff head 3 (Violin 109 twice a pairing matter); ones and twos (a second, Flute
+  250; Trumpets 44 black in the print, hollow in the record).
+- PROOF OF REACH (CLAUDE.md section 6): (1) THE INK SITUATION -- a far head, placed by its ledger lines: lost Litolff 52,
+  Brahms 3; right 1,209 and 428 (the truth-open Flute 168-169 rows kept out). (2) THE RULE (OURS, six sentences): count the
+  heads on the stem from their solid ink, never from their height; a line whose ends stand level with a head's middle runs
+  through it and the head is on that line (one side is enough where the stem hides the other; never where both ends are
+  hidden); two heads touching each other are a third apart (never through a line's ink between them); a chord's upper head is
+  counted on from the lower head's own place (never past a head that cannot be read); a line through the outermost head is that
+  head's own (never with a head further out); black or hollow is read from paper enclosed in the head (never where ink and
+  record disagree). (3) THE DRY RUN on every far head of those pages: reads 21 + 1 lost heads at his place, 7 at ours, 1
+  elsewhere, silent 23 + 2; right heads changed 0; invented 0 (it reads only where a box exists).
+- INK OR BOX: count, rows, lines, through or touching, kind -- ink. STILL BOX: the columns to look in, and WHICH HEAD OF A STACK
+  THE BOX MEANS (the cost shows in Oboe 102). WHAT GATHER DOES NOT FILE TODAY: the page's head size per kind, the stroke map
+  (thin against thick), the staff's lines measured at the head's x, each box's solid core, the stem columns.
+- NOVELLO pp 4-5 (look only): 51 at our written place, 3 differ (the print shows the head against the line the finder names;
+  our file one place high), 14 silent.
+- NUMBERS: sizes from the page's own ink; cuts with both sides shown (the ledger-end boundary at a quarter and three quarters
+  of the head; enclosed paper for the kind; step A's lump cut, not refreshed). DROPPED: the next-oval gaps, the half-head tip
+  growth. STILL USED WITH NO BOUNDARY SHOWN, all of which only SILENCE: 1.25 spaces for a head against the staff, 0.55 / 0.70
+  end-line distance, 1.5 heads for "one head between", 0.3 of a head for "head ink further out", two line thicknesses for thin.
+- HIS TRUTH, read by the manager for the questioned bars (`imslp984073`, carried to the full size): Oboes 32 `r/8 G5/8*3` (his
+  words were about the p and the two voices, not the pitch) -- the print's top line seems to run through the three heads;
+  Bassoon 89 `Cb3+D4/2`, bar 90 `Cn3~+Dn4/2` (he noted the naturals; only the lower note was asked on 12-18) -- a ledger line
+  seems to cut the upper head; Oboe 249 `F5+Ab5/2` (his words: "missing a fermata") -- the top line seems to run between the
+  two heads; Flute 168-169 (round 4). ONE SHEET TO SEAN, `out/print/questions-1223/print_differs_from_answers.png` (page image,
+  clef and key beside each bar). NOT ASKED: Clarinets 18 -- his own words there ("the first two notes that you filled in are a
+  third too high") settled it on 12-13; the lane's reading of the "second chord" is to be checked as a pairing matter (the
+  lost rest shifts the bar by an eighth, as in Flutes 18).
+- OPEN BEFORE A BUILD (manager): where the finder is SILENT on a far head, today's box-centre reading would stand beside it --
+  an old reader beside the new one (his 2026-11-13 ruling); what a silent far head is written as is his call.
+
