@@ -2702,3 +2702,26 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   it): is the height of the pair -- two notes tall against one -- the way to tell two hollow heads a third apart from one head
   with a line through it?
 
+## 2.633, round 2 (2026-12-23 night; a fresh Opus lane, 25 minutes; NOTHING BUILT -- `origin/lane-2.633-r2` 4e007aea1 is round 1 with main merged in; STAGED; each record re-adjudicated once on the merged tree, the rule applied by a scratch wrapper; `l2633/r2/proto.py`, `proto2.py`, `boxslurs.py`): ROUND 1'S TRACE OF THE CLARINET 10 SLUR IS WITHDRAWN -- IT IS NOT ONE CURVE WRITTEN TWICE. IT IS THE UPPER PLAYER'S LONG TIE WITH ITS LEFT END BOUND TO THE WRONG NOTE, BY THE OLD BOX PATH, AFTER THE PAGE PASS ABSTAINED. "AN ARC'S INK IS WRITTEN ONCE" REACHES NOTHING ON EITHER PUBLISHER
+- CAUSE (the lane's): the wrong slur is the upper player's long tie, the dotted-half Bb4 into bar 11's Bb4. The page pass read
+  that curve as run 118 and ABSTAINED: its left end was left open (`continues_in_another_curve`, candidate `2/2/4`). Under the
+  existing rule that a box seen only by an abstained run keeps its old arc, the BOX path wrote the curve anyway (`arc_kind`
+  decided slur on `2/2/18`), putting the left end on the lower player's G4 over the dotted half by a margin of 0.018 of a space
+  (the record keeps the runner-up). The two ends then differ in pitch, so it is a slur G4 -> Bb4. The lower player's two ties
+  (runs 120, 121) are a different curve in different ink: slur strokes {3191, 3497}; ties {3165, 3209, 3214, 3289, 3324} and
+  {3366, 3374, 3532, 3548, 3562}; no overlap. RULE 8's fault (a fallback converts "cannot tell" into an answer) -- and the old
+  reader standing beside the new one (Sean 2026-11-13). PROCESS LESSON: round 1's trace matched the readings by the NOTES they
+  join and the boxes nearby, not by their INK; the record already carries the ink (page strokes per reading) and comparing it
+  would have caught it.
+- THE DRY RUN OF "ONE PRINTED CURVE IS WRITTEN ONCE" ("the same ink" = every page stroke of the slur is among the strokes of the
+  written ties; by ink, no box test; all written tie runs carry their strokes): slurs bound at both ends whose ink is wholly in
+  written ties -- 0 on Brahms pp 0, 1, 4 and 0 on full-size Litolff pp 0, 1, 2, 3, 5, 7, 8, 9. Eight Brahms slurs share ONE
+  stroke with a tie (a slur touching its tie where they meet): kept. Six single boxes decided slur whose ink is wholly in ties
+  were not being written anyway (files byte-identical). REACH 0: no lane, nothing built.
+- WHERE 2.633 STANDS: round 1's gains (Clarinet 10, Horn 68) stand; the one failing row stands -- an older binding fault the
+  cut-off switch uncovers. The two ways on, neither proven, neither in 2.633's fence: where the page pass abstained on an end and
+  the old path's end won by a near-tie, write the arc with that end unread; or mark such an arc blue from the margin the record
+  keeps. The ground of 2.620 / 2.621 and of the abstained-run fallback measured in 2.305 r3.
+- NOT VERIFIED: whether his truth's upper Bb4 tie is lost today because its ink went to this slur (likely); that `page_strokes`
+  and `tip_ink.own` mean the curve's own ink in every case.
+
