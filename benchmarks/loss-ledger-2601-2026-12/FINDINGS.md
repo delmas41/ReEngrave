@@ -3680,3 +3680,35 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: the Litolff truth is carried, not approved, and lacks his four 12-23 corrections; hollow or black is the
   detector's class; in-chord is a box-overlap count; right twins are counted by route, not paired head by head; 2 of the 55
   Litolff first losses did not reappear as off on this tree (not checked why); the page looks are the probe's.
+
+## Probe CC, round 2: a finder for a head RESTING on its last ledger line (2026-12-24 about 13:00-13:10; the same Opus agent, read-only, outside the pipeline, no re-adjudication; every far head on the truth pages read from the rasters; files `probe-CC/r2/` in the manager's scratchpad: `finder.py` (`read2`), `run.py`, `reads.json`, `score6.py`, `changed.json`, `nov.py`, `nov_changes.json`, two Novello crops; NOT looked at by the manager): THE RULE PASSES THE THREE LINES AT SIZE 3 -- 3 OF 15 LOST AT HIS PLACE, 0 RIGHT CHANGED OF 436 (AND 0 OF 715 OTHER RIGHT FAR HEADS), 0 INVENTED -- AND IS SILENT ON THE OTHER 12 FOR THE OLD REASON: THE NOTE'S OWN INK CANNOT BE ISOLATED IN A CHORD. NOT A LANE ALONE; IT BELONGS TO WHICHEVER LANE BUILDS THAT
+- CAUSE (STAGED ADJUDICATE, `adjudicate_notehead_position` taking `far_head_ledger_position`): the ledger reader takes the
+  head's own ring, or a lump inside it, for one more ledger through the middle, counts the real ledger at the head's edge as
+  one "between", and writes the note ON the next ledger out. PROCESS LESSON: rest-or-through is easy once asked alone; what
+  fails is finding the note's own ink where it is fused with chord neighbours, stems or a second head -- where AA, AC, AT, BM
+  and 2.635 C all stopped (the probe's own ledger count was off by one on about 90 right heads at first try). The rule works
+  only as a SECOND WITNESS to the pipeline's count, never as the count.
+- THE FINDER, in a musician's words (OURS): a ledger line meets the head when ink runs across the head's whole width and shows
+  past it on both sides (a hollow head's ring never shows past its own width). RESTS ON IT: no head ink continues on the staff
+  side of that ledger and the head is on its far side -- the note is in the space beyond that ledger. THROUGH IT: the head
+  continues on both sides -- nothing changes. NEVER: a line it cannot see showing past the head; the staff's own outer line;
+  ink that is not one whole head (wider or narrower than this page's heads, taller than wide); a count the pipeline's own
+  count does not allow; any move where the pipeline gave no count. Nothing is measured against a staff space (Sean 12-23);
+  the only size is the staff line's own thickness at the head. Every value read from ink; the box says only where to look;
+  one fixed number not from the page (the stub shows 2 px past the head).
+- DRY RUN: Litolff lost 14: 3 at his place (Trumpets 18 black, Oboe 87 hollow, Violin 157 hollow), 0 elsewhere, 11 silent;
+  right 315: 0 changed, 108 agree, 207 silent; the other 542 right far heads 0 changed. Brahms lost 1 (Bassoon 62) silent;
+  right 121: 0 changed, 63 agree, 58 silent; the other 173 right 0 changed. Why silent: 6 have no pipeline count (r8 group B),
+  Flute 213 and Violin I 43 no ledger seen meeting the head, Flute 219 part of the head found, Bassoons 79 line thickness
+  unreadable, Flute 245 two heads stacked. Flute 167 (p5) moved to his place BY LUCK (no ledger touches it on the page):
+  a page question, not a gain.
+- 2.635 C's two movers: p1 Violin I 43 beat 0.5 -- the finder is silent; the probe's crop shows the head on a short stub with
+  one line between it and the staff (his B5), against the manager's earlier whole-staff reading of ON ledger 2: a truth
+  question. p8 Flute 250 -- two black heads side by side, ON ledger 4 as written; silent (two heads wide).
+- NOVELLO pp 4-5 (70 far heads): 25 agree, 43 silent, 2 changed (p4 staff 15, p5 staff 16, black heads with a natural, ON
+  ledger 3 -> the space beyond ledger 2; the probe's own look agrees with the finder; not Sean's).
+- VERDICT: meets the gate at size 3 on Litolff, 0 on Brahms. NOT OPENED. The 12 silent cases need the head's own ink
+  isolated in a chord -- the same wall as the one-head-or-several reader (parked at round 7) and Probe BM. ON THE LEDGER as a
+  ready second witness for that lane.
+- NOT VERIFIED: the cut-offs (one line's thickness, half the head on its far side, head widths within 25-30% of the page's)
+  were chosen by looking at these dry runs, not measured on marks Sean has judged; the carried truth; the Novello reading.
