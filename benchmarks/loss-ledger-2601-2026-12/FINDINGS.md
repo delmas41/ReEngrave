@@ -2725,3 +2725,38 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: whether his truth's upper Bb4 tie is lost today because its ink went to this slur (likely); that `page_strokes`
   and `tip_ink.own` mean the curve's own ink in every case.
 
+## 2.627, round 1 (2026-12-23, 15:30-20:00; Opus lane; `origin/lane-2.627` 541a6255d, 69 commits behind main, not merged; switch `OMR_RESTING_PLAYERS_WHOLE_BAR`, an allow-list, OFF; STAGED ADJUDICATE (`rhythm._page_ink`, `_rest_by_line_and_side`) + EXPORT (`_resting_players_whole_bar`); re-adjudications of the saved page records, both arms the lane's own; the manager scored the lane's saved compare files for full-size pp 1, 2, 3, 5, 7, 8, 9 -- they agree): BUILT -- THE RESTING PLAYER'S WHOLE REST IS THAT PLAYER'S WHOLE BAR; ON HIS PAGES 29 ITEMS MOVE TO RIGHT, 0 RIGHT GO WRONG; ONE OLDER WRONG PITCH (Flute 167, C6 for his D6) LOSES ITS COVER AND STANDS PLAIN
+- CAUSE (the lane's): the 2.531 rule (a rest hanging from a line is a whole rest, one sitting on it a half) is right, but on
+  EVERY saved record no page claim that carries `page_strokes` has a `family`, so `rhythm._page_ink` named the rest's own
+  claimed ink by its stroke-list text and the rule refused it as `ink_owned_by:whole_rest`. Where the rest was read, 2.257's
+  three conditions refused it its own voice whenever the notes did not fill the bar. At Flute 167 the boxed rest and the 2.600
+  search read ONE block twice (the stroke's centre lies half a pixel above the box's top edge, so a box-centre test missed it).
+  PROCESS LESSON: a field that is empty on every record makes a correct rule look as if it misfires -- count a field on a real
+  record before tuning the rule that reads it; joining marks by box centre fails by a fraction of a pixel, join by shared ink.
+- THE RULE, three steps: (a) a claim with no family whose owner is the whole rest or a rest is the rest's OWN ink (never ink
+  owned by a dynamic, an arc, a head); (b) a decided whole rest beside a chord on a shared wind staff is the resting player's
+  whole bar, its own voice from beat 1, sized to the meter in force (never a half rest, a one-player staff, or notes stemmed
+  both ways; the size from the meter, never the bar sum); (c) one block seen twice is one rest -- joined by shared stroke,
+  never by box. 2.257's "the others fill the meter" is replaced by the ink reading plus "a whole rest is the bar"; "no stem
+  down" is dropped (one line is stemmed by pitch), its case kept as a never.
+- HIS PAGES, ON against unset (unset byte-identical to the baselines; Brahms ON = OFF): rests unwritten -> right 15 (p5 nine);
+  extras gone 7; pitch wrong -> right 2, unwritten -> right 2; values unwritten -> right 3. right -> wrong 0, right -> gone 0.
+  TWO WRONG-WAY ROWS: p5 Oboe 159 a wrong whole rest gone (his eighth rest is never read: the same first cause as Clarinet 163);
+  p5 FLUTE 167 beat 1.5 -- pitch unwritten -> wrong, PLAIN, HIDDEN: the head is read C6 (his D6) in both arms; unset it was
+  written four beats late inside a red bar, ON it stands at its beat in a bar no longer red. An older far-head misread (one
+  place off beyond the staff: 2.631's ground), uncovered. Red bars 31 -> 29 on the pp 2, 5, 9 record; notes not written -1,
+  -8, -1; blue +2 (Oboe 159).
+- TESTS: controls on real rows (Flute 166, 223, 167, Oboe 268/33; the nevers Flute 284 a dynamic, a Brahms arc, Mozart half
+  rests; the one-player and two-voice nevers are DERIVED from real bars, not his marks); the symbol's set unset 1,376 passed; ON
+  one old synthetic test of 2.257's bar-sum rule pinned to the switch off with the new rule asserted on the real Oboe 268 bar;
+  the whole fast tier ONCE, ON, final head: 14,530 passed / 0 failed. Check 244.
+- LEFT FOR THE LEDGER: Flute 160 (boxed as a quarter rest); Flute 284 (its stroke's owner calls the ink a dynamic though a
+  whole-rest claim also names it); Clarinet 277 not traced; Clarinet 163 and Oboe 159 (an eighth rest never read); about 18
+  Brahms whole-rest blocks that hang but are refused as owned by an arc, head, ledger line or accidental (not checked); 2.600's
+  exclusion by box centre (`rest_search._other_players_whole_rest`) should go by ink.
+- NOT VERIFIED: a resting player in the UPPER voice (Brahms Horn 21: the rule always puts the rest in the lower voice); pp 4
+  and 6; nothing run against today's main.
+- A LIKENESS ACROSS TONIGHT'S LANES (manager, OURS): 2.627 (Flute 167's pitch), 2.633 (Clarinet 10's slur) and 2.625 round 1
+  (Horn 293's tie) each make a bar add up and thereby strip the red bar from an OLDER wrong reading inside it, which the
+  checker then counts as hidden. The red bar was the only mark those readings had.
+
