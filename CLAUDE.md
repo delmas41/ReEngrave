@@ -139,6 +139,11 @@ step, after the heads are read (ROADMAP 2.223).
   written AND flagged blue `#1F6FEB`, carrying its candidates) or UNREAD
   (marked red, nothing invented). *"I don't want any hidden. I can't fix
   those."*
+- **Nothing boxed or seen is dropped** (Sean, 2026-12-24: *"I don't want anything that's boxed or seen to be lost in the
+  process. We can write it in red or blue, or even just have a note in that spot that there's something that we couldn't
+  read. But I don't want anything dropped that could actually be a symbol."*). Ours: a reader that refuses files what it
+  read and why; every box, observation or decided reading ends as the symbol written, a red mark, or a note at that spot
+  (ROADMAP 2.639 audits the sites; not built).
 - **A note is an eighth only on evidence** — a flag or beam read on its
   stem, or a value shared from it. Bar arithmetic may CONFIRM a value the
   page already supports; it never SUPPLIES one, and never shortens a note
