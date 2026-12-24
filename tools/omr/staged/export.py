@@ -482,6 +482,21 @@ def filled_clef_only_clef_blue_enabled() -> bool:
     return os.environ.get(FILLED_CLEF_ONLY_CLEF_BLUE_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
+#: ROADMAP 2.628 round 2 (flag `OMR_FILLED_KEY_ONLY_KEY_BLUE`, an ALLOW-list: only 1 / true / yes / on enables; unset = OFF). Sean 2026-12-23, asked whether
+#: under a key we filled in for the part only the key should be blue and the plainly read notes black: *"Yes, just the key in blue"*. As a musician says
+#: it (ours): where the part's key signature was filled in and not read, the KEY SIGNATURE carries the blue (the key written blue, the word "key" over the
+#: line's first bar, as the clef's word of 2.481/2.628); a note whose place on the staff was read plainly and that carries no accidental doubt of its own
+#: is written black. NEVER a note with a doubt of its own (only the reason "the key was filled" is lifted; every other reason on the note stands); never
+#: the key written plain. Only a DECIDED INFER key is lifted (`fill_part_key`): a key still narrowed to candidates is no verdict here and is not touched.
+FILLED_KEY_ONLY_KEY_BLUE_ENV = "OMR_FILLED_KEY_ONLY_KEY_BLUE"
+FILLED_KEY_INFER_DECIDER = "infer:fill_part_key"
+
+
+def filled_key_only_key_blue_enabled() -> bool:
+    """ROADMAP 2.628 round 2: allow-list, OFF unless 1 / true / yes / on."""
+    return os.environ.get(FILLED_KEY_ONLY_KEY_BLUE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
     """READ -> None. GUESSED -> `{rule, stage, quantity, candidates, chosen}`.
 
@@ -524,6 +539,8 @@ def guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
                     and (b.get("decider") or "").startswith("infer:"):
                 if filled_clef_only_clef_blue_enabled() and b.get("decider") == FILLED_CLEF_INFER_DECIDER:
                     continue    # ROADMAP 2.628: the clef carries this doubt (blue, `clef_unseen`); every other reason on the note stands
+                if filled_key_only_key_blue_enabled() and b.get("decider") == FILLED_KEY_INFER_DECIDER:
+                    continue    # ROADMAP 2.628 r2: the key carries this doubt (blue, `key_filled`); every other reason on the note stands
                 return {"stage": "INFER",
                         "rule": b["decider"][len("infer:"):],
                         "quantity": b["quantity"],
@@ -1265,6 +1282,18 @@ def clef_unseen(rec: Any, staff_key: str) -> bool:
     return bool(v) and filled_clef_only_clef_blue_enabled() and v.get("outcome") == "decided" and v.get("decider") == FILLED_CLEF_INFER_DECIDER
 
 
+def key_filled(rec: Any, staff_key: str) -> bool:
+    """ROADMAP 2.628 r2 (`OMR_FILLED_KEY_ONLY_KEY_BLUE`): is this staff's header key one INFER filled in for the part (`fill_part_key`: the document's
+    majority, the part's other systems, or the staff's own earlier printed key kept) and not read off this staff's ink? Read off the verdict's own decider."""
+    v = rec.verdict(Q.KEY_SIGNATURE, staff_key)
+    return bool(v) and filled_key_only_key_blue_enabled() and v.get("outcome") == "decided" and v.get("decider") == FILLED_KEY_INFER_DECIDER
+
+
+def header_key_filled_at(run: Any, i: int) -> bool:
+    """ROADMAP 2.628 r2: bar `i` of `run` stands under its FILLED header key (no key change read or guessed inside the line at or before it)."""
+    return bool(getattr(run, "key_filled", False)) and run.fifths is not None and not any(b <= i for b in (run.key_from_bar or {}))
+
+
 def header_clef_guessed_at(run: Any, i: int) -> bool:
     """ROADMAP 2.481: bar `i` of `run` stands under its GUESSED header clef (no clef change read at or before it)."""
     return bool(getattr(run, "clef_unseen", False)) and not any(b <= i for b in (run.clef_from_bar or {}))
@@ -1325,6 +1354,8 @@ class StaffRun:
     #: ROADMAP 2.481: the header clef rests on priors only (no clef mark read; `adjudicators.clef.CLEF_UNSEEN_REASON`,
     #: filed only with `OMR_CLEF_UNSEEN_GUESS` on) -- written as it was, in blue, with a blue "clef" over the run's first bar.
     clef_unseen: bool = False
+    #: ROADMAP 2.628 r2 (`OMR_FILLED_KEY_ONLY_KEY_BLUE`): the header key was filled in by INFER, not read -- written in blue with a blue "key" over the run's first bar.
+    key_filled: bool = False
     #: ROADMAP 2.251 (CLAUDE §4): bars holding a head that stands after a clef printed inside this staff whose KIND was not read --
     #: the head has no pitch and is not written; the bar carries a red "clef?" mark so it is never silently short.
     unread_clef_bars: set = field(default_factory=set)
@@ -1647,6 +1678,7 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
         ks = rec.value(Q.KEY_SIGNATURE, key)
         run.fifths = int(ks) if isinstance(ks, int) else None
         run.key_from_bar, run.key_mark_from_bar = _key_changes_by_bar(rec, run)
+        run.key_filled = key_filled(rec, key)
         run.meter = rec.value(Q.METER, f"system/{run.page}/{run.system}")
         name = rec.value(Q.PART_NAME, key)
         run.name = name if isinstance(name, str) else None
@@ -8642,6 +8674,10 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                     # ROADMAP 2.481: a clef no mark supports is written as chosen, in blue
                     attrs = attrs.replace("<clef>", f'<clef color="{GUESS_COLOR}">', 1)
                     counters["clefs_guessed_written"] += 1
+                if key != prev["key"] and header_key_filled_at(run, i) and "<key>" in attrs:
+                    # ROADMAP 2.628 r2: a key INFER filled in for the part is written as chosen, in blue
+                    attrs = attrs.replace("<key>", f'<key color="{GUESS_COLOR}">', 1)
+                    counters["keys_filled_written"] += 1
                 lines.append(attrs)
                 prev = {"clef": clef_here, "key": key, "time": meter,
                        "condensed": condensed}
@@ -8666,6 +8702,14 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                              '        </direction-type>\n'
                              '      </direction>')
                 counters["clef_guess_marks"] += 1
+            if i == 0 and header_key_filled_at(run, i):
+                # ROADMAP 2.628 r2 (CLAUDE §4): the line's key rests on no key read -- said in blue over its first bar on every line it governs
+                lines.append('      <direction placement="above">\n'
+                             '        <direction-type>\n'
+                             f'          <words color="{GUESS_COLOR}">key</words>\n'
+                             '        </direction-type>\n'
+                             '      </direction>')
+                counters["key_guess_marks"] += 1
             if i in (run.unread_clef_bars or ()):
                 # ROADMAP 2.251 (CLAUDE §4): heads in this bar stand after a printed clef whose kind was not read; they carry no pitch
                 # and are not written -- the bar says so, in red, above the staff

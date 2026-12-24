@@ -59,6 +59,9 @@ RED = "#D00000"
 OUR_BLUE_REASON_WORDS = frozenset({"tie or slur: follows a guessed note", "slur end: its curve carried on",
                                    "slur end: its tip just past this note",     # (2.608: `arc_open_end.GUESS_WORD`, `PASSED_WORD`)
                                    "arc: ends not joined"})     # (2.621: `arc_seen_not_joined.WORD`, the words on an arc seen and not joined)
+#: ROADMAP 2.628 r2: the blue words that FLAG a guessed header fact -- "clef" (2.481 / 2.628) and "key" (2.380's guessed key change, 2.628 r2's filled key).
+#: Ours, never printed on the page: not a word of his, so neither right nor wrong nor extra; counted on their own line (`guess_flags_in`).
+GUESS_FLAG_WORDS = frozenset({"clef", "key"})
 EDITION_OF = {"litolff": "imslp984073", "brahms": "imslp317803"}
 PLATE_OF_EDITION = {v: k for k, v in EDITION_OF.items()}
 
@@ -604,6 +607,16 @@ def mark_kind(k: str) -> str:
     return "word"
 
 
+def guess_flags_in(xml: str) -> Dict[str, int]:
+    """ROADMAP 2.628 r2: how many of OUR guess-flag words (blue "clef" / "key", `GUESS_FLAG_WORDS`) the file wrote, by word: counted on their own
+    line, never scored as a word of his. The whole file (every page it holds)."""
+    n: Counter = Counter()
+    for w in ET.fromstring(xml).iter("words"):
+        if (w.get("color") or "").upper() == BLUE.upper() and (w.text or "").strip() in GUESS_FLAG_WORDS:
+            n[(w.text or "").strip()] += 1
+    return dict(n)
+
+
 def part_marks(part: ET.Element) -> List[List[str]]:
     """The names of `part_marks_timed`, per bar (what a bar's marks are scored on)."""
     return [[k for k, _t in ms] for ms in part_marks_timed(part)]
@@ -651,7 +664,7 @@ def part_marks_timed(part: ET.Element) -> List[List[Tuple[str, Optional[float]]]
                     if col == BLUE.upper() and txt.lower().startswith("dyn"):
                         ks.append(("dyn?", round(t / div, 4)))
                         continue
-                    if col == BLUE.upper() and txt in OUR_BLUE_REASON_WORDS:
+                    if col == BLUE.upper() and (txt in OUR_BLUE_REASON_WORDS or txt in GUESS_FLAG_WORDS):
                         continue
                     if txt and not norm_mark(txt):
                         ks.append((txt, round(t / div, 4)))
@@ -714,7 +727,7 @@ def part_mark_flags(part: ET.Element) -> List[Dict[str, str]]:
                 if (w.get("color") or "").upper() != BLUE.upper():
                     continue
                 txt = (w.text or "").strip()
-                if txt in OUR_BLUE_REASON_WORDS:
+                if txt in OUR_BLUE_REASON_WORDS or txt in GUESS_FLAG_WORDS:
                     continue
                 if txt.lower().startswith("dyn"):
                     fl["dyn?"] = "blue"
@@ -1587,7 +1600,7 @@ def score_file(xml: str, plate: str, pages: Optional[Iterable[int]] = None, trut
     name_first_losses(items)
     P = w.pairing
     return dict(plate=plate, items=items, covered=covered, not_covered=not_covered, bars=bars, unplaced=w.unplaced, measures=w.measures,
-                multi_cell=w.multi_cell, unpaired_slurs=unpaired, slur_counts=sl_counts,
+                multi_cell=w.multi_cell, unpaired_slurs=unpaired, slur_counts=sl_counts, guess_flags=guess_flags_in(xml),
                 paired_by="place" if P is not None else "cell number (no record beside the file)",
                 cuts=P.cut_systems if P is not None else [],
                 place_counts=dict(no_box=P.no_box, outside=P.outside, stray=P.stray) if P is not None else None,
@@ -2313,7 +2326,8 @@ def compare_files(off_xml: str, on_xml: str, plate: str, pages: Optional[Iterabl
                 off=dict(tally=tally(ai), bars=a["bars"], unplaced=a["unplaced"], not_covered=a["not_covered"], unpaired_slurs=a["unpaired_slurs"]),
                 on=dict(tally=tally(bi), bars=b["bars"], unplaced=b["unplaced"], not_covered=b["not_covered"], unpaired_slurs=b["unpaired_slurs"]),
                 **cmp_, answered_bars={str(p): len(truth[(plate, p)]) for p in all_pages},
-                paired_by=dict(off=a["paired_by"], on=b["paired_by"]), cuts=dict(off=a["cuts"], on=b["cuts"]))
+                paired_by=dict(off=a["paired_by"], on=b["paired_by"]), cuts=dict(off=a["cuts"], on=b["cuts"]),
+                guess_flags=dict(off=a["guess_flags"], on=b["guess_flags"]))
 
 
 def compare_naturals(off_hosts: Sequence[dict], on_hosts: Sequence[dict], plate: str, answers=None) -> Optional[Dict[str, Any]]:
@@ -2501,6 +2515,11 @@ def render(res: Dict[str, Any], nat: Optional[Dict[str, Any]] = None, list_moves
     L.append("  OFF -> ON, by kind (moved items only; every other item of his bars is the same in both):")
     L.extend(moves_table(res))
     L.append("  " + verdict_line(res))
+    gf = res.get("guess_flags")
+    if gf:
+        # ROADMAP 2.628 r2: OUR blue "clef" / "key" words are flags, not words of his: not scored, counted here
+        L.append("  guess flags (blue words of ours, not scored): OFF %d -> ON %d  %s" % (
+            sum(gf["off"].values()), sum(gf["on"].values()), "; ".join("%s %d -> %d" % (k, gf["off"].get(k, 0), gf["on"].get(k, 0)) for k in sorted(set(gf["off"]) | set(gf["on"])))))
     if list_moves:
         L.extend(bad_rows(res))
     if nat is not None:
@@ -2590,6 +2609,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                 v = t[k]
                 print("  %-14s wrong %4d (%s)  unread %4d (%s)  right %4d" % (
                     KIND_LABEL.get(k, k), v.get("wrong", 0), _split_text(v, "wrong") or "-", v.get("unread", 0), _split_text(v, "unread") or "-", v.get("right", 0)))
+        if res.get("guess_flags"):
+            print("  guess flags (blue words of ours, not scored): %s" % ("; ".join("%s %d" % kv for kv in sorted(res["guess_flags"].items()))))
         seen_ = Counter("%s %s" % (i["kind"], i.get("seen_how")) for i in res["items"] if i["verdict"] == "seen")
         if seen_:
             # ROADMAP 2.621: arcs seen and drawn blue with their kind open -- never right, counted apart (his arc: both ends his notes / one note off / further;
