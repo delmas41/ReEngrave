@@ -2157,16 +2157,6 @@ def _wedge_reading(shape_row):
     subjects_from=Q.AUG_DOT,
 )
 def adjudicate_dot_role(ev: Evidence) -> Ruling:
-    """A small filled dot's ROLE (`_dot_role_by_place`, below); with ROADMAP 2.629's switch ON a dot it decided "staccato" is then asked whether it
-    is a dot at all and which head stands nearest it (`_staccato_on_its_own`). Switch unset: `_dot_role_by_place`'s ruling, untouched."""
-    from .. import staccato_ink as _SI
-    r = _dot_role_by_place(ev)
-    if _SI.enabled():
-        r = _staccato_on_its_own(ev, r)
-    return r
-
-
-def _dot_role_by_place(ev: Evidence) -> Ruling:
     """A small filled dot's ROLE -- does it lengthen the note (augmentation)
     or mark it short (staccato) -- ROADMAP 2.12c.
 
@@ -2436,10 +2426,11 @@ def _dot_role_by_place(ev: Evidence) -> Ruling:
         if dist < best_dist:
             best_dist, best_owner = dist, key
     if best_owner is not None:
-        return Ruling(value="staccato",
+        # ROADMAP 2.629 (`OMR_STACCATO_DOT_ON_ITS_OWN`, built OFF): a decided staccato is asked whether it is a dot at all and which head stands nearest
+        return _staccato_on_its_own_if_on(ev, Ruling(value="staccato",
                       reason="centred_and_offset_from_a_head", used=used,
                       detail={**detail, "owner": best_owner,
-                              "articulation": "staccato"})
+                              "articulation": "staccato"}))
 
     if keep_foreign:
         # ⚠️ lane-staccato-unread: nothing of THIS staff's holds the dot, but a
@@ -2448,11 +2439,11 @@ def _dot_role_by_place(ev: Evidence) -> Ruling:
         # standing over a note's column can never become lengthening.
         fowner = _foreign_staccato_owner(dot_box, foreign_targets, space)
         if fowner is not None:
-            return Ruling(value="staccato",
+            return _staccato_on_its_own_if_on(ev, Ruling(value="staccato",           # ROADMAP 2.629, as above
                           reason="centred_and_offset_from_a_head", used=used,
                           detail={**detail, "owner": fowner,
                                   "articulation": "staccato",
-                                  "head_owned_elsewhere": True})
+                                  "head_owned_elsewhere": True}))
     if keep_foreign:
         # ⚠️ LAST, and only where nothing of THIS staff's fits either window:
         # the dot trails the note immediately to its left even though another
@@ -2543,7 +2534,7 @@ REACH_STEM_MIN_SPACES = 2.0
 # ════════════════════════════════════════════════════════════════════════════
 # ROADMAP 2.629 (`OMR_STACCATO_DOT_ON_ITS_OWN`, built OFF, allow-list) -- A STACCATO IS A SMALL ROUND DOT STANDING ON ITS OWN, AND IT BELONGS TO THE
 # NOTE WHOSE HEAD STANDS NEAREST IT, ON EITHER STAFF. The rules, their nevers and their evidence: `staccato_ink.py`'s module docstring. These helpers
-# read the record for them; they run only on a dot `_dot_role_by_place` already DECIDED "staccato" (never an augmentation dot, never an abstention:
+# read the record for them; they run only on a dot `adjudicate_dot_role` already DECIDED "staccato" (never an augmentation dot, never an abstention:
 # 2.243's guard -- a dot is never refused on an arc's claim -- is untouched, since rule A asks no claim but its own note's, a read word's and a read
 # dynamic's).
 # ════════════════════════════════════════════════════════════════════════════
@@ -2608,8 +2599,14 @@ def _staccato_heads(ev: Evidence, cell) -> list:
     return out
 
 
+def _staccato_on_its_own_if_on(ev: Evidence, r: Ruling) -> Ruling:
+    """ROADMAP 2.629's switch at `adjudicate_dot_role`'s two staccato returns: unset, the ruling as it was built."""
+    from .. import staccato_ink as _SI
+    return _staccato_on_its_own(ev, r) if _SI.enabled() else r
+
+
 def _staccato_on_its_own(ev: Evidence, r: Ruling) -> Ruling:
-    """ROADMAP 2.629 rules A and B on a dot `_dot_role_by_place` decided "staccato" (module section above; `staccato_ink.py`). Anything else, and any
+    """ROADMAP 2.629 rules A and B on a dot `adjudicate_dot_role` decided "staccato" (module section above; `staccato_ink.py`). Anything else, and any
     dot whose ink cannot be read, is returned unchanged."""
     from .. import staccato_ink as _SI
     if r is None or r.value != "staccato":
