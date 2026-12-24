@@ -13,6 +13,10 @@ measurement; this file is the WHEN and WHAT of each commit.
 
 - STAGED GATHER (`slash_in_order`, `page_tremolo.in_order_enabled`, `claim_order.TREMOLO_ORDER_WITH`): the tremolo slash is read on the page in its own turn in the claim order, by ink. A slash is a short thick bar whose ink crosses its stem; a ledger line, a beam or a word's letter is never one; heads on a slash's ink are declined. Round 7 removed a 17 GB memory peak (one page-sized mask per head, now a crop). On Sean's bars nothing goes right -> wrong, and his 16 Brahms p0 slash boxes still read. Switch `OMR_SLASH_READ_IN_ORDER_BY_INK` default ON (deny-list: 0/empty/false/no/off turns it off). Measures: `benchmarks/loss-ledger-2601-2026-12/FINDINGS.md`, "2.623, round 6" and "round 7".
 
+## 2026-12-23 -- ROADMAP 2.632 LANDED (lane-2.632, d3a6679fb; branch land-2.632): a tool gives a lane's saved page read back row for row, no switch
+
+TEST TOOLING, STAGED: `tools/omr/staged/claim_order_replay.py` re-runs the page-wide pass from one reader to its end on a saved page read. Both publishers' saved records come back row for row (154,782 and 175,671 rows, 0 differ) with byte-identical MusicXML; it refuses what it cannot prove (it checks the gather's reader order against the gather's source). No flag, no default, no pipeline change. Fast tier on the merged tree: 14663 passed / 0 failed.
+
 ## 2026-12-23 -- ROADMAP 2.628 round 2 LANDED (lane-2.628-r2, 2edede9ec; branch land-2.628-r2): under a filled key only the key is blue, default ON
 
 - STAGED EXPORT (`export.guess_of`, `export.key_filled`, `export.header_key_filled_at`, flag `OMR_FILLED_KEY_ONLY_KEY_BLUE`, deny-list: 0, false, no or off disables; unset and empty = ON): under a key INFER filled in for the part (`fill_part_key`) only the key is flagged (blue key, blue "key" over the first bar of each line), and a note whose place was read plainly is written black; 56 plainly read notes on Sean's pages go black, 0 right to wrong. Never a note with a doubt of its own, never the key written plain. The round-2 test's default pins now say unset = ON, "0" = the old behaviour.
