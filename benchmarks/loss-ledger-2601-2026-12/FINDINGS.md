@@ -3150,3 +3150,26 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   finder (outside the pipeline) already reads 14 of those 18 at his place. Proposed to Sean as one lane; B, D, E stay on the
   ledger.
 
+## 2.630, round 1 (2026-12-23, 22:15-23:50; Sonnet lane; `origin/lane-2.630` ab0b761f0; switch `OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN`, an allow-list, OFF; STAGED EXPORT `_mark_kept_onsets`; the lane's counts; the manager checked the branch (6 files), unset = main byte for byte on all four records, and scored the nine compare files: no mark moves between right, wrong and not written): CLEAN -- 19 NOTES BEFORE A HOLE TURN FROM BLUE TO PLAIN, 16 CHECKED RIGHT, 0 WRONG, 3 NOT JUDGED; LANDING DISPATCHED
+- CAUSE (the lane's): a bar with a hole makes every note read before it a "kept" note, written blue only because "its beat rests
+  on nothing having been missed before it"; where other instruments' plainly read notes stand on that beat the reason is
+  answered. PROCESS LESSON (the lane's): it first placed each head by its box, then moved to the head's own ink (`Q.HEAD_INK`,
+  the trimmed oval) -- the file came out identical on these records, so the box hid no error here, but the value is now ink.
+- THE RULE AS BUILT: a note before the hole, with no doubt of its own, turns plain when at least one other staff has a plainly
+  read head on the same beat in a bar that adds up, standing in its column, and no plain head of ANOTHER beat stands in its
+  column; a witness is never itself a guess and every earlier event in the witness's voice is plain. NEVER a note after the hole,
+  a rest, a note with its own doubt; the bar stays red. "The same column": within half the system's median head width -- the
+  boundary shown both ways: right notes sit 0 to 0.16 head widths from a same-beat head, wrong ones 0.71 or more; a sweep from
+  0.1 to 1.0 gave 0 wrong. INK OR BOX: where each head stands -- ink; the beat -- our file's own onset.
+- DRY RUN ON THE REAL PATH (his nine pages; the study's 53 | 2 were not reproduced): blue kept notes before a hole with no other
+  doubt 23 (Brahms 17, Litolff 6); the rule turns 19 plain -- 16 right, 0 wrong, 3 not judged (Litolff page 0, no truth); it
+  refuses the 3 Litolff notes whose column names another beat and 2 Brahms ones: ALL FIVE of his judged-wrong ones stay blue.
+  Rests before the hole 6 (none judged right; left blue, his word was "notes"); 42 notes after a hole stay blue.
+- THE PROOF: unset byte-identical to main (MusicXML and report) on f013, f0259, f078, br014; ON changes only the guess mark and
+  colour of the turned notes; blue marks 334 -> 333, 413 -> 411, 241 -> 240, Brahms 262 -> 247; Brahms p1 11 and p4 4 turned, all
+  right; Litolff p5 one, right. Controls from seven real bars, each guard shown failing (28 tests); the whole fast tier ONCE, ON:
+  14,691 passed / 0 failed. Check 244.
+- TO THE LEDGER: the LilyPond writer still marks every kept note blue (its call of `_mark_kept_onsets` lacks the column facts) --
+  the two written files disagree on these 19, on the careful side; ON, the column pass copies the parts once (7-15 s a record
+  here; a whole movement's memory not measured). NOT VERIFIED: whole-movement reach; the symbol set with the switch unset.
+
