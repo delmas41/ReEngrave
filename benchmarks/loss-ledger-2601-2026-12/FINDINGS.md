@@ -3068,3 +3068,42 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   like-looking neighbour we read right -- which rule placed it (ledger-line count or box middle), what it counted, and where the
   two part ways; then grouped by that first cause. Until then no ink rule is built for them.
 
+## 2.631, round 7 (2026-12-23, 22:55-23:25; a fresh Opus lane, 26 minutes; `origin/lane-2.631-r7` f88620c7e; nothing under `tools/`; `l2631/r7/` -- `pair7.py`, `sc7.py`, `own7.py`; the lane's counts, not checked by the manager): SEAN'S GUESS COUNTED -- NO SILENT HEAD IS THE OTHER STAFF'S. TWELVE OF THE "LOST FAR HEADS" WERE NEVER FAR-HEAD LOSSES; 41 | 1 ARE. NO NEW RULE SURVIVED: THE FINDER STAYS SILENT ON 247 | 34 RIGHT HEADS
+- CAUSE AND LESSON (the lane's): the silent heads are silent for a reason inside their own staff -- what the one line at the
+  head's own edge does to it (through or only touching), and chord-mates that hide lines. Twelve "lost" rows came from the
+  comparison (paired by an onset our file had shifted) or from the truth file. FIX THE COMPARISON BEFORE COUNTING WHAT A READER LOST.
+- CONTROL: round 6 reproduces row for row. THE COMPARISON REBUILT: his events paired with ours in the bar's print order (left to
+  right by our boxes; where counts differ, only pairings every best alignment gives), heads on a stem paired from the staff
+  outward, exact matches never undone, and an override table of his five answers of tonight with their quotes. New gate: Litolff
+  969 agree / 0 disagree / 247 cannot tell, Brahms 394 / 0 / 34.
+- LOST FAR HEADS BY FIRST CAUSE, Litolff 53 rows: 41 TRULY LOST BY THE FAR-HEAD READING (the finder: 22 at his place, 0 at ours,
+  0 elsewhere, 19 silent); 5 the truth file (Oboes 32 three times, Bassoon 89, Oboe 249); 2 a rest or head lost earlier in the
+  bar (Flutes 18, Violin I 43); 1 print against recorded bar (Clarinets 18); 1 a box over two heads (Oboe 102); 2 our octave
+  Bb4 paired late (Violin 109 twice); 1 an extra event in our file (Flute 250). Brahms: 1 lost (Bassoon 62, read at his place),
+  2 extra events in our file.
+- HIS GUESS ("a good amount of those far notes that it can't tell might be notes in different staffs"), by ink (`own7.py`):
+  whose ladder of ledger lines reaches the head -- own staff only | neighbour only | both | neither | no neighbour: Litolff
+  silent-right 197 | 0 | 0 | 21 | 26, agreeing 851 | 0 | 1 | 51 | 66, silent-lost 11 | 0 | 1 | 6 | 2; Brahms silent-right 25 | 0
+  | 0 | 0 | 9, agreeing 336 | 0 | 0 | 2 | 56. The neighbour's ink in the head's own columns: 30% of silent against 24% of agreeing
+  (Brahms 40% | 28%); head past the middle of the gap 4% | 5%. "Ownership before placement" dry run: Litolff +2, Brahms breaks
+  Horn 78 -- DROPPED. THE GUESS DOES NOT HOLD (he said the same of the 23 on the sheets: "None of them belong to a different staff").
+- SILENT HEADS BY THE ONE REASON (right | lost; Litolff, Brahms): the line at the head's own edge read two ways, unsure or hidden
+  84 | 5, 9 | 0; another head between the staff and ours 60 | 6, 20 | 0; a hollow head's ring and the line through it disagree
+  45 | 5, 2 | 0; head count unsure 27 | 1, 2 | 0; the head meets no line 23 | 0, 1 | 0; ink kind against record or box on paper
+  8 | 2, 0 | 0. LIKENESS: 152 | 10 (Brahms 12) are one thing -- what the line at the head's edge does to it.
+- RULES TRIED AND DROPPED: "notes side by side at the same height in one bar stand on the same line" (1007 / 0 / 209, 399 / 0 /
+  29 but two lost heads read at our wrong place, and its boundary overlaps: the same place differs by up to 0.47 of a head, a
+  different one by as little as 0.00 -- a measurement in the sense of his "measurements don't work"); "count the ladder" (wrong on
+  67 | 23 heads the finder already reads).
+- THE NUMBERS: two line thicknesses for thin -- clean on both publishers; step A's lump cut -- both sides shown, cut at the
+  extreme; end-line distance 0.55 / 0.70 -- the two sides overlap 0.52-0.65 (it only silences); 1.25 spaces, 1.5 heads, 0.3 of a
+  head -- no clean boundary.
+- STACK ORDER: of 128 Litolff stems with two or more heads the finder's order names the same head as our file on 118, a
+  different one on 0, and on 10 our file wrote a different number of heads (Brahms 72, all the same).
+- WHAT GATHER FILES TODAY: head size per kind, head ink and oval -- there; the staff's lines only per bar; ledger rungs from box
+  plus ink; each box's solid core and the stack order -- nothing. NOT VERIFIED (the lane's): whose ink the neighbour ink is; the
+  rung detector shown failing; Clarinets 18's lower note; a third publisher with truth.
+- MANAGER, WITH SEAN'S WORDS ON THE SHEETS (the section above): the finder's ink rules have stopped gaining, and he reads the
+  lost ones as plain notes like their neighbours. NEXT IS NOT ANOTHER INK RULE: the 41 are traced through the pipeline's own
+  stages beside neighbours read right (round 8, read-only).
+
