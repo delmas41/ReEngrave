@@ -2242,3 +2242,74 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: the touch and barline tags are from a look at crops; that `class_sign_stands` fired is inferred from box
   heights; p3 Viola 84 may be a truth slip; nothing shown to Sean.
 
+## Probe BX (2026-12-23 evening; Opus, read-only, thirty minutes; Sean: "Send out 4 probes accidentals, note lengths, ink given to another mark, and dynamics. Have them all report back to you and see if you can find similarities."; STAGED; dynamics on both publishers, Brahms first; counts by the probe's own look at crops on the re-adjudicated 12-22 records, nothing checked by the manager; files `probe-BX/` in the manager's scratchpad -- `g1_extra_letter.png`, `g2_brahms.png`, `g3_extras.png`): A DYNAMIC'S LETTERS ARE COUNTED BY COUNTING THE DETECTOR'S LETTER BOXES -- NO STEP ASKS HOW MANY LETTERS THE INK HOLDS; A SPELLED WORD IS DECIDED WITH NO CANDIDATES, SO 66 ARE HIDDEN. NO GROUP PASSES ITS DRY RUN YET
+- CAUSE (the probe's): any box that is not exactly one letter becomes a letter or kills one -- a box over two letters or
+  stretched by a stem, a half-letter sliver, a box on a letter of `cresc.`, on `tr`, on "1." or on the rehearsal letter "A".
+  Spelling and staff are both decided from boxes. PROCESS LESSON: the fixes so far changed one box rule at a time (twins, union
+  boxes, the 2.9-space width); each is right somewhere and wrong elsewhere -- today's dry run of a tighter twin rule gains 3 and
+  breaks 31.
+- HOW A DYNAMIC IS READ TODAY: found by the detector, one box per letter, per bar crop (`gather_dynamic_letters`) BOX; staff by
+  the letter's place against the staff lines (`_staff_it_is_printed_below`) BOX centre; duplicates (`_has_a_twin_on`,
+  `_same_ink_groups`) BOX overlap; which letter when boxes disagree: ink height, the only INK step; joining and spelling: boxes
+  ordered by centre, joined by gap, accepted if the lexicon knows the word (`fff`, `ffff` included) BOX; note: `dynamic_anchor`
+  BOX against columns.
+- ALREADY TRIED: 2.107 (a second look for letters; ink pick wrong on staff-line letters; landed "blue dyn only"); 2.587 (closed,
+  nothing built); Probes F, F2, F3 (letter counts from ink, blocked by stems ending on a letter); Probe BO (letters in the staff
+  lines; dry run failed); 2.303 / 2.331 (letters inside a word the text reader read or refused are dropped); 2.550 / 2.558
+  (which staff and note).
+- SIDE BY SIDE (first losses, Litolff | Brahms): ink of a printed word, trill, number or rehearsal letter boxed as letters and
+  written (`cresc.`, `dim.`, `espr.`, `sempre`, `pizz.`, `tr`, "1.", "A", the `piu` of `piu f`) 16 (10 at the p7 seam) | 14;
+  more boxes than letters (`ff` -> `fff` / `ffff`, `p` -> `pp`) 14 | 3; `sf` whose `s` is never boxed or boxed as `m` 9 | 3;
+  `sf` with a box wider than one letter counted as a second `f` 3 | 0; a whole letter dropped as a twin of a part-box 6 | 2; a
+  real dynamic given to the wrong staff 3 | 6 (2.590 covers "printed above a two-voice staff"); a letter withheld as part of an
+  unread text line or refused 1 | 3; other 7 | 1. BOTH WAYS by box shape: a box wider than one letter sits in the written word
+  for 18 of 44 lost and 22 of 299 right on Litolff, 1 of 20 and 0 of 90 on Brahms; touching alone does not separate lost from
+  right (most right `sf` have s and f fused).
+- TAGS (Litolff | Brahms): T1 box answered 28 | 5; T2 0 | 2; T3 lines, stem or barline through 16 | 3; T4 touching 11 | 6; T5
+  never boxed or boxed as another kind 27 | 17; T6 wrong staff 3 | 6; T7 0 | 0; T8 3 | 0; T9 read then dropped 7 | 6; T10 seam or
+  system end 20 | 2; T11 hidden 46 | 20; T12 word, trill or number ink no reader claimed 18 | 14.
+- THE HIDDEN 66: `adjudicate_dynamic` returns a spelled run as a plain value with no candidates and no margin; only a run it
+  cannot spell goes blue. The doubt is computed and thrown away: letter scores (lost letters 0.27 to 0.45),
+  `letters_dropped_as_duplicate`, `same_ink_collapsed`, `band_offset_spread` ("RECORDED, NOT USED"), boxes wider or shorter than
+  a letter. On box width alone a blue mark would have flagged 18 of Litolff's 44 lost and turned 22 right ones blue.
+- PROOF OF REACH, the word / trill / number ink group: NOT YET -- the right side (word letters already withheld correctly) not
+  counted; his words exist (*"if it makes a word we know"*, *"surrounded by other letters the context solves it"*, 10-09) but
+  `tr`, "1." and "A" are not ruled; no dry run. The twin-rule dry run FAILS (Litolff reads 3, breaks 30; Brahms 1, breaks 2).
+- HAIRPINS (2 | 18): mostly a separate cause -- never found by the hairpin reader, or anchoring left open.
+- NOT VERIFIED: 10 p7 seam extras are written in the night read and withheld in the 12-22 one; the tags are the probe's look.
+
+## The four probes side by side (2026-12-23 evening; the manager's reading of Probes BU, BV, BW, BX, each tagged alike; Sean: "Have them all report back to you and see if you can find similarities."; the tag counts are the probes' own, on first losses, and overlap; the likenesses below are OURS and none is checked on the print)
+- THE TAGS ADDED UP (first losses of the four causes, Litolff | Brahms; about 160 | 54 first losses): written wrong or left out
+  with NO MARK 82 | 25; never boxed, or boxed as another kind 51 | 27; the answer came from a BOX 68 | 9; two marks touch or are
+  one piece of ink 46 | 12; staff line, barline or stem through the mark 31 | 5; wrong staff, voice or note 16 | 11; read then
+  dropped 17 | 6; an edge or seam 21 | 2 (20 of them dynamics at the p7 seam); hangs on another loss 19 | 0; a cut from another
+  kind or publisher 17 | 2; AN EARLIER READER'S CLAIM ONLY 6 | 4 -- the claim order is NOT where these four causes lose.
+- LIKENESS 1 -- ONE BOX IS TAKEN FOR ONE MARK. Nothing asks the ink "how many marks stand here, and where does each begin and
+  end". Two or three signs stacked before a chord under one tall box (nothing filed, 20+10 | 2); the two letters of `ff` under
+  one box, a sliver or a stem counted as a letter (17 | 3), a letter dropped as a "twin" of a part-box (6 | 2); one head box over
+  the two heads of a third (written at the place between); a black head half-covered by its box and its fill read from a share
+  of the box. The same step the far-head probes stopped at (the head's own ink) and the same tool the half-note reader is (one
+  head or several, along the stem). A reader that cuts touching or stacked marks apart BY INK is the shared missing piece.
+- LIKENESS 2 -- THE DOUBT IS KNOWN AND THROWN AWAY. A sign boxed before a note and never read leaves the note written PLAIN in
+  the key (16 of 20 stacked signs hidden): "cannot tell" has become "no accidental", which rule 8 forbids. A dynamic spelled from
+  doubtful boxes is DECIDED with no candidates (66 hidden) though its letter scores, dropped twins and odd box widths are all
+  recorded. Lengths show the other way works: 0 | 1 hidden, because that reader carries its candidates through.
+- LIKENESS 3 -- THE STAFF TWO WIND PLAYERS SHARE. Stacked signs stand before two players' chords; 28 of Brahms's 34 "ink given
+  to another mark" rows are one player's note over the other's rest; tie ends bound to the other player's note (Probe BR, about
+  13 | 2; Oboe 297-298 here); the seconds of 2.625; a dynamic above a two-voice staff (2.590). CORRECTION: Probe BW said 2.572
+  round 2 (`OMR_WIND_BARS_KEEP_TWO_LINES`) is OFF and with Sean, and the manager repeated it to him -- it LANDED ON 2026-12-17
+  (DECISIONS; flags doc). So the 28 Brahms rows are what the two-lines form still leaves, and why is NOT traced.
+- LIKENESS 4 -- A RULE APPLIED IN ONE DIRECTION, OR A LATER STEP OVERWRITING A READ. A head read hollow throws away the beam on
+  its stem (his rule "open heads are never beamed" used one way only: 5 + 3); `share_stem_value` copies one head's wrong value
+  over stem-mates that read their own right (9; 3 on violin staves, against his 11-21 string rule); the accidental ink reader
+  overrode a natural the detector boxed right (3); a whole letter dropped as a twin (8).
+- LIKENESS 5 -- THE DETECTOR'S NAME FOR A BOX IS FINAL. Word, trill, numeral and rehearsal-letter ink boxed as dynamic letters
+  and written (16 | 14); an `s` never boxed (9 | 3); flags never boxed (most of Brahms's lengths); a head's ink boxed as a
+  natural or a fermata; a rest boxed as a sharp.
+- SMALLER: a tie lying flat along a staff line taken for the line; letters on staff lines; a line through a black head reading
+  hollow (all "a line through the mark").
+- QUESTIONS THE PROBES RAISED FOR SEAN, not yet put: "A beamed note whose head shows a white speck -- is it always a black
+  note, unless it is a tremolo?" (BV); "When two or three sharps, flats or naturals stand one above the other before a chord and
+  touch, is each one the sign of the note level with it, read on its own?" (BU); `tr`, "1." and a rehearsal letter as never a
+  dynamic (BX); truth questions at Brahms Bassoon 12 (a natural printed) and the flute's p at Brahms p1 bar 13.
+
