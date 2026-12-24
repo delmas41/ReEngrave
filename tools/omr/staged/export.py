@@ -466,7 +466,7 @@ def _guess_in_chain(rec: "Record", v: Optional[Dict[str, Any]]
     return guess
 
 
-#: ROADMAP 2.628 (flag `OMR_FILLED_CLEF_ONLY_CLEF_BLUE`, ALLOW-list: unset = today's behaviour, ON only for 1/true/yes/on). Sean 2026-12-22 (DECISIONS):
+#: ROADMAP 2.628 (flag `OMR_FILLED_CLEF_ONLY_CLEF_BLUE`, default ON, landed 2026-12-23, DENY-list: 0, empty, false, no or off disables). Sean 2026-12-22 (DECISIONS):
 #: *"Just the clef in blue - I know that will impact everything on that line, but if the other notes are on the right spaces or line that I
 #: don't wanna lose that information to a Blue reading"* -- said of a clef guessed from the instrument's name. OURS: the same holds for a clef INFER
 #: filled in from the other systems of the staff (`fill_clef_gap`). As a musician says it: a note whose place on the staff was read plainly keeps a
@@ -478,8 +478,8 @@ FILLED_CLEF_INFER_DECIDER = "infer:fill_clef_gap"
 
 
 def filled_clef_only_clef_blue_enabled() -> bool:
-    """ROADMAP 2.628, built OFF: only 1/true/yes/on enables (unset, 0, anything else = today's behaviour)."""
-    return os.environ.get(FILLED_CLEF_ONLY_CLEF_BLUE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.628, default ON (landed 2026-12-23; unset = ON; 0 / empty / false / no / off disables = today's old behaviour)."""
+    return os.environ.get(FILLED_CLEF_ONLY_CLEF_BLUE_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:

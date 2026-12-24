@@ -1,4 +1,4 @@
-"""ROADMAP 2.628 -- under a clef INFER filled in from the other systems only the clef is blue (flag `OMR_FILLED_CLEF_ONLY_CLEF_BLUE`, built OFF).
+"""ROADMAP 2.628 -- under a clef INFER filled in from the other systems only the clef is blue (flag `OMR_FILLED_CLEF_ONLY_CLEF_BLUE`, default ON; "0" = the old behaviour).
 STAGED EXPORT `guess_of` / `clef_unseen`. Sean 2026-12-22 (DECISIONS): *"Just the clef in blue ..."* (said of a clef from the instrument's name); the
 extension to a clef filled from the other systems is OURS.
 
@@ -45,23 +45,23 @@ def _clef_staff(rec, sub):
     raise AssertionError("no clef in the pitch's basis")
 
 
-def test_flag_is_an_allow_list(monkeypatch):
+def test_flag_is_a_deny_list(monkeypatch):
     monkeypatch.delenv(FLAG, raising=False)
-    assert not export.filled_clef_only_clef_blue_enabled()
-    for v in ("0", "", "off", "maybe"):
+    assert export.filled_clef_only_clef_blue_enabled()
+    for v in ("0", "", "off", "false", "no"):
         monkeypatch.setenv(FLAG, v)
         assert not export.filled_clef_only_clef_blue_enabled()
-    for v in ("1", "true", "yes", "on"):
+    for v in ("1", "true", "yes", "on", "maybe"):
         monkeypatch.setenv(FLAG, v)
         assert export.filled_clef_only_clef_blue_enabled()
 
 
-def test_plain_note_under_a_filled_clef_unset_is_blue_on_is_plain(p7, monkeypatch):
+def test_plain_note_under_a_filled_clef_off_is_blue_on_is_plain(p7, monkeypatch):
     rec, s = p7
-    monkeypatch.delenv(FLAG, raising=False)
+    monkeypatch.setenv(FLAG, "0")
     g = export.guess_of(rec, s["plain"])
-    assert g and g["rule"] == "fill_clef_gap"          # today's behaviour, unchanged
-    monkeypatch.setenv(FLAG, "1")
+    assert g and g["rule"] == "fill_clef_gap"          # switch off: the old behaviour, unchanged
+    monkeypatch.delenv(FLAG, raising=False)            # unset = ON
     assert export.guess_of(rec, s["plain"]) is None
     assert export._guess_fields(rec, s["plain"]) == {}
 
@@ -69,27 +69,27 @@ def test_plain_note_under_a_filled_clef_unset_is_blue_on_is_plain(p7, monkeypatc
 def test_the_filled_clef_itself_is_flagged(p7, monkeypatch):
     rec, s = p7
     staff = _clef_staff(rec, s["plain"])
+    monkeypatch.setenv(FLAG, "0")
+    assert not export.clef_unseen(rec, staff)           # off: the filled clef is written unmarked
     monkeypatch.delenv(FLAG, raising=False)
-    assert not export.clef_unseen(rec, staff)           # today the filled clef is written unmarked
-    monkeypatch.setenv(FLAG, "1")
-    assert export.clef_unseen(rec, staff)               # ON: the clef carries the guess ("clef" in blue over the line's first bar)
+    assert export.clef_unseen(rec, staff)               # ON (unset): the clef carries the guess ("clef" in blue over the line's first bar)
 
 
 def test_a_note_with_a_doubt_of_its_own_stays_blue_for_it(p7, monkeypatch):
     rec, s = p7
-    monkeypatch.setenv(FLAG, "1")
+    monkeypatch.delenv(FLAG, raising=False)
     far = export._guess_fields(rec, s["far"])["guess"]
     assert far["rule"] == "far_head_ledger_unread"       # only the filled-clef reason is lifted
     assert "fill_clef_gap" not in [far["rule"]] + [a["rule"] for a in far.get("also", [])]
     sec = export._guess_fields(rec, s["second"])["guess"]
     assert sec["rule"].startswith("head_place_second_look")
-    monkeypatch.delenv(FLAG, raising=False)
+    monkeypatch.setenv(FLAG, "0")
     assert export._guess_fields(rec, s["far"])["guess"]["rule"] == "fill_clef_gap"   # OFF: the same notes, first reason as before
 
 
 def test_a_note_after_an_unread_clef_like_mark_stays_blue(p3, monkeypatch):
     rec, s = p3
-    for v in (None, "1"):
+    for v in ("0", None):
         if v is None:
             monkeypatch.delenv(FLAG, raising=False)
         else:
@@ -100,7 +100,7 @@ def test_a_note_after_an_unread_clef_like_mark_stays_blue(p3, monkeypatch):
 
 def test_a_clef_read_or_unfilled_is_not_touched(p3, monkeypatch):
     rec, s = p3
-    monkeypatch.setenv(FLAG, "1")
+    monkeypatch.delenv(FLAG, raising=False)
     for v in rec.verdicts_of(Q.CLEF):
         if v.get("decider") != export.FILLED_CLEF_INFER_DECIDER and v.get("reason") != "no_clef_mark_read":
             assert not export.clef_unseen(rec, v["subject"])

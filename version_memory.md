@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-23 -- ROADMAP 2.628 round 1 LANDED (lane-2.628, c5185690c; branch land-2.628): under a filled clef only the clef is blue, default ON
+
+- STAGED EXPORT (`export.guess_of`, `export.clef_unseen`, flag `OMR_FILLED_CLEF_ONLY_CLEF_BLUE`, deny-list: 0, empty, false, no or off disables): under a clef filled in from the other systems or the instrument's convention only the clef is flagged (the blue "clef" word, 2.481's mechanism), and a note whose place was read plainly keeps a plain pitch. 214 notes of the Litolff movement turn plain, no pitch changes, Brahms unmoved. Never a note after an unread clef-like mark; never a note with a doubt of its own. Sean 12-22 "Just the clef in blue"; 12-14 "Land anything that is finished and meets our general criteria". Round 2 (the filled key) still queued.
+
 ## 2026-12-23 -- ROADMAP 2.624 LANDED (lane-2.624-r6, f4f576fa6; branch land-2.624-r6): a C clef is read by its shape at a line's start, default ON
 
 - STAGED GATHER (`clef_pagewide.c_bars(line_start=True)`, `c_shape_enabled`): at a line's start a C clef is read by its shape -- one or two upright lines and, against them, a shape that moves away from a dip at its centre; the line the dip sits on names alto or tenor. An upright stands through the clef's middle and stands the staff's height; a bowl that meets the clef only through a staff line is the clef's. Never two blocks with paper at the middle; never inside a line, where the 2.453 rule reads a changed clef. Switch `OMR_C_CLEF_READ_BY_ITS_SHAPE` default ON (deny-list: 0/empty/false/no/off turns it off). Measures: `benchmarks/loss-ledger-2601-2026-12/FINDINGS.md`, sections "2.624, round 4", "round 5", "the landing HELD" and "round 6".
