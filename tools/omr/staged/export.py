@@ -2273,7 +2273,7 @@ def _rest_box_is_the_found_rest_or_the_next_staffs(rec: "Record", box_sub: str, 
     return False
 
 
-#: ROADMAP 2.636 (flag `OMR_WHOLE_REST_ALONE_IN_ITS_BAR_IS_PLAIN`, built OFF: an allow-list, only 1/true/yes/on turns it on). THE RULE, as a
+#: ROADMAP 2.636 (flag `OMR_WHOLE_REST_ALONE_IN_ITS_BAR_IS_PLAIN`; LANDED ON 2026-12-24 (Sean 2026-12-14: land anything finished that meets the general criteria): default ON, a deny-list; 0/false/no/off turns it off). THE RULE, as a
 #: musician says it (Sean 2026-12-24 *"Yes plain"*; the words after "when" are ours, page-facts section 1): a whole rest found standing alone in its
 #: bar is written as read, not as a guess, when every other note in that strip of the page belongs to the staff above or below -- and we know whose
 #: a note is only from its own ink: it stands on the other staff's lines (or in the space just outside them), or it hangs from it by its ledger lines
@@ -2298,8 +2298,8 @@ _ON_ITS_STAFFS_LINES = (-1, 9)
 
 
 def whole_rest_alone_in_its_bar_is_plain_enabled() -> bool:
-    """ROADMAP 2.636, built OFF (allow-list)."""
-    return os.environ.get(WHOLE_REST_ALONE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.636, LANDED ON 2026-12-24; a deny-list: unset = ON, 0/false/no/off is the old reader."""
+    return os.environ.get(WHOLE_REST_ALONE_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _staff_of_subject(sub: str) -> str:

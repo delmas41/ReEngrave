@@ -1,5 +1,5 @@
 """ROADMAP 2.636 -- a whole rest alone in its bar is written as read when the only other notes in that strip are the neighbouring staff's
-(flag `OMR_WHOLE_REST_ALONE_IN_ITS_BAR_IS_PLAIN`, built OFF: an allow-list).
+(flag `OMR_WHOLE_REST_ALONE_IN_ITS_BAR_IS_PLAIN`, LANDED ON 2026-12-24: default ON, a deny-list).
 
 THE RULE, as a musician says it (Sean 2026-12-24 *"Yes plain"*; how we know whose a note is, is ours, page-facts section 1): a whole rest found
 standing alone in its bar is written as read, not as a guess, when every other note in that strip of the page belongs to the staff above or below --
@@ -85,8 +85,8 @@ def _write(case, on):
     key = "staff/%s/%s/%s" % (s[1], s[2], s[3])
     run = SX.StaffRun(key=key, page=int(s[1]), system=int(s[2]), staff=int(s[3]), n_measures=int(s[4]) + 1)
     env = {k: v for k, v in os.environ.items() if k != FLAG}
-    if on:
-        env[FLAG] = "1"
+    if not on:
+        env[FLAG] = "0"
     with mock.patch.dict(os.environ, env, clear=True):
         SX._place_found_whole_rests(rec, {key: run}, None, {}, _fates(case))
     cell = run.cells.get(int(s[4]))
@@ -104,22 +104,22 @@ TURN_PLAIN = [("f013", "cell/1/0/2/0"),      # Clarinets bar 17: the Bassoon's n
 
 
 class TestTheSwitch(unittest.TestCase):
-    def test_built_off_and_only_the_words_that_turn_it_on(self):
+    def test_default_on_and_only_the_words_that_turn_it_off(self):
         env = {k: v for k, v in os.environ.items() if k != FLAG}
         with mock.patch.dict(os.environ, env, clear=True):
-            self.assertFalse(SX.whole_rest_alone_in_its_bar_is_plain_enabled())
-        for v in ("1", "true", "yes", "on", "ON"):
+            self.assertTrue(SX.whole_rest_alone_in_its_bar_is_plain_enabled())
+        for v in ("1", "true", "yes", "on", "ON", "", "2"):
             with mock.patch.dict(os.environ, {FLAG: v}):
                 self.assertTrue(SX.whole_rest_alone_in_its_bar_is_plain_enabled(), v)
-        for v in ("0", "", "false", "no", "off", "2"):
+        for v in ("0", "false", "no", "off", "OFF"):
             with mock.patch.dict(os.environ, {FLAG: v}):
                 self.assertFalse(SX.whole_rest_alone_in_its_bar_is_plain_enabled(), v)
 
 
 class TestHisBarsTurnPlain(unittest.TestCase):
-    """Seven of his bars (four Litolff, two Brahms, and a cut-off head piece): blue with the switch unset, as on main; read with it on."""
+    """Seven of his bars (four Litolff, two Brahms, and a cut-off head piece): blue with the switch off ("0"), as before; read with it on (unset)."""
 
-    def test_blue_with_the_switch_unset(self):
+    def test_blue_with_the_switch_off(self):
         for k in TURN_PLAIN:
             with self.subTest(case=k, his=CASE[k]["his"]):
                 dets = _write(CASE[k], on=False)
