@@ -2098,3 +2098,30 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   passes `word_ink.letter_parts(..., not_letters=)` a mask of the head's own ring or filled oval; ADJUDICATE needs nothing new.
   And the two plain rows traced to their first cause.
 
+## Scoping: re-running one first-stage reader on a saved page (2026-12-23 evening; Opus agent, read-only, eight minutes of work plus one timing profile; a PROPOSAL -- nothing built, no roadmap item yet; the agent's figures, none checked by the manager; asked for by Sean: "Let's send an agent out to suggest how to rerun just one first stage reader on a saved page")
+- WHERE A PAGE'S MINUTES GO: to the readers, not to their inputs. On Brahms the page image, the staff geometry and the detector
+  boxes already come from caches (detector 10 to 20 s for three pages; OCR waiting about 5% of wall time) and a page still takes
+  11 to 18 minutes. One timing profile on pocket Litolff p2 (no detector, no OCR, stopped at the margin labels): the far-head
+  ledger reader 70 of 176 s; stroke maps about 40; arc trace, cv lines, key fit, head positions, page head read 6 to 10 each.
+  Full-size Litolff p5 page-wide claims about 150 to 200 of 1,649 s (heads 38, beams 47, words 26, arcs 12, head read 20). The
+  gather logs carry no per-step times: `run_page_pass` measures each step and `gather()` throws the numbers away. A page took
+  about 93 s in October (gather-sequence doc) and 650 to 2,259 s now -- NOT explained. Full-size Litolff has no cell map and its
+  detector cache is unset in the lanes' run scripts.
+- WHAT A SAVED PAGE READ HOLDS: every row (boxes, strokes, claims, OCR text, commit, env, dpi, weights). Not the page image, the
+  stroke maps, the page head read, the kept header and barline ink, the running ledger, the cross-page pools; all but the pools
+  rebuild from the cell map and the saved boxes in 30 to 40 s.
+- WHAT MUST RE-RUN WHEN READER K CHANGES: every reader after K in the page-wide pass (each reads the ink claimed before it), then
+  half-note heads along the stem and family positions. Declared only in part (`CLAIM_ORDER`, `page_pass`, the flow map); the
+  in-memory channels are declared nowhere, so the only safe rule is "everything after K".
+- WHAT EXISTS: `claim_order replay` re-runs the barline step and header pass byte-identical on three pages in 30 to 70 s, and a
+  planted change fails it; it reads only the 12-03 saved slices. THE SLASH LANE'S HAND REPLAY WAS NOT IDENTICAL: its no-change arm
+  differed in 9 of 2,631 rows and found 630 heads where the gather found 632 -- "the replay matched" held for the slash rows only.
+- RECOMMENDED (the agent's): widen the existing replay to "re-run from page-wide step K to the end, on a lane's own saved gather"
+  (`--from STEP`, `--record`; about 150 lines plus a test, test tooling only, nothing new saved), and build a cell map for
+  full-size Litolff. Estimates: four full-size pages about 15 minutes for 85; three Brahms pages about 10 for 41 to 52. Its
+  control, before any use: no change and K = the first step must give every row equal and a byte-identical export on Brahms and
+  full-size Litolff, on a page where the reader fires and one where it does not; a planted change must fail; the tool refuses
+  when code before step K, any other switch, the PDF, dpi, weights or cell map differ. The 9-row drift is the first case to explain.
+- NOT COVERED: readers before the page-wide pass (the far-head reader, the rescues, the cv lines), which hold most of a page's
+  time; a change to the boxes; the cross-page pools. That needs a timer around each reader in the gather log first.
+
