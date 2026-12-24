@@ -2950,3 +2950,37 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - full-size p3 Violin bars 109 and 112 (2.628 round 2): a Bb an octave low, an extra Bb5, a tie not written -- blue lifted,
   the bars still marked; causes not traced.
 
+## 2.632 -- the replay tool for a first-stage change (2026-12-23, 15:30-21:40; Opus lane; `origin/lane-2.632` d3a6679fb, 58 commits behind main; STAGED GATHER tooling only: `tools/omr/staged/claim_order_replay.py`, two test files, a paragraph in `docs/running.md`; the manager read the lane's `chain.out`): BUILT AND PROVEN BY IDENTITY -- replaying both publishers' saved page reads on unchanged code gives back EVERY ROW of the record and a BYTE-IDENTICAL MusicXML; a page takes 1 to 5.5 minutes instead of a 5 to 30 minute fresh read. TO LAND (a tool; no switch, no default)
+- CAUSE (the lane's): a first-stage change could only be proven by a fresh page read because nothing could rebuild what the
+  reading held in memory when the page-wide pass started. The slash lane's hand replay rebuilt the boxes from their saved rows
+  but dropped one in-memory mark ("this tall box was read for its heads"), so two tall boxes merged into a neighbour (630
+  heads, not 632) and 9 rows drifted. PROCESS LESSON: a replay is proven by giving the saved record back exactly, row for row
+  -- never by agreeing with itself; every input it rebuilds is re-filed and compared with the record, and every in-memory fact
+  that lives in a row's detail is restored.
+- WHAT IT DOES (`python3 -m tools.omr.staged.claim_order_replay --record X --from STEP --out Y [--page N] [--changed-switch
+  OMR_X] [--force]`; `--list-steps`): rebuilds each page's inputs by the gather's own calls in the gather's order (checked
+  against the gather's source; refuses if a reader is added after the pass); restores the boxes with every fact kept in memory;
+  re-runs the pass through the gather's own driver and the two readers after it -- steps before `--from` must give back their
+  saved rows, steps from it on are filed afresh; NEVER re-runs the OCR and roster steps (their saved rows are filed again);
+  stamps `provenance.replay` `proof: true / false`.
+- THE IDENTITY CONTROL (every row in filing order, ids and every field; only wall-clock and memory keys set aside): full-size
+  Litolff pp 0, 2, 5, 9 -- 154,782 rows, 0 differ, MusicXML byte-identical, from the first step, from the tremolo step and from
+  the clef step; Brahms pp 0, 1, 4 -- 175,671 rows, 0 differ, byte-identical, the same three starts.
+- SHOWN FAILING: an undeclared `OMR_PAGE_TREMOLO=0` is refused; declared, the 11 slashes of Litolff p2 go and 230 beam rows + 4
+  head claims change; `OMR_KEY_PER_SYSTEM` declared is refused (code before every replayable step reads it); the hand replay's
+  omission planted on Litolff p5 gives 630 heads and 8 of the slash lane's 9 drifting rows (the ninth, a beam-ink census row,
+  not reproduced or chased).
+- TIMINGS (seconds a page, fresh read | replay): Litolff p0 291 | 71, p2 1,237 | 136, p5 1,649 | 260, p9 1,848 | 245; Brahms
+  p0 881 | 105, p1 650 | 251, p4 864 | 323. Peak memory 9.6 GB. `--from` does not shorten it (the earlier steps re-run as the
+  self-check).
+- IT REFUSES: a dirty record; any `OMR_*` setting different from the record's other than those named; a named switch nothing
+  spells, or that code before the step reads; a definition under `tools/omr` changed since the record's commit and reachable
+  from code before the step (worked out from the source each run); a rebuilt input that does not match the record; a step that
+  reaches an outside process. `--force` goes on and stamps `proof: false`.
+- NOT COVERED: readers BEFORE the pass (the detector, rescues, far heads -- most of a page's time; a fresh read still); a
+  change to the boxes; cross-page readers (kept, not re-run). NOT VERIFIED: the slow identity test run under pytest itself; a
+  real code change (only switches were planted); a record from another commit.
+- TESTS: 22 unit tests, each control planted to fail; the whole fast tier once: 14,591 passed / 0 failed; check 244.
+- WHAT IT CHANGES FOR A LANE (manager): a GATHER lane whose change sits at or after the page-wide pass proves itself with a
+  replay of the saved records (minutes, 10 GB) and a fresh read only for what the replay refuses.
+
