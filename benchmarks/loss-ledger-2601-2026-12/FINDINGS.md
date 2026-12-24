@@ -2125,3 +2125,39 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT COVERED: readers before the page-wide pass (the far-head reader, the rescues, the cv lines), which hold most of a page's
   time; a change to the boxes; the cross-page pools. That needs a timer around each reader in the gather log first.
 
+## Probe BW (2026-12-23 evening; Opus, read-only, ten minutes; Sean: "Send out 4 probes accidentals, note lengths, ink given to another mark, and dynamics. Have them all report back to you and see if you can find similarities."; STAGED; the cause "a notehead not written because another mark took its ink" of the 12-23 recount, Brahms first; the 12-22 gathered records' boxes against the night's written file; the probe's counts and readings, nothing checked by the manager; files `probe-BW/` in the manager's scratchpad -- `big_rest.png`, `big_head.png`, `big_other.png`, `dry.py`, `bothways.py`, `lost_ink.json`): ON BRAHMS THIS CAUSE IS MOSTLY NOT ABOUT INK -- 28 OF ITS 34 ROWS ARE NOTES PRINTED CLEAR, ON A STAFF TWO PLAYERS SHARE, OVER THE OTHER PLAYER'S REST; THE LEDGER MATCHED THEM TO THAT REST'S BOX BY COLUMN. NO FREE GROUP REACHES A LANE
+- CAUSE (the probe's): the recount's "the detector boxed the head as a rest, accidental, fermata or dynamic 12 times" came from a
+  box-led match INSIDE OUR OWN LEDGER: a lost note was matched to "the box at its place" by column, and on a shared wind staff
+  that box is the other player's real rest. In every remaining loss a BOX decided, not the ink: the detector's class beat the
+  ink, or a box-overlap share refused the head. PROCESS LESSON: a cause sized by a column match gets a crop look before it is
+  sized (rule 7).
+- SIDE BY SIDE (first losses + hanging, Litolff | Brahms): (1) a note printed clear over the other player's rest on a shared
+  staff, written in one line with that player's rests (`adjudicate_voices` / export streams) 3+0 | 4+24 -- belongs to 2.572
+  round 2 (`OMR_WIND_BARS_KEEP_TWO_LINES`, OFF, with Sean); (2) a hollow head touching f/ff 7+20 | 1+1 -- 2.626; (3) a ledger
+  line through a stacked top head read as a slash across the stem 2+3 | 0 -- 2.623; (4) a head's own ink boxed as another kind
+  and no head box (a natural over head and stem, a fermata over two merged heads, an ff box over a head) 3+5 | 0 -- free; (5) a
+  head with its own box refused because a neighbour's box mostly covers it (the next note's flat, `claimed_by:accidental`,
+  margin 0.08; a false f box on a stem crossing a slur, `claim_final` page_claim) 1+6 | 1+3 -- free; (6) one head box over the
+  two heads of a third, written at the place between (the box centre) 1+2 | 0 -- free; (7) a rest's ink boxed as a sharp 1+1 |
+  0 -- free. Totals 18+37 | 6+28, matching the recount.
+- LOST AGAINST RIGHT: (1) notes starting inside a printed rest of the same bar: Litolff 146 right, 21 not; Brahms 29 right, 5
+  not (the rule approximate). (2) head box 0.3 or more inside a dynamic box: Litolff 4 written, 7 lost, 10 rightly unwritten;
+  Brahms 0, 2, 9. (5) head box 0.3 or more inside an accidental box: 7 written, 1 lost | 3 written, 0 lost. 33 head boxes on
+  rest boxes are unwritten: 31 a rest's knob, rightly; 2 on Brahms p4 (`1/4/6/9`, `1/5/6/13`) look like a real head with a flat,
+  not traced.
+- TAGS (first losses, Litolff | Brahms): T1 box answered 9 | 2; T2 an earlier reader's claim 5 | 1; T3 staff line, barline or
+  stem through it 3 | 1; T4 two marks touch 11 | 1; T5 never boxed or boxed as another kind 5 | 1; T6 wrong staff, voice or note
+  3 | 4; T7 hangs on another loss 1 | 0; T8 a cut from another kind of mark 5 | 1; T9 read then dropped 0 | 0; T10 edge or seam
+  0 | 0 (not checked); T11 no mark 9 | 1; T12 the ledger matched the other player's rest 3 | 4.
+- THE CLAIMER'S SIDE (ours written where the ink was a note's): Litolff 4 (an extra fermata Flute 109, hidden; a sharp read from
+  a rest giving A#4 for Ab4, Violin I 25, blue; ff spelled fff twice, Violin 94 and Viola 94); Brahms 1 (an extra f, Horn 8).
+- PROOF OF REACH, group 4: NOT YET -- 3 lost on Litolff, 0 on Brahms; the dry run ("a filled oval the size of the page's own
+  black head is a notehead whatever box was drawn round it", on about 5,100 accidental, fermata, dynamic and rest boxes of nine
+  pages) reads 1 of 3, invents 0, changes 0 right. `claim_final`'s own docstring names its falsifier ("a print-confirmed head
+  under a refusal claimed_by:...page_claim"): Brahms Horn 8 and Litolff Viola 94 are that case.
+- BELONGS ELSEWHERE: dynamics -- a false f on a stem crossing a slur (Horn 8), ff spelled fff (Violin, Viola 94), ff spelled f
+  (Violin 268); accidentals -- a rest read as a sharp (Violin I 25); lengths -- group 1's shifted notes in red bars; far
+  noteheads -- both slash cases are heads beyond the staff with a ledger line through them (Flutes 51, Oboe 95).
+- NOT VERIFIED: whether 2.572 round 2 writes the four Brahms notes; the two Brahms p4 heads on whole-rest boxes; the both-ways
+  rules are approximate; nothing shown to Sean.
+
