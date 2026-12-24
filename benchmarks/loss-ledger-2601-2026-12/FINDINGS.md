@@ -2793,3 +2793,46 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   76, Clarinet 78. NOT VERIFIED: whole movements; a third publisher; that "a letter's knob is not a staccato" has been put to
   Sean in words (his truth pages mark the four knob cases as no staccato).
 
+## 2.631, round 4 (2026-12-23 night; a fresh Opus lane, 37 minutes; `origin/lane-2.631-r4` e15c92a50; nothing under `tools/` changed; the finder outside the pipeline, `l2631/r4/`; 15 sheets `out/print/2631-r4/`; the lane's counts; the manager looked at the wrong-count sheet and read his truth for those bars): NOT YET PROVEN, BUT THE WALL MOVED -- THE HEAD COUNT IS NOW RIGHT (0 wrong on black heads, both publishers; 2 "wrong" hollow counts are one chord where the PRINT shows two heads and his truth three). THE GATE: Litolff 762 agree / 7 disagree / 444 cannot tell (round 3: 721 / 29 / 463), Brahms 350 / 1 / 77 (297 / 7 / 124)
+- CAUSE (the lane's): round 3 counted heads by holes and waists, which miss when two heads touch, a ring is worn open or a line
+  crosses the head, and a wrong count put the whole stack a third off. Round 4 counts heads from their SOLID CORES: the ink in
+  the head's own columns with lines, stems, slurs and ties worn away by a disk one staff line thick, in units of THIS PAGE'S own
+  head height (black and hollow each against its own). Holes and waists only confirm. PROCESS LESSON: a count is its own stage
+  with its own gate -- most of round 3's disagreements were count errors showing up as line errors (6 of its 36 remain).
+- TAKEN FROM THE EARLIER WORK: Probe AY -- "a head like this page's own sits here", a yes trusted, a no never (an unsettled gap
+  is cannot tell); Probe BA -- hollow and black heads differ in size, each counted against its own; 2.614 -- its hollow-hole
+  reader confirms a count, never places.
+- STEP A, THE HEAD COUNT (right / wrong / cannot tell): Litolff black 835 / 0 / 55, hollow 269 / 2 / 52; Brahms black 401 / 0 /
+  20, hollow 2 / 0 / 5; the lost heads' stems Litolff 48 / 0 / 5, Brahms 2 / 0 / 1. (Round 3: hollow 232 of 323; black 763 of
+  890 and 347 of 421.) A third and a fourth inside one two-head lump overlap in length (two merged black fourths, p1 Flutes 18,
+  p3 Flute 101), so a two-head lump is not trusted to tell a third from a fourth.
+- THE TWO "WRONG" COUNTS ARE A TRUTH QUESTION: full-size p5 Flute, the tiles labelled bar 169 -- the print shows two hollow
+  heads, on the first and third ledger lines, the second ledger line empty between them. His truth (generated, carried from the
+  pocket page; `imslp984073/6.json`): bar 168 `An5+C6+Eb6/2~`, bar 169 `A5+C6+Eb6/2` (his words: "112 Nat sign only on the A",
+  "113 good"), bar 170 `An5+Eb6/4`. To put to him with a proper whole-staff crop: is a C6 printed on that stem?
+- STEPS B-D: two rules added (OURS): two printed lines never stand closer than half a space (of two strokes that close keep the
+  one seen with both ends); a head may stand right against the staff's outer line and hide no ledger line only where it stays
+  clear of the next ledger line out and that line stands one space from the staff. "Another head between the staff and ours"
+  98 | 54 -> 49 | 23.
+- THE 8 DISAGREEMENTS LEFT: a tilted hollow head whose ring reads as a line (Flute D6 221, 230 -- round 3's fault too); a line
+  at the head's edge decided by a fraction of a space (Flutes C6 74, Flute G6 250, Violin A5 297, Brahms Bassoon Cb4 12);
+  Bassoon 278 (black ink typed as a half note; the stack a third low); Bassoon 281 (his two notes on one stem carry two clefs:
+  the comparison's error, not the finder's).
+- STEP D, "a line at the head's near end not read" (111 cases), DRY RUN ONLY, not in the gate: ledger lines stand a space
+  apart -- the head's near end a full space out from the last line read means the stroke at its end is the next ledger line and
+  the head hangs beyond it; half a space out means that line runs through the head (stubs both sides of its middle). On his
+  heads: "on the line" 0.29-0.65 of a space (median 0.44), "space beyond" median 0.90 (mostly 0.59-1.36). Cut 0.55 / 0.70 with
+  cannot tell between: Litolff 84 agree / 15 cannot / 7 disagree (6 of the 7 are the dry run scoring the wrong head of a
+  two-head stack), Brahms 4 / 0 / 1; real misses Oboe 247 (0.79), Brahms Bassoon 75 (0.29).
+- NUMBERS STILL DECIDING: sizes from the page's own ink (line spacing, line thickness, the page's head height and width per
+  kind); CUTS, each with both sides shown on his heads: one head or two by lump length past one head (one head to 0.47 | 0.34 |
+  0.32, two from 0.97 | 0.90 | 0.92, cannot tell between); the paper gap that chains the next oval (under 0.40 of a space;
+  cannot tell 0.40-1.00); crumbs; two lines never closer than 0.5; the next line out within 1.25 of the staff.
+- INK OR BOX: count, head rows, lines, through or touching, gaps -- ink; the box gives the columns to look in and the starting
+  row. BLACK OR HOLLOW STILL COMES FROM THE RECORD'S TYPE (a box value): the share of hole does not separate the kinds on
+  Litolff's thin slits.
+- NOT A RESULT (the gate is not passed): lost Litolff heads one place off (47) -- at his place 14, at ours 7, elsewhere 1,
+  silent 25; further off (6) ours 1, elsewhere 1, silent 4; Brahms (3) at his place 1, silent 2.
+- NOT VERIFIED: step D inside the finder; a third publisher; Brahms hollow (7 cases); the cannot-tell sheets beyond the first of
+  each group.
+
