@@ -2150,11 +2150,23 @@ def _wedge_reading(shape_row):
              "no_notehead_or_rest_in_cell", "dot_role_ambiguous",
              "owned_by_another_staff", "on_a_barline", "on_a_stroke",
              "wedge_without_a_head", "wedge_points_away",
-             "beside_a_head_in_its_dot_space", "ink_owned_by_another_mark"),
+             "beside_a_head_in_its_dot_space", "ink_owned_by_another_mark",
+             # ROADMAP 2.629 (`OMR_STACCATO_DOT_ON_ITS_OWN`, built OFF): `staccato_ink.REASONS`
+             "one_piece_with_another_mark", "a_words_full_stop", "ink_of_a_read_dynamic"),
     mode=Mode.ADDITIVE,
     subjects_from=Q.AUG_DOT,
 )
 def adjudicate_dot_role(ev: Evidence) -> Ruling:
+    """A small filled dot's ROLE (`_dot_role_by_place`, below); with ROADMAP 2.629's switch ON a dot it decided "staccato" is then asked whether it
+    is a dot at all and which head stands nearest it (`_staccato_on_its_own`). Switch unset: `_dot_role_by_place`'s ruling, untouched."""
+    from .. import staccato_ink as _SI
+    r = _dot_role_by_place(ev)
+    if _SI.enabled():
+        r = _staccato_on_its_own(ev, r)
+    return r
+
+
+def _dot_role_by_place(ev: Evidence) -> Ruling:
     """A small filled dot's ROLE -- does it lengthen the note (augmentation)
     or mark it short (staccato) -- ROADMAP 2.12c.
 
@@ -2526,6 +2538,124 @@ def adjudicate_dot_role(ev: Evidence) -> Ruling:
 #: at 2.5-3.0, 208 of 209 over 3.0) and on 27 of 29 at 1.5-2.0 and 23 of 30
 #: under 1.5 -- the short runs are a neighbouring head of a stack, not a stem.
 REACH_STEM_MIN_SPACES = 2.0
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# ROADMAP 2.629 (`OMR_STACCATO_DOT_ON_ITS_OWN`, built OFF, allow-list) -- A STACCATO IS A SMALL ROUND DOT STANDING ON ITS OWN, AND IT BELONGS TO THE
+# NOTE WHOSE HEAD STANDS NEAREST IT, ON EITHER STAFF. The rules, their nevers and their evidence: `staccato_ink.py`'s module docstring. These helpers
+# read the record for them; they run only on a dot `_dot_role_by_place` already DECIDED "staccato" (never an augmentation dot, never an abstention:
+# 2.243's guard -- a dot is never refused on an arc's claim -- is untouched, since rule A asks no claim but its own note's, a read word's and a read
+# dynamic's).
+# ════════════════════════════════════════════════════════════════════════════
+def _staccato_page_ink(ev: Evidence, sub) -> Optional[list]:
+    gs = ev.rows(Q.GLYPH_STROKES, subject=sub)
+    return next((((g.detail or {}).get("page_ink")) for g in reversed(gs) if (g.detail or {}).get("page_ink") is not None), None)
+
+
+def _staccato_note_strokes(ev: Evidence, sub) -> set:
+    """The page strokes its note's own head / stem / rest claims name: a dot touching its note shares that ink, which is set aside, never read as
+    another mark's."""
+    from .. import staccato_ink as _SI
+    out = set()
+    for c in ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=sub):
+        d = c.detail or {}
+        if str(d.get("owner") or "") in _SI.NOTE_OWNERS:
+            for x in d.get("page_strokes") or ():
+                out.add(int(x[0] if isinstance(x, (list, tuple)) else x))
+    return out
+
+
+def _staccato_claims(ev: Evidence, sub) -> tuple:
+    """(read words, read dynamics) on this dot's page, system and staff, as `staccato_ink` reads them."""
+    words, dyns = [], []
+    for c in ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=sub):
+        d = c.detail or {}
+        if d.get("source") == "direction_word":
+            words.append({"source": "direction_word", "text": d.get("text"), "word_box": d.get("word_box"), "row": c.id})
+        elif d.get("source") == "dynamic_letters":
+            v = c.value
+            rect = v if isinstance(v, (list, tuple)) and len(v) == 4 else d.get("area")
+            dyns.append({"source": "dynamic_letters", "text": d.get("text"), "standing": d.get("standing", "READ"), "rect": rect, "row": c.id})
+    return words, dyns
+
+
+def _staccato_heads(ev: Evidence, cell) -> list:
+    """Every real head of this staff's bar and of the staves just above and below in the same bar, each with its own ink (`Q.HEAD_INK` `trimmed`; its
+    box where none was filed, said `box`): `(key, extent page px, "ink"|"box", staff offset)`. Never a head refused as a head, owned by another staff,
+    or a page-own guess."""
+    from . import ownership as _OWN
+    out = []
+    for ds in (0, -1, 1):
+        if cell.staff + ds < 0:
+            continue
+        c = cell if ds == 0 else Subject(Kind.CELL, page=cell.page, system=cell.system, staff=cell.staff + ds, cell=cell.cell)
+        boxes = _cell_boxes(ev, c)
+        home = c.at(Kind.STAFF).to_key()
+        for r in ev.rows(Q.NOTEHEAD_CLASS, scope=Scope.SELF_AND_DESCENDANTS, subject=c):
+            br = boxes.get(r.subject.to_key())
+            if br is None or (br.detail or {}).get("source") == _PAGE_OWN_HOLLOW_SOURCE:
+                continue
+            if _refused_as_a_notehead(ev, r.subject) or _OWN._owned_by_a_different_staff(ev, r, home):
+                continue
+            hi = ev.rows(Q.HEAD_INK, subject=r.subject)
+            t = (hi[-1].detail or {}).get("trimmed") if hi else None
+            if t and len(t) == 4:
+                out.append((r.subject.to_key(), [float(v) for v in t], "ink", ds))
+            else:
+                b = (br.detail or {}).get("bbox_page_px")
+                if b and len(b) >= 4:
+                    out.append((r.subject.to_key(), [float(v) for v in b[:4]], "box", ds))
+    return out
+
+
+def _staccato_on_its_own(ev: Evidence, r: Ruling) -> Ruling:
+    """ROADMAP 2.629 rules A and B on a dot `_dot_role_by_place` decided "staccato" (module section above; `staccato_ink.py`). Anything else, and any
+    dot whose ink cannot be read, is returned unchanged."""
+    from .. import staccato_ink as _SI
+    if r is None or r.value != "staccato":
+        return r
+    box_rows = ev.rows(Q.GLYPH_BOX)
+    box_row = box_rows[-1] if box_rows else None
+    bb = (box_row.detail or {}).get("bbox_page_px") if box_row is not None else None
+    if not bb:
+        return r
+    sub = box_row.subject
+    how, det = _SI.dot_on_its_own(_staccato_page_ink(ev, sub), bb, _staccato_note_strokes(ev, sub))
+    if how == "unseen":
+        return r
+    words, dyns = _staccato_claims(ev, sub)
+    if how == "one_piece":
+        return Ruling(value=None, reason=_SI.ONE_PIECE_REASON, used=r.used, detail={**(r.detail or {}), "dot_ink": det})
+    ink = det["ink"]
+    stop = _SI.words_full_stop(ink, words)
+    if stop is not None:
+        return Ruling(value=None, reason=_SI.FULL_STOP_REASON, used=r.used, detail={**(r.detail or {}), "dot_ink": det, "word": stop})
+    dyn = _SI.dynamic_read(ink, dyns)
+    if dyn is not None:
+        return Ruling(value=None, reason=_SI.DYNAMIC_REASON, used=r.used, detail={**(r.detail or {}), "dot_ink": det, "dynamic": dyn})
+    # RULE B: the dot's place on the page from its ink, against each head's ink; the staff space at page scale from the box's own two sizes
+    cb, cell = box_row.value, ev.subject.at(Kind.CELL)
+    sr = ev.rows(Q.CELL_STAFF_SPACE, scope=Scope.SELF_AND_ANCESTORS, subject=cell)
+    try:
+        k = (float(bb[2]) - float(bb[0])) / float(_xywh_head(cb)[2])          # page px per cell px, from the box's two widths
+    except (TypeError, ValueError, ZeroDivisionError, IndexError):
+        k = None
+    if not k or not sr:
+        return r
+    cands = _SI.nearest_head(ink, _staccato_heads(ev, cell), float(sr[-1].value) * k)
+    own0 = (r.detail or {}).get("owner")
+    g0 = next((c[0] for c in cands if c[1] == own0), None)
+    if not cands or cands[0][1] == own0 or (g0 is not None and cands[0][0] >= g0):
+        return r
+    d = dict(r.detail or {})
+    d["owner"] = cands[0][1]
+    d["owner_by_ink"] = {"gap_spaces": round(cands[0][0], 3), "how": cands[0][2], "was": own0,
+                         "was_gap_spaces": None if g0 is None else round(g0, 3)}
+    if cands[0][3] != 0:
+        d["head_owned_elsewhere"] = True
+    else:
+        d.pop("head_owned_elsewhere", None)
+    return Ruling(value="staccato", reason=r.reason, used=r.used, detail=d)
 
 
 UNISON_BOTH_STEMS_ENV = "OMR_OWN_STEM_UNISON_BOTH"
