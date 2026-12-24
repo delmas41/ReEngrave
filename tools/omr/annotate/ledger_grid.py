@@ -3712,6 +3712,63 @@ LEDGER_COUNT_TO_INK_ENV = "OMR_LEDGER_COUNT_TO_INK"
 HEAD_INK_BAND_SHARE = 0.25
 LINE_WIDER_THAN_HEAD_PX = 2.0
 
+# ---------------------------------------------------------------------------
+# ROADMAP 2.635 (flag `OMR_OFF_STAFF_BY_THE_NOTES_OWN_INK`, built OFF; an allow-list): A NOTE'S OWN INK, NOT THE BOX'S MIDDLE,
+# DECIDES WHETHER IT IS OFF THE STAFF AND WHICH LINE IS ITS OWN (Sean 2026-12-23, "Start it."; the wording is ours, on his rulings
+# of 2026-10-01, 2026-10-06, 2026-10-28 and 2026-12-16).
+#
+# (C) A ledger line whose ends stand at the head's staff-side edge is the head's own question -- does it run through the head (the
+#     note is on that line) or only touch it (the note is in the space beyond)? It is read from the head's own ink: a line that
+#     touches the head has no paper between itself and the head's ink, and stands level with the head's edge rows, not its middle.
+#     NEVER is such a line counted as one "in between" while a mark inside the head that shows no line on either side of it is
+#     taken as the head's own line (his 2026-10-06 rule: "a visible ledger at the head's staff-side edge beats a rung hidden inside
+#     the head"). The sizes are the head's own ink height and the page's ledger thickness; no pixel number.
+# (A) lives in `far_head_reader.first_ledger_or_first_space` (where the far-head reader is) and the gather gate.
+# ---------------------------------------------------------------------------
+OFF_STAFF_OWN_INK_ENV = "OMR_OFF_STAFF_BY_THE_NOTES_OWN_INK"
+
+
+def off_staff_by_own_ink_enabled() -> bool:
+    """ROADMAP 2.635: an ALLOW-LIST -- on only where `OMR_OFF_STAFF_BY_THE_NOTES_OWN_INK` is 1/true/yes/on; unset = today."""
+    import os
+    return os.environ.get(OFF_STAFF_OWN_INK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def edge_line_touches_the_heads_ink(img_gray: "np.ndarray", ink_box, sign: float, spacing: float, rungs_y: "list[float]") -> dict:
+    """(C) Is there a printed ledger line at the head's STAFF-SIDE edge that only TOUCHES the head? As a musician says it: the line
+    stands against the head's edge with no paper between them, level with the head's edge rows and not its middle -- so the note
+    is in the space beyond that line. `{ok, y, p, why}`: `p` is where the line stands against the head's own rows (0 = its top,
+    1 = its bottom). Never a line clear of the head (paper between: a ledger between the staff and the note, counted as such);
+    never a line through the head's middle (that is the note's own line)."""
+    x0, y0, x1, y1 = (float(v) for v in ink_box)
+    h = y1 - y0
+    if h <= 0 or x1 <= x0:
+        return dict(ok=False, why="no_head_ink")
+    near = y1 if sign < 0 else y0
+    mid = (y0 + y1) / 2.0
+    reach = LEDGER_THICKNESS_MAX_SPACES * spacing
+    cands = [float(r) for r in rungs_y if sign * (r - mid) < 0 and abs(r - near) <= reach]
+    if not cands:
+        return dict(ok=False, why="no_line_at_the_staff_side_edge")
+    binary = _page_binary(img_gray)
+    H, W = binary.shape
+    w = x1 - x0
+    cols = list(range(max(0, int(round(x0 + 0.2 * w))), min(W, int(round(x1 - 0.2 * w)) + 1)))
+    if not cols:
+        return dict(ok=False, why="no_head_columns")
+    best = None
+    for r in sorted(cands, key=lambda v: abs(v - near)):
+        p = (r - y0) / h
+        if HEAD_INK_BAND_SHARE < p < 1.0 - HEAD_INK_BAND_SHARE:
+            continue                      # through the head's middle: the note's own line, not this question
+        a, b = sorted((int(round(r)), int(round(near))))
+        paper = [y for y in range(a + 1, b) if 0 <= y < H and not (binary[y, cols] == 0).any()]
+        if paper:
+            continue                      # paper between: the line is clear of the head (a ledger between)
+        best = dict(ok=True, y=r, p=round(p, 3), why="the_line_at_the_heads_staff_side_edge_only_touches_it")
+        break
+    return best or dict(ok=False, why="no_line_touching_the_heads_staff_side_edge")
+
 _PAGE_BINARY_CACHE: dict = {}
 
 
@@ -3859,6 +3916,12 @@ def find_note_line_on_ink(
     if jf["ok"] and jf.get("line_y") is not None and abs(float(jf["line_y"]) - mid) <= band:
         return dict(ok=True, kind="on", y=float(jf["line_y"]), how="ink:through_the_middle")
     mids = [r for r in rungs_y if abs(r - mid) <= band]
+    if mids and off_staff_by_own_ink_enabled():
+        # ROADMAP 2.635 (C): the mark inside the head showed no line on either side of it (the jut test above); a ledger line at the
+        # head's staff-side edge that only touches it is the head's own question, answered from the head's ink -- the space beyond it
+        own = edge_line_touches_the_heads_ink(img_gray, ink_box, sign, spacing, rungs_y)
+        if own["ok"]:
+            return dict(ok=True, kind="space", y=float(own["y"]), how="ink:own_edge_line_touches_the_head", edge_line=own)
     if mids and edge_vs_through:
         # page-facts (Sean 2026-10-06, 24 of 24): a visible ledger at the head's staff-side edge beats a "rung" hidden inside the head
         evt = edge_vs_through_evidence(img_gray, head_box, sign, spacing, rungs_y,
