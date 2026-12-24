@@ -2524,3 +2524,37 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: the unset export of pp 0,1,3 and 0,7,8 equal to the baselines is trusted (proved in round 6 for pp 0,2,5,9
   only); no judged score for full-size Litolff (none exists); the 6 heads declined on Novello p8.
 
+## 2.631, round 2 (2026-12-23 evening; a fresh Opus lane, one hour; `origin/lane-2.631` d611cf6fd; nothing under `tools/` changed; a finder OUTSIDE the pipeline, `l2631/r2/finder2.py`; the lane's counts and readings, none checked on the print; the manager looked at the disagreement sheet): THE FINDER NOW PLACES A FAR HEAD BY COUNTING LINES -- AND THE GATE FAILS WIDER: 35 HEADS WE ALREADY WRITE RIGHT DISAGREE (Litolff 32, Brahms 3). WHAT IS LEFT IS ONE MISSING STEP: NOTHING TELLS FROM THE INK HOW MANY HEADS TOUCH AT A LINE AND WHICH HEAD THE LINE GOES THROUGH
+- CAUSE (the lane's): round 1's 13 disagreements and 126 "cannot tell" came from deciding by distance; read by counting (Sean
+  2026-12-23: "we've measured all the spaces and know that many of these spaces are not even ... measurements don't work"), what is
+  left is not spacing but the missing step above -- likeness 1 of the four probes (one mass of ink taken for one mark). PROCESS
+  LESSON: round 1 re-found a fact already measured and ruled on (page-facts 2026-10-01; ROADMAP 2.44); a finder brief starts from
+  the page-facts paragraph on ledger lines and the autumn benchmarks (the manager's miss in both briefs).
+- WHAT A LEDGER LINE'S INK IS: a stroke as thick as the staff line (1.0 to 1.9 times it, both publishers); where it runs through
+  a head it sticks out on BOTH sides (the shorter stub 0.07-0.38 of a head width Litolff, 0.10-0.35 Brahms). That rules out a
+  neighbour's edge (thin then thick: "covered", not a stub) and a hollow ring's flat edge (never past both edges of the head).
+- THE FINDER (ours): lines counted outward from the staff; a head is ON a line when its own ink stands on both sides of it, IN A
+  SPACE when it only touches one; how many heads are in the ink from its height against the page's head height; a stack is all
+  on lines or all in spaces. NEVER a stroke between staff and head that is neither a full line nor paper; never a head that
+  touches no line; never a place from the box.
+- THE GATE, right heads (agree / disagree / cannot tell): Litolff round 1 1,024 / 12 / 177, round 2 960 / 32 / 221; Brahms 407 /
+  1 / 20, then 399 / 3 / 26. Of round 1's 126 given up by measuring: 37 agree, 10 disagree, 79 cannot tell.
+- THE 35 DISAGREEMENTS by what the ink shows (`out/print/2631-r2/disagree_litolff.png`, `disagree_brahms.png`): about 12 two
+  heads a third apart, each with a line through it, the outer head's line-ends hidden by the other head (the count comes out one
+  line short); 5 a hollow head in the first space with a mate's ledger at its far edge, the thick ring bulging past it and read
+  "through"; 5 a line at the head's staff-side edge not read (Flute Bb5 bars 103-108: the head's ink swallows the stubs); 4 a mate
+  inside the staff joined to the head, the staff line read "through"; 2 a line too many; 7 not explained.
+- CANNOT TELL (Litolff 221, Brahms 26): the head meets no line, hidden by the stem, a chord mate or the head's bulge 146 + 7; a
+  half-seen stroke between staff and head (a stub on one side only) 46 + 15; heads and lines do not fit 13 + 4. Untried: a stub
+  found on ONE free side with the other side covered.
+- MEASURED DISTANCES STILL USED TO DECIDE (the lane's own list, NOT none): head count from ink height in head heights (cuts at
+  1.32 / 2.2 / 2.95); "through" needs head ink a line-thickness each side; the stub minimum 0.10 of a head width; the staff may
+  slide 0.6 of a space to find its lines at the head; the box's middle picks which head of a stack is ours (identification).
+- NOT A RESULT (the gate failed): on the lost heads the finder speaks on 34 of 47 written one place off -- 22 at his place, 8 at
+  ours.
+- THE LANE'S QUESTION: where two notes a third apart touch beyond the staff and one head covers the ends of the line through the
+  other, what on the page says a line runs through the covered head? MANAGER (ours, to put to Sean in a musician's words): two
+  heads on one stem standing straight above one another and touching are a third apart (a second stands on the other side of the
+  stem), and a third is line-to-line or space-to-space -- so the covered head's line FOLLOWS from the other head's; no stub is
+  needed.
+
