@@ -2760,3 +2760,36 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   (Horn 293's tie) each make a bar add up and thereby strip the red bar from an OLDER wrong reading inside it, which the
   checker then counts as hidden. The red bar was the only mark those readings had.
 
+## 2.629, round 1 (2026-12-23, 15:30-20:30; Opus lane; `origin/lane-2.629` 4707a0f99; switch `OMR_STACCATO_DOT_ON_ITS_OWN`, an allow-list, OFF; STAGED ADJUDICATE (`rhythm.adjudicate_dot_role`, new `staccato_ink.py`) + EXPORT (`_place_dot_role_marks`); re-adjudications of the saved page records; the manager scored the lane's saved compare files for full-size pp 1, 2, 3, 5, 7, 8, 9 and Brahms pp 1, 4 -- they agree): CLEAN -- 17 WRONG STACCATOS COME RIGHT (Litolff 13, Brahms 4) AND ONE UNWRITTEN ONE IS WRITTEN RIGHT; NOTHING ELSE MOVES, NOTHING RIGHT GOES WRONG. TO LAND
+- CAUSE (the lane's): `adjudicate_dot_role` decided "staccato" from where the dot's BOX sat and nothing else -- it gave the dot
+  to the head whose box centre was nearest, the home staff first with no distance limit, and never asked whether the ink under
+  the box is a dot at all. So an f's knob and the full stop of "cresc." became staccatos, and a dot printed between two staves
+  went to a home head 2-13 spaces away while a head of the other staff stood within one. PROCESS LESSON (the lane's): its first
+  dry run refused a dot wherever a word claim held its ink and lost two real Brahms staccatos (a word reader listing the dot
+  among the letters of "a 2"; a word-claim box never read) -- a claim made from a rectangle or a reader's letter list is not
+  evidence about a dot; only what a reader actually READ is.
+- THE RULES (OURS except where quoted; they run only on a dot already decided "staccato"; augmentation dots and abstentions are
+  never asked): A. IS IT A DOT AT ALL -- a small round dot standing on its own; refused where its ink runs on past the dot or is
+  more than one piece, where it is the full stop of a READ word ending in ".", or where all its ink lies inside a dynamic the
+  letters reader READ (f, ff, sf). NEVER refused for touching a staff line or another mark at a point (Sean 2026-10-09,
+  2026-11-26); never on a word's rectangle or letter list; never on an unread dynamic. B. WHICH NOTE -- the head whose INK stands
+  nearest the dot's ink in its column, on this staff or the one above or below in the same bar; it moves only where that head is
+  strictly nearer than today's owner (on both publishers the right head is 0-1 space away, the far one 2-13; no cut-off number).
+  C. ONE PRINTED DOT IS WRITTEN ONCE -- a note carries one staccato however many copies of the dot name it. INK OR BOX: the dot's
+  shape and place from stroke ink; a head's place from its own ink, or its box where none was filed (labelled "box").
+- HIS PAGES, ON against unset (unset byte-identical to the baseline on all four records; the Litolff ON files byte-identical to
+  the dry run): staccato wrong -> right Litolff p1 6, p3 2, p5 2, p8 1, p9 2; Brahms p4 4, and unwritten -> right 1; pp 2, 7 and
+  Brahms p1 nothing. Every other kind 0 moved. right -> wrong 0, right -> gone 0, unwritten -> wrong 0. Litolff wrong staccatos
+  24 -> 11, right 77 kept; Brahms 9 -> 5, right 191 -> 192.
+- CONTROLS: 15 real marks with their pixels (two sf knobs, the ff knob, the "cresc." stop refused; staff-line touches and two
+  dots touching another stroke kept; Oboe 103 and Cello 71 moved between staves; own-staff and the twin copy unchanged; "a 2" and
+  the unread dynamic kept), each shown failing without its guard. GAP: no real staccato on these pages touches a slur or beam in
+  its pixels, so that never has no real-mark control. TESTS: the symbol's set 628 passed ON and 628 unset; the whole fast tier
+  ONCE, ON, final head: 14,551 passed / 0 failed; two old 2.124 tests (several dot rows on one head) pinned to the switch off
+  with the new rule asserted beside them. Check 244.
+- LEFT FOR THE LEDGER: Litolff still wrong 11 (p1 1, p3 2, p5 3, p7 2, p8 2, p9 1); Brahms Horn 68; Horn 78 (the dot's ink is
+  held by its own note's claim); a piece at share 0.56 against the 0.5 cut (Litolff p7); staccatos never boxed Litolff 9, Brahms
+  14; the Brahms p4 accents dropped at `articulation_owner` not looked at; truth questions Brahms Viola 70, Cello 78, Contrabass
+  76, Clarinet 78. NOT VERIFIED: whole movements; a third publisher; that "a letter's knob is not a staccato" has been put to
+  Sean in words (his truth pages mark the four knob cases as no staccato).
+
