@@ -4035,6 +4035,35 @@ def stem_from_page_ink_enabled() -> bool:
     return os.environ.get(STEM_FROM_PAGE_INK_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
+#: ROADMAP 2.627, LANDED ON 2026-12-23 (flag `OMR_RESTING_PLAYERS_WHOLE_BAR`, default ON; deny-list: unset or empty = ON, 0/false/no/off disables). STAGED ADJUDICATE + EXPORT.
+#: THE RESTING PLAYER'S WHOLE REST IS THAT PLAYER'S WHOLE BAR. Sean: *"A whole rest means the BAR whatever the meter"* (page-facts §1); 2026-12-15
+#: *"If it's below a line, then it's a whole."*; 2026-12-18, shown the Oboe bar 167 block hanging under a line beneath the notes and asked whether it
+#: is the other player's whole rest, *"Yes whole rest."*; 2026-11-17 *"two whole-rest readings in one bar are one printed rest seen twice"* (page-facts
+#: §1, the wording confirmed by him). STEP (a), here: the page-box rest claim (ROADMAP 2.269, `gather_page_claim_boxes`, owners `whole_rest` / `rest`)
+#: names its OWNER and files no `family`; `_page_ink` then read the claim's stroke list as its family ("[2332]"), and the line-and-side reader
+#: (2.531) took the rest's own ink for another mark's (`rest_stands_where_no_rest_hangs`). With the flag ON a rest claim's owner is its family, so
+#: the rest's own claim is read as the rest's. NEVER: any other owner (a head, an arc, a clef ... keep today's family exactly: the abstention
+#: `ink_owned_by` still fires for them); never a claim that files its own family (that family stands).
+RESTING_PLAYERS_WHOLE_BAR_ENV = "OMR_RESTING_PLAYERS_WHOLE_BAR"
+#: the owners the page-box rest claim files (claim_order `page_rests`: ("whole_rest", "rest"))
+REST_CLAIM_OWNERS = ("whole_rest", "rest")
+
+
+def resting_players_whole_bar_enabled() -> bool:
+    """`OMR_RESTING_PLAYERS_WHOLE_BAR` (ROADMAP 2.627), default ON, landed 2026-12-23 (deny-list: unset or empty = ON; 0/false/no/off disables)."""
+    return os.environ.get(RESTING_PLAYERS_WHOLE_BAR_ENV, "1").strip().lower() not in ("0", "false", "no", "off")
+
+
+def page_claim_family(detail: Optional[Dict[str, Any]], value: Any) -> str:
+    """The family `_page_ink` files for a page claim's strokes. Today: the claim's `family`, else its value, else "claim". ROADMAP 2.627 (flag ON):
+    a rest claim (owner in `REST_CLAIM_OWNERS`) with no `family` of its own is the rest's -- its owner is its family. Pure."""
+    d = detail or {}
+    fam = d.get("family")
+    if not fam and resting_players_whole_bar_enabled() and str(d.get("owner") or "") in REST_CLAIM_OWNERS:
+        return str(d["owner"])
+    return str(fam or value or "claim")
+
+
 def _page_ink(ev: Evidence, page: int) -> Dict[str, Any]:
     """The page's strokes as `StrokeView`s in page px, with the owner each one was settled to, once per log and page. Read through an `Evidence`
     of this decision's own spec on the page's subject (the 2.363 pattern, `_missed_dot_page`)."""
@@ -4042,8 +4071,9 @@ def _page_ink(ev: Evidence, page: int) -> Dict[str, Any]:
     if _PAGE_INK_MEMO["log"] is not ev.log:
         _PAGE_INK_MEMO["log"], _PAGE_INK_MEMO["pages"] = ev.log, {}
     memo = _PAGE_INK_MEMO["pages"]
-    if page in memo:
-        return memo[page]
+    mkey = (page, resting_players_whole_bar_enabled())      # ROADMAP 2.627: the rest claims' family follows the flag
+    if mkey in memo:
+        return memo[mkey]
     psub = Subject(Kind.PAGE, page=page)
     pev = _Ev(ev.log, psub, REGISTRY[Q.DURATION])
     # the owner of each page stroke: its cell views' settled owner (2.284: one owner per page stroke), and the page claims that name it
@@ -4068,7 +4098,7 @@ def _page_ink(ev: Evidence, page: int) -> Dict[str, Any]:
                 owner.setdefault(int(r.detail["page_stroke"][0]),
                                  (mask[o], fam[1] if isinstance(fam, (list, tuple)) and len(fam) > 1 and isinstance(fam[1], str) else ""))
     for r in pev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_DESCENDANTS, subject=psub):
-        fam = str((r.detail or {}).get("family") or r.value or "claim")
+        fam = page_claim_family(r.detail, r.value)
         for o in (r.detail or {}).get("page_strokes") or ():
             owner.setdefault(int(o[0] if isinstance(o, (list, tuple)) else o), ("owned", fam))
     views = []
@@ -4086,8 +4116,8 @@ def _page_ink(ev: Evidence, page: int) -> Dict[str, Any]:
             row_id=r.id, profile=tuple(int(v) for v in (d.get("profile_sixteenths") or ())),
             ends=tuple(float(v) for v in (d.get("ends") or ())[:4]), end_steps=tuple(float(v) for v in (d.get("end_steps_from_top") or ())[:2]),
             family=(fam if st else "")))
-    memo[page] = {"views": views}
-    return memo[page]
+    memo[mkey] = {"views": views}
+    return memo[mkey]
 
 
 def _with_page_stem(ev: Evidence, cell, views: Sequence[Any], head_box, side, finder_stem: bool, got: Dict[str, Any]) -> Dict[str, Any]:

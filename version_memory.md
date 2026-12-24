@@ -9,6 +9,14 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-23 -- ROADMAP 2.627 LANDED (lane-2.627, 541a6255d; branch land-2.627): the resting player's whole rest is that player's whole bar, default ON
+
+`OMR_RESTING_PLAYERS_WHOLE_BAR` is ON (deny-list: unset or empty = ON; 0, false, no or off disables; `rhythm.resting_players_whole_bar_enabled`). STAGED ADJUDICATE `rhythm.page_claim_family` reads a page-box rest claim as the rest's own ink; EXPORT `_resting_players_whole_bar` gives a resting player's whole rest its own voice where 2.257 gives none. Lane round 1: 29 items to right (15 rests), right -> wrong 0. One older wrong pitch it uncovers (full-size p5 Flute 167, C6 for his D6) is counted on the loss ledger, not held against the lane (Sean 12-23). The flag test now pins "unset is on, 0 is off"; the 2.257 test stays pinned to 0. Fast tier 14677 passed / 0 failed.
+
+## 2026-12-23 -- ROADMAP 2.632 LANDED (lane-2.632, d3a6679fb; branch land-2.632): a tool gives a lane's saved page read back row for row, no switch
+
+TEST TOOLING, STAGED: `tools/omr/staged/claim_order_replay.py` re-runs the page-wide pass from one reader to its end on a saved page read. Both publishers' saved records come back row for row (154,782 and 175,671 rows, 0 differ) with byte-identical MusicXML; it refuses what it cannot prove (it checks the gather's reader order against the gather's source). No flag, no default, no pipeline change. Fast tier on the merged tree: 14663 passed / 0 failed.
+
 ## 2026-12-23 -- ROADMAP 2.628 round 2 LANDED (lane-2.628-r2, 2edede9ec; branch land-2.628-r2): under a filled key only the key is blue, default ON
 
 - STAGED EXPORT (`export.guess_of`, `export.key_filled`, `export.header_key_filled_at`, flag `OMR_FILLED_KEY_ONLY_KEY_BLUE`, deny-list: 0, false, no or off disables; unset and empty = ON): under a key INFER filled in for the part (`fill_part_key`) only the key is flagged (blue key, blue "key" over the first bar of each line), and a note whose place was read plainly is written black; 56 plainly read notes on Sean's pages go black, 0 right to wrong. Never a note with a doubt of its own, never the key written plain. The round-2 test's default pins now say unset = ON, "0" = the old behaviour.
