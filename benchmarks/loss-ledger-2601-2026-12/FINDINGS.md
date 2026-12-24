@@ -2382,3 +2382,32 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   withhold. PROOF OF REACH NOT YET (marks not counted on the withheld side; `tr`, numbers, rehearsal letters not ruled; the
   refused readings keep no text so no dry run).
 
+## Probe BU, round 2 (2026-12-23 evening; the same Opus agent, read-only, eight minutes; Sean: "Send them all back"; the probe's counts and readings, nothing checked by the manager; head places from today's head reader; `probe-BU/job1d.py`, `job2.py`, `sheet_r2_disagreements.png`, `sheet_r2_cannot_cut.png`): CUTTING A STACKED COLUMN OF SIGNS APART BY INK IS NOT A LANE YET -- IT READS 6 OF 22 LOST AND PUTS A WRONG SIGN ON 14 RIGHT NOTES; MARKING THE UNREAD SIGN'S NOTE BLUE FLAGS 13 HIDDEN-WRONG NOTES FOR 15 RIGHT ONES TURNED BLUE
+- CAUSE / LESSON (the probe's): in a column before a two-player chord the signs stand side by side, offset sideways, their
+  uprights overlapping in height. The single-sign reader `accidental_family.read_type` tells a sharp from a natural by how the
+  two uprights are offset in height; a cut that hands it one upright from each of two signs fakes a sharp or a natural (Brahms
+  flat-and-natural columns read "sharp", Litolff sharp-and-natural columns "natural"). A sign's uprights must be paired by the
+  INK THAT JOINS THEM (its bars), not by where they stand -- and that test barely helped, because lifting the staff lines also
+  cuts the bars. Today's per-cell strokes on stacked columns are mostly blobs (`no_stem`).
+- THE DRY RUN (cut halfway between neighbouring chord notes; one sign = one or two uprights standing beside each other joined by
+  a bar, no wider than this page's own sharp; sizes from the page's right single signs; named by `read_type` unchanged; placed
+  by a flat's bowl, a natural's square, a sharp's middle; the sign within 0.35 of a space of one chord note -- a measured cut,
+  OURS): Litolff lost 20: reads right 5, wrong sign 3, cannot tell 12; Litolff right 104: 46 / 3 / 55; Brahms lost 2: 1 / 0 / 1;
+  Brahms right 130: 68 / 11 / 51. INVENTS: 14 right notes get a wrong sign (most on Brahms p4 bars 61-68, a flat or natural read
+  as a sharp). CANNOT CUT: Litolff sharps fused with their neighbour into one black mass; uprights joined end to end across two
+  signs; a flat's bowl merged into the neighbouring sharp; sign ink run into heads or beams (p1 Clarinet 18, Violin 25).
+  Group E single signs: the sign's own ink middle gives his note on 3 of 6, cannot tell 3, wrong 0.
+- PROOF OF REACH: NOT YET. Next step named, unproven: the same dry run on each sign's ink taken BEFORE the staff lines are
+  lifted, joined only through strokes that touch.
+- MARK THE DOUBT, ACCIDENTALS (every unfiled or refused sign box and the note just right of it within the box's height; boxes
+  Litolff / Brahms; wrong-and-plain notes that would be marked; right-and-plain that would turn blue): an over-tall box with no
+  place filed 12 / 2; 7 / 1; 4 / 0. One sign tall, strokes cannot name it 3 / 0; 1 / 0; 1 / 0. Claimed by a page claim 20 / 7;
+  3 / 0; 5 / 0. Claimed by a barline 12 / 6; 1 / 0; 1 / 0. Refused as not an accidental 4 / 0; 0; 4 / 0. TOTAL 51 / 15 boxes;
+  12 / 1 marked; 15 / 0 turned blue. The over-tall row alone: 8 marked for 4 turned blue.
+- WHERE: the fact "a sign stands here unread" is a GATHER `glyph_box` with no `accidental_staff_position` row
+  (`file_accidental_position` -> `class_sign_stands` False) or `accidental_is_not_an_accidental` with a claimed reason; the
+  first stage that knows its note is ADJUDICATE `adjudicate_accidental_owner` (never asked about a box with no place filed);
+  the flag would be set where EVALUATE `apply_printed_accidental` sets a pitch's guessed state; EXPORT turns that blue.
+- NOT VERIFIED: some "cannot tell" may be truth-join misses; "right-and-plain" includes notes whose pitch the key already
+  gives; nothing seen by a musician.
+
