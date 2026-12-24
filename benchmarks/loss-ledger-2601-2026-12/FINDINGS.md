@@ -3341,3 +3341,65 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   name written plain) and Bassoon 94 (a plain note without its tie). Round 3: those two connects, dry run first; Viola 94 in
   `ink_owner`; a test for the `ink_owner.ask` lines; real reads of pp 5, 9 and Brahms 1, 4 last. Bassoon 296 (marked bar)
   and Brahms Clarinet 69 (blue; the accidental reader) go to the loss ledger under their own causes.
+
+## Probe BZ: the ties his page has and our file does not write, by first cause (2026-12-24 08:50-09:15; Opus, read-only; scratch `probe-BZ/` with `cls.json`, `own.json`, `runs.lit.json`, `runs.br.json`, `crops/`; the probe's counts -- by the scorer's rows, then the probe's rule for the first cause; nothing checked by the manager beyond which truth the scorer reads): NOT A LANE -- OF 129 ROWS 69 HANG ON A WRONG OR MISSING NOTE AND 23 ARE MADE BY OUR TEST FILES; 37 ARE TIE-READING LOSSES AND NO ONE CAUSE REACHES BOTH PUBLISHERS
+
+- WHY IT WAS ASKED: four lanes in two days each left a tie unwritten on a right note (Horn 293, Bassoon 94, Viola 231, Oboe
+  294), and the manager counted about 75 "tied on his page, not in ours" rows in the changed-rows list of today's compare
+  files. That was a count by KIND of row.
+- PROCESS LESSON (the probe's): counting the kind of row made ties look like the next lane. The scorer's own first-cause
+  naming (`bar_truth.name_first_losses`) already puts most of them under notes; and proof files that hold pages which do not
+  follow one another MAKE a lost tie at every page end.
+- THE LEDGER, 129 rows (full-size Litolff pp 1, 2, 3, 5, 7, 8, 9: 106; Brahms pp 1, 4: 23), each under one first cause:
+  - start note wrong (a NOTE loss): Litolff 37 (accidental only 15, a line or space off 11, a chord's note missing 9, missing
+    alone 1, further off 1); Brahms 10 (wrong length 3, rest or value 3, missing 2, written as a rest 1, further off 1).
+  - end note wrong (a NOTE loss): Litolff 21 (a line or space off 9, accidental 7, a chord's note missing 3, missing 1,
+    further off 1); Brahms 0.
+  - end note on another page -- a TEST-FILE EFFECT: Litolff 14 (p1 bar 48 x10, p3 bar 112 x4), Brahms 9. Every one is the
+    last bar of a page whose next printed page is not in the record (f013 holds pp 0, 1, 3; br014 0, 1, 4); EXPORT's join
+    across a break (`_edge_to_next_first_note`) refuses `partner_page_not_in_record` / `no_next_system`. No page-end tie is
+    right anywhere in the sample. NOT VERIFIED that they join on consecutive pages (from the code only).
+  - end note not in his truth: Litolff 1. Reverse (ours tied, his not): Litolff 2, Brahms 1.
+  - TIE-READING, both notes written right: Litolff 33, Brahms 4 (6 of the 37 already drawn blue).
+- THE 37, by what the page-wide binder (`adjudicate_page_arc_binding`) did. A LIKENESS: 33 of 37 stand on a tied TWO-NOTE
+  CHORD on a wind or brass staff (Litolff 29 of 33).
+  - A, both ends joined but "same line or space" not settled or answered "different": Litolff 18. Not settled 13 (the two
+    ends' places conflict 6, between two places 3, a place not read 3, accidental unknown 1; 4 of the 13 drawn blue: Flutes
+    45, 46, Bassoon 254, Viola 251); answered "different" and written as a slur 5 (Trumpets 297, 298, Timpani 251; Flute
+    288 and Horn 89, the end joined to the chord's other note).
+  - B, no arc traced on that note's heads (GATHER, `page_arcs.gather_page_arcs`): Litolff 8; six are the SECOND tie of a tied
+    chord whose other tie was traced (Horn 101, 102 G3, Flute 94 Bb5, Flute 251 D6, Bassoon 251 D3, Horn 293 D5); Horns 62,
+    Cello 94.
+  - C, arc traced, one end not joined: Litolff 7 (Clarinet 158, Flute 294, 296, Oboe 293 F5, Oboe 294, Clarinet 94 Bb4,
+    Viola 231; Oboe 294's lower tie runs along a staff line).
+  - Brahms 4: Bassoon 14 E4 (across a system break), Bassoon 71 G4 (written as a slur), 2 already blue.
+- PROOF OF REACH FOR GROUP A: NOT MET. (1) by the binder's own rule (both ends joined to heads the file writes at one pitch,
+  answer not "same"): Litolff 293 right, 8 lost as unique pairs (Horns 101 and 103, Horns 53 and 54, Trumpets 297 and 298,
+  Viola 251, Bassoon 254); Brahms 0 lost. (2) the rule (OURS, on his "same pitch is read from POSITION" 11-03 and "boxes
+  only for identifying" 12-16): a tie joins two heads on the same line or space, each end's place read from that note's own
+  ink, never one end from ink and the other from its box. (3) dry run: reads 8 (2 already blue), changes 0 right, INVENTS 1
+  (Litolff p1, C6 to C6 inside one bar under an arc; his bar is not tied), 4 more not settled. X = 8 on one publisher, 0 on
+  the other.
+- INK OR BOX TODAY (`adjudicators/ownership.py`, about lines 3740-3900): which head an end joins -- the arc's own ink (but it
+  can land on a twin box, or on a word's letters: Timpani 251's end landed in "ten."); each end's line or space -- from one
+  of four sources (the box `_head_step`; the note's ink `_ink_end_step`; the ledger count; `_local_position` from the box);
+  the deciding test in `_relation` -- the gap between the two BOX CENTRES. All 6 conflicts had equal ledger places and were
+  refused because the box centres stood 0.48 to 0.89 of a space apart; the "between" cases mix one ink end with one box end
+  (Horn 101: ink 6 against box 5). Trumpets 297, 298 followed the first guess of a blue head.
+- TWIN BOXES do not separate lost from right (the probe's look, not a reader's rule): chord columns with more boxes than
+  notes 140 ties right, 44 lost; one box per note 100 right, 16 lost.
+- WHAT HANGS: group A fixed would remove 5 slurs written where he has ties and clear about 9 red bars (a look, not counted).
+- THE TRUTH BEHIND THE LITOLFF ROWS is the carried truth (`fs2608/truth/imslp575951`, his pocket answers carried to the full
+  size per DECISIONS 2026-12-20, not yet approved by him): his words name the tie in 7 of the 33 bars (Flutes 45, Horns
+  101-103, Horns 62, Timpani 251-252); in 26 the file only carries it. Brahms 0 of 4.
+- NOT VERIFIED: the Litolff binder trace is from the 12-22 results (30 of 33 outcomes match today's file); Brahms run counts
+  roughly right; the 6 right ties in the situation not looked at; reverse rows not traced.
+- ALREADY TRIED ON TIES: 2.271/2.595 (joining across a system break), 2.305 (one page-wide pass), 2.460 (equal places make
+  one position), 2.474 (each note of a chord carries its own tie), 2.593 r14 (arc ends at the place read from the note's
+  ink), 2.604, 2.608 (an open end read from the arc's own line), 2.621 (an unjoined arc drawn blue), 2.626 r2.
+- MANAGER: no tie lane opens. TO THE LEDGER BY CAUSE: under ACCIDENTALS 22 ties hanging (15 + 7); under A NOTE A LINE OR
+  SPACE OFF 20 (11 + 9); under A CHORD'S NOTE MISSING 12 (9 + 3); `_relation` judging same-or-different by box centres (8
+  pairs, Litolff only, a box answer where the ink is read elsewhere); the second tie of a tied chord not traced (8); one end
+  not joined (7). MEASURING: a tie at the last bar of a page whose next page is not in the record is "not judged", never
+  lost -- 23 rows of every lane's compare are made by the test files (a scorer change, not built; ask before touching
+  `bar_truth.py`, the truth session's file).
