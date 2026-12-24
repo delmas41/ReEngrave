@@ -1185,6 +1185,7 @@ Which edition and movement this is; scanned or engraved.
 - `head_ink` declared in `wants` (not a read): `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_notehead_is_a_whole_rest`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_stroke_owner`
 - `head_ink` read by ADJUDICATE: `adjudicators/accidental_twin_ink.py:refusal`, `adjudicators/notehead_precision.py:_stem_end_box_ink_disagrees`, `adjudicators/rhythm.py:_head_ink`, `adjudicators/rhythm.py:_head_oval`, `adjudicators/rhythm.py:_slit_in_a_head_wide_oval`, `adjudicators/rhythm.py:_staccato_heads`, `adjudicators/rhythm.py:_twin_class_from_ink`, `adjudicators/rhythm.py:_white_inside_the_head`, `adjudicators/stroke_owner.py:_false_heads`
 - `head_ink` read by EXPORT: `export.py:_not_a_head_owned_elsewhere`
+- `head_ink` read only OFF by default: `export.py:_ink_x_of_heads`
 - `head_ink` belongs to: `--mark notehead`
 
 ### `head_ink_is_a_rest` (Q.HEAD_INK_IS_A_REST) -- LIVE

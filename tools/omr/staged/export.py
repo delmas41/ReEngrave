@@ -12017,13 +12017,33 @@ def note_before_the_hole_plain_by_column_enabled() -> bool:
 #: ROADMAP 2.630. The export's one column table. `collect` is True only while `_column_witness_pass` renders a throw-away copy of the parts;
 #: `bar` is that pass's sink for the bar being written; `table` / `widths` are the finished table, read by `_mark_kept_onsets` while the real
 #: render runs; `trace` (a list, None normally) receives one row per kept head -- the dry run's read-out, never the file's.
-_COLUMN: Dict[str, Any] = {"collect": False, "bar": None, "collect_table": None, "collect_widths": None, "table": None, "widths": None, "trace": None}
+_COLUMN: Dict[str, Any] = {"collect": False, "bar": None, "collect_table": None, "collect_widths": None, "table": None, "widths": None, "trace": None, "ink": None}
+
+
+#: ROADMAP 2.630 (Sean 2026-12-16: *"every fix we try should make sure that boxes are only for identifying and the read must come from the ink itself"*):
+#: where a head stands is read from its own INK -- `Q.HEAD_INK`'s trimmed oval (page px), the head's own ink box -- never from the detector's box. A head
+#: with no ink reading (the reader abstained) has no place here: it is no witness and no note to lift. True only to MEASURE what the box would have said.
+COLUMN_X_FALLS_BACK_TO_THE_BOX = False
+
+
+def _ink_x_of_heads(rec: Record) -> Dict[str, Tuple[float, float]]:
+    """ROADMAP 2.630: `{head's glyph id: (page x centre of its own ink, ink width)}` from `Q.HEAD_INK`'s trimmed oval -- the ink, not the box."""
+    out: Dict[str, Tuple[float, float]] = {}
+    for o in rec.obs_of(Q.HEAD_INK):
+        t = (o.get("detail") or {}).get("trimmed")
+        if o.get("value") is not None and isinstance(t, (list, tuple)) and len(t) == 4 and float(t[2]) > float(t[0]):
+            out[str(o["subject"])] = ((float(t[0]) + float(t[2])) / 2.0, float(t[2]) - float(t[0]))
+    return out
 
 
 def _head_page_box_x(h: Dict[str, Any]) -> Tuple[Optional[float], Optional[float]]:
-    """(page x centre, width) of a head or rest detection from its page BOX (`bbox_page`, `[x, y, w, h]`), or (None, None). A box says where to look;
-    the centre of a notehead's box is the same column the ink stands in to within the box's own slack (measured, 2.630) -- the ink's own x is not on the
-    record at EXPORT (`Q.HEAD_INK` keeps an extent and a trimmed window, never a centre)."""
+    """(page x centre, width) of a head or rest from its own INK (`Q.HEAD_INK`'s trimmed oval, `_ink_x_of_heads`), or (None, None) where the ink was not
+    read. The box (`bbox_page`, `[x, y, w, h]`) says where to look and answers only where `COLUMN_X_FALLS_BACK_TO_THE_BOX` is set (a measurement)."""
+    ink = (_COLUMN.get("ink") or {}).get(str(h.get("glyph")))
+    if ink is not None:
+        return ink
+    if not COLUMN_X_FALLS_BACK_TO_THE_BOX:
+        return None, None
     box = h.get("bbox_page")
     try:
         return float(box[0]) + float(box[2]) / 2.0, float(box[2])
@@ -12121,7 +12141,7 @@ def _column_says(column: Dict[str, Any], head: Dict[str, Any], onset: int) -> Di
     x, w = _head_page_box_x(head)
     page, system, cell = column["key"]
     if x is None:
-        return {"verdict": "silent", "staves": 0, "why": "no_page_box"}
+        return {"verdict": "silent", "staves": 0, "why": "no_ink_read"}
     wid = sorted(column["widths"].get((page, system)) or [w])
     tol = COLUMN_TOLERANCE_IN_HEAD_WIDTHS * wid[len(wid) // 2]
     others = [r for r in column["table"].get((page, system, cell), ()) if r["staff"] != column["staff"]]
@@ -12776,7 +12796,7 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     rec = Record(result)
     GUARD_HITS.clear()
     GUARD_LOG.clear()
-    _COLUMN.update(collect=False, bar=None, table=None, widths=None)       # ROADMAP 2.630: nothing left over from a run that raised
+    _COLUMN.update(collect=False, bar=None, table=None, widths=None, ink=None)       # ROADMAP 2.630: nothing left over from a run that raised
     (parts, provenance, dropped, arcs_dropped, artics_dropped,
      fermatas_dropped, ornaments_dropped,
      notes_dropped_by_system, dot_role_report) = build(rec)
@@ -12900,6 +12920,7 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
                    "notes_before_the_hole_blue_column_disagrees", "notes_before_the_hole_blue_column_witness_is_a_guess",
                    "notes_after_the_hole_stay_blue", "rests_in_a_kept_bar_stay_blue"):
             counters[_k] += 0
+        _COLUMN["ink"] = _ink_x_of_heads(rec)
         _tab, _wid = _column_witness_pass(rec, parts, divisions, offsets, spans, meters, unnamed_parts, held_by_part, plan)
         _COLUMN["table"], _COLUMN["widths"] = _tab, _wid
     for i, part in enumerate(parts):
@@ -12934,7 +12955,7 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
                                    red_bars=red_bars,
                                    dropped_head_bars=dropped_head_bars,
                                    held_systems=held_by_part.get(i)))
-    _COLUMN["table"] = _COLUMN["widths"] = None
+    _COLUMN["table"] = _COLUMN["widths"] = _COLUMN["ink"] = None
 
     # ⚠️ WRITTEN EVEN WHEN ZERO, the `empty_bars_padded_without_meter` lesson
     # again: on a document where every bar adds up, *"we held out none"* must

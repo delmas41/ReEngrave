@@ -55,6 +55,7 @@ def _plan(bar):
 
 def _column(bar, rows=None, counters=None):
     key = tuple(bar["key"])
+    E._COLUMN["ink"] = {g: tuple(v) for g, v in bar["ink"].items()}           # where each head's own ink stands (Q.HEAD_INK's trimmed oval)
     return {"table": {key: bar["column_rows"] if rows is None else rows}, "widths": {key[:2]: bar["widths"]}, "key": key, "staff": bar["staff"],
             "divisions": bar["divisions"], "counters": collections.Counter() if counters is None else counters}
 
@@ -78,6 +79,7 @@ def _run_mark(bar, column=True, rows=None):
 def _clean(monkeypatch):
     monkeypatch.setitem(E._COLUMN, "trace", None)
     monkeypatch.setitem(E._COLUMN, "table", None)
+    monkeypatch.setitem(E._COLUMN, "ink", None)
     monkeypatch.delenv(ENV, raising=False)
 
 
@@ -261,6 +263,19 @@ def test_a_litolff_note_before_the_hole_that_sean_judged_right_is_plain_by_two_s
     assert c["notes_before_the_hole_made_plain_by_column"] >= 1 and all(not h.get("guess") for h in _heads(plan, "pre"))
 
 
+def test_a_head_whose_ink_was_not_read_has_no_place_and_stays_blue():
+    """Boxes identify, the ink is read: a kept head with no `Q.HEAD_INK` reading is not placed in a column (it stays blue); the box is never the answer."""
+    bar = _bar("br014", (4, 1, 8), 12)
+    c = collections.Counter()
+    plan = _plan(bar)
+    column = _column(bar, counters=c)
+    E._COLUMN["ink"] = {}                                           # no head's ink was read
+    E._mark_kept_onsets(plan, column)
+    pre = _heads(plan, "pre")
+    assert pre and all(_kept(h) == ["onset_from_partial_bar_prefix"] for h in pre)
+    assert c["notes_before_the_hole_blue_column_silent"] == len(pre)
+
+
 def test_a_rest_is_never_lifted(monkeypatch):
     """His word was 'notes': a rest kept before the hole stays blue even where its column agrees."""
     bar = _bar("f0259", (2, 0, 10), 4)
@@ -278,12 +293,13 @@ def _write(bar, on):
     run = types.SimpleNamespace(page=bar["key"][0], system=bar["key"][1], staff=bar["staff"], condensed_from=None, key="x")
     plan = _plan(bar)
     counters = collections.Counter()
+    E._COLUMN["ink"] = {g: tuple(v) for g, v in bar["ink"].items()}
     E._COLUMN["table"] = {tuple(bar["key"]): bar["column_rows"]} if on else None
     E._COLUMN["widths"] = {tuple(bar["key"][:2]): bar["widths"]} if on else None
     try:
         return E._partial_measure_xml(None, run, bar["key"][2], plan, bar["divisions"], counters, bar["why"]), counters
     finally:
-        E._COLUMN["table"] = E._COLUMN["widths"] = None
+        E._COLUMN["table"] = E._COLUMN["widths"] = E._COLUMN["ink"] = None
 
 
 @pytest.fixture
