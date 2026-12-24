@@ -80,7 +80,7 @@ def closest_head_enabled() -> bool:
     return _on(ENV_CLOSEST_HEAD)
 
 
-#: ROADMAP 2.626 round 3 (built OFF; allow-list): AN ARC'S END ON A BOX TOO TALL TO BE ONE HEAD IS THE HEAD'S. Where the binder bound an end to a
+#: ROADMAP 2.626 round 3 (LANDED ON 2026-12-24, default ON): AN ARC'S END ON A BOX TOO TALL TO BE ONE HEAD IS THE HEAD'S. Where the binder bound an end to a
 #: notehead box taller than one head can be (the binder's own bound: "a box taller than a head is two heads fused", `TALL_BOX_HEAD_HEIGHTS` x the
 #: staff's mean head) and 2.290's one head identity (`Q.MARK_GROUP` page_head) names exactly ONE other box of that head on the same staff that
 #: IS head-sized, the end is that box -- same ink, same note -- and the place the kind is judged on is that box's (full-size p3 Bassoon 94: the D4
@@ -91,8 +91,8 @@ ENV_TALL_BOX_END = "OMR_ARC_END_ON_A_TALL_BOX_TAKES_ITS_HEAD"
 
 
 def tall_box_end_enabled() -> bool:
-    """`OMR_ARC_END_ON_A_TALL_BOX_TAKES_ITS_HEAD` (ROADMAP 2.626 round 3), built OFF; allow-list: ON only for 1/true/yes/on."""
-    return os.environ.get(ENV_TALL_BOX_END, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_ARC_END_ON_A_TALL_BOX_TAKES_ITS_HEAD` (ROADMAP 2.626 round 3), LANDED ON 2026-12-24 (ROADMAP 2.626); a deny-list: unset = ON, 0/false/no/off is the old reader."""
+    return os.environ.get(ENV_TALL_BOX_END, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def head_for_a_tall_box_end(end: Optional[str], by_key: Dict[str, Dict[str, Any]], members: Sequence[str], usable: Any,

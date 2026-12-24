@@ -3487,7 +3487,7 @@ def _ink_second_mates(ev: Evidence, ends: Sequence[str], pool: Sequence[Dict[str
 
 
 def _tall_box_ends_to_their_heads(ev: Evidence, b: Dict[str, Any], heads: List[Dict[str, Any]], rows: Dict[str, Any], sp: float, usable: Any) -> None:
-    """ROADMAP 2.626 round 3 (`OMR_ARC_END_ON_A_TALL_BOX_TAKES_ITS_HEAD`, built OFF; the rule and its nevers: `arc_claim.head_for_a_tall_box_end`). Each
+    """ROADMAP 2.626 round 3 (`OMR_ARC_END_ON_A_TALL_BOX_TAKES_ITS_HEAD`, LANDED ON 2026-12-24, default ON; the rule and its nevers: `arc_claim.head_for_a_tall_box_end`). Each
     bound end of `b` on a notehead box too tall to be one head is moved to the one head-sized box of the same page head (2.290 `Q.MARK_GROUP`
     page_head) on this staff; the moved end keeps the box it was bound to as `from_tall_box`. Reads the record only; changes nothing else of `b`."""
     from .. import head_ink as _HIt          # the least a head-sized box measures, never restated

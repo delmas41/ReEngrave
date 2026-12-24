@@ -644,7 +644,7 @@ def _ink_owner_refusal(ev: Evidence, box_row, register: Any = None) -> Optional[
 
 
 def _dynamic_ink_ring_kept(ev: Evidence, box_row, got: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.626 round 3 (switch `OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING`, built OFF): where `ink_owner.ask` gives a HOLLOW head's ink to a
+    """ROADMAP 2.626 round 3 (switch `OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING`, LANDED ON 2026-12-24, default ON): where `ink_owner.ask` gives a HOLLOW head's ink to a
     DYNAMIC (the head's ring and the letter one piece of ink, a wide dynamic box over both: full-size p3 Viola 94, his D4), round 1's rule is asked
     of the head first -- its own ink closes a ring round paper as big as this page's own heads' (`closed_ring_of_its_own`, the hole from GATHER's
     `Q.NOTEHEAD_INK`, the size from `Q.PAGE_SIZE`, the letter share from `Q.NOTEHEAD_LETTER_INK`): then the ring is the note's and the dynamic gives
@@ -3192,7 +3192,7 @@ def _on_a_dynamic_letter_refusal(ev: Evidence, box_row,
         detail["dynamic_letter_signal"] = signal
         return None
     if disc < stroke_disc_cut(on):
-        # ROADMAP 2.626 (built OFF): a hollow head's ring is thinner than the black-head cut; where its own ink closes round paper the
+        # ROADMAP 2.626 (LANDED ON 2026-12-24, default ON): a hollow head's ring is thinner than the black-head cut; where its own ink closes round paper the
         # head keeps it and the letter gives it up (`closed_ring_of_its_own`). Never a tail or hook (no closed ring), never a p's bowl.
         if hollow_head_on_a_dynamic_enabled():
             ring = _hollow_ring_kept(ev, box_row, share, d.get("sp"))
@@ -3217,7 +3217,7 @@ def _on_a_dynamic_letter_refusal(ev: Evidence, box_row,
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# ROADMAP 2.626 (flag `OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING`, built OFF; allow-list): A NOTEHEAD THAT TOUCHES A DYNAMIC KEEPS ITS
+# ROADMAP 2.626 (flag `OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING`, LANDED ON 2026-12-24, default ON): A NOTEHEAD THAT TOUCHES A DYNAMIC KEEPS ITS
 # OWN INK -- the hollow head's half of it.
 # ─────────────────────────────────────────────────────────────────────────────
 #
@@ -3254,8 +3254,8 @@ HOLLOW_RING_HOLE_OF_PAGE_HEAD = 0.05
 
 
 def hollow_head_on_a_dynamic_enabled() -> bool:
-    """`OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING` (ROADMAP 2.626), built OFF; allow-list: ON only for 1/true/yes/on."""
-    return os.environ.get(HOLLOW_HEAD_ON_A_DYNAMIC_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING` (ROADMAP 2.626), LANDED ON 2026-12-24 (ROADMAP 2.626); a deny-list: unset = ON, 0/false/no/off is the old reader."""
+    return os.environ.get(HOLLOW_HEAD_ON_A_DYNAMIC_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def closed_ring_of_its_own(kind: Optional[str], hole_share: Optional[float], box_page: Optional[Sequence[float]], sp: float,

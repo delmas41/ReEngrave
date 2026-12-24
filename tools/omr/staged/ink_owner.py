@@ -761,7 +761,7 @@ def ask(ev: Any, box_row: Any, family: str = "head", claims: Optional[Sequence[A
     # r2: the register's AREA claims, asked by ink (a stroke all of whose ink is inside) -- r3: never one the register already ruled on for this box
     # (its rule table is that claim's answer: a word over a stemmed head narrows, 2.221), never over a head the page head reader read
     ruled = {str(x) for x in register_ruled or ()}
-    # ROADMAP 2.626 round 2 (switch OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING, built OFF; GATHER files `heads_left_out_by_ink` only with it ON): a dynamic claim that measured THIS
+    # ROADMAP 2.626 round 2 (switch OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING, LANDED ON 2026-12-24, default ON; GATHER files `heads_left_out_by_ink` only with it ON): a dynamic claim that measured THIS
     # head by its letters' ink and found it not the letters' is never asked of it by its rectangle (Trumpet bar 98, full-size Litolff p3: the f's rectangle holds the G3's strokes)
     ruled |= {str(getattr(c, "id", "")) for c in claims if me in (((getattr(c, "detail", None) or {}).get("heads_left_out_by_ink")) or {})}
     if head_read is None:

@@ -68,7 +68,7 @@ def enabled() -> bool:
     return os.environ.get(ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
-# ROADMAP 2.626 round 3 (switch `OMR_HALF_NOTE_PLACE_UNDECIDED_IS_BLUE`, built OFF; allow-list). A HALF-NOTE HEAD WHOSE PLACE WAS READ ALONG ITS
+# ROADMAP 2.626 round 3 (switch `OMR_HALF_NOTE_PLACE_UNDECIDED_IS_BLUE`, LANDED ON 2026-12-24, default ON). A HALF-NOTE HEAD WHOSE PLACE WAS READ ALONG ITS
 # STEM BUT NOT DECIDED IS NEVER WRITTEN PLAIN AT ITS BOX'S PLACE. The one undecided answer that still names ONE place is "held back only by an
 # unbound accidental beside it" (`adjudicate_half_note_head_place`, `place_read`): the ink names a place, the alteration nobody read. Where that
 # place and the box's place give two different names, EVALUATE `consequences.restate_pitch` writes the head GUESSED (blue, CLAUDE.md section 4)
@@ -83,8 +83,8 @@ UNDECIDED_SOURCES = ("half_note_place_along_its_stem", "box_centre")
 
 
 def undecided_blue_enabled() -> bool:
-    """`OMR_HALF_NOTE_PLACE_UNDECIDED_IS_BLUE` (ROADMAP 2.626 round 3), built OFF; allow-list: ON only for 1/true/yes/on."""
-    return os.environ.get(UNDECIDED_BLUE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_HALF_NOTE_PLACE_UNDECIDED_IS_BLUE` (ROADMAP 2.626 round 3), LANDED ON 2026-12-24 (ROADMAP 2.626); a deny-list: unset = ON, 0/false/no/off is the old reader."""
+    return os.environ.get(UNDECIDED_BLUE_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def undecided_place(outcome: Any, reason: Any, detail: Any) -> Optional[int]:

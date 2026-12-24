@@ -17734,7 +17734,7 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
     from . import page_tremolo as _PTR
     _slash_letters_on = _PTR.in_order_enabled()                    # ROADMAP 2.623 round 6 step 2 (switch OMR_SLASH_READ_IN_ORDER_BY_INK, built OFF)
     from .adjudicators import notehead_precision as _NPH
-    _heads_back_on = _NPH.hollow_head_on_a_dynamic_enabled()        # ROADMAP 2.626 round 2 (switch OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING, built OFF)
+    _heads_back_on = _NPH.hollow_head_on_a_dynamic_enabled()        # ROADMAP 2.626 round 2 (switch OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING, LANDED ON 2026-12-24, default ON)
     _page_heads: Dict[str, Optional[Tuple[float, float]]] = {}
 
     def _boxes_by_key() -> None:
@@ -17819,7 +17819,7 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
             # r3: the letter ink split from the beams by ink, already measured by `_file_sparing` (`letter_mask`), is saved as it is
             m = extra.pop("letter_mask", None)
             if m is not None and _heads_back_on and extra.get("heads_own_ink"):
-                # ROADMAP 2.626 round 2 (switch OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING, built OFF): where a notehead was given its own ink back, the claim holds a notehead box
+                # ROADMAP 2.626 round 2 (switch OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING, LANDED ON 2026-12-24, default ON): where a notehead was given its own ink back, the claim holds a notehead box
                 # by the share of the box's ink that is the LETTERS' ink, never by the share inside the piece's rectangle (Violin bar 268: the second f's rectangle covers half the
                 # G5's oval, 0.505; the letters hold none of it). Only notehead boxes; every other box as today.
                 _boxes_by_key()
@@ -17896,7 +17896,7 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
                 _nl = _SIO.letters_not_through_a_stem(pws, page_map, area)
             m, stems = _WI.letter_parts(binary == 0, area, sp_, canvas=letter_canvas, not_letters=_nl)
             if _heads_back_on and m.any():
-                # ROADMAP 2.626 round 2 (switch OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING, built OFF): a notehead the letters reach into keeps its OWN ink -- the ring closed round
+                # ROADMAP 2.626 round 2 (switch OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING, LANDED ON 2026-12-24, default ON): a notehead the letters reach into keeps its OWN ink -- the ring closed round
                 # paper or the filled oval, grown to this page's own head size (`word_ink.heads_given_back`) -- and the letters give it up (Sean 2026-12-02). The same as
                 # `letter_parts(..., not_letters=)`: held out last. Never a letter's tail or hook (neither shape), never a box holding the bulk of the letters' ink.
                 held, asked = _WI.heads_given_back(binary == 0, m, marks, sp_, _page_head)
@@ -18230,7 +18230,7 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
                     _count("word:dynamic_letters:inside_a_staff")
                     continue
                 if _heads_back_on and ledger_on and _WI.letter_ink_enabled() and _a_head_keeps_its_ink(s, run["box"]):
-                    # ROADMAP 2.626 round 2 (switch OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING, built OFF): a spelled dynamic standing outside the staff claims its whole box, so a
+                    # ROADMAP 2.626 round 2 (switch OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING, LANDED ON 2026-12-24, default ON): a spelled dynamic standing outside the staff claims its whole box, so a
                     # notehead inside the box is the word's by BOX (full-size Litolff p8 Violin bar 268: the G5's oval, 0.99 of it inside the ff's box). Where a notehead's own ring or
                     # oval stands in the box, the dynamic claims its letters' own ink instead (`_file_sparing`, as inside a staff); anywhere else it is filed as today.
                     _count("word:dynamic_letters:outside_a_staff_by_ink_round_a_head")

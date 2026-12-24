@@ -166,7 +166,7 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
                 pos_basis = hn.id
                 hn_first = pos
             elif hn is not None and _hns_undecided.undecided_blue_enabled():
-                # ROADMAP 2.626 r3 (`OMR_HALF_NOTE_PLACE_UNDECIDED_IS_BLUE`, built OFF): read along the stem, not decided, ONE place named
+                # ROADMAP 2.626 r3 (`OMR_HALF_NOTE_PLACE_UNDECIDED_IS_BLUE`, LANDED ON 2026-12-24, default ON): read along the stem, not decided, ONE place named
                 hn_undecided = (_hns_undecided.undecided_place(hn.outcome, hn.reason, hn.detail), hn)
         in_force = _clef_change_at(log, row.subject, changes, candidates, header)
         if in_force is None and not settled:
@@ -249,7 +249,7 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
 
 def _half_note_undecided_verdict(log: Log, row: Any, pos: int, pos_basis: str, clef_kind: str, basis: Tuple[str, ...],
                                  hn_undecided: Any) -> Optional[Verdict]:
-    """ROADMAP 2.626 round 3 (`OMR_HALF_NOTE_PLACE_UNDECIDED_IS_BLUE`, built OFF; `half_note_heads_along_stem.undecided_place` holds the rule and
+    """ROADMAP 2.626 round 3 (`OMR_HALF_NOTE_PLACE_UNDECIDED_IS_BLUE`, LANDED ON 2026-12-24, default ON; `half_note_heads_along_stem.undecided_place` holds the rule and
     its nevers). A half-note head whose place was read along its stem (INK) but not decided -- held back only by an unbound accidental -- and
     whose box's place (BOX) gives ANOTHER name: written GUESSED, the ink's name first, the box's beside it (full-size p9 Clarinet 296: his G#4,
     the box's A4 went out plain; the ink read G4). None -- today's plain verdict stands -- with the switch off, where nothing was read, where the

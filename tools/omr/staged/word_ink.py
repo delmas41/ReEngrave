@@ -679,7 +679,7 @@ def letter_parts(ink: np.ndarray, area: Sequence[float], sp: float, canvas: Opti
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# ROADMAP 2.626 round 2 (switch `OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING`, built OFF; the predicate is
+# ROADMAP 2.626 round 2 (switch `OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING`, LANDED ON 2026-12-24, default ON; the predicate is
 # `adjudicators.notehead_precision.hollow_head_on_a_dynamic_enabled`): A NOTEHEAD THAT TOUCHES A DYNAMIC KEEPS ITS OWN INK -- the dynamic's
 # word claim gives it back.
 # ─────────────────────────────────────────────────────────────────────────────

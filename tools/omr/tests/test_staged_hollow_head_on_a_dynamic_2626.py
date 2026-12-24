@@ -61,7 +61,7 @@ def _measured(key, letter_key=None):
 
 def _decide(key, *, letter_key=None, cls=None, page_size=True, on_switch=None, monkeypatch=None):
     if on_switch is None:
-        monkeypatch.delenv(ENV, raising=False)
+        monkeypatch.setenv(ENV, "0")        # the old reader (LANDED ON 2026-12-24: unset is ON)
     else:
         monkeypatch.setenv(ENV, on_switch)
     m = MARKS[key]
@@ -182,9 +182,11 @@ def test_no_page_size_is_cannot_tell(monkeypatch):
     assert on.value is True and on.reason == "on_a_dynamic_letter"
 
 
-@pytest.mark.parametrize("val,want", [("1", True), ("true", True), ("on", True), ("yes", True), ("", False), ("0", False), ("off", False)])
-def test_the_switch_is_an_allow_list(val, want, monkeypatch):
+@pytest.mark.parametrize("val,want", [("1", True), ("true", True), ("on", True), ("yes", True), ("", True), ("banana", True),
+                                      ("0", False), ("false", False), ("FALSE", False), ("no", False), ("off", False)])
+def test_the_switch_is_a_deny_list(val, want, monkeypatch):
+    """LANDED ON 2026-12-24 (ROADMAP 2.626): unset is ON; 0/false/no/off is the old reader."""
     monkeypatch.setenv(ENV, val)
     assert NP.hollow_head_on_a_dynamic_enabled() is want
     monkeypatch.delenv(ENV)
-    assert NP.hollow_head_on_a_dynamic_enabled() is False
+    assert NP.hollow_head_on_a_dynamic_enabled() is True

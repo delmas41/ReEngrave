@@ -141,8 +141,10 @@ def test_the_p_bowl_of_his_tile_10_is_still_refused():
         assert asked and asked[0]["why"] in ("no_filled_oval", "no_closed_ring", "holds_the_letters_body", "beside_its_box") and not held.any(), asked
 
 
-def test_the_switch_is_off_by_default(monkeypatch):
+def test_the_switch_is_a_deny_list(monkeypatch):
+    """LANDED ON 2026-12-24 (ROADMAP 2.626): unset is ON; 0/false/no/off is the old reader."""
     monkeypatch.delenv(NP.HOLLOW_HEAD_ON_A_DYNAMIC_ENV, raising=False)
-    assert not NP.hollow_head_on_a_dynamic_enabled()
-    monkeypatch.setenv(NP.HOLLOW_HEAD_ON_A_DYNAMIC_ENV, "1")
     assert NP.hollow_head_on_a_dynamic_enabled()
+    for v in ("0", "false", "no", "off"):
+        monkeypatch.setenv(NP.HOLLOW_HEAD_ON_A_DYNAMIC_ENV, v)
+        assert not NP.hollow_head_on_a_dynamic_enabled()

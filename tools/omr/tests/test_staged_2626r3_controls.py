@@ -86,7 +86,7 @@ def _vj(v):
 
 def test_a_the_control_fails_with_the_switch_unset(monkeypatch):
     """today: the box's A4, PLAIN (the hidden row of round 2)"""
-    monkeypatch.delenv(H.UNDECIDED_BLUE_ENV, raising=False)
+    monkeypatch.setenv(H.UNDECIDED_BLUE_ENV, "0")      # the old reader (LANDED ON 2026-12-24: unset is ON)
     log, cv = _cl296()
     v = _pitch(log, "staff/9/1/2", cv, _CL296)
     assert v.value == "A4" and v.reason == "position_and_clef" and not v.candidates
@@ -120,13 +120,15 @@ def test_a_never_where_no_single_place_inside_the_staff_was_read(reason, detail)
 
 
 @pytest.mark.parametrize("env", [H.UNDECIDED_BLUE_ENV, AC.ENV_TALL_BOX_END])
-@pytest.mark.parametrize("val,want", [("1", True), ("on", True), ("", False), ("0", False), ("off", False)])
-def test_the_new_switches_are_allow_lists(env, val, want, monkeypatch):
+@pytest.mark.parametrize("val,want", [("1", True), ("on", True), ("", True), ("banana", True), ("0", False), ("false", False),
+                                      ("FALSE", False), ("no", False), ("off", False)])
+def test_the_switch_is_a_deny_list(env, val, want, monkeypatch):
+    """LANDED ON 2026-12-24 (ROADMAP 2.626): unset is ON; 0/false/no/off is the old reader."""
     fn = H.undecided_blue_enabled if env == H.UNDECIDED_BLUE_ENV else AC.tall_box_end_enabled
     monkeypatch.setenv(env, val)
     assert fn() is want
     monkeypatch.delenv(env)
-    assert fn() is False
+    assert fn() is True
 
 
 # ── (b) the boxes as GATHER filed them (page px) and 2.290's page head members ─────────────────────────────────────────────────────────
@@ -208,7 +210,7 @@ def _ring_decision(key, letter_box, monkeypatch, on):
     if on:
         monkeypatch.setenv(NP.HOLLOW_HEAD_ON_A_DYNAMIC_ENV, "1")
     else:
-        monkeypatch.delenv(NP.HOLLOW_HEAD_ON_A_DYNAMIC_ENV, raising=False)
+        monkeypatch.setenv(NP.HOLLOW_HEAD_ON_A_DYNAMIC_ENV, "0")      # the old reader (LANDED ON 2026-12-24)
     monkeypatch.setattr(IO, "ask", lambda *a, **k: dict(_VIOLA_ASK))
     log = Log()
     g = R.glyph(m["page"], 0, 0, 0, 0)
