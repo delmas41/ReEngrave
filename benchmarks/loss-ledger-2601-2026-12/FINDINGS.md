@@ -3859,3 +3859,42 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   noisy second witness. ROUND 3 (dry run): the heads' ink alone decides where both places are filed plain; the curve is
   asked only in the trouble class (an end's head boxed twice or overlapped, or a place left between two readings); and the
   silent cases counted three ways (blue / the curve alone where it is clear / today's answer kept and named "box").
+
+## 2.636, round 1: a whole rest found alone in its bar is written as read when the other notes are the neighbouring staff's BY THEIR OWN INK (2026-12-24 12:55-14:30; Opus lane agent, branch `lane-2.636` cea4d82ce; STAGED EXPORT only; switch `OMR_WHOLE_REST_ALONE_IN_ITS_BAR_IS_PLAIN` built OFF; checked by the manager against the tree and the lane's saved files in the scratchpad `l2636/` -- 7 files changed, `export.py` +109 and `head_place_ink.py` +2 the only code; the unset arm's written file is byte-identical to main's on f078 (`cmp`); ON against unset the written files differ only on the found rests (f013 nine, f0259 four, br014 two, f078 none: the blue colour and the guess note removed, nothing else); the manager's own scoring of the nine compare files: nothing moved on any page; judged tiles identical in both arms on all four records; fast tier ON 14,894 passed, 0 failed): CLEAN -- 15 OF THE 18 BLUE FOUND WHOLE RESTS ON HIS PAGES TURN PLAIN (LITOLFF 13 OF 15, BRAHMS 2 OF 3), ALL RIGHT, NOTHING ELSE MOVES. LANDING DISPATCHED
+- CAUSE (as Probe CA found, confirmed in the tree): since 2.315 `_place_found_whole_rests` writes a found rest only when
+  every other box in its bar is already named someone else's; the 2.230 m2 blue test after it
+  (`_bar_has_other_head_or_rest_box`) is a bare count of boxes. The deeper cause: the stricter gate's owner reasons
+  (`inside_staff`, `distance`, the cut-off-piece test) answer from BOXES, so the blue test could not simply be dropped.
+  PROCESS LESSON: the ink fact the lane needed was already on every saved record -- the same printed head is also boxed in
+  the neighbour's own bar and its place there is read from its own ink (2.593); only the page owner's verdict hid it behind a
+  box-centre reason. Before saying a reason "answers from a box", ask whether the same mark's other box already carries an
+  ink reading.
+- THE RULE (docstring, reason word `whole_rest_alone_the_other_notes_the_neighbours_by_their_own_ink`): a whole rest found
+  alone in its bar is read when every other note in that strip belongs to the staff above or below by its own ink -- it
+  stands on that staff's lines or in the space just outside them, or hangs from it by ledger lines and stem, or another
+  mark's ink has claimed it. NEVER a note or rest of this staff's own in the bar, read or unread; never a note given to the
+  other staff because it is nearer; never a note placed only by its box's middle; never a cut-off rest scrap.
+  Functions `_found_rest_alone_by_ink`, `_whose_by_its_own_ink`, `_stands_on_that_staffs_lines_by_its_ink` (named in
+  `head_place_ink.INK_READERS`, follows 2.593's switch). The two other call sites of the box count (about 571 and 2962: a
+  box-detected whole rest, a head box read as a whole rest) are NOT touched -- the count is their only guard for the never,
+  and his tile 2 (Brahms p12 m88) is one of those.
+- INK OR BOX: which mark a box is, its place on the other staff's lines, an owner from ledger lines or stem, a claim by
+  another mark -- ink; whether a piece counts as cut off (2.633's test) -- still box, which is why rest scraps stay blue.
+- WHAT TURNED PLAIN: Litolff p1 seven, p3 two, p5 four; Brahms p4 two. By fact: owner by ledger lines and stem (Clarinets 17,
+  Flutes 38, Timpani 42, Trumpet 112, Horn 151, Trumpet 161, Timpani 165); by ledger lines (Flute 85); placed by its own ink
+  on the other staff's lines (Trumpets 32, Flutes 36, Brahms Flute 72); a mix (Timpani 40, Brahms Contrabassoon 66); a
+  cut-off head piece owned by its ledger lines (Flute 90, Trumpet 167). The pipeline matched the front-end dry run bar for
+  bar.
+- STAY BLUE (3): Litolff Timpani 41 (a head given to the lower staff by nearness); Litolff Flutes 32 (its only other box a
+  rest standing outside its staff); Brahms Horn 77 (a rest cut off at the bar's edge). The last two wait on the open
+  question whether a cut-off REST scrap is the other staff's.
+- CONTROLS: `test_whole_rest_alone_in_its_bar_2636.py`, real rows of 13 bars; each guard taken out fails at least one test
+  (ledger-or-stem owner 3; ink place needed inside the other staff 1; nearness 2; a rest scrap 1; this staff's own note 1;
+  one box enough 2; the switch 1). The never control is NOT his tile itself (not recoverable without a whole-movement
+  load) but the closest real bars: f078 p8 (two half notes written and a head left unread) and br014 p4 (a written half
+  note).
+- NOVELLO (the lane's own look): 3 of 3 blue found rests turn plain, each a whole rest hanging from its line in an empty bar.
+- A SECOND whole fast-tier run was needed (the first failed the 2.593 seam test: the new reader was not named in
+  `INK_READERS`).
+- NOT VERIFIED: the Litolff truth is carried; whole-movement reach (at most 24 | 72 by Probe CA) not measured; bar numbers
+  from Probe CA's judged list; `check` not compared with main.
