@@ -2518,7 +2518,7 @@ def render(res: Dict[str, Any], nat: Optional[Dict[str, Any]] = None, list_moves
     gf = res.get("guess_flags")
     if gf:
         # ROADMAP 2.628 r2: OUR blue "clef" / "key" words are flags, not words of his: not scored, counted here
-        L.append("  guess flags (blue words of ours, not scored): OFF %d -> ON %d  %s" % (
+        L.append("  guess flags (blue words of ours, not scored; the whole file): OFF %d -> ON %d  %s" % (
             sum(gf["off"].values()), sum(gf["on"].values()), "; ".join("%s %d -> %d" % (k, gf["off"].get(k, 0), gf["on"].get(k, 0)) for k in sorted(set(gf["off"]) | set(gf["on"])))))
     if list_moves:
         L.extend(bad_rows(res))
