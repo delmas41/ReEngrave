@@ -3634,3 +3634,49 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: the sign and head dry runs are on 12-22 verdicts, Litolff only (2.626 has since changed the "on a dynamic
   letter" refusals); right notes matched for only 1,754 of about 6,500; pre-filled truth rows not separated; the EXPORT sites
   not traced to their functions; every page look is the probe's own.
+
+## Probe CC: THE TRACE of every note still written a line or space off, inside the staff and beyond it (2026-12-24 12:30-12:55; Opus, read-only; Sean: "add both probes"; STAGED; re-adjudicated the saved gathers on tree 1d2a6f46f = main with lane 2.626, no change under `tools/`; 53 of Litolff's 55 first losses and Brahms' 5 traced; 12 heads looked at on the page by the probe; the manager looked at two of its crops -- Oboes 32 zoomed: the three heads sit ACROSS the top line, so the probe's truth question stands; a hollow head on p7 resting on top of its last ledger line: the picture of group 2; files `probe-CC/` in the manager's scratchpad: `arms/routed.json` every head right and lost with its route, `arms/*.dry635.json`, `crops/`, `arm_cc.py`, `match.py`, `trace.py`, `group.py`, `dry635.py`): MOST OF THESE NOTES WERE PLACED BY AN INK READER THAT READ WRONGLY, NOT BY THE BOX -- THE RECOUNT'S "35 OF 53 FROM THE BOX" WAS WRONG; THE ONE LIKENESS THAT CROSSES ROUTES IS A HEAD RESTING ON ITS LAST LEDGER LINE WRITTEN ON THE NEXT LEDGER OUT (14 | 1 lost against 315 | 121 right), AND IT LACKS ONLY A FINDER
+- CAUSE (the probe's): on Litolff 37 of 53 were placed by an ink reader. Most are lost in ADJUDICATE, beyond the staff, in the
+  ledger count (`adjudicate_notehead_position` taking `Q.FAR_HEAD_LEDGER_POSITION`): of the 36 beyond the staff half the places
+  come from the head's ink extent and half from a box edge or middle. Inside the staff 16 of 17 were placed from ink (2.593's
+  GATHER `_head_places_from_ink`, or 2.614 along the stem); `restate_pitch` fell back to the box for exactly ONE in-staff head
+  (Horn 234, written blue). PROCESS LESSON: the recount's "35 of 53 have the box one place off and the pitch taken from the
+  box" let WHERE THE BOX SITS stand for WHERE THE ANSWER CAME FROM -- of 41 Litolff heads whose box middle is half a place or
+  more from his, 25 were written from an ink reading. Name the reader that wrote the place before naming a box cause.
+- INK | BOX: Litolff 53: ink 34, box 19 (beyond the staff 18 | 18; inside 16 | 1); 46 are one place off. Brahms 5: ink 3,
+  box 2 -- only Bassoon 62 is truly one place off (a box route); the other 4 are two to ten places off and are the matcher
+  pairing a head that is not his note with his unwritten note.
+- 2.631 r8's GROUPS ON TODAY'S MAIN (2.635 A landed): A1 7 -> 2 (5 now right), A2 4 -> 0, B 9, C 7, D 8 unchanged, E 7 -> 6.
+- GROUPS, Litolff, one place off, by the route shared with his right notes (lost | right on that route): (1) ledger count
+  refused, written at the box middle, BLUE (r8 B) 9 | 14; (2) counted ON a ledger from a line found inside the head (r8 C)
+  8 | 53 -- in 7 of the 8 his note is in the space just inside, toward the staff; (3) 2.593 read the ink inside the staff
+  wrongly 8 | 2208 -- 3 are Oboes 32 (a truth question), 2 are r8's A1 remnant (Trumpet 288, Viola 293), 3 are chord heads
+  whose ink merges (Oboe 102, 229, 273); hollow 3 of 8 against 9% of right and in a chord 6 of 8 against 46% of right --
+  neither separates; (4) smaller: beyond the last ledger found at the head's staff-side edge, from ink (r8 E) 6 | 223, the
+  same from the box edge (r8 D) 5 | 65, 2.614 along the stem 3 | 479 all hollow, ON a ledger through the middle 2 | 211, six
+  singles. Brahms: Bassoon 62, ON a ledger through the box middle, 1 | 3.
+- THE LIKENESS ACROSS ROUTES: his note is in the space beyond a ledger, the head RESTING on that ledger, and we wrote it ON
+  the next ledger out: Litolff 14 lost (7 from group 2, 6 from group 1, 1 box middle) | 315 right in that place; Brahms 1
+  (Bassoon 62) | 121. His rule exists (page-facts, cited by Probe AT): "a visible ledger at the head's staff-side edge beats
+  a rung hidden inside the head". The deciding fact is NOT on the record (only the `ledger_reason` text); r8 measured it
+  outside the pipeline -- the last ledger touches the head's edge on 6 of 7 lost and 1 of 76 right; 2.635 C tried the
+  connection and stopped because it moved a right head. LACKS LINE 3: a finder that sees that ledger on the ink (where AA,
+  AC, AT, BM and 2.635 C each stopped). ROUND 2 SENT, read-only: the finder dry-run on all 15 lost and all 436 right.
+- THE EDGE RULE (r8 A1's remnant): a note on the first ledger line below whose head also touches the staff's bottom line,
+  a short line visibly running through it and past it (Trumpet 288, Viola 293); the 2.635 A reader went silent ("witnesses
+  disagree") so 2.593's first-space reading stood. Dry run with the 2.635 A reader itself at all 638 Litolff edge heads: reads
+  2 of 2, changes 0 of 6 right heads with the same disagreement, invents 0. Size 2; Brahms cannot test it (the saved record
+  has no page sizes). ON THE LEDGER, not a lane.
+- GROUP 1's dry run ("write the ink-centre place first") reads at most 2 of 9; 7 have no ink place at all. Not finished.
+- TRUTH QUESTIONS, not losses: Litolff p1 Oboes 32, three notes, carried truth G5 -- the heads sit across the top line in
+  three flats, so F5, which is what we wrote (the manager's zoom look agrees); Clarinets 18 (a smudged bar), Viola 284, Oboe
+  273's F5 against C5, Oboe 111, Bassoon 298 (chord pairings two or more places off); Violin 109 (a beat shift, not a place);
+  Bassoon 111 (a clef carried past an unread mark); Brahms Horn 8, Cello 16, Clarinets 66 and 73 (pairings).
+- OTHER PAGE LOOKS (the probe's): Oboe 229 a half note on the middle line with its hole cut by the line, read as the space
+  (Probe AS's situation); Viola 66 a half note in a space whose ring crosses the line below, read along the stem as on the
+  line; Oboe 273 two black heads a third apart merged into one lump, both written a space low.
+- DISAGREES WITH PROBE CD on Oboes 32 (CD: "written on the top line by the box centre", a loss; CC: placed by 2.593's ink
+  reader, and right). CC traced the reader; CC's reading is taken.
+- NOT VERIFIED: the Litolff truth is carried, not approved, and lacks his four 12-23 corrections; hollow or black is the
+  detector's class; in-chord is a box-overlap count; right twins are counted by route, not paired head by head; 2 of the 55
+  Litolff first losses did not reappear as off on this tree (not checked why); the page looks are the probe's.
