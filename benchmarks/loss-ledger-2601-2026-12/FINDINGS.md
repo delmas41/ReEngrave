@@ -3403,3 +3403,55 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   not joined (7). MEASURING: a tie at the last bar of a page whose next page is not in the record is "not judged", never
   lost -- 23 rows of every lane's compare are made by the test files (a scorer change, not built; ask before touching
   `bar_truth.py`, the truth session's file).
+
+## The ledger recounted BY CAUSE on today's main, both publishers (2026-12-24 10:05-10:25; Opus, read-only, nineteen minutes; Sean: "What can we work on today?"; main 84faca515; the saved gathers RE-ADJUDICATED on main, not gathered -- Litolff full size pp 1, 2, 3, 5, 7, 8, 9 from `fs-title-1222/` (gathered 12-22), Brahms pp 1, 4 from `probe-AY/records/br014` (gathered 12-21, no page sizes); the sort into causes is the agent's `cause.py`, OURS; nothing looked at on the print; the manager read `table.txt` and `fs/summary.txt` against the report -- they agree; files `ledger-1224/` in the manager's scratchpad: `run.sh`, `arm.py`, `cause.py`, `cmp.txt`, `table.txt`, `causes.fs_bra.json`, `arms/*.on.*`)
+- CAUSE of the biggest move (the agent's, not traced): a second's outside head written as the next note went 46 -> 3 on Litolff,
+  plausibly 2.625. PROCESS LESSON, and a manager's error: the files the manager named as "today's main on his pages"
+  (`l2635a/proof/*.on.*`, `l2635a/brfresh/`) were made on the 2.635-A lane tree ddfa3896f, which does not hold 2.634; one bar on
+  p3 differs from main, and their mini-records were deleted so the ledger could not trace them. The agent re-adjudicated on main
+  instead. THAT RE-RUNS ONLY THE STAGES AFTER THE PAGE IS FIRST READ: 2.623 (slash in order by ink) and 2.624 (clef by its
+  shape) did not run, so the slash and clef rows below are STALE. A recount says, for each landed switch, whether its stage was
+  re-run; a lane's ON arm is never called "main" unless its tree is main.
+- TOTALS: Litolff 461 first losses + 227 hanging (rows sum 233, the same kind of mismatch as 12-23); hidden 218, blue 130, in
+  red bars 113 (12-23: 520 + 320; 236 / 146 / 138). Brahms 191 + 76; hidden 86, blue 37, red 68 (12-23: 197 + 91; 91 / 36 / 70).
+  The ledger agrees with the bar-truth scorer on every kind and page. Brahms control: the fresh gather on the lane tree scored
+  without a record gives 196 + 60, hidden 86 -- Brahms' totals move by about 15 hanging rows with which gather is read.
+- THE TABLE (first + hanging, Litolff | Brahms; hidden/blue/marked of the first losses; then 12-23 -> today, first + hanging):
+  head placed a line or space or more off 53+33 | 5+17 (27/20/6 | 1/3/1; 102|22 -> 86|22); note length 27+36 | 9+24 (0/8/19 |
+  0/0/9; 95|33 -> 63|33); tie not joined 61 | 18 (8/35/18 | 4/5/9; 60|12 -> 61|18); slur not joined or bound otherwise 46 | 26
+  (16/25/5 | 9/10/7; 47|25 -> 46|26); head not written, other refusal or never boxed 20+31 | 4+9 (9/0/11 | 1/0/3; 48|13 ->
+  51|13); head not written, its ink taken by another mark 16+31 | 3+13 (9/0/7 | 1/0/2; 55|34 -> 47|16); extra note 21+11 | 5+6
+  (41|13 -> 32|11); rest lost or wrong 13+21 | 7+0 (44|9 -> 34|7); sign never read 18+17 | 4+1 (14/4/0 | 3/1/0; same); words
+  23 | 16 (18 | 12 hidden; same); sign read as another sign 12+17 | 3+1 (same); staccato 15 | 15 (13 | 13 hidden; 30|21 ->
+  15|15); dynamic written where none is printed 15 | 13 (same); slash 25 | 1 (NOT RE-RUN); accidental not carried through a tie
+  7+17 | 0 (same); dynamic letters miscounted 17 | 5 (same); sf with the s not read 18 | 3 (same); sign bound to another note or
+  left open 14+6 | 0 (same); dynamic not read 9 | 11 (same); hairpin 2 | 18 (same); whole-bar rest written at a later beat
+  2+12 | 1+5 (34|6 -> 14|6); grace 4 | 6; extra rest 4 | 5; trill 5 | 4; accent 0 | 9; fermata 8 | 0; clef 4 | 0 (NOT RE-RUN);
+  a second's outside head written as the next note 2+1 | 0 (46|0 -> 3|0).
+- FAMILIES: accidentals (four causes) 108 | 9 = 117, still the largest and FLAT; dynamics (four causes) 59 | 32 = 91, hidden
+  46 | 19, still the most hidden and FLAT. No lane has landed on either since 12-23.
+- WHAT MOVED, with the landing that plausibly explains it (not traced): seconds 46 -> 3 (2.625); whole-bar rest at a later beat
+  34 -> 14 and rests 44|9 -> 34|7 (2.627); staccato 30|21 -> 15|15 (2.629); note length on Litolff 95 -> 63, Brahms flat
+  (2.634); head off 102 -> 86 (2.635 A); extra notes 41 -> 32 (2.625); ink taken 55|34 -> 47|16 (2.633 or the other Brahms
+  gather -- not separable). GREW: ties on Brahms 12 -> 18 and 6 of Litolff's 7 new tie rows are ties at the end of a line read
+  as a page -- the test file, as Probe BZ found; clef 2 -> 4 (two invented tenor clefs from the old gathers, p3 Cello 83 hidden,
+  p9 Bassoon 274 in a red bar); grace 0 -> 4 (p8 Oboe 268, in the p7/p8 join).
+- THE FIVE BIGGEST REMAINING, with what was tried: (1) HEAD A LINE OR SPACE OFF 86 | 22, hidden 27 | 1 -- on Litolff 35 of 53
+  have the BOX itself one place off and the pitch taken from the box, 17 have the box at his height and the reading still one
+  off; Brahms' 5 are two or more places off. Tried: 2.593 (landed), Probes AA, AC, AT, AM, AY r1-7 and 2.614 (landed), BM, 2.631
+  r1-8, 2.635 A (landed), 2.635 C (stopped). (2) NOTE LENGTH 63 | 33, hidden 0 -- nearly all blue or in red bars; 6 on Litolff
+  are one head's wrong value carried to its stem-mates. Tried: Probes AE, AP, AQ, BV r1-3, 2.634 (landed). (3) TIES 61 | 18,
+  hidden 8 | 4 -- 15 | 8 are ties at a line's end (test files). Probe BZ closed it NOT A LANE this morning. (4) SLURS 46 | 26,
+  hidden 16 | 9 -- 18 | 10 with no named ends in the saved record, 11 a curve read at the note and not bound. Tried: Probes X,
+  AI, AJ, AK, BY, 2.594 (landed), 2.608, 2.620, 2.633 r2. (5) HEAD NOT WRITTEN, OTHER 51 | 13, hidden 9 | 1 -- 6 given to
+  another staff, 4 | 2 never boxed. Tried: Probe B, Study Z, Probes AB, AW, BW. Close behind: ink taken by another mark 47 | 16
+  (2.626 open on the head on a dynamic).
+- NEW SINCE 12-23: Litolff 16 new first-loss rows, 75 gone; Brahms 6 new, 13 gone; 2 | 2 of the new are hidden. The new ones:
+  Flute 167 (C6 for his D6, plain; the known uncovered row of 2.627); the two invented tenor clefs; line-end ties on page
+  reads; p8 Oboe 268 graces and a slur in the join; p3 Violin 95 a head given to another staff; Brahms Clarinet 10's tie beside
+  the wrong slur (the known 2.633 row).
+- NOT VERIFIED: nothing on the print; the Litolff truth is the CARRIED truth, not approved by him, and does not yet hold his
+  12-23 corrections from the print-against-truth sheet (those four places still count as losses here); pre-filled pitches in
+  bars he spoke to about another mark; slash and clef rows; on Brahms the 2.635-A reader was silent (no page sizes in that
+  record). OWED: a traceable read of today's main on his pages needs a fresh page read or the replay tool -- the full re-gather
+  gives it.
