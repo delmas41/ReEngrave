@@ -466,6 +466,22 @@ def _guess_in_chain(rec: "Record", v: Optional[Dict[str, Any]]
     return guess
 
 
+#: ROADMAP 2.628 (flag `OMR_FILLED_CLEF_ONLY_CLEF_BLUE`, ALLOW-list: unset = today's behaviour, ON only for 1/true/yes/on). Sean 2026-12-22 (DECISIONS):
+#: *"Just the clef in blue - I know that will impact everything on that line, but if the other notes are on the right spaces or line that I
+#: don't wanna lose that information to a Blue reading"* -- said of a clef guessed from the instrument's name. OURS: the same holds for a clef INFER
+#: filled in from the other systems of the staff (`fill_clef_gap`). As a musician says it: a note whose place on the staff was read plainly keeps a
+#: plain pitch when the clef above it was filled in; the CLEF carries the blue (written blue, the word "clef" over the line's first bar, as 2.481).
+#: NEVER a note after an unread clef-like mark (`carry_clef_past_unread_mark`), never a note with a doubt of its own: only the reason "the clef
+#: was filled" is lifted; every other reason on the note stands.
+FILLED_CLEF_ONLY_CLEF_BLUE_ENV = "OMR_FILLED_CLEF_ONLY_CLEF_BLUE"
+FILLED_CLEF_INFER_DECIDER = "infer:fill_clef_gap"
+
+
+def filled_clef_only_clef_blue_enabled() -> bool:
+    """ROADMAP 2.628, built OFF: only 1/true/yes/on enables (unset, 0, anything else = today's behaviour)."""
+    return os.environ.get(FILLED_CLEF_ONLY_CLEF_BLUE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
     """READ -> None. GUESSED -> `{rule, stage, quantity, candidates, chosen}`.
 
@@ -506,6 +522,8 @@ def guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
             b = rec.verdict_by_id(bid)
             if b is not None and b["outcome"] == "decided" \
                     and (b.get("decider") or "").startswith("infer:"):
+                if filled_clef_only_clef_blue_enabled() and b.get("decider") == FILLED_CLEF_INFER_DECIDER:
+                    continue    # ROADMAP 2.628: the clef carries this doubt (blue, `clef_unseen`); every other reason on the note stands
                 return {"stage": "INFER",
                         "rule": b["decider"][len("infer:"):],
                         "quantity": b["quantity"],
@@ -1240,7 +1258,11 @@ def clef_unseen(rec: Any, staff_key: str) -> bool:
     word (`adjudicators.clef.CLEF_UNSEEN_REASON`), never a side table; None is filed with the flag OFF."""
     from .adjudicators.clef import CLEF_UNSEEN_REASON
     v = rec.verdict(Q.CLEF, staff_key)
-    return bool(v) and v.get("outcome") == "decided" and v.get("reason") == CLEF_UNSEEN_REASON
+    if bool(v) and v.get("outcome") == "decided" and v.get("reason") == CLEF_UNSEEN_REASON:
+        return True
+    # ROADMAP 2.628 (`OMR_FILLED_CLEF_ONLY_CLEF_BLUE`): a clef INFER filled in (other systems / the instrument's convention) is the same kind of guess --
+    # the notes under it lose their blue, so the clef itself must be written blue and said once over each line it governs
+    return bool(v) and filled_clef_only_clef_blue_enabled() and v.get("outcome") == "decided" and v.get("decider") == FILLED_CLEF_INFER_DECIDER
 
 
 def header_clef_guessed_at(run: Any, i: int) -> bool:
