@@ -2836,3 +2836,36 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: step D inside the finder; a third publisher; Brahms hollow (7 cases); the cannot-tell sheets beyond the first of
   each group.
 
+## Probe BY (2026-12-23 night; the 2.633 round-2 agent, Opus, twenty minutes, read-only, nothing built, no commits; STAGED; the four saved records re-adjudicated once, a scratch wrapper at export; `l2633/r2/probe/`; the probe's counts, "right" by the scorer's place-matching, no crop looked at): AN ARC WRITTEN PLAIN THOUGH THE PAGE PASS ABSTAINED ON IT -- 59 ON HIS PAGES: 37 RIGHT, 13 WRONG, 9 NOT JUDGED. PROOF OF REACH: NOT YET -- nothing in the record tells the wrong from the right; marking them all costs 32 right arcs for 11 wrong ones
+- CAUSE (the probe's): where the page pass abstains on an arc, the 2.223 box-curve binder still writes it plain (it traces the
+  same ink, from GATHER's system curve on the detector box; `ARC_KIND` page binding, `TIE_PAIR` `paired_by_page_binding`). It is
+  a second reader of ours, not the retired old box path. WHAT WAS TRIED: 2.305 round 3 -- dropping every arc of a box tied to
+  an abstained run removed 43 arcs a plate, 11 of them his right Brahms p0 arcs, so they were kept "until the fallback is
+  retired (Sean's call)"; Sean 2026-11-13, of keeping the old binder for what the page arc reader declines: "I don't want to use
+  old methods because new ones don't work - that is patchwork that doesn't help us actually work better" -- on 11-16 the old box
+  path and tie pairing were retired, the 2.223 curve binder was counted as our own reader and kept; 2.608 reads an open end from
+  the arc's own line but refuses ties; 2.620 stopped with no buildable rule; 2.621 draws every traced line not already in the
+  file, its "never twice" checked only by the notes an arc joins.
+- COUNTED BOTH WAYS (59 fallback arcs on his truth pages): RIGHT 37 -- Brahms 15 (10 slurs, 5 ties), Litolff 22 (6 slurs, 16
+  ties); WRONG 13 -- Brahms 5, Litolff 8; not judged 9. Why the page pass abstained: `end_far_beyond_head` 19, no page run 10,
+  `continues_in_another_curve` 9 (+2 at a system's edge), `two_columns_at_end` 9, `head_on_the_arcs_far_side` 3,
+  `nearer_note_on_another_staff` 2.
+- THE MARGIN BY WHICH THE CURVE BINDER CHOSE ITS END IS NOT A BOUNDARY (right | wrong): under 0.05 of a space 2 | 1; 0.05-0.1
+  1 | 0; 0.1-0.25 0 | 2; 0.25 and over 34 | 10.
+- THE 13 WRONG (hidden = plain in an unmarked bar): Brahms p1 Oboe 8 three slurs, hidden; Brahms p1 Clarinet 10 a slur where he
+  has none (in a red bar today, hidden with 2.633's switch on); Brahms p1 Horn 8 a tie for his slur, blue; Litolff p2 Bassoons
+  81 a slur on another note, hidden; p2 Violin I 81 a slur one note short, hidden; p5 Violin 148, 160 slurs where he has none,
+  hidden; p8 Bassoon 251 the same, hidden; p9 Bassoon 296 the same, hidden; p9 Bassoon 298 a slur for his tie, blue; p9 Cello
+  283 a tie where he has none, hidden. TEN OF THE 13 ARE HIDDEN ON MAIN TODAY.
+- THE RULE CANDIDATES, DRY: (a) every fallback arc blue -- marks 11 wrong plain arcs (Brahms 4, Litolff 7), turns 32 right
+  plain arcs blue (15, 17); right -> wrong 0, invents 0, with the cut-off switch off and on; (b) blue only under a margin --
+  DEAD (no boundary); (c) the abstained end unread -- the same 11 at best, 32 right arcs lose an end; slurs only -- marks 10,
+  costs 16; "a fallback slur whose page run said continues in another curve" -- 4 wrong | 0 right on Brahms, 0 | 0 on Litolff,
+  all four in two bars of one page: one publisher, not proof.
+- CLARINET 10's UPPER TIE: in his truth (bar 10 `Bb4/2.~ || r/8 G4/4~ G4/4.~`; his note on bar 11: both players "tied in from
+  bar 10, one tie above and one below") and LOST today -- its ink (run 118) is written twice instead, as the wrong plain slur
+  from G4 and as 2.621's dashed blue "seen" curve from the dotted half.
+- WHERE THIS LEAVES IT (manager): no lane -- the reach is 13 wrong arcs and no rule separates them. The first cause is the page
+  pass ABSTAINING (59 times on nine pages): each abstain reason is its own ink situation for the ledger recount
+  (`end_far_beyond_head` 19 the largest). 2.633's one failing row is one of a family of ten already hidden on main.
+
