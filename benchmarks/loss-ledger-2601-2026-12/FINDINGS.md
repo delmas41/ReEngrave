@@ -3957,3 +3957,36 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: "lost here" is co-location only; Half B is the audit's own pixel partition; the GATHER filters and discarded
   returns were read, not counted; the arpeggiato boxes are unidentified; the sub-agents' sites not named above and the
   no-writer list were not checked by the audit agent; no dry run of any change; the carried Litolff truth.
+
+## 2.637, round 3: ties and slurs judged by ink -- the third dry run finds a rule that stays at 0 (2026-12-24 14:15-15:15; the same Opus lane agent, branch `lane-2.637` 6903de3ff; scripts `l2637/variants.py`, `gain.py`, `gainsum.py`, `heights4.py` and tables `r3_variants_tip.txt`, `r3_gain_summary.txt`, `r3_gain_full.txt` on that branch; nothing under `tools/` changed; NOT looked at by the manager): THE RULE "V2n" HOLDS 0 RIGHT -> WRONG AND 0 UNWRITTEN -> WRONG PLAIN ON BOTH PUBLISHERS -- THE HEADS' OWN INK DECIDES, THE CURVE IS ASKED ONLY FOR A TROUBLED HEAD, AND A CURVE THE BINDER LEAVES UNBOUND TODAY IS WRITTEN BLUE, NEVER PLAIN. BUILD DISPATCHED (a fresh agent, switch OFF)
+- CAUSE AND LESSON (the lane's): round 2 always asked the curve, whose end heights are noisy; the heads' ink alone is right
+  almost everywhere a plain place is read (its one failure a head boxed twice, Bassoon 243). The larger risk showed only on
+  the GAIN side: the binder leaves some curves unbound today because the evidence conflicts (most often one note read at the
+  wrong place), and any "decide from ink" rule would write those plain and wrong (his tie C4-C4 read C4-B3 and written a
+  plain slur). A gate run only on the arcs that are right today cannot see the new wrongs a rule writes where today's file
+  writes nothing: the gain side is part of the gate.
+- THE GATE ON RIGHT ARCS (decided right / blue / silent / decided wrong): V1 heads' ink alone -- Litolff ties 341 / 0 / 44 / 1,
+  slurs 60 / 0 / 14 / 0, Brahms ties 153 / 0 / 8 / 0, slurs 76 / 0 / 10 / 0. V2 = V2n, the curve asked only in the trouble
+  class -- Litolff ties 318 / 24 / 44 / 0, slurs 53 / 7 / 14 / 0, Brahms as V1. V3 (round 2) -- 285 / 57 / 44 / 0, 38 / 22 /
+  14 / 0, 143 / 10 / 8 / 0, 51 / 25 / 10 / 0.
+- THE TROUBLE CLASS: an end's head box overlaps another head's box by at least a third (a box test that only says WHEN to
+  ask the curve, never the answer), or the ink reader left the place between two readings (ink). Right Litolff ties: 133
+  overlapping, 166 clear, 87 touching only; Brahms 1, 148, 12. The ink-touch version also holds at 0 and costs 4 more blue.
+- THE GAIN SIDE against today's file, silent arcs blue (Litolff ; Brahms): V2n -- wrong -> right ties 5 slurs 2 ; 1 / 0;
+  wrong -> blue 9 / 1 ; 0; unwritten -> right 0 / 2 ; 0 / 2; unwritten -> blue 4 / 8 ; 1 / 3; UNWRITTEN -> WRONG PLAIN 0 ; 0;
+  right -> blue 31 by the trouble class plus 58 silent ; 0 plus 18; right -> wrong 0 ; 0; curves nowhere in today's file ->
+  blue 76 ; 24. V1 and V2 write 24 ; 10 new wrong plain arcs and V3 15 ; 9 -- all on curves the binder refuses today.
+- SILENT ARCS (no plain place read, or no ink ends: 58 Litolff, 18 Brahms right arcs): (a) blue -- all 76 turn blue and 8
+  Litolff ties wrong today become blue; (b) the curve alone where it is clear decides none (no safe bound for a tie); (c)
+  today's answer kept -- no right arc turns blue, the 8 wrong ties stay unmarked, and the answer is named "box".
+- A BETTER END HEIGHT (the curve's ink a quarter of the way in from each note) separates WORSE: slurs flatten too. Dropped.
+- THE C6-C6 PAIR (p1 Violin I 43, his slur over two C6s): V1 and V2 would write a plain tie; V2n keeps it blue because the
+  binder refuses it today; its ends stand 1.4 lines-or-spaces apart.
+- THE MANAGER'S DECISIONS: build V2n, switch OFF, by a FRESH agent. Silent arcs are built BLUE -- treatment (a) -- under
+  Sean's standing rules (nothing uncertain written unmarked; a fix that still answers from a box is not finished); the cost
+  (76 right arcs blue on his pages, with 8 wrong ties made visible) goes to him WITH THE LANE'S RESULT at landing, not as a
+  question now. NOT COUNTED YET and the build's first job: of the 76 | 24 curves that would newly be drawn blue, how many
+  are real ties or slurs on the page and how many are other ink (a hairpin's edge was traced as an arc on Novello).
+- NOT VERIFIED: the gain side matches his arcs to traced curves by our own notes' cells and onsets; "nowhere" assumes the
+  binder's status equals presence in the file; only named cases were looked at on the page; Novello not re-run; a chord
+  can appear twice in the gain table.
