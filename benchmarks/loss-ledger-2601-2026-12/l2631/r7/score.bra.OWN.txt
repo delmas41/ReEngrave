@@ -1,0 +1,7 @@
+bra ../r7/run.bra.OWN.json right heads 428 (truth open, left out: 0) {'agree': 394, 'cannot': 33, 'disagree': 1}
+ moved vs base: [(('cannot', 'disagree'), 1)]
+ cannot why: [('another_head_between_the_staff_and_ours', 20), ('r5:line_unsure_at_the_head', 3), ('r5:line_hidden_at_the_head', 2), ('count_cannot:a_lump_between_whole_heads', 2), ('r5:end_line_witnesses_disagree_through_vs_touch', 2), ('r5:hollow:_hole_and_stubs_disagree', 2), ('head_meets_no_line', 1), ('r5:end_line_witnesses_disagree_touch_vs_through', 1)]
+ disagree:
+   p4 Horn bar 78            black  his D4 q2 vs his q1 n=1 how=on_0_of_1_anchor_through
+ LOST one_off 1 speaks 1 at his 1 at ours 0 elsewhere 0 silent 0
+ LOST further 2 speaks 0 at his 0 at ours 0 elsewhere 0 silent 2

@@ -455,6 +455,7 @@ def find(B, box, lines, side, sz, debug=False):
         nxt = [bd for bd in bands[2:] if bd[0] > bands[1][1]]
         lim = nxt[0][0] if nxt else ka
         # and the next line out stands a space from the staff's outer line: no ledger line is hidden in that head
+        out.setdefault("m_next_out_sp", [] ).append(round(((nxt[0][0] + nxt[0][1]) / 2.0 - (bands[1][0] + bands[1][1]) / 2.0) / sp, 3) if nxt else None)
         if not nxt or (nxt[0][0] + nxt[0][1]) / 2.0 - (bands[1][0] + bands[1][1]) / 2.0 > 1.25 * sp:
             if os.environ.get("R6_CARRY", "0") != "1": return True
             return not all(carry(a_, b_) for a_, b_ in runs)
@@ -471,6 +472,7 @@ def find(B, box, lines, side, sz, debug=False):
         global GIVEN
         if os.environ.get("R6_CARRY", "0") != "1" or DEPTH[0] >= 3: return False
         y_a, y_b = sorted((float(rows[a_]), float(rows[b_])))
+        out.setdefault("m_between_H", []).append(round((y_b - y_a + 1) / H, 3))
         if (y_b - y_a + 1) > 1.5 * H: out["carry_why"] = "two_heads_between"; return False
         sv = GIVEN
         GIVEN = [(y_a, y_b)]; DEPTH[0] += 1
@@ -584,6 +586,7 @@ def find(B, box, lines, side, sz, debug=False):
         if hits and n == 1:
             beyond = [k for k in range(kb + 1, len(rows)) if hink[k] and not inband[k]]
             runs_b = runs_of(np.array(beyond)) if beyond else []
+            out["m_beyond_H"] = round(max([b_ - a_ + 1 for a_, b_ in runs_b] or [0]) / H, 3)
             if not any(b_ - a_ + 1 >= 0.3 * H for a_, b_ in runs_b):
                 out["r6_outermost"] = [w[3] for w in hits]; wit = [w for w in wit if w not in hits]
     if R5 and GIVEN is not None and os.environ.get("R5_MIDPAPER", "0") == "1":

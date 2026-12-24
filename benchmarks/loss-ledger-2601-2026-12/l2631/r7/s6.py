@@ -75,12 +75,19 @@ for p in sorted(set(r["page"] for r in r3)):
                 step = (yb_ - ya_ + 1) / float(k)
                 for j in range(k): given.append((ya_ + j * step, ya_ + (j + 1) * step - 1))
             F.GIVEN = given
+            patch = None
+            if os.environ.get("R7_OWNFIRST", "0") == "1":
+                # r7 (Sean's guess, ownership before placement): the gap's ink past THIS head, on the neighbouring staff's half of the
+                # gap, is the neighbour's -- whitened in the finder's window before the head is read (stems kept); restored after.
+                import own7lib as OL
+                patch = OL.whiten_neighbour(B, r, st, m, d["pages"][str(p)]["staves"], p)
             sz = dict(sz0, key=(p, tuple(r["box"]), r["side"], "r6"), kind=r["kind"])
             try:
                 f = F.find(B, r["box"], st["staff_lines"], r["side"], sz)
             except Exception as e:
                 import traceback; traceback.print_exc() if os.environ.get("TB") else None; f = dict(ok=False, why="error:" + repr(e)[:100])
             F.GIVEN = None
+            if patch is not None: OL.restore(B, patch); f["ownfirst_px"] = patch[-1]
             f["stepA_n"] = n
         f["enc"] = enc_; f["ink_kind"] = ik_
         out.append(dict({k_: r.get(k_) for k_ in ("page", "sys", "staff", "cell", "t", "his", "got", "lab", "where", "box", "type", "kind", "side",
