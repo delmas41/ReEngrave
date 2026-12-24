@@ -3817,3 +3817,45 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   source for "same place" (the curve's own ink -- do a tie's two ends stand level?), disagreements re-scored per ARC on the
   page (a chord with two ties has two arcs), a slur's end never given to an accidental, false head boxes on beam ink counted
   out under their own cause, and the unfinished counts.
+
+## 2.637, round 2: ties and slurs judged by ink -- the second dry run, nothing built (2026-12-24 13:35-14:15; the same Opus lane agent, branch `lane-2.637` 51f8e6dbc with main merged, scripts `l2637/inkarc.py`, `gate2.py`, `heights3.py`, `anal2.py`, `anal3.py`, `dupcount.py`, `trace1.py`, `novlook.py` and the `r2_*.txt` tables on that branch; crops in the manager's scratchpad `l2637/c7`, `c8`, `c9`, `nov/`; NOT looked at by the manager beyond round 1's two crops): THE COMBINED GATE PASSES -- 0 RIGHT TIES OR SLURS BECOME A WRONG DECIDED ANSWER ON EITHER PUBLISHER -- BUT AT A PRICE OF ABOUT 190 OF 707 RIGHT ARCS TURNED BLUE, MOSTLY FROM NOISE IN THE CURVE'S OWN MEASURE. NOT BUILT; ROUND 3 LOOKS FOR THE CHEAPEST RULE THAT STAYS AT 0
+- CAUSE AND LESSON (the lane's): round 1's wall was partly its own dry run -- it read 2.593's ink place even where that row
+  says two readings fit. Through the pipeline's own accessor (`head_place_second.plain_step_of`, which refuses those rows)
+  only 1 of 342 right Litolff ties with both places filed still has two places, Brahms 0 of 153. A dry run that re-reads a
+  filed fact goes through the pipeline's own accessor for it, never the raw row.
+- WALL 1, a NOTEHEAD cause: two places on a right tie come from a head boxed twice or overlapped by a chord neighbour's box
+  (Bassoons 36: boxes 2/8 and 2/6 overlap, one left between two readings; Bassoon 243: the head split between two half-off
+  boxes, its twin reads one place high, plain). Right Litolff ties by end box: overlapping another box 133 (124 one place, 4
+  between two readings, 4 no place, 1 two places); clear 166 (158 / 1 / 7 / 0); touching a chord neighbour only 87 (77 one
+  place, 10 none). Brahms 161, all one place.
+- THE SECOND WITNESS, the curve's own ends against the five lines at each end's x, DOES NOT SEPARATE CLEANLY: tie ends
+  median 0.47 (Litolff; 299 of 363 under one line or space) and 0.25 (Brahms; 143 of 150); slurs between notes one apart
+  median 1.13 and 1.01 but 19 of 45 and 24 of 50 under one. The trace cuts a tip early at a barline or a gap.
+- THE COMBINED RULE TRIED: same place + curve level + no note between + same accidental -> tie; two places + curve not
+  level -> slur; notes between or another accidental -> slur; the witnesses disagree or one is missing -> blue, never the box.
+- THE GATE at "level = ends less than one line or space apart" (decided right / blue / silent / decided wrong): Litolff ties
+  386: 285 / 80 / 21 / 0; Litolff slurs 74: 38 / 22 / 14 / 0; Brahms ties 161: 143 / 10 / 8 / 0; Brahms slurs 86: 51 / 25 /
+  10 / 0. Blue by reason: Litolff ties 54 "heads one place, curve not level", 25 a witness missing, 1 two places and level;
+  slurs 22 | 25 "two places, curve level". At half a line or space Bassoon 243 is decided wrong.
+- WALL 2: Oboe 94 -- one arc traced, it belongs to the upper heads; the file's lower tie has no traced arc of its own. Clarinet
+  91 -- a head boxed twice, two arcs traced, the file right by its own arc. Right chord ties resting on fewer traced arcs
+  than ties: Litolff 3 of 24 chords, Brahms 1 of 9.
+- WALL 3, kept out under their own causes: Brahms Flute 11 a "head" box 2.7 spaces wide on beam ink that
+  `notehead_is_not_a_notehead` did not refuse; Brahms Violin 18-20 the curve ends above the last note's STEM TIP and the
+  nearest head ink is the previous note's -- missing rule: an end touching its note's stem tip belongs to that note.
+- THE LOST, each matched to its own curve (Litolff | Brahms): lost ties at a line end 15 | 10 (a page read, not a movement);
+  reads a tie, his answer 7 | 2; own curve blue 11 | 0; reads a slur 2 | 0; the curve ends elsewhere 6 | 2; silent 8 | 2. Lost
+  slurs: reads a slur, his answer 5 | 4; blue 14 | 4; reads a tie (wrong) 2 | 0; ends elsewhere 7 | 4; silent 6 | 2.
+  INVENTS 0 new (Bassoon 88 is today's own wrong tie, from a head place error). The C6-C6 pair stays undecided (its ends
+  stand 1.4 apart).
+- NOVELLO (an older record, the lane's own look at 20): of 49 pieces with both ends named, 37 agree, 7 blue, 5 lack a place;
+  a hairpin edge traced as an arc is left blue.
+- EVERY TRACED CURVE AND WHERE IT ENDS (Litolff | Brahms): written plain 433 | 244; blue 30 | 3; red 0 | 1; NOWHERE IN THE
+  FILE 170 | 83 -- end_unbound 60 | 31, system_edge 39 | 34, step_conflict 21 | 0, bound but not in the file 21 | 8, no
+  binding row 12 | 8, step_between 6 | 0, step_unread 6 | 0, other 5 | 2. (Input to the 2.639 audit.)
+- THE FOUR VALUES TODAY, unchanged: ends ink; which head box and ink; line or space ink where filed, box otherwise; tie or
+  slur box.
+- THE MANAGER'S READING: 0 wrong is the gate; 27% of right arcs blue is not a landing. The cost comes from always asking a
+  noisy second witness. ROUND 3 (dry run): the heads' ink alone decides where both places are filed plain; the curve is
+  asked only in the trouble class (an end's head boxed twice or overlapped, or a place left between two readings); and the
+  silent cases counted three ways (blue / the curve alone where it is clear / today's answer kept and named "box").
