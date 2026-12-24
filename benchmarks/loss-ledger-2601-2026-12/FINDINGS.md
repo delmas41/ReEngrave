@@ -3583,3 +3583,54 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   tie-or-slur by box positions. NOT VERIFIED: the fresh reads have no title page (red bars are not marked the same way there;
   the marked state of Bassoon 296 is the scorer's `seen: marked` in both the fresh and the cached files); Oboes 49 was not in
   the fresh sample; no third publisher.
+
+## Probe CD: the marks written wrong with no warning, across every kind, by what was on file when each was written (2026-12-24 12:55-13:05; Opus, read-only, ten minutes; Sean: "add both probes"; STAGED; the 304 hidden first losses of today's recount (Litolff full size 218 | Brahms 86) sorted one by one from `ledger-1224/` and the 12-22 verdict rows; 19 looked at on the page by the probe; the manager checked that `probe-CD/classified.json` sums to the totals below and that the "decided, not written" count agrees with the ledger's own stage table (Litolff 18 rows, 12 hidden; Brahms 14 rows, 5 hidden); files `probe-CD/` in the manager's scratchpad: `classified.json`, `hidden.txt`, `crops/`, the scripts): WHERE WE HELD A DOUBT IT WAS NEARLY ALWAYS FILED ON A NEIGHBOURING BOX, NEVER ON THE MARK THAT WAS WRITTEN -- AND THE BROAD DOUBT SIGNALS COST MORE RIGHT MARKS THAN THEY REVEAL WRONG ONES; THREE NARROW MECHANISMS ARE WORTH A LANE, NONE HAS ITS THREE LINES YET
+- CAUSE (the probe's; `export.guess_of` read from the 2.628 cause line, not re-traced): a refused or unplaced sign box, a
+  refused rival head box, an arc read whose binding abstained, a fermata or dynamic decided and not written -- the doubt sits
+  on ANOTHER box. STAGED EXPORT writes the default plain beside it (the note in the key, the bar without the refused head, no
+  arc, no fermata); its blue path asks only the written note's own pitch and length. PROCESS LESSON: asking "is there a doubt
+  on file FOR THIS WRITTEN MARK" misses most of it; and only a narrow signal tied to one engraving fact passes a dry run.
+- TOTALS (Litolff | Brahms): D1 a doubt on file and dropped 81 | 26 (72 | 23 once letter twins are counted as noise); D2 one
+  reader, no candidates, no second witness 60 | 25 (69 | 28); D3 nothing read and nothing marks the gap 30 | 33; D4 the truth
+  or the scorer is the question 24 | 1 (23 seam rows at p7 bars 216-222 and p8 bar 268, 13 of them dynamics); stale, apart:
+  slash 21 | 1, clef 2 | 0.
+- BY FAMILY (D1 / D2 / D3 / D4): dynamics 23|10 / 9|8 / 1|1 / 13|0; accidentals 18|1 / 1|0 / 5|2 / 4|0; heads a line or space
+  off 9|1 / 17|0 / - / 1|0 (route trace is Probe CC's); heads not written 11|2 / 4|0 / 2|0 / 1|0; slurs 6|2 / 8|5 / 1|1 / 1|1;
+  ties 2|3 / 3|1 / 3|0; words 6|2 / 2|2 / 8|8 / 2|0; staccato 0|1 / 7|2 / 6|10; hairpins 1|4 / 0|5 / 0|1; fermata 3|0 / 2|0 /
+  - / 1|0; trill - / 2|2 / 2|1 / 1|0; rests 2|0 / - / 2|0; extra notes - / 5|0; accents - / - / 0|9 (no detector class at all).
+- D1's MECHANISMS, across kinds (hidden made visible | right turned blue): (1) A REFUSAL ON A NEIGHBOURING BOX NEVER REACHES
+  THE WRITTEN NOTE 34 | 2 -- signs 16 | 1 (a sign seen beside the note but refused, its owner left open, bound to another
+  head, or its height never read; the note written in the key, plain) and heads 17 | 1 (a head box refused while its
+  chord-mate makes the bar add up; a rival box at his place refused or given to another staff 6 | 0). Dry runs: signs not
+  re-run on today's verdicts (the lock was held; Probe BU round 2's 13 hidden for 15 right stands); heads, 12-22 verdicts,
+  Litolff, per bar -- the NARROW refusal reasons (on a dynamic letter, stem-end ink disagrees, tremolo slash crosses stem,
+  claimed by a word) mark 10 bars holding a hidden loss for 5 bars all right. (2) EXPORT DROPS A DECIDED READING AND LEAVES NO
+  MARK 12 | 5 -- fermatas 3, dynamics 3 | 4, a whole rest, a head 1 | 1, a hairpin anchored page-wide, 2 accidentals not carried
+  through a tie, a word 0 | 1; costs 0 right by construction. (3) A DYNAMIC SPELLED WITH NO CANDIDATES THOUGH ITS LETTERS
+  DISAGREE 14 | 2 usable -- an `s` boxed on this or the neighbouring staff in the bar and missing from the written word
+  catches 11 for 3 right on Litolff, a triple letter (`fff`, `ppp`) 3 for 0; Brahms 2 for 3. (4) AN ARC READ, ITS BINDING
+  ABSTAINED, written plain without it or by the box route to the wrong note 8 | 5 -- lane 2.637's ground. (5) A MARK REFUSED
+  OR LEFT OPEN, NOTHING WRITTEN, NO MARK 6 | 8 (hairpins inside a word or tip unbound 0 | 4, a dynamic owned elsewhere 1 | 2,
+  refused text whose reading is not kept 5 | 1) -- no dry run possible. (6) BOX AND INK PLACE DISAGREE, THE LATER READ WINS
+  PLAIN 3 | 1 (Oboe 87, Flutes 213 and 219, Brahms Bassoon 62) -- Probe CC's.
+- MUST STAY AS IT IS (each costs far more right than it reveals): "more letter boxes than letters written" (203 of 298 right
+  Litolff dynamics, 65 of 91 on Brahms -- confirms Probe BX); marking abstained arc runs (146 | 65 marks for 0 | 3 hidden);
+  unexplained staff-band ink as a bar mark (covers 9 of 28 D3 bars and reddens 545 of 1,971 clean bars on Litolff; 1 of 32
+  for 18 of 368 on Brahms); the broad head refusals as a bar mark; an unfiled sign box used alone (1 of 16 for 8).
+- D3: no fact on file covers most of it -- staccatos, words, `1.`, `a2`, rehearsal letters, accents, trills. `Q.INK` keeps
+  only a per-bar summary; `cell_ink_pieces` only head- and rest-sized pieces inside the staff band.
+- THREE CANDIDATES AND WHAT EACH LACKS: (A) EXPORT drops a decided reading -- lacks line 1, the per-site trace counted both
+  ways (ROUND 2 SENT, read-only). (B) a refused or unplaced sign beside a note reaches that note as blue -- lacks a dry run on
+  today's verdicts and his word on the cost (ASKED). (C) a dynamic with an unread `s` or a triple letter written blue with its
+  candidate -- lacks the rule in his words and a third publisher.
+- PAGE LOOKS (the probe's own, 19): Oboes 21 a printed natural refused as claimed; Clarinet 155 stacked signs; Bassoon 211 a
+  flat before the upper head of a second bound to the other head, and "dimin." above boxed as dynamic letters (the hidden
+  extra `f` of that bar); Flutes 39 `sf` with its `s` boxed, written `f`; Flute 94 `ff` written `fff`; Brahms Bassoon 74 `sf`
+  read `mf`; Trumpet 249's extra `f` probably the timpani's `tr` under its fermata; Violin I 42 a slur the page reader left
+  open and the box route wrote to the wrong note; Violin 94 a hollow head refused "on a dynamic letter" with no letter
+  touching it; Clarinet 252 a fermata decided and not written; Oboes 32 eighths just above the top line written on it by the
+  box centre; Contrabass 145 "Basso pizz." read "Basso."; Brahms cello accents bar 59, the oboe's "1." bar 13; Bassoon 88 an
+  arc joining two heads at one height across the barline that the truth calls a slur (a truth question).
+- NOT VERIFIED: the sign and head dry runs are on 12-22 verdicts, Litolff only (2.626 has since changed the "on a dynamic
+  letter" refusals); right notes matched for only 1,754 of about 6,500; pre-filled truth rows not separated; the EXPORT sites
+  not traced to their functions; every page look is the probe's own.
