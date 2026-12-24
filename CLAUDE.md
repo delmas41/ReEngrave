@@ -321,6 +321,8 @@ ROADMAP line, adding one entry to `version_memory.md` (and `PROJECT_BRIEF.md`
 where the state it describes moved) and, if it learned something general, a
 rule here or a DECISIONS line — not a handoff.
 
+**Three test-time rules** (Sean, 2026-12-23, asked whether there are faster ways to get the same tests done and shown these: *"Yes adopt them"*; the wording is ours): (1) a lane runs the whole fast tier ONCE, with its switch ON, on its final head, and with the switch unset only its symbol's test set -- the unset arm is proven by the exported file being byte-identical; the landing's fast tier on the merged tree is the second whole run. (2) A lane's page reads come LAST, on its final code, and are the proof: the manager compares and scores the lane's saved files and reads the pages again only where code changed after the read. (3) Agents build in parallel, but at most two lanes are in their test-and-read phase on the machine at once.
+
 **Tests.** `pytest -m "not slow" tools/omr/tests` is the fast tier; a new
 file whose code names `library/`, `omr-weights`, a venv or a `.pdf` goes
 slow silently until measured. Do not edit `tools/` while a suite runs.

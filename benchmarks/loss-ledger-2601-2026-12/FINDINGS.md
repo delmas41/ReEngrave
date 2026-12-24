@@ -2064,3 +2064,37 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   his 2026-12-14 rule says two voices; Oboe 294 (the far head left to its ledger lines); Oboes 49, 50, 293 (unbound
   accidentals); Oboes 48 G5 (box refused); Clarinet 94 (one box for two heads); Flute 230 (above the staff).
 
+## 2.626, round 1 (2026-12-23 afternoon; Opus lane, 131 minutes; `origin/lane-2.626` 621a02b10; switch `OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING`, an allow-list, OFF; STAGED ADJUDICATE only; the lane's own re-adjudications of the saved page records; nothing checked by the manager beyond the branch head): BUILT -- FIVE HOLLOW HEADS ON A DYNAMIC ARE WRITTEN AND NO LETTER PIECE IS; NOT CLEAN YET -- FOUR NEWLY WRITTEN NOTES ARRIVE WRONG (two plain), EACH FROM ANOTHER READER'S CAUSE
+- CAUSE (the lane's, verified in the code): whether a head on an f is the letter's stroke is decided by the widest FILLED disc
+  of ink in the head; the cut (0.9, or 1.1 for a head fully inside the letter's box) was set 2026-10-09 (1ce074a60, the lane
+  that added `on_a_dynamic_letter`) on BLACK heads only -- Sean's 9 tiles plus 13 heads, real heads 1.13 to 1.29 against f hooks
+  0.66 to 0.84. A hollow head's "disc" is its ring's thickness (0.52 to 0.73), so every half note touching an f was read as a
+  stroke. PROCESS LESSON: a cut measured on one kind of mark was applied to every head-classed box; a rule that carries a size
+  names which kinds of mark were in the measured set.
+- THE RULE (ours): a head the detector names half or whole whose own ink closes a ring round paper keeps that ink and the
+  letter gives it up. NEVER a tail or hook (no closed hole); never a box holding the letter's body (the 0.4 share, unchanged);
+  a worn open ring stays as today; no page size filed = cannot tell = today's answer; black heads untouched. INK: the ring
+  (GATHER's `interior_white.hole_share`), the letter's share, the floor from the page's own head size (`Q.PAGE_SIZE`); BOX: the
+  class, to know what to look for. Both sides of the floor (0.05 of the page's head): kept rings 0.083 to 0.239; all 12 letter
+  pieces 0.000. Labelled a cut that may only narrow.
+- CONTROLS: 20 tests on a fixture of real page crops (three hollow heads kept: Bassoon 94, Clarinet 296, Brahms Clarinet 69; one
+  black head as today; three tails or hooks refused; the p's bowl of his tile 10 refused; a worn open ring as today; no page size
+  = today). With the rule removed 7 fail.
+- THE FOUR SECOND BOXES (the probe's open risk): none is written as a second note (three are owned by the neighbouring staff,
+  the fourth is not written). Brahms Clarinet 69: the half-head box is kept, the whole-note box of the same ink stays refused.
+- SWITCH UNSET: all four exports byte-identical to the baselines. SWITCH ON: pp 1, 2, 7, 8 and Brahms p1 unmoved; no dynamic
+  changed spelling; red bars unchanged. Notes unwritten -> right: p3 2, p5 1, p9 1 (and one slur wrong -> right on p9). Right ->
+  wrong 0. NEWLY WRITTEN AND WRONG, four rows: Clarinet 296 written A4 PLAIN where his is G#4 (the ink-place reader says one
+  place, the half-note reader the next, and the sharp beside it is unbound); Bassoon 94 D4 written without its tie, PLAIN;
+  Bassoon 296 tie unread in a marked bar; Brahms Clarinet 69 written C6 blue where his is C#6 (the accidental read as a
+  natural). The two plain rows fail the landing bar as it stands.
+- TESTS: the symbol's set with the switch ON 3,989 passed, 0 failed; fast tier ON and unset each 14,534 passed, 1 failed (the
+  flag-docs check could not read the new row; fixed, 17 flag tests pass; the whole tier NOT re-run after that doc fix). Check
+  243 (`Q.PAGE_SIZE` now has a reader past GATHER); `flow_map --check` current.
+- A LIKENESS TO CARRY (the manager's): 2.625 round 1 and this round both write a new note whose TIE does not arrive, written
+  plain (Horn 293 E5; Bassoon 94 D4), and the 12-23 recount saw the same ("notes newly written arrive without their tie"). One
+  trace should say why a note written late is not offered to the arc binder, or why its unjoined arc is not drawn blue (2.621).
+- ROUND 2 (after 2.623 lands; it owns `word_ink.py`): the word-claim path, Viola 94 and Violin 268 -- `gather.gather_page_claims`
+  passes `word_ink.letter_parts(..., not_letters=)` a mask of the head's own ring or filled oval; ADJUDICATE needs nothing new.
+  And the two plain rows traced to their first cause.
+

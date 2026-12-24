@@ -343,6 +343,13 @@ machine-readable form.
   its own (place, sign, length) stays blue for that. The column is a second witness from a different source (other staves'
   ink), which is why it may confirm. SCOPE: general. Not built yet (ROADMAP 2.630).
 
+- **Another instrument's note never makes a close-call line-or-space plain** (Sean, 2026-12-23: *"Keep it blue - As harmony gets
+  more complex and more dissonant, there could be all kinds of notes falling in the same place at seconds. So blue is the best we
+  could do."*, answering: when our close look chooses a line or space and another instrument plainly playing that same note at
+  that moment agrees, may the note be written black -- told it was right 58 of 58 on his pages). Harmony is not evidence for a
+  note's place on the staff: a head whose place is a close call stays blue unless its own ink settles it. SCOPE: general. Do not
+  rebuild (the blue-guess study's suggestion 4).
+
 ## 2. Header: clef, key, meter
 
 - **Only a clef stands before the key accidentals**; no rest or note is ever
@@ -390,6 +397,12 @@ machine-readable form.
   lose that information to a Blue reading"*, answering whether the notes under a clef guessed from the instrument's
   name should be blue too; shown Novello, the bassoons' tenor clef written bass). A note's blue speaks for its own
   line or space and its own sign; the guessed clef is flagged once, at the clef. SCOPE: general.
+- **Under a guessed key only the key is blue; the notes under it stay plain** (Sean, 2026-12-23: *"Yes, just the key in blue"*,
+  answering: under a guessed key signature -- one we could not read on a line and filled in from the same instrument's other
+  lines -- should only the key be blue, the same as for a guessed clef; told that on his pages the notes blue only for this were
+  right 48, wrong 2 for other reasons, and that a wrong key is harder to spot by eye than a wrong clef). The filled key itself
+  is written and flagged blue with its candidates; a note with a doubt of its own stays blue for that. SCOPE: general. Not built
+  yet (ROADMAP 2.628, round 2).
 - **A C clef is one or two upright lines and a shape that moves away from a dip at its centre -- a B or a K**
   (Sean 2026-12-22, shown twelve print-only C clefs, alto and tenor, from Novello, Litolff and Breitkopf, six that
   we read and six that we lose, not told which, and asked what makes them the same mark and what is never one:
