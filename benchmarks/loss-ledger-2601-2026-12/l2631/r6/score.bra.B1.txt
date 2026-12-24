@@ -1,0 +1,6 @@
+bra B1 right heads 428 (truth open, left out: 0) {'agree': 365, 'cannot': 63}
+ moved vs base: [(('agree', 'cannot'), 4), (('cannot', 'agree'), 1)]
+ cannot why: [('another_head_between_the_staff_and_ours', 29), ('count_cannot:the_next_oval_neither_near_nor_clear', 23), ('r5:line_hidden_at_the_head', 2), ('count_cannot:a_lump_between_whole_heads', 2), ('r5:line_unsure_at_the_head', 2), ('head_meets_no_line', 1), ('r5:hollow:_hole_and_stubs_disagree', 1), ('r5:end_line_witnesses_disagree_touch_vs_through', 1), ('two readings disagree', 1), ('r5:end_line_witnesses_disagree_through_vs_touch', 1)]
+ disagree:
+ LOST one_off 1 speaks 1 at his 1 at ours 0 elsewhere 0 silent 0
+ LOST further 2 speaks 0 at his 0 at ours 0 elsewhere 0 silent 2

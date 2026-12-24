@@ -1,0 +1,6 @@
+fs A4 right heads 1209 (truth open, left out: 4) {'cannot': 306, 'agree': 903}
+ moved vs base: [(('agree', 'cannot'), 3)]
+ cannot why: [('count_cannot:the_next_oval_neither_near_nor_clear', 83), ('another_head_between_the_staff_and_ours', 48), ('r5:hollow:_hole_and_stubs_disagree', 38), ('two readings disagree', 33), ('head_meets_no_line', 21), ('count_cannot:a_lump_between_whole_heads', 19), ('r5:line_unsure_at_the_head', 15), ('r5:end_line_witnesses_disagree_through_vs_unsure', 11), ('r5:end_line_witnesses_disagree_through_vs_touch', 9), ('r5:line_hidden_at_the_head', 7), ('r5:end_line_witnesses_disagree_touch_vs_unsure', 6), ('kind:ink_black_record_hollow', 5), ('count_cannot:head_width_not_a_head', 3), ('r5:end_line_witnesses_disagree_touch_vs_through', 3), ('kind:ink_cannot_record_black', 2), ('no_line_before_the_mass', 2), ('r5:two_strokes_at_the_heads_end', 1)]
+ disagree:
+ LOST one_off 46 speaks 22 at his 16 at ours 5 elsewhere 1 silent 24
+ LOST further 6 speaks 2 at his 0 at ours 2 elsewhere 0 silent 4

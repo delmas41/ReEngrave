@@ -1,0 +1,2 @@
+1 1 Horn bar 8 C4 count_cannot:a_lump_between_whole_heads
+2 4 Clarinet bar 73 A3 our_head_is_inside_the_staff

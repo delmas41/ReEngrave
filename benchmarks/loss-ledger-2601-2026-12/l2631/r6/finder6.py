@@ -573,6 +573,19 @@ def find(B, box, lines, side, sz, debug=False):
         aside = ("touch_inner", "touch_outer", "line_at_end_touch") + (("edge_inner", "edge_outer") if os.environ.get("R6_THRU_EDGE", "0") == "1" else ())
         drop = [w for w in wit if w[1] in thr_h and w[3] in aside]
         if drop: out["r5_set_aside"] = [w[3] for w in drop]; wit = [w for w in wit if w not in drop]
+    if R5 and GIVEN is not None and os.environ.get("R6_OUTERMOST", "0") == "1":
+        # r6 (Sean 2026-09-24: ledger lines exist only where there are notes): where a line runs THROUGH a head and the same head also
+        # touches a line at its staff-side edge, and no head stands further out on this stem (no head ink in the head's columns beyond
+        # it, out to the end of the search), the line through it is there for this head alone: the head is ON it. NEVER where any head
+        # ink stands further out (the line may be that head's -- Brahms Horn 78, D3+D4: the upper head touches the staff and the
+        # lower one's ledger crosses it).
+        thr6 = set(w[1] for w in wit if w[3].startswith("through"))
+        hits = [w for w in wit if w[1] in thr6 and w[3] in ("edge_inner", "touch_inner")]
+        if hits and n == 1:
+            beyond = [k for k in range(kb + 1, len(rows)) if hink[k] and not inband[k]]
+            runs_b = runs_of(np.array(beyond)) if beyond else []
+            if not any(b_ - a_ + 1 >= 0.3 * H for a_, b_ in runs_b):
+                out["r6_outermost"] = [w[3] for w in hits]; wit = [w for w in wit if w not in hits]
     if R5 and GIVEN is not None and os.environ.get("R5_MIDPAPER", "0") == "1":
         # "a head that only touches a line has paper beside its middle": a 'space' reading from a line at a head's edge stands only
         # where at least one side of that head's middle half shows no covering ink (paper, or a line's stub) -- with ink pressed
