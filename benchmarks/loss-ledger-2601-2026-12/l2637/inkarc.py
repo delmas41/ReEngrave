@@ -58,6 +58,7 @@ class Page:
         # (3) the places read from ink
         self.place = {}
         self.place_src = {}
+        self.cands = {}
         for v in V['notehead_position']:
             if v['subject'].startswith(pre):
                 if v['outcome'] == 'decided' and v['value'] is not None:
@@ -66,8 +67,15 @@ class Page:
                     self.place_src.setdefault(v['subject'], 'far_unread')
         for o in O['notehead_staff_position_ink']:
             s = o['subject']
-            if s.startswith(pre) and s not in self.place and (o.get('detail') or {}).get('head_place_from_ink') is not None:
-                self.place[s] = int(o['detail']['head_place_from_ink']); self.place_src[s] = 'ink_place'
+            d = o.get('detail') or {}
+            if s.startswith(pre) and s not in self.place and d.get('head_place_from_ink') is not None:
+                # round 2: the pipeline's own accessor (`head_place_second.plain_step_of`): a reading with two candidates, or one its box
+                # disagrees with, is a NARROWING, not a place -- round 1 took it as a place (Bassoons 36)
+                if 'head_place_box_disagrees' in d or d.get('head_place_candidates'):
+                    self.cands[s] = sorted(set(int(v) for v in (d.get('head_place_candidates') or [d['head_place_from_ink']])))
+                    self.place_src.setdefault(s, 'ink_narrowed')
+                else:
+                    self.place[s] = int(d['head_place_from_ink']); self.place_src[s] = 'ink_place'
         for v in V['half_note_head_place']:
             s = v['subject']
             if not s.startswith(pre) or self.place_src.get(s) == 'ledger':
