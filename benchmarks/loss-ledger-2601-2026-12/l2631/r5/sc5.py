@@ -3,7 +3,7 @@ BASE (default r4/run.PL.X.json = round 4 reproduced) is the run to say what move
 import json, sys, os, re, collections
 sys.argv_ = list(sys.argv)
 L = "/private/tmp/claude-501/s/939606582134/scratchpad/l2631"
-PL, TAG = sys.argv[1], sys.argv[2]
+PL = sys.argv[1]; TAG = sys.argv[2] if len(sys.argv) > 2 else ""
 BASE = sys.argv[3] if len(sys.argv) > 3 else f"{L}/r4/run.{PL}.X.json"
 HIS = os.environ.get("HISCLEF", "1") == "1"
 sys.argv = [sys.argv[0], PL]
@@ -14,10 +14,33 @@ ST = "CDEFGAB"
 OPEN = {(5, "Flute bar 168"), (5, "Flute bar 169")}
 
 
+R_ = os.path.expanduser("~/Desktop/ReEngrave-measure-raw-1223/report")
+EV = collections.defaultdict(set)
+for p_ in HC.PAGES:
+    for it in json.load(open(HC.SCORE(p_)))["items"]:
+        m_ = re.fullmatch(r"([A-G])([#bnx]*)(-?\d)", it["truth"] or "") if it["kind"] == "pitch" else None
+        if m_: EV[(p_, it["system"], it["staff"], it["cell"], it["t"])].add(int(m_.group(3)) * 7 + ST.index(m_.group(1)))
+SECOND = os.environ.get("SECOND", "1") == "1"
+
+
+def box_note(r):
+    """his note whose head the box holds. At a SECOND (two of his notes a step apart at that beat) the lower head stands left of the
+    stem and the upper right of it, whichever way the stem goes: the box's side of its stem (read from the ink) names his note.
+    Our file can write one pitch on the wrong head of a second and still be paired to his note by pitch (Flute 250, 230)."""
+    m = re.fullmatch(r"([A-G])([#bnx]*)(-?\d)", r["his"]); d0 = int(m.group(3)) * 7 + ST.index(m.group(1))
+    if not SECOND: return d0
+    s = EV.get((r["page"], r["sys"], r["staff"], r["cell"], r["t"]), set())
+    side = r["f"].get("stem_side")
+    if (d0 - 1 in s) and (d0 + 1 in s): return d0          # a cluster: left as it was
+    if side == "right" and d0 - 1 in s: return d0 - 1      # the head stands left of its stem: the lower note of the second
+    if side == "left" and d0 + 1 in s: return d0 + 1       # right of its stem: the upper note
+    return d0
+
+
 def qh(r):
     if not HIS: return r["q_his"]
     tp = HC.his_top(r["page"], r["sys"], r["staff"], r["cell"], r["t"])
-    m = re.fullmatch(r"([A-G])([#bnx]*)(-?\d)", r["his"]); hd = int(m.group(3)) * 7 + ST.index(m.group(1))
+    hd = box_note(r)
     hp = tp - hd
     return -hp if r["side"] == "above" else hp - 8
 

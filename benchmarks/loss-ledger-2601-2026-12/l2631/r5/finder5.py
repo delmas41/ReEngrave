@@ -24,6 +24,7 @@ from inklib import vrun
 
 STEP = int(os.environ.get("STEP", "4"))
 CACHE = {}
+DUMP = os.environ.get("DUMP", "0") == "1"
 GIVEN = None      # r4: [(y_start, y_end), ...] absolute rows of each head of the stack, from step A; None = round 3's own count
 RT = float(os.environ.get('RT', '0.5'))   # through-the-middle vs at-the-edge: the nearer of the two readings
 FAR = 3.0           # how far past the box to look (a search size, in spaces; never a place)
@@ -52,7 +53,8 @@ def find(B, box, lines, side, sz, debug=False):
     edge = ys[0] if sign < 0 else ys[-1]
     H = Hk * sp; W = Wk * sp
     hl, hr, stem, why = F1.head_edges(B, box, W, H, sp)
-    out.update(hl=hl, hr=hr, W=round(W, 1), sp=round(sp, 2), edge=round(edge, 1))
+    out.update(hl=hl, hr=hr, W=round(W, 1), sp=round(sp, 2), edge=round(edge, 1),
+               stem_side=("right" if stem and min(stem) > hr - 2 else ("left" if stem and max(stem) < hl + 2 else None)))
     if why: out["why"] = why; return out
     far = max(abs(y0 - edge), abs(y1 - edge)) + FAR * sp
     inner = ys[1] if sign < 0 else ys[3]
@@ -193,6 +195,7 @@ def find(B, box, lines, side, sz, debug=False):
         hs = [h_ for h_ in hs if 0 <= (h_[0] + h_[1]) / 2.0 < len(rows)]
         if not hs: out["why"] = "count:stack_inside_the_staff"; return out
         hs = [[max(0, h_[0]), min(len(rows) - 1, h_[1])] for h_ in hs]
+        hs0 = [list(h_) for h_ in hs]     # r5: each head's own rows from its solid core (step A), before round 3's tips are added
         # the head's own thin tips run a little past its core's oval: the stack's ends take the head ink round 3 grew from the box
         # (its own rule) where that lies within half a head of the core's estimate
         ka0, kb0 = ka, kb
@@ -296,9 +299,33 @@ def find(B, box, lines, side, sz, debug=False):
             segs.append([prev, a_]); prev = b_
         segs.append([prev, kb])
     out["segs"] = [[float(rows[a]), float(rows[b])] for a, b in segs]
+    if DUMP:
+        out["_d"] = dict(rows0=int(rows[0]), sign=sign, raw=[list(map(int, b)) for b in raw], bands=[list(map(int, b)) for b in bands],
+                         segs=[list(map(int, s_)) for s_ in segs], kl="".join(a[0] for a in kl), kr="".join(a[0] for a in kr),
+                         hink="".join("1" if h_ else "0" for h_ in hink), acr="".join("1" if a_ else "0" for a_ in acr),
+                         hc=[int(hc[0]), int(hc[-1])], stem=[int(s_) for s_ in stem], bwhy=bwhy, lt=float(lt), sp=float(sp), H=float(H), W=float(W),
+                         meet=sorted(int(m_) for m_ in meet), k_mid=int(k_mid), hl=float(hl), hr=float(hr),
+                         hs=[[int(a_), int(b_)] for a_, b_ in hs0] if GIVEN is not None else None)
     if STEP == 1:
         return place_r2(out, rows, bands, raw, ka, kb, n, k_mid, kl, kr, inband, cols_, B, tmax_, lt, sz, holes)
 
+    # ---------------- r5 STEP 2: THROUGH THE HEAD OR ONLY TOUCHING IT, from where the line's stubs stand against the head's own rows
+    # (ours, in a musician's words): a ledger line through a head shows a stub on BOTH sides level with the head's middle (its widest
+    # row); a head that only touches a line has the stubs level with its top or bottom edge. The head's own rows come from its solid
+    # core (step A: the head's ink with lines, stems and arcs worn away) -- never from its box. Which of the three rows (top, middle,
+    # bottom) the stubs stand nearest decides; within half a line's thickness of the boundary between two of them: cannot tell.
+    # NEVER: a call where the stubs are hidden on a side (a chord mate, a beam, an accidental, the stem) -- cannot tell.
+    R5 = os.environ.get("R5_STUB", "0") == "1"
+    def stub_call(bi, hi):
+        wb = bands[bi]
+        s2 = [k for k in range(wb[0], wb[1] + 1) if kl[k] == "stub" and kr[k] == "stub"]
+        if not s2: return "hidden", None
+        y = float(np.mean(s2)); T, Bt = hs0[hi]; h = max(1, Bt - T)
+        p = (y - T) / h
+        if min(abs(p - 0.25), abs(p - 0.75)) * h < lt / 2.0: return "unsure", round(p, 2)
+        return ("top" if p < 0.25 else ("through" if p < 0.75 else "bottom")), round(p, 2)
+    r5why = []
+    out["r5"] = []
     # ---------------- STEP 2 (+3, +4): EACH LINE'S PART, THEN THE THIRD RULE -------------------------------------------------
     wit = []                      # (parity 'on'|'space', head index, absolute q of that head or None, what)
     for bi in range(len(bands)):
@@ -329,6 +356,12 @@ def find(B, box, lines, side, sz, debug=False):
                     out.setdefault("ratios", []).append((bi, si, round(ratio, 2)))
                     thr = ratio >= RT
                     inner_short = up < dn; outer_short = dn < up
+                if R5 and GIVEN is not None:
+                    c5, p5 = stub_call(bi, si); out["r5"].append((bi, si, c5, p5))
+                    if c5 in ("hidden", "unsure"): r5why.append("line_" + c5 + "_at_the_head"); continue
+                    if holes is not None and STEP >= 4 and thr != (c5 == "through"):
+                        r5why.append("hollow:_hole_and_stubs_disagree"); continue
+                    thr = c5 == "through"; inner_short = c5 == "top"; outer_short = c5 == "bottom"
                 if thr:
                     wit.append(("on", si, 2 * (bi - 1), "through" + ("" if bwhy[bi] == "both" else "_one_side")))
                 elif inner_short:
@@ -382,6 +415,12 @@ def find(B, box, lines, side, sz, debug=False):
         return False
     ti = touching(ka, -1)
     to = touching(kb, +1)
+    if R5 and GIVEN is not None:
+        # a line the stack touches at an end must stand level with that head's edge, never with its middle
+        for tb, hi, want in ((ti, 0, "top"), (to, n - 1, "bottom")):
+            if tb is None or tb < 1: continue
+            c5, p5 = stub_call(tb, hi); out["r5"].append((tb, hi, "touch:" + c5, p5))
+            if c5 == "through": r5why.append("a_touching_line_stands_at_the_heads_middle")
     # K: the lines clear of the mass, from the staff's outer line (band 1) out to the mass
     clear = [bi for bi, bd in enumerate(bands) if bd[1] < ka]
     if clamped:
@@ -403,12 +442,73 @@ def find(B, box, lines, side, sz, debug=False):
             # nothing but lines and paper may stand between the staff and the stack in the head's columns: another head there (a
             # chord mate that does not touch ours) may hide lines in its ink
             if another_between(): out["why"] = "another_head_between_the_staff_and_ours"; return out
-            if end_is_line(ka, +1):
-                out["why"] = "a_line_at_the_heads_staff_side_end_not_read"; out["q_if_line"] = 2 * K + 1; return out
-            wit.append(("on", 0, 2 * K, "clear_inner"))
+            if R5 and GIVEN is not None and end_is_line(ka, +1):
+                # r5: a stroke at the head's staff-side end is a LINE only where it shows a stub on both sides (or on one side with
+                # the other covered by ink) in rows level with the head's top edge; then the head touches it and hangs in the space
+                # beyond. No such stubs: it is the head's own tip, and the head sits on the next line out (clear_inner).
+                T0, B0 = hs0[0]; h0 = max(1, B0 - T0)
+                zone = [k for k in range(max(0, int(T0 - lt - 1)), int(T0 + 0.25 * h0) + 1) if k < len(rows) and not inband[k]]
+                # the stem's side: the stem itself stands where the line's stub would (Litolff's ledgers often stop at the stem)
+                sl_ = any(abs(s_ - hl) <= 2 for s_ in stem); sr_ = any(abs(s_ - hr) <= 2 for s_ in stem)
+                def okside(a_, st_): return a_ in ("stub", "covered") or st_
+                # Sean 2026-10-01/05: "the line must touch the head's ink -- on either side is enough"
+                cand = [k for k in zone if (kl[k] == "stub" or kr[k] == "stub")]
+                # one run of such rows, no thicker than a line (a line's stub, not an accidental's or a mate's side)
+                runs5 = runs_of(np.array(sorted(cand))) if cand else []
+                runs5 = [ru for ru in runs5 if ru[1] - ru[0] + 1 <= 2 * lt + 1]
+                st2 = []
+                if len(runs5) == 1:
+                    yc = (runs5[0][0] + runs5[0][1]) / 2.0; p_ = (yc - T0) / h0
+                    if p_ < 0.25 and (0.25 - p_) * h0 >= lt / 2.0: st2 = list(range(runs5[0][0], runs5[0][1] + 1))
+                    else: out["why"] = "r5:a_stroke_at_the_heads_end_neither_at_its_edge_nor_clear"; return out
+                elif len(runs5) > 1:
+                    out["why"] = "r5:two_strokes_at_the_heads_end"; return out
+                # the second witness (step D of round 4, a measurement between ledger lines, CONFIRMS only): the head's near end a full
+                # space out from the last line read -> it touches the next line; half a space out -> that line runs through it
+                dist = abs(float(rows[T0]) - float(rows[(bands[K][0] + bands[K][1]) // 2])) / sp
+                dw = "touch" if dist >= 0.70 else ("through" if dist <= 0.55 else "unsure")
+                end_fired = end_is_line(ka, +1)
+                mine = "touch" if st2 else "through"
+                out["r5_end"] = dict(stubs=len(st2), fired=bool(end_fired), dist=round(dist, 2), dw=dw, mine=mine)
+                if dw != mine:
+                    out["why"] = "r5:end_line_witnesses_disagree_" + mine + "_vs_" + dw; out["q_if_line"] = 2 * K + 1; return out
+                if mine == "touch":
+                    wit.append(("space", 0, 2 * K + 1, "line_at_end_touch"))
+                else:
+                    wit.append(("on", 0, 2 * K, "clear_inner"))
+            else:
+                if end_is_line(ka, +1):
+                    out["why"] = "a_line_at_the_heads_staff_side_end_not_read"; out["q_if_line"] = 2 * K + 1; return out
+                wit.append(("on", 0, 2 * K, "clear_inner"))
     if to is not None:
         wit.append(("space", n - 1, 2 * (to - 1) - 1, "touch_outer"))
+    if R5 and GIVEN is not None and os.environ.get("R5_THRU", "1") == "1":
+        # a line whose stubs stand at a head's middle places that head ON it (page-facts: a ledger THROUGH a head, stubs on both
+        # sides, means the head is on it); a line the same head merely touches at its edge is then the next line in or out, and its
+        # "space" reading is set aside (round 4 read both and fell silent, or let the touch win)
+        thr_h = set(w[1] for w in wit if w[3] == "through")
+        drop = [w for w in wit if w[1] in thr_h and w[3] in ("touch_inner", "touch_outer", "line_at_end_touch")]
+        if drop: out["r5_set_aside"] = [w[3] for w in drop]; wit = [w for w in wit if w not in drop]
+    if R5 and GIVEN is not None and os.environ.get("R5_MIDPAPER", "0") == "1":
+        # "a head that only touches a line has paper beside its middle": a 'space' reading from a line at a head's edge stands only
+        # where at least one side of that head's middle half shows no covering ink (paper, or a line's stub) -- with ink pressed
+        # against both sides of its middle (beamed neighbours, a chord mate, an accidental) a line through it may be hidden
+        def mid_open(hi):
+            T, Bt = hs0[hi]; h = Bt - T
+            zz = [k for k in range(int(T + 0.25 * h), int(T + 0.75 * h) + 1) if 0 <= k < len(rows)]
+            # a stub on either side level with the middle is a line there (Sean: "on either side is enough"); covering ink on both
+            # sides may hide one
+            # (a stub stroke counts here when its own rows centre in the middle half -- the tail of the edge line's stub does not)
+            for side in (kl, kr):
+                ks_ = [k for k in range(max(0, int(T - lt)), min(len(rows), int(Bt + lt) + 1)) if side[k] == "stub"]
+                for a_, b_ in (runs_of(np.array(ks_)) if ks_ else []):
+                    if T + 0.25 * h <= (a_ + b_) / 2.0 <= T + 0.75 * h and b_ - a_ + 1 <= 2 * lt + 1: return False
+            return any(all(side[k] != "covered" for k in zz) for side in (kl, kr))
+        for w in wit:
+            if w[0] == "space" and w[3] in ("edge_inner", "edge_outer", "touch_inner", "touch_outer", "line_at_end_touch") and not mid_open(w[1]):
+                r5why.append("a_line_could_hide_at_the_heads_middle"); break
     out["wit"] = wit
+    if r5why: out["why"] = "r5:" + r5why[0]; return out
     # a place is READ only from a line seen through a head or touched at its edge (his rulings); "paper between the last line and
     # the head" fixes where the stack starts but reads no place by itself
     if not [w for w in wit if w[3] != "clear_inner"]: out["why"] = "head_meets_no_line"; return out
@@ -417,7 +517,7 @@ def find(B, box, lines, side, sz, debug=False):
         out["why"] = "witnesses_disagree:" + "+".join(sorted(set(w[3] for w in wit))); return out
     par = par.pop()
     # the anchor: the innermost witness counted from the staff (lines inside heads further out may be covered and missed)
-    anc = min(wit, key=lambda w: (w[1], {"touch_inner": 0, "clear_inner": 0, "edge_inner": 0, "edge_meet": 2, "edge_outer": 3, "through": 1, "through_one_side": 1, "meet": 2, "touch_outer": 3}[w[3]]))
+    anc = min(wit, key=lambda w: (w[1], {"touch_inner": 0, "clear_inner": 0, "line_at_end_touch": 0, "edge_inner": 0, "edge_meet": 2, "edge_outer": 3, "through": 1, "through_one_side": 1, "meet": 2, "touch_outer": 3}[w[3]]))
     q0 = anc[2] - 2 * anc[1]
     qs = [q0 + 2 * i for i in range(n)]
     # every other witness must agree; in a stack on lines an outer witness may count short by the covered lines inside (not looked for)
