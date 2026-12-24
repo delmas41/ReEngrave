@@ -2411,3 +2411,27 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: some "cannot tell" may be truth-join misses; "right-and-plain" includes notes whose pitch the key already
   gives; nothing seen by a musician.
 
+## 2.628, round 1 (2026-12-23 evening; Sonnet lane, two hours; `origin/lane-2.628` c5185690c; switch `OMR_FILLED_CLEF_ONLY_CLEF_BLUE`, an allow-list, OFF; STAGED EXPORT only (`export.guess_of`, `clef_unseen`); the lane's own re-exports of the saved page records; the manager scored the lane's saved compare files for pp 2, 5, 7, 8, 9 and they agree): BUILT AND CLEAN -- UNDER A FILLED CLEF ONLY THE CLEF IS BLUE; 214 NOTES OF THE LITOLFF MOVEMENT TURN PLAIN, NO PITCH CHANGES; TO LAND
+- CAUSE (the lane's, verified in the code): `export.guess_of` walks a pitch verdict's basis and returns the first `infer:`
+  decider, so a clef filled by INFER (`infer:fill_clef_gap`) paints every note of the line blue -- and the filled clef itself
+  was NOT flagged (2.481's `clef_unseen` reads only `no_clef_mark_read`; a filled clef carries `clef_from_other_systems` or
+  `clef_from_instrument_convention`). PROCESS LESSON: his 12-22 ruling and 2.481 were built for the adjudicator's "clef from
+  the name" case only; a ruling about a KIND of guess needs every writer of that guess listed, not the one the question named.
+- THE RULE (ours, under his "Just the clef in blue"): a note whose place was read plainly keeps a plain pitch when its clef
+  was filled in; the clef carries the blue (the "clef" word over the line's first bar, 2.481's mechanism). NEVER a note after an
+  unread clef-like mark (`carry_clef_past_unread_mark` untouched); never a note with a doubt of its own.
+- THE MOVEMENT (last night's Litolff file): 265 blue notes carry the filled-clef reason on eight staff-lines; 214 carry only
+  that and turn plain; 51 keep another reason and stay blue. Brahms has none.
+- HIS PAGES (switch ON against unset; unset byte-identical to the baselines on f078 and f0259): p7 seven notes blue -> plain (6
+  right, 1 wrong -- Viola 212, a flat nobody read; he was told of it); p9 forty blue -> plain (20 judged, all right); pp 2, 5, 8
+  nothing; no pitch changes anywhere. The scorer counts the two new blue "clef" words (p7 Viola 206, p9 Cello 288) as "extra,
+  right -> wrong, blue": that is the flag itself -- the CHECKER should score a blue clef word as marked (to do in round 2).
+  Brahms ON byte-identical to unset (the lane's unset export differs from the saved `br014.off.musicxml` baseline in 316 lines,
+  arc rows first: an OLD baseline, not traced).
+- TESTS: six controls from saved real rows; the fast tier ON 14,517 passed / 4 failed and unset 14,519 / 2 before the fixes (a
+  flag-doc row, a stale generated page, two old-mechanism tests now pinned to the switch off and also asserting the new
+  behaviour); the whole tier NOT re-run on the final head (the landing's run is the gate). Check 244.
+- NOT VERIFIED: pp 4 and 15 (66 and 101 of the notes) have no saved record -- the dry run only; LilyPond output not run; 57
+  filled-clef notes carry no `rg` id, not traced.
+- ROUND 2 (queued): the same for a key filled for the part (Sean: "Yes, just the key in blue").
+
