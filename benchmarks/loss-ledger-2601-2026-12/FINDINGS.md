@@ -3455,3 +3455,43 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   bars he spoke to about another mark; slash and clef rows; on Brahms the 2.635-A reader was silent (no page sizes in that
   record). OWED: a traceable read of today's main on his pages needs a fresh page read or the replay tool -- the full re-gather
   gives it.
+
+## Probe CB: a sharp or natural read from its own ink alone, written blue (2026-12-24 10:40-10:50; Opus, read-only, eleven minutes; Sean: "Start the probes - we can add more when the count get back"; STAGED; the blue-guess study's suggestion 2; counts on `ledger-1224/arms/*.on.*` (main 84faca515, re-adjudicated saved gathers) scored by `bar_truth`, each sign's ink reading from the 12-22 records joined by glyph id; the probe looked at all 25 signs its rule would turn plain on the page; the manager looked at `probe-CB/novzoom.png` -- three of the five Novello "naturals" shown are rests under a beam, as the probe says; files `probe-CB/` in the manager's scratchpad: `signs.json`, `build.py`, `cat.py`, `yz.py`, `whole.py`, `nov.py`, `sheet_A*.png`, `sheet_B*.png`, `sheet_C0.png`, `sheet_N.png`, `novzoom.png`): NOT A LANE AS WORDED -- ON THE TWO TRUTH PUBLISHERS 25 OF 25 RIGHT, ON NOVELLO THE FUSED-INK "NATURAL" IS A SIXTEENTH REST INSIDE A BEAMED GROUP, 5 OF 5
+- CAUSE (the probe's): GATHER reads a sign's kind from its strokes (`accidental_family.read_type`); EXPORT makes it blue through
+  `export.one_ink_guess_of` -> `accidental_family.guess_of` -> `reads()`, reason `accidental_family`. Plain: the ink names a
+  kind that agrees with a single detector label, or a natural at stagger margin 0.25 or more (2.263b; his 2026-11-04 "All 12
+  are naturals"). Blue: the detector drew no box (`page_accidental_ink`, no label to agree with), the detector offered rival
+  kinds, label and ink disagree, a key box, or the ink cannot tell. The fused-ink reader (`_cluster`) files its margin as
+  `features.read_margin` and sets `margin` None: never plain by design. Kind from the strokes, owner from the head beside it --
+  ink; only the seed is a box. PROCESS LESSON: "ink-only, N of N right" on two plates measures the ink reader against itself;
+  the third publisher is where it broke.
+- (1) BOTH WAYS, truth pages (right | wrong | not judged): no-box stroke-read sharps, blue: Litolff 5|0, Brahms 5|0. Fused-ink
+  naturals, blue: 7|0, 7|0; fused sharps Litolff 1|0; fused flats 1|0, 2|1. Rival kinds, ink picks one, blue: sharps 3|0 and
+  1|0|3, naturals Brahms 2|0|3. Ink says sharp, label natural or flat, blue: Litolff 1|2, Brahms 2|0. PLAIN: label agrees --
+  sharps 56|1, 61|0; naturals 163|0, 54|0; rival-kind naturals plain by the 0.25 bar 63|2, 77|1. Ink cannot tell, blue:
+  21|8|5, 14|1|5.
+- (2) THE RULE, OURS: "a natural has two uprights, the left rising above and the right hanging below, joined by two slanted
+  bars; a sharp has two level uprights crossed by two bars" (beside it: natural stagger 0.45 of a staff space or more, sharp
+  0.2 or less). Never a sign the detector called something else; never a mark pressed against a barline, stem or rest.
+  BOUNDARIES: sharp against natural -- Litolff's thin naturals at Bassoons 49 and 52 read as level-stemmed sharps; the label
+  was right, the ink wrong, and with no box there is no label to catch it. Natural against a piece of another mark -- right on
+  both truth plates (Cello 275, Violin 279, Contrabass 229, Cello 260), wrong on Novello. His words bear only partly: "All 12
+  are naturals" set the bar for naturals, not sharps; "accidentals should go with notes..." is about owner, not kind. For a
+  no-box sign the ink is the ONLY witness.
+- (3) DRY RUN (every no-box sharp or natural turns plain): Litolff 13 signs, Brahms 12, all right, 0 wrong; 21 notes carrying
+  them and 17 later notes in the bar turn plain, all right; 0 right changed. Four of the 25 sit in stacked columns before a
+  chord (counted apart). Whole-movement reach, NOT JUDGED, 12-23 night files: about 39 Litolff and 117 Brahms notes (an
+  estimate; fused signs cannot be told from "cannot tell" in the file).
+- THIRD PUBLISHER (Novello, Dvorak 8; `probe-BI/nov.record.json`, 12-22 code, pp 4, 5, 8; sizes from its own ink): the rule
+  would turn plain 2 sharps (both real, the probe's reading) and 5 fused "naturals" on p8 -- ALL FIVE ARE SIXTEENTH RESTS
+  INSIDE A BEAMED GROUP (a slanted stroke with two hooks read as an offset natural, `read_margin` 0.16-0.60). Five wrong signs
+  would be written plain. What today's file writes for those five could not be confirmed (the old Novello file has no glyph ids).
+- VERDICT: NOT A LANE. Narrower and NOT YET: stroke-read sharps with no box are 10 of 10 right on the truth pages and 1 of 1 on
+  Novello (about 15 Litolff and 71 Brahms notes in the movement), but Bassoons 49 and 52 show the reader turning a thin natural
+  into a sharp and a no-box sign has no second witness; a witness from another source (the key: a sharp on a note the key
+  flats) would have to be dry-run first.
+- FOR THE LEDGER (third publisher, its own first cause): a rest under a beam read by the fused-ink accidental reader as a
+  natural -- the reader never asks whether the ink is a rest. Hidden wrongs today outside this rule: Litolff Bassoon 84,
+  Clarinet 221, Clarinet 155 (stacked columns, Probe BU's ground); Brahms Bassoon 12 (the queued question).
+- NO QUESTION FOR SEAN arose. NOT VERIFIED: ink readings are from the 12-22/12-23 records, not re-adjudicated on main; the
+  Litolff truth is the carried truth; the Novello right/wrong calls are the probe's own reading; the whole-movement split.
