@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-23 -- ROADMAP 2.629 LANDED (lane-2.629, 4707a0f99; branch land-2.629): a staccato is a dot on its own, given to the head its ink stands nearest, default ON
+
+`OMR_STACCATO_DOT_ON_ITS_OWN` is ON (deny-list: 0, false, no or off disables; unset is ON; `staccato_ink.enabled`). STAGED ADJUDICATE `rhythm.adjudicate_dot_role` asks a decided staccato whether it is a dot at all (not one piece with another mark, not a word's full stop, not a dynamic's ink) and which head stands nearest it, either staff; EXPORT writes one printed dot once. Lane round 1: 17 wrong to right, 0 right to wrong. The tests that pinned "unset is off" now pin "unset is on, 0 is off"; the two 2.124 dot-row tests stay pinned to 0.
+
 ## 2026-12-23 -- ROADMAP 2.625 LANDED (lane-2.625-r2, 75d1269e3; branch land-2.625): two half notes a second apart on one stem sound together, default ON
 
 `OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER` is ON (deny-list: 0, empty, false, no or off disables). Two half notes a second apart on one stem (the higher right of the stem) sound together: one chord, one value, both heads written; a tie or slur binds to the head whose ink it meets; a head of the second boxed again outside its unit is known by its ink. On Sean's pages (full-size Litolff pp 1, 2, 9) 50 items move to right, 0 right go wrong, 0 hidden; red bars 31 -> 24 and 23 -> 22.

@@ -2836,3 +2836,105 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: step D inside the finder; a third publisher; Brahms hollow (7 cases); the cannot-tell sheets beyond the first of
   each group.
 
+## Probe BY (2026-12-23 night; the 2.633 round-2 agent, Opus, twenty minutes, read-only, nothing built, no commits; STAGED; the four saved records re-adjudicated once, a scratch wrapper at export; `l2633/r2/probe/`; the probe's counts, "right" by the scorer's place-matching, no crop looked at): AN ARC WRITTEN PLAIN THOUGH THE PAGE PASS ABSTAINED ON IT -- 59 ON HIS PAGES: 37 RIGHT, 13 WRONG, 9 NOT JUDGED. PROOF OF REACH: NOT YET -- nothing in the record tells the wrong from the right; marking them all costs 32 right arcs for 11 wrong ones
+- CAUSE (the probe's): where the page pass abstains on an arc, the 2.223 box-curve binder still writes it plain (it traces the
+  same ink, from GATHER's system curve on the detector box; `ARC_KIND` page binding, `TIE_PAIR` `paired_by_page_binding`). It is
+  a second reader of ours, not the retired old box path. WHAT WAS TRIED: 2.305 round 3 -- dropping every arc of a box tied to
+  an abstained run removed 43 arcs a plate, 11 of them his right Brahms p0 arcs, so they were kept "until the fallback is
+  retired (Sean's call)"; Sean 2026-11-13, of keeping the old binder for what the page arc reader declines: "I don't want to use
+  old methods because new ones don't work - that is patchwork that doesn't help us actually work better" -- on 11-16 the old box
+  path and tie pairing were retired, the 2.223 curve binder was counted as our own reader and kept; 2.608 reads an open end from
+  the arc's own line but refuses ties; 2.620 stopped with no buildable rule; 2.621 draws every traced line not already in the
+  file, its "never twice" checked only by the notes an arc joins.
+- COUNTED BOTH WAYS (59 fallback arcs on his truth pages): RIGHT 37 -- Brahms 15 (10 slurs, 5 ties), Litolff 22 (6 slurs, 16
+  ties); WRONG 13 -- Brahms 5, Litolff 8; not judged 9. Why the page pass abstained: `end_far_beyond_head` 19, no page run 10,
+  `continues_in_another_curve` 9 (+2 at a system's edge), `two_columns_at_end` 9, `head_on_the_arcs_far_side` 3,
+  `nearer_note_on_another_staff` 2.
+- THE MARGIN BY WHICH THE CURVE BINDER CHOSE ITS END IS NOT A BOUNDARY (right | wrong): under 0.05 of a space 2 | 1; 0.05-0.1
+  1 | 0; 0.1-0.25 0 | 2; 0.25 and over 34 | 10.
+- THE 13 WRONG (hidden = plain in an unmarked bar): Brahms p1 Oboe 8 three slurs, hidden; Brahms p1 Clarinet 10 a slur where he
+  has none (in a red bar today, hidden with 2.633's switch on); Brahms p1 Horn 8 a tie for his slur, blue; Litolff p2 Bassoons
+  81 a slur on another note, hidden; p2 Violin I 81 a slur one note short, hidden; p5 Violin 148, 160 slurs where he has none,
+  hidden; p8 Bassoon 251 the same, hidden; p9 Bassoon 296 the same, hidden; p9 Bassoon 298 a slur for his tie, blue; p9 Cello
+  283 a tie where he has none, hidden. TEN OF THE 13 ARE HIDDEN ON MAIN TODAY.
+- THE RULE CANDIDATES, DRY: (a) every fallback arc blue -- marks 11 wrong plain arcs (Brahms 4, Litolff 7), turns 32 right
+  plain arcs blue (15, 17); right -> wrong 0, invents 0, with the cut-off switch off and on; (b) blue only under a margin --
+  DEAD (no boundary); (c) the abstained end unread -- the same 11 at best, 32 right arcs lose an end; slurs only -- marks 10,
+  costs 16; "a fallback slur whose page run said continues in another curve" -- 4 wrong | 0 right on Brahms, 0 | 0 on Litolff,
+  all four in two bars of one page: one publisher, not proof.
+- CLARINET 10's UPPER TIE: in his truth (bar 10 `Bb4/2.~ || r/8 G4/4~ G4/4.~`; his note on bar 11: both players "tied in from
+  bar 10, one tie above and one below") and LOST today -- its ink (run 118) is written twice instead, as the wrong plain slur
+  from G4 and as 2.621's dashed blue "seen" curve from the dotted half.
+- WHERE THIS LEAVES IT (manager): no lane -- the reach is 13 wrong arcs and no rule separates them. The first cause is the page
+  pass ABSTAINING (59 times on nine pages): each abstain reason is its own ink situation for the ledger recount
+  (`end_far_beyond_head` 19 the largest). 2.633's one failing row is one of a family of ten already hidden on main.
+
+## 2.628, round 2 (2026-12-23, 19:00-21:00; Sonnet lane; `origin/lane-2.628-r2` 2edede9ec, main merged; switch `OMR_FILLED_KEY_ONLY_KEY_BLUE`, an allow-list, OFF; STAGED EXPORT (`guess_of`, the key's flag) + `lilypond.py` + the scorer `bar_truth.py`; each record adjudicated once and exported unset and ON; the manager scored the lane's saved compare files for all nine pages with the old and the new scorer -- they agree): CLEAN -- WHERE THE PART'S KEY WAS FILLED IN AND NOT READ, THE KEY CARRIES THE BLUE AND THE PLAINLY READ NOTES UNDER IT GO BLACK: 56 notes on his pages (53 right, 3 wrong and inside red bars), no pitch changes, nothing right goes wrong. TO LAND
+- CAUSE (the lane's): `export.guess_of` walks a note's basis and returns the first `infer:` decider, so a key INFER filled in for
+  the part (`infer:fill_part_key`) painted every note under it blue -- while the filled key itself was flagged by nothing (no
+  blue key, no word). LESSON: round 1's again -- list every writer of a guess before ruling on it.
+- EVERY WRITER OF A GUESSED KEY (STAGED): INFER `fill_part_key` (`key_from_document_majority`, `key_from_other_systems` -- his
+  ruling; `key_kept_own_printed`, the staff's own earlier printed key kept -- OURS, treated the same); ADJUDICATE
+  `adjudicate_key_signature` (`markers`, `fitted_no_markers`, `key_slots`: neither key nor notes blue today, not covered by his
+  ruling, NOT TOUCHED -- `fitted_no_markers` is 13-14 staves in each Litolff record: a ledger candidate); ADJUDICATE
+  `adjudicate_key_change` (2.380: already a blue "key" word / a red "key?"); EVALUATE `respell_accidental` only applies the key.
+- THE RULE (OURS, under his "Yes, just the key in blue"): where the part's key was filled in and not read, the key signature
+  carries the blue (the key element coloured on the line's first bar, a blue "key" word over the first bar of every line the
+  filled key governs; LilyPond the same, text generated, NOT compiled); a note whose place was read plainly, with no doubt of
+  its own, is written black. NEVER a note with a doubt of its own (only the reason "the key was filled" is lifted); never the
+  key written plain.
+- HIS PAGES, ON against unset (unset byte-identical to today's main on all four records): notes blue -> black p3 23 (20 right,
+  3 wrong), p9 6 right, p7 2 right, Brahms p1 25 right; not judged 0. NO pitch changes; right -> wrong 0, right -> gone 0 on
+  every kind. The three wrong ones (p3 Violin 109: Bb4 for his Bb5, and an extra Bb5; Violin 112: a tie not written) sit in
+  bars the file marks red (not hidden); causes not traced. Blue marks 358 -> 337, 431 -> 423, 241 -> 241, Brahms 284 -> 262.
+  Whole-movement dry run on last night's files: Litolff 58 filled-key notes, 48 turn black; Brahms 67, 65.
+- THE SCORER (Job B, `bar_truth.py`): a blue "clef" or "key" word is a guess flag, not a mark -- no longer counted right, wrong
+  or extra; counted as "guess flags: N". Before: 11 such rows on his pages (p2 3, p3 2, p7 2, p9 1, Brahms p1 3) and round 1's
+  two "extra clef" rows; after: 0; every other line of every page unchanged.
+- TESTS: controls on real rows from full-size p7 (four of ten fail with the rule removed; the three scorer tests fail with the
+  flag-word rule removed); round 1's clef controls pass in all four switch combinations; the whole fast tier ONCE, ON, on the
+  pre-merge head: 14,597 passed / 0 failed (not re-run after the merge: the landing's run is the second). Check 244.
+- NOT VERIFIED: LilyPond compiled; a line where the filled key is unchanged from the line before (the word is the only flag);
+  Litolff pp 4, 10, 15 (dry run only); page-facts says a filled key is flagged "with its candidates" -- the word only is written.
+
+## 2.631, round 5 (2026-12-23 night; a fresh Opus lane, 39 minutes; `origin/lane-2.631-r5` 0cd8eff21; nothing under `tools/` changed; the finder outside the pipeline, `l2631/r5/`; nine sheets `out/print/2631-r5/`; the lane's counts; the manager looked at the lost-heads sheet): THE GATE PASSES ON THE HEADS WE WRITE RIGHT -- Litolff 906 agree / 0 disagree / 303 cannot tell, Brahms 368 / 0 / 60. ON THE LOST HEADS IT IS NOT READY: of Litolff's 52 it speaks on 25 -- 16 at his place, 8 at OURS, 1 elsewhere -- and is silent on 27; Brahms 3: 1 at his place, 2 silent
+- CAUSE (the lane's): most of round 4's seven disagreements were not misreadings of the page -- three were the COMPARISON (his
+  pitch scored under our clef, Bassoon 281; our file's two pitches of a second put on the wrong heads, Flute 230, 250), one a
+  one-row sliver in front of the staff line counted as a line (Flute 221), and the rest "through or touching" measured as a
+  distance in spaces instead of read from the line's own stubs. PROCESS LESSON (the lane's): check the scorer before tuning the
+  reader; and agreeing on heads we already write right does not carry over to the lost ones.
+- CONTROL: round 4 reproduces exactly (762 / 7 / 444, 350 / 1 / 77) with `R4_OWNINK=0` (round 4 ran that way though its
+  committed code defaults to 1).
+- THE GATE STEP BY STEP (the Flute 168-169 rows, truth open, left out): his place under his page's clef 763 / 6 / 440 and 350 /
+  1 / 77; a second's two heads paired by the side of the stem 765 / 4 / 440 and 349 / 2 / 77; THROUGH OR TOUCHING READ FROM THE
+  STUBS 874 / 2 / 333 and 369 / 0 / 59; lines counted from the staff's own outer line 875 / 1 / 333; the ink's kind must match
+  the record's 874 / 0 / 335; a line looked for at the head's end every time 906 / 0 / 303 and 368 / 0 / 60.
+- THE RULES (OURS): THROUGH OR TOUCHING -- a ledger line through a head shows its stubs level with the head's widest row; a
+  line the head only touches shows them level with its top or bottom; never decided where the stubs are hidden or stand near the
+  boundary. The full-space / half-space distance only confirms (107 Litolff heads: the two agree 75, disagree 10 -> cannot tell;
+  stubs alone right 87, wrong 13). BLACK OR HOLLOW FROM THE INK -- a hollow head has paper enclosed inside it, the head's ink
+  (or its stem) straight to the left, right, above and below; never white outside the head's own core; where ink and record
+  disagree, cannot tell. Kind table (record -> ink): Litolff black 887 black / 2 cannot / 1 no core; Litolff hollow 309 hollow /
+  8 black (Flutes 56, Violin 95, Violin 243, Bassoon 278-279: solid in the binarised ink, not looked at in grey) / 2 no core;
+  Brahms 421 and 7 all agree.
+- LEFT OFF: the touching-thirds stack rule (page-facts section 3) gains 34 | 15 but makes one wrong (Flute 110 Bb5), because
+  round 4's rule that grows a head's tip by up to half a head swallowed the ledger line it touches. That tip rule has no
+  boundary shown and should go.
+- CANNOT TELL (Litolff | Brahms): the next oval neither near nor clear 83 | 23 (needs the thirds rule); another head between
+  ours and the staff 48 | 24 (the upper note of a chord: needs the count carried on from the lower note's own place); hollow,
+  hole and stubs disagree 36 | 1; two readings disagree 30 | 3; a line unsure or hidden at the head 53 | 6; head meets no line
+  21 | 1; a lump between whole heads 19 | 2; ink kind against record 7 | 0.
+- THE LOST HEADS (a RESULT: disagree is 0): at OURS -- p1 Oboes 32 G5 (two heads), Flutes 18, Clarinets 18, Violin I 43, p3
+  Bassoon 89, p7 Viola 231, p8 Oboe 249; elsewhere p3 Oboe 102. THE MANAGER'S LOOK at the sheet (binarised tight tiles, NOT fit
+  for a verdict): Oboes 32 stand right against the staff's top line with no ledger line (the staff-edge rule); Oboe 249 is the
+  upper head of a touching third whose lower head sits on the top line (the thirds rule left off); Viola 231 could not be told
+  from the tile. Round 6 looks at each in grey with the whole staff.
+- NOVELLO pp 4-5 (the lane's look, no truth): 68 heads -- at our written place 53, differs 3 (the finder looks right on all
+  three: our file one place high), silent 12.
+- NUMBERS STILL DECIDING: from the page's own ink (the core's wearing size, head heights and widths, half a line's thickness
+  around the stub boundary); CUTS with both sides shown: the stub boundary at a quarter and three quarters of the core height
+  (his "through" heads 0.31-0.67; "touching" 0.17 or less black, 0.35 or less hollow, or 0.82 and over); enclosed paper (black
+  under 1 line-thickness squared, hollow from 2). STILL USED WITHOUT A FRESH BOUNDARY: the next-oval gaps (0.40 / 1.00), step
+  A's cuts, the half-head tip growth.
+- NOT VERIFIED: the Novello reading; the kind disagreements in grey; the lost-heads sheet beyond the manager's look.
+
