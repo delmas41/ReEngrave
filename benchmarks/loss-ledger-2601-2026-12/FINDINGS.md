@@ -2609,3 +2609,23 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - LIKENESS C -- TOO FEW BOXES LEAVES NO TRACE: the `sf` with no s, a head merged into its chord's blob, a staccato never boxed,
   a sign fused with its neighbour. Only a look at the ink beside a read mark finds these; no flag in the record can.
 
+## Probe BV, round 3 (2026-12-23, 19:15-19:20; the same agent, read-only, three minutes; the two failing rows of "a beam on the stem keeps the head black" traced; the probe's readings, not checked): BOTH FAILING ROWS ARE HEADS ALREADY WRITTEN WRONG THAT MOVED -- THE RULE INVENTS NO HEAD; TWO OLDER FAULTS STAND BEHIND THEM, AND THE TREMOLO GUARD STILL HAS NO CASE THAT CAN MAKE IT FAIL
+- Bassoon 278 (p9; the print: an eighth rest, then three beamed eighth chords F4 + Ab4 on one stem). Unpatched we write Ab4 a
+  quarter, a half, an eighth ending at beat 3.5 (past the bar's end, scored wrong there) and F4 in another voice from beat 0.
+  Patched the half-read Ab4 and its F4 become eighths (right) and the third Ab4 -- THE SAME HEAD -- moves from beat 3.5 to beat
+  2, where the scorer pairs it as right -> wrong. Behind it: (i) the first Ab4 reads its own eighth (DECIDED, beam read) and
+  EVALUATE `share_stem_value` overwrites it with the stem's quarter, its F4 mate left open (`beams_ambiguous`, `several_stems`)
+  -- job 1's fault; (ii) the heads sharing one stem are exported in two voices, the bar's rest only in voice 1, so F4 lands at
+  beat 0. No live lane owns either (2.625 is seconds; this is a third).
+- Violin 95 (p3; his bar: Bb4 + Bb5 together, then C6, Bb5, Ab5, eighths). The beat-1 Bb5 head is written in NEITHER arm: at
+  GATHER its ink is taken by an accidental (`claimed_by:accidental`). Patched, the Ab5 (right for its own head) moves up to beat
+  1 and is paired with his Bb5; the bar is blue (counts 1.5 of 2). An older claim-order fault; no live lane owns it.
+- THE TREMOLO GUARD: 62 stems on the saved pages carry a tremolo stroke row; every hollow head on them shows no beam ink, so
+  the rule never reached its check. No stem with both a stroke and beam ink, no two-note tremolo (hollow heads joined by
+  beam-like bars) in the saved pages. A real case is still owed (rule 7).
+- THE THREE LINES, restated: the situation -- a head read hollow whose own stem carries joined beam ink: Litolff 8 lost | 7
+  right, Brahms 0 | 0; the rule (ours; rule 2.43's convention read the other way): a head whose stem carries a beam is black;
+  NEVER where a tremolo stroke crosses the stem, NEVER a two-note tremolo between two stems (both untested); dry run reads 8,
+  changes 0 right lengths, invents 0 heads -- and the bar-truth gate still shows one right -> wrong (p9) and one unwritten ->
+  wrong in blue (p3), both from the two older faults above.
+
