@@ -3786,3 +3786,34 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: the probe's line erase and search window are its own, not the pipeline's (no `LocalStaff`); "level" = within
   half a line or space, its own cut; the truth joins are by bar and written pitch; the carried truth; Novello p8 rendered
   from the PDF; page looks beyond the one sheet are the probe's.
+
+## 2.637, round 1: ties and slurs judged by ink -- THE DRY RUN, nothing built (2026-12-24 12:55-13:30; Opus lane agent, branch `lane-2.637` f3591f552, scripts `benchmarks/loss-ledger-2601-2026-12/l2637/` on that branch; base re-adjudication on ba39a9682; no file under `tools/` changed; the manager looked at two of its crops -- Bassoons 36: the two tied heads stand at the same place on the page, so the ink reader's "one apart" is a real reader error; Oboe 94: a two-note chord with TWO ties, the traced curve is the UPPER arc and does belong to the upper heads -- the ink is right there and the file's tie on the lower pair is right only because a second, lower arc exists): THE GATE DID NOT PASS BUT IT IS CLOSE -- ON 629 RIGHT ARCS READ BY INK ALONE, 7 DISAGREE AND 71 ARE SILENT; THE WALL IS THE HEADS' INK PLACES (2.593 puts the two heads of one tie on different lines or spaces), THEN WHICH HEAD OF A CHORD, THEN FALSE HEAD BOXES ON BEAM INK
+- CAUSE (STAGED ADJUDICATE): `ownership._relation` calls two heads the same note only if their BOX CENTRES are close; an ink
+  place can confirm or raise a conflict, never decide. Which chord member an end belongs to is chosen by box centre height
+  (`arc_claim._chord_member_at_height`). That gate was kept because the ink place readers were never trusted to stand alone,
+  and this run shows why. PROCESS LESSON: a "judge it by ink" lane measures the ink readers it will rely on, on right marks,
+  before any wiring.
+- THE MAP: (1) the curve's two ends -- `page_arcs.gather_page_arcs`, `core_ends` -- INK. (2) which head each end belongs to
+  -- `arc_claim._bind_end_by_rule` -- BOX+INK (distance to a box-sized area at the ink centre, the box centre if none filed;
+  chord member by box centre height; a tall box by its edge). (3) the head's line or space -- `ownership._head_step` -- INK
+  where filed (ledger count, 2.614, 2.593), otherwise the rounded staff position (BOX). (4) tie or slur --
+  `ownership._relation` -- BOX.
+- THE GATE ON RIGHT ARCS, ink only, silent where nothing is filed (agree / disagree / silent): Litolff full size pp 1, 2, 3,
+  5, 7, 8, 9 -- ties 342 / 4 / 40, slurs 60 / 0 / 14; Brahms pp 1, 4 -- ties 153 / 0 / 8, slurs 74 / 3 / 9.
+  Litolff ties: Bassoons 36 Eb4 and Bassoon 243 F3 (both heads at one place on the page, 2.593 reads them one apart -- reader
+  errors); Oboe 94 F5 (the ink names the upper head of a two-note chord; see the manager's look above); Clarinet 91 B4 (the
+  ink names the neighbouring head of the chord; not looked at). Brahms slurs: Flute 11-12 (the end lands on a "notehead" box
+  that is beam ink); Violin 18-20 (a long slur's end between the last flat and a low ledger note; the rule picked the flat);
+  one more not resolved from its crop.
+- ARC INK UNBOUND TODAY (for "all ink claimed"): in the binder on Litolff pp 1, 3 -- 35 runs abstained end_unbound, 24
+  system_edge, several step_conflict / step_between; in this dry run 54 right Litolff arcs (40 ties, 14 slurs) and 17 right
+  Brahms arcs have a traced curve whose end the ink alone cannot give to one head.
+- THE LOST (his ties the file loses that an ink-named run touches): Litolff 36 -- 11 read at his answer, 17 as a slur, 8
+  silent; Brahms 4 -- 2 and 2. The "slur" counts may include a different curve from the same note (not separated). INVENTS
+  1: Litolff p1 C6-C6 (the control pair; his page has no tie, the binder abstains today).
+- NOT DONE: the slur losses of the recount; the third publisher; Clarinet 91 and the third Brahms slur on the page.
+- THE MANAGER'S READING: this is the reading Sean asked for and it stays open (his 2026-12-16 "I don't mind a bunch of
+  rounds"; 2026-12-22 building lanes run front-end rounds). ROUND 2 SENT, still a dry run: a second witness from a DIFFERENT
+  source for "same place" (the curve's own ink -- do a tie's two ends stand level?), disagreements re-scored per ARC on the
+  page (a chord with two ties has two arcs), a slur's end never given to an accidental, false head boxes on beam ink counted
+  out under their own cause, and the unfinished counts.
