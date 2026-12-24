@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 160 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 393 flag predicates; 31 record calls this map cannot resolve.
+Today: 160 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 394 flag predicates; 31 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -1185,6 +1185,7 @@ Which edition and movement this is; scanned or engraved.
 - `head_ink` declared in `wants` (not a read): `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_notehead_is_a_whole_rest`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_stroke_owner`
 - `head_ink` read by ADJUDICATE: `adjudicators/accidental_twin_ink.py:refusal`, `adjudicators/notehead_precision.py:_stem_end_box_ink_disagrees`, `adjudicators/rhythm.py:_head_ink`, `adjudicators/rhythm.py:_head_oval`, `adjudicators/rhythm.py:_slit_in_a_head_wide_oval`, `adjudicators/rhythm.py:_staccato_heads`, `adjudicators/rhythm.py:_twin_class_from_ink`, `adjudicators/rhythm.py:_white_inside_the_head`, `adjudicators/stroke_owner.py:_false_heads`
 - `head_ink` read by EXPORT: `export.py:_not_a_head_owned_elsewhere`
+- `head_ink` read only OFF by default: `adjudicators/rhythm.py:_beam_keeps_head_black_inputs`
 - `head_ink` belongs to: `--mark notehead`
 
 ### `head_ink_is_a_rest` (Q.HEAD_INK_IS_A_REST) -- LIVE
@@ -1517,6 +1518,7 @@ Which edition and movement this is; scanned or engraved.
 - `notehead_class` declared in `wants` (not a read): `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_event`, `adjudicate_head_stem`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_head_contact`, `adjudicate_tuplet`, `adjudicate_unison_voices`
 - `notehead_class` read by ADJUDICATE: `adjudicators/family_precision.py:_cell_notehead_boxes`, `adjudicators/notehead_precision.py:_cell_notehead_boxes`, `adjudicators/rhythm.py:_attached_dots`, `adjudicators/rhythm.py:_cell_head_boxes`, `adjudicators/rhythm.py:_dot_page_context`, `adjudicators/rhythm.py:_head_class`, `adjudicators/rhythm.py:_is_second_only`, `adjudicators/rhythm.py:_pos_verdicts`, `adjudicators/rhythm.py:_staccato_heads`, `adjudicators/rhythm.py:_twin_class_from_ink`, `adjudicators/rhythm.py:adjudicate_dot_role`, `adjudicators/rhythm.py:adjudicate_duration`, `adjudicators/rhythm.py:adjudicate_event`, `adjudicators/rhythm.py:adjudicate_tuplet`, `adjudicators/stem_value.py:_cell_heads`, `adjudicators/stem_value.py:_one_stem_per_head`, `adjudicators/stem_value.py:_stem_of_a_second`
 - `notehead_class` read by EXPORT: `export.py:_file_dropped_heads`, `export.py:_notehead_page_boxes`, `export.py:_place_notes`, `export.py:to_musicxml`, `lilypond.py:to_lilypond`
+- `notehead_class` read only OFF by default: `adjudicators/rhythm.py:_beam_keeps_head_black_inputs`
 - `notehead_class` belongs to: `--mark notehead`, `--mark box`
 
 ### `notehead_ink` (Q.NOTEHEAD_INK) -- LIVE
@@ -1525,6 +1527,7 @@ Which edition and movement this is; scanned or engraved.
 - `notehead_ink` abstained by (not a producer): `gather.py:gather_notehead_ink`
 - `notehead_ink` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_notehead_is_not_a_notehead`
 - `notehead_ink` read by ADJUDICATE: `adjudicators/notehead_precision.py:_hollow_ink_reading`, `adjudicators/notehead_precision.py:_notehead_ink_net`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `adjudicators/rhythm.py:_bridged_stem`, `adjudicators/rhythm.py:_head_is_open`, `adjudicators/rhythm.py:_head_reads_hollow_first`, `adjudicators/rhythm.py:_head_reads_hollow_on_bridged_box`, `adjudicators/rhythm.py:_head_reads_hollow_on_located_box`, `adjudicators/rhythm.py:_twin_class_from_ink`, `adjudicators/rhythm.py:adjudicate_duration`
+- `notehead_ink` read only OFF by default: `adjudicators/rhythm.py:_beam_keeps_head_black_inputs`
 - `notehead_ink` belongs to: `--mark notehead`
 
 ### `notehead_is_a_whole_rest` (Q.NOTEHEAD_IS_A_WHOLE_REST) -- LIVE
@@ -1555,6 +1558,7 @@ Which edition and movement this is; scanned or engraved.
 - `notehead_is_not_a_notehead` read by INFER: `infer rule collapse_narrowed_by_bar`, `inferences.py:_real_refusal_in_bar`
 - `notehead_is_not_a_notehead` read by EXPORT: `export.py:_half_note_heads_seen_again.stands`, `export.py:_is_read_head`, `export.py:_kept_by_ledger_ink_heads`, `export.py:_one_head_boxed_twice_by_pictures`, `export.py:_place_notes`, `export.py:claim_guess_of`
 - `notehead_is_not_a_notehead` read by tools: `head_extent.py:refused_as_head`, `ink_owner.py:ask`, `not_dropped.py:same_mark_boxes`
+- `notehead_is_not_a_notehead` read only OFF by default: `adjudicators/rhythm.py:_beam_keeps_head_black_inputs`
 - `notehead_is_not_a_notehead` belongs to: `--mark notehead`
 
 ### `notehead_letter_ink` (Q.NOTEHEAD_LETTER_INK) -- LIVE
@@ -1922,7 +1926,7 @@ Which edition and movement this is; scanned or engraved.
 - `stem` read by GATHER: `gather.py:gather_beam_stem_levels`, `gather.py:gather_notehead_ink`, `gather.py:gather_notehead_stem_cross_ink`, `gather.py:gather_stacked_head_fit`
 - `stem` read by ADJUDICATE: `adjudicators/claimed_by.py:_stemmed`, `adjudicators/family_precision.py:_rest_has_a_stem_refusal`, `adjudicators/family_precision.py:_rest_on_a_slashed_stem_refusal`, `adjudicators/head_on_mark.py:read._stemmed`, `adjudicators/head_rest_shape.py:read_head_ink`, `adjudicators/inside_meter.py:read`, `adjudicators/notehead_precision.py:_beam_piece_refusal`, `adjudicators/notehead_precision.py:_notehead_same_side_second_refusal`, `adjudicators/notehead_precision.py:_rest_twin_refusal`, `adjudicators/notehead_precision.py:_same_side_candidates`, `adjudicators/notehead_precision.py:_tremolo_stem_box`, `adjudicators/ownership.py:_long_chord_stem_tip`, `adjudicators/ownership.py:_page_binding`, `adjudicators/ownership.py:adjudicate_arc_kind`, `adjudicators/rhythm.py:adjudicate_duration`, `adjudicators/rhythm.py:adjudicate_event`, `adjudicators/rhythm.py:adjudicate_stem_direction`, `adjudicators/stem_value.py:adjudicate_head_stem`, `adjudicators/stem_value.py:adjudicate_stem_head_contact`, `adjudicators/stroke_owner.py:_rest_shape_vetoes`, `adjudicators/unison_two.py:adjudicate_unison_voices`
 - `stem` read by EXPORT: `export.py:_stem_boxes_by_cell`
-- `stem` read only OFF by default: `page_beams.py:gather_page_beam_views`, `page_beams.py:gather_page_beams`, `page_stems.py:_cell_row_for`
+- `stem` read only OFF by default: `adjudicators/rhythm.py:_beam_keeps_head_black_inputs`, `page_beams.py:gather_page_beam_views`, `page_beams.py:gather_page_beams`, `page_stems.py:_cell_row_for`
 - `stem` belongs to: `--mark stem`
 
 ### `stem_direction` (Q.STEM_DIRECTION) -- LIVE
@@ -1954,8 +1958,9 @@ Which edition and movement this is; scanned or engraved.
 
 - `stem_slash` filed by: GATHER `gather.py:_observe_stem_slashes`
 - `stem_slash` abstained by (not a producer): `gather.py:_observe_stem_slashes`
-- `stem_slash` declared in `wants` (not a read): `adjudicate_notehead_is_not_a_notehead`, `adjudicate_rest_is_not_a_rest`
+- `stem_slash` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_rest_is_not_a_rest`
 - `stem_slash` read by ADJUDICATE: `adjudicators/family_precision.py:_rest_on_a_slashed_stem_refusal`, `adjudicators/notehead_precision.py:_slash_read_under_box`
+- `stem_slash` read only OFF by default: `adjudicators/rhythm.py:_beam_keeps_head_black_inputs`
 - `stem_slash` belongs to: `--mark tremolo`
 
 ### `stem_tip_ink` (Q.STEM_TIP_INK) -- LIVE
@@ -1982,7 +1987,7 @@ Which edition and movement this is; scanned or engraved.
 - `stroke` read by GATHER: `beam_ink.py:stem_ends`, `gather.py:hairpin_page_strokes`
 - `stroke` read by ADJUDICATE: `adjudicators/notehead_precision.py:_rest_box_held_by_size`, `adjudicators/notehead_precision.py:_taller_than_one_head`, `adjudicators/ownership.py:_own_ink_extents`, `adjudicators/rhythm.py:_page_ink`, `adjudicators/rhythm.py:_rest_box_is_a_stem`, `adjudicators/rhythm.py:_rest_value_from_ink_height`, `adjudicators/rhythm.py:_stem_views`, `adjudicators/rhythm.py:_stroke_views`, `adjudicators/rhythm.py:_with_page_stem`, `adjudicators/stem_value.py:_ink_join_views`, `adjudicators/stem_value.py:_on_beam_ink`, `adjudicators/stroke_owner.py:_cell_view`, `adjudicators/stroke_owner.py:_links`
 - `stroke` read by EXPORT: `export.py:_stroke_owner_census`
-- `stroke` read only OFF by default: `adjudicators/ownership.py:_stem_owner`
+- `stroke` read only OFF by default: `adjudicators/ownership.py:_stem_owner`, `adjudicators/rhythm.py:_beam_keeps_head_black_inputs`
 - `stroke` belongs to: `--mark ink`
 
 ### `stroke_owner` (Q.STROKE_OWNER) -- LIVE
