@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-23 -- ROADMAP 2.625 LANDED (lane-2.625-r2, 75d1269e3; branch land-2.625): two half notes a second apart on one stem sound together, default ON
+
+`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER` is ON (deny-list: 0, empty, false, no or off disables). Two half notes a second apart on one stem (the higher right of the stem) sound together: one chord, one value, both heads written; a tie or slur binds to the head whose ink it meets; a head of the second boxed again outside its unit is known by its ink. On Sean's pages (full-size Litolff pp 1, 2, 9) 50 items move to right, 0 right go wrong, 0 hidden; red bars 31 -> 24 and 23 -> 22.
+
 ## 2026-12-23 -- ROADMAP 2.624 LANDED (lane-2.624-r6, f4f576fa6; branch land-2.624-r6): a C clef is read by its shape at a line's start, default ON
 
 - STAGED GATHER (`clef_pagewide.c_bars(line_start=True)`, `c_shape_enabled`): at a line's start a C clef is read by its shape -- one or two upright lines and, against them, a shape that moves away from a dip at its centre; the line the dip sits on names alto or tenor. An upright stands through the clef's middle and stands the staff's height; a bowl that meets the clef only through a staff line is the clef's. Never two blocks with paper at the middle; never inside a line, where the 2.453 rule reads a changed clef. Switch `OMR_C_CLEF_READ_BY_ITS_SHAPE` default ON (deny-list: 0/empty/false/no/off turns it off). Measures: `benchmarks/loss-ledger-2601-2026-12/FINDINGS.md`, sections "2.624, round 4", "round 5", "the landing HELD" and "round 6".

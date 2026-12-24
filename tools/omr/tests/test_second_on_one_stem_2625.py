@@ -58,15 +58,15 @@ def _places(cell):
     return log, out
 
 
-def test_switch_is_an_allow_list(monkeypatch):
-    for v in ("1", "true", "yes", "on", "ON"):
+def test_switch_is_a_deny_list(monkeypatch):
+    for v in ("1", "true", "yes", "on", "ON", "2"):
         monkeypatch.setenv(S1.ENV, v)
         assert S1.enabled()
-    for v in ("", "0", "false", "no", "off", "2"):
+    for v in ("", "0", "false", "no", "off", "OFF"):
         monkeypatch.setenv(S1.ENV, v)
         assert not S1.enabled()
     monkeypatch.delenv(S1.ENV, raising=False)
-    assert not S1.enabled()
+    assert S1.enabled()
 
 
 # ── the ink unit, read from the real rows ─────────────────────────────────────────────────────────────────────────────────────────────

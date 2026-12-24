@@ -1,5 +1,5 @@
-"""ROADMAP 2.625 -- THE TWO HEADS OF A SECOND ON ONE STEM SOUND TOGETHER (flag `OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, built OFF,
-allow-list: ON only for 1 / true / yes / on). STAGED. A WIRING change (CLAUDE.md rule 6, connect, never guess): nothing new is read.
+"""ROADMAP 2.625 -- THE TWO HEADS OF A SECOND ON ONE STEM SOUND TOGETHER (flag `OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, default ON
+since 2026-12-23, deny-list: 0, empty, false, no or off disables). STAGED. A WIRING change (CLAUDE.md rule 6, connect, never guess): nothing new is read.
 
 THE RULE, in Sean's words: *"stem shares seconds which put note heads on both sides of the stem"* (2026-10-26); the higher note on the
 right -- *"Yes, always"* (2026-11-13; the higher on the left is two voices); *"any 2 notes that are a step away will always be on opposite
@@ -42,8 +42,8 @@ INK_SECOND = "ink_second_on_one_stem"
 
 
 def enabled() -> bool:
-    """`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER` (ROADMAP 2.625), OFF unless set to 1, true, yes or on (allow-list; unset = off)."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER` (ROADMAP 2.625), default ON (landed 2026-12-23); 0, empty, false, no or off disables (deny-list)."""
+    return os.environ.get(ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
 def read_second(detail: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
