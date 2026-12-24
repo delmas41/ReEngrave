@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-23 -- ROADMAP 2.632 LANDED (lane-2.632, d3a6679fb; branch land-2.632): a tool gives a lane's saved page read back row for row, no switch
+
+TEST TOOLING, STAGED: `tools/omr/staged/claim_order_replay.py` re-runs the page-wide pass from one reader to its end on a saved page read. Both publishers' saved records come back row for row (154,782 and 175,671 rows, 0 differ) with byte-identical MusicXML; it refuses what it cannot prove (it checks the gather's reader order against the gather's source). No flag, no default, no pipeline change. Fast tier on the merged tree: 14663 passed / 0 failed.
+
 ## 2026-12-23 -- ROADMAP 2.629 LANDED (lane-2.629, 4707a0f99; branch land-2.629): a staccato is a dot on its own, given to the head its ink stands nearest, default ON
 
 `OMR_STACCATO_DOT_ON_ITS_OWN` is ON (deny-list: 0, false, no or off disables; unset is ON; `staccato_ink.enabled`). STAGED ADJUDICATE `rhythm.adjudicate_dot_role` asks a decided staccato whether it is a dot at all (not one piece with another mark, not a word's full stop, not a dynamic's ink) and which head stands nearest it, either staff; EXPORT writes one printed dot once. Lane round 1: 17 wrong to right, 0 right to wrong. The tests that pinned "unset is off" now pin "unset is on, 0 is off"; the two 2.124 dot-row tests stay pinned to 0.
