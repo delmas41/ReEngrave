@@ -2435,3 +2435,32 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   filled-clef notes carry no `rg` id, not traced.
 - ROUND 2 (queued): the same for a key filled for the part (Sean: "Yes, just the key in blue").
 
+## Probe BW, round 2 (2026-12-23 evening; the same Opus agent, read-only, eighteen minutes; Sean: "Send them all back"; STAGED EXPORT re-run on the 2.626 lane's unset re-adjudications of the 12-22 records with functions patched in memory; the probe's counts, nothing checked by the manager; `probe-BW/trace2572.py`, `dry2.py`, `bars_*.json`, `dry2_br.json`, `br_p4_horn76_twin.png`): WHAT THE TWO-LINES FORM STILL LEAVES ON BRAHMS -- 18 OF 28 ROWS ARE ONE THING: A PIECE OF THE NEIGHBOURING STAFF'S MARK, CUT OFF AT THE EDGE OF THE BAR'S STRIP AND RIGHTLY REFUSED, IS COUNTED BY EXPORT AS "A GLYPH OF THIS BAR NOT WRITTEN" AND STOPS THE TWO PLAYERS BEING PLACED IN TIME. A SMALL LANE: 2 BARS, 18 ROWS, WIRING ONLY, DRY RUN CLEAN
+- CAUSE (the probe's): the staff below's rests or the staff above's tip show inside the bar's strip; GATHER refuses them as cut
+  off (`rest_clipped_by_crop` / `clipped_fragment`); EXPORT's `_place_items_in_time` then trips its `if unplaced:` test ("a note
+  we did not write may be what fills the gap"), the two players are not placed in time and each line is written in sequence --
+  the other player's rest first, so the playing player's notes slide later (Horn 68: E5 at beat 1, E4 at beat 0.5). PROCESS
+  LESSON: which bar a mark belongs to was decided by the strip's BOX, not by the refusal's own reason; 2.572's FINDINGS listed
+  "the clipped boxes in Clarinet bar 11" as open and nobody followed it. His ruling exists (2026-09-22: such pieces "are the tips
+  of notes belonging to the NEIGHBOURING staff, each of which is fully boxed in its own staff's cell").
+- THE SEVEN FIRST-LOSS BARS: Brahms Horn 68 (tagged two players; placement refused `a_glyph_of_the_bar_was_not_written` by the
+  staff below's rests cut at the strip's bottom edge; written as two lines not placed in time, red); Brahms Clarinet 10 (decided
+  two voices, the bar adds up, placement refused by a piece cut at the top edge, the bar given back to one line); Brahms Oboe 9
+  (one stem carries both players' notes; the detector boxed an eighth flag AND a sixteenth flag on it, `flags_disagree`, both
+  heads `duration_narrowed`, so the bar is never tagged) -- 1 + 9 rows; Litolff Flute 167 and Clarinet 163 (the resting player's
+  whole-bar rest: lane 2.627's); Litolff Clarinet 159 (a head never boxed, merged into the chord's blob).
+- GROUPS by the first missing fact: G1 a neighbour's cut-off piece, Brahms 3 + 15; G2 the resting player's whole-bar rest,
+  Litolff 2 (2.627); G3 a value left open by two flag boxes, Brahms 1 + 9; G4 a head never boxed, Litolff 1. Every bar is marked
+  red (T11 0 | 0).
+- PROOF OF REACH, G1: (1) two-player wind bars whose placement was refused ONLY by cut-off pieces: Litolff 39 (33 all right, 6
+  with some loss), Brahms 20 (17 right, 3 with some loss) -- most fall back to one line that adds up. (2) His 2026-09-22 ruling;
+  ours: a mark cut off at the edge of a bar's strip is another bar's mark, never a note of this bar left unread; NEVER ignore a
+  refused piece of the bar's own ink (a cut head, an open value, a rest taken for a flag). (3) Dry run (`dry2.py`:
+  `_place_items_in_time` skips only refusals whose reason says "clipped"; whole export, nine pages): reads 6 of his notes
+  (Clarinet 10, Horn 68, every note right), 6 extra notes become 0, changes 0 right notes, invents 0; Litolff no note changes.
+  The dry run scores NOTES only: in Litolff f013 and f0259 the patched and unpatched files differ with no note changed -- rests,
+  ties and other marks there unchecked.
+- SETTLED: the two Brahms p4 boxes are no loss (both drawn on the Horn's Eb5, filed in the Contrabassoon's strip above; the
+  Horn 76 Eb5 is written right through another box).
+- NOT VERIFIED: why Flute 9 and Clarinet 163 still fail to be placed after the patch; whether G2's bars are among 2.627's 14.
+
