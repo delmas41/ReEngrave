@@ -3748,3 +3748,41 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   wiring item for whichever lane builds this.
 - NOT VERIFIED: the twin test is a box-overlap rule of the probe's; notes joined to the truth by bar and written pitch;
   Brahms rasters not checked for coordinates; the carried truth; every page look beyond the two sheets is the probe's.
+
+## Probe CE, round 2: each unplaced sign's OWN INK read outside the pipeline (2026-12-24 about 13:15-13:45; the same Opus agent, read-only, round-1 records, no re-adjudication; the page raster with the five staff lines found at the sign's own x, the pipeline's own `stroke_map.map_strokes` and `accidental_family.family_row` / `read_type`; the manager looked at `r2/sheet_nots_0.png`: the six signs the ink calls "no upright" on it are all real flats, above the staff or cut by ledger lines -- so "no upright" must never mean "not a sign"; files `probe-CE/r2/` in the manager's scratchpad: `ink.py`, `run.py`, `an1.py`, `an2b.py`, `reads_v.json`, `notes.json`, two sheets): WHERE THE INK READS A KIND AND A PLACE THE RULE IS CLEAN -- 8 WRONG NOTES MADE VISIBLE FOR 1 RIGHT TURNED BLUE, BOTH PUBLISHERS, AND NO EIGHTH REST PASSES; LITOLFF'S FUSED STACKED COLUMNS (5 NOTES) STAY OUT OF REACH. A SMALL LANE IS READY: GATHER KEEPS A REFUSED SIGN'S READING, ADJUDICATE TIES IT TO THE NOTE IT STANDS LEVEL WITH
+- CAUSE (STAGED GATHER): `gather.file_accidental_position` returns False and files nothing when
+  `accidental_family.class_sign_stands` is False (the strokes cannot name the kind and the box is over-tall, or the shape
+  rules out the detector's kind). `adjudicate_accidental_owner` then finds nothing and EXPORT writes the note in the key,
+  plain. The fact exists only at GATHER and dies there. PROCESS LESSON: a reader that refuses files what it read and why.
+- SIGN OR NOT: of the 7 eighth-rest boxes of round 1 the ink says "no upright" on 2, "cannot tell" on 5, "a sign" on 0. Of the
+  real signs tied to notes (Litolff 417 | Brahms 362): reads a kind 382 | 339, that kind agrees with the record's 380 | 338,
+  cannot tell 25 | 17, "no upright" 9 | 2 -- and those are nearly all REAL signs on or beside ledger lines. So the usable side
+  is the positive one: only ink that reads as a sharp, flat or natural counts as a sign; rests never pass; 1 real sign in 12
+  on Litolff and 1 in 20 on Brahms fails to read a kind and stays "cannot tell".
+- ONE SIGN OR A COLUMN: Probe BU cut halfway between the chord's notes and stopped. By ink: of Litolff's 31 boxes taller than
+  one sign none shows an empty row between two signs (the sharps fuse into one mass); separate bodies read in 9 (two signs in
+  2, one in 7). Brahms: one gap split (Bassoon 64, which then reads right). On columns the kind fails: Clarinets 18's sharp
+  and Clarinet 302's sharp read as flats at the wrong place.
+- THE RULE (OURS): "a sharp, flat or natural whose own ink we can read goes with the note it stands level with, just before
+  it; where the ink cannot say which note, those notes are guesses." NEVER ink that does not read as a sharp, flat or natural
+  (a rest, a stem, a beam); never a note on another staff; never a note the sign already agrees with; never a place halved
+  off the box.
+- DRY RUN, once per note, 0 pitches changed, 0 invented (wrong made visible / right turned blue): INK READS KIND AND PLACE --
+  Litolff 7 (7 with his answer among the two) / 1, Brahms 1 (1) / 0, Novello 1 real flat. Visible: Oboes 21, Clarinet 101 B4,
+  Viola 298 F#4, Violin 218 C#4, Oboe 231 A4, Bassoon 263 B3, Brahms Bassoon 64 C#3 (as listed by the probe; seven named).
+  ALL would come out RIGHT if the sign were simply tied to that note with its ink kind. The 1 cost: Clarinets 18 A3 (the
+  column's sharp misread as a flat) -- so written PLAIN it would be one right note made wrong; written BLUE (his ruling) it is
+  one right note blue. FALLBACK (ink cannot tell, heads within its height), apart: Litolff 5 (4) / 3 -- two of the 3 are
+  eighth rests (Clarinets 22, Violin 248) -- NOT USABLE. NOT CAUGHT of round 1's 15: Clarinets 18 C#4, Clarinet 302 C#5,
+  Bassoon 211 Gb4.
+- INK OR BOX: sign or not, kind, the sign's place, the head's place, the staff lines locally -- ink; sideways reach to the
+  head -- the head's box left edge; which staff -- the record's cell.
+- VERDICT (the probe's: NOT YET; the manager's reading): the INK ARM meets the three lines -- one situation counted both ways
+  on both publishers (8 lost | 718 tied signs read at their record's kind), the rule in a musician's words under his
+  2026-12-22 "accidentals should go with notes" and 2026-12-24 "Yes, blue", a dry run reading 8, changing 0 right when written
+  BLUE at a cost of 1 right note blue, inventing 0. SIZE 8 first losses (plus what hangs on them), and it closes the filing
+  gap. Put to Sean as a small lane (GATHER files the refused sign's family reading and ink box; ADJUDICATE ties it). The fused
+  columns go back to the ledger under "a stacked column cannot be cut by its ink".
+- NOT VERIFIED: the probe's line erase and search window are its own, not the pipeline's (no `LocalStaff`); "level" = within
+  half a line or space, its own cut; the truth joins are by bar and written pitch; the carried truth; Novello p8 rendered
+  from the PDF; page looks beyond the one sheet are the probe's.
