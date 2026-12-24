@@ -2869,3 +2869,31 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   pass ABSTAINING (59 times on nine pages): each abstain reason is its own ink situation for the ledger recount
   (`end_far_beyond_head` 19 the largest). 2.633's one failing row is one of a family of ten already hidden on main.
 
+## 2.628, round 2 (2026-12-23, 19:00-21:00; Sonnet lane; `origin/lane-2.628-r2` 2edede9ec, main merged; switch `OMR_FILLED_KEY_ONLY_KEY_BLUE`, an allow-list, OFF; STAGED EXPORT (`guess_of`, the key's flag) + `lilypond.py` + the scorer `bar_truth.py`; each record adjudicated once and exported unset and ON; the manager scored the lane's saved compare files for all nine pages with the old and the new scorer -- they agree): CLEAN -- WHERE THE PART'S KEY WAS FILLED IN AND NOT READ, THE KEY CARRIES THE BLUE AND THE PLAINLY READ NOTES UNDER IT GO BLACK: 56 notes on his pages (53 right, 3 wrong and inside red bars), no pitch changes, nothing right goes wrong. TO LAND
+- CAUSE (the lane's): `export.guess_of` walks a note's basis and returns the first `infer:` decider, so a key INFER filled in for
+  the part (`infer:fill_part_key`) painted every note under it blue -- while the filled key itself was flagged by nothing (no
+  blue key, no word). LESSON: round 1's again -- list every writer of a guess before ruling on it.
+- EVERY WRITER OF A GUESSED KEY (STAGED): INFER `fill_part_key` (`key_from_document_majority`, `key_from_other_systems` -- his
+  ruling; `key_kept_own_printed`, the staff's own earlier printed key kept -- OURS, treated the same); ADJUDICATE
+  `adjudicate_key_signature` (`markers`, `fitted_no_markers`, `key_slots`: neither key nor notes blue today, not covered by his
+  ruling, NOT TOUCHED -- `fitted_no_markers` is 13-14 staves in each Litolff record: a ledger candidate); ADJUDICATE
+  `adjudicate_key_change` (2.380: already a blue "key" word / a red "key?"); EVALUATE `respell_accidental` only applies the key.
+- THE RULE (OURS, under his "Yes, just the key in blue"): where the part's key was filled in and not read, the key signature
+  carries the blue (the key element coloured on the line's first bar, a blue "key" word over the first bar of every line the
+  filled key governs; LilyPond the same, text generated, NOT compiled); a note whose place was read plainly, with no doubt of
+  its own, is written black. NEVER a note with a doubt of its own (only the reason "the key was filled" is lifted); never the
+  key written plain.
+- HIS PAGES, ON against unset (unset byte-identical to today's main on all four records): notes blue -> black p3 23 (20 right,
+  3 wrong), p9 6 right, p7 2 right, Brahms p1 25 right; not judged 0. NO pitch changes; right -> wrong 0, right -> gone 0 on
+  every kind. The three wrong ones (p3 Violin 109: Bb4 for his Bb5, and an extra Bb5; Violin 112: a tie not written) sit in
+  bars the file marks red (not hidden); causes not traced. Blue marks 358 -> 337, 431 -> 423, 241 -> 241, Brahms 284 -> 262.
+  Whole-movement dry run on last night's files: Litolff 58 filled-key notes, 48 turn black; Brahms 67, 65.
+- THE SCORER (Job B, `bar_truth.py`): a blue "clef" or "key" word is a guess flag, not a mark -- no longer counted right, wrong
+  or extra; counted as "guess flags: N". Before: 11 such rows on his pages (p2 3, p3 2, p7 2, p9 1, Brahms p1 3) and round 1's
+  two "extra clef" rows; after: 0; every other line of every page unchanged.
+- TESTS: controls on real rows from full-size p7 (four of ten fail with the rule removed; the three scorer tests fail with the
+  flag-word rule removed); round 1's clef controls pass in all four switch combinations; the whole fast tier ONCE, ON, on the
+  pre-merge head: 14,597 passed / 0 failed (not re-run after the merge: the landing's run is the second). Check 244.
+- NOT VERIFIED: LilyPond compiled; a line where the filled key is unchanged from the line before (the word is the only flag);
+  Litolff pp 4, 10, 15 (dry run only); page-facts says a filled key is flagged "with its candidates" -- the word only is written.
+
