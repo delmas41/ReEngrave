@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-23 -- ROADMAP 2.625 LANDED (lane-2.625-r2, 75d1269e3; branch land-2.625): two half notes a second apart on one stem sound together, default ON
+
+`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER` is ON (deny-list: 0, empty, false, no or off disables). Two half notes a second apart on one stem (the higher right of the stem) sound together: one chord, one value, both heads written; a tie or slur binds to the head whose ink it meets; a head of the second boxed again outside its unit is known by its ink. On Sean's pages (full-size Litolff pp 1, 2, 9) 50 items move to right, 0 right go wrong, 0 hidden; red bars 31 -> 24 and 23 -> 22.
+
 ## 2026-12-23 -- ROADMAP 2.628 round 1 LANDED (lane-2.628, c5185690c; branch land-2.628): under a filled clef only the clef is blue, default ON
 
 - STAGED EXPORT (`export.guess_of`, `export.clef_unseen`, flag `OMR_FILLED_CLEF_ONLY_CLEF_BLUE`, deny-list: 0, empty, false, no or off disables): under a clef filled in from the other systems or the instrument's convention only the clef is flagged (the blue "clef" word, 2.481's mechanism), and a note whose place was read plainly keeps a plain pitch. 214 notes of the Litolff movement turn plain, no pitch changes, Brahms unmoved. Never a note after an unread clef-like mark; never a note with a doubt of its own. Sean 12-22 "Just the clef in blue"; 12-14 "Land anything that is finished and meets our general criteria". Round 2 (the filled key) still queued.

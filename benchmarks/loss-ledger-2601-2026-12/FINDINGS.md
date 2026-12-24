@@ -2558,3 +2558,147 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   stem), and a third is line-to-line or space-to-space -- so the covered head's line FOLLOWS from the other head's; no stub is
   needed.
 
+## Probe BV, round 2 (2026-12-23 evening; the same Opus agent, read-only, eighty minutes; Sean: "Send them all back"; STAGED; dry runs on the REAL path -- the saved gathered records re-adjudicated and re-exported with the rule patched in at call time, scored with the bar-truth scorers; the unpatched arm reproduced the 12-22 runs exactly on two Litolff records; the probe's counts, nothing checked by the manager; `probe-BV/r2/`, `j3.py`, `j3_rows.json`): "A BEAM ON THE STEM KEEPS THE HEAD BLACK" READS ALL 8 TARGETS AND CHANGES NO RIGHT LENGTH -- BUT ONE EXTRA NOTE APPEARS (Bassoon 278) AND ONE NEW WRONG PITCH IN BLUE (Violin 95): NOT YET, UNTIL THOSE TWO ARE EXPLAINED. THE OTHER TWO JOBS ARE NOT LANES
+- CAUSE / LESSON (the probe's): jobs 1 and 2 share a root. `adjudicate_duration` reads the head's fill BEFORE the beams; once a
+  black head reads hollow, rule 2.43 ("open heads are never beamed except tremolo") sets its beam count to ZERO, so the beam
+  joined to its stem -- a witness from a different mark -- is thrown away; then the stem-value vote (`stem_value.py`) makes the
+  whole stem a half if any head on it is a decided hollow, and `share_stem_value` writes that onto every stem-mate. The string
+  exception (2.447, `_string_note_keeps_its_length`) keeps a head's own length only when its beams and flags equal the stem's,
+  so it fired in no case we have. A RULE THAT SILENCES ANOTHER WITNESS (by zeroing its count) TURNS ONE WRONG READING INTO THE
+  STEM'S ANSWER; the order of reads inside ADJUDICATE decides what survives.
+- JOB 2, a beam on the stem keeps the head black (acted on 13 Litolff heads, 1 Brahms): the 8 targets come right (Violin 95
+  Bb4/Bb5, Violin 243, Bassoon 248 G2/G3, Bassoon 278 F4/Ab4, Violin 281 -- the 5 lost and 3 stem-mates); also 11 values written
+  right where nothing was, 12 extra notes gone, red bars down 2, 2, 3, 0; Bassoon 102 and Clarinet 149 stay halves; 0 values right
+  -> wrong. FAILS ON TWO ROWS: Bassoon 278 an extra Ab4 written at beat 2 (the bar adds to 2.5 against 2: the one right -> wrong,
+  p9); Violin 95 beat 1 Bb5 written Ab5 in blue (the one unwritten -> wrong, p3). TREMOLO GUARD: 107 heads on cells where his
+  truth has a slash -- none had beam ink at the stem, so the guard (the stem's Q.STEM_SLASH row) skipped nothing and has NOT been
+  shown able to fail. THREE LINES: the situation 8 lost | 7 right on Litolff, 0 | 0 Brahms; the rule (ours; the convention is
+  2.43's own, read the other way): a head whose stem carries a beam is black unless a tremolo stroke crosses the stem; dry run
+  reads 8, changes 0 right lengths, INVENTS 1. NOT YET.
+- JOB 1, `share_stem_value` does not overwrite a stem-mate decided from its own marks: strings only -- fires on 5 + 1 stems, moves
+  one bar (Violin 95: two wrong halves gone, two notes newly right in blue, one new wrong pitch in blue); every staff -- loses 14
+  right pitches and 3 right ties (decided heads in conflict leave the file). NOT A LANE.
+- JOB 3, flags both ways (unbeamed notes he marks an eighth or shorter): flag boxed and right 132 | 313; right from ink with no
+  box 13 | 4; left open 2 | 3; too many hooks 0 | 1; never boxed 9 | 17 (almost all beamed notes or stem-mates, not flag cases).
+  2.615's reader stays silent on the opens through its own conditions ("beams clear of the head"; flags disputing the old tip
+  reader); with the gate lifted it reads 4 of 5 and invents 0 on 1,221 quarter-or-longer heads. Reach 2 notes a publisher; the
+  hook count untested. NOT A LANE.
+- THE PROBE'S QUESTIONS: (1) a hollow head and a beamed head on one stem on a string staff -- which is the note? (2) is a beamed
+  stem with a hollow-looking head ever a half without a stroke on it? MANAGER: (2) is rule 2.43's own convention (open heads are
+  never beamed except tremolo) and is not put to Sean again.
+- NOT VERIFIED: the Brahms head acted on; three Brahms rows did not reproduce as lost; job 3's blue count fell 470 -> 431 and
+  247 -> 241 with no duration verdict changed (the drop is in INFER's clef gap-fill; cause unknown); f078 and Brahms baselines
+  not compared with saved runs.
+
+## The four probes' second rounds side by side (2026-12-23 evening; manager; OURS)
+- WHAT BECAME A LANE: one -- the neighbouring staff's cut-off piece (BW; ROADMAP 2.633, 18 Brahms rows, wiring only).
+- ONE STEP SHORT: "a beam on the stem keeps the head black" (BV job 2): 8 lost notes and about 20 more items, invents 1.
+- NOT LANES: cutting stacked signs apart (BU: 14 right notes broken); `share_stem_value` (BV); flags (BV: reach 2); the twin and
+  box rules for dynamics (BX).
+- MARKING THE DOUBT, sized by two probes: dynamics 21 hidden wrong marked for 40 right turned blue; accidentals 13 for 15.
+  About 34, not the 100 the first rounds suggested. The largest hidden groups carry NO doubt on record (an `sf` whose s was
+  never boxed; a tall box that files nothing is the one exception, 8 for 4).
+- LIKENESS A -- ONE READING SILENCES ANOTHER BEFORE BOTH ARE WEIGHED: a head read hollow zeroes its stem's beam (BV); a spelled
+  word is DECIDED with no candidates though its letters were doubted (BX); a refusal that is not this bar's counts as this bar's
+  unwritten note and stops the placement (BW); a too-tall sign box files nothing, so its note is never asked (BU). In each the
+  second witness exists in the record and is dropped by the ORDER of two steps, not by a missing reader.
+- LIKENESS B -- A MARK'S OWN THIN STROKES GO WITH THE STAFF LINES: the bars that join a sharp's or natural's uprights are cut
+  when the staff lines are lifted (BU); `pp` on the staff lines is written `p` (BX); a flat tie on a staff line is refused as a
+  line (BU round 1); a ledger line's stubs at a head (2.631). Not yet counted as one cause across marks: a candidate for the
+  recount.
+- LIKENESS C -- TOO FEW BOXES LEAVES NO TRACE: the `sf` with no s, a head merged into its chord's blob, a staccato never boxed,
+  a sign fused with its neighbour. Only a look at the ink beside a read mark finds these; no flag in the record can.
+
+## Probe BV, round 3 (2026-12-23, 19:15-19:20; the same agent, read-only, three minutes; the two failing rows of "a beam on the stem keeps the head black" traced; the probe's readings, not checked): BOTH FAILING ROWS ARE HEADS ALREADY WRITTEN WRONG THAT MOVED -- THE RULE INVENTS NO HEAD; TWO OLDER FAULTS STAND BEHIND THEM, AND THE TREMOLO GUARD STILL HAS NO CASE THAT CAN MAKE IT FAIL
+- Bassoon 278 (p9; the print: an eighth rest, then three beamed eighth chords F4 + Ab4 on one stem). Unpatched we write Ab4 a
+  quarter, a half, an eighth ending at beat 3.5 (past the bar's end, scored wrong there) and F4 in another voice from beat 0.
+  Patched the half-read Ab4 and its F4 become eighths (right) and the third Ab4 -- THE SAME HEAD -- moves from beat 3.5 to beat
+  2, where the scorer pairs it as right -> wrong. Behind it: (i) the first Ab4 reads its own eighth (DECIDED, beam read) and
+  EVALUATE `share_stem_value` overwrites it with the stem's quarter, its F4 mate left open (`beams_ambiguous`, `several_stems`)
+  -- job 1's fault; (ii) the heads sharing one stem are exported in two voices, the bar's rest only in voice 1, so F4 lands at
+  beat 0. No live lane owns either (2.625 is seconds; this is a third).
+- Violin 95 (p3; his bar: Bb4 + Bb5 together, then C6, Bb5, Ab5, eighths). The beat-1 Bb5 head is written in NEITHER arm: at
+  GATHER its ink is taken by an accidental (`claimed_by:accidental`). Patched, the Ab5 (right for its own head) moves up to beat
+  1 and is paired with his Bb5; the bar is blue (counts 1.5 of 2). An older claim-order fault; no live lane owns it.
+- THE TREMOLO GUARD: 62 stems on the saved pages carry a tremolo stroke row; every hollow head on them shows no beam ink, so
+  the rule never reached its check. No stem with both a stroke and beam ink, no two-note tremolo (hollow heads joined by
+  beam-like bars) in the saved pages. A real case is still owed (rule 7).
+- THE THREE LINES, restated: the situation -- a head read hollow whose own stem carries joined beam ink: Litolff 8 lost | 7
+  right, Brahms 0 | 0; the rule (ours; rule 2.43's convention read the other way): a head whose stem carries a beam is black;
+  NEVER where a tremolo stroke crosses the stem, NEVER a two-note tremolo between two stems (both untested); dry run reads 8,
+  changes 0 right lengths, invents 0 heads -- and the bar-truth gate still shows one right -> wrong (p9) and one unwritten ->
+  wrong in blue (p3), both from the two older faults above.
+
+## 2.633, round 1 (2026-12-23 evening; Sonnet lane, ninety minutes, then a read-only trace; `origin/lane-2.633` 802f83ef5; switch `OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS`, an allow-list, OFF; STAGED EXPORT wiring only (`_place_items_in_time`); each record adjudicated once and exported unset and ON on the lane's head; the manager read the lane's saved score files for all nine pages -- they agree): BUILT; BRAHMS CLARINET 10 AND HORN 68 COME RIGHT, LITOLFF'S JUDGED BARS UNMOVED; ONE ROW STOPS IT -- A WRONG SLUR IN CLARINET 10 LOSES ITS RED-BAR COVER. THAT SLUR IS ONE PRINTED ARC WRITTEN TWICE (an older fault). ROUND 2 FIXES IT AT THE CAUSE
+- CAUSE (the lane's, verified in the code by it): a neighbouring staff's tip or rest at the edge of a bar's strip is rightly
+  refused as cut off; EXPORT's `_place_items_in_time` counted that refusal as "a note of this bar not written" and would not
+  place the two players in time. LESSON: EXPORT trusted "a refusal exists" and never asked why it was refused.
+- HIS RULING: DECISIONS 2026-09-22 (the six `clipped_fragment` boxes "are the tips of notes belonging to the NEIGHBOURING staff,
+  each of which is fully boxed in its own staff's cell") covers HEADS; the rest form (`rest_clipped_by_crop`) is OURS, not
+  confirmed. "CUT OFF" IS DECIDED BY THE BOX today (the glyph box's edge within 1 px of the cell's crop edge;
+  `notehead_precision._clipped_fragment`, `family_precision._rest_clipped_by_crop_refusal`) -- a weakness carried to the ledger;
+  the lane connected the decision, it did not rebuild the reader.
+- THE RULE: a mark cut off at the strip's edge is another bar's mark and does not stop the two players being placed in time;
+  NEVER a refused piece of the bar's own ink (a cut head inside the strip, an open value, a rest taken for a flag). Only the two
+  fates `not_a_notehead:clipped_fragment` and `not_a_rest:rest_clipped_by_crop` are skipped, and counted
+  (`two_voice_bars_placed_past_a_cut_off_piece`, `two_voice_cut_off_pieces_not_counted`). Ten tests on seven real saved bars;
+  with the fate list emptied Horn 68 and Clarinet 10 are refused again.
+- WHAT MOVED, ON against unset (unset byte-identical to main on all four records): Brahms p1 Clarinet 10 -- pitch wrong -> right
+  2, unwritten -> right 1; value 1 + 1; rest unwritten -> right 1; extras gone 2; ties unwritten -> right 2. Brahms p4 Horn 68 --
+  pitch 2 + 1, value 1, rests 2 + 1, staccatos 2 + 1, extras gone 2. Litolff pp 1, 2, 3, 5, 7, 8, 9: nothing on his judged bars.
+  Red bars Brahms 16 -> 14; Litolff unchanged; blue 358 -> 355 on one record (p3 bar 78, unjudged: an "unread" word gone, three
+  notes blue -> plain; the scrap was the staff below's cut-off head, crop checked by the lane). Bars placed past a cut-off
+  piece: Brahms 22, Litolff 16 + 13 + 6; only Clarinet 10 and Horn 68 change a note's beat. In 20 unjudged Litolff bars a one-line
+  chord becomes two placed voices with the same pitches and beats; three dynamics there take another note as host. Judged scores
+  identical off and on, all four records.
+- THE ONE ROW (Brahms p1 Clarinet 10, "slur right -> wrong, HIDDEN"), TRACED: the lower player's long curve under the two G4s of
+  bar 10 into bar 11's G4 is printed as two ties. The record reads its ink TWICE: page-arc runs 120 and 121 write the two ties
+  (right, his truth) and the arc-kind verdict on the same boxes writes a SLUR from the first G4 to bar 11's G4. Both arms write
+  the same ties and the same slur on the same notes; only the beat label differs (3.5 inside the red bar unset, 0.5 with the
+  switch on), so the scorer shows one wrong slur as a gone / appeared pair. The dedup at `export.py` about line 5465 drops a slur
+  joining exactly the same two notes as another reading; a slur spanning a three-note tie chain survives. AN OLDER FAULT: ONE
+  ARC'S INK WRITTEN TWICE (the north star: all ink is accounted for one time). `crop_br_p1_clarinet_10_11.png` in `l2633/`.
+- TESTS: the whole fast tier ONCE, ON: 14,586 passed / 1 failed (the two new counters needed their AWAITING_NIGHT entry; added;
+  81 related tests re-run, the whole tier not). The symbol's set unset 760 passed / 1 failed (`test_staged_meaning`, fails on a
+  clean main too). Check 244.
+- LEFT: Brahms Oboe 9 (two flag boxes on one stem); Flute 9 (next refusal: a value not read); Litolff Clarinet 163 not found in
+  these records. NOT VERIFIED: that every skipped piece lies well beyond its own staff; the per-arc count over all 57 bars.
+
+## 2.631, round 3 (2026-12-23 evening; a fresh Opus lane, 45 minutes; `origin/lane-2.631-r3` f9a8a49c8; nothing under `tools/` changed; the finder outside the pipeline, `l2631/r3/`; sheets `out/print/2631-r3/`; the lane's counts and its own look at the sheets): NOT PROVEN -- PLACING IS NOW ALMOST ALL COUNTING, AND THE WALL IS THE FIRST STEP: HOW MANY HEADS ARE IN A LUMP OF INK. HOLES AND NARROWINGS COUNT HEADS RIGHT ONLY 72-86% OF THE TIME; ABOUT 30 OF THE 36 DISAGREEMENTS ARE A WRONG HEAD COUNT
+- CAUSE (the lane's): on Litolff two black heads a third apart often merge with NO narrowing between them (read as one head
+  touching a line at each end); two hollow heads a third apart meeting at a line have their white centres lined up along the
+  slant, exactly like one hollow head with a line cut through its centre. PROCESS LESSON (the lane's): the head count against
+  his number of notes should have been the gate BEFORE any placing; a count that agrees 72-86% cannot carry a rule that needs
+  zero wrong. MANAGER'S OWN MISS: the round-3 brief asked for a head count by holes and waists and did not name the work already
+  done on exactly this -- Probe AY's seven rounds ("one head or several, read from the ink": ask each line and space along a
+  stem whether a head like the page's own sits there; a yes can be trusted, a no cannot), Probe BA (hollow heads are wider than
+  black ones), and lane 2.614, LANDED 12-22, which reads the hollow heads along a stem at GATHER
+  (`Q.HALF_NOTE_HEADS_ALONG_STEM`). Round 4 starts from those.
+- THE GATE after each step (agree / disagree / cannot tell; Litolff of 1,213, Brahms of 428): round 2 960 / 32 / 221 and 399 /
+  3 / 26; heads counted by holes and narrowings 816 / 139 / 258; + the third rule and "a line at the head's staff-side end not
+  read is cannot tell" 775 / 108 / 330 and 349 / 7 / 72; + a stub on one free side 778 / 111 / 324; + a line through a hollow
+  head crosses its hole 770 / 112 / 331; + a place only from a line through or touching 748 / 53 / 412; + another head between
+  the staff and ours is cannot tell 705 / 39 / 469 and 297 / 7 / 124; + touching means no paper between, a slanted hole's halves
+  joined: 721 / 29 / 463 and 297 / 7 / 124.
+- THE HEAD COUNT against his notes at the stem: hollow, by holes -- Litolff 232 of 323 (two heads read as one hole 45; no closed
+  hole 41); black, by narrowings -- Litolff 763 of 890 (74 two-head lumps read as one, 47 single heads read as two), Brahms 347
+  of 421 (51 read as one). The narrowing's depth does not separate one head from two on his heads (single heads reach 0.71
+  line-thicknesses at the 90th percentile; the median two-head lump is 0.71).
+- THE THIRD RULE (Sean 12-23) placed 53 Litolff heads (49 agree, 4 disagree) and 24 Brahms (22, 2).
+- THE 36 DISAGREEMENTS: two black heads merged, counted as one 11 + 3; one black head given a narrowing too many 2 + 2 (a ledger
+  line's ragged edge); two hollow heads read as one hole 6, a three-head stack read as two 1; count right but lines off 9 + 2 (a
+  ledger running on into the neighbouring heads of a beamed run read as touching 3; a line lost inside a chord mate 1; a line
+  too many above a hollow D6 2; unexplained 3 + 2).
+- CANNOT TELL (463 | 124): two readings disagree 155 | 64; another head between the staff and ours 98 | 54; a line at the head's
+  staff-side end not read 97 | 3 (reading it as a line would be right on 64 and wrong on 33); the head meets no line 53 | 1; no
+  closed hole 38 | 2.
+- NUMBERS STILL DECIDING: sizes from the page's own ink (line thickness, head width) -- allowed; CUTS with no clean boundary on
+  his heads: a narrowing deeper than one line thickness; half-holes joined within a line's thickness; "through" a black head =
+  nearer its middle than its edge; inherited: smallest hole 3% of a head's area, smallest stub 0.10 head width, staff slide 0.6
+  of a space. Gone: the head count from height; the thickness and tolerance tests for through / touching.
+- NOT A RESULT (the gate failed): lost Litolff heads one place off (47) -- speaks on 15: 8 at his place, 4 at ours, 3 elsewhere.
+  His seven 12-15 far heads: silent on all it could see. Novello pp 4-5 (no truth): speaks on 54 of 68, 50 at our written place.
+- THE LANE'S QUESTION (not put to Sean: page-facts already holds his 12-14 words on the hollow third on one stem, and 2.614 reads
+  it): is the height of the pair -- two notes tall against one -- the way to tell two hollow heads a third apart from one head
+  with a line through it?
+

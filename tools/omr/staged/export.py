@@ -2027,6 +2027,14 @@ def _stem_facts_of(rec: Record, sub: str) -> Dict[str, Any]:
         elif h and h.get("outcome") == "narrowed":
             touched = tuple(sorted(str(c.get("value")) for c in (h.get("candidates") or ()) if isinstance(c, dict) and c.get("value")))
         out[STEMS_TOUCHED] = touched
+    from . import second_on_one_stem as _S1
+    if _S1.enabled():
+        # ROADMAP 2.625: the one-stem second this head is a head of, read along the stem's ink (`Q.HALF_NOTE_HEAD_PLACE`), and whether it is
+        # the LOWER head (by the walk's steps, never the box): read by `_group_chords`, `_wind_columns` and `_wind_lower_events` only
+        sec = _ink_seconds_of(rec).get(sub)
+        if sec is not None:
+            out[_S1.INK_SECOND] = sec[0]
+            out[INK_SECOND_LOWER] = sec[1]
     # ROADMAP 2.306 / 2.78 (`OMR_STRING_STOPS_OWN_VALUE`): ADJUDICATE found this head on a STRING staff's stem whose heads each READ their own
     # length; "read" or "dot_not_seen" (written GUESSED), read by `_chords_whose_value_would_be_voted` and `_order_string_stops`
     sv = rec.verdict(Q.STEM_VALUE, sub)
@@ -3204,9 +3212,33 @@ def _wind_columns(events: Sequence[Dict[str, Any]]) -> List[List[Dict[str, Any]]
     for e in chords:
         if cols and float(e["x_position"]) - float(cols[-1][0]["x_position"]) <= tol:
             cols[-1].append(e)
+        elif cols and _same_ink_second(e, cols[-1]):
+            # ROADMAP 2.625 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, built OFF): the other head of a second found along ONE stem's ink on
+            # opposite sides of it stands at its mate's onset whatever its box's centre -- on a wind or brass staff two voices at one onset
+            # (Sean 2026-12-14: "whenever there are multiple notes, it has to be a different voice")
+            cols[-1].append(e)
         else:
             cols.append([e])
     return cols
+
+
+def _column_top(col: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """The upper event of a wind column: by the walk's steps (ink) where the column is the two heads of one one-stem second (ROADMAP 2.625),
+    else by the boxes' height as before."""
+    if len(col) == 2:
+        a, b = col
+        uid = _ink_second_id(a)
+        la, lb = a["noteheads"][0].get(INK_SECOND_LOWER), b["noteheads"][0].get(INK_SECOND_LOWER)
+        if uid is not None and uid == _ink_second_id(b) and la != lb:
+            return b if la else a
+    return min(col, key=lambda e: _head_y(e["noteheads"][0]))
+
+
+def _same_ink_second(e: Dict[str, Any], col: Sequence[Dict[str, Any]]) -> bool:
+    """ROADMAP 2.625: `e` is one head of a one-stem second whose other head stands alone in `col` (the unit id on both, by the ink). None
+    with the switch off (no head carries the id)."""
+    uid = _ink_second_id(e)
+    return uid is not None and len(col) == 1 and _ink_second_id(col[0]) == uid
 
 
 def _tag_wind_voice_cells(runs: Dict[str, "StaffRun"], rec: Optional[Record], stats: Dict[str, int]) -> None:
@@ -3309,7 +3341,12 @@ def _wind_lower_events(events: Sequence[Dict[str, Any]],
             found = True
             a, b = col
             in_cols += [a, b]
-            lower.append(a if _head_y(a["noteheads"][0]) > _head_y(b["noteheads"][0]) else b)
+            uid = _ink_second_id(a)
+            if uid is not None and uid == _ink_second_id(b) and a["noteheads"][0].get(INK_SECOND_LOWER) != b["noteheads"][0].get(INK_SECOND_LOWER):
+                # ROADMAP 2.625: which head of a one-stem second is the lower is the walk's step (ink), never the box's height
+                lower.append(a if a["noteheads"][0].get(INK_SECOND_LOWER) else b)
+            else:
+                lower.append(a if _head_y(a["noteheads"][0]) > _head_y(b["noteheads"][0]) else b)
     if players is not None:
         for e in events:
             if e.get("kind") != "chord" or not e.get("noteheads") or any(e is x for x in in_cols):
@@ -3500,7 +3537,7 @@ def _decide_wind_voice_bars(rec: Record, runs: Dict[str, "StaffRun"], stats: Dic
                 low = set()
                 for col in _wind_columns(_group_chords(cell.detections)):
                     if len(col) >= 2:
-                        top = min(col, key=lambda e: _head_y(e["noteheads"][0]))
+                        top = _column_top(col)
                         low |= {id(h) for e in col if e is not top for h in e["noteheads"]}
                 _pl = _recorded_players(rec, run, idx)          # ROADMAP 2.572: a lone note in the line of its player (flag OFF: None)
                 if _pl:
@@ -7670,6 +7707,98 @@ def _found_head_joins_its_stem_mate(events: List[Dict[str, Any]]) -> List[Dict[s
     return [e for k, e in enumerate(events) if k not in gone]
 
 
+#: ROADMAP 2.625: on a written head of a one-stem second (`_stem_facts_of`), True where it is the lower head by the walk's steps.
+INK_SECOND_LOWER = "ink_second_on_one_stem_lower"
+#: ROADMAP 2.625: the event key of a chord made out of the two heads of a one-stem second (for counting).
+INK_SECOND_JOINED = "ink_second_joined_at_one_stem"
+_INK_SECONDS: Dict[int, Tuple[Any, Dict[str, Tuple[str, bool]]]] = {}
+
+
+def _ink_seconds_of(rec: "Record") -> Dict[str, Tuple[str, bool]]:
+    """ROADMAP 2.625: head box -> (the one-stem second's unit id, is it the lower head), for every box ADJUDICATE decided in such a unit
+    (`Q.HALF_NOTE_HEAD_PLACE` detail `second_on_one_stem`, read and seen again alike, or held back only by an unbound accidental:
+    `second_on_one_stem.unit_of`). Empty with the switch off (no such detail)."""
+    hit = _INK_SECONDS.get(id(rec))
+    if hit is not None and hit[0] is rec:
+        return hit[1]
+    out: Dict[str, Tuple[str, bool]] = {}
+    from . import second_on_one_stem as _S1
+    for v in rec.verdicts_of(Q.HALF_NOTE_HEAD_PLACE):
+        if rec.verdict(Q.HALF_NOTE_HEAD_PLACE, v["subject"]) is not v:
+            continue
+        u = _S1.unit_of(v.get("outcome"), v.get("reason"), v.get("detail"))
+        if u is not None:
+            out[str(v["subject"])] = u
+    _INK_SECONDS.clear()
+    _INK_SECONDS[id(rec)] = (rec, out)
+    return out
+
+
+def _written_second_head_holds(rec: "Record", fates: Dict[str, str], sub: str, box: Sequence[float]) -> bool:
+    """ROADMAP 2.625 r2 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, built OFF; 2.333's never "a second box on a head that IS written", by INK):
+    `box` (a refused head box of `sub`'s own bar) holds the centre of exactly one head of a one-stem second as the walk read it along the
+    stem's ink (`second_on_one_stem.boxes_on_its_heads`), and that head's own box is WRITTEN. False with the switch off (no unit)."""
+    from . import second_on_one_stem as _S1
+    if not _S1.enabled() or not hasattr(rec, "verdicts_of"):
+        return False                    # the switch off, or a record that carries no verdicts (no unit was decided)
+    seconds = _ink_seconds_of(rec)
+    if not seconds:
+        return False
+    bar = str(sub).split("/")[1:5]
+    for m in seconds:
+        if fates.get(m) not in ("written", "written_relocated") or str(m).split("/")[1:5] != bar:
+            continue
+        v = rec.verdict(Q.HALF_NOTE_HEAD_PLACE, m)
+        if v is None or v.get("value") is None:
+            continue
+        got = _S1.boxes_on_its_heads((v.get("detail") or {}).get("second_heads_ink"), {sub: tuple(box)})
+        if sub in got and int(got[sub]) == int(v["value"]):
+            return True
+    return False
+
+
+def _ink_second_id(e: Dict[str, Any]) -> Optional[str]:
+    """ROADMAP 2.625: the one-stem second unit every head of this chord event belongs to, else None (none, or two units)."""
+    from . import second_on_one_stem as _S1
+    ids = {h.get(_S1.INK_SECOND) for h in (e.get("noteheads") or ()) if isinstance(h, dict)}
+    return ids.pop() if len(ids) == 1 and None not in ids else None
+
+
+def _join_ink_seconds(events: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """ROADMAP 2.625 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, built OFF), a STRING (or any not-wind) bar. THE RULE (Sean 2026-10-26: *"stem
+    shares seconds which put note heads on both sides of the stem"*; OURS as a musician says it): the two heads of a second found along ONE
+    stem's ink on opposite sides of it, the higher on the right, are one chord at that stem -- whatever their boxes' centres. Joined from
+    the INK unit ADJUDICATE decided (`INK_SECOND` on each head), built by `group_chords_in_measure` itself from exactly those heads.
+    NEVER a chord holding a head outside the unit; never where the heads' written values differ (no vote: left as two, counted); never a
+    single head (nothing to join). Order kept."""
+    from . import second_on_one_stem as _S1
+    by: Dict[str, List[int]] = {}
+    for i, e in enumerate(events):
+        if e.get("kind") == "chord":
+            uid = _ink_second_id(e)
+            if uid is not None:
+                by.setdefault(uid, []).append(i)
+    if not any(len(v) >= 2 for v in by.values()):
+        return events
+    out = list(events)
+    gone: Set[int] = set()
+    for uid, idx in by.items():
+        if len(idx) < 2:
+            continue
+        heads = [h for i in idx for h in out[i]["noteheads"]]
+        if len({(h.get("duration_beats"), h.get("duration_type"), h.get("dots")) for h in heads}) != 1:
+            for i in idx:
+                out[i]["ink_second_values_differ"] = True
+            continue
+        merged = group_chords_in_measure(heads, chord_x_tolerance=1e9)
+        if len(merged) != 1:
+            continue
+        merged[0][INK_SECOND_JOINED] = True
+        out[idx[0]] = merged[0]
+        gone |= set(idx[1:])
+    return [e for k, e in enumerate(out) if k not in gone]
+
+
 def _group_chords(detections: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     """`voicing.group_chords_in_measure` on a bar's detections; with `OMR_ONE_CHORD_ONE_EVENT` (ROADMAP 2.300, default ON) the
     two heads of a second on one stem are one chord. ONE place, so `_events`, the 2.89 value refusal and the 2.90 divisi
@@ -7680,6 +7809,9 @@ def _group_chords(detections: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         # tolerance joins nothing, so heads at one beat are never one chord (`_wind_column_streams` parts them)
         return group_chords_in_measure(detections, chord_x_tolerance=-1.0, merge_seconds_on_one_stem=False, keep_stems_apart=False)
     events = group_chords_in_measure(detections, merge_seconds_on_one_stem=one_chord.enabled(), keep_stems_apart=one_chord.stems_apart_enabled())
+    from . import second_on_one_stem as _S1
+    if _S1.enabled():
+        events = _join_ink_seconds(events)           # ROADMAP 2.625: by the stem's ink, before the box-geometry joins
     if second_touching_one_stem_one_beat_enabled():
         events = _join_seconds_touching_one_stem(events)
     if any(d.get(FOUND_STEM_MATE) for d in detections):
@@ -11271,6 +11403,11 @@ def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str,
         pg, b = page_box[sub]
         if any(boxes_overlap(b, w)[0] for w in written[pg]):
             out["a_written_note_on_its_ink"] += 1
+            continue
+        if _written_second_head_holds(rec, fates, sub, b):
+            # ROADMAP 2.625 r2: the box holds the ink of a one-stem second's head that IS written (full-size p9 Horn 294: the D5 boxed
+            # once half and twice whole, the high whole box refused for its value; no box overlap with the written one)
+            out["a_written_second_head_on_its_ink"] += 1
             continue
         if any(boxes_overlap(b, k)[0] for k in kept[pg]):
             out["second_box_on_a_dropped_head"] += 1
