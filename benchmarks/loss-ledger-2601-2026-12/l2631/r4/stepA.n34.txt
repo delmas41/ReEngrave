@@ -1,0 +1,46 @@
+== fs BOUNDARIES on his right heads (in line-spacings)
+   black lump length past one head: his 1   n= 757 min -0.18 p5 -0.04 med 0.04 p95 0.26 max 0.47
+   black   his 2 in one lump                n=  76 min 0.97 p5 1.02 med 1.13 p95 1.36 max 1.46
+   black   his 3 in one lump                none
+   hollow lump length past one head: his 1  n= 191 min -0.19 p5 -0.03 med 0.07 p95 0.34 max 0.87
+   hollow   his 2 in one lump               n=  96 min 0.90 p5 1.01 med 1.15 p95 1.40 max 1.48
+   hollow   his 3 in one lump               n=   2 min 0.07 p5 0.07 med 0.07 p95 0.07 max 0.07
+   black paper to next oval: his one note   n= 429 min 0.71 p5 1.14 med 2.73 p95 7.99 max 9.21
+   black   his next note a third            n=  30 min 0.03 p5 0.15 med 0.52 p95 0.71 max 0.78
+   black   his next note a fourth           n=  21 min 0.46 p5 0.46 med 0.65 p95 0.85 max 0.85
+   hollow paper to next oval: his one note  n= 161 min 0.23 p5 0.91 med 2.47 p95 6.82 max 7.80
+   hollow   his next note a third           n=   4 min 0.52 p5 0.52 med 0.78 p95 1.01 max 1.01
+   hollow   his next note a fourth          n=  19 min 0.59 p5 0.59 med 0.68 p95 0.95 max 0.98
+== fs STEP A on the right heads' stems (count vs his notes at the stem: thirds and fourths)
+    ('black', 'cannot:a_lump_between_whole_heads') 7
+    ('black', 'cannot:head_width_not_a_head') 1
+    ('black', 'cannot:the_next_oval_neither_near_nor_clear') 47
+    ('black', 'right') 835
+    ('hollow', 'WRONG') 2
+    ('hollow', 'cannot:a_lump_between_whole_heads') 12
+    ('hollow', 'cannot:head_width_not_a_head') 2
+    ('hollow', 'cannot:the_next_oval_neither_near_nor_clear') 38
+    ('hollow', 'right') 269
+    WRONG p5 Flute bar 169        hollow his ['E6', 'C6', 'A5'] ours 1 cores [0.07, 0.07, -0.48]
+    WRONG p5 Flute bar 169        hollow his ['E6', 'C6', 'A5'] ours 1 cores [0.07, 0.07, -0.48]
+    lost heads' stems: {'right': 48, 'cannot': 5}
+== bra BOUNDARIES on his right heads (in line-spacings)
+   black lump length past one head: his 1   n= 331 min -0.09 p5 -0.05 med 0.03 p95 0.17 max 0.32
+   black   his 2 in one lump                n=  71 min 0.92 p5 0.98 med 1.07 p95 1.13 max 1.22
+   black   his 3 in one lump                none
+   hollow lump length past one head: his 1  n=   6 min -0.30 p5 -0.21 med 0.13 p95 0.53 max 0.63
+   hollow   his 2 in one lump               none
+   hollow   his 3 in one lump               none
+   black paper to next oval: his one note   n= 254 min 0.73 p5 1.20 med 2.43 p95 8.04 max 8.76
+   black   his next note a third            none
+   black   his next note a fourth           n=  19 min 0.58 p5 0.68 med 0.73 p95 0.77 max 0.80
+   hollow paper to next oval: his one note  n=   9 min 0.47 p5 0.60 med 1.70 p95 3.62 max 3.80
+   hollow   his next note a third           none
+   hollow   his next note a fourth          n=   1 min 0.54 p5 0.54 med 0.54 p95 0.54 max 0.54
+== bra STEP A on the right heads' stems (count vs his notes at the stem: thirds and fourths)
+    ('black', 'cannot:the_next_oval_neither_near_nor_clear') 20
+    ('black', 'right') 401
+    ('hollow', 'cannot:a_lump_between_whole_heads') 2
+    ('hollow', 'cannot:the_next_oval_neither_near_nor_clear') 3
+    ('hollow', 'right') 2
+    lost heads' stems: {'cannot': 1, 'right': 2}
