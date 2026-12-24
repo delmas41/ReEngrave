@@ -779,6 +779,21 @@ def _arc_follows_guess_index(rec: "Record") -> Dict[str, List[Dict[str, Any]]]:
                         "run": str(r_.get("row")), "ends": list(og.get("sides") or ()),
                         "candidates": [{"value": k, "support": 1.0} for k in og.get("candidates") or ()],
                         "chosen": {"value": r_.get("kind")}})
+    # ROADMAP 2.637 (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`, built OFF; the key is filed only with it on): a WRITTEN run whose ink could not say tie or slur
+    # (`tie_or_slur_by_ink`: no ink end, no plain place, a troubled head the curve disagrees with) is GUESSED -- written, its element and notes blue,
+    # carrying both kinds as candidates, with its own words. Written, not withdrawn: a tie still carries its note's accidental into the next bar
+    for v in rec.verdicts_of(Q.PAGE_ARC_BINDING):
+        if rec.verdict(Q.PAGE_ARC_BINDING, v["subject"]) is not v:
+            continue
+        for r_ in (v.get("detail") or {}).get("runs") or ():
+            ig = r_.get("ink_judged_guessed")
+            if not ig or r_.get("status") != _page_arc_bind.WRITTEN or not r_.get("start") or not r_.get("stop"):
+                continue
+            for role in ("start", "stop"):
+                idx.setdefault(str(r_[role]), []).append({
+                    "stage": "ADJUDICATE", "rule": ig.get("rule"), "quantity": Q.ARC_KIND, "role": role, "word": ig.get("word"),
+                    "run": str(r_.get("row")), "candidates": [{"value": k, "support": 1.0} for k in ig.get("candidates") or ()],
+                    "chosen": {"value": r_.get("kind")}, "why": ig.get("why")})
     if idx:
         # r8: an end named by one box of a head several boxes read (`Q.MARK_GROUP`) is written on whichever of them reached the file -- the
         # arc already moves there (`export_unison.written_member`); its guess goes with it (Litolff p3 Horns bar 73: the runs name 8/5, the

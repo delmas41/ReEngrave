@@ -7927,20 +7927,33 @@ def _ties_and_slurs_judged_by_ink(ev: Evidence, page: Any, out: List[Dict[str, A
       4. only where a head is in trouble -- its BOX overlaps another head's box by a third (a box test that only says when to ask), or its place was left
          between two readings -- is the curve asked: a tie's ends stand level, a slur's between two places do not; where it disagrees: BLUE;
       6. no plain place, or no ink ends: BLUE (the one named branch `tie_or_slur_by_ink.SILENT_IS_BLUE`); a run already written GUESSED (blue) stays so.
-    BLUE is the 2.621 seen curve: the run is set ABSTAINED with the rule's reason, its two ends kept, and EXPORT draws it once, blue, its kind open.
+    BLUE is GUESSED: the run stays written with today's kind and carries `ink_judged_guessed` (both kinds, the words, the reason); EXPORT draws it blue.
     Rule 7: today's kind and the ink's are both kept in `ink_judged` on the run, whatever is written."""
     from .. import tie_or_slur_by_ink as TSI
     from .. import page_arc_bind as PB
     dts: Dict[Tuple[Any, Any], Tuple[Any, Dict[str, Any]]] = {}
     for r, dt in items:
         dts[(r.id, dt.get("piece") if dt.get("trimmed") else None)] = (r, dt)
-    notes = _open_end_notes(ev, page) or {}
+    # a page with no stroke map (a record from before the page's ink was mapped) holds no head's ink at all: the rule is not asked there -- nothing on
+    # the page is judged, and nothing is changed (the switch has no evidence to read; this is not rule 6's silent head, which is a head on a mapped page)
+    notes = _open_end_notes(ev, page) if getattr(ev, "log", None) is not None else None
+    if not notes:
+        return
     ink_of: Dict[str, List[int]] = {}
     for o, who in (notes.get("owner") or {}).items():
         for i in who:
             for k in (notes["heads"][i].get("members") or ()):
                 ink_of.setdefault(str(k), []).append(int(o))
     strokes = notes.get("strokes") or {}
+    # the stem each head's ink is joined to (`notes_of_page`: a vertical stroke whose ink touches the head's): its strokes, for a slur on the stem side
+    stem_strokes_of: Dict[str, List[int]] = {}
+    by_sid: Dict[int, List[int]] = {}
+    for o, sid in (notes.get("stem_of") or {}).items():
+        by_sid.setdefault(int(sid), []).append(int(o))
+    for sid, his in (notes.get("stem_heads") or {}).items():
+        for i in his:
+            for k in (notes["heads"][i].get("members") or ()):
+                stem_strokes_of.setdefault(str(k), []).extend(by_sid.get(int(sid), ()))
     # a head's own ink where 2.290's head claim measured it: the claim's OVAL (the head's ink extent, or a head's size on its own ink centre) and its
     # members (one printed head boxed twice); a head no claim holds keeps the strokes centred in it (`page_stems.head_ink`)
     oval_of: Dict[str, List[float]] = {}
@@ -7985,7 +7998,7 @@ def _ties_and_slurs_judged_by_ink(ev: Evidence, page: Any, out: List[Dict[str, A
         return staff_memo[home]
 
     for e in out:
-        if e.get("status") != PB.WRITTEN or e.get("kind") not in (TSI.TIE, TSI.SLUR) or not e.get("start") or not e.get("stop"):
+        if not TSI.asked(e):
             continue
         got = dts.get((e.get("row"), e.get("piece")))
         if got is None or not e.get("home"):
@@ -8004,10 +8017,28 @@ def _ties_and_slurs_judged_by_ink(ev: Evidence, page: Any, out: List[Dict[str, A
                 ink = [oval_of[k]]
             else:
                 ink = [strokes[o]["box"] for o in ink_of.get(k, ()) if o in strokes and o not in own]
+                if not ink and k in S["boxes"]:
+                    # the head's ink is one piece with the curve's own line (the tie printed touching its head, one stroke on the page map): that
+                    # stroke's ink AT the head -- its extent within the head's box (STILL BOX: the box says how much of the fused stroke is the head)
+                    bb = S["boxes"][k][1]
+                    for o in ink_of.get(k, ()):
+                        if o in strokes and o in own:
+                            sb = strokes[o]["box"]
+                            cut = [max(sb[0], bb[0]), max(sb[1], bb[1]), min(sb[2], bb[2]), min(sb[3], bb[3])]
+                            if cut[2] > cut[0] and cut[3] > cut[1]:
+                                ink.append(cut)
             if k not in place_memo:
                 place_memo[k] = _plain_ink_place(ev, k)
             pk_ = place_memo[k][0]
-            heads.append({"key": k, "group": S["group"].get(k, (k,)), "ink": ink,
+            stem_end = None
+            sb_ = [strokes[o]["box"] for o in stem_strokes_of.get(k, ()) if o in strokes and o not in own]
+            if sb_ and ink:
+                # the stem's free end: its last space away from the head (stem up: its top; stem down: its bottom)
+                x0_, y0_ = min(b[0] for b in sb_), min(b[1] for b in sb_)
+                x1_, y1_ = max(b[2] for b in sb_), max(b[3] for b in sb_)
+                hy = (min(b[1] for b in ink) + max(b[3] for b in ink)) / 2.0
+                stem_end = [x0_, y0_, x1_, min(y1_, y0_ + sp)] if hy > (y0_ + y1_) / 2.0 else [x0_, max(y0_, y1_ - sp), x1_, y1_]
+            heads.append({"key": k, "group": S["group"].get(k, (k,)), "ink": ink, "stem_end": stem_end,
                           "level_y": (Ls[0] + pk_ * half) if (half and pk_ is not None) else None})
         cd = PB.curve_detail(dt, sp)
         side = _arc_claim.curve_side(cd.get("trace"), sp) if cd else None
@@ -8015,17 +8046,21 @@ def _ties_and_slurs_judged_by_ink(ev: Evidence, page: Any, out: List[Dict[str, A
         ends_ok: List[Optional[str]] = []
         ends_rec: List[Any] = []
         for k_, key in ((0, e["start"]), (1, e["stop"])):
-            g, why = TSI.end_by_ink(core[k_], side, heads, sp)
+            g, why = TSI.end_by_ink(core[k_], side, heads, sp, stem_side=(e.get("kind") == "slur"))
             mine = set(S["group"].get(str(key), (str(key),))) | {str(key)}
+            # the evidence: what ink the binder's own head has on the map (an end the ink does not give to it says why)
+            hk = next((h for h in heads if h["key"] in mine and h["ink"]), None)
+            ink_note = dict(read=str(key) in S["read"], oval=str(key) in oval_of, strokes=len(ink_of.get(str(key), ())),
+                            ink=bool(hk), d_spaces=(round(min(TSI._dist_box(float(core[k_][0]), float(core[k_][1]), b) for b in hk["ink"]) / sp, 3) if hk else None))
             if g is None:
                 ends_ok.append(TSI.NO_INK_END)
-                ends_rec.append({"none": why})
+                ends_rec.append({"none": why, "binder": str(key), "binder_ink": ink_note})
             elif mine & set(g["group"]):
                 ends_ok.append(None)
                 ends_rec.append({"head": g["head"], "d_spaces": g["d_spaces"]})
             else:
                 ends_ok.append(TSI.INK_END_ANOTHER_HEAD)
-                ends_rec.append({"head": g["head"], "d_spaces": g["d_spaces"], "binder": str(key)})
+                ends_rec.append({"head": g["head"], "d_spaces": g["d_spaces"], "binder": str(key), "binder_ink": ink_note})
         places, pwhy, trouble, trouble_why = [], [], False, []
         for key in (e["start"], e["stop"]):
             mem = [m for m in S["group"].get(str(key), (str(key),)) if m != str(key)]
@@ -8096,10 +8131,10 @@ def _ties_and_slurs_judged_by_ink(ev: Evidence, page: Any, out: List[Dict[str, A
                 if e.get(fk):
                     e[fk] = dict(e[fk], chosen=v, kind=v, candidates=[v, TSI.SLUR if v == TSI.TIE else TSI.TIE])
         elif v == TSI.BLUE:
-            # the 2.621 seen curve: abstained, its ends kept (EXPORT draws it once, blue, its kind open)
-            for fk in ("kind", "rule", "relation", "closest", "kind_follows_guessed_head", "open_end_guessed", "start", "stop"):
-                e.pop(fk, None)
-            e.update(status=PB.ABSTAINED, why=rec["why"], was=rec["today"], ink_judged_blue=True)
+            # GUESSED: the run stays written with today's kind, its element and notes blue, carrying both kinds as candidates (EXPORT's
+            # `_arc_follows_guess_index`). Not withdrawn: measured on the truth pages (2.637 build), a tie taken out of the file and drawn only as the 2.621
+            # seen curve lost the accidental it carries into the next bar -- his B4 written Bb4 with nothing marked
+            e["ink_judged_guessed"] = TSI.guessed_carrier(e["kind"], rec["why"])
 
 
 @decision(
