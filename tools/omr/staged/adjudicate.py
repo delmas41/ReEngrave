@@ -1027,6 +1027,9 @@ ORDER: Tuple[str, ...] = (
     Q.NOTEHEAD_POSITION,
     # ROADMAP 2.614, BESIDE THE FAR HEAD'S PLACE AND FOR ITS REASON: it reads GATHER rows only, and `Q.ARC_KIND` reads heads' places.
     Q.HALF_NOTE_HEAD_PLACE,
+    # ROADMAP 2.638 (flag OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE, built OFF), AFTER the owner (`Q.ACCIDENTAL_OWNER`) and the far note's
+    # place (`Q.NOTEHEAD_POSITION`) it reads; files nothing unset (its subjects, `Q.SIGN_OWN_INK`, are filed only with the flag on).
+    Q.SIGN_BY_ITS_INK,
     Q.ARC_KIND,
     # ⚠️ ROADMAP 3.2b, AFTER ALL THREE IT READS: `Q.ARC_KIND` (only a tie is
     # paired), `Q.ARC_OWNER` (the staff whose heads are searched) and
@@ -1362,6 +1365,11 @@ def run(log: Log, *, order: Sequence[str] = ORDER,
             # ROADMAP 2.274 step 2: OFF files nothing at all (not an abstention per page), so the record is what it was
             from . import page_arc_bind as _pab
             if not _pab.write_enabled():
+                continue
+        if quantity == Q.SIGN_BY_ITS_INK:
+            # ROADMAP 2.638: OFF files nothing at all, so the record is what it was
+            from . import sign_by_its_ink as _sbi
+            if not _sbi.enabled():
                 continue
         if quantity == Q.TREMOLO_BINDING:
             # ROADMAP 2.458: OFF files nothing at all (not an abstention per page), so the record is what it was

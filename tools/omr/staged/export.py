@@ -651,6 +651,37 @@ def one_ink_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
     return None
 
 
+def sign_by_its_ink_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.638 (flag `OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE`, built OFF; no verdict is filed unset): a sign seen and not tied to a note,
+    whose own ink reads a sharp, flat or natural, goes with the note level with it, just after it (ADJUDICATE, NARROWED). That note is written
+    GUESSED (blue) carrying both readings -- as written (without the sign) first, with the sign's kind second -- and its pitch is NOT moved
+    (EXPORT never argmaxes a narrowing). NEVER where the sign's kind already gives the written pitch (it agrees: the note stays plain)."""
+    idx = getattr(rec, "_sign_by_its_ink_idx", None)
+    if idx is None:
+        idx = {}
+        for v in rec._by_q.get(Q.SIGN_BY_ITS_INK, ()):
+            if v.get("outcome") != "narrowed" or rec.verdict(Q.SIGN_BY_ITS_INK, v["subject"]) is not v:
+                continue
+            for t in (v.get("detail") or {}).get("ties") or ():
+                idx.setdefault(str(t.get("note")), (v, t))
+        rec._sign_by_its_ink_idx = idx
+    got = idx.get(sub)
+    if got is None:
+        return None
+    v, t = got
+    pitch = rec.value(Q.PITCH, sub)
+    if not isinstance(pitch, str):
+        return None
+    alt = rec.value(Q.ACCIDENTAL, sub)
+    written = _sounding_pitch(pitch, alt) if alt else pitch
+    with_sign = pitch if t.get("alteration") == "natural" else _sounding_pitch(pitch, str(t.get("alteration")))
+    if with_sign == written:
+        return None
+    return {"stage": "ADJUDICATE", "rule": v.get("reason"), "quantity": Q.SIGN_BY_ITS_INK,
+            "candidates": [{"value": written, "support": 1.0}, {"value": with_sign, "support": 1.0, "sign": v["subject"], "kind": t.get("kind")}],
+            "chosen": {"value": written}}
+
+
 def head_ink_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.220 m2 (flag `OMR_FILL_FROM_STROKES`): a decided duration the head's own trimmed ink disputes (`adjudicate_duration`'s
     `detail.head_ink_guess`), written GUESSED with its candidates -- only while the written value is still the one the guess chose (a
@@ -909,7 +940,7 @@ def _all_guesses_of(rec: "Record", sub: str) -> List[Dict[str, Any]]:
     """Every reader's guess for one head/rest, in the order `_guess_fields` has always asked them (the first is the one that has always won)."""
     out: List[Dict[str, Any]] = []
     for reader in (guess_of, claim_guess_of, one_ink_guess_of, head_ink_guess_of, far_unread_guess_of, stacked_upper_guess_of, unread_carry_guess_of, no_stem_guess_of,
-                   arc_follows_guess_of):
+                   arc_follows_guess_of, sign_by_its_ink_guess_of):
         g = reader(rec, sub)
         if g:
             out.append(g)
@@ -927,7 +958,7 @@ def _guess_fields(rec: "Record", sub: str) -> Dict[str, Any]:
         return {"guess": first}
     g = (guess_of(rec, sub) or claim_guess_of(rec, sub) or one_ink_guess_of(rec, sub) or head_ink_guess_of(rec, sub)
          or far_unread_guess_of(rec, sub) or stacked_upper_guess_of(rec, sub) or unread_carry_guess_of(rec, sub) or no_stem_guess_of(rec, sub)
-         or arc_follows_guess_of(rec, sub))
+         or arc_follows_guess_of(rec, sub) or sign_by_its_ink_guess_of(rec, sub))
     return {"guess": g} if g else {}
 
 

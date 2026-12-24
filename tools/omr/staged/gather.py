@@ -37,6 +37,7 @@ from . import one_ink as _one_ink
 from . import box_kind as _box_kind
 from . import accidental_shape as _acc_shape
 from . import accidental_family as _acc_family
+from . import sign_by_its_ink as _sign_ink              # ROADMAP 2.638 (flag OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE, built OFF)
 from .. import natural_candidate as _natural_candidate
 from .page_own_hollow_heads import is_found as _POH_found
 from .geometry import standard_head_box as _standard_head_box_general
@@ -9526,34 +9527,22 @@ def gather_accidental_family(cells: Sequence[Any], local: Dict[int, Tuple[int, i
             for i, sh in SM.strokes_in_box(res, (h.x_canonical, h.y_canonical, h.x_canonical + h.width_canonical, h.y_canonical + h.height_canonical)):
                 if sh >= SM.COVER_SHARE_MIN:
                     blocked.add(i)
+        own_ink = _sign_ink.enabled()                  # ROADMAP 2.638 (flag OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE, built OFF)
+        lines_at = _cell_lines_at(c, res) if own_ink else None
         for d in dets:
-            if not _acc_family.is_family_class(d.smufl_name) or getattr(d, "one_ink_absorbed_by", None) is not None:
+            if not _acc_family.is_family_class(d.smufl_name):
                 continue
             box = (float(d.x_canonical), float(d.y_canonical), float(d.x_canonical + d.width_canonical), float(d.y_canonical + d.height_canonical))
-            shares = SM.strokes_in_box(res, box)
             rivals = [r[0] for r in (getattr(d, "one_ink_rivals", None) or ())]
-            if any(getattr(st, "parts", None) for st in res.strokes):
-                # 2.242 (`OMR_ACCIDENTAL_WHOLE`): a whole accidental is ONE stroke; the type reading (stem stagger) reads its PARTS, the pieces
-                # the openings cut it into, so the reading is the one made before the merge. Each part answers for its parent's share and block.
-                fine, parent, first = [], [], {}
-                for i, st in enumerate(res.strokes):
-                    first[i] = len(fine)
-                    for p_ in (st.parts or [st]):
-                        fine.append(p_)
-                        parent.append(i)
-                share_of = {int(i): float(s_) for i, s_ in shares}
-                f_shares = [(fi, share_of[parent[fi]]) for fi in range(len(fine)) if parent[fi] in share_of]
-                f_blocked = sorted(fi for fi in range(len(fine)) if parent[fi] in blocked)
-                import copy as _copy
-                fine = [_copy.copy(p_) for p_ in fine]
-                for fi, p_ in enumerate(fine):             # a part touches what its parent touches (in the fine numbering)
-                    st = res.strokes[parent[fi]]
-                    p_.touches = [(first[j], ct) for j, ct in st.touches]
-                fam = _acc_family.family_row(d.smufl_name, box, fine, f_shares, sp, blocked=f_blocked, rivals=rivals)
-                for k_ in ("members", "grown_by"):
-                    fam[k_] = sorted({parent[i] for i in fam[k_]})
-            else:
-                fam = _acc_family.family_row(d.smufl_name, box, res.strokes, shares, sp, blocked=sorted(blocked), rivals=rivals)
+            absorbed = getattr(d, "one_ink_absorbed_by", None) is not None
+            if absorbed:
+                if own_ink and lines_at is not None and str(d.smufl_name).lower().startswith("accidental"):
+                    # 2.638: an absorbed box keeps no family reading of its own (the stronger box of its ink stands for it); its own ink is
+                    # read here only for the sign row, never put on the box
+                    d.sign_own_ink = _sign_own_ink_reading(c, res, d, box, _family_row_on(res, d.smufl_name, box, blocked, rivals, sp), blocked, sp,
+                                                           lines_at)
+                continue
+            fam = _family_row_on(res, d.smufl_name, box, blocked, rivals, sp)
             # the role evidence: the nearest head to the right of the (grown) mark at about its own height
             gb = fam["box"]
             frac = _acc_family.anchor_fraction(fam["type"]) or _ANCHOR_FRACTION.get(str(d.smufl_name).lower(), 0.5)
@@ -9561,6 +9550,101 @@ def gather_accidental_family(cells: Sequence[Any], local: Dict[int, Tuple[int, i
             fam["head_right"] = family_head_right(real_heads, meters, gb, apos, top_y, half_step, sp)
             fam["anchor_fraction"] = frac
             d.accidental_family = fam
+            if own_ink and lines_at is not None and str(d.smufl_name).lower().startswith("accidental"):
+                d.sign_own_ink = _sign_own_ink_reading(c, res, d, box, fam, blocked, sp, lines_at)
+            n += 1
+    return n
+
+
+def _family_row_on(res: Any, smufl_name: str, box: Sequence[float], blocked: Any, rivals: Sequence[str], sp: float) -> Dict[str, Any]:
+    """The family reading of ONE box on a cell's stroke map (the body of `gather_accidental_family`'s loop, unchanged; ROADMAP 2.638 also reads
+    the pieces of a sign's ink through it)."""
+    from . import stroke_map as SM
+    shares = SM.strokes_in_box(res, box)
+    if any(getattr(st, "parts", None) for st in res.strokes):
+        # 2.242 (`OMR_ACCIDENTAL_WHOLE`): a whole accidental is ONE stroke; the type reading (stem stagger) reads its PARTS, the pieces
+        # the openings cut it into, so the reading is the one made before the merge. Each part answers for its parent's share and block.
+        fine, parent, first = [], [], {}
+        for i, st in enumerate(res.strokes):
+            first[i] = len(fine)
+            for p_ in (st.parts or [st]):
+                fine.append(p_)
+                parent.append(i)
+        share_of = {int(i): float(s_) for i, s_ in shares}
+        f_shares = [(fi, share_of[parent[fi]]) for fi in range(len(fine)) if parent[fi] in share_of]
+        f_blocked = sorted(fi for fi in range(len(fine)) if parent[fi] in blocked)
+        import copy as _copy
+        fine = [_copy.copy(p_) for p_ in fine]
+        for fi, p_ in enumerate(fine):             # a part touches what its parent touches (in the fine numbering)
+            st = res.strokes[parent[fi]]
+            p_.touches = [(first[j], ct) for j, ct in st.touches]
+        fam = _acc_family.family_row(smufl_name, box, fine, f_shares, sp, blocked=f_blocked, rivals=rivals)
+        for k_ in ("members", "grown_by"):
+            fam[k_] = sorted({parent[i] for i in fam[k_]})
+        return fam
+    return _acc_family.family_row(smufl_name, box, res.strokes, shares, sp, blocked=sorted(blocked), rivals=rivals)
+
+
+def _cell_lines_at(c: Any, res: Any) -> Optional[Any]:
+    """ROADMAP 2.638: the five lines at any x of this cell (canonical px), from the pipeline's own `stroke_map.LocalStaff` built as `map_strokes`
+    builds it (the cell's raw raster, its recorded lines, its own spacing) -- never a staff-wide value. None where the cell has no five lines."""
+    from . import stroke_map as SM
+    raw = getattr(c, "binary", None)
+    nominal = list(getattr(c, "staff_line_ys_canonical", None) or [])
+    grid = _cell_grid(c)
+    if raw is None or len(nominal) != 5 or grid is None:
+        return None
+    sc = float(getattr(res, "scale", 1.0) or 1.0)
+    ls = SM.LocalStaff(SM._reduce_float(raw, sc), [y * sc for y in nominal], grid[1] * 2.0 * sc)
+    return lambda x: [v / sc for v in ls.lines_at(float(x) * sc)]
+
+
+def _sign_own_ink_reading(c: Any, res: Any, d: Any, box: Sequence[float], fam: Optional[Dict[str, Any]], blocked: Any, sp: float,
+                          lines_at: Any) -> Dict[str, Any]:
+    """ROADMAP 2.638 (flag OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE): what this sign's OWN ink reads -- the family reading of the whole mark and,
+    where that names no kind, of each piece the ink itself parts into (`sign_by_its_ink.piece_boxes`: an ink body, or a part between empty rows;
+    never a cut at the box's middle) -- each with the line or space its body stands at on the five lines at its own x. Files nothing; decides
+    nothing (`gather_sign_own_ink` files it)."""
+    import numpy as np
+    pf: List[Tuple[str, Dict[str, Any]]] = []
+    if not (fam and fam.get("type") in _sign_ink.READ_KINDS):
+        img = getattr(c, "image_no_staff", None)
+        if img is not None:
+            for seed, pb in _sign_ink.piece_boxes(np.asarray(img) == 0, box, sp):
+                pf.append((seed, _family_row_on(res, d.smufl_name, pb, blocked, (), sp)))
+    out = _sign_ink.gather_reading(fam, pf, lines_at)
+    out["refused_by_its_class"] = bool(fam and (fam.get("features") or {}).get("class_sign_stands") is False)
+    return out
+
+
+def gather_sign_own_ink(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]]) -> int:
+    """ROADMAP 2.638 (flag OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE, built OFF; files nothing with it unset). A READER THAT REFUSES FILES WHAT
+    IT READ AND WHY: one `Q.SIGN_OWN_INK` row per in-bar sign box (`accidental*`), refused or not -- what its own ink read (the family reading of
+    the whole mark; the pieces where that names no kind), the line or space each reading's body stands at on the five lines at its own x, and
+    whether its class was refused (`accidental_family.class_sign_stands` False: no position row is filed for it, rule 8). Decides nothing; read
+    only by `adjudicators.sign_by_its_ink`."""
+    if not _sign_ink.enabled():
+        return 0
+    by_key = {}
+    for c in cells:
+        key = local.get(c.staff_index)
+        if key is not None:
+            by_key[(c.page_index, key[0], key[1], c.measure_index)] = c
+    n = 0
+    for cell_key, dets in detections.items():
+        sub = Subject.from_key(cell_key)
+        if (sub.page, sub.system, sub.staff, sub.cell) not in by_key:
+            continue
+        for gi, d in enumerate(dets):
+            got = getattr(d, "sign_own_ink", None)
+            if got is None:
+                continue
+            log.observe(R.glyph(sub.page, sub.system, sub.staff, sub.cell, gi), Q.SIGN_OWN_INK,
+                        [[r["kind"], r["place"]] for r in got["reads"]], reader=READERS.CV_STROKE, frame=frame_cell(sub.cell),
+                        detector_class=str(d.smufl_name), absorbed=getattr(d, "one_ink_absorbed_by", None) is not None,
+                        box=[round(float(v), 1) for v in (d.x_canonical, d.y_canonical, d.x_canonical + d.width_canonical,
+                                                           d.y_canonical + d.height_canonical)],
+                        **got)
             n += 1
     return n
 
@@ -19834,6 +19918,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         # one signal, and the position is a measurement OVER the mark rather
         # than a naming of it.
         gather_accidental_positions(log, cells, local, detections)
+        gather_sign_own_ink(log, cells, local, detections)      # ROADMAP 2.638 (flag OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE, built OFF): files nothing unset
         gather_ownership_evidence(log, pws, cells, local, detections)
         gather_rhythm_marks(log, cells, local, detections)
         gather_dot_positions(log, pws, cells, local, detections)
