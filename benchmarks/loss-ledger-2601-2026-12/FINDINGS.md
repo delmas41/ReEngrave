@@ -2938,3 +2938,15 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   A's cuts, the half-head tip growth.
 - NOT VERIFIED: the Novello reading; the kind disagreements in grey; the lost-heads sheet beyond the manager's look.
 
+## Uncovered losses, counted by cause (2026-12-23 night; Sean: "Land the land and count the loss", DECISIONS 2026-12-23; the manager's list -- each row is a wrong reading written THE SAME with the lane's switch off and on, that lost its red bar when the lane made the bar add up; for the recount, ROADMAP 2.601)
+- full-size p5 Flute bar 167, beat 1.5: C6 written for his D6, plain (uncovered by 2.627). FIRST CAUSE: a far head read one
+  place off beyond the staff (the ground of the finder, 2.631; one of Litolff's 47 "one place off").
+- Brahms p1 Clarinet bar 10: a slur G4 -> bar 11 Bb4 where he has none, plain (uncovered by 2.633), and the upper player's
+  Bb4 tie into bar 11 not written. FIRST CAUSE: the page pass abstained on the curve's left end
+  (`continues_in_another_curve`) and the 2.223 box-curve binder bound it to the wrong note (Probe BY: one of 13 wrong among 59
+  arcs written after an abstain; ten of the 13 already hidden on main).
+- full-size p9 Horns bar 293 / Oboe 293 (2.625, landed earlier tonight): ties written wrong inside bars still marked -- NOT
+  hidden; listed here only because the same thing will happen when those bars come right.
+- full-size p3 Violin bars 109 and 112 (2.628 round 2): a Bb an octave low, an extra Bb5, a tie not written -- blue lifted,
+  the bars still marked; causes not traced.
+
