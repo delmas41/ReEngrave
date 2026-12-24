@@ -2313,3 +2313,43 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   touch, is each one the sign of the note level with it, read on its own?" (BU); `tr`, "1." and a rehearsal letter as never a
   dynamic (BX); truth questions at Brahms Bassoon 12 (a natural printed) and the flute's p at Brahms p1 bar 13.
 
+## 2.631, round 1 (2026-12-23 evening; Opus lane, forty-two minutes; `origin/lane-2.631` 6bc4afe87 -- scripts `benchmarks/loss-ledger-2601-2026-12/l2631/` (`finder.py`), sheets `out/print/2631-r1/`; nothing under `tools/` changed; Sean: "Build the finder for noteheads beyond the staff as groundwork, not as a fix. Prove it finds the head and its ledger lines on the ones we already get right, then apply your rule."; the lane's counts, the step-0 labels not checked on the print, nothing checked by the manager beyond the branch): THE FINDER AGREES WITH HIS PLACE ON 1,024 OF 1,213 LITOLFF HEADS WE WRITE RIGHT AND 407 OF 428 ON BRAHMS -- AND STOPPED AT THE GATE: 12 + 1 DISAGREEMENTS IT COULD BRING TO 0 ONLY WITH TUNED NUMBERS. HIS RULE WAS NOT APPLIED TO THE LOST HEADS
+- CAUSE (the lane's): on Litolff a head is about 1.35 staff spaces tall, taller than a space, so a head resting in the space
+  beyond a ledger line reaches out to where a hidden ledger one space further would sit, give or take 0.2 of a space: the head's
+  own edges cannot tell "on a line" from "resting beside it". What decides is whether a line is drawn THROUGH the head, and that
+  line is often covered by a neighbouring head or the stem. PROCESS LESSON: full-size Litolff's ledger lines are spaced WIDER
+  than its staff lines -- staff to first ledger a median 1.12 spaces (p90 1.33), ledger to ledger 1.10 (p90 1.27); Brahms 0.99
+  and 1.00 -- which measures his rule never to carry the staff spacing past the outer line (tightening "a space apart" to
+  Brahms-like limits dropped 293 Litolff heads to "cannot tell"). And each head's clef must come from the written file (the
+  detector's clef boxes left 352 heads with a doubtful clef).
+- THE CASES (truth pages; clef from our written file): Litolff heads on or beyond a ledger line right 867, one place off 40,
+  further 6, unwritten 28; in the first space beyond the staff right 346, off 7, unwritten 16. Brahms 295 / 1 / 2 / 6 and
+  133 / 0 / 0 / 3. Novello pp 4, 5: 68 far heads by our own pitch.
+- THE FINDER (ours; outside the pipeline; every value from ink except WHICH head of a stack is ours, which the box centre
+  picks): the head's edges from its own ink, the stem told apart by its length; the outer staff line at the head's x; each
+  ledger a thin stroke the full width of the head, counted outward, the spacing taken only from the ledgers seen; the inner edge
+  (touches the last line = in the space beyond; stands clear = on the next line); the outer edge (about half a head past the
+  last line = the line is through it; a whole head = resting beyond; only its cap = the space before); where the outer edge
+  cannot choose, a stub just outside the head's own edge (a stub = on the line; white on a free side = in the space; both sides
+  covered = cannot tell). NEVER a place without both edges agreeing, never the staff spacing extended, never a place from the
+  box. Sizes from the page's own head and line sizes; cut-offs as fractions set halfway between the places a head could sit.
+- ON THE RIGHT HEADS: Litolff 1,213 -- agree 1,024, disagree 12, cannot tell 177 (black 742 / 9 / 139; hollow 282 / 3 / 38;
+  above 697 / 5 / 137, below 327 / 7 / 40; single 961 / 10 / 160, chord 63 / 2 / 17; no ledger 337 / 1 / 8, one 445 / 5 / 94,
+  two 159 / 5 / 46, three or more 83 / 1 / 29). Brahms 428 -- agree 407, disagree 1, cannot tell 20. Largest "cannot tell" on
+  Litolff: the far edge too far so a line was not seen 84; the ladder not a space apart 42; the edges disagree 25.
+- THE 13 DISAGREEMENTS BY WHAT THE INK SHOWS: a neighbouring head's thin edge taken as a ledger stub (Viola C3 44, Violin I B3
+  51, Violin I Bb3 58); a line through the head or at its edge decided by a fraction of a space where a second head or the cap
+  overlaps (Flute C6 168, Bassoon F2 248, Trumpet G3 292, Brahms Horn D4 78); a tilted thick-ringed hollow head whose ring's flat
+  top or bottom reads as a line inside the head (Flute D6 230, Bassoon Eb4 297); a short ledger between staff and head not seen
+  (Violin B3 295); NOT EXPLAINED -- Clarinet Bb5 246 (two places higher), Flute G6 250, Violin Ab3 284 (a beam lying on the
+  staff may have moved the staff line).
+- WHERE IT WOULD GO (named, not built): GATHER, a filed fact beside `gather.gather_far_head_ledger_positions`, replacing the
+  box route in `ledger_grid.find_note_line`; ADJUDICATE `adjudicate_notehead_position` weighs it; later readers
+  `position_and_clef_ledger_unread`, `restate_pitch`, `export._fold_far_positions`.
+- LEFT, by what the ink shares: a line hidden under a touching neighbour or the stem (needs a better stub witness, not a
+  cut-off); Litolff's hollow rings; ledgers missed or added in the ladder (84 + 42 cannot tell).
+- NOT DONE / NOT VERIFIED: step 3 (his rule on the lost heads) and the Novello run; whether "cannot tell" falls on the heads the
+  pipeline loses; the four unexplained cases. THE LANE'S QUESTION FOR SEAN (not yet put; sheets `out/print/2631-r1/
+  disagree_litolff_pp7-9.png` tile 7 and the last tile of `disagree_litolff_pp1-5.png`): where a second head sits a third away
+  on the same stem and the ledger line crosses where the two overlap, what tells which head it goes through?
+
