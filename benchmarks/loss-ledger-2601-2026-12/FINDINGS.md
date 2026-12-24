@@ -3495,3 +3495,42 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   Clarinet 221, Clarinet 155 (stacked columns, Probe BU's ground); Brahms Bassoon 12 (the queued question).
 - NO QUESTION FOR SEAN arose. NOT VERIFIED: ink readings are from the 12-22/12-23 records, not re-adjudicated on main; the
   Litolff truth is the carried truth; the Novello right/wrong calls are the probe's own reading; the whole-movement split.
+
+## Probe CA: a whole rest we found, written blue only because its bar holds other boxes (2026-12-24 10:25-10:55; Opus, read-only, twenty-eight minutes; Sean: "Start the probes - we can add more when the count get back"; STAGED EXPORT; the blue-guess study's suggestion 6; the saved gathers re-read on main 84faca515 with a hook that captured every other box in each found-rest bar and its fate -- the four written files byte-identical to `ledger-1224/arms/*.on.musicxml`; the probe looked at all 18 blue bars on the page; the manager looked at the Brahms sheet and one Litolff sheet (7 bars): each is a whole rest alone in its bar and every other box is a note of the staff above or below; files `probe-CA/` in the manager's scratchpad: `dry.py`, `out/*.on.found.json`, `crops_f013_blue.png`, `crops_f0259_blue.png`, `crops_br014_blue.png`, `crops_nov_blue.png`, `crops_nov_plain.png`): NOT YET -- 17 OF 18 WOULD TURN PLAIN, ALL RIGHT, 0 WRONG; IT WAITS ON SEAN'S WORD (the rule re-words a landed line of ours) AND HAS NO REAL WRONG FOUND REST TO PROVE ITS NEVER
+- CAUSE (the probe's): `export._place_found_whole_rests` writes `guess = None if (whole_rest_plain_enabled() and not
+  _bar_has_other_head_or_rest_box(...)) else guess`, rule word `empty_bar_whole_rest_found`. `_bar_has_other_head_or_rest_box`
+  asks only whether ANY head or rest box stands in the bar's cell, whatever became of it (2.230 m2, 10-29). Since 2.315 (11-17)
+  a found rest is written at all only when every box in the bar has already been named as someone else's mark
+  (`_NOT_A_GAP_REASONS`, `_clipped_piece_of_the_next_staff`, 2.445's rest-box test). So on every rest that reaches the file the
+  blue test is a bare box count and the stricter check before it has already settled the question. PROCESS LESSON: when a
+  stricter gate lands in front of an older blue rule, nobody re-asks what the older rule still means; it keeps firing on cases
+  it no longer describes.
+- STILL BLUE ON TODAY'S MAIN: all 18 of the study's truth-page blue found rests (Litolff 15, Brahms 3); 2.633 turned none. The
+  study's "34 right" = these 18 + 11 other-player rests + 5 `whole_rest_hangs`.
+- (1) BOTH WAYS, truth pages (the Litolff truth is the carried truth): found rests BLUE 15 right 0 wrong | 3 right 0 wrong;
+  found rests PLAIN 88 right 0 wrong | 1 right 0 wrong; box-detected whole rests plain (not this situation) 648 right 1 wrong |
+  154 right 3 wrong (Litolff Clarinet 163, Brahms Horn 21 and 75; the rule touches none). Whole movement, 12-23 night files,
+  not judged: 24 | 72 blue found rests.
+- (2) THE RULE. HIS (2026-10-01): "If a bar has no notes it should expect to find a whole note rest ... If it finds it then the
+  bar is complete." OURS: a whole rest found in the bar is the bar, written plain, when every other mark in that bar is shown
+  on the page to belong to another staff or another mark -- a note on the other staff's own lines or tied to it by its ledger
+  lines and stem, a piece cut off at the bar's edge, a barline's ink. NEVER where any mark in the bar might be this staff's
+  own note left unread (those bars get no rest today and stay red); never where a note was given to the other staff only
+  because it stands nearer. THE BOUNDARY: his whole-rest m2 tile 2 (Brahms p12 m88, "no") was a box-detected rest in a bar
+  holding a black head and beam of its own staff -- kept blue, and not a found rest (the probe's reading of that tile, not
+  re-checked). RE-WORDS the DECISIONS line of 2026-10-29 "plain when the bar is otherwise empty, blue when another head or rest
+  shares it" -- that line is ours, drawn from his tiles.
+- (3) DRY RUN, outside the pipeline. BROAD (any positive naming of the other boxes except nearness): Litolff 14 of 15, Brahms
+  3 of 3 turn plain, all right; 0 right changed, 0 wrong turned plain, 0 invented. Stays blue: Litolff Timpani 41 (one of four
+  heads went to the lower staff by nearness). INK-ONLY (only ledger, stem or ink-claim naming): Litolff 8 of 15, Brahms 0 of 3.
+- INK OR BOX: that the rest is there, its shape, that it hangs from its line -- INK. Whose each other box is: `ledger` /
+  `ledger_and_stem` (17 | 2 boxes) ink; `inside_staff` (7 | 5) BOX (the box's centre against the other staff's lines);
+  `distance` (1) BOX; cut-off-piece tests BOX; `claimed_by:barline` ink. The blue/plain flag itself: BOX presence. A fix that
+  leans on `inside_staff` still answers from a box -- which is why ink-only reaches 8.
+- THIRD PUBLISHER (Novello pp 4, 5, 8, an older record, no truth): 3 blue found rests, 3 plain under the broad rule, 2 under
+  ink-only; those 3 and 12 of the 29 plain ones are real whole rests by the probe's own reading.
+- VERDICT: NOT YET. With Sean's yes a lane of 17 on the truth pages (14 | 3), at most 24 | 72 in the movement; 8 if it must be
+  ink-only as built today. MISSING: his answer; and a real wrong found rest to make the never fail -- none exists on the truth
+  pages or in his judged tiles.
+- NOT VERIFIED: the two read-time switches did not run in the re-read; cells paired by number; the whole-movement split by
+  owner reason; the Novello record predates 2.635-A.
