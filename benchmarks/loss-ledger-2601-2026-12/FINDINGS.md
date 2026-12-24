@@ -3238,3 +3238,51 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - MANAGER: A is built next in the same lane (a fresh agent, branch `lane-2.635-a` off main), as a port of the finder's reading
   for heads the box puts at the first space or ledger 1, today's answer kept on silence.
 
+## 2.635 (A), built (2026-12-24 01:45-04:35; Opus lane; `origin/lane-2.635-a` ddfa3896f; switch `OMR_OFF_STAFF_BY_THE_NOTES_OWN_INK`, built OFF; scratch `l2635a/`; the lane's counts, the compare files scored again by the manager): A NOTE AT THE STAFF'S EDGE IS PLACED BY ITS OWN INK -- 13 PITCHES COME RIGHT ON HIS LITOLFF PAGES, 0 RIGHT MOVED, BRAHMS UNTOUCHED; READY TO LAND
+
+- CAUSE: the reader decided "on the first ledger line" or "in the first space" from the middle of the note's box. On full-size
+  Litolff the box sits about half a line-or-space off, so heads in the first space were written a line away (and four of them
+  blue).
+- PROCESS LESSON (the lane's): the saved Brahms record br014 was gathered before page sizes were filed, so the new reader was
+  silent on all 381 Brahms heads. Before a saved record is a lane's proof, check that it holds every fact the rule reads. A
+  fresh 3-page Brahms gather (37 min) gave the real Brahms arm.
+- THE RULE (ours, on his rulings of 10-01, 10-28 and 12-16): a note at the staff's edge is on the first ledger line when a
+  short line runs through its head and shows past it on either side; it is in the first space when no such line is there.
+  NEVER placed from the middle of the box. NEVER a ledger line invented (a head touching the outer line with no ledger line is
+  on the staff). Where the ink cannot say the reader is silent, today's answer stands exactly and the silence is counted.
+  Every size is the page's own measured head and line size.
+- INK OR BOX: which heads are asked is still chosen by the box (box place -2, -1, 9 or 10: the box identifies). The place on
+  the staff was BOX (box centre) and is now INK (the short line through the head, at the head's own x against the local staff
+  lines). Owner, value and kind untouched.
+- WHERE IT LIVES: new `tools/omr/annotate/first_ledger_ink.py` (the 2.631 round-6 finder's reading, ported);
+  `ledger_grid.first_ledger_or_first_space` beside `far_head_needs_ledger_read`; filed at GATHER inside
+  `gather_far_head_ledger_positions` as `Q.OFF_STAFF_BY_OWN_INK`; taken first by `adjudicate_notehead_position`
+  (reason `off_staff_by_the_notes_own_ink`), which falls through to today's code on silence.
+- THE PORT AGAINST THE SAVED ROWS: 852 of 852 heads read as the finder's saved E1 rows.
+- CONTROLS (21 tests on 8 real judged heads cut from the page, Litolff full size and Brahms), each guard removed and the
+  tests seen failing: place taken from the box 2; silence turned into first space 2; silence turned into ledger 1 4 (incl.
+  no ledger invented); the short-line minimum removed 10; every answer filed on the head 3; the switch a deny-list 4. One
+  guard could not be made to fail (a silent fact speaking at ADJUDICATE: a silent fact is an abstention, never a row).
+- UNSET = MAIN: the written file is byte-identical on f013, f0259, f078 and br014 (manager: `cmp`). The verdict hashes differ
+  on br014 and f0259 without a fixed hash seed (one detail list changes order; identical with PYTHONHASHSEED=0, the lane's).
+- WHAT MOVED, ON against unset (manager's scoring of `l2635a/proof/cmp/*.json`): right->wrong 0 on every page.
+  Litolff full size: p1 pitch wrong->right 1 (Trumpets 44); p2 slur unwritten->right 1; p3 extra wrong->right 1 (Horn 90);
+  p5 pitch 1 (Oboe 156, blue->plain); p7 pitch 2 (Viola 228, 231), extra 1 (Violin 218); p8 pitch 2 (Cello 249, Trumpet 252,
+  both blue->plain), tie and slur now scored right 1 each (Trumpet 251); p9 pitch 3 (Trumpet 278, Oboe 289 blue->plain,
+  Oboe 294), ties wrong->right 3 and unwritten->right 1. Written files: blue notes 281->279 (pp 0,2,5,9), 176->172
+  (pp 0,7,8); red marks 164->153 (pp 0,2,5,9).
+  Brahms pp 1 and 4 (fresh gather, both arms): nothing moved. One head changes place (Bassoon 62, C4 -> B flat 3, his page
+  agrees) but it is the second head of a folded pair and the written note is the other head's in both arms.
+- UNCOVERED (same in both arms, traced on the written files by the manager: no tie line changes at either note; to the loss
+  ledger, not held): p7 Viola 231 D3 and p9 Oboe 294 G5 -- his page has a tie, neither arm writes one; the row could not be
+  scored while the pitch was wrong. First cause not traced (the tie's binding). Brahms Bassoon 62: the folded pair keeps the
+  wrong head's B double sharp in both arms.
+- REACH on the records: Litolff 1,252 heads asked, 253 ledger 1, 362 first space, 637 silent, 17 pitches changed; Brahms
+  (fresh) 381 asked, 139 / 169 / 73 silent, 1 changed. Page 0 of each Litolff record is 31 silent of 44.
+- TESTS: the symbol set, ON and unset, 1,194 passed with the same 6 failing in both arms and on main (the
+  NOTEHEAD_STAFF_POSITION_INK capture tests and measure_yes x2). Whole fast tier ON on the final head: 14,787 passed, 0
+  failed. `staged.check` 244, as the base.
+- NOT VERIFIED: a third publisher inside the pipeline; a whole movement; Brahms p0 and the other frozen-sample pages; the
+  Litolff silences (3 lost heads the finder is silent on: Trumpets 44's partner, Trumpet 288, Viola 293 stay on the ledger);
+  why the two uncovered ties lose their binding. No tiles: no question arose.
+- MANAGER: clean under the general criteria and the uncovered ruling of 12-23. Sent to land.
