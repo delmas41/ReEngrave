@@ -23,6 +23,7 @@ from ..adjudicate import Checkable, Evidence, Mode, Ruling, Term, decision, tall
 from .. import record as R
 from .. import one_ink as _one_ink
 from .. import arc_claim as _arc_claim
+from .. import second_on_one_stem as _second_on_one_stem
 from .. import arc_open_end as _AOE
 from .. import hairpin_bind as _hairpin_bind
 from .. import accidental_shape as _acc_shape
@@ -3449,6 +3450,42 @@ def _kept_by_ledger_ink(ev: Evidence, page: Optional[int]) -> frozenset:
     return _KEPT_MEMO["pages"][page]
 
 
+def _ink_second_mates(ev: Evidence, ends: Sequence[str], pool: Sequence[Dict[str, Any]]) -> FrozenSet[str]:
+    """ROADMAP 2.625: of `pool` (the binder's head dicts), the boxes of the same one-stem second as either end (`Q.HALF_NOTE_HEAD_PLACE`
+    decided with `second_on_one_stem`, the unit GATHER's walk read along the stem's ink); the ends themselves excepted. Empty with the switch off.
+    r2: also every box of the end's own bar that holds the INK centre of exactly one of the unit's two heads as the walk read them
+    (`second_on_one_stem.boxes_on_its_heads`) -- a head boxed again outside the walk's unit (full-size p9 Horn 294: the second's D5 boxed once
+    half and twice whole, the two whole boxes counted as notes the 293 -> 294 E5 tie passes, so it was written a slur and his tie was lost)."""
+    def verdict(k):
+        v = ev.verdict(Q.HALF_NOTE_HEAD_PLACE, subject=R.Subject.from_key(k))
+        u = _second_on_one_stem.unit_of(v.outcome, v.reason, v.detail) if v is not None else None
+        return (u[0], (v.detail or {}).get("second_heads_ink") or []) if u is not None else None
+    def bar(k):
+        return tuple(str(k).split("/")[1:5])
+    units = {}
+    for k in ends:
+        got = verdict(k) if k else None
+        if got is not None:
+            units.setdefault(got[0], (bar(k), got[1]))
+    if not units:
+        return frozenset()
+    out = set()
+    for h in pool:
+        k = h["key"]
+        if k in ends:
+            continue
+        got = verdict(k)
+        if got is not None and got[0] in units:
+            out.add(k)
+            continue
+        for uid, (b_, ink) in units.items():
+            if bar(k) == b_ and _second_on_one_stem.boxes_on_its_heads(
+                    ink, {k: (h["cx"] - h["w"] / 2.0, h["cy"] - h["h"] / 2.0, h["cx"] + h["w"] / 2.0, h["cy"] + h["h"] / 2.0)}):
+                out.add(k)
+                break
+    return frozenset(out)
+
+
 def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.223 (`OMR_ARC_BIND_PAGEWIDE`): the CURVE this arc box is a piece of, bound at both ends to notes AFTER the heads are read,
     and the kind Sean's tie rule makes of the two bound heads. None where GATHER traced no curve through this box (the OFF path stands).
@@ -3662,6 +3699,17 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
     between = _arc_claim.heads_between(hl, hr, between_pool, usable)
     # ROADMAP 2.369 r2 (a): `OMR_ARC_SECOND_IS_NOT_BETWEEN` only turns "a slur over notes" into the tie it is; a refusal never becomes a write by it (Litolff tile 2, Sean: ledger lines)
     between_full = _arc_claim.heads_between(hl, hr, between_pool, usable, seconds=False) if _arc_claim.second_not_between_enabled() else between
+    if (between or between_full) and _second_on_one_stem.enabled() and Q.HALF_NOTE_HEAD_PLACE in ev._spec.wants:
+        # ROADMAP 2.625 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, built OFF): the other head of an end's second, found along ONE stem's ink on
+        # the other side of it, sounds WITH that end (one chord at the stem: Sean 2026-10-26) -- it is never a note the arc passes, whatever
+        # its box's centre (2.369 r2's box test misses a head boxed a place off or twice: full-size p2 Horns 49 D5 -> 50 D5, his tie)
+        mates = _ink_second_mates(ev, (lk, rk), heads)
+        if mates:
+            n0 = len(between) + len(between_full)
+            between = [k for k in between if k not in mates]
+            between_full = [k for k in between_full if k not in mates]
+            if len(between) + len(between_full) != n0:
+                b["ink_second_not_between"] = sorted(mates)
     if _page_arc_bind_mod().other_voice_not_between_enabled() and (between or between_full):
         # ROADMAP 2.465 (`OMR_ARC_OTHER_VOICE_IS_NOT_BETWEEN`): the other voice's head is not a note the arc passes (page-facts, Sean 2026-12-12)
         _dirs = _page_arc_bind_mod().stem_directions([h for h in heads if not h.get("tip")], stems)
