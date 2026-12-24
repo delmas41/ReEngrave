@@ -41,6 +41,10 @@ ARC_BOTH_NOTES_ENV = "OMR_NOT_DROPPED_ARC_BOTH_NOTES"
 
 #: the run refusals RULE 2 marks: an end not tied to one note, two step readings in conflict, a system edge (when no join took it)
 ARC_OPEN_WHYS = ("end_unbound", "step_conflict", "step_conflict_one_end_contested", "system_edge")
+# ROADMAP 2.637 (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`, built OFF; these reasons are filed only with it on): a written run the ink judged BLUE is open too --
+# where 2.621 cannot draw its seen curve (two voices, both ends at one note of ours), its notes still say so; where 2.621 draws it, the words go
+from .tie_or_slur_by_ink import BLUE_REASONS as _TSI_BLUE_REASONS
+ARC_OPEN_WHYS = ARC_OPEN_WHYS + tuple(_TSI_BLUE_REASONS)
 
 #: the head refusals that name ANOTHER box as the owner of the same printed mark (RULE 1)
 _SAME_MARK_REFUSALS = ("notehead_is_a_duplicate_box", "claimed_by:rest", "claimed_by:whole_rest")

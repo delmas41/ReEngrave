@@ -1298,7 +1298,9 @@ def plan_of(details: Iterable[Dict[str, Any]]) -> Dict[str, Any]:
         # BOUND (a written run, or a run whose two heads are bound and whose kind is unread) writes nothing through the fallback, whatever else it witnesses.
         # MEASURED (2305 r3, the 8 pages): the wider rule -- a box of ANY decided run, abstentions included -- removed 43 fallback arcs a plate and 11 of Sean's
         # 98 Brahms p0 arcs that were right; a box that only witnesses abstained runs keeps its old arc until the fallback is retired (Sean's call).
-        return r.get("status") == WRITTEN or bool(r.get("kind_unread"))
+        # ROADMAP 2.637 (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`, built OFF; the key is filed only with it on): a written run the ink judged BLUE is bound too -- its
+        # boxes never write the old path's plain arc; EXPORT draws it as the 2.621 seen curve
+        return r.get("status") == WRITTEN or bool(r.get("kind_unread")) or bool(r.get("ink_judged_blue"))
 
     for box, rs in box_runs.items():
         if any(settled(r) for r in rs):
