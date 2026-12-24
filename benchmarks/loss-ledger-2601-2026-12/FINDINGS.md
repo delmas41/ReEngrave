@@ -3534,3 +3534,52 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   pages or in his judged tiles.
 - NOT VERIFIED: the two read-time switches did not run in the re-read; cells paired by number; the whole-movement split by
   owner reason; the Novello record predates 2.635-A.
+
+## 2.626, round 3 (2026-12-24 08:00-11:55; Opus lane; `origin/lane-2.626-r3` b3c9dbde4, rounds 1 and 2 and main merged; switches `OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING` (rounds 1-3), `OMR_HALF_NOTE_PLACE_UNDECIDED_IS_BLUE` and `OMR_ARC_END_ON_A_TALL_BOX_TAKES_ITS_HEAD` (new), all allow-lists, OFF; STAGED GATHER + ADJUDICATE + the restated pitch + EXPORT's blue; FRESH page reads of full-size Litolff pp 3, 5, 9 and Brahms pp 1, 4 on the final head, read without the title page; scratch `l2626r3/` -- `fresh/cmp.*.json` ON against unset, `fresh/cmp3.*.json` round 3 alone, `a2/` the cached records; the lane's counts, THE COMPARE FILES SCORED AGAIN BY THE MANAGER and each moved row's plain / blue / marked state read from them): CLEAN -- BASSOON 94 CARRIES ITS TIE, CLARINET 296 AND BASSOON 157 ARE NO LONGER HIDDEN (wrong, now blue), RIGHT -> WRONG 0, NOTHING NEW WRITTEN WRONG AND PLAIN OUTSIDE A MARKED BAR; TO LAND
+- CAUSE (the lane's): all three were one fault -- a value answered from a BOX though the ink had already said something else.
+  Clarinet 296 and Bassoon 157: the half-note reader read the head's place along its stem and held it back only because an
+  accidental beside it was not bound to a head; `restate_pitch` then wrote the box's place, plain. Bassoon 94: the tie was bound
+  to a box 2.8 spaces tall holding the head, the tie's end and a dynamic's stroke, and tie-or-slur was judged at that box's
+  place. Viola 94: the `f`'s box covered the whole head, so the ink-owner check gave the head's ring to the letter. PROCESS
+  LESSON: a reading that is held back must still travel downstream as a doubt, or the next stage quietly falls back to the box.
+- (a) A HALF-NOTE PLACE READ BUT NOT DECIDED IS BLUE (`half_note_heads_along_stem.undecided_place`,
+  `consequences._half_note_undecided_verdict` from `restate_pitch`; EXPORT paints it through `stacked_upper_guess_of`; switch
+  `OMR_HALF_NOTE_PLACE_UNDECIDED_IS_BLUE`). Where the place read along the stem and the box's place name two different notes,
+  the ink's note is written blue with the box's note as the other choice. Never where both give one name; never a far head;
+  never where no single place was read; never past the space just outside the staff; never a box refused as a head. Dry run:
+  three judged heads where the two differ -- Oboes 49 (his F5), Bassoon 157 (his A3), Clarinet 296 (his G#4) -- the ink's
+  place is his in all three; no right head changes (107 right and 10 wrong heads where the two agree are untouched). The
+  written place: INK; the other choice: the box, labelled so.
+- (b) AN ARC END BOUND TO A BOX TALLER THAN ONE HEAD BELONGS TO THAT HEAD'S ONE HEAD-SIZED BOX on the same staff
+  (`arc_claim.head_for_a_tall_box_end` from `ownership._tall_box_ends_to_their_heads` in `_page_binding`; switch
+  `OMR_ARC_END_ON_A_TALL_BOX_TAKES_ITS_HEAD`). Never a head-sized bound box; never with zero or two head-sized boxes; never
+  another staff's box. Dry run: only Bassoon 94 changes kind (his: tied); two other tall cases keep theirs; Brahms has none.
+  STILL BOX, and said so: which head is chosen by box sizes and the page-head group, and tie-or-slur is still judged from box
+  positions (`positions_local`) -- on the ledger with Probe BZ's `_relation` row.
+- (c) THE CLOSED RING IS KEPT IN THE INK-OWNER REFUSAL TOO (`notehead_precision._dynamic_ink_ring_kept` in
+  `_ink_owner_refusal`, round 1's rule and switch): reads Viola 94 on round 2's cached record; on the FRESH read round 2's
+  GATHER step already gives the ring back, so (c) changes nothing there. (d) A FIXTURE TEST for round 2's `ink_owner.ask`
+  lines from the real Trumpet 98 rows.
+- CONTROLS: `test_staged_2626r3_controls.py`, 29 tests from real marks (Clarinet 296, Bassoon 274, Bassoon 94's boxes, the p5
+  twins, the p2 tall box, Viola 94's pixels, the ff letter piece, the Brahms `f` tail, Trumpet 98); each of the 9 guards taken
+  out fails at least one test.
+- PROOF, FRESH READS, ALL SWITCHES ON AGAINST UNSET (the manager's scoring; unset = main byte for byte on both records,
+  `cmp`): p3 Bassoon 94 pitch, value, tie unwritten -> right, plain; Viola 94 pitch, value, tie unwritten -> right, plain;
+  Violin 94's lower note newly written B4 BLUE where the truth has Bb4 (the flat is not read in that bar: the upper note is B5
+  plain in BOTH arms -- an older accidental loss; this move is round 2's). p5 Bassoon 157 Bb3 plain -> Ab3 BLUE (truth A3;
+  wrong both ways, no longer hidden); Cello 168 C2 pitch and value unwritten -> right, blue. p9 Clarinet 296 newly written G4
+  BLUE (truth G#4), its value right; Bassoon 296 Eb4 pitch and value unwritten -> right plain, its extra slur gone (wrong ->
+  right), its tie unwritten -> wrong inside a bar MARKED "arc: tie or slur unread". Brahms p4 Clarinet 69 newly written C6 BLUE
+  (truth C#6; the sharp read as a natural, round 2's move), value right; Brahms p1 nothing. RIGHT -> WRONG 0 on every page;
+  UNWRITTEN -> WRONG WRITTEN PLAIN AND UNMARKED 0.
+- ROUND 3 ALONE (ON against round 2's switch only): three rows move -- Bassoon 94's tie wrong -> right; Bassoon 157 and
+  Clarinet 296 wrong plain -> wrong blue. On the cached records with the title page (pp 1, 2, 3, 5, 7, 8, 9; Brahms 1, 4):
+  right -> wrong 0; Oboes 49 comes right (Eb5 -> F5, and its tie), blue.
+- TESTS (the lane's files, read by the manager): the whole fast tier once, all three switches ON, on b3c9dbde4 -- 14,871
+  passed, 0 failed; the symbol set unset 513 passed.
+- FOR THE LEDGER, each under its own cause: Violin 94 (a flat not read: Bb5 written B5 plain, Bb4 now B4 blue); Brahms
+  Clarinet 69 (a sharp read as a natural); Bassoon 296's tie (marked); Bassoon 157 and Clarinet 296 are now blue with the
+  accidental still missing (A3 written Ab3 from the key; G#4 written G4) -- accidental losses, no longer place losses; (b)'s
+  tie-or-slur by box positions. NOT VERIFIED: the fresh reads have no title page (red bars are not marked the same way there;
+  the marked state of Bassoon 296 is the scorer's `seen: marked` in both the fresh and the cached files); Oboes 49 was not in
+  the fresh sample; no third publisher.
