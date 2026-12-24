@@ -9,6 +9,7 @@ sys.path.insert(0, "/private/tmp/claude-501/s/939606582134/scratchpad/l2631/r5")
 import numpy as np
 import finder5 as F
 import count4 as C4
+import inkkind as IK
 import s3helper
 L = "/private/tmp/claude-501/s/939606582134/scratchpad/l2631"
 PL, TAG = sys.argv[1], sys.argv[2]
@@ -33,7 +34,11 @@ for p in sorted(set(r["page"] for r in r3)):
         a = AM.get(key(r))
         m = a["m"] if a else {}
         n, why, stack = C4.heads_of(m) if m else (None, "cannot:no_step_a", [])
-        if n is None:
+        enc_ = IK.enclosed(B, m) if m else None; ik_ = IK.kind_of(enc_)
+        if os.environ.get("R5_KIND", "0") == "1" and n is not None and ik_ is not None and ik_ != r["kind"]:
+            # r5 step 4: black or hollow from the head's own ink; where the ink and the record's type disagree: cannot tell
+            f = dict(ok=False, why="kind:ink_" + ik_ + "_record_" + r["kind"])
+        elif n is None:
             f = dict(ok=False, why="count_" + why)
         else:
             D = m["D"]; given = []
@@ -49,6 +54,7 @@ for p in sorted(set(r["page"] for r in r3)):
                 f = dict(ok=False, why="error:" + repr(e)[:100])
             F.GIVEN = None
             f["stepA_n"] = n
+        f["enc"] = enc_; f["ink_kind"] = ik_
         out.append(dict({k_: r[k_] for k_ in ("page", "sys", "staff", "cell", "t", "his", "got", "lab", "where", "box", "type", "kind", "side",
                                                "clef_used", "q_his", "q_ours", "his_mass")}, f=f, f3=r["f"], hc=a["hc"] if a else None, m=m))
     print(p, len(out), file=sys.stderr, flush=True)

@@ -114,6 +114,15 @@ def find(B, box, lines, side, sz, debug=False):
                 continue
             kept.append(b)
         bands = kept
+    if os.environ.get("R5_STAFFLINE", "1") == "1" and len(bands) >= 2:
+        # r5: lines are counted from the staff's own outer line (read locally at the head, F2.local_staff), never from whatever
+        # stroke the scan meets first -- a sliver of a dynamic or the staff's inner line in two pieces put an extra 'line' in front
+        # and moved every count by one line (Flute 221)
+        k_edge = sign * (edge - rows[0])
+        i_out = min(range(len(bands)), key=lambda i: abs((bands[i][0] + bands[i][1]) / 2.0 - k_edge))
+        if i_out >= 2:
+            out["r5_staffline_shift"] = i_out - 1
+            bands = bands[i_out - 1:]
     # a one-sided band must be one-sided because something covers that side: keep it only where at least one row is not 'both'
     # and it is no thicker than a line (a covered side seen on every row of a thick stroke is a mark's edge, not a line)
     bwhy = []
