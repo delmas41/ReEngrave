@@ -10,7 +10,6 @@ THE CONTROLS ARE REAL CASES (rule 7): the saved arguments `_place_items_in_time`
 (an empty fate list) puts Horn 68 and Clarinet 10 back in the refused bars."""
 import collections
 import gzip
-import inspect
 import json
 import os
 import pathlib
@@ -54,9 +53,11 @@ class TestTheSwitch(unittest.TestCase):
             self.assertFalse(E.cut_off_piece_is_another_bars_enabled())
 
     def test_the_fates_are_the_adjudicators_own_reason_words(self):
-        from tools.omr.staged.adjudicators import family_precision, notehead_precision
-        self.assertIn('reason="clipped_fragment"', inspect.getsource(notehead_precision))
-        self.assertIn('reason="rest_clipped_by_crop"', inspect.getsource(family_precision))
+        from tools.omr.staged import adjudicators  # noqa: F401  (registers every decider)
+        from tools.omr.staged.adjudicate import REGISTRY
+        from tools.omr.staged.record import Q
+        self.assertIn("clipped_fragment", REGISTRY[Q.NOTEHEAD_IS_NOT_A_NOTEHEAD].reasons)
+        self.assertIn("rest_clipped_by_crop", REGISTRY[Q.REST_IS_NOT_A_REST].reasons)
         self.assertEqual(E._CUT_BY_THE_STRIPS_EDGE_FATES,
                          {"not_a_notehead:clipped_fragment", "not_a_rest:rest_clipped_by_crop"})
 
