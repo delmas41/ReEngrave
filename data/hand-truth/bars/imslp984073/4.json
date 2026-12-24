@@ -1804,9 +1804,9 @@
      1003.0
     ]
    },
-   "events": "Cb3+D4/2",
+   "events": "Cb3+C4/2",
    "marks": "slur-stop@0",
-   "note": null,
+   "note": "the lower C flat is his 2.593 answer (12-18); the upper note is C",
    "kinds_complete": [
     "notes",
     "rests",
@@ -1820,9 +1820,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p4.jsonl",
-    "sheets": "2593 tile out/print/2593-r13/litolff4_bassoon_88_89_for_sean.png (origin/lane-2.593)",
+    "sheets": "full-size strip 2026-12-23 (manager sheet out/print/questions-1223/print_differs_from_answers.png; DECISIONS main dc553d764)",
     "n": 43,
-    "said": "Asked on one tile (lane 2.593 r13, 2026-12-18, Bassoon staff from clef and key through bar 89, a box on each tied lower note): \"Is the tied lower note in bar 89 a C-flat -- C-flat or C natural?\" Sean: \"Cb\""
+    "said": "There is a sheet with 9 tiles and then one with 4 all of the answers look different than what it says I said. Oboes bar 32 F bassoon bar 89 C oboe 249 G flute 168 is a box around 2 notes A Nat and Eb."
    }
   },
   {

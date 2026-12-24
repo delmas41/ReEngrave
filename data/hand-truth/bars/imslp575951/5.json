@@ -6893,9 +6893,9 @@
      ]
     }
    },
-   "events": "An5+C6+Eb6/2~",
+   "events": "An5+Eb6/2~",
    "marks": "f@0",
-   "note": null,
+   "note": "his 12-13 answer ('Nat sign only on the A') stands; two notes on the stem, no C",
    "kinds_complete": [
     "notes",
     "rests",
@@ -6909,9 +6909,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p6.jsonl",
-    "sheets": "batch-03 2dd7326dc",
+    "sheets": "full-size strip 2026-12-23 (manager sheet out/print/questions-1223/print_differs_from_answers.png; DECISIONS main dc553d764)",
     "n": 112,
-    "said": "112 Nat sign only on the A."
+    "said": "There is a sheet with 9 tiles and then one with 4 all of the answers look different than what it says I said. Oboes bar 32 F bassoon bar 89 C oboe 249 G flute 168 is a box around 2 notes A Nat and Eb."
    }
   },
   {

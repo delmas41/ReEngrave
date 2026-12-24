@@ -1131,9 +1131,9 @@
      681.0
     ]
    },
-   "events": "r/8 G5/8*3 || R",
+   "events": "r/8 F5/8*3 || R",
    "marks": "p",
-   "note": null,
+   "note": "his 12-13 answer on this bar (a p, two voices, the hanging whole rest) stands; the three eighths are F",
    "kinds_complete": [
     "notes",
     "rests",
@@ -1147,9 +1147,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
-    "sheets": "02d79000c",
+    "sheets": "full-size strip 2026-12-23 (manager sheet out/print/questions-1223/print_differs_from_answers.png; DECISIONS main dc553d764)",
     "n": 15,
-    "said": "Bar 15, has a P for piano, and it should be two voices. There's also a whole note rest, or in this case it's a whole note rest hanging off the bottom of the staff."
+    "said": "There is a sheet with 9 tiles and then one with 4 all of the answers look different than what it says I said. Oboes bar 32 F bassoon bar 89 C oboe 249 G flute 168 is a box around 2 notes A Nat and Eb."
    }
   },
   {

@@ -614,9 +614,9 @@
      685.0
     ]
    },
-   "events": "F5+Ab5/2",
+   "events": "Eb5+G5/2",
    "marks": "fermata@0",
-   "note": null,
+   "note": "his 12-13 answer (the fermata) stands; the top note is G",
    "kinds_complete": [
     "notes",
     "rests",
@@ -630,9 +630,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
-    "sheets": "batch-01 df4f646a5",
+    "sheets": "full-size strip 2026-12-23 (manager sheet out/print/questions-1223/print_differs_from_answers.png; DECISIONS main dc553d764)",
     "n": 11,
-    "said": "11 missing a fermata"
+    "said": "There is a sheet with 9 tiles and then one with 4 all of the answers look different than what it says I said. Oboes bar 32 F bassoon bar 89 C oboe 249 G flute 168 is a box around 2 notes A Nat and Eb."
    }
   },
   {
