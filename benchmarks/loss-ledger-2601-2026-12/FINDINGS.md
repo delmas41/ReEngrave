@@ -3712,3 +3712,39 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   ready second witness for that lane.
 - NOT VERIFIED: the cut-offs (one line's thickness, half the head on its far side, head widths within 25-30% of the page's)
   were chosen by looking at these dry runs, not measured on marks Sean has judged; the carried truth; the Novello reading.
+
+## Probe CE: Sean's "Yes, blue" counted on today's files -- a sign seen before a note and not tied to one (2026-12-24 about 12:45-13:10; Opus, read-only; re-adjudicated the saved gathers on today's main with lane 2.626; every sign box and every right note on the truth pages, no sample; the manager looked at two of its sheets -- `sheet_wrong_0.png`: five hidden-wrong notes, each with a real sign or a stacked column of signs standing right before a two-note chord; `sheet_right_0.png`: right notes that would turn blue, two of the five an EIGHTH REST boxed as a double sharp, three the chord's other note; files `probe-CE/` in the manager's scratchpad: `dry.py`, `score.py`, `bynote.py`, `nov.py`, `cases.json`, `notes_wide.json`, the sheets, `led_fs/`, `led_bra/`): AS HE PRICED IT THE RULE HOLDS -- 15 WRONG NOTES MADE VISIBLE FOR 15 RIGHT TURNED BLUE -- BUT 8 OF THE 15 RIGHT ARE EIGHTH RESTS BOXED AS SIGNS AND 7 ARE THE CHORD'S OTHER NOTE, AND THE LARGEST GROUP OF UNPLACED SIGNS FILES NOTHING AT ALL TODAY. NOT YET: THE SIGN'S OWN INK MUST BE READ FIRST (ROUND 2 SENT)
+- CAUSE (STAGED): EXPORT's `export.guess_of` / `one_ink_guess_of` look only at the written note's own pitch and accidental
+  readings. (i) A sign left open in ADJUDICATE -- `adjudicate_accidental_owner` abstains `ambiguous_height` or
+  `one_ink_absorbed`, sometimes with its candidate heads listed -- is never part of any note's evidence. (ii) THE LARGER
+  GROUP: a sign whose height was never read is dropped in GATHER (`gather.file_accidental_position`, rule 8:
+  `class_sign_stands` False -- the box over-tall, or the strokes rule out the detector's kind) and files NO ROW AND NO
+  REASON, so no later stage can see a sign was there. The connection belongs in ADJUDICATE (where the abstention and its
+  heads exist), EVALUATE sets the guess, EXPORT writes it; for (ii) the fact must first be filed at GATHER. PROCESS LESSON:
+  a refusal that files nothing can take no later ruling -- every refusal files its box and its reason.
+- LINE 1, every sign box (Litolff 845 | Brahms 595): tied to a note 417 | 362; same ink tied through another box 239 | 175;
+  key signature 53 | 30; (a) refused as claimed by a barline or another page mark 12 | 5 (ink the reader refused as not a
+  sign -- excluded by the ruling's own wording); (b) owner left open 14 | 0; (c) given to another staff 5 | 1 (reaches no
+  note of its own staff); (d) height never read 31 | 10; (e) no note in reach 74 | 12. Only (b), (d), (e) are this rule.
+- LINE 3, dry run on today's verdicts, once per note, heads on the sign's own staff only, 0 pitches changed, 0 invented
+  (wrong made visible, in brackets those whose two readings include his answer / right turned blue): WIDE 14 (11) / 15 on
+  Litolff and 1 (1) / 0 on Brahms -- (b) 6 (4) / 3, (d) 10 (6) / 10, (e) 2 (1) / 4; without double-sharp boxes 14 (11) / 10;
+  NARROWEST (no double-sharp box, the filed height within half a line or space or a box one sign tall, at most two heads)
+  6 (6) / 3, Litolff only.
+- THE 15 RIGHT TURNED BLUE: 8 are eighth rests boxed as signs (five double-sharp boxes: Clarinets 22, Cello and Bass 81, Horn
+  278, Bassoon 250, Contrabass 250; three flat boxes: Violin 299, Violin 248 twice; only 3 have a rest box on file) and 7 are
+  the chord's other head or the next note inside the tall box's height (Clarinets 18 A3, Clarinet 101 B5 and C5, Bassoon 285
+  C3, Clarinet 302 E5, Bassoon 211 Eb4, Viola 298 Eb4).
+- THE GUESS WOULD CARRY THE WRONG KIND (the box's) at Violin 170 (sharp box, his A natural), Bassoon 261 B2 (sharp box, his B
+  natural), Clarinet 302 (flat box, his C sharp): stacked columns of two different signs in one box.
+- INK OR BOX TODAY: the sign's height box; its kind ink where filed, the detector's class where not; its reach sideways box
+  edges; the head's place box and ink.
+- NOVELLO (old-tree record re-exported): wide 3 notes blue -- one a real unread flat, two a stem; narrowest keeps the flat.
+- THE PROBE'S QUESTION ("could go with either note: both blue, or only the note the sign stands level with?") is NOT put to
+  Sean: page-facts already has "an accidental goes with its note"; OURS: the note the sign's own ink stands level with; both
+  only where the ink cannot say. What is missing is the reading of that ink, not a convention.
+- VERDICT: NOT YET. Next: read each unplaced sign's own ink outside the pipeline -- a sign or a rest; one sign or a column of
+  two; the kind and the line or space of each -- then count again (round 2, read-only). The filing gap (ii) is a GATHER
+  wiring item for whichever lane builds this.
+- NOT VERIFIED: the twin test is a box-overlap rule of the probe's; notes joined to the truth by bar and written pitch;
+  Brahms rasters not checked for coordinates; the carried truth; every page look beyond the two sheets is the probe's.
