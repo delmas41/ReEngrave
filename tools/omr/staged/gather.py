@@ -17648,6 +17648,36 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
     letter_canvas = (_canv == 0) if (_canv is not None and getattr(_canv, "shape", None) == getattr(binary, "shape", None)) else None
     from . import page_tremolo as _PTR
     _slash_letters_on = _PTR.in_order_enabled()                    # ROADMAP 2.623 round 6 step 2 (switch OMR_SLASH_READ_IN_ORDER_BY_INK, built OFF)
+    from .adjudicators import notehead_precision as _NPH
+    _heads_back_on = _NPH.hollow_head_on_a_dynamic_enabled()        # ROADMAP 2.626 round 2 (switch OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING, built OFF)
+    _page_heads: Dict[str, Optional[Tuple[float, float]]] = {}
+
+    def _boxes_by_key() -> None:
+        """ROADMAP 2.626 r2: every detector box of the page by its glyph key (page px) -- the same table `_own_ink` fills, filled once."""
+        if _box_by_key:
+            return
+        for ck, dets in detections.items():
+            sub = Subject.from_key(ck)
+            c = cell_of.get((sub.system, sub.staff, sub.cell))
+            if c is None:
+                continue
+            for gi, d in enumerate(dets):
+                pb = _page_box(c, d)
+                if pb is not None:
+                    _box_by_key[R.glyph(p, sub.system, sub.staff, sub.cell, gi).to_key()] = [float(v) for v in pb]
+
+    def _page_head(kind: str) -> Optional[Tuple[float, float]]:
+        """ROADMAP 2.626 r2: THIS page's own head of `kind` (`Q.PAGE_SIZE`, ROADMAP 2.616, filed before the page-wide pass): (width_sp, height_sp)
+        medians, or None (cannot tell). Page only -- the document's pool is filed after the last page."""
+        if kind not in _page_heads:
+            got = None
+            for r_ in log.rows(Q.PAGE_SIZE, page_sub):
+                pd = r_.detail or {}
+                w_, h_ = (pd.get("width_sp") or {}).get("median"), (pd.get("height_sp") or {}).get("median")
+                if r_.value == kind and w_ and h_:
+                    got = (float(w_), float(h_))
+            _page_heads[kind] = got
+        return _page_heads[kind]
 
     def _own_ink(sys_idx: int, area: Sequence[float], source: str, bi: Dict[str, Any], own: Iterable[str], metronome_note: Optional[Sequence[float]] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
         """ROADMAP 2.378 stage 5: the word's own letters (`word_ink.name_letters`) as page strokes, and the register's `boxes_inside` cut to the boxes whose ink the
@@ -17703,6 +17733,18 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
             # stem that crosses the box (`word_ink.letter_ink`) -- and the claim saves that ink (page px row runs) so a later page-wide reader takes it from the claim, not from the box
             # r3: the letter ink split from the beams by ink, already measured by `_file_sparing` (`letter_mask`), is saved as it is
             m = extra.pop("letter_mask", None)
+            if m is not None and _heads_back_on and extra.get("heads_own_ink"):
+                # ROADMAP 2.626 round 2 (switch OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING, built OFF): where a notehead was given its own ink back, the claim holds a notehead box
+                # by the share of the box's ink that is the LETTERS' ink, never by the share inside the piece's rectangle (Violin bar 268: the second f's rectangle covers half the
+                # G5's oval, 0.505; the letters hold none of it). Only notehead boxes; every other box as today.
+                _boxes_by_key()
+                for key in [k_ for k_, e in bi.items() if str(e.get("cls", "")).startswith("notehead") and not e.get("named") and k_ in _box_by_key]:
+                    bx = [int(round(v)) for v in _box_by_key[key]]
+                    box_ink = (binary[max(0, bx[1]):bx[3] + 1, max(0, bx[0]):bx[2] + 1] == 0)
+                    on_letters = float((box_ink & m[max(0, bx[1]):bx[3] + 1, max(0, bx[0]):bx[2] + 1]).sum()) / max(1.0, float(box_ink.sum()))
+                    if on_letters < _WI.INSIDE_SHARE_MIN:
+                        extra.setdefault("heads_left_out_by_ink", {})[key] = round(on_letters, 3)
+                        del bi[key]
             if m is None:
                 m = _WI.letter_ink(binary == 0, area, _sp(sys_idx), canvas=letter_canvas)
             extra["letter_ink_runs"] = _WI.ink_runs(m)
@@ -17737,6 +17779,17 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
     from . import page_ledger as _PL
     ledger_on = _PL.enabled()
 
+    def _a_head_keeps_its_ink(sys_idx: int, area: Sequence[float]) -> bool:
+        """ROADMAP 2.626 r2: does a notehead box inside this dynamic's box hold a ring or oval of its own (`word_ink.heads_given_back`, the letters split by ink first)?"""
+        marks = _page_boxes(sys_idx, lambda n: n.startswith(DYNAMIC_SPARES) and not n.startswith(("stem", "beam")))
+        if not any(str(n).startswith("notehead") for _b, n in marks):
+            return False
+        m, _stems = _WI.letter_parts(binary == 0, area, _sp(sys_idx), canvas=letter_canvas)
+        if not m.any():
+            return False
+        _held, asked = _WI.heads_given_back(binary == 0, m, marks, _sp(sys_idx), _page_head)
+        return any(a.get("why") == "own_ink" for a in asked)
+
     def _file_sparing(sys_idx: int, area: Sequence[float], source: str, why: str, **extra: Any) -> None:
         """ROADMAP 2.284b (flag `OMR_PAGE_LEDGER_OWNS`): a dynamic letter / in-staff word claims its OWN ink, READ, on the page-wide pass -- the ink
         components of its box that neither lie in nor touch a note-family detector box (`DYNAMIC_SPARES`: head, stem, flag, beam, rest,
@@ -17757,6 +17810,15 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
                 from . import slash_in_order as _SIO
                 _nl = _SIO.letters_not_through_a_stem(pws, page_map, area)
             m, stems = _WI.letter_parts(binary == 0, area, sp_, canvas=letter_canvas, not_letters=_nl)
+            if _heads_back_on and m.any():
+                # ROADMAP 2.626 round 2 (switch OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING, built OFF): a notehead the letters reach into keeps its OWN ink -- the ring closed round
+                # paper or the filled oval, grown to this page's own head size (`word_ink.heads_given_back`) -- and the letters give it up (Sean 2026-12-02). The same as
+                # `letter_parts(..., not_letters=)`: held out last. Never a letter's tail or hook (neither shape), never a box holding the bulk of the letters' ink.
+                held, asked = _WI.heads_given_back(binary == 0, m, marks, sp_, _page_head)
+                if asked:
+                    extra["heads_own_ink"] = [dict(a, given_px=int(a.get("given_px") or 0)) for a in asked]
+                if held.any():
+                    m = m & ~held
             kept, spared = _WI.spare_marks(m, marks, sp_, stems=stems)
             if spared:
                 extra["marks_left_out"] = spared
@@ -18081,6 +18143,14 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
                                       owner_row=run["rows"][0], letter_rows=list(run["rows"]), text=run["text"], category="dynamic")
                         continue
                     _count("word:dynamic_letters:inside_a_staff")
+                    continue
+                if _heads_back_on and ledger_on and _WI.letter_ink_enabled() and _a_head_keeps_its_ink(s, run["box"]):
+                    # ROADMAP 2.626 round 2 (switch OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING, built OFF): a spelled dynamic standing outside the staff claims its whole box, so a
+                    # notehead inside the box is the word's by BOX (full-size Litolff p8 Violin bar 268: the G5's oval, 0.99 of it inside the ff's box). Where a notehead's own ring or
+                    # oval stands in the box, the dynamic claims its letters' own ink instead (`_file_sparing`, as inside a staff); anywhere else it is filed as today.
+                    _count("word:dynamic_letters:outside_a_staff_by_ink_round_a_head")
+                    _file_sparing(s, run["box"], "dynamic_letters", "outside_staff", own=[key_of_row[i] for i in run["rows"]],
+                                  owner_row=run["rows"][0], letter_rows=list(run["rows"]), text=run["text"], category="dynamic")
                     continue
                 _file(s, run["box"], CL.OWNER_WORD, "dynamic_letters", own=[key_of_row[i] for i in run["rows"]],
                       owner_row=run["rows"][0], letter_rows=list(run["rows"]), text=run["text"], category="dynamic")

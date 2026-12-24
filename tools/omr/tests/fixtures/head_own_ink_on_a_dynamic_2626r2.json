@@ -1,0 +1,188 @@
+[
+ {
+  "key": "fs_p3_3_0_8_11_6",
+  "pub": "fs",
+  "page": 3,
+  "claim": "system/3/0",
+  "role": "hollow_given_back",
+  "why": "Viola bar 94, D4 half note on his truth page (\"109 is correct\"), its ring run into an ff; lost today claimed_by:page_claim",
+  "spelling": "f",
+  "sp": 30.75,
+  "origin": [
+   3874,
+   2786
+  ],
+  "page_size": {
+   "black": [
+    1.4088,
+    1.3233
+   ],
+   "half": [
+    1.4643,
+    1.4794
+   ]
+  },
+  "heads": [
+   {
+    "subject": "glyph/3/0/8/11/6",
+    "cls": "noteheadHalfInSpace",
+    "box": [
+     76.55,
+     46.45,
+     126.97,
+     90.73
+    ]
+   }
+  ]
+ },
+ {
+  "key": "fs_p8_8_1_7_6_6",
+  "pub": "fs",
+  "page": 8,
+  "claim": "system/8/1",
+  "role": "black_given_back",
+  "why": "Violin bar 268, the G5 of his G3+D4+Bn4+G5 (his tile 167 \"a quadruple stop ... then a high G\"), its oval in the ff's letter ink; lost today claimed_by:word",
+  "spelling": "ff",
+  "sp": 30.75,
+  "origin": [
+   2710,
+   5837
+  ],
+  "page_size": {
+   "black": [
+    1.3941,
+    1.3368
+   ],
+   "half": [
+    1.4671,
+    1.4667
+   ]
+  },
+  "heads": [
+   {
+    "subject": "glyph/8/1/7/6/6",
+    "cls": "noteheadBlackInSpace",
+    "box": [
+     112.06,
+     89.49,
+     153.68,
+     143.33
+    ]
+   }
+  ]
+ },
+ {
+  "key": "fs_p3_3_1_7_4_12",
+  "pub": "fs",
+  "page": 3,
+  "claim": "system/3/1",
+  "role": "black_letter_piece",
+  "why": "a black-head box on the stroke of an ff (no note on his truth page there; Probe BN: a letter piece rightly refused)",
+  "spelling": "ff",
+  "sp": 30.75,
+  "origin": [
+   1882,
+   5784
+  ],
+  "page_size": {
+   "black": [
+    1.4088,
+    1.3233
+   ],
+   "half": [
+    1.4643,
+    1.4794
+   ]
+  },
+  "heads": [
+   {
+    "subject": "glyph/3/1/7/4/12",
+    "cls": "noteheadBlackOnLine",
+    "box": [
+     137.62,
+     46.87,
+     170.22,
+     69.01
+    ]
+   }
+  ]
+ },
+ {
+  "key": "br_p4_4_0_3_10_6",
+  "pub": "br",
+  "page": 4,
+  "claim": "system/4/0",
+  "role": "hollow_letter_piece",
+  "why": "Brahms half-head box on an f tail (no note on his truth page there; Probe BN: a letter piece rightly refused)",
+  "spelling": "ff",
+  "sp": 27.5,
+  "origin": [
+   5050,
+   1066
+  ],
+  "page_size": {
+   "black": [
+    1.3969,
+    1.2039
+   ],
+   "half": [
+    1.5771,
+    1.1672
+   ]
+  },
+  "heads": [
+   {
+    "subject": "glyph/4/0/3/10/6",
+    "cls": "noteheadHalfInSpace",
+    "box": [
+     71.15,
+     94.0,
+     96.96,
+     107.6
+    ]
+   }
+  ]
+ },
+ {
+  "key": "fs_p1_1_1_8_6_8",
+  "pub": "fs",
+  "page": 1,
+  "claim": "system/1/1",
+  "role": "black_head_and_its_sliver",
+  "why": "p1 bar 8 (sf): a black head under the s f -- box 8/6/8 its oval, box 9/6/8 a sliver of the same ink filed on the next cell",
+  "spelling": "sf",
+  "sp": 30.75,
+  "origin": [
+   2536,
+   6037
+  ],
+  "page_size": {
+   "black": [
+    1.3893,
+    1.3469
+   ]
+  },
+  "heads": [
+   {
+    "subject": "glyph/1/1/8/6/8",
+    "cls": "noteheadBlackInSpace",
+    "box": [
+     113.45,
+     61.71,
+     152.82,
+     98.6
+    ]
+   },
+   {
+    "subject": "glyph/1/1/9/6/8",
+    "cls": "noteheadBlackInSpace",
+    "box": [
+     114.25,
+     88.0,
+     149.92,
+     98.45
+    ]
+   }
+  ]
+ }
+]
