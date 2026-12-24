@@ -2558,3 +2558,54 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   stem), and a third is line-to-line or space-to-space -- so the covered head's line FOLLOWS from the other head's; no stub is
   needed.
 
+## Probe BV, round 2 (2026-12-23 evening; the same Opus agent, read-only, eighty minutes; Sean: "Send them all back"; STAGED; dry runs on the REAL path -- the saved gathered records re-adjudicated and re-exported with the rule patched in at call time, scored with the bar-truth scorers; the unpatched arm reproduced the 12-22 runs exactly on two Litolff records; the probe's counts, nothing checked by the manager; `probe-BV/r2/`, `j3.py`, `j3_rows.json`): "A BEAM ON THE STEM KEEPS THE HEAD BLACK" READS ALL 8 TARGETS AND CHANGES NO RIGHT LENGTH -- BUT ONE EXTRA NOTE APPEARS (Bassoon 278) AND ONE NEW WRONG PITCH IN BLUE (Violin 95): NOT YET, UNTIL THOSE TWO ARE EXPLAINED. THE OTHER TWO JOBS ARE NOT LANES
+- CAUSE / LESSON (the probe's): jobs 1 and 2 share a root. `adjudicate_duration` reads the head's fill BEFORE the beams; once a
+  black head reads hollow, rule 2.43 ("open heads are never beamed except tremolo") sets its beam count to ZERO, so the beam
+  joined to its stem -- a witness from a different mark -- is thrown away; then the stem-value vote (`stem_value.py`) makes the
+  whole stem a half if any head on it is a decided hollow, and `share_stem_value` writes that onto every stem-mate. The string
+  exception (2.447, `_string_note_keeps_its_length`) keeps a head's own length only when its beams and flags equal the stem's,
+  so it fired in no case we have. A RULE THAT SILENCES ANOTHER WITNESS (by zeroing its count) TURNS ONE WRONG READING INTO THE
+  STEM'S ANSWER; the order of reads inside ADJUDICATE decides what survives.
+- JOB 2, a beam on the stem keeps the head black (acted on 13 Litolff heads, 1 Brahms): the 8 targets come right (Violin 95
+  Bb4/Bb5, Violin 243, Bassoon 248 G2/G3, Bassoon 278 F4/Ab4, Violin 281 -- the 5 lost and 3 stem-mates); also 11 values written
+  right where nothing was, 12 extra notes gone, red bars down 2, 2, 3, 0; Bassoon 102 and Clarinet 149 stay halves; 0 values right
+  -> wrong. FAILS ON TWO ROWS: Bassoon 278 an extra Ab4 written at beat 2 (the bar adds to 2.5 against 2: the one right -> wrong,
+  p9); Violin 95 beat 1 Bb5 written Ab5 in blue (the one unwritten -> wrong, p3). TREMOLO GUARD: 107 heads on cells where his
+  truth has a slash -- none had beam ink at the stem, so the guard (the stem's Q.STEM_SLASH row) skipped nothing and has NOT been
+  shown able to fail. THREE LINES: the situation 8 lost | 7 right on Litolff, 0 | 0 Brahms; the rule (ours; the convention is
+  2.43's own, read the other way): a head whose stem carries a beam is black unless a tremolo stroke crosses the stem; dry run
+  reads 8, changes 0 right lengths, INVENTS 1. NOT YET.
+- JOB 1, `share_stem_value` does not overwrite a stem-mate decided from its own marks: strings only -- fires on 5 + 1 stems, moves
+  one bar (Violin 95: two wrong halves gone, two notes newly right in blue, one new wrong pitch in blue); every staff -- loses 14
+  right pitches and 3 right ties (decided heads in conflict leave the file). NOT A LANE.
+- JOB 3, flags both ways (unbeamed notes he marks an eighth or shorter): flag boxed and right 132 | 313; right from ink with no
+  box 13 | 4; left open 2 | 3; too many hooks 0 | 1; never boxed 9 | 17 (almost all beamed notes or stem-mates, not flag cases).
+  2.615's reader stays silent on the opens through its own conditions ("beams clear of the head"; flags disputing the old tip
+  reader); with the gate lifted it reads 4 of 5 and invents 0 on 1,221 quarter-or-longer heads. Reach 2 notes a publisher; the
+  hook count untested. NOT A LANE.
+- THE PROBE'S QUESTIONS: (1) a hollow head and a beamed head on one stem on a string staff -- which is the note? (2) is a beamed
+  stem with a hollow-looking head ever a half without a stroke on it? MANAGER: (2) is rule 2.43's own convention (open heads are
+  never beamed except tremolo) and is not put to Sean again.
+- NOT VERIFIED: the Brahms head acted on; three Brahms rows did not reproduce as lost; job 3's blue count fell 470 -> 431 and
+  247 -> 241 with no duration verdict changed (the drop is in INFER's clef gap-fill; cause unknown); f078 and Brahms baselines
+  not compared with saved runs.
+
+## The four probes' second rounds side by side (2026-12-23 evening; manager; OURS)
+- WHAT BECAME A LANE: one -- the neighbouring staff's cut-off piece (BW; ROADMAP 2.633, 18 Brahms rows, wiring only).
+- ONE STEP SHORT: "a beam on the stem keeps the head black" (BV job 2): 8 lost notes and about 20 more items, invents 1.
+- NOT LANES: cutting stacked signs apart (BU: 14 right notes broken); `share_stem_value` (BV); flags (BV: reach 2); the twin and
+  box rules for dynamics (BX).
+- MARKING THE DOUBT, sized by two probes: dynamics 21 hidden wrong marked for 40 right turned blue; accidentals 13 for 15.
+  About 34, not the 100 the first rounds suggested. The largest hidden groups carry NO doubt on record (an `sf` whose s was
+  never boxed; a tall box that files nothing is the one exception, 8 for 4).
+- LIKENESS A -- ONE READING SILENCES ANOTHER BEFORE BOTH ARE WEIGHED: a head read hollow zeroes its stem's beam (BV); a spelled
+  word is DECIDED with no candidates though its letters were doubted (BX); a refusal that is not this bar's counts as this bar's
+  unwritten note and stops the placement (BW); a too-tall sign box files nothing, so its note is never asked (BU). In each the
+  second witness exists in the record and is dropped by the ORDER of two steps, not by a missing reader.
+- LIKENESS B -- A MARK'S OWN THIN STROKES GO WITH THE STAFF LINES: the bars that join a sharp's or natural's uprights are cut
+  when the staff lines are lifted (BU); `pp` on the staff lines is written `p` (BX); a flat tie on a staff line is refused as a
+  line (BU round 1); a ledger line's stubs at a head (2.631). Not yet counted as one cause across marks: a candidate for the
+  recount.
+- LIKENESS C -- TOO FEW BOXES LEAVES NO TRACE: the `sf` with no s, a head merged into its chord's blob, a staccato never boxed,
+  a sign fused with its neighbour. Only a look at the ink beside a read mark finds these; no flag in the record can.
+
