@@ -533,7 +533,7 @@ def list_steps() -> str:
     by_step: Dict[str, List[Any]] = {}
     for c in CO.CLAIM_ORDER:
         by_step.setdefault(PP.step_reader(c), []).append(c)
-    first, outside, starts = set(opening_finds()), set(outside_source_steps()), set(from_steps())
+    first, outside = set(opening_finds()), set(outside_source_steps())
     out = ["THE PAGE-WIDE PASS, in the order a gather runs it (page_pass.plan(); EARLY steps are called by gather() on their own lines, before the pass).",
            "  --from may name a step marked [from]. kept = the replay keeps its saved rows; refiled = an outside source, its saved rows are filed again.", ""]
     for i, s in enumerate(PP.plan()):
@@ -727,7 +727,6 @@ class CodeGraph:
 
     def edges(self, mod: str, name: str) -> set:
         """The definitions `mod.name`'s body names."""
-        import ast
         key = (mod, name)
         if key in self._edges:
             return self._edges[key]
@@ -794,7 +793,6 @@ class CodeGraph:
 
 def _step_target(step: str) -> List[Tuple[str, str]]:
     """The definition(s) a pass step's call line calls (`page_pass.CALLS`, read off its source like the driver's own `_g` / `_m`)."""
-    import ast
     import inspect
     from . import page_pass as PP
     try:
@@ -826,7 +824,6 @@ def _switch_answers(test: Any) -> Optional[set]:
         return None
     if not SWITCH_ENVS:
         return None
-    from . import gather as G
     al = _gather_aliases()
     a = al.get(t.func.value.id)
     if not a or a[1] is not None:
@@ -1676,7 +1673,6 @@ def main_record(argv: Sequence[str]) -> int:
         print("claim_order_replay: %s" % e, file=sys.stderr)
         return EXIT_REFUSED
     for p, d in rep["pages_detail"].items():
-        fresh = [s for s in d["steps"] if s["role"] == "fresh"]
         print("page %s: %d rows saved in the pass, %d replayed; kept steps reproduced: %s; inputs %s; %.0f s" % (
             p, d["rows_saved"], d["rows_replayed"], "all" if not d["kept_steps_not_reproduced"] else d["kept_steps_not_reproduced"],
             ", ".join("%s %s" % (k, "ok" if v.get("equal", True) else "DIFFERS") for k, v in d["checks"].items()),
