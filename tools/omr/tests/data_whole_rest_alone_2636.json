@@ -1,0 +1,1487 @@
+[
+ {
+  "plate": "litolff-fullsize",
+  "record": "f013",
+  "rest": "cell/1/0/2/0",
+  "his": "Clarinets bar 17",
+  "his_answer": "right",
+  "blue_on_main": true,
+  "placed_on_main": true,
+  "found_pb": [
+   926.155,
+   975.21,
+   967.0525,
+   997.965
+  ],
+  "lines": [
+   942,
+   973,
+   1004,
+   1034,
+   1065
+  ],
+  "bar_ledger_boxes": {},
+  "boxes": [
+   {
+    "sub": "glyph/1/0/2/0/2",
+    "cls": "noteheadBlackOnLine",
+    "bbox_page_px": [
+     875.11,
+     1221.5175,
+     906.1675,
+     1248.5774999999999
+    ],
+    "fate": "owned_by_another_staff",
+    "glyph_owner": {
+     "outcome": "decided",
+     "value": "staff/1/0/3",
+     "reason": "page_owner",
+     "detail": {
+      "page_owner": "ledger_and_stem",
+      "page_mark": 241,
+      "page_owner_candidates": [
+       "staff/1/0/3"
+      ]
+     }
+    },
+    "page_mark_members": [
+     "glyph/1/0/2/0/2",
+     "glyph/1/0/3/0/7"
+    ],
+    "member_rows": {
+     "glyph/1/0/3/0/7": {
+      "cls": "noteheadHalfInSpace",
+      "bbox_page_px": [
+       874.1875,
+       1220.53,
+       915.7,
+       1251.28
+      ],
+      "notehead_staff_position_ink": {
+       "residual": 0.14000000000000012,
+       "rounded": -3,
+       "ink_centre_why": "not_one_head:too_wide",
+       "head_place_refused": "outside the staff: placed as every reader places it",
+       "head_place_ink_margin": null
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "plate": "litolff-fullsize",
+  "record": "f013",
+  "rest": "cell/1/1/0/2",
+  "his": "Flutes bar 36",
+  "his_answer": "right",
+  "blue_on_main": true,
+  "placed_on_main": true,
+  "found_pb": [
+   1469.025,
+   3839.1725,
+   1512.075,
+   3863.1575
+  ],
+  "lines": [
+   3807,
+   3838,
+   3868,
+   3899,
+   3930
+  ],
+  "bar_ledger_boxes": {},
+  "boxes": [
+   {
+    "sub": "glyph/1/1/0/2/3",
+    "cls": "noteheadHalfInSpace",
+    "bbox_page_px": [
+     1413.3675,
+     4030.745,
+     1461.3375,
+     4052.885
+    ],
+    "fate": "owned_by_another_staff",
+    "glyph_owner": {
+     "outcome": "decided",
+     "value": "staff/1/1/1",
+     "reason": "page_owner",
+     "detail": {
+      "page_owner": "inside_staff",
+      "page_mark": 1216,
+      "page_owner_candidates": [
+       "staff/1/1/1"
+      ]
+     }
+    },
+    "page_mark_members": [
+     "glyph/1/1/0/2/3",
+     "glyph/1/1/1/2/3"
+    ],
+    "member_rows": {
+     "glyph/1/1/1/2/3": {
+      "cls": "noteheadHalfInSpace",
+      "bbox_page_px": [
+       1411.73,
+       4030.38,
+       1461.33,
+       4070.37
+      ],
+      "notehead_staff_position_ink": {
+       "residual": 0.0,
+       "rounded": -1,
+       "head_place_from_ink": -1,
+       "detector_position_float": -1.28
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "plate": "litolff-fullsize",
+  "record": "f013",
+  "rest": "cell/1/0/5/15",
+  "his": "Trumpets bar 32",
+  "his_answer": "right",
+  "blue_on_main": true,
+  "placed_on_main": true,
+  "found_pb": [
+   4540.18,
+   1853.04,
+   4581.1,
+   1876.29
+  ],
+  "lines": [
+   1827,
+   1858,
+   1889,
+   1919,
+   1951
+  ],
+  "bar_ledger_boxes": {
+   "glyph/1/0/5/15/4": [
+    4622.02,
+    1717.57,
+    4691.15,
+    1723.15
+   ]
+  },
+  "boxes": [
+   {
+    "sub": "glyph/1/0/5/15/1",
+    "cls": "noteheadBlackOnLine",
+    "bbox_page_px": [
+     4535.84,
+     1703.0,
+     4577.69,
+     1738.96
+    ],
+    "fate": "owned_by_another_staff",
+    "glyph_owner": {
+     "outcome": "decided",
+     "value": "staff/1/0/4",
+     "reason": "page_owner",
+     "detail": {
+      "page_owner": "inside_staff",
+      "page_mark": 554,
+      "page_owner_candidates": [
+       "staff/1/0/4"
+      ]
+     }
+    },
+    "page_mark_members": [
+     "glyph/1/0/4/15/0",
+     "glyph/1/0/5/15/1"
+    ],
+    "member_rows": {
+     "glyph/1/0/4/15/0": {
+      "cls": "noteheadBlackOnLine",
+      "bbox_page_px": [
+       4535.4875,
+       1699.3600000000001,
+       4576.6925,
+       1739.335
+      ],
+      "notehead_staff_position_ink": {
+       "residual": 0.0,
+       "rounded": 8,
+       "head_place_from_ink": 8,
+       "detector_position_float": 7.9
+      }
+     }
+    }
+   },
+   {
+    "sub": "glyph/1/0/5/15/2",
+    "cls": "noteheadBlackOnLine",
+    "bbox_page_px": [
+     4582.65,
+     1703.31,
+     4622.33,
+     1740.82
+    ],
+    "fate": "owned_by_another_staff",
+    "glyph_owner": {
+     "outcome": "decided",
+     "value": "staff/1/0/4",
+     "reason": "page_owner",
+     "detail": {
+      "page_owner": "inside_staff",
+      "page_mark": 557,
+      "page_owner_candidates": [
+       "staff/1/0/4"
+      ]
+     }
+    },
+    "page_mark_members": [
+     "glyph/1/0/4/15/3",
+     "glyph/1/0/5/15/2"
+    ],
+    "member_rows": {
+     "glyph/1/0/4/15/3": {
+      "cls": "noteheadBlackOnLine",
+      "bbox_page_px": [
+       4582.535,
+       1698.745,
+       4621.895,
+       1740.8725
+      ],
+      "notehead_staff_position_ink": {
+       "residual": 0.0,
+       "rounded": 8,
+       "head_place_from_ink": 8,
+       "detector_position_float": 7.92
+      }
+     }
+    }
+   },
+   {
+    "sub": "glyph/1/0/5/15/3",
+    "cls": "noteheadBlackOnLine",
+    "bbox_page_px": [
+     4632.56,
+     1703.0,
+     4671.93,
+     1740.51
+    ],
+    "fate": "owned_by_another_staff",
+    "glyph_owner": {
+     "outcome": "decided",
+     "value": "staff/1/0/4",
+     "reason": "page_owner",
+     "detail": {
+      "page_owner": "inside_staff",
+      "page_mark": 556,
+      "page_owner_candidates": [
+       "staff/1/0/4"
+      ]
+     }
+    },
+    "page_mark_members": [
+     "glyph/1/0/4/15/2",
+     "glyph/1/0/5/15/3"
+    ],
+    "member_rows": {
+     "glyph/1/0/4/15/2": {
+      "cls": "noteheadBlackOnLine",
+      "bbox_page_px": [
+       4632.965,
+       1699.0525,
+       4672.0175,
+       1739.6425
+      ],
+      "notehead_staff_position_ink": {
+       "residual": 0.0,
+       "rounded": 8,
+       "head_place_from_ink": 8,
+       "detector_position_float": 7.9
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "plate": "litolff-fullsize",
+  "record": "f013",
+  "rest": "cell/1/1/6/7",
+  "his": "Timpani bar 41",
+  "his_answer": "right",
+  "blue_on_main": true,
+  "placed_on_main": true,
+  "found_pb": [
+   2917.0875,
+   5388.985,
+   2959.215,
+   5412.0475
+  ],
+  "lines": [
+   5365,
+   5396,
+   5427,
+   5457,
+   5488
+  ],
+  "bar_ledger_boxes": {
+   "glyph/1/1/6/7/9": [
+    2857.74,
+    5643.2875,
+    2922.0075,
+    5651.59
+   ]
+  },
+  "boxes": [
+   {
+    "sub": "glyph/1/1/6/7/2",
+    "cls": "noteheadBlackInSpace",
+    "bbox_page_px": [
+     2925.39,
+     5653.435,
+     2963.2125,
+     5671.885
+    ],
+    "fate": "owned_by_another_staff",
+    "glyph_owner": {
+     "outcome": "decided",
+     "value": "staff/1/1/7",
+     "reason": "page_owner",
+     "detail": {
+      "page_owner": "inside_staff",
+      "page_mark": 1893,
+      "page_owner_candidates": [
+       "staff/1/1/7"
+      ]
+     }
+    },
+    "page_mark_members": [
+     "glyph/1/1/6/7/2",
+     "glyph/1/1/7/7/4"
+    ],
+    "member_rows": {
+     "glyph/1/1/7/7/4": {
+      "cls": "noteheadBlackInSpace",
+      "bbox_page_px": [
+       2923.2375,
+       5653.6775,
+       2963.8275,
+       5689.3475
+      ],
+      "notehead_staff_position_ink": {
+       "residual": 0.0,
+       "rounded": -1,
+       "head_place_from_ink": -1,
+       "detector_position_float": -1.26
+      }
+     }
+    }
+   },
+   {
+    "sub": "glyph/1/1/6/7/4",
+    "cls": "noteheadBlackInSpace",
+    "bbox_page_px": [
+     3025.3275,
+     5618.6875,
+     3068.9925,
+     5661.43
+    ],
+    "fate": "owned_by_another_staff",
+    "glyph_owner": {
+     "outcome": "decided",
+     "value": "staff/1/1/7",
+     "reason": "distance",
+     "detail": {
+      "scores": {
+       "staff/1/1/7": -0.8283130081300789,
+       "staff/1/1/6": -6.0
+      },
+      "would_win_on_distance": "staff/1/1/7",
+      "ledger": {
+       "winner": null,
+       "word": "silent",
+       "sides": {
+        "staff/1/1/6": {
+         "expected": 5,
+         "found": 0,
+         "toward": 0,
+         "missing": 5,
+         "reach": false,
+         "points": false,
+         "frame": "page",
+         "reach_spaces": 4.945
+        },
+        "staff/1/1/7": {
+         "expected": 1,
+         "found": 0,
+         "toward": 0,
+         "missing": 1,
+         "reach": false,
+         "points": false,
+         "frame": "page",
+         "reach_spaces": 1.657
+        }
+       }
+      }
+     }
+    },
+    "page_mark_members": [
+     "glyph/1/1/6/7/4",
+     "glyph/1/1/7/7/1"
+    ],
+    "member_rows": {
+     "glyph/1/1/7/7/1": {
+      "cls": "noteheadBlackInSpace",
+      "bbox_page_px": [
+       3025.635,
+       5618.6225,
+       3068.3775,
+       5659.2125
+      ],
+      "notehead_staff_position_ink": {
+       "residual": 0.3799999999999999,
+       "rounded": -3,
+       "ink_centre_why": "too_tall",
+       "head_place_refused": "outside the staff: placed as every reader places it",
+       "head_place_ink_margin": null
+      }
+     }
+    }
+   },
+   {
+    "sub": "glyph/1/1/6/7/5",
+    "cls": "noteheadBlackOnLine",
+    "bbox_page_px": [
+     2869.1175,
+     5630.68,
+     2913.3975,
+     5671.27
+    ],
+    "fate": "owned_by_another_staff",
+    "glyph_owner": {
+     "outcome": "decided",
+     "value": "staff/1/1/7",
+     "reason": "page_owner",
+     "detail": {
+      "page_owner": "ledger_and_stem",
+      "page_mark": 1896,
+      "page_owner_candidates": [
+       "staff/1/1/7"
+      ]
+     }
+    },
+    "page_mark_members": [
+     "glyph/1/1/6/7/5",
+     "glyph/1/1/7/7/2"
+    ],
+    "member_rows": {
+     "glyph/1/1/7/7/2": {
+      "cls": "noteheadBlackOnLine",
+      "bbox_page_px": [
+       2870.04,
+       5630.3075,
+       2913.3975,
+       5671.5125
+      ],
+      "notehead_staff_position_ink": {
+       "residual": 0.3999999999999999,
+       "rounded": -3,
+       "ink_centre_position_float": -2.497,
+       "ink_centre_extent": [
+        2869.0,
+        5633.0,
+        2914.0,
+        5672.0
+       ],
+       "head_place_refused": "outside the staff: placed as every reader places it",
+       "head_place_ink_margin": null
+      }
+     }
+    }
+   },
+   {
+    "sub": "glyph/1/1/6/7/6",
+    "cls": "noteheadBlackInSpace",
+    "bbox_page_px": [
+     2970.285,
+     5651.59,
+     3010.5675,
+     5671.885
+    ],
+    "fate": "owned_by_another_staff",
+    "glyph_owner": {
+     "outcome": "decided",
+     "value": "staff/1/1/7",
+     "reason": "page_owner",
+     "detail": {
+      "page_owner": "inside_staff",
+      "page_mark": 1897,
+      "page_owner_candidates": [
+       "staff/1/1/7"
+      ]
+     }
+    },
+    "page_mark_members": [
+     "glyph/1/1/6/7/6",
+     "glyph/1/1/7/7/5"
+    ],
+    "member_rows": {
+     "glyph/1/1/7/7/5": {
+      "cls": "noteheadBlackInSpace",
+      "bbox_page_px": [
+       2969.3625,
+       5651.8325,
+       3009.645,
+       5692.73
+      ],
+      "notehead_staff_position_ink": {
+       "residual": 0.0,
+       "rounded": -1,
+       "head_place_from_ink": -1,
+       "detector_position_float": -1.22
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "plate": "litolff-fullsize",
+  "record": "f013",
+  "rest": "cell/3/0/0/7",
+  "his": "Flute bar 90",
+  "his_answer": "right",
+  "blue_on_main": true,
+  "placed_on_main": true,
+  "found_pb": [
+   2814.9125,
+   519.1775,
+   2857.04,
+   540.0875
+  ],
+  "lines": [
+   495,
+   526,
+   556,
+   587,
+   618
+  ],
+  "bar_ledger_boxes": {},
+  "boxes": [
+   {
+    "sub": "glyph/3/0/0/7/7",
+    "cls": "noteheadHalfOnLine",
+    "bbox_page_px": [
+     2723.585,
+     731.6600000000001,
+     2766.02,
+     740.885
+    ],
+    "fate": "not_a_notehead:clipped_fragment",
+    "glyph_owner": {
+     "outcome": "decided",
+     "value": "staff/3/0/1",
+     "reason": "page_owner",
+     "detail": {
+      "page_owner": "ledger:unrefused",
+      "page_mark": 57,
+      "page_owner_candidates": [
+       "staff/3/0/1"
+      ]
+     }
+    },
+    "page_mark_members": [
+     "glyph/3/0/0/7/7",
+     "glyph/3/0/1/7/7"
+    ],
+    "member_rows": {
+     "glyph/3/0/1/7/7": {
+      "cls": "noteheadHalfInSpace",
+      "bbox_page_px": [
+       2723.19,
+       731.255,
+       2767.415,
+       755.655
+      ],
+      "notehead_staff_position_ink": {
+       "residual": 0.3799999999999999,
+       "rounded": -3,
+       "ink_centre_why": "runs_into_another_head",
+       "head_place_refused": "outside the staff: placed as every reader places it",
+       "head_place_ink_margin": null
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "plate": "litolff-fullsize",
+  "record": "f013",
+  "rest": "cell/1/0/0/15",
+  "his": "Flutes bar 32",
+  "his_answer": "right",
+  "blue_on_main": true,
+  "placed_on_main": true,
+  "found_pb": [
+   4532.12,
+   472.28,
+   4573.97,
+   495.22
+  ],
+  "lines": [
+   445,
+   477,
+   507,
+   538,
+   569
+  ],
+  "bar_ledger_boxes": {},
+  "boxes": [
+   {
+    "sub": "glyph/1/0/0/15/3",
+    "cls": "rest8th",
+    "bbox_page_px": [
+     4480.66,
+     657.35,
+     4522.51,
+     695.48
+    ],
+    "fate": "not_a_rest:rest_outside_its_staff",
+    "glyph_owner": {
+     "outcome": "decided",
+     "value": "staff/1/0/1",
+     "reason": "distance",
+     "detail": {
+      "scores": {
+       "staff/1/0/1": -0.5786178861788623,
+       "staff/1/0/0": -6.0
+      },
+      "would_win_on_distance": "staff/1/0/1"
+     }
+    },
+    "page_mark_members": [
+     "glyph/1/0/0/15/3",
+     "glyph/1/0/1/15/0"
+    ],
+    "member_rows": {
+     "glyph/1/0/1/15/0": {
+      "cls": "rest8th",
+      "bbox_page_px": [
+       4480.445,
+       656.9575,
+       4522.5725,
+       715.69
+      ],
+      "notehead_staff_position_ink": null
+     }
+    }
+   }
+  ]
+ },
+ {
+  "plate": "litolff-fullsize",
+  "record": "f0259",
+  "rest": "cell/5/1/5/9",
+  "his": "Trumpet bar 167",
+  "his_answer": "right",
+  "blue_on_main": true,
+  "placed_on_main": true,
+  "found_pb": [
+   4048.1,
+   5009.2,
+   4087.1,
+   5029.0
+  ],
+  "lines": [
+   4969,
+   4999,
+   5029,
+   5059,
+   5089
+  ],
+  "bar_ledger_boxes": {},
+  "boxes": [
+   {
+    "sub": "glyph/5/1/5/9/2",
+    "cls": "noteheadBlackOnLine",
+    "bbox_page_px": [
+     4112.0,
+     4849.0,
+     4145.9,
+     4856.5
+    ],
+    "fate": "not_a_notehead:clipped_fragment",
+    "glyph_owner": {
+     "outcome": "decided",
+     "value": "staff/5/1/4",
+     "reason": "page_owner",
+     "detail": {
+      "page_owner": "inside_staff",
+      "page_mark": 1573,
+      "page_owner_candidates": [
+       "staff/5/1/4"
+      ]
+     }
+    },
+    "page_mark_members": [
+     "glyph/5/1/4/9/2",
+     "glyph/5/1/5/9/2"
+    ],
+    "member_rows": {
+     "glyph/5/1/4/9/2": {
+      "cls": "noteheadBlackOnLine",
+      "bbox_page_px": [
+       4109.345,
+       4816.8925,
+       4147.7825,
+       4855.33
+      ],
+      "notehead_staff_position_ink": {
+       "residual": 0.0,
+       "rounded": 8,
+       "head_place_from_ink": 8,
+       "detector_position_float": 8.06
+      }
+     }
+    }
+   },
+   {
+    "sub": "glyph/5/1/5/9/3",
+    "cls": "noteheadBlackOnLine",
+    "bbox_page_px": [
+     3959.9,
+     4849.0,
+     3995.3,
+     4856.5
+    ],
+    "fate": "not_a_notehead:clipped_fragment",
+    "glyph_owner": {
+     "outcome": "decided",
+     "value": "staff/5/1/4",
+     "reason": "page_owner",
+     "detail": {
+      "page_owner": "inside_staff",
+      "page_mark": 1571,
+      "page_owner_candidates": [
+       "staff/5/1/4"
+      ]
+     }
+    },
+    "page_mark_members": [
+     "glyph/5/1/4/9/0",
+     "glyph/5/1/5/9/3"
+    ],
+    "member_rows": {
+     "glyph/5/1/4/9/0": {
+      "cls": "noteheadBlackOnLine",
+      "bbox_page_px": [
+       3958.3625,
+       4815.0475,
+       3998.9525,
+       4854.715
+      ],
+      "notehead_staff_position_ink": {
+       "residual": 0.0,
+       "rounded": 8,
+       "head_place_from_ink": 8,
+       "detector_position_float": 7.98
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "plate": "litolff-fullsize",
+  "record": "f078",
+  "rest": "cell/8/0/2/13",
+  "his": null,
+  "his_answer": null,
+  "blue_on_main": null,
+  "placed_on_main": false,
+  "found_pb": [
+   4551.0325,
+   1024.215,
+   4610.995,
+   1044.2025
+  ],
+  "lines": [
+   999,
+   1030,
+   1062,
+   1092,
+   1122
+  ],
+  "bar_ledger_boxes": {
+   "glyph/8/0/2/13/3": [
+    4368.3775,
+    1126.305,
+    4477.54,
+    1134.3
+   ],
+   "glyph/8/0/2/13/4": [
+    4361.6125,
+    1063.8825,
+    4475.695,
+    1073.7225
+   ],
+   "glyph/8/0/2/13/5": [
+    4406.2,
+    1126.92,
+    4484.305,
+    1133.685
+   ],
+   "glyph/8/0/2/13/6": [
+    4363.4575,
+    1035.5925,
+    4474.465,
+    1043.28
+   ]
+  },
+  "boxes": [
+   {
+    "sub": "glyph/8/0/2/13/0",
+    "cls": "noteheadHalfInSpace",
+    "bbox_page_px": [
+     4419.4225,
+     1112.4675,
+     4468.0075,
+     1153.6725000000001
+    ],
+    "fate": "written",
+    "glyph_owner": null,
+    "page_mark_members": [
+     "glyph/8/0/2/13/0"
+    ],
+    "member_rows": {}
+   },
+   {
+    "sub": "glyph/8/0/2/13/2",
+    "cls": "noteheadHalfInSpace",
+    "bbox_page_px": [
+     4421.575,
+     1062.0375,
+     4470.775,
+     1102.6275
+    ],
+    "fate": "written",
+    "glyph_owner": null,
+    "page_mark_members": [
+     "glyph/8/0/2/13/2"
+    ],
+    "member_rows": {}
+   }
+  ]
+ },
+ {
+  "plate": "litolff-fullsize",
+  "record": "f078",
+  "rest": "cell/8/1/4/4",
+  "his": null,
+  "his_answer": null,
+  "blue_on_main": null,
+  "placed_on_main": false,
+  "found_pb": [
+   2350.11,
+   5098.1375,
+   2390.085,
+   5122.1225
+  ],
+  "lines": [
+   5072,
+   5103,
+   5133,
+   5164,
+   5195
+  ],
+  "bar_ledger_boxes": {},
+  "boxes": [
+   {
+    "sub": "glyph/8/1/4/4/0",
+    "cls": "restWhole",
+    "bbox_page_px": [
+     2349.495,
+     5099.675,
+     2391.0075,
+     5119.355
+    ],
+    "fate": "written",
+    "glyph_owner": null,
+    "page_mark_members": [
+     "glyph/8/1/4/4/0"
+    ],
+    "member_rows": {}
+   },
+   {
+    "sub": "glyph/8/1/4/4/3",
+    "cls": "noteheadBlackOnLine",
+    "bbox_page_px": [
+     2450.355,
+     4988.36,
+     2463.5775,
+     5002.8125
+    ],
+    "fate": "not_a_notehead:too_narrow",
+    "glyph_owner": {
+     "outcome": "decided",
+     "value": "staff/8/1/4",
+     "reason": "distance",
+     "detail": {
+      "scores": {
+       "staff/8/1/4": -7.242499999999995
+      },
+      "would_win_on_distance": "staff/8/1/4",
+      "ledger": {
+       "winner": null,
+       "word": "silent",
+       "sides": {
+        "staff/8/1/4": {
+         "expected": 2,
+         "found": 0,
+         "toward": 0,
+         "missing": 2,
+         "reach": false,
+         "points": false,
+         "frame": "page",
+         "reach_spaces": 2.485
+        }
+       }
+      }
+     }
+    },
+    "page_mark_members": [
+     "glyph/8/1/4/4/3"
+    ],
+    "member_rows": {}
+   }
+  ]
+ },
+ {
+  "plate": "brahms",
+  "record": "br014",
+  "rest": "cell/4/0/4/7",
+  "his": "Contrabassoon bar 66",
+  "his_answer": "right",
+  "blue_on_main": true,
+  "placed_on_main": true,
+  "found_pb": [
+   3874.025,
+   1516.1,
+   3912.25,
+   1536.175
+  ],
+  "lines": [
+   1493,
+   1520,
+   1548,
+   1575,
+   1603
+  ],
+  "bar_ledger_boxes": {
+   "glyph/4/0/4/7/11": [
+    3725.8,
+    1433.325,
+    3779.15,
+    1439.375
+   ]
+  },
+  "boxes": [
+   {
+    "sub": "glyph/4/0/4/7/2",
+    "cls": "noteheadBlackOnLine",
+    "bbox_page_px": [
+     3734.325,
+     1419.025,
+     3768.975,
+     1451.2
+    ],
+    "fate": "owned_by_another_staff",
+    "glyph_owner": {
+     "outcome": "decided",
+     "value": "staff/4/0/3",
+     "reason": "page_owner",
+     "detail": {
+      "page_owner": "ledger",
+      "page_mark": 583,
+      "page_owner_candidates": [
+       "staff/4/0/3"
+      ]
+     }
+    },
+    "page_mark_members": [
+     "glyph/4/0/3/7/3",
+     "glyph/4/0/4/7/2"
+    ],
+    "member_rows": {
+     "glyph/4/0/3/7/3": {
+      "cls": "noteheadBlackOnLine",
+      "bbox_page_px": [
+       3734.25,
+       1419.185,
+       3769.215,
+       1451.375
+      ],
+      "notehead_staff_position_ink": {
+       "residual": 0.16000000000000014,
+       "rounded": 12,
+       "ink_centre_position_float": 11.82,
+       "ink_centre_extent": [
+        3736.0,
+        1420.0,
+        3771.0,
+        1450.0
+       ],
+       "head_place_refused": "outside the staff: placed as every reader places it",
+       "head_place_ink_margin": null
+      }
+     }
+    }
+   },
+   {
+    "sub": "glyph/4/0/4/7/3",
+    "cls": "noteheadBlackInSpace",
+    "bbox_page_px": [
+     3734.875,
+     1686.05,
+     3773.1,
+     1712.45
+    ],
+    "fate": "owned_by_another_staff",
+    "glyph_owner": {
+     "outcome": "decided",
+     "value": "staff/4/0/5",
+     "reason": "page_owner",
+     "detail": {
+      "page_owner": "inside_staff",
+      "page_mark": 680,
+      "page_owner_candidates": [
+       "staff/4/0/5"
+      ]
+     }
+    },
+    "page_mark_members": [
+     "glyph/4/0/4/7/3",
+     "glyph/4/0/5/7/1"
+    ],
+    "member_rows": {
+     "glyph/4/0/5/7/1": {
+      "cls": "noteheadBlackInSpace",
+      "bbox_page_px": [
+       3734.875,
+       1685.525,
+       3773.1,
+       1716.325
+      ],
+      "notehead_staff_position_ink": {
+       "residual": 0.0,
+       "rounded": 1,
+       "head_place_from_ink": 1,
+       "detector_position_float": 0.94
+      }
+     }
+    }
+   },
+   {
+    "sub": "glyph/4/0/4/7/6",
+    "cls": "noteheadBlackInSpace",
+    "bbox_page_px": [
+     3835.8,
+     1689.9,
+     3873.475,
+     1712.175
+    ],
+    "fate": "owned_by_another_staff",
+    "glyph_owner": {
+     "outcome": "decided",
+     "value": "staff/4/0/5",
+     "reason": "page_owner",
+     "detail": {
+      "page_owner": "inside_staff",
+      "page_mark": 682,
+      "page_owner_candidates": [
+       "staff/4/0/5"
+      ]
+     }
+    },
+    "page_mark_members": [
+     "glyph/4/0/4/7/6",
+     "glyph/4/0/5/7/6"
+    ],
+    "member_rows": {
+     "glyph/4/0/5/7/6": {
+      "cls": "noteheadBlackInSpace",
+      "bbox_page_px": [
+       3835.8,
+       1686.35,
+       3873.475,
+       1716.875
+      ],
+      "notehead_staff_position_ink": {
+       "residual": 0.0,
+       "rounded": 1,
+       "head_place_from_ink": 1,
+       "detector_position_float": 0.98
+      }
+     }
+    }
+   },
+   {
+    "sub": "glyph/4/0/4/7/9",
+    "cls": "noteheadBlackInSpace",
+    "bbox_page_px": [
+     3946.075,
+     1684.4,
+     3983.2,
+     1712.45
+    ],
+    "fate": "owned_by_another_staff",
+    "glyph_owner": {
+     "outcome": "decided",
+     "value": "staff/4/0/5",
+     "reason": "page_owner",
+     "detail": {
+      "page_owner": "inside_staff",
+      "page_mark": 685,
+      "page_owner_candidates": [
+       "staff/4/0/5"
+      ]
+     }
+    },
+    "page_mark_members": [
+     "glyph/4/0/4/7/9",
+     "glyph/4/0/5/7/2"
+    ],
+    "member_rows": {
+     "glyph/4/0/5/7/2": {
+      "cls": "noteheadBlackInSpace",
+      "bbox_page_px": [
+       3947.175,
+       1685.8,
+       3984.025,
+       1715.225
+      ],
+      "notehead_staff_position_ink": {
+       "residual": 0.0,
+       "rounded": 1,
+       "head_place_from_ink": 1,
+       "detector_position_float": 0.9
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "plate": "brahms",
+  "record": "br014",
+  "rest": "cell/4/1/0/2",
+  "his": "Flute bar 72",
+  "his_answer": "right",
+  "blue_on_main": true,
+  "placed_on_main": true,
+  "found_pb": [
+   2093.005,
+   4138.12,
+   2132.245,
+   4159.1025
+  ],
+  "lines": [
+   4118,
+   4145,
+   4172,
+   4199,
+   4227
+  ],
+  "bar_ledger_boxes": {},
+  "boxes": [
+   {
+    "sub": "glyph/4/1/0/2/1",
+    "cls": "noteheadBlackInSpace",
+    "bbox_page_px": [
+     2145.5975,
+     4304.89,
+     2182.93,
+     4334.32
+    ],
+    "fate": "owned_by_another_staff",
+    "glyph_owner": {
+     "outcome": "decided",
+     "value": "staff/4/1/1",
+     "reason": "page_owner",
+     "detail": {
+      "page_owner": "inside_staff",
+      "page_mark": 1891,
+      "page_owner_candidates": [
+       "staff/4/1/1"
+      ]
+     }
+    },
+    "page_mark_members": [
+     "glyph/4/1/0/2/1",
+     "glyph/4/1/1/2/1"
+    ],
+    "member_rows": {
+     "glyph/4/1/1/2/1": {
+      "cls": "noteheadBlackInSpace",
+      "bbox_page_px": [
+       2145.825,
+       4305.925,
+       2183.5,
+       4338.1
+      ],
+      "notehead_staff_position_ink": {
+       "residual": 0.0,
+       "rounded": -1,
+       "head_place_from_ink": -1,
+       "detector_position_float": -1.1
+      }
+     }
+    }
+   }
+  ]
+ },
+ {
+  "plate": "brahms",
+  "record": "br014",
+  "rest": "cell/4/1/6/7",
+  "his": "Horn bar 77",
+  "his_answer": "right",
+  "blue_on_main": true,
+  "placed_on_main": true,
+  "found_pb": [
+   4672.15,
+   5507.125,
+   4710.925,
+   5528.025
+  ],
+  "lines": [
+   5481,
+   5508,
+   5536,
+   5564,
+   5591
+  ],
+  "bar_ledger_boxes": {},
+  "boxes": [
+   {
+    "sub": "glyph/4/1/6/7/1",
+    "cls": "noteheadBlackInSpace",
+    "bbox_page_px": [
+     4719.725,
+     5390.8,
+     4756.025,
+     5420.775
+    ],
+    "fate": "owned_by_another_staff",
+    "glyph_owner": {
+     "outcome": "decided",
+     "value": "staff/4/1/5",
+     "reason": "page_owner",
+     "detail": {
+      "page_owner": "ledger_and_stem",
+      "page_mark": 2708,
+      "page_owner_candidates": [
+       "staff/4/1/5"
+      ]
+     }
+    },
+    "page_mark_members": [
+     "glyph/4/1/5/7/5",
+     "glyph/4/1/6/7/1"
+    ],
+    "member_rows": {
+     "glyph/4/1/5/7/5": {
+      "cls": "noteheadBlackInSpace",
+      "bbox_page_px": [
+       4719.725,
+       5389.175,
+       4756.575,
+       5421.35
+      ],
+      "notehead_staff_position_ink": {
+       "residual": 0.09999999999999964,
+       "rounded": 13,
+       "ink_centre_position_float": 13.226,
+       "ink_centre_extent": [
+        4722.0,
+        5393.0,
+        4759.0,
+        5421.0
+       ],
+       "head_place_refused": "outside the staff: placed as every reader places it",
+       "head_place_ink_margin": null
+      }
+     }
+    }
+   },
+   {
+    "sub": "glyph/4/1/6/7/10",
+    "cls": "restQuarter",
+    "bbox_page_px": [
+     4434.0,
+     5529.4,
+     4441.15,
+     5587.15
+    ],
+    "fate": "not_a_rest:claimed_by:barline",
+    "glyph_owner": null,
+    "page_mark_members": [
+     "glyph/4/1/6/7/10"
+    ],
+    "member_rows": {}
+   },
+   {
+    "sub": "glyph/4/1/6/7/2",
+    "cls": "noteheadBlackOnLine",
+    "bbox_page_px": [
+     4717.525,
+     5676.25,
+     4756.025,
+     5700.45
+    ],
+    "fate": "owned_by_another_staff",
+    "glyph_owner": {
+     "outcome": "decided",
+     "value": "staff/4/1/7",
+     "reason": "page_owner",
+     "detail": {
+      "page_owner": "inside_staff",
+      "page_mark": 2775,
+      "page_owner_candidates": [
+       "staff/4/1/7"
+      ]
+     }
+    },
+    "page_mark_members": [
+     "glyph/4/1/6/7/2",
+     "glyph/4/1/7/7/1"
+    ],
+    "member_rows": {
+     "glyph/4/1/7/7/1": {
+      "cls": "noteheadBlackOnLine",
+      "bbox_page_px": [
+       4716.7,
+       5675.825,
+       4755.2,
+       5709.925
+      ],
+      "notehead_staff_position_ink": {
+       "residual": 0.0,
+       "rounded": 2,
+       "head_place_from_ink": 2,
+       "detector_position_float": 1.96
+      }
+     }
+    }
+   },
+   {
+    "sub": "glyph/4/1/6/7/9",
+    "cls": "rest8th",
+    "bbox_page_px": [
+     4489.0,
+     5371.0,
+     4503.85,
+     5393.275
+    ],
+    "fate": "not_a_rest:rest_clipped_by_crop",
+    "glyph_owner": null,
+    "page_mark_members": [
+     "glyph/4/1/6/7/9"
+    ],
+    "member_rows": {}
+   }
+  ]
+ },
+ {
+  "plate": "brahms",
+  "record": "br014",
+  "rest": "cell/4/0/7/10",
+  "his": null,
+  "his_answer": null,
+  "blue_on_main": null,
+  "placed_on_main": false,
+  "found_pb": [
+   5135.03,
+   2148.2675,
+   5169.995,
+   2171.0225
+  ],
+  "lines": [
+   2138,
+   2165,
+   2193,
+   2221,
+   2249
+  ],
+  "bar_ledger_boxes": {},
+  "boxes": [
+   {
+    "sub": "glyph/4/0/7/10/5",
+    "cls": "noteheadHalfOnLine",
+    "bbox_page_px": [
+     5126.15,
+     2146.6025,
+     5169.1625,
+     2180.4575
+    ],
+    "fate": "written",
+    "glyph_owner": {
+     "outcome": "decided",
+     "value": "staff/4/0/7",
+     "reason": "page_owner",
+     "detail": {
+      "page_owner": "inside_staff",
+      "page_mark": 877,
+      "page_owner_candidates": [
+       "staff/4/0/7"
+      ]
+     }
+    },
+    "page_mark_members": [
+     "glyph/4/0/6/10/7",
+     "glyph/4/0/7/10/5"
+    ],
+    "member_rows": {
+     "glyph/4/0/6/10/7": {
+      "cls": "noteheadHalfOnLine",
+      "bbox_page_px": [
+       5126.6,
+       2148.175,
+       5170.05,
+       2171.0
+      ],
+      "notehead_staff_position_ink": {
+       "residual": 0.16000000000000014,
+       "rounded": 15,
+       "ink_centre_position_float": 15.59,
+       "ink_centre_extent": [
+        5126.0,
+        2150.0,
+        5169.0,
+        2181.0
+       ],
+       "head_place_refused": "outside the staff: placed as every reader places it",
+       "head_place_ink_margin": null
+      }
+     }
+    }
+   },
+   {
+    "sub": "glyph/4/0/7/10/8",
+    "cls": "noteheadHalfOnLine",
+    "bbox_page_px": [
+     5126.15,
+     2202.935,
+     5169.995,
+     2235.125
+    ],
+    "fate": "written",
+    "glyph_owner": null,
+    "page_mark_members": [
+     "glyph/4/0/7/10/8"
+    ],
+    "member_rows": {}
+   }
+  ]
+ }
+]

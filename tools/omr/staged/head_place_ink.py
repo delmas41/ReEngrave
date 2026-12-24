@@ -128,6 +128,8 @@ INK_READERS = (
     "ownership._ink_end_step",                     # r14: the arc binder's end step is the place the note was read at from its ink (`_page_binding`)
     "gather.gather_head_place_second_look",        # r16: the second look's facts -- which heads the first look placed plainly, which carry two steps
     "export._head_place_refusals",                 # landing: which heads carry an ink place at all (`place_refusals_quantity_of`)
+    "export._stands_on_that_staffs_lines_by_its_ink",  # 2.636 (built OFF): a head the page owner gave another staff by its box's middle is
+                                                   # that staff's only where its ink was placed on that staff's lines
 )
 #: handed an ink row (or its abstention) by a reader above, never reading the place themselves
 INK_DETAIL_READERS = ("consequences._stacked_upper_verdict",)
