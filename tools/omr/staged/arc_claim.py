@@ -80,6 +80,35 @@ def closest_head_enabled() -> bool:
     return _on(ENV_CLOSEST_HEAD)
 
 
+#: ROADMAP 2.626 round 3 (built OFF; allow-list): AN ARC'S END ON A BOX TOO TALL TO BE ONE HEAD IS THE HEAD'S. Where the binder bound an end to a
+#: notehead box taller than one head can be (the binder's own bound: "a box taller than a head is two heads fused", `TALL_BOX_HEAD_HEIGHTS` x the
+#: staff's mean head) and 2.290's one head identity (`Q.MARK_GROUP` page_head) names exactly ONE other box of that head on the same staff that
+#: IS head-sized, the end is that box -- same ink, same note -- and the place the kind is judged on is that box's (full-size p3 Bassoon 94: the D4
+#: half note boxed twice, once with the tie's end and a dynamic's stroke inside (2.8 spaces tall); the tie bound to the tall box, judged "different
+#: place" from its centre, written as a slur and dropped; his page has the tie). NEVER a head-sized bound box (as today); never a box whose head has no
+#: head-sized box, or two, on the staff (as today); never a box of another staff; never a box ADJUDICATE took from the staff.
+ENV_TALL_BOX_END = "OMR_ARC_END_ON_A_TALL_BOX_TAKES_ITS_HEAD"
+
+
+def tall_box_end_enabled() -> bool:
+    """`OMR_ARC_END_ON_A_TALL_BOX_TAKES_ITS_HEAD` (ROADMAP 2.626 round 3), built OFF; allow-list: ON only for 1/true/yes/on."""
+    return os.environ.get(ENV_TALL_BOX_END, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def head_for_a_tall_box_end(end: Optional[str], by_key: Dict[str, Dict[str, Any]], members: Sequence[str], usable: Any,
+                            max_h_px: float, min_px: float) -> Optional[str]:
+    """Pure. The box an arc end on `end` belongs to (the rule above), or None (the end stands). `by_key` the staff's head dicts (`w`, `h` page px),
+    `members` the boxes of `end`'s page head (2.290), `usable(key)` the binder's own test, `max_h_px` the binder's own "taller than a head" bound
+    (`TALL_BOX_HEAD_HEIGHTS` x the staff's mean head height), `min_px` the least a head-sized box measures (`head_ink.MIN_SPACES` staff spaces)."""
+    if not end or end not in by_key or max_h_px <= 0:
+        return None
+    if float(by_key[end]["h"]) <= max_h_px:
+        return None
+    sized = [k for k in members if k != end and k in by_key and min(float(by_key[k]["w"]), float(by_key[k]["h"])) >= min_px
+             and float(by_key[k]["h"]) <= max_h_px and usable(k)]
+    return sized[0] if len(sized) == 1 else None
+
+
 #: ROADMAP 2.281 (Sean 2026-11-09 plan; FINDINGS "2.281"), default ON since 2.305 landing: a page-ink run's end whose closest head has ANOTHER curve starting at the SAME head (two arcs meeting at a note: A ends
 #: on it, B begins on it) is not "half of one arc" -- both bind to that head. Without the flag `bind_end` refuses with `continues_in_another_curve`.
 ENV_MEETING_AT_HEAD = "OMR_ARC_MEETING_AT_HEAD"

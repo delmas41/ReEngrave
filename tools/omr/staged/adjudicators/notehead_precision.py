@@ -623,7 +623,12 @@ def _ink_owner_refusal(ev: Evidence, box_row, register: Any = None) -> Optional[
     got = _IO.ask(ev, box_row, "head", register_ruled=tuple(getattr(register, "used", ()) or ()), marks_of=lambda sub: ev.rows(Q.PAGE_MARK, subject=sub))
     if not got or not got.get("refuse"):
         return None
+    ring = _dynamic_ink_ring_kept(ev, box_row, got)
+    if ring is not None and ring.get("kept"):
+        return None
     detail = {"class": box_row.value[0], "ink_owner": {k: got[k] for k in ("owner", "share", "held_px", "own_px", "margin")}}
+    if ring is not None:
+        detail["closed_ring"] = ring
     used = tuple([box_row.id] + list(got.get("claims") or ()) + list(got.get("glyph_strokes") or ()))
     owner = got["owner"]
     if owner == "whole_rest":
@@ -636,6 +641,26 @@ def _ink_owner_refusal(ev: Evidence, box_row, register: Any = None) -> Optional[
         r = Ruling(value=True, reason="claimed_by:page_claim", used=used, detail=detail)
     return _margins.attach(r, margin=float(got["margin"]), axis="ink_share_held", unit="fraction of the box's own ink an earlier claim holds",
                            band=None, would_choose=(True,))
+
+
+def _dynamic_ink_ring_kept(ev: Evidence, box_row, got: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.626 round 3 (switch `OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING`, built OFF): where `ink_owner.ask` gives a HOLLOW head's ink to a
+    DYNAMIC (the head's ring and the letter one piece of ink, a wide dynamic box over both: full-size p3 Viola 94, his D4), round 1's rule is asked
+    of the head first -- its own ink closes a ring round paper as big as this page's own heads' (`closed_ring_of_its_own`, the hole from GATHER's
+    `Q.NOTEHEAD_INK`, the size from `Q.PAGE_SIZE`, the letter share from `Q.NOTEHEAD_LETTER_INK`): then the ring is the note's and the dynamic gives
+    it up. None (today's refusal) with the switch off, another owner, a black head (no ring), no letter row, no page size; never kept for a box
+    holding the bulk of the letter's ink."""
+    if not hollow_head_on_a_dynamic_enabled() or str(got.get("owner") or "") != "dynamic":
+        return None
+    rows = ev.rows(Q.NOTEHEAD_LETTER_INK)
+    if not rows:
+        return None
+    d = rows[-1].detail or {}
+    try:
+        share = float(d["letter_ink_share"])
+    except (TypeError, ValueError, KeyError):
+        return None
+    return _hollow_ring_kept(ev, box_row, share, d.get("sp"))
 
 
 def _claim_final_refusal(cf, box_row) -> Ruling:

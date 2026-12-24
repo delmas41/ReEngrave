@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 161 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 401 flag predicates; 33 record calls this map cannot resolve.
+Today: 161 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 2 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 403 flag predicates; 33 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -1399,6 +1399,7 @@ Which edition and movement this is; scanned or engraved.
 - `mark_group` read by ADJUDICATE: `adjudicators/ownership.py:_page_binding`, `adjudicators/ownership.py:_page_head_groups`, `adjudicators/ownership.py:reconcile_group_owners`, `adjudicators/rhythm.py:_twin_class_from_ink`, `adjudicators/rhythm.py:adjudicate_duration`, `adjudicators/stem_value.py:_same_page_head`
 - `mark_group` read by EXPORT: `export.py:_arc_follows_guess_index`, `export.py:_fold_has_printed_accidental`, `export.py:_owner_in_mark_group`, `export.py:_place_notes`, `export.py:_settle_folded_pitches`, `export.py:marks_census`, `export_unison.py:written_member`
 - `mark_group` read by tools: `not_dropped.py:same_mark_boxes`
+- `mark_group` read only OFF by default: `adjudicators/ownership.py:_tall_box_ends_to_their_heads`
 - `mark_group` belongs to: `--mark notehead`
 
 ### `mark_shape` (Q.MARK_SHAPE) -- LIVE
@@ -1563,6 +1564,7 @@ Which edition and movement this is; scanned or engraved.
 - `notehead_letter_ink` filed by: GATHER `gather.py:gather_notehead_letter_ink`
 - `notehead_letter_ink` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_stroke_owner`
 - `notehead_letter_ink` read by ADJUDICATE: `adjudicators/notehead_precision.py:_on_a_dynamic_letter_refusal`, `adjudicators/rhythm.py:_head_reads_hollow_on_bridged_box`, `adjudicators/rhythm.py:_head_reads_hollow_on_located_box`, `adjudicators/rhythm.py:_own_ink_hollow_guards_hold`, `adjudicators/stroke_owner.py:_letter_vetoes`
+- `notehead_letter_ink` read only OFF by default: `adjudicators/notehead_precision.py:_dynamic_ink_ring_kept`
 - `notehead_letter_ink` belongs to: `--mark notehead`
 
 ### `notehead_position` (Q.NOTEHEAD_POSITION) -- LIVE

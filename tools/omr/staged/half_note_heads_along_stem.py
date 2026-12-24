@@ -68,6 +68,39 @@ def enabled() -> bool:
     return os.environ.get(ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
+# ROADMAP 2.626 round 3 (switch `OMR_HALF_NOTE_PLACE_UNDECIDED_IS_BLUE`, built OFF; allow-list). A HALF-NOTE HEAD WHOSE PLACE WAS READ ALONG ITS
+# STEM BUT NOT DECIDED IS NEVER WRITTEN PLAIN AT ITS BOX'S PLACE. The one undecided answer that still names ONE place is "held back only by an
+# unbound accidental beside it" (`adjudicate_half_note_head_place`, `place_read`): the ink names a place, the alteration nobody read. Where that
+# place and the box's place give two different names, EVALUATE `consequences.restate_pitch` writes the head GUESSED (blue, CLAUDE.md section 4)
+# at the place read from its ink, the box's name beside it as the other candidate; EXPORT `stacked_upper_guess_of` paints it. NEVER where the two
+# places give one name (today's verdict stands, byte for byte); never a far head (placed by its ledger lines only); never where the reader named
+# no single place (contested, silent, a second left as it is); never a box ADJUDICATE refused as a head. The ink's name is written first because
+# the dry run (lane 2.626 r3, both publishers' truth pages) found it his place on every judged case (3 of 3) and no head right today among them.
+UNDECIDED_BLUE_ENV = "OMR_HALF_NOTE_PLACE_UNDECIDED_IS_BLUE"
+UNDECIDED_PITCH_REASON = "position_and_clef_half_note_place_read_not_decided"
+UNDECIDED_REASON = "half_note_place_read_not_decided"
+UNDECIDED_SOURCES = ("half_note_place_along_its_stem", "box_centre")
+
+
+def undecided_blue_enabled() -> bool:
+    """`OMR_HALF_NOTE_PLACE_UNDECIDED_IS_BLUE` (ROADMAP 2.626 round 3), built OFF; allow-list: ON only for 1/true/yes/on."""
+    return os.environ.get(UNDECIDED_BLUE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def undecided_place(outcome: Any, reason: Any, detail: Any) -> Optional[int]:
+    """Pure. The ONE place a `Q.HALF_NOTE_HEAD_PLACE` verdict read along the stem but did not decide -- held back only by an unbound accidental
+    (`place_read`) -- inside the staff and the space next to it; else None (decided, silent, contested, a far head, nothing read)."""
+    from .adjudicators.position import HALF_NOTE_ACCIDENTAL_UNBOUND
+    o = getattr(outcome, "value", outcome)
+    if o != "abstained" or reason != HALF_NOTE_ACCIDENTAL_UNBOUND:
+        return None
+    p = (detail or {}).get("place_read")
+    if p is None:
+        return None
+    p = int(p)
+    return p if EDGE_STEPS[0] <= p <= EDGE_STEPS[1] else None
+
+
 def _poh():
     from . import page_own_hollow_heads as POH
     return POH
