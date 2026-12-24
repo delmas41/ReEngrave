@@ -9424,8 +9424,10 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                             for _d in _dh:
                                 lines.append(_dropped_head_spot_xml(_dropped_head_onset(_d, _streams, divisions)))
                                 counters["dropped_head_spots_marked"] += 1
+                        _witness_sink = None if _dh else _column_bar_open(run, judged)     # ROADMAP 2.630 (witness pass only): a bar that adds up, nothing held back
                         lines.extend(_measure_xml(rec, run, i, events, divisions,
                                                   counters, split=split))
+                        _column_bar_close(_witness_sink, run, i)
             if _clef_mid_events is not None and any(e.get("clef_after_written") for e in _clef_mid_events):
                 prev["clef"] = _clef_mid[0]           # ROADMAP 2.593 r7: written after its marks in this bar; the next bar needs no clef of its own
                 counters["clefs_written_at_their_ink"] += 1
@@ -12101,26 +12103,236 @@ def _mark_onsets_after_a_guessed_note(events: List[Dict[str, Any]], streams: Opt
     return n
 
 
-def _mark_kept_onsets(plan: Dict[str, Any]) -> None:
+#: ROADMAP 2.630 (Sean, 2026-12-23, asked whether a note kept in a bar with an unread hole -- written blue since his 2026-10-14 *"write kept notes blue"*
+#: -- may be written black where it lines up with other instruments' plainly read notes on the same beat; he first asked *"What do you mean by kept
+#: note?"*, then: *"Use it for notes before the hole. But keep the notes after the hole blue."*). THE RULE: a NOTE standing BEFORE the hole of its bar, whose
+#: head stands in the same column of the system as a plainly read note of ANOTHER staff, in a bar that adds up, that plays on the beat our file gives this
+#: note, is written plain (the bar keeps its red mark). NEVER a note after the hole; never a rest; never a note with a doubt of its own (only the reason
+#: "its beat rests on nothing having been missed before it" is lifted, every other guess on the note stays); never a witness that is itself a guess (a
+#: note with any guess, or one that follows a guessed event of its own bar). LANDED ON 2026-12-23: default ON, deny-list (0 / false / no / off turn it off).
+NOTE_BEFORE_THE_HOLE_PLAIN_ENV = "OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN"
+
+#: How near two heads must stand to be one column: half of the median head width of the system (read from the system's own plain heads,
+#: never a pixel count). Both sides of this boundary were measured on Sean's judged notes (benchmarks/loss-ledger-2601-2026-12/FINDINGS.md, 2.630).
+COLUMN_TOLERANCE_IN_HEAD_WIDTHS = 0.5
+
+
+def note_before_the_hole_plain_by_column_enabled() -> bool:
+    """ROADMAP 2.630, LANDED ON 2026-12-23 (deny-list: unset and empty = ON; 0 / false / no / off = the old behaviour)."""
+    return os.environ.get(NOTE_BEFORE_THE_HOLE_PLAIN_ENV, "").strip().lower() not in ("0", "false", "no", "off")
+
+
+#: ROADMAP 2.630. The export's one column table. `collect` is True only while `_column_witness_pass` renders a throw-away copy of the parts;
+#: `bar` is that pass's sink for the bar being written; `table` / `widths` are the finished table, read by `_mark_kept_onsets` while the real
+#: render runs; `trace` (a list, None normally) receives one row per kept head -- the dry run's read-out, never the file's.
+_COLUMN: Dict[str, Any] = {"collect": False, "bar": None, "collect_table": None, "collect_widths": None, "table": None, "widths": None, "trace": None, "ink": None}
+
+
+#: ROADMAP 2.630 (Sean 2026-12-16: *"every fix we try should make sure that boxes are only for identifying and the read must come from the ink itself"*):
+#: where a head stands is read from its own INK -- `Q.HEAD_INK`'s trimmed oval (page px), the head's own ink box -- never from the detector's box. A head
+#: with no ink reading (the reader abstained) has no place here: it is no witness and no note to lift. True only to MEASURE what the box would have said.
+COLUMN_X_FALLS_BACK_TO_THE_BOX = False
+
+
+def _ink_x_of_heads(rec: Record) -> Dict[str, Tuple[float, float]]:
+    """ROADMAP 2.630: `{head's glyph id: (page x centre of its own ink, ink width)}` from `Q.HEAD_INK`'s trimmed oval -- the ink, not the box."""
+    out: Dict[str, Tuple[float, float]] = {}
+    for o in rec.obs_of(Q.HEAD_INK):
+        t = (o.get("detail") or {}).get("trimmed")
+        if o.get("value") is not None and isinstance(t, (list, tuple)) and len(t) == 4 and float(t[2]) > float(t[0]):
+            out[str(o["subject"])] = ((float(t[0]) + float(t[2])) / 2.0, float(t[2]) - float(t[0]))
+    return out
+
+
+def _head_page_box_x(h: Dict[str, Any]) -> Tuple[Optional[float], Optional[float]]:
+    """(page x centre, width) of a head or rest from its own INK (`Q.HEAD_INK`'s trimmed oval, `_ink_x_of_heads`), or (None, None) where the ink was not
+    read. The box (`bbox_page`, `[x, y, w, h]`) says where to look and answers only where `COLUMN_X_FALLS_BACK_TO_THE_BOX` is set (a measurement)."""
+    ink = (_COLUMN.get("ink") or {}).get(str(h.get("glyph")))
+    if ink is not None:
+        return ink
+    if not COLUMN_X_FALLS_BACK_TO_THE_BOX:
+        return None, None
+    box = h.get("bbox_page")
+    try:
+        return float(box[0]) + float(box[2]) / 2.0, float(box[2])
+    except (TypeError, ValueError, IndexError):
+        return None, None
+
+
+def _column_bar_open(run: "StaffRun", judged: Optional[Dict[str, Any]]) -> Optional[List[Any]]:
+    """ROADMAP 2.630. In the witness pass only: the sink for a bar that ADDS UP (a bar `_bar_holds_out` did not refuse, under a meter that is known),
+    else None. `_measure_events_xml` appends `(onset units, event)` to it."""
+    if not _COLUMN["collect"] or run.condensed_from is not None or _bar_quarters(judged) is None:
+        return None
+    sink: List[Any] = []
+    _COLUMN["bar"] = sink
+    return sink
+
+
+def _column_bar_close(sink: Optional[List[Any]], run: "StaffRun", cell_index: int) -> None:
+    """ROADMAP 2.630. File the written heads of a bar that adds up: where each stands (page x of its box, its width), the beat our file gave it (units from
+    the bar's start), whether it was written plain, and whether every event before it in its own voice was plain too (its beat rests on no guess)."""
+    _COLUMN["bar"] = None
+    if sink is None:
+        return
+    rows = _COLUMN["collect_table"].setdefault((run.page, run.system, cell_index), [])
+    widths = _COLUMN["collect_widths"].setdefault((run.page, run.system), [])
+    prefix_plain = True
+    for item in sink:
+        if item is None:
+            prefix_plain = True
+            continue
+        onset, ev = item
+        if ev.get("kind") in (FORWARD_KIND, UNISON_COPY_KIND):
+            continue
+        if ev.get("kind") == "rest":
+            det = ev.get("rest")
+            if isinstance(det, dict) and det.get("guess"):
+                prefix_plain = False
+            continue
+        heads = [h for h in (ev.get("noteheads") or ()) if isinstance(h, dict)]
+        for h in heads:
+            x, w = _head_page_box_x(h)
+            if x is None or not w:
+                continue
+            rows.append({"staff": run.staff, "x": x, "w": w, "onset": int(onset), "plain": not h.get("guess"),
+                         "prefix_plain": prefix_plain, "glyph": h.get("glyph")})
+            widths.append(w)
+        if any(h.get("guess") for h in heads):
+            prefix_plain = False
+
+
+def _column_witness_pass(rec: Record, parts: Sequence[Sequence["StaffRun"]], divisions: int, offsets: Any, spans: Any, meters: Any,
+                         unnamed_parts: set, held_by_part: Dict[int, set], plan: "_EndingPlan"
+                         ) -> Tuple[Dict[Tuple[int, int, int], List[Dict[str, Any]]], Dict[Tuple[int, int], List[float]]]:
+    """ROADMAP 2.630 (only with `OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN` on). Render a COPY of every part once, throw the text away, and keep what
+    the bars that add up say: for each (page, system, bar) the heads written, where each stands and on what beat. A partial bar of one part needs
+    the other parts' bars, which the real render has not written yet when it reaches it; this is the only way to know their beats without
+    re-deriving the writer's own placement. A copy, so the real render sees the parts exactly as an unset run does; the module's guard log is put back."""
+    saved_hits, saved_log = collections.Counter(GUARD_HITS), list(GUARD_LOG)
+    _COLUMN.update(collect=True, bar=None, collect_table={}, collect_widths={}, table=None, widths=None)
+    try:
+        for i, part in enumerate(copy.deepcopy(list(parts))):
+            _part_xml(rec, part, f"P{i + 1}", divisions, collections.Counter(), offsets, spans if i not in unnamed_parts else None, meters,
+                      drops=lambda *_a: None, marks=collections.Counter(), plan=plan, held_systems=held_by_part.get(i))
+        return _COLUMN["collect_table"], _COLUMN["collect_widths"]
+    finally:
+        _COLUMN.update(collect=False, bar=None, collect_table=None, collect_widths=None)
+        GUARD_HITS.clear()
+        GUARD_HITS.update(saved_hits)
+        GUARD_LOG[:] = saved_log
+
+
+def _column_may_lift(side: str, is_rest: bool) -> bool:
+    """ROADMAP 2.630, the guard of Sean's ruling: only a NOTE standing BEFORE the hole may have the kept reason lifted. Never a note after the hole
+    (*"keep the notes after the hole blue"*); never a rest (his word was "notes")."""
+    return side == "pre" and not is_rest
+
+
+def _is_firm_witness(r: Dict[str, Any]) -> bool:
+    """ROADMAP 2.630, the guard on the column's witnesses: a head of another staff, in a bar that adds up, written plain (no guess of any kind on it) and
+    after no guessed event of its own voice -- so its beat rests on no guess. A witness that is itself a guess counts for nothing."""
+    return bool(r["plain"] and r["prefix_plain"])
+
+
+def _lift_kept_reason(head: Dict[str, Any]) -> None:
+    """ROADMAP 2.630, the guard on what is lifted: ONLY the reason "its beat rests on nothing having been missed before it" -- it is simply not added.
+    Every other guess the head already carries is left exactly as it is (the note stays blue for it)."""
+    return None
+
+
+def _column_says(column: Dict[str, Any], head: Dict[str, Any], onset: int) -> Dict[str, Any]:
+    """ROADMAP 2.630. What the score's column says about the beat of ONE head: `agrees` (every plainly read note of another staff in its column, in a bar
+    that adds up, plays on this beat), `disagrees` (one plays on another), `witness_is_a_guess` (the column holds notes of other staves but none plainly
+    read, or one whose beat follows a guess), or `silent` (no other staff's note stands there). `staves` = how many distinct OTHER staves are plain
+    witnesses (two heads of one chord on one staff are one witness). Never a witness from the head's own staff."""
+    x, w = _head_page_box_x(head)
+    page, system, cell = column["key"]
+    if x is None:
+        return {"verdict": "silent", "staves": 0, "why": "no_ink_read"}
+    wid = sorted(column["widths"].get((page, system)) or [w])
+    tol = COLUMN_TOLERANCE_IN_HEAD_WIDTHS * wid[len(wid) // 2]
+    others = [r for r in column["table"].get((page, system, cell), ()) if r["staff"] != column["staff"]]
+    near = [r for r in others if abs(r["x"] - x) <= tol]
+    seen: Dict[str, Any] = {}
+    if _COLUMN.get("trace") is not None:        # the dry run's read-out: every other-staff head within three head widths, as (distance in head widths, same beat, plainly read)
+        hw = wid[len(wid) // 2]
+        seen = {"hw": round(hw, 2), "near": [[round((r["x"] - x) / hw, 3), r["onset"] == onset, _is_firm_witness(r), r["staff"]]
+                                             for r in others if abs(r["x"] - x) <= 3 * hw]}
+    if not near:
+        return dict(verdict="silent", staves=0, **seen)
+    firm = [r for r in near if _is_firm_witness(r)]
+    if not firm:
+        return dict(verdict="witness_is_a_guess", staves=0, **seen)
+    staves = len({r["staff"] for r in firm})
+    if all(r["onset"] == onset for r in firm):
+        return dict(verdict="agrees", staves=staves, **seen)
+    return dict(verdict="disagrees", staves=staves, **seen)
+
+
+def _mark_kept_onsets(plan: Dict[str, Any], column: Optional[Dict[str, Any]] = None) -> None:
     """Sean, 2026-10-14: *"write kept notes blue"*. Every event kept in a
     partial bar's prefix/suffix is GUESSED (2.103): its beat rests on no note
     having been missed before it (prefix) / after it (suffix). An event that
     already carries a guess keeps its own; the rule is named apart so the
-    report counts these apart from ordinary guesses."""
+    report counts these apart from ordinary guesses.
+
+    ROADMAP 2.630 (`column`, given only with `OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN` on; None = exactly the above): a NOTE before the hole whose
+    column agrees with the plainly read notes of another staff on its beat is not marked (`_column_says`); a note with a doubt of its own stays blue
+    for that doubt. Everything after the hole, and every rest, is marked as before. Counted in `column["counters"]`, each reason apart."""
+    trace = _COLUMN.get("trace")
     for p in plan["streams"]:
         if p["status"] == "complete":
             continue
         for side, rule in (("pre", "onset_from_partial_bar_prefix"),
                            ("suf", "onset_from_partial_bar_suffix")):
+            onset = 0
+            if column is not None:
+                div = column["divisions"]
+                if side == "suf":
+                    onset = sum(_event_units(e, div) for e in p["pre"]) + int(p["gap_units"])
             for ev in p[side]:
+                u = onset
+                if column is not None:
+                    onset += _event_units(ev, column["divisions"])
                 g = {"stage": "EXPORT", "rule": rule, "quantity": "onset",
                      "candidates": [], "chosen": {}}
                 if ev.get("kind") == "rest":
                     det = ev.get("rest")
+                    if column is not None and isinstance(det, dict):
+                        says = _column_says(column, det, u)
+                        if trace is not None:
+                            trace.append(dict(page=column["key"][0], system=column["key"][1], cell=column["key"][2], staff=column["staff"], side=side, kind="rest",
+                                              glyph=det.get("glyph"), onset=u, own_doubt=bool(det.get("guess")), **says))
+                        if _column_may_lift(side, True) and says["verdict"] == "agrees":
+                            _lift_kept_reason(det)
+                            continue
+                        column["counters"]["rests_in_a_kept_bar_stay_blue"] += 1
                     if isinstance(det, dict):
                         _add_guess(det, dict(g), "kept_onset")
                     continue
                 for h in ev.get("noteheads") or ():
+                    if column is None:
+                        _add_guess(h, dict(g), "kept_onset")
+                        continue
+                    says = _column_says(column, h, u)
+                    if trace is not None:
+                        trace.append(dict(page=column["key"][0], system=column["key"][1], cell=column["key"][2], staff=column["staff"], side=side,
+                                          kind="note", glyph=h.get("glyph"), onset=u, own_doubt=bool(h.get("guess")), **says))
+                    c = column["counters"]
+                    if not _column_may_lift(side, False):
+                        c["notes_after_the_hole_stay_blue"] += 1
+                    elif says["verdict"] == "agrees":
+                        if h.get("guess"):
+                            c["notes_before_the_hole_column_agrees_own_doubt_stays"] += 1
+                        else:
+                            c["notes_before_the_hole_made_plain_by_column"] += 1
+                            if says["staves"] >= 2:
+                                c["notes_before_the_hole_made_plain_by_two_staves"] += 1
+                        _lift_kept_reason(h)        # the reason "its beat rests on nothing having been missed before it" is lifted; every other guess stays
+                        continue
+                    else:
+                        c["notes_before_the_hole_blue_column_" + says["verdict"]] += 1
                     _add_guess(h, dict(g), "kept_onset")
 
 
@@ -12187,7 +12399,9 @@ def _partial_measure_xml(rec: Record, run: StaffRun, cell_index: int,
     """The MusicXML of a partial bar: per voice, prefix, red unread rest(s),
     suffix; a voice that adds up is written as `_measure_xml` writes it."""
     per = plan["streams"]
-    _mark_kept_onsets(plan)
+    _mark_kept_onsets(plan, column=(None if _COLUMN["table"] is None else
+                                    {"table": _COLUMN["table"], "widths": _COLUMN["widths"], "key": (run.page, run.system, cell_index),
+                                     "staff": run.staff, "divisions": divisions, "counters": counters}))
     for _ev in plan.get("mate_events") or ():
         _ev["unread_mate_beside"] = True       # ROADMAP 2.374 r2 (a2): `_measure_events_xml` writes the red `unread` mark before the event
     for p in per:
@@ -12322,7 +12536,12 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
     """
     out: List[str] = []
     units = 0
+    _bar_sink = _COLUMN["bar"]
+    if _bar_sink is not None:
+        _bar_sink.append(None)      # ROADMAP 2.630 (witness pass only): a new voice starts here
     for ev in events:
+        if _bar_sink is not None:
+            _bar_sink.append((units, ev))
         for n_, h_ in enumerate(ev.get("noteheads") or ()):
             if isinstance(h_, dict) and h_.get(FOUND_BY_THE_PAGE):
                 h_["guess"] = _with_found_head_arcs(h_, ev if n_ == 0 else None, counters)      # ROADMAP 2.603 r3: its arcs are guesses too
@@ -12685,6 +12904,7 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     rec = Record(result)
     GUARD_HITS.clear()
     GUARD_LOG.clear()
+    _COLUMN.update(collect=False, bar=None, table=None, widths=None, ink=None)       # ROADMAP 2.630: nothing left over from a run that raised
     (parts, provenance, dropped, arcs_dropped, artics_dropped,
      fermatas_dropped, ornaments_dropped,
      notes_dropped_by_system, dot_role_report) = build(rec)
@@ -12801,6 +13021,16 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
 
     part_list: List[str] = []
     parts_xml: List[str] = []
+    if note_before_the_hole_plain_by_column_enabled():
+        # ROADMAP 2.630: one throw-away render of a copy of the parts files what the bars that add up say, beat by beat, for the real render below
+        for _k in ("notes_before_the_hole_made_plain_by_column", "notes_before_the_hole_made_plain_by_two_staves",
+                   "notes_before_the_hole_column_agrees_own_doubt_stays", "notes_before_the_hole_blue_column_silent",
+                   "notes_before_the_hole_blue_column_disagrees", "notes_before_the_hole_blue_column_witness_is_a_guess",
+                   "notes_after_the_hole_stay_blue", "rests_in_a_kept_bar_stay_blue"):
+            counters[_k] += 0
+        _COLUMN["ink"] = _ink_x_of_heads(rec)
+        _tab, _wid = _column_witness_pass(rec, parts, divisions, offsets, spans, meters, unnamed_parts, held_by_part, plan)
+        _COLUMN["table"], _COLUMN["widths"] = _tab, _wid
     for i, part in enumerate(parts):
         pid = f"P{i + 1}"
         name = next((r.name for r in part if r.name), None) or _default_name(part)
@@ -12833,6 +13063,7 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
                                    red_bars=red_bars,
                                    dropped_head_bars=dropped_head_bars,
                                    held_systems=held_by_part.get(i)))
+    _COLUMN["table"] = _COLUMN["widths"] = _COLUMN["ink"] = None
 
     # ⚠️ WRITTEN EVEN WHEN ZERO, the `empty_bars_padded_without_meter` lesson
     # again: on a document where every bar adds up, *"we held out none"* must

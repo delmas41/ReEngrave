@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-23 -- ROADMAP 2.630 LANDED (lane-2.630, ab0b761f0; branch land-2.630): a note before the hole in its bar is plain when the score's column confirms its beat, default ON
+
+`OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN` is ON (deny-list: unset or empty = ON; 0, false, no or off disables; `export.note_before_the_hole_plain_by_column_enabled`). STAGED EXPORT `_mark_kept_onsets` (+ `_column_witness_pass`, `_column_says`): a note standing before the unread hole of its bar, in the same column of the system as a plainly read note of another staff that plays on the same beat, in a bar that adds up, is written plain; never after the hole, never a rest, never a note with a doubt of its own, never a witness that is itself a guess. On Sean's nine truth pages 19 notes turn blue to plain, 16 checked right, 0 wrong. MusicXML only: LilyPond still writes these notes blue (on the loss ledger). Eight counters in `counter_kinds.py` keep their AWAITING_NIGHT entries. Lane test flipped to a deny-list test; no older test needed re-pinning (see the landing report for the tier count).
+
 ## 2026-12-23 -- ROADMAP 2.623 LANDED (lane-2.623-r7, 6d8ed70a1; branch land-2.623): the tremolo slash is read in its own turn, by ink, default ON
 
 - STAGED GATHER (`slash_in_order`, `page_tremolo.in_order_enabled`, `claim_order.TREMOLO_ORDER_WITH`): the tremolo slash is read on the page in its own turn in the claim order, by ink. A slash is a short thick bar whose ink crosses its stem; a ledger line, a beam or a word's letter is never one; heads on a slash's ink are declined. Round 7 removed a 17 GB memory peak (one page-sized mask per head, now a crop). On Sean's bars nothing goes right -> wrong, and his 16 Brahms p0 slash boxes still read. Switch `OMR_SLASH_READ_IN_ORDER_BY_INK` default ON (deny-list: 0/empty/false/no/off turns it off). Measures: `benchmarks/loss-ledger-2601-2026-12/FINDINGS.md`, "2.623, round 6" and "round 7".

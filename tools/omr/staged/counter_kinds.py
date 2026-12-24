@@ -75,7 +75,10 @@ _s("inferred_clefs", "clefs the INFER stage supplied (written blue)", COUNT=SELF
 
 # ---------------------------------------------------------------- what the file holds
 _s("written", "everything the file holds, and a few tallies of how it got there (about 170 counters; see the per-name entries)",
-   COUNT="""page_arc_runs page_arc_runs_not_witnessed page_arc_tie_pairs_replaced arc_notes_reachable_at_a_stem
+   COUNT="""notes_before_the_hole_made_plain_by_column notes_before_the_hole_made_plain_by_two_staves notes_before_the_hole_column_agrees_own_doubt_stays
+   notes_before_the_hole_blue_column_silent notes_before_the_hole_blue_column_disagrees notes_before_the_hole_blue_column_witness_is_a_guess
+   notes_after_the_hole_stay_blue rests_in_a_kept_bar_stay_blue
+   page_arc_runs page_arc_runs_not_witnessed page_arc_tie_pairs_replaced arc_notes_reachable_at_a_stem
    arc_across_systems_edge_pieces_in_a_part arc_across_systems_end_inside_its_run arc_across_systems_joined_by_height
    arc_across_systems_ambiguous slur_spans_across_systems arc_across_systems_two_voices arc_across_systems_no_pickup
    slur_spans_from_page_binding slur_spans_marked tie_carries_the_accidental tie_carries_the_accidental_within_a_bar tie_links_marked tie_links_crossing_a_barline
@@ -338,6 +341,14 @@ AWAITING_NIGHT: Dict[Tuple[str, str], str] = {
     ("written", "notes_after_a_guessed_note_in_an_unjudged_bar"): "2.603 r2 (only with OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN on)",
     ("written", "tie_carries_the_accidental_within_a_bar"): "2.611 (unless OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR is off)",
     ("written", "tie_carry_within_a_bar_undone_not_written"): "2.611 (unless OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR is off)",
+    ("written", "notes_before_the_hole_made_plain_by_column"): "2.630 (only with OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN on)",
+    ("written", "notes_before_the_hole_made_plain_by_two_staves"): "2.630 (only with OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN on)",
+    ("written", "notes_before_the_hole_column_agrees_own_doubt_stays"): "2.630 (only with OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN on)",
+    ("written", "notes_before_the_hole_blue_column_silent"): "2.630 (only with OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN on)",
+    ("written", "notes_before_the_hole_blue_column_disagrees"): "2.630 (only with OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN on)",
+    ("written", "notes_before_the_hole_blue_column_witness_is_a_guess"): "2.630 (only with OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN on)",
+    ("written", "notes_after_the_hole_stay_blue"): "2.630 (only with OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN on)",
+    ("written", "rests_in_a_kept_bar_stay_blue"): "2.630 (only with OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN on)",
 }
 
 
