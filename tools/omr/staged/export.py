@@ -482,7 +482,7 @@ def filled_clef_only_clef_blue_enabled() -> bool:
     return os.environ.get(FILLED_CLEF_ONLY_CLEF_BLUE_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
-#: ROADMAP 2.628 round 2 (flag `OMR_FILLED_KEY_ONLY_KEY_BLUE`, an ALLOW-list: only 1 / true / yes / on enables; unset = OFF). Sean 2026-12-23, asked whether
+#: ROADMAP 2.628 round 2 (flag `OMR_FILLED_KEY_ONLY_KEY_BLUE`, default ON, landed 2026-12-23, DENY-list: 0, false, no or off disables; unset and empty = ON). Sean 2026-12-23, asked whether
 #: under a key we filled in for the part only the key should be blue and the plainly read notes black: *"Yes, just the key in blue"*. As a musician says
 #: it (ours): where the part's key signature was filled in and not read, the KEY SIGNATURE carries the blue (the key written blue, the word "key" over the
 #: line's first bar, as the clef's word of 2.481/2.628); a note whose place on the staff was read plainly and that carries no accidental doubt of its own
@@ -493,8 +493,8 @@ FILLED_KEY_INFER_DECIDER = "infer:fill_part_key"
 
 
 def filled_key_only_key_blue_enabled() -> bool:
-    """ROADMAP 2.628 round 2: allow-list, OFF unless 1 / true / yes / on."""
-    return os.environ.get(FILLED_KEY_ONLY_KEY_BLUE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.628 round 2, LANDED ON 2026-12-23 (deny-list: unset and empty = ON; 0 / false / no / off disables = the old behaviour)."""
+    return os.environ.get(FILLED_KEY_ONLY_KEY_BLUE_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:

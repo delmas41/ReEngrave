@@ -1,4 +1,4 @@
-"""ROADMAP 2.628 round 2 -- under a key INFER filled in for the part only the key is blue (flag `OMR_FILLED_KEY_ONLY_KEY_BLUE`, an ALLOW-list, OFF by default).
+"""ROADMAP 2.628 round 2 -- under a key INFER filled in for the part only the key is blue (flag `OMR_FILLED_KEY_ONLY_KEY_BLUE`, a DENY-list, ON by default since 2026-12-23: unset and empty = ON; 0 / false / no / off = the old behaviour).
 STAGED EXPORT `guess_of` / `key_filled` / `header_key_filled_at`. Sean 2026-12-23 (page-facts section 2, DECISIONS): *"Yes, just the key in blue"*.
 
 CONTROLS ARE REAL ROWS (CLAUDE rule 7): the verdict rows (one level of basis) of real notes of full-size Litolff page 7 re-adjudicated on the 2.628 r2 tree
@@ -32,39 +32,41 @@ def p7():
     return _load("data_key_filled_2_628_p7.json.gz")
 
 
-def test_flag_is_an_allow_list(monkeypatch):
+def test_flag_is_a_deny_list(monkeypatch):
     monkeypatch.delenv(FLAG, raising=False)
-    assert not export.filled_key_only_key_blue_enabled()
-    for v in ("0", "", "off", "false", "no", "maybe"):
+    assert export.filled_key_only_key_blue_enabled()          # unset = ON
+    for v in ("0", "off", "false", "no", " OFF ", "False"):
         monkeypatch.setenv(FLAG, v)
         assert not export.filled_key_only_key_blue_enabled()
-    for v in ("1", "true", "yes", "on", "ON"):
+    for v in ("", "1", "true", "yes", "on", "ON"):
         monkeypatch.setenv(FLAG, v)
         assert export.filled_key_only_key_blue_enabled()
 
 
-def test_plain_note_under_a_filled_key_unset_is_blue_on_is_plain(p7, monkeypatch):
+def test_plain_note_under_a_filled_key_unset_is_plain_zero_is_blue(p7, monkeypatch):
     rec, s = p7
-    monkeypatch.delenv(FLAG, raising=False)
+    monkeypatch.setenv(FLAG, "0")
     g = export.guess_of(rec, s["plain"])
-    assert g and g["rule"] == "fill_part_key"          # switch unset: today's behaviour, unchanged
+    assert g and g["rule"] == "fill_part_key"          # switch "0": the old behaviour, unchanged
     assert export._guess_fields(rec, s["plain"])["guess"]["rule"] == "fill_part_key"
+    monkeypatch.delenv(FLAG, raising=False)
+    assert export.guess_of(rec, s["plain"]) is None    # unset = ON
+    assert export._guess_fields(rec, s["plain"]) == {}
     monkeypatch.setenv(FLAG, "1")
     assert export.guess_of(rec, s["plain"]) is None
-    assert export._guess_fields(rec, s["plain"]) == {}
 
 
 def test_the_filled_key_itself_is_flagged(p7, monkeypatch):
     rec, s = p7
+    monkeypatch.setenv(FLAG, "0")
+    assert not export.key_filled(rec, s["staff_filled"])        # "0": the filled key is written unmarked
     monkeypatch.delenv(FLAG, raising=False)
-    assert not export.key_filled(rec, s["staff_filled"])        # unset: the filled key is written unmarked
-    monkeypatch.setenv(FLAG, "1")
-    assert export.key_filled(rec, s["staff_filled"])            # ON: the key carries the guess (blue `<key>` and "key" over the line's first bar)
+    assert export.key_filled(rec, s["staff_filled"])            # unset = ON: the key carries the guess (blue `<key>` and "key" over the line's first bar)
 
 
 def test_a_key_that_was_read_is_not_flagged_and_its_notes_are_untouched(p7, monkeypatch):
     rec, s = p7
-    monkeypatch.delenv(FLAG, raising=False)
+    monkeypatch.setenv(FLAG, "0")
     off = (export._guess_fields(rec, s["read_guess"]), export._guess_fields(rec, s["read_plain"]))
     monkeypatch.setenv(FLAG, "1")
     assert not export.key_filled(rec, s["staff_read"])
@@ -78,7 +80,7 @@ def test_a_note_with_a_doubt_of_its_own_stays_blue_for_it(p7, monkeypatch):
     far = export._guess_fields(rec, s["far"])["guess"]
     assert far["rule"] == "far_head_ledger_unread"        # only the filled-key reason is lifted
     assert "fill_part_key" not in [far["rule"]] + [a["rule"] for a in far.get("also", [])]
-    monkeypatch.delenv(FLAG, raising=False)
+    monkeypatch.setenv(FLAG, "0")
     off = export._guess_fields(rec, s["far"])["guess"]
     assert off["rule"] == "fill_part_key" and [a["rule"] for a in off["also"]] == ["far_head_ledger_unread"]
 
