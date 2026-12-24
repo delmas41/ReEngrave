@@ -2493,3 +2493,34 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   at the system's edge); the Horn 293 -> 294 D5 tie (no arc for it in any run); the 294 D5 boxed three times, GATHER giving one
   stroke three page heads.
 
+## 2.623, round 7 (2026-12-23, 14:10-18:20; a fresh Opus lane; `origin/lane-2.623-r7` 6d8ed70a1 -- code 55fb8b0a5, then only the flow map and a print sheet; switch `OMR_SLASH_READ_IN_ORDER_BY_INK`, OFF; STAGED GATHER; real page reads with the switch ON on the final code against the 12-22 / today's baselines; the manager scored the lane's saved compare files for full-size pp 1, 3, 7, 8 and Brahms pp 1, 4 and checked the final code's slash counts on pp 2, 5, 9 against the round-6 records -- they agree): CLEAN BY THE DEFINITION RECORDED THIS MORNING -- THE MEMORY PEAK WAS THE LANE'S OWN AND IS GONE; NOTHING OF HIS GOES WRONG; TO LAND (Sean: "Land the slash lane when it comes back clean")
+- CAUSE (the lane's, measured): with the switch on, the head's turn (`slash_in_order.head_turn`, from `file_one_claims`) made
+  one PAGE-SIZED ink mask per head and kept them all -- full-size p5 has 582 heads at 39 MB each; that one step rose 17.5 GB on
+  the p5 replay, every other step under 0.9 GB; a peak inside each page, nothing carried between pages. PROCESS LESSON: round 6
+  ran 31 real-mark tests, every one on a crop-sized page, so none could show a cost that grows with page area times the number
+  of heads; a lane that holds one array per mark needs ONE replay on a full page with a memory sampler before its first gather.
+- THE FIX: each head's ink kept as a crop of its own window with its origin (`strokes_ink_crop`, `head_oval_ink_crop`); the
+  page's working arrays dropped once the slash's turn is done. That step 16.7 GB -> 0.02 GB and 29 s -> 3.6 s; the p5 replay's
+  rows identical to round 6's code (2,637 rows; the same 18 slashes, the same 8 heads declined); four new tests.
+- PEAKS, switch ON against the switch-off baseline: full-size pp 0,1,3 8.8 GB (11.2); pp 0,7,8 9.3 (10.9); Brahms pp 0,1,4
+  13.8 (14.5; the cell map loading at the start); Novello pp 4,8 7.8 (7.5).
+- HIS BARS: full-size p1 two notes unwritten -> right, one pitch wrong -> right, one slur seen -> right (Violin I bar 43; not
+  traced to the slash change); pp 3, 7, 8 nothing; Brahms p1 two notes unwritten -> right, two pitches wrong -> right, two slurs
+  wrong -> right, two ties and one hairpin unwritten -> right; p4 nothing. right -> wrong 0, unwritten -> wrong 0, right -> gone
+  0 on every page. ONE row the criteria do not cover: Brahms p1 one slur drawn blue (seen, kind open) is now unwritten, in a
+  marked bar -- NOT TRACED. Pages 2, 5, 9 were read in round 6 (clean, scored then); on the final code the slash turn's replay
+  reads the same number of slashes there as the round-6 records (12, 18, 16).
+- SLASHES LOST with the switch on, none his: full-size p1 stem 3062 (no bar at the old slash's height), p8 stem 2157 (the stem
+  is held by a READ rest), Brahms p0 stem 792 (paper between bar and stem), Brahms p1 stem 4438 (no pair), Novello p4 stem 1699
+  (two noteheads in the crop) and p8 stem 1271 (the tail of a treble clef) -- the lane's readings of crops, no truth for Novello
+  (`out/print/2623-r7/novello_slash_differences.png` on the branch). Gained: full-size p0 stem 1250 (no truth).
+- HIS 16 BRAHMS p0 SLASH BOXES all still read; 8 heads declined. Brahms judged tiles 414 scored, 0 moved.
+- COUNTS off -> on: red bars 23 -> 22, 15 -> 15, 16 -> 16, 30 -> 30; notes not written 546 -> 545, 400 -> 400, 1001 -> 999,
+  320 -> 318; blue 358 -> 352, 247 -> 247, 284 -> 271, 156 -> 154.
+- TESTS on da0f3aeea: the whole fast tier ON 14,552 passed / 0 failed and unset 14,552 / 0. Check 244; flow map current.
+- THE TWO VALUES STILL READ FROM A BOX (dry, every page read): stem ends from the stem's own ink instead of the stroke's box --
+  221 to 720 stems per page move their ends, the slashes read change by 0; a claim that names only a rectangle holds nothing --
+  5 to 59 claims per page, slashes and declined heads change by 0. Both carried to the ledger.
+- NOT VERIFIED: the unset export of pp 0,1,3 and 0,7,8 equal to the baselines is trusted (proved in round 6 for pp 0,2,5,9
+  only); no judged score for full-size Litolff (none exists); the 6 heads declined on Novello p8.
+
