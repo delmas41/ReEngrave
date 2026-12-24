@@ -3314,6 +3314,8 @@ def _with_head_ink_guess(ruling: Ruling) -> Ruling:
     d = ruling.detail or {}
     if (d.get(HEAD_INK_GUESS_KEY) or {}).get("rule") == FLAG_INK_RULE:
         return ruling         # ROADMAP 2.615: the flag read from its own ink is already written GUESSED (blue); `head_ink_not_one_head` marks nothing and must not take its place (pocket Litolff p4 4/1/3/12/5)
+    if (d.get(BEAM_KEEPS_HEAD_BLACK_KEY) or {}).get("acted") and ruling.reason == BEAM_KEEPS_HEAD_BLACK_REASON:
+        return ruling         # ROADMAP 2.634: the beam joined to its stem kept the head black; the hollow fill reading it overrode is on the detail
     hi, hf = d.get("head_ink"), d.get("head_fill_first") or {}
     written, dots = float(v.get("written") or 0.0), int(v.get("dots") or 0)
     head_w = written / (2.0 - 0.5 ** dots) if written else None
@@ -4727,6 +4729,192 @@ def stem_reach_equivalent(ev: Evidence, stroke_rows=None, mask=None):
             "ext": c.from_head_sp, "rows": list(c.row_ids)}
 
 
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# ROADMAP 2.634 (flag `OMR_BEAM_ON_THE_STEM_KEEPS_THE_HEAD_BLACK`, built OFF, an allow-list). A BEAM ON THE STEM KEEPS THE NOTEHEAD BLACK --
+# UNLESS IT IS A TREMOLO. STAGED ADJUDICATE, `adjudicate_duration` only.
+#
+# SEAN (2026-12-23, asked whether to start this lane): "Start the Beamon stems keeps noteheads black unless it is tremolando." His 2026-09-30
+# convention (2.43): "open noteheads are never beamed except tremolo". OURS: the rule below is that convention read the other way.
+#
+# THE RULE, as a musician says it: a note whose stem carries a beam is a black note -- a beam joins the stems of eighths and shorter, and a half
+# note is never beamed. NEVER a tremolo: (a) a stroke across ONE stem (a tremolo slash, `Q.STEM_SLASH` on this head's stem) -- the hollow head
+# stays hollow; (b) a TWO-NOTE TREMOLO -- bars drawn between two HOLLOW heads -- both stay hollow. THE BOUNDARY: a beam is a bar whose ink is
+# joined to THIS stem's ink and to ANOTHER stem's ink (the one beam count's beam-role strokes: horizontal, thick as a beam, touching two stems),
+# and at least one head on another stem of that beam is black by its OWN fill (the detector's black class, its own ink read black, nothing of
+# it read hollow). Where every head on the beam reads hollow it is a two-note tremolo, or cannot be told: the rule is silent and the heads keep
+# today's reading. Never where the beam count is a range or silent (the count must be read, a whole number of beams); never from a beam count
+# read off the page alone with no beam ink at the stem.
+#
+# CAUSE (Probe BV rounds 1-3, loss-ledger FINDINGS): the head's FILL is read before the beams (2.148 / 2.220); once a black head reads hollow
+# (worn ink, a white speck, a staff line through it) 2.43 set its beam count to ZERO, so the beam joined to its stem -- a witness from ANOTHER
+# mark -- was thrown away before the two were weighed; `stem_value` then made the whole stem a half and `share_stem_value` wrote that on every
+# stem-mate.
+#
+# WHERE EACH VALUE IS READ: the beam's joining from INK (the stroke map's beam-role strokes and the stems their ink touches, `beam_strokes.roles`;
+# each head's stem by `beam_strokes.stems_by_ink`, the stem whose ink touches the head's ink); each head's fill from its own INK (`Q.NOTEHEAD_INK`
+# interior white, `Q.HEAD_INK`); the tremolo stroke from `Q.STEM_SLASH` (the stem row is matched to the head's stem as GATHER filed it: a box only
+# says which stem row to read). WRITTEN READ (plain): the beam is the evidence a note is an eighth (CLAUDE section 4, "a flag or beam read on its
+# stem"), the convention is his, and a second head on the beam is black by its own ink; the fill reading it overrode is kept on the verdict with
+# its margin (`beam_keeps_head_black.fill_overridden`).
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+BEAM_KEEPS_HEAD_BLACK_ENV = "OMR_BEAM_ON_THE_STEM_KEEPS_THE_HEAD_BLACK"
+BEAM_KEEPS_HEAD_BLACK_KEY = "beam_keeps_head_black"
+BEAM_KEEPS_HEAD_BLACK_REASON = "beam_joined_to_its_stem"
+
+
+def beam_keeps_head_black_enabled() -> bool:
+    """`OMR_BEAM_ON_THE_STEM_KEEPS_THE_HEAD_BLACK` (ROADMAP 2.634), built OFF: an ALLOW-LIST -- ON only for 1/true/yes/on; unset, empty or any
+    other value is OFF. A head read hollow whose own stem carries a beam joined to another stem's black head is a black head. ADJUDICATE only."""
+    return os.environ.get(BEAM_KEEPS_HEAD_BLACK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def black_by_its_own_fill(cls: str, ink_detail: Optional[Dict[str, Any]], head_ink_value: Optional[str]) -> Dict[str, Any]:
+    """2.634, pure: is a head black by its OWN fill? The detector's black class (`cls`), a black reading of its own ink (2.148's interior white
+    read black in `ink_detail`, the `Q.NOTEHEAD_INK` detail, or the trimmed head `Q.HEAD_INK` read "filled"), and NO reading of its ink hollow.
+    `{"black": bool, "why", ...}` with what was read."""
+    cls = str(cls or "")
+    out: Dict[str, Any] = {"class": cls, "interior": None, "head_ink": head_ink_value, "black": False}
+    if not cls.startswith("noteheadBlack"):
+        out["why"] = "not_a_black_class"
+        return out
+    fill = None
+    d = ink_detail or {}
+    iw = d.get("interior_white")
+    if isinstance(iw, dict) and iw.get("rows_read"):
+        share = float(iw.get("rows_share") or 0.0)
+        fill = ("hollow" if share >= HEAD_INTERIOR_WHITE_HOLLOW_MIN else "black" if share <= HEAD_INTERIOR_WHITE_FILLED_MAX else None)
+        out["interior"] = {"fill": fill, "rows_share": round(share, 4)}
+    if d and _ink_reads_decisively_hollow(d):
+        out["why"] = "its_ink_reads_hollow"
+        return out
+    if fill == "hollow" or head_ink_value == "hollow":
+        out["why"] = "its_ink_reads_hollow"
+        return out
+    if fill == "black" or head_ink_value == "filled":
+        out["black"] = True
+        out["why"] = "its_ink_reads_black"
+        return out
+    out["why"] = "its_fill_unread"
+    return out
+
+
+def beam_keeps_the_head_black(one_beam: Optional[Dict[str, Any]], views: Sequence[Any], own_extra: Sequence[int], slashed: Sequence[Any],
+                              heads: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """2.634, pure: does a beam joined to this head's own stem, and to another stem whose head is black by its own fill, keep this head black?
+
+    `one_beam`: the one beam count for the head (`_one_beam_count`); `views`: the cell's stroke map (`beam_strokes.StrokeView`s); `own_extra`: cell
+    stroke ordinals that are pieces of this head's stem read off the page (2.386); `slashed`: the `Q.STEM_SLASH` rows (ids) reading a tremolo stroke
+    on this head's stem; `heads`: the bar's other kept heads, each `{"head": key, "box": (x, y, w, h), "fill": black_by_its_own_fill(...)}`.
+    Returns `{"acted": bool, "why": str, ...}` with every fact read either way (a refusal says how close it came). Decides nothing itself."""
+    out: Dict[str, Any] = {"acted": False, "rule": BEAM_KEEPS_HEAD_BLACK_REASON}
+    if one_beam is None or one_beam.get("state") != "read":
+        out["why"] = "beam_count_not_read"
+        return out
+    certain = int(one_beam.get("certain") or 0)
+    out["levels"] = certain
+    if certain < 1:
+        out["why"] = "no_beam_counted"
+        return out
+    stems = [st for st in one_beam.get("stems") or () if st.get("stem_beamed") and st.get("beam_ink") and int(st.get("certain") or 0) >= 1]
+    if not stems:
+        out["why"] = "no_beam_ink_at_its_stem"
+        return out
+    # NEVER (a): a tremolo stroke across this head's own stem
+    if slashed:
+        out["why"] = "tremolo_stroke_on_its_stem"
+        out["stem_slash_rows"] = list(slashed)
+        return out
+    if not views:
+        out["why"] = "no_strokes_in_cell"
+        return out
+    # the beam: a beam-role stroke (horizontal, thick as a beam, its ink touching two stems) on this stem's ink
+    role = _BS.roles(views, face_join=True, trough=True, one_count=True)
+    beam_ords = sorted({int(o) for st in stems for o in st.get("beam_ink") or () if (role.get(int(o)) or {}).get("role") == "beam"})
+    out["beam_strokes"] = beam_ords
+    if not beam_ords:
+        out["why"] = "no_beam_role_stroke"
+        return out
+    own = {int(st["stem"]) for st in stems if "page" not in st and st.get("stem") is not None} | {int(o) for o in own_extra}
+    beam_stems = sorted({int(j) for o in beam_ords for j in (role.get(o) or {}).get("stem_ordinals") or ()})
+    others = {j for j in beam_stems if j not in own}
+    out["beam_stems"] = beam_stems
+    out["own_stem"] = sorted(own)
+    if not others:
+        out["why"] = "beam_joins_no_other_stem"
+        return out
+    # ...and ANOTHER stem's ink, where a head stands whose stem (by ink: the stem touching the head's ink) is that stem
+    beam_set = set(beam_ords)
+    mates: List[Dict[str, Any]] = []
+    for h in heads:
+        found = _BS.stems_by_ink(views, h["box"], None)
+        on_beam = [s for s, _sd in found.get("stems") or ()
+                   if s.ordinal not in own and (s.ordinal in others or any(j in beam_set for j, _c in s.touches))]
+        if on_beam:
+            mates.append({"head": h["head"], "stem": on_beam[0].ordinal, **(h.get("fill") or {})})
+    out["heads_on_the_beam"] = mates
+    if not mates:
+        out["why"] = "no_other_head_on_the_beam"
+        return out
+    # NEVER (b): every head on the beam reads hollow -- a two-note tremolo, or cannot tell: silent, today's reading stands
+    if not any(m.get("black") for m in mates):
+        out["why"] = "every_head_on_the_beam_reads_hollow"
+        return out
+    out["acted"] = True
+    out["why"] = "a_beam_joined_to_its_stem"
+    out["black_mate"] = next(m["head"] for m in mates if m.get("black"))
+    return out
+
+
+def _beam_keeps_head_black_inputs(ev: Evidence, cell, head_box, one_beam: Optional[Dict[str, Any]], stem_rows: Sequence[Any]
+                                  ) -> Dict[str, Any]:
+    """2.634: what `beam_keeps_the_head_black` reads, off the record: the cell's stroke map, the page-stem pieces, the tremolo strokes on this head's
+    stem (`Q.STEM_SLASH`: the GATHER stem row is matched to the head's stem by its row id, else by its column -- a box says which row to read, the
+    stroke count is the reader's), and the bar's other kept heads with their own fill."""
+    stems = [st for st in (one_beam or {}).get("stems") or () if st.get("stem_beamed") and st.get("beam_ink")]
+    ids = {getattr(r, "id", None) for r in stem_rows}
+    sboxes = [st.get("stem_box") for st in stems if st.get("stem_box")]
+    slashed: List[str] = []
+    if stems:
+        stem_by_id = {r.id: r for r in ev.rows(Q.STEM, scope=Scope.SELF_AND_ANCESTORS, subject=cell)}
+        for r in ev.rows(Q.STEM_SLASH, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+            try:
+                n = int(r.value or 0)
+            except (TypeError, ValueError):
+                n = 0
+            if n < 1:
+                continue
+            sid = (r.detail or {}).get("stem_row_id")
+            srow = stem_by_id.get(sid)
+            sb = _xywh(srow) if srow is not None else None
+            if sid in ids or (sb is not None and any(b[0] <= sb[0] + sb[2] and sb[0] <= b[0] + b[2] for b in sboxes)):
+                slashed.append(r.id)
+    views = _stroke_views(ev, cell, page_beams=True) if stems else []
+    own_extra: List[int] = []
+    pst = {int((st.get("page") or {}).get("stem")) for st in stems if (st.get("page") or {}).get("stem") is not None}
+    if pst:
+        # 2.386: a stem read off the page's strokes; its pieces in this cell's map are the cell strokes linked to it
+        from ..record import STROKE_GLYPH_BASE
+        for r in ev.rows(Q.STROKE, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+            ln = (r.detail or {}).get("page_stroke")
+            if ln and int(ln[0]) in pst:
+                own_extra.append(r.subject.glyph - STROKE_GLYPH_BASE)
+    heads: List[Dict[str, Any]] = []
+    if stems and views and head_box is not None:
+        for r in _heads_in(ev, cell):
+            if r.subject == ev.subject:
+                continue
+            nv = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=r.subject)
+            hb = _xywh_head(r.value)
+            if hb is None or nv is None or nv.outcome is not Outcome.DECIDED or nv.value is not False or tuple(hb) == tuple(head_box):
+                continue
+            cls = next((str(x.value) for x in ev.rows(Q.NOTEHEAD_CLASS, subject=r.subject)), "")
+            ink = ev.rows(Q.NOTEHEAD_INK, subject=r.subject)
+            hi = ev.rows(Q.HEAD_INK, subject=r.subject)
+            heads.append({"head": r.subject.to_key(), "box": tuple(hb),
+                          "fill": black_by_its_own_fill(cls, (ink[-1].detail or {}) if ink else None, str(hi[-1].value) if hi else None)})
+    return {"views": views, "own_extra": own_extra, "slashed": slashed, "heads": heads}
+
+
 @decision(
     quantity=Q.DURATION,
     checkable=Checkable.MIXED,
@@ -4777,7 +4965,9 @@ def stem_reach_equivalent(ev: Evidence, stroke_rows=None, mask=None):
                    # ROADMAP 2.220 m2 (flag `OMR_FILL_FROM_STROKES`): the trimmed head's own fill turns an unread black hollow.
                    Q.HEAD_INK,
                    # ROADMAP 2.402 (`OMR_BEAMS_READ_ON_THE_PAGE`, built OFF, now default ON): the beams the stem's tip carries, read once on the page from the band ink
-                   Q.BEAM_INK_AT_STEM),
+                   Q.BEAM_INK_AT_STEM,
+                   # ROADMAP 2.634 (`OMR_BEAM_ON_THE_STEM_KEEPS_THE_HEAD_BLACK`, built OFF): a tremolo stroke on the head's stem keeps a hollow head hollow
+                   Q.STEM_SLASH),
     scope=Kind.GLYPH,
     # ⚠️ `Q.STEM_SLASH` JOINS AT ROADMAP 2.71: a beam stroke that is a read
     # tremolo slash's own ink is not counted (`_not_a_slash`), so the level,
@@ -4837,7 +5027,9 @@ def stem_reach_equivalent(ev: Evidence, stroke_rows=None, mask=None):
            # ROADMAP 2.372 (flag `OMR_REST_VALUE_BY_INK_HEIGHT`): the edition the rest-height bands were measured on.
            Q.DOCUMENT_IDENTITY,
            # ROADMAP 2.402 (flag `OMR_BEAMS_READ_ON_THE_PAGE`): the beams each stem end carries, read once on the page from the band ink.
-           Q.BEAM_INK_AT_STEM),
+           Q.BEAM_INK_AT_STEM,
+           # ROADMAP 2.634 (flag `OMR_BEAM_ON_THE_STEM_KEEPS_THE_HEAD_BLACK`): the tremolo stroke on the head's stem (the rule's first never).
+           Q.STEM_SLASH),
     reasons=("no_stem_joined", "whole_class_filled_or_stemmed", "whole_class_on_a_stem", "whole_class_filled_on_a_stem", "open_head_flag_contradiction", "second_hollow_confirmed", "second_hollow_unclear", "second_only_hollow", "second_hollow_refuted_by_ink",
              "second_hollow_contradicted_by_marks", "second_only_no_independent_evidence",
              "head_and_marks", "beams_ambiguous", "flags_disagree",
@@ -4853,7 +5045,8 @@ def stem_reach_equivalent(ev: Evidence, stroke_rows=None, mask=None):
              "owned_by_another_staff", "not_a_note_mark", "refused_as_a_notehead", "wide_box_unread",
              "rest_value_from_ink_height", "taller_than_one_head", "taller_than_one_rest",       # ROADMAP 2.372 (all ON by default)
              "stem_readers_disagree",
-             "dot_ink_no_box"),       # ROADMAP 2.359 (default ON): == MISSED_DOT_REASON
+             "dot_ink_no_box",        # ROADMAP 2.359 (default ON): == MISSED_DOT_REASON
+             "beam_joined_to_its_stem"),  # ROADMAP 2.634 (OFF by default): == BEAM_KEEPS_HEAD_BLACK_REASON
     mode=Mode.ADDITIVE,
     # ⚠️ NOTEHEADS *AND* RESTS. One question -- how long is this event -- for
     # two kinds of ink. A rest reads its value straight off its class and
@@ -5185,6 +5378,25 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
     # Brahms half chord, p8 0/2/7, into a quarter.)
     beam_looked = (None if one_beam is None or one_beam.get("why") == "no_strokes_in_cell"
                    else "one_count:" + str(one_beam["state"]))
+    # ROADMAP 2.634 (`OMR_BEAM_ON_THE_STEM_KEEPS_THE_HEAD_BLACK`, OFF unless set): a head read hollow whose own stem carries a beam joined to another
+    # stem's black head is BLACK (2.43 read the other way) -- asked BEFORE 2.43 zeroes the count, so the beam is weighed, never thrown away. Never a
+    # tremolo (a stroke across this one stem; every head on the beam hollow). The fill reading overridden is kept with its margin.
+    beam_black = None
+    if hollow and beam_keeps_head_black_enabled():
+        _bk = _beam_keeps_head_black_inputs(ev, cell, head_box, one_beam, list(own_stems) + list(attached))
+        beam_black = beam_keeps_the_head_black(one_beam, _bk["views"], _bk["own_extra"], _bk["slashed"], _bk["heads"])
+        if beam_black["acted"]:
+            beam_black["fill_overridden"] = {
+                "class": str(head), "open_by_class": open_by_class,
+                "head_fill_first": ({k: head_first.get(k) for k in ("fill", "rows_share", "margin", "head_ink_hollow", "settled")}
+                                    if head_first else None),
+                "head_ink": ({k: head_ink_read.get(k) for k in ("value", "margin", "slit")} if head_ink_read else None),
+                "twin_fill": ({k: v for k, v in twin_fill.items() if k != "used"} if twin_fill else None)}
+            hollow = False
+            open_by_class = False
+            base = _HEAD_BEATS["noteheadBlack"]
+            if head_first is not None:
+                head_first = {**head_first, "settled": "black_by_beam"}
     if hollow:
         certain = possible = 0
     levels = certain
@@ -5329,6 +5541,8 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
               **_flag_direction(ev, flags)}
     if hooks_over_class is not None:
         shared["flag_hooks_counted"], shared["flag_class_levels"] = hooks_over_class
+    if beam_black is not None:
+        shared[BEAM_KEEPS_HEAD_BLACK_KEY] = beam_black       # ROADMAP 2.634: what the rule read, acted on or not (switch OFF: never present)
 
     if ink_flag_read is not None and ink_flag_read["read"]:
         # ROADMAP 2.615: a flag read from its own ink at the tip of the ink-joined stem. WRITTEN GUESSED (blue) -- the eighth chosen, the sixteenth and the
@@ -5862,6 +6076,12 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         # ROADMAP 2.306 r18 (CLAUDE §4, rule 8): with the page stem reader on, a head the page read and could join to NO stem has no value of its
         # own -- a quarter (or a half) is a STEMMED head; a box with no stem and no whole-note value is held and marked, never a quarter by default.
         return Ruling.abstain("no_stem_joined", used=tuple(used), **shared)
+    if beam_black is not None and beam_black["acted"] and levels:
+        # ROADMAP 2.634: the head is black because a beam is joined to its stem (and to another stem's black head); its value is the beam's,
+        # written READ (CLAUDE section 4: a beam read on its stem); the fill reading it overrode rides on the detail with its margin.
+        return Ruling(value={"beats": scaled, "written": total, "dots": n_dots, "beam_levels": levels},
+                      reason="beam_joined_to_its_stem", used=tuple(used),
+                      detail={**shared, **({"second_hollow": second_dis} if second_dis is not None else {})})
     if second_dis is not None:
         # ROADMAP 2.114: black stands -- the interior reads filled / unread, or a mark is on the head. Recorded with its margin.
         return Ruling(value={"beats": scaled, "written": total,
