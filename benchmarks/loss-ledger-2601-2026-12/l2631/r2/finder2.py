@@ -68,6 +68,32 @@ def local_staff(B, lines, x, sp0, avoid, lt=None):
     return ys, th
 
 
+def count_holes(B, rows, ka, kb, raw, hl, hr, stem, W, H):
+    """the holes of hollow heads in the ink rows ka..kb across the head's columns: white areas closed on every side by ink, big
+    enough to be a head's hole (a share of a head's area); a line's ink lying across a hole (paper right above and below it in that
+    column) is lifted first, so a hole a line runs through counts once"""
+    import cv2
+    lo, hi = sorted((int(rows[ka]), int(rows[kb])))
+    x0 = int(hl - 0.1 * W); x1 = int(hr + 0.1 * W) + 1
+    sub = B[lo:hi + 1, x0:x1].copy()
+    for b in raw:
+        ya, yb = sorted((int(rows[b[0]]), int(rows[b[1]])))
+        ya -= 1; yb += 1
+        if yb < lo or ya > hi: continue
+        for x in range(x0, x1):
+            above = ya - 1; below = yb + 1
+            if 0 <= above < B.shape[0] and 0 <= below < B.shape[0] and not B[above, x] and not B[below, x]:
+                for y in range(max(ya, lo), min(yb, hi) + 1): sub[y - lo, x - x0] = False
+    wht = (~sub).astype(np.uint8)
+    n, lab, st, _ = cv2.connectedComponentsWithStats(wht, connectivity=4)
+    hs = 0
+    for i in range(1, n):
+        x, y, w, h, a = st[i]
+        if x == 0 or y == 0 or x + w >= wht.shape[1] or y + h >= wht.shape[0]: continue
+        if a >= HOLE_MIN * W * H: hs += 1
+    return hs
+
+
 def side_at(B, y, edge, step, lt, W, stem):
     """what row y holds on one side of the head, walking outward from the head's own edge column `edge` (the median of its rows'
     ends). Returns (kind, reach): 'stub' -- a thin stroke reaches past the head's edge by a stub's length (a share of the head's
@@ -105,8 +131,10 @@ def side_at(B, y, edge, step, lt, W, stem):
 STUB_MIN = 0.10
 WAIST = 0.75
 LIN = 1.0
-ACROSS = 0.9        # a line clear of the head inks (nearly) every one of the head's columns
-N_CUTS = (1.45, 2.2, 2.95, 3.7)   # ink height in head heights: one head, two, three... (a size telling one head from a stack; measured below)        # one head is widest where a line runs through its middle; two heads meeting at a line are narrow there     # a share of the page's head width: a thin stroke shorter than this that runs into other ink is that ink's edge
+HALF = 0.3          # thin ink across this share of the head's columns, between staff and head, is a stroke to account for
+ACROSS = 0.6        # a line clear of the head inks (nearly) every one of the head's columns
+HOLE_MIN = 0.03    # a hole of a hollow head, as a share of a head's area (a speck in a black head is smaller)
+N_CUTS = (1.32, 2.2, 2.95, 3.7)   # ink height in head heights: one head, two, three... (a size telling one head from a stack; measured below)        # one head is widest where a line runs through its middle; two heads meeting at a line are narrow there     # a share of the page's head width: a thin stroke shorter than this that runs into other ink is that ink's edge
 
 
 def find(B, box, lines, side, sz, debug=False):
@@ -145,12 +173,15 @@ def find(B, box, lines, side, sz, debug=False):
     tmax_ = 2 * lt + 1
     cols_ = [x for x in range(int(np.floor(hl)), int(np.ceil(hr)) + 1) if x not in stem and 0 <= x < B.shape[1]]
     def across(y):
-        n_in = 0
+        n_in = 0; n_thick = 0; run_t = 0; best_t = 0
         for x in cols_:
-            if not B[y, x]: continue
-            if vrun(B, y, x)[0] > tmax_: return False
-            n_in += 1
-        return n_in >= ACROSS * len(cols_)
+            if not B[y, x]: run_t = 0; continue
+            if vrun(B, y, x)[0] > tmax_:
+                n_thick += 1; run_t += 1; best_t = max(best_t, run_t); continue
+            run_t = 0; n_in += 1
+        # thick ink only where a stem crosses (one narrow run); the rest of the head's columns thin ink
+        if best_t > tmax_ or n_thick > best_t: return False
+        return n_in >= ACROSS * (len(cols_) - n_thick)
     acr = [across(int(y)) for y in rows]
     is_line = [(kl[i] == "stub" and kr[i] == "stub") or (acr[i] and (kl[i] == "stub" or kr[i] == "stub")) for i in range(len(rows))]
     bands = []
@@ -167,6 +198,7 @@ def find(B, box, lines, side, sz, debug=False):
     hc = [x for x in range(int(np.floor(hl)), int(np.ceil(hr)) + 1) if x not in stem]
     # a line's own ink is a little thicker where it meets the head than at its stubs: its zone is the band widened by half a line
     ex = int(np.ceil(lt / 2.0))
+    raw = [list(b) for b in bands]
     bands = [[max(0, b[0] - ex), min(len(rows) - 1, b[1] + ex)] for b in bands]
     inband = np.zeros(len(rows), bool)
     for b in bands: inband[b[0]:b[1] + 1] = True
@@ -227,17 +259,28 @@ def find(B, box, lines, side, sz, debug=False):
     if debug: out["prof"] = "".join({"stub": "s", "free": ".", "covered": "#"}[a] + {"stub": "s", "free": ".", "covered": "#"}[b] + ("H" if hink[i] else " ") + ("L" if inband[i] else " ") for i, (a, b) in enumerate(zip(kl, kr))); out["stem"] = sorted(stem)[:1] + sorted(stem)[-1:] if stem else []; out["rows0"] = int(rows[0])
     # HOW MANY HEADS ARE IN THIS INK: from its height, against the page's own head height for its kind (a size that tells one head
     # from a stack, never a place)
-    span = (kb - ka + 1) / H
+    # the ink's height without the lines it only touches at its ends (a touching line's thickness is not head)
+    ka2, kb2 = ka, kb
+    while ka2 < kb2 and inband[ka2]: ka2 += 1
+    while kb2 > ka2 and inband[kb2]: kb2 -= 1
+    span = (kb2 - ka2 + 1) / H
     n = 1 + int(sum(span > t for t in N_CUTS))
-    out["span_H"] = round(span, 2); out["n_heads"] = n
+    out["span_H"] = round(span, 2)
+    # a hollow head has one hole: count the holes in the ink (a line running across a hole does not split it)
+    if sz["kind"] == "hollow":
+        nh = count_holes(B, rows, ka, kb, raw, hl, hr, stem, W, H)
+        out["holes"] = nh
+        pass                   # holes are recorded, not used: a line or a broken ring splits a hole (tried; 60 wrong on Litolff)
+    out["n_heads"] = n
     # the lines INSIDE the ink (head ink on both sides) and those it only touches at its ends
     inside = []; touch_a = touch_b = None
     for bi, b in enumerate(bands):
         # inside: the head's ink stands on both sides of the line by at least a line's own thickness (more than the line's ragged
         # edge where it meets the head); else the line only touches the ink's end
-        if b[0] - ka >= LIN * lt and kb - b[1] >= LIN * lt: inside.append(bi)
-        elif ka <= b[1] + 1 and b[0] - ka < LIN * lt and kb > b[1]: touch_a = bi
-        elif kb >= b[0] - 1 and kb - b[1] < LIN * lt and ka < b[0]: touch_b = bi
+        rb = raw[bi]
+        if rb[0] - ka >= LIN * lt and kb - rb[1] >= LIN * lt: inside.append(bi)
+        elif ka <= b[1] + 1 and rb[0] - ka < LIN * lt and kb > rb[1]: touch_a = bi
+        elif kb >= b[0] - 1 and kb - rb[1] < LIN * lt and ka < rb[0]: touch_b = bi
     out["inside"] = [i - 1 for i in inside]; out["touch"] = [None if touch_a is None else touch_a - 1, None if touch_b is None else touch_b - 1]
     m = len(inside)
     if m and any(b2 - b1 != 1 for b1, b2 in zip(inside, inside[1:])):
@@ -273,6 +316,20 @@ def find(B, box, lines, side, sz, debug=False):
     if q < 0:
         out["why"] = "our_head_is_inside_the_staff"; out["qs"] = qs; return out
     # no line may hide between the staff and the ink, nor inside a head in a space
+    # a stroke between the staff and the head that is not a read line (a stub on one side only, or thin ink across part of the
+    # head's columns) may be a ledger we only half see: it can be neither counted nor ignored
+    def half_seen(a, b):
+        run = 0
+        for k in range(a, b + 1):
+            if inband[k]: run = 0; continue
+            y = int(rows[k])
+            thin = sum(1 for x in cols_ if B[y, x] and vrun(B, y, x)[0] <= tmax_)
+            cand = kl[k] == "stub" or kr[k] == "stub" or thin >= HALF * len(cols_)
+            run = run + 1 if cand else 0
+            if run >= 2: return True
+        return False
+    if half_seen(bands[1][1] + 1, ka - 1):
+        out["why"] = "a_stroke_between_staff_and_head_not_read_as_a_line"; out["q_try"] = q; return out
     if hidden(bands[1][1] + 1, ka - 1):
         out["why"] = "a_line_could_hide_between_staff_and_head"; out["q_try"] = q; return out
     if slots[i_t][0] == "space" and hidden(ka, kb):
