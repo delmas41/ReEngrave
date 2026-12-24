@@ -2984,3 +2984,68 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - WHAT IT CHANGES FOR A LANE (manager): a GATHER lane whose change sits at or after the page-wide pass proves itself with a
   replay of the saved records (minutes, 10 GB) and a fresh read only for what the replay refuses.
 
+## 2.631, round 6 (2026-12-23 night; a fresh Opus lane, 37 minutes; `origin/lane-2.631-r6` 256147776; nothing under `tools/` changed; the finder outside the pipeline, `l2631/r6/`; sheets `out/print/2631-r6/`; the lane's counts; the manager looked at the sheet of the nine and read his truth for those bars): THE PROOF OF REACH IS WRITTEN -- on the right far heads Litolff 965 agree / 0 disagree / 244 cannot tell, Brahms 394 / 0 / 34; on Litolff's 52 LOST far heads the finder reads 21 at his place, 7 at ours, 1 elsewhere, silent 23 (Brahms 3: 1 at his place, 2 silent). ON THE 7 "AT OURS" THE PRINT SEEMS TO SIDE WITH THE FINDER: two are the comparison, the rest are questions about his truth
+- CAUSE (the lane's): looked at on the page image with the whole staff, in none of round 5's nine was the finder misreading the
+  print into a wrong pitch -- two were the COMPARISON (our file lost an eighth rest or a head, so the bar's notes are shifted
+  one eighth and the boxed head was paired with his previous note: p1 Flutes 18, p1 Violin I 43); one a box drawn over two
+  heads (p3 Oboe 102: the finder's two heads are his F5+A5; WHICH head the box means is still a box answer); one a real gap
+  (p7 Viola 231: Litolff's ledger lines stop at the stem, so a line through the head shows its end on one side only); the
+  others places where the print seems to differ from his bars. PROCESS LESSON (the lane's): round 5, and the manager, judged
+  these from binarised tight tiles and read them as finder faults -- a lost head is a reader fault only after the page image,
+  whole staff, has been read against both his truth and our pairing.
+- CONTROL: round 5 reproduces exactly (906 / 0 / 303, 368 / 0 / 60; lost 16 / 8 / 1 / 27 and 1 / 0 / 0 / 2).
+- THE STEPS (Litolff | Brahms; lost Litolff his / ours / elsewhere / silent): a ledger end seen on one side only with the stem
+  at the other edge counts as a line, hollow heads only (the same for black heads cost 8 right Brahms heads; "a line through
+  beats a line at the edge" broke Brahms Horn 78 and goes against his 2026-10-06 ruling): 903 / 0 / 306 | 368 / 0 / 60, lost
+  16 / 7 / 1 / 28. The half-head tip growth REMOVED and the thirds rule ON, with one counting rule added (a gap filled only by
+  a ledger line running between two heads is not the heads touching: p2 Bassoons 79, a fourth): 932 / 0 / 277 | 383 / 0 / 45,
+  lost 17 / 7 / 1 / 27. The count carried up the stem from the lower head's own place (never past a head two heads tall or
+  nearer than a fourth): 959 / 0 / 250 | 394 / 0 / 34, lost 18 / 7 / 1 / 26. A line through the OUTERMOST head on its stem is
+  that head's own (never where a head stands further out: Horn 78): 965 / 0 / 244 | 394 / 0 / 34, lost 21 / 7 / 1 / 23.
+- THE 23 STILL SILENT: another head between 6 (thirds whose lower head cannot be placed, an octave with the lower note in the
+  staff, a fourth, a merged fourth, an "f" beside the head); a worn ring cut by its line 5 (hole and line-ends disagree; no
+  counting rule found); the box sits on an in-staff head 3 (Violin 109 twice a pairing matter); ones and twos (a second, Flute
+  250; Trumpets 44 black in the print, hollow in the record).
+- PROOF OF REACH (CLAUDE.md section 6): (1) THE INK SITUATION -- a far head, placed by its ledger lines: lost Litolff 52,
+  Brahms 3; right 1,209 and 428 (the truth-open Flute 168-169 rows kept out). (2) THE RULE (OURS, six sentences): count the
+  heads on the stem from their solid ink, never from their height; a line whose ends stand level with a head's middle runs
+  through it and the head is on that line (one side is enough where the stem hides the other; never where both ends are
+  hidden); two heads touching each other are a third apart (never through a line's ink between them); a chord's upper head is
+  counted on from the lower head's own place (never past a head that cannot be read); a line through the outermost head is that
+  head's own (never with a head further out); black or hollow is read from paper enclosed in the head (never where ink and
+  record disagree). (3) THE DRY RUN on every far head of those pages: reads 21 + 1 lost heads at his place, 7 at ours, 1
+  elsewhere, silent 23 + 2; right heads changed 0; invented 0 (it reads only where a box exists).
+- INK OR BOX: count, rows, lines, through or touching, kind -- ink. STILL BOX: the columns to look in, and WHICH HEAD OF A STACK
+  THE BOX MEANS (the cost shows in Oboe 102). WHAT GATHER DOES NOT FILE TODAY: the page's head size per kind, the stroke map
+  (thin against thick), the staff's lines measured at the head's x, each box's solid core, the stem columns.
+- NOVELLO pp 4-5 (look only): 51 at our written place, 3 differ (the print shows the head against the line the finder names;
+  our file one place high), 14 silent.
+- NUMBERS: sizes from the page's own ink; cuts with both sides shown (the ledger-end boundary at a quarter and three quarters
+  of the head; enclosed paper for the kind; step A's lump cut, not refreshed). DROPPED: the next-oval gaps, the half-head tip
+  growth. STILL USED WITH NO BOUNDARY SHOWN, all of which only SILENCE: 1.25 spaces for a head against the staff, 0.55 / 0.70
+  end-line distance, 1.5 heads for "one head between", 0.3 of a head for "head ink further out", two line thicknesses for thin.
+- HIS TRUTH, read by the manager for the questioned bars (`imslp984073`, carried to the full size): Oboes 32 `r/8 G5/8*3` (his
+  words were about the p and the two voices, not the pitch) -- the print's top line seems to run through the three heads;
+  Bassoon 89 `Cb3+D4/2`, bar 90 `Cn3~+Dn4/2` (he noted the naturals; only the lower note was asked on 12-18) -- a ledger line
+  seems to cut the upper head; Oboe 249 `F5+Ab5/2` (his words: "missing a fermata") -- the top line seems to run between the
+  two heads; Flute 168-169 (round 4). ONE SHEET TO SEAN, `out/print/questions-1223/print_differs_from_answers.png` (page image,
+  clef and key beside each bar). NOT ASKED: Clarinets 18 -- his own words there ("the first two notes that you filled in are a
+  third too high") settled it on 12-13; the lane's reading of the "second chord" is to be checked as a pairing matter (the
+  lost rest shifts the bar by an eighth, as in Flutes 18).
+- OPEN BEFORE A BUILD (manager): where the finder is SILENT on a far head, today's box-centre reading would stand beside it --
+  an old reader beside the new one (his 2026-11-13 ruling); what a silent far head is written as is his call.
+
+## Sean's answers on the print-against-truth sheet (2026-12-23, 22:45; DECISIONS the same day): ALL FOUR PLACES ARE AS THE PRINT AND THE FINDER HAVE THEM -- THEY ARE NOT LOSSES, THE TRUTH FILE WAS
+- His words: "Oboes bar 32 F bassoon bar 89 C oboe 249 G flute 168 is a box around 2 notes A Nat and Eb." Against the truth file:
+  p1 Oboes 32 `G5/8*3` -> F5; p3 Bassoon 89 upper `D4` -> C (the finder: Cb4); p8 Oboe 249 `F5+Ab5` -> G on top (the finder: Eb5 +
+  G5; the lower note not in his words); p5 Flute 168-169 `An5+C6+Eb6` -> two heads, A natural and E flat (round 4's finding).
+- WHAT IT CHANGES IN 2.631 ROUND 6: of the 7 lost far heads the finder read "at ours", 4 rows (Oboes 32 twice, Bassoon 89, Oboe
+  249) are RIGHT in our file today and wrong in the truth; with Flutes 18 and Violin I 43 (the comparison) that leaves ONE not
+  settled, Clarinets 18 (one strip sent to him). Litolff's lost far heads are 52 - 4 = 48 at most until the truth is regenerated
+  and the page re-scored; the Flute 168-169 rows held out of the gate come back as right.
+- CAUSE AND PROCESS LESSON (ours): the truth file's pitch in these bars is the reading his sheet was pre-filled with; his words
+  there were about another mark. A loss counted against his bars is looked at on the page image, whole staff, before it is a
+  loss. OWED: how many truth bars carry a pitch he never spoke to -- a count for the bar-truth session, not a lane.
+- p7 Viola 231 (the manager's look at the page image): the lower head is cut by a ledger line below the alto staff -- D3, as his
+  bar says; the finder's Eb3 is the finder's own gap (a ledger end seen on one side only), as round 6 said. Not asked.
+

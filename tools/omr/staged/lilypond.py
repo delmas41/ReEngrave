@@ -198,6 +198,8 @@ class _Bar:
     #: ROADMAP 2.481. True on a run's first bar when its header clef rests on no clef mark read (`SX.header_clef_guessed_at`):
     #: the `\\clef` written there is blue, and a blue "clef" stands over the bar on every line the guess governs.
     clef_guess: bool = False
+    #: ROADMAP 2.628 r2 (`OMR_FILLED_KEY_ONLY_KEY_BLUE`): True on a run's first bar when its header key was filled in by INFER, not read: the `\\key` is blue and a blue "key" stands over the bar.
+    key_guess: bool = False
     #: ROADMAP 2.593 r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`): a clef change printed after this bar's marks -- written after them (an event
     #: carries it, `ev["clef_after"]`; a decided whole-bar rest, which is rebuilt from the meter, carries it here)
     clef_after: Optional[str] = None
@@ -862,6 +864,9 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
         if SX.header_clef_guessed_at(run, 0) and len(bars) > _run_first_bar:
             # ROADMAP 2.481: the run's header clef rests on no clef mark read -- its first bar says so in blue (as MusicXML does)
             bars[_run_first_bar].clef_guess = True
+        if SX.header_key_filled_at(run, 0) and len(bars) > _run_first_bar:
+            # ROADMAP 2.628 r2: the run's header key was filled in, not read -- its first bar says so in blue (as MusicXML does)
+            bars[_run_first_bar].key_guess = True
     SX.one_chord.bar_declines(False)
     return bars, lane0, lane1
 
@@ -1325,9 +1330,15 @@ def _staff_block(rec: SX.Record, part: Sequence[SX.StaffRun], name: str,
                 lines.append(f'{indent}  <>^\\markup {{ \\with-color #guessedColor "clef" }}')
                 counters["clef_guess_marks"] += 1
             if bar.key != prev_key:
+                if bar.key_guess:
+                    lines.append(f'{indent}  \\once \\override Staff.KeySignature.color = #guessedColor')
                 lines.append(f'{indent}  \\key '
                             f'{_legacy._lily_key_name(bar.key or {})} \\major')
                 prev_key = bar.key
+            if bar.key_guess:
+                # ROADMAP 2.628 r2: said on every line the filled key governs, written anew or carried
+                lines.append(f'{indent}  <>^\\markup {{ \\with-color #guessedColor "key" }}')
+                counters["key_guess_marks"] += 1
         if bar.meter != prev_meter:
             if bar.meter is not None:
                 n = bar.meter.get("numerator", 4)
@@ -1421,7 +1432,8 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
     n_guessed = int(counters.get("guessed_notes", 0)
                     + counters.get("guessed_rests", 0)
                     + counters.get("guessed_dynamics", 0)
-                    + counters.get("clef_guess_marks", 0))     # ROADMAP 2.481: a guessed clef is a blue symbol too
+                    + counters.get("clef_guess_marks", 0)     # ROADMAP 2.481: a guessed clef is a blue symbol too
+                    + counters.get("key_guess_marks", 0))     # ROADMAP 2.628 r2: so is a filled key
     lines = [f'\\version "{version}"', ""]
     if n_guessed:
         lines += [f"guessedColor = #{SX.GUESS_COLOR_LILY}", ""]
