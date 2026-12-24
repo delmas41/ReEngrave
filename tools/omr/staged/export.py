@@ -77,6 +77,7 @@ _OWNER_NOT_READ_REASONS = _ownership_rules.OWNER_NOT_READ_REASONS
 from .adjudicators.rhythm import (METER_RETURN_NOT_READ_REASON, PLAYERS_APART_AT_A_REST, wind_bars_keep_two_lines_enabled,
                                   wind_players_keep_their_lines_enabled)
 from .record import Q, meter_at
+from . import staccato_ink as _staccato_ink        # ROADMAP 2.629 rule C (one printed dot written once)
 
 
 #: `OMR_HOLD_OUT_UNIDENTIFIED` and `OMR_METER_SEGMENTS` — PROMOTED at roadmap
@@ -6864,6 +6865,11 @@ def _place_dot_role_marks(rec: Record, runs: Dict[str, StaffRun]
         head = heads.get(str(owner)) if owner else None
         if head is None:
             dropped["staccato_owning_notehead_not_written"] += 1
+            continue
+        # ROADMAP 2.629 rule C (`OMR_STACCATO_DOT_ON_ITS_OWN`, built OFF): one printed dot, boxed in two strips, is two rows naming the same head
+        # (`staccato_ink` rule B sends both copies to the nearest head); a note carries one staccato, so the second copy is counted, never written.
+        if _staccato_ink.enabled() and v["value"] in (head.get("dot_role_articulations") or ()):
+            dropped["one_printed_dot_written_once"] += 1
             continue
         # ROADMAP 2.131: a wedge-shaped mark is a staccatissimo
         # (`<staccatissimo/>` / `-!`); counted with the staccatos -- one
