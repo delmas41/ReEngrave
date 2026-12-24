@@ -1,0 +1,3 @@
+silent p1 Horn bar 8             hollow below his C4    qh 2 ours None q_ours -6 fq None n=None why=count_cannot:a_lump_between_whole_heads how=None clef=38 box=[879.1796875, 1762.322265625, 918.0126953125, 1802.33203125]
+HIS    p4 Bassoon bar 62         black  above his Db4   qh 3 ours None q_ours 4 fq 3 n=2 why=None how=space_1_of_2_anchor_edge_inner clef=26 box=[2021.595, 1209.395, 2057.67, 1241.8625]
+silent p4 Clarinet bar 73        black  below his A3    qh 4 ours None q_ours -1 fq None n=1 why=our_head_is_inside_the_staff how=None clef=38 box=[2736.3325, 4640.475, 2770.465, 4671.0]

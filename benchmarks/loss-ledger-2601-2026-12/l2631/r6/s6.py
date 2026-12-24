@@ -79,7 +79,7 @@ for p in sorted(set(r["page"] for r in r3)):
             try:
                 f = F.find(B, r["box"], st["staff_lines"], r["side"], sz)
             except Exception as e:
-                f = dict(ok=False, why="error:" + repr(e)[:100])
+                import traceback; traceback.print_exc() if os.environ.get("TB") else None; f = dict(ok=False, why="error:" + repr(e)[:100])
             F.GIVEN = None
             f["stepA_n"] = n
         f["enc"] = enc_; f["ink_kind"] = ik_

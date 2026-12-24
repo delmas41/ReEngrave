@@ -24,6 +24,7 @@ from inklib import vrun
 
 STEP = int(os.environ.get("STEP", "4"))
 CACHE = {}
+DEPTH = [0]
 DUMP = os.environ.get("DUMP", "0") == "1"
 GIVEN = None      # r4: [(y_start, y_end), ...] absolute rows of each head of the stack, from step A; None = round 3's own count
 RT = float(os.environ.get('RT', '0.5'))   # through-the-middle vs at-the-edge: the nearer of the two readings
@@ -444,13 +445,53 @@ def find(B, box, lines, side, sz, debug=False):
         if not ks: return False
         if os.environ.get("R4_STAFFHEAD", "1") != "1": return True
         runs = runs_of(np.array(ks))
+        if os.environ.get("R6_CARRY", "0") == "1" and len(runs) > 1:
+            # r6: one head cut by a line through it is one run of head ink (the line's rows between its two halves)
+            mr = [list(runs[0])]
+            for a_, b_ in runs[1:]:
+                if all(inband[k] for k in range(mr[-1][1] + 1, a_)): mr[-1][1] = b_
+                else: mr.append([a_, b_])
+            runs = [tuple(x) for x in mr]
         nxt = [bd for bd in bands[2:] if bd[0] > bands[1][1]]
         lim = nxt[0][0] if nxt else ka
         # and the next line out stands a space from the staff's outer line: no ledger line is hidden in that head
-        if not nxt or (nxt[0][0] + nxt[0][1]) / 2.0 - (bands[1][0] + bands[1][1]) / 2.0 > 1.25 * sp: return True
+        if not nxt or (nxt[0][0] + nxt[0][1]) / 2.0 - (bands[1][0] + bands[1][1]) / 2.0 > 1.25 * sp:
+            if os.environ.get("R6_CARRY", "0") != "1": return True
+            return not all(carry(a_, b_) for a_, b_ in runs)
         for a_, b_ in runs:
-            if not (a_ <= bands[1][1] + ex + 1 and b_ < lim): return True
+            if not (a_ <= bands[1][1] + ex + 1 and b_ < lim):
+                if not carry(a_, b_): return True
         return False
+    carried = []
+    def carry(a_, b_):
+        """r6 STEP 3, the count carried up the stem: the head between the staff and ours is placed first, by its own ink and lines
+        (this same finder, its own rows given); where it is read, its ink hides no line (its own witnesses agree) and our head's
+        lines are counted on past it. Where it cannot be read, ours cannot be told. NEVER: a head between that is more than one head
+        tall (two heads there); a head between that our head touches (that is our own stack); our head nearer to it than a fourth."""
+        global GIVEN
+        if os.environ.get("R6_CARRY", "0") != "1" or DEPTH[0] >= 3: return False
+        y_a, y_b = sorted((float(rows[a_]), float(rows[b_])))
+        if (y_b - y_a + 1) > 1.5 * H: out["carry_why"] = "two_heads_between"; return False
+        sv = GIVEN
+        GIVEN = [(y_a, y_b)]; DEPTH[0] += 1
+        try:
+            box_in = (x0, y_a, x1, y_b)
+            try:
+                f_in = find(B, box_in, lines, side, dict(sz, key=(sz.get("key"), "inner", int(y_a))))
+            except Exception as e_:
+                f_in = dict(ok=False, why="inner_error:" + repr(e_)[:60])
+        finally:
+            GIVEN = sv; DEPTH[0] -= 1
+        if not f_in.get("ok"):
+            out["carry_why"] = f_in.get("why"); return False
+        # the lines we count on past it must agree with its own place: a head in a space has no line through its middle, a head on a
+        # line has exactly one (else a stroke inside it was taken for a line, or a line in it was missed: cannot tell)
+        lo_, hi_ = sorted((a_, b_)); h_ = hi_ - lo_
+        mid = [bi for bi, bd in enumerate(bands) if bi >= 1 and lo_ + 0.25 * h_ <= (bd[0] + bd[1]) / 2.0 <= hi_ - 0.25 * h_]
+        if len(mid) != (1 if f_in["q"] % 2 == 0 else 0):
+            out["carry_why"] = "r6:lines_counted_past_it_disagree_with_its_place"; return False
+        carried.append((a_, b_, f_in["q"]))
+        return True
     ti = touching(ka, -1)
     to = touching(kb, +1)
     if R5 and GIVEN is not None:
@@ -471,9 +512,11 @@ def find(B, box, lines, side, sz, debug=False):
         else:
             if not clear: out["why"] = "no_line_before_the_mass"; return out
             K = clear[-1]
-            if F2_half_seen(bands[K][1] + 1, ka - 1, kl, kr, inband, rows, B, cols_, tmax_):
+            inb2 = inband.copy()
+            for a_, b_, _q in carried: inb2[a_:b_ + 1] = True
+            if F2_half_seen(bands[K][1] + 1, ka - 1, kl, kr, inb2, rows, B, cols_, tmax_):
                 out["why"] = "a_stroke_between_staff_and_head_not_read_as_a_line"; return out
-            if F2_hidden(bands[K][1] + 1, ka - 1, kl, kr, inband, lt):
+            if F2_hidden(bands[K][1] + 1, ka - 1, kl, kr, inb2, lt):
                 out["why"] = "a_line_could_hide_between_staff_and_head"; return out
             # the mass's staff-side end must be the head's own tip: ink there that runs out past the head's own edges on both sides
             # (a side covered by the stem counts as covered, not paper) is a line touching the head that was not read
@@ -576,6 +619,11 @@ def find(B, box, lines, side, sz, debug=False):
     q = qs[i_t]
     if q < 0: out["why"] = "our_head_is_inside_the_staff"; return out
     if STEP >= 2 and n > 1 and ("through" not in anc[3]) and False: pass
+    if carried:
+        q_in = max(c[2] for c in carried)
+        out["carried"] = [c[2] for c in carried]
+        # heads on one stem that do not touch stand at least a fourth apart (Sean 12-23: "I can't imagine. 4th touching")
+        if qs[0] - q_in < 3: out["why"] = "r6:carried_head_nearer_than_a_fourth"; return out
     out.update(ok=True, q=q, how="%s_%d_of_%d_anchor_%s" % (par, i_t, n, anc[3]), anchor=anc[3])
     return out
 
