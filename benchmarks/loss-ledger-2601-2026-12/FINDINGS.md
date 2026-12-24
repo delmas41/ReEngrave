@@ -2524,3 +2524,88 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: the unset export of pp 0,1,3 and 0,7,8 equal to the baselines is trusted (proved in round 6 for pp 0,2,5,9
   only); no judged score for full-size Litolff (none exists); the 6 heads declined on Novello p8.
 
+## 2.631, round 2 (2026-12-23 evening; a fresh Opus lane, one hour; `origin/lane-2.631` d611cf6fd; nothing under `tools/` changed; a finder OUTSIDE the pipeline, `l2631/r2/finder2.py`; the lane's counts and readings, none checked on the print; the manager looked at the disagreement sheet): THE FINDER NOW PLACES A FAR HEAD BY COUNTING LINES -- AND THE GATE FAILS WIDER: 35 HEADS WE ALREADY WRITE RIGHT DISAGREE (Litolff 32, Brahms 3). WHAT IS LEFT IS ONE MISSING STEP: NOTHING TELLS FROM THE INK HOW MANY HEADS TOUCH AT A LINE AND WHICH HEAD THE LINE GOES THROUGH
+- CAUSE (the lane's): round 1's 13 disagreements and 126 "cannot tell" came from deciding by distance; read by counting (Sean
+  2026-12-23: "we've measured all the spaces and know that many of these spaces are not even ... measurements don't work"), what is
+  left is not spacing but the missing step above -- likeness 1 of the four probes (one mass of ink taken for one mark). PROCESS
+  LESSON: round 1 re-found a fact already measured and ruled on (page-facts 2026-10-01; ROADMAP 2.44); a finder brief starts from
+  the page-facts paragraph on ledger lines and the autumn benchmarks (the manager's miss in both briefs).
+- WHAT A LEDGER LINE'S INK IS: a stroke as thick as the staff line (1.0 to 1.9 times it, both publishers); where it runs through
+  a head it sticks out on BOTH sides (the shorter stub 0.07-0.38 of a head width Litolff, 0.10-0.35 Brahms). That rules out a
+  neighbour's edge (thin then thick: "covered", not a stub) and a hollow ring's flat edge (never past both edges of the head).
+- THE FINDER (ours): lines counted outward from the staff; a head is ON a line when its own ink stands on both sides of it, IN A
+  SPACE when it only touches one; how many heads are in the ink from its height against the page's head height; a stack is all
+  on lines or all in spaces. NEVER a stroke between staff and head that is neither a full line nor paper; never a head that
+  touches no line; never a place from the box.
+- THE GATE, right heads (agree / disagree / cannot tell): Litolff round 1 1,024 / 12 / 177, round 2 960 / 32 / 221; Brahms 407 /
+  1 / 20, then 399 / 3 / 26. Of round 1's 126 given up by measuring: 37 agree, 10 disagree, 79 cannot tell.
+- THE 35 DISAGREEMENTS by what the ink shows (`out/print/2631-r2/disagree_litolff.png`, `disagree_brahms.png`): about 12 two
+  heads a third apart, each with a line through it, the outer head's line-ends hidden by the other head (the count comes out one
+  line short); 5 a hollow head in the first space with a mate's ledger at its far edge, the thick ring bulging past it and read
+  "through"; 5 a line at the head's staff-side edge not read (Flute Bb5 bars 103-108: the head's ink swallows the stubs); 4 a mate
+  inside the staff joined to the head, the staff line read "through"; 2 a line too many; 7 not explained.
+- CANNOT TELL (Litolff 221, Brahms 26): the head meets no line, hidden by the stem, a chord mate or the head's bulge 146 + 7; a
+  half-seen stroke between staff and head (a stub on one side only) 46 + 15; heads and lines do not fit 13 + 4. Untried: a stub
+  found on ONE free side with the other side covered.
+- MEASURED DISTANCES STILL USED TO DECIDE (the lane's own list, NOT none): head count from ink height in head heights (cuts at
+  1.32 / 2.2 / 2.95); "through" needs head ink a line-thickness each side; the stub minimum 0.10 of a head width; the staff may
+  slide 0.6 of a space to find its lines at the head; the box's middle picks which head of a stack is ours (identification).
+- NOT A RESULT (the gate failed): on the lost heads the finder speaks on 34 of 47 written one place off -- 22 at his place, 8 at
+  ours.
+- THE LANE'S QUESTION: where two notes a third apart touch beyond the staff and one head covers the ends of the line through the
+  other, what on the page says a line runs through the covered head? MANAGER (ours, to put to Sean in a musician's words): two
+  heads on one stem standing straight above one another and touching are a third apart (a second stands on the other side of the
+  stem), and a third is line-to-line or space-to-space -- so the covered head's line FOLLOWS from the other head's; no stub is
+  needed.
+
+## Probe BV, round 2 (2026-12-23 evening; the same Opus agent, read-only, eighty minutes; Sean: "Send them all back"; STAGED; dry runs on the REAL path -- the saved gathered records re-adjudicated and re-exported with the rule patched in at call time, scored with the bar-truth scorers; the unpatched arm reproduced the 12-22 runs exactly on two Litolff records; the probe's counts, nothing checked by the manager; `probe-BV/r2/`, `j3.py`, `j3_rows.json`): "A BEAM ON THE STEM KEEPS THE HEAD BLACK" READS ALL 8 TARGETS AND CHANGES NO RIGHT LENGTH -- BUT ONE EXTRA NOTE APPEARS (Bassoon 278) AND ONE NEW WRONG PITCH IN BLUE (Violin 95): NOT YET, UNTIL THOSE TWO ARE EXPLAINED. THE OTHER TWO JOBS ARE NOT LANES
+- CAUSE / LESSON (the probe's): jobs 1 and 2 share a root. `adjudicate_duration` reads the head's fill BEFORE the beams; once a
+  black head reads hollow, rule 2.43 ("open heads are never beamed except tremolo") sets its beam count to ZERO, so the beam
+  joined to its stem -- a witness from a different mark -- is thrown away; then the stem-value vote (`stem_value.py`) makes the
+  whole stem a half if any head on it is a decided hollow, and `share_stem_value` writes that onto every stem-mate. The string
+  exception (2.447, `_string_note_keeps_its_length`) keeps a head's own length only when its beams and flags equal the stem's,
+  so it fired in no case we have. A RULE THAT SILENCES ANOTHER WITNESS (by zeroing its count) TURNS ONE WRONG READING INTO THE
+  STEM'S ANSWER; the order of reads inside ADJUDICATE decides what survives.
+- JOB 2, a beam on the stem keeps the head black (acted on 13 Litolff heads, 1 Brahms): the 8 targets come right (Violin 95
+  Bb4/Bb5, Violin 243, Bassoon 248 G2/G3, Bassoon 278 F4/Ab4, Violin 281 -- the 5 lost and 3 stem-mates); also 11 values written
+  right where nothing was, 12 extra notes gone, red bars down 2, 2, 3, 0; Bassoon 102 and Clarinet 149 stay halves; 0 values right
+  -> wrong. FAILS ON TWO ROWS: Bassoon 278 an extra Ab4 written at beat 2 (the bar adds to 2.5 against 2: the one right -> wrong,
+  p9); Violin 95 beat 1 Bb5 written Ab5 in blue (the one unwritten -> wrong, p3). TREMOLO GUARD: 107 heads on cells where his
+  truth has a slash -- none had beam ink at the stem, so the guard (the stem's Q.STEM_SLASH row) skipped nothing and has NOT been
+  shown able to fail. THREE LINES: the situation 8 lost | 7 right on Litolff, 0 | 0 Brahms; the rule (ours; the convention is
+  2.43's own, read the other way): a head whose stem carries a beam is black unless a tremolo stroke crosses the stem; dry run
+  reads 8, changes 0 right lengths, INVENTS 1. NOT YET.
+- JOB 1, `share_stem_value` does not overwrite a stem-mate decided from its own marks: strings only -- fires on 5 + 1 stems, moves
+  one bar (Violin 95: two wrong halves gone, two notes newly right in blue, one new wrong pitch in blue); every staff -- loses 14
+  right pitches and 3 right ties (decided heads in conflict leave the file). NOT A LANE.
+- JOB 3, flags both ways (unbeamed notes he marks an eighth or shorter): flag boxed and right 132 | 313; right from ink with no
+  box 13 | 4; left open 2 | 3; too many hooks 0 | 1; never boxed 9 | 17 (almost all beamed notes or stem-mates, not flag cases).
+  2.615's reader stays silent on the opens through its own conditions ("beams clear of the head"; flags disputing the old tip
+  reader); with the gate lifted it reads 4 of 5 and invents 0 on 1,221 quarter-or-longer heads. Reach 2 notes a publisher; the
+  hook count untested. NOT A LANE.
+- THE PROBE'S QUESTIONS: (1) a hollow head and a beamed head on one stem on a string staff -- which is the note? (2) is a beamed
+  stem with a hollow-looking head ever a half without a stroke on it? MANAGER: (2) is rule 2.43's own convention (open heads are
+  never beamed except tremolo) and is not put to Sean again.
+- NOT VERIFIED: the Brahms head acted on; three Brahms rows did not reproduce as lost; job 3's blue count fell 470 -> 431 and
+  247 -> 241 with no duration verdict changed (the drop is in INFER's clef gap-fill; cause unknown); f078 and Brahms baselines
+  not compared with saved runs.
+
+## The four probes' second rounds side by side (2026-12-23 evening; manager; OURS)
+- WHAT BECAME A LANE: one -- the neighbouring staff's cut-off piece (BW; ROADMAP 2.633, 18 Brahms rows, wiring only).
+- ONE STEP SHORT: "a beam on the stem keeps the head black" (BV job 2): 8 lost notes and about 20 more items, invents 1.
+- NOT LANES: cutting stacked signs apart (BU: 14 right notes broken); `share_stem_value` (BV); flags (BV: reach 2); the twin and
+  box rules for dynamics (BX).
+- MARKING THE DOUBT, sized by two probes: dynamics 21 hidden wrong marked for 40 right turned blue; accidentals 13 for 15.
+  About 34, not the 100 the first rounds suggested. The largest hidden groups carry NO doubt on record (an `sf` whose s was
+  never boxed; a tall box that files nothing is the one exception, 8 for 4).
+- LIKENESS A -- ONE READING SILENCES ANOTHER BEFORE BOTH ARE WEIGHED: a head read hollow zeroes its stem's beam (BV); a spelled
+  word is DECIDED with no candidates though its letters were doubted (BX); a refusal that is not this bar's counts as this bar's
+  unwritten note and stops the placement (BW); a too-tall sign box files nothing, so its note is never asked (BU). In each the
+  second witness exists in the record and is dropped by the ORDER of two steps, not by a missing reader.
+- LIKENESS B -- A MARK'S OWN THIN STROKES GO WITH THE STAFF LINES: the bars that join a sharp's or natural's uprights are cut
+  when the staff lines are lifted (BU); `pp` on the staff lines is written `p` (BX); a flat tie on a staff line is refused as a
+  line (BU round 1); a ledger line's stubs at a head (2.631). Not yet counted as one cause across marks: a candidate for the
+  recount.
+- LIKENESS C -- TOO FEW BOXES LEAVES NO TRACE: the `sf` with no s, a head merged into its chord's blob, a staccato never boxed,
+  a sign fused with its neighbour. Only a look at the ink beside a read mark finds these; no flag in the record can.
+

@@ -15,7 +15,9 @@ from __future__ import annotations
 import copy
 import json
 import re
+import os
 import unittest
+from unittest import mock
 import xml.etree.ElementTree as ET
 
 from tools.omr.staged import export as SX
@@ -159,17 +161,28 @@ class TestLilyPond(unittest.TestCase):
 
 
 class TestProvenance(unittest.TestCase):
-    def test_a_pitch_read_through_an_inferred_clef_is_guessed_RED(self):
+    def _filled_clef_page(self):
         page = _one_staff_page(notes=[("C4", QUARTER)])
         vs = page["record"]["verdicts"]
         clef = next(v for v in vs if v["quantity"] == Q.CLEF)
         clef.update(decider="infer:fill_clef_gap")
         pitch = next(v for v in vs if v["quantity"] == Q.PITCH)
         pitch["basis"] = [clef["id"]]
-        xml, rep = SX.to_musicxml(page)
+        return page
+
+    def test_a_pitch_read_through_an_inferred_clef_is_guessed_RED(self):
+        # the old mechanism (ROADMAP 2.628's switch unset/0): the note under a filled clef is blue
+        with mock.patch.dict(os.environ, {SX.FILLED_CLEF_ONLY_CLEF_BLUE_ENV: "0"}):
+            xml, rep = SX.to_musicxml(self._filled_clef_page())
         self.assertEqual(_notes(xml)[0].get("color"), SX.GUESS_COLOR)
         self.assertEqual(rep["guessed"]["by_rule"], {"fill_clef_gap": 1})
 
+    def test_2_628_under_a_filled_clef_only_the_clef_is_blue(self):
+        with mock.patch.dict(os.environ, {SX.FILLED_CLEF_ONLY_CLEF_BLUE_ENV: "1"}):
+            xml, rep = SX.to_musicxml(self._filled_clef_page())
+        self.assertIsNone(_notes(xml)[0].get("color"))
+        self.assertNotIn("fill_clef_gap", rep["guessed"]["by_rule"])
+        self.assertIn(">clef</words>", xml)          # the line's filled clef carries the blue
 
 if __name__ == "__main__":
     unittest.main()
