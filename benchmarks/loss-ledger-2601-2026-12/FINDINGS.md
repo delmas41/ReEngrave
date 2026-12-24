@@ -3286,3 +3286,58 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   Litolff silences (3 lost heads the finder is silent on: Trumpets 44's partner, Trumpet 288, Viola 293 stay on the ledger);
   why the two uncovered ties lose their binding. No tiles: no question arose.
 - MANAGER: clean under the general criteria and the uncovered ruling of 12-23. Sent to land.
+
+## 2.626, round 2 (2026-12-24 05:10-08:35; Opus lane; `origin/lane-2.626-r2` ba8bdcf1c, round 1 merged; same switch `OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING`, OFF; scratch `l2626r2/`; the lane's counts, the compare files scored again by the manager): ONE MORE NOTE BACK (VIOLIN 268), NO DYNAMIC RESPELLED, RIGHT -> WRONG 0; STILL HELD BY TWO HIDDEN ROWS -- CLARINET 296 WRITTEN A PLACE OFF AND PLAIN, BASSOON 94 PLAIN WITHOUT ITS TIE
+
+- CAUSE (the lane's): the two heads round 1 could not reach were not lost to the letters' INK but to a RECTANGLE. p8 Violin
+  268: an `ff` standing outside the staff files its whole box, the G5's oval lies 0.99 inside it, and the head is refused as
+  the word's. p3 Trumpet 98 (found in the lane's own page read once Violin 268 was fixed): the `f`'s rectangle was the next
+  thing to take a G3. p3 Viola 94 is NOT reached: its refusal is ADJUDICATE `ink_owner`'s dynamic-BOX claim, where the head's
+  ring and the `f` are one piece of ink; the word claim has no say in it.
+- PROCESS LESSON (the lane's): the dry run counted what the word claim's saved letter ink holds; the readers that refuse the
+  heads ask the rectangle and the dynamic box. It measured the wrong reader, promised 2 heads and the page gave 1. A probe is
+  run against the reader that actually refuses the mark, not the one the brief names.
+- THE RULE (ours, on his 12-02 words): where a dynamic's letters run into a notehead, the head's own ring (closed round
+  paper) or filled oval (as wide as this page's own heads) is the note's; the letters give that ink up and keep the rest.
+  NEVER a letter's tail or hook (neither shape); never ink lying mostly beside the head's box (the p's bowl of his tile 10,
+  "Not a note - dynamic p"); never a box holding the bulk of the letters' ink; no page head size filed = today.
+- INK OR BOX: the head's own ink INK; its size from the page's own measured heads (`Q.PAGE_SIZE`); the box only says where to
+  look. A head is held by the share of its ink that is the letters' ink, never by how much of it sits in a rectangle. The
+  dynamic's spelling: unchanged on every page, both arms.
+- BUILT, all behind the same switch: `word_ink.head_own_ink`, `word_ink.heads_given_back`; in `gather.gather_page_claims`
+  `_file_sparing` (letters give back each head's own ink), `_a_head_keeps_its_ink` (a spelled dynamic outside the staff
+  claims by ink only where a head inside its box keeps its own ink), `_file`, helpers `_page_head`, `_boxes_by_key`; and,
+  OUTSIDE THE BRIEF'S FENCE, three lines in ADJUDICATE `ink_owner.ask`: a dynamic claim that measured this head by its
+  letters' ink and found it not the letters' is never also asked of it by its rectangle (what fixed Trumpet 98). The manager
+  read those three lines: gated by a detail GATHER files only with the switch on. No fixture test of its own yet.
+- DRY RUN (every READ dynamic claim on his truth pages, both publishers): 24 heads given their ink back, each with its own
+  ring or oval (hollow hole 0.09-0.18 of the page's head; black disc 0.55-0.61 of a space); 12 letter pieces boxed as heads
+  all still refused (8 black on a stroke, disc 0.26-0.39; 4 hollow on a tail, hole 0). The body-share guard never fires on
+  either publisher -- it has no real case behind it.
+- WHAT MOVED, ON against unset (manager's scoring). Fresh gather of full-size pp 0, 3, 8, final code: p3 pitches
+  unwritten -> right 2 (Bassoon 94 D4, Violin 94 B flat 4), values 2, tie unwritten -> right 1 (Violin 94, blue), tie
+  unwritten -> wrong 1 (Bassoon 94, the note PLAIN: HIDDEN, a hold); p8 pitch and value unwritten -> right 1 each (Violin 268
+  G5, plain). Forced replays of the old saved records (NOT proof: the code check refuses them): p5 pitch and value 1 each;
+  p9 pitch 1, values 2, slur wrong -> right 1, pitch unwritten -> wrong 1 (Clarinet 296 A4 PLAIN, his G#4: a hold), tie
+  unwritten -> wrong 1 (Bassoon 296, in a marked bar), and at Clarinet 296 an arc now drawn as seen where his page has no
+  slur (to look at: likely the tie's own arc); pp 1, 2, 7 and Brahms p1 nothing; Brahms p4 value 1, pitch unwritten -> wrong
+  1 (Clarinet 69 C6 blue, his C#6). Right -> wrong 0 on every page. The four wrong rows are round 1's four.
+- THE TRACES (the lane's): Clarinet 296 -- EVALUATE `consequences.restate_pitch` reads only a DECIDED half-note place, so
+  the along-the-stem reading (G4) is dropped and the box's place (A4) goes out plain. Likeness on his pages: 3 heads; the
+  along-the-stem place right 3 of 3, the written place right 0 of 3, 2 of them plain. Bassoon 94 -- the arc binder (2.223)
+  binds the tie to a twin box that is folded later and judges same-or-different place by box centres; the tie is read as a
+  slur and dropped (the likeness of Horn 293, 2.625). Bassoon 296 -- the same binder: box centres against the ledger lines,
+  arc left unread. Brahms Clarinet 69 -- the accidental reader: the sharp read as a natural, its owner abstained.
+- CONTROLS: 10 tests on real crops (kept: Viola 94's ring, Violin 268's oval with the ff keeping both letters, a black head
+  on an sf; refused: a black box on an ff stroke, a half box on an f tail, a sliver of one head boxed twice, the p's bowl;
+  today: no page size, a non-head box, the switch off). Each guard removed in turn fails its own tests; the body-share guard
+  fails only the test tying it to round 1's constant.
+- UNSET = MAIN: a re-read of the fresh gather on main's tree (d426a8386) and on the lane's (unset) writes the same file byte
+  for byte. REPLAY: with nothing changed the replay reproduced the fresh gather on both pages.
+- TESTS: symbol set unset 1,045 passed; whole fast tier ON on ba8bdcf1c 14,821 passed, 0 failed.
+- NOT VERIFIED: pp 5, 9, 1, 2, 7 and Brahms 1, 4 rest on forced replays; `ink_owner.ask` has no test of its own; no third
+  publisher; Viola 94 not fixed.
+- MANAGER: not clean. Two HIDDEN rows hold it, by the same bar that held 2.625 round 1 for Horn 293: Clarinet 296 (a wrong
+  name written plain) and Bassoon 94 (a plain note without its tie). Round 3: those two connects, dry run first; Viola 94 in
+  `ink_owner`; a test for the `ink_owner.ask` lines; real reads of pp 5, 9 and Brahms 1, 4 last. Bassoon 296 (marked bar)
+  and Brahms Clarinet 69 (blue; the accidental reader) go to the loss ledger under their own causes.
