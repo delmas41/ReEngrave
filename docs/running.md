@@ -118,6 +118,27 @@ python3 -m tools.omr.acceptance_quick --doc beethoven5-litolff [--against other.
 holds no glyph (a gather run without `--weights auto`) and matches two runs'
 symbols by box overlap, never by glyph index.
 
+**Prove a page-wide reader change in minutes (ROADMAP 2.632).** A change to a reader ON the page-wide pass (a
+claim step from the clef on, or the two readers after it) is proven on a lane's own `--through gather --out`
+record, not by a fresh page read:
+
+```bash
+python3 -m tools.omr.staged.claim_order_replay --list-steps          # the steps, in order, what each reads and files
+python3 -m tools.omr.staged.claim_order_replay --record X.gathered.json --from gather_page_tremolo --out Y.gathered.json \
+    [--page N] [--changed-switch OMR_NAME ...] [--force]
+```
+
+It re-runs that step and every step after it on each page (the steps before it are re-run too and must give the
+record's rows back), keeps every other row, and writes a gathered record in the same format; go on with the usual
+re-adjudicate + export. It REFUSES, saying why, when code that runs before the step differs from the record's commit
+(derived from the source, not a list), when any `OMR_*` setting differs from the record's other than the ones named
+`--changed-switch` (and a named switch that code before the step reads), on a dirty record, or when the page cut
+again from the PDF / cell map does not give the record's staff geometry, barline columns, page strokes and stroke maps.
+`--force` goes on and stamps `provenance.replay.proof: false`. The OCR and roster steps are never re-run (their saved
+rows are filed again). Not covered: a change to a reader BEFORE the pass or to the boxes (a fresh read), cross-page
+readers. A replay of an unchanged tree gives the record back row for row (wall-clock and memory keys aside) and a
+byte-identical MusicXML (ROADMAP 2.632's control, both publishers).
+
 **One command (ROADMAP 4.1, BUILT not merged):** `python3 -m tools.reengrave
 import <work_id> [--edition ID] [--movements SPEC] [--yes] [--dry-run]` ranks
 editions (`build_wishlist`'s logic), uses a held one or opens IMSLP for the

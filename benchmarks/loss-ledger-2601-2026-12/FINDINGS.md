@@ -3035,3 +3035,21 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - OPEN BEFORE A BUILD (manager): where the finder is SILENT on a far head, today's box-centre reading would stand beside it --
   an old reader beside the new one (his 2026-11-13 ruling); what a silent far head is written as is his call.
 
+## Sean's answers on the print-against-truth sheet (2026-12-23, 22:45; DECISIONS the same day): ALL FOUR PLACES ARE AS THE PRINT AND THE FINDER HAVE THEM -- THEY ARE NOT LOSSES, THE TRUTH FILE WAS
+- His words: "Oboes bar 32 F bassoon bar 89 C oboe 249 G flute 168 is a box around 2 notes A Nat and Eb." Against the truth file:
+  p1 Oboes 32 `G5/8*3` -> F5; p3 Bassoon 89 upper `D4` -> C (the finder: Cb4); p8 Oboe 249 `F5+Ab5` -> G on top (the finder: Eb5 +
+  G5; the lower note not in his words); p5 Flute 168-169 `An5+C6+Eb6` -> two heads, A natural and E flat (round 4's finding).
+- WHAT IT CHANGES IN 2.631 ROUND 6: of the 7 lost far heads the finder read "at ours", 4 rows (Oboes 32 twice, Bassoon 89, Oboe
+  249) are RIGHT in our file today and wrong in the truth; with Flutes 18 and Violin I 43 (the comparison) that leaves ONE not
+  settled, Clarinets 18 (one strip sent to him). Litolff's lost far heads are 52 - 4 = 48 at most until the truth is regenerated
+  and the page re-scored; the Flute 168-169 rows held out of the gate come back as right.
+- CAUSE AND PROCESS LESSON (ours): the truth file's pitch in these bars is the reading his sheet was pre-filled with; his words
+  there were about another mark. A loss counted against his bars is looked at on the page image, whole staff, before it is a
+  loss. OWED: how many truth bars carry a pitch he never spoke to -- a count for the bar-truth session, not a lane.
+- p7 Viola 231 (the manager's look at the page image): the lower head is cut by a ledger line below the alto staff -- D3, as his
+  bar says; the finder's Eb3 is the finder's own gap (a ledger end seen on one side only), as round 6 said. Not asked.
+- ADDED 23:10, Clarinets 18 (his words: "Clarinets 18 box is around an E"): the boxed head is E, as the finder reads it; the
+  "his A3" was the comparison's pairing. So of round 6's seven "at ours": four the truth file, three the comparison (Flutes 18,
+  Violin I 43, Clarinets 18), finder wrong on none. BY CAUSE: the three comparison rows are not far-head losses -- their bars
+  lost a rest or a head earlier (their own first cause) and the scorer shifted the rest of the bar.
+
