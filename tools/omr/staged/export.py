@@ -10487,8 +10487,8 @@ _CUT_BY_THE_STRIPS_EDGE_FATES = frozenset({"not_a_notehead:clipped_fragment", "n
 
 
 def cut_off_piece_is_another_bars_enabled() -> bool:
-    """ROADMAP 2.633, `OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS`, default OFF (allow-list: only 1, true, yes or on, any case)."""
-    return os.environ.get(CUT_OFF_PIECE_IS_ANOTHER_BARS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.633, `OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS`, LANDED ON 2026-12-23 (deny-list: unset and empty = ON; 0, false, no or off = OFF)."""
+    return os.environ.get(CUT_OFF_PIECE_IS_ANOTHER_BARS_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _glyphs_of_this_bar_not_written(unplaced: Sequence[Any]) -> Tuple[Sequence[Any], int]:

@@ -1,4 +1,4 @@
-"""ROADMAP 2.633 (`OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS`, STAGED EXPORT, built OFF): a piece of the neighbouring staff's mark, cut off at the
+"""ROADMAP 2.633 (`OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS`, STAGED EXPORT, LANDED ON 2026-12-23): a piece of the neighbouring staff's mark, cut off at the
 edge of a bar's strip, is not "a glyph of this bar not written" -- it does not stop the bar's two players being placed in time.
 
 THE RULE, as a musician says it: a mark cut off at the edge of a bar's strip is another bar's mark, read where it is whole; never a note of
@@ -30,27 +30,29 @@ def _fixtures():
 
 def _place(name, switch):
     fx = _fixtures()[name]
-    env = {FLAG: switch} if switch is not None else {}
+    # switch "0" = OFF; "1" = ON; None = unset, which since 2026-12-23 is ON
     counters = collections.Counter()
-    with mock.patch.dict(os.environ, env, clear=False):
+    with mock.patch.dict(os.environ, clear=False):
         if switch is None:
             os.environ.pop(FLAG, None)
+        else:
+            os.environ[FLAG] = switch
         placed = E._place_items_in_time([(e, v) for e, v in fx["items"]], fx["judged"], fx["divisions"], fx["unplaced"], counters,
                                         family=fx["family"])
     return placed, counters
 
 
 class TestTheSwitch(unittest.TestCase):
-    def test_it_is_an_allow_list_off_unless_one_true_yes_on(self):
-        for v in ("1", "true", "YES", " On ", "True"):
-            with mock.patch.dict(os.environ, {FLAG: v}):
-                self.assertTrue(E.cut_off_piece_is_another_bars_enabled(), v)
-        for v in ("", "0", "no", "off", "false", "2", "enabled", "y"):
+    def test_it_is_a_deny_list_on_unless_zero_false_no_off(self):
+        for v in ("0", "no", "OFF", " False ", "false"):
             with mock.patch.dict(os.environ, {FLAG: v}):
                 self.assertFalse(E.cut_off_piece_is_another_bars_enabled(), repr(v))
+        for v in ("", "1", "true", "yes", "on", "2", "enabled"):
+            with mock.patch.dict(os.environ, {FLAG: v}):
+                self.assertTrue(E.cut_off_piece_is_another_bars_enabled(), repr(v))
         with mock.patch.dict(os.environ, clear=False):
             os.environ.pop(FLAG, None)
-            self.assertFalse(E.cut_off_piece_is_another_bars_enabled())
+            self.assertTrue(E.cut_off_piece_is_another_bars_enabled())
 
     def test_the_fates_are_the_adjudicators_own_reason_words(self):
         from tools.omr.staged import adjudicators  # noqa: F401  (registers every decider)
@@ -62,23 +64,27 @@ class TestTheSwitch(unittest.TestCase):
                          {"not_a_notehead:clipped_fragment", "not_a_rest:rest_clipped_by_crop"})
 
 
-class TestRealBarsAreRefusedUnsetAndPlacedOn(unittest.TestCase):
+class TestRealBarsAreRefusedOffAndPlacedOn(unittest.TestCase):
     CASES = ("brahms_horn_68", "brahms_clarinet_10", "litolff_rest_cut_at_the_edge")
 
-    def test_unset_the_bar_is_refused_by_the_cut_off_piece(self):
+    def test_off_the_bar_is_refused_by_the_cut_off_piece(self):
         for name in self.CASES:
-            placed, ctr = _place(name, None)
+            placed, ctr = _place(name, "0")
             self.assertIsNone(placed, name)
             self.assertEqual(ctr[REFUSED], 1, name)
 
-    def test_on_the_two_players_are_placed_in_time_and_the_piece_is_counted(self):
+    def test_on_and_unset_the_two_players_are_placed_in_time_and_the_piece_is_counted(self):
         for name in self.CASES:
-            placed, ctr = _place(name, "1")
-            self.assertIsNotNone(placed, name)
-            self.assertEqual(len(placed), 2, name)
-            self.assertEqual(ctr[REFUSED], 0, name)
-            self.assertEqual(ctr["two_voice_bars_placed_past_a_cut_off_piece"], 1, name)
-            self.assertEqual(ctr["two_voice_cut_off_pieces_not_counted"], len(_fixtures()[name]["unplaced"]), name)
+            for sw in ("1", None):
+                self._on(name, sw)
+
+    def _on(self, name, sw):
+        placed, ctr = _place(name, sw)
+        self.assertIsNotNone(placed, name)
+        self.assertEqual(len(placed), 2, name)
+        self.assertEqual(ctr[REFUSED], 0, name)
+        self.assertEqual(ctr["two_voice_bars_placed_past_a_cut_off_piece"], 1, name)
+        self.assertEqual(ctr["two_voice_cut_off_pieces_not_counted"], len(_fixtures()[name]["unplaced"]), name)
 
     def test_the_control_can_fail_with_the_rule_removed(self):
         """Horn 68 and Clarinet 10 are placed ONLY because the fate list holds the cut-off reasons: empty it and they are refused again."""
@@ -95,7 +101,7 @@ class TestNeverTheBarsOwnInk(unittest.TestCase):
 
     def test_a_bar_with_a_cut_off_piece_and_an_own_ink_refusal_stays_refused_on(self):
         for name in self.OWN:
-            for sw in (None, "1"):
+            for sw in ("0", "1", None):
                 placed, ctr = _place(name, sw)
                 self.assertIsNone(placed, (name, sw))
                 self.assertEqual(ctr[REFUSED], 1, (name, sw))
@@ -122,9 +128,8 @@ class TestNeverTheBarsOwnInk(unittest.TestCase):
                 kept, cut = E._glyphs_of_this_bar_not_written([{"reason": reason}])
             self.assertEqual((len(kept), cut), (1, 0), reason)
 
-    def test_unset_nothing_is_set_aside(self):
-        with mock.patch.dict(os.environ, clear=False):
-            os.environ.pop(FLAG, None)
+    def test_off_nothing_is_set_aside(self):
+        with mock.patch.dict(os.environ, {FLAG: "0"}):
             u = [{"reason": "not_a_rest:rest_clipped_by_crop"}, {"reason": "not_a_notehead:clipped_fragment"}]
             kept, cut = E._glyphs_of_this_bar_not_written(u)
         self.assertEqual((len(kept), cut), (2, 0))
