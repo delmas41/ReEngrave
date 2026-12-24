@@ -492,7 +492,11 @@ machine-readable form.
 - **Ledger lines are their own read, by ink, beside the head** (Sean,
   2026-10-01: *"Most of them on these old scores were done by hand so they
   are not even necessarily even or predictable by geometry. It can only be an
-  ink read for the lines."*; scope: general, measured on Litolff -- rungs at
+  ink read for the lines."*; and 2026-12-23, of the far-notehead finder (ROADMAP 2.631) after its first round placed
+  heads by measured distances: *"we've measured all the spaces and know that many of these spaces are not even. And that
+  measurements don't work."* -- OURS: a far head's place is a COUNT of the ledger strokes the ink shows and what the last one
+  does to the head (through it, touching it, clear of it), never a distance compared with the staff spacing or another gap;
+  scope: general, measured on Litolff -- rungs at
   1.03-1.11 of staff spacing, a step wrong by the 4th rung -- while Breitkopf
   holds 1.00, `benchmarks/omr-ledger-extrapolation-2026-09/`): a head outside
   the staff is placed ONLY by counting its own printed ledgers, never by
