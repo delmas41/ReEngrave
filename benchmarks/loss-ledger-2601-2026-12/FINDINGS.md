@@ -2435,3 +2435,126 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   filled-clef notes carry no `rg` id, not traced.
 - ROUND 2 (queued): the same for a key filled for the part (Sean: "Yes, just the key in blue").
 
+## Probe BW, round 2 (2026-12-23 evening; the same Opus agent, read-only, eighteen minutes; Sean: "Send them all back"; STAGED EXPORT re-run on the 2.626 lane's unset re-adjudications of the 12-22 records with functions patched in memory; the probe's counts, nothing checked by the manager; `probe-BW/trace2572.py`, `dry2.py`, `bars_*.json`, `dry2_br.json`, `br_p4_horn76_twin.png`): WHAT THE TWO-LINES FORM STILL LEAVES ON BRAHMS -- 18 OF 28 ROWS ARE ONE THING: A PIECE OF THE NEIGHBOURING STAFF'S MARK, CUT OFF AT THE EDGE OF THE BAR'S STRIP AND RIGHTLY REFUSED, IS COUNTED BY EXPORT AS "A GLYPH OF THIS BAR NOT WRITTEN" AND STOPS THE TWO PLAYERS BEING PLACED IN TIME. A SMALL LANE: 2 BARS, 18 ROWS, WIRING ONLY, DRY RUN CLEAN
+- CAUSE (the probe's): the staff below's rests or the staff above's tip show inside the bar's strip; GATHER refuses them as cut
+  off (`rest_clipped_by_crop` / `clipped_fragment`); EXPORT's `_place_items_in_time` then trips its `if unplaced:` test ("a note
+  we did not write may be what fills the gap"), the two players are not placed in time and each line is written in sequence --
+  the other player's rest first, so the playing player's notes slide later (Horn 68: E5 at beat 1, E4 at beat 0.5). PROCESS
+  LESSON: which bar a mark belongs to was decided by the strip's BOX, not by the refusal's own reason; 2.572's FINDINGS listed
+  "the clipped boxes in Clarinet bar 11" as open and nobody followed it. His ruling exists (2026-09-22: such pieces "are the tips
+  of notes belonging to the NEIGHBOURING staff, each of which is fully boxed in its own staff's cell").
+- THE SEVEN FIRST-LOSS BARS: Brahms Horn 68 (tagged two players; placement refused `a_glyph_of_the_bar_was_not_written` by the
+  staff below's rests cut at the strip's bottom edge; written as two lines not placed in time, red); Brahms Clarinet 10 (decided
+  two voices, the bar adds up, placement refused by a piece cut at the top edge, the bar given back to one line); Brahms Oboe 9
+  (one stem carries both players' notes; the detector boxed an eighth flag AND a sixteenth flag on it, `flags_disagree`, both
+  heads `duration_narrowed`, so the bar is never tagged) -- 1 + 9 rows; Litolff Flute 167 and Clarinet 163 (the resting player's
+  whole-bar rest: lane 2.627's); Litolff Clarinet 159 (a head never boxed, merged into the chord's blob).
+- GROUPS by the first missing fact: G1 a neighbour's cut-off piece, Brahms 3 + 15; G2 the resting player's whole-bar rest,
+  Litolff 2 (2.627); G3 a value left open by two flag boxes, Brahms 1 + 9; G4 a head never boxed, Litolff 1. Every bar is marked
+  red (T11 0 | 0).
+- PROOF OF REACH, G1: (1) two-player wind bars whose placement was refused ONLY by cut-off pieces: Litolff 39 (33 all right, 6
+  with some loss), Brahms 20 (17 right, 3 with some loss) -- most fall back to one line that adds up. (2) His 2026-09-22 ruling;
+  ours: a mark cut off at the edge of a bar's strip is another bar's mark, never a note of this bar left unread; NEVER ignore a
+  refused piece of the bar's own ink (a cut head, an open value, a rest taken for a flag). (3) Dry run (`dry2.py`:
+  `_place_items_in_time` skips only refusals whose reason says "clipped"; whole export, nine pages): reads 6 of his notes
+  (Clarinet 10, Horn 68, every note right), 6 extra notes become 0, changes 0 right notes, invents 0; Litolff no note changes.
+  The dry run scores NOTES only: in Litolff f013 and f0259 the patched and unpatched files differ with no note changed -- rests,
+  ties and other marks there unchecked.
+- SETTLED: the two Brahms p4 boxes are no loss (both drawn on the Horn's Eb5, filed in the Contrabassoon's strip above; the
+  Horn 76 Eb5 is written right through another box).
+- NOT VERIFIED: why Flute 9 and Clarinet 163 still fail to be placed after the patch; whether G2's bars are among 2.627's 14.
+
+## 2.625, round 2 (2026-12-23 evening; a fresh Opus lane, two and a quarter hours; `origin/lane-2.625-r2` 75d1269e3; switch `OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, OFF; STAGED; re-adjudications of the saved page records, both arms the lane's own; the manager scored the lane's saved `cmp.on2.*` files for all nine pages and read the last code change -- they agree with the report): CLEAN -- THE HIDDEN HORN 293 TIE WAS CAUSED ONE BAR LATER, BY A HEAD BOXED AGAIN OUTSIDE ITS UNIT; ON HIS PAGES 50 ITEMS MOVE TO RIGHT, 0 RIGHT GO WRONG, 0 HIDDEN; TO LAND
+- CAUSE (the lane's): round 1's hidden wrong tie (p9 Horn 293 E5) and its right -> wrong slur were ONE cause, and not the refused
+  D5 round 1 guessed. Horn 294's D5 is boxed three times: one half-note box inside the stem walk's unit, two "whole" boxes outside
+  it. The arc binder removed only the unit's member, so the two outside boxes counted as notes the E5 tie 293 -> 294 passes, and
+  the tie was written as a slur in a bar no longer red. FIX: `second_on_one_stem.read_second` carries both heads' INK centres as
+  the walk read them; `ownership._ink_second_mates` takes every box of the end's own bar that holds exactly ONE of those centres
+  (never a box holding both or neither). PROCESS LESSON: round 1 guessed a cause and did not trace it; wiring a GATHER ink unit
+  through means every consumer recognises the unit's head BY ITS INK, not by unit membership.
+- ALSO: the 2.333 "unread note" spot that appeared over a written D5 once its bar was no longer red -- `export._file_dropped_heads`
+  now skips a box holding the ink of a written head of the second (fires once); the "+1 note not written" was a duplicate box of
+  Horns 50 D5, now written once.
+- HIS PAGES, ON against unset (the manager's count from the lane's files): p1 6 moves (pitch 2, value 1, extra gone 1, slur 1 to
+  right; two Horn 48 ties unwritten -> wrong in a MARKED bar: the arc crosses the system's edge and stays unread); p2 17 to right
+  (ties 7, two of them were hidden wrong; slurs 5; pitch 2; value 1; extras gone 2); p9 28 to right (pitch 5, value 5, ties 6,
+  slurs 7, extras gone 5), Oboe 293 tie unwritten -> wrong MARKED and seen -> wrong BLUE (the next note is a pitch off: an
+  accidental not bound); pp 3, 5, 7, 8 and Brahms pp 1, 4 nothing. TOTAL wrong -> right 26, unwritten -> right 20, seen -> right 4;
+  right -> wrong 0; right -> gone 0; hidden 0. Red bars 31 -> 24 (pp 2, 5, 9 record) and 23 -> 22 (pp 1, 3 record).
+- TESTS: 30 controls (the new ones from the real p9 rows, failing without the change); the symbol's set 4,648 passed / 0 failed ON
+  and unset; the whole fast tier ONCE, ON, on the final head: 14,546 passed / 0 failed; unset proven by byte-identical exports
+  (three Litolff records; Brahms equal but for run serial numbers). The pages were read before the last code commit (a43a2984c):
+  that commit adds only "a record with no verdicts reads nothing" for test stand-ins (three lines, read by the manager). Judged
+  Brahms 77 right / 9 wrong both arms. Check 244. NOT VERIFIED: the Litolff judged set, the whole movement, any look at the print.
+- B STANDS FOR THE LEDGER (Horns 49/50 written as a one-voice chord): the chain starts at bar 51, a BLACK second in a wind bar
+  that `_wind_columns` (box x) does not stand in one column; with the D5 tie 50 -> 51 bound, bars 50 then 49 are untagged. The fix
+  is in the wind-column test for black seconds (2.519's ground).
+- LEFTOVERS TO THE LEDGER: the black second in a wind bar (Horns 51); Oboes 49, 50, 293 (unbound accidentals); Horns 48 (the arc
+  at the system's edge); the Horn 293 -> 294 D5 tie (no arc for it in any run); the 294 D5 boxed three times, GATHER giving one
+  stroke three page heads.
+
+## 2.623, round 7 (2026-12-23, 14:10-18:20; a fresh Opus lane; `origin/lane-2.623-r7` 6d8ed70a1 -- code 55fb8b0a5, then only the flow map and a print sheet; switch `OMR_SLASH_READ_IN_ORDER_BY_INK`, OFF; STAGED GATHER; real page reads with the switch ON on the final code against the 12-22 / today's baselines; the manager scored the lane's saved compare files for full-size pp 1, 3, 7, 8 and Brahms pp 1, 4 and checked the final code's slash counts on pp 2, 5, 9 against the round-6 records -- they agree): CLEAN BY THE DEFINITION RECORDED THIS MORNING -- THE MEMORY PEAK WAS THE LANE'S OWN AND IS GONE; NOTHING OF HIS GOES WRONG; TO LAND (Sean: "Land the slash lane when it comes back clean")
+- CAUSE (the lane's, measured): with the switch on, the head's turn (`slash_in_order.head_turn`, from `file_one_claims`) made
+  one PAGE-SIZED ink mask per head and kept them all -- full-size p5 has 582 heads at 39 MB each; that one step rose 17.5 GB on
+  the p5 replay, every other step under 0.9 GB; a peak inside each page, nothing carried between pages. PROCESS LESSON: round 6
+  ran 31 real-mark tests, every one on a crop-sized page, so none could show a cost that grows with page area times the number
+  of heads; a lane that holds one array per mark needs ONE replay on a full page with a memory sampler before its first gather.
+- THE FIX: each head's ink kept as a crop of its own window with its origin (`strokes_ink_crop`, `head_oval_ink_crop`); the
+  page's working arrays dropped once the slash's turn is done. That step 16.7 GB -> 0.02 GB and 29 s -> 3.6 s; the p5 replay's
+  rows identical to round 6's code (2,637 rows; the same 18 slashes, the same 8 heads declined); four new tests.
+- PEAKS, switch ON against the switch-off baseline: full-size pp 0,1,3 8.8 GB (11.2); pp 0,7,8 9.3 (10.9); Brahms pp 0,1,4
+  13.8 (14.5; the cell map loading at the start); Novello pp 4,8 7.8 (7.5).
+- HIS BARS: full-size p1 two notes unwritten -> right, one pitch wrong -> right, one slur seen -> right (Violin I bar 43; not
+  traced to the slash change); pp 3, 7, 8 nothing; Brahms p1 two notes unwritten -> right, two pitches wrong -> right, two slurs
+  wrong -> right, two ties and one hairpin unwritten -> right; p4 nothing. right -> wrong 0, unwritten -> wrong 0, right -> gone
+  0 on every page. ONE row the criteria do not cover: Brahms p1 one slur drawn blue (seen, kind open) is now unwritten, in a
+  marked bar -- NOT TRACED. Pages 2, 5, 9 were read in round 6 (clean, scored then); on the final code the slash turn's replay
+  reads the same number of slashes there as the round-6 records (12, 18, 16).
+- SLASHES LOST with the switch on, none his: full-size p1 stem 3062 (no bar at the old slash's height), p8 stem 2157 (the stem
+  is held by a READ rest), Brahms p0 stem 792 (paper between bar and stem), Brahms p1 stem 4438 (no pair), Novello p4 stem 1699
+  (two noteheads in the crop) and p8 stem 1271 (the tail of a treble clef) -- the lane's readings of crops, no truth for Novello
+  (`out/print/2623-r7/novello_slash_differences.png` on the branch). Gained: full-size p0 stem 1250 (no truth).
+- HIS 16 BRAHMS p0 SLASH BOXES all still read; 8 heads declined. Brahms judged tiles 414 scored, 0 moved.
+- COUNTS off -> on: red bars 23 -> 22, 15 -> 15, 16 -> 16, 30 -> 30; notes not written 546 -> 545, 400 -> 400, 1001 -> 999,
+  320 -> 318; blue 358 -> 352, 247 -> 247, 284 -> 271, 156 -> 154.
+- TESTS on da0f3aeea: the whole fast tier ON 14,552 passed / 0 failed and unset 14,552 / 0. Check 244; flow map current.
+- THE TWO VALUES STILL READ FROM A BOX (dry, every page read): stem ends from the stem's own ink instead of the stroke's box --
+  221 to 720 stems per page move their ends, the slashes read change by 0; a claim that names only a rectangle holds nothing --
+  5 to 59 claims per page, slashes and declined heads change by 0. Both carried to the ledger.
+- NOT VERIFIED: the unset export of pp 0,1,3 and 0,7,8 equal to the baselines is trusted (proved in round 6 for pp 0,2,5,9
+  only); no judged score for full-size Litolff (none exists); the 6 heads declined on Novello p8.
+
+## 2.631, round 2 (2026-12-23 evening; a fresh Opus lane, one hour; `origin/lane-2.631` d611cf6fd; nothing under `tools/` changed; a finder OUTSIDE the pipeline, `l2631/r2/finder2.py`; the lane's counts and readings, none checked on the print; the manager looked at the disagreement sheet): THE FINDER NOW PLACES A FAR HEAD BY COUNTING LINES -- AND THE GATE FAILS WIDER: 35 HEADS WE ALREADY WRITE RIGHT DISAGREE (Litolff 32, Brahms 3). WHAT IS LEFT IS ONE MISSING STEP: NOTHING TELLS FROM THE INK HOW MANY HEADS TOUCH AT A LINE AND WHICH HEAD THE LINE GOES THROUGH
+- CAUSE (the lane's): round 1's 13 disagreements and 126 "cannot tell" came from deciding by distance; read by counting (Sean
+  2026-12-23: "we've measured all the spaces and know that many of these spaces are not even ... measurements don't work"), what is
+  left is not spacing but the missing step above -- likeness 1 of the four probes (one mass of ink taken for one mark). PROCESS
+  LESSON: round 1 re-found a fact already measured and ruled on (page-facts 2026-10-01; ROADMAP 2.44); a finder brief starts from
+  the page-facts paragraph on ledger lines and the autumn benchmarks (the manager's miss in both briefs).
+- WHAT A LEDGER LINE'S INK IS: a stroke as thick as the staff line (1.0 to 1.9 times it, both publishers); where it runs through
+  a head it sticks out on BOTH sides (the shorter stub 0.07-0.38 of a head width Litolff, 0.10-0.35 Brahms). That rules out a
+  neighbour's edge (thin then thick: "covered", not a stub) and a hollow ring's flat edge (never past both edges of the head).
+- THE FINDER (ours): lines counted outward from the staff; a head is ON a line when its own ink stands on both sides of it, IN A
+  SPACE when it only touches one; how many heads are in the ink from its height against the page's head height; a stack is all
+  on lines or all in spaces. NEVER a stroke between staff and head that is neither a full line nor paper; never a head that
+  touches no line; never a place from the box.
+- THE GATE, right heads (agree / disagree / cannot tell): Litolff round 1 1,024 / 12 / 177, round 2 960 / 32 / 221; Brahms 407 /
+  1 / 20, then 399 / 3 / 26. Of round 1's 126 given up by measuring: 37 agree, 10 disagree, 79 cannot tell.
+- THE 35 DISAGREEMENTS by what the ink shows (`out/print/2631-r2/disagree_litolff.png`, `disagree_brahms.png`): about 12 two
+  heads a third apart, each with a line through it, the outer head's line-ends hidden by the other head (the count comes out one
+  line short); 5 a hollow head in the first space with a mate's ledger at its far edge, the thick ring bulging past it and read
+  "through"; 5 a line at the head's staff-side edge not read (Flute Bb5 bars 103-108: the head's ink swallows the stubs); 4 a mate
+  inside the staff joined to the head, the staff line read "through"; 2 a line too many; 7 not explained.
+- CANNOT TELL (Litolff 221, Brahms 26): the head meets no line, hidden by the stem, a chord mate or the head's bulge 146 + 7; a
+  half-seen stroke between staff and head (a stub on one side only) 46 + 15; heads and lines do not fit 13 + 4. Untried: a stub
+  found on ONE free side with the other side covered.
+- MEASURED DISTANCES STILL USED TO DECIDE (the lane's own list, NOT none): head count from ink height in head heights (cuts at
+  1.32 / 2.2 / 2.95); "through" needs head ink a line-thickness each side; the stub minimum 0.10 of a head width; the staff may
+  slide 0.6 of a space to find its lines at the head; the box's middle picks which head of a stack is ours (identification).
+- NOT A RESULT (the gate failed): on the lost heads the finder speaks on 34 of 47 written one place off -- 22 at his place, 8 at
+  ours.
+- THE LANE'S QUESTION: where two notes a third apart touch beyond the staff and one head covers the ends of the line through the
+  other, what on the page says a line runs through the covered head? MANAGER (ours, to put to Sean in a musician's words): two
+  heads on one stem standing straight above one another and touching are a third apart (a second stands on the other side of the
+  stem), and a third is line-to-line or space-to-space -- so the covered head's line FOLLOWS from the other head's; no stub is
+  needed.
+
