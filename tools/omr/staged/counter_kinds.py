@@ -339,6 +339,8 @@ AWAITING_NIGHT: Dict[Tuple[str, str], str] = {
     ("written", "notes_after_a_guessed_note_in_an_unjudged_bar"): "2.603 r2 (only with OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN on)",
     ("written", "tie_carries_the_accidental_within_a_bar"): "2.611 (unless OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR is off)",
     ("written", "tie_carry_within_a_bar_undone_not_written"): "2.611 (unless OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR is off)",
+    ("written", "two_voice_bars_placed_past_a_cut_off_piece"): "2.633 (only with OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS on)",
+    ("written", "two_voice_cut_off_pieces_not_counted"): "2.633 (only with OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS on)",
 }
 
 
