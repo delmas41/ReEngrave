@@ -910,6 +910,8 @@ def _switch_equal(mod: str, old_node: Any, new_fn: Any) -> bool:
     """A changed zero-argument function (a switch: `enabled()`) whose old body gives the SAME answer as the new one under this run's settings
     (a default flipped while the record's env sets the switch explicitly). Runs the old body in the new module's namespace; False on any doubt."""
     import ast
+    if isinstance(old_node, str):                                      # the old definition's source (as `git show` gives it)
+        old_node = ast.parse(old_node).body[0]
     if not (isinstance(old_node, ast.FunctionDef) and not old_node.args.args and not old_node.args.vararg and not old_node.args.kwonlyargs and callable(new_fn)):
         return False
     try:

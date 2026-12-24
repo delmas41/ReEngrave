@@ -46,7 +46,9 @@ def test_gather_shape_refuses_a_new_reader_after_the_pass(monkeypatch):
     def planted():
         fn = real()
         loop = next(n for n in fn.body if isinstance(n, ast.For))
-        loop.body.append(ast.parse("gather_something_new(log, pws)").body[0])
+        call = ast.Call(func=ast.Name(id="gather_something_new", ctx=ast.Load()), args=[], keywords=[])
+        loop.body.append(ast.fix_missing_locations(ast.copy_location(ast.Expr(call), loop.body[-1])))
+        ast.copy_location(call, loop.body[-2])
         return fn
     monkeypatch.setattr(C, "_gather_ast", planted)
     with pytest.raises(C.Refused, match="after the page-wide pass"):
@@ -100,7 +102,7 @@ def test_code_check_refuses_a_change_before_the_step_and_passes_one_after(monkey
 
 def test_switch_whose_old_body_gives_this_runs_answer_is_not_a_change(monkeypatch):
     from tools.omr.staged import page_tremolo as PT
-    old = ast.parse("def enabled():\n    return os.environ.get('OMR_PAGE_TREMOLO', '0') not in ('0',)\n").body[0]
+    old = "def enabled():\n    return os.environ.get('OMR_PAGE_TREMOLO', '0') not in ('0',)\n"
     monkeypatch.setenv("OMR_PAGE_TREMOLO", "1")
     assert C._switch_equal("tools.omr.staged.page_tremolo", old, PT.enabled)
     monkeypatch.delenv("OMR_PAGE_TREMOLO")
