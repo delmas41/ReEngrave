@@ -3173,3 +3173,32 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   the two written files disagree on these 19, on the careful side; ON, the column pass copies the parts once (7-15 s a record
   here; a whole movement's memory not measured). NOT VERIFIED: whole-movement reach; the symbol set with the switch unset.
 
+## 2.634, round 1 (2026-12-23 22:10 - 12-24 00:50; Opus lane; `origin/lane-2.634` cb17fdad0; switch `OMR_BEAM_ON_THE_STEM_KEEPS_THE_HEAD_BLACK`, an allow-list, OFF; STAGED ADJUDICATE, helpers beside `rhythm.adjudicate_duration`; the lane's counts; the manager checked the branch (8 files), unset = main byte for byte on all five records, and scored the nine compare files -- the moves below are the scorer's): READY -- A BEAMED NOTE READ AS A HALF BECAUSE ITS HEAD LOOKED HOLLOW IS AN EIGHTH AGAIN; TWO WRONG-WAY ROWS, BOTH OLDER READINGS UNCOVERED; LANDING DISPATCHED
+- CAUSE (the lane's): a clean beamed eighth was written a half when its head looked hollow (a worn black head, or a black head
+  boxed as a half): the fill is read first, rule 2.43 then zeroes the beam count of any hollow head, the stem becomes a half
+  and `share_stem_value` copies that to its stem-mates. His 2.43 convention ("open noteheads are never beamed except tremolo")
+  was only ever applied one way -- hollow, so no beams -- never "beamed, so black". PROCESS LESSON (the lane's): WHEN A
+  CONVENTION IS ADOPTED, WRITE DOWN BOTH DIRECTIONS AND GIVE EACH ONE AN OWNER.
+- THE RULE AS BUILT: a note whose stem carries a beam is black, provided the beam also reaches another stem whose head is black
+  by its own ink. NEVER when a tremolo stroke crosses the note's own stem; NEVER when every head on the beam reads hollow (a
+  two-note tremolo); NEVER on a beam count alone -- the beam's ink must meet this stem. Joining by ink only. Written READ
+  (plain); the old fill reading is kept in the detail with its margin.
+- WHAT MOVED (full-size Litolff, his pages; ON against unset): p3 Violin 95 -- lengths 2 wrong -> right and 2 not written ->
+  right, 1 pitch not written -> right, 2 extras gone, staccatos 2 wrong -> right and 2 not written -> right; p7 Violin 243 --
+  length 1 + 1, pitch 1, extra 1; p8 Bassoon 248 -- lengths 2 + 4, pitches 4, extras 4 gone; p9 Bassoon 278 -- lengths 3 + 4,
+  pitches 4, extras 5 gone. pp 1, 2, 5 and Brahms pp 1, 4 and the tremolo page (pdf 49): nothing. Red bars 22 -> 21, 22 -> 20,
+  15 -> 12. 19 heads turned: 3 plain, 6 blue (the export's onset guess in bars still short from an older lost head), 10 twin
+  boxes not written in either arm. Real halves Bassoon 102 and Clarinet 149 stay halves (no beam ink meets their stems; the
+  beam count alone would have turned both).
+- UNCOVERED, both traced by the lane as the same glyph and pitch in both arms, only the beat moves; counted here by their own
+  causes, not held (general criteria as amended 12-23): p9 Bassoon 278, an extra Ab4 (checked right -> wrong) -- the stem's heads
+  are exported in two voices and `share_stem_value` keeps one a quarter; p3 Violin 95, Ab5 written blue where his Bb5 stands
+  (not written -> wrong, blue) -- at GATHER an accidental claims the head's ink.
+- THE TWO-NOTE TREMOLO CONTROL IS REAL: Brahms Symphony 1 finale, pdf page 49 of our own Breitkopf plate (found through the
+  reference encoding); 237 heads looked at, none turned, 128 silent as "every head on the beam reads hollow"; one tremolo mate
+  boxed black whose ink reads hollow stays silent. STILL OWED: a real hollow head with a counted beam on a slashed stem (none in
+  the five records; the control pairs a real slash row with a real worn head).
+- TESTS: 25 controls on real heads, each guard shown failing; symbol set 1,934 both arms; whole fast tier ONCE, ON: 14,714
+  passed / 3 failed, all three the generated rule page not naming the new reason -- named, regenerated, those tests pass (the
+  whole tier not repeated). Check 244.
+
