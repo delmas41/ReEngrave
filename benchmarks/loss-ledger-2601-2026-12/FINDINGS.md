@@ -2897,3 +2897,44 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: LilyPond compiled; a line where the filled key is unchanged from the line before (the word is the only flag);
   Litolff pp 4, 10, 15 (dry run only); page-facts says a filled key is flagged "with its candidates" -- the word only is written.
 
+## 2.631, round 5 (2026-12-23 night; a fresh Opus lane, 39 minutes; `origin/lane-2.631-r5` 0cd8eff21; nothing under `tools/` changed; the finder outside the pipeline, `l2631/r5/`; nine sheets `out/print/2631-r5/`; the lane's counts; the manager looked at the lost-heads sheet): THE GATE PASSES ON THE HEADS WE WRITE RIGHT -- Litolff 906 agree / 0 disagree / 303 cannot tell, Brahms 368 / 0 / 60. ON THE LOST HEADS IT IS NOT READY: of Litolff's 52 it speaks on 25 -- 16 at his place, 8 at OURS, 1 elsewhere -- and is silent on 27; Brahms 3: 1 at his place, 2 silent
+- CAUSE (the lane's): most of round 4's seven disagreements were not misreadings of the page -- three were the COMPARISON (his
+  pitch scored under our clef, Bassoon 281; our file's two pitches of a second put on the wrong heads, Flute 230, 250), one a
+  one-row sliver in front of the staff line counted as a line (Flute 221), and the rest "through or touching" measured as a
+  distance in spaces instead of read from the line's own stubs. PROCESS LESSON (the lane's): check the scorer before tuning the
+  reader; and agreeing on heads we already write right does not carry over to the lost ones.
+- CONTROL: round 4 reproduces exactly (762 / 7 / 444, 350 / 1 / 77) with `R4_OWNINK=0` (round 4 ran that way though its
+  committed code defaults to 1).
+- THE GATE STEP BY STEP (the Flute 168-169 rows, truth open, left out): his place under his page's clef 763 / 6 / 440 and 350 /
+  1 / 77; a second's two heads paired by the side of the stem 765 / 4 / 440 and 349 / 2 / 77; THROUGH OR TOUCHING READ FROM THE
+  STUBS 874 / 2 / 333 and 369 / 0 / 59; lines counted from the staff's own outer line 875 / 1 / 333; the ink's kind must match
+  the record's 874 / 0 / 335; a line looked for at the head's end every time 906 / 0 / 303 and 368 / 0 / 60.
+- THE RULES (OURS): THROUGH OR TOUCHING -- a ledger line through a head shows its stubs level with the head's widest row; a
+  line the head only touches shows them level with its top or bottom; never decided where the stubs are hidden or stand near the
+  boundary. The full-space / half-space distance only confirms (107 Litolff heads: the two agree 75, disagree 10 -> cannot tell;
+  stubs alone right 87, wrong 13). BLACK OR HOLLOW FROM THE INK -- a hollow head has paper enclosed inside it, the head's ink
+  (or its stem) straight to the left, right, above and below; never white outside the head's own core; where ink and record
+  disagree, cannot tell. Kind table (record -> ink): Litolff black 887 black / 2 cannot / 1 no core; Litolff hollow 309 hollow /
+  8 black (Flutes 56, Violin 95, Violin 243, Bassoon 278-279: solid in the binarised ink, not looked at in grey) / 2 no core;
+  Brahms 421 and 7 all agree.
+- LEFT OFF: the touching-thirds stack rule (page-facts section 3) gains 34 | 15 but makes one wrong (Flute 110 Bb5), because
+  round 4's rule that grows a head's tip by up to half a head swallowed the ledger line it touches. That tip rule has no
+  boundary shown and should go.
+- CANNOT TELL (Litolff | Brahms): the next oval neither near nor clear 83 | 23 (needs the thirds rule); another head between
+  ours and the staff 48 | 24 (the upper note of a chord: needs the count carried on from the lower note's own place); hollow,
+  hole and stubs disagree 36 | 1; two readings disagree 30 | 3; a line unsure or hidden at the head 53 | 6; head meets no line
+  21 | 1; a lump between whole heads 19 | 2; ink kind against record 7 | 0.
+- THE LOST HEADS (a RESULT: disagree is 0): at OURS -- p1 Oboes 32 G5 (two heads), Flutes 18, Clarinets 18, Violin I 43, p3
+  Bassoon 89, p7 Viola 231, p8 Oboe 249; elsewhere p3 Oboe 102. THE MANAGER'S LOOK at the sheet (binarised tight tiles, NOT fit
+  for a verdict): Oboes 32 stand right against the staff's top line with no ledger line (the staff-edge rule); Oboe 249 is the
+  upper head of a touching third whose lower head sits on the top line (the thirds rule left off); Viola 231 could not be told
+  from the tile. Round 6 looks at each in grey with the whole staff.
+- NOVELLO pp 4-5 (the lane's look, no truth): 68 heads -- at our written place 53, differs 3 (the finder looks right on all
+  three: our file one place high), silent 12.
+- NUMBERS STILL DECIDING: from the page's own ink (the core's wearing size, head heights and widths, half a line's thickness
+  around the stub boundary); CUTS with both sides shown: the stub boundary at a quarter and three quarters of the core height
+  (his "through" heads 0.31-0.67; "touching" 0.17 or less black, 0.35 or less hollow, or 0.82 and over); enclosed paper (black
+  under 1 line-thickness squared, hollow from 2). STILL USED WITHOUT A FRESH BOUNDARY: the next-oval gaps (0.40 / 1.00), step
+  A's cuts, the half-head tip growth.
+- NOT VERIFIED: the Novello reading; the kind disagreements in grey; the lost-heads sheet beyond the manager's look.
+
