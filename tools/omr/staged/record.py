@@ -440,6 +440,13 @@ class Q(_Vocab):
     #: own reader, never over the geometry row (which stays on the record).
     #: A reading that could not be made is an ABSTENTION with a reason word.
     FAR_HEAD_LEDGER_POSITION = "far_head_ledger_position"
+    #: ROADMAP 2.635 (A) (flag `OMR_OFF_STAFF_BY_THE_NOTES_OWN_INK`, built OFF; filed only with it ON): at a head whose BOX puts it in the first
+    #: space or on the first ledger line (either side of the staff), whether its own ink says it is ON THE FIRST LEDGER LINE (a short line runs
+    #: through the head and shows past it) or IN THE FIRST SPACE (no such line). value: "ledger_1" / "first_space"; an ABSTENTION where the ink
+    #: cannot say (detail `why`). detail: the place in half-steps, the finder's place `q`, the line-against-head calls and how close each came.
+    #: Filed by `gather._file_off_staff_own_ink` inside `gather_far_head_ledger_positions` (a head read "ledger_1" is also asked of the
+    #: ledger reader); read only by `adjudicate_notehead_position`. Decides nothing.
+    OFF_STAFF_BY_OWN_INK = "off_staff_by_own_ink"
     #: ADJUDICATE's decision of a far head's staff position
     #: (`adjudicate_notehead_position`): the ledger reading where the ledger
     #: reader made one, and ABSTAINED where it could not -- the geometry
@@ -2687,6 +2694,9 @@ CLAIMS: "dict[str, str]" = {
     #: interpretations of the ink, so unlike the geometry row it is not a
     #: bare ruler reading.
     "FAR_HEAD_LEDGER_POSITION": CLAIM.INTERPRETATION,
+    #: ROADMAP 2.635 (A): whether the head's own ink shows a short line through it -- the lines found, through or touching, are
+    #: interpretations of the ink, as the ledger count's are.
+    "OFF_STAFF_BY_OWN_INK": CLAIM.INTERPRETATION,
     #: ROADMAP 2.58b: a RELATION between boxes already drawn (their page
     #: overlap) -- a measurement of the boxes, not a reading of new ink.
     "MARK_GROUP": CLAIM.MEASUREMENT,
@@ -3217,6 +3227,10 @@ class READERS(_Vocab):
     #: but it shares the detector's BOX with every other glyph reader; the box
     #: is the standard head box where its template fit gate passes.
     LEDGER_FARHEAD = "ledger_farhead"        # gather: far-head position from printed ledgers
+    #: ROADMAP 2.635 (A): the first-ledger question at the staff's edge, read from the head's own ink (`first_ledger_ink`, the 2.631
+    #: finder's reading) -- the same page raster as `LEDGER_FARHEAD` but a different reading of it (lines through or touching the head's
+    #: own rows, never rungs from the box)
+    FIRST_LEDGER_INK = "first_ledger_ink"
     #: `gather.gather_far_head_ledger_positions`, ROADMAP 2.56b. The SAME note-
     #: first look as `LEDGER_FARHEAD` run toward each CANDIDATE staff -- its own
     #: reader name because it answers a different question (whose ladder is

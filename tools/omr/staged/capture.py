@@ -297,6 +297,13 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "opinion of the same numbers. Consumed by `reconcile_group_owners` "
         "and by EXPORT's write-once rule.",
         None),
+    "OFF_STAFF_BY_OWN_INK": (
+        DERIVED_FIT,
+        "ROADMAP 2.635 (A) (flag OMR_OFF_STAFF_BY_THE_NOTES_OWN_INK, built OFF): at a head the box puts in the first space or on the first "
+        "ledger line, whether its own ink shows a short line through the head and past it (ledger 1) or none (the first space) -- an "
+        "interpretation of the lines it touches, not a ruler reading. Scoreless for the ruler's reason (the detector's confidence is on "
+        "the glyph's box row). Consumed by `adjudicate_notehead_position`.",
+        None),
     "FAR_HEAD_LEDGER_POSITION": (
         DERIVED_FIT,
         "ROADMAP 2.56 -- a position ALREADY INTERPRETED, not a ruler reading "
@@ -1063,6 +1070,9 @@ READER_RASTER: Dict[str, Optional[Tuple[str, str]]] = {
     "CV_VOLTA": ("volta_bracket.py", "find_brackets"),
     "CV_REPEAT_DOTS": ("repeat_dots.py", "find_pair"),
     "LEDGER_FARHEAD": ("staged/gather.py", "gather_far_head_ledger_positions"),
+    # ROADMAP 2.635 (A). The page's ORIGINAL raster (`pws.page.rgb`, staff lines left in), Otsu-thresholded once per page
+    # (`_off_staff_own_ink_page`): a ledger stub is read where it shows past the head, beside the staff's outer line.
+    "FIRST_LEDGER_INK": ("staged/gather.py", "_off_staff_own_ink_page"),
     # ⚠️ ROADMAP 2.56b. Same function, same raster, the same crop: one more
     # reading of it, toward each candidate staff.
     "LEDGER_OWNER_NOTE_FIRST": ("staged/gather.py",

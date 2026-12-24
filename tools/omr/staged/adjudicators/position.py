@@ -28,18 +28,34 @@ from typing import Any, Dict, Optional
 from ..adjudicate import Evidence, Mode, Ruling, decision
 from ..record import ABSTAIN, Kind, Q, Scope
 
+#: ROADMAP 2.635 (A) (flag `OMR_OFF_STAFF_BY_THE_NOTES_OWN_INK`, built OFF): the reason a head's place carries where its OWN INK said whether it
+#: stands on the first ledger line or in the first space (`Q.OFF_STAFF_BY_OWN_INK`); the place is written as a ledger reading is (plain)
+OWN_INK_FIRST_LEDGER = "off_staff_by_the_notes_own_ink"
+
+
 @decision(
     quantity=Q.NOTEHEAD_POSITION,
     scope=Kind.GLYPH,
-    wants=(Q.FAR_HEAD_LEDGER_POSITION,),
-    subjects_from=Q.FAR_HEAD_LEDGER_POSITION,
-    reasons=("ledger_position", ABSTAIN.LEDGER_NOT_READ, ABSTAIN.NO_PAGE_SHAPE,
+    wants=(Q.FAR_HEAD_LEDGER_POSITION, Q.OFF_STAFF_BY_OWN_INK),
+    # ROADMAP 2.635 (A): a head the box put in the first space whose own ink puts it on ledger 1 is in the domain by its fact row (filed
+    # only ON, and only for that answer); unset, no such row exists and the domain is exactly today's
+    subjects_from=(Q.FAR_HEAD_LEDGER_POSITION, Q.OFF_STAFF_BY_OWN_INK),
+    reasons=("ledger_position", "off_staff_by_the_notes_own_ink", ABSTAIN.LEDGER_NOT_READ, ABSTAIN.NO_PAGE_SHAPE,
              ABSTAIN.NO_STAFF_GEOMETRY, ABSTAIN.NO_MASK),
     mode=Mode.ADDITIVE,
-    composed_from=(Q.FAR_HEAD_LEDGER_POSITION,),
+    composed_from=(Q.FAR_HEAD_LEDGER_POSITION, Q.OFF_STAFF_BY_OWN_INK),
 )
 def adjudicate_notehead_position(ev: Evidence) -> Ruling:
-    """Where does this far head sit, counted off its printed ledgers?"""
+    """Where does this far head sit, counted off its printed ledgers?
+
+    ROADMAP 2.635 (A), only with `OMR_OFF_STAFF_BY_THE_NOTES_OWN_INK` on: a note at the staff's edge is on the first ledger line when a
+    short line runs through its head and shows past it, in the first space when no such line is there -- read from the note's own ink
+    (`Q.OFF_STAFF_BY_OWN_INK`, GATHER), never from the middle of its box. Where that reading speaks, the place follows it (a first-space
+    note is no longer left to the ledger count's refusal; a ledger-1 note the box put in the first space is placed on its line); where it
+    is silent or absent, the code below runs exactly as it always has."""
+    own = _own_ink_first_ledger(ev)
+    if own is not None:
+        return own
     rows = ev.rows(Q.FAR_HEAD_LEDGER_POSITION)
     if rows:
         row = rows[-1]
@@ -66,6 +82,31 @@ def adjudicate_notehead_position(ev: Evidence) -> Ruling:
             return Ruling.abstain(ABSTAIN.NO_MASK, ledger_reason=why)
         return Ruling.abstain(ABSTAIN.LEDGER_NOT_READ, ledger_reason=why)
     return Ruling.abstain(ABSTAIN.LEDGER_NOT_READ)
+
+
+def _own_ink_first_ledger(ev: Evidence) -> Optional[Ruling]:
+    """ROADMAP 2.635 (A): the place the head's own ink names at the staff's edge (ledger 1 or the first space), or None -- the switch off,
+    no reading, or the reading silent (then today's ruling stands, untouched: silence never becomes an answer)."""
+    from ...annotate.ledger_grid import off_staff_by_own_ink_enabled
+    if not off_staff_by_own_ink_enabled():
+        return None
+    rows = ev.rows(Q.OFF_STAFF_BY_OWN_INK)
+    if not rows:
+        return None
+    row = rows[-1]
+    d = row.detail or {}
+    pos = d.get("position")
+    if pos is None or row.value not in ("ledger_1", "first_space"):
+        return None
+    led = ev.rows(Q.FAR_HEAD_LEDGER_POSITION)
+    led_pos = int(round(float(led[-1].value))) if led else None
+    led_why = ((led[-1].detail or {}).get("ledger_reason") if led else
+               ((ev.refusals(Q.FAR_HEAD_LEDGER_POSITION)[-1].detail or {}).get("ledger_reason") if ev.refusals(Q.FAR_HEAD_LEDGER_POSITION) else None))
+    geo = d.get("box_position")
+    return Ruling(value=int(pos), reason="off_staff_by_the_notes_own_ink", used=(row.id,) + ((led[-1].id,) if led else ()),
+                  detail=dict(geometry_position=geo, agrees_with_geometry=(None if geo is None else int(geo) == int(pos)),
+                              own_ink=row.value, own_ink_how=d.get("how"), ledger_count_position=led_pos,
+                              ledger_reason=led_why))
 
 
 #: ROADMAP 2.614 reasons

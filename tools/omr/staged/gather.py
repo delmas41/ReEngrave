@@ -2980,6 +2980,81 @@ def _file_owner_ledger_readings(log: Log, job: Dict[str, Any],
                         geometry_position=rd.get("geometry_position"), **extra)
 
 
+def _off_staff_own_ink_page(log: Log, page: int, rgb: Any, cache: Dict[str, Any]) -> Dict[str, Any]:
+    """ROADMAP 2.635 (A): the page's ink (Otsu's threshold on its own grey raster, as the 2.631 finder read it) and its OWN sizes
+    (`Q.PAGE_SIZE` on this page only -- the document's pool is filed after every page and is not a fact yet here), read once."""
+    if "ink" in cache:
+        return cache
+    import cv2
+    from ..annotate import first_ledger_ink as FL
+    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY) if rgb.ndim == 3 else rgb
+    cache["ink"] = FL.binarise(gray)
+    sz: Dict[str, Optional[float]] = dict(Hb=None, Wb=None, Hh=None, Wh=None, lt=None)
+    for row in log.rows(Q.PAGE_SIZE, R.page(int(page))):
+        d = row.detail or {}
+        med = lambda k: (d.get(k) or {}).get("median")
+        if row.value == "black":
+            sz["Hb"], sz["Wb"] = med("height_sp"), med("width_sp")
+        elif row.value == "half":
+            sz["Hh"], sz["Wh"] = med("height_sp"), med("width_sp")
+        elif row.value == "staff_line":
+            sz["lt"] = med("thickness_px")
+    cache["sizes"] = sz
+    return cache
+
+
+def _file_off_staff_own_ink(log: Log, g: Subject, box: Tuple[float, float, float, float], cls: str, pos: int,
+                            lines: Sequence[float], rgb: Any, cache: Dict[str, Any]) -> Optional[str]:
+    """ROADMAP 2.635 (A) (flag `OMR_OFF_STAFF_BY_THE_NOTES_OWN_INK`, built OFF). STAGED GATHER, decides nothing: at a head whose box
+    middle puts it in the first space or on the first ledger line, file `Q.OFF_STAFF_BY_OWN_INK` -- "ledger_1" where a short line runs
+    through its head and shows past it, "first_space" where no such line is there (`ledger_grid.first_ledger_or_first_space`, read
+    from the head's own ink, never the box's middle) -- or an ABSTENTION with why the ink could not say. Returns the answer or None."""
+    from . import page_sizes as _page_sizes
+    kind = _page_sizes.kind_of(cls)
+    hollow_or_black = "hollow" if kind in ("half", "whole") else ("black" if kind == "black" else None)
+    if hollow_or_black is None:
+        r: Dict[str, Any] = dict(answer=None, position=None, why="not_a_plain_head")
+    else:
+        page = _off_staff_own_ink_page(log, g.page, rgb, cache)
+        from ..annotate import ledger_grid as _lg
+        r = _lg.first_ledger_or_first_space(page["ink"], box, [float(y) for y in lines], int(pos), hollow_or_black, page["sizes"])
+    det = dict(box_position=int(pos), position=r.get("position"), q=r.get("q"), why=r.get("why"), how=r.get("how"),
+               side=r.get("side"), kind=hollow_or_black, n_heads=r.get("n_heads"), ink_kind=r.get("ink_kind"),
+               stubs=[list(s) for s in (r.get("stubs") or [])])
+    answer = r.get("answer")
+    cache.setdefault("census", []).append([g.to_key(), int(pos), answer, r.get("why")])
+    # A head the box puts beyond the first space (on ledger 1) has a ledger reading already, so its fact -- spoken or silent -- is filed
+    # on it. A head the box puts IN the first space carries its fact only where the ink says it is on ledger 1 (the one answer that
+    # changes anything); its other answers -- the first space, or silence -- are on the page's census row, so no head that had no
+    # place ruling gains one (an abstaining ruling would change what reads it).
+    if not _box_beyond_first_space(pos) and answer != "ledger_1":
+        return answer
+    if answer is None:
+        log.abstain(g, Q.OFF_STAFF_BY_OWN_INK, reader=READERS.FIRST_LEDGER_INK, frame=FRAME_PAGE, reason=ABSTAIN.NO_READING, **det)
+        return None
+    log.observe(g, Q.OFF_STAFF_BY_OWN_INK, str(answer), reader=READERS.FIRST_LEDGER_INK, frame=FRAME_PAGE, **det)
+    return str(answer)
+
+
+def _box_beyond_first_space(pos: int) -> bool:
+    """the box's own gate (`ledger_grid.far_head_needs_ledger_read`), named here for the 2.635 filer"""
+    from ..annotate import ledger_grid as _lg
+    return _lg.far_head_needs_ledger_read(pos)
+
+
+def _file_off_staff_own_ink_census(log: Log, page: int, cache: Dict[str, Any]) -> None:
+    """ROADMAP 2.635 (A): the page's count of every head asked -- ledger 1, first space, silent (with why) -- filed once on the PAGE
+    (`Q.OFF_STAFF_BY_OWN_INK`, value "census"); decides nothing, no glyph decision reads it."""
+    heads = cache.get("census") or []
+    by = {"ledger_1": 0, "first_space": 0, None: 0}
+    for _s, _p, a, _w in heads:
+        by[a] = by.get(a, 0) + 1
+    # `heads`: [glyph, the box's place, the answer (None = silent), why it was silent]
+    log.observe(R.page(int(page)), Q.OFF_STAFF_BY_OWN_INK, "census", reader=READERS.FIRST_LEDGER_INK, frame=FRAME_PAGE,
+                asked=len(heads), ledger_1=by["ledger_1"], first_space=by["first_space"], silent=by[None],
+                heads=[list(h) for h in heads])
+
+
 def gather_far_head_ledger_positions(log: Log, pws: Any, cells: Sequence[Any],
                                      local: Dict[int, Tuple[int, int]],
                                      detections: Dict[str, List[Any]],
@@ -3068,6 +3143,12 @@ def gather_far_head_ledger_positions(log: Log, pws: Any, cells: Sequence[Any],
     page_boxes: List[Tuple[str, str, tuple]] = []
     jobs: List[Dict[str, Any]] = []
     used_staves: Dict[str, List[float]] = {}
+    # ROADMAP 2.635 (A) (flag OMR_OFF_STAFF_BY_THE_NOTES_OWN_INK, built OFF): a head the box puts in the first space or on the first
+    # ledger line has its own ink asked whether a short line runs through it (`_file_off_staff_own_ink`). It only ADDS rows: which
+    # heads the ledger reader is asked about is still the box's (`far_head_needs_ledger_read`), so every other row is filed as before.
+    # The page's ink and own sizes are read once, ON only.
+    own_ink = FH.lg.off_staff_by_own_ink_enabled()
+    own_ink_page: Dict[str, Any] = {"census": []}
     for cell_key, dets in detections.items():
         sub = Subject.from_key(cell_key)
         c = cell_by_key.get((sub.page, sub.system, sub.staff, sub.cell))
@@ -3095,6 +3176,8 @@ def gather_far_head_ledger_positions(log: Log, pws: Any, cells: Sequence[Any],
             heads.append(dict(subject=g.to_key(), box=box, pos=pos,
                               cls=d.smufl_name, score=float(d.confidence),
                               global_lines=head_lines))
+            if own_ink and pos in FH.lg.OFF_STAFF_ASKED_PLACES:
+                _file_off_staff_own_ink(log, g, box, d.smufl_name, pos, lines, rgb, own_ink_page)
             if FH.lg.far_head_needs_ledger_read(pos):
                 jobs.append(dict(page=sub.page, system=sub.system,
                                  staff=sub.staff, cell=sub.cell, glyph=gi,
@@ -3103,6 +3186,8 @@ def gather_far_head_ledger_positions(log: Log, pws: Any, cells: Sequence[Any],
                                  frame=frame_cell(sub.cell), own_key=own,
                                  staves=owner_staves if owner_on else None,
                                  not_ledger_maker=not_ledger_maker))
+    if own_ink:
+        _file_off_staff_own_ink_census(log, int(getattr(pws.page, "page_index", 0)), own_ink_page)
     if not jobs:
         return census
     census["far"] = len(jobs)
