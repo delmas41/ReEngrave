@@ -1168,7 +1168,7 @@ Which edition and movement this is; scanned or engraved.
 - `half_note_head_place` read by ADJUDICATE: `adjudicators/ownership.py:_head_step`
 - `half_note_head_place` read by EVALUATE: `consequences.py:restate_pitch`
 - `half_note_head_place` read by EXPORT: `export.py:_half_note_heads_decided`, `export.py:_half_note_heads_seen_again`
-- `half_note_head_place` read only OFF by default: `adjudicators/ownership.py:_ink_second_mates.uid`, `adjudicators/rhythm.py:_join_ink_seconds`, `export.py:_ink_seconds_of`, `export.py:_pair_arcs`
+- `half_note_head_place` read only OFF by default: `adjudicators/ownership.py:_ink_second_mates.verdict`, `adjudicators/rhythm.py:_join_ink_seconds`, `export.py:_ink_seconds_of`, `export.py:_pair_arcs`, `export.py:_written_second_head_holds`
 - `half_note_head_place` belongs to: `--mark notehead`
 
 ### `half_note_heads_along_stem` (Q.HALF_NOTE_HEADS_ALONG_STEM) -- LIVE
