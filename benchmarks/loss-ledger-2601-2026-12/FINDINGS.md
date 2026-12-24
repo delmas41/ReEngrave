@@ -2464,3 +2464,32 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   Horn 76 Eb5 is written right through another box).
 - NOT VERIFIED: why Flute 9 and Clarinet 163 still fail to be placed after the patch; whether G2's bars are among 2.627's 14.
 
+## 2.625, round 2 (2026-12-23 evening; a fresh Opus lane, two and a quarter hours; `origin/lane-2.625-r2` 75d1269e3; switch `OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, OFF; STAGED; re-adjudications of the saved page records, both arms the lane's own; the manager scored the lane's saved `cmp.on2.*` files for all nine pages and read the last code change -- they agree with the report): CLEAN -- THE HIDDEN HORN 293 TIE WAS CAUSED ONE BAR LATER, BY A HEAD BOXED AGAIN OUTSIDE ITS UNIT; ON HIS PAGES 50 ITEMS MOVE TO RIGHT, 0 RIGHT GO WRONG, 0 HIDDEN; TO LAND
+- CAUSE (the lane's): round 1's hidden wrong tie (p9 Horn 293 E5) and its right -> wrong slur were ONE cause, and not the refused
+  D5 round 1 guessed. Horn 294's D5 is boxed three times: one half-note box inside the stem walk's unit, two "whole" boxes outside
+  it. The arc binder removed only the unit's member, so the two outside boxes counted as notes the E5 tie 293 -> 294 passes, and
+  the tie was written as a slur in a bar no longer red. FIX: `second_on_one_stem.read_second` carries both heads' INK centres as
+  the walk read them; `ownership._ink_second_mates` takes every box of the end's own bar that holds exactly ONE of those centres
+  (never a box holding both or neither). PROCESS LESSON: round 1 guessed a cause and did not trace it; wiring a GATHER ink unit
+  through means every consumer recognises the unit's head BY ITS INK, not by unit membership.
+- ALSO: the 2.333 "unread note" spot that appeared over a written D5 once its bar was no longer red -- `export._file_dropped_heads`
+  now skips a box holding the ink of a written head of the second (fires once); the "+1 note not written" was a duplicate box of
+  Horns 50 D5, now written once.
+- HIS PAGES, ON against unset (the manager's count from the lane's files): p1 6 moves (pitch 2, value 1, extra gone 1, slur 1 to
+  right; two Horn 48 ties unwritten -> wrong in a MARKED bar: the arc crosses the system's edge and stays unread); p2 17 to right
+  (ties 7, two of them were hidden wrong; slurs 5; pitch 2; value 1; extras gone 2); p9 28 to right (pitch 5, value 5, ties 6,
+  slurs 7, extras gone 5), Oboe 293 tie unwritten -> wrong MARKED and seen -> wrong BLUE (the next note is a pitch off: an
+  accidental not bound); pp 3, 5, 7, 8 and Brahms pp 1, 4 nothing. TOTAL wrong -> right 26, unwritten -> right 20, seen -> right 4;
+  right -> wrong 0; right -> gone 0; hidden 0. Red bars 31 -> 24 (pp 2, 5, 9 record) and 23 -> 22 (pp 1, 3 record).
+- TESTS: 30 controls (the new ones from the real p9 rows, failing without the change); the symbol's set 4,648 passed / 0 failed ON
+  and unset; the whole fast tier ONCE, ON, on the final head: 14,546 passed / 0 failed; unset proven by byte-identical exports
+  (three Litolff records; Brahms equal but for run serial numbers). The pages were read before the last code commit (a43a2984c):
+  that commit adds only "a record with no verdicts reads nothing" for test stand-ins (three lines, read by the manager). Judged
+  Brahms 77 right / 9 wrong both arms. Check 244. NOT VERIFIED: the Litolff judged set, the whole movement, any look at the print.
+- B STANDS FOR THE LEDGER (Horns 49/50 written as a one-voice chord): the chain starts at bar 51, a BLACK second in a wind bar
+  that `_wind_columns` (box x) does not stand in one column; with the D5 tie 50 -> 51 bound, bars 50 then 49 are untagged. The fix
+  is in the wind-column test for black seconds (2.519's ground).
+- LEFTOVERS TO THE LEDGER: the black second in a wind bar (Horns 51); Oboes 49, 50, 293 (unbound accidentals); Horns 48 (the arc
+  at the system's edge); the Horn 293 -> 294 D5 tie (no arc for it in any run); the 294 D5 boxed three times, GATHER giving one
+  stroke three page heads.
+
