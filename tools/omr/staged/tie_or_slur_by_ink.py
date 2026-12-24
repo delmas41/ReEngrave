@@ -61,6 +61,8 @@ SILENT_IS_BLUE = True
 COLUMN_MARGIN_SPACES = 0.5
 #: rule 1: two heads of one chord about equally level with the end -- half a line-or-space (a quarter space)
 MEMBER_MARGIN_SPACES = 0.25
+#: two heads of a column whose levels (rule 2's place on the page) are this close stand on one line or space (a place is half a space; a tenth is one)
+SAME_LEVEL_SPACES = 0.1
 #: rule 1: a head standing more than this past the end, on the curve's far side, stands wholly on that side (a quarter space)
 FAR_SIDE_SPACES = 0.25
 #: rule 1: two heads' inks overlap ACROSS by more than this share of the narrower: one column (a chord)
@@ -179,6 +181,10 @@ def end_by_ink(end: Sequence[float], side: Optional[str], heads: Sequence[Dict[s
         else:
             notes.append([c])
     pick = notes[0]
+    # two boxes in the column standing on ONE line or space (a head boxed twice and not grouped, or a unison: one place) are one answer to "which line
+    # or space does this end reach": the end reaches that place, and every box on it (the binder's head is the end's if it is one of them)
+    while len(notes) > 1 and abs(notes[1][0]["cy"] - pick[0]["cy"]) < SAME_LEVEL_SPACES * sp:
+        pick = pick + notes.pop(1)
     if len(notes) > 1 and abs(notes[1][0]["cy"] - ey) - abs(pick[0]["cy"] - ey) < MEMBER_MARGIN_SPACES * sp:
         return None, "two_heads_of_a_chord_about_equally_level"
     group = sorted({k for c in pick for k in c["group"]} | {c["key"] for c in pick})

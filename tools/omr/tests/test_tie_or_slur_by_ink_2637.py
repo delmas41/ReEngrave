@@ -184,6 +184,29 @@ def test_a_slur_without_its_stems_end_has_no_ink_end(name):
     assert g is None or g["head"] != c["ink_judged"]["ends"][i]["head"]
 
 
+SAME_CASES = sorted(k for k in CASES if k.startswith("same_level_"))
+
+
+@pytest.mark.parametrize("name", SAME_CASES or ["same_level_missing"])
+def test_two_boxes_on_one_line_or_space_are_one_answer(name):
+    """His ties and slurs whose end stands at a column holding two boxes on ONE line or space (a head boxed twice, its two halves of ink apart, or a
+    unison): the end reaches that line or space, and the binder's head is on it -- the run stands."""
+    c = _case(name)
+    i = c["stem_end_side"]
+    g, why = _ends(c)[i]
+    assert g is not None and g["head"] == c["ink_judged"]["ends"][i]["head"], (g, why)
+
+
+@pytest.mark.parametrize("name", SAME_CASES or ["same_level_missing"])
+def test_two_boxes_on_one_place_without_the_rule_cannot_choose(name, monkeypatch):
+    """GUARD (one line or space is one answer): taken away, the same real end stands between two boxes and names no note, or another."""
+    c = _case(name)
+    i = c["stem_end_side"]
+    monkeypatch.setattr(T, "SAME_LEVEL_SPACES", -1.0)
+    g, _why = _ends(c)[i]
+    assert g is None or g["head"] != c["ink_judged"]["ends"][i]["head"]
+
+
 def test_a_tie_never_reaches_a_stems_end():
     """NEVER: a tie is printed at the head -- the stem's end is not asked for a tie (`stem_side` False), however near the curve's end."""
     head = dict(key="h", group=["h"], ink=[[100.0, 200.0, 120.0, 214.0]], level_y=207.0, stem_end=[118.0, 140.0, 121.0, 160.0])
