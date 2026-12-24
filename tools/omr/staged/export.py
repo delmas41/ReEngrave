@@ -7716,10 +7716,12 @@ def _written_second_head_holds(rec: "Record", fates: Dict[str, str], sub: str, b
     """ROADMAP 2.625 r2 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, built OFF; 2.333's never "a second box on a head that IS written", by INK):
     `box` (a refused head box of `sub`'s own bar) holds the centre of exactly one head of a one-stem second as the walk read it along the
     stem's ink (`second_on_one_stem.boxes_on_its_heads`), and that head's own box is WRITTEN. False with the switch off (no unit)."""
+    from . import second_on_one_stem as _S1
+    if not _S1.enabled() or not hasattr(rec, "verdicts_of"):
+        return False                    # the switch off, or a record that carries no verdicts (no unit was decided)
     seconds = _ink_seconds_of(rec)
     if not seconds:
         return False
-    from . import second_on_one_stem as _S1
     bar = str(sub).split("/")[1:5]
     for m in seconds:
         if fates.get(m) not in ("written", "written_relocated") or str(m).split("/")[1:5] != bar:
