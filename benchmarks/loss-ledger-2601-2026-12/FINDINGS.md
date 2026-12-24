@@ -2629,3 +2629,38 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   changes 0 right lengths, invents 0 heads -- and the bar-truth gate still shows one right -> wrong (p9) and one unwritten ->
   wrong in blue (p3), both from the two older faults above.
 
+## 2.633, round 1 (2026-12-23 evening; Sonnet lane, ninety minutes, then a read-only trace; `origin/lane-2.633` 802f83ef5; switch `OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS`, an allow-list, OFF; STAGED EXPORT wiring only (`_place_items_in_time`); each record adjudicated once and exported unset and ON on the lane's head; the manager read the lane's saved score files for all nine pages -- they agree): BUILT; BRAHMS CLARINET 10 AND HORN 68 COME RIGHT, LITOLFF'S JUDGED BARS UNMOVED; ONE ROW STOPS IT -- A WRONG SLUR IN CLARINET 10 LOSES ITS RED-BAR COVER. THAT SLUR IS ONE PRINTED ARC WRITTEN TWICE (an older fault). ROUND 2 FIXES IT AT THE CAUSE
+- CAUSE (the lane's, verified in the code by it): a neighbouring staff's tip or rest at the edge of a bar's strip is rightly
+  refused as cut off; EXPORT's `_place_items_in_time` counted that refusal as "a note of this bar not written" and would not
+  place the two players in time. LESSON: EXPORT trusted "a refusal exists" and never asked why it was refused.
+- HIS RULING: DECISIONS 2026-09-22 (the six `clipped_fragment` boxes "are the tips of notes belonging to the NEIGHBOURING staff,
+  each of which is fully boxed in its own staff's cell") covers HEADS; the rest form (`rest_clipped_by_crop`) is OURS, not
+  confirmed. "CUT OFF" IS DECIDED BY THE BOX today (the glyph box's edge within 1 px of the cell's crop edge;
+  `notehead_precision._clipped_fragment`, `family_precision._rest_clipped_by_crop_refusal`) -- a weakness carried to the ledger;
+  the lane connected the decision, it did not rebuild the reader.
+- THE RULE: a mark cut off at the strip's edge is another bar's mark and does not stop the two players being placed in time;
+  NEVER a refused piece of the bar's own ink (a cut head inside the strip, an open value, a rest taken for a flag). Only the two
+  fates `not_a_notehead:clipped_fragment` and `not_a_rest:rest_clipped_by_crop` are skipped, and counted
+  (`two_voice_bars_placed_past_a_cut_off_piece`, `two_voice_cut_off_pieces_not_counted`). Ten tests on seven real saved bars;
+  with the fate list emptied Horn 68 and Clarinet 10 are refused again.
+- WHAT MOVED, ON against unset (unset byte-identical to main on all four records): Brahms p1 Clarinet 10 -- pitch wrong -> right
+  2, unwritten -> right 1; value 1 + 1; rest unwritten -> right 1; extras gone 2; ties unwritten -> right 2. Brahms p4 Horn 68 --
+  pitch 2 + 1, value 1, rests 2 + 1, staccatos 2 + 1, extras gone 2. Litolff pp 1, 2, 3, 5, 7, 8, 9: nothing on his judged bars.
+  Red bars Brahms 16 -> 14; Litolff unchanged; blue 358 -> 355 on one record (p3 bar 78, unjudged: an "unread" word gone, three
+  notes blue -> plain; the scrap was the staff below's cut-off head, crop checked by the lane). Bars placed past a cut-off
+  piece: Brahms 22, Litolff 16 + 13 + 6; only Clarinet 10 and Horn 68 change a note's beat. In 20 unjudged Litolff bars a one-line
+  chord becomes two placed voices with the same pitches and beats; three dynamics there take another note as host. Judged scores
+  identical off and on, all four records.
+- THE ONE ROW (Brahms p1 Clarinet 10, "slur right -> wrong, HIDDEN"), TRACED: the lower player's long curve under the two G4s of
+  bar 10 into bar 11's G4 is printed as two ties. The record reads its ink TWICE: page-arc runs 120 and 121 write the two ties
+  (right, his truth) and the arc-kind verdict on the same boxes writes a SLUR from the first G4 to bar 11's G4. Both arms write
+  the same ties and the same slur on the same notes; only the beat label differs (3.5 inside the red bar unset, 0.5 with the
+  switch on), so the scorer shows one wrong slur as a gone / appeared pair. The dedup at `export.py` about line 5465 drops a slur
+  joining exactly the same two notes as another reading; a slur spanning a three-note tie chain survives. AN OLDER FAULT: ONE
+  ARC'S INK WRITTEN TWICE (the north star: all ink is accounted for one time). `crop_br_p1_clarinet_10_11.png` in `l2633/`.
+- TESTS: the whole fast tier ONCE, ON: 14,586 passed / 1 failed (the two new counters needed their AWAITING_NIGHT entry; added;
+  81 related tests re-run, the whole tier not). The symbol's set unset 760 passed / 1 failed (`test_staged_meaning`, fails on a
+  clean main too). Check 244.
+- LEFT: Brahms Oboe 9 (two flag boxes on one stem); Flute 9 (next refusal: a value not read); Litolff Clarinet 163 not found in
+  these records. NOT VERIFIED: that every skipped piece lies well beyond its own staff; the per-arc count over all 57 bars.
+
