@@ -2664,3 +2664,41 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - LEFT: Brahms Oboe 9 (two flag boxes on one stem); Flute 9 (next refusal: a value not read); Litolff Clarinet 163 not found in
   these records. NOT VERIFIED: that every skipped piece lies well beyond its own staff; the per-arc count over all 57 bars.
 
+## 2.631, round 3 (2026-12-23 evening; a fresh Opus lane, 45 minutes; `origin/lane-2.631-r3` f9a8a49c8; nothing under `tools/` changed; the finder outside the pipeline, `l2631/r3/`; sheets `out/print/2631-r3/`; the lane's counts and its own look at the sheets): NOT PROVEN -- PLACING IS NOW ALMOST ALL COUNTING, AND THE WALL IS THE FIRST STEP: HOW MANY HEADS ARE IN A LUMP OF INK. HOLES AND NARROWINGS COUNT HEADS RIGHT ONLY 72-86% OF THE TIME; ABOUT 30 OF THE 36 DISAGREEMENTS ARE A WRONG HEAD COUNT
+- CAUSE (the lane's): on Litolff two black heads a third apart often merge with NO narrowing between them (read as one head
+  touching a line at each end); two hollow heads a third apart meeting at a line have their white centres lined up along the
+  slant, exactly like one hollow head with a line cut through its centre. PROCESS LESSON (the lane's): the head count against
+  his number of notes should have been the gate BEFORE any placing; a count that agrees 72-86% cannot carry a rule that needs
+  zero wrong. MANAGER'S OWN MISS: the round-3 brief asked for a head count by holes and waists and did not name the work already
+  done on exactly this -- Probe AY's seven rounds ("one head or several, read from the ink": ask each line and space along a
+  stem whether a head like the page's own sits there; a yes can be trusted, a no cannot), Probe BA (hollow heads are wider than
+  black ones), and lane 2.614, LANDED 12-22, which reads the hollow heads along a stem at GATHER
+  (`Q.HALF_NOTE_HEADS_ALONG_STEM`). Round 4 starts from those.
+- THE GATE after each step (agree / disagree / cannot tell; Litolff of 1,213, Brahms of 428): round 2 960 / 32 / 221 and 399 /
+  3 / 26; heads counted by holes and narrowings 816 / 139 / 258; + the third rule and "a line at the head's staff-side end not
+  read is cannot tell" 775 / 108 / 330 and 349 / 7 / 72; + a stub on one free side 778 / 111 / 324; + a line through a hollow
+  head crosses its hole 770 / 112 / 331; + a place only from a line through or touching 748 / 53 / 412; + another head between
+  the staff and ours is cannot tell 705 / 39 / 469 and 297 / 7 / 124; + touching means no paper between, a slanted hole's halves
+  joined: 721 / 29 / 463 and 297 / 7 / 124.
+- THE HEAD COUNT against his notes at the stem: hollow, by holes -- Litolff 232 of 323 (two heads read as one hole 45; no closed
+  hole 41); black, by narrowings -- Litolff 763 of 890 (74 two-head lumps read as one, 47 single heads read as two), Brahms 347
+  of 421 (51 read as one). The narrowing's depth does not separate one head from two on his heads (single heads reach 0.71
+  line-thicknesses at the 90th percentile; the median two-head lump is 0.71).
+- THE THIRD RULE (Sean 12-23) placed 53 Litolff heads (49 agree, 4 disagree) and 24 Brahms (22, 2).
+- THE 36 DISAGREEMENTS: two black heads merged, counted as one 11 + 3; one black head given a narrowing too many 2 + 2 (a ledger
+  line's ragged edge); two hollow heads read as one hole 6, a three-head stack read as two 1; count right but lines off 9 + 2 (a
+  ledger running on into the neighbouring heads of a beamed run read as touching 3; a line lost inside a chord mate 1; a line
+  too many above a hollow D6 2; unexplained 3 + 2).
+- CANNOT TELL (463 | 124): two readings disagree 155 | 64; another head between the staff and ours 98 | 54; a line at the head's
+  staff-side end not read 97 | 3 (reading it as a line would be right on 64 and wrong on 33); the head meets no line 53 | 1; no
+  closed hole 38 | 2.
+- NUMBERS STILL DECIDING: sizes from the page's own ink (line thickness, head width) -- allowed; CUTS with no clean boundary on
+  his heads: a narrowing deeper than one line thickness; half-holes joined within a line's thickness; "through" a black head =
+  nearer its middle than its edge; inherited: smallest hole 3% of a head's area, smallest stub 0.10 head width, staff slide 0.6
+  of a space. Gone: the head count from height; the thickness and tolerance tests for through / touching.
+- NOT A RESULT (the gate failed): lost Litolff heads one place off (47) -- speaks on 15: 8 at his place, 4 at ours, 3 elsewhere.
+  His seven 12-15 far heads: silent on all it could see. Novello pp 4-5 (no truth): speaks on 54 of 68, 50 at our written place.
+- THE LANE'S QUESTION (not put to Sean: page-facts already holds his 12-14 words on the hollow third on one stem, and 2.614 reads
+  it): is the height of the pair -- two notes tall against one -- the way to tell two hollow heads a third apart from one head
+  with a line through it?
+
