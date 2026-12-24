@@ -523,6 +523,50 @@ def far_head_needs_ledger_read(pos_half_steps: float) -> bool:
     return pos_half_steps < -1 or pos_half_steps > 9
 
 
+# ---------------------------------------------------------------------------
+# ROADMAP 2.635 (A) (flag `OMR_OFF_STAFF_BY_THE_NOTES_OWN_INK`, LANDED ON 2026-12-24; a deny-list: unset = ON, 0/false/no/off = the old reader). Sean 2026-12-23 "Start it."; the wording is
+# ours, on his rulings of 2026-10-01 (a head in the first space has no ledger line), 2026-10-28 (a far head is placed by its ledger
+# lines only) and 2026-12-16 (boxes identify, the ink is read).
+# ---------------------------------------------------------------------------
+OFF_STAFF_OWN_INK_ENV = "OMR_OFF_STAFF_BY_THE_NOTES_OWN_INK"
+#: the box places (half-steps from the top line) whose head is asked: the first space and the first ledger line on either side
+OFF_STAFF_ASKED_PLACES = (-2, -1, 9, 10)
+
+
+def off_staff_by_own_ink_enabled() -> bool:
+    """ROADMAP 2.635 (A): LANDED ON 2026-12-24; a deny-list: unset = ON, `OMR_OFF_STAFF_BY_THE_NOTES_OWN_INK` = 0/false/no/off is the old reader."""
+    import os
+    return os.environ.get(OFF_STAFF_OWN_INK_ENV, "").strip().lower() not in ("0", "false", "no", "off")
+
+
+def first_ledger_or_first_space(ink: np.ndarray, box: "tuple[float, float, float, float]", lines: "list[float]", pos_half_steps: int,
+                                kind: str, sizes: "dict[str, float]") -> dict:
+    """ROADMAP 2.635 (A). A note at the staff's edge is ON THE FIRST LEDGER LINE when a short line runs through its head and shows past
+    it; it is IN THE FIRST SPACE when no such line is there. Read from the note's own ink (`first_ledger_ink.read_first_ledger`, the
+    2.631 round-6 finder's reading); NEVER from the middle of its box -- the box only says which head to look at and on which side of
+    the staff (`pos_half_steps`, the box's place); NEVER a ledger line invented (a head touching the staff's outer line with no ledger
+    line is an on-staff note, Sean 2026-10-01). Where the ink cannot say it is SILENT (`answer` None, `why`), and the caller keeps
+    today's answer exactly.
+
+    `ink` the page's ink (True = ink, `first_ledger_ink.binarise` of the page's own grey raster), `box` page px, `lines` the staff's five
+    lines (page px), `kind` "black" / "hollow", `sizes` the page's own (Hb, Wb, Hh, Wh in staff spaces; lt the staff line's thickness
+    in px). Returns dict(answer, position, ...): `position` the place in half-steps from the top line (-2 / 10 on ledger 1, -1 / 9 in
+    the first space) or None."""
+    from . import first_ledger_ink as FL
+    side = "above" if pos_half_steps < 4 else "below"
+    need = ("Hh", "Wh", "lt") if kind == "hollow" else ("Hb", "Wb", "lt")
+    if any(sizes.get(k) is None for k in need):
+        return dict(answer=None, position=None, why="no_page_size_for_this_kind", side=side)
+    r = FL.read_first_ledger(ink, box, lines, side, kind, sizes)
+    r["side"] = side
+    r["position"] = None
+    if r.get("answer") == FL.LEDGER_1:
+        r["position"] = -2 if side == "above" else 10
+    elif r.get("answer") == FL.FIRST_SPACE:
+        r["position"] = -1 if side == "above" else 9
+    return r
+
+
 def _rung_row_clears_box(
     img_gray: np.ndarray, y: float, x: float,
     head_box_x: "tuple[float, float]", spacing: float,

@@ -140,6 +140,9 @@ RULES = [
     R(HEADS, "glyph_owner", "tied,no_evidence", "D:honesty", "staves tie / no evidence", "two staves tie on every witness: abstain", RULE8, "kept"),
 
     R(HEADS, "notehead_position", "ledger_position", "ok", "far head placed by its ledgers", "the head's step is counted off its printed ledger rungs", S_LEDGER, "-"),
+    R(HEADS, "notehead_position", "off_staff_by_the_notes_own_ink", "ok", "first ledger line or first space, from the note's own ink",
+      "a note at the staff's edge is on the first ledger line when a short line runs through its head and shows past it, in the first space when no such line is there; never the box's middle, never a ledger line invented; silent = today's answer (ROADMAP 2.635 (A), OFF)",
+      "Sean 2026-10-01 (no ledger line: an on-staff note) + 2026-10-28 (ledger lines only) + 2026-12-16 (boxes identify)", "-"),
     R(HEADS, "notehead_position", "ledger_not_read", "A", "ledgers not read: abstain and count",
       "a far head whose rungs we could not count is OUR failure, not 'no ledgers'; the rung ink is read on the erased raster so part of the cause is B",
       "Sean 2026-09-29 (page-facts s3)", "convention kept; the cause is open (2.206 may shrink it)"),

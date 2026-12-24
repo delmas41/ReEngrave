@@ -1587,7 +1587,7 @@ MARKS: Tuple[Mark, ...] = (
     Mark("ledger", "Ledger line", "The short line above or below the staff that names a far note's pitch.",
          {G + "_file_far_head_reading": "box+ink", G + "_file_owner_ledger_readings": "box+ink", G + "gather_ledger_ink": "box+ink",
           G + "_observe_ledger_rung_ink": "ink", G + "_observe_ledger_owner_density": "ink", G + "_observe_ladder": "box",
-          G + "gather_stem_end_ledger_ink": "ink"},
+          G + "gather_stem_end_ledger_ink": "ink", G + "_file_off_staff_own_ink": "box+ink", G + "_file_off_staff_own_ink_census": "record"},
          ("adjudicate_ledger_is_not_a_ledger",), ("ledger",), (),
          "no element of its own: it places a far head (plain where the count decides, blue where it abstains)."),
     Mark("stem", "Stem", "The vertical line on a head; up on the right, down on the left.",
