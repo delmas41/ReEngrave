@@ -43,7 +43,7 @@ for i, r in enumerate(sel):
     his = r["his"]
     txt1 = f"{a+i+1} p{p} {r['where']}"
     # his notes at that stem: his note and the ones chained to it by thirds (names only)
-    txt2 = "his: " + (" ".join(hc.get("names", [])) if hc.get("names") else his)
+    txt2 = "his: " + (" ".join(hc.get("names34") or hc.get("names") or [])) if hc else "his: " + his
     cv2.putText(lab, txt1, (2, 16), cv2.FONT_HERSHEY_SIMPLEX, 0.45, (0, 0, 0), 1)
     cv2.putText(lab, txt2[:40], (2, 36), cv2.FONT_HERSHEY_SIMPLEX, 0.42, (0, 0, 0), 1)
     if DBG:

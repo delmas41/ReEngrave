@@ -1,0 +1,7 @@
+bra C3 428 r4: {'agree': 350, 'cannot': 77, 'disagree': 1}  r3: {'cannot': 124, 'agree': 297, 'disagree': 7}
+ moved r3->r4: [(('agree', 'cannot'), 19), (('agree', 'disagree'), 1), (('cannot', 'agree'), 68), (('disagree', 'agree'), 5), (('disagree', 'cannot'), 2)]
+ cannot why: [('another_head_between_the_staff_and_ours', 24), ('count_cannot:the_next_oval_neither_near_nor_clear', 23), ('witnesses_disagree:through+touch_inner', 15), ('a_line_at_the_heads_staff_side_end_not_read', 5), ('count_cannot:a_lump_between_whole_heads', 2), ('witnesses_disagree:clear_inner+through+touch_outer', 2), ('witnesses_disagree:edge_meet+through+touch_inner', 1), ('witnesses_disagree_in_count', 1), ('head_meets_no_line', 1), ('witnesses_disagree:edge_outer+through+touch_inner+touch_outer', 1), ('witnesses_disagree:meet+through+touch_inner', 1), ('witnesses_disagree:edge_inner+through+touch_inner', 1)]
+ disagree:
+   p1 Bassoon bar 12         black  his Cb4 q3 vs his q2 n=1 how=space_0_of_1_anchor_edge_inner
+ LOST one_off 1 speaks 1 at his 1 at ours 0 elsewhere 0 silent 0
+ LOST further 2 speaks 0 at his 0 at ours 0 elsewhere 0 silent 2

@@ -1,0 +1,13 @@
+fs C3 1213 r4: {'cannot': 444, 'agree': 762, 'disagree': 7}  r3: {'cannot': 463, 'disagree': 29, 'agree': 721}
+ moved r3->r4: [(('agree', 'cannot'), 64), (('cannot', 'agree'), 93), (('cannot', 'disagree'), 2), (('disagree', 'agree'), 12), (('disagree', 'cannot'), 12)]
+ cannot why: [('a_line_at_the_heads_staff_side_end_not_read', 106), ('count_cannot:the_next_oval_neither_near_nor_clear', 85), ('witnesses_disagree:through+touch_inner', 70), ('head_meets_no_line', 54), ('another_head_between_the_staff_and_ours', 49), ('count_cannot:a_lump_between_whole_heads', 19), ('witnesses_disagree:meet+through+touch_inner', 13), ('witnesses_disagree:clear_inner+edge_outer', 7), ('witnesses_disagree:edge_inner+through+touch_inner', 7), ('witnesses_disagree:clear_inner+meet+through', 6), ('witnesses_disagree_in_count', 4), ('witnesses_disagree:clear_inner+edge_meet+through', 4), ('count_cannot:head_width_not_a_head', 3), ('witnesses_disagree:clear_inner+through+touch_outer', 3), ('witnesses_disagree:clear_inner+meet', 2), ('witnesses_disagree:clear_inner+edge_outer+through', 2), ('no_line_before_the_mass', 2), ('witnesses_disagree:edge_outer+through', 1), ('witnesses_disagree:clear_inner+edge_meet+edge_outer', 1), ('witnesses_disagree:edge_meet+through+touch_inner', 1), ('witnesses_disagree:clear_inner+edge_outer+through+touch_outer', 1), ('witnesses_disagree:edge_inner+through+touch_inner+touch_outer', 1), ('witnesses_disagree:edge_inner+meet+through+touch_inner', 1), ('witnesses_disagree:clear_inner+edge_outer+touch_outer', 1), ('witnesses_disagree:edge_outer+through+touch_inner+touch_outer', 1)]
+ disagree:
+   p2 Flutes bar 74          black  his C6 q3 vs his q4 n=1 how=space_0_of_1_anchor_touch_inner
+   p7 Flute bar 221          hollow his D6 q7 vs his q5 n=1 how=space_0_of_1_anchor_edge_inner
+   p7 Flute bar 230          hollow his D6 q4 vs his q5 n=1 how=on_0_of_1_anchor_clear_inner
+   p8 Flute bar 250          black  his G6 q7 vs his q8 n=1 how=space_0_of_1_anchor_edge_inner
+   p9 Bassoon bar 278        hollow his Ab4 q1 vs his q3 n=2 how=space_1_of_2_anchor_touch_inner
+   p9 Bassoon bar 281        black  his Eb4 q0 vs his q4 n=2 how=on_0_of_2_anchor_clear_inner
+   p9 Violin bar 297         black  his A5 q1 vs his q2 n=1 how=space_0_of_1_anchor_touch_inner
+ LOST one_off 47 speaks 22 at his 14 at ours 7 elsewhere 1 silent 25
+ LOST further 6 speaks 2 at his 0 at ours 1 elsewhere 1 silent 4
