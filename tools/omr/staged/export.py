@@ -2273,6 +2273,105 @@ def _rest_box_is_the_found_rest_or_the_next_staffs(rec: "Record", box_sub: str, 
     return False
 
 
+#: ROADMAP 2.636 (flag `OMR_WHOLE_REST_ALONE_IN_ITS_BAR_IS_PLAIN`, built OFF: an allow-list, only 1/true/yes/on turns it on). THE RULE, as a
+#: musician says it (Sean 2026-12-24 *"Yes plain"*; the words after "when" are ours, page-facts section 1): a whole rest found standing alone in its
+#: bar is written as read, not as a guess, when every other note in that strip of the page belongs to the staff above or below -- and we know whose
+#: a note is only from its own ink: it stands on the other staff's lines (or in the space just outside them), or it hangs from it by its ledger lines
+#: and its stem, or another mark's ink has claimed it. NEVER: a bar that holds a note or rest of this staff's own, read or unread (his whole-rest m2
+#: tile 2, Brahms p12 m88, "no"); a note given to the other staff only because it stands nearer; a note placed by the middle of its box; a cut-off
+#: scrap of a rest at the bar's edge (whose it is is not yet asked of him) -- each of those keeps the rest a guess (blue). Cause (ledger FINDINGS
+#: 'Probe CA'): since 2.315 a found rest is written at all only when every other box in its bar is already named someone else's, so the 2.230 m2
+#: blue test (`_bar_has_other_head_or_rest_box`, a bare count of boxes) kept 18 right rests on his pages blue and none wrong.
+WHOLE_REST_ALONE_ENV = "OMR_WHOLE_REST_ALONE_IN_ITS_BAR_IS_PLAIN"
+#: the reason word a found rest written plain under 2.636 carries (in the report's `guess_guard_hits`)
+WHOLE_REST_ALONE_RULE = "whole_rest_alone_the_other_notes_the_neighbours_by_their_own_ink"
+#: the page owner's reasons that come from the note's own ink: its ledger lines and its stem (`page_owner._ledger_stem_owner`); never
+#: `inside_staff` (the box's middle against the lines), never a hairpin alone (another mark), never nearness (`ownership` "distance")
+_OWNER_FROM_THE_NOTES_OWN_INK = ("ledger", "ledger_and_stem", "ledger_over_stem", "stem")
+#: a box the export left to another staff (its owner verdict names the staff)
+_OWNED_ELSEWHERE_FATES = ("owned_by_another_staff", "relocation_inside_owner_view", "relocation_not_a_head_by_ink",
+                          "relocation_on_another_mark", "relocation_collides")
+#: a scrap of a REST cut off at the bar's edge or standing outside the staff: whose it is stays an open question to Sean (2.636) -- blue
+_REST_SCRAP_FATES = ("not_a_rest:rest_outside_its_staff", "not_a_rest:rest_clipped_by_crop")
+#: the places, in half-steps from the top line, of a head standing on a staff's lines or in the space just outside them
+_ON_ITS_STAFFS_LINES = (-1, 9)
+
+
+def whole_rest_alone_in_its_bar_is_plain_enabled() -> bool:
+    """ROADMAP 2.636, built OFF (allow-list)."""
+    return os.environ.get(WHOLE_REST_ALONE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _staff_of_subject(sub: str) -> str:
+    s = _parse_subject(sub)
+    return _staff_key(s["page"] or 0, s["system"] or 0, s["staff"] or 0)
+
+
+def _stands_on_that_staffs_lines_by_its_ink(rec: "Record", box_sub: str, owner: str) -> bool:
+    """ROADMAP 2.636: True when the same printed head (`Q.PAGE_MARK`: boxes joined by the ink they share) was also boxed in `owner`'s own bar
+    and that box's place was read FROM ITS INK on `owner`'s lines, measured at the head's own x (2.593 `head_place_from_ink`, filed on
+    `Q.NOTEHEAD_STAFF_POSITION_INK`): one step, or every step the ink allows, on those lines or in the space just outside them. The box only
+    says where to look; no box centre is read. With 2.593's switch off (`head_place_ink.enabled`) no reader takes a place from ink, nor this."""
+    if not _hpi_words.enabled():
+        return False
+    rows = rec.obs(Q.PAGE_MARK, box_sub)
+    members = list(((rows[-1].get("detail") or {}).get("members") or ())) if rows else []
+    lo, hi = _ON_ITS_STAFFS_LINES
+    for m in members:
+        if m == box_sub or _staff_of_subject(m) != owner:
+            continue
+        pr = rec.obs(Q.NOTEHEAD_STAFF_POSITION_INK, m)
+        d = (pr[-1].get("detail") or {}) if pr else {}
+        step = d.get("head_place_from_ink")
+        cands = d.get("head_place_candidates")
+        try:
+            if step is not None and lo <= int(step) <= hi:
+                return True
+            if cands and all(lo <= int(v) <= hi for v in cands):
+                return True
+        except (TypeError, ValueError):
+            continue
+    return False
+
+
+def _whose_by_its_own_ink(rec: "Record", box_sub: str, fate: Optional[str], rest_staff: str) -> Tuple[Optional[str], str]:
+    """ROADMAP 2.636: (the ink fact that shows the box in a found rest's bar is NOT a note or rest of the rest's own staff, or None; a word).
+    Only three facts, each read from the mark's own ink: another mark's ink claimed it (`claimed_by:*`); its owner, another staff, was read
+    from its ledger lines and stem (the page owner's witnesses); or the same head was placed by its ink on that staff's lines. Anything else
+    -- an owner by nearness or by the box's middle, a written or unread note of this bar, a rest scrap, a fate we do not know -- is None."""
+    f = fate or ""
+    if f.startswith(("not_a_notehead:claimed_by:", "not_a_rest:claimed_by:")):
+        return f.split(":", 1)[1], "claimed"
+    if f in _REST_SCRAP_FATES:
+        return None, "rest_scrap"
+    if f not in _OWNED_ELSEWHERE_FATES and f != "not_a_notehead:clipped_fragment":
+        return None, "not_shown_another_staffs:" + (f or "no_fate")
+    v = rec.verdict(Q.GLYPH_OWNER, box_sub)
+    if v is None or v.get("outcome") != "decided" or v.get("reason") != "page_owner":
+        return None, "owner_not_by_the_page_owner:" + str((v or {}).get("reason"))
+    owner = v.get("value")
+    if not owner or owner == rest_staff:
+        return None, "owner_is_this_staff"
+    po = str((v.get("detail") or {}).get("page_owner") or "")
+    base = po.split("+")[0].split(":")[0]
+    if base in _OWNER_FROM_THE_NOTES_OWN_INK:
+        return "owner_by_" + base, "ink"
+    if base == "inside_staff" and _stands_on_that_staffs_lines_by_its_ink(rec, box_sub, owner):
+        return "on_the_other_staffs_lines_by_its_ink", "ink"
+    return None, "owner_by_" + (base or "nothing") + "_not_ink"
+
+
+def _found_rest_alone_by_ink(rec: "Record", sub: str, fates: Optional[Dict[str, str]]) -> Tuple[bool, List[Tuple[str, Optional[str], str]]]:
+    """ROADMAP 2.636: True when EVERY other head or rest box in the found rest's bar is shown by its own ink to be another staff's mark or
+    another mark's ink (`_whose_by_its_own_ink`); with the per-box words. A bar with no other box is not this rule's (2.230 m2 already plain)."""
+    rest_staff = _staff_of_subject(sub)
+    words = []
+    for b in sorted(_bar_head_rest_subjects(rec, sub) - {sub}):
+        fact, why = _whose_by_its_own_ink(rec, b, (fates or {}).get(b), rest_staff)
+        words.append((b, fact, why))
+    return bool(words) and all(fact is not None for _b, fact, _w in words), words
+
+
 #: ROADMAP 2.600: the rule name a GUESSED (blue) other player's whole rest carries
 OTHER_PLAYERS_WHOLE_REST_RULE = "other_players_whole_rest_hangs_from_a_lower_line"
 
@@ -2365,6 +2464,14 @@ def _place_found_whole_rests(rec: "Record", runs: Dict[str, "StaffRun"], held_ou
                  "candidates": [{"value": "whole_bar_rest", "support": 1.0}, {"value": "unread", "support": 0.0}],
                  "chosen": {"value": "whole_bar_rest"}}
         pb = d.get("bbox_page_px")
+        plain = whole_rest_plain_enabled() and not _bar_has_other_head_or_rest_box(rec, o["subject"])
+        if not plain and whole_rest_plain_enabled() and whole_rest_alone_in_its_bar_is_plain_enabled():
+            # ROADMAP 2.636: the other boxes are all the neighbouring staff's (or another mark's) by their own ink -> the rest is read
+            alone, words = _found_rest_alone_by_ink(rec, o["subject"], fates)
+            plain = alone
+            GUARD_HITS[WHOLE_REST_ALONE_RULE if alone else "whole_rest_alone_kept_blue"] += 1
+            GUARD_LOG.append({"guard": WHOLE_REST_ALONE_RULE, "glyph": o["subject"], "plain": bool(alone),
+                              "boxes": [[b, fact, why] for b, fact, why in words]})
         cell.detections.append({
             "category": "rest", "class": "restWhole",
             "bbox": [int(box[0]), int(box[1]), int(box[2] - box[0]), int(box[3] - box[1])],
@@ -2372,7 +2479,7 @@ def _place_found_whole_rests(rec: "Record", runs: Dict[str, "StaffRun"], held_ou
             "beam_levels": 0, "key_alteration": None, "printed_accidental": None, "tuplet": None,
             "glyph": o["subject"], "bbox_page": _corners_to_wh(pb) if pb else None,
             "unboxed_rest": True, "found_whole_rest": True,
-            "guess": None if (whole_rest_plain_enabled() and not _bar_has_other_head_or_rest_box(rec, o["subject"])) else guess,
+            "guess": None if plain else guess,
         })
         if relocated is not None:
             relocated["unboxed_rests"] = relocated.get("unboxed_rests", 0) + 1
