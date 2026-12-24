@@ -2200,3 +2200,45 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: the head-to-note matching (361 Litolff, 62 Brahms heads unmatched); the right side of groups 2 to 5; which head
   carried the dot on Bassoons 52 and Violin 169; nothing shown to Sean.
 
+## Probe BU (2026-12-23 evening; Opus, read-only, fourteen minutes; Sean: "Send out 4 probes accidentals, note lengths, ink given to another mark, and dynamics. Have them all report back to you and see if you can find similarities."; STAGED; the cause "a sharp, flat or natural wrong or missing" of the 12-23 recount; analysed on today's page reads (`l2626/real/*.off`), all 58 first losses lost in the night's files too; the probe's counts and readings, nothing checked by the manager; files `probe-BU/` in the manager's scratchpad -- `sheetA_stacked_signs.png`, `sheetB_wrong_kind.png`, `sheetT_tie_rows.png`, `groups.py`, `dryA.py`): THE LARGEST GROUP IS SIGNS STACKED BEFORE A CHORD ON A STAFF TWO PLAYERS SHARE -- ONE TALL BOX, NO PLACE FILED -- NOT A LANE YET (no ink reader cuts the column); THE "NOT CARRIED THROUGH A TIE" ROW WAS NEVER AN ACCIDENTAL LOSS
+- CAUSE (the probe's): 20 of 51 Litolff first losses and 2 of 7 Brahms are ONE ink situation -- two or three signs printed one
+  above the other before a chord, nearly always two players on one staff (Bassoons, Clarinets, Oboes), their ink touching. The
+  detector draws one tall box over the column; GATHER then files no line or space for it (`gather.py:file_accidental_position`:
+  `class_sign_stands` returns False when the strokes cannot name the sign and the box is taller than 1.5 times one glyph -- a
+  limit set by 2.247 r2 for a double-sharp box on a rest on Brahms). The sign never reaches ADJUDICATE and the note is written
+  plain in the key: 16 of the 20 hidden. PROCESS LESSON: Probe BF flagged "one box over two stacked signs" on 12-22 and nobody
+  probed it; the recount sorts by what happened to the sign, so one situation is split across "never read", "read as another
+  sign" and "bound to another note". And the ledger's tie row is circular (the pitch hangs on the tie, the tie on the pitch).
+- ALREADY TRIED: 2.559 (stopped at its count); 2.599 (the filled natural landed; "a sign touching its note" dead); Probe AD
+  (ink size: no contrast); Probe BC (size dead; the chord contrast holds at full size only; its stand-in dry run failed);
+  Probes BE / BF and 2.622 (a sign before a ledger-line note given to the nearer staff: landed, 10 Brahms notes, nothing at
+  full size); 2.611 (tie carry inside a bar: landed, 3 notes); the blue study's suggestion 8.
+- GROUPS (first losses + hanging, Litolff | Brahms): A. signs stacked before a chord 20+10 | 2+0 -- both ways lost 20 / right
+  104 | 2 / 130; what the lost have: an over-tall box, no place filed, no box reaching the note (lost 9 / right 1 | 1 / 0); the
+  rest one place given to the wrong note, two boxes of different kinds on one sign, a natural read as a flat. B. one sign read as
+  another kind 7+15 | 2+1, all blue; in 3 the INK reader overrode a natural the detector boxed right (Bassoons 49, 52, Violin
+  101); Brahms Bassoon 12 a truth question (the page prints a natural). C. no sign box, nothing read 11+12 | 3+1 (Bassoon 111-112
+  are the key's flats lost after a carried clef; Violin 206 the flat claimed as a key-signature mark). D. "not carried through a
+  tie" 7+17 | 0 -- the TIE cause. E. a single sign given to another note or its height ambiguous 6+3 | 0
+  (`adjudicate_accidental_owner`; the sign's height from its BOX). 6 more Litolff rows are wrong only because a chord note is
+  missing.
+- TAGS (first losses, Litolff | Brahms): T1 box answered 24 | 2; T2 an earlier claim 1 | 1; T3 lines, barline or stem 7 | 0; T4
+  marks touch 20 | 1; T5 not boxed or boxed as another kind 13 | 5; T6 wrong staff, voice or note 6 | 0; T7 hangs on another loss
+  9 | 0 (tie 7, clef 2); T8 a cut from elsewhere 9 | 1; T9 read then dropped 1 | 0; T10 edge 1 | 0; T11 no mark 27 | 3; T12 4 | 1.
+- WHY THE TIE ROW STAYED AT 7: 2.611 carries a sign only through a tie that is DECIDED and written; in none of the 7 is the tie
+  decided. Traced: p7 Violin I and II 231-232, a tie printed under the notes across the barline -- no arc verdict names those
+  heads (only a slur on the staff below lists them as a nearer note on another staff); p9 Oboe 296-297 F#5, the tie lies flat
+  along a staff line and `arc_is_not_an_arc` refused it `ink_is_a_staff_line` (0.45 of a space tall); p9 Oboe 297-298 A5, the
+  curve's ends bound to the neighbouring heads of the two-oboe chord, so `arc_kind` decided slur (the blue "seen" curve).
+- PROOF OF REACH, group A: NOT YET. (1) over-tall box, nothing filed: lost 9+1, right 5+0 (4 of the 5 saved by a second box on
+  the same ink). (2) page-facts has nothing of his on stacked signs; the question: "When two or three sharps, flats or naturals
+  stand one above the other before a chord and touch, is each one the sign of the note level with it, read on its own?" (3) the
+  only dry run is a BOX stand-in (the box's class to every head it spans): reads 6 of 11, breaks 2 right (Bassoon 285 C3,
+  Bassoon 221 F#4) -- fails. MISSING: an ink reader that cuts a stacked column into its signs where one sign's strokes end and
+  the next begin, and names each from its own strokes.
+- BELONGS ELSEWHERE: group D and a tie end bound to the wrong head of a two-player chord (ties); Brahms Violin 9 (the natural
+  under the "f" word claim), Violin 206, p5 Violin 168 (a head box over the sign) (ink given to another mark); 6 missing chord
+  notes. THE TWO-PLAYER WOODWIND STAFF runs through groups A and D and Probe BP's seconds.
+- NOT VERIFIED: the touch and barline tags are from a look at crops; that `class_sign_stands` fired is inferred from box
+  heights; p3 Viola 84 may be a truth slip; nothing shown to Sean.
+
