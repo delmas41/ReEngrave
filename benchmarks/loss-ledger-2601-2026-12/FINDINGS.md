@@ -3053,3 +3053,18 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   Violin I 43, Clarinets 18), finder wrong on none. BY CAUSE: the three comparison rows are not far-head losses -- their bars
   lost a rest or a head earlier (their own first cause) and the scorer shifted the rest of the bar.
 
+## The 23 lost far notes the finder is silent on, shown to Sean (2026-12-23, 23:30; four sheets `out/print/2631-silent-lost/`; DECISIONS the same day): PLAIN NOTES, THIS STAFF'S OWN -- THE CAUSE IS UPSTREAM, NOT IN THEIR INK
+- His words: "All of those notes look very easy to read, and we are reading other notes around them that look very similar. I do
+  not think that those notes are particularly far away from the staff and it doesn't seem like an issue of crowding." "None of
+  them belong to a different staff".
+- WHAT THE FINDER'S OWN SAVED ROWS SAY (the manager's read of `l2631/r6/sil.fs.E1.json`; not checked against the pipeline
+  record): we WRITE every one of the 23, and 19 are ONE line-or-space off the recorded note (4 further). Eleven are a head in a
+  chord of notes a third apart whose ink is one fused lump two heads tall (Flutes 45, 46, 50, 54; Flute 101, 229; Bassoon 209,
+  298 twice; Viola 293, 295); the rest are single heads (Trumpets 44, 48, 288; Horn 169; Viola 168; Flute 111, 250; Bassoons
+  79). NOT LOSSES AT ALL, or not of this cause: Oboes 32 (his answer tonight: F -- the middle one of the three), Bassoon 90
+  (recorded D4 beside bar 89 which he corrected to C: likely the same carried-over pitch), Violin 109 twice (the pairing), and
+  of the two Brahms rows one has its box on the 9 of a 9/8 time signature (Horn 8) and one is inside the staff (Clarinet 73).
+- OWED (sent to round 7 as its first job): each of the remaining ones traced through the stages on the saved record beside a
+  like-looking neighbour we read right -- which rule placed it (ledger-line count or box middle), what it counted, and where the
+  two part ways; then grouped by that first cause. Until then no ink rule is built for them.
+
