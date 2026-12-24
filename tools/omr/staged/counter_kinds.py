@@ -84,6 +84,7 @@ _s("written", "everything the file holds, and a few tallies of how it got there 
    page_arc_slurs_in_file page_arc_ties_in_file tacet_bars_padded bars_with_events direction_words measure_rests_read fermatas
    two_voice_bars_written_as_flag_off dynamics notes_written_in_red_bars beam_groups_from_the_one_count notes articulations
    dot_role_articulations ornaments beams beamed_events guessed_notes pitches_altered_by_the_key rests two_voice_bars_placed_in_time
+   two_voice_bars_placed_past_a_cut_off_piece two_voice_cut_off_pieces_not_counted
    two_voice_forwards_written two_voice_unison_copies_kept two_voice_unison_copies_kept_rest two_voice_unison_bars_one_note_at_a_time
    two_voice_bars two_voice_bars_from_exporter_stems notes_unison_second_voice unison_copies_written unison_copy_notes_written
    accidentals_printed ties measure_rests_sized_by_the_file_meter measure_rests_sized_by_a_carried_meter guessed_rests
@@ -338,6 +339,8 @@ AWAITING_NIGHT: Dict[Tuple[str, str], str] = {
     ("written", "notes_after_a_guessed_note_in_an_unjudged_bar"): "2.603 r2 (only with OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN on)",
     ("written", "tie_carries_the_accidental_within_a_bar"): "2.611 (unless OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR is off)",
     ("written", "tie_carry_within_a_bar_undone_not_written"): "2.611 (unless OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR is off)",
+    ("written", "two_voice_bars_placed_past_a_cut_off_piece"): "2.633 (only with OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS on)",
+    ("written", "two_voice_cut_off_pieces_not_counted"): "2.633 (only with OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS on)",
 }
 
 

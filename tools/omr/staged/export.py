@@ -10472,15 +10472,44 @@ def _streams_already_placed(streams: Sequence[Sequence[Dict[str, Any]]]) -> bool
     return any(e.get("kind") in _NOT_A_PRINTED_MARK for st in streams for e in st)
 
 
+#: ROADMAP 2.633 (`OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS`, built OFF, STAGED EXPORT wiring only). THE RULE, as a musician says it: a mark cut off at
+#: the edge of a bar's strip is another bar's mark, read where it is whole; it is never a note of THIS bar left unread, so it does not stop
+#: the bar's two players being placed in time. Sean 2026-09-22 (DECISIONS; the notehead-precision crops, 12 of 12 right): the refused
+#: `clipped_fragment` boxes "are the tips of notes belonging to the NEIGHBOURING staff, each of which is fully boxed in its own staff's cell" --
+#: said of heads; the rest form (`rest_clipped_by_crop`, the same edge test) is OURS, not confirmed by him. NEVER a refused piece of the bar's
+#: OWN ink (a head cut inside the strip, a value left open, a rest taken for a flag, anything that was not refused as cut by the strip's edge):
+#: those still stop the placement. HOW "CUT OFF" IS DECIDED UPSTREAM: by the BOX -- the glyph box's top or bottom edge within one page pixel of
+#: the cell's crop edge (`notehead_precision._clipped_fragment`, which also wants a box under a head's height;
+#: `family_precision._rest_clipped_by_crop_refusal`, edge only); the ink is not read. This wiring only CONNECTS that existing refusal.
+CUT_OFF_PIECE_IS_ANOTHER_BARS_ENV = "OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS"
+#: the two fates `_attach_unplaced` files for a box refused as cut by the strip's edge (the adjudicators' own reason words, prefixed as `_drop` prefixes them)
+_CUT_BY_THE_STRIPS_EDGE_FATES = frozenset({"not_a_notehead:clipped_fragment", "not_a_rest:rest_clipped_by_crop"})
+
+
+def cut_off_piece_is_another_bars_enabled() -> bool:
+    """ROADMAP 2.633, `OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS`, default OFF (allow-list: only 1, true, yes or on, any case)."""
+    return os.environ.get(CUT_OFF_PIECE_IS_ANOTHER_BARS_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _glyphs_of_this_bar_not_written(unplaced: Sequence[Any]) -> Tuple[Sequence[Any], int]:
+    """(the refused glyphs that may be a note of THIS bar, how many cut-off pieces were set aside). Switch OFF: all of them, none set aside."""
+    if not unplaced or not cut_off_piece_is_another_bars_enabled():
+        return unplaced, 0
+    own = [u for u in unplaced if not (isinstance(u, dict) and u.get("reason") in _CUT_BY_THE_STRIPS_EDGE_FATES)]
+    return own, len(unplaced) - len(own)
+
+
 def _place_items_in_time(items: List[Tuple[Dict[str, Any], Optional[int]]], judged: Optional[Dict[str, Any]], divisions: int,
                          unplaced: Sequence[Any], counters, family: Optional[str] = None) -> Optional[List[List[Dict[str, Any]]]]:
     """`_place_voices_in_time`'s guards, walk and counters over (event, voice) items (voice None = a rest, or under ROADMAP 2.439 a note
-    whose player the page does not name -- it takes the voice that is free at its place). Same refusals, same counters."""
+    whose player the page does not name -- it takes the voice that is free at its place). Same refusals, same counters.
+    ROADMAP 2.633 (`OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS`): a refusal cut by the strip's edge is not a glyph of this bar (see above)."""
     want_q = _bar_quarters(judged)
     if want_q is None:
         return None
     why = None
     want = int(round(want_q * divisions))
+    unplaced, _cut_off = _glyphs_of_this_bar_not_written(unplaced)
     if unplaced:
         why = "a_glyph_of_the_bar_was_not_written"
     elif not all(_event_duration_certain(e) for e, _v in items):
@@ -10494,6 +10523,9 @@ def _place_items_in_time(items: List[Tuple[Dict[str, Any], Optional[int]]], judg
             why = placed
         else:
             counters["two_voice_bars_placed_in_time"] += 1
+            if _cut_off:                                        # ROADMAP 2.633: counted, never silent -- a bar placed past a cut-off piece
+                counters["two_voice_bars_placed_past_a_cut_off_piece"] += 1
+                counters["two_voice_cut_off_pieces_not_counted"] += _cut_off
             counters["two_voice_forwards_written"] += sum(1 for st in placed for e in st if e.get("kind") == FORWARD_KIND)
             groups = set()
             for st in placed:
