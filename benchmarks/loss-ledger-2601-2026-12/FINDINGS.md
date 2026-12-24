@@ -3048,4 +3048,8 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   loss. OWED: how many truth bars carry a pitch he never spoke to -- a count for the bar-truth session, not a lane.
 - p7 Viola 231 (the manager's look at the page image): the lower head is cut by a ledger line below the alto staff -- D3, as his
   bar says; the finder's Eb3 is the finder's own gap (a ledger end seen on one side only), as round 6 said. Not asked.
+- ADDED 23:10, Clarinets 18 (his words: "Clarinets 18 box is around an E"): the boxed head is E, as the finder reads it; the
+  "his A3" was the comparison's pairing. So of round 6's seven "at ours": four the truth file, three the comparison (Flutes 18,
+  Violin I 43, Clarinets 18), finder wrong on none. BY CAUSE: the three comparison rows are not far-head losses -- their bars
+  lost a rest or a head earlier (their own first cause) and the scorer shifted the rest of the bar.
 
