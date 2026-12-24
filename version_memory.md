@@ -9,15 +9,12 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
-<<<<<<< HEAD
 ## 2026-12-23 -- ROADMAP 2.628 round 2 LANDED (lane-2.628-r2, 2edede9ec; branch land-2.628-r2): under a filled key only the key is blue, default ON
 
 - STAGED EXPORT (`export.guess_of`, `export.key_filled`, `export.header_key_filled_at`, flag `OMR_FILLED_KEY_ONLY_KEY_BLUE`, deny-list: 0, false, no or off disables; unset and empty = ON): under a key INFER filled in for the part (`fill_part_key`) only the key is flagged (blue key, blue "key" over the first bar of each line), and a note whose place was read plainly is written black; 56 plainly read notes on Sean's pages go black, 0 right to wrong. Never a note with a doubt of its own, never the key written plain. The round-2 test's default pins now say unset = ON, "0" = the old behaviour.
-=======
 ## 2026-12-23 -- ROADMAP 2.629 LANDED (lane-2.629, 4707a0f99; branch land-2.629): a staccato is a dot on its own, given to the head its ink stands nearest, default ON
 
 `OMR_STACCATO_DOT_ON_ITS_OWN` is ON (deny-list: 0, false, no or off disables; unset is ON; `staccato_ink.enabled`). STAGED ADJUDICATE `rhythm.adjudicate_dot_role` asks a decided staccato whether it is a dot at all (not one piece with another mark, not a word's full stop, not a dynamic's ink) and which head stands nearest it, either staff; EXPORT writes one printed dot once. Lane round 1: 17 wrong to right, 0 right to wrong. The tests that pinned "unset is off" now pin "unset is on, 0 is off"; the two 2.124 dot-row tests stay pinned to 0.
->>>>>>> origin/main
 
 ## 2026-12-23 -- ROADMAP 2.625 LANDED (lane-2.625-r2, 75d1269e3; branch land-2.625): two half notes a second apart on one stem sound together, default ON
 
