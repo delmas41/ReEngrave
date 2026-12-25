@@ -10,6 +10,10 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-24 -- 2.641 landed: a mark's owner looks at the neighbouring staff before giving up (switch `OMR_MARK_OWNER_LOOKS_AT_THE_NEIGHBOURING_STAFF` ON by default; lane head b31c538e6; merge <filled by the landing run>)
+
+STAGED ADJUDICATE (`adjudicators/neighbour_staff_owner.py`; `ownership.adjudicate_articulation_owner` and `adjudicate_fermata_owner`). An accent boxed in the staff above the note it stands at is given to that note by its own ink (Brahms p4 Cello and Contrabass 59-62); a pause no longer hangs on a box the notehead reader refused as the second box of one head (Litolff p1, p8). On the truth pages: 7 Brahms accents and 4 Litolff fermatas unwritten -> right, nothing right changed, judged the same in both arms. Deny-list switch (unset or empty = ON; 0, false, no or off = old file), one predicate `neighbour_staff_owner.enabled` for both halves. Fast tier <filled by the landing run> passed on the merged tree.
+
 ## 2026-12-24 -- 2.638 landed: a sign read by its own ink goes with its note, written blue (switch `OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE` ON by default; lane head c56b5b572; merge 549d97619)
 
 STAGED GATHER `gather.gather_sign_own_ink` (files `Q.SIGN_OWN_INK`), ADJUDICATE `adjudicators/sign_by_its_ink` (`Q.SIGN_BY_ITS_INK`), EXPORT `export.sign_by_its_ink_guess_of`; rule in `sign_by_its_ink.py`. A sharp, flat or natural read by its own ink but refused or left unowned keeps its reading and goes with the note level with it just after it on its own staff; that note is written blue with both readings. On nine truth pages: 6 wrong plain notes turned blue, 0 right notes changed, Sean's judged answers the same in both arms. Deny-list switch (unset is ON; off with `=0`). Fast tier on the merged tree: 15034 passed / 0 failed.
