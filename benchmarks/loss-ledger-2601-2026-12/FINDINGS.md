@@ -6190,3 +6190,59 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   Brahms p4; right -> wrong 0). Twenty-five switches ON since the 20261223-night re-gather, none measured on a whole movement.
 - NOT VERIFIED: the tier was not re-run after the last merge of main (documents and the question register only); no gather
   was run -- the reader's GATHER step has only ever been replayed on saved gathers.
+
+## 2.655 round 2: the clean-up removed two switches Sean closed and four copied helpers (237 lines); three "closed" experiments were never closed by him and stay; the old tie-and-slur path still writes 39 right arcs on his bars (2026-12-25 07:50; Fable lane, branch `lane-2.655-r2` 6353dee0d on base b574041fc; NOT landed -- waits for the next shared landing run)
+- CAUSE: only two of the five experiments round 1 called closed were closed by Sean. Three were closed by our own lines (a
+  flags-page verdict "candidate for delete", a ROADMAP "stays OFF, no further round") or never closed. PROCESS LESSON: "closed
+  in the documents" is checked like "dead by name" -- find the closing line and ask WHO said it; `docindex dead` and DECISIONS
+  return nothing for three of the five.
+- REMOVED, each on Sean's quoted line (STAGED): `OMR_DIRECTION_TEXT_SCAN_GATE` (DECISIONS 2026-10-08 "yes to both - land it and
+  do another round": the direction-word reader ON for scans) with `gather._scan_gate_enabled`, its branch, one `KNOWN_GAPS`
+  entry and five tests; `OMR_WHOLE_REST_STEM_RULE` (DECISIONS 2026-11-05 landing 2.270, he chose "1" -- "Land it on, with the
+  F-clef note as a known item for the clef work"; the stem test is part of the ink read that is ON) with its predicate, its
+  operand in `adjudicate_notehead_is_a_whole_rest`, one raw env read in STAGED `export._place_notes`, and `TestStemRuleAlone`.
+- KEPT ONCE (bodies AST-identical at the base [lane]): `_rest_box_iou` -> `geometry.box_iou`; `_rest_duplicate_priority` ->
+  `notehead_precision._notehead_duplicate_priority`; `barline_ink._longest_run` -> `clef_pagewide._longest_run`;
+  `stem_end_heads._iou` -> `detector_views._iou`. SMALL DEAD THINGS: `half_note_heads_along_stem.file_rows` and `UNIT_GAP_SP`
+  (one scratch script, `l2614r7/replay.py`, calls it and will now fail), `family_precision._env_on`; `test_staged_meaning`
+  now pins that no write lacks a caller-supplied frame; two symbol dossiers no longer describe quantities round 1 removed.
+- NOT REMOVED, with why: `OMR_FAMILY_POSITIONS` / `positions.py` (Sean 2026-09-17 asked for it: "send an agent out to give the
+  families real position information"; never closed; `text.adjudicate_dynamic` reads its band position). `OMR_VERTICAL_RUNS`
+  (the "candidate for delete" verdict is OURS; `hand_truth/score.py --stem-runs` reads its rows). `OMR_ARC_END_WHERE_ITS_INK_ENDS`
+  (closed only by our ROADMAP 2.595 lines; it rests on Sean's page fact of 2026-11-15) -- the lane's dry run ON vs main today
+  [lane, not re-scored by the manager]: Brahms p1 (his bars) 4 slurs and 1 tie newly right, one wrong extra slur gone,
+  right -> wrong 0, one tie from a blue seen arc to "not tied" in a marked bar; Brahms p4 and full-size p1 no change; full-size
+  p3 (CARRIED truth) 2 slurs right, 3 written wrong and plain, one of them Cello 88-89 bound to the first note of 89 where
+  Sean said 2026-12-19 "The slur is meant to reach the second quarter". So its closing reason holds on Litolff and not on
+  Brahms: a decision and a possible round by cause, not dead code. Pocket Litolff pp 2-3 not re-run.
+- THE MANAGER CHECKED on the branch: main b574041fc is an ancestor; 18 files, +59 -296; the two closing lines read in
+  DECISIONS; no caller of either removed predicate remains in `tools/` or `backend/` (mentions left only in two old benchmark
+  scripts and comments); `_whole_rest_ink_read` has ONE caller, already behind `whole_rest_from_ink_enabled()`, so dropping the
+  inner tests of that switch changes neither arm; `cmp` of the lane's saved main and final files, all five reads, `.musicxml`
+  and `.ly` IDENTICAL (br014 823,390 / 58,291; nov 346,776 / 58,863; f078 559,028 / 65,877; f013 698,927 / 68,213; f0259
+  866,633 / 89,267 bytes); `staged.check` TOTAL 254 (main 255; the removed `KNOWN_GAPS` entry); `flow_map --check` current;
+  `docindex --check` 0/0/0; the three touched test files plus `test_ink_rules_page` 61 passed. The lane's own sets: 960 and
+  470 passed [lane]. WHOLE FAST TIER NOT RUN (it runs at the shared landing).
+- PART D, READ ONLY -- what the old tie-and-slur path still writes (the lane's count from its own scratch export with the old
+  arcs taken out at the one export reader; the manager read the five summary files and the per-read counts agree; the
+  right/wrong split is the lane's): over the five saved reads 34 ties and 38 slurs come ONLY from the old path. On the pages
+  his bars cover: 26 ties and 31 slurs, of which 23 ties and 16 slurs RIGHT, 2 ties and 11 slurs wrong, 1 tie and 4 slurs not
+  moved (the 4 join the same two notes as a page-pass slur). By plate: Brahms pp 1,4 (his truth) ties 5 right / 1 wrong
+  (blue), slurs 10 right / 4 wrong (all plain) / 3 same; full size pp 1,2,3,5,7,8,9 (CARRIED) ties 18 right / 1 wrong (plain) /
+  1 not moved, slurs 6 right / 7 wrong (5 plain) / 1 same. Every old tie is a `paired_by_page_binding` pair; every old slur a
+  detector curve bound at both ends; the detector-box tail of `_place_arcs` writes 0 arcs. With the old path out the dashed
+  seen-not-joined curves rise by 12 / 4 / 10 / 2 / 3 per read. NOT MEASURED: the page pass itself reads `Q.ARC_BOX` and
+  `Q.ARC_OWNER`, so what it would write without the old adjudicators is unknown.
+- OURS: the old tie-and-slur path STAYS. Removing it changes the written file and loses 39 right arcs on his bars for 13
+  wrong ones; that is a lane on the page pass (why it misses the 23 ties the page binding pairs and the 16 slurs the detector
+  curve binds), not a clean-up. Counted on the loss ledger by that cause.
+- WHAT REMAINS, none of it clean-up without a ruling or a lane (largest first, the lane's sizes): the old tie-and-slur path
+  (~2,500 lines); `positions.py` (834 + 729 of tests); `page_claim_names.py` (755) and `page_beams.py` (418); ~390 two-line
+  switch predicates; 62 things alive only through their tests (+ `direction_text.page_is_scanned`); the old arms behind
+  switches that landed ON; `OMR_VERTICAL_RUNS`; the two old gatherers beside the page readers; the same-side-second refusal
+  (248); seven filed-but-unread facts; `OMR_ARC_END_WHERE_ITS_INK_ENDS`; six record-reading helper pairs (mergeable only if the
+  inventory check learns to follow a name import -- the reason was read on one of the six, assumed on five); four unwired
+  rules; the budget's scan-gate price option in `budget.py`, the backend and the overnight script (left, web app not run).
+- NOT VERIFIED: no gather run -- the scan-gate branch and the two GATHER-side helper merges (`barline_ink`, `stem_end_heads`)
+  have reference, checks and tests but no page proof; Brahms p0, the Litolff title page and the pocket plate not scored in
+  Part D; round 1's note about a `durations.json` entry was wrong (there never was one).
