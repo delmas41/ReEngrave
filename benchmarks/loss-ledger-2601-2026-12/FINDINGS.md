@@ -4463,3 +4463,61 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   Litolff heads a third apart touch and read as one slit. Both belong with the parked one-head-or-several reader (2.631).
 - NOT VERIFIED: "earned" against "cost" judged from the carried truth by cell and place window, not from crops; Brahms has
   very few cases; no Novello truth.
+
+## Probe CJ: the accidental-only losses, each traced to its first cause (2026-12-24, dispatched 19:00 on Sean's "Trace it", back about 19:22 by the machine clock; Opus, read-only; STAGED; saved files only, no re-adjudication; crops looked at by the probe only, NOT by the manager; files `probe-CJ/` in the manager's scratchpad: `trace.txt`, `cases.json`, `tie_rows.json`, `conflict_rows.json`, `kind_rows.json`, `blue_dry.py`, `g1_dry.py`, `crops/`): FOUR CAUSES -- A TIE WE SAW BUT THE BINDER REFUSED OR NEVER TRACED (Litolff 13 notes), A SIGN BOXED AND READ AS THE WRONG KIND (16 | 1), A SIGN PRINTED AND NEVER READ AS A SIGN (7 | 2), AND SMALLER GROUPS. THE LARGEST BUILDABLE PIECE IS A PAGE FACT THE BINDER DOES NOT APPLY: TWO FAR HEADS THEIR OWN LEDGER LINES PUT AT ONE PLACE ARE REFUSED A TIE BECAUSE THEIR BOXES DIFFER
+- PROCESS LESSON (the probe's): one tie decides the alteration of every note tied after it, so one lost arc or misread sign
+  costs a whole tied run. Count a run as one first cause, and check whether the tie was JOINED before calling a loss a tie
+  loss: of the 24 that Probe CI's quick look put under "tie", 11 have their tie joined.
+- HOW A BAR'S ACCIDENTALS ARE CARRIED TODAY (STAGED): the key by EVALUATE `consequences.respell_accidental` on every decided
+  pitch with no sign verdict (after an unread clef it skips the key if any key-sign box stands earlier on that staff in
+  cell 1 or later: `_key_printed_unread_before`); a printed sign by EVALUATE `apply_printed_accidental` on its own head and
+  on later heads in the same cell at the same letter and octave, stopping at a nearer printed sign; across a tie by EXPORT
+  (`export.py` about line 5353, `OMR_TIE_CARRIES_ACCIDENTAL` 2.252 and `..._WITHIN_BAR` 2.611, both ON) only for a decided
+  tie pair, both ends written, same letter and octave, no printed sign on the tied-to note; a chain carries only as far as
+  its first lost link. A refused or untraced arc carries nothing AND NOTHING IS MARKED AT THAT NOTE.
+- THE 24 "NO SIGN PRINTED, TIED FROM THE BAR BEFORE" (all Litolff) BY FIRST CAUSE: (a) THE BINDER REFUSES AN ARC WHOSE TWO
+  FAR HEADS READ THE SAME LINE OR SPACE FROM THEIR OWN LEDGER LINES, because their boxes or local positions differ by
+  0.39-0.86 of a staff space (`step_conflict`) -- 6 notes: Oboe 90 (+ 91, 92 hang), Oboe 298 A (+ 299 A), Flute 299;
+  (b) an arc end lands on unread ink (`end_unbound` / `unread_ink_at_end`) -- 3: Oboe 297 F (+ 298 F, 299 F); (c) the tie
+  never traced -- 2: Bassoon 169 (the second tie of a two-note chord), Violin 232 A4 (Probe CF's A1); (d) the tie's end
+  given to the neighbouring staff's head -- 1: Violin 232 A3; (e) the tied-from note never written -- 1: Oboe 169;
+  (f) the tie joined, the sign upstream lost -- 5: Clarinet 276 (sharp at 275 never boxed), Clarinet 297, 298, 299 (sharp
+  at 296 cut by a curve), Oboe 232 (lower stacked natural at 231); (g) the tie joined, the sign READ AS THE WRONG KIND --
+  5: Bassoons 50, 51, 53, 54, 55 (the naturals at 49 and 52 read as sharps and the ties carry the sharp: why we ADD a sharp
+  there); (h) a truth-fault candidate -- 1: Bassoon 85.
+- SIGN PRINTED, NEVER READ AS A SIGN, 7 | 2: Litolff Viola 84 natural, Viola 54 and 212 flats, Clarinet 149 and 275 sharps,
+  Clarinet 229 (a sharp boxed as a treble clef); Brahms Violin 9 (a natural touching the f), Viola 59 (a flat touching its
+  head). A LIKENESS: at Viola 84, 54, 212 and Clarinet 275 GATHER filed the sign's ink just left of the head as
+  `unboxed_rest_shape` (2.3-3.2 staff spaces tall) -- the ink IS seen, and the page-wide sign reader (2.285 / 2.599) did not
+  claim it. Why: not traced.
+- SIGN READ AS THE WRONG KIND, 16 notes from 11 signs | 1: filled naturals read as flats by the ink reader (Violin 101,
+  Oboe 170, Oboe 300, Clarinet 155); naturals with no crossbar found read as sharps (Bassoons 49, 52 and the five tied
+  notes); twin boxes where the wrong class won (Bassoon 170, Oboe 283, Clarinet 221, Bassoons 81 read as a double flat);
+  Clarinet 283 a sharp boxed as a flat; Brahms Cello 9 (only an "arpeggio" box drawn; the page ink reader then read a flat).
+- SMALLER: the key withheld after an unread clef 2 | 0 (Bassoon 111, 112: stray key-flat boxes below the bassoon staff make
+  `_key_printed_unread_before` true); a stacked column before a chord 3 | 1; a sign given to the wrong chord note 1 | 0; a
+  sign invented from ink that is no sign 2 | 1 (an eighth rest boxed as a sharp, a barline scrap, a scrap at a flat's
+  foot); not an accidental loss 0 | 1 (Brahms Bassoon 12, scorer pairing).
+- TRUTH QUESTION: Litolff Bassoon 84 and 85 -- the carried truth says A-flat3; the column shows two naturals, the ink reader
+  reads the A3 sign as a natural, and Oboe 88 and Viola 84 have A natural in the same passage. Ours is probably right.
+- WHAT THE NEW LANES DO: lane 2.637 (ON arm on7) changes none of the 24; lane 2.638 reaches 0 of 56.
+- TIES BOTH WAYS (main's written file): barline ties joined against not joined Litolff 412 | 61, Brahms 86 | 4; notes whose
+  alteration only a tie gives: right 47 | 37, lost 23 | 0.
+- RULE A (a page fact already: "far-head position is ledger lines only"; the binder compares box centres even when both
+  ends are ledger-read): two far heads joined by an arc across the barline, each placed by its own ledger lines on the same
+  line or space, are one place; the ledger lines decide, never the boxes' heights. Never inside one bar (the one within-bar
+  case, Litolff p1 Violin I 43, is a head really read a line or space off). Of the 9 such refused runs on the Litolff truth
+  pages it reads 8, all his ties; changes 0 right (it only touches refused runs); invents 0; makes right the 6 notes of
+  cause (a) and gains 2 more ties. MISSING FOR THE GATE: the count of RIGHT ties in the same ink situation -- the saved
+  files keep the place sources only for refused runs; one re-adjudication with the binder's evidence kept for written ties
+  gives it. The "across the barline" limit is ours, fitted on one plate: blue until Brahms shows a case.
+- RULE B: an unjoined first note after an altered note of the same letter and octave is marked blue -- catches 9 lost,
+  flags 2 right; marks only.
+- KIND RULES: R1 a flat's bowl is a small loop, never more than about 1.5 staff spaces tall -- a taller "bowl" is a filled
+  natural; R2 two uprights with no crossbar, the right one not higher at either end, are a natural, never a sharp. Together
+  5 signs wrong -> right on Litolff, 1 on Brahms, about 11 | 2 notes with what hangs on them; 0 right changed; BOTH CUTS HAVE
+  THIN MARGINS (Brahms 1.55 against 1.50; two right sharps within 0.06 of R2's line), so they may only write blue.
+- NOT VERIFIED: the carried Litolff truth; the notes hanging on a fixed sign inferred from the carry rules, not re-run; the
+  ink features from lane 2.638's unset arm; the four `unboxed_rest_shape` spots not traced; crops looked at by the probe
+  only. ROUND 2 dispatched: the right-side count for Rule A, why the sign reader passed the seen ink, a wider-margin kind
+  test.
