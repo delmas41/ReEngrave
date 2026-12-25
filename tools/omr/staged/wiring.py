@@ -901,29 +901,6 @@ class _SubjectKinds(ast.NodeVisitor):
         return out
 
 
-def _shape_of(node: ast.AST, bound: Dict[str, str]) -> str:
-    """WHY a subject expression could not be resolved — its syntactic shape.
-
-    ⚠️ NAMING THE SHAPE IS WHAT MAKES `unresolved` AN INVENTORY RATHER THAN A
-    SHRUG. "11 sites could not be derived" cannot be put on a gap list with a
-    reason and cannot tell a NEW unresolvable shape from an old one; *"these
-    eleven are `Subject.from_key`, whose Kind is in the key at runtime"* can,
-    and a twelfth site of a different shape then fails `--check`.
-    """
-    if isinstance(node, ast.Call):
-        f = node.func
-        if isinstance(f, ast.Attribute):
-            root = (f.value.id if isinstance(f.value, ast.Name) else "?")
-            return f"{root}.{f.attr}()"
-        if isinstance(f, ast.Name):
-            return f"{f.id}()"
-    if isinstance(node, ast.Name):
-        return f"local '{node.id}' (bound from a collection or a caller)"
-    if isinstance(node, ast.Subscript):
-        return "subscript"
-    return type(node).__name__
-
-
 def _q_literal(node: ast.AST) -> Optional[str]:
     if (isinstance(node, ast.Attribute) and isinstance(node.value, ast.Name)
             and node.value.id == "Q"):
