@@ -132,6 +132,17 @@ def _hoist_fermata(events: List[Dict[str, Any]]) -> None:
 CARRIED_METER_REST_ENV = "OMR_LILY_CARRIED_METER_REST"
 
 
+#: ROADMAP 2.648, DEFAULT OFF. The PDF writes a key only as the record read it: a staff whose key nobody read has no signature and
+#: a red "key?" where it would stand (never C major), and a key change printed inside a line is written at its bar (a read one
+#: plain, a guessed one blue, an unread one marked red "key?" on every bar after it) -- as the MusicXML writes it.
+KEY_ONLY_AS_READ_ENV = "OMR_LILYPOND_KEY_ONLY_AS_READ"
+
+
+def key_only_as_read_enabled() -> bool:
+    """`OMR_LILYPOND_KEY_ONLY_AS_READ` (ROADMAP 2.648), built OFF: only an on-word turns it on."""
+    return os.environ.get(KEY_ONLY_AS_READ_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
 def carried_meter_rest_enabled() -> bool:
     """Default ON (Sean 2026-10-14): an explicit off-word turns it off."""
     return os.environ.get(CARRIED_METER_REST_ENV, "").strip().lower() not in (
@@ -200,6 +211,9 @@ class _Bar:
     clef_guess: bool = False
     #: ROADMAP 2.628 r2 (`OMR_FILLED_KEY_ONLY_KEY_BLUE`): True on a run's first bar when its header key was filled in by INFER, not read: the `\\key` is blue and a blue "key" stands over the bar.
     key_guess: bool = False
+    #: ROADMAP 2.648 (`OMR_LILYPOND_KEY_ONLY_AS_READ`): the mark the key stands under at this bar: "unread" (red "key?"; `key` is None),
+    #: "guessed" (a key change the record guessed: written and marked blue) or None.
+    key_mark: Optional[str] = None
     #: ROADMAP 2.593 r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`): a clef change printed after this bar's marks -- written after them (an event
     #: carries it, `ev["clef_after"]`; a decided whole-bar rest, which is rebuilt from the meter, carries it here)
     clef_after: Optional[str] = None
@@ -612,6 +626,7 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
 
         run = maybe_run
         key = SX._key_dict(run.fifths)
+        key_as_read = key_only_as_read_enabled()
         condensed = bool(run.condensed_from)
         # ⚠️ ROADMAP 2.12k. Computed ONCE per run, the SAME call MusicXML's
         # `_part_xml` makes -- `None` on every staff but the system's own
@@ -866,6 +881,18 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
         if SX.header_clef_guessed_at(run, 0) and len(bars) > _run_first_bar:
             # ROADMAP 2.481: the run's header clef rests on no clef mark read -- its first bar says so in blue (as MusicXML does)
             bars[_run_first_bar].clef_guess = True
+        if key_as_read and len(bars) - _run_first_bar == run.n_measures:
+            # ROADMAP 2.648: the key of each bar is the one the record holds there (`SX._key_at_bar`, the MusicXML's own function): the
+            # header key, then each change printed inside the line. A key nobody read is None, never C major.
+            for _j, _b in enumerate(bars[_run_first_bar:]):
+                _fifths, _kmark = SX._key_at_bar(run, _j)
+                _b.key = SX._key_dict(_fifths)
+                if _fifths is None:
+                    # the line's own first bar says it once (as a filled key does); after an unread CHANGE every bar says it (as MusicXML does)
+                    if _kmark == "unread" or _j == 0:
+                        _b.key_mark = "unread"
+                elif _kmark == "guessed" and _j in (run.key_mark_from_bar or {}):
+                    _b.key_mark = "guessed"
         if SX.header_key_filled_at(run, 0) and len(bars) > _run_first_bar:
             # ROADMAP 2.628 r2: the run's header key was filled in, not read -- its first bar says so in blue (as MusicXML does)
             bars[_run_first_bar].key_guess = True
@@ -1332,6 +1359,7 @@ def _staff_block(rec: SX.Record, part: Sequence[SX.StaffRun], name: str,
 
     prev_clef: Any = object()
     prev_key: Any = object()
+    key_as_read = key_only_as_read_enabled()
     prev_meter: Any = object()
     for bar in bars:
         if bar.kind != "tacet":
@@ -1350,7 +1378,26 @@ def _staff_block(rec: SX.Record, part: Sequence[SX.StaffRun], name: str,
                 # ROADMAP 2.481: said on every line the guessed clef governs, written anew or carried
                 lines.append(f'{indent}  <>^\\markup {{ \\with-color #guessedColor "clef" }}')
                 counters["clef_guess_marks"] += 1
-            if bar.key != prev_key:
+            if key_as_read:
+                # ROADMAP 2.648: the key as the record holds it. LilyPond cannot say "no key" apart from C major, so a staff whose key
+                # nobody read states NO `\key` where none stood before; after a key it only drops that key's signs, with no cancelling
+                # naturals (nothing is claimed in their place); the red "key?" says nobody read it. NEVER C major for a key nobody read.
+                if bar.key != prev_key:
+                    if bar.key is not None:
+                        if bar.key_mark == "guessed":
+                            lines.append(f'{indent}  \\once \\override Staff.KeySignature.color = #guessedColor')
+                        lines.append(f'{indent}  \\key {_legacy._lily_key_name(bar.key)} \\major')
+                    elif isinstance(prev_key, dict):
+                        lines.append(f'{indent}  \\once \\set Staff.printKeyCancellation = ##f')
+                        lines.append(f'{indent}  \\key c \\major')
+                    prev_key = bar.key
+                if bar.key_mark == "unread":
+                    lines.append(f'{indent}  <>^\\markup {{ \\with-color #red "key?" }}')
+                    counters["bars_marked_key_unread"] += 1
+                elif bar.key_mark == "guessed":
+                    lines.append(f'{indent}  <>^\\markup {{ \\with-color #guessedColor "key" }}')
+                    counters["keys_guessed_written"] += 1
+            elif bar.key != prev_key:
                 if bar.key_guess:
                     lines.append(f'{indent}  \\once \\override Staff.KeySignature.color = #guessedColor')
                 lines.append(f'{indent}  \\key '
@@ -1455,7 +1502,8 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
                     + counters.get("guessed_rests", 0)
                     + counters.get("guessed_dynamics", 0)
                     + counters.get("clef_guess_marks", 0)     # ROADMAP 2.481: a guessed clef is a blue symbol too
-                    + counters.get("key_guess_marks", 0))     # ROADMAP 2.628 r2: so is a filled key
+                    + counters.get("key_guess_marks", 0)      # ROADMAP 2.628 r2: so is a filled key
+                    + counters.get("keys_guessed_written", 0))     # ROADMAP 2.648: and a guessed key change
     lines = [f'\\version "{version}"', ""]
     if n_guessed:
         lines += [f"guessedColor = #{SX.GUESS_COLOR_LILY}", ""]
