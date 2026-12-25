@@ -5282,3 +5282,25 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - JUDGED right -> wrong 0 by construction (adjudication and MusicXML identical in both arms), not re-run.
 - NOT VERIFIED (the lane's): no real slashed eighth (the guard that adds a note's own flags is proven on a made-up case
   only); no real stem whose heads disagree; the detector's own tremolo boxes are not covered.
+
+## 2.641 final: a mark's owner looks at the neighbouring staff -- SENT TO LANDING (2026-12-24 21:58; lane head b31c538e6; the manager scored the nine saved comparisons himself -- 7 Brahms p4 accents and 4 Litolff fermatas (p1 one, p8 three) unwritten -> right, nothing right -> wrong, judged totals the same in both arms -- and read which functions the fix round touched)
+- THE FIX ROUND (after 3 failed / 14,904 passed): no test, allowlist or gap list loosened. What each failing test was
+  saying: (seam) the new look read a head's ink place without going through the shared definition -- it now goes
+  through `head_place_ink.place_rows` and its entry function is named in `INK_READERS`; the place still comes from the
+  head's own ink or its ledger lines, never a box. (gap list) the inventory follows a helper one hop only; the entry
+  function now does every read itself. (derived checks) wiring could not see a read made in another module; the
+  decision reads the lines of its own staff and both neighbours with an explicit subject.
+- WHAT THE FIX ROUND CHANGED IN CODE (manager's read of `git diff 27393d680 b31c538e6`): only the accent look
+  (`articulation_on_the_neighbouring_staff`, its call in `adjudicate_articulation_owner`) and two lines of the
+  `INK_READERS` list; the fermata path is untouched since the Litolff reads. br014 (where the accents are) was
+  re-adjudicated on the final head: ON and unset written files byte-identical to the earlier saved ones. The Litolff
+  records were NOT re-read on the final head -- accepted, because the code their change runs through did not change.
+- INK OR BOX (the lane's): the mark's place, the note's place and the gap between them, and which of several notes in a
+  column: ink. Which notes are in the mark's column: a box, as a gate that says where to look. Staff lines: the
+  staff-wide reading (not local -- a known gap against "measure against the staff locally").
+- LEFTOVERS BY CAUSE: Brahms Contrabass 59 accent never boxed; Violin 68 accent's stem unread in its own cell; 6 Litolff
+  fermatas on the wrong side; signs left to 2.638's ground (the rule reads 3 and invents 2 on Litolff).
+- NOT VERIFIED (the lane's): the whole fast tier on the final head (the landing's run is it); the guard-removal runs
+  were not repeated after the restructuring; three guards have no real case on these pages (stem side, too far,
+  neighbour before own staff); accent reach on Litolff and fermata reach on Brahms; the 1.5-space gap on a third
+  publisher.
