@@ -5366,17 +5366,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
                 if bridged is not None:
                     first_stems = [bridged[0]]
                     used.append(bridged[0].id)
-        # ROADMAP 2.663 rule B (`OMR_HAIR_OF_WHITE_IS_NOT_A_HALF`): a hair of white in a black head is wear -- quarter-or-half, written blue with
-        # the quarter chosen (`white_is_a_hair`), never a half settled here or by a later fill reader.
-        if hair_of_white_enabled() and not refused:
-            _hair = white_is_a_hair(head_first, head_ink_read)
-            if _hair is not None and ((head_ink_read or {}).get("row") or (head_first or {}).get("row")):
-                head_first = {**(head_first or {"row": None, "rows_share": None}), "fill": None, "head_ink_hollow": False, "hair_of_white": _hair}
-                head_reads_disagree = {"box_fill": "black", "box_rows_share": head_first.get("rows_share"),
-                                       "own_ink": (head_ink_read or {}).get("value"), "own_slit": (head_ink_read or {}).get("slit"),
-                                       "head_ink_row": (head_ink_read or {}).get("row") or head_first.get("row"), "has_stem": bool(first_stems),
-                                       "rule": HAIR_OF_WHITE_RULE, "black_chosen": True, "hair": _hair}
-        if hollow_head_wins_enabled() and head_reads_disagree is None:
+        if hollow_head_wins_enabled():
             head_reads_disagree = _head_reads_disagree(ev, head_ink_read, head_first, refused, refusal)
             if head_reads_disagree is not None:
                 head_reads_disagree["has_stem"] = bool(first_stems)
@@ -5399,6 +5389,19 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
                                if white_inside_the_head_enabled() and head_reads_disagree is None else head_reads_disagree)
         if hollow_head_never_a_quarter_enabled() and head_reads_disagree is None:       # ROADMAP 2.418 (a): the box read black on the rim
             head_reads_disagree = _hollow_head_never_a_quarter(ev, head_ink_read, head_first, refused, refusal, bool(first_stems))
+        # ROADMAP 2.663 rule B (`OMR_HAIR_OF_WHITE_IS_NOT_A_HALF`): where a fill reader above is about to make this black head a half, and its
+        # white is only a hair (`white_is_a_hair`), the head is wear, not open: quarter-or-half, written blue with the quarter chosen.
+        if hair_of_white_enabled() and not refused and head_first is not None:
+            _makes_half = head_first.get("fill") == "hollow" or (
+                head_reads_disagree is not None and not head_reads_disagree.get("black_chosen")
+                and (head_reads_disagree.get("box_fill") is None or head_reads_disagree.get("half_chosen")))
+            _hair = white_is_a_hair(head_first, head_ink_read) if _makes_half else None
+            if _hair is not None and ((head_ink_read or {}).get("row") or head_first.get("row")):
+                head_first = {**head_first, "fill": None, "head_ink_hollow": False, "hair_of_white": _hair}
+                head_reads_disagree = {"box_fill": "black", "box_rows_share": head_first.get("rows_share"),
+                                       "own_ink": (head_ink_read or {}).get("value"), "own_slit": (head_ink_read or {}).get("slit"),
+                                       "head_ink_row": (head_ink_read or {}).get("row") or head_first.get("row"), "has_stem": bool(first_stems),
+                                       "rule": HAIR_OF_WHITE_RULE, "black_chosen": True, "hair": _hair}
         if head_first is not None and head_first["fill"] == "hollow" and first_stems:
             base = _HEAD_BEATS["noteheadHalf"]
             hollow = True
