@@ -5082,3 +5082,33 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOTHING LOST ON OUR PAGES (closed by count): partial-bar gaps, cells past the last bar, relocation, unison twin drop,
   too narrow, clipped fragment, red bars, EVALUATE and INFER, MusicXML against LilyPond (one bar the other way: Litolff
   p1 bar 18, LilyPond re-decides the bar).
+
+## Test upkeep (ROADMAP 2.646) reported and sent to landing; and lanes 2.641 / 2.642 as first reported (2026-12-24 21:09; the manager read the upkeep diff -- four files, the only non-test change seven lines of a printed summary -- and scored lane 2.641's nine saved comparisons himself)
+- TEST UPKEEP, CAUSE (the agent's): the six slow-tier failures were stale tests plus one real fault in a printed summary.
+  They sat in two files marked slow, so no landing gate ever ran them; a file is marked slow when its code merely
+  contains a `.pdf` name. Three tests expected a rest in an unread bar (Sean 2026-10-14: the red bracket and word over
+  an invisible gap); one had no page boxes for a relocation that has been ON since 2026-11-23; one expected an underfull
+  bar held out (Sean 2026-10-19: written in red); the summary printed only the unread marks and not the bars written
+  red -- fixed in `staged/__main__.py`, a printed line only. Ten pure unit-test files were measured so they join the
+  fast tier. THE MANAGER'S CONDITION FOR LANDING: no file that is fast on main may leave the fast tier (the agent's
+  entries pushed `test_key_consensus` out; the landing takes entries back until none leaves).
+- STILL FAILING IN THE SLOW TIER, NOT TOUCHED: `test_staged_weight_routing` (the test names an older weights file than
+  the code's default); three `test_staged_meaning` tests (the frame-token and onset-column tables have drifted from the
+  code). NOT FIXED: the LilyPond report has no `bars_written_red`.
+- LANE 2.641 (a mark's owner looks at the neighbouring staff; ADJUDICATE; built OFF), FIRST REPORT: 7 Brahms p4 accents
+  (Cello and Contrabass, bars 59-62, boxed in the staff above over notes on ledger lines) and 4 Litolff fermatas (p1 one,
+  p8 three) go unwritten -> right; right -> wrong 0 on all nine pages; judged the same in both arms (manager's own
+  scoring). CAUSE of the fermatas is NOT the audit's: `fermata_owner` picks its note among every head box including one
+  the head reader refused as a second box of the same head, and EXPORT writes the other box. Fast tier ON: 3 failed /
+  14,904 passed -- all three are registration (the new reader reads the head's ink place without going through
+  `head_place_ink`; the inventory does not see the helper's reads). SENT BACK for a short round to register, not to
+  loosen. Leftovers by cause: Brahms Contrabass 59 accent never boxed; Violin 68 accent's stem unread; 6 Litolff
+  fermatas on the wrong side; accidentals left to 2.638's ground (the rule reads 3 and invents 2 on Litolff).
+- LANE 2.642 (writers for marks that had none; EXPORT; built OFF), FIRST REPORT: of the audit's five "no writer" kinds
+  only ONE is read and then not written -- the single-slash tremolo, which the MusicXML carries and the LilyPond writer
+  dropped. With the switch ON the LilyPond file gains 7 / 33 / 0 / 19 strokes (f013 / f0259 / f078 / br014); MusicXML
+  byte-identical; unset LilyPond byte-identical to main. Fast tier still running at this filing. PROCESS LESSON (the
+  lane's): a "no writer" list made from reading code is mostly a list of kinds no reader files either. TO THE LEDGER BY
+  CAUSE: grace notes 10 (boxed as ordinary heads: 8 refused as too narrow, 2 kept as sixteenths and overfill the bar);
+  rehearsal letters 2 (no reader; boxed as other marks); player markings 8 (5 never located, 1 boxed as a fingering, 1
+  seen not read, 1 filed to the staff above); slashes unread at reading 31.
