@@ -66,6 +66,12 @@ F_TOP_SHARE = 0.3
 P_BOTTOM_SHARE = 0.85
 #: two strokes closer than this (staff spaces) are one stroke
 STROKE_GAP_SPACES = 0.35
+#: a column whose one stroke covers this share of the s band is a stroke running past the letter (a barline, a stem): never an s
+FROM_ABOVE_SHARE = 0.6
+#: never an s where one of these letters is boxed in the dynamic (an m: `mf`)
+S_NEVER_LETTERS = ("m",)
+#: a tripled letter is reduced only where the written spelling already holds that letter (Novello p5: a printed pp boxed fffpp)
+DUPLICATE_NEEDS_THE_LETTER = True
 #: the shears tried to stand a slanted stroke upright
 SHEARS = (0.15, 0.25, 0.35, 0.45)
 #: a vertical run passing the word's height by more than this (spaces) is a stem or a barline, never a letter
@@ -243,23 +249,64 @@ def _window(ink: np.ndarray, X0: int, Y0: int, X1: int, Y1: int) -> np.ndarray:
     return out
 
 
+#: the dynamics a read word's own text may hold at one of its ends (`f espr.`, `p dolce`, `cresc. f`): the letters there are the dynamic's
+_DYNAMIC_TOKENS = frozenset({"p", "pp", "ppp", "pppp", "f", "ff", "fff", "ffff", "mp", "mf", "sf", "sfz", "fp", "rf", "rfz", "sfp", "fz"})
+
+
+def _own_letter_boxes(run: Sequence[Dict[str, Any]], word_boxes: Sequence[Sequence[Any]]) -> List[Sequence[float]]:
+    """The dynamic's own letter boxes: every box of the run, except one lying inside a read word at a letter of the word's text that is not
+    a dynamic token holding that box's letter (the l of `legato` boxed as an f or a p is the word's, never the dynamic's). Where the word's
+    text is not known the box stays."""
+    keep = []
+    for x in run:
+        b = x["bbox"]
+        own = True
+        for wb in word_boxes:
+            if len(wb) < 5 or not wb[4] or _overlap_share(b, wb) < WORD_SHARE:
+                continue
+            text = str(wb[4])
+            pc = (wb[2] - wb[0]) / max(1, len(text))
+            i = int(((b[0] + b[2]) / 2 - wb[0]) // max(1e-6, pc))
+            i = min(max(i, 0), len(text) - 1)
+            s0 = text.rfind(" ", 0, i) + 1
+            s1 = text.find(" ", i)
+            token = text[s0:len(text) if s1 < 0 else s1].strip(".,;:!()").lower()
+            if token and (token not in _DYNAMIC_TOKENS or str(x.get("letter") or "") not in token):
+                own = False         # the word's letter: a token that is no dynamic, or a dynamic token without this box's letter
+                break
+        if own:
+            keep.append(b)
+    return keep
+
+
 def _cut_words(B: np.ndarray, X0: int, Y0: int, word_boxes: Sequence[Sequence[float]], keep: Sequence[Sequence[float]]) -> int:
-    """A read word's ink is that word's: every pixel inside a read word's box and outside the dynamic's own letter boxes is cut out.
-    Returns how many pixels were cut. In place."""
-    if not word_boxes:
+    """A read word's ink is that word's and is cut out: every ink body lying mostly inside a read word's box and mostly outside the
+    dynamic's own letter boxes (the l of `legato`, the letters of `dolce`). A body the dynamic's boxes hold (its own letters, whose tails
+    run past their boxes) is kept. Returns how many pixels were cut. In place."""
+    import cv2
+    if not word_boxes or not B.any():
         return 0
-    M = np.zeros(B.shape, bool)
-    for wb in word_boxes:
-        a, b = int(wb[1] - Y0), int(wb[3] - Y0) + 1
-        c, d = int(wb[0] - X0), int(wb[2] - X0) + 1
-        M[max(0, a):max(0, b), max(0, c):max(0, d)] = True
-    for kb in keep:
-        a, b = int(kb[1] - Y0), int(kb[3] - Y0) + 1
-        c, d = int(kb[0] - X0), int(kb[2] - X0) + 1
-        M[max(0, a):max(0, b), max(0, c):max(0, d)] = False
-    n = int((B & M).sum())
+    def mask(boxes):
+        M = np.zeros(B.shape, bool)
+        for wb in boxes:
+            a, b = int(wb[1] - Y0), int(wb[3] - Y0) + 1
+            c, d = int(wb[0] - X0), int(wb[2] - X0) + 1
+            M[max(0, a):max(0, b), max(0, c):max(0, d)] = True
+        return M
+    W, K = mask(word_boxes), mask(keep)
+    if not (B & W).any():
+        return 0
+    n, lab = cv2.connectedComponents(B.astype(np.uint8), connectivity=8)
+    tot = np.bincount(lab.ravel(), minlength=n)
+    inw = np.bincount(lab[W].ravel(), minlength=n)
+    ink_ = np.bincount(lab[K].ravel(), minlength=n)
+    cut = [k for k in range(1, n) if inw[k] >= WORD_SHARE * tot[k] and ink_[k] < WORD_SHARE * tot[k]]
+    if not cut:
+        return 0
+    M = np.isin(lab, cut)
+    n_cut = int(M.sum())
     B[M] = False
-    return n
+    return n_cut
 
 
 def count_strokes(ink: np.ndarray, run: Sequence[Dict[str, Any]], kind: str, lines: Sequence[float], th: float,
@@ -287,13 +334,13 @@ def count_strokes(ink: np.ndarray, run: Sequence[Dict[str, Any]], kind: str, lin
     ly = [y - Y0 for y in lines if Y0 - 2 * th <= y <= Y1 + 2 * th]
     if ly:
         B = lift_lines(B, ly, th)
-    _cut_words(B, X0, Y0, word_boxes, [x["bbox"] for x in run])
+    _cut_words(B, X0, Y0, word_boxes, _own_letter_boxes(run, word_boxes))
     # the word's own ink frame: from the topmost to the lowest row its letters' ink reaches inside the boxes (ink, not box)
     a, z = bt - Y0, bb - Y0
     for x in range(B.shape[1]):
         col = B[:, x]
         for s, e in _runs(col):
-            if s < a - THROUGH_SPACES * sp or e > z + THROUGH_SPACES * sp:
+            if s < a - THROUGH_SPACES * sp or e > z + THROUGH_SPACES * sp:   # never a stroke running past the letter's height
                 col[s:e] = False
     need = STROKE_LONG * h
     ys, xs = np.nonzero(B)
@@ -383,7 +430,7 @@ def s_columns(ink: np.ndarray, run: Sequence[Dict[str, Any]], lines: Sequence[fl
     ly = [y - Y0 for y in lines if Y0 - 2 * th <= y <= Y1 + 2 * th]
     if ly:
         B = lift_lines(B, ly, th)
-    _cut_words(B, WX0, Y0, word_boxes, [x["bbox"] for x in run])
+    _cut_words(B, WX0, Y0, word_boxes, _own_letter_boxes(run, word_boxes))
     off, end = X0 - WX0, X1 - WX0          # the columns asked about, inside the wider window the ink bodies are measured in
     a, z = int(by0 - Y0), int(by1 - Y0)
     # ink another letter box of this dynamic names (an m, a first f) is that letter's, never asked to be an s
@@ -430,7 +477,7 @@ def s_columns(ink: np.ndarray, run: Sequence[Dict[str, Any]], lines: Sequence[fl
                     good.append(r)
             if len(good) < len(inside):
                 inside = []
-        from_above = [r for r in runs if (min(r[1], z) - max(r[0], a)) > 0.6 * (z - a)]
+        from_above = [r for r in runs if (min(r[1], z) - max(r[0], a)) > FROM_ABOVE_SHARE * (z - a)]
         hit = len(inside) >= 3 and not from_above
         hits.append(hit)
         cur = cur + 1 if hit else 0
@@ -463,7 +510,7 @@ def read_dynamic_ink(ink: np.ndarray, run: Sequence[Dict[str, Any]], lines: Sequ
         out["n_" + kind] = None if c is None else c["n"]
         out["count_" + kind] = c
     # the s
-    has_m = "m" in letters
+    has_m = bool(letters & set(S_NEVER_LETTERS))
     out["has_m"] = has_m
     f = _f_of(run)
     in_word = False
@@ -521,7 +568,7 @@ def ink_spelling(written: str, reading: Dict[str, Any], run: Sequence[Dict[str, 
             continue
         nb = sum(1 for x in run if x["letter"] == k)
         had = final.count(k)
-        if had >= 1 and had != 2 and (nb >= 3 or had >= 3):
+        if (had >= 1 or not DUPLICATE_NEEDS_THE_LETTER) and had != 2 and (nb >= 3 or had >= 3):
             final = final.replace(k * had, k * 2, 1)
             moved.append("duplicate_%s" % k)
         elif had == 1 and nb >= 2:
@@ -572,9 +619,8 @@ def file_page(log: Any, page: int, gray: Optional[np.ndarray]) -> Dict[str, int]
     the staff lines, the read words) and the page's grey raster. Decides nothing. Returns a small census. Used by GATHER and by a replay
     on a saved record (the same function, the same inputs)."""
     from . import record as R
-    from .record import Q
-    from .readers import READERS
-    from .frames import FRAME_PAGE
+    from .record import ABSTAIN, Q, READERS
+    FRAME_PAGE = "page"
     census = {"runs": 0, "read": 0, "silent": 0}
     psub = R.page(int(page))
     rows = [r for r in log.rows(Q.DYNAMIC_LETTER, psub, scope=R.Scope.SELF_AND_DESCENDANTS)
@@ -584,7 +630,7 @@ def file_page(log: Any, page: int, gray: Optional[np.ndarray]) -> Dict[str, int]
     if gray is None:
         for c in sorted({r.subject.at(R.Kind.CELL).to_key() for r in rows}):
             log.abstain(R.Subject.from_key(c), Q.DYNAMIC_LETTERS_INK, reader=READERS.DYNAMIC_LETTERS_INK, frame=FRAME_PAGE,
-                        reason="reader_unavailable", note="no page raster")
+                        reason=ABSTAIN.READER_UNAVAILABLE, note="no page raster")
         return census
     ink = gray < INK_BELOW
     lines_by_staff: Dict[str, List[float]] = {}
@@ -595,7 +641,7 @@ def file_page(log: Any, page: int, gray: Optional[np.ndarray]) -> Dict[str, int]
     for w in log.rows(Q.DIRECTION_WORD, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
         d = w.detail or {}
         if d.get("bbox_page_px") and d.get("category") != "dynamic":
-            word_boxes.append([float(v) for v in d["bbox_page_px"]])
+            word_boxes.append([float(v) for v in d["bbox_page_px"]] + [str(w.value or "")])
     letters = []
     for r in rows:
         d = r.detail or {}
@@ -628,7 +674,7 @@ def file_page(log: Any, page: int, gray: Optional[np.ndarray]) -> Dict[str, int]
             if any(x["unread"] for x in run):
                 census["silent"] += 1
                 log.abstain(sub, Q.DYNAMIC_LETTERS_INK, reader=READERS.DYNAMIC_LETTERS_INK, frame=FRAME_PAGE,
-                            reason="unread_letter", letters=keys)
+                            reason=ABSTAIN.NO_READING, why="unread_letter", letters=keys)
                 continue
             b = [min(x["bbox"][0] for x in run), min(x["bbox"][1] for x in run),
                  max(x["bbox"][2] for x in run), max(x["bbox"][3] for x in run)]
@@ -638,8 +684,12 @@ def file_page(log: Any, page: int, gray: Optional[np.ndarray]) -> Dict[str, int]
             reading = read_dynamic_ink(ink, run, lines, th, refs, word_boxes)
             value = {"f": reading.get("n_f"), "p": reading.get("n_p"), "s": reading.get("s_seen")}
             census["read"] += 1
+            near_words = [w for w in word_boxes if w[0] < b[2] + 6 * sp and w[2] > b[0] - 6 * sp and w[1] < b[3] + 4 * sp
+                          and w[3] > b[1] - 4 * sp]
             log.observe(sub, Q.DYNAMIC_LETTERS_INK, value, reader=READERS.DYNAMIC_LETTERS_INK, frame=FRAME_PAGE,
                         letters=keys, bbox_page_px=b, line_thickness_px=th,
+                        letter_boxes=[{"key": x["key"], "letter": x["letter"], "bbox": [round(v, 2) for v in x["bbox"]]} for x in run],
+                        word_boxes_near=[[round(v, 2) for v in w[:4]] + list(w[4:]) for w in near_words],
                         clear_letters={k: round(v["height_px"], 2) for k, v in refs.items()},
                         reading={k: v for k, v in reading.items() if k not in ("boxes",)},
                         boxes=reading.get("boxes"))
@@ -681,3 +731,28 @@ def reading_for_word(ink_rows: Sequence[Any], word_letter_keys: Sequence[str], o
         if want <= have and not (have & other):
             return r
     return None
+
+
+def ink_guess_for_word(ink_rows: Sequence[Any], word: Dict[str, Any], key_of: Dict[str, str], other_keys: Sequence[str]
+                       ) -> Optional[Dict[str, Any]]:
+    """ADJUDICATE's connection for ONE word of `adjudicate_dynamic`: the ink's spelling where it differs from the boxes' one, as a guess
+    carrying both candidates; None where they agree, the ink is silent, or no run of letters is this word's. `key_of` maps a letter row id
+    to its glyph key; `other_keys` = the glyph keys of the bar's other words. Pure over the rows."""
+    keys = [key_of[i] for i in (word.get("letters") or ()) if i in key_of]
+    r = reading_for_word(ink_rows, keys, other_keys)
+    if r is None:
+        return None
+    d = r.detail or {}
+    reading = dict(d.get("reading") or {})
+    run = [{"letter": x["letter"], "bbox": x["bbox"]} for x in (d.get("letter_boxes") or ())]
+    written = str(word.get("text") or "") if word.get("spelled") else ""
+    final, moved = ink_spelling(written, reading, run, d.get("word_boxes_near") or ())
+    if not moved or final == written:
+        return None
+    return {"stage": "ADJUDICATE", "rule": GUESS_RULE, "chosen": {"value": final},
+            "candidates": [{"value": final, "support": None, "from": "ink"},
+                           {"value": written or None, "support": None, "from": "boxes"}],
+            "moved_by": moved, "reading_row": getattr(r, "id", None),
+            "ink": {k: reading.get(k) for k in ("n_f", "n_p", "s_strict", "s_loose", "s_margin", "s_nevers", "count_f", "count_p", "silent")},
+            "evidence": "the dynamic's own ink: f and p strokes counted, an s read by its shape; the letter boxes only say where it is",
+            "why_guessed": "the cuts were set on two plates and one check page: narrowed until another publisher confirms"}
