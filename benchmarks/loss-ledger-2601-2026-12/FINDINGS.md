@@ -5617,3 +5617,31 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - ALSO FOUND TONIGHT, test upkeep: `tools/omr/tests/test_staged_capture.py` (slow tier, 61 tests) fails 7 on main
   79b5a443a on stale expectations (e.g. GLYPH_BOX readers expected as two names where five are registered) -- run by
   the manager; not caused by any lane out tonight; for the next upkeep pass.
+
+## 2.652 final: a flat under another sign in a chord is read from its own upright -- SENT to the second combined landing run (2026-12-24 23:36; Opus; lane head d490a75c6; STAGED GATHER sign reader, `accidental_family.read_from_its_own_upright` called in `family_row`; switch `OMR_STACKED_FLAT_READ_FROM_ITS_OWN_UPRIGHT`, built OFF; the manager compared the saved Brahms files himself: unset MusicXML byte-identical to main's; ON differs only by six notes losing their blue guessed-flat mark; `bar_truth` pp 1 and 4 show every kind 0 moved and no row whose flag changed is a wrong note; judged totals identical in both arms, 77 / 9)
+- CAUSE (the lane's): in a chord with a sign on each of two notes printed one above the other, the lower flat's box
+  takes in the foot of the upper sign's upright -- 13 to 43 per cent of that upright's ink, above the 15 per cent bar
+  for growing a mark -- so the reader makes that upright part of the lower flat, sees two uprights with the right one
+  far higher, answers unclear, and a right flat is written blue. Found tonight as well: the sign's place was measured
+  on that stretched box, 0.6 to 1.1 of a line-or-space too high. PROCESS LESSON: Probe CK found it by saved features
+  and by eye; only the real reader on rebuilt cells showed the hidden place error and that a whole-sign stroke hands
+  its share to every one of its parts. Reproduce through the real functions before choosing where a fix goes.
+- TWO FORMS DRY-RUN THROUGH THE REAL READER on every boxed sign of five saved records. The BOX form (a stroke mostly
+  inside another sign's box is that sign's) caught 4 of the 8 and changed 6, 9 and 15 other signs on the three Litolff
+  records and 4 on Brahms (a double sharp turned unread): rejected. The INK form, built: on a box labelled a flat whose
+  reading is "right upright much higher", an upright that starts higher than the flat's own and whose foot stops above
+  the middle of the flat's own bowl belongs to the sign above; it is set aside with every stroke above the bowl; what
+  is left must read a flat at a flat's size or the sign stays unclear and blue. No new number.
+- WHAT CHANGED: Brahms pp 1, 4 -- six notes blue -> plain, each with its flat right (Flute 61, 62; Oboe 62; Clarinet
+  61; Violin 61, 62); blue marks 245 -> 239; red bars 14 and notes not written 1,001 unchanged. Viola 13's flat now
+  reads but its note stays blue for another cause. Litolff: 0 readings change in the dry run -- NO Litolff file was
+  exported. Novello: 2 readings change, both flats by the lane's look (`l2652/nov_changed.png`), no file exported.
+- INK OR BOX: the kind and "is a sign above" are ink; the detector's label only confirms the box is a flat; the sign's
+  place is now the kept ink's extent, not the grown box.
+- TESTS: 38 of its own from real strokes (8 stacked flats, 6 controls; each guard removed fails a real control); the 13
+  sign-reader test files plus registry and flag checks with the switch ON: 259 passed, 1 failed (its flag row's form),
+  fixed, 17 passed. WHOLE FAST TIER NOT RUN (Sean "Yes": the combined landing run).
+- LEFTOVERS BY CAUSE: Viola 13's note blue for an untraced cause; the page-level claim (`not_a_note_first`) reads boxed
+  signs with its own copy of the reader and still refuses these flats' ink -- which ink is claimed, not the written
+  file; the whole Brahms movement (about 20 expected) not counted.
+- NOT VERIFIED: the proof is a replay of saved records, not a gather; no Litolff or Novello written file.
