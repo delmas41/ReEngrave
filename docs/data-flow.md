@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 164 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 408 flag predicates; 33 record calls this map cannot resolve.
+Today: 164 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 410 flag predicates; 33 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -343,7 +343,7 @@ The letters p, f, sf ... under a staff.
 - **read by ADJUDICATE** (6): `adjudicators/family_precision.py:adjudicate_rest_is_not_a_rest`, `adjudicators/notehead_precision.py:adjudicate_notehead_is_not_a_notehead`, `adjudicators/stroke_owner.py:_letter_vetoes`, `adjudicators/text.py:_ink_is_the_words`, `adjudicators/text.py:unread_text_lines`, `adjudicators/unread_mark.py:_text_and_dynamic_boxes`
 - **read by EVALUATE** (2): `consequences.py:_pair_also_reads`, `consequences.py:pair_word_and_dynamic`
 - **read by INFER** (1): `inferences.py:collapse_dynamic_by_ink`
-- **read by EXPORT** (3): `export.py:_dynamics_written_at_their_notes`, `export.py:_place_directions`, `export.py:_relocate_dynamics_to_their_notes`
+- **read by EXPORT** (4): `export.py:_dynamics_written_at_their_notes`, `export.py:_place_directions`, `export.py:_relocate_dynamics_to_their_notes`, `export.py:_word_dynamics_in_their_own_bar`
 - **written** (declared): `<dynamics>` in its bar.
 - **flags on its readers' paths** (as the code resolves them today): `positions.positions_enabled()=OFF`
 - **open gaps** (1):
@@ -973,7 +973,7 @@ Which edition and movement this is; scanned or engraved.
 ### `dynamic_anchor` (Q.DYNAMIC_ANCHOR) -- LIVE
 
 - `dynamic_anchor` decided by: ADJUDICATE `adjudicators/text.py:adjudicate_dynamic_anchor`
-- `dynamic_anchor` read by EXPORT: `export.py:_dynamics_written_at_their_notes`, `export.py:_relocate_dynamics_to_their_notes`
+- `dynamic_anchor` read by EXPORT: `export.py:_dynamics_written_at_their_notes`, `export.py:_relocate_dynamics_to_their_notes`, `export.py:_word_dynamics_in_their_own_bar`
 - `dynamic_anchor` belongs to: `--mark dynamic`
 
 ### `dynamic_band_position` (Q.DYNAMIC_BAND_POSITION) -- ONLY-BEHIND-AN-OFF-FLAG
