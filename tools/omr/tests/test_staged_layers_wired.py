@@ -399,3 +399,16 @@ def test_a_payload_written_as_a_dynamic_is_named_and_never_counted_as_the_word()
     assert F.problems == {"the_file_holds_an_internal_payload_as_the_text_of_a_dynamic": 1}
     assert not L._word_in_bar("pp", F.bars["4/0/8/0"]["says"]) and L._word_in_bar("sf", F.bars["4/0/8/0"]["says"])
     assert L._word_in_bar("p", ["words p cresc."]) and L._word_in_bar("dyn.", ["words dyn."]) and not L._word_in_bar("f", ["words fine"])
+
+
+def test_the_key_a_half_written_curve_is_filed_under_never_stops_a_read():
+    """Every shape `_pair_arcs` hands over (export.py: a slur box, a row of the page pass, a tie pair, a curve read between two heads whose
+    key carries two object addresses). The last one stopped the full-size Litolff read of pp 5, 7 before this fix: a filing line raised."""
+    from tools.omr.staged import export as X
+    assert X._arc_filing_key(("slur", "glyph/5/0/3/2/7")) == "glyph/5/0/3/2/7"
+    assert X._arc_filing_key(("run", 41)) == X._arc_filing_key(("run", "41")) == "page_arc/41"
+    assert X._arc_filing_key(("tie", ("glyph/5/0/3/2/7", "glyph/5/0/3/3/1"))) == "tie_pair/glyph/5/0/3/2/7|glyph/5/0/3/3/1"
+    a = X._arc_filing_key(("run", ("step_head_arc", "tie", 4410001, 4410002)))
+    assert a == X._arc_filing_key(("run", ("step_head_arc", "tie", 9, 8))) == "arc_with_no_row/step_head_arc/tie"      # no object address is ever filed
+    for odd in (None, "x", ("tie",), ("tie", None), ("run", None), ("what", 1, 2), 7):
+        assert isinstance(X._arc_filing_key(odd), str)

@@ -5437,6 +5437,29 @@ def _unwritten_end_read(rec: Optional[Record], glyph: str) -> bool:
     return not _tie_end_unsure(rec, glyph, glyph)
 
 
+def _arc_filing_key(k: Any) -> str:
+    """ROADMAP 2.656 r2 (filing only): the key a half-written curve is filed under -- a slur box's own key, `page_arc/<row>` for a curve the page
+    pass traced, `tie_pair/<end>|<end>` for a tie pair of the record. A key of any other shape is filed under its own words: NEVER raises (a
+    filing line must not be able to stop a read: the Litolff f0259 read stopped here on 2026-12-25, on a curve read between two heads whose key
+    is not a row number)."""
+    try:
+        if isinstance(k, (list, tuple)) and len(k) == 2:
+            if k[0] == "slur":
+                return str(k[1])
+            if k[0] == "run":
+                if isinstance(k[1], (str, int)):
+                    return "page_arc/%s" % (k[1],)
+                # a curve the exporter read between two written heads itself (`("step_head_arc", kind, ...)`): no row of the page pass names
+                # it. Named by its words only -- the rest of that key is the address of an object in memory, never the same twice
+                return "arc_with_no_row/" + "/".join(x for x in k[1] if isinstance(x, str))
+            if k[0] == "tie":
+                ends = k[1] if isinstance(k[1], (list, tuple)) else (k[1],)
+                return "tie_pair/" + "|".join(str(e) for e in ends)
+    except Exception:      # noqa: BLE001 -- the key is only a name in the filing
+        pass
+    return str(k)
+
+
 def _mark_half_written_arcs(halves: Sequence[Dict[str, Any]], unwritten: set, rec: Optional[Record], counters: Dict[str, int]) -> None:
     """ROADMAP 2.343 (STAGED EXPORT; no flag: it only adds a red mark where the file was silent -- CLAUDE.md section 4, "nothing uncertain is
     ever written unmarked"; rule 8).
@@ -5475,9 +5498,7 @@ def _mark_half_written_arcs(halves: Sequence[Dict[str, Any]], unwritten: set, re
         det.setdefault("unread_arc_words", []).append(word)
         counters[tag + "_marked"] = counters.get(tag + "_marked", 0) + 1
         if _FILED is not None:      # ROADMAP 2.656 r2: the arc is not written; these red words stand on the note that is
-            _hk = h["key"]
-            _file(_hk[1] if _hk[0] == "slur" else "page_arc/%s" % _hk[1] if _hk[0] == "run" else "tie_pair/%s|%s" % tuple(_hk[1]) if _hk[0] == "tie" else str(_hk),
-                  _ME.SPOT, word, "_mark_half_written_arcs", to=det.get("glyph"))
+            _file(_arc_filing_key(h.get("key")), _ME.SPOT, word, "_mark_half_written_arcs", to=det.get("glyph"))
     for k in unwritten:
         if k not in seen_keys and k[0] in ("tie", "slur"):
             counters[k[0] + "_both_ends_unwritten"] = counters.get(k[0] + "_both_ends_unwritten", 0) + 1
