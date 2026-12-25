@@ -1,0 +1,130 @@
+DECISIONS.md	2026-12-24	910880	LOG	Append-only dated line per decision; Sean rulings outrank other docs		yes	7	KEEP-CURRENT
+NEXT-2026-09-21-keysig-reading-lever.md	2026-09-21	7825	HANDOFF	Brief to measure key-signature reading lever; executed, answer no	yes: "DONE, 2026-09-21 -- AND DO NOT RE-RUN IT"	no	2	HISTORY
+NEXT-2026-09-22-identity-conditions-the-key-signature.md	2026-09-22	11648	HANDOFF	Brief to gather printing identity so key signature reads it; built	yes: "DONE 2026-09-22 (evening) -- AND TWO OF THIS BRIEF'S CLAIMS ARE REFUTED"	no	3	HISTORY
+NEXT-2026-09-22-instrument-identification.md	2026-09-22	11386	HANDOFF	Brief to give instrument identification more channels; wired	yes: "ACTED ON 2026-09-22 -- READ THE RESULT BEFORE RE-RUNNING ANY OF THIS"	no	1	HISTORY
+RESUME-HERE-2026-09-18.md	2026-09-20	18012	HANDOFF	State at end of 2026-09-18; integration branch PR 57	no	no	0	HISTORY
+RESUME-HERE-2026-09-20.md	2026-09-20	10417	HANDOFF	State at end of 2026-09-20; pair-rule gate landed	no (says "main is stale by three days")	no	2	HISTORY
+RESUME-HERE-2026-09-21.md	2026-09-21	13536	HANDOFF	State at end of 2026-09-21 on part-instrument-check branch	no (says "main is stale by four days")	no	2	HISTORY
+adjudicate-sequence-2026-10-07.md	2026-10-16	14887	SPEC-current	Order of ADJUDICATE decisions and which orderings are real, read from tree	partly: "a reading of the tree on that date"	yes (pattern docs/<stage>-sequence-*.md)	5	KEEP-CURRENT
+architecture-decision-map.md	2026-09-06	156083	SURVEY/ASSESSMENT	Sept 2026 map of what every recognition decision knows and may use	no	no	6	HISTORY
+architecture-design-2026-09-07.md	2026-09-07	64091	PLAN	Architecture specified to be built, commissioned 2026-09-07	no	no	1	HISTORY
+ask-first-conventions.md	2026-09-18	12000	SPEC-current	Sean standing instruction: before code, ask how a human reads it, which convention	no	no	8	KEEP-CURRENT
+audit-2026-10-07-code-cleaning.md	2026-10-07	20314	SURVEY/ASSESSMENT	Read-only code audit of staged, legacy, backend, tests; security items	no	no	2	HISTORY
+away-memo-2026-09-04.md	2026-09-04	12118	LOG	Away memo of reconciliation, PR 15, closed 2026-09-05	yes: "CLOSED 2026-09-05: everything landed (PR #15)"	no	0	HISTORY
+backlog-2026-09-07-open-items.md	2026-09-07	28752	LOG	Open-items list after the 09-06/07 identity session	no	no	1	HISTORY
+branch-assessments-2026-09-02.md	2026-09-01	20395	SURVEY/ASSESSMENT	Read-only assessment of three unmerged branches, 2026-09-02	no	no	2	HISTORY
+breakthrough-2026-09-18-the-unit-of-enquiry.md	2026-09-22	16919	SURVEY/ASSESSMENT	Hypothesis: the unit of enquiry is the detector guess, not page ink	partly: "It is a HYPOTHESIS with a falsification test"	no	4	HISTORY
+chronicle-2026-09.md	2026-09-22	874537	HISTORY	Old CLAUDE.md text May-Sept 2026 (11k lines); title still reads "CLAUDE.md"	no (heading is "ReEngrave -- CLAUDE.md"; CLAUDE.md says search it, never brief from it)	yes	2	HISTORY
+claude-md-migration-2026-10-13.md	2026-10-13	11716	HISTORY	Map of where each section of the old 6,000-word CLAUDE.md moved	no	yes	7	HISTORY (one-time map, true 2026-10-13; CLAUDE.md, running, measuring point at it)
+cloud-session-capabilities-2026-09-09.md	2026-09-16	8074	SURVEY/ASSESSMENT	What a cloud session can and cannot measure (no weights, no library)	no	no	3	KEEP-CURRENT? UNSURE: running.md has a Cloud sessions section; check overlap
+data-flow.md	2026-12-24	224174	GENERATED	Generated map: where every mark is read and goes, by mark and fact	no (says "GENERATED ... Do not edit by hand")	yes	2	KEEP-CURRENT
+data-sources.md	2026-12-20	3825	SPEC-current	Library, rosters, dossiers, fact sheet, conventions registry	no	yes	3	KEEP-CURRENT
+detector.md	2026-12-16	4425	SPEC-current	Detector, labels, weights facts and fine-tuning rules	no	yes	3	KEEP-CURRENT
+diagnosis-2026-09-18-who-actually-decided-it.md	2026-09-18	10075	SURVEY/ASSESSMENT	Diagnosis: cannot tell "could not read" from "a stage broke it"	no	no	5	HISTORY
+discussion-detector-right-output-wrong-2026-09-04.md	2026-09-05	12558	SURVEY/ASSESSMENT	Taxonomy of where the detector was right and output wrong	no	no	1	HISTORY
+dossier-verification-plan.md	2026-07-11	16450	PLAN	Design brief for dossier-guided verification, not yet implemented (July 2026)	partly: "Status: design brief for the next session. Not yet implemented." (dossier layer since shipped, see data-sources.md)	no	3	HISTORY
+engraving-conventions.md	2026-10-14	332150	SPEC-current	Merged registry of engraving conventions from repo and literature (332 KB)	no	no	5	KEEP-CURRENT
+evaluate-sequence-2026-10-07.md	2026-10-07	10548	SPEC-current	Order of EVALUATE rules and which orderings are real, read from tree	partly: "a reading of the tree on that date"	yes (pattern docs/<stage>-sequence-*.md)	3	KEEP-CURRENT
+exploration-what-is-on-the-page-2026-09-09.md	2026-09-09	15043	SURVEY/ASSESSMENT	Exploration of present, left-out and implied marks; top item now built	yes: "STATUS, 2026-09-09: THE ITEM THIS DOC RANKS FIRST ... IS NOW BUILT AND MEASURED"	no	2	HISTORY
+export-sequence-2026-10-07.md	2026-10-07	12733	SPEC-current	Order inside EXPORT and which orderings are real, read from tree	partly: "a reading of the tree on that date"	yes (pattern docs/<stage>-sequence-*.md)	1	KEEP-CURRENT
+flags-2026-09.md	2026-12-24	424513	GENERATED	Triage and verdict on every OMR_* flag (header says 60; now 477 named)	no (header still says "60 flags ... on 2026-09-22")	yes	6	KEEP-CURRENT (header paragraph stale; kept in step by test_flag_triage)
+followup-prompts-deterministic-and-training.md	2026-07-11	15412	HANDOFF	Two paste-ready follow-up prompts, July 2026	no	no	2	HISTORY
+gather-sequence-2026-10-06.md	2026-10-06	13116	SPEC-current	Order inside GATHER and which orderings are real, read from tree	partly: "a reading of the tree on that date"	yes (pattern docs/<stage>-sequence-*.md)	5	KEEP-CURRENT (GATHER has changed a lot since 10-06; re-derive per its own text)
+handoff-2026-09-03-prefill-measured.md	2026-09-03	10969	HANDOFF	Pre-fill measured against human labels	no	no	1	HISTORY
+handoff-2026-09-03-prefill-session.md	2026-09-03	7058	HANDOFF	End of pre-fill session, branch and PR 5 state	no	no	2	HISTORY
+handoff-2026-09-04-round5-class-collapse.md	2026-09-04	6552	HANDOFF	Round 5: fine-tune deletes classes, head surgery	no	no	0	HISTORY
+handoff-2026-09-04-scan-weights-round4.md	2026-09-04	9698	HANDOFF	Scanned-weights round 4, three hypotheses died	no	no	0	HISTORY
+handoff-2026-09-06-dashboard-session-continuation.md	2026-09-06	22585	HANDOFF	Continuing the archived Project progress dashboard session	no	no	0	HISTORY
+handoff-2026-09-07-overnight-pipeline-audit.md	2026-09-07	18652	HANDOFF	Overnight pipeline audit, nine agents, five merges	no	no	0	HISTORY
+handoff-2026-09-08-big-picture.md	2026-09-08	13370	HANDOFF	Ranked list retired after Sean redirected to staged pipeline	yes: "SUPERSEDED -- read handoff-2026-09-09-staged-accounting.md first"	no	2	HISTORY
+handoff-2026-09-08-evening-to-local-session.md	2026-09-08	10785	HANDOFF	Cloud session to local session, ornaments export gap	no	no	2	HISTORY
+handoff-2026-09-08-late-step4-and-step3-done.md	2026-09-08	8431	HANDOFF	Step 4 separated, Step 3 mechanism found	no	no	2	HISTORY
+handoff-2026-09-08-next-steps.md	2026-09-07	11733	HANDOFF	Where work stands 2026-09-08 and the five Steps	no	no	4	HISTORY
+handoff-2026-09-08-night-step4-then-step3.md	2026-09-08	7576	HANDOFF	Step 2 closed, Step 4 promoted ahead of Step 3	no	no	2	HISTORY
+handoff-2026-09-09-bars-name-a-length.md	2026-09-09	14399	HANDOFF	Bars can name a length, only ink a meter	yes: "SUPERSEDED AS THE ENTRY POINT"	no	4	HISTORY
+handoff-2026-09-09-gather-and-the-record-that-answers.md	2026-09-08	11387	HANDOFF	Staged pipeline exports, gathers and answers which decision	no (top says "READ THIS FIRST" though a later handoff replaced it)	no	2	HISTORY
+handoff-2026-09-09-meter-as-a-range-fact.md	2026-09-09	11332	HANDOFF	Meter became a fact about bars	no (top says "READ THIS FIRST")	no	3	HISTORY
+handoff-2026-09-09-staged-accounting.md	2026-09-08	13429	HANDOFF	Staged pipeline and why grading stops being the goal	yes: "STATUS, 2026-09-09: THE THREE RANKED TASKS OF 4 ARE DONE"	no	3	HISTORY
+handoff-2026-09-09-the-boundary-measured.md	2026-09-09	18240	HANDOFF	Boundary case measured, C was detected and dropped	no (top says "READ THIS FIRST")	no	4	HISTORY
+handoff-2026-09-10-arcs-reach-the-file.md	2026-09-10	13508	HANDOFF	Arcs reach the file, dotted rest is dotted	no	no	1	HISTORY
+handoff-2026-09-10-the-duration-reader.md	2026-09-10	18362	HANDOFF	Duration reader two faults fixed, second publisher cost	no (top says "READ THIS FIRST")	no	2	HISTORY
+handoff-2026-09-10-the-meter-arc-closed.md	2026-09-10	14597	HANDOFF	Meter arc closed, what shipped and is refused	no (top says "READ THIS FIRST")	no	2	HISTORY
+handoff-2026-09-10-the-target-changed.md	2026-09-10	7773	HANDOFF	Target changed, order of work follows plan 09-10	yes: "their RANKINGS are superseded"	no	1	HISTORY
+handoff-2026-09-10-three-families-wired.md	2026-09-10	14280	HANDOFF	Three families wired, a control caught a bug	yes: "their rankings remain superseded"	no	4	HISTORY
+handoff-2026-09-11-phase-2-opened.md	2026-09-11	15994	HANDOFF	Phase 2 opened, written at weekly-cap hard stop	no	no	3	HISTORY
+handoff-2026-09-11-the-cleanup-count-is-yours-to-take.md	2026-09-11	6928	HANDOFF	Cleanup count instrument built, count left to Sean	no	no	1	HISTORY
+handoff-2026-09-15-six-jobs-in-parallel.md	2026-09-15	23480	HANDOFF	Six parallel jobs, five landed, tree vs reports	no	no	2	HISTORY
+handoff-2026-09-16-abstains-and-misreads-was-already-there.md	2026-09-16	3611	HANDOFF	Short pointer: meter abstain/misread corpus already existed	no	no	2	HISTORY
+handoff-2026-09-16-the-fourth-stage-and-the-second-publisher.md	2026-09-16	22940	HANDOFF	Fourth stage exists, second publisher arrived	no	no	2	HISTORY
+handoff-2026-09-17-brakes-and-the-unnamed-staves.md	2026-09-17	13257	HANDOFF	Brakes, unnamed staves, six branches landed	no ("START HERE")	no	0	HISTORY
+handoff-2026-09-17-infer-rule-two.md	2026-09-18	11973	HANDOFF	INFER gets a second rule; stage self-check circular	no	no	2	HISTORY
+handoff-2026-09-17-regather-with-identity.md	2026-09-17	3729	HANDOFF	Re-run gather with identity flag on	no	no	0	HISTORY
+handoff-2026-09-17-the-ink-is-fused.md	2026-09-17	12919	HANDOFF	Stems are not a filter problem, the ink is fused	no ("START HERE")	no	2	HISTORY
+handoff-2026-09-17-two-brakes-and-a-ruler.md	2026-09-17	15413	HANDOFF	Two brakes released, a convention that was a ruler	no ("START HERE")	no	1	HISTORY
+handoff-2026-09-18-three-lanes-and-the-print.md	2026-09-18	15604	HANDOFF	Print arrived and settled a shipped default	no ("START HERE")	no	2	HISTORY
+handoff-2026-09-21-connecting-the-sweep.md	2026-09-21	13139	HANDOFF	Two bodies of work diverged, three of four lanes landed	no ("START HERE")	no	3	HISTORY
+handoff-2026-09-21-the-fact-sheet.md	2026-09-21	19986	HANDOFF	The fact sheet and a correction Sean made	no	no	2	HISTORY
+handoff-2026-09-22-four-lanes-and-three-refutations.md	2026-09-22	16472	HANDOFF	Four lanes, three refutations, one decision waiting	no ("Nothing in it is superseded")	no	2	HISTORY
+handoff-2026-09-22-identity-and-the-key-signature.md	2026-09-22	17793	HANDOFF	Printing gathered, key signature reads it	no	no	2	HISTORY
+handoff-probability-gates-2026-09-05.md	2026-09-05	15829	HANDOFF	Gates to calibrated probabilities, session-to-session channel	no	no	4	HISTORY
+handoff-recognition-2026-08-28.md	2026-08-28	7184	HANDOFF	Recognition work 2026-08-28, branch state	no	no	0	HISTORY
+ideal-reader-2026-09-07.md	2026-09-07	40076	PLAN	What correctly reading a page requires, commissioned 2026-09-07	no	no	2	HISTORY
+infer-sequence-2026-10-07.md	2026-10-07	8285	SPEC-current	Order of INFER rules and which orderings are real, read from tree	partly: "a reading of the tree on that date"	yes (pattern docs/<stage>-sequence-*.md)	2	KEEP-CURRENT
+ink-rules.md	2026-12-24	105159	GENERATED	Generated: every old rule by kind, fires and fate	no (says "Generated by ... Do not edit by hand")	yes	3	KEEP-CURRENT
+internal-consistency-checks.md	2026-08-28	13517	SPEC-current	Legacy internal-consistency checks of transcribe JSON, lessons learned (Aug 2026)	no	no	2	HISTORY? UNSURE: legacy transcribe path only
+maestro-integration-plan.md	2026-05-24	31208	PLAN	Maestro Analyzer integration plan, scoped 2026-05-24, not started	partly: "Status: scoped 2026-05-24. Not started."	no	1	HISTORY? UNSURE: backend has theory_layer.py and maestro_bridge.py, so it was started
+map-flags-gates-and-guards-2026-09-16.md	2026-09-17	60037	GENERATED	Generated 09-17 map of flags, gates and guards	partly: "Generated 2026-09-17 at commit 29fa5ca4 ... Re-run that script"	no	0	HISTORY (replaced by flags-2026-09.md)
+measuring.md	2026-12-18	24937	SPEC-current	Acceptance set, three measures, A/B rules, test tiers, flags	no	yes	11	KEEP-CURRENT
+next-dynamics-desktop-handoff-2026-09-09.md	2026-09-09	6738	HANDOFF	Re-price OMR_CV_HAIRPINS then close dynamics gap	no	no	0	HISTORY
+next-join-pinning-2026-08-30.md	2026-08-30	5305	HANDOFF	Prompt to pin labelled slots in part-to-staff join	no	no	0	HISTORY
+next-steps-omr-2026-08-28.md	2026-08-30	15859	HANDOFF	OMR next steps 08-28, four ranked threads	partly: "four ranked threads are now all closed" (stated by its successor)	no	1	HISTORY
+next-steps-omr-2026-08-29.md	2026-08-29	9056	HANDOFF	Supersedes 08-28 next steps; four threads closed	yes: "Supersedes next-steps-omr-2026-08-28.md"	no	1	HISTORY
+next-steps-omr-2026-09-01.md	2026-09-02	29777	HANDOFF	Where OMR work stands 2026-09-01, outside-standard accuracy	no	no	3	HISTORY
+next-steps-omr-2026-09-02.md	2026-09-02	6276	HANDOFF	Where OMR work stands 2026-09-02, generalization measured	no (says "Successor to ...09-01")	no	2	HISTORY
+next-steps-omr-2026-09-03.md	2026-09-03	4550	HANDOFF	Where OMR work stands 2026-09-03, label-gate-ship loop closed	no	no	0	HISTORY
+overnight-2026-09-01-plan.md	2026-09-01	8525	PLAN	Plan for unattended overnight session 09-01	no	no	1	HISTORY
+overnight-2026-09-01-summary.md	2026-09-02	16748	LOG	What the 09-01 overnight session did, seven workstreams	no	no	2	HISTORY
+overnight-2026-09-10-manager-log.md	2026-09-11	61249	LOG	Manager-session log, one agent at a time, 09-10 into 09-11	no	no	1	HISTORY
+override-map-2026-10-17.md	2026-10-17	25944	SURVEY/ASSESSMENT	Who may override whom in STAGED, read from main 2320c2ea	no	no	1	HISTORY? UNSURE: dated tree reading; data-flow.md is the generated successor
+page-facts.md	2026-12-24	91754	SPEC-current	Load-bearing engraving and plate facts with Sean quotes and dates	no	yes	5	KEEP-CURRENT
+pipeline-gather-then-adjudicate-2026-09-07.md	2026-09-07	35764	PLAN	Gather-then-adjudicate: ordering constraints real for acquisition, not use	no	no	2	HISTORY
+plan-2026-09-10-wire-first-then-reconcile.md	2026-09-10	21937	PLAN	Plan: wire everything first, then cleanup count, then reconcile	no	no	7	HISTORY
+plan-2026-09-18-what-distinguishes-each-mark.md	2026-09-18	15514	PLAN	Forward plan: per family, what fact distinguishes it and at which stage	no	no	2	HISTORY
+plan-2026-09-22-from-here-to-a-finished-score.md	2026-09-22	32743	PLAN	Assessment and process from here to finished score; roadmap rationale	no	yes	1	KEEP-CURRENT (CLAUDE.md and ROADMAP point at it)
+plan-2026-10-08-hand-labeled-truth.md	2026-10-08	24257	PLAN	Plan to test only against hand-labeled pages, accepted by Sean 10-08	partly: "Status: ACCEPTED by Sean 2026-10-08"	no	2	KEEP-CURRENT
+plan-2026-10-12-inference-principles.md	2026-10-13	19009	PLAN	Inference principles; section 1 adopted into CLAUDE.md section 4	yes: "principles 1 ADOPTED into CLAUDE.md 4 ... Superseded in part by Sean's DECISIONS of 2026-10-12/13"	yes	0	KEEP-CURRENT (CLAUDE.md points at it)
+plan-2026-10-20-claimed-area.md	2026-10-20	24858	PLAN	Claimed-area plan (ROADMAP 2.178), design only	no	no	2	HISTORY
+plan-2026-10-22-shared-ink-map.md	2026-10-22	25872	PLAN	One shared ink map plan (ROADMAP 2.194)	no	no	4	HISTORY
+plan-2026-10-28-ink-map-step6-fill.md	2026-10-28	15745	PLAN	Ink map step 6 fill from head own strokes (2.220)	no	no	2	HISTORY
+plan-2026-10-28-page-claim-order.md	2026-10-29	28286	PLAN	Page-wide claim order (2.221); CLAUDE.md claim order cites it	no	yes	2	KEEP-CURRENT (CLAUDE.md points at it)
+plan-2026-10-30-later-stages-catch-up.md	2026-10-30	8346	PLAN	Review: let later stages catch up with new GATHER	no	no	1	HISTORY
+plan-2026-11-03-page-ledger.md	2026-11-03	7599	PLAN	The page is the ledger (2.260 step 2), design only	no	no	1	HISTORY
+plan-2026-11-04-page-beams-m4.md	2026-11-04	15967	PLAN	One beam reader on the page map (2.260c), design only	no	no	1	HISTORY
+plan-2026-11-04-page-claims.md	2026-11-04	8021	PLAN	Page-wide claims name page strokes before beams (2.269)	no	no	0	HISTORY
+plan-2026-11-04-page-heads-m6.md	2026-11-04	14375	PLAN	Heads and ledger lines read once on page (2.260e)	no	no	1	HISTORY (refreshed by plan-2026-11-10-page-heads-on-the-ledger.md)
+plan-2026-11-06-page-ink-arcs.md	2026-11-06	11500	PLAN	Arcs read from page ink, bound to notes after heads, no ROADMAP number	no	no	1	HISTORY? UNSURE: no ROADMAP number in its own text
+plan-2026-11-10-page-heads-on-the-ledger.md	2026-11-11	32294	PLAN	Page heads on the ledger (2.290); refreshes M6 plan	no	no	0	HISTORY
+plan-2026-11-13-page-and-zoom.md	2026-11-13	7244	PLAN	Test not a build: page holds facts, zoom only a way of looking (2.307)	partly: "Status: a test, not a build"	no	1	HISTORY? UNSURE: outcome not stated in its top
+position-grammar-confusables-2026-09-04.md	2026-09-21	14686	SPEC-current	Design principle and inventory: glyph identity is context, not shape	partly: "Nothing here is a work order"	no	3	HISTORY? UNSURE: principle may still hold
+progress-dashboard.content.json	2026-09-06	37898	OTHER	Curated content for the status dashboard generator	no	no	2	HISTORY? UNSURE: dashboard last built 2026-09-06; tools/dashboard exists
+progress-dashboard.html	2026-09-06	61040	GENERATED	Generated status board HTML, 2026-09-06	no	no	4	HISTORY? UNSURE: not regenerated since 2026-09-06
+proposal-2026-09-18-boxing-is-a-decision.md	2026-09-18	15627	PLAN	Proposal: boxing is a decision, layered with width test	no	no	3	HISTORY
+register-structural-findings-2026-09-17.md	2026-09-17	27391	SURVEY/ASSESSMENT	Register of structural findings, collected not ranked	no	no	0	HISTORY
+research-2026-11-17-two-parts-on-one-staff.md	2026-11-17	8390	SURVEY/ASSESSMENT	Research agent report on two parts sharing one staff (2.314)	partly: "Nothing here is a page fact until Sean has confirmed it"	no	1	HISTORY? UNSURE: Sean questions in section 7 unanswered here
+runbook-prefill-brahms1.md	2026-09-03	6170	HANDOFF	Runbook for first real-batch pre-fill measurement, Brahms 1	no	no	2	HISTORY
+running.md	2026-12-23	26247	SPEC-current	Setup, CLIs, re-gathers, lane report, web app, deployment	no	yes	5	KEEP-CURRENT
+scope-cv-hairpin-detection-2026-09-04.md	2026-09-04	13632	SCOPE	Scope for reading hairpins with classical CV	no	no	3	HISTORY
+scope-dynamics-reading-2026-09-09.md	2026-09-09	19190	SCOPE	Dynamics: what is blocked and the options	no	no	3	HISTORY
+scope-identity-upstream-2026-09-06.md	2026-09-06	20455	SCOPE	Identity as an upstream product with side channels	no	no	4	HISTORY
+scope-part-correspondence-2026-09-07.md	2026-09-07	22909	SCOPE	Precedence and ordering rule and where it is missing	no	no	1	HISTORY
+scope-surya-staged-optin-2026-09-16.md	2026-09-16	24848	SCOPE	Cost of opting Surya into the staged pipeline	no	no	0	HISTORY
+staff-identity-audit-plan-2026-09-04.md	2026-09-04	14700	PLAN	Multi-signal staff identity audit plan	no	no	0	HISTORY
+stage-charter-2026-09-18-what-each-stage-does.md	2026-09-18	13523	SPEC-current	What each stage does, vs the build; Sean statement of intent	no	no	4	HISTORY? UNSURE: CLAUDE.md section 3 may now be the live statement
+staged-internals.md	2026-11-21	10871	SPEC-current	Record model, adjudicators, EVALUATE/INFER/EXPORT, derived checks	no	yes	3	KEEP-CURRENT
+state-of-play-2026-08-28.md	2026-08-28	6899	SURVEY/ASSESSMENT	Cross-session reconciliation snapshot 2026-08-28	partly: "treat the unmerged section as a snapshot"	no	0	HISTORY
+status-brief-2026-09-02-labeling-and-training.md	2026-09-03	12514	SURVEY/ASSESSMENT	Status of labeling, new editions, MXL-guided training system	no	no	2	HISTORY
+step2-brief-staged-shadow-2026-09-08.md	2026-09-08	7934	HANDOFF	Step 2 brief: test staged pipeline with ledger as instrument	no	no	0	HISTORY
+target-architecture-2026-09-07.md	2026-09-07	35221	PLAN	Target architecture, one decision at a time, commissioned 09-07	no	no	0	HISTORY
+triage-2026-10-08-built-not-merged.md	2026-10-08	6193	SURVEY/ASSESSMENT	Triage of roadmap rows saying built, not merged (0.8)	no	no	1	HISTORY
+weight-routing-and-specialization-2026-09-03.md	2026-09-03	13006	OTHER	Decision record on weight specialization and routing	no	no	1	HISTORY? UNSURE: decision still reflected in code (weight_routing.py)
+worktree-prune-survey-2026-09-06.md	2026-09-06	22182	SURVEY/ASSESSMENT	Worktree prune survey; nothing removed	yes: "NOTHING WAS REMOVED. This is a survey."	no	2	HISTORY

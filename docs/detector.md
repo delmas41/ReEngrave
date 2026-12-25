@@ -32,8 +32,8 @@ design here:
   bound the search for everyone else.
 - **Weights route by input domain** (`input_domain._classify_page`, a
   measured vector-vs-raster test with an empty gap over 147 pages,
-  `benchmarks/omr-weight-routing-2026-09/FINDINGS.md`) -- legacy path only
-  until ROADMAP 3.2. `image_type` in the catalog is IMSLP's crowd label and
+  `benchmarks/omr-weight-routing-2026-09/FINDINGS.md`). STAGED routes too since
+  ROADMAP 3.2 (`tools/omr/staged/weight_routing.py`, `--route-weights`). `image_type` in the catalog is IMSLP's crowd label and
   reads `Typeset` on 7 of 289; never key on it. Publisher/era forks are
   deferred behind measured triggers.
 - **The 208-class space is spelled twice**; `class_aliases.canonicalize_names`
