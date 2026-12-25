@@ -6119,3 +6119,54 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - `staged.check` TOTAL 261 -> 255. Twenty-four switches ON since the 20261223-night re-gather, unchanged by this landing.
 - NOT VERIFIED: the proof was re-run on one record at the landing (five on the lane's own branch); the 19 slow test files that
   need the library or saved records were not run.
+
+## 2.653 round 2: the sign before a note is read from its own ink and written -- 17 wrong pitches right on his bars, none right made wrong (2026-12-25 05:13; a Fable agent, about five hours; branch `lane-2.653-r2` cfcf14697, built OFF behind `OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, NOT landed at this entry; STAGED, all five stages; the manager scored the saved files of the final arms himself with main's scorer (`/private/tmp/claude-501/s/939606582134/scratchpad/l2653r2/mgr/`), compared the unset arm with main's file, ran `staged.check` and the lane's tests on the branch, and looked at the Novello and Litolff pp 1,3 crops; the rest is the lane's)
+- CAUSE: the signs this recovers were lost before any reader -- no box drawn, or the staff-line eraser cut a sign lying on a
+  line into pieces. The new GATHER reader reads the raw page with the staff lines left in, fits the page's own sign shapes,
+  and ties a sign to the head whose fitted ink it stands before. PROCESS LESSONS [lane]: (1) running round 1's table through
+  the real functions found what the pure module could not -- one head boxed twice gets its sign row under only one box
+  (Litolff p8 Bassoon 263); (2) a plain read cannot be written at EXPORT alone, because a note's alter comes only from
+  `Q.ACCIDENTAL`, so one EVALUATE consequence was added (`apply_sign_read_before_its_note`; the answer follows from a sign
+  read plain before its note); (3) reading the final arms twice caught a wall-clock field that made the ON record differ run
+  to run -- removed, with a real-pixel control that fails with it put back.
+- WHAT CHANGED IN THE WRITTEN FILE, unset -> ON (saved gathers re-read with the GATHER step replayed; no gather run):
+
+  | record | notes changed | right by truth | blue only, pitch not moved | red bars / not written | blue marks |
+  |---|---|---|---|---|---|
+  | Litolff full size pp 7,8 | 14 | 8 plain (were wrong) | 6 | 12 -> 12 / 399 -> 399 | 247 -> 247 |
+  | Litolff full size pp 2,5,9 | 8 | 6 (4 plain, 2 on notes blue for another cause) | 2 | 20 -> 20 / 634 -> 634 | 428 -> 429 |
+  | Litolff full size pp 1,3 | 5 | 0 | 5 | 21 -> 21 / 542 -> 542 | 344 -> 348 |
+  | Brahms pp 0,1,4 | 6 | 3 (2 plain, 1 on a blue note) | 3 | 14 -> 14 / 1001 -> 1001 | 233 -> 234 |
+  | Novello pp 4,5,8 | 5 | no truth (4 printed flats by the manager's look) | 1 | 39 -> 39 / 385 -> 385 | 228 -> 228 |
+
+- HIS BARS, the manager's scoring: pitch wrong -> right 14 on Litolff full size (p5 2, p7 4, p8 4, p9 4) and one tie on p9
+  unwritten -> right; Brahms p4 wrong -> right 3; pp 1, 2, 3 and Brahms p1 did not move. right -> wrong 0 and unwritten ->
+  wrong 0 on every truth page. The Litolff full-size truth is CARRIED, not approved by Sean. JUDGED TILES: Brahms 77 right
+  and 9 wrong in both arms; the full-size records hold one to three of his tiles each, none moved -- right -> wrong 0.
+- THE TWO FLATS OF PROBE CV: Litolff p7 Viola 212 G-flat is written plain and right. Litolff p2 Viola 54 is read as a flat,
+  but page 2 learned no sharp shape, so it is BLUE with flat and sharp as candidates; the pitch stays G and the hidden
+  error is now marked.
+- THREE NOTES WENT FROM BLUE TO PLAIN (Litolff p8 Bassoon 263, p9 Viola 298, Brahms p4 Bassoon 64): the 2.638 reader held
+  each as a guess, this reader decides the same kind on its own read; all three right by his truth.
+- A CHOICE OF OURS, not Sean's: on a page that has not learned one of the three sign shapes the reader names what the ink
+  fits as a BLUE guess with the missing kind among the candidates, never plain. Litolff 5 named (4 right by his truth, 1 by
+  the lane's crop, 0 wrong); Novello 1; Brahms none. No pitch moves.
+- INK OR BOX (CLAUDE.md 4.9) [lane]: kind, the sign's place and extent, and which note -- INK. The BAR a sign holds for --
+  BOX: the note's own cell, and the carry orders later notes by box x. Not finished under 4.9; a barline through a sign is
+  caught only as ink an earlier reader claimed (Oboe 283).
+- FRONT END beside round 1 (truth hosts: Litolff full size seven pages, Brahms pp 1 and 4): lost signs read right and plain
+  17 -> 19 at GATHER, 16 written right; read wrong and plain 0 -> 0; right notes changed 0 of 763; no-sign notes of 4,394:
+  the same one unison, one false blue (Litolff p1 Viola 44, a right note), one right by a tie.
+- CHECKS, the manager's: unset arm byte-identical to main's file on br014 and f078; ON differs from unset on all five
+  records; lane tests 105 passed unset and 105 ON; `staged.check` TOTAL 256 on the branch against 255 on main -- the one
+  extra row is `sign_before_note_ink (ONLY-BEHIND-AN-OFF-FLAG)`, the check saying the lane is built OFF; expected to go at the
+  landing flip, not yet run. The lane's: symbol set 662 passed both ways, registry tests 119 both ways, 31 guards each fail
+  a test (one cannot bite, said in a test), `reach` 0 unregistered, flow map and rule page current. WHOLE FAST TIER NOT RUN.
+- LEFTOVERS FOR THE LEDGER, by cause: one head boxed twice and written as two notes (Litolff p7 Violin 218); the layer
+  cannot tell natural from sharp or flat (5 on Litolff pp 7,8, 4 on Brahms -- blue only); pages that learn too few shapes
+  (Litolff pp 1, 2, 3 no sharp; Novello p5 no natural; Novello p8 only a sharp); the owner reader ties the sign to another
+  note where this layer is right (Litolff p5 Clarinet 155 B4; one on Novello p4); add-only keeps a wrong sign another reader
+  wrote (12 notes); a rival shape fitted on a neighbour's head (the false blue, Viola 44); heads not found by their ink (312
+  truth hosts not asked); six lost Litolff signs where the layer reads nothing.
+- NOT VERIFIED: no gather was run (the saved records pre-date 2.644, so its rows are in no arm); Novello and the off-truth
+  Brahms p0 and Litolff notes rest on crop looks only; the mutation harness ran before the last two merges and the clock fix.
