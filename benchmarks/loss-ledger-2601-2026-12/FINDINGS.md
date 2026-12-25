@@ -5433,3 +5433,104 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   Litolff and 86 Brahms written arcs were not paired to a verdict (counted unsaid); the check's "before" is by
   subtraction; on Brahms the 2.635 own-ink first-ledger reading was silent on every head in both arms -- NOT looked
   into, on the ledger as a question; the fast tier ran before the last merge of main.
+
+## 2.648 final: the PDF writes a key only as it was read -- QUEUED for the second combined landing run (2026-12-24 22:54; Sonnet; lane head de966d4ab; STAGED EXPORT, `staged/lilypond.py` only; the manager compared the saved files himself -- unset `.ly` byte-identical to main on f013, f0259, f078, br014 and Novello; ON identical to unset on the four truth records; Novello ON differs by seven lines at three staves -- and rendered the Novello ON PDF's first page: Horn 1 stands with no key signature and a red "key?" over its first bar)
+- CAUSE (the lane's): the LilyPond writer was wrong two ways. (a) A key nobody read: `bar.key or {}` printed
+  `\key c \major`, plain and unmarked -- "cannot tell" turned into C major (rule 8). (b) A key change printed inside a
+  line (2.380) never reached the PDF: `_collect_bars` set one key per run and never read `run.key_from_bar`.
+  PROCESS LESSON: a hand-built control did not catch what the real page did -- the first Novello read showed five blue
+  keys INFER had filled in (2.628 r2) disappearing under the switch; fixed, with a control that fails without the fix.
+- WHAT CHANGES, ON against unset: Novello -- Horn 1 loses its plain C major and gets a red "key?" at its three line
+  starts; Horn 2 and Trumpet at bar 8 lose the old signature and get a red "key?". The four truth records: nothing. On
+  the saved Brahms p10 record (stands in for bar 189, which no saved record reaches): D major written at 7 staves after
+  the change and 2 staves marked red on the five bars after it -- the same as the MusicXML. A guessed change is written
+  blue. Switch `OMR_LILYPOND_KEY_ONLY_AS_READ`, built OFF.
+- FAST TIER (switch ON): 14,999 passed / 2 failed (the flag-table row's form; an older "no marks" control that built its
+  page with no key -- now built with a read key); fixed, the four affected files re-run ON: 51 passed; whole tier not
+  re-run. The ON files compile in LilyPond.
+- A SEPARATE FINDING, NOT BUILT: the MusicXML writer writes no key and NO MARK where a staff's key was never read
+  (`_key_dict(None)` gives no key block; the unread-key mark fires only from changes) -- the same silence, in the other
+  file. On the ledger under its own cause; a small build in `export.py` if Sean wants the mark there too.
+- NOT VERIFIED: f078 was not re-exported on the final head (ON equalled unset before the blue-key fix, which only adds
+  under ON); Novello compiled with 4 LilyPond "programming error" lines, the unset arm not checked for the same; Brahms
+  bar 189 itself.
+
+## 2.651 final: a tie across a barline between two far heads is decided by their ledger counts, not by their boxes' heights -- QUEUED for the second combined landing run (2026-12-24 22:55; Opus; lane head 8ea05af96; STAGED ADJUDICATE, `ownership._page_binding` and the new `far_tie_by_ledger_count.py`; the manager scored the nine saved comparisons himself and read the one seen -> wrong row)
+- CAUSE (the lane's): the binder took each far head's place from its ledger count and then compared the two BOXES'
+  heights as a second witness; boxes more than a quarter of a space apart refused `step_conflict` though both counts
+  named the same line or space. A box overruled the ink count (against page-facts: a far head is placed by its ledger
+  lines only). The tie was lost and with it the accidental the tie carries into the next bar. PROCESS LESSON: the count
+  already records how it found the head's last line, but only inside a reason string -- the source should be a field
+  (this is lane 2.650's round 2 list, `line_how`).
+- MANAGER'S SCORING (switch unset against ON, the lane's saved files): Litolff p1 -- tie wrong -> right 1 (Flutes 44
+  E-flat 6), slur seen -> right 1, and ONE tie seen -> wrong: Flutes 44 C6, whose blue dashed curve was this E-flat's
+  arc all along; the C6 is now plain with its own tie still missing, IN A BAR THAT CARRIES THE RED WORD "arc: tie or
+  slur unread" in both arms -- marked, so it does not hold the lane; its own arc is bound in neither arm and goes on
+  the ledger by its own cause. p3 -- pitch wrong -> right 3 (Oboe 90, 91, 92 A-flat to A), tie unwritten -> right 2,
+  wrong -> right 1. p8 -- two blue curves become plain ties (Bassoon 254, Viola 251), both right. p9 -- pitch wrong ->
+  right 3 (Flute 299 F-sharp, Oboe 298 and 299 A), ties 3 right. pp 2, 5, 7 and Brahms pp 1, 4: nothing moved. Right
+  -> wrong 0, unwritten -> wrong 0. Judged totals identical in both arms on all four records.
+- OFF THE TRUTH PAGES: Brahms p0 Horn 4-5 and 6-7 go from blue curves to plain ties (the lane looked at the crop; the
+  manager did not). Novello byte-identical.
+- INK OR BOX: the two places count only where the ledger count found the head's last line on the head's own ink or the
+  2.635 own-ink reader placed it; every way of finding the line that is a box answer is refused by name. No distance is
+  used. The bar is the cell each head was read in; the stop note must be in the next cell.
+- PLAIN, NOT BLUE (the lane's proposal, taken by the manager): 46 of 47 ties written today in this situation that he
+  has judged are his; all 11 this rule wrote are his on truth or on the page; the 2.637 ink judge re-reads each and
+  turned one blue on its own rule. Where the two counts differ the rule does not fire. A mode switch
+  (`..._MODE=guessed`) writes them blue if a page shows otherwise.
+- TESTS: 36 of its own from real captured verdicts (the six lost bind; Violin I 43 inside one bar stays refused; 11
+  arcs whose counts differ stay refused; 8 written ties found at the box are refused by the rule); ten guards each
+  removed, a test fails each time. The tie binder's 36 test files plus the registry and flag checks: 532 passed, 1
+  failed (its flag row's form), fixed, 17 passed. WHOLE FAST TIER NOT RUN (Sean "Yes": the combined landing run).
+- LEFTOVERS BY CAUSE: five right ties whose two counts differ (a ledger-count fault); the "7 box-path ties not his" are
+  2 arcs, both p3 Bassoon, probably the probe's own matching -- not traced; ties already written whose count was found
+  at the box are box answers written plain, untouched; p1 Flute 44 C6's own arc.
+- NOT VERIFIED: only f078's unset arm was compared byte-for-byte with main; the guessed mode was not run on pages; the
+  page reads ran one commit before the final head (the later commit is one cell of the flags doc).
+
+## Probe CU: the lost sign before a note -- two proof lines written, the third fails by three invented signs; SENT BACK for round 2 with one new never (2026-12-24, back 22:58, filed 22:58; Opus, read-only, 22 minutes; STAGED; files in the scratch folder `probe-CU/`; the manager opened the six-and-six sheet and the sheet of invented signs)
+- CAUSE (the probe's): a sign in front of its own note is lost UPSTREAM of reading its shape -- the owner step or the
+  own-ink reader refuses its box (22 of 34), or no box was drawn (8). The study's shape fit read 26 of the 34 right from
+  the ink. A sign joined to a barline is lost more often than not on Litolff (10 lost or wrong against 8 right); a free
+  sign 21 against 330. PROCESS LESSONS: (1) the study's 17 "lost" were traced cases, not a count -- two of them (Litolff
+  p3 Bassoon 111, 112) have no sign on the page; "nothing" was scored as a miss where nothing was right. (2) An invent
+  control on a sample of 126 hid a failure that every note (4,394) exposed.
+- LINE (1), WRITTEN -- the situation both ways, every note of the nine truth pages that prints a sign (all 45 lost and
+  wrong-kind cases looked at on the page; each a real printed sign; the page nowhere disagrees with his truth):
+  Litolff 438 -- right 385, lost 30, wrong kind written 9, note itself not at his place 14. Brahms 390 -- right 378,
+  lost 4, wrong kind 2, note not at his place 6. Lost by the reader's own verdict (Litolff | Brahms): box refused 21 | 1;
+  no box on the sign 6 | 2; went to another note 2 | 1; box named the wrong kind 1 | 0. Litolff refusal words, owner
+  step: ambiguous_height 5, no verdict 6, no_candidate 5, owned_by_another_staff 2, is_a_key_signature_marker 1,
+  one_ink_absorbed 1, refused_not_an_accidental 1; own-ink reader: ink_reads_no_kind 10, not_this_rules_sign 3,
+  no_note_level_just_after 2. What the sign's ink touches (the pipeline's own readout; lost | wrong kind | right):
+  Litolff nothing or a staff line 16 | 5 | 330, a barline 8 | 2 | 8, a letter 4 | 0 | 3, a head 1 | 0 | 10, a stem
+  0 | 0 | 6, a slur 0 | 0 | 8; Brahms nothing 3 | 0 | 319, a letter 1 | 1 | 4. The readout found no "sign touches sign"
+  though at least 6 lost cases are stacked signs by look -- the readout misses joins.
+- LINE (2), WRITTEN, STILL OURS: "A sharp, flat or natural directly before a note, at that note's own line or space, is
+  that note's sign when its whole shape as this page prints it is there, even with a barline, stem or staff line through
+  it. Never out of another note's ink; never when two signs' shapes both fit; never when another note stands between
+  the sign and this note." His words already cover: it goes with its note (12-22), in the same bar (11-25), a mark
+  crossing a line owns the crossing ink (11-10, 12-01), a shape and size per kind (12-21), boxes identify (11-18,
+  12-16), the natural's shape (12-17), a sign seen but not tied makes its note blue (12-24). Ours: "the whole shape as
+  this page prints it", the tie-break between two kinds, the new never. The six-and-six sheet is MADE AND HELD
+  (`out/print/questions-1224/signs_six_and_six_HELD.png`, key beside it) until the dry run passes.
+- LINE (3), FAILS (the study's code unedited, add-only -- it speaks only where today wrote no sign): of 34 lost, plain
+  tier 21 right / 0 wrong, joined tier 5 right / 1 wrong (Litolff p5 Clarinet 149 again), 3 cannot tell, 4 nothing; 763
+  right notes: 0 changed; 4,394 notes with no sign printed: plain tier names 5 -- 3 REAL INVENTIONS (Litolff p3 Oboe
+  155, p5 Clarinet 153, p5 Bassoon 153: each the repeated note after a signed note in a beamed group, reading the
+  previous note's sign; no pitch changes), 1 truth question, 1 census slip; joined tier names 4, all inventions, 2 on
+  Brahms changing the pitch (p1 Flute 12, p4 Clarinet 78). Manager's look at `look_inv_fs.png`: the three are as said.
+- NOVELLO: 185 heads with no sign box before them; it named 9 -- 8 real flats or naturals the detector never boxed
+  (the probe's look), 1 wrong (a sharp named a flat at the joined tier; Novello's pages have no sharp shape); 0 named
+  where nothing is printed.
+- THE CODE ALREADY BORROWS a shape from another page of the same printing when a page has too few (sharps and naturals
+  on Litolff pp 1, 2, 3, 8; hollow heads on pp 1, 9) -- it assumes a yes to a question that is with Sean, unanswered.
+- TRUTH QUESTION: Litolff p3 Oboe bar 94 beat 0 -- the page prints a courtesy flat before the A-flat; his truth has no
+  "!" there. (Carried truth, not approved.)
+- ROUND 2 (sent): the new never as an ink test, every case re-run, plain tier must invent 0 and be wrong 0 on three
+  publishers, the joined tier reported as blue; the three pitch-changing or wrong joined cases explained; whether the 8
+  "read by its ink yet wrong pitch" notes are 2.638's blue notes; borrowing switched off for a count.
+- NOT VERIFIED (the probe's): which notes print a sign is derived from our written key and the bar's earlier notes, not
+  checked staff by staff; truth notes matched to ours by letter, octave and nearest onset; 97 right notes where the fit
+  cannot tell were not looked at.
