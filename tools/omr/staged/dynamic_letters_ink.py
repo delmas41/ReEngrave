@@ -757,8 +757,8 @@ def file_page(log: Any, page: int, gray: Optional[np.ndarray]) -> Dict[str, int]
                         letters=keys, bbox_page_px=b, line_thickness_px=th,
                         letter_boxes=[{"key": x["key"], "letter": x["letter"], "bbox": [round(v, 2) for v in x["bbox"]]} for x in run],
                         word_boxes_near=[[round(v, 2) for v in w[:4]] + list(w[4:]) for w in near_words],
-                        clear_letters={k: round(v["height_px"], 2) for k, v in refs.items()},
-                        reading={k: v for k, v in reading.items() if k not in ("boxes",)},
+                        reading=dict({k: v for k, v in reading.items() if k not in ("boxes",)},
+                                     clear_letters={k: round(v["height_px"], 2) for k, v in refs.items()}),
                         boxes=reading.get("boxes"))
     return census
 
