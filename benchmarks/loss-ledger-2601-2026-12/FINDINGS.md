@@ -4574,3 +4574,24 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - PROCESS LESSON: a test file that goes slow leaves every gate; a ruling that changes what the file writes then leaves its
   tests wrong and unseen. Not a loss on his pages; they do not hold a landing (the gate is the fast tier). Carried: bring the
   five to the 2.117 ruling, trace the sixth, and measure whether `test_staged_export.py` belongs back in the fast tier.
+
+## 2.637 final: where the ink is silent the arc keeps today's answer, written plain and counted (2026-12-24 19:37 by the machine clock; branch `lane-2.637-final` 52c6116fb, switch `OMR_TIE_OR_SLUR_JUDGED_BY_INK` still OFF; ADJUDICATE + EXPORT, STAGED; the manager scored the lane's nine saved comparisons himself: p9 slur 2 and tie 2 wrong -> right, every other page nothing moved): SENT TO LANDING
+- PROCESS LESSON (the lane's): its build's read scripts deleted each record's mini-record after the run and the judged score
+  needs them; lane scripts keep the mini-record until judged has been scored.
+- WHAT CHANGED SINCE THE BUILD: `SILENT_IS_BLUE = False` (a named option no environment variable reaches); a silent run
+  returns `keep` with `why: tie_or_slur_silent_kept_box`, `source: box` and the kind of silence (`no_ink_end`,
+  `no_plain_place`); `ownership.adjudicate_page_arc_binding` files the count as `detail["kind_from_box"]`;
+  `export._count_arcs_kind_from_box` files `arcs_tie_or_slur_kind_from_box` in the written counters and changes nothing in
+  the file. New real silent control: Litolff p1 Bassoons 36, his tie E-flat4 to E-flat4, stays a plain tie named box.
+- WHAT MOVED ON HIS PAGES (ON against this tree unset): Litolff p9 Trumpet 297 and 298 slur -> tie, 4 items wrong -> right.
+  10 Litolff arcs plain -> blue, all "a head in trouble and the curve disagrees": p1 Bassoons 46, Clarinets 45; p3 Trumpet 94,
+  Horn 89; p2 Bassoons 77; p5 Clarinet 168 twice; p9 Bassoon 290, 292, Clarinet 296 -- 8 right today, 1 wrong (Horn 89), 1
+  his page cannot say. Brahms: nothing moves, 0 blue. Right -> wrong 0; unwritten -> wrong plain 0. Judged tiles the same in
+  both arms on all four records (f013 2/5, f0259 3/5, f078 1/1, br014 77/9). Novello: both arms byte-identical.
+- UNSET: f078 byte-identical to main's saved file; f013, f0259, br014 byte-identical to the build's unset arm; the arc test
+  set 932 passed. FAST TIER once, switch ON, 52c6116fb: 14968 passed, 16 skipped, 6 xfailed.
+- FOR THE LOSS LEDGER, cause "the curve's end or the note's place is not found in the ink, so the kind still comes from the
+  boxes": Litolff 54 arcs (no ink end 35, no plain place 19; on his pages 36 right and 12 wrong today, 6 unanswered), Brahms
+  19 (16 and 3; on his pages 10 right, 2 wrong, 3 his page cannot say, 4 unanswered), Novello 5.
+- NOT VERIFIED: nobody looked at crops of the 10 blue arcs; a blue arc is matched to his item by bar and kind (Clarinet
+  168's two arcs are not told apart); the full-size Litolff truth is carried and not approved.
