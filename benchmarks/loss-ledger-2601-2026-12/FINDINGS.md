@@ -4069,3 +4069,22 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   decision); which of a unison's two heads owns the end.
 - NOT VERIFIED: the right / wrong split of the 64 blue arcs by reason (asked for); the whole fast tier on the final head;
   Litolff judged tiles barely match full-size records; 3 sheet tiles.
+
+## 2.637, the build's closing round: the 64 blue arcs split by reason and by his page (2026-12-24 18:30-19:05; the same build agent, counted from its saved files `l2637b/dev/on7` against `dev/un6` with the bar-truth scorer, nothing re-adjudicated; branch `lane-2.637-build` 7bbe2bd9c unchanged; not checked further by the manager): OF THE 64 ARCS TURNED PLAIN -> BLUE ON HIS 9 PAGES, 47 ARE RIGHT TODAY (THE COST) AND 10 ARE WRONG TODAY AND NOW VISIBLE; THE WHOLE FAST TIER PASSES ON THE FINAL HEAD
+- BY REASON (right today / wrong now visible / other). Litolff: a troubled head and the curve disagreed 10 = 8 / 1 / 1 his
+  page cannot say; silent, no ink end 25 = 20 / 5 / 0; silent, no plain place 15 = 10 / 3 / 2 wrong but already blue (Horn
+  102, Trumpet 102). Brahms: trouble 0; no ink end 13 = 9 / 1 / 3 cannot say; no plain place 1, not placed against his
+  page (Violin 8).
+- THE WRONG ONES NOW VISIBLE (today's file -> blue): Litolff p1 Violin I 42 (slur ends a note late); p2 Flutes 54, p3 Oboe
+  102, p9 Oboe 298, p9 Flute 288 (an extra slur into the next bar); p3 Horn 89 (an extra slur, the one found by a
+  troubled head); p3 Clarinet 101 (slur starts half a beat late); p8 Timpani 251 (a slur where he has a tie on G2); p9
+  Violin 286 (slur ends a note late); Brahms p1 Horn 8 (slur starts half a beat late). The manager's "2 Litolff ties" were
+  notes that went blue, not arcs (Timpani 251 scored on the tie side; Oboe 293, where no tie is written).
+- THE ALTERNATIVE, the silent branch keeping today's answer (`SILENT_IS_BLUE` off; DERIVED from the saved runs, not
+  re-run): blue that remains Litolff 10, all by trouble = right 8, wrong 1 (Horn 89), cannot say 1; Brahms 0. Nine wrong
+  arcs go back to plain. The 4 wrong -> right on p9 (Trumpet 297 and 298, slur -> tie by the tie rule) still come right.
+- THE THREE UNSETTLED TILES: Brahms p1 Flute 8 and Viola 8 are real ties, right today, now blue (a cost); Timpani 251 is a
+  real arc whose kind is wrong today, now blue.
+- FAST TIER, switch ON, head 7bbe2bd9c: 14,967 passed, 15 skipped, 6 xfailed, 0 failed.
+- NOT VERIFIED: a blue run is matched to his answer by bar and kind (two arcs of one kind in a bar can be confused); the
+  alternative's table is derived, not a re-run.
