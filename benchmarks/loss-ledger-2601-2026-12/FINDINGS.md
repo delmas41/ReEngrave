@@ -5205,3 +5205,31 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CT/` (`run.py`, `draw.py`, `res.pkl`, `sheet_*.png`:
   green a kept head box, red a faint head candidate with its confidence, blue other classes). NOT VERIFIED (the
   probe's): reached and false are its own reading of the sheets (11 of 16 looked at); the Litolff truth is carried.
+
+## Probe CT, round 2 -- CLOSED as a rescue of faint heads; what it teaches goes to the claim-order question (2026-12-24, back 21:23; the same Sonnet agent, read-only; the pipeline's own `head_ink.read_head_ink` run on every faint candidate in 12 of the 16 cells and on two whole pages at the 0.03 floor, Litolff p3 and Brahms p1; ink ownership from the pipeline's own per-pixel dumps of the 12-22 gathers; NOT looked at by the manager)
+- CAUSE (the probe's): the head-ink test passes well on its own, but most of what it passes is a head we already wrote,
+  boxed a second time. PROCESS LESSON (the probe's): counting what passes without a "head already written" guard is
+  misleading -- the whole-page count caught it, the 16-cell count did not.
+- THE RULE FAILS ITS DRY RUN. Whole pages, faint candidates 293 (Litolff p3) and 870 (Brahms p1): one oval 149 | 90; and
+  no other mark owns the ink 134 | 40; and no written head owns it 28 | 7. Of the 28: 22 doubles of a written head, 3
+  real heads, 3 not heads; of the 7: 4 doubles, 3 not heads (a dot on a stem, a letter ring). With a guard against a
+  written head a head's width away the doubles go to 0, and it still reads about 3 real heads on the Litolff page, 0 on
+  the Brahms page, and INVENTS about 3 on each. Reach of two or three heads a page against three invented: closed.
+- WHY THE REAL HEADS FAIL THE INK TEST -- one likeness, ANOTHER MARK'S INK OR BOX ON THE HEAD: Horns 32 is one clean
+  oval (1.27 by 1.30 spaces) refused only because a natural's BOX stands on it; Bassoon 102's head is joined to the
+  stroke of a real f (66 per cent of the blob is the f's ink); Flute 109 is two stacked heads read as one tall column;
+  Bassoon 110's head is one blob with its ledger line and stem foot, 1.64 spaces tall against a fixed cap of 1.5;
+  Trumpet 278 IS one oval and stops only because its fill reads 0.167, between the two fill cuts (written blue it could
+  pass). The Novello whole note "passes" on a fragment of its ring: not a reading.
+- TWO FACTS ABOUT THE HEAD-INK READER, for lane 2.650's list and the ledger: its "another mark stands on this ink" check
+  is by BOX (a sign, key, flag or dynamic box over a quarter of the ink), not by whose ink it is; its size caps (1.75
+  wide, 1.5 tall, 0.6 least) are fixed numbers measured on two plates, though the staff space they multiply is the
+  cell's own.
+- THE MANAGER'S READING ACROSS TONIGHT'S PROBES (ours): CS (a letter, slur or rest touching the flag or beam), CT (a
+  natural's box, an f's stroke, a ledger line on the head), CJ round 2 (a flat's bowl cut from its stem by the lifted
+  lines) and CH round 3 (wrong owners where ink is claimed twice) are ONE situation -- two marks' ink touching, and the
+  later reader measuring the joined or cut blob. It is the question Probe CN is out on; nothing is proposed until CN
+  reports.
+- Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CT/r2/` (`run2.py`, `an.py`, `r2.json`,
+  `cand_scored.json`, `sheet_targets.png`, `sheet_fs_p3.png`, `sheet_bra_p1.png`). NOT VERIFIED (the probe's): real
+  against false rests on its look at about 40 tiles; Nov p4, p8 and one Litolff cell not re-run.
