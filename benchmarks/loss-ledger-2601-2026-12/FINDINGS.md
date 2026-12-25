@@ -4777,3 +4777,36 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   since are not in them; not run on Novello, the measure extractor's rate, arcs or stem x.
 - FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CL/` -- `ext.py`, `score.py`, `cls.py`, `cls.txt`,
   `rows_cls.json`, `crops/far_fallback_plain_wrong.png`, `crops/far_first_plain_wrong.png`.
+
+## Probe CM: does any fixed shape or size cost marks on his pages -- NO; one third-publisher lead sent back for a second round (2026-12-24, dispatched 20:27, back 20:35 by the machine clock; Opus, read-only, eight minutes; the code read's suggestion 6; STAGED; counted from today's recount by cause (`ledger-1224`, tree 84faca515) by the reason each reader filed; the probe's numbers, NOT re-run by the manager, its sheets not opened by him; the full-size Litolff truth is carried and not approved)
+- CAUSE (the probe's): none of the fixed sizes on the code read's list is the first cause of more than two of his marks
+  on either publisher. The size refusals that fire on his pages hit things that are not his marks. His marks are lost
+  at joining (a sign whose ink is one piece with a barline, a stem or a neighbour; a dot taken from the wrong ink), at
+  binding, or at a slid beat. The one fixed size that did lose marks -- the C clef's bar width and bowl fill -- lane
+  2.624 fixed and landed on 12-23.
+- PROCESS LESSON (the probe's): the idea came from a list of constants, not from a count; one pass over the ledger's
+  (stage, reader, reason) groups settles it in ten minutes (Probe BC's lesson again). A constant from one plate is a
+  risk on a NEW publisher, not a loss on ours.
+- BY KIND (full-size Litolff seven pages / Breitkopf two pages / Novello, no truth, record older than 2.624): sharps
+  and flats -- 0 lost at a size test on any (13 and 4 lost as "no sign read"). G clef 0. C clef -- fixed; today's
+  ledger still has 4 clef losses and 2 extra tenor clefs on Litolff, not traced. Rests -- 0 at a size test (1 at the
+  narrow box, 6 never boxed; Breitkopf's 3 are a beat slide and two whole-bar rests written as four beats). Dots -- 4
+  extra and 2 not joined on Litolff, two of the extra beside a 4-5 px speck where the page's dots are about 13 px;
+  Breitkopf 1 lost, 1 extra. Flags -- 0 at size. Whole notes -- no test; never boxed on Novello (a detector gap).
+  Barlines 0. Stems -- none filed under a width reason. BLACK HEAD BOX too narrow (a 1.0-space floor on the box width,
+  not on the code read's list): 13 refusals and 0 first losses on Litolff, 0 on Breitkopf, 82 ON NOVELLO, 76 of them
+  on page 8, not looked at on the print.
+- THE 17 "NO SIGN READ" LOSSES, looked at by the probe on one sheet: most are a sign whose ink is one piece with a
+  barline, a stem or a neighbouring sign (about 4.4 spaces tall as a piece); the few standing apart measure inside the
+  fixed bounds (flats 2.2-2.7 spaces against a floor of 1.72 and a cap of 3.19). The cause is separating the ink, not
+  size -- Probe CJ round 2's ground ("sign printed, never read").
+- THE THREE LINES: not written -- at most two marks on one publisher per kind (the two speck dots, Litolff only).
+  `Q.PAGE_SIZE` has no dot row; a page can give as few as 5-6 boxed dots.
+- THE MANAGER'S READING (ours): on his two publishers this is closed with a count. On a third it is not: 82 refusals at
+  a fixed head width on Novello is exactly where a number fitted on two plates would bite. Sent back for one round on
+  that alone (sheet of all 82, both ways, a dry run with the page's own width), per his "send them back for more
+  rounds ... unless it's obvious that there will be no progress".
+- NOT VERIFIED (the probe's): that the two extra dots came from the specks (the mini-records are gone); the ink sign
+  reader was not replayed at the 17 lost signs; the whole-bar rest crops `wr_*.png` are mis-placed -- ignore them.
+- FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CM/` -- `crop.py`, `signs.py`, `dots.py`,
+  `crops/lost_signs.png`, `crops/dot_*.png`, `crops/rests3.png`.
