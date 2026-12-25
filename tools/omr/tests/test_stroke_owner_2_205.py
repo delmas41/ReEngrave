@@ -370,6 +370,8 @@ class TestTheBeamReaderReadsOnlyUnclaimedStrokes(unittest.TestCase):
         log, v = _beam_dur(True, s, c, heads=(0,))
         self.assertEqual(_one_count_beams(v), [])
         so = log.verdict(Q.STROKE_OWNER, R.cell(0, 0, 0, 0))
+        # the owner DECIDES here: every stroke of the cell has one owner, none contested
+        self.assertEqual((so.outcome, so.reason), (Outcome.DECIDED, "strokes_owned"))
         self.assertIn(3, so.value["owned"])
         self.assertEqual(so.detail["strokes"]["3"][1], "accidental")
 

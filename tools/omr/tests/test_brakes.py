@@ -85,6 +85,36 @@ class TestTheCheckIsNotVacuous(unittest.TestCase):
         self.assertTrue(unresolved, "no module computes a reason — suspicious")
 
 
+class TestAReasonDeclaredAsAModuleConstantIsStatic(unittest.TestCase):
+    """ROADMAP 2.654: `adjudicators/sign_by_its_ink.py` narrows with `SB.REASON`, the word `sign_by_its_ink.REASON` holds; it was
+    reported UNRESOLVED ("computes a reason at run time") though the word is a string literal in that module's source."""
+
+    def test_sign_by_its_ink_is_judged_and_returns_every_word_it_declares(self):
+        findings, unresolved = brakes.vocabulary_gap()
+        self.assertNotIn("sign_by_its_ink", {r["quantity"] for r in unresolved})
+        self.assertNotIn("sign_by_its_ink", {r["quantity"] for r in findings})
+
+    def test_only_a_string_literal_of_an_imported_module_resolves(self):
+        import inspect
+        from tools.omr.staged import sign_by_its_ink as SB
+        mod = inspect.getmodule(adjudicate.REGISTRY["sign_by_its_ink"].fn)
+        self.assertEqual(brakes._module_str_constant(mod, "SB", "REASON"), SB.REASON)
+        self.assertIsNone(brakes._module_str_constant(mod, "SB", "READ_KINDS"), "a tuple is not one reason word")
+        self.assertIsNone(brakes._module_str_constant(mod, "SB", "no_such_name"))
+        self.assertIsNone(brakes._module_str_constant(mod, "OPEN_OWNER_REASONS", "count"), "not a module")
+
+    def test_a_declared_word_no_site_returns_is_now_a_FINDING(self):
+        """The control: with the module resolved, a declared word that no `Ruling` site returns is caught, not hidden as UNRESOLVED."""
+        import dataclasses
+        from unittest import mock
+        real = adjudicate.REGISTRY["sign_by_its_ink"]
+        planted = dataclasses.replace(real, reasons=tuple(real.reasons) + ("a_word_never_returned",))
+        with mock.patch.dict(adjudicate.REGISTRY, {"sign_by_its_ink": planted}):
+            findings, unresolved = brakes.vocabulary_gap()
+        hit = [r for r in findings if r["quantity"] == "sign_by_its_ink"]
+        self.assertEqual([r["reasons"] for r in hit], [["a_word_never_returned"]])
+
+
 class TestTheRecordQuestions(unittest.TestCase):
     """⚠️ `considered`/`used` hold ROW IDS; `missing`/`declined`/`excluded`
     hold QUANTITY NAMES. The first draft mixed them and reported 3,674
