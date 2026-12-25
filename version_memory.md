@@ -10,6 +10,10 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-24 -- ROADMAP 2.646 LANDED (branch test-upkeep-1224, head 74a3ed38c; merge <filled by the landing run>): test upkeep, tests only
+
+Six stale slow-tier tests in `test_staged_export.py` and `test_staged_cli_pdf.py` re-pinned to Sean's rulings of 2026-10-14, 2026-10-19 and the 2026-11-23 relocation default. STAGED EXPORT summary (`__main__.py`): the printed accounting line "total bars marked red" now adds the bars written red to the unread marks; no written file changes. Nine pure unit-test files measured into `durations.json` and so in the fast tier (+162 tests); the tenth (`test_staff_course_2_529`) was left out so `test_key_consensus` stays in. No switch. Still failing in the slow tier, untouched: one `test_staged_weight_routing` test and three `test_staged_meaning` tests. The LilyPond report has no `bars_written_red`.
+
 ## 2026-12-24 -- 2.638 landed: a sign read by its own ink goes with its note, written blue (switch `OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE` ON by default; lane head c56b5b572; merge 549d97619)
 
 STAGED GATHER `gather.gather_sign_own_ink` (files `Q.SIGN_OWN_INK`), ADJUDICATE `adjudicators/sign_by_its_ink` (`Q.SIGN_BY_ITS_INK`), EXPORT `export.sign_by_its_ink_guess_of`; rule in `sign_by_its_ink.py`. A sharp, flat or natural read by its own ink but refused or left unowned keeps its reading and goes with the note level with it just after it on its own staff; that note is written blue with both readings. On nine truth pages: 6 wrong plain notes turned blue, 0 right notes changed, Sean's judged answers the same in both arms. Deny-list switch (unset is ON; off with `=0`). Fast tier on the merged tree: 15034 passed / 0 failed.
