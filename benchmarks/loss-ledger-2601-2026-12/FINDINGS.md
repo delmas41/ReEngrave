@@ -5580,3 +5580,40 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   the note beside is the head's BOX (`note_of`); which boxed signs were checked is box only.
 - NOT VERIFIED (the probe's): the pair counts can chain through a third stroke; the boxed signs' input was approximated
   by box overlap, not the reader's own cell map; Novello's owners by look only; which twin wins at Brahms p1.
+
+## Probe CU round 2: the lost sign before a note -- the plain reads now pass the dry run (21 right, 0 wrong, 0 right changed, 0 invented on nine truth pages and Novello); the three proof lines are written; NOT a lane until Sean says (2026-12-24, back 23:25, filed 23:26; Opus, read-only; files in the scratch folder `probe-CU/r2/`; the manager read `score2_fs.txt`: Litolff lost 18 read right plain, 5 right and 1 wrong joined, 4 nothing; 3,437 unsigned notes silent; the two "named where none" are Oboe 94 and Clarinet 229 below)
+- CAUSE (the probe's): every invention of round 1 was the reader taking ANOTHER NOTE'S sign -- five times the previous
+  note's sign at a repeated note in a beamed group, once a chord neighbour's sharp. None came from reading a shape
+  badly. The cure is a rule about which note a sign belongs to; no fit number was changed. PROCESS LESSON: where the
+  "is a head between" test fell back to a box centre, the box was a false head every time (twice a box sitting on a
+  flat, once a 100-pixel sliver) -- the test must count fitted head ink only.
+- THE TWO NEW NEVERS, in a musician's words: never when another note's head stands between the sign and this note;
+  a sign belongs to one note -- a sign read for another note of the staff is not this one's. "Between": a fitted head
+  on the same staff whose ink centre lies right of the sign's and left of this head's by more than 0.35 of the head's
+  width (0.35 is OURS and may only narrow; a chord note on the same stem falls inside it). "The same sign": the two
+  fits within 0.3 space across and 1 space up or down (the 1 space is OURS).
+- LINE (3), THE DRY RUN, add-only (speaks only where no sign is written today): plain reads X = 21 right (Litolff 18,
+  Brahms 3), 0 wrong; 763 right notes 0 changed; 4,394 unsigned notes: 0 invented at the plain reads -- the two it
+  names are Litolff p3 Oboe 94 (the page prints a courtesy flat his truth does not mark: a truth question) and p7
+  Clarinet 229 (the probe's own counting slip: a unison, the sharp is the twin note's). No right read was lost to the
+  new nevers. Lower-confidence reads (a sign joined to other ink), to be written BLUE: 5 right, 1 wrong (Litolff p5
+  Clarinet 149, a sharp whose left upright runs into the barline, fitted as a natural; no plain never stops it; its
+  blue note would not carry the sharp among its candidates), 0 invented. Novello (no truth, the probe's look): 8 real
+  flats and naturals the detector never boxed, 1 lower-confidence wrong (a sharp called a flat -- Novello's pages
+  have no sharp shape), 0 named where nothing is printed.
+- BORROWED SHAPES (sizes a question that is with Sean, unanswered): 7 of round 1's 26 right reads used a sign shape
+  borrowed from another page of the same printing and 2 a borrowed head shape; no invention did. With borrowing OFF
+  Litolff reads 13 plain right (not 18), 2 lower-confidence right (not 5) and 3 lower-confidence wrong (not 1); Brahms
+  is the same. So page-only X = 16, with borrowing 21.
+- FROM THE TREE: the "read by its ink yet wrong pitch" notes are 7, all 2.638 doing what it was built to do (written
+  blue at the key's pitch; no sign dropped). On the 8 right notes where the fit names another kind the BOX's kind is
+  right and the fit is wrong (three are an upper chord note's flat taken for the lower; Brahms 4 sharps called
+  naturals, 1 natural called a sharp) -- silent today because a sign is written; a reason the reader must stay add-only.
+- IF BUILT: at GATHER (ink and boxes only), tied to its note at ADJUDICATE beside 2.638; never speaks where a sign is
+  written; never counts "between" from a box; never names a kind the page has no shape for. It overlaps lane 2.653
+  (the ink layer for every boxed symbol): the sign would be that layer's first kind wired in, not a second reader.
+- NOT VERIFIED (the probe's): Novello by look only; the one-sign never tested offline and only on notes the dry run
+  asked; the two numbers of ours are not measured on marks Sean has judged; Litolff truth carried, not approved.
+- ALSO FOUND TONIGHT, test upkeep: `tools/omr/tests/test_staged_capture.py` (slow tier, 61 tests) fails 7 on main
+  79b5a443a on stale expectations (e.g. GLYPH_BOX readers expected as two names where five are registered) -- run by
+  the manager; not caused by any lane out tonight; for the next upkeep pass.
