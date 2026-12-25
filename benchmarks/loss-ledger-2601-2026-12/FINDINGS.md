@@ -4166,3 +4166,41 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: the hole cuts are the probe's own, measured on tied signs; head places from Probe CE's line finder; truth
   joins by bar and written pitch; the dynamic verdicts are from the audit's run and the files from the un6 tree (they
   differ on Violin I 63 and Horn 274); the carried Litolff truth; Novello not looked at; every page look is the probe's.
+
+## Probe CF: the ties and slurs still wrong and written plain, each traced to its first cause (2026-12-24 19:35-19:55; Opus, read-only, eighteen minutes; STAGED; on lane 2.637's ON arm `l2637b/dev/on7` and its score files `sc7/`; no re-adjudication; all 57 cases not at a page end looked at by the probe on crops, 3 of the 19 page-end ties; NOT looked at by the manager; files `probe-CF/` in the manager's scratchpad: `trace.json`, `causes.json` (its Oboe 89 row is filed under B there; on the page it is N4), `table.py`, `both.py`, `dry.py`, `crops/sheet_00..18.png`): OF 76 WRONG OR UNREAD TIE AND SLUR ROWS, 27 ARE NOT LOSSES IN THE READING, 23 ARE NOTEHEAD OR SIGN LOSSES, AND 26 ARE ARC LOSSES IN 8 INK SITUATIONS. ROUND 1 FOUND NO RULE FOR THE ARC GROUP (its largest, 8, reads 2); SENT BACK FOR ROUND 2 ON SEAN'S WORD
+- PROCESS LESSON (the probe's): the score files count a tie at the last bar of a page whose next page is not in the test
+  file as a tie loss, and a tie whose two written notes differ in pitch as a tie loss when the fault is in the head. Sort
+  both out before the arc ledger ranks anything; otherwise the arc count is about 2.9 times its true size (76 against 26).
+- SET APART, 27: TEST FILE 19 -- a tie running to the right edge of the page and the next page is not in the record (the
+  binder abstains: Litolff p1 bar 48 x5, p3 bar 112 x4; Brahms p1 bar 22 x2, p4 bar 78 x8); THE PRINT AGREES WITH OUR FILE
+  7 (Brahms p1 Viola 18 and Violin 18: an inner and an outer arc printed, his truth holds one; p1 Bassoon 18; p4 Oboe 73;
+  p4 Contrabass 72; Litolff p8 Bassoon 260 x2, carried truth); A CONVENTION WE DO NOT HAVE 1 (Litolff p5 Flute 168: a
+  three-note chord printed with two ties, one above and one below; his truth has the middle note tied).
+- NOTE OR SIGN CAUSES, 23 (Sean 12-22: then it is a notehead issue): N1 THE TIE'S FAR HEAD READ A LINE OR SPACE OFF 12,
+  all Litolff (p2 Flutes 53, Bassoons 79, Viola 65; p3 Oboe 102, Bassoon 88, Horn 103; p5 Violin 156, Clarinet 158, Horn
+  168; p9 Bassoon 297 -- some counted as a tie and again as an extra slur); N2 rhythm, the note at the wrong time or
+  length 5, all Brahms (p1 Bassoon 12 x2, Flute 11; p4 Viola 63, Contrabass 78); N3 one head boxed twice and both written
+  2 (p2 Flutes 52, p9 Bassoon 296); N4 accidental wrong at the tied note 2 (p2 Bassoons 81, p3 Oboe 89); N5 head place
+  only guessed 1 (p2 Horns 53); S1 a flat before a second not given to its note 1 (p3 Clarinet 94).
+- ARC CAUSES, 26 (Litolff | Brahms): A1 GATHER, the tie not traced where it crosses the barline through staff or ledger
+  lines 8 | 0 (p2 Horns 62, p3 Flute 94, p3 Horn 101, p7 Violin 231, p7 Viola 231, p8 Flute 251, p8 Bassoon 251, p9 Flute
+  294; mostly the lower tie of a two-note chord); A2 tie ink run into a dynamic and boxed as a trill 1 | 0 (p3 Cello 94);
+  A3 touching arcs traced as one, or one slur in pieces 0 | 4 (p1 Oboe 8, p4 Bassoon 71); B the binder's same-place test
+  refuses 2 | 0 (p1 Flutes 44 on a twin box; p3 Horn 101 box and ink disagree); C1 the end given to the neighbouring note
+  2 | 2 (p2 Violin I 81, p5 Violin 150; Brahms p1 Violin 8, Clarinet 10); C2 the end given to the neighbouring staff's
+  head 1 | 1 (p7 Violin 231 A3; Brahms p1 Bassoon 14); D a beam boxed as an arc and written plain by the old box path
+  (`system_arc`) 3 | 0 (p5 Violin 148, 160; p9 Cello 283); E a tie across a line break written as a slur 2 | 0 (p5 Violin
+  157, one arc counted twice).
+- A1 BOTH WAYS: ties crossing a barline, traced and right: Litolff 363 (108 lying in the staff lines), Brahms 80 (17);
+  lost 8 | 0; a two-tie chord column read right 109 | 22. About 45 right for each loss; nothing in the ink itself
+  (crossing the barline, being a second tie) separates lost from right.
+- A1 RULE TRIED (two arc pieces meeting end to end at a barline at one height are one curve): reads 2 (p8 Flute 251, p8
+  Bassoon 251), changes 0, invents 0 -- it does not reach the other six (nothing boxed at all, boxed on one side only, or
+  cut with each piece bound to its own head).
+- ROUND 2 (dispatched 19:20 by the machine clock, same agent, read-only): (1) N1 -- the tie's own curve says its two heads
+  stand at one place where we wrote two: both ways against right ties and right two-note slurs over a second; (2) D -- an
+  arc box lying on a beam's ink, against every arc the old box path writes; (3) A1 -- follow the ink through the barline
+  where the tracer stopped, against the 363 | 80 right; (4) C1 + C2 -- an arc's end belongs to the head its ink reaches;
+  and one sheet for Sean of the 7 "print agrees" rows and the three-note chord.
+- NOT VERIFIED: "lying in the staff lines" uses a saved field the probe did not check; the carried Litolff truth; no ink
+  centre measured for A1; D not dry-run; the N1 heads read from the written file and crops, not traced to their reader.
