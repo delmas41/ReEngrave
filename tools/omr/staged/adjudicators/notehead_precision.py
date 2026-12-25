@@ -4346,8 +4346,8 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
     # slots is a flat's bowl boxed under a second name. It needs no unit of
     # its own beyond the cell's (`key_slots.key_slot_occupant` returns `None`
     # without one), so it sits before the guard like `is_a_clef`.
-    # ROADMAP 2.183 (flags `OMR_KEY_SIGNATURE_CLAIM` + the register, ON): the key run is a claim in the register, consulted above;
-    # this geometry gate stands only while that flag is OFF.
+    # ROADMAP 2.183 (flags `OMR_KEY_SIGNATURE_CLAIM` + the register, both default ON since 2026-10-23): the key run is a claim in the register, consulted above;
+    # this geometry gate runs only when that flag is switched off.
     in_key = None if _claimed_by.key_active() else _key_slots.key_slot_occupant(ev, box_row)
     if in_key is not None:
         return Ruling(value=True, reason="notehead_in_a_key_signature_slot",
@@ -4628,7 +4628,7 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
             return Ruling(value=True, reason="stem_end_ink_unladdered", used=tuple(used), detail=detail)
         detail[kept[0]] = kept[1]
         used.append(kept[2])
-    # ROADMAP 2.245 (flag `OMR_BOX_KIND_SIZE`, default OFF): a head-class box wider than any one head is printed is not a head (Brahms p5
+    # ROADMAP 2.245 (flag `OMR_BOX_KIND_SIZE`, LANDED ON 2026-10-31, default ON): a head-class box wider than any one head is printed is not a head (Brahms p5
     # `glyph/5/0/4/4/15`, a 5.2-space box on a slur four other boxes name). The box's own size against its own class; `box_kind`.
     # LAST of the refusals: it speaks only where every other rule would KEEP the box. First in the chain it re-labelled boxes already
     # refused as duplicates, and the stem/beam pairing that reads a duplicate as "the same head drawn twice" (ownership) lost a real

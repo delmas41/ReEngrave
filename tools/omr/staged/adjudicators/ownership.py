@@ -321,9 +321,9 @@ def _note_first_ledger_owner(ev: Evidence) -> Optional[Tuple[str, Tuple[str, ...
 #: it and calls it at ADJUDICATE time.
 
 
-#: ROADMAP 2.58d (lane-stem-owner) -- DEFAULT OFF until Sean has adjudicated
-#: `out/print/stem_owner/`; an allow-list (CLAUDE.md §7), so a typo leaves it
-#: off. Read at ADJUDICATE time. The GATHER row (`Q.HEAD_STEM_REACH`) is filed
+#: ROADMAP 2.58d (lane-stem-owner) -- DEFAULT ON since 2026-10-08 (Sean: "if they
+#: pass then implement them"; `out/print/stem_owner/`); a deny-list (CLAUDE.md §7),
+#: so only 0 / false / no / off / empty disables it. Read at ADJUDICATE time. The GATHER row (`Q.HEAD_STEM_REACH`) is filed
 #: either way: evidence is recorded, this flag only says whether it is read.
 STEM_OWNER_ENV = "OMR_STEM_OWNER"
 
@@ -3724,7 +3724,7 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
     # ROADMAP 2.369 r2 (a): `OMR_ARC_SECOND_IS_NOT_BETWEEN` only turns "a slur over notes" into the tie it is; a refusal never becomes a write by it (Litolff tile 2, Sean: ledger lines)
     between_full = _arc_claim.heads_between(hl, hr, between_pool, usable, seconds=False) if _arc_claim.second_not_between_enabled() else between
     if (between or between_full) and _second_on_one_stem.enabled() and Q.HALF_NOTE_HEAD_PLACE in ev._spec.wants:
-        # ROADMAP 2.625 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, built OFF): the other head of an end's second, found along ONE stem's ink on
+        # ROADMAP 2.625 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, LANDED ON 2026-12-23, default ON): the other head of an end's second, found along ONE stem's ink on
         # the other side of it, sounds WITH that end (one chord at the stem: Sean 2026-10-26) -- it is never a note the arc passes, whatever
         # its box's centre (2.369 r2's box test misses a head boxed a place off or twice: full-size p2 Horns 49 D5 -> 50 D5, his tie)
         mates = _ink_second_mates(ev, (lk, rk), heads)

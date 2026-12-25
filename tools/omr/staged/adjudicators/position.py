@@ -187,7 +187,7 @@ def adjudicate_half_note_head_place(ev: Evidence) -> Ruling:
     if any(b - a == 1 for a, b in zip(steps, steps[1:])):
         # round 6: a second on one stem is two notes (Sean 2026-12-22), but the file writes the head beside the stem as a LATER note
         # (the onset reader does not join it to its chord): moving its boxes turned a right note into a lost one (p2 Horns 49). Left as it is.
-        # ROADMAP 2.625 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, built OFF): the onset readers now join the two heads of a second found
+        # ROADMAP 2.625 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, LANDED ON 2026-12-23, default ON): the onset readers now join the two heads of a second found
         # along ONE stem's ink, on opposite sides of it, the higher on the right ("stem shares seconds which put note heads on both sides
         # of the stem", Sean 2026-10-26; "Yes, always", 2026-11-13) -- `rhythm.adjudicate_event` and EXPORT `_group_chords` /
         # `_wind_columns` read the unit named here -- so for such a unit only the abstention is lifted and each box takes the place the

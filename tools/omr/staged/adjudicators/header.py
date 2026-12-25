@@ -17,7 +17,7 @@ from .clef import UNKNOWN_FIT_KEY, _unknown_fit_candidates
 #: measurement in `benchmarks/omr-document-identity-2026-09/FINDINGS.md`: key
 #: signature right **26 -> 47** of 50 and wrong **24 -> 3** on the engraved
 #: fixture, **4 parts better and 0 worse** in the file, with exactly two
-#: quantities moving of 29. It shipped OFF the same day because the evidence
+#: quantities moving of 29. It was OFF when it first shipped, the same day, because the evidence
 #: was n = 1 document and 1 renderer with no print consulted; **those limits
 #: are unchanged and are not what the flip rests on** — it rests on the rule
 #: being ONE-SIDED, so every input the new fact cannot speak about keeps the

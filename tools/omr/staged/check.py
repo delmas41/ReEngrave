@@ -366,6 +366,19 @@ def _check_mutation_batteries() -> CheckResult:
     return CheckResult("mutation_batteries_live", open=len(files))
 
 
+def _check_stale_default_text() -> CheckResult:
+    """ROADMAP 2.649 (Probe CO): words that say the OPPOSITE of what a switch's own function returns -- a comment, docstring,
+    flags-doc row or ROADMAP status that says "built OFF" / "default OFF" beside a switch the code runs ON, or the reverse.
+    Each switch's default is found by CALLING its function under a clean environment; a switch that cannot be called is
+    listed as UNRESOLVED in the note and never skipped quietly."""
+    from . import stale_default_text as SD
+    findings, unresolved, resolved = SD.check()
+    note = f"{resolved} switches resolved by calling their function, {len(unresolved)} unresolved"
+    if findings:
+        note += "; " + "; ".join(f"{f.where}:{f.line} {f.flag}" for f in findings[:3]) + (" ..." if len(findings) > 3 else "")
+    return CheckResult("staged.stale_default_text", open=len(findings), broken=resolved == 0, note=note)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # The roll-up
 # ─────────────────────────────────────────────────────────────────────────────
@@ -391,6 +404,7 @@ CHECKS: List[tuple] = [
     ("staged.margins", _check_margins),
     ("source_text_tests", _check_source_text_tests),
     ("mutation_batteries_live", _check_mutation_batteries),
+    ("staged.stale_default_text", _check_stale_default_text),
 ]
 
 

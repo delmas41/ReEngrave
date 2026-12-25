@@ -406,7 +406,7 @@ def barline_first_on() -> bool:
     return os.environ.get(ENV_BARLINE_FIRST, "1").strip().lower() not in ("", "0", "false", "no", "off")
 
 
-#: ROADMAP 2.623 round 6 (switch `OMR_SLASH_READ_IN_ORDER_BY_INK`, built OFF): with it ON the tremolo slash is read and claims in Sean's reading order (2026-10-16:
+#: ROADMAP 2.623 round 6 (switch `OMR_SLASH_READ_IN_ORDER_BY_INK`, LANDED ON 2026-12-23, default ON): with it ON the tremolo slash is read and claims in Sean's reading order (2026-10-16:
 #: notehead, stem, beam or flag, chords sharing a stem, then a tremolo slash) -- RIGHT AFTER the beam ink, so after the head claim and the accidental ink --
 #: by the claimed INK of the earlier READ claims. `(the flag predicate, the claimant that moves, the claimant it follows, {claimant: its asks with the flag ON},
 #: {claimant: its needs with the flag ON})`: the slash asks every earlier claim it gives way to and the heads; the readers it now follows no longer ask it (their
@@ -791,7 +791,7 @@ def _own_order_branch(test: ast.expr, name: str = "_own_order") -> Optional[bool
 def gather_call_sequence(names: Iterable[str], path: Optional[pathlib.Path] = None, own_ink: bool = False, slash_in_order: bool = False) -> List[Tuple[str, int]]:
     """`[(function name, line)]`, in source order, of every call to one of `names` inside `gather.gather()` -- the order the readers RUN in, read from the AST.
     `own_ink` (ROADMAP 2.378 stage 4e): False = the order with `OMR_HEADER_OWN_INK` OFF (calls under `if _own_order:` left out), True = ON (calls under `if not _own_order:` left out).
-    `slash_in_order` (ROADMAP 2.623 round 6): the same for `OMR_SLASH_READ_IN_ORDER_BY_INK` and the branch name `_slash_in_order` (default OFF)."""
+    `slash_in_order` (ROADMAP 2.623 round 6): the same for `OMR_SLASH_READ_IN_ORDER_BY_INK` and the branch name `_slash_in_order` (this parameter's own default is False; the switch is ON by default since 2026-12-23)."""
     want = set(names)
     fn = _func(_tree(path or _STAGED_DIR / "gather.py"), "gather")
     if fn is None:

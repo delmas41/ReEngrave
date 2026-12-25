@@ -1365,7 +1365,7 @@ def _rest_is_a_barline_refusal(ev: Evidence, this_row,
 
 # §REST-WIDTH -- ROADMAP 2.150 (Sean 2026-10-16: "if the issue is a rest is not seen as a rest or confused with
 # something else then make sure we are dealing with global rules about rests"). Flag `OMR_REST_WIDTH_FLOOR`,
-# default ON since 2026-10-16 (only `0/false/no/off` disables).
+# default OFF (only `1/true/yes/on` enables; parked, Sean 2026-10-16: keep the width floor OFF).
 #
 # CONVENTION ASSUMED: a rest is a fixed glyph, printed at a fixed width in staff spaces (SMuFL Bravura: restQuarter
 # 1.08, rest8th 0.99, rest16th 1.28, restWhole/restHalf 1.13 spaces); a stem is a thin stroke (~0.1-0.15 space).
@@ -2285,8 +2285,8 @@ def adjudicate_rest_is_not_a_rest(ev: Evidence) -> Ruling:
         # 2026-10-12), so a rest-named box in the signature's slots is the
         # signature's own ink boxed under a second name. Geometry of the
         # header, never the bar sum (`key_slots` module docstring).
-        # ROADMAP 2.183 (`OMR_KEY_SIGNATURE_CLAIM` + the register ON): the key run is a claim in the register, consulted just below; this
-        # geometry gate stands only while that flag is OFF.
+        # ROADMAP 2.183 (`OMR_KEY_SIGNATURE_CLAIM` + the register, both default ON since 2026-10-23): the key run is a claim in the register, consulted just below; this
+        # geometry gate runs only when that flag is switched off (it has been ON by default since 2026-10-23).
         in_key = None if _claimed_by.key_active() else _key_slots.key_slot_occupant(ev, box_row)
         if in_key is not None:
             detail.update(in_key["detail"])
@@ -2295,7 +2295,7 @@ def adjudicate_rest_is_not_a_rest(ev: Evidence) -> Ruling:
         # ROADMAP 2.100 (Sean 2026-10-12, tiles 3 and 13: "time signatures"):
         # a rest-class box standing in the column the system's printed time
         # signature occupies, read off the sibling staves' digit boxes.
-        # ROADMAP 2.177 (flag `OMR_METER_OBJECT`, default OFF): the meter's claim is the numerals' MEASURED box; with the flag ON the
+        # ROADMAP 2.177 (flag `OMR_METER_OBJECT`, LANDED ON 2026-10-20, default ON): the meter's claim is the numerals' MEASURED box; with the flag ON the
         # 18-space `meter_column` (which swallowed real eighth rests) is not consulted.
         # ROADMAP 2.181 (flag `OMR_CLAIMED_REGISTER`, default ON): the ONE register consult, in place of the 2.177 meter read; a
         # claim too weak to refuse NARROWS at the end instead.
