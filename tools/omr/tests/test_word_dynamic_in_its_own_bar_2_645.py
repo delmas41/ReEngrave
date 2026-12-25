@@ -1,4 +1,4 @@
-"""ROADMAP 2.645 (flag `OMR_WORD_DYNAMIC_WRITTEN_IN_ITS_OWN_BAR`, built OFF): a dynamic printed at the end of a word is written in the bar where its own letter is printed; the word stays where it begins.
+"""ROADMAP 2.645 (flag `OMR_WORD_DYNAMIC_WRITTEN_IN_ITS_OWN_BAR`, LANDED ON 2026-12-24): a dynamic printed at the end of a word is written in the bar where its own letter is printed; the word stays where it begins.
 
 The rows are REAL (`data_word_dynamic_own_bar_2645.json`, cut from the saved gathers of Litolff's full-size pages by `$S/l2645/mkfix.py`): the seven `sempre piu p` of page 7 (Flute, Oboe, Clarinet, Bassoon at the cell 11;
 Violin, Viola, Cello at the cell 12) whose p stands two bars on and is already written there; Violin I 63 `Pp dolce` whose letter stands in the word's own bar; and `p cresc. f` of page 1 (Litolff p1, 2.550's case).
@@ -71,16 +71,16 @@ def _written(run, text):
 class TestTheSevenSempreFiuP(unittest.TestCase):
 
     def test_off_the_p_is_written_twice(self):
-        """The control that can fail: with the switch unset the word's marking carries a p and the bar two on writes the same p."""
+        """The control that can fail: with the switch off (0) the word's marking carries a p and the bar two on writes the same p."""
         for n in SEMPRE:
-            run = _go(n, "")
+            run = _go(n, "0")
             kinds = [k for _x, k, _t in run.cells[CASES[n]["cell"]].directions]
             self.assertEqual(kinds, ["marking"], n)
             self.assertGreaterEqual(_written(run, "p"), 2, n)
 
     def test_on_the_word_stays_and_its_p_is_written_once_in_its_own_bar(self):
         for n in SEMPRE:
-            off, on = _go(n, ""), _go(n, "1")
+            off, on = _go(n, "0"), _go(n, "1")
             cell = CASES[n]["cell"]
             self.assertEqual([(k, t) for _x, k, t in on.cells[cell].directions], [("words", CASES[n]["markings"][0]["word"])], n)
             self.assertEqual(_written(on, "p"), _written(off, "p") - 1, n)          # exactly the extra goes
@@ -106,7 +106,7 @@ class TestTheSevenSempreFiuP(unittest.TestCase):
         """Violin and Viola: the mark in the bar two on is spelled `mp` (the u boxed as an m, ROADMAP 2.644's loss, the same in both arms); the word's p is part of it and is not written again."""
         for n in ("f078:7/0/5/12", "f078:7/0/7/12"):
             on = _go(n, "1")
-            self.assertEqual(_written(on, "p"), _written(_go(n, ""), "p") - 1, n)
+            self.assertEqual(_written(on, "p"), _written(_go(n, "0"), "p") - 1, n)
             self.assertEqual([k for _x, k, _t in on.cells[CASES[n]["cell"]].directions], ["words"], n)
             self.assertEqual(_written(on, "mp"), 1, n)
 
@@ -115,13 +115,13 @@ class TestWhatStays(unittest.TestCase):
 
     def test_pp_dolce_whose_letter_is_in_the_words_own_bar_is_not_touched(self):
         n = "f0259:2/0/7/14"
-        self.assertEqual(_go(n, "1").cells[14].directions, _go(n, "").cells[14].directions)
+        self.assertEqual(_go(n, "1").cells[14].directions, _go(n, "0").cells[14].directions)
         self.assertEqual(E.WORD_DYNAMIC_OWN_BAR_COUNTS.get("taken_off_the_word_written_in_its_own_bar", 0), 0)
 
     def test_p_cresc_f_is_handled_as_before(self):
         """2.550's real case (Litolff p1, two staves): the f stands at the next bar's note and is dropped from the marking by the twin check; the p of the word's own bar stays. Mine adds nothing."""
         for n in ("f013:1/0/2/1", "f013:1/0/6/1"):
-            off, on = _go(n, ""), _go(n, "1")
+            off, on = _go(n, "0"), _go(n, "1")
             self.assertEqual(on.cells[1].directions, off.cells[1].directions, n)
             self.assertEqual(E.WORD_DYNAMIC_OWN_BAR_COUNTS.get("taken_off_the_word_written_in_its_own_bar", 0), 0, n)
 
@@ -134,15 +134,16 @@ class TestWhatStays(unittest.TestCase):
             E._place_markings(rec, {"k": run})
         self.assertEqual([k for _x, k, _t in run.cells[11].directions], ["marking"])
 
-    def test_off_is_the_default(self):
+    def test_on_is_the_default_deny_list(self):
         with mock.patch.dict(os.environ, {}, clear=False):
             os.environ.pop(FLAG, None)
-            self.assertFalse(E.word_dynamic_in_its_own_bar_on())
-        for v in ("1", "true", "yes", "on"):
+            self.assertTrue(E.word_dynamic_in_its_own_bar_on())
+        for v in ("", "1", "true", "yes", "on", " ON "):
             with mock.patch.dict(os.environ, {FLAG: v}):
-                self.assertTrue(E.word_dynamic_in_its_own_bar_on())
-        with mock.patch.dict(os.environ, {FLAG: "0"}):
-            self.assertFalse(E.word_dynamic_in_its_own_bar_on())
+                self.assertTrue(E.word_dynamic_in_its_own_bar_on(), v)
+        for v in ("0", "false", "no", "off", " OFF "):
+            with mock.patch.dict(os.environ, {FLAG: v}):
+                self.assertFalse(E.word_dynamic_in_its_own_bar_on(), v)
 
 
 if __name__ == "__main__":

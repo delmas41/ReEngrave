@@ -7639,7 +7639,7 @@ def _place_markings(rec: Record, runs: Dict[str, StaffRun]) -> None:
     `<dynamics>` in print order. A cell with no `Q.MARKING`, or a marking the
     rule left unpaired, writes exactly what it wrote before.
 
-    ROADMAP 2.645 (flag `OMR_WORD_DYNAMIC_WRITTEN_IN_ITS_OWN_BAR`, built OFF): a dynamic at the end of a word whose own letter is printed, and written, in another bar is
+    ROADMAP 2.645 (flag `OMR_WORD_DYNAMIC_WRITTEN_IN_ITS_OWN_BAR`, LANDED ON 2026-12-24): a dynamic at the end of a word whose own letter is printed, and written, in another bar is
     taken off the word's marking (`_word_dynamics_in_their_own_bar`): the word stays where it begins, the dynamic stands in its own bar, never written twice.
     """
     own_bar_on = word_dynamic_in_its_own_bar_on()
@@ -7723,7 +7723,7 @@ def _dynamics_written_at_their_notes(rec: Record, run: StaffRun, cell_index: int
     return out
 
 
-#: ROADMAP 2.645 (built OFF; allow-list: 1, true, yes or on enables). A dynamic printed at the end of a word is written in the bar where its own letter is printed; the word
+#: ROADMAP 2.645 (LANDED ON 2026-12-24; deny-list: unset and empty are ON, 0, false, no or off disables). A dynamic printed at the end of a word is written in the bar where its own letter is printed; the word
 #: stays where it begins. Sean 2026-10-09 (2.550): *"If it is on a note, it starts on the note. If it's between notes, it impacts the next one coming up."* OURS: this agrees with
 #: that ruling -- the dynamic stands at the note its letter announces, never at the left edge of the word that happens to carry it.
 WORD_DYNAMIC_IN_ITS_OWN_BAR_ENV = "OMR_WORD_DYNAMIC_WRITTEN_IN_ITS_OWN_BAR"
@@ -7734,7 +7734,8 @@ WORD_DYNAMIC_OWN_BAR_LOG: List[Dict[str, Any]] = []
 
 
 def word_dynamic_in_its_own_bar_on() -> bool:
-    return os.environ.get(WORD_DYNAMIC_IN_ITS_OWN_BAR_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.645, LANDED ON 2026-12-24: unset and empty are ON; only 0/false/no/off disable."""
+    return os.environ.get(WORD_DYNAMIC_IN_ITS_OWN_BAR_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _observation_by_id(rec: Any, oid: str) -> Optional[Dict[str, Any]]:

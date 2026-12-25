@@ -10,6 +10,10 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-24 -- ROADMAP 2.642 and 2.645 LANDED ON (branch land-2.642; merges c3d984847 and cf618c81a)
+
+2.642, STAGED EXPORT (`lilypond._lily_event_marked` -> `no_writer_marks.with_slash_tremolo`): the single-slash tremolo the MusicXML already carries is written in the LilyPond file; switch `OMR_WRITE_THE_MARKS_THAT_HAD_NO_WRITER` ON by default (deny-list: unset or empty = ON; 0, false, no or off is the old file; `no_writer_marks.enabled`); ON adds 7 / 33 / 0 / 19 strokes on four records, MusicXML unchanged. 2.645, STAGED EXPORT (`export._place_markings` -> `_word_dynamics_in_their_own_bar`): a dynamic at the end of a word (`sempre piu p`) is not written again with the word when its own letter is written in its own bar; switch `OMR_WORD_DYNAMIC_WRITTEN_IN_ITS_OWN_BAR` ON by default (same deny-list; `export.word_dynamic_in_its_own_bar_on`); seven doubled p's on Litolff p7 gone, nothing else moved. One whole fast tier on the merged tree: NNNNN passed / 0 failed.
+
 ## 2026-12-24 -- 2.638 landed: a sign read by its own ink goes with its note, written blue (switch `OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE` ON by default; lane head c56b5b572; merge 549d97619)
 
 STAGED GATHER `gather.gather_sign_own_ink` (files `Q.SIGN_OWN_INK`), ADJUDICATE `adjudicators/sign_by_its_ink` (`Q.SIGN_BY_ITS_INK`), EXPORT `export.sign_by_its_ink_guess_of`; rule in `sign_by_its_ink.py`. A sharp, flat or natural read by its own ink but refused or left unowned keeps its reading and goes with the note level with it just after it on its own staff; that note is written blue with both readings. On nine truth pages: 6 wrong plain notes turned blue, 0 right notes changed, Sean's judged answers the same in both arms. Deny-list switch (unset is ON; off with `=0`). Fast tier on the merged tree: 15034 passed / 0 failed.
