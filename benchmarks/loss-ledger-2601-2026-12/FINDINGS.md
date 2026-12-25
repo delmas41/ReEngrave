@@ -5759,3 +5759,43 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   (a rest clipped by the bar crop); 8 ties running into the end of a system.
 - NOT VERIFIED (the probe's): ties matched by start-note geometry with windows of ours; whether `end_unanchored` is
   first caused by the cut or by the trace's own threshold (no replay); Novello not looked at this round.
+
+## 2.644 final: a dynamic's letters re-read from its own ink -- built OFF, every change written blue (2026-12-25 00:31; Opus lane, branch `lane-2.644` head 71d0f7a5c holding main 2393b3f9c; STAGED, all five stages; the manager checked the branch, compared the files and read the score sheets -- what the manager did not re-run is marked [lane])
+- CAUSE: on a scan the detector's letter boxes spell the dynamic, and spell it wrong in four repeatable ways -- a doubled or
+  tripled box turns ff into fff or ffff; one box over both letters turns ff into f; the s of sf is never boxed, so sf reads f; a
+  letter between two staves is boxed under both, the lower copy cut at the cell edge inside the upper, and a reader working one
+  staff at a time splits the word. The spelling was lost before the boxes were joined. The reader (`dynamic_letters_ink.py`, 837
+  lines, switch built OFF) counts the f and p strokes and looks for an s in the dynamic's own ink.
+- PROCESS LESSONS [lane]: the dry run outside the pipeline missed the cross-staff twin boxes -- the pipeline moved 1 Brahms
+  dynamic where the dry run promised 4, and only a read through all five stages showed it. Two "never" rules built from box
+  neighbours both failed on real cases (Brahms Cello 63 "piu f", Litolff p1 bar 19 "cresc. f"); the never that holds is read
+  from ink alone: how much blank paper lies left of the s (cut 0.65 of a staff space; words at or under 0.44, real sf at or over
+  0.85 -- a cut-off measured on two publishers, so under 4.7 it may only NARROW: every change is blue).
+- WHAT CHANGED IN THE WRITTEN FILE (manager's own count from `l2644/out3/*.on.musicxml` against `*.unset.musicxml`): 24
+  dynamics on the five records, EVERY ONE BLUE (`#1F6FEB`), none plain, nothing else in any file moved. The lane's report says
+  "31" in one place; its own lists add to 24 and so does the manager's count -- 24 stands. Brahms br014: 4 (P12 m33 f->ff, P13
+  m23 fff->ff, P2 and P3 m38 f->sf). Litolff f013: 7 (P1 m40 ff->sf; P4 m39, P6 m43 f->sf; P1, P2, P3, P10 m60 fff->ff). f0259: 8
+  (P1 m88, P2 m88, P5 m29, P8 m89, P9 m89, P10 m90 f->sf; P1 m90 nothing->sf; P1 m99 ffff->ff). f078: 3 (P1 m32 ppp->pp, P2 m52
+  ffff->ff, P9 m79 f->ff). Novello: 2 (p8 staves 14 and 16 bar 20, f->ff).
+- AGAINST HIS BARS (the lane's saved score sheets, read by the manager; only the dynamic row moves on any page): Brahms p4
+  wrong->right 2, unwritten->right 2; p1 nothing. Full-size Litolff (CARRIED truth, not approved by him): p1 3, p2 1, p3 4 (2 in
+  marked bars), p5 0, p7 1 + 1 unwritten->right, p8 1, p9 5 + 2 -- 15 wrong->right and 3 unwritten->right. right->wrong 0,
+  unwritten->wrong 0, right->gone 0 on every page. The wrong dynamics it repairs were HIDDEN (written plain) in 19 of the 22.
+  Novello's two are off his pages; the manager looked at the crop (`l2644/nov_final.png`): both print ff.
+- JUDGED [lane]: totals identical in both arms on all four records (br014 77/9, f013 2/5, f0259 3/5, f078 1/1): right->wrong 0.
+- UNSET ARM: `br014.unset.musicxml` and `f013.unset.musicxml` byte-identical to the main arm (manager's `cmp`; main 431e3c1ac).
+- INK OR BOX: ink -- the stroke counts, whether an s is there, the blank paper left of the s, the reference f height from the
+  page's own clear f. Box -- where to look, and WHICH WORD A LETTER BELONGS TO: cross-staff twins are still joined by one box
+  lying inside the other. That join is a box value and goes on the ledger, not to another round here.
+- TESTS [lane]: its own set 147 passed on the final head with no switch set; reach 0 unregistered; `flow_map --check` current.
+  Whole fast tier NOT run on the final head (it ran once earlier at d6d7e8f29: 4 failures, both causes fixed) -- the shared
+  landing run is the gate.
+- LEFTOVERS, each by its own cause, for the ledger: the cross-staff join by box containment (a count only: a same-ink-body test
+  keeps 673 of 686 twin pairs, loses 13, not looked at on crops); Novello p8 staff 15 bar 20 stays f where the print has ff (the
+  manager saw it on the crop; the dry run read ff, the pipeline does not -- not traced); Novello p4 ppp->pp moves in the dry run
+  and not in the pipeline; Litolff Violin 228 fz->ffz; the unboxed sf at Litolff Flute 283 and 286; a word dynamic (2.645) may
+  be written beside a blue letter guess -- no case seen.
+- LOCKS [lane's own account]: it released a page-read slot early twice (22:53, 23:33) and once ran an arm without a slot; the
+  final run held its slot until all twelve pids had exited.
+- NOT VERIFIED: the judged totals and the test counts are the lane's; main arms exist for br014 and f013 only; the Litolff
+  truth is carried.
