@@ -458,9 +458,11 @@ def verdict_lines(v: Dict[str, Any]) -> List[str]:
 # page-wide rows is not re-run; the far-head size pool and the page sizes are pre-pass and kept).
 
 #: the readers `gather()` calls AFTER the page-wide pass, inside its page loop, in order (pinned to `gather()`'s source by `gather_shape`)
-POST_PASS: Tuple[str, ...] = ("gather_half_note_heads_along_stem", "gather_signs_before_notes", "gather_family_positions")
-#: the module a post-pass reader lives in, where it is not gather.py or positions.py (ROADMAP 2.653: the sign before a note, read from the page's ink)
-POST_PASS_MODULES_2653: Dict[str, str] = {"gather_signs_before_notes": "tools.omr.staged.sign_before_note_ink"}
+POST_PASS: Tuple[str, ...] = ("gather_dynamic_letters_ink", "gather_half_note_heads_along_stem", "gather_signs_before_notes", "gather_family_positions")
+#: the module each post-pass reader lives in, where it is not gather.py or positions.py (ROADMAP 2.644: the dynamic's own-ink letters;
+#: ROADMAP 2.653: the sign before a note, read from the page's ink)
+POST_PASS_MODULES: Dict[str, str] = {"gather_dynamic_letters_ink": "tools.omr.staged.dynamic_letters_ink",
+                                     "gather_signs_before_notes": "tools.omr.staged.sign_before_note_ink"}
 #: the rebuilt inputs' calls, in `gather()`'s order (pinned by `gather_shape`: each must stand in `gather()`'s page loop before the pass, in this order)
 REBUILD_CALLS: Tuple[str, ...] = ("gather_geometry", "attach", "gather_barline_columns", "gather_page_strokes", "gather_bracket_claim", "gather_stroke_map",
                                   "gather_one_heads", "attach", "gather_accidental_family")
@@ -554,8 +556,9 @@ def list_steps() -> str:
             out.append("     files: its own rows (claims nothing)")
     for s in POST_PASS:
         out.append("   %-28s after the pass [from]" % s)
-        out.append("     reads: the page stroke map and every claim (half-note heads), the page's raw ink, its boxes and its claims (signs before notes), "
-                   "every row before it (family positions); files its own rows")
+        out.append("     reads: the page's ink and its letter, staff-line and word rows (dynamic letters' ink), the page stroke map and every claim "
+                   "(half-note heads), the page's raw ink, its boxes and its claims (signs before notes), every row before it (family positions); "
+                   "files its own rows")
     return "\n".join(out)
 
 
@@ -1023,7 +1026,7 @@ def code_check(commit: Optional[str], step: str, graph: Optional[CodeGraph] = No
     steps = pass_steps() + list(POST_PASS)
     after_roots: List[Tuple[str, str]] = []
     for s in steps[steps.index(step):]:
-        after_roots += _step_target(s) or ([(POST_PASS_MODULES_2653[s], s)] if s in POST_PASS_MODULES_2653
+        after_roots += _step_target(s) or ([(POST_PASS_MODULES[s], s)] if s in POST_PASS_MODULES
                                            else [("tools.omr.staged.gather", s), ("tools.omr.staged.positions", s)])
     after = graph.reach(after_roots)
     reads_unrebuilt: List[str] = []                 # code the step onward MAY reach that reads a field the record does not hold: guarded at run time
@@ -1459,6 +1462,7 @@ def _run_page(app: _Appender, rows: Sequence[Tuple[dict, str]], reg: Dict[str, A
     before `step` must give back the record's rows. Returns per step: rows filed, kept or fresh, seconds."""
     from . import bracket_ink as BRI
     from . import gather as G
+    from . import dynamic_letters_ink as DLI
     from . import half_note_heads_along_stem as HN
     from . import page_pass as PP
     from . import positions as POS
@@ -1516,6 +1520,8 @@ def _run_page(app: _Appender, rows: Sequence[Tuple[dict, str]], reg: Dict[str, A
                 n_unrebuilt = len(UNREBUILT_READS)
                 if s in PP.CALLS or s in outside:
                     PP.run_page_pass(ctx, only={s})
+                elif s == "gather_dynamic_letters_ink":
+                    DLI.gather_dynamic_letters_ink(log, pws)          # files nothing unless its switch is on (it reads the page's own ink)
                 elif s == "gather_half_note_heads_along_stem":
                     if HN.enabled():
                         G.gather_half_note_heads_along_stem(log, pws, inp["local"], inp["page_map"], progress=progress)

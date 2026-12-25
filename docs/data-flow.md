@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 165 LIVE, 9 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 25 gaps; 413 flag predicates; 33 record calls this map cannot resolve.
+Today: 166 LIVE, 9 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 25 gaps; 415 flag predicates; 33 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -335,9 +335,9 @@ The opening or closing wedge between staves (crescendo / diminuendo).
 The letters p, f, sf ... under a staff.
 
 - **found from**: box, box+ink
-- **readers** (GATHER): `gather.py:gather_dynamic_letters` [box] runs; `gather.py:gather_letter_look` [box+ink] runs; `positions.py:gather_band_positions` [box dynamic_band_position] OFF by default
+- **readers** (GATHER): `gather.py:gather_dynamic_letters` [box] runs; `gather.py:gather_letter_look` [box+ink] runs; `positions.py:gather_band_positions` [box dynamic_band_position] OFF by default; `dynamic_letters_ink.py:file_page` [box+ink] runs
 - **claims**: `dynamic` (stroke-owner tier 6 of 8, claim order 4 of 13 (word_dynamic)) OWNS its ink (a later box on it is refused)
-- **hands on** (facts): `dynamic`, `dynamic_anchor`, `dynamic_band_position` (ONLY-BEHIND-AN-OFF-FLAG), `dynamic_is_not_a_dynamic`, `dynamic_letter`, `dynamic_letter_neighbours`, `letter_look_cover`
+- **hands on** (facts): `dynamic`, `dynamic_anchor`, `dynamic_band_position` (ONLY-BEHIND-AN-OFF-FLAG), `dynamic_is_not_a_dynamic`, `dynamic_letter`, `dynamic_letter_neighbours`, `dynamic_letters_ink`, `letter_look_cover`
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `glyph_box`, `glyph_conf`
 - **decided by** (ADJUDICATE): `adjudicate_dynamic_anchor` -> `dynamic_anchor`; `adjudicate_dynamic_is_not_a_dynamic` -> `dynamic_is_not_a_dynamic`; `adjudicate_dynamic` -> `dynamic`
 - **read by GATHER** (1): `gather.py:gather_page_claims`
@@ -360,6 +360,7 @@ A printed word in the music: legato, Allegro con brio.
 - **hands on** (facts): `direction`, `direction_band_position` (NOT-IN-USE), `direction_word`
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`
 - **decided by** (ADJUDICATE): `adjudicate_direction` -> `direction`
+- **read by GATHER** (1): `dynamic_letters_ink.py:file_page`
 - **read by ADJUDICATE** (8): `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/ownership.py:_closest_sides`, `adjudicators/ownership.py:_wedge_page_binding`, `adjudicators/text.py:_catalog_near_miss_words`, `adjudicators/text.py:_ink_echo_words`, `adjudicators/text.py:adjudicate_dynamic`, `adjudicators/text.py:unread_text_lines`, `adjudicators/unread_mark.py:_text_and_dynamic_boxes`
 - **read by EVALUATE** (3): `consequences.py:_marking_words`, `consequences.py:_missed_rest_witness`, `rule pair_word_and_dynamic`
 - **read by EXPORT** (3): `export.py:_other_mark_boxes`, `export.py:_place_direction_words`, `export.py:to_musicxml`
@@ -523,7 +524,7 @@ The five lines of a part, and the staves played together as one system.
 - **claims**: `staff_line` (claim order 1 of 13 (staff_line)) OWNS its ink (a later box on it is refused)
 - **hands on** (facts): `gap_bridging` (FILED-BUT-NEVER-READ), `staff_extent`, `staff_lines`, `staff_ordinal`, `staff_skew`, `staff_spacing`, `system_membership` (FILED-BUT-NEVER-READ), `system_staff_count`
 - **decided by** (ADJUDICATE): `adjudicate_staff_ordinal` -> `staff_ordinal`; `adjudicate_system_membership` -> `system_membership`; `adjudicate_system_staff_count` -> `system_staff_count`
-- **read by GATHER** (2): `gather.py:gather_head_place_second_look`, `gather.py:gather_stem_end_ledger_ink`
+- **read by GATHER** (3): `dynamic_letters_ink.py:file_page`, `gather.py:gather_head_place_second_look`, `gather.py:gather_stem_end_ledger_ink`
 - **read by ADJUDICATE** (34): `adjudicators/family_precision.py:_ledger_geometry`, `adjudicators/family_precision.py:_rest_line_shape`, `adjudicators/family_precision.py:_staff_page_geometry`, `adjudicators/identity.py:_staves_printed`, `adjudicators/identity.py:adjudicate_part_partition`, `adjudicators/identity.py:adjudicate_slot_index`, `adjudicators/key_change.py:adjudicate_key_change`, `adjudicators/movement.py:adjudicate_movement_start` +26 more
 - **read by EVALUATE** (1): `consequences.py:_bar_heads_are_clean`
 - **read by EXPORT** (3): `export.py:_beyond_owner_view.lines`, `export.py:_clipped_piece_of_the_next_staff`, `export.py:build`
@@ -608,7 +609,7 @@ Which edition and movement this is; scanned or engraved.
 
 ## PART 2 -- by fact
 
-- **LIVE** (165): `accidental`, `accidental_is_not_an_accidental`, `accidental_owner`, `accidental_staff_position`, `arc_box`, `arc_ink_shape`, `arc_is_not_an_arc`, `arc_kind`, `arc_owner`, `arpeggiato_is_not_an_arpeggiato`, `articulation_is_not_an_articulation`, `articulation_mark`, `articulation_owner`, `aug_dot`, `barline_column`, `beam_ink_at_stem`, `beam_stroke`, `beam_stroke_ink`, `bracket_block`, `cell_box`, `cell_ink_pieces`, `cell_staff_space`, `claimed_area`, `clef`, `clef_seed`, `direction`, `direction_word`, `document_identity`, `dot_role`, `dot_staff_position`, `dot_stroke_ink`, `duration`, `dynamic`, `dynamic_anchor`, `dynamic_is_not_a_dynamic`, `dynamic_letter`, `dynamic_letter_neighbours`, `empty_bar_rest_search`, `empty_bar_whole_rest`, `endings`, `event`, `far_head_ledger_position`, `far_head_owner_ledger`, `fermata_mark`, `fermata_owner`, `flag`, `flag_is_not_a_flag`, `glyph_band_distance`, `glyph_box`, `glyph_conf`, `glyph_ladder`, `glyph_owner`, `glyph_strokes`, `group_symbol`, `half_note_head_place`, `half_note_heads_along_stem`, `head_ink`, `head_ink_is_a_rest`, `head_line_cut`, `head_oval`, `head_place_second_look`, `head_stem`, `head_stem_reach`, `hollow_head_picture_finds`, `ink`, `input_domain`, `instrument`, `key_change`, `key_change_group`, `key_signature`, `keysig_clef_fit`, `keysig_marker`, `keysig_marker_is_not_a_marker`, `keysig_run_position`, `keysig_template_fit`, `ledger_ink_under`, `ledger_is_not_a_ledger`, `ledger_owner_density`, `ledger_rung_ink`, `letter_look_cover`, `margin_label`, `mark_group`, `mark_shape`, `marking`, `measure_partition`, `meter`, `meter_cut_sign`, `meter_glyph`, `meter_ocr`, `meter_template`, `meter_template_at_bar`, `movement_spans`, `narrow_box_shape`, `notehead_class`, `notehead_ink`, `notehead_is_a_whole_rest`, `notehead_is_an_eighth_rest`, `notehead_is_not_a_notehead`, `notehead_letter_ink`, `notehead_position`, `notehead_recentre`, `notehead_staff_position`, `notehead_staff_position_ink`, `notehead_stem_cross_ink`, `off_staff_by_own_ink`, `onset_column`, `ornament_mark`, `ornament_owner`, `ottava_owner`, `page_arc`, `page_arc_binding`, `page_mark`, `page_mark_owner`, `page_size`, `page_span`, `page_stroke`, `part_key`, `part_name`, `part_partition`, `pedal_owner`, `pitch`, `printed_bar_number`, `repeat_barline`, `repeat_dots`, `rest`, `rest_ink_contact`, `rest_is_not_a_rest`, `roster_entry`, `sign_before_note`, `sign_by_its_ink`, `sign_own_ink`, `slot_index`, `stacked_head_fit`, `staff_extent`, `staff_group`, `staff_lines`, `staff_ordinal`, `staff_skew`, `staff_spacing`, `stem`, `stem_direction`, `stem_end_head_ledger_ink`, `stem_head_contact`, `stem_slash`, `stem_tip_ink`, `stem_value`, `stroke`, `stroke_owner`, `system_arc`, `system_key`, `system_staff_count`, `tie_pair`, `tremolo_binding`, `tuplet_marker`, `tuplet_marker_is_not_a_marker`, `tuplet_ratio`, `unboxed_ink_is_a_rest`, `unboxed_rest_shape`, `unison_voices`, `unread_mark`, `voices`, `volta_bracket`, `volta_numeral`, `wedge_anchor`, `wedge_box`
+- **LIVE** (166): `accidental`, `accidental_is_not_an_accidental`, `accidental_owner`, `accidental_staff_position`, `arc_box`, `arc_ink_shape`, `arc_is_not_an_arc`, `arc_kind`, `arc_owner`, `arpeggiato_is_not_an_arpeggiato`, `articulation_is_not_an_articulation`, `articulation_mark`, `articulation_owner`, `aug_dot`, `barline_column`, `beam_ink_at_stem`, `beam_stroke`, `beam_stroke_ink`, `bracket_block`, `cell_box`, `cell_ink_pieces`, `cell_staff_space`, `claimed_area`, `clef`, `clef_seed`, `direction`, `direction_word`, `document_identity`, `dot_role`, `dot_staff_position`, `dot_stroke_ink`, `duration`, `dynamic`, `dynamic_anchor`, `dynamic_is_not_a_dynamic`, `dynamic_letter`, `dynamic_letter_neighbours`, `dynamic_letters_ink`, `empty_bar_rest_search`, `empty_bar_whole_rest`, `endings`, `event`, `far_head_ledger_position`, `far_head_owner_ledger`, `fermata_mark`, `fermata_owner`, `flag`, `flag_is_not_a_flag`, `glyph_band_distance`, `glyph_box`, `glyph_conf`, `glyph_ladder`, `glyph_owner`, `glyph_strokes`, `group_symbol`, `half_note_head_place`, `half_note_heads_along_stem`, `head_ink`, `head_ink_is_a_rest`, `head_line_cut`, `head_oval`, `head_place_second_look`, `head_stem`, `head_stem_reach`, `hollow_head_picture_finds`, `ink`, `input_domain`, `instrument`, `key_change`, `key_change_group`, `key_signature`, `keysig_clef_fit`, `keysig_marker`, `keysig_marker_is_not_a_marker`, `keysig_run_position`, `keysig_template_fit`, `ledger_ink_under`, `ledger_is_not_a_ledger`, `ledger_owner_density`, `ledger_rung_ink`, `letter_look_cover`, `margin_label`, `mark_group`, `mark_shape`, `marking`, `measure_partition`, `meter`, `meter_cut_sign`, `meter_glyph`, `meter_ocr`, `meter_template`, `meter_template_at_bar`, `movement_spans`, `narrow_box_shape`, `notehead_class`, `notehead_ink`, `notehead_is_a_whole_rest`, `notehead_is_an_eighth_rest`, `notehead_is_not_a_notehead`, `notehead_letter_ink`, `notehead_position`, `notehead_recentre`, `notehead_staff_position`, `notehead_staff_position_ink`, `notehead_stem_cross_ink`, `off_staff_by_own_ink`, `onset_column`, `ornament_mark`, `ornament_owner`, `ottava_owner`, `page_arc`, `page_arc_binding`, `page_mark`, `page_mark_owner`, `page_size`, `page_span`, `page_stroke`, `part_key`, `part_name`, `part_partition`, `pedal_owner`, `pitch`, `printed_bar_number`, `repeat_barline`, `repeat_dots`, `rest`, `rest_ink_contact`, `rest_is_not_a_rest`, `roster_entry`, `sign_before_note`, `sign_by_its_ink`, `sign_own_ink`, `slot_index`, `stacked_head_fit`, `staff_extent`, `staff_group`, `staff_lines`, `staff_ordinal`, `staff_skew`, `staff_spacing`, `stem`, `stem_direction`, `stem_end_head_ledger_ink`, `stem_head_contact`, `stem_slash`, `stem_tip_ink`, `stem_value`, `stroke`, `stroke_owner`, `system_arc`, `system_key`, `system_staff_count`, `tie_pair`, `tremolo_binding`, `tuplet_marker`, `tuplet_marker_is_not_a_marker`, `tuplet_ratio`, `unboxed_ink_is_a_rest`, `unboxed_rest_shape`, `unison_voices`, `unread_mark`, `voices`, `volta_bracket`, `volta_numeral`, `wedge_anchor`, `wedge_box`
 - **ONLY-BEHIND-AN-OFF-FLAG** (9): `dynamic_band_position`, `meter_glyph_position`, `meter_ocr_at_bar`, `page_beam`, `page_beam_tip`, `page_stem`, `second_hollow`, `sign_before_note_ink`, `wedge_band_position`
 - **FILED-BUT-NEVER-READ** (7): `barline_column_fit`, `beam_stem_join`, `beam_stem_levels`, `gap_bridging`, `page_beam_ink`, `system_membership`, `vertical_run`
 - **READ-ONLY-INSIDE-GATHER** (1): `dossier_fact`
@@ -898,7 +899,7 @@ Which edition and movement this is; scanned or engraved.
 - `direction_word` filed by: GATHER `gather.py:gather_direction_words`
 - `direction_word` abstained by (not a producer): `gather.py:_direction_cells_abstain`, `gather.py:gather_direction_words`
 - `direction_word` declared in `wants` (not a read): `adjudicate_arc_kind`, `adjudicate_direction`, `adjudicate_dynamic`, `adjudicate_movement_start`, `adjudicate_unread_mark`, `adjudicate_wedge_anchor`
-- `direction_word` read by GATHER: `gather.py:gather_page_claims`
+- `direction_word` read by GATHER: `dynamic_letters_ink.py:file_page`, `gather.py:gather_page_claims`
 - `direction_word` read by ADJUDICATE: `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/ownership.py:_closest_sides`, `adjudicators/ownership.py:_wedge_page_binding`, `adjudicators/text.py:_catalog_near_miss_words`, `adjudicators/text.py:_ink_echo_words`, `adjudicators/text.py:adjudicate_direction`, `adjudicators/text.py:adjudicate_dynamic`, `adjudicators/text.py:unread_text_lines`, `adjudicators/unread_mark.py:_text_and_dynamic_boxes`
 - `direction_word` read by EVALUATE: `consequences.py:_marking_words`, `consequences.py:_missed_rest_witness`
 - `direction_word` read by EXPORT: `export.py:_other_mark_boxes`
@@ -997,7 +998,7 @@ Which edition and movement this is; scanned or engraved.
 - `dynamic_letter` filed by: GATHER `gather.py:gather_dynamic_letters`
 - `dynamic_letter` abstained by (not a producer): `gather.py:gather_dynamic_letters`
 - `dynamic_letter` declared in `wants` (not a read): `adjudicate_direction`, `adjudicate_dynamic`, `adjudicate_dynamic_anchor`, `adjudicate_dynamic_is_not_a_dynamic`, `adjudicate_unread_mark`
-- `dynamic_letter` read by GATHER: `gather.py:gather_page_claims`
+- `dynamic_letter` read by GATHER: `dynamic_letters_ink.py:file_page`, `gather.py:gather_page_claims`
 - `dynamic_letter` read by ADJUDICATE: `adjudicators/family_precision.py:adjudicate_dynamic_is_not_a_dynamic`, `adjudicators/text.py:adjudicate_dynamic`, `adjudicators/text.py:adjudicate_dynamic_anchor`, `adjudicators/text.py:unread_text_lines`, `adjudicators/unread_mark.py:_text_and_dynamic_boxes`
 - `dynamic_letter` belongs to: `--mark dynamic`
 
@@ -1009,6 +1010,14 @@ Which edition and movement this is; scanned or engraved.
 - `dynamic_letter_neighbours` read by GATHER: `gather.py:gather_page_claims`
 - `dynamic_letter_neighbours` read by ADJUDICATE: `adjudicators/text.py:_ink_is_the_words`, `adjudicators/text.py:adjudicate_dynamic`, `adjudicators/text.py:unread_text_lines`
 - `dynamic_letter_neighbours` belongs to: `--mark dynamic`
+
+### `dynamic_letters_ink` (Q.DYNAMIC_LETTERS_INK) -- LIVE
+
+- `dynamic_letters_ink` filed by: GATHER `dynamic_letters_ink.py:file_page`
+- `dynamic_letters_ink` abstained by (not a producer): `dynamic_letters_ink.py:file_page`
+- `dynamic_letters_ink` declared in `wants` (not a read): `adjudicate_dynamic`
+- `dynamic_letters_ink` read by ADJUDICATE: `adjudicators/text.py:adjudicate_dynamic`
+- `dynamic_letters_ink` belongs to: `--mark dynamic`
 
 ### `empty_bar_rest_search` (Q.EMPTY_BAR_REST_SEARCH) -- LIVE
 
@@ -1934,7 +1943,7 @@ Which edition and movement this is; scanned or engraved.
 
 - `staff_lines` filed by: GATHER `gather.py:gather_geometry`
 - `staff_lines` declared in `wants` (not a read): `adjudicate_articulation_is_not_an_articulation`, `adjudicate_articulation_owner`, `adjudicate_duration`, `adjudicate_glyph_owner`, `adjudicate_ledger_is_not_a_ledger`, `adjudicate_movement_start`, `adjudicate_notehead_is_a_whole_rest`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_ottava_owner`, `adjudicate_page_arc_binding`, `adjudicate_rest_is_not_a_rest`, `adjudicate_slot_index`, `adjudicate_unread_mark`, `adjudicate_voices`, `adjudicate_wedge_anchor`
-- `staff_lines` read by GATHER: `gather.py:gather_head_place_second_look`, `gather.py:gather_stem_end_ledger_ink`
+- `staff_lines` read by GATHER: `dynamic_letters_ink.py:file_page`, `gather.py:gather_head_place_second_look`, `gather.py:gather_stem_end_ledger_ink`
 - `staff_lines` read by ADJUDICATE: `adjudicators/family_precision.py:_ledger_geometry`, `adjudicators/family_precision.py:_rest_line_shape`, `adjudicators/family_precision.py:_staff_page_geometry`, `adjudicators/identity.py:_staves_printed`, `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/notehead_precision.py:_staff_geometry`, `adjudicators/ownership.py:_hairpin_separates`, `adjudicators/ownership.py:_ties_and_slurs_judged_by_ink.staff_of`, `adjudicators/ownership.py:_unread_head_ink`, `adjudicators/ownership.py:_wedge_page_binding.lines`, `adjudicators/ownership.py:adjudicate_articulation_owner.neighbour_or`, `adjudicators/ownership.py:adjudicate_ottava_owner`, `adjudicators/ownership.py:adjudicate_page_arc_binding`, `adjudicators/ownership.py:staff_geometry`, `adjudicators/rhythm.py:_rest_hangs_from_own_line`, `adjudicators/rhythm.py:_rest_slot`, `adjudicators/rhythm.py:adjudicate_notehead_is_a_whole_rest`, `adjudicators/unread_mark.py:_staff_lines_page`
 - `staff_lines` read by EVALUATE: `consequences.py:_bar_heads_are_clean`
 - `staff_lines` read by EXPORT: `export.py:_beyond_owner_view.lines`, `export.py:_clipped_piece_of_the_next_staff`, `export.py:build`

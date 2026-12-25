@@ -461,6 +461,12 @@ class Q(_Vocab):
     #: Filed by `gather._file_off_staff_own_ink` inside `gather_far_head_ledger_positions` (a head read "ledger_1" is also asked of the
     #: ledger reader); read only by `adjudicate_notehead_position`. Decides nothing.
     OFF_STAFF_BY_OWN_INK = "off_staff_by_own_ink"
+    #: ROADMAP 2.644 (switch `OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK`, landed ON 2026-12-25): what ONE dynamic's own ink shows, per run of its letter
+    #: boxes on the cell -- value {"f": f strokes, "p": p strokes, "s": an s or not} (each None where the ink is silent); detail: the letter
+    #: boxes (`letters`, glyph keys), how close each call came, the nevers that fired, the page's own clear-letter heights and the line
+    #: thickness measured at the dynamic. Filed by `dynamic_letters_ink.gather_dynamic_letters_ink` (GATHER, after the word reader); read
+    #: only by `adjudicate_dynamic` with the switch ON. Decides nothing.
+    DYNAMIC_LETTERS_INK = "dynamic_letters_ink"
     #: ADJUDICATE's decision of a far head's staff position
     #: (`adjudicate_notehead_position`): the ledger reading where the ledger
     #: reader made one, and ABSTAINED where it could not -- the geometry
@@ -2729,6 +2735,8 @@ CLAIMS: "dict[str, str]" = {
     #: ROADMAP 2.635 (A): whether the head's own ink shows a short line through it -- the lines found, through or touching, are
     #: interpretations of the ink, as the ledger count's are.
     "OFF_STAFF_BY_OWN_INK": CLAIM.INTERPRETATION,
+    #: ROADMAP 2.644: how many strokes of each letter, and whether an s, a dynamic's own ink shows -- an interpretation of the ink.
+    "DYNAMIC_LETTERS_INK": CLAIM.INTERPRETATION,
     #: ROADMAP 2.58b: a RELATION between boxes already drawn (their page
     #: overlap) -- a measurement of the boxes, not a reading of new ink.
     "MARK_GROUP": CLAIM.MEASUREMENT,
@@ -3263,6 +3271,9 @@ class READERS(_Vocab):
     #: finder's reading) -- the same page raster as `LEDGER_FARHEAD` but a different reading of it (lines through or touching the head's
     #: own rows, never rungs from the box)
     FIRST_LEDGER_INK = "first_ledger_ink"
+    #: ROADMAP 2.644: a dynamic's letters read from its own ink (`dynamic_letters_ink`): the page's ORIGINAL raster, staff lines lifted at
+    #: their measured thickness, sizes from the page's own clear letters -- the detector's letter boxes only say where to look
+    DYNAMIC_LETTERS_INK = "dynamic_letters_ink"
     #: ROADMAP 2.653: the ink layer (`ink_shape_layer`, called by `sign_before_note_ink`): the page's RAW raster, staff lines left in, each
     #: kind's shape learned from this page's own clean examples -- the detector's boxes only say where to look
     INK_SHAPE_LAYER = "ink_shape_layer"

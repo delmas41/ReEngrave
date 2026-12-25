@@ -20145,6 +20145,11 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # are claimed or blanked). Files `Q.PAGE_ARC` rows only; claims nothing, decides nothing; step 2 (`page_arc_bind`, ROADMAP 2.305) reads the rows and binds them.
             from . import page_arcs as _page_arcs
             _page_arcs.gather_page_arcs(log, pws, cells, local, page_map_pre, progress=progress)
+        # ROADMAP 2.644 (switch OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK, landed ON 2026-12-25): each dynamic's letters read from its own ink, AFTER the page-wide
+        # pass (either driver): the word reader's rows (a read word's ink is cut out first) and the letter rows are on the log. Files
+        # `Q.DYNAMIC_LETTERS_INK` only, claims nothing, decides nothing.
+        from . import dynamic_letters_ink as _dynamic_letters_ink
+        _dynamic_letters_ink.gather_dynamic_letters_ink(log, pws)
         # ROADMAP 2.614 (flag OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM, default ON): a half note's head read along its stem, at each line and space,
         # against this page's own half-note pictures. AFTER every claim and the glyph strokes (it reads them), on the page stroke map; decides nothing.
         from . import half_note_heads_along_stem as _HN
