@@ -137,7 +137,6 @@
   "tools/omr/tests/test_part_instrument_check.py": 0.01,
   "tools/omr/tests/test_lineup_swap.py": 0.01,
   "tools/omr/tests/test_clef_locator.py": 0.01,
-  "tools/omr/tests/test_staff_course_2_529.py": 1.3,
   "tools/omr/tests/test_staff_geometry_json.py": 1.23,
   "tools/omr/tests/test_cell_line_find.py": 0.3,
   "tools/omr/tests/test_key_signature.py": 0.93,
