@@ -1,11 +1,10 @@
-"""ROADMAP 2.663 -- a note's length: a weaker reading never overrules a stronger one unweighed (STAGED ADJUDICATE / EVALUATE; five switches, all
-default OFF). Every case below is a real row of a judged holdout of the 2.660 study (full-size Litolff, carried truth; Brahms p1/p4, his truth) --
+"""ROADMAP 2.663 -- a note's length: a weaker reading never overrules a stronger one unweighed (STAGED ADJUDICATE; four switches, all
+default OFF; rule S was STOPPED: Sean's judged stem tiles 1, 6/7, 13 decide the very cases it would leave undecided). Every case below is a real row of a judged holdout of the 2.660 study (full-size Litolff, carried truth; Brahms p1/p4, his truth) --
 the numbers are the gathered values, copied -- with a control that the rule's NEVER keeps.
 
 A `OMR_END_NOTE_KEEPS_ITS_BEAM`     `beam_ink.join_count`: Litolff p1 Oboes bar 18 D5 (holdout 1, `glyph/1/0/1/1/6`), stem 39 on beam stroke 18.
 B `OMR_HAIR_OF_WHITE_IS_NOT_A_HALF` `rhythm.white_is_a_hair`: holdouts 3, 9, 10, 22; the real half Litolff p5 `glyph/5/1/0/11/9` stays a half.
 C `OMR_SPECK_IS_NOT_A_DOT`          `aug_dot_join.is_a_speck`: holdouts 5, 12, 19's dot boxes; the Brahms p1 Horn dot and p4 Violin dot stay dots.
-S `OMR_TWO_STEM_MATES_DISAGREE_UNDECIDED` `stem_value.most_likely_reading`: holdout 23 (black Ab4 decided under a half F4) -> the black.
 H `OMR_HOOK_COUNT_ALONE_IS_GUESSED` `rhythm.hook_count_alone_guess`: the value stays, written blue.
 """
 from __future__ import annotations
@@ -17,7 +16,6 @@ from unittest import mock
 from tools.omr.staged import beam_ink as BI
 from tools.omr.staged.adjudicators import aug_dot_join as ADJ
 from tools.omr.staged.adjudicators import rhythm as R
-from tools.omr.staged.adjudicators import stem_value as SV
 
 
 def _read(c):
@@ -138,26 +136,6 @@ def test_c_switch_is_off_unset():
     with mock.patch.dict(os.environ, {ADJ.SPECK_IS_NOT_A_DOT_ENV: ""}):
         assert not ADJ.speck_is_not_a_dot_enabled()
         assert ADJ.dot_is_a_speck(None, SimpleNamespace(subject=None, value=None, detail={})) is None
-
-
-# ── S: two stem-mates that disagree ───────────────────────────────────────────────────────────────────────────────────────────────────────
-def test_s_most_likely_reading_is_the_one_on_no_lone_mark():
-    half, black = (2.0, 0, 0), (1.0, 0, 0)
-    # holdout 22/23 (Litolff p9 Bassoon bar 279): the stem's evidence said half (22's hair of white), 23 read black -- tie, the black is likelier
-    assert SV.most_likely_reading([half, black], {half: 1, black: 1}) == black
-    dotted, plain = (2.0, 0, 1), (2.0, 0, 0)
-    # holdout 11 (p2 Bassoons bar 52): the stem-mate's speck made it dotted, Eb3 read plain -- the undotted is likelier
-    assert SV.most_likely_reading([dotted, plain], {dotted: 1, plain: 1}) == plain
-    # holdout 21 (p9 Bassoon bar 278): Ab4 counted its beam (eighth), a box on the same stem counted none -- the beam seen is likelier
-    eighth, quarter = (1.0, 1, 0), (1.0, 0, 0)
-    assert SV.most_likely_reading([quarter, eighth], {quarter: 1, eighth: 1}) == eighth
-    # more heads read one way: theirs
-    assert SV.most_likely_reading([half, black], {half: 2, black: 1}) == half
-
-
-def test_s_switch_is_off_unset():
-    with mock.patch.dict(os.environ, {SV.STEM_MATES_WEIGHED_ENV: ""}):
-        assert not SV.stem_mates_weighed_enabled()
 
 
 # ── H: a counted hook with no flag box is a guess ─────────────────────────────────────────────────────────────────────────────────────────

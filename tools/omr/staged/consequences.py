@@ -1079,22 +1079,6 @@ def _white_guess_settled_by_the_stem(log: Log, subject: Subject, own: Verdict, s
     return False
 
 
-def _stem_mates_guess_on_the_head(mates_guess: Dict[str, Any], stem_value: Verdict, new_value: Dict[str, Any], own: Verdict) -> Dict[str, Any]:
-    """ROADMAP 2.663 rule S: the blue guess a head carries where its stem's heads disagreed -- the value written (the stem's most likely reading, or
-    the majority's) chosen, the other readings beside it (EXPORT `head_ink_guess_of` draws it blue)."""
-    keys = ("beats", "written", "dots", "beam_levels")
-    chosen = {k: new_value.get(k) for k in keys}
-    cands = [dict(chosen, support=2.0)]
-    others = ([c.value for c in stem_value.candidates if isinstance(c.value, dict)] if stem_value.outcome is Outcome.NARROWED
-              else ([own.value] if own.outcome is Outcome.DECIDED and isinstance(own.value, dict) else []))
-    for o in others:
-        c = {k: o.get(k) for k in keys}
-        if c.get("written") != chosen.get("written") or c.get("dots") != chosen.get("dots") or c.get("beam_levels") != chosen.get("beam_levels"):
-            cands.append(dict(c, support=1.0))
-    return {"rule": mates_guess.get("rule"), "chosen": chosen, "candidates": cands, "marks_blue": True, "files_under": str(Q.DURATION),
-            **({"likely_misread": True} if mates_guess.get("rule") == "stem_mates_majority" else {})}
-
-
 @rule(consequence=Consequence.SHARE_STEM_VALUE,
       cause=Q.STEM_VALUE, effect=Q.DURATION, scope=Kind.GLYPH,
       single_pass=True,
@@ -1138,29 +1122,16 @@ def share_stem_value(log: Log, subject: Subject,
     # argument: it is the verdict the rule acts on, and `reach` finds a
     # consumer only where a body reads the quantity.
     stem_value = log.verdict(Q.STEM_VALUE, subject) or stem_value
-    from .adjudicators import stem_value as _SV
-    mates_guess = ((stem_value.detail or {}).get(_SV.STEM_MATES_GUESS_KEY)
-                   if _SV.stem_mates_weighed_enabled() and stem_value.reason in (_SV.STEM_MATES_DISAGREE_REASON, _SV.STEM_MATES_MAJORITY_REASON)
-                   else None)
-    if mates_guess is not None and stem_value.outcome is Outcome.NARROWED:
-        # ROADMAP 2.663 rule S: the stem is not decided between its heads' readings; every head is written blue with the most likely one (Sean
-        # 2026-11-09), never two values on one stem -- the reading is the stem's guess, carried with its candidates
-        best = next((c.value for c in stem_value.candidates if isinstance(c.value, dict) and c.support >= 2.0), None)
-        if best is None:
-            return []
-        value = best
-    elif stem_value.outcome is not Outcome.DECIDED:
+    if stem_value.outcome is not Outcome.DECIDED:
         return []
-    else:
-        value = stem_value.value
+    value = stem_value.value
     if not isinstance(value, dict):
         return []
     own = log.verdict(Q.DURATION, subject)
     if own is None or own.outcome is Outcome.ABSTAINED or _is_rest(own):
         return []
     if own.outcome is Outcome.DECIDED and _same_value(own.value, value):
-        if not (mates_guess is not None and stem_value.outcome is Outcome.NARROWED) \
-                and not _white_guess_settled_by_the_stem(log, subject, own, stem_value):
+        if not _white_guess_settled_by_the_stem(log, subject, own, stem_value):
             return []
     if _string_note_keeps_its_length(log, subject, own, value) is not None:
         return []       # ROADMAP 2.447: on a string staff the head keeps its own length; EXPORT `_settle_by_stem` writes the stop
@@ -1185,9 +1156,7 @@ def share_stem_value(log: Log, subject: Subject,
         basis=(own.id, stem_value.id),
         detail={"was": was, "stem": value.get("stem"),
                 "stem_value_reason": stem_value.reason,
-                **({"head_ink_guess_withdrawn": True} if own.outcome is Outcome.DECIDED and _same_value(own.value, value)
-                   and mates_guess is None else {}),
-                **({"head_ink_guess": _stem_mates_guess_on_the_head(mates_guess, stem_value, new_value, own)} if mates_guess is not None else {})},
+                **({"head_ink_guess_withdrawn": True} if own.outcome is Outcome.DECIDED and _same_value(own.value, value) else {})},
         supersedes=own.id, single_pass_revision=True)
     return [log.record(out)]
 

@@ -82,7 +82,6 @@ nothing to decide.
 """
 from __future__ import annotations
 
-import os
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 from ..adjudicate import Evidence, Mode, Ruling, decision, is_relocated_copy
@@ -1338,75 +1337,6 @@ def _string_stop_ruling(ev: Evidence, members: Sequence["_Member"], flush: Dict[
     return Ruling(value=_value(own[0], own[1], own[2], scale, stem_id), reason="string_stop_own_value", used=used, detail=detail)
 
 
-#: ROADMAP 2.663 rule S (flag `OMR_TWO_STEM_MATES_DISAGREE_UNDECIDED`, default OFF). STAGED ADJUDICATE, the stem's value. THE RULE, Sean's own
-#: (DECISIONS 2026-10-17, of heads sharing one stem whose own readings disagree): *"for 2 heads sharing the same stem - if there are 2 and they
-#: disagree then it can't be decided - if there are more than 2 notes and all agree except one it should be able to guess that the one is
-#: wrong"*. As a musician says it: where the heads on one stem were each read with a value of their own and the values differ, the stem does not
-#: decide between them -- never "the hollow one wins", never "the dotted one wins". Three or more read heads, all but one agreeing: the stem's value
-#: is GUESSED to theirs (blue), and the one is marked as the likely misreading. Two that disagree (or no such majority): the stem's value is NOT
-#: decided (narrowed over the readings) and every head on the stem is written blue at its pitch with the most likely of the readings (his
-#: 2026-11-09 ruling; one stem, one value still: never two values written on one wind stem). NEVER: a DECIDED head is overwritten by a single
-#: stem-mate, or by a stem value that only an undecided head's reading gave. The most likely reading, where the heads' own readings tie, is the one
-#: that does not rest on a mark only one head shows -- a white inside the head, a dot (on his truth pages the stem rule's six overwrites of a decided
-#: head were each made from such a mark, and wrong 6 of 6: OURS, a count on two plates, so it is only ever written blue). Of two beam counts, the
-#: likelier is the one that read a beam: a beam joins every stem it crosses, and a count that missed it at one head is the common fault (2.663
-#: rule A's cause; holdout 21, Litolff p9 Bassoon bar 278: Ab4 counted its beam, a stray box on the stem counted none on another stem, and the
-#: stem took the none). Where every read head agrees and only the tip's reading differs in beams, that is the tip's question, untouched here
-#: (as before). CAUSE (2.660 study, group S, holdouts
-#: 6, 10, 11, 21, 23 and Trumpets bar 44's second head): `adjudicate_stem_value` let any decided hollow head make the stem a half and any decided
-#: dot make it dotted, and `consequences.share_stem_value` then overwrote a DECIDED stem-mate -- a BEST answer executed as if it FOLLOWED.
-STEM_MATES_WEIGHED_ENV = "OMR_TWO_STEM_MATES_DISAGREE_UNDECIDED"
-STEM_MATES_DISAGREE_REASON = "stem_mates_disagree"
-STEM_MATES_MAJORITY_REASON = "stem_mates_majority"
-STEM_MATES_GUESS_KEY = "stem_mates_guess"
-
-
-def stem_mates_weighed_enabled() -> bool:
-    """`OMR_TWO_STEM_MATES_DISAGREE_UNDECIDED` (ROADMAP 2.663 rule S), default OFF (allow-list: 1/true/yes/on). ADJUDICATE (`adjudicate_stem_value`)
-    and EVALUATE (`consequences.share_stem_value`, which writes what this decided)."""
-    return os.environ.get(STEM_MATES_WEIGHED_ENV, "").strip().lower() in ("1", "true", "yes", "on")
-
-
-def most_likely_reading(readings: Sequence[Tuple[float, int, int]], counts: Dict[Tuple[float, int, int], int]) -> Tuple[float, int, int]:
-    """PURE. 2.663 rule S: of the stem's disagreeing readings `(base, levels, dots)`, the one most heads read; where they tie, the one resting on
-    no mark only one head shows -- the black head over the open one, no dot over a dot -- then the stem's own tip reading (first given)."""
-    order = {r: i for i, r in enumerate(readings)}
-    return min(readings, key=lambda r: (-counts.get(r, 0), r[0], r[2], -r[1], order[r]))
-
-
-def _stem_mates_weighed(members: Sequence["_Member"], combo: Tuple[float, int, int], scale: float, stem_id: str,
-                        own: List[Tuple[float, int, int]], used: Tuple[str, ...], detail: Dict[str, Any]) -> Optional[Ruling]:
-    """2.663 rule S, asked where the stem's evidence gave ONE value `combo`. None where every decided head already reads `combo`, or where the
-    decided heads differ from it in beams alone (the tip's question); else the majority guess (DECIDED, `stem_mates_majority`, the guess on the
-    detail) or the narrowing over the readings (`stem_mates_disagree`, the most likely reading first and on the detail)."""
-    decided = [m for m in members if m.counts_for_base and m.decided]
-    reads = [m.options[0] for m in decided]
-    if not reads or all(r == combo for r in reads):
-        return None
-    if all((r[0], r[2]) == (combo[0], combo[2]) for r in reads) and len(set(reads)) == 1:
-        return None     # every read head agrees with the others, and with the stem but for the beams: the tip's question, untouched here
-    if len(decided) < 2:
-        return None     # one read head against the stem's own marks: not two stem-mates disagreeing
-    counts: Dict[Tuple[float, int, int], int] = {}
-    for r in reads:
-        counts[r] = counts.get(r, 0) + 1
-    readings = list(dict.fromkeys([combo] + reads))
-    if len(decided) >= 3 and len(counts) == 2 and min(counts.values()) == 1:
-        major = max(counts, key=lambda r: counts[r])
-        odd = [m.key for m in decided if m.options[0] != major]
-        guess = {"rule": STEM_MATES_MAJORITY_REASON, "chosen": list(major), "candidates": [list(r) for r in readings], "likely_misread": odd,
-                 "marks_blue": True}
-        value = _value(major[0], major[1], major[2], scale, stem_id)
-        return Ruling(value=value, reason="stem_mates_majority", used=used,
-                      detail={**detail, "changed": not (own and own[0] == major), STEM_MATES_GUESS_KEY: guess})
-    best = most_likely_reading(readings, counts)
-    readings = [best] + [r for r in readings if r != best]
-    guess = {"rule": STEM_MATES_DISAGREE_REASON, "chosen": list(best), "candidates": [list(r) for r in readings], "marks_blue": True,
-             "decided_readings": {m.key: list(m.options[0]) for m in decided}}
-    cands = tuple(Candidate(value=_value(b, lv, d, scale, stem_id), support=2.0 if (b, lv, d) == best else 1.0) for b, lv, d in readings)
-    return Ruling.narrow(cands, "stem_mates_disagree", used=used, **{**detail, STEM_MATES_GUESS_KEY: guess})
-
-
 @decision(
     quantity=Q.STEM_VALUE,
     scope=Kind.GLYPH,
@@ -1420,8 +1350,7 @@ def _stem_mates_weighed(members: Sequence["_Member"], combo: Tuple[float, int, i
              "hollow_head_on_a_beamed_stem", "stem_levels_unread",
              "stem_dots_disagree", "stem_values_open", "stem_unread",
              "lone_head", "not_a_member", "ambiguous_stem", "no_stem",
-             "string_stop_own_value", "string_stem_heads_own_values", "ink_stem_member_unread",
-             "stem_mates_disagree", "stem_mates_majority"),     # ROADMAP 2.663 rule S (`OMR_TWO_STEM_MATES_DISAGREE_UNDECIDED`, OFF)
+             "string_stop_own_value", "string_stem_heads_own_values", "ink_stem_member_unread"),
     mode=Mode.ADDITIVE,
     composed_from=(Q.HEAD_STEM, Q.DURATION, Q.STEM_DIRECTION, Q.GLYPH_BOX),
 )
@@ -1604,12 +1533,6 @@ def adjudicate_stem_value(ev: Evidence) -> Ruling:
               "evidence": why}
     if beam_ends:
         detail["beam_end_boxes"] = beam_ends
-
-    if len(combos) == 1 and stem_mates_weighed_enabled():
-        # ROADMAP 2.663 rule S (`OMR_TWO_STEM_MATES_DISAGREE_UNDECIDED`, Sean 2026-10-17): the decided heads are weighed before the stem decides
-        weighed = _stem_mates_weighed(members, combos[0], scale, stem_id, own, used, detail)
-        if weighed is not None:
-            return weighed
 
     if len(combos) == 1:
         b, lv, d = combos[0]
