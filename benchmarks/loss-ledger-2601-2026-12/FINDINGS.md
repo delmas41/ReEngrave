@@ -6559,3 +6559,53 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: a real `words_unread` in an empty bar (Novello has none; the test shapes one); the fast tier on the merged tree.
 - LEFTOVER, to the loss ledger by its cause: the LilyPond twin writes a held-out bar as a silent bar marked "unread" and drops
   the bar's guessed or printed word.
+
+## THE TIES-AND-SLURS STUDY, ROUND 2: the knot of tie, slur and a note one line or space off is SMALL where a tie can help (15 of 56 notes) and has ONE cause upstream -- a hollow head on ledger lines in a chord placed one line or space off (2026-12-25 12:25; Fable, read-only, 13 minutes, run in the manager's checkout which it left unchanged; Sean: "The tie/slur/pitch off by a space all seem interrelated. We need more ideas on how to fix that including my rules I just gave." and "Have the tie and slur agent send out a sonnet research agent to get every engraving rule it can about ties and slurs"; STAGED; the round in full: `benchmarks/loss-ledger-2601-2026-12/ties-and-slurs-study-round2-2026-12-25.md`; the research helper's 101 rules: `benchmarks/loss-ledger-2601-2026-12/ties-and-slurs-engraving-rules-research-2026-12-25.md`; counts and scripts `ties-study/round2/r2.json`, `r2.py`, `an.py`, `rules_test.py`)
+- CAUSE (the study's): on the Litolff plate hollow half-note heads in wind chords on ledger lines are placed one line or space
+  off; each stands in a tied pair whose other head is level with it; the tie is printed, traced and bound to both heads, then
+  refused or called a slur because the two heads were read at two places (`ownership._page_binding`): ten ties and ten notes
+  on his seven pages, five of them in ONE chain of tied flute chords (bars 49-54). With the head's place right all ten ties
+  come right untouched. PROCESS LESSON: "notes one place off" and "ties lost on a misread note" were added together as though
+  one tie rule could reach them all; counted note by note and looked at on the page his rule reaches 6 to 8 of 56 -- a
+  situation is sized by the cases a rule can touch, not by the kind of loss it sits beside. (OURS: the manager did that adding.)
+- THE SIZE [the study's count, per scored note: Brahms 1 one place off, Litolff 56; the ledger's first losses are 5 and 61 --
+  NOT RECONCILED]: Brahms 0 of them on a bound curve; Litolff 15 -- his tie with the SECOND note read off 6, the FIRST read
+  off 3, both off 1, a slur with one note off 4, the carried truth's own fault 1 (Bassoon 88). The other 41 have no curve.
+  "The first note and the tie set the second" (Sean 12-25) sets 6 right, carries a wrong first note onto a right second in 3.
+- THE IDEAS, each dry-run on his pages [the study's]: (1) LEVEL BY INK, pair by pair -- a clean gap on Brahms (152 of 153 ties
+  under half a space, 0 of 54 one-apart slurs); on Litolff the study's simple head centre reads 8 new right ties and invents
+  5 wrong: DOES NOT PASS with that measure, the pipeline's hollow-head finders were not run. (2) THE CURVE'S OWN SHAPE (end
+  heights, flatness, tips beside the heads, depth) -- no separation by any measure: DEAD as measured, as 2.591 / 2.593 r6
+  found. (3) WHICH NOTE IS WRONG -- on the ten ties the wrong note is the BLUE one in 5 and the right note is never blue:
+  "the note read plainly sets the one read as a guess, whichever comes first" reads 5, changes 0 right, invents 0; both plain
+  (4): first sets second gives 3 right and makes 1 right note wrong (Flutes 52). Ten cases, one plate, carried truth. (4) THE
+  TIE SENDS US BACK TO LOOK -- a simple re-read finds his place for 25 of 56 and moves 10% of the right notes: does not pass
+  with a simple reader; for 29 of 56 the ink the box points at really sits at our place (the box is on other ink). (5) TIE
+  AND SLUR STACKED (Sean 12-25 "closest to the notes") -- on Brahms the curve nearer by its TIP is our written tie in 39 of
+  49, the outer in 8; in 7 of those 8 the slur's tip tucks in beside the head, so nearness must be read between the two
+  heads over the span, not at the tip (not measured). `arc_claim.py:9` still says "closer to the staff", `arc_claim.py:482-489`
+  rests on the 10-09 top/bottom rule. (6) THE ACCIDENTAL THROUGH A TIE -- the carry works 16 of 17; the fault is the first
+  note's own sign.
+- ORDER PROPOSED: (1) the place of a hollow head on ledger lines in a chord, from its ink (the existing finders 2.609, 2.631,
+  2.635; proof of reach still owed); (2) one curve across a line break made once from ink (round 1 step 1; 16 lost of 35);
+  (3) his rule with a direction -- plain sets blue either way; both plain: first sets second, both blue; replaces the
+  `step_conflict` / `step_unread` / `step_between` refusals for level pairs; reach 8 to 10 ties and as many notes on Litolff,
+  none on Brahms; (4) the curves at one note read together, nearness over the span. NOT TO DO: tips, flatness or end heights
+  as a tie-or-slur witness; a general re-read of every head by a simple centre; "first sets second" applied blindly.
+- ENGRAVING RULES FROM OUTSIDE: 101 collected; the helper could NOT reach Gould, Ross, Read, Stone or a house style book
+  (those are second-hand); read at source: Audiveris, LilyPond, MusicXML 4.0, Coulon, MuseScore, Dorico. About 55 checked
+  (sections 1-4, 6, 7, 11); sections 5, 8, 9, 10, 12, 13 NOT CHECKED. No rule tells a tie from a slur on our plates: every
+  reader found decides by the two notes' pitch. Two finds: on our plates a slur that ENDS at a tied group ends on its FIRST
+  note (Brahms 4 against 0, the older practice); one tie for a whole chord exists in old engraving (not seen). DIFFERS FROM
+  SEAN'S WORDS, listed with no winner: "a curve between two notes of one pitch is not always a tie" (second-hand) -- his
+  pages hold 8 | 12 bound same-place pairs he does not tie, not looked at. NOT TRUE OF OUR PLATES: a tie runs beside the
+  heads and a slur over them (4 of 154, 30 of 390); a tie is flatter than a slur (Litolff ties are deeper).
+- OURS, from rules already on the books (CLAUDE.md 3.3 and 4.1), told to Sean and not put as a question: a note read plainly
+  is never moved by one read as a guess, so the sure note sets the unsure one in either direction; where both were read
+  plainly and disagree, the first sets the second (his words) and both are written blue. The chain vote is INFER's and blue.
+- NOT VERIFIED: the manager re-ran none of its counts; the Litolff truth is carried (one looked-at case is its fault); the
+  curve capture is from tree e006d9744; ideas 1 and 4 were tried only with the study's own simple measures; the chain vote,
+  nearness over the span and what `_stacked_tie_and_slur` measures were not done; the 41 one-off notes with no curve were not
+  looked at; slur losses not re-counted; the scorer pairs 488 Litolff ties against round 1's 505, not explained. Sheets
+  prepared, not sent: `ties-study/round2/sheetA_first_note_sets_second.png`, `sheetB_first_note_is_the_wrong_one.png` (to be
+  cut to tiles B-5, B-6, B-7, B-10).
