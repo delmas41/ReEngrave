@@ -5971,3 +5971,40 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   Sean; it is his held switch). It would matter again only if 2.154 were loosened or the 2.597 two-length rules turned on.
 - NOT VERIFIED: that 2.154 drops each passed bar is read from the code, not traced in a run; "beyond the staff" in the reach
   count is the probe's approximation; no page was looked at (nothing changed).
+
+## Probe CY round 2: erased on a COMPLETE account, what is left is 0.4-1.7% of a page and mostly letters -- the method is at its limit; CLOSED as a lane, two narrow readers go to the ledger (2026-12-25 01:41; the same Opus agent, read-only, about forty minutes; STAGED; the manager looked at `r2/tiles.png` and `r2/dot_reads.png` and read `r2/dotrule.json`; every count is the probe's; files `probe-CY/r2/`)
+- CAUSE: round 1's leftovers were noisy because `claim_readout ink` re-runs only GATHER's claims; with every written or filed
+  mark erased too (29,490 boxes; word and dynamic boxes grown to their letters; staff lines by each staff's own measured
+  geometry; a 2 px margin = 0.07 of a space, which only cleans edges) the leftovers are mostly WORD ink -- a word the text
+  reader never boxed, or a written word's box that stops short of its letters. PROCESS LESSON: erasing more uncovers no new
+  marks, it only removes the false ones; what is left of his marks is what round 1 found (staccato dots, short words), still
+  lost for their own first causes (no dot box at the head; the text reader read nothing there).
+- WHAT IS LEFT NOW: share of the page's ink -- Brahms 1.71 / 0.78%; Litolff 0.39-0.83%; Novello 0.71 / 0.68% (round 1: 8.1 /
+  8.2%, 1.3-3.2%, 2.1 / 1.3%). Loose pieces a page: Brahms 36 / 24; Litolff 55, 15, 27, 44, 34, 31, 6; Novello 14 / 22 -- 308
+  in all (round 1 about 726). The random twelve: 8 letters (title, plate number, the tail of a written word), 4 junk, NONE a
+  lost mark of his (the manager's look agrees). All 51 loose pieces on Brahms p4 + Litolff p3 by the probe's look: 15 sit on 11
+  marks of his we lose (8 staccatos, two Flute "a 2", one "piu"), 3 are the tail of a "cresc." we write, 25 title or footer, 8
+  junk. Of the 92 never-boxed things, ink still standing: Brahms 17 of 39, Litolff 34 of 53.
+- THE DOT RULE WITH ITS NEVERS (a solid round dot of this page's own staccato size, above or below a head on the same staff at
+  the distance this page's DECIDED staccatos sit -- Brahms p4 0.74-1.8 spaces from 183 of them; never in or after a word's
+  letters, never on a line, never just right of a head, never a sliver): reads 9 -- 7 lost staccatos (Brahms p4 5, Litolff p1
+  1, p3 1) of 19 on the four pages where it can measure itself, changes 0 right, INVENTS 2 (a piece of a stem at a line on
+  Brahms p1; a scrap of a notehead on Litolff p3: the never still missing is "never a piece cut from a head or stem we write").
+  It reads nothing on pages with fewer than about nine decided staccatos (Litolff pp 2, 5, 7, 8; Novello). Two flat, dash-like
+  Litolff dots are refused by roundness. (`dot_reads.png` shows 19 candidates from the pass before the sliver never; the
+  figures here are `dotrule.json`'s.)
+- WORDS: 83 leftover letter clusters given to the pipeline's own text readers on the PAGE crop: 4 of his lost words read right
+  (all Litolff p1: two "cresc.", "Basso", "cresc"), 0 wrong, 1 read where his truth has none by the probe's window (Brahms p4
+  "a 2" -- probably his Flute 75, not verified), 78 unread (26 title or plate-number ink the lexicon refuses; the rest tails of
+  written words and line scraps). 28 of his lost words stay unread: 23 never boxed, 4 decided and not written (EXPORT), 1 read
+  as a part name. About 14 s a cluster.
+- A FINDING FOR "ALL INK CLAIMED": the plain readout already holds nearly all rest, dynamic and word ink; THE HOLE IS HEADS --
+  boxes with half or more of their ink unclaimed: heads read by ink 255 of 7,568 (213 on a note of his we write right),
+  written notes 169 of 5,638. (Round 1's suspicion about rests was wrong: 35 of 1,574 unboxed rests, 16 of 1,895 written.)
+  This goes to 2.656 round 2 (late readers file their ink claims).
+- VERDICT: erase-and-read is CLOSED as a lane on round 2 -- the round brought a clean account and no new reach. To the ledger
+  by their own causes: (a) a staccato dot nobody boxed, read from the page's own staccatos -- about 7 of 19, invents 2 until
+  the head-and-stem-scrap never is added; (b) a second pass of the text reader on letter clusters no word box holds -- about 4
+  or 5 words. What is worth keeping is the PICTURE: "what is left on this page" as a view in the 2.656 account.
+- NOT VERIFIED: the piece counts and the 92 are the probe's look; places matched with windows (the "a 2" shows they can miss);
+  the Litolff truth is carried; staff lines erased as straight lines with measured wander.
