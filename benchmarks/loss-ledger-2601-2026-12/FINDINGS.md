@@ -4674,3 +4674,411 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   letters, inferred bar rests) are NOT measured this way yet.
 - NOT VERIFIED: the Litolff and Novello cell maps were rebuilt by the lane from today's tree (they matched the record
   stroke for stroke, but are not the record's own); the manager opened one sheet of three.
+
+## Probe CQ: the conventions list is a frozen copy -- nothing has been written into it since 2026-10-14, and no reader asks it (2026-12-24, dispatched 20:27, back 20:35 by the machine clock; Sonnet, read-only, six minutes; the code read's suggestion 10; Sean: *"let's send out probes on all of those that were not picked up"*; the probe's counts, of which the manager checked five against the tree: the list's last commit is 8256ab8cc of 2026-10-14; `[C65]` still says "A BRACE means ONE PLAYER" where page-facts line 612 says the brace by itself names nothing; page-facts carries no registry tag at all; only `staged/check.py:205` and `staged/review/feedback.py:95` import the registry; `python3 -m tools.omr.conventions --check` says OK)
+- CAUSE (the probe's): `tools/omr/conventions.py` only parses `docs/engraving-conventions.md` (121 entries; newest dated
+  content 2026-09-30). CLAUDE.md section 5 makes every ruling update `docs/page-facts.md` in the same commit and never
+  names the registry, so rulings land in page-facts and DECISIONS and the registry stopped moving. Its own check only
+  tests that the file still parses: a control that cannot fail on this.
+- PROCESS LESSON (the probe's): two homes for one fact, with the upkeep rule naming only one of them, leaves the other
+  to go stale without a sound. 76 of the 102 dated page-facts bullets are later than the registry's last edit.
+- WRITTEN VALUES THAT PASS THROUGH THE REGISTRY TODAY: none. No reader imports it.
+- THE REGISTRY AGAINST PAGE-FACTS, where the registry still reads the old way (page-facts and DECISIONS agree with each
+  other in every case; nothing here is a question about the page): `[C65]` a brace means one player -- page-facts
+  2026-10-12: the brace by itself names nothing. `[C15]` no stem means a whole note -- 2026-12-09: a black head with no
+  stem joined is a quarter or an eighth. `[C42]` of two stacked arcs the LOWER is the tie -- 2026-10-29 / 12-17: the
+  NEARER to the staff (they differ below the staff; the code follows "nearer"). `[C36]` a slur's ink stops inside both
+  outer centres, with a fixed number -- 2026-11-15: no reach number; the arc takes the closest note standing where its
+  ink ends. `[C39]` a tie is drawn opposite the stems and ends at one staff position -- 2026-12-12: the side never
+  decides; 2026-11-24: "the same notes" means the same sounding pitch. `[C17]` no shape test can tell a whole rest from
+  a half -- 2026-12-15: above the line a half, below it a whole, whichever line. `[L28]` a whole-bar rest is centred --
+  2026-10-29: "The whole doesn't need to be centered". `[C45]`, `[C47]` (dynamics): narrower than the 12-15 and 12-22
+  page facts.
+- ONE PAIR INSIDE PAGE-FACTS FOR A HUMAN TO READ: line 234 (an articulation belongs to the note whose notehead side
+  faces it, opposite the stem) beside line 259 (2026-12-22: the note on its stem, whatever its pitch). The manager's
+  reading (ours): not a contradiction -- the first says which side it is printed on, the second which note takes it --
+  but line 234 should say so. And the quote at line 177 is not found word for word in DECISIONS.
+- RULINGS IN DECISIONS THAT ARE IN NEITHER page-facts NOR THE REGISTRY (found by headline grep over 492 lines, not a
+  full read): 2026-11-18 a beam is always a straight line, never an arc shape; 2026-11-20 a clef claims only its own
+  ink and a mid-line treble clef needs its spiral; 2026-11-22 "A clef is read, never assumed"; 2026-12-15 a system that
+  prints no instrument names has the staves of the one above, "not a strict rule"; 2026-12-15 two instruments sounding
+  the same note name do not always carry the same accidental; 2026-12-21 the arc carries the accidental (the DECISIONS
+  line itself says the wording is not agreed).
+- CONSTANTS IN STAGED WHOSE COMMENT SAYS "CONVENTION" (a regex sort, not hand-checked): 168. Name a registry tag 8;
+  cite Sean with a date 68; a looser pointer 65; no pointer at all 27.
+- WHERE THE CODE DOES NOT DO WHAT THE CONVENTION'S WORDS SAY (the probe read the code, traced no page; each goes to the
+  ledger under its own name): (1) the tie binder's accidental state -- `ownership._accidental_state` finds a printed
+  sign by the sign box's centre against the head box's centre, and `_two_note_reading._column` pairs end heads by box
+  centres (the place itself is read from ledger lines; the sign beside it is not). (2) Stem to head by box: `geometry.
+  stem_touches_head` (box overlap plus 0.12 of a head, "NOT CONFIRMED WITH SEAN"), a 0.3 box-gap number that cites
+  "every stem touches a notehead", and a flag joined to its stem by a 0.8-space box gap -- against his 2026-11-18
+  "joining goes by ink". NOT TRACED: whether the page-ink stem path (ON since 12-12) bypasses them. (3) The old rest
+  reader by "which line" still answers where the 12-15 line-and-side reader abstains ("today's reading stands"). (4) A
+  note called off the staff by box-centre distance in `notehead_precision` (lane 2.635's ground, landed 12-23: not
+  re-checked against it).
+- FOLLOWS ITS CONVENTION (read in code): a whole rest is the bar; stems up right, down left; one value per stem on wind
+  staves and not on strings (three docstrings drop the string exception: wording only); a tie carries the accidental;
+  the nearer arc is the tie; a far head placed by ledger lines. NOT VERIFIED in code: the dot always in a space; an
+  eighth only on evidence; measure locally.
+- SIZED PROPOSAL (the probe's): do NOT wire the registry into readers. (a) Decide which document is the home: either
+  section 5's same-commit rule names the registry too, or page-facts is the single home and the registry is marked
+  historical -- the probe leans to the second (no reader needs it). (b) A cheap check, about an hour: every page-facts
+  bullet carries a dated ruling and its quote is found word for word in DECISIONS -- today 102 of 113 dated (undated:
+  lines 131, 137, 234, 389, 419, 422, 535, 536, 538, 600, 671) and 67 of 68 long quotes found. (c) The check the code
+  read proposed ("a constant that says convention must name a registry tag") cannot be met for any ruling after 10-14;
+  aimed at "names a page-facts bullet or a DECISIONS date" it flags 27 today.
+- THE MANAGER'S READING (ours): not a lane. Three pieces of upkeep, none started: the nine stale registry entries and
+  the six rulings missing from page-facts are doc corrections from his own dated words (held for one upkeep pass when
+  the other code-read probes are back, so the docs are edited once); the home of the conventions is a one-line
+  decision; the four code gaps go to the ledger and to Probe CL / CR / the second code read where they overlap.
+- NOT VERIFIED (the probe's): about seven of the ten deciders were read; no page crop, no gather; whether any beam
+  reader assumes straight beams.
+- FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CQ/` -- `entries.txt` (every registry entry),
+  `heads.txt` (DECISIONS headlines 11-15 to 12-24), `consts.json` (the 168 constants, sorted).
+
+## Probe CL: an answer from the box after the ink reader refused -- counted, and NOT A LANE (2026-12-24, dispatched 20:27, back 20:34 by the machine clock; Opus, read-only, eight minutes; the code read's suggestion 4; STAGED; the probe's numbers from the saved records' own rows, NOT re-run by the manager and its two sheets not opened by him; the full-size Litolff truth is carried and not approved; bars paired by cell number)
+- CAUSE (the probe's): for a head's place the record mostly DOES say which reader answered -- inside the staff
+  `head_place_refused` on the ink row; beyond the staff the "how" word inside `ledger_reason` plus `box_source`. The
+  suggestion assumed the file could not tell the two readers apart; for notes it mostly can, though beyond the staff
+  the word is buried in a reason string.
+- PROCESS LESSON (the probe's): before sizing "the file cannot tell", grep the record for the reader's reason words.
+- THE LIST ON TODAY'S TREE: the head's place inside the staff (`gather._ink_place_as_today`): ink refuses, the box
+  centre answers; the record says so; written blue where two or more places are near, else plain. The line of a head
+  beyond the staff (`ledger_grid`, ink then box): the record says so only inside a reason string; always written
+  plain. `far_head_reader.frame_lines_for_head` falling back to the grid line: counted only in a process-wide tally,
+  never on the record. The three `local_lines` copies and `key_object.local_line_shift`: no word, reach about 0 (Probe
+  AZ). The shared measure extractor keeping the staff-wide lines: a flag set on the cell and read by nothing. Dots:
+  the record says ink or grid (36 grid rows on the four records). Arcs: says so on about a third. Signs and rests are
+  box-first, not a fallback (Probe BC's ground). Stem x: not checked.
+- THE COUNT THAT WAS NEVER MADE (written notes on his nine pages, place only, right / wrong):
+  inside the staff, ink answered, plain -- Litolff 2509 / 16 (0.6%), Brahms 957 / 2 (0.2%);
+  inside the staff, box answered, plain -- Litolff 10 / 0, Brahms none;
+  inside the staff, box answered, already blue -- Litolff 180 / 2, Brahms 5 / 0;
+  beyond the staff, first reader, plain -- Litolff 482 / 9 (1.8%), Brahms 208 / 0;
+  beyond the staff, any fallback, plain -- Litolff 335 / 14 (4.0%), Brahms 70 / 1 (1.4%), of which the line found on
+  the box 128 / 6 and 57 / 1, and an ink line under the detector's box 206 / 8 and 13 / 0.
+- WHAT IT SHOWS: inside the staff the fallback is already handled (since 2.593 the box answers plain for ten Litolff
+  notes, all right). Beyond the staff, BLACK heads whose line was found on the box are about three times worse than on
+  the ink (Litolff 79 / 4 against 543 / 8); HOLLOW heads are no worse (49 / 2 against 146 / 9); Brahms shows no
+  difference anywhere.
+- THE PROBE'S LOOK AT THE PAGE (all 15 fallback wrongs and all 9 first-reader wrongs, two sheets): about 9 of the 15
+  are one head of a stacked pair or close chord with the box on part of two heads -- their first cause is how heads
+  are grouped (Probe CG, lane 2.631), not the box line. Some may be faults in the carried truth (Oboe 111).
+- BLUE, SIZED: every fallback beyond the staff blue -- Litolff 335 right notes turned blue to mark 14 wrong, Brahms 70
+  for 1. Only "line found on the box" -- 128 for 6, 57 for 1. Not worth it. For the record, the cost already paid: 166
+  hollow heads inside the staff are blue today from the box fallback, against 1 wrong.
+- WHAT IS WORTH DOING (words in the record, no value changed; proof = a byte-identical written file on both
+  publishers): file `line_how` (ink or box) and the ink reader's own reason as words on the far head's row; file the
+  cell's "lines found locally" flag; optionally a per-head word where the grid line answered.
+- THE MANAGER'S READING (ours): not a lane, and closed as a reach claim with a real count. The hygiene words wait for
+  Probe CR's answer (which check would read them); the three-times-worse black heads beyond the staff go to the ledger
+  under head grouping, where nine of the fifteen already belong.
+- NOT VERIFIED (the probe's): the records are the 12-21 / 12-22 gathers re-adjudicated on main, so GATHER landings
+  since are not in them; not run on Novello, the measure extractor's rate, arcs or stem x.
+- FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CL/` -- `ext.py`, `score.py`, `cls.py`, `cls.txt`,
+  `rows_cls.json`, `crops/far_fallback_plain_wrong.png`, `crops/far_first_plain_wrong.png`.
+
+## Probe CM: does any fixed shape or size cost marks on his pages -- NO; one third-publisher lead sent back for a second round (2026-12-24, dispatched 20:27, back 20:35 by the machine clock; Opus, read-only, eight minutes; the code read's suggestion 6; STAGED; counted from today's recount by cause (`ledger-1224`, tree 84faca515) by the reason each reader filed; the probe's numbers, NOT re-run by the manager, its sheets not opened by him; the full-size Litolff truth is carried and not approved)
+- CAUSE (the probe's): none of the fixed sizes on the code read's list is the first cause of more than two of his marks
+  on either publisher. The size refusals that fire on his pages hit things that are not his marks. His marks are lost
+  at joining (a sign whose ink is one piece with a barline, a stem or a neighbour; a dot taken from the wrong ink), at
+  binding, or at a slid beat. The one fixed size that did lose marks -- the C clef's bar width and bowl fill -- lane
+  2.624 fixed and landed on 12-23.
+- PROCESS LESSON (the probe's): the idea came from a list of constants, not from a count; one pass over the ledger's
+  (stage, reader, reason) groups settles it in ten minutes (Probe BC's lesson again). A constant from one plate is a
+  risk on a NEW publisher, not a loss on ours.
+- BY KIND (full-size Litolff seven pages / Breitkopf two pages / Novello, no truth, record older than 2.624): sharps
+  and flats -- 0 lost at a size test on any (13 and 4 lost as "no sign read"). G clef 0. C clef -- fixed; today's
+  ledger still has 4 clef losses and 2 extra tenor clefs on Litolff, not traced. Rests -- 0 at a size test (1 at the
+  narrow box, 6 never boxed; Breitkopf's 3 are a beat slide and two whole-bar rests written as four beats). Dots -- 4
+  extra and 2 not joined on Litolff, two of the extra beside a 4-5 px speck where the page's dots are about 13 px;
+  Breitkopf 1 lost, 1 extra. Flags -- 0 at size. Whole notes -- no test; never boxed on Novello (a detector gap).
+  Barlines 0. Stems -- none filed under a width reason. BLACK HEAD BOX too narrow (a 1.0-space floor on the box width,
+  not on the code read's list): 13 refusals and 0 first losses on Litolff, 0 on Breitkopf, 82 ON NOVELLO, 76 of them
+  on page 8, not looked at on the print.
+- THE 17 "NO SIGN READ" LOSSES, looked at by the probe on one sheet: most are a sign whose ink is one piece with a
+  barline, a stem or a neighbouring sign (about 4.4 spaces tall as a piece); the few standing apart measure inside the
+  fixed bounds (flats 2.2-2.7 spaces against a floor of 1.72 and a cap of 3.19). The cause is separating the ink, not
+  size -- Probe CJ round 2's ground ("sign printed, never read").
+- THE THREE LINES: not written -- at most two marks on one publisher per kind (the two speck dots, Litolff only).
+  `Q.PAGE_SIZE` has no dot row; a page can give as few as 5-6 boxed dots.
+- THE MANAGER'S READING (ours): on his two publishers this is closed with a count. On a third it is not: 82 refusals at
+  a fixed head width on Novello is exactly where a number fitted on two plates would bite. Sent back for one round on
+  that alone (sheet of all 82, both ways, a dry run with the page's own width), per his "send them back for more
+  rounds ... unless it's obvious that there will be no progress".
+- NOT VERIFIED (the probe's): that the two extra dots came from the specks (the mini-records are gone); the ink sign
+  reader was not replayed at the 17 lost signs; the whole-bar rest crops `wr_*.png` are mis-placed -- ignore them.
+- FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CM/` -- `crop.py`, `signs.py`, `dots.py`,
+  `crops/lost_signs.png`, `crops/dot_*.png`, `crops/rests3.png`.
+
+## Probe CM, round 2 -- CLOSED: the 82 narrow black-head refusals on Novello are not heads; six whole notes are lost there for another cause (2026-12-24, back 20:50 by the machine clock; the same Opus agent, read-only; STAGED ADJUDICATE, `notehead_precision._too_narrow`; the probe's look at sheets of all 82 boxes on pages it rendered itself, NOT opened by the manager; the Novello record is of 12-22)
+- CAUSE (the probe's): 73 of the 82 boxes are not noteheads -- 51 are the bumps of a wavy trill line on page 8, 17
+  tremolo slashes on a half note's stem, 2 beam ink, a dynamic f, a rest or flag, a speck. The other 9 boxes sit on 6
+  real WHOLE notes, each box covering part of one, and all 6 notes are missing from the written file. The width test
+  is right to refuse those boxes as black heads; what loses the notes is that nothing boxes or reads a whole note as a
+  whole note (Probe CH round 3's gap), not the 1.0-space number.
+- PROCESS LESSON (the probe's): a refusal count at a fixed number is looked at on the print before it is called a size
+  loss. The boxes were narrow because they held a fragment, not because Novello prints narrow heads.
+- INK OR BOX: the test divides the detector BOX's width by the staff space. A box value.
+- THE OTHER SIDE: 476 black-class boxes on those three pages pass and are kept; the written file holds 561 notes there.
+- THE PAGE'S OWN SIZES (already filed on the record): black head 1.21-1.27 spaces wide (12, 34, 80 clear lone heads on
+  pp 4, 5, 8); whole note 1.94 from 6 on page 8, too few on pp 4 and 5. The refused boxes on the whole notes are
+  0.64-0.82 wide. DRY RUN with the page's black width in place of 1.0: reads 0 of the 6.
+- VERDICT: not a lane for the width test, on any of the three publishers. TO THE LEDGER under its own cause: a whole
+  note never boxed or read as a whole note -- 6 lost on three Novello pages; its size is on file and no reader asks
+  it. (The second code read, out tonight, has "never seen" as its first door.)
+- NOT VERIFIED (the probe's): its rendered pages agree with the pipeline's ink map on about 55% of ink pixels (another
+  threshold; the boxes land on their marks in every tile); "tremolo" is its reading of the shape.
+- FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CM/r2/` -- `narrow_0..2.png` (all 82), `hollow9.png`
+  (the nine boxes on whole notes, written notes in blue), `boxes.json`.
+
+## Probe CK: the blue flats are not "a bowl read as a second upright" -- they are the lower flat of a chord, read together with the stem of the sign above it (2026-12-24, 20:23-20:39 by the machine clock; Opus, read-only; Sean: *"Send an agent out on 7"*; STAGED GATHER, `accidental_family.read_type`; the probe's numbers, NOT re-run by the manager, who opened one sheet -- `probe-CK/crops/bra_stacked.png`: Flute 61, Flute 62 and Oboe 62 each show a flat with another sign's upright standing above and to its right inside the reader's reach, and Viola 13 the foot of the p of *pizz.*; the full-size Litolff truth is carried and not approved)
+- CAUSE (the probe's): on his nine pages NO right flat is written blue because its bowl was read as a second upright.
+  All 8 right blue flats with two uprights are on Brahms pp 1, 4, and the second "upright" belongs to another mark above
+  and to the right: seven are the lower flat of a chord with the upper sign's stem (Flute 61, 62; Oboe 62; Clarinet 61
+  twice; Violin 61, 62), one is Viola 13 under the p of *pizz.* The sign's ink is grown upward along a stroke only
+  partly in the box (`ink_members_and_extent`, 1.0-1.9 spaces in 7 of 8); the reader then sees two uprights with the
+  right one far higher, says "unclear", and the flat is written blue with the detector's flat as its only candidate.
+- PROCESS LESSON (the probe's): the blue-guess study named the situation from the reason word without cropping the
+  sign. Crop first, and count by the reader's own branch.
+- THE BRANCH THE STUDY NAMED (a bowl-sized second stroke) does fire, but every right flat it fires on is a twin copy
+  boxed in the neighbouring staff's strip that never reaches the file; the one blue flat it writes on his pages
+  (Litolff Bassoon 170) is a natural on his page; on Novello two of its three are heavy naturals labelled flat. "Bowl
+  or faint natural" is a real doubt and stays blue (his 2.247 r3 ruling).
+- BOTH WAYS, by the reader's own branch (Litolff full size / Brahms): blue flats with the second upright higher 0 / 8,
+  all right. Blue signs that are not flats in that branch: 6 Litolff sharps, all right (a Litolff sharp's own right
+  upright stands up to about 0.6 of a space higher: a publisher's shape past a cut measured on Brahms) / 0. Blue flats
+  in the bowl branch 1 wrong / 0. Flats written plain today: 74 right, 1 wrong (Clarinet 155, a filled natural), 5 not
+  judged / 92 right, 0 wrong, 12 not judged.
+- THE RULE (the probe's words, OURS, not his): a flat is one upright with its bowl at the foot on the right. An upright
+  beside it whose top AND foot both stand more than a space above the flat's own is the stem of another sign above --
+  the next flat of a chord, or a letter: set it aside and read the sign from what is left. Never a natural (its second
+  upright starts lower and hangs below); never a sharp (its uprights stand level). It may only CONFIRM the detector's
+  flat: if what is left reads as anything else the sign stays unclear and blue. "More than a space" rests on two
+  plates, so the rule narrows until a third publisher confirms it.
+- DRY RUN (outside the pipeline, on the reader's saved features, the page ink and crops; the exact re-read could not
+  be run -- the record keeps a sign as one stroke without its parts): Brahms turns 8 blue flats plain, all 8 right;
+  Litolff 0; Novello 0. Wrong signs turned plain 0; right readings changed 0; invented 0. Whole-movement reach, an
+  upper bound: Brahms about 20, Litolff about 1 -- far below the study's guess of 15 and 25.
+- MARGINS (how far each stands from the one-space bar): the nearest that passes, Brahms Flute 62, by 0.13 of a space
+  (thin); the nearest sharp, Litolff Cello 220, 0.56 short; Novello's second key flat 0.13 short; the filled naturals
+  of Probe CJ cannot fire (each read with one upright); Bassoons 49 and 52 are 1.19 and 1.0 short.
+- WHERE A BUILD WOULD GO: GATHER, `accidental_family.read_type` (the two-upright branch) with a guard in
+  `ink_members_and_extent`; nothing at ADJUDICATE. Too small for its own lane; it belongs inside the sign lane (2.638)
+  beside Probe CJ's work on a sign's kind.
+- SIDE FINDINGS FOR THE LEDGER: two signs written plain natural where the carried truth says flat (Litolff Bassoon 84,
+  Clarinet 221) look like naturals to the probe -- the carried truth may be wrong there (Bassoon 84 is already a truth
+  question). Litolff's 6 right blue sharps sit just past a stagger cut measured on Brahms.
+- NOT VERIFIED (the probe's): the exact re-read; Novello signs joined to notes by nearness; the whole-movement figure.
+- FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CK/` -- `table.py`, `extract.py`, `rule2.py`,
+  `rows_rule.json`; sheets in `crops/`: `blue_flats.png`, `bra_stacked.png`, `bra_stacked2.png`,
+  `bowl_sized_and_A.png`, `nov_bowl_sized.png`, `plain_wrong_and_controls.png`, `filled_naturals_vs_flats.png`.
+
+## Probe CP: the frozen reader's helpers and numbers inside the product path -- NOT A LANE; one real fault found in the LilyPond writer (2026-12-24, dispatched 20:27, back 20:41 by the machine clock; Opus, read-only; the code read's suggestion 9; main 8408eb573; the probe's counts and replays, NOT re-run by the manager, nothing opened by him)
+- CAUSE (the probe's): the code read counted what STAGED imports from LEGACY. An import is not a decision. Most of
+  these numbers sit where no real case falls near them, or a newer STAGED reader answers first. None is a pixel number
+  fitted at pocket size: each is in staff spaces, notehead widths or head heights (one 30 px fallback in chord grouping
+  fires only in a bar with no noteheads).
+- PROCESS LESSON (the probe's): before calling a constant "still deciding", count the cases near its boundary on the
+  truth pages, or switch it off in a replay and see whether the file is byte-identical.
+- ONE BY ONE: the articulation reach (0.75 of a notehead width, a box gate): about 40 boxed marks on the four truth
+  records; it cuts 1 and hides a nearer head in 2; lane 2.641 leaves it unchanged. `_stem_direction`: answers every
+  stem direction read from the stem's own length; where the stem ends at its heads a tie falls to "down" -- a rule-8
+  fault already known (2.386 r3: 15 heads; its guard is built and OFF). Chord grouping by box centres within 0.6 of a
+  head width: the cut sits in an empty valley (16 of 5,678 heads near it on Litolff, 8 of 2,546 Brahms, 10 of 876
+  Novello). The clipped-notehead limit: 147 refusals on full-size Litolff, 147 right (143 overlap a head written from
+  another box; the probe looked at the other 4). The low-confidence far-head rule and three ledger tolerances: 0 fires.
+  Legacy slur pairing: replayed switched off -- 0 slurs from it on f013, f0259, f078 and Novello, the file
+  byte-identical on f078 and Novello (Brahms not checked). The legacy arc-owner constants settle 309 of 378 Novello arc
+  owners as "keep the home staff" and move none. The `_mxl_*` writers and parsers are formatting.
+- THE WRITER'S DEFAULTS (rule 8): `clef or "treble"` reached 0 times (nine truth pages, Novello, eight whole-movement
+  files). `duration_type or "quarter"` 0 visible (about 10,400 rests agree with their length). **`key or {}` REACHED 3
+  TIMES ON NOVELLO, WRITTEN PLAIN**: Horn 1 at its first bar, Horn 2 and Trumpet at bar 8 -- the key reader abstained,
+  nothing filled it, and `nov.ly` writes C major with no colour and no mark (36 bars, 42 notes; C happens to be right,
+  those staves print no key). The MusicXML writes no key and no mark there either, so the old key carries on silently.
+  2.619 counted 0 because it did not count Novello. On the truth pages and the whole-movement files: 0.
+- A SECOND GAP, FROM THE CODE ONLY: `staged/lilypond.py` never reads `key_from_bar`, so the PDF ignores every key
+  change printed inside a line, read or unread (2.380). On the Brahms movement the MusicXML reads a change at bar 189
+  on 7 staves and marks 2 more red "key?"; the LilyPond PDF would keep three flats there, unmarked. No whole-movement
+  .ly is on disk to confirm it.
+- THE ONE BUILDABLE ITEM (the probe's): a small EXPORT fix in `staged/lilypond.py` -- a staff with no key read is
+  written as MusicXML writes it (no key, a red "key?"), and `key_from_bar` is applied with its marks. Values on his
+  truth pages that pass through it today: 0. Proof nothing right moves: every LilyPond bar whose run has a key read is
+  byte-identical. NEVER C major for a key nobody read.
+- NOT VERIFIED (the probe's): where about 135 of 1,204 Brahms slurs not from the page binding come from; arc-owner and
+  stem-direction counts on the truth pages; the mid-line key behaviour (read in code only).
+- FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CP/` -- `keys2.py`, `midkey.py`, `rests.py`,
+  `artic_gate.py`, `chord_gate.py`, `slur_arm.py` (outputs in `slur/`), `clipped_orphans.png`.
+
+## Probe CR: which of our rules the tree could check, and where each written value comes from today (2026-12-24, 20:29-20:43 by the machine clock; Opus with one reading sub-agent, read-only; the code read's sections A.5 and C; STAGED; counted on the 12-22 gathers and main's unset written files `l2637c/reads/*.unset.*`; the probe's numbers, NOT re-run by the manager; it looked at no page image; the full-size Litolff truth is carried and not approved)
+- CAUSE (the probe's): the record cannot say where a written value came from. A verdict's `used` list names the mark's
+  box and earlier verdicts, never the ink measurements the reader took (1789 of 2135 decided lengths on f078 and 2868
+  of 3031 on Brahms list only a verdict and the box). Where the source can be told at all it is from loose words each
+  reader invented (`head_place_from_ink`, `ink:` inside a reason, `page_binding`, `flag_read_from_its_ink`); for about
+  half the kinds of value there is no word at all.
+- PROCESS LESSON (the probe's): every box answer found in the last ten days was found by a person (his "Why do the 76
+  still use the box center?!", Probe BA, the tie binder, the 2.639 audit). A rule the tree is to enforce needs a closed
+  source word on every row a written value is read from; a check can count words, it cannot read intent.
+- A HEAD'S LINE OR SPACE, COUNTED (written notes on his pages; wrong = letter or octave; Litolff / Brahms): inside the
+  staff by its own ink 2874 written, 19 wrong (16 plain) / 1054, 4 (3). Inside the staff, ink refused, the BOX CENTRE
+  answers 151 (139 blue), 13 wrong (0 plain) / 10 (all blue), 1. Beyond the staff, ledger line found on the head's ink
+  773, 19 wrong (15 plain) / 238, 0. Beyond the staff, ledger line found at a BOX EDGE 169, 10 wrong (8 plain) / 61, 1
+  (1 plain). A box answer is wrong three to twelve times as often; inside the staff it is nearly always blue and so
+  says so; beyond the staff it is written PLAIN (144 Litolff, 60 Brahms notes) and nothing in the file says so.
+  (Probe CL counted the same ground tonight by another split and reads it the same way.)
+- THE OTHER VALUES, FROM THE CODE (not scored right / wrong): head kind -- the detector's class decides hollow and
+  whole; only a black-classed head is asked about its ink; no word. Beam count -- ink. Flag -- box asked first, ink
+  last (f078 67 by box, 106 by ink; Brahms 400, 573). Stem join -- box contact first (Probe AQ closed it). Dot's place
+  -- the box centre, though the flow map tags the reader `box+ink`. Dot's note -- box edges, no word. A sign's height
+  -- the top and bottom of an ink-grown box times a fixed fraction (1199 + 116 signs on Litolff, 651 + 140 Brahms). A
+  sign's note -- box edge, no word. Rest place -- box top and bottom. Arc kind (decided arcs, 12-23 records): by page
+  binding 314 / 658, by heads under the box's span 21 / 55, BY THE DETECTOR'S CLASS ALONE 560 / 1162. Dynamic spelling
+  and bar -- letter boxes joined by box gaps, no word. Articulation's note -- box-centre distance, no word. Chord
+  grouping -- box centres, then seconds by ink. Clef -- box first, though the flow map tags it `ink`. Key -- boxes,
+  then raised or replaced by ink. Meter -- ink.
+- EACH RULE, CAN THE TREE CHECK IT: "boxes identify; the ink is read" -- partly: a registry of each written value to
+  the word that says ink or box (a value with no word is a finding: about 7 today) plus a table over any record; it
+  cannot see a reader that writes "ink" and answers from the box. "Measure locally" -- only through words already
+  filed (Probe AZ: 0 lost). "GATHER decides nothing" -- a box whose reader filed no row; boxes GATHER made or renamed
+  (1013 on the four records). "A refusal says how close it came" -- refusals carrying a margin: notehead 30 of 219 on
+  f078 and 468 of 550 on Brahms; length 4 of 183 and 23 of 504; a narrow box taken as an eighth rest 0 of 17 and 0 of
+  352. "INFER chooses only among a reader's own candidates" -- confirmed unchecked for an ABSTAINED prior. "EXPORT
+  raises rather than drop" -- a conservation count over every kind (2.640 marks five kinds). `export_coverage` -- make
+  "no fixtures" fail. NOT MECHANICAL: whether a box only identified or answered inside a reader that carries a word;
+  a probe counting on its own map.
+- RANKED BY WHAT THEY WOULD HAVE CAUGHT IN TEN DAYS: (1) a source word per written value with the record table -- the
+  76 box-centre heads, the 506 of 601 hollow heads placed by box centre, far heads at the box edge, the sign's height
+  from its box, the tie binder comparing box centres; (2) seen-and-written conservation over every kind -- 2.639's
+  dropped marks, the nine hidden Brahms accents; (3) the ink-twin seam test generalised -- 2.593 r14, 2.636. The
+  others would have caught nothing found this week.
+- SIZED PROPOSAL (the probe's; each needs a roadmap item, none built): A, a `provenance` registry and record command
+  (flags today 216 plain notes placed by a box on nine pages, 9 of them wrong, and every dot, sign, articulation,
+  dynamic and rest place as box); B, seen-and-written conservation over every kind; C, `export_coverage` cannot pass
+  empty. The open-findings number would RISE by about 14 and then fall as each value gains a word or a writer.
+- SIDE FINDING: at main 8408eb573 `python3 -m tools.omr.staged.check` gave 263 open and status BROKEN --
+  `staged.reach` reports an unregistered module, `tie_or_slur_by_ink.py` (2.637), and `staged.inventory` 29 open. The
+  manager's own run on today's main: the module is registered since the 2.637 landing (reach.py:506, main a79eb67bb); the whole check was still running when this was filed -- its number goes in the ROADMAP 2.601 note when it ends.
+- NOT VERIFIED (the probe's): no page looked at; the arc, flag and margin counts are from 12-23 records older than
+  main; the sub-agent's classification of kinds other than head place, far head, sign and INFER.
+- FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CR/` -- `place.py`, `place_table.txt`,
+  `place_wrong_cases.json`, `used.py`, `used_f078.txt`, `used_br014.txt`, `check.txt`.
+
+## Probe CO: old readers, dead switches and comments that say the opposite of the code (2026-12-24, dispatched 20:27, back about 20:45 by the machine clock; Sonnet, read-only; the code read's suggestion 8; counted on a pinned copy of main e4e268abc; defaults found by CALLING each switch's own function under a clean environment; the probe's lists, NOT re-checked by the manager)
+- CAUSE (the probe's): a landing flips its switch and rewrites that one function's docstring; the comments in the
+  other files stay ("built OFF", "default OFF", "NOTHING READS THEM"). 2.619 fixed 142 such lines on 12-22; five
+  landings in two days put about 45 back. `flow_map`'s stale-text check reads docstrings only, one pattern, and skips
+  any switch whose predicate reads two flags: it reports 0 today. Its "old reader beside a new one" list is typed by
+  hand and covers 2 of 32 marks.
+- PROCESS LESSON (the probe's): "retire as you land" means the landing deletes the opt-out arm; failing that, a check
+  must compare every stated default with the value the code returns.
+- THE SWITCHES: 384 read in STAGED (358 on 12-21): 328 ON, 49 OFF, 7 value options; 26 new since 12-21, 25 of them ON.
+  The 12-21 count was wrong twice (`OMR_PAGE_ARCS` is ON; `OMR_KEEP_REFUSED_WORD_READINGS` is effectively ON).
+- SAYING THE OPPOSITE OF THE CODE: about 45 comment lines on 20 switches (listed in the probe's report, kept in
+  `probe-CO/stale_now2.json`: the slash reader, seconds on one stem, the staccato dot on its own, the page arcs, the
+  cut-off piece, the beam that keeps a head black, and older ones; four say ON where the code is OFF); three rows of
+  `docs/flags-2026-09.md` (lines 233, 529, 802); ROADMAP rows 2.274 ("built OFF, not merged": the page arcs have been
+  ON since 2.305) and 2.306 (stops at round 19; rounds 20-25 are on branches, not on main); seven more rows say "built
+  OFF" beside an ON switch, not checked one by one.
+- OLD READERS THAT STILL RUN (all seven on `flow_map`'s list can run with today's defaults): the older tie pairing is
+  still the main writer of ties -- decided record tie pairs 390 / 226 / 479 / 476 on f013 / f078 / f0259 / br014, of
+  which the page-ink reader replaced 131 / 101 / 210 / 191, leaving about 917 of 1,571 (58%) through the older pairing
+  (arithmetic across two dates: NOT VERIFIED). "The page reader stands alone" (2.305) is true only of detector arc
+  boxes.
+- WHOLE MODULES BEHIND OFF SWITCHES (2,761 lines): `page_stems.py` 1,104 (2.306, built and waiting; the cell join
+  answers every stem today); `positions.py` 834 (a dead producer whose one reader is starved); `page_beams.py` 418
+  (producer dead, two helpers live); `export_unison.py` 263 (OFF since 11-03, waiting on his tile); `second_hollow.py`
+  142 (parked ten weeks). NOT behind OFF switches, against the 12-21 list: `page_arcs.py` (its own docstring still says
+  "default OFF ... NOTHING READS THEM"), `page_claim_names.py`, `head_extent.py`, `head_ink.py`.
+- THE RETIREMENT LIST. SAFE NOW (unreachable with today's defaults; written values passing through on his pages: 0):
+  the detector-box arc tail in `export._place_arcs` and its opt-out arm; `positions.py` and the dead band read; the
+  `OMR_VERTICAL_RUNS` producer. Proof without a gather: re-adjudicate and re-export the saved truth records and Novello
+  with the code removed and compare the three written files byte for byte (not run). NEEDS A DECISION: the older
+  tie-pair and arc-kind path (about 960 lines; it still writes most ties); `cluster_marks` and `page_marks.link`;
+  `page_stems.py` (keep waiting on a proof read, or let it go); `second_hollow.py`; `meter_ocr_at_bar`; the
+  `OMR_SYSTEM_ARCS_ERASE` branch. LEAVE (built OFF, awaiting a read): `page_beams`' producer, `export_unison`'s tie
+  voice, `OMR_HEAD_OWN_ROWS`, `OMR_STACK_TWO_HEADS`, `OMR_STEM_STUB_CUT`, `OMR_REST_WIDTH_FLOOR`,
+  `OMR_ONE_LINE_STAFF_COUNTED`, `OMR_PAGE_CLAIM_TAKES_ITS_STROKES`.
+- THE ONE CHECK (the probe's): `stale_default_text` in `staged/check.py` -- call every switch's own function under a
+  clean environment, then scan every comment, docstring, flags-doc row and ROADMAP landing note that names it; a
+  statement of OFF with no "landed ON" in the same sentence fails when the value is ON, and the reverse. In the fast
+  tier it would have failed each landing of 12-23 and 12-24 at once.
+- NOT VERIFIED (the probe's): the 58%; the seven old readers re-derived from `flow_map --gaps`, not re-read; no
+  re-adjudication run, so the byte-identical proofs are plans; the seven further ROADMAP rows.
+- FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CO/` -- `final_defaults.json` (every switch and its
+  default), `stale_now2.json`, `F.json`, `runtime.json`, `tree/`.
+
+## The seven code-read probes, read together (the manager's, 2026-12-24 20:47; ours)
+- NONE IS A LANE ON NOTES. CL, CM, CP and CQ each closed their suggestion with a count; that is four dead ends we did
+  not walk into with a build.
+- WHAT THEY SHARE: the product cannot say, for a written value, whether ink or a box answered (CR's cause; CL found
+  the word buried in a reason string; CQ and CR both found the tie binder and the stem join comparing boxes; CO found
+  that most ties still go through the older pairing). One small tool closes that family: a source word per written
+  value and a table over any record -- 216 plain notes placed by a box on his nine pages today, 9 wrong, and the rate
+  three to twelve times the ink's.
+- THREE SMALL BUILDS THEY POINT TO, none started: (1) the LilyPond writer never writes C major for a key nobody read,
+  and follows a key change printed inside a line (CP); (2) a check that fails a landing whose comments and docs still
+  say the opposite of its switch, with tonight's 45 lines corrected and the three "safe now" dead pieces retired
+  (CO); (3) the source word per written value and its table (CR, with CL's record words).
+- TO THE LOSS LIST BY CAUSE: six whole notes on Novello that nothing reads as whole notes (CM r2); black heads beyond
+  the staff placed at a box edge, written plain (CL, CR); arcs whose kind is the detector's class alone, 560 on f078
+  and 1162 on Brahms (CR; cf. 2.637's 54 / 19 / 5 on the truth pages); the stem that ends at its heads read "down"
+  (CP; 2.386's guard is built OFF); three Novello staves written in C major with no key read (CP).
+
+## 2.638 final: a sign read by its own ink goes with its note -- nine pages scored, SENT TO LANDING (2026-12-24 20:50; the lane's scoring round, read-only, on its final head c56b5b572; the manager scored the nine saved comparisons himself -- no counted kind moves on any page, as it should when wrong plain notes turn blue -- and read the judged totals in both arms)
+- CAUSE (the lane's): many signs are boxed and read, then refused or left unowned (a key-sign marker, a fused column,
+  no head beside it). Where the sign's ink clearly reads sharp, flat or natural at a line or space, the reading was
+  dropped and the note after it written plain at the wrong pitch. STAGED now keeps the reading, ties it to the note
+  level with it just after it on its own staff, and writes that note blue with both readings.
+- PROCESS LESSON (the lane's): a test that compares only hashes, with the rows they were made from thrown away, can say
+  "differs" and never "where". Keep the rows, or compare row by row with `claim_order_replay.compare_records`.
+- WHAT MOVED, switch unset against ON, per page: full-size Litolff p3 Clarinet 101 (we wrote B-flat, the print has
+  B), p7 Violin 218 (C for C-sharp) and Oboe 231 (A-flat for A), p8 Bassoon 263 (B-flat for B), p9 Viola 298 (F for
+  F-sharp); Brahms p4 Bassoon 64 (C for C-sharp): six wrong notes plain -> BLUE. Litolff pp 1, 2, 5 and Brahms p1: no
+  change. Right notes turned blue 0; right -> wrong 0; unwritten -> wrong 0; red bars and unwritten notes unchanged.
+- JUDGED, both arms the same: f013 2 right / 5 wrong, f0259 3 / 5, f078 1 / 1, br014 77 / 9.
+- BLUE OVER THE WHOLE FILES (truth pages and the others in each record): br014 237 -> 239, f013 328 -> 329, f0259 415
+  -> 416, f078 234 -> 238. The extras off his truth bars are NOT checked (among them Brahms p0 bar 5).
+- "REAL UNSET GATHER DIFFERS FROM STRIPPED", explained as far as it goes: re-adjudication is deterministic (it
+  reproduced the saved hashes exactly); 18 gathered rows carry the machine's clock and memory and must differ between
+  any two gathers; no verdict carries a clock. So the verdict hashes differ because some gathered rows differ between
+  two separate gathers of the same pages -- which rows is NOT named (the ON gather was deleted). The written file, the
+  symbols, the signs and the judged scores are byte-identical. To the ledger under its own name: two gathers of the
+  same page are not row-for-row identical, cause unknown.
+- INK OR BOX: the sign's kind from its own ink; its line or space from its ink body against the five lines at its own
+  x; its note the one level with it just after it. The box only says where to look.
+- THE GATE: fast tier with the switch ON 14,915 passed / 0 failed (head db609e01c, which differs from the final head by
+  one ROADMAP line). With the switch unset the written files were byte-identical to main's.
+- LEFTOVERS, BY CAUSE: a sign absorbed into another box's ink (Oboes 21, lost); fused columns; the unchecked blue
+  notes; NOVELLO NOT RUN on this lane. AFTER LANDING: Probe CK's stacked-flat rule (Sean: *"Add once it has landed"*).
+- FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/l2638/fresh/` -- `fs.p{1,2,3,5,7,8,9}.json`,
+  `bra.p{1,4}.json`, `judged.<rec>.{fon,funset}.txt`, the written files `<rec>.{fon,funset}.*`, `vscan.out`.
+
+## Second code read: where a note is lost (2026-12-24 20:58; Fable agent, read-only; full report `code-read-2-2026-12-24.md` beside this file; the manager checked three code lines and one sheet of six notes, none of the counts)
+- CAUSE (the agent's): on his nine pages 34 Litolff and 9 Brahms notes are missing by first cause (a further 23 and 10
+  hang on an earlier loss in the same bar), and they leave through three shared doors. (A) A head is refused in favour
+  of another box or mark and nothing checks that the other one is WRITTEN: 17 | 3 lost of 1,033 | 254 through. (B) The
+  head and its line or space are read, its length is left open between two values, and EXPORT withholds the whole note:
+  7 | 3 lost of 12 | 8 through. (C) No head box was drawn and no reader looks for a head without one: 9 | 2.
+- PROCESS LESSON (the agent's): a door in the code is not a loss until it is counted on the page -- about 25 doors were
+  found, four lose notes on his pages. EXPORT's reason for each head stays in memory, never on the record.
+- DOOR B IS THE ONE WITH REACH: all 10 are narrowed to exactly two lengths and are real notes (manager looked at six on
+  `looks/A_length_open_0.png`: black heads, five plainly under a beam). "Choose the longer" (CLAUDE.md section 4's
+  exception, ours, not built) would be right in 4 and WRONG in 5. The agent's rule for a one-hour probe: the note is
+  written, blue, at the one length of its two that fills the bar when every other note is decided; never where both fit
+  or neither does. Tried before: 2.427, 2.634. NOT a lane until the three proof-of-reach lines are written.
+- DOOR A: one change would close it (a box is a copy only of a box that is written, decided last at EXPORT) but reach
+  is about 7 | 1 against 60 bare cut pieces in complete bars -- not a recovery lane; 2.640's red word marks them.
+- DOOR C: probe named (is there a head candidate under the detector's floor at these 11 places?) -- says whether this
+  is a threshold or a missing finder. Joins the six Novello whole notes (Probe CM r2).
+- WHERE THE GUARANTEES DO NOT HOLD: "EXPORT raises rather than drop a notehead" is a whole-file sum (two opposite errors
+  cancel; no per-bar or per-head check); 15 of 34 Litolff and 2 of 9 Brahms lost notes left nothing in the file to show
+  it (before 2.640; not re-measured); the reason per head is not on the record; no trace at all for the detector's
+  twin collapse, boxes under the floor, one box over two heads, staves or cells dropped upstream.
+- A WORDING GAP, NOT A PAGE QUESTION: `OMR_BAR_CORRECTS_ONE_NOTE` (ON, Sean 2026-10-19 "Yes", written blue) rewrites a
+  decided note's length while CLAUDE.md section 4 says a decided note is never moved by the bar; three Litolff wrong
+  lengths sit under it. To the documentation lane 2.647.
+- A FALLBACK WRITTEN PLAIN: a black head with no stem found is decided a quarter (`rhythm.py:6106-6122`); Sean
+  2026-12-09 said quarter or eighth, either -- already on the list as "ours, not built".
+- NOTHING LOST ON OUR PAGES (closed by count): partial-bar gaps, cells past the last bar, relocation, unison twin drop,
+  too narrow, clipped fragment, red bars, EVALUATE and INFER, MusicXML against LilyPond (one bar the other way: Litolff
+  p1 bar 18, LilyPond re-decides the bar).

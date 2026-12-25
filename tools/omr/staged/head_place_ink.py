@@ -130,6 +130,7 @@ INK_READERS = (
     "export._head_place_refusals",                 # landing: which heads carry an ink place at all (`place_refusals_quantity_of`)
     "export._stands_on_that_staffs_lines_by_its_ink",  # 2.636 (built OFF): a head the page owner gave another staff by its box's middle is
                                                    # that staff's only where its ink was placed on that staff's lines
+    "ownership._plain_ink_place",                  # 2.637 (built OFF): the tie or slur judged by its ink -- the place its head's ink reads plainly
 )
 #: handed an ink row (or its abstention) by a reader above, never reading the place themselves
 INK_DETAIL_READERS = ("consequences._stacked_upper_verdict",)

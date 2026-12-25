@@ -1,0 +1,77 @@
+END station | curve-alone clear: slur when the ends stand at least 2.95 lines-or-spaces apart (every right tie under it); tie when under 0.00 (every right slur between two places over it)
+separation at one line or space: {('Brahms', 'slur, two places', 'level'): 58, ('Brahms', 'slur, two places', 'not level'): 10, ('Brahms', 'tie', 'level'): 149, ('Brahms', 'tie', 'not level'): 1, ('Litolff', 'slur, two places', 'level'): 52, ('Litolff', 'slur, two places', 'not level'): 3, ('Litolff', 'tie', 'level'): 328, ('Litolff', 'tie', 'not level'): 35}
+trouble class, right ties named by ink:
+    11 ('Brahms', 'no box overlap', 'ink touch', '', 'heads: tie')
+    142 ('Brahms', 'no box overlap', 'no ink touch', '', 'heads: tie')
+    1 ('Litolff', 'box overlap', 'ink touch', '', 'heads: None')
+    44 ('Litolff', 'box overlap', 'ink touch', '', 'heads: tie')
+    2 ('Litolff', 'box overlap', 'ink touch', 'narrowed', 'heads: None')
+    4 ('Litolff', 'box overlap', 'ink touch', 'narrowed', 'heads: tie')
+    3 ('Litolff', 'box overlap', 'no ink touch', '', 'heads: None')
+    64 ('Litolff', 'box overlap', 'no ink touch', '', 'heads: tie')
+    1 ('Litolff', 'box overlap', 'no ink touch', 'narrowed', 'heads: None')
+    1 ('Litolff', 'box overlap', 'no ink touch', 'narrowed', 'heads: slur')
+    7 ('Litolff', 'box overlap', 'no ink touch', 'narrowed', 'heads: tie')
+    9 ('Litolff', 'no box overlap', 'ink touch', '', 'heads: None')
+    65 ('Litolff', 'no box overlap', 'ink touch', '', 'heads: tie')
+    3 ('Litolff', 'no box overlap', 'ink touch', 'narrowed', 'heads: tie')
+    7 ('Litolff', 'no box overlap', 'no ink touch', '', 'heads: None')
+    152 ('Litolff', 'no box overlap', 'no ink touch', '', 'heads: tie')
+    2 ('Litolff', 'no box overlap', 'no ink touch', 'narrowed', 'heads: tie')
+
+=== silent treatment a
+   V1 ('Brahms', 'slur') {'decided right': 76, 'silent -> blue': 10}
+   V1 ('Brahms', 'tie') {'decided right': 153, 'silent -> blue': 8}
+   V1 ('Litolff', 'slur') {'decided right': 60, 'silent -> blue': 14}
+   V1 ('Litolff', 'tie') {'DECIDED WRONG': 1, 'decided right': 341, 'silent -> blue': 44}
+      WRONG ('f078', 'tie', 'Bassoon bar 243', 'beat 0 F3', 'glyph/7/1/3/15/5', 3, 2, 0.34048192357037)
+   V2 ('Brahms', 'slur') {'decided right': 76, 'silent -> blue': 10}
+   V2 ('Brahms', 'tie') {'decided right': 153, 'silent -> blue': 8}
+   V2 ('Litolff', 'slur') {'blue': 9, 'decided right': 51, 'silent -> blue': 14}
+   V2 ('Litolff', 'tie') {'blue': 14, 'decided right': 328, 'silent -> blue': 44}
+   V2ink ('Brahms', 'slur') {'blue': 4, 'decided right': 72, 'silent -> blue': 10}
+   V2ink ('Brahms', 'tie') {'blue': 1, 'decided right': 152, 'silent -> blue': 8}
+   V2ink ('Litolff', 'slur') {'blue': 13, 'decided right': 47, 'silent -> blue': 14}
+   V2ink ('Litolff', 'tie') {'blue': 15, 'decided right': 327, 'silent -> blue': 44}
+   V3 ('Brahms', 'slur') {'blue': 58, 'decided right': 18, 'silent -> blue': 10}
+   V3 ('Brahms', 'tie') {'blue': 4, 'decided right': 149, 'silent -> blue': 8}
+   V3 ('Litolff', 'slur') {'blue': 52, 'decided right': 8, 'silent -> blue': 14}
+   V3 ('Litolff', 'tie') {'blue': 32, 'decided right': 310, 'silent -> blue': 44}
+
+=== silent treatment b
+   V1 ('Brahms', 'slur') {'decided right': 76, 'silent -> blue': 10}
+   V1 ('Brahms', 'tie') {'decided right': 153, 'silent -> blue': 8}
+   V1 ('Litolff', 'slur') {'decided right': 60, 'silent -> blue': 14}
+   V1 ('Litolff', 'tie') {'DECIDED WRONG': 1, 'decided right': 341, 'silent -> blue': 44}
+      WRONG ('f078', 'tie', 'Bassoon bar 243', 'beat 0 F3', 'glyph/7/1/3/15/5', 3, 2, 0.34048192357037)
+   V2 ('Brahms', 'slur') {'decided right': 76, 'silent -> blue': 10}
+   V2 ('Brahms', 'tie') {'decided right': 153, 'silent -> blue': 8}
+   V2 ('Litolff', 'slur') {'blue': 9, 'decided right': 51, 'silent -> blue': 14}
+   V2 ('Litolff', 'tie') {'blue': 14, 'decided right': 328, 'silent -> blue': 44}
+   V2ink ('Brahms', 'slur') {'blue': 4, 'decided right': 72, 'silent -> blue': 10}
+   V2ink ('Brahms', 'tie') {'blue': 1, 'decided right': 152, 'silent -> blue': 8}
+   V2ink ('Litolff', 'slur') {'blue': 13, 'decided right': 47, 'silent -> blue': 14}
+   V2ink ('Litolff', 'tie') {'blue': 15, 'decided right': 327, 'silent -> blue': 44}
+   V3 ('Brahms', 'slur') {'blue': 58, 'decided right': 18, 'silent -> blue': 10}
+   V3 ('Brahms', 'tie') {'blue': 4, 'decided right': 149, 'silent -> blue': 8}
+   V3 ('Litolff', 'slur') {'blue': 52, 'decided right': 8, 'silent -> blue': 14}
+   V3 ('Litolff', 'tie') {'blue': 32, 'decided right': 310, 'silent -> blue': 44}
+
+=== silent treatment c
+   V1 ('Brahms', 'slur') {'decided right': 76, 'silent -> kept today (box)': 10}
+   V1 ('Brahms', 'tie') {'decided right': 153, 'silent -> kept today (box)': 8}
+   V1 ('Litolff', 'slur') {'decided right': 60, 'silent -> kept today (box)': 14}
+   V1 ('Litolff', 'tie') {'DECIDED WRONG': 1, 'decided right': 341, 'silent -> kept today (box)': 44}
+      WRONG ('f078', 'tie', 'Bassoon bar 243', 'beat 0 F3', 'glyph/7/1/3/15/5', 3, 2, 0.34048192357037)
+   V2 ('Brahms', 'slur') {'decided right': 76, 'silent -> kept today (box)': 10}
+   V2 ('Brahms', 'tie') {'decided right': 153, 'silent -> kept today (box)': 8}
+   V2 ('Litolff', 'slur') {'blue': 9, 'decided right': 51, 'silent -> kept today (box)': 14}
+   V2 ('Litolff', 'tie') {'blue': 14, 'decided right': 328, 'silent -> kept today (box)': 44}
+   V2ink ('Brahms', 'slur') {'blue': 4, 'decided right': 72, 'silent -> kept today (box)': 10}
+   V2ink ('Brahms', 'tie') {'blue': 1, 'decided right': 152, 'silent -> kept today (box)': 8}
+   V2ink ('Litolff', 'slur') {'blue': 13, 'decided right': 47, 'silent -> kept today (box)': 14}
+   V2ink ('Litolff', 'tie') {'blue': 15, 'decided right': 327, 'silent -> kept today (box)': 44}
+   V3 ('Brahms', 'slur') {'blue': 58, 'decided right': 18, 'silent -> kept today (box)': 10}
+   V3 ('Brahms', 'tie') {'blue': 4, 'decided right': 149, 'silent -> kept today (box)': 8}
+   V3 ('Litolff', 'slur') {'blue': 52, 'decided right': 8, 'silent -> kept today (box)': 14}
+   V3 ('Litolff', 'tie') {'blue': 32, 'decided right': 310, 'silent -> kept today (box)': 44}
