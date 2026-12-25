@@ -5112,3 +5112,42 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   CAUSE: grace notes 10 (boxed as ordinary heads: 8 refused as too narrow, 2 kept as sixteenths and overfill the bar);
   rehearsal letters 2 (no reader; boxed as other marks); player markings 8 (5 never located, 1 boxed as a fingering, 1
   seen not read, 1 filed to the staff above); slashes unread at reading 31.
+
+## Probe CJ, round 2: the tie refused across the barline has its three lines; the lost signs are a flat whose bowl meets its stem only inside the staff lines (2026-12-24, back 21:13; the same Opus agent, read-only; STAGED; f0259 and f013 re-adjudicated on main d2d15a27b with the binder wrapped in memory, nothing in the tree changed; the manager opened `probe-CJ/r2/ruleA_sheet.png`: eight ties across a barline between heads on ledger lines standing at one place, the head boxes visibly off the heads, and Violin I 43 inside one bar, which is not a tie)
+- CAUSE (the probe's): one flaw three times -- a decision made from a box or a split stroke, never from the mark's own
+  ink. The binder refuses a tie because the two heads' BOXES stand 0.39 to 0.89 of a space apart, though each head's own
+  ledger lines put the two on one line or space. The sign reader passes a flat because lifting the staff lines cuts the
+  bowl from its stem where they meet only inside the lines.
+- PROCESS LESSON (the probe's): before calling a loss a kind error, look at which piece of ink the reader actually took
+  as the mark -- one look per case; it would have found both causes in round 1. (Round 1's "a rest holds it" was a
+  matching error and is WITHDRAWN: none of the 8 signs is held by a rest.)
+- (1) THE TIE ACROSS THE BARLINE -- THE THREE LINES (for the binder, lane 2.637's ground, ADJUDICATE):
+  1. ONE INK SITUATION, both ways, Litolff pp 1, 2, 3, 5, 9, both ends placed by their own ledger lines, across the
+     barline, the two counts agreeing: RIGHT 48 written ties (46 his tie, 1 not, 1 not judged); LOST 6, all refused
+     `step_conflict`, all his ties (Oboe 90, 91; Oboe 298 and 299; Flute 299; p1 E-flat). Round 1 found 2 more on pp 7,
+     8 (not re-captured). Brahms truth pages: none. No slur was ever written where the two counts agree. The older
+     box-arc path shows the same: 19 refused with counts agreeing, all his ties.
+  2. THE RULE (ours, resting on page-facts "far-head position is ledger lines only"): two notes beyond the staff joined
+     by an arc across the barline stand at one line or space when counting each note's own ledger lines puts them
+     there; the boxes' heights never overrule that count. NEVER inside one bar (Violin I 43: both counts read the same,
+     his bar is C then B -- the second count went through the box middle); never where the two counts differ. It
+     counts lines and uses no distance (Sean 2026-12-23: the spaces are not even and measurements don't work).
+  3. DRY RUN: reads 6, all his ties; changes 0 of the 48; invents 0 (1 inside one bar without the never). It puts right
+     6 accidental losses and gains the p1 E-flat tie.
+  NOT A LANE UNTIL SEAN SAYS; no row claimed. Five right ties have counts that DIFFER (one count off by one, or the
+  arc's end bound to the next chord note): not reached, and evidence that the ledger count is itself not infallible.
+- (2) THE EIGHT SIGNS FILED AS A REST SHAPE: 5 refused `kind_unclear:one_stem_no_bowl` (Viola 54, 212 flats; Brahms p4
+  G flat; Clarinet 275 sharp; Viola 84 natural), 2 `filled_natural:held`, 1 never looked at (one curved stroke, no
+  upright). Verified on p2 only: the flat's bowl starts 9 px right of its stem and touches it only inside two staff
+  lines. THE GEOMETRIC RESCUE FAILS ITS DRY RUN (reaches 8, reads no kind for any, turns 3 non-signs into signs and 8
+  right notes blue): dropped. Next measurement, sent back for round 3: join stem and bowl by the ink that runs through
+  the staff line, and count it both ways.
+- (3) A SIGN'S KIND FROM THE ENDS OF ITS UPRIGHTS -- FAILS AS A READER: agrees with his truth on 294 of 322 Brahms signs
+  and 299 of 418 Litolff, where today's reader has 403 of 418; alone it would turn 110 right Litolff signs wrong. For
+  the 12 wrong signs a vote among the nine nearest right signs gets 7, margins 0.03 to 0.48 of a space. Stays with the
+  sign lane as a possible blue-only second look; nothing proposed.
+- NOT VERIFIED (the probe's): "his tie" is a match of the truth's tie mark to the notes' letter and octave; the Litolff
+  truth is carried; f078 and br014 not captured; 7 box-path ties written with counts agreeing that are not his tie, not
+  traced. Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CJ/r2/` (`cap_rows.json`, `ruleA_sheet.png`,
+  `urs_sheet.png`, `fires_sheet.png`, `sr/`, `kind_ink2.json`).
+- PROBE CF ROUND 3 IS NOT SENT: it was held for this report, and the barline ties it would have traced are these.
