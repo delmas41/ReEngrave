@@ -4831,3 +4831,45 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   threshold; the boxes land on their marks in every tile); "tremolo" is its reading of the shape.
 - FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CM/r2/` -- `narrow_0..2.png` (all 82), `hollow9.png`
   (the nine boxes on whole notes, written notes in blue), `boxes.json`.
+
+## Probe CK: the blue flats are not "a bowl read as a second upright" -- they are the lower flat of a chord, read together with the stem of the sign above it (2026-12-24, 20:23-20:39 by the machine clock; Opus, read-only; Sean: *"Send an agent out on 7"*; STAGED GATHER, `accidental_family.read_type`; the probe's numbers, NOT re-run by the manager, who opened one sheet -- `probe-CK/crops/bra_stacked.png`: Flute 61, Flute 62 and Oboe 62 each show a flat with another sign's upright standing above and to its right inside the reader's reach, and Viola 13 the foot of the p of *pizz.*; the full-size Litolff truth is carried and not approved)
+- CAUSE (the probe's): on his nine pages NO right flat is written blue because its bowl was read as a second upright.
+  All 8 right blue flats with two uprights are on Brahms pp 1, 4, and the second "upright" belongs to another mark above
+  and to the right: seven are the lower flat of a chord with the upper sign's stem (Flute 61, 62; Oboe 62; Clarinet 61
+  twice; Violin 61, 62), one is Viola 13 under the p of *pizz.* The sign's ink is grown upward along a stroke only
+  partly in the box (`ink_members_and_extent`, 1.0-1.9 spaces in 7 of 8); the reader then sees two uprights with the
+  right one far higher, says "unclear", and the flat is written blue with the detector's flat as its only candidate.
+- PROCESS LESSON (the probe's): the blue-guess study named the situation from the reason word without cropping the
+  sign. Crop first, and count by the reader's own branch.
+- THE BRANCH THE STUDY NAMED (a bowl-sized second stroke) does fire, but every right flat it fires on is a twin copy
+  boxed in the neighbouring staff's strip that never reaches the file; the one blue flat it writes on his pages
+  (Litolff Bassoon 170) is a natural on his page; on Novello two of its three are heavy naturals labelled flat. "Bowl
+  or faint natural" is a real doubt and stays blue (his 2.247 r3 ruling).
+- BOTH WAYS, by the reader's own branch (Litolff full size / Brahms): blue flats with the second upright higher 0 / 8,
+  all right. Blue signs that are not flats in that branch: 6 Litolff sharps, all right (a Litolff sharp's own right
+  upright stands up to about 0.6 of a space higher: a publisher's shape past a cut measured on Brahms) / 0. Blue flats
+  in the bowl branch 1 wrong / 0. Flats written plain today: 74 right, 1 wrong (Clarinet 155, a filled natural), 5 not
+  judged / 92 right, 0 wrong, 12 not judged.
+- THE RULE (the probe's words, OURS, not his): a flat is one upright with its bowl at the foot on the right. An upright
+  beside it whose top AND foot both stand more than a space above the flat's own is the stem of another sign above --
+  the next flat of a chord, or a letter: set it aside and read the sign from what is left. Never a natural (its second
+  upright starts lower and hangs below); never a sharp (its uprights stand level). It may only CONFIRM the detector's
+  flat: if what is left reads as anything else the sign stays unclear and blue. "More than a space" rests on two
+  plates, so the rule narrows until a third publisher confirms it.
+- DRY RUN (outside the pipeline, on the reader's saved features, the page ink and crops; the exact re-read could not
+  be run -- the record keeps a sign as one stroke without its parts): Brahms turns 8 blue flats plain, all 8 right;
+  Litolff 0; Novello 0. Wrong signs turned plain 0; right readings changed 0; invented 0. Whole-movement reach, an
+  upper bound: Brahms about 20, Litolff about 1 -- far below the study's guess of 15 and 25.
+- MARGINS (how far each stands from the one-space bar): the nearest that passes, Brahms Flute 62, by 0.13 of a space
+  (thin); the nearest sharp, Litolff Cello 220, 0.56 short; Novello's second key flat 0.13 short; the filled naturals
+  of Probe CJ cannot fire (each read with one upright); Bassoons 49 and 52 are 1.19 and 1.0 short.
+- WHERE A BUILD WOULD GO: GATHER, `accidental_family.read_type` (the two-upright branch) with a guard in
+  `ink_members_and_extent`; nothing at ADJUDICATE. Too small for its own lane; it belongs inside the sign lane (2.638)
+  beside Probe CJ's work on a sign's kind.
+- SIDE FINDINGS FOR THE LEDGER: two signs written plain natural where the carried truth says flat (Litolff Bassoon 84,
+  Clarinet 221) look like naturals to the probe -- the carried truth may be wrong there (Bassoon 84 is already a truth
+  question). Litolff's 6 right blue sharps sit just past a stagger cut measured on Brahms.
+- NOT VERIFIED (the probe's): the exact re-read; Novello signs joined to notes by nearness; the whole-movement figure.
+- FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CK/` -- `table.py`, `extract.py`, `rule2.py`,
+  `rows_rule.json`; sheets in `crops/`: `blue_flats.png`, `bra_stacked.png`, `bra_stacked2.png`,
+  `bowl_sized_and_A.png`, `nov_bowl_sized.png`, `plain_wrong_and_controls.png`, `filled_naturals_vs_flats.png`.
