@@ -127,9 +127,10 @@ The one question that decides a stage: **does the answer FOLLOW, or is it
 merely BEST?** EVALUATE goes silent where two answers both fit; INFER alone
 chooses between them, only among a reader's own candidates, and never
 overturns a DECIDED verdict. EXPORT refuses to argmax a narrowing and
-RAISES rather than silently dropping a notehead. Until further notice every
-test is GATHER + ADJUDICATE only (Sean, 2026-09-30). The record, the
+RAISES rather than silently dropping a notehead. The record, the
 adjudicators, the derived checks: `docs/staged-internals.md`.
+
+**Every lane is tested with all five stages running** (Sean, 2026-12-25). From 2026-09-30 the rule here read "Until further notice every test is GATHER + ADJUDICATE only" (Sean that day: refine the first two stages' reading first). Asked on 2026-12-25 *"Do we still use the infer style layers?"* and told that both later stages run on every read and landing -- INFER on by default with 7 of its 8 rules, EVALUATE's 17 rules writing mostly plain -- while this file still said tests stop after the first two, Sean: *"I want all layers running - you can take that old rule out"*. OURS: a lane's tests, dry runs and page reads go through EVALUATE, INFER and EXPORT, and its proof is the written file; `--through adjudicate` stays only where a rule names it (new detector weights, section 7). The one INFER rule held off since 2026-10-15 (`OMR_INFER_LEDGER_OWNER_HEADS`, held until the Litolff failures are understood) is a held RULE, not a stage, and is not turned on by this.
 
 ### 3.4 Claim order
 
