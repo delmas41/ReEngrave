@@ -28,7 +28,6 @@ _BOLD = re.compile(r"\*\*(.+?)\*\*")
 _ROW = re.compile(r"^\| *(\d+\.\d+[a-z]?(?: */ *\d+\.\d+[a-z]?)*) *\| ?(.*)$")
 _SWITCH = re.compile(r"\bOMR_[A-Z0-9_]{3,}\b")
 _PROBE = re.compile(r"\b(?:Probe|Study) ([A-Z]{1,2}\d?)\b")
-_LANE = re.compile(r"(?<![\d.])(\d\.\d{1,3}[a-z]?)(?![\d])")
 
 
 @dataclasses.dataclass(frozen=True)
@@ -209,10 +208,6 @@ def _marks_of(headline: str) -> Tuple[str, ...]:
 
 def marks_of(headline: str) -> List[str]:
     return list(_marks_of(headline))
-
-
-def lanes_in(text: str) -> List[str]:
-    return sorted(set(_LANE.findall(text)))
 
 
 def probes_in(text: str) -> List[str]:

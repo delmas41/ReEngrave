@@ -1134,30 +1134,6 @@ class Analysis:
                 self.reason_tests.append((w, fkey, n.lineno, mod.stage or "tools", "compare"))
             self._consumed_lits.update(id(x) for x in ast.walk(s))
 
-    def _reason_make(self, mod, n: ast.Call, fkey: str, live: bool) -> None:
-        """A reason a producer can return: the `reason=` keyword, or the first / second positional string of a Ruling / Verdict constructor."""
-        cands: List[ast.AST] = [k.value for k in n.keywords if k.arg == "reason"]
-        f = n.func
-        nm = f.attr if isinstance(f, ast.Attribute) else (f.id if isinstance(f, ast.Name) else "")
-        if _is_ruling_call(f):
-            if nm == "abstain" and n.args:
-                cands.append(n.args[0])
-            elif nm == "narrow" and len(n.args) > 1:
-                cands.append(n.args[1])
-            elif nm in ("decide", "decided") and len(n.args) > 1:
-                cands.append(n.args[1])
-        for c in cands:
-            for sub in ast.walk(c):
-                if isinstance(sub, ast.JoinedStr):
-                    head = sub.values[0] if sub.values else None
-                    if isinstance(head, ast.Constant) and isinstance(head.value, str) and head.value:
-                        self.reason_prefixes.append((head.value, fkey, live))
-                elif isinstance(sub, ast.Constant) and isinstance(sub.value, str) and _REASON.fullmatch(sub.value):
-                    self.reason_makes[sub.value].append((fkey, n.lineno, live, mod.stage or "tools"))
-                elif isinstance(sub, (ast.Name, ast.Attribute)):
-                    for w in self._lits(sub, mod):
-                        self.reason_makes[w].append((fkey, n.lineno, live, mod.stage or "tools"))
-
     # ── detail keys read ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
     def _detail_read(self, mod, n, fkey):
         # x.detail.get("k") / x.detail["k"] / (x.detail or {}).get("k")

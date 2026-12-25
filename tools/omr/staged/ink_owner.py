@@ -219,9 +219,6 @@ class InkOwners:
         return {o: [w for w in self.cell_stroke(ck, o, marks_only=marks_only) if w.ref not in but and w.kind not in but]
                 for o, _sh in self.box_strokes.get(glyph_key, ())}
 
-    def owned_page_strokes(self, *, marks_only: bool = True) -> Dict[int, List[Owner]]:
-        return {o: ws for o in self._page if (ws := self.page_stroke(o, marks_only=marks_only))}
-
 
 # ───────────────────── ROADMAP 2.373: a reader asks, BY INK, before it makes a mark ─────────────────────
 #

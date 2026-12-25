@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 165 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 414 flag predicates; 33 record calls this map cannot resolve.
+Today: 165 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 24 gaps; 413 flag predicates; 33 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -613,7 +613,7 @@ Which edition and movement this is; scanned or engraved.
 - **FILED-BUT-NEVER-READ** (7): `barline_column_fit`, `beam_stem_join`, `beam_stem_levels`, `gap_bridging`, `page_beam_ink`, `system_membership`, `vertical_run`
 - **READ-ONLY-INSIDE-GATHER** (1): `dossier_fact`
 - **FILED-ONLY-OUTSIDE-THE-PIPELINE** (3): `clef_glyph`, `clef_position`, `human_box_verdict`
-- **NOT-IN-USE** (15): `arc_position`, `articulation_position`, `cell_position_basis`, `clef_located`, `clef_refusal_branch`, `direction_band_position`, `fermata_position`, `human_verdict_stance`, `left_edge_ink`, `ornament_position`, `page_head`, `rest_position`, `systemic_column`, `text_layer`, `tuplet_marker_position`
+- **NOT-IN-USE** (13): `arc_position`, `articulation_position`, `cell_position_basis`, `clef_located`, `direction_band_position`, `fermata_position`, `human_verdict_stance`, `ornament_position`, `page_head`, `rest_position`, `systemic_column`, `text_layer`, `tuplet_marker_position`
 
 ### `accidental` (Q.ACCIDENTAL) -- LIVE
 
@@ -869,9 +869,6 @@ Which edition and movement this is; scanned or engraved.
 - `clef_position` filed outside the pipeline by `review/human_evidence.py` (a human's review)
 - `clef_position` declared in `wants` (not a read): `adjudicate_clef`
 - `clef_position` read by ADJUDICATE: `adjudicators/clef.py:_human_clef_position`, `adjudicators/clef.py:_on_staff_rows`
-
-### `clef_refusal_branch` (Q.CLEF_REFUSAL_BRANCH) -- NOT-IN-USE
-
 
 ### `clef_seed` (Q.CLEF_SEED) -- LIVE
 
@@ -1390,9 +1387,6 @@ Which edition and movement this is; scanned or engraved.
 - `ledger_rung_ink` declared in `wants` (not a read): `adjudicate_glyph_owner`, `adjudicate_notehead_is_not_a_notehead`
 - `ledger_rung_ink` read by ADJUDICATE: `adjudicators/notehead_precision.py:_belongs_to_a_nearer_staff`, `adjudicators/ownership.py:_ink_clean_negative_ys`, `adjudicators/ownership.py:_ink_refutes_side`, `adjudicators/ownership.py:cv_rungs`
 - `ledger_rung_ink` belongs to: `--mark ledger`
-
-### `left_edge_ink` (Q.LEFT_EDGE_INK) -- NOT-IN-USE
-
 
 ### `letter_look_cover` (Q.LETTER_LOOK_COVER) -- LIVE
 
