@@ -5534,3 +5534,16 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED (the probe's): which notes print a sign is derived from our written key and the bar's earlier notes, not
   checked staff by staff; truth notes matched to ours by letter, octave and nearest onset; 97 right notes where the fit
   cannot tell were not looked at.
+
+## FIVE LANES LANDED ON ONE TEST RUN: 2.641, 2.642, 2.645, 2.646, 2.647 (2026-12-24 23:03; main 4a6149422; verified by the manager on the tree: all five lane heads are ancestors of origin/main; each of the three switches reads ON for unset, empty, 1, on and OFF for 0, off, false, no when its own function is called; `python3 -m tools.docindex --check` reads 0 dead pointers and 0 question lines outside the register; CLAUDE.md is 3,227 words; the run's last line `15250 passed, 15 skipped, 6 xfailed in 1269.79s`)
+- HOW: four landing agents each prepared and pushed a branch without a test slot; one merged all four and ran ONE whole
+  fast tier (21 minutes) where four would have run (Sean 2026-12-24, "How many of the lanes waiting for a machine run
+  can be combined?"). No conflict under `tools/`; the keep-both conflicts were ROADMAP, the flags doc, version_memory
+  and the two generated documents.
+- WHAT MOVED is each lane's own final section above (2.641 final, 2.642 final, 2.645 final, Test upkeep,
+  `benchmarks/docs-cleanup-2647-2026-12/FINDINGS.md`). Twenty switches are now ON since the 12-23 night re-gather, none
+  measured on a whole movement.
+- THE DOCUMENTATION LANDING: one evening's roughly 30 note commits broke 0 of the register's 231 rows and added 1
+  question line; the check is not too brittle for nightly use. Phase 2 remains proposed only.
+- LEFT: main tracks a stray `version_memory.md-e` (a `sed -i` backup from an older commit); to be removed in a notes
+  commit, not by a landing.
