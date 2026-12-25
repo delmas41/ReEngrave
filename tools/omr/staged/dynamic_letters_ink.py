@@ -70,10 +70,10 @@ STROKE_GAP_SPACES = 0.35
 FROM_ABOVE_SHARE = 0.6
 #: never an s where one of these letters is boxed in the dynamic (an m: `mf`)
 S_NEVER_LETTERS = ("m",)
-#: a letter of another word standing left of the f on its own line, within this reach of the f, owns the ink between them (`piu f`:
-#: the u of piu is never an s)
+#: the reach left of an s looked at for blank paper, and the word space it must hold: letters running into the s with less blank than
+#: this are a word's (`cresc. f`, `piu f`: at most 0.44 on the truth pages), an sf stands apart (at least 0.85, an sf a note after
+#: another included)
 S_AFTER_A_LETTER_SPACES = 3.0
-#: ... unless blank paper of a word space stands between that letter and the s (a dynamic before it, `sf sf`): the s stands apart
 S_WORD_SPACE_SPACES = 0.65
 #: a tripled letter is reduced only where the written spelling already holds that letter (Novello p5: a printed pp boxed fffpp)
 DUPLICATE_NEEDS_THE_LETTER = True
@@ -518,30 +518,8 @@ def _blank_run(ink: np.ndarray, x0: float, x1: float, y0: float, y1: float, line
     return best
 
 
-def _letter_just_before(run: Sequence[Dict[str, Any]], others: Sequence[Dict[str, Any]]) -> Optional[Sequence[float]]:
-    """Another letter (not one of this dynamic's boxes, nor the same ink boxed again) stands on the f's own line, left of the f, within
-    `S_AFTER_A_LETTER_SPACES`: returns that letter's box (the box only says a letter is there), else None."""
-    f = _f_of(run)
-    if f is None:
-        return False
-    sp = float(f["sp"])
-    b = f["bbox"]
-    own = [x["bbox"] for x in run]
-    for o in others:
-        ob = o["bbox"]
-        if any(_overlap_share(ob, rb) > 0.0 for rb in own):
-            continue                       # this dynamic's ink, boxed again (a twin under the next staff)
-        vov = min(ob[3], b[3]) - max(ob[1], b[1])
-        if vov < 0.5 * min(ob[3] - ob[1], b[3] - b[1]):
-            continue                       # not on the f's line
-        if b[0] - S_AFTER_A_LETTER_SPACES * sp <= ob[2] <= b[0] - 0.3 * sp:
-            return ob
-    return None
-
-
 def read_dynamic_ink(ink: np.ndarray, run: Sequence[Dict[str, Any]], lines: Sequence[float], th: Optional[float],
-                     refs: Dict[str, Dict[str, Any]], word_boxes: Sequence[Sequence[float]],
-                     other_letters: Sequence[Dict[str, Any]] = ()) -> Dict[str, Any]:
+                     refs: Dict[str, Dict[str, Any]], word_boxes: Sequence[Sequence[float]]) -> Dict[str, Any]:
     """What one dynamic's own ink shows: f strokes, p strokes, an s or not, how close each call came, and the nevers that fired. `run` =
     the dynamic's letter boxes [{"letter", "bbox", "score", "sp"}]; `refs` = `clear_letter_heights`; `word_boxes` = the read words'
     boxes on the page. Pure. Silent parts are None, with the reason in `silent`."""
@@ -595,16 +573,15 @@ def read_dynamic_ink(ink: np.ndarray, run: Sequence[Dict[str, Any]], lines: Sequ
                 nevers.append("inside_a_read_word")
             if has_m:
                 nevers.append("an_m_is_boxed")
-            prev = _letter_just_before(run, other_letters)
-            if prev is not None:
-                # the ink between that letter and the s: run on without a word space, it is one word (`piu f`: the u is never an s)
-                fb = f["bbox"]
-                s_from = a.get("s_start_px") or b2.get("s_start_px") or (fb[0] - S_LEFT_SPACES * sp)
-                yy0 = max(prev[1], fb[1]) + 0.25 * (fb[3] - fb[1])
-                yy1 = min(prev[3], fb[3]) - 0.1 * (fb[3] - fb[1])
-                gap = _blank_run(ink, prev[2], s_from, yy0, yy1, lines, th) / sp
-                out["s_word_space_before"] = round(gap, 3)
-                if gap < S_WORD_SPACE_SPACES:
+            # the s of sf stands apart: blank paper of a word space somewhere in the reach left of it (staff lines lifted). Letters
+            # running into it from the left with only letter spacing are a word's (`cresc. f`, `piu f`): never an s of this dynamic
+            fb0 = f["bbox"]
+            s_at = a.get("s_start_px") or b2.get("s_start_px")
+            if s_at is not None:
+                ya, yb = fb0[1] + 0.35 * (fb0[3] - fb0[1]), fb0[3] - 0.1 * (fb0[3] - fb0[1])
+                blank = round(_blank_run(ink, s_at - S_AFTER_A_LETTER_SPACES * sp, s_at, ya, yb, lines, th) / sp, 3)
+                out["s_blank_left_spaces"] = blank
+                if blank < S_WORD_SPACE_SPACES:
                     nevers.append("run_on_from_another_word")
             out["s_nevers"] = nevers
             seen = (ws >= S_STRICT_MIN_SPACES) or (wl >= S_LOOSE_MIN_SPACES)
@@ -746,9 +723,7 @@ def file_page(log: Any, page: int, gray: Optional[np.ndarray]) -> Dict[str, int]
             sp = float(run[0]["sp"])
             lines = lines_near(b, sp)
             th = thickness(b, sp)
-            in_run = {x["key"] for x in run}
-            reading = read_dynamic_ink(ink, run, lines, th, refs, word_boxes,
-                                       other_letters=[x for x in letters if x["key"] not in in_run])
+            reading = read_dynamic_ink(ink, run, lines, th, refs, word_boxes)
             value = {"f": reading.get("n_f"), "p": reading.get("n_p"), "s": reading.get("s_seen")}
             census["read"] += 1
             near_words = [w for w in word_boxes if w[0] < b[2] + 6 * sp and w[2] > b[0] - 6 * sp and w[1] < b[3] + 4 * sp

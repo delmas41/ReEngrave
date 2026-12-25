@@ -27,7 +27,7 @@ def cases():
 def _read(case):
     gray, m = case
     ink = gray < DI.INK_BELOW
-    rd = DI.read_dynamic_ink(ink, m["run"], m["lines"], m["th"], m["refs"], m["words"], other_letters=m.get("others") or ())
+    rd = DI.read_dynamic_ink(ink, m["run"], m["lines"], m["th"], m["refs"], m["words"])
     return rd, DI.ink_spelling(m["written"], rd, m["run"], m["words"])
 
 
@@ -163,20 +163,30 @@ def test_a_letter_boxed_under_two_staves_is_one_ink():
 
 
 def test_the_u_of_piu_is_never_an_s(cases, monkeypatch):
-    """Brahms p4 Cello bar 63: his "piu f". The p of piu is boxed as a letter left of the f and the u stands beside the f, three curves
-    high. The letters run on into it with no word space, so it is that word's ink -- with the never removed the u reads as an s."""
+    """Brahms p4 Cello bar 63: his "piu f". The u stands beside the f, three curves high; the letters p-i-u run into it with only letter
+    spacing, no word space of blank paper left of it -- so it is the word's ink. With the never removed the u reads as an s."""
     rd, (spelled, moved) = _read(cases["piu_f"])
     assert "run_on_from_another_word" in rd["s_nevers"] and rd["s_seen"] is False and not moved
+    assert rd["s_blank_left_spaces"] < DI.S_WORD_SPACE_SPACES
     monkeypatch.setattr(DI, "S_WORD_SPACE_SPACES", 0.0)
     rd2, (spelled2, _m) = _read(cases["piu_f"])
     assert rd2["s_seen"] is True and spelled2 == "sf"
 
 
+def test_the_c_of_cresc_is_never_an_s(cases, monkeypatch):
+    """Litolff full-size p1: the print reads "cresc. f" (our look; the carried truth names no dynamic here). The c. runs into the f's
+    s-place with no word space; the word reader's box does not reach it and no letter is boxed, so only the ink can refuse it."""
+    rd, (spelled, moved) = _read(cases["cresc_f"])
+    assert "run_on_from_another_word" in rd["s_nevers"] and spelled == "f" and not moved
+    monkeypatch.setattr(DI, "S_WORD_SPACE_SPACES", 0.0)
+    assert _read(cases["cresc_f"])[1][0] == "sf"
+
+
 def test_an_sf_after_another_dynamic_is_still_read(cases, monkeypatch):
     """Litolff p2 Horns bar 61: his sf, written f; another sf stands a note before it. Blank paper of a word space stands between, so the
-    s is this dynamic's -- the same never with no word-space test would refuse it."""
+    s is this dynamic's -- a word-space test asking for more would refuse it."""
     rd, (spelled, moved) = _read(cases["sf_after_a_dynamic"])
-    assert rd["s_word_space_before"] >= DI.S_WORD_SPACE_SPACES and spelled == "sf"
+    assert rd["s_blank_left_spaces"] >= DI.S_WORD_SPACE_SPACES and spelled == "sf"
     monkeypatch.setattr(DI, "S_WORD_SPACE_SPACES", 99.0)
     rd2, (spelled2, _m) = _read(cases["sf_after_a_dynamic"])
     assert spelled2 == "f"
