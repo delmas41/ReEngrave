@@ -4521,3 +4521,41 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   ink features from lane 2.638's unset arm; the four `unboxed_rest_shape` spots not traced; crops looked at by the probe
   only. ROUND 2 dispatched: the right-side count for Rule A, why the sign reader passed the seen ink, a wider-margin kind
   test.
+
+## Probe CI, round 3: the third publisher, the placement loss, letters at a barline (2026-12-24, back 19:23 by the machine clock; the same Opus agent, read-only; STAGED; Novello pp 4, 5, 8 rendered at 600 dpi and every dynamic looked at by the probe on crops, also Litolff p0 and Brahms p0; NOT looked at by the manager; files `probe-CI/r3/`: `run13.py`, `run13.json`, `place2.py`, `place2.json`, `straddle.py`, `straddle.json`, `dyn13_0..2.png`, `flute283.png`): THE 2.644 RULE MOSTLY HOLDS ON ANOTHER PUBLISHER BUT NEEDS FOUR CORRECTIONS BEFORE IT IS BUILT; THE PLACEMENT LOSS HAS AN EXACT CAUSE AND A CLEAN DRY RUN (7 read, 0 moved wrongly); NO LOSS COMES FROM A DYNAMIC STANDING AT A BARLINE
+- CAUSE (2.644 on another page): two of the rule's references were still taken from BOXES. On Novello the detector boxes
+  p as f, so "an f rises to its ascender", measured against the f box's own height, accepts a p's stroke; on Brahms p0 the
+  letters of a following word ("f legato", "f espr.") are counted as f or p strokes. LESSON: every height the rule compares
+  against comes from the page's own clear letters. A SECOND LESSON, correcting round 2: Flute 283 and 286 were NOT filed in
+  the neighbouring bar -- their sf was never boxed (inside the Flute staff); a trace that pairs letters to a bar by cell
+  offset can borrow a neighbour's letters: crop the bar before naming the cause.
+- NOVELLO, 63 dynamics, the rule unchanged: fires on 5 -- right 3 (a printed ff written f now reads ff: p8 staves 14, 15,
+  16); neither right either way 1 (p4: "p" then "pp" printed, written ppp, the rule says pp); WRONG UNDER THE RULE'S
+  WORDING 1 (p5: a printed pp whose boxes say "fffpp" and whose ink count says 2 f: the duplicate rule as written would
+  assert ff). The f count reads 1-2 f on 12 Novello p or pp cells (the p boxed as f). The s by shape changes nothing wrongly
+  and MISSES Novello's two printed s (0.064 and 0.097 against the 0.1 cut): THE CUT MUST MOVE to 0.06, which on the truth
+  pages still changes 0 on Litolff and adds one wrong change on Brahms (Bassoon 70 mf) unless the "no m box in the word"
+  never applies to both arms. Line thickness and spacing read from the page held unchanged.
+- LITOLFF p0 (11 dynamics): all read as printed, no rule fires. BRAHMS p0 (14): lone f right on all 7; wrong counts where a
+  read word follows (the l of legato counted as an f x2; espr. and pesante lines x3); no false s; no rule fires.
+- WHAT 2.644 NEEDS BEFORE IT IS BUILT: (1) the ascender height from the page's own clear f, never from the f box; (2) the
+  read-word never applied to the counting itself -- the word's ink cut out first; (3) the strict s at 0.06 with the m never
+  on both arms; (4) the duplicate rule acts only where the written spelling already holds that letter.
+- THE PLACEMENT LOSS (its own small EXPORT change, not 2.644): EXPORT `_place_markings` (`export.py` about line 7561)
+  writes a word and its dynamic as one marking at the WORD's start (the `direction_word` cell, the left edge of the word's
+  box). `_dynamics_written_at_their_notes` (2.550) drops only `dyns[1:]` -- a SECOND dynamic, as in "p cresc. f" -- and in
+  "sempre piu p" the p is the first and only one, standing two cells on; so the p is written twice, in the word's bar and
+  in its own. RULE (ours): a dynamic printed at the end of a word stands in the bar where its own letter is printed; the
+  word stays where it begins; never moved when its letter is not found in exactly one bar; never the same dynamic written
+  twice. DRY RUN on all 8 read words carrying a dynamic on the 9 truth pages: moves 7 (Flute, Oboe, Clarinet, Bassoon 217;
+  Violin, Viola, Cello 218 -- the extra goes, his p at 219 / 220 is already written), 1 stays (Violin I 63), moved wrongly
+  0, invented 0. PROOF OF REACH: lost 7 | 0, right 1 | 0; reads 7, changes 0, invents 0.
+- LETTERS AT A BARLINE: a letter is filed in the cell whose crop the detector ran on (`gather.py` about 5590-5640), then
+  joined and moved to its note's bar by ADJUDICATE `dynamic_anchor` and EXPORT `_relocate_dynamics_to_their_notes` (2.550).
+  345 letter runs lie within one letter's width of a barline; 300 match a dynamic of his; 5 are filed on the other side of
+  the line from his bar and ALL FIVE score right today; the about 30 wrong ones near barlines are wrong for an s, a letter
+  count or no box, never for their side of the line. Sean's ruling already covers it (2026-10-09: "If it is on a note, it
+  starts on the note. If it's between notes, it impacts the next one coming up."). Not a lane; no sheet made.
+- NOT VERIFIED: what the pipeline writes on Litolff p0 and Brahms p0 (gather-only records); why the five opposite-side
+  dynamics score right (Trumpet and Timpani 248 show written ff against his f); the 0.06 cut re-scored from saved values,
+  not re-run.
