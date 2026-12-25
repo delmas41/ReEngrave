@@ -107,8 +107,8 @@ fixes only, no new mechanisms or flags, and its flags may not be read from
 is it merely BEST?** EVALUATE goes silent where two answers both fit; INFER
 alone chooses between them, only among a reader's own candidates, and never
 overturns a DECIDED verdict. EXPORT refuses to argmax a narrowing and RAISES
-rather than silently dropping a notehead. Until further notice every test is
-GATHER + ADJUDICATE only. `[3.3]`
+rather than silently dropping a notehead. Every lane is tested with all five
+stages running. `[3.3]`
 
 **Claim order.** GATHER reads a mark and CLAIMS its ink at the coarsest kind
 it is sure of; meaning is decided later. Page- and system-level marks (staff,
