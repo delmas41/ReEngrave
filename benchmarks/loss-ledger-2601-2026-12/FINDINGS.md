@@ -6650,3 +6650,16 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   run outside it, and it disagrees with 4 right Litolff heads not looked at (2.631's round 6 reported 0); the curve capture
   and saved gather rows predate 2.635 A; the Litolff truth is carried (Bassoon 88-91 and Horn 101 look like its faults);
   the scorer's 488 against 505 ties is not traced; door 2 and the slur convention rest on Brahms alone.
+
+## THE EMPTY-BAR WORDS REPAIR (2.658) LANDED ON THE SEVENTH SHARED TEST RUN (2026-12-25 12:56; Sonnet conductor; main 4aa1ac253, lane merge a19384a7c; verified by the manager on main)
+- THE GATE: one fast tier on the merged tree, the log's own last line "15593 passed, 15 skipped, 6 xfailed, 24 warnings in
+  1049.09s (0:17:29)", exit 0, nothing repaired. THE PROOF on the merged tree, all five stages, every `OMR_*` unset: Novello
+  `.musicxml` byte-identical to the lane's file (346,840) and `.ly` to main's (58,871); Brahms `.musicxml` and `.ly`
+  byte-identical to main's (822,628 / 58,186).
+- CHECKED BY THE MANAGER: d958790d7 and a19384a7c are ancestors of origin/main; `landing7/tier.log` and `proof/status.txt`
+  read; the diff since the last document commit is the lane's three files, the ROADMAP note and one `version_memory.md`
+  entry; ROADMAP rows 2.656-2.662 and 2.601 each present once after the conductor's two table conflicts; `staged.check`
+  TOTAL 253, `stale_default_text` 0, `flow_map --check` current, `docindex --check` 0 / 0 / 0.
+- WHAT MOVED: nothing on his four truth reads; on Novello four red bars gained their word and the file holds no code text.
+- NOT VERIFIED: the tier and proof were not re-run after two document-only merges; no whole-movement read. LEFTOVER on the
+  loss ledger: the LilyPond twin drops the word of a held-out bar.
