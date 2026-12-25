@@ -5052,3 +5052,33 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   notes; NOVELLO NOT RUN on this lane. AFTER LANDING: Probe CK's stacked-flat rule (Sean: *"Add once it has landed"*).
 - FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/l2638/fresh/` -- `fs.p{1,2,3,5,7,8,9}.json`,
   `bra.p{1,4}.json`, `judged.<rec>.{fon,funset}.txt`, the written files `<rec>.{fon,funset}.*`, `vscan.out`.
+
+## Second code read: where a note is lost (2026-12-24 20:58; Fable agent, read-only; full report `code-read-2-2026-12-24.md` beside this file; the manager checked three code lines and one sheet of six notes, none of the counts)
+- CAUSE (the agent's): on his nine pages 34 Litolff and 9 Brahms notes are missing by first cause (a further 23 and 10
+  hang on an earlier loss in the same bar), and they leave through three shared doors. (A) A head is refused in favour
+  of another box or mark and nothing checks that the other one is WRITTEN: 17 | 3 lost of 1,033 | 254 through. (B) The
+  head and its line or space are read, its length is left open between two values, and EXPORT withholds the whole note:
+  7 | 3 lost of 12 | 8 through. (C) No head box was drawn and no reader looks for a head without one: 9 | 2.
+- PROCESS LESSON (the agent's): a door in the code is not a loss until it is counted on the page -- about 25 doors were
+  found, four lose notes on his pages. EXPORT's reason for each head stays in memory, never on the record.
+- DOOR B IS THE ONE WITH REACH: all 10 are narrowed to exactly two lengths and are real notes (manager looked at six on
+  `looks/A_length_open_0.png`: black heads, five plainly under a beam). "Choose the longer" (CLAUDE.md section 4's
+  exception, ours, not built) would be right in 4 and WRONG in 5. The agent's rule for a one-hour probe: the note is
+  written, blue, at the one length of its two that fills the bar when every other note is decided; never where both fit
+  or neither does. Tried before: 2.427, 2.634. NOT a lane until the three proof-of-reach lines are written.
+- DOOR A: one change would close it (a box is a copy only of a box that is written, decided last at EXPORT) but reach
+  is about 7 | 1 against 60 bare cut pieces in complete bars -- not a recovery lane; 2.640's red word marks them.
+- DOOR C: probe named (is there a head candidate under the detector's floor at these 11 places?) -- says whether this
+  is a threshold or a missing finder. Joins the six Novello whole notes (Probe CM r2).
+- WHERE THE GUARANTEES DO NOT HOLD: "EXPORT raises rather than drop a notehead" is a whole-file sum (two opposite errors
+  cancel; no per-bar or per-head check); 15 of 34 Litolff and 2 of 9 Brahms lost notes left nothing in the file to show
+  it (before 2.640; not re-measured); the reason per head is not on the record; no trace at all for the detector's
+  twin collapse, boxes under the floor, one box over two heads, staves or cells dropped upstream.
+- A WORDING GAP, NOT A PAGE QUESTION: `OMR_BAR_CORRECTS_ONE_NOTE` (ON, Sean 2026-10-19 "Yes", written blue) rewrites a
+  decided note's length while CLAUDE.md section 4 says a decided note is never moved by the bar; three Litolff wrong
+  lengths sit under it. To the documentation lane 2.647.
+- A FALLBACK WRITTEN PLAIN: a black head with no stem found is decided a quarter (`rhythm.py:6106-6122`); Sean
+  2026-12-09 said quarter or eighth, either -- already on the list as "ours, not built".
+- NOTHING LOST ON OUR PAGES (closed by count): partial-bar gaps, cells past the last bar, relocation, unison twin drop,
+  too narrow, clipped fragment, red bars, EVALUATE and INFER, MusicXML against LilyPond (one bar the other way: Litolff
+  p1 bar 18, LilyPond re-decides the bar).
