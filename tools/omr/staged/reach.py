@@ -830,6 +830,10 @@ NOT_A_STAGE = frozenset({
     # flag): it files no row and names no quantity -- `gather.gather_accidental_family` sets it on the detection, `gather_accidental_positions` files it as
     # `detail.family` on the ACCIDENTAL_STAFF_POSITION row, `adjudicate_accidental_owner` and `export.one_ink_guess_of` consume it.
     "accidental_family.py",
+    # ROADMAP 2.638. `sign_by_its_ink.py` is PURE (a cell's ink, a box, a family reading and the five lines at x in; the sign's readings and the
+    # note level with it out; the flag): it files no row -- `gather.gather_sign_own_ink` files `Q.SIGN_OWN_INK`, `adjudicators/sign_by_its_ink`
+    # decides `Q.SIGN_BY_ITS_INK`, `export.sign_by_its_ink_guess_of` writes it, behind OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE (LANDED ON 2026-12-24).
+    "sign_by_its_ink.py",
 })
 
 
