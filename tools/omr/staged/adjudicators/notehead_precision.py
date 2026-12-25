@@ -2501,8 +2501,9 @@ def _notehead_box_iou(a: Any, b: Any) -> float:
 
 def _notehead_duplicate_priority(row) -> Tuple[float, int]:
     """Higher wins: detector confidence first, then the LOWER glyph index —
-    `family_precision._rest_duplicate_priority`'s tie-break, so two glyphs
-    evaluating each other always agree on which one survives."""
+    an arbitrary but total and DETERMINISTIC tie-break, so two glyphs
+    evaluating each other always agree on which one survives
+    (`family_precision` reads it under the name `_rest_duplicate_priority`)."""
     score = row.score if row.score is not None else 0.0
     idx = row.subject.glyph if row.subject.glyph is not None else 0
     return (score, -idx)

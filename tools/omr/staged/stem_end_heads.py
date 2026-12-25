@@ -34,6 +34,8 @@ from __future__ import annotations
 import os
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from .detector_views import _iou          # two boxes' overlap over their union (x0, y0, x1, y1): one copy
+
 STEM_END_HEADS_ENV = "OMR_STEM_END_HEADS"
 
 #: the detector is re-read at this floor on a cell holding an orphan stem (2.172's `READ_FLOOR`; 2.179 census: welded heads 0.05-0.25)
@@ -76,15 +78,6 @@ def _box(d: Any) -> Tuple[float, float, float, float]:
 
 def _centre(b: Sequence[float]) -> Tuple[float, float]:
     return ((b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0)
-
-
-def _iou(a: Sequence[float], b: Sequence[float]) -> float:
-    ix0, iy0, ix1, iy1 = max(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), min(a[3], b[3])
-    if ix1 <= ix0 or iy1 <= iy0:
-        return 0.0
-    i = (ix1 - ix0) * (iy1 - iy0)
-    u = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - i
-    return i / u if u > 0 else 0.0
 
 
 def same_ink(a: Sequence[float], b: Sequence[float]) -> bool:
