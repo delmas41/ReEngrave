@@ -84,6 +84,29 @@ def _one_staff_page(*, notes, meter=None, clef="treble", n_measures=1):
     return _log_json(obs, vrd)
 
 
+_RED = "#D00000"
+
+
+def _assert_the_bar_is_a_marked_gap(case, measure, units):
+    """What a bar we read NOTHING in is written as (Sean 2026-10-14, ROADMAP
+    2.117: *"use the bracket for held bars too"*): a red `unread` bracket
+    (start, then stop) over an INVISIBLE `<forward>` of the bar's own length,
+    the word `unread` in red, and NO `<rest>` and NO `<note>` -- a rest, even a
+    red one, reads as silence (CLAUDE.md rule 8). `units` is the bar's length
+    in divisions."""
+    case.assertEqual(measure.findall(".//rest"), [],
+                     "a rest in an unread bar says the bar is silent")
+    case.assertEqual(measure.findall(".//note"), [])
+    brackets = [b.get("type") for b in measure.iter("bracket")]
+    case.assertEqual(brackets, ["start", "stop"])
+    for b in measure.iter("bracket"):
+        case.assertEqual(b.get("color"), _RED)
+    words = [(w.text, w.get("color")) for w in measure.iter("words")]
+    case.assertEqual(words, [("unread", _RED)])
+    gaps = [f.findtext("duration") for f in measure.iter("forward")]
+    case.assertEqual(gaps, [str(units)], "the invisible gap is the bar's length")
+
+
 QUARTER = {"beats": 1.0, "written": 1.0, "dots": 0}
 
 
@@ -100,23 +123,71 @@ class TestItWritesAFile(unittest.TestCase):
         """⚠️ `empty_bars_padded`, NOT `measure_rests_read`. We read NOTHING
         in this bar; a bar where a whole rest was actually read is a different
         fact, and conflating them reports a page as full of measure rests when
-        what it is full of is unread bars."""
+        what it is full of is unread bars.
+
+        Since ROADMAP 2.117 (Sean 2026-10-14: *"use the bracket for held bars
+        too"*) such a bar is written as a red `unread` bracket over an invisible
+        gap and NO rest (see `_assert_the_bar_is_a_marked_gap`); this test used
+        to expect two `<rest>`s, which is what the ruling removed."""
         xml, rep = SX.to_musicxml(_one_staff_page(notes=[], n_measures=2))
         self.assertEqual(rep["written"]["empty_bars_padded"], 2)
+        self.assertEqual(rep["written"]["unread_bar_marks_written"], 2)
         self.assertEqual(rep["written"].get("measure_rests_read", 0), 0)
-        self.assertEqual(len(ET.fromstring(xml).findall(".//rest")), 2)
+        root = ET.fromstring(xml)
+        self.assertEqual(len(root.findall(".//rest")), 0)
+        measures = root.findall(".//measure")
+        self.assertEqual(len(measures), 2)
+        for m in measures:                  # no meter: 4 beats x 4 divisions
+            _assert_the_bar_is_a_marked_gap(self, m, 16)
+
+    def test_the_gap_check_FAILS_on_the_old_behaviour(self):
+        """The control: hand the check the file the old exporter wrote (a red
+        `<rest>` where the gap stands) and it must refuse."""
+        xml, _ = SX.to_musicxml(_one_staff_page(notes=[], n_measures=1))
+        m = ET.fromstring(xml).find(".//measure")
+        fwd = m.find("forward")
+        old = ET.Element("note")
+        ET.SubElement(old, "rest", {"measure": "yes"})
+        ET.SubElement(old, "duration").text = "16"
+        m.insert(list(m).index(fwd), old)
+        m.remove(fwd)
+        with self.assertRaises(AssertionError):
+            _assert_the_bar_is_a_marked_gap(self, m, 16)
+        # and a bar with the marks but the WRONG length is refused too
+        m2 = ET.fromstring(xml).find(".//measure")
+        with self.assertRaises(AssertionError):
+            _assert_the_bar_is_a_marked_gap(self, m2, 8)
 
 
 class TestThePaidForPositions(unittest.TestCase):
     def test_measure_yes_is_withheld_when_the_meter_is_unknown(self):
         """⚠️ `_measure_rest_beats` falls back to 4.0 with no meter, so
         asserting `measure="yes"` on a page whose meter we never read is a
-        guess dressed as a fact."""
+        guess dressed as a fact. Since ROADMAP 2.117 (Sean 2026-10-14) an unread
+        bar carries no rest at all, so nothing can say `measure="yes"`; the
+        bar is counted as padded WITHOUT a meter."""
         xml, rep = SX.to_musicxml(_one_staff_page(notes=[], n_measures=1))
         self.assertEqual(rep["written"]["empty_bars_padded_without_meter"], 1)
-        self.assertIsNone(ET.fromstring(xml).find(".//rest").get("measure"))
+        root = ET.fromstring(xml)
+        self.assertIsNone(root.find(".//rest"))
+        self.assertEqual([e for e in root.iter() if e.get("measure") == "yes"], [])
+        _assert_the_bar_is_a_marked_gap(self, root.find(".//measure"), 16)
+
+    def test_a_marked_gap_FAILS_if_a_whole_measure_rest_comes_back(self):
+        """The control for the test above and the next: a `measure="yes"` rest
+        in an unread bar is exactly what the ruling forbids."""
+        xml, _ = SX.to_musicxml(_one_staff_page(notes=[], n_measures=1))
+        m = ET.fromstring(xml).find(".//measure")
+        note = ET.SubElement(m, "note")
+        ET.SubElement(note, "rest", {"measure": "yes"})
+        with self.assertRaises(AssertionError):
+            _assert_the_bar_is_a_marked_gap(self, m, 16)
 
     def test_measure_yes_IS_written_when_the_meter_is_known(self):
+        """With the meter known the unread bar
+        is SIZED by it (2/4 = 8 divisions of 4 per quarter) and, since ROADMAP
+        2.117 (Sean 2026-10-14: *"use the bracket for held bars too"*), is a
+        marked gap, not a `measure="yes"` rest."""
         xml, rep = SX.to_musicxml(_one_staff_page(
             notes=[], n_measures=1,
             meter={"numerator": 2, "denominator": 4, "raw": "2/4"}))
@@ -131,7 +202,7 @@ class TestThePaidForPositions(unittest.TestCase):
         # exists to report. Run RED against the pre-fix tree.
         self.assertIn("empty_bars_padded_without_meter", rep["written"])
         self.assertEqual(rep["written"]["empty_bars_padded_without_meter"], 0)
-        self.assertEqual(ET.fromstring(xml).find(".//rest").get("measure"), "yes")
+        _assert_the_bar_is_a_marked_gap(self, ET.fromstring(xml).find(".//measure"), 8)
 
     def test_the_zero_is_reported_beside_a_NONZERO_parent(self):
         """The positive control for the test above: a page that DOES pad bars,
@@ -247,14 +318,25 @@ class TestAContestIsWrittenOnce(unittest.TestCase):
     control stays an EQUALITY and can still fail.
     """
 
-    def _two_staff_contest(self, *, owner="staff/0/0/0"):
+    def _two_staff_contest(self, *, owner="staff/0/0/0", page_boxes=True):
+        """`page_boxes`: both copies carry the page rectangle of the ink they
+        both cover. Since 2026-11-23 (`OMR_RELOCATE_AT_EXPORT` ON, DECISIONS
+        2026-11-23) a head owned by another staff is first checked for a copy ON
+        its owner, and that check can only be made from page boxes; with none,
+        the refusal is the honest `relocation_no_page_box`, not the classic
+        `owned_by_another_staff`. The real gather always has them."""
         page = _one_staff_page(notes=[("C4", QUARTER)])
         rec = page["record"]
+        if page_boxes:
+            for o in rec["observations"]:
+                if o["quantity"] == Q.GLYPH_BOX:
+                    o["detail"]["bbox_page_px"] = [0, 50, 40, 90]
         # staff 1's copy of the SAME ink
         twin = "glyph/0/0/1/0/0"
         rec["observations"].append(
             _obs(500, twin, Q.GLYPH_BOX,
-                 ["noteheadBlackOnLine", 0, 50, 40, 40], category="notehead"))
+                 ["noteheadBlackOnLine", 0, 50, 40, 40], category="notehead",
+                 **({"bbox_page_px": [0, 50, 40, 90]} if page_boxes else {})))
         rec["observations"].append(
             _obs(501, twin, Q.NOTEHEAD_CLASS, "noteheadBlackOnLine"))
         rec["verdicts"].append(_vrd(502, twin, Q.PITCH, "C4"))
@@ -284,6 +366,18 @@ class TestAContestIsWrittenOnce(unittest.TestCase):
                    if n.find("pitch") is not None]
         self.assertEqual(pitches, ["C"], "one piece of ink, one <note>")
         self.assertEqual(rep["notes_not_written"]["owned_by_another_staff"], 1)
+
+    def test_with_no_page_box_the_refusal_is_NAMED_not_called_a_twin(self):
+        """The control, and the cause of the old failure: the same two staves
+        without page boxes. The owner's copy cannot be shown to be a twin, so
+        the head is refused as `relocation_no_page_box` -- still one note, still
+        counted, still balanced, and NOT `owned_by_another_staff`."""
+        xml, rep = SX.to_musicxml(self._two_staff_contest(page_boxes=False))
+        pitches = [n.findtext("pitch/step") for n in ET.fromstring(xml).iter("note")
+                   if n.find("pitch") is not None]
+        self.assertEqual(pitches, ["C"])
+        self.assertEqual(rep["notes_not_written"], {"relocation_no_page_box": 1})
+        self.assertTrue(rep["balance"]["balanced"])
 
     def test_the_balance_stays_an_EQUALITY(self):
         """⚠️ A dropped copy must be COUNTED. CLAUDE.md records two separate
