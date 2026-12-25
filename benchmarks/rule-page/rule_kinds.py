@@ -505,7 +505,7 @@ MODULES = {
 INFRA = {
     "__init__.py", "__main__.py", "adjudicate.py", "brakes.py", "budget.py", "capture.py", "cell_map.py", "check.py", "flow_map.py", "claim_readout.py", "check_helpers.py",
     "consequences.py", "counted_marks.py", "evaluate.py", "export.py", "gather.py", "gather_coverage.py", "health.py", "infer.py", "inferences.py",
-    "inventory.py", "judged.py", "judged_claims.py", "lane_report.py", "bar_truth.py", "red_bar_reasons.py", "one_test.py", "legacy.py", "lilypond.py", "meaning.py",
+    "inventory.py", "judged.py", "judged_claims.py", "lane_report.py", "bar_truth.py", "red_bar_reasons.py", "one_test.py", "legacy.py", "letter_look_report.py", "lilypond.py", "meaning.py",
     "pipeline.py", "positions.py", "producers.py", "reach.py", "readout.py", "record.py", "record_coverage.py", "record_io.py",
     "record_slim.py", "regather_report.py", "run_meter.py", "trace.py", "weight_routing.py", "wiring.py",
 }
