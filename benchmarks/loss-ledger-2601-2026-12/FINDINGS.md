@@ -5180,3 +5180,28 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CS/` (`collect.py`, `dry.py`, `nov.py`,
   `nov_glyph_4_0_16_6_6.png`). NOT VERIFIED (the probe's): `two_lengths_decline` was not called on a live record; the
   twelve non-loss notes rest on the ledger, not on a look.
+
+## Probe CT: the heads nobody boxed -- the detector saw 7 of the 17 faintly; a lower cut is NOT the fix; sent back to dry-run the head-ink test (2026-12-24, back 21:15; Sonnet, read-only, twelve minutes; STAGED GATHER, the detector's boxes only; the production weights RUN on the 16 cells that hold the 17 places, nothing trained; the manager opened one sheet, `probe-CT/sheet_fs_3_1_3_12.png`: Bassoon 110, a head welded into a staff line and its ledger line with a 0.04 candidate on it, and a 0.03 false candidate on a flat beside it)
+- CAUSE (the probe's): only 4 of the 17 places show nothing seen. In 7 the detector drew a head box under the 0.25 cut
+  (Litolff Horns 32 at 0.19, Flute 109 at 0.14, Oboe 102 at 0.14, Bassoon 102 at 0.19, Trumpet 278 at 0.15, Viola 288 at
+  0.23; Novello p5 whole note at 0.147); in 2 Novello whole notes the box has the wrong class (a black head); in 4
+  nothing distinct sits at the head's ink or the head could not be located (Litolff Violin I 25, Viola 295, Brahms
+  Bassoon 12 x2 -- possibly a placement fault in the ledger, not a missing box); Novello p8 bar 16 already has a
+  whole-note box at 0.47 and is lost LATER.
+- PROCESS LESSON (the probe's): "no box at its place" in the ledger means no box the reader kept, not that the detector
+  saw nothing; the faint candidates are saved in no record, so the question could only be answered by running the cells.
+- CONTROL: at 0.25 the Novello cells give exactly the saved record's boxes.
+- WHAT REMOVED THEM: the confidence cut alone. Overlap pruning, the twin collapse and the per-cell cap removed none of
+  the 17. The low-confidence rescue (0.10) runs only in a bar with no head or rest box at all, so it never reaches these.
+- A LOWER CUT, both ways over the 16 cells (reached of 17 / false heads added): 0.20 1 / 5; 0.15 about 4 / 11; 0.10 7 /
+  17; 0.05 7 / 38; 0.03 8 / 55. False ones sit on f letters, a natural, clef bodies, slur ends, beam and line crossings.
+  A fixed cut reaches at most 8 and adds two to seven times as many false heads: NOT the fix.
+- FOUR "boxed as something else": at Horns 32 (a natural) and Flute 109 (a fermata) the other box took a head's ink; at
+  Bassoon 102 the f is real and the head sits in its bowl -- the ink holds both marks; Violin I 25 not resolved.
+- WHAT IS LEFT TO TRY (round 2, sent): a faint head candidate counts only where the page's own head-ink test passes and
+  the ink is no other mark's -- reached against false, not yet run. A finder for whole notes nobody boxed reaches about
+  5, all on Novello. Ring halves read as black heads, and heads inside an f or under a fermata or natural box, are
+  label questions for Sean one day: evidence only, no training proposed.
+- Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CT/` (`run.py`, `draw.py`, `res.pkl`, `sheet_*.png`:
+  green a kept head box, red a faint head candidate with its confidence, blue other classes). NOT VERIFIED (the
+  probe's): reached and false are its own reading of the sheets (11 of 16 looked at); the Litolff truth is carried.
