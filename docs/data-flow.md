@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 162 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 404 flag predicates; 33 record calls this map cannot resolve.
+Today: 162 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 405 flag predicates; 33 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -700,6 +700,7 @@ Which edition and movement this is; scanned or engraved.
 
 - `articulation_is_not_an_articulation` decided by: ADJUDICATE `adjudicators/family_precision.py:adjudicate_articulation_is_not_an_articulation`
 - `articulation_is_not_an_articulation` read by EXPORT: `export.py:_place_articulations`
+- `articulation_is_not_an_articulation` read only OFF by default: `seen_not_written.py:_unwritten_marks`
 - `articulation_is_not_an_articulation` belongs to: `--mark articulation`
 
 ### `articulation_mark` (Q.ARTICULATION_MARK) -- LIVE
@@ -708,6 +709,7 @@ Which edition and movement this is; scanned or engraved.
 - `articulation_mark` declared in `wants` (not a read): `adjudicate_articulation_is_not_an_articulation`, `adjudicate_articulation_owner`
 - `articulation_mark` read by ADJUDICATE: `adjudicators/family_precision.py:adjudicate_articulation_is_not_an_articulation`, `adjudicators/ownership.py:_same_ink_twins`, `adjudicators/ownership.py:adjudicate_articulation_owner`, `adjudicators/ownership.py:reconcile_articulation_twins`
 - `articulation_mark` read by EXPORT: `export.py:_place_articulations`, `export.py:to_musicxml`
+- `articulation_mark` read only OFF by default: `seen_not_written.py:_unwritten_marks`
 - `articulation_mark` belongs to: `--mark articulation`
 
 ### `articulation_owner` (Q.ARTICULATION_OWNER) -- LIVE
@@ -715,6 +717,7 @@ Which edition and movement this is; scanned or engraved.
 - `articulation_owner` decided by: ADJUDICATE `adjudicators/ownership.py:adjudicate_articulation_owner`
 - `articulation_owner` read by ADJUDICATE: `adjudicators/ownership.py:reconcile_articulation_twins.decided`
 - `articulation_owner` read by EXPORT: `export.py:_place_articulations`
+- `articulation_owner` read only OFF by default: `seen_not_written.py:_unwritten_marks`
 - `articulation_owner` belongs to: `--mark articulation`
 
 ### `articulation_position` (Q.ARTICULATION_POSITION) -- NOT-IN-USE
@@ -894,7 +897,7 @@ Which edition and movement this is; scanned or engraved.
 - `direction_word` read by ADJUDICATE: `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/ownership.py:_closest_sides`, `adjudicators/ownership.py:_wedge_page_binding`, `adjudicators/text.py:_catalog_near_miss_words`, `adjudicators/text.py:_ink_echo_words`, `adjudicators/text.py:adjudicate_direction`, `adjudicators/text.py:adjudicate_dynamic`, `adjudicators/text.py:unread_text_lines`, `adjudicators/unread_mark.py:_text_and_dynamic_boxes`
 - `direction_word` read by EVALUATE: `consequences.py:_marking_words`, `consequences.py:_missed_rest_witness`
 - `direction_word` read by EXPORT: `export.py:_other_mark_boxes`
-- `direction_word` read only OFF by default: `adjudicators/text.py:_copy_refused_by_ink`, `adjudicators/text.py:_near_miss_words`
+- `direction_word` read only OFF by default: `adjudicators/text.py:_copy_refused_by_ink`, `adjudicators/text.py:_near_miss_words`, `seen_not_written.py:_unwritten_marks`
 - `direction_word` belongs to: `--mark word`
 
 ### `document_identity` (Q.DOCUMENT_IDENTITY) -- LIVE
@@ -1059,12 +1062,14 @@ Which edition and movement this is; scanned or engraved.
 - `fermata_mark` declared in `wants` (not a read): `adjudicate_fermata_owner`
 - `fermata_mark` read by ADJUDICATE: `adjudicators/ownership.py:adjudicate_fermata_owner`
 - `fermata_mark` read by EXPORT: `export.py:_place_fermatas`, `export.py:to_musicxml`
+- `fermata_mark` read only OFF by default: `seen_not_written.py:_unwritten_marks`
 - `fermata_mark` belongs to: `--mark fermata`
 
 ### `fermata_owner` (Q.FERMATA_OWNER) -- LIVE
 
 - `fermata_owner` decided by: ADJUDICATE `adjudicators/ownership.py:adjudicate_fermata_owner`
 - `fermata_owner` read by EXPORT: `export.py:_place_fermatas`
+- `fermata_owner` read only OFF by default: `seen_not_written.py:_unwritten_marks`
 - `fermata_owner` belongs to: `--mark fermata`
 
 ### `fermata_position` (Q.FERMATA_POSITION) -- NOT-IN-USE
@@ -1114,7 +1119,7 @@ Which edition and movement this is; scanned or engraved.
 - `glyph_box` read by INFER: `infer rule collapse_duration_by_column`, `infer rule collapse_duration_to_barline`, `inferences.py:_events_with_x`, `inferences.py:_simultaneous_heads`
 - `glyph_box` read by EXPORT: `export.py:_attach_unplaced`, `export.py:_bar_has_other_head_or_rest_box`, `export.py:_clipped_piece_of_the_next_staff`, `export.py:_detector_view_census`, `export.py:_file_dropped_heads`, `export.py:_head_touches_a_letter_or_whole_rest`, `export.py:_notehead_page_boxes`, `export.py:_other_mark_boxes`, `export.py:_page_own_heads`, `export.py:_page_own_hollow_census`, `export.py:_place_notes`, `export.py:_rest_box_is_the_found_rest_or_the_next_staffs`, `export.py:_rest_twin_in_bar`, `export.py:_settle_folded_pitches`, `export.py:_step_rule_heads`, `export.py:coverage`, `export_unison.py:arc_side`
 - `glyph_box` read by tools: `ink_owner.py:_mark_claims`, `not_dropped.py:_boxes_on_claim_ink`, `trace.py:empty_claims`, `trace.py:population_of`
-- `glyph_box` read only OFF by default: `adjudicators/family_precision.py:_rest_off_center_refusal`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/ownership.py:adjudicate_wedge_anchor`, `adjudicators/rhythm.py:_whole_head`, `adjudicators/rhythm.py:stem_reach_equivalent`, `adjudicators/stroke_owner.py:_ink_consult`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `adjudicators/text.py:_near_miss_words`
+- `glyph_box` read only OFF by default: `adjudicators/family_precision.py:_rest_off_center_refusal`, `adjudicators/key_slots.py:key_slot_occupant`, `adjudicators/key_slots.py:meter_column`, `adjudicators/ownership.py:adjudicate_wedge_anchor`, `adjudicators/rhythm.py:_whole_head`, `adjudicators/rhythm.py:stem_reach_equivalent`, `adjudicators/stroke_owner.py:_ink_consult`, `adjudicators/stroke_owner.py:_neighbour_staff_areas`, `adjudicators/text.py:_near_miss_words`, `seen_not_written.py:_unwritten_marks`, `seen_not_written.py:file_marks`
 - `glyph_box` belongs to: `--mark notehead`, `--mark arc`, `--mark hairpin`, `--mark dynamic`, `--mark box`
 
 ### `glyph_conf` (Q.GLYPH_CONF) -- LIVE
@@ -1555,6 +1560,7 @@ Which edition and movement this is; scanned or engraved.
 - `notehead_is_not_a_notehead` read by INFER: `infer rule collapse_narrowed_by_bar`, `inferences.py:_real_refusal_in_bar`
 - `notehead_is_not_a_notehead` read by EXPORT: `export.py:_half_note_heads_seen_again.stands`, `export.py:_is_read_head`, `export.py:_kept_by_ledger_ink_heads`, `export.py:_one_head_boxed_twice_by_pictures`, `export.py:_place_notes`, `export.py:claim_guess_of`
 - `notehead_is_not_a_notehead` read by tools: `head_extent.py:refused_as_head`, `ink_owner.py:ask`, `not_dropped.py:same_mark_boxes`
+- `notehead_is_not_a_notehead` read only OFF by default: `seen_not_written.py:_unwritten_marks`
 - `notehead_is_not_a_notehead` belongs to: `--mark notehead`
 
 ### `notehead_letter_ink` (Q.NOTEHEAD_LETTER_INK) -- LIVE
@@ -1637,12 +1643,14 @@ Which edition and movement this is; scanned or engraved.
 - `ornament_mark` declared in `wants` (not a read): `adjudicate_ornament_owner`
 - `ornament_mark` read by ADJUDICATE: `adjudicators/ownership.py:adjudicate_ornament_owner`
 - `ornament_mark` read by EXPORT: `export.py:_place_ornaments`, `export.py:to_musicxml`
+- `ornament_mark` read only OFF by default: `seen_not_written.py:_unwritten_marks`
 - `ornament_mark` belongs to: `--mark ornament`
 
 ### `ornament_owner` (Q.ORNAMENT_OWNER) -- LIVE
 
 - `ornament_owner` decided by: ADJUDICATE `adjudicators/ownership.py:adjudicate_ornament_owner`
 - `ornament_owner` read by EXPORT: `export.py:_place_ornaments`
+- `ornament_owner` read only OFF by default: `seen_not_written.py:_unwritten_marks`
 - `ornament_owner` belongs to: `--mark ornament`
 
 ### `ornament_position` (Q.ORNAMENT_POSITION) -- NOT-IN-USE
@@ -1809,6 +1817,7 @@ Which edition and movement this is; scanned or engraved.
 - `rest` declared in `wants` (not a read): `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_event`, `adjudicate_head_ink_is_a_rest`, `adjudicate_meter`, `adjudicate_notehead_is_a_whole_rest`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stroke_owner`
 - `rest` read by ADJUDICATE: `adjudicators/aug_dot_join.py:reconcile_unjoined_dots`, `adjudicators/family_precision.py:_cell_rest_boxes`, `adjudicators/family_precision.py:adjudicate_rest_is_not_a_rest`, `adjudicators/head_rest_shape.py:read_head_ink`, `adjudicators/notehead_precision.py:_rest_twin_refusal`, `adjudicators/rhythm.py:_attached_dots`, `adjudicators/rhythm.py:_bar_lengths_for`, `adjudicators/rhythm.py:adjudicate_dot_role`, `adjudicators/rhythm.py:adjudicate_duration`, `adjudicators/rhythm.py:adjudicate_event`, `adjudicators/rhythm.py:adjudicate_notehead_is_a_whole_rest`, `adjudicators/stroke_owner.py:_rest_shape_vetoes`
 - `rest` read by EXPORT: `export.py:_file_dropped_heads`, `export.py:_place_notes`, `export.py:to_musicxml`, `lilypond.py:to_lilypond`
+- `rest` read only OFF by default: `seen_not_written.py:_unwritten_marks`
 - `rest` belongs to: `--mark rest`
 
 ### `rest_ink_contact` (Q.REST_INK_CONTACT) -- LIVE
@@ -2156,6 +2165,7 @@ Which edition and movement this is; scanned or engraved.
 
 - `wedge_anchor` decided by: ADJUDICATE `adjudicators/ownership.py:adjudicate_wedge_anchor`
 - `wedge_anchor` read by EXPORT: `export.py:_place_wedges`, `export.py:to_musicxml`
+- `wedge_anchor` read only OFF by default: `seen_not_written.py:_unwritten_marks`
 - `wedge_anchor` belongs to: `--mark hairpin`
 
 ### `wedge_band_position` (Q.WEDGE_BAND_POSITION) -- ONLY-BEHIND-AN-OFF-FLAG
@@ -2173,7 +2183,7 @@ Which edition and movement this is; scanned or engraved.
 - `wedge_box` read by ADJUDICATE: `adjudicators/ownership.py:_closest_sides`, `adjudicators/ownership.py:_hairpin_separates`, `adjudicators/ownership.py:adjudicate_wedge_anchor`
 - `wedge_box` read by EXPORT: `export.py:_place_wedges`, `export.py:to_musicxml`
 - `wedge_box` read by tools: `hairpin_reach.py:erase_entries`
-- `wedge_box` read only OFF by default: `page_claim_names.py:gather_page_claim_names`
+- `wedge_box` read only OFF by default: `page_claim_names.py:gather_page_claim_names`, `seen_not_written.py:_unwritten_marks`
 - `wedge_box` belongs to: `--mark hairpin`
 
 ## PART 3 -- the gaps
