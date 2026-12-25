@@ -36,6 +36,7 @@ from ..record import Kind, Outcome, Q, Scope
 # ⚠️ ROADMAP 2.27d: the shared "is this staff one half of a decided brace
 # pair" query -- see `structure.grand_staff_partner_staff`'s own docstring.
 from . import structure as _structure
+from . import neighbour_staff_owner as _neighbour      # ROADMAP 2.641: the neighbouring-staff look (switch built OFF)
 
 # ⚠️ ASSUMED WEIGHTS (A-OWN-1). Ordered to match the tiers the existing code
 # already applies in this order; none is measured.
@@ -5073,16 +5074,22 @@ def _other_staff_bar(ev: Evidence, suffix_side: str, cell) -> Tuple[str, str]:
     quantity=Q.ARTICULATION_OWNER,
     composed_from=(Q.ARTICULATION_MARK, Q.GLYPH_BOX, Q.GLYPH_OWNER,
                    Q.STEM_DIRECTION, Q.STEM, Q.NOTEHEAD_STAFF_POSITION,
-                   Q.CELL_STAFF_SPACE),
+                   Q.CELL_STAFF_SPACE,
+                   # ROADMAP 2.641 (`OMR_MARK_OWNER_LOOKS_AT_THE_NEIGHBOURING_STAFF`, OFF): read only by the neighbouring-staff look
+                   Q.STAFF_LINES, Q.GLYPH_STROKES, Q.PAGE_MARK, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD,
+                   Q.NOTEHEAD_STAFF_POSITION_INK, Q.FAR_HEAD_LEDGER_POSITION),
     scope=Kind.GLYPH,
     wants=(Q.ARTICULATION_MARK, Q.GLYPH_BOX, Q.GLYPH_OWNER, Q.STEM_DIRECTION,
-           Q.STEM, Q.NOTEHEAD_STAFF_POSITION, Q.CELL_STAFF_SPACE),
+           Q.STEM, Q.NOTEHEAD_STAFF_POSITION, Q.CELL_STAFF_SPACE,
+           Q.STAFF_LINES, Q.GLYPH_STROKES, Q.PAGE_MARK, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD,
+           Q.NOTEHEAD_STAFF_POSITION_INK, Q.FAR_HEAD_LEDGER_POSITION),
     subjects_from=Q.ARTICULATION_MARK,
     reasons=("nearest_on_notehead_side", "heads_about_equally_near",
              "no_notehead", "no_side_declared", "no_evidence",
              "owned_by_another_staff", "level_with_head",
              "stem_direction_unread", "stem_contradicts_class_side",
-             "stem_tip_of_long_chord", "other_staff_bar_empty"),
+             "stem_tip_of_long_chord", "other_staff_bar_empty",
+             "note_on_the_neighbouring_staff"),
     mode=Mode.ADDITIVE,
 )
 def adjudicate_articulation_owner(ev: Evidence) -> Ruling:
@@ -5162,21 +5169,50 @@ def adjudicate_articulation_owner(ev: Evidence) -> Ruling:
 
     cell = ev.subject.at(Kind.CELL)
     home = ev.subject.at(Kind.STAFF).to_key()
+
+    def neighbour_or(reason: str, **today):
+        """ROADMAP 2.641 (`OMR_MARK_OWNER_LOOKS_AT_THE_NEIGHBOURING_STAFF`, built OFF): before abstaining because nothing of THIS staff
+        stands in the column on the mark's side, ask the neighbouring staff on that side for the note the mark's own ink stands at
+        (`neighbour_staff_owner.articulation_on_the_neighbouring_staff`). A mark the neighbour boxed itself (a same-ink twin) is that
+        cell's to decide and is never looked for here. Unset: today's abstention, byte for byte."""
+        if not _neighbour.enabled() or twins:
+            return Ruling.abstain(reason, **today)
+
+        def stem(h):
+            v = ev.verdict(Q.STEM_DIRECTION, subject=h.subject)
+            return v.value if (v is not None and v.outcome is Outcome.DECIDED and v.value in ("up", "down")) else None
+        look = _neighbour.articulation_on_the_neighbouring_staff(
+            ev, mark, suffix_side, name, stem_of=stem,
+            max_dx_widths=_legacy_articulation._ARTIC_MAX_DX_NOTEHEAD_WIDTHS)
+        h = look.pop("head")
+        if h is None:
+            return Ruling.abstain(reason, **today, neighbouring_staff=look)
+        return Ruling(
+            value=h.subject.to_key(), reason="note_on_the_neighbouring_staff",
+            used=(mark.id, h.id),
+            detail={"articulation": name, "suffix_side": suffix_side,
+                    "measured_side": suffix_side, "stem_direction": look.get("stem_direction"),
+                    "notehead_side": suffix_side, "stem_rule": "neighbouring_staff",
+                    "two_voice": False, "shared_head": False,
+                    "same_ink_twins": twins, "detector_class": str(mark.value),
+                    "confidence": mark.score, "home_reason": reason,
+                    "neighbouring_staff": look})
+
     all_heads = [r for r in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS,
                                     subject=cell)
                  if (r.detail or {}).get("category") == "notehead"
                  and isinstance(r.value, (list, tuple)) and len(r.value) >= 5]
     if not all_heads:
-        return Ruling.abstain("no_notehead", articulation=name,
-                              suffix_side=suffix_side, same_ink_twins=twins)
+        return neighbour_or("no_notehead", articulation=name,
+                            suffix_side=suffix_side, same_ink_twins=twins)
     # ⚠️ ROADMAP 2.27: a candidate `glyph_owner` already DECIDED belongs to the
     # neighbour staff is dropped BEFORE the side/distance test ever sees it --
     # reported apart from `no_notehead` so a mark with nothing of its own in this
     # cell can be told from one whose only candidates are the neighbour's ink.
     heads = [r for r in all_heads if not _owned_by_a_different_staff(ev, r, home)]
     if not heads:
-        return Ruling.abstain("owned_by_another_staff", articulation=name,
-                              n_candidates=len(all_heads), same_ink_twins=twins)
+        return neighbour_or("owned_by_another_staff", articulation=name,
+                            n_candidates=len(all_heads), same_ink_twins=twins)
 
     # ⚠️ THE MEDIAN NOTEHEAD WIDTH, exactly as the legacy pass takes it -- one
     # clipped or merged detection must not set the limit for the whole cell --
@@ -5245,8 +5281,8 @@ def adjudicate_articulation_owner(ev: Evidence) -> Ruling:
     # true `no_notehead` stands. The measurement stays in the detail.
     cands = [w for w in window if w[2] == suffix_side]
     if not cands:
-        return Ruling.abstain("no_notehead", notehead_width=nh_width,
-                              limit_canonical_px=limit, **base)
+        return neighbour_or("no_notehead", notehead_width=nh_width,
+                            limit_canonical_px=limit, **base)
 
     def stem_of(h):
         v = ev.verdict(Q.STEM_DIRECTION, subject=h.subject)
@@ -6807,9 +6843,10 @@ _FERMATA_CARRIERS = ("notehead", "rest")
 
 @decision(
     quantity=Q.FERMATA_OWNER,
-    composed_from=(Q.FERMATA_MARK, Q.GLYPH_BOX, Q.GLYPH_OWNER),
+    composed_from=(Q.FERMATA_MARK, Q.GLYPH_BOX, Q.GLYPH_OWNER,
+                   Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),     # ROADMAP 2.641 (switch OFF): read only to refuse a refused box as the carrier
     scope=Kind.GLYPH,
-    wants=(Q.FERMATA_MARK, Q.GLYPH_BOX, Q.GLYPH_OWNER),
+    wants=(Q.FERMATA_MARK, Q.GLYPH_BOX, Q.GLYPH_OWNER, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),
     subjects_from=Q.FERMATA_MARK,
     reasons=("contains_the_mark", "nearest_in_bar", "no_carrier",
              "no_evidence", "owned_by_another_staff"),
@@ -6909,6 +6946,16 @@ def adjudicate_fermata_owner(ev: Evidence) -> Ruling:
                                  r.subject.glyph or 0))
         reason = "nearest_in_bar"
 
+    # ⚠️ ROADMAP 2.641 (`OMR_MARK_OWNER_LOOKS_AT_THE_NEIGHBOURING_STAFF`, built OFF): A PAUSE HANGS OVER A NOTE THAT IS WRITTEN. Where the
+    # pick above is a box the notehead reader already REFUSED (the second box of one head: a cut piece, a stacked duplicate), the pick is
+    # made again among the cell's notes and rests by the same x rule, kept only where the mark stands on the side its class names
+    # (`neighbour_staff_owner.fermata_carrier_refused`); otherwise today's pick stands.
+    repicked = None
+    if _neighbour.enabled():
+        repicked = _neighbour.fermata_carrier_refused(ev, mark, hit, carriers, span=_span, vertical=_artic_vertical)
+        if repicked is not None:
+            hit, reason, repicked = repicked
+
     lo, hi = _span(hit)
     # ⚠️ ROADMAP 2.12f, THE FERMATA HALF -- RECORD-ONLY, AND THAT IS THE POINT.
     # Where the mark stands against the carrier it was given to, measured the
@@ -6944,7 +6991,8 @@ def adjudicate_fermata_owner(ev: Evidence) -> Ruling:
                                 or measured_side is None
                                 else suffix_side == measured_side),
                 "detector_class": str(mark.value),
-                "confidence": mark.score})
+                "confidence": mark.score,
+                **({"carrier_refused_repicked": repicked} if repicked else {})})
 
 
 @decision(
