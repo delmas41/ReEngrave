@@ -6170,3 +6170,23 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   truth hosts not asked); six lost Litolff signs where the layer reads nothing.
 - NOT VERIFIED: no gather was run (the saved records pre-date 2.644, so its rows are in no arm); Novello and the off-truth
   Brahms p0 and Litolff notes rest on crop looks only; the mutation harness ran before the last two merges and the clock fix.
+
+## THE SIGN READER LANDED ON THE FIFTH SHARED TEST RUN (2026-12-25 06:37; a fresh Sonnet conductor; main 86e26481d; the manager verified on main: the lane head cfcf14697 and the merge 94c66a37c are ancestors, the switch reads ON for unset, "", 1, on and OFF for 0, off, false, no from a fresh python, both proof files compared, the tier's own summary line read, `staged.check` TOTAL 255 with `stale_default_text` 0, `docindex --check` 0/0/0, `flow_map --check` current)
+- LANDED ON: 2.653 round 2, a sign before a note read from its own ink (`OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, STAGED; merge
+  94c66a37c, flip c939e6fb9). Authority: Sean 12-24 "Yes build it"; 12-14 "Land anything that is finished and meets our
+  general criteria"; 12-25 "Standing rule".
+- THE FAST TIER on the merged tree: first run 2 failed, 15,548 passed; both failures were tests that pin the LIST of
+  registered rules, not a written result (`test_sounding_pitch` -- the writers of a note's accidental are now three, the new
+  EVALUATE consequence added to the expected list; `test_ink_rules_page` -- the new rule was missing from the rule page's
+  table, added in `rule_kinds.py`). Second run: 15,550 passed, 16 skipped, 6 xfailed, 0 failed, 19 min 18 s. The manager
+  read the one test diff: an added name, no assertion weakened. PROCESS LESSON: a lane that registers a new rule runs the
+  tests that pin the rule lists (`test_sounding_pitch`, `test_ink_rules_page`) in its own set -- they fail with the switch
+  off as well, so the lane's small sets could have caught them.
+- PROOF READ on the merged, flipped tree (Brahms br014, saved gather re-read through all five stages): switch unset 877,065
+  bytes, identical to the lane's ON file; switch 0 876,005 bytes, identical to the lane's unset file (the manager's `cmp`).
+- CHECKS: `staged.check` TOTAL 255 (the built-OFF row went at the flip, as expected); eleven "built OFF" comments reworded;
+  reach 0 unregistered; rule page fresh [conductor]. Three tests that meant "unset is off" now set the switch to 0.
+- WHAT MOVED: see "2.653 round 2" above (his bars: 14 wrong pitches right on full-size Litolff, carried truth, and 3 on
+  Brahms p4; right -> wrong 0). Twenty-five switches ON since the 20261223-night re-gather, none measured on a whole movement.
+- NOT VERIFIED: the tier was not re-run after the last merge of main (documents and the question register only); no gather
+  was run -- the reader's GATHER step has only ever been replayed on saved gathers.
