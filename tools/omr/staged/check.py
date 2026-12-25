@@ -352,6 +352,12 @@ def _check_source_text_tests() -> CheckResult:
                              f"{sorted(_SOURCE_TEXT_ALLOWLIST)})")
 
 
+def _check_provenance() -> CheckResult:
+    """ROADMAP 2.650: one finding per kind of written value whose record row carries no word saying ink or box (`provenance.check`)."""
+    from . import provenance as PV
+    return CheckResult("staged.provenance", open=len(PV.check()))
+
+
 def _check_mutation_batteries() -> CheckResult:
     root = _ROOT / "benchmarks"
     if not root.is_dir():
@@ -391,6 +397,7 @@ CHECKS: List[tuple] = [
     ("staged.margins", _check_margins),
     ("source_text_tests", _check_source_text_tests),
     ("mutation_batteries_live", _check_mutation_batteries),
+    ("staged.provenance", _check_provenance),
 ]
 
 
