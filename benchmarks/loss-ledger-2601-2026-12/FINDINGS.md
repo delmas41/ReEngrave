@@ -4125,3 +4125,44 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: the carried Litolff truth; the ink sort errs both ways (about 13% on the sheets looked at); "accidental,
   not twin" is the probe's reading; pairs are not heads (three boxes make three pairs); no ADJUDICATE verdicts were read
   (its re-adjudication never got the lock); Novello.
+
+## Probe CI: stacked or unread signs, and dynamics with a wrong letter set (2026-12-24 19:35-19:55; Opus, read-only, fifteen minutes; STAGED; no re-adjudication; all 125 out-of-reach sign boxes and all 92 wrong or unread dynamic rows looked at by the probe on crops; NOT looked at by the manager; files `probe-CI/` in the manager's scratchpad: `q1_signs.json`, `q1_losses.json`, `q1_holedry.json`, `q1/`, `q2/q2_rows.json`, `q2/q2_trace.json`, `q2/sdry.json`, `q2/sheet_*.png`): NEITHER IS A LANE YET. MOST OF LANE 2.638's "NO KIND" SIGNS ARE NOT SIGNS AT ALL (stem tips, eighth rests, barlines); ONLY 13 LITOLFF NOTES AND 0 BRAHMS ARE LOST BESIDE THEM. THE DYNAMICS' FIRST WRONG STEP IS THE DETECTOR'S LETTER BOXES, NOT THE SPELLING
+- PROCESS LESSON (the probe's): a reader's leftover count is a count of BOXES, not of losses. Start from the lost note and
+  walk to the sign, never the other way.
+- Q1, WHAT THE 125 OUT-OF-REACH BOXES ARE (Litolff | Brahms): stem tips and ledger-and-stem scraps under one sign tall
+  57 | 8; eighth rests boxed as double sharps 12 | 4; barlines or stems 5 | 4; eighth flags or letters of pp / cresc. 2 | 3;
+  key-signature flats read but not filed as key 9 | 0; real signs whose note is right 4 | 2; BESIDE A LOST NOTE 15 | 0.
+  (2.638's "28 + 64" = signs whose height was never read + signs with no note in reach, both reading no kind.)
+- Q1, THE 13 LOST LITOLFF NOTES BY FIRST CAUSE: FUSED COLUMNS 8 (two or three signs in a column are one body of ink and the
+  stroke reader cannot pair each sign's uprights: Clarinets 18, Violin 170, Bassoon 221, Bassoon 261 x2, Bassoon 285,
+  Clarinet 302, Bassoon 157) plus Oboes 21 (its sign refused as claimed by a page mark); a sign cut by a curve (Clarinet
+  296); a flat cut by the bar's strip edge (Bassoon 211: the upright at the cell's x = 0, the box height filed wrong); a
+  single sharp at a ledger line (Violin 218, already 2.638's); two that are heads one line or space off, not sign losses
+  (Violin I 43, Flute 229).
+- Q1, LARGER AND BACK TO THE LEDGER: of Litolff's accidental-only losses on these pages 32 | 4 have NO SIGN BOX NEAR THEM
+  AT ALL -- many are runs of bars (Oboe 90-92, Clarinet 297-299, Bassoons 50-55), so they look like carries and ties;
+  12 | 2 are wrong although their sign is tied; 6 | 0 are tied through a twin box.
+- Q1, WHAT IS NEW: A SIGN READ BY ITS OPEN MIDDLE (the open square of a sharp or natural, a flat's bowl, which survive in
+  some fused columns). Control on the 779 signs tied today: the middle is level with its own note 229 | 260, with another
+  note 2 | 3, no hole found 153 | 93; kind by which uprights run past the middle matches 181 of 247 | 222 of 255, wrong
+  0 | 1. Dry run on every unplaced sign: reads 3 new beyond 2.638 with his answer (Violin 170, Bassoon 211, Bassoon 261
+  B3), 1 more made visible (Bassoon 285); changes 0; invents 0 (no rest, stem tip or barline has a middle); Brahms nothing
+  new. SIZE 3-4, Litolff only: NOT A LANE ALONE; a second ink reading for 2.638's own reader if wanted. The columns whose
+  middles are filled stay on the ledger.
+- Q2, THE COUNT (fresh unset files): Litolff 46 wrong (15 extras), 14 unread, 298 right; Brahms 19 wrong (13 extras), 13
+  unread, 91 right. By FIRST WRONG STEP (letter-set losses 45 | 19): G1 THE s NEVER BOXED -- one box over s and f -- 18 | 2,
+  ten of them one ink situation: sf printed INSIDE the Flute staff's lines (p1 bars 39-43, p9 bars 283-287); G2 A LETTER
+  BOXED TWICE counted as one more letter 12 | 2 (ff -> fff at p3 bar 94 on five staves; pp -> ppp; ff -> ffff); G3 a letter
+  dropped as a twin 2 | 2; G4 other ink boxed as a letter 4 | 5 (stems; the u of piu read as m); G5 the word reader doubled
+  a p 2 | 0 ("Pp dolce"); G6 a letter misnamed 3 | 1; G7 letters right, staff wrong or two staves' dynamics joined 4 | 7.
+  Extras 15 | 13: on Litolff mostly word letters boxed as dynamics (the p or m of sempre x8, dimin., cresc.).
+- Q2, TRUTH OR SCORER FAULTS SET APART: Brahms "piu f" x5 (the truth makes it one dynamic; piu is a word); a written ffff
+  scored as nothing read (Flute 296, Oboe 241); the p7 seam rows.
+- Q2, THE DRY RUNS: G1 by ink mass where the s stands reads 12 of 16 lost and turns 10 of 67 right lone f into sf -- FAILS;
+  G2 counting letters by ink bodies reads 9 and disagrees on 8 | 2 right -- FAILS. Missing tool: a letter reader by shape
+  that works across staff lines (Probe BO stopped at the same place). A FLAG ONLY -- a dynamic read with a tripled letter
+  is written blue with one letter fewer as its other reading -- makes 6 | 2 visible with his answer and 3 | 0 more visible,
+  changes 0 (no triple is printed on any of the 9 truth pages): passes, but it is a mark, not a reading.
+- NOT VERIFIED: the hole cuts are the probe's own, measured on tied signs; head places from Probe CE's line finder; truth
+  joins by bar and written pitch; the dynamic verdicts are from the audit's run and the files from the un6 tree (they
+  differ on Violin I 63 and Horn 274); the carried Litolff truth; Novello not looked at; every page look is the probe's.
