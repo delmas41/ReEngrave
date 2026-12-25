@@ -4204,3 +4204,51 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   and one sheet for Sean of the 7 "print agrees" rows and the three-note chord.
 - NOT VERIFIED: "lying in the staff lines" uses a saved field the probe did not check; the carried Litolff truth; no ink
   centre measured for A1; D not dry-run; the N1 heads read from the written file and crops, not traced to their reader.
+
+## Probe CH: the barline's ink between the staves claims itself, and "something unread here" on what is left (2026-12-24 19:35-20:00; Opus, read-only, twenty-three minutes; STAGED; saved records and rasters only, nothing re-adjudicated; the probe looked at 64 connector tiles, 3 whole systems, all 337 + 99 non-fringe leftover pieces, 30 fringes, 30 Novello pieces; the manager looked at its sheet `probe-CH/crops/conn_lone.png` (32 broken-line claims: every green piece lies on barline ink, the breaks at words left unclaimed); files `probe-CH/` in the manager's scratchpad: `ch.py`, `tally*.py`, `codes_fs.txt`, `codes_bra.txt`, `ch_<pub>_p<N>.json`, `crops/`): THE BARLINE CONNECTORS ARE A LANE -- THEY CLAIM 84% | 70% OF ALL UNCLAIMED INK WITH NO WRONG CLAIM SEEN. "SOMETHING UNREAD HERE" IS NOT YET: UNDER THREE GUARDS IT REACHES 16 | 6 REAL SYMBOLS AND STILL MARKS 41 | 5 OF HIS CLEAN BARS, AND EVERY FALSE ALARM IS A MARK THE FILE ALREADY WRITES WHOSE READER DID NOT CLAIM ALL ITS INK. SENT BACK FOR ROUND 2 ON THE FOUR CLAIM GAPS
+- CAUSE: most unclaimed ink is unclaimed because nobody is assigned to it. `gather.gather_barline_claim` claims a box one
+  staff tall on each staff, so the barline's ink between staves, and the half line above and below the box ends, belongs
+  to no one. What is left after that is mostly readers claiming a box narrower than their mark's ink (heads, words, a
+  barline on a staff) or claiming no ink at all (ledger lines, the whole rest the bar writes by inference, some system-end
+  lines).
+- PROCESS LESSON (the probe's): an "unread here" signal measures the CLAIM MAP, not the reading. Test the claims first, then
+  the signal; count each false alarm under the claim gap that caused it.
+- THE STAFF-LINE MASK IMPROVED (the audit's left residue): the five recorded line heights slid together chunk by chunk so
+  the mask follows the printed lines (Litolff p3 Violin I: printed lines about 14 px below the recorded ones, seen at two
+  places); the system's widest extent used (p3 Horns' recorded extent starts at 827, the lines at about 566); thickness
+  measured locally. Unclaimed ink is then 13.0% | 7.6% of non-staff ink (the audit: 13.4% | 8.6%).
+- PART 1, THE RULE: a barline is one vertical line of ink through the staves it joins; where a barline is read on both of
+  two neighbouring staves at one place, its ink across the gap is the barline's -- including the pieces of a line broken
+  for a word and the half line and overshoot at its box ends. The INK is read, not the box: only columns inked across the
+  gap are claimed. Never a block wider than a barline; never across a gap where no ink runs; never a stem; never a brace
+  or bracket.
+- PART 1, PER PAGE (unclaimed px before -> claimed by connectors + box-end caps -> left): Litolff p1 450,234 -> 351,385 +
+  28,484 -> 70,365; p2 374,455 -> 303,057 + 18,386 -> 53,012; p3 357,357 -> 282,471 + 24,965 -> 49,921; p5 358,087 ->
+  265,310 + 20,473 -> 72,304; p7 495,735 -> 405,449 + 31,184 -> 59,102; p8 352,178 -> 273,902 + 21,469 -> 56,807; p9
+  408,560 -> 324,570 + 24,029 -> 59,961; Brahms p1 239,302 -> 135,258 + 8,788 -> 95,256; p4 264,830 -> 196,807 + 11,813 ->
+  56,210. What is left falls to 2.0% | 2.3% of the non-staff ink. Bands 1,817 | 417 (3 where the barline was read on one
+  staff only). WRONG CLAIMS 0 SEEN. Not reached: connectors where the barline reader missed the barline on one staff.
+  Novello (the probe's look only): 15.7% unclaimed, connectors take 79%, 3.3% left.
+- PART 2, THE LEFTOVERS (pieces at least half this page's own dot; stems, beams and flags by the probe's OWN approximation,
+  not the page stem and beam readers): fringes -- 80% of the piece within half a line's thickness of held ink -- 192 | 40,
+  of 30 looked at none a real unread symbol. Non-fringe 337 | 99, each classified by a look and his truth: (a) A REAL SYMBOL
+  THE FILE LACKS 24 | 9 symbols -- Litolff: staccatos (Violin I 40, bar 103, Viola 106), words (Basso, cresc. x2, a2 at
+  Horns 59, Vcl. x2, piu x3, ten. x2, pizz. Cello 254), flats (Viola 54 and 212: Gb3 written G3), the second p of Flute
+  233's pp, Timpani 251 tr and its line, a wedge above Clarinet 280, tremolo slashes (Cello 281, Viola 289, 293, 294);
+  Brahms: rehearsal letter A twice, "1." Oboe 15, a hairpin Violin 18, staccatos Bassoon 68 and Violin 66, piu x2, a2
+  Flute 75. (b) A SYMBOL THE FILE HOLDS, by the reader that left ink unclaimed: stem, beam and flag pieces 42 | 1; ledger
+  lines 32 | 14; letters outside a written word's box 27 | 15; barlines on a staff with no claim (mostly system-end lines)
+  23 | 1; whole rests the bar writes by inference 17 | 0. (c) NOT A SYMBOL: page header, plate and page number 74 | 13;
+  barline scraps at a staff line 24 | 10; head scraps 22 | 1; staff-line residue 20 | 11.
+- PART 2, HIS CLEAN BARS IT FIRES ON (of 1,971 | 368; Probe CD had 545 | 18): after today's claims 1,417 | 283; plus the
+  connectors 362 | 77; plus stems, beams, flags 267 | 43; plus the fringe guard 146 | 26; plus "touches no held ink" and
+  "not in the page margin" 41 | 5. Under those guards it reaches 16 | 6 real symbols against 62 | 25 false-alarm pieces
+  (59 | 18 of them (b)) and DROPS 7 | 3 real ones that touch held ink (the 4 tremolo slashes, the trill, the pp, a
+  staccato; both rehearsal letters, the hairpin). `unread_mark` as written would see almost none: it wants a notehead-sized
+  piece at a column other staves confirm.
+- PROOF OF REACH, CHANGE 1 (filed as ROADMAP 2.643, proposed): met. CHANGE 2: NOT A LANE YET -- needs change 1 first, and
+  the four claim gaps (word letters, inferred whole rests, ledger lines, stems) are its remaining cost; the probe's estimate
+  with them closed is about one false alarm a page, NOT RUN. ROUND 2 dispatched for that run.
+- NOT VERIFIED: the stem/beam reading is the probe's approximation; the carried Litolff truth; pieces matched to bars by
+  nearest staff; five symbols his truth does not encode and the second "ten." not checked by him; the guards tested on
+  these 9 pages only.
