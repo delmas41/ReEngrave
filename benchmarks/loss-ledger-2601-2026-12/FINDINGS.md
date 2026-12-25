@@ -5488,3 +5488,49 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   at the box are box answers written plain, untouched; p1 Flute 44 C6's own arc.
 - NOT VERIFIED: only f078's unset arm was compared byte-for-byte with main; the guessed mode was not run on pages; the
   page reads ran one commit before the final head (the later commit is one cell of the flags doc).
+
+## Probe CU: the lost sign before a note -- two proof lines written, the third fails by three invented signs; SENT BACK for round 2 with one new never (2026-12-24, back 22:58, filed 22:58; Opus, read-only, 22 minutes; STAGED; files in the scratch folder `probe-CU/`; the manager opened the six-and-six sheet and the sheet of invented signs)
+- CAUSE (the probe's): a sign in front of its own note is lost UPSTREAM of reading its shape -- the owner step or the
+  own-ink reader refuses its box (22 of 34), or no box was drawn (8). The study's shape fit read 26 of the 34 right from
+  the ink. A sign joined to a barline is lost more often than not on Litolff (10 lost or wrong against 8 right); a free
+  sign 21 against 330. PROCESS LESSONS: (1) the study's 17 "lost" were traced cases, not a count -- two of them (Litolff
+  p3 Bassoon 111, 112) have no sign on the page; "nothing" was scored as a miss where nothing was right. (2) An invent
+  control on a sample of 126 hid a failure that every note (4,394) exposed.
+- LINE (1), WRITTEN -- the situation both ways, every note of the nine truth pages that prints a sign (all 45 lost and
+  wrong-kind cases looked at on the page; each a real printed sign; the page nowhere disagrees with his truth):
+  Litolff 438 -- right 385, lost 30, wrong kind written 9, note itself not at his place 14. Brahms 390 -- right 378,
+  lost 4, wrong kind 2, note not at his place 6. Lost by the reader's own verdict (Litolff | Brahms): box refused 21 | 1;
+  no box on the sign 6 | 2; went to another note 2 | 1; box named the wrong kind 1 | 0. Litolff refusal words, owner
+  step: ambiguous_height 5, no verdict 6, no_candidate 5, owned_by_another_staff 2, is_a_key_signature_marker 1,
+  one_ink_absorbed 1, refused_not_an_accidental 1; own-ink reader: ink_reads_no_kind 10, not_this_rules_sign 3,
+  no_note_level_just_after 2. What the sign's ink touches (the pipeline's own readout; lost | wrong kind | right):
+  Litolff nothing or a staff line 16 | 5 | 330, a barline 8 | 2 | 8, a letter 4 | 0 | 3, a head 1 | 0 | 10, a stem
+  0 | 0 | 6, a slur 0 | 0 | 8; Brahms nothing 3 | 0 | 319, a letter 1 | 1 | 4. The readout found no "sign touches sign"
+  though at least 6 lost cases are stacked signs by look -- the readout misses joins.
+- LINE (2), WRITTEN, STILL OURS: "A sharp, flat or natural directly before a note, at that note's own line or space, is
+  that note's sign when its whole shape as this page prints it is there, even with a barline, stem or staff line through
+  it. Never out of another note's ink; never when two signs' shapes both fit; never when another note stands between
+  the sign and this note." His words already cover: it goes with its note (12-22), in the same bar (11-25), a mark
+  crossing a line owns the crossing ink (11-10, 12-01), a shape and size per kind (12-21), boxes identify (11-18,
+  12-16), the natural's shape (12-17), a sign seen but not tied makes its note blue (12-24). Ours: "the whole shape as
+  this page prints it", the tie-break between two kinds, the new never. The six-and-six sheet is MADE AND HELD
+  (`out/print/questions-1224/signs_six_and_six_HELD.png`, key beside it) until the dry run passes.
+- LINE (3), FAILS (the study's code unedited, add-only -- it speaks only where today wrote no sign): of 34 lost, plain
+  tier 21 right / 0 wrong, joined tier 5 right / 1 wrong (Litolff p5 Clarinet 149 again), 3 cannot tell, 4 nothing; 763
+  right notes: 0 changed; 4,394 notes with no sign printed: plain tier names 5 -- 3 REAL INVENTIONS (Litolff p3 Oboe
+  155, p5 Clarinet 153, p5 Bassoon 153: each the repeated note after a signed note in a beamed group, reading the
+  previous note's sign; no pitch changes), 1 truth question, 1 census slip; joined tier names 4, all inventions, 2 on
+  Brahms changing the pitch (p1 Flute 12, p4 Clarinet 78). Manager's look at `look_inv_fs.png`: the three are as said.
+- NOVELLO: 185 heads with no sign box before them; it named 9 -- 8 real flats or naturals the detector never boxed
+  (the probe's look), 1 wrong (a sharp named a flat at the joined tier; Novello's pages have no sharp shape); 0 named
+  where nothing is printed.
+- THE CODE ALREADY BORROWS a shape from another page of the same printing when a page has too few (sharps and naturals
+  on Litolff pp 1, 2, 3, 8; hollow heads on pp 1, 9) -- it assumes a yes to a question that is with Sean, unanswered.
+- TRUTH QUESTION: Litolff p3 Oboe bar 94 beat 0 -- the page prints a courtesy flat before the A-flat; his truth has no
+  "!" there. (Carried truth, not approved.)
+- ROUND 2 (sent): the new never as an ink test, every case re-run, plain tier must invent 0 and be wrong 0 on three
+  publishers, the joined tier reported as blue; the three pitch-changing or wrong joined cases explained; whether the 8
+  "read by its ink yet wrong pitch" notes are 2.638's blue notes; borrowing switched off for a count.
+- NOT VERIFIED (the probe's): which notes print a sign is derived from our written key and the bar's earlier notes, not
+  checked staff by staff; truth notes matched to ours by letter, octave and nearest onset; 97 right notes where the fit
+  cannot tell were not looked at.
