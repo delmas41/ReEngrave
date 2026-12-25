@@ -1758,16 +1758,26 @@ def observe_sites(source: Optional[str] = None) -> Dict[str, Any]:
 # 5. The raster walk — which image does a reader actually measure?
 # ─────────────────────────────────────────────────────────────────────────────
 
+#: (path, mtime_ns, size) -> {function name: its FIRST def in `ast.walk` order}. ROADMAP 2.654: `report()` re-parsed `gather.py`
+#: (20,000+ lines) once per reader it asked about -- 132 parses, 11 of its 20 seconds. The file's own bytes decide the index, so it
+#: is built once per file version; the node returned is the one the uncached walk returned.
+_FN_INDEX: Dict[Tuple[str, int, int], Dict[str, ast.AST]] = {}
+
+
 def _fn_node(path: pathlib.Path, name: str) -> Optional[ast.AST]:
     try:
-        tree = ast.parse(path.read_text())
+        st = path.stat()
+        key = (str(path), st.st_mtime_ns, st.st_size)
+        index = _FN_INDEX.get(key)
+        if index is None:
+            index = {}
+            for node in ast.walk(ast.parse(path.read_text())):
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    index.setdefault(node.name, node)
+            _FN_INDEX[key] = index
     except (OSError, SyntaxError, UnicodeDecodeError):       # noqa: BLE001
         return None
-    for node in ast.walk(tree):
-        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) \
-                and node.name == name:
-            return node
-    return None
+    return index.get(name)
 
 
 def _raster_of(rel: str, fn_name: str) -> Dict[str, Any]:
@@ -1910,6 +1920,50 @@ def across_documents() -> Dict[str, Any]:
             "catalog": catalog}
 
 
+#: (path, mtime_ns, size) -> the keys `_image_dict_keys_read` found (None: the module does not open the image dictionary). ROADMAP
+#: 2.654: `report()` parsed every module of `tools/omr/` on each call (7 of its 11 seconds once `_fn_node` was indexed); a module's
+#: own bytes decide the answer, so it is read once per file version.
+_IMAGE_KEYS_CACHE: Dict[Tuple[str, int, int], Optional[List[str]]] = {}
+
+
+def _image_dict_keys_read(path: pathlib.Path) -> Optional[List[str]]:
+    """Every string-constant subscript and `xref_get_key` literal of a module that calls one of `_IMAGE_INFO_CALLS` (in walk
+    order, repeats kept), or None when it calls none of them or cannot be parsed."""
+    try:
+        st = path.stat()
+        key = (str(path), st.st_mtime_ns, st.st_size)
+    except OSError:
+        return None
+    if key in _IMAGE_KEYS_CACHE:
+        return _IMAGE_KEYS_CACHE[key]
+    try:
+        tree = ast.parse(path.read_text())
+    except (OSError, SyntaxError, UnicodeDecodeError):    # noqa: BLE001
+        _IMAGE_KEYS_CACHE[key] = None
+        return None
+    calls = {n.func.attr for n in ast.walk(tree)
+             if isinstance(n, ast.Call)
+             and isinstance(n.func, ast.Attribute)}
+    if not (set(_IMAGE_INFO_CALLS) & calls):
+        _IMAGE_KEYS_CACHE[key] = None
+        return None
+    # Every string-constant subscript and `xref_get_key` literal in the
+    # module: what it actually asks the image dictionary for.
+    keys: List[str] = []
+    for n in ast.walk(tree):
+        if (isinstance(n, ast.Subscript)
+                and isinstance(n.slice, ast.Constant)
+                and isinstance(n.slice.value, str)):
+            keys.append(n.slice.value)
+        if (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
+                and n.func.attr == "xref_get_key"):
+            for a in n.args:
+                if isinstance(a, ast.Constant) and isinstance(a.value, str):
+                    keys.append(a.value)
+    _IMAGE_KEYS_CACHE[key] = keys
+    return keys
+
+
 def native_resolution() -> Dict[str, Any]:
     """Does anything read the SOURCE's native pixel dimensions?
 
@@ -1950,28 +2004,12 @@ def native_resolution() -> Dict[str, Any]:
         rel = str(path.relative_to(_OMR))
         if "__pycache__" in rel or "/tests/" in rel or rel.startswith("tests/"):
             continue
-        try:
-            tree = ast.parse(path.read_text())
-        except (OSError, SyntaxError, UnicodeDecodeError):    # noqa: BLE001
-            continue
-        calls = {n.func.attr for n in ast.walk(tree)
-                 if isinstance(n, ast.Call)
-                 and isinstance(n.func, ast.Attribute)}
-        if not (set(_IMAGE_INFO_CALLS) & calls):
+        keys = _image_dict_keys_read(path)
+        if keys is None:
             continue
         callers.append(rel)
-        # Every string-constant subscript and `xref_get_key` literal in the
-        # module: what it actually asks the image dictionary for.
-        for n in ast.walk(tree):
-            if (isinstance(n, ast.Subscript)
-                    and isinstance(n.slice, ast.Constant)
-                    and isinstance(n.slice.value, str)):
-                read.setdefault(n.slice.value, []).append(rel)
-            if (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
-                    and n.func.attr == "xref_get_key"):
-                for a in n.args:
-                    if isinstance(a, ast.Constant) and isinstance(a.value, str):
-                        read.setdefault(a.value, []).append(rel)
+        for k in keys:
+            read.setdefault(k, []).append(rel)
     return {
         "modules_opening_the_image_dict": sorted(callers),
         "keys_they_read": {k: sorted(set(v)) for k, v in sorted(read.items())},

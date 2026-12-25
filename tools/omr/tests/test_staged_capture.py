@@ -164,25 +164,50 @@ class TestTheShapeQuestion(unittest.TestCase):
         # The positive control for the test above: if the unpack resolution
         # broke and the literal path broke with it, both would look the same.
         #
-        # ⚠️ TWO literal sites since ROADMAP 2.55 (d42f91963): the low-conf
-        # rescue of a boxless bar files its boxes under its OWN reader, never
-        # DETECTOR's. Each site is checked, so a site whose literal score the
-        # walker missed still fails here, and a third reader still breaks it.
+        # ⚠️ EVERY literal site of `Q.GLYPH_BOX` is named with the reader it
+        # files under -- a PIN, on purpose: a site whose literal reader or score
+        # the walker stops seeing fails here, and so does a NEW site, whose
+        # lane must add its line (as 2.55 did). Two sites in 2026-10 (2.55,
+        # d42f91963: the low-conf rescue files under its OWN reader); twelve
+        # now. ROADMAP 2.654 re-pinned the ten added since, each with the
+        # commit its function first appears in -- the file is slow-tier, so
+        # none of those lanes saw this go red (first at d93b371ec, 2.107).
+        expected = {
+            "gather_detections": "DETECTOR",
+            "gather_lowconf_rescue": "RESCUE_LOWCONF",          # 2.55, d42f91963
+            "gather_letter_look": "LETTER_LOOK",                # 2.107, d93b371ec
+            "gather_second_hollow": "SECOND_DETECTOR",          # 6e5bcc15a
+            "gather_wedge_rescue": "RESCUE_WEDGE",              # a72366f37
+            "gather_detector_views": "DETECTOR_VIEW",           # 21d2c475a
+            "gather_stem_end_heads": "RESCUE_STEM_HEAD",        # a31db1641
+            "gather_dyad_head_rescue": "RESCUE_STEM_HEAD",      # db4a49c9c
+            "gather_arc_strip": "DETECTOR",                     # 5f04ff4fb
+            "gather_chord_heads_at_step": "RESCUE_STEM_HEAD",   # c339a36b7
+            "gather_chord_head_rings": "RESCUE_STEM_HEAD",      # 19908b258
+            "gather_page_own_hollow_heads": "RESCUE_STEM_HEAD",  # a84a080b4
+        }
         self.assertTrue(self.by_q["GLYPH_BOX"]["scored"])
-        self.assertEqual(self.by_q["GLYPH_BOX"]["readers"],
-                         ["DETECTOR", "RESCUE_LOWCONF"])
         sites = {s["where"]: s for s in self.by_q["GLYPH_BOX"]["sites"]}
-        for where, reader in (("gather_detections", "DETECTOR"),
-                              ("gather_lowconf_rescue", "RESCUE_LOWCONF")):
+        self.assertEqual(sorted(sites), sorted(expected))
+        for where, reader in sorted(expected.items()):
             with self.subTest(where=where):
                 self.assertEqual(sites[where]["reader"], reader)
                 self.assertTrue(sites[where]["scored"])
+        # the readers column is the set of the sites' readers, never more
+        self.assertEqual(self.by_q["GLYPH_BOX"]["readers"],
+                         sorted(set(expected.values())))
 
     def test_a_scoreless_quantity_is_reported_scoreless(self) -> None:
         # ⚠️ The negative control. A walker that reported everything scored
         # would pass every assertion above.
+        #
+        # `Q.CLEF_POSITION` was the second subject until ROADMAP 2.324
+        # (bef49d18a, 2026-11-21) retired the per-cell clef reader that filed
+        # it: no GATHER site files it now (`KNOWN_GAPS` "UNREAD-POSITION
+        # Q.CLEF_POSITION"). `Q.KEYSIG_RUN_POSITION` is the other ruler reading
+        # still filed with a literal quantity and no score.
         self.assertFalse(self.by_q["NOTEHEAD_STAFF_POSITION"]["scored"])
-        self.assertFalse(self.by_q["CLEF_POSITION"]["scored"])
+        self.assertFalse(self.by_q["KEYSIG_RUN_POSITION"]["scored"])
 
     def test_the_common_dict_binds_the_DETECTOR(self) -> None:
         """⚠️ ANTI-DRIFT. `_RESOLVED` is a one-entry declaration; this re-reads
@@ -269,8 +294,18 @@ class TestThePositionQuestion(unittest.TestCase):
 
     def test_the_exemplar_is_found(self) -> None:
         """If this ever fails the join is broken, not the pipeline."""
-        self.assertEqual(self.rows["note"]["position"],
-                         ["NOTEHEAD_STAFF_POSITION"])
+        # ⚠️ Since ROADMAP 2.593 r10 (e21a63121, 2026-12-17) the note has TWO
+        # position facts of its own ink: the place from the grid and the
+        # head's ink place (`Q.NOTEHEAD_STAFF_POSITION_INK`). Derived from the
+        # declaration side of the join (every position fact `UNSCORED` says
+        # measures a note), so the read side -- the note decisions' reads --
+        # is what this tests, and a third note position fact needs no edit.
+        declared = sorted(q for q in UNSCORED
+                          if capture._is_position(q)
+                          and "note" in capture._families_of(q))
+        self.assertIn("NOTEHEAD_STAFF_POSITION", declared)
+        self.assertIn("NOTEHEAD_STAFF_POSITION_INK", declared)
+        self.assertEqual(sorted(self.rows["note"]["position"]), declared)
         self.assertTrue(self.rows["note"]["shape"])
 
     def test_both_evaluate_rules_with_one_effect_are_read(self) -> None:
@@ -332,15 +367,24 @@ class TestThePositionQuestion(unittest.TestCase):
                                  "a ruler reading carries no confidence")
 
     def test_a_position_quantity_the_walker_CAN_see_is_observed(self) -> None:
-        """The positive control the test above can no longer be: the three
-        original position facts ARE emitted with a literal quantity, so their
-        absence from `by_quantity` would be a real regression."""
+        """The positive control the test above can no longer be: the
+        original position facts still filed ARE emitted with a literal
+        quantity, so their absence from `by_quantity` would be a real
+        regression.
+
+        ⚠️ `Q.CLEF_POSITION` LEFT GATHER with ROADMAP 2.324 (bef49d18a,
+        2026-11-21): the page-wide clef pass reads each clef against its own
+        staff's lines and the per-cell reader that filed this row is retired.
+        Its absence is asserted together with the gap entry that accounts for
+        it, so a CLEF_POSITION site filed again fails here until the entry
+        leaves."""
         by_q = self.rep["observe"]["by_quantity"]
-        for q in ("NOTEHEAD_STAFF_POSITION", "CLEF_POSITION",
-                  "KEYSIG_RUN_POSITION"):
+        for q in ("NOTEHEAD_STAFF_POSITION", "KEYSIG_RUN_POSITION"):
             with self.subTest(q=q):
                 self.assertIn(q, by_q, "declared and never observed")
                 self.assertFalse(by_q[q]["scored"])
+        self.assertNotIn("CLEF_POSITION", by_q)
+        self.assertIn("UNREAD-POSITION Q.CLEF_POSITION", capture.KNOWN_GAPS)
 
     def test_every_position_fact_names_a_real_family(self) -> None:
         """⚠️ REWRITTEN FOR THE TUPLE FORM. `Q.ARC_POSITION` names BOTH `slur`
@@ -602,11 +646,25 @@ class TestLocationIsNotPosition(unittest.TestCase):
         staff-grid float as the VALUE and cell-frame keys beside it, so grading
         the detail keys alone reported `clef` and `key` as not composing — the
         two families that certainly do.
+
+        ⚠️ ONLY `key` IS LEFT TO CARRY IT: `Q.CLEF_POSITION` has no GATHER site
+        since ROADMAP 2.324 (bef49d18a, 2026-11-21), so `clef` has no position
+        row at all (`KNOWN_GAPS` "UNREAD-POSITION Q.CLEF_POSITION").
+        `Q.KEYSIG_RUN_POSITION`'s detail keys (`frame`, `n_accidentals`,
+        `reader`) name no staff-relative frame, so its COMPOSES comes from the
+        value. ⚠️ NOT ABLE TO FAIL ON THAT ONE MISTAKE TODAY: every detector
+        family is also credited a staff-relative frame through `Q.GLYPH_BOX`'s
+        `width_spaces` (filed only on arc boxes, `gather_arc_strip`) -- the
+        fault `test_a_family_with_only_page_and_cell_frames_does_not_compose`
+        reports (ROADMAP 2.654). It still fails if `key` loses its position.
         """
-        for family in ("clef", "key"):
-            with self.subTest(family=family):
-                self.assertTrue(self.rows[family]["position"])
-                self.assertIn(COMPOSES, self.rows[family]["location_frames"])
+        q = "KEYSIG_RUN_POSITION"
+        detail = capture.observe_sites()["by_quantity"][q]["detail"]
+        self.assertNotIn(COMPOSES, capture._location_grade(detail),
+                         "the detail keys alone do not compose")
+        self.assertEqual(self.rows["key"]["position"], [q])
+        self.assertIn(COMPOSES, self.rows["key"]["location_frames"])
+        self.assertEqual(self.rows["clef"]["position"], [])
 
     def test_placement_is_not_filed_as_a_class_name_side(self) -> None:
         """⚠️ REGRESSION. `placement` is DERIVED FROM THE BAND and `side` is
@@ -630,12 +688,35 @@ class TestNothingAccumulatesAcrossDocuments(unittest.TestCase):
 
     def test_data_holds_no_store_of_measured_geometry(self) -> None:
         # Reported by LISTING, so adding a store falsifies the claim.
+        #
+        # ⚠️ ROADMAP 2.654: four directories joined `data/` after this was
+        # written (the first, hand-truth, at 3fa5868a9), and none is a store
+        # the STAGES accumulate measured geometry in. Each is named with what
+        # it holds; `plate-maps` is measured geometry -- a fitted place map
+        # from one printing of a work to another, for carrying truth -- and
+        # it is held to the claim by asserting no pipeline stage reads it.
+        what = {
+            "dossiers": "per-work facts",
+            "score-library": "the library catalog",
+            "user-labeled": "training labels",
+            "user-labeled-clef-fix": "training labels",
+            "user-labeled-distill25": "training labels",
+            "hand-truth": "Sean's labelled pages (ROADMAP 1.7, 3fa5868a9)",
+            "judged-claims": "Sean's answered claim tiles (2.295, c029a23ac)",
+            "musical-terms": "a terms lexicon (2.67, e532a0a20)",
+            "plate-maps": "pocket -> full-size place maps (2.606, 2ff875ccd)",
+        }
         self.assertTrue(self.xd["data_dirs"], "positive control: data/ exists")
         for d in self.xd["data_dirs"]:
             with self.subTest(d=d):
-                self.assertIn(d, {"dossiers", "score-library", "user-labeled",
-                                  "user-labeled-clef-fix",
-                                  "user-labeled-distill25"})
+                self.assertIn(d, what)
+        import pathlib
+        staged = pathlib.Path(capture.__file__).resolve().parent
+        readers = sorted(str(p.relative_to(staged)) for p in staged.rglob("*.py")
+                         if "plate_map" in p.read_text()
+                         or "plate-maps" in p.read_text())
+        # the tool that fits and reads the maps, and its registry line; no stage
+        self.assertEqual(readers, ["plate_map.py", "reach.py"])
 
     def test_publisher_IS_now_reachable_in_gather(self) -> None:
         """⚠️⚠️ RED ON SUCCESS, 2026-09-17, and REWRITTEN rather than deleted.
