@@ -114,41 +114,56 @@ def _mostly_inside(a: Sequence[float], b: Sequence[float]) -> bool:
 
 
 # ── the nevers: pure, over plain data, so each control is a real case's boxes and nothing else ─────────────────────────────────────────────
-def never_of(mark: Dict[str, Any], idx: Dict[str, Any]) -> Optional[str]:
-    """Why this unwritten mark gets NO word (a never), or None (it gets one). `mark`: `{fam, sub, cls, reason, box, key, spot}`; `idx`:
+#: the nevers, by name, in the order they are asked (a control removes ONE of them and shows its real case then gets a word)
+NEVERS = ("kind_not_marked", "reader_named_other_ink", "other_box_written", "claimant_written", "written_same_kind_on_its_ink",
+          "written_note_or_rest_on_its_ink", "inside_another_marks_ink")
+#: a test may switch one never off to prove its control can fail (never set in a run)
+_DISABLED: set = set()
+
+
+def nevers_of(mark: Dict[str, Any], idx: Dict[str, Any]) -> List[Tuple[str, str]]:
+    """Every never that holds for this unwritten mark, as (name, words). `mark`: `{fam, sub, cls, reason, box, key, spot}`; `idx`:
     `written_same` {fam: [(staff key (p,s,st), box)]}, `written_glyphs` {page: [box]} (every written head or rest), `other_ink` {page: [(label,
-    box)]} (a written dynamic's letters, a read word, a written fermata), `bar_status` {(p,s,st,c): "red"|"held"|...}. Box frame: page px
-    [x0, y0, x1, y1]."""
+    box)]} (a dynamic's letters, a read word, a written fermata). Box frame: page px [x0, y0, x1, y1]."""
     fam, reason, b, k = mark["fam"], str(mark.get("reason") or ""), mark.get("box"), mark.get("key")
+    out: List[Tuple[str, str]] = []
+
+    def add(name: str, words: str) -> None:
+        if name not in _DISABLED:
+            out.append((name, words))
     if fam not in KINDS_IN:
-        return "a kind this rule does not mark"
-    if fam == "articulation" and reason.startswith("not_an_articulation:"):
-        return "its reader named it other ink"
-    if fam == "rest" and reason.startswith("not_a_rest:"):
-        return "its reader named it other ink"
+        add("kind_not_marked", "a kind this rule does not mark")
+    if (fam == "articulation" and reason.startswith("not_an_articulation:")) or (fam == "rest" and reason.startswith("not_a_rest:")):
+        add("reader_named_other_ink", "its reader named it other ink")
     if reason == "mark_group_duplicate":
         # `_place_notes` refuses this box only where ANOTHER box of the same printed mark is written (the group's winner, or the kept head
         # it is "seen again" of): its claimant is written
-        return "a second box of one printed mark, its other box written"
+        add("other_box_written", "a second box of one printed mark, its other box written")
     if fam == "claimed_head":
         claimant = reason.split(":", 1)[1] if reason.startswith("claimed_by:") else ""
         if claimant != "rest":
-            return "its claimant (%s) is written" % (claimant or "?")
-    if not b or not k:
-        return None
-    for st in {tuple(k[:3]), tuple((mark.get("spot") or k)[:3])}:
-        if any(sk == st and _overlap(b, wb) for sk, wb in idx.get("written_same", {}).get(fam, ())):
-            return "a written mark of its kind holds its ink"
-    if fam in ("rest", "claimed_head"):
-        if any(_overlap(b, wb) for wb in idx.get("written_glyphs", {}).get(k[0], ())):
-            return "a written note or rest holds its ink"
-    if fam in ("articulation", "ornament", "rest"):
-        for label, ob in idx.get("other_ink", {}).get(k[0], ()):
-            if fam == "rest" and not label.startswith("word"):
-                continue        # a rest is printed beside a dynamic, often inside its detector box (p9 Flute 284): only a word's letters hold it
-            if _mostly_inside(b, ob):
-                return "part of a written %s's ink" % label
-    return None
+            add("claimant_written", "its claimant (%s) is written" % (claimant or "?"))
+    if b and k:
+        for st in {tuple(k[:3]), tuple((mark.get("spot") or k)[:3])}:
+            if any(sk == st and _overlap(b, wb) for sk, wb in idx.get("written_same", {}).get(fam, ())):
+                add("written_same_kind_on_its_ink", "a written mark of its kind holds its ink")
+                break
+        if fam in ("rest", "claimed_head") and any(_overlap(b, wb) for wb in idx.get("written_glyphs", {}).get(k[0], ())):
+            add("written_note_or_rest_on_its_ink", "a written note or rest holds its ink")
+        if fam in ("articulation", "ornament", "rest"):
+            for label, ob in idx.get("other_ink", {}).get(k[0], ()):
+                if fam == "rest" and not label.startswith("word"):
+                    continue        # a rest is printed beside a dynamic, often inside its detector box (p9 Flute 284): only a word's letters hold it
+                if _mostly_inside(b, ob):
+                    add("inside_another_marks_ink", "part of a written %s's ink" % label)
+                    break
+    return out
+
+
+def never_of(mark: Dict[str, Any], idx: Dict[str, Any]) -> Optional[str]:
+    """The first never that holds (its words), or None: the mark gets its red word."""
+    n = nevers_of(mark, idx)
+    return n[0][1] if n else None
 
 
 def spot_of(mark: Dict[str, Any], heads_by_system: Dict[Tuple[int, int], List[Tuple[Tuple[int, int, int, int], List[float]]]]
