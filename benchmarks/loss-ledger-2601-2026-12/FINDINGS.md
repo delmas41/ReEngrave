@@ -4297,3 +4297,265 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   the spot rule (nearest note under the mark) and the words themselves are OURS, not Sean's.
 - FOR THE LOSS LEDGER: the detector's "arpeggio" class boxes rests and stems (none of 24 an arpeggio); accidental and dot
   boxes with no written owner are mostly not signs or dots -- the same finding as Probe CI from the other side.
+
+## Probe CI, round 2 (2026-12-24 19:00-19:16; the same Opus agent, read-only, sixteen minutes; STAGED; sent back on Sean's "Don't give up on any of the current lanes too quickly"; the manager looked at its sheet `probe-CI/r2/missed_sf.png` (seven lost sf: in each the s is printed plainly left of the f, four of them inside or across staff lines); files `probe-CI/r2/`: `sshape.py`, `lcount.py`, `c_words.py`, `e_col.py`, `f_look.py`, `dyn_data.json`, `sshape_strict.json`, `lcount.json`, `false_f.png`, `bfail.png`, `f_look_0..2.png`): THE DYNAMICS NOW HAVE ONE RULE THAT HOLDS -- "A DYNAMIC IS SPELLED FROM THE LETTERS ITS OWN INK SHOWS" READS 18 | 5 OF THE LETTER-SET LOSSES AND CHANGES 0 RIGHT DYNAMICS ON EITHER PUBLISHER (round 1's two ink rules had failed). AND 24 OF THE 32 LITOLFF ACCIDENTAL LOSSES WITH NO SIGN BOX ARE A TIE NOT READ ACROSS THE BARLINE
+- CAUSE OF ROUND 1's FAILURE: it measured the AMOUNT of ink left of the f, or counted ink bodies; a barline, the dot of
+  "cresc.", stems and heads all supply ink. All 23 right lone f that it turned into sf were looked at: bar 19 x5 the "sc."
+  of cresc. and a barline; bar 44 x8 a barline crossing the f's waist; bars 276-279 x6 and Viola 240 a barline; Viola 168
+  a barline and a head; Flute 268 a slur end. PROCESS LESSON (the probe's): measure what makes a mark that mark -- its
+  letterform -- never its mass.
+- (a) THE s BY ITS SHAPE: staff lines lifted at their measured thickness; in the band from the f's x-height to its
+  baseline, left of its waist, an s is columns where the ink is crossed three times (top curve, spine, bottom curve).
+  Never a stroke that runs past the letter's height (barline, stem); never ink joined to a head or a stem; never a body
+  wider than 1.6 staff spaces (a curve running on past the f); never ink inside a word the word reader read. DRY RUN:
+  Litolff 12 of 16 lost sf read, right f-words changed 0 of 133, 74 of 80 right sf seen; Brahms 3 of 3 read, changed 0 of
+  60 (with the read-word never; without it Viola 63 "piu f" changes). The ten inside the Flute staff: 4 read (40, 43, 284,
+  287); 39 and 285 the s's thin curves lie on the staff lines and lifting the lines cuts them; 41 and 42 the f box is too
+  wide or swallows the s; 283 and 286 are a different first cause -- THE LETTERS WERE FILED IN THE NEIGHBOURING BAR'S CELL.
+- (b) LETTERS COUNTED BY LETTERFORM: lines lifted, every vertical run going past the word's height by more than half a
+  space removed, the word sheared upright; each f is one stroke rising from its ascender, each p one stroke down through
+  its descender. As a free recount it agrees with right dynamics on f 209 of 213 | 60 of 64 and p 80 of 81 | 24 of 29 and
+  would wrongly change five, so it is used only two ways: DUPLICATE -- boxes give three or more of one letter and the ink
+  shows exactly two strokes: the doubled letter (reads Litolff Flute, Oboe, Clarinet 94; Flute 296; Flute 221; Oboe 241;
+  Brahms Cello 59; the 10 right dynamics with three or more boxes of a letter: 0 changed); TWIN -- two boxes of a letter
+  written as one and the ink shows two strokes: keep both (reads Litolff Violin 228's f count, Brahms Viola 69; 0 changed
+  under the read-word never). Never reduced to ONE letter. Still lost: Violin 94 and Viola 94 (an f box from the staff
+  above shifts the word's height), Clarinet 102, Viola 222, Violin 216, Flute 233, Brahms Violin 21, Trumpet 98, the two
+  "Pp" -- these stay with the blue flag for a tripled letter.
+- (c) LETTERS INSIDE A WORD: the rule exists (`claims.letters_of_the_word` 2.303 at GATHER, `claims.letter_is_the_words`
+  2.331 at ADJUDICATE) and was run on every case. SEVEN OF THE EXTRAS HAVE ANOTHER FIRST CAUSE: at Flute, Oboe, Clarinet,
+  Bassoon 217 and Violin, Viola, Cello 218 the p written is the dynamic of the read word "sempre piu p", PLACED IN THE BAR
+  WHERE THE WORD STARTS; the p's own ink stands in the next bar, where his p is and ours is already right -- a placement
+  loss, 7 | 0. Violin 220 and Viola 220 (mp): the u of piu boxed as m, and 2.331 refuses because m is not u. A plain
+  "inside a read word's box" removal would break right dynamics (the real p of "piu p" at bars 219-220, Cello 254), so the
+  word test is used only as a veto on ADDITIONS in (a) and (b).
+- ONE LANE CARRIES (a) + (b) + the veto: they share one reader -- lines lifted, through-strokes removed, letters read by
+  form. Filed as ROADMAP 2.644, PROPOSED. The cuts were set on these pages and no third publisher was checked, so by
+  CLAUDE.md section 4 its readings are written BLUE until another publisher confirms.
+- Q1 (e) FUSED COLUMNS: the detector boxes ONE sign of a stacked column (the boxes are 2.5-4.1 staff spaces tall, like
+  single signs), so the column is measured on its ink: where the sign's longest upright is at least 1.3 times the page's
+  single-sign upright, or reads "more than two stems", and the sign has no owner, each chord note level with its ink and
+  owning no sign gets a sign of unknown kind, written blue. Makes visible Litolff 8 (Violin 170 A4, Bassoon 285 E3, Bassoon
+  261 B2 and B3, Clarinet 101 B4, Oboe 231 A4, Bassoon 263 B3, Violin 268 B4) | Brahms 1 (Bassoon 64 C3); ONE RIGHT NOTE
+  TURNED BLUE (Litolff Bassoon 285 C3, pitch unchanged). Not reached: Clarinets 18, Bassoon 221, Clarinet 302, Bassoon 157,
+  Oboes 21 (uprights 1.12-1.15, under the cut). With round 1's open-middle reading: 10 | 1. Not a lane alone; a second ink
+  reading for 2.638.
+- Q1 (f) THE 32 | 4 ACCIDENTAL LOSSES WITH NO SIGN BOX NEAR (a ten-minute look, the probe's eye): PRINTED AND NEVER BOXED
+  6 | 3 (Litolff Viola 84 natural, Viola 54 flat, Clarinet 149, 275, 229 sharps, Viola 212 flat; Brahms Violin 9 and Cello
+  9 naturals, Viola 59 flat); NO SIGN PRINTED, THE SIGN STANDS ON THE TIED-FROM NOTE IN THE BAR BEFORE 24 | 0 (Oboe 90,
+  91, 92; Bassoon 85; Bassoons 50, 51, 53, 54, 55; Oboe 169; Bassoon 169; Clarinet 276; Flute 299; Oboe 297, 298 x2, 299
+  x2; Clarinet 297, 298, 299; Oboe 232; Violin 232 x2) -- the convention is a page fact (Sean 10-30: "A tie carries an
+  accidental even across a bar line"), so these are THE TIE not read or not bound; odd and not traced: at Bassoons 50-55 we
+  ADD a sharp where he has none; FROM THE KEY 2 | 0 (Bassoon 111, 112 after a bass clef change in mid-bar); not looked at:
+  Brahms Bassoon 62. Passed to Probe CJ (running) and Probe CF round 2.
+- NOT VERIFIED: nothing run in the pipeline; the cuts tuned on these pages; whether the 9 printed signs got no detector box
+  or were boxed and filtered; the tie / key / printed split is the probe's eye on crops; placing a word's dynamic in its
+  own letter's bar was not dry-run beyond the 7 cases.
+- ROUND 3 dispatched: the letter rule on the Novello page; the placement loss both ways; the letters filed in the
+  neighbouring bar's cell.
+
+## Probe CG, round 2 (2026-12-24 19:00-19:19; the same Opus agent, read-only, eighteen minutes; STAGED; sent back on Sean's "Don't give up on any of the current lanes too quickly"; NOT looked at by the manager; files `probe-CG/r2/`: `slits.py`, `sort2.py`, `dry.py`, `dry2.py`, `placecheck.py`, `feat.json`, `slits.json`, `dry.json`, `dry2.json`, `crops/ts.png`, `t1.png`, `join.png`, `nov.png`): STILL NOT A LANE. THE SORT IS MUCH BETTER (wrong on 3% of decided Litolff hollow pairs, from about 12%), BUT NEITHER THE JOIN NOR THE SPLIT HOLDS, AND BOTH FAIL ON THE SAME TWO MEASUREMENTS THE ONE-HEAD-OR-SEVERAL READER (2.631) STOPPED AT
+- THE TWO WALLS, both Litolff, mainly over ledger lines: (1) A TOUCHING HOLLOW THIRD LOOKS LIKE ONE HEAD -- the heads touch
+  and the ink between the two slits is about as thin as a staff line, so the mend "a line cuts one slit" also merges a
+  third; five other measures tried and none tells them apart (the gap, combined height, width at the cut, slit area,
+  whether the pieces line up along one slant). (2) COUNTING LEDGER LINES PLACES A FAR HEAD BADLY -- Litolff ledger lines are
+  only about 1.1 head wide and one can be hidden under a chord's other head.
+- PROCESS LESSON (the probe's): the labels had to be cleaned first -- a pair called "two" because another box nearby wrote
+  a different pitch was a twin box on one head of a chord; such pairs are now "unsure" and left out.
+- THE SORT: hollow heads by their slits (each box takes the slit it holds most of; two slit pieces mended into one only
+  where the ink between is no thicker than 1.5 lines, they are offset across by no more than 0.7 of a staff space, and
+  the mended slit stays within 1.25 spaces tall). Litolff hollow against his page: one head (275) -- says one 221, two 7,
+  abstains 47; two heads (96) -- says one 1, two 58, abstains 37; unison (5) -- 1, 1, 3. Black heads by the body with lines
+  and stems taken out: no two-head pair called one on Litolff; 16 one-head pairs called two (partly label noise); Brahms 6
+  called one, 85 two, none wrong. Novello, the probe's look at all 51 pairs: none judged wrong; 15 of 24 hollow abstain.
+- THE JOIN (pairs 2.290 left apart): acts on 4 Litolff pairs -- three right (p2 keeps D3 and drops an extra Eb3; p5 keeps A3
+  and drops a wrong F3; Horn 234 keeps F5 and drops a wrong E5) and ONE WRONG (p8 drops a right D5: a stacked third the
+  sort calls one slit). Reads 0 of the 3 named extras (Oboe 298 two slits; Violin 220 one box holds no slit; Flute 241 one
+  black body but the ledger count abstains). Brahms: nothing acts.
+- THE SPLIT (pairs 2.290 joined that wrote one note): reads 1 of the 6 (Horn 234, in the staff: F5 and D5 both right). The
+  other five are on ledger lines: Flute 288 and Viola 293 the sort says one slit; Flutes 45, 54 and Flute 250 it splits
+  into two heads and the ledger count places them wrong. On pairs right today: 1 right note moved, 2 invented, 5 doubled
+  (Litolff), 1 doubled (Brahms).
+- THE PLACE READER ALONE, on single heads with one right written note: inside the staff (lines measured at the head's x)
+  165 of 176 right; beyond the staff (ledger lines counted) 62 of 104 exact, about 8 off by one or two, about 34 disagree
+  on which staff the head is counted from.
+- NOT RUN: the 2.637 accessor idea (the lane's facts files are gone; needs a re-adjudicated record from its arm).
+- NOT VERIFIED: labels from scorer verdicts matched by cell and a place window; Brahms hollow counts tiny; Novello the
+  probe's look only; the mend limits chosen on Litolff.
+- ROUND 3 dispatched, narrower: NO READING, ONLY A BLUE MARK -- where the sort says "two heads" on a group that wrote one
+  note, or "one head" on two boxes that wrote two notes, the written notes turn blue with the other reading as candidate;
+  counted both ways. If that does not hold either, the trace closes with the one-head-or-several reader on the ledger.
+
+## Probe CF, round 2: four dry runs, each both ways (2026-12-24 19:00-19:18; the same Opus agent, read-only, eighteen minutes; STAGED; sent back on Sean's "Don't give up on any of the current lanes too quickly"; NOT looked at by the manager; files `probe-CF/r2/`: `lev.*.json`, `both1.py`, `both2.py`, `sib3.py`, `sib3.v3.json`, `beam.py`, `beam_fire.json`, `follow.py`, `run3.json`, `ends2.py`, `ends2_bad.json`, `truth_sheet.png`): TWO SMALL RULES HOLD (the chord's other tie marks 6 misread heads; a straight thick stroke is a beam, 2), TWO DO NOT (the tie at the barline: the ink follower reads 4 of 8 but finds only half the real ties; the end by nearest ink changes 27 | 5 right ends). AND A PRINTED CAUSE FOR THE TIES LOST AT THE BARLINE: IN A CHORD ON LEDGER LINES LITOLFF PRINTS THE LOWER TIE ON THE STAFF'S OUTER LINE
+- CAUSE: Litolff does not print a tie with its two ends level -- it starts under the left head and ends at the side of
+  the right head, and the tracer often joins a tie's end to the next curve at a barline -- so on Litolff the curve's own
+  height cannot say "these two heads stand at one place"; on Brahms it nearly always can (1 right tie of 150 fails). The
+  ties lost at the barline have a printed cause of their own: in a chord on ledger lines the lower tie is printed beyond
+  the ledger lines, LYING ON THE STAFF'S OUTER LINE, about 2.3 staff spaces from its head (Flute 251; the same position at
+  Flute 94 and Flute 294). The tracer sees that ink as part of a staff line and the binder sees an end far from any head.
+- PROCESS LESSON (the probe's): a witness that works on one publisher is not a witness on the other until measured there
+  (rule 7's "a rate from another population", applied to ink). And the curve tells little the heads' own ink does not
+  already say: the second source that worked is the chord's OTHER tie, not the curve.
+- (1) N1 BY THE CURVE'S HEIGHT -- FAILS. Three ways of reading the height at each end, lines measured locally; the best
+  (a parabola through the points between the two heads): right ties called "different places" Litolff 100 of 369, Brahms
+  1 of 150; right two-note slurs over a second called "same place" 13 of 19 | 2 of 3. It can never say WHICH head is
+  misread. (2.637's `curve_agrees` uses staff-wide lines and judges only tie against slur; it met the same wall.)
+- (1) N1 BY THE CHORD'S OTHER TIE -- HOLDS, SMALL. The rule (ours): when two chords are joined by a curve between notes at
+  one place, and another curve between them joins notes we wrote on two different lines or spaces, one of those two notes
+  is misread: both turn blue, each offered the other's place. Never where either chord already holds a note at the other's
+  place; never on a single curve. DRY RUN over every traced curve on the 9 pages: fires 6 times, all on misread heads by
+  his page (Flutes 49-50, 50-51, 52-53, 53-54; Violin 156-157; Clarinet 158-159) = 4 of the 12 N1 tie rows plus 3 misread
+  heads that are not tie rows; changes 0 right arcs (0 of 22 right chord-to-chord slurs stand beside such a curve);
+  invents 0; corrects nothing (both go blue). Brahms: nothing to read.
+- (2) A BEAM BOXED AS AN ARC -- HOLDS, SMALL. The rule (ours): an old-path arc box whose own ink is a straight, thick
+  stroke is a beam, never a tie or slur (bow under 0.15 of a staff space, at least 0.45 thick, straight within 0.25).
+  Fires on 2 of the 1,276 old-path (`system_arc`) boxes on the 9 pages -- Violin 148 and 160, both beams in print; right
+  arcs removed 0; the nearest real arc bows 0.23, the beams 0.06 or less. ROUND 1 CORRECTED: Litolff Cello 283 is not a
+  beam -- no arc is printed there, no old-path box lies in the cell, and a tie C3 to C3 runs across a rest; what wrote it
+  is NOT TRACED. The old-path plain arcs against his arcs: Litolff 27 right, 2 wrong; Brahms 22 right, 2 wrong.
+- (3) THE TIE NOT TRACED AT THE BARLINE -- NOT A LANE YET. Why the tracer stops could not be named: the record files only
+  page counts of rejections, not the reason per curve, and the erased-line image is not saved. The probe's own ink
+  follower (between the two heads, staff lines and barline lifted by their own thickness, never across blank paper, a head
+  on ledger lines may end at the staff's outer line, a bow of at least half a space, never a sign before the second note)
+  reads 4 of the 8 (Horn 101, Flute 294, Flute 251, Bassoon 251), misses 4 (Flute 94 mostly inside the line; Violin 231 A4
+  bows only 0.26; Horns 62 runs through "sf>p"; Viola 231 nothing found); invents 0 on 249 | 58 same-place pairs with no
+  tie on his page; but finds only 202 of 384 | 56 of 82 of the right ties across a barline.
+- (4) AN ARC'S END BY NEAREST INK -- DOES NOT HOLD: on right arcs it keeps 802 | 425 ends and CHANGES 27 | 5 tie ends, all
+  one situation -- the end lies between two heads of one chord and its ink is nearer the neighbour (why 2.637 picks the
+  chord member level with the end). Useful: the curve's TIP, not its core end, settled Violin 150 and Clarinet 10 -- one
+  measured trial inside 2.637's end-by-ink rule. Litolff Violin 231 A3 is a head boxed on both staves (2.641's question);
+  Brahms Bassoon 14 is a tie to the line's end never traced.
+- WHERE THEY GO: (1) and (2) are small additions to lane 2.637 after it lands (sizes 4 rows + 3 heads, and 2); (3) back to
+  the ledger under "a lower tie on ledger lines is printed on the staff's outer line", to be put together with Probe CI's
+  24 accidental losses that are a tie not read across the barline (Probe CJ is tracing those); (4) not a lane.
+- A SHEET FOR SEAN, NOT SENT (`probe-CF/r2/truth_sheet.png`, 8 tiles; an orange box marks the curve asked about): Brahms
+  Viola and Violin 18 (is the small arc a slur of its own beside the long one), Bassoon 18-21 (which note the slur ends
+  on), Oboe 73 and Contrabass 72 (which note it starts on), Litolff Bassoon 260, Flute 168 (three notes, two ties: is the
+  middle note tied too), Bassoon 88-89 (is the upper note in bar 89 on the ledger line or above it, and is the arc a tie).
+  Tiles A and B show parts of the neighbouring staves and must be re-cropped before he sees it.
+- NOT VERIFIED: the tracer's stopping test per case; what wrote the Cello 283 tie; the follower's cuts set on these same
+  pages; "same curve" judged by apex height; (4) uses the head's box area as its ink; no third publisher; the carried
+  Litolff truth.
+
+## Probe CG, round 3 -- CLOSED after three rounds (2026-12-24, back 19:19 by the machine clock; the same Opus agent, read-only; STAGED; NOT looked at by the manager; files `probe-CG/r3/`: `blue.py`, `tight.py`, `instaff.py`, reading `r2/dry2.json`): THE BLUE-ONLY RULE DOES NOT HOLD AS ONE RULE. HALF A (a joined group the sort calls two heads) MARKS 6 WRONG NOTES AND TURNS 21 RIGHT ONES BLUE, ABOUT 17 WITHOUT CAUSE; HALF B (two notes written on what the sort calls one head) MARKS 8 WRONG OR EXTRA LITOLFF NOTES AND TURNS 2 RIGHT ONES BLUE -- IT PASSES, SMALL. THE SAME WALL STOOD IN ALL THREE ROUNDS, SO THE TRACE CLOSES ONTO THE LEDGER WITH THE ONE-HEAD-OR-SEVERAL READER
+- WHY HALF A FAILS (new, and a cause of its own): most of the right notes it would turn blue sit under a 2.290 group whose
+  two boxes really do span two printed heads -- but the second head is already written right by a THIRD box outside the
+  group. THE GROUPING PULLED A NEIGHBOUR'S BOX IN, and EXPORT still writes the neighbour from its own box. So "two heads
+  under one written note" is true of the ink and says nothing about whether a note is missing. The true cases have exactly
+  the same shape (Flutes 45: the neighbour Eb6 is written right by another box, yet the group's D6 should be C6); telling
+  them apart means placing the heads -- round 2's wall. One tightening tried (no blue where another box nearby wrote a
+  different pitch on the ink): it removes all 4 named wrong notes and keeps 13 right ones blue -- worse.
+- HALF A, counted: of the 6 merged pairs 4 turn blue (Flutes 45, 54; Flute 250; Horn 234; not Flute 288, Viola 293 -- the
+  sort says one head); 2 other wrong notes marked; right notes turned blue Litolff 19 (2.7 a page), Brahms 2; about 4 of
+  the 19 earned (the second head is unread on his page: f0259 p2 F3 / Ab3, p9 D3 / F3, p9 F4 / Ab4).
+- HALF B, counted (never a unison, never a stem each way): marks 8 wrong or extra Litolff notes (Flutes 45 D6, Horn 234 E5,
+  Oboe 298 F5 and Ab5, Flute 241's extra G6, f0259 p2 an extra Eb3, p5 F6, p5 F3); right notes turned blue 8, of which six
+  are the right partner of a wrong note on the same head (intended: each is the other's candidate) and the real cost is
+  ONE true stacked third (f078 p8: D5 + F5) the sort reads as one slit. Brahms: never acts. PROOF-OF-REACH LINES, for the
+  ledger: (1) one printed head with two different notes written on it -- Litolff 8 wrong or extra, 1 right pair; Brahms 0,
+  0; (2) "one printed head with two notes written on it: both are guesses, each the other's other reading; never where
+  there are two slits or a body two heads tall, never a unison, never a head with a stem up and a stem down"; (3) marks 8
+  wrong notes, turns 2 right notes blue, reads nothing, invents nothing. Under 1.2 notes a page, Litolff only: a small item
+  ready to go, not a lane of its own.
+- INSIDE THE STAFF, where heads can be placed at their own x: only Horn 234 of the nine named cases lies there; a real fix
+  on the sort's 16 in-staff calls reads 3, breaks 2 right notes, doubles 3, invents 2 -- no fix there either.
+- CLOSED WITH TWO CAUSES NAMED FOR THE LEDGER: (i) 2.290's grouping pulls a neighbour's box into a group; (ii) two hollow
+  Litolff heads a third apart touch and read as one slit. Both belong with the parked one-head-or-several reader (2.631).
+- NOT VERIFIED: "earned" against "cost" judged from the carried truth by cell and place window, not from crops; Brahms has
+  very few cases; no Novello truth.
+
+## Probe CJ: the accidental-only losses, each traced to its first cause (2026-12-24, dispatched 19:00 on Sean's "Trace it", back about 19:22 by the machine clock; Opus, read-only; STAGED; saved files only, no re-adjudication; crops looked at by the probe only, NOT by the manager; files `probe-CJ/` in the manager's scratchpad: `trace.txt`, `cases.json`, `tie_rows.json`, `conflict_rows.json`, `kind_rows.json`, `blue_dry.py`, `g1_dry.py`, `crops/`): FOUR CAUSES -- A TIE WE SAW BUT THE BINDER REFUSED OR NEVER TRACED (Litolff 13 notes), A SIGN BOXED AND READ AS THE WRONG KIND (16 | 1), A SIGN PRINTED AND NEVER READ AS A SIGN (7 | 2), AND SMALLER GROUPS. THE LARGEST BUILDABLE PIECE IS A PAGE FACT THE BINDER DOES NOT APPLY: TWO FAR HEADS THEIR OWN LEDGER LINES PUT AT ONE PLACE ARE REFUSED A TIE BECAUSE THEIR BOXES DIFFER
+- PROCESS LESSON (the probe's): one tie decides the alteration of every note tied after it, so one lost arc or misread sign
+  costs a whole tied run. Count a run as one first cause, and check whether the tie was JOINED before calling a loss a tie
+  loss: of the 24 that Probe CI's quick look put under "tie", 11 have their tie joined.
+- HOW A BAR'S ACCIDENTALS ARE CARRIED TODAY (STAGED): the key by EVALUATE `consequences.respell_accidental` on every decided
+  pitch with no sign verdict (after an unread clef it skips the key if any key-sign box stands earlier on that staff in
+  cell 1 or later: `_key_printed_unread_before`); a printed sign by EVALUATE `apply_printed_accidental` on its own head and
+  on later heads in the same cell at the same letter and octave, stopping at a nearer printed sign; across a tie by EXPORT
+  (`export.py` about line 5353, `OMR_TIE_CARRIES_ACCIDENTAL` 2.252 and `..._WITHIN_BAR` 2.611, both ON) only for a decided
+  tie pair, both ends written, same letter and octave, no printed sign on the tied-to note; a chain carries only as far as
+  its first lost link. A refused or untraced arc carries nothing AND NOTHING IS MARKED AT THAT NOTE.
+- THE 24 "NO SIGN PRINTED, TIED FROM THE BAR BEFORE" (all Litolff) BY FIRST CAUSE: (a) THE BINDER REFUSES AN ARC WHOSE TWO
+  FAR HEADS READ THE SAME LINE OR SPACE FROM THEIR OWN LEDGER LINES, because their boxes or local positions differ by
+  0.39-0.86 of a staff space (`step_conflict`) -- 6 notes: Oboe 90 (+ 91, 92 hang), Oboe 298 A (+ 299 A), Flute 299;
+  (b) an arc end lands on unread ink (`end_unbound` / `unread_ink_at_end`) -- 3: Oboe 297 F (+ 298 F, 299 F); (c) the tie
+  never traced -- 2: Bassoon 169 (the second tie of a two-note chord), Violin 232 A4 (Probe CF's A1); (d) the tie's end
+  given to the neighbouring staff's head -- 1: Violin 232 A3; (e) the tied-from note never written -- 1: Oboe 169;
+  (f) the tie joined, the sign upstream lost -- 5: Clarinet 276 (sharp at 275 never boxed), Clarinet 297, 298, 299 (sharp
+  at 296 cut by a curve), Oboe 232 (lower stacked natural at 231); (g) the tie joined, the sign READ AS THE WRONG KIND --
+  5: Bassoons 50, 51, 53, 54, 55 (the naturals at 49 and 52 read as sharps and the ties carry the sharp: why we ADD a sharp
+  there); (h) a truth-fault candidate -- 1: Bassoon 85.
+- SIGN PRINTED, NEVER READ AS A SIGN, 7 | 2: Litolff Viola 84 natural, Viola 54 and 212 flats, Clarinet 149 and 275 sharps,
+  Clarinet 229 (a sharp boxed as a treble clef); Brahms Violin 9 (a natural touching the f), Viola 59 (a flat touching its
+  head). A LIKENESS: at Viola 84, 54, 212 and Clarinet 275 GATHER filed the sign's ink just left of the head as
+  `unboxed_rest_shape` (2.3-3.2 staff spaces tall) -- the ink IS seen, and the page-wide sign reader (2.285 / 2.599) did not
+  claim it. Why: not traced.
+- SIGN READ AS THE WRONG KIND, 16 notes from 11 signs | 1: filled naturals read as flats by the ink reader (Violin 101,
+  Oboe 170, Oboe 300, Clarinet 155); naturals with no crossbar found read as sharps (Bassoons 49, 52 and the five tied
+  notes); twin boxes where the wrong class won (Bassoon 170, Oboe 283, Clarinet 221, Bassoons 81 read as a double flat);
+  Clarinet 283 a sharp boxed as a flat; Brahms Cello 9 (only an "arpeggio" box drawn; the page ink reader then read a flat).
+- SMALLER: the key withheld after an unread clef 2 | 0 (Bassoon 111, 112: stray key-flat boxes below the bassoon staff make
+  `_key_printed_unread_before` true); a stacked column before a chord 3 | 1; a sign given to the wrong chord note 1 | 0; a
+  sign invented from ink that is no sign 2 | 1 (an eighth rest boxed as a sharp, a barline scrap, a scrap at a flat's
+  foot); not an accidental loss 0 | 1 (Brahms Bassoon 12, scorer pairing).
+- TRUTH QUESTION: Litolff Bassoon 84 and 85 -- the carried truth says A-flat3; the column shows two naturals, the ink reader
+  reads the A3 sign as a natural, and Oboe 88 and Viola 84 have A natural in the same passage. Ours is probably right.
+- WHAT THE NEW LANES DO: lane 2.637 (ON arm on7) changes none of the 24; lane 2.638 reaches 0 of 56.
+- TIES BOTH WAYS (main's written file): barline ties joined against not joined Litolff 412 | 61, Brahms 86 | 4; notes whose
+  alteration only a tie gives: right 47 | 37, lost 23 | 0.
+- RULE A (a page fact already: "far-head position is ledger lines only"; the binder compares box centres even when both
+  ends are ledger-read): two far heads joined by an arc across the barline, each placed by its own ledger lines on the same
+  line or space, are one place; the ledger lines decide, never the boxes' heights. Never inside one bar (the one within-bar
+  case, Litolff p1 Violin I 43, is a head really read a line or space off). Of the 9 such refused runs on the Litolff truth
+  pages it reads 8, all his ties; changes 0 right (it only touches refused runs); invents 0; makes right the 6 notes of
+  cause (a) and gains 2 more ties. MISSING FOR THE GATE: the count of RIGHT ties in the same ink situation -- the saved
+  files keep the place sources only for refused runs; one re-adjudication with the binder's evidence kept for written ties
+  gives it. The "across the barline" limit is ours, fitted on one plate: blue until Brahms shows a case.
+- RULE B: an unjoined first note after an altered note of the same letter and octave is marked blue -- catches 9 lost,
+  flags 2 right; marks only.
+- KIND RULES: R1 a flat's bowl is a small loop, never more than about 1.5 staff spaces tall -- a taller "bowl" is a filled
+  natural; R2 two uprights with no crossbar, the right one not higher at either end, are a natural, never a sharp. Together
+  5 signs wrong -> right on Litolff, 1 on Brahms, about 11 | 2 notes with what hangs on them; 0 right changed; BOTH CUTS HAVE
+  THIN MARGINS (Brahms 1.55 against 1.50; two right sharps within 0.06 of R2's line), so they may only write blue.
+- NOT VERIFIED: the carried Litolff truth; the notes hanging on a fixed sign inferred from the carry rules, not re-run; the
+  ink features from lane 2.638's unset arm; the four `unboxed_rest_shape` spots not traced; crops looked at by the probe
+  only. ROUND 2 dispatched: the right-side count for Rule A, why the sign reader passed the seen ink, a wider-margin kind
+  test.
+
+## Probe CI, round 3: the third publisher, the placement loss, letters at a barline (2026-12-24, back 19:23 by the machine clock; the same Opus agent, read-only; STAGED; Novello pp 4, 5, 8 rendered at 600 dpi and every dynamic looked at by the probe on crops, also Litolff p0 and Brahms p0; NOT looked at by the manager; files `probe-CI/r3/`: `run13.py`, `run13.json`, `place2.py`, `place2.json`, `straddle.py`, `straddle.json`, `dyn13_0..2.png`, `flute283.png`): THE 2.644 RULE MOSTLY HOLDS ON ANOTHER PUBLISHER BUT NEEDS FOUR CORRECTIONS BEFORE IT IS BUILT; THE PLACEMENT LOSS HAS AN EXACT CAUSE AND A CLEAN DRY RUN (7 read, 0 moved wrongly); NO LOSS COMES FROM A DYNAMIC STANDING AT A BARLINE
+- CAUSE (2.644 on another page): two of the rule's references were still taken from BOXES. On Novello the detector boxes
+  p as f, so "an f rises to its ascender", measured against the f box's own height, accepts a p's stroke; on Brahms p0 the
+  letters of a following word ("f legato", "f espr.") are counted as f or p strokes. LESSON: every height the rule compares
+  against comes from the page's own clear letters. A SECOND LESSON, correcting round 2: Flute 283 and 286 were NOT filed in
+  the neighbouring bar -- their sf was never boxed (inside the Flute staff); a trace that pairs letters to a bar by cell
+  offset can borrow a neighbour's letters: crop the bar before naming the cause.
+- NOVELLO, 63 dynamics, the rule unchanged: fires on 5 -- right 3 (a printed ff written f now reads ff: p8 staves 14, 15,
+  16); neither right either way 1 (p4: "p" then "pp" printed, written ppp, the rule says pp); WRONG UNDER THE RULE'S
+  WORDING 1 (p5: a printed pp whose boxes say "fffpp" and whose ink count says 2 f: the duplicate rule as written would
+  assert ff). The f count reads 1-2 f on 12 Novello p or pp cells (the p boxed as f). The s by shape changes nothing wrongly
+  and MISSES Novello's two printed s (0.064 and 0.097 against the 0.1 cut): THE CUT MUST MOVE to 0.06, which on the truth
+  pages still changes 0 on Litolff and adds one wrong change on Brahms (Bassoon 70 mf) unless the "no m box in the word"
+  never applies to both arms. Line thickness and spacing read from the page held unchanged.
+- LITOLFF p0 (11 dynamics): all read as printed, no rule fires. BRAHMS p0 (14): lone f right on all 7; wrong counts where a
+  read word follows (the l of legato counted as an f x2; espr. and pesante lines x3); no false s; no rule fires.
+- WHAT 2.644 NEEDS BEFORE IT IS BUILT: (1) the ascender height from the page's own clear f, never from the f box; (2) the
+  read-word never applied to the counting itself -- the word's ink cut out first; (3) the strict s at 0.06 with the m never
+  on both arms; (4) the duplicate rule acts only where the written spelling already holds that letter.
+- THE PLACEMENT LOSS (its own small EXPORT change, not 2.644): EXPORT `_place_markings` (`export.py` about line 7561)
+  writes a word and its dynamic as one marking at the WORD's start (the `direction_word` cell, the left edge of the word's
+  box). `_dynamics_written_at_their_notes` (2.550) drops only `dyns[1:]` -- a SECOND dynamic, as in "p cresc. f" -- and in
+  "sempre piu p" the p is the first and only one, standing two cells on; so the p is written twice, in the word's bar and
+  in its own. RULE (ours): a dynamic printed at the end of a word stands in the bar where its own letter is printed; the
+  word stays where it begins; never moved when its letter is not found in exactly one bar; never the same dynamic written
+  twice. DRY RUN on all 8 read words carrying a dynamic on the 9 truth pages: moves 7 (Flute, Oboe, Clarinet, Bassoon 217;
+  Violin, Viola, Cello 218 -- the extra goes, his p at 219 / 220 is already written), 1 stays (Violin I 63), moved wrongly
+  0, invented 0. PROOF OF REACH: lost 7 | 0, right 1 | 0; reads 7, changes 0, invents 0.
+- LETTERS AT A BARLINE: a letter is filed in the cell whose crop the detector ran on (`gather.py` about 5590-5640), then
+  joined and moved to its note's bar by ADJUDICATE `dynamic_anchor` and EXPORT `_relocate_dynamics_to_their_notes` (2.550).
+  345 letter runs lie within one letter's width of a barline; 300 match a dynamic of his; 5 are filed on the other side of
+  the line from his bar and ALL FIVE score right today; the about 30 wrong ones near barlines are wrong for an s, a letter
+  count or no box, never for their side of the line. Sean's ruling already covers it (2026-10-09: "If it is on a note, it
+  starts on the note. If it's between notes, it impacts the next one coming up."). Not a lane; no sheet made.
+- NOT VERIFIED: what the pipeline writes on Litolff p0 and Brahms p0 (gather-only records); why the five opposite-side
+  dynamics score right (Trumpet and Timpani 248 show written ff against his f); the 0.06 cut re-scored from saved values,
+  not re-run.
