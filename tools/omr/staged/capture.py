@@ -1751,7 +1751,8 @@ def observe_sites(source: Optional[str] = None) -> Dict[str, Any]:
         row = by_q.setdefault(s["quantity"], {
             "sites": [], "scored": False, "readers": [], "detail": set()})
         row["sites"].append({"where": s["where"], "line": s["line"],
-                             "reader": s["reader"], "scored": s["scored"]})
+                             "reader": s["reader"], "scored": s["scored"],
+                             "detail": list(s["detail"])})
         row["scored"] = row["scored"] or s["scored"]
         if s["reader"] and s["reader"] not in row["readers"]:
             row["readers"].append(s["reader"])
@@ -2159,6 +2160,65 @@ def _location_grade(detail: Sequence[str]) -> List[str]:
 #: positive control that the test can tell the two apart.
 UNIVERSAL_DETECTOR_ROWS = ("GLYPH_BOX", "GLYPH_CONF")
 
+#: The one GATHER function that files the universal rows for EVERY detection
+#: -- the function `test_the_universal_detector_rows_have_no_class_guard`
+#: re-reads. ⚠️ ROADMAP 2.654 r2: ELEVEN other functions file `Q.GLYPH_BOX`
+#: too (the arc strip, the head rescues, the wedge rescue, ...), each for ONE
+#: kind of mark, and the walker cannot say which; a family is credited a
+#: universal row's frames from THIS site only.
+UNIVERSAL_DETECTOR_SITE = "gather_detections"
+
+
+def _own_mark_quantities(family: str, info: Dict[str, Any]) -> Set[str]:
+    """The quantities that are THIS family's own mark, by declaration.
+
+    ROADMAP 2.654 r2: the ink population the family's decision DECIDES OVER
+    (`subjects_from`), the family's own quantity where it is a gather
+    quantity (`rest`), and every scoreless position fact `UNSCORED` declares
+    for the family. What else the decision reads -- a ruler, a neighbour's
+    candidates, a hairpin's row for an arc -- is evidence ABOUT the mark, not
+    a measurement OF it."""
+    from . import adjudicate as A
+    own: Set[str] = set()
+    dec = A.REGISTRY.get(str(info.get("quantity")))
+    if dec is not None and dec.subjects_from:
+        own.add(str(dec.subjects_from).upper())
+    if info.get("via") == "gather_only":
+        own.add(str(info["quantity"]).upper())
+    own |= {q for q in UNSCORED if family in _families_of(q)}
+    return own
+
+
+def _own_location_frames(family: str, reads: Sequence[str],
+                         by_q: Dict[str, Any], own: Set[str],
+                         detector: bool) -> List[str]:
+    """The frames this family's OWN ink is located in.
+
+    ⚠️⚠️ ROADMAP 2.654 r2: LOCATION IS NOT POSITION, AND SOMEBODY ELSE'S
+    LOCATION IS NEITHER. This used to union the detail keys of every row the
+    family's decision reads, over every site that files it: from f6a76623b
+    (2.273) the arc strip's `width_spaces` on `Q.GLYPH_BOX` made every
+    detector family `staff_relative`; `slur` and `tie` took a hairpin's
+    `band_offset_spaces` (`Q.WEDGE_BOX`, read by `arc_kind`), `time` a
+    contested rest's `position_in_candidate` (`Q.GLYPH_BAND_DISTANCE`). Now a
+    row counts only where it is the family's own mark
+    (`_own_mark_quantities`), and a universal detector row only from
+    `UNIVERSAL_DETECTOR_SITE`. A ruler (`UNIT`) never counts."""
+    out: Set[str] = set()
+    for q in reads:
+        if UNSCORED.get(q, (None,))[0] == UNIT:
+            continue
+        if q in own:
+            sites = by_q[q]["sites"]
+        elif detector and q in UNIVERSAL_DETECTOR_ROWS:
+            sites = [x for x in by_q[q]["sites"]
+                     if x["where"] == UNIVERSAL_DETECTOR_SITE]
+        else:
+            continue
+        for x in sites:
+            out.update(_location_grade(x.get("detail", ())))
+    return sorted(out)
+
 
 def _family_quantities() -> Dict[str, Dict[str, Any]]:
     """Family -> the quantities its deciding rule is DRIVEN BY and READS.
@@ -2313,10 +2373,13 @@ def families() -> Dict[str, Any]:
             # row's `half_step` -- the size of the grid, not a place on it --
             # read as `staff_relative`. `UNSCORED` already says what kind of
             # fact it is; this reads it.
+            #
+            # ⚠️ AND ONLY THE FAMILY'S OWN INK (ROADMAP 2.654 r2): see
+            # `_own_location_frames`.
             "location_frames": sorted(
-                {g for q in reads
-                 if UNSCORED.get(q, (None,))[0] != UNIT
-                 for g in _location_grade(by_q[q]["detail"])}
+                set(_own_location_frames(
+                    family, reads, by_q, _own_mark_quantities(family, info),
+                    bool(prefixes)))
                 | ({COMPOSES} if position else set())),
         })
     return {"rows": rows, "observe": obs, "rasters": ras}

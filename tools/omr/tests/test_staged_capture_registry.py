@@ -6,8 +6,9 @@ ran them: seven went red on main unseen (the first on 2026-10-13), each found by
 accident. These read the walkers and `capture.report()` in-process -- no
 library, no weights, no PDF, no subprocess -- and cost seconds, so they run in
 the fast tier at every landing. What stays in `test_staged_capture.py` runs the
-CLI and the sibling checks in a subprocess, and the one test left failing on a
-real fault of the grader (`test_a_family_with_only_page_and_cell_frames_does_not_compose`).
+CLI and the sibling checks in a subprocess. ROADMAP 2.654 r2 repaired the
+grader fault round 1 left failing and moved its test here
+(`test_a_family_with_only_page_and_cell_frames_does_not_compose`).
 
 The kinds of test and the two modelling bugs they pin are described at the top
 of `test_staged_capture.py`.
@@ -524,6 +525,28 @@ class TestLocationIsNotPosition(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.rows = {r["family"]: r for r in capture.report()["rows"]}
 
+    def test_a_family_with_only_page_and_cell_frames_does_not_compose(self):
+        """ROADMAP 2.654 r2: moved here from `test_staged_capture.py` (the
+        slow tier, where it sat red unseen) once the grader was repaired.
+
+        `rest`, `time` and `slur` have no staff-relative location of their OWN
+        ink. Round 1 (ROADMAP 2.654) left this red on a real fault of the grader:
+        `families()` graded `location_frames` from every row the family's
+        decision reads, unioned over every site that files it. Three causes, by
+        first commit: `slur` from 0e9311136 (2.166: `arc_kind` reads `Q.WEDGE_BOX`,
+        a hairpin's row, with its `band_offset_spaces`); `rest` and `time` from
+        f6a76623b (2.273: `gather_arc_strip` files `width_spaces` on
+        `Q.GLYPH_BOX`, a universal detector row, so EVERY detector family was
+        graded staff-relative off arc boxes); `time` again from 0727516bb (2.356:
+        the meter reads `Q.GLYPH_BAND_DISTANCE`, a contested REST's owner
+        candidates). Repaired in r2 (`capture._own_location_frames`): a row counts
+        only where it is the family's own mark, a universal row only from
+        `gather_detections`. Removing either half turns this red again.
+        """
+        for family in ("rest", "time", "slur"):
+            with self.subTest(family=family):
+                self.assertNotIn(COMPOSES, self.rows[family]["location_frames"])
+
     def test_a_staff_relative_fact_DOES_compose(self) -> None:
         # ⚠️ The positive control. A grader that answered "does not compose"
         # for everything would pass the test above for the wrong reason.
@@ -542,11 +565,12 @@ class TestLocationIsNotPosition(unittest.TestCase):
         row at all (`KNOWN_GAPS` "UNREAD-POSITION Q.CLEF_POSITION").
         `Q.KEYSIG_RUN_POSITION`'s detail keys (`frame`, `n_accidentals`,
         `reader`) name no staff-relative frame, so its COMPOSES comes from the
-        value. ⚠️ NOT ABLE TO FAIL ON THAT ONE MISTAKE TODAY: every detector
-        family is also credited a staff-relative frame through `Q.GLYPH_BOX`'s
-        `width_spaces` (filed only on arc boxes, `gather_arc_strip`) -- the
-        fault `test_a_family_with_only_page_and_cell_frames_does_not_compose`
-        reports (ROADMAP 2.654). It still fails if `key` loses its position.
+        value. ROADMAP 2.654 r2: ABLE TO FAIL ON THAT ONE MISTAKE AGAIN. Until
+        r2 every detector family was also credited a staff-relative frame
+        through `Q.GLYPH_BOX`'s `width_spaces` (filed only on arc boxes,
+        `gather_arc_strip`), which hid it; with the grader reading only the
+        family's own ink, dropping the position-value credit in `families()`
+        turns this red (`key` is left with `page_pixels`).
         """
         q = "KEYSIG_RUN_POSITION"
         detail = capture.observe_sites()["by_quantity"][q]["detail"]

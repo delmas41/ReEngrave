@@ -139,38 +139,6 @@ class TestTheToolIsAliveAtAll(unittest.TestCase):
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# LOCATION -- the one test left failing (ROADMAP 2.654); the rest of the class
-# is in `test_staged_capture_registry.py`
-# ─────────────────────────────────────────────────────────────────────────────
-
-class TestLocationIsNotPosition(unittest.TestCase):
-    """⚠️ A GRADING OF WHAT IS THERE, NEVER AN EXEMPTION.
-
-    ⚠️⚠️ LEFT FAILING ON A REAL FAULT OF THE GRADER (ROADMAP 2.654), not a stale
-    expectation: `rest`, `time` and `slur` have no staff-relative location of
-    their OWN ink, and `families()` grades `location_frames` from every row the
-    family's decision reads, unioned over every site that files it -- without the
-    own-ink guard the `position` column has. Three causes, by first commit:
-    `slur` from 0e9311136 (2.166: `arc_kind` reads `Q.SYSTEM_ARC`, whose
-    `width_spaces` is a size; and `Q.WEDGE_BOX`, a hairpin's row); `rest` and
-    `time` from f6a76623b (2.273: `gather_arc_strip` files `width_spaces` on
-    `Q.GLYPH_BOX`, a universal detector row, so EVERY detector family is graded
-    staff-relative off arc boxes); `time` again from 0727516bb (2.356: the meter
-    reads `Q.GLYPH_BAND_DISTANCE`, a contested REST's owner candidates).
-    """
-
-    @classmethod
-    def setUpClass(cls) -> None:
-        cls.rows = {r["family"]: r for r in capture.report()["rows"]}
-
-    def test_a_family_with_only_page_and_cell_frames_does_not_compose(self):
-        for family in ("rest", "time", "slur"):
-            with self.subTest(family=family):
-                self.assertNotIn(COMPOSES, self.rows[family]["location_frames"])
-
-
-
-# ─────────────────────────────────────────────────────────────────────────────
 # The gap inventory
 # ─────────────────────────────────────────────────────────────────────────────
 
