@@ -4385,3 +4385,54 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - ROUND 3 dispatched, narrower: NO READING, ONLY A BLUE MARK -- where the sort says "two heads" on a group that wrote one
   note, or "one head" on two boxes that wrote two notes, the written notes turn blue with the other reading as candidate;
   counted both ways. If that does not hold either, the trace closes with the one-head-or-several reader on the ledger.
+
+## Probe CF, round 2: four dry runs, each both ways (2026-12-24 19:00-19:37; the same Opus agent, read-only, thirty-six minutes; STAGED; sent back on Sean's "Don't give up on any of the current lanes too quickly"; NOT looked at by the manager; files `probe-CF/r2/`: `lev.*.json`, `both1.py`, `both2.py`, `sib3.py`, `sib3.v3.json`, `beam.py`, `beam_fire.json`, `follow.py`, `run3.json`, `ends2.py`, `ends2_bad.json`, `truth_sheet.png`): TWO SMALL RULES HOLD (the chord's other tie marks 6 misread heads; a straight thick stroke is a beam, 2), TWO DO NOT (the tie at the barline: the ink follower reads 4 of 8 but finds only half the real ties; the end by nearest ink changes 27 | 5 right ends). AND A PRINTED CAUSE FOR THE TIES LOST AT THE BARLINE: IN A CHORD ON LEDGER LINES LITOLFF PRINTS THE LOWER TIE ON THE STAFF'S OUTER LINE
+- CAUSE: Litolff does not print a tie with its two ends level -- it starts under the left head and ends at the side of
+  the right head, and the tracer often joins a tie's end to the next curve at a barline -- so on Litolff the curve's own
+  height cannot say "these two heads stand at one place"; on Brahms it nearly always can (1 right tie of 150 fails). The
+  ties lost at the barline have a printed cause of their own: in a chord on ledger lines the lower tie is printed beyond
+  the ledger lines, LYING ON THE STAFF'S OUTER LINE, about 2.3 staff spaces from its head (Flute 251; the same position at
+  Flute 94 and Flute 294). The tracer sees that ink as part of a staff line and the binder sees an end far from any head.
+- PROCESS LESSON (the probe's): a witness that works on one publisher is not a witness on the other until measured there
+  (rule 7's "a rate from another population", applied to ink). And the curve tells little the heads' own ink does not
+  already say: the second source that worked is the chord's OTHER tie, not the curve.
+- (1) N1 BY THE CURVE'S HEIGHT -- FAILS. Three ways of reading the height at each end, lines measured locally; the best
+  (a parabola through the points between the two heads): right ties called "different places" Litolff 100 of 369, Brahms
+  1 of 150; right two-note slurs over a second called "same place" 13 of 19 | 2 of 3. It can never say WHICH head is
+  misread. (2.637's `curve_agrees` uses staff-wide lines and judges only tie against slur; it met the same wall.)
+- (1) N1 BY THE CHORD'S OTHER TIE -- HOLDS, SMALL. The rule (ours): when two chords are joined by a curve between notes at
+  one place, and another curve between them joins notes we wrote on two different lines or spaces, one of those two notes
+  is misread: both turn blue, each offered the other's place. Never where either chord already holds a note at the other's
+  place; never on a single curve. DRY RUN over every traced curve on the 9 pages: fires 6 times, all on misread heads by
+  his page (Flutes 49-50, 50-51, 52-53, 53-54; Violin 156-157; Clarinet 158-159) = 4 of the 12 N1 tie rows plus 3 misread
+  heads that are not tie rows; changes 0 right arcs (0 of 22 right chord-to-chord slurs stand beside such a curve);
+  invents 0; corrects nothing (both go blue). Brahms: nothing to read.
+- (2) A BEAM BOXED AS AN ARC -- HOLDS, SMALL. The rule (ours): an old-path arc box whose own ink is a straight, thick
+  stroke is a beam, never a tie or slur (bow under 0.15 of a staff space, at least 0.45 thick, straight within 0.25).
+  Fires on 2 of the 1,276 old-path (`system_arc`) boxes on the 9 pages -- Violin 148 and 160, both beams in print; right
+  arcs removed 0; the nearest real arc bows 0.23, the beams 0.06 or less. ROUND 1 CORRECTED: Litolff Cello 283 is not a
+  beam -- no arc is printed there, no old-path box lies in the cell, and a tie C3 to C3 runs across a rest; what wrote it
+  is NOT TRACED. The old-path plain arcs against his arcs: Litolff 27 right, 2 wrong; Brahms 22 right, 2 wrong.
+- (3) THE TIE NOT TRACED AT THE BARLINE -- NOT A LANE YET. Why the tracer stops could not be named: the record files only
+  page counts of rejections, not the reason per curve, and the erased-line image is not saved. The probe's own ink
+  follower (between the two heads, staff lines and barline lifted by their own thickness, never across blank paper, a head
+  on ledger lines may end at the staff's outer line, a bow of at least half a space, never a sign before the second note)
+  reads 4 of the 8 (Horn 101, Flute 294, Flute 251, Bassoon 251), misses 4 (Flute 94 mostly inside the line; Violin 231 A4
+  bows only 0.26; Horns 62 runs through "sf>p"; Viola 231 nothing found); invents 0 on 249 | 58 same-place pairs with no
+  tie on his page; but finds only 202 of 384 | 56 of 82 of the right ties across a barline.
+- (4) AN ARC'S END BY NEAREST INK -- DOES NOT HOLD: on right arcs it keeps 802 | 425 ends and CHANGES 27 | 5 tie ends, all
+  one situation -- the end lies between two heads of one chord and its ink is nearer the neighbour (why 2.637 picks the
+  chord member level with the end). Useful: the curve's TIP, not its core end, settled Violin 150 and Clarinet 10 -- one
+  measured trial inside 2.637's end-by-ink rule. Litolff Violin 231 A3 is a head boxed on both staves (2.641's question);
+  Brahms Bassoon 14 is a tie to the line's end never traced.
+- WHERE THEY GO: (1) and (2) are small additions to lane 2.637 after it lands (sizes 4 rows + 3 heads, and 2); (3) back to
+  the ledger under "a lower tie on ledger lines is printed on the staff's outer line", to be put together with Probe CI's
+  24 accidental losses that are a tie not read across the barline (Probe CJ is tracing those); (4) not a lane.
+- A SHEET FOR SEAN, NOT SENT (`probe-CF/r2/truth_sheet.png`, 8 tiles; an orange box marks the curve asked about): Brahms
+  Viola and Violin 18 (is the small arc a slur of its own beside the long one), Bassoon 18-21 (which note the slur ends
+  on), Oboe 73 and Contrabass 72 (which note it starts on), Litolff Bassoon 260, Flute 168 (three notes, two ties: is the
+  middle note tied too), Bassoon 88-89 (is the upper note in bar 89 on the ledger line or above it, and is the arc a tie).
+  Tiles A and B show parts of the neighbouring staves and must be re-cropped before he sees it.
+- NOT VERIFIED: the tracer's stopping test per case; what wrote the Cello 283 tie; the follower's cuts set on these same
+  pages; "same curve" judged by apex height; (4) uses the head's box area as its ink; no third publisher; the carried
+  Litolff truth.
