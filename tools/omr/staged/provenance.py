@@ -459,7 +459,7 @@ def note_values(ix: Index, s: str, far_values: Mapping[str, str] = FAR_HOW) -> L
         out.append(("head_kind", kind, w))
         parts = [kind]
         be = d.get("beam_evidence")
-        if be != "flag":
+        if be != "flag" and not d.get("head_is_open"):      # an open head is never beamed: no beam count is written for it
             c = classify(BY_KEY["beam_count"].values, be)
             out.append(("beam_count", c, be))
             parts.append(c)
