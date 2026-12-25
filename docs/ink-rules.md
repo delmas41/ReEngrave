@@ -6,11 +6,11 @@
 
 ## Summary
 
-1. **668 rule exits** are sorted (670 declared reasons on 66 decisions, less 70 positive exits and 66 stubs, plus 29 EVALUATE/INFER/post-pass rules and 105 guard modules): **196 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **181 OTHER** (D), **169 UNSURE** (U).
+1. **669 rule exits** are sorted (670 declared reasons on 66 decisions, less 70 positive exits and 66 stubs, plus 29 EVALUATE/INFER/post-pass rules and 106 guard modules): **196 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **181 OTHER** (D), **170 UNSURE** (U).
 2. **Fires** (Litolff / Brahms verdicts, all stages): CONVENTION 48,267 / 110,992; ERASURE 695 / 3,759; DOUBLE-COUNT 7,464 / 24,156; OTHER 51,123 / 127,450; UNSURE 5,275 / 20,547. A fire is a verdict, not a note lost: most OTHER fires are bookkeeping ("nothing to decide here").
 3. **The conventions the new path must carry** are the A rows below. The ones that fire most: an arc belongs to the staff whose heads it hugs (17,458), a chord is one onset (11,753), the ledger lines name the owner (11,452), voices follow the bar (11,023), augmentation right of the head, staccato above or below (10,012), a ledger line stands outside the staff (7,391), ledgers not read: abstain and count (6,924).
 4. **The workarounds that fire most** (B, C): the neighbour staff's padded crop boxed this note [C] (5,019), no ink left under a narrow box [B] (2,830), accidental box absorbed into its stronger twin [C] (1,404), same head boxed twice [C] (1,002), same rest boxed twice [C] (888), stem's beam level not read [B] (887).
-5. **169 rules are UNSURE** (section at the end): I would not guess a kind for them. Not enumerated one by one: the GATHER ink readers in `gather.py` (15k lines; the ~22 that read the erased raster are listed in 2.206 FINDINGS s2, the ~500 that re-measure ink in the 2.194 plan), the detector, and EXPORT.
+5. **170 rules are UNSURE** (section at the end): I would not guess a kind for them. Not enumerated one by one: the GATHER ink readers in `gather.py` (15k lines; the ~22 that read the erased raster are listed in 2.206 FINDINGS s2, the ~500 that re-measure ink in the 2.194 plan), the detector, and EXPORT.
 
 **How to read a row.** *kind*: A convention (keep) / B erasure workaround (retires with 2.206, the staff-eraser fix) / C double-count workaround (retires with 2.205 stroke ownership, or landed with 2.186 one-ink-one-mark / 2.201 accidental family) / D other (the sub-kind says what: honesty = a rule-8 "cannot tell" exit; bookkeeping = nothing to decide here; passthrough = an earlier refusal handed on; cutoff = a number measured on our two plates, which may only NARROW; lookup = catalog/roster/lexicon; infer = INFER, always blue) / U unsure. *code* is `decision function`: `reason, reason` (the module is in the heading). *fires* is Litolff / Brahms. *fate*: kept / retires with 2.206 / retires with 2.205 / landed (2.186-2.201) / open. A fate that says "measure after the fix" is a prediction from the cause, not a measurement: the rule is retired only when the three measures say so.
 
@@ -371,6 +371,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `detector_views.py` | D:gather | the detector looks at each symbol family at its own size | Sean 2026-10-19 (2.172) | kept |
 | `dyad_head_rescue.py` | U | NOT YET CLASSIFIED | - | open |
 | `export_unison.py` | A | EXPORT of a unison head as two notes | Sean 2026-10-19 (2.175) | kept |
+| `far_tie_by_ledger_count.py` | U | NOT YET CLASSIFIED | - | open |
 | `geometry.py` | A | the standard notehead box: all regular heads are the same size | Sean 2026-09-29 (2.39) | kept |
 | `groups.py` | D:honesty | several witnesses to ONE fact and whether they agree (a second witness must be from a different source) | page-facts s2 | kept |
 | `hairpin_bind.py` | U | NOT YET CLASSIFIED | - | open |
@@ -502,6 +503,7 @@ I could not tell the kind of these from the code and the docs, and did not guess
 - **`conservation.py`**: not classified.
 - **`counter_kinds.py`**: not classified.
 - **`dyad_head_rescue.py`**: not classified.
+- **`far_tie_by_ledger_count.py`**: not classified.
 - **`hairpin_bind.py`**: not classified.
 - **`head_extent.py`**: not classified.
 - **`head_hole_position.py`**: not classified.

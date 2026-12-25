@@ -1,0 +1,823 @@
+{
+ "lost": [
+  {
+   "t": "f0259",
+   "row": "obs:153494",
+   "start": "glyph/9/1/1/9/9",
+   "stop": "glyph/9/1/1/10/10",
+   "ps": "A5",
+   "pe": "A-15",
+   "steps": [
+    -2,
+    -2
+   ],
+   "a": {
+    "outcome": "DECIDED",
+    "value": -2,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 1 (through_the_middle; 0 between it and the staff, 1.44 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -2,
+    "reason": "off_staff_by_the_notes_own_ink",
+    "detail": {
+     "ledger_reason": "on ledger 1 (through_the_middle; 0 between it and the staff, 1.36 sp out)",
+     "own_ink": "ledger_1",
+     "own_ink_how": "on_1_of_2_anchor_through",
+     "ledger_count_position": -2
+    }
+   }
+  },
+  {
+   "t": "f0259",
+   "row": "obs:153507",
+   "start": "glyph/9/1/1/10/10",
+   "stop": "glyph/9/1/1/11/6",
+   "ps": "A-15",
+   "pe": "A-15",
+   "steps": [
+    -2,
+    -2
+   ],
+   "a": {
+    "outcome": "DECIDED",
+    "value": -2,
+    "reason": "off_staff_by_the_notes_own_ink",
+    "detail": {
+     "ledger_reason": "on ledger 1 (through_the_middle; 0 between it and the staff, 1.36 sp out)",
+     "own_ink": "ledger_1",
+     "own_ink_how": "on_1_of_2_anchor_through",
+     "ledger_count_position": -2
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -2,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 1 (through_the_middle; 0 between it and the staff, 1.46 sp out)",
+     "box_source": "detector"
+    }
+   }
+  },
+  {
+   "t": "f0259",
+   "row": "obs:153508",
+   "start": "glyph/9/1/0/10/4",
+   "stop": "glyph/9/1/0/11/4",
+   "ps": "F16",
+   "pe": "F6",
+   "steps": [
+    -7,
+    -7
+   ],
+   "a": {
+    "outcome": "DECIDED",
+    "value": -7,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 3 (ink:rung_at_the_staff_side_edge; 2 between it and the staff, 3.45 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -7,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 3 (ink:rung_at_the_staff_side_edge; 2 between it and the staff, 3.07 sp out)",
+     "box_source": "detector"
+    }
+   }
+  },
+  {
+   "t": "f013",
+   "row": "obs:068638",
+   "start": "glyph/1/1/0/10/7",
+   "stop": "glyph/1/1/0/11/8",
+   "ps": "E-16",
+   "pe": "E-16",
+   "steps": [
+    -6,
+    -6
+   ],
+   "a": {
+    "outcome": "DECIDED",
+    "value": -6,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 3 (through_the_middle; 2 between it and the staff, 3.40 sp out) (chord_split_rung)",
+     "box_source": "chord_split"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -6,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 3 (through_the_middle; 2 between it and the staff, 3.61 sp out)",
+     "box_source": "detector"
+    }
+   }
+  },
+  {
+   "t": "f013",
+   "row": "obs:127706",
+   "start": "glyph/3/0/1/6/8",
+   "stop": "glyph/3/0/1/7/7",
+   "ps": "A5",
+   "pe": "A-15",
+   "steps": [
+    -2,
+    -2
+   ],
+   "a": {
+    "outcome": "DECIDED",
+    "value": -2,
+    "reason": "off_staff_by_the_notes_own_ink",
+    "detail": {
+     "ledger_reason": "on ledger 1 (through_the_box_middle; 0 between it and the staff, 1.13 sp out)",
+     "own_ink": "ledger_1",
+     "own_ink_how": "on_0_of_1_anchor_clear_inner",
+     "ledger_count_position": -2
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -2,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 1 (ink:rung_through_the_middle; 0 between it and the staff, 1.35 sp out)",
+     "box_source": "detector"
+    }
+   }
+  },
+  {
+   "t": "f013",
+   "row": "obs:127713",
+   "start": "glyph/3/0/1/7/7",
+   "stop": "glyph/3/0/1/8/3",
+   "ps": "A-15",
+   "pe": "A-15",
+   "steps": [
+    -2,
+    -2
+   ],
+   "a": {
+    "outcome": "DECIDED",
+    "value": -2,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 1 (ink:rung_through_the_middle; 0 between it and the staff, 1.35 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -2,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 1 (ink:rung_through_the_middle; 0 between it and the staff, 1.32 sp out)",
+     "box_source": "detector"
+    }
+   }
+  }
+ ],
+ "violin43": [
+  {
+   "t": "f013",
+   "row": "obs:068635",
+   "start": "glyph/1/1/7/9/10",
+   "stop": "glyph/1/1/7/9/1",
+   "ps": "C6",
+   "pe": "C6",
+   "steps": [
+    -4,
+    -4
+   ],
+   "a": {
+    "outcome": "DECIDED",
+    "value": -4,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 2 (ink:rung_through_the_middle; 1 between it and the staff, 2.31 sp out)",
+     "box_source": "standard"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -4,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 2 (through_the_box_middle; 1 between it and the staff, 2.11 sp out)",
+     "box_source": "standard"
+    }
+   }
+  }
+ ],
+ "differ": [
+  {
+   "t": "f0259",
+   "row": "obs:049926",
+   "did": "refused:step_conflict",
+   "start": "glyph/2/0/0/3/6",
+   "stop": "glyph/2/0/0/4/13",
+   "steps": [
+    -3,
+    -4
+   ],
+   "truth": false,
+   "a": {
+    "outcome": "DECIDED",
+    "value": -3,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 1 (ink:rung_at_the_staff_side_edge; 0 between it and the staff, 0.93 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -4,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 2 (through_the_box_middle; 1 between it and the staff, 2.18 sp out)",
+     "box_source": "detector"
+    }
+   }
+  },
+  {
+   "t": "f0259",
+   "row": "obs:049948",
+   "did": "slur",
+   "start": "glyph/2/0/0/4/13",
+   "stop": "glyph/2/0/0/5/14",
+   "steps": [
+    -4,
+    -5
+   ],
+   "truth": true,
+   "a": {
+    "outcome": "DECIDED",
+    "value": -4,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 2 (through_the_box_middle; 1 between it and the staff, 2.18 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -5,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 2 (ink:rung_at_the_staff_side_edge; 1 between it and the staff, 2.12 sp out)",
+     "box_source": "detector"
+    }
+   }
+  },
+  {
+   "t": "f0259",
+   "row": "obs:099320",
+   "did": "refused:step_conflict",
+   "start": "glyph/5/1/4/10/12",
+   "stop": "glyph/5/1/4/11/4",
+   "steps": [
+    10,
+    11
+   ],
+   "truth": null,
+   "a": {
+    "outcome": "DECIDED",
+    "value": 10,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 1 (ink:rung_through_the_middle; 0 between it and the staff, 1.15 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": 11,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 1 (staff_side_edge; 0 between it and the staff, 1.07 sp out)",
+     "box_source": "detector"
+    }
+   }
+  },
+  {
+   "t": "f0259",
+   "row": "obs:099328",
+   "did": "refused:step_conflict",
+   "start": "glyph/5/0/5/11/6",
+   "stop": "glyph/5/0/5/12/5",
+   "steps": [
+    -5,
+    -6
+   ],
+   "truth": true,
+   "a": {
+    "outcome": "DECIDED",
+    "value": -5,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 2 (ink:rung_at_the_staff_side_edge; 1 between it and the staff, 2.31 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -6,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 3 (ink:rung_through_the_middle; 2 between it and the staff, 3.30 sp out)",
+     "box_source": "detector"
+    }
+   }
+  },
+  {
+   "t": "f0259",
+   "row": "obs:153389",
+   "did": "refused:step_conflict",
+   "start": "glyph/9/1/3/10/10",
+   "stop": "glyph/9/1/3/11/1",
+   "steps": [
+    -5,
+    -4
+   ],
+   "truth": false,
+   "a": {
+    "outcome": "DECIDED",
+    "value": -5,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 2 (staff_side_edge; 1 between it and the staff, 2.31 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -4,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 2 (through_the_middle; 1 between it and the staff, 2.43 sp out)",
+     "box_source": "detector"
+    }
+   }
+  },
+  {
+   "t": "f0259",
+   "row": "obs:153395",
+   "did": "refused:step_conflict",
+   "start": "glyph/9/1/3/9/10",
+   "stop": "glyph/9/1/3/10/10",
+   "steps": [
+    -4,
+    -5
+   ],
+   "truth": true,
+   "a": {
+    "outcome": "DECIDED",
+    "value": -4,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 2 (through_the_middle; 1 between it and the staff, 2.87 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -5,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 2 (staff_side_edge; 1 between it and the staff, 2.31 sp out)",
+     "box_source": "detector"
+    }
+   }
+  },
+  {
+   "t": "f0259",
+   "row": "obs:153423",
+   "did": "slur",
+   "start": "glyph/9/1/0/0/11",
+   "stop": "glyph/9/1/0/1/5",
+   "steps": [
+    -5,
+    -6
+   ],
+   "truth": false,
+   "a": {
+    "outcome": "DECIDED",
+    "value": -5,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 2 (staff_side_edge; 1 between it and the staff, 2.03 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -6,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 3 (through_the_middle; 2 between it and the staff, 3.17 sp out)",
+     "box_source": "detector"
+    }
+   }
+  },
+  {
+   "t": "f013",
+   "row": "obs:068650",
+   "did": "refused:step_conflict",
+   "start": "glyph/1/1/0/11/8",
+   "stop": "glyph/1/1/0/12/11",
+   "steps": [
+    -6,
+    -7
+   ],
+   "truth": true,
+   "a": {
+    "outcome": "DECIDED",
+    "value": -6,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 3 (through_the_middle; 2 between it and the staff, 3.61 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -7,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 3 (staff_side_edge; 2 between it and the staff, 3.64 sp out) (chord_split_rung)",
+     "box_source": "chord_split"
+    }
+   }
+  },
+  {
+   "t": "f013",
+   "row": "obs:068655",
+   "did": "refused:step_conflict",
+   "start": "glyph/1/1/0/12/11",
+   "stop": "glyph/1/1/0/13/2",
+   "steps": [
+    -7,
+    -6
+   ],
+   "truth": null,
+   "a": {
+    "outcome": "DECIDED",
+    "value": -7,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 3 (staff_side_edge; 2 between it and the staff, 3.64 sp out) (chord_split_rung)",
+     "box_source": "chord_split"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -6,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 3 (through_the_middle; 2 between it and the staff, 3.60 sp out)",
+     "box_source": "detector"
+    }
+   }
+  },
+  {
+   "t": "f013",
+   "row": "obs:127672",
+   "did": "refused:step_unread",
+   "start": "glyph/3/0/1/3/2",
+   "stop": "glyph/3/0/1/4/3",
+   "steps": [
+    -3,
+    -4
+   ],
+   "truth": true,
+   "a": {
+    "outcome": "DECIDED",
+    "value": -3,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 1 (ink:rung_at_the_staff_side_edge; 0 between it and the staff, 1.04 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -4,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 2 (ink:rung_through_the_middle; 1 between it and the staff, 1.93 sp out)",
+     "box_source": "detector"
+    }
+   }
+  },
+  {
+   "t": "f013",
+   "row": "obs:127680",
+   "did": "slur",
+   "start": "glyph/3/1/2/3/5",
+   "stop": "glyph/3/1/2/4/1",
+   "steps": [
+    -4,
+    -3
+   ],
+   "truth": false,
+   "a": {
+    "outcome": "DECIDED",
+    "value": -4,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 2 (through_the_box_middle; 1 between it and the staff, 2.36 sp out)",
+     "box_source": "standard"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -3,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 1 (ink:rung_at_the_staff_side_edge; 0 between it and the staff, 1.14 sp out)",
+     "box_source": "standard"
+    }
+   }
+  }
+ ],
+ "box_how": [
+  {
+   "t": "f0259",
+   "row": "obs:049900",
+   "did": "tie",
+   "start": "glyph/2/0/0/1/13",
+   "stop": "glyph/2/0/0/2/5",
+   "ps": "D6",
+   "pe": "D6",
+   "steps": [
+    -5,
+    -5
+   ],
+   "truth": true,
+   "a": {
+    "outcome": "DECIDED",
+    "value": -5,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 2 (ink:rung_at_the_staff_side_edge; 1 between it and the staff, 1.71 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -5,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 2 (staff_side_edge; 1 between it and the staff, 2.08 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "why": "stop_line_found_at_the_box:staff_side_edge"
+  },
+  {
+   "t": "f0259",
+   "row": "obs:049924",
+   "did": "tie",
+   "start": "glyph/2/0/0/3/8",
+   "stop": "glyph/2/0/0/4/9",
+   "ps": "E-16",
+   "pe": "E-16",
+   "steps": [
+    -6,
+    -6
+   ],
+   "truth": true,
+   "a": {
+    "outcome": "DECIDED",
+    "value": -6,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 3 (ink:rung_through_the_middle; 2 between it and the staff, 3.05 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -6,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 3 (through_the_box_middle; 2 between it and the staff, 3.34 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "why": "stop_line_found_at_the_box:through_the_box_middle"
+  },
+  {
+   "t": "f0259",
+   "row": "obs:049949",
+   "did": "tie",
+   "start": "glyph/2/0/0/4/9",
+   "stop": "glyph/2/0/0/5/7",
+   "ps": "E-16",
+   "pe": "E-16",
+   "steps": [
+    -6,
+    -6
+   ],
+   "truth": true,
+   "a": {
+    "outcome": "DECIDED",
+    "value": -6,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 3 (through_the_box_middle; 2 between it and the staff, 3.34 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -6,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 3 (through_the_middle; 2 between it and the staff, 3.39 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "why": "start_line_found_at_the_box:through_the_box_middle"
+  },
+  {
+   "t": "f0259",
+   "row": "obs:153407",
+   "did": "tie",
+   "start": "glyph/9/1/3/8/13",
+   "stop": "glyph/9/1/3/9/5",
+   "ps": "C4",
+   "pe": "C4",
+   "steps": [
+    -2,
+    -2
+   ],
+   "truth": true,
+   "a": {
+    "outcome": "DECIDED",
+    "value": -2,
+    "reason": "off_staff_by_the_notes_own_ink",
+    "detail": {
+     "ledger_reason": "on ledger 1 (through_the_middle; 0 between it and the staff, 1.27 sp out) (chord_split_rung)",
+     "own_ink": "ledger_1",
+     "own_ink_how": "on_0_of_2_anchor_clear_inner",
+     "ledger_count_position": -2
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -2,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "on ledger 1 (through_the_box_middle; 0 between it and the staff, 1.42 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "why": "stop_line_found_at_the_box:through_the_box_middle"
+  },
+  {
+   "t": "f0259",
+   "row": "obs:153450",
+   "did": "tie",
+   "start": "glyph/9/1/0/4/8",
+   "stop": "glyph/9/1/0/5/6",
+   "ps": "F6",
+   "pe": "F6",
+   "steps": [
+    -7,
+    -7
+   ],
+   "truth": true,
+   "a": {
+    "outcome": "DECIDED",
+    "value": -7,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 3 (staff_side_edge; 2 between it and the staff, 3.46 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -7,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 3 (staff_side_edge; 2 between it and the staff, 3.36 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "why": "start_line_found_at_the_box:staff_side_edge"
+  },
+  {
+   "t": "f0259",
+   "row": "obs:153461",
+   "did": "tie",
+   "start": "glyph/9/1/0/5/10",
+   "stop": "glyph/9/1/0/6/12",
+   "ps": "D6",
+   "pe": "D6",
+   "steps": [
+    -5,
+    -5
+   ],
+   "truth": true,
+   "a": {
+    "outcome": "DECIDED",
+    "value": -5,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 2 (ink:line_at_the_staff_side_edge; 1 between it and the staff, 2.16 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -5,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 2 (staff_side_edge; 1 between it and the staff, 1.89 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "why": "stop_line_found_at_the_box:staff_side_edge"
+  },
+  {
+   "t": "f0259",
+   "row": "obs:153464",
+   "did": "tie",
+   "start": "glyph/9/1/0/5/6",
+   "stop": "glyph/9/1/0/6/4",
+   "ps": "F6",
+   "pe": "F6",
+   "steps": [
+    -7,
+    -7
+   ],
+   "truth": true,
+   "a": {
+    "outcome": "DECIDED",
+    "value": -7,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 3 (staff_side_edge; 2 between it and the staff, 3.36 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -7,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 3 (staff_side_edge; 2 between it and the staff, 3.15 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "why": "start_line_found_at_the_box:staff_side_edge"
+  },
+  {
+   "t": "f0259",
+   "row": "obs:153480",
+   "did": "tie",
+   "start": "glyph/9/1/0/6/4",
+   "stop": "glyph/9/1/0/7/1",
+   "ps": "F6",
+   "pe": "F6",
+   "steps": [
+    -7,
+    -7
+   ],
+   "truth": true,
+   "a": {
+    "outcome": "DECIDED",
+    "value": -7,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 3 (staff_side_edge; 2 between it and the staff, 3.15 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "b": {
+    "outcome": "DECIDED",
+    "value": -7,
+    "reason": "ledger_position",
+    "detail": {
+     "ledger_reason": "in the space beyond ledger 3 (staff_side_edge; 2 between it and the staff, 3.27 sp out)",
+     "box_source": "detector"
+    }
+   },
+   "why": "start_line_found_at_the_box:staff_side_edge"
+  }
+ ],
+ "_about": "ROADMAP 2.651: REAL far-head arc ends from Litolff full-size pp 1, 2, 3, 5, 9 (saved gathers f013, f0259 re-adjudicated on main d2d15a27b with the page binder wrapped in memory: Probe CJ round 2, scratchpad probe-CJ/r2/cap_rows.json). Each end's Q.NOTEHEAD_POSITION verdict as the binder read it (outcome, value, reason, the ledger count's own words). 'lost': six arcs across a barline refused step_conflict, all his ties (Oboe 90, 91; Oboe 298, 299; Flute 299; p1 E-flat). 'violin43': p1 Violin I 43, inside one bar, C then B in his truth. 'differ': every page-run arc across a barline whose two counts differ. 'box_how': written ties across a barline whose count's last line was found at the box (staff_side_edge / through_the_box_middle). truth = his tie by the carried truth's letter and octave."
+}

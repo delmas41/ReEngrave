@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 162 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 406 flag predicates; 33 record calls this map cannot resolve.
+Today: 162 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 407 flag predicates; 33 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -1581,6 +1581,7 @@ Which edition and movement this is; scanned or engraved.
 - `notehead_position` read by ADJUDICATE: `adjudicators/ownership.py:_head_step`, `adjudicators/ownership.py:_plain_ink_place`, `adjudicators/position.py:adjudicate_half_note_head_place`
 - `notehead_position` read by EVALUATE: `consequences.py:restate_pitch`
 - `notehead_position` read by EXPORT: `export.py:_fold_far_positions`, `export.py:_kept_heads_seen_again.step_of`, `export.py:_step_of`, `export.py:_tie_end_unsure`
+- `notehead_position` read only OFF by default: `adjudicators/ownership.py:_page_binding._pv`
 - `notehead_position` belongs to: `--mark notehead`
 
 ### `notehead_recentre` (Q.NOTEHEAD_RECENTRE) -- LIVE

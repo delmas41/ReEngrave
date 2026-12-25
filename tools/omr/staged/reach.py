@@ -504,6 +504,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.637: pure rules and the switch (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`, LANDED ON 2026-12-24) for a tie or slur judged by its ink -- read by
     # `ownership._ties_and_slurs_judged_by_ink` (the page arc pass's last step) and the exporter's guessed arc words; files no row of its own.
     "tie_or_slur_by_ink.py",
+    # ROADMAP 2.651: the pure rule and the switch (`OMR_FAR_TIE_ACROSS_BARLINE_BY_LEDGER_COUNT`, built OFF) for a tie across the barline between two
+    # notes beyond the staff, judged by each note's own ledger lines -- read by `ownership._page_binding`; files no row of its own.
+    "far_tie_by_ledger_count.py",
     # ROADMAP 2.629: pure rules and the switch (`OMR_STACCATO_DOT_ON_ITS_OWN`, built OFF) for a staccato dot standing on its own and the head nearest it,
     # read by `rhythm._staccato_on_its_own` and `export._place_dot_role_marks`; files no row of its own.
     "staccato_ink.py",

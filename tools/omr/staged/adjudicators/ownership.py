@@ -24,6 +24,7 @@ from .. import record as R
 from .. import one_ink as _one_ink
 from .. import arc_claim as _arc_claim
 from .. import second_on_one_stem as _second_on_one_stem
+from .. import far_tie_by_ledger_count as _far_tie
 from .. import arc_open_end as _AOE
 from .. import hairpin_bind as _hairpin_bind
 from .. import accidental_shape as _acc_shape
@@ -3897,6 +3898,22 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
                 follows_guess = g_rel
             else:
                 relation, b["relation_source"] = g_rel, "head_place_guessed"
+    far_tie = None
+    if relation == "conflict" and _far_tie.enabled():
+        # ROADMAP 2.651 (`OMR_FAR_TIE_ACROSS_BARLINE_BY_LEDGER_COUNT`, built OFF; page-facts s3, Sean 2026-10-27: a far head is placed by its ledger lines
+        # only): two notes beyond the staff joined by an arc across the barline stand at one line or space when counting each note's own ledger lines puts
+        # them there; the boxes' heights never overrule that count. NEVER inside one bar, never where the two counts differ, never a count found at the box
+        # (`far_tie_by_ledger_count.judge`). The binder then binds as it does for agreeing places.
+        def _pv(k_):
+            v_ = ev.verdict(Q.NOTEHEAD_POSITION, subject=rows[k_].subject)
+            return None if v_ is None else dict(outcome=v_.outcome, value=v_.value, reason=v_.reason, detail=v_.detail)
+        far_tie, _ft_why = _far_tie.judge(sa, sb, src_a, src_b, _pv(lk), _pv(rk), hl["cell"], hr["cell"],
+                                          tall=bool(b["left"].get("tall") or b["right"].get("tall") or lone), guessed=g_rel is not None)
+        if far_tie is not None:
+            relation, rsrc = "same", _ft_why
+            b["relation_source"], b["far_tie_by_ledger_count"] = _ft_why, far_tie
+        else:
+            b["far_tie_by_ledger_count_refused"] = _ft_why
     contested = None
     if relation == "conflict" and sa is not None and sb is not None and abs(sa - sb) == 1:
         from .. import head_hole_position as _hhp
@@ -3984,6 +4001,8 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
         # (no head is found with it off).
         b["kind_follows_guessed_head"] = {"chosen": b["kind"], "candidates": [b["kind"], "slur" if b["kind"] == "tie" else "tie"],
                                           "why": "an_arc_at_a_head_the_page_found"}
+    if far_tie is not None and b.get("kind") == "tie" and not b.get("kind_follows_guessed_head") and _far_tie.mode() == _far_tie.MODE_GUESSED:
+        b["kind_follows_guessed_head"] = _far_tie.guessed_carrier()          # ROADMAP 2.651, the manager's choice: written blue
     return b
 
 
