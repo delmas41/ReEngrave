@@ -195,7 +195,9 @@ def test_the_exporters_own_decisions_are_rows_of_the_account(acct, doc):
     rules = {d[0] for d in dec}
     assert "_part_xml" in rules                                 # a clef and a key written at a bar
     assert {"marks", "rows", "notes_in_the_file", "decisions", "problems", "notes_filed"} <= set(doc["summary_whole_read"])
-    assert doc["summary_whole_read"]["problems"] == {}
+    # the whole read's control: every note, bar and red mark of the file is among the rows; the ONE thing it found is in the file itself --
+    # four bars with no note where the old empty-bar writer put a marking's internal payload in as the text of a dynamic (reported, not fixed here)
+    assert doc["summary_whole_read"]["problems"] == {"the_file_holds_an_internal_payload_as_the_text_of_a_dynamic": 4}
     whole = doc["summary_whole_read"]["decisions"]              # the whole read: each of EXPORT's own decisions has rows, by the function that made it
     for rule in ("_lone_whole_rest_is_the_bar", "_place_found_whole_rests", "_bar_holds_out", "_partial_bar_plan", "_measure_xml",
                  "_rests_to_the_silent_voice", "_unison_copy_lines", "_place_slash_tremolos"):
@@ -345,3 +347,55 @@ def test_a_boxed_marks_ink_strokes_are_counted_from_the_owner_rows(doc, acct):
                                                    "13": ["decided", "head", ["obs:404"], "single"]}))])
     got = {x[1]: x[4] for x in L.rows_of_record(rec)["strokes"]}
     assert got == {"2": ["staff/4/0/0"], "12": ["glyph/4/0/4/0/5"], "13": []}    # an id that names no row gives no owner: never guessed
+
+
+# ───────────── a dynamic's letters end with their word, and the word is looked for in the bar's own written lines ─────────────
+
+def test_a_dynamics_letter_ends_with_the_word_the_file_holds_in_its_bar(doc, acct):
+    things = _things(acct)
+    t = things["glyph/4/0/4/0/2"]                              # the printed p of the Bassoon bar: filed as a letter of the bar's dynamic `p`
+    rows = [r for r in doc["filing"]["marks"]["glyph/4/0/4/0/2"] if r[0] == ME.IN_BAR]
+    assert rows and rows[-1][3] == "cell/4/0/4/0" and "'p'" in rows[-1][1]
+    assert "dynamic p" in doc["filing"]["bars"]["4/0/4/0"]["says"]      # read off the bar's own written lines
+    assert t["end"] == E[2] and t["eb"] == "EXPORT: _place_directions" and t["said"] is True      # written; its bar carries a red mark
+    f = copy.deepcopy(doc["filing"])
+    f["bars"]["4/0/4/0"]["says"] = [x for x in f["bars"]["4/0/4/0"]["says"] if x != "dynamic p"]
+    gone = _things(L.build(doc["rows"], filing=f))["glyph/4/0/4/0/2"]
+    assert gone["end"] == E[11] and "not among the words the file holds" in gone["why"]      # filed to a word the file does not hold: said, counted
+    del f["bars"]["4/0/4/0"]
+    assert _things(L.build(doc["rows"], filing=f))["glyph/4/0/4/0/2"]["end"] in (E[10], E[5])      # its bar is not in the file
+    old = copy.deepcopy(doc["filing"])
+    old.pop("letters_filed")
+    old["marks"]["glyph/4/0/4/0/2"] = [r for r in old["marks"]["glyph/4/0/4/0/2"] if r[0] != ME.IN_BAR]
+    assert _things(L.build(doc["rows"], filing=old))["glyph/4/0/4/0/2"]["end"] == E[8]      # a filing made before letters were filed: as it was
+
+
+def test_a_letter_follows_its_word_once_when_the_exporter_moves_it():
+    F = ME.Filing()
+    F.mark("glyph/1/0/3/1/4", ME.IN_BAR, "a letter of the dynamic 'f'", "_place_directions", to="cell/1/0/3/1")
+    F.mark("glyph/1/0/3/2/0", ME.IN_BAR, "a letter of the dynamic 'f'", "_place_directions", to="cell/1/0/3/2")
+    F.mark("glyph/1/0/3/2/9", ME.IN_BAR, "a letter of the dynamic 'p'", "_place_directions", to="cell/1/0/3/2")
+    assert F.retarget("cell/1/0/3/1", "f", "cell/1/0/3/2", "ff", "_relocate") == 1
+    assert F.retarget("cell/1/0/3/2", "f", "cell/1/0/3/2", "ff", "_relocate") == 1      # the piece already in that bar joins it; the moved one is not moved twice
+    a, b, c = (F.marks[k][0] for k in ("glyph/1/0/3/1/4", "glyph/1/0/3/2/0", "glyph/1/0/3/2/9"))
+    assert a[3] == b[3] == "cell/1/0/3/2" and "'ff'" in a[1] and "'ff'" in b[1] and a[1].count("moved by") == 1
+    assert c == [ME.IN_BAR, "a letter of the dynamic 'p'", "_place_directions", "cell/1/0/3/2"]      # another word of the bar is left alone
+    assert F.retarget("cell/1/0/3/2", "p", "cell/1/0/3/2", "p", "_relocate") == 0
+
+
+def test_a_payload_written_as_a_dynamic_is_named_and_never_counted_as_the_word():
+    # the first direction is the file's own (Novello p 4, the bar the old empty-bar writer wrote); a writer hands over one direction as one piece
+    lines = ['    <measure number="17">',
+             '      <direction placement="below">\n        <direction-type>\n'
+             '          <dynamics><other-dynamics>{&quot;dynamics&quot;: [&quot;pp&quot;], &quot;word&quot;: &quot;legato&quot;, &quot;word_first&quot;: false}'
+             '</other-dynamics></dynamics>\n        </direction-type>\n      </direction>',
+             '      <direction placement="below">\n        <direction-type>\n          <dynamics><other-dynamics>sf</other-dynamics></dynamics>\n'
+             '          <dynamics><p/></dynamics>\n        </direction-type>\n      </direction>']
+    F = ME.Filing()
+    before = list(lines)
+    F.close_bar("4/0/8/0", lines, 0, [], part="P9")
+    assert lines == before                                              # the bar's lines are not touched
+    assert F.bars["4/0/8/0"]["says"] == ["dynamic (an internal payload, not a dynamic)", "dynamic sf", "dynamic p"]
+    assert F.problems == {"the_file_holds_an_internal_payload_as_the_text_of_a_dynamic": 1}
+    assert not L._word_in_bar("pp", F.bars["4/0/8/0"]["says"]) and L._word_in_bar("sf", F.bars["4/0/8/0"]["says"])
+    assert L._word_in_bar("p", ["words p cresc."]) and L._word_in_bar("dyn.", ["words dyn."]) and not L._word_in_bar("f", ["words fine"])

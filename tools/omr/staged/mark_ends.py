@@ -38,6 +38,10 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 DERIVED_CHECK = False
 
 PLACED, GIVEN, USED, REFUSED, SPOT, SAME = "placed", "given", "used", "refused", "spot", "same_ink"
+#: a mark that is a letter (or the whole sign) of a WORD the exporter put in a bar: `why` names the word in quotes, `to` is the bar (`cell/...`).
+#: Whether that word is in the file is read from the bar's own written lines (`bars[...]["says"]`), never assumed.
+IN_BAR = "in_bar"
+_WORD_NAMED = re.compile(r"'([^']*)'")
 WHATS = (PLACED, GIVEN, USED, REFUSED, SPOT, SAME)
 
 BLUE = "#1F6FEB"
@@ -53,7 +57,7 @@ _OPEN_TAG = re.compile(r"<note\b([^>]*)>")
 _RED = re.compile(r'<(words|bracket)\b[^>]*\bcolor="%s"[^>]*?(?:/>|>([^<]*))' % RED, re.I)
 _GUESS = re.compile(r"reengrave:guessed (\{.*?\})\s*</other-(?:notation|direction)>", re.S)
 _BLUE = 'color="%s"' % BLUE
-_DYN = re.compile(r"<dynamics[^>]*>\s*<([a-z]+)")
+_DYN = re.compile(r"<dynamics[^>]*>\s*<([a-z]+)(?:-dynamics>([^<]*)<)?")
 _WORDS = re.compile(r"<words\b([^>]*)>([^<]*)</words>")
 
 
@@ -80,6 +84,22 @@ class Filing:
         if self.paused or not sub:
             return
         self.marks.setdefault(str(sub), []).append([what, str(why) if why is not None else "", by, str(to) if to else None])
+
+    def retarget(self, old_to: str, word: str, new_to: str, new_word: str, by: str) -> int:
+        """The exporter moved the word `word` out of bar `old_to` into bar `new_to` (as `new_word`): the letters filed to it follow. Returns how many."""
+        if self.paused or (old_to == new_to and word == new_word):
+            return 0
+        n = 0
+        for rows in self.marks.values():
+            for r in rows:
+                if r[0] == IN_BAR and r[3] == old_to and "; moved by " not in (r[1] or ""):       # a letter follows its word once
+                    m = _WORD_NAMED.search(r[1] or "")
+                    if m and m.group(1) == word:
+                        r[1] = r[1].replace("'%s'" % word, "'%s'" % new_word, 1) + (
+                            "; moved by %s from %s to the bar of its note" % (by, old_to) if old_to != new_to else "; moved by %s: joined with its other piece" % by)
+                        r[3] = new_to
+                        n += 1
+        return n
 
     def decision(self, rule: str, about: Any, value: Any = None, was: Any = None, why: Any = "") -> None:
         if self.paused:
@@ -198,8 +218,15 @@ class Filing:
                 if file_it:
                     self.decision("_measure_xml", about, "written in two voices", None, "")
             elif "<direction" in ln:
-                for m in _DYN.finditer(ln):
-                    says.append("dynamic " + m.group(1))
+                for m in _DYN.finditer(ln):       # a dynamic the format has no sign for is written by its letters (`<other-dynamics>sf`)
+                    name = m.group(2).strip() if m.group(1) == "other" and m.group(2) is not None else m.group(1)
+                    if name.startswith("{"):
+                        # the FILE holds a writer's internal payload as the text of a dynamic (seen 2026-12-25 in bars with no note, written by
+                        # the old empty-bar writer). The filing changes nothing: it says so, and the word the payload stood for is not counted written
+                        if file_it:
+                            self.problem("the_file_holds_an_internal_payload_as_the_text_of_a_dynamic")
+                        name = "(an internal payload, not a dynamic)"
+                    says.append("dynamic " + name)
                 for m in _WORDS.finditer(ln):
                     if RED.lower() not in m.group(1).lower():
                         says.append("words " + m.group(2).strip()[:40])
@@ -247,7 +274,8 @@ class Filing:
 
     def to_json(self) -> Dict[str, Any]:
         return dict(marks=self.marks, notes=self.notes, bars=self.bars, held=self.held, staves=self.staves, decisions=self.decisions,
-                    problems=self.problems, outside=self.outside)
+                    problems=self.problems, outside=self.outside,
+                    letters_filed=True)       # this exporter files each dynamic's letters with their word (`IN_BAR`); an older filing did not
 
 
 def _short(v: Any, n: int = 80) -> Any:

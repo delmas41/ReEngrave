@@ -500,6 +500,21 @@ def view_left(pubs: Sequence[Mapping[str, Any]]) -> str:
     return "".join(out)
 
 
+#: what the filing's own check of the written file can find, in plain words (`mark_ends.Filing.problems`)
+PAYLOAD = "the_file_holds_an_internal_payload_as_the_text_of_a_dynamic"
+PROBLEM_WORDS = {PAYLOAD: "in %s place(s) the file holds a line of the reader's own working notes where a dynamic should stand (a bar with no note in it; found here, not mended)"}
+
+
+def checked_words(problems: Mapping[str, Any]) -> str:
+    """What the check of the written file against the rows found."""
+    count = {k: v for k, v in (problems or {}).items() if k != PAYLOAD}
+    out = ["every note, bar and red mark accounted for" if not count else "<b>NOT all accounted for: %s</b>" % esc(json.dumps(count))]
+    for k, w in PROBLEM_WORDS.items():
+        if (problems or {}).get(k):
+            out.append("<b>%s</b>" % esc(w % fmt(problems[k])))
+    return "; ".join(out)
+
+
 def view_writer(pubs: Sequence[Mapping[str, Any]]) -> str:
     """What the file-writer decided itself: one line for each of EXPORT's own decisions, counted from the rows it filed."""
     out = ['<p class="lede">The last layer does more than copy: it decides things itself while it writes. Each of those decisions now leaves a row. '
@@ -516,7 +531,7 @@ def view_writer(pubs: Sequence[Mapping[str, Any]]) -> str:
                    'mark behind them; %s bars written for a part that has no staff on that system. The file checked against these rows: %s.</p>'
                    '<table class="kinds"><tr><th></th><th>what the file-writer decided</th><th>where</th></tr>%s</table></div>'
                    % (esc(p["name"]), esc(p["work"]), fmt(ex["bars"]), fmt(ex["bars_red"]), fmt(ex["supplied"]), fmt(ex["outside"]),
-                      "every note, bar and red mark accounted for" if not ex["problems"] else "<b>NOT all accounted for: %s</b>" % esc(json.dumps(ex["problems"])), rows))
+                      checked_words(ex["problems"]), rows))
     return "".join(out)
 
 
@@ -561,7 +576,7 @@ def build_page(spec: Mapping[str, Any]) -> str:
             q["decisions"] = [d for a in accts for d in a["export"]["decisions"] if want is None or L.place_of(d[1] or "")[0] in want or L.place_of(d[1] or "")[0] is None]
             q["export"] = dict(bars=sum(a["export"]["bars"] for a in accts), bars_red=sum(a["export"]["bars_red"] for a in accts),
                                supplied=sum(a["export"]["supplied"] for a in accts), outside=sum(v[0] for a in accts for v in (a["export"].get("outside") or {}).values()),
-                               problems={k: v for a in accts for k, v in (a["export"].get("problems") or {}).items()})
+                               problems=dict(sum((collections.Counter(a["export"].get("problems") or {}) for a in accts), collections.Counter())))
         if p.get("ledger"):
             q["truth"] = L.truth_table(json.loads(pathlib.Path(p["ledger"]).read_text())).get(p["plate"])
         if p.get("follow"):

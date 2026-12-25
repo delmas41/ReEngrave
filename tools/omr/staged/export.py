@@ -7618,6 +7618,7 @@ def _place_directions(rec: Record, runs: Dict[str, StaffRun]) -> None:
             guessed = _dynamic_guess(rec, verdict, words)
             if guessed is not None:
                 x, shown, guess = guessed
+                _file_dynamic_letters(rec, sub, _dynamic_words_read(rec, verdict), shown, ", written blue: %s" % guess.get("rule"))
                 cell = run.cells.setdefault(
                     cell_index, Cell(run.page, run.system, run.staff, cell_index))
                 cell.directions.append((x, "dynamics_guess", json.dumps(
@@ -7641,6 +7642,7 @@ def _place_directions(rec: Record, runs: Dict[str, StaffRun]) -> None:
             for text in words:
                 w = by_text.get(text) or {}
                 x = w.get("x_page")
+                _file_dynamic_letters(rec, sub, [w], str(text), ", written blue: spelled from its own ink" if w.get("ink_guess") else "")
                 if w.get("ink_guess"):
                     # ROADMAP 2.644 (switch OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK): a word spelled from the dynamic's own ink where the boxes
                     # spelled another -- GUESSED, written blue carrying both candidates (`adjudicate_dynamic`'s `ink_guess`)
@@ -7653,6 +7655,41 @@ def _place_directions(rec: Record, runs: Dict[str, StaffRun]) -> None:
     _relocate_dynamics_to_their_notes(rec, runs)
     _place_direction_words(rec, runs)
     _place_markings(rec, runs)
+
+
+def _subject_of_row(rec: Record, row_id: Any) -> Optional[str]:
+    """ROADMAP 2.656 r2 (filing only): the mark a GATHER row is about, by the row's id. The table is made once, the first time a filing asks."""
+    table = getattr(rec, "_subject_by_row_id", None)
+    if table is None:
+        table = {o["id"]: o["subject"] for o in rec.observations if "id" in o}
+        table.update((a["id"], a["subject"]) for a in rec.abstentions if "id" in a)
+        rec._subject_by_row_id = table
+    return table.get(row_id) if isinstance(row_id, str) else None
+
+
+def _dynamic_words_read(rec: Record, verdict: Dict[str, Any]) -> List[Dict[str, Any]]:
+    """ROADMAP 2.656 r2 (filing only): the words `adjudicate_dynamic` assembled for this bar, with the letters of each -- from the verdict's own
+    detail, or from the verdict it supersedes where INFER chose among its candidates (the same chain `_dynamic_guess` walks)."""
+    base, seen = verdict, set()
+    while not ((base.get("detail") or {}).get("words")) and base.get("supersedes") and base.get("id") not in seen:
+        seen.add(base.get("id"))
+        nxt = rec.verdict_by_id(base["supersedes"])
+        if nxt is None:
+            break
+        base = nxt
+    return [w for w in ((base.get("detail") or {}).get("words") or []) if isinstance(w, dict)]
+
+
+def _file_dynamic_letters(rec: Record, bar: str, words: Sequence[Dict[str, Any]], text: str, how: str) -> None:
+    """ROADMAP 2.656 r2 (filing only): each letter box of a dynamic word the exporter puts in the bar `bar` is filed as part of that word. The
+    letters are the ones the decision itself lists (`detail.words[].letters`, row ids); a word that lists none files none. Changes nothing."""
+    if _FILED is None:
+        return
+    for w in words:
+        for i in (w.get("letters") or ()):
+            sub = _subject_of_row(rec, i)
+            if sub:
+                _file(sub, _ME.IN_BAR, "a letter of the dynamic '%s'%s" % (text, how), "_place_directions", to=bar)
 
 
 #: ROADMAP 2.550 (flag `OMR_DYNAMIC_AT_ITS_NOTE`): what the last relocation did, by outcome (the lane's measure reads it; nothing else does).
@@ -7745,6 +7782,13 @@ def _relocate_dynamics_to_their_notes(rec: Record, runs: Dict[str, StaffRun]) ->
                 gone = cell.directions.pop(at)
                 if gone[1] == "dynamics_guess":
                     ink_spelled = gone[2]
+                if _FILED is not None:      # ROADMAP 2.656 r2 (filing only): the letters filed to the word follow it to the bar it is written in
+                    _was = f"cell/{cell.page}/{cell.system}/{cell.staff}/{cell.index}"
+                    _now = f"cell/{run.page}/{run.system}/{run.staff}/{int(dest)}"
+                    _old_word = json.loads(gone[2])["text"] if gone[1] == "dynamics_guess" else gone[2]
+                    _FILED.retarget(_was, str(_old_word), _now, str(text), "_relocate_dynamics_to_their_notes")
+                    _decided("_relocate_dynamics_to_their_notes", _was, "dynamic %s written in %s" % (text, _now), _old_word,
+                             "two pieces of one dynamic cut by a barline are written once, at its note" if joined else "a dynamic is written at the note it sounds on")
                 DYNAMIC_MOVED_OUT.setdefault(f"cell/{cell.page}/{cell.system}/{cell.staff}/{cell.index}", []).append(
                     json.loads(gone[2])["text"] if gone[1] == "dynamics_guess" else gone[2])
             cell = run.cells.setdefault(int(dest), Cell(run.page, run.system, run.staff, int(dest)))

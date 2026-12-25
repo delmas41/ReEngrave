@@ -712,6 +712,18 @@ def written_from_filing(F: Mapping[str, Any]) -> Dict[str, Any]:
                 red_word_count=sum(len(v) for v in red.values()))
 
 
+def _word_in_bar(word: str, says: Iterable[str]) -> bool:
+    """Is the word a letter was filed to among the words the FILE holds in that bar (`mark_ends` read them off the bar's own written lines)?
+    A dynamic is written as its own sign or its letters (`dynamic p`, `dynamic sf`), as the blue word `dyn.`, or inside a longer word the
+    text reader read it in (`words p cresc.`)."""
+    for x in says:
+        if x == "dynamic " + word or (word == "dyn." and x.startswith("words dyn.")):
+            return True
+        if x.startswith("words ") and word in x[6:].replace(".", " ").split():
+            return True
+    return False
+
+
 def _end_wired(t: Dict[str, Any], s: str, F: Mapping[str, Any], wr: Mapping[str, Any], grid: Any = None) -> Tuple[str, str, str, bool]:
     """(end, why, filed by, the file says so at its bar) of one mark, from what each layer FILED (ROADMAP 2.656 r2). Nothing is worked out
     here that a layer did not file: the exporter's own rows first (`mark_ends`), then the record's refusal or owner verdict (ADJUDICATE's
@@ -779,6 +791,27 @@ def _end_wired(t: Dict[str, Any], s: str, F: Mapping[str, Any], wr: Mapping[str,
     if refusal is not None and not rows:      # refused as a mark of its kind and the exporter never touched it (a ledger line that is staff-line ink)
         by = "%s: %s" % (refusal["st"], refusal["by"])
         return (E[4], refusal["why"], by, said) if _route(refusal["why"]) else not_written("refused: %s" % refusal["why"], by)
+    letter = (by_what.get(ME.IN_BAR) or [None])[-1]
+    if letter is not None:      # a letter of a word the exporter put in a bar (a dynamic): is that word among the bar's own written lines?
+        by = "EXPORT: %s" % letter[2]
+        bar = letter[3][5:] if (letter[3] or "").startswith("cell/") else None
+        b = bars.get(bar) if bar else None
+        if b is None:
+            return not_written("%s, in a bar that is not in the file" % letter[1], by, bar)
+        named = ME._WORD_NAMED.search(letter[1] or "")
+        word = named.group(1) if named else None
+        if word is not None and _word_in_bar(word, b.get("says") or ()):
+            b_red = list(b.get("red") or [])
+            if "written blue" in letter[1]:
+                return E[1], letter[1], by, bool(b_red)
+            return (E[2], "%s | %s" % (letter[1], b_red[0]), by, True) if b_red else (E[0], letter[1], by, False)
+        return (E[11], "%s: that word is not among the words the file holds in that bar (%s)" % (letter[1], ", ".join(b.get("says") or ()) or "none"),
+                by, bool(b.get("red")))
+    if t["kind"] == "dynamic" and not rows and F.get("letters_filed"):
+        # a dynamic's letter the exporter filed with no word: the bar's reading looked at it and no written word names it. The decision counts
+        # the letters it drops by reason (a duplicate, moved to another staff, inside a read word) and does not say which letter: nothing to repeat
+        return (E[11], "no word of a written dynamic names it, and the decision that read the bar's dynamics does not say which letters it left out (it looked: %s)"
+                % (", ".join(t["cons"][:3]) or "no decision names it"), "none", said)
     if t["kind"] in EVIDENCE_KINDS and t["cons"]:      # a mark never written as itself (a key's sign, a clef, a stem): the decisions that read it
         return E[8], ", ".join(t["cons"][:3]), "the record: the evidence lists of these decisions name it", said
     if t["kind"] == "ink looked at for a rest" and not rows:
