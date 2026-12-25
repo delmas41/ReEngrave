@@ -32,7 +32,6 @@ note's own). Ink an earlier reader already claimed is marked (`held_by_earlier`)
 from __future__ import annotations
 
 import os
-import time
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
@@ -287,7 +286,6 @@ def read_signs_on_page(ink: np.ndarray, staff: np.ndarray, sp: float, boxes: Seq
     every head so found. Returns (`rows`: head subject -> what the ink read there, only where there is something to say; `census`: the page's
     counts -- shapes and places learned, heads asked, heads not found by their ink by why, answers by word). Decides nothing."""
     from . import ink_shape_layer as L
-    t0 = time.time()
     page = L.PageInk(ink, staff, sp, earlier.excuse if earlier is not None else None)
     tc = L.build_type_case(page, boxes)
     reading = L.read_page(page, boxes, tc)
@@ -313,7 +311,7 @@ def read_signs_on_page(ink: np.ndarray, staff: np.ndarray, sp: float, boxes: Seq
                   shapes={k: [int(p.n) for p in tc[k]] for k in L.SIGN_KINDS if k in tc}, shapes_missing=missing,
                   places={k: dict(up_down=round(v["dy"], 3), before_lo=round(v["dx_lo"], 3), before_hi=round(v["dx_hi"], 3), pairs=int(v["n"])) for k, v in places.items()},
                   head_boxes=n_head_boxes, heads_found_by_ink=len(heads), heads_not_found_by_ink=not_found, answers=words, rows=len(rows), rows_for_a_second_box_on_one_head=second_boxes,
-                  excusing_owners=list(EXCUSING_OWNERS), seconds=round(time.time() - t0, 1))
+                  excusing_owners=list(EXCUSING_OWNERS))      # nothing here may differ from one run to the next: the row is part of the record
     return rows, census
 
 

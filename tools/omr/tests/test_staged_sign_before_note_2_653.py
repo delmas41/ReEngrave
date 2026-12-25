@@ -129,6 +129,26 @@ def test_viola_212_a_lost_flat_lying_on_a_staff_line_is_read_plain_from_the_raw_
     assert SBN.tie(row, is_a_note=True, written_sign=None, other_reading=None, sign_tied_elsewhere=None) == ("decide", SBN.R_READ, ["flat"])
 
 
+def test_the_page_row_is_the_same_from_one_run_to_the_next(monkeypatch):
+    """The page's census row is part of the gathered record, so two reads of the same ink file the same row. Taught by round 2's own final page
+    reads (2026-12-25): a wall-clock field in the census made the record differ from run to run with the switch on, though no verdict and no
+    written file moved. Real pixels (the piece round Litolff full size p7 Viola 212), a clock that runs faster every time it is asked."""
+    import time
+    key, m = "sign/lost_flat_viola_212", _META["sign/lost_flat_viola_212"]
+    sh = m["shape"]
+    boxes = [(s, c, [float(v) for v in b]) for s, c, b in zip(m["box_subjects"], m["box_classes"], _Z[key + "/boxes"])]
+    asked = iter(range(10 ** 6))
+    monkeypatch.setattr(time, "time", lambda: float(next(asked) ** 2))
+
+    def read():
+        earlier = SBN.EarlierClaims.from_masks(_bits(_Z, key + "/claims", sh))
+        return SBN.read_signs_on_page(_bits(_Z, key + "/ink", sh), _bits(_Z, key + "/staff", sh), m["sp"], boxes, earlier)
+    (rows_a, census_a), (rows_b, census_b) = read(), read()
+    assert census_a["head_boxes"] > 0                                                  # the page was read
+    assert json.dumps(census_a, sort_keys=True, default=str) == json.dumps(census_b, sort_keys=True, default=str)
+    assert json.dumps(rows_a, sort_keys=True, default=str) == json.dumps(rows_b, sort_keys=True, default=str)
+
+
 def test_viola_54_on_a_page_that_prints_too_few_sharps_is_a_guess_never_plain():
     """Litolff full size p2 Viola bar 54, G-flat 3 (lost the same way). Its page has no sharp shape: OURS, a labelled choice -- the flat is
     filed as a GUESS with the missing kind among its candidates. Round 1 named none there."""
