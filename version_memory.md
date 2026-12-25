@@ -9,7 +9,7 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
-## 2026-12-24 -- ROADMAP 2.640 LANDED (lane-2.640, fdb531afa; branch land-2.640): a mark seen and not written gets a red word at its spot, default ON
+## 2026-12-24 -- ROADMAP 2.640 LANDED (lane-2.640, fdb531afa; merge 85c8ba3d2; branch land-2.640): a mark seen and not written gets a red word at its spot, default ON
 
 `OMR_SEEN_AND_NOT_WRITTEN_GETS_A_RED_WORD` is ON (deny-list: unset or empty = ON; 0, false, no or off is the old file; `seen_not_written.enabled`). STAGED EXPORT (`export._file_seen_not_written`, `lilypond._attach_seen_mark_words`, rules in `seen_not_written.py`, `reach.py`). In a musician's words: a fermata, accent, hairpin, rest or trill we saw and could not attach to a written note now gets a red word at its spot, e.g. "accent unread"; nothing is invented. On Sean's 9 truth pages: 33 words, 27 on their own loss, 4 on right bars; right -> wrong 0; switch 0 = main byte for byte. Landing changed only the flip, the flags rows and the lane's switch test (now a truth table: unset, empty and 1 are ON; 0, false, no, off are OFF).
 
