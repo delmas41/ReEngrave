@@ -58,7 +58,8 @@ RED = "#D00000"
 #: (`head_place_ink.ARC_FOLLOWS_GUESS_WORD`, spelled here so the scorer reads no pipeline module).
 OUR_BLUE_REASON_WORDS = frozenset({"tie or slur: follows a guessed note", "slur end: its curve carried on",
                                    "slur end: its tip just past this note",     # (2.608: `arc_open_end.GUESS_WORD`, `PASSED_WORD`)
-                                   "arc: ends not joined"})     # (2.621: `arc_seen_not_joined.WORD`, the words on an arc seen and not joined)
+                                   "arc: ends not joined",      # (2.621: `arc_seen_not_joined.WORD`, the words on an arc seen and not joined)
+                                   "tie or slur: its ink does not say which"})  # (2.637: `tie_or_slur_by_ink.GUESS_WORD`)
 #: ROADMAP 2.628 r2: the blue words that FLAG a guessed header fact -- "clef" (2.481 / 2.628) and "key" (2.380's guessed key change, 2.628 r2's filled key).
 #: Ours, never printed on the page: not a word of his, so neither right nor wrong nor extra; counted on their own line (`guess_flags_in`).
 GUESS_FLAG_WORDS = frozenset({"clef", "key"})

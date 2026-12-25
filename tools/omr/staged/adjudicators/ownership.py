@@ -7889,6 +7889,257 @@ def kind_unread_drawn(why: Optional[str], b: Dict[str, Any]) -> bool:
     return why in ("step_conflict", "step_unread") and "half_note_head_ink" in (b.get("start_step_source"), b.get("stop_step_source"))
 
 
+def _plain_ink_place(ev: Evidence, key: str) -> Tuple[Optional[int], bool]:
+    """ROADMAP 2.637 rule 2 (`tie_or_slur_by_ink`): `(the line or space the head's own ink reads plainly, or None; whether its place was left between two
+    readings)`. The far-head ledger count where one is filed (an unread count is NO place: page-facts, a far head is placed by its ledger lines only); else
+    the half-note place read along its stem (2.614, the accessor `position.half_note_place_for_arcs`); else the first look at the head's own ink where it
+    reads one place and its box agrees (`head_place_second.plain_step_of`). NEVER the raw row of the ink place reader, never the rounded box position."""
+    from .. import head_place_second as _HPS
+    from .position import half_note_place_for_arcs
+    sub = R.Subject.from_key(key)
+    narrowed = False
+    for p in ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=sub):
+        d = p.detail or {}
+        if "head_place_from_ink" in d and ("head_place_box_disagrees" in d or d.get("head_place_candidates")):
+            narrowed = True
+    v = ev.verdict(Q.NOTEHEAD_POSITION, subject=sub)
+    if v is not None:
+        return (int(v.value) if v.outcome is Outcome.DECIDED and v.value is not None else None), narrowed
+    hn = ev.verdict(Q.HALF_NOTE_HEAD_PLACE, subject=sub)
+    if hn is not None:
+        place = half_note_place_for_arcs(hn.outcome, hn.value, hn.reason, hn.detail)
+        if place is not None:
+            return int(place), narrowed
+    for p in ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=sub):
+        d = p.detail or {}
+        if "head_place_from_ink" in d:
+            return _HPS.plain_step_of(d), narrowed
+    return None, narrowed
+
+
+def _ties_and_slurs_judged_by_ink(ev: Evidence, page: Any, out: List[Dict[str, Any]], items: Sequence[Tuple[Any, Dict[str, Any]]]) -> None:
+    """ROADMAP 2.637 (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`, built OFF; THE RULE AND ITS NEVERS ARE `tie_or_slur_by_ink`'s docstring). The page pass's LAST step:
+    every run the binder WROTE (rule 5: no other run is asked) is judged by its ink --
+      1. each end of the curve belongs to the note whose head's own ink the curve's ink end reaches (`tie_or_slur_by_ink.end_by_ink`, the head's ink from
+         2.608's `notes_of_page`, the curve's own strokes left out); where the ink does not name the binder's head, the curve has no ink ends;
+      2. each head's line or space is the one its own ink reads plainly (`_plain_ink_place`); a head boxed twice takes the place its boxes agree on;
+      3. same line or space, neighbouring notes, same accidental: a tie; another accidental or notes between: a slur; different places: a slur;
+      4. only where a head is in trouble -- its BOX overlaps another head's box by a third (a box test that only says when to ask), or its place was left
+         between two readings -- is the curve asked: a tie's ends stand level, a slur's between two places do not; where it disagrees: BLUE;
+      6. no plain place, or no ink ends (the ink is silent): the run keeps today's answer and stays plain; its `ink_judged` says its kind still comes
+         from the boxes because its ink was silent (`source: box`, `silence: no_ink_end | no_plain_place`, the words in `evidence`), and the page verdict
+         counts them (`detail["kind_from_box"]`, `tie_or_slur_by_ink.box_counts`). The blue version is one named option in the code
+         (`tie_or_slur_by_ink.SILENT_IS_BLUE`, no environment variable); a run already written GUESSED (blue) stays so.
+    BLUE (a troubled head the curve disagrees with) is GUESSED: the run stays written with today's kind and carries `ink_judged_guessed` (both kinds, the words, the reason); EXPORT draws it blue.
+    Rule 7: today's kind and the ink's are both kept in `ink_judged` on the run, whatever is written."""
+    from .. import tie_or_slur_by_ink as TSI
+    from .. import page_arc_bind as PB
+    dts: Dict[Tuple[Any, Any], Tuple[Any, Dict[str, Any]]] = {}
+    for r, dt in items:
+        dts[(r.id, dt.get("piece") if dt.get("trimmed") else None)] = (r, dt)
+    # a page with no stroke map (a record from before the page's ink was mapped) holds no head's ink at all: the rule is not asked there -- nothing on
+    # the page is judged, and nothing is changed (the switch has no evidence to read; this is not rule 6's silent head, which is a head on a mapped page)
+    notes = _open_end_notes(ev, page) if getattr(ev, "log", None) is not None else None
+    if not notes:
+        return
+    ink_of: Dict[str, List[int]] = {}
+    for o, who in (notes.get("owner") or {}).items():
+        for i in who:
+            for k in (notes["heads"][i].get("members") or ()):
+                ink_of.setdefault(str(k), []).append(int(o))
+    strokes = notes.get("strokes") or {}
+    # the stem each head's ink is joined to (`notes_of_page`: a vertical stroke whose ink touches the head's): its strokes, for a slur on the stem side
+    stem_strokes_of: Dict[str, List[int]] = {}
+    by_sid: Dict[int, List[int]] = {}
+    for o, sid in (notes.get("stem_of") or {}).items():
+        by_sid.setdefault(int(sid), []).append(int(o))
+    for sid, his in (notes.get("stem_heads") or {}).items():
+        for i in his:
+            for k in (notes["heads"][i].get("members") or ()):
+                stem_strokes_of.setdefault(str(k), []).extend(by_sid.get(int(sid), ()))
+    # a head's own ink where 2.290's head claim measured it: the claim's OVAL (the head's ink extent, or a head's size on its own ink centre) and its
+    # members (one printed head boxed twice); a head no claim holds keeps the strokes centred in it (`page_stems.head_ink`)
+    oval_of: Dict[str, List[float]] = {}
+    claim_of: Dict[str, Tuple[str, ...]] = {}
+    for crow in ev.rows(Q.CLAIMED_AREA, subject=page):
+        cd_ = crow.detail or {}
+        if cd_.get("standing", "READ") != "READ" or cd_.get("owner") != "head" or not cd_.get("members"):
+            continue
+        ov = cd_.get("oval")
+        mem_ = tuple(sorted(str(k) for k in cd_["members"]))
+        for k in mem_:
+            claim_of[k] = mem_
+            if ov and len(ov) == 4:
+                oval_of[k] = [float(v) for v in ov]
+    staff_memo: Dict[str, Dict[str, Any]] = {}
+    place_memo: Dict[str, Tuple[Optional[int], bool]] = {}
+
+    def staff_of(home: str) -> Dict[str, Any]:
+        if home in staff_memo:
+            return staff_memo[home]
+        st = R.Subject.from_key(home)
+        boxes: Dict[str, Tuple[Any, List[float]]] = {}
+        for row in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=st):
+            bb = (row.detail or {}).get("bbox_page_px")
+            if (row.detail or {}).get("category") == "notehead" and bb and len(bb) == 4 and row.subject.to_key() not in boxes:
+                boxes[row.subject.to_key()] = (row, [float(v) for v in bb])
+        group: Dict[str, Tuple[str, ...]] = {}
+        gid: Dict[str, List[str]] = {}
+        for k, (row, _b) in boxes.items():
+            mg = ev.rows(Q.MARK_GROUP, subject=row.subject)
+            if mg and (mg[-1].detail or {}).get("identity") == "page_head":
+                gid.setdefault(str(mg[-1].value), []).append(k)
+        for mem in gid.values():
+            for k in mem:
+                group[k] = tuple(sorted(mem))
+        for k in boxes:
+            if k in claim_of:
+                group[k] = tuple(sorted(set(group.get(k, (k,))) | set(claim_of[k])))
+        read = {k for k in boxes if _head_usable(ev, k) and _head_read(ev, k)}
+        lines = [r_ for r_ in ev.rows(Q.STAFF_LINES, subject=st) if isinstance(r_.value, (list, tuple)) and len(r_.value) == 5]
+        staff_memo[home] = dict(boxes=boxes, group=group, read=read, lines=[float(v) for v in lines[-1].value] if lines else None)
+        return staff_memo[home]
+
+    for e in out:
+        if not TSI.asked(e):
+            continue
+        got = dts.get((e.get("row"), e.get("piece")))
+        if got is None or not e.get("home"):
+            continue
+        r, dt = got
+        sp = float(dt.get("space_page_px") or 0.0)
+        S = staff_of(str(e["home"]))
+        if sp <= 0:
+            continue
+        own = {int(o) for o in (((r.detail or {}).get("tip_ink") or {}).get("own") or ())}
+        heads = []
+        Ls = S["lines"]
+        half = (Ls[4] - Ls[0]) / 8.0 if Ls else None
+        for k in sorted(S["read"]):
+            if k in oval_of:
+                ink = [oval_of[k]]
+            else:
+                ink = [strokes[o]["box"] for o in ink_of.get(k, ()) if o in strokes and o not in own]
+                if not ink and k in S["boxes"]:
+                    # the head's ink is one piece with the curve's own line (the tie printed touching its head, one stroke on the page map): that
+                    # stroke's ink AT the head -- its extent within the head's box (STILL BOX: the box says how much of the fused stroke is the head)
+                    bb = S["boxes"][k][1]
+                    for o in ink_of.get(k, ()):
+                        if o in strokes and o in own:
+                            sb = strokes[o]["box"]
+                            cut = [max(sb[0], bb[0]), max(sb[1], bb[1]), min(sb[2], bb[2]), min(sb[3], bb[3])]
+                            if cut[2] > cut[0] and cut[3] > cut[1]:
+                                ink.append(cut)
+            if k not in place_memo:
+                place_memo[k] = _plain_ink_place(ev, k)
+            pk_ = place_memo[k][0]
+            stem_end = None
+            sb_ = [strokes[o]["box"] for o in stem_strokes_of.get(k, ()) if o in strokes and o not in own]
+            if sb_ and ink:
+                # the stem's free end: its last space away from the head (stem up: its top; stem down: its bottom)
+                x0_, y0_ = min(b[0] for b in sb_), min(b[1] for b in sb_)
+                x1_, y1_ = max(b[2] for b in sb_), max(b[3] for b in sb_)
+                hy = (min(b[1] for b in ink) + max(b[3] for b in ink)) / 2.0
+                stem_end = [x0_, y0_, x1_, min(y1_, y0_ + sp)] if hy > (y0_ + y1_) / 2.0 else [x0_, max(y0_, y1_ - sp), x1_, y1_]
+            heads.append({"key": k, "group": S["group"].get(k, (k,)), "ink": ink, "stem_end": stem_end,
+                          "level_y": (Ls[0] + pk_ * half) if (half and pk_ is not None) else None})
+        cd = PB.curve_detail(dt, sp)
+        side = _arc_claim.curve_side(cd.get("trace"), sp) if cd else None
+        core = dt.get("core_ends") or [dt["points"][0][:2], dt["points"][-1][:2]]
+        ends_ok: List[Optional[str]] = []
+        ends_rec: List[Any] = []
+        for k_, key in ((0, e["start"]), (1, e["stop"])):
+            g, why = TSI.end_by_ink(core[k_], side, heads, sp, stem_side=(e.get("kind") == "slur"))
+            mine = set(S["group"].get(str(key), (str(key),))) | {str(key)}
+            # the evidence: what ink the binder's own head has on the map (an end the ink does not give to it says why)
+            hk = next((h for h in heads if h["key"] in mine and h["ink"]), None)
+            ink_note = dict(read=str(key) in S["read"], oval=str(key) in oval_of, strokes=len(ink_of.get(str(key), ())),
+                            ink=bool(hk), d_spaces=(round(min(TSI._dist_box(float(core[k_][0]), float(core[k_][1]), b) for b in hk["ink"]) / sp, 3) if hk else None))
+            if g is None:
+                ends_ok.append(TSI.NO_INK_END)
+                ends_rec.append({"none": why, "binder": str(key), "binder_ink": ink_note})
+            elif mine & set(g["group"]):
+                ends_ok.append(None)
+                ends_rec.append({"head": g["head"], "d_spaces": g["d_spaces"]})
+            else:
+                ends_ok.append(TSI.INK_END_ANOTHER_HEAD)
+                ends_rec.append({"head": g["head"], "d_spaces": g["d_spaces"], "binder": str(key), "binder_ink": ink_note})
+        places, pwhy, trouble, trouble_why = [], [], False, []
+        for key in (e["start"], e["stop"]):
+            mem = [m for m in S["group"].get(str(key), (str(key),)) if m != str(key)]
+            own_p, nar = _plain_ink_place(ev, str(key))
+            others = []
+            for m in mem:
+                pm, nm = _plain_ink_place(ev, m)
+                others.append(pm)
+                nar = nar or nm
+            p_, w_ = TSI.place_of_group(own_p, others)
+            places.append(p_)
+            pwhy.append(w_)
+            if nar:
+                trouble = True
+                trouble_why.append([str(key), "place_between_two_readings"])
+            # BOX (when to ask only): a box of this head overlapping another head's box of its bar by a third
+            cell = "/".join(str(key).split("/")[:5]) + "/"
+            mine = set(mem) | {str(key)}
+            for m in mine:
+                if m not in S["boxes"]:
+                    continue
+                for o, (_row, ob) in S["boxes"].items():
+                    if o not in mine and o.startswith(cell) and TSI.boxes_overlap_a_third(S["boxes"][m][1], ob):
+                        trouble = True
+                        trouble_why.append([str(key), "box_overlaps", o])
+        # the curve's two ends for its level: the line's own tips where this piece's end is the run's end, else where the piece's ink stops
+        rd = r.detail or {}
+        te = rd.get("tip_ends")
+        tips = []
+        for k_ in (0, 1):
+            pp, rp = dt.get("points") or [], rd.get("points") or []
+            run_end = (not dt.get("trimmed")) or (pp and rp and abs(float(rp[-k_][0]) - float(pp[-k_][0])) < 0.5)
+            tips.append(te[k_] if (te and len(te) == 2 and run_end) else core[k_])
+        apart = TSI.curve_steps_apart(tips, S["lines"])
+        between = acc = None
+        if e["kind"] == TSI.SLUR and e.get("rule") not in TSI.SAME_PLACE_RULES and places[0] is not None and places[0] == places[1]:
+            # rule 3 asked here: today's binder read two places; the ink reads one -- notes between (today's count, BOX identifies them) and the accidental
+            hd = {}
+            for k, (row, bb) in S["boxes"].items():
+                hd[k] = {"key": k, "cx": (bb[0] + bb[2]) / 2.0, "cy": (bb[1] + bb[3]) / 2.0, "w": bb[2] - bb[0], "h": bb[3] - bb[1], "cell": row.subject.cell or 0}
+            if e["start"] in hd and e["stop"] in hd:
+                ends_g = set(S["group"].get(e["start"], ())) | set(S["group"].get(e["stop"], ()))
+                pool = [h for k, h in hd.items() if k in S["read"] and (k not in ends_g or k in (e["start"], e["stop"]))]
+                between = len(_arc_claim.heads_between(hd[e["start"]], hd[e["stop"]], pool, lambda k: k in S["read"]))
+                if not between:
+                    def t(k):
+                        h = hd[k]
+                        return (S["boxes"][k][0], h["cell"], h["cx"], h["cy"], h["w"], h["h"])
+                    st_ = _accidental_state(ev, t(e["stop"]))
+                    if st_ == "none":
+                        acc = "none"
+                    elif st_ == "printed":
+                        al, ar = _printed_alteration(ev, t(e["start"])), _printed_alteration(ev, t(e["stop"]))
+                        acc = "restated" if (al is not None and al == ar) else ("changed" if (al is not None and ar is not None) else "unread")
+                    else:
+                        acc = "unread"
+        res = TSI.judge(e["kind"], e.get("rule"), (ends_ok[0], ends_ok[1]), (places[0], places[1]), (pwhy[0], pwhy[1]), trouble, apart, between, acc)
+        already_blue = bool(e.get("kind_follows_guessed_head") or e.get("open_end_guessed"))
+        rec = dict(res, today=e["kind"], today_rule=e.get("rule"), ends=ends_rec, ink_places=places, trouble=trouble, trouble_why=trouble_why[:4],
+                   curve_steps_apart=None if apart is None else round(apart, 3))
+        if res.get("silent") and already_blue and res["verdict"] == TSI.BLUE:
+            rec.update(verdict=TSI.KEEP, why="already_written_guessed")
+        e["ink_judged"] = rec
+        v = rec["verdict"]
+        if v in (TSI.TIE, TSI.SLUR) and v != e["kind"]:
+            e.update(kind=v, was=e["kind"], rule="tie_or_slur_by_ink")
+            for fk in ("kind_follows_guessed_head", "open_end_guessed"):
+                if e.get(fk):
+                    e[fk] = dict(e[fk], chosen=v, kind=v, candidates=[v, TSI.SLUR if v == TSI.TIE else TSI.TIE])
+        elif v == TSI.BLUE:
+            # GUESSED: the run stays written with today's kind, its element and notes blue, carrying both kinds as candidates (EXPORT's
+            # `_arc_follows_guess_index`). Not withdrawn: measured on the truth pages (2.637 build), a tie taken out of the file and drawn only as the 2.621
+            # seen curve lost the accidental it carries into the next bar -- his B4 written Bb4 with nothing marked
+            e["ink_judged_guessed"] = TSI.guessed_carrier(e["kind"], rec["why"])
+
+
 @decision(
     quantity=Q.PAGE_ARC_BINDING,
     checkable=Checkable.MIXED,
@@ -8130,6 +8381,9 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
             _open_ends_after_all(ev, page, twin_ctx, used)          # ROADMAP 2.608: after every other rule, the chord's own ties included
         if PB.two_at_one_note_enabled():
             _stacked_tie_and_slur(twin_ctx)          # ROADMAP 2.595 way 2 (b): after every arc is bound, the chord's own ties included
+    from .. import tie_or_slur_by_ink as _TSI
+    if _TSI.enabled():
+        _ties_and_slurs_judged_by_ink(ev, page, out, items)          # ROADMAP 2.637 (built OFF): the LAST step -- every written run judged by its ink
     n_w = sum(1 for e in out if e["status"] == PB.WRITTEN)
     n_a = sum(1 for e in out if e["status"] == PB.ABSTAINED)
     if not any(e["witnesses"] or e.get("unwitnessed") for e in out):
@@ -8140,6 +8394,10 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
         det["found_heads_withheld"] = {"why": "a_found_head_a_second_from_its_stem_mate_arcs_left_as_read", "count": len(withheld),
                                        "by_reason": dict(Counter(str(v.get("why")) for v in withheld.values())),     # round 4
                                        "heads": {k: dict(v) for k, v in sorted(withheld.items())}}
+    if _TSI.enabled():
+        kfb = _TSI.box_counts(out)          # ROADMAP 2.637 rule 6: the written runs whose kind still comes from the boxes because their ink was silent
+        if kfb:
+            det["kind_from_box"] = kfb
     if n_w:
         return Ruling(value=value, reason="bound", used=tuple(dict.fromkeys(used)), detail=det)
     return Ruling(value=value, reason="none_bound", used=tuple(dict.fromkeys(used)), detail=det)

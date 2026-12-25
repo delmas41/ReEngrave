@@ -1,0 +1,16 @@
+('Brahms', 'V1', 'a') nowhere -> WRONG plain 10; nowhere -> blue 1; nowhere -> right plain 13; slur unwritten right 5; tie unwritten right 1; tie wrong right 1
+('Brahms', 'V1', 'c') nowhere -> WRONG plain 10; nowhere -> right plain 13; slur unwritten right 5; tie unwritten right 1; tie wrong right 1
+('Brahms', 'V2', 'a') nowhere -> WRONG plain 10; nowhere -> blue 1; nowhere -> right plain 13; slur unwritten right 5; tie unwritten right 1; tie wrong right 1
+('Brahms', 'V2', 'c') nowhere -> WRONG plain 10; nowhere -> right plain 13; slur unwritten right 5; tie unwritten right 1; tie wrong right 1
+('Brahms', 'V2n', 'a') nowhere -> blue 24; slur unwritten blue 3; slur unwritten right 2; tie unwritten blue 1; tie wrong right 1
+('Brahms', 'V2n', 'c') nowhere -> blue 23; slur unwritten blue 3; slur unwritten right 2; tie unwritten blue 1; tie wrong right 1
+('Brahms', 'V3', 'a') nowhere -> WRONG plain 9; nowhere -> blue 3; nowhere -> right plain 12; slur unwritten blue 1; slur unwritten right 4; tie unwritten right 1; tie wrong right 1
+('Brahms', 'V3', 'c') nowhere -> WRONG plain 9; nowhere -> blue 2; nowhere -> right plain 12; slur unwritten blue 1; slur unwritten right 4; tie unwritten right 1; tie wrong right 1
+('Litolff', 'V1', 'a') nowhere -> WRONG plain 21; nowhere -> blue 21; nowhere -> right plain 34; slur unwritten other kind 3; slur unwritten right 9; slur wrong blue 1; slur wrong right 2; tie unwritten right 4; tie wrong blue 8; tie wrong right 6
+('Litolff', 'V1', 'c') nowhere -> WRONG plain 21; nowhere -> right plain 34; slur unwritten other kind 3; slur unwritten right 9; slur wrong right 2; slur wrong stays 1; tie unwritten right 4; tie wrong right 6; tie wrong stays 8
+('Litolff', 'V2', 'a') nowhere -> WRONG plain 21; nowhere -> blue 23; nowhere -> right plain 32; slur unwritten other kind 3; slur unwritten right 9; slur wrong blue 1; slur wrong right 2; tie unwritten right 4; tie wrong blue 8; tie wrong right 6
+('Litolff', 'V2', 'c') nowhere -> WRONG plain 21; nowhere -> blue 2; nowhere -> right plain 32; slur unwritten other kind 3; slur unwritten right 9; slur wrong right 2; slur wrong stays 1; tie unwritten right 4; tie wrong right 6; tie wrong stays 8
+('Litolff', 'V2n', 'a') nowhere -> blue 76; slur unwritten blue 8; slur unwritten other kind 2; slur unwritten right 2; slur wrong blue 1; slur wrong right 2; tie unwritten blue 4; tie wrong blue 9; tie wrong right 5
+('Litolff', 'V2n', 'c') nowhere -> blue 55; slur unwritten blue 8; slur unwritten other kind 2; slur unwritten right 2; slur wrong right 2; slur wrong stays 1; tie unwritten blue 4; tie wrong blue 1; tie wrong right 5; tie wrong stays 8
+('Litolff', 'V3', 'a') nowhere -> WRONG plain 13; nowhere -> blue 41; nowhere -> right plain 22; slur unwritten blue 4; slur unwritten other kind 2; slur unwritten right 6; slur wrong blue 2; slur wrong right 1; tie unwritten blue 1; tie unwritten right 3; tie wrong blue 11; tie wrong right 3
+('Litolff', 'V3', 'c') nowhere -> WRONG plain 13; nowhere -> blue 20; nowhere -> right plain 22; slur unwritten blue 4; slur unwritten other kind 2; slur unwritten right 6; slur wrong blue 1; slur wrong right 1; slur wrong stays 1; tie unwritten blue 1; tie unwritten right 3; tie wrong blue 3; tie wrong right 3; tie wrong stays 8

@@ -501,6 +501,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.621: pure helpers and the switch (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`, default ON) for the exporter's arc line seen and not joined -- drawn
     # once as a blue dashed curve with its kind open (`export._draw_seen_not_joined`); files no row of its own.
     "arc_seen_not_joined.py",
+    # ROADMAP 2.637: pure rules and the switch (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`, built OFF) for a tie or slur judged by its ink -- read by
+    # `ownership._ties_and_slurs_judged_by_ink` (the page arc pass's last step) and the exporter's guessed arc words; files no row of its own.
+    "tie_or_slur_by_ink.py",
     # ROADMAP 2.629: pure rules and the switch (`OMR_STACCATO_DOT_ON_ITS_OWN`, built OFF) for a staccato dot standing on its own and the head nearest it,
     # read by `rhythm._staccato_on_its_own` and `export._place_dot_role_marks`; files no row of its own.
     "staccato_ink.py",
