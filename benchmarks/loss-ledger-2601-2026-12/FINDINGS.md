@@ -6387,3 +6387,39 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   the `fp`/`f`, `fp`/`p`, `p`/`pp` mismatches; page 0 and Novello p8 (no ownership maps); whether the 16 group-A curves in bars
   where his truth has no curve are right; the looks at crops are controls, not counts. Sheets and working files:
   `probe-CZ/look_B1b.png`, `look_B2.png`, `look_B3.png`, `look_dynB.png`, `sorted760.json`, `dyn405.json`, `tables.txt`.
+
+## Probe CZ round 2 (2.657), the dry run: a red word for a traced curve the file cannot hang on two notes lands on 26 real missing ties and slurs on his pages, on 25 arcs the file already holds and on 5-6 pieces of nothing; the crop-cut "rests" are not rests (2026-12-25 10:28; Opus, read-only, main 00764364b; STAGED; the five saved gathers read through all five stages, MAIN and DRY arms, rules patched in at run time; nothing committed)
+- CAUSE: R1 (the red words "tie or slur unread" at the first end of a curve traced from its ink and refused by
+  `export._draw_seen_not_joined` / `_pair_arcs`) reaches a real loss, but that refusal does not know when the file already
+  holds the same curve by another route, so about half its words name an arc the file has. R2 (a rest cut by the crop edge
+  gets 2.640's word) reaches nothing: by the page image those "rests" are pieces of flags, stems, beams, a rehearsal letter
+  and a "cresc." dot cut at the edge of the staff strip -- about 35 of 36 Brahms words. The never `reader_named_other_ink`
+  was wrong in its wording and right in what it did. PROCESS LESSON: round 1's 14 "truly missing" rests came from the
+  ownership map, which only says the detector called that ink a rest, and "his bar holds a rest" then scored a flag as a hit.
+  Two checks before a word is called a hit: the look at the page, and whether the file already holds the mark.
+- CONTROL: the MAIN arm is byte-identical to the five reference files, MusicXML and LilyPond; export-only arms equal full
+  reads (MAIN on all five; DRY on Novello) [probe].
+- WORDS GAINED, version 2 (R1 only, with one more never: not where the word's note stands more than 3 staff spaces from the
+  curve's own end ink): br014 21, f013 18, f0259 25, f078 3, Novello 10 = 77. Version 1 (both rules): R1 26 / 20 / 29 / 3 / 11,
+  R2 37 / 1 / 2 / 0 / 8. NOTHING ELSE MOVED: with the red direction blocks of the two words removed the DRY file equals MAIN
+  character for character on all five; the LilyPond source differs only by the same red markups (br014 compiled; the others
+  not). The LilyPond twin carries fewer words than the MusicXML (br014 25 of 26; MAIN already drops words the same way,
+  hairpins 11 against 7) -- not traced.
+- AGAINST HIS BARS, version 2 (a word's bar matched by BOX; "useful" = the scorer finds an arc of his bar missing from our
+  file; "redundant" = every arc of his bar is right in our file, a bar-level test; Litolff truth CARRIED, not approved):
+  Brahms pp 1,4: 18 words, 8 useful, 9 redundant, 1 noise; Litolff: 39 words, 18 useful, 16 redundant, 4 noise, 1 near.
+  Right -> wrong 0 and unwritten -> wrong 0 on all nine truth pages, both versions; judged totals equal in both arms
+  (Brahms 77 right / 9 wrong; f013 2/5; f0259 3/5; f078 1/1).
+- THE MANAGER LOOKED at the sheet of the 26 useful words: all 26 are printed ties or slurs, and MOST SHARE ONE SITUATION --
+  a tie that leaves the LAST note of a bar and runs over the barline, very often the last bar of the system (Brahms p4 cell 8
+  on six staves; f013 p1 cell 14 on seven staves), refused as "both ends came out at one note of ours" or "our file has the
+  two notes in two voices". OURS: the likeness is the FAR END of a curve that crosses the barline or the system break being
+  bound back to the note it started from (or left with no partner); the cause is upstream in the binding, and a join would
+  write the tie itself where a red word only flags it. Not yet counted both ways -- round 3.
+- "REASON FILED, THE FILE SILENT AT ITS BAR", MAIN -> version 2: 244 -> 224, 146 -> 140, 159 -> 135, 113 -> 112, 98 -> 92.
+- PROOF OF REACH: line 3 for the red word, version 2: 77 words over five reads, changes 0 right, invents 0; of 57 on truth
+  pages 26 useful, 25 redundant, 5-6 noise. NOT YET A LANE: it needs the never "not where the file already holds an arc at that
+  note", untried. R2 is NOT a lane.
+- NOT VERIFIED: the redundant label note by note; Novello's words and Brahms p0 (no truth); LilyPond compiled for br014 only;
+  why Litolff words all stand at onset 0 (2.640's own placement rule). Sheets: `probe-CZ2/sheets/1_R1_hits_useful_t3.png`,
+  `2_R1_noise_v1.png`, `3_R2_all_v1.png`, `4_R1_hits_redundant_t3.png`; each word with its verdict in `probe-CZ2/*/*.place.json`.
