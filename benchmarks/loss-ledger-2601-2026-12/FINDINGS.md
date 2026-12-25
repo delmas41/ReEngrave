@@ -5886,3 +5886,88 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   (rule fixed before the final count); 1 could not be confirmed (a Brahms staccato not visible on the crop).
 - NOT VERIFIED: the Litolff truth is carried; by-bar credits; "sign" is our own kind; which un-re-run switches change GATHER
   rows was taken from git log; nothing looked at by the manager on the page.
+
+## 2.656 round 1: everything that happens at every layer -- every mark followed to exactly one end, a small account file beside each read, and a page that shows it (2026-12-25 01:17; a Fable agent, fifty-five minutes; branch `lane-2.656` b05422115, NEW FILES ONLY: `tools/omr/staged/layers.py` (1,413 lines; CLI build | show | nothing | compare | truth | follow), `layers_page.py`, `tools/omr/tests/test_staged_layers.py` (14 tests from real rows) and its fixture, `out/print/layers-1225/layers.html` + five PNGs; STAGED; Probe CW's fresh reads of main for the four truth records, a plain re-adjudication for Novello; the manager checked the branch holds new files only and looked at the page's whole-picture and bar-by-bar views; every count is the lane's)
+- CAUSE: we could only ever say what was lost because only losses left a row. EXPORT files a per-mark fate for noteheads and
+  rests only, no saved read keeps it, and EXPORT makes decisions of its own that file nothing (a tied note's sign, a chord's
+  value, a whole-bar rest); each lane wrote its own side dump, so no two tables counted the same thing. PROCESS LESSON: an
+  account follows every mark to exactly ONE end and is checked against a total it did not compute.
+- THE EVENTS, per stage: the boxes -- drawn; drawn by a second look; found from ink with no box; a second-look proposal not let
+  in. GATHER -- a reading taken; a reader looked and could not say. ADJUDICATE -- settled; settled as "this box is not that
+  mark"; narrowed; left open. EVALUATE -- supplied; changed; confirmed; settled a narrowing. INFER -- filled a gap; chose among
+  candidates. EXPORT -- written plain; blue; in a red bar; hidden copy; second box or another mark's ink; given to a written
+  note; used to read another; not written, bar red; NOT WRITTEN AND NOTHING SAYS SO; end not known (0 on all five reads).
+- WHAT EACH STAGE DID (Breitkopf pp 1, 4 | full-size Litolff 7 pp | Novello pp 4, 5, 8): marks followed 9,768 | 20,118 | 3,700;
+  boxes drawn 8,605 + 104 by a second look + 1,059 from ink | 18,389 + 202 + 1,527 | 3,200 + 78 + 422; second-look proposals not
+  let in 2,153 | 3,247 | 1,110; GATHER readings 130,365 (could not say 12,769) | 298,324 (33,884) | 54,748 (5,607); ADJUDICATE
+  settled / narrowed / open 26,696 / 52 / 9,603 | 66,975 / 381 / 22,384 | 9,846 / 126 / 4,135; EVALUATE supplied / changed /
+  confirmed 4,356 / 639 / 46 | 8,727 / 1,574 / 68 | 1,370 / 204 / 16; INFER guesses 4 | 27 | 14.
+- HOW THE MUSIC'S MARKS ENDED (6,785 | 12,415 | 2,273): written plain 1,532 | 4,201 | 463; blue 116 | 507 | 147; written in a
+  red bar 270 | 270 | 183; given to a written note 1,380 | 1,190 | 281; a second box or another mark's ink 2,615 | 5,203 | 763;
+  not written, bar red 111 | 144 | 181; NOT WRITTEN AND NOTHING SAYS SO 210 (3.1%) | 396 (3.2%) | 111 (4.9%).
+- THE "NOTHING" ENDS BY KIND: Breitkopf 210 -- tie box 67, dot 38, rest 36 (32 clipped by the crop edge), curve 31, slur box
+  12, sign 11, note 11, arpeggio line 3, articulation 1. Litolff 396 -- tie box 112, sign 82 (65 with no head to belong to),
+  curve 64, dot 55, note 41 (23 with no reason on record), slur box 18, articulation 17 (16 refused as a ledger line), rest 4,
+  ornament 2, tie 1. Novello 111 -- note 34 (30 refused as too narrow), dot 28, curve 17, rest 10, sign 8, tie box 8, slur box
+  5, hairpin 1. (The manager's look at one Brahms bar: two of its "signs" are boxes on stem ink -- a "nothing" end is not
+  always a printed mark; the count is of boxes, each still owed a word by rule 4.2.)
+- WITH HIS TRUTH (first lost per stage; agrees with Probe CW, both reading CW's ledger -- a computation, not a check): Breitkopf
+  boxes 19, GATHER 21, ADJUDICATE 66, EXPORT 16, hanging 64, cannot tell 22, right 3,887 of 4,095, ours extra 52; Litolff
+  (carried truth) 33, 29, 226, EVALUATE 9, EXPORT 21, hanging 180, cannot tell 56, right 9,692 of 10,246, extra 82.
+- RIGHT AT ONE LAYER, WRONG AT THE NEXT (notes only): `apply_printed_accidental` turned 197 wrong pitches right and 1 right
+  wrong on Breitkopf, 280 and 7 on Litolff; `share_stem_value` made 6 right lengths wrong on Litolff and repaired none (carried
+  truth -- for his tiles before anything is concluded); `infer:carry_clef_past_unread_mark` left 7 wrong, 1 right on Litolff;
+  the file writes something other than the last decision on record for 47 right answers on Breitkopf, 51 right and 9 wrong on
+  Litolff.
+- SURPRISES [lane]: EVALUATE supplies every pitch (ADJUDICATE never decides one); about two thirds of detector tie boxes are
+  refused as staff-line ink (757 of 1,165 | 1,622 of 2,218 | 213 of 256); EXPORT decides and leaves no row; three deciders are
+  in no registry (`reconcile_group_owners`, `reconcile_dot_owners`, `reconcile_unjoined_dots`); no ink-only reader supplies a
+  written NOTE today (every written note starts from a detector or second-look box; only the unboxed-rest reader writes from ink:
+  1 | 14 | 3 rests); 158 notes and 47 rests in the Litolff files carry no box stamp -- all 158 in the Contrabass part, probably
+  the shared Cello staff written twice, not proven.
+- STORAGE, recommended and built: ONE small account file beside each read (one row per mark: box, readers, decisions in order,
+  its one end; keyed by page, system, staff, cell and the mark's place -- two reads paired by place, never by box id);
+  everything else derived on each call. Measured: 661 KB (Breitkopf), 1.47 MB (three Litolff reads), 231 KB (Novello) against
+  today's 518 MB mini-record + 39 MB of side dumps for the one Brahms read; build 2.7-7.5 s; show under 1 s. `layers compare A
+  B` = what moved at every layer between two reads. Would replace the mini-record / extra / signs / trace side dumps, the loss
+  ledger's by-stage side, and lane-built tables.
+- ROUND 2 WOULD WIRE (on Sean's word): register the modules; write the account at the end of every read; fates for every kind,
+  not only heads and rests; a row for each of EXPORT's own decisions; the three reconcile deciders registered; the late ink
+  readers filing their ink claims so the ink account is the finished read's (Probe CY's finding).
+- TESTS [lane]: its 14 pass; `test_staged_check.py` fails on `staged.reach` naming the two new modules unregistered (round 2).
+  Whole fast tier NOT run.
+- NOT VERIFIED: every count; the Litolff truth is carried; "given to a written note" ends are derived, not filed by the
+  exporter; 12 Breitkopf and 127 Litolff heads and rests are not written with no reason on record; the page was not tried on a
+  phone.
+
+## TWO LANES LANDED ON THE THIRD SHARED TEST RUN (2026-12-25 01:22; a fresh Sonnet conductor; main 2d3db041a; the manager verified on main: both lane heads are ancestors, both switches read ON for unset, "", 1, on and OFF for 0, off, false, no from a fresh python, `docindex --check` 0/0/0, `flow_map --check` current, and read the tier's own summary line)
+- LANDED: 2.644 a dynamic's letters re-read from its own ink (`OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK`, merge 03807ff4a) and
+  2.652 a flat stacked with another sign read from its own upright (`OMR_STACKED_FLAT_READ_FROM_ITS_OWN_UPRIGHT`, merge
+  2462dc6d3); flip and notes 64c71d2e5. Authority: Sean 12-14 "Land anything that is finished and meets our general criteria";
+  12-25 "Standing rule".
+- THE ONE FAST TIER on the merged tree: 15375 passed, 15 skipped, 6 xfailed, 0 failed, 20 min 54 s. No lane dropped. It ran
+  before two notes-only merges of main, covered by a 20-test document set [conductor].
+- CHECKS [conductor]: `staged.check` TOTAL 261 (five stale "built OFF" comments for 2.644 reworded: 266 -> 261);
+  `stale_default_text` open 0; reach 0 unregistered. Conflicts only in generated and table documents.
+- WHAT MOVED: see "2.644 final" and "2.652 final" above. Twenty-four switches ON since the 20261223-night re-gather, none
+  measured on a whole movement; the full re-gather waits for Sean's word (DECISIONS 2026-12-25).
+- NOT VERIFIED: nothing was read on pages at the landing (by rule: a landing measures nothing new).
+
+## Probe CX: the ledger-owner rule held since October changes nothing today -- a later ruling cut off the path it acts on (2026-12-25 01:27; Opus, read-only; Sean: "Let's try this one out and see what happens - I am not super hopeful so don't spend too much time on it. Probe it"; STAGED, INFER; `OMR_INFER_LEDGER_OWNER_HEADS=1` against unset on today's main, Brahms br014 and full-size Litolff f013, f0259, f078; the manager compared the four written files of the two arms -- identical -- and read the 2.154 comment in `inferences.py`; files `probe-CX/` in the manager's scratchpad)
+- CAUSE: since 2.154 landed (Sean 2026-10-16: the bar "can confirm"), `collapse_narrowed_by_bar` throws away every length the
+  bar picks in a bar of more than one event; the only pick that survives is the one-event guess (2.158). The held switch lets a
+  ledger-owned head beyond the staff count in its bar -- so it can only matter in a bar holding ONE event whose head stands
+  beyond the staff with its owner decided by its ledger lines. No such bar is on the truth pages. The hold was set 10-15, 2.154
+  landed the next day: the switch has had nothing to act on for ten weeks. PROCESS LESSON: before re-testing a held switch,
+  check whether a later ruling already closed the path it acts on -- the code and one dry-run count would have said "no reach"
+  in ten minutes, without two page-read slots.
+- COUNTS: 0 bars and 0 notes change on all four records; written file, verdicts, rows and mini-record byte-identical between
+  the arms [probe]; the four written files identical [manager's cmp]. Judged totals identical. Dry reach [probe]: bars holding
+  a narrowed length that the switch would pass -- Brahms 7 of 24, Litolff 9 of 42 -- every one then dropped by 2.154; one-event
+  bars it passes: 0 of 8.
+- OCTOBER'S TILES: tile 10 is full-size p2 bar 73 -- today both heads are decided quarters and the whole rest a whole rest,
+  right by the carried truth without the switch. Tile 6 was pocket p5 = full-size p4, not among our pages.
+- PROOF OF REACH: reads 0, changes 0 right, invents 0. NOT A LANE. The probe's suggestion: retire the switch as dead (put to
+  Sean; it is his held switch). It would matter again only if 2.154 were loosened or the 2.597 two-length rules turned on.
+- NOT VERIFIED: that 2.154 drops each passed bar is read from the code, not traced in a run; "beyond the staff" in the reach
+  count is the probe's approximation; no page was looked at (nothing changed).
