@@ -1,4 +1,4 @@
-"""ROADMAP 2.626 (flag `OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING`, built OFF): A NOTEHEAD THAT TOUCHES A DYNAMIC KEEPS ITS OWN INK.
+"""ROADMAP 2.626 (flag `OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING`, built OFF, now default ON): A NOTEHEAD THAT TOUCHES A DYNAMIC KEEPS ITS OWN INK.
 STAGED ADJUDICATE `notehead_precision._on_a_dynamic_letter_refusal` (+ `closed_ring_of_its_own`, `_hollow_ring_kept`).
 
 Sean 2026-12-02: *"My gut is that it should go to whichever symbol would be harder to read without the ink. Since words are pretty easy

@@ -180,12 +180,26 @@ class TestTheCalibrationPoint(unittest.TestCase):
                         "either the repair was reverted or PAGE_FRAME_KEYS "
                         "stopped matching it")
 
-    def test_it_is_the_only_exempt_row(self):
+    def test_the_exempt_decisions_are_the_four_that_read_a_page_frame_key(self):
         """⚠️ If this ever fails it is INFORMATION, not necessarily a fault:
         another decision started reading a page-frame key. Update the
-        expectation deliberately."""
+        expectation deliberately.
+
+        ROADMAP 2.654 updated it deliberately (it was
+        `test_it_is_the_only_exempt_row`, `onset_column` alone, red since
+        2d76c8668): three decisions built since pool per-cell rows across
+        cells and each reads a page-frame key (`bbox_page_px`, `x_page`) to
+        do it -- `dynamic_anchor` (2.68, 2d76c8668, 2026-10-09),
+        `page_arc_binding` (2.274, 60e044e79, 2026-11-08) and
+        `tremolo_binding` (2.458, cddff715e, 2026-12-12). A fifth fails here
+        and is added the same way, with its commit."""
         exempt = [r for r in self.s["scope_vs_frame"] if r[5]]
-        self.assertEqual([r[0] for r in exempt], ["onset_column"])
+        self.assertEqual(sorted({r[0] for r in exempt}),
+                         ["dynamic_anchor", "onset_column", "page_arc_binding",
+                          "tremolo_binding"])
+        for r in exempt:
+            with self.subTest(decision=r[0], quantity=r[2]):
+                self.assertTrue(set(r[5]) & set(meaning.PAGE_FRAME_KEYS))
 
 
 class TestItCanFail(unittest.TestCase):

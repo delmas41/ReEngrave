@@ -1,4 +1,4 @@
-"""ROADMAP 2.626 round 2 (switch `OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING`, built OFF): A NOTEHEAD THAT TOUCHES A DYNAMIC KEEPS ITS OWN
+"""ROADMAP 2.626 round 2 (switch `OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING`, built OFF, now default ON): A NOTEHEAD THAT TOUCHES A DYNAMIC KEEPS ITS OWN
 INK -- the dynamic's word claim gives the head's ring or oval back (STAGED GATHER, `word_ink.head_own_ink` / `heads_given_back`, called in
 `gather.gather_page_claims`).
 
