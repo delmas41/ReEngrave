@@ -581,6 +581,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.331 step 3. The generated data-flow map (`docs/data-flow.md`): reads the SOURCE of every stage, calls the flag predicates under
     # the defaults, files no row and decides nothing (`DERIVED_CHECK = True`). `reach.live_producers` / `reason_words` use its derivation.
     "flow_map.py",
+    # ROADMAP 2.650 round 1. The provenance registry and table (`python3 -m tools.omr.staged.provenance`): READS a saved record and its written
+    # file and says, per written value, whether ink or a box answered; files no row, names no quantity to a stage, decides nothing (`DERIVED_CHECK = True`).
+    "provenance.py",
     # ⚠️ ROADMAP 3.4. `review/server.py` is the STAGE REVIEW viewer: it
     # SHOWS a saved record to a human and writes his corrections to a
     # sidecar. It runs no stage and decides nothing — its export figures are
