@@ -7669,6 +7669,8 @@ def word_dynamic_in_its_own_bar_on() -> bool:
 
 
 def _observation_by_id(rec: Any, oid: str) -> Optional[Dict[str, Any]]:
+    if not oid or not hasattr(rec, "observations"):
+        return None
     idx = rec.__dict__.get("_obs_by_id")
     if idx is None:
         idx = rec.__dict__["_obs_by_id"] = {o["id"]: o for o in rec.observations}
