@@ -246,11 +246,6 @@ def step_enabled() -> bool:
     return os.environ.get(STEP_ENV, "1").strip().lower() not in ("0", "false", "no", "off", "")
 
 
-def is_step_read(detail: Optional[Dict[str, Any]]) -> bool:
-    """A `Q.GLYPH_BOX` detail of a head 2.461 read at its step."""
-    return is_dyad(detail) and (detail or {}).get("read_as") == STEP_SOURCE_READ
-
-
 def _ledger_run_sp(b: Any, y: float, x0: float, x1: float, sp: float, half_width: float = 0.25) -> float:
     """The longest row of ink (staff spaces) within `half_width` spaces of `y` that runs through the head's columns `x0..x1`."""
     import numpy as np
