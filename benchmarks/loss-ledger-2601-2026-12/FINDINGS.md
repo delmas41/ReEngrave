@@ -4810,3 +4810,24 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   reader was not replayed at the 17 lost signs; the whole-bar rest crops `wr_*.png` are mis-placed -- ignore them.
 - FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CM/` -- `crop.py`, `signs.py`, `dots.py`,
   `crops/lost_signs.png`, `crops/dot_*.png`, `crops/rests3.png`.
+
+## Probe CM, round 2 -- CLOSED: the 82 narrow black-head refusals on Novello are not heads; six whole notes are lost there for another cause (2026-12-24, back 20:50 by the machine clock; the same Opus agent, read-only; STAGED ADJUDICATE, `notehead_precision._too_narrow`; the probe's look at sheets of all 82 boxes on pages it rendered itself, NOT opened by the manager; the Novello record is of 12-22)
+- CAUSE (the probe's): 73 of the 82 boxes are not noteheads -- 51 are the bumps of a wavy trill line on page 8, 17
+  tremolo slashes on a half note's stem, 2 beam ink, a dynamic f, a rest or flag, a speck. The other 9 boxes sit on 6
+  real WHOLE notes, each box covering part of one, and all 6 notes are missing from the written file. The width test
+  is right to refuse those boxes as black heads; what loses the notes is that nothing boxes or reads a whole note as a
+  whole note (Probe CH round 3's gap), not the 1.0-space number.
+- PROCESS LESSON (the probe's): a refusal count at a fixed number is looked at on the print before it is called a size
+  loss. The boxes were narrow because they held a fragment, not because Novello prints narrow heads.
+- INK OR BOX: the test divides the detector BOX's width by the staff space. A box value.
+- THE OTHER SIDE: 476 black-class boxes on those three pages pass and are kept; the written file holds 561 notes there.
+- THE PAGE'S OWN SIZES (already filed on the record): black head 1.21-1.27 spaces wide (12, 34, 80 clear lone heads on
+  pp 4, 5, 8); whole note 1.94 from 6 on page 8, too few on pp 4 and 5. The refused boxes on the whole notes are
+  0.64-0.82 wide. DRY RUN with the page's black width in place of 1.0: reads 0 of the 6.
+- VERDICT: not a lane for the width test, on any of the three publishers. TO THE LEDGER under its own cause: a whole
+  note never boxed or read as a whole note -- 6 lost on three Novello pages; its size is on file and no reader asks
+  it. (The second code read, out tonight, has "never seen" as its first door.)
+- NOT VERIFIED (the probe's): its rendered pages agree with the pipeline's ink map on about 55% of ink pixels (another
+  threshold; the boxes land on their marks in every tile); "tremolo" is its reading of the shape.
+- FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CM/r2/` -- `narrow_0..2.png` (all 82), `hollow9.png`
+  (the nine boxes on whole notes, written notes in blue), `boxes.json`.
