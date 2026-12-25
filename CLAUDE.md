@@ -301,7 +301,7 @@ when we go looking for the next lane it doesn't send us on a dead end?"*, shown 
 wording is ours): a lane opens only on three lines written in its ROADMAP row by a PROBE of about an hour (a cheap
 agent or the manager; a probe is not a lane and builds nothing in the pipeline): (1) ONE ink situation, counted both
 ways -- lost and right -- on both publishers' truth pages, by the reader's own rule (never an overlap count, a look
-at a crop, or a category of his truth); (2) the rule in a musician's words with its never -- his, or asked of him on
+at a crop, or a category of his truth; ink claimed or unclaimed is counted by `claim_readout ink`, never on a map the probe builds: 2.643); (2) the rule in a musician's words with its never -- his, or asked of him on
 one sheet of six lost and six right: "what makes these the same mark?"; (3) a dry run of that rule on every lost and
 every right case, outside the pipeline: reads X, changes 0 right, invents 0. The lane's size is X; where the three
 cannot be written it is not a lane yet. A lane's leftovers go back to the loss ledger (ROADMAP 2.601), never to
