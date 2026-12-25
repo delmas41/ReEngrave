@@ -12,28 +12,29 @@ the same guess list a sign seen and not tied (2.638) uses, never a second way.
 """
 from __future__ import annotations
 
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Sequence
 
 from ..adjudicate import Checkable, Evidence, Ruling, decision
 from .. import sign_before_note_ink as SBN
-from ..record import Candidate, Kind, Outcome, Q, Scope
+from ..record import Candidate, Kind, Outcome, Q, Scope, Subject
 
 
-def _signs_of_the_staff(ev: Evidence, staff: Any) -> Dict[str, Any]:
-    """What the other readers hold on this staff: `written` {note key: alteration} from every DECIDED owner; `owner_of` {sign key: note key};
-    `guessed` {note key: kind} from 2.638's narrowed ties."""
+def _signs_of_the_staves(ev: Evidence, staves: Sequence[Any]) -> Dict[str, Any]:
+    """What the other readers hold on these staves (the note's own; and, where its head is boxed from two staves, the other box's): `written`
+    {note key: alteration} from every DECIDED owner; `owner_of` {sign key: note key}; `guessed` {note key: kind} from 2.638's narrowed ties."""
     written: Dict[str, str] = {}
     owner_of: Dict[str, str] = {}
-    for v in ev.verdicts(Q.ACCIDENTAL_OWNER, scope=Scope.SELF_AND_DESCENDANTS, subject=staff):
-        if v.outcome is Outcome.DECIDED and isinstance(v.value, str):
-            owner_of[v.subject.to_key()] = v.value
-            written[v.value] = str((v.detail or {}).get("alteration") or "a sign")
     guessed: Dict[str, str] = {}
-    for v in ev.verdicts(Q.SIGN_BY_ITS_INK, scope=Scope.SELF_AND_DESCENDANTS, subject=staff):
-        if v.outcome is Outcome.NARROWED:
-            for t in (v.detail or {}).get("ties") or ():
-                if t.get("note") and t.get("kind"):
-                    guessed.setdefault(str(t["note"]), str(t["kind"]))
+    for staff in staves:
+        for v in ev.verdicts(Q.ACCIDENTAL_OWNER, scope=Scope.SELF_AND_DESCENDANTS, subject=staff):
+            if v.outcome is Outcome.DECIDED and isinstance(v.value, str):
+                owner_of[v.subject.to_key()] = v.value
+                written[v.value] = str((v.detail or {}).get("alteration") or "a sign")
+        for v in ev.verdicts(Q.SIGN_BY_ITS_INK, scope=Scope.SELF_AND_DESCENDANTS, subject=staff):
+            if v.outcome is Outcome.NARROWED:
+                for t in (v.detail or {}).get("ties") or ():
+                    if t.get("note") and t.get("kind"):
+                        guessed.setdefault(str(t["note"]), str(t["kind"]))
     return dict(written=written, owner_of=owner_of, guessed=guessed)
 
 
@@ -65,20 +66,28 @@ def adjudicate_sign_before_note(ev: Evidence) -> Ruling:
     key = ev.subject.to_key()
     refused = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD)
     is_a_note = not (refused is not None and refused.outcome is Outcome.DECIDED and refused.value is True)
-    held = _signs_of_the_staff(ev, ev.subject.at(Kind.STAFF))
+    # one head boxed twice is ONE note: a sign another reader gave either box is this note's sign
+    same_note = [key] + [str(k) for k in (det.get("boxes_on_this_head") or ()) if str(k) != key]
+    staves = {}
+    for k in same_note:
+        st = Subject.from_key(k).at(Kind.STAFF)
+        if st is not None:
+            staves.setdefault(st.to_key(), st)
+    held = _signs_of_the_staves(ev, list(staves.values()))
+    written = next((held["written"][k] for k in same_note if k in held["written"]), None)
+    guessed = next((held["guessed"][k] for k in same_note if k in held["guessed"]), None)
     elsewhere: Optional[str] = None
     for s in det.get("signs_on_this_ink") or ():
         if float(s.get("share") or 0.0) >= SBN.SAME_SIGN_SHARE:
             to = held["owner_of"].get(str(s.get("subject")))
-            if to is not None and to != key:
+            if to is not None and to not in same_note:
                 elsewhere = to
                 break
-    what, reason, kinds = SBN.tie(det, is_a_note=is_a_note, written_sign=held["written"].get(key), other_reading=held["guessed"].get(key),
-                                  sign_tied_elsewhere=elsewhere)
+    what, reason, kinds = SBN.tie(det, is_a_note=is_a_note, written_sign=written, other_reading=guessed, sign_tied_elsewhere=elsewhere)
     common = dict(tier=det.get("tier"), words=det.get("words"), centre=det.get("centre"), extent=det.get("extent"), ink_px=det.get("ink_px"),
-                  claims_px=det.get("claims_px"), values_from="ink")
+                  claims_px=det.get("claims_px"), same_head_as=det.get("same_head_as"), values_from="ink")
     if reason == "a_sign_is_already_written":
-        return Ruling.abstain("a_sign_is_already_written", written=held["written"].get(key), the_ink_read=det.get("kind"),
+        return Ruling.abstain("a_sign_is_already_written", written=written, the_ink_read=det.get("kind"),
                               candidates=det.get("candidates"))
     if reason == "not_a_note":
         return Ruling.abstain("not_a_note", the_ink_read=det.get("kind"))
@@ -91,7 +100,7 @@ def adjudicate_sign_before_note(ev: Evidence) -> Ruling:
                       detail=dict(common, alteration=SBN.ALTERATION_OF_KIND[kind], rule=SBN.RULE_WORDS))
     cands: List[Candidate] = [Candidate(value={"sign": None}, support=1.0)] + [Candidate(value={"sign": k}, support=1.0) for k in kinds]
     detail = dict(common, kinds=list(kinds), alterations=[SBN.ALTERATION_OF_KIND[k] for k in kinds], tied_to=elsewhere,
-                  other_reading=held["guessed"].get(key), rule=SBN.RULE_WORDS)
+                  other_reading=guessed, rule=SBN.RULE_WORDS)
     if reason == "sign_joined_to_other_ink":
         return Ruling.narrow(cands, "sign_joined_to_other_ink", used=(row.id,), **detail)
     if reason == "page_lacks_a_sign_shape":

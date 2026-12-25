@@ -130,6 +130,16 @@ class EarlierClaims:
                 hit = small[np.clip((ys * self.sc).astype(np.int64), 0, small.shape[0] - 1), np.clip((xs * self.sc).astype(np.int64), 0, small.shape[1] - 1)]
                 self.excuse[ys[hit], xs[hit]] = True
 
+    @classmethod
+    def from_masks(cls, barline: np.ndarray, excuse: Optional[np.ndarray] = None) -> "EarlierClaims":
+        """The same register from a barline's ink mask already cut out (a saved piece of a page): no page map, so no page strokes."""
+        self = cls.__new__(cls)
+        self.shape = barline.shape
+        self.sc, self.lab, self.owner_of, self.sign_of = 1.0, None, {}, {}
+        self.barline = barline.astype(bool)
+        self.excuse = self.barline.copy() if excuse is None else excuse.astype(bool)
+        return self
+
     def held(self, mask: np.ndarray, org: Tuple[int, int], signs: Optional[Dict[str, int]] = None) -> Dict[str, int]:
         """{owner: pixels of this ink that owner already holds}; `signs`, when given, is filled {sign glyph key: pixels} for the ink an earlier
         sign reader claimed."""
@@ -199,26 +209,14 @@ def _fit_row(f: Dict[str, Any]) -> Dict[str, Any]:
                 between=list(f["between"]), rival_only=bool(f["rival_only"]))
 
 
-def read_signs_on_page(ink: np.ndarray, staff: np.ndarray, sp: float, boxes: Sequence[Tuple[str, str, Sequence[float]]],
-                       earlier: Optional[EarlierClaims] = None, *, lacking_is_a_guess: bool = True,
-                       keep: Optional[Dict[str, Any]] = None) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, Any]]:
-    """One page: learn its own shapes, find its heads by their ink, learn where it puts each sign against its head, then read the sign before
-    every head so found. Returns (`rows`: head subject -> what the ink read there, only where there is something to say; `census`: the page's
-    counts -- shapes and places learned, heads asked, heads not found by their ink by why, answers by word). Decides nothing."""
+def rows_of(ans: Dict[str, Dict[str, Any]], heads: Sequence[Dict[str, Any]], places: Dict[str, Dict[str, Any]], type_case: Dict[str, Any],
+            earlier: Optional["EarlierClaims"] = None, reading: Any = None) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, int]]:
+    """What is FILED from the layer's answers (`ink_shape_layer.read_signs_before_notes`): one row per note the ink has something to say about --
+    a named sign with its tier, candidates, ink centre and extent, ink count, the ink an earlier reader holds and what is left to claim, the
+    signs another reader already has on this ink; or a refusal with its words, candidates and each kind's fit. A note with nothing standing
+    where the page puts a sign gets no row (it is counted). Returns (rows, {word: notes})."""
     from . import ink_shape_layer as L
-    t0 = time.time()
-    page = L.PageInk(ink, staff, sp, earlier.excuse if earlier is not None else None)
-    tc = L.build_type_case(page, boxes)
-    reading = L.read_page(page, boxes, tc)
-    heads, head_ink = L.fitted_heads(reading)
-    signs = [dict(kind=m.kind, cx=float(m.centre[0]), cy=float(m.centre[1])) for m in reading.marks
-             if m.kind in L.SIGN_KINDS and m.verdict == L.READ and not m.cls.startswith("key") and m.centre is not None]
-    places = L.learn_sign_places(page, signs, heads)
-    ans = L.read_signs_before_notes(page, tc, places, heads, head_ink, lacking_is_a_guess=lacking_is_a_guess)
-    if keep is not None:
-        keep.update(page=page, type_case=tc, reading=reading, heads=heads, head_ink=head_ink, places=places, answers=ans)
-    sign_marks = [(i, m) for i, m in enumerate(reading.marks) if L.kind_of(m.cls).family == "sign"]
-    missing = [k for k in L.SIGN_KINDS if k not in tc]
+    sign_marks = [(i, m) for i, m in enumerate(reading.marks) if L.kind_of(m.cls).family == "sign"] if reading is not None else []
     by = {h["subject"]: h for h in heads}
     rows: Dict[str, Dict[str, Any]] = {}
     words: Dict[str, int] = {}
@@ -245,11 +243,12 @@ def read_signs_on_page(ink: np.ndarray, staff: np.ndarray, sp: float, boxes: Seq
             # here, and a sign whose own-ink claim holds these page strokes
             same = []
             tot = float(max(1, mask.sum()))
-            win = reading.owner[org[1]:org[1] + mask.shape[0], org[0]:org[0] + mask.shape[1]]
-            for i, m in sign_marks:
-                n = int((win[mask] == i + 1).sum())
-                if n:
-                    same.append(dict(subject=m.subject, kind=m.kind, by="the layer's trace of its box", share=round(n / tot, 3)))
+            if sign_marks:
+                win = reading.owner[org[1]:org[1] + mask.shape[0], org[0]:org[0] + mask.shape[1]]
+                for i, m in sign_marks:
+                    n = int((win[mask] == i + 1).sum())
+                    if n:
+                        same.append(dict(subject=m.subject, kind=m.kind, by="the layer's trace of its box", share=round(n / tot, 3)))
             for g, n in claimed_signs.items():
                 same.append(dict(subject=g, kind=None, by="its own-ink claim", share=round(n / tot, 3)))
             row.update(centre=[int(a["centre"][0]), int(a["centre"][1])],
@@ -259,6 +258,49 @@ def read_signs_on_page(ink: np.ndarray, staff: np.ndarray, sp: float, boxes: Seq
                                   before_hi=round(float(pl.get("dx_hi", 0.0)), 3), pairs=int(pl.get("n", 0))) if pl else None,
                        signs_on_this_ink=sorted(same, key=lambda s: (-s["share"], s["subject"])))
         rows[sub] = row
+    return rows, words
+
+
+def rows_for_second_boxes(rows: Dict[str, Dict[str, Any]], reading: Any) -> int:
+    """ONE HEAD BOXED TWICE: the layer traces a head's ink once, under one of its boxes; the pipeline may write the note under the other. The
+    sign before that ink is the head's whichever box names it, so the same row is filed under each box on that head's ink (`same_head_as`,
+    `boxes_on_this_head`: two inks compared by the layer, never two boxes) and ADJUDICATE asks each subject whether it is the note. Adds the
+    rows in place; returns how many."""
+    from . import ink_shape_layer as L
+    on_head: Dict[str, List[str]] = {}
+    for m in reading.marks:
+        if L.kind_of(m.cls).family == "head" and m.verdict == L.SAME_INK and m.same_as in rows and m.subject not in rows:
+            on_head.setdefault(m.same_as, [m.same_as]).append(m.subject)
+    n = 0
+    for first, subs in on_head.items():
+        rows[first]["boxes_on_this_head"] = sorted(subs)
+        for sub in subs[1:]:
+            rows[sub] = dict(rows[first], same_head_as=first)
+            n += 1
+    return n
+
+
+def read_signs_on_page(ink: np.ndarray, staff: np.ndarray, sp: float, boxes: Sequence[Tuple[str, str, Sequence[float]]],
+                       earlier: Optional[EarlierClaims] = None, *, lacking_is_a_guess: bool = True,
+                       keep: Optional[Dict[str, Any]] = None) -> Tuple[Dict[str, Dict[str, Any]], Dict[str, Any]]:
+    """One page: learn its own shapes, find its heads by their ink, learn where it puts each sign against its head, then read the sign before
+    every head so found. Returns (`rows`: head subject -> what the ink read there, only where there is something to say; `census`: the page's
+    counts -- shapes and places learned, heads asked, heads not found by their ink by why, answers by word). Decides nothing."""
+    from . import ink_shape_layer as L
+    t0 = time.time()
+    page = L.PageInk(ink, staff, sp, earlier.excuse if earlier is not None else None)
+    tc = L.build_type_case(page, boxes)
+    reading = L.read_page(page, boxes, tc)
+    heads, head_ink = L.fitted_heads(reading)
+    signs = [dict(kind=m.kind, cx=float(m.centre[0]), cy=float(m.centre[1])) for m in reading.marks
+             if m.kind in L.SIGN_KINDS and m.verdict == L.READ and not m.cls.startswith("key") and m.centre is not None]
+    places = L.learn_sign_places(page, signs, heads)
+    ans = L.read_signs_before_notes(page, tc, places, heads, head_ink, lacking_is_a_guess=lacking_is_a_guess)
+    if keep is not None:
+        keep.update(page=page, type_case=tc, reading=reading, heads=heads, head_ink=head_ink, places=places, answers=ans)
+    rows, words = rows_of(ans, heads, places, tc, earlier, reading)
+    second_boxes = rows_for_second_boxes(rows, reading)
+    missing = [k for k in L.SIGN_KINDS if k not in tc]
     not_found: Dict[str, int] = {}
     n_head_boxes = 0
     for m in reading.marks:
@@ -270,7 +312,7 @@ def read_signs_on_page(ink: np.ndarray, staff: np.ndarray, sp: float, boxes: Seq
     census = dict(staff_space=round(float(sp), 2), line_thickness=round(float(page.line_th), 1), stem_thickness=round(float(page.stem_th), 1),
                   shapes={k: [int(p.n) for p in tc[k]] for k in L.SIGN_KINDS if k in tc}, shapes_missing=missing,
                   places={k: dict(up_down=round(v["dy"], 3), before_lo=round(v["dx_lo"], 3), before_hi=round(v["dx_hi"], 3), pairs=int(v["n"])) for k, v in places.items()},
-                  head_boxes=n_head_boxes, heads_found_by_ink=len(heads), heads_not_found_by_ink=not_found, answers=words, rows=len(rows),
+                  head_boxes=n_head_boxes, heads_found_by_ink=len(heads), heads_not_found_by_ink=not_found, answers=words, rows=len(rows), rows_for_a_second_box_on_one_head=second_boxes,
                   excusing_owners=list(EXCUSING_OWNERS), seconds=round(time.time() - t0, 1))
     return rows, census
 
