@@ -105,7 +105,10 @@ def _py_files(root: pathlib.Path) -> List[pathlib.Path]:
 
 
 def _rel(p: pathlib.Path) -> str:
-    return str(p.relative_to(_ROOT))
+    try:
+        return str(p.relative_to(_ROOT))
+    except ValueError:                                           # a file outside the tree (a test's temporary copy)
+        return str(p)
 
 
 def _module_name(rel: str) -> str:
@@ -568,7 +571,7 @@ def scan_flags_doc(path: Optional[pathlib.Path] = None, state_of: Optional[Dict[
             continue
         says = lead.group(1).upper()
         if says != st.state:
-            out.append(Finding(_rel(path) if path.is_relative_to(_ROOT) else str(path), i, m.group(1), says, st.state, m.group(2)))
+            out.append(Finding(_rel(path), i, m.group(1), says, st.state, m.group(2)))
     return out
 
 
@@ -605,7 +608,7 @@ def scan_roadmap(path: Optional[pathlib.Path] = None, state_of: Optional[Dict[st
                 continue
             bad = [c for c in cs if c.says != code and not c.history]
             if bad:
-                out.append(Finding(_rel(path) if path.is_relative_to(_ROOT) else str(path), i, flag, bad[-1].says, code, bad[-1].sentence))
+                out.append(Finding(_rel(path), i, flag, bad[-1].says, code, bad[-1].sentence))
     return out
 
 

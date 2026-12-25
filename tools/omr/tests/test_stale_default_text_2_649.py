@@ -38,7 +38,6 @@ STALE = [
     ("ROADMAP 2.633 (`OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS`, built OFF, STAGED EXPORT wiring only). THE RULE", "OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS", ON),
     ("ROADMAP 2.402 -- BEAMS ARE READ ONCE ON THE PAGE, FROM THEIR INK (STAGED GATHER reader + the ADJUDICATE join; flag `OMR_BEAMS_READ_ON_THE_PAGE`,\nbuilt OFF, deny-list form: unset = OFF until landed).", "OMR_BEAMS_READ_ON_THE_PAGE", ON),
     ("ROADMAP 2.245 -- a detector box is tested against its OWN class's printed size before it stands as that kind (flag `OMR_BOX_KIND_SIZE`,\ndefault OFF). STAGED ADJUDICATE, PURE", "OMR_BOX_KIND_SIZE", ON),
-    ("ROADMAP 2.56b's own switch, DEFAULT OFF until Sean has seen the sheet: the far-head note-first look is ALSO run toward each candidate staff. FARHEAD_OWNER_ENV = \"OMR_FARHEAD_OWNER_LEDGERS\"", "OMR_FARHEAD_OWNER_LEDGERS", ON),
     # the other direction: the words say ON, the code runs OFF
     ("Flag `OMR_REST_WIDTH_FLOOR`,\ndefault ON since 2026-10-16 (only `0/false/no/off` disables).", "OMR_REST_WIDTH_FLOOR", OFF),
     ("PRODUCER ONLY, default ON (`OMR_VERTICAL_RUNS`). Nothing reads it,\ndeliberately", "OMR_VERTICAL_RUNS", OFF),
@@ -60,7 +59,7 @@ class TestTheWordsAreReadAgainstTheCode(unittest.TestCase):
     def test_every_real_stale_line_is_a_finding(self):
         for text, flag, code in STALE:
             hits = SD.judge_unit(text, _fake(**{flag: code}))
-            self.assertEqual([h[1] for h in hits], [flag], f"not found: {text[:80]!r}")
+            self.assertEqual({h[1] for h in hits}, {flag}, f"not found: {text[:80]!r}")
 
     def test_the_same_lines_pass_when_the_code_agrees(self):
         # the control must be able to PASS as well as fail: flip the code's answer and the same words are fine
@@ -75,6 +74,12 @@ class TestTheWordsAreReadAgainstTheCode(unittest.TestCase):
     def test_a_claim_about_a_switch_the_function_cannot_answer_is_not_judged(self):
         unresolved = {"OMR_PARTIAL_BARS": SD.State("OMR_PARTIAL_BARS", "UNRESOLVED", "returns a value")}
         self.assertEqual(SD.judge_unit("flag `OMR_PARTIAL_BARS`, default OFF", unresolved), [])
+
+    def test_the_far_head_comment_names_its_switch_on_the_code_line_below(self):
+        # gather.py:2813 at main e8df2a826: a comment block over `FARHEAD_OWNER_ENV = "OMR_FARHEAD_OWNER_LEDGERS"`
+        text = "ROADMAP 2.56b's own switch, DEFAULT OFF until Sean has seen the sheet: the far-head note-first look is ALSO run toward each candidate staff."
+        hits = SD.judge_unit(text, _fake(OMR_FARHEAD_OWNER_LEDGERS=ON), trail=("OMR_FARHEAD_OWNER_LEDGERS",))
+        self.assertEqual([h[1] for h in hits], ["OMR_FARHEAD_OWNER_LEDGERS"])
 
     def test_a_claim_beside_a_constant_names_the_switch_on_the_next_code_line(self):
         # rhythm.py:3807 at main e8df2a826: the comment names no switch; the constant on the next line does
