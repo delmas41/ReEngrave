@@ -10,6 +10,10 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-25 -- 2.658 landed in landing run 7: a word in a bar with no notes is written as the word (no switch; lane head d958790d7)
+
+STAGED EXPORT (`export.py`: `_marked_empty_measure`). A bar with no notes wrote its words by handing STAGED kinds to the frozen LEGACY renderer, which wrote code text; it now writes them through STAGED's own `_direction_xml`. A repair, so no switch. What moved: four truth reads byte-identical; Novello four bars. Leftover: the LilyPond twin still drops the word of a held-out bar.
+
 ## 2026-12-25 -- 2.653 round 2 landed on the fifth shared test run (switch `OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK` ON by default, deny-list; merge 94c66a37c)
 
 The sign before a note is read from the page's own ink at GATHER and written through all five stages (plain where its shape stands alone, blue where joined). ON when unset or empty; off only for 0, false, no, off. The lane's tests gained a truth table and its off arms set "0"; two registry pins of the accidental producers (`test_sounding_pitch`, rule page `rule_kinds`) gained the new rule. Proof read on Brahms br014: unset and =0 arms byte-identical to the lane's ON and unset files. Fast tier 15550 passed; staged.check 255.
