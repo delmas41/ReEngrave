@@ -60,8 +60,8 @@ BAR_MADS, BAR_FLOOR = 4.0, 0.08   # a pass bar sits 4 spreads (never less than 0
 HOLE_FLOOR = 0.25           # ... and 0.25 for ink standing in the shape's own window (its rim is not counted)
 ALIKE_MIN = 0.55            # the page's clean examples of a kind must look like each other, or no picture is made
 SECOND_SIZE_MIN = 0.35      # a second size of a kind is a real smaller printing (a small clef), never a sliver of a box
-APART_MIN = 25.0            # two pictures must differ by this much on the page (summed over pixels) to be told apart at all
-SAID_SHARE = 0.5            # ... and the ink must say at least half of what a clean example of the kind would say
+APART_MIN = 100.0           # two pictures must differ by this much on the page (summed over pixels) to be told apart at all
+TELL = 0.65                 # ... and the ink must lie nearer one kind's clean example than the other's by this share
 SEARCH = 0.6                # staff spaces the shape may sit from where its box says (the box only starts the search)
 RUNS_PAST = 0.5             # staff spaces an upright must run on past the shape to be a stem or barline passing through
 OWN_SHARE = 0.5             # a mark must have at least half its ink to itself; else it is the same ink as another box
@@ -470,6 +470,8 @@ def _prefer(page: PageInk, a: dict, b: dict) -> Optional[str]:
     wa, wb = a["win"], b["win"]; win = (min(wa[0], wb[0]) - 2, min(wa[1], wb[1]) - 2, max(wa[2], wb[2]) + 2, max(wa[3], wb[3]) + 2)
     win = page.window(*win); sl = (slice(win[1], win[3]), slice(win[0], win[2]))
     I = page.ink[sl]; seen = ~(page.line[sl] | page.line_x[sl])
+    if a["pic"].kind.on_stem or b["pic"].kind.on_stem:
+        seen = seen & ~(page.up[sl] | page.up_x[sl])            # a stem beside a head says nothing about which head it is
     Pa = _place(a["pic"].P, a["cx"], a["cy"], win); Pb = _place(b["pic"].P, b["cx"], b["cy"], win)
     where = seen & ((Pa >= 0.2) | (Pb >= 0.2))                  # only where one of the two shapes has ink to speak of
     if not where.any(): return None
@@ -478,9 +480,9 @@ def _prefer(page: PageInk, a: dict, b: dict) -> Optional[str]:
     said = float(np.where(ink, on, off).sum())                 # what the ink says: above 0 for a, below for b
     apart_a = float((pa * on + (1 - pa) * off).sum())           # what a clean a would say on this page
     apart_b = float((pb * -on + (1 - pb) * -off).sum())         # what a clean b would say
-    if apart_a >= APART_MIN and said >= SAID_SHARE * apart_a: return "a"
-    if apart_b >= APART_MIN and -said >= SAID_SHARE * apart_b: return "b"
-    return None
+    if apart_a < APART_MIN or apart_b < APART_MIN: return None  # the page's two pictures are one shape: it cannot tell them apart
+    t = (said + apart_b) / (apart_a + apart_b)                  # 1 = as a clean a would say, 0 = as a clean b would
+    return "a" if t >= TELL else "b" if t <= 1.0 - TELL else None
 
 
 def _place(P: np.ndarray, cx: int, cy: int, win) -> np.ndarray:
