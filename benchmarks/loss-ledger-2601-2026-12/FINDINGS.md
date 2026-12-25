@@ -5952,3 +5952,22 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - WHAT MOVED: see "2.644 final" and "2.652 final" above. Twenty-four switches ON since the 20261223-night re-gather, none
   measured on a whole movement; the full re-gather waits for Sean's word (DECISIONS 2026-12-25).
 - NOT VERIFIED: nothing was read on pages at the landing (by rule: a landing measures nothing new).
+
+## Probe CX: the ledger-owner rule held since October changes nothing today -- a later ruling cut off the path it acts on (2026-12-25 01:27; Opus, read-only; Sean: "Let's try this one out and see what happens - I am not super hopeful so don't spend too much time on it. Probe it"; STAGED, INFER; `OMR_INFER_LEDGER_OWNER_HEADS=1` against unset on today's main, Brahms br014 and full-size Litolff f013, f0259, f078; the manager compared the four written files of the two arms -- identical -- and read the 2.154 comment in `inferences.py`; files `probe-CX/` in the manager's scratchpad)
+- CAUSE: since 2.154 landed (Sean 2026-10-16: the bar "can confirm"), `collapse_narrowed_by_bar` throws away every length the
+  bar picks in a bar of more than one event; the only pick that survives is the one-event guess (2.158). The held switch lets a
+  ledger-owned head beyond the staff count in its bar -- so it can only matter in a bar holding ONE event whose head stands
+  beyond the staff with its owner decided by its ledger lines. No such bar is on the truth pages. The hold was set 10-15, 2.154
+  landed the next day: the switch has had nothing to act on for ten weeks. PROCESS LESSON: before re-testing a held switch,
+  check whether a later ruling already closed the path it acts on -- the code and one dry-run count would have said "no reach"
+  in ten minutes, without two page-read slots.
+- COUNTS: 0 bars and 0 notes change on all four records; written file, verdicts, rows and mini-record byte-identical between
+  the arms [probe]; the four written files identical [manager's cmp]. Judged totals identical. Dry reach [probe]: bars holding
+  a narrowed length that the switch would pass -- Brahms 7 of 24, Litolff 9 of 42 -- every one then dropped by 2.154; one-event
+  bars it passes: 0 of 8.
+- OCTOBER'S TILES: tile 10 is full-size p2 bar 73 -- today both heads are decided quarters and the whole rest a whole rest,
+  right by the carried truth without the switch. Tile 6 was pocket p5 = full-size p4, not among our pages.
+- PROOF OF REACH: reads 0, changes 0 right, invents 0. NOT A LANE. The probe's suggestion: retire the switch as dead (put to
+  Sean; it is his held switch). It would matter again only if 2.154 were loosened or the 2.597 two-length rules turned on.
+- NOT VERIFIED: that 2.154 drops each passed bar is read from the code, not traced in a run; "beyond the staff" in the reach
+  count is the probe's approximation; no page was looked at (nothing changed).
