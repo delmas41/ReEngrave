@@ -6107,3 +6107,15 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   346) because the shared check counts explained findings as open; the fast-tier move already closes the hole. Manager: left
   out; the number that must go down stays comparable.
 - NOT VERIFIED: the reasons on the 67 entries, one by one; the cost at four workers; whole fast tier NOT run (shared landing).
+
+## TWO LANES LANDED ON THE FOURTH SHARED TEST RUN (2026-12-25 03:12; a fresh Sonnet conductor; main d55bcd341; the manager verified on main: both lane heads are ancestors, the tier's own summary line, `staged.check` TOTAL 255, `docindex --check` 0/0/0, and the Brahms written file from the merged tree identical to main's before the merge)
+- LANDED: 2.654 (slow tests traced and repaired; three faults in the checking tools repaired; rounds 1 and 2, branch head
+  6bcb1846c) and 2.655 round 1 (236 dead lines removed, branch head 2b5bb55e5). No switch in either. Authority: Sean
+  2026-12-14 "Land anything that is finished and meets our general criteria"; 2026-12-25 "Standing rule".
+- THE ONE FAST TIER on the merged tree: 15457 passed, 15 skipped, 6 xfailed, 0 failed, 18 min 57 s (82 more tests than run 3:
+  the capture-registry and meaning tests joined the tier, one experiment's test file left). No lane dropped; no conflicts.
+- THE WRITTEN FILE: br014 re-adjudicated and exported on the merged tree, every switch unset -- MusicXML (823,390 bytes), PDF
+  source and the verdict, row and report hashes identical to main's [conductor; MusicXML by the manager's cmp].
+- `staged.check` TOTAL 261 -> 255. Twenty-four switches ON since the 20261223-night re-gather, unchanged by this landing.
+- NOT VERIFIED: the proof was re-run on one record at the landing (five on the lane's own branch); the 19 slow test files that
+  need the library or saved records were not run.
