@@ -304,6 +304,13 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "for the ruler's reason (the detector's confidence is on each letter's row); how close each call came is in its detail. Consumed "
         "by `adjudicate_dynamic`.",
         None),
+    "SIGN_OWN_INK": (
+        DERIVED_FIT,
+        "ROADMAP 2.638 (flag OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE, LANDED ON 2026-12-24): what a sign's own ink reads -- the family reader's kind "
+        "(sharp, flat or natural, or none) and the line or space its body stands at on the five lines at its own x -- an interpretation of its "
+        "strokes, not a ruler reading. Scoreless for the ruler's reason (the detector's confidence is on the glyph's box row). Consumed by "
+        "`adjudicate_sign_by_its_ink`.",
+        None),
     "OFF_STAFF_BY_OWN_INK": (
         DERIVED_FIT,
         "ROADMAP 2.635 (A) (flag OMR_OFF_STAFF_BY_THE_NOTES_OWN_INK, landed ON 2026-12-24): at a head the box puts in the first space or on the first "

@@ -412,12 +412,18 @@ class Q(_Vocab):
     #: the page-wide pass after every head of the page has its ink place (`gather.gather_head_place_second_look`); read only by
     #: `consequences._stacked_upper_verdict` (which carried step is written first). Decides nothing.
     HEAD_PLACE_SECOND_LOOK = "head_place_second_look"
-    #: ROADMAP 2.610 r2 (flag `OMR_BOXED_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, ON; filed only with it ON): where this page's own hollow-head
+    #: ROADMAP 2.610 r2 (flag `OMR_BOXED_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, ON; filed only with it ON, the default): where this page's own hollow-head
     #: picture (2.603) fits on the head's ink at its box's step or a neighbour -- value: [[step, find x, find y, likeness, share of the
     #: head's own ink inside the find, own ink px inside], ...]; detail `writes`: the step the head is written at where already known.
     #: Filed by `gather.gather_head_place_second_look`; read only by `notehead_precision._one_head_by_the_pages_own_pictures` (one head
     #: boxed twice is written once). Decides nothing.
     HOLLOW_HEAD_PICTURE_FINDS = "hollow_head_picture_finds"
+    #: ROADMAP 2.638 (flag `OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE`, LANDED ON 2026-12-24; filed only with it ON): what an in-bar sign's OWN INK read
+    #: (sharp, flat or natural, or nothing), filed for every `accidental*` box, refused or not -- a reader that refuses files what it read and why.
+    #: value: [[kind, line-or-space its body stands at on the five lines at its own x], ...] (empty where the ink names no kind); detail: the
+    #: family reading of the whole mark, the pieces the ink parts into, `refused_by_its_class`, `absorbed`. Filed by `gather.gather_sign_own_ink`;
+    #: read only by `adjudicators.sign_by_its_ink`. Decides nothing.
+    SIGN_OWN_INK = "sign_own_ink"
     #: ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, ON since 2026-12-21; filed only with it ON): at a head the stem-end reader found
     #: beyond its staff, the PRINTED ledger rungs between the staff's outer line and the head, counted outward from the ink at the head's own
     #: x (`stem_end_ledger_ink.read`), the lines and the space measured locally. value: rungs printed (int); detail: rungs the ink distance
@@ -1068,6 +1074,11 @@ class Q(_Vocab):
     #: `heads_refused`), `slashes` (claim row ids), `strokes` (how many slashes), `heads` (every usable glyph key on the stem), `head` (the one key the tremolo
     #: is written on), `stem` (the stem's page stroke ordinals). EXPORT writes `<tremolo type="single">strokes</tremolo>` on `head`. Decides no note, value or pitch.
     TREMOLO_BINDING = "tremolo_binding"
+    #: ROADMAP 2.638 (flag `OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE`, LANDED ON 2026-12-24): a sign seen and not tied to a note, whose own ink reads a
+    #: sharp, flat or natural, goes with the note of its bar level with it, just after it -- NARROWED (the note with the sign, the note without):
+    #: never DECIDED, so EVALUATE carries nothing from it and EXPORT writes that note GUESSED (blue) where the sign's kind differs from the written
+    #: pitch (`export.sign_by_its_ink_guess_of`). Filed by `adjudicators.sign_by_its_ink.adjudicate_sign_by_its_ink`.
+    SIGN_BY_ITS_INK = "sign_by_its_ink"
 
     #: ⚠️ RETIRED READER, KEPT DECLARED (ROADMAP 2.332: no code files or reads it; a record gathered with the old flag on still reloads).
     #: ROADMAP 2.260e M6a (flag `OMR_PAGE_HEADS`, default OFF; `page_heads.file_page_heads`): ONE ROW PER HEAD of the PAGE, notehead boxes of every cell folded to one
@@ -2508,6 +2519,7 @@ CLAIMS: "dict[str, str]" = {
     "PAGE_ARC_BINDING": CLAIM.INTERPRETATION,
     #: ROADMAP 2.458: which note a tremolo slash belongs to -- a reading of meaning (the stem it crosses, the head that stem touches).
     "TREMOLO_BINDING": CLAIM.INTERPRETATION,
+    "SIGN_BY_ITS_INK": CLAIM.INTERPRETATION,
     #: ROADMAP 2.306: which page stroke a head's stem is (engraving side) -- a reading of geometry; the value is decided later.
     "PAGE_STEM": CLAIM.MEASUREMENT,
     "PAGE_HEAD": CLAIM.MEASUREMENT,
@@ -2693,6 +2705,7 @@ CLAIMS: "dict[str, str]" = {
     "NOTEHEAD_STAFF_POSITION_INK": CLAIM.MEASUREMENT,
     "HEAD_PLACE_SECOND_LOOK": CLAIM.MEASUREMENT,
     "HOLLOW_HEAD_PICTURE_FINDS": CLAIM.MEASUREMENT,
+    "SIGN_OWN_INK": CLAIM.INTERPRETATION,
     "STEM_END_HEAD_LEDGER_INK": CLAIM.MEASUREMENT,
     "HALF_NOTE_HEADS_ALONG_STEM": CLAIM.MEASUREMENT,
     #: ROADMAP 2.56: a position COUNTED OFF PRINTED LEDGERS -- the ledgers
