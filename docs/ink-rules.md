@@ -6,11 +6,11 @@
 
 ## Summary
 
-1. **683 rule exits** are sorted (681 declared reasons on 67 decisions, less 70 positive exits and 67 stubs, plus 29 EVALUATE/INFER/post-pass rules and 110 guard modules): **196 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **181 OTHER** (D), **184 UNSURE** (U).
+1. **695 rule exits** are sorted (692 declared reasons on 68 decisions, less 70 positive exits and 68 stubs, plus 30 EVALUATE/INFER/post-pass rules and 111 guard modules): **196 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **181 OTHER** (D), **196 UNSURE** (U).
 2. **Fires** (Litolff / Brahms verdicts, all stages): CONVENTION 48,267 / 110,992; ERASURE 695 / 3,759; DOUBLE-COUNT 7,464 / 24,156; OTHER 51,123 / 127,450; UNSURE 5,275 / 20,547. A fire is a verdict, not a note lost: most OTHER fires are bookkeeping ("nothing to decide here").
 3. **The conventions the new path must carry** are the A rows below. The ones that fire most: an arc belongs to the staff whose heads it hugs (17,458), a chord is one onset (11,753), the ledger lines name the owner (11,452), voices follow the bar (11,023), augmentation right of the head, staccato above or below (10,012), a ledger line stands outside the staff (7,391), ledgers not read: abstain and count (6,924).
 4. **The workarounds that fire most** (B, C): the neighbour staff's padded crop boxed this note [C] (5,019), no ink left under a narrow box [B] (2,830), accidental box absorbed into its stronger twin [C] (1,404), same head boxed twice [C] (1,002), same rest boxed twice [C] (888), stem's beam level not read [B] (887).
-5. **184 rules are UNSURE** (section at the end): I would not guess a kind for them. Not enumerated one by one: the GATHER ink readers in `gather.py` (15k lines; the ~22 that read the erased raster are listed in 2.206 FINDINGS s2, the ~500 that re-measure ink in the 2.194 plan), the detector, and EXPORT.
+5. **196 rules are UNSURE** (section at the end): I would not guess a kind for them. Not enumerated one by one: the GATHER ink readers in `gather.py` (15k lines; the ~22 that read the erased raster are listed in 2.206 FINDINGS s2, the ~500 that re-measure ink in the 2.194 plan), the detector, and EXPORT.
 
 **How to read a row.** *kind*: A convention (keep) / B erasure workaround (retires with 2.206, the staff-eraser fix) / C double-count workaround (retires with 2.205 stroke ownership, or landed with 2.186 one-ink-one-mark / 2.201 accidental family) / D other (the sub-kind says what: honesty = a rule-8 "cannot tell" exit; bookkeeping = nothing to decide here; passthrough = an earlier refusal handed on; cutoff = a number measured on our two plates, which may only NARROW; lookup = catalog/roster/lexicon; infer = INFER, always blue) / U unsure. *code* is `decision function`: `reason, reason` (the module is in the heading). *fires* is Litolff / Brahms. *fate*: kept / retires with 2.206 / retires with 2.205 / landed (2.186-2.201) / open. A fate that says "measure after the fix" is a prediction from the cause, not a measurement: the rule is retired only when the three measures say so.
 
@@ -300,6 +300,7 @@ Positive exits (the rule answered; not counted as rules): `adjudicate_staff_ordi
 | NOT YET CLASSIFIED | U | the code declares this exit and rule_kinds.py does not name it | `adjudicate_notehead_is_a_whole_rest` (rhythm): `read_at_a_stem_end`, `has_a_stem`, `straddles_a_stem`, `ink_not_head_shaped`, `ink_is_hollow`, `ink_is_head_tall` | 0 / 0 | 245 / 41 | - | open |
 | NOT YET CLASSIFIED | U | the code declares this exit and rule_kinds.py does not name it | `adjudicate_stem_direction` (rhythm): `stem_readers_disagree`, `stem_ends_in_its_heads`, `stem_has_no_head` | 0 / 0 | 0 / 0 | - | open |
 | NOT YET CLASSIFIED | U | the code declares this exit and rule_kinds.py does not name it | `adjudicate_voices` (rhythm): `players_apart_at_a_rest` | 0 / 0 | 0 / 0 | - | open |
+| NOT YET CLASSIFIED | U | the code declares this exit and rule_kinds.py does not name it | `adjudicate_sign_before_note` (sign_before_note_ink): `sign_read_before_its_note`, `sign_joined_to_other_ink`, `page_lacks_a_sign_shape`, `two_sign_shapes_fit`, `sign_shape_has_no_place_learned`, `another_reader_names_another_kind`, `the_sign_is_tied_to_another_note`, `a_sign_is_already_written`, `no_sign_named`, `not_a_note` | 0 / 0 | 0 / 0 | - | open |
 | NOT YET CLASSIFIED | U | the code declares this exit and rule_kinds.py does not name it | `adjudicate_sign_by_its_ink` (sign_by_its_ink): `sign_read_by_its_ink`, `ink_reads_no_kind`, `already_tied`, `not_this_rules_sign`, `refused_not_an_accidental`, `owned_by_another_staff`, `no_unit`, `no_note_level_just_after`, `two_kinds_for_one_note` | 0 / 0 | 0 / 0 | - | open |
 | NOT YET CLASSIFIED | U | the code declares this exit and rule_kinds.py does not name it | `adjudicate_stem_value` (stem_value): `string_stop_own_value` | 0 / 0 | 0 / 0 | - | open |
 | NOT YET CLASSIFIED | U | the code declares this exit and rule_kinds.py does not name it | `adjudicate_stroke_owner` (stroke_owner): `strokes_owned`, `some_strokes_contested`, `no_claimant`, `no_strokes` | 0 / 0 | 2,684 / 2,034 | - | open |
@@ -322,6 +323,7 @@ What a settled fact FORCES (EVALUATE), what is merely MOST LIKELY and written bl
 | EVALUATE | move_glyph | C | the loser of a cross-staff contest is dropped and the pitch restated on the winner | `consequences.move_glyph` (glyph_owner -> pitch) | 3,938 / 15,737 | 2,052 / 4,411 | page-facts s3 (a resolved contest drops the loser) | retires with 2.205 (no contest if each stroke has one owner) |
 | EVALUATE | respell_accidental | A | a pitch's letter is respelled by the key in force | `consequences.respell_accidental` (key_signature -> accidental) | 3,780 / 8,130 | 2,070 / 2,286 | page-facts s2 | kept |
 | EVALUATE | apply_printed_accidental | A | a printed accidental alters its note and later same-step notes in the bar | `consequences.apply_printed_accidental` (accidental_owner -> accidental) | 727 / 4,238 | 363 / 1,389 | page-facts s3 | kept |
+| EVALUATE | apply_sign_read_before_its_note | U | NOT YET CLASSIFIED | `consequences.apply_sign_read_before_its_note` (sign_before_note -> accidental) | 0 / 0 | 0 / 0 | - | open |
 | EVALUATE | name_part | D:lookup | a staff takes its name from its part | `consequences.name_part` (instrument -> part_name) | 203 / 684 | 102 / 195 | page-facts s4 | kept |
 | EVALUATE | join_parts | D:lookup | which staves are one part (declared stub) | `consequences.join_parts` (part_partition -> part_name) | 0 / 0 | 0 / 0 | ROADMAP identity | stub |
 | EVALUATE | reinstate_rest_between_staves | C | a rest refused as outside its staff but in a real cross-staff contest is reinstated | `consequences.reinstate_rest_between_staves` (meter -> rest_is_not_a_rest) | 0 / 0 | 0 / 0 | 2.33; 2.186 | retires with 2.205 |
@@ -388,6 +390,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `header_ink.py` | U | NOT YET CLASSIFIED | - | open |
 | `ink_attachment.py` | U | NOT YET CLASSIFIED | - | open |
 | `ink_owner.py` | U | NOT YET CLASSIFIED | - | open |
+| `ink_shape_layer.py` | U | NOT YET CLASSIFIED | - | open |
 | `judged_file.py` | U | NOT YET CLASSIFIED | - | open |
 | `key_header_ink.py` | U | NOT YET CLASSIFIED | - | open |
 | `key_kind_slots.py` | U | NOT YET CLASSIFIED | - | open |
@@ -492,10 +495,12 @@ I could not tell the kind of these from the code and the docs, and did not guess
 - **NOT YET CLASSIFIED** (`adjudicate_notehead_is_a_whole_rest`: `read_at_a_stem_end`, `has_a_stem`, `straddles_a_stem`, `ink_not_head_shaped`, `ink_is_hollow`, `ink_is_head_tall`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
 - **NOT YET CLASSIFIED** (`adjudicate_stem_direction`: `stem_readers_disagree`, `stem_ends_in_its_heads`, `stem_has_no_head`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
 - **NOT YET CLASSIFIED** (`adjudicate_voices`: `players_apart_at_a_rest`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
+- **NOT YET CLASSIFIED** (`adjudicate_sign_before_note`: `sign_read_before_its_note`, `sign_joined_to_other_ink`, `page_lacks_a_sign_shape`, `two_sign_shapes_fit`, `sign_shape_has_no_place_learned`, `another_reader_names_another_kind`, `the_sign_is_tied_to_another_note`, `a_sign_is_already_written`, `no_sign_named`, `not_a_note`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
 - **NOT YET CLASSIFIED** (`adjudicate_sign_by_its_ink`: `sign_read_by_its_ink`, `ink_reads_no_kind`, `already_tied`, `not_this_rules_sign`, `refused_not_an_accidental`, `owned_by_another_staff`, `no_unit`, `no_note_level_just_after`, `two_kinds_for_one_note`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
 - **NOT YET CLASSIFIED** (`adjudicate_stem_value`: `string_stop_own_value`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
 - **NOT YET CLASSIFIED** (`adjudicate_stroke_owner`: `strokes_owned`, `some_strokes_contested`, `no_claimant`, `no_strokes`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
 - **NOT YET CLASSIFIED** (`adjudicate_group_symbol`: `bracket_by_part`, `part_not_a_kind_we_give`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
+- **apply_sign_read_before_its_note** (EVALUATE): not classified.
 - **`accidental_family.py`**: not classified.
 - **`arc_claim.py`**: not classified.
 - **`barline_ink.py`**: not classified.
@@ -520,6 +525,7 @@ I could not tell the kind of these from the code and the docs, and did not guess
 - **`header_ink.py`**: not classified.
 - **`ink_attachment.py`**: not classified.
 - **`ink_owner.py`**: not classified.
+- **`ink_shape_layer.py`**: not classified.
 - **`judged_file.py`**: not classified.
 - **`key_header_ink.py`**: not classified.
 - **`key_kind_slots.py`**: not classified.
