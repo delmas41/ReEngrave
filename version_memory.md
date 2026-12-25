@@ -10,6 +10,10 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-24 -- ROADMAP 2.646 LANDED (branch test-upkeep-1224, head 74a3ed38c; merge <filled by the landing run>): test upkeep, tests only
+
+Six stale slow-tier tests in `test_staged_export.py` and `test_staged_cli_pdf.py` re-pinned to Sean's rulings of 2026-10-14, 2026-10-19 and the 2026-11-23 relocation default. STAGED EXPORT summary (`__main__.py`): the printed accounting line "total bars marked red" now adds the bars written red to the unread marks; no written file changes. Nine pure unit-test files measured into `durations.json` and so in the fast tier (+162 tests); the tenth (`test_staff_course_2_529`) was left out so `test_key_consensus` stays in. No switch. Still failing in the slow tier, untouched: one `test_staged_weight_routing` test and three `test_staged_meaning` tests. The LilyPond report has no `bars_written_red`.
+
 ## 2026-12-24 -- ROADMAP 2.647 Phase 1 LANDED (branch docs-cleanup-1224 5f308bd33; branch land-2.647): the shorter CLAUDE.md, docs/rules.md, `python3 -m tools.docindex`, the register of questions to Sean
 
 Documentation only, no pipeline code. CLAUDE.md is 3227 words, each rule one sentence with a `[N.k]` pointer into docs/rules.md (the old sections 2-7 word for word); docs/find-an-answer.md is the front door; tools/docindex/ is the index command and its register `sean_questions.tsv` (232 rows; one NOT-A-QUESTION row added at landing for the 2.647 ROADMAP row itself; 0 rows broke between the branch cut and landing). Six rulings added to docs/page-facts.md, four stale statements corrected, HISTORICAL banners on 43 old handoff notes. Tests: tools/omr/tests/test_docindex_2_647.py (20). Phase 2 (the four live files) is proposed in benchmarks/docs-cleanup-2647-2026-12/FINDINGS.md and NOT applied.
