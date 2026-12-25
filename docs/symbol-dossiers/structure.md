@@ -1217,7 +1217,7 @@ of the docstring will otherwise believe the band is wider than it is.
 
 | stage | what happens |
 |---|---|
-| **GATHER** | ⚠️ `gather_systems` observes `Q.GAP_BRIDGING` as a **single page-level boolean `True`** (`gather.py:222`) when connectivity was usable, or abstains `NO_INK` when the gap-heuristic fallback ran. **Not per gap. Not a count.** `gather_measures` observes `Q.SYSTEM_STAFF_COUNT` per system. `Q.LEFT_EDGE_INK` — the narrow band cue A reads — is **declared and has no gatherer at all** (`reach` reports it a GHOST). |
+| **GATHER** | ⚠️ `gather_systems` observes `Q.GAP_BRIDGING` as a **single page-level boolean `True`** (`gather.py:222`) when connectivity was usable, or abstains `NO_INK` when the gap-heuristic fallback ran. **Not per gap. Not a count.** `gather_measures` observes `Q.SYSTEM_STAFF_COUNT` per system. The narrow band cue A reads has no record quantity (the one declared for it, with no gatherer, was removed 2026-12-25, ROADMAP 2.655). |
 | **ADJUDICATE** | `adjudicate_system_membership` is **decision #0** and returns `int(rows[-1].value)` of `Q.SYSTEM_STAFF_COUNT`. Its own docstring says so: *"Today's rule already runs in GATHER — `assign_systems` decides it while measuring. This records the result."* ⚠️ It declares `Q.GAP_BRIDGING` in `wants` **and never reads it** — `inventory --check` reports the declaration inert on this tree. |
 | **EVALUATE / INFER** | nothing. |
 | **EXPORT** | nothing reads `Q.SYSTEM_MEMBERSHIP`. |

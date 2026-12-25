@@ -831,11 +831,6 @@ WHOLE_REST_HANGS_ENV = "OMR_WHOLE_REST_HANGS"
 #: centred"; the 1/6 cut was "CONVENTION ASSUMED, no crop confirms" and his m0 tiles 3 and 6 are whole rest bars at 0.2-0.3).
 
 
-def _env_on(name: str) -> bool:
-    import os
-    return os.environ.get(name, "1").strip().lower() not in ("0", "false", "no", "off", "")
-
-
 def whole_rest_hangs_enabled() -> bool:
     """`OMR_WHOLE_REST_HANGS`, default ON (Sean 2026-10-29); `0/false/no/off` or empty disables."""
     return os.environ.get(WHOLE_REST_HANGS_ENV, "1").strip().lower() not in ("0", "false", "no", "off", "")

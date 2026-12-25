@@ -1189,7 +1189,7 @@ Which edition and movement this is; scanned or engraved.
 
 ### `half_note_heads_along_stem` (Q.HALF_NOTE_HEADS_ALONG_STEM) -- LIVE
 
-- `half_note_heads_along_stem` filed by: GATHER `gather.py:gather_half_note_heads_along_stem`, tools `half_note_heads_along_stem.py:file_rows`
+- `half_note_heads_along_stem` filed by: GATHER `gather.py:gather_half_note_heads_along_stem`
 - `half_note_heads_along_stem` declared in `wants` (not a read): `adjudicate_half_note_head_place`
 - `half_note_heads_along_stem` read by ADJUDICATE: `adjudicators/position.py:adjudicate_half_note_head_place`
 - `half_note_heads_along_stem` belongs to: `--mark notehead`

@@ -47,7 +47,6 @@ STEM_REACH_SP = 1.5        # and reaches past its heads
 SECOND_STEM_SHORT_SP = 1.0  # a second's stem starts AT its heads: it leaves them on one side only (less than this on the other)
 CLAIM_MOST = 0.5           # a yes whose oval ink is more than this share another mark's is refused
 REMAINDER_SHARE = 0.25     # of the page's own lone half-note heads' median remainder
-UNIT_GAP_SP = 1.6          # head boxes in one cell closer than this across are one unit (boxes only say where to look)
 EDGE_STEPS = (-1, 9)
 BOX_INK_SOME = 0.25        # ... and a box answers for a head at all only where at least this share of its ink is in the head's oval
 BOX_INK_SHARE = 0.5        # a box is a read head's where at least this share of the ink inside the box lies in that head's oval       # inside the staff and the space next to it; beyond is the ledger reader's
@@ -745,19 +744,6 @@ def read_from(pws: Any, page_map: Any, local: Dict[int, Tuple[int, int]], rows: 
     staves = [{"x0": 0.0, "x1": float(ink.shape[1]), "ys": [float(v) for v in st.line_ys]} for st in pws.staves]
     sp = float(np.median([(s["ys"][4] - s["ys"][0]) / 4.0 for s in staves]))
     return read_page(page, staves, sp)
-
-
-def file_rows(log: Any, found: Dict[str, Dict[str, Any]], *, reader: str, frame: str) -> int:
-    """the replay's copy of `gather.gather_half_note_heads_along_stem`'s filing (a saved record, no page gather): `Q.HALF_NOTE_HEADS_ALONG_STEM`
-    on each box of a unit the reader looked at; value the step of the head the box is, `NO_HEAD` none"""
-    from .record import Q, Subject
-    n = 0
-    for k, r in sorted(found.items()):
-        hd = r.get("head")
-        val = int(r["heads"][hd]["step"]) if hd is not None and not r.get("why") else NO_HEAD
-        log.observe(Subject.from_key(k), Q.HALF_NOTE_HEADS_ALONG_STEM, val, reader=reader, frame=frame, **r)
-        n += 1
-    return n
 
 
 #: the row's value where the box is no read head's (left as it is) or the reader was silent
