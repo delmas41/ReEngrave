@@ -1348,8 +1348,11 @@ def _string_stop_ruling(ev: Evidence, members: Sequence["_Member"], flush: Dict[
 #: 2026-11-09 ruling; one stem, one value still: never two values written on one wind stem). NEVER: a DECIDED head is overwritten by a single
 #: stem-mate, or by a stem value that only an undecided head's reading gave. The most likely reading, where the heads' own readings tie, is the one
 #: that does not rest on a mark only one head shows -- a white inside the head, a dot (on his truth pages the stem rule's six overwrites of a decided
-#: head were each made from such a mark, and wrong 6 of 6: OURS, a count on two plates, so it is only ever written blue). A difference in beams
-#: alone is not weighed here: beams hang at the stem's tip and the tip reading stays the stem's (as before). CAUSE (2.660 study, group S, holdouts
+#: head were each made from such a mark, and wrong 6 of 6: OURS, a count on two plates, so it is only ever written blue). Of two beam counts, the
+#: likelier is the one that read a beam: a beam joins every stem it crosses, and a count that missed it at one head is the common fault (2.663
+#: rule A's cause; holdout 21, Litolff p9 Bassoon bar 278: Ab4 counted its beam, a stray box on the stem counted none on another stem, and the
+#: stem took the none). Where every read head agrees and only the tip's reading differs in beams, that is the tip's question, untouched here
+#: (as before). CAUSE (2.660 study, group S, holdouts
 #: 6, 10, 11, 21, 23 and Trumpets bar 44's second head): `adjudicate_stem_value` let any decided hollow head make the stem a half and any decided
 #: dot make it dotted, and `consequences.share_stem_value` then overwrote a DECIDED stem-mate -- a BEST answer executed as if it FOLLOWED.
 STEM_MATES_WEIGHED_ENV = "OMR_TWO_STEM_MATES_DISAGREE_UNDECIDED"
@@ -1368,7 +1371,7 @@ def most_likely_reading(readings: Sequence[Tuple[float, int, int]], counts: Dict
     """PURE. 2.663 rule S: of the stem's disagreeing readings `(base, levels, dots)`, the one most heads read; where they tie, the one resting on
     no mark only one head shows -- the black head over the open one, no dot over a dot -- then the stem's own tip reading (first given)."""
     order = {r: i for i, r in enumerate(readings)}
-    return min(readings, key=lambda r: (-counts.get(r, 0), r[0], r[2], order[r]))
+    return min(readings, key=lambda r: (-counts.get(r, 0), r[0], r[2], -r[1], order[r]))
 
 
 def _stem_mates_weighed(members: Sequence["_Member"], combo: Tuple[float, int, int], scale: float, stem_id: str,
@@ -1380,8 +1383,8 @@ def _stem_mates_weighed(members: Sequence["_Member"], combo: Tuple[float, int, i
     reads = [m.options[0] for m in decided]
     if not reads or all(r == combo for r in reads):
         return None
-    if all((r[0], r[2]) == (combo[0], combo[2]) for r in reads):
-        return None     # every read head agrees with the stem but for the beams: the tip's question, untouched here
+    if all((r[0], r[2]) == (combo[0], combo[2]) for r in reads) and len(set(reads)) == 1:
+        return None     # every read head agrees with the others, and with the stem but for the beams: the tip's question, untouched here
     if len(decided) < 2:
         return None     # one read head against the stem's own marks: not two stem-mates disagreeing
     counts: Dict[Tuple[float, int, int], int] = {}

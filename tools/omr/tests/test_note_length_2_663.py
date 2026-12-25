@@ -148,6 +148,9 @@ def test_s_most_likely_reading_is_the_one_on_no_lone_mark():
     dotted, plain = (2.0, 0, 1), (2.0, 0, 0)
     # holdout 11 (p2 Bassoons bar 52): the stem-mate's speck made it dotted, Eb3 read plain -- the undotted is likelier
     assert SV.most_likely_reading([dotted, plain], {dotted: 1, plain: 1}) == plain
+    # holdout 21 (p9 Bassoon bar 278): Ab4 counted its beam (eighth), a box on the same stem counted none -- the beam seen is likelier
+    eighth, quarter = (1.0, 1, 0), (1.0, 0, 0)
+    assert SV.most_likely_reading([quarter, eighth], {quarter: 1, eighth: 1}) == eighth
     # more heads read one way: theirs
     assert SV.most_likely_reading([half, black], {half: 2, black: 1}) == half
 
