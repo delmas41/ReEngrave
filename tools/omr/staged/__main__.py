@@ -543,6 +543,9 @@ def main(argv=None) -> int:
             cov = Path(args.musicxml + ".coverage.json")
             cov.write_text(json.dumps(report, indent=2, default=str))
             print(f"wrote {args.musicxml} and {cov}")
+            # ROADMAP 2.656 r2 (Sean 2026-12-25: "wire the account into every read"): what became of every mark at every layer, beside the file
+            from . import layers as staged_layers
+            staged_layers.write_at_end_of_read(result, report, args.musicxml, say=print)
 
         # ⚠️⚠️ IMPORTED HERE, AFTER THE GATHER -- the same rule `--musicxml`
         # follows and for the same reason: `staged/export.py` says so in its

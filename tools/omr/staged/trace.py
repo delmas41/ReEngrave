@@ -127,7 +127,8 @@ def deciders_by_stage() -> Dict[str, frozenset]:
     A._ensure_decisions()
     E._ensure_rules()
     return {
-        "ADJUDICATE": frozenset(s.name for s in A.REGISTRY.values()),
+        # ROADMAP 2.656 r2: the reconcile passes run inside ADJUDICATE and stamp their own function name (`adjudicate.RECONCILE_AFTER`)
+        "ADJUDICATE": frozenset(s.name for s in A.REGISTRY.values()) | frozenset(A.reconcile_deciders()),
         "EVALUATE": frozenset(r.fn.__name__ for r in E.RULES),
     }
 

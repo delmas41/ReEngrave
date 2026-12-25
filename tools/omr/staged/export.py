@@ -78,6 +78,7 @@ from .adjudicators.rhythm import (METER_RETURN_NOT_READ_REASON, PLAYERS_APART_AT
                                   wind_players_keep_their_lines_enabled)
 from .record import Q, meter_at
 from . import staccato_ink as _staccato_ink        # ROADMAP 2.629 rule C (one printed dot written once)
+from . import mark_ends as _ME                      # ROADMAP 2.656 r2: what this module files of every mark, bar and decision of its own (no byte of the file depends on it)
 from . import seen_not_written as _snw              # ROADMAP 2.640 (LANDED ON 2026-12-24): a mark seen and not written gets a red word at its spot
 
 
@@ -1014,6 +1015,85 @@ def guesses_kept_at_every_write_enabled() -> bool:
 GUARD_HITS: Dict[str, int] = collections.Counter()
 GUARD_LOG: List[Dict[str, Any]] = []
 
+#: ROADMAP 2.656 r2 -- the filing of the `to_musicxml` call now running (`mark_ends.Filing`); None outside one (a direct call of `build` or of a
+#: placer, as `lilypond` makes, files nothing). `LAST_FILING` is the filing of the last call that returned, for a caller that passed none.
+_FILED: Optional["_ME.Filing"] = None
+LAST_FILING: Optional["_ME.Filing"] = None
+
+
+def _file(sub: Any, what: str, why: Any = "", by: str = "", to: Any = None) -> None:
+    """File what the exporter did with the mark `sub` (ROADMAP 2.656 r2; see `mark_ends`). Changes nothing."""
+    if _FILED is not None:
+        _FILED.mark(sub, what, why, by, to)
+
+
+def _decided(rule: str, about: Any, value: Any = None, was: Any = None, why: Any = "") -> None:
+    """File one decision the exporter itself made (ROADMAP 2.656 r2): `rule` = the function that made it, `about` = the mark or bar. Changes nothing."""
+    if _FILED is not None:
+        _FILED.decision(rule, about, value, was, why)
+
+
+def _filed_export(fn):
+    """`to_musicxml` with a filing open for the length of the call (ROADMAP 2.656 r2): `filing=` receives every row; the report gains only the
+    small `filed` summary. The file written is the same with or without a reader of the filing."""
+    import functools
+
+    @functools.wraps(fn)
+    def run(result: Dict[str, Any], filing: Optional["_ME.Filing"] = None) -> Tuple[str, Dict[str, Any]]:
+        global _FILED, LAST_FILING
+        prev, _FILED = _FILED, (filing if filing is not None else _ME.Filing())
+        try:
+            xml, report = fn(result)
+            if ' rf="' in xml and _ME.strip(xml) != xml:      # a stamp no bar took off: never in the file
+                _FILED.problem("stamp_left_in_the_file")
+                xml = _ME.strip(xml)
+            _FILED.problems.update(_FILED.check_against(xml))    # the control: every note, bar and red mark of the file was filed by the bar that wrote it
+            _file_report_decisions(report)
+            report["filed"] = _FILED.summary()
+            LAST_FILING = _FILED
+            return xml, report
+        finally:
+            _FILED = prev
+    return run
+
+
+def _file_report_decisions(report: Dict[str, Any]) -> None:
+    """ROADMAP 2.656 r2: one row for each bar the exporter decided to write another way than plain, and for each time two guesses met on one
+    note -- read from the lists the report already keeps (the bar's own place and the words written in it). Changes nothing."""
+    def bars(rule: str, lst: Any, say: Any) -> None:
+        for b in lst or ():
+            if all(k in b for k in ("page", "system", "staff", "cell")):
+                _decided(rule, "cell/%s/%s/%s/%s" % (b["page"], b["system"], b["staff"], b["cell"]), say(b), None, b.get("why") or "")
+    bars("_bar_holds_out", (report.get("bars_written_red") or {}).get("bars_list"), lambda b: "bar written red: %s" % b.get("words"))
+    bars("_bar_holds_out", (report.get("bars_held_out_sum") or {}).get("held"), lambda b: "bar held out: %s" % (b.get("words") or b.get("reason") or "does not add up"))
+    bars("_partial_bar_plan", (report.get("partial_bars") or {}).get("bars"), lambda b: "partial bar: %s" % b.get("status"))
+    bars("_part_xml", (report.get("possibly_unread_mark") or {}).get("marked"), lambda b: "bar marked: possibly an unread mark (%s)" % (b.get("reason") or b.get("words") or ""))
+    bars("_part_xml", (report.get("unread_empty_bars") or {}).get("list"), lambda b: "empty bar written unread (%s)" % (b.get("why") or b.get("reason") or ""))
+    bars("_file_dropped_heads", (report.get("dropped_head_marks") or {}).get("list"), lambda b: "bar marked: %s" % b.get("words"))
+    for g in (report.get("guess_guard_hits") or {}).get("log") or ():
+        _decided("guess guard: %s" % g.get("guard"), g.get("glyph"),
+                 "plain" if g.get("plain") else "kept %s%s" % (g.get("kept"), "; replaced by %s" % g.get("added") if g.get("replace") else "; %s added beside it" % g.get("added")),
+                 None, "two guesses met on one mark" if "plain" not in g else "a whole rest alone in its bar")
+
+
+def _glyphs_of_events(events: Sequence[Dict[str, Any]]) -> List[Optional[str]]:
+    """The key of the mark each `<note>` of `_measure_events_xml(events)` is written from, in the order written (a not-printed unison copy
+    carries its printed mark's key). ROADMAP 2.656 r2; the order is `lane_report.traced_export`'s."""
+    glyphs: List[Optional[str]] = []
+    for ev in events:
+        take = None
+        if ev.get("kind") == UNISON_COPY_KIND:
+            take = ev.get("take")
+            ev = ev["of"]
+        if ev.get("kind") == "rest":
+            glyphs.append(ev.get("glyph") or (ev.get("rest") or {}).get("glyph"))
+        elif take:
+            heads = _chord_head_order(ev)
+            glyphs.extend(h.get("glyph") for h in (heads[:1] if take == "lower" else heads[-1:]))
+        else:
+            glyphs.extend(h.get("glyph") for h in (ev.get("noteheads") or []))
+    return glyphs
+
 
 def _rules_on(guess: Optional[Dict[str, Any]]) -> List[str]:
     if not guess:
@@ -1519,6 +1599,7 @@ def _condensed_double(source: StaffRun) -> StaffRun:
             dets.append(copied)
         cells[idx] = Cell(source.page, source.system, source.staff, idx,
                           detections=dets)
+    _decided("_condensed_double", source.key, "written a second time as the part it is condensed with", None, "one printed staff serves two parts (condensed)")
     return StaffRun(
         key=source.key, page=source.page, system=source.system,
         staff=source.staff, clef=source.clef, fifths=source.fifths,
@@ -1648,6 +1729,9 @@ def _held_out_marked(rec: Record, runs: Dict[str, "StaffRun"], parts: Sequence[S
             "parts_marked_unread": ["P%d" % (pi + 1) for pi in marked],
         }
     rec.__dict__["_held_out_marked_runs"] = held
+    if _FILED is not None:      # ROADMAP 2.656 r2: a staff the join held out; its bars are written red (unread) in the part that lacks it
+        for _hr in held:
+            _FILED.staff(_hr.page, _hr.system, _hr.staff, "the join held this staff out: its bars are written red (unread), its notes into no part")
     return {
         "flag": HELD_OUT_IS_MARKED_ENV,
         "systems": systems,
@@ -1810,6 +1894,9 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
         held_out_runs.update(_staff_key(p, s, i) for (p, s), i in lineup_plan["held"])
         # the held staves still say how many bars their system prints: the number line keeps a wholly held-out system
         rec.__dict__["_first_lineup_held_runs"] = [runs[k] for k in sorted(held_out_runs) if k in runs]
+        if _FILED is not None:      # ROADMAP 2.656 r2
+            for _hr in rec.__dict__["_first_lineup_held_runs"]:
+                _FILED.staff(_hr.page, _hr.system, _hr.staff, "held out by the first-lineup join: its bars are written red (unread)")
     relocated_out: Dict[str, int] = {}
     divisi_out: Dict[str, int] = {}
     reinstated_out: Dict[str, Dict[str, int]] = {"seen": {},
@@ -1824,6 +1911,9 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
         _attach_unplaced(rec, runs, fates)
     if wind_notes_together_are_voices_enabled():
         _decide_wind_voice_bars(rec, runs, divisi_out)       # ROADMAP 2.519: AFTER `_attach_unplaced` (a refused glyph stops the voices being placed in time)
+    if _FILED is not None:          # ROADMAP 2.656 r2: the placer's own word for every head and rest box it walked
+        for _fs, _fr in fates.items():
+            _file(_fs, _ME.PLACED if _fr in ("written", "written_relocated") else _ME.REFUSED, _fr, "_place_notes")
     rec.__dict__["_dropped_heads_filed"] = _file_dropped_heads(rec, runs, fates)     # ROADMAP 2.333: files nothing while the flag is off
     if _snw.enabled():
         rec.__dict__["_snw_fates"] = dict(fates)       # ROADMAP 2.640 (LANDED ON 2026-12-24): the rests' fates, read after the wedges are placed
@@ -1838,6 +1928,7 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
             "notes refused per system (%d) do not sum to the per-reason total "
             "(%d) -- a refusal reaches one counter and not the other"
             % (_by_sys_total, sum(dropped.values())))
+    _file_signs(rec, runs)          # ROADMAP 2.656 r2 (files only)
     _place_directions(rec, runs)
     # ⚠️⚠️ THE ARC SHORTFALL IS KEPT APART FROM `dropped`, AND THIS IS NOT
     # TIDINESS. `dropped` feeds `notes_not_written`, which feeds the ACCOUNTING
@@ -2472,6 +2563,8 @@ def _place_other_players_whole_rest(run: "StaffRun", ci: int, sub: str, d: Dict[
         "unboxed_rest": True, "found_whole_rest": True, "whole_rest_from_ink": True, "other_players_whole_rest": True,
         "guess": guess,
     })
+    _file(sub, _ME.PLACED, "whole rest of the other player, written blue", "_place_other_players_whole_rest")
+    _decided("_place_other_players_whole_rest", sub, "a whole rest, blue", None, OTHER_PLAYERS_WHOLE_REST_RULE)
     if relocated is not None:
         relocated["unboxed_rests"] = relocated.get("unboxed_rests", 0) + 1
         relocated["other_players_whole_rests"] = relocated.get("other_players_whole_rests", 0) + 1
@@ -2550,6 +2643,9 @@ def _place_found_whole_rests(rec: "Record", runs: Dict[str, "StaffRun"], held_ou
             "unboxed_rest": True, "found_whole_rest": True,
             "guess": None if plain else guess,
         })
+        _file(o["subject"], _ME.PLACED, "whole rest found by the search, written %s" % ("plain" if plain else "blue"), "_place_found_whole_rests")
+        _decided("_place_found_whole_rests", o["subject"], "a whole-bar rest, %s" % ("plain" if plain else "blue"), None,
+                 "the bar holds no other head or rest box" if plain else FOUND_WHOLE_REST_RULE)
         if relocated is not None:
             relocated["unboxed_rests"] = relocated.get("unboxed_rests", 0) + 1
             relocated["found_whole_rests"] = relocated.get("found_whole_rests", 0) + 1
@@ -3291,6 +3387,7 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
             won[gid] = sub
         if fates is not None:
             fates[sub] = "written_relocated"
+        _decided("_place_notes", sub, "written on its owner's staff (%s)" % getattr(run, "key", None), None, "relocated: the head was boxed in another staff's strip")
         if relocated is not None:
             relocated["heads"] = relocated.get("heads", 0) + 1
     _place_found_whole_rests(rec, runs, held_out, relocated, fates)
@@ -4002,6 +4099,7 @@ def _settle_by_stem(heads: Sequence[Dict[str, Any]], family: Optional[str], stat
         return hold + [id(h) for h in known]
     for h in known:
         h["stem_chord_own_value"] = True
+        _decided("_settle_by_stem", h.get("glyph"), "keeps its own value (%s)" % h.get("duration_type"), None, "a string staff: the notes on one stem may differ in value")
         if int(h.get("dots") or 0):
             continue
         dotted = [m for m in known if m is not h and int(m.get("dots") or 0) > 0 and m.get("duration_type") == h.get("duration_type")]
@@ -4627,6 +4725,7 @@ def _place_arcs(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
             # ROADMAP 2.274 step 2 (`OMR_PAGE_ARC_WRITE`): ONE MARK, ONE ARC -- a detector box that witnesses a page-ink run which was bound and written
             # is replaced by that run's arc (every box of it, whatever the box's own kind); counted
             dropped["replaced_by_page_arc"] += 1
+            _file(sub, _ME.REFUSED, "replaced_by_page_arc", "_place_arcs")
             continue
         # ⚠️ ROADMAP 3.4g, AND BEFORE THE KIND: *slur or tie* and *a symbol
         # at all* are different questions, and a box a human said is nothing
@@ -4635,6 +4734,7 @@ def _place_arcs(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
         if anv is not None and anv["outcome"] == "decided" \
                 and anv["value"] is True:
             dropped[f"not_an_arc:{anv.get('reason', '?')}"] += 1
+            _file(sub, _ME.REFUSED, f"not_an_arc:{anv.get('reason', '?')}", "_place_arcs")
             continue
         kind_v = rec.verdict(Q.ARC_KIND, sub)
         if not kind_v or kind_v["outcome"] != "decided":
@@ -4642,10 +4742,12 @@ def _place_arcs(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
             # this arc" and "there was no page box to read it in" send the
             # next reader to different places.
             dropped["kind_" + (kind_v["reason"] if kind_v else "absent")] += 1
+            _file(sub, _ME.REFUSED, "kind_" + (kind_v["reason"] if kind_v else "absent"), "_place_arcs")
             continue
         kind = str(kind_v["value"])
         if kind not in ("slur", "tie"):
             dropped["kind_not_an_arc"] += 1
+            _file(sub, _ME.REFUSED, "kind_not_an_arc", "_place_arcs")
             continue
         if kind == "slur" and _page_bound_slur(kind_v) is not None:
             # ROADMAP 2.223: a slur whose CURVE was bound at both ends is written once per curve on those heads
@@ -4656,6 +4758,7 @@ def _place_arcs(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
             # writes nothing through the old box path (on Sean's swept Brahms p0 cells that path wrote 4 right slurs and 10 wrong, incl. second arcs on
             # notes the page pass had already joined). Its ink stays the page pass's to read or to leave unread; counted.
             dropped["old_box_path_retired"] += 1
+            _file(sub, _ME.REFUSED, "old_box_path_retired", "_place_arcs")
             continue
 
         page_box = _corners_to_wh(_page_box_of(o))
@@ -4664,6 +4767,7 @@ def _place_arcs(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
             # and cannot be compared with a notehead: both happen in page
             # pixels. Dropped rather than placed in the wrong frame.
             dropped["arc_no_page_frame"] += 1
+            _file(sub, _ME.REFUSED, "arc_no_page_frame", "_place_arcs")
             continue
 
         owner = rec.value(Q.ARC_OWNER, sub)
@@ -4672,11 +4776,13 @@ def _place_arcs(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
         run = runs.get(home)
         if run is None:
             dropped["arc_owner_staff_has_no_measures"] += 1
+            _file(sub, _ME.REFUSED, "arc_owner_staff_has_no_measures", "_place_arcs")
             continue
         cell_index = s["cell"] or 0
         cell = run.cells.setdefault(
             cell_index, Cell(run.page, run.system, run.staff, cell_index))
         cell.arcs.append((kind, page_box))
+        _file(sub, _ME.PLACED, "%s box handed to its bar for pairing (the old box path)" % kind, "_place_arcs")
     return dict(dropped)
 
 
@@ -4922,6 +5028,7 @@ def _take_pitch(det: Dict[str, Any], src: Dict[str, Any], src_sub: str) -> None:
             else:
                 d.pop(k, None)
         d["pitch_from_fold_member"] = src_sub
+        _decided("_take_pitch", d.get("glyph"), "pitch %s" % d.get("pitch"), None, "takes the pitch of the box of the same head that carries the printed sign (%s)" % src_sub)
 
 
 #: ROADMAP 2.390 round 2 (flag `OMR_ACCIDENTAL_FOLLOWS_THE_WRITTEN_TWIN`, default ON, Sean 2026-12-08; "0"/"false"/"no"/"off" turns it off): the sharp, flat or natural
@@ -5320,6 +5427,10 @@ def _mark_half_written_arcs(halves: Sequence[Dict[str, Any]], unwritten: set, re
         marked.add((id(det), word))
         det.setdefault("unread_arc_words", []).append(word)
         counters[tag + "_marked"] = counters.get(tag + "_marked", 0) + 1
+        if _FILED is not None:      # ROADMAP 2.656 r2: the arc is not written; these red words stand on the note that is
+            _hk = h["key"]
+            _file(_hk[1] if _hk[0] == "slur" else "page_arc/%s" % _hk[1] if _hk[0] == "run" else "tie_pair/%s|%s" % tuple(_hk[1]) if _hk[0] == "tie" else str(_hk),
+                  _ME.SPOT, word, "_mark_half_written_arcs", to=det.get("glyph"))
     for k in unwritten:
         if k not in seen_keys and k[0] in ("tie", "slur"):
             counters[k[0] + "_both_ends_unwritten"] = counters.get(k[0] + "_both_ends_unwritten", 0) + 1
@@ -5377,6 +5488,9 @@ def _mark_open_runs(measures: Sequence[Dict[str, Any]], runs: Sequence[Dict[str,
                 continue
             if (ARC_KIND_UNREAD_WORD, got[1]) not in (det.get("open_arc_words") or ()):
                 det.setdefault("open_arc_words", []).append((ARC_KIND_UNREAD_WORD, got[1]))
+            if r_.get("row") is not None:
+                _file("page_arc/%s" % r_["row"], _ME.SPOT, "%s (held for the note; written only where the note carries no arc on that side)" % ARC_KIND_UNREAD_WORD,
+                      "_mark_open_runs", to=got[0])
             held = True
         if held:
             counters["open_arc_runs_held_for_a_mark"] = counters.get("open_arc_runs_held_for_a_mark", 0) + 1
@@ -5468,6 +5582,7 @@ def _record_tie_spans(measures: Sequence[Dict[str, Any]],
             for d in carried:
                 d["pitch_before_tie_carry"] = p1
                 d["pitch"] = p0
+                _decided("_record_tie_spans", d.get("glyph"), "pitch %s" % p0, p1, "a tie carries the accidental: the second note keeps the first note's pitch")
             from . import half_note_heads_along_stem as _HN
             if _HN.enabled() and carried:
                 # ROADMAP 2.614 (OFF; the carry itself is 2.252's): an alteration that came from a GUESS stays a guess wherever a tie carries it
@@ -6328,10 +6443,58 @@ def _draw_seen_not_joined(rec: Record, parts: Sequence[Sequence[StaffRun]], pa_p
         if d["drawn"]:
             counters["arc_seen_not_joined_drawn"] += 1
             counters["slur_spans_marked"] += 1          # a slur span marked like any other: `arcs_not_written`'s "marked less written" stays a partition
+            _file("page_arc/%s" % d.get("row"), _ME.SPOT, "drawn as a dashed blue curve, tie or slur left open", "_draw_seen_not_joined", to=d.get("first"))
+            _decided("_draw_seen_not_joined", "page_arc/%s" % d.get("row"), "dashed blue curve %s -> %s" % (d.get("first"), d.get("last")), None,
+                     "a curve seen and not joined is drawn, its kind left open")
         else:
             dropped[_arc_seen.COUNT_PREFIX + str(d["why"])] += 1
+            _file("page_arc/%s" % d.get("row"), _ME.REFUSED, _arc_seen.COUNT_PREFIX + str(d["why"]), "_draw_seen_not_joined")
     if tie_report is not None:
         tie_report["seen_not_joined"] = decisions
+
+
+def _file_arcs(pa_plan: Optional[Dict[str, Any]], bound_slurs: Dict[Any, Dict[str, Any]], bound_written: set,
+               record_ties: Optional[Dict[str, Any]], pa_ties: Dict[Tuple[str, str], str]) -> None:
+    """ROADMAP 2.656 r2: file what `_pair_arcs` did with every curve -- each slur the page bound (a curve of the page pass, `page_arc/<row>`, or
+    an arc box), each tie pair the record names (under each box that names it and under its page curve), and each curve the page pass left
+    open (its own reason, restated). Reads only what `_pair_arcs` already holds; changes nothing."""
+    by = "_pair_arcs"
+    for curve, c in bound_slurs.items():
+        if curve in bound_written:
+            _file(curve, _ME.GIVEN, "slur start", by, to=c.get("start"))
+            _file(curve, _ME.GIVEN, "slur stop", by, to=c.get("stop"))
+        else:
+            _file(curve, _ME.REFUSED, "slur_bound_end_not_in_file", by, to=c.get("start"))
+    if record_ties is not None:
+        for pair, arcs in record_ties["pairs"].items():
+            keys = list(arcs) + (["page_arc/%s" % pa_ties[pair]] if pair in pa_ties else [])
+            for k in keys:
+                if pair in record_ties["consumed"]:
+                    _file(k, _ME.GIVEN, "tie start", by, to=pair[0])
+                    _file(k, _ME.GIVEN, "tie stop", by, to=pair[1])
+                else:
+                    _file(k, _ME.REFUSED, "tie_end_not_in_file", by, to=pair[0])
+    if pa_plan is not None:
+        for r_ in pa_plan["runs"]:
+            if r_.get("row") is None:
+                continue
+            key = "page_arc/%s" % r_["row"]
+            if r_.get("status") != "written":
+                _file(key, _ME.REFUSED, "page_arc_%s:%s" % (r_.get("status"), r_.get("why")), by)
+            elif r_.get("kind_unread"):
+                _file(key, _ME.REFUSED, "page_arc_kind_unread", by, to=r_.get("start"))
+            elif _FILED is not None and key not in _FILED.marks and r_.get("kind") == "tie":
+                # a written tie run no row above speaks of: a second curve on the same two notes (`pa_ties` keeps one row a pair), or a pair the file did not take
+                pair = (str(r_.get("start")), str(r_.get("stop")))
+                if record_ties is None:
+                    _file(key, _ME.REFUSED, "page_arc_tie_no_record_pairing", by, to=pair[0])
+                elif pair in record_ties["consumed"]:
+                    _file(key, _ME.GIVEN, "tie start (a second curve read on the same two notes)", by, to=pair[0])
+                    _file(key, _ME.GIVEN, "tie stop (a second curve read on the same two notes)", by, to=pair[1])
+                elif pair in record_ties["pairs"]:
+                    _file(key, _ME.REFUSED, "tie_end_not_in_file", by, to=pair[0])
+                else:
+                    _file(key, _ME.REFUSED, "page_arc_tie_pair_not_among_the_files_ties", by, to=pair[0])
 
 
 def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
@@ -6603,6 +6766,8 @@ def _pair_arcs(rec: Record, parts: Sequence[Sequence[StaffRun]],
     _unwritten |= {("run", r_["row"]) for r_ in unread_runs}
     _unwritten |= step_held
     _mark_half_written_arcs(_halves, _unwritten, rec, counters)
+    if _FILED is not None:
+        _file_arcs(pa_plan, bound_slurs, bound_written, record_ties, pa_ties)
     if tie_report is not None:
         tie_report["tie_pairing"] = ("record" if record_ties is not None
                                      else "exporter")
@@ -6696,14 +6861,17 @@ def _place_wedges(rec: Record, parts: Sequence[Sequence[StaffRun]],
                     heads[str(det["glyph"])] = (det, n, pi)
 
     by_part: Dict[int, List[Tuple[Any, ...]]] = collections.defaultdict(list)
+    _wedge_subs: Dict[Tuple[int, int, str], List[Tuple[str, str, str]]] = {}
     for o in rec.obs_of(Q.WEDGE_BOX):
         sub = o["subject"]
         v = rec.verdict(Q.WEDGE_ANCHOR, sub)
         if not v or v["outcome"] != "decided":
+            _file(sub, _ME.REFUSED, "wedge_anchor_" + ((v.get("reason") or v["outcome"]) if v else "absent"), "_place_wedges")
             continue
         value = v["value"] or []
         if len(value) != 2:
             dropped["wedge_verdict_names_no_pair"] += 1
+            _file(sub, _ME.REFUSED, "wedge_verdict_names_no_pair", "_place_wedges")
             continue
         first = heads.get(str(value[0]))
         last = heads.get(str(value[1]))
@@ -6714,24 +6882,30 @@ def _place_wedges(rec: Record, parts: Sequence[Sequence[StaffRun]],
             # has nothing left to hang on; reported under its own name rather
             # than the one-end case, because the repairs differ.
             dropped["wedge_neither_anchor_written"] += 1
+            _file(sub, _ME.REFUSED, "wedge_neither_anchor_written", "_place_wedges", to=value[0])
             continue
         if first is None or last is None:
             dropped["wedge_anchor_note_not_written"] += 1
+            _file(sub, _ME.REFUSED, "wedge_anchor_note_not_written", "_place_wedges", to=value[0] if first is None else value[1])
             continue
         if first[2] != last[2]:
             # ⚠️ A hairpin cannot open in one `<part>` and close in another:
             # MusicXML pairs it within one part's stream. Counted, not bent.
             dropped["wedge_ends_in_two_parts"] += 1
+            _file(sub, _ME.REFUSED, "wedge_ends_in_two_parts", "_place_wedges", to=value[0])
             continue
         detail = v.get("detail") or {}
         kind = detail.get("kind")
         if kind not in ("crescendo", "diminuendo"):
             dropped["wedge_verdict_names_no_kind"] += 1
+            _file(sub, _ME.REFUSED, "wedge_verdict_names_no_kind", "_place_wedges", to=value[0])
             continue
         by_part[first[2]].append((
             (first[1], float(detail.get("start_x_page") or 0.0)),
             (last[1], float(detail.get("stop_x_page") or 0.0)),
             first[0], last[0], str(kind)))
+        if _FILED is not None:      # ROADMAP 2.656 r2: which box each span came from (the span itself is left as it was), filed once it is numbered
+            _wedge_subs.setdefault((id(first[0]), id(last[0]), str(kind)), []).append((sub, str(value[0]), str(value[1])))
 
     for pi in sorted(by_part):
         spans = by_part[pi]
@@ -6760,6 +6934,14 @@ def _place_wedges(rec: Record, parts: Sequence[Sequence[StaffRun]],
             # a stop").
             first_det.setdefault("wedge_states", []).append((number, kind))
             last_det.setdefault("wedge_states", []).append((number, "stop"))
+            _got = _wedge_subs.get((id(first_det), id(last_det), kind))
+            if _got:
+                _ws, _wa, _wb = _got.pop(0)
+                _file(_ws, _ME.GIVEN, kind, "_place_wedges", to=_wa)
+                _file(_ws, _ME.GIVEN, "stop", "_place_wedges", to=_wb)
+    for _left in _wedge_subs.values():      # ROADMAP 2.656 r2: a span the numbering did not keep
+        for _ws, _wa, _wb in _left:
+            _file(_ws, _ME.REFUSED, "wedge_past_the_number_ceiling", "_place_wedges", to=_wa)
     return dict(dropped)
 def _chain_sizes(links: Sequence[Tuple[int, int]]) -> Dict[int, int]:
     """`{chain root: how many NOTES it joins}` — union-find over shared ends.
@@ -6908,6 +7090,35 @@ def _merged_articulations(head: Dict[str, Any]) -> Optional[List[str]]:
     return merged or None
 
 
+def _file_signs(rec: Record, runs: Dict[str, StaffRun]) -> None:
+    """ROADMAP 2.656 r2: file what became of every boxed sign (sharp, flat, natural) that `accidental_owner` ruled on -- printed on the note
+    it was given to, given to a note that is placed with no sign printed on it, given to a note that was not placed, or left with no note
+    (the owner verdict's own reason). The join is the head's subject key, as `_place_articulations` joins. Files only; places nothing."""
+    if _FILED is None:
+        return
+    heads: Dict[str, Dict[str, Any]] = {}
+    for run in runs.values():
+        for cell in run.cells.values():
+            for det in cell.detections:
+                if det.get("category") == "notehead" and det.get("glyph"):
+                    heads[str(det["glyph"])] = det
+    by = "_place_notes"
+    for v in rec.verdicts_of(Q.ACCIDENTAL_OWNER):
+        sub = v["subject"]
+        if rec.verdict(Q.ACCIDENTAL_OWNER, sub) is not v:
+            continue
+        if v.get("outcome") != "decided" or not isinstance(v.get("value"), str):
+            _file(sub, _ME.REFUSED, "accidental_owner_" + str(v.get("reason") or v.get("outcome")), by)
+            continue
+        det = heads.get(v["value"])
+        if det is None:
+            _file(sub, _ME.REFUSED, "accidental_owning_notehead_not_written", by, to=v["value"])
+        elif det.get("printed_accidental"):
+            _file(sub, _ME.GIVEN, "sign printed on its note (%s)" % det.get("printed_accidental"), by, to=v["value"])
+        else:
+            _file(sub, _ME.REFUSED, "accidental_owner_decided_and_no_sign_printed_on_its_note", by, to=v["value"])
+
+
 def _place_articulations(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
     """Every decided articulation, onto the notehead its OWNER names.
 
@@ -6943,20 +7154,25 @@ def _place_articulations(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, in
         if anv is not None and anv["outcome"] == "decided" \
                 and anv["value"] is True:
             dropped[f"not_an_articulation:{anv.get('reason', '?')}"] += 1
+            _file(sub, _ME.REFUSED, f"not_an_articulation:{anv.get('reason', '?')}", "_place_articulations")
             continue
         v = rec.verdict(Q.ARTICULATION_OWNER, sub)
         if not v or v["outcome"] != "decided":
             dropped["artic_" + (v["reason"] if v else "absent")] += 1
+            _file(sub, _ME.REFUSED, "artic_" + (v["reason"] if v else "absent"), "_place_articulations")
             continue
         head = heads.get(str(v["value"]))
         if head is None:
             dropped["artic_owning_notehead_not_written"] += 1
+            _file(sub, _ME.REFUSED, "artic_owning_notehead_not_written", "_place_articulations", to=v["value"])
             continue
         name = (v.get("detail") or {}).get("articulation")
         if not name:
             dropped["artic_verdict_names_no_kind"] += 1
+            _file(sub, _ME.REFUSED, "artic_verdict_names_no_kind", "_place_articulations", to=v["value"])
             continue
         head.setdefault("articulations", []).append(str(name))
+        _file(sub, _ME.GIVEN, str(name), "_place_articulations", to=v["value"])
     return dict(dropped)
 
 
@@ -7061,31 +7277,38 @@ def _place_dot_role_marks(rec: Record, runs: Dict[str, StaffRun]
         v = rec.verdict(Q.DOT_ROLE, sub)
         if not v or v["outcome"] != "decided":
             dropped["abstained_" + (v["reason"] if v else "absent")] += 1
+            _file(sub, _ME.REFUSED, "abstained_" + (v["reason"] if v else "absent"), "_place_dot_role_marks")
             continue
         if v["value"] == "augmentation":
             if o["id"] in used_by_duration:
                 attached_augmentation += 1
+                _file(sub, _ME.USED, "augmentation: lengthens its note", "_place_dot_role_marks", to=(v.get("detail") or {}).get("head"))
             else:
-                dropped[_unattached_dot_fate(rec, o, v, used_by_duration,
-                                             carriers, dots_by_cell)] += 1
+                _dot_fate = _unattached_dot_fate(rec, o, v, used_by_duration, carriers, dots_by_cell)
+                dropped[_dot_fate] += 1
+                _file(sub, _ME.REFUSED, _dot_fate, "_place_dot_role_marks", to=(v.get("detail") or {}).get("head"))
             continue
         if v["value"] not in ("staccato", "staccatissimo"):
             dropped["dot_role_names_an_unknown_value"] += 1
+            _file(sub, _ME.REFUSED, "dot_role_names_an_unknown_value", "_place_dot_role_marks")
             continue
         owner = (v.get("detail") or {}).get("owner")
         head = heads.get(str(owner)) if owner else None
         if head is None:
             dropped["staccato_owning_notehead_not_written"] += 1
+            _file(sub, _ME.REFUSED, "staccato_owning_notehead_not_written", "_place_dot_role_marks", to=owner)
             continue
         # ROADMAP 2.629 rule C (`OMR_STACCATO_DOT_ON_ITS_OWN`, LANDED ON 2026-12-23, default ON): one printed dot, boxed in two strips, is two rows naming the same head
         # (`staccato_ink` rule B sends both copies to the nearest head); a note carries one staccato, so the second copy is counted, never written.
         if _staccato_ink.enabled() and v["value"] in (head.get("dot_role_articulations") or ()):
             dropped["one_printed_dot_written_once"] += 1
+            _file(sub, _ME.REFUSED, "one_printed_dot_written_once", "_place_dot_role_marks", to=owner)
             continue
         # ROADMAP 2.131: a wedge-shaped mark is a staccatissimo
         # (`<staccatissimo/>` / `-!`); counted with the staccatos -- one
         # population, one equality -- and reported apart below.
         head.setdefault("dot_role_articulations", []).append(v["value"])
+        _file(sub, _ME.GIVEN, v["value"], "_place_dot_role_marks", to=owner)
         written_staccato += 1
         if v["value"] == "staccatissimo":
             written_staccatissimo += 1
@@ -7133,9 +7356,12 @@ def _place_fermatas(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
             if bar_rest is not None:
                 bar_rest["fermata"] = True
                 rec.__dict__.setdefault("_nd_fermata_on_the_bar_rest", []).append({"mark": sub, "written_on": bar_rest.get("glyph")})
+                _file(sub, _ME.GIVEN, "fermata: no box in the bar to hang on, set on the bar's whole rest", "_place_fermatas", to=bar_rest.get("glyph"))
+                _decided("_place_fermatas", sub, "on the bar's whole rest %s" % bar_rest.get("glyph"), None, "fermata_owner left open (no_carrier); the bar's one written mark is its whole rest")
                 continue
         if not v or v["outcome"] != "decided":
             dropped["fermata_" + (v["reason"] if v else "absent")] += 1
+            _file(sub, _ME.REFUSED, "fermata_" + (v["reason"] if v else "absent"), "_place_fermatas")
             continue
         carrier = carriers.get(str(v["value"]))
         if carrier is None and _not_dropped.fermata_on_its_mark_enabled():
@@ -7145,14 +7371,17 @@ def _place_fermatas(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
             if other is not None:
                 carrier = carriers[other]
                 rec.__dict__.setdefault("_nd_fermata_on_its_mark", []).append({"mark": sub, "decided": str(v["value"]), "written_on": other})
+                _decided("_place_fermatas", sub, "on %s" % other, str(v["value"]), "its owner is another box of the same printed mark; the pause goes on the box that is written")
         if carrier is None:
             # The owner names a glyph `_place_notes` never wrote — no pitch, a
             # narrowed duration — so the pause has nothing to hang on. A
             # shortfall that is not counted is indistinguishable from ink that
             # was never read.
             dropped["fermata_owning_glyph_not_written"] += 1
+            _file(sub, _ME.REFUSED, "fermata_owning_glyph_not_written", "_place_fermatas", to=v["value"])
             continue
         carrier["fermata"] = True
+        _file(sub, _ME.GIVEN, "fermata", "_place_fermatas", to=carrier.get("glyph"))
     return dict(dropped)
 
 
@@ -7182,16 +7411,20 @@ def _place_ornaments(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, int]:
         v = rec.verdict(Q.ORNAMENT_OWNER, sub)
         if not v or v["outcome"] != "decided":
             dropped["ornament_" + (v["reason"] if v else "absent")] += 1
+            _file(sub, _ME.REFUSED, "ornament_" + (v["reason"] if v else "absent"), "_place_ornaments")
             continue
         head = heads.get(str(v["value"]))
         if head is None:
             dropped["ornament_owning_notehead_not_written"] += 1
+            _file(sub, _ME.REFUSED, "ornament_owning_notehead_not_written", "_place_ornaments", to=v["value"])
             continue
         detail = v.get("detail") or {}
         kind = detail.get("ornament")
         if not kind:
             dropped["ornament_verdict_names_no_kind"] += 1
+            _file(sub, _ME.REFUSED, "ornament_verdict_names_no_kind", "_place_ornaments", to=v["value"])
             continue
+        _file(sub, _ME.GIVEN, str(kind), "_place_ornaments", to=v["value"])
         entry: Dict[str, Any] = {"kind": str(kind)}
         # ⚠️ A TREMOLO'S STROKE COUNT, AND ONLY A TREMOLO'S. The legacy entry
         # omits the key entirely for every other mark rather than writing a
@@ -7231,6 +7464,7 @@ def _place_slash_tremolos(rec: Record, runs: Dict[str, StaffRun]) -> Dict[str, i
             out["same_head_as_another_stem"] += 1          # one head, one `<tremolo>`: counted, never written twice
         else:
             out["attached"] += 1
+        _decided("_place_slash_tremolos", head.get("glyph"), "tremolo of %d slash(es) on this note" % int(n), None, "the slashes ADJUDICATE bound to its stem")
         head["slash_tremolo"] = max(int(n), int(head.get("slash_tremolo") or 0))
     return dict(out)
 
@@ -8827,9 +9061,12 @@ def _pad_tacet_span(lines: List[str], sys_key: Tuple[int, int], sys_bars: int,
                 first = False
             _left, _right = plan.barlines(sys_key, i)
             lines.extend(_left)
+            _b0 = len(lines)
             lines.extend(_marked_empty_measure(UNREAD_BAR_MARK_REASON_UNREAD, unsized_unread[0] or declared, divisions, None,
                                                "      ", counters=counters))
             lines.extend(_right)
+            if _FILED is not None:
+                _FILED.bar_outside("_pad_tacet_span", sys_key[0], sys_key[1], "a bar marked unread (red): the part is not printed here and no meter is read", lines, _b0)
             lines.append("    </measure>")
             counters["tacet_bars_unread_without_meter"] += 1
             continue
@@ -8859,9 +9096,12 @@ def _pad_tacet_span(lines: List[str], sys_key: Tuple[int, int], sys_bars: int,
         # come off THIS STAFF's cells and a tacet part has no staff here; a
         # mark printed in the gap belongs to whichever staff `glyph_owner`
         # gave it, which is never this one.
+        _b0 = len(lines)
         lines.extend(_legacy._mxl_empty_measure(
             meter, divisions, None, "      "))
         lines.extend(_right)
+        if _FILED is not None:
+            _FILED.bar_outside("_pad_tacet_span", sys_key[0], sys_key[1], "a whole-bar rest: the part is not printed on this system", lines, _b0)
         lines.append("    </measure>")
         counters["tacet_bars_padded"] += 1
     return first, declared
@@ -8896,9 +9136,12 @@ def _held_out_span(lines: List[str], sys_key: Tuple[int, int], sys_bars: int,
             declared = meter
         _left, _right = plan.barlines(sys_key, i)
         lines.extend(_left)
+        _b0 = len(lines)
         lines.extend(_marked_empty_measure(UNREAD_BAR_MARK_REASON_UNREAD, meter or in_force or declared, divisions, None,
                                            "      ", counters=counters))
         lines.extend(_right)
+        if _FILED is not None:
+            _FILED.bar_outside("_held_out_span", sys_key[0], sys_key[1], "a bar marked unread (red): this part's staff on the system was held out", lines, _b0)
         lines.append("    </measure>")
         counters["bars_unread_held_out_system"] += 1
     return first, declared
@@ -9115,6 +9358,7 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
             _here = (run.page, run.system)
             lines.append(
                 f'    <measure number="{number if base is None else plan.number(_here, i, base)}">')
+            _bar_line0 = len(lines)          # ROADMAP 2.656 r2: where this bar's own lines start (`_file_bar` reads them when the bar is closed)
             # ⚠️ ROADMAP 2.1b. `condensed` joins the attributes-change test
             # so a run entering or leaving a doubled span always forces a
             # fresh `<attributes>` block -- `<transpose>` has nowhere else to
@@ -9770,6 +10014,7 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                 prev["clef"] = _clef_mid[0]           # ROADMAP 2.593 r7: written after its marks in this bar; the next bar needs no clef of its own
                 counters["clefs_written_at_their_ink"] += 1
             lines.extend(_bl_right)
+            _file_bar(run, i, lines, _bar_line0, pid)
             lines.append("    </measure>")
     one_chord.bar_declines(False)
     lines.append("  </part>")
@@ -10627,6 +10872,7 @@ def _lone_whole_rest_is_the_bar(events: List[Dict[str, Any]],
     new["duration_beats"] = want_q
     new["rest"] = {**det, "measure_rest": True, "duration_beats": want_q,
                    "sized_by": "file_meter_in_force_2_98"}
+    _decided("_lone_whole_rest_is_the_bar", det.get("glyph"), "the whole bar (%s quarters)" % want_q, det.get("duration_beats"), "a whole rest alone in its bar means the bar, sized by the meter in force")
     return [new]
 
 
@@ -10657,6 +10903,7 @@ def _rests_to_the_silent_voice(streams: List[List[Dict[str, Any]]], judged: Opti
         k = 1 if (room[1] and not room[0]) else 0
         keep[1 - k] = [e for e in keep[1 - k] if e is not r]
         base[k] += u
+        _decided("_rests_to_the_silent_voice", (r.get("rest") or {}).get("glyph"), "written once, in voice %d" % (k + 1), None, "a rest printed once is written once")
         moved += 1
     if not moved:
         return streams
@@ -11299,6 +11546,7 @@ def _size_rest_alone_in_its_voice_core(rec: Record, run: StaffRun, cell_index: i
             return events, streams
         old, new = st[0], sized[0]
         counters["measure_rests_sized_alone_in_their_voice"] += 1
+        _decided("_size_rest_alone_in_its_voice", glyph, "the whole bar, in its own voice", None, "a whole rest alone in its voice means the bar")
         return ([new if e is old else e for e in events],
                 [[new if e is old else e for e in s2] for s2 in streams])
     return events, streams
@@ -11358,6 +11606,7 @@ def _own_voice_2257(rec: Record, events: List[Dict[str, Any]],
         return events, None
     counters["measure_rests_sized_alone_in_their_voice"] += 1
     counters["own_voice_rest_bars_from_exporter_sum"] += 1
+    _decided("_own_voice_2257", (rest.get("rest") or {}).get("glyph"), "the whole bar, in a voice of its own", None, "the other marks of the bar fill it; the whole rest is the second player's bar")
     return [sized[0] if e is rest else e for e in events], [others, [sized[0]]]
 
 
@@ -11451,6 +11700,7 @@ def _resting_players_whole_bar(rec: Record, events: List[Dict[str, Any]], judged
         counters["other_players_whole_rests_not_given_a_voice"] += len(found)
     counters["measure_rests_sized_alone_in_their_voice"] += 1
     counters["resting_players_whole_bars"] += 1
+    _decided("_resting_players_whole_bar", (rest.get("rest") or {}).get("glyph"), "the whole bar, in a voice of its own", None, "the resting player's whole rest beside the playing one's notes")
     return [sized[0] if e is rest else e for e in kept], [others, [sized[0]]]
 
 
@@ -11941,14 +12191,17 @@ def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str,
         pg, b = page_box[sub]
         if any(boxes_overlap(b, w)[0] for w in written[pg]):
             out["a_written_note_on_its_ink"] += 1
+            _file(sub, _ME.SAME, "a_written_note_on_its_ink", "_file_dropped_heads")
             continue
         if _written_second_head_holds(rec, fates, sub, b):
             # ROADMAP 2.625 r2: the box holds the ink of a one-stem second's head that IS written (full-size p9 Horn 294: the D5 boxed
             # once half and twice whole, the high whole box refused for its value; no box overlap with the written one)
             out["a_written_second_head_on_its_ink"] += 1
+            _file(sub, _ME.SAME, "a_written_second_head_on_its_ink", "_file_dropped_heads")
             continue
         if any(boxes_overlap(b, k)[0] for k in kept[pg]):
             out["second_box_on_a_dropped_head"] += 1
+            _file(sub, _ME.SAME, "second_box_on_a_dropped_head", "_file_dropped_heads")
             continue
         v = canon.get(sub)
         s = _parse_subject(sub)
@@ -11959,6 +12212,7 @@ def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str,
             continue
         kept[pg].append(b)
         cell.dropped_heads.append({"sub": sub, "reason": reason, "x": float(v[1]) + float(v[3]) / 2.0, "w": float(v[3])})
+        _file(sub, _ME.SPOT, "a note not written: %s" % reason, "_file_dropped_heads", to="cell/%d/%d/%d/%d" % (run.page, run.system, run.staff, s["cell"] or 0))
         out["filed"] += 1
     return dict(out)
 
@@ -11975,6 +12229,9 @@ def _file_seen_not_written(rec: Record, parts: Sequence[Sequence[StaffRun]], fer
                                    "ornament": dict(ornaments_dropped), "hairpin": dict(wedges_dropped)})
     if bad:
         raise Unbalanced("2.640: the per-mark reading of what was not written disagrees with the place functions' counts: " + "; ".join(bad))
+    if _FILED is not None:      # ROADMAP 2.656 r2: each mark whose red word was filed at a bar
+        for _row in rep.get("rows") or ():
+            _file(_row.get("sub"), _ME.SPOT, _row.get("word"), "_file_seen_not_written", to="cell/%s" % "/".join(str(x) for x in (_row.get("spot") or ())))
     return rep
 
 
@@ -12595,6 +12852,17 @@ def _column_bar_close(sink: Optional[List[Any]], run: "StaffRun", cell_index: in
             prefix_plain = False
 
 
+def _file_bar(run: "StaffRun", i: int, lines: List[str], start: int, pid: str) -> None:
+    """ROADMAP 2.656 r2: bar `i` of `run` is complete. File what its written lines hold (which marks' notes, blue or plain, its red words) under
+    its exact place, and take the notes' stamps off the lines. The lines are otherwise untouched; with no filing open this does nothing."""
+    f = _FILED
+    if f is None or not f.stamping():
+        return
+    cell = run.cells.get(i)
+    f.close_bar("%d/%d/%d/%d" % (run.page, run.system, run.staff, i), lines, start,
+                [d.get("glyph") for d in cell.detections] if cell is not None else (), part=pid, doubled=run.condensed_from is not None)
+
+
 def _column_witness_pass(rec: Record, parts: Sequence[Sequence["StaffRun"]], divisions: int, offsets: Any, spans: Any, meters: Any,
                          unnamed_parts: set, held_by_part: Dict[int, set], plan: "_EndingPlan"
                          ) -> Tuple[Dict[Tuple[int, int, int], List[Dict[str, Any]]], Dict[Tuple[int, int], List[float]]]:
@@ -12604,6 +12872,8 @@ def _column_witness_pass(rec: Record, parts: Sequence[Sequence["StaffRun"]], div
     re-deriving the writer's own placement. A copy, so the real render sees the parts exactly as an unset run does; the module's guard log is put back."""
     saved_hits, saved_log = collections.Counter(GUARD_HITS), list(GUARD_LOG)
     _COLUMN.update(collect=True, bar=None, collect_table={}, collect_widths={}, table=None, widths=None)
+    if _FILED is not None:
+        _FILED.paused += 1          # ROADMAP 2.656 r2: a render that is thrown away files nothing and stamps nothing
     try:
         for i, part in enumerate(copy.deepcopy(list(parts))):
             _part_xml(rec, part, f"P{i + 1}", divisions, collections.Counter(), offsets, spans if i not in unnamed_parts else None, meters,
@@ -12614,6 +12884,8 @@ def _column_witness_pass(rec: Record, parts: Sequence[Sequence["StaffRun"]], div
         GUARD_HITS.clear()
         GUARD_HITS.update(saved_hits)
         GUARD_LOG[:] = saved_log
+        if _FILED is not None:
+            _FILED.paused -= 1
 
 
 def _column_may_lift(side: str, is_rest: bool) -> bool:
@@ -13252,6 +13524,9 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
         if ev.get("clef_after"):
             # ROADMAP 2.593 r7: the clef change printed after this event's ink -- the notes before keep the old clef, those after take the new
             out.append(_legacy._mxl_attributes_block(ev["clef_after"], None, None, divisions, "      ", include_divisions=False)); ev["clef_after_written"] = True
+    if _FILED is not None and _FILED.stamping():        # ROADMAP 2.656 r2: each note carries its mark's key until its bar is closed (`_part_xml` takes it off)
+        if not _ME.stamp_notes(out, _glyphs_of_events(events)):
+            _FILED.problem("notes_and_marks_do_not_line_up")
     return out, units
 
 
@@ -13294,6 +13569,7 @@ def _rest_xml(ev: Dict[str, Any], divisions: int,
         fermata=fermata), det.get("guess"))]
 
 
+@_filed_export
 def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     """The file, and the record of what did not reach it."""
     rec = Record(result)

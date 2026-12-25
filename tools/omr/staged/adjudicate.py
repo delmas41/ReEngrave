@@ -1342,6 +1342,29 @@ def _ensure_decisions() -> None:
             "result.")
 
 
+#: ROADMAP 2.656 r2 -- THE RECONCILE PASSES: each runs INSIDE ADJUDICATE, once, right after its quantity's decisions, over the whole log, and
+#: writes its verdicts under its OWN function name (no `DecisionSpec` carries it). `{quantity: (adjudicators module, function)}`. `run` calls
+#: them FROM this table -- a pass not named here does not run -- and `trace.deciders_by_stage` reads it, so every row such a pass writes is
+#: ADJUDICATE's by name (before, `trace.stage_of_decider` answered UNATTRIBUTED for all four and the account of every layer had to look the
+#: name up in the adjudicators' modules).
+RECONCILE_AFTER: Dict[str, Tuple[str, str]] = {
+    # ⚠️ ROADMAP 2.58b: one ruling per physical mark. A no-op unless the record carries `Q.MARK_GROUP` rows (`OMR_MARK_GROUPS`).
+    Q.GLYPH_OWNER: ("ownership", "reconcile_group_owners"),
+    # ROADMAP 2.12m (Sean 2026-10-11): one printed mark, two owners -> the loser is dropped (superseded), never relocated.
+    Q.ARTICULATION_OWNER: ("ownership", "reconcile_articulation_twins"),
+    # ROADMAP 2.59: a dot's owner is its note's owner. A no-op unless `OMR_DOT_FOLLOWS_NOTE` is on.
+    Q.DOT_ROLE: ("ownership", "reconcile_dot_owners"),
+    # ROADMAP 2.127: a dot SEEN beside a decided-plain note narrows the note instead of leaving it written plain. A no-op when
+    # `OMR_AUG_DOT_JOIN` is switched off (default ON, Sean 2026-10-14).
+    Q.DURATION: ("aug_dot_join", "reconcile_unjoined_dots"),
+}
+
+
+def reconcile_deciders() -> Tuple[str, ...]:
+    """The `decider` names the reconcile passes stamp (their function names), in the order they run."""
+    return tuple(fn for _module, fn in RECONCILE_AFTER.values())
+
+
 def run(log: Log, *, order: Sequence[str] = ORDER,
         progress: bool = False) -> List[Verdict]:
     """Run every registered decision, in `order`, over every subject.
@@ -1382,27 +1405,11 @@ def run(log: Log, *, order: Sequence[str] = ORDER,
             # ROADMAP 2.284: the page ledger's one settle per page is memoised while the cells read it; dropped once they all have
             from .adjudicators import stroke_owner as _so
             _so.clear_page_memo()
-        if quantity == Q.GLYPH_OWNER:
-            # ⚠️ ROADMAP 2.58b: one ruling per physical mark. A no-op unless
-            # the record carries `Q.MARK_GROUP` rows (`OMR_MARK_GROUPS`).
-            from .adjudicators import ownership as _own
-            _own.reconcile_group_owners(log)
-        if quantity == Q.ARTICULATION_OWNER:
-            # ROADMAP 2.12m (Sean 2026-10-11): one printed mark, two owners
-            # -> the loser is dropped (superseded), never relocated.
-            from .adjudicators import ownership as _own
-            _own.reconcile_articulation_twins(log)
-        if quantity == Q.DOT_ROLE:
-            # ROADMAP 2.59: a dot's owner is its note's owner. A no-op
-            # unless `OMR_DOT_FOLLOWS_NOTE` is on.
-            from .adjudicators import ownership as _own
-            _own.reconcile_dot_owners(log)
-        if quantity == Q.DURATION:
-            # ROADMAP 2.127: a dot SEEN beside a decided-plain note narrows
-            # the note instead of leaving it written plain. A no-op when
-            # `OMR_AUG_DOT_JOIN` is switched off (default ON, Sean 2026-10-14).
-            from .adjudicators import aug_dot_join as _aug
-            _aug.reconcile_unjoined_dots(log)
+        _after = RECONCILE_AFTER.get(quantity)
+        if _after is not None:
+            # the reconcile pass of this quantity (`RECONCILE_AFTER` says which and why), run once over the whole log
+            import importlib
+            getattr(importlib.import_module(".adjudicators." + _after[0], __package__), _after[1])(log)
         # ROADMAP 2.249: the closure memo is bounded (`record.CLOSURE_MEMO_MAX_IDS`, least recently used out) and is
         # NOT dropped per quantity any more: the next quantity, GROUPS and INFER re-walk the same document-wide rows.
         if progress:

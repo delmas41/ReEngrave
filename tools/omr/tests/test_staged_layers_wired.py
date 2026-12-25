@@ -1,0 +1,282 @@
+"""ROADMAP 2.656 round 2 -- the account of every layer, WIRED INTO THE READ. Every test is built from REAL rows: the four Novello bars of
+round 1 (imslp405841 pp 4, 5; the saved 2026-12-22 gather read through all five layers), with what the exporter FILED of them while it wrote
+(`mark_ends.Filing`) and each bar's own lines, with the stamps on and as the file holds them. `fixtures/layers_2_656_r2.json.gz`; nothing in
+it is drawn by hand. The byte-identical proof of the written file is the lane's page reads, not this file."""
+import copy
+import gzip
+import importlib
+import json
+import pathlib
+
+import pytest
+
+from tools.omr.staged import adjudicate as A
+from tools.omr.staged import layers as L
+from tools.omr.staged import mark_ends as ME
+from tools.omr.staged import trace as T
+
+FIX = pathlib.Path(__file__).parent / "fixtures" / "layers_2_656_r2.json.gz"
+OLD = pathlib.Path(__file__).parent / "fixtures" / "layers_2_656.json.gz"
+E = L.EVENTS["EXPORT"]
+
+
+@pytest.fixture(scope="module")
+def doc():
+    with gzip.open(FIX, "rt") as fh:
+        return json.load(fh)
+
+
+@pytest.fixture(scope="module")
+def acct(doc):
+    return L.build(doc["rows"], filing=doc["filing"])
+
+
+def _things(a):
+    return {t["k"]: t for t in a["things"]}
+
+
+# ───────────── the exporter's stamps: on while a bar is written, off before the bar is closed ─────────────
+
+def test_each_real_bar_closes_to_the_files_own_lines_and_files_its_notes(doc):
+    for key, b in doc["bars"].items():
+        lines = list(b["lines"])
+        assert any(' rf="' in ln for ln in lines), key
+        F = ME.Filing()
+        F.close_bar(key, lines, 0, b["placed"], b["part"], b["doubled"])
+        assert lines == b["file"], key                                  # the stamps are gone and nothing else moved
+        assert not any(' rf="' in ln for ln in lines)
+        assert F.notes == {k: v for k, v in doc["filing"]["notes"].items() if v["bar"] == key}
+        assert F.bars[key] == doc["filing"]["bars"][key]
+        assert set(F.held) == set(b["placed"]) and set(F.held.values()) == {key}
+        assert F.check_against("\n".join(['    <measure number="1">'] + lines)) == {}
+        assert F.problems == {}
+
+
+def test_the_stamps_are_put_on_exactly_as_the_read_put_them(doc):
+    b = doc["bars"]["4/0/4/6"]
+    glyphs = [(ME._STAMP.search(ln) or [None, None])[1] for ln in b["lines"] if ME._NOTE_OPEN.match(ln)]
+    out = list(b["file"])
+    assert ME.stamp_notes(out, glyphs) is True and out == b["lines"]
+    assert ME.strip("\n".join(out)) == "\n".join(b["file"])
+    # the control: marks and notes that do not line up are refused -- nothing is stamped, nothing is guessed
+    out = list(b["file"])
+    assert ME.stamp_notes(out, glyphs[:-1]) is False and out == b["file"]
+
+
+def test_the_control_fails_when_the_file_holds_what_no_bar_filed(doc):
+    """THE CONTROL THAT MUST BE ABLE TO FAIL: the filing is the file's own account only while every note, bar and red mark of the file was
+    filed by the bar that wrote it."""
+    key, b = "4/0/4/0", doc["bars"]["4/0/4/0"]
+    lines = list(b["lines"])
+    F = ME.Filing()
+    F.close_bar(key, lines, 0, b["placed"], b["part"], b["doubled"])
+    whole = "\n".join(['    <measure number="1">'] + lines)
+    assert F.check_against(whole) == {}
+    note = next(ln for ln in lines if ME._NOTE_OPEN.match(ln))
+    assert F.check_against(whole + "\n" + note) == {"notes_in_the_file_not_all_filed": 1}
+    assert F.check_against(whole + '\n    <measure number="2">') == {"bars_in_the_file_not_all_filed": 1}
+    red = '<direction><direction-type><words color="%s">unread note</words></direction-type></direction>' % ME.RED
+    assert F.check_against(whole + "\n" + red) == {"red_marks_in_the_file_not_all_filed": 1}
+    # a bar outside any staff (a part not printed on a system) is filed by the function that wrote it, and then the control holds again
+    F.bar_outside("_pad_tacet_span", 4, 0, "a whole-bar rest: the part is not printed on this system", [note], 0)
+    assert F.check_against(whole + '\n    <measure number="2">\n' + note) == {}
+
+
+def test_a_stamp_on_a_line_that_is_not_a_note_is_taken_off_and_said(doc):
+    b = doc["bars"]["5/0/4/0"]
+    lines = list(b["lines"]) + ['      <direction rf="glyph/9/9/9/9/9"/>']
+    F = ME.Filing()
+    F.close_bar("5/0/4/0", lines, 0, b["placed"], b["part"], False)
+    assert lines == b["file"] + ["      <direction/>"]
+    assert F.problems == {"stamp_on_a_line_that_is_not_a_note": 1}
+
+
+def test_a_render_that_is_thrown_away_files_nothing(doc):
+    b = doc["bars"]["5/0/3/2"]
+    F = ME.Filing()
+    F.paused += 1
+    assert F.stamping() is False
+    lines = list(b["lines"])
+    F.close_bar("5/0/3/2", lines, 0, b["placed"], b["part"], False)
+    F.mark("glyph/5/0/3/2/1", ME.REFUSED, "x", "y")
+    F.decision("rule", "cell/5/0/3/2", "v")
+    assert F.bars == {} and F.notes == {} and F.marks == {} and F.decisions == [] and F.held == {}
+    assert lines == b["file"]               # and still never leaves a stamp in the lines
+
+
+# ───────────── the wired account: every mark's end is the filed one ─────────────
+
+def test_every_mark_ends_once_by_a_named_layer_and_nothing_is_left_unsaid(acct):
+    c = L.counts([acct])
+    assert c["marks"] == len(acct["things"]) > 50
+    assert all(ch["ok"] for ch in c["checks"]), c["checks"]
+    ends = {t["end"] for t in acct["things"]}
+    assert ends <= set(E)
+    assert E[7] not in ends and E[9] not in ends            # 'nothing says so' and 'end not known' are not ends of a wired read of these bars
+    for want in (E[0], E[1], E[2], E[4], E[5], E[6], E[8], E[10]):
+        assert want in ends, want
+    for t in acct["things"]:
+        assert t["eb"], t["k"]                              # every end names who filed it
+        assert isinstance(t["said"], bool)
+    assert acct["kept"]["filing"] is True and acct["format"] == L.FORMAT == 2
+
+
+def test_a_reason_is_the_one_the_code_had_and_names_the_layer_that_knew(acct):
+    th = _things(acct)
+    t = th["glyph/4/0/4/0/17"]          # a head ADJUDICATE refused as too narrow; EXPORT dropped it on that refusal; its bar is red
+    assert t["end"] == E[5] and "not_a_notehead:too_narrow" in t["why"]
+    assert t["eb"] == "EXPORT: _place_notes, on ADJUDICATE: adjudicate_notehead_is_not_a_notehead" and t["said"] is True
+    t = th["glyph/4/0/4/0/11"]          # a reason only the exporter has (no record row carries it): filed by the exporter alone
+    assert "chord_value_undecided" in t["why"] and t["eb"] == "EXPORT: _place_notes"
+    t = th["glyph/5/0/3/2/3"]           # a sign whose note ADJUDICATE left open: not written, the file silent at its bar -- said as that
+    assert t["end"] == E[10] and t["why"] == "accidental_owner_ambiguous_height" and t["said"] is False
+    assert t["eb"].endswith("on ADJUDICATE: adjudicate_accidental_owner")
+    t = th["glyph/5/0/4/0/10"]          # a dot that lengthens its note: part of that note, which is written blue
+    assert t["end"] == E[6] and t["why"].startswith("augmentation") and t["why"].endswith("a blue note")
+    curves = [t for t in acct["things"] if "arc" in t]
+    assert {t["end"] for t in curves} >= {E[6], E[10]}
+    open_ = next(t for t in curves if t["end"] == E[10])
+    assert open_["why"].startswith("page_arc_abstained:") and "adjudicate_page_arc_binding" in open_["eb"]
+
+
+def test_a_mark_nobody_speaks_of_is_no_reason_on_record_and_counted(doc, acct):
+    """THE CONTROL: take the exporter's rows of one real refused sign away, and its end is not guessed from anything else -- it is 'no reason
+    on record', it is counted, and no other mark moves."""
+    victim = "glyph/5/0/3/2/3"
+    f = copy.deepcopy(doc["filing"])
+    del f["marks"][victim]
+    rows = copy.deepcopy(doc["rows"])
+    rows["verdicts"] = [v for v in rows["verdicts"] if not (v["subject"] == victim and v["quantity"] == "accidental_owner")]
+    rows["consulted"].pop(victim, None)
+    b = L.build(rows, filing=f)
+    t = _things(b)[victim]
+    assert t["end"] == E[11] and t["eb"] == "none" and "no layer says what became of it" in t["why"]
+    moved = [x["k"] for x in b["things"] if x["k"] != victim and x["end"] != _things(acct)[x["k"]]["end"]]
+    assert moved == []
+    left = L.left_table([b])
+    assert [r[4] for r in left if r[0] == E[11]] == [1]
+    assert "NO REASON ON RECORD 1" in L.render_left([b])
+
+
+def test_a_note_the_file_does_not_hold_is_never_called_written(doc, acct):
+    """THE CONTROL: a real written note whose `<note>` no bar filed is not 'written' -- it is said to be placed and missing."""
+    victim = next(t["k"] for t in acct["things"] if t["end"] == E[0] and t["kind"] == "note")
+    f = copy.deepcopy(doc["filing"])
+    del f["notes"][victim]
+    t = _things(L.build(doc["rows"], filing=f))[victim]
+    assert t["end"] in (E[5], E[11]) and "no note of the file carries it" in t["why"] or "not in the file" in t["why"]
+
+
+def test_with_no_filing_and_no_file_every_end_is_not_known(doc):
+    """A fallback never turns 'cannot tell' into an answer: an account built with neither the exporter's filing nor a written file."""
+    a = L.build(doc["rows"])
+    assert {t["end"] for t in a["things"]} == {E[9]}
+    assert "end not known %d" % len(a["things"]) in L.render_left([a])
+
+
+def test_every_field_of_a_row_says_ink_box_or_record(acct):
+    said = {w.strip() for key in L.SAYS for w in key.split("/")} | {"s", "g", "gd", "cons", "ink", "end", "why", "eb"}
+    for t in acct["things"]:
+        assert set(t) <= said | {"k", "arc", "witness_of"}, sorted(set(t) - said)
+    for key in ("k", "arc / witness_of"):
+        assert key in L.SAYS
+    for words in L.SAYS.values():
+        assert words.split(" ")[0] in ("box", "ink", "record", "file"), words
+    # a decision says ink or box only where its own reason word does; elsewhere it is left unsaid, never called ink
+    srcs = {(st["q"], st["why"]): st.get("src") for t in acct["things"] for st in t["s"]}
+    assert set(v for v in srcs.values() if v) <= {"ink", "box", "both-box-decides"}
+    assert L.src_of("glyph_owner", "ladder") == "ink" and L.src_of("glyph_owner", "distance") == "box"
+    assert L.src_of("glyph_owner", "a_reason_nobody_classed") is None and L.src_of("no_such_quantity", "x") is None
+
+
+def test_the_exporters_own_decisions_are_rows_of_the_account(acct, doc):
+    dec = acct["export"]["decisions"]
+    assert dec == doc["filing"]["decisions"] and len(dec) >= 5
+    rules = {d[0] for d in dec}
+    assert "_part_xml" in rules                                 # a clef and a key written at a bar
+    assert {"marks", "rows", "notes_in_the_file", "decisions", "problems", "notes_filed"} <= set(doc["summary_whole_read"])
+    assert doc["summary_whole_read"]["problems"] == {}
+    whole = doc["summary_whole_read"]["decisions"]              # the whole read: each of EXPORT's own decisions has rows, by the function that made it
+    for rule in ("_lone_whole_rest_is_the_bar", "_place_found_whole_rests", "_bar_holds_out", "_partial_bar_plan", "_measure_xml",
+                 "_rests_to_the_silent_voice", "_unison_copy_lines", "_place_slash_tremolos"):
+        assert whole.get(rule, 0) > 0, rule
+
+
+# ───────────── the reconcile passes are ADJUDICATE's own, registered ─────────────
+
+def test_the_reconcile_passes_are_registered_and_exist():
+    names = set(A.reconcile_deciders())
+    assert {"reconcile_group_owners", "reconcile_dot_owners", "reconcile_unjoined_dots"} <= names
+    for quantity, (module, fn) in A.RECONCILE_AFTER.items():
+        mod = importlib.import_module("tools.omr.staged.adjudicators." + module)
+        assert callable(getattr(mod, fn)), (quantity, module, fn)
+        assert quantity in A.ORDER, quantity                     # each runs after a quantity ADJUDICATE really decides
+        assert L.stage_of(fn) == "ADJUDICATE"
+    assert names <= T.deciders_by_stage()["ADJUDICATE"]
+
+
+def test_every_decider_of_the_real_rows_belongs_to_a_layer(acct):
+    assert L.counts([acct])["unattributed_deciders"] == {}
+
+
+# ───────────── what moved, what is left ─────────────
+
+def test_what_moved_is_one_line_and_names_the_layer_and_the_kind(doc, acct):
+    n = len(acct["things"])
+    assert L.moved_line(L.compare(acct, acct), "nov").startswith("nov: boxes and ink marks: %d paired, %d the same" % (n, n))
+    rows = copy.deepcopy(doc["rows"])
+    v = next(v for v in rows["verdicts"] if v["quantity"] == "duration" and v["outcome"] == "decided" and v["subject"].startswith("glyph/"))
+    v["outcome"], v["value"], v["reason"] = "abstained", None, "a_test_took_the_answer_away"
+    f = copy.deepcopy(doc["filing"])
+    victim = "glyph/5/0/3/2/3"
+    f["marks"][victim] = [[ME.GIVEN, "sign printed on its note (natural)", "_place_notes", next(iter(f["notes"]))]]
+    line = L.moved_line(L.compare(acct, L.build(rows, filing=f)), "nov")
+    assert "\n" not in line
+    assert "ADJUDICATE 1 answers (%s 1)" % L.kind_of_class(next(t["cls"] for t in acct["things"] if t["k"] == v["subject"])) in line
+    # the sign now given to a note, and the second box that stands on the same place as it (a box test, said as one) -- nothing else
+    assert "EXPORT 2 ends (sign (sharp, flat, natural): reason filed>elsewhere 1, reason filed>on a note 1)" in line
+    assert "EVALUATE 0" in line and "INFER 0" in line
+
+
+def test_what_is_left_groups_by_end_reason_and_who_filed_it(acct):
+    rows = L.left_list([acct])
+    assert rows and all(r["end"] in L.LEFT_ENDS for r in rows)
+    assert len(rows) == sum(1 for t in acct["things"] if t["end"] in L.LEFT_ENDS)
+    table = L.left_table([acct])
+    assert sum(r[4] for r in table) == len(rows)
+    assert any(r[1] == "accidental_owner_ambiguous_height" and r[4] == 2 and r[5] == 0 for r in table)
+    assert L.reason_group("placed in bar 4/0/4/0 and not in the file | unread note") == "placed in bar N/N/N/N and not in the file"
+    text = L.render_left([acct], title="Novello")
+    assert text.startswith("WHAT IS LEFT -- Novello: %d marks" % len(rows)) and "NO REASON ON RECORD 0" in text
+
+
+# ───────────── an old saved read still loads, in today's words ─────────────
+
+def test_an_account_of_round_one_still_builds_and_loads_in_todays_words(tmp_path):
+    with gzip.open(OLD, "rt") as fh:
+        n = json.load(fh)["novello"]
+    a = L.build(n["rows"], xml=n["xml"], fates=n["fates"])
+    assert a["kept"]["filing"] is False and "export" not in a
+    old = dict(a, format=1, things=[dict(t, end={E[6]: "not a note or rest of its own: given to a note that is written (DERIVED)"}.get(t["end"], t["end"]))
+                                    for t in a["things"]])
+    p = tmp_path / "old.account.json.gz"
+    with gzip.open(p, "wt") as fh:
+        json.dump(old, fh)
+    b = L.load(p)
+    assert [t["end"] for t in b["things"]] == [t["end"] for t in a["things"]]
+    assert any(t["end"] == E[6] for t in b["things"])
+    with gzip.open(p, "wt") as fh:
+        json.dump(dict(a, format=99), fh)
+    with pytest.raises(ValueError):
+        L.load(p)
+
+
+def test_the_account_goes_beside_the_file_and_a_failure_is_said_not_hidden(doc, tmp_path):
+    said = []
+    out = L.write_at_end_of_read(dict(record=doc["rows"]), dict(filed={"never": "another read's"}), tmp_path / "x.musicxml", say=said.append)
+    assert out["path"] == str(tmp_path / "x.musicxml") + ".account.json.gz" and out["filed"] is False
+    assert "NO FILING" in said[0]                      # no filing for THIS read: every end 'end not known', never another read's filing
+    assert {t["end"] for t in L.load(out["path"])["things"]} == {E[9]}
+    (tmp_path / "a-file").write_text("not a folder")
+    bad = L.write_at_end_of_read(dict(record=doc["rows"]), None, tmp_path / "a-file" / "x.musicxml", say=said.append)
+    assert bad["path"] is None and "error" in bad and "WAS NOT WRITTEN" in said[1]

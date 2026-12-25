@@ -71,7 +71,9 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 #: does not close its gap).
 DERIVED_CHECK = True
 
-FORMAT = 1
+FORMAT = 2
+#: account formats this module reads (1 = round 1: built after the fact from side dumps; its end words are brought to today's on load)
+READS = (1, 2)
 BLUE = "#1F6FEB"
 RED = "#D00000"
 
@@ -207,8 +209,34 @@ EVENTS: Dict[str, Tuple[str, ...]] = {
     "INFER": ("chose among candidates", "filled a gap", "supplied", "changed a decided answer", "left open"),
     "EXPORT": ("written plain", "written blue", "written, its bar carries a red mark", "written as a not-printed copy",
                "not written: written through another box, or the ink is another mark's", "not written: its bar carries a red mark",
-               "not a note or rest of its own: given to a note that is written (DERIVED)", "not written: NOTHING at its place says so",
-               "used by another mark's reading, never a mark of its own", "end not known: the read kept no written file"),
+               "given to a note that is written", "not written: NOTHING at its place says so",
+               "used by another mark's reading, never a mark of its own", "end not known",
+               "not written: the reason is filed", "not written: no reason on record"),
+}
+#: round 1's words for two ends (an account of format 1 is brought to today's words when it is loaded)
+_OLD_END = {"not a note or rest of its own: given to a note that is written (DERIVED)": EVENTS["EXPORT"][6],
+            "end not known: the read kept no written file": EVENTS["EXPORT"][9]}
+#: the ends that mean "this mark is not in the written file and stands for itself" (what is LEFT on a page)
+LEFT_ENDS = (EVENTS["EXPORT"][5], EVENTS["EXPORT"][7], EVENTS["EXPORT"][10], EVENTS["EXPORT"][11])
+
+#: INK OR BOX, for every value an account row records (CLAUDE.md 4.9: a box only says where to look; the answer is read from the ink). The
+#: account READS nothing off the page itself: it repeats what each layer filed, and says here what kind of thing each field is.
+SAYS = {
+    "k": "record -- the mark's key in the record (a box's number, or `arc/<page>/<n>` for a curve the page pass traced); a name, never a reading",
+    "arc / witness_of": "record -- a curve the page pass traced from the page's INK (GATHER `cv_page_arcs`); `arc.ends` are the two notes ADJUDICATE bound it to and "
+                        "`arc.witnesses` / `witness_of` the detector's arc boxes ADJUDICATE says stand on it, as that decision filed them",
+    "box": "box -- where the mark was boxed on the page (the detector's box, or the ink cluster a reader measured for a mark with no box); it only says where to look",
+    "cls / conf / by": "box -- the detector's (or the second look's) name for the box and how sure it was; never a reading of the mark",
+    "kind": "box for a boxed mark (the kind is the box's class, through the exporter's class table); ink for a mark found from ink with no box (named by the GATHER reading that found it)",
+    "pl": "box -- the page, system, staff and bar the mark was boxed in (a note may be WRITTEN in another bar or staff: `end` says where)",
+    "g / gd": "record -- which GATHER readers filed a reading of it, and which looked and could not say (counts; the readings themselves stay in the record)",
+    "s[].v": "record -- the decision's value as the layer filed it; `s[].src` says ink, box or both-box-decides where the decision's own reason word says which "
+             "(`provenance.REGISTRY`); a step with no `src` is UNSAID: the record does not say whether ink or a box answered",
+    "cons / ink": "record -- the decisions whose evidence lists name this mark; the ink strokes ADJUDICATE gave it",
+    "end / why / eb": "record -- what the exporter (or the layer named in `eb`) filed that it did with the mark; read from no ink and no box. Two ends rest on a BOX test and say so in "
+                      "`why`: 'a written note stands on the same place (boxes overlap)' and a second box of one mark",
+    "said": "file -- whether the written file itself carries a red mark in the bar the mark was boxed in",
+    "compare: pairing": "box -- two reads' marks are paired by their boxes standing on the same place (`judged.boxes_overlap`); it identifies, it reads nothing",
 }
 
 
@@ -428,14 +456,19 @@ def _route(reason: Optional[str]) -> bool:
 
 def build(rows: Mapping[str, Any], boxes: Optional[Mapping[str, Mapping[str, Any]]] = None, xml: Optional[str] = None,
           report: Optional[Mapping[str, Any]] = None, fates: Optional[Mapping[str, str]] = None, pages: Optional[Iterable[int]] = None,
-          source: Optional[Mapping[str, Any]] = None, arc_runs: Optional[Mapping[str, Sequence[Mapping[str, Any]]]] = None) -> Dict[str, Any]:
-    """The account of one read. `rows` = `load_rows`; `boxes` = `boxes_of` (default: from the rows themselves); `xml` = the TRACED written file;
-    `report` / `fates` = the exporter's own (optional: what a read did not keep is said, not guessed); `arc_runs` = `{page subject: the runs of
-    its page_arc_binding verdict}` (default: read off the rows where the verdict's detail was kept). `pages` keeps those pages only."""
+          source: Optional[Mapping[str, Any]] = None, arc_runs: Optional[Mapping[str, Sequence[Mapping[str, Any]]]] = None,
+          filing: Any = None) -> Dict[str, Any]:
+    """The account of one read. `rows` = `load_rows`, or the read's own record (`result["record"]`); `boxes` = `boxes_of` (default: from the
+    rows themselves). THE WIRED WAY (every read, ROADMAP 2.656 r2): `filing` = what the exporter filed while it wrote (`mark_ends.Filing`,
+    `export.to_musicxml(result, filing=...)`): every end is then the filed one, by the layer that filed it. THE OLD WAY (a saved read with
+    no filing, `layers build`): `xml` = the TRACED written file, `fates` = the placer's own (optional); what such a read did not keep is said,
+    not guessed. `report` = the exporter's report; `arc_runs` = `{page subject: the runs of its page_arc_binding verdict}` (default: read off
+    the rows where the verdict's detail was kept). `pages` keeps those pages only."""
     want = set(int(p) for p in pages) if pages is not None else None
     obs, abst, verd = rows.get("observations") or [], rows.get("abstentions") or [], rows.get("verdicts") or []
     boxes = dict(boxes) if boxes is not None else boxes_of(obs)
-    wr = written_of(xml) if xml else None
+    F = filing.to_json() if hasattr(filing, "to_json") else filing
+    wr = written_from_filing(F) if F is not None else (written_of(xml) if xml else None)
     by_id = {v["id"]: v for v in verd}
     consulted = rows.get("consulted")
     consulted_whole = consulted is not None
@@ -503,6 +536,9 @@ def build(rows: Mapping[str, Any], boxes: Optional[Mapping[str, Mapping[str, Any
     def step(v: Mapping[str, Any]) -> Dict[str, Any]:
         st = dict(st=stage_of(v.get("decider")), q=v.get("quantity"), o=v.get("outcome"), by=v.get("decider"), why=v.get("reason"),
                   v=_short(v.get("value")))
+        src = src_of(v.get("quantity"), v.get("reason")) if v.get("outcome") == "decided" else None
+        if src:
+            st["src"] = src
         c = v.get("candidates")
         if c:
             st["nc"] = len(c) if isinstance(c, (list, tuple, dict)) else 1
@@ -562,7 +598,7 @@ def build(rows: Mapping[str, Any], boxes: Optional[Mapping[str, Mapping[str, Any
             home = place_of(near[0]) if near else [pg, None, None, None]
             ok = r.get("status") == "written"
             t = things[key] = dict(k=key, pl=home, cls=None, kind=r.get("kind") if r.get("kind") in ARC_KINDS else CURVE, box=box, by=None, conf=None,
-                                   g={"cv_page_arcs": 1}, gd={}, arc=dict(ends=ends, witnesses=list(r.get("witnesses") or ())[:6]),
+                                   g={"cv_page_arcs": 1}, gd={}, arc=dict(ends=ends, witnesses=list(r.get("witnesses") or ())[:6], row=r.get("row")),
                                    s=[dict(st="ADJUDICATE", q="page_arc_binding", o="decided" if ok else "abstained", by="adjudicate_page_arc_binding",
                                            why=(r.get("rule") if ok else r.get("why")) or "?", v=_short("%s %s -> %s" % (r.get("kind"), ends[0], ends[1])))])
             for w in r.get("witnesses") or ():
@@ -593,8 +629,11 @@ def build(rows: Mapping[str, Any], boxes: Optional[Mapping[str, Mapping[str, Any
             t["ink"] = owned_by[s]
         if s in witness_of:
             t["witness_of"] = witness_of[s]
-        t["end"], t["why"] = _end_of(t, s, wr, fates, red, things, grid)
-    if wr is not None:      # a second box of one mark: another box of the same kind on the same ink is given to a written note
+        if F is not None:
+            t["end"], t["why"], t["eb"], t["said"] = _end_wired(t, s, F, wr, grid)
+        else:
+            t["end"], t["why"] = _end_of(t, s, wr, fates, red, things, grid)
+    if wr is not None:      # a second box of one mark: another box of the same kind on the same place is given to a written note (a BOX test)
         from . import counted_marks as CM
         E = EVENTS["EXPORT"]
         given = CM._Grid()
@@ -602,9 +641,18 @@ def build(rows: Mapping[str, Any], boxes: Optional[Mapping[str, Mapping[str, Any
             if t["end"] == E[6] and t["box"] and t["pl"][0] is not None and "arc" not in t:
                 given.add(t["pl"][0], s, t["box"])
         for s, t in things.items():
-            if t["end"] in (E[5], E[7]) and t["box"] and "arc" not in t and t["kind"] not in ("note", "rest"):
+            if t["end"] in (E[5], E[7], E[10], E[11]) and t["box"] and "arc" not in t and t["kind"] not in ("note", "rest"):
                 if any(things[k2]["kind"] == t["kind"] and _overlap(t["box"], b2) for k2, b2 in given.near(t["pl"][0], t["box"])):
-                    t["end"], t["why"] = E[4], "another box of the same kind on the same ink is given to a written note (%s)" % t["why"]
+                    t["end"], t["why"] = E[4], "another box of the same kind on the same place (boxes overlap) is given to a written note (%s)" % t["why"]
+                    if F is not None:
+                        t["eb"] = "the account: a box test"
+    if F is not None:       # a decision on a bar that the exporter wrote under the bar's own key (a whole rest the search found)
+        for pl_ in places.values():
+            n_ = F["notes"].get(pl_["k"])
+            rows_ = F["marks"].get(pl_["k"])
+            if n_ is not None:
+                pl_["end"] = E[3] if n_["copy"] else E[1] if n_["blue"] else E[0]
+                pl_["eb"] = "EXPORT: %s" % (rows_[0][2] if rows_ else "_part_xml")
     acct = dict(format=FORMAT, source=dict(source or {}), pages=sorted(want) if want is not None else sorted({t["pl"][0] for t in things.values() if t["pl"][0] is not None}),
                 things=list(things.values()), places=list(places.values()),
                 gather=[[r, q, w, pg, n] for (r, q, w, pg), n in sorted(gather.items(), key=lambda kv: (str(kv[0]), kv[1]))],
@@ -613,10 +661,292 @@ def build(rows: Mapping[str, Any], boxes: Optional[Mapping[str, Mapping[str, Any
                          strokes=[[st_, fam, pg, n] for (st_, fam, pg), n in sorted(stroke_census.items(), key=lambda kv: str(kv[0]))], kept=bool(strokes)),
                 written=None if wr is None else {k: wr[k] for k in ("blue_by_stage_rule", "blue_elements", "red_words", "bars", "pages", "red_word_count", "no_mark")},
                 kept=dict(fates=fates is not None, report=report is not None, written_file=wr is not None, consulted_whole=consulted_whole,
-                          strokes=bool(strokes), arc_runs=bool(runs_of)))
+                          strokes=bool(strokes), arc_runs=bool(runs_of), filing=F is not None))
+    if F is not None:
+        acct["says"] = dict(SAYS)
+        acct["export"] = dict(decisions=[d for d in F["decisions"] if want is None or place_of(d[1] or "")[0] in want or place_of(d[1] or "")[0] is None],
+                              staves=F.get("staves") or {}, problems=F.get("problems") or {},
+                              bars=len(F["bars"]), bars_red=sum(1 for b in F["bars"].values() if b["red"] and not b["doubled"]),
+                              supplied=sum(b["own"] for b in F["bars"].values() if not b["doubled"]))
     if report is not None:
         acct["report"] = report_counters(report)
     return acct
+
+
+_BY_REASON: Optional[Dict[str, Mapping[str, str]]] = None
+
+
+def src_of(quantity: Optional[str], reason: Optional[str]) -> Optional[str]:
+    """ink | box | both-box-decides for a DECIDED answer whose own reason word says which (`provenance.REGISTRY`, the entries read by
+    reason); None where the record does not say (UNSAID -- never counted as ink)."""
+    global _BY_REASON
+    if _BY_REASON is None:
+        try:
+            from . import provenance as P
+            _BY_REASON = {e.row: e.values for e in P.REGISTRY if e.word == "reason" and e.row and e.values}
+        except Exception:
+            _BY_REASON = {}
+    return (_BY_REASON.get(quantity or "") or {}).get(reason or "")
+
+
+def written_from_filing(F: Mapping[str, Any]) -> Dict[str, Any]:
+    """`written_of`'s answer, from what the exporter filed as it closed each bar (no traced file, no stamp left in any file): each note of
+    the file by its mark's key, each bar's red words by its exact place, the blue marks by layer and rule, what the exporter supplied."""
+    notes = F["notes"]
+    blue: collections.Counter = collections.Counter()
+    for n in notes.values():
+        if n["rules"]:
+            blue[(n["rules"][0][0], n["rules"][0][1])] += 1
+    for d in F["decisions"]:
+        if d[2] == "written blue (a word or mark of the bar)":
+            blue[("EXPORT", d[0])] += 1
+    own: collections.Counter = collections.Counter()
+    for k, b in F["bars"].items():
+        if b["own"] and not b["doubled"]:
+            own[("a note or rest", "any colour", "its bar is known", int(k.split("/")[0]))] += b["own"]
+    red = {k: list(b["red"]) for k, b in F["bars"].items() if b["red"] and not b["doubled"]}
+    return dict(notes=notes, blue_by_stage_rule=[[s_, r_, n] for (s_, r_), n in sorted(blue.items(), key=lambda kv: (-kv[1], kv[0]))],
+                blue_elements=sum(b["blue"] for b in F["bars"].values()), red_words=red, bars=len(F["bars"]),
+                pages=sorted({int(k.split("/")[0]) for k in F["bars"]}),
+                no_mark=[list(k) + [n] for k, n in sorted(own.items(), key=lambda kv: str(kv[0]))],
+                red_word_count=sum(len(v) for v in red.values()))
+
+
+def _end_wired(t: Dict[str, Any], s: str, F: Mapping[str, Any], wr: Mapping[str, Any], grid: Any = None) -> Tuple[str, str, str, bool]:
+    """(end, why, filed by, the file says so at its bar) of one mark, from what each layer FILED (ROADMAP 2.656 r2). Nothing is worked out
+    here that a layer did not file: the exporter's own rows first (`mark_ends`), then the record's refusal or owner verdict (ADJUDICATE's
+    reason, by its decider), then the evidence lists that name the mark. A mark none of them speaks of ends 'no reason on record'."""
+    E = EVENTS["EXPORT"]
+    from . import mark_ends as ME
+    notes, bars, marks = F["notes"], F["bars"], F["marks"]
+    own_bar = _bar_key(t["pl"])
+    staff_key = "/".join(str(x) for x in t["pl"][:3])
+    red_here = list((bars.get(own_bar) or {}).get("red") or [])
+    held_staff = (F.get("staves") or {}).get(staff_key)
+    said = bool(red_here) or bool(held_staff)
+    key = "page_arc/%s" % t["arc"].get("row") if "arc" in t else s
+    rows = marks.get(key) or []
+
+    def not_written(why: str, by: str, bar: Optional[str] = None) -> Tuple[str, str, str, bool]:
+        """A mark that stands for itself and is not in the file: red where a bar that says so is known, else its filed reason."""
+        r = list((bars.get(bar) or {}).get("red") or []) if bar else red_here
+        if r:
+            return E[5], "%s | %s" % (why, r[0]), by, True
+        if held_staff:
+            return E[5], "%s | %s" % (why, held_staff), by, True
+        return E[10], why, by, False
+
+    n = notes.get(s)
+    if n is not None:
+        b_red = list((bars.get(n["bar"]) or {}).get("red") or [])
+        if n["copy"]:
+            return E[3], "", "EXPORT: _unison_copy_lines", bool(b_red)
+        if n["blue"]:
+            first = n["rules"][0] if n["rules"] else ["?", "?", "?"]
+            return E[1], "%s: %s" % (first[0], first[1]), "EXPORT: _measure_events_xml", bool(b_red)
+        return (E[2], b_red[0], "EXPORT: _measure_events_xml", True) if b_red else (E[0], "", "EXPORT: _measure_events_xml", False)
+
+    def given_to(tg: Sequence[str], how: str, by: str) -> Optional[Tuple[str, str, str, bool]]:
+        hit = [notes[x] for x in tg if x in notes]
+        if hit:
+            return E[6], "%s -> %s" % (how, "a blue note" if any(h["blue"] for h in hit) else "a written note"), by, said
+        return None
+
+    by_what: Dict[str, List[List[Any]]] = collections.defaultdict(list)
+    for r in rows:
+        by_what[r[0]].append(r)
+    refusal = next((x for x in t["s"] if x["o"] == "decided" and _IS_NOT.search(x["q"] or "") and x["v"] in (True, "True", "true")), None)
+    if t.get("witness_of") and t["kind"] in ARC_BOXES and "arc" not in t:
+        # the detector's box round a curve the page pass read from its ink: the CURVE is the tie or slur (its own row says what became of it);
+        # the box is its witness, whatever the exporter filed under the box's key for the curve it stands on
+        how = next((r[1] for r in rows if r[0] in (ME.GIVEN, ME.REFUSED)), "")
+        return (E[8], "witnesses a curve the page pass read%s" % (" (the exporter, of this box: %s)" % how if how else ""),
+                "ADJUDICATE: adjudicate_page_arc_binding", said)
+    g = (by_what.get(ME.GIVEN) or []) + [r for r in by_what.get(ME.USED) or [] if r[3]]
+    if g:       # set on a note or rest (an accent, a pause, a hairpin's end, an arc's end), or part of its note's value (a dot that lengthens it)
+        got = given_to([r[3] for r in g if r[3]], g[0][1], "EXPORT: %s" % g[0][2])
+        if got is not None:
+            return got
+        tgt = next((r[3] for r in g if r[3]), None)
+        tb = F["held"].get(tgt) if tgt else None
+        return not_written("%s, given to %s which is not in the file%s" % (g[0][1], tgt, "" if tb else " (its bar was not written)"), "EXPORT: %s" % g[0][2], tb)
+    if by_what.get(ME.USED):
+        u = by_what[ME.USED][0]
+        return E[8], u[1], "EXPORT: %s" % u[2], said
+    drawn = next((r for r in by_what.get(ME.SPOT) or [] if r[2] == "_draw_seen_not_joined"), None)
+    if drawn is not None:       # a curve seen and not joined IS in the file: a dashed blue curve, its kind left open
+        return E[1], "EXPORT: %s" % drawn[1], "EXPORT: _draw_seen_not_joined", said
+    if refusal is not None and not rows:      # refused as a mark of its kind and the exporter never touched it (a ledger line that is staff-line ink)
+        by = "%s: %s" % (refusal["st"], refusal["by"])
+        return (E[4], refusal["why"], by, said) if _route(refusal["why"]) else not_written("refused: %s" % refusal["why"], by)
+    if t["kind"] in EVIDENCE_KINDS and t["cons"]:      # a mark never written as itself (a key's sign, a clef, a stem): the decisions that read it
+        return E[8], ", ".join(t["cons"][:3]), "the record: the evidence lists of these decisions name it", said
+    if t["kind"] == "ink looked at for a rest" and not rows:
+        v = next((x for x in reversed(t["s"]) if x["q"] == "unboxed_ink_is_a_rest"), None)
+        if v is None or v["o"] != "decided" or v["v"] not in (True, "True", "true"):
+            return (E[4], "looked at for a rest and not read as one (%s)" % (v["why"] if v else "no decision"),
+                    "%s: %s" % (v["st"], v["by"]) if v else "none", said)
+    if by_what.get(ME.PLACED):       # put in a bar, and no note of the file carries its key
+        pr = by_what[ME.PLACED][0]
+        tb = F["held"].get(s)
+        if tb is None and "arc" not in t and t["kind"] in ARC_BOXES + ("tie", "slur"):
+            return not_written(pr[1] + "; no arc of the file is known to stand on it", "EXPORT: %s" % pr[2])
+        end = not_written("placed in bar %s and not in the file" % (tb or "?"), "EXPORT: %s" % pr[2], tb)
+        return end if end[0] == E[5] else (E[11], "placed by %s, and no note of the file carries it; its bar carries no red mark" % pr[2], "EXPORT: %s" % pr[2], False)
+    if by_what.get(ME.SAME):
+        r = by_what[ME.SAME][0]
+        return E[4], "%s (boxes overlap; refused as: %s)" % (r[1], (by_what.get(ME.REFUSED) or [[None, "?"]])[0][1]), "EXPORT: %s (a box test)" % r[2], said
+    if by_what.get(ME.REFUSED):
+        r = by_what[ME.REFUSED][0]
+        why, by = r[1], "EXPORT: %s" % r[2]
+        # the decision of an earlier layer the exporter's refusal rests on, where the record holds one: the layer that KNEW
+        oq_ = NOTE_OWNER.get(t["kind"])
+        behind = refusal or next((x for x in reversed(t["s"]) if x["q"] in (oq_, "tie_pair", "duration", "page_arc_binding") and x["o"] != "decided"), None)
+        if behind is not None:
+            by = "%s, on %s: %s" % (by, behind["st"], behind["by"])
+        if grid is not None and t["box"] and t["kind"] in ("note", "rest") and any(
+                k2 != s and _overlap(t["box"], b2) for k2, b2 in grid.near(t["pl"][0], t["box"])):
+            return E[4], "a written note or rest stands on the same place (boxes overlap; refused as: %s)" % why, "the account: a box test", said
+        if _route(why) or _TWIN_WIRED.search(why):
+            return E[4], why + (" (%s)" % r[3] if r[3] and _TWIN_WIRED.search(why) else ""), by, said
+        sp = by_what.get(ME.SPOT)
+        if sp:
+            tb = sp[0][3][len("cell/"):] if sp[0][3] and str(sp[0][3]).startswith("cell/") else None
+            end = not_written("%s; its word is filed at its spot: %s" % (why, sp[0][1]), by, tb)
+            if end[0] == E[5]:
+                return end
+        if r[3]:
+            tb = F["held"].get(r[3])
+            if tb:
+                return not_written("%s (%s)" % (why, r[3]), by, tb)
+        return not_written(why, by)
+    if by_what.get(ME.SPOT):
+        r = by_what[ME.SPOT][0]
+        tb = (F["held"].get(r[3]) or (str(r[3])[len("cell/"):] if str(r[3]).startswith("cell/") else None)) if r[3] else None
+        return not_written("not written as itself; filed at its spot: %s" % r[1], "EXPORT: %s" % r[2], tb)
+
+    # the exporter filed nothing of it: what the record's own decisions say
+    if "arc" in t:
+        st = t["s"][0]
+        if st["o"] == "decided":        # bound at both ends by ADJUDICATE, and the exporter filed nothing of it: nobody says what became of it
+            return ((E[5], "no reason on record: bound (%s) and the exporter filed nothing | %s" % (st["why"], red_here[0] if red_here else held_staff), "none", True)
+                    if (red_here or held_staff) else (E[11], "bound (%s); the exporter filed nothing of it" % st["why"], "none", False))
+        return not_written("the curve's ends are left open: %s" % st["why"], "ADJUDICATE: %s" % st["by"])
+    if t["cons"]:
+        return E[8], ", ".join(t["cons"][:3]), "the record: the evidence lists of these decisions name it", said
+    oq = NOTE_OWNER.get(t["kind"])
+    owner = next((x for x in reversed(t["s"]) if x["q"] == oq), None) if oq else None
+    tp = owner or next((x for x in reversed(t["s"]) if x["q"] == "tie_pair"), None)
+    if tp is not None and tp["o"] != "decided":
+        why = "%s %s: %s" % (tp["q"], "left open" if tp["o"] == "abstained" else "narrowed", tp["why"])
+        by = "%s: %s" % (tp["st"], tp["by"])
+        return (E[4], why, by, said) if _route(tp["why"]) else not_written(why, by)
+    kind_why = not_notation(t.get("cls")) if t["kind"] in EVIDENCE_KINDS else None      # only for a kind no writer ever writes as itself
+    if kind_why:
+        return E[10], "its kind is never written as a mark of its own: %s" % kind_why, "EXPORT: NOT_NOTATION (a reason for the KIND, not for this mark)", said
+    if red_here or held_staff:
+        return E[5], "no reason on record | %s" % (red_here[0] if red_here else held_staff), "none", True
+    last = t["s"][-1] if t["s"] else None
+    return E[11], ("its last decision: %s %s (%s); no layer says what became of it" % (last["q"], last["o"], last["why"])) if last else "no layer asked anything of it", "none", False
+
+
+#: an exporter's reason that itself says the mark is a second box of one printed mark (decided, not left open)
+_TWIN_WIRED = re.compile(r"(written_once|carried_by_its_other_box)")
+_NOT_NOTATION: Optional[Dict[str, str]] = None
+
+
+def not_notation(cls: Optional[str]) -> Optional[str]:
+    """The exporter's own reason why a detector class is never written as a mark of its own (`export.NOT_NOTATION`, longest prefix), else None."""
+    global _NOT_NOTATION
+    if not cls:
+        return None
+    if _NOT_NOTATION is None:
+        try:
+            from . import export as X
+            _NOT_NOTATION = {k.lower(): v for k, v in X.NOT_NOTATION.items()}
+        except Exception:
+            _NOT_NOTATION = {}
+    low = cls.lower()
+    best = max((k for k in _NOT_NOTATION if low.startswith(k)), key=len, default=None)
+    return _NOT_NOTATION[best] if best else None
+
+
+def rows_of_record(rec: Mapping[str, Any]) -> Dict[str, Any]:
+    """A read's own record as the rows `build` takes, with the two things a lean dump had to carry beside it, read here from the record
+    itself: `consulted` (which marks the evidence lists of which decisions name: `considered`, `used`, and `basis` where it is its own list)
+    and `strokes` (every ink stroke's owner as ADJUDICATE's `stroke_owner` verdict filed it). The record is not changed and not copied."""
+    obs, abst, verd = rec.get("observations") or [], rec.get("abstentions") or [], rec.get("verdicts") or []
+    sub_of = {x["id"]: x["subject"] for rows_ in (obs, abst, verd) for x in rows_}
+    consulted: Dict[str, List[str]] = {}
+    strokes: List[list] = []
+    for v in verd:
+        ids = list(v.get("considered") or ()) + list(v.get("used") or ())
+        if v.get("basis_from") != "considered":
+            ids += list(v.get("basis") or ())
+        q = v["quantity"]
+        for i in ids:
+            s_ = sub_of.get(i)
+            if s_ is not None and s_ != v["subject"]:
+                q_ = consulted.setdefault(s_, [])
+                if q not in q_ and len(q_) < 8:
+                    q_.append(q)
+        if q == "stroke_owner" and isinstance(v.get("detail"), dict):
+            for k_, s_ in (v["detail"].get("strokes") or {}).items():
+                own_ = sorted({sub_of[i] for i in (s_[2] or []) if i in sub_of}) if len(s_) > 2 and isinstance(s_[2], list) else []
+                strokes.append([v["subject"], k_, s_[0] if len(s_) > 0 else None, s_[1] if len(s_) > 1 else None, own_[:4]])
+    return dict(observations=obs, abstentions=abst, verdicts=verd, consulted=consulted, strokes=strokes, format=rec.get("format"))
+
+
+def account_of(result: Mapping[str, Any], report: Optional[Mapping[str, Any]] = None, filing: Any = None,
+               pages: Optional[Iterable[int]] = None) -> Dict[str, Any]:
+    """THE WIRED ACCOUNT of a read that has just finished: `result` = the read's own result (its record after the last layer), `report` and
+    `filing` = `export.to_musicxml(result, filing=...)`'s. With no `filing` given, the exporter's last one is used only if its summary is the
+    one in `report` (another export ran since: every end is then 'end not known', never another read's)."""
+    rows = rows_of_record(result.get("record", result))
+    if filing is None:
+        try:
+            from . import export as X
+            last = getattr(X, "LAST_FILING", None)
+            if last is not None and report is not None and last.summary() == report.get("filed"):
+                filing = last
+        except Exception:
+            filing = None
+    return build(rows, report=report, pages=pages, source=dict(result.get("source") or {}) if isinstance(result.get("source"), dict) else {},
+                 filing=filing)
+
+
+def account_path(written_path: Any) -> str:
+    """Where the account of a written file is kept: beside it (`<file>.account.json.gz`)."""
+    return str(written_path) + ".account.json.gz"
+
+
+def write_beside(result: Mapping[str, Any], xml: Optional[str], report: Optional[Mapping[str, Any]], written_path: Any,
+                 filing: Any = None) -> Dict[str, Any]:
+    """Write the account of a read beside its written file, at the END of the read, from the read's own record and the exporter's filing
+    (never from a side dump, never by exporting again). Returns `{path, bytes, seconds, marks}`. `xml` is not read: the exporter filed what
+    it wrote as it wrote it."""
+    import time
+    t0 = time.time()
+    acct = account_of(result, report, filing)
+    path = account_path(written_path)
+    size = save(acct, path)
+    return dict(path=path, bytes=size, seconds=round(time.time() - t0, 2), marks=len(acct["things"]), filed=bool(acct["kept"].get("filing")))
+
+
+def write_at_end_of_read(result: Mapping[str, Any], report: Optional[Mapping[str, Any]], written_path: Any, say: Any = None) -> Dict[str, Any]:
+    """What every read calls once its file is written (`__main__`, `movements.export_each`, `lane_report`'s arm, the web app's job): the
+    account goes beside the file. A read is never lost to its account: if the account cannot be written the read SAYS so (`say`, and the
+    returned `error`) and goes on -- the file it wrote is untouched either way."""
+    try:
+        out = write_beside(result, None, report, written_path)
+        line = "wrote %s (%d marks, %d bytes, %.2f s)%s" % (out["path"], out["marks"], out["bytes"], out["seconds"],
+                                                           "" if out["filed"] else " -- NO FILING: every end is 'end not known'")
+    except Exception as e:      # noqa: BLE001 -- said, never swallowed: the caller prints it and the return carries it
+        out = dict(path=None, error="%s: %s" % (type(e).__name__, e))
+        line = "THE ACCOUNT OF EVERY LAYER WAS NOT WRITTEN for %s: %s" % (written_path, out["error"])
+    if say is not None:
+        say(line)
+    return out
 
 
 def _bar_key(pl: Sequence[Optional[int]]) -> str:
@@ -750,8 +1080,11 @@ def save(account: Mapping[str, Any], path: Any) -> int:
 def load(path: Any) -> Dict[str, Any]:
     with _open(path) as fh:
         a = json.load(fh)
-    if a.get("format") != FORMAT:
-        raise ValueError("%s is account format %r; this module reads %d" % (path, a.get("format"), FORMAT))
+    if a.get("format") not in READS:
+        raise ValueError("%s is account format %r; this module reads %s" % (path, a.get("format"), list(READS)))
+    if a.get("format") == 1:
+        for t in a.get("things") or ():
+            t["end"] = _OLD_END.get(t.get("end"), t.get("end"))
     return a
 
 
@@ -893,6 +1226,87 @@ def counts(accounts: Sequence[Mapping[str, Any]], pages: Optional[Iterable[int]]
 
 
 NOTHING = EVENTS["EXPORT"][7]
+#: each end in a word or two (the text views)
+END_SHORT = ("plain", "blue", "red bar", "copy", "elsewhere", "bar red", "on a note", "NOTHING", "evidence", "not known", "reason filed", "NO REASON")
+
+
+def left_list(accounts: Sequence[Mapping[str, Any]], pages: Optional[Iterable[int]] = None) -> List[Dict[str, Any]]:
+    """WHAT IS LEFT ON THE PAGE: every mark that stands for itself and is not in the written file (`LEFT_ENDS`), one row each: its kind,
+    place and box, its end, the reason filed and by which layer and function, and whether the written file says anything at its bar."""
+    want = _pages(accounts[0], pages) if accounts else None
+    out = []
+    for a in accounts:
+        for t in a["things"]:
+            if t["end"] in LEFT_ENDS + (EVENTS["EXPORT"][9],) and (want is None or t["pl"][0] in want):
+                out.append(dict(key=t["k"], kind=t["kind"], cls=t["cls"], place=t["pl"], box=t["box"], end=t["end"], why=t["why"],
+                                by=t.get("eb") or "", said=bool(t.get("said")), conf=t.get("conf")))
+    return out
+
+
+_NUM = re.compile(r"\d+(\.\d+)?")
+_KEY = re.compile(r"\b(glyph|cell|staff|system|page|tie_pair|page_arc)/[^\s,;()|]+")
+
+
+def reason_group(why: Optional[str]) -> str:
+    """A reason with its own numbers and mark keys taken out, so marks left for one cause count together (the reason itself is not changed)."""
+    w = (why or "").split(" | ")[0]
+    return _NUM.sub("N", _KEY.sub("<mark>", w)).strip()[:110]
+
+
+def left_table(accounts: Sequence[Mapping[str, Any]], pages: Optional[Iterable[int]] = None) -> List[list]:
+    """`left_list` grouped: [end, the reason (numbers and keys out), filed by, kind, marks, of them the file says so at the bar], most first."""
+    c: collections.Counter = collections.Counter()
+    said: collections.Counter = collections.Counter()
+    for r in left_list(accounts, pages):
+        k = (r["end"], reason_group(r["why"]), r["by"], r["kind"])
+        c[k] += 1
+        said[k] += r["said"]
+    return [list(k) + [n, said[k]] for k, n in sorted(c.items(), key=lambda kv: (-kv[1], str(kv[0])))]
+
+
+def render_left(accounts: Sequence[Mapping[str, Any]], pages: Optional[Iterable[int]] = None, title: str = "") -> str:
+    """The plain view 'what is left on this page'."""
+    E = EVENTS["EXPORT"]
+    rows = left_table(accounts, pages)
+    tot = collections.Counter()
+    for end, _w, _by, _k, n, _s in rows:
+        tot[end] += n
+    L_ = ["WHAT IS LEFT%s: %d marks that stand for themselves and are not in the written file" % ((" -- " + title) if title else "", sum(tot.values())),
+          "  in a bar the file marks red %d | reason filed, the file silent at its bar %d | NO REASON ON RECORD %d | end not known %d%s" % (
+              tot[E[5]], tot[E[10]], tot[E[11]], tot[E[9]], (" | (old read) nothing says so %d" % tot[E[7]]) if tot[E[7]] else "")]
+    for end in (E[11], E[9], E[7], E[10], E[5]):
+        sel = [r for r in rows if r[0] == end]
+        if not sel:
+            continue
+        L_.append("%s (%d)" % (end, tot[end]))
+        for _e, why, by, kind, n, _s in sel:
+            L_.append("  %5d  %-28s %-44s %s" % (n, kind, by[:44], why))
+    return "\n".join(L_)
+
+
+def moved_line(d: Mapping[str, Any], name: str = "") -> str:
+    """ONE LINE for one plate: what a change moved at every layer, by kind (`compare`'s answer, said short). The landing's line."""
+    by_layer: Dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
+    for layer, kind, _q, _mv, n in d["moved"]:
+        by_layer[layer][kind] += n
+    parts = []
+    oa, ob = d["only_in_first"], d["only_in_second"]
+    parts.append("boxes and ink marks: %d paired, %d the same at every layer; %s gone, %s new" % (
+        d["paired"], d["unchanged"], ("%d (%s)" % (sum(oa.values()), ", ".join("%s %d" % kv for kv in oa.items()))) if oa else "none",
+        ("%d (%s)" % (sum(ob.values()), ", ".join("%s %d" % kv for kv in ob.items()))) if ob else "none"))
+    for layer in DECIDING:
+        c = by_layer.get(layer)
+        parts.append("%s %s" % (layer, ("%d answers (%s)" % (sum(c.values()), ", ".join("%s %d" % kv for kv in c.most_common()))) if c else "0"))
+    if d["ends_compared"]:
+        short = dict(zip(EVENTS["EXPORT"], END_SHORT))
+        ek: Dict[str, collections.Counter] = collections.defaultdict(collections.Counter)
+        for kind, was, now, n in d["ends"]:
+            ek[kind]["%s>%s" % (short.get(was, was), short.get(now, now))] += n
+        parts.append("EXPORT %s" % (("%d ends (%s)" % (sum(sum(c.values()) for c in ek.values()), "; ".join(
+            "%s: %s" % (k, ", ".join("%s %d" % kv for kv in c.most_common())) for k, c in sorted(ek.items(), key=lambda kv: -sum(kv[1].values()))))) if ek else "0 ends"))
+    else:
+        parts.append("EXPORT ends not compared (a read kept no written file)")
+    return "%s%s" % ((name + ": ") if name else "", " | ".join(parts))
 
 
 def nothing_list(accounts: Sequence[Mapping[str, Any]], pages: Optional[Iterable[int]] = None) -> List[Dict[str, Any]]:
@@ -1284,7 +1698,7 @@ def render(c: Mapping[str, Any], title: str = "") -> str:
     ek = collections.defaultdict(collections.Counter)
     for k, e, n in c["ends"]:
         ek[k][e] += n
-    short = {e: s_ for e, s_ in zip(EVENTS["EXPORT"], ("plain", "blue", "red bar", "copy", "elsewhere", "bar red", "on a note", "NOTHING", "evidence", "?"))}
+    short = {e: s_ for e, s_ in zip(EVENTS["EXPORT"], END_SHORT)}
     for k, n in c["by_kind"].items():
         L.append("  %-30s %5d  %s" % (k, n, ", ".join("%s %d" % (short[e], m) for e, m in ek[k].most_common())))
     L.append("")
@@ -1340,6 +1754,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     for name in ("show", "nothing"):
         s = sub.add_parser(name)
         s.add_argument("accounts", nargs="+"); s.add_argument("--pages"); s.add_argument("--json"); s.add_argument("--title", default="")
+    lf = sub.add_parser("left", help="what is left on the page: marks not in the written file, grouped by end and reason")
+    lf.add_argument("accounts", nargs="+"); lf.add_argument("--pages"); lf.add_argument("--json"); lf.add_argument("--title", default="")
+    mv = sub.add_parser("moved", help="THE landing command: what a change moved at every layer, one line per plate, by kind")
+    mv.add_argument("plates", nargs="+", help="NAME=FIRST.account.json.gz:SECOND.account.json.gz, one per plate"); mv.add_argument("--json")
     cp = sub.add_parser("compare", help="what moved at every layer between two reads, by place")
     cp.add_argument("a"); cp.add_argument("b"); cp.add_argument("--pages"); cp.add_argument("--json"); cp.add_argument("--list", type=int, default=20)
     tr = sub.add_parser("truth", help="his marks by kind: right at the end, and the layer where each other was first lost (from a loss-ledger result)")
@@ -1369,6 +1787,26 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             print("  %5d  %-30s %s" % (n, k, w))
         if a.json:
             pathlib.Path(a.json).write_text(json.dumps(rows, default=str))
+        return 0
+    if a.cmd == "left":
+        accts = [load(p) for p in a.accounts]
+        print(render_left(accts, _ints(a.pages), a.title))
+        if a.json:
+            pathlib.Path(a.json).write_text(json.dumps(left_list(accts, _ints(a.pages)), default=str))
+        return 0
+    if a.cmd == "moved":
+        out = {}
+        for spec in a.plates:
+            name, _, pair = spec.partition("=")
+            first, _, second = pair.partition(":")
+            if not (name and first and second):
+                print("a plate is NAME=FIRST:SECOND, got %r" % spec, file=sys.stderr)
+                return 2
+            d = compare(load(first), load(second))
+            out[name] = {k: v for k, v in d.items() if k != "rows"}
+            print(moved_line(d, name))
+        if a.json:
+            pathlib.Path(a.json).write_text(json.dumps(out, default=str))
         return 0
     if a.cmd == "compare":
         d = compare(load(a.a), load(a.b), _ints(a.pages))
