@@ -1,5 +1,5 @@
 """ROADMAP 2.296 -- a printed dynamic is claimed as a DYNAMIC, never as the first letters of the word printed beside it (flag `OMR_DYNAMIC_OWN_CLAIM`,
-default OFF). `claims.compound_dynamic_slots` (pure) and `gather.gather_page_claims` (the word's claim stops at the dynamic's ink, the dynamic claims
+built OFF, now default ON). `claims.compound_dynamic_slots` (pure) and `gather.gather_page_claims` (the word's claim stops at the dynamic's ink, the dynamic claims
 its own, READ).
 
 The boxes in the pure tests are the REAL rows of Brahms p0 / p14 and Litolff p8 (the cases Sean's page pass and tiles name): 'f legato' (the f is Sean's

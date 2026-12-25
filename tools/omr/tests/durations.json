@@ -15,7 +15,6 @@
   "tools/omr/tests/test_library_instrumentation.py": 17.98,
   "tools/omr/tests/test_staged_capture.py": 17.22,
   "tools/omr/tests/test_recut_cells_e2e.py": 15.66,
-  "tools/omr/tests/test_staged_meaning.py": 14.99,
   "tools/omr/tests/test_no_producer.py": 14.7,
   "tools/omr/tests/test_instruments.py": 12.81,
   "tools/omr/tests/test_staged_export.py": 7.83,

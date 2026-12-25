@@ -6039,3 +6039,83 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - THREE REAL FAULTS REMAIN, all in checking tools, none in what the pipeline writes: the capture grader's family frames; the
   two `staged.meaning` registry gaps. Round 2 (a fresh Opus agent) is sent to repair them.
 - NOT VERIFIED: the per-test commits; the new file's cost at four workers; whole fast tier NOT run (the shared landing run).
+
+## 2.655 round 1: the code read through for what is dead -- almost nothing is orphaned (about 430 lines); the weight is OLD ARMS kept behind 332 switches and experiments never closed; 236 lines removed with the written files unchanged (2026-12-25 02:03; Fable, about 100 minutes; Sean: "Can you send a fable agent out to read through the code and clean it up by getting rid of anything that is dead or unnecessary?"; branch `lane-2.655` 2b5bb55e5 holding main 602e57a35, NOT landed; the manager checked: the branch diff is 18 files, +2 -236; the MusicXML and LilyPond files of all five records (Novello, f078, f013, f0259, br014) are byte-identical between the main arm and the lane arm in `l2655/proof/`; `staged.check` TOTAL 257 on the branch (main 261); the inventory and every size are the lane's)
+- CAUSE: the 10-07 audit and the derived checks already catch code nobody calls. The weight sits where a decision was never
+  closed: every lane lands its rule behind a switch and KEEPS THE OLD ARM (332 ON switches, 664 places that ask one); a lost
+  experiment keeps its code "built OFF"; an unwired rule keeps its tests and the tests then count as its users; a new page
+  reader lands beside the old one. Nothing in a landing says when the old arm goes. PROCESS LESSON: a name scan is a list of
+  suspects -- two of the lane's own removals were wrong (a function called by name through a visitor; a report that is the
+  only reader of eight filed keys), both caught by `staged.check` before the proof and put back. The proof of deadness is the
+  derived checks plus the byte-identical replay after every batch.
+- REMOVED (236 lines): 12 functions or methods, one pattern constant, two never-filed quantity names with their registry
+  rows, one unused import (96 lines in 14 files); the head-fill experiment `OMR_HEAD_FILL_OWN_INK` with its test file and
+  flags rows (132 lines; 2.351, Sean 2026-11-26 "That sounds like the wrong approach"). Proof: five records re-adjudicated and
+  exported from their saved gathers, every switch unset -- written file, PDF source, verdicts, rows and reports identical
+  [lane]; the two written files of each identical [manager]. GATHER does not run in a replay: the removals in `stroke_map`,
+  `dyad_head_rescue`, `ink_owner`, `page_arc_bind` and the tool modules rest on reference and the checks. Tests: 4,329 passed
+  on 255 chosen files [lane]; whole fast tier NOT run. `staged.check` 261 -> 257 (reach 27 -> 25, gather coverage 15 -> 13).
+- LISTED, NOT REMOVED (inventory `l2655/inventory.md`, 582 lines, in the manager's scratchpad), biggest first:
+  (1) THE OLD TIE-AND-SLUR PATH beside the page pass, about 2,500 lines -- it still writes arcs where a record has no page-arc
+  verdict; count those arcs on both plates before touching it. (2) Five experiments closed in the documents whose code and
+  tests stay, about 1,380 lines (`OMR_FAMILY_POSITIONS` with `positions.py` about 900; `OMR_VERTICAL_RUNS` about 350;
+  `OMR_ARC_END_WHERE_ITS_INK_ENDS`; `OMR_DIRECTION_TEXT_SCAN_GATE`; `OMR_WHOLE_REST_STEM_RULE`) -- blocked this round by the
+  test fence. (3) Two with no closing line, about 1,300 (`page_beams.py`, `page_claim_names.py`). (4) About 390 switch
+  predicates that are the same two lines, about 800. (5) Seven facts filed and read by no stage, about 400. (6) Two old
+  gatherers beside the page readers, about 300 (needs pages). (7) The same-side-second refusal, 248 lines, "retained,
+  unwired": wire it or delete it. (8) 18 functions with identical bodies in two files, 191. (9) 62 things alive only through
+  their own tests, 814. (10) THE OLD ARMS: 308 switches landed ON before the 20261223-night re-gather, 24 since; the old-arm
+  line count is NOT measured. An upper bound from three replays: 188 functions (3,796 of 57,816 function lines in the
+  ADJUDICATE-to-EXPORT files) were never called.
+- A DISAGREEMENT FOUND: the flags row for `OMR_BAR_AGAINST_NEEDS_MAJORITY` says "default ON since 2026-12-06"; the code is OFF.
+- THE LANE'S SUGGESTION FOR A RULE: each landing names when its old arm goes. (Sean 2026-11-10 "retire as you land" and
+  2026-11-13 "no old reader beside the new one" already say this for page readers.)
+- ROUND 2 (after 2.653 round 2 and 2.654 land and the test fence lifts): the five closed experiments with their tests; the 18
+  identical bodies; then old arms oldest first, a few per commit with a replay each. The old tie-and-slur path, the
+  same-side-second refusal, the two unclosed experiments and the removal of old arms are put to Sean before any is touched.
+- NOT VERIFIED: the helper's verdicts on 44 of the 49 OFF switches and its landing dates; sizes marked "about"; the
+  never-called figure (function level, three pages, an earlier main); hand-written documents that still name removed things
+  (`docs/symbol-dossiers/clefs.md:157`, `structure.md`, one `durations.json` entry).
+
+## 2.654 round 2: the three real faults in the checking tools are repaired -- and the repaired grader shows TEN kinds of mark with no staff-relative place of their own (2026-12-25 02:28; a fresh Opus agent, 35 minutes; branch `lane-2.654-r2` 6bcb1846c on top of round 1, NOT landed; round 2 touches `capture.py`, `meaning.py`, three test files and `durations.json`; the manager ran on the branch: `test_staged_meaning` + the two capture files + `test_tiers` 101 passed, `staged.check` TOTAL 259, and no stage file imports `capture` or `meaning` (only `check.py`); the rest is the lane's)
+- CAUSE: two checking tools kept hand-written tables of what the pipeline files (the capture grader's family frames;
+  `staged.meaning`'s frame and known-gap tables); lanes added readers and nobody updated the tables; neither tool ran at any
+  landing. PROCESS LESSON: a check no landing runs is not a check -- all three tests are now in the fast tier
+  (`test_staged_meaning` 36 tests, 24 s at two workers). Round 1 had seen two of `staged.meaning`'s faults; the check really
+  failed on 67 unentered findings and 5 stale entries.
+- FAULT 1, THE GRADER: it credited a family with the frames of every row its decision reads, wherever filed. Four borrowed
+  rows made families look staff-relative (the arc strip's width on the boxed-mark row, reaching every detector family; a
+  hairpin's row for slur and tie; a contested rest's owner candidates for time; the dynamic letters for direction). Now a
+  family is credited only from its own mark. Seven changes to the code each turn a test red again [lane].
+- WHAT IT WAS HIDING: ten families no longer compose -- for their own ink they have a page or cell place and NO
+  staff-relative one: articulation, fermata, ornament, tuplet, rest, slur, tie (cell and page); clef, direction, time (page
+  only). Dot and key still compose by their own position facts; accidental, dynamic, note, wedge unchanged. Against the
+  ink-or-box tool (2.650): they agree on rest, clef and meter; they differ on dot and accidental, which "compose" here while
+  their height is still a box centre there -- a family that composes can still be read from its box (CLAUDE.md 4.9). STILL
+  BORROWED, for the ledger: the band columns (slur and tie take the hairpin's band; time the rest candidates'; direction the
+  dynamic letters'; slur, tie and wedge the direction words' coarse band).
+- FAULT 2, FRAMES WITH NO EXTENT: four crop frames given their extent from the code that cuts them (bar-number crop, volta
+  band and volta numeral crop: one per system; repeat-dot window: one staff). Four unresolved expressions now followed to the
+  code that builds them; a frame copied from another row is listed as copied (five sites). One site has no caller anywhere
+  (`half_note_heads_along_stem.file_rows`) -- dead code for 2.655.
+- FAULT 3, `cell_ink_pieces`: a real gap, entered with its reason -- the pieces are in page pixels but filed under a cell
+  frame; its one reader compares page pixels with page pixels and is right.
+- ALSO: 5 stale clef entries removed; 67 findings entered each with a reason (shared causes share one reason). ONE OPEN AND
+  REAL, for the ledger: `movement_spans` compares each system's indent with a median pooled over every page of the document
+  -- a page-pixel distance pooled across pages; how often it goes wrong is not measured.
+- `staged.meaning` IN THE SHARED CHECK: not added. It would cost 8.5 s and add 87 accounted-for findings to the TOTAL (259 ->
+  346) because the shared check counts explained findings as open; the fast-tier move already closes the hole. Manager: left
+  out; the number that must go down stays comparable.
+- NOT VERIFIED: the reasons on the 67 entries, one by one; the cost at four workers; whole fast tier NOT run (shared landing).
+
+## TWO LANES LANDED ON THE FOURTH SHARED TEST RUN (2026-12-25 03:12; a fresh Sonnet conductor; main d55bcd341; the manager verified on main: both lane heads are ancestors, the tier's own summary line, `staged.check` TOTAL 255, `docindex --check` 0/0/0, and the Brahms written file from the merged tree identical to main's before the merge)
+- LANDED: 2.654 (slow tests traced and repaired; three faults in the checking tools repaired; rounds 1 and 2, branch head
+  6bcb1846c) and 2.655 round 1 (236 dead lines removed, branch head 2b5bb55e5). No switch in either. Authority: Sean
+  2026-12-14 "Land anything that is finished and meets our general criteria"; 2026-12-25 "Standing rule".
+- THE ONE FAST TIER on the merged tree: 15457 passed, 15 skipped, 6 xfailed, 0 failed, 18 min 57 s (82 more tests than run 3:
+  the capture-registry and meaning tests joined the tier, one experiment's test file left). No lane dropped; no conflicts.
+- THE WRITTEN FILE: br014 re-adjudicated and exported on the merged tree, every switch unset -- MusicXML (823,390 bytes), PDF
+  source and the verdict, row and report hashes identical to main's [conductor; MusicXML by the manager's cmp].
+- `staged.check` TOTAL 261 -> 255. Twenty-four switches ON since the 20261223-night re-gather, unchanged by this landing.
+- NOT VERIFIED: the proof was re-run on one record at the landing (five on the lane's own branch); the 19 slow test files that
+  need the library or saved records were not run.

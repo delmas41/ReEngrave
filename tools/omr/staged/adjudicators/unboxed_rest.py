@@ -221,11 +221,6 @@ def quarter_rest_shaped(d: Dict[str, Any]) -> bool:
     return True
 
 
-def rest_shaped(d: Dict[str, Any], quarter: bool = False) -> bool:
-    """Eighth-rest shaped, or (with `quarter`) quarter-rest shaped."""
-    return eighth_rest_shaped(d) or (quarter and quarter_rest_shaped(d))
-
-
 def _box_share(cluster_bb, box_bb) -> float:
     ix = min(cluster_bb[2], box_bb[2]) - max(cluster_bb[0], box_bb[0])
     iy = min(cluster_bb[3], box_bb[3]) - max(cluster_bb[1], box_bb[1])

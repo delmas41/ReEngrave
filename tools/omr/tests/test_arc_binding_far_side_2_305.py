@@ -1,4 +1,4 @@
-"""ROADMAP 2.305 (STAGED, the page arc pass, flag `OMR_PAGE_ARC_WRITE` default OFF): an arc is OVER its notes -- an end whose head stands on the arc's FAR side
+"""ROADMAP 2.305 (STAGED, the page arc pass, flag `OMR_PAGE_ARC_WRITE`, built OFF, now default ON): an arc is OVER its notes -- an end whose head stands on the arc's FAR side
 (a cap's head above its end, a cup's below) is not that ink's note (`page_arc_bind.closest_binder`: `head_on_the_arcs_far_side`), and the pass then binds on the
 staff the arc's own side names (`ownership.adjudicate_page_arc_binding`).
 

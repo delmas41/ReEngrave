@@ -1,4 +1,4 @@
-"""ROADMAP 2.623 round 6 -- the tremolo slash read in Sean's order and from ink (STAGED GATHER, `slash_in_order`, switch `OMR_SLASH_READ_IN_ORDER_BY_INK`, built OFF).
+"""ROADMAP 2.623 round 6 -- the tremolo slash read in Sean's order and from ink (STAGED GATHER, `slash_in_order`, switch `OMR_SLASH_READ_IN_ORDER_BY_INK`, built OFF, now default ON).
 
 Sean's words: 2026-12-22 "a rectangular shape with some sort of slant on both sides, of the stem. But it's not connected to any other stems and any other
 shapes that are rounded or look different than that are not a part of the slash"; 2026-12-23 "It shouldn't be confused with hollow notehead that are

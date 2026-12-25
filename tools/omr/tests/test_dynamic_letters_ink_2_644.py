@@ -1,4 +1,4 @@
-"""ROADMAP 2.644 -- a dynamic is spelled from the letters its own ink shows (STAGED; switch OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK, built OFF).
+"""ROADMAP 2.644 -- a dynamic is spelled from the letters its own ink shows (STAGED; switch OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK, built OFF, now default ON).
 
 Every control is cut from a REAL page (`data_dynamic_letters_ink_2_644.npz`, built by the lane's `build_fixture.py`): the grey crop around a
 real dynamic, its detector letter boxes (where to look), its staff lines, the read words beside it and the page's own clear-letter heights.

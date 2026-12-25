@@ -1,4 +1,4 @@
-"""ROADMAP 2.625 controls (STAGED; flag `OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, built OFF): the two heads of a second found along ONE
+"""ROADMAP 2.625 controls (STAGED; flag `OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, built OFF, now default ON): the two heads of a second found along ONE
 stem's ink, on opposite sides of it with the higher on the right, sound together.
 
 Every control is built from the RECORD ROWS of real seconds on Sean's full-size Litolff truth pages (`fixtures/second_on_one_stem_2625.json`:
