@@ -5395,3 +5395,41 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   FILL_FROM_STROKES); ROADMAP rows whose status names no switch are not covered by the tool.
 - FOR THE SECOND COMBINED RUN: after tonight's flips are merged, `staged.stale_default_text` must still read open=0 --
   it is the first real use of the check on a landing.
+
+## 2.650 round 1: ink or box, said for every written value -- the tool is built and QUEUED for the second combined landing run (2026-12-24 22:33; Opus; lane head 2288c4a54; the manager checked on the tree: the branch changes `provenance.py` (new, 800 lines), its test, one registration in `reach.py`, one function and one list line in `check.py`, and the regenerated rule page -- nothing in the pipeline imports the tool; fast tier `14999 passed, 0 failed`; he read the saved table `l2650/final_table.txt`)
+- CAUSE (the lane's): nothing in the record says "ink" or "box" as a word of its own. Each reader made up its own loose
+  words; for a far head the word sits inside a reason string; for about half the kinds of value the only clue is the
+  name of the branch that answered; a verdict's list of what it used names the mark's BOX, never the ink it measured.
+  PROCESS LESSON: a label like "box+ink" on a reader is not an answer -- it took reading each branch AND counting right
+  and wrong per branch to see which labels were wrong (one in Probe CR's split, two in the lane's own first draft).
+- THE NUMBERS THAT MATTER (his nine truth pages; Litolff truth carried, not approved; right and wrong scored only for a
+  head's place and a note's length):
+  - A head BEYOND the staff: read from its ink 773 plain, 14 wrong (1.8%) on Litolff, 249 plain, 0 wrong on Brahms;
+    placed at a BOX EDGE 73 plain, 6 wrong (8.2%) on Litolff, 21 plain, 1 wrong on Brahms.
+  - A head INSIDE the staff: ink 2,521 plain, 14 wrong on Litolff, 927 plain, 1 wrong on Brahms; answered by the box
+    centre 5 plain (0 wrong) and 146 blue (13 wrong) on Litolff, 10 blue on Brahms.
+  - So today 99 plain notes on these pages are placed by a box, 7 of them wrong -- about four times the error rate of the
+    ink readings. (Probe CR said 216 / 9: the lane reproduces that exactly with CR's split, and shows CR counted a line
+    seen jutting from the head's own ink as a box edge -- 0 of those 114 are wrong -- and eight refused stacked heads as
+    ink.)
+  - Never asked of the ink at all, with no word saying so: a hollow or whole head's kind (the detector's class answers,
+    1,097 on Litolff); a sign's height (a fixed fraction of its box, every one) and which note it belongs to (box edges,
+    every one); a dot's height (box centre) and its note; which stem a head hangs on (box contact 3,304 against the
+    head's ink 63 on Litolff); a rest's kind (class 1,044); dynamics' spelling and bar; which heads are one chord.
+  - ALL VALUES, ink / box / both with the box deciding / unsaid: Litolff 13,818 / 11,366 / 204 / 7,983; Brahms 5,636 /
+    5,337 / 104 / 2,548; Novello 2,022 / 1,822 / 50 / 1,287.
+- WHAT IS BUILT: `tools/omr/staged/provenance.py`, a tool outside the pipeline, and a derived check
+  `staged.provenance` with 16 open findings (4 kinds of value with no word at all, 12 said only through a reason's
+  name). `staged.check` TOTAL therefore reads 259 where it read 243: the 16 are gaps that were there and uncounted, not
+  new faults; round 2 brings them down by filing the words. The written file cannot change (nothing imports the tool).
+  Controls: CR's table reproduced; three real far heads placed at a box edge come out "box", and "unsaid" with the word
+  cut from their reason; a planted entry with no word raises the check by exactly one.
+- ROUND 2, LISTED, NOT BUILT: a word with a closed set of values on each row (a far head's `line_how`, a head's
+  `kind_from`, a sign's `join_by`, a dot's `dot_height_from`, an arc's `kind_from` and `ends_from`, a stem's `join_by`,
+  and so on -- the lane's report lists twenty); proof is a byte-identical written file on both publishers.
+- THIS IS THE RANKED LIST 12-16's ink rule asks for: the next ink lanes are chosen from this table by wrong-per-plain --
+  first the 94 far heads placed at a box edge (7 wrong), then the values never asked of the ink at all.
+- NOT VERIFIED (the lane's): no page image was looked at; arcs, rests, signs and dynamics are counted, not scored; 179
+  Litolff and 86 Brahms written arcs were not paired to a verdict (counted unsaid); the check's "before" is by
+  subtraction; on Brahms the 2.635 own-ink first-ledger reading was silent on every head in both arms -- NOT looked
+  into, on the ledger as a question; the fast tier ran before the last merge of main.
