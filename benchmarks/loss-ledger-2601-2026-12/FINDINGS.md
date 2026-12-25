@@ -5939,3 +5939,16 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: every count; the Litolff truth is carried; "given to a written note" ends are derived, not filed by the
   exporter; 12 Breitkopf and 127 Litolff heads and rests are not written with no reason on record; the page was not tried on a
   phone.
+
+## TWO LANES LANDED ON THE THIRD SHARED TEST RUN (2026-12-25 01:22; a fresh Sonnet conductor; main 2d3db041a; the manager verified on main: both lane heads are ancestors, both switches read ON for unset, "", 1, on and OFF for 0, off, false, no from a fresh python, `docindex --check` 0/0/0, `flow_map --check` current, and read the tier's own summary line)
+- LANDED: 2.644 a dynamic's letters re-read from its own ink (`OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK`, merge 03807ff4a) and
+  2.652 a flat stacked with another sign read from its own upright (`OMR_STACKED_FLAT_READ_FROM_ITS_OWN_UPRIGHT`, merge
+  2462dc6d3); flip and notes 64c71d2e5. Authority: Sean 12-14 "Land anything that is finished and meets our general criteria";
+  12-25 "Standing rule".
+- THE ONE FAST TIER on the merged tree: 15375 passed, 15 skipped, 6 xfailed, 0 failed, 20 min 54 s. No lane dropped. It ran
+  before two notes-only merges of main, covered by a 20-test document set [conductor].
+- CHECKS [conductor]: `staged.check` TOTAL 261 (five stale "built OFF" comments for 2.644 reworded: 266 -> 261);
+  `stale_default_text` open 0; reach 0 unregistered. Conflicts only in generated and table documents.
+- WHAT MOVED: see "2.644 final" and "2.652 final" above. Twenty-four switches ON since the 20261223-night re-gather, none
+  measured on a whole movement; the full re-gather waits for Sean's word (DECISIONS 2026-12-25).
+- NOT VERIFIED: nothing was read on pages at the landing (by rule: a landing measures nothing new).
