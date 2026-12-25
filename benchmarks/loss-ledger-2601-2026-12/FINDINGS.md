@@ -3990,3 +3990,41 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: the gain side matches his arcs to traced curves by our own notes' cells and onsets; "nowhere" assumes the
   binder's status equals presence in the file; only named cases were looked at on the page; Novello not re-run; a chord
   can appear twice in the gain table.
+
+## 2.638, round 1: a sign whose own ink can be read goes with its note, and the note is blue (2026-12-24 13:25-17:10; Opus lane agent, isolated worktree, branch `lane-2.638` c56b5b572 -- only ROADMAP changed after the fast-tier head db609e01c; STAGED, GATHER files + ADJUDICATE narrows + EXPORT writes; switch `OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE` built OFF; the manager compared the lane's saved files in `l2638/arms/` and `l2638/fresh/` and scored its nine compare files; crops NOT looked at by the manager): BUILT AND CLEAN ON WHAT IS READ SO FAR -- 6 WRONG PLAIN NOTES ON HIS PAGES TURN BLUE WITH HIS ANSWER AS ONE OF THE TWO READINGS (Litolff 5, Brahms 1), 0 RIGHT NOTES TURN BLUE, NOTHING RIGHT -> WRONG. TWO OF THE FOUR FRESH PAGE READS WERE STILL RUNNING WHEN THIS WAS FILED; THE LANDING WAITS FOR THEM
+- CAUSE (the lane's): where the family reader names no kind, GATHER files nothing for the sign; where the owner reader sees
+  a sign and abstains (`ambiguous_height`, `one_ink_absorbed`), no note's evidence records it, so EXPORT writes the note in
+  the key, plain. Two readers can each see the sign and still leave it unaccounted.
+- PROCESS LESSON (the lane's): the dry run must use the pipeline's own raster as well as its readers -- on the cell's own
+  staff-erased raster Oboes 21 is lost (one ink body, "more than two stems") and Clarinets 18 drops out ("flat too small"),
+  so Probe CE's 7 | 1 became 5 | 0 on Litolff; Brahms 1 | 0 as CE had it.
+- THE RULE: a sharp, flat or natural whose own ink we can read goes with the note of its own bar that stands level with it,
+  just after it; where that note is written without the sign it is a guess, blue, carrying both readings; the pitch is never
+  moved. NEVERS: ink that does not read as a sign (a rest, a stem) is never a sign; the reader's silence is never taken as
+  "not a sign"; never another staff's note; never a note the sign agrees with or one another sign is tied to; never a place
+  halved off a box; never every head the box spans. Numbers beside the rule, in staff spaces: one sign is 1.3 tall or more
+  and 1.4 wide or less; level = within half a line-or-space; just after = the existing reach of 1.75.
+- INK OR BOX: the sign's kind ink; its line or space ink (counted on the five lines at its own x); which note -- the
+  ink-read place and the reach from the ink's right edge; the note's place its ledger place or its ink place where filed.
+  STILL BOX: the heads' left-right extents used in the reach test.
+- WHAT MOVED ON HIS PAGES (plain -> blue, his answer one of the two readings): Brahms p4 Bassoon 64 C3 (his C#3); Litolff p3
+  Clarinet 101 Bb4 (B4); p7 Violin 218 C4 (C#4) and Oboe 231 Ab4 (A4); p8 Bassoon 263 Bb3 (B3); p9 Viola 298 F4 (F#4).
+  Nothing on Brahms p1, Litolff p1, p2, p5. Three notes already wrong and blue now also carry his answer (Clarinet 223,
+  Violin 229, Oboe 94). Off his pages, not checked: Brahms p0 bar 5 Bb5 turns blue.
+- THE MANAGER'S CHECKS: switch unset against main on re-adjudications of the four saved gathers -- written file and verdicts
+  identical on all four; switch on against unset -- 6, 6, 19 and 12 changed lines (f013, f0259, f078, br014), the notes
+  named above; the manager's scoring of the nine compare files: nothing right -> wrong on any page; the judged output is
+  the same in both arms on the fresh Litolff pp 0, 1, 3 and fresh Brahms reads (it differs only in its header line); fresh
+  on against fresh unset differs by renumbered observation ids. Fast tier, switch ON, head db609e01c: 14,915 passed, 0
+  failed. The accidental set with the switch unset: 404 passed.
+- CONTROLS: 33 tests from real pixels and rows; each guard taken out fails tests (a sharp, flat or natural only: 8,
+  including three real rests and the Clarinets 18 column; one note one sign: 4; nearest note only: 1; level: 2; halving the
+  box: 4; agrees with the written note: 2; already tied: 1). Two controls cannot fail (silence is not a no; another staff's
+  sign) -- named as such.
+- OUT OF REACH, unchanged, for the loss ledger: Oboes 21; the fused columns (Clarinets 18, Violin 170, Bassoon 285, 221,
+  261, Clarinet 302); signs whose ink reads no kind (Litolff 28 + 64, Brahms 9 + 11); signs that read a kind with no note
+  level just after (Litolff 10 + 2, Brahms 1).
+- NOT VERIFIED when filed: the fresh reads of Litolff pp 0, 2, 5, 9 and 0, 7, 8 and the real unset Brahms gather (the disk
+  fell to 25 GB from other lanes' old files; the manager cleared 31 GB and the lane restarted them at 17:10) -- those pages
+  rest on re-adjudications of the 12-22 gathers until then; Novello not run; merging onto main conflicts at the places
+  2.636 also added to (`head_place_ink.py` readers list, flags doc, data-flow, ROADMAP).
