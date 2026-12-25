@@ -1,4 +1,4 @@
-"""ROADMAP 2.644 -- A DYNAMIC IS SPELLED FROM THE LETTERS ITS OWN INK SHOWS (STAGED; switch `OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK`, built OFF).
+"""ROADMAP 2.644 -- A DYNAMIC IS SPELLED FROM THE LETTERS ITS OWN INK SHOWS (STAGED; switch `OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK`, LANDED ON 2026-12-25).
 
 Sean 2026-12-16: *"every fix we try should make sure that boxes are only for identifying and the read must come from the ink itself."*
 The first wrong step in a lost dynamic is the detector's letter boxes (Probe CI): the s of sf never boxed (one box over s and f), a letter
@@ -37,8 +37,9 @@ SWITCH = "OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK"
 
 
 def enabled() -> bool:
-    """The 2.644 switch, built OFF (allow-list)."""
-    return os.environ.get(SWITCH, "").strip().lower() in ("1", "true", "yes", "on")
+    """The 2.644 switch. LANDED ON 2026-12-25 (Sean 12-14: land anything finished that meets the general criteria).
+    Deny-list: unset and empty are ON; only 0, false, no or off switch it off."""
+    return os.environ.get(SWITCH, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 #: ink is a pixel darker than this (the probe's and the letter readers' cut on a grey page)
@@ -740,7 +741,7 @@ def file_page(log: Any, page: int, gray: Optional[np.ndarray]) -> Dict[str, int]
 
 def gather_dynamic_letters_ink(log: Any, pws: Any) -> None:
     """GATHER, once per page, AFTER the word reader (`gather_direction_words`) and the letter rows (`gather_dynamic_letters`,
-    `gather_letter_look`): the read words' boxes are what the 'never inside a read word' cuts out. Switch OFF: nothing is filed."""
+    `gather_letter_look`): the read words' boxes are what the 'never inside a read word' cuts out. Switch turned OFF: nothing is filed."""
     if not enabled():
         return
     page = getattr(pws, "page", None)

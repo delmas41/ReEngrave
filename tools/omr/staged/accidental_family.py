@@ -431,7 +431,7 @@ def read_type(strokes: Sequence[Any], members: Sequence[int], sp: float, refused
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# ROADMAP 2.652 -- THE LOWER FLAT OF TWO STACKED SIGNS IS READ FROM ITS OWN UPRIGHT (flag `OMR_STACKED_FLAT_READ_FROM_ITS_OWN_UPRIGHT`, built OFF)
+# ROADMAP 2.652 -- THE LOWER FLAT OF TWO STACKED SIGNS IS READ FROM ITS OWN UPRIGHT (flag `OMR_STACKED_FLAT_READ_FROM_ITS_OWN_UPRIGHT`, LANDED ON 2026-12-25)
 # ─────────────────────────────────────────────────────────────────────────────
 #: CAUSE (Probe CK, benchmarks/loss-ledger-2601-2026-12/FINDINGS.md; Sean 2026-12-24 shown the eight blue flats and this rule: "Add once it has
 #: landed"): in a chord with a sign on each of two notes printed one above the other, the LOWER flat's box holds the foot of the upper sign's upright
@@ -450,8 +450,9 @@ STACKED_FLAT_WHY = "flat_read_from_its_own_upright"
 
 
 def stacked_flat_enabled() -> bool:
-    """`OMR_STACKED_FLAT_READ_FROM_ITS_OWN_UPRIGHT` (ROADMAP 2.652), built OFF: only 1/true/yes/on enables."""
-    return os.environ.get(STACKED_FLAT_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_STACKED_FLAT_READ_FROM_ITS_OWN_UPRIGHT` (ROADMAP 2.652). LANDED ON 2026-12-25 (Sean 12-14: land anything
+    finished that meets the general criteria). Deny-list: unset and empty are ON; only 0, false, no or off disable it."""
+    return os.environ.get(STACKED_FLAT_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 #: the rule's guards, by name; `read_from_its_own_upright(..., without=...)` drops one for the controls that show each guard can fail (tests only)

@@ -31,13 +31,16 @@ def _read(case):
     return rd, DI.ink_spelling(m["written"], rd, m["run"], m["words"])
 
 
-def test_switch_is_built_off(monkeypatch):
+def test_switch_truth_table(monkeypatch):
+    """LANDED ON 2026-12-25: deny-list. Unset, empty, 1, on are ON; 0, off, false, no are OFF."""
     monkeypatch.delenv(DI.SWITCH, raising=False)
-    assert DI.enabled() is False
-    monkeypatch.setenv(DI.SWITCH, "1")
     assert DI.enabled() is True
-    monkeypatch.setenv(DI.SWITCH, "0")
-    assert DI.enabled() is False
+    for v in ("", "1", "on", "true", "yes", "ON"):
+        monkeypatch.setenv(DI.SWITCH, v)
+        assert DI.enabled() is True, v
+    for v in ("0", "off", "false", "no", "OFF"):
+        monkeypatch.setenv(DI.SWITCH, v)
+        assert DI.enabled() is False, v
 
 
 def test_a_real_sf_is_read(cases):

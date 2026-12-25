@@ -40,17 +40,19 @@ def on(monkeypatch):
 
 @pytest.fixture
 def off(monkeypatch):
-    monkeypatch.delenv(AF.STACKED_FLAT_ENV, raising=False)
+    monkeypatch.setenv(AF.STACKED_FLAT_ENV, "0")
 
 
-def test_switch_is_built_off(monkeypatch):
+def test_switch_truth_table(monkeypatch):
+    """LANDED ON 2026-12-25: deny-list. Unset, empty, 1, on are ON; 0, off, false, no are OFF."""
     monkeypatch.delenv(AF.STACKED_FLAT_ENV, raising=False)
-    assert not AF.stacked_flat_enabled()
-    for v in ("0", "off", "no", "", "maybe"):
-        monkeypatch.setenv(AF.STACKED_FLAT_ENV, v)
-        assert not AF.stacked_flat_enabled()
-    monkeypatch.setenv(AF.STACKED_FLAT_ENV, "on")
     assert AF.stacked_flat_enabled()
+    for v in ("", "1", "on", "true", "yes", "ON"):
+        monkeypatch.setenv(AF.STACKED_FLAT_ENV, v)
+        assert AF.stacked_flat_enabled(), v
+    for v in ("0", "off", "false", "no", "OFF"):
+        monkeypatch.setenv(AF.STACKED_FLAT_ENV, v)
+        assert not AF.stacked_flat_enabled(), v
 
 
 def test_the_cases_are_his(off):

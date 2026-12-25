@@ -999,7 +999,7 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
         w["letters"] = [i for rid in w.pop("_ids") for i in group_ids.get(rid, [rid])]
         used.extend(w["letters"])
 
-    # ROADMAP 2.644 (switch OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK, built OFF): a dynamic is spelled from the letters its own ink shows. Where the
+    # ROADMAP 2.644 (switch OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK, landed ON 2026-12-25): a dynamic is spelled from the letters its own ink shows. Where the
     # ink's spelling (GATHER `Q.DYNAMIC_LETTERS_INK`) and the boxes' spelling agree nothing changes; where they differ the ink's spelling is
     # the word, GUESSED (blue in the file), carrying both candidates (`ink_guess`); where the ink is silent or a never fired the word stands.
     ink_guessed = 0

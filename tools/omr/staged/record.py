@@ -453,7 +453,7 @@ class Q(_Vocab):
     #: Filed by `gather._file_off_staff_own_ink` inside `gather_far_head_ledger_positions` (a head read "ledger_1" is also asked of the
     #: ledger reader); read only by `adjudicate_notehead_position`. Decides nothing.
     OFF_STAFF_BY_OWN_INK = "off_staff_by_own_ink"
-    #: ROADMAP 2.644 (switch `OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK`, built OFF): what ONE dynamic's own ink shows, per run of its letter
+    #: ROADMAP 2.644 (switch `OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK`, landed ON 2026-12-25): what ONE dynamic's own ink shows, per run of its letter
     #: boxes on the cell -- value {"f": f strokes, "p": p strokes, "s": an s or not} (each None where the ink is silent); detail: the letter
     #: boxes (`letters`, glyph keys), how close each call came, the nevers that fired, the page's own clear-letter heights and the line
     #: thickness measured at the dynamic. Filed by `dynamic_letters_ink.gather_dynamic_letters_ink` (GATHER, after the word reader); read
