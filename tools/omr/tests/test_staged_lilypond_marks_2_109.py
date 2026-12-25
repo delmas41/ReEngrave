@@ -160,7 +160,10 @@ class TestTwoDynamicsInOneBar(unittest.TestCase):
 
 class TestNothingIsInvented(unittest.TestCase):
     def test_no_marks_adds_nothing_CONTROL(self):
-        text, rep = LY.to_lilypond(_page())
+        page = _page()
+        # a page whose key was READ: ROADMAP 2.648 (`OMR_LILYPOND_KEY_ONLY_AS_READ`) marks a key nobody read with a red "key?", which is a mark
+        page["record"]["verdicts"].append(_vrd(950, "staff/0/0/0", Q.KEY_SIGNATURE, 0))
+        text, rep = LY.to_lilypond(page)
         self.assertEqual(_TOKEN.findall(text), [])
         self.assertNotIn("\\markup", text)
         self.assertNotIn("guessedColor", text)
