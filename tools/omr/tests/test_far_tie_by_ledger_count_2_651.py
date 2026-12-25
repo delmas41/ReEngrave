@@ -1,5 +1,5 @@
 """ROADMAP 2.651: two notes beyond the staff joined by an arc across the barline stand at one line or space when counting each note's own ledger lines puts
-them there; the boxes' heights never overrule that count (`OMR_FAR_TIE_ACROSS_BARLINE_BY_LEDGER_COUNT`, built OFF). STAGED ADJUDICATE, `ownership._page_binding`.
+them there; the boxes' heights never overrule that count (`OMR_FAR_TIE_ACROSS_BARLINE_BY_LEDGER_COUNT`, LANDED ON 2026-12-24). STAGED ADJUDICATE, `ownership._page_binding`.
 
 Controls built from REAL recorded verdicts (CLAUDE.md rule 7): each end's `Q.NOTEHEAD_POSITION` verdict as the binder read it on Litolff full-size pp 1, 2, 3,
 5, 9 (Probe CJ round 2), copied into `data/far_tie_by_ledger_count_2_651.json` with his carried bar truth beside each -- never a drawing.
@@ -30,15 +30,15 @@ def _judge(r, **kw):
                    kw.pop("cell_a", _cell(r["start"])), kw.pop("cell_b", _cell(r["stop"])), **kw)
 
 
-def test_switch_built_off_allow_list(monkeypatch):
+def test_switch_on_deny_list(monkeypatch):
     monkeypatch.delenv(F.ENV, raising=False)
-    assert not F.enabled()
-    for v in ("", "0", "off", "no", "2"):
-        monkeypatch.setenv(F.ENV, v)
-        assert not F.enabled()
-    for v in ("1", "true", "yes", "on", " ON "):
+    assert F.enabled()
+    for v in ("", "1", "true", "yes", "on", " ON "):
         monkeypatch.setenv(F.ENV, v)
         assert F.enabled()
+    for v in ("0", "false", "no", "off", " OFF "):
+        monkeypatch.setenv(F.ENV, v)
+        assert not F.enabled()
 
 
 def test_mode_default_plain_guessed_on_request(monkeypatch):

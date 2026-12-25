@@ -1,4 +1,4 @@
-"""ROADMAP 2.648 (STAGED EXPORT, `lilypond.py`; switch `OMR_LILYPOND_KEY_ONLY_AS_READ`, built OFF): the PDF shows a key only as the record read it.
+"""ROADMAP 2.648 (STAGED EXPORT, `lilypond.py`; switch `OMR_LILYPOND_KEY_ONLY_AS_READ`, LANDED ON 2026-12-24): the PDF shows a key only as the record read it.
 
 CAUSE: `_staff_block` wrote `\\key {bar.key or {}} \\major` -- C major, plain -- where the key reader abstained and nothing filled it (Novello Horn 1
 at its first bar, Horn 2 and Trumpet at bar 8), and never read `run.key_from_bar`, so a key change printed inside a line (2.380) was missing from
@@ -39,21 +39,19 @@ def _change(cell, state, fifths=None):
 
 
 def _ly(page, monkeypatch, on):
-    if on:
-        monkeypatch.setenv(ON, "1")
-    else:
-        monkeypatch.delenv(ON, raising=False)
+    monkeypatch.setenv(ON, "1" if on else "0")
     return LY.to_lilypond(page)[0]
 
 
-def test_switch_is_off_unless_an_on_word(monkeypatch):
+def test_switch_is_on_unless_an_off_word(monkeypatch):
     monkeypatch.delenv(ON, raising=False)
-    assert LY.key_only_as_read_enabled() is False
-    for w in ("0", "off", "", "garbage"):
+    assert LY.key_only_as_read_enabled() is True
+    for w in ("", "1", "true", "yes", "on"):
+        monkeypatch.setenv(ON, w)
+        assert LY.key_only_as_read_enabled() is True
+    for w in ("0", "false", "no", "off", " OFF "):
         monkeypatch.setenv(ON, w)
         assert LY.key_only_as_read_enabled() is False
-    monkeypatch.setenv(ON, "on")
-    assert LY.key_only_as_read_enabled() is True
 
 
 def test_key_never_read_is_marked_red_and_no_key_is_written(monkeypatch):

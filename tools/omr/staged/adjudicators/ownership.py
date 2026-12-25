@@ -3900,7 +3900,7 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
                 relation, b["relation_source"] = g_rel, "head_place_guessed"
     far_tie = None
     if relation == "conflict" and _far_tie.enabled():
-        # ROADMAP 2.651 (`OMR_FAR_TIE_ACROSS_BARLINE_BY_LEDGER_COUNT`, built OFF; page-facts s3, Sean 2026-10-27: a far head is placed by its ledger lines
+        # ROADMAP 2.651 (`OMR_FAR_TIE_ACROSS_BARLINE_BY_LEDGER_COUNT`, LANDED ON 2026-12-24; page-facts s3, Sean 2026-10-27: a far head is placed by its ledger lines
         # only): two notes beyond the staff joined by an arc across the barline stand at one line or space when counting each note's own ledger lines puts
         # them there; the boxes' heights never overrule that count. NEVER inside one bar, never where the two counts differ, never a count found at the box
         # (`far_tie_by_ledger_count.judge`). The binder then binds as it does for agreeing places.

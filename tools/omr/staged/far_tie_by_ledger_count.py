@@ -2,8 +2,8 @@
 HEIGHTS. PATH: STAGED, ADJUDICATE only (the arc binder `adjudicators/ownership._page_binding`, one call site, reached page-wide through
 `page_arc_bind`). PURE helpers here (no pipeline import); the caller reads the record and hands in each end's `Q.NOTEHEAD_POSITION` verdict.
 
-Switch `OMR_FAR_TIE_ACROSS_BARLINE_BY_LEDGER_COUNT`, built OFF (allow-list: only 1/true/yes/on turns it on). With it unset the record and the written
-file are byte-identical to main's. `OMR_FAR_TIE_ACROSS_BARLINE_BY_LEDGER_COUNT_MODE`: `plain` (the default: the tie is READ, written plain) or `guessed`
+Switch `OMR_FAR_TIE_ACROSS_BARLINE_BY_LEDGER_COUNT`, LANDED ON 2026-12-24, default ON (deny-list: 0/false/no/off turns it off; unset is ON). With it at 0 the record and the written
+file are byte-identical to before. `OMR_FAR_TIE_ACROSS_BARLINE_BY_LEDGER_COUNT_MODE`: `plain` (the default: the tie is READ, written plain) or `guessed`
 (the tie is written blue, both kinds its candidates, by the 2.593 r7 carrier `kind_follows_guessed_head`) -- the manager's choice.
 
 THE CAUSE (Probe CJ rounds 1-2, `benchmarks/loss-ledger-2601-2026-12/FINDINGS.md`): two far heads joined by an arc across the barline were refused
@@ -60,8 +60,8 @@ OWN_INK_HOW_PREFIX = "ink:"
 
 
 def enabled() -> bool:
-    """`OMR_FAR_TIE_ACROSS_BARLINE_BY_LEDGER_COUNT` (ROADMAP 2.651), built OFF: on only for 1/true/yes/on."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_FAR_TIE_ACROSS_BARLINE_BY_LEDGER_COUNT` (ROADMAP 2.651), LANDED ON 2026-12-24: default ON; an explicit off-word turns it off."""
+    return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def mode() -> str:

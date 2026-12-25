@@ -132,15 +132,15 @@ def _hoist_fermata(events: List[Dict[str, Any]]) -> None:
 CARRIED_METER_REST_ENV = "OMR_LILY_CARRIED_METER_REST"
 
 
-#: ROADMAP 2.648, DEFAULT OFF. The PDF writes a key only as the record read it: a staff whose key nobody read has no signature and
+#: ROADMAP 2.648, LANDED ON 2026-12-24, default ON (an explicit off-word turns it off). The PDF writes a key only as the record read it: a staff whose key nobody read has no signature and
 #: a red "key?" where it would stand (never C major), and a key change printed inside a line is written at its bar (a read one
 #: plain, a guessed one blue, an unread one marked red "key?" on every bar after it) -- as the MusicXML writes it.
 KEY_ONLY_AS_READ_ENV = "OMR_LILYPOND_KEY_ONLY_AS_READ"
 
 
 def key_only_as_read_enabled() -> bool:
-    """`OMR_LILYPOND_KEY_ONLY_AS_READ` (ROADMAP 2.648), built OFF: only an on-word turns it on."""
-    return os.environ.get(KEY_ONLY_AS_READ_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_LILYPOND_KEY_ONLY_AS_READ` (ROADMAP 2.648), LANDED ON 2026-12-24: default ON; an explicit off-word turns it off."""
+    return os.environ.get(KEY_ONLY_AS_READ_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def carried_meter_rest_enabled() -> bool:

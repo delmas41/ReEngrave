@@ -10,6 +10,22 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-24 -- 2.648 landed: the PDF writes a key only as it was read (switch `OMR_LILYPOND_KEY_ONLY_AS_READ` ON by default; lane head de966d4ab; merge 0372a623e)
+
+STAGED EXPORT (`lilypond.py`: `_collect_bars`, `_staff_block`). A staff whose key nobody read has no `\key` and a red "key?" over its first bar (never C major); a key change printed inside a line is written at its bar (read plain, guessed blue, unread red "key?" on every bar after). Deny-list: 0, false, no, off is the old file. Landed with 2.649, 2.650, 2.651 in the second combined run.
+
+## 2026-12-24 -- 2.651 landed: a tie across a barline between two far heads by their ledger counts (switch `OMR_FAR_TIE_ACROSS_BARLINE_BY_LEDGER_COUNT` ON by default; lane head 8ea05af96; merge 990bb8cb0)
+
+STAGED ADJUDICATE (`ownership._page_binding`, rule in `far_tie_by_ledger_count.py`). Two notes beyond the staff joined by an arc across the barline stand at one line or space when each note's own ledger lines count them there; the boxes' heights never overrule the count. 9 ties written, 6 pitches wrong -> right on the Litolff truth pages, nothing right changed. `..._MODE` stays `plain`. Deny-list.
+
+## 2026-12-24 -- 2.649 round 1 landed: the check `staged.stale_default_text` (no switch; lane head 3913906db; merge c8e4c5230)
+
+STAGED upkeep, a derived check in `check.py` and `reach.py` plus wording fixes in about 20 files; no behaviour changed. It finds words that say the opposite of what a switch's own function returns. Open 0 on the merged tree. Round 2 (removal) not started.
+
+## 2026-12-24 -- 2.650 round 1 landed: the tool `staged/provenance.py` and the check `staged.provenance` (no switch; lane head 2288c4a54; merge f3a22c1b8)
+
+Says where each written value was read (ink or box). 16 open findings. Nothing in the pipeline imports it. Round 2 (file the words) not started.
+
 ## 2026-12-24 -- 2.638 landed: a sign read by its own ink goes with its note, written blue (switch `OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE` ON by default; lane head c56b5b572; merge 549d97619)
 
 STAGED GATHER `gather.gather_sign_own_ink` (files `Q.SIGN_OWN_INK`), ADJUDICATE `adjudicators/sign_by_its_ink` (`Q.SIGN_BY_ITS_INK`), EXPORT `export.sign_by_its_ink_guess_of`; rule in `sign_by_its_ink.py`. A sharp, flat or natural read by its own ink but refused or left unowned keeps its reading and goes with the note level with it just after it on its own staff; that note is written blue with both readings. On nine truth pages: 6 wrong plain notes turned blue, 0 right notes changed, Sean's judged answers the same in both arms. Deny-list switch (unset is ON; off with `=0`). Fast tier on the merged tree: 15034 passed / 0 failed.
