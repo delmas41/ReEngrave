@@ -6538,3 +6538,24 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   study's tie totals are a different population from the ledger's tie rows above (per tie of his truth, against per first
   loss). NOT VERIFIED: its counts were not re-run; the Litolff truth is carried; steps 1 and 2 have no dry run; the
   whole-movement figures are from tree 5a6ab8846, before 2.637 and 2.651; sheets 1-3 are prepared in `ties-study/` and not sent.
+
+## 2.658: a guessed or unread word in a bar with no notes is written as the word, not as code text -- REPAIRED on its branch, ready to land (2026-12-25 12:06; Sonnet, building; Sean: "Yes repair"; STAGED; branch `lane-2.658` head d958790d7, base 17ac1f780; no switch; LEGACY untouched; the whole fast tier NOT run by the lane)
+- CAUSE (the lane's, read in the diff by the manager): STAGED `export._marked_empty_measure` handed the bar's directions
+  unchanged to LEGACY `_mxl_empty_measure`, whose `_mxl_direction` knows only `dynamics` and `words` and writes every other
+  kind as `<other-dynamics>` with the raw payload; the four STAGED kinds `marking`, `dynamics_guess`, `words_guess`,
+  `words_unread` came out as code text. Every bar WITH notes already goes through STAGED's `_direction_xml`; only the no-notes
+  path skipped it. The repair writes each direction with `_direction_xml`, ordered by x, ahead of the placeholder; LEGACY still
+  sizes the bar. PROCESS LESSON: where STAGED passes its own record kinds to a frozen LEGACY renderer, that renderer is given
+  only the kinds it knows; the control is built from the real bars.
+- TESTS (the lane's; the new file re-run by the manager): `test_staged_empty_bar_words_2_658.py` with a fixture cut from the
+  four real Novello bars -- on main 5 failed / 4 passed, now 9 passed; twelve neighbouring test files 687 passed.
+- THE FIVE READS, CHECKED BY THE MANAGER with `cmp` against today's main files: br014, f013, f0259, f078 `.musicxml` and `.ly`
+  byte-identical (822,628 / 701,411 / 867,716 / 561,998); Novello `.ly` identical, `.musicxml` 347,270 -> 346,840 bytes, 20
+  changed lines in four red bars: Oboe bar 17 "scena / scene" blue with its two candidates; Trombone bar 1 pp then "legato";
+  Tuba bar 17 "dyn." blue with mf and mp; Cello bar 15 pp then "dim."; code-text payloads 4 -> 0. `staged.check` TOTAL 253,
+  `flow_map --check` current, new test file + `test_staged_layers_wired.py` 34 passed. Engraved look:
+  `l2658/four_bars_after.png` (through musicxml2ly, a rough layout; the words are there).
+- ACCOUNT ON NOVELLO (the lane's): marks left 318 -> 312; no reason on record 28 -> 22.
+- NOT VERIFIED: a real `words_unread` in an empty bar (Novello has none; the test shapes one); the fast tier on the merged tree.
+- LEFTOVER, to the loss ledger by its cause: the LilyPond twin writes a held-out bar as a silent bar marked "unread" and drops
+  the bar's guessed or printed word.
