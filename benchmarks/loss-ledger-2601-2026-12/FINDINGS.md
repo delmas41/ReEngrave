@@ -4088,3 +4088,40 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - FAST TIER, switch ON, head 7bbe2bd9c: 14,967 passed, 15 skipped, 6 xfailed, 0 failed.
 - NOT VERIFIED: a blue run is matched to his answer by bar and kind (two arcs of one kind in a bar can be confused); the
   alternative's table is derived, not a re-run.
+
+## Probe CG: one printed notehead boxed twice, or two heads whose boxes overlap (2026-12-24 19:35-19:50; Opus, read-only, fifteen minutes; STAGED; scored on lane 2.637's switch-off arm `l2637b/dev/un6` (= main) with the bar-truth scorers; about 110 pair crops looked at by the probe; the manager looked at its sheet `probe-CG/crops/two_grouped.png` (50 pairs: Litolff's hollow heads are black ovals with a thin slanted slit, fused where they stack); files `probe-CG/` in the manager's scratchpad: `pairs.json`, `joined.json`, `items.un6.json`, `bad_one.json`, `crops/`): NOT A LANE -- THE TWO BOXES ARE NOT THE PROBLEM. EVERY STAGE ALREADY WORKS ON THE GROUP THAT GATHER BUILDS FROM THE HEADS' INK (2.290's `page_heads` / `mark_group`), AND WHERE THAT GROUPING IS RIGHT THE HEAD COMES OUT RIGHT ALMOST EVERY TIME. THE LOSSES ARE THE GROUPING ITSELF FAILING BOTH WAYS: 3 TWINS LEFT APART (AN EXTRA NOTE) AND 6 PAIRS OF REAL HEADS JOINED AS ONE (ONE NOTE WRITTEN BETWEEN THEM). Litolff 3 + 6, Brahms 0
+- PROCESS LESSON (the probe's): before counting "two boxes on one head" with your own ink rule, score the pairs against his
+  page first. Its own ink sort was wrong on about one pair in eight, every one a Litolff chord head; run alone it would have
+  opened a lane on 21 chords that are already right.
+- THE COUNT (two noteheads on one staff whose boxes overlap or come within 0.15 of a staff space): Litolff 7 pages 1,159
+  pairs -- by the probe's ink sort one head 420, two heads 612, no head ink 27; honestly about 350-400 one-head pairs, mostly
+  hollow half notes. Brahms pp 1, 4: 251 pairs, of which 104 are slivers with no head ink and 22 false whole-note boxes (all
+  refused, never written); real one-head pairs about 12, two heads about 120. Novello not looked at.
+- WHAT EACH STAGE DOES WITH A ONE-HEAD PAIR: GATHER's 2.290 joins it into one group in 287 of 400 Litolff pairs and 33 of 38
+  Brahms; ADJUDICATE works per box (a twin box can carry its own ink place: Bassoon 243 reads 3 against the writing box's
+  [3, 2]; Bassoons 36's box narrowed to [-1, 0]); EXPORT writes once per group (`mark_group_duplicate`).
+- OUTCOMES, one-head pairs: grouped by GATHER (Litolff) 259 right, 15 wrong -- every one checked a missing or wrong accidental
+  or another staff's head, not the twin; left apart (Litolff) 89 right, 8 wrong notes mostly by accidental; Brahms 11
+  right, 1 extra (timing, not the twin).
+- THE NINE LOSSES THIS SITUATION CAUSES (each looked at by the probe in a large crop). A TWIN WRITTEN AS AN EXTRA NOTE (the
+  boxes were not grouped): Litolff p9 Oboe 298 (F#5 written F5 plus an extra Eb5), p7 Violin 220 (C#4 plus an extra C4), p7
+  Flute 241 (Ab6 plus an extra G6). TWO HEADS GROUPED AS ONE (written once, between them or one off): p1 Flutes 45, p2
+  Flutes 54, p9 Flute 288 (C6 and Eb6 written D6); p8 Flute 250 (a second F6 / G6 either side of the stem, written Ab6); p7
+  Horn 234 (D5 and F5 written E5); p9 Viola 293 (D3 and F3 written Eb3). Brahms Flute 11 is a false box on beam ink (its
+  notes are right; the cost is a slur end).
+- THE RULE A MUSICIAN WOULD GIVE: one oval of ink the size of one of the page's own heads is one head -- one note, its place
+  read once from the whole oval; never join two ovals: two heads a second apart either side of the stem, or a third apart
+  stacked, are two notes even where the ink touches. The boundary: a hollow head with twin boxes against two hollow heads a
+  second or third apart fused in Litolff ink -- body height decides (one head's height against about one and a half or two).
+- THE DRY RUN DOES NOT HOLD: joining what 2.290 left apart fixes the 3 extras and breaks about 21 right chords without a
+  stem test; splitting what 2.290 joined would reach the 6 but needs a count of heads inside one lump of ink, which neither
+  this sort nor the one-head-or-several reader (2.631 rounds 3-8) can do reliably on Litolff hollow heads.
+- FOR LANE 2.637: the 133 right ties on overlapping boxes are pitch-right already; what troubles them is a twin box's OWN
+  ink place disagreeing with the box that wrote the note. Reading the place only from the box that wrote the note, or from
+  the whole group, would clear the 4 "between two readings" and 1 "two places" cases -- a fix to that lane's accessor, not a
+  new lane.
+- BACK TO THE LOSS LEDGER: the 6 merged chords with the one-head-or-several reader (parked, read-only by Sean's word); the
+  3 extras with 2.290's join test.
+- NOT VERIFIED: the carried Litolff truth; the ink sort errs both ways (about 13% on the sheets looked at); "accidental,
+  not twin" is the probe's reading; pairs are not heads (three boxes make three pairs); no ADJUDICATE verdicts were read
+  (its re-adjudication never got the lock); Novello.
