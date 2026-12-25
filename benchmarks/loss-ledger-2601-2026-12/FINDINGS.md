@@ -6663,3 +6663,37 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - WHAT MOVED: nothing on his four truth reads; on Novello four red bars gained their word and the file holds no code text.
 - NOT VERIFIED: the tier and proof were not re-run after two document-only merges; no whole-movement read. LEFTOVER on the
   loss ledger: the LilyPond twin drops the word of a held-out bar.
+
+## THE NOTE-LENGTH STUDY (ROADMAP 2.660): 19 of the 26 Litolff holdouts are ONE fault in four places -- a weaker reading overrules a stronger one without the two being weighed; the other 16 are another mark's ink at the stem end or the dot where no good box was drawn (2026-12-25 13:31; Fable, read-only, 80 minutes, isolated worktree; STAGED throughout; the study in full: `benchmarks/loss-ledger-2601-2026-12/note-length-study-2026-12-25.md`; scratch `length-study/` -- `heads.json` (9,174 heads against his bars), `trace35.json`, `dry/czdry.py`, `dry/run.sh`, `dry/compare.py`, `dry/out/`; sheets `out/print/questions-1225/length_1_end_of_a_beam.png`, `length_2_black_head_with_a_streak.png`, `length_3_speck_read_as_a_dot.png`, `length_4_flag_met_by_another_mark.png`, key `length-study/sheets_key.json`)
+- CAUSE (the study's; all 35 first losses looked at on the page by it): (A) `beam_ink.join_count` lets the page band reader's
+  "nothing at this stem end" replace a beam the stroke reader counted on that stem -- 5, all the first or last note under a
+  beam; (B) `rhythm._head_reads_hollow_first` makes a black head with a white streak a half on a hair's margin -- 4, all
+  "quarter, then a quarter rest", and the four "extra rest" rows of the ledger are these bars; (C) `rhythm._attached_dots`
+  never asks how big a dot is -- 6 specks (broken tie ends, pieces of a natural, a slash boxed as a head); (S)
+  `stem_value.adjudicate_stem_value` lets any hollow head or any dot win the stem and `consequences.share_stem_value` then
+  overwrites a DECIDED stem-mate -- 6 times on his pages, wrong 6 of 6, against his 2026-10-17 ruling ("if there are 2 and
+  they disagree then it can't be decided"). Then (D) a flag where another mark meets the stem end, 10 (Brahms 6); (E) a beam
+  in the bar but the note's stem not found, 4; (F) a dot never boxed, 1. Sum 35 = Litolff 26, Brahms 9.
+- PROCESS LESSON (the study's): the ledger's reader word hid it -- `head_and_marks` is the catch-all return, so its 17 were
+  five unrelated situations, and `bar_disagrees_with_decided` changes no value, it only marks blue. A loss is counted by the
+  reading that was OVERRULED, not by the last word printed. And two of his rulings that would have stopped 11 of these were
+  ruled and never wired where the decision is made.
+- REAL-PATH DRY RUN (the study's; rules A, B, C patched in at call time, four saved gathers, all five stages, every `OMR_*`
+  unset; its unpatched arm reproduces Probe CZ round 3's baseline byte for byte on Litolff pp 1,3): of 10,621 heads 15
+  change -- 11 holdouts now his value, 2 other heads lose a false dot, 2 go from wrong to open; 0 right lengths changed,
+  0 invented; Litolff pp 7,8 and Brahms: nothing moves. CHECKED BY THE MANAGER: the per-record compare files hold 7 + 8 + 0
+  + 0 = 15 changes; `share_stem_value` and his 10-17 line read; sheets 1 and 2 looked at (the heads of sheet 2 are black by
+  the manager's look; every note boxed on sheet 1 stands under a beam). Nothing else re-run.
+- PROPOSED ORDER: (1) stop B and C at their sources and stop a single stem-mate overwriting a DECIDED head (S); (2) keep the
+  beam on the end note when the same stroke is read as a beam at the group's other stems (A); (3) a hook count with no flag
+  box agreeing is right 21 of 23 -- written blue, not plain. NOT a lane: the flags (D) -- "a slur start is not a hook"
+  separated nothing.
+- THE LEDGER-LINE GROUP (handed to 2.662): length holdouts on or beyond a ledger line 9 lost | 1,156 right; the ledger line
+  touches the length reading in two only (Flutes 56: black heads on ledger lines read at the very edge of hollow); no hollow
+  head read black among the 35.
+- TWO QUESTIONS FOR SEAN, in the register: a half note's opening is always a clean oval hole? (sheet 2, tiles 1-4); may the
+  bar choose the EIGHTH, blue, for a note under a seen beam whose stem we cannot join? (sheet 1, tiles 6-9; his 10-17 words
+  allow only the longer).
+- NOT VERIFIED: the Litolff truth is carried; blue against plain, red bars and hanging rows after the dry run (the bar-truth
+  scorer was not run on the dry files); the stem-mate rule and the second fill reader's margin were tested on the records
+  only (Bassoon 279, Trumpets 44 not read on the real path); the history table rests on a sub-agent's sweep.
