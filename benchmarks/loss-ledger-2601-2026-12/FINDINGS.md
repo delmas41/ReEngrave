@@ -5799,3 +5799,47 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   final run held its slot until all twelve pids had exited.
 - NOT VERIFIED: the judged totals and the test counts are the lane's; main arms exist for br014 and f013 only; the Litolff
   truth is carried.
+
+## Probe CY: erase everything accounted for, then read what is left -- round 1 (2026-12-25 01:01; Opus, read-only, about twenty-five minutes; Sean: "erase everything accounted for and have a reader see what is left ... Let's test this out"; STAGED, end of GATHER; tree c5c78f3fd; Brahms from Probe CW's fresh read, Litolff from `l2644/out3` unset arms; the manager looked at `sheet.png` and `tiles.png` and at nothing else -- every count below is the probe's; files `probe-CY/` in the manager's scratchpad)
+- CAUSE of the round's main weakness, and a finding in its own right: the "accounted for" map is `claim_readout ink` -- GATHER's
+  claims plus the stroke-owner verdict -- and it is NOT the finished read's account. Marks read later are missing from it
+  (unboxed rests found by the empty-bar search, heads read by ink, signs read by ink): their ink shows as "left" though we write
+  them right; about 56 head boxes on Litolff p3 have half their ink unclaimed (not traced). The manager saw it on the sheet:
+  whole rests and pieces of ties stand black in "what is left" on the Litolff strip. On Brahms the staff-line eraser leaves whole
+  stretches of line (5.3-6.4% of the page's ink). PROCESS LESSON: an erase-and-look pass must erase on EVERY claim of the
+  finished read, and today no such map exists; and a reader trained on whole notation finds nothing in torn-off pieces.
+- WHAT IS LEFT: share of the page's ink -- full-size Litolff 1.3-3.2% a page; Brahms 8.1 / 8.2%, about 2% once the missed line
+  stretches are set aside; Novello 2.1 / 1.3%. Pieces above a speck: Litolff 466-858 a page, Brahms about 1,300, Novello about
+  400. Sorted: EDGES of marks already read 207-522 a page (stems 66-161, heads 69-151, then rests, clefs, flags, dynamics;
+  barlines few now); LINE SCRAPS 156-270 (Brahms about 700); FREE pieces 45-96 a page (words break into letters here).
+- HIS MARKS, BOTH WAYS (never-boxed things on the nine truth pages: 92 -- Brahms 39, Litolff 53; Litolff truth CARRIED): ink
+  standing in what is left 56 (Brahms 18: words 6 of 8, rehearsal letters 2 of 2, trills 2 of 2, staccato 6 of 10, signs 2 of
+  6; Litolff 38: words 16 of 16, staccato 6 of 6, rests 4 of 6, signs 7, heads 3, trill 1 of 2, slash 1 of 2); ink claimed by
+  something else 36 (every hairpin, tie and slur; all Brahms heads). Every other kind of first loss was read and claimed: a
+  reader of leftovers cannot reach it. Of twelve free pieces drawn at random: 3 real marks, 2 word letters, 7 junk (the dot of
+  an i, a full stop, slivers, a title letter) -- the manager's look at the tiles agrees.
+- CAN A READER NAME IT (dry): (a) the page's own shapes (`ink_shape_layer`, lane 2.653, read-only): Brahms asked 461, named 22
+  -- 5 right (never-boxed staccato), 3 on marks already right, 14 on nothing; Litolff asked 1,560, named 65 -- 10 right (5 never
+  boxed), 20 on marks already right (whole and eighth rests the map did not hold), 35 on nothing (22 dots); silent on 46 of the
+  56. Words have no shape in that layer. (b) the DETECTOR shown only the leftovers, staff lines kept (Brahms p4, Litolff p3):
+  0 of 32 never-boxed things boxed right; 607 boxes on Brahms leftovers, 559 on nothing (missed line stretches called beams);
+  the same detector on the FULL page at a low floor puts a right-kind box near 17 of the 32 (place matching loose). The probe's
+  erase left grey fringes in the detector's image -- its forms were not clean.
+- SEAN'S TWO SENTENCES: "would we find some of what is left unboxed by the first read" -- the INK is there for 56 of 92, the two
+  readers tried name 10 and 0; "less on the page to confuse the reader" -- NOT for the detector: alone, a dot without its note
+  and letters without their word are harder for it.
+- TIME: the erase-and-sort about 2 s a page inside a read (the claim map exists); shapes reader 13-18 s a page (7-11 s of it
+  learning the page, which 2.653 does anyway); detector on leftovers 48-51 s a page, the same as the first detector pass. So: a
+  small extra pass for a shape reader, a second detector pass for the detector; no new gather for either.
+- WHERE IT SITS: after every page-wide reader has claimed, before the single marks are decided. A NOTE at every unnamed piece:
+  45-96 a page (200-270 with the bigger edges) against about 9 real marks a page on Brahms and 5 on Litolff -- noise today.
+- PROOF OF REACH, round 1: (1) a staccato dot nobody boxed, standing free: lost 16 (Brahms 10, Litolff 6), ink in the leftovers
+  12; (2) rule: a dot of the page's own dot size, clear of every mark read, above or below a head, is a staccato; never inside
+  or after a word's letters, never on a line, never just right of a head; (3) dry run of the RAW reader (the nevers not applied):
+  reads 8, changes 0 right, INVENTS 34 -- line (3) fails. Not a lane as tested.
+- ROUND 2 (the manager's, under Sean's 12-24 "Don't be afraid to send them back for more rounds"): the same test on a COMPLETE
+  account (every mark the finished read writes, erased with a hair's margin; line stretches by the staff's own geometry); the
+  dot rule with its three nevers applied; the text reader asked of the leftover word clusters (22 of the 56 are words); the
+  detector not repeated.
+- NOT VERIFIED: every count; his marks were placed with generous windows; the 56 of 92 is the probe's look at crops, not a
+  reader's rule; Novello has no truth; the Litolff truth is carried.
