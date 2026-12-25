@@ -277,9 +277,12 @@ landing past an hour stops and the manager decides. A session ends by
 updating its ROADMAP line and adding one entry to `version_memory.md` — not
 a handoff. `[6.9]`
 
-**Three test-time rules.** (1) A lane runs the whole fast tier ONCE, switch
-ON, on its final head; with the switch unset only its symbol's test set, the
-unset arm proven by a byte-identical exported file. (2) A lane's page reads
+**Three test-time rules.** (1) The whole fast tier runs ONCE for all lanes
+ready together, at their shared landing on the merged tree; a lane itself
+runs its symbol's test set with the switch ON and unset and the registry and
+flag checks, the unset arm proven by a byte-identical exported file; a
+failure in the shared run is traced to its lane and that lane is dropped.
+(2) A lane's page reads
 come LAST, on its final code, and are the proof; the manager scores the
 saved files. (3) At most two lanes are in their test-and-read phase on the
 machine at once. `[6.10]`
