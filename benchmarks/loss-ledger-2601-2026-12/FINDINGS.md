@@ -5268,3 +5268,8 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   ledger dry run covers 4 of 9 truth pages and no Novello; the head-reader gains are not scored against his truth; the
   Litolff truth is carried. Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CN/` (`dry.json`,
   `dryC.json`, `ledgerdry_*.json`, `crops/hi_C_broken.png`, `hi_C_gained.png`, `ledger_changed_bra.png`).
+
+## 2.638 LANDED (2026-12-24 21:46; main f2af0f407; verified by the manager on the tree: `git merge-base --is-ancestor c56b5b572 origin/main` true; the switch's own function is ON for unset, empty, 1, on and OFF for 0, off, false, no; `flow_map --check` current; the landing's fast tier on the merged tree `15034 passed, 15 skipped, 6 xfailed`)
+- What moved is the lane's final read (section "2.638 final" above): six wrong plain notes turn blue on nine pages, nothing right changed. Seventeenth switch ON since the 12-23 night re-gather; none measured on a whole movement.
+- The landing changed, beyond its brief: the lane's two "unset files nothing" tests now set the switch to 0 (empty is ON), and comments that said "unset" or "allow-list" for this switch say "switched off" / "deny-list".
+- NEXT ON THIS READER: ROADMAP 2.652, the stacked flat (Probe CK), dispatched.
