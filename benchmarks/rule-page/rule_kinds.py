@@ -419,6 +419,7 @@ EVALUATE_RULES = {
     "move_glyph": (HEADS, "C", "the loser of a cross-staff contest is dropped and the pitch restated on the winner", "page-facts s3 (a resolved contest drops the loser)", "retires with 2.205 (no contest if each stroke has one owner)"),
     "respell_accidental": (ACCS, "A", "a pitch's letter is respelled by the key in force", "page-facts s2", "kept"),
     "apply_printed_accidental": (ACCS, "A", "a printed accidental alters its note and later same-step notes in the bar", "page-facts s3", "kept"),
+    "apply_sign_read_before_its_note": (ACCS, "A", "a sign read plain from the page's own ink before a note that had none alters that note and the later same-step notes in the bar", "Sean 2026-12-24 (2.653 r2, 'Yes build it')", "kept"),
     "name_part": (STRUCT, "D:lookup", "a staff takes its name from its part", "page-facts s4", "kept"),
     "join_parts": (STRUCT, "D:lookup", "which staves are one part (declared stub)", "ROADMAP identity", "stub"),
     "reinstate_rest_between_staves": (RESTS, "C", "a rest refused as outside its staff but in a real cross-staff contest is reinstated", "2.33; 2.186", "retires with 2.205"),

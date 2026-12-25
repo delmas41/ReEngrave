@@ -423,7 +423,7 @@ class Q(_Vocab):
     #: family reading of the whole mark, the pieces the ink parts into, `refused_by_its_class`, `absorbed`. Filed by `gather.gather_sign_own_ink`;
     #: read only by `adjudicators.sign_by_its_ink`. Decides nothing.
     SIGN_OWN_INK = "sign_own_ink"
-    #: ROADMAP 2.653 (switch `OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, built OFF; filed only with it ON): the sign standing BEFORE A NOTE, read from
+    #: ROADMAP 2.653 (switch `OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, LANDED ON 2026-12-25; filed unless switched off): the sign standing BEFORE A NOTE, read from
     #: the page's raw ink against this page's own shapes -- the first kind of the ink layer. Subject: the NOTE (a head found by its ink); one
     #: census row on the page (value "census"). value: [kind, tier] (tier `plain`, `joined to other ink`, or the lacking-shape guess), or []
     #: where no kind is named; detail: the candidates, the sign's ink centre and extent, its ink count, the ink an earlier reader already holds
@@ -1086,7 +1086,7 @@ class Q(_Vocab):
     #: never DECIDED, so EVALUATE carries nothing from it and EXPORT writes that note GUESSED (blue) where the sign's kind differs from the written
     #: pitch (`export.sign_by_its_ink_guess_of`). Filed by `adjudicators.sign_by_its_ink.adjudicate_sign_by_its_ink`.
     SIGN_BY_ITS_INK = "sign_by_its_ink"
-    #: ROADMAP 2.653 (switch `OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, built OFF; nothing filed unset): the sign before a note, read from the page's
+    #: ROADMAP 2.653 (switch `OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, LANDED ON 2026-12-25; nothing filed switched off): the sign before a note, read from the page's
     #: own ink (`Q.SIGN_BEFORE_NOTE_INK`), tied to that note -- ADD-ONLY (silent where another reader already gave the note a sign). Subject:
     #: the note. DECIDED (value: the kind; `detail.alteration`) where the whole shape stands plain: EVALUATE writes the note's alteration and
     #: carries it through the bar (`consequences.apply_sign_read_before_its_note`). NARROWED (the note without a sign, the note with each kind

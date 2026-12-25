@@ -1030,7 +1030,7 @@ ORDER: Tuple[str, ...] = (
     # ROADMAP 2.638 (flag OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE, LANDED ON 2026-12-24), AFTER the owner (`Q.ACCIDENTAL_OWNER`) and the far note's
     # place (`Q.NOTEHEAD_POSITION`) it reads; files nothing unset (its subjects, `Q.SIGN_OWN_INK`, are filed only with the flag on).
     Q.SIGN_BY_ITS_INK,
-    # ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, built OFF), AFTER every other reader of a note's sign -- the owner
+    # ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, LANDED ON 2026-12-25), AFTER every other reader of a note's sign -- the owner
     # (`Q.ACCIDENTAL_OWNER`) and the sign seen and not tied (`Q.SIGN_BY_ITS_INK`) -- because it is ADD-ONLY: silent where either already gave
     # the note a sign. Files nothing unset (its subjects, `Q.SIGN_BEFORE_NOTE_INK`, are filed only with the switch on).
     Q.SIGN_BEFORE_NOTE,

@@ -684,7 +684,7 @@ def sign_by_its_ink_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]
 
 
 def sign_before_note_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.653 (switch `OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, built OFF; no verdict is filed unset): the sign before a note, read from the
+    """ROADMAP 2.653 (switch `OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, LANDED ON 2026-12-25; no verdict is filed switched off): the sign before a note, read from the
     page's own ink and NARROWED at ADJUDICATE (joined to other ink, two shapes both fit, a page lacking one sign's shape, another reader naming
     another kind, the ink tied to another note). That note is written GUESSED (blue) carrying every reading -- as written (without the sign)
     first, then with each kind the ink carries -- and its pitch is NOT moved (EXPORT never argmaxes a narrowing). NEVER a candidate that already

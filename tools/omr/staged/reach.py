@@ -378,7 +378,7 @@ STAGE_OF_FILE = {
     # ROADMAP 2.644 (switch OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK, landed ON 2026-12-25): files `Q.DYNAMIC_LETTERS_INK` from its hook line in `gather.gather()`;
     # its `ink_spelling` / `reading_for_word` are pure functions ADJUDICATE's `adjudicate_dynamic` calls.
     "dynamic_letters_ink.py": "GATHER",
-    # ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, built OFF): files `Q.SIGN_BEFORE_NOTE_INK` from its hook line in `gather.gather()`
+    # ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, LANDED ON 2026-12-25): files `Q.SIGN_BEFORE_NOTE_INK` from its hook line in `gather.gather()`
     # (after the page-wide pass); its `tie` is a pure function ADJUDICATE's `adjudicate_sign_before_note` calls.
     "sign_before_note_ink.py": "GATHER",
     # ROADMAP 2.404 r2: files the BOXED accidentals' own-ink `owner: accidental_ink` claims from its line on the page-wide pass (`page_pass.CALLS`).
@@ -849,7 +849,7 @@ NOT_A_STAGE = frozenset({
     "sign_by_its_ink.py",
     # ROADMAP 2.653. `ink_shape_layer.py` is PURE (a page's ink, its staff-line ink, its boxes and a staff space in; each mark's own ink, its shape
     # check and the sign before each note out): it reads no record, no file and no switch, files no row and names no quantity --
-    # `sign_before_note_ink.gather_signs_before_notes` calls it and files `Q.SIGN_BEFORE_NOTE_INK`, behind OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK (built OFF).
+    # `sign_before_note_ink.gather_signs_before_notes` calls it and files `Q.SIGN_BEFORE_NOTE_INK`, behind OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK (LANDED ON 2026-12-25).
     "ink_shape_layer.py",
 })
 

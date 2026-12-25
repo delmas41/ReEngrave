@@ -1,6 +1,6 @@
 """ROADMAP 2.653 round 2 -- THE SIGN BEFORE A NOTE, READ FROM THE PAGE'S OWN INK: the first kind of the ink layer wired into the STAGED pipeline
-(switch `OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, built OFF, allow-list: only 1, true, yes or on enables; unset, nothing is filed and the written
-files are what they were). STAGED: GATHER files what the ink read (`gather_signs_before_notes`, `Q.SIGN_BEFORE_NOTE_INK`, subject the NOTE);
+(switch `OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, LANDED ON 2026-12-25 (ROADMAP 2.653 round 2, shared landing run 5): ON unless set to 0, false, no or off;
+with it off nothing is filed and the written files are what they were). STAGED: GATHER files what the ink read (`gather_signs_before_notes`, `Q.SIGN_BEFORE_NOTE_INK`, subject the NOTE);
 ADJUDICATE ties it (`adjudicators/sign_before_note_ink.adjudicate_sign_before_note`, `Q.SIGN_BEFORE_NOTE`); EVALUATE carries a plain read to its
 note and the later notes of the bar (`consequences.apply_sign_read_before_its_note`); EXPORT writes a guessed one blue
 (`export.sign_before_note_guess_of`).
@@ -66,8 +66,8 @@ REASONS = (R_READ, R_JOINED, R_LACKING, R_TWO_FIT, R_NO_PLACE, R_OTHER_KIND, R_T
 
 
 def enabled() -> bool:
-    """`OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK` (ROADMAP 2.653), built OFF: only 1, true, yes or on enables; unset and empty are OFF."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK` (ROADMAP 2.653), LANDED ON 2026-12-25 (shared landing run 5): ON unless set to 0, false, no or off; unset and empty are ON."""
+    return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 # ───────────────────────────── GATHER: the page's inputs, from what GATHER holds ─────────────────────────────
@@ -316,7 +316,7 @@ def read_signs_on_page(ink: np.ndarray, staff: np.ndarray, sp: float, boxes: Seq
 
 
 def gather_signs_before_notes(log: Any, pws: Any, cells: Sequence[Any], page_map: Any, *, progress: bool = False) -> int:
-    """ROADMAP 2.653 (switch `OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, built OFF: files nothing unset). STAGED GATHER, AFTER the page-wide pass:
+    """ROADMAP 2.653 (switch `OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, LANDED ON 2026-12-25: files nothing switched off). STAGED GATHER, AFTER the page-wide pass:
     the heads are read, the barlines, brackets and every page-wide mark have claimed their ink, and the detector's boxes are final. Reads the
     page's RAW raster (staff lines left in), the staff lines as each cell's eraser found them, the detector boxes (where to look) and the claim
     rows; files ONE `Q.SIGN_BEFORE_NOTE_INK` row per note the ink has something to say about (the sign's kind and tier, or the refusal with its

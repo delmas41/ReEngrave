@@ -51,7 +51,7 @@ class Consequence(str, Enum):
     #: every later note of the same letter and octave in the same bar carries
     #: what the engraver drew, in place of what the key would have given them.
     APPLY_PRINTED_ACCIDENTAL = "apply_printed_accidental"
-    #: ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, built OFF: its cause is never filed unset). A sign read PLAIN from the page's
+    #: ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, LANDED ON 2026-12-25: its cause is never filed with the switch off). A sign read PLAIN from the page's
     #: own ink before a note that had none: that note and every later note of the same letter and octave in the bar carries it, as a boxed
     #: sign's does.
     APPLY_SIGN_READ_BEFORE_ITS_NOTE = "apply_sign_read_before_its_note"

@@ -1,5 +1,5 @@
 """ROADMAP 2.653 -- the sign before a note, read from the page's own ink, tied to that note (STAGED ADJUDICATE; switch
-`OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, built OFF: nothing is filed unset). The rule, its nevers and what is ink are `sign_before_note_ink`'s
+`OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, LANDED ON 2026-12-25: nothing is filed switched off). The rule, its nevers and what is ink are `sign_before_note_ink`'s
 docstring; this module reads the record's rows into the pure `sign_before_note_ink.tie` and files one verdict per note row.
 
 WHY HERE: what the ink read is filed at GATHER (`Q.SIGN_BEFORE_NOTE_INK`, the only stage that holds the ink). Whether another reader already gave

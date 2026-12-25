@@ -2565,7 +2565,7 @@ def _sign_before_note_also_reads(log: Log, subject: Subject, sign: Verdict) -> L
             "octave that carry no sign of their own. Never leaves the cell, never adds, deletes, moves or re-pitches a note, never touches a "
             "note that stands to the LEFT of it, never a note another reader's sign is tied to, and never where the sign was only narrowed.")
 def apply_sign_read_before_its_note(log: Log, subject: Subject, sign: Verdict) -> List[Verdict]:
-    """ROADMAP 2.653 (switch `OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, built OFF: `Q.SIGN_BEFORE_NOTE` is never filed unset, so this never fires).
+    """ROADMAP 2.653 (switch `OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, LANDED ON 2026-12-25: `Q.SIGN_BEFORE_NOTE` is never filed with the switch off, so this never fires).
     A sign read PLAIN from the page's own ink before a note that had none (ADJUDICATE, DECIDED, add-only) governs as a boxed sign does: that note
     and the later notes of the bar at its letter and octave (`apply_printed_accidental`, C21) -- it FOLLOWS, which is why it is here.
 

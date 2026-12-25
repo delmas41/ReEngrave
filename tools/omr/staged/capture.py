@@ -313,7 +313,7 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         None),
     "SIGN_BEFORE_NOTE_INK": (
         DERIVED_FIT,
-        "ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, built OFF): which sign the page's raw ink before a note is -- the shape that "
+        "ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, LANDED ON 2026-12-25): which sign the page's raw ink before a note is -- the shape that "
         "fits against this page's own learned shapes, its tier, its candidates, or the refusal with its reason -- an interpretation of ink, not a "
         "ruler reading; the fit's own measures (how much of the shape is there, how much ink is beside it, against the page's own bars) are on "
         "the row, and a single score over them would be a second opinion of the same numbers. Consumed by `adjudicate_sign_before_note`.",

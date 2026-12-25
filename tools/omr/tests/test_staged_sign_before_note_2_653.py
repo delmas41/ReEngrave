@@ -79,18 +79,18 @@ def switch_on(monkeypatch):
     monkeypatch.setenv(ENV, "1")
 
 
-# ---------------------------------------------------------------- the switch, in the house form ----------------------------------
-@pytest.mark.parametrize("value,on", [(None, False), ("", False), ("0", False), ("false", False), ("no", False), ("off", False), ("2", False),
-                                      ("1", True), ("true", True), ("yes", True), ("on", True), (" ON ", True), ("True", True)])
-def test_the_switch_is_an_allow_list_and_unset_is_off(monkeypatch, value, on):
+# ---------------------------------------------------------------- the switch, in the house form (LANDED ON 2026-12-25: a deny-list) ----------------------------------
+@pytest.mark.parametrize("value,on", [(None, True), ("", True), ("1", True), ("on", True), ("true", True), ("yes", True), ("2", True), (" ON ", True),
+                                      ("0", False), ("off", False), ("false", False), ("no", False), (" OFF ", False), ("False", False)])
+def test_the_switch_is_a_deny_list_and_unset_is_on(monkeypatch, value, on):
     monkeypatch.delenv(ENV, raising=False)
     if value is not None:
         monkeypatch.setenv(ENV, value)
     assert SBN.enabled() is on
 
 
-def test_unset_gather_files_nothing_and_does_not_look_at_the_page(monkeypatch):
-    monkeypatch.delenv(ENV, raising=False)
+def test_switched_off_gather_files_nothing_and_does_not_look_at_the_page(monkeypatch):
+    monkeypatch.setenv(ENV, "0")
     log = Log()
 
     class Boom:
@@ -100,9 +100,9 @@ def test_unset_gather_files_nothing_and_does_not_look_at_the_page(monkeypatch):
     assert log.to_json()["observations"] == []
 
 
-def test_unset_adjudicate_files_nothing_even_where_a_row_stands(monkeypatch):
+def test_switched_off_adjudicate_files_nothing_even_where_a_row_stands(monkeypatch):
     row, m, _ = _row("lost_flat_viola_212")
-    monkeypatch.delenv(ENV, raising=False)
+    monkeypatch.setenv(ENV, "0")
     log = _log_with(m["note"], row)
     adjudicate.run(log, order=[Q.SIGN_BEFORE_NOTE])
     assert log.verdict(Q.SIGN_BEFORE_NOTE, Subject.from_key(m["note"])) is None

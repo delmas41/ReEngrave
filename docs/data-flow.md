@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 166 LIVE, 9 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 25 gaps; 414 flag predicates; 33 record calls this map cannot resolve.
+Today: 167 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 24 gaps; 414 flag predicates; 33 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -271,9 +271,9 @@ The dot after a head that adds half its value.
 A sharp, flat or natural in front of a head.
 
 - **found from**: box, box+ink, ink
-- **readers** (GATHER): `gather.py:gather_accidental_positions` [box] runs; `gather.py:file_accidental_position` [box+ink] runs; `page_accidental_ink.py:gather_page_accidental_ink` [ink] runs; `not_a_note_first.py:gather_not_a_note_first` [box+ink] runs; `gather.py:gather_sign_own_ink` [ink] runs; `sign_before_note_ink.py:gather_signs_before_notes` [ink] OFF by default
+- **readers** (GATHER): `gather.py:gather_accidental_positions` [box] runs; `gather.py:file_accidental_position` [box+ink] runs; `page_accidental_ink.py:gather_page_accidental_ink` [ink] runs; `not_a_note_first.py:gather_not_a_note_first` [box+ink] runs; `gather.py:gather_sign_own_ink` [ink] runs; `sign_before_note_ink.py:gather_signs_before_notes` [ink] runs
 - **claims**: `accidental` (stroke-owner tier 4 of 8, claim order 11 of 13 (accidental)) OWNS its ink (a later box on it is refused); `accidental_ink` (claim order 8 of 13 (accidental_ink)) OWNS its ink (a later box on it is refused); filed by `not_a_note_first.py:gather_not_a_note_first`, `page_accidental_ink.py:gather_page_accidental_ink`
-- **hands on** (facts): `accidental_is_not_an_accidental`, `accidental_owner`, `accidental_staff_position`, `sign_before_note`, `sign_before_note_ink` (ONLY-BEHIND-AN-OFF-FLAG), `sign_by_its_ink`, `sign_own_ink`
+- **hands on** (facts): `accidental_is_not_an_accidental`, `accidental_owner`, `accidental_staff_position`, `sign_before_note`, `sign_before_note_ink`, `sign_by_its_ink`, `sign_own_ink`
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`
 - **decided by** (ADJUDICATE): `adjudicate_accidental_is_not_an_accidental` -> `accidental_is_not_an_accidental`; `adjudicate_accidental_owner` -> `accidental_owner`; `adjudicate_sign_before_note` -> `sign_before_note`; `adjudicate_sign_by_its_ink` -> `sign_by_its_ink`
 - **read by GATHER** (1): `not_a_note_first.py:box_shapes`
@@ -281,9 +281,8 @@ A sharp, flat or natural in front of a head.
 - **read by EVALUATE** (5): `consequences.py:_sounding_of`, `consequences.py:apply_printed_accidental`, `consequences.py:apply_sign_read_before_its_note`, `rule apply_printed_accidental`, `rule apply_sign_read_before_its_note`
 - **read by EXPORT** (4): `export.py:_accidental_census`, `export.py:_has_printed_accidental`, `export.py:sign_before_note_guess_of`, `export.py:sign_by_its_ink_guess_of`
 - **written** (declared): `<accidental>` and the sounding `<alter>`, READ or GUESSED.
-- **flags on its readers' paths** (as the code resolves them today): `page_claim_names.accidental_boxed_as_other_enabled()=ON`, `page_claim_names.rests_enabled()=ON`, `page_pass.ledger_enabled()=ON`, `sign_before_note_ink.enabled()=OFF`
-- **open gaps** (1):
-  - STARVED: `sign_before_note_ink` is read and every row that would file it is behind an off flag: sign_before_note_ink.py:gather_signs_before_notes (after `if not enabled(): return` (True by default))
+- **flags on its readers' paths** (as the code resolves them today): `page_claim_names.accidental_boxed_as_other_enabled()=ON`, `page_claim_names.rests_enabled()=ON`, `page_pass.ledger_enabled()=ON`
+- **open gaps**: none derived
 
 ### Tie and slur -- `--mark arc`
 
@@ -609,8 +608,8 @@ Which edition and movement this is; scanned or engraved.
 
 ## PART 2 -- by fact
 
-- **LIVE** (166): `accidental`, `accidental_is_not_an_accidental`, `accidental_owner`, `accidental_staff_position`, `arc_box`, `arc_ink_shape`, `arc_is_not_an_arc`, `arc_kind`, `arc_owner`, `arpeggiato_is_not_an_arpeggiato`, `articulation_is_not_an_articulation`, `articulation_mark`, `articulation_owner`, `aug_dot`, `barline_column`, `beam_ink_at_stem`, `beam_stroke`, `beam_stroke_ink`, `bracket_block`, `cell_box`, `cell_ink_pieces`, `cell_staff_space`, `claimed_area`, `clef`, `clef_seed`, `direction`, `direction_word`, `document_identity`, `dot_role`, `dot_staff_position`, `dot_stroke_ink`, `duration`, `dynamic`, `dynamic_anchor`, `dynamic_is_not_a_dynamic`, `dynamic_letter`, `dynamic_letter_neighbours`, `dynamic_letters_ink`, `empty_bar_rest_search`, `empty_bar_whole_rest`, `endings`, `event`, `far_head_ledger_position`, `far_head_owner_ledger`, `fermata_mark`, `fermata_owner`, `flag`, `flag_is_not_a_flag`, `glyph_band_distance`, `glyph_box`, `glyph_conf`, `glyph_ladder`, `glyph_owner`, `glyph_strokes`, `group_symbol`, `half_note_head_place`, `half_note_heads_along_stem`, `head_ink`, `head_ink_is_a_rest`, `head_line_cut`, `head_oval`, `head_place_second_look`, `head_stem`, `head_stem_reach`, `hollow_head_picture_finds`, `ink`, `input_domain`, `instrument`, `key_change`, `key_change_group`, `key_signature`, `keysig_clef_fit`, `keysig_marker`, `keysig_marker_is_not_a_marker`, `keysig_run_position`, `keysig_template_fit`, `ledger_ink_under`, `ledger_is_not_a_ledger`, `ledger_owner_density`, `ledger_rung_ink`, `letter_look_cover`, `margin_label`, `mark_group`, `mark_shape`, `marking`, `measure_partition`, `meter`, `meter_cut_sign`, `meter_glyph`, `meter_ocr`, `meter_template`, `meter_template_at_bar`, `movement_spans`, `narrow_box_shape`, `notehead_class`, `notehead_ink`, `notehead_is_a_whole_rest`, `notehead_is_an_eighth_rest`, `notehead_is_not_a_notehead`, `notehead_letter_ink`, `notehead_position`, `notehead_recentre`, `notehead_staff_position`, `notehead_staff_position_ink`, `notehead_stem_cross_ink`, `off_staff_by_own_ink`, `onset_column`, `ornament_mark`, `ornament_owner`, `ottava_owner`, `page_arc`, `page_arc_binding`, `page_mark`, `page_mark_owner`, `page_size`, `page_span`, `page_stroke`, `part_key`, `part_name`, `part_partition`, `pedal_owner`, `pitch`, `printed_bar_number`, `repeat_barline`, `repeat_dots`, `rest`, `rest_ink_contact`, `rest_is_not_a_rest`, `roster_entry`, `sign_before_note`, `sign_by_its_ink`, `sign_own_ink`, `slot_index`, `stacked_head_fit`, `staff_extent`, `staff_group`, `staff_lines`, `staff_ordinal`, `staff_skew`, `staff_spacing`, `stem`, `stem_direction`, `stem_end_head_ledger_ink`, `stem_head_contact`, `stem_slash`, `stem_tip_ink`, `stem_value`, `stroke`, `stroke_owner`, `system_arc`, `system_key`, `system_staff_count`, `tie_pair`, `tremolo_binding`, `tuplet_marker`, `tuplet_marker_is_not_a_marker`, `tuplet_ratio`, `unboxed_ink_is_a_rest`, `unboxed_rest_shape`, `unison_voices`, `unread_mark`, `voices`, `volta_bracket`, `volta_numeral`, `wedge_anchor`, `wedge_box`
-- **ONLY-BEHIND-AN-OFF-FLAG** (9): `dynamic_band_position`, `meter_glyph_position`, `meter_ocr_at_bar`, `page_beam`, `page_beam_tip`, `page_stem`, `second_hollow`, `sign_before_note_ink`, `wedge_band_position`
+- **LIVE** (167): `accidental`, `accidental_is_not_an_accidental`, `accidental_owner`, `accidental_staff_position`, `arc_box`, `arc_ink_shape`, `arc_is_not_an_arc`, `arc_kind`, `arc_owner`, `arpeggiato_is_not_an_arpeggiato`, `articulation_is_not_an_articulation`, `articulation_mark`, `articulation_owner`, `aug_dot`, `barline_column`, `beam_ink_at_stem`, `beam_stroke`, `beam_stroke_ink`, `bracket_block`, `cell_box`, `cell_ink_pieces`, `cell_staff_space`, `claimed_area`, `clef`, `clef_seed`, `direction`, `direction_word`, `document_identity`, `dot_role`, `dot_staff_position`, `dot_stroke_ink`, `duration`, `dynamic`, `dynamic_anchor`, `dynamic_is_not_a_dynamic`, `dynamic_letter`, `dynamic_letter_neighbours`, `dynamic_letters_ink`, `empty_bar_rest_search`, `empty_bar_whole_rest`, `endings`, `event`, `far_head_ledger_position`, `far_head_owner_ledger`, `fermata_mark`, `fermata_owner`, `flag`, `flag_is_not_a_flag`, `glyph_band_distance`, `glyph_box`, `glyph_conf`, `glyph_ladder`, `glyph_owner`, `glyph_strokes`, `group_symbol`, `half_note_head_place`, `half_note_heads_along_stem`, `head_ink`, `head_ink_is_a_rest`, `head_line_cut`, `head_oval`, `head_place_second_look`, `head_stem`, `head_stem_reach`, `hollow_head_picture_finds`, `ink`, `input_domain`, `instrument`, `key_change`, `key_change_group`, `key_signature`, `keysig_clef_fit`, `keysig_marker`, `keysig_marker_is_not_a_marker`, `keysig_run_position`, `keysig_template_fit`, `ledger_ink_under`, `ledger_is_not_a_ledger`, `ledger_owner_density`, `ledger_rung_ink`, `letter_look_cover`, `margin_label`, `mark_group`, `mark_shape`, `marking`, `measure_partition`, `meter`, `meter_cut_sign`, `meter_glyph`, `meter_ocr`, `meter_template`, `meter_template_at_bar`, `movement_spans`, `narrow_box_shape`, `notehead_class`, `notehead_ink`, `notehead_is_a_whole_rest`, `notehead_is_an_eighth_rest`, `notehead_is_not_a_notehead`, `notehead_letter_ink`, `notehead_position`, `notehead_recentre`, `notehead_staff_position`, `notehead_staff_position_ink`, `notehead_stem_cross_ink`, `off_staff_by_own_ink`, `onset_column`, `ornament_mark`, `ornament_owner`, `ottava_owner`, `page_arc`, `page_arc_binding`, `page_mark`, `page_mark_owner`, `page_size`, `page_span`, `page_stroke`, `part_key`, `part_name`, `part_partition`, `pedal_owner`, `pitch`, `printed_bar_number`, `repeat_barline`, `repeat_dots`, `rest`, `rest_ink_contact`, `rest_is_not_a_rest`, `roster_entry`, `sign_before_note`, `sign_before_note_ink`, `sign_by_its_ink`, `sign_own_ink`, `slot_index`, `stacked_head_fit`, `staff_extent`, `staff_group`, `staff_lines`, `staff_ordinal`, `staff_skew`, `staff_spacing`, `stem`, `stem_direction`, `stem_end_head_ledger_ink`, `stem_head_contact`, `stem_slash`, `stem_tip_ink`, `stem_value`, `stroke`, `stroke_owner`, `system_arc`, `system_key`, `system_staff_count`, `tie_pair`, `tremolo_binding`, `tuplet_marker`, `tuplet_marker_is_not_a_marker`, `tuplet_ratio`, `unboxed_ink_is_a_rest`, `unboxed_rest_shape`, `unison_voices`, `unread_mark`, `voices`, `volta_bracket`, `volta_numeral`, `wedge_anchor`, `wedge_box`
+- **ONLY-BEHIND-AN-OFF-FLAG** (8): `dynamic_band_position`, `meter_glyph_position`, `meter_ocr_at_bar`, `page_beam`, `page_beam_tip`, `page_stem`, `second_hollow`, `wedge_band_position`
 - **FILED-BUT-NEVER-READ** (7): `barline_column_fit`, `beam_stem_join`, `beam_stem_levels`, `gap_bridging`, `page_beam_ink`, `system_membership`, `vertical_run`
 - **READ-ONLY-INSIDE-GATHER** (1): `dossier_fact`
 - **FILED-ONLY-OUTSIDE-THE-PIPELINE** (3): `clef_glyph`, `clef_position`, `human_box_verdict`
@@ -1875,9 +1874,9 @@ Which edition and movement this is; scanned or engraved.
 - `sign_before_note` read by EXPORT: `export.py:sign_before_note_guess_of`
 - `sign_before_note` belongs to: `--mark accidental`
 
-### `sign_before_note_ink` (Q.SIGN_BEFORE_NOTE_INK) -- ONLY-BEHIND-AN-OFF-FLAG
+### `sign_before_note_ink` (Q.SIGN_BEFORE_NOTE_INK) -- LIVE
 
-- `sign_before_note_ink` filed OFF by default: `sign_before_note_ink.py:gather_signs_before_notes` (after `if not enabled(): return` (True by default))
+- `sign_before_note_ink` filed by: GATHER `sign_before_note_ink.py:gather_signs_before_notes`
 - `sign_before_note_ink` declared in `wants` (not a read): `adjudicate_sign_before_note`
 - `sign_before_note_ink` read by ADJUDICATE: `adjudicators/sign_before_note_ink.py:adjudicate_sign_before_note`
 - `sign_before_note_ink` belongs to: `--mark accidental`
@@ -2227,12 +2226,11 @@ Which edition and movement this is; scanned or engraved.
 
 Every line is derived from the code. What the code cannot show (a rule that reads the wrong evidence, a value that is wrong) stays in `benchmarks/data-flow-audit-2026-11/FINDINGS.md`.
 
-### STARVED CONSUMER: a stage reads a fact nothing files under the default flags (4)
+### STARVED CONSUMER: a stage reads a fact nothing files under the default flags (3)
 
 - `dynamic_band_position` is read and every row that would file it is behind an off flag: positions.py:gather_band_positions (called only from positions.py:gather_family_positions where after `if not positions_enabled(): return` (True by default)) -- at `adjudicators/text.py:adjudicate_dynamic`
 - `meter_ocr_at_bar` is read and every row that would file it is behind an off flag: gather.py:gather_meter_ocr_at_bars (after `if not _meter_ocr_at_bar_enabled(): return` (True by default)) -- at `adjudicators/notehead_precision.py:_meter_read_at_this_cell`, `adjudicators/rhythm.py:_ocr_at_bar_candidates`, `gather.py:gather_meter_object`
 - `second_hollow` is read and every row that would file it is behind an off flag: gather.py:gather_second_hollow (called only from gather.py:gather where if detector is not None and _SH.enabled() is False by default) -- at `adjudicators/rhythm.py:_second_hollow_row`, `gather.py:_is_second_only_head`
-- `sign_before_note_ink` is read and every row that would file it is behind an off flag: sign_before_note_ink.py:gather_signs_before_notes (after `if not enabled(): return` (True by default)) -- at `adjudicators/sign_before_note_ink.py:adjudicate_sign_before_note`
 
 ### OLD READER BESIDE A NEW ONE: an old reader still runs and a later step still reads what it files (7)
 
