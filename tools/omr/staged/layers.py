@@ -114,7 +114,7 @@ def question_of(quantity: str) -> str:
 
 #: The kinds of mark, as the page names them, from the exporter's own families (`export.FAMILIES`, longest prefix wins) -- never a second
 #: class table. A detector class no family claims is named by what it is used for.
-KIND_WORDS = {"note": "note", "rest": "rest", "accidental": "sign (sharp, flat, natural)", "slur": "slur", "tie": "tie",
+KIND_WORDS = {"note": "note", "rest": "rest", "accidental": "sign (sharp, flat, natural)", "slur": "slur box", "tie": "tie box",
               "dynamic": "dynamic", "wedge": "hairpin", "articulation": "articulation", "dot": "dot", "fermata": "fermata",
               "ornament": "ornament", "direction": "word", "clef": "clef", "key": "key signature", "time": "meter", "tuplet": "tuplet"}
 #: detector classes no family claims: what the box is for (first prefix that matches, lower-cased)
@@ -283,7 +283,7 @@ def load_rows(path: Any) -> Dict[str, Any]:
         d = json.load(fh)
     r = d.get("record", d) if isinstance(d, dict) else d
     out = {k: r.get(k) or [] for k in ("observations", "abstentions", "verdicts")}
-    for k in ("consulted", "strokes", "provenance", "tree", "mode", "pages"):
+    for k in ("consulted", "strokes", "arc_runs", "provenance", "tree", "mode", "pages"):
         if d.get(k) is not None:
             out[k] = d[k]
     return out
@@ -318,6 +318,8 @@ def boxes_from_mini(path: Any) -> Dict[str, Dict[str, Any]]:
 
 _NOTE = re.compile(r'<note\b([^>]*)>(.*?)</note>', re.S)
 _ATTR = re.compile(r'(\w[\w:-]*)="([^"]*)"')
+_MEASURE = re.compile(r"<measure\b.*?</measure>", re.S)
+_RG = re.compile(r'rg="(?:glyph|cell)/(-?\d+)/')
 _GUESS = re.compile(r'reengrave:guessed (\{.*?\})\s*</other-(?:notation|direction)>', re.S)
 
 
@@ -327,12 +329,23 @@ def written_of(xml: str) -> Dict[str, Any]:
     from . import bar_truth as BT
     from xml.sax.saxutils import unescape
     notes: Dict[str, Dict[str, Any]] = {}
+    no_mark: collections.Counter = collections.Counter()     # written with no box or ink mark behind it: what the exporter itself supplies
+    page_at: Dict[int, Optional[int]] = {}                   # a note's offset in the file -> the page of its bar (from the bar's own stamps)
+    for mm in _MEASURE.finditer(xml):
+        stamps = _RG.findall(mm.group(0))
+        pg = int(stamps[0]) if stamps else None
+        for m in _NOTE.finditer(mm.group(0)):
+            page_at[mm.start() + m.start()] = pg
     for m in _NOTE.finditer(xml):
         attrs = dict(_ATTR.findall(m.group(1)))
         rg = attrs.get("rg")
-        if not rg:
-            continue
         body = m.group(2)
+        if not rg or not rg.startswith("glyph/"):
+            if attrs.get("print-object") != "no":
+                what = ("a whole-bar rest" if 'measure="yes"' in body else "a rest") if "<rest" in body else "a note"
+                no_mark[(what, "blue" if (attrs.get("color") or "").upper() == BLUE else "plain", "stamped with its bar" if rg else "no stamp",
+                         page_at.get(m.start()))] += 1
+            continue
         rules: List[List[str]] = []
         for g in _GUESS.finditer(body):
             try:
@@ -357,6 +370,7 @@ def written_of(xml: str) -> Dict[str, Any]:
     red = {"%d/%d/%d/%d" % k: list(b.get("red_marks") or []) for k, b in w.bars.items() if b.get("red_marks")}
     return dict(notes=notes, blue_by_stage_rule=[[s, r, n] for (s, r), n in sorted(blue.items(), key=lambda kv: (-kv[1], kv[0]))],
                 blue_elements=xml.count('color="%s"' % BLUE), red_words=red, bars=len(w.bars), pages=sorted(w.pages),
+                no_mark=[list(k) + [n] for k, n in sorted(no_mark.items(), key=lambda kv: str(kv[0]))],
                 red_word_count=sum(len(v) for v in red.values()))
 
 
@@ -379,6 +393,7 @@ INK_FOUND_KIND = (("wedge_box", "hairpin"), ("direction_word", "word"), ("accide
 NOTE_OWNER = {"sign (sharp, flat, natural)": "accidental_owner", "articulation": "articulation_owner", "fermata": "fermata_owner",
               "ornament": "ornament_owner", "dot": "dot_role", "hairpin": "wedge_anchor"}
 ARC_KINDS = ("tie", "slur")
+ARC_BOXES = ("tie box", "slur box")
 CURVE = "curve (tie or slur not read)"
 
 
@@ -461,9 +476,10 @@ def build(rows: Mapping[str, Any], boxes: Optional[Mapping[str, Mapping[str, Any
         s, q = o.get("subject") or "", o.get("quantity")
         if not keep(s):
             continue
-        gather[(o.get("reader"), q, "read")] += 1
+        pg = place_of(s)[0]
+        gather[(o.get("reader"), q, "read", pg)] += 1
         if q in INK_ROWS:
-            ink[q] += 1
+            ink[(q, pg)] += 1
             continue
         t = thing(s)
         if t is None or q in BOX_ROWS:
@@ -476,9 +492,9 @@ def build(rows: Mapping[str, Any], boxes: Optional[Mapping[str, Mapping[str, Any
         if not keep(s):
             continue
         if q == "glyph_box":
-            door[(a.get("reader"), a.get("reason"))] += 1
+            door[(a.get("reader"), a.get("reason"), place_of(s)[0])] += 1
             continue
-        gather[(a.get("reader"), q, a.get("reason"))] += 1
+        gather[(a.get("reader"), q, a.get("reason"), place_of(s)[0])] += 1
         t = things.get(s)
         if t is not None:
             key = "%s: %s" % (a.get("reader"), a.get("reason"))
@@ -499,7 +515,7 @@ def build(rows: Mapping[str, Any], boxes: Optional[Mapping[str, Mapping[str, Any
                 st["was"] = [stage_of(p.get("decider")), p.get("outcome"), _short(p.get("value"))]
         return st
 
-    runs_of: Dict[str, Sequence[Mapping[str, Any]]] = dict(arc_runs or {})
+    runs_of: Dict[str, Sequence[Mapping[str, Any]]] = dict(arc_runs or rows.get("arc_runs") or {})
     for v in sorted(verd, key=lambda r: r["id"]):
         s = v.get("subject") or ""
         if not keep(s):
@@ -526,7 +542,7 @@ def build(rows: Mapping[str, Any], boxes: Optional[Mapping[str, Mapping[str, Any
         kind = next((word for q, word in INK_FOUND_KIND if q in qs), None)
         if kind is None and not t["s"]:
             for q in set(qs) or {"(only a reader that could not say)"}:
-                ink["ink read by: " + q] += 1
+                ink[("ink read by: " + q, t["pl"][0])] += 1
             del things[s]
             continue
         t["kind"] = kind or INK_MARK
@@ -557,7 +573,7 @@ def build(rows: Mapping[str, Any], boxes: Optional[Mapping[str, Mapping[str, Any
     stroke_census: collections.Counter = collections.Counter()
     owned_by: Dict[str, int] = collections.Counter()
     for _cell, _k, state, fam, owners in strokes:
-        stroke_census[(state or "?", fam or "-")] += 1
+        stroke_census[(state or "?", fam or "-", place_of(_cell)[0])] += 1
         for osub in owners or ():
             owned_by[osub] += 1
 
@@ -591,10 +607,11 @@ def build(rows: Mapping[str, Any], boxes: Optional[Mapping[str, Mapping[str, Any
                     t["end"], t["why"] = E[4], "another box of the same kind on the same ink is given to a written note (%s)" % t["why"]
     acct = dict(format=FORMAT, source=dict(source or {}), pages=sorted(want) if want is not None else sorted({t["pl"][0] for t in things.values() if t["pl"][0] is not None}),
                 things=list(things.values()), places=list(places.values()),
-                gather=[[r, q, w, n] for (r, q, w), n in sorted(gather.items(), key=lambda kv: (str(kv[0]), kv[1]))],
-                door=[[r, w, n] for (r, w), n in sorted(door.items(), key=lambda kv: str(kv[0]))],
-                ink=dict(rows=dict(ink), strokes=[[st_, fam, n] for (st_, fam), n in sorted(stroke_census.items())], kept=bool(strokes)),
-                written=None if wr is None else {k: wr[k] for k in ("blue_by_stage_rule", "blue_elements", "red_words", "bars", "pages", "red_word_count")},
+                gather=[[r, q, w, pg, n] for (r, q, w, pg), n in sorted(gather.items(), key=lambda kv: (str(kv[0]), kv[1]))],
+                door=[[r, w, pg, n] for (r, w, pg), n in sorted(door.items(), key=lambda kv: str(kv[0]))],
+                ink=dict(rows=[[q, pg, n] for (q, pg), n in sorted(ink.items(), key=lambda kv: str(kv[0]))],
+                         strokes=[[st_, fam, pg, n] for (st_, fam, pg), n in sorted(stroke_census.items(), key=lambda kv: str(kv[0]))], kept=bool(strokes)),
+                written=None if wr is None else {k: wr[k] for k in ("blue_by_stage_rule", "blue_elements", "red_words", "bars", "pages", "red_word_count", "no_mark")},
                 kept=dict(fates=fates is not None, report=report is not None, written_file=wr is not None, consulted_whole=consulted_whole,
                           strokes=bool(strokes), arc_runs=bool(runs_of)))
     if report is not None:
@@ -654,12 +671,12 @@ def _end_of(t: Dict[str, Any], s: str, wr: Optional[Mapping[str, Any]], fates: O
         if _route(fate):
             return E[4], fate
         return unsaid(fate if said else "kept, not written: the saved read does not say why")
-    if kind in ARC_KINDS or kind == CURVE:
-        if "arc" in t:      # a curve the page pass read
-            st = t["s"][0]
-            if st["o"] == "decided":
-                return on_note(t["arc"]["ends"], "bound as a %s" % kind)
-            return unsaid("the curve's ends are left open: %s" % st["why"])
+    if "arc" in t:      # a curve the page pass read from its ink: the tie or slur itself
+        st = t["s"][0]
+        if st["o"] == "decided":
+            return on_note(t["arc"]["ends"], "bound as a %s" % kind)
+        return unsaid("the curve's ends are left open: %s" % st["why"])
+    if kind in ARC_BOXES:   # the detector's box round a curve: it witnesses the page pass's curve, it is not the tie or slur
         if refusal is not None:
             return (E[4], refusal["why"]) if _route(refusal["why"]) else unsaid("refused: %s" % refusal["why"])
         if t.get("witness_of"):
@@ -668,8 +685,8 @@ def _end_of(t: Dict[str, Any], s: str, wr: Optional[Mapping[str, Any]], fates: O
         if tp is not None and tp["o"] == "decided":
             return on_note(_value_notes(tp["v"]), "tie_pair decided (%s)" % tp["why"])
         if tp is not None:
-            return unsaid("a %s box no curve of the page pass stands on; tie_pair %s: %s" % (kind, "left open" if tp["o"] == "abstained" else "narrowed", tp["why"]))
-        return unsaid("a tie or slur box no curve of the page pass stands on")
+            return unsaid("a %s no curve of the page pass stands on; tie_pair %s: %s" % (kind, "left open" if tp["o"] == "abstained" else "narrowed", tp["why"]))
+        return unsaid("a %s no curve of the page pass stands on" % kind)
     if refusal is not None:
         return (E[4], refusal["why"]) if _route(refusal["why"]) else unsaid("refused: %s" % refusal["why"])
     oq = NOTE_OWNER.get(kind)
@@ -725,7 +742,7 @@ def save(account: Mapping[str, Any], path: Any) -> int:
     """Write the account (gzip JSON, keys sorted so two equal reads give equal bytes); returns its size on disk."""
     p = pathlib.Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    with gzip.GzipFile(str(p), "wb", mtime=0) as fh:
+    with open(p, "wb") as raw, gzip.GzipFile(filename="", fileobj=raw, mode="wb", mtime=0) as fh:      # no name, no time: equal reads, equal bytes
         fh.write(json.dumps(account, default=str, sort_keys=True, separators=(",", ":")).encode())
     return p.stat().st_size
 
@@ -775,6 +792,8 @@ def counts(accounts: Sequence[Mapping[str, Any]], pages: Optional[Iterable[int]]
     strokes: collections.Counter = collections.Counter()
     red_words: collections.Counter = collections.Counter()
     ink_rows: collections.Counter = collections.Counter()
+    no_mark: collections.Counter = collections.Counter()
+    stroke_report: collections.Counter = collections.Counter()
     n_steps = 0
     for a in accounts:
         for t in a["things"]:
@@ -829,16 +848,28 @@ def counts(accounts: Sequence[Mapping[str, Any]], pages: Optional[Iterable[int]]
                     reasons[(st["st"], st["q"], ev, st["why"])] += 1
             if p["s"]:
                 final[(k, question_of(p["q"]), p["s"][-1]["o"], p["s"][-1]["st"])] += 1
-        for r, q, w, n in a.get("gather") or ():
-            readers[(r, q, w)] += n
-        for r, w, n in a.get("door") or ():
-            door[(r, w)] += n
+        ok = lambda pg: want is None or pg in want
+        for r, q, w, pg, n in a.get("gather") or ():
+            if ok(pg):
+                readers[(r, q, w)] += n
+        for r, w, pg, n in a.get("door") or ():
+            if ok(pg):
+                door[(r, w)] += n
         for s_, r_, n in ((a.get("written") or {}).get("blue_by_stage_rule") or ()):
             blue[(s_, r_)] += n
-        for st_, fam, n in ((a.get("ink") or {}).get("strokes") or ()):
-            strokes[(st_, fam)] += n
-        for q, n in ((a.get("ink") or {}).get("rows") or {}).items():
-            ink_rows[q] += n
+        for st_, fam, pg, n in ((a.get("ink") or {}).get("strokes") or ()):
+            if ok(pg):
+                strokes[(st_, fam)] += n
+        for q, pg, n in ((a.get("ink") or {}).get("rows") or ()):
+            if ok(pg):
+                ink_rows[q] += n
+        for what, colour, stamp, pg, n in ((a.get("written") or {}).get("no_mark") or ()):
+            if ok(pg):
+                no_mark[(what, colour, stamp if pg is not None else "its page cannot be told")] += n
+        so = ((a.get("report") or {}).get("balances") or {}).get("stroke_ownership") or {}
+        for k, v in so.items():
+            if isinstance(v, int) and k != "cells":
+                stroke_report[k] += v
         for words in ((a.get("written") or {}).get("red_words") or {}).values():
             for w_ in words:
                 red_words[re.sub(r"[\d.]+( / [\d.]+)?", "N", w_)] += 1
@@ -855,7 +886,8 @@ def counts(accounts: Sequence[Mapping[str, Any]], pages: Optional[Iterable[int]]
                 confidence={k: [round(sorted(v)[len(v) // 2], 3), round(min(v), 3)] for k, v in conf.items() if v},
                 gathered=tab(gathered), readers=tab(readers), door=tab(door), events=tab(events), rules=tab(rules), reasons=tab(reasons),
                 asked=tab(asked), final=tab(final), ends=tab(ends), end_why=tab(end_why), blue=tab(blue), strokes=tab(strokes),
-                ink_rows=dict(ink_rows), red_words=tab(red_words), steps=n_steps,
+                ink_rows=dict(ink_rows), red_words=tab(red_words), steps=n_steps, no_mark=tab(no_mark),
+                stroke_ownership=dict(stroke_report), pages_filtered=want is not None,
                 unnamed_questions=dict(unnamed), unattributed_deciders=dict(unattributed),
                 checks=[dict(says=s, got=g, want=w, ok=g == w) for s, g, w in checks])
 
@@ -884,40 +916,55 @@ def _overlap(a: Optional[Sequence[float]], b: Optional[Sequence[float]]) -> bool
     return bool(boxes_overlap(a, b)[0])
 
 
+def _iou(a: Sequence[float], b: Sequence[float]) -> float:
+    iw, ih = min(a[2], b[2]) - max(a[0], b[0]), min(a[3], b[3]) - max(a[1], b[1])
+    if iw <= 0 or ih <= 0:
+        return 0.0
+    inter = iw * ih
+    return inter / max(1e-9, (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter)
+
+
 def pair_by_place(a: Mapping[str, Any], b: Mapping[str, Any]) -> Tuple[List[Tuple[dict, dict]], List[dict], List[dict]]:
-    """Pair the marks of two reads BY PLACE: same page, same kind, boxes overlapping (best overlap first; each mark pairs once). A mark with no
-    box pairs only by its exact subject. Returns (pairs, only in a, only in b)."""
-    grid: Dict[Tuple[Any, str, int, int], List[dict]] = collections.defaultdict(list)
+    """Pair the marks of two reads BY PLACE: same page, same kind, boxes on the same ink (`judged.boxes_overlap`), the closest pair first over
+    the whole page and each mark paired once -- so two boxes round one mark never pair crosswise. A mark with no box pairs only by its exact
+    subject. Returns (pairs, only in a, only in b)."""
+    grid: Dict[Tuple[Any, str, int, int], List[int]] = collections.defaultdict(list)
     G = 256.0
-    for t in b["things"]:
+    B = b["things"]
+    for j, t in enumerate(B):
         if t["box"]:
-            grid[(t["pl"][0], t["kind"], int((t["box"][0] + t["box"][2]) / 2 // G), int((t["box"][1] + t["box"][3]) / 2 // G))].append(t)
-    by_key = {t["k"]: t for t in b["things"]}
-    used: set = set()
+            grid[(t["pl"][0], t["kind"], int((t["box"][0] + t["box"][2]) / 2 // G), int((t["box"][1] + t["box"][3]) / 2 // G))].append(j)
+    cands: List[Tuple[float, int, int]] = []
+    for i, t in enumerate(a["things"]):
+        if not t["box"]:
+            continue
+        gx, gy = int((t["box"][0] + t["box"][2]) / 2 // G), int((t["box"][1] + t["box"][3]) / 2 // G)
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                for j in grid.get((t["pl"][0], t["kind"], gx + dx, gy + dy), ()):
+                    if _overlap(t["box"], B[j]["box"]):
+                        cands.append((_iou(t["box"], B[j]["box"]) + (0.5 if B[j]["k"] == t["k"] else 0.0), i, j))
+    used_a: Dict[int, int] = {}
+    used_b: set = set()
+    for _score, i, j in sorted(cands, key=lambda c: (-c[0], c[1], c[2])):
+        if i not in used_a and j not in used_b:
+            used_a[i] = j
+            used_b.add(j)
+    by_key = {t["k"]: j for j, t in enumerate(B) if not t["box"]}
     pairs, only_a = [], []
-    for t in a["things"]:
-        hit = None
-        if t["box"]:
-            gx, gy = int((t["box"][0] + t["box"][2]) / 2 // G), int((t["box"][1] + t["box"][3]) / 2 // G)
-            best = 0.0
-            for dx in (-1, 0, 1):
-                for dy in (-1, 0, 1):
-                    for u in grid.get((t["pl"][0], t["kind"], gx + dx, gy + dy), ()):
-                        if id(u) in used or not _overlap(t["box"], u["box"]):
-                            continue
-                        ix = max(0.0, min(t["box"][2], u["box"][2]) - max(t["box"][0], u["box"][0])) * max(0.0, min(t["box"][3], u["box"][3]) - max(t["box"][1], u["box"][1]))
-                        if ix >= best:
-                            best, hit = ix, u
-        else:
-            u = by_key.get(t["k"])
-            if u is not None and not u["box"] and id(u) not in used and u["kind"] == t["kind"]:
-                hit = u
-        if hit is None:
+    for i, t in enumerate(a["things"]):
+        j = used_a.get(i)
+        if j is None and not t["box"]:
+            j = by_key.get(t["k"])
+            if j is not None and (j in used_b or B[j]["kind"] != t["kind"]):
+                j = None
+            if j is not None:
+                used_b.add(j)
+        if j is None:
             only_a.append(t)
         else:
-            used.add(id(hit))
-            pairs.append((t, hit))
-    only_b = [t for t in b["things"] if id(t) not in used]
+            pairs.append((t, B[j]))
+    only_b = [t for j, t in enumerate(B) if j not in used_b]
     return pairs, only_a, only_b
 
 
@@ -932,6 +979,7 @@ def compare(a: Mapping[str, Any], b: Mapping[str, Any], pages: Optional[Iterable
     answers that differ (by layer, kind, question: 'was -> is'), and the ends that differ. Matched by place, never by box id."""
     want = _pages(a, pages)
     pairs, only_a, only_b = pair_by_place(a, b)
+    both_written = bool((a.get("kept") or {}).get("written_file")) and bool((b.get("kept") or {}).get("written_file"))     # ends are compared only where both reads kept the traced file
     moved: collections.Counter = collections.Counter()
     ends: collections.Counter = collections.Counter()
     rows: List[Dict[str, Any]] = []
@@ -952,7 +1000,7 @@ def compare(a: Mapping[str, Any], b: Mapping[str, Any], pages: Optional[Iterable
                     moved[(layer, t["kind"], question_of(q), "%s -> %s" % ((x or {}).get("o", "not asked"), (y or {}).get("o", "not asked")))] += 1
                     rows.append(dict(layer=layer, kind=t["kind"], quantity=q, place=t["pl"], box=t["box"], was=_answer(x), now=_answer(y),
                                      was_why=(x or {}).get("why"), now_why=(y or {}).get("why")))
-        if t["end"] != u["end"]:
+        if both_written and t["end"] != u["end"]:
             changed = True
             ends[(t["kind"], t["end"], u["end"])] += 1
             rows.append(dict(layer="EXPORT", kind=t["kind"], quantity="end", place=t["pl"], box=t["box"], was=t["end"], now=u["end"],
@@ -963,14 +1011,14 @@ def compare(a: Mapping[str, Any], b: Mapping[str, Any], pages: Optional[Iterable
 
     def tab(c: collections.Counter) -> List[list]:
         return [(list(k) if isinstance(k, tuple) else [k]) + [n] for k, n in sorted(c.items(), key=lambda kv: (-kv[1], str(kv[0])))]
-    return dict(paired=len(pairs), unchanged=same, only_in_first=dict(collections.Counter(t["kind"] for t in oa).most_common()),
+    return dict(paired=len(pairs), unchanged=same, ends_compared=both_written, only_in_first=dict(collections.Counter(t["kind"] for t in oa).most_common()),
                 only_in_second=dict(collections.Counter(t["kind"] for t in ob).most_common()), moved=tab(moved), ends=tab(ends), rows=rows)
 
 
 # ───────────────────────────── 7. with his truth: the project's scorer and ledger, no second copy ─────────────────────────────
 
 #: the loss ledger's stage words -> the layer the page shows
-LEDGER_LAYER = {"GATHER": "BOXES", "ADJUDICATE": "ADJUDICATE", "EVALUATE": "EVALUATE", "INFER": "INFER", "EXPORT": "EXPORT"}
+LEDGER_LAYER = {"GATHER": "GATHER", "ADJUDICATE": "ADJUDICATE", "EVALUATE": "EVALUATE", "INFER": "INFER", "EXPORT": "EXPORT"}
 
 
 def truth_table(ledger: Mapping[str, Any]) -> Dict[str, Any]:
@@ -991,7 +1039,9 @@ def truth_table(ledger: Mapping[str, Any]) -> Dict[str, Any]:
         if r.get("stage") == LL.HANGS:
             row["hangs"] += 1
         elif st in LEDGER_LAYER:
-            lay = "GATHER" if st == "GATHER" and r.get("stage") not in (LL.NEVER,) else LEDGER_LAYER[st]
+            lay = LEDGER_LAYER[st]
+            if st == "GATHER":      # never boxed / boxed as another kind is the box-drawer's miss only where the detector draws that kind;
+                lay = "BOXES" if r.get("stage") in (LL.NEVER, LL.OTHER_KIND) and "detector" in str(r.get("reader") or "detector") else "GATHER"
             row["lost"][lay] = row["lost"].get(lay, 0) + 1
         else:
             row["cannot_tell"] += 1
@@ -1183,7 +1233,11 @@ def render(c: Mapping[str, Any], title: str = "") -> str:
             top[(r, q, w)] += n
     for (r, q, w), n in top.most_common(8):
         L.append("    could not say: %-28s %-26s %-32s %5d" % (r, q, w, n))
-    if c["strokes"]:
+    so = c.get("stroke_ownership") or {}
+    if so.get("strokes") and not c.get("pages_filtered"):      # the exporter's own census of the ink strokes (whole read only)
+        L.append("  ink strokes (the exporter's census): %d -- %s" % (so["strokes"], ", ".join(
+            "%s %d (%s)" % (k.replace("_", " "), v, _pct(v, so["strokes"])) for k, v in sorted(so.items(), key=lambda kv: -kv[1]) if k != "strokes")))
+    elif c["strokes"]:
         tot = sum(r[-1] for r in c["strokes"])
         st = collections.Counter()
         for s_, fam, n in c["strokes"]:
@@ -1221,6 +1275,8 @@ def render(c: Mapping[str, Any], title: str = "") -> str:
     if c["blue"]:
         L.append("  blue marks in the file by the layer that guessed: %s" % ", ".join(
             "%s %d" % (k, n) for k, n in collections.Counter({s: sum(r[-1] for r in c["blue"] if r[0] == s) for s in {r[0] for r in c["blue"]}}).most_common()))
+    if c.get("no_mark"):
+        L.append("  written with no box or ink mark behind it (the exporter's own): %s" % "; ".join("%s, %s, %s: %d" % tuple(r) for r in c["no_mark"]))
     if c["red_words"]:
         L.append("  red words in the file: %d (%s)" % (sum(r[-1] for r in c["red_words"]), "; ".join("%s %d" % (r[0], r[1]) for r in c["red_words"][:8])))
     L.append("")
