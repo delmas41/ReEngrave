@@ -4353,3 +4353,35 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   own letter's bar was not dry-run beyond the 7 cases.
 - ROUND 3 dispatched: the letter rule on the Novello page; the placement loss both ways; the letters filed in the
   neighbouring bar's cell.
+
+## Probe CG, round 2 (2026-12-24 19:00-19:19; the same Opus agent, read-only, eighteen minutes; STAGED; sent back on Sean's "Don't give up on any of the current lanes too quickly"; NOT looked at by the manager; files `probe-CG/r2/`: `slits.py`, `sort2.py`, `dry.py`, `dry2.py`, `placecheck.py`, `feat.json`, `slits.json`, `dry.json`, `dry2.json`, `crops/ts.png`, `t1.png`, `join.png`, `nov.png`): STILL NOT A LANE. THE SORT IS MUCH BETTER (wrong on 3% of decided Litolff hollow pairs, from about 12%), BUT NEITHER THE JOIN NOR THE SPLIT HOLDS, AND BOTH FAIL ON THE SAME TWO MEASUREMENTS THE ONE-HEAD-OR-SEVERAL READER (2.631) STOPPED AT
+- THE TWO WALLS, both Litolff, mainly over ledger lines: (1) A TOUCHING HOLLOW THIRD LOOKS LIKE ONE HEAD -- the heads touch
+  and the ink between the two slits is about as thin as a staff line, so the mend "a line cuts one slit" also merges a
+  third; five other measures tried and none tells them apart (the gap, combined height, width at the cut, slit area,
+  whether the pieces line up along one slant). (2) COUNTING LEDGER LINES PLACES A FAR HEAD BADLY -- Litolff ledger lines are
+  only about 1.1 head wide and one can be hidden under a chord's other head.
+- PROCESS LESSON (the probe's): the labels had to be cleaned first -- a pair called "two" because another box nearby wrote
+  a different pitch was a twin box on one head of a chord; such pairs are now "unsure" and left out.
+- THE SORT: hollow heads by their slits (each box takes the slit it holds most of; two slit pieces mended into one only
+  where the ink between is no thicker than 1.5 lines, they are offset across by no more than 0.7 of a staff space, and
+  the mended slit stays within 1.25 spaces tall). Litolff hollow against his page: one head (275) -- says one 221, two 7,
+  abstains 47; two heads (96) -- says one 1, two 58, abstains 37; unison (5) -- 1, 1, 3. Black heads by the body with lines
+  and stems taken out: no two-head pair called one on Litolff; 16 one-head pairs called two (partly label noise); Brahms 6
+  called one, 85 two, none wrong. Novello, the probe's look at all 51 pairs: none judged wrong; 15 of 24 hollow abstain.
+- THE JOIN (pairs 2.290 left apart): acts on 4 Litolff pairs -- three right (p2 keeps D3 and drops an extra Eb3; p5 keeps A3
+  and drops a wrong F3; Horn 234 keeps F5 and drops a wrong E5) and ONE WRONG (p8 drops a right D5: a stacked third the
+  sort calls one slit). Reads 0 of the 3 named extras (Oboe 298 two slits; Violin 220 one box holds no slit; Flute 241 one
+  black body but the ledger count abstains). Brahms: nothing acts.
+- THE SPLIT (pairs 2.290 joined that wrote one note): reads 1 of the 6 (Horn 234, in the staff: F5 and D5 both right). The
+  other five are on ledger lines: Flute 288 and Viola 293 the sort says one slit; Flutes 45, 54 and Flute 250 it splits
+  into two heads and the ledger count places them wrong. On pairs right today: 1 right note moved, 2 invented, 5 doubled
+  (Litolff), 1 doubled (Brahms).
+- THE PLACE READER ALONE, on single heads with one right written note: inside the staff (lines measured at the head's x)
+  165 of 176 right; beyond the staff (ledger lines counted) 62 of 104 exact, about 8 off by one or two, about 34 disagree
+  on which staff the head is counted from.
+- NOT RUN: the 2.637 accessor idea (the lane's facts files are gone; needs a re-adjudicated record from its arm).
+- NOT VERIFIED: labels from scorer verdicts matched by cell and a place window; Brahms hollow counts tiny; Novello the
+  probe's look only; the mend limits chosen on Litolff.
+- ROUND 3 dispatched, narrower: NO READING, ONLY A BLUE MARK -- where the sort says "two heads" on a group that wrote one
+  note, or "one head" on two boxes that wrote two notes, the written notes turn blue with the other reading as candidate;
+  counted both ways. If that does not hold either, the trace closes with the one-head-or-several reader on the ledger.
