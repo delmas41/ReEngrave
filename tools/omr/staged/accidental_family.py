@@ -430,6 +430,90 @@ def read_type(strokes: Sequence[Any], members: Sequence[int], sp: float, refused
             "margin": round(-min(abs(hi - NATURAL_STAGGER_MIN_SP), abs(hi - SHARP_STAGGER_MAX_SP)), 3)}
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.652 -- THE LOWER FLAT OF TWO STACKED SIGNS IS READ FROM ITS OWN UPRIGHT (flag `OMR_STACKED_FLAT_READ_FROM_ITS_OWN_UPRIGHT`, built OFF)
+# ─────────────────────────────────────────────────────────────────────────────
+#: CAUSE (Probe CK, benchmarks/loss-ledger-2601-2026-12/FINDINGS.md; Sean 2026-12-24 shown the eight blue flats and this rule: "Add once it has
+#: landed"): in a chord with a sign on each of two notes printed one above the other, the LOWER flat's box holds the foot of the upper sign's upright
+#: (a share of 0.13-0.43 of that stroke, above `GROW_SHARE_MIN`), so `ink_members_and_extent` takes it into the lower flat's mark; `read_type` then
+#: sees two uprights, the right one standing wholly higher, says `right_stem_much_higher`, and the right flat is written blue.
+#: THE RULE (ours, in a musician's words): where two signs stand one above the other, each sign is read from its own upright and bowl; an upright
+#: that reaches up into the sign above -- it stands higher than this flat's upright and its foot stops above the middle of this flat's own bowl --
+#: belongs to that sign, and is set aside with every stroke above the bowl. NEVER a natural or a sharp (their second upright reaches the foot of the
+#: sign: level with it, or hanging below); never a sign whose own upright and bowl do not read as a flat at a flat's size (`read_type`'s one-stem
+#: branch, its 2.247 size floor); it only CONFIRMS a box the detector labelled a flat -- what is left must read "flat", else the sign stays unclear.
+#: SIZES: none of its own. "Stands higher" and "stops above the middle of the bowl" are read on the sign's OWN ink (its upright's top, its bowl's
+#: top and foot); the flat's size floor is `read_type`'s (the font's, `FLAT_STEM_MIN_SP` / `FLAT_BOWL_MIN_SP`) and the bowl's place is 2.201's
+#: `FLAT_BOWL_MIN_FRACTION` -- fixed, not tuned here.
+STACKED_FLAT_ENV = "OMR_STACKED_FLAT_READ_FROM_ITS_OWN_UPRIGHT"
+STACKED_FLAT_WHY = "flat_read_from_its_own_upright"
+
+
+def stacked_flat_enabled() -> bool:
+    """`OMR_STACKED_FLAT_READ_FROM_ITS_OWN_UPRIGHT` (ROADMAP 2.652), built OFF: only 1/true/yes/on enables."""
+    return os.environ.get(STACKED_FLAT_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+#: the rule's guards, by name; `read_from_its_own_upright(..., without=...)` drops one for the controls that show each guard can fail (tests only)
+#: (no own bowl is not a guard of its own: without a bowl what is left never reads a flat, so `reads_flat` refuses it)
+STACKED_FLAT_GUARDS = ("reaches_up", "foot_above_bowl", "reads_flat")
+
+
+def read_from_its_own_upright(strokes: Sequence[Any], members: Sequence[int], sp: float, refused_vertical: Sequence[int] = (),
+                              without: Sequence[str] = ()) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.652: the lower flat of two stacked signs, read from its own upright and bowl (rule above). `strokes`/`members` as `read_type` takes
+    them (a 2.242 whole stroke already expanded into its parts). Returns `{"members": [...], "reading": read_type dict, "set_aside": [...],
+    "margin_sp": ...}` where the rule reads a flat, else None (the caller keeps today's reading). Pure. Called only on a box the detector labelled a
+    flat whose reading is `right_stem_much_higher`."""
+    st = {i: strokes[i] for i in members}
+    stems = sorted([i for i, s in st.items() if s.kind == "vertical" and STEM_MIN_SP <= s.length_sp <= STEM_MAX_SP],
+                   key=lambda i: _sbox(st[i])[0] + _sbox(st[i])[2])
+    if len(stems) != 2:
+        return None
+    left, right = stems
+    lx0, ly0, lx1, ly1 = _sbox(st[left])
+    rx0, ry0, rx1, ry1 = _sbox(st[right])
+    lcx = (lx0 + lx1) / 2.0
+    h = max(1e-9, ly1 - ly0)
+    # this flat's own bowl: the ink to the right of its upright, in its lower part (2.201's flat test, unchanged)
+    bowl = [i for i, s in st.items() if i not in (left, right) and s.kind != "vertical" and (_sbox(s)[0] + _sbox(s)[2]) / 2.0 > lcx
+            and ((_sbox(s)[1] + _sbox(s)[3]) / 2.0 - ly0) / h >= FLAT_BOWL_MIN_FRACTION]
+    if not bowl:
+        return None                                    # its own bowl was not found: not this rule's to read
+    b_mid = (min(_sbox(st[i])[1] for i in bowl) + max(_sbox(st[i])[3] for i in bowl)) / 2.0
+    # the right upright reaches UP into the sign above: it starts higher than this flat's upright and its foot stops above the middle of the bowl
+    # (a natural's or a sharp's second upright reaches the sign's foot: level with it or hanging below -- never this)
+    if not (ry0 < ly0 or "reaches_up" in without) or not (ry1 < b_mid or "foot_above_bowl" in without):
+        return None
+    keep = sorted([left] + bowl)
+    t = read_type(strokes, keep, sp, refused_vertical)
+    if t.get("type") != "flat" and "reads_flat" not in without:
+        return None                                    # what is left must read a flat at a flat's size, or the sign stays unclear
+    return {"members": keep, "reading": t, "set_aside": sorted(i for i in members if i not in keep), "margin_sp": round((b_mid - ry1) / sp, 2)}
+
+
+def _ext_of_kept(ext: Dict[str, Any], box: Sequence[float], strokes: Sequence[Any], all_st: Sequence[Any], keep: Sequence[int],
+                 sp: float) -> Dict[str, Any]:
+    """2.652: `ink_members_and_extent`'s dict for the strokes KEPT (indices into `all_st`, the `_expanded` list): the members as ordinals of
+    `strokes` (a part answers for its whole stroke) and the box as the kept INK's union -- so the sign's place is measured on its own ink."""
+    n = len(strokes)
+    owner: Dict[int, int] = {}
+    k = n
+    for i in ext["members"]:                                            # `_expanded`'s order: each member's parts appended in turn
+        parts = getattr(strokes[i], "parts", None) or []
+        for _p in parts:
+            owner[k] = i
+            k += 1
+    mem = sorted({owner.get(j, j) for j in keep})
+    u = _union([_sbox(all_st[j]) for j in keep])
+    x0, y0, x1, y1 = [float(v) for v in box]
+    grown_by = [i for i in ext.get("grown_by", []) if i in mem]
+    return {**ext, "members": mem, "box": [round(v, 1) for v in u], "grown": bool(grown_by), "grown_by": grown_by,
+            "grown_sp": {"up": round(max(0.0, y0 - u[1]) / sp, 2), "down": round(max(0.0, u[3] - y1) / sp, 2)},
+            "box_offset_sp": {"top": round((u[1] - y0) / sp, 2), "bottom": round((u[3] - y1) / sp, 2),
+                              "left": round((u[0] - x0) / sp, 2), "right": round((u[2] - x1) / sp, 2)}}
+
+
 def family_row(detector_class: str, box: Sequence[float], strokes: Sequence[Any], shares: Sequence[Tuple[int, float]], sp: float,
                blocked: Sequence[int] = (), rivals: Sequence[str] = ()) -> Dict[str, Any]:
     """The whole family measurement of ONE accidental-family box: extent + type + the detector's label KEPT as a recorded fact (never the filter) and
@@ -440,6 +524,13 @@ def family_row(detector_class: str, box: Sequence[float], strokes: Sequence[Any]
         ext = ink_members_and_extent(box, strokes, shares, sp, blocked)
         all_st, mem = _expanded(strokes, ext["members"])                            # a 2.242 whole stroke read by its parts
         t = read_type(all_st, mem, sp, ext["refused_vertical"])
+        if (t.get("why") == "right_stem_much_higher" and type_of_class(detector_class) == "flat" and stacked_flat_enabled()):
+            # ROADMAP 2.652: the lower flat of two stacked signs is read from its own upright; the upright of the sign above is set aside
+            own = read_from_its_own_upright(all_st, mem, sp, ext["refused_vertical"])
+            if own is not None:
+                ext = _ext_of_kept(ext, box, strokes, all_st, own["members"], sp)
+                t = {**own["reading"], "why": STACKED_FLAT_WHY, "set_aside_upright_margin_sp": own["margin_sp"],
+                     "set_aside": len(own["set_aside"])}
         t["box_offset_sp"] = ext.get("box_offset_sp")
     else:
         ext = members_and_extent(box, strokes, shares, sp, blocked)
