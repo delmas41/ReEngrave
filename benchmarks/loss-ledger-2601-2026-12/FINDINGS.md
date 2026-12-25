@@ -6331,3 +6331,59 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   switches ON since the 20261223-night re-gather, none measured on a whole movement.
 - NOT VERIFIED: no fresh gather ran with the account wired; the scan-gate removal and the two GATHER-side helper merges have
   no page proof; the proof read at landing covers Brahms only (the lanes' own five-read proofs are on their branches).
+
+## Probe CZ (2.657): the 760 marks left out with nothing at their place, sorted by ink -- 345 are not marks of their own, 65 are in the file another way, 181 are truly missing, 169 cannot be told; not a lane as a whole, one candidate (a traced tie or slur the file cannot hang on two notes, 58) (2026-12-25 09:51; Opus, read-only, main 6e9b87767; STAGED; no file changed, no gather, no lock; the five accounts the reads wrote, `l2656r2/final*`)
+- CAUSE -- why 2.640's red word never reached them, read from the code: `seen_not_written._unwritten_marks` lists six
+  kinds only (`KINDS_IN`: fermata, articulation, ornament, hairpin, rest, a head claimed by another mark). Of the 760 boxes:
+  355 ties and slurs (213 tie boxes, 51 slur boxes, 91 traced curves) have NO family there -- the traced ones are refused in
+  `export._draw_seen_not_joined` (both ends at one note of ours, two voices, no note on the curve's staff) or `_pair_arcs`
+  (`page_arc_abstained:system_edge`), which file a reason and write no word; 273 signs and dots were left out ON PURPOSE
+  (2.640's own dry run put 67 of 97 sign words on bars he has right); 65 heads refused `not_a_notehead:*` are not listed (only
+  `claimed_by:` heads are); 48 rests and 17 articulations ARE listed and are held back by the never `reader_named_other_ink`,
+  which fires on any `not_a_rest:` / `not_an_articulation:` reason -- right for the articulations (ledger lines), too wide
+  for `rest_clipped_by_crop`, where the reader never named other ink, it only said the box is cut by the crop edge.
+  PROCESS LESSON: a never written as a reason PREFIX decides "other ink" for reasons that mean something else; a never
+  names what the reader decided, not how its reason word starts.
+- THE SORT (boxes; 30 of the 760 are second boxes of one printed mark; who owns the ink is from the pipeline's own
+  `claim_readout` ownership maps of the same saved gathers, an earlier main; "which written mark" is a BOX test and said so):
+  A in the file by another route 65 (Breitkopf 28, Litolff 36, Novello 1); B truly missing 181 = 174 printed marks (54, 105,
+  22); C not a mark of its own 345 (119, 204, 22: 113 tie boxes on staff lines, beams or barlines; 44 sign boxes on stem
+  tips; dots inside dynamics, words or signs; rests on stems or flags); D cannot tell 169 (43, 73, 53: 109 have no ownership
+  map -- page 0 and Novello p8 -- and 32 curve boxes hold curve ink with no traced curve near). The manager re-added the
+  probe's table to 760 and looked at the curve sheet: 10 of 10 are printed ties or slurs.
+- B BY FIRST CAUSE (174 printed): (1) a curve traced from its ink that the file cannot hang on two of our notes 58 -- both
+  ends at one note of ours 24, runs to the system edge with no partner across the break 20, two voices of ours 6, an end note
+  not in the file 6, no note of ours on its staff 2; (2) a dot whose role the reader cannot tell 47 -- only 4 of 12 looked at
+  are real dots, the rest specks; (3) a sign whose owner note was never found 43; (4) a rest refused because its box is cut by
+  the crop edge 14; (5) a head refused as too narrow or stem-end ink disagreeing 12, mixed by the look.
+- THE 405 DYNAMIC LETTERS (`adjudicate_dynamic` keeps counts per cell, so the branch per letter comes from earlier verdict
+  dumps, `l2644/out3`): A 306 (110 second boxes of a written letter, mostly a neighbouring staff's copy -- box; 196 whose ink a
+  read word owns -- ink; by the look most of those are letters of ordinary words, cresc., piu, sempre, dim.); B 57 (ink; 7 of
+  12 looked at are real dynamics, several the p of an `fp` whose f is written; 5 letters of a word nobody read); D 42 (no
+  ownership map). Word read that the file does not hold in that bar: Novello 10, all the empty-bar defect below; Brahms 3
+  (`fp` read, `f` written), f013 2 (`fp` / `p`), f0259 4 (`p` / `pp`) -- not traced.
+- AGAINST HIS BARS (a bar matched by the mark's box centre -- a BOX test; "his bar holds a mark of that kind", not "the file
+  lacks it there": the lane's files carry no glyph places): group B, holds one / holds none -- Brahms pp 1,4 (his truth):
+  curve 4/3, dot 9/5, rest 8/3, note 3/1, dynamic letters 28/3; Litolff (CARRIED, not approved): curve 13/7, dot 0/26, rest
+  1/1, note 7/0, dynamic letters 6/19. Signs: his truth cannot say. On Litolff a red word for dots or letters would mostly
+  land on nothing.
+- PROOF OF REACH for the one candidate: (1) curves traced by the page pass on truth pages: Brahms 24 silent against 255
+  written (16 dashed blue, 35 in red bars), Litolff 39 silent against 511 written; of the silent B ones, his bar holds a curve
+  4 against 3 (Brahms), 13 against 7 (Litolff). (2) RULE: a tie or slur we traced from its ink and could not hang on two of
+  our notes gets the red words "tie or slur unread" at its first end; NEVER where the file already joins those two notes,
+  never on ink a read word holds, never a second word for one curve, never in a bar already red. (3) DRY RUN NOT DONE: needs
+  the saved gathers re-adjudicated with `_unwritten_marks` patched at run time. Expected about 7 words on Brahms and 20 on
+  Litolff, up to 3 and 7 of them noise.
+- THE EMPTY-BAR DEFECT, confirmed (the manager counted 4 `<other-dynamics>{...` in the Novello file and 0 in br014, f013,
+  f078): STAGED `_marked_empty_measure` hands the cell's directions unchanged to LEGACY `_mxl_empty_measure`, whose
+  `_mxl_direction` writes any kind other than `words` as `<other-dynamics>` with the raw text, so the STAGED kinds `marking`,
+  `dynamics_guess`, `words_guess`, `words_unread` come out as an internal payload. All 4 are in red "unread" bars. SMALLEST
+  STAGED REPAIR [probe]: hand LEGACY only `dynamics` and `words`, write the others with STAGED's own `_direction_xml`; LEGACY
+  untouched; the four truth records have no such bar.
+- OURS: NOT A LANE AS A WHOLE. Most of the silence is right (345 + 65). Dots and unowned signs stay out of the red word (mostly
+  not music, or his truth cannot judge). What is left to decide: the 58 traced curves, the 14 crop-cut rests (the never
+  reaching too far), the 57 dynamic letters, and the empty-bar repair. Round 2 of the probe is the dry run.
+- NOT VERIFIED: that the file lacks the mark in his bar for any count above; the branch that dropped each letter; the cause of
+  the `fp`/`f`, `fp`/`p`, `p`/`pp` mismatches; page 0 and Novello p8 (no ownership maps); whether the 16 group-A curves in bars
+  where his truth has no curve are right; the looks at crops are controls, not counts. Sheets and working files:
+  `probe-CZ/look_B1b.png`, `look_B2.png`, `look_B3.png`, `look_dynB.png`, `sorted760.json`, `dyn405.json`, `tables.txt`.
