@@ -6785,3 +6785,48 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   with its guessed spelling (2.644 today) or as a blue dyn. only (his 10-13 words) -- A DECISIONS LINE AND LANDED BEHAVIOUR
   DISAGREE HERE; Brahms Bassoon 13; four hairpin questions.
 - NOT VERIFIED: the manager re-ran nothing; Novello has no truth; Part 1 and the hairpin half are sub-agents' work.
+
+## THE NOTE-LENGTH FIXES, ROUND 1 (ROADMAP 2.663, branch `lane-2.663` head 7651fb101, NOT LANDED): two rules read 9 holdouts and break nothing; the speck rule breaks one of his answered dots; the "flag counted with no box is blue" rule re-voices a bar; the stem-mate rule was stopped because his own tiles and his 10-17 words disagree
+- CAUSE (the lane's): each of these lengths went wrong in ADJUDICATE, where a weaker reading of the head's own ink won with
+  nothing weighing it against a stronger one -- the beam dropped at the end note of a group though read at the other notes'
+  stems; a head with a hair of white read as a half; a speck beside a note read as a dot; a flag count with no flag box
+  written plain. Head, stem and ink were read correctly upstream each time.
+- PROCESS LESSON (the lane's): two rules broke things where their own dry runs could not see, and both showed only in the
+  replay against his judged answers and bars. The speck rule passed every speck and every real dot of the dry run, then
+  failed on a dot printed ON a staff line (the staff-line removal hides half its ink). The "colour only" rule was not colour
+  only: EXPORT's `_event_duration_certain` treats any blue length as an unsure onset and re-voiced the bar. Run the judged
+  replay before calling any "colour only" or "ink only" rule safe.
+- THE RULES (STAGED; one switch each, all OFF, allow-list form, a row each in `docs/flags-2026-09.md`):
+  A `OMR_END_NOTE_KEEPS_ITS_BEAM` (`beam_ink.join_count`) -- the last note of a beamed group keeps the beam read at its
+  group-mates' stems; never a stroke read as a beam at no other stem. Values from ink.
+  B `OMR_HAIR_OF_WHITE_IS_NOT_A_HALF` (`rhythm.adjudicate_duration`) -- a head with only a hair of white inside is not a
+  half when another fill reader sees it black: written black and BLUE, half as the candidate; never a head with a plain
+  hole. Values from ink (both fill readers).
+  C `OMR_SPECK_IS_NOT_A_DOT` (`aug_dot_join.dot_is_a_speck`) -- a mark no bigger than a fifth of a notehead is a speck, not
+  a dot (OURS; he has not seen the sheet). FAILS his judged answer on Brahms p14 (`glyph/14/0/1/6/3`, 2.180-review tile 12,
+  he said "dot"): the dot sits on a staff line and loses its ink to the line removal. STAYS OFF.
+  H `OMR_HOOK_COUNT_ALONE_IS_GUESSED` -- a flag counted with no flag box is written blue. Re-voices Brahms p1 Flute bar 11:
+  bar truth right->wrong 3. STAYS OFF until EXPORT stops reading a guessed length as an unsure onset.
+  S (stem mates that disagree stay undecided) -- STOPPED and reverted. His judged stem tiles in
+  `tools/omr/tests/test_staged_stem_value.py` decide such stems (tile 13: a dotted and an undotted half -> two dotted halves;
+  tiles 6, 7: a decided half with a black head nearest the tip -> half; tile 1: two beam counts on one stem -> the tip's),
+  and his 2026-10-17 words say two that disagree cannot be decided. A question for him, not a pick.
+- THE LANE'S READS (saved gathers of 12-21/22, all five stages; A, B, C on against every switch unset): Litolff pp 1,3 eight
+  heads change, pp 2,5,9 nine, pp 7,8 one, Brahms pp 1,4 none; lost->right 13 by its compare files, right->wrong 0. With H
+  added: Brahms p1 right->wrong 3. Its judged replay (`lane_report`, all four on): Litolff his judged tiles right->wrong 0,
+  his answered pocket bars right->wrong 0 in every kind; Brahms judged right->wrong 1 (the p14 dot, rule C). Novello pp 4, 5,
+  8: three changes, each right by the lane's crop look.
+- CHECKED BY THE MANAGER: the branch head is 7651fb101 and touches seven files, `stem_value.py` and `consequences.py` not
+  among them; the lane's switch-unset written files equal main's byte for byte on all five reads (MusicXML 701,411 /
+  867,716 / 561,998 / 822,628 / 346,840 and each LilyPond twin); the replay's own lines read as quoted above. FOUND BY THE
+  MANAGER AND NOT IN THE LANE'S REPORT: the replay's pocket-Litolff bars show one value right->gone in a marked bar; and
+  two notes not in his bar go from blue to plain through the shared stem (Litolff p7 Horn, p5 Violin). A read with A and B
+  ALONE did not exist; a small closing round takes it and looks at those three before anything lands.
+- LEFTOVERS FOR THE LOSS LEDGER, by cause: a dot on a staff line loses its ink to the line removal, so its size cannot be
+  read (needs a "touches a line" fact read in GATHER); EXPORT reads any blue length as an unsure onset
+  (`_event_duration_certain`); holdout 21 hangs on the stem-mate question; holdout 4 (a half-class head) and the flag and
+  stem groups (D, E, F of the study) were out of the lane.
+- QUESTION FOR SEAN, in the register: two notes on one stem read with different lengths -- cannot be decided, or the dot /
+  the hollow head / the beam-end note wins?
+- NOT VERIFIED: the whole fast tier (not run, by rule); the fresh gathers (2.664 was not finished; the saved gathers were
+  used in both arms); whether the three Litolff specks sit in spaces; the Litolff truth is carried, not approved.
