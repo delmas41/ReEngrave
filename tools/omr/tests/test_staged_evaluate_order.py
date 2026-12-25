@@ -43,6 +43,8 @@ class TestTheExecutionOrderIsDeclared(unittest.TestCase):
         self.assertEqual(order, [
             "name_part", "join_parts", "restate_pitch", "respell_accidental",
             "move_glyph", "apply_printed_accidental",
+            # ROADMAP 2.653: a sign read plain from the page's ink (add-only) is applied AFTER every boxed sign's rule, before an arc asks what its notes sound
+            "apply_sign_read_before_its_note",
             # ROADMAP 2.344 r2: an arc waiting for what its two notes sound is settled once every note's pitch and alteration are filed
             "settle_page_arc_by_sounding", "settle_arc_by_sounding",
             # ROADMAP 2.78: a stem's value reaches its heads' durations BEFORE

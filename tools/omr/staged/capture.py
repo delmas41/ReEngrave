@@ -311,6 +311,13 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "strokes, not a ruler reading. Scoreless for the ruler's reason (the detector's confidence is on the glyph's box row). Consumed by "
         "`adjudicate_sign_by_its_ink`.",
         None),
+    "SIGN_BEFORE_NOTE_INK": (
+        DERIVED_FIT,
+        "ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, LANDED ON 2026-12-25): which sign the page's raw ink before a note is -- the shape that "
+        "fits against this page's own learned shapes, its tier, its candidates, or the refusal with its reason -- an interpretation of ink, not a "
+        "ruler reading; the fit's own measures (how much of the shape is there, how much ink is beside it, against the page's own bars) are on "
+        "the row, and a single score over them would be a second opinion of the same numbers. Consumed by `adjudicate_sign_before_note`.",
+        None),
     "OFF_STAFF_BY_OWN_INK": (
         DERIVED_FIT,
         "ROADMAP 2.635 (A) (flag OMR_OFF_STAFF_BY_THE_NOTES_OWN_INK, landed ON 2026-12-24): at a head the box puts in the first space or on the first "
@@ -1089,6 +1096,9 @@ READER_RASTER: Dict[str, Optional[Tuple[str, str]]] = {
     "FIRST_LEDGER_INK": ("staged/gather.py", "_off_staff_own_ink_page"),
     # ROADMAP 2.644. The page's ORIGINAL raster (`pws.page.rgb`), grey below 128 is ink; staff lines lifted at their measured thickness.
     "DYNAMIC_LETTERS_INK": ("staged/dynamic_letters_ink.py", "file_page"),
+    # ROADMAP 2.653. The page's RAW raster (`pws.page.binary`, staff lines left in): the staff lines are marked from each cell's eraser, never
+    # taken out; each sign's shape is learned from this page's own clean examples.
+    "INK_SHAPE_LAYER": ("staged/sign_before_note_ink.py", "gather_signs_before_notes"),
     # ⚠️ ROADMAP 2.56b. Same function, same raster, the same crop: one more
     # reading of it, toward each candidate staff.
     "LEDGER_OWNER_NOTE_FIRST": ("staged/gather.py",
