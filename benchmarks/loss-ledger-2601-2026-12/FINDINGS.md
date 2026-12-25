@@ -4559,3 +4559,18 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: what the pipeline writes on Litolff p0 and Brahms p0 (gather-only records); why the five opposite-side
   dynamics score right (Trumpet and Timpani 248 show written ff against his f); the 0.06 cut re-scored from saved values,
   not re-run.
+
+## Six slow-tier tests fail on main and nothing runs them (2026-12-24 19:30 by the machine clock; found by the 2.640 landing agent's targeted run, confirmed by the manager on main d2d15a27b with no OMR_* set; EXPORT, STAGED)
+- WHAT: `test_staged_export.py` (4: `test_a_bar_with_no_events_is_PADDED_and_counted_as_such`, `test_measure_yes_IS_written_when_the_meter_is_known`,
+  `test_measure_yes_is_withheld_when_the_meter_is_unknown`, `test_the_owner_writes_it_and_the_other_staff_does_not`) and
+  `test_staged_cli_pdf.py` (2: `test_an_underfull_bar_is_a_marked_rest_that_compiles_clean`,
+  `test_an_underfull_bar_is_counted_as_unread_not_silence`) fail on plain main. Both files are marked slow by the conftest
+  (`durations.json` 7.83 s for the first; the second by its content), so `-m "not slow"` deselects them and no landing gate
+  has run them.
+- CAUSE (five of the six, read from the code and the assertions): they expect a `<rest>` in a bar we read nothing in; since
+  2.117 (Sean 2026-10-14, "use the bracket for held bars too") `_marked_empty_measure` writes a red bracket over an invisible
+  gap and NO rest. The tests are stale, the exporter is doing what he ruled. The sixth (`KeyError: 'owned_by_another_staff'`
+  in `report["notes_not_written"]`) is NOT TRACED.
+- PROCESS LESSON: a test file that goes slow leaves every gate; a ruling that changes what the file writes then leaves its
+  tests wrong and unseen. Not a loss on his pages; they do not hold a landing (the gate is the fast tier). Carried: bring the
+  five to the 2.117 ruling, trace the sixth, and measure whether `test_staged_export.py` belongs back in the fast tier.
