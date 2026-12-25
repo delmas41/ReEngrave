@@ -5151,3 +5151,32 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   traced. Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CJ/r2/` (`cap_rows.json`, `ruleA_sheet.png`,
   `urs_sheet.png`, `fires_sheet.png`, `sr/`, `kind_ink2.json`).
 - PROBE CF ROUND 3 IS NOT SENT: it was held for this report, and the barline ties it would have traced are these.
+
+## Probe CS: a note held back because its length is open between two values -- NOT A LANE, the door is closed with its count (2026-12-24, back 21:14; Opus, read-only, eleven minutes; STAGED; saved records, bar sums taken outside the pipeline; the manager checked that the two switches exist in the tree and opened none of its crops)
+- CAUSE (the probe's): the bar is not what loses these notes. The length stays open because the flag or beam reader
+  cannot count the one level on the stem, and in most cases ANOTHER MARK'S INK touches the stem end: a letter, a slur,
+  an eighth rest boxed on the flag, a chord mate, a rest under the start of the beam.
+- PROCESS LESSON (the probe's): the rule the code read proposed is ALREADY BUILT -- ROADMAP 2.597,
+  `OMR_BAR_FILLS_WITH_THE_LONGER` and `OMR_BAR_SETTLES_STEMLESS_BLACK_HEAD` in `inferences.two_lengths_decline`, OFF,
+  measured "+1 note, 0 wrong" and closed 12-21. CLAUDE.md section 4 still says "ours, not built" (to the documentation
+  lane 2.647). Grep the code for a rule before writing it as new. (`OMR_BAR_CORRECTS_ONE_NOTE` does not reach these by
+  design: its gate needs a bar with no undecided note.)
+- LINE 1, both ways (a head narrowed to exactly two lengths): not written Litolff 13, Brahms 9, Novello 16; of those
+  LOST against his bars 7 and 3 (all ten real notes: nine eighths and one quarter); WRITTEN today 13 and 2, every one by
+  a stem mate or a placed dot, never by the bar, 14 of 15 right. "Choose the longer" would be right in 4, wrong in 6.
+- LINE 3, dry run: the widened rule (whichever of the two fills the bar) reads 6 of the 10, all right, changes 0 right
+  -- and INVENTS 1 on Novello: the foot of a quarter rest boxed as a head would be written as a blue quarter note. The
+  ruled longer-only rule reads 2 and invents the same 1. A third Novello case (a flagged eighth held between half and
+  quarter) stays silent only because a stray whole-rest box over-fills its bar. The bar cannot tell a rest's foot from a
+  head: 2.427's finding again.
+- THE TEN, TO THE LEDGER BY FIRST CAUSE (ADJUDICATE `rhythm.adjudicate_duration`): the flag's level with another mark at
+  the flag 3 (crowded by the next group's heads; boxed again as an eighth rest; crossed by a slur); the beam's level
+  where another mark touches the stem 3 (an eighth rest under the start of the beam; an f through the stem; one
+  unexplained); a chord mate on a string staff 2 (the stem mate's value is not shared there, Sean 2026-11-21); a dot
+  beside the head 2 (the period of "a.2."; a ledger-line stub).
+- THE LIKENESS: mark-on-flag and beam-touched are one thing -- letters, slurs and rests have not claimed their ink
+  before the flag and beam count runs. That is claim order, and it joins Probe CN's question (other marks' ink removed
+  as pixels, rectangles or not at all).
+- Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CS/` (`collect.py`, `dry.py`, `nov.py`,
+  `nov_glyph_4_0_16_6_6.png`). NOT VERIFIED (the probe's): `two_lengths_decline` was not called on a live record; the
+  twelve non-loss notes rest on the ledger, not on a look.
