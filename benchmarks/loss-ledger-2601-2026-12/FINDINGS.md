@@ -5273,3 +5273,12 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - What moved is the lane's final read (section "2.638 final" above): six wrong plain notes turn blue on nine pages, nothing right changed. Seventeenth switch ON since the 12-23 night re-gather; none measured on a whole movement.
 - The landing changed, beyond its brief: the lane's two "unset files nothing" tests now set the switch to 0 (empty is ON), and comments that said "unset" or "allow-list" for this switch say "switched off" / "deny-list".
 - NEXT ON THIS READER: ROADMAP 2.652, the stacked flat (Probe CK), dispatched.
+
+## 2.642 final: the PDF carries the slash a note already has in the MusicXML -- SENT TO LANDING (2026-12-24 21:48; lane head 37585b406; the manager compared the saved files himself: the unset LilyPond file is byte-identical to main's on all four records, the MusicXML is byte-identical unset and ON, and ON adds exactly 7 / 33 / 0 / 19 tremolo strokes (f013 / f0259 / f078 / br014) and no other line; he opened one engraved Brahms page and did not find a slashed note on the half he looked at -- the strokes are confirmed in the LilyPond source, the engraving by the lane's own look at pages 9-10)
+- First report and the leftovers by cause: section "Test upkeep ... and lanes 2.641 / 2.642 as first reported" above.
+- FAST TIER (switch ON, head ee1c84b48): 7 failed / 14,899 passed -- all seven one fault, the new module not listed in
+  the stage registry; one line added in `staged/reach.py`, those seven files plus the lane's own re-run ON: 208 passed.
+  The whole tier was NOT re-run after that line; the landing's run on the merged tree is the next whole run.
+- JUDGED right -> wrong 0 by construction (adjudication and MusicXML identical in both arms), not re-run.
+- NOT VERIFIED (the lane's): no real slashed eighth (the guard that adds a note's own flags is proven on a made-up case
+  only); no real stem whose heads disagree; the detector's own tremolo boxes are not covered.
