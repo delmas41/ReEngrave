@@ -297,7 +297,7 @@ A curve over notes: the nearer of stacked arcs is the tie.
 - **read by GATHER** (4): `gather.py:gather_far_head_ledger_positions`, `gather.py:gather_page_claims`, `page_arcs.py:rows_of`, `page_owner.py:_file_page_owners`
 - **read by ADJUDICATE** (11): `adjudicators/family_precision.py:_arc_ink_refusal`, `adjudicators/family_precision.py:_traced_tie`, `adjudicators/notehead_precision.py:_arc_tail_refusal`, `adjudicators/ownership.py:_closest_sides`, `adjudicators/ownership.py:_flank_search`, `adjudicators/ownership.py:_joins_not_at_a_barline`, `adjudicators/ownership.py:_page_binding`, `adjudicators/ownership.py:_stack_reading` +3 more
 - **read by EVALUATE** (3): `consequences.py:settle_arc_by_sounding`, `rule settle_arc_by_sounding`, `rule settle_page_arc_by_sounding`
-- **read by EXPORT** (8): `export.py:_arc_follows_guess_index`, `export.py:_arc_reading`, `export.py:_draw_seen_not_joined`, `export.py:_found_head_stem_mates`, `export.py:_kind_unread_same_pitch_runs`, `export.py:_page_bound_slurs`, `export.py:_place_arcs`, `export.py:_record_tie_pairs`
+- **read by EXPORT** (9): `export.py:_arc_follows_guess_index`, `export.py:_arc_reading`, `export.py:_count_arcs_kind_from_box`, `export.py:_draw_seen_not_joined`, `export.py:_found_head_stem_mates`, `export.py:_kind_unread_same_pitch_runs`, `export.py:_page_bound_slurs`, `export.py:_place_arcs` +1 more
 - **read by tools** (1): `head_place_ink.py:arc_claimed`
 - **written** (declared): `<slur>` / `<tied>` on the two written heads.
 - **flags on its readers' paths** (as the code resolves them today): `box_kind.enabled()=ON`, `page_pass.early_enabled()=ON`, `page_pass.ledger_enabled()=ON`
@@ -1671,7 +1671,7 @@ Which edition and movement this is; scanned or engraved.
 
 - `page_arc_binding` decided by: ADJUDICATE `adjudicators/ownership.py:adjudicate_page_arc_binding`
 - `page_arc_binding` read by EVALUATE: `rule settle_page_arc_by_sounding`
-- `page_arc_binding` read by EXPORT: `export.py:_arc_follows_guess_index`, `export.py:_arc_reading`, `export.py:_found_head_stem_mates`
+- `page_arc_binding` read by EXPORT: `export.py:_arc_follows_guess_index`, `export.py:_arc_reading`, `export.py:_count_arcs_kind_from_box`, `export.py:_found_head_stem_mates`
 - `page_arc_binding` belongs to: `--mark arc`
 
 ### `page_beam` (Q.PAGE_BEAM) -- ONLY-BEHIND-AN-OFF-FLAG
