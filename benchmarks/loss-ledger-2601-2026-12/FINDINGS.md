@@ -5023,3 +5023,32 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   the staff placed at a box edge, written plain (CL, CR); arcs whose kind is the detector's class alone, 560 on f078
   and 1162 on Brahms (CR; cf. 2.637's 54 / 19 / 5 on the truth pages); the stem that ends at its heads read "down"
   (CP; 2.386's guard is built OFF); three Novello staves written in C major with no key read (CP).
+
+## 2.638 final: a sign read by its own ink goes with its note -- nine pages scored, SENT TO LANDING (2026-12-24 20:50; the lane's scoring round, read-only, on its final head c56b5b572; the manager scored the nine saved comparisons himself -- no counted kind moves on any page, as it should when wrong plain notes turn blue -- and read the judged totals in both arms)
+- CAUSE (the lane's): many signs are boxed and read, then refused or left unowned (a key-sign marker, a fused column,
+  no head beside it). Where the sign's ink clearly reads sharp, flat or natural at a line or space, the reading was
+  dropped and the note after it written plain at the wrong pitch. STAGED now keeps the reading, ties it to the note
+  level with it just after it on its own staff, and writes that note blue with both readings.
+- PROCESS LESSON (the lane's): a test that compares only hashes, with the rows they were made from thrown away, can say
+  "differs" and never "where". Keep the rows, or compare row by row with `claim_order_replay.compare_records`.
+- WHAT MOVED, switch unset against ON, per page: full-size Litolff p3 Clarinet 101 (we wrote B-flat, the print has
+  B), p7 Violin 218 (C for C-sharp) and Oboe 231 (A-flat for A), p8 Bassoon 263 (B-flat for B), p9 Viola 298 (F for
+  F-sharp); Brahms p4 Bassoon 64 (C for C-sharp): six wrong notes plain -> BLUE. Litolff pp 1, 2, 5 and Brahms p1: no
+  change. Right notes turned blue 0; right -> wrong 0; unwritten -> wrong 0; red bars and unwritten notes unchanged.
+- JUDGED, both arms the same: f013 2 right / 5 wrong, f0259 3 / 5, f078 1 / 1, br014 77 / 9.
+- BLUE OVER THE WHOLE FILES (truth pages and the others in each record): br014 237 -> 239, f013 328 -> 329, f0259 415
+  -> 416, f078 234 -> 238. The extras off his truth bars are NOT checked (among them Brahms p0 bar 5).
+- "REAL UNSET GATHER DIFFERS FROM STRIPPED", explained as far as it goes: re-adjudication is deterministic (it
+  reproduced the saved hashes exactly); 18 gathered rows carry the machine's clock and memory and must differ between
+  any two gathers; no verdict carries a clock. So the verdict hashes differ because some gathered rows differ between
+  two separate gathers of the same pages -- which rows is NOT named (the ON gather was deleted). The written file, the
+  symbols, the signs and the judged scores are byte-identical. To the ledger under its own name: two gathers of the
+  same page are not row-for-row identical, cause unknown.
+- INK OR BOX: the sign's kind from its own ink; its line or space from its ink body against the five lines at its own
+  x; its note the one level with it just after it. The box only says where to look.
+- THE GATE: fast tier with the switch ON 14,915 passed / 0 failed (head db609e01c, which differs from the final head by
+  one ROADMAP line). With the switch unset the written files were byte-identical to main's.
+- LEFTOVERS, BY CAUSE: a sign absorbed into another box's ink (Oboes 21, lost); fused columns; the unchecked blue
+  notes; NOVELLO NOT RUN on this lane. AFTER LANDING: Probe CK's stacked-flat rule (Sean: *"Add once it has landed"*).
+- FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/l2638/fresh/` -- `fs.p{1,2,3,5,7,8,9}.json`,
+  `bra.p{1,4}.json`, `judged.<rec>.{fon,funset}.txt`, the written files `<rec>.{fon,funset}.*`, `vscan.out`.
