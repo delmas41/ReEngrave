@@ -1,11 +1,13 @@
 """ROADMAP 2.656 round 1 -- THE PAGE of the account of every layer: one self-contained HTML file for a phone or a laptop (no server, no network;
 every number and every crop is inside the file). PATH: STAGED tooling; reads account files (`layers`), decides nothing, imported by nothing.
 
-Four views, in a musician's words; each layer is named once, with its gloss (`layers.LAYERS`):
+Six views, in a musician's words; each layer is named once, with its gloss (`layers.LAYERS`):
   1  the whole picture -- per publisher, what each layer did, and (where Sean's truth exists) how many of his marks are still right after it;
   2  the same by kind of mark;
   3  bar by bar -- the marks of one bar on a crop of the page, and what each layer said of each, in a sentence;
-  4  what changed between two reads, layer by layer, matched by place.
+  4  what changed between two reads, layer by layer, matched by place;
+  5  what is left: the marks not in the written file, by the reason on record and the layer that said it (round 2: a wired account);
+  6  what the file-writer decided itself: one line for each of EXPORT's own decisions, counted from the rows it filed (round 2).
 A fifth tab holds ONE alternative layout of view 1 (a single table) for Sean to choose between.
 
     python3 -m tools.omr.staged.layers_page SPEC.json --out out/print/layers-1225/layers.html
@@ -35,8 +37,23 @@ END_WORDS = collections.OrderedDict([
     (E[0], ("written plain", "#22262b")), (E[1], ("written blue (a guess, marked)", L.BLUE)), (E[2], ("written, in a bar marked red", "#8e1b1b")),
     (E[3], ("written as a hidden copy", "#6b7280")), (E[6], ("given to a written note", "#4f8f6f")),
     (E[4], ("a second box, or another mark's ink", "#a8adb5")), (E[8], ("not a mark of its own: used to read another", "#dcdfe4")),
-    (E[5], ("not written; its bar is marked red", L.RED)), (E[7], ("not written and nothing says so", "#f0a500")),
-    (E[9], ("no written file kept", "#ffffff"))])
+    (E[5], ("not written; its bar is marked red", L.RED)), (E[10], ("not written; the reason is on record, the file is silent there", "#f0a500")),
+    (E[11], ("not written and no reason on record", "#b000b5")), (E[7], ("(an older read) not written and nothing says so", "#c98a00")),
+    (E[9], ("end not known", "#ffffff"))])
+#: the layer-and-function that filed an end, as the page says it
+STAGE_SAYS = {"EXPORT": "the file-writer", "ADJUDICATE": "the layer that decides each mark", "EVALUATE": "the layer of what must follow",
+              "INFER": "the best-guess layer", "GATHER": "the layer that looks at the page"}
+
+
+def who_said(eb: Optional[str]) -> str:
+    """'EXPORT: _place_notes, on ADJUDICATE: adjudicate_x' as the page says it: which layer said so, with the function's name kept small."""
+    if not eb or eb == "none":
+        return "nobody: no layer says what became of it"
+    out = []
+    for part in eb.split(", on "):
+        st, _, fn = part.partition(": ")
+        out.append("%s <span class='fn'>%s</span>" % (esc(STAGE_SAYS.get(st, st)), esc(fn)) if fn else esc(part))
+    return " &mdash; resting on ".join(out)
 GLOSS = dict(L.LAYERS)
 SHORT = {"BOXES": "The boxes", "GATHER": "GATHER", "ADJUDICATE": "ADJUDICATE", "EVALUATE": "EVALUATE", "INFER": "INFER", "EXPORT": "EXPORT"}
 #: the kinds that are marks of the music (the rest are the stems, beams and lines other marks are read from)
@@ -128,7 +145,8 @@ def sentences(t: Mapping[str, Any]) -> List[List[str]]:
         if ss:
             out.append([layer, "; ".join(ss[:7]) + ("; and %d more" % (len(ss) - 7) if len(ss) > 7 else "")])
     lab, _col = END_WORDS[t["end"]]
-    out.append(["EXPORT", "<b>%s</b>%s" % (esc(lab), (" &mdash; " + words(t["why"])) if t.get("why") else "")])
+    out.append(["EXPORT", "<b>%s</b>%s%s" % (esc(lab), (" &mdash; " + words(t["why"])) if t.get("why") else "",
+                                           ("<br><span class='small'>said by %s</span>" % who_said(t["eb"])) if "eb" in t else "")])
     return out
 
 
@@ -255,7 +273,7 @@ nav button{font:inherit;padding:7px 12px;border:1px solid #b9b6ad;background:#ff
 .mini span{display:block;height:100%}.crop{width:100%;height:auto;border:1px solid #c9c6bd;border-radius:6px;background:#fff}.num{font:700 15px sans-serif;paint-order:stroke;stroke:#fff;stroke-width:3px}
 .mark{background:#fff;border:1px solid #e0ddd4;border-radius:8px;margin:5px 0;padding:6px 9px}.mark summary{cursor:pointer}.chip{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;border:1px solid #999}
 .say{display:flex;gap:10px;font-size:14px;padding:3px 0 3px 18px}.say .lay{flex:0 0 92px;color:#6a6f76;font-size:12px;letter-spacing:.04em;text-transform:uppercase;padding-top:2px}
-.bar{margin:18px 0}.note{background:#fff7e0;border:1px solid #efd9a0;border-radius:8px;padding:8px 10px;font-size:14px;margin:8px 0}
+.fn{font:12px ui-monospace,Menlo,monospace;color:#7a7f86}.bar{margin:18px 0}.note{background:#fff7e0;border:1px solid #efd9a0;border-radius:8px;padding:8px 10px;font-size:14px;margin:8px 0}
 table.alt{border-collapse:collapse;font-size:13.5px;width:100%}table.alt td,table.alt th{border:1px solid #d9d6cd;padding:4px 6px;text-align:right}table.alt th{background:#efede6;font-weight:600}table.alt td:first-child,table.alt th:first-child{text-align:left}
 .pub{overflow-x:auto}
 @media(max-width:820px){.steps{grid-template-columns:repeat(2,1fr)}h1{font-size:21px}.say{flex-direction:column;gap:0}.say .lay{flex:none}
@@ -326,14 +344,23 @@ def view1(pubs: Sequence[Mapping[str, Any]]) -> str:
         music = {e: sum(c for k, e2, c in p["counts"]["ends"] if e2 == e and k in MUSIC_KINDS) for e in END_WORDS}
         nothing = music.get(E[7], 0)
         tot_music = sum(music.values())
+        wired = p.get("wired")
         block = ['<div class="pub"><h3>%s <span class="small">%s, pages %s</span>%s</h3>' % (
             esc(p["name"]), esc(p["work"]), esc(", ".join(str(x) for x in p["pages"])),
             '<span class="tag%s">%s</span>' % (" warn" if "NOT" in (p.get("truth_note") or "") else "", esc(p.get("truth_note") or "no marked-up bars: counts only")))]
         block.append('<div class="steps">%s</div>' % "".join(tiles))
-        block.append('<h4>How the %s marks of the music ended</h4>%s<p class="small"><b>%s (%s)</b> were not written and nothing on the page of the file says so. '
-                     '%s were written plain, %s blue, %s sit in a bar marked red; the grey ones are second boxes round ink that is written once, or ink that belongs to another mark.</p>'
-                     % (fmt(tot_music), endbar(music), fmt(nothing), L._pct(nothing, tot_music), fmt(music.get(E[0], 0)), fmt(music.get(E[1], 0)),
-                        fmt(music.get(E[2], 0) + music.get(E[5], 0))))
+        if wired:
+            block.append('<h4>How the %s marks of the music ended</h4>%s<p class="small">Every one of them now has its end on record, said by the layer that knew it. '
+                         '<b>%s</b> have <b>no reason on record</b>; for <b>%s</b> the end is not known. <b>%s (%s)</b> were not written and the reason is on record, '
+                         'but the written file itself says nothing at their place. %s were written plain, %s blue, %s sit in a bar marked red; the grey ones are second boxes '
+                         'round ink that is written once, or ink that belongs to another mark.</p>'
+                         % (fmt(tot_music), endbar(music), fmt(music.get(E[11], 0)), fmt(music.get(E[9], 0)), fmt(music.get(E[10], 0)), L._pct(music.get(E[10], 0), tot_music),
+                            fmt(music.get(E[0], 0)), fmt(music.get(E[1], 0)), fmt(music.get(E[2], 0) + music.get(E[5], 0))))
+        else:
+            block.append('<h4>How the %s marks of the music ended</h4>%s<p class="small"><b>%s (%s)</b> were not written and nothing on the page of the file says so. '
+                         '%s were written plain, %s blue, %s sit in a bar marked red; the grey ones are second boxes round ink that is written once, or ink that belongs to another mark.</p>'
+                         % (fmt(tot_music), endbar(music), fmt(nothing), L._pct(nothing, tot_music), fmt(music.get(E[0], 0)), fmt(music.get(E[1], 0)),
+                            fmt(music.get(E[2], 0) + music.get(E[5], 0))))
         if run:
             mx = max(1, run["his"])
             cols = ['<div class="col"><b>%s</b><div class="barv" style="height:%dpx"></div>your marks</div>' % (fmt(run["his"]), 70)]
@@ -370,10 +397,11 @@ def view2(pubs: Sequence[Mapping[str, Any]]) -> str:
             if not ek.get(k):
                 continue
             tot = sum(ek[k].values())
-            rows.append('<tr><td>%s</td><td class="n">%s</td><td>%s</td><td class="n">%s</td><td class="n">%s</td></tr>' % (
-                esc(k), fmt(tot), endbar(ek[k], "mini"), fmt(ek[k].get(E[7], 0)), fmt(ek[k].get(E[5], 0))))
+            rows.append('<tr><td>%s</td><td class="n">%s</td><td>%s</td><td class="n">%s</td><td class="n">%s</td><td class="n">%s</td></tr>' % (
+                esc(k), fmt(tot), endbar(ek[k], "mini"), fmt(ek[k].get(E[10], 0) + ek[k].get(E[7], 0)), fmt(ek[k].get(E[11], 0)), fmt(ek[k].get(E[5], 0))))
         out.append('<div class="pub"><h3>%s <span class="small">%s</span>%s</h3><table class="kinds"><tr><th>kind of mark</th><th>boxes and ink marks</th><th>how they ended</th>'
-                   '<th>nothing says so</th><th>bar marked red</th></tr>%s</table>' % (esc(p["name"]), esc(p["work"]), tag_html(p), "".join(rows)))
+                   '<th>not written, the file silent there</th><th>no reason on record</th><th>bar marked red</th></tr>%s</table>'
+                   % (esc(p["name"]), esc(p["work"]), tag_html(p), "".join(rows)))
         tt = p.get("truth")
         if tt:
             rows = []
@@ -426,6 +454,56 @@ def view4(cmp_: Optional[Mapping[str, Any]]) -> str:
     return "".join(out)
 
 
+def view_left(pubs: Sequence[Mapping[str, Any]]) -> str:
+    """What is left on these pages: the marks that stand for themselves and are not in the written file, by reason and by the layer that said so."""
+    out = ['<p class="lede">The marks that stand for themselves and are <b>not in the written file</b>, grouped by the reason on record and the layer that gave it. '
+           'A reason is repeated here exactly as the reader filed it; where no layer says what became of a mark, the page says so and counts it.</p>']
+    for p in pubs:
+        if not p.get("wired"):
+            out.append('<div class="pub"><h3>%s</h3><p class="small">An older saved read: it kept no filing, so this list cannot be made for it.</p></div>' % esc(p["name"]))
+            continue
+        rows = [r for r in p["left"] if r[3] in MUSIC_KINDS]
+        tot = collections.Counter()
+        for end, _w, _by, _k, n, _s in rows:
+            tot[end] += n
+        body = []
+        for end in (E[11], E[9], E[10], E[5]):
+            sel = [r for r in rows if r[0] == end]
+            if not sel:
+                continue
+            body.append('<tr><th colspan="4"><span class="chip" style="background:%s"></span>%s &mdash; %s marks</th></tr>' % (END_WORDS[end][1], esc(END_WORDS[end][0]), fmt(tot[end])))
+            for _e, why, by, kind, n, _said in sel[:(40 if end != E[5] else 18)]:
+                body.append('<tr><td class="n">%s</td><td>%s</td><td>%s</td><td class="small">%s</td></tr>' % (fmt(n), esc(kind), words(why), who_said(by)))
+            if len(sel) > (40 if end != E[5] else 18):
+                body.append('<tr><td></td><td colspan="3" class="small">and %d more reasons, each on a few marks</td></tr>' % (len(sel) - (40 if end != E[5] else 18)))
+        out.append('<div class="pub"><h3>%s <span class="small">%s, pages %s</span></h3><p class="small"><b>%s</b> marks of the music are left: %s in a bar the file marks red, '
+                   '%s with the reason on record and the file silent at their place, <b>%s with no reason on record</b>, %s whose end is not known.</p>'
+                   '<table class="kinds"><tr><th></th><th>kind of mark</th><th>the reason on record</th><th>who said so</th></tr>%s</table></div>'
+                   % (esc(p["name"]), esc(p["work"]), esc(", ".join(str(x) for x in p["pages"])), fmt(sum(tot.values())), fmt(tot[E[5]]), fmt(tot[E[10]]),
+                      fmt(tot[E[11]]), fmt(tot[E[9]]), "".join(body)))
+    return "".join(out)
+
+
+def view_writer(pubs: Sequence[Mapping[str, Any]]) -> str:
+    """What the file-writer decided itself: one line for each of EXPORT's own decisions, counted from the rows it filed."""
+    out = ['<p class="lede">The last layer does more than copy: it decides things itself while it writes. Each of those decisions now leaves a row. '
+           'Counted from the rows of the reads named; the small word is the function that decided.</p>']
+    for p in pubs:
+        if not p.get("wired"):
+            continue
+        c = collections.Counter()
+        for rule, _about, value, _was, _why in p["decisions"]:
+            c[(L.reason_group(str(value)), rule)] += 1
+        rows = "".join('<tr><td class="n">%s</td><td>%s</td><td class="small"><span class="fn">%s</span></td></tr>' % (fmt(n), words(v), esc(rule)) for (v, rule), n in c.most_common(60))
+        ex = p["export"]
+        out.append('<div class="pub"><h3>%s <span class="small">%s</span></h3><p class="small">%s bars written (%s of them marked red); %s notes and rests the writer supplied with no '
+                   'mark behind them; %s bars written for a part that has no staff on that system. The file checked against these rows: %s.</p>'
+                   '<table class="kinds"><tr><th></th><th>what the file-writer decided</th><th>where</th></tr>%s</table></div>'
+                   % (esc(p["name"]), esc(p["work"]), fmt(ex["bars"]), fmt(ex["bars_red"]), fmt(ex["supplied"]), fmt(ex["outside"]),
+                      "every note, bar and red mark accounted for" if not ex["problems"] else "<b>NOT all accounted for: %s</b>" % esc(json.dumps(ex["problems"])), rows))
+    return "".join(out)
+
+
 def view_alt(pubs: Sequence[Mapping[str, Any]]) -> str:
     out = ['<p class="lede">The alternative: the same numbers as one table for each publisher, no pictures. Tell us which you would rather read.</p>']
     for p in pubs:
@@ -437,7 +515,10 @@ def view_alt(pubs: Sequence[Mapping[str, Any]]) -> str:
                           fmt(sum(ev.values())) + " follow", fmt(sum(inf.values())) + " guesses", fmt(sum(n["ends"].get(e, 0) for e in (E[0], E[1], E[2]))) + " written"]),
                  ("handed on / left open", [fmt(n["ink"]) + " from ink", fmt(n["declined"]) + " could not say", fmt(n["open"] + n["narrowed"]) + " open",
                                             fmt(ev.get("changed", 0)) + " changed", "&mdash;", fmt(n["ends"].get(E[5], 0)) + " in red bars"]),
-                 ("nothing says so", ["&mdash;", "&mdash;", "&mdash;", "&mdash;", "&mdash;", fmt(sum(c for k, e, c in p["counts"]["ends"] if e == E[7] and k in MUSIC_KINDS))])]
+                 ("not written, the file silent there", ["&mdash;", "&mdash;", "&mdash;", "&mdash;", "&mdash;",
+                                                         fmt(sum(c for k, e, c in p["counts"]["ends"] if e in (E[7], E[10]) and k in MUSIC_KINDS))]),
+                 ("no reason on record", ["&mdash;", "&mdash;", "&mdash;", "&mdash;", "&mdash;",
+                                          fmt(sum(c for k, e, c in p["counts"]["ends"] if e == E[11] and k in MUSIC_KINDS))])]
         if run:
             cells.append(("your marks first lost here", [fmt(l) for _lay, l, _left in run["run"]]))
             cells.append(("your marks still right after", [fmt(left) for _lay, _l, left in run["run"]]))
@@ -456,6 +537,14 @@ def build_page(spec: Mapping[str, Any]) -> str:
         accts = [L.load(a) for a in p["accounts"]]
         c = L.counts(accts, p.get("pages"))
         q = dict(p, counts=c, numbers=layer_numbers(c))
+        q["wired"] = all((a.get("kept") or {}).get("filing") for a in accts)
+        if q["wired"]:
+            q["left"] = L.left_table(accts, p.get("pages"))
+            want = set(p["pages"]) if p.get("pages") else None
+            q["decisions"] = [d for a in accts for d in a["export"]["decisions"] if want is None or L.place_of(d[1] or "")[0] in want or L.place_of(d[1] or "")[0] is None]
+            q["export"] = dict(bars=sum(a["export"]["bars"] for a in accts), bars_red=sum(a["export"]["bars_red"] for a in accts),
+                               supplied=sum(a["export"]["supplied"] for a in accts), outside=sum(v[0] for a in accts for v in (a["export"].get("outside") or {}).values()),
+                               problems={k: v for a in accts for k, v in (a["export"].get("problems") or {}).items()})
         if p.get("ledger"):
             q["truth"] = L.truth_table(json.loads(pathlib.Path(p["ledger"]).read_text())).get(p["plate"])
         if p.get("follow"):
@@ -484,7 +573,8 @@ def build_page(spec: Mapping[str, Any]) -> str:
     views = [("v1", "1 The whole picture", view1(pubs)), ("v2", "2 By kind of mark", view2(pubs)),
              ("v3", "3 Bar by bar", '<p class="lede">A few real bars from each publisher. Every mark the reader boxed or found is outlined on the page and listed below it.</p>'
               + key_html() + "".join(bars_html)),
-             ("v4", "4 What changed", view4(cmp_)), ("alt", "Other layout", view_alt(pubs))]
+             ("v4", "4 What changed", view4(cmp_)), ("v5", "5 What is left", view_left(pubs)), ("v6", "6 What the file-writer decided", view_writer(pubs)),
+             ("alt", "Other layout", view_alt(pubs))]
     return ("<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>%s</title><style>%s</style></head>"
             "<body><header><h1>%s</h1><p class='lede'>%s</p><ol class='small' style='columns:2;max-width:820px;margin:6px 0'>%s</ol></header><main><nav>%s</nav>%s"
             "<p class='small'>Made %s from the saved reads named in the lane report. Every number is counted from those reads each time this page is built; none is typed in.</p></main>"

@@ -94,7 +94,7 @@ DECIDING = ("ADJUDICATE", "EVALUATE", "INFER")
 #: by name (`counts()["unnamed_questions"]`), never folded silently into a neighbour.
 QUESTIONS: Tuple[Tuple[str, str], ...] = (
     ("tie or slur", r"^(arc_kind|page_arc_binding|tie_pair|system_arc_binding)$"),
-    ("what it is", r"(_is_(not_)?an?_|^unread_mark$|^empty_bar_whole_rest$|^sign_by_its_ink$|^rest$|^tremolo_binding$)"),
+    ("what it is", r"(_is_(not_)?an?_|^unread_mark$|^empty_bar_whole_rest$|^sign_by_its_ink$|^sign_before_note$|^rest$|^tremolo_binding$)"),
     ("whose it is", r"(_owner$|_anchor$|^head_stem$|^dot_role$|^stem_head_contact$|^glyph_owner$)"),
     ("where on the staff", r"(^notehead_position$|^half_note_head_place$|^pitch$|_staff_position$|^accidental$)"),
     ("how long", r"(^duration$|^stem_value$|^stem_direction$|^event$|^voices$|^unison_voices$|^onset_column$|^tuplet_ratio$)"),
@@ -665,7 +665,7 @@ def build(rows: Mapping[str, Any], boxes: Optional[Mapping[str, Mapping[str, Any
     if F is not None:
         acct["says"] = dict(SAYS)
         acct["export"] = dict(decisions=[d for d in F["decisions"] if want is None or place_of(d[1] or "")[0] in want or place_of(d[1] or "")[0] is None],
-                              staves=F.get("staves") or {}, problems=F.get("problems") or {},
+                              staves=F.get("staves") or {}, problems=F.get("problems") or {}, outside=F.get("outside") or {},
                               bars=len(F["bars"]), bars_red=sum(1 for b in F["bars"].values() if b["red"] and not b["doubled"]),
                               supplied=sum(b["own"] for b in F["bars"].values() if not b["doubled"]))
     if report is not None:
