@@ -1760,6 +1760,24 @@ def _dot_page_context(ev: Evidence, cell, dot_box_row, dot_box, space, boxes):
             "neighbour_heads": neighbour}
 
 
+def _speck_head_height(ev: Evidence, box_row) -> Tuple[Optional[float], str]:
+    """2.663 rule C: the page's own black notehead height (`Q.PAGE_SIZE`: the page's, then the document's), else the note's own trimmed head height
+    (`Q.HEAD_INK` extent, one head), in staff spaces -- the size a speck is measured against. (None, "cannot_tell") where neither is read."""
+    from .. import record as _rec
+    for sub, src in ((_rec.page(int(box_row.subject.page)), "page"), (DOCUMENT, "document")):
+        for row in ev.rows(Q.PAGE_SIZE, subject=sub):
+            d = row.detail or {}
+            if row.value == "black" and d.get("kind") == "black" and (d.get("height_sp") or {}).get("median"):
+                return float(d["height_sp"]["median"]), src
+    hi = ev.rows(Q.HEAD_INK)
+    if hi and hi[-1].value in ("filled", "hollow"):
+        d = hi[-1].detail or {}
+        ext = d.get("extent_sp")
+        if ext and len(ext) > 1 and ext[1] and not d.get("not_one_head"):
+            return float(ext[1]), "own_head"
+    return None, "cannot_tell"
+
+
 def _attached_dots(ev: Evidence, cell, head_box, space, raw=False, refused=None, note=False):
     """The augmentation dots belonging to THIS notehead.
 
@@ -1930,7 +1948,8 @@ def _attached_dots(ev: Evidence, cell, head_box, space, raw=False, refused=None,
             # letter, a notehead -- is never also a note's dot. Never refuse a dot because a box lies over it: the ink itself must be the other mark's.
             # ROADMAP 2.663 rule C (`OMR_SPECK_IS_NOT_A_DOT`): a speck a fifth of a notehead across or less, by both readings of its own ink, is
             # not a dot -- for a note and for a rest alike
-            speck = _aug_join.dot_is_a_speck(ev, box_row, ev.subject)
+            speck = _aug_join.dot_is_a_speck(ev, box_row, ev.subject, head_height=_speck_head_height(ev, box_row)) \
+                if _aug_join.speck_is_not_a_dot_enabled() else None
             if speck is not None:
                 if refused is not None:
                     refused.append(speck)

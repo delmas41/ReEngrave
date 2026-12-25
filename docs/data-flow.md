@@ -1202,7 +1202,7 @@ Which edition and movement this is; scanned or engraved.
 - `head_ink` declared in `wants` (not a read): `adjudicate_dot_role`, `adjudicate_duration`, `adjudicate_notehead_is_a_whole_rest`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_stroke_owner`
 - `head_ink` read by ADJUDICATE: `adjudicators/accidental_twin_ink.py:refusal`, `adjudicators/notehead_precision.py:_stem_end_box_ink_disagrees`, `adjudicators/rhythm.py:_beam_keeps_head_black_inputs`, `adjudicators/rhythm.py:_head_ink`, `adjudicators/rhythm.py:_head_oval`, `adjudicators/rhythm.py:_slit_in_a_head_wide_oval`, `adjudicators/rhythm.py:_staccato_heads`, `adjudicators/rhythm.py:_twin_class_from_ink`, `adjudicators/rhythm.py:_white_inside_the_head`, `adjudicators/stroke_owner.py:_false_heads`
 - `head_ink` read by EXPORT: `export.py:_ink_x_of_heads`, `export.py:_not_a_head_owned_elsewhere`
-- `head_ink` read only OFF by default: `adjudicators/aug_dot_join.py:_page_head_height`
+- `head_ink` read only OFF by default: `adjudicators/aug_dot_join.py:_page_head_height`, `adjudicators/rhythm.py:_speck_head_height`
 - `head_ink` belongs to: `--mark notehead`
 
 ### `head_ink_is_a_rest` (Q.HEAD_INK_IS_A_REST) -- LIVE
@@ -1735,7 +1735,7 @@ Which edition and movement this is; scanned or engraved.
 - `page_size` declared in `wants` (not a read): `adjudicate_duration`, `adjudicate_notehead_is_not_a_notehead`
 - `page_size` read by GATHER: `gather.py:_off_staff_own_ink_page`, `gather.py:gather_page_claims._page_head`, `page_sizes.py:far_hollow_height`, `page_sizes.py:file_document`, `page_sizes.py:size_of`
 - `page_size` read by ADJUDICATE: `adjudicators/notehead_precision.py:_hollow_ring_kept`
-- `page_size` read only OFF by default: `adjudicators/aug_dot_join.py:_page_head_height`
+- `page_size` read only OFF by default: `adjudicators/aug_dot_join.py:_page_head_height`, `adjudicators/rhythm.py:_speck_head_height`
 - `page_size` belongs to: `--mark notehead`
 
 ### `page_span` (Q.PAGE_SPAN) -- LIVE

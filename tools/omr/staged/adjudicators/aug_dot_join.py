@@ -954,7 +954,7 @@ def _page_head_height(ev: Any, page: int, head_subject: Any = None) -> Tuple[Opt
     return None, "cannot_tell"
 
 
-def dot_is_a_speck(ev: Any, box_row: Any, head_subject: Any = None) -> Optional[Dict[str, Any]]:
+def dot_is_a_speck(ev: Any, box_row: Any, head_subject: Any = None, head_height: Optional[Tuple[Optional[float], str]] = None) -> Optional[Dict[str, Any]]:
     """2.663 rule C, asked of the dot box `box_row` (its `Q.GLYPH_BOX` row) for the event `head_subject` (a note, a rest, or None). Returns None
     where the switch is off or the dot is not a speck (module note above `SPECK_IS_NOT_A_DOT_ENV`); else `{"dot", "page_share", "cell_share",
     "head_height_sp", "head_from", "reason_word"}`. Facts read, all GATHER's: `Q.PAGE_MARK`, `Q.DOT_STROKE_INK`, `Q.CELL_STAFF_SPACE`,
@@ -976,7 +976,7 @@ def dot_is_a_speck(ev: Any, box_row: Any, head_subject: Any = None) -> Optional[
         k = (float(bb[2]) - float(bb[0])) / float(v[3])       # the box's frame: page px per cell px (the box only says where, and in which frame)
     except (TypeError, ValueError, ZeroDivisionError):
         return None
-    h, src = _page_head_height(ev, sub.page, head_subject)
+    h, src = head_height if head_height is not None else _page_head_height(ev, sub.page, head_subject)
     got = is_a_speck((pm[-1].detail or {}).get("ink_px"), cell_sp * k, (di[-1].detail or {}).get("ink_px"), cell_sp, h)
     if got is None:
         return None
