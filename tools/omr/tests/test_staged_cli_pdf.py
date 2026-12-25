@@ -128,23 +128,31 @@ class TestRenderPdfWithLilypondPresent(unittest.TestCase):
 
     def test_an_underfull_bar_is_a_marked_rest_that_compiles_clean(self):
         """The POSITIVE CONTROL's sibling: same shape, one changed fact (the
-        meter). Since ROADMAP 3.5 the exporter itself applies roadmap 2.8's
-        hold-out: the underfull bar is NOT written as its own too-short
-        notes (which LilyPond would flag as a bar-check failure) but as a
-        red full-measure rest carrying the mark word -- CLAUDE.md §1,
-        "MARKED as unread and never invented", rule 8, never silence. So the
-        `.ly` must carry the mark, the exporter's own report must count it,
-        and the compile must be clean."""
-        ly_text, report = LY.to_lilypond(
-            _one_staff_page(notes=[("C4", QUARTER)],
-                           meter=_HALF_EMPTY_BAR_METER))
-        marks = report["unread_bar_marks"]
-        self.assertEqual(marks["held_out_sum"], 1)       # sanity
-        self.assertEqual(marks["written"], 1)
-        word = marks["words"]["bar_does_not_add_up"]     # read, not retyped
-        self.assertIn("\\once \\override Rest.color = #red", ly_text)
-        self.assertIn(f'^\\markup {{ "{word}" }}', ly_text)
-        self.assertNotIn("c'4", ly_text)                 # the note is held out
+        meter). Since ROADMAP 2.173 (Sean 2026-10-19: *"Written in red instead
+        of held out is the way to go"*; `OMR_RED_BARS`, ON since 2026-10-19/20)
+        the underfull bar is NOT held out as a red full-measure rest (the
+        3.5 behaviour this test was written for): what was read is WRITTEN, the
+        quarter note at its own value, under one red caption "does not add up:
+        should hold 2, counted 1 (quarters)", and the short bar is filled with
+        an invisible skip, so LilyPond compiles it CLEAN. The bar is reported
+        apart, as `bars_written_red`, never as held out and never as a bar that
+        adds up."""
+        page = _one_staff_page(notes=[("C4", QUARTER)],
+                               meter=_HALF_EMPTY_BAR_METER)
+        ly_text, report = LY.to_lilypond(page)
+        # the MusicXML report is where red bars are counted (the LilyPond
+        # report carries no `bars_written_red`); same page, same bar
+        _xml, xreport = SX.to_musicxml(page)
+        red = xreport["bars_written_red"]
+        self.assertEqual(red["bars"], 1)
+        caption = red["bars_list"][0]["words"]
+        self.assertEqual(caption,
+                         "does not add up: should hold 2, counted 1 (quarters)")
+        self.assertEqual(report["unread_bar_marks"]["held_out_sum"], 0)
+        self.assertIn(caption, ly_text)         # the caption
+        self.assertIn("c'4", ly_text)           # the note read is NOT dropped
+        self.assertIn("s1*1/4", ly_text)        # the gap is an invisible skip
+        self.assertNotIn("Rest.color", ly_text)  # and NO red rest says silence
 
         with tempfile.TemporaryDirectory() as d:
             ly_path = Path(d) / "out.ly"
