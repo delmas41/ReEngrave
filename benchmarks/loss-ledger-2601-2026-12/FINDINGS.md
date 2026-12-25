@@ -4028,3 +4028,44 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   fell to 25 GB from other lanes' old files; the manager cleared 31 GB and the lane restarted them at 17:10) -- those pages
   rest on re-adjudications of the 12-22 gathers until then; Novello not run; merging onto main conflicts at the places
   2.636 also added to (`head_place_ink.py` readers list, flags doc, data-flow, ROADMAP).
+
+## 2.637, the build: ties and slurs judged by ink (2026-12-24 15:20-18:25; a fresh Opus agent, isolated worktree, branch `lane-2.637-build` 7bbe2bd9c; STAGED ADJUDICATE with a guess written at EXPORT; switch `OMR_TIE_OR_SLUR_JUDGED_BY_INK` built OFF; the manager read the lane's nine score files `l2637b/dev/sc7/` and compared its unset arm with main; sheets NOT looked at by the manager): BUILT, 0 RIGHT -> WRONG AND 0 UNWRITTEN -> WRONG PLAIN ON HIS 9 PAGES, SWITCH UNSET = MAIN -- BUT THE GAIN IS SMALL AND THE COST IS REAL: 4 COME RIGHT (2 ties, 2 slurs, all Litolff p9), ABOUT 12 WRONG ONES TURN FROM PLAIN TO BLUE, AND 64 ARCS IN ALL TURN BLUE, MOST OF THEM RIGHT TODAY. NOT LANDED; THE CHOICE GOES TO SEAN WITH THE SPLIT
+- CAUSE (the lane's): most of what the ink rule could not settle came from two blind spots in how a curve's end finds its
+  note's ink -- a slur printed on the stem side ends at the stem's TIP, not at the head; and one printed head boxed twice
+  (each box holding half its ink), or a unison, made the end look ambiguous. Fixing both cut the "no ink end" blues from 37
+  to 21 on Litolff pp 2, 5, 9 and from 28 to 15 on Brahms.
+- PROCESS LESSON (the lane's): a "mark it blue" decision has to keep what the mark carries into the next bar. The first
+  build withdrew the blue runs and drew only the seen curve; that silently dropped real ties and with them the accidental a
+  tie carries over the barline (his B4 came out Bb4 on pp 3, 5, 9, nothing marked). So blue is written GUESSED: the run
+  keeps today's kind, drawn blue, both kinds as candidates. Measure what a marking decision does to the NOTES, not only to
+  the arcs.
+- ROUND 3's "76 | 24 CURVES NEWLY DRAWN BLUE" WAS WRONG: it took "the binder left it unbound" for "absent from the file".
+  Of them 30 | 19 are already written plain by the old path, 15 | 4 are already blue seen curves, 13 | 0 already red
+  "kind unread", 1 | 0 beside another arc; only 17 | 1 are in no mark at all. Under "an unbound curve is never asked" the
+  build draws none of them. Round 3's other figures reproduced on today's tree.
+- THE RULE AS BUILT: a curve's end belongs to the note whose own ink it reaches -- the head, or for a slur on the stem side
+  the stem's tip (never for a tie; never by a box's centre, edge or overlap); a head's place is its ledger lines, then the
+  half note's stem, then the first look agreeing with its box (never the raw ink row); one place at both ends, neighbours,
+  same accidental: a tie, otherwise a slur; the curve is asked only for a head in trouble; where the ink cannot say, the arc
+  is written blue with today's kind, never plain and never withdrawn; an unbound curve is never asked. STILL BOX: the
+  trouble test (a box overlapping another head's box by a third -- it only says when to ask); the cut of a head fused to the
+  curve's own stroke; the staff lines are staff-wide here, not local.
+- WHAT MOVED ON HIS PAGES (ON against unset, the lane's table: kept / blue by a troubled head / blue because the ink is
+  silent): Litolff p1 54 / 2 / 8; p3 78 / 2 / 7; p2 88 / 1 / 7; p5 44 / 2 / 3; p9 85 / 3 / 12 and 2 slurs turned ties; p7 40 /
+  0 / 1; p8 50 / 0 / 2; Brahms p1 162 / 0 / 12; p4 86 / 0 / 2. In all 10 blue by trouble, 54 by silence.
+- THE MANAGER'S READING OF THE SCORE FILES: every page "nothing moved" except Litolff p9 (tie wrong -> right 2, slur wrong ->
+  right 2); wrong items whose flag turns plain -> blue: Litolff slur 9 and tie 2, Brahms slur 1; wrong and still plain
+  after: Litolff ties 35 and slurs 14, Brahms 13 and 14 (out of this rule's reach: no traced curve, a line's end, a
+  misread note). The f078 written file with the switch unset is identical to main's.
+- CONTROLS: 27 real judged runs in the fixture, 72 tests; each guard fails when removed (head levels, the trouble test, the
+  stem end, the same-place rule, rule 5). Not caught by mutation: the overlap threshold inside the trouble test.
+- TESTS: the arc set passes unset (993) and ON; the whole fast tier ON gave 14,959 passed / 8 failed, all registry checks,
+  fixed and re-run as files (200 passed) -- THE WHOLE TIER WAS NOT RE-RUN ON THE FINAL HEAD (asked for in a closing round).
+  Judged tiles identical in both arms. Novello: 2 arcs turn blue, one a real slur (a cost).
+- A SHEET LOOK BY THE LANE of 50 newly blue arcs: 46 real printed arcs, 1 a beam traced as a curve (Brahms p1 Flute 18,
+  red in both arms -- the build now keeps the red over the blue), 3 unsettled.
+- OUT OF REACH, for the loss ledger: an end truly between two neighbouring heads on short arcs over quick notes; a head
+  whose ledger lines were not read; the 30 | 19 old-path plain arcs on unbound runs (retiring that fallback is a separate
+  decision); which of a unison's two heads owns the end.
+- NOT VERIFIED: the right / wrong split of the 64 blue arcs by reason (asked for); the whole fast tier on the final head;
+  Litolff judged tiles barely match full-size records; 3 sheet tiles.
