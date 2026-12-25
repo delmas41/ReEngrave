@@ -108,3 +108,18 @@ def test_clef_change_inside_a_bar_gets_no_key_mark(monkeypatch):
 def test_control_the_check_can_fail(monkeypatch):
     """The unread arm must differ from the read arm; a writer that wrote C major plain would pass `\\key` absent only by luck."""
     assert _ly(_page(), monkeypatch, True) != _ly(_page(0), monkeypatch, True)
+
+
+def test_a_key_filled_in_by_infer_stays_blue_with_the_switch_on(monkeypatch):
+    """A header key INFER filled in (2.628 r2) is written blue; the switch must not turn it plain (found on the Novello page: the first read dropped
+    five blue `\\key` overrides). The page's own key verdict is `decided` by `FILLED_KEY_INFER_DECIDER`."""
+    monkeypatch.setenv("OMR_FILLED_KEY_ONLY_KEY_BLUE", "1")
+    def page():
+        p = _page(-3)
+        for v in p["record"]["verdicts"]:
+            if v["quantity"] == Q.KEY_SIGNATURE:
+                v["decider"] = SX.FILLED_KEY_INFER_DECIDER
+        return p
+    off, on = _ly(page(), monkeypatch, False), _ly(page(), monkeypatch, True)
+    assert "KeySignature.color = #guessedColor" in off
+    assert off == on

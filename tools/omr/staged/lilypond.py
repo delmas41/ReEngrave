@@ -1384,7 +1384,7 @@ def _staff_block(rec: SX.Record, part: Sequence[SX.StaffRun], name: str,
                 # naturals (nothing is claimed in their place); the red "key?" says nobody read it. NEVER C major for a key nobody read.
                 if bar.key != prev_key:
                     if bar.key is not None:
-                        if bar.key_mark == "guessed":
+                        if bar.key_mark == "guessed" or bar.key_guess:      # a guessed change, or a header key INFER filled in (2.628 r2): blue
                             lines.append(f'{indent}  \\once \\override Staff.KeySignature.color = #guessedColor')
                         lines.append(f'{indent}  \\key {_legacy._lily_key_name(bar.key)} \\major')
                     elif isinstance(prev_key, dict):
