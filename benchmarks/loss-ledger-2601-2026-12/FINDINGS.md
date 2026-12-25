@@ -4436,3 +4436,30 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: the tracer's stopping test per case; what wrote the Cello 283 tie; the follower's cuts set on these same
   pages; "same curve" judged by apex height; (4) uses the head's box area as its ink; no third publisher; the carried
   Litolff truth.
+
+## Probe CG, round 3 -- CLOSED after three rounds (2026-12-24 19:19-19:26; the same Opus agent, read-only; STAGED; NOT looked at by the manager; files `probe-CG/r3/`: `blue.py`, `tight.py`, `instaff.py`, reading `r2/dry2.json`): THE BLUE-ONLY RULE DOES NOT HOLD AS ONE RULE. HALF A (a joined group the sort calls two heads) MARKS 6 WRONG NOTES AND TURNS 21 RIGHT ONES BLUE, ABOUT 17 WITHOUT CAUSE; HALF B (two notes written on what the sort calls one head) MARKS 8 WRONG OR EXTRA LITOLFF NOTES AND TURNS 2 RIGHT ONES BLUE -- IT PASSES, SMALL. THE SAME WALL STOOD IN ALL THREE ROUNDS, SO THE TRACE CLOSES ONTO THE LEDGER WITH THE ONE-HEAD-OR-SEVERAL READER
+- WHY HALF A FAILS (new, and a cause of its own): most of the right notes it would turn blue sit under a 2.290 group whose
+  two boxes really do span two printed heads -- but the second head is already written right by a THIRD box outside the
+  group. THE GROUPING PULLED A NEIGHBOUR'S BOX IN, and EXPORT still writes the neighbour from its own box. So "two heads
+  under one written note" is true of the ink and says nothing about whether a note is missing. The true cases have exactly
+  the same shape (Flutes 45: the neighbour Eb6 is written right by another box, yet the group's D6 should be C6); telling
+  them apart means placing the heads -- round 2's wall. One tightening tried (no blue where another box nearby wrote a
+  different pitch on the ink): it removes all 4 named wrong notes and keeps 13 right ones blue -- worse.
+- HALF A, counted: of the 6 merged pairs 4 turn blue (Flutes 45, 54; Flute 250; Horn 234; not Flute 288, Viola 293 -- the
+  sort says one head); 2 other wrong notes marked; right notes turned blue Litolff 19 (2.7 a page), Brahms 2; about 4 of
+  the 19 earned (the second head is unread on his page: f0259 p2 F3 / Ab3, p9 D3 / F3, p9 F4 / Ab4).
+- HALF B, counted (never a unison, never a stem each way): marks 8 wrong or extra Litolff notes (Flutes 45 D6, Horn 234 E5,
+  Oboe 298 F5 and Ab5, Flute 241's extra G6, f0259 p2 an extra Eb3, p5 F6, p5 F3); right notes turned blue 8, of which six
+  are the right partner of a wrong note on the same head (intended: each is the other's candidate) and the real cost is
+  ONE true stacked third (f078 p8: D5 + F5) the sort reads as one slit. Brahms: never acts. PROOF-OF-REACH LINES, for the
+  ledger: (1) one printed head with two different notes written on it -- Litolff 8 wrong or extra, 1 right pair; Brahms 0,
+  0; (2) "one printed head with two notes written on it: both are guesses, each the other's other reading; never where
+  there are two slits or a body two heads tall, never a unison, never a head with a stem up and a stem down"; (3) marks 8
+  wrong notes, turns 2 right notes blue, reads nothing, invents nothing. Under 1.2 notes a page, Litolff only: a small item
+  ready to go, not a lane of its own.
+- INSIDE THE STAFF, where heads can be placed at their own x: only Horn 234 of the nine named cases lies there; a real fix
+  on the sort's 16 in-staff calls reads 3, breaks 2 right notes, doubles 3, invents 2 -- no fix there either.
+- CLOSED WITH TWO CAUSES NAMED FOR THE LEDGER: (i) 2.290's grouping pulls a neighbour's box into a group; (ii) two hollow
+  Litolff heads a third apart touch and read as one slit. Both belong with the parked one-head-or-several reader (2.631).
+- NOT VERIFIED: "earned" against "cost" judged from the carried truth by cell and place window, not from crops; Brahms has
+  very few cases; no Novello truth.
