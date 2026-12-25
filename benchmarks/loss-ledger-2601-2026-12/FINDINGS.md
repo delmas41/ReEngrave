@@ -5273,3 +5273,54 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - What moved is the lane's final read (section "2.638 final" above): six wrong plain notes turn blue on nine pages, nothing right changed. Seventeenth switch ON since the 12-23 night re-gather; none measured on a whole movement.
 - The landing changed, beyond its brief: the lane's two "unset files nothing" tests now set the switch to 0 (empty is ON), and comments that said "unset" or "allow-list" for this switch say "switched off" / "deny-list".
 - NEXT ON THIS READER: ROADMAP 2.652, the stacked flat (Probe CK), dispatched.
+
+## 2.642 final: the PDF carries the slash a note already has in the MusicXML -- SENT TO LANDING (2026-12-24 21:48; lane head 37585b406; the manager compared the saved files himself: the unset LilyPond file is byte-identical to main's on all four records, the MusicXML is byte-identical unset and ON, and ON adds exactly 7 / 33 / 0 / 19 tremolo strokes (f013 / f0259 / f078 / br014) and no other line; he opened one engraved Brahms page and did not find a slashed note on the half he looked at -- the strokes are confirmed in the LilyPond source, the engraving by the lane's own look at pages 9-10)
+- First report and the leftovers by cause: section "Test upkeep ... and lanes 2.641 / 2.642 as first reported" above.
+- FAST TIER (switch ON, head ee1c84b48): 7 failed / 14,899 passed -- all seven one fault, the new module not listed in
+  the stage registry; one line added in `staged/reach.py`, those seven files plus the lane's own re-run ON: 208 passed.
+  The whole tier was NOT re-run after that line; the landing's run on the merged tree is the next whole run.
+- JUDGED right -> wrong 0 by construction (adjudication and MusicXML identical in both arms), not re-run.
+- NOT VERIFIED (the lane's): no real slashed eighth (the guard that adds a note's own flags is proven on a made-up case
+  only); no real stem whose heads disagree; the detector's own tremolo boxes are not covered.
+
+## 2.641 final: a mark's owner looks at the neighbouring staff -- SENT TO LANDING (2026-12-24 21:58; lane head b31c538e6; the manager scored the nine saved comparisons himself -- 7 Brahms p4 accents and 4 Litolff fermatas (p1 one, p8 three) unwritten -> right, nothing right -> wrong, judged totals the same in both arms -- and read which functions the fix round touched)
+- THE FIX ROUND (after 3 failed / 14,904 passed): no test, allowlist or gap list loosened. What each failing test was
+  saying: (seam) the new look read a head's ink place without going through the shared definition -- it now goes
+  through `head_place_ink.place_rows` and its entry function is named in `INK_READERS`; the place still comes from the
+  head's own ink or its ledger lines, never a box. (gap list) the inventory follows a helper one hop only; the entry
+  function now does every read itself. (derived checks) wiring could not see a read made in another module; the
+  decision reads the lines of its own staff and both neighbours with an explicit subject.
+- WHAT THE FIX ROUND CHANGED IN CODE (manager's read of `git diff 27393d680 b31c538e6`): only the accent look
+  (`articulation_on_the_neighbouring_staff`, its call in `adjudicate_articulation_owner`) and two lines of the
+  `INK_READERS` list; the fermata path is untouched since the Litolff reads. br014 (where the accents are) was
+  re-adjudicated on the final head: ON and unset written files byte-identical to the earlier saved ones. The Litolff
+  records were NOT re-read on the final head -- accepted, because the code their change runs through did not change.
+- INK OR BOX (the lane's): the mark's place, the note's place and the gap between them, and which of several notes in a
+  column: ink. Which notes are in the mark's column: a box, as a gate that says where to look. Staff lines: the
+  staff-wide reading (not local -- a known gap against "measure against the staff locally").
+- LEFTOVERS BY CAUSE: Brahms Contrabass 59 accent never boxed; Violin 68 accent's stem unread in its own cell; 6 Litolff
+  fermatas on the wrong side; signs left to 2.638's ground (the rule reads 3 and invents 2 on Litolff).
+- NOT VERIFIED (the lane's): the whole fast tier on the final head (the landing's run is it); the guard-removal runs
+  were not repeated after the restructuring; three guards have no real case on these pages (stem side, too far,
+  neighbour before own staff); accent reach on Litolff and fermata reach on Brahms; the 1.5-space gap on a third
+  publisher.
+
+## 2.645 final: a dynamic at the end of a word is written once, in its own bar -- SENT TO LANDING with 2.642 (one shared fast-tier run) (2026-12-24 22:06; lane head a493e039d, STAGED EXPORT, `export._place_markings`; the manager compared the saved files himself: unset MusicXML byte-identical to main on f013, f0259, f078, br014 and Novello; ON differs on f078 only, by exactly seven `<dynamics><p/>` directions removed; his own scoring of the nine comparisons: Litolff p7 `mark:dynamic` wrong -> right 7, every other page nothing moved; judged totals the same in both arms)
+- CAUSE (the lane's): a word the text reader read whole ("sempre piu p") is written as one marking at the word's start,
+  dynamic inside it; the 2.550 twin check only catches a SECOND dynamic. So the p was written with the word and again
+  in its own bar. The bar of a dynamic is already decided upstream (`dynamic_anchor`); EXPORT now asks that verdict.
+  PROCESS LESSON: the fix needed no new reading, only a join between two things the record already holds.
+- THE SEVEN: Litolff p7 Flute, Oboe, Clarinet, Bassoon, Violin, Viola, Cello; the word stays ("sempre piu"), its p goes,
+  the p in its own bar stays. Logged per word in `export.WORD_DYNAMIC_OWN_BAR_LOG`. Brahms and Novello: nothing matched.
+- INK OR BOX -- UNFINISHED BY THE INK RULE, said plainly: the letter's bar is a BOX answer (the detector letter's box,
+  its cell, the note's bar from `dynamic_anchor`), and which letters are the dynamic's own is a box answer too (letters
+  whose box stands inside the word's box). The record holds no ink extent for a dynamic letter against the barline.
+  The lane changes no value's source -- it removes a second writing of a value both readers already gave -- so it is
+  landed; the ink reading of a dynamic letter's bar is a loss-ledger item, and lane 2.644 (dynamic letters by ink)
+  is where it belongs.
+- FAST TIER (switch ON, once): 14,899 passed / 5 failed, all the lane's own (a flag-docs row's wording; stub records
+  without `observations`); fixed, the four affected files plus its own re-run (57 passed, ON and unset). The whole
+  tier was not re-run; the landing's run is it.
+- LEFTOVERS BY CAUSE: Violin 220 and Viola 220 still read `mp` -- the u of "piu" boxed as an m (a letter-reading loss,
+  2.644's ground, the same in both arms). NOT VERIFIED: the p7 page image was not looked at by the lane or the manager
+  in this round (Probe CI round 3 looked at the seven); the full-size Litolff truth is carried, not approved.
