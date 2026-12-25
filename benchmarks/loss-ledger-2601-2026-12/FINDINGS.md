@@ -6750,3 +6750,38 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: the manager re-ran none of its counts; the speck cause is proved on ONE head; the grid's 0 is fitted;
   Novello pp 4-5 (no truth) agrees on 52 of 70 decided, differs on 2 not looked at; nine disagreements between page facts
   and DECISIONS are listed in its Appendix A section 5, none resolved; the staff eraser's own code was not read.
+
+## THE DYNAMICS STUDY (ROADMAP 2.661): A DYNAMIC IS NEVER READ AS ONE MARK, ONCE, FROM THE PAGE -- 46 of the 59 reader losses; and the count was stale: 63 on his pages, not 85 (2026-12-25 13:35; Fable, read-only, 79 minutes, isolated worktree; STAGED; the study in full with its history, the hairpin half and Sean's rulings: `benchmarks/loss-ledger-2601-2026-12/dynamics-study-2026-12-25.md`; scratch `dynamics-study/` -- `ledger/fs/ledger.json`, `ledger/bra/ledger.json`, `cmpled.py`, `dynarm.py`, `run_arms.sh`, `dry1.py`-`dry3.py`, `look2.py`, `hairpins/hx_pairs.py`; sheets `out/print/questions-1225/dynamics_3_which_staff_and_doubtful_truth.png`, `hairpins_joined_ink.png`, and two DRAFTS whose boxes are not all the size of the mark, `dynamics_1_not_a_dynamic_DRAFT.png`, `dynamics_2_one_letter_seen_twice_DRAFT.png`; keys in `dynamics-study/sheets/` and `dynamics-study/hairpins/hairpins_sheet_key.txt`)
+- THE COUNT WAS STALE (the study's; CHECKED BY THE MANAGER: its two ledger files hold 35 and 28 dynamic rows, 2 and 20
+  hairpin rows): this afternoon's 53 + 32 was scored on re-reads of the 12-21/22 gathers, saved before lane 2.644's GATHER
+  reader existed (their verdicts list `dynamic_letters_ink` as missing). With its rows filed: Litolff 35 (right 298 -> 316),
+  Brahms 28 (91 -> 95); the 22 rows that left are 2.644's repair, all blue. The same fault as the ledger-line count (2.635 A):
+  A SAVED GATHER DOES NOT HOLD THE ROWS OF A GATHER READER LANDED AFTER IT. The manager's four dynamics "causes" sorted by
+  what the truth says, not by cause.
+- CAUSE (the study's; every row looked at on the page by it): the detector looks at one staff and one bar at a time, so a
+  letter printed between two staves arrives as one to five boxes, whole from one crop and cut at the edge from the other;
+  `adjudicators/text.py::adjudicate_dynamic` then decides same letter or not, which copy, how many, f or p, letter or word,
+  from box overlap, box width, box centre and fixed numbers. Groups (Litolff | Brahms): I ink that is not a dynamic letter
+  boxed as one (a letter of cresc., dimin., sempre, pizz., espr.; a tr; a rehearsal letter; a flat; a flag) 11 | 15;
+  II one printed letter seen through two crops, the cut copy kept or the small s / z dropped as "the same ink" 5 | 4;
+  III printed ON the staff lines, the s or the whole dynamic never boxed 9 | 0; IV how many and f-or-p from boxes and fixed
+  cut-offs on clean letters 5 | 0; V two dynamics in one bar, one dropped 0 | 4; VI the word reader doubles a letter 2 | 0;
+  VII which staff 0 | 4 (two marks); truth, not the reader 3 | 1. 37 of the 59 reader losses are hidden.
+- PROCESS LESSON (the study's): at least nine earlier tries at "letters from the ink" kept the box as the unit; and 2.644
+  already files facts nobody reads ("this ink is not the size of an f", "one p stroke under two p boxes").
+- DRY RUNS (the study's; verdict level except E): the ink's stroke count as the count reads 7, breaks 2 (a cut copy speaking
+  for the whole letter); a small s or z on a lone f kept reads 2, changes 0; the whole copy over the cut copy reads 1 of 6;
+  the system's other staves as a vote fixes 18, breaks 23 (cannot decide); 2.588's printed-letters switch reads 0, breaks 1.
+- PROPOSED: (1) one dynamic read once on the page-wide pass, whole, from its own ink, after the word reader -- replaces the
+  per-bar box rules; NOT yet dry-run clean on every lost and right case, needs front-end rounds; (2) until then blue, not
+  plain, where ink already measured disagrees with what was written (un-hides 8); (3) keep the small s or z on a lone f;
+  (4) hairpins: read by the two strokes (the sub-agent's prototype reads 5 of 9, re-finds 66 of 84, unchecked), and an
+  empty text box does not refuse a hairpin (3).
+- HAIRPINS (20 rows; a sub-agent's half, its counts unchecked): 9 touch a slur, beam, word or the next hairpin and are never
+  read; 3 refused by an empty text box drawn round the hairpin; 6 lost with a note; 2 with the point between two notes;
+  2 truth questions.
+- QUESTIONS FOR SEAN, in the register: a dynamic between two staves -- which staff; three carried Litolff answers against
+  the full-size print; sempre più p and p cresc. after his 12-22 "Piu F is a unified dynamic"; a guessed dynamic written
+  with its guessed spelling (2.644 today) or as a blue dyn. only (his 10-13 words) -- A DECISIONS LINE AND LANDED BEHAVIOUR
+  DISAGREE HERE; Brahms Bassoon 13; four hairpin questions.
+- NOT VERIFIED: the manager re-ran nothing; Novello has no truth; Part 1 and the hairpin half are sub-agents' work.
