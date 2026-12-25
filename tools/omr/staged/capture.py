@@ -297,6 +297,13 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "opinion of the same numbers. Consumed by `reconcile_group_owners` "
         "and by EXPORT's write-once rule.",
         None),
+    "DYNAMIC_LETTERS_INK": (
+        DERIVED_FIT,
+        "ROADMAP 2.644 (switch OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK, built OFF): how many f and p strokes, and whether an s, one "
+        "dynamic's own ink shows (the letter boxes only say where to look) -- an interpretation of the ink, not a ruler reading. Scoreless "
+        "for the ruler's reason (the detector's confidence is on each letter's row); how close each call came is in its detail. Consumed "
+        "by `adjudicate_dynamic`.",
+        None),
     "SIGN_OWN_INK": (
         DERIVED_FIT,
         "ROADMAP 2.638 (flag OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE, LANDED ON 2026-12-24): what a sign's own ink reads -- the family reader's kind "
@@ -1080,6 +1087,8 @@ READER_RASTER: Dict[str, Optional[Tuple[str, str]]] = {
     # ROADMAP 2.635 (A). The page's ORIGINAL raster (`pws.page.rgb`, staff lines left in), Otsu-thresholded once per page
     # (`_off_staff_own_ink_page`): a ledger stub is read where it shows past the head, beside the staff's outer line.
     "FIRST_LEDGER_INK": ("staged/gather.py", "_off_staff_own_ink_page"),
+    # ROADMAP 2.644. The page's ORIGINAL raster (`pws.page.rgb`), grey below 128 is ink; staff lines lifted at their measured thickness.
+    "DYNAMIC_LETTERS_INK": ("staged/dynamic_letters_ink.py", "file_page"),
     # ⚠️ ROADMAP 2.56b. Same function, same raster, the same crop: one more
     # reading of it, toward each candidate staff.
     "LEDGER_OWNER_NOTE_FIRST": ("staged/gather.py",

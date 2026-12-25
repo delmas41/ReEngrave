@@ -10,6 +10,10 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-25 -- 2.644 and 2.652 landed on the third shared test run (switches `OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK` and `OMR_STACKED_FLAT_READ_FROM_ITS_OWN_UPRIGHT` ON by default, deny-list; merges 03807ff4a and 2462dc6d3)
+
+2.644: a dynamic's letters are re-read from its own ink, the changed spelling written blue with both candidates. 2.652: the lower flat of two stacked signs is read from its own upright. Each switch is ON when unset or empty and off only for 0, false, no, off; the lane tests became truth-table tests and the 2.652 off arm sets "0". Generated docs regenerated; conflicts only in generated and table documents.
+
 ## 2026-12-24 -- 2.648 landed: the PDF writes a key only as it was read (switch `OMR_LILYPOND_KEY_ONLY_AS_READ` ON by default; lane head de966d4ab; merge 0372a623e)
 
 STAGED EXPORT (`lilypond.py`: `_collect_bars`, `_staff_block`). A staff whose key nobody read has no `\key` and a red "key?" over its first bar (never C major); a key change printed inside a line is written at its bar (read plain, guessed blue, unread red "key?" on every bar after). Deny-list: 0, false, no, off is the old file. Landed with 2.649, 2.650, 2.651 in the second combined run.

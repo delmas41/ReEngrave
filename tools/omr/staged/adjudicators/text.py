@@ -603,14 +603,14 @@ def _canonical_grand_staff_owner(ev: Evidence, owned_by: str) -> str:
     # UNCONTESTED letter). Two separate branches below.
     composed_from=(Q.DYNAMIC_LETTER, Q.GLYPH_OWNER, Q.DYNAMIC_BAND_POSITION,
                    Q.DYNAMIC_IS_NOT_A_DYNAMIC, Q.GROUP_SYMBOL, Q.STAFF_GROUP,
-                   Q.DIRECTION_WORD, Q.DYNAMIC_LETTER_NEIGHBOURS),
+                   Q.DIRECTION_WORD, Q.DYNAMIC_LETTER_NEIGHBOURS, Q.DYNAMIC_LETTERS_INK),
     scope=Kind.CELL,
     # ⚠️ ROADMAP 2.68 adds `Q.DIRECTION_WORD` and `Q.DYNAMIC_LETTER_NEIGHBOURS`:
     # a letter AMONG letters that make a KNOWN word is that word's letter
     # (`_is_a_letter_of_a_known_word`).
     wants=(Q.DYNAMIC_LETTER, Q.GLYPH_OWNER, Q.DYNAMIC_BAND_POSITION,
            Q.DYNAMIC_IS_NOT_A_DYNAMIC, Q.GROUP_SYMBOL, Q.STAFF_GROUP,
-           Q.DIRECTION_WORD, Q.DYNAMIC_LETTER_NEIGHBOURS),
+           Q.DIRECTION_WORD, Q.DYNAMIC_LETTER_NEIGHBOURS, Q.DYNAMIC_LETTERS_INK),
     # ⚠️ The subjects are the cells `Q.DYNAMIC_LETTER` speaks about --
     # OBSERVATIONS AND ABSTENTIONS ALIKE, because `subjects_for` reads
     # `log.all_rows()` and an abstention is a row. That is what makes this
@@ -999,6 +999,24 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
         w["letters"] = [i for rid in w.pop("_ids") for i in group_ids.get(rid, [rid])]
         used.extend(w["letters"])
 
+    # ROADMAP 2.644 (switch OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK, landed ON 2026-12-25): a dynamic is spelled from the letters its own ink shows. Where the
+    # ink's spelling (GATHER `Q.DYNAMIC_LETTERS_INK`) and the boxes' spelling agree nothing changes; where they differ the ink's spelling is
+    # the word, GUESSED (blue in the file), carrying both candidates (`ink_guess`); where the ink is silent or a never fired the word stands.
+    ink_guessed = 0
+    from .. import dynamic_letters_ink as _dli
+    if _dli.enabled():
+        ink_rows = ev.rows(Q.DYNAMIC_LETTERS_INK, scope=Scope.SELF_AND_DESCENDANTS, subject=system)
+        if ink_rows:
+            key_of = {r.id: r.subject.to_key() for r in rows}
+            for w in words:
+                others = [key_of[i] for o in words if o is not w for i in o["letters"] if i in key_of]
+                guess = _dli.ink_guess_for_word(ink_rows, w, key_of, others)
+                if guess is None or guess["chosen"]["value"] not in DYNAMIC_WORDS:
+                    continue
+                w["ink_guess"] = guess
+                w["text"] = guess["chosen"]["value"]
+                w["spelled"] = True
+                ink_guessed += 1
     unspellable = [w for w in words if not w["spelled"]]
     detail: Dict[str, Any] = {
         "words": words, "letters": len(kept),
@@ -1045,6 +1063,9 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
     if letters_of_the_word:
         # ROADMAP 2.331 fix A: letters whose ink is a read word's own letter (every twin asked at once)
         detail["letters_of_the_word_ink"] = letters_of_the_word
+    if ink_guessed:
+        # ROADMAP 2.644: words whose spelling the dynamic's own ink gave (each carries `ink_guess`; written blue)
+        detail["words_spelled_from_their_ink"] = ink_guessed
     if unspellable and not any(w["spelled"] for w in words):
         # ⚠️ Only the whole-cell case narrows. A cell holding one good `ff` and
         # one unspellable `s` has DECIDED something, and reporting it as

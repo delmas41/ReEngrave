@@ -375,6 +375,9 @@ STAGE_OF_FILE = {
     "slash_in_order.py": "GATHER",
     # ROADMAP 2.285: files the `owner: accidental_ink` `Q.CLAIMED_AREA` rows from its hook line in `gather.gather()`.
     "page_accidental_ink.py": "GATHER",
+    # ROADMAP 2.644 (switch OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK, landed ON 2026-12-25): files `Q.DYNAMIC_LETTERS_INK` from its hook line in `gather.gather()`;
+    # its `ink_spelling` / `reading_for_word` are pure functions ADJUDICATE's `adjudicate_dynamic` calls.
+    "dynamic_letters_ink.py": "GATHER",
     # ROADMAP 2.404 r2: files the BOXED accidentals' own-ink `owner: accidental_ink` claims from its line on the page-wide pass (`page_pass.CALLS`).
     "not_a_note_first.py": "GATHER",
     # ROADMAP 2.269 step 1: files `unit: page_ink` `Q.CLAIMED_AREA` rows from its hook line in `gather.gather()`.
