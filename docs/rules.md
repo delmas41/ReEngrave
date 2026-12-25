@@ -127,9 +127,10 @@ The one question that decides a stage: **does the answer FOLLOW, or is it
 merely BEST?** EVALUATE goes silent where two answers both fit; INFER alone
 chooses between them, only among a reader's own candidates, and never
 overturns a DECIDED verdict. EXPORT refuses to argmax a narrowing and
-RAISES rather than silently dropping a notehead. Until further notice every
-test is GATHER + ADJUDICATE only (Sean, 2026-09-30). The record, the
+RAISES rather than silently dropping a notehead. The record, the
 adjudicators, the derived checks: `docs/staged-internals.md`.
+
+**Every lane is tested with all five stages running** (Sean, 2026-12-25). From 2026-09-30 the rule here read "Until further notice every test is GATHER + ADJUDICATE only" (Sean that day: refine the first two stages' reading first). Asked on 2026-12-25 *"Do we still use the infer style layers?"* and told that both later stages run on every read and landing -- INFER on by default with 7 of its 8 rules, EVALUATE's 17 rules writing mostly plain -- while this file still said tests stop after the first two, Sean: *"I want all layers running - you can take that old rule out"*. OURS: a lane's tests, dry runs and page reads go through EVALUATE, INFER and EXPORT, and its proof is the written file; `--through adjudicate` stays only where a rule names it (new detector weights, section 7). The one INFER rule held off since 2026-10-15 (`OMR_INFER_LEDGER_OWNER_HEADS`, held until the Litolff failures are understood) is a held RULE, not a stage, and is not turned on by this.
 
 ### 3.4 Claim order
 
@@ -383,6 +384,8 @@ rule here or a DECISIONS line — not a handoff.
 ### 6.10 Three test-time rules
 
 **Three test-time rules** (Sean, 2026-12-23, asked whether there are faster ways to get the same tests done and shown these: *"Yes adopt them"*; the wording is ours): (1) a lane runs the whole fast tier ONCE, with its switch ON, on its final head, and with the switch unset only its symbol's test set -- the unset arm is proven by the exported file being byte-identical; the landing's fast tier on the merged tree is the second whole run. (2) A lane's page reads come LAST, on its final code, and are the proof: the manager compares and scores the lane's saved files and reads the pages again only where code changed after the read. (3) Agents build in parallel, but at most two lanes are in their test-and-read phase on the machine at once.
+
+**Rule (1) changed 2026-12-25: lanes share one landing run.** On 2026-12-24, with the machine at load 60 and five lanes waiting for a test slot, Sean asked *"How many of the lanes waiting for a machine run can be combined?"* and, asked whether three builds that had not had their own whole test run might share one combined run at landing, said *"Yes"*. That night nine lanes landed on two shared runs (15,250 and 15,321 passed, 0 failed; 21 and 19 minutes of test time where nine separate landings would have run nine tiers); no failure had to be traced to a lane. Asked on 2026-12-25 *"Should lanes sharing one landing test run become the standing rule, or stay tonight only?"* -- Sean: *"Standing rule"*. The wording is OURS: the whole fast tier runs once for all lanes ready together, at their shared landing on the merged tree with no switch set (every landed switch is ON by default there); a lane itself runs its symbol's whole test set with its switch ON and unset, the registry, flag and document checks, and its page reads; a failure in the shared run is traced to its lane by the files the failing test exercises and that lane is dropped from the run, never the run repeated for all. What the rule gives up, said plainly: a lane no longer learns of a far-off test it broke until the landing. Rules (2) and (3) are unchanged.
 
 ### 6.11 Tests
 

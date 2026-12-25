@@ -2152,7 +2152,7 @@ def _wedge_reading(shape_row):
              "owned_by_another_staff", "on_a_barline", "on_a_stroke",
              "wedge_without_a_head", "wedge_points_away",
              "beside_a_head_in_its_dot_space", "ink_owned_by_another_mark",
-             # ROADMAP 2.629 (`OMR_STACCATO_DOT_ON_ITS_OWN`, built OFF): `staccato_ink.REASONS`
+             # ROADMAP 2.629 (`OMR_STACCATO_DOT_ON_ITS_OWN`, LANDED ON 2026-12-23, default ON): `staccato_ink.REASONS`
              "one_piece_with_another_mark", "a_words_full_stop", "ink_of_a_read_dynamic"),
     mode=Mode.ADDITIVE,
     subjects_from=Q.AUG_DOT,
@@ -2344,8 +2344,8 @@ def adjudicate_dot_role(ev: Evidence) -> Ruling:
                 return Ruling(value=None, reason="wedge_points_away",
                               used=wused, detail=wdetail)
             if owner is None:
-                # ⚠️ ROADMAP 2.180 (`OMR_DOT_POSITION_OVER_WEDGE`, default
-                # OFF): no head stands above or below for the wedge to point
+                # ⚠️ ROADMAP 2.180 (`OMR_DOT_POSITION_OVER_WEDGE`, LANDED ON
+                # 2026-10-20, default ON): no head stands above or below for the wedge to point
                 # at, but one stands immediately LEFT with the mark at its own
                 # dot step -- the engraving rule (a dot stands in a space right
                 # of its note) outranks a shape cut that a touching staff line
@@ -2427,7 +2427,7 @@ def adjudicate_dot_role(ev: Evidence) -> Ruling:
         if dist < best_dist:
             best_dist, best_owner = dist, key
     if best_owner is not None:
-        # ROADMAP 2.629 (`OMR_STACCATO_DOT_ON_ITS_OWN`, built OFF): a decided staccato is asked whether it is a dot at all and which head stands nearest
+        # ROADMAP 2.629 (`OMR_STACCATO_DOT_ON_ITS_OWN`, LANDED ON 2026-12-23, default ON): a decided staccato is asked whether it is a dot at all and which head stands nearest
         return _staccato_on_its_own_if_on(ev, Ruling(value="staccato",
                       reason="centred_and_offset_from_a_head", used=used,
                       detail={**detail, "owner": best_owner,
@@ -2533,7 +2533,7 @@ REACH_STEM_MIN_SPACES = 2.0
 
 
 # ════════════════════════════════════════════════════════════════════════════
-# ROADMAP 2.629 (`OMR_STACCATO_DOT_ON_ITS_OWN`, built OFF, allow-list) -- A STACCATO IS A SMALL ROUND DOT STANDING ON ITS OWN, AND IT BELONGS TO THE
+# ROADMAP 2.629 (`OMR_STACCATO_DOT_ON_ITS_OWN`, LANDED ON 2026-12-23, default ON, deny-list) -- A STACCATO IS A SMALL ROUND DOT STANDING ON ITS OWN, AND IT BELONGS TO THE
 # NOTE WHOSE HEAD STANDS NEAREST IT, ON EITHER STAFF. The rules, their nevers and their evidence: `staccato_ink.py`'s module docstring. These helpers
 # read the record for them; they run only on a dot `adjudicate_dot_role` already DECIDED "staccato" (never an augmentation dot, never an abstention:
 # 2.243's guard -- a dot is never refused on an arc's claim -- is untouched, since rule A asks no claim but its own note's, a read word's and a read
@@ -3804,7 +3804,7 @@ def _at_level_value(base: float, level: int, n_dots: int) -> float:
 # neighbour's stem flush against its box, made a half. NOT CONFIRMED: the flush window and the stem length (measured on Brahms 317803
 # only); they NARROW (flagged, candidates kept) wherever the ink reads the head FILLED.
 OPEN_HEAD_ON_STEM_ENV = "OMR_OPEN_HEAD_ON_STEM"
-#: ROADMAP 2.173 (Sean 2026-10-19 "Do both"): a WHOLE value is decided only for a hollow head no stem touches. DEFAULT OFF until landed.
+#: ROADMAP 2.173 (Sean 2026-10-19 "Do both"): a WHOLE value is decided only for a hollow head no stem touches. LANDED ON 2026-10-19/20 (default ON).
 WHOLE_NEEDS_HOLLOW_NO_STEM_ENV = "OMR_WHOLE_NEEDS_HOLLOW_NO_STEM"
 
 
@@ -4690,8 +4690,8 @@ def _tip_abs(ev: Evidence, cell, own_stems):
 
 # ════════════════════════════════════════════════════════════════════════════
 # ROADMAP 2.243 (Sean 2026-10-30: "I don't want to undo gather changes - I want to rework later stages to function better with the new
-# info"; the precedent is 2.235 above). TWO MORE READERS CONSULT THE CLAIMS, each behind its own flag, default OFF until Sean's tiles
-# (docs/flags-2026-09.md): the augmentation-dot ROLE reader (`OMR_DOTS_HONOUR_CLAIMS`) and the beam reader (`OMR_BEAMS_HONOUR_CLAIMS`).
+# info"; the precedent is 2.235 above). TWO MORE READERS CONSULT THE CLAIMS, each behind its own flag, LANDED ON 2026-10-30 after Sean's tiles
+# (default ON; docs/flags-2026-09.md): the augmentation-dot ROLE reader (`OMR_DOTS_HONOUR_CLAIMS`) and the beam reader (`OMR_BEAMS_HONOUR_CLAIMS`).
 # Both read the cell's `Q.STROKE_OWNER` verdict (strokes DECIDED / MERGED to a mark) and the strokes the box stands on; neither measures
 # anything new and neither has a cut-off. A stroke that is CONTESTED, unclaimed, or the reader's own kind's stays as it was (rule 8).
 # ════════════════════════════════════════════════════════════════════════════
@@ -4996,7 +4996,7 @@ def _beam_keeps_head_black_inputs(ev: Evidence, cell, head_box, one_beam: Option
                    Q.HEAD_INK,
                    # ROADMAP 2.402 (`OMR_BEAMS_READ_ON_THE_PAGE`, built OFF, now default ON): the beams the stem's tip carries, read once on the page from the band ink
                    Q.BEAM_INK_AT_STEM,
-                   # ROADMAP 2.634 (`OMR_BEAM_ON_THE_STEM_KEEPS_THE_HEAD_BLACK`, built OFF): a tremolo stroke on the head's stem keeps a hollow head hollow
+                   # ROADMAP 2.634 (`OMR_BEAM_ON_THE_STEM_KEEPS_THE_HEAD_BLACK`, LANDED ON 2026-12-24, default ON): a tremolo stroke on the head's stem keeps a hollow head hollow
                    Q.STEM_SLASH),
     scope=Kind.GLYPH,
     # ⚠️ `Q.STEM_SLASH` JOINS AT ROADMAP 2.71: a beam stroke that is a read
@@ -5408,7 +5408,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
     # Brahms half chord, p8 0/2/7, into a quarter.)
     beam_looked = (None if one_beam is None or one_beam.get("why") == "no_strokes_in_cell"
                    else "one_count:" + str(one_beam["state"]))
-    # ROADMAP 2.634 (`OMR_BEAM_ON_THE_STEM_KEEPS_THE_HEAD_BLACK`, OFF unless set): a head read hollow whose own stem carries a beam joined to another
+    # ROADMAP 2.634 (`OMR_BEAM_ON_THE_STEM_KEEPS_THE_HEAD_BLACK`, LANDED ON 2026-12-24, default ON): a head read hollow whose own stem carries a beam joined to another
     # stem's black head is BLACK (2.43 read the other way) -- asked BEFORE 2.43 zeroes the count, so the beam is weighed, never thrown away. Never a
     # tremolo (a stroke across this one stem; every head on the beam hollow). The fill reading overridden is kept with its margin.
     beam_black = None
@@ -7035,7 +7035,7 @@ def _second_group_of(g, groups, second_ok):
 
 
 def _join_ink_seconds(ev: Evidence, groups: List[List[int]]) -> int:
-    """ROADMAP 2.625 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, built OFF). THE RULE, Sean's: *"stem shares seconds which put note heads
+    """ROADMAP 2.625 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, LANDED ON 2026-12-23, default ON). THE RULE, Sean's: *"stem shares seconds which put note heads
     on both sides of the stem"* (2026-10-26); *"any 2 notes that are a step away will always be on opposite sides of the stem"*
     (2026-12-22). OURS, as a musician says it: two heads a line and the next space apart, found along ONE stem's ink on opposite sides of
     it (the higher on the right), sound together -- one event at that stem. Read from INK: `Q.HALF_NOTE_HEAD_PLACE` decided with

@@ -822,7 +822,7 @@ def file_one_claims(log: Any, pws: Any, oh: Optional[OneHeads], *, progress: boo
     """ROADMAP 2.290 step 4 (flag `OMR_PAGE_HEAD_LEDGER`): one `Q.CLAIMED_AREA` row per head that claims a stroke (section doc), and one census row.
     AFTER every earlier page-wide claim (accidental ink, 2.285, is the last before the heads); the ledger's one settle in ADJUDICATE keeps every earlier
     claim's ink (tier 0 / 1), so nothing here re-reads them.
-    ROADMAP 2.623 round 6, step 1 (switch `OMR_SLASH_READ_IN_ORDER_BY_INK`, built OFF; `page_map` is read only with it on): the slash is read AFTER the heads, so
+    ROADMAP 2.623 round 6, step 1 (switch `OMR_SLASH_READ_IN_ORDER_BY_INK`, LANDED ON 2026-12-23, default ON; `page_map` is read only with it on): the slash is read AFTER the heads, so
     the head's turn asks the ink first (`slash_in_order.head_turn`). Sean 2026-12-23: *"It shouldn't be confused with hollow notehead that are disconnected
     because they only run in one side of the stem - slashes are on both sides"*. RULE (ours, in his words' direction): a notehead stands on ONE side of its
     stem; a head with two thirds or more of its own ink (its page strokes; for a head the stroke map fused with a staff line or a neighbour, the read ink

@@ -2811,7 +2811,7 @@ def _farhead_ledger_enabled() -> bool:
         not in ("0", "", "false", "no", "off")
 
 
-#: ⚠️ ROADMAP 2.56b's own switch, DEFAULT OFF until Sean has seen the sheet: the
+#: ⚠️ ROADMAP 2.56b's own switch, DEFAULT ON since 2026-10-07 (Sean): the
 #: far-head note-first look is ALSO run toward each candidate staff (the head's
 #: own and the next staff beyond it), filed as `Q.FAR_HEAD_OWNER_LEDGER`, and
 #: `adjudicate_glyph_owner` reads it (Sean 2026-09-28: the ledgers name the
@@ -17168,7 +17168,7 @@ def gather_clef_slot_claim(log: Log, pws: Any, cells: Sequence[Any], local: Dict
                            detections: Dict[str, List[Any]], *, progress: bool = False,
                            stroke_cells: Optional[Dict[Tuple[int, int, int, int], Any]] = None) -> None:
     """`Q.CLAIMED_AREA` rows of owner `clef` for a staff that has NO clef claim of its own -- ROADMAP 2.208, flag `OMR_CLEF_SLOT_CLAIM`
-    (default OFF; needs `OMR_CLAIMED_REGISTER`).
+    (default ON since 2026-10-26; needs `OMR_CLAIMED_REGISTER`).
 
     PATH: STAGED GATHER, PAGE raster. AFTER `gather_key_object` (reads the key claim's left edge). WHY (2.205 tile 5, Litolff p4 staff 8,
     measured): `gather_claimed_register` files a clef claim only from a located clef (cell 0 frame, or a header-window read that
@@ -17816,7 +17816,7 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
     # ROADMAP 2.407 r3: a dynamic's letters are read on the page canvas (staff lines erased: a letter crossing a line is not one run with it), the beam and stems on the render
     letter_canvas = (_canv == 0) if (_canv is not None and getattr(_canv, "shape", None) == getattr(binary, "shape", None)) else None
     from . import page_tremolo as _PTR
-    _slash_letters_on = _PTR.in_order_enabled()                    # ROADMAP 2.623 round 6 step 2 (switch OMR_SLASH_READ_IN_ORDER_BY_INK, built OFF)
+    _slash_letters_on = _PTR.in_order_enabled()                    # ROADMAP 2.623 round 6 step 2 (switch OMR_SLASH_READ_IN_ORDER_BY_INK, LANDED ON 2026-12-23, default ON)
     from .adjudicators import notehead_precision as _NPH
     _heads_back_on = _NPH.hollow_head_on_a_dynamic_enabled()        # ROADMAP 2.626 round 2 (switch OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING, LANDED ON 2026-12-24, default ON)
     _page_heads: Dict[str, Optional[Tuple[float, float]]] = {}
@@ -17975,7 +17975,7 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
             marks = _page_boxes(sys_idx, lambda n: n.startswith(DYNAMIC_SPARES) and not n.startswith(("stem", "beam")))
             _nl = None
             if _slash_letters_on and page_map is not None:
-                # ROADMAP 2.623 round 6, step 2 (switch OMR_SLASH_READ_IN_ORDER_BY_INK, built OFF): a straight slanted bar running on through a note's stem is no letter's stroke
+                # ROADMAP 2.623 round 6, step 2 (switch OMR_SLASH_READ_IN_ORDER_BY_INK, LANDED ON 2026-12-23, default ON): a straight slanted bar running on through a note's stem is no letter's stroke
                 from . import slash_in_order as _SIO
                 _nl = _SIO.letters_not_through_a_stem(pws, page_map, area)
             m, stems = _WI.letter_parts(binary == 0, area, sp_, canvas=letter_canvas, not_letters=_nl)
@@ -20105,7 +20105,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # ROADMAP 2.276 (flag OMR_PAGE_TREMOLO, default ON): every tremolo slash read ONCE on the page map and claimed (owner `tremolo`, layer "tremolo" in
             # `claim_order.LAYERS`, BEFORE the head layer). The READ is handed the detector's head boxes (the micro test's winner); the CLAIM stands before the head claim.
             from . import page_tremolo as _page_tremolo
-            # ROADMAP 2.623 round 6 (switch OMR_SLASH_READ_IN_ORDER_BY_INK, built OFF): with it ON the slash is read in Sean's order -- after the head claim, the accidental
+            # ROADMAP 2.623 round 6 (switch OMR_SLASH_READ_IN_ORDER_BY_INK, LANDED ON 2026-12-23, default ON): with it ON the slash is read in Sean's order -- after the head claim, the accidental
             # ink and the beam ink (the call below `gather_beam_ink`; `claim_order.TREMOLO_ORDER_WITH`). OFF: here, exactly as before.
             _slash_in_order = _page_tremolo.in_order_enabled()
             if not _slash_in_order:
@@ -20140,9 +20140,9 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             if _slash_in_order:
                 # ROADMAP 2.623 round 6: the slash, read and claimed AFTER the heads, the accidental ink and the beams (his order, 2026-10-16), by the earlier claims' ink
                 _page_tremolo.gather_page_tremolo(log, pws, cells, local, detections, page_map_pre, progress=progress)
-            # ROADMAP 2.274 step 1 (flag OMR_PAGE_ARCS, default OFF): the arcs read from the PAGE ink, one run each, across barlines / stems / heads; the detector's arc
+            # ROADMAP 2.274 step 1 (flag OMR_PAGE_ARCS, LANDED ON 2026-11-16, default ON): the arcs read from the PAGE ink, one run each, across barlines / stems / heads; the detector's arc
             # boxes are only witnesses. LAST of the page-wide ink readers (claim order: after staff lines, barlines, clef / key / meter, words, hairpins and heads
-            # are claimed or blanked). Files `Q.PAGE_ARC` rows only; claims nothing, decides nothing, NOTHING READS THE ROWS (step 2 binds them).
+            # are claimed or blanked). Files `Q.PAGE_ARC` rows only; claims nothing, decides nothing; step 2 (`page_arc_bind`, ROADMAP 2.305) reads the rows and binds them.
             from . import page_arcs as _page_arcs
             _page_arcs.gather_page_arcs(log, pws, cells, local, page_map_pre, progress=progress)
         # ROADMAP 2.614 (flag OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM, default ON): a half note's head read along its stem, at each line and space,

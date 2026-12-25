@@ -1,5 +1,5 @@
 """ROADMAP 2.402 -- BEAMS ARE READ ONCE ON THE PAGE, FROM THEIR INK (STAGED GATHER reader + the ADJUDICATE join; flag `OMR_BEAMS_READ_ON_THE_PAGE`,
-built OFF, deny-list form: unset = OFF until landed).
+LANDED ON 2026-12-10, default ON, deny-list form: unset = ON; 0, false, no or empty disables).
 
 THE RULE, as a musician reads it: a beam is a thick straight band of ink that runs between stems; a beamed note carries as many beams as there are
 bands stacked at its stem's end, counted from the tip inward (the stem runs on through the inner beams to the outer one). The outer beam runs on to

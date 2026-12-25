@@ -24,6 +24,7 @@ from .. import record as R
 from .. import one_ink as _one_ink
 from .. import arc_claim as _arc_claim
 from .. import second_on_one_stem as _second_on_one_stem
+from .. import far_tie_by_ledger_count as _far_tie
 from .. import arc_open_end as _AOE
 from .. import hairpin_bind as _hairpin_bind
 from .. import accidental_shape as _acc_shape
@@ -322,9 +323,9 @@ def _note_first_ledger_owner(ev: Evidence) -> Optional[Tuple[str, Tuple[str, ...
 #: it and calls it at ADJUDICATE time.
 
 
-#: ROADMAP 2.58d (lane-stem-owner) -- DEFAULT OFF until Sean has adjudicated
-#: `out/print/stem_owner/`; an allow-list (CLAUDE.md §7), so a typo leaves it
-#: off. Read at ADJUDICATE time. The GATHER row (`Q.HEAD_STEM_REACH`) is filed
+#: ROADMAP 2.58d (lane-stem-owner) -- DEFAULT ON since 2026-10-08 (Sean: "if they
+#: pass then implement them"; `out/print/stem_owner/`); a deny-list (CLAUDE.md §7),
+#: so only 0 / false / no / off / empty disables it. Read at ADJUDICATE time. The GATHER row (`Q.HEAD_STEM_REACH`) is filed
 #: either way: evidence is recorded, this flag only says whether it is read.
 STEM_OWNER_ENV = "OMR_STEM_OWNER"
 
@@ -3725,7 +3726,7 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
     # ROADMAP 2.369 r2 (a): `OMR_ARC_SECOND_IS_NOT_BETWEEN` only turns "a slur over notes" into the tie it is; a refusal never becomes a write by it (Litolff tile 2, Sean: ledger lines)
     between_full = _arc_claim.heads_between(hl, hr, between_pool, usable, seconds=False) if _arc_claim.second_not_between_enabled() else between
     if (between or between_full) and _second_on_one_stem.enabled() and Q.HALF_NOTE_HEAD_PLACE in ev._spec.wants:
-        # ROADMAP 2.625 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, built OFF): the other head of an end's second, found along ONE stem's ink on
+        # ROADMAP 2.625 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, LANDED ON 2026-12-23, default ON): the other head of an end's second, found along ONE stem's ink on
         # the other side of it, sounds WITH that end (one chord at the stem: Sean 2026-10-26) -- it is never a note the arc passes, whatever
         # its box's centre (2.369 r2's box test misses a head boxed a place off or twice: full-size p2 Horns 49 D5 -> 50 D5, his tie)
         mates = _ink_second_mates(ev, (lk, rk), heads)
@@ -3898,6 +3899,22 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
                 follows_guess = g_rel
             else:
                 relation, b["relation_source"] = g_rel, "head_place_guessed"
+    far_tie = None
+    if relation == "conflict" and _far_tie.enabled():
+        # ROADMAP 2.651 (`OMR_FAR_TIE_ACROSS_BARLINE_BY_LEDGER_COUNT`, LANDED ON 2026-12-24; page-facts s3, Sean 2026-10-27: a far head is placed by its ledger lines
+        # only): two notes beyond the staff joined by an arc across the barline stand at one line or space when counting each note's own ledger lines puts
+        # them there; the boxes' heights never overrule that count. NEVER inside one bar, never where the two counts differ, never a count found at the box
+        # (`far_tie_by_ledger_count.judge`). The binder then binds as it does for agreeing places.
+        def _pv(k_):
+            v_ = ev.verdict(Q.NOTEHEAD_POSITION, subject=rows[k_].subject)
+            return None if v_ is None else dict(outcome=v_.outcome, value=v_.value, reason=v_.reason, detail=v_.detail)
+        far_tie, _ft_why = _far_tie.judge(sa, sb, src_a, src_b, _pv(lk), _pv(rk), hl["cell"], hr["cell"],
+                                          tall=bool(b["left"].get("tall") or b["right"].get("tall") or lone), guessed=g_rel is not None)
+        if far_tie is not None:
+            relation, rsrc = "same", _ft_why
+            b["relation_source"], b["far_tie_by_ledger_count"] = _ft_why, far_tie
+        else:
+            b["far_tie_by_ledger_count_refused"] = _ft_why
     contested = None
     if relation == "conflict" and sa is not None and sb is not None and abs(sa - sb) == 1:
         from .. import head_hole_position as _hhp
@@ -3985,6 +4002,8 @@ def _page_binding(ev: Evidence, arc: Any, page_run: Any = None) -> Optional[Dict
         # (no head is found with it off).
         b["kind_follows_guessed_head"] = {"chosen": b["kind"], "candidates": [b["kind"], "slur" if b["kind"] == "tie" else "tie"],
                                           "why": "an_arc_at_a_head_the_page_found"}
+    if far_tie is not None and b.get("kind") == "tie" and not b.get("kind_follows_guessed_head") and _far_tie.mode() == _far_tie.MODE_GUESSED:
+        b["kind_follows_guessed_head"] = _far_tie.guessed_carrier()          # ROADMAP 2.651, the manager's choice: written blue
     return b
 
 

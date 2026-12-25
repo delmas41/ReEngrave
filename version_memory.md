@@ -10,6 +10,21 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-24 -- 2.648 landed: the PDF writes a key only as it was read (switch `OMR_LILYPOND_KEY_ONLY_AS_READ` ON by default; lane head de966d4ab; merge 0372a623e)
+
+STAGED EXPORT (`lilypond.py`: `_collect_bars`, `_staff_block`). A staff whose key nobody read has no `\key` and a red "key?" over its first bar (never C major); a key change printed inside a line is written at its bar (read plain, guessed blue, unread red "key?" on every bar after). Deny-list: 0, false, no, off is the old file. Landed with 2.649, 2.650, 2.651 in the second combined run.
+
+## 2026-12-24 -- 2.651 landed: a tie across a barline between two far heads by their ledger counts (switch `OMR_FAR_TIE_ACROSS_BARLINE_BY_LEDGER_COUNT` ON by default; lane head 8ea05af96; merge 990bb8cb0)
+
+STAGED ADJUDICATE (`ownership._page_binding`, rule in `far_tie_by_ledger_count.py`). Two notes beyond the staff joined by an arc across the barline stand at one line or space when each note's own ledger lines count them there; the boxes' heights never overrule the count. 9 ties written, 6 pitches wrong -> right on the Litolff truth pages, nothing right changed. `..._MODE` stays `plain`. Deny-list.
+
+## 2026-12-24 -- 2.649 round 1 landed: the check `staged.stale_default_text` (no switch; lane head 3913906db; merge c8e4c5230)
+
+STAGED upkeep, a derived check in `check.py` and `reach.py` plus wording fixes in about 20 files; no behaviour changed. It finds words that say the opposite of what a switch's own function returns. Open 0 on the merged tree. Round 2 (removal) not started.
+
+## 2026-12-24 -- 2.650 round 1 landed: the tool `staged/provenance.py` and the check `staged.provenance` (no switch; lane head 2288c4a54; merge f3a22c1b8)
+
+Says where each written value was read (ink or box). 16 open findings. Nothing in the pipeline imports it. Round 2 (file the words) not started.
 ## 2026-12-24 -- ROADMAP 2.646 LANDED (branch test-upkeep-1224, head 74a3ed38c; merge <filled by the landing run>): test upkeep, tests only
 
 Six stale slow-tier tests in `test_staged_export.py` and `test_staged_cli_pdf.py` re-pinned to Sean's rulings of 2026-10-14, 2026-10-19 and the 2026-11-23 relocation default. STAGED EXPORT summary (`__main__.py`): the printed accounting line "total bars marked red" now adds the bars written red to the unread marks; no written file changes. Nine pure unit-test files measured into `durations.json` and so in the fast tier (+162 tests); the tenth (`test_staff_course_2_529`) was left out so `test_key_consensus` stays in. No switch. Still failing in the slow tier, untouched: one `test_staged_weight_routing` test and three `test_staged_meaning` tests. The LilyPond report has no `bars_written_red`.

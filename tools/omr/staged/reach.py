@@ -372,7 +372,7 @@ STAGE_OF_FILE = {
     "page_heads.py": "GATHER",
     # ROADMAP 2.276: files the `owner: tremolo` `Q.CLAIMED_AREA` rows from its hook line in `gather.gather()`.
     "page_tremolo.py": "GATHER",
-    # ROADMAP 2.623 round 6 (switch OMR_SLASH_READ_IN_ORDER_BY_INK, built OFF): the slash read in Sean's order and from ink; files the `owner: tremolo`
+    # ROADMAP 2.623 round 6 (switch OMR_SLASH_READ_IN_ORDER_BY_INK, LANDED ON 2026-12-23, default ON): the slash read in Sean's order and from ink; files the `owner: tremolo`
     # `Q.CLAIMED_AREA` rows from `page_tremolo.gather_page_tremolo` with the switch on.
     "slash_in_order.py": "GATHER",
     # ROADMAP 2.285: files the `owner: accidental_ink` `Q.CLAIMED_AREA` rows from its hook line in `gather.gather()`.
@@ -510,7 +510,10 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.637: pure rules and the switch (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`, LANDED ON 2026-12-24) for a tie or slur judged by its ink -- read by
     # `ownership._ties_and_slurs_judged_by_ink` (the page arc pass's last step) and the exporter's guessed arc words; files no row of its own.
     "tie_or_slur_by_ink.py",
-    # ROADMAP 2.629: pure rules and the switch (`OMR_STACCATO_DOT_ON_ITS_OWN`, built OFF) for a staccato dot standing on its own and the head nearest it,
+    # ROADMAP 2.651: the pure rule and the switch (`OMR_FAR_TIE_ACROSS_BARLINE_BY_LEDGER_COUNT`, LANDED ON 2026-12-24) for a tie across the barline between two
+    # notes beyond the staff, judged by each note's own ledger lines -- read by `ownership._page_binding`; files no row of its own.
+    "far_tie_by_ledger_count.py",
+    # ROADMAP 2.629: pure rules and the switch (`OMR_STACCATO_DOT_ON_ITS_OWN`, LANDED ON 2026-12-23, default ON) for a staccato dot standing on its own and the head nearest it,
     # read by `rhythm._staccato_on_its_own` and `export._place_dot_role_marks`; files no row of its own.
     "staccato_ink.py",
     # ROADMAP 2.640: pure rules and the switch (`OMR_SEEN_AND_NOT_WRITTEN_GETS_A_RED_WORD`, LANDED ON 2026-12-24) for the exporter's red word at the spot of a mark seen
@@ -587,6 +590,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.331 step 3. The generated data-flow map (`docs/data-flow.md`): reads the SOURCE of every stage, calls the flag predicates under
     # the defaults, files no row and decides nothing (`DERIVED_CHECK = True`). `reach.live_producers` / `reason_words` use its derivation.
     "flow_map.py",
+    # ROADMAP 2.650 round 1. The provenance registry and table (`python3 -m tools.omr.staged.provenance`): READS a saved record and its written
+    # file and says, per written value, whether ink or a box answered; files no row, names no quantity to a stage, decides nothing (`DERIVED_CHECK = True`).
+    "provenance.py",
     # ⚠️ ROADMAP 3.4. `review/server.py` is the STAGE REVIEW viewer: it
     # SHOWS a saved record to a human and writes his corrections to a
     # sidecar. It runs no stage and decides nothing — its export figures are
@@ -651,6 +657,10 @@ NOT_A_STAGE = frozenset({
     # written and false the moment the trees met, which is exactly the
     # 'merged tree is the one thing nobody runs' hazard.
     "brakes.py",
+    # ROADMAP 2.649. `stale_default_text.py` is a DERIVED CHECK (`DERIVED_CHECK = True`): it NAMES every `OMR_*` switch in order
+    # to compare each default (found by CALLING the switch's own function) with the words written beside it, and reads no
+    # quantity at run time.
+    "stale_default_text.py",
     # ⚠️ `trace.py` is the ninth derived check, and the only one that is
     # PER-SUBJECT rather than aggregate: given a saved record and a subject
     # key it replays what each stage DID to that symbol, and given a family
@@ -791,7 +801,7 @@ NOT_A_STAGE = frozenset({
     "half_note_heads_along_stem.py",
     # ROADMAP 2.625. `second_on_one_stem.py` is PURE (a `Q.HALF_NOTE_HEADS_ALONG_STEM` row's detail in, the one-stem second or None out; no
     # log, no quantity filed) -- read by `adjudicators.position.adjudicate_half_note_head_place`, `rhythm.adjudicate_event`,
-    # `ownership._page_binding` and EXPORT's grouping; behind OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER (built OFF).
+    # `ownership._page_binding` and EXPORT's grouping; behind OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER (LANDED ON 2026-12-23, default ON).
     "second_on_one_stem.py",
     # ROADMAP 2.177. `meter_object.py` is PURE (a page raster, five line rows and a staff space in, an area out: no log, no cell, no
     # quantity named) -- `gather.gather_meter_object` is its stage; the refusals read its flag.

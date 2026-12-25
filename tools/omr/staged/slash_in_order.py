@@ -1,5 +1,5 @@
-"""ROADMAP 2.623 round 6 -- THE TREMOLO SLASH READ IN SEAN'S ORDER, FROM INK (STAGED GATHER; switch `OMR_SLASH_READ_IN_ORDER_BY_INK`, built OFF, an allow-list:
-only 1 / true / yes / on enables it; `page_tremolo.in_order_enabled`). Unset: nothing here is called.
+"""ROADMAP 2.623 round 6 -- THE TREMOLO SLASH READ IN SEAN'S ORDER, FROM INK (STAGED GATHER; switch `OMR_SLASH_READ_IN_ORDER_BY_INK`, LANDED ON 2026-12-23, default ON, a deny-list:
+0 / empty / false / no / off disables it; `page_tremolo.in_order_enabled`). Switched off: nothing here is called.
 
 
 Sean's words (quoted with what they answered):

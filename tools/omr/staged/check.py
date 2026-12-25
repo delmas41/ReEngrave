@@ -352,6 +352,12 @@ def _check_source_text_tests() -> CheckResult:
                              f"{sorted(_SOURCE_TEXT_ALLOWLIST)})")
 
 
+def _check_provenance() -> CheckResult:
+    """ROADMAP 2.650: one finding per kind of written value whose record row carries no word saying ink or box (`provenance.check`)."""
+    from . import provenance as PV
+    return CheckResult("staged.provenance", open=len(PV.check()))
+
+
 def _check_mutation_batteries() -> CheckResult:
     root = _ROOT / "benchmarks"
     if not root.is_dir():
@@ -364,6 +370,19 @@ def _check_mutation_batteries() -> CheckResult:
         if fnmatch.fnmatch(name, "mutate*.py") or fnmatch.fnmatch(name, "*battery*.py"):
             files.append(str(path.relative_to(_ROOT)))
     return CheckResult("mutation_batteries_live", open=len(files))
+
+
+def _check_stale_default_text() -> CheckResult:
+    """ROADMAP 2.649 (Probe CO): words that say the OPPOSITE of what a switch's own function returns -- a comment, docstring,
+    flags-doc row or ROADMAP status that says "built OFF" / "default OFF" beside a switch the code runs ON, or the reverse.
+    Each switch's default is found by CALLING its function under a clean environment; a switch that cannot be called is
+    listed as UNRESOLVED in the note and never skipped quietly."""
+    from . import stale_default_text as SD
+    findings, unresolved, resolved = SD.check()
+    note = f"{resolved} switches resolved by calling their function, {len(unresolved)} unresolved"
+    if findings:
+        note += "; " + "; ".join(f"{f.where}:{f.line} {f.flag}" for f in findings[:3]) + (" ..." if len(findings) > 3 else "")
+    return CheckResult("staged.stale_default_text", open=len(findings), broken=resolved == 0, note=note)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -391,6 +410,8 @@ CHECKS: List[tuple] = [
     ("staged.margins", _check_margins),
     ("source_text_tests", _check_source_text_tests),
     ("mutation_batteries_live", _check_mutation_batteries),
+    ("staged.provenance", _check_provenance),
+    ("staged.stale_default_text", _check_stale_default_text),
 ]
 
 
