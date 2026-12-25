@@ -12,7 +12,8 @@ from tools.omr.staged import export
 
 FLAG = export.EVERY_GUESS_ENV
 _NAMES = ("guess_of", "claim_guess_of", "one_ink_guess_of", "head_ink_guess_of", "far_unread_guess_of", "stacked_upper_guess_of", "unread_carry_guess_of", "no_stem_guess_of",
-          "arc_follows_guess_of")   # 2.593 r7's reader (ON since 2026-12-19): stubbed like the others, so the stub record is never read
+          "arc_follows_guess_of",   # 2.593 r7's reader (ON since 2026-12-19): stubbed like the others, so the stub record is never read
+          "sign_by_its_ink_guess_of")   # 2.638's reader (built OFF; files nothing unset): stubbed the same way
 
 
 def _g(rule, quantity="duration"):
