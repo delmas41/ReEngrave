@@ -10,6 +10,10 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-24 -- ROADMAP 2.647 Phase 1 LANDED (branch docs-cleanup-1224 5f308bd33; branch land-2.647): the shorter CLAUDE.md, docs/rules.md, `python3 -m tools.docindex`, the register of questions to Sean
+
+Documentation only, no pipeline code. CLAUDE.md is 3227 words, each rule one sentence with a `[N.k]` pointer into docs/rules.md (the old sections 2-7 word for word); docs/find-an-answer.md is the front door; tools/docindex/ is the index command and its register `sean_questions.tsv` (232 rows; one NOT-A-QUESTION row added at landing for the 2.647 ROADMAP row itself; 0 rows broke between the branch cut and landing). Six rulings added to docs/page-facts.md, four stale statements corrected, HISTORICAL banners on 43 old handoff notes. Tests: tools/omr/tests/test_docindex_2_647.py (20). Phase 2 (the four live files) is proposed in benchmarks/docs-cleanup-2647-2026-12/FINDINGS.md and NOT applied.
+
 ## 2026-12-24 -- 2.637 landed: ties and slurs judged by ink (switch `OMR_TIE_OR_SLUR_JUDGED_BY_INK` ON by default; merge 836ca459a)
 
 STAGED ADJUDICATE (`ownership.adjudicate_page_arc_binding` -> `_ties_and_slurs_judged_by_ink`, rule in `tie_or_slur_by_ink.py`). Where the ink is silent an arc keeps today's answer, written plain and counted (`arcs_tie_or_slur_kind_from_box`); where a head is in trouble and the curve disagrees the arc is written blue. On Sean's pages: 4 items wrong -> right on Litolff p9 (Trumpet 297, 298 slur -> tie); 10 Litolff arcs blue (8 right today, 1 wrong, 1 his page cannot say); Brahms nothing; right -> wrong 0. Off with `OMR_TIE_OR_SLUR_JUDGED_BY_INK=0`.
