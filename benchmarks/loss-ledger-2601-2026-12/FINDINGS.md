@@ -6076,3 +6076,34 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: the helper's verdicts on 44 of the 49 OFF switches and its landing dates; sizes marked "about"; the
   never-called figure (function level, three pages, an earlier main); hand-written documents that still name removed things
   (`docs/symbol-dossiers/clefs.md:157`, `structure.md`, one `durations.json` entry).
+
+## 2.654 round 2: the three real faults in the checking tools are repaired -- and the repaired grader shows TEN kinds of mark with no staff-relative place of their own (2026-12-25 02:28; a fresh Opus agent, 35 minutes; branch `lane-2.654-r2` 6bcb1846c on top of round 1, NOT landed; round 2 touches `capture.py`, `meaning.py`, three test files and `durations.json`; the manager ran on the branch: `test_staged_meaning` + the two capture files + `test_tiers` 101 passed, `staged.check` TOTAL 259, and no stage file imports `capture` or `meaning` (only `check.py`); the rest is the lane's)
+- CAUSE: two checking tools kept hand-written tables of what the pipeline files (the capture grader's family frames;
+  `staged.meaning`'s frame and known-gap tables); lanes added readers and nobody updated the tables; neither tool ran at any
+  landing. PROCESS LESSON: a check no landing runs is not a check -- all three tests are now in the fast tier
+  (`test_staged_meaning` 36 tests, 24 s at two workers). Round 1 had seen two of `staged.meaning`'s faults; the check really
+  failed on 67 unentered findings and 5 stale entries.
+- FAULT 1, THE GRADER: it credited a family with the frames of every row its decision reads, wherever filed. Four borrowed
+  rows made families look staff-relative (the arc strip's width on the boxed-mark row, reaching every detector family; a
+  hairpin's row for slur and tie; a contested rest's owner candidates for time; the dynamic letters for direction). Now a
+  family is credited only from its own mark. Seven changes to the code each turn a test red again [lane].
+- WHAT IT WAS HIDING: ten families no longer compose -- for their own ink they have a page or cell place and NO
+  staff-relative one: articulation, fermata, ornament, tuplet, rest, slur, tie (cell and page); clef, direction, time (page
+  only). Dot and key still compose by their own position facts; accidental, dynamic, note, wedge unchanged. Against the
+  ink-or-box tool (2.650): they agree on rest, clef and meter; they differ on dot and accidental, which "compose" here while
+  their height is still a box centre there -- a family that composes can still be read from its box (CLAUDE.md 4.9). STILL
+  BORROWED, for the ledger: the band columns (slur and tie take the hairpin's band; time the rest candidates'; direction the
+  dynamic letters'; slur, tie and wedge the direction words' coarse band).
+- FAULT 2, FRAMES WITH NO EXTENT: four crop frames given their extent from the code that cuts them (bar-number crop, volta
+  band and volta numeral crop: one per system; repeat-dot window: one staff). Four unresolved expressions now followed to the
+  code that builds them; a frame copied from another row is listed as copied (five sites). One site has no caller anywhere
+  (`half_note_heads_along_stem.file_rows`) -- dead code for 2.655.
+- FAULT 3, `cell_ink_pieces`: a real gap, entered with its reason -- the pieces are in page pixels but filed under a cell
+  frame; its one reader compares page pixels with page pixels and is right.
+- ALSO: 5 stale clef entries removed; 67 findings entered each with a reason (shared causes share one reason). ONE OPEN AND
+  REAL, for the ledger: `movement_spans` compares each system's indent with a median pooled over every page of the document
+  -- a page-pixel distance pooled across pages; how often it goes wrong is not measured.
+- `staged.meaning` IN THE SHARED CHECK: not added. It would cost 8.5 s and add 87 accounted-for findings to the TOTAL (259 ->
+  346) because the shared check counts explained findings as open; the fast-tier move already closes the hole. Manager: left
+  out; the number that must go down stays comparable.
+- NOT VERIFIED: the reasons on the 67 entries, one by one; the cost at four workers; whole fast tier NOT run (shared landing).
