@@ -9,6 +9,10 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+## 2026-12-24 -- ROADMAP 2.640 LANDED (lane-2.640, fdb531afa; merge 85c8ba3d2; branch land-2.640): a mark seen and not written gets a red word at its spot, default ON
+
+`OMR_SEEN_AND_NOT_WRITTEN_GETS_A_RED_WORD` is ON (deny-list: unset or empty = ON; 0, false, no or off is the old file; `seen_not_written.enabled`). STAGED EXPORT (`export._file_seen_not_written`, `lilypond._attach_seen_mark_words`, rules in `seen_not_written.py`, `reach.py`). In a musician's words: a fermata, accent, hairpin, rest or trill we saw and could not attach to a written note now gets a red word at its spot, e.g. "accent unread"; nothing is invented. On Sean's 9 truth pages: 33 words, 27 on their own loss, 4 on right bars; right -> wrong 0; switch 0 = main byte for byte. Landing changed only the flip, the flags rows and the lane's switch test (now a truth table: unset, empty and 1 are ON; 0, false, no, off are OFF).
+
 ## 2026-12-24 -- ROADMAP 2.636 LANDED (lane-2.636, cea4d82ce; branch land-2.636): a whole rest alone in its bar is written as read when the other notes in that strip are the neighbouring staff's by their own ink, default ON
 
 STAGED EXPORT (`_place_found_whole_rests`). A whole rest found alone in its bar is written as read when every other note in that strip is the neighbouring staff's by its own ink; 15 of the 18 blue found rests on the truth pages turn plain, nothing else moves. Switch `OMR_WHOLE_REST_ALONE_IN_ITS_BAR_IS_PLAIN`, default ON, a deny-list (0/false/no/off turns it off); `export.whole_rest_alone_in_its_bar_is_plain_enabled`. Landed 2026-12-24.

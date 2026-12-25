@@ -4574,3 +4574,103 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - PROCESS LESSON: a test file that goes slow leaves every gate; a ruling that changes what the file writes then leaves its
   tests wrong and unseen. Not a loss on his pages; they do not hold a landing (the gate is the fast tier). Carried: bring the
   five to the 2.117 ruling, trace the sixth, and measure whether `test_staged_export.py` belongs back in the fast tier.
+
+## 2.637 final: where the ink is silent the arc keeps today's answer, written plain and counted (2026-12-24 19:37 by the machine clock; branch `lane-2.637-final` 52c6116fb, switch `OMR_TIE_OR_SLUR_JUDGED_BY_INK` still OFF; ADJUDICATE + EXPORT, STAGED; the manager scored the lane's nine saved comparisons himself: p9 slur 2 and tie 2 wrong -> right, every other page nothing moved): SENT TO LANDING
+- PROCESS LESSON (the lane's): its build's read scripts deleted each record's mini-record after the run and the judged score
+  needs them; lane scripts keep the mini-record until judged has been scored.
+- WHAT CHANGED SINCE THE BUILD: `SILENT_IS_BLUE = False` (a named option no environment variable reaches); a silent run
+  returns `keep` with `why: tie_or_slur_silent_kept_box`, `source: box` and the kind of silence (`no_ink_end`,
+  `no_plain_place`); `ownership.adjudicate_page_arc_binding` files the count as `detail["kind_from_box"]`;
+  `export._count_arcs_kind_from_box` files `arcs_tie_or_slur_kind_from_box` in the written counters and changes nothing in
+  the file. New real silent control: Litolff p1 Bassoons 36, his tie E-flat4 to E-flat4, stays a plain tie named box.
+- WHAT MOVED ON HIS PAGES (ON against this tree unset): Litolff p9 Trumpet 297 and 298 slur -> tie, 4 items wrong -> right.
+  10 Litolff arcs plain -> blue, all "a head in trouble and the curve disagrees": p1 Bassoons 46, Clarinets 45; p3 Trumpet 94,
+  Horn 89; p2 Bassoons 77; p5 Clarinet 168 twice; p9 Bassoon 290, 292, Clarinet 296 -- 8 right today, 1 wrong (Horn 89), 1
+  his page cannot say. Brahms: nothing moves, 0 blue. Right -> wrong 0; unwritten -> wrong plain 0. Judged tiles the same in
+  both arms on all four records (f013 2/5, f0259 3/5, f078 1/1, br014 77/9). Novello: both arms byte-identical.
+- UNSET: f078 byte-identical to main's saved file; f013, f0259, br014 byte-identical to the build's unset arm; the arc test
+  set 932 passed. FAST TIER once, switch ON, 52c6116fb: 14968 passed, 16 skipped, 6 xfailed.
+- FOR THE LOSS LEDGER, cause "the curve's end or the note's place is not found in the ink, so the kind still comes from the
+  boxes": Litolff 54 arcs (no ink end 35, no plain place 19; on his pages 36 right and 12 wrong today, 6 unanswered), Brahms
+  19 (16 and 3; on his pages 10 right, 2 wrong, 3 his page cannot say, 4 unanswered), Novello 5.
+- NOT VERIFIED: nobody looked at crops of the 10 blue arcs; a blue arc is matched to his item by bar and kind (Clarinet
+  168's two arcs are not told apart); the full-size Litolff truth is carried and not approved.
+
+## Probe CH, round 2: the four claim gaps closed and "something unread here" re-run (2026-12-24, back 19:41 by the machine clock; the same Opus agent, read-only, outside the pipeline, saved files; STAGED; sheets looked at by the probe only, NOT by the manager; files `probe-CH/r2/`: `stages.py`, `ch2.py`, `table.py`, `touchv.py`, `fa.py`, `survivors.py`, `crops/`): FALSE NOTES ON HIS CLEAN BARS FALL TO 1.3 A PAGE ON LITOLFF AND 0.5 ON BRAHMS; NOVELLO STILL FIRES ABOUT 11 A PAGE BECAUSE TWO OF THE RULES NEED THE WRITTEN FILE
+- CAUSE: half of what still fired in round 1 was ink we HAD read whose meaning the ink map never recorded -- letters of a
+  word we write, bar rests we write by inference, ledger lines, the barline inside its staff. LESSON: two of the gap rules
+  (word letters, inferred bar rests) depend on what the WRITTEN FILE says, so an unread-ink note can only be decided at
+  EXPORT; a GATHER-time signal is blind to them. SECOND LESSON: every first draft of a claim rule took wrong ink (beam
+  edges, hollow-head rims, a tie arc, a letter's crossbar, a word's letters boxed as dynamics) and each was caught by
+  looking at about 30 claims, never by a count.
+- THE GAP RULES, each on its own (px claimed Litolff ; Brahms ; Novello, then wrong claims on a look):
+  (e) A BARLINE'S OWN INK INSIDE ITS STAFF (GATHER; the 2.643 rule extended): where a barline was read or a connector
+  found, the columns of ink running from the top line to the bottom line are the barline's, out to its real thickness;
+  never a column away from a barline place, one that does not span the staff, or a band wider than a barline --
+  40,068 ; 3,833 ; 750; 0 wrong in 30 + 30 + 10. PASSED TO LANE 2.643.
+  (c) LEDGER LINES (GATHER; the record has only `ledgerLine` detector boxes): a short straight line a line's thickness
+  tall, a whole number of spaces outside the staff, drawn across a head or the stub beside one; never inside a staff, a
+  curve, inside a head's box, a beam's edge (it needs paper above and below), inside a word box -- 7,078 ; 3,532 ; 5,962;
+  first draft about 20 wrong in 75, final 0 wrong in 19 + 11 + 15.
+  (a) A WORD'S LETTERS (needs EXPORT): letters chained to a word the file writes, no taller than the word; a dynamic's
+  box takes only its own scraps; never a word the file does not write -- 11,821 ; 5,884 ; 328; final 22 of 22 right on
+  Litolff and Brahms, 1 doubtful of 2 on Novello (a digit of the metronome mark).
+  (b) THE BAR REST THE FILE WRITES BY INFERENCE (needs EXPORT): in a bar the file writes as a bar rest, a
+  whole-rest-shaped block hanging from a line of that staff is the rest's -- 13,407 ; 0 ; 0; 0 wrong in 17. Of the
+  inferred bar rests Litolff 113 of 114 and Brahms 4 of 4 HAVE THE INK (102 hang from the fourth line, 11 from a lower
+  line because two parts share the staff).
+  (d) Stems, beams, flags: NOT re-read (the page stem reader is OFF and not in the 2.632 replay); round 1's stand-in kept.
+- THE SIGNAL, his clean bars flagged with the touch guard (Litolff of 1,971 ; Brahms of 368): round 1 41 ; 5 -> after
+  (e) 41 ; 5 -> (c) 36 ; 5 -> (a) 31 ; 5 -> (b) 14 ; 5 -> with a new guard "a piece no thicker than a staff line lying
+  along one is the line" 14 ; 1. Real-symbol pieces reached stay 26 ; 9. Of the 14 Litolff bars 5 hold a real unread
+  symbol; the 9 false: 4 stem or beam stubs (the stand-in's gap), 2 ledgers at the inner end of a ladder, 1 letter of
+  cresc. boxed on the staff above, 1 speck, 1 dot not in his truth.
+- THE TOUCH GUARD BOTH WAYS: every symbol it drops touches held ink (the trill a ledger box and a barline claim; tremolo
+  slashes their stem; the second p of pp the first; a staccato a head box; the Brahms hairpin a connector; rehearsal
+  letters their frame). "Touches only a vertical stroke" keeps 3 of 10 for 6 more clean bars; "contact no more than 2
+  line thicknesses" keeps 2 of 10 for 16 more. No version keeps them without bringing scraps back: the guard stays
+  strict and those marks belong to their own readers.
+- EVERY REAL SYMBOL REACHED, BY CAUSE (Litolff 14, Brahms 6): a word boxed then refused 7 ('dimin.' whose letters are
+  also boxed as the dynamics p, m, f; the word at a fermata; part of 'sempre piu p'; the Brahms piu); read but not
+  written 1 (a scrap of 'sempre piu p', p7 -- a 2.639 site); no box at all: staccatos 4, accidentals 2, a wedge, a2
+  marks 4 (letters boxed as a fingering 2, a staccato, a natural), the trill, tremolos 4, the Brahms hairpin; the pp read
+  as p; a word's letters boxed as a head 1; NO READER: the 2 Brahms rehearsal letters.
+- NOVELLO, 36 pieces still firing on 2 pages: real marks the file probably lacks 13 (6 cautionary parentheses -- no
+  reader at all -- and 7 tenuto dashes); ink we hold 23 (9 bar rests and 4 letters of 'espress.' because Novello had no
+  written-file ledger for rules (a) and (b); 9 stems; 1 accidental piece).
+- PROOF OF REACH for "unread ink gets a note at its spot" (holds on Litolff and Brahms, not yet Novello): (1) ink left
+  after every claim, of mark size, not a scrap of held ink, not joined to it, inside the system, not a staff-line sliver:
+  fires on 14 ; 1 clean bars (5 of the 14 real), on 13 ; 8 lost bars (11 ; 6 with a real symbol). (2) THE RULE (ours, not
+  put to Sean): ink that nothing we read accounts for, the size of a mark and standing apart from every mark we read, is a
+  mark we did not read; write a note at its spot. Never a scrap of a mark we read, never ink joined to one, never a staff
+  line, never the page margin. (3) DRY RUN: reaches 20 real symbols, changes no reading, puts a false note in 9 ; 1 clean
+  bars -- about one a page to dismiss. BLOCKED BY: rules (a) and (b) must run at EXPORT; stems need the page stem reader;
+  Novello not met.
+- NOT VERIFIED: the word and bar-rest seeds come from Probe CD's ledger of the written file; rule (d) not run; the look
+  codes are the probe's own; one Litolff bar rest missed by the block test (p1 system 0 staff 0 bar 8). ROUND 3
+  dispatched: Novello with a written file, stems from the record, the two ledger-ladder cases.
+
+## 2.643 CLOSED in its first half hour, nothing built: the pipeline already claims the barline's ink between the staves (2026-12-24 20:01 by the machine clock; lane agent, Opus, read-only in the end; GATHER, STAGED; the manager looked at the Brahms sheet of 64 of Probe CH's claims coloured by the pipeline's own verdict -- the ink between the staves is green, already the barline's, on nearly every tile; Litolff and Novello sheets looked at by the lane / not opened; files `l2643/` in the manager's scratchpad: `sheet_*_conn_vs_pipeline.png`, `ro/ink_*/ink_number.txt`, `ro/cmp_all*.log`, `scripts/`)
+- CAUSE: Probe CH counted unclaimed ink on A MAP IT BUILT ITSELF, in which a barline's claim is only its rectangle, one staff
+  tall. The pipeline's claim register gives a barline area the whole cell stroke whose centre stands in it, and the ink
+  between the staves is joined to the in-staff line -- the same stroke, already the barline's. "84% ; 70% of unclaimed
+  ink" was true of the probe's map, not of the pipeline.
+- PROCESS LESSON: a probe that counts claimed or unclaimed ink counts it with the pipeline's own readout
+  (`python3 -m tools.omr.staged.claim_readout ink`), never with a map of its own. All three proof-of-reach lines for 2.643
+  were measured on the probe's map, so the gate passed a lane that had nothing to build; the lane's own first step (read
+  the pipeline's readout) caught it before any code. Now a clause of the gate (CLAUDE.md section 6) and a DECISIONS line.
+- THE PROOF (the pipeline's own stroke-owner settle re-run on the saved gathers, every pixel of the probe's claims checked
+  against it): already "one owner: barline" -- Litolff p1 99.4%, p2 99.7%, p3 about 99%, p5 99.5%, p7 99.8%, p8 99.6%,
+  p9 99.5%; Brahms p1 97.9%, p4 99.7%; Novello p4 99.9%, p5 98.9%. Rule (e) of Probe CH round 2 (the barline's ink inside
+  its staff) the same: at most 663 px a page unowned on Litolff, 812 on Brahms p1, 0 on Novello. Either claim, built, could
+  move about 0.01-0.03% of a page's dark ink.
+- WHAT THE PIPELINE'S OWN READOUT SAYS (for the ledger; "all ink accounted for one time"): NO OWNER -- Litolff 3.0% / 2.4% /
+  2.5% of dark ink on the three records, Brahms 8.2%, Novello 1.7%; CLAIMED TWICE -- Brahms 5.3%, Litolff f013 3.6%.
+  Brahms's largest no-owner class is what the readout GUESSES is staff-line residue (6.1% of all ink: the staff-line mask
+  on Breitkopf, not barlines); Litolff: a claim refused for its shape 0.5-0.6%, text-like about 0.5%, staff-line residue
+  0.5-0.8%. These classes are the tool's own shape guess, not checked by a look.
+- WHAT FOLLOWS: Probe CH's counts of leftover ink (rounds 1 and 2) stand on the same private map and are re-based on the
+  pipeline's readout in its round 3 before anything else is proposed from them. Its other gap rules (ledger lines, word
+  letters, inferred bar rests) are NOT measured this way yet.
+- NOT VERIFIED: the Litolff and Novello cell maps were rebuilt by the lane from today's tree (they matched the record
+  stroke for stroke, but are not the record's own); the manager opened one sheet of three.
