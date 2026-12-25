@@ -5205,3 +5205,66 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CT/` (`run.py`, `draw.py`, `res.pkl`, `sheet_*.png`:
   green a kept head box, red a faint head candidate with its confidence, blue other classes). NOT VERIFIED (the
   probe's): reached and false are its own reading of the sheets (11 of 16 looked at); the Litolff truth is carried.
+
+## Probe CT, round 2 -- CLOSED as a rescue of faint heads; what it teaches goes to the claim-order question (2026-12-24, back 21:23; the same Sonnet agent, read-only; the pipeline's own `head_ink.read_head_ink` run on every faint candidate in 12 of the 16 cells and on two whole pages at the 0.03 floor, Litolff p3 and Brahms p1; ink ownership from the pipeline's own per-pixel dumps of the 12-22 gathers; NOT looked at by the manager)
+- CAUSE (the probe's): the head-ink test passes well on its own, but most of what it passes is a head we already wrote,
+  boxed a second time. PROCESS LESSON (the probe's): counting what passes without a "head already written" guard is
+  misleading -- the whole-page count caught it, the 16-cell count did not.
+- THE RULE FAILS ITS DRY RUN. Whole pages, faint candidates 293 (Litolff p3) and 870 (Brahms p1): one oval 149 | 90; and
+  no other mark owns the ink 134 | 40; and no written head owns it 28 | 7. Of the 28: 22 doubles of a written head, 3
+  real heads, 3 not heads; of the 7: 4 doubles, 3 not heads (a dot on a stem, a letter ring). With a guard against a
+  written head a head's width away the doubles go to 0, and it still reads about 3 real heads on the Litolff page, 0 on
+  the Brahms page, and INVENTS about 3 on each. Reach of two or three heads a page against three invented: closed.
+- WHY THE REAL HEADS FAIL THE INK TEST -- one likeness, ANOTHER MARK'S INK OR BOX ON THE HEAD: Horns 32 is one clean
+  oval (1.27 by 1.30 spaces) refused only because a natural's BOX stands on it; Bassoon 102's head is joined to the
+  stroke of a real f (66 per cent of the blob is the f's ink); Flute 109 is two stacked heads read as one tall column;
+  Bassoon 110's head is one blob with its ledger line and stem foot, 1.64 spaces tall against a fixed cap of 1.5;
+  Trumpet 278 IS one oval and stops only because its fill reads 0.167, between the two fill cuts (written blue it could
+  pass). The Novello whole note "passes" on a fragment of its ring: not a reading.
+- TWO FACTS ABOUT THE HEAD-INK READER, for lane 2.650's list and the ledger: its "another mark stands on this ink" check
+  is by BOX (a sign, key, flag or dynamic box over a quarter of the ink), not by whose ink it is; its size caps (1.75
+  wide, 1.5 tall, 0.6 least) are fixed numbers measured on two plates, though the staff space they multiply is the
+  cell's own.
+- THE MANAGER'S READING ACROSS TONIGHT'S PROBES (ours): CS (a letter, slur or rest touching the flag or beam), CT (a
+  natural's box, an f's stroke, a ledger line on the head), CJ round 2 (a flat's bowl cut from its stem by the lifted
+  lines) and CH round 3 (wrong owners where ink is claimed twice) are ONE situation -- two marks' ink touching, and the
+  later reader measuring the joined or cut blob. It is the question Probe CN is out on; nothing is proposed until CN
+  reports.
+- Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CT/r2/` (`run2.py`, `an.py`, `r2.json`,
+  `cand_scored.json`, `sheet_targets.png`, `sheet_fs_p3.png`, `sheet_bra_p1.png`). NOT VERIFIED (the probe's): real
+  against false rests on its look at about 40 tiles; Nov p4, p8 and one Litolff cell not re-run.
+
+## Probe CN: how the older readers remove another mark's ink -- NOT A LANE; the cause is ORDER and unclean claims at the joins (2026-12-24, back 21:29; read-only, about an hour; STAGED GATHER, three readers shared under `annotate/`; code-read suggestion 7; the manager opened `probe-CN/crops/ledger_changed_bra.png`: nine Brahms far heads whose ledger lines the pipeline's own ownership map colours as another mark's -- an arc's or a beam's)
+- CAUSE (the probe's), two, and neither is "a rectangle where a pixel mask should be": (1) ORDER -- almost every
+  rectangle-or-nothing reader runs in GATHER before the claims it would need exist: the head readers run at
+  `gather.py` 19687-19995, the claims for words and dynamics, accidental ink, stems, beams and page arcs are filed at
+  20012-20062; only barlines, brackets, system arcs and the stroke map exist when the head readers run. (2) THE CLAIMS
+  ARE NOT CLEAN ENOUGH TO BE A "NOT MINE" MASK -- where two marks share ink the pipeline's own per-pixel map hands the
+  shared ink to the other mark: the stem's claim takes a column through the head's rim, a beam sometimes claims a head's
+  body, on Brahms the arc claim takes real ledger lines. A reader that removes "ink another mark owns" loses its own
+  head or its own ledger lines.
+- PROCESS LESSON (the probe's): a refusal count is not a loss count -- most of the far-head ledger reader's refusals
+  (Litolff 655, Brahms 224) fall on boxes that are not his notes; on the heads in his truth the reader is right on
+  Brahms 290 of 296 and Litolff pp 1-2 152 of 173. And foreign ink in a reader's window LOOKED like the cause (53 per
+  cent of refusals against 19 per cent of reads); the dry run showed it is not.
+- TODAY'S TABLE: every removal is by BOX except the arc trace in `head_place_ink`; `head_extent` / `head_ink` use sign,
+  key, flag and dynamic boxes as a share test (refuse at a quarter) and other heads' boxes as "runs into another head";
+  the far-head reader blanks other heads' rectangles except rows that run on past the box both sides; `key_object`,
+  `stem_end_ledger_ink`, `page_own_hollow_heads` remove nothing.
+- DRY RUNS, both ways (foreign-claimed ink removed outside the box; "gained" = the refusal lifted, NOT scored against
+  his truth): far-head ink centre Litolff 111 gained / 141 broke, Brahms 41 / 9, Novello 2 / 10; `head_ink` 142 / 78,
+  20 / 18, 10 / 9. Removing inside the box too: 108 / 261 and 150 / 296. The far-head LEDGER COUNT re-read with foreign
+  ink removed and scored on his truth: Brahms pp 1, 4 reads 2, breaks 13, invents 1; Litolff pp 1-2 reads 4, breaks 12.
+  The broken ones are real ledger lines the map gives to arcs, beams, signs or flags.
+- WHAT WOULD HAVE TO COME FIRST: (a) ownership at the joins -- a pixel where a stem meets its head, or a ledger line
+  runs into an arc, needs a reading that is not "the other mark's only" (shared ink); (b) the reads moved after the
+  claims exist, or connected at ADJUDICATE. Both are the Fable study's ground (Sean 2026-12-24, whose ink is whose
+  when two marks touch): passed to it.
+- TO THE LEDGER BY CAUSE: the arc claim takes real ledger lines on Brahms (a claim fault of its own; also the 2.639
+  audit's ground); the stem claim slices a column through its head's rim; a beam claims a head's body.
+- HOUSE-RULE SLIP, reported by the probe itself: it used `pkill -f` once, on its own dry-run script. Nothing else was
+  stopped by it that we know of.
+- NOT VERIFIED (the probe's): the ownership map is the end-of-record state, not what exists when each reader runs; the
+  ledger dry run covers 4 of 9 truth pages and no Novello; the head-reader gains are not scored against his truth; the
+  Litolff truth is carried. Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CN/` (`dry.json`,
+  `dryC.json`, `ledgerdry_*.json`, `crops/hi_C_broken.png`, `hi_C_gained.png`, `ledger_changed_bra.png`).
