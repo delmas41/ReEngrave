@@ -274,6 +274,28 @@ def readings_gap() -> List[dict]:
 _ABSTAIN_VALUES = {n: getattr(ABSTAIN, n) for n in dir(ABSTAIN) if n.isupper()}
 
 
+def _module_str_constant(module, alias: str, attr: str) -> Optional[str]:
+    """The string `alias.attr` names in `module`, where `alias` is a MODULE imported there and `attr` one of its top-level
+    assignments of a string literal (`REASON = "..."`, read from that module's own source, never its run-time value); else None."""
+    other = getattr(module, alias, None)
+    if not inspect.ismodule(other) or not getattr(other, "__file__", None):
+        return None
+    try:
+        tree = ast.parse(pathlib.Path(other.__file__).read_text())
+    except (OSError, SyntaxError):
+        return None
+    found: Optional[str] = None
+    for node in tree.body:
+        if (isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name)
+                and node.targets[0].id == attr):
+            if not (isinstance(node.value, ast.Constant) and isinstance(node.value.value, str)):
+                return None
+            if found is not None:
+                return None                      # assigned twice at top level: not one declared word
+            found = node.value.value
+    return found
+
+
 def _reasons_constructible(module) -> Tuple[set, bool]:
     """Every literal reason a `Ruling` in this module can carry, and whether
     any site computes one dynamically.
@@ -309,6 +331,12 @@ def _reasons_constructible(module) -> Tuple[set, bool]:
                 value = _ABSTAIN_VALUES.get(slot.attr)
                 if value:
                     literals.add(str(value))
+            elif (isinstance(slot, ast.Attribute)
+                  and isinstance(slot.value, ast.Name)
+                  and _module_str_constant(module, slot.value.id, slot.attr) is not None):
+                # ROADMAP 2.654: a reason word DECLARED once as a string constant of an imported module (`SB.REASON`, the
+                # word `sign_by_its_ink.REASON` holds) is as static as a literal; it was reported "computed at run time"
+                literals.add(_module_str_constant(module, slot.value.id, slot.attr))
             else:
                 dynamic = True
     return literals, dynamic

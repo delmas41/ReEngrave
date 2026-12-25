@@ -87,7 +87,7 @@ class OpenArcNamesEveryChordMember(unittest.TestCase):
 
 
 class ClefChangeBarFromItsInk(unittest.TestCase):
-    """r6 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF; EXPORT). The real rows of Brahms p1 Bassoon (staff/1/1/3, ON record of round 6): a
+    """r6 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`, built OFF, now default ON; EXPORT). The real rows of Brahms p1 Bassoon (staff/1/1/3, ON record of round 6): a
     tenor clef claimed in bar 18 (cell 3) and a bass clef claimed at the end of bar 19 (cell 4, Sean: the clef is in bar 19). No head of
     bar 19 was pitched from the bass clef (the two barline boxes that had carried it in OFF are no heads), so today it is written in bar 20."""
     ROWS = [{"id": "obs:094303", "value": [3240.0, 4894.0, 3314.0, 5017.0],

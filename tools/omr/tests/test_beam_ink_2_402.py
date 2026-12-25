@@ -1,5 +1,5 @@
 """ROADMAP 2.402 (STAGED GATHER `beam_ink.gather_beam_ink` / `read_end`, ADJUDICATE `beam_ink.join_count` from `rhythm._one_beam_count`; flag
-`OMR_BEAMS_READ_ON_THE_PAGE`, built OFF). BEAMS ARE READ ONCE ON THE PAGE, FROM THEIR INK.
+`OMR_BEAMS_READ_ON_THE_PAGE`, built OFF, now default ON). BEAMS ARE READ ONCE ON THE PAGE, FROM THEIR INK.
 
 Controls are REAL (CLAUDE rule 7): `fixtures/beam_ink_2_402/` holds crops of the real page canvases -- the raster the page stroke map is built on
 (master cell map, staff-erased bands, barline columns carved) -- around each control stem, 9 sp either side and 6 sp above and below its end, with the

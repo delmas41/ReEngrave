@@ -1,5 +1,5 @@
 """ROADMAP 2.640 -- every mark we saw is written, or a red word stands at its spot (switch OMR_SEEN_AND_NOT_WRITTEN_GETS_A_RED_WORD, built
-OFF). STAGED EXPORT.
+OFF, now default ON). STAGED EXPORT.
 
 Controls from REAL cases: `data/seen_not_written_2_640.json` holds, per case, every row of the re-adjudicated record (2.640 round 1 base
 arms, tree f208b4783: Litolff full-size f013/f0259/f078 gathers, Brahms br014) inside a window round the named marks -- the boxes, the mark

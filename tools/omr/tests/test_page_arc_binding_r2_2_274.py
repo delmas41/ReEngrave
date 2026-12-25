@@ -1,4 +1,4 @@
-"""ROADMAP 2.274 step 2 round 2 (STAGED, flag `OMR_PAGE_ARC_WRITE`, default OFF): the three causes of a wrong binding, fixed where they arise.
+"""ROADMAP 2.274 step 2 round 2 (STAGED, flag `OMR_PAGE_ARC_WRITE`, built OFF, now default ON): the three causes of a wrong binding, fixed where they arise.
 (b) a run is cut at a bridged gap of 2 spaces or more (`page_arc_bind.pieces_of`): a short tail is dropped, two long stretches are two arcs;
 (c) a chord end: the arc's side names the member (cap = top head, cup = bottom head) in a two-member chord; a stack of three reads the end's height only close to a member;
 (d) an end that stands more than 3 spaces on the arc's own side of the head it bound to abstains (a nearer head was never boxed).

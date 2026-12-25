@@ -1,4 +1,4 @@
-"""ROADMAP 2.274 step 2 (`OMR_PAGE_ARC_WRITE`, default OFF): the witnessed page-ink arc runs bound to notes and written, one arc each.
+"""ROADMAP 2.274 step 2 (`OMR_PAGE_ARC_WRITE`, built OFF, now default ON): the witnessed page-ink arc runs bound to notes and written, one arc each.
 
 The binder is 2.223's (`ownership._page_binding(page_run=...)`) with 2.271's closest-note rule for an end that stops short; the new parts are the run -> curve detail, the page-wide
 decision `adjudicate_page_arc_binding` and the exporter's plan (one mark, one arc). Every guard has a twin that fails without it.

@@ -101,45 +101,91 @@ def _calls(node: ast.AST) -> Set[str]:
     return out
 
 
+def _imports_staged(tree: ast.AST) -> bool:
+    """Does this test file import a module of `tools/omr/staged/`?"""
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and node.module and "staged" in node.module.split("."):
+            return True
+        if isinstance(node, ast.Import) and any("staged" in a.name.split(".") for a in node.names):
+            return True
+    return False
+
+
+#: (path, mtime_ns, size) -> (imports staged?, [(test name, stages, quantities named, "stubs()" iterated?, shapes)]). A file's own
+#: text decides every field, so it is read once per process; `stubs()` is resolved at each `scan`, never cached.
+_FILE_CACHE: Dict[Tuple[str, int, int], Tuple[bool, List[Tuple[str, List[str], Set[str], bool, List[str]]]]] = {}
+
+
+def _read_file(path: pathlib.Path) -> Tuple[bool, List[Tuple[str, List[str], Set[str], bool, List[str]]]]:
+    st = path.stat()
+    key = (str(path), st.st_mtime_ns, st.st_size)
+    hit = _FILE_CACHE.get(key)
+    if hit is not None:
+        return hit
+    src = path.read_text()
+    try:
+        tree = ast.parse(src)
+    except SyntaxError:
+        _FILE_CACHE[key] = (False, [])
+        return _FILE_CACHE[key]
+    lines = src.splitlines()
+
+    stages: Set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom) and node.module:
+            if "staged" not in node.module:
+                continue
+            names = [node.module.split(".")[-1]] + [a.name for a in node.names]
+            for n in names:
+                if n in STAGE_OF_MODULE:
+                    stages.add(STAGE_OF_MODULE[n])
+
+    # ⚠️ Helpers are followed ONE level (and their callees one more),
+    # because these suites build a `Log` in a `_note` / `_triplet` helper
+    # and the quantity is named there. Without it the attribution is a
+    # measure of test STYLE rather than of coverage.
+    helpers = {n.name: (_quantities(n), _calls(n))
+               for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)}
+
+    tests: List[Tuple[str, List[str], Set[str], bool, List[str]]] = []
+    for node in ast.walk(tree):
+        if not (isinstance(node, ast.FunctionDef)
+                and node.name.startswith("test")):
+            continue
+        body = "\n".join(lines[node.lineno - 1:node.end_lineno])
+        qs = _quantities(node)
+        for c in _calls(node):
+            if c in helpers and c != node.name:
+                hq, hc = helpers[c]
+                qs |= hq
+                for c2 in hc:
+                    if c2 in helpers:
+                        qs |= helpers[c2][0]
+        tests.append((node.name, sorted(stages), qs, "stubs()" in body,
+                      [s for s, keys in SHAPE_MARKERS.items()
+                       if any(k in body for k in keys)]))
+    _FILE_CACHE[key] = (path.name.startswith("test_staged_") or _imports_staged(tree), tests)
+    return _FILE_CACHE[key]
+
+
+def staged_test_files() -> List[pathlib.Path]:
+    """Every test file that exercises the staged path: named `test_staged_*.py`, or importing a module of `tools/omr/staged/`.
+
+    ⚠️ ROADMAP 2.654: a file's NAME is not what makes it a staged test. Until 2026-12-25 only `test_staged_*.py` was read, so
+    `sign_by_its_ink` (its tests in `test_sign_by_its_ink_2638.py`) and `stroke_owner` (`test_stroke_owner_2_205.py`) were reported
+    "NO staged test names it at all" while their own test files named them in every shape. A file is read when it IMPORTS the staged
+    path, which is what its tests exercise; a test file that imports nothing of it names no staged decision and is not read.
+    """
+    return [path for path in sorted(TESTS.glob("test_*.py")) if _read_file(path)[0]]
+
+
 def scan() -> List[Dict[str, Any]]:
     A._ensure_decisions()
     """One row per test function, with the stages and decisions it touches."""
     rows: List[Dict[str, Any]] = []
-    for path in sorted(TESTS.glob("test_staged_*.py")):
-        src = path.read_text()
-        tree = ast.parse(src)
-        lines = src.splitlines()
-
-        stages: Set[str] = set()
-        for node in ast.walk(tree):
-            if isinstance(node, ast.ImportFrom) and node.module:
-                if "staged" not in node.module:
-                    continue
-                names = [node.module.split(".")[-1]] + [a.name for a in node.names]
-                for n in names:
-                    if n in STAGE_OF_MODULE:
-                        stages.add(STAGE_OF_MODULE[n])
-
-        # ⚠️ Helpers are followed ONE level (and their callees one more),
-        # because these suites build a `Log` in a `_note` / `_triplet` helper
-        # and the quantity is named there. Without it the attribution is a
-        # measure of test STYLE rather than of coverage.
-        helpers = {n.name: (_quantities(n), _calls(n))
-                   for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)}
-
-        for node in ast.walk(tree):
-            if not (isinstance(node, ast.FunctionDef)
-                    and node.name.startswith("test")):
-                continue
-            body = "\n".join(lines[node.lineno - 1:node.end_lineno])
-            qs = _quantities(node)
-            for c in _calls(node):
-                if c in helpers and c != node.name:
-                    hq, hc = helpers[c]
-                    qs |= hq
-                    for c2 in hc:
-                        if c2 in helpers:
-                            qs |= helpers[c2][0]
+    for path in staged_test_files():
+        for name, stages, named, iterates_stubs, shapes in _read_file(path)[1]:
+            qs = set(named)
             # ⚠️ A TEST CAN NAME ITS SUBJECTS DYNAMICALLY, and a static
             # scanner cannot see it. `test_each_stub_abstains_with_...`
             # iterates `adjudicate.stubs()` and never writes `Q.ARC_OWNER`,
@@ -154,15 +200,14 @@ def scan() -> List[Dict[str, Any]]:
             # look covered in every shape and "EMPTY CELLS" went to none --
             # a check that cannot fail. `stubs()` is bounded (six decisions,
             # one asserted behaviour); the registry is not.
-            if "stubs()" in body:
+            if iterates_stubs:
                 qs |= {q.upper() for q in A.stubs()}
             rows.append({
                 "file": path.name,
-                "test": node.name,
-                "stages": sorted(stages),
+                "test": name,
+                "stages": list(stages),
                 "quantities": sorted(qs),
-                "shapes": [s for s, keys in SHAPE_MARKERS.items()
-                           if any(k in body for k in keys)],
+                "shapes": list(shapes),
             })
     return rows
 

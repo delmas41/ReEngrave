@@ -1,4 +1,4 @@
-"""ROADMAP 2.652 -- the lower flat of two stacked signs is read from its own upright (flag `OMR_STACKED_FLAT_READ_FROM_ITS_OWN_UPRIGHT`, built OFF).
+"""ROADMAP 2.652 -- the lower flat of two stacked signs is read from its own upright (flag `OMR_STACKED_FLAT_READ_FROM_ITS_OWN_UPRIGHT`, built OFF, now default ON).
 
 Every case is the REAL strokes of a sign on Sean's truth pages (Brahms pp 1, 4; full-size Litolff pp 5, 7), as the stroke map handed them to the
 family reader in the saved gathers (`data_stacked_flat_2652.json`, written by the lane's front end from `claim_order_replay.rebuild_inputs`):

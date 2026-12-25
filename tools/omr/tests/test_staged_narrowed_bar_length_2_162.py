@@ -1,5 +1,5 @@
 """ROADMAP 2.162 -- a bar holding an undecided (NARROWED) note has no known length: `OMR_NARROWED_BAR_LENGTH_UNKNOWN`,
-default OFF (Sean 2026-10-17, DECISIONS). STAGED ADJUDICATE (the meter's bar witness) + EVALUATE.
+built OFF (Sean 2026-10-17, DECISIONS), now default ON. STAGED ADJUDICATE (the meter's bar witness) + EVALUATE.
 
 Every consumer that SUMS a bar holding a narrowing at its first candidate (derived by
 `benchmarks/omr-bar-sum-holdout-2026-09/probe/consumers_2_162.py`) is tested here, each beside a flag-off control that shows

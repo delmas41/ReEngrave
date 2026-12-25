@@ -1,4 +1,4 @@
-"""ROADMAP 2.305 round 5 (STAGED EXPORT, `_with_across_system_joins`; the page pass's joins sit behind `OMR_PAGE_ARC_WRITE`, default OFF).
+"""ROADMAP 2.305 round 5 (STAGED EXPORT, `_with_across_system_joins`; the page pass's joins sit behind `OMR_PAGE_ARC_WRITE`, built OFF, now default ON).
 
 Built from the REAL rows of Sean's r4 tile 4 (Brahms p11, part P4, Fag., answered "tie"): `glyph/11/0/3/9/2` -> `glyph/11/0/3/10/3` is the record's tie
 inside system 0 (F#4, bar 9 -> bar 10), and the page pass joined `glyph/11/0/3/10/3` -> `glyph/11/1/3/0/1` across the break as a TIE (both F#4, both

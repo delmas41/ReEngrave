@@ -1,4 +1,4 @@
-"""ROADMAP 2.369 r2 -- the guard on the ink-end flags (`OMR_ARC_END_AT_STEM_INK`, `OMR_ARC_END_AT_REACHED_COLUMN`, both default OFF): they act only on a page-arc run that NO detector box
+"""ROADMAP 2.369 r2 -- the guard on the ink-end flags (`OMR_ARC_END_AT_STEM_INK`, `OMR_ARC_END_AT_REACHED_COLUMN`, both built OFF, now default ON): they act only on a page-arc run that NO detector box
 witnesses (`closest_binder(..., ink_ends=)`, passed by `ownership.adjudicate_page_arc_binding`). STAGED ADJUDICATE.
 
 THE CAUSE (the lane's own measure, 20261127-night replay, flags ON without the guard): a witnessed run's arc is the OLD path's, and a run the new rule bound REPLACES it ("one mark, one
