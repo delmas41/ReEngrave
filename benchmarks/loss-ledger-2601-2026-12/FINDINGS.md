@@ -6609,3 +6609,44 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   looked at; slur losses not re-counted; the scorer pairs 488 Litolff ties against round 1's 505, not explained. Sheets
   prepared, not sent: `ties-study/round2/sheetA_first_note_sets_second.png`, `sheetB_first_note_is_the_wrong_one.png` (to be
   cut to tiles B-5, B-6, B-7, B-10).
+
+## THE TIES-AND-SLURS STUDY, ROUND 3: "same line or space" CAN be read from ink wherever the tree's own head readers speak; what stops the tie rule is their SILENCE on chords of touching heads, not error (2026-12-25 12:45; Fable, read-only, 19 minutes, run in the manager's checkout which it left unchanged; on Sean's three rulings of the day -- the tie is the curve closest to the notes; a slur that ends at a tied group ends on its first note; a sure note sets the unsure note it is tied to, a tie being known only by the same line or space or by a slur over it; STAGED; the round in full: `benchmarks/loss-ledger-2601-2026-12/ties-and-slurs-study-round3-2026-12-25.md`; the second research pass: `ties-and-slurs-engraving-rules-research-2-2026-12-25.md`; counts and scripts `ties-study/round3/whole_rule.json`, `heads.py`, `step1.py`, `doors.py`, `whole.py`, `chain.py`, `item5.py`; the ten heads on the page: `out/print/questions-1225/tied_heads_on_ledger_lines.png`, LOOKED AT by the manager -- red the detector's box, green the ink the pipeline took: in the flute chords the box sits half a head high or across the join of two touching heads)
+- CAUSE (the study's): where BOTH heads are read by the tree's ink readers, all 383 of his ties outside the staff or read
+  level inside it come out level and every one-apart slur comes out not level (one exception, Bassoon 88, where the print
+  sides with the reader against the carried truth). The far-head finder of 2.631 is NOT in the pipeline, only its staff-edge
+  part (2.635 A). On three of the nine misread tie heads the readers are silent: two flute-chord heads where the detector's
+  box is not on one head, and one black head inside the staff that 2.593's reader misplaces. PROCESS LESSON: round 2 judged
+  "level by ink" with a measure of its own and called it not passing; the tree already held the readers and none had been
+  asked -- an idea is tested with the tool the tree has before it is called weak.
+- DOOR 1 (same line or space, by ink, with the pipeline's own readers) [the study's dry run, outside the pipeline]: reads 5
+  of the 15 tied pairs of the knot on Litolff -- 4 with both notes right; in the fifth (Flutes 52) both notes were read
+  plainly and the first is the wrong one, so the tie is right and a right second note is made wrong, written blue. All 60
+  pairs that are not ties are left alone; no tie invented. Brahms: nothing moves.
+- DOOR 2 (a slur already outside it): reads NOTHING on his pages -- Litolff has no pair with a second curve outside it; on
+  Brahms the 73 inner curves that are ties are already written as ties. Alone it would invent a tie at one true nested slur
+  (Brahms Violin 18): it must not open where the ink says the heads are not level.
+- THE CHAIN VOTE: sets three chains right and moves nothing right, the flute chain of bars 49-51 among them; the chain of
+  bars 52-55 is out of reach (three plain readings at three places). Door 1 with the vote: 7 of the ten ties; the last three
+  wait on the head's place.
+- THE PAIRS OF ONE PITCH HIS TRUTH DOES NOT TIE (19 looked at): none is a curve between two ADJACENT notes of one pitch that
+  is not a tie -- 13 are slurs over several notes, 2 have a printed sign on the second note, 2 are not curves, 1 is a tie the
+  carried truth missed (Horn 101), 1 unclear (Flute 11, two voices). The outside rule "not always a tie" has no case here.
+- THE ONE-OFF NOTES WITH NO CURVE (42; groups approximate): a single head on ledger lines with its lines miscounted about 18;
+  a head in a chord where the box is not on one head about 13; a head at the staff's edge about 8. More often black than
+  hollow. To ROADMAP 2.662.
+- A SLUR AT A TIED GROUP (his "The one small convention is good"): Brahms 4 on the first tied note, 0 on the last; Litolff no
+  clean case either way (its two departures are in bars where print and carried truth disagree). Nothing in the reader
+  forbids it today: it explains no slur loss. 17 slur losses START at a tied note (round-1 step 2's population).
+- ENGRAVING RULES, second pass: one modern manual read in full (Gerou and Lusk) and two early primers; Gould, Ross, Read,
+  Stone and the nineteenth-century engravers' manuals remain unread. Nothing tells a tie from a slur on these plates. One
+  rule worth a count: at a line break a tie's two pieces stand at one height, a slur's leave at an angle.
+- ORDER PROPOSED: (1) the head's place in chords of touching heads; (2) the far-head finder into the pipeline; (3) the tie
+  rule through door 1, then the chain vote; (4) one curve across a line break; (5) the curves at one note read together.
+- A DESIGN CHOICE THE STUDY NAMED: where door 1 opens, the ink reading that says "level" also says WHERE; if both heads took
+  that place all 5 come right, Flutes 52 too -- but that moves a plainly read note, which his rule does not cover. OURS: not
+  through the tie rule; the wrong plain note is a head-place fault and is fixed where the head is read (2.662), after which
+  the tie rule has nothing left to overturn there.
+- NOT VERIFIED: the manager re-ran none of its counts; the 2.631 finder is not in the pipeline, so "door 1 passes" is a dry
+  run outside it, and it disagrees with 4 right Litolff heads not looked at (2.631's round 6 reported 0); the curve capture
+  and saved gather rows predate 2.635 A; the Litolff truth is carried (Bassoon 88-91 and Horn 101 look like its faults);
+  the scorer's 488 against 505 ties is not traced; door 2 and the slur convention rest on Brahms alone.
