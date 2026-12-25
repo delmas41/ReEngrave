@@ -468,11 +468,6 @@ def end_at_its_stem_enabled() -> bool:
     return os.environ.get(ENV_END_AT_ITS_STEM, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
-def far_end_by_ink() -> bool:
-    """The `end_far_beyond_head` refusal asked again by the ink the end reaches: 2.338's flag or this one."""
-    return end_by_ink_enabled() or end_at_stem_ink_enabled()
-
-
 # ROADMAP 2.369 r2 (d): the `two_columns_at_end` half of 2.338 alone. THE RULE (ours): where an arc's end stands between two notes, it belongs to the one whose head or stem
 # ink it touches; if it touches both, or neither, we do not choose. NEVER: a note chosen because it stands a little nearer (the refusal stands unless one note's ink is reached
 # and the other's is clearly farther -- `settle_by_ink`, the binder's own 0.5 sp margin). THE CAUSE (step 0, Sean's 48): 4 whole arcs stop at `two_columns_at_end` (Litolff 14, 15,
