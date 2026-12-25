@@ -55,6 +55,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .. import export as _legacy
 from . import export as SX
+from . import no_writer_marks as _NW
 from .record import Q, meter_at
 
 #: The two things the legacy `_lily_event` family has no syntax for, named
@@ -971,6 +972,9 @@ def _lily_event_marked(ev: Dict[str, Any], wedges: Dict[int, str],
     text = _lily_event_status(ev, wedges, dyns, counters, plain)
     if ev.get("kind") in SX._NOT_A_PRINTED_MARK:
         return text
+    if _NW.enabled():
+        # ROADMAP 2.642 (`OMR_WRITE_THE_MARKS_THAT_HAD_NO_WRITER`, built OFF): the slash read on this note's stem, as the MusicXML writes it
+        text = _NW.with_slash_tremolo(text, ev, counters)
     blue = ""
     if not plain:
         # ROADMAP 2.593 r8: a tie or slur whose kind follows a guessed note is DRAWN blue (a LilyPond tie or slur is one object, coloured at its
@@ -1516,6 +1520,11 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
         "dropped_head_spots_marked": int(counters.get("dropped_head_spots_marked", 0)),
         "version": version,
     }
+    if _NW.enabled():
+        # ROADMAP 2.642: the slashes written here and every one held back, by reason (absent with the switch off: the report is main's)
+        report["lilypond"]["slash_tremolos_written"] = int(counters.get("slash_tremolos_written_lilypond", 0))
+        report["lilypond"]["slash_tremolos_not_written"] = {
+            k.split(":", 1)[1]: int(v) for k, v in counters.items() if k.startswith("slash_tremolos_not_written_lilypond:")}
     # ⚠️⚠️ ROADMAP 3.5, THE LILYPOND TWIN OF `staged.export.to_musicxml`'s
     # OWN `report["unread_bar_marks"]`. `held_out_unread_mark` is not wired
     # here (roadmap 2.4c's hold-out is OFF everywhere,
