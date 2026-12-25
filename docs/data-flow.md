@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 162 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 404 flag predicates; 33 record calls this map cannot resolve.
+Today: 162 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 15 NOT-IN-USE; 24 gaps; 405 flag predicates; 33 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -966,6 +966,7 @@ Which edition and movement this is; scanned or engraved.
 
 - `dynamic_anchor` decided by: ADJUDICATE `adjudicators/text.py:adjudicate_dynamic_anchor`
 - `dynamic_anchor` read by EXPORT: `export.py:_dynamics_written_at_their_notes`, `export.py:_relocate_dynamics_to_their_notes`
+- `dynamic_anchor` read only OFF by default: `export.py:_word_dynamics_in_their_own_bar`
 - `dynamic_anchor` belongs to: `--mark dynamic`
 
 ### `dynamic_band_position` (Q.DYNAMIC_BAND_POSITION) -- ONLY-BEHIND-AN-OFF-FLAG
