@@ -87,57 +87,58 @@ def test_replay_is_the_record(name):
 
 def test_bassoons_36_a_chord_fused_in_one_piece_of_ink_each_tie_to_its_own_head():
     """Litolff p1 Bassoons bar 36 (his ties Eb4~Eb4 and G4~G4 on one two-note chord; the second chord's two heads are ONE piece of ink, Litolff merges):
-    each curve's end belongs to the head standing on the line or space nearest it -- the Eb4's tie, the G4's tie -- both kept, plain."""
+    each curve's end belongs to the head standing on the line or space nearest it -- the Eb4's tie, the G4's tie. The G4 tie stands plain; the Eb4's
+    first head has its place left between two readings (a far head whose ledger lines were not read: no plain place, rule 2), so its tie is written
+    GUESSED (blue) -- still a tie, never a slur."""
     for name in ("litolff_p1_bassoons_36_Eb4", "litolff_p1_bassoons_36_G4"):
         c = _case(name)
         ends = _ends(c)
         assert all(g is not None for g, _w in ends), (name, ends)
-        assert c["ink_judged"]["verdict"] in (T.KEEP, T.TIE)
-        assert _judge(c)["verdict"] in (T.KEEP, T.TIE)
+        assert c["status"] == "written" and c["kind"] == "tie"
+        assert c["ink_judged"].get("ink_kind") in (None, T.TIE)
+    assert _case("litolff_p1_bassoons_36_G4")["ink_judged"]["verdict"] in (T.KEEP, T.TIE)
+    eb = _case("litolff_p1_bassoons_36_Eb4")["ink_judged"]
+    assert eb["verdict"] == T.BLUE and eb["why"] == T.NO_PLAIN_PLACE, eb
 
 
-def test_bassoons_36_without_the_heads_places_the_fused_chord_cannot_choose():
-    """GUARD (a head's level is the line or space its ink reads): taken away, the two fused heads share one ink extent and the end cannot choose."""
+def test_bassoons_36_without_the_heads_places_the_fused_chord_names_the_wrong_head():
+    """GUARD (a head's level is the line or space its ink reads): taken away, the two fused heads share one ink extent, and the Eb4 tie's end names the
+    G4's head (or none) -- never its own."""
     c = _case("litolff_p1_bassoons_36_Eb4")
-    ends = _ends(c, strip_level=True)
-    assert any(g is None for g, _w in ends), ends
+    got = [(g or {}).get("head") for g, _w in _ends(c, strip_level=True)]
+    want = [e.get("head") for e in c["ink_judged"]["ends"]]
+    assert got != want, (got, want)
 
 
-def test_bassoon_243_a_head_boxed_twice_is_trouble_and_blue_never_a_slur():
-    """Litolff p7 Bassoon bar 243 (his tie F3~F3): one head boxed twice, its places read one apart -- the trouble class asks the curve; the run is BLUE,
-    never a decided slur."""
+def test_bassoon_243_a_head_boxed_twice_is_asked_and_never_a_slur():
+    """Litolff p7 Bassoon bar 243 (his tie F3~F3): one head boxed twice -- the trouble test asks the curve (its place was between two readings); the
+    ink's places agree (one place at both ends) and the curve agrees: the tie stands, never a slur."""
     c = _case("litolff_p7_bassoon_243_F3")
     r = c["ink_judged"]
-    assert r["verdict"] == T.BLUE, r
-    assert _judge(c)["verdict"] == T.BLUE
+    assert r.get("trouble_why"), r
+    assert r["verdict"] in (T.KEEP, T.TIE) and r.get("ink_kind") in (None, T.TIE)
 
 
-def test_bassoon_243_without_the_trouble_test_is_decided_wrong():
-    """GUARD (the curve asked for a head in trouble): taken away, the heads' places alone write a plain SLUR over his tie."""
+def test_bassoon_243_where_the_curve_disagrees_is_blue_never_a_slur():
+    """GUARD (the curve asked for a head in trouble): the same real run with the two places read one apart (as round 1 read them) and the curve's ends
+    level is BLUE -- never the decided slur the places alone would write; without the trouble test the places alone write a plain SLUR over his tie."""
     c = _case("litolff_p7_bassoon_243_F3")
-    r = _judge(c, trouble=False)
-    pa, pb = c["judge_args"][3]
-    if pa is None or pb is None:
-        pytest.skip("places not both read on this record")
-    assert r["verdict"] == T.SLUR or (r["verdict"] == T.KEEP and c["judge_args"][0] == T.SLUR), r
+    pa, _pb = c["judge_args"][3]
+    apart = c["judge_args"][6]
+    r = _judge(c, places=(pa, pa + 1), trouble=True, apart=(apart if apart is not None else 0.0))
+    assert r["verdict"] == T.BLUE, r
+    r = _judge(c, places=(pa, pa + 1), trouble=False)
+    assert r["verdict"] == T.SLUR, r
 
 
-@pytest.mark.parametrize("name", ["litolff_p3_oboe_94_F5", "litolff_p3_clarinet_91_B4", "litolff_p3_clarinet_91_F5", "litolff_p3_bassoon_94_D3",
-                                  "litolff_p3_bassoon_94_D4", "litolff_p9_horn_293_E5", "brahms_p1_clarinet_10_G4", "litolff_p3_bassoon_88_Cb3"])
+@pytest.mark.parametrize("name", ["litolff_p3_clarinet_91_B4", "litolff_p3_clarinet_91_F5", "litolff_p3_bassoon_94_D3", "litolff_p9_horn_293_E5",
+                                  "brahms_p1_clarinet_10_G4", "litolff_p3_bassoon_88_Cb3", "litolff_p7_bassoon_243_F3"])
 def test_his_ties_stay_plain_ties(name):
-    """His ties (Oboe 94: the traced arc belongs to the UPPER heads of a two-note chord; Clarinet 91: a head boxed twice, two arcs; Bassoon 94 and Horn
-    293 (2.625); Brahms Clarinet 10's long tie; Bassoon 88's Cb3): the ink names the binder's heads, one place at both ends: the tie stands."""
+    """His ties (Clarinet 91: a head boxed twice, two arcs; Bassoon 94 and Horn 293 (2.625); Brahms Clarinet 10's long tie; Bassoon 88's Cb3;
+    Bassoon 243, a head boxed twice whose places agree on today's tree): the ink names the binder's heads, one place at both ends: the tie stands."""
     c = _case(name)
     assert c["ink_judged"]["verdict"] in (T.KEEP, T.TIE), c["ink_judged"]
     assert c["status"] == "written" and c["kind"] == "tie"
-
-
-def test_oboe_94_the_upper_heads_without_the_member_rule_cannot_choose():
-    """GUARD (of a chord's heads, the one standing nearest the end): with the heads' places taken away the end still names one head, or none -- never the
-    lower head of the chord."""
-    c = _case("litolff_p3_oboe_94_F5")
-    for (g, _w), rec in zip(_ends(c, strip_level=True), c["ink_judged"]["ends"]):
-        assert g is None or g["head"] == rec.get("head")
 
 
 def test_bassoon_88_kept_as_it_is():
@@ -145,13 +146,6 @@ def test_bassoon_88_kept_as_it_is():
     c = _case("litolff_p3_bassoon_88_Cb4")
     assert c["ink_judged"]["verdict"] in (T.KEEP, T.BLUE)
     assert c["ink_judged"]["verdict"] != T.SLUR
-
-
-def test_viola_75_another_accidental_is_a_slur():
-    """Litolff p2 Viola bar 75 (his slur): the binder read two places or another accidental -- the ink keeps the slur; never a tie."""
-    c = _case("litolff_p2_viola_75_slur")
-    assert c["ink_judged"]["verdict"] in (T.KEEP, T.SLUR, T.BLUE)
-    assert c["ink_judged"].get("ink_kind") in (None, T.SLUR)
 
 
 def test_brahms_viola_11():
@@ -227,14 +221,23 @@ def test_blue_is_written_guessed_with_both_kinds():
 
 # ───────────────────────── rule 5: an unbound curve is never asked ─────────────────────────
 
-@pytest.mark.parametrize("name", ["litolff_p1_violin_I_43_C6_slur", "litolff_p5_horn_168_C4_tie_read_C4_B3"])
+@pytest.mark.parametrize("name", ["litolff_p1_violin_I_43_C6_slur", "litolff_p5_horn_168_C4_tie_read_C4_B3", "litolff_p3_oboe_94_F5_tie_end_unbound"])
 def test_a_curve_the_binder_left_unbound_is_never_asked(name):
     """Litolff p1 Violin I bar 43 (his SLUR over two C6s: never a decided tie) and p5 Horn bar 168 (his tie C4~C4 read C4-B3, `step_conflict`: never a
-    plain slur): the binder leaves both unbound; the rule never asks them -- they stay as they are (the 2.621 blue seen curve)."""
+    plain slur); p3 Oboe bar 94 (his tie, an end the binder left unbound):
+    the binder leaves them unbound; the rule never asks them -- they stay exactly as they are."""
     c = _case(name)
     run = c["run"]
-    assert run["status"] == "abstained" and not run.get("ink_judged") and not run.get("ink_judged_blue")
+    assert not run.get("ink_judged") and not run.get("ink_judged_blue")
     assert not T.asked(run)
+
+
+def test_viola_75_a_slur_written_after_the_page_pass_is_left_as_written():
+    """Litolff p2 Viola bar 75 (his slur): the page pass leaves its kind awaiting the sounding pitch (`same_pitch_awaits_sounding`); the slur is
+    written later, by the sounding-pitch step, after this rule has run -- the rule never judged it, and it stands as the slur he has."""
+    run = _case("litolff_p2_viola_75_slur_awaits_sounding")["run"]
+    assert run["status"] == "written" and run["kind"] == "slur" and run["why"] == "same_pitch_awaits_sounding"
+    assert not run.get("ink_judged")
 
 
 def test_an_unbound_curve_would_be_asked_without_rule_5():

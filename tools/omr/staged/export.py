@@ -739,6 +739,11 @@ def stacked_upper_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
 _ARC_GUESS_INDEX: Dict[int, Tuple[Any, Dict[str, List[Dict[str, Any]]]]] = {}
 
 
+#: ROADMAP 2.637: the element ids of the tie/slur guesses `tie_or_slur_by_ink` filed (empty with its switch off) -- an arc of these whose kind is also
+#: unread (2.595) is drawn in the unread red, never left in the guess blue (`_dashed_unread_slurs`: the stronger mark stands)
+_INK_GUESS_IDS: Set[str] = set()
+
+
 def _arc_follows_guess_index(rec: "Record") -> Dict[str, List[Dict[str, Any]]]:
     """ROADMAP 2.593 r7: `{head: [guess, ...]}` for every WRITTEN page run whose kind follows a guessed head (`kind_follows_guessed_head`, filed by
     `ownership._page_binding` with `OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`), read from the standing `Q.PAGE_ARC_BINDING` verdicts once per record."""
@@ -782,6 +787,7 @@ def _arc_follows_guess_index(rec: "Record") -> Dict[str, List[Dict[str, Any]]]:
     # ROADMAP 2.637 (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`, built OFF; the key is filed only with it on): a WRITTEN run whose ink could not say tie or slur
     # (`tie_or_slur_by_ink`: no ink end, no plain place, a troubled head the curve disagrees with) is GUESSED -- written, its element and notes blue,
     # carrying both kinds as candidates, with its own words. Written, not withdrawn: a tie still carries its note's accidental into the next bar
+    _INK_GUESS_IDS.clear()
     for v in rec.verdicts_of(Q.PAGE_ARC_BINDING):
         if rec.verdict(Q.PAGE_ARC_BINDING, v["subject"]) is not v:
             continue
@@ -790,6 +796,7 @@ def _arc_follows_guess_index(rec: "Record") -> Dict[str, List[Dict[str, Any]]]:
             if not ig or r_.get("status") != _page_arc_bind.WRITTEN or not r_.get("start") or not r_.get("stop"):
                 continue
             for role in ("start", "stop"):
+                _INK_GUESS_IDS.add(arc_guess_element_id(str(r_.get("row")), role))
                 idx.setdefault(str(r_[role]), []).append({
                     "stage": "ADJUDICATE", "rule": ig.get("rule"), "quantity": Q.ARC_KIND, "role": role, "word": ig.get("word"),
                     "run": str(r_.get("row")), "candidates": [{"value": k, "support": 1.0} for k in ig.get("candidates") or ()],
@@ -10088,6 +10095,14 @@ def _dashed_unread_slurs(ev: Optional[Dict[str, Any]], xml: str) -> str:
     for num in unread_slur_numbers(ev, "unread_slur_stop_numbers"):
         xml = xml.replace('<slur number="%d" type="stop"/>' % num,
                           '<slur number="%d" type="stop" line-type="dashed" color="%s"/>' % (num, UNREAD_BAR_MARK_COLOR))
+    if _INK_GUESS_IDS and 'id="rg-arc-guess-' in xml:
+        # ROADMAP 2.637: a slur whose kind is unread AND that 2.637's ink guess coloured blue first: the unread red stands (its id is kept)
+        for role, field in (("start", "unread_slur_numbers"), ("stop", "unread_slur_stop_numbers")):
+            for num in unread_slur_numbers(ev, field):
+                def _red(m_):
+                    return ('<slur color="%s" id="%s" number="%d" type="%s" line-type="dashed"/>' % (UNREAD_BAR_MARK_COLOR, m_.group(1), num, role)
+                            if m_.group(1) in _INK_GUESS_IDS else m_.group(0))
+                xml = re.sub(r'<slur color="%s" id="([^"]+)" number="%d" type="%s"/>' % (re.escape(GUESS_COLOR), num, role), _red, xml)
     return xml
 
 def seen_slur_numbers(ev: Optional[Dict[str, Any]], field: str = "seen_slur_numbers") -> List[Tuple[int, str]]:
@@ -12780,7 +12795,9 @@ def _measure_events_xml(events: List[Dict[str, Any]], divisions: int,
             # (ROADMAP 2.608: an arc whose end only its carried curve bound has its own words, `arc_open_end.GUESS_WORD`)
             for _w in arc_guess_start_words(h.get("guess") for h in heads):
                 out.append(_blue_word_xml(_w))
-                counters["arcs_following_a_guessed_note" if _w == _hpi_words.ARC_FOLLOWS_GUESS_WORD else "arcs_end_by_carried_curve"] += 1
+                from . import tie_or_slur_by_ink as _tsi_w
+                counters["arcs_following_a_guessed_note" if _w == _hpi_words.ARC_FOLLOWS_GUESS_WORD
+                         else ("arcs_tie_or_slur_ink_cannot_say" if _w == _tsi_w.GUESS_WORD else "arcs_end_by_carried_curve")] += 1
         for n, head in enumerate(heads):
             # ⚠️ LOWEST NOTE FIRST — `group_chords_in_measure` already sorts
             # the group that way and the order is load-bearing: MusicXML takes
