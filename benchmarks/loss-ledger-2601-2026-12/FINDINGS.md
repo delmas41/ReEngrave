@@ -6697,3 +6697,56 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: the Litolff truth is carried; blue against plain, red bars and hanging rows after the dry run (the bar-truth
   scorer was not run on the dry files); the stem-mate rule and the second fill reader's margin were tested on the records
   only (Bassoon 279, Trumpets 44 not read on the real path); the history table rests on a sub-agent's sweep.
+
+## THE LEDGER-LINE STUDY (ROADMAP 2.662): THE TWIN TEST NAMES A CAUSE NO REPORT NAMED -- "a line through this head's middle, or only at its edge?" is settled by one or two pixels of ink that is NOT the head's own; and today's count of this loss is overstated because the saved gathers predate a landed reader (2026-12-25 13:34; Fable, read-only, 50 minutes, isolated worktree; on Sean's three messages of the day -- "Send an agent out on ledger lines too", his grid-and-erase idea, "Some of those tiles with ties should be very easy to read"; STAGED; the study in full with its history sweep and what other readers do: `benchmarks/loss-ledger-2601-2026-12/ledger-line-study-2026-12-25.md`; scratch `ledger-study/` -- `sdesign.py`, `run_s.py`, `s_run_final.json`, `speck.py`, `speck.out`, `twin_pairs.json`, `twin_rows.json`, `pipe.py`, `margin.py`, `arms/routed.json`, `lost_today.json`, `dump_all.sh`; sheets `out/print/questions-1225/ledger_sheet1_same_note_twice.png` ... `ledger_sheet4_is_the_truth_right.png`, the working picture `ledger_working_picture_box_between_heads.png`, key `ledger-study/sheets/sheets_key.md`)
+- CAUSE (the study's): the far heads still placed wrong are not wrong for want of a finder. `ledger_grid._band_centers`
+  joins a row's ink across white up to 0.9 of a space, and `_rung_row_clears_box` then asks only that the row be longer than
+  the BOX by 0.05 of a space (about 1.5 pixels). A speck or a tie's tip beside the head, joined to it across white, or a box
+  that swelled to take that ink in, carries the row over; the head is read "on ledger 2, rung through the middle" where its
+  twin a bar away is read "in the space beyond ledger 1". PROCESS LESSON: fourteen reports since 12-17 stopped at one
+  sentence and each built a sharper finder; none put a right head beside its wrong twin. A clean mark read right elsewhere
+  is the control: look at the pair before building the next finder.
+- THE TWIN TEST: 25 pairs (a far or edge head one off, with a right head of the same pitch and kind in the same or next
+  bar). Oboe 86/87 PROVED BY EXPERIMENT -- 11 ink pixels whitened left of the wrong twin and the pipeline's own reader
+  re-run on the same box: "on ledger 2" (C6) becomes "in the space beyond ledger 1" (Bb5, his). CHECKED BY THE MANAGER:
+  `speck.out` holds those two lines; the speck is visible on sheet 1 tile 1; the two functions are in
+  `tools/omr/annotate/ledger_grid.py`. Violin 156/157: the next arc's tip within about 4 pixels, read from pixels, no
+  experiment. Trumpet 251/252 and Oboe 288/289: the box taller on the wrong twin (54 against 44 pixels) because it took in
+  tie tips; the place came from the box's middle. The decision counted both ways on Litolff by the study's approximation:
+  resting on a line 30 lost | 668 right, of them 282 right within 4-5 pixels of flipping; by the record's own route "on a
+  ledger, rung through the middle" 8 lost | 76 right.
+- THE MEASUREMENT IS STALE: the records scored today are re-reads of the 12-22 gathers and hold ZERO rows of the landed
+  first-ledger reader (2.635 A, a GATHER reader). Nine heads lost today were right on 12-24 with those rows (Trumpets 44,
+  Oboe 156, Trumpet 278, Oboe 289, Oboe 294, Viola 228, Viola 231, Trumpet 252, Cello 249): 9 of the "+15", and the true
+  first-loss count is about 52, not 61. Two of his four clear twins are probably already right on main. A FRESH GATHER OF
+  THE TRUTH PAGES IS OWED before any count of this loss is believed.
+- THE GROUPS (lost | right): ink beside the note taken for a line through it 8 | 76; a note on the staff's outer line or the
+  first ledger line placed from its box 9 | 207 (mostly the stale measurement); chords of touching hollow heads with the box
+  not on one head about 13 (hollow boxes off their head 7 | 58 of 27 | 308, black 2 | 4); a ledger line between note and
+  staff missed or miscounted about 21 | 79 (those lines are often shorter than the head above is wide); the carried truth
+  looks wrong 6 (Oboes 32 three notes, Bassoon 89 and 90, Violin 95); the rest not a ledger problem.
+- SEAN'S DESIGN, DRY RUN (the study's; outside the pipeline): each ledger line read from its own ink (ends showing past the
+  column's heads, or a bare stroke with free ends), counted outward from the staff, each at its own height; heads placed
+  by their edges against the lines; boxes say only which column. Right heads: Litolff 1,208 -- same place 805, changed 0,
+  silent 403; Brahms 423 -- 335, 0, 88. Lost heads: Litolff 57 -- his place 17, our place 3 (the truth questions), silent
+  37; Brahms 5 -- 1, 0, 4. Twins: read alike 9, one silent 8, both silent 8, read differently 0. NOT A PROOF OF REACH: the
+  rule was tuned over seven passes on these same pages; a blind page is owed. ERASING inside a head does what he feared:
+  a head resting on a line loses its ring's bottom; a hollow head ON a line has two white slivers either side of a thick
+  band. So the grid uses the lines' ends and reads the head whole. HIS NEVER as a hard test ("a closed ring with white
+  inside") refuses about a third of right hollow heads by the study's crude measure; as a refusal of the BOX only it is
+  safe (2 lost, 11 right boxes, heads still read from ink). WHY A BOX LANDS BETWEEN TWO HEADS: two hollow heads in spaces a
+  third apart with a ledger line between them show white, a thick band, white -- the same picture as one hollow head on a
+  line on these plates.
+- OTHER DESIGNS: (d) change how the current reader decides -- a line through the middle needs real ends on both sides, and
+  never the box's middle -- proved on one head, owed on 76; (b) a chord's column read together, the weakest so far; (c) the
+  2.631 finder brought in, not run (its four disagreements are chords or boxes off their heads); (e) a tie or a repeated
+  bar carries a sure note's place, blue only, not run. ORDER PROPOSED: a fresh gather of the truth pages; then (d) as a
+  small fix with the twins as its control; then his grid as a page-wide pass, on a blind page first; chords inside it;
+  ties last.
+- FOUR QUESTIONS FOR SEAN, in the register (sheets 1-4): a head sitting on top of its last ledger line is always the note
+  in the space beyond?; six notes where the carried truth and the page seem to disagree; a ledger line below the head that
+  does not reach past it on one side; two touching heads with a ledger line between them always a third apart (he said
+  "I think so" on 12-23).
+- NOT VERIFIED: the manager re-ran none of its counts; the speck cause is proved on ONE head; the grid's 0 is fitted;
+  Novello pp 4-5 (no truth) agrees on 52 of 70 decided, differs on 2 not looked at; nine disagreements between page facts
+  and DECISIONS are listed in its Appendix A section 5, none resolved; the staff eraser's own code was not read.
