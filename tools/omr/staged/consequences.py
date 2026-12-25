@@ -2544,6 +2544,110 @@ def _supersede(log: Log, subject: Subject, alteration: str, *, reason: str,
     return log.record(out)
 
 
+def _sign_before_note_also_reads(log: Log, subject: Subject, sign: Verdict) -> List[str]:
+    """What `apply_sign_read_before_its_note` reads besides its cause: the note's staff's clef, and the heads of its bar whose letter INFER
+    wrote (`_apply_printed_also_reads`, for its reason)."""
+    staff = subject.at(Kind.STAFF)
+    if staff is None:
+        return []
+    clef = log.verdict(Q.CLEF, staff)
+    ids = [clef.id] if clef is not None else []
+    cell = subject.at(Kind.CELL)
+    if cell is not None:
+        ids += _carry_pitched(log, cell)
+    return ids
+
+
+@rule(consequence=Consequence.APPLY_SIGN_READ_BEFORE_ITS_NOTE,
+      cause=Q.SIGN_BEFORE_NOTE, effect=Q.ACCIDENTAL, scope=Kind.GLYPH,
+      reads_beyond_cause=_sign_before_note_also_reads,
+      bound="Writes an alteration onto the note the sign was read before and onto later noteheads IN THE SAME CELL at the SAME letter and "
+            "octave that carry no sign of their own. Never leaves the cell, never adds, deletes, moves or re-pitches a note, never touches a "
+            "note that stands to the LEFT of it, never a note another reader's sign is tied to, and never where the sign was only narrowed.")
+def apply_sign_read_before_its_note(log: Log, subject: Subject, sign: Verdict) -> List[Verdict]:
+    """ROADMAP 2.653 (switch `OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, built OFF: `Q.SIGN_BEFORE_NOTE` is never filed unset, so this never fires).
+    A sign read PLAIN from the page's own ink before a note that had none (ADJUDICATE, DECIDED, add-only) governs as a boxed sign does: that note
+    and the later notes of the bar at its letter and octave (`apply_printed_accidental`, C21) -- it FOLLOWS, which is why it is here.
+
+    It runs AFTER every boxed sign's rule (`evaluate.DOWNHILL`) and is order-free the same way: a later note is written only where THIS sign is
+    the last one -- boxed or read from ink -- standing at or before it at that letter and octave. The left-to-right order of the bar's notes is
+    the one `apply_printed_accidental` uses (each note's box x: it only orders the notes, no value is read from it). NEVER a note a boxed sign is
+    tied to; never from a NARROWED sign (a guess is EXPORT's to mark, not this rule's to apply)."""
+    if sign.outcome is not Outcome.DECIDED:
+        return []
+    alteration = (sign.detail or {}).get("alteration")
+    if not isinstance(alteration, str) or not alteration:
+        return []
+    head = subject
+    pitch = log.verdict(Q.PITCH, head)
+    if pitch is None or pitch.outcome is not Outcome.DECIDED:
+        return []                               # no pitch, no alteration: the sign stays DECIDED on the record and EXPORT marks its note
+    target = _letter_octave(pitch.value)
+    cell = head.at(Kind.CELL)
+    if target is None or cell is None:
+        return []
+    x_of = {}
+    for row in log.rows(Q.GLYPH_BOX, cell, scope=Scope.SELF_AND_DESCENDANTS):
+        v = row.value
+        if isinstance(v, (list, tuple)) and len(v) >= 5:
+            x_of[row.subject.to_key()] = float(v[1])
+    own_x = x_of.get(head.to_key())
+    if own_x is None:
+        return []
+    # every OTHER sign of this bar at this letter and octave: the boxed ones (by the note each is tied to) and the others read from ink
+    owned = set()
+    rivals = []
+    for other in _standing(log, cell, Q.ACCIDENTAL_OWNER):
+        if other.outcome is Outcome.DECIDED and isinstance(other.value, str):
+            owned.add(other.value)
+    for other in _standing(log, cell, Q.SIGN_BEFORE_NOTE):
+        if other.id != sign.id and other.outcome is Outcome.DECIDED:
+            owned.add(other.subject.to_key())
+    if head.to_key() in owned:
+        return []                               # ADD-ONLY, held here too: another sign is tied to this very note
+    for key in owned:
+        rx = x_of.get(key)
+        rp = log.verdict(Q.PITCH, Subject.from_key(key))
+        if rx is not None and rp is not None and rp.outcome is Outcome.DECIDED and _letter_octave(rp.value) == target:
+            rivals.append(rx)
+
+    def write(note: Subject, reason: str, basis: Tuple[str, ...], printed: bool) -> Optional[Verdict]:
+        prior = log.verdict(Q.ACCIDENTAL, note)
+        if (prior is not None and prior.decider == "apply_sign_read_before_its_note" and prior.value == alteration
+                and (prior.detail or {}).get("sign_read_before") == head.to_key()):
+            return None                         # a second pass over the bar writes no second copy
+        return log.record(Verdict(
+            id=log._next_id("vrd"), subject=note, quantity=Q.ACCIDENTAL, outcome=Outcome.DECIDED, value=alteration,
+            decider="apply_sign_read_before_its_note", reason=reason, considered=tuple(basis), basis=tuple(basis),
+            detail={"printed": printed, "sign_read_before": head.to_key(), "read_from": "ink",
+                    "from": (prior.value if prior is not None else None), "from_decider": (prior.decider if prior is not None else None)},
+            supersedes=prior.id if prior is not None else None))
+
+    out: List[Verdict] = []
+    w = write(head, "sign_read_from_ink", (sign.id, pitch.id), True)
+    if w is not None:
+        out.append(w)
+    staff = head.at(Kind.STAFF)
+    for later in _standing(log, cell, Q.PITCH):
+        if later.outcome is not Outcome.DECIDED:
+            continue
+        key = later.subject.to_key()
+        if key == head.to_key() or key in owned:
+            continue
+        lx = x_of.get(key)
+        if lx is None or lx <= own_x or _letter_octave(later.value) != target:
+            continue
+        moved = log.verdict(Q.GLYPH_OWNER, later.subject)
+        if moved is not None and isinstance(moved.value, str) and staff is not None and moved.value != staff.to_key():
+            continue                            # a head the contest awarded to another staff is not in this bar
+        if any(own_x < rx <= lx for rx in rivals):
+            continue                            # a nearer sign governs
+        w = write(later.subject, "carried_in_bar", (sign.id, later.id), False)
+        if w is not None:
+            out.append(w)
+    return out
+
+
 @rule(consequence=Consequence.NAME_PART,
       cause=Q.INSTRUMENT, effect=Q.PART_NAME, scope=Kind.STAFF,
       bound="Writes a name onto a staff. Changes no note, no clef and no "

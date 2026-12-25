@@ -917,6 +917,7 @@ def account(page: PageInk, reading: PageReading) -> Dict[str, int]:
 # ---------------------------------------------------------------------------------------------------------------
 SIGN_KINDS = ("flat", "sharp", "natural")
 PLAIN, JOINED_TIER = "plain", "joined to other ink"
+LACKING_TIER = "a guess: this page has no shape for one of the three signs"   # round 2 (ours): named only as a guess, the missing kind a candidate
 SIGN_OWN = 0.45             # at least this share of the sign's shape is ink of its own (Probe CU's number; ours, may only narrow)
 SIGN_UP_DOWN = 0.3          # staff spaces a sign may sit above or below where this page puts it against its head
 SIGN_PART = 0.12            # a part of a shape counts as "ink the other shape lacks" from this share of the shape up
@@ -978,7 +979,8 @@ def learn_sign_places(page: PageInk, signs: Sequence[dict], heads: Sequence[dict
 
 def read_signs_before_notes(page: PageInk, type_case: Dict[str, List[Picture]], places: Dict[str, dict], heads: Sequence[dict],
                             head_ink: np.ndarray, notes: Optional[Iterable[str]] = None, *, staff_of=_staff_of_subject,
-                            unfitted: Optional[Dict[str, Tuple[str, Sequence[float]]]] = None, every_sign_shape: bool = True) -> Dict[str, dict]:
+                            unfitted: Optional[Dict[str, Tuple[str, Sequence[float]]]] = None, every_sign_shape: bool = True,
+                            lacking_is_a_guess: bool = False) -> Dict[str, dict]:
     """For each note asked: the sign standing before it, read from the ink -- or nothing, or cannot tell.
 
     `heads`, `head_ink`: `fitted_heads()`.  `notes`: the head subjects to ask (default: every fitted head).
@@ -986,7 +988,9 @@ def read_signs_before_notes(page: PageInk, type_case: Dict[str, List[Picture]], 
     give; such a note is then asked from its BOX centre, and its answer is marked `head_from="box"`.
     `every_sign_shape` (ON): a page with no shape learned for one of the three signs names NONE of them -- a real
     natural passes for a flat on a page that has learned no natural (Novello p5); what fits is kept as a candidate.
-    Each answer: kind (or None), tier (PLAIN / JOINED_TIER / None), words, candidates, centre and ink of the sign."""
+    `lacking_is_a_guess` (round 2, OURS, a labelled choice; OFF here, ON where the pipeline calls): on such a page what the ink fits is
+    kept NAMED, but only as a GUESS (`LACKING_TIER`, never plain) with the missing kind among its candidates.
+    Each answer: kind (or None), tier (PLAIN / JOINED_TIER / LACKING_TIER / None), words, candidates, centre and ink of the sign."""
     sp = page.sp; by = {h["subject"]: h for h in heads}; out: Dict[str, dict] = {}
     explained = ndi.binary_dilation(head_ink, iterations=2)
     for sub in (list(notes) if notes is not None else list(by)):
@@ -1031,9 +1035,12 @@ def read_signs_before_notes(page: PageInk, type_case: Dict[str, List[Picture]], 
                 pick = None
                 for c in got:                                     # one kind must beat every other that fits
                     if all(_which_sign(page, fits[c]["fit"], fits[k]["fit"]) == "a" for k in got if k != c): pick = c; break
-            if pick is not None and fits[pick]["rival_only"]: pick = None
+            no_place = pick is not None and fits[pick]["rival_only"]
+            if no_place: pick = None
             if pick is None:
-                ans.update(words="two signs' shapes both fit and the ink does not say which", candidates=got[:2], tier=None)
+                ans.update(words=("the whole shape of a %s is here, but this page has shown too few of them before notes to say where one stands: not named" % got[0])
+                           if (no_place and len(got) == 1) else "two signs' shapes both fit and the ink does not say which", candidates=got[:2], tier=None,
+                           no_place_learned=bool(no_place and len(got) == 1))
             else:
                 f = fits[pick]["fit"]; mask, win = _own_ink(page, f)
                 ans.update(kind=pick, tier=tier, candidates=got, centre=(f["cx"], f["cy"]), ink=mask, ink_org=(win[0], win[1]),
@@ -1043,7 +1050,10 @@ def read_signs_before_notes(page: PageInk, type_case: Dict[str, List[Picture]], 
     missing = [k for k in SIGN_KINDS if k not in type_case]
     if every_sign_shape and missing:
         for a in out.values():
-            if a["kind"]:
+            if a["kind"] and lacking_is_a_guess:
+                a.update(candidates=[a["kind"]] + missing, tier=LACKING_TIER, tier_before=a["tier"],
+                         words="the whole shape of a %s, on a page that has learned no shape for a %s: the sign here could be one, so it is a guess" % (a["kind"], " or a ".join(missing)))
+            elif a["kind"]:
                 a.update(candidates=[a["kind"]], kind=None, tier=None, words="this page has learned no shape for a %s: the sign here could be one, so none is named" % " or a ".join(missing))
     # a sign belongs to one note: ink read plainly for another note of the staff is not this one's
     named = [(s, a) for s, a in out.items() if a["kind"]]

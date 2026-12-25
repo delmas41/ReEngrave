@@ -377,6 +377,9 @@ STAGE_OF_FILE = {
     "slash_in_order.py": "GATHER",
     # ROADMAP 2.285: files the `owner: accidental_ink` `Q.CLAIMED_AREA` rows from its hook line in `gather.gather()`.
     "page_accidental_ink.py": "GATHER",
+    # ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, built OFF): files `Q.SIGN_BEFORE_NOTE_INK` from its hook line in `gather.gather()`
+    # (after the page-wide pass); its `tie` is a pure function ADJUDICATE's `adjudicate_sign_before_note` calls.
+    "sign_before_note_ink.py": "GATHER",
     # ROADMAP 2.404 r2: files the BOXED accidentals' own-ink `owner: accidental_ink` claims from its line on the page-wide pass (`page_pass.CALLS`).
     "not_a_note_first.py": "GATHER",
     # ROADMAP 2.269 step 1: files `unit: page_ink` `Q.CLAIMED_AREA` rows from its hook line in `gather.gather()`.
@@ -833,6 +836,10 @@ NOT_A_STAGE = frozenset({
     # note level with it out; the flag): it files no row -- `gather.gather_sign_own_ink` files `Q.SIGN_OWN_INK`, `adjudicators/sign_by_its_ink`
     # decides `Q.SIGN_BY_ITS_INK`, `export.sign_by_its_ink_guess_of` writes it, behind OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE (LANDED ON 2026-12-24).
     "sign_by_its_ink.py",
+    # ROADMAP 2.653. `ink_shape_layer.py` is PURE (a page's ink, its staff-line ink, its boxes and a staff space in; each mark's own ink, its shape
+    # check and the sign before each note out): it reads no record, no file and no switch, files no row and names no quantity --
+    # `sign_before_note_ink.gather_signs_before_notes` calls it and files `Q.SIGN_BEFORE_NOTE_INK`, behind OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK (built OFF).
+    "ink_shape_layer.py",
 })
 
 
