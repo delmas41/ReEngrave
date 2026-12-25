@@ -2586,6 +2586,23 @@ def apply_sign_read_before_its_note(log: Log, subject: Subject, sign: Verdict) -
     cell = head.at(Kind.CELL)
     if target is None or cell is None:
         return []
+    # ONE HEAD BOXED TWICE AND WRITTEN AS TWO NOTES (Litolff full size p7 Violin bar 218: one half-note head, boxed once as on the line and once
+    # as in the space, read C and D). The layer traced ONE head's ink under both boxes (`boxes_on_this_head`: two inks compared, never two
+    # boxes); where this staff holds the other box as a note at another letter or octave, which of the two the sign stands before does not
+    # FOLLOW. One sign, one note: nothing is applied, and EXPORT marks each as a guess with the sign among its candidates.
+    own_staff = head.at(Kind.STAFF)
+    for other_key in (sign.detail or {}).get("boxes_on_this_head") or ():
+        if str(other_key) == head.to_key():
+            continue
+        other = Subject.from_key(str(other_key))
+        if own_staff is None or other.at(Kind.STAFF) != own_staff:
+            continue                            # boxed from another staff's bar: the contest gives the head to one staff, it is not a second note here
+        refused = log.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, other)
+        if refused is not None and refused.outcome is Outcome.DECIDED and refused.value is True:
+            continue
+        op = log.verdict(Q.PITCH, other)
+        if op is not None and op.outcome is Outcome.DECIDED and _letter_octave(op.value) != target:
+            return []
     x_of = {}
     for row in log.rows(Q.GLYPH_BOX, cell, scope=Scope.SELF_AND_DESCENDANTS):
         v = row.value
@@ -2632,7 +2649,7 @@ def apply_sign_read_before_its_note(log: Log, subject: Subject, sign: Verdict) -
         if later.outcome is not Outcome.DECIDED:
             continue
         key = later.subject.to_key()
-        if key == head.to_key() or key in owned:
+        if key == head.to_key():
             continue
         lx = x_of.get(key)
         if lx is None or lx <= own_x or _letter_octave(later.value) != target:
@@ -2641,7 +2658,7 @@ def apply_sign_read_before_its_note(log: Log, subject: Subject, sign: Verdict) -
         if moved is not None and isinstance(moved.value, str) and staff is not None and moved.value != staff.to_key():
             continue                            # a head the contest awarded to another staff is not in this bar
         if any(own_x < rx <= lx for rx in rivals):
-            continue                            # a nearer sign governs
+            continue                            # a nearer sign governs (a note a boxed sign is tied to is at its own sign: rx == lx)
         w = write(later.subject, "carried_in_bar", (sign.id, later.id), False)
         if w is not None:
             out.append(w)

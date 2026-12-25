@@ -304,7 +304,7 @@ def test_bassoon_263_one_head_boxed_twice_is_one_note(switch_on):
 
 
 # ---------------------------------------------------------------- EVALUATE: a plain read alters its note and carries through the bar
-def _bar(note, pitches, sign_on, alteration="b", kind="flat", owners=(), outcome=Outcome.DECIDED):
+def _bar(note, pitches, sign_on, alteration="b", kind="flat", owners=(), outcome=Outcome.DECIDED, detail=None, elsewhere=()):
     """A bar of notes left to right (`pitches`: [(glyph index, pitch)]) and a sign read from ink before the note `sign_on`."""
     log = Log()
     cell = "/".join(note.split("/")[1:-1])
@@ -315,12 +315,15 @@ def _bar(note, pitches, sign_on, alteration="b", kind="flat", owners=(), outcome
     for gi, p in pitches:
         log.record(Verdict(id=log._next_id("vrd"), subject=Subject.from_key(key(gi)), quantity=Q.PITCH, outcome=Outcome.DECIDED, value=p,
                            decider="restate_pitch", reason="test"))
+    for other, p in elsewhere:
+        log.record(Verdict(id=log._next_id("vrd"), subject=Subject.from_key(other), quantity=Q.PITCH, outcome=Outcome.DECIDED, value=p,
+                           decider="restate_pitch", reason="test"))
     for sign_gi, head_gi, alt in owners:
         log.record(Verdict(id=log._next_id("vrd"), subject=Subject.from_key(key(sign_gi)), quantity=Q.ACCIDENTAL_OWNER, outcome=Outcome.DECIDED,
                            value=key(head_gi), decider="adjudicate_accidental_owner", reason="test", detail={"alteration": alt}))
     sv = log.record(Verdict(id=log._next_id("vrd"), subject=Subject.from_key(key(sign_on)), quantity=Q.SIGN_BEFORE_NOTE, outcome=outcome,
                             value=kind if outcome is Outcome.DECIDED else None, decider="adjudicate_sign_before_note", reason="sign_read_before_its_note",
-                            detail={"alteration": alteration, "kinds": [kind], "alterations": [alteration]},
+                            detail=dict({"alteration": alteration, "kinds": [kind], "alterations": [alteration]}, **(detail or {})),
                             candidates=() if outcome is Outcome.DECIDED else (Candidate(value={"sign": None}, support=1.0), Candidate(value={"sign": kind}, support=1.0))))
     out = consequences.apply_sign_read_before_its_note(log, sv.subject, sv)
     return log, key, out
@@ -350,6 +353,32 @@ def test_the_carry_stops_at_a_later_boxed_sign_and_never_writes_a_note_a_boxed_s
     assert _alt(log, key, 2) is None and _alt(log, key, 3) is None                    # the boxed natural governs from its note on
     log, key, out = _bar(NOTE, [(0, "G3"), (1, "G3")], sign_on=0, owners=[(9, 0, "natural")])
     assert out == [] and _alt(log, key, 0) is None                                    # add-only, held here too
+
+
+def test_violin_218_one_head_written_as_two_notes_takes_no_plain_sign(switch_on):
+    """Litolff full size p7 Violin bar 218, C-sharp 4: ONE half-note head, boxed once as on the line and once as in the space, written as two
+    notes (C and D). The layer traces one head's ink under both boxes and reads the sharp plain before it. One sign, one note: which of the
+    two written notes is the head does not follow, so EVALUATE applies it to neither and EXPORT marks each as a guess with the sharp among
+    its candidates -- never a plain sharp on both."""
+    row, m, _ = _row("one_head_two_notes_violin_218")
+    first, second = m["first_box"], m["note"]
+    on_head = row["boxes_on_this_head"]                  # three boxes on this one head: two from its own staff's bar, one from the staff below
+    assert first != second and {first, second} < set(on_head) and len(on_head) == 3 and (row["kind"], row["tier"]) == ("sharp", SBN.PLAIN)
+    v, _log = _decide(second, row)
+    assert v.outcome is Outcome.DECIDED and v.detail["boxes_on_this_head"] == on_head   # ADJUDICATE holds no pitch: the row is the same for each box
+    gi = lambda k: int(k.split("/")[-1])
+    det = {"alteration": "#", "boxes_on_this_head": on_head}
+    below = [(k, "E5") for k in on_head if k not in (first, second)]               # the third box: another staff's bar, read against that staff
+    for pitches, applied in (([(gi(first), "C4"), (gi(second), "D4")], False), ([(gi(first), "C4"), (gi(second), "C4")], True)):
+        log, key, out = _bar(first, pitches, sign_on=gi(first), alteration="#", kind="sharp", detail=det, elsewhere=below)
+        assert (_alt(log, key, gi(first)) is not None) is applied, pitches
+        if not applied:
+            assert out == []
+            g = export.sign_before_note_guess_of(_rec(log), first)
+            assert [c["value"] for c in g["candidates"]] == ["C4", "C#4"] and g["chosen"] == {"value": "C4"}    # marked, never dropped, pitch not moved
+    # the box from the staff below alone (as Bassoon 263's second box) is not a second note of THIS staff: the sign is applied
+    log, key, out = _bar(first, [(gi(first), "C4")], sign_on=gi(first), alteration="#", kind="sharp", detail=det, elsewhere=below)
+    assert _alt(log, key, gi(first)) == ("#", True, "apply_sign_read_before_its_note")
 
 
 def test_a_narrowed_sign_is_never_applied():

@@ -704,7 +704,7 @@ def sign_before_note_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any
     cands = [{"value": written, "support": 1.0}]
     for kind, alteration in pairs:
         with_sign = pitch if alteration == "natural" else _sounding_pitch(pitch, str(alteration))
-        if with_sign != written and all(c["value"] != with_sign for c in cands):
+        if all(c["value"] != with_sign for c in cands):          # `written` is the first candidate: a reading that gives it adds nothing
             cands.append({"value": with_sign, "support": 1.0, "sign": "read from the page's ink before this note", "kind": kind})
     if len(cands) < 2:
         return None

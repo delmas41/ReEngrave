@@ -85,7 +85,8 @@ def adjudicate_sign_before_note(ev: Evidence) -> Ruling:
                 break
     what, reason, kinds = SBN.tie(det, is_a_note=is_a_note, written_sign=written, other_reading=guessed, sign_tied_elsewhere=elsewhere)
     common = dict(tier=det.get("tier"), words=det.get("words"), centre=det.get("centre"), extent=det.get("extent"), ink_px=det.get("ink_px"),
-                  claims_px=det.get("claims_px"), same_head_as=det.get("same_head_as"), values_from="ink")
+                  claims_px=det.get("claims_px"), same_head_as=det.get("same_head_as"), boxes_on_this_head=det.get("boxes_on_this_head"),
+                  values_from="ink")
     if reason == "a_sign_is_already_written":
         return Ruling.abstain("a_sign_is_already_written", written=written, the_ink_read=det.get("kind"),
                               candidates=det.get("candidates"))
