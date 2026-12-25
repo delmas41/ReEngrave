@@ -5324,3 +5324,46 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - LEFTOVERS BY CAUSE: Violin 220 and Viola 220 still read `mp` -- the u of "piu" boxed as an m (a letter-reading loss,
   2.644's ground, the same in both arms). NOT VERIFIED: the p7 page image was not looked at by the lane or the manager
   in this round (Probe CI round 3 looked at the seven); the full-size Litolff truth is carried, not approved.
+
+## The ink study: whose ink is whose when two marks touch -- fit the page's own shapes TOGETHER and account for all the ink; NOT a lane yet, one proof line missing (2026-12-24, back 22:25, filed 22:27; a Fable agent, read-only, 57 minutes; the whole report is `ink-ownership-study-2026-12-24.md` beside this file; the manager opened two sheets and read the sign dry run's own output)
+- CAUSE (the agent's): where two marks touch, every reader first decides whose the ink is (a box rectangle, or the
+  one-owner map) and only then measures what is left; the SHAPE of the kind is never used to say which pixels are the
+  join, so a touching mark is cut, swallowed or refused. PROCESS LESSON: we kept asking "who owns this pixel";
+  ownership should fall out of explaining the ink -- lay the shapes this page prints over it, and what two shapes both
+  cover is the shared ink his rulings already cover (11-23, 12-01, 12-02, 12-11, 12-14). A box's KIND is a hypothesis
+  too: 8 of 116 "clean" sign boxes named a flat or sharp on a natural.
+- HIS THREE QUESTIONS, answered: (1) symbol types -- yes, as a check and a separator, only when all the named marks at
+  a place are fitted together (one kind asked alone is fooled: a flat "fits" inside a black head); not good enough to
+  NAME marks from scratch. (2) another way -- peeling thin strokes or subtracting other marks' claims reads more than
+  today but cannot say which pieces make one mark and breaks clean ones; a staff line needs no special step (in the fit
+  it is "may be hiding ink"). (3) a tool -- a prototype exists outside the pipeline (`sep.py`).
+- THE SIZE OF THE PROBLEM (the pipeline's own per-pixel map, 11 pages): 3,487 touching places; 1,894 in right bars, 305
+  in bars with a loss (bar level only -- an upper bound). Biggest rows by bars with a loss: head + head 90, a dynamic
+  letter cut by a staff line 24, a head cut by a staff line 17, sign + barline 16, a sign cut by a staff line 16, head +
+  slur 15, letter + letter 14, head + sign 11. 41 of 246 looked-at places were a box that is not the kind it names.
+- THE METHODS ON ONE TEST SET (114 entangled, 116 clean; "read" is the method's own verdict, ~50 checked by look):
+  today's blob and size check 49 read / 25 clean broken; subtract-and-restore 74 / 10; strokes without kinds 70 / 7;
+  the joint fit with other marks' claims as excuses 78 / 5 refused. Two stacked heads: the joint fit reads both in 13
+  of 15, today's reader 2.
+- THE ONE WITH A DRY RUN -- a sign before a note that no box names, joined to a barline, a stem or another sign: reads
+  13 of 17 lost (10 plain, 0 wrong among them; 3 at a lower tier), 1 WRONG at the lower tier (Litolff p5 Clarinet 149, a
+  sharp called a natural), 1 cannot tell, 2 nothing; names nothing at 126 of 126 notes with no sign before them; as an
+  ADD-ONLY reader changes 0 right (as a replacement of today's sign reader it would lose 10). Two earlier rounds failed
+  their controls and were fixed before this one.
+- MANAGER'S CHECK: `signq3.out`'s closing lines give exactly 13 right / 2 nothing / 1 wrong / 1 cannot tell and the
+  control rows as reported (the three "INVENTED" on Litolff neighbour-sign controls are the ones the agent says are
+  real flats its control misfiled -- NOT re-looked by the manager). On `signq3_lost.png` the laid-on sign sits on the
+  printed sign in every "right" tile he looked at, and the one wrong tile is a sharp crowded by a barline and a second
+  sign. On `ent_00.png` stacked Brahms heads come apart as two heads where today's blob reads one piece.
+- WHY IT IS NOT A LANE YET (CLAUDE.md section 6 gate): line (1) is not met -- the 17 lost are traced cases from Probes
+  CM/CJ, not a count by the sign reader's own refusal rule on both publishers' truth pages; line (2) the rule is ours,
+  not his (a sheet of six lost and six right is drafted as the agent's second question); line (3) the dry run exists.
+  The numbers that pass or refuse a fit were tuned in one evening on two publishers: they may only narrow.
+- WHAT IT CANNOT DO (the agent's): dynamic letters cut by staff lines, rests, flags, stem ends, slurs (no shapes
+  built); heads nobody boxed; a kind with too few clean examples on its page (half-note heads on Brahms p1, sharps on
+  Litolff pp 1-2). Head + head, the biggest row, separates but was not scored against his pitches.
+- WHAT IT SETTLES FOR TONIGHT'S OTHER WORK: Probe CJ round 3 (a flat joined through a staff line) and lane 2.652 (the
+  stacked flat) are the same situation seen from the sign reader; if this mechanism is built they become cases of it.
+  Probe CN's "removing other marks' ink breaks more than it reads" stands: here claims excuse ink, never erase it.
+- QUESTIONS IT RAISES FOR SEAN (not yet put): may a page with too few clean examples of a kind learn its shape from
+  other pages of the same printing (12-21 rules "the page's own"; other pages are not ruled); and the six-and-six sheet.
