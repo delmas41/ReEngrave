@@ -5547,3 +5547,36 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   question line; the check is not too brittle for nightly use. Phase 2 remains proposed only.
 - LEFT: main tracks a stray `version_memory.md-e` (a `sed -i` backup from an older commit); to be removed in a notes
   commit, not by a landing.
+
+## Probe CJ round 3: a flat's bowl that meets its upright only inside a staff line -- the cut is made by the staff-line eraser, and it is WIDE (heads, rests, stems), not a sign fault; no sign-only lane (2026-12-24, filed 23:09; Opus, read-only; STAGED GATHER, shared `staff_line_removal.remove_staff_lines_from_cell` called by `cell_map`; files in the scratch folder `probe-CJ/r3/`; the manager opened `five.png`: Viola 54 and Viola 212 are flats whose bowl sits on a line, the Brahms p4 case a flat beside an eighth rest, Clarinet 275 a sharp against a barline, Viola 84 an eighth rest)
+- CAUSE (the probe's): where the staff lines are lifted, the eraser removes every column whose ink run at a line is no
+  taller than twice the line's thickness (capped at 0.45 of a space). A flat on a line has the top of its bowl lying
+  along the line's lower edge -- those columns are only 3 to 6 px taller than the line, so they go, and the joint
+  between bowl and upright goes with them. On the page stroke map (pasted together from that output) the bowl no longer
+  touches the upright; the sign reader never takes it in and refuses `one_stem_no_bowl`. In the raw raster the flat is
+  one piece. PROCESS LESSON: the 2.206 eraser findings (`benchmarks/staff-eraser-2026-10/FINDINGS.md`) already name this
+  "cut window" -- flat bowls, eighth-rest corners, half-note edges, tie ends -- left unfixed and never put on the loss
+  ledger as a cause. A mechanism a FINDINGS names as left over goes on the ledger as a cause.
+- THE FIVE CASES: Viola 54, Viola 212, Brahms p4 Viola 59 G-flat -- yes, this cut. Clarinet 275 -- no: a sharp whose two
+  uprights both stand on the map; its refusal has another cause, not traced. Viola 84 -- no: the box holds an eighth
+  rest, not a sign.
+- BOTH WAYS, the reader's own rule, nine truth pages: `one_stem_no_bowl` refused 1,404 times (most seeds are stems and
+  rests). Joining strokes where the ink runs through the line changes 86; 18 become a sign; 7 of those have a note
+  beside them -- his three lost flats, Brahms Cello 9 (his B natural, read as a flat today), and 3 that duplicate signs
+  already read from another seed. Of the signs read right today none gained a stroke; of about 1,600 boxed signs 7
+  gained a stroke and none changed kind. DRY RUN: reads 4 at his answer, changes 0 right, invents 0. One near-miss not
+  verified (Brahms p1, a natural already right gets a partial "flat" twin). NOVELLO: 4 real flats read (the probe's
+  look), but THREE are bound by the reader's own `note_of` to the wrong head (a chord's lower head, a neighbour's head)
+  -- the join is not at fault, but those would be signs on the wrong note. Not lane-ready for signs.
+- THE LIKENESS: on the truth pages 2,187 stroke pairs are one piece in the raw ink across a line and do not touch on
+  the map -- heads cut in pieces 558, rest pieces 255, a head cut from its stem 152, arc pieces 47, others. The join
+  belongs in the stroke map's touches (read from the raw raster where the eraser took more than the line), not in the
+  sign reader; every reader gains, and the head and rest readers' cut-offs would move -- a bigger lane than this one.
+- ON THE LEDGER AS A FIRST CAUSE: "the staff-line eraser cuts a mark where its ink lies along a line", sized by heads,
+  stems and rests as well as signs. NOT counted yet by what is LOST downstream of each cut pair -- that count (how many
+  of the 2,187 pairs end as a lost or wrong mark of his) is the proof-of-reach probe this would need before it is a
+  lane. Passed to lane 2.653 (the ink layer traces the raw ink and should not inherit the cut).
+- INK OR BOX: the joint, the line thickness and the run through the line are ink; the kind is the joined strokes' ink;
+  the note beside is the head's BOX (`note_of`); which boxed signs were checked is box only.
+- NOT VERIFIED (the probe's): the pair counts can chain through a third stroke; the boxed signs' input was approximated
+  by box overlap, not the reader's own cell map; Novello's owners by look only; which twin wins at Brahms p1.
