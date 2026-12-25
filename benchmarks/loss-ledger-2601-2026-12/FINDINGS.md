@@ -5843,3 +5843,46 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   detector not repeated.
 - NOT VERIFIED: every count; his marks were placed with generous windows; the 56 of 92 is the probe's look at crops, not a
   reader's rule; Novello has no truth; the Litolff truth is carried.
+
+## Probe CW: what each layer ANSWERS and how much of it is right -- the first count that is not only losses (2026-12-25 01:07; Opus, read-only, fifty minutes; Sean: "Can you tell me how much each layer of the pipeline gets correct or answers what something is?"; STAGED; the four truth records RE-ADJUDICATED on main (c5c78f3fd's pipeline code) from their saved gathers, so only the stages after the page is first read ran afresh; the manager checked that every row of both tables adds to N and that `funnel.json` and `final/agg.txt` hold the report's numbers, and looked at no crop; files `probe-CW/` in the manager's scratchpad: `funnel.json`, `final/agg.txt`, `final/things.json` (one row per printed thing), `look.txt`, `look_*.png`, `arms/*.main.*`)
+- CAUSE (why this was never known): the record was only ever read for losses. Read for answers it shows two layers carry nearly
+  the whole score -- ADJUDICATE and EVALUATE -- and that "best guess" (INFER) and "blue" are different things. PROCESS LESSON:
+  credit a layer from the verdict's own decider and the file's own guess record, never from the colour; and say which stages a
+  read re-ran (here GATHER did not: the slash and C-clef rows are stale; 2.623, 2.624, 2.626's GATHER part on both publishers,
+  and on Brahms also 2.610, 2.613, 2.614, 2.616, did not run; 2.635 was silent on Brahms, which has no page sizes).
+- THE UNIT: one printed thing of his on the nine truth pages -- Litolff full size (CARRIED truth, not approved by him) N =
+  10,246; Brahms N = 4,095. Columns: answered here | right (of them blue) | wrong | first lost here (+ hanging on it).
+  LITOLFF: detector 0 | - | - | 33 (+29); GATHER 0 | - | - | 29 (+4); ADJUDICATE 6,819 | 6,680 (818 blue) | 139 | 87 (+109);
+  EVALUATE 2,776 | 2,767 (82 blue) | 9 | 0 (+8); INFER 1 | 1 | 0 | 0; EXPORT 19 | 12 | 7 | 14 (+13); layer unknown 232 right |
+  56 (+17) lost. RIGHT IN THE WRITTEN FILE 9,692 of 10,246 (94.6%); wrong 155; lost 219 + 180 hanging.
+  BRAHMS: detector 19 (+14) lost; GATHER 21 lost; ADJUDICATE 2,740 | 2,705 (165 blue) | 35 | 31 (+38); EVALUATE 1,136 | 1,136
+  (31 blue) | 0 | 0; INFER 1 | 1 | 0 | 0; EXPORT 7 | 5 | 2 | 14 (+7); layer unknown 40 right | 22 (+5) lost. RIGHT 3,887 of
+  4,095 (95.0%); wrong 37; lost 107 + 64 hanging.
+  WRITTEN WHERE NOTHING IS PRINTED (beside his N): Litolff 82 (58 first, 51 at ADJUDICATE); Brahms 52 (40 first, 39 at ADJUDICATE).
+- BY KIND (right / wrong / lost unanswered (+hanging); Litolff | Brahms). PITCH (3,831 | 1,367): detector lost 25 (+13) | 7
+  (+2); ADJUDICATE 1,446 / 76 / 27 (+33) | 343 / 8 / 5 (+11); EVALUATE 2,177 / 0 | 986 / 0; right in the end 3,633 | 1,331.
+  LENGTH (3,829 | 1,364): ADJUDICATE 3,679 / 13 (+35) | 1,327 / 6 (+15); EVALUATE 13 / 9 | 2 / 0; INFER 0 | 1; right 3,749 |
+  1,335; no length is first lost before ADJUDICATE. SIGNS, the probe's own subset of pitch (470 | 361): never boxed or read 15
+  (+13) | 4; ADJUDICATE 193 / 25 / 11 | 119 / 4; EVALUATE 186 | 232; right 379 | 351. RESTS (1,286 | 562): ADJUDICATE 679 | 400
+  right, EVALUATE 576 | 148 (all "a whole rest is the bar"). TIES (490 | 188): ADJUDICATE 304 / 8 / 34 | 154 / 7 / 10; 90 | 8
+  right with the layer unknown. SLURS (126 | 117): 73 / 7 / 13 | 86 / 5 / 3; 25 | 13 lost with the layer unknown. DYNAMICS
+  (343 | 110): 298 / 33 / 9 | 91 / 6 / 7. ARTICULATIONS (148 | 229): 134 | 206 right; never boxed 8 | 12. WORDS (95 | 57): 67 |
+  38 right; the text reader missed 16 | 8. HAIRPINS (2 | 89): Brahms 60 right, 10 refused by the hairpin reader. SLASHES (84 |
+  6) and clef changes: layer unknown (no verdict carries them). Header facts (clef, key, meter per staff): his bar truth does
+  not hold them -- not scored.
+- WHAT SURPRISED THE PROBE: (1) BLUE IS NOT INFER: of the right blue answers 818 | 165 are ADJUDICATE readings below the READ
+  bar; 2 in all are INFER's. (2) INFER is close to silent on notes: on the four records it decided 2 lengths and 8 pitches;
+  only 71 lengths reached it narrowed. (3) For a note INSIDE the staff no layer "decides" its line or space: GATHER measures it
+  from the head's ink and EVALUATE names the note from that place and the clef -- 2,177 | 986 right, 0 wrong. (4) Every written
+  note starts from a box of the detector or its rescue passes (Litolff 4,804 + 136, 14 with none recorded; Brahms 1,866 + 32):
+  a head the detector misses is gone before any decision.
+- HOW CREDIT IS READ: the written note's box id (`rg`); length = the earliest `duration` verdict holding the written value,
+  followed back through `supersedes`; pitch = ADJUDICATE where a decided head-place verdict exists, else EVALUATE
+  (`restate_pitch` on GATHER's ink reading); blue = the file's own `reengrave:guessed {stage, rule}`; marks with no note of their
+  own (dynamics, words, articulations, ties, slurs, hairpins) are credited BY BAR, not by mark -- weaker.
+- THE TOTALS AGREE with the ledger on every kind and page (Litolff 432 first + 204 hanging; Brahms 184 + 76 -- against 12-24's
+  461 and 191) and with the bar-truth scorer's right, wrong and unread per page.
+- THE PROBE'S LOOK: 30 things on crops, 27 agree; 2 had been charged to the detector where their own GATHER reader missed them
+  (rule fixed before the final count); 1 could not be confirmed (a Brahms staccato not visible on the crop).
+- NOT VERIFIED: the Litolff truth is carried; by-bar credits; "sign" is our own kind; which un-re-run switches change GATHER
+  rows was taken from git log; nothing looked at by the manager on the page.
