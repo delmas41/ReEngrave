@@ -5205,3 +5205,193 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CT/` (`run.py`, `draw.py`, `res.pkl`, `sheet_*.png`:
   green a kept head box, red a faint head candidate with its confidence, blue other classes). NOT VERIFIED (the
   probe's): reached and false are its own reading of the sheets (11 of 16 looked at); the Litolff truth is carried.
+
+## Probe CT, round 2 -- CLOSED as a rescue of faint heads; what it teaches goes to the claim-order question (2026-12-24, back 21:23; the same Sonnet agent, read-only; the pipeline's own `head_ink.read_head_ink` run on every faint candidate in 12 of the 16 cells and on two whole pages at the 0.03 floor, Litolff p3 and Brahms p1; ink ownership from the pipeline's own per-pixel dumps of the 12-22 gathers; NOT looked at by the manager)
+- CAUSE (the probe's): the head-ink test passes well on its own, but most of what it passes is a head we already wrote,
+  boxed a second time. PROCESS LESSON (the probe's): counting what passes without a "head already written" guard is
+  misleading -- the whole-page count caught it, the 16-cell count did not.
+- THE RULE FAILS ITS DRY RUN. Whole pages, faint candidates 293 (Litolff p3) and 870 (Brahms p1): one oval 149 | 90; and
+  no other mark owns the ink 134 | 40; and no written head owns it 28 | 7. Of the 28: 22 doubles of a written head, 3
+  real heads, 3 not heads; of the 7: 4 doubles, 3 not heads (a dot on a stem, a letter ring). With a guard against a
+  written head a head's width away the doubles go to 0, and it still reads about 3 real heads on the Litolff page, 0 on
+  the Brahms page, and INVENTS about 3 on each. Reach of two or three heads a page against three invented: closed.
+- WHY THE REAL HEADS FAIL THE INK TEST -- one likeness, ANOTHER MARK'S INK OR BOX ON THE HEAD: Horns 32 is one clean
+  oval (1.27 by 1.30 spaces) refused only because a natural's BOX stands on it; Bassoon 102's head is joined to the
+  stroke of a real f (66 per cent of the blob is the f's ink); Flute 109 is two stacked heads read as one tall column;
+  Bassoon 110's head is one blob with its ledger line and stem foot, 1.64 spaces tall against a fixed cap of 1.5;
+  Trumpet 278 IS one oval and stops only because its fill reads 0.167, between the two fill cuts (written blue it could
+  pass). The Novello whole note "passes" on a fragment of its ring: not a reading.
+- TWO FACTS ABOUT THE HEAD-INK READER, for lane 2.650's list and the ledger: its "another mark stands on this ink" check
+  is by BOX (a sign, key, flag or dynamic box over a quarter of the ink), not by whose ink it is; its size caps (1.75
+  wide, 1.5 tall, 0.6 least) are fixed numbers measured on two plates, though the staff space they multiply is the
+  cell's own.
+- THE MANAGER'S READING ACROSS TONIGHT'S PROBES (ours): CS (a letter, slur or rest touching the flag or beam), CT (a
+  natural's box, an f's stroke, a ledger line on the head), CJ round 2 (a flat's bowl cut from its stem by the lifted
+  lines) and CH round 3 (wrong owners where ink is claimed twice) are ONE situation -- two marks' ink touching, and the
+  later reader measuring the joined or cut blob. It is the question Probe CN is out on; nothing is proposed until CN
+  reports.
+- Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CT/r2/` (`run2.py`, `an.py`, `r2.json`,
+  `cand_scored.json`, `sheet_targets.png`, `sheet_fs_p3.png`, `sheet_bra_p1.png`). NOT VERIFIED (the probe's): real
+  against false rests on its look at about 40 tiles; Nov p4, p8 and one Litolff cell not re-run.
+
+## Probe CN: how the older readers remove another mark's ink -- NOT A LANE; the cause is ORDER and unclean claims at the joins (2026-12-24, back 21:29; read-only, about an hour; STAGED GATHER, three readers shared under `annotate/`; code-read suggestion 7; the manager opened `probe-CN/crops/ledger_changed_bra.png`: nine Brahms far heads whose ledger lines the pipeline's own ownership map colours as another mark's -- an arc's or a beam's)
+- CAUSE (the probe's), two, and neither is "a rectangle where a pixel mask should be": (1) ORDER -- almost every
+  rectangle-or-nothing reader runs in GATHER before the claims it would need exist: the head readers run at
+  `gather.py` 19687-19995, the claims for words and dynamics, accidental ink, stems, beams and page arcs are filed at
+  20012-20062; only barlines, brackets, system arcs and the stroke map exist when the head readers run. (2) THE CLAIMS
+  ARE NOT CLEAN ENOUGH TO BE A "NOT MINE" MASK -- where two marks share ink the pipeline's own per-pixel map hands the
+  shared ink to the other mark: the stem's claim takes a column through the head's rim, a beam sometimes claims a head's
+  body, on Brahms the arc claim takes real ledger lines. A reader that removes "ink another mark owns" loses its own
+  head or its own ledger lines.
+- PROCESS LESSON (the probe's): a refusal count is not a loss count -- most of the far-head ledger reader's refusals
+  (Litolff 655, Brahms 224) fall on boxes that are not his notes; on the heads in his truth the reader is right on
+  Brahms 290 of 296 and Litolff pp 1-2 152 of 173. And foreign ink in a reader's window LOOKED like the cause (53 per
+  cent of refusals against 19 per cent of reads); the dry run showed it is not.
+- TODAY'S TABLE: every removal is by BOX except the arc trace in `head_place_ink`; `head_extent` / `head_ink` use sign,
+  key, flag and dynamic boxes as a share test (refuse at a quarter) and other heads' boxes as "runs into another head";
+  the far-head reader blanks other heads' rectangles except rows that run on past the box both sides; `key_object`,
+  `stem_end_ledger_ink`, `page_own_hollow_heads` remove nothing.
+- DRY RUNS, both ways (foreign-claimed ink removed outside the box; "gained" = the refusal lifted, NOT scored against
+  his truth): far-head ink centre Litolff 111 gained / 141 broke, Brahms 41 / 9, Novello 2 / 10; `head_ink` 142 / 78,
+  20 / 18, 10 / 9. Removing inside the box too: 108 / 261 and 150 / 296. The far-head LEDGER COUNT re-read with foreign
+  ink removed and scored on his truth: Brahms pp 1, 4 reads 2, breaks 13, invents 1; Litolff pp 1-2 reads 4, breaks 12.
+  The broken ones are real ledger lines the map gives to arcs, beams, signs or flags.
+- WHAT WOULD HAVE TO COME FIRST: (a) ownership at the joins -- a pixel where a stem meets its head, or a ledger line
+  runs into an arc, needs a reading that is not "the other mark's only" (shared ink); (b) the reads moved after the
+  claims exist, or connected at ADJUDICATE. Both are the Fable study's ground (Sean 2026-12-24, whose ink is whose
+  when two marks touch): passed to it.
+- TO THE LEDGER BY CAUSE: the arc claim takes real ledger lines on Brahms (a claim fault of its own; also the 2.639
+  audit's ground); the stem claim slices a column through its head's rim; a beam claims a head's body.
+- HOUSE-RULE SLIP, reported by the probe itself: it used `pkill -f` once, on its own dry-run script. Nothing else was
+  stopped by it that we know of.
+- NOT VERIFIED (the probe's): the ownership map is the end-of-record state, not what exists when each reader runs; the
+  ledger dry run covers 4 of 9 truth pages and no Novello; the head-reader gains are not scored against his truth; the
+  Litolff truth is carried. Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CN/` (`dry.json`,
+  `dryC.json`, `ledgerdry_*.json`, `crops/hi_C_broken.png`, `hi_C_gained.png`, `ledger_changed_bra.png`).
+
+## 2.638 LANDED (2026-12-24 21:46; main f2af0f407; verified by the manager on the tree: `git merge-base --is-ancestor c56b5b572 origin/main` true; the switch's own function is ON for unset, empty, 1, on and OFF for 0, off, false, no; `flow_map --check` current; the landing's fast tier on the merged tree `15034 passed, 15 skipped, 6 xfailed`)
+- What moved is the lane's final read (section "2.638 final" above): six wrong plain notes turn blue on nine pages, nothing right changed. Seventeenth switch ON since the 12-23 night re-gather; none measured on a whole movement.
+- The landing changed, beyond its brief: the lane's two "unset files nothing" tests now set the switch to 0 (empty is ON), and comments that said "unset" or "allow-list" for this switch say "switched off" / "deny-list".
+- NEXT ON THIS READER: ROADMAP 2.652, the stacked flat (Probe CK), dispatched.
+
+## 2.642 final: the PDF carries the slash a note already has in the MusicXML -- SENT TO LANDING (2026-12-24 21:48; lane head 37585b406; the manager compared the saved files himself: the unset LilyPond file is byte-identical to main's on all four records, the MusicXML is byte-identical unset and ON, and ON adds exactly 7 / 33 / 0 / 19 tremolo strokes (f013 / f0259 / f078 / br014) and no other line; he opened one engraved Brahms page and did not find a slashed note on the half he looked at -- the strokes are confirmed in the LilyPond source, the engraving by the lane's own look at pages 9-10)
+- First report and the leftovers by cause: section "Test upkeep ... and lanes 2.641 / 2.642 as first reported" above.
+- FAST TIER (switch ON, head ee1c84b48): 7 failed / 14,899 passed -- all seven one fault, the new module not listed in
+  the stage registry; one line added in `staged/reach.py`, those seven files plus the lane's own re-run ON: 208 passed.
+  The whole tier was NOT re-run after that line; the landing's run on the merged tree is the next whole run.
+- JUDGED right -> wrong 0 by construction (adjudication and MusicXML identical in both arms), not re-run.
+- NOT VERIFIED (the lane's): no real slashed eighth (the guard that adds a note's own flags is proven on a made-up case
+  only); no real stem whose heads disagree; the detector's own tremolo boxes are not covered.
+
+## 2.641 final: a mark's owner looks at the neighbouring staff -- SENT TO LANDING (2026-12-24 21:58; lane head b31c538e6; the manager scored the nine saved comparisons himself -- 7 Brahms p4 accents and 4 Litolff fermatas (p1 one, p8 three) unwritten -> right, nothing right -> wrong, judged totals the same in both arms -- and read which functions the fix round touched)
+- THE FIX ROUND (after 3 failed / 14,904 passed): no test, allowlist or gap list loosened. What each failing test was
+  saying: (seam) the new look read a head's ink place without going through the shared definition -- it now goes
+  through `head_place_ink.place_rows` and its entry function is named in `INK_READERS`; the place still comes from the
+  head's own ink or its ledger lines, never a box. (gap list) the inventory follows a helper one hop only; the entry
+  function now does every read itself. (derived checks) wiring could not see a read made in another module; the
+  decision reads the lines of its own staff and both neighbours with an explicit subject.
+- WHAT THE FIX ROUND CHANGED IN CODE (manager's read of `git diff 27393d680 b31c538e6`): only the accent look
+  (`articulation_on_the_neighbouring_staff`, its call in `adjudicate_articulation_owner`) and two lines of the
+  `INK_READERS` list; the fermata path is untouched since the Litolff reads. br014 (where the accents are) was
+  re-adjudicated on the final head: ON and unset written files byte-identical to the earlier saved ones. The Litolff
+  records were NOT re-read on the final head -- accepted, because the code their change runs through did not change.
+- INK OR BOX (the lane's): the mark's place, the note's place and the gap between them, and which of several notes in a
+  column: ink. Which notes are in the mark's column: a box, as a gate that says where to look. Staff lines: the
+  staff-wide reading (not local -- a known gap against "measure against the staff locally").
+- LEFTOVERS BY CAUSE: Brahms Contrabass 59 accent never boxed; Violin 68 accent's stem unread in its own cell; 6 Litolff
+  fermatas on the wrong side; signs left to 2.638's ground (the rule reads 3 and invents 2 on Litolff).
+- NOT VERIFIED (the lane's): the whole fast tier on the final head (the landing's run is it); the guard-removal runs
+  were not repeated after the restructuring; three guards have no real case on these pages (stem side, too far,
+  neighbour before own staff); accent reach on Litolff and fermata reach on Brahms; the 1.5-space gap on a third
+  publisher.
+
+## 2.645 final: a dynamic at the end of a word is written once, in its own bar -- SENT TO LANDING with 2.642 (one shared fast-tier run) (2026-12-24 22:06; lane head a493e039d, STAGED EXPORT, `export._place_markings`; the manager compared the saved files himself: unset MusicXML byte-identical to main on f013, f0259, f078, br014 and Novello; ON differs on f078 only, by exactly seven `<dynamics><p/>` directions removed; his own scoring of the nine comparisons: Litolff p7 `mark:dynamic` wrong -> right 7, every other page nothing moved; judged totals the same in both arms)
+- CAUSE (the lane's): a word the text reader read whole ("sempre piu p") is written as one marking at the word's start,
+  dynamic inside it; the 2.550 twin check only catches a SECOND dynamic. So the p was written with the word and again
+  in its own bar. The bar of a dynamic is already decided upstream (`dynamic_anchor`); EXPORT now asks that verdict.
+  PROCESS LESSON: the fix needed no new reading, only a join between two things the record already holds.
+- THE SEVEN: Litolff p7 Flute, Oboe, Clarinet, Bassoon, Violin, Viola, Cello; the word stays ("sempre piu"), its p goes,
+  the p in its own bar stays. Logged per word in `export.WORD_DYNAMIC_OWN_BAR_LOG`. Brahms and Novello: nothing matched.
+- INK OR BOX -- UNFINISHED BY THE INK RULE, said plainly: the letter's bar is a BOX answer (the detector letter's box,
+  its cell, the note's bar from `dynamic_anchor`), and which letters are the dynamic's own is a box answer too (letters
+  whose box stands inside the word's box). The record holds no ink extent for a dynamic letter against the barline.
+  The lane changes no value's source -- it removes a second writing of a value both readers already gave -- so it is
+  landed; the ink reading of a dynamic letter's bar is a loss-ledger item, and lane 2.644 (dynamic letters by ink)
+  is where it belongs.
+- FAST TIER (switch ON, once): 14,899 passed / 5 failed, all the lane's own (a flag-docs row's wording; stub records
+  without `observations`); fixed, the four affected files plus its own re-run (57 passed, ON and unset). The whole
+  tier was not re-run; the landing's run is it.
+- LEFTOVERS BY CAUSE: Violin 220 and Viola 220 still read `mp` -- the u of "piu" boxed as an m (a letter-reading loss,
+  2.644's ground, the same in both arms). NOT VERIFIED: the p7 page image was not looked at by the lane or the manager
+  in this round (Probe CI round 3 looked at the seven); the full-size Litolff truth is carried, not approved.
+
+## The ink study: whose ink is whose when two marks touch -- fit the page's own shapes TOGETHER and account for all the ink; NOT a lane yet, one proof line missing (2026-12-24, back 22:25, filed 22:27; a Fable agent, read-only, 57 minutes; the whole report is `ink-ownership-study-2026-12-24.md` beside this file; the manager opened two sheets and read the sign dry run's own output)
+- CAUSE (the agent's): where two marks touch, every reader first decides whose the ink is (a box rectangle, or the
+  one-owner map) and only then measures what is left; the SHAPE of the kind is never used to say which pixels are the
+  join, so a touching mark is cut, swallowed or refused. PROCESS LESSON: we kept asking "who owns this pixel";
+  ownership should fall out of explaining the ink -- lay the shapes this page prints over it, and what two shapes both
+  cover is the shared ink his rulings already cover (11-23, 12-01, 12-02, 12-11, 12-14). A box's KIND is a hypothesis
+  too: 8 of 116 "clean" sign boxes named a flat or sharp on a natural.
+- HIS THREE QUESTIONS, answered: (1) symbol types -- yes, as a check and a separator, only when all the named marks at
+  a place are fitted together (one kind asked alone is fooled: a flat "fits" inside a black head); not good enough to
+  NAME marks from scratch. (2) another way -- peeling thin strokes or subtracting other marks' claims reads more than
+  today but cannot say which pieces make one mark and breaks clean ones; a staff line needs no special step (in the fit
+  it is "may be hiding ink"). (3) a tool -- a prototype exists outside the pipeline (`sep.py`).
+- THE SIZE OF THE PROBLEM (the pipeline's own per-pixel map, 11 pages): 3,487 touching places; 1,894 in right bars, 305
+  in bars with a loss (bar level only -- an upper bound). Biggest rows by bars with a loss: head + head 90, a dynamic
+  letter cut by a staff line 24, a head cut by a staff line 17, sign + barline 16, a sign cut by a staff line 16, head +
+  slur 15, letter + letter 14, head + sign 11. 41 of 246 looked-at places were a box that is not the kind it names.
+- THE METHODS ON ONE TEST SET (114 entangled, 116 clean; "read" is the method's own verdict, ~50 checked by look):
+  today's blob and size check 49 read / 25 clean broken; subtract-and-restore 74 / 10; strokes without kinds 70 / 7;
+  the joint fit with other marks' claims as excuses 78 / 5 refused. Two stacked heads: the joint fit reads both in 13
+  of 15, today's reader 2.
+- THE ONE WITH A DRY RUN -- a sign before a note that no box names, joined to a barline, a stem or another sign: reads
+  13 of 17 lost (10 plain, 0 wrong among them; 3 at a lower tier), 1 WRONG at the lower tier (Litolff p5 Clarinet 149, a
+  sharp called a natural), 1 cannot tell, 2 nothing; names nothing at 126 of 126 notes with no sign before them; as an
+  ADD-ONLY reader changes 0 right (as a replacement of today's sign reader it would lose 10). Two earlier rounds failed
+  their controls and were fixed before this one.
+- MANAGER'S CHECK: `signq3.out`'s closing lines give exactly 13 right / 2 nothing / 1 wrong / 1 cannot tell and the
+  control rows as reported (the three "INVENTED" on Litolff neighbour-sign controls are the ones the agent says are
+  real flats its control misfiled -- NOT re-looked by the manager). On `signq3_lost.png` the laid-on sign sits on the
+  printed sign in every "right" tile he looked at, and the one wrong tile is a sharp crowded by a barline and a second
+  sign. On `ent_00.png` stacked Brahms heads come apart as two heads where today's blob reads one piece.
+- WHY IT IS NOT A LANE YET (CLAUDE.md section 6 gate): line (1) is not met -- the 17 lost are traced cases from Probes
+  CM/CJ, not a count by the sign reader's own refusal rule on both publishers' truth pages; line (2) the rule is ours,
+  not his (a sheet of six lost and six right is drafted as the agent's second question); line (3) the dry run exists.
+  The numbers that pass or refuse a fit were tuned in one evening on two publishers: they may only narrow.
+- WHAT IT CANNOT DO (the agent's): dynamic letters cut by staff lines, rests, flags, stem ends, slurs (no shapes
+  built); heads nobody boxed; a kind with too few clean examples on its page (half-note heads on Brahms p1, sharps on
+  Litolff pp 1-2). Head + head, the biggest row, separates but was not scored against his pitches.
+- WHAT IT SETTLES FOR TONIGHT'S OTHER WORK: Probe CJ round 3 (a flat joined through a staff line) and lane 2.652 (the
+  stacked flat) are the same situation seen from the sign reader; if this mechanism is built they become cases of it.
+  Probe CN's "removing other marks' ink breaks more than it reads" stands: here claims excuse ink, never erase it.
+- QUESTIONS IT RAISES FOR SEAN (not yet put): may a page with too few clean examples of a kind learn its shape from
+  other pages of the same printing (12-21 rules "the page's own"; other pages are not ruled); and the six-and-six sheet.
+
+## 2.649 round 1: words that say the opposite of their switch -- 59 found, 0 left, and a check that runs at every landing; QUEUED for the second combined landing run (2026-12-24 22:29; Sonnet; lane head 3913906db; the manager compared every changed code file with its comments and docstrings stripped: 20 files identical, 2 differ -- `check.py` by the new check and its registration, `reach.py` by one registry entry -- and 2 files are new; no conflict with main)
+- CAUSE (the lane's): a landing flips a switch and rewrites one docstring; nothing compares the OTHER words about that
+  switch with the code. The older `flow_map.stale_flag_text` read docstrings only, one pattern, and skipped two-flag
+  predicates, so it reported 0 while 54 Python lines, 3 flags-doc rows and 2 ROADMAP rows said the opposite of the code.
+  PROCESS LESSON: a claim about a default is checked by CALLING the switch's own function, never by reading text; and
+  every kind of place that states a default goes through that one check.
+- WHAT IS BUILT: `tools/omr/staged/stale_default_text.py`, a derived check registered in `staged.check`
+  (`staged.stale_default_text`). Before, on e8df2a826: 59 stale lines. After: 0. 374 switches resolved by calling their
+  function; 12 UNRESOLVED and listed, never skipped (they take arguments, return values or print): BAR_CORRECTS_ONE_NOTE,
+  BAR_SUM_CONFIRM_ONLY, CLAIM_ORDER_FILE, DETECTOR_CACHE, DETECTOR_VIEWS_PARTS / PHASES / WHICH, DROPPED_HEAD_MARKS,
+  METER_CARRY_FROM_A_READ_CHANGE, PAGE_HEAD_CASES_DUMP, PARTIAL_BARS, RESEARCH. The control fails where it should (59
+  on the real pre-fix tree; planted lines for a comment, a docstring, a flags row and a ROADMAP row).
+- `staged.check` TOTAL: open=243 before and after (the new row is open=0). ROADMAP rows corrected with bold CORRECTION
+  notes: 2.3, 2.56b, 2.56c, 2.274, 2.304, 2.306; flags-doc rows 233, 529, 802.
+- TESTS: its own 16 plus `test_staged_check`, the three flag tests: 51 passed; reach and data-flow clean. WHOLE FAST TIER
+  NOT RUN (Sean 2026-12-24 "Yes": it shares the combined landing run).
+- ROUND 2, PLANNED ONLY -- the three pieces of code the probe called unreachable: (a) the detector-box tail of
+  `export._place_arcs` IS REACHABLE at defaults (it writes arcs whenever a record holds no standing page-arc binding
+  verdict): NOT safe to remove until the plates' records lacking that verdict are counted. (b) `positions.py` (834
+  lines) and the dead `dynamic_band_position` read: not reachable at defaults. (c) the `OMR_VERTICAL_RUNS` producer: not
+  reachable at defaults, but the hand-truth stem scorer still reads its rows from a record gathered with the flag -- a
+  manager's decision before removal.
+- LEFT, BY CAUSE: 23 stale lines in test-file comments (the check scans `staged/` only); "nothing reads it" claims near
+  ON switches are about consumers, not defaults, and are not checked (PAGE_MARKS, PAGE_STROKES, STROKE_MAP,
+  FILL_FROM_STROKES); ROADMAP rows whose status names no switch are not covered by the tool.
+- FOR THE SECOND COMBINED RUN: after tonight's flips are merged, `staged.stale_default_text` must still read open=0 --
+  it is the first real use of the check on a landing.
