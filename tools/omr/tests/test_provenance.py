@@ -76,7 +76,9 @@ def test_in_staff_words():
 
 def test_the_check_counts_unsaid_entries_and_a_planted_one_raises_it_by_one():
     base = P.check()
-    assert base and all("no row says ink or box" in f for f in base)
+    assert base and all(("no row says ink or box" in f) or ("only the reason's name" in f) for f in base)
+    unsaid = [e.key for e in P.REGISTRY if e.status == "unsaid"]
+    assert sum("no row says ink or box" in f for f in base) == len(unsaid)
     planted = P.REGISTRY + (P.Entry("planted", "a planted value", "nowhere", None, None, {}, "said"),)
     assert len(P.check(planted)) == len(base) + 1
 
