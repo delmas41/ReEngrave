@@ -143,6 +143,30 @@ FRAME_EXTENT: Dict[str, str] = {
     "system_margin": "SYSTEM",
     "page": "PAGE",
     "dossier": "DOCUMENT",
+    # ROADMAP 2.654 r2: the four frames gather.py has named since 2.13 and
+    # 2.85 and this table never placed (red since a38183604, 2026-09-29).
+    # Each extent is read from the code that cuts the crop.
+    #
+    # `gather_printed_bar_numbers`: ONE crop per system, cut from the page
+    # directly above the system's topmost staff (`min(members, key=top_y)`),
+    # a few staff spaces right of `Staff.x_start`; one row per SYSTEM
+    # subject; the value is text, no coordinate.
+    "bar_number_crop": "SYSTEM",
+    # `gather_volta_brackets` -> `volta_bracket.find_brackets`: ONE band per
+    # system above its top staff, from `x_start - 2 sp` to `x_end + 1 sp`;
+    # the bracket's `x0`/`x1`/`y` are returned in PAGE pixels (`bx + x0`).
+    "volta_band": "SYSTEM",
+    # `gather_volta_numerals` -> `volta_bracket.numeral_crop_box`: a
+    # page-pixel box under ONE bracket's left hook, inside that system's
+    # band; filed on the SYSTEM subject with `bracket=k`; the value is text.
+    # ⚠️ Finer than a system (one per bracket), but no Kind sits between
+    # SYSTEM and STAFF, and the row carries no coordinate to pool.
+    "volta_numeral_crop": "SYSTEM",
+    # `gather_repeat_dots` -> `repeat_dots.find_pair`: a window bounded by
+    # ONE staff's own lines (2nd to 4th, +-0.2 sp) beside one barline x of
+    # one cell; the dots come back in PAGE pixels; filed on the SYSTEM with
+    # `staff=` and `cell=` in detail; the value is the edge word.
+    "repeat_dot_window": "STAFF",
 }
 
 #: Suffix -> the unit/frame the KEY NAME itself declares. Longest first, so
@@ -169,8 +193,16 @@ UNIT_SUFFIX: List[Tuple[str, str]] = [
 #: frame claim (staff-space, staff-step, time, dimensionless) is absent on
 #: purpose: those COMPOSE across frames, which is why the positional store
 #: keys on staff steps.
+#:
+#: ⚠️ ROADMAP 2.654 r2: the four 2.13/2.85 crops are cut straight out of the
+#: page with no rescale (`image[y0:y1, x0:x1]`, `numeral_crop_box`,
+#: `find_brackets`'s `bx + x0`, `find_pair`'s window), so a page-pixel key on
+#: their rows -- the crop's own `bbox_page_px` -- is in the frame the row
+#: names, exactly as for `header_window` and `system_margin`.
 FRAME_OF_UNIT: Dict[str, Set[str]] = {
-    "page/px": {"page", "system", "header_window", "system_margin"},
+    "page/px": {"page", "system", "header_window", "system_margin",
+                "bar_number_crop", "volta_band", "volta_numeral_crop",
+                "repeat_dot_window"},
     "canonical/px": {"cell:*", "bar_head:*"},
 }
 
@@ -190,21 +222,10 @@ PAGE_FRAME_KEYS = frozenset({
 #: Keyed `"<decision>/<quantity>"` for section 3 and `"<quantity>"` for
 #: sections 1 and 2.
 KNOWN_GAPS: Dict[str, str] = {
-    # ⚠️ ASKED CORRECTLY, AND THE ANSWER IS THAT NO COORDINATE IS COMPARED.
-    # `adjudicate_slot_index` reads both clef quantities for their VALUE --
-    # the class name `clefG` / the located clef `alto` -- and never for a
-    # position: `_clef_read_at` builds a SET OF NAMES and returns one or
-    # None. So the two frames (`cell:*` for the detector's glyph, the header
-    # window for the CV locator) are never brought into one comparison and a
-    # page-frame key would be read by nothing. ⚠️ The check is still right to
-    # ask: the moment anything here reads a glyph's x or y, this entry is
-    # false and must go -- which is what a stale-entry test will say.
-    "slot_index/clef_glyph":
-        "read for its CLASS NAME only; no coordinate of it is ever compared, "
-        "so the cell frame is never mixed with another.",
-    "slot_index/clef_located":
-        "read for its NAME only (`alto`/`tenor`), which is what the locator "
-        "measures the LINE to produce; no coordinate of it is compared.",
+    # ROADMAP 2.654 r2: `slot_index/clef_glyph`, `slot_index/clef_located`,
+    # `clef/clef_glyph`, `clef/clef_located` and `clef/clef_position` LEFT
+    # this list: bef49d18a (2.324) retired the readers that wrote those
+    # quantities, so no site writes them and nothing reports them.
 
     # ── section 1: one quantity, several frames ──────────────────────────
     "direction_word": (
@@ -313,14 +334,132 @@ KNOWN_GAPS: Dict[str, str] = {
     "meter/meter_template": "OPEN — same shape as `meter/meter_glyph`: a SYSTEM-scope vote over per-STAFF `header_window` readings, no page-frame key.",
     "meter/meter_template_at_bar": "OPEN — same shape, and compounded by the measured window-width monotonicity recorded under `meter_template_at_bar` above.",
     "meter/rest": "OPEN — `_bar_lengths_for` pools `cell:*` rest rows at SYSTEM scope. ⚠️ Bar LENGTH is a `quarter-length`, a unit that makes no frame claim, so this row is likely benign; it is listed because the check cannot tell from the scope alone.",
-    "clef/clef_glyph": "BENIGN BY STRUCTURE, recorded rather than excused: `adjudicate_clef` is `Kind.STAFF` and a staff prints ONE clef in ONE header cell, so there is no second frame to pool against. The check flags it because a STAFF scope is coarser than a CELL frame; only a human can say the population is one.",
-    "clef/clef_located": "BENIGN BY STRUCTURE — same as `clef/clef_glyph`.",
-    "clef/clef_position": "BENIGN BY STRUCTURE — same as `clef/clef_glyph`. ⚠️ And this is the repo's exemplar of a position fact done RIGHT (scoreless, own reader, own quantity), so its unit is a staff STEP, which composes across frames.",
     "clef/notehead_staff_position": "BENIGN BY UNIT — a staff STEP makes no frame claim and is exactly the quantity the positional store keys on BECAUSE it composes. Flagged on scope alone.",
     "key_signature/keysig_marker": "BENIGN BY STRUCTURE — a key signature stands in the header cell of its staff; same one-population argument as `clef/clef_glyph`. ⚠️ Also an inert `wants` (owned by `inventory --check`), so nothing reads it at all.",
     "part_partition/staff_ordinal": "BENIGN BY UNIT — an ORDINAL is not a coordinate; `system` frame vs DOCUMENT scope is a counting fact, not a geometric one. Flagged because the check reads the scope, not the unit.",
     "part_partition/system_staff_count": "BENIGN BY UNIT — a COUNT, as above.",
 }
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.654 r2: the findings that reached this check after 2026-09-29 and
+# were never entered (the module is in no shared check, so nothing ran it).
+# Each is listed by its own key so that one that closes goes STALE alone;
+# keys that share ONE cause share one reason, said once.
+# ─────────────────────────────────────────────────────────────────────────────
+
+#: Section 2 (and 1 / 2b for `claimed_area`): a reader that works on the PAGE
+#: in page pixels files its row at `frame=frame_cell(k)` -- the word names
+#: the BAR the row belongs to, and the geometry it carries is page pixels.
+_FILED_BY_BAR = (
+    "ROW MIXES FRAMES BY DESIGN -- the `Q.ONSET_COLUMN` repair's shape, "
+    "from a page-wide CV reader (2.2xx-2.6xx): the row is filed at "
+    "`frame=frame_cell(k)` because it BELONGS to bar k, and the geometry it "
+    "carries is page pixels (`bbox_page_px`, `x_page`, `space_page_px`, "
+    "...), cut from the page raster, not from the cell's rescaled crop. The "
+    "`frame` field names the bar, not the frame of anything on the row. "
+    "Nothing is known broken; the FIELD is misleading. REMOVE an entry the "
+    "day its row says `page` or loses its page keys.")
+KNOWN_GAPS.update({q: _FILED_BY_BAR for q in (
+    "claimed_area", "value:claimed_area", "dot_staff_position",
+    "empty_bar_rest_search", "head_ink", "head_oval", "key_change_group",
+    "narrow_box_shape", "notehead_stem_cross_ink", "stroke",
+    "unboxed_rest_shape")})
+KNOWN_GAPS["cell_ink_pieces"] = (
+    "ROW MIXES FRAMES BY DESIGN, consumer CHECKED (fault 3 of 2.654, red "
+    "since 1629319d0, 2026-10-11). `gather` reads the pieces in the cell's "
+    "upscaled crop and files them converted to PAGE pixels "
+    "(`cell_box[0] + x / up`) with `staff_space_page_px = spacing / up`, at "
+    "`frame=frame_cell(k)`. Its one reader, "
+    "`consequences.unexplained_ink_witness`, compares the pieces only with "
+    "`Q.GLYPH_BOX`'s `bbox_page_px` and `Q.DIRECTION_WORD`'s `bbox_page_px` "
+    "and divides widths by `staff_space_page_px` -- page with page "
+    "throughout -- so nothing is mixed; the FIELD says cell. Not a meaning "
+    "this check can resolve: the row's `frame` IS `cell:*` and its detail IS "
+    "page pixels, which is exactly section 2's question. REMOVE THIS ENTRY "
+    "the day the row says `page`.")
+
+#: Section 3, the EXEMPT rows: like `onset_column`, each reads a page-frame
+#: key (`bbox_page_px` / `x_page`) to pool per-cell rows across cells.
+_READS_PAGE_KEY = (
+    "EXEMPT -- the decision reads a page-frame key (`bbox_page_px`, "
+    "`x_page`) to compare rows from different cells, the `onset_column` "
+    "repair; named with its commit in "
+    "`test_the_exempt_decisions_are_the_four_that_read_a_page_frame_key`. "
+    "⚠️ NOT CHECKED that THIS quantity is the one read through the page key: "
+    "the arm sees the decision's source, not which row each key came from. "
+    "Listed, never dropped, so that removing the page read turns it STALE.")
+KNOWN_GAPS.update({k: _READS_PAGE_KEY for k in (
+    "dynamic_anchor/dynamic_letter", "dynamic_anchor/glyph_box",
+    "page_arc_binding/accidental_staff_position", "page_arc_binding/arc_box",
+    "page_arc_binding/cell_box", "page_arc_binding/cell_staff_space",
+    "page_arc_binding/claimed_area", "page_arc_binding/glyph_box",
+    "page_arc_binding/notehead_staff_position",
+    "page_arc_binding/notehead_staff_position_ink", "page_arc_binding/stem",
+    "tremolo_binding/claimed_area", "tremolo_binding/glyph_box")})
+
+#: Section 3, the three key decisions (`adjudicators/header.py`).
+_KEY_PER_STAFF = (
+    "BENIGN BY STRUCTURE, CHECKED in `header.py`: every geometric read of "
+    "`key_signature`, `system_key` and `part_key` goes through "
+    "`_staff_reading(ev, subject)` with `subject=` ONE staff, the marker x's "
+    "in that staff's header cell only (`_cell0_space`: `cell == 0`), and "
+    "`clef_own_ink_right` converts the page-px clef claim into that cell's "
+    "canonical frame (`key_slots._cell_frame`) before comparing. What "
+    "crosses staves at SYSTEM / DOCUMENT scope is each staff's fifths COUNT, "
+    "which makes no frame claim. Flagged on scope alone.")
+KNOWN_GAPS.update({k: _KEY_PER_STAFF for k in (
+    "key_signature/cell_staff_space", "key_signature/claimed_area",
+    "key_signature/glyph_box",
+    "system_key/cell_staff_space", "system_key/claimed_area",
+    "system_key/glyph_box", "system_key/keysig_clef_fit",
+    "system_key/keysig_marker", "system_key/keysig_run_position",
+    "system_key/keysig_template_fit",
+    "part_key/cell_staff_space", "part_key/claimed_area",
+    "part_key/glyph_box", "part_key/keysig_clef_fit",
+    "part_key/keysig_marker", "part_key/keysig_run_position",
+    "part_key/keysig_template_fit")})
+KNOWN_GAPS.update({
+    "part_key/input_domain": "BENIGN BY UNIT -- `Q.INPUT_DOMAIN` is the raster's domain WORD (scan / engraved), filed per page; a word is not a coordinate.",
+    "part_key/margin_label": "BENIGN BY UNIT -- read for the part's NAME (text); no coordinate of the label is compared across systems.",
+    "part_key/movement_spans": "BENIGN BY UNIT -- the spans are system INDICES, filed on a page; an index is a counting fact, not a geometric one.",
+
+    # meter (`rhythm.py`), the same shape as `meter/meter_glyph` above
+    "meter/cell_staff_space": "OPEN -- same shape as `meter/meter_glyph`. ⚠️ Read per CELL (`subject=cell`, `SELF_AND_ANCESTORS`) to size that cell's own candidates, so this row itself pools nothing; listed because the check reads the scope, not the use.",
+    "meter/glyph_box": "OPEN -- same shape as `meter/meter_glyph`. Candidates are read per cell (`subject=cell`); the SYSTEM vote over their meter values is the open question.",
+    "meter/meter_cut_sign": "OPEN -- same shape as `meter/meter_template`: a SYSTEM-scope vote over per-STAFF `header_window` readings, no page-frame key.",
+    "meter/meter_ocr": "OPEN -- same shape as `meter/meter_template`: the opening meter OCRed per staff in its `header_window`, voted at SYSTEM scope.",
+    "meter/meter_ocr_at_bar": "OPEN -- same shape as `meter/meter_template_at_bar`: a mid-staff change read per staff in a `bar_head` window, voted at SYSTEM scope.",
+
+    # movement_spans (`movement.py`), DOCUMENT scope over every page
+    "movement_spans/staff_extent": (
+        "⚠️ OPEN, AND THE ONE ROW IN THIS LIST WHERE THE POOLED THING IS A "
+        "COORDINATE. `_top_staff_indent` takes each system's top staff's "
+        "`Q.STAFF_EXTENT` left edge in PAGE pixels, and the baseline it is "
+        "compared with is the MEDIAN over every system of the DOCUMENT -- "
+        "page-pixel x's of different PAGES pooled at DOCUMENT scope "
+        "(`_indent_fires`: `cur_x >= baseline_x * INDENT_RATIO`). Two pages "
+        "of one scan usually share scale but not margin (recto / verso, "
+        "crop), so the indent cue compares frames that do not coincide. NOT "
+        "measured here how often it fires wrongly; a finding about the "
+        "decision, for the loss ledger, not a change this check makes."),
+    "movement_spans/direction_word": "BENIGN BY USE -- grouped per system (`_group_by_system`) and read as a CUE (is a tempo word printed over this system), not compared by position across systems.",
+    "movement_spans/margin_label": "BENIGN BY USE -- read for the label's NAME per system (`_labels_that_name_an_instrument`), compared with the previous system's names, not by position.",
+    "movement_spans/meter_glyph": "BENIGN BY USE -- read as a CUE per system after `meter_rows_outside_key_slots` tests each row against ITS OWN cell's `Q.CELL_STAFF_SPACE` (keyed by the row's subject) and its own staff's key slots.",
+    "movement_spans/cell_staff_space": "BENIGN BY USE -- keyed by each cell's own subject and used only to size THAT cell's key slots for `meter_rows_outside_key_slots`.",
+    "movement_spans/glyph_box": "BENIGN BY USE -- passed to `meter_rows_outside_key_slots` to find each staff's own key slots; NOT traced row by row here.",
+    "movement_spans/claimed_area": "BENIGN BY USE -- the page-read clef's claim, passed to `meter_rows_outside_key_slots` so a staff's key window starts right of its own clef; NOT traced row by row here.",
+    "movement_spans/movement_spans": "BENIGN BY UNIT -- the human-supplied spans rows are read only to stand aside (`human_spans_supplied`); system INDICES, no coordinate.",
+    "movement_spans/staff_lines": "BENIGN BY USE -- read to COUNT the staves of each system (`n_staves`), no coordinate compared.",
+
+    # one staff's own header, or one system's cells by index
+    "clef/claimed_area": "BENIGN BY STRUCTURE -- `_pagewide_terms` reads THIS staff's page-wide clef HEADER reads (`clef_pagewide.header_reads`) for their KIND name; one staff prints one clef in one header, no second frame to pool against.",
+    "slot_index/claimed_area": "BENIGN BY STRUCTURE -- reads the page-wide clef header reads of THIS staff (`subject=`) for their KIND name only, as `clef/claimed_area`.",
+    "measure_partition/glyph_box": "BENIGN BY STRUCTURE, CHECKED: `_trailing_cell_signature_vote` tests each staff's trailing-cell boxes PER STAFF (its docstring: a box on one staff says nothing about another at the same cell INDEX) and counts staves; no coordinate crosses staves.",
+    "endings/cell_box": "BENIGN BY VALUE FRAME, CHECKED: `adjudicate_endings` reads `Q.CELL_BOX`'s VALUE, which is PAGE pixels (`value:cell_box` above), and compares it with the bracket's page-pixel `x0`/`x1` -- page with page; the `cell:*` field is what is misleading.",
+    "key_change/key_change_group": "BENIGN BY VALUE FRAME, CHECKED: the staves' groups are pooled by cell INDEX (`detail['cell']`) and counted; the one coordinate read, `value[0]`, is the group's PAGE-pixel left edge, so the staves of one page compare in one frame.",
+    "repeat_barline/repeat_dots": "BENIGN BY STRUCTURE, CHECKED: the staves' dot pairs are pooled by (cell INDEX, edge) and counted; the only coordinate read is `barline_x` (page px) for the median it reports. ⚠️ Until 2.654 r2 the page-key arm counted this decision EXEMPT because its source names `\"x_page\"` -- a key it WRITES into its own ruling, not one it reads (`_page_keys_read`).",
+})
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -512,11 +651,193 @@ def _value_frame_hint(node: ast.AST, page_names: Set[str] | None = None
     return None
 
 
+def _page_keys_read(src: str) -> List[str]:
+    """The `PAGE_FRAME_KEYS` a decision's source READS.
+
+    ⚠️ ROADMAP 2.654 r2: a READ, not a mention. A substring test counted
+    `adjudicate_repeat_barlines` as exempt because it WRITES `"x_page"`
+    into its own ruling's detail (a dict-literal key) -- it reads no
+    page-frame key at all. Counted: `d["k"]` / `d.get("k")` /
+    `getattr(x, "k")` / `x.k` in a load. Not counted: a dict-literal key, a
+    keyword argument, a comment or a docstring. Source that does not parse
+    falls back to the substring test, so the arm never goes silent."""
+    import textwrap
+    try:
+        tree = ast.parse(textwrap.dedent(src))
+    except SyntaxError:
+        return sorted(k for k in PAGE_FRAME_KEYS if k in src)
+    found: Set[str] = set()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Subscript) and isinstance(n.ctx, ast.Load):
+            sl = n.slice
+            if isinstance(sl, ast.Constant) and sl.value in PAGE_FRAME_KEYS:
+                found.add(sl.value)
+        elif isinstance(n, ast.Call):
+            nm = _call_name(n)
+            args = n.args
+            if nm == "get" and args and isinstance(args[0], ast.Constant):
+                if args[0].value in PAGE_FRAME_KEYS:
+                    found.add(args[0].value)
+            elif (nm in ("getattr", "hasattr") and len(args) > 1
+                    and isinstance(args[1], ast.Constant)
+                    and args[1].value in PAGE_FRAME_KEYS):
+                found.add(args[1].value)
+        elif (isinstance(n, ast.Attribute) and isinstance(n.ctx, ast.Load)
+                and n.attr in PAGE_FRAME_KEYS):
+            found.add(n.attr)
+    return sorted(found)
+
+
 def _unit_of_key(key: str) -> str | None:
     for suf, unit in UNIT_SUFFIX:
         if key.endswith(suf):
             return unit
     return None
+
+
+#: A frame a write site does not choose: it RE-FILES the frame of a row
+#: already on the record (`frame=r.frame`, `frame=it["frame"]` where the item
+#: was built from a row). ⚠️ Not placed in `FRAME_EXTENT` and not counted as a
+#: frame of the quantity: its extent is the SOURCE row's, which a static walk
+#: does not follow. Listed in `copied_frame_sites` so the blind spot is
+#: counted, never silent.
+COPIED = "<copied>"
+#: A frame that is a PARAMETER of a function nothing in `tools/omr/` calls:
+#: the site never runs, so it writes no frame. Listed in `uncalled_sites`.
+NO_CALLER = "<no caller>"
+
+
+class _FileCtx:
+    """One parsed module: its tree, parent links and per-scope maps."""
+
+    def __init__(self, rel: str, tree: ast.AST):
+        self.rel = rel
+        self.tree = tree
+        self.parent: Dict[int, ast.AST] = {}
+        for n in ast.walk(tree):
+            for ch in ast.iter_child_nodes(n):
+                self.parent[id(ch)] = n
+        self.cache: Dict[int, tuple] = {}
+
+    def chain(self, node) -> List[ast.AST]:
+        """Enclosing function / module scopes, nearest first."""
+        out, cur = [], node
+        while id(cur) in self.parent:
+            cur = self.parent[id(cur)]
+            if isinstance(cur, (ast.FunctionDef, ast.AsyncFunctionDef,
+                                ast.Module)):
+                out.append(cur)
+        return out
+
+    def maps(self, node):
+        """Locals visible at `node`, nearest scope winning."""
+        loc, unp = {}, {}
+        pnames: Set[str] = set()
+        dkw: Dict[str, Set[str]] = collections.defaultdict(set)
+        for scope in reversed(self.chain(node)):     # outermost first
+            if id(scope) not in self.cache:
+                l = _local_frames(scope)
+                self.cache[id(scope)] = (l, _unpacked_frames(scope, l),
+                                         _dict_kwargs(scope),
+                                         _page_valued_locals(scope))
+            l, u, d, pv = self.cache[id(scope)]
+            loc.update(l)
+            unp.update(u)
+            pnames |= pv
+            for k, v in d.items():
+                dkw[k] |= v
+        return loc, unp, dkw, pnames
+
+
+def _call_name(node: ast.Call):
+    f = node.func
+    return f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", None)
+
+
+def _param_owner(ctx: "_FileCtx", node, pname: str):
+    """The nearest enclosing function that takes `pname` as a parameter
+    (positional, keyword-only or `**pname`), or None."""
+    for scope in ctx.chain(node):
+        if not isinstance(scope, (ast.FunctionDef, ast.AsyncFunctionDef)):
+            continue
+        a = scope.args
+        names = [x.arg for x in a.posonlyargs + a.args + a.kwonlyargs]
+        if pname in names or (a.kwarg is not None and a.kwarg.arg == pname):
+            return scope
+        # a local assignment in a nearer scope shadows an outer parameter
+        if pname in _local_frames(scope):
+            return None
+    return None
+
+
+def _bound_arg(call: ast.Call, fn: ast.AST, pname: str):
+    """The expression a call binds to parameter `pname` of `fn`, or None.
+
+    ⚠️ A call that passes `**d` is followed only through the keyword name;
+    a method's `self` shifts positions by one."""
+    for kw in call.keywords:
+        if kw.arg == pname:
+            return kw.value
+    a = fn.args
+    pos = [x.arg for x in a.posonlyargs + a.args]
+    if pname in pos:
+        i = pos.index(pname)
+        if pos and pos[0] in ("self", "cls") and isinstance(call.func,
+                                                            ast.Attribute):
+            i -= 1
+        if 0 <= i < len(call.args) and not isinstance(call.args[i],
+                                                       ast.Starred):
+            return call.args[i]
+    return None
+
+
+def _resolve_frames(ctx: "_FileCtx", node, expr, calls, depth: int = 0
+                    ) -> Set[str]:
+    """Every frame token `expr`, written at `node`, can carry.
+
+    ⚠️ ROADMAP 2.654 r2. The four expressions round 1 left unresolved are
+    all FORWARDED, not unplaceable: `frame or frame_cell(...)` (a BoolOp), a
+    parameter `frame=frame` filled by the caller, `**kw` whose `frame=` the
+    caller supplies, and a frame COPIED from a row already filed
+    (`r.frame`, `it["frame"]`). This follows the first three to the code
+    that builds the frame; the fourth is `COPIED` (see its comment)."""
+    loc = ctx.maps(node)[0]
+    tok = _frame_of(expr, loc)
+    if not tok.startswith("<unresolved"):
+        return {tok}
+    if isinstance(expr, ast.BoolOp):
+        out: Set[str] = set()
+        for v in expr.values:
+            out |= _resolve_frames(ctx, node, v, calls, depth)
+        return out
+    if isinstance(expr, ast.Attribute) and expr.attr == "frame":
+        return {COPIED}
+    if (isinstance(expr, ast.Subscript)
+            and isinstance(getattr(expr, "slice", None), ast.Constant)
+            and expr.slice.value == "frame"):
+        return {COPIED}
+    if isinstance(expr, ast.Name) and depth < 4:
+        fn = _param_owner(ctx, node, expr.id)
+        if fn is not None:
+            return _from_callers(fn, expr.id, calls, depth, kwarg=False)
+    return {tok}
+
+
+def _from_callers(fn, pname: str, calls, depth: int, kwarg: bool) -> Set[str]:
+    """Resolve parameter `pname` of `fn` at every call of `fn` by name."""
+    out: Set[str] = set()
+    found = False
+    for cctx, call in calls.get(fn.name, ()):
+        if kwarg:
+            arg = next((kw.value for kw in call.keywords
+                        if kw.arg == "frame"), None)
+        else:
+            arg = _bound_arg(call, fn, pname)
+        if arg is None:
+            continue
+        found = True
+        out |= _resolve_frames(cctx, call, arg, calls, depth + 1)
+    return out if found else {NO_CALLER}
 
 
 def survey() -> dict:
@@ -538,78 +859,79 @@ def survey() -> dict:
     detail: Dict[str, Dict[tuple, Set[tuple]]] = collections.defaultdict(
         lambda: collections.defaultdict(set))
     value_frame: List[tuple] = []
+    copied_sites: List[tuple] = []
+    uncalled_sites: List[tuple] = []
     files = 0
 
+    ctxs: List[_FileCtx] = []
     for p in _files():
         try:
             tree = ast.parse(p.read_text())
         except (SyntaxError, UnicodeDecodeError):
             continue
-        files += 1
-        rel = str(p.relative_to(_ROOT))
-        parent = {}
-        for n in ast.walk(tree):
-            for ch in ast.iter_child_nodes(n):
-                parent[id(ch)] = n
-        cache: Dict[int, tuple] = {}
+        ctxs.append(_FileCtx(str(p.relative_to(_ROOT)), tree))
+    calls: Dict[str, List[tuple]] = collections.defaultdict(list)
+    for ctx in ctxs:
+        for n in ast.walk(ctx.tree):
+            if isinstance(n, ast.Call):
+                nm = _call_name(n)
+                if nm:
+                    calls[nm].append((ctx, n))
 
-        def maps(node):
-            """Locals visible at `node`, nearest scope winning."""
-            chain, cur = [], node
-            while id(cur) in parent:
-                cur = parent[id(cur)]
-                if isinstance(cur, (ast.FunctionDef, ast.AsyncFunctionDef,
-                                    ast.Module)):
-                    chain.append(cur)
-            loc, unp = {}, {}
-            pnames: Set[str] = set()
-            dkw: Dict[str, Set[str]] = collections.defaultdict(set)
-            for scope in reversed(chain):             # outermost first
-                if id(scope) not in cache:
-                    l = _local_frames(scope)
-                    cache[id(scope)] = (l, _unpacked_frames(scope, l),
-                                        _dict_kwargs(scope),
-                                        _page_valued_locals(scope))
-                l, u, d, pv = cache[id(scope)]
-                loc.update(l)
-                unp.update(u)
-                pnames |= pv
-                for k, v in d.items():
-                    dkw[k] |= v
-            return loc, unp, dkw, pnames
+    for ctx in ctxs:
+        files += 1
+        rel, tree, maps = ctx.rel, ctx.tree, ctx.maps
 
         for node in ast.walk(tree):
             if not isinstance(node, ast.Call):
                 continue
-            f = node.func
-            name = (f.attr if isinstance(f, ast.Attribute)
-                    else getattr(f, "id", None))
+            name = _call_name(node)
             if name in write_at:
                 idx = write_at[name]
                 q = q_of(node.args[idx]) if len(node.args) > idx else None
                 if q is None:
                     continue
                 loc, unp, dkw, pnames = maps(node)
-                fr = "<unspecified>"
+                frs: Set[str] = {"<unspecified>"}
                 for kw in node.keywords:
                     if kw.arg == "frame":
-                        fr = _frame_of(kw.value, loc)
+                        frs = _resolve_frames(ctx, node, kw.value, calls)
                         break
                 else:
                     for kw in node.keywords:
                         if kw.arg is None and isinstance(kw.value, ast.Name):
-                            fr = unp.get(kw.value.id,
-                                         "<unresolved:**%s>" % kw.value.id)
+                            vid = kw.value.id
+                            if vid in unp:
+                                frs = {unp[vid]}
+                            else:
+                                fn = _param_owner(ctx, node, vid)
+                                if (fn is not None and fn.args.kwarg is not None
+                                        and fn.args.kwarg.arg == vid):
+                                    frs = _from_callers(fn, vid, calls, 0,
+                                                        kwarg=True)
+                                else:
+                                    frs = {"<unresolved:**%s>" % vid}
                             break
-                writes[q].add(fr)
-                write_sites[q].append((rel, node.lineno, fr))
+                writes[q]                       # the quantity IS written
+                for fr in sorted(frs):
+                    if fr == COPIED:
+                        copied_sites.append((q, rel, node.lineno))
+                        continue
+                    if fr == NO_CALLER:
+                        uncalled_sites.append((q, rel, node.lineno))
+                        continue
+                    writes[q].add(fr)
+                    write_sites[q].append((rel, node.lineno, fr))
+                real = sorted(frs - {COPIED, NO_CALLER})
                 # the VALUE's own frame, where the expression betrays it
                 if name == "observe" and len(node.args) > idx + 1:
                     vh = _value_frame_hint(node.args[idx + 1], pnames)
                     if vh:
                         ok = FRAME_OF_UNIT.get(vh, set())
-                        if fr not in ok:
-                            value_frame.append((q, vh, fr, rel, node.lineno))
+                        for fr in real:
+                            if fr not in ok:
+                                value_frame.append(
+                                    (q, vh, fr, rel, node.lineno))
                 keys = [kw.arg for kw in node.keywords if kw.arg]
                 for kw in node.keywords:
                     if kw.arg is None and isinstance(kw.value, ast.Name):
@@ -617,7 +939,8 @@ def survey() -> dict:
                 for k in keys:
                     u = _unit_of_key(k)
                     if u:
-                        detail[q][(k, u)].add((fr, rel, node.lineno))
+                        for fr in real:
+                            detail[q][(k, u)].add((fr, rel, node.lineno))
             elif name in read_at:
                 idx = read_at[name]
                 q = q_of(node.args[idx]) if len(node.args) > idx else None
@@ -667,7 +990,7 @@ def survey() -> dict:
                 if ext is None:
                     continue             # already in unknown_frames
                 if depth[ext] > sdepth:  # frame FINER than the scope
-                    keys = sorted(k for k in PAGE_FRAME_KEYS if k in src)
+                    keys = _page_keys_read(src)
                     scope_vs_frame.append(
                         (name, spec.scope.name, q, fr, ext, keys))
 
@@ -686,6 +1009,8 @@ def survey() -> dict:
         "frame_histogram": dict(
             collections.Counter(f for v in writes.values() for f in v)),
         "write_sites": {q: v for q, v in write_sites.items()},
+        "copied_frame_sites": sorted(set(copied_sites)),
+        "uncalled_sites": sorted(set(uncalled_sites)),
     }
 
 
