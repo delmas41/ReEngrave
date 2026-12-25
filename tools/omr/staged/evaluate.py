@@ -51,6 +51,10 @@ class Consequence(str, Enum):
     #: every later note of the same letter and octave in the same bar carries
     #: what the engraver drew, in place of what the key would have given them.
     APPLY_PRINTED_ACCIDENTAL = "apply_printed_accidental"
+    #: ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, built OFF: its cause is never filed unset). A sign read PLAIN from the page's
+    #: own ink before a note that had none: that note and every later note of the same letter and octave in the bar carries it, as a boxed
+    #: sign's does.
+    APPLY_SIGN_READ_BEFORE_ITS_NOTE = "apply_sign_read_before_its_note"
     RECONCILE_DURATION = "reconcile_duration"  # meter settled
     #: ROADMAP 2.36. A chord's members share one stem and one duration, so a
     #: NARROWED note settles to a DECIDED stem-mate's own beam count -- a
@@ -178,6 +182,9 @@ DOWNHILL: Tuple[str, ...] = (
     # have to re-derive the letter from position and clef, which is
     # `restate_pitch`'s job and would be a second spelling of it.
     Q.ACCIDENTAL_OWNER,
+    # ROADMAP 2.653, AFTER `Q.ACCIDENTAL_OWNER` ON PURPOSE: the sign read from the page's ink is ADD-ONLY, so its rule runs after every boxed
+    # sign's and supersedes only what a boxed sign carried onto a note standing after it. Never filed with its switch unset.
+    Q.SIGN_BEFORE_NOTE,
     Q.ACCIDENTAL,
     # ⚠️ ROADMAP 2.344 r2, AFTER `Q.ACCIDENTAL` ON PURPOSE: `settle_arc_by_sounding`'s cause is an arc's kind (waiting for what its two notes sound) and what it reads is each
     # head's PITCH and ALTERATION, which the rules above file -- it must run after all of them. It writes the arc's kind and the tie's pair.

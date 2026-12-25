@@ -20155,6 +20155,11 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         from . import half_note_heads_along_stem as _HN
         if _HN.enabled():
             gather_half_note_heads_along_stem(log, pws, local, page_map_pre, progress=progress)
+        # ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, built OFF: files nothing unset): the sign standing before each note, read from the
+        # page's RAW ink against this page's own shapes -- the first kind of the ink layer. AFTER the page-wide pass (the heads are read; the barlines,
+        # brackets and every page-wide mark have claimed their ink: the layer marks that ink and claims only the rest). Files `Q.SIGN_BEFORE_NOTE_INK` only.
+        from . import sign_before_note_ink as _sign_before_note_ink
+        _sign_before_note_ink.gather_signs_before_notes(log, pws, cells, page_map_pre, progress=progress)
         # ⚠️ AFTER EVERYTHING, AND THAT IS A HARD EDGE OF ITS OWN. Two of the
         # ten position rows are PROMOTED off rows already on the record -- the
         # CV hairpins and the direction words, whose ink no detection carries

@@ -423,6 +423,14 @@ class Q(_Vocab):
     #: family reading of the whole mark, the pieces the ink parts into, `refused_by_its_class`, `absorbed`. Filed by `gather.gather_sign_own_ink`;
     #: read only by `adjudicators.sign_by_its_ink`. Decides nothing.
     SIGN_OWN_INK = "sign_own_ink"
+    #: ROADMAP 2.653 (switch `OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, built OFF; filed only with it ON): the sign standing BEFORE A NOTE, read from
+    #: the page's raw ink against this page's own shapes -- the first kind of the ink layer. Subject: the NOTE (a head found by its ink); one
+    #: census row on the page (value "census"). value: [kind, tier] (tier `plain`, `joined to other ink`, or the lacking-shape guess), or []
+    #: where no kind is named; detail: the candidates, the sign's ink centre and extent, its ink count, the ink an earlier reader already holds
+    #: (`held_by_earlier`) and what is left to claim (`claims_px`), each kind's fit against the page's own bars, the signs another reader
+    #: already has on this ink (`signs_on_this_ink`), and every refusal's words. Filed by `sign_before_note_ink.gather_signs_before_notes` (GATHER, after the page-wide pass);
+    #: read only by `adjudicators.sign_before_note_ink`. Decides nothing.
+    SIGN_BEFORE_NOTE_INK = "sign_before_note_ink"
     #: ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, ON since 2026-12-21; filed only with it ON): at a head the stem-end reader found
     #: beyond its staff, the PRINTED ledger rungs between the staff's outer line and the head, counted outward from the ink at the head's own
     #: x (`stem_end_ledger_ink.read`), the lines and the space measured locally. value: rungs printed (int); detail: rungs the ink distance
@@ -1078,6 +1086,14 @@ class Q(_Vocab):
     #: never DECIDED, so EVALUATE carries nothing from it and EXPORT writes that note GUESSED (blue) where the sign's kind differs from the written
     #: pitch (`export.sign_by_its_ink_guess_of`). Filed by `adjudicators.sign_by_its_ink.adjudicate_sign_by_its_ink`.
     SIGN_BY_ITS_INK = "sign_by_its_ink"
+    #: ROADMAP 2.653 (switch `OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, built OFF; nothing filed unset): the sign before a note, read from the page's
+    #: own ink (`Q.SIGN_BEFORE_NOTE_INK`), tied to that note -- ADD-ONLY (silent where another reader already gave the note a sign). Subject:
+    #: the note. DECIDED (value: the kind; `detail.alteration`) where the whole shape stands plain: EVALUATE writes the note's alteration and
+    #: carries it through the bar (`consequences.apply_sign_read_before_its_note`). NARROWED (the note without a sign, the note with each kind
+    #: carried) where the shape is joined to other ink, two shapes both fit, the page lacks one sign's shape, another reader names another kind
+    #: or tied this ink to another note: EXPORT writes that note GUESSED (blue) with its candidates (`export.sign_before_note_guess_of`) and
+    #: does not move its pitch. Filed by `adjudicators.sign_before_note_ink.adjudicate_sign_before_note`.
+    SIGN_BEFORE_NOTE = "sign_before_note"
 
     #: ⚠️ RETIRED READER, KEPT DECLARED (ROADMAP 2.332: no code files or reads it; a record gathered with the old flag on still reloads).
     #: ROADMAP 2.260e M6a (flag `OMR_PAGE_HEADS`, default OFF; `page_heads.file_page_heads`): ONE ROW PER HEAD of the PAGE, notehead boxes of every cell folded to one
@@ -2517,6 +2533,7 @@ CLAIMS: "dict[str, str]" = {
     #: ROADMAP 2.458: which note a tremolo slash belongs to -- a reading of meaning (the stem it crosses, the head that stem touches).
     "TREMOLO_BINDING": CLAIM.INTERPRETATION,
     "SIGN_BY_ITS_INK": CLAIM.INTERPRETATION,
+    "SIGN_BEFORE_NOTE": CLAIM.INTERPRETATION,
     #: ROADMAP 2.306: which page stroke a head's stem is (engraving side) -- a reading of geometry; the value is decided later.
     "PAGE_STEM": CLAIM.MEASUREMENT,
     "PAGE_HEAD": CLAIM.MEASUREMENT,
@@ -2703,6 +2720,8 @@ CLAIMS: "dict[str, str]" = {
     "HEAD_PLACE_SECOND_LOOK": CLAIM.MEASUREMENT,
     "HOLLOW_HEAD_PICTURE_FINDS": CLAIM.MEASUREMENT,
     "SIGN_OWN_INK": CLAIM.INTERPRETATION,
+    #: ROADMAP 2.653: which sign the ink before a note is -- an interpretation of the ink (a shape fit), not a ruler reading.
+    "SIGN_BEFORE_NOTE_INK": CLAIM.INTERPRETATION,
     "STEM_END_HEAD_LEDGER_INK": CLAIM.MEASUREMENT,
     "HALF_NOTE_HEADS_ALONG_STEM": CLAIM.MEASUREMENT,
     #: ROADMAP 2.56: a position COUNTED OFF PRINTED LEDGERS -- the ledgers
@@ -3251,6 +3270,9 @@ class READERS(_Vocab):
     #: ROADMAP 2.644: a dynamic's letters read from its own ink (`dynamic_letters_ink`): the page's ORIGINAL raster, staff lines lifted at
     #: their measured thickness, sizes from the page's own clear letters -- the detector's letter boxes only say where to look
     DYNAMIC_LETTERS_INK = "dynamic_letters_ink"
+    #: ROADMAP 2.653: the ink layer (`ink_shape_layer`, called by `sign_before_note_ink`): the page's RAW raster, staff lines left in, each
+    #: kind's shape learned from this page's own clean examples -- the detector's boxes only say where to look
+    INK_SHAPE_LAYER = "ink_shape_layer"
     #: `gather.gather_far_head_ledger_positions`, ROADMAP 2.56b. The SAME note-
     #: first look as `LEDGER_FARHEAD` run toward each CANDIDATE staff -- its own
     #: reader name because it answers a different question (whose ladder is

@@ -683,6 +683,34 @@ def sign_by_its_ink_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]
             "chosen": {"value": written}}
 
 
+def sign_before_note_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.653 (switch `OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, built OFF; no verdict is filed unset): the sign before a note, read from the
+    page's own ink and NARROWED at ADJUDICATE (joined to other ink, two shapes both fit, a page lacking one sign's shape, another reader naming
+    another kind, the ink tied to another note). That note is written GUESSED (blue) carrying every reading -- as written (without the sign)
+    first, then with each kind the ink carries -- and its pitch is NOT moved (EXPORT never argmaxes a narrowing). NEVER a candidate that already
+    gives the written pitch (it agrees; where every one agrees the note stays plain). A PLAIN read is EVALUATE's to apply
+    (`apply_sign_read_before_its_note`); one it could not apply (no decided pitch on the note) is marked here the same way, never dropped."""
+    v = rec.verdict(Q.SIGN_BEFORE_NOTE, sub)
+    if v is None or v.get("outcome") not in ("narrowed", "decided"):
+        return None
+    pitch = rec.value(Q.PITCH, sub)
+    if not isinstance(pitch, str):
+        return None
+    det = v.get("detail") or {}
+    alt = rec.value(Q.ACCIDENTAL, sub)
+    written = _sounding_pitch(pitch, alt) if alt else pitch
+    pairs = (list(zip(det.get("kinds") or (), det.get("alterations") or ())) if v.get("outcome") == "narrowed"
+             else [(v.get("value"), det.get("alteration"))])
+    cands = [{"value": written, "support": 1.0}]
+    for kind, alteration in pairs:
+        with_sign = pitch if alteration == "natural" else _sounding_pitch(pitch, str(alteration))
+        if all(c["value"] != with_sign for c in cands):          # `written` is the first candidate: a reading that gives it adds nothing
+            cands.append({"value": with_sign, "support": 1.0, "sign": "read from the page's ink before this note", "kind": kind})
+    if len(cands) < 2:
+        return None
+    return {"stage": "ADJUDICATE", "rule": v.get("reason"), "quantity": Q.SIGN_BEFORE_NOTE, "candidates": cands, "chosen": {"value": written}}
+
+
 def head_ink_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.220 m2 (flag `OMR_FILL_FROM_STROKES`): a decided duration the head's own trimmed ink disputes (`adjudicate_duration`'s
     `detail.head_ink_guess`), written GUESSED with its candidates -- only while the written value is still the one the guess chose (a
@@ -976,7 +1004,7 @@ def _all_guesses_of(rec: "Record", sub: str) -> List[Dict[str, Any]]:
     """Every reader's guess for one head/rest, in the order `_guess_fields` has always asked them (the first is the one that has always won)."""
     out: List[Dict[str, Any]] = []
     for reader in (guess_of, claim_guess_of, one_ink_guess_of, head_ink_guess_of, far_unread_guess_of, stacked_upper_guess_of, unread_carry_guess_of, no_stem_guess_of,
-                   arc_follows_guess_of, sign_by_its_ink_guess_of):
+                   arc_follows_guess_of, sign_by_its_ink_guess_of, sign_before_note_guess_of):
         g = reader(rec, sub)
         if g:
             out.append(g)
@@ -994,7 +1022,7 @@ def _guess_fields(rec: "Record", sub: str) -> Dict[str, Any]:
         return {"guess": first}
     g = (guess_of(rec, sub) or claim_guess_of(rec, sub) or one_ink_guess_of(rec, sub) or head_ink_guess_of(rec, sub)
          or far_unread_guess_of(rec, sub) or stacked_upper_guess_of(rec, sub) or unread_carry_guess_of(rec, sub) or no_stem_guess_of(rec, sub)
-         or arc_follows_guess_of(rec, sub) or sign_by_its_ink_guess_of(rec, sub))
+         or arc_follows_guess_of(rec, sub) or sign_by_its_ink_guess_of(rec, sub) or sign_before_note_guess_of(rec, sub))
     return {"guess": g} if g else {}
 
 
