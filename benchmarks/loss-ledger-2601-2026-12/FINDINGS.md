@@ -5645,3 +5645,74 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   signs with its own copy of the reader and still refuses these flats' ink -- which ink is claimed, not the written
   file; the whole Brahms movement (about 20 expected) not counted.
 - NOT VERIFIED: the proof is a replay of saved records, not a gather; no Litolff or Novello written file.
+
+## Probe CV: what the staff-line cut loses -- about 8 of his marks against about 610 cut and written right; NOT a lane; the join goes into the ink layer (2026-12-24, back 23:50, filed 23:53; Opus, read-only, ten minutes; STAGED GATHER, the shared eraser; files in the scratch folder `probe-CV/`; the manager opened the sheet of twelve: tiles 1 to 3 are flats whose bowl is parted from the upright on the cut map and whole on the page, 7 and 8 quarter rests parted at a line; a second round is out for ties, slurs, dots and the readers' own reason words)
+- CAUSE (the probe's): the cuts are real, and almost all are harmless downstream. On the nine truth pages: SIGNS lost
+  by the cut 5 (all Litolff: Viola 54, Viola 212, Bassoons 81 -- a flat cut in two and written as a double flat --
+  Violin 168, Clarinet 229), cut and lost by another cause 7, cut and right 141; RESTS lost by the cut 3 (Litolff Oboe
+  159 and Clarinet 277 quarter rests unread; Horn 111 an eighth rest whose blob was written as two notes), cut and
+  right 169; HEAD PLACE 0 confirmed and 4 doubtful, cut and right 301; stem join 0. Brahms: 0 lost in every row. Signs
+  lost with NO cut: Litolff 79, Brahms 4 -- the cut explains about 5 of roughly 95 lost signs. PROCESS LESSON: a cut
+  you can count in the ink is not yet a loss. Probe CJ's 2,187 pairs looked like a wide first cause; placing each of
+  his marks at its own box shows about 98 per cent of cut marks come out right. Place each mark and look at it on the
+  page BEFORE a likeness count is called a cause -- the manager filed "a FIRST CAUSE for the ledger" an hour too early.
+- THE PAIR LIST REBUILT from the pipeline's own readout dumps, no chains possible: 2,065 pairs (Brahms 1,136, Litolff
+  929; Novello 151); 801 have one side under 15 px (line residue, not a cut of a mark); by kind sign|sign 389,
+  head|stem 178, rest|rest 156, head|head 110, arc|arc 55.
+- PROOF LINES: (1) partly -- counted from the readout's ink and where each item is written, not yet from each reader's
+  own refusal; (2) OURS: "Ink that runs on through a staff line belongs to the mark it continues: the line is lifted,
+  the mark is not. Never join two marks that only the line connects. Never count a column as the mark's when it holds
+  only the line's own thickness." (his 11-10 and 12-01 words cover the first half); (3) NOT written -- no reader was
+  replayed with joined strokes.
+- WHERE A FIX WOULD LIVE: not the eraser (2.206's option B closed this gap and left 4,659 new specks on Litolff and
+  8,645 on Brahms; the readers' cut-offs are set on the cut ink); not a lane per reader. The join belongs in the 2.653
+  ink layer, which traces the raw page. The three rests go on the ledger as "a rest cut at a line".
+- NOT VERIFIED (the probe's): every loss call is a look, not a trace through the stages; ties, slurs and dots not
+  attributed; the Litolff files predate tonight's landings; Litolff truth carried, not approved.
+
+## 2.653 round 1: the ink layer as a module (no existing file edited) -- the SIGN kind passes its proof page-only; most other kinds would break marks that are right today; round 2 wires the sign kind only (2026-12-24, filed 23:53; Fable; branch `lane-2.653` 17d7564eb = `ink_shape_layer.py` 1,059 lines, its test file, one data file; STAGED; the manager checked the branch's three files and read the sign dry-run logs: Litolff 14 lost read right, 8 cannot tell, 8 nothing, 3,438 unsigned silent, 1 named at the same pitch; Brahms 3 lost read right)
+- CAUSE (the lane's): a shape fit asked ONE KIND AT A TIME is fooled, and the fooling ink is always another mark's --
+  a natural passing for a flat where the page had not learned naturals, a slur's thick middle for a beam, a staff line
+  for a tie, a ledger line's stub for a dot. The box was the problem in none. What stops them is asking the rival
+  shapes on the same ink and requiring ink of the mark's own. PROCESS LESSON: two free-shape readers stated a never in
+  their definition that the code did not hold, seen only on tiles of READ marks -- a reader's reads need a look as
+  much as its refusals.
+- THE SIGN BEFORE A NOTE (Probe CU's rule inside the module; page-only, add-only; heads from fitted ink only): of 34
+  lost signs 17 read right at the plain tier (Litolff 14, Brahms 3), 0 wrong, 9 cannot tell, 8 nothing; 0 of 763 right
+  changed; of 4,394 unsigned notes 1 named (Litolff p7 Clarinet 229, the unison twin's printed sharp). Against Probe
+  CU's 16: it reads 6 CU did not read plainly and misses 5 CU read (a page with no sharp shape; three naturals where a
+  flat's shape also fits; one with too little ink of its own). TWO NEVERS ADDED, each from a real wrong read: a shape
+  the page prints but has no place learned for is a rival, never named (Brahms p1 Violin 9, a natural read as a flat);
+  a page with no shape for one of the three signs names none (a Novello p5 natural read as a plain flat; costs 4 right
+  reads on Litolff pp 1 to 3). NOVELLO: 3 named, all real unboxed flats by its look. LENDING shapes between pages, as
+  this module does it, is WORSE than page-only (16 plain right, but 1 wrong plain -- p5 Violin 170 -- and 1 invention
+  that changes a pitch) -- the opposite of Probe CU's count (21 against 16, fewer wrong); not reconciled. Where a sign
+  is already written and the fit names another kind: 3 times, right once, wrong twice -- it never overrules. 979 notes
+  have no head found by ink and are not asked. "One sign, one note" fired on no note: not proven through the module.
+- EVERY OTHER KIND, "would it break what is written right today" (its own definition; counts the lane's): PASSES --
+  Litolff stem (0 of 216); Brahms ledger line, block rest, eighth up-flag, sharp. FAILS NARROWLY -- Litolff ledger line
+  1, block rest 2; Brahms dot 1, eighth rest 2, black head 3. FAILS -- Litolff black head 36 (heads fused to a second
+  head), hollow head 69 (real heads refused by a narrow margin), natural 46, flat 38, quarter rest 23, clefs 28, arc
+  545, beam 68; Brahms natural 48 (p1's sharp and natural pictures are one shape), down-flag 19, arc 113, beam 120.
+  For arcs and beams "right today" is an upper bound: of 40 refused "right" ones looked at, 36 are boxes on staff
+  lines, hairpins or slurs. A held-out half of each page's boxes reads at the same rate as the learned half.
+- "THE INK SAYS THIS IS A DIFFERENT SYMBOL": Litolff 134 boxes, Brahms 138, Novello 57; taking them would change 45
+  Litolff and 24 Brahms marks that are right today, so none is taken on the layer's word. A helper's look: Litolff box
+  right 30, ink right 27, neither 16; Brahms box right 23, ink right 42, neither 28. Brahms "sharp -> natural" (24) is
+  NOT SETTLED: the helper says the ink is a natural all 24 times, Probe CU found the box right 8 of 8.
+- ALL INK, share of each page: staff lines 43-61 per cent; traced to one mark 18-24 (Novello 10); shared 6-9; excused
+  by a barline or bracket claim 9-20; left over 9-17 (by a helper's look mostly letters). Marks that are one piece on
+  the raw page and parted by the eraser: Litolff 502 of 5,928 read marks (hollow heads 274, flats 166), Brahms 268 of
+  3,013, Novello 61 of 656 -- the layer traces the raw page and is not cut.
+- TWINS: Litolff 3,114 and Brahms 1,622 boxes are "the same ink as another box" (a helper's 80 tiles: 67 one mark);
+  the 131 Litolff s boxes called the same ink as an f are the layer wrongly merging the two letters of sf.
+- TWO QUESTIONS IT RAISED, HELD by the manager (not put to Sean): what to write on a page that lacks one sign's shape
+  -- decided as OURS for round 2: blue with the missing kind among the candidates, counted on three publishers; and
+  whether a short straight slur end that thins to a point is an arc -- parked with the arc kind, which is far from
+  passing.
+- ROUND 2 DISPATCHED (a fresh Fable agent, branch `lane-2.653-r2`): the sign kind only -- registered, one GATHER
+  function and one new quantity, one add-only adjudicator beside 2.638's, the export sibling, switch
+  `OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK` built OFF; front-end rounds first, page reads last, whole fast tier at the
+  combined landing.
+- NOT VERIFIED: every per-kind count is the lane's or a helper's; the manager looked at no tile of round 1; nothing on
+  a whole movement.
