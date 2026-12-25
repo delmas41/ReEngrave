@@ -60,6 +60,8 @@ SHORT = {"BOXES": "The boxes", "GATHER": "GATHER", "ADJUDICATE": "ADJUDICATE", "
 MUSIC_KINDS = ("note", "rest", "ink looked at for a rest", "sign (sharp, flat, natural)", "dot", "tie", "slur", L.CURVE, "hairpin", "articulation",
                "fermata", "ornament", "arpeggio line", "tie box", "slur box",
                "dynamic")      # round 2: a dynamic's letters end with their word (written, blue, or not), so they are counted with the music
+#: the kinds the EXPORT tile calls 'notes and rests' (a rest found from ink with no box is a rest)
+NOTE_KINDS = ("note", "rest", "ink looked at for a rest")
 Q_WORDS = {
     "notehead_is_not_a_notehead": "is it a notehead", "rest_is_not_a_rest": "is it a rest", "duration": "how long it is", "pitch": "its pitch",
     "accidental": "its sharp, flat or natural", "notehead_position": "its line or space", "head_stem": "its stem", "stem_direction": "stem up or down",
@@ -328,7 +330,8 @@ def view1(pubs: Sequence[Mapping[str, Any]]) -> str:
         so = n["strokes"]
         ink_line = ("; of %s strokes of ink, %s have one owner and %s have none" % (fmt(so["strokes"]), L._pct(so.get("decided", 0), so["strokes"]),
                                                                                    L._pct(so.get("unclaimed", 0), so["strokes"]))) if so.get("strokes") else ""
-        written = sum(n["ends"].get(e, 0) for e in (E[0], E[1], E[2]))
+        nr = {e: sum(c_ for k, e2, c_ in p["counts"]["ends"] if e2 == e and k in NOTE_KINDS) for e in (E[0], E[1], E[2])}      # notes and rests only
+        written = sum(nr.values())
         tiles = [
             step("BOXES", fmt(n["boxes"] + n["second"]), "boxes drawn (%s of them by a second look); %s more marks found from their ink with no box"
                  % (fmt(n["second"]), fmt(n["ink"])), ls("BOXES")),
@@ -340,7 +343,7 @@ def view1(pubs: Sequence[Mapping[str, Any]]) -> str:
                  ls("EVALUATE")),
             step("INFER", fmt(sum(inf.values())), "best guesses chosen among candidates; a guess is always written blue", ls("INFER")),
             step("EXPORT", fmt(written), "notes and rests written: %s plain, %s blue, %s in a bar marked red%s"
-                 % (fmt(n["ends"].get(E[0], 0)), fmt(n["ends"].get(E[1], 0)), fmt(n["ends"].get(E[2], 0)),
+                 % (fmt(nr[E[0]]), fmt(nr[E[1]]), fmt(nr[E[2]]),
                     ("; plus %s rests and notes with no mark behind them" % fmt(n["no_mark"])) if n["no_mark"] else ""), ls("EXPORT"))]
         music = {e: sum(c for k, e2, c in p["counts"]["ends"] if e2 == e and k in MUSIC_KINDS) for e in END_WORDS}
         nothing = music.get(E[7], 0)
@@ -544,7 +547,7 @@ def view_alt(pubs: Sequence[Mapping[str, Any]]) -> str:
         run = his_running(tt) if tt else None
         ev, inf = n["ev"], n["inf"]
         cells = [("did", [fmt(n["boxes"] + n["second"]) + " boxes", fmt(n["filed"]) + " readings", fmt(n["settled"]) + " settled",
-                          fmt(sum(ev.values())) + " follow", fmt(sum(inf.values())) + " guesses", fmt(sum(n["ends"].get(e, 0) for e in (E[0], E[1], E[2]))) + " written"]),
+                          fmt(sum(ev.values())) + " follow", fmt(sum(inf.values())) + " guesses", fmt(sum(c_ for k, e, c_ in p["counts"]["ends"] if e in (E[0], E[1], E[2]) and k in NOTE_KINDS)) + " written"]),
                  ("handed on / left open", [fmt(n["ink"]) + " from ink", fmt(n["declined"]) + " could not say", fmt(n["open"] + n["narrowed"]) + " open",
                                             fmt(ev.get("changed", 0)) + " changed", "&mdash;", fmt(n["ends"].get(E[5], 0)) + " in red bars"]),
                  ("not written, the file silent there", ["&mdash;", "&mdash;", "&mdash;", "&mdash;", "&mdash;",
