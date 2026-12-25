@@ -7360,6 +7360,12 @@ def _place_directions(rec: Record, runs: Dict[str, StaffRun]) -> None:
             for text in words:
                 w = by_text.get(text) or {}
                 x = w.get("x_page")
+                if w.get("ink_guess"):
+                    # ROADMAP 2.644 (switch OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK): a word spelled from the dynamic's own ink where the boxes
+                    # spelled another -- GUESSED, written blue carrying both candidates (`adjudicate_dynamic`'s `ink_guess`)
+                    cell.directions.append((float(x) if x is not None else 0.0, "dynamics_guess", json.dumps(
+                        {"text": str(text), "guess": w["ink_guess"]}, sort_keys=True, ensure_ascii=False)))
+                    continue
                 cell.directions.append(
                     (float(x) if x is not None else 0.0, "dynamics", str(text)))
             cell.directions.sort()
@@ -7443,19 +7449,41 @@ def _relocate_dynamics_to_their_notes(rec: Record, runs: Dict[str, StaffRun]) ->
                         if kind == "dynamics" and t == sc.get("text") and (sc.get("x_page") is None or abs(float(x) - float(sc["x_page"])) <= 1.0):
                             at = i
                             break
+                        if (kind == "dynamics_guess" and _is_ink_spelled_guess(t, sc.get("text"))
+                                and (sc.get("x_page") is None or abs(float(x) - float(sc["x_page"])) <= 1.0)):
+                            at = i      # ROADMAP 2.644: a word spelled from its own ink moves with its mark, still blue
+                            break
                 if at is None:
                     break
                 picks.append((cell, at))
             if len(picks) != len(sources):
                 bump("source_not_written_so_not_moved")
                 continue
+            ink_spelled = None
             for cell, at in sorted(picks, key=lambda ca: -ca[1]):
                 gone = cell.directions.pop(at)
-                DYNAMIC_MOVED_OUT.setdefault(f"cell/{cell.page}/{cell.system}/{cell.staff}/{cell.index}", []).append(gone[2])
+                if gone[1] == "dynamics_guess":
+                    ink_spelled = gone[2]
+                DYNAMIC_MOVED_OUT.setdefault(f"cell/{cell.page}/{cell.system}/{cell.staff}/{cell.index}", []).append(
+                    json.loads(gone[2])["text"] if gone[1] == "dynamics_guess" else gone[2])
             cell = run.cells.setdefault(int(dest), Cell(run.page, run.system, run.staff, int(dest)))
+            if ink_spelled is not None:
+                cell.directions.append((float(m["x0"]), "dynamics_guess", ink_spelled))
+                cell.directions.sort()
+                bump("joined_across_a_barline" if joined else "moved_to_its_notes_bar")
+                continue
             cell.directions.append((float(m["x0"]), "dynamics", str(text)))
             cell.directions.sort()
             bump("joined_across_a_barline" if joined else "moved_to_its_notes_bar")
+
+
+def _is_ink_spelled_guess(payload: str, text: Any) -> bool:
+    """ROADMAP 2.644: is this `dynamics_guess` entry a word spelled from its own ink (rule `dynamic_spelled_from_its_letters_ink`) reading `text`?"""
+    try:
+        m = json.loads(payload)
+    except (TypeError, ValueError):
+        return False
+    return m.get("text") == text and (m.get("guess") or {}).get("rule") == "dynamic_spelled_from_its_letters_ink"
 
 
 def _dynamic_guess(rec: Record, v: Dict[str, Any], words: Any
