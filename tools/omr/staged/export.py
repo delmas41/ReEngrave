@@ -10797,7 +10797,21 @@ def _marked_empty_measure(reason: str, time_sig: Optional[Dict[str, Any]],
     # `<rest>`, because a rest, even red, reads as silence (rule 8). The
     # legacy renderer still sizes the bar and carries the marks; its final
     # element (the whole-bar rest) is the one thing dropped.
-    lines = _legacy._mxl_empty_measure(time_sig, divisions, directions, indent)
+    # ⚠️ ROADMAP 2.658 (Sean 2026-12-25, "Yes repair"). LEGACY's `_mxl_direction`
+    # knows only `dynamics` and `words`; any other kind it writes as
+    # `<other-dynamics>` with the RAW payload, so a guessed or unread word in a bar
+    # with no notes came out as internal code text. Every direction goes through
+    # STAGED's own writer `_direction_xml` (which hands `dynamics`/`words` to LEGACY
+    # unchanged, byte for byte, and writes `marking`, `dynamics_guess`,
+    # `words_guess`, `words_unread` as a bar with notes writes them: a guess blue
+    # with its candidates, an unread word red), ordered by x as LEGACY orders them,
+    # ahead of the placeholder. LEGACY is still the one that sizes and writes the
+    # bar's own rest line. The red bar marker is NOT a direction and stays out.
+    marks = sorted(((x, _direction_xml(kind, text, indent))
+                    for x, kind, text in (directions or [])),
+                   key=lambda m: m[0])
+    lines = [xml for _x, xml in marks] + _legacy._mxl_empty_measure(
+        time_sig, divisions, None, indent)
     beats = _legacy._mxl_measure_rest(time_sig)[0]
     units = int(round(beats * divisions))
     word = UNREAD_BAR_MARK_WORDS.get(reason, reason)
