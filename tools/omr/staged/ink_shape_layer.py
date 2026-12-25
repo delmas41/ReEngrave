@@ -536,7 +536,9 @@ def _free_reading(page: PageInk, kind: Kind, box) -> dict:
             return dict(out, reason="no thin level line here")
         short = thin & (page.hr[sl] <= 6.0 * sp)
         pick = short if short.any() else thin
-        row = int(pick.sum(axis=1).argmax()); xs = np.nonzero(pick[row])[0]; x = int(xs[len(xs) // 2])
+        # of the level lines in view, the one the box looks at (two ledger lines of one note are two marks)
+        per_row = pick.sum(axis=1); rows = np.nonzero(per_row >= 0.5 * per_row.max())[0]; mid_row = (y0 + y1) / 2.0 - Y0
+        row = int(rows[np.abs(rows - mid_row).argmin()]); xs = np.nonzero(pick[row])[0]; x = int(xs[len(xs) // 2])
         ln = int(page.hr[Y0 + row, X0 + x])
         a = x
         while a > 0 and I[row, a - 1]: a -= 1
@@ -555,7 +557,8 @@ def _free_reading(page: PageInk, kind: Kind, box) -> dict:
         thick = ndi.binary_closing(thick, structure=np.ones((1, kx), bool)) & I
         lab, n = ndi.label(thick)
         if n == 0: return dict(out, reason="no thick bar here")
-        sizes = ndi.sum(thick, lab, range(1, n + 1)); comp = lab == (int(np.argmax(sizes)) + 1)
+        inbox = np.zeros_like(thick); inbox[max(0, y0 - Y0):max(0, y1 - Y0), max(0, x0 - X0):max(0, x1 - X0)] = True
+        sizes = ndi.sum(thick & inbox, lab, range(1, n + 1)); comp = lab == (int(np.argmax(sizes)) + 1)   # the bar the box looks at (two beams are two marks)
         cols = np.nonzero(comp.any(axis=0))[0]
         if cols.size < 0.6 * sp: return dict(out, reason="the thick ink is shorter than a notehead is wide")
         th = comp[:, cols].sum(axis=0).astype(float); yy = np.arange(comp.shape[0])[:, None]
@@ -581,8 +584,9 @@ def _free_reading(page: PageInk, kind: Kind, box) -> dict:
         yl = float(np.nonzero(c[:, cc[0]])[0].mean()) + s[0].start; yr = float(np.nonzero(c[:, cc[-1]])[0].mean()) + s[0].start
         ends[i] = (s[1].start, yl, s[1].stop - 1, yr)
     best = None
+    in_box = ndi.sum(np.ones_like(lab)[max(0, y0 - Y0):max(0, y1 - Y0), max(0, x0 - X0):max(0, x1 - X0)], lab[max(0, y0 - Y0):max(0, y1 - Y0), max(0, x0 - X0):max(0, x1 - X0)], range(1, n + 1)) if n else []
     for i, e in ends.items():
-        inside = min(e[2] + 1 + X0, x1) - max(e[0] + X0, x0)
+        inside = float(in_box[i - 1])                            # the thin piece with most of its ink in the box: the one the box looks at
         if inside > 0 and (best is None or inside > best[0]): best = (inside, i)
     if best is None: return dict(out, reason="no thin ink in the box")
     # the curve's pieces either side of a line or a stem are one curve where each takes up where the last left off
