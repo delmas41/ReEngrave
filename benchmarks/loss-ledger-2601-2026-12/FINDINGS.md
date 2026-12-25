@@ -6008,3 +6008,34 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   or 5 words. What is worth keeping is the PICTURE: "what is left on this page" as a view in the 2.656 account.
 - NOT VERIFIED: the piece counts and the 92 are the probe's look; places matched with windows (the "a 2" shows they can miss);
   the Litolff truth is carried; staff lines erased as straight lines with measured wander.
+
+## 2.654 round 1: the seven failing slow tests traced -- six were out-of-date tests and are repaired, one is a real fault in the capture grader; why nothing caught them, and what now does (2026-12-25 01:49; Opus, ninety minutes; Sean: "Send opus to trace and repair"; branch `lane-2.654` 9378db52a holding main with 2.644 and 2.652, NOT landed; tests and check tools only -- `health.py`, `brakes.py`, `capture.py`, 30 test files; the manager checked on a checkout of the branch: `staged.check` TOTAL 259 (main 261), health open 0, brakes open 14, and the new `test_staged_capture_registry.py` + `test_staged_health.py` + `test_brakes.py` 74 passed; the per-test traces are the lane's)
+- CAUSE: each failure came from a later commit that changed a list the test had pinned by hand (a new reader of a boxed mark;
+  the clef reader retired; the note's ink place added; new `data/` folders), and the tests sat in a file the tier split calls
+  slow, so no landing ran them. PROCESS LESSON: `test_staged_capture.py` needs no library, weights, venv or pdf -- it was slow
+  by ONE measurement (17.2 s in the 2026-09-22 `durations.json`, over the 5.61 s line) and had grown to 212 s because
+  `capture.report()` re-read `gather.py` 132 times a call. NOW: `report()` caches what it reads (output byte-identical; 8 s
+  cold); the registry questions moved to a new file with no durations entry, so it runs in the FAST tier (45 tests, about 25 s;
+  883 files, none left the tier) -- the next lane that adds a reader or a capture entry sees it go red at its landing.
+- THE SEVEN (test | broke at | verdict): a literal score is seen too | d93b371ec (2.107) | stale -- now pins all 12 boxed-mark
+  sites with their readers. a scoreless quantity | bef49d18a (2.324) | stale. a position quantity the walker can see |
+  bef49d18a | stale. the exemplar is found | e21a63121 (2.593 r10) | stale -- derived from the declared position facts. a
+  position quantity's VALUE counts | bef49d18a | stale. data holds no store of measured geometry | 3fa5868a9 and three later |
+  stale -- each `data/` folder named with what it holds. A FAMILY WITH ONLY PAGE AND CELL FRAMES DOES NOT COMPOSE | 0e9311136,
+  f6a76623b, 0727516bb | A REAL FAULT IN THE GRADER, LEFT FAILING: it credits a family with frames from every row its decision
+  reads, across every site, with no own-ink check; since f6a76623b the arc strip's width on the boxed-mark row makes every
+  detector family look staff-relative. Each repaired test was shown able to fail again [lane].
+- THE REST OF THE SLOW TIER (36 files): the 16 that need no library, weights, venv or pdf were run -- 585 tests, 580 passed.
+  `test_staged_meaning`: one stale test repaired; TWO MORE REAL FAULTS in that check's own registry, left failing (frame names
+  with no entry in `FRAME_EXTENT` since a38183604 of 2026-09-29; `cell_ink_pieces` not in `KNOWN_GAPS`); `staged.meaning` is
+  in no shared check, so nothing ran it. `test_staged_weight_routing` passes once the weights link exists (the first pass's
+  diagnosis was wrong). 19 files that need the library, saved records, pdfs or venvs were NOT run (listed in the lane's
+  report). Suggestion: run the pure slow list once per shared landing (28.5 min at two workers).
+- THE TWO OPEN FINDINGS FROM THE 2.638 LANDING: `staged.health` read only files named `test_staged_*.py` -- it now reads every
+  test file that imports the staged path (2 -> 0; one true gap found and closed: no test asserted that `stroke_owner`
+  DECIDES); `staged.brakes` now resolves a reason word declared as an imported module's constant (15 -> 14).
+  `sign_by_its_ink.py` not touched.
+- STALE WORDS: 24 test docstrings now say "built OFF, now default ON" (22 from 2.649's list, 2 from tonight's landings).
+- THREE REAL FAULTS REMAIN, all in checking tools, none in what the pipeline writes: the capture grader's family frames; the
+  two `staged.meaning` registry gaps. Round 2 (a fresh Opus agent) is sent to repair them.
+- NOT VERIFIED: the per-test commits; the new file's cost at four workers; whole fast tier NOT run (the shared landing run).
