@@ -24,6 +24,7 @@ it found in a ROADMAP row, printed beside the row's own last words; where it can
 """
 from __future__ import annotations
 
+import functools
 import pathlib
 import re
 import subprocess
@@ -74,6 +75,7 @@ def cmd_sean(words: Sequence[str], root=S.ROOT) -> int:
 
 
 # ---------------------------------------------------------------- mark
+@functools.lru_cache(maxsize=4)
 def _by_mark(root) -> Dict[str, List[S.Item]]:
     out: Dict[str, List[S.Item]] = {k: [] for k, _n, _r in T.MARKS}
     out["unsorted"] = []
@@ -352,6 +354,7 @@ def cmd_switch(name: str, root=S.ROOT, since: bool = True) -> int:
 
 
 # ---------------------------------------------------------------- dead
+@functools.lru_cache(maxsize=4)
 def dead_items(root=S.ROOT) -> List[Tuple[S.Item, str]]:
     """(item, the words that close it): rows whose newest state is a closing one; headings and decision headlines that use a closing word;
     and every bullet of page-facts section 5 ("Tried and rejected")."""
@@ -461,4 +464,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except BrokenPipeError:        # `... | head`: the reader left; that is not an error
+        sys.stderr.close()
+        sys.exit(0)

@@ -139,7 +139,7 @@ rows are filed again). Not covered: a change to a reader BEFORE the pass or to t
 readers. A replay of an unchanged tree gives the record back row for row (wall-clock and memory keys aside) and a
 byte-identical MusicXML (ROADMAP 2.632's control, both publishers).
 
-**One command (ROADMAP 4.1, BUILT not merged):** `python3 -m tools.reengrave
+**One command (ROADMAP 4.1, merged 2026-09-28; the whole-work gate not yet run -- see its ROADMAP row):** `python3 -m tools.reengrave
 import <work_id> [--edition ID] [--movements SPEC] [--yes] [--dry-run]` ranks
 editions (`build_wishlist`'s logic), uses a held one or opens IMSLP for the
 one click and watches `~/Downloads`, then runs `tools.omr.staged` per

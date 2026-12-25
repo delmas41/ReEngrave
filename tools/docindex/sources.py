@@ -199,8 +199,16 @@ def everything(root: pathlib.Path = ROOT) -> List[Item]:
     return decisions(root) + rows(root) + facts(root) + findings(root)
 
 
+_MARK_RX = tuple((key, re.compile(rx, re.I)) for key, _name, rx in T.MARKS)
+
+
+@functools.lru_cache(maxsize=None)
+def _marks_of(headline: str) -> Tuple[str, ...]:
+    return tuple(key for key, rx in _MARK_RX if rx.search(headline))
+
+
 def marks_of(headline: str) -> List[str]:
-    return [key for key, _name, rx in T.MARKS if re.search(rx, headline, re.I)]
+    return list(_marks_of(headline))
 
 
 def lanes_in(text: str) -> List[str]:
