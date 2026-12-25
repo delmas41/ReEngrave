@@ -6423,3 +6423,50 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: the redundant label note by note; Novello's words and Brahms p0 (no truth); LilyPond compiled for br014 only;
   why Litolff words all stand at onset 0 (2.640's own placement rule). Sheets: `probe-CZ2/sheets/1_R1_hits_useful_t3.png`,
   `2_R1_noise_v1.png`, `3_R2_all_v1.png`, `4_R1_hits_redundant_t3.png`; each word with its verdict in `probe-CZ2/*/*.place.json`.
+
+## Probe CZ round 3 (2.657): the manager's reading is OVERTURNED -- 14 of the 26 missing ties cross a system break at a page's LAST system and their partner's page is not in the saved sample; a tie over a barline inside a system is right 582 times and lost 7; the join is not a lane (5 arcs) (2026-12-25 11:10; Opus, read-only, main e006d9744; STAGED; five saved gathers, MAIN / JOIN / red-word arms patched at run time; nothing committed)
+- CAUSE [probe, from each curve followed through `adjudicate_page_arc_binding` and the export]: the binder never bound a
+  far end back to its own note. Of the 26 useful curves, 14 cross the system break on a page's last system (Brahms p4 cell 8
+  x7, f013 p1 cell 14 x7): the binder read them right (left end by ink, right end the system's edge, 2.422), the join across
+  systems ran and stopped at `_edge_to_next_first_note` with `no_next_system` because THE NEXT PAGE IS NOT IN THE SAVED GATHER
+  (records hold br014 pp 0,1,4; f013 pp 0,1,3); only then does `export._draw_seen_not_joined` look for the note nearest the
+  edge tip, find the start note, and say "both ends came out at one note of ours". A gap in our page sample, not a reading
+  fault. The other 12 are inside a system with no single likeness: 6 `end_far_beyond_head` (ties drawn as a deep cup under
+  chords of half and whole notes on full-size Litolff, more than the binder's 2.0-space hold below the head it chose; under
+  them: a chord member never boxed, a written note that was not a binder candidate x2, a trace that stops short), 2
+  `chord_end_equidistant`, 2 `two_columns_at_end`, 1 `continues_in_another_curve`, 1 `step_conflict`.
+  PROCESS LESSON: before a curve across a system break is called a loss, check that the record holds the partner's page; his
+  scorer scores a tie at its start note, so a pickup piece on a page's first system looks "redundant" when its start is on a
+  missing page. (OURS: the manager called a likeness from a sheet -- a count from a look -- and round 3 is the check that
+  rule 2.7 asks for; it failed.)
+- THE 25 "REDUNDANT", note by note: 5 are pickup pieces whose leaving piece the join DID write (the file holds this very arc;
+  `_file_arcs` files the pickup only as `page_arc_abstained:system_edge`, never as given -- a FILING GAP of 2.656); 7 are pickup
+  pieces on a page's first system whose previous page is not in the record (the same sample gap from the other end); 13 are
+  short curves inside a bar or over a barline with mixed binder refusals, not checked one by one.
+- THE SITUATION COUNTED BOTH WAYS (the reader's own traced curves leaving a bar's last note over its barline or arriving at a
+  bar's first note; right / wrong at BAR level against his scorer's rows, so "wrong" is coarse; Litolff truth CARRIED):
+  barline inside a system -- Brahms 125 right / 12 wrong / 0 lost; Litolff 457 / 29 / 7 lost (+9 lost where his bar shows
+  nothing missing); Novello 13 written / 6 lost. System break with the next system IN the record -- Brahms 4 right / 0 lost;
+  Litolff 2 right / 1 wrong / 0 lost. System break with the next system NOT in the record -- Brahms 10, Litolff 12,
+  Novello 6 lost. OURS: the cross-system join is measured on SEVEN cases only; the saved sample cannot measure it. Only
+  consecutive pages can -- a whole movement.
+- THE JOIN DRY RUN (rule: a curve that leaves one note and whose ink ends at the next note of its staff on the same line or
+  space is a tie between those two notes; never past a nearer note, to another staff, across a system break, onto a note
+  already tied on that side, or where the file's two pitches disagree; near note and far tip by ink, "next note" by the
+  file's heads ordered by head x -- BOX): control byte-identical; 5 arcs gained, all on his pages -- 3 blue dashed seen arcs
+  become plain ties (Brahms p1 Viola 11, Violin 16; f013 p1 Flutes 45), 2 lost ties come right (f0259 p9 Oboe 288, 289);
+  right -> wrong 0, unwritten -> wrong 0, no pitch moved; 2 refused where the place agrees and the file's pitches do not.
+  PROOF OF REACH: reads 5, changes 0 right, invents 0 -- size 5 over nine pages: NOT A LANE.
+- THE RED WORD for what is still not joined, with the never "the word's own note already carries an arc of the file on the
+  curve's side": 77 -> 60 words (br014 18, f013 12, f0259 18, f078 2, Novello 10); on his pages it keeps 23 useful, 16
+  redundant (12 of them the pickup cases above) and 3 noise, and loses 3 useful words where the file's own arc goes to the
+  wrong note. Nothing else in the file moves. A lane here would be the red word plus the filing fix for joined pickups; the
+  22 losses at a page's last system are sample gaps, not reader losses.
+- WHY EARLIER LANES LET THESE THROUGH [probe]: 2.305 r4 joins only physically consecutive systems; 2.422 made these edges
+  correctly; 2.595 r4's fallback to the next system's first note refuses `no_next_system`; 2.310's wording is right but the
+  binder's 2.0-space hold still refuses the deep cups; 2.343 and 2.621 draw only where two different written notes are found.
+- NOT VERIFIED: that the join across systems works in a whole-movement read; whether any of the 26 are among the 23 ties the
+  old path writes; the 13 other redundant curves; the both-ways table is at bar level; LilyPond not compiled; judged totals are
+  equal by construction (export-only patches). KEPT for a lane or the study: the after-INFER records, `probe-CZ3/main/` and
+  `mainB/` (about 2 GB); every curve followed through binder and export in `probe-CZ3/cap/*.json`; `twoways.json`; sheets
+  `probe-CZ3/sheets/1_joins_right.png`, `2_doubtful.png`, `3_useful26_unjoined.png`.
