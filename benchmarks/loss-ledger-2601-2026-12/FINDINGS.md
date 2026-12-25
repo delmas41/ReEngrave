@@ -5367,3 +5367,31 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   Probe CN's "removing other marks' ink breaks more than it reads" stands: here claims excuse ink, never erase it.
 - QUESTIONS IT RAISES FOR SEAN (not yet put): may a page with too few clean examples of a kind learn its shape from
   other pages of the same printing (12-21 rules "the page's own"; other pages are not ruled); and the six-and-six sheet.
+
+## 2.649 round 1: words that say the opposite of their switch -- 59 found, 0 left, and a check that runs at every landing; QUEUED for the second combined landing run (2026-12-24 22:29; Sonnet; lane head 3913906db; the manager compared every changed code file with its comments and docstrings stripped: 20 files identical, 2 differ -- `check.py` by the new check and its registration, `reach.py` by one registry entry -- and 2 files are new; no conflict with main)
+- CAUSE (the lane's): a landing flips a switch and rewrites one docstring; nothing compares the OTHER words about that
+  switch with the code. The older `flow_map.stale_flag_text` read docstrings only, one pattern, and skipped two-flag
+  predicates, so it reported 0 while 54 Python lines, 3 flags-doc rows and 2 ROADMAP rows said the opposite of the code.
+  PROCESS LESSON: a claim about a default is checked by CALLING the switch's own function, never by reading text; and
+  every kind of place that states a default goes through that one check.
+- WHAT IS BUILT: `tools/omr/staged/stale_default_text.py`, a derived check registered in `staged.check`
+  (`staged.stale_default_text`). Before, on e8df2a826: 59 stale lines. After: 0. 374 switches resolved by calling their
+  function; 12 UNRESOLVED and listed, never skipped (they take arguments, return values or print): BAR_CORRECTS_ONE_NOTE,
+  BAR_SUM_CONFIRM_ONLY, CLAIM_ORDER_FILE, DETECTOR_CACHE, DETECTOR_VIEWS_PARTS / PHASES / WHICH, DROPPED_HEAD_MARKS,
+  METER_CARRY_FROM_A_READ_CHANGE, PAGE_HEAD_CASES_DUMP, PARTIAL_BARS, RESEARCH. The control fails where it should (59
+  on the real pre-fix tree; planted lines for a comment, a docstring, a flags row and a ROADMAP row).
+- `staged.check` TOTAL: open=243 before and after (the new row is open=0). ROADMAP rows corrected with bold CORRECTION
+  notes: 2.3, 2.56b, 2.56c, 2.274, 2.304, 2.306; flags-doc rows 233, 529, 802.
+- TESTS: its own 16 plus `test_staged_check`, the three flag tests: 51 passed; reach and data-flow clean. WHOLE FAST TIER
+  NOT RUN (Sean 2026-12-24 "Yes": it shares the combined landing run).
+- ROUND 2, PLANNED ONLY -- the three pieces of code the probe called unreachable: (a) the detector-box tail of
+  `export._place_arcs` IS REACHABLE at defaults (it writes arcs whenever a record holds no standing page-arc binding
+  verdict): NOT safe to remove until the plates' records lacking that verdict are counted. (b) `positions.py` (834
+  lines) and the dead `dynamic_band_position` read: not reachable at defaults. (c) the `OMR_VERTICAL_RUNS` producer: not
+  reachable at defaults, but the hand-truth stem scorer still reads its rows from a record gathered with the flag -- a
+  manager's decision before removal.
+- LEFT, BY CAUSE: 23 stale lines in test-file comments (the check scans `staged/` only); "nothing reads it" claims near
+  ON switches are about consumers, not defaults, and are not checked (PAGE_MARKS, PAGE_STROKES, STROKE_MAP,
+  FILL_FROM_STROKES); ROADMAP rows whose status names no switch are not covered by the tool.
+- FOR THE SECOND COMBINED RUN: after tonight's flips are merged, `staged.stale_default_text` must still read open=0 --
+  it is the first real use of the check on a landing.
