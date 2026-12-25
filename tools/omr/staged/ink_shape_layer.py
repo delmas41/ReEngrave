@@ -66,6 +66,8 @@ SEARCH = 0.6                # staff spaces the shape may sit from where its box 
 RUNS_PAST = 0.5             # staff spaces an upright must run on past the shape to be a stem or barline passing through
 OWN_SHARE = 0.5             # a mark must have at least half its ink to itself; else it is the same ink as another box
 NOTHING_INK = 0.15          # less ink than this share of the shape where the box looks: nothing found
+ARC_BOW = 0.15              # staff spaces a thin curve must bow (or it must thin to its ends) to be an arc and not a straight line
+BEAM_EVEN = 0.75            # a beam's ends are at least this share as thick as its middle (a slur's middle thins away)
 
 
 @dataclass(frozen=True)
@@ -566,6 +568,17 @@ def _free_reading(page: PageInk, kind: Kind, box) -> dict:
         fit = np.polyfit(cols, mid, 1); res = float(np.sqrt(np.mean((mid - np.polyval(fit, cols)) ** 2)))
         even = float(np.percentile(th, 75) - np.percentile(th, 25))
         if res > 0.15 * sp: return dict(out, reason="the thick ink is not straight (off by %.2f of a staff space)" % (res / sp))
+        # never thinning to its ends (a slur's thick middle does), and a beam is BETWEEN STEMS: the stems are found by
+        # their own ink meeting the bar, never by a box
+        q = max(1, cols.size // 5)
+        if cols.size > 3 * q and float(np.median(np.concatenate((th[:q], th[-q:])))) < BEAM_EVEN * float(np.median(th[q:-q])):
+            return dict(out, reason="the thick ink thins to its ends: a slur's middle, not a bar", candidate="arc")
+        reach = int(round(0.4 * sp))                             # past the bar's own ragged edge, where a stem is a thin upright again
+        touch = ndi.binary_dilation(comp, structure=np.ones((2 * reach + 1, 3), bool)) & (page.up[sl] | page.up_x[sl]) & ~comp
+        stems = int((np.diff(np.nonzero(touch.any(axis=0))[0]) > 1).sum() + 1) if touch.any() else 0
+        if stems == 0: return dict(out, reason="a thick bar that no stem meets")
+        if stems == 1:
+            return dict(out, verdict=CANNOT_TELL, reason="a thick bar that only one stem meets: a beam's stub or other thick ink", candidate="thick ink on one stem", mask=comp, org=(X0, Y0))
         if even > 0.25 * sp: return dict(out, verdict=JOINED, reason="a thick straight bar of uneven thickness: other ink stands on it", mask=comp, org=(X0, Y0), joined_to=["un-named ink"])
         return dict(out, verdict=READ, reason="a thick straight bar %.1f staff spaces long, %.2f thick" % (cols.size / sp, np.median(th) / sp), mask=comp, org=(X0, Y0))
     # the thin marks: an arc or a hairpin
@@ -625,7 +638,10 @@ def _free_reading(page: PageInk, kind: Kind, box) -> dict:
     chord = np.linspace(sm[0], sm[-1], sm.size); bulge = float(np.abs(sm - chord).max())
     q = max(1, cols.size // 5); taper = float(np.median(th[q:-q])) - float(np.median(np.concatenate((th[:q], th[-q:])))) if cols.size > 3 * q else 0.0
     if turns > 2: return dict(out, reason="the thin ink bends more than one way (%d turns)" % turns)
-    if bulge < 0.08 * sp and taper <= 0.5:
+    on_line = float((comp & page.staff[sl]).sum()) / max(1.0, float(comp.sum()))
+    if on_line >= 0.6:                                           # never the staff's own line
+        return dict(out, verdict=CANNOT_TELL, reason="the thin ink lies on the staff's own line: an arc along the line, or the line itself", candidate="staff line", mask=comp, org=(X0, Y0))
+    if bulge < ARC_BOW * sp and not (taper >= 1.0 and bulge >= 0.05 * sp):
         return dict(out, verdict=CANNOT_TELL, reason="a thin line with no bow and no thinning ends: an arc or a straight line", candidate="straight line", mask=comp, org=(X0, Y0))
     return dict(out, verdict=READ, reason="one thin curve bowed %.2f staff spaces, %s" % (bulge / sp, "thinning to its ends" if taper > 0.5 else "of even thickness"), mask=comp, org=(X0, Y0))
 
