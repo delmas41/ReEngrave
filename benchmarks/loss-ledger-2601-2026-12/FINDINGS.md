@@ -6470,3 +6470,71 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   equal by construction (export-only patches). KEPT for a lane or the study: the after-INFER records, `probe-CZ3/main/` and
   `mainB/` (about 2 GB); every curve followed through binder and export in `probe-CZ3/cap/*.json`; `twoways.json`; sheets
   `probe-CZ3/sheets/1_joins_right.png`, `2_doubtful.png`, `3_useful26_unjoined.png`.
+
+## The ledger recounted BY CAUSE on today's main after landings 5 and 6 (2026-12-25 11:50; the manager, read-only; Sean: "If we take into account what we might gain from everything that's landed, what are the biggest losses that are left?"; STAGED; the traced page reads of lane 2.653 round 2's ON arm, `l2653r2/final3/*.on.*`, with their mini-records -- the same reading as today's main: equal counts of notes, rests, ties, slurs, dynamics, directions, blue marks and bars against `l2656r2/dev3*/*.main.musicxml`, the files differ by the trace marks only; yesterday's scripts `ledger-1224/ledger.py` and `cause.py`; output `ledger-1225/`)
+- CAUSE of the count's shape (OURS, not traced): the sign reader (2.653) and the other landings since 12-24 moved marks between
+  causes more than they removed them. PROCESS LESSON: the first files the manager counted were a lane's traced arm; they were
+  checked against main mark by mark before the count was used (a lane's arm is never called "main" unless its music is main's).
+  The ledger gives no rows without a mini-record, so main's own untraced files cannot be counted by cause.
+- TOTALS: Litolff 433 first losses + 218 hanging (12-24: 461 + 227); hidden 185, blue 134, in red bars 114 (218 / 130 / 113).
+  Brahms 182 + 75 (191 + 76); hidden 72, blue 37, red 73 (86 / 37 / 68).
+- THE TABLE (first + hanging, Litolff | Brahms; 12-24 -> today in brackets, first + hanging summed):
+  head placed a line or space or more off 61+40 | 5+17 (86|22 -> 101|22); note length 26+35 | 9+24 (63|33 -> 61|33); slur not
+  joined or bound otherwise 47 | 26 (46|26 -> 47|26); tie not joined 52 | 18 (61|18 -> 52|18); head not written, other refusal
+  or never boxed 20+31 | 4+9 (same); extra note 23+11 | 5+6 (32|11 -> 34|11); rest lost or wrong 13+21 | 7+0 (same); words
+  23 | 17 (23|16); head not written, its ink taken by another mark 10+12 | 3+13 (47|16 -> 22|16); sign read as another sign
+  12+17 | 3+1 (same); sign never read 11+19 | 1+0 (35|5 -> 30|1); staccato 15 | 15 (same); slash 26 | 1 (25|1); dynamic letters
+  miscounted 18 | 5 (17|5); sf with the s not read 18 | 3 (same); dynamic written where none is printed 8 | 13 (15|13 -> 8|13);
+  dynamic not read 9 | 11 (same); hairpin 2 | 18 (same); whole-bar rest written at a later beat 2+12 | 1+5 (same); accidental
+  not carried through a tie 5+13 | 0 (24|0 -> 18|0); sign bound to another note or left open 10+6 | 0 (20|0 -> 16|0); grace
+  4 | 6; extra rest 4 | 5; trill 5 | 4; fermata 4 | 0 (8 -> 4); clef 3 | 0; a second's outside head 2+1 | 0; accent 0 | 2 (9 -> 2).
+- FAMILIES, first + hanging, Litolff | Brahms: a head a line or space off 101 | 22 = 123 (GREW on Litolff by 15 while "ink
+  taken by another mark" fell by 25 -- OURS, not traced: heads that used to be lost are now written and some sit one place
+  off); accidentals (four causes) 93 | 5 = 98 (12-24: 108 | 9); note length 61 | 33 = 94; dynamics (four causes) 53 | 32 = 85,
+  still the most HIDDEN (41 of Litolff's 53 first losses, 19 of Brahms' 32); slurs 47 | 26 = 73; ties 52 | 18 = 70 (of them
+  15 | 10 are ties at a page's last line, a sample gap -- the study below); head not written, other or never boxed 51 | 13 = 64;
+  rests 48 | 13 = 61; extra notes and rests 38 | 16 = 54; staccato, grace, trill, fermata, accent 28 | 27 = 55; words
+  23 | 17 = 40; ink taken by another mark 22 | 16 = 38; slash 26 | 1; hairpin 2 | 18.
+- NOT VERIFIED: nothing on the print; the Litolff truth is the CARRIED truth; nine pages only; none of the twenty-five switches
+  ON since the 12-23 night is measured on a whole movement; which landing moved which row is not traced.
+
+## THE TIES-AND-SLURS STUDY (ROADMAP 2.659; 2026-12-25 11:50; Fable, read-only, 36 minutes; Sean: "Have a fable agent look at everything we have done with ties and slurs. This is important."; the full study is `benchmarks/loss-ledger-2601-2026-12/ties-and-slurs-study-2026-12-25.md`, copied as the agent wrote it; its helper reads `ties-study/history.md`, `rulings.md`, `export_onearc.md` and its counts `tcount.json`, `tcause.json` stay in the scratch folder)
+- CAUSE (the study's): Sean's two cases are ONE case on the page. At a line end (Brahms 78 -> 79, five staves) each wind chord
+  has two curves stacked over the top note (its tie, and a slur going on) and one under the bottom note. We read each curve
+  ALONE: its staff from where it lies between the staves, not from the note it starts at; its note the nearest head, measured
+  to a BOX; its partner on the next line found only in EXPORT, one curve per note (`_join_one_pair`, `_edge_to_next_first_note`);
+  tie-or-slur there from two written pitches and a box height (`export.py` about 6631). Inside a line the largest tie loss is
+  not the curve: tie-or-slur is decided from the two notes' read places (`ownership.py` about 3836-3864), so a note read one
+  line or space off takes its tie with it. PROCESS LESSON: two earlier closings ("stacked arcs at a break: 2 cases"; Probe CZ
+  round 3 "the join gains 5, not a lane") were sized on the page sample, where the partner page is missing for 25 of 35
+  line-end ties; a situation that needs two pages cannot be sized on single pages.
+- COUNTS [the study's, counted by it with `bar_truth.score_file` on main's files]: ties -- Brahms 187 of his, 162 right;
+  Litolff 505, 406 right. The 25 and 99 not right by first cause: THE NOTE (missing, a rest, a line or space off, its
+  accidental, a chord note missing) 9 | 56; end of the page with the next page not in the sample 10 | 14; no curve traced 1 | 9;
+  curve bound, kind refused or called a slur 1 | 8; an end refused 0 | 9; the binder wrote the tie and the file has none 2 | 1;
+  other 2 | 2. Of Litolff's 56 on a note: about 24 have the curve bound to both notes and then called a slur or refused because
+  the two notes were read at two places; 13 are written on a wrong pitch. LINE ENDS WITH THE PARTNER PRESENT (the 12-23
+  whole-movement files, an older tree): 19 right of 35 (54%), against 92% (Brahms) and 83% (Litolff) inside a line. A tie with
+  a slur on one of its notes: Brahms 69 of 78. Two slurs at once on one staff (Flutes 11-12): 3 of 12. Slurs: Brahms 115 of
+  his, 86 right; Litolff 115, 73 right; of the 50 blue or missing, 44 are the slur's own (`two_columns_at_end` 23,
+  `end_far_beyond_head` 10, `step_conflict` 6).
+- THE PROPOSAL, in order: (1) a curve across a line break is made ONE curve once, in ADJUDICATE, from the ink -- the leaving
+  piece's staff from the note its ink starts at, both places from the heads' ink place; same line or space = tie, else slur;
+  never across a rest or a note between, never to another instrument's staff, never plain where a place is unread; a note end
+  holds a LIST of arcs; it RETIRES `_across_system_spans`, `_join_one_pair`, `_edge_to_next_first_note`,
+  `_with_across_system_joins`, `page_arc_bind.edge_to_first_note`. Its probe needs consecutive truth pages read together
+  (Brahms 1-2, 4-5; Litolff 1-2-3, 7-8-9). (2) The curves at one note are read together, from the note outward -- needs a
+  small trial first; narrower tries failed (2.474, 2.425, 2.594 r4). (3) Tie or slur where one note was read a line or space
+  off -- waits on Sean's answer; about 30 of his Litolff ties. NOT TO DO: another reach-number round on single ends; kind from
+  the side; a patch to the export's taken set; a new reader beside the old path.
+- FOR SEAN (three questions, not yet asked): (1) two notes joined by a short curve over a barline, heads level, one read a
+  line or space off: write the tie and move the second note to the first note's pitch, both blue / the curve blue with its
+  kind open (today) / nothing; (2) for each boxed slur on sheet 3, the note it starts on and the note it ends on; (3) of two
+  stacked curves, which is the tie -- the one nearer the note heads or the one nearer the staff (three wordings on file).
+  DISAGREEMENTS LISTED, no winner picked (`ties-study/rulings.md` B1-B3): reach numbers 2.0, 1.6, 0.5, 1.2 against his "no
+  reach number"; the chord sentence is OURS; the 10-09 chord rule cited at `arc_claim.py:481` and absent from page-facts;
+  page-facts "second piece" against 2.595 r4 writing a plain tie with no second piece traced.
+- CHECKED BY THE MANAGER: `_join_one_pair` is at `export.py:6163`; the never-a-second-tie line is at `ownership.py:7784`; the
+  study's tie totals are a different population from the ledger's tie rows above (per tie of his truth, against per first
+  loss). NOT VERIFIED: its counts were not re-run; the Litolff truth is carried; steps 1 and 2 have no dry run; the
+  whole-movement figures are from tree 5a6ab8846, before 2.637 and 2.651; sheets 1-3 are prepared in `ties-study/` and not sent.
