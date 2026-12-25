@@ -43,6 +43,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .. import record as R
 from ..record import Kind, Outcome, Q, Scope
+from .. import head_place_ink as _H
 
 ENV = "OMR_MARK_OWNER_LOOKS_AT_THE_NEIGHBOURING_STAFF"
 
@@ -74,61 +75,61 @@ def enabled() -> bool:
     return os.environ.get(ENV, "0").strip().lower() in ("1", "true", "yes", "on")
 
 
-def _page_ink(ev, sub) -> List[Sequence[float]]:
-    rows = ev.rows(Q.GLYPH_STROKES, subject=sub)
-    if not rows:
+def page_ink_of(stroke_rows) -> List[Sequence[float]]:
+    """The page strokes (`Q.GLYPH_STROKES` detail `page_ink`: ordinal, px, flag, x0, y0, x1, y1) of a box's stroke rows."""
+    if not stroke_rows:
         return []
-    return [e for e in ((rows[-1].detail or {}).get("page_ink") or ()) if isinstance(e, (list, tuple)) and len(e) >= 7]
+    return [e for e in ((stroke_rows[-1].detail or {}).get("page_ink") or ()) if isinstance(e, (list, tuple)) and len(e) >= 7]
 
 
-def _ordinals(ev, sub) -> set:
-    return {int(e[0]) for e in _page_ink(ev, sub) if int(e[0]) >= 0}
+def _ordinals(page_ink) -> set:
+    return {int(e[0]) for e in page_ink if int(e[0]) >= 0}
 
 
-def own_ink_extent(ev, sub, box: Sequence[float], sp: float) -> Optional[List[float]]:
+def own_ink_extent(page_ink, box: Sequence[float], sp: float) -> Optional[List[float]]:
     """The mark's own ink (page px): the page strokes that lie inside its box (a quarter space of slack); None where there are none."""
     m = OWN_INK_SLACK_SPACES * sp
-    keep = [e for e in _page_ink(ev, sub)
+    keep = [e for e in page_ink
             if e[3] >= box[0] - m and e[5] <= box[2] + m and e[4] >= box[1] - m and e[6] <= box[3] + m]
     if not keep:
         return None
     return [min(float(e[3]) for e in keep), min(float(e[4]) for e in keep), max(float(e[5]) for e in keep), max(float(e[6]) for e in keep)]
 
 
-def head_ink_extent(ev, sub, box: Sequence[float]) -> Optional[List[float]]:
+def head_ink_extent(page_ink, box: Sequence[float]) -> Optional[List[float]]:
     """The head's own ink (page px): its page strokes no wider than the head and its ledger line -- a slur or tie through it is not its
     ink. Its stem and ledger lines are (they are one piece with it)."""
     w = box[2] - box[0]
-    keep = [e for e in _page_ink(ev, sub) if e[3] >= box[0] - w and e[5] <= box[2] + w]
+    keep = [e for e in page_ink if e[3] >= box[0] - w and e[5] <= box[2] + w]
     if not keep:
         return None
     return [min(float(e[3]) for e in keep), min(float(e[4]) for e in keep), max(float(e[5]) for e in keep), max(float(e[6]) for e in keep)]
 
 
-def head_step_from_ink(ev, sub) -> Optional[float]:
-    """The head's step read from its own ink (`head_place_from_ink`, a passed reading) or its ledger lines; None where neither."""
-    for r in ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=sub):
+def head_step_from_ink(place_rows, ledger_rows) -> Optional[float]:
+    """The head's step read from its own ink (`head_place_from_ink`, a passed reading, among the place rows `head_place_ink.place_rows`
+    hands over) or its ledger lines (`Q.FAR_HEAD_LEDGER_POSITION`); None where neither -- a box-derived place is never taken."""
+    for r in place_rows:
         d = r.detail or {}
         if d.get("head_place_from_ink") is not None and not d.get("head_place_candidates") and "head_place_box_disagrees" not in d:
             return float(d["head_place_from_ink"])
-    for r in ev.rows(Q.FAR_HEAD_LEDGER_POSITION, subject=sub):
+    for r in ledger_rows:
         if isinstance(r.value, (int, float)):
             return float(r.value)
     return None
 
 
-def _lines(ev, page, system, staff) -> Optional[List[float]]:
-    if staff < 0:
+def lines_of(line_rows) -> Optional[List[float]]:
+    """The five line heights (page px) of a staff's `Q.STAFF_LINES` rows; None where unread."""
+    if not line_rows or not isinstance(line_rows[-1].value, (list, tuple)) or len(line_rows[-1].value) < 5:
         return None
-    rows = ev.rows(Q.STAFF_LINES, subject=R.staff(page, system, staff))
-    if not rows or not isinstance(rows[-1].value, (list, tuple)) or len(rows[-1].value) < 5:
-        return None
-    return [float(y) for y in rows[-1].value]
+    return [float(y) for y in line_rows[-1].value]
 
 
-def seen_by_another_cell(ev, sub) -> List[str]:
-    """The members of this box's page mark (one printed mark seen by two views, by shared page ink) boxed in ANOTHER cell."""
-    rows = ev.rows(Q.PAGE_MARK, subject=sub)
+def seen_by_another_cell(mark_rows, sub) -> List[str]:
+    """The members of this box's page mark (`Q.PAGE_MARK` rows: one printed mark seen by two views, by shared page ink) boxed in ANOTHER
+    cell."""
+    rows = mark_rows
     if not rows:
         return []
     cell = sub.at(Kind.CELL).to_key()
@@ -142,27 +143,44 @@ def seen_by_another_cell(ev, sub) -> List[str]:
     return out
 
 
-def articulation_on_the_neighbouring_staff(ev, mark, side: str, name: str, *, stem_of, max_dx_widths: float) -> Dict[str, Any]:
+def articulation_on_the_neighbouring_staff(ev, mark, side: str, name: str, *, stem_of, max_dx_widths: float,
+                                          staff_line_rows: Dict[int, Any]) -> Dict[str, Any]:
     """Which note of the NEIGHBOURING staff -- the one below for a mark printed above, above for one printed below -- this articulation's
     own ink stands at. Returns `{"head": row or None, "why": reason word, ...measurements}`; `why == "gives"` only with a head.
-    `stem_of(head_row)` is the home reader's own stem reading (DECIDED `Q.STEM_DIRECTION` or None)."""
+    `stem_of(head_row)` is the home reader's own stem reading (DECIDED `Q.STEM_DIRECTION` or None); `staff_line_rows` is the decision's own
+    read of `Q.STAFF_LINES` for the filing staff and the staff on each side of it (staff number -> rows; filed at the staff, read by the
+    decision with an explicit `subject=`)."""
     g = ev.subject
     out: Dict[str, Any] = {"head": None}
-    seen = seen_by_another_cell(ev, g)
+
+    # every row this look reads is read HERE (the inventory and the ink-place seam see them); the helpers above are pure
+    def strokes(sub):
+        return page_ink_of(ev.rows(Q.GLYPH_STROKES, subject=sub))
+
+    def lines(staff):
+        return None if staff < 0 else lines_of(staff_line_rows.get(staff))
+
+    def step(sub):
+        # the head's place, through the one definition every ink-place reader shares (ROADMAP 2.593's seam)
+        return head_step_from_ink(_H.place_rows(ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=sub),
+                                                ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=sub)),
+                                  ev.rows(Q.FAR_HEAD_LEDGER_POSITION, subject=sub))
+
+    seen = seen_by_another_cell(ev.rows(Q.PAGE_MARK, subject=g), g)
     if seen:
         return dict(out, why="seen_by_the_neighbouring_staff", members=seen)
     box = (mark.detail or {}).get("bbox_page_px")
     if not box:
         return dict(out, why="no_page_box")
     n = g.staff + (1 if side == "above" else -1)
-    Ls = _lines(ev, g.page, g.system, g.staff)
-    Ln = _lines(ev, g.page, g.system, n)
+    Ls = lines(g.staff)
+    Ln = lines(n)
     if Ls is None or Ln is None:
         return dict(out, why="no_neighbouring_staff")
     sp = (Ln[-1] - Ln[0]) / 4.0
     if sp <= 0:
         return dict(out, why="no_neighbouring_staff")
-    ink = own_ink_extent(ev, g, box, sp)
+    ink = own_ink_extent(strokes(g), box, sp)
     if ink is None:
         return dict(out, why="mark_ink_unread")
     out["mark_ink"] = [round(v, 1) for v in ink]
@@ -173,12 +191,12 @@ def articulation_on_the_neighbouring_staff(ev, mark, side: str, name: str, *, st
     if side == "below" and (mid_y >= Ls[0] or ink[3] >= Ls[1]):
         return dict(out, why="not_outside_its_filing_staff")
     # NEVER the second box of one printed mark in this cell: the first box (lowest index) of the shared ink looks.
-    mine = _ordinals(ev, g)
+    mine = _ordinals(strokes(g))
     cell = g.at(Kind.CELL)
     for r in ev.rows(Q.ARTICULATION_MARK, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
         if r.subject == g or (r.subject.glyph or 0) >= (g.glyph or 0):
             continue
-        if mine and (_ordinals(ev, r.subject) & mine):
+        if mine and (_ordinals(strokes(r.subject)) & mine):
             return dict(out, why="second_box_of_one_mark", first=r.subject.to_key())
     # the neighbouring staff's heads in this bar: never a box refused as a head, never one another staff owns
     ncell = R.cell(g.page, g.system, n, g.cell)
@@ -206,7 +224,7 @@ def articulation_on_the_neighbouring_staff(ev, mark, side: str, name: str, *, st
     on_side = []
     for h in col:
         hb = [float(v) for v in h.detail["bbox_page_px"]]
-        hi = head_ink_extent(ev, h.subject, hb)
+        hi = head_ink_extent(strokes(h.subject), hb)
         if hi is None:
             return dict(out, why="head_ink_unread", head_key=h.subject.to_key())
         cy = (hb[1] + hb[3]) / 2.0
@@ -219,7 +237,7 @@ def articulation_on_the_neighbouring_staff(ev, mark, side: str, name: str, *, st
     if len(on_side) > 1:
         steps = []
         for h, hi in on_side:
-            st = head_step_from_ink(ev, h.subject)
+            st = step(h.subject)
             if st is None:
                 return dict(out, why="chord_place_unread", head_key=h.subject.to_key())
             steps.append((st, h, hi))
@@ -264,7 +282,7 @@ def articulation_on_the_neighbouring_staff(ev, mark, side: str, name: str, *, st
         ob = [float(x) for x in r.detail["bbox_page_px"]]
         if abs((ob[0] + ob[2]) / 2.0 - mx) > max_dx_widths * w:
             continue
-        oi = head_ink_extent(ev, r.subject, ob) or ob
+        oi = head_ink_extent(strokes(r.subject), ob) or ob
         og = (ink[1] - oi[3]) / sp if side == "above" else (oi[1] - ink[3]) / sp
         if og < -0.5 or og > GAP_MAX_SPACES:
             continue
@@ -282,7 +300,7 @@ def articulation_on_the_neighbouring_staff(ev, mark, side: str, name: str, *, st
         if str(r.value) != str(mark.value) or not (r.detail or {}).get("bbox_page_px"):
             continue
         ob = [float(v) for v in r.detail["bbox_page_px"]]
-        oi = own_ink_extent(ev, r.subject, ob, sp) or ob
+        oi = own_ink_extent(strokes(r.subject), ob, sp) or ob
         if abs((oi[0] + oi[2]) / 2.0 - hcx) > max_dx_widths * w:
             continue
         og = (hi[1] - oi[3]) / sp if side == "above" else (oi[1] - hi[3]) / sp

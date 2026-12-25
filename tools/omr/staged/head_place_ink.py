@@ -130,6 +130,8 @@ INK_READERS = (
     "export._head_place_refusals",                 # landing: which heads carry an ink place at all (`place_refusals_quantity_of`)
     "export._stands_on_that_staffs_lines_by_its_ink",  # 2.636 (built OFF): a head the page owner gave another staff by its box's middle is
                                                    # that staff's only where its ink was placed on that staff's lines
+    "neighbour_staff_owner.articulation_on_the_neighbouring_staff",  # 2.641 (built OFF): of two heads in one column on the neighbouring
+                                                   # staff, the mark goes to the outer one by the step read from its ink (or its ledger lines)
 )
 #: handed an ink row (or its abstention) by a reader above, never reading the place themselves
 INK_DETAIL_READERS = ("consequences._stacked_upper_verdict",)

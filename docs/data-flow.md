@@ -1042,7 +1042,7 @@ Which edition and movement this is; scanned or engraved.
 - `far_head_ledger_position` abstained by (not a producer): `gather.py:_file_far_head_reading`
 - `far_head_ledger_position` declared in `wants` (not a read): `adjudicate_accidental_owner`, `adjudicate_articulation_owner`, `adjudicate_notehead_position`
 - `far_head_ledger_position` read by ADJUDICATE: `adjudicators/ownership.py:_notes_after_the_sign`, `adjudicators/position.py:_own_ink_first_ledger`, `adjudicators/position.py:adjudicate_notehead_position`
-- `far_head_ledger_position` read only OFF by default: `adjudicators/neighbour_staff_owner.py:head_step_from_ink`
+- `far_head_ledger_position` read only OFF by default: `adjudicators/neighbour_staff_owner.py:articulation_on_the_neighbouring_staff.step`
 - `far_head_ledger_position` belongs to: `--mark ledger`
 
 ### `far_head_owner_ledger` (Q.FAR_HEAD_OWNER_LEDGER) -- LIVE
@@ -1154,7 +1154,7 @@ Which edition and movement this is; scanned or engraved.
 - `glyph_strokes` read by ADJUDICATE: `adjudicators/accidental_twin_ink.py:_page_ink`, `adjudicators/aug_dot_join.py:dot_is_another_marks_ink`, `adjudicators/beam_piece_ink.py:refusal`, `adjudicators/family_precision.py:_ink_owner_gate`, `adjudicators/family_precision.py:_rest_is_the_flag_of_a_stem`, `adjudicators/notehead_precision.py:_rest_box_held_by_size`, `adjudicators/notehead_precision.py:_stem_end_ink_claimed`, `adjudicators/notehead_precision.py:_taller_than_one_head`, `adjudicators/rhythm.py:_dot_ink_owned_elsewhere`, `adjudicators/rhythm.py:_flags_on_ink_stem`, `adjudicators/rhythm.py:_hangs_from_local_line`, `adjudicators/rhythm.py:_rest_box_is_a_stem`, `adjudicators/rhythm.py:_rest_by_line_and_side`, `adjudicators/rhythm.py:_rest_value_from_ink_height`, `adjudicators/rhythm.py:_staccato_page_ink`, `adjudicators/rhythm.py:adjudicate_dot_role`, `adjudicators/rhythm.py:rest_is_arc_ink`, `adjudicators/stem_value.py:_on_beam_ink`, `adjudicators/stroke_owner.py:_box_shares`, `adjudicators/stroke_owner.py:_claims`
 - `glyph_strokes` read by EXPORT: `export.py:_draw_seen_not_joined`, `export.py:_rest_block_strokes`, `export.py:_unattached_dot_fate`
 - `glyph_strokes` read by tools: `ink_owner.py:_mark_claims`, `ink_owner.py:ask`, `ink_owner.py:head_read_sets_aside`, `ink_owner.py:stems_standing_on_the_head`, `not_dropped.py:_page_strokes_of`
-- `glyph_strokes` read only OFF by default: `adjudicators/neighbour_staff_owner.py:_page_ink`
+- `glyph_strokes` read only OFF by default: `adjudicators/neighbour_staff_owner.py:articulation_on_the_neighbouring_staff.strokes`
 - `glyph_strokes` belongs to: `--mark ink`
 
 ### `group_symbol` (Q.GROUP_SYMBOL) -- LIVE
@@ -1597,7 +1597,7 @@ Which edition and movement this is; scanned or engraved.
 - `notehead_staff_position` read by EVALUATE: `consequences.py:_staff_step`, `consequences.py:restate_pitch`
 - `notehead_staff_position` read by INFER: `infer rule carry_clef_past_unread_mark`
 - `notehead_staff_position` read by EXPORT: `export.py:_kept_heads_seen_again.step_of`, `export.py:_settle_folded_pitches`, `export.py:_step_of`, `export.py:_tie_end_unsure`
-- `notehead_staff_position` read only OFF by default: `export.py:_pair_arcs`
+- `notehead_staff_position` read only OFF by default: `adjudicators/neighbour_staff_owner.py:articulation_on_the_neighbouring_staff.step`, `export.py:_pair_arcs`
 - `notehead_staff_position` belongs to: `--mark notehead`
 
 ### `notehead_staff_position_ink` (Q.NOTEHEAD_STAFF_POSITION_INK) -- LIVE
@@ -1609,7 +1609,7 @@ Which edition and movement this is; scanned or engraved.
 - `notehead_staff_position_ink` read by ADJUDICATE: `adjudicators/ownership.py:_guessed_steps`, `adjudicators/ownership.py:_head_extent`, `adjudicators/ownership.py:_head_step`, `adjudicators/ownership.py:_ink_end_step`, `adjudicators/ownership.py:_local_position`, `adjudicators/ownership.py:_position_detail`, `adjudicators/ownership.py:_tall_end_step`, `adjudicators/ownership.py:adjudicate_arc_kind`
 - `notehead_staff_position_ink` read by EVALUATE: `consequences.py:restate_pitch`
 - `notehead_staff_position_ink` read by EXPORT: `export.py:_head_place_refusals`, `export.py:_stands_on_that_staffs_lines_by_its_ink`, `export.py:_tie_end_unsure`
-- `notehead_staff_position_ink` read only OFF by default: `adjudicators/neighbour_staff_owner.py:head_step_from_ink`
+- `notehead_staff_position_ink` read only OFF by default: `adjudicators/neighbour_staff_owner.py:articulation_on_the_neighbouring_staff.step`
 - `notehead_staff_position_ink` belongs to: `--mark notehead`
 
 ### `notehead_stem_cross_ink` (Q.NOTEHEAD_STEM_CROSS_INK) -- LIVE
@@ -1704,7 +1704,7 @@ Which edition and movement this is; scanned or engraved.
 - `page_mark` read by ADJUDICATE: `adjudicators/notehead_precision.py:_ink_owner_refusal`, `adjudicators/ownership.py:_page_owner_ruling`, `adjudicators/ownership.py:_sign_goes_with_its_note`
 - `page_mark` read by EXPORT: `export.py:_stands_on_that_staffs_lines_by_its_ink`, `export.py:_unattached_dot_fate`
 - `page_mark` read by tools: `ink_owner.py:_mark_claims`
-- `page_mark` read only OFF by default: `adjudicators/neighbour_staff_owner.py:seen_by_another_cell`
+- `page_mark` read only OFF by default: `adjudicators/neighbour_staff_owner.py:articulation_on_the_neighbouring_staff`
 - `page_mark` belongs to: `--mark box`
 
 ### `page_mark_owner` (Q.PAGE_MARK_OWNER) -- LIVE
@@ -1901,7 +1901,7 @@ Which edition and movement this is; scanned or engraved.
 - `staff_lines` read by ADJUDICATE: `adjudicators/family_precision.py:_ledger_geometry`, `adjudicators/family_precision.py:_rest_line_shape`, `adjudicators/family_precision.py:_staff_page_geometry`, `adjudicators/identity.py:_staves_printed`, `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/notehead_precision.py:_staff_geometry`, `adjudicators/ownership.py:_hairpin_separates`, `adjudicators/ownership.py:_unread_head_ink`, `adjudicators/ownership.py:_wedge_page_binding.lines`, `adjudicators/ownership.py:adjudicate_ottava_owner`, `adjudicators/ownership.py:adjudicate_page_arc_binding`, `adjudicators/ownership.py:staff_geometry`, `adjudicators/rhythm.py:_rest_hangs_from_own_line`, `adjudicators/rhythm.py:_rest_slot`, `adjudicators/rhythm.py:adjudicate_notehead_is_a_whole_rest`, `adjudicators/unread_mark.py:_staff_lines_page`
 - `staff_lines` read by EVALUATE: `consequences.py:_bar_heads_are_clean`
 - `staff_lines` read by EXPORT: `export.py:_beyond_owner_view.lines`, `export.py:_clipped_piece_of_the_next_staff`, `export.py:build`
-- `staff_lines` read only OFF by default: `adjudicators/identity.py:adjudicate_slot_index`, `adjudicators/neighbour_staff_owner.py:_lines`
+- `staff_lines` read only OFF by default: `adjudicators/identity.py:adjudicate_slot_index`, `adjudicators/ownership.py:adjudicate_articulation_owner.neighbour_or`
 - `staff_lines` belongs to: `--mark staff`
 
 ### `staff_ordinal` (Q.STAFF_ORDINAL) -- LIVE

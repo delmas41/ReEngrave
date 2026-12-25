@@ -5181,9 +5181,12 @@ def adjudicate_articulation_owner(ev: Evidence) -> Ruling:
         def stem(h):
             v = ev.verdict(Q.STEM_DIRECTION, subject=h.subject)
             return v.value if (v is not None and v.outcome is Outcome.DECIDED and v.value in ("up", "down")) else None
+        me = ev.subject
+        line_rows = {k: ev.rows(Q.STAFF_LINES, subject=R.staff(me.page, me.system, k))
+                     for k in (me.staff - 1, me.staff, me.staff + 1) if k >= 0}
         look = _neighbour.articulation_on_the_neighbouring_staff(
             ev, mark, suffix_side, name, stem_of=stem,
-            max_dx_widths=_legacy_articulation._ARTIC_MAX_DX_NOTEHEAD_WIDTHS)
+            max_dx_widths=_legacy_articulation._ARTIC_MAX_DX_NOTEHEAD_WIDTHS, staff_line_rows=line_rows)
         h = look.pop("head")
         if h is None:
             return Ruling.abstain(reason, **today, neighbouring_staff=look)
