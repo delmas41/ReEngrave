@@ -136,5 +136,15 @@
   "tools/omr/tests/test_keysig_marker_ink.py": 0.01,
   "tools/omr/tests/test_part_instrument_check.py": 0.01,
   "tools/omr/tests/test_lineup_swap.py": 0.01,
-  "tools/omr/tests/test_clef_locator.py": 0.01
+  "tools/omr/tests/test_clef_locator.py": 0.01,
+  "tools/omr/tests/test_staff_course_2_529.py": 1.3,
+  "tools/omr/tests/test_staff_geometry_json.py": 1.23,
+  "tools/omr/tests/test_cell_line_find.py": 0.3,
+  "tools/omr/tests/test_key_signature.py": 0.93,
+  "tools/omr/tests/test_export_part_stitching.py": 0.2,
+  "tools/omr/tests/test_reengrave_import.py": 0.24,
+  "tools/omr/tests/test_slots.py": 0.27,
+  "tools/omr/tests/test_staged_symbol_size_2372.py": 0.25,
+  "tools/omr/tests/test_run_arms_provenance.py": 0.17,
+  "tools/omr/tests/test_header_reader.py": 0.94
 }
