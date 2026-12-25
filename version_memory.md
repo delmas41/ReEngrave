@@ -10,6 +10,11 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-24 -- ROADMAP 2.647 Phase 1 LANDED (branch docs-cleanup-1224 5f308bd33; branch land-2.647): the shorter CLAUDE.md, docs/rules.md, `python3 -m tools.docindex`, the register of questions to Sean
+
+Documentation only, no pipeline code. CLAUDE.md is 3227 words, each rule one sentence with a `[N.k]` pointer into docs/rules.md (the old sections 2-7 word for word); docs/find-an-answer.md is the front door; tools/docindex/ is the index command and its register `sean_questions.tsv` (232 rows; one NOT-A-QUESTION row added at landing for the 2.647 ROADMAP row itself; 0 rows broke between the branch cut and landing). Six rulings added to docs/page-facts.md, four stale statements corrected, HISTORICAL banners on 43 old handoff notes. Tests: tools/omr/tests/test_docindex_2_647.py (20). Phase 2 (the four live files) is proposed in benchmarks/docs-cleanup-2647-2026-12/FINDINGS.md and NOT applied.
+
+
 ## 2026-12-24 -- ROADMAP 2.642 and 2.645 LANDED ON (branch land-2.642; merges c3d984847 and cf618c81a)
 
 2.642, STAGED EXPORT (`lilypond._lily_event_marked` -> `no_writer_marks.with_slash_tremolo`): the single-slash tremolo the MusicXML already carries is written in the LilyPond file; switch `OMR_WRITE_THE_MARKS_THAT_HAD_NO_WRITER` ON by default (deny-list: unset or empty = ON; 0, false, no or off is the old file; `no_writer_marks.enabled`); ON adds 7 / 33 / 0 / 19 strokes on four records, MusicXML unchanged. 2.645, STAGED EXPORT (`export._place_markings` -> `_word_dynamics_in_their_own_bar`): a dynamic at the end of a word (`sempre piu p`) is not written again with the word when its own letter is written in its own bar; switch `OMR_WORD_DYNAMIC_WRITTEN_IN_ITS_OWN_BAR` ON by default (same deny-list; `export.word_dynamic_in_its_own_bar_on`); seven doubled p's on Litolff p7 gone, nothing else moved. One whole fast tier on the merged tree: NNNNN passed / 0 failed.
@@ -21,6 +26,7 @@ STAGED ADJUDICATE (`adjudicators/neighbour_staff_owner.py`; `ownership.adjudicat
 ## 2026-12-24 -- 2.638 landed: a sign read by its own ink goes with its note, written blue (switch `OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE` ON by default; lane head c56b5b572; merge 549d97619)
 
 STAGED GATHER `gather.gather_sign_own_ink` (files `Q.SIGN_OWN_INK`), ADJUDICATE `adjudicators/sign_by_its_ink` (`Q.SIGN_BY_ITS_INK`), EXPORT `export.sign_by_its_ink_guess_of`; rule in `sign_by_its_ink.py`. A sharp, flat or natural read by its own ink but refused or left unowned keeps its reading and goes with the note level with it just after it on its own staff; that note is written blue with both readings. On nine truth pages: 6 wrong plain notes turned blue, 0 right notes changed, Sean's judged answers the same in both arms. Deny-list switch (unset is ON; off with `=0`). Fast tier on the merged tree: 15034 passed / 0 failed.
+
 ## 2026-12-24 -- 2.637 landed: ties and slurs judged by ink (switch `OMR_TIE_OR_SLUR_JUDGED_BY_INK` ON by default; merge 836ca459a)
 
 STAGED ADJUDICATE (`ownership.adjudicate_page_arc_binding` -> `_ties_and_slurs_judged_by_ink`, rule in `tie_or_slur_by_ink.py`). Where the ink is silent an arc keeps today's answer, written plain and counted (`arcs_tie_or_slur_kind_from_box`); where a head is in trouble and the curve disagrees the arc is written blue. On Sean's pages: 4 items wrong -> right on Litolff p9 (Trumpet 297, 298 slur -> tie); 10 Litolff arcs blue (8 right today, 1 wrong, 1 his page cannot say); Brahms nothing; right -> wrong 0. Off with `OMR_TIE_OR_SLUR_JUDGED_BY_INK=0`.

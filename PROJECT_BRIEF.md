@@ -3,6 +3,10 @@
 
 **Owner:** Sean Johnson (sole user — see "Scope" in [PROJECT_STATUS.md](PROJECT_STATUS.md))
 **Status:** Active development, personal-use scope
+**Read first (added 2026-12-24, ROADMAP 2.647):** the lane state in this file is as of its "Updated" date below, not
+today -- e.g. it names lanes "in flight" that have since landed. Where things stand: `ROADMAP.md`. Where to find
+anything: `docs/find-an-answer.md`. Nothing has been removed from this file; what should
+leave it is a proposal under ROADMAP 2.647, not yet applied.
 **Updated:** 2026-11-14 (un-frozen 2026-10-07; kept current with every commit alongside
 `CLAUDE.md` and `version_memory.md`; CLAUDE.md was cut to ~1,800 words on
 2026-10-13 and its detail moved to `docs/running.md`, `docs/staged-internals.md`,
@@ -143,7 +147,7 @@ is the one hygiene number and must go down (192 on 2026-10-07, 10-09 and 10-10).
 **Status of the pieces**: ROADMAP Phase 0 (consolidate) done apart from 0.4a;
 Phase 1 (acceptance harness) built; Phase 2 (close the foundation) in
 progress and where every lane is; Phase 3 (staged becomes the web app's
-engine) and Phase 4 (import from IMSLP, one command, BUILT not merged) wait.
+engine) and Phase 4 (import from IMSLP, one command) no longer "wait": ROADMAP rows 3.1, 3.5 and 4.1 are marked done and merged, 3.3 half done (corrected 2026-12-24, ROADMAP 2.647; the rest of this paragraph is as written 2026-11-14).
 The web app runs the legacy engine and has a payment gate Sean bypasses as
 admin; the audit's security items (`docs/audit-2026-10-07-code-cleaning.md`
 §3A) were fixed the same day (ROADMAP 3.6: owners on scores, signed
