@@ -461,7 +461,7 @@ def gather_page_tremolo(log: Any, pws: Any, cells: Sequence[Any], local: Dict[in
     if not enabled() or pm is None or not getattr(pm, "strokes", None):
         return None
     if in_order_enabled():
-        # ROADMAP 2.623 round 6 (switch `OMR_SLASH_READ_IN_ORDER_BY_INK`, built OFF): read in his order -- this call stands AFTER the head claim, the accidental
+        # ROADMAP 2.623 round 6 (switch `OMR_SLASH_READ_IN_ORDER_BY_INK`, LANDED ON 2026-12-23, default ON): read in his order -- this call stands AFTER the head claim, the accidental
         # ink and the beam ink (`claim_order.TREMOLO_ORDER_WITH`) -- by the claimed INK of earlier READ claims; no detector box is consulted
         from . import slash_in_order as _SIO
         return _SIO.gather_in_order(log, pws, pm, file=file, progress=progress)
@@ -504,7 +504,7 @@ def gather_page_tremolo(log: Any, pws: Any, cells: Sequence[Any], local: Dict[in
     return res
 
 
-# ═══════════════════════ ROADMAP 2.623 round 6: THE SLASH READ IN SEAN'S ORDER, FROM INK (switch `OMR_SLASH_READ_IN_ORDER_BY_INK`, built OFF) ═══════════════════════
+# ═══════════════════════ ROADMAP 2.623 round 6: THE SLASH READ IN SEAN'S ORDER, FROM INK (switch `OMR_SLASH_READ_IN_ORDER_BY_INK`, LANDED ON 2026-12-23, default ON) ═══════════════════════
 # The reader lives in `slash_in_order.py` (its module doc: Sean's words, the cause, the rule, ink or box for every value). Here: the switch, and step 4's head
 # end told by the claimed heads (`head_end_verdict(..., heads=...)`). Switch off (0, empty, false, no, off): nothing of it runs.
 IN_ORDER_ENV = "OMR_SLASH_READ_IN_ORDER_BY_INK"

@@ -1,6 +1,6 @@
 """ROADMAP 2.588 round 2 -- a word the reader saw and the lexicon refused, written as the word a sibling staff READ.
 
-STAGED only. Two flags, both default OFF, each named for what it does:
+STAGED only. Two flags, each named for what it does (the first records ON by default, because `OMR_WORD_NEAR_MISS_CATALOG`, default ON, keeps the same readings; the second is default OFF):
   `OMR_KEEP_REFUSED_WORD_READINGS`  GATHER records, in each refused text candidate's abstention, every string the OCR gave (recording only).
   `OMR_WORD_NEAR_MISS_SIBLING`      ADJUDICATE: such a candidate whose own reading is within ONE letter of a word READ on another staff of the
                                     same system at the same place is that word, GUESSED (blue).

@@ -121,7 +121,7 @@ def _dot_cell(pos: float) -> Tuple[str, Optional[int]]:
     return "unclear", None
 
 
-#: ROADMAP 2.374 r2 (b), default OFF. "A head the detector names as standing ON A LINE (or IN A SPACE), whose measured place rounds to a line
+#: ROADMAP 2.374 r2 (b), `OMR_DOT_HEAD_STEP_BY_CLASS` LANDED ON 2026-12-01 (default ON). "A head the detector names as standing ON A LINE (or IN A SPACE), whose measured place rounds to a line
 #: (or a space) of the same kind, stands there even where the measure sits a hair from the cut" -- two witnesses of different sources (the
 #: detector's class, the geometry), so the geometry's own residual cut (`HEAD_MAX_RESIDUAL`, one score) need not hold alone. Brahms p10 s1 staff 3
 #: `glyph/10/1/3/7/9` (Sean: a dotted half): `noteheadHalfOnLine`, position 5.74 (residual 0.26, the cut is 0.25), its dot at the space below.

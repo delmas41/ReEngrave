@@ -1,6 +1,6 @@
-"""ROADMAP 2.274 step 1 -- ARCS READ FROM THE PAGE'S INK, ONE RUN EACH, FILED AND NOT YET READ (STAGED GATHER; decides nothing).
+"""ROADMAP 2.274 step 1 -- ARCS READ FROM THE PAGE'S INK, ONE RUN EACH, FILED (STAGED GATHER; decides nothing; step 2, `page_arc_bind`, reads the rows).
 
-    flag `OMR_PAGE_ARCS`, default OFF (allow-list). Files `Q.PAGE_ARC` rows only; NOTHING READS THEM. The exported file is byte-identical with it ON.
+    flag `OMR_PAGE_ARCS` (its own switch is an allow-list, default `0`; the reader is ON by default since 2026-11-16, because `OMR_PAGE_ARC_WRITE`, LANDED ON 2026-11-16, default ON, binds and writes its rows: ROADMAP 2.305). Files `Q.PAGE_ARC` rows only; step 1 was byte-identical with it ON, step 2 (`page_arc_bind`) reads the rows.
 
 WHY (docs/plan-2026-11-06-page-ink-arcs.md). On STAGED an arc's identity is a detector box, and the detector runs per cell, barline to barline, so everything
 after it inherits the cut. page-facts (2026-10-30): "a detector box in a cell is only a witness to it, never the mark". This reader starts from the INK.
@@ -159,7 +159,7 @@ CLAIM_OWNERS = ("meter", "clef", "key_signature", "leading_column", "word", "bra
 
 
 def enabled() -> bool:
-    """`OMR_PAGE_ARCS` (ROADMAP 2.274 step 1), default OFF: allow-list, so an empty value or a typo cannot switch a document onto an unpriced change."""
+    """`OMR_PAGE_ARCS` (ROADMAP 2.274 step 1): the reader is ON by default since 2026-11-16 -- its own switch is an allow-list (default `0`), but `OMR_PAGE_ARC_WRITE` (default ON) reads these rows and turns the reader on."""
     if os.environ.get(ENV, "0").strip().lower() in ("1", "true", "yes", "on"):
         return True
     from . import page_arc_bind as _pab
@@ -1363,7 +1363,7 @@ SEED_MIN_WIDTH_SP = 0.9
 
 def gather_page_arcs(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], page_map: Any, *, progress: bool = False
                      ) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.274 step 1 (flag `OMR_PAGE_ARCS`, default OFF), STAGED GATHER: `Q.PAGE_ARC` (module doc). AFTER the page-wide claims (words, clef / key /
+    """ROADMAP 2.274 step 1 (flag `OMR_PAGE_ARCS`, LANDED ON 2026-11-16, default ON), STAGED GATHER: `Q.PAGE_ARC` (module doc). AFTER the page-wide claims (words, clef / key /
     meter, brackets), the page claim names and the page heads, and after the page beams: the last page-wide reader of ink. Reads rows and the page map's
     canvas; files rows only; decides nothing, claims nothing."""
     if not enabled():

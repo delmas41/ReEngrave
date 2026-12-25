@@ -108,8 +108,8 @@ from . import seen_not_written as _snw              # ROADMAP 2.640 (LANDED ON 2
 WHOLE_REST_INK_ENV = "OMR_WHOLE_REST_INK"
 #: ROADMAP 2.58. Write a head whose decided owner is ANOTHER staff, and which
 #: that staff holds no copy of, on the owner staff (Sean 2026-10-06:
-#: *"All note heads should be found and written on their staff"*). OFF until
-#: Sean has seen `out/print/mark_identity_relocate.png`.
+#: *"All note heads should be found and written on their staff"*). ON since
+#: 2026-11-23 (Sean, after ROADMAP 2.337; `out/print/mark_identity_relocate.png`).
 RELOCATE_AT_EXPORT_ENV = "OMR_RELOCATE_AT_EXPORT"
 #: A relocated head within this many staff spaces (page pixels, both axes) of
 #: a head the owner's cell already holds is the SAME ink, not a second note.
@@ -3425,7 +3425,7 @@ def _wind_columns(events: Sequence[Dict[str, Any]]) -> List[List[Dict[str, Any]]
         if cols and float(e["x_position"]) - float(cols[-1][0]["x_position"]) <= tol:
             cols[-1].append(e)
         elif cols and _same_ink_second(e, cols[-1]):
-            # ROADMAP 2.625 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, built OFF): the other head of a second found along ONE stem's ink on
+            # ROADMAP 2.625 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, LANDED ON 2026-12-23, default ON): the other head of a second found along ONE stem's ink on
             # opposite sides of it stands at its mate's onset whatever its box's centre -- on a wind or brass staff two voices at one onset
             # (Sean 2026-12-14: "whenever there are multiple notes, it has to be a different voice")
             cols[-1].append(e)
@@ -7077,7 +7077,7 @@ def _place_dot_role_marks(rec: Record, runs: Dict[str, StaffRun]
         if head is None:
             dropped["staccato_owning_notehead_not_written"] += 1
             continue
-        # ROADMAP 2.629 rule C (`OMR_STACCATO_DOT_ON_ITS_OWN`, built OFF): one printed dot, boxed in two strips, is two rows naming the same head
+        # ROADMAP 2.629 rule C (`OMR_STACCATO_DOT_ON_ITS_OWN`, LANDED ON 2026-12-23, default ON): one printed dot, boxed in two strips, is two rows naming the same head
         # (`staccato_ink` rule B sends both copies to the nearest head); a note carries one staccato, so the second copy is counted, never written.
         if _staccato_ink.enabled() and v["value"] in (head.get("dot_role_articulations") or ()):
             dropped["one_printed_dot_written_once"] += 1
@@ -7952,7 +7952,7 @@ def _ink_seconds_of(rec: "Record") -> Dict[str, Tuple[str, bool]]:
 
 
 def _written_second_head_holds(rec: "Record", fates: Dict[str, str], sub: str, box: Sequence[float]) -> bool:
-    """ROADMAP 2.625 r2 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, built OFF; 2.333's never "a second box on a head that IS written", by INK):
+    """ROADMAP 2.625 r2 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, LANDED ON 2026-12-23, default ON; 2.333's never "a second box on a head that IS written", by INK):
     `box` (a refused head box of `sub`'s own bar) holds the centre of exactly one head of a one-stem second as the walk read it along the
     stem's ink (`second_on_one_stem.boxes_on_its_heads`), and that head's own box is WRITTEN. False with the switch off (no unit)."""
     from . import second_on_one_stem as _S1
@@ -7982,7 +7982,7 @@ def _ink_second_id(e: Dict[str, Any]) -> Optional[str]:
 
 
 def _join_ink_seconds(events: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
-    """ROADMAP 2.625 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, built OFF), a STRING (or any not-wind) bar. THE RULE (Sean 2026-10-26: *"stem
+    """ROADMAP 2.625 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, LANDED ON 2026-12-23, default ON), a STRING (or any not-wind) bar. THE RULE (Sean 2026-10-26: *"stem
     shares seconds which put note heads on both sides of the stem"*; OURS as a musician says it): the two heads of a second found along ONE
     stem's ink on opposite sides of it, the higher on the right, are one chord at that stem -- whatever their boxes' centres. Joined from
     the INK unit ADJUDICATE decided (`INK_SECOND` on each head), built by `group_chords_in_measure` itself from exactly those heads.
@@ -10666,7 +10666,7 @@ def _streams_already_placed(streams: Sequence[Sequence[Dict[str, Any]]]) -> bool
     return any(e.get("kind") in _NOT_A_PRINTED_MARK for st in streams for e in st)
 
 
-#: ROADMAP 2.633 (`OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS`, built OFF, STAGED EXPORT wiring only). THE RULE, as a musician says it: a mark cut off at
+#: ROADMAP 2.633 (`OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS`, LANDED ON 2026-12-23, default ON, STAGED EXPORT wiring only). THE RULE, as a musician says it: a mark cut off at
 #: the edge of a bar's strip is another bar's mark, read where it is whole; it is never a note of THIS bar left unread, so it does not stop
 #: the bar's two players being placed in time. Sean 2026-09-22 (DECISIONS; the notehead-precision crops, 12 of 12 right): the refused
 #: `clipped_fragment` boxes "are the tips of notes belonging to the NEIGHBOURING staff, each of which is fully boxed in its own staff's cell" --

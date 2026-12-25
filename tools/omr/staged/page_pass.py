@@ -227,7 +227,7 @@ def written_names() -> List[str]:
         _flag_b, moved, after = CO.BRACKET_ORDER_WITH
         names.remove(moved)
         names.insert(names.index(after) + 1, moved)
-    if CO.tremolo_in_order_on():                       # ROADMAP 2.623 round 6 (switch OMR_SLASH_READ_IN_ORDER_BY_INK, built OFF): the slash right after the beam ink (`TREMOLO_ORDER_WITH`)
+    if CO.tremolo_in_order_on():                       # ROADMAP 2.623 round 6 (switch OMR_SLASH_READ_IN_ORDER_BY_INK, LANDED ON 2026-12-23, default ON): the slash right after the beam ink (`TREMOLO_ORDER_WITH`)
         _flag_t, moved_t, after_t = CO.TREMOLO_ORDER_WITH[:3]
         names.remove(moved_t)
         names.insert(names.index(after_t) + 1, moved_t)

@@ -643,7 +643,7 @@ class Q(_Vocab):
     #: written. A doc mention is not a consumer; the family `wiring.py` already
     #: documents three times, arriving a fourth.
     #:
-    #: ⚠️ PRODUCER ONLY, default ON (`OMR_VERTICAL_RUNS`). Nothing reads it,
+    #: ⚠️ PRODUCER ONLY, default OFF (`OMR_VERTICAL_RUNS`). Nothing reads it,
     #: deliberately -- the `Q.INK` discipline: a producer and its first consumer
     #: landing together makes the reach measurement circular. Its first
     #: intended consumer is named in `wiring.KNOWN_GAPS`.
@@ -920,7 +920,7 @@ class Q(_Vocab):
     #: ('not_one_head', 'no_head_ink', 'readers_split'), the measures filed on both. Decides nothing and NOTHING READS IT yet.
     HEAD_INK = "head_ink"
 
-    #: ROADMAP 2.177 / 2.178 step 1 (flag `OMR_METER_OBJECT`, default OFF; filed only while it is ON). A CLAIMED AREA filed on a STAFF
+    #: ROADMAP 2.177 / 2.178 step 1 (flag `OMR_METER_OBJECT`, LANDED ON 2026-10-20, default ON; filed only while it is ON). A CLAIMED AREA filed on a STAFF
     #: by an owner (today only `meter`, detail `owner`, `owner_row`, `unit="area"`, `standing`): one row per printed time signature per staff
     #: (detail `cell`: 0 for a system's opening meter, a bar's cell for a change): the AREA (page px box) drawn around the two numerals' own ink, the numerals' pieces, the two numbers read off the object's halves (detector digit
     #: boxes + the template reader, or abstained with candidates), the column it stands in on the system's other staves, and the
@@ -1029,7 +1029,7 @@ class Q(_Vocab):
     #: (`beam_strokes.tip_reading`); `detail`: `stem` (page stroke ordinal), `stem_rows`, `end` ("top" / "bottom"), `beams`, `fused`, `joined`, `joined_gap`,
     #: `hooks`, `stubs`, `doubt`, `stem_beamed`, `tip_clean`. Decides nothing and NOTHING READS IT.
     PAGE_BEAM_TIP = "page_beam_tip"
-    #: ROADMAP 2.402 (flag `OMR_BEAMS_READ_ON_THE_PAGE`, built OFF; `beam_ink.gather_beam_ink`): the BEAMS READ ONCE ON THE PAGE FROM THEIR INK. `value`
+    #: ROADMAP 2.402 (flag `OMR_BEAMS_READ_ON_THE_PAGE`, LANDED ON 2026-12-10, default ON; `beam_ink.gather_beam_ink`): the BEAMS READ ONCE ON THE PAGE FROM THEIR INK. `value`
     #: "band": one row per band of beam ink a stem end counts (detail `label`, `bbox_page_px`, `ink_px`, `levels_apart`, `stem_ends`); "census": one per page
     #: (the page's measured beam thickness `t` and pitch `p`, counts by reading state, the claimed strokes set aside). Read by nothing (the per-stem readings are).
     PAGE_BEAM_INK = "page_beam_ink"
@@ -1048,14 +1048,14 @@ class Q(_Vocab):
     #: `candidates`, `held`, `margin`. An abstention (`no_stroke`, `two_candidates`, `two_voices`) carries the candidates and margin. Read by `adjudicate_head_stem`.
     PAGE_STEM = "page_stem"
 
-    #: ROADMAP 2.274 step 1 (flag `OMR_PAGE_ARCS`, default OFF; `page_arcs.gather_page_arcs`): ONE ROW PER ARC RUN read from the PAGE ink, whole across barlines /
+    #: ROADMAP 2.274 step 1 (flag `OMR_PAGE_ARCS`, LANDED ON 2026-11-16, default ON; `page_arcs.gather_page_arcs`): ONE ROW PER ARC RUN read from the PAGE ink, whole across barlines /
     #: stems / heads, the detector's arc boxes only its witnesses. `value` = `run` (ink alone) | `seeded` (a detector arc box no run answered, a bounded local
     #: read of its ink found one) | `box_without_run` (a detector arc box, nothing found) | `census` (one per page). `detail`: `points`, `ends` ([x, y, tangent_deg] x2),
     #: `width_spaces`, `sagitta_spaces`, `thickness_spaces`, `page_strokes` ([[Q.PAGE_STROKE ordinal, share]]), `witnesses` (glyph keys), `staff`. Decides nothing,
-    #: claims nothing and NOTHING READS IT (binding and writing are step 2).
+    #: claims nothing; step 1 filed it and nothing read it, step 2 (`OMR_PAGE_ARC_WRITE`, default ON) binds and writes it.
     PAGE_ARC = "page_arc"
 
-    #: ROADMAP 2.274 step 2 (flag `OMR_PAGE_ARC_WRITE`, default OFF; `adjudicators/ownership.adjudicate_page_arc_binding`): ONE VERDICT PER PAGE that holds `Q.PAGE_ARC` runs,
+    #: ROADMAP 2.274 step 2 (flag `OMR_PAGE_ARC_WRITE`, LANDED ON 2026-11-16, default ON; `adjudicators/ownership.adjudicate_page_arc_binding`): ONE VERDICT PER PAGE that holds `Q.PAGE_ARC` runs,
     #: AFTER the heads are read: each WITNESSED run's two ends bound to notes (the closest note, page-facts 2026-11-05) and the kind Sean's tie rule makes of the two. `value` =
     #: `{"runs": n, "written": n, "abstained": n}`; `detail["runs"]` = one entry per run: `ordinal`, `row`, `status` (`written` | `abstained` | `not_witnessed`), `kind`, `start`,
     #: `stop` (glyph keys), `why`, `witnesses` (the detector arc boxes this run REPLACES), `left` / `right` (the end bindings), `edge` (`left` | `right` | None). EXPORT writes one
@@ -1298,7 +1298,7 @@ class Q(_Vocab):
     # Giving a `ff` a step coordinate would report it at step 14, a number
     # that composes across documents and means nothing.
     #
-    # Produced by `positions.py` behind `OMR_FAMILY_POSITIONS`, default ON.
+    # Produced by `positions.py` behind `OMR_FAMILY_POSITIONS`, default OFF.
     # ⚠️ READ BY NOTHING, DELIBERATELY -- see `reach.KNOWN_GAPS`. A producer
     # and its first consumer landing together makes the reach measurement
     # circular, which is the discipline `gather_ink` shipped under one day
