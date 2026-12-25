@@ -594,6 +594,13 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.650 round 1. The provenance registry and table (`python3 -m tools.omr.staged.provenance`): READS a saved record and its written
     # file and says, per written value, whether ink or a box answered; files no row, names no quantity to a stage, decides nothing (`DERIVED_CHECK = True`).
     "provenance.py",
+    # ROADMAP 2.656. The account of every layer (`python3 -m tools.omr.staged.layers`): one row per mark through boxes, gather, adjudicate, evaluate,
+    # infer and export, built from the read's own record and the exporter's filing, written beside the file at the end of every read; and its
+    # page (`layers_page`). Both READ a finished read; they file no row, name no quantity to a stage, decide nothing (`DERIVED_CHECK = True`).
+    "layers.py", "layers_page.py",
+    # ROADMAP 2.656 r2. What the exporter files while it writes (every mark it handled, every bar, every decision of its own): the collector and
+    # its pure helpers, called by `export`; reads no row, files none in the record, and no byte of the written file depends on it.
+    "mark_ends.py",
     # ⚠️ ROADMAP 3.4. `review/server.py` is the STAGE REVIEW viewer: it
     # SHOWS a saved record to a human and writes his corrections to a
     # sidecar. It runs no stage and decides nothing — its export figures are

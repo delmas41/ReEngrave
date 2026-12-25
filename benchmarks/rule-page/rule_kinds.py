@@ -509,4 +509,5 @@ INFRA = {
     "inventory.py", "judged.py", "judged_claims.py", "lane_report.py", "bar_truth.py", "red_bar_reasons.py", "one_test.py", "legacy.py", "letter_look_report.py", "lilypond.py", "meaning.py",
     "pipeline.py", "positions.py", "producers.py", "reach.py", "readout.py", "record.py", "record_coverage.py", "record_io.py",
     "record_slim.py", "regather_report.py", "run_meter.py", "trace.py", "weight_routing.py", "wiring.py",
+    "layers.py", "layers_page.py", "mark_ends.py",      # ROADMAP 2.656: the account of every layer, its page, and the exporter's filing -- they file and count, they read no ink
 }

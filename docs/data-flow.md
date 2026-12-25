@@ -279,7 +279,7 @@ A sharp, flat or natural in front of a head.
 - **read by GATHER** (1): `not_a_note_first.py:box_shapes`
 - **read by ADJUDICATE** (8): `adjudicators/ownership.py:_accidental_state`, `adjudicators/ownership.py:_column_signs`, `adjudicators/ownership.py:_printed_alteration`, `adjudicators/ownership.py:_sign_goes_with_its_note`, `adjudicators/position.py:adjudicate_half_note_head_place`, `adjudicators/sign_before_note_ink.py:_signs_of_the_staves`, `adjudicators/stroke_owner.py:_acc_on_rest_vetoes`, `adjudicators/unboxed_rest.py:_cover_left`
 - **read by EVALUATE** (5): `consequences.py:_sounding_of`, `consequences.py:apply_printed_accidental`, `consequences.py:apply_sign_read_before_its_note`, `rule apply_printed_accidental`, `rule apply_sign_read_before_its_note`
-- **read by EXPORT** (4): `export.py:_accidental_census`, `export.py:_has_printed_accidental`, `export.py:sign_before_note_guess_of`, `export.py:sign_by_its_ink_guess_of`
+- **read by EXPORT** (5): `export.py:_accidental_census`, `export.py:_file_signs`, `export.py:_has_printed_accidental`, `export.py:sign_before_note_guess_of`, `export.py:sign_by_its_ink_guess_of`
 - **written** (declared): `<accidental>` and the sounding `<alter>`, READ or GUESSED.
 - **flags on its readers' paths** (as the code resolves them today): `page_claim_names.accidental_boxed_as_other_enabled()=ON`, `page_claim_names.rests_enabled()=ON`, `page_pass.ledger_enabled()=ON`
 - **open gaps**: none derived
@@ -634,7 +634,7 @@ Which edition and movement this is; scanned or engraved.
 - `accidental_owner` declared in `wants` (not a read): `adjudicate_arc_kind`, `adjudicate_half_note_head_place`, `adjudicate_page_arc_binding`, `adjudicate_sign_before_note`, `adjudicate_sign_by_its_ink`
 - `accidental_owner` read by ADJUDICATE: `adjudicators/ownership.py:_accidental_state`, `adjudicators/ownership.py:_printed_alteration`, `adjudicators/position.py:adjudicate_half_note_head_place`, `adjudicators/sign_before_note_ink.py:_signs_of_the_staves`, `adjudicators/sign_by_its_ink.py:adjudicate_sign_by_its_ink`
 - `accidental_owner` read by EVALUATE: `consequences.py:_sounding_of`, `consequences.py:apply_printed_accidental`, `consequences.py:apply_sign_read_before_its_note`, `rule apply_printed_accidental`
-- `accidental_owner` read by EXPORT: `export.py:_accidental_census`, `export.py:_has_printed_accidental`
+- `accidental_owner` read by EXPORT: `export.py:_accidental_census`, `export.py:_file_signs`, `export.py:_has_printed_accidental`
 - `accidental_owner` belongs to: `--mark accidental`
 
 ### `accidental_staff_position` (Q.ACCIDENTAL_STAFF_POSITION) -- LIVE

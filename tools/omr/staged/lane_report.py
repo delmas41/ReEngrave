@@ -769,6 +769,8 @@ def run_arm(plate: str, arm: str, flags: Sequence[Tuple[str, str, str]], mode: s
     work.mkdir(parents=True, exist_ok=True)
     stem = "%s.%s" % (plate, arm)
     (work / (stem + ".musicxml")).write_text(xml)
+    from . import layers as _layers       # ROADMAP 2.656 r2: the account of every layer beside the arm's file (`layers moved` compares two of them)
+    _layers.write_at_end_of_read(result, report, work / (stem + ".musicxml"))
     extra = [v for v in vs if v["quantity"] in EXTRA_QUANTITIES]
     # ROADMAP 2.274 step 2: the page-arc binding verdicts (per-run status / ends) next to the arm's file, for the per-arc readout.
     # ROADMAP 2.601 r2: written even when empty, so "no arc binding on these pages" is told from "not saved".
