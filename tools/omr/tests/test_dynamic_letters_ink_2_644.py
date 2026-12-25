@@ -27,7 +27,7 @@ def cases():
 def _read(case):
     gray, m = case
     ink = gray < DI.INK_BELOW
-    rd = DI.read_dynamic_ink(ink, m["run"], m["lines"], m["th"], m["refs"], m["words"])
+    rd = DI.read_dynamic_ink(ink, m["run"], m["lines"], m["th"], m["refs"], m["words"], other_letters=m.get("others") or ())
     return rd, DI.ink_spelling(m["written"], rd, m["run"], m["words"])
 
 
@@ -62,6 +62,10 @@ def test_a_read_words_ink_is_never_an_s(cases, monkeypatch):
     letters read as an s."""
     rd, _ = _read(cases["barline_and_word"])
     assert rd["s_seen"] is False
+    # the run-on never (the u of piu) guards this f too; turned off, the word cut alone still refuses ...
+    monkeypatch.setattr(DI, "S_WORD_SPACE_SPACES", 0.0)
+    assert _read(cases["barline_and_word"])[0]["s_seen"] is False
+    # ... and with the word cut removed as well, the word's letters read as an s
     monkeypatch.setattr(DI, "_cut_words", lambda *a, **k: 0)
     rd2, _ = _read(cases["barline_and_word"])
     assert rd2["s_seen"] is True
@@ -125,7 +129,8 @@ def test_never_reduced_to_one_and_silent_ink_changes_nothing():
 
 def test_the_guess_carries_both_candidates_and_only_its_own_run():
     row = SimpleNamespace(id="obs:1", detail={"letters": ["glyph/1/0/0/1/0", "glyph/1/0/0/1/1", "glyph/1/0/0/1/2"],
-                                             "letter_boxes": [{"letter": "f", "bbox": [0, 0, 10, 10]}] * 3,
+                                             "letter_boxes": [{"key": "glyph/1/0/0/1/%d" % i, "letter": "f", "bbox": [0, 0, 10, 10]}
+                                                              for i in range(3)],
                                              "reading": {"n_f": 2}, "word_boxes_near": []})
     word = {"text": "fff", "spelled": True, "letters": ["a", "b", "c"]}
     key_of = {"a": "glyph/1/0/0/1/0", "b": "glyph/1/0/0/1/1", "c": "glyph/1/0/0/1/2"}
@@ -136,3 +141,42 @@ def test_the_guess_carries_both_candidates_and_only_its_own_run():
     assert DI.ink_guess_for_word([row], word, key_of, ["glyph/1/0/0/1/2"]) is None
     # the ink agreeing with the boxes: nothing
     assert DI.ink_guess_for_word([row], dict(word, text="ff"), key_of, []) is None
+
+
+def test_a_letter_boxed_under_two_staves_is_one_ink():
+    """A letter between two staves is boxed under each staff's cell (two runs, one box each); the word joins both boxes. The word is
+    matched to the runs by the boxes' own places on the page, never by which staff filed them; two runs reading one ink must agree."""
+    def row(i, key, s_seen):
+        return SimpleNamespace(id=i, detail={"letters": [key], "letter_boxes": [{"key": key, "letter": "f", "bbox": [100, 100, 160, 170]}],
+                                             "reading": {"n_f": 1, "s_seen": s_seen}, "word_boxes_near": []})
+    a, b = "glyph/4/1/1/4/14", "glyph/4/1/2/4/23"
+    word = {"text": "f", "spelled": True, "letters": ["x", "y"]}
+    key_of = {"x": a, "y": b}
+    g = DI.ink_guess_for_word([row("o1", a, True), row("o2", b, True)], word, key_of, [])
+    assert g is not None and g["chosen"]["value"] == "sf"
+    # the two readings of one ink disagree: silent, today's answer stands
+    assert DI.ink_guess_for_word([row("o1", a, True), row("o2", b, False)], word, key_of, []) is None
+    # boxes that are not the same ink (no overlap) never join
+    far = SimpleNamespace(id="o3", detail={"letters": [b], "letter_boxes": [{"key": b, "letter": "f", "bbox": [400, 100, 460, 170]}],
+                                           "reading": {"n_f": 1, "s_seen": True}, "word_boxes_near": []})
+    assert DI.ink_guess_for_word([row("o1", a, True), far], word, key_of, []) is None
+
+
+def test_the_u_of_piu_is_never_an_s(cases, monkeypatch):
+    """Brahms p4 Cello bar 63: his "piu f". The p of piu is boxed as a letter left of the f and the u stands beside the f, three curves
+    high. The letters run on into it with no word space, so it is that word's ink -- with the never removed the u reads as an s."""
+    rd, (spelled, moved) = _read(cases["piu_f"])
+    assert "run_on_from_another_word" in rd["s_nevers"] and rd["s_seen"] is False and not moved
+    monkeypatch.setattr(DI, "S_WORD_SPACE_SPACES", 0.0)
+    rd2, (spelled2, _m) = _read(cases["piu_f"])
+    assert rd2["s_seen"] is True and spelled2 == "sf"
+
+
+def test_an_sf_after_another_dynamic_is_still_read(cases, monkeypatch):
+    """Litolff p2 Horns bar 61: his sf, written f; another sf stands a note before it. Blank paper of a word space stands between, so the
+    s is this dynamic's -- the same never with no word-space test would refuse it."""
+    rd, (spelled, moved) = _read(cases["sf_after_a_dynamic"])
+    assert rd["s_word_space_before"] >= DI.S_WORD_SPACE_SPACES and spelled == "sf"
+    monkeypatch.setattr(DI, "S_WORD_SPACE_SPACES", 99.0)
+    rd2, (spelled2, _m) = _read(cases["sf_after_a_dynamic"])
+    assert spelled2 == "f"

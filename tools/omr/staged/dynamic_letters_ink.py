@@ -70,6 +70,11 @@ STROKE_GAP_SPACES = 0.35
 FROM_ABOVE_SHARE = 0.6
 #: never an s where one of these letters is boxed in the dynamic (an m: `mf`)
 S_NEVER_LETTERS = ("m",)
+#: a letter of another word standing left of the f on its own line, within this reach of the f, owns the ink between them (`piu f`:
+#: the u of piu is never an s)
+S_AFTER_A_LETTER_SPACES = 3.0
+#: ... unless blank paper of a word space stands between that letter and the s (a dynamic before it, `sf sf`): the s stands apart
+S_WORD_SPACE_SPACES = 0.65
 #: a tripled letter is reduced only where the written spelling already holds that letter (Novello p5: a printed pp boxed fffpp)
 DUPLICATE_NEEDS_THE_LETTER = True
 #: the shears tried to stand a slanted stroke upright
@@ -465,6 +470,7 @@ def s_columns(ink: np.ndarray, run: Sequence[Dict[str, Any]], lines: Sequence[fl
         ok[k] = ((top >= a - 0.35 * sp) and (top + hh <= z + 0.35 * sp) and hh <= S_BODY_MAX_H * sp
                  and st[k, 2] <= S_BODY_MAX_W * sp)
     best = cur = 0
+    best_end = None
     hits = []
     for x in range(off, min(end, B.shape[1])):
         runs = _runs(B[:, x])
@@ -481,14 +487,61 @@ def s_columns(ink: np.ndarray, run: Sequence[Dict[str, Any]], lines: Sequence[fl
         hit = len(inside) >= 3 and not from_above
         hits.append(hit)
         cur = cur + 1 if hit else 0
-        best = max(best, cur)
+        if cur > best:
+            best, best_end = cur, x
+    # how far the s stands from the f: from the s's last column to the f's own ink at the s's height (its waist, not its tail)
+    gap = None
+    if best_end is not None and fcomp > 0:
+        rows_f = (lab[max(0, a):max(0, int(a + 0.6 * (z - a))), :] == fcomp)
+        cols = np.where(rows_f.any(axis=0))[0]
+        if cols.size:
+            gap = round((int(cols.min()) - best_end) / sp, 3)
     if trace is not None:
         trace.update(B=B[:, off:end], a=a, z=z, hits=hits, origin=(X0, Y0))
-    return {"width_spaces": round(best / sp, 3)}
+    s_start = None if best_end is None else float(WX0 + best_end - best + 1)
+    return {"width_spaces": round(best / sp, 3), "gap_to_f_spaces": gap, "s_start_px": s_start}
+
+
+def _blank_run(ink: np.ndarray, x0: float, x1: float, y0: float, y1: float, lines: Sequence[float], th: Optional[float]) -> int:
+    """The widest stretch of columns with no ink between x0 and x1 at the letters' height (staff lines lifted). Pure."""
+    X0, X1, Y0, Y1 = int(x0), int(x1), int(y0), int(y1)
+    if X1 <= X0 or Y1 <= Y0:
+        return 0
+    B = _window(ink, X0, Y0, X1, Y1)
+    ly = [y - Y0 for y in (lines or ()) if Y0 - 3 <= y <= Y1 + 3]
+    if ly and th:
+        B = lift_lines(B, ly, th)
+    best = cur = 0
+    for c in B.any(axis=0):
+        cur = 0 if c else cur + 1
+        best = max(best, cur)
+    return best
+
+
+def _letter_just_before(run: Sequence[Dict[str, Any]], others: Sequence[Dict[str, Any]]) -> Optional[Sequence[float]]:
+    """Another letter (not one of this dynamic's boxes, nor the same ink boxed again) stands on the f's own line, left of the f, within
+    `S_AFTER_A_LETTER_SPACES`: returns that letter's box (the box only says a letter is there), else None."""
+    f = _f_of(run)
+    if f is None:
+        return False
+    sp = float(f["sp"])
+    b = f["bbox"]
+    own = [x["bbox"] for x in run]
+    for o in others:
+        ob = o["bbox"]
+        if any(_overlap_share(ob, rb) > 0.0 for rb in own):
+            continue                       # this dynamic's ink, boxed again (a twin under the next staff)
+        vov = min(ob[3], b[3]) - max(ob[1], b[1])
+        if vov < 0.5 * min(ob[3] - ob[1], b[3] - b[1]):
+            continue                       # not on the f's line
+        if b[0] - S_AFTER_A_LETTER_SPACES * sp <= ob[2] <= b[0] - 0.3 * sp:
+            return ob
+    return None
 
 
 def read_dynamic_ink(ink: np.ndarray, run: Sequence[Dict[str, Any]], lines: Sequence[float], th: Optional[float],
-                     refs: Dict[str, Dict[str, Any]], word_boxes: Sequence[Sequence[float]]) -> Dict[str, Any]:
+                     refs: Dict[str, Dict[str, Any]], word_boxes: Sequence[Sequence[float]],
+                     other_letters: Sequence[Dict[str, Any]] = ()) -> Dict[str, Any]:
     """What one dynamic's own ink shows: f strokes, p strokes, an s or not, how close each call came, and the nevers that fired. `run` =
     the dynamic's letter boxes [{"letter", "bbox", "score", "sp"}]; `refs` = `clear_letter_heights`; `word_boxes` = the read words'
     boxes on the page. Pure. Silent parts are None, with the reason in `silent`."""
@@ -536,11 +589,23 @@ def read_dynamic_ink(ink: np.ndarray, run: Sequence[Dict[str, Any]], lines: Sequ
         else:
             ws, wl = a["width_spaces"], b2["width_spaces"]
             out["s_strict"], out["s_loose"] = ws, wl
+            out["s_gap_strict"], out["s_gap_loose"] = a.get("gap_to_f_spaces"), b2.get("gap_to_f_spaces")
             nevers = []
             if in_word:
                 nevers.append("inside_a_read_word")
             if has_m:
                 nevers.append("an_m_is_boxed")
+            prev = _letter_just_before(run, other_letters)
+            if prev is not None:
+                # the ink between that letter and the s: run on without a word space, it is one word (`piu f`: the u is never an s)
+                fb = f["bbox"]
+                s_from = a.get("s_start_px") or b2.get("s_start_px") or (fb[0] - S_LEFT_SPACES * sp)
+                yy0 = max(prev[1], fb[1]) + 0.25 * (fb[3] - fb[1])
+                yy1 = min(prev[3], fb[3]) - 0.1 * (fb[3] - fb[1])
+                gap = _blank_run(ink, prev[2], s_from, yy0, yy1, lines, th) / sp
+                out["s_word_space_before"] = round(gap, 3)
+                if gap < S_WORD_SPACE_SPACES:
+                    nevers.append("run_on_from_another_word")
             out["s_nevers"] = nevers
             seen = (ws >= S_STRICT_MIN_SPACES) or (wl >= S_LOOSE_MIN_SPACES)
             out["s_seen"] = bool(seen and not nevers)
@@ -681,7 +746,9 @@ def file_page(log: Any, page: int, gray: Optional[np.ndarray]) -> Dict[str, int]
             sp = float(run[0]["sp"])
             lines = lines_near(b, sp)
             th = thickness(b, sp)
-            reading = read_dynamic_ink(ink, run, lines, th, refs, word_boxes)
+            in_run = {x["key"] for x in run}
+            reading = read_dynamic_ink(ink, run, lines, th, refs, word_boxes,
+                                       other_letters=[x for x in letters if x["key"] not in in_run])
             value = {"f": reading.get("n_f"), "p": reading.get("n_p"), "s": reading.get("s_seen")}
             census["read"] += 1
             near_words = [w for w in word_boxes if w[0] < b[2] + 6 * sp and w[2] > b[0] - 6 * sp and w[1] < b[3] + 4 * sp
@@ -719,18 +786,53 @@ def gather_dynamic_letters_ink(log: Any, pws: Any) -> None:
 GUESS_RULE = "dynamic_spelled_from_its_letters_ink"
 
 
-def reading_for_word(ink_rows: Sequence[Any], word_letter_keys: Sequence[str], other_word_keys: Sequence[str]) -> Optional[Any]:
-    """The ink reading that speaks about this word: the run whose letter boxes hold every box of the word, and none of another word of
-    the bar. None where no run matches (the ink is silent)."""
+#: a letter boxed twice for the ink it shares with a neighbouring staff (the detector's box filed under both staves' cells, the lower one
+#: cut at its cell's edge): the same ink when one box lies within the other (Brahms p4 bar 74: [3073,4450,3112,4488] inside
+#: [3073,4416,3133,4488]); two letters side by side (an ff) cover each other only in part (Brahms p4 Viola 69: 0.6)
+TWIN_SHARE = 0.85
+
+
+def readings_for_word(ink_rows: Sequence[Any], word_letter_keys: Sequence[str], other_word_keys: Sequence[str]) -> List[Any]:
+    """The ink readings that speak about this word: every run that holds at least one box of the word, where each other box of the word
+    is either in the run or the same ink boxed again (a same-letter box lying within a run box or holding one, as a letter between
+    two staves is boxed under each), and no box of another word of the bar is in the run or on its ink. Empty where none matches (the ink is silent).
+    Joining goes by the boxes' own ink places, never by which staff's cell filed them."""
     want = set(word_letter_keys)
     other = set(other_word_keys)
     if not want:
-        return None
+        return []
+    box_of: Dict[str, Tuple[str, Sequence[float]]] = {}
     for r in ink_rows:
-        have = set((r.detail or {}).get("letters") or ())
-        if want <= have and not (have & other):
-            return r
-    return None
+        for x in (r.detail or {}).get("letter_boxes") or ():
+            if x.get("key"):
+                box_of[x["key"]] = (x["letter"], x["bbox"])
+
+    def twin(k: str, run_boxes: Sequence[Dict[str, Any]]) -> bool:
+        if k not in box_of:
+            return False
+        lt, bb = box_of[k]
+        return any(x["letter"] == lt and max(_overlap_share(bb, x["bbox"]), _overlap_share(x["bbox"], bb)) >= TWIN_SHARE
+                   for x in run_boxes)
+
+    out = []
+    for r in ink_rows:
+        d = r.detail or {}
+        have = set(d.get("letters") or ())
+        boxes = d.get("letter_boxes") or ()
+        if not (want & have) or (have & other):
+            continue
+        if not all(k in have or twin(k, boxes) for k in want):
+            continue
+        if any(twin(k, boxes) for k in other):
+            continue
+        out.append(r)
+    return out
+
+
+def reading_for_word(ink_rows: Sequence[Any], word_letter_keys: Sequence[str], other_word_keys: Sequence[str]) -> Optional[Any]:
+    """The one ink reading that speaks about this word (the first of `readings_for_word`), None where the ink is silent."""
+    rs = readings_for_word(ink_rows, word_letter_keys, other_word_keys)
+    return rs[0] if rs else None
 
 
 def ink_guess_for_word(ink_rows: Sequence[Any], word: Dict[str, Any], key_of: Dict[str, str], other_keys: Sequence[str]
@@ -739,14 +841,16 @@ def ink_guess_for_word(ink_rows: Sequence[Any], word: Dict[str, Any], key_of: Di
     carrying both candidates; None where they agree, the ink is silent, or no run of letters is this word's. `key_of` maps a letter row id
     to its glyph key; `other_keys` = the glyph keys of the bar's other words. Pure over the rows."""
     keys = [key_of[i] for i in (word.get("letters") or ()) if i in key_of]
-    r = reading_for_word(ink_rows, keys, other_keys)
-    if r is None:
-        return None
-    d = r.detail or {}
-    reading = dict(d.get("reading") or {})
-    run = [{"letter": x["letter"], "bbox": x["bbox"]} for x in (d.get("letter_boxes") or ())]
     written = str(word.get("text") or "") if word.get("spelled") else ""
-    final, moved = ink_spelling(written, reading, run, d.get("word_boxes_near") or ())
+    spelt = []
+    for r in readings_for_word(ink_rows, keys, other_keys):
+        d = r.detail or {}
+        reading = dict(d.get("reading") or {})
+        run = [{"letter": x["letter"], "bbox": x["bbox"]} for x in (d.get("letter_boxes") or ())]
+        spelt.append((r, reading) + tuple(ink_spelling(written, reading, run, d.get("word_boxes_near") or ())))
+    if not spelt or len({x[2] for x in spelt}) != 1:
+        return None                       # silent, or the readings of one ink under two staves disagree: today's answer stands
+    r, reading, final, moved = spelt[0]
     if not moved or final == written:
         return None
     return {"stage": "ADJUDICATE", "rule": GUESS_RULE, "chosen": {"value": final},
