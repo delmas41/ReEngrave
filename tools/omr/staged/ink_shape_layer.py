@@ -376,7 +376,8 @@ def _stamp(mask: np.ndarray, cx: int, cy: int, win) -> np.ndarray:
     return out
 
 
-def _measure(page: PageInk, pic: Picture, box, explained: Optional[np.ndarray], search: float = SEARCH, wide: bool = False) -> Optional[dict]:
+def _measure(page: PageInk, pic: Picture, box, explained: Optional[np.ndarray], search: float = SEARCH, wide: bool = False,
+             region: Optional[Tuple[float, float, float, float]] = None) -> Optional[dict]:
     """Find where the picture lies best on the ink near where the box says, then MEASURE it there.
 
     cover  = how much of the shape's sure ink is on the page (a staff or ledger line may be hiding some: never against).
@@ -385,15 +386,20 @@ def _measure(page: PageInk, pic: Picture, box, explained: Optional[np.ndarray], 
     hole   = ink standing in the window the shape itself closes in.
     `explained`, when given, is a page-size map of ink other fitted marks account for (it EXCUSES, never takes).
     `wide`: the box may be drawn on a PIECE of the mark, so the shape is looked for wherever it would still pass through
-    the middle of the box (the box says where to look; it never bounds the mark)."""
-    sp = page.sp; x0, y0, x1, y1 = [float(v) for v in box]
+    the middle of the box (the box says where to look; it never bounds the mark).
+    `region` (x lo, x hi, y lo, y hi): no box at all -- the shape's middle is looked for inside this stretch of the page
+    and nowhere else (a sign before a note: the stretch is measured from the note's own head ink)."""
+    sp = page.sp
+    if region is not None: box = (region[0], region[2], region[1], region[3])
+    x0, y0, x1, y1 = [float(v) for v in box]
     ch, cw = pic.core.shape; n = float(pic.core.sum())
     ex = (x0 + x1) / 2.0 + pic.ox * (x1 - x0); ey = (y0 + y1) / 2.0 + pic.oy * (y1 - y0)
     r = int(round(search * sp)); edge = False
-    if wide: ex, ey = (x0 + x1) / 2.0, (y0 + y1) / 2.0
-    for attempt in ((2,) if wide else (0, 1)):
+    if wide or region is not None: ex, ey = (x0 + x1) / 2.0, (y0 + y1) / 2.0
+    for attempt in ((2,) if wide else (0,) if region is not None else (0, 1)):
         R = r * (attempt + 1)
         RX, RY = (cw // 2, ch // 2) if wide else (R, R)
+        if region is not None: RX, RY = max(1, int(round((x1 - x0) / 2.0))), max(1, int(round((y1 - y0) / 2.0)))
         win = page.window(ex - RX - cw // 2 - 2, ey - RY - ch // 2 - 2, ex + RX + cw // 2 + 3, ey + RY + ch // 2 + 3)
         X0, Y0, X1, Y1 = win
         if X1 - X0 < cw or Y1 - Y0 < ch: return None
@@ -417,7 +423,7 @@ def _measure(page: PageInk, pic: Picture, box, explained: Optional[np.ndarray], 
             if not ok.any(): return None
             sub = np.where(ok, sub, -9.0)
         i, j = np.unravel_index(int(sub.argmax()), sub.shape)
-        edge = (not wide) and bool(i in (0, sub.shape[0] - 1) or j in (0, sub.shape[1] - 1)) and sub.shape[0] > 2 and sub.shape[1] > 2
+        edge = (not wide) and region is None and bool(i in (0, sub.shape[0] - 1) or j in (0, sub.shape[1] - 1)) and sub.shape[0] > 2 and sub.shape[1] > 2
         cy = Y0 + ch // 2 + a0 + i; cx = X0 + cw // 2 + b0 + j
         if not edge: break                                        # at the edge of the search the shape may lie further on: look once more, twice as far
     # measured at the place
@@ -440,7 +446,13 @@ def _measure(page: PageInk, pic: Picture, box, explained: Optional[np.ndarray], 
     free = free & ~excused_by_mark
     excess = float((free & white).sum()) / n
     hole_ink = float((I & ~line & hole).sum()) / max(1.0, float(hole.sum())) if hole.any() else 0.0
-    return dict(pic=pic, cx=int(cx), cy=int(cy), cover=cover, excess=excess, hole=hole_ink, edge=edge, win=win, wide=wide,
+    # how much of the shape is ink of its OWN: not a level line, not an upright longer than the shape (a stem, a barline),
+    # not ink another fitted mark or another reader's claim accounts for
+    mine = I & ~line & ~(page.up[sl] & (page.vr[sl] >= 1.2 * pic.h))
+    if page.claims is not None: mine = mine & ~page.claims[sl]
+    if explained is not None: mine = mine & ~explained[sl]
+    own = float((core & mine).sum()) / n
+    return dict(pic=pic, own=own, cx=int(cx), cy=int(cy), cover=cover, excess=excess, hole=hole_ink, edge=edge, win=win, wide=wide,
                 under=float((I & halo).sum()) / n, excused_px=int((excused_by_mark & white).sum()),
                 line_px=int((core & I & page.line[sl]).sum()), upright_px=int((core & I & (page.up[sl])).sum()))
 
@@ -886,3 +898,162 @@ def account(page: PageInk, reading: PageReading) -> Dict[str, int]:
     excused = left & page.claims if page.claims is not None else np.zeros_like(ink)
     return dict(ink=int(ink.sum()), staff_lines=int(staff.sum()), traced_alone=int((own & ~sh).sum()), shared=int((own & sh).sum()),
                 excused_by_a_filed_claim=int(excused.sum()), left_over=int((left & ~excused).sum()))
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# THE SIGN BEFORE A NOTE (sharp, flat, natural) where no box names it: the first kind of the layer to be wired
+# (Sean 2026-12-24, "Yes build it"; the rule and its nevers are Probe CU's, ROADMAP 2.653).
+#
+#   A sign is read for a note when its whole shape as THIS PAGE prints it stands where this page puts a sign
+#   before a head -- even with a barline, a stem or a staff line through it.
+#   NEVER out of another note's ink (the shape must have ink of its own);
+#   NEVER when two signs' shapes both fit and the ink does not say which;
+#   NEVER when another note's FITTED head ink stands between the sign and this note (never from a box centre);
+#   a sign read for another note of the staff is not this one's;
+#   NEVER a kind the page has no shape for.
+# Two tiers: PLAIN (the whole shape, nothing un-excused beside it) and JOINED (the whole shape with other ink
+# joined to it), which is to be written BLUE with its candidates.  The reader says WHAT stands there and where its
+# ink is; whether a sign is already written on the note (it speaks only where none is) is the caller's.
+# ---------------------------------------------------------------------------------------------------------------
+SIGN_KINDS = ("flat", "sharp", "natural")
+PLAIN, JOINED_TIER = "plain", "joined to other ink"
+SIGN_OWN = 0.45             # at least this share of the sign's shape is ink of its own (Probe CU's number; ours, may only narrow)
+SIGN_UP_DOWN = 0.3          # staff spaces a sign may sit above or below where this page puts it against its head
+SIGN_PART = 0.12            # a part of a shape counts as "ink the other shape lacks" from this share of the shape up
+SIGN_BETWEEN = 0.35         # a head stands between when its ink centre is left of this head's by more than this share of a head's width
+SIGN_SAME_INK = (0.3, 1.0)  # two reads are one sign when their ink centres lie this near (staff spaces across, up-and-down)
+
+
+def _has_ink_the_other_lacks(page: PageInk, a: dict, b: dict) -> bool:
+    """Does shape a have a real part of itself lying OUTSIDE shape b, with ink there?  (A natural's second upright
+    beside a flat's shape: the flat cannot account for that ink, the natural can.)"""
+    win = page.window(min(a["win"][0], b["win"][0]) - 3, min(a["win"][1], b["win"][1]) - 3, max(a["win"][2], b["win"][2]) + 3, max(a["win"][3], b["win"][3]) + 3)
+    ca = _stamp(a["pic"].core, a["cx"], a["cy"], win); hb = ndi.binary_dilation(_stamp(b["pic"].halo, b["cx"], b["cy"], win), iterations=2)
+    extra = ca & ~hb
+    if extra.sum() < SIGN_PART * a["pic"].core.sum(): return False
+    return float((extra & page.ink[win[1]:win[3], win[0]:win[2]]).sum()) >= 0.8 * float(extra.sum())
+
+
+def _which_sign(page: PageInk, a: dict, b: dict) -> Optional[str]:
+    """Two signs' shapes both fit: 'a', 'b', or None (cannot tell).  First by ink one shape has and the other cannot
+    account for; then by the ink where the two pictures differ.  The two must not disagree."""
+    more_a, more_b = _has_ink_the_other_lacks(page, a, b), _has_ink_the_other_lacks(page, b, a)
+    by_part = "a" if (more_a and not more_b) else "b" if (more_b and not more_a) else None
+    by_ink = _prefer(page, a, b)
+    if by_part and by_ink and by_part != by_ink: return None
+    return by_part or by_ink
+
+
+def _staff_of_subject(subject: str):
+    """The staff a box stands on, as the record names it (page, system, staff)."""
+    return tuple(subject.split("/")[1:4])
+
+
+def fitted_heads(reading: "PageReading") -> Tuple[List[dict], np.ndarray]:
+    """The page's noteheads found BY THEIR INK (the whole shape is there), and a map of that ink."""
+    heads = []; ids = []
+    for i, m in enumerate(reading.marks):
+        if kind_of(m.cls).family == "head" and m.verdict in (READ, JOINED) and m.centre is not None:
+            heads.append(dict(subject=m.subject, kind=m.kind, cx=float(m.centre[0]), cy=float(m.centre[1]))); ids.append(i + 1)
+    ink = np.isin(reading.owner, np.array(ids, reading.owner.dtype)) if ids else np.zeros(reading.owner.shape, bool)
+    return heads, ink
+
+
+def learn_sign_places(page: PageInk, signs: Sequence[dict], heads: Sequence[dict]) -> Dict[str, dict]:
+    """Where THIS PAGE puts each kind of sign against its head, from the page's own clean pairs (sign ink, head ink).
+
+    `signs`: the signs read plainly under their own boxes (kind, cx, cy from ink; key-signature signs left out).
+    A kind with fewer than MIN_EXAMPLES pairs has no place learned and is never asked."""
+    sp = page.sp; dy = {}; dx = {}
+    for s in signs:
+        best = None
+        for h in heads:
+            if not (s["cx"] < h["cx"] <= s["cx"] + 3.2 * sp) or abs(h["cy"] - s["cy"]) > 0.9 * sp: continue
+            if best is None or h["cx"] < best["cx"]: best = h
+        if best is None: continue
+        dy.setdefault(s["kind"], []).append((s["cy"] - best["cy"]) / sp); dx.setdefault(s["kind"], []).append((best["cx"] - s["cx"]) / sp)
+    return {k: dict(dy=float(np.median(v)), dx_lo=float(np.percentile(dx[k], 2)), dx_hi=float(np.percentile(dx[k], 98)), n=len(v))
+            for k, v in dy.items() if len(v) >= MIN_EXAMPLES and k in SIGN_KINDS}
+
+
+def read_signs_before_notes(page: PageInk, type_case: Dict[str, List[Picture]], places: Dict[str, dict], heads: Sequence[dict],
+                            head_ink: np.ndarray, notes: Optional[Iterable[str]] = None, *, staff_of=_staff_of_subject,
+                            unfitted: Optional[Dict[str, Tuple[str, Sequence[float]]]] = None, every_sign_shape: bool = True) -> Dict[str, dict]:
+    """For each note asked: the sign standing before it, read from the ink -- or nothing, or cannot tell.
+
+    `heads`, `head_ink`: `fitted_heads()`.  `notes`: the head subjects to ask (default: every fitted head).
+    `unfitted` (OFF by default; for counting both ways only): subject -> (kind name, box) of heads the ink did not
+    give; such a note is then asked from its BOX centre, and its answer is marked `head_from="box"`.
+    `every_sign_shape` (ON): a page with no shape learned for one of the three signs names NONE of them -- a real
+    natural passes for a flat on a page that has learned no natural (Novello p5); what fits is kept as a candidate.
+    Each answer: kind (or None), tier (PLAIN / JOINED_TIER / None), words, candidates, centre and ink of the sign."""
+    sp = page.sp; by = {h["subject"]: h for h in heads}; out: Dict[str, dict] = {}
+    explained = ndi.binary_dilation(head_ink, iterations=2)
+    for sub in (list(notes) if notes is not None else list(by)):
+        h = by.get(sub); src = "ink"
+        if h is None:
+            if not unfitted or sub not in unfitted:
+                out[sub] = dict(kind=None, tier=None, words="this note's head is not found by its ink: no sign is looked for", candidates=[], fits={}, head_from=None)
+                continue
+            k_, b_ = unfitted[sub]; h = dict(subject=sub, kind=k_, cx=(b_[0] + b_[2]) / 2.0, cy=(b_[1] + b_[3]) / 2.0); src = "box"
+        hp = type_case.get(h["kind"]); hw = hp[0].w if hp else 1.3 * sp
+        others = [o for o in heads if o["subject"] != sub and staff_of(o["subject"]) == staff_of(sub)]
+        fits = {}
+        for k in SIGN_KINDS:
+            if k not in type_case or not places: continue            # never a kind the page has no shape for
+            pl = places.get(k); best = None
+            if pl is not None:
+                region = (h["cx"] - (pl["dx_hi"] + 0.25) * sp, h["cx"] - (pl["dx_lo"] - 0.1) * sp, h["cy"] + (pl["dy"] - SIGN_UP_DOWN) * sp, h["cy"] + (pl["dy"] + SIGN_UP_DOWN) * sp)
+            else:
+                # a shape the page prints but too few of it stand before notes to say where: it is looked for wherever the
+                # page puts ANY sign, and only as a RIVAL -- it can make the answer "cannot tell", it is never named
+                # (asked one kind alone a natural passes for a flat: the study's failed control)
+                lo = min(v["dx_lo"] for v in places.values()); hi = max(v["dx_hi"] for v in places.values())
+                dlo = min(min(v["dy"] for v in places.values()), 0.0); dhi = max(max(v["dy"] for v in places.values()), 0.0)
+                region = (h["cx"] - (hi + 0.25) * sp, h["cx"] - (lo - 0.1) * sp, h["cy"] + (dlo - SIGN_UP_DOWN) * sp, h["cy"] + (dhi + SIGN_UP_DOWN) * sp)
+            for pic in type_case[k]:
+                m = _measure(page, pic, None, explained, region=region)
+                if m is not None and (best is None or m["cover"] - 0.5 * m["excess"] > best["cover"] - 0.5 * best["excess"]): best = m
+            if best is None: continue
+            here, clean = _passes(best); has_own = best["own"] >= SIGN_OWN
+            v = PLAIN if (clean and has_own) else JOINED_TIER if (here and has_own) else "not here"
+            if here and not has_own: v = "made of other ink"       # never out of another note's ink, a stem's or a barline's
+            btw = [o["subject"] for o in others if best["cx"] < o["cx"] < h["cx"] - SIGN_BETWEEN * hw]
+            if btw and v in (PLAIN, JOINED_TIER): v = "another note stands between"
+            fits[k] = dict(fit=best, verdict=v, between=btw, rival_only=pl is None)
+        ans = dict(kind=None, tier=None, words="nothing stands where this page puts a sign", candidates=[], fits=fits, head_from=src)
+        for tier in (PLAIN, JOINED_TIER):
+            got = [k for k in fits if fits[k]["verdict"] == tier]
+            if not got: continue
+            if len(got) == 1: pick = got[0]
+            else:                                                 # two signs' shapes both fit: only the ink where they differ may choose
+                got.sort(key=lambda k: fits[k]["fit"]["cover"] - 0.5 * fits[k]["fit"]["excess"], reverse=True)
+                pick = None
+                for c in got:                                     # one kind must beat every other that fits
+                    if all(_which_sign(page, fits[c]["fit"], fits[k]["fit"]) == "a" for k in got if k != c): pick = c; break
+            if pick is not None and fits[pick]["rival_only"]: pick = None
+            if pick is None:
+                ans.update(words="two signs' shapes both fit and the ink does not say which", candidates=got[:2], tier=None)
+            else:
+                f = fits[pick]["fit"]; mask, win = _own_ink(page, f)
+                ans.update(kind=pick, tier=tier, candidates=got, centre=(f["cx"], f["cy"]), ink=mask, ink_org=(win[0], win[1]),
+                           words="the whole shape of a %s as this page prints it" % pick + ("" if tier == PLAIN else ", with other ink joined to it"))
+            break
+        out[sub] = ans
+    missing = [k for k in SIGN_KINDS if k not in type_case]
+    if every_sign_shape and missing:
+        for a in out.values():
+            if a["kind"]:
+                a.update(candidates=[a["kind"]], kind=None, tier=None, words="this page has learned no shape for a %s: the sign here could be one, so none is named" % " or a ".join(missing))
+    # a sign belongs to one note: ink read plainly for another note of the staff is not this one's
+    named = [(s, a) for s, a in out.items() if a["kind"]]
+    for s, a in named:
+        for s2, a2 in named:
+            if s2 == s or a2["tier"] != PLAIN or staff_of(s2) != staff_of(s): continue
+            if abs(a2["centre"][0] - a["centre"][0]) <= SIGN_SAME_INK[0] * sp and abs(a2["centre"][1] - a["centre"][1]) <= SIGN_SAME_INK[1] * sp \
+                    and abs(by.get(s2, {}).get("cy", 1e9) - by.get(s, {}).get("cy", -1e9)) > 0.25 * sp:
+                a["one_sign_two_notes"] = s2
+    for s, a in named:
+        if a.get("one_sign_two_notes"):
+            a.update(candidates=[a["kind"]], kind=None, tier=None, words="one sign and two notes: this ink is also read for another note of the staff")
+    return out
