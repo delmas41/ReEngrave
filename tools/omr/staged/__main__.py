@@ -809,8 +809,11 @@ def _print_accounting_summary(*, musicxml_report: Optional[dict],
               f"{marks['unread']}", file=sys.stderr)
         print(f"  held-out bars (\"{marks['words'].get('bar_does_not_add_up', 'unread')}\"): "
               f"{marks['held_out_sum']}", file=sys.stderr)
-        print(f"  total bars marked red in the file: {marks['written']} "
-              f"(colour {marks['color']})", file=sys.stderr)
+        # Every bar the file marks red: the unread marks (`unread_bar_marks.written`) AND the bars written red with what was read
+        # (`bars_written_red.bars`, OMR_RED_BARS, Sean 2026-10-19). Both read off the report, added here, never recomputed.
+        written_red = ((musicxml_report or {}).get("bars_written_red") or {}).get("bars", 0)
+        print(f"  total bars marked red in the file: {marks['written'] + written_red} "
+              f"(unread marks {marks['written']}, written red {written_red}; colour {marks['color']})", file=sys.stderr)
     else:
         print("  unread / held-out bars: not computed (needs --musicxml -- "
               "roadmap 2.8/3.5's hold-out and marking is that exporter's "

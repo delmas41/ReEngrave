@@ -408,6 +408,9 @@ STAGE_OF_FILE = {
     # `unaccounted_modules()` reports it, the same guard that caught
     # `positions.py` on the day it landed.
     "lilypond.py": "EXPORT",
+    # ROADMAP 2.642 (switch LANDED ON 2026-12-24): the LilyPond writer's tremolo suffix, called from
+    # `lilypond.py` on an event `build()` already made; reads no `Q.*`.
+    "no_writer_marks.py": "EXPORT",
     "pipeline.py": "HARNESS", "record.py": "HARNESS",
     # ⚠️ ROADMAP 3.2 (first half). `weight_routing.py` runs BEFORE `gather()`
     # -- it classifies the PDF and picks a checkpoint, then hands its
