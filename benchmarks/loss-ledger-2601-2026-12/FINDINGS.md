@@ -6039,3 +6039,40 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - THREE REAL FAULTS REMAIN, all in checking tools, none in what the pipeline writes: the capture grader's family frames; the
   two `staged.meaning` registry gaps. Round 2 (a fresh Opus agent) is sent to repair them.
 - NOT VERIFIED: the per-test commits; the new file's cost at four workers; whole fast tier NOT run (the shared landing run).
+
+## 2.655 round 1: the code read through for what is dead -- almost nothing is orphaned (about 430 lines); the weight is OLD ARMS kept behind 332 switches and experiments never closed; 236 lines removed with the written files unchanged (2026-12-25 02:03; Fable, about 100 minutes; Sean: "Can you send a fable agent out to read through the code and clean it up by getting rid of anything that is dead or unnecessary?"; branch `lane-2.655` 2b5bb55e5 holding main 602e57a35, NOT landed; the manager checked: the branch diff is 18 files, +2 -236; the MusicXML and LilyPond files of all five records (Novello, f078, f013, f0259, br014) are byte-identical between the main arm and the lane arm in `l2655/proof/`; `staged.check` TOTAL 257 on the branch (main 261); the inventory and every size are the lane's)
+- CAUSE: the 10-07 audit and the derived checks already catch code nobody calls. The weight sits where a decision was never
+  closed: every lane lands its rule behind a switch and KEEPS THE OLD ARM (332 ON switches, 664 places that ask one); a lost
+  experiment keeps its code "built OFF"; an unwired rule keeps its tests and the tests then count as its users; a new page
+  reader lands beside the old one. Nothing in a landing says when the old arm goes. PROCESS LESSON: a name scan is a list of
+  suspects -- two of the lane's own removals were wrong (a function called by name through a visitor; a report that is the
+  only reader of eight filed keys), both caught by `staged.check` before the proof and put back. The proof of deadness is the
+  derived checks plus the byte-identical replay after every batch.
+- REMOVED (236 lines): 12 functions or methods, one pattern constant, two never-filed quantity names with their registry
+  rows, one unused import (96 lines in 14 files); the head-fill experiment `OMR_HEAD_FILL_OWN_INK` with its test file and
+  flags rows (132 lines; 2.351, Sean 2026-11-26 "That sounds like the wrong approach"). Proof: five records re-adjudicated and
+  exported from their saved gathers, every switch unset -- written file, PDF source, verdicts, rows and reports identical
+  [lane]; the two written files of each identical [manager]. GATHER does not run in a replay: the removals in `stroke_map`,
+  `dyad_head_rescue`, `ink_owner`, `page_arc_bind` and the tool modules rest on reference and the checks. Tests: 4,329 passed
+  on 255 chosen files [lane]; whole fast tier NOT run. `staged.check` 261 -> 257 (reach 27 -> 25, gather coverage 15 -> 13).
+- LISTED, NOT REMOVED (inventory `l2655/inventory.md`, 582 lines, in the manager's scratchpad), biggest first:
+  (1) THE OLD TIE-AND-SLUR PATH beside the page pass, about 2,500 lines -- it still writes arcs where a record has no page-arc
+  verdict; count those arcs on both plates before touching it. (2) Five experiments closed in the documents whose code and
+  tests stay, about 1,380 lines (`OMR_FAMILY_POSITIONS` with `positions.py` about 900; `OMR_VERTICAL_RUNS` about 350;
+  `OMR_ARC_END_WHERE_ITS_INK_ENDS`; `OMR_DIRECTION_TEXT_SCAN_GATE`; `OMR_WHOLE_REST_STEM_RULE`) -- blocked this round by the
+  test fence. (3) Two with no closing line, about 1,300 (`page_beams.py`, `page_claim_names.py`). (4) About 390 switch
+  predicates that are the same two lines, about 800. (5) Seven facts filed and read by no stage, about 400. (6) Two old
+  gatherers beside the page readers, about 300 (needs pages). (7) The same-side-second refusal, 248 lines, "retained,
+  unwired": wire it or delete it. (8) 18 functions with identical bodies in two files, 191. (9) 62 things alive only through
+  their own tests, 814. (10) THE OLD ARMS: 308 switches landed ON before the 20261223-night re-gather, 24 since; the old-arm
+  line count is NOT measured. An upper bound from three replays: 188 functions (3,796 of 57,816 function lines in the
+  ADJUDICATE-to-EXPORT files) were never called.
+- A DISAGREEMENT FOUND: the flags row for `OMR_BAR_AGAINST_NEEDS_MAJORITY` says "default ON since 2026-12-06"; the code is OFF.
+- THE LANE'S SUGGESTION FOR A RULE: each landing names when its old arm goes. (Sean 2026-11-10 "retire as you land" and
+  2026-11-13 "no old reader beside the new one" already say this for page readers.)
+- ROUND 2 (after 2.653 round 2 and 2.654 land and the test fence lifts): the five closed experiments with their tests; the 18
+  identical bodies; then old arms oldest first, a few per commit with a replay each. The old tie-and-slur path, the
+  same-side-second refusal, the two unclosed experiments and the removal of old arms are put to Sean before any is touched.
+- NOT VERIFIED: the helper's verdicts on 44 of the 49 OFF switches and its landing dates; sizes marked "about"; the
+  never-called figure (function level, three pages, an earlier main); hand-written documents that still name removed things
+  (`docs/symbol-dossiers/clefs.md:157`, `structure.md`, one `durations.json` entry).
