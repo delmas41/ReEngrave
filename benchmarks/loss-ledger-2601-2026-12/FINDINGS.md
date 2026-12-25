@@ -5716,3 +5716,46 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   combined landing.
 - NOT VERIFIED: every per-kind count is the lane's or a helper's; the manager looked at no tile of round 1; nothing on
   a whole movement.
+
+## FOUR LANES LANDED ON THE SECOND SHARED TEST RUN: 2.648, 2.649, 2.650, 2.651 (2026-12-25 00:03; main 580d65594; verified by the manager on the tree: all four lane heads are ancestors of origin/main; `key_only_as_read_enabled()` and `far_tie_by_ledger_count.enabled()` read ON for unset, empty, 1, on and OFF for 0, off, false, no; the tie's mode reads `plain`; `flow_map --check` current; `docindex --check` 0 and 0; the run's last line `15321 passed, 15 skipped, 6 xfailed in 1139.38s`)
+- No conflict inside a function body; `lilypond.py` (2.642's slash call and 2.648's key change) and `ownership.py`
+  (2.641, 2.651, 2.649's comments) merged without one. `staged.stale_default_text` read open=0 on the merged tree at
+  its first real use -- tonight's eight flips had each updated their own words.
+- `staged.check` TOTAL is 261, not the 259 lane 2.650 measured: the two extra are both from the 2.638 landing earlier
+  the same evening, found by the manager -- `staged.health` "sign_by_its_ink: NO staged test names it at all" and
+  `staged.brakes` "sign_by_its_ink computes a reason at run time". Not from this run. For the next upkeep pass, with
+  the seven stale slow tests in `test_staged_capture.py`: the open-findings number is meant to go down.
+- TWO SHARED RUNS COST 21 + 19 minutes of test time for nine lanes, where nine separate landings would have run nine
+  tiers (about 3 hours at tonight's 20 minutes each, more under load); no failure had to be traced to a lane. Whether
+  shared runs become the standing rule is still to be put to Sean.
+- What moved is each lane's own final section above. Twenty-two switches are ON since the 12-23 night re-gather, none
+  measured on a whole movement.
+
+## Probe CV round 2: by the readers' own saved words the staff-line cut loses 5 of his marks -- 2 unboxed flats and 3 ties inside a system; CLOSED as a lane of its own (2026-12-24, back 23:58, filed 12-25 00:03; Opus, read-only; files in the scratch folder `probe-CV/r2/`; not looked at by the manager beyond the report)
+- CAUSE (the probe's): the cut is harmless wherever the mark has a detector box -- the detector reads the raw page,
+  and the mark's kind and place come from that box and from raw-ink readers. It costs only where a reader starts from
+  stroke-map pieces with no box (the page sign reader on the unboxed flats Viola 54 and Viola 212, refused
+  `one_stem_no_bowl`) or traces a mark through the eraser's output (`cv_system_arc` on `arcs_system.composite_ink`:
+  three ties lying along a line break there and file `end_unanchored` -- Flutes 46 left blue, Horn 101 turned into a
+  slur, Violin 112 written not tied). PROCESS LESSON: deciding by look overcalled it -- round 1's 8 became 2 once the
+  readers' words were read; six had an earlier cause (the detector named the mark wrongly; an owner bound the sign to
+  a duplicate box; the bar crop clipped the rest; no box at all). The reader's words come before the look.
+- BOTH WAYS, nine truth pages (lost by the cut | cut and lost by another cause | cut and right): signs 2 | 10 | 141;
+  rests 0 | 3 | 169; heads, stems, flags 0 (1 open, Cello 273) | 3 | 301; ties and slurs 3 (4 open) | 8 | 98; dots
+  0 | 0 | 0 (no augmentation dot is cut). Brahms 0 in every row. 62 arc pairs could not be placed at a start note and
+  are not counted. The 8 tie losses by another cause are ties running into the end of the system.
+- WHAT FOUR LANDED READERS ARE HANDED: 2.635 (a note at the staff's edge) the raw page; 2.614 (a half note's head
+  along its stem) raw ink but strokes named from the cut map; 2.637 (ties and slurs by ink) and 2.638 (a sign by its
+  ink) the ERASER'S OUTPUT. So the two readers Sean asked to judge by ink judge on cut ink; the cost measured so far
+  is the three ties above.
+- THE 30 CUT-AND-RIGHT PAIRS LOOKED AT: 28 are real cuts of one mark (12 heads split along a line, 6 Brahms eighth
+  rests split into blob and tail, 5 ties crossing a barline at a line, flags, stem tips); every non-arc one has a
+  detector box over the cut.
+- CLOSED: no lane. The join belongs where erased ink is consumed -- the 2.653 ink layer (raw page) and the arc trace.
+  ON THE LEDGER BY CAUSE: three ties cut where they lie along a line (the arc trace runs on erased ink); two unboxed
+  flats (the lost-sign reader in 2.653 reads the raw page -- check them in its round 2); Horn 111's rest (no box, the
+  unboxed-rest reader filed nothing: cause unknown); Bassoons 81 (a flat boxed as a double flat at 0.67); Violin 168
+  (the sign's owner chose another sharp's box); Clarinet 229 (the sharp's only box is a G clef at 0.28); Oboe 159
+  (a rest clipped by the bar crop); 8 ties running into the end of a system.
+- NOT VERIFIED (the probe's): ties matched by start-note geometry with windows of ours; whether `end_unanchored` is
+  first caused by the cut or by the trace's own threshold (no replay); Novello not looked at this round.
