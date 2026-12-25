@@ -58,7 +58,8 @@ GLOSS = dict(L.LAYERS)
 SHORT = {"BOXES": "The boxes", "GATHER": "GATHER", "ADJUDICATE": "ADJUDICATE", "EVALUATE": "EVALUATE", "INFER": "INFER", "EXPORT": "EXPORT"}
 #: the kinds that are marks of the music (the rest are the stems, beams and lines other marks are read from)
 MUSIC_KINDS = ("note", "rest", "ink looked at for a rest", "sign (sharp, flat, natural)", "dot", "tie", "slur", L.CURVE, "hairpin", "articulation",
-               "fermata", "ornament", "arpeggio line", "tie box", "slur box")
+               "fermata", "ornament", "arpeggio line", "tie box", "slur box",
+               "dynamic")      # round 2: a dynamic's letters end with their word (written, blue, or not), so they are counted with the music
 Q_WORDS = {
     "notehead_is_not_a_notehead": "is it a notehead", "rest_is_not_a_rest": "is it a rest", "duration": "how long it is", "pitch": "its pitch",
     "accidental": "its sharp, flat or natural", "notehead_position": "its line or space", "head_stem": "its stem", "stem_direction": "stem up or down",
