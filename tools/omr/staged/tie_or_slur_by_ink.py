@@ -30,8 +30,12 @@ THE RULE, as a musician says it (each sentence with its never; the numbers stand
      space apart (`LEVEL_STEPS`) and a slur's between two places do not (`curve_agrees`). If the curve disagrees with the heads: BLUE, never decided. A slur by notes between or by the accidental is not the curve's to witness.
   5. A CURVE TODAY'S BINDER LEAVES UNBOUND (step_conflict, end_unbound and the like) IS NEVER WRITTEN PLAIN BY THIS RULE: this rule judges only the runs
      the binder WRITES; an unbound one stays as it is, drawn as the blue seen curve (2.621).
-  6. A HEAD WITH NO PLAIN INK PLACE, OR A CURVE WITH NO INK ENDS: BLUE, NEVER DECIDED FROM THE BOX (rule 8: a fallback never converts "cannot tell" into an
-     answer). ONE NAMED BRANCH (`SILENT_IS_BLUE`): set it False and today's answer is kept there, named `box`.
+  6. A HEAD WITH NO PLAIN INK PLACE, OR A CURVE WITH NO INK ENDS (THE INK IS SILENT): THE ARC KEEPS TODAY'S ANSWER AND STAYS PLAIN, AND ITS EVIDENCE SAYS
+     SO -- "this arc's kind still comes from the boxes because its ink was silent", with which silence (`no_ink_end` / `no_plain_place`, `SILENCE_OF`) --
+     and it is COUNTED (`box_counts`: the page verdict's `kind_from_box`, the written file's `arcs_tie_or_slur_kind_from_box_*`), named `box`, so the
+     loss ledger finds every one (Sean 12-16: a fix that still answers from a box is not finished). NEVER decided by this rule from the box, never
+     turned blue by silence alone (the manager's decision 12-24, told to Sean: a note whose ink cannot be read keeps today's answer). The blue version is
+     kept as ONE NAMED OPTION in the code (`SILENT_IS_BLUE`, no environment variable reaches it): True writes those arcs blue instead.
   BLUE, AS WRITTEN (`guessed_carrier`): the run stays in the file with the kind today's binder gave it, GUESSED -- its element and its notes blue, both
      kinds its candidates, the words `tie or slur: its ink does not say which`. NEVER withdrawn to the 2.621 seen curve: measured on his pages (the build's
      first page reads), a tie taken out lost the accidental it carries into the next bar, and his B4 was written Bb4 with nothing marked.
@@ -41,7 +45,8 @@ THE RULE, as a musician says it (each sentence with its never; the numbers stand
 INK OR BOX, per value (as built): the curve's ends -- ink (its traced line); which head -- ink (the head's own strokes against the line's end; today's
 binder FINDS the candidate, the ink must name it); the head's line or space -- ink (ledger lines, the stem's half-note read, the first look at the head);
 tie or slur -- the places (ink). STILL BOX: the trouble test (box overlap: says when to ask), "notes between" where today's binder had not counted them
-(boxes identify the heads between), and the accidental reader `ownership._accidental_state` (today's). The curve's level is measured against the home
+(boxes identify the heads between), the accidental reader `ownership._accidental_state` (today's), and THE KIND OF A RUN WHOSE INK IS SILENT (rule 6: today's binder's answer, kept plain,
+named `box` in its evidence and counted). The curve's level is measured against the home
 staff's five lines at each end in that staff's own half-steps (the staff's tilt between two ends a few spaces apart is not read: no local line row
 exists at ADJUDICATE).
 """
@@ -53,9 +58,9 @@ from typing import Any, Dict, Iterable, List, Optional, Sequence, Tuple
 
 ENV = "OMR_TIE_OR_SLUR_JUDGED_BY_INK"
 
-#: rule 6, ONE NAMED BRANCH: a head with no plain ink place, or a curve with no ink ends, is written BLUE (the manager's default under Sean's standing rules).
-#: False = keep today's answer there, named `box` (`SILENT_KEPT_BOX`).
-SILENT_IS_BLUE = True
+#: rule 6, ONE NAMED OPTION (no environment variable reaches it): False, the lane's behaviour -- a head with no plain ink place, or a curve with no ink
+#: ends, keeps today's answer and stays plain, its evidence naming `box` (`SILENT_KEPT_BOX`) and counted (`box_counts`). True = written BLUE instead.
+SILENT_IS_BLUE = False
 
 #: rule 1: two notes' ink about equally near the curve's end (the binder's own `arc_claim.BIND_COLUMN_MARGIN_SPACES`), in staff spaces
 COLUMN_MARGIN_SPACES = 0.5
@@ -90,6 +95,32 @@ SILENT_KEPT_BOX = "tie_or_slur_silent_kept_box"
 SILENT_REASONS = (NO_INK_END, INK_END_ANOTHER_HEAD, NO_PLAIN_PLACE, TWINS_DISAGREE, ACCIDENTAL_UNREAD)
 #: every reason a written run is set BLUE with
 BLUE_REASONS = SILENT_REASONS + (CURVE_DISAGREES, CURVE_UNREAD)
+#: rule 6: which silence each silent reason is -- the curve has no ink end, or a head (or the accidental between two heads on one place) has no plain read
+NO_INK_END_SILENCE, NO_PLAIN_PLACE_SILENCE, ACCIDENTAL_SILENCE = "no_ink_end", "no_plain_place", "accidental_unread"
+SILENCE_OF = {NO_INK_END: NO_INK_END_SILENCE, INK_END_ANOTHER_HEAD: NO_INK_END_SILENCE, NO_PLAIN_PLACE: NO_PLAIN_PLACE_SILENCE,
+              TWINS_DISAGREE: NO_PLAIN_PLACE_SILENCE, ACCIDENTAL_UNREAD: ACCIDENTAL_SILENCE}
+#: rule 6's plain words on a run whose kind still comes from the boxes (the same sentence as the rule)
+SILENT_KEPT_BOX_WORDS = {
+    NO_INK_END_SILENCE: "this arc's kind still comes from the boxes because its ink was silent: the curve's ink end reaches no head's own ink",
+    NO_PLAIN_PLACE_SILENCE: "this arc's kind still comes from the boxes because its ink was silent: a head's own ink reads no plain line or space",
+    ACCIDENTAL_SILENCE: "this arc's kind still comes from the boxes because its ink was silent: one line or space, and the accidental is unread",
+}
+#: the written file's counter names (`export._count_arcs_kind_from_box`): the total, and one per silence
+BOX_COUNTER = "arcs_tie_or_slur_kind_from_box"
+
+
+def box_counts(runs: Iterable[Dict[str, Any]]) -> Dict[str, int]:
+    """Rule 6's count: of `runs` (a page verdict's `detail["runs"]`), the WRITTEN runs whose kind still comes from the boxes because their ink was silent
+    (`ink_judged.source == "box"`) -- `{total, <silence>: n}`; empty where none (and always empty with the switch off: no run carries `ink_judged`)."""
+    out: Dict[str, int] = {}
+    for r in runs or ():
+        ij = r.get("ink_judged") or {}
+        if r.get("status") != "written" or ij.get("source") != "box":
+            continue
+        out["total"] = out.get("total", 0) + 1
+        k = ij.get("silence") or SILENCE_OF.get(ij.get("silent_why"), NO_PLAIN_PLACE_SILENCE)
+        out[k] = out.get(k, 0) + 1
+    return out
 #: the rule name and the blue words a GUESSED run carries (EXPORT writes them at its first note)
 GUESS_RULE = "tie_or_slur_by_ink"
 GUESS_WORD = "tie or slur: its ink does not say which"
@@ -263,12 +294,14 @@ def judge(today_kind: str, today_rule: Optional[str], ends_ok: Tuple[Optional[st
           place_why: Tuple[Optional[str], Optional[str]], trouble: bool, apart: Optional[float], between: Optional[int], accidental: Optional[str]
           ) -> Dict[str, Any]:
     """Rules 1-6 on ONE run today's binder WROTE (rule 5: never asked of any other). `ends_ok`: per end None where the ink names the binder's head, else
-    the reason it does not. Returns `{verdict: tie|slur|blue|keep, why, ink_kind}`; `keep` = today's kind stands and is ink's (or, `SILENT_IS_BLUE`
-    False, kept named `box`)."""
+    the reason it does not. Returns `{verdict: tie|slur|blue|keep, why, ink_kind}`; `keep` = today's kind stands and is ink's -- or, where the ink is
+    silent (rule 6), today's kind stands PLAIN and still comes from the boxes: `{verdict: keep, why: SILENT_KEPT_BOX, source: box, silence, silent_why,
+    evidence: the plain words}` (`SILENT_IS_BLUE` True, the kept option: BLUE instead)."""
     def silent(why: str) -> Dict[str, Any]:
         if SILENT_IS_BLUE:
             return dict(verdict=BLUE, why=why, silent=True)
-        return dict(verdict=KEEP, why=SILENT_KEPT_BOX, silent=True, silent_why=why, source="box")
+        sil = SILENCE_OF.get(why, NO_PLAIN_PLACE_SILENCE)
+        return dict(verdict=KEEP, why=SILENT_KEPT_BOX, silent=True, silent_why=why, source="box", silence=sil, evidence=SILENT_KEPT_BOX_WORDS[sil])
     for e in ends_ok:
         if e is not None:
             return silent(e if e in (NO_INK_END, INK_END_ANOTHER_HEAD) else NO_INK_END)

@@ -55,17 +55,22 @@ def test_switch_is_built_off_and_an_allow_list(monkeypatch):
         assert T.enabled()
 
 
-def test_the_silent_branch_is_one_named_switch():
-    """Rule 6: one named branch -- set False, today's answer is kept there, named `box`."""
-    assert T.SILENT_IS_BLUE is True
-    try:
-        T.SILENT_IS_BLUE = False
-        r = T.judge("tie", "page_binding_same_pitch_adjacent", (T.NO_INK_END, None), (None, None), (None, None), False, None, None, None)
-        assert r["verdict"] == T.KEEP and r["why"] == T.SILENT_KEPT_BOX and r["source"] == "box"
-    finally:
-        T.SILENT_IS_BLUE = True
+def test_the_silent_branch_keeps_todays_answer_named_box(monkeypatch):
+    """Rule 6: where the ink is silent the arc keeps today's answer and stays plain, its evidence saying its kind still comes from the boxes, with which
+    silence. The blue version is one named option in the code (`SILENT_IS_BLUE`), reached by no environment variable."""
+    assert T.SILENT_IS_BLUE is False
     r = T.judge("tie", "page_binding_same_pitch_adjacent", (T.NO_INK_END, None), (None, None), (None, None), False, None, None, None)
-    assert r["verdict"] == T.BLUE
+    assert r["verdict"] == T.KEEP and r["why"] == T.SILENT_KEPT_BOX and r["source"] == "box" and r["silence"] == T.NO_INK_END_SILENCE
+    assert "still comes from the boxes because its ink was silent" in r["evidence"]
+    r = T.judge("slur", "page_binding_different_pitch", (None, None), (4, None), (None, T.NO_PLAIN_PLACE), False, None, None, None)
+    assert r["verdict"] == T.KEEP and r["source"] == "box" and r["silence"] == T.NO_PLAIN_PLACE_SILENCE and r["silent_why"] == T.NO_PLAIN_PLACE
+    # GUARD: the named option turned back on writes the same silent run BLUE (the build's version) -- the keep is the option, nothing else
+    monkeypatch.setattr(T, "SILENT_IS_BLUE", True)
+    r = T.judge("tie", "page_binding_same_pitch_adjacent", (T.NO_INK_END, None), (None, None), (None, None), False, None, None, None)
+    assert r["verdict"] == T.BLUE and "source" not in r
+    # no environment variable reaches the option: the module reads exactly one, the switch
+    src = Path(T.__file__).read_text()
+    assert src.count("os.environ") == 1 and "SILENT_IS_BLUE = False" in src
 
 
 def test_fixture_present():
@@ -75,12 +80,19 @@ def test_fixture_present():
 # ───────────────────────── rule 1 + 2: the ends and the heads' places (real runs) ─────────────────────────
 
 @pytest.mark.parametrize("name", sorted(k for k, v in CASES.items() if not v.get("unbound")))
-def test_replay_is_the_record(name):
-    """The rule replayed on the captured inputs gives what the run recorded (the fixture is the record's own judgement)."""
+def test_replay_is_the_record(name, monkeypatch):
+    """The rule replayed on the captured inputs gives what the run recorded (the fixture is the record's own judgement, filed by the build with the
+    silent branch blue); with today's branch a silent run keeps today's answer, plain, named `box` with its silence."""
     c = _case(name)
     ends = _ends(c)
     for (g, why), rec in zip(ends, c["ink_judged"]["ends"]):
         assert (g or {}).get("head") == rec.get("head"), (name, g, why, rec)
+    r = _judge(c)
+    if c["judge_out"]["why"] in T.SILENT_REASONS:
+        assert r["verdict"] == T.KEEP and r["source"] == "box" and r["silence"] == T.SILENCE_OF[c["judge_out"]["why"]]
+    else:
+        assert r["verdict"] == c["judge_out"]["verdict"] and r["why"] == c["judge_out"]["why"]
+    monkeypatch.setattr(T, "SILENT_IS_BLUE", True)
     r = _judge(c)
     assert r["verdict"] == c["judge_out"]["verdict"] and r["why"] == c["judge_out"]["why"]
 
@@ -88,8 +100,8 @@ def test_replay_is_the_record(name):
 def test_bassoons_36_a_chord_fused_in_one_piece_of_ink_each_tie_to_its_own_head():
     """Litolff p1 Bassoons bar 36 (his ties Eb4~Eb4 and G4~G4 on one two-note chord; the second chord's two heads are ONE piece of ink, Litolff merges):
     each curve's end belongs to the head standing on the line or space nearest it -- the Eb4's tie, the G4's tie. The G4 tie stands plain; the Eb4's
-    first head has its place left between two readings (a far head whose ledger lines were not read: no plain place, rule 2), so its tie is written
-    GUESSED (blue) -- still a tie, never a slur."""
+    first head has its place left between two readings (a far head whose ledger lines were not read: no plain place, rule 2). The build filed it
+    GUESSED (blue) -- still a tie, never a slur; today's branch keeps it plain (`test_bassoons_36_eb4_silent_stays_a_plain_tie_named_box`)."""
     for name in ("litolff_p1_bassoons_36_Eb4", "litolff_p1_bassoons_36_G4"):
         c = _case(name)
         ends = _ends(c)
@@ -99,6 +111,51 @@ def test_bassoons_36_a_chord_fused_in_one_piece_of_ink_each_tie_to_its_own_head(
     assert _case("litolff_p1_bassoons_36_G4")["ink_judged"]["verdict"] in (T.KEEP, T.TIE)
     eb = _case("litolff_p1_bassoons_36_Eb4")["ink_judged"]
     assert eb["verdict"] == T.BLUE and eb["why"] == T.NO_PLAIN_PLACE, eb
+
+
+def test_bassoons_36_eb4_silent_stays_a_plain_tie_named_box(monkeypatch):
+    """A REAL SILENT CASE that must stay plain: Litolff p1 Bassoons bar 36, his tie Eb4~Eb4, whose first head's own ink reads no plain line or space.
+    The ink is silent, so the tie keeps today's answer and is written PLAIN -- a tie, not blue -- its evidence saying its kind still comes from the
+    boxes (no plain place), and it is counted. GUARD: with the blue option on, the same real run is blue (the build's version), never plain."""
+    c = _case("litolff_p1_bassoons_36_Eb4")
+    r = _judge(c)
+    assert r["verdict"] == T.KEEP and r["why"] == T.SILENT_KEPT_BOX, r
+    assert r["source"] == "box" and r["silence"] == T.NO_PLAIN_PLACE_SILENCE and "ink was silent" in r["evidence"]
+    run = dict(status="written", kind=c["kind"], start=c["start"], stop=c["stop"], ink_judged=dict(r, today=c["kind"]))
+    assert run["kind"] == T.TIE and not run.get("ink_judged_guessed")
+    assert T.box_counts([run]) == {"total": 1, T.NO_PLAIN_PLACE_SILENCE: 1}
+    monkeypatch.setattr(T, "SILENT_IS_BLUE", True)
+    assert _judge(c)["verdict"] == T.BLUE
+
+
+def test_the_box_count_is_filed_in_the_runs_counters():
+    """Rule 6's count reaches the written file's counters (`export._count_arcs_kind_from_box`): every written run whose kind still comes from the boxes,
+    by silence. NEVER a run not written, nor one whose ink decided (`source` not box). GUARD: the same runs with no `source: box` count nothing."""
+    from tools.omr.staged import export as X
+    from tools.omr.staged.record import Q as _Q
+    c = _case("litolff_p1_bassoons_36_Eb4")
+    kept = _judge(c)
+    end = T.judge("slur", "page_binding_different_pitch", (T.INK_END_ANOTHER_HEAD, None), (None, None), (None, None), False, None, None, None)
+    runs = [dict(status="written", kind="tie", ink_judged=kept), dict(status="written", kind="slur", ink_judged=end),
+            dict(status="abstained", kind="tie", ink_judged=kept), dict(status="written", kind="tie", ink_judged=dict(verdict=T.KEEP, why="ink_agrees"))]
+    v = {"subject": "page/1", "detail": {"runs": runs}}
+
+    class _Rec:
+        def verdicts_of(self, q):
+            return [v] if q == _Q.PAGE_ARC_BINDING else []
+
+        def verdict(self, q, sub):
+            return v
+
+    import collections
+    counters = collections.Counter()
+    X._count_arcs_kind_from_box(_Rec(), counters)
+    assert counters == {T.BOX_COUNTER: 2, T.BOX_COUNTER + "_" + T.NO_PLAIN_PLACE_SILENCE: 1, T.BOX_COUNTER + "_" + T.NO_INK_END_SILENCE: 1}, counters
+    for r_ in runs:
+        r_["ink_judged"] = {k: w for k, w in r_["ink_judged"].items() if k != "source"}
+    counters = collections.Counter()
+    X._count_arcs_kind_from_box(_Rec(), counters)
+    assert not counters
 
 
 def test_bassoons_36_without_the_heads_places_the_fused_chord_names_the_wrong_head():

@@ -819,6 +819,19 @@ def _arc_follows_guess_index(rec: "Record") -> Dict[str, List[Dict[str, Any]]]:
     return idx
 
 
+def _count_arcs_kind_from_box(rec: "Record", counters: Dict[str, int]) -> None:
+    """ROADMAP 2.637 rule 6 (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`, built OFF; nothing is filed with it off): every WRITTEN page run whose kind still comes from
+    the boxes because its ink was silent -- no ink end, or no plain place (`tie_or_slur_by_ink.box_counts`) -- is COUNTED in the run's counters,
+    `arcs_tie_or_slur_kind_from_box` and one `arcs_tie_or_slur_kind_from_box_<silence>` per silence, so the loss ledger finds every arc still read from a box.
+    The run is written plain, as today; this counts it and changes nothing in the file."""
+    from . import tie_or_slur_by_ink as _tsi
+    for v in rec.verdicts_of(Q.PAGE_ARC_BINDING):
+        if rec.verdict(Q.PAGE_ARC_BINDING, v["subject"]) is not v:
+            continue
+        for k, n in _tsi.box_counts((v.get("detail") or {}).get("runs") or ()).items():
+            counters[_tsi.BOX_COUNTER if k == "total" else "%s_%s" % (_tsi.BOX_COUNTER, k)] += n
+
+
 def arc_follows_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.593 r7 (flag `OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`, ON since 2026-12-19): a note at either end of a tie or slur whose kind was read from a guessed
     head's FIRST candidate (the pitch the file writes, in blue) -- the note is written GUESSED (blue), carrying the arc's kind and the other kind as
@@ -13084,6 +13097,7 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
      notes_dropped_by_system, dot_role_report) = build(rec)
     divisions = _divisions(parts)
     counters: Dict[str, int] = collections.Counter()
+    _count_arcs_kind_from_box(rec, counters)          # ROADMAP 2.637 rule 6: arcs whose kind still comes from the boxes, the ink silent (counted only)
     # ⚠️⚠️ ROADMAP 2.8. `build` refuses a note it cannot PLACE; this refuses a
     # note whose BAR does not add up, and a bar is only known to be a bar once
     # the meter in force at it is known — which is `_part_xml`'s own per-bar

@@ -7926,8 +7926,11 @@ def _ties_and_slurs_judged_by_ink(ev: Evidence, page: Any, out: List[Dict[str, A
       3. same line or space, neighbouring notes, same accidental: a tie; another accidental or notes between: a slur; different places: a slur;
       4. only where a head is in trouble -- its BOX overlaps another head's box by a third (a box test that only says when to ask), or its place was left
          between two readings -- is the curve asked: a tie's ends stand level, a slur's between two places do not; where it disagrees: BLUE;
-      6. no plain place, or no ink ends: BLUE (the one named branch `tie_or_slur_by_ink.SILENT_IS_BLUE`); a run already written GUESSED (blue) stays so.
-    BLUE is GUESSED: the run stays written with today's kind and carries `ink_judged_guessed` (both kinds, the words, the reason); EXPORT draws it blue.
+      6. no plain place, or no ink ends (the ink is silent): the run keeps today's answer and stays plain; its `ink_judged` says its kind still comes
+         from the boxes because its ink was silent (`source: box`, `silence: no_ink_end | no_plain_place`, the words in `evidence`), and the page verdict
+         counts them (`detail["kind_from_box"]`, `tie_or_slur_by_ink.box_counts`). The blue version is one named option in the code
+         (`tie_or_slur_by_ink.SILENT_IS_BLUE`, no environment variable); a run already written GUESSED (blue) stays so.
+    BLUE (a troubled head the curve disagrees with) is GUESSED: the run stays written with today's kind and carries `ink_judged_guessed` (both kinds, the words, the reason); EXPORT draws it blue.
     Rule 7: today's kind and the ink's are both kept in `ink_judged` on the run, whatever is written."""
     from .. import tie_or_slur_by_ink as TSI
     from .. import page_arc_bind as PB
@@ -8391,6 +8394,10 @@ def adjudicate_page_arc_binding(ev: Evidence) -> Ruling:
         det["found_heads_withheld"] = {"why": "a_found_head_a_second_from_its_stem_mate_arcs_left_as_read", "count": len(withheld),
                                        "by_reason": dict(Counter(str(v.get("why")) for v in withheld.values())),     # round 4
                                        "heads": {k: dict(v) for k, v in sorted(withheld.items())}}
+    if _TSI.enabled():
+        kfb = _TSI.box_counts(out)          # ROADMAP 2.637 rule 6: the written runs whose kind still comes from the boxes because their ink was silent
+        if kfb:
+            det["kind_from_box"] = kfb
     if n_w:
         return Ruling(value=value, reason="bound", used=tuple(dict.fromkeys(used)), detail=det)
     return Ruling(value=value, reason="none_bound", used=tuple(dict.fromkeys(used)), detail=det)
