@@ -7569,7 +7569,13 @@ def _place_markings(rec: Record, runs: Dict[str, StaffRun]) -> None:
     `_marking_direction_xml` as one `<direction>` holding a `<words>` and a
     `<dynamics>` in print order. A cell with no `Q.MARKING`, or a marking the
     rule left unpaired, writes exactly what it wrote before.
+
+    ROADMAP 2.645 (flag `OMR_WORD_DYNAMIC_WRITTEN_IN_ITS_OWN_BAR`, built OFF): a dynamic at the end of a word whose own letter is printed, and written, in another bar is
+    taken off the word's marking (`_word_dynamics_in_their_own_bar`): the word stays where it begins, the dynamic stands in its own bar, never written twice.
     """
+    own_bar_on = word_dynamic_in_its_own_bar_on()
+    WORD_DYNAMIC_OWN_BAR_COUNTS.clear()
+    del WORD_DYNAMIC_OWN_BAR_LOG[:]
     for key, run in runs.items():
         for cell_index in range(run.n_measures):
             sub = f"cell/{run.page}/{run.system}/{run.staff}/{cell_index}"
@@ -7606,6 +7612,14 @@ def _place_markings(rec: Record, runs: Dict[str, StaffRun]) -> None:
                         dyns.remove(t)
                         DYNAMIC_RELOCATION_COUNTS["marking_copy_of_a_dynamic_written_at_its_note_dropped"] = \
                             DYNAMIC_RELOCATION_COUNTS.get("marking_copy_of_a_dynamic_written_at_its_note_dropped", 0) + 1
+                if own_bar_on:
+                    # ROADMAP 2.645: the dynamic its own letter writes in another bar is not written again at the word's start; the word stays here
+                    for di, t, bar in sorted(_word_dynamics_in_their_own_bar(rec, run, cell_index, m), reverse=True):
+                        if di < len(dyns) and dyns[di] == t:
+                            del dyns[di]
+                            WORD_DYNAMIC_OWN_BAR_COUNTS["taken_off_the_word_written_in_its_own_bar"] = \
+                                WORD_DYNAMIC_OWN_BAR_COUNTS.get("taken_off_the_word_written_in_its_own_bar", 0) + 1
+                            WORD_DYNAMIC_OWN_BAR_LOG.append({"word_cell": sub, "word": m.get("word"), "text": m.get("text"), "dynamic": t, "written_in_cell": bar})
                 if not dyns and m.get("dynamics"):
                     entries.append((x, "words", str(m.get("word"))))
                     continue
@@ -7637,6 +7651,115 @@ def _dynamics_written_at_their_notes(rec: Record, run: StaffRun, cell_index: int
         at = run.cells.get(int(dest))
         if at is not None and any(k == "dynamics" and tt == t for _x, k, tt in at.directions):
             out.append(str(t))
+    return out
+
+
+#: ROADMAP 2.645 (built OFF; allow-list: 1, true, yes or on enables). A dynamic printed at the end of a word is written in the bar where its own letter is printed; the word
+#: stays where it begins. Sean 2026-10-09 (2.550): *"If it is on a note, it starts on the note. If it's between notes, it impacts the next one coming up."* OURS: this agrees with
+#: that ruling -- the dynamic stands at the note its letter announces, never at the left edge of the word that happens to carry it.
+WORD_DYNAMIC_IN_ITS_OWN_BAR_ENV = "OMR_WORD_DYNAMIC_WRITTEN_IN_ITS_OWN_BAR"
+#: ROADMAP 2.645: what the last export did, by outcome (the lane's measure reads it), and every dynamic taken off a word's marking with the bar it is written in instead
+#: (nothing is dropped silently: each entry names the bar that holds it).
+WORD_DYNAMIC_OWN_BAR_COUNTS: Dict[str, int] = {}
+WORD_DYNAMIC_OWN_BAR_LOG: List[Dict[str, Any]] = []
+
+
+def word_dynamic_in_its_own_bar_on() -> bool:
+    return os.environ.get(WORD_DYNAMIC_IN_ITS_OWN_BAR_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _observation_by_id(rec: Any, oid: str) -> Optional[Dict[str, Any]]:
+    idx = rec.__dict__.get("_obs_by_id")
+    if idx is None:
+        idx = rec.__dict__["_obs_by_id"] = {o["id"]: o for o in rec.observations}
+    return idx.get(oid)
+
+
+def _word_dynamics_in_their_own_bar(rec: Any, run: StaffRun, cell_index: int, marking: Dict[str, Any]) -> List[Tuple[int, str, int]]:
+    """ROADMAP 2.645 (flag `OMR_WORD_DYNAMIC_WRITTEN_IN_ITS_OWN_BAR`), STAGED EXPORT: `[(index in the marking's dynamics, dynamic, the bar it is written in)]` for each dynamic of a
+    word the text reader read whole (`sempre piu p`) whose own letter is printed in another bar of this staff and written there.
+
+    The rule, as a musician says it: a dynamic printed at the end of a word stands in the bar where its own letter is printed; the word stays where it begins.
+    NEVER moved when its letter is not found in exactly one bar, when that bar is the word's own (`Pp dolce`), when the letter's mark was not spelled and written (a guess or a
+    red mark is not a second copy of anything), or from the middle of a word. NEVER the same dynamic written twice. Where the letter's mark was read with a neighbouring letter
+    (`mp` for the `u` of `piu` boxed as an `m` and the `p`) the word's dynamic is still taken off: its `p` is written, as part of that mark, in that bar -- and the
+    wrong spelling there is the letter reader's (ROADMAP 2.644), not this rule's.
+
+    Which letters are the dynamic's own: the staff's detector letters whose box stands inside the word's box (x and height), taken from the word's last end (or its first, when the
+    dynamic is the word's first token), as many as the dynamic has letters and spelling it. WHERE THE VALUES COME FROM: the letters and the bar they were cut in are the
+    detector's BOXES and the crop's cell (box), not the letters' own ink against the barline's ink -- unfinished; the bar the dynamic is WRITTEN in is where `dynamic_anchor` put
+    it (`_relocate_dynamics_to_their_notes`), the note's bar."""
+    if marking.get("reason") != "read_together":
+        return []
+    text = str(marking.get("text") or "")
+    tokens = text.split()
+    dyns = list(marking.get("dynamics") or ())
+    if len(tokens) < 2 or not dyns:
+        return []
+    counts = WORD_DYNAMIC_OWN_BAR_COUNTS
+
+    def bump(k: str) -> None:
+        counts[k] = counts.get(k, 0) + 1
+
+    def norm(t: str) -> str:
+        return re.sub(r"[^a-z]", "", t.lower())
+
+    marks = rec.value(Q.DYNAMIC_ANCHOR, f"staff/{run.page}/{run.system}/{run.staff}")
+    row = _observation_by_id(rec, marking.get("word_row"))
+    box = ((row or {}).get("detail") or {}).get("bbox_page_px")
+    if not isinstance(marks, list) or not box or len(box) != 4:
+        return []
+    out: List[Tuple[int, str, int]] = []
+    # letters standing inside the word's box, left to right, each with the mark that holds it
+    letters: List[Tuple[float, str, int]] = []
+    for mi, mk in enumerate(marks):
+        for lid in mk.get("letters") or ():
+            lr = _observation_by_id(rec, lid)
+            d = (lr or {}).get("detail") or {}
+            b = d.get("bbox_page_px")
+            if not b or len(b) != 4 or not d.get("letter"):
+                continue
+            cx = (float(b[0]) + float(b[2])) / 2.0
+            if box[0] <= cx <= box[2] and float(b[1]) < float(box[3]) and float(b[3]) > float(box[1]):
+                letters.append((cx, str(d["letter"]).lower(), mi))
+    letters.sort()
+    for di, dyn in enumerate(dyns):
+        want = norm(dyn)
+        if not want:
+            continue
+        if norm(tokens[-1]) == want and di == len(dyns) - 1:
+            own = letters[-len(want):] if len(letters) >= len(want) else []
+        elif norm(tokens[0]) == want and di == 0:
+            own = letters[:len(want)]
+        else:
+            bump("dynamic_in_the_middle_of_the_word_left")
+            continue
+        if "".join(l for _x, l, _m in own) != want:
+            bump("letters_of_the_dynamic_not_found_left")
+            continue
+        holders = {m for _x, _l, m in own}
+        if len(holders) != 1:
+            bump("letters_in_more_than_one_mark_left")
+            continue
+        mk = marks[next(iter(holders))]
+        mtext = mk.get("text")
+        if not (mk.get("spelled") and mtext):
+            bump("letters_mark_not_spelled_left")
+            continue
+        homes = set()
+        for c in {int(mk["detected_in_cell"]), *([int(mk["anchor_cell"])] if mk.get("anchor_cell") is not None else []),
+                  *(int(s["cell"]) for s in mk.get("sources") or ())}:
+            cell = run.cells.get(c)
+            if cell is not None and any((k == "dynamics" and t == mtext)
+                                        or (k == "marking" and mtext in (json.loads(t).get("dynamics") or ())) for _x, k, t in cell.directions):
+                homes.add(c)       # written plain, or already one marking with its word (an earlier bar's marking is built before this bar's)
+        if int(mk["detected_in_cell"]) == cell_index or cell_index in homes:
+            bump("letter_in_the_words_own_bar_left")
+            continue
+        if len(homes) != 1:
+            bump("letters_bar_not_exactly_one_left")
+            continue
+        out.append((di, dyn, next(iter(homes))))
     return out
 
 
