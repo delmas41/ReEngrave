@@ -1,7 +1,7 @@
 """ROADMAP 2.637 -- TIES AND SLURS JUDGED BY INK. PATH: STAGED, ADJUDICATE only (the page arc pass, `ownership.adjudicate_page_arc_binding`, its
 last step `ownership._ties_and_slurs_judged_by_ink`). PURE helpers here (no pipeline import); the record is read by the caller.
 
-Switch `OMR_TIE_OR_SLUR_JUDGED_BY_INK`, built OFF (allow-list: only 1/true/yes/on turns it on). Unset, the record and the written file are what they were.
+Switch `OMR_TIE_OR_SLUR_JUDGED_BY_INK`, LANDED ON 2026-12-24 (deny-list: only 0/false/no/off turns it off; unset and empty are ON). With it off, the record and the written file are what they were.
 
 Sean 2026-12-24: *"We need to get ties and slurs judged by ink!"*
 
@@ -141,8 +141,8 @@ SLUR_NOT_THE_CURVES = ("page_binding_pitch_changed_by_accidental", "page_binding
 
 
 def enabled() -> bool:
-    """`OMR_TIE_OR_SLUR_JUDGED_BY_INK` (ROADMAP 2.637), built OFF: only 1/true/yes/on turns it on (allow-list)."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_TIE_OR_SLUR_JUDGED_BY_INK` (ROADMAP 2.637), LANDED ON 2026-12-24: on unless 0/false/no/off (deny-list; unset and empty are ON)."""
+    return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def asked(entry: Dict[str, Any]) -> bool:

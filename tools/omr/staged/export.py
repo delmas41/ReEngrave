@@ -784,7 +784,7 @@ def _arc_follows_guess_index(rec: "Record") -> Dict[str, List[Dict[str, Any]]]:
                         "run": str(r_.get("row")), "ends": list(og.get("sides") or ()),
                         "candidates": [{"value": k, "support": 1.0} for k in og.get("candidates") or ()],
                         "chosen": {"value": r_.get("kind")}})
-    # ROADMAP 2.637 (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`, built OFF; the key is filed only with it on): a WRITTEN run whose ink could not say tie or slur
+    # ROADMAP 2.637 (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`, LANDED ON 2026-12-24; the key is filed only with it on): a WRITTEN run whose ink could not say tie or slur
     # (`tie_or_slur_by_ink`: no ink end, no plain place, a troubled head the curve disagrees with) is GUESSED -- written, its element and notes blue,
     # carrying both kinds as candidates, with its own words. Written, not withdrawn: a tie still carries its note's accidental into the next bar
     _INK_GUESS_IDS.clear()
@@ -820,7 +820,7 @@ def _arc_follows_guess_index(rec: "Record") -> Dict[str, List[Dict[str, Any]]]:
 
 
 def _count_arcs_kind_from_box(rec: "Record", counters: Dict[str, int]) -> None:
-    """ROADMAP 2.637 rule 6 (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`, built OFF; nothing is filed with it off): every WRITTEN page run whose kind still comes from
+    """ROADMAP 2.637 rule 6 (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`, LANDED ON 2026-12-24; nothing is filed with it off): every WRITTEN page run whose kind still comes from
     the boxes because its ink was silent -- no ink end, or no plain place (`tie_or_slur_by_ink.box_counts`) -- is COUNTED in the run's counters,
     `arcs_tie_or_slur_kind_from_box` and one `arcs_tie_or_slur_kind_from_box_<silence>` per silence, so the loss ledger finds every arc still read from a box.
     The run is written plain, as today; this counts it and changes nothing in the file."""

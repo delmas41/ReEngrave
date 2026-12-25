@@ -1,4 +1,4 @@
-"""ROADMAP 2.637 -- ties and slurs judged by ink (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`, built OFF). STAGED, ADJUDICATE (the page arc pass's last step).
+"""ROADMAP 2.637 -- ties and slurs judged by ink (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`, LANDED ON 2026-12-24). STAGED, ADJUDICATE (the page arc pass's last step).
 
 THE CONTROLS ARE REAL JUDGED MARKS: every case below is a run of Sean's truth pages as the ON arm judged it (the full-size Litolff records f013 / f0259 /
 f078 and Brahms br014, re-adjudicated on the lane's tree), with the inputs the rule read captured from that run (`fixtures/tie_or_slur_by_ink_2637.json.gz`:
@@ -44,15 +44,15 @@ def _judge(c, **over):
 
 # ───────────────────────── the switch ─────────────────────────
 
-def test_switch_is_built_off_and_an_allow_list(monkeypatch):
+def test_switch_is_on_and_a_deny_list(monkeypatch):
     monkeypatch.delenv(T.ENV, raising=False)
-    assert not T.enabled()
-    for v in ("0", "", "off", "no", "false", "2"):
-        monkeypatch.setenv(T.ENV, v)
-        assert not T.enabled()
-    for v in ("1", "true", "yes", "on"):
+    assert T.enabled()
+    for v in ("", "1", "true", "yes", "on", "TRUE", " On "):
         monkeypatch.setenv(T.ENV, v)
         assert T.enabled()
+    for v in ("0", "false", "no", "off", "OFF", " 0 "):
+        monkeypatch.setenv(T.ENV, v)
+        assert not T.enabled()
 
 
 def test_the_silent_branch_keeps_todays_answer_named_box(monkeypatch):

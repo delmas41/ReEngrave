@@ -7918,7 +7918,7 @@ def _plain_ink_place(ev: Evidence, key: str) -> Tuple[Optional[int], bool]:
 
 
 def _ties_and_slurs_judged_by_ink(ev: Evidence, page: Any, out: List[Dict[str, Any]], items: Sequence[Tuple[Any, Dict[str, Any]]]) -> None:
-    """ROADMAP 2.637 (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`, built OFF; THE RULE AND ITS NEVERS ARE `tie_or_slur_by_ink`'s docstring). The page pass's LAST step:
+    """ROADMAP 2.637 (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`, LANDED ON 2026-12-24; THE RULE AND ITS NEVERS ARE `tie_or_slur_by_ink`'s docstring). The page pass's LAST step:
     every run the binder WROTE (rule 5: no other run is asked) is judged by its ink --
       1. each end of the curve belongs to the note whose head's own ink the curve's ink end reaches (`tie_or_slur_by_ink.end_by_ink`, the head's ink from
          2.608's `notes_of_page`, the curve's own strokes left out); where the ink does not name the binder's head, the curve has no ink ends;

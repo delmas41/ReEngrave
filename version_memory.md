@@ -9,6 +9,11 @@ blocks, and every commit from 2026-10-07 on gets its own entry again. The
 ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
+
+## 2026-12-24 -- 2.637 landed: ties and slurs judged by ink (switch `OMR_TIE_OR_SLUR_JUDGED_BY_INK` ON by default; merge MERGE_SHA)
+
+STAGED ADJUDICATE (`ownership.adjudicate_page_arc_binding` -> `_ties_and_slurs_judged_by_ink`, rule in `tie_or_slur_by_ink.py`). Where the ink is silent an arc keeps today's answer, written plain and counted (`arcs_tie_or_slur_kind_from_box`); where a head is in trouble and the curve disagrees the arc is written blue. On Sean's pages: 4 items wrong -> right on Litolff p9 (Trumpet 297, 298 slur -> tie); 10 Litolff arcs blue (8 right today, 1 wrong, 1 his page cannot say); Brahms nothing; right -> wrong 0. Off with `OMR_TIE_OR_SLUR_JUDGED_BY_INK=0`.
+
 ## 2026-12-24 -- ROADMAP 2.636 LANDED (lane-2.636, cea4d82ce; branch land-2.636): a whole rest alone in its bar is written as read when the other notes in that strip are the neighbouring staff's by their own ink, default ON
 
 STAGED EXPORT (`_place_found_whole_rests`). A whole rest found alone in its bar is written as read when every other note in that strip is the neighbouring staff's by its own ink; 15 of the 18 blue found rests on the truth pages turn plain, nothing else moves. Switch `OMR_WHOLE_REST_ALONE_IN_ITS_BAR_IS_PLAIN`, default ON, a deny-list (0/false/no/off turns it off); `export.whole_rest_alone_in_its_bar_is_plain_enabled`. Landed 2026-12-24.
