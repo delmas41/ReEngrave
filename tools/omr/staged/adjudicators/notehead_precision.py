@@ -2806,13 +2806,6 @@ def _head_cut_piece_refusal(ev: Evidence, this_row, spacing: float,
                   used=(this_row.id, keeper_row.id, cr.id), detail=detail)
 
 
-def _is_refused_as_a_cut_piece(ev: Evidence, row, spacing: float) -> bool:
-    """Would `_head_cut_piece_refusal` refuse the box `row` -- asked of a RIVAL
-    box, by rows alone (see `_head_cut_standing`)."""
-    standing = _head_cut_standing(ev, row.subject, row, spacing)
-    return standing is not None and standing[4] != row.subject
-
-
 def _other_keeps_the_mark(this_val, this_row, other_val, other_row,
                           spacing: float) -> bool:
     """Of two same-class boxes on one mark, does OTHER keep it? ROADMAP 2.73:
