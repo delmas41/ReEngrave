@@ -13,6 +13,9 @@ measurement; this file is the WHEN and WHAT of each commit.
 ## 2026-12-24 -- 2.637 landed: ties and slurs judged by ink (switch `OMR_TIE_OR_SLUR_JUDGED_BY_INK` ON by default; merge MERGE_SHA)
 
 STAGED ADJUDICATE (`ownership.adjudicate_page_arc_binding` -> `_ties_and_slurs_judged_by_ink`, rule in `tie_or_slur_by_ink.py`). Where the ink is silent an arc keeps today's answer, written plain and counted (`arcs_tie_or_slur_kind_from_box`); where a head is in trouble and the curve disagrees the arc is written blue. On Sean's pages: 4 items wrong -> right on Litolff p9 (Trumpet 297, 298 slur -> tie); 10 Litolff arcs blue (8 right today, 1 wrong, 1 his page cannot say); Brahms nothing; right -> wrong 0. Off with `OMR_TIE_OR_SLUR_JUDGED_BY_INK=0`.
+## 2026-12-24 -- ROADMAP 2.640 LANDED (lane-2.640, fdb531afa; merge 85c8ba3d2; branch land-2.640): a mark seen and not written gets a red word at its spot, default ON
+
+`OMR_SEEN_AND_NOT_WRITTEN_GETS_A_RED_WORD` is ON (deny-list: unset or empty = ON; 0, false, no or off is the old file; `seen_not_written.enabled`). STAGED EXPORT (`export._file_seen_not_written`, `lilypond._attach_seen_mark_words`, rules in `seen_not_written.py`, `reach.py`). In a musician's words: a fermata, accent, hairpin, rest or trill we saw and could not attach to a written note now gets a red word at its spot, e.g. "accent unread"; nothing is invented. On Sean's 9 truth pages: 33 words, 27 on their own loss, 4 on right bars; right -> wrong 0; switch 0 = main byte for byte. Landing changed only the flip, the flags rows and the lane's switch test (now a truth table: unset, empty and 1 are ON; 0, false, no, off are OFF).
 
 ## 2026-12-24 -- ROADMAP 2.636 LANDED (lane-2.636, cea4d82ce; branch land-2.636): a whole rest alone in its bar is written as read when the other notes in that strip are the neighbouring staff's by their own ink, default ON
 

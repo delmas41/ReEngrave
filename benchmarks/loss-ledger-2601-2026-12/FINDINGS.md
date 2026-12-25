@@ -4649,3 +4649,28 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: the word and bar-rest seeds come from Probe CD's ledger of the written file; rule (d) not run; the look
   codes are the probe's own; one Litolff bar rest missed by the block test (p1 system 0 staff 0 bar 8). ROUND 3
   dispatched: Novello with a written file, stems from the record, the two ledger-ladder cases.
+
+## 2.643 CLOSED in its first half hour, nothing built: the pipeline already claims the barline's ink between the staves (2026-12-24 20:01 by the machine clock; lane agent, Opus, read-only in the end; GATHER, STAGED; the manager looked at the Brahms sheet of 64 of Probe CH's claims coloured by the pipeline's own verdict -- the ink between the staves is green, already the barline's, on nearly every tile; Litolff and Novello sheets looked at by the lane / not opened; files `l2643/` in the manager's scratchpad: `sheet_*_conn_vs_pipeline.png`, `ro/ink_*/ink_number.txt`, `ro/cmp_all*.log`, `scripts/`)
+- CAUSE: Probe CH counted unclaimed ink on A MAP IT BUILT ITSELF, in which a barline's claim is only its rectangle, one staff
+  tall. The pipeline's claim register gives a barline area the whole cell stroke whose centre stands in it, and the ink
+  between the staves is joined to the in-staff line -- the same stroke, already the barline's. "84% ; 70% of unclaimed
+  ink" was true of the probe's map, not of the pipeline.
+- PROCESS LESSON: a probe that counts claimed or unclaimed ink counts it with the pipeline's own readout
+  (`python3 -m tools.omr.staged.claim_readout ink`), never with a map of its own. All three proof-of-reach lines for 2.643
+  were measured on the probe's map, so the gate passed a lane that had nothing to build; the lane's own first step (read
+  the pipeline's readout) caught it before any code. Now a clause of the gate (CLAUDE.md section 6) and a DECISIONS line.
+- THE PROOF (the pipeline's own stroke-owner settle re-run on the saved gathers, every pixel of the probe's claims checked
+  against it): already "one owner: barline" -- Litolff p1 99.4%, p2 99.7%, p3 about 99%, p5 99.5%, p7 99.8%, p8 99.6%,
+  p9 99.5%; Brahms p1 97.9%, p4 99.7%; Novello p4 99.9%, p5 98.9%. Rule (e) of Probe CH round 2 (the barline's ink inside
+  its staff) the same: at most 663 px a page unowned on Litolff, 812 on Brahms p1, 0 on Novello. Either claim, built, could
+  move about 0.01-0.03% of a page's dark ink.
+- WHAT THE PIPELINE'S OWN READOUT SAYS (for the ledger; "all ink accounted for one time"): NO OWNER -- Litolff 3.0% / 2.4% /
+  2.5% of dark ink on the three records, Brahms 8.2%, Novello 1.7%; CLAIMED TWICE -- Brahms 5.3%, Litolff f013 3.6%.
+  Brahms's largest no-owner class is what the readout GUESSES is staff-line residue (6.1% of all ink: the staff-line mask
+  on Breitkopf, not barlines); Litolff: a claim refused for its shape 0.5-0.6%, text-like about 0.5%, staff-line residue
+  0.5-0.8%. These classes are the tool's own shape guess, not checked by a look.
+- WHAT FOLLOWS: Probe CH's counts of leftover ink (rounds 1 and 2) stand on the same private map and are re-based on the
+  pipeline's readout in its round 3 before anything else is proposed from them. Its other gap rules (ledger lines, word
+  letters, inferred bar rests) are NOT measured this way yet.
+- NOT VERIFIED: the Litolff and Novello cell maps were rebuilt by the lane from today's tree (they matched the record
+  stroke for stroke, but are not the record's own); the manager opened one sheet of three.
