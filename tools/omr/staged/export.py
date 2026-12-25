@@ -2843,8 +2843,7 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
             else:
                 _drop("ink_is_a_whole_rest", s)
                 continue
-        if not is_rest and (whole_rest_from_ink_enabled()
-                            or os.environ.get("OMR_WHOLE_REST_STEM_RULE", "").strip().lower() in ("1", "true", "yes", "on")):
+        if not is_rest and whole_rest_from_ink_enabled():
             _sv = rec.verdict(Q.NOTEHEAD_IS_A_WHOLE_REST, sub) or {}
             if _sv.get("outcome") == "decided" and _sv.get("reason") in ("straddles_a_stem", "ink_not_head_shaped"):
                 # ROADMAP 2.270: ink across a stem on both sides is a slash (tremolo); ink narrower than a head is a piece of a sign
