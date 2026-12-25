@@ -5433,3 +5433,24 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   Litolff and 86 Brahms written arcs were not paired to a verdict (counted unsaid); the check's "before" is by
   subtraction; on Brahms the 2.635 own-ink first-ledger reading was silent on every head in both arms -- NOT looked
   into, on the ledger as a question; the fast tier ran before the last merge of main.
+
+## 2.648 final: the PDF writes a key only as it was read -- QUEUED for the second combined landing run (2026-12-24 22:54; Sonnet; lane head de966d4ab; STAGED EXPORT, `staged/lilypond.py` only; the manager compared the saved files himself -- unset `.ly` byte-identical to main on f013, f0259, f078, br014 and Novello; ON identical to unset on the four truth records; Novello ON differs by seven lines at three staves -- and rendered the Novello ON PDF's first page: Horn 1 stands with no key signature and a red "key?" over its first bar)
+- CAUSE (the lane's): the LilyPond writer was wrong two ways. (a) A key nobody read: `bar.key or {}` printed
+  `\key c \major`, plain and unmarked -- "cannot tell" turned into C major (rule 8). (b) A key change printed inside a
+  line (2.380) never reached the PDF: `_collect_bars` set one key per run and never read `run.key_from_bar`.
+  PROCESS LESSON: a hand-built control did not catch what the real page did -- the first Novello read showed five blue
+  keys INFER had filled in (2.628 r2) disappearing under the switch; fixed, with a control that fails without the fix.
+- WHAT CHANGES, ON against unset: Novello -- Horn 1 loses its plain C major and gets a red "key?" at its three line
+  starts; Horn 2 and Trumpet at bar 8 lose the old signature and get a red "key?". The four truth records: nothing. On
+  the saved Brahms p10 record (stands in for bar 189, which no saved record reaches): D major written at 7 staves after
+  the change and 2 staves marked red on the five bars after it -- the same as the MusicXML. A guessed change is written
+  blue. Switch `OMR_LILYPOND_KEY_ONLY_AS_READ`, built OFF.
+- FAST TIER (switch ON): 14,999 passed / 2 failed (the flag-table row's form; an older "no marks" control that built its
+  page with no key -- now built with a read key); fixed, the four affected files re-run ON: 51 passed; whole tier not
+  re-run. The ON files compile in LilyPond.
+- A SEPARATE FINDING, NOT BUILT: the MusicXML writer writes no key and NO MARK where a staff's key was never read
+  (`_key_dict(None)` gives no key block; the unread-key mark fires only from changes) -- the same silence, in the other
+  file. On the ledger under its own cause; a small build in `export.py` if Sean wants the mark there too.
+- NOT VERIFIED: f078 was not re-exported on the final head (ON equalled unset before the blue-key fix, which only adds
+  under ON); Novello compiled with 4 LilyPond "programming error" lines, the unset arm not checked for the same; Brahms
+  bar 189 itself.
