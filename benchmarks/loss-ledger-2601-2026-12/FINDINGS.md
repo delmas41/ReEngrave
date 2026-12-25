@@ -4873,3 +4873,153 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CK/` -- `table.py`, `extract.py`, `rule2.py`,
   `rows_rule.json`; sheets in `crops/`: `blue_flats.png`, `bra_stacked.png`, `bra_stacked2.png`,
   `bowl_sized_and_A.png`, `nov_bowl_sized.png`, `plain_wrong_and_controls.png`, `filled_naturals_vs_flats.png`.
+
+## Probe CP: the frozen reader's helpers and numbers inside the product path -- NOT A LANE; one real fault found in the LilyPond writer (2026-12-24, dispatched 20:27, back 20:41 by the machine clock; Opus, read-only; the code read's suggestion 9; main 8408eb573; the probe's counts and replays, NOT re-run by the manager, nothing opened by him)
+- CAUSE (the probe's): the code read counted what STAGED imports from LEGACY. An import is not a decision. Most of
+  these numbers sit where no real case falls near them, or a newer STAGED reader answers first. None is a pixel number
+  fitted at pocket size: each is in staff spaces, notehead widths or head heights (one 30 px fallback in chord grouping
+  fires only in a bar with no noteheads).
+- PROCESS LESSON (the probe's): before calling a constant "still deciding", count the cases near its boundary on the
+  truth pages, or switch it off in a replay and see whether the file is byte-identical.
+- ONE BY ONE: the articulation reach (0.75 of a notehead width, a box gate): about 40 boxed marks on the four truth
+  records; it cuts 1 and hides a nearer head in 2; lane 2.641 leaves it unchanged. `_stem_direction`: answers every
+  stem direction read from the stem's own length; where the stem ends at its heads a tie falls to "down" -- a rule-8
+  fault already known (2.386 r3: 15 heads; its guard is built and OFF). Chord grouping by box centres within 0.6 of a
+  head width: the cut sits in an empty valley (16 of 5,678 heads near it on Litolff, 8 of 2,546 Brahms, 10 of 876
+  Novello). The clipped-notehead limit: 147 refusals on full-size Litolff, 147 right (143 overlap a head written from
+  another box; the probe looked at the other 4). The low-confidence far-head rule and three ledger tolerances: 0 fires.
+  Legacy slur pairing: replayed switched off -- 0 slurs from it on f013, f0259, f078 and Novello, the file
+  byte-identical on f078 and Novello (Brahms not checked). The legacy arc-owner constants settle 309 of 378 Novello arc
+  owners as "keep the home staff" and move none. The `_mxl_*` writers and parsers are formatting.
+- THE WRITER'S DEFAULTS (rule 8): `clef or "treble"` reached 0 times (nine truth pages, Novello, eight whole-movement
+  files). `duration_type or "quarter"` 0 visible (about 10,400 rests agree with their length). **`key or {}` REACHED 3
+  TIMES ON NOVELLO, WRITTEN PLAIN**: Horn 1 at its first bar, Horn 2 and Trumpet at bar 8 -- the key reader abstained,
+  nothing filled it, and `nov.ly` writes C major with no colour and no mark (36 bars, 42 notes; C happens to be right,
+  those staves print no key). The MusicXML writes no key and no mark there either, so the old key carries on silently.
+  2.619 counted 0 because it did not count Novello. On the truth pages and the whole-movement files: 0.
+- A SECOND GAP, FROM THE CODE ONLY: `staged/lilypond.py` never reads `key_from_bar`, so the PDF ignores every key
+  change printed inside a line, read or unread (2.380). On the Brahms movement the MusicXML reads a change at bar 189
+  on 7 staves and marks 2 more red "key?"; the LilyPond PDF would keep three flats there, unmarked. No whole-movement
+  .ly is on disk to confirm it.
+- THE ONE BUILDABLE ITEM (the probe's): a small EXPORT fix in `staged/lilypond.py` -- a staff with no key read is
+  written as MusicXML writes it (no key, a red "key?"), and `key_from_bar` is applied with its marks. Values on his
+  truth pages that pass through it today: 0. Proof nothing right moves: every LilyPond bar whose run has a key read is
+  byte-identical. NEVER C major for a key nobody read.
+- NOT VERIFIED (the probe's): where about 135 of 1,204 Brahms slurs not from the page binding come from; arc-owner and
+  stem-direction counts on the truth pages; the mid-line key behaviour (read in code only).
+- FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CP/` -- `keys2.py`, `midkey.py`, `rests.py`,
+  `artic_gate.py`, `chord_gate.py`, `slur_arm.py` (outputs in `slur/`), `clipped_orphans.png`.
+
+## Probe CR: which of our rules the tree could check, and where each written value comes from today (2026-12-24, 20:29-20:43 by the machine clock; Opus with one reading sub-agent, read-only; the code read's sections A.5 and C; STAGED; counted on the 12-22 gathers and main's unset written files `l2637c/reads/*.unset.*`; the probe's numbers, NOT re-run by the manager; it looked at no page image; the full-size Litolff truth is carried and not approved)
+- CAUSE (the probe's): the record cannot say where a written value came from. A verdict's `used` list names the mark's
+  box and earlier verdicts, never the ink measurements the reader took (1789 of 2135 decided lengths on f078 and 2868
+  of 3031 on Brahms list only a verdict and the box). Where the source can be told at all it is from loose words each
+  reader invented (`head_place_from_ink`, `ink:` inside a reason, `page_binding`, `flag_read_from_its_ink`); for about
+  half the kinds of value there is no word at all.
+- PROCESS LESSON (the probe's): every box answer found in the last ten days was found by a person (his "Why do the 76
+  still use the box center?!", Probe BA, the tie binder, the 2.639 audit). A rule the tree is to enforce needs a closed
+  source word on every row a written value is read from; a check can count words, it cannot read intent.
+- A HEAD'S LINE OR SPACE, COUNTED (written notes on his pages; wrong = letter or octave; Litolff / Brahms): inside the
+  staff by its own ink 2874 written, 19 wrong (16 plain) / 1054, 4 (3). Inside the staff, ink refused, the BOX CENTRE
+  answers 151 (139 blue), 13 wrong (0 plain) / 10 (all blue), 1. Beyond the staff, ledger line found on the head's ink
+  773, 19 wrong (15 plain) / 238, 0. Beyond the staff, ledger line found at a BOX EDGE 169, 10 wrong (8 plain) / 61, 1
+  (1 plain). A box answer is wrong three to twelve times as often; inside the staff it is nearly always blue and so
+  says so; beyond the staff it is written PLAIN (144 Litolff, 60 Brahms notes) and nothing in the file says so.
+  (Probe CL counted the same ground tonight by another split and reads it the same way.)
+- THE OTHER VALUES, FROM THE CODE (not scored right / wrong): head kind -- the detector's class decides hollow and
+  whole; only a black-classed head is asked about its ink; no word. Beam count -- ink. Flag -- box asked first, ink
+  last (f078 67 by box, 106 by ink; Brahms 400, 573). Stem join -- box contact first (Probe AQ closed it). Dot's place
+  -- the box centre, though the flow map tags the reader `box+ink`. Dot's note -- box edges, no word. A sign's height
+  -- the top and bottom of an ink-grown box times a fixed fraction (1199 + 116 signs on Litolff, 651 + 140 Brahms). A
+  sign's note -- box edge, no word. Rest place -- box top and bottom. Arc kind (decided arcs, 12-23 records): by page
+  binding 314 / 658, by heads under the box's span 21 / 55, BY THE DETECTOR'S CLASS ALONE 560 / 1162. Dynamic spelling
+  and bar -- letter boxes joined by box gaps, no word. Articulation's note -- box-centre distance, no word. Chord
+  grouping -- box centres, then seconds by ink. Clef -- box first, though the flow map tags it `ink`. Key -- boxes,
+  then raised or replaced by ink. Meter -- ink.
+- EACH RULE, CAN THE TREE CHECK IT: "boxes identify; the ink is read" -- partly: a registry of each written value to
+  the word that says ink or box (a value with no word is a finding: about 7 today) plus a table over any record; it
+  cannot see a reader that writes "ink" and answers from the box. "Measure locally" -- only through words already
+  filed (Probe AZ: 0 lost). "GATHER decides nothing" -- a box whose reader filed no row; boxes GATHER made or renamed
+  (1013 on the four records). "A refusal says how close it came" -- refusals carrying a margin: notehead 30 of 219 on
+  f078 and 468 of 550 on Brahms; length 4 of 183 and 23 of 504; a narrow box taken as an eighth rest 0 of 17 and 0 of
+  352. "INFER chooses only among a reader's own candidates" -- confirmed unchecked for an ABSTAINED prior. "EXPORT
+  raises rather than drop" -- a conservation count over every kind (2.640 marks five kinds). `export_coverage` -- make
+  "no fixtures" fail. NOT MECHANICAL: whether a box only identified or answered inside a reader that carries a word;
+  a probe counting on its own map.
+- RANKED BY WHAT THEY WOULD HAVE CAUGHT IN TEN DAYS: (1) a source word per written value with the record table -- the
+  76 box-centre heads, the 506 of 601 hollow heads placed by box centre, far heads at the box edge, the sign's height
+  from its box, the tie binder comparing box centres; (2) seen-and-written conservation over every kind -- 2.639's
+  dropped marks, the nine hidden Brahms accents; (3) the ink-twin seam test generalised -- 2.593 r14, 2.636. The
+  others would have caught nothing found this week.
+- SIZED PROPOSAL (the probe's; each needs a roadmap item, none built): A, a `provenance` registry and record command
+  (flags today 216 plain notes placed by a box on nine pages, 9 of them wrong, and every dot, sign, articulation,
+  dynamic and rest place as box); B, seen-and-written conservation over every kind; C, `export_coverage` cannot pass
+  empty. The open-findings number would RISE by about 14 and then fall as each value gains a word or a writer.
+- SIDE FINDING: at main 8408eb573 `python3 -m tools.omr.staged.check` gave 263 open and status BROKEN --
+  `staged.reach` reports an unregistered module, `tie_or_slur_by_ink.py` (2.637), and `staged.inventory` 29 open. The
+  manager's own run on today's main: the module is registered since the 2.637 landing (reach.py:506, main a79eb67bb); the whole check was still running when this was filed -- its number goes in the ROADMAP 2.601 note when it ends.
+- NOT VERIFIED (the probe's): no page looked at; the arc, flag and margin counts are from 12-23 records older than
+  main; the sub-agent's classification of kinds other than head place, far head, sign and INFER.
+- FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CR/` -- `place.py`, `place_table.txt`,
+  `place_wrong_cases.json`, `used.py`, `used_f078.txt`, `used_br014.txt`, `check.txt`.
+
+## Probe CO: old readers, dead switches and comments that say the opposite of the code (2026-12-24, dispatched 20:27, back about 20:45 by the machine clock; Sonnet, read-only; the code read's suggestion 8; counted on a pinned copy of main e4e268abc; defaults found by CALLING each switch's own function under a clean environment; the probe's lists, NOT re-checked by the manager)
+- CAUSE (the probe's): a landing flips its switch and rewrites that one function's docstring; the comments in the
+  other files stay ("built OFF", "default OFF", "NOTHING READS THEM"). 2.619 fixed 142 such lines on 12-22; five
+  landings in two days put about 45 back. `flow_map`'s stale-text check reads docstrings only, one pattern, and skips
+  any switch whose predicate reads two flags: it reports 0 today. Its "old reader beside a new one" list is typed by
+  hand and covers 2 of 32 marks.
+- PROCESS LESSON (the probe's): "retire as you land" means the landing deletes the opt-out arm; failing that, a check
+  must compare every stated default with the value the code returns.
+- THE SWITCHES: 384 read in STAGED (358 on 12-21): 328 ON, 49 OFF, 7 value options; 26 new since 12-21, 25 of them ON.
+  The 12-21 count was wrong twice (`OMR_PAGE_ARCS` is ON; `OMR_KEEP_REFUSED_WORD_READINGS` is effectively ON).
+- SAYING THE OPPOSITE OF THE CODE: about 45 comment lines on 20 switches (listed in the probe's report, kept in
+  `probe-CO/stale_now2.json`: the slash reader, seconds on one stem, the staccato dot on its own, the page arcs, the
+  cut-off piece, the beam that keeps a head black, and older ones; four say ON where the code is OFF); three rows of
+  `docs/flags-2026-09.md` (lines 233, 529, 802); ROADMAP rows 2.274 ("built OFF, not merged": the page arcs have been
+  ON since 2.305) and 2.306 (stops at round 19; rounds 20-25 are on branches, not on main); seven more rows say "built
+  OFF" beside an ON switch, not checked one by one.
+- OLD READERS THAT STILL RUN (all seven on `flow_map`'s list can run with today's defaults): the older tie pairing is
+  still the main writer of ties -- decided record tie pairs 390 / 226 / 479 / 476 on f013 / f078 / f0259 / br014, of
+  which the page-ink reader replaced 131 / 101 / 210 / 191, leaving about 917 of 1,571 (58%) through the older pairing
+  (arithmetic across two dates: NOT VERIFIED). "The page reader stands alone" (2.305) is true only of detector arc
+  boxes.
+- WHOLE MODULES BEHIND OFF SWITCHES (2,761 lines): `page_stems.py` 1,104 (2.306, built and waiting; the cell join
+  answers every stem today); `positions.py` 834 (a dead producer whose one reader is starved); `page_beams.py` 418
+  (producer dead, two helpers live); `export_unison.py` 263 (OFF since 11-03, waiting on his tile); `second_hollow.py`
+  142 (parked ten weeks). NOT behind OFF switches, against the 12-21 list: `page_arcs.py` (its own docstring still says
+  "default OFF ... NOTHING READS THEM"), `page_claim_names.py`, `head_extent.py`, `head_ink.py`.
+- THE RETIREMENT LIST. SAFE NOW (unreachable with today's defaults; written values passing through on his pages: 0):
+  the detector-box arc tail in `export._place_arcs` and its opt-out arm; `positions.py` and the dead band read; the
+  `OMR_VERTICAL_RUNS` producer. Proof without a gather: re-adjudicate and re-export the saved truth records and Novello
+  with the code removed and compare the three written files byte for byte (not run). NEEDS A DECISION: the older
+  tie-pair and arc-kind path (about 960 lines; it still writes most ties); `cluster_marks` and `page_marks.link`;
+  `page_stems.py` (keep waiting on a proof read, or let it go); `second_hollow.py`; `meter_ocr_at_bar`; the
+  `OMR_SYSTEM_ARCS_ERASE` branch. LEAVE (built OFF, awaiting a read): `page_beams`' producer, `export_unison`'s tie
+  voice, `OMR_HEAD_OWN_ROWS`, `OMR_STACK_TWO_HEADS`, `OMR_STEM_STUB_CUT`, `OMR_REST_WIDTH_FLOOR`,
+  `OMR_ONE_LINE_STAFF_COUNTED`, `OMR_PAGE_CLAIM_TAKES_ITS_STROKES`.
+- THE ONE CHECK (the probe's): `stale_default_text` in `staged/check.py` -- call every switch's own function under a
+  clean environment, then scan every comment, docstring, flags-doc row and ROADMAP landing note that names it; a
+  statement of OFF with no "landed ON" in the same sentence fails when the value is ON, and the reverse. In the fast
+  tier it would have failed each landing of 12-23 and 12-24 at once.
+- NOT VERIFIED (the probe's): the 58%; the seven old readers re-derived from `flow_map --gaps`, not re-read; no
+  re-adjudication run, so the byte-identical proofs are plans; the seven further ROADMAP rows.
+- FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CO/` -- `final_defaults.json` (every switch and its
+  default), `stale_now2.json`, `F.json`, `runtime.json`, `tree/`.
+
+## The seven code-read probes, read together (the manager's, 2026-12-24 20:47; ours)
+- NONE IS A LANE ON NOTES. CL, CM, CP and CQ each closed their suggestion with a count; that is four dead ends we did
+  not walk into with a build.
+- WHAT THEY SHARE: the product cannot say, for a written value, whether ink or a box answered (CR's cause; CL found
+  the word buried in a reason string; CQ and CR both found the tie binder and the stem join comparing boxes; CO found
+  that most ties still go through the older pairing). One small tool closes that family: a source word per written
+  value and a table over any record -- 216 plain notes placed by a box on his nine pages today, 9 wrong, and the rate
+  three to twelve times the ink's.
+- THREE SMALL BUILDS THEY POINT TO, none started: (1) the LilyPond writer never writes C major for a key nobody read,
+  and follows a key change printed inside a line (CP); (2) a check that fails a landing whose comments and docs still
+  say the opposite of its switch, with tonight's 45 lines corrected and the three "safe now" dead pieces retired
+  (CO); (3) the source word per written value and its table (CR, with CL's record words).
+- TO THE LOSS LIST BY CAUSE: six whole notes on Novello that nothing reads as whole notes (CM r2); black heads beyond
+  the staff placed at a box edge, written plain (CL, CR); arcs whose kind is the detector's class alone, 560 on f078
+  and 1162 on Brahms (CR; cf. 2.637's 54 / 19 / 5 on the truth pages); the stem that ends at its heads read "down"
+  (CP; 2.386's guard is built OFF); three Novello staves written in C major with no key read (CP).
