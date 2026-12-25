@@ -4674,3 +4674,106 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   letters, inferred bar rests) are NOT measured this way yet.
 - NOT VERIFIED: the Litolff and Novello cell maps were rebuilt by the lane from today's tree (they matched the record
   stroke for stroke, but are not the record's own); the manager opened one sheet of three.
+
+## Probe CQ: the conventions list is a frozen copy -- nothing has been written into it since 2026-10-14, and no reader asks it (2026-12-24, dispatched 20:27, back 20:35 by the machine clock; Sonnet, read-only, six minutes; the code read's suggestion 10; Sean: *"let's send out probes on all of those that were not picked up"*; the probe's counts, of which the manager checked five against the tree: the list's last commit is 8256ab8cc of 2026-10-14; `[C65]` still says "A BRACE means ONE PLAYER" where page-facts line 612 says the brace by itself names nothing; page-facts carries no registry tag at all; only `staged/check.py:205` and `staged/review/feedback.py:95` import the registry; `python3 -m tools.omr.conventions --check` says OK)
+- CAUSE (the probe's): `tools/omr/conventions.py` only parses `docs/engraving-conventions.md` (121 entries; newest dated
+  content 2026-09-30). CLAUDE.md section 5 makes every ruling update `docs/page-facts.md` in the same commit and never
+  names the registry, so rulings land in page-facts and DECISIONS and the registry stopped moving. Its own check only
+  tests that the file still parses: a control that cannot fail on this.
+- PROCESS LESSON (the probe's): two homes for one fact, with the upkeep rule naming only one of them, leaves the other
+  to go stale without a sound. 76 of the 102 dated page-facts bullets are later than the registry's last edit.
+- WRITTEN VALUES THAT PASS THROUGH THE REGISTRY TODAY: none. No reader imports it.
+- THE REGISTRY AGAINST PAGE-FACTS, where the registry still reads the old way (page-facts and DECISIONS agree with each
+  other in every case; nothing here is a question about the page): `[C65]` a brace means one player -- page-facts
+  2026-10-12: the brace by itself names nothing. `[C15]` no stem means a whole note -- 2026-12-09: a black head with no
+  stem joined is a quarter or an eighth. `[C42]` of two stacked arcs the LOWER is the tie -- 2026-10-29 / 12-17: the
+  NEARER to the staff (they differ below the staff; the code follows "nearer"). `[C36]` a slur's ink stops inside both
+  outer centres, with a fixed number -- 2026-11-15: no reach number; the arc takes the closest note standing where its
+  ink ends. `[C39]` a tie is drawn opposite the stems and ends at one staff position -- 2026-12-12: the side never
+  decides; 2026-11-24: "the same notes" means the same sounding pitch. `[C17]` no shape test can tell a whole rest from
+  a half -- 2026-12-15: above the line a half, below it a whole, whichever line. `[L28]` a whole-bar rest is centred --
+  2026-10-29: "The whole doesn't need to be centered". `[C45]`, `[C47]` (dynamics): narrower than the 12-15 and 12-22
+  page facts.
+- ONE PAIR INSIDE PAGE-FACTS FOR A HUMAN TO READ: line 234 (an articulation belongs to the note whose notehead side
+  faces it, opposite the stem) beside line 259 (2026-12-22: the note on its stem, whatever its pitch). The manager's
+  reading (ours): not a contradiction -- the first says which side it is printed on, the second which note takes it --
+  but line 234 should say so. And the quote at line 177 is not found word for word in DECISIONS.
+- RULINGS IN DECISIONS THAT ARE IN NEITHER page-facts NOR THE REGISTRY (found by headline grep over 492 lines, not a
+  full read): 2026-11-18 a beam is always a straight line, never an arc shape; 2026-11-20 a clef claims only its own
+  ink and a mid-line treble clef needs its spiral; 2026-11-22 "A clef is read, never assumed"; 2026-12-15 a system that
+  prints no instrument names has the staves of the one above, "not a strict rule"; 2026-12-15 two instruments sounding
+  the same note name do not always carry the same accidental; 2026-12-21 the arc carries the accidental (the DECISIONS
+  line itself says the wording is not agreed).
+- CONSTANTS IN STAGED WHOSE COMMENT SAYS "CONVENTION" (a regex sort, not hand-checked): 168. Name a registry tag 8;
+  cite Sean with a date 68; a looser pointer 65; no pointer at all 27.
+- WHERE THE CODE DOES NOT DO WHAT THE CONVENTION'S WORDS SAY (the probe read the code, traced no page; each goes to the
+  ledger under its own name): (1) the tie binder's accidental state -- `ownership._accidental_state` finds a printed
+  sign by the sign box's centre against the head box's centre, and `_two_note_reading._column` pairs end heads by box
+  centres (the place itself is read from ledger lines; the sign beside it is not). (2) Stem to head by box: `geometry.
+  stem_touches_head` (box overlap plus 0.12 of a head, "NOT CONFIRMED WITH SEAN"), a 0.3 box-gap number that cites
+  "every stem touches a notehead", and a flag joined to its stem by a 0.8-space box gap -- against his 2026-11-18
+  "joining goes by ink". NOT TRACED: whether the page-ink stem path (ON since 12-12) bypasses them. (3) The old rest
+  reader by "which line" still answers where the 12-15 line-and-side reader abstains ("today's reading stands"). (4) A
+  note called off the staff by box-centre distance in `notehead_precision` (lane 2.635's ground, landed 12-23: not
+  re-checked against it).
+- FOLLOWS ITS CONVENTION (read in code): a whole rest is the bar; stems up right, down left; one value per stem on wind
+  staves and not on strings (three docstrings drop the string exception: wording only); a tie carries the accidental;
+  the nearer arc is the tie; a far head placed by ledger lines. NOT VERIFIED in code: the dot always in a space; an
+  eighth only on evidence; measure locally.
+- SIZED PROPOSAL (the probe's): do NOT wire the registry into readers. (a) Decide which document is the home: either
+  section 5's same-commit rule names the registry too, or page-facts is the single home and the registry is marked
+  historical -- the probe leans to the second (no reader needs it). (b) A cheap check, about an hour: every page-facts
+  bullet carries a dated ruling and its quote is found word for word in DECISIONS -- today 102 of 113 dated (undated:
+  lines 131, 137, 234, 389, 419, 422, 535, 536, 538, 600, 671) and 67 of 68 long quotes found. (c) The check the code
+  read proposed ("a constant that says convention must name a registry tag") cannot be met for any ruling after 10-14;
+  aimed at "names a page-facts bullet or a DECISIONS date" it flags 27 today.
+- THE MANAGER'S READING (ours): not a lane. Three pieces of upkeep, none started: the nine stale registry entries and
+  the six rulings missing from page-facts are doc corrections from his own dated words (held for one upkeep pass when
+  the other code-read probes are back, so the docs are edited once); the home of the conventions is a one-line
+  decision; the four code gaps go to the ledger and to Probe CL / CR / the second code read where they overlap.
+- NOT VERIFIED (the probe's): about seven of the ten deciders were read; no page crop, no gather; whether any beam
+  reader assumes straight beams.
+- FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CQ/` -- `entries.txt` (every registry entry),
+  `heads.txt` (DECISIONS headlines 11-15 to 12-24), `consts.json` (the 168 constants, sorted).
+
+## Probe CL: an answer from the box after the ink reader refused -- counted, and NOT A LANE (2026-12-24, dispatched 20:27, back 20:34 by the machine clock; Opus, read-only, eight minutes; the code read's suggestion 4; STAGED; the probe's numbers from the saved records' own rows, NOT re-run by the manager and its two sheets not opened by him; the full-size Litolff truth is carried and not approved; bars paired by cell number)
+- CAUSE (the probe's): for a head's place the record mostly DOES say which reader answered -- inside the staff
+  `head_place_refused` on the ink row; beyond the staff the "how" word inside `ledger_reason` plus `box_source`. The
+  suggestion assumed the file could not tell the two readers apart; for notes it mostly can, though beyond the staff
+  the word is buried in a reason string.
+- PROCESS LESSON (the probe's): before sizing "the file cannot tell", grep the record for the reader's reason words.
+- THE LIST ON TODAY'S TREE: the head's place inside the staff (`gather._ink_place_as_today`): ink refuses, the box
+  centre answers; the record says so; written blue where two or more places are near, else plain. The line of a head
+  beyond the staff (`ledger_grid`, ink then box): the record says so only inside a reason string; always written
+  plain. `far_head_reader.frame_lines_for_head` falling back to the grid line: counted only in a process-wide tally,
+  never on the record. The three `local_lines` copies and `key_object.local_line_shift`: no word, reach about 0 (Probe
+  AZ). The shared measure extractor keeping the staff-wide lines: a flag set on the cell and read by nothing. Dots:
+  the record says ink or grid (36 grid rows on the four records). Arcs: says so on about a third. Signs and rests are
+  box-first, not a fallback (Probe BC's ground). Stem x: not checked.
+- THE COUNT THAT WAS NEVER MADE (written notes on his nine pages, place only, right / wrong):
+  inside the staff, ink answered, plain -- Litolff 2509 / 16 (0.6%), Brahms 957 / 2 (0.2%);
+  inside the staff, box answered, plain -- Litolff 10 / 0, Brahms none;
+  inside the staff, box answered, already blue -- Litolff 180 / 2, Brahms 5 / 0;
+  beyond the staff, first reader, plain -- Litolff 482 / 9 (1.8%), Brahms 208 / 0;
+  beyond the staff, any fallback, plain -- Litolff 335 / 14 (4.0%), Brahms 70 / 1 (1.4%), of which the line found on
+  the box 128 / 6 and 57 / 1, and an ink line under the detector's box 206 / 8 and 13 / 0.
+- WHAT IT SHOWS: inside the staff the fallback is already handled (since 2.593 the box answers plain for ten Litolff
+  notes, all right). Beyond the staff, BLACK heads whose line was found on the box are about three times worse than on
+  the ink (Litolff 79 / 4 against 543 / 8); HOLLOW heads are no worse (49 / 2 against 146 / 9); Brahms shows no
+  difference anywhere.
+- THE PROBE'S LOOK AT THE PAGE (all 15 fallback wrongs and all 9 first-reader wrongs, two sheets): about 9 of the 15
+  are one head of a stacked pair or close chord with the box on part of two heads -- their first cause is how heads
+  are grouped (Probe CG, lane 2.631), not the box line. Some may be faults in the carried truth (Oboe 111).
+- BLUE, SIZED: every fallback beyond the staff blue -- Litolff 335 right notes turned blue to mark 14 wrong, Brahms 70
+  for 1. Only "line found on the box" -- 128 for 6, 57 for 1. Not worth it. For the record, the cost already paid: 166
+  hollow heads inside the staff are blue today from the box fallback, against 1 wrong.
+- WHAT IS WORTH DOING (words in the record, no value changed; proof = a byte-identical written file on both
+  publishers): file `line_how` (ink or box) and the ink reader's own reason as words on the far head's row; file the
+  cell's "lines found locally" flag; optionally a per-head word where the grid line answered.
+- THE MANAGER'S READING (ours): not a lane, and closed as a reach claim with a real count. The hygiene words wait for
+  Probe CR's answer (which check would read them); the three-times-worse black heads beyond the staff go to the ledger
+  under head grouping, where nine of the fifteen already belong.
+- NOT VERIFIED (the probe's): the records are the 12-21 / 12-22 gathers re-adjudicated on main, so GATHER landings
+  since are not in them; not run on Novello, the measure extractor's rate, arcs or stem x.
+- FILES: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-CL/` -- `ext.py`, `score.py`, `cls.py`, `cls.txt`,
+  `rows_cls.json`, `crops/far_fallback_plain_wrong.png`, `crops/far_first_plain_wrong.png`.
