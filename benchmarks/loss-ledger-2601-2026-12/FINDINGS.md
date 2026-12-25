@@ -6246,3 +6246,60 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: no gather run -- the scan-gate branch and the two GATHER-side helper merges (`barline_ink`, `stem_end_heads`)
   have reference, checks and tests but no page proof; Brahms p0, the Litolff title page and the pocket plate not scored in
   Part D; round 1's note about a `durations.json` entry was wrong (there never was one).
+
+## 2.656 round 2: the every-layer account is written by every read -- each mark's end is filed by the layer that knew it; "nothing says so" 811 -> 0; 760 marks have a reason on record and a silent file; 405 dynamic letters have no reason (2026-12-25 08:44; Fable lane, branch `lane-2.656-r2` 7ae7f38e6 with main 1e773e91a merged in; STAGED; no switch, no default changed; NOT landed -- goes to the shared landing run with 2.655 round 2)
+- AUTHORITY: Sean 2026-12-25 "Yes wire the account into every read".
+- CAUSE: the exporter decided what became of every mark while it wrote and kept only counts by reason, so round 1 had to work
+  each end out afterwards from side dumps -- that is where "not written and nothing says so" came from. Now the exporter files
+  a row per mark, per note, per bar and per decision of its own as it writes (`mark_ends.Filing`, filled at every placer of
+  `export.py`, handed over by `export.filing_of(report)`), and the read writes the account from those rows
+  (`layers.write_at_end_of_read`, called in `__main__.py`, `movements.py`, `lane_report.py`, `backend/modules/staged_omr.py`).
+  The three reconcile deciders are registered through one table (`adjudicate.RECONCILE_AFTER`). The sign reader is covered at
+  GATHER, ADJUDICATE, EVALUATE and EXPORT.
+- PROCESS LESSONS [lane]: (1) filing runs INLINE in the exporter, so a filing expression that raises stops the read -- the
+  first lane read of `f0259` died on a curve whose key is not a row number; fixed and tested for every key shape, but the other
+  filing lines are not proven unable to raise on an unseen page. (2) Following a dynamic's letters to the word the FILE holds
+  found a real defect (below). (3) A scratch file named `numbers.py` shadowed Python's own module and killed four reads.
+- PER RECORD [lane; the manager re-ran `layers left` on Novello and read the same 318 / 192 / 98 / 28 / 0]: marks followed
+  br014 11,708, f013 7,646, f0259 9,332, f078 5,837, nov 3,700. "Nothing says so" round 1 -> now: 236, 157, 185, 122, 111 -> 0
+  on all five. End not known: 0 on all five. NO REASON ON RECORD: 150, 57, 41, 129, 28 = 405, ALL dynamics. Reason filed and
+  the written file silent at its bar: 244, 146, 159, 113, 98 = 760.
+- LEFTOVERS BY CAUSE (for the loss ledger):
+  1. `adjudicate_dynamic` counts the letters it drops (duplicate, moved out, inside a read word) without naming them: 405
+     letters whose end no layer states. Beside them a smaller group where the letters' word is not the word the file holds in
+     that bar: `fp` read, `f` written (br014 3, f013 2); `p` read, `pp` written (f0259 4); Novello 10. Not investigated.
+  2. A DEFECT IN THE WRITTEN FILE, main today: a bar with no notes goes through `_empty_measure_xml` to LEGACY
+     `_mxl_empty_measure`, which does not know the STAGED direction kinds `marking`, `dynamics_guess`, `words_guess`, and
+     writes a raw internal payload as the text of a dynamic. 4 on Novello, 0 on the other four. Not fixed (this lane files only).
+  3. 760 marks whose reason is on record and whose bar in the file says nothing: chiefly tie boxes on the retired box path,
+     ambiguous dots, rests clipped by the crop, signs with no owner, curves not joined. Under Sean's 12-24 words ("We can write
+     it in red or blue, or even just have a note in that spot") these are what 2.640's red word does not yet reach.
+  4. PART 7 (late readers claim their ink) LEFT OUT, no switch built; dry run on nov, f013, br014: 228 written notes and rests
+     hold no ink stroke of their own (55 of 790, 98 of 1,812, 75 of 2,346). Most are a STROKE-MAP cause -- 133 first-look boxes
+     (108 rests, 25 notes) have a stroke row naming no stroke. The late stem-end heads mostly sit on ink another head already
+     holds, so a late claim would contest ink: it needs a rule for two heads on one ink piece, pixels, and a probe.
+  5. Still ended only by the record's evidence lists: words and markings, clefs, keys, meters, beams, stems, flags, bar
+     numbering and endings; doubled-staff notes carry no mark key.
+- INK OR BOX for what the account records [lane]: end / reason / who filed -- the record; "a written note stands on the same
+  place" -- a BOX test and the row says so (1,107 marks); ink stroke count -- ink (ADJUDICATE's stroke-owner rows); a dynamic
+  letter's end -- the text of the file's own bar; place -- the mark's key, a box address.
+- THE MANAGER CHECKED on the branch: main 1e773e91a is an ancestor; 25 files, +3,916 -37 (three new modules `mark_ends.py`,
+  `layers.py`, `layers_page.py`; `export.py` +364); `cmp` of the lane's main-arm and lane files, `.musicxml` and `.ly`, all
+  five reads IDENTICAL on the full reads (nov 347,270; f013 701,411; br014 822,628; f078 561,998; f0259 867,716 bytes) and on
+  the re-exports on the last code; `staged.check` TOTAL 254 (main 255: the trace's EXPORT-BY-REASON gap closed); `flow_map
+  --check` current; `docindex --check` 0/0/0; `reach --check` 0 unaccounted, 0 unregistered; the two account test files with
+  `test_sounding_pitch`, `test_ink_rules_page` and the sign reader's tests 104 passed. READ BY THE MANAGER: while a bar is
+  being written each `<note>` line carries a temporary key (` rf="..."`) that is taken off when the bar closes, with a last
+  guard before the file leaves; the one literal `<note>` test in STAGED export (`mark_guessed_note_xml`, which makes a guess
+  blue) is called only inside the note renderers, BEFORE the key is put on, and every later pass matches `<note[ >]`. So a
+  guess cannot lose its blue to the key on the paths read; the proof is the five identical files and the fast tier's export
+  tests at landing. The lane's own set: 165 test files + 3 backend, 3,236 passed [lane]. WHOLE FAST TIER NOT RUN.
+- CAVEAT ON "FINAL CODE" [lane]: four reads ran in full on a8ed1bb3e; after `f0259` stopped, one filing function changed
+  (`_arc_filing_key`, bdb134468) and `f0259` was re-read in full; the other four were re-exported from their own saved
+  after-INFER records on bdb134468 -- files identical, accounts equal. No stage code differs between the two commits.
+- NOT VERIFIED: no fresh gather ran; the four real call sites were exercised through tests and the lane's read script only;
+  the review viewer is not wired; truth columns are off the page (the marked-up-bar ledgers belong to older reads); a dynamic
+  word is matched to its bar by the word's text; Part 7 not dry-run on f0259 or f078. RISK NAMED: a filing line that raises
+  on an unseen page stops that read's export loudly; the gathered record is already saved by then, so the cost is a
+  re-export after a fix, not a lost gather.
+- THE PAGE: `out/print/layers-1225/layers.html` with seven views (on the branch); the manager looked at views 1 and 5.
