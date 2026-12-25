@@ -367,7 +367,6 @@ class Q(_Vocab):
     #: independent reader A-DUR-6 once called it. Correct the estimate before
     #: budgeting for it.
     BARLINE_COLUMN = "barline_column"        # per-staff COUNT of cells cut
-    LEFT_EDGE_INK = "left_edge_ink"          # the narrow left-edge scan
 
     # ── detection (measurements) ────────────────────────────────────────────
     GLYPH_BOX = "glyph_box"                  # class + bbox, one row per detection
@@ -1443,7 +1442,6 @@ class Q(_Vocab):
     # ── header readings (measurements) ──────────────────────────────────────
     CLEF_GLYPH = "clef_glyph"                # detector's clef, with frame
     CLEF_LOCATED = "clef_located"            # CV locator: shape, line, symmetry
-    CLEF_REFUSAL_BRANCH = "clef_refusal_branch"   # which veto the locator hit
     #: ⚠️ WHERE A CLEF GLYPH STANDS ON THIS STAFF, in half-spaces measured DOWN
     #: from the top line -- the same measurement a notehead gets, from the same
     #: grid, and for the same reason.
@@ -2423,7 +2421,6 @@ CLAIMS: "dict[str, str]" = {
     #: edge, filed MEASUREMENT because its value is *how much ink stands
     #: there*. `OMR_LEFT_EDGE_SPLIT` then reads it as evidence of a system
     #: break, which is the INTERPRETATION built ON it and not this row.
-    "LEFT_EDGE_INK": CLAIM.MEASUREMENT,
     "STAFF_ORDINAL": CLAIM.MEASUREMENT,
     "SYSTEM_STAFF_COUNT": CLAIM.MEASUREMENT,
 
@@ -2770,7 +2767,6 @@ CLAIMS: "dict[str, str]" = {
     # ── fits, votes, adjudications and consequences ────────────────────────
     "KEYSIG_CLEF_FIT": CLAIM.INTERPRETATION,
     "KEYSIG_TEMPLATE_FIT": CLAIM.INTERPRETATION,
-    "CLEF_REFUSAL_BRANCH": CLAIM.INTERPRETATION,
     "SYSTEM_MEMBERSHIP": CLAIM.INTERPRETATION,
     "STAFF_GROUP": CLAIM.INTERPRETATION,
     "MEASURE_PARTITION": CLAIM.INTERPRETATION,
