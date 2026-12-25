@@ -27,7 +27,7 @@ class _Flag(unittest.TestCase):
     ENV = ()
 
     def setUp(self):
-        self._old = {k: os.environ.get(k) for k in (rhythm.WHOLE_REST_FROM_INK_ENV, rhythm.WHOLE_REST_STEM_RULE_ENV)}
+        self._old = {k: os.environ.get(k) for k in (rhythm.WHOLE_REST_FROM_INK_ENV,)}
         for k in self._old:
             os.environ.pop(k, None)
         # FROM_INK is default ON since 2026-11-05 (2.270 landed); a test class names the flags it wants and the others are set to 0
@@ -107,28 +107,12 @@ class TestFromInk(_Flag):
         self.assertFalse(v.detail["ink"]["ink_read"])
 
 
-class TestStemRuleAlone(_Flag):
-    ENV = (rhythm.WHOLE_REST_STEM_RULE_ENV,)
-
-    def test_a_stem_vetoes_and_a_tall_ink_does_not(self):
-        log = Log()
-        _staff(log)
-        a = _glyph(log, 0, 0, cy=SLOT_Y, h_spaces=0.7, aspect=2.1)
-        b = _glyph(log, 1, 0, cy=SLOT_Y, h_spaces=0.7, aspect=2.1)
-        log.observe(a, Q.NOTEHEAD_STEM_CROSS_INK, [0.0, 0.9], reader=READERS.CV_NOTEHEAD_STEM_CROSS_INK, frame="page")
-        _ink(log, b, "filled", 1.3)
-        _run(log)
-        self.assertEqual(_verdict(log, a).reason, "has_a_stem")
-        self.assertIs(_verdict(log, b).value, True)
-
-
 class TestDefaultIsOn(unittest.TestCase):
-    def test_from_ink_default_on_deny_list_and_stem_rule_default_off(self):
-        old = {k: os.environ.pop(k, None) for k in (rhythm.WHOLE_REST_FROM_INK_ENV, rhythm.WHOLE_REST_STEM_RULE_ENV)}
+    def test_from_ink_default_on_deny_list(self):
+        old = {k: os.environ.pop(k, None) for k in (rhythm.WHOLE_REST_FROM_INK_ENV,)}
         try:
             self.assertTrue(rhythm.whole_rest_from_ink_enabled())
             self.assertTrue(SX.whole_rest_from_ink_enabled())
-            self.assertFalse(rhythm.whole_rest_stem_rule_enabled())
             for off in ("0", "false", "no", "off"):
                 os.environ[rhythm.WHOLE_REST_FROM_INK_ENV] = off
                 self.assertFalse(rhythm.whole_rest_from_ink_enabled())

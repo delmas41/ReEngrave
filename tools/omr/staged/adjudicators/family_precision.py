@@ -147,6 +147,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from ..adjudicate import Evidence, Mode, Ruling, decision
 from ..record import ABSTAIN, Kind, Outcome, Q, Scope, Subject
+from .. import geometry as _geom
 from .. import margins as _margins
 from .. import one_ink as _one_ink
 from .. import rest_ink as _rest_ink
@@ -160,6 +161,9 @@ from . import stroke_owner as _stroke_owner
 from .notehead_precision import (HUMAN_OTHER_STAFF, HUMAN_REFUSAL_REASONS,
                                  CELL_EDGE_TOLERANCE_PAGE_PX,
                                  _same_mark_centres,
+                                 # higher wins: detector confidence first, then the LOWER glyph index -- one
+                                 # tie-break for rests and noteheads, so two glyphs judging each other agree
+                                 _notehead_duplicate_priority as _rest_duplicate_priority,
                                  _human_not_a_symbol as _human_says_no)
 # ⚠️ ONE STAFF-STEP CONVENTION IN THE PIPELINE, IMPORTED NOT RESTATED. Bottom
 # line 0, top line 8, one step per half space, up positive, measured in PAGE
@@ -358,17 +362,10 @@ def _rest_box_iou(a: Any, b: Any) -> float:
     is rescaled PER CELL (CLAUDE.md SS10: "a canonical cell frame cannot
     answer a cross-staff question"), so two boxes sharing one cell share one
     rescaling and the ratio is exact; comparing across cells this way would
-    not be, and nothing here does.
+    not be, and nothing here does. The arithmetic lives once, in
+    `geometry.box_iou` (as `notehead_precision._notehead_box_iou` reads it).
     """
-    _, x0a, y0a, wa, ha = a
-    _, x0b, y0b, wb, hb = b
-    x1a, y1a = x0a + wa, y0a + ha
-    x1b, y1b = x0b + wb, y0b + hb
-    iw = max(0.0, min(x1a, x1b) - max(x0a, x0b))
-    ih = max(0.0, min(y1a, y1b) - max(y0a, y0b))
-    inter = iw * ih
-    union = wa * ha + wb * hb - inter
-    return inter / union if union > 0 else 0.0
+    return _geom.box_iou(a, b)
 
 
 def _cell_rest_boxes(ev: Evidence, cell) -> Dict[Any, Any]:
@@ -391,15 +388,6 @@ def _cell_rest_boxes(ev: Evidence, cell) -> Dict[Any, Any]:
         if r.subject in rest_subjects:
             out[r.subject] = r
     return out
-
-
-def _rest_duplicate_priority(row) -> Tuple[float, int]:
-    """Higher wins: detector confidence first, then the LOWER glyph index --
-    an arbitrary but total and DETERMINISTIC tie-break, so two glyphs
-    evaluating each other always agree on which one survives."""
-    score = row.score if row.score is not None else 0.0
-    idx = row.subject.glyph if row.subject.glyph is not None else 0
-    return (score, -idx)
 
 
 def _duplicate_box_refusal(ev: Evidence, this_row, detail: Dict[str, Any]
@@ -841,11 +829,6 @@ REST_LINE_TOUCH_TOL_SPACES = ON_A_STAFF_LINE_TOL_SPACES
 WHOLE_REST_HANGS_ENV = "OMR_WHOLE_REST_HANGS"
 #: The same flag DROPS the off-centre test for a restWhole from the decision (Sean 2026-10-29, page-facts "A whole rest need not be
 #: centred"; the 1/6 cut was "CONVENTION ASSUMED, no crop confirms" and his m0 tiles 3 and 6 are whole rest bars at 0.2-0.3).
-
-
-def _env_on(name: str) -> bool:
-    import os
-    return os.environ.get(name, "1").strip().lower() not in ("0", "false", "no", "off", "")
 
 
 def whole_rest_hangs_enabled() -> bool:

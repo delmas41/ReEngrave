@@ -10637,16 +10637,16 @@ def _rest_shaped(height_spaces: float, aspect: float) -> bool:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# ROADMAP 2.270 (flags `OMR_WHOLE_REST_FROM_INK` default ON since 2026-11-05, `OMR_WHOLE_REST_STEM_RULE` default OFF). STAGED ADJUDICATE.
+# ROADMAP 2.270 (flag `OMR_WHOLE_REST_FROM_INK` default ON since 2026-11-05). STAGED ADJUDICATE.
 # CAUSE: `adjudicate_notehead_is_a_whole_rest` measures the DETECTOR'S BOX (height, aspect) and the slot, never the INK under it. Sean's 16
 # refused marks (benchmarks/whole-rest-refusal-2026-11): the box of a stemmed quarter, three eighths, a clef fragment and a tremolo slash
 # is as short as a rest's, because the detector boxes the head's interior; the page ink says 1.0-1.6 sp tall, hollow, or on a stem. The
 # ink readers (`Q.HEAD_INK`, `Q.NOTEHEAD_STEM_CROSS_INK`, `Q.HEAD_STEM_REACH`) were on the record and nothing here read them.
 # The evidence a whole rest has on the print: a filled bar about half a space tall, no stem. Anything taller, hollow, or on a stem is
-# never decided one. The stem test alone is Sean's fallback ("add the stem rule", 2026-11-05).
+# never decided one. (The stem test alone, Sean's fallback "add the stem rule" of 2026-11-05, had its own switch; he chose the whole ink read
+# and the switch was removed 2026-12-25, ROADMAP 2.655 round 2. The stem test is part of the ink read.)
 # ─────────────────────────────────────────────────────────────────────────────
 WHOLE_REST_FROM_INK_ENV = "OMR_WHOLE_REST_FROM_INK"
-WHOLE_REST_STEM_RULE_ENV = "OMR_WHOLE_REST_STEM_RULE"
 #: Measured on Sean's 16 marks: the ink-trimmed height of his 8 whole rests is 0.44-0.83 sp; of the filled non-rests 1.02-1.59 sp (hollow
 #: ones are vetoed by their fill). A cut-off is a measurement: two plates, 16 marks, a gap 0.83-1.02 is the whole of the evidence.
 WHOLE_REST_INK_MAX_TRIMMED_HEIGHT_SP = 0.92
@@ -10661,25 +10661,20 @@ def whole_rest_from_ink_enabled() -> bool:
     return os.environ.get(WHOLE_REST_FROM_INK_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
-def whole_rest_stem_rule_enabled() -> bool:
-    return os.environ.get(WHOLE_REST_STEM_RULE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
-
-
 def _whole_rest_ink_read(ev: Evidence) -> Tuple[Optional[str], Dict[str, Any]]:
     """What the INK says about a box the shape and slot call a whole rest: `(veto reason or None, detail)`. `detail["ink_read"]` is True
     only when the head's own ink was measured (height) and passed -- EXPORT converts only such a box; an unmeasured one stays refused."""
     info: Dict[str, Any] = {"ink_read": False}
-    if whole_rest_from_ink_enabled():
-        # ROADMAP 2.270 r1 (Sean's tile 12: "half of a sharp sign", a box freed from the rest verdict was written as a quarter): ink
-        # narrower than a head is neither a rest nor a head. Real heads of Sean's 16 marks are 1.29-1.59 sp wide, rests 1.27+, the half sharp 0.62.
-        _hi = _head_ink(ev)
-        try:
-            _w = float(_hi["extent_sp"][0]) if _hi else None
-        except (TypeError, ValueError, IndexError, KeyError):
-            _w = None
-        if _w is not None and _w < WHOLE_REST_INK_MIN_WIDTH_SP:
-            info["trimmed_width_sp"] = round(_w, 3)
-            return "ink_not_head_shaped", info
+    # ROADMAP 2.270 r1 (Sean's tile 12: "half of a sharp sign", a box freed from the rest verdict was written as a quarter): ink
+    # narrower than a head is neither a rest nor a head. Real heads of Sean's 16 marks are 1.29-1.59 sp wide, rests 1.27+, the half sharp 0.62.
+    _hi = _head_ink(ev)
+    try:
+        _w = float(_hi["extent_sp"][0]) if _hi else None
+    except (TypeError, ValueError, IndexError, KeyError):
+        _w = None
+    if _w is not None and _w < WHOLE_REST_INK_MIN_WIDTH_SP:
+        info["trimmed_width_sp"] = round(_w, 3)
+        return "ink_not_head_shaped", info
     stem = None
     for r in ev.rows(Q.NOTEHEAD_STEM_CROSS_INK):
         stem = {"by": "stem_cross_ink", "value": r.value}
@@ -10699,8 +10694,6 @@ def _whole_rest_ink_read(ev: Evidence) -> Tuple[Optional[str], Dict[str, Any]]:
     if stem is not None:
         info["stem"] = stem
         return "has_a_stem", info
-    if not whole_rest_from_ink_enabled():
-        return None, info
     hi = _head_ink(ev)
     if hi is None:
         info["ink"] = "unmeasured"
@@ -10942,7 +10935,7 @@ def adjudicate_notehead_is_a_whole_rest(ev: Evidence) -> Ruling:
         detail["witness"] = "slot" if at_the_slot else "neighbouring_bar" if neighbour is not None else "hangs_from_local_line"
         if neighbour is not None:
             detail["neighbour"] = neighbour
-        if whole_rest_stem_rule_enabled() or whole_rest_from_ink_enabled():
+        if whole_rest_from_ink_enabled():
             veto, ink = _whole_rest_ink_read(ev)
             detail["ink"] = ink
             # literal reasons (not `reason=veto`) so the brakes vocabulary check can judge them statically

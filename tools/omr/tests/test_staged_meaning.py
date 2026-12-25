@@ -239,15 +239,15 @@ class TestForwardedFramesResolve(unittest.TestCase):
         self.assertEqual(meaning._resolve_frames(ctx, obs, self._frame_kw(obs),
                                                  calls), {meaning.NO_CALLER})
 
-    def test_the_real_tree_counts_its_copies_and_its_uncalled_site(self):
+    def test_the_real_tree_counts_its_copies_and_has_no_uncalled_site(self):
         """The blind spots are COUNTED, never silent: today's tree copies a
         row's frame at five sites (`mark_group`, the two place quantities)
-        and has one write whose frame no caller supplies
-        (`half_note_heads_along_stem.file_rows`)."""
+        and has no write whose frame no caller supplies (the one it had, the
+        half-note head reader's replay copy of GATHER's filing, was removed
+        2026-12-25, ROADMAP 2.655 round 2; a new one shows here)."""
         s = _survey()
         self.assertIn("mark_group", {q for q, *_ in s["copied_frame_sites"]})
-        self.assertIn("half_note_heads_along_stem",
-                      {q for q, *_ in s["uncalled_sites"]})
+        self.assertEqual(s["uncalled_sites"], [])
 
 
 class TestTheFourCropFramesArePlaced(unittest.TestCase):

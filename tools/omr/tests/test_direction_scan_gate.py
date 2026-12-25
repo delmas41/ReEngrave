@@ -1,16 +1,10 @@
-"""The domain gate: skip the word reader where the page is PROVABLY a scan.
+"""The proof that a page is a scan (`direction_text.page_is_scanned`).
 
-Measured 2026-09-16 (`benchmarks/omr-surya-staged-cost-2026-09/FINDINGS.md`):
-on a scan this reader is the most expensive thing in a staged run -- ~267
-s/page, against 93 s/page for the margin-label rungs it shares a model with --
-and on Litolff Beethoven 5 p1-4 it bought SIX `<words>`, all of them `cresc.`
-in three casings, with the exported file byte-identical once those are removed.
-
-⚠️⚠️ THE RISK IS ENTIRELY ON THE OTHER SIDE, and that is what most of this
-file is about. An ENGRAVED page wrongly called a scan loses a reader CLAUDE.md
-measures at 144 edits, 18.8% of the pooled engraved figure -- and loses it
-silently. So the gate must PROVE a scan rather than fail to prove an
-engraving, and `page_is_scanned` is a separate function from
+The switch that used this proof to skip the word reader on a scan (the
+direction-text scan gate) was removed 2026-12-25 (ROADMAP 2.655 round 2):
+the reader has run on scans since 2026-10-08 and costs about 18 s a page. The
+proof itself stays, with its tests: a page must PROVE a scan rather than fail to
+prove an engraving, and `page_is_scanned` is a separate function from
 `not page_is_engraved` for exactly that reason.
 """
 from __future__ import annotations
@@ -20,9 +14,6 @@ import unittest
 from types import SimpleNamespace
 
 from tools.omr import direction_text as DT
-from tools.omr.staged import gather as G
-from tools.omr.staged import record as R
-from tools.omr.staged.record import ABSTAIN, Log, Q
 
 
 def _pdf(tmp, name, *, drawings=0, images=(), pages=1):
@@ -109,104 +100,6 @@ class TestPageIsScannedProvesItsOwnSide(unittest.TestCase):
             with self.subTest(name):
                 self.assertFalse(DT.page_is_scanned(page)
                                  and DT.page_is_engraved(page))
-
-
-# ─────────────────────────────────────────────────────────────────────────────
-# The gate in GATHER
-# ─────────────────────────────────────────────────────────────────────────────
-
-
-def _cells():
-    return [SimpleNamespace(page_index=0, system_index=0, staff_index=0,
-                            measure_index=i, bbox_page_px=(0, 0, 10, 10),
-                            upscale_factor=2.0) for i in range(2)]
-
-
-def _pws(page):
-    return SimpleNamespace(page=page, staves=[])
-
-
-class _Env:
-    def __init__(self, **kw):
-        self.kw = kw
-
-    def __enter__(self):
-        self.old = {k: os.environ.get(k) for k in self.kw}
-        for k, v in self.kw.items():
-            if v is None:
-                os.environ.pop(k, None)
-            else:
-                os.environ[k] = v
-
-    def __exit__(self, *a):
-        for k, v in self.old.items():
-            if v is None:
-                os.environ.pop(k, None)
-            else:
-                os.environ[k] = v
-        return False
-
-
-class TestTheGate(unittest.TestCase):
-
-    def setUp(self):
-        import tempfile
-        self._tmp = tempfile.TemporaryDirectory()
-        self.tmp = self._tmp.name
-        self.scan = _pdf(self.tmp, "s.pdf", images=(0.9,))
-        self.eng = _pdf(self.tmp, "e.pdf", drawings=500)
-
-    def tearDown(self):
-        self._tmp.cleanup()
-
-    def _run(self, page, gate):
-        log = Log()
-        with _Env(OMR_DIRECTION_TEXT_SCAN_GATE=gate, OMR_DIRECTION_TEXT="1"):
-            G.gather_direction_words(log, _pws(page), _cells(), {0: (0, 0)}, {})
-        return [a for a in log.to_json()["abstentions"]
-                if a["quantity"] == Q.DIRECTION_WORD]
-
-    def test_ON_a_proven_scan_is_skipped_as_OUT_OF_SCOPE(self):
-        rows = self._run(self.scan, "1")
-        self.assertTrue(rows)
-        self.assertEqual({r["reason"] for r in rows},
-                         {ABSTAIN.OUT_OF_SCOPE})
-        self.assertTrue(any(r["detail"].get("gate") == "scan" for r in rows))
-
-    def test_ON_it_is_NOT_reported_as_an_absent_reader(self):
-        """⚠️ The rungs are installed and would run; we declined to spend
-        them. `READER_UNAVAILABLE` would say this machine cannot read
-        directions, which is false."""
-        rows = self._run(self.scan, "1")
-        self.assertNotIn(ABSTAIN.READER_UNAVAILABLE,
-                         {r["reason"] for r in rows})
-
-    def test_ON_an_ENGRAVED_page_is_not_gated(self):
-        rows = self._run(self.eng, "1")
-        self.assertFalse(any(r["detail"].get("gate") == "scan" for r in rows))
-
-    def test_POSITIVE_CONTROL_off_by_default_the_scan_is_not_gated(self):
-        for value in (None, "0"):
-            with self.subTest(value=value):
-                log = Log()
-                with _Env(OMR_DIRECTION_TEXT_SCAN_GATE=value,
-                          OMR_DIRECTION_TEXT="1"):
-                    G.gather_direction_words(log, _pws(self.scan), _cells(),
-                                             {0: (0, 0)}, {})
-                rows = [a for a in log.to_json()["abstentions"]
-                        if a["quantity"] == Q.DIRECTION_WORD]
-                self.assertFalse(any(r["detail"].get("gate") == "scan"
-                                     for r in rows))
-
-    def test_the_flag_is_an_ALLOW_list_so_a_typo_leaves_it_OFF(self):
-        for typo in ("", "yess", "ON!", "maybe"):
-            with self.subTest(typo=typo):
-                with _Env(OMR_DIRECTION_TEXT_SCAN_GATE=typo):
-                    self.assertFalse(G._scan_gate_enabled())
-        for on in ("1", "true", "yes", "on", "ON", " on "):
-            with self.subTest(on=on):
-                with _Env(OMR_DIRECTION_TEXT_SCAN_GATE=on):
-                    self.assertTrue(G._scan_gate_enabled())
 
 
 if __name__ == "__main__":

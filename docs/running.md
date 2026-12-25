@@ -89,8 +89,8 @@ Operational facts worth more than they look:
   FINISHED, not the code that ran.
 - Cost on a scan: ~93 s/page with the margin-label rungs, ~20 s/page more
   with the direction-word reader (3-36 s, 2026-10-08; it was 267 s before
-  the width-scaled token cap), which now runs on scans -- no script sets
-  `OMR_DIRECTION_TEXT_SCAN_GATE` any more. Unattended: `OMR_SURYA_KEEP_ALIVE=0`
+  the width-scaled token cap), which now runs on scans -- the switch that
+  skipped it was removed 2026-12-25 (ROADMAP 2.655). Unattended: `OMR_SURYA_KEEP_ALIVE=0`
   so the run owns its own processes. **Never `pkill -f llama-server`** -- the
   resident server is shared with other sessions; use
   `python3 -m tools.omr.staff_labels_surya --stop` only when nothing else is

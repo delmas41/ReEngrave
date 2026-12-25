@@ -37,6 +37,8 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
 
+from .clef_pagewide import _longest_run          # (length, start) of the longest run of True in a 1-D array: one copy
+
 DERIVED_CHECK = False
 ENV = "OMR_BARLINE_INK_FIRST"
 #: the refusal of a clef-sized box whose ink, once the barline took its own, is nothing (`clef_pagewide.NOT_A_CLEF`: never a candidate)
@@ -113,15 +115,6 @@ def lines_where_it_stands(ink: np.ndarray, lines: Sequence[float], sp: float, x:
     if max(abs(a - float(b)) for a, b in zip(got, own)) <= OWN_LINES_KEEP_SPACES * sp:
         return got
     return CP.local_lines(ink, [float(v) for v in own], sp, x)
-
-
-def _longest_run(col: np.ndarray) -> Tuple[int, int]:
-    if not col.any():
-        return 0, 0
-    d = np.diff(np.concatenate(([0], col.astype(np.int8), [0])))
-    starts, ends = np.flatnonzero(d == 1), np.flatnonzero(d == -1)
-    i = int(np.argmax(ends - starts))
-    return int(ends[i] - starts[i]), int(starts[i])
 
 
 def rule_runs(ink: np.ndarray, lines: Sequence[float], sp: float, xa: float, xb: float) -> List[Dict[str, Any]]:

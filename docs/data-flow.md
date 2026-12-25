@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 167 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 24 gaps; 414 flag predicates; 33 record calls this map cannot resolve.
+Today: 167 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 24 gaps; 412 flag predicates; 33 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -365,7 +365,7 @@ A printed word in the music: legato, Allegro con brio.
 - **read by EXPORT** (3): `export.py:_other_mark_boxes`, `export.py:_place_direction_words`, `export.py:to_musicxml`
 - **read by tools** (1): `seen_not_written.py:_unwritten_marks`
 - **written** (declared): `<words>`: plain, blue when GUESSED, red when UNREAD.
-- **flags on its readers' paths** (as the code resolves them today): `gather._scan_gate_enabled()=OFF`, `gather.direction_text_enabled()=ON`, `page_pass.ledger_enabled()=ON`, `positions.positions_enabled()=OFF`
+- **flags on its readers' paths** (as the code resolves them today): `gather.direction_text_enabled()=ON`, `page_pass.ledger_enabled()=ON`, `positions.positions_enabled()=OFF`
 - **open gaps**: none derived
 
 ### Articulation -- `--mark articulation`
@@ -1189,7 +1189,7 @@ Which edition and movement this is; scanned or engraved.
 
 ### `half_note_heads_along_stem` (Q.HALF_NOTE_HEADS_ALONG_STEM) -- LIVE
 
-- `half_note_heads_along_stem` filed by: GATHER `gather.py:gather_half_note_heads_along_stem`, tools `half_note_heads_along_stem.py:file_rows`
+- `half_note_heads_along_stem` filed by: GATHER `gather.py:gather_half_note_heads_along_stem`
 - `half_note_heads_along_stem` declared in `wants` (not a read): `adjudicate_half_note_head_place`
 - `half_note_heads_along_stem` read by ADJUDICATE: `adjudicators/position.py:adjudicate_half_note_head_place`
 - `half_note_heads_along_stem` belongs to: `--mark notehead`
