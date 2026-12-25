@@ -6,11 +6,11 @@
 
 ## Summary
 
-1. **678 rule exits** are sorted (680 declared reasons on 67 decisions, less 70 positive exits and 67 stubs, plus 29 EVALUATE/INFER/post-pass rules and 106 guard modules): **196 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **181 OTHER** (D), **179 UNSURE** (U).
+1. **679 rule exits** are sorted (681 declared reasons on 67 decisions, less 70 positive exits and 67 stubs, plus 29 EVALUATE/INFER/post-pass rules and 106 guard modules): **196 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **181 OTHER** (D), **180 UNSURE** (U).
 2. **Fires** (Litolff / Brahms verdicts, all stages): CONVENTION 48,267 / 110,992; ERASURE 695 / 3,759; DOUBLE-COUNT 7,464 / 24,156; OTHER 51,123 / 127,450; UNSURE 5,275 / 20,547. A fire is a verdict, not a note lost: most OTHER fires are bookkeeping ("nothing to decide here").
 3. **The conventions the new path must carry** are the A rows below. The ones that fire most: an arc belongs to the staff whose heads it hugs (17,458), a chord is one onset (11,753), the ledger lines name the owner (11,452), voices follow the bar (11,023), augmentation right of the head, staccato above or below (10,012), a ledger line stands outside the staff (7,391), ledgers not read: abstain and count (6,924).
 4. **The workarounds that fire most** (B, C): the neighbour staff's padded crop boxed this note [C] (5,019), no ink left under a narrow box [B] (2,830), accidental box absorbed into its stronger twin [C] (1,404), same head boxed twice [C] (1,002), same rest boxed twice [C] (888), stem's beam level not read [B] (887).
-5. **179 rules are UNSURE** (section at the end): I would not guess a kind for them. Not enumerated one by one: the GATHER ink readers in `gather.py` (15k lines; the ~22 that read the erased raster are listed in 2.206 FINDINGS s2, the ~500 that re-measure ink in the 2.194 plan), the detector, and EXPORT.
+5. **180 rules are UNSURE** (section at the end): I would not guess a kind for them. Not enumerated one by one: the GATHER ink readers in `gather.py` (15k lines; the ~22 that read the erased raster are listed in 2.206 FINDINGS s2, the ~500 that re-measure ink in the 2.194 plan), the detector, and EXPORT.
 
 **How to read a row.** *kind*: A convention (keep) / B erasure workaround (retires with 2.206, the staff-eraser fix) / C double-count workaround (retires with 2.205 stroke ownership, or landed with 2.186 one-ink-one-mark / 2.201 accidental family) / D other (the sub-kind says what: honesty = a rule-8 "cannot tell" exit; bookkeeping = nothing to decide here; passthrough = an earlier refusal handed on; cutoff = a number measured on our two plates, which may only NARROW; lookup = catalog/roster/lexicon; infer = INFER, always blue) / U unsure. *code* is `decision function`: `reason, reason` (the module is in the heading). *fires* is Litolff / Brahms. *fate*: kept / retires with 2.206 / retires with 2.205 / landed (2.186-2.201) / open. A fate that says "measure after the fix" is a prediction from the cause, not a measurement: the rule is retired only when the three measures say so.
 
@@ -291,6 +291,7 @@ Positive exits (the rule answered; not counted as rules): `adjudicate_staff_ordi
 | NOT YET CLASSIFIED | U | the code declares this exit and rule_kinds.py does not name it | `adjudicate_notehead_is_not_a_notehead` (notehead_precision): `taller_than_one_head`, `claimed_by:word`, `claimed_by:bracket`, `claim_narrowed:word`, `claim_narrowed:bracket`, `claimed_by:whole_rest`, `claimed_by:dot`, `claimed_by:dynamic`, `claimed_by:rest`, `claimed_by:accidental`, `claimed_by:articulation`, `claimed_by:text`, `claimed_by:beam`, `stem_end_ink_claimed`, `stem_end_ink_unladdered`, `stem_end_ink_only`, `stem_end_ink_disagrees`, `owner_refused` | 0 / 0 | 58 / 74 | - | open |
 | NOT YET CLASSIFIED | U | the code declares this exit and rule_kinds.py does not name it | `adjudicate_accidental_owner` (ownership): `owner_refused` | 0 / 0 | 0 / 0 | - | open |
 | NOT YET CLASSIFIED | U | the code declares this exit and rule_kinds.py does not name it | `adjudicate_arc_kind` (ownership): `arc_ends_unread` | 0 / 0 | 0 / 0 | - | open |
+| NOT YET CLASSIFIED | U | the code declares this exit and rule_kinds.py does not name it | `adjudicate_articulation_owner` (ownership): `note_on_the_neighbouring_staff` | 0 / 0 | 0 / 0 | - | open |
 | NOT YET CLASSIFIED | U | the code declares this exit and rule_kinds.py does not name it | `adjudicate_glyph_owner` (ownership): `ledger_over_stem`, `range_impossible_by_part` | 0 / 0 | 12 / 2 | - | open |
 | NOT YET CLASSIFIED | U | the code declares this exit and rule_kinds.py does not name it | `adjudicate_half_note_head_place` (position): `half_note_head_read`, `half_note_head_seen_again`, `half_note_head_place_contested`, `half_note_head_reader_silent`, `half_note_box_holds_no_read_head`, `half_note_head_read_has_no_box_left`, `half_note_second_left_as_it_is`, `half_note_accidental_beside_it_unbound`, `half_note_far_head_left_to_its_ledgers` | 0 / 0 | 0 / 0 | - | open |
 | NOT YET CLASSIFIED | U | the code declares this exit and rule_kinds.py does not name it | `adjudicate_empty_bar_whole_rest` (rest_search): `other_players_whole_rest_hangs_from_a_lower_line` | 0 / 0 | 0 / 0 | - | open |
@@ -397,7 +398,6 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `meter_object.py` | C | the printed meter measured as ONE object (two digits blocked out together) | Sean 2026-10-20 (2.177) | retires with 2.205 |
 | `movements.py` | A | a meter or key carry never crosses a movement boundary | ROADMAP 4.2 | kept |
 | `name_above.py` | U | NOT YET CLASSIFIED | - | open |
-| `no_writer_marks.py` | U | NOT YET CLASSIFIED | - | open |
 | `not_a_note_first.py` | U | NOT YET CLASSIFIED | - | open |
 | `not_dropped.py` | U | NOT YET CLASSIFIED | - | open |
 | `one_chord.py` | U | NOT YET CLASSIFIED | - | open |
@@ -451,6 +451,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `adjudicators/inside_meter.py` | C | a box on the printed meter's ink is the meter's | Sean 2026-10-20 (2.177, flag OFF) | retires with 2.205 |
 | `adjudicators/key_slots.py` | A | the key-signature SLOTS of a header and what may not stand in them (no rest or note before the key) | Sean 2026-10-12 (page-facts s2) | kept |
 | `adjudicators/letter_cover.py` | C | a head or rest box whose ink the second look read as dynamic letters | Sean 2026-10-13 (2.107) | retires with 2.205 |
+| `adjudicators/neighbour_staff_owner.py` | U | NOT YET CLASSIFIED | - | open |
 | `adjudicators/unison_two.py` | A | a head with a stem each way is TWO notes | Sean 2026-10-19 (2.175), convention assumed | kept |
 
 ## Unsure: for Sean
@@ -478,6 +479,7 @@ I could not tell the kind of these from the code and the docs, and did not guess
 - **NOT YET CLASSIFIED** (`adjudicate_notehead_is_not_a_notehead`: `taller_than_one_head`, `claimed_by:word`, `claimed_by:bracket`, `claim_narrowed:word`, `claim_narrowed:bracket`, `claimed_by:whole_rest`, `claimed_by:dot`, `claimed_by:dynamic`, `claimed_by:rest`, `claimed_by:accidental`, `claimed_by:articulation`, `claimed_by:text`, `claimed_by:beam`, `stem_end_ink_claimed`, `stem_end_ink_unladdered`, `stem_end_ink_only`, `stem_end_ink_disagrees`, `owner_refused`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
 - **NOT YET CLASSIFIED** (`adjudicate_accidental_owner`: `owner_refused`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
 - **NOT YET CLASSIFIED** (`adjudicate_arc_kind`: `arc_ends_unread`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
+- **NOT YET CLASSIFIED** (`adjudicate_articulation_owner`: `note_on_the_neighbouring_staff`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
 - **NOT YET CLASSIFIED** (`adjudicate_glyph_owner`: `ledger_over_stem`, `range_impossible_by_part`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
 - **NOT YET CLASSIFIED** (`adjudicate_half_note_head_place`: `half_note_head_read`, `half_note_head_seen_again`, `half_note_head_place_contested`, `half_note_head_reader_silent`, `half_note_box_holds_no_read_head`, `half_note_head_read_has_no_box_left`, `half_note_second_left_as_it_is`, `half_note_accidental_beside_it_unbound`, `half_note_far_head_left_to_its_ledgers`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
 - **NOT YET CLASSIFIED** (`adjudicate_empty_bar_whole_rest`: `other_players_whole_rest_hangs_from_a_lower_line`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
@@ -519,7 +521,6 @@ I could not tell the kind of these from the code and the docs, and did not guess
 - **`loss_ledger.py`**: not classified.
 - **`lost_notes_rank.py`**: not classified.
 - **`name_above.py`**: not classified.
-- **`no_writer_marks.py`**: not classified.
 - **`not_a_note_first.py`**: not classified.
 - **`not_dropped.py`**: not classified.
 - **`one_chord.py`**: not classified.
@@ -553,6 +554,7 @@ I could not tell the kind of these from the code and the docs, and did not guess
 - **`adjudicators/accidental_twin_ink.py`**: not classified.
 - **`adjudicators/beam_piece_ink.py`**: not classified.
 - **`adjudicators/claim_final.py`**: not classified.
+- **`adjudicators/neighbour_staff_owner.py`**: not classified.
 
 ## How this page stays true
 
