@@ -5454,3 +5454,37 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: f078 was not re-exported on the final head (ON equalled unset before the blue-key fix, which only adds
   under ON); Novello compiled with 4 LilyPond "programming error" lines, the unset arm not checked for the same; Brahms
   bar 189 itself.
+
+## 2.651 final: a tie across a barline between two far heads is decided by their ledger counts, not by their boxes' heights -- QUEUED for the second combined landing run (2026-12-24 22:55; Opus; lane head 8ea05af96; STAGED ADJUDICATE, `ownership._page_binding` and the new `far_tie_by_ledger_count.py`; the manager scored the nine saved comparisons himself and read the one seen -> wrong row)
+- CAUSE (the lane's): the binder took each far head's place from its ledger count and then compared the two BOXES'
+  heights as a second witness; boxes more than a quarter of a space apart refused `step_conflict` though both counts
+  named the same line or space. A box overruled the ink count (against page-facts: a far head is placed by its ledger
+  lines only). The tie was lost and with it the accidental the tie carries into the next bar. PROCESS LESSON: the count
+  already records how it found the head's last line, but only inside a reason string -- the source should be a field
+  (this is lane 2.650's round 2 list, `line_how`).
+- MANAGER'S SCORING (switch unset against ON, the lane's saved files): Litolff p1 -- tie wrong -> right 1 (Flutes 44
+  E-flat 6), slur seen -> right 1, and ONE tie seen -> wrong: Flutes 44 C6, whose blue dashed curve was this E-flat's
+  arc all along; the C6 is now plain with its own tie still missing, IN A BAR THAT CARRIES THE RED WORD "arc: tie or
+  slur unread" in both arms -- marked, so it does not hold the lane; its own arc is bound in neither arm and goes on
+  the ledger by its own cause. p3 -- pitch wrong -> right 3 (Oboe 90, 91, 92 A-flat to A), tie unwritten -> right 2,
+  wrong -> right 1. p8 -- two blue curves become plain ties (Bassoon 254, Viola 251), both right. p9 -- pitch wrong ->
+  right 3 (Flute 299 F-sharp, Oboe 298 and 299 A), ties 3 right. pp 2, 5, 7 and Brahms pp 1, 4: nothing moved. Right
+  -> wrong 0, unwritten -> wrong 0. Judged totals identical in both arms on all four records.
+- OFF THE TRUTH PAGES: Brahms p0 Horn 4-5 and 6-7 go from blue curves to plain ties (the lane looked at the crop; the
+  manager did not). Novello byte-identical.
+- INK OR BOX: the two places count only where the ledger count found the head's last line on the head's own ink or the
+  2.635 own-ink reader placed it; every way of finding the line that is a box answer is refused by name. No distance is
+  used. The bar is the cell each head was read in; the stop note must be in the next cell.
+- PLAIN, NOT BLUE (the lane's proposal, taken by the manager): 46 of 47 ties written today in this situation that he
+  has judged are his; all 11 this rule wrote are his on truth or on the page; the 2.637 ink judge re-reads each and
+  turned one blue on its own rule. Where the two counts differ the rule does not fire. A mode switch
+  (`..._MODE=guessed`) writes them blue if a page shows otherwise.
+- TESTS: 36 of its own from real captured verdicts (the six lost bind; Violin I 43 inside one bar stays refused; 11
+  arcs whose counts differ stay refused; 8 written ties found at the box are refused by the rule); ten guards each
+  removed, a test fails each time. The tie binder's 36 test files plus the registry and flag checks: 532 passed, 1
+  failed (its flag row's form), fixed, 17 passed. WHOLE FAST TIER NOT RUN (Sean "Yes": the combined landing run).
+- LEFTOVERS BY CAUSE: five right ties whose two counts differ (a ledger-count fault); the "7 box-path ties not his" are
+  2 arcs, both p3 Bassoon, probably the probe's own matching -- not traced; ties already written whose count was found
+  at the box are box answers written plain, untouched; p1 Flute 44 C6's own arc.
+- NOT VERIFIED: only f078's unset arm was compared byte-for-byte with main; the guessed mode was not run on pages; the
+  page reads ran one commit before the final head (the later commit is one cell of the flags doc).
