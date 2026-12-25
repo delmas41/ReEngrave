@@ -793,7 +793,7 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
                     and SX.dropped_head_marks_mode() == "spot"):
                 _attach_dropped_head_spots(cell.dropped_heads, streams, events)
             if red is None and cell is not None and not condensed and SX._snw.enabled():
-                _attach_seen_mark_words(SX._snw.seen_marks_of(cell), streams, events)       # ROADMAP 2.640 (built OFF): the MusicXML twin's red words
+                _attach_seen_mark_words(SX._snw.seen_marks_of(cell), streams, events)       # ROADMAP 2.640 (LANDED ON 2026-12-24): the MusicXML twin's red words
 
             if (len(events) == 1 and events[0].get("kind") == "rest"
                     and (events[0].get("rest") or {}).get("measure_rest")):
@@ -952,7 +952,7 @@ def _unread_marks_suffix(ev: Dict[str, Any], counters: Optional[Dict[str, int]])
     from . import not_dropped as _ND      # ROADMAP 2.594 rule 2 (default ON since 2026-12-17): an arc left open, on a note with no arc -- the same words as the MusicXML
     arc += [w for w in _ND.open_arc_words(ev) if w not in arc]
     spot = list(ev.get("unread_spot_words") or ())
-    seen = list(ev.get("seen_mark_words") or ())       # ROADMAP 2.640 (built OFF: never set)
+    seen = list(ev.get("seen_mark_words") or ())       # ROADMAP 2.640 (LANDED ON 2026-12-24; =0: never set)
     if counters is not None:
         counters["arcs_marked_for_an_unread_note"] = counters.get("arcs_marked_for_an_unread_note", 0) + len(arc)
         counters["dropped_head_spots_marked"] = counters.get("dropped_head_spots_marked", 0) + len(spot)
@@ -1414,7 +1414,7 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
     arcs_dropped = collections.Counter(arcs_dropped) + collections.Counter(
         SX._pair_arcs(rec, parts, counters))
     wedges_dropped = collections.Counter(SX._place_wedges(rec, parts, counters))
-    SX._file_seen_not_written(rec, parts, fermatas_dropped, artics_dropped, ornaments_dropped, wedges_dropped)     # ROADMAP 2.640 (OFF: files nothing)
+    SX._file_seen_not_written(rec, parts, fermatas_dropped, artics_dropped, ornaments_dropped, wedges_dropped)     # ROADMAP 2.640 (=0: files nothing)
 
     offsets, numbering = SX._document_bar_offsets(parts, SX._number_line_held_runs(rec))     # held staves: 2.527 + 2.551 (empty when turned off)
     spans = None if offsets is None else SX._spans_from_numbering(numbering)

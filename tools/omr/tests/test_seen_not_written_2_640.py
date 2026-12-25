@@ -67,13 +67,16 @@ def _clean():
     N._DISABLED.clear()
 
 
-def test_the_switch_is_off_unless_set(monkeypatch):
+def test_the_switch_is_on_unless_set_off(monkeypatch):
+    """LANDED ON 2026-12-24 (deny-list): unset, empty and 1 are ON; 0/false/no/off are OFF."""
     monkeypatch.delenv(N.ENV, raising=False)
-    assert not N.enabled()
-    monkeypatch.setenv(N.ENV, "1")
     assert N.enabled()
-    monkeypatch.setenv(N.ENV, "0")
-    assert not N.enabled()
+    for v in ("", "1", "true", "yes", "on"):
+        monkeypatch.setenv(N.ENV, v)
+        assert N.enabled(), v
+    for v in ("0", "false", "no", "off", " OFF "):
+        monkeypatch.setenv(N.ENV, v)
+        assert not N.enabled(), v
 
 
 def test_brahms_hidden_accents_get_their_word_in_the_bar_of_the_note_under_them():

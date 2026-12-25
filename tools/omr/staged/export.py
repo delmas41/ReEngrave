@@ -78,7 +78,7 @@ from .adjudicators.rhythm import (METER_RETURN_NOT_READ_REASON, PLAYERS_APART_AT
                                   wind_players_keep_their_lines_enabled)
 from .record import Q, meter_at
 from . import staccato_ink as _staccato_ink        # ROADMAP 2.629 rule C (one printed dot written once)
-from . import seen_not_written as _snw              # ROADMAP 2.640 (built OFF): a mark seen and not written gets a red word at its spot
+from . import seen_not_written as _snw              # ROADMAP 2.640 (LANDED ON 2026-12-24): a mark seen and not written gets a red word at its spot
 
 
 #: `OMR_HOLD_OUT_UNIDENTIFIED` and `OMR_METER_SEGMENTS` — PROMOTED at roadmap
@@ -1760,7 +1760,7 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
         _decide_wind_voice_bars(rec, runs, divisi_out)       # ROADMAP 2.519: AFTER `_attach_unplaced` (a refused glyph stops the voices being placed in time)
     rec.__dict__["_dropped_heads_filed"] = _file_dropped_heads(rec, runs, fates)     # ROADMAP 2.333: files nothing while the flag is off
     if _snw.enabled():
-        rec.__dict__["_snw_fates"] = dict(fates)       # ROADMAP 2.640 (built OFF): the rests' fates, read after the wedges are placed
+        rec.__dict__["_snw_fates"] = dict(fates)       # ROADMAP 2.640 (LANDED ON 2026-12-24): the rests' fates, read after the wedges are placed
     rec.__dict__["_place_refused"] = _RBR.refused_fates(fates)     # ROADMAP 2.464: the boxes placement did not write, for the red-bar reasons (read only)
     # ⚠️ AN EQUALITY, and it is not decoration: it is the only thing that
     # catches a refusal added later at one call site and not the other, which
@@ -9538,7 +9538,7 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                                 lines.append(_dropped_head_spot_xml(_dropped_head_onset(_d, _streams, divisions)))
                                 counters["dropped_head_spots_marked"] += 1
                         _seen = _snw.seen_marks_of(cell_here) if (run.condensed_from is None and _snw.enabled()) else []
-                        for _s in _seen:          # ROADMAP 2.640 (built OFF): a mark seen and not written -- its red word at its spot
+                        for _s in _seen:          # ROADMAP 2.640 (LANDED ON 2026-12-24): a mark seen and not written -- its red word at its spot
                             lines.append(_snw.spot_xml(_s["word"], _dropped_head_onset(_s, split[0] if split[0] is not None else [events], divisions),
                                                        UNREAD_BAR_MARK_COLOR))
                             counters["seen_mark_words_written"] += 1
@@ -11737,7 +11737,7 @@ def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str,
 
 def _file_seen_not_written(rec: Record, parts: Sequence[Sequence[StaffRun]], fermatas_dropped: Dict[str, int], artics_dropped: Dict[str, int],
                            ornaments_dropped: Dict[str, int], wedges_dropped: Dict[str, int]) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.640 (`OMR_SEEN_AND_NOT_WRITTEN_GETS_A_RED_WORD`, built OFF: returns None and files nothing): after every mark is placed, file
+    """ROADMAP 2.640 (`OMR_SEEN_AND_NOT_WRITTEN_GETS_A_RED_WORD`, LANDED ON 2026-12-24; =0 returns None and files nothing): after every mark is placed, file
     each in-scope mark EXPORT did not write onto its spot's bar (`seen_not_written.file_marks`); its per-mark reasons must equal the place
     functions' own counts, reason by reason, or this RAISES (a reason added to a place function and not to the per-mark reading)."""
     if not _snw.enabled():
@@ -13130,7 +13130,7 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     # hairpins overlapping in one part need two levels, which no per-measure
     # pass can see. Unlike the arcs it needs no merge -- see `_place_wedges`.
     wedges_dropped = collections.Counter(_place_wedges(rec, parts, counters))
-    snw_report = _file_seen_not_written(rec, parts, fermatas_dropped, artics_dropped, ornaments_dropped, wedges_dropped)     # ROADMAP 2.640 (OFF: None)
+    snw_report = _file_seen_not_written(rec, parts, fermatas_dropped, artics_dropped, ornaments_dropped, wedges_dropped)     # ROADMAP 2.640 (=0: None)
 
     # ⚠️ BEFORE any measure is rendered and AFTER the join, because the number
     # line is a fact about the DOCUMENT's systems while what gets written on it

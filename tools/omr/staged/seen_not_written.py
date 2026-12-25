@@ -1,5 +1,5 @@
 """ROADMAP 2.640 -- EVERY MARK WE SAW IS WRITTEN, OR A RED WORD STANDS AT ITS SPOT SAYING WHAT WAS SEEN.
-STAGED path, EXPORT stage only. Switch `OMR_SEEN_AND_NOT_WRITTEN_GETS_A_RED_WORD`, built OFF (allow-list: 1/true/yes/on); unset = today's file, byte for byte.
+STAGED path, EXPORT stage only. Switch `OMR_SEEN_AND_NOT_WRITTEN_GETS_A_RED_WORD`, LANDED ON 2026-12-24 (deny-list: off only for 0/false/no/off; unset is ON).
 
 THE CAUSE. EXPORT's place functions (`export._place_fermatas`, `_place_articulations`, `_place_ornaments`, `_place_wedges`) and `_place_notes`
 (rests) COUNT a mark they cannot hang on a written carrier -- `fermata_owning_glyph_not_written`, `artic_no_notehead`, a hairpin whose anchor
@@ -50,8 +50,8 @@ ENV = "OMR_SEEN_AND_NOT_WRITTEN_GETS_A_RED_WORD"
 
 
 def enabled() -> bool:
-    """ROADMAP 2.640, built OFF: on only for 1/true/yes/on (allow-list); unset is OFF and the file is today's."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.640, LANDED ON 2026-12-24: on unless 0/false/no/off (deny-list); unset and empty are ON."""
+    return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 #: the kinds this rule marks (the dry run's choice; see the module docstring for the kinds left out and why)
