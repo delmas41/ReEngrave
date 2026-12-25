@@ -6303,3 +6303,31 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   on an unseen page stops that read's export loudly; the gathered record is already saved by then, so the cost is a
   re-export after a fix, not a lost gather.
 - THE PAGE: `out/print/layers-1225/layers.html` with seven views (on the branch); the manager looked at views 1 and 5.
+
+## THE EVERY-LAYER ACCOUNT AND CLEAN-UP ROUND 2 LANDED ON THE SIXTH SHARED TEST RUN (2026-12-25 09:27; a fresh Sonnet conductor; main ebc9ad7b2; the manager verified on main: both lane heads 6353dee0d and 7ae7f38e6 and both merges 90dbf50cb and 1ce6f8615 are ancestors, the tier's own summary line read, the one test repair read, `staged.check` TOTAL 253 with `stale_default_text` 0, `flow_map --check` current, `docindex --check` 0/0/0, the two removed predicates gone and the account's hooks present from a fresh python)
+- LANDED, no switch and no default changed (STAGED): 2.655 round 2 (merge 90dbf50cb: `OMR_DIRECTION_TEXT_SCAN_GATE` and
+  `OMR_WHOLE_REST_STEM_RULE` removed, four copied helpers kept once, small dead things); 2.656 round 2 (merge 1ce6f8615: every
+  read writes the every-layer account beside its file). Authority: Sean 12-25 "Yes wire the account into every read", his
+  clean-up request, 12-14 "Land anything that is finished and meets our general criteria", 12-25 "Standing rule". No merge
+  conflict in either [conductor].
+- THE FAST TIER on the merged tree, ONE run: 6 failed, 15,578 passed, 15 skipped, 6 xfailed, 17 min 9 s. All six in two
+  files (`test_dropped_head_marks_2_333.py` x5, `test_lilypond_unread_note_marks_2_345.py` x1), one cause, lane 2.656: its new
+  filing line in `export._file_dropped_heads` reads the staff run's page, system and staff, and the test's stand-in `_Run`
+  carried only `cells` (the real `StaffRun` carries all three). Repair: the stand-in takes and stores its place; no assertion
+  changed (the manager read the diff). The two files then pass; THE WHOLE TIER WAS NOT RE-RUN after the repair (a test file
+  only). The manager re-ran those two files with three of the lanes' own on main: 71 passed.
+  PROCESS LESSON: the lane's own set (165 files) missed the two files that call the function it changed through a stand-in --
+  a lane that adds a line reading a new attribute of an object runs every test that builds a stand-in of that object
+  (`git grep "class _Run\|_file_dropped_heads" tools/omr/tests`). The failure is also one live case of the lane's own
+  warning: a filing line that raises stops the export.
+- PROOF READ on the merged tree (Brahms br014, saved gather, all five stages, every switch unset): `.musicxml` 822,628 bytes
+  and `.ly` 58,186 bytes, both IDENTICAL to main's before the landing; the account was written beside the file (727,210
+  bytes): 512 marks not in the written file -- 118 in a bar marked red, 244 reason filed and the file silent, 150 no reason
+  on record, 0 end not known [conductor's `cmp` and `layers left`; the manager read the status file].
+- CHECKS: `staged.check` 255 -> 253 (wiring 88 -> 87 from the removed `KNOWN_GAPS` entry; `staged.trace` 3 -> 2, the
+  EXPORT-BY-REASON gap closed); reach 0 unaccounted, 0 unregistered; no flags-page row left for the two removed switches.
+  Two comments in `tools/omr/staged/budget.py` still name the removed scan-gate switch (left).
+- WHAT MOVED IN THE WRITTEN FILES: nothing, by design -- both lanes are byte-identical on all five saved reads. Twenty-five
+  switches ON since the 20261223-night re-gather, none measured on a whole movement.
+- NOT VERIFIED: no fresh gather ran with the account wired; the scan-gate removal and the two GATHER-side helper merges have
+  no page proof; the proof read at landing covers Brahms only (the lanes' own five-read proofs are on their branches).
