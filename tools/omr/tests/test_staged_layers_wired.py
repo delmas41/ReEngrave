@@ -280,3 +280,68 @@ def test_the_account_goes_beside_the_file_and_a_failure_is_said_not_hidden(doc, 
     (tmp_path / "a-file").write_text("not a folder")
     bad = L.write_at_end_of_read(dict(record=doc["rows"]), None, tmp_path / "a-file" / "x.musicxml", say=said.append)
     assert bad["path"] is None and "error" in bad and "WAS NOT WRITTEN" in said[1]
+
+
+# ───────────── the filing goes to the holder of the report it belongs to, and to nobody else ─────────────
+
+def _export_the_four_bars(doc):
+    """The real exporter on the four bars' own rows. Their staves' names are not among the rows, so it writes no note and files why."""
+    from tools.omr.staged import export as X
+    rows = doc["rows"]
+    result = {"record": {k: rows[k] for k in ("observations", "abstentions", "verdicts")}, "summary": {}}
+    xml, report = X.to_musicxml(result)
+    return X, result, xml, report
+
+
+def test_the_exporter_hands_its_filing_only_to_the_holder_of_that_report(doc, tmp_path):
+    X, result, _xml, report = _export_the_four_bars(doc)
+    filing = X.filing_of(report)
+    assert filing is not None and filing.summary() == report["filed"] and filing.marks
+    assert X.filing_of(dict(report)) is filing                           # the caller's own copy of that report
+    assert X.filing_of(json.loads(json.dumps(report, default=str))) is None      # the same words read back from disk: not that call
+    assert X.filing_of(None) is None and X.filing_of({}) is None
+    out = L.write_at_end_of_read(result, report, tmp_path / "now.musicxml")
+    assert out["filed"] is True
+    _x2, later = X.to_musicxml(result)                                   # another export ran since
+    assert X.filing_of(report) is None and X.filing_of(later) is not None
+    stale = L.write_at_end_of_read(result, report, tmp_path / "stale.musicxml")
+    assert stale["filed"] is False
+    assert {t["end"] for t in L.load(stale["path"])["things"]} == {E[9]}        # 'end not known', never the later read's ends
+
+
+def test_the_trace_answers_for_one_mark_from_the_exporters_own_row(doc):
+    X, result, _xml, report = _export_the_four_bars(doc)
+    filing = X.filing_of(report)
+    key = sorted(filing.marks)[0]
+    rec = None                                                           # the answer is the exporter's row; the record is not consulted for it
+    got = T._export_outcome(rec, key, report)
+    assert got["state"] == "filed_by_the_exporter" and got["filed"] == filing.marks[key]
+    assert T._export_outcome(rec, "glyph/0/0/0/0/999", report)["state"] == "the_exporter_filed_nothing_of_this_subject"
+    assert T._export_outcome(rec, key, None)["state"] == "declined"                                  # nobody asked the exporter
+    back = json.loads(json.dumps(report, default=str))                                               # a report with no filing behind it
+    assert T._export_outcome(rec, key, back)["state"] == "report_is_by_reason_not_by_subject"
+    assert "EXPORT-BY-REASON" not in T.KNOWN_GAPS and not [p for p in T.problems() if p.startswith("EXPORT-BY-REASON")]
+
+
+# ───────────── the ink a mark is given: the record names a boxed mark's ink by the mark's own key ─────────────
+
+def test_a_boxed_marks_ink_strokes_are_counted_from_the_owner_rows(doc, acct):
+    """ADJUDICATE's stroke owner names the owner of a page-wide reader's ink by the id of the row that claimed it and the owner of a boxed
+    mark's ink by the mark's own key. Round 1 followed only the ids, so no note ever showed the ink it was given (0 of 3,700 on these pages)."""
+    strokes = doc["rows"]["strokes"]
+    heads = [x for x in strokes if x[3] == "head"]
+    assert heads and sum(1 for x in heads if x[4]) >= 30                 # a head stroke names the head that holds it
+    assert all(o.startswith("glyph/") for x in heads for o in x[4])
+    assert any(x[3] == "barline" and x[4] and x[4][0].startswith("staff/") for x in strokes)      # a page-wide reader's ink: named through its row
+    things = _things(acct)
+    inked = {k: t["ink"] for k, t in things.items() if t.get("ink")}
+    assert things["glyph/4/0/4/0/5"]["ink"] == 1 and things["glyph/4/0/4/0/9"]["ink"] == 2
+    assert "ink" not in things["glyph/4/0/4/0/3"]                        # a second box of the same head: the ink went to the box that is written
+    assert sum(inked.values()) == sum(1 for x in strokes for o in x[4] if o in things)       # every owner row of a mark is counted once
+    # the mapping itself, from a record's own owner row (the same shape the read files)
+    rec = dict(observations=[dict(id="obs:1", subject="staff/4/0/0", quantity="barline")], abstentions=[],
+               verdicts=[dict(id="ver:1", subject="cell/4/0/4/0", quantity="stroke_owner", outcome="decided",
+                              detail=dict(strokes={"2": ["decided", "barline", ["obs:1"], "area"], "12": ["decided", "head", ["glyph/4/0/4/0/5"], "single"],
+                                                   "13": ["decided", "head", ["obs:404"], "single"]}))])
+    got = {x[1]: x[4] for x in L.rows_of_record(rec)["strokes"]}
+    assert got == {"2": ["staff/4/0/0"], "12": ["glyph/4/0/4/0/5"], "13": []}    # an id that names no row gives no owner: never guessed

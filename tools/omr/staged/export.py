@@ -1044,9 +1044,26 @@ GUARD_HITS: Dict[str, int] = collections.Counter()
 GUARD_LOG: List[Dict[str, Any]] = []
 
 #: ROADMAP 2.656 r2 -- the filing of the `to_musicxml` call now running (`mark_ends.Filing`); None outside one (a direct call of `build` or of a
-#: placer, as `lilypond` makes, files nothing). `LAST_FILING` is the filing of the last call that returned, for a caller that passed none.
+#: placer, as `lilypond` makes, files nothing). `LAST_FILING` is the filing of the last call that returned and `LAST_REPORT` the very report object that
+#: call returned: `filing_of(report)` hands the filing to whoever holds THAT report, and to nobody else.
 _FILED: Optional["_ME.Filing"] = None
 LAST_FILING: Optional["_ME.Filing"] = None
+LAST_REPORT: Optional[Dict[str, Any]] = None
+
+
+def filing_of(report: Any) -> Optional["_ME.Filing"]:
+    """What the exporter filed while it wrote the file `report` belongs to (ROADMAP 2.656 r2) -- only for the report object the last
+    `to_musicxml` call returned. None for any other report (an older call's, one read back from disk): never another read's filing."""
+    if report is None or LAST_REPORT is None:
+        return None
+    if report is LAST_REPORT:
+        return LAST_FILING
+    # a caller's own copy of that report still carries the very `filed` summary object that call made
+    try:
+        mine = report.get("filed")
+    except AttributeError:
+        return None
+    return LAST_FILING if (mine is not None and mine is LAST_REPORT.get("filed")) else None
 
 
 def _file(sub: Any, what: str, why: Any = "", by: str = "", to: Any = None) -> None:
@@ -1068,7 +1085,7 @@ def _filed_export(fn):
 
     @functools.wraps(fn)
     def run(result: Dict[str, Any], filing: Optional["_ME.Filing"] = None) -> Tuple[str, Dict[str, Any]]:
-        global _FILED, LAST_FILING
+        global _FILED, LAST_FILING, LAST_REPORT
         prev, _FILED = _FILED, (filing if filing is not None else _ME.Filing())
         try:
             xml, report = fn(result)
@@ -1078,7 +1095,7 @@ def _filed_export(fn):
             _FILED.problems.update(_FILED.check_against(xml))    # the control: every note, bar and red mark of the file was filed by the bar that wrote it
             _file_report_decisions(report)
             report["filed"] = _FILED.summary()
-            LAST_FILING = _FILED
+            LAST_FILING, LAST_REPORT = _FILED, report
             return xml, report
         finally:
             _FILED = prev
@@ -1100,7 +1117,9 @@ def _file_report_decisions(report: Dict[str, Any]) -> None:
     bars("_file_dropped_heads", (report.get("dropped_head_marks") or {}).get("list"), lambda b: "bar marked: %s" % b.get("words"))
     for g in (report.get("guess_guard_hits") or {}).get("log") or ():
         _decided("guess guard: %s" % g.get("guard"), g.get("glyph"),
-                 "plain" if g.get("plain") else "kept %s%s" % (g.get("kept"), "; replaced by %s" % g.get("added") if g.get("replace") else "; %s added beside it" % g.get("added")),
+                 ("plain" if g["plain"] else "not plain: the bar holds other ink (%s)" % ", ".join(sorted({str(b[2]) for b in g.get("boxes") or () if len(b) > 2}) or ["not said"]))
+                 if "plain" in g else
+                 "kept %s%s" % (g.get("kept"), "; replaced by %s" % g.get("added") if g.get("replace") else "; %s added beside it" % g.get("added")),
                  None, "two guesses met on one mark" if "plain" not in g else "a whole rest alone in its bar")
 
 

@@ -454,6 +454,22 @@ def view4(cmp_: Optional[Mapping[str, Any]]) -> str:
     return "".join(out)
 
 
+WHO_BOXED = {"detector": "the first look at the page", "yolo_rescue_stem_head": "a later look at the end of a stem that had no head",
+             "yolo_rescue_lowconf": "a later, less sure look", "yolo_detector_view": "a second look at its own size"}
+
+
+def no_ink_html(wi: Optional[Mapping[str, Any]]) -> str:
+    """The other side of 'all ink claimed': notes and rests that are written although the record gives them no ink of their own."""
+    if not wi or wi.get("written") is None:
+        return ""
+    if not wi["without"]:
+        return '<p class="small">Every written note and rest has ink of its own on record.</p>'
+    return ('<p class="small"><b>Written, with no ink of its own on record:</b> %s of the %s notes and rests that are written. The box was drawn and the note written, '
+            'but the record gives the ink under it to no mark, or to another one: %s.</p>'
+            % (fmt(wi["without"]), fmt(wi["written"]),
+               "; ".join("%s %s%s, boxed by %s" % (fmt(n), esc(k), "s" if n != 1 else "", esc(WHO_BOXED.get(by, words(by)))) for k, by, n in wi["rows"])))
+
+
 def view_left(pubs: Sequence[Mapping[str, Any]]) -> str:
     """What is left on these pages: the marks that stand for themselves and are not in the written file, by reason and by the layer that said so."""
     out = ['<p class="lede">The marks that stand for themselves and are <b>not in the written file</b>, grouped by the reason on record and the layer that gave it. '
@@ -478,9 +494,9 @@ def view_left(pubs: Sequence[Mapping[str, Any]]) -> str:
                 body.append('<tr><td></td><td colspan="3" class="small">and %d more reasons, each on a few marks</td></tr>' % (len(sel) - (40 if end != E[5] else 18)))
         out.append('<div class="pub"><h3>%s <span class="small">%s, pages %s</span></h3><p class="small"><b>%s</b> marks of the music are left: %s in a bar the file marks red, '
                    '%s with the reason on record and the file silent at their place, <b>%s with no reason on record</b>, %s whose end is not known.</p>'
-                   '<table class="kinds"><tr><th></th><th>kind of mark</th><th>the reason on record</th><th>who said so</th></tr>%s</table></div>'
+                   '<table class="kinds"><tr><th></th><th>kind of mark</th><th>the reason on record</th><th>who said so</th></tr>%s</table>%s</div>'
                    % (esc(p["name"]), esc(p["work"]), esc(", ".join(str(x) for x in p["pages"])), fmt(sum(tot.values())), fmt(tot[E[5]]), fmt(tot[E[10]]),
-                      fmt(tot[E[11]]), fmt(tot[E[9]]), "".join(body)))
+                      fmt(tot[E[11]]), fmt(tot[E[9]]), "".join(body), no_ink_html(p.get("no_ink"))))
     return "".join(out)
 
 
@@ -540,6 +556,7 @@ def build_page(spec: Mapping[str, Any]) -> str:
         q["wired"] = all((a.get("kept") or {}).get("filing") for a in accts)
         if q["wired"]:
             q["left"] = L.left_table(accts, p.get("pages"))
+            q["no_ink"] = L.written_without_ink(accts, p.get("pages"))
             want = set(p["pages"]) if p.get("pages") else None
             q["decisions"] = [d for a in accts for d in a["export"]["decisions"] if want is None or L.place_of(d[1] or "")[0] in want or L.place_of(d[1] or "")[0] is None]
             q["export"] = dict(bars=sum(a["export"]["bars"] for a in accts), bars_red=sum(a["export"]["bars_red"] for a in accts),

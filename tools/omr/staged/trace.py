@@ -355,10 +355,24 @@ def _export_outcome(rec: X.Record, key: str,
     if report is None:
         return {"state": "declined",
                 "reason": "no export report supplied (--export to run it)"}
-    # The exporter counts refusals BY REASON, not by subject, so a per-subject
-    # answer is only available for the reasons whose test this module can
-    # re-ask WITHOUT re-implementing the ladder: the verdicts the refusal
-    # reads. Anything else is reported as unknown-for-this-subject.
+    # ROADMAP 2.656 r2: the exporter now FILES what it did with every mark
+    # while it writes (`mark_ends`), and hands that filing to the holder of
+    # the report it returned (`export.filing_of`). So the per-subject answer
+    # is the exporter's own row, never a re-implemented ladder.
+    filing = X.filing_of(report)
+    if filing is not None:
+        note = filing.notes.get(key)
+        rows = filing.marks.get(key) or []
+        if note is not None:
+            return {"state": "written", "bar": note["bar"], "blue": note["blue"],
+                    "not_printed_copy": note["copy"], "filed": rows}
+        if rows:
+            return {"state": "filed_by_the_exporter", "filed": rows,
+                    "placed_in_bar": filing.held.get(key)}
+        return {"state": "the_exporter_filed_nothing_of_this_subject"}
+    # A report with no filing behind it (read back from disk, or an older
+    # export's): the report counts refusals BY REASON, not by subject, and
+    # that is all it can say.
     drops = report.get("notes_not_written") or {}
     return {"state": "report_is_by_reason_not_by_subject",
             "note": "the exporter counts refusals by REASON; per-subject "
@@ -819,13 +833,9 @@ def empty_claims(rec: X.Record) -> Dict[str, Any]:
 #: gap EXISTS; an entry whose problem no longer appears is STALE and fails
 #: `--check`, so a closed gap has to leave.
 KNOWN_GAPS: Dict[str, str] = {
-    "EXPORT-BY-REASON": (
-        "the exporter counts refusals by REASON, not by subject, so a "
-        "per-subject EXPORT outcome is unavailable. Closing it means either "
-        "the exporter recording the refused subject keys, or this module "
-        "re-implementing the ladder -- and the second is the drift "
-        "`_place_notes` documents at 542-against-738. OPEN, and it is a "
-        "decision for whoever owns export.py."),
+    # "EXPORT-BY-REASON" LEFT 2026-12-25 (ROADMAP 2.656 r2): the exporter
+    # records what it did with every subject as it writes (`mark_ends`),
+    # and `_export_outcome` reads that row.
     "NO-TRUTH": (
         "no direction of CORRECTNESS is reported, on either publisher, "
         "because both shared records are SCANS and `page_truth` exists only "

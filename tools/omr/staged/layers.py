@@ -871,6 +871,12 @@ def not_notation(cls: Optional[str]) -> Optional[str]:
     return _NOT_NOTATION[best] if best else None
 
 
+def _is_mark_key(x: str) -> bool:
+    """Is this the key of a mark, staff, bar or page in the record (`glyph/4/0/3/0/13`), and not the id of a row (`obs:000127`)?"""
+    head = x.split("/", 1)[0]
+    return "/" in x and ":" not in head and head in ("glyph", "cell", "staff", "system", "page")
+
+
 def rows_of_record(rec: Mapping[str, Any]) -> Dict[str, Any]:
     """A read's own record as the rows `build` takes, with the two things a lean dump had to carry beside it, read here from the record
     itself: `consulted` (which marks the evidence lists of which decisions name: `considered`, `used`, and `basis` where it is its own list)
@@ -892,27 +898,22 @@ def rows_of_record(rec: Mapping[str, Any]) -> Dict[str, Any]:
                     q_.append(q)
         if q == "stroke_owner" and isinstance(v.get("detail"), dict):
             for k_, s_ in (v["detail"].get("strokes") or {}).items():
-                own_ = sorted({sub_of[i] for i in (s_[2] or []) if i in sub_of}) if len(s_) > 2 and isinstance(s_[2], list) else []
+                # an owner is named by the id of the row that claimed the ink (a page-wide reader's area) or, for a boxed mark, by the mark's own key
+                own_ = sorted({sub_of.get(i) or (i if _is_mark_key(i) else None) for i in (s_[2] or []) if isinstance(i, str)} - {None}) \
+                    if len(s_) > 2 and isinstance(s_[2], list) else []
                 strokes.append([v["subject"], k_, s_[0] if len(s_) > 0 else None, s_[1] if len(s_) > 1 else None, own_[:4]])
     return dict(observations=obs, abstentions=abst, verdicts=verd, consulted=consulted, strokes=strokes, format=rec.get("format"))
 
 
-def account_of(result: Mapping[str, Any], report: Optional[Mapping[str, Any]] = None, filing: Any = None,
-               pages: Optional[Iterable[int]] = None) -> Dict[str, Any]:
-    """THE WIRED ACCOUNT of a read that has just finished: `result` = the read's own result (its record after the last layer), `report` and
-    `filing` = `export.to_musicxml(result, filing=...)`'s. With no `filing` given, the exporter's last one is used only if its summary is the
-    one in `report` (another export ran since: every end is then 'end not known', never another read's)."""
+def account_of(result: Mapping[str, Any], report: Optional[Mapping[str, Any]] = None, pages: Optional[Iterable[int]] = None) -> Dict[str, Any]:
+    """THE WIRED ACCOUNT of a read that has just finished: `result` = the read's own result (its record after the last layer), `report` =
+    the very report `export.to_musicxml(result)` returned. The exporter hands over what it filed while writing only to the holder of that
+    report object (`export.filing_of`); with any other report (an older export's, one read back from disk) every end is 'end not known',
+    never another read's."""
     rows = rows_of_record(result.get("record", result))
-    if filing is None:
-        try:
-            from . import export as X
-            last = getattr(X, "LAST_FILING", None)
-            if last is not None and report is not None and last.summary() == report.get("filed"):
-                filing = last
-        except Exception:
-            filing = None
+    from . import export as X
     return build(rows, report=report, pages=pages, source=dict(result.get("source") or {}) if isinstance(result.get("source"), dict) else {},
-                 filing=filing)
+                 filing=X.filing_of(report))
 
 
 def account_path(written_path: Any) -> str:
@@ -920,14 +921,13 @@ def account_path(written_path: Any) -> str:
     return str(written_path) + ".account.json.gz"
 
 
-def write_beside(result: Mapping[str, Any], xml: Optional[str], report: Optional[Mapping[str, Any]], written_path: Any,
-                 filing: Any = None) -> Dict[str, Any]:
+def write_beside(result: Mapping[str, Any], xml: Optional[str], report: Optional[Mapping[str, Any]], written_path: Any) -> Dict[str, Any]:
     """Write the account of a read beside its written file, at the END of the read, from the read's own record and the exporter's filing
     (never from a side dump, never by exporting again). Returns `{path, bytes, seconds, marks}`. `xml` is not read: the exporter filed what
     it wrote as it wrote it."""
     import time
     t0 = time.time()
-    acct = account_of(result, report, filing)
+    acct = account_of(result, report)
     path = account_path(written_path)
     size = save(acct, path)
     return dict(path=path, bytes=size, seconds=round(time.time() - t0, 2), marks=len(acct["things"]), filed=bool(acct["kept"].get("filing")))
@@ -1264,6 +1264,25 @@ def left_table(accounts: Sequence[Mapping[str, Any]], pages: Optional[Iterable[i
     return [list(k) + [n, said[k]] for k, n in sorted(c.items(), key=lambda kv: (-kv[1], str(kv[0])))]
 
 
+def written_without_ink(accounts: Sequence[Mapping[str, Any]], pages: Optional[Iterable[int]] = None) -> Dict[str, Any]:
+    """THE OTHER SIDE OF 'ALL INK CLAIMED': the notes and rests the file writes to which ADJUDICATE's stroke-owner rows give NO ink stroke
+    -- written from a box whose ink is on record as nobody's, or as another mark's. `{written, without, rows: [kind, who boxed it, marks]}`.
+    Counted from the record's owner rows (record); it reads no ink and no box. None where a read kept no owner rows."""
+    E = EVENTS["EXPORT"]
+    want = _pages(accounts[0], pages) if accounts else None
+    if not accounts or not all((a.get("kept") or {}).get("strokes") for a in accounts):
+        return dict(written=None, without=None, rows=[])
+    c: collections.Counter = collections.Counter()
+    written = 0
+    for a in accounts:
+        for t in a["things"]:
+            if t["kind"] in ("note", "rest") and t["end"] in (E[0], E[1], E[2]) and (want is None or t["pl"][0] in want):
+                written += 1
+                if not t.get("ink"):
+                    c[(t["kind"], t.get("by") or "?")] += 1
+    return dict(written=written, without=sum(c.values()), rows=[list(k) + [n] for k, n in sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))])
+
+
 def render_left(accounts: Sequence[Mapping[str, Any]], pages: Optional[Iterable[int]] = None, title: str = "") -> str:
     """The plain view 'what is left on this page'."""
     E = EVENTS["EXPORT"]
@@ -1281,6 +1300,10 @@ def render_left(accounts: Sequence[Mapping[str, Any]], pages: Optional[Iterable[
         L_.append("%s (%d)" % (end, tot[end]))
         for _e, why, by, kind, n, _s in sel:
             L_.append("  %5d  %-28s %-44s %s" % (n, kind, by[:44], why))
+    wi = written_without_ink(accounts, pages)
+    if wi["written"] is not None:
+        L_.append("WRITTEN WITH NO INK STROKE OF ITS OWN ON RECORD: %d of %d written notes and rests (%s)" % (
+            wi["without"], wi["written"], ", ".join("%s boxed by %s %d" % (k, by, n) for k, by, n in wi["rows"]) or "none"))
     return "\n".join(L_)
 
 
