@@ -4595,3 +4595,57 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   19 (16 and 3; on his pages 10 right, 2 wrong, 3 his page cannot say, 4 unanswered), Novello 5.
 - NOT VERIFIED: nobody looked at crops of the 10 blue arcs; a blue arc is matched to his item by bar and kind (Clarinet
   168's two arcs are not told apart); the full-size Litolff truth is carried and not approved.
+
+## Probe CH, round 2: the four claim gaps closed and "something unread here" re-run (2026-12-24, back 19:41 by the machine clock; the same Opus agent, read-only, outside the pipeline, saved files; STAGED; sheets looked at by the probe only, NOT by the manager; files `probe-CH/r2/`: `stages.py`, `ch2.py`, `table.py`, `touchv.py`, `fa.py`, `survivors.py`, `crops/`): FALSE NOTES ON HIS CLEAN BARS FALL TO 1.3 A PAGE ON LITOLFF AND 0.5 ON BRAHMS; NOVELLO STILL FIRES ABOUT 11 A PAGE BECAUSE TWO OF THE RULES NEED THE WRITTEN FILE
+- CAUSE: half of what still fired in round 1 was ink we HAD read whose meaning the ink map never recorded -- letters of a
+  word we write, bar rests we write by inference, ledger lines, the barline inside its staff. LESSON: two of the gap rules
+  (word letters, inferred bar rests) depend on what the WRITTEN FILE says, so an unread-ink note can only be decided at
+  EXPORT; a GATHER-time signal is blind to them. SECOND LESSON: every first draft of a claim rule took wrong ink (beam
+  edges, hollow-head rims, a tie arc, a letter's crossbar, a word's letters boxed as dynamics) and each was caught by
+  looking at about 30 claims, never by a count.
+- THE GAP RULES, each on its own (px claimed Litolff ; Brahms ; Novello, then wrong claims on a look):
+  (e) A BARLINE'S OWN INK INSIDE ITS STAFF (GATHER; the 2.643 rule extended): where a barline was read or a connector
+  found, the columns of ink running from the top line to the bottom line are the barline's, out to its real thickness;
+  never a column away from a barline place, one that does not span the staff, or a band wider than a barline --
+  40,068 ; 3,833 ; 750; 0 wrong in 30 + 30 + 10. PASSED TO LANE 2.643.
+  (c) LEDGER LINES (GATHER; the record has only `ledgerLine` detector boxes): a short straight line a line's thickness
+  tall, a whole number of spaces outside the staff, drawn across a head or the stub beside one; never inside a staff, a
+  curve, inside a head's box, a beam's edge (it needs paper above and below), inside a word box -- 7,078 ; 3,532 ; 5,962;
+  first draft about 20 wrong in 75, final 0 wrong in 19 + 11 + 15.
+  (a) A WORD'S LETTERS (needs EXPORT): letters chained to a word the file writes, no taller than the word; a dynamic's
+  box takes only its own scraps; never a word the file does not write -- 11,821 ; 5,884 ; 328; final 22 of 22 right on
+  Litolff and Brahms, 1 doubtful of 2 on Novello (a digit of the metronome mark).
+  (b) THE BAR REST THE FILE WRITES BY INFERENCE (needs EXPORT): in a bar the file writes as a bar rest, a
+  whole-rest-shaped block hanging from a line of that staff is the rest's -- 13,407 ; 0 ; 0; 0 wrong in 17. Of the
+  inferred bar rests Litolff 113 of 114 and Brahms 4 of 4 HAVE THE INK (102 hang from the fourth line, 11 from a lower
+  line because two parts share the staff).
+  (d) Stems, beams, flags: NOT re-read (the page stem reader is OFF and not in the 2.632 replay); round 1's stand-in kept.
+- THE SIGNAL, his clean bars flagged with the touch guard (Litolff of 1,971 ; Brahms of 368): round 1 41 ; 5 -> after
+  (e) 41 ; 5 -> (c) 36 ; 5 -> (a) 31 ; 5 -> (b) 14 ; 5 -> with a new guard "a piece no thicker than a staff line lying
+  along one is the line" 14 ; 1. Real-symbol pieces reached stay 26 ; 9. Of the 14 Litolff bars 5 hold a real unread
+  symbol; the 9 false: 4 stem or beam stubs (the stand-in's gap), 2 ledgers at the inner end of a ladder, 1 letter of
+  cresc. boxed on the staff above, 1 speck, 1 dot not in his truth.
+- THE TOUCH GUARD BOTH WAYS: every symbol it drops touches held ink (the trill a ledger box and a barline claim; tremolo
+  slashes their stem; the second p of pp the first; a staccato a head box; the Brahms hairpin a connector; rehearsal
+  letters their frame). "Touches only a vertical stroke" keeps 3 of 10 for 6 more clean bars; "contact no more than 2
+  line thicknesses" keeps 2 of 10 for 16 more. No version keeps them without bringing scraps back: the guard stays
+  strict and those marks belong to their own readers.
+- EVERY REAL SYMBOL REACHED, BY CAUSE (Litolff 14, Brahms 6): a word boxed then refused 7 ('dimin.' whose letters are
+  also boxed as the dynamics p, m, f; the word at a fermata; part of 'sempre piu p'; the Brahms piu); read but not
+  written 1 (a scrap of 'sempre piu p', p7 -- a 2.639 site); no box at all: staccatos 4, accidentals 2, a wedge, a2
+  marks 4 (letters boxed as a fingering 2, a staccato, a natural), the trill, tremolos 4, the Brahms hairpin; the pp read
+  as p; a word's letters boxed as a head 1; NO READER: the 2 Brahms rehearsal letters.
+- NOVELLO, 36 pieces still firing on 2 pages: real marks the file probably lacks 13 (6 cautionary parentheses -- no
+  reader at all -- and 7 tenuto dashes); ink we hold 23 (9 bar rests and 4 letters of 'espress.' because Novello had no
+  written-file ledger for rules (a) and (b); 9 stems; 1 accidental piece).
+- PROOF OF REACH for "unread ink gets a note at its spot" (holds on Litolff and Brahms, not yet Novello): (1) ink left
+  after every claim, of mark size, not a scrap of held ink, not joined to it, inside the system, not a staff-line sliver:
+  fires on 14 ; 1 clean bars (5 of the 14 real), on 13 ; 8 lost bars (11 ; 6 with a real symbol). (2) THE RULE (ours, not
+  put to Sean): ink that nothing we read accounts for, the size of a mark and standing apart from every mark we read, is a
+  mark we did not read; write a note at its spot. Never a scrap of a mark we read, never ink joined to one, never a staff
+  line, never the page margin. (3) DRY RUN: reaches 20 real symbols, changes no reading, puts a false note in 9 ; 1 clean
+  bars -- about one a page to dismiss. BLOCKED BY: rules (a) and (b) must run at EXPORT; stems need the page stem reader;
+  Novello not met.
+- NOT VERIFIED: the word and bar-rest seeds come from Probe CD's ledger of the written file; rule (d) not run; the look
+  codes are the probe's own; one Litolff bar rest missed by the block test (p1 system 0 staff 0 bar 8). ROUND 3
+  dispatched: Novello with a written file, stems from the record, the two ledger-ladder cases.
