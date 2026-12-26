@@ -8539,3 +8539,63 @@ page's own places", which was not run cleanly.
 
 **NOT VERIFIED.** The harness files no copy rows for a head boxed twice; Brahms is two pages; page images are the binarised cache; Novello
 and the crowding categories rest on the probe's look; results pooled per publisher, no per-kind per-page tables; Clarinets 18 not diagnosed.
+
+## PROBE DF, ROUND 9 (2026-12-26 15:47; ROADMAP 2.673) -- THE NIGHT TREE PUTS 9 OF THE 24 RIGHT; ON THE 15 LEFT THE READER MEASURES SOMETHING THAT IS NOT THE HEAD
+
+Read-only probe (Opus). Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-DF-r9/` (`step0.json`, `rerun_1..3.json`, `step2.json`, `gaps.json`, `c_rerun.py`, `e_step2.py`; sheets
+`sheet_r9_eight_a.png`, `sheet_r9_eight_b.png`, `sheet_r9_others.png`, `ctx_p3_flutes.png`, `sheet_p3_wrong.png`). The manager looked at
+`sheet_r9_eight_a.png` and `ctx_p3_flutes.png` and read his truth rows for Flute bars 98-101 and 110-111 on page 3; the counts are the
+probe's and were NOT recounted. Steps 3 and 4 of the brief (the head question on the corrected ladder; the stack's self-contradiction)
+were NOT RUN.
+
+**CAUSE (the probe's).** On most of the 15 far notes still wrong the reader stands on the wrong line because it reads the head from
+something that is not the head: on a stack of half notes, the detector's box over half a head (Sean's 12-26 words: "the boxes that are
+around the top half of a lower hollow note and the bottom half of an upper hollow note in thirds"); on black chords, a ledger line hidden
+behind the lower head, which the count accepts as one wide gap. Two of the eight may be slips in the carried truth, not reader faults.
+
+**PROCESS LESSON.** The pipeline renders, binarises and DESKEWS a page before reading it; rounds 6-8 re-ran the reader on the raw PDF
+render, which is why round 8 matched only 747 of 882. Rendered the pipeline's way (`preprocessing.render_page`) with each bar's own grid
+(`measure_extractor._cell_line_offset`) the re-run matches every far note the night record placed on pages 1-3: 411 of 411 (line reason
+identical on 410). A probe's re-run is proved against the record before any count is taken from it.
+
+**Step 0 -- what the 12-26 night record holds (RAN; all 882 far notes of round 8 matched).** Put right: 9 of the 24 (Violin I 43, Violin
+157, Flutes 167, 213, 219, 245 -- round 8's six rule-A notes -- plus Bassoons 79, Oboe 87, Trumpets 18). Still wrong at the same place: 15
+(the eight of the edge-line group: Flutes 18, 46, 52, Flute 101, 111, Viola 168, Bassoon 298 E-flat, Violin 224; the four round 8 found
+blue: Flutes 45, Flute 288, Horn 169, Violin 95; Flutes 54; Oboe 111 and Bassoon 298 C4). Moved to another wrong place 0; right notes
+changed 0 of 849. Flutes 46 is still wrong although round 8's re-run said rule A fixes it (a reproduction error of round 8). The blue or
+plain flags are round 8's, not the night's (no night written file was made).
+
+**Why the count stops one line short, note by note (the probe's reading of the crops).**
+- Violin 224 (a half note below the staff; two ledger lines, one above the head and one through its middle; his A3): the box covers only
+  the top half of the head and the head's ink runs into the upper line, so the head is not taken from its ink ("too tall"); the reader
+  falls back to the BOX, whose top edge sits on the first line: "the space below line 1" (B3).
+- Flutes 46, 52 and Bassoon 298 E-flat (half notes a third apart): the box sits on the join or on one half of a head.
+- Flutes 18 (black chords): the lower head hides ledger 3 completely, no end showing on either side; the count accepts a gap of 1.47
+  spaces as one ledger (the others in the chain are 0.83-0.95). `count_ledgers_between`'s limit is 1.5 spaces (`NOTE_GAP_MAX_SPACES`);
+  the hidden-ledger look (`find_rung_in_gap`) runs only for wider gaps and the per-system limit can only widen it.
+- Flute 101 and Flute 111 (page 3): the print shows the boxed heads resting ON TOP of a ledger line with nothing through their middle
+  (ours D6 and B-flat 5; his carried truth E-flat 6 and C6: bar 101 "Bb5+Eb6/4 r/4", answered on the pocket score "145 is good"; bar 111
+  "Eb6/8 Bb5/8*2 C6/8"). POSSIBLE TRUTH SLIPS in answers carried from the pocket score -- a question for Sean, not corrected here.
+- Viola 168: not settled (a black head under a forte sign, ink too tall).
+
+**Step 2 -- measures tried on the staff-side line, each counted both ways.**
+- How far the counted line cuts into the head's ink (page 3, 76 notes): no gap between right and wrong (wrong 0.33, 0.12 of the ledger
+  gap; right up to 0.47). DEAD as a cut-off.
+- A further line through the head's middle showing a free end (rule A's own test), page 3: none on the right notes, none on Flute 101 or
+  111 either (nothing is printed there). Not run on other pages.
+- The widest gap in the chain as "room for one more ledger" (870 notes): >= 1.4 spaces flags 55 right and 5 of 15 wrong; >= 1.45: 38 and
+  3; >= 1.5 x the chain's other gaps: 15 and 2. FAILS its control as a rule.
+- Which part placed the line on the eight: the box on three (Flutes 46, Flute 101, Violin 224); the head's ink on five.
+
+**What survives.** No rule with three numbers. What the failures share: THE HEAD'S OWN INK EXTENT IS WRONG (a box over half a head, or ink
+joined to a ledger or to the next head) on Violin 224, Flutes 46, 52, Bassoon 298 E-flat; a ledger hidden behind a stack mate on Flutes
+18; possibly the truth on Flute 101, 111.
+
+**NEXT MEASUREMENT (round 10).** For every far half note whose ink is "too tall", cut the head where its OUTLINE CLOSES (the white inside
+a half note) instead of at the box; counted both ways on right and wrong notes; it would feed inside `head_ink_box`. Steps 3 and 4 after it.
+
+**One slip by the probe.** It stopped its own background runner with `pkill -f "zsh run_all.sh"` against the no-pkill rule; it reports the
+only process matched was its own runner, and stopped the rest by pid. No lock taken, nothing written in the repository.
+
+**NOT VERIFIED.** Pages 5, 7, 8, 9 not re-run (their gaps come from the night ladder); Viola 168 and Flutes 52's ink not settled; whether
+Flute 101 and 111 are truth slips is the probe's and the manager's reading of the print, not Sean's; Novello and Brahms not looked at.
