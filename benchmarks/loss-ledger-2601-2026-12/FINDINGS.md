@@ -7890,3 +7890,43 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   and bars. It lands only if Bassoon bar 240 comes back right and nothing else right goes wrong.
 - LEFTOVERS, by cause (2.601): a natural's tail touching a pp taken by the pp's ink; the "dim" word box covering only the d;
   an sf hook trimmed on pocket p10; a false head on "sempre"; four sf on f013 still blue where the box ruling guessed.
+
+## LANE 2.672 REPORT (01:34): a held two-note chord on one stem -- if one note is tied the other is too: four lost ties written blue (one also corrects a pitch), nothing right changed, his answers right -> wrong 0; READY TO LAND
+- Opus lane, branch `lane-2.672` at c8838d704, switch `OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH` built OFF (accepts only
+  1/true/yes/on). New `tools/omr/staged/held_chord_ties.py` (pure) and `adjudicators/held_chord_ties.py`
+  (`adjudicate_held_chord_tie`, `Q.HELD_CHORD_TIE`, one verdict per page, ORDER after `head_stem`/`stem_value`); EXPORT
+  `export._held_chord_tie_pairs` with one hook each in `_arc_reading` and `_arc_follows_guess_index` (blue, carrying its
+  reason); `bar_truth.OUR_BLUE_REASON_WORDS` gets the reason word. Whole fast tier NOT run. Scored against the corrected
+  12-24 truth copy.
+- CAUSE (the lane's): the binding reads each tie from its own arc's ink; where one arc of a held two-note chord was missed,
+  that note lost its tie though its partner's tie on the same stem was read -- nothing connected two notes on one stem.
+  PROCESS LESSON: read one page through to the written file before trusting dry-run classes (the file showed two things the
+  dry run could not: the tie carry changes a written pitch, and a tie across two voices is dropped).
+- CHECKED BY THE MANAGER on `l2672/reads/*.musicxml`: unset = absent (the base commit) byte for byte on all five plates;
+  ON against unset -- f013 tie starts 150 -> 151, no pitch changes; f0259 228 -> 230 and ONE pitch (F3 -> F-sharp3); f078 107
+  -> 108, one red word fewer; Brahms and Novello byte-identical to unset. And in `l2672/judged/report.txt`: his judged tiles
+  348 + 263, right -> wrong 0, unwritten -> wrong 0; "LANDING CHECK: judged right->wrong 0, unwritten->wrong 0"; "BAR TRUTH
+  CHECK: right->wrong 0, unwritten->wrong 0"; the one non-zero line: tie wrong -> right 4 (pocket Litolff).
+- WHAT IT WRITES (all blue): Flute 94 B-flat5 (f013), Flute 296 C6 and Bassoon 168 F-sharp3 (f0259), Viola 231 D3 (f078) --
+  each one of his lost ties. Bassoon 168: main wrote the two notes F-sharp3 and F3; with the tie, the existing tie carry
+  (`_record_tie_spans`, not touched) writes bar 169 as F-sharp3 -- right by his bar, blue.
+- THE MANAGER'S RULING ON THE TWO POINTS THE LANE RAISED (ours): (1) the pitch change is not the rule's -- it is the standing
+  convention that a sign lasts through a tie, applied by the tie carry once the tie exists; the result is his pitch and it
+  is blue; it does not hold the lane. (2) Horn 293 D5: the rule decides the tie and EXPORT drops it as
+  `tie_ends_in_two_voices` -- the file's voice split has put two notes ON ONE STEM into two voices, against Sean's 12-25
+  convention (one shared stem = the same rhythm, one voice). Both notes are blue; the tie is not drawn. To the loss ledger
+  by that cause (a decided tie dropped; a one-stem pair written as two voices), not a reason to hold the lane.
+- INK OR BOX: one stem -- ink (`stem_ink_join`) on 1,086 head pairs, the box verdict only where the cell has no stroke at
+  the head (142 pairs); where the ink reader refuses the rule refuses (no fallback to the box). Head place -- the binding's
+  own. Still box, said plainly: whether two boxes are one head; whether something stands between the two chords (box
+  centres); where to look for the mate.
+- REACH: 5 reads, not the probe's 11 -- the probe counted from truth places, the reader's own places settle four plus
+  Bassoon 168. Sean's convention on the dry runs: of 7 seconds on one stem the higher head is on the right in all 7.
+- TESTS (the lane's): 26 tests on real saved rows, each never failing its test when removed; symbol set (176 files) 2,894
+  passed unset and ON; `staged.check` TOTAL 253; `flow_map --check` current.
+- LEFTOVERS, by first cause (2.601): a third box on the stem (Horn 102, Bassoon 251, Clarinet 298); the other head boxed
+  twice (Flute 244); the other head's place only guessed (Horns 53, 54; Oboe 296); no plain tie read on either note (Oboe
+  294); the other note's tie bound elsewhere (Brahms Bassoon 71); Flute 168 E6 (three heads on the stem; new in the
+  corrected truth); and SEVEN Litolff lost ties where both ties are bound and the file still loses one -- an EXPORT cause.
+- MACHINE RULES THE LANE SAYS IT BROKE: a 3.8 GB dry run twice without a slot; `pkill` on its own children twice; a 6 GB
+  copy that took free disk to 29 GB for a moment (deleted).
