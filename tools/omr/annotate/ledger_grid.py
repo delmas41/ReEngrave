@@ -4215,8 +4215,117 @@ def derive_note_first_step(
     ledger_read: bool = False,
     gap_max: "float | None" = None,
     to_ink: bool = False,
+    head_kind: "str | None" = None,
 ) -> dict:
-    """Sean's 2026-10-05 order (see the block comment).
+    """Sean's 2026-10-05 order (see the block comment), with ROADMAP 2.667's two readings of the line through the head, each behind
+    its own switch (`ledger_sides`; both unset = bit-identical):
+
+    RULE A (`OMR_LEDGER_LINE_TAKEN_ONLY_WHEN_NEITHER_SIDE_SHOWS_IT`): a ledger line through a note is taken away only when NEITHER side
+    of the note shows it -- white on each side, or a scrap shorter than a line's end; one clear end, or a side where the line runs under
+    other ink, leaves today's reading alone. NEVER take a line away because one end is hidden. (`_rungs_taken_neither_side`.)
+
+    RULE B (`OMR_HOLLOW_HEAD_STREAK_STANDS_ON_A_LINE`, Sean 2026-12-25): a hollow head (`head_kind` "hollow") whose own ink shows a
+    streak of black with white above and below stands ON a line, the streak's row. NEVER "in a space" from not seeing the streak; where
+    the ink is not one head it is silent. (`_streak_on_line`.)
+    """
+    from . import ledger_sides as _ls
+    taken: list = []
+    if _ls.sides_enabled():
+        rungs_y, taken = _rungs_taken_neither_side(img_gray, head_box, edge_y, sign, spacing, rungs_y, exclude_boxes)
+    kw = dict(exclude_boxes=exclude_boxes, far_side_partner_boxes=far_side_partner_boxes, ledger_not_text=ledger_not_text,
+              text_boxes=text_boxes, edge_vs_through=edge_vs_through, flank_refine_bounded=flank_refine_bounded,
+              look_where_it_must_be=look_where_it_must_be, artic_boxes=artic_boxes, not_ledger=not_ledger, ledger_read=ledger_read,
+              gap_max=gap_max, to_ink=to_ink)
+    res = _derive_note_first_core(img_gray, head_box, edge_y, sign, spacing, rungs_y, **kw)
+    if taken:
+        res = dict(res, taken_neither_side=taken)
+        if res.get("reason"):
+            res["reason"] = str(res["reason"]) + " (" + _ls.TAKEN_NEITHER_SIDE + ")"
+    if head_kind == "hollow" and _ls.streak_enabled():
+        res = _streak_on_line(img_gray, head_box, edge_y, sign, spacing, rungs_y, res, kw)
+    return res
+
+
+def _rungs_taken_neither_side(img_gray, head_box, edge_y, sign, spacing, rungs_y, exclude_boxes):
+    """RULE A (ROADMAP 2.667): the rungs the walk found inside the head's own ink (within `HEAD_INK_BAND_SHARE` of its middle -- the rows
+    `find_note_line_on_ink` calls "through the middle") that show on NEITHER side of the head are taken out before the count.
+    Returns (rungs kept, [[row, left, right, line_px, end_px], ...] taken). Values: the head's extent INK (`head_ink_box`; the box where
+    the ink is not one head names the rows only), each side INK, the sizes INK (staff space and the staff's own line beside the head)."""
+    from . import ledger_sides as _ls
+    keep, taken = list(rungs_y), []
+    try:
+        ink = head_ink_box(img_gray, head_box, spacing, exclude_boxes, sign)
+        bx = tuple(ink["box"]) if ink.get("ok") and ink.get("box") is not None else tuple(float(v) for v in head_box)
+        h = bx[3] - bx[1]; mid = (bx[1] + bx[3]) / 2.0
+        inside = [y for y in keep if abs(float(y) - mid) <= HEAD_INK_BAND_SHARE * h]
+        if not inside:
+            return keep, taken
+        B = _page_bool(img_gray)
+        for y in inside:
+            sk = _ls.side_kinds(B, head_box, float(y), spacing, edge_y)
+            if _ls.neither_side_shows(sk):
+                keep.remove(y)
+                taken.append([round(float(y), 1), sk["sides"][0], sk["sides"][1], sk["line_px"], sk["end_px"]])
+    except (ValueError, IndexError, TypeError):
+        return list(rungs_y), []
+    return keep, taken
+
+
+def _streak_on_line(img_gray, head_box, edge_y, sign, spacing, rungs_y, res, kw):
+    """RULE B (ROADMAP 2.667): where the hollow head's ink is one head and shows the streak, and today's reading does not already stand on
+    the streak's line, the count is made again with the streak's row as the line through the head; it is taken only where that count
+    stands ON that line. Otherwise today's reading stands, with why (`streak` in the result). Values: the head's extent INK, the whites
+    and the streak's row INK, the tolerance a share of the staff space there."""
+    from . import ledger_sides as _ls
+    ink = head_ink_box(img_gray, head_box, spacing, kw.get("exclude_boxes"), sign)
+    if not ink.get("ok") or ink.get("box") is None:
+        return dict(res, streak=dict(read=None, why="ink_not_one_head:%s" % ink.get("why")))
+    ys, why = _ls.streak_row(_page_bool(img_gray), ink["box"], spacing)
+    if ys is None:
+        return dict(res, streak=dict(read=None, why=why))
+    bx = ink["box"]; h = bx[3] - bx[1]; mid = (bx[1] + bx[3]) / 2.0
+    if abs(ys - mid) > HEAD_INK_BAND_SHARE * h:
+        return dict(res, streak=dict(read=None, why="streak_off_the_middle", row=round(ys, 1)))
+    tol = _ls.STREAK_LINE_TOL_SPACES * float(spacing)
+    if res.get("kind") == "on" and res.get("line_y") is not None and abs(float(res["line_y"]) - ys) <= tol:
+        return dict(res, streak=dict(read="agrees", row=round(ys, 1)))
+    r2 = _derive_note_first_core(img_gray, head_box, edge_y, sign, spacing, insert_rung(list(rungs_y), sign, ys, tol_px=tol), **kw)
+    if r2.get("offset") is not None and r2.get("kind") == "on" and r2.get("line_y") is not None and abs(float(r2["line_y"]) - ys) <= tol:
+        out = dict(r2, streak=dict(read="on_the_line", row=round(ys, 1), was=res.get("offset"), was_reason=res.get("reason")))
+        out["reason"] = str(r2["reason"]) + " (" + _ls.STREAK_ON_LINE + ")"
+        return out
+    return dict(res, streak=dict(read=None, why="count_on_the_streak_does_not_fit", row=round(ys, 1), got=r2.get("reason")))
+
+
+_PAGE_BOOL_CACHE: dict = {}
+
+
+def _page_bool(img_gray):
+    """`_page_binary` as True = ink, cached for the page in hand (identity checked, as `_page_binary` does)."""
+    b = _page_binary(img_gray)
+    got = _PAGE_BOOL_CACHE.get("k")
+    if got is None or got[0] is not b:
+        _PAGE_BOOL_CACHE.clear()
+        _PAGE_BOOL_CACHE["k"] = got = (b, np.asarray(b) == 0)
+    return got[1]
+
+
+def _derive_note_first_core(
+    img_gray: "np.ndarray", head_box: "tuple[float, float, float, float]",
+    edge_y: float, sign: float, spacing: float, rungs_y: "list[float]",
+    exclude_boxes: "list[tuple[float, float, float, float]] | None" = None,
+    far_side_partner_boxes: "list | None" = None,
+    ledger_not_text: bool = False, text_boxes: "list | None" = None,
+    edge_vs_through: bool = False,
+    flank_refine_bounded: bool = False,
+    look_where_it_must_be: bool = False,
+    artic_boxes: "list | None" = None,
+    not_ledger: "Callable[[float], object] | None" = None,
+    ledger_read: bool = False,
+    gap_max: "float | None" = None,
+    to_ink: bool = False,
+) -> dict:
+    """`derive_note_first_step` as it reads with both 2.667 switches unset (Sean's 2026-10-05 order).
 
     `to_ink` (ROADMAP 2.312 r2, flag `OMR_LEDGER_COUNT_TO_INK`; False = bit-identical): the note's own line is found on the head's
     INK (`head_ink_box`, `find_note_line_on_ink`), not its box; where the ink is not one head the box reading stands as today.

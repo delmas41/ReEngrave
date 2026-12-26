@@ -868,7 +868,7 @@ class FarHeadPage:
             self.gray, lines, use, subject, nh, self.acc,
             chord_split_rungs_y=rungs, detail_out=detail,
             text_boxes=self.text_boxes, thickness_px=self.thickness, artic_boxes=self.artic_boxes, not_ledger=not_ledger,
-            gap_max=gap_max)
+            gap_max=gap_max, head_kind=head_kind(cls))
         return dict(pos=pos, reason=reason, box_source=box_source,
                     fit=st["fit"], shape_source=self.shape_source,
                     box_used=tuple(use), lines_used=list(lines), detail=detail,
@@ -965,23 +965,26 @@ def read_absolute_position(gray, lines: Sequence[float], box: Sequence[float],
                            artic_boxes: Optional[Sequence[tuple]] = None,
                            not_ledger: Optional[Any] = None,
                            gap_max: Optional[float] = None,
+                           head_kind: Optional[str] = None,
                            ) -> Tuple[Optional[int], str]:
     """(absolute position, reason) of a head outside its staff, read from the
     printed ledgers. `lines` are the staff lines AT the head's x. `detail_out`,
-    when given, receives the note-first reader's line / count (`note_first`)."""
+    when given, receives the note-first reader's line / count (`note_first`).
+    `head_kind` (ROADMAP 2.667, `head_kind(cls)`: "hollow" / "filled" / None) is handed to the note-first reader for the hollow-head
+    streak (`ledger_sides`, flag `OMR_HOLLOW_HEAD_STREAK_STANDS_ON_A_LINE`); None = unknown, the streak rule is silent."""
     with lg.exclusion_rules(connected=EXCLUSION_RULES["connected"],
                             own_box=None,
                             one_sided=EXCLUSION_RULES["one_sided"],
                             jut_from_ink=EXCLUSION_RULES["jut_from_ink"]):
         return _read(gray, lines, box, subject, page_notehead_boxes,
                      page_accidental_boxes, chord_split_rungs_y, detail_out,
-                     text_boxes, thickness_px, artic_boxes, not_ledger, gap_max)
+                     text_boxes, thickness_px, artic_boxes, not_ledger, gap_max, head_kind)
 
 
 def _read(gray, global_lines, box, subject, page_notehead_boxes,
           page_accidental_boxes, chord_split_rungs_y=None,
           detail_out=None, text_boxes=None,
-          thickness_px=None, artic_boxes=None, not_ledger=None, gap_max=None) -> Tuple[Optional[int], str]:
+          thickness_px=None, artic_boxes=None, not_ledger=None, gap_max=None, head_kind=None) -> Tuple[Optional[int], str]:
     ys = sorted(float(v) for v in global_lines)
     if len(ys) < 2:
         return None, "no_staff_lines"
@@ -1075,7 +1078,7 @@ def _read(gray, global_lines, box, subject, page_notehead_boxes,
             flank_refine_bounded=READER_KEYWORDS.get("flank_refine_bounded", False),
             look_where_it_must_be=READER_KEYWORDS.get("look_where_it_must_be", False),
             artic_boxes=artic_boxes, not_ledger=not_ledger, ledger_read=ledger_read_enabled(), gap_max=gap_max,
-            to_ink=lg.count_to_ink_enabled())
+            to_ink=lg.count_to_ink_enabled(), head_kind=head_kind)
         if detail_out is not None:
             detail_out["note_first"] = nf
             detail_out["edge_y"] = edge
