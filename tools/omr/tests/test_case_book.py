@@ -99,7 +99,9 @@ def _head_of(fx: dict, cid: str) -> str:
 def test_oboes_47_plant_on_the_half_note_reader_row_is_caught(lit):
     head = _head_of(lit, OBOES_47)
     base, _ = _outcome(lit, OBOES_47, "book")
-    moved, n = _outcome(lit, OBOES_47, "book", plant=(head, CB.HALF_NOTE_READER_ROW, 1))
+    # one step UP (G5 -> A5): one step down would put the head a second from the E5 on its stem, which the reader leaves as it is
+    # (`half_note_second_left_as_it_is`) -- the plant then changes nothing, rightly, and proves nothing
+    moved, n = _outcome(lit, OBOES_47, "book", plant=(head, CB.HALF_NOTE_READER_ROW, -1))
     assert n == 1, "the plant must move exactly the half-note reader's row of %s" % head
     d = CB.compare(base, moved)
     assert any(x.startswith("written %s" % head) for x in d), "moving the field the decider reads must change the written note: %s" % d
