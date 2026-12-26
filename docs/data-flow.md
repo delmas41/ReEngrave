@@ -902,7 +902,7 @@ Which edition and movement this is; scanned or engraved.
 - `direction_word` read by EVALUATE: `consequences.py:_marking_words`, `consequences.py:_missed_rest_witness`
 - `direction_word` read by EXPORT: `export.py:_other_mark_boxes`
 - `direction_word` read by tools: `seen_not_written.py:_unwritten_marks`
-- `direction_word` read only OFF by default: `adjudicators/text.py:_copy_refused_by_ink`, `adjudicators/text.py:_near_miss_words`, `dynamic_page_read.py:file_page`
+- `direction_word` read only OFF by default: `adjudicators/text.py:_a_word_holds_it`, `adjudicators/text.py:_copy_refused_by_ink`, `adjudicators/text.py:_near_miss_words`, `dynamic_page_read.py:file_page`
 - `direction_word` belongs to: `--mark word`
 
 ### `document_identity` (Q.DOCUMENT_IDENTITY) -- LIVE
