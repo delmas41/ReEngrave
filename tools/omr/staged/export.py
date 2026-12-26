@@ -1758,16 +1758,16 @@ def part_transposition_of(rec: Any, staff_key: str) -> Tuple[Optional[Tuple[int,
     if not v:
         return None, None
     if v.get("outcome") == "decided":
-        return _PT.written_block(v.get("value")), (v.get("reason") if v.get("reason") in _PT.NOTED else None)
+        note = (v.get("value") or {}).get("note") if v.get("reason") in _PT.NOTED else None
+        return _PT.written_block(v.get("value")), ("NOTE:" + str(note) if note else None)
     return None, (v.get("reason") if v.get("reason") in _PT.MARKED else None)
 
 
 def part_transposition_words(reason: str) -> Tuple[str, str]:
     """ROADMAP 2.671: `(colour, words)` of the part's mark -- red "transposition? <reason>" where nothing could be written, blue
-    "octave by default" where a labelled default was written (CLAUDE section 4: nothing uncertain is written unmarked)."""
-    from . import part_transposition as _PT
-    if reason in _PT.NOTED:
-        return GUESS_COLOR, "octave by default"
+    the range step's note where an octave was written by default or turned by the range (CLAUDE section 4: nothing uncertain is written unmarked)."""
+    if reason.startswith("NOTE:"):
+        return GUESS_COLOR, reason[len("NOTE:"):]
     return UNREAD_BAR_MARK_COLOR, "transposition? " + reason.replace("interval_", "").replace("_", " ")
 
 

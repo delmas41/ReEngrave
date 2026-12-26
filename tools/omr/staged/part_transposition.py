@@ -38,7 +38,7 @@ CONVENTION FROM REFERENCES / WHAT WOULD FALSIFY IT / NOT CONFIRMED BY SEAN (the 
   a crook changed without its name printed; a Litolff/Brahms/Novello plate whose horns sound at another octave than the row says.
   RULED BY SEAN 2026-12-25 ("I trust Adler over the others. One way would be able to look at the range."): a horn "in C" or "in B" with
   NO alto/basso word, treble clef, takes Adler's reading (C as written, B-flat a tone lower) as the DEFAULT, and the part's own plainly
-  read notes against the horn's SOUNDING range (`RANGES`, from Adler; unfilled = the test abstains) close the octave
+  read notes against the horn's SOUNDING range (a reading is excluded only on two plainly read notes out of range on two bars) (`RANGES`, Adler p.315: B1-F5, pedals G1-Bb1 in range) close the octave
   (`octave_by_range`). HELD (abstain, nothing written, the part marked with its reason; `HELD_BY_CLEF`): ANY horn, trumpet or cornet
   staff in BASS clef (Sean 2026-12-25: "We need more information to decide that. Research."); a crook or pitch word the table lacks; a staff whose clef changes inside it (the
   whole staff on that system abstains, not only from the change: the clef change's bar is not a quantity this lane reads); name and key
@@ -132,9 +132,23 @@ HELD_BY_CLEF: Dict[Tuple[str, str], str] = {
     ("Cornet", "bass"): HELD_BASS_CLEF,
 }
 
-#: The SOUNDING range of an instrument, `(lowest, highest)` as pitch names ("B1", "F5"), the range test's one table. Data from Adler
-#: (`adler-ranges-and-defaults-2026-12-25.md`, manager): NOT YET FILLED -- None makes the test ABSTAIN (`range_entry_not_filled`).
-RANGES: Dict[str, Optional[Tuple[str, str]]] = {"Horn": None}
+#: The ranges, from Adler (`benchmarks/loss-ledger-2601-2026-12/adler-ranges-and-defaults-2026-12-25.md` section 1), as pitch names
+#: (scientific, C4 = middle C). `sounding`: `(lowest, highest)`; `pedal`: a band below `sounding` that counts IN range for "does it fit"
+#: and is recorded as "pedal". ONLY the horn row is used by a rule today (the unmarked horn in C or B, treble clef); the others are data.
+RANGES: Dict[str, Dict[str, Any]] = {
+    "Horn": {"written": ("F#2", "C6"), "sounding": ("B1", "F5"), "pedal": ("G1", "Bb1"), "used": True,
+             "source": "Adler p.315 (valve horn in F, Ex. 10-4); pedals G1-Bb1 pp.315-316"},
+    "Trumpet": {"written": ("F#3", "C6"), "sounding": ("F#3", "C6"), "used": False, "source": "Adler p.331 (C trumpet, Ex. 10-45)"},
+    "Clarinet": {"written": ("E3", "A6"), "used": False, "source": "Adler p.206 (Ex. 7-54); B-flat sounds D3-G6"},
+    "Bass clarinet": {"written": ("D3", "C6"), "used": False, "source": "Adler p.212 (Ex. 7-72)"},
+    "English horn": {"written": ("B3", "G6"), "sounding": ("E3", "C6"), "used": False, "source": "Adler p.199 (Ex. 7-43)"},
+    "Piccolo": {"written": ("D4", "C7"), "sounding": ("D5", "C8"), "used": False, "source": "Adler p.189 (Ex. 7-20)"},
+    "Contrabassoon": {"written": ("Bb1", "Bb4"), "sounding": ("Bb0", "Bb3"), "used": False, "source": "Adler p.226 (Ex. 7-97)"},
+    "Contrabass": {"written": ("E2", "Bb4"), "sounding": ("E1", "Bb3"), "used": False, "source": "Adler p.83"},
+}
+#: a reading is EXCLUDED by the range only on at least this many plainly read notes out of range, on at least this many different bars
+#: (manager 2026-12-25: "one stray misread head must not turn a part")
+MIN_OUT_WITNESSES = 2
 
 #: Instruments built in ONE key whose name, printing no pitch, gives a transposition only through an `INTERVALS` row keyed `None`
 #: (English horn, piccolo, contrabassoon); the double bass is written by its own block (`export._insert_transpose`), never here.
@@ -273,47 +287,82 @@ def sounding_pitch(written: Tuple[str, int, int], transposition: Dict[str, Any])
 
 
 def midi_of(name: str, alter: int = 0) -> Optional[int]:
-    """"C4" -> 60 (the record's `Q.PITCH` value: a natural letter and octave)."""
-    m = re.fullmatch(r"([A-Ga-g])(-?\d+)", str(name or ""))
+    """"C4" -> 60, "F#2" -> 42, "Bb1" -> 34 (the record's `Q.PITCH` value is a natural letter and octave)."""
+    m = re.fullmatch(r"([A-Ga-g])(#|b)?(-?\d+)", str(name or ""))
     if not m:
         return None
-    return 12 * (int(m.group(2)) + 1) + _NATURAL[m.group(1).upper()] + int(alter)
+    acc = {"#": 1, "b": -1}.get(m.group(2) or "", 0)
+    return 12 * (int(m.group(3)) + 1) + _NATURAL[m.group(1).upper()] + acc + int(alter)
 
 
-def octave_by_range(written: Sequence[str], candidates: Dict[str, Dict[str, Any]], default: Optional[str],
-                    sounding_range: Optional[Tuple[str, str]]) -> Tuple[Optional[str], str, Dict[str, Any]]:
+def name_of(midi: Optional[int]) -> Optional[str]:
+    if midi is None:
+        return None
+    return ["C", "C#", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", "B"][midi % 12] + str(midi // 12 - 1)
+
+
+def octave_by_range(written: Sequence[Any], candidates: Dict[str, Dict[str, Any]], default: Optional[str],
+                    entry: Optional[Dict[str, Any]], min_out: int = MIN_OUT_WITNESSES,
+                    instrument: str = "horn") -> Tuple[Optional[str], str, Dict[str, Any]]:
     """Sean 2026-12-25: "If it is playing something that is out of range then the octave would be the other direction." The part's own
-    WRITTEN notes read plainly (`written`: `Q.PITCH` names; never a guessed note), sounded under each candidate, against the instrument's
-    SOUNDING range. Returns `(chosen candidate or None, outcome, detail)`; outcomes:
-      `octave_by_range` -- exactly one reading fits (it FOLLOWS); `octave_by_default` -- the default fits and so does another (a labelled
-      default, written with a note); `both_octaves_fit_no_default`, `no_octave_fits_the_range` (marked), `range_entry_not_filled`.
-    `detail`: the witness count, the lowest and highest written note, per candidate the lowest and highest sounding note and the margin in
-    semitones (the smaller distance inside the range's ends; negative = outside). The key's alteration is not applied (a natural letter):
-    the margin is exact to a semitone."""
-    ms = sorted(m for m in (midi_of(w) for w in written) if m is not None)
-    detail: Dict[str, Any] = {"witnesses": len(ms), "written_low": ms[0] if ms else None, "written_high": ms[-1] if ms else None,
-                              "default": default, "range": list(sounding_range) if sounding_range else None, "readings": {}}
-    if sounding_range is None:
+    WRITTEN notes read plainly (`written`: `(Q.PITCH name, bar key)` pairs, or bare names; never a guessed note), sounded under each
+    candidate, against the instrument's SOUNDING range (`RANGES`; its `pedal` band counts in range and is recorded). A reading is
+    EXCLUDED only where at least `min_out` witnesses on at least `min_out` different bars sound outside the range. On a valveless horn
+    the written notes are the same in every crook: the test speaks through the sounding range, usually at the TOP.
+    Returns `(chosen candidate or None, outcome, detail)`; outcomes:
+      `octave_by_range` -- the default stands and the other reading is excluded (it FOLLOWS);
+      `octave_turned_by_range` -- the default is excluded and the other is not (it FOLLOWS; written with a note saying so);
+      `octave_by_default` -- neither is excluded (a labelled default, written with a note); `both_octaves_fit_no_default`,
+      `no_octave_fits_the_range` (held, marked), `range_entry_not_filled`.
+    `detail`: the witnesses (name, bar), their count, the lowest and highest written note, per reading the lowest and highest sounding
+    note, the margin in semitones (the smaller distance inside the range's ends; negative = outside), the notes out of range and those in
+    the pedal band. The key's alteration is not applied to a natural-letter witness: the margin is exact to a semitone."""
+    ws = [(w, None) if isinstance(w, str) else (str(w[0]), w[1]) for w in written]
+    ws = [(n, b, midi_of(n)) for n, b in ws if midi_of(n) is not None]
+    ms = sorted(m for _n, _b, m in ws)
+    detail: Dict[str, Any] = {"witnesses": len(ws), "witness_notes": [[n, b] for n, b, _m in ws], "written_low": name_of(ms[0]) if ms else None,
+                              "written_high": name_of(ms[-1]) if ms else None, "default": default, "min_out": min_out, "readings": {}}
+    rng = (entry or {}).get("sounding")
+    if not rng:
         return None, "range_entry_not_filled", detail
-    lo, hi = midi_of(sounding_range[0]), midi_of(sounding_range[1])
-    fits = []
+    lo, hi = midi_of(rng[0]), midi_of(rng[1])
+    pedal = (entry or {}).get("pedal")
+    plo = midi_of(pedal[0]) if pedal else lo
+    detail.update(range=list(rng), pedal=list(pedal) if pedal else None, range_source=(entry or {}).get("source"))
+    excluded = []
     for name, iv in candidates.items():
         shift = int(iv["chromatic"]) + 12 * int(iv.get("octave_change") or 0)
-        if ms:
-            a, b = ms[0] + shift, ms[-1] + shift
-            margin = min(a - lo, hi - b)
-        else:
-            a = b = margin = None
-        detail["readings"][name] = {"sounding_low": a, "sounding_high": b, "margin": margin}
-        if margin is None or margin >= 0:
-            fits.append(name)
+        snd = [(n, b, m + shift) for n, b, m in ws]
+        out = [(n, b, x) for n, b, x in snd if x < plo or x > hi]
+        ped = [(n, b, x) for n, b, x in snd if plo <= x < lo]
+        a = min((x for *_r, x in snd), default=None)
+        z = max((x for *_r, x in snd), default=None)
+        margin = None if a is None else min(a - plo, hi - z)
+        bars = {b for _n, b, _x in out}
+        ex = len(out) >= min_out and len(bars if None not in bars else range(len(out))) >= min_out
+        detail["readings"][name] = {"sounding_low": name_of(a), "sounding_high": name_of(z), "margin": margin,
+                                    "out_of_range": [[n, b, name_of(x)] for n, b, x in out], "pedal": [[n, b, name_of(x)] for n, b, x in ped],
+                                    "excluded": ex}
+        if ex:
+            excluded.append(name)
+    fits = [n for n in candidates if n not in excluded]
     detail["fits"] = fits
-    if default in fits and len(fits) > 1:
-        return default, "octave_by_default", detail
-    if len(fits) == 1:
-        return fits[0], "octave_by_range", detail
     if not fits:
         return None, "no_octave_fits_the_range", detail
+    if default is None:
+        return (fits[0], "octave_by_range", detail) if len(fits) == 1 else (None, "both_octaves_fit_no_default", detail)
+    if default in fits:
+        return default, ("octave_by_default" if len(fits) > 1 else "octave_by_range"), detail
+    if len(fits) == 1:
+        turned = fits[0]
+        r = detail["readings"][default]
+        top = max(r["out_of_range"], key=lambda t: abs(midi_of(t[2]) - (hi if midi_of(t[2]) > hi else plo)))
+        above = midi_of(top[2]) > hi
+        over = (midi_of(top[2]) - hi) if above else (plo - midi_of(top[2]))
+        way = "lower" if (int(candidates[turned].get("octave_change") or 0) < int(candidates[default].get("octave_change") or 0)) else "higher"
+        detail["note_words"] = (f"octave {way} by range: written {top[0]} would sound {'above' if above else 'below'} the {instrument}; "
+                                f"margin {over} semitones")
+        return turned, "octave_turned_by_range", detail
     return None, "both_octaves_fit_no_default", detail
 
 
@@ -372,7 +421,7 @@ MARKED = frozenset({"name_and_key_signature_disagree", "a_pitch_is_printed_here_
                     "interval_no_row", "interval_no_row_for_this_clef", "no_octave_fits_the_range", "both_octaves_fit_no_default",
                     "range_entry_not_filled"})
 #: the decided reasons that carry a NOTE at the part (a labelled default: "nothing uncertain is written unmarked")
-NOTED = frozenset({"octave_by_default"})
+NOTED = frozenset({"octave_by_default", "octave_turned_by_range"})
 #: the families whose own key signature is a witness (horns and trumpets print none by convention; timpani is a tuning)
 KEY_WITNESS_FAMILY = "woodwind"
 

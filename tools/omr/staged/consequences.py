@@ -2801,7 +2801,7 @@ def carry_part_transposition(log: Log, subject: Subject, named: Verdict) -> List
     value, reason, detail = base(subject)
     if reason == PT.OPEN:
         row = detail["open"]["row"]
-        witnesses: List[str] = []
+        witnesses: List[Tuple[str, str]] = []
         for st in staves:
             got = base(st) if st != subject else (value, reason, detail)
             if got[1] != PT.OPEN or got[2]["open"]["row"] != row:
@@ -2810,15 +2810,16 @@ def carry_part_transposition(log: Log, subject: Subject, named: Verdict) -> List
                 if log.verdict(Q.PITCH, pv.subject) is not pv or pv.outcome is not Outcome.DECIDED or pv.candidates \
                         or pv.reason not in ("position_and_clef", "position_and_clef_change"):
                     continue
-                witnesses.append(str(pv.value))
+                witnesses.append((str(pv.value), "%s/%s/%s" % (pv.subject.page, pv.subject.system, pv.subject.cell)))
         chosen, outcome, rdetail = PT.octave_by_range(witnesses, detail["open"]["candidates"], detail["open"]["default"],
-                                                      PT.RANGES.get(row[0]))
+                                                      PT.RANGES.get(row[0]), instrument=str(row[0]).lower())
         detail.update(range_test=rdetail, octave=outcome)
         reason = outcome
         if chosen is not None:
             iv = detail["open"]["candidates"][chosen]
             value = {"instrument": row[0], "pitch": row[1], "register": row[2], "diatonic": iv["diatonic"], "chromatic": iv["chromatic"],
-                     "octave_change": iv["octave_change"], "source": detail.get("source"), "octave": outcome, "reading": chosen}
+                     "octave_change": iv["octave_change"], "source": detail.get("source"), "octave": outcome, "reading": chosen,
+                     "note": rdetail.get("note_words") or ("octave by default" if outcome == "octave_by_default" else None)}
     basis = tuple(dict.fromkeys(used))
     v = Verdict(id=log._next_id("vrd"), subject=subject, quantity=Q.PART_TRANSPOSITION,
                 outcome=Outcome.DECIDED if value is not None else Outcome.ABSTAINED, value=value,
