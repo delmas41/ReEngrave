@@ -219,9 +219,6 @@ class InkOwners:
         return {o: [w for w in self.cell_stroke(ck, o, marks_only=marks_only) if w.ref not in but and w.kind not in but]
                 for o, _sh in self.box_strokes.get(glyph_key, ())}
 
-    def owned_page_strokes(self, *, marks_only: bool = True) -> Dict[int, List[Owner]]:
-        return {o: ws for o in self._page if (ws := self.page_stroke(o, marks_only=marks_only))}
-
 
 # ───────────────────── ROADMAP 2.373: a reader asks, BY INK, before it makes a mark ─────────────────────
 #
@@ -761,6 +758,9 @@ def ask(ev: Any, box_row: Any, family: str = "head", claims: Optional[Sequence[A
     # r2: the register's AREA claims, asked by ink (a stroke all of whose ink is inside) -- r3: never one the register already ruled on for this box
     # (its rule table is that claim's answer: a word over a stemmed head narrows, 2.221), never over a head the page head reader read
     ruled = {str(x) for x in register_ruled or ()}
+    # ROADMAP 2.626 round 2 (switch OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING, LANDED ON 2026-12-24, default ON; GATHER files `heads_left_out_by_ink` only with it ON): a dynamic claim that measured THIS
+    # head by its letters' ink and found it not the letters' is never asked of it by its rectangle (Trumpet bar 98, full-size Litolff p3: the f's rectangle holds the G3's strokes)
+    ruled |= {str(getattr(c, "id", "")) for c in claims if me in (((getattr(c, "detail", None) or {}).get("heads_left_out_by_ink")) or {})}
     if head_read is None:
         kept = kept + area_claims_by_ink(pi, [c for c in claims if str(getattr(c, "id", "")) not in ruled], skip_named=named)
     else:

@@ -1,4 +1,4 @@
-"""ROADMAP 2.374 r2 (a2), STAGED EXPORT (`_partial_bar_plan`), flag `OMR_GAP_MATE_MARKED` (with `OMR_GAP_UNREAD_ONLY`), default OFF.
+"""ROADMAP 2.374 r2 (a2), STAGED EXPORT (`_partial_bar_plan`), flag `OMR_GAP_MATE_MARKED` (with `OMR_GAP_UNREAD_ONLY`), default ON.
 
 THE RULE, as a musician says it: "a read note stays written; the unread note standing straight above or below it is marked red in its own place."
 Never: the read head written at a wrong onset, the unread one invented.

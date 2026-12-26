@@ -35,6 +35,7 @@ from ... import voicing as _legacy_voicing
 
 from .. import margins as _margins
 from .. import one_chord as _one_chord
+from .. import second_on_one_stem as _second_on_one_stem
 from .. import movements as _movements
 from ..record import (ABSTAIN, DOCUMENT, Kind, Outcome, Q, READERS, Scope,
                       State, Subject, meter_at)
@@ -159,6 +160,10 @@ HEAD_HOLLOW_MIN_READINGS = 2
 HEAD_RAW_CENTER_FLOOR = 0.2
 HEAD_RAW_RING_GAP_MIN = 0.15
 
+
+
+#: ROADMAP 2.603 r2: `page_own_hollow_heads.SOURCE` (a head found by its likeness to the page's own half-note heads), restated (no import cycle)
+_PAGE_OWN_HOLLOW_SOURCE = "page_own_hollow_head"
 
 def _raw_reads_firmly_hollow(ink_detail: Dict[str, Any]) -> bool:
     """The `ink_raw` window pair: centre not blank (>= `HEAD_RAW_CENTER_FLOOR`), at most 2.23's `HEAD_FILL_HOLLOW_CENTER_MAX`, ring above it by
@@ -1209,6 +1214,185 @@ def _flags_on_ink_stem(ev: Evidence, cell, one_beam: Optional[Dict[str, Any]]):
     return out, levels, used
 
 
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# ROADMAP 2.615 (`OMR_FLAG_READ_FROM_ITS_INK_AT_A_JOINED_STEM`, default ON). AN EIGHTH STANDING ALONE WHOSE FLAG THE DETECTOR NEVER BOXED: the flag is
+# read from its OWN INK at the tip of the stem the head's ink touches (the one beam count's stem, joined by ink: Sean 2026-11-18, "when joining things
+# or separating things, we use the ink to distinguish or connect, not the boxes"). STAGED ADJUDICATE, in the flag join of `adjudicate_duration`.
+#
+# THE RULE, as a musician would say it: a flag is ink that leaves the free tip of the stem on its RIGHT, hangs back toward the head, and reaches out
+# past the stem's own width. It touches the stem (directly, or through the pieces of its own stroke: Litolff SHATTERS a flag into a blob that
+# touches the stem and a curve that does not). The pieces are read from the stroke map, where every other mark's ink is already claimed.
+# (round 5) A flag IS: ink that hangs from the free tip of a stem a stem long, ends in open paper and joins nothing but stems. NEVER off a stem shorter than a stem
+# (`beam_strokes.SHORT_STEM_SPACES`), never ink that is also joined to a head, barline, ledger line or any other mark's stroke.
+# THE NEVER: never a beam, thick or thin (a stem that touches a stroke running across several stems is a beamed note's: the beam count's), never ink another mark owns (a head, a word, a ledger
+# line, a slur), never ink on the stem's left as well (a ledger line, a slash crosses both sides), never a piece that rises AWAY from the head (a
+# hairpin's end touching the tip), never a sliver that hugs the stem, never where the old tip reader already saw a hook (it COUNTS the hooks; this
+# reader says only "a flag is there"). Where any of these holds the answer is "cannot tell" and NOTHING changes; a plain quarter stays a quarter.
+# WRITTEN: an eighth GUESSED (blue), the sixteenth and the quarter beside it -- not READ, because no judged mark of Sean's holds it yet.
+#
+# Where each value is read from: place on the staff and size of every piece, the stem's tip and the side it hangs on -- INK (the stroke map's strokes
+# and their `touches`, the one beam count's stem stroke). The detector's boxes say only where the head is. Nothing is read from a box's centre or edge.
+# What was tried and dropped on this symbol: 2.83 (the ruler's stem), 2.146, 2.319 r2 (`_flags_on_ink_stem`: a flag BOX whose ink touches the stem),
+# 2.318 r5 / 2.437 (the stem-tip window read a ledger line and the word `Vcl.` as hooks; 549 unread Litolff tips, mostly real quarters).
+# CONVENTION ASSUMED / WHAT WOULD FALSIFY IT / NOT CONFIRMED: the cuts below are in staff spaces of the page's own ink, measured on 20 lost lone
+# eighths (10 with a flag, 10 beamed) and 1,179 quarters of Sean's on two plates (Litolff full size, Breitkopf); a third publisher has not been read.
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+FLAG_READ_FROM_ITS_INK_ENV = "OMR_FLAG_READ_FROM_ITS_INK_AT_A_JOINED_STEM"
+FLAG_INK_RULE = "flag_ink_at_joined_stem"
+#: the flag leaves the stem AT its tip: the ink chain starts within this many staff spaces of the stem stroke's end (toward the head)
+FLAG_INK_START_SPACES = 1.3
+#: and hangs on the stem's RIGHT only: no piece of the chain reaches left of the stem's centre by more than this
+FLAG_INK_LEFT_SPACES = 0.30
+#: it reaches out past the stem's own edge by at least a stem's thickness on these plates, and is at least this tall along the stem
+FLAG_INK_REACH_SPACES = 0.25
+FLAG_INK_MIN_HEIGHT_SPACES = 0.8
+#: the flag's farthest point to the right stands on the head's side of the tip (it curls back toward the head), never beyond it
+FLAG_INK_FAR_END_SPACES = 0.0
+#: the window the pieces are looked for in, staff spaces from the stem's tip (outward -OUT, inward IN) and from the stem's centre line
+FLAG_INK_WINDOW_OUT = 1.5
+FLAG_INK_WINDOW_IN = 4.0
+FLAG_INK_WINDOW_X = 3.0
+_FLAG_INK_BEAMS = ("beam", "beam_stub", "beam_doubt")
+
+
+def _flag_ink_beamish(v: Any, role: Dict[int, Dict[str, object]]) -> bool:
+    """A stroke that is a beam's, never a flag's: a beam role, or a THIN stroke running across stems (`span_thin`) that is flat (`horizontal`) or crosses three
+    or more stems. A short curve that touches this stem and the next note's (a flag curling toward its neighbour) is not."""
+    r = role.get(v.ordinal, {})
+    if r.get("role") in _FLAG_INK_BEAMS:
+        return True
+    return r.get("role") == "span_thin" and (v.kind == "horizontal" or int(r.get("stems") or 0) >= 3)
+
+
+def flag_read_from_its_ink_enabled() -> bool:
+    """`OMR_FLAG_READ_FROM_ITS_INK_AT_A_JOINED_STEM` (ROADMAP 2.615), default ON since 2026-12-22; deny-list: unset = ON,
+    0/false/no/off and the empty string turn it off."""
+    return os.environ.get(FLAG_READ_FROM_ITS_INK_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def flag_ink_at_stem_tip(views: Sequence[Any], role: Dict[int, Dict[str, object]], stem: Any, side: str) -> Dict[str, Any]:
+    """ROADMAP 2.615. Is there a flag's ink at the tip of this stem? `stem` is the stem's `StrokeView` (the one beam count's stem, joined by ink), `side`
+    its direction ("up": the tip is the top). Returns `{"read": bool, "why": reason word, "margins": {...}}`; `"read"` only where EVERY condition holds, and
+    `why`/`margins` always say how close a refusal came. Pure: reads only the stroke views and their roles; decides nothing.
+    `why`: `no_ink_at_the_tip` (nothing attached to the stem in the tip window: the ordinary quarter), `a_beam_on_the_stem`, `ink_left_of_the_stem`,
+    `starts_too_far_from_the_tip`, `a_sliver_hugging_the_stem`, `too_short_along_the_stem`, `rises_away_from_the_head`, or `read`."""
+    sp = stem.space_px if stem.space_px > 0 else 1.0
+    sx, sy, sw, sh = stem.box
+    tip_y = sy if side == "up" else sy + sh
+    cx = sx + sw / 2.0
+    stem_w = sw / sp
+    by_o = {v.ordinal: v for v in views}
+    # a stem that touches a beam anywhere is a beamed note's stem: the beam count's, never a flag's
+    for j, _c in stem.touches:
+        v = by_o.get(j)
+        if v is not None and _flag_ink_beamish(v, role):
+            # a beam stands at the stem's TIP; a flat thin stroke touching the stem far from the tip (a ledger line at the head's end of a long stem: full-size
+            # p9 Violin b289 C6) is not this stem's beam. Same ink, same tip reach as the flag's own start.
+            x0_, y0_, w_, h_ = v.box
+            inward = (y0_ - tip_y) / sp if side == "up" else (tip_y - (y0_ + h_)) / sp
+            if inward <= FLAG_INK_START_SPACES:
+                return {"read": False, "why": "a_beam_on_the_stem", "margins": {}}
+    # ROADMAP 2.615 r5: a flag hangs from a STEM. A vertical stroke shorter than the tree's own short-stem figure (`beam_strokes.SHORT_STEM_SPACES`, 2.5 staff
+    # spaces: an octave is 3.5) is a piece of a stem or a blot, not a stem; its tip is not a free end (pocket Litolff p1 1/0/9/0/10: a 1.8-space stem beside a
+    # head the ink says is smaller than one head; p4 4/1/3/3/6: 1.7 spaces beside an ornament). Every real read stands on a stem of 4.1 spaces or more.
+    if stem.length < _BS.SHORT_STEM_SPACES:
+        return {"read": False, "why": "stem_shorter_than_a_stem", "margins": {"stem_length": round(stem.length - _BS.SHORT_STEM_SPACES, 3)}}
+    near: Dict[int, Dict[str, Any]] = {}
+    for v in views:
+        if v.ordinal == stem.ordinal:
+            continue
+        x0, y0, w, h = v.box
+        if side == "up":
+            i0, i1 = (y0 - tip_y) / sp, (y0 + h - tip_y) / sp
+        else:
+            i0, i1 = (tip_y - (y0 + h)) / sp, (tip_y - y0) / sp
+        if i1 < -FLAG_INK_WINDOW_OUT or i0 > FLAG_INK_WINDOW_IN:
+            continue
+        dx0, dx1 = (x0 - cx) / sp, (x0 + w - cx) / sp
+        if dx1 < -FLAG_INK_WINDOW_X or dx0 > FLAG_INK_WINDOW_X:
+            continue
+        if v.kind not in ("blob", "curve", "horizontal", "other") or _flag_ink_beamish(v, role):
+            continue                        # a head / word / ledger line / slur another mark owns, a vertical (a stem), a beam: not a flag's ink
+        near[v.ordinal] = {"i0": i0, "i1": i1, "dx0": dx0, "dx1": dx1, "v": v}
+    frontier = [o for o, n in near.items() if any(j == stem.ordinal for j, _c in n["v"].touches)]
+    chain = set(frontier)
+    while frontier:
+        o = frontier.pop()
+        for j, _c in near[o]["v"].touches:
+            if j in near and j not in chain:
+                chain.add(j)
+                frontier.append(j)
+    if not chain:
+        return {"read": False, "why": "no_ink_at_the_tip", "margins": {}}
+    nodes = [near[o] for o in chain]
+    i0 = min(n["i0"] for n in nodes)
+    i1 = max(n["i1"] for n in nodes)
+    dx0 = min(n["dx0"] for n in nodes)
+    dx1 = max(n["dx1"] for n in nodes)
+    far_x, far_in = None, None
+    for n in nodes:
+        e = n["v"].ends or ()
+        for k in (0, 2):
+            if len(e) >= k + 2 and (far_x is None or e[k] > far_x):
+                far_x = e[k]
+                far_in = (e[k + 1] - tip_y) / sp if side == "up" else (tip_y - e[k + 1]) / sp
+    margins = {"starts_within": round(FLAG_INK_START_SPACES - i0, 3), "left": round(dx0 + FLAG_INK_LEFT_SPACES, 3),
+               "reach": round(dx1 - stem_w / 2.0 - FLAG_INK_REACH_SPACES, 3), "height": round((i1 - i0) - FLAG_INK_MIN_HEIGHT_SPACES, 3),
+               "far_end_inward": None if far_in is None else round(far_in - FLAG_INK_FAR_END_SPACES, 3), "pieces": len(chain)}
+    if dx0 < -FLAG_INK_LEFT_SPACES:
+        return {"read": False, "why": "ink_left_of_the_stem", "margins": margins}
+    if i0 > FLAG_INK_START_SPACES:
+        return {"read": False, "why": "starts_too_far_from_the_tip", "margins": margins}
+    if dx1 - stem_w / 2.0 < FLAG_INK_REACH_SPACES:
+        return {"read": False, "why": "a_sliver_hugging_the_stem", "margins": margins}
+    if (i1 - i0) < FLAG_INK_MIN_HEIGHT_SPACES:
+        return {"read": False, "why": "too_short_along_the_stem", "margins": margins}
+    if far_in is None or far_in < FLAG_INK_FAR_END_SPACES:
+        return {"read": False, "why": "rises_away_from_the_head", "margins": margins}
+    # ROADMAP 2.615 r5: the flag ends in paper. Its ink joins nothing but its own stem (and, where it curls toward the next note, that note's STEM: a vertical
+    # stroke): ink that is also joined to a head, a barline, a ledger line or any other mark's stroke is that mark's, not a flag (pocket p4 4/1/3/3/6: a piece
+    # joined to two heads and a barline).
+    for o in chain:
+        for j, _c in near[o]["v"].touches:
+            u = by_o.get(j)
+            if j != stem.ordinal and j not in chain and u is not None and u.kind != "vertical":
+                return {"read": False, "why": "flag_ink_joined_to_another_mark", "margins": {}}
+    return {"read": True, "why": "read", "margins": margins, "chain": sorted(chain), "stem_ordinal": stem.ordinal}
+
+
+def _flag_from_its_ink_at_joined_stem(ev: Evidence, cell, one_beam: Optional[Dict[str, Any]], head_beams_clear: bool) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.615 (`OMR_FLAG_READ_FROM_ITS_INK_AT_A_JOINED_STEM`). The ink flag read at the tip of the stem the one beam count joined to this head by
+    ink (`one_beam["stems"]`, the stem stroke and its side), via `flag_ink_at_stem_tip`. None where there is no ink stem or the count is not a clean "no
+    beam" (`head_beams_clear`); a head with two ink stems reads only where both stems' tips read (one stem's tip is not the other's). The dict carries
+    `read`, the reason word, the margins, and `rows` (the `Q.STROKE` row ids the reading stands on)."""
+    if one_beam is None or one_beam.get("state") != "read" or not head_beams_clear:
+        return None
+    stems = [st for st in one_beam.get("stems") or () if st.get("stem") is not None and st.get("side") in ("up", "down")]
+    if not stems:
+        return None
+    views = _stroke_views(ev, cell)
+    if not views:
+        return None
+    role = _BS.roles(views, face_join=True, trough=True, one_count=True)
+    by_o = {v.ordinal: v for v in views}
+    reads = []
+    for st in stems:
+        sv = by_o.get(st["stem"])
+        if sv is None:
+            return None
+        reads.append((sv, flag_ink_at_stem_tip(views, role, sv, st["side"])))
+    if not reads:
+        return None
+    worst = next((r for _sv, r in reads if not r["read"]), None)
+    pick = worst if worst is not None else reads[0][1]
+    rows: List[str] = []
+    if worst is None:
+        for sv, r in reads:
+            rows.append(sv.row_id)
+            rows.extend(by_o[o].row_id for o in r.get("chain", ()) if by_o.get(o) is not None and by_o[o].row_id)
+    return {"read": worst is None, "why": pick["why"], "margins": pick["margins"], "stems": len(reads), "rows": [r for r in rows if r]}
+
+
 def _right_of_within_reach(dot_box, head_box):
     """The horizontal half of `_in_augmentation_window` alone: the head lies
     wholly LEFT of the dot and no more than five dot-widths away. A staccato
@@ -1576,6 +1760,24 @@ def _dot_page_context(ev: Evidence, cell, dot_box_row, dot_box, space, boxes):
             "neighbour_heads": neighbour}
 
 
+def _speck_head_height(ev: Evidence, box_row) -> Tuple[Optional[float], str]:
+    """2.663 rule C: the page's own black notehead height (`Q.PAGE_SIZE`: the page's, then the document's), else the note's own trimmed head height
+    (`Q.HEAD_INK` extent, one head), in staff spaces -- the size a speck is measured against. (None, "cannot_tell") where neither is read."""
+    from .. import record as _rec
+    for sub, src in ((_rec.page(int(box_row.subject.page)), "page"), (DOCUMENT, "document")):
+        for row in ev.rows(Q.PAGE_SIZE, subject=sub):
+            d = row.detail or {}
+            if row.value == "black" and d.get("kind") == "black" and (d.get("height_sp") or {}).get("median"):
+                return float(d["height_sp"]["median"]), src
+    hi = ev.rows(Q.HEAD_INK)
+    if hi and hi[-1].value in ("filled", "hollow"):
+        d = hi[-1].detail or {}
+        ext = d.get("extent_sp")
+        if ext and len(ext) > 1 and ext[1] and not d.get("not_one_head"):
+            return float(ext[1]), "own_head"
+    return None, "cannot_tell"
+
+
 def _attached_dots(ev: Evidence, cell, head_box, space, raw=False, refused=None, note=False):
     """The augmentation dots belonging to THIS notehead.
 
@@ -1744,6 +1946,14 @@ def _attached_dots(ev: Evidence, cell, head_box, space, raw=False, refused=None,
         if best == mine or (best is not None and best in twins_of_mine):
             # ROADMAP 2.598 r2 (`OMR_DOT_NEVER_ANOTHER_MARKS_INK`, ON since 2026-12-18): ink already read as another mark -- a rest, a tie or slur, a word or
             # letter, a notehead -- is never also a note's dot. Never refuse a dot because a box lies over it: the ink itself must be the other mark's.
+            # ROADMAP 2.663 rule C (`OMR_SPECK_IS_NOT_A_DOT`): a speck a fifth of a notehead across or less, by both readings of its own ink, is
+            # not a dot -- for a note and for a rest alike
+            speck = _aug_join.dot_is_a_speck(ev, box_row, ev.subject, head_height=_speck_head_height(ev, box_row)) \
+                if _aug_join.speck_is_not_a_dot_enabled() else None
+            if speck is not None:
+                if refused is not None:
+                    refused.append(speck)
+                continue
             other = _aug_join.dot_is_another_marks_ink(ev, box_row, ev.subject) if (note or refused is not None) else None     # a NOTE's dots only
             if other is not None:
                 if refused is not None:
@@ -1967,7 +2177,9 @@ def _wedge_reading(shape_row):
              "no_notehead_or_rest_in_cell", "dot_role_ambiguous",
              "owned_by_another_staff", "on_a_barline", "on_a_stroke",
              "wedge_without_a_head", "wedge_points_away",
-             "beside_a_head_in_its_dot_space", "ink_owned_by_another_mark"),
+             "beside_a_head_in_its_dot_space", "ink_owned_by_another_mark",
+             # ROADMAP 2.629 (`OMR_STACCATO_DOT_ON_ITS_OWN`, LANDED ON 2026-12-23, default ON): `staccato_ink.REASONS`
+             "one_piece_with_another_mark", "a_words_full_stop", "ink_of_a_read_dynamic"),
     mode=Mode.ADDITIVE,
     subjects_from=Q.AUG_DOT,
 )
@@ -2066,6 +2278,13 @@ def adjudicate_dot_role(ev: Evidence) -> Ruling:
         for r in ev.rows(q, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
             n_raw += 1
             box_row = boxes.get(r.subject.to_key())
+            if q == Q.NOTEHEAD_CLASS and box_row is not None \
+                    and (box_row.detail or {}).get("source") == _PAGE_OWN_HOLLOW_SOURCE:
+                # ROADMAP 2.603 r2: a head found by the page's own picture is a GUESS (written blue); a guess decides nothing its absence
+                # would not (rule 8). The dot's role is read as if that head were not there -- never a dot DECIDED by a guessed head and
+                # handed plain to its read stem-mate (Litolff p10 Bassoon bar 289: the found Eb3 made a stray dot "augmentation" and the
+                # read C3 beside it was written a dotted half, plain). Only with `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` on: OFF files no such head.
+                continue
             if keep_foreign and q == Q.NOTEHEAD_CLASS \
                     and _refused_as_a_notehead(ev, r.subject):
                 # a refused fragment is not a note: it is the LAST resort for
@@ -2151,8 +2370,8 @@ def adjudicate_dot_role(ev: Evidence) -> Ruling:
                 return Ruling(value=None, reason="wedge_points_away",
                               used=wused, detail=wdetail)
             if owner is None:
-                # ⚠️ ROADMAP 2.180 (`OMR_DOT_POSITION_OVER_WEDGE`, default
-                # OFF): no head stands above or below for the wedge to point
+                # ⚠️ ROADMAP 2.180 (`OMR_DOT_POSITION_OVER_WEDGE`, LANDED ON
+                # 2026-10-20, default ON): no head stands above or below for the wedge to point
                 # at, but one stands immediately LEFT with the mark at its own
                 # dot step -- the engraving rule (a dot stands in a space right
                 # of its note) outranks a shape cut that a touching staff line
@@ -2234,10 +2453,11 @@ def adjudicate_dot_role(ev: Evidence) -> Ruling:
         if dist < best_dist:
             best_dist, best_owner = dist, key
     if best_owner is not None:
-        return Ruling(value="staccato",
+        # ROADMAP 2.629 (`OMR_STACCATO_DOT_ON_ITS_OWN`, LANDED ON 2026-12-23, default ON): a decided staccato is asked whether it is a dot at all and which head stands nearest
+        return _staccato_on_its_own_if_on(ev, Ruling(value="staccato",
                       reason="centred_and_offset_from_a_head", used=used,
                       detail={**detail, "owner": best_owner,
-                              "articulation": "staccato"})
+                              "articulation": "staccato"}))
 
     if keep_foreign:
         # ⚠️ lane-staccato-unread: nothing of THIS staff's holds the dot, but a
@@ -2246,11 +2466,11 @@ def adjudicate_dot_role(ev: Evidence) -> Ruling:
         # standing over a note's column can never become lengthening.
         fowner = _foreign_staccato_owner(dot_box, foreign_targets, space)
         if fowner is not None:
-            return Ruling(value="staccato",
+            return _staccato_on_its_own_if_on(ev, Ruling(value="staccato",           # ROADMAP 2.629, as above
                           reason="centred_and_offset_from_a_head", used=used,
                           detail={**detail, "owner": fowner,
                                   "articulation": "staccato",
-                                  "head_owned_elsewhere": True})
+                                  "head_owned_elsewhere": True}))
     if keep_foreign:
         # ⚠️ LAST, and only where nothing of THIS staff's fits either window:
         # the dot trails the note immediately to its left even though another
@@ -2297,7 +2517,7 @@ def adjudicate_dot_role(ev: Evidence) -> Ruling:
                           reason="right_of_and_level_with_a_head",
                           used=used, detail={**detail, "head": best,
                                              "head_refused": True})
-    # ROADMAP 2.243 (`OMR_DOTS_HONOUR_CLAIMS`, default OFF): the role reader found no head for this box. If the ink it stands on was DECIDED
+    # ROADMAP 2.243 (`OMR_DOTS_HONOUR_CLAIMS`, default ON): the role reader found no head for this box. If the ink it stands on was DECIDED
     # to another mark (a slur's tip, a hairpin's end, a word's full stop, a clef's piece) it is not a dot: an abstention with its own reason,
     # never `dot_role_ambiguous` (which 2.127 reads as "a dot was SEEN beside this note" and narrows the note to). Only this last abstention:
     # a role already DECIDED above is never overturned by the owner (Litolff: 3 staccatos the arc trace claimed are real; rule 8).
@@ -2336,6 +2556,130 @@ def adjudicate_dot_role(ev: Evidence) -> Ruling:
 #: at 2.5-3.0, 208 of 209 over 3.0) and on 27 of 29 at 1.5-2.0 and 23 of 30
 #: under 1.5 -- the short runs are a neighbouring head of a stack, not a stem.
 REACH_STEM_MIN_SPACES = 2.0
+
+
+# ════════════════════════════════════════════════════════════════════════════
+# ROADMAP 2.629 (`OMR_STACCATO_DOT_ON_ITS_OWN`, LANDED ON 2026-12-23, default ON, deny-list) -- A STACCATO IS A SMALL ROUND DOT STANDING ON ITS OWN, AND IT BELONGS TO THE
+# NOTE WHOSE HEAD STANDS NEAREST IT, ON EITHER STAFF. The rules, their nevers and their evidence: `staccato_ink.py`'s module docstring. These helpers
+# read the record for them; they run only on a dot `adjudicate_dot_role` already DECIDED "staccato" (never an augmentation dot, never an abstention:
+# 2.243's guard -- a dot is never refused on an arc's claim -- is untouched, since rule A asks no claim but its own note's, a read word's and a read
+# dynamic's).
+# ════════════════════════════════════════════════════════════════════════════
+def _staccato_page_ink(ev: Evidence, sub) -> Optional[list]:
+    gs = ev.rows(Q.GLYPH_STROKES, subject=sub)
+    return next((((g.detail or {}).get("page_ink")) for g in reversed(gs) if (g.detail or {}).get("page_ink") is not None), None)
+
+
+def _staccato_note_strokes(ev: Evidence, sub) -> set:
+    """The page strokes its note's own head / stem / rest claims name: a dot touching its note shares that ink, which is set aside, never read as
+    another mark's."""
+    from .. import staccato_ink as _SI
+    out = set()
+    for c in ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=sub):
+        d = c.detail or {}
+        if str(d.get("owner") or "") in _SI.NOTE_OWNERS:
+            for x in d.get("page_strokes") or ():
+                out.add(int(x[0] if isinstance(x, (list, tuple)) else x))
+    return out
+
+
+def _staccato_claims(ev: Evidence, sub) -> tuple:
+    """(read words, read dynamics) on this dot's page, system and staff, as `staccato_ink` reads them."""
+    words, dyns = [], []
+    for c in ev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_ANCESTORS, subject=sub):
+        d = c.detail or {}
+        if d.get("source") == "direction_word":
+            words.append({"source": "direction_word", "text": d.get("text"), "word_box": d.get("word_box"), "row": c.id})
+        elif d.get("source") == "dynamic_letters":
+            v = c.value
+            rect = v if isinstance(v, (list, tuple)) and len(v) == 4 else d.get("area")
+            dyns.append({"source": "dynamic_letters", "text": d.get("text"), "standing": d.get("standing", "READ"), "rect": rect, "row": c.id})
+    return words, dyns
+
+
+def _staccato_heads(ev: Evidence, cell) -> list:
+    """Every real head of this staff's bar and of the staves just above and below in the same bar, each with its own ink (`Q.HEAD_INK` `trimmed`; its
+    box where none was filed, said `box`): `(key, extent page px, "ink"|"box", staff offset)`. Never a head refused as a head, owned by another staff,
+    or a page-own guess."""
+    from . import ownership as _OWN
+    out = []
+    for ds in (0, -1, 1):
+        if cell.staff + ds < 0:
+            continue
+        c = cell if ds == 0 else Subject(Kind.CELL, page=cell.page, system=cell.system, staff=cell.staff + ds, cell=cell.cell)
+        boxes = _cell_boxes(ev, c)
+        home = c.at(Kind.STAFF).to_key()
+        for r in ev.rows(Q.NOTEHEAD_CLASS, scope=Scope.SELF_AND_DESCENDANTS, subject=c):
+            br = boxes.get(r.subject.to_key())
+            if br is None or (br.detail or {}).get("source") == _PAGE_OWN_HOLLOW_SOURCE:
+                continue
+            if _refused_as_a_notehead(ev, r.subject) or _OWN._owned_by_a_different_staff(ev, r, home):
+                continue
+            hi = ev.rows(Q.HEAD_INK, subject=r.subject)
+            t = (hi[-1].detail or {}).get("trimmed") if hi else None
+            if t and len(t) == 4:
+                out.append((r.subject.to_key(), [float(v) for v in t], "ink", ds))
+            else:
+                b = (br.detail or {}).get("bbox_page_px")
+                if b and len(b) >= 4:
+                    out.append((r.subject.to_key(), [float(v) for v in b[:4]], "box", ds))
+    return out
+
+
+def _staccato_on_its_own_if_on(ev: Evidence, r: Ruling) -> Ruling:
+    """ROADMAP 2.629's switch at `adjudicate_dot_role`'s two staccato returns: unset, the ruling as it was built."""
+    from .. import staccato_ink as _SI
+    return _staccato_on_its_own(ev, r) if _SI.enabled() else r
+
+
+def _staccato_on_its_own(ev: Evidence, r: Ruling) -> Ruling:
+    """ROADMAP 2.629 rules A and B on a dot `adjudicate_dot_role` decided "staccato" (module section above; `staccato_ink.py`). Anything else, and any
+    dot whose ink cannot be read, is returned unchanged."""
+    from .. import staccato_ink as _SI
+    if r is None or r.value != "staccato":
+        return r
+    box_rows = ev.rows(Q.GLYPH_BOX)
+    box_row = box_rows[-1] if box_rows else None
+    bb = (box_row.detail or {}).get("bbox_page_px") if box_row is not None else None
+    if not bb:
+        return r
+    sub = box_row.subject
+    how, det = _SI.dot_on_its_own(_staccato_page_ink(ev, sub), bb, _staccato_note_strokes(ev, sub))
+    if how == "unseen":
+        return r
+    words, dyns = _staccato_claims(ev, sub)
+    if how == "one_piece":
+        return Ruling(value=None, reason="one_piece_with_another_mark", used=r.used, detail={**(r.detail or {}), "dot_ink": det})
+    ink = det["ink"]
+    stop = _SI.words_full_stop(ink, words)
+    if stop is not None:
+        return Ruling(value=None, reason="a_words_full_stop", used=r.used, detail={**(r.detail or {}), "dot_ink": det, "word": stop})
+    dyn = _SI.dynamic_read(ink, dyns)
+    if dyn is not None:
+        return Ruling(value=None, reason="ink_of_a_read_dynamic", used=r.used, detail={**(r.detail or {}), "dot_ink": det, "dynamic": dyn})
+    # RULE B: the dot's place on the page from its ink, against each head's ink; the staff space at page scale from the box's own two sizes
+    cb, cell = box_row.value, ev.subject.at(Kind.CELL)
+    sr = ev.rows(Q.CELL_STAFF_SPACE, scope=Scope.SELF_AND_ANCESTORS, subject=cell)
+    try:
+        k = (float(bb[2]) - float(bb[0])) / float(_xywh_head(cb)[2])          # page px per cell px, from the box's two widths
+    except (TypeError, ValueError, ZeroDivisionError, IndexError):
+        k = None
+    if not k or not sr:
+        return r
+    cands = _SI.nearest_head(ink, _staccato_heads(ev, cell), float(sr[-1].value) * k)
+    own0 = (r.detail or {}).get("owner")
+    g0 = next((c[0] for c in cands if c[1] == own0), None)
+    if not cands or cands[0][1] == own0 or (g0 is not None and cands[0][0] >= g0):
+        return r
+    d = dict(r.detail or {})
+    d["owner"] = cands[0][1]
+    d["owner_by_ink"] = {"gap_spaces": round(cands[0][0], 3), "how": cands[0][2], "was": own0,
+                         "was_gap_spaces": None if g0 is None else round(g0, 3)}
+    if cands[0][3] != 0:
+        d["head_owned_elsewhere"] = True
+    else:
+        d.pop("head_owned_elsewhere", None)
+    return Ruling(value="staccato", reason=r.reason, used=r.used, detail=d)
 
 
 UNISON_BOTH_STEMS_ENV = "OMR_OWN_STEM_UNISON_BOTH"
@@ -2890,28 +3234,6 @@ def _hollow_head_never_a_quarter(ev: Evidence, hi: Optional[Dict[str, Any]], hea
             "half_chosen": True}
 
 
-#: ROADMAP 2.351 (`OMR_HEAD_FILL_OWN_INK`, default OFF). STAGED ADJUDICATE. THE RULE, as a musician says it: the box says where to
-#: look; the head's own ink says filled or hollow. 2.23's centre window is a fraction of the DETECTOR BOX, and 2.83 sized that box by
-#: its HEIGHT only, so a box wider than one head (a stem-end rescue box from a barline's ink to the head, a box over a head and its
-#: slur, a box on a slur with no head under it) puts the window on paper beside the head and reads "hollow". Where the box is wider
-#: than one head (`HEAD_BOX_MAX_WIDTH_SPACES`, 2.88's own width), the window speaks only if the head's OWN trimmed ink (`Q.HEAD_INK`)
-#: reads hollow too. NEVER a hollow read off paper beside the head; NEVER a head its own ink reads hollow turned black (that head
-#: keeps the window's reading, whatever the box); a box one head wide is not touched (a staff line or stem through a narrow
-#: half's slit can make its own ink read filled -- Litolff p4 `glyph/4/1/9/14/10`, our look -- and the window then still decides).
-#: CAUSE, CANNOT-TELL: a wide box whose own ink is not one head is left as the detector read it, never written a half.
-#: MEASURED (20261123-night, both plates, whole movement; benchmarks are the lane report): 13 halves 2.70 decided on a box wider
-#: than 1.9 sp (1.97-5.19); 12 own ink filled or not one head -- every one a black head or no head at all on the print (our look,
-#: not Sean's) -- 1 own ink hollow, a real half (`glyph/7/0/8/10/5`, 2.16 sp), kept. THIN MARGIN, stated: Sean's judged halves'
-#: boxes reach 1.94 sp (2.220 tiles); one, `glyph/6/1/5/11/1` (1.91 sp), has own ink not one head -- the rule would refuse a 2.70
-#: half there; 2.70 does not reach it today (the detector's class writes it). The cut is the 2.88 measurement, not a convention.
-HEAD_FILL_OWN_INK_ENV = "OMR_HEAD_FILL_OWN_INK"
-
-
-def head_fill_own_ink_enabled() -> bool:
-    """ROADMAP 2.351, `OMR_HEAD_FILL_OWN_INK`, default OFF (allow-list 1/true/yes/on)."""
-    return os.environ.get(HEAD_FILL_OWN_INK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
-
-
 #: ROADMAP 2.414 (`OMR_FILLED_HEAD_NEVER_A_HALF`, default ON, Sean 2026-12-10 "Land on"; deny-list). STAGED ADJUDICATE. THE RULE, as a musician says it: a head filled with ink is
 #: a quarter or shorter, never a half. Two places a black head was written a half (census 2.403, Litolff red bars 31 and 33; the night
 #: record 20261208, our look, not Sean's):
@@ -2942,13 +3264,72 @@ def _paper_beside_the_head(ev: Evidence, head_box, space) -> bool:
     return not (hi is not None and hi.get("value") == "hollow")
 
 
-def _window_off_the_head(ev: Evidence, head_box, space) -> bool:
-    """2.351: True where the box is wider than one head and the head's own ink (`Q.HEAD_INK`) does not read hollow -- the 2.23 window
-    then says nothing about this head. False on a box one head wide, an unknown box or space (unchanged), or own ink hollow."""
-    if head_box is None or not space or space <= 0 or head_box[2] / space <= HEAD_BOX_MAX_WIDTH_SPACES:
-        return False
-    hi = _head_ink(ev)
-    return not (hi is not None and hi.get("value") == "hollow")
+#: ROADMAP 2.663 rule B (`OMR_HAIR_OF_WHITE_IS_NOT_A_HALF`, default ON, landed 2026-12-25 on landing run 9). STAGED ADJUDICATE, the head's fill. THE RULE, as a musician says it: a half
+#: note's head is open -- an oval of paper inside a ring. A white streak or speck in a black head is wear. Where the white in a black-classed head is
+#: only a hair over what makes a head open, the head is NOT read as a half from that alone: it is quarter-or-half, written GUESSED (blue) with both
+#: values as candidates and the quarter chosen (the box names a black head and the white does not plainly say otherwise). NEVER: a head is made a
+#: half on a hair's margin, by either fill reader; a head whose white is plainly a hole (the head's own ink holds an opening of a half's size,
+#: `WHITE_INSIDE_SLIT_MIN`) is never made black by this; never a head a beam or flag is read on (that says black already, 2.43); never a box the
+#: detector classed half or whole (its class, not its white, made it hollow). CAUSE (2.660 study, holdouts 3, 9, 22; Litolff full size, worn plate):
+#: the first fill reader's `rows_share >= 0.18` settled a half on a stem by 0.0006-0.055, before any beam or flag was read; the black stem-mate was
+#: then overwritten from it (10, 23). A CUT-OFF MEASURED ON OUR PLATES (black-classed heads read hollow by under 0.06: 3 wrong, 0 right; on the
+#: second reader, black-classed heads hollow by under 0.06: the same holdouts, no right half), so it only NARROWS (written blue), never decides
+#: (CLAUDE.md 4.7; DECISIONS 2026-10-28: a black head the fill reader READ is never overturned). Values: both margins are read from the head's own ink
+#: (`Q.NOTEHEAD_INK` interior white; `Q.HEAD_INK`'s trimmed head).
+HAIR_OF_WHITE_ENV = "OMR_HAIR_OF_WHITE_IS_NOT_A_HALF"
+HAIR_OF_WHITE_RULE = "hair_of_white_is_not_a_half"
+HAIR_OF_WHITE_MARGIN_MAX = 0.06      # over the first reader's cut (`HEAD_INTERIOR_WHITE_HOLLOW_MIN`), and the second reader's own margin
+
+
+def hair_of_white_enabled() -> bool:
+    """`OMR_HAIR_OF_WHITE_IS_NOT_A_HALF` (ROADMAP 2.663 rule B), default ON, landed 2026-12-25 (landing run 9): ON unless set to 0, false, no or off; unset and empty are ON. ADJUDICATE only."""
+    return os.environ.get(HAIR_OF_WHITE_ENV, "").strip().lower() not in ("0", "false", "no", "off")
+
+
+def _plainly_a_hole(hi: Optional[Dict[str, Any]]) -> bool:
+    """2.663 rule B's never: the head's own trimmed ink reads hollow with an opening of a half's size (2.400's own bound) -- the white is a hole."""
+    return bool(hi is not None and hi.get("value") == "hollow" and hi.get("slit") is not None and float(hi["slit"]) >= WHITE_INSIDE_SLIT_MIN)
+
+
+def white_is_a_hair(head_first: Optional[Dict[str, Any]], hi: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """PURE. 2.663 rule B: `{"reader", "margin", ...}` where the head's hollow reading rests on a hair of white -- the first reader's hollow
+    (`head_first`, 2.148's own read, not a located or bridged box) by under `HAIR_OF_WHITE_MARGIN_MAX` over its cut, or, where the first reader read
+    nothing, the second reader's (`hi`, `Q.HEAD_INK`) hollow by under the same margin -- and the white is not plainly a hole. None otherwise."""
+    if _plainly_a_hole(hi):
+        return None
+    if head_first is not None and head_first.get("fill") == "hollow" and not head_first.get("not_head_sized") \
+            and not head_first.get("head_ink_hollow") and head_first.get("margin") is not None \
+            and float(head_first["margin"]) < HAIR_OF_WHITE_MARGIN_MAX:
+        return {"reader": "first", "margin": head_first.get("margin"), "rows_share": head_first.get("rows_share"),
+                "own_ink": (hi or {}).get("value"), "own_margin": (hi or {}).get("margin"), "own_slit": (hi or {}).get("slit")}
+    if hi is not None and hi.get("value") == "hollow" and hi.get("margin") is not None and float(hi["margin"]) < HAIR_OF_WHITE_MARGIN_MAX \
+            and (head_first is None or head_first.get("fill") != "black"):
+        return {"reader": "second", "margin": hi.get("margin"), "own_slit": hi.get("slit"),
+                "first_fill": (head_first or {}).get("fill"), "first_margin": (head_first or {}).get("margin")}
+    return None
+
+
+#: ROADMAP 2.663 rule H (`OMR_HOOK_COUNT_ALONE_IS_GUESSED`, default OFF). STAGED ADJUDICATE, the flag. THE RULE, as a musician says it: a flag's hooks
+#: counted off the ink at the stem's tip where the detector drew no flag box are a reading below the bar for plain -- the count is written as it
+#: is, GUESSED (blue), with the reading one hook fewer beside it. NEVER changes a value; never where a flag box read the flag (its count is then the
+#: box's or the box's tie broken by the hooks). CAUSE (2.660 study, group D): the hook count with no flag box is right 21 of 23 on his truth pages
+#: (Litolff carried, Brahms) -- a slur or tie starting at the stem's end is counted as a hook (holdouts 30, 40). The value is the ink's count.
+HOOK_COUNT_ALONE_ENV = "OMR_HOOK_COUNT_ALONE_IS_GUESSED"
+HOOK_COUNT_ALONE_RULE = "hook_count_alone_is_guessed"
+
+
+def hook_count_alone_enabled() -> bool:
+    """`OMR_HOOK_COUNT_ALONE_IS_GUESSED` (ROADMAP 2.663 rule H), default OFF (allow-list: 1/true/yes/on). ADJUDICATE only."""
+    return os.environ.get(HOOK_COUNT_ALONE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def hook_count_alone_guess(value: Dict[str, Any], fewer_written: Optional[float], fewer_beats: Optional[float]) -> Dict[str, Any]:
+    """PURE. 2.663 rule H: the blue guess a counted hook carries -- `value` chosen, the reading one hook fewer beside it (none below no hooks)."""
+    plain = {k: value[k] for k in ("beats", "written", "dots", "beam_levels")}
+    cands = [dict(plain, support=2.0)]
+    if fewer_written is not None:
+        cands.append(dict(beats=fewer_beats, written=fewer_written, dots=plain["dots"], beam_levels=int(plain["beam_levels"]) - 1, support=1.0))
+    return {"rule": HOOK_COUNT_ALONE_RULE, "chosen": plain, "marks_blue": True, "files_under": str(Q.DURATION), "candidates": cands}
 
 
 HOLLOW_HEAD_WINS_ENV = "OMR_HOLLOW_HEAD_WINS"
@@ -2994,6 +3375,10 @@ def _with_head_ink_guess(ruling: Ruling) -> Ruling:
     if not isinstance(v, dict) or not head_ink_consumer_enabled() or v.get("is_rest"):
         return ruling
     d = ruling.detail or {}
+    if (d.get(HEAD_INK_GUESS_KEY) or {}).get("rule") in (FLAG_INK_RULE, HAIR_OF_WHITE_RULE, HOOK_COUNT_ALONE_RULE):
+        return ruling         # ROADMAP 2.615: the flag read from its own ink is already written GUESSED (blue); `head_ink_not_one_head` marks nothing and must not take its place (pocket Litolff p4 4/1/3/12/5); 2.663 rules B and H likewise carry their own guess
+    if (d.get(BEAM_KEEPS_HEAD_BLACK_KEY) or {}).get("acted") and ruling.reason == BEAM_KEEPS_HEAD_BLACK_REASON:
+        return ruling         # ROADMAP 2.634: the beam joined to its stem kept the head black; the hollow fill reading it overrode is on the detail
     hi, hf = d.get("head_ink"), d.get("head_fill_first") or {}
     written, dots = float(v.get("written") or 0.0), int(v.get("dots") or 0)
     head_w = written / (2.0 - 0.5 ** dots) if written else None
@@ -3482,7 +3867,7 @@ def _at_level_value(base: float, level: int, n_dots: int) -> float:
 # neighbour's stem flush against its box, made a half. NOT CONFIRMED: the flush window and the stem length (measured on Brahms 317803
 # only); they NARROW (flagged, candidates kept) wherever the ink reads the head FILLED.
 OPEN_HEAD_ON_STEM_ENV = "OMR_OPEN_HEAD_ON_STEM"
-#: ROADMAP 2.173 (Sean 2026-10-19 "Do both"): a WHOLE value is decided only for a hollow head no stem touches. DEFAULT OFF until landed.
+#: ROADMAP 2.173 (Sean 2026-10-19 "Do both"): a WHOLE value is decided only for a hollow head no stem touches. LANDED ON 2026-10-19/20 (default ON).
 WHOLE_NEEDS_HOLLOW_NO_STEM_ENV = "OMR_WHOLE_NEEDS_HOLLOW_NO_STEM"
 
 
@@ -3582,7 +3967,7 @@ def _stroke_views(ev: Evidence, cell, page_beams: bool = False) -> list:
     # having been asked (its `beam_ink` candidate is how a beam shows), so it acts only with `OMR_BEAM_INK_NOT_HELD` on too.
     from .. import stroke_owner as _SO_
     settle_on = bool(mask) and _BS.tip_ink_is_its_mark_enabled() and _SO_.beam_ink_enabled()
-    # ROADMAP 2.402 (`OMR_BEAMS_READ_ON_THE_PAGE`, built OFF): the beams each end of a stroke carries, read once on the page from the band ink
+    # ROADMAP 2.402 (`OMR_BEAMS_READ_ON_THE_PAGE`, built OFF, now default ON): the beams each end of a stroke carries, read once on the page from the band ink
     page_beam: Dict[Any, Any] = {}
     if page_beams and _BI.enabled():          # only the one beam count asks (it declares `Q.BEAM_INK_AT_STEM`)
         for r in ev.rows(Q.BEAM_INK_AT_STEM, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
@@ -3713,6 +4098,35 @@ def stem_from_page_ink_enabled() -> bool:
     return os.environ.get(STEM_FROM_PAGE_INK_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
+#: ROADMAP 2.627, LANDED ON 2026-12-23 (flag `OMR_RESTING_PLAYERS_WHOLE_BAR`, default ON; deny-list: unset or empty = ON, 0/false/no/off disables). STAGED ADJUDICATE + EXPORT.
+#: THE RESTING PLAYER'S WHOLE REST IS THAT PLAYER'S WHOLE BAR. Sean: *"A whole rest means the BAR whatever the meter"* (page-facts §1); 2026-12-15
+#: *"If it's below a line, then it's a whole."*; 2026-12-18, shown the Oboe bar 167 block hanging under a line beneath the notes and asked whether it
+#: is the other player's whole rest, *"Yes whole rest."*; 2026-11-17 *"two whole-rest readings in one bar are one printed rest seen twice"* (page-facts
+#: §1, the wording confirmed by him). STEP (a), here: the page-box rest claim (ROADMAP 2.269, `gather_page_claim_boxes`, owners `whole_rest` / `rest`)
+#: names its OWNER and files no `family`; `_page_ink` then read the claim's stroke list as its family ("[2332]"), and the line-and-side reader
+#: (2.531) took the rest's own ink for another mark's (`rest_stands_where_no_rest_hangs`). With the flag ON a rest claim's owner is its family, so
+#: the rest's own claim is read as the rest's. NEVER: any other owner (a head, an arc, a clef ... keep today's family exactly: the abstention
+#: `ink_owned_by` still fires for them); never a claim that files its own family (that family stands).
+RESTING_PLAYERS_WHOLE_BAR_ENV = "OMR_RESTING_PLAYERS_WHOLE_BAR"
+#: the owners the page-box rest claim files (claim_order `page_rests`: ("whole_rest", "rest"))
+REST_CLAIM_OWNERS = ("whole_rest", "rest")
+
+
+def resting_players_whole_bar_enabled() -> bool:
+    """`OMR_RESTING_PLAYERS_WHOLE_BAR` (ROADMAP 2.627), default ON, landed 2026-12-23 (deny-list: unset or empty = ON; 0/false/no/off disables)."""
+    return os.environ.get(RESTING_PLAYERS_WHOLE_BAR_ENV, "1").strip().lower() not in ("0", "false", "no", "off")
+
+
+def page_claim_family(detail: Optional[Dict[str, Any]], value: Any) -> str:
+    """The family `_page_ink` files for a page claim's strokes. Today: the claim's `family`, else its value, else "claim". ROADMAP 2.627 (flag ON):
+    a rest claim (owner in `REST_CLAIM_OWNERS`) with no `family` of its own is the rest's -- its owner is its family. Pure."""
+    d = detail or {}
+    fam = d.get("family")
+    if not fam and resting_players_whole_bar_enabled() and str(d.get("owner") or "") in REST_CLAIM_OWNERS:
+        return str(d["owner"])
+    return str(fam or value or "claim")
+
+
 def _page_ink(ev: Evidence, page: int) -> Dict[str, Any]:
     """The page's strokes as `StrokeView`s in page px, with the owner each one was settled to, once per log and page. Read through an `Evidence`
     of this decision's own spec on the page's subject (the 2.363 pattern, `_missed_dot_page`)."""
@@ -3720,8 +4134,9 @@ def _page_ink(ev: Evidence, page: int) -> Dict[str, Any]:
     if _PAGE_INK_MEMO["log"] is not ev.log:
         _PAGE_INK_MEMO["log"], _PAGE_INK_MEMO["pages"] = ev.log, {}
     memo = _PAGE_INK_MEMO["pages"]
-    if page in memo:
-        return memo[page]
+    mkey = (page, resting_players_whole_bar_enabled())      # ROADMAP 2.627: the rest claims' family follows the flag
+    if mkey in memo:
+        return memo[mkey]
     psub = Subject(Kind.PAGE, page=page)
     pev = _Ev(ev.log, psub, REGISTRY[Q.DURATION])
     # the owner of each page stroke: its cell views' settled owner (2.284: one owner per page stroke), and the page claims that name it
@@ -3746,7 +4161,7 @@ def _page_ink(ev: Evidence, page: int) -> Dict[str, Any]:
                 owner.setdefault(int(r.detail["page_stroke"][0]),
                                  (mask[o], fam[1] if isinstance(fam, (list, tuple)) and len(fam) > 1 and isinstance(fam[1], str) else ""))
     for r in pev.rows(Q.CLAIMED_AREA, scope=Scope.SELF_AND_DESCENDANTS, subject=psub):
-        fam = str((r.detail or {}).get("family") or r.value or "claim")
+        fam = page_claim_family(r.detail, r.value)
         for o in (r.detail or {}).get("page_strokes") or ():
             owner.setdefault(int(o[0] if isinstance(o, (list, tuple)) else o), ("owned", fam))
     views = []
@@ -3764,8 +4179,8 @@ def _page_ink(ev: Evidence, page: int) -> Dict[str, Any]:
             row_id=r.id, profile=tuple(int(v) for v in (d.get("profile_sixteenths") or ())),
             ends=tuple(float(v) for v in (d.get("ends") or ())[:4]), end_steps=tuple(float(v) for v in (d.get("end_steps_from_top") or ())[:2]),
             family=(fam if st else "")))
-    memo[page] = {"views": views}
-    return memo[page]
+    memo[mkey] = {"views": views}
+    return memo[mkey]
 
 
 def _with_page_stem(ev: Evidence, cell, views: Sequence[Any], head_box, side, finder_stem: bool, got: Dict[str, Any]) -> Dict[str, Any]:
@@ -3833,7 +4248,7 @@ def _with_page_stem(ev: Evidence, cell, views: Sequence[Any], head_box, side, fi
 
 
 # ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
-# ROADMAP 2.520 (flag `OMR_BEAM_IS_A_BEAM`, default OFF): A STROKE AT THE TIP OF A STEM IS A BEAM ONLY IF IT IS A BEAM.
+# ROADMAP 2.520 (flag `OMR_BEAM_IS_A_BEAM`, default ON): A STROKE AT THE TIP OF A STEM IS A BEAM ONLY IF IT IS A BEAM.
 #
 # THE RULE, as a musician says it: a beam joins the stems of the notes it groups -- it runs from this note's stem to the stem of another note, and
 # that stem stands on a notehead of its own. A stroke that touches this stem's tip and some other upright that carries no note (the stem of a
@@ -4338,8 +4753,8 @@ def _tip_abs(ev: Evidence, cell, own_stems):
 
 # ════════════════════════════════════════════════════════════════════════════
 # ROADMAP 2.243 (Sean 2026-10-30: "I don't want to undo gather changes - I want to rework later stages to function better with the new
-# info"; the precedent is 2.235 above). TWO MORE READERS CONSULT THE CLAIMS, each behind its own flag, default OFF until Sean's tiles
-# (docs/flags-2026-09.md): the augmentation-dot ROLE reader (`OMR_DOTS_HONOUR_CLAIMS`) and the beam reader (`OMR_BEAMS_HONOUR_CLAIMS`).
+# info"; the precedent is 2.235 above). TWO MORE READERS CONSULT THE CLAIMS, each behind its own flag, LANDED ON 2026-10-30 after Sean's tiles
+# (default ON; docs/flags-2026-09.md): the augmentation-dot ROLE reader (`OMR_DOTS_HONOUR_CLAIMS`) and the beam reader (`OMR_BEAMS_HONOUR_CLAIMS`).
 # Both read the cell's `Q.STROKE_OWNER` verdict (strokes DECIDED / MERGED to a mark) and the strokes the box stands on; neither measures
 # anything new and neither has a cut-off. A stroke that is CONTESTED, unclaimed, or the reader's own kind's stays as it was (rule 8).
 # ════════════════════════════════════════════════════════════════════════════
@@ -4407,6 +4822,192 @@ def stem_reach_equivalent(ev: Evidence, stroke_rows=None, mask=None):
             "ext": c.from_head_sp, "rows": list(c.row_ids)}
 
 
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+# ROADMAP 2.634 (flag `OMR_BEAM_ON_THE_STEM_KEEPS_THE_HEAD_BLACK`, LANDED ON 2026-12-24, default ON, a deny-list: unset or empty = ON, 0/false/no/off disables). A BEAM ON THE STEM KEEPS THE NOTEHEAD BLACK --
+# UNLESS IT IS A TREMOLO. STAGED ADJUDICATE, `adjudicate_duration` only.
+#
+# SEAN (2026-12-23, asked whether to start this lane): "Start the Beamon stems keeps noteheads black unless it is tremolando." His 2026-09-30
+# convention (2.43): "open noteheads are never beamed except tremolo". OURS: the rule below is that convention read the other way.
+#
+# THE RULE, as a musician says it: a note whose stem carries a beam is a black note -- a beam joins the stems of eighths and shorter, and a half
+# note is never beamed. NEVER a tremolo: (a) a stroke across ONE stem (a tremolo slash, `Q.STEM_SLASH` on this head's stem) -- the hollow head
+# stays hollow; (b) a TWO-NOTE TREMOLO -- bars drawn between two HOLLOW heads -- both stay hollow. THE BOUNDARY: a beam is a bar whose ink is
+# joined to THIS stem's ink and to ANOTHER stem's ink (the one beam count's beam-role strokes: horizontal, thick as a beam, touching two stems),
+# and at least one head on another stem of that beam is black by its OWN fill (the detector's black class, its own ink read black, nothing of
+# it read hollow). Where every head on the beam reads hollow it is a two-note tremolo, or cannot be told: the rule is silent and the heads keep
+# today's reading. Never where the beam count is a range or silent (the count must be read, a whole number of beams); never from a beam count
+# read off the page alone with no beam ink at the stem.
+#
+# CAUSE (Probe BV rounds 1-3, loss-ledger FINDINGS): the head's FILL is read before the beams (2.148 / 2.220); once a black head reads hollow
+# (worn ink, a white speck, a staff line through it) 2.43 set its beam count to ZERO, so the beam joined to its stem -- a witness from ANOTHER
+# mark -- was thrown away before the two were weighed; `stem_value` then made the whole stem a half and `share_stem_value` wrote that on every
+# stem-mate.
+#
+# WHERE EACH VALUE IS READ: the beam's joining from INK (the stroke map's beam-role strokes and the stems their ink touches, `beam_strokes.roles`;
+# each head's stem by `beam_strokes.stems_by_ink`, the stem whose ink touches the head's ink); each head's fill from its own INK (`Q.NOTEHEAD_INK`
+# interior white, `Q.HEAD_INK`); the tremolo stroke from `Q.STEM_SLASH` (the stem row is matched to the head's stem as GATHER filed it: a box only
+# says which stem row to read). WRITTEN READ (plain): the beam is the evidence a note is an eighth (CLAUDE section 4, "a flag or beam read on its
+# stem"), the convention is his, and a second head on the beam is black by its own ink; the fill reading it overrode is kept on the verdict with
+# its margin (`beam_keeps_head_black.fill_overridden`).
+# ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+BEAM_KEEPS_HEAD_BLACK_ENV = "OMR_BEAM_ON_THE_STEM_KEEPS_THE_HEAD_BLACK"
+BEAM_KEEPS_HEAD_BLACK_KEY = "beam_keeps_head_black"
+BEAM_KEEPS_HEAD_BLACK_REASON = "beam_joined_to_its_stem"
+
+
+def beam_keeps_head_black_enabled() -> bool:
+    """`OMR_BEAM_ON_THE_STEM_KEEPS_THE_HEAD_BLACK` (ROADMAP 2.634), default ON, LANDED ON 2026-12-24 (deny-list: unset or empty = ON; 0/false/no/off
+    disables). A head read hollow whose own stem carries a beam joined to another stem's black head is a black head. ADJUDICATE only."""
+    return os.environ.get(BEAM_KEEPS_HEAD_BLACK_ENV, "1").strip().lower() not in ("0", "false", "no", "off")
+
+
+def black_by_its_own_fill(cls: str, ink_detail: Optional[Dict[str, Any]], head_ink_value: Optional[str]) -> Dict[str, Any]:
+    """2.634, pure: is a head black by its OWN fill? The detector's black class (`cls`), a black reading of its own ink (2.148's interior white
+    read black in `ink_detail`, the `Q.NOTEHEAD_INK` detail, or the trimmed head `Q.HEAD_INK` read "filled"), and NO reading of its ink hollow.
+    `{"black": bool, "why", ...}` with what was read."""
+    cls = str(cls or "")
+    out: Dict[str, Any] = {"class": cls, "interior": None, "head_ink": head_ink_value, "black": False}
+    if not cls.startswith("noteheadBlack"):
+        out["why"] = "not_a_black_class"
+        return out
+    fill = None
+    d = ink_detail or {}
+    iw = d.get("interior_white")
+    if isinstance(iw, dict) and iw.get("rows_read"):
+        share = float(iw.get("rows_share") or 0.0)
+        fill = ("hollow" if share >= HEAD_INTERIOR_WHITE_HOLLOW_MIN else "black" if share <= HEAD_INTERIOR_WHITE_FILLED_MAX else None)
+        out["interior"] = {"fill": fill, "rows_share": round(share, 4)}
+    if d and _ink_reads_decisively_hollow(d):
+        out["why"] = "its_ink_reads_hollow"
+        return out
+    if fill == "hollow" or head_ink_value == "hollow":
+        out["why"] = "its_ink_reads_hollow"
+        return out
+    if fill == "black" or head_ink_value == "filled":
+        out["black"] = True
+        out["why"] = "its_ink_reads_black"
+        return out
+    out["why"] = "its_fill_unread"
+    return out
+
+
+def beam_keeps_the_head_black(one_beam: Optional[Dict[str, Any]], views: Sequence[Any], own_extra: Sequence[int], slashed: Sequence[Any],
+                              heads: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """2.634, pure: does a beam joined to this head's own stem, and to another stem whose head is black by its own fill, keep this head black?
+
+    `one_beam`: the one beam count for the head (`_one_beam_count`); `views`: the cell's stroke map (`beam_strokes.StrokeView`s); `own_extra`: cell
+    stroke ordinals that are pieces of this head's stem read off the page (2.386); `slashed`: the `Q.STEM_SLASH` rows (ids) reading a tremolo stroke
+    on this head's stem; `heads`: the bar's other kept heads, each `{"head": key, "box": (x, y, w, h), "fill": black_by_its_own_fill(...)}`.
+    Returns `{"acted": bool, "why": str, ...}` with every fact read either way (a refusal says how close it came). Decides nothing itself."""
+    out: Dict[str, Any] = {"acted": False, "rule": BEAM_KEEPS_HEAD_BLACK_REASON}
+    if one_beam is None or one_beam.get("state") != "read":
+        out["why"] = "beam_count_not_read"
+        return out
+    certain = int(one_beam.get("certain") or 0)
+    out["levels"] = certain
+    if certain < 1:
+        out["why"] = "no_beam_counted"
+        return out
+    stems = [st for st in one_beam.get("stems") or () if st.get("stem_beamed") and st.get("beam_ink") and int(st.get("certain") or 0) >= 1]
+    if not stems:
+        out["why"] = "no_beam_ink_at_its_stem"
+        return out
+    # NEVER (a): a tremolo stroke across this head's own stem
+    if slashed:
+        out["why"] = "tremolo_stroke_on_its_stem"
+        out["stem_slash_rows"] = list(slashed)
+        return out
+    if not views:
+        out["why"] = "no_strokes_in_cell"
+        return out
+    # the beam: a beam-role stroke (horizontal, thick as a beam, its ink touching two stems) on this stem's ink
+    role = _BS.roles(views, face_join=True, trough=True, one_count=True)
+    beam_ords = sorted({int(o) for st in stems for o in st.get("beam_ink") or () if (role.get(int(o)) or {}).get("role") == "beam"})
+    out["beam_strokes"] = beam_ords
+    if not beam_ords:
+        out["why"] = "no_beam_role_stroke"
+        return out
+    own = {int(st["stem"]) for st in stems if "page" not in st and st.get("stem") is not None} | {int(o) for o in own_extra}
+    beam_stems = sorted({int(j) for o in beam_ords for j in (role.get(o) or {}).get("stem_ordinals") or ()})
+    others = {j for j in beam_stems if j not in own}
+    out["beam_stems"] = beam_stems
+    out["own_stem"] = sorted(own)
+    if not others:
+        out["why"] = "beam_joins_no_other_stem"
+        return out
+    # ...and ANOTHER stem's ink, where a head stands whose stem (by ink: the stem touching the head's ink) is that stem
+    beam_set = set(beam_ords)
+    mates: List[Dict[str, Any]] = []
+    for h in heads:
+        found = _BS.stems_by_ink(views, h["box"], None)
+        on_beam = [s for s, _sd in found.get("stems") or ()
+                   if s.ordinal not in own and (s.ordinal in others or any(j in beam_set for j, _c in s.touches))]
+        if on_beam:
+            mates.append({"head": h["head"], "stem": on_beam[0].ordinal, **(h.get("fill") or {})})
+    out["heads_on_the_beam"] = mates
+    if not mates:
+        out["why"] = "no_other_head_on_the_beam"
+        return out
+    # NEVER (b): every head on the beam reads hollow -- a two-note tremolo, or cannot tell: silent, today's reading stands
+    if not any(m.get("black") for m in mates):
+        out["why"] = "every_head_on_the_beam_reads_hollow"
+        return out
+    out["acted"] = True
+    out["why"] = "a_beam_joined_to_its_stem"
+    out["black_mate"] = next(m["head"] for m in mates if m.get("black"))
+    return out
+
+
+def _beam_keeps_head_black_inputs(ev: Evidence, cell, head_box, one_beam: Optional[Dict[str, Any]], stem_rows: Sequence[Any]
+                                  ) -> Dict[str, Any]:
+    """2.634: what `beam_keeps_the_head_black` reads, off the record: the cell's stroke map, the page-stem pieces, the tremolo strokes on this head's
+    stem (`Q.STEM_SLASH`: the GATHER stem row is matched to the head's stem by its row id, else by its column -- a box says which row to read, the
+    stroke count is the reader's), and the bar's other kept heads with their own fill."""
+    stems = [st for st in (one_beam or {}).get("stems") or () if st.get("stem_beamed") and st.get("beam_ink")]
+    ids = {getattr(r, "id", None) for r in stem_rows}
+    sboxes = [st.get("stem_box") for st in stems if st.get("stem_box")]
+    slashed: List[str] = []
+    if stems:
+        stem_by_id = {r.id: r for r in ev.rows(Q.STEM, scope=Scope.SELF_AND_ANCESTORS, subject=cell)}
+        for r in ev.rows(Q.STEM_SLASH, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+            try:
+                n = int(r.value or 0)
+            except (TypeError, ValueError):
+                n = 0
+            if n < 1:
+                continue
+            sid = (r.detail or {}).get("stem_row_id")
+            srow = stem_by_id.get(sid)
+            sb = _xywh(srow) if srow is not None else None
+            if sid in ids or (sb is not None and any(b[0] <= sb[0] + sb[2] and sb[0] <= b[0] + b[2] for b in sboxes)):
+                slashed.append(r.id)
+    views = _stroke_views(ev, cell, page_beams=True) if stems else []
+    own_extra: List[int] = []
+    pst = {int((st.get("page") or {}).get("stem")) for st in stems if (st.get("page") or {}).get("stem") is not None}
+    if pst:
+        # 2.386: a stem read off the page's strokes; its pieces in this cell's map are the cell strokes linked to it
+        from ..record import STROKE_GLYPH_BASE
+        for r in ev.rows(Q.STROKE, scope=Scope.SELF_AND_DESCENDANTS, subject=cell):
+            ln = (r.detail or {}).get("page_stroke")
+            if ln and int(ln[0]) in pst:
+                own_extra.append(r.subject.glyph - STROKE_GLYPH_BASE)
+    heads: List[Dict[str, Any]] = []
+    if stems and views and head_box is not None:
+        for r in _heads_in(ev, cell):
+            if r.subject == ev.subject:
+                continue
+            nv = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=r.subject)
+            hb = _xywh_head(r.value)
+            if hb is None or nv is None or nv.outcome is not Outcome.DECIDED or nv.value is not False or tuple(hb) == tuple(head_box):
+                continue
+            cls = next((str(x.value) for x in ev.rows(Q.NOTEHEAD_CLASS, subject=r.subject)), "")
+            ink = ev.rows(Q.NOTEHEAD_INK, subject=r.subject)
+            hi = ev.rows(Q.HEAD_INK, subject=r.subject)
+            heads.append({"head": r.subject.to_key(), "box": tuple(hb),
+                          "fill": black_by_its_own_fill(cls, (ink[-1].detail or {}) if ink else None, str(hi[-1].value) if hi else None)})
+    return {"views": views, "own_extra": own_extra, "slashed": slashed, "heads": heads}
+
+
 @decision(
     quantity=Q.DURATION,
     checkable=Checkable.MIXED,
@@ -4456,8 +5057,12 @@ def stem_reach_equivalent(ev: Evidence, stroke_rows=None, mask=None):
                    Q.STROKE, Q.GLYPH_STROKES, Q.STROKE_OWNER,
                    # ROADMAP 2.220 m2 (flag `OMR_FILL_FROM_STROKES`): the trimmed head's own fill turns an unread black hollow.
                    Q.HEAD_INK,
-                   # ROADMAP 2.402 (`OMR_BEAMS_READ_ON_THE_PAGE`, built OFF): the beams the stem's tip carries, read once on the page from the band ink
-                   Q.BEAM_INK_AT_STEM),
+                   # ROADMAP 2.402 (`OMR_BEAMS_READ_ON_THE_PAGE`, built OFF, now default ON): the beams the stem's tip carries, read once on the page from the band ink
+                   Q.BEAM_INK_AT_STEM,
+                   # ROADMAP 2.634 (`OMR_BEAM_ON_THE_STEM_KEEPS_THE_HEAD_BLACK`, LANDED ON 2026-12-24, default ON): a tremolo stroke on the head's stem keeps a hollow head hollow
+                   Q.STEM_SLASH,
+                   # ROADMAP 2.663 rule C (`OMR_SPECK_IS_NOT_A_DOT`): the dot's own ink on the page and in the cell, and the page's notehead size
+                   Q.PAGE_MARK, Q.DOT_STROKE_INK, Q.PAGE_SIZE),
     scope=Kind.GLYPH,
     # ⚠️ `Q.STEM_SLASH` JOINS AT ROADMAP 2.71: a beam stroke that is a read
     # tremolo slash's own ink is not counted (`_not_a_slash`), so the level,
@@ -4517,7 +5122,11 @@ def stem_reach_equivalent(ev: Evidence, stroke_rows=None, mask=None):
            # ROADMAP 2.372 (flag `OMR_REST_VALUE_BY_INK_HEIGHT`): the edition the rest-height bands were measured on.
            Q.DOCUMENT_IDENTITY,
            # ROADMAP 2.402 (flag `OMR_BEAMS_READ_ON_THE_PAGE`): the beams each stem end carries, read once on the page from the band ink.
-           Q.BEAM_INK_AT_STEM),
+           Q.BEAM_INK_AT_STEM,
+           # ROADMAP 2.634 (flag `OMR_BEAM_ON_THE_STEM_KEEPS_THE_HEAD_BLACK`): the tremolo stroke on the head's stem (the rule's first never).
+           Q.STEM_SLASH,
+           # ROADMAP 2.663 rule C (`OMR_SPECK_IS_NOT_A_DOT`): the dot's own ink on the page and in the cell, and the page's notehead size
+           Q.PAGE_MARK, Q.DOT_STROKE_INK, Q.PAGE_SIZE),
     reasons=("no_stem_joined", "whole_class_filled_or_stemmed", "whole_class_on_a_stem", "whole_class_filled_on_a_stem", "open_head_flag_contradiction", "second_hollow_confirmed", "second_hollow_unclear", "second_only_hollow", "second_hollow_refuted_by_ink",
              "second_hollow_contradicted_by_marks", "second_only_no_independent_evidence",
              "head_and_marks", "beams_ambiguous", "flags_disagree",
@@ -4525,6 +5134,7 @@ def stem_reach_equivalent(ev: Evidence, stroke_rows=None, mask=None):
              "tip_readers_disagree",
              # ROADMAP 2.341 (OFF by default): the two head reads disagree; a hook seen at the tip in a beamless cell.
              "head_reads_disagree", "flag_ink_in_beamless_cell",
+             "flag_ink_at_joined_stem",     # ROADMAP 2.615 (`OMR_FLAG_READ_FROM_ITS_INK_AT_A_JOINED_STEM`, default ON): == FLAG_INK_RULE
              "head_fill_from_ink", "hollow_head_bare_stem", "no_notehead",
              "unknown_head", "rest_class", "unreadable_rest",
              "rest_slot_contradicts_class", "rest_stands_where_no_rest_hangs", "rest_hangs_from_own_line",
@@ -4532,7 +5142,8 @@ def stem_reach_equivalent(ev: Evidence, stroke_rows=None, mask=None):
              "owned_by_another_staff", "not_a_note_mark", "refused_as_a_notehead", "wide_box_unread",
              "rest_value_from_ink_height", "taller_than_one_head", "taller_than_one_rest",       # ROADMAP 2.372 (all ON by default)
              "stem_readers_disagree",
-             "dot_ink_no_box"),       # ROADMAP 2.359 (default ON): == MISSED_DOT_REASON
+             "dot_ink_no_box",        # ROADMAP 2.359 (default ON): == MISSED_DOT_REASON
+             "beam_joined_to_its_stem"),  # ROADMAP 2.634 (OFF by default): == BEAM_KEEPS_HEAD_BLACK_REASON
     mode=Mode.ADDITIVE,
     # ⚠️ NOTEHEADS *AND* RESTS. One question -- how long is this event -- for
     # two kinds of ink. A rest reads its value straight off its class and
@@ -4626,7 +5237,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         why = _not_a_note_mark(ev, refusal)
         if why is not None:
             return Ruling.abstain("not_a_note_mark", why=why, head=str(head))
-        # ⚠️ ROADMAP 2.143 (flag `OMR_REFUSED_HEAD_NO_DURATION`, default ON), RULE 8: a head ADJUDICATE refused as not a notehead
+        # ⚠️ ROADMAP 2.143 (flag `OMR_REFUSED_HEAD_NO_DURATION`, default OFF), RULE 8: a head ADJUDICATE refused as not a notehead
         # for ANY other reason (too_narrow, is_a_beam_piece, a duplicate box, a clef...) is out of its bar, so it has no
         # duration either -- the verdict stays on the record only as "not a note", never as a value a tile, a report or a
         # chord-mate rule (`reconcile_chord_duration`) can read. Filed `refused_as_a_notehead`; decides nothing.
@@ -4797,6 +5408,19 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
                                if white_inside_the_head_enabled() and head_reads_disagree is None else head_reads_disagree)
         if hollow_head_never_a_quarter_enabled() and head_reads_disagree is None:       # ROADMAP 2.418 (a): the box read black on the rim
             head_reads_disagree = _hollow_head_never_a_quarter(ev, head_ink_read, head_first, refused, refusal, bool(first_stems))
+        # ROADMAP 2.663 rule B (`OMR_HAIR_OF_WHITE_IS_NOT_A_HALF`): where a fill reader above is about to make this black head a half, and its
+        # white is only a hair (`white_is_a_hair`), the head is wear, not open: quarter-or-half, written blue with the quarter chosen.
+        if hair_of_white_enabled() and not refused and head_first is not None:
+            _makes_half = head_first.get("fill") == "hollow" or (
+                head_reads_disagree is not None and not head_reads_disagree.get("black_chosen")
+                and (head_reads_disagree.get("box_fill") is None or head_reads_disagree.get("half_chosen")))
+            _hair = white_is_a_hair(head_first, head_ink_read) if _makes_half else None
+            if _hair is not None and ((head_ink_read or {}).get("row") or head_first.get("row")):
+                head_first = {**head_first, "fill": None, "head_ink_hollow": False, "hair_of_white": _hair}
+                head_reads_disagree = {"box_fill": "black", "box_rows_share": head_first.get("rows_share"),
+                                       "own_ink": (head_ink_read or {}).get("value"), "own_slit": (head_ink_read or {}).get("slit"),
+                                       "head_ink_row": (head_ink_read or {}).get("row") or head_first.get("row"), "has_stem": bool(first_stems),
+                                       "rule": HAIR_OF_WHITE_RULE, "black_chosen": True, "hair": _hair}
         if head_first is not None and head_first["fill"] == "hollow" and first_stems:
             base = _HEAD_BEATS["noteheadHalf"]
             hollow = True
@@ -4864,6 +5488,25 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
     # Brahms half chord, p8 0/2/7, into a quarter.)
     beam_looked = (None if one_beam is None or one_beam.get("why") == "no_strokes_in_cell"
                    else "one_count:" + str(one_beam["state"]))
+    # ROADMAP 2.634 (`OMR_BEAM_ON_THE_STEM_KEEPS_THE_HEAD_BLACK`, LANDED ON 2026-12-24, default ON): a head read hollow whose own stem carries a beam joined to another
+    # stem's black head is BLACK (2.43 read the other way) -- asked BEFORE 2.43 zeroes the count, so the beam is weighed, never thrown away. Never a
+    # tremolo (a stroke across this one stem; every head on the beam hollow). The fill reading overridden is kept with its margin.
+    beam_black = None
+    if hollow and beam_keeps_head_black_enabled():
+        _bk = _beam_keeps_head_black_inputs(ev, cell, head_box, one_beam, list(own_stems) + list(attached))
+        beam_black = beam_keeps_the_head_black(one_beam, _bk["views"], _bk["own_extra"], _bk["slashed"], _bk["heads"])
+        if beam_black["acted"]:
+            beam_black["fill_overridden"] = {
+                "class": str(head), "open_by_class": open_by_class,
+                "head_fill_first": ({k: head_first.get(k) for k in ("fill", "rows_share", "margin", "head_ink_hollow", "settled")}
+                                    if head_first else None),
+                "head_ink": ({k: head_ink_read.get(k) for k in ("value", "margin", "slit")} if head_ink_read else None),
+                "twin_fill": ({k: v for k, v in twin_fill.items() if k != "used"} if twin_fill else None)}
+            hollow = False
+            open_by_class = False
+            base = _HEAD_BEATS["noteheadBlack"]
+            if head_first is not None:
+                head_first = {**head_first, "settled": "black_by_beam"}
     if hollow:
         certain = possible = 0
     levels = certain
@@ -4902,6 +5545,15 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         if flags:
             flag_on_ink_stem = True
             used.extend(r.id for r in _gs_rows)
+    # ROADMAP 2.615 (`OMR_FLAG_READ_FROM_ITS_INK_AT_A_JOINED_STEM`, default ON): a head the ink joined a stem to, with no flag box and no beam, whose flag
+    # the detector never boxed: the flag is read from its own ink at that stem's tip (`flag_ink_at_stem_tip`). Never where the old tip reader saw a hook
+    # (it counts them) or its two witnesses dispute; never a hollow or open-class head; never a second-detector-only box.
+    ink_flag_read = None
+    if (flag_read_from_its_ink_enabled() and not flags and not flag_levels and not levels and not hollow and not open_by_class
+            and head_box is not None and not _is_second_only(ev)):
+        _tip_seen, _tip_seen_rows = _stem_tip_flag_ink(ev, cell, own_stems, side)
+        if _tip_seen is not True and not _stem_tip_disputed(ev, cell, own_stems, side):
+            ink_flag_read = _flag_from_its_ink_at_joined_stem(ev, cell, one_beam, not one_beam_pending and not certain and not possible)
     # ⚠️⚠️ ROADMAP 2.18b, RULE 8: FLAGS THAT DISAGREE NARROW. `_attached_flags`
     # returns the MAX of its flags' levels, which is right while they agree
     # (two boxes, one glyph). Where one mark is boxed as `flag8th*` AND
@@ -4984,6 +5636,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
               "stems_attached": len(attached), "beam_strokes": list(one_beam.get("beam_rows") or ()) if (one_beam is not None and levels and not hollow) else [],
               "flags_attached": len(flags), "flag_levels": flag_levels,
               **({"flag_on_ink_stem": True} if flag_on_ink_stem else {}),
+              **({"flag_read_from_its_ink": {k: v for k, v in ink_flag_read.items() if k != "rows"}} if ink_flag_read is not None else {}),
               "dots_attached": n_dots,
               **({"dots_not_side_by_side": dots_not_side_by_side} if dots_not_side_by_side > 0 else {}),
               **({"dots_refused_another_marks_ink": dots_refused} if dots_refused else {}),
@@ -4998,6 +5651,21 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
               **_flag_direction(ev, flags)}
     if hooks_over_class is not None:
         shared["flag_hooks_counted"], shared["flag_class_levels"] = hooks_over_class
+    if beam_black is not None:
+        shared[BEAM_KEEPS_HEAD_BLACK_KEY] = beam_black       # ROADMAP 2.634: what the rule read, acted on or not (switch OFF: never present)
+
+    if ink_flag_read is not None and ink_flag_read["read"]:
+        # ROADMAP 2.615: a flag read from its own ink at the tip of the ink-joined stem. WRITTEN GUESSED (blue) -- the eighth chosen, the sixteenth and the
+        # quarter beside it -- never READ plain: nothing of Sean's judged marks holds this reader yet. The quarter stays a candidate: nothing is invented.
+        used.extend(ink_flag_read["rows"])
+        _ink_chosen = {"beats": _scale(_at_level_value(base, 1, n_dots), ratio, ev), "written": _at_level_value(base, 1, n_dots), "dots": n_dots, "beam_levels": 1}
+
+        def _ink_cand(lv):
+            t_ = _at_level_value(base, lv, n_dots)
+            return {"beats": _scale(t_, ratio, ev), "written": t_, "dots": n_dots, "beam_levels": lv}
+        _ink_guess = {"rule": FLAG_INK_RULE, "chosen": _ink_chosen, "marks_blue": True, "files_under": str(Q.DURATION),
+                      "candidates": [dict(_ink_chosen, support=2.0), dict(_ink_cand(2), support=1.0), dict(_ink_cand(0), support=1.0)]}
+        return Ruling(value=_ink_chosen, reason="flag_ink_at_joined_stem", used=tuple(used), detail={**shared, HEAD_INK_GUESS_KEY: _ink_guess})
 
     # ⚠️⚠️ ROADMAP 2.114: A HEAD ONLY THE SECOND DETECTOR BOXED. Production saw nothing here, so there is no production class to
     # disagree with -- the second detector's hollow class is the only claim, and the head's own ink and marks test it. NEVER DECIDED (see the
@@ -5234,10 +5902,15 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         counted, lo, hi = _stem_tip_hook_count(tip_ink_rows)
         if counted is not None:
             t = _at_level(counted)
-            return Ruling(value={"beats": _scale(t, ratio, ev), "written": t,
-                                 "dots": n_dots, "beam_levels": counted},
+            _hv = {"beats": _scale(t, ratio, ev), "written": t, "dots": n_dots, "beam_levels": counted}
+            # ROADMAP 2.663 rule H (`OMR_HOOK_COUNT_ALONE_IS_GUESSED`): a hook count no flag box agrees with is a guess -- written blue, value
+            # unchanged, the one-hook-fewer reading beside it (`hook_count_alone_guess`)
+            return Ruling(value=_hv,
                           reason="hooks_counted", used=tuple(used),
-                          detail={**shared, "hooks_counted": counted})
+                          detail={**shared, "hooks_counted": counted,
+                                  **({HEAD_INK_GUESS_KEY: hook_count_alone_guess(_hv, _at_level(counted - 1) if counted >= 1 else None,
+                                                                                 _scale(_at_level(counted - 1), ratio, ev) if counted >= 1 else None)}
+                                     if hook_count_alone_enabled() else {})})
         cands = []
         for level in range(lo, hi + 1):
             t = _at_level(level)
@@ -5288,8 +5961,6 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
                   and _ink_reads_decisively_hollow(fill_row.detail or {}))
     if head_first is not None and head_first.get("settled") == "black":
         ink_hollow = False   # 2.148: the first step read the head solid; the late window does not overrule it
-    if ink_hollow and head_fill_own_ink_enabled() and _window_off_the_head(ev, head_box, space):
-        ink_hollow = False   # ROADMAP 2.351: the box is wider than one head; the head's own ink does not read hollow
     if ink_hollow and filled_head_never_a_half_enabled() and _paper_beside_the_head(ev, head_box, space):
         ink_hollow = False   # ROADMAP 2.414 (a): the box is wider than any head and the head's own ink is not hollow: paper beside the head
 
@@ -5424,8 +6095,8 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         used.append(head_reads_disagree["head_ink_row"])
         used.extend(x_ for x_ in head_reads_disagree.get("stem_used", ()) if x_ not in used)
         half, black = (_fill_candidates(("half", "black"), n_dots, ratio, ev, {"half": 1.0, "black": 1.0}))
-        chosen, other = ((half, black) if head_reads_disagree.get("box_fill") is None or head_reads_disagree.get("half_chosen")
-                         else (black, half))
+        chosen, other = ((half, black) if (head_reads_disagree.get("box_fill") is None or head_reads_disagree.get("half_chosen"))
+                         and not head_reads_disagree.get("black_chosen") else (black, half))
         plain = {k: chosen.value[k] for k in ("beats", "written", "dots", "beam_levels")}
         guess = {"rule": head_reads_disagree.get("rule", HEAD_READS_DISAGREE_RULE), "chosen": plain, "marks_blue": True, "files_under": str(Q.DURATION),
                  "candidates": [dict(plain, support=1.0), dict({k: other.value[k] for k in plain}, support=1.0)],
@@ -5518,6 +6189,12 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         # ROADMAP 2.306 r18 (CLAUDE §4, rule 8): with the page stem reader on, a head the page read and could join to NO stem has no value of its
         # own -- a quarter (or a half) is a STEMMED head; a box with no stem and no whole-note value is held and marked, never a quarter by default.
         return Ruling.abstain("no_stem_joined", used=tuple(used), **shared)
+    if beam_black is not None and beam_black["acted"] and levels:
+        # ROADMAP 2.634: the head is black because a beam is joined to its stem (and to another stem's black head); its value is the beam's,
+        # written READ (CLAUDE section 4: a beam read on its stem); the fill reading it overrode rides on the detail with its margin.
+        return Ruling(value={"beats": scaled, "written": total, "dots": n_dots, "beam_levels": levels},
+                      reason="beam_joined_to_its_stem", used=tuple(used),
+                      detail={**shared, **({"second_hollow": second_dis} if second_dis is not None else {})})
     if second_dis is not None:
         # ROADMAP 2.114: black stands -- the interior reads filled / unread, or a mark is on the head. Recorded with its margin.
         return Ruling(value={"beats": scaled, "written": total,
@@ -6440,6 +7117,42 @@ def _second_group_of(g, groups, second_ok):
     return found
 
 
+def _join_ink_seconds(ev: Evidence, groups: List[List[int]]) -> int:
+    """ROADMAP 2.625 (`OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER`, LANDED ON 2026-12-23, default ON). THE RULE, Sean's: *"stem shares seconds which put note heads
+    on both sides of the stem"* (2026-10-26); *"any 2 notes that are a step away will always be on opposite sides of the stem"*
+    (2026-12-22). OURS, as a musician says it: two heads a line and the next space apart, found along ONE stem's ink on opposite sides of
+    it (the higher on the right), sound together -- one event at that stem. Read from INK: `Q.HALF_NOTE_HEAD_PLACE` decided with
+    `second_on_one_stem` (the unit GATHER's walk read, `second_on_one_stem.read_second`; also where only the pitch waits on an unbound
+    accidental, `second_on_one_stem.unit_of`); every box of the unit -- a head boxed twice or cut
+    in pieces is the same head by its ink -- joins the one event, whatever its box's centre. NEVER a box the walk did not decide; never
+    where two of the groups also hold heads outside the unit (cannot tell which event the stem's is: left as it is). Joins in place;
+    returns how many groups were folded in."""
+    unit_of: Dict[int, str] = {}
+    for grp in groups:
+        for g in grp:
+            sub = Subject(Kind.GLYPH, page=ev.subject.page, system=ev.subject.system, staff=ev.subject.staff, cell=ev.subject.cell, glyph=g)
+            v = ev.verdict(Q.HALF_NOTE_HEAD_PLACE, subject=sub)
+            u = _second_on_one_stem.unit_of(v.outcome, v.reason, v.detail) if v is not None else None
+            if u is not None:
+                unit_of[g] = u[0]
+    joined = 0
+    for uid in sorted(set(unit_of.values())):
+        idx = [i for i, grp in enumerate(groups) if any(unit_of.get(g) == uid for g in grp)]
+        if len(idx) < 2:
+            continue
+        mixed = [i for i in idx if any(unit_of.get(g) != uid for g in groups[i])]
+        if len(mixed) > 1:
+            continue
+        keep = mixed[0] if mixed else idx[0]
+        for i in idx:
+            if i != keep:
+                groups[keep].extend(groups[i])
+                groups[i] = []
+                joined += 1
+        groups[:] = [grp for grp in groups if grp]
+    return joined
+
+
 @decision(
     quantity=Q.EVENT,
     checkable=Checkable.CHECKABLE,
@@ -6458,7 +7171,8 @@ def _second_group_of(g, groups, second_ok):
     # (`stem_evidence`); the second is what the guard actually runs on. A bar
     # whose stems were read and whose directions all abstained is a real state
     # and the two fields are how it is told from a bar with no stems at all.
-    wants=(Q.GLYPH_BOX, Q.NOTEHEAD_CLASS, Q.REST, Q.STEM, Q.STEM_DIRECTION, Q.UNISON_VOICES, Q.HEAD_STEM, Q.GLYPH_OWNER),
+    wants=(Q.GLYPH_BOX, Q.NOTEHEAD_CLASS, Q.REST, Q.STEM, Q.STEM_DIRECTION, Q.UNISON_VOICES, Q.HEAD_STEM, Q.GLYPH_OWNER,
+           Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.HALF_NOTE_HEAD_PLACE),     # ROADMAP 2.625: a one-stem second read along its stem (switch on only)     # ROADMAP 2.603 r5: a refused FOUND head takes no part (only with the switch on)
     reasons=("x_clustered", "nothing_to_group"),
     mode=Mode.ADDITIVE,
     subjects_from=(Q.NOTEHEAD_CLASS, Q.REST),
@@ -6496,7 +7210,20 @@ def adjudicate_event(ev: Evidence) -> Ruling:
     """
     heads = ev.rows(Q.NOTEHEAD_CLASS, scope=Scope.SELF_AND_DESCENDANTS)
     rests = ev.rows(Q.REST, scope=Scope.SELF_AND_DESCENDANTS)
-    boxes = _box_of(ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS))
+    box_rows = ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS)
+    boxes = _box_of(box_rows)
+    # ROADMAP 2.603 r5 (Brahms p19 Bassoon bar 123: a candidate found at a quarter rest's tail, refused `claimed_by:rest`, still stood here as a
+    # head of this staff, so `Q.VOICES` kept a second voice holding only the shared rests and the read F was written in voice 2, blue, the bar
+    # red). THE RULE: a head the page's own picture found and ADJUDICATE refused is another mark's ink -- it never sounds, so it takes no part
+    # in which marks sound together; the bar's events are the ones it has with the switch off. NEVER a refused head the detector boxed (its
+    # refusal leaves it in as before), never a found head that is written. Only with `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` on: OFF finds none.
+    refused_found = set()
+    for r in box_rows:
+        if (r.detail or {}).get("source") == _PAGE_OWN_HOLLOW_SOURCE and r.subject.glyph is not None:
+            nv = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=r.subject)
+            if nv is not None and nv.outcome == "decided" and nv.value is True:
+                refused_found.add(r.subject.glyph)
+    heads = [r for r in heads if r.subject.glyph not in refused_found]
 
     head_ids = sorted({r.subject.glyph for r in heads
                        if r.subject.glyph is not None and r.subject.glyph in boxes})
@@ -6578,6 +7305,7 @@ def adjudicate_event(ev: Evidence) -> Ruling:
                 separated += 1
         else:
             target.append(g)
+    ink_seconds_joined = _join_ink_seconds(ev, groups) if _second_on_one_stem.enabled() else 0
 
     events = [{"glyphs": sorted(grp),
                "x": round(sum(boxes[i][0] for i in grp) / len(grp), 2),
@@ -6633,6 +7361,7 @@ def adjudicate_event(ev: Evidence) -> Ruling:
                 "directions_decided": len(directions),
                 **({"unison_split": unison_split, "unison_kept_whole": unison_kept_whole}
                    if (unison_split or unison_kept_whole) else {}),
+                **({"ink_seconds_joined": ink_seconds_joined} if ink_seconds_joined else {}),
                 "stem_evidence": stem_state.value},
     )
 
@@ -8194,7 +8923,7 @@ METER_CARRY_FROM_A_READ_CHANGE_ENV = "OMR_METER_CARRY_FROM_A_READ_CHANGE"
 
 
 def _read_change_at_end(found: Any) -> Optional[dict]:
-    """ROADMAP 2.477 (flag `OMR_METER_CARRY_FROM_A_READ_CHANGE`, default OFF; STAGED ADJUDICATE `_carry_meter`). A change
+    """ROADMAP 2.477 (flag `OMR_METER_CARRY_FROM_A_READ_CHANGE`, default ON; STAGED ADJUDICATE `_carry_meter`). A change
     HOLDS until the printed return, so a line whose OPENING was carried but which READ a change on its own staves is the
     source of the meter after it: the change is ink on that line. Returns the corroborated change segment in force at
     the line's end (`from_cell` > 0), or None -- never the carried opening (a carry still never chains onto a carry).
@@ -10024,16 +10753,16 @@ def _rest_shaped(height_spaces: float, aspect: float) -> bool:
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# ROADMAP 2.270 (flags `OMR_WHOLE_REST_FROM_INK` default ON since 2026-11-05, `OMR_WHOLE_REST_STEM_RULE` default OFF). STAGED ADJUDICATE.
+# ROADMAP 2.270 (flag `OMR_WHOLE_REST_FROM_INK` default ON since 2026-11-05). STAGED ADJUDICATE.
 # CAUSE: `adjudicate_notehead_is_a_whole_rest` measures the DETECTOR'S BOX (height, aspect) and the slot, never the INK under it. Sean's 16
 # refused marks (benchmarks/whole-rest-refusal-2026-11): the box of a stemmed quarter, three eighths, a clef fragment and a tremolo slash
 # is as short as a rest's, because the detector boxes the head's interior; the page ink says 1.0-1.6 sp tall, hollow, or on a stem. The
 # ink readers (`Q.HEAD_INK`, `Q.NOTEHEAD_STEM_CROSS_INK`, `Q.HEAD_STEM_REACH`) were on the record and nothing here read them.
 # The evidence a whole rest has on the print: a filled bar about half a space tall, no stem. Anything taller, hollow, or on a stem is
-# never decided one. The stem test alone is Sean's fallback ("add the stem rule", 2026-11-05).
+# never decided one. (The stem test alone, Sean's fallback "add the stem rule" of 2026-11-05, had its own switch; he chose the whole ink read
+# and the switch was removed 2026-12-25, ROADMAP 2.655 round 2. The stem test is part of the ink read.)
 # ─────────────────────────────────────────────────────────────────────────────
 WHOLE_REST_FROM_INK_ENV = "OMR_WHOLE_REST_FROM_INK"
-WHOLE_REST_STEM_RULE_ENV = "OMR_WHOLE_REST_STEM_RULE"
 #: Measured on Sean's 16 marks: the ink-trimmed height of his 8 whole rests is 0.44-0.83 sp; of the filled non-rests 1.02-1.59 sp (hollow
 #: ones are vetoed by their fill). A cut-off is a measurement: two plates, 16 marks, a gap 0.83-1.02 is the whole of the evidence.
 WHOLE_REST_INK_MAX_TRIMMED_HEIGHT_SP = 0.92
@@ -10048,25 +10777,20 @@ def whole_rest_from_ink_enabled() -> bool:
     return os.environ.get(WHOLE_REST_FROM_INK_ENV, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
-def whole_rest_stem_rule_enabled() -> bool:
-    return os.environ.get(WHOLE_REST_STEM_RULE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
-
-
 def _whole_rest_ink_read(ev: Evidence) -> Tuple[Optional[str], Dict[str, Any]]:
     """What the INK says about a box the shape and slot call a whole rest: `(veto reason or None, detail)`. `detail["ink_read"]` is True
     only when the head's own ink was measured (height) and passed -- EXPORT converts only such a box; an unmeasured one stays refused."""
     info: Dict[str, Any] = {"ink_read": False}
-    if whole_rest_from_ink_enabled():
-        # ROADMAP 2.270 r1 (Sean's tile 12: "half of a sharp sign", a box freed from the rest verdict was written as a quarter): ink
-        # narrower than a head is neither a rest nor a head. Real heads of Sean's 16 marks are 1.29-1.59 sp wide, rests 1.27+, the half sharp 0.62.
-        _hi = _head_ink(ev)
-        try:
-            _w = float(_hi["extent_sp"][0]) if _hi else None
-        except (TypeError, ValueError, IndexError, KeyError):
-            _w = None
-        if _w is not None and _w < WHOLE_REST_INK_MIN_WIDTH_SP:
-            info["trimmed_width_sp"] = round(_w, 3)
-            return "ink_not_head_shaped", info
+    # ROADMAP 2.270 r1 (Sean's tile 12: "half of a sharp sign", a box freed from the rest verdict was written as a quarter): ink
+    # narrower than a head is neither a rest nor a head. Real heads of Sean's 16 marks are 1.29-1.59 sp wide, rests 1.27+, the half sharp 0.62.
+    _hi = _head_ink(ev)
+    try:
+        _w = float(_hi["extent_sp"][0]) if _hi else None
+    except (TypeError, ValueError, IndexError, KeyError):
+        _w = None
+    if _w is not None and _w < WHOLE_REST_INK_MIN_WIDTH_SP:
+        info["trimmed_width_sp"] = round(_w, 3)
+        return "ink_not_head_shaped", info
     stem = None
     for r in ev.rows(Q.NOTEHEAD_STEM_CROSS_INK):
         stem = {"by": "stem_cross_ink", "value": r.value}
@@ -10086,8 +10810,6 @@ def _whole_rest_ink_read(ev: Evidence) -> Tuple[Optional[str], Dict[str, Any]]:
     if stem is not None:
         info["stem"] = stem
         return "has_a_stem", info
-    if not whole_rest_from_ink_enabled():
-        return None, info
     hi = _head_ink(ev)
     if hi is None:
         info["ink"] = "unmeasured"
@@ -10329,7 +11051,7 @@ def adjudicate_notehead_is_a_whole_rest(ev: Evidence) -> Ruling:
         detail["witness"] = "slot" if at_the_slot else "neighbouring_bar" if neighbour is not None else "hangs_from_local_line"
         if neighbour is not None:
             detail["neighbour"] = neighbour
-        if whole_rest_stem_rule_enabled() or whole_rest_from_ink_enabled():
+        if whole_rest_from_ink_enabled():
             veto, ink = _whole_rest_ink_read(ev)
             detail["ink"] = ink
             # literal reasons (not `reason=veto`) so the brakes vocabulary check can judge them statically
@@ -10997,7 +11719,7 @@ def adjudicate_voices(ev: Evidence) -> Ruling:
                   and e["stem_direction"] == "down"]
 
     own = _rest_own_voice_split(ev, events) if _whole_rest_own_staff_on() else None
-    # ROADMAP 2.572 (`OMR_WIND_PLAYERS_KEEP_THEIR_LINES`, OFF): on a woodwind or brass staff, a beat holding one player's note and the other
+    # ROADMAP 2.572 (`OMR_WIND_PLAYERS_KEEP_THEIR_LINES`, ON): on a woodwind or brass staff, a beat holding one player's note and the other
     # player's rest is two players -- also where the players never share a beat with opposite stems (rule 1 still decides where they do;
     # never a unison bar, 2.175's own).
     apart, apart_detail, at_rest = None, None, None

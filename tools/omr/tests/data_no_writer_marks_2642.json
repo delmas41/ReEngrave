@@ -1,0 +1,695 @@
+{
+ "_what": "ROADMAP 2.642 controls: REAL written events on Sean's truth pages (Litolff full size 575951 pp 1, 2, 5, 9 -- carried truth, not yet approved by him; Brahms 317803 pp 1, 4), each a note the pipeline wrote with <tremolo type=\"single\">1 in the MusicXML in a bar whose answered events carry the slash ('his_event'). Dumped from the lane's proof arms (scratch l2642/arms/*.slash_events.json, re-adjudicated saved gathers on lane-2.642 c203d0655): 'event' is the event as EXPORT handed it to the LilyPond renderer, 'text_in' the renderer's text before the switch, 'text_expected' its text with the switch on.",
+ "cases": [
+  {
+   "plate": "brahms",
+   "place": "glyph/1/1/7/7/3",
+   "his_event": "G2/2.*",
+   "bar": "22",
+   "staff": "Timpani",
+   "text_in": "g,2.",
+   "text_expected": "g,2.:8",
+   "event": {
+    "kind": "chord",
+    "duration_type": "half",
+    "dots": 1,
+    "tied_to_next": false,
+    "noteheads": [
+     {
+      "pitch": "G2",
+      "slash_tremolo": 1,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/1/1/7/7/3"
+     }
+    ]
+   }
+  },
+  {
+   "plate": "brahms",
+   "place": "glyph/4/0/10/10/8",
+   "his_event": "D4+Bn4/2.*",
+   "bar": "69",
+   "staff": "Violin",
+   "text_in": "<d' b'>2.\\ff",
+   "text_expected": "<d' b'>2.:8\\ff",
+   "event": {
+    "kind": "chord",
+    "duration_type": "half",
+    "dots": 1,
+    "tied_to_next": false,
+    "noteheads": [
+     {
+      "pitch": "D4",
+      "slash_tremolo": 1,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/4/0/10/10/8"
+     },
+     {
+      "pitch": "B4",
+      "slash_tremolo": null,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/4/0/10/10/7"
+     }
+    ]
+   }
+  },
+  {
+   "plate": "brahms",
+   "place": "glyph/4/0/11/10/8",
+   "his_event": "G3+F4/2.*",
+   "bar": "69",
+   "staff": "Viola",
+   "text_in": "<g f'>2.\\f",
+   "text_expected": "<g f'>2.:8\\f",
+   "event": {
+    "kind": "chord",
+    "duration_type": "half",
+    "dots": 1,
+    "tied_to_next": false,
+    "noteheads": [
+     {
+      "pitch": "G3",
+      "slash_tremolo": null,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/4/0/11/10/8"
+     },
+     {
+      "pitch": "F4",
+      "slash_tremolo": 1,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/4/0/11/10/3"
+     }
+    ]
+   }
+  },
+  {
+   "plate": "litolff-fullsize",
+   "place": "glyph/1/1/8/11/0",
+   "his_event": "Eb4+C5/2*",
+   "bar": "45",
+   "staff": "Violin II",
+   "text_in": "<ees' c''>2",
+   "text_expected": "<ees' c''>2:8",
+   "event": {
+    "kind": "chord",
+    "duration_type": "half",
+    "dots": 0,
+    "tied_to_next": false,
+    "noteheads": [
+     {
+      "pitch": "Eb4",
+      "slash_tremolo": 1,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/1/1/8/11/0"
+     },
+     {
+      "pitch": "C5",
+      "slash_tremolo": null,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/1/1/8/11/1"
+     }
+    ]
+   }
+  },
+  {
+   "plate": "litolff-fullsize",
+   "place": "glyph/1/1/8/12/2",
+   "his_event": "Eb4+C5/2*",
+   "bar": "46",
+   "staff": "Violin II",
+   "text_in": "<ees' c''>2",
+   "text_expected": "<ees' c''>2:8",
+   "event": {
+    "kind": "chord",
+    "duration_type": "half",
+    "dots": 0,
+    "tied_to_next": false,
+    "noteheads": [
+     {
+      "pitch": "Eb4",
+      "slash_tremolo": 1,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/1/1/8/12/2"
+     },
+     {
+      "pitch": "C5",
+      "slash_tremolo": null,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/1/1/8/12/1"
+     }
+    ]
+   }
+  },
+  {
+   "plate": "litolff-fullsize",
+   "place": "glyph/5/1/3/1/9",
+   "his_event": "G2/2*",
+   "bar": "159",
+   "staff": "Bassoon",
+   "text_in": "g,2",
+   "text_expected": "g,2:8",
+   "event": {
+    "kind": "chord",
+    "duration_type": "half",
+    "dots": 0,
+    "tied_to_next": false,
+    "noteheads": [
+     {
+      "pitch": "G2",
+      "slash_tremolo": 1,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/5/1/3/1/9"
+     }
+    ]
+   }
+  },
+  {
+   "plate": "litolff-fullsize",
+   "place": "glyph/5/1/3/3/9",
+   "his_event": "A2/2*",
+   "bar": "161",
+   "staff": "Bassoon",
+   "text_in": "a,2",
+   "text_expected": "a,2:8",
+   "event": {
+    "kind": "chord",
+    "duration_type": "half",
+    "dots": 0,
+    "tied_to_next": false,
+    "noteheads": [
+     {
+      "pitch": "A2",
+      "slash_tremolo": 1,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/5/1/3/3/9"
+     }
+    ]
+   }
+  },
+  {
+   "plate": "litolff-fullsize",
+   "place": "glyph/2/0/6/4/4",
+   "his_event": "C3/2*",
+   "bar": "53",
+   "staff": "Timpani",
+   "text_in": "c2",
+   "text_expected": "c2:8",
+   "event": {
+    "kind": "chord",
+    "duration_type": "half",
+    "dots": 0,
+    "tied_to_next": false,
+    "noteheads": [
+     {
+      "pitch": "C3",
+      "slash_tremolo": 1,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/2/0/6/4/4"
+     }
+    ]
+   }
+  },
+  {
+   "plate": "litolff-fullsize",
+   "place": "glyph/2/0/6/5/4",
+   "his_event": "C3/2*",
+   "bar": "54",
+   "staff": "Timpani",
+   "text_in": "c2",
+   "text_expected": "c2:8",
+   "event": {
+    "kind": "chord",
+    "duration_type": "half",
+    "dots": 0,
+    "tied_to_next": false,
+    "noteheads": [
+     {
+      "pitch": "C3",
+      "slash_tremolo": 1,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/2/0/6/5/4"
+     }
+    ]
+   }
+  },
+  {
+   "plate": "litolff-fullsize",
+   "place": "glyph/9/1/6/9/8",
+   "his_event": "C3/2*",
+   "bar": "297",
+   "staff": "Timpani",
+   "text_in": "c2",
+   "text_expected": "c2:8",
+   "event": {
+    "kind": "chord",
+    "duration_type": "half",
+    "dots": 0,
+    "tied_to_next": false,
+    "noteheads": [
+     {
+      "pitch": "C3",
+      "slash_tremolo": 1,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/9/1/6/9/8"
+     }
+    ]
+   }
+  },
+  {
+   "plate": "litolff-fullsize",
+   "place": "glyph/9/1/6/10/3",
+   "his_event": "C3/2*",
+   "bar": "298",
+   "staff": "Timpani",
+   "text_in": "c2",
+   "text_expected": "c2:8",
+   "event": {
+    "kind": "chord",
+    "duration_type": "half",
+    "dots": 0,
+    "tied_to_next": false,
+    "noteheads": [
+     {
+      "pitch": "C3",
+      "slash_tremolo": 1,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/9/1/6/10/3"
+     }
+    ]
+   }
+  },
+  {
+   "plate": "litolff-fullsize",
+   "place": "glyph/5/1/7/11/3",
+   "his_event": "Eb5+Eb6/2*",
+   "bar": "169",
+   "staff": "Violin",
+   "text_in": "<ees'' ees'''>2",
+   "text_expected": "<ees'' ees'''>2:8",
+   "event": {
+    "kind": "chord",
+    "duration_type": "half",
+    "dots": 0,
+    "tied_to_next": false,
+    "noteheads": [
+     {
+      "pitch": "Eb5",
+      "slash_tremolo": null,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/5/1/7/11/3"
+     },
+     {
+      "pitch": "Eb6",
+      "slash_tremolo": 1,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/5/1/7/11/6"
+     }
+    ]
+   }
+  },
+  {
+   "plate": "litolff-fullsize",
+   "place": "glyph/9/1/8/2/0",
+   "his_event": "Eb4+C5/2*",
+   "bar": "290",
+   "staff": "Violin",
+   "text_in": "<ees' c''>2",
+   "text_expected": "<ees' c''>2:8",
+   "event": {
+    "kind": "chord",
+    "duration_type": "half",
+    "dots": 0,
+    "tied_to_next": false,
+    "noteheads": [
+     {
+      "pitch": "Eb4",
+      "slash_tremolo": 1,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/9/1/8/2/0"
+     },
+     {
+      "pitch": "C5",
+      "slash_tremolo": null,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/9/1/8/2/1"
+     }
+    ]
+   }
+  },
+  {
+   "plate": "litolff-fullsize",
+   "place": "glyph/9/1/8/3/2",
+   "his_event": "Eb4+C5/2*",
+   "bar": "291",
+   "staff": "Violin",
+   "text_in": "<ees' c''>2",
+   "text_expected": "<ees' c''>2:8",
+   "event": {
+    "kind": "chord",
+    "duration_type": "half",
+    "dots": 0,
+    "tied_to_next": false,
+    "noteheads": [
+     {
+      "pitch": "Eb4",
+      "slash_tremolo": 1,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/9/1/8/3/2"
+     },
+     {
+      "pitch": "C5",
+      "slash_tremolo": null,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/9/1/8/3/1"
+     }
+    ]
+   }
+  },
+  {
+   "plate": "litolff-fullsize",
+   "place": "glyph/2/0/9/0/4",
+   "his_event": "D3+F3/2*",
+   "bar": "49",
+   "staff": "Viola",
+   "text_in": "<d \\tweak color #guessedColor ees \\tweak color #guessedColor f>2",
+   "text_expected": "<d \\tweak color #guessedColor ees \\tweak color #guessedColor f>2:8",
+   "event": {
+    "kind": "chord",
+    "duration_type": "half",
+    "dots": 0,
+    "tied_to_next": false,
+    "noteheads": [
+     {
+      "pitch": "D3",
+      "slash_tremolo": 1,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/2/0/9/0/4"
+     },
+     {
+      "pitch": "Eb3",
+      "slash_tremolo": null,
+      "accidental": null,
+      "guess": {
+       "stage": "ADJUDICATE",
+       "rule": "head_place_near_steps: no reading of the head's ink fits; its near steps carried",
+       "quantity": "pitch",
+       "candidates": [
+        {
+         "value": "E3",
+         "support": 1.0,
+         "source": "head_ink"
+        },
+        {
+         "value": "F3",
+         "support": 1.0,
+         "source": "head_ink"
+        }
+       ],
+       "chosen": {
+        "value": "E3"
+       }
+      },
+      "glyph": "glyph/2/0/9/0/6"
+     },
+     {
+      "pitch": "F3",
+      "slash_tremolo": null,
+      "accidental": null,
+      "guess": {
+       "stage": "ADJUDICATE",
+       "rule": "head_place_second_look: a half note sits where it looks like this page's own half notes",
+       "quantity": "pitch",
+       "candidates": [
+        {
+         "value": "F3",
+         "support": 1.0,
+         "source": "head_ink"
+        },
+        {
+         "value": "G3",
+         "support": 1.0,
+         "source": "head_ink"
+        }
+       ],
+       "chosen": {
+        "value": "F3"
+       }
+      },
+      "glyph": "glyph/2/0/9/0/7"
+     }
+    ]
+   }
+  },
+  {
+   "plate": "litolff-fullsize",
+   "place": "glyph/2/0/9/1/2",
+   "his_event": "D3+F3/2*",
+   "bar": "50",
+   "staff": "Viola",
+   "text_in": "<d ees \\tweak color #guessedColor f>2",
+   "text_expected": "<d ees \\tweak color #guessedColor f>2:8",
+   "event": {
+    "kind": "chord",
+    "duration_type": "half",
+    "dots": 0,
+    "tied_to_next": false,
+    "noteheads": [
+     {
+      "pitch": "D3",
+      "slash_tremolo": 1,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/2/0/9/1/2"
+     },
+     {
+      "pitch": "Eb3",
+      "slash_tremolo": null,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/2/0/9/1/5"
+     },
+     {
+      "pitch": "F3",
+      "slash_tremolo": null,
+      "accidental": null,
+      "guess": {
+       "stage": "ADJUDICATE",
+       "rule": "head_place_second_look: a half note sits where it looks like this page's own half notes",
+       "quantity": "pitch",
+       "candidates": [
+        {
+         "value": "F3",
+         "support": 1.0,
+         "source": "head_ink"
+        },
+        {
+         "value": "G3",
+         "support": 1.0,
+         "source": "head_ink"
+        }
+       ],
+       "chosen": {
+        "value": "F3"
+       }
+      },
+      "glyph": "glyph/2/0/9/1/4"
+     }
+    ]
+   }
+  },
+  {
+   "plate": "litolff-fullsize",
+   "place": "glyph/2/0/9/4/1",
+   "his_event": "Eb3+Gb3/2*",
+   "bar": "53",
+   "staff": "Viola",
+   "text_in": "<ees ges>2",
+   "text_expected": "<ees ges>2:8",
+   "event": {
+    "kind": "chord",
+    "duration_type": "half",
+    "dots": 0,
+    "tied_to_next": false,
+    "noteheads": [
+     {
+      "pitch": "Eb3",
+      "slash_tremolo": 1,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/2/0/9/4/1"
+     },
+     {
+      "pitch": "Gb3",
+      "slash_tremolo": null,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/2/0/9/4/3"
+     }
+    ]
+   }
+  },
+  {
+   "plate": "litolff-fullsize",
+   "place": "glyph/2/0/9/5/0",
+   "his_event": "Eb3+Gb3/2*",
+   "bar": "54",
+   "staff": "Viola",
+   "text_in": "<ees g>2",
+   "text_expected": "<ees g>2:8",
+   "event": {
+    "kind": "chord",
+    "duration_type": "half",
+    "dots": 0,
+    "tied_to_next": false,
+    "noteheads": [
+     {
+      "pitch": "Eb3",
+      "slash_tremolo": 1,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/2/0/9/5/0"
+     },
+     {
+      "pitch": "G3",
+      "slash_tremolo": null,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/2/0/9/5/1"
+     }
+    ]
+   }
+  },
+  {
+   "plate": "litolff-fullsize",
+   "place": "glyph/9/1/9/4/0",
+   "his_event": "D3+F3/2*",
+   "bar": "292",
+   "staff": "Viola",
+   "text_in": "<d \\tweak color #guessedColor ees f>2",
+   "text_expected": "<d \\tweak color #guessedColor ees f>2:8",
+   "event": {
+    "kind": "chord",
+    "duration_type": "half",
+    "dots": 0,
+    "tied_to_next": false,
+    "noteheads": [
+     {
+      "pitch": "D3",
+      "slash_tremolo": 1,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/9/1/9/4/0"
+     },
+     {
+      "pitch": "Eb3",
+      "slash_tremolo": null,
+      "accidental": null,
+      "guess": {
+       "stage": "ADJUDICATE",
+       "rule": "stem_end_ink_only",
+       "quantity": "notehead_is_not_a_notehead",
+       "candidates": [
+        {
+         "value": "symbol",
+         "support": 1.0
+        },
+        {
+         "value": "not_a_head",
+         "support": 1.0
+        }
+       ],
+       "chosen": {
+        "value": "symbol"
+       }
+      },
+      "glyph": "glyph/9/1/9/4/5"
+     },
+     {
+      "pitch": "F3",
+      "slash_tremolo": null,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/9/1/9/4/2"
+     }
+    ]
+   }
+  },
+  {
+   "plate": "litolff-fullsize",
+   "place": "glyph/5/1/10/11/0",
+   "his_event": "C2+C3/2*",
+   "bar": "169",
+   "staff": "Cello",
+   "text_in": "<c, \\tweak color #guessedColor c d'>2",
+   "text_expected": "<c, \\tweak color #guessedColor c d'>2:8",
+   "event": {
+    "kind": "chord",
+    "duration_type": "half",
+    "dots": 0,
+    "tied_to_next": false,
+    "noteheads": [
+     {
+      "pitch": "C2",
+      "slash_tremolo": null,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/5/1/10/11/0"
+     },
+     {
+      "pitch": "C3",
+      "slash_tremolo": null,
+      "accidental": null,
+      "guess": {
+       "stage": "ADJUDICATE",
+       "rule": "stem_end_ink_only",
+       "quantity": "notehead_is_not_a_notehead",
+       "candidates": [
+        {
+         "value": "symbol",
+         "support": 1.0
+        },
+        {
+         "value": "not_a_head",
+         "support": 1.0
+        }
+       ],
+       "chosen": {
+        "value": "symbol"
+       }
+      },
+      "glyph": "glyph/5/1/10/11/8"
+     },
+     {
+      "pitch": "D4",
+      "slash_tremolo": 1,
+      "accidental": null,
+      "guess": null,
+      "glyph": "glyph/5/1/10/11/1"
+     }
+    ]
+   }
+  }
+ ]
+}

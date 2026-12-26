@@ -37,7 +37,9 @@ from . import one_ink as _one_ink
 from . import box_kind as _box_kind
 from . import accidental_shape as _acc_shape
 from . import accidental_family as _acc_family
+from . import sign_by_its_ink as _sign_ink              # ROADMAP 2.638 (flag OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE, LANDED ON 2026-12-24)
 from .. import natural_candidate as _natural_candidate
+from .page_own_hollow_heads import is_found as _POH_found
 from .geometry import standard_head_box as _standard_head_box_general
 from .geometry import (STANDARD_HEAD_WIDTH_SPACES,
                        STANDARD_HEAD_HEIGHT_SPACES, is_regular_notehead)
@@ -1515,6 +1517,77 @@ def gather_stem_end_heads(log: Log, cells: Sequence[Any],
             print(f"  gather stem-end heads {cell_key}: {len(kept)} box(es), {n_orph} orphan stem(s)")
 
 
+def gather_half_note_heads_along_stem(log: Log, pws: Any, local: Dict[int, Tuple[int, int]], page_map: Any, *, progress: bool = False) -> None:
+    """ROADMAP 2.614 (flag `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, ON; the caller gates). STAGED GATHER; decides nothing.
+
+    Every half-note unit of the page (head boxes of one cell joined by their ink): the half-note heads along its stems, read at each line
+    and space against this page's own half-note pictures (`half_note_heads_along_stem.read_page`), filed on each box as
+    `Q.HALF_NOTE_HEADS_ALONG_STEM`. Reads the page's ink, the page stroke map, and the page's stroke, glyph-stroke and claim rows; read only
+    by `adjudicators.position.adjudicate_half_note_head_place`. Nothing where the page stroke map was not made."""
+    from . import half_note_heads_along_stem as HN
+    if page_map is None or getattr(getattr(pws, "page", None), "binary", None) is None:
+        return
+    p = pws.page.page_index if hasattr(pws.page, "page_index") else 0
+    found, summary = HN.read_from(pws, page_map, local, HN.rows_from_log(log, p))
+    n = 0
+    for k, r in sorted(found.items()):
+        hd = r.get("head")
+        val = int(r["heads"][hd]["step"]) if hd is not None and not r.get("why") else HN.NO_HEAD
+        log.observe(R.glyph(*(int(x) for x in k.split("/")[1:])), Q.HALF_NOTE_HEADS_ALONG_STEM, val, reader=READERS.GEOMETRY, frame=FRAME_PAGE, **r)
+        n += 1
+    if progress:
+        print(f"  gather half-note heads along stem p{p}: {n} boxes; " + ", ".join(f"{k} {v}" for k, v in summary.items() if isinstance(v, int)), flush=True)
+
+
+def gather_stem_end_ledger_ink(log: Log, detections: Dict[str, List[Any]], pws: Any) -> None:
+    """ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, ON since 2026-12-21; the caller gates). STAGED GATHER; decides nothing.
+
+    For every head the head rescues read at a stem from the page's ink (`READERS.RESCUE_STEM_HEAD`, `source` in
+    `stem_end_ledger_ink.SOURCES`: the stem-end reader, the dyad rescue, the chord rings -- not 2.603's page-own heads) that stands beyond
+    its staff: the printed ledger rungs between the staff's outer line and the head, counted from the ink at the head's own x
+    (`stem_end_ledger_ink.read`; the five lines and the space measured locally there, the model's rows only saying where to look), filed
+    as `Q.STEM_END_HEAD_LEDGER_INK` (value: rungs printed) with how close it came. Where the staff is not read at the head: an abstention
+    with why. Runs after all three rescues have filed their heads, before any reader that walks `detections`; read only by
+    `notehead_precision.adjudicate_notehead_is_not_a_notehead`."""
+    import numpy as np
+    from . import stem_end_ledger_ink as SLI
+    page_binary = getattr(getattr(pws, "page", None), "binary", None)
+    if page_binary is None or getattr(page_binary, "ndim", 0) != 2:
+        return
+    ink = None
+    ths = [float(np.median(t)) for t in (getattr(st, "line_thickness_px", None) for st in getattr(pws, "staves", None) or ()) if t]
+    th = round(float(np.median(ths)), 2) if ths else None
+    for cell_key, dets in detections.items():
+        sub = Subject.from_key(cell_key)
+        for gi in range(len(dets)):
+            g = R.glyph(sub.page, sub.system, sub.staff, sub.cell, gi)
+            rows = [r for r in log.rows(Q.GLYPH_BOX, g) if r.reader == READERS.RESCUE_STEM_HEAD]
+            if not rows:
+                continue
+            d = rows[-1].detail or {}
+            if d.get("source") not in SLI.SOURCES:
+                continue
+            head = d.get("ink_trimmed") or d.get("ink_rim_box") or d.get("ink_box_page_px")     # the head's own ink (the dyad at-step box is moved)
+            head_from = "ink"
+            if not head:
+                head, head_from = d.get("bbox_page_px"), "box"
+            ls = log.rows(Q.STAFF_LINES, R.staff(sub.page, sub.system, sub.staff))
+            if not head or not ls or not ls[-1].value or len(ls[-1].value) != 5:
+                continue
+            ys = [float(v) for v in ls[-1].value]
+            if ink is None:
+                ink = (page_binary == 0)
+            f = SLI.read(ink, head, ys, (ys[-1] - ys[0]) / 4.0, th)
+            if not f.get("read"):
+                if f.get("why") != "inside_the_staff":
+                    log.abstain(g, Q.STEM_END_HEAD_LEDGER_INK, reader=READERS.CV_LEDGER, frame=FRAME_PAGE, reason=ABSTAIN.NO_READING,
+                                why=f.get("why"), head_from=head_from, source=d.get("source"))
+                continue
+            detail = {k: v for k, v in f.items() if k not in ("read", "printed")}
+            log.observe(g, Q.STEM_END_HEAD_LEDGER_INK, int(f["printed"]), reader=READERS.CV_LEDGER, frame=FRAME_PAGE,
+                        head_from=head_from, source=d.get("source"), **detail)
+
+
 def gather_dyad_head_rescue(log: Log, cells: Sequence[Any],
                             local: Dict[int, Tuple[int, int]],
                             detections: Dict[str, List[Any]], *,
@@ -1922,6 +1995,147 @@ def gather_chord_head_rings(log: Log, cells: Sequence[Any], local: Dict[int, Tup
                 print(f"  gather chord head rings {cell_key}: {n_filed} box(es)")
 
 
+#: ROADMAP 2.603: of the refusals below the likeness cut-off, only the closest this many per page are filed one by one (all are counted)
+PAGE_OWN_HOLLOW_NEAR_MISSES_FILED = 20
+
+
+#: ROADMAP 2.610: where `gather_page_own_hollow_heads` leaves the page's own half-note pictures for the second look (on the page's `pws`)
+PAGES_OWN_TAUGHT_ATTR = "_pages_own_half_note_pictures_2610"
+
+
+def gather_page_own_hollow_heads(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]], *,
+                                 conf_threshold: float = 0.25, progress: bool = False, pws: Any = None) -> Dict[int, Dict[str, Any]]:
+    """ROADMAP 2.603 (flag `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, ON by default; the caller gates). STAGED GATHER; decides nothing.
+
+    A hollow head the detector never boxed, read from its own ink by its likeness to THIS PAGE'S OWN half-note heads
+    (`page_own_hollow_heads`, which holds the rule, its nevers and what would falsify it). Per page: the picture is learned from the
+    detector's half-note boxes at the production floor (each re-centred on its ink); every mark on a line or in a space that looks like
+    it, where no head box of any reader stands, is APPENDED to its bar's `detections` under `READERS.RESCUE_STEM_HEAD` (`source`
+    `page_own_hollow_head`) -- the path 2.444's chord rings take, so every per-box GATHER reader below (re-centre, place, ink, stem,
+    ownership) reads it as it reads any head; the box is the head's size round its ink centre (it identifies; every value is read from
+    the ink). The ink alone read it, so ADJUDICATE refuses it where any claim holds its ink and writes the rest GUESSED (blue).
+    A page with too few plain heads to learn from reads nothing and says so; every refusal at or above the cut-off is filed with why,
+    its likeness and its nearest read head; below the cut-off the closest are filed and all are counted. Returns the per-page counts."""
+    import numpy as np
+    from . import page_own_hollow_heads as POH
+    from . import stem_end_heads as SEH
+    from ..template_matcher import SymbolDetection
+    page_binary = getattr(getattr(pws, "page", None), "binary", None)
+    out: Dict[int, Dict[str, Any]] = {}
+    if page_binary is None:
+        return out
+    ink = np.asarray(page_binary) == 0
+    for p in sorted({c.page_index for c in cells or ()}):
+        pcells = [c for c in cells if c.page_index == p and local.get(c.staff_index) is not None and getattr(c, "bbox_page_px", None)
+                  and getattr(c, "upscale_factor", None) and len(list(getattr(c, "staff_line_ys_canonical", None) or ())) == 5]
+        if not pcells:
+            continue
+        staves: List[Dict[str, Any]] = []
+        for c in pcells:
+            up, bb = float(c.upscale_factor), c.bbox_page_px
+            staves.append({"x0": float(bb[0]), "x1": float(bb[2]), "ys": [float(bb[1]) + float(y) / up for y in c.staff_line_ys_canonical],
+                           "cell": c})
+        sp = float(np.median([(s["ys"][4] - s["ys"][0]) / 4.0 for s in staves]))
+        heads: List[Tuple[float, float, float, float]] = []
+        plain_hollow: List[Tuple[float, float, float, float]] = []
+        plain_black: List[Tuple[float, float, float, float]] = []
+        others: List[Tuple[Tuple[float, float, float, float], str]] = []
+
+        def _new(boxes: List[Any], pb: Any) -> bool:      # a padded bar repeats its neighbour's edge boxes: one mark counts once
+            cx, cy = (pb[0] + pb[2]) / 2.0, (pb[1] + pb[3]) / 2.0
+            return not any(abs((b[0] + b[2]) / 2.0 - cx) < 0.3 * sp and abs((b[1] + b[3]) / 2.0 - cy) < 0.3 * sp for b in boxes)
+        for c in pcells:
+            k = local[c.staff_index]
+            for d in detections.get(R.cell(p, k[0], k[1], c.measure_index).to_key()) or ():
+                pb = _page_box(c, d)
+                if pb is None:
+                    continue
+                name = str(d.smufl_name)
+                if SEH.is_head(name):
+                    heads.append(pb)
+                    if float(d.confidence) >= conf_threshold and POH.is_hollow_class(name) and _new(plain_hollow, pb):
+                        plain_hollow.append(pb)
+                    elif float(d.confidence) >= conf_threshold and POH.is_black_class(name) and _new(plain_black, pb):
+                        plain_black.append(pb)
+                elif name.startswith(POH.OTHER_MARK_PREFIXES) and float(d.confidence) >= POH.OTHER_MARK_FLOOR:
+                    others.append((pb, name))
+        first = min(pcells, key=lambda c: (local[c.staff_index], c.measure_index))
+        fk = local[first.staff_index]
+        first_sub = R.cell(p, fk[0], fk[1], first.measure_index)
+        taught = POH.learn_page(ink, staves, plain_hollow, plain_black, sp)
+        from . import head_place_second as _hps
+        if _hps.pages_own_enabled() and pws is not None:
+            # ROADMAP 2.610 (`OMR_BOXED_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, ON): the SAME pictures are the second look's third witness
+            # (`gather_head_place_second_look`), learned once here, before this reader appends its own finds to `detections`
+            _taught_by_page = dict(getattr(pws, PAGES_OWN_TAUGHT_ATTR, None) or {})
+            _taught_by_page[p] = {"taught": taught, "sp": sp}
+            setattr(pws, PAGES_OWN_TAUGHT_ATTR, _taught_by_page)
+        learned = {"line": taught["learned_from"].get(0, 0), "space": taught["learned_from"].get(1, 0),
+                   "half_note_boxes": len(plain_hollow), "black_boxes": len(plain_black),
+                   "thick_cut_sp": None if taught.get("thick_cut") is None else round(float(taught["thick_cut"]), 3)}
+        counts: Dict[str, int] = {}
+        if taught.get("why"):
+            counts[taught["why"]] = 1
+            log.abstain(first_sub, Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD, frame=frame_cell(first.measure_index),
+                        reason=ABSTAIN.AMBIGUOUS, why="page_own_hollow:" + taught["why"], page_own={"learned": learned})
+            out[p] = {"found": 0, "refused": counts, "learned": learned}
+            continue
+        found, refused = POH.read_page(ink, taught, staves, heads, others, sp)
+        below = sorted([r for r in refused if r["why"] == POH.WHY_BELOW], key=lambda r: -r["score"])
+        for r in refused:
+            counts[r["why"]] = counts.get(r["why"], 0) + 1
+        for r in [r for r in refused if r["why"] != POH.WHY_BELOW] + below[:PAGE_OWN_HOLLOW_NEAR_MISSES_FILED]:
+            s = r.get("staff")
+            c = s["cell"] if s else first
+            kk = local[c.staff_index]
+            log.abstain(R.cell(p, kk[0], kk[1], c.measure_index), Q.GLYPH_BOX, reader=READERS.RESCUE_STEM_HEAD,
+                        frame=frame_cell(c.measure_index), reason=ABSTAIN.AMBIGUOUS, why="page_own_hollow:" + r["why"],
+                        page_own={"likeness": r["score"], "accept": POH.ACCEPT, "margin": round(r["score"] - POH.ACCEPT, 4),
+                                  "centre_page": [round(r["cx"], 1), round(r["cy"], 1)], "step_read": r.get("step_float"),
+                                  "nearest_read_head_sp": r.get("nearest_head_sp"), "other": r.get("other"),
+                                  "thick_sp": r.get("thick_sp"), "missing_ledgers": r.get("missing"),
+                                  "rims": r.get("rims"), "uprights": r.get("uprights"), "stem_sp": r.get("stem_sp"),
+                                  "meter_partner": r.get("meter_partner")})
+        n_filed = 0
+        for f in found:
+            c = f["staff"]["cell"]
+            kk = local[c.staff_index]
+            up, bb = float(c.upscale_factor), c.bbox_page_px
+            bx0, by0, bx1, by1 = f["box"]
+            cell_sub = R.cell(p, kk[0], kk[1], c.measure_index)
+            lst = detections.get(cell_sub.to_key())
+            if lst is None:
+                lst = []
+                detections[cell_sub.to_key()] = lst
+            nd = SymbolDetection(cell=c, smufl_name=POH.head_class(f["step"]), category="notehead",
+                                 x_canonical=int(round((bx0 - bb[0]) * up)), y_canonical=int(round((by0 - bb[1]) * up)),
+                                 width_canonical=int(round((bx1 - bx0) * up)), height_canonical=int(round((by1 - by0) * up)),
+                                 confidence=SEH.FLOOR)
+            POH.mark_found(nd)           # round 5: the readers after it know a found head from a read one (it takes no other mark's ink)
+            g = R.glyph(p, kk[0], kk[1], c.measure_index, len(lst))
+            frame = frame_cell(c.measure_index)
+            page_box = _page_box(c, nd)
+            box_detail: Dict[str, Any] = {
+                "category": "notehead", "source": POH.SOURCE, "read_from": "page_ink",
+                "page_own": {"likeness": f["score"], "accept": POH.ACCEPT, "picture": "line" if f["picture"] == 0 else "space",
+                             "step_read": f["step_float"], "thick_sp": f.get("thick_sp"), "nearest_read_head_sp": f.get("nearest_head_sp"),
+                             "centre_page": [round(f["cx"], 1), round(f["cy"], 1)], "rims": f.get("rims"), "uprights": f.get("uprights"),
+                             "stem_sp": f.get("stem_sp"), "meter_partner": f.get("meter_partner"), "learned": learned}}
+            if page_box is not None:
+                px0, py0, px1, py1 = page_box
+                box_detail.update(bbox_page_px=[px0, py0, px1, py1], x_center_page=(px0 + px1) / 2.0, y_center_page=(py0 + py1) / 2.0)
+            log.observe(g, Q.GLYPH_BOX, (nd.smufl_name, nd.x_canonical, nd.y_canonical, nd.width_canonical, nd.height_canonical),
+                        reader=READERS.RESCUE_STEM_HEAD, frame=frame, score=float(nd.confidence), **box_detail)
+            log.observe(g, Q.GLYPH_CONF, float(nd.confidence), reader=READERS.RESCUE_STEM_HEAD, frame=frame, score=float(nd.confidence))
+            log.observe(g, Q.NOTEHEAD_CLASS, nd.smufl_name, reader=READERS.RESCUE_STEM_HEAD, frame=frame, score=float(nd.confidence))
+            lst.append(nd)
+            n_filed += 1
+        out[p] = {"found": n_filed, "refused": counts, "learned": learned}
+        if progress:
+            print(f"  gather page-own hollow heads p{p}: {n_filed} found, refused {counts}, learned {learned}")
+    return out
+
+
 def _staff_home_finder(pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], p: int) -> Any:
     """Round 2 (lane-stem-end-head): `home_of(x, y, c)` -> the cell of page `p` whose STAFF LINES stand around the page point (its top
     line to its bottom line, half a space of slack: a head in the top or bottom space) and whose x span holds it, when that is NOT the
@@ -2089,14 +2303,34 @@ def gather_head_place_second_look(log: Log, cells: Sequence[Any], local: Dict[in
             heads.append((g.to_key(), boxes[-1].detail["bbox_page_px"], staff_y[k], dict(ink_rows[-1].detail or {}), g))
     if not heads:
         return
-    facts = _hps.page_facts(ink, [h[:4] for h in heads], th, sp)
+    # ROADMAP 2.610 (`OMR_BOXED_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, ON): the page's own half-note pictures (2.603's, learned once on this
+    # page by `gather_page_own_hollow_heads`) look at each two-step head too; OFF passes None and files exactly what it filed before
+    pages_own = None
+    if _hps.pages_own_enabled():
+        pg = sorted({Subject.from_key(k).page for k in detections})
+        taught = (getattr(pws, PAGES_OWN_TAUGHT_ATTR, None) or {}).get(pg[0]) if len(pg) == 1 else None
+        pages_own = taught or {"taught": None, "sp": sp}
+    facts = _hps.page_facts(ink, [h[:4] for h in heads], th, sp, pages_own=pages_own)
     for key, _bb, _sy, _d, g in heads:
         f = facts.get(key)
         if f is None:
             continue
+        extra = ({} if pages_own is None else
+                 dict(pictures=f.get("pictures"), pictures_why=f.get("pictures_why"), pictures_fit=list(f.get("pictures_fit") or []),
+                      pictures_likeness=dict(f.get("pictures_likeness") or {})))
         log.observe(g, Q.HEAD_PLACE_SECOND_LOOK, [int(v) for v in f["candidates"]], reader=READERS.GEOMETRY, frame=FRAME_PAGE,
                     line_entry=f.get("line_entry"), page_heads=f.get("page_heads"), silent=f.get("silent"),
-                    line_thickness_px=th, staff_space_px=round(sp, 3))
+                    line_thickness_px=th, staff_space_px=round(sp, 3), **extra)
+    # ROADMAP 2.610 r2 (same switch): where the page's own hollow-head picture fits on EVERY head's ink at its box's step or a
+    # neighbour -- the witness of "one head boxed twice" read at ADJUDICATE (`notehead_precision._one_head_by_the_pages_own_pictures`)
+    if pages_own is not None and pages_own.get("taught"):
+        ph = _hps.page_picture_heads(ink, [h[:4] for h in heads], th, sp, pages_own, facts)
+        for key, _bb, _sy, _d, g in heads:
+            f = ph.get(key)
+            if f is None:
+                continue
+            log.observe(g, Q.HOLLOW_HEAD_PICTURE_FINDS, f["finds"], reader=READERS.GEOMETRY, frame=FRAME_PAGE,
+                        writes=f["writes"], staff_space_px=round(float(pages_own.get("sp") or sp), 3))
 
 
 def _ink_box_disagree(log: Log, g: Any, step: int) -> Dict[str, Any]:
@@ -2343,7 +2577,7 @@ def _notehead_positions(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[i
                     pos_float = float(hp["position"])
                 elif hp["why"] in ("ink_disagrees", "off_grid", "ink_not_one_head", "ink_too_narrow"):
                     extra = {"hole_refused": hp["why"], "hole_steps": hp.get("holes"), "hole_ink_position": hp.get("ink_position")}
-            # ⚠️ ROADMAP 2.248 (flag OMR_HEAD_INK_EXTENT, default ON since 2026-11-02): the box is only the seed. Where the head's OWN ink
+            # ⚠️ ROADMAP 2.248 (flag OMR_HEAD_INK_EXTENT, default OFF): the box is only the seed. Where the head's OWN ink
             # (2.220's trim, page raster) is one head whose centre rounds to another position than the box's, the ink's centre
             # is the position; the detector's stays on the row. Never over 2.73's line-cut position.
             if ink_pos_on and not cut_rows and "from_head_hole" not in extra and page_binary is not None:
@@ -2577,7 +2811,7 @@ def _farhead_ledger_enabled() -> bool:
         not in ("0", "", "false", "no", "off")
 
 
-#: ⚠️ ROADMAP 2.56b's own switch, DEFAULT OFF until Sean has seen the sheet: the
+#: ⚠️ ROADMAP 2.56b's own switch, DEFAULT ON since 2026-10-07 (Sean): the
 #: far-head note-first look is ALSO run toward each candidate staff (the head's
 #: own and the next staff beyond it), filed as `Q.FAR_HEAD_OWNER_LEDGER`, and
 #: `adjudicate_glyph_owner` reads it (Sean 2026-09-28: the ledgers name the
@@ -2657,11 +2891,13 @@ def _file_far_head_reading(log: Log, job: Dict[str, Any], page_ctx: Any) -> bool
                     geometry_position=job["geometry_position"])
         _file_owner_ledger_readings(log, job, page_ctx, res)
         return False
+    # ROADMAP 2.616 r3 (OMR_HALF_NOTE_HEAD_AS_TALL_AS_THE_PAGE_PRINTS, default ON since 2026-12-22): the page's own half-note head height the read was judged against, only where it was
+    _hh = {"page_head_height_sp": res["page_head_height_sp"]} if res.get("page_head_height_sp") is not None else {}
     log.observe(g, Q.FAR_HEAD_LEDGER_POSITION, int(res["pos"]),
                 reader=READERS.LEDGER_FARHEAD, frame=frame,
                 ledger_reason=res["reason"], box_source=res["box_source"],
                 shape_source=res.get("shape_source"),
-                geometry_position=job["geometry_position"])
+                geometry_position=job["geometry_position"], **_hh)
     _file_owner_ledger_readings(log, job, page_ctx, res)
     return True
 
@@ -2743,6 +2979,81 @@ def _file_owner_ledger_readings(log: Log, job: Dict[str, Any],
                         unread=bool(rd.get("unread")),
                         ledger_reason=rd["reason"],
                         geometry_position=rd.get("geometry_position"), **extra)
+
+
+def _off_staff_own_ink_page(log: Log, page: int, rgb: Any, cache: Dict[str, Any]) -> Dict[str, Any]:
+    """ROADMAP 2.635 (A): the page's ink (Otsu's threshold on its own grey raster, as the 2.631 finder read it) and its OWN sizes
+    (`Q.PAGE_SIZE` on this page only -- the document's pool is filed after every page and is not a fact yet here), read once."""
+    if "ink" in cache:
+        return cache
+    import cv2
+    from ..annotate import first_ledger_ink as FL
+    gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY) if rgb.ndim == 3 else rgb
+    cache["ink"] = FL.binarise(gray)
+    sz: Dict[str, Optional[float]] = dict(Hb=None, Wb=None, Hh=None, Wh=None, lt=None)
+    for row in log.rows(Q.PAGE_SIZE, R.page(int(page))):
+        d = row.detail or {}
+        med = lambda k: (d.get(k) or {}).get("median")
+        if row.value == "black":
+            sz["Hb"], sz["Wb"] = med("height_sp"), med("width_sp")
+        elif row.value == "half":
+            sz["Hh"], sz["Wh"] = med("height_sp"), med("width_sp")
+        elif row.value == "staff_line":
+            sz["lt"] = med("thickness_px")
+    cache["sizes"] = sz
+    return cache
+
+
+def _file_off_staff_own_ink(log: Log, g: Subject, box: Tuple[float, float, float, float], cls: str, pos: int,
+                            lines: Sequence[float], rgb: Any, cache: Dict[str, Any]) -> Optional[str]:
+    """ROADMAP 2.635 (A) (flag `OMR_OFF_STAFF_BY_THE_NOTES_OWN_INK`, landed ON 2026-12-24). STAGED GATHER, decides nothing: at a head whose box
+    middle puts it in the first space or on the first ledger line, file `Q.OFF_STAFF_BY_OWN_INK` -- "ledger_1" where a short line runs
+    through its head and shows past it, "first_space" where no such line is there (`ledger_grid.first_ledger_or_first_space`, read
+    from the head's own ink, never the box's middle) -- or an ABSTENTION with why the ink could not say. Returns the answer or None."""
+    from . import page_sizes as _page_sizes
+    kind = _page_sizes.kind_of(cls)
+    hollow_or_black = "hollow" if kind in ("half", "whole") else ("black" if kind == "black" else None)
+    if hollow_or_black is None:
+        r: Dict[str, Any] = dict(answer=None, position=None, why="not_a_plain_head")
+    else:
+        page = _off_staff_own_ink_page(log, g.page, rgb, cache)
+        from ..annotate import ledger_grid as _lg
+        r = _lg.first_ledger_or_first_space(page["ink"], box, [float(y) for y in lines], int(pos), hollow_or_black, page["sizes"])
+    det = dict(box_position=int(pos), position=r.get("position"), q=r.get("q"), why=r.get("why"), how=r.get("how"),
+               side=r.get("side"), kind=hollow_or_black, n_heads=r.get("n_heads"), ink_kind=r.get("ink_kind"),
+               stubs=[list(s) for s in (r.get("stubs") or [])])
+    answer = r.get("answer")
+    cache.setdefault("census", []).append([g.to_key(), int(pos), answer, r.get("why")])
+    # A head the box puts beyond the first space (on ledger 1) has a ledger reading already, so its fact -- spoken or silent -- is filed
+    # on it. A head the box puts IN the first space carries its fact only where the ink says it is on ledger 1 (the one answer that
+    # changes anything); its other answers -- the first space, or silence -- are on the page's census row, so no head that had no
+    # place ruling gains one (an abstaining ruling would change what reads it).
+    if not _box_beyond_first_space(pos) and answer != "ledger_1":
+        return answer
+    if answer is None:
+        log.abstain(g, Q.OFF_STAFF_BY_OWN_INK, reader=READERS.FIRST_LEDGER_INK, frame=FRAME_PAGE, reason=ABSTAIN.NO_READING, **det)
+        return None
+    log.observe(g, Q.OFF_STAFF_BY_OWN_INK, str(answer), reader=READERS.FIRST_LEDGER_INK, frame=FRAME_PAGE, **det)
+    return str(answer)
+
+
+def _box_beyond_first_space(pos: int) -> bool:
+    """the box's own gate (`ledger_grid.far_head_needs_ledger_read`), named here for the 2.635 filer"""
+    from ..annotate import ledger_grid as _lg
+    return _lg.far_head_needs_ledger_read(pos)
+
+
+def _file_off_staff_own_ink_census(log: Log, page: int, cache: Dict[str, Any]) -> None:
+    """ROADMAP 2.635 (A): the page's count of every head asked -- ledger 1, first space, silent (with why) -- filed once on the PAGE
+    (`Q.OFF_STAFF_BY_OWN_INK`, value "census"); decides nothing, no glyph decision reads it."""
+    heads = cache.get("census") or []
+    by = {"ledger_1": 0, "first_space": 0, None: 0}
+    for _s, _p, a, _w in heads:
+        by[a] = by.get(a, 0) + 1
+    # `heads`: [glyph, the box's place, the answer (None = silent), why it was silent]
+    log.observe(R.page(int(page)), Q.OFF_STAFF_BY_OWN_INK, "census", reader=READERS.FIRST_LEDGER_INK, frame=FRAME_PAGE,
+                asked=len(heads), ledger_1=by["ledger_1"], first_space=by["first_space"], silent=by[None],
+                heads=[list(h) for h in heads])
 
 
 def gather_far_head_ledger_positions(log: Log, pws: Any, cells: Sequence[Any],
@@ -2833,6 +3144,12 @@ def gather_far_head_ledger_positions(log: Log, pws: Any, cells: Sequence[Any],
     page_boxes: List[Tuple[str, str, tuple]] = []
     jobs: List[Dict[str, Any]] = []
     used_staves: Dict[str, List[float]] = {}
+    # ROADMAP 2.635 (A) (flag OMR_OFF_STAFF_BY_THE_NOTES_OWN_INK, landed ON 2026-12-24): a head the box puts in the first space or on the first
+    # ledger line has its own ink asked whether a short line runs through it (`_file_off_staff_own_ink`). It only ADDS rows: which
+    # heads the ledger reader is asked about is still the box's (`far_head_needs_ledger_read`), so every other row is filed as before.
+    # The page's ink and own sizes are read once, unless the switch is off.
+    own_ink = FH.lg.off_staff_by_own_ink_enabled()
+    own_ink_page: Dict[str, Any] = {"census": []}
     for cell_key, dets in detections.items():
         sub = Subject.from_key(cell_key)
         c = cell_by_key.get((sub.page, sub.system, sub.staff, sub.cell))
@@ -2860,6 +3177,8 @@ def gather_far_head_ledger_positions(log: Log, pws: Any, cells: Sequence[Any],
             heads.append(dict(subject=g.to_key(), box=box, pos=pos,
                               cls=d.smufl_name, score=float(d.confidence),
                               global_lines=head_lines))
+            if own_ink and pos in FH.lg.OFF_STAFF_ASKED_PLACES:
+                _file_off_staff_own_ink(log, g, box, d.smufl_name, pos, lines, rgb, own_ink_page)
             if FH.lg.far_head_needs_ledger_read(pos):
                 jobs.append(dict(page=sub.page, system=sub.system,
                                  staff=sub.staff, cell=sub.cell, glyph=gi,
@@ -2868,12 +3187,18 @@ def gather_far_head_ledger_positions(log: Log, pws: Any, cells: Sequence[Any],
                                  frame=frame_cell(sub.cell), own_key=own,
                                  staves=owner_staves if owner_on else None,
                                  not_ledger_maker=not_ledger_maker))
+    if own_ink:
+        _file_off_staff_own_ink_census(log, int(getattr(pws.page, "page_index", 0)), own_ink_page)
     if not jobs:
         return census
     census["far"] = len(jobs)
     gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY) if rgb.ndim == 3 else rgb
     ctx = FH.FarHeadPage(gray, heads, page_boxes, used_staves,
                          not_a_note=_far_head_not_a_note_evidence(log, jobs, cell_by_key))
+    # ROADMAP 2.616 r3 (flag OMR_HALF_NOTE_HEAD_AS_TALL_AS_THE_PAGE_PRINTS, default ON since 2026-12-22; needs OMR_PAGE_FILES_ITS_OWN_SIZES): a half / whole note's head is
+    # judged one head against THIS page's own half-note heads' height (its `Q.PAGE_SIZE` row, filed before this reader), not the black-head bound
+    from . import page_sizes as _page_sizes
+    ctx.hollow_height_sp = _page_sizes.far_hollow_height(log, int(jobs[0]["page"]))
     state.pool.extend(ctx.samples)
     pooled = FH.pooled_shape(state.pool)
     if ctx.shape is None and pooled is not None:
@@ -5727,7 +6052,7 @@ def gather_wedge_boxes(log: Log, pws: Any, cells: Sequence[Any],
                 boxes.append((x0, y0, x1 - x0, y1 - y0, d.smufl_name))
         blanked = blank_point_detections(
             page_ink, boxes, spacings[len(spacings) // 2])
-        # ROADMAP 2.254 (flag `OMR_HAIRPIN_REACH`, default OFF): the reader sees past barlines, stems and slurs crossing a hairpin
+        # ROADMAP 2.254 (flag `OMR_HAIRPIN_REACH`, default ON): the reader sees past barlines, stems and slurs crossing a hairpin
         # (`staged/hairpin_reach.py` names the cause). OFF the call is unchanged.
         from . import hairpin_reach as _hairpin_reach
         reach_on = _hairpin_reach.enabled()
@@ -8980,7 +9305,7 @@ def gather_stroke_map(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int
                     optional["cell_touch_boxes"] = touch
             if st.joined_to:                             # ROADMAP 2.239 (OMR_SPLIT_JOINS): cut from one fused piece with these strokes
                 optional["joined_to"] = [[j, how] for j, how in st.joined_to]
-            if st.tip_columns:                           # ROADMAP 2.349 (OMR_STEM_TIP_COLUMNS, default OFF): the ink beside each beamed end, full resolution
+            if st.tip_columns:                           # ROADMAP 2.349 (OMR_STEM_TIP_COLUMNS, default ON): the ink beside each beamed end, full resolution
                 optional["tip_columns"] = st.tip_columns
             if links is not None and i < len(links) and links[i] is not None:
                 optional["page_stroke"] = list(links[i])     # ROADMAP 2.284: the page stroke this stroke's ink lies on, and its share
@@ -9190,37 +9515,34 @@ def gather_accidental_family(cells: Sequence[Any], local: Dict[int, Tuple[int, i
                                                   and m.y_canonical <= h.y_canonical + h.height_canonical / 2.0 <= m.y_canonical + m.height_canonical for m in meters)]
         blocked = set()
         for h in heads:
+            if _POH_found(h):
+                # ROADMAP 2.603 r5 (Brahms p19 bar 118, the flat before the low D: a candidate found at the flat's bowl blocked the bowl's strokes,
+                # the flat's extent shrank to its upright, its type went unclear and its owner abstained -- the flat was lost and the D written
+                # plain). A head the page's own picture found is a candidate, not a read mark: it never takes a stroke from an accidental's
+                # own ink. ADJUDICATE meets it on the accidental's claim and refuses it there. NEVER the cut: the stroke map still parts a
+                # found head's ink from an accidental's at the boundary of their two boxes (`_split_touch_boxes`), as for any head -- each keeps
+                # its own ink (Litolff p11 bar 210: the natural before two found half notes reads natural only with that cut; taking the cut
+                # away too lost it in the dry run). Only with `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN` on (OFF finds no head).
+                continue
             for i, sh in SM.strokes_in_box(res, (h.x_canonical, h.y_canonical, h.x_canonical + h.width_canonical, h.y_canonical + h.height_canonical)):
                 if sh >= SM.COVER_SHARE_MIN:
                     blocked.add(i)
+        own_ink = _sign_ink.enabled()                  # ROADMAP 2.638 (flag OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE, LANDED ON 2026-12-24)
+        lines_at = _cell_lines_at(c, res) if own_ink else None
         for d in dets:
-            if not _acc_family.is_family_class(d.smufl_name) or getattr(d, "one_ink_absorbed_by", None) is not None:
+            if not _acc_family.is_family_class(d.smufl_name):
                 continue
             box = (float(d.x_canonical), float(d.y_canonical), float(d.x_canonical + d.width_canonical), float(d.y_canonical + d.height_canonical))
-            shares = SM.strokes_in_box(res, box)
             rivals = [r[0] for r in (getattr(d, "one_ink_rivals", None) or ())]
-            if any(getattr(st, "parts", None) for st in res.strokes):
-                # 2.242 (`OMR_ACCIDENTAL_WHOLE`): a whole accidental is ONE stroke; the type reading (stem stagger) reads its PARTS, the pieces
-                # the openings cut it into, so the reading is the one made before the merge. Each part answers for its parent's share and block.
-                fine, parent, first = [], [], {}
-                for i, st in enumerate(res.strokes):
-                    first[i] = len(fine)
-                    for p_ in (st.parts or [st]):
-                        fine.append(p_)
-                        parent.append(i)
-                share_of = {int(i): float(s_) for i, s_ in shares}
-                f_shares = [(fi, share_of[parent[fi]]) for fi in range(len(fine)) if parent[fi] in share_of]
-                f_blocked = sorted(fi for fi in range(len(fine)) if parent[fi] in blocked)
-                import copy as _copy
-                fine = [_copy.copy(p_) for p_ in fine]
-                for fi, p_ in enumerate(fine):             # a part touches what its parent touches (in the fine numbering)
-                    st = res.strokes[parent[fi]]
-                    p_.touches = [(first[j], ct) for j, ct in st.touches]
-                fam = _acc_family.family_row(d.smufl_name, box, fine, f_shares, sp, blocked=f_blocked, rivals=rivals)
-                for k_ in ("members", "grown_by"):
-                    fam[k_] = sorted({parent[i] for i in fam[k_]})
-            else:
-                fam = _acc_family.family_row(d.smufl_name, box, res.strokes, shares, sp, blocked=sorted(blocked), rivals=rivals)
+            absorbed = getattr(d, "one_ink_absorbed_by", None) is not None
+            if absorbed:
+                if own_ink and lines_at is not None and str(d.smufl_name).lower().startswith("accidental"):
+                    # 2.638: an absorbed box keeps no family reading of its own (the stronger box of its ink stands for it); its own ink is
+                    # read here only for the sign row, never put on the box
+                    d.sign_own_ink = _sign_own_ink_reading(c, res, d, box, _family_row_on(res, d.smufl_name, box, blocked, rivals, sp), blocked, sp,
+                                                           lines_at)
+                continue
+            fam = _family_row_on(res, d.smufl_name, box, blocked, rivals, sp)
             # the role evidence: the nearest head to the right of the (grown) mark at about its own height
             gb = fam["box"]
             frac = _acc_family.anchor_fraction(fam["type"]) or _ANCHOR_FRACTION.get(str(d.smufl_name).lower(), 0.5)
@@ -9228,6 +9550,101 @@ def gather_accidental_family(cells: Sequence[Any], local: Dict[int, Tuple[int, i
             fam["head_right"] = family_head_right(real_heads, meters, gb, apos, top_y, half_step, sp)
             fam["anchor_fraction"] = frac
             d.accidental_family = fam
+            if own_ink and lines_at is not None and str(d.smufl_name).lower().startswith("accidental"):
+                d.sign_own_ink = _sign_own_ink_reading(c, res, d, box, fam, blocked, sp, lines_at)
+            n += 1
+    return n
+
+
+def _family_row_on(res: Any, smufl_name: str, box: Sequence[float], blocked: Any, rivals: Sequence[str], sp: float) -> Dict[str, Any]:
+    """The family reading of ONE box on a cell's stroke map (the body of `gather_accidental_family`'s loop, unchanged; ROADMAP 2.638 also reads
+    the pieces of a sign's ink through it)."""
+    from . import stroke_map as SM
+    shares = SM.strokes_in_box(res, box)
+    if any(getattr(st, "parts", None) for st in res.strokes):
+        # 2.242 (`OMR_ACCIDENTAL_WHOLE`): a whole accidental is ONE stroke; the type reading (stem stagger) reads its PARTS, the pieces
+        # the openings cut it into, so the reading is the one made before the merge. Each part answers for its parent's share and block.
+        fine, parent, first = [], [], {}
+        for i, st in enumerate(res.strokes):
+            first[i] = len(fine)
+            for p_ in (st.parts or [st]):
+                fine.append(p_)
+                parent.append(i)
+        share_of = {int(i): float(s_) for i, s_ in shares}
+        f_shares = [(fi, share_of[parent[fi]]) for fi in range(len(fine)) if parent[fi] in share_of]
+        f_blocked = sorted(fi for fi in range(len(fine)) if parent[fi] in blocked)
+        import copy as _copy
+        fine = [_copy.copy(p_) for p_ in fine]
+        for fi, p_ in enumerate(fine):             # a part touches what its parent touches (in the fine numbering)
+            st = res.strokes[parent[fi]]
+            p_.touches = [(first[j], ct) for j, ct in st.touches]
+        fam = _acc_family.family_row(smufl_name, box, fine, f_shares, sp, blocked=f_blocked, rivals=rivals)
+        for k_ in ("members", "grown_by"):
+            fam[k_] = sorted({parent[i] for i in fam[k_]})
+        return fam
+    return _acc_family.family_row(smufl_name, box, res.strokes, shares, sp, blocked=sorted(blocked), rivals=rivals)
+
+
+def _cell_lines_at(c: Any, res: Any) -> Optional[Any]:
+    """ROADMAP 2.638: the five lines at any x of this cell (canonical px), from the pipeline's own `stroke_map.LocalStaff` built as `map_strokes`
+    builds it (the cell's raw raster, its recorded lines, its own spacing) -- never a staff-wide value. None where the cell has no five lines."""
+    from . import stroke_map as SM
+    raw = getattr(c, "binary", None)
+    nominal = list(getattr(c, "staff_line_ys_canonical", None) or [])
+    grid = _cell_grid(c)
+    if raw is None or len(nominal) != 5 or grid is None:
+        return None
+    sc = float(getattr(res, "scale", 1.0) or 1.0)
+    ls = SM.LocalStaff(SM._reduce_float(raw, sc), [y * sc for y in nominal], grid[1] * 2.0 * sc)
+    return lambda x: [v / sc for v in ls.lines_at(float(x) * sc)]
+
+
+def _sign_own_ink_reading(c: Any, res: Any, d: Any, box: Sequence[float], fam: Optional[Dict[str, Any]], blocked: Any, sp: float,
+                          lines_at: Any) -> Dict[str, Any]:
+    """ROADMAP 2.638 (flag OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE): what this sign's OWN ink reads -- the family reading of the whole mark and,
+    where that names no kind, of each piece the ink itself parts into (`sign_by_its_ink.piece_boxes`: an ink body, or a part between empty rows;
+    never a cut at the box's middle) -- each with the line or space its body stands at on the five lines at its own x. Files nothing; decides
+    nothing (`gather_sign_own_ink` files it)."""
+    import numpy as np
+    pf: List[Tuple[str, Dict[str, Any]]] = []
+    if not (fam and fam.get("type") in _sign_ink.READ_KINDS):
+        img = getattr(c, "image_no_staff", None)
+        if img is not None:
+            for seed, pb in _sign_ink.piece_boxes(np.asarray(img) == 0, box, sp):
+                pf.append((seed, _family_row_on(res, d.smufl_name, pb, blocked, (), sp)))
+    out = _sign_ink.gather_reading(fam, pf, lines_at)
+    out["refused_by_its_class"] = bool(fam and (fam.get("features") or {}).get("class_sign_stands") is False)
+    return out
+
+
+def gather_sign_own_ink(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], detections: Dict[str, List[Any]]) -> int:
+    """ROADMAP 2.638 (flag OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE, LANDED ON 2026-12-24; files nothing with it switched off). A READER THAT REFUSES FILES WHAT
+    IT READ AND WHY: one `Q.SIGN_OWN_INK` row per in-bar sign box (`accidental*`), refused or not -- what its own ink read (the family reading of
+    the whole mark; the pieces where that names no kind), the line or space each reading's body stands at on the five lines at its own x, and
+    whether its class was refused (`accidental_family.class_sign_stands` False: no position row is filed for it, rule 8). Decides nothing; read
+    only by `adjudicators.sign_by_its_ink`."""
+    if not _sign_ink.enabled():
+        return 0
+    by_key = {}
+    for c in cells:
+        key = local.get(c.staff_index)
+        if key is not None:
+            by_key[(c.page_index, key[0], key[1], c.measure_index)] = c
+    n = 0
+    for cell_key, dets in detections.items():
+        sub = Subject.from_key(cell_key)
+        if (sub.page, sub.system, sub.staff, sub.cell) not in by_key:
+            continue
+        for gi, d in enumerate(dets):
+            got = getattr(d, "sign_own_ink", None)
+            if got is None:
+                continue
+            log.observe(R.glyph(sub.page, sub.system, sub.staff, sub.cell, gi), Q.SIGN_OWN_INK,
+                        [[r["kind"], r["place"]] for r in got["reads"]], reader=READERS.CV_STROKE, frame=frame_cell(sub.cell),
+                        detector_class=str(d.smufl_name), absorbed=getattr(d, "one_ink_absorbed_by", None) is not None,
+                        box=[round(float(v), 1) for v in (d.x_canonical, d.y_canonical, d.x_canonical + d.width_canonical,
+                                                           d.y_canonical + d.height_canonical)],
+                        **got)
             n += 1
     return n
 
@@ -15822,7 +16239,7 @@ def gather_meter_object(log: Log, pws: Any, cells: Sequence[Any], local: Dict[in
     binary = getattr(getattr(pws, "page", None), "binary", None)
     if binary is None:
         return
-    binary = _header_ink_left(binary, pws, cells, log, "gather_meter_object")   # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): what the barline leaves
+    binary = _header_ink_left(binary, pws, cells, log, "gather_meter_object")   # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default ON): what the barline leaves
     p = pws.page.page_index if hasattr(pws.page, "page_index") else 0
     by_sys: Dict[int, Dict[int, Any]] = {}
     for st in pws.staves:
@@ -16439,7 +16856,7 @@ def gather_key_signature_claim(log: Log, pws: Any, cells: Sequence[Any], local: 
     binary = getattr(getattr(pws, "page", None), "binary", None)
     if binary is None:
         return
-    binary = _header_ink_left(binary, pws, cells, log, "gather_key_signature_claim")   # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): what the barline and the clef leave
+    binary = _header_ink_left(binary, pws, cells, log, "gather_key_signature_claim")   # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default ON): what the barline and the clef leave
     p = pws.page.page_index if hasattr(pws.page, "page_index") else 0
     by_sys: Dict[int, Dict[int, Any]] = {}
     for st in pws.staves:
@@ -16545,7 +16962,7 @@ def gather_key_object(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int,
         return
     from . import header_ink as _hi_own
     _HI_OWN = _hi_own.enabled()
-    binary = _header_ink_left(binary, pws, cells, log, "gather_key_object")   # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): what the barline and the clef leave
+    binary = _header_ink_left(binary, pws, cells, log, "gather_key_object")   # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default ON): what the barline and the clef leave
     p = pws.page.page_index if hasattr(pws.page, "page_index") else 0
     if dossier is None:
         rows = log.rows(Q.DOSSIER_FACT, R.DOCUMENT)
@@ -16751,7 +17168,7 @@ def gather_clef_slot_claim(log: Log, pws: Any, cells: Sequence[Any], local: Dict
                            detections: Dict[str, List[Any]], *, progress: bool = False,
                            stroke_cells: Optional[Dict[Tuple[int, int, int, int], Any]] = None) -> None:
     """`Q.CLAIMED_AREA` rows of owner `clef` for a staff that has NO clef claim of its own -- ROADMAP 2.208, flag `OMR_CLEF_SLOT_CLAIM`
-    (default OFF; needs `OMR_CLAIMED_REGISTER`).
+    (default ON since 2026-10-26; needs `OMR_CLAIMED_REGISTER`).
 
     PATH: STAGED GATHER, PAGE raster. AFTER `gather_key_object` (reads the key claim's left edge). WHY (2.205 tile 5, Litolff p4 staff 8,
     measured): `gather_claimed_register` files a clef claim only from a located clef (cell 0 frame, or a header-window read that
@@ -16926,7 +17343,9 @@ def gather_clef_pagewide(log: Log, pws: Any, cells: Sequence[Any], local: Dict[i
         # reaches only 0.6 (15 start-of-staff clefs refused). Inside the system nothing changes (the 2.251 reader as it was).
         head_lines = CP.cell_lines_page(mycells[order[0]]) or lines
         x_head_end = x_lo + CP.HEADER_WINDOW_SPACES * sp
-        c_scan = CP.c_bars(ink, head_lines, sp, x_lo, x_head_end) + CP.c_bars(ink, lines, sp, x_head_end, x_hi)
+        # 2.624 round 4: the header window is the clef at the line's start (`line_start`, `OMR_C_CLEF_READ_BY_ITS_SHAPE`); inside the line,
+        # today's test whatever the switch (the clef inside a line has its own rule, 2.453)
+        c_scan = CP.c_bars(ink, head_lines, sp, x_lo, x_head_end, line_start=True) + CP.c_bars(ink, lines, sp, x_head_end, x_hi)
         # -- C clefs by shape (no box needed)
         for cand in c_scan:
             if cand["why"] == "bar_too_thin":
@@ -17396,6 +17815,38 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
     _canv = getattr(getattr(page_map, "assembly", None), "canvas", None) if (_letters_on and page_map is not None) else None
     # ROADMAP 2.407 r3: a dynamic's letters are read on the page canvas (staff lines erased: a letter crossing a line is not one run with it), the beam and stems on the render
     letter_canvas = (_canv == 0) if (_canv is not None and getattr(_canv, "shape", None) == getattr(binary, "shape", None)) else None
+    from . import page_tremolo as _PTR
+    _slash_letters_on = _PTR.in_order_enabled()                    # ROADMAP 2.623 round 6 step 2 (switch OMR_SLASH_READ_IN_ORDER_BY_INK, LANDED ON 2026-12-23, default ON)
+    from .adjudicators import notehead_precision as _NPH
+    _heads_back_on = _NPH.hollow_head_on_a_dynamic_enabled()        # ROADMAP 2.626 round 2 (switch OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING, LANDED ON 2026-12-24, default ON)
+    _page_heads: Dict[str, Optional[Tuple[float, float]]] = {}
+
+    def _boxes_by_key() -> None:
+        """ROADMAP 2.626 r2: every detector box of the page by its glyph key (page px) -- the same table `_own_ink` fills, filled once."""
+        if _box_by_key:
+            return
+        for ck, dets in detections.items():
+            sub = Subject.from_key(ck)
+            c = cell_of.get((sub.system, sub.staff, sub.cell))
+            if c is None:
+                continue
+            for gi, d in enumerate(dets):
+                pb = _page_box(c, d)
+                if pb is not None:
+                    _box_by_key[R.glyph(p, sub.system, sub.staff, sub.cell, gi).to_key()] = [float(v) for v in pb]
+
+    def _page_head(kind: str) -> Optional[Tuple[float, float]]:
+        """ROADMAP 2.626 r2: THIS page's own head of `kind` (`Q.PAGE_SIZE`, ROADMAP 2.616, filed before the page-wide pass): (width_sp, height_sp)
+        medians, or None (cannot tell). Page only -- the document's pool is filed after the last page."""
+        if kind not in _page_heads:
+            got = None
+            for r_ in log.rows(Q.PAGE_SIZE, page_sub):
+                pd = r_.detail or {}
+                w_, h_ = (pd.get("width_sp") or {}).get("median"), (pd.get("height_sp") or {}).get("median")
+                if r_.value == kind and w_ and h_:
+                    got = (float(w_), float(h_))
+            _page_heads[kind] = got
+        return _page_heads[kind]
 
     def _own_ink(sys_idx: int, area: Sequence[float], source: str, bi: Dict[str, Any], own: Iterable[str], metronome_note: Optional[Sequence[float]] = None) -> Tuple[Dict[str, Any], Dict[str, Any]]:
         """ROADMAP 2.378 stage 5: the word's own letters (`word_ink.name_letters`) as page strokes, and the register's `boxes_inside` cut to the boxes whose ink the
@@ -17447,10 +17898,22 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
             extra["own_ink"], bi = _own_ink(sys_idx, area, source, bi, own, extra.get("metronome_note"))
             area, extra["own_ink"] = _WI5.filed_area(area, extra["own_ink"], page_map)        # stage 5d: a word claims the paper its letters stand on, never the notes beside it (5c's cut at the staff start is inside it)
         if owner == CL.OWNER_WORD and standing == "READ" and source == "dynamic_letters" and _WI.letter_ink_enabled():
-            # ROADMAP 2.407 r2 (flag OMR_DYNAMIC_HOLDS_ITS_LETTERS_BY_INK, built OFF): a spelled dynamic holds its letters' INK -- the edge pixels of a letter past its OCR box, never a beam or a
+            # ROADMAP 2.407 r2 (flag OMR_DYNAMIC_HOLDS_ITS_LETTERS_BY_INK, built OFF, now default ON): a spelled dynamic holds its letters' INK -- the edge pixels of a letter past its OCR box, never a beam or a
             # stem that crosses the box (`word_ink.letter_ink`) -- and the claim saves that ink (page px row runs) so a later page-wide reader takes it from the claim, not from the box
             # r3: the letter ink split from the beams by ink, already measured by `_file_sparing` (`letter_mask`), is saved as it is
             m = extra.pop("letter_mask", None)
+            if m is not None and _heads_back_on and extra.get("heads_own_ink"):
+                # ROADMAP 2.626 round 2 (switch OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING, LANDED ON 2026-12-24, default ON): where a notehead was given its own ink back, the claim holds a notehead box
+                # by the share of the box's ink that is the LETTERS' ink, never by the share inside the piece's rectangle (Violin bar 268: the second f's rectangle covers half the
+                # G5's oval, 0.505; the letters hold none of it). Only notehead boxes; every other box as today.
+                _boxes_by_key()
+                for key in [k_ for k_, e in bi.items() if str(e.get("cls", "")).startswith("notehead") and not e.get("named") and k_ in _box_by_key]:
+                    bx = [int(round(v)) for v in _box_by_key[key]]
+                    box_ink = (binary[max(0, bx[1]):bx[3] + 1, max(0, bx[0]):bx[2] + 1] == 0)
+                    on_letters = float((box_ink & m[max(0, bx[1]):bx[3] + 1, max(0, bx[0]):bx[2] + 1]).sum()) / max(1.0, float(box_ink.sum()))
+                    if on_letters < _WI.INSIDE_SHARE_MIN:
+                        extra.setdefault("heads_left_out_by_ink", {})[key] = round(on_letters, 3)
+                        del bi[key]
             if m is None:
                 m = _WI.letter_ink(binary == 0, area, _sp(sys_idx), canvas=letter_canvas)
             extra["letter_ink_runs"] = _WI.ink_runs(m)
@@ -17485,6 +17948,17 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
     from . import page_ledger as _PL
     ledger_on = _PL.enabled()
 
+    def _a_head_keeps_its_ink(sys_idx: int, area: Sequence[float]) -> bool:
+        """ROADMAP 2.626 r2: does a notehead box inside this dynamic's box hold a ring or oval of its own (`word_ink.heads_given_back`, the letters split by ink first)?"""
+        marks = _page_boxes(sys_idx, lambda n: n.startswith(DYNAMIC_SPARES) and not n.startswith(("stem", "beam")))
+        if not any(str(n).startswith("notehead") for _b, n in marks):
+            return False
+        m, _stems = _WI.letter_parts(binary == 0, area, _sp(sys_idx), canvas=letter_canvas)
+        if not m.any():
+            return False
+        _held, asked = _WI.heads_given_back(binary == 0, m, marks, _sp(sys_idx), _page_head)
+        return any(a.get("why") == "own_ink" for a in asked)
+
     def _file_sparing(sys_idx: int, area: Sequence[float], source: str, why: str, **extra: Any) -> None:
         """ROADMAP 2.284b (flag `OMR_PAGE_LEDGER_OWNS`): a dynamic letter / in-staff word claims its OWN ink, READ, on the page-wide pass -- the ink
         components of its box that neither lie in nor touch a note-family detector box (`DYNAMIC_SPARES`: head, stem, flag, beam, rest,
@@ -17499,7 +17973,21 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
             # whole dynamic was spared and nobody claimed it (Litolff 16/1/7/2: the "ff" read as a second beam)
             sp_ = _sp(sys_idx)
             marks = _page_boxes(sys_idx, lambda n: n.startswith(DYNAMIC_SPARES) and not n.startswith(("stem", "beam")))
-            m, stems = _WI.letter_parts(binary == 0, area, sp_, canvas=letter_canvas)
+            _nl = None
+            if _slash_letters_on and page_map is not None:
+                # ROADMAP 2.623 round 6, step 2 (switch OMR_SLASH_READ_IN_ORDER_BY_INK, LANDED ON 2026-12-23, default ON): a straight slanted bar running on through a note's stem is no letter's stroke
+                from . import slash_in_order as _SIO
+                _nl = _SIO.letters_not_through_a_stem(pws, page_map, area)
+            m, stems = _WI.letter_parts(binary == 0, area, sp_, canvas=letter_canvas, not_letters=_nl)
+            if _heads_back_on and m.any():
+                # ROADMAP 2.626 round 2 (switch OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING, LANDED ON 2026-12-24, default ON): a notehead the letters reach into keeps its OWN ink -- the ring closed round
+                # paper or the filled oval, grown to this page's own head size (`word_ink.heads_given_back`) -- and the letters give it up (Sean 2026-12-02). The same as
+                # `letter_parts(..., not_letters=)`: held out last. Never a letter's tail or hook (neither shape), never a box holding the bulk of the letters' ink.
+                held, asked = _WI.heads_given_back(binary == 0, m, marks, sp_, _page_head)
+                if asked:
+                    extra["heads_own_ink"] = [dict(a, given_px=int(a.get("given_px") or 0)) for a in asked]
+                if held.any():
+                    m = m & ~held
             kept, spared = _WI.spare_marks(m, marks, sp_, stems=stems)
             if spared:
                 extra["marks_left_out"] = spared
@@ -17772,11 +18260,42 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
                     held[fy0:fy1, fx0:fx1] = True
             return bool((crop & ~held).any())
 
+        # ROADMAP 2.665 (switch OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE, default ON, landed 2026-12-26): each dynamic is read ONCE, whole, from the page's own ink, here on the
+        # page-wide pass (`dynamic_page_read.file_page` files `Q.DYNAMIC_PAGE_READ`); where every read of a run's place speaks (none silent), the run
+        # claims what was READ -- a dynamic its read ink, a word's letters as the word's -- in place of the run's boxes. A silent place: as today.
+        from . import dynamic_page_read as _DPR
+        page_reads_of_key: Dict[str, List[Dict[str, Any]]] = {}
+        page_reads_claimed: set = set()
+        if _DPR.enabled():
+            for i_, rd_ in enumerate(_DPR.file_page(log, p, _DPR.gray_of(pws))):
+                rd_["_read"] = i_
+                for k_ in rd_.get("letters") or ():
+                    page_reads_of_key.setdefault(k_, []).append(rd_)
         for s, letters in sorted(letters_by_sys.items()):
             sp = sp_by_sys.get(s)
             if not sp:
                 continue
             for run in CL.spell_letter_runs(letters, sorted(sp)[len(sp) // 2], DYNAMIC_WORDS):
+                if page_reads_of_key:
+                    rds_ = [page_reads_of_key.get(key_of_row.get(i, ""), []) for i in run["rows"]]
+                    flat_ = {rd_["_read"]: rd_ for lst_ in rds_ for rd_ in lst_}
+                    if all(rds_) and flat_ and all(rd_["kind"] != "silent" for rd_ in flat_.values()):
+                        for i_, rd_ in sorted(flat_.items()):
+                            if i_ in page_reads_claimed or not rd_.get("bbox"):
+                                continue
+                            page_reads_claimed.add(i_)
+                            where_ = "inside_a_staff" if CL.band_share(rd_["bbox"], bands_by_sys[s]) > CL.WORD_BAND_OVERLAP_MAX else "outside_staff"
+                            if rd_["kind"] == "dynamic":
+                                _count("word:dynamic_letters:read_once_from_the_page")
+                                _file_sparing(s, rd_["bbox"], "dynamic_letters", where_, own=list(rd_["letters"]),
+                                              owner_row=run["rows"][0], letter_rows=list(run["rows"]), text=rd_["spelling"], category="dynamic",
+                                              page_read=i_)
+                            else:
+                                _count("word:dynamic_letters:read_once_as_a_word")
+                                _file_sparing(s, rd_["bbox"], "direction_word", where_, own=list(rd_["letters"]),
+                                              owner_row=run["rows"][0], letter_rows=list(run["rows"]), text=None, category="word",
+                                              page_read=i_)
+                        continue
                 if letters_of_word_on:
                     # ROADMAP 2.303 (flag OMR_LETTERS_ARE_THE_WORD, default ON; Sean 2026-11-11, Litolff p8 `sempre`: "it boxes MP, but it's actually a part of the word"): letters
                     # inside a word the lexicon READ, at a spot its text gives to a word and not to a dynamic token, with letter ink beside them, are the word's -- no dynamic claim.
@@ -17824,6 +18343,14 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
                                       owner_row=run["rows"][0], letter_rows=list(run["rows"]), text=run["text"], category="dynamic")
                         continue
                     _count("word:dynamic_letters:inside_a_staff")
+                    continue
+                if _heads_back_on and ledger_on and _WI.letter_ink_enabled() and _a_head_keeps_its_ink(s, run["box"]):
+                    # ROADMAP 2.626 round 2 (switch OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING, LANDED ON 2026-12-24, default ON): a spelled dynamic standing outside the staff claims its whole box, so a
+                    # notehead inside the box is the word's by BOX (full-size Litolff p8 Violin bar 268: the G5's oval, 0.99 of it inside the ff's box). Where a notehead's own ring or
+                    # oval stands in the box, the dynamic claims its letters' own ink instead (`_file_sparing`, as inside a staff); anywhere else it is filed as today.
+                    _count("word:dynamic_letters:outside_a_staff_by_ink_round_a_head")
+                    _file_sparing(s, run["box"], "dynamic_letters", "outside_staff", own=[key_of_row[i] for i in run["rows"]],
+                                  owner_row=run["rows"][0], letter_rows=list(run["rows"]), text=run["text"], category="dynamic")
                     continue
                 _file(s, run["box"], CL.OWNER_WORD, "dynamic_letters", own=[key_of_row[i] for i in run["rows"]],
                       owner_row=run["rows"][0], letter_rows=list(run["rows"]), text=run["text"], category="dynamic")
@@ -18329,17 +18856,6 @@ def _direction_cells_abstain(log: Log, cells: Sequence[Any],
     return n
 
 
-def _scan_gate_enabled() -> bool:
-    """`OMR_DIRECTION_TEXT_SCAN_GATE` -- skip the word reader on a proven scan.
-
-    **Default OFF**, and written as an ALLOW-list so a typo leaves it off:
-    CLAUDE.md's "A flag's OFF test must follow its DEFAULT". Turning it on
-    changes what reaches a file, and every default here is Sean's.
-    """
-    return os.environ.get("OMR_DIRECTION_TEXT_SCAN_GATE", "0").strip().lower() \
-        in ("1", "true", "yes", "on")
-
-
 def _direction_lexicon_scope(log: Log, roster: Any,
                              work_id: Optional[str] = None) -> Any:
     """ROADMAP 2.67b: the languages this work's direction words are read in.
@@ -18501,49 +19017,6 @@ def gather_direction_words(log: Log, pws: Any, cells: Sequence[Any],
         _direction_cells_abstain(log, cells, local, ABSTAIN.OUT_OF_SCOPE,
                                  note="OMR_DIRECTION_TEXT is off")
         return
-
-    # ⚠️⚠️ THE DOMAIN GATE. On a page PROVED to be a photograph of paper this
-    # reader is the most expensive thing in a staged run and returns almost
-    # nothing: measured 2026-09-16 on Litolff Beethoven 5 p1-4 at **~267
-    # s/page** -- against 93 s/page for the margin-label rungs it shares a
-    # model with -- for **six `<words>`, all of them `cresc.` in three
-    # casings**, with the exported file BYTE-IDENTICAL once those and the
-    # `<direction>` wrappers they emptied are removed. ~178 seconds per word.
-    # See `benchmarks/omr-surya-staged-cost-2026-09/FINDINGS.md`.
-    #
-    # ⚠️ IT GATES ON A POSITIVE PROOF OF SCAN, never on "not proven
-    # engraved". `page_is_engraved` answers False on any doubt, so its
-    # negation is also true of a hybrid, a blank page, a PDF that will not
-    # open and a page with no `pdf_path` -- and skipping on those would look
-    # exactly like a document that prints no words. `page_is_scanned` proves
-    # its own side; the ambiguous band between them keeps the reader ON,
-    # which is the direction that costs money rather than evidence.
-    #
-    # ⚠️ AND IT IS `OUT_OF_SCOPE`, NOT `READER_UNAVAILABLE`. The rungs are
-    # installed and would run; we declined to spend them. Filing that as an
-    # absent reader would say this machine cannot read directions, which is
-    # false and is exactly the confusion the four-state contract exists to
-    # prevent.
-    #
-    # ⚠️ STAGED ONLY, because that is where it was measured. `transcribe`
-    # pays the same cost and is untouched: its 144 engraved edits are the
-    # figure that makes this reader worth having, and nothing here re-measures
-    # the legacy path.
-    if _scan_gate_enabled():
-        try:
-            scanned = DT.page_is_scanned(pws.page)
-        except Exception:                                     # noqa: BLE001
-            scanned = False
-        if scanned:
-            log.abstain(page_sub, Q.DIRECTION_WORD, reader=READERS.SURYA,
-                        frame=FRAME_PAGE, reason=ABSTAIN.OUT_OF_SCOPE,
-                        note="OMR_DIRECTION_TEXT_SCAN_GATE: this page is "
-                             "provably a scan, where the reader measured "
-                             "~267 s/page for ~6 words",
-                        gate="scan")
-            _direction_cells_abstain(log, cells, local, ABSTAIN.OUT_OF_SCOPE,
-                                     note="scan gate", gate="scan")
-            return
 
     page_dict = _direction_page_dict(pws, cells, local, detections)
     from . import hairpin_reach as _hairpin_reach
@@ -19208,7 +19681,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         from . import barline_ink as _barline_ink
         if _barline_ink.enabled():
             from .stroke_map import split_joins_enabled as _sje
-            _barline_ink.attach(pws, local, {k: _left_edge_marks(pws, k) for k in {v[0] for v in local.values()}} if _sje() else None)
+            _barline_ink.attach(pws, local, {k: _left_edge_marks(pws, k) for k in {v[0] for v in local.values()}} if _sje() else None, cells)
         from . import barline_columns as _barline_columns            # ROADMAP 2.260a M1 (flag OMR_BARLINE_COLUMN_FACT, default ON): the columns' tilted lines, a fact
         barline_cols = _barline_columns.gather_barline_columns(log, pws, progress=progress)
         # ⚠️ ROADMAP 2.13. Pure geometry + OCR, no detections needed --
@@ -19285,6 +19758,20 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         if _SEH.chord_rings_enabled():
             gather_chord_head_rings(log, cells, local, detections, progress=progress, pws=pws)
 
+        # ROADMAP 2.603 (flag `OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, ON by default): a hollow head no box holds, by its likeness to the page's own
+        # half-note heads. AFTER every head rescue (their boxes count as standing: it only adds), BEFORE every `detections` walker, for the
+        # rescue's reason: a found head is appended in place so every per-box reader reads it. The claims (clef, key, arcs, words) are filed
+        # later in GATHER: ADJUDICATE meets them on the found head's ink (`stem_end_heads.is_ink_only`), as for the chord rings.
+        from . import page_own_hollow_heads as _POH
+        if _POH.enabled():
+            gather_page_own_hollow_heads(log, cells, local, detections, conf_threshold=conf_threshold, progress=progress, pws=pws)
+
+        # ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, ON since 2026-12-21): the printed ledger rungs at each head the three rescues
+        # above read beyond its staff, counted from the ink at the head's own x. AFTER all three (each files heads it reads), files a fact only.
+        from . import stem_end_ledger_ink as _SLI
+        if _SLI.enabled():
+            gather_stem_end_ledger_ink(log, detections, pws)
+
         # ⚠️ ROADMAP 2.114 (flag `OMR_SECOND_HOLLOW_DETECTOR`, default OFF, allow-list; landed OFF 2026-10-14). After the rescue, BEFORE every reader that walks `detections`.
         # No parameter: the flag alone builds the detector (`second_hollow.default_detector`), so the CLI, the web app and the tests
         # reach it one way.
@@ -19311,7 +19798,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         if detector is not None and _arc_strip.enabled():
             _arc_strip.gather_arc_strip(log, pws, cells, local, detections, detector=detector, conf_threshold=conf_threshold, progress=progress)
 
-        # ROADMAP 2.166 (flag OMR_SYSTEM_ARCS, default ON; erase OMR_SYSTEM_ARCS_ERASE, default ON since 2026-11-02): ties/slurs read once per staff across the system on page
+        # ROADMAP 2.166 (flag OMR_SYSTEM_ARCS, default ON; erase OMR_SYSTEM_ARCS_ERASE, default OFF): ties/slurs read once per staff across the system on page
         # pixels, then their own stroke erased from `cell.image_no_staff`. AFTER every detector call (the box set is
         # final, so every head is protected; the detector never sees the erase), BEFORE every ink reader below.
         from . import arcs_system as _arcs_system
@@ -19348,6 +19835,11 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         # page map and the glyph strokes; BEFORE `page_marks` and `gather_mark_groups`. Reads only. None with the flag OFF.
         from . import page_heads as _page_heads
         _one_heads = _page_heads.gather_one_heads(pws, cells, local, detections, page_map_pre, progress=progress)
+        # ROADMAP 2.616 (flag OMR_PAGE_FILES_ITS_OWN_SIZES, default ON since 2026-12-22): this page's own sizes by kind (black / half / whole head, staff line), read ONCE from its clean
+        # lone heads' own ink, right AFTER the page head read (its input) and BEFORE every reader that uses a fixed head size today (the far-head reader below), so the
+        # fact exists where a reader would ask for it. Needs no claim (it reads each head's own piece of ink). Files `Q.PAGE_SIZE` on the page; claims nothing; NOTHING READS IT.
+        from . import page_sizes as _page_sizes
+        _page_sizes.gather_page_sizes(log, pws, cells, local, _one_heads, progress=progress)
         # ROADMAP 2.240 step 1 (flag OMR_PAGE_MARKS, default ON since 2026-11-02): one page-mark id per detector box -- boxes of one family from two padded
         # cells on the same page ink are one mark. The box set is final and the stroke map is built; files rows only, nothing reads them.
         from . import page_marks as _page_marks
@@ -19364,7 +19856,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             if _pb_keep.enabled() or _pcn_keep.enabled() or _pa_keep.enabled() or _hi_keep.enabled() or _bi_keep.enabled():   # 2.402: the beam ink reader reads the map's canvas   # ROADMAP 2.260c M4a / 2.269 / 2.378 stage 4c: the map is kept for the page beam reader, the claim names and the header's own ink; otherwise it is dropped as before
                 page_map_pre = _pm_late
         from . import header_ink as _header_ink
-        if _header_ink.enabled():                                # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): the header readers below name their own page strokes and read what is left
+        if _header_ink.enabled():                                # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default ON): the header readers below name their own page strokes and read what is left
             _header_ink.attach(pws, page_map_pre)
         # lane-arcs-claim-1029 (flag OMR_ARC_CLAIM, default ON): each traced curve claims the strokes it runs along as ONE owner, `arc` (no kind).
         # AFTER the stroke map and the glyph strokes, reads the curves `gather_system_arcs` traced; files `Q.CLAIMED_AREA` rows only.
@@ -19403,6 +19895,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         # one signal, and the position is a measurement OVER the mark rather
         # than a naming of it.
         gather_accidental_positions(log, cells, local, detections)
+        gather_sign_own_ink(log, cells, local, detections)      # ROADMAP 2.638 (flag OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE, LANDED ON 2026-12-24): files nothing switched off
         gather_ownership_evidence(log, pws, cells, local, detections)
         gather_rhythm_marks(log, cells, local, detections)
         gather_dot_positions(log, pws, cells, local, detections)
@@ -19419,7 +19912,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             _page_pass_early.run_early(_early_ctx, "gather_wedge_boxes")
         else:
             gather_wedge_boxes(log, pws, cells, local, detections)
-        # ROADMAP 2.254 r2 (flag OMR_HAIRPIN_REACH, default OFF): each CV hairpin read claims the strokes along its two arms (`unit: ink`, owner
+        # ROADMAP 2.254 r2 (flag OMR_HAIRPIN_REACH, default ON): each CV hairpin read claims the strokes along its two arms (`unit: ink`, owner
         # `hairpin`) in every cell it crosses, so no beam / stem / flag reader takes them. AFTER the wedge read and the stroke map.
         if _page_pass_early.early_enabled():
             _early_ctx.detections, _early_ctx.page_map, _early_ctx.stroke_cells = detections, page_map_pre, stroke_cells
@@ -19500,7 +19993,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         # for a contested head, read off that evidence's own rows).
         if not stems_from_strokes_retires_scans():      # ROADMAP 2.204: the head's stem is the stroke its blob touches (ADJUDICATE)
             gather_head_stem_reach(log, pws, cells, local, detections)
-        # ROADMAP 2.240 step 2 (flag OMR_PAGE_OWNER, default OFF; needs OMR_PAGE_MARKS): one owner staff per page mark (staff lines, ledger
+        # ROADMAP 2.240 step 2 (flag OMR_PAGE_OWNER, default ON; needs OMR_PAGE_MARKS): one owner staff per page mark (staff lines, ledger
         # lines, stem -- never nearness) and arcs / hairpins read page-wide once. AFTER the ledger readings, the stem reach, the traced arcs
         # and the CV wedges (it reads them); files rows only, nothing reads them.
         from . import page_owner as _page_owner
@@ -19520,7 +20013,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         gather_beam_stroke_ink(log, cells, local, page_shape=getattr(getattr(getattr(pws, "page", None), "binary", None), "shape", None))
         # ⚠️ ROADMAP 2.140 (flag, default ON since 2026-11-02): beam strokes AT each stem's tip, read beside the stem.
         gather_beam_stem_levels(log, cells, local)
-        # ROADMAP 2.378 stage 6a (flag OMR_GATHER_LEDGER, default OFF): the page-wide pass below -- the finds and the claims from the clef seed to the page arcs -- is called by ONE
+        # ROADMAP 2.378 stage 6a (flag OMR_GATHER_LEDGER, default ON): the page-wide pass below -- the finds and the claims from the clef seed to the page arcs -- is called by ONE
         # driver, `page_pass.run_page_pass`, in the order `claim_order.CLAIM_ORDER` gives (the time signature, clef, register, key claim, key object, clef slot, words, ... page arcs),
         # with the running ledger of held ink filled after each step (nothing reads it). OFF = the call lines in the `else`, exactly as before; the test pins the two to the same
         # sequence. A reader added to the pass is one entry in `page_pass.CALLS` and one claimant in `CLAIM_ORDER` (2.380's `gather_key_change` goes there, and its call line below).
@@ -19544,30 +20037,30 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # region, off by default (`METER_OCR_AT_BAR_ENV`) until priced.
             gather_meter_ocr_at_bars(log, cells, local, detections)
             # ROADMAP 2.177 (flag OMR_METER_OBJECT, default ON since 2026-11-02): AFTER every meter reader (reads their rows); page raster.
-            # ROADMAP 2.378 stage 4e (flag OMR_HEADER_OWN_INK, default OFF): on the page the clef stands first, the key signature after it, the time signature after the key. With the flag
+            # ROADMAP 2.378 stage 4e (flag OMR_HEADER_OWN_INK, default ON): on the page the clef stands first, the key signature after it, the time signature after the key. With the flag
             # ON the time signature is read LAST of the header (below), from what the clef and the key leave; OFF it is read here, before the clef, exactly as before.
             _own_order = _header_ink.enabled()
             if not _own_order:
                 gather_meter_object(log, pws, cells, local, detections)
-                _header_ink.after(log, pws, "gather_meter_object")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
+                _header_ink.after(log, pws, "gather_meter_object")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default ON): this reader's READ areas name their own page strokes
             # ROADMAP 2.324: the clef is a page-level mark -- read once on the page and claimed FIRST, before the register's header
             # column (which reads its left edge), the key claim and the clef slot; after the meter object (it never takes meter ink)
             gather_clef_pagewide(log, pws, cells, local, detections, stroke_cells=stroke_cells)
-            _header_ink.after(log, pws, "gather_clef_pagewide")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
+            _header_ink.after(log, pws, "gather_clef_pagewide")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default ON): this reader's READ areas name their own page strokes
             # ROADMAP 2.181 (flag OMR_CLAIMED_REGISTER, default ON): AFTER the page-wide clef read (reads its rows); page raster.
             gather_claimed_register(log, pws, cells, local, detections, stroke_cells=stroke_cells)
-            _header_ink.after(log, pws, "gather_claimed_register")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
+            _header_ink.after(log, pws, "gather_claimed_register")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default ON): this reader's READ areas name their own page strokes
             # ROADMAP 2.183 (flag OMR_KEY_SIGNATURE_CLAIM, default ON): AFTER the register; page raster.
             gather_key_signature_claim(log, pws, cells, local, detections)
-            _header_ink.after(log, pws, "gather_key_signature_claim")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
+            _header_ink.after(log, pws, "gather_key_signature_claim")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default ON): this reader's READ areas name their own page strokes
             # ROADMAP 2.187 (flag OMR_KEY_PER_SYSTEM, default ON): AFTER the key claim and the meter object; page raster.
             gather_key_object(log, pws, cells, local, detections)
-            _header_ink.after(log, pws, "gather_key_object")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
+            _header_ink.after(log, pws, "gather_key_object")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default ON): this reader's READ areas name their own page strokes
             # ROADMAP 2.380 (flag OMR_KEY_CHANGE_MIDLINE, default ON since 2026-12-02): a key change printed inside the line, AFTER the header key object.
             gather_key_change(log, pws, cells, local, detections)
             # ROADMAP 2.208 (flag OMR_CLEF_SLOT_CLAIM, default ON since 2026-11-02): AFTER the key claim (reads its left edge); page raster.
             gather_clef_slot_claim(log, pws, cells, local, detections, stroke_cells=stroke_cells)
-            _header_ink.after(log, pws, "gather_clef_slot_claim")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): this reader's READ areas name their own page strokes
+            _header_ink.after(log, pws, "gather_clef_slot_claim")      # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default ON): this reader's READ areas name their own page strokes
             if _own_order:
                 gather_meter_object(log, pws, cells, local, detections)    # ROADMAP 2.378 stage 4e: the time signature, read from what the barline, the clef and the key leave
                 _header_ink.after(log, pws, "gather_meter_object")
@@ -19578,7 +20071,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
                                    roster=roster, work_id=work_id)
             # ROADMAP 2.221 m1 / m1b (flags OMR_CLAIM_WORDS_FIRST / OMR_CLAIM_BRACKETS_FIRST, default ON): AFTER the word reader (reads its
             # accepted rows and the dynamic letters); page-wide, one claim per mark per system, no new reading pass.
-            gather_page_claims(log, pws, cells, local, detections, progress=progress, page_map=page_map_pre)      # 2.378 stage 5: the page map names the words' letters (OMR_WORD_OWN_INK, OFF)
+            gather_page_claims(log, pws, cells, local, detections, progress=progress, page_map=page_map_pre)      # 2.378 stage 5: the page map names the words' letters (OMR_WORD_OWN_INK, ON)
             # ROADMAP 2.269 step 1 (flag OMR_PAGE_CLAIM_NAMES, default OFF): every page-wide claim now on the log (barline, bracket, clef / key / meter, word /
             # dynamic, hairpin) expressed as the PAGE strokes it owns, once, in claim order. AFTER `gather_page_claims`; reads rows + the in-memory page map.
             from . import page_claim_names as _page_claim_names
@@ -19589,7 +20082,11 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # ROADMAP 2.276 (flag OMR_PAGE_TREMOLO, default ON): every tremolo slash read ONCE on the page map and claimed (owner `tremolo`, layer "tremolo" in
             # `claim_order.LAYERS`, BEFORE the head layer). The READ is handed the detector's head boxes (the micro test's winner); the CLAIM stands before the head claim.
             from . import page_tremolo as _page_tremolo
-            _page_tremolo.gather_page_tremolo(log, pws, cells, local, detections, page_map_pre, progress=progress)
+            # ROADMAP 2.623 round 6 (switch OMR_SLASH_READ_IN_ORDER_BY_INK, LANDED ON 2026-12-23, default ON): with it ON the slash is read in Sean's order -- after the head claim, the accidental
+            # ink and the beam ink (the call below `gather_beam_ink`; `claim_order.TREMOLO_ORDER_WITH`). OFF: here, exactly as before.
+            _slash_in_order = _page_tremolo.in_order_enabled()
+            if not _slash_in_order:
+                _page_tremolo.gather_page_tremolo(log, pws, cells, local, detections, page_map_pre, progress=progress)
             # ROADMAP 2.285 (flag OMR_ACCIDENTAL_OWN_INK, default ON): an accidental the detector drew no box for is read ONCE from its own ink by the family reader and claimed
             # (owner `accidental_ink`, layer before the heads), AFTER every earlier page-wide claim it must not take and BEFORE the page heads claim.
             from . import page_accidental_ink as _page_accidental_ink
@@ -19600,7 +20097,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             _not_a_note_first.gather_not_a_note_first(log, pws, cells, local, detections, page_map_pre, _one_heads, progress=progress)
             # ROADMAP 2.290 step 4 (flag OMR_PAGE_HEAD_LEDGER, needs OMR_PAGE_HEAD_ONE; default ON since the landing flip): one claim per head on the page strokes of its oval, layer `head` of
             # `claim_order.LAYERS` -- AFTER every earlier page-wide claim (accidental ink last), BEFORE the page beams; ADJUDICATE's ledger settles it at the head tier.
-            _page_heads.file_one_claims(log, pws, _one_heads, progress=progress)
+            _page_heads.file_one_claims(log, pws, _one_heads, progress=progress, page_map=page_map_pre)
             # ROADMAP 2.306 (flag OMR_PAGE_STEMS, default OFF): every head's stem read ONCE on the page map (the vertical stroke at its engraving side), claimed
             # once (owner `stem`), each glyph key handed the cell `Q.STEM` row that IS that stroke (a view where the cell reader has none). AFTER every earlier
             # page-wide claim and the head claims (CLAUDE §3: heads -> stems -> beams), AFTER `gather_cv_lines` (its rows), BEFORE the page beams.
@@ -19611,17 +20108,35 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
             # owns is no beam); reads no raster; NOTHING READS THE ROWS.
             from . import page_beams as _page_beams
             _page_beams.gather_page_beams(log, pws, cells, local, page_map_pre, detections, progress=progress)
-            # ROADMAP 2.402 (flag OMR_BEAMS_READ_ON_THE_PAGE, built OFF): the beams read ONCE on the page from their INK -- the page canvas less every earlier
+            # ROADMAP 2.402 (flag OMR_BEAMS_READ_ON_THE_PAGE, built OFF, now default ON): the beams read ONCE on the page from their INK -- the page canvas less every earlier
             # page-wide claim's ink (head / stem claims are not set aside: a beam stands before the heads in the claim order), bands of thick straight ink, and
             # the beams each stem-length vertical stroke's END carries, filed on that stroke (`Q.BEAM_INK_AT_STEM`). AFTER the page-wide claims and the cell
             # stroke maps; reads the in-memory canvas; ADJUDICATE's one beam count reads the rows with the flag on.
             from . import beam_ink as _beam_ink
             _beam_ink.gather_beam_ink(log, pws, cells, local, page_map_pre, progress=progress)
-            # ROADMAP 2.274 step 1 (flag OMR_PAGE_ARCS, default OFF): the arcs read from the PAGE ink, one run each, across barlines / stems / heads; the detector's arc
+            if _slash_in_order:
+                # ROADMAP 2.623 round 6: the slash, read and claimed AFTER the heads, the accidental ink and the beams (his order, 2026-10-16), by the earlier claims' ink
+                _page_tremolo.gather_page_tremolo(log, pws, cells, local, detections, page_map_pre, progress=progress)
+            # ROADMAP 2.274 step 1 (flag OMR_PAGE_ARCS, LANDED ON 2026-11-16, default ON): the arcs read from the PAGE ink, one run each, across barlines / stems / heads; the detector's arc
             # boxes are only witnesses. LAST of the page-wide ink readers (claim order: after staff lines, barlines, clef / key / meter, words, hairpins and heads
-            # are claimed or blanked). Files `Q.PAGE_ARC` rows only; claims nothing, decides nothing, NOTHING READS THE ROWS (step 2 binds them).
+            # are claimed or blanked). Files `Q.PAGE_ARC` rows only; claims nothing, decides nothing; step 2 (`page_arc_bind`, ROADMAP 2.305) reads the rows and binds them.
             from . import page_arcs as _page_arcs
             _page_arcs.gather_page_arcs(log, pws, cells, local, page_map_pre, progress=progress)
+        # ROADMAP 2.644 (switch OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK, landed ON 2026-12-25): each dynamic's letters read from its own ink, AFTER the page-wide
+        # pass (either driver): the word reader's rows (a read word's ink is cut out first) and the letter rows are on the log. Files
+        # `Q.DYNAMIC_LETTERS_INK` only, claims nothing, decides nothing.
+        from . import dynamic_letters_ink as _dynamic_letters_ink
+        _dynamic_letters_ink.gather_dynamic_letters_ink(log, pws)
+        # ROADMAP 2.614 (flag OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM, default ON): a half note's head read along its stem, at each line and space,
+        # against this page's own half-note pictures. AFTER every claim and the glyph strokes (it reads them), on the page stroke map; decides nothing.
+        from . import half_note_heads_along_stem as _HN
+        if _HN.enabled():
+            gather_half_note_heads_along_stem(log, pws, local, page_map_pre, progress=progress)
+        # ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, LANDED ON 2026-12-25: files nothing switched off): the sign standing before each note, read from the
+        # page's RAW ink against this page's own shapes -- the first kind of the ink layer. AFTER the page-wide pass (the heads are read; the barlines,
+        # brackets and every page-wide mark have claimed their ink: the layer marks that ink and claims only the rest). Files `Q.SIGN_BEFORE_NOTE_INK` only.
+        from . import sign_before_note_ink as _sign_before_note_ink
+        _sign_before_note_ink.gather_signs_before_notes(log, pws, cells, page_map_pre, progress=progress)
         # ⚠️ AFTER EVERYTHING, AND THAT IS A HARD EDGE OF ITS OWN. Two of the
         # ten position rows are PROMOTED off rows already on the record -- the
         # CV hairpins and the direction words, whose ink no detection carries
@@ -19637,5 +20152,7 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         from . import page_owner as _page_owner
         for _d in _deferred_owners:
             _page_owner.file_deferred_page_owners(log, _d, progress=progress)
+    from . import page_sizes as _page_sizes
+    _page_sizes.file_document(log)      # ROADMAP 2.616 (OMR_PAGE_FILES_ITS_OWN_SIZES, default ON since 2026-12-22): every page's clean heads of each kind pooled, on the DOCUMENT
     log.freeze()
     return log

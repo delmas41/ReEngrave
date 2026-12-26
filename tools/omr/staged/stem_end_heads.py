@@ -34,6 +34,8 @@ from __future__ import annotations
 import os
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
+from .detector_views import _iou          # two boxes' overlap over their union (x0, y0, x1, y1): one copy
+
 STEM_END_HEADS_ENV = "OMR_STEM_END_HEADS"
 
 #: the detector is re-read at this floor on a cell holding an orphan stem (2.172's `READ_FLOOR`; 2.179 census: welded heads 0.05-0.25)
@@ -76,15 +78,6 @@ def _box(d: Any) -> Tuple[float, float, float, float]:
 
 def _centre(b: Sequence[float]) -> Tuple[float, float]:
     return ((b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0)
-
-
-def _iou(a: Sequence[float], b: Sequence[float]) -> float:
-    ix0, iy0, ix1, iy1 = max(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), min(a[3], b[3])
-    if ix1 <= ix0 or iy1 <= iy0:
-        return 0.0
-    i = (ix1 - ix0) * (iy1 - iy0)
-    u = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - i
-    return i / u if u > 0 else 0.0
 
 
 def same_ink(a: Sequence[float], b: Sequence[float]) -> bool:
@@ -380,9 +373,11 @@ CLAIM_SHARE_MIN = 0.5
 
 def is_ink_only(detail: Optional[Dict[str, Any]]) -> bool:
     """A `Q.GLYPH_BOX` detail of a head the page ink alone read: at a stem end (`OMR_STEM_END_HEAD_INK`, verdict `ink_only`), or a
-    chord's other hollow head on a boxed head's stem (ROADMAP 2.444, `CHORD_RING_SOURCE`). ADJUDICATE holds either as GUESSED (blue)."""
+    chord's other hollow head on a boxed head's stem (ROADMAP 2.444, `CHORD_RING_SOURCE`), or a hollow head found by its likeness to the
+    page's own half-note heads (ROADMAP 2.603, `PAGE_OWN_HOLLOW_SOURCE`). ADJUDICATE holds each as GUESSED (blue)."""
     d = detail or {}
-    return (d.get("source") == "stem_end_head" and d.get("ink_verdict") == "ink_only") or d.get("source") == CHORD_RING_SOURCE
+    return ((d.get("source") == "stem_end_head" and d.get("ink_verdict") == "ink_only")
+            or d.get("source") in (CHORD_RING_SOURCE, PAGE_OWN_HOLLOW_SOURCE))
 
 
 def _share_inside(box: Sequence[float], area: Sequence[float]) -> float:
@@ -650,6 +645,8 @@ def hollow_head_at_end(page_binary: Any, stem_page: Tuple[float, float, float], 
 
 CHORD_RINGS_ENV = "OMR_CHORD_HEAD_RINGS"
 CHORD_RING_SOURCE = "chord_head_ring"
+#: ROADMAP 2.603: `page_own_hollow_heads.SOURCE`, restated here (this module imports nothing of the pipeline)
+PAGE_OWN_HOLLOW_SOURCE = "page_own_hollow_head"
 #: how far along the stem from the boxed head's centre a chord's other head is looked for (staff spaces): an octave and a third
 CHORD_REACH_SP = 4.0
 #: a chord's heads stand in one column: the ring's white centre within this of the boxed head's centre, across (staff spaces)

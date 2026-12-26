@@ -359,6 +359,9 @@ class ScoreEntry:
     dossier_prefix: str = ""  # joins to data/dossiers/<prefix>-mvtN.json
     added: str = ""
     notes: str = ""
+    #: How large the edition is PRINTED and how fine its scan is, measured from the
+    #: PDF (``tools/library/scan_measure.py``, ROADMAP 2.607).  Empty until measured.
+    scan: dict = field(default_factory=dict)
     raw: dict = field(default_factory=dict)
 
     def to_dict(self) -> dict:
@@ -415,6 +418,16 @@ def write_json_atomic(target: Path, data: dict) -> Path:
 
 def write_sidecar(file_path: Path, entry: ScoreEntry) -> Path:
     return write_json_atomic(sidecar_path(file_path), entry.to_dict())
+
+
+def set_sidecar_block(file_path: Path, key: str, value: dict) -> Path:
+    """Set one measured block (``scan``) in a held file's sidecar, keeping every
+    other field as it is.  The one writer for facts measured FROM the file, so a
+    block is never written by hand-built JSON elsewhere."""
+    side = sidecar_path(file_path)
+    data = json.loads(side.read_text())
+    data[key] = value
+    return write_json_atomic(side, data)
 
 
 # --------------------------------------------------------------------------

@@ -19,6 +19,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from tools.library import build_wishlist as bw
 from tools.library import ingest as library_ingest
+from tools.library import printing
 from tools.library import score_library as lib
 from tools.omr.staged import movements as movements_mod
 
@@ -64,6 +65,9 @@ def _as_candidate(*, imslp_id: str, description: str, pages: Any,
         "path": path or "",
         "page_url": page_url or "",
         "source": source,
+        # ROADMAP 2.607: how large the edition is PRINTED (empty if unmeasured or not held).
+        "scan_block": None,
+        "printing": "",
     }
 
 
@@ -87,6 +91,9 @@ def _catalog_candidates(catalog: dict, work_id: str) -> List[dict]:
             page_url=e.get("imslp_url") or raw.get("imslp_work_url", ""),
             source="held",
         ))
+        scan = printing.scan_of(e)
+        out[-1]["scan_block"] = scan
+        out[-1]["printing"] = printing.describe(scan)
     return out
 
 
@@ -163,7 +170,15 @@ def rank_editions(work_id: str, *, catalog: Optional[dict] = None,
     # and original order within each -- deterministic, never a guess about
     # which of two equally-scored editions is "really" better (CLAUDE.md
     # rule 6). `--edition` is the escape when a human wants a specific one.
-    scored.sort(key=lambda c: c["score"], reverse=True)
+    #
+    # ROADMAP 2.607 (Sean 2026-12-20: "I don't want to use pocket size generally"):
+    # a held POCKET printing is ordered below every other candidate, whatever its
+    # publisher score; among the rest the existing score decides, and a tie goes to
+    # the larger printing with the finer scan.  A candidate whose printing is not
+    # measured (catalogued, not held) is not demoted: nothing is known against it.
+    scored.sort(key=lambda c: (printing.printed_class(c.get("scan_block")) != printing.POCKET,
+                               c["score"],
+                               printing.printing_key(c.get("scan_block"))), reverse=True)
     return scored
 
 

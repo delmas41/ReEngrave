@@ -149,8 +149,8 @@ coverage number.
 
 ## 5. The derived checks
 
-`python3 -m tools.omr.staged.check` runs all of them and writes
-`benchmarks/acceptance/open-findings.json`. Exit 2 = a check is broken; exit
+`python3 -m tools.omr.staged.check` runs all of them; with `--write` it also
+writes `benchmarks/acceptance/open-findings.json`. Exit 2 = a check is broken; exit
 1 = N open findings; exit 0 = clean. **N must go down.** A finding leaves the
 list when it is wired, not when it is explained; a `KNOWN_GAPS` entry is a
 reason a gap EXISTS, never a reason one is acceptable.

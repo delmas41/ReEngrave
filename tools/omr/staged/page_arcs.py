@@ -1,6 +1,6 @@
-"""ROADMAP 2.274 step 1 -- ARCS READ FROM THE PAGE'S INK, ONE RUN EACH, FILED AND NOT YET READ (STAGED GATHER; decides nothing).
+"""ROADMAP 2.274 step 1 -- ARCS READ FROM THE PAGE'S INK, ONE RUN EACH, FILED (STAGED GATHER; decides nothing; step 2, `page_arc_bind`, reads the rows).
 
-    flag `OMR_PAGE_ARCS`, default OFF (allow-list). Files `Q.PAGE_ARC` rows only; NOTHING READS THEM. The exported file is byte-identical with it ON.
+    flag `OMR_PAGE_ARCS` (its own switch is an allow-list, default `0`; the reader is ON by default since 2026-11-16, because `OMR_PAGE_ARC_WRITE`, LANDED ON 2026-11-16, default ON, binds and writes its rows: ROADMAP 2.305). Files `Q.PAGE_ARC` rows only; step 1 was byte-identical with it ON, step 2 (`page_arc_bind`) reads the rows.
 
 WHY (docs/plan-2026-11-06-page-ink-arcs.md). On STAGED an arc's identity is a detector box, and the detector runs per cell, barline to barline, so everything
 after it inherits the cut. page-facts (2026-10-30): "a detector box in a cell is only a witness to it, never the mark". This reader starts from the INK.
@@ -37,6 +37,8 @@ import time
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 import numpy as np
+
+from . import arc_open_end as _AOE
 
 DERIVED_CHECK = False
 ENV = "OMR_PAGE_ARCS"
@@ -157,7 +159,7 @@ CLAIM_OWNERS = ("meter", "clef", "key_signature", "leading_column", "word", "bra
 
 
 def enabled() -> bool:
-    """`OMR_PAGE_ARCS` (ROADMAP 2.274 step 1), default OFF: allow-list, so an empty value or a typo cannot switch a document onto an unpriced change."""
+    """`OMR_PAGE_ARCS` (ROADMAP 2.274 step 1): the reader is ON by default since 2026-11-16 -- its own switch is an allow-list (default `0`), but `OMR_PAGE_ARC_WRITE` (default ON) reads these rows and turns the reader on."""
     if os.environ.get(ENV, "0").strip().lower() in ("1", "true", "yes", "on"):
         return True
     from . import page_arc_bind as _pab
@@ -1237,6 +1239,12 @@ def read_runs(canvas: np.ndarray, sp_page: float, line_ys: Sequence[float], boxe
             info = dict(info, width_sp=round((t["pts"][-1][0] - t["pts"][0][0] + 1) / sp, 2))
         info = dict(info, src=("thick" if t.get("thick") else "linked" if t.get("linked") else "ragged" if t.get("ragged") else "plain"), core=core)
         out.append(_run_row(t, info, scale, len(out)))
+        if _AOE.enabled():
+            # ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default ON (landed 2026-12-22)): where the slur's OWN line ends, walked from its middle on the page ink
+            # (`arc_open_end.tip_of`); filed beside the run's old ends, which nothing here moves
+            tip = _AOE.tip_of(out[-1]["pts"], out[-1].get("core_ends"), ink, (raw == 0) if raw is not None else ink, sp_page)
+            if tip is not None:
+                out[-1]["tip"] = tip
     why['joined_tracks'] = n_linked
     return dict(runs=out, why=why, tracks=len(tracks), scale=scale, sp=sp, blanked=int(blank.sum()), rejected=rejected,
                 rejected_tracks=rejected_tracks if keep_rejected else [], all_tracks=tracks if keep_rejected else [], blank_mask=blank if keep_rejected else None)
@@ -1355,7 +1363,7 @@ SEED_MIN_WIDTH_SP = 0.9
 
 def gather_page_arcs(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], page_map: Any, *, progress: bool = False
                      ) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.274 step 1 (flag `OMR_PAGE_ARCS`, default OFF), STAGED GATHER: `Q.PAGE_ARC` (module doc). AFTER the page-wide claims (words, clef / key /
+    """ROADMAP 2.274 step 1 (flag `OMR_PAGE_ARCS`, LANDED ON 2026-11-16, default ON), STAGED GATHER: `Q.PAGE_ARC` (module doc). AFTER the page-wide claims (words, clef / key /
     meter, brackets), the page claim names and the page heads, and after the page beams: the last page-wide reader of ink. Reads rows and the page map's
     canvas; files rows only; decides nothing, claims nothing."""
     if not enabled():
@@ -1398,13 +1406,15 @@ def gather_page_arcs(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, 
         best = min(staves, key=lambda s: abs((s.line_ys[0] + s.line_ys[-1]) / 2.0 - y))
         return [local.get(best.staff_index, (0, 0))[0], local.get(best.staff_index, (0, 0))[1]]
     n = 0
+    tip_extra = _tips_at_ink(runs, page_map, canvas.shape) if _AOE.enabled() else {}
     for r in runs:
         pts = np.array(r["pts"], float)
         thin = thin_points(r["pts"], sp_page)
         mid_y = float(np.median(pts[:, 1]))
         log.observe(sub, Q.PAGE_ARC, "run", reader=READERS.CV_PAGE_ARCS, frame=FRAME_PAGE, ordinal=n, bbox_page_px=[round(v, 1) for v in r["box"]],
                     points=thin, width_spaces=r["width_sp"], sagitta_spaces=r["sagitta_sp"], thickness_spaces=r["thick_sp"], ends=ends_of(r["pts"], sp_page),
-                    witnesses=by_run[r["id"]], staff=staff_of(mid_y), space_page_px=round(sp_page, 3), core_ends=r.get("core_ends"))
+                    witnesses=by_run[r["id"]], staff=staff_of(mid_y), space_page_px=round(sp_page, 3), core_ends=r.get("core_ends"),
+                    **tip_extra.get(r["id"], {}))
         n += 1
     blank = None
     n_seeded = 0
@@ -1434,6 +1444,29 @@ def gather_page_arcs(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, 
     if progress:
         print("  gather page arcs p%s: %s" % (p, census))
     return census
+
+
+def _tips_at_ink(runs: Sequence[Dict[str, Any]], page_map: Any, shape: Tuple[int, int]) -> Dict[int, Dict[str, Any]]:
+    """ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`): per run that `read_runs` walked to its tip, the detail fields filed beside its old ends --
+    `tip_ends` (where the slur's own line ends, page px, ink), `tip_why` (what ended it on each side) and `tip_ink` (the page strokes the tip touches,
+    stands straight over or under, and the carried curve meets: `arc_open_end.ink_at_tip`, the map's own pixels). Whose note that ink is, is ADJUDICATE's."""
+    masks = getattr(page_map, "masks", None) or []
+    scale = float(getattr(page_map, "scale", 1.0) or 1.0)
+    sp_page = float(getattr(page_map, "sp", 0.0) or 0.0)
+    out: Dict[int, Dict[str, Any]] = {}
+    with_tip = [r for r in runs if r.get("tip")]
+    if not with_tip or sp_page <= 0:
+        return out
+    lab = _AOE.label_image(masks, (int(np.ceil(shape[0] * scale)) + 2, int(np.ceil(shape[1] * scale)) + 2)) if masks else None
+    for r in with_tip:
+        tip = r["tip"]
+        extra = {"tip_ends": [tip["left"], tip["right"]], "tip_why": tip["why"], "tip_thick_px": tip["thick_px"]}
+        if lab is not None:
+            tx0, tx1 = float(tip["own"][0, 0]), float(tip["own"][-1, 0])
+            others = [np.array(o["pts"], float) for o in runs if o is not r and o["box"][2] >= tx0 - 6 * sp_page and o["box"][0] <= tx1 + 6 * sp_page]
+            extra["tip_ink"] = _AOE.ink_at_tip(tip, lab, scale, sp_page, others)
+        out[r["id"]] = extra
+    return out
 
 
 def rows_of(rec: Any, page: Optional[int] = None) -> List[Any]:

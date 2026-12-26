@@ -1089,10 +1089,6 @@ def identity_of_record(path: Path) -> Dict[str, Any]:
             "image_type": f.get("image_type")}
 
 
-def publisher_of_record(path: Path) -> str:
-    return publisher_label(identity_of_record(path).get("publisher"))
-
-
 # ─────────────────────────────────────────────────────────────────────────────
 # CLI
 # ─────────────────────────────────────────────────────────────────────────────

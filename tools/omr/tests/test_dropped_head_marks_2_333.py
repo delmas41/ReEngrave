@@ -47,8 +47,10 @@ class _Rec:
 
 
 class _Run:
-    def __init__(self):
+    def __init__(self, page=0, system=0, staff=0):
         self.cells = {}
+        # a real StaffRun carries its place; the filing of 2.656 r2 names the bar from it
+        self.page, self.system, self.staff = page, system, staff
 
 
 def _file(name, monkeypatch, mode):
@@ -61,7 +63,7 @@ def _file(name, monkeypatch, mode):
     for r in case["boxes"]:
         m = CK.match(r["subject"])
         pg, sy, st, c = (int(x) for x in m.groups())
-        run = runs.setdefault(E._staff_key(pg, sy, st), _Run())
+        run = runs.setdefault(E._staff_key(pg, sy, st), _Run(pg, sy, st))
         run.cells.setdefault(c, E.Cell(pg, sy, st, c))
     counts = E._file_dropped_heads(_Rec(case["boxes"]), runs, {k: v for k, v in case["fates"].items() if v})
     pg, sy, st, c = case["cell"]

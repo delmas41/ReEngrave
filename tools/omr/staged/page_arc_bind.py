@@ -468,11 +468,6 @@ def end_at_its_stem_enabled() -> bool:
     return os.environ.get(ENV_END_AT_ITS_STEM, "1").strip().lower() not in ("0", "", "false", "no", "off")
 
 
-def far_end_by_ink() -> bool:
-    """The `end_far_beyond_head` refusal asked again by the ink the end reaches: 2.338's flag or this one."""
-    return end_by_ink_enabled() or end_at_stem_ink_enabled()
-
-
 # ROADMAP 2.369 r2 (d): the `two_columns_at_end` half of 2.338 alone. THE RULE (ours): where an arc's end stands between two notes, it belongs to the one whose head or stem
 # ink it touches; if it touches both, or neither, we do not choose. NEVER: a note chosen because it stands a little nearer (the refusal stands unless one note's ink is reached
 # and the other's is clearly farther -- `settle_by_ink`, the binder's own 0.5 sp margin). THE CAUSE (step 0, Sean's 48): 4 whole arcs stop at `two_columns_at_end` (Litolff 14, 15,
@@ -1249,6 +1244,13 @@ def closest_binder(others: Dict[str, Sequence[Tuple[float, float]]], cells: Opti
                 # equally near (its second within WHERE_OTHER_END_SURE_SPACES) without the side-and-height rule choosing it; this end keeps its refusal
                 if b[s_].get("where_ink_ends") and other_end_unsure(b[o_] or {}):
                     b[s_] = {"unbound": b[s_]["where_ink_ends"], "candidates": [b[s_]["head"]], "margin_spaces": None, "other_end_unsure": True}
+        if d.get("open_ends"):
+            # ROADMAP 2.608 (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default ON (landed 2026-12-22); the rule is `arc_open_end`'s): an end EVERY rule above left OPEN is read from the
+            # arc's own line -- its tip touching or standing over one note's ink (head, stem, beam), else its curve carried on. An end bound above, or the
+            # system's edge, is never touched; never both ends on one note (`fill_open_ends`).
+            from . import arc_open_end as _AOE
+            if _AOE.enabled():
+                b = _AOE.fill_open_ends(b, d, heads, usable)
         return b
     return binder
 

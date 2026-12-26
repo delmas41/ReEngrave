@@ -1,5 +1,5 @@
 """ROADMAP 2.245 -- a detector box is tested against its OWN class's printed size before it stands as that kind (flag `OMR_BOX_KIND_SIZE`,
-default OFF). STAGED ADJUDICATE, PURE: imports nothing from the pipeline.
+LANDED ON 2026-10-31, default ON). STAGED ADJUDICATE, PURE: imports nothing from the pipeline.
 
 THE CAUSE (benchmarks/wrong-kind-boxes-2026-10/FINDINGS.md). Sean's tiles found four marks GATHER filed as the wrong kind. In every one
 the detector boxed ONE ink under several classes, and a low-confidence twin of the wrong class (0.26-0.29 in three of the four) was taken

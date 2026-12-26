@@ -1,4 +1,4 @@
-"""ROADMAP 2.423 (STAGED GATHER, `beam_ink._not_a_beam` in `beam_ink.read_end`, flag `OMR_BEAM_JOINS_STEMS`, built OFF). A BEAM JOINS STEMS.
+"""ROADMAP 2.423 (STAGED GATHER, `beam_ink._not_a_beam` in `beam_ink.read_end`, flag `OMR_BEAM_JOINS_STEMS`, built OFF, now default ON). A BEAM JOINS STEMS.
 
 The rule (Sean 2026-12-10, 2.419: *"beams are unique because they have stems attached to them at the edge of its unique thickness, both in the front and
 behind"*; page-facts, Sean 2026-10-09: *"A beam must not only connect to its note but also to another note"*): band ink at a stem's tip that is joined by

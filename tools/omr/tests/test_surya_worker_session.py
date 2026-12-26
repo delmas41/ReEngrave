@@ -173,7 +173,7 @@ class TestBothCallersShareOneDispatcher(unittest.TestCase):
         import inspect
         for fn in (S.read_crops_surya_full, S.read_crops_text):  # 2.95: the margin dispatch moved into _full
             src = inspect.getsource(fn)
-            self.assertIn("_dispatch(", src, fn.__name__)
+            self.assertRegex(src, r"_dispatch(_answered)?\(", fn.__name__)  # 2.605: through the second-ask wrapper
             self.assertNotIn("subprocess.run", src, fn.__name__)
 
     def test_the_gather_opens_one(self):
@@ -188,35 +188,13 @@ if __name__ == "__main__":
 
 
 class TestItStopsOnlyTheServerItStarted(unittest.TestCase):
-    """⚠️ The first version trusted surya's atexit and the claim was
-    WITHDRAWN -- a server turned up half an hour later whose pid sat inside
-    the test's own range. An atexit does not run on a kill, and the check had
-    been taken too early. These arms pin the narrow rule that replaced it."""
+    """ROADMAP 2.605 replaced the shared-sentinel before/after rule (which,
+    with two runs on the machine, stopped the OTHER run's server): each worker
+    has a state directory of its own and the stop names only the pid in it.
+    The arms are in `test_surya_unread_2605.py`; this pins the wiring."""
 
-    def _teardown(self, before_pid, after):
-        stopped = {"called": False}
-        with mock.patch.object(S, "resident_server", lambda: after), \
-                mock.patch.object(S, "stop_server",
-                                  lambda: stopped.__setitem__("called", True)):
-            S._stop_server_this_session_started(before_pid)
-        return stopped["called"]
-
-    def test_a_server_that_APPEARED_is_ours_and_is_stopped(self):
-        self.assertTrue(self._teardown(None, {"pid": 999}))
-
-    def test_a_server_that_was_ALREADY_THERE_is_left_alone(self):
-        """Somebody else's. CLAUDE.md: never blanket-kill by name, and only
-        stop one when you know nothing else is reading."""
-        self.assertFalse(self._teardown("999", {"pid": 999}))
-
-    def test_a_DIFFERENT_pid_than_the_one_that_was_there_is_ours(self):
-        self.assertTrue(self._teardown("111", {"pid": 222}))
-
-    def test_no_server_at_all_is_a_no_op(self):
-        self.assertFalse(self._teardown(None, None))
-
-    def test_the_session_calls_it_on_the_way_out(self):
+    def test_the_session_stops_its_own_directory_on_the_way_out(self):
         import inspect
         src = inspect.getsource(S.worker_session)
-        self.assertIn("_stop_server_this_session_started(before_pid)", src)
-        self.assertIn("before = resident_server()", src)
+        self.assertIn("_stop_private_server(state_dir)", src)
+        self.assertIn("state_dir = _new_state_dir()", src)

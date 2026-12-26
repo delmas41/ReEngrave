@@ -1,4 +1,4 @@
-"""ROADMAP 2.369 r2 (b) -- a slur that stops at a stem stops at that note (flag `OMR_ARC_END_AT_STEM_INK`, default OFF). STAGED ADJUDICATE.
+"""ROADMAP 2.369 r2 (b) -- a slur that stops at a stem stops at that note (flag `OMR_ARC_END_AT_STEM_INK`, built OFF, now default ON). STAGED ADJUDICATE.
 
 Controls from REAL judged marks (CLAUDE rule 7): Sean's 48 unwitnessed runs of 2026-11-29 (the captured binder inputs of `data/arc_unwitnessed_2_369.json.gz`, the same
 file `test_arc_unwitnessed_2_369.py` reads: each tile's heads with ADJUDICATE's `usable`, the unread ink, the facing ends of the staff's other runs, the run's curve).

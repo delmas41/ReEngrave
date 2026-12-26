@@ -90,8 +90,8 @@ GATHER_S_PER_PAGE_WITH_DIRECTION_GATE = 93.0
 #: held-out pages with the width-scaled token cap, tight crops and the fast-rung
 #: gate (`benchmarks/omr-direction-text-2026-09/FINDINGS.md`): mean 17.5 s per
 #: page, 3.5-28 s, rounded up. It was 267 s before those; the reader now runs on
-#: scans (no script sets `OMR_DIRECTION_TEXT_SCAN_GATE`), so this is the
-#: EXPECTED figure and `direction_text_scan_gate` defaults to False.
+#: scans (the switch that skipped it is gone, ROADMAP 2.655 round 2), so this is
+#: the EXPECTED figure and `direction_text_scan_gate` defaults to False.
 DIRECTION_READER_S_PER_PAGE = 18.0
 GATHER_S_PER_PAGE_WITHOUT_DIRECTION_GATE = 93.0 + DIRECTION_READER_S_PER_PAGE
 
@@ -165,10 +165,10 @@ def estimate_job_budget_s(n_pages: int, *,
     EXPORT. A COMPUTATION from the constants above, never a measurement of
     the requested document — see the module docstring.
 
-    `direction_text_scan_gate` mirrors `OMR_DIRECTION_TEXT_SCAN_GATE`
-    (CLAUDE.md §5b, default on for a page already proved a scan): True (the
-    expected case) uses the WITH-gate GATHER constant; False is the
-    conservative bound if the gate never fires on any page.
+    `direction_text_scan_gate` prices GATHER WITHOUT the direction-word
+    reader (True) or with it (False, the default and what every run does: the
+    reader has run on scans since 2026-10-08 and the switch that skipped it
+    was removed 2026-12-25, ROADMAP 2.655 round 2; no caller passes True).
     """
     if n_pages < 0:
         raise ValueError(f"n_pages must be >= 0, got {n_pages}")

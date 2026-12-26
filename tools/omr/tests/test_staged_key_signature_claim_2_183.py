@@ -1,5 +1,5 @@
 """ROADMAP 2.183 (plan 2026-10-20 §7 step 3): the KEY SIGNATURE as an area claim in the register -- owner `key_signature`, flag
-`OMR_KEY_SIGNATURE_CLAIM` (default OFF; needs `OMR_CLAIMED_REGISTER`). It subsumes the five 2.100 `in_a_key_signature_slot` gates (notehead,
+`OMR_KEY_SIGNATURE_CLAIM` (default ON; needs `OMR_CLAIMED_REGISTER`). It subsumes the five 2.100 `in_a_key_signature_slot` gates (notehead,
 rest, flag, arpeggiato, arc) and owns the cancelling naturals at a key change (Sean 2026-10-20).
 
 Every CONTROL passes with the rule absent or present, so a rule that refuses everything cannot pass. The fixtures are the REAL numbers of

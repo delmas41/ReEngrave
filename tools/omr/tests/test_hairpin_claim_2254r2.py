@@ -1,4 +1,4 @@
-"""ROADMAP 2.254 round 2 -- the hairpin read CLAIMS its arms (STAGED GATHER, flag OMR_HAIRPIN_REACH, default OFF), and the word reader's mask
+"""ROADMAP 2.254 round 2 -- the hairpin read CLAIMS its arms (STAGED GATHER, flag OMR_HAIRPIN_REACH, default ON), and the word reader's mask
 leaves them out. Synthetic shapes whose answer is known by construction."""
 from __future__ import annotations
 

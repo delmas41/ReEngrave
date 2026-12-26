@@ -1,4 +1,4 @@
-"""ROADMAP 2.378 stage 4c -- a clef, a key signature and a time signature hold the ink of their OWN shape (`header_ink`, flag `OMR_HEADER_OWN_INK`, default OFF), STAGED GATHER.
+"""ROADMAP 2.378 stage 4c -- a clef, a key signature and a time signature hold the ink of their OWN shape (`header_ink`, flag `OMR_HEADER_OWN_INK`, default ON), STAGED GATHER.
 
 The rule as a musician says it (Sean 2026-12-01: build off the concept, every reader gets the info it needs in order): a header mark holds the page strokes that are
 mostly inside the place it looked, ONE claim per stroke, never ink beside it because it lies in its rectangle; a key and a time signature are read from what the barline

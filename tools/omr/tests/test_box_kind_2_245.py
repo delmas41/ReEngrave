@@ -1,5 +1,5 @@
 """ROADMAP 2.245 -- a detector box is tested against its own class's printed size before it stands as that kind (STAGED ADJUDICATE, flag
-`OMR_BOX_KIND_SIZE`, default OFF; `tools/omr/staged/box_kind.py`).
+`OMR_BOX_KIND_SIZE`, built OFF, now default ON; `tools/omr/staged/box_kind.py`).
 
 Real numbers, the 20261029-night record (benchmarks/wrong-kind-boxes-2026-10/FINDINGS.md): Sean's 2.240-s2 tile 12 is Brahms p5
 `glyph/5/0/4/4/15`, a `noteheadBlackOnLine` box at 0.287, 5.19 x 1.53 spaces, on a slur four other boxes (`slur`/`tie`) already name;

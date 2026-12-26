@@ -236,14 +236,13 @@ KNOWN_GAPS: Dict[str, str] = {
     # ROADMAP 2.444 (flag `OMR_CHORD_HEAD_RINGS`, ON): the ring row `gather_chord_head_rings` files carries the boxed head it was found beside and the ink it trimmed.
     "DETAIL Q.GLYPH_BOX.anchor_glyph": (
         "STATED GAP (ROADMAP 2.444, landed 2026-12-12; a record of which boxed head a chord-ring head was found on, for a tile to Sean and the lane report, no production stage reads it)."),
-    "DETAIL Q.GLYPH_BOX.ink_trimmed": (
-        "STATED GAP (ROADMAP 2.444, landed 2026-12-12; the ring's trimmed ink, kept beside `ink_fill` for a tile to Sean, no production stage reads it)."),
+    # ROADMAP 2.604: `Q.GLYPH_BOX.ink_trimmed` LEFT this list -- `gather.gather_stem_end_ledger_ink` reads it (the head's own ink place).
     "DETAIL Q.PAGE_BEAM.views_filed": (
         "ORPHANED BY ROADMAP 2.319 (the bar-crop beam reader retired): EXPORT's `_beam_boxes_by_cell` read this marker to choose the page beam "
         "views over the cell reader's strokes (`OMR_PAGE_BEAMS_RETIRE_A`); the one beam count groups beams from the stroke map and reads neither. "
         "Its producer `page_beams.gather_page_beam_views` (flag `OMR_PAGE_BEAMS`, default OFF) is a GATHER change to remove, left to the "
         "page-beam reader's own row (M4b-e) rather than taken out by a landing with no re-gather."),
-    # ROADMAP 2.378 stage 4c (flag `OMR_HEADER_OWN_INK`, default OFF): the companion rows `header_ink.after` files say, beside the strokes they name, what the mark also holds
+    # ROADMAP 2.378 stage 4c (flag `OMR_HEADER_OWN_INK`, default ON): the companion rows `header_ink.after` files say, beside the strokes they name, what the mark also holds
     # (`overlap`), the strokes it stood against by half or more that an earlier mark held (`twins`) and the near misses (`refused_near`: a refusal says how close it came).
     "DETAIL Q.CLAIMED_AREA.overlap": (
         "STATED GAP (ROADMAP 2.378 stage 4c, filed 2026-12-01; the reader is stage 4b's one-ink readout, not scheduled -- no production stage is meant to read it). WRITTEN FOR THE ONE-INK READOUT, NOT READ YET: the labelled ink (a staff line, a barline's rule) a header mark's own page strokes stand across or against "
@@ -403,12 +402,6 @@ KNOWN_GAPS: Dict[str, str] = {
         "system resolve into one family or six*, which is the question "
         "`BRACKET_COLUMN_MIN_EVIDENCE` exists to make answerable (without "
         "that floor a 25-staff Bruckner system manufactured ELEVEN groups)."),
-    "DETAIL Q.DIRECTION_WORD.gate": (
-        "why `OMR_DIRECTION_TEXT_SCAN_GATE` skipped this page. ⚠️ It is the "
-        "reason string for an OUT_OF_SCOPE abstention, so the ABSTENTION is "
-        "consumed and the explanation is not — a reader can tell the word "
-        "reader did not run and cannot tell whether it was skipped, absent or "
-        "refused without reading the note."),
     "DETAIL Q.DIRECTION_WORD.readers_run": (
         "which OCR rungs actually ran for this word, beside "
         "`winning_reader`. The ranked next step of the direction work is to "
@@ -655,7 +648,7 @@ KNOWN_GAPS: Dict[str, str] = {
     "DETAIL Q.PAGE_STROKE.width_px": (
         "producer-only (ROADMAP 2.260a M1/M2, flags `OMR_BARLINE_COLUMN_FACT` / `OMR_PAGE_STROKES`, default ON): a measurement filed beside the cell strokes; its first reader is M3/M4 of `docs/plan-2026-11-03-page-ledger.md`. Leaves the day a decision reads it."),
     "CLAIM mark deciders that never ask the ink gate (ink_owner.ask): adjudicate_arc_is_not_an_arc, adjudicate_flag_is_not_a_flag": (
-        "not on the ONE ink gate yet (ROADMAP 2.373 built it for heads, rests and accidentals, ON behind `OMR_INK_OWNER_ASKED`; 2.383 put dynamic, articulation, ledger, tuplet marker and arpeggiato on it behind `OMR_INK_GATE_MORE_DECIDERS`, default OFF): the arc and the flag still ask the page ledger only through the cell-piece link (`ink_consult`) -- they wait for lanes 2.369 r5 and 2.381/2.382, which are in those files. The line is the WHOLE list: a decider added or wired changes it and `--check` goes red until this entry is rewritten."),
+        "not on the ONE ink gate yet (ROADMAP 2.373 built it for heads, rests and accidentals, ON behind `OMR_INK_OWNER_ASKED`; 2.383 put dynamic, articulation, ledger, tuplet marker and arpeggiato on it behind `OMR_INK_GATE_MORE_DECIDERS`, default ON): the arc and the flag still ask the page ledger only through the cell-piece link (`ink_consult`) -- they wait for lanes 2.369 r5 and 2.381/2.382, which are in those files. The line is the WHOLE list: a decider added or wired changes it and `--check` goes red until this entry is rewritten."),
     "DETAIL Q.STROKE.thickness_spread_spaces": (
         "producer-only quantity (`OMR_STROKE_MAP`, default ON); its first consumer is step 3 of `docs/plan-2026-10-22-shared-ink-map.md` §5. Leaves the day a decision reads it."),
 }

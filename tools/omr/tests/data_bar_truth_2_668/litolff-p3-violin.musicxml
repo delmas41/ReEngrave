@@ -1,0 +1,1382 @@
+<?xml version='1.0' encoding='utf-8'?>
+<score-partwise version="3.1">
+  <part-list>
+    <score-part id="P1">
+      <part-name>x</part-name>
+    </score-part>
+  </part-list>
+  <part id="P1">
+    <measure number="1">
+      <attributes>
+        <divisions>4</divisions>
+        <key>
+          <fifths>-3</fifths>
+          <mode>major</mode>
+        </key>
+        <time>
+          <beats>2</beats>
+          <beat-type>4</beat-type>
+        </time>
+        <clef>
+          <sign>G</sign>
+          <line>2</line>
+        </clef>
+      </attributes>
+      <direction placement="below">
+        <direction-type>
+          <dynamics>
+            <ff />
+          </dynamics>
+        </direction-type>
+      </direction>
+      <note rg="glyph/0/0/8/0/9">
+        <rest />
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+      </note>
+      <note rg="glyph/0/0/8/0/5">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+      </note>
+      <note rg="glyph/0/0/8/0/12">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+      </note>
+      <note rg="glyph/0/0/8/0/6">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+      </note>
+    </measure>
+    <measure number="49">
+      <note rg="glyph/3/0/7/0/2">
+        <pitch>
+          <step>E</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <notations>
+          <slur number="1" type="start" />
+        </notations>
+      </note>
+      <note rg="glyph/3/0/7/0/6">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+      </note>
+    </measure>
+    <measure number="50">
+      <direction placement="below">
+        <direction-type>
+          <words>Crésc.</words>
+        </direction-type>
+      </direction>
+      <note rg="glyph/3/0/7/1/0">
+        <pitch>
+          <step>G</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <accidental>flat</accidental>
+      </note>
+      <note rg="glyph/3/0/7/1/4">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+      </note>
+    </measure>
+    <measure number="51">
+      <note rg="glyph/3/0/7/2/0">
+        <pitch>
+          <step>E</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+      </note>
+      <note rg="glyph/3/0/7/2/3">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <notations>
+          <slur number="1" type="stop" />
+        </notations>
+      </note>
+    </measure>
+    <measure number="52">
+      <note rg="glyph/3/0/7/3/0">
+        <pitch>
+          <step>G</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <accidental>flat</accidental>
+        <notations>
+          <slur number="1" type="start" />
+        </notations>
+      </note>
+      <note rg="glyph/3/0/7/3/3">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+      </note>
+    </measure>
+    <measure number="53">
+      <note rg="glyph/3/0/7/4/0">
+        <pitch>
+          <step>E</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+      </note>
+      <note rg="glyph/3/0/7/4/1">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <notations>
+          <slur number="1" type="stop" />
+        </notations>
+      </note>
+    </measure>
+    <measure number="54">
+      <note rg="glyph/3/0/7/5/1">
+        <pitch>
+          <step>G</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <accidental>flat</accidental>
+        <notations>
+          <slur number="1" type="start" />
+        </notations>
+      </note>
+      <note rg="glyph/3/0/7/5/3">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+      </note>
+    </measure>
+    <measure number="55">
+      <note rg="glyph/3/0/7/6/0">
+        <pitch>
+          <step>E</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+      </note>
+      <note rg="glyph/3/0/7/6/2">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <notations>
+          <slur number="1" type="stop" />
+        </notations>
+      </note>
+    </measure>
+    <measure number="56">
+      <note rg="glyph/3/0/7/7/2" color="#1F6FEB">
+        <pitch>
+          <step>G</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <accidental>flat</accidental>
+        <notations>
+          <slur number="1" type="start" />
+          <other-notation type="single">reengrave:guessed {"candidates":[{"support":1.0,"value":"flat"},{"support":1.0,"value":"natural"}],"chosen":{"value":"flat"},"margin":null,"quantity":"accidental","rule":"accidental_family","stage":"ADJUDICATE"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/3/0/7/7/3">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+      </note>
+    </measure>
+    <measure number="57">
+      <note rg="glyph/3/0/7/8/0">
+        <pitch>
+          <step>E</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+      </note>
+      <note rg="glyph/3/0/7/8/1">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+      </note>
+    </measure>
+    <measure number="58">
+      <note rg="glyph/3/0/7/9/0">
+        <pitch>
+          <step>G</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <accidental>flat</accidental>
+      </note>
+      <note rg="glyph/3/0/7/9/2">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+      </note>
+    </measure>
+    <measure number="59">
+      <note rg="glyph/3/0/7/10/1">
+        <pitch>
+          <step>G</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <accidental>flat</accidental>
+      </note>
+      <note rg="glyph/3/0/7/10/4">
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <accidental>natural</accidental>
+        <notations>
+          <slur number="1" type="stop" />
+        </notations>
+      </note>
+    </measure>
+    <measure number="60">
+      <direction placement="below">
+        <direction-type>
+          <dynamics>
+            <ff />
+          </dynamics>
+        </direction-type>
+      </direction>
+      <direction placement="above">
+        <direction-type>
+          <words color="#D00000">arc: tie or slur unread</words>
+        </direction-type>
+      </direction>
+      <note rg="glyph/3/0/7/11/6">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <tie type="start" />
+        <voice>1</voice>
+        <type>half</type>
+        <notations>
+          <tied type="start" />
+        </notations>
+      </note>
+      <note rg="glyph/3/0/7/11/3">
+        <chord />
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>8</duration>
+        <tie type="start" />
+        <voice>1</voice>
+        <type>half</type>
+        <notations>
+          <tied type="start" />
+        </notations>
+      </note>
+    </measure>
+    <measure number="61">
+      <note rg="glyph/3/0/7/12/7">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <tie type="stop" />
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+        <notations>
+          <tied type="stop" />
+        </notations>
+      </note>
+      <note rg="glyph/3/0/7/12/2">
+        <chord />
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <tie type="stop" />
+        <voice>1</voice>
+        <type>eighth</type>
+        <notations>
+          <tied type="stop" />
+        </notations>
+      </note>
+      <note rg="glyph/3/0/7/12/3">
+        <pitch>
+          <step>C</step>
+          <octave>6</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+      <note rg="glyph/3/0/7/12/4">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+      <note rg="glyph/3/0/7/12/1" color="#1F6FEB">
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <accidental>flat</accidental>
+        <beam number="1">end</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+          <other-notation type="single">reengrave:guessed {"candidates":[{"support":1.0,"value":"flat"}],"chosen":{"value":"flat"},"margin":null,"quantity":"accidental","rule":"accidental_family","stage":"ADJUDICATE"}</other-notation>
+        </notations>
+      </note>
+    </measure>
+    <measure number="62">
+      <note rg="glyph/3/0/7/13/1">
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+        <notations>
+          <slur number="1" type="start" />
+        </notations>
+      </note>
+      <note rg="glyph/3/0/7/13/0">
+        <pitch>
+          <step>G</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <slur number="1" type="stop" />
+        </notations>
+      </note>
+      <note rg="glyph/3/0/7/13/3">
+        <pitch>
+          <step>F</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+      <note rg="glyph/3/0/7/13/6">
+        <pitch>
+          <step>E</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+    </measure>
+    <measure number="63">
+      <note rg="glyph/3/0/7/14/6">
+        <pitch>
+          <step>E</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+        <notations>
+          <slur number="1" type="start" />
+        </notations>
+      </note>
+      <note rg="glyph/3/0/7/14/3">
+        <pitch>
+          <step>D</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <slur number="1" type="stop" />
+        </notations>
+      </note>
+      <note rg="glyph/3/0/7/14/1">
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+      <note rg="glyph/3/0/7/14/0">
+        <pitch>
+          <step>D</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+    </measure>
+    <measure number="64">
+      <direction placement="above">
+        <direction-type>
+          <words color="#1F6FEB">key</words>
+        </direction-type>
+      </direction>
+      <note rg="glyph/3/1/8/0/6">
+        <pitch>
+          <step>F</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+        <notations>
+          <slur number="1" type="start" />
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/0/9">
+        <pitch>
+          <step>E</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <slur number="1" type="stop" />
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/0/5">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/0/4">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+    </measure>
+    <measure number="65">
+      <direction placement="above">
+        <direction-type>
+          <words color="#1F6FEB">arc: ends not joined</words>
+        </direction-type>
+        <direction-type>
+          <other-direction>reengrave:guessed {"candidates":[{"support":null,"value":"tie"},{"support":null,"value":"slur"}],"chosen":{"value":null},"ends":[{"by":"joined","distance_spaces":0.0,"note":"glyph/3/1/8/1/1","side":"left"},{"by":"tip","distance_spaces":0.17,"next":"glyph/3/1/8/1/2","next_distance_spaces":0.7,"note":"glyph/3/1/8/1/4","side":"right","tip":[1218.5,6093.3],"tip_from":"tip_ends"}],"quantity":"arc_kind","rule":"arc_seen_not_joined","run":"obs:128251","stage":"EXPORT","word":"arc: ends not joined"}</other-direction>
+        </direction-type>
+      </direction>
+      <note rg="glyph/3/1/8/1/1">
+        <pitch>
+          <step>D</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+        <notations>
+          <slur number="1" type="start" line-type="dashed" color="#1F6FEB" id="rg-arc-seen-obs128251-start" />
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/1/4">
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <slur number="1" type="stop" line-type="dashed" color="#1F6FEB" id="rg-arc-seen-obs128251-stop" />
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/1/2">
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/1/6">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+    </measure>
+    <measure number="66">
+      <direction placement="above">
+        <direction-type>
+          <words color="#1F6FEB">arc: ends not joined</words>
+        </direction-type>
+        <direction-type>
+          <other-direction>reengrave:guessed {"candidates":[{"support":null,"value":"tie"},{"support":null,"value":"slur"}],"chosen":{"value":null},"ends":[{"by":"tip","distance_spaces":0.29,"next":"glyph/3/1/8/2/1","next_distance_spaces":1.08,"note":"glyph/3/1/8/2/5","side":"left","tip":[1393.4,6106.8],"tip_from":"tip_ends"},{"by":"tip","distance_spaces":0.54,"next":"glyph/3/1/8/2/3","next_distance_spaces":0.64,"note":"glyph/3/1/8/2/2","side":"right","tip":[1468.3,6120.2],"tip_from":"tip_ends"}],"quantity":"arc_kind","rule":"arc_seen_not_joined","run":"obs:128259","stage":"EXPORT","word":"arc: ends not joined"}</other-direction>
+        </direction-type>
+      </direction>
+      <note rg="glyph/3/1/8/2/5">
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+        <notations>
+          <slur number="1" type="start" line-type="dashed" color="#1F6FEB" id="rg-arc-seen-obs128259-start" />
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/2/2">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <slur number="1" type="stop" line-type="dashed" color="#1F6FEB" id="rg-arc-seen-obs128259-stop" />
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/2/3">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/2/1">
+        <pitch>
+          <step>E</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+    </measure>
+    <measure number="67">
+      <note rg="glyph/3/1/8/3/0">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>3</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+      </note>
+      <note rg="glyph/3/1/8/3/5">
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <accidental>natural</accidental>
+        <beam number="1">begin</beam>
+      </note>
+      <note rg="glyph/3/1/8/3/4">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+      </note>
+      <note rg="glyph/3/1/8/3/2">
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+      </note>
+    </measure>
+    <measure number="68">
+      <direction placement="below">
+        <direction-type>
+          <dynamics>
+            <ff />
+          </dynamics>
+        </direction-type>
+      </direction>
+      <note rg="glyph/3/1/8/4/0">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+      </note>
+      <note rg="glyph/3/1/8/4/2">
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <accidental>natural</accidental>
+        <beam number="1">continue</beam>
+      </note>
+      <note rg="glyph/3/1/8/4/1">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+      </note>
+      <note rg="glyph/3/1/8/4/4">
+        <pitch>
+          <step>A</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+      </note>
+    </measure>
+    <measure number="69">
+      <note rg="glyph/3/1/8/5/1">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+      </note>
+      <note rg="glyph/3/1/8/5/3">
+        <pitch>
+          <step>C</step>
+          <octave>6</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/5/5">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/5/4">
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <accidental>flat</accidental>
+        <beam number="1">end</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+    </measure>
+    <measure number="70">
+      <direction placement="above">
+        <direction-type>
+          <words color="#1F6FEB">slur end: its tip just past this note</words>
+        </direction-type>
+      </direction>
+      <note rg="glyph/3/1/8/6/0" color="#1F6FEB">
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+        <notations>
+          <slur color="#1F6FEB" id="rg-arc-guess-obs128300-start" number="1" type="start" />
+          <other-notation type="single">reengrave:guessed {"candidates":[{"support":1.0,"value":"glyph/3/1/8/6/2"},{"support":1.0,"value":"note:stem:2166"}],"chosen":{"value":"slur"},"ends":["right"],"quantity":"arc_kind","role":"start","rule":"arc_end_by_its_carried_curve","run":"obs:128300","stage":"ADJUDICATE","word":"slur end: its tip just past this note"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/6/2" color="#1F6FEB">
+        <pitch>
+          <step>G</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <slur color="#1F6FEB" id="rg-arc-guess-obs128300-stop" number="1" type="stop" />
+          <other-notation type="single">reengrave:guessed {"candidates":[{"support":1.0,"value":"glyph/3/1/8/6/2"},{"support":1.0,"value":"note:stem:2166"}],"chosen":{"value":"slur"},"ends":["right"],"quantity":"arc_kind","role":"stop","rule":"arc_end_by_its_carried_curve","run":"obs:128300","stage":"ADJUDICATE","word":"slur end: its tip just past this note"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/6/1">
+        <pitch>
+          <step>F</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/6/6">
+        <pitch>
+          <step>E</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+    </measure>
+    <measure number="71">
+      <direction placement="above">
+        <direction-type>
+          <words color="#1F6FEB">slur end: its tip just past this note</words>
+        </direction-type>
+      </direction>
+      <note rg="glyph/3/1/8/7/6" color="#1F6FEB">
+        <pitch>
+          <step>E</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+        <notations>
+          <slur color="#1F6FEB" id="rg-arc-guess-obs128306-start" number="1" type="start" />
+          <other-notation type="single">reengrave:guessed {"candidates":[{"support":1.0,"value":"glyph/3/1/8/7/2"},{"support":1.0,"value":"note:head:807"}],"chosen":{"value":"slur"},"ends":["right"],"quantity":"arc_kind","role":"start","rule":"arc_end_by_its_carried_curve","run":"obs:128306","stage":"ADJUDICATE","word":"slur end: its tip just past this note"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/7/2" color="#1F6FEB">
+        <pitch>
+          <step>D</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <slur color="#1F6FEB" id="rg-arc-guess-obs128306-stop" number="1" type="stop" />
+          <other-notation type="single">reengrave:guessed {"candidates":[{"support":1.0,"value":"glyph/3/1/8/7/2"},{"support":1.0,"value":"note:head:807"}],"chosen":{"value":"slur"},"ends":["right"],"quantity":"arc_kind","role":"stop","rule":"arc_end_by_its_carried_curve","run":"obs:128306","stage":"ADJUDICATE","word":"slur end: its tip just past this note"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/7/7">
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/7/1">
+        <pitch>
+          <step>D</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+    </measure>
+    <measure number="72">
+      <note rg="glyph/3/1/8/8/3">
+        <pitch>
+          <step>F</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+        <notations>
+          <slur number="1" type="start" />
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/8/6">
+        <pitch>
+          <step>E</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <slur number="1" type="stop" />
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/8/2">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/8/4">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+    </measure>
+    <measure number="73">
+      <direction placement="above">
+        <direction-type>
+          <words color="#1F6FEB">arc: ends not joined</words>
+        </direction-type>
+        <direction-type>
+          <other-direction>reengrave:guessed {"candidates":[{"support":null,"value":"tie"},{"support":null,"value":"slur"}],"chosen":{"value":null},"ends":[{"by":"tip","distance_spaces":0.85,"next":"glyph/3/1/8/8/4","next_distance_spaces":1.28,"note":"glyph/3/1/8/9/2","side":"left","tip":[3273.0,6069.3],"tip_from":"tip_ends"},{"by":"tip","distance_spaces":0.38,"next":"glyph/3/1/8/9/3","next_distance_spaces":0.88,"note":"glyph/3/1/8/9/4","side":"right","tip":[3369.0,6084.7],"tip_from":"tip_ends"}],"quantity":"arc_kind","rule":"arc_seen_not_joined","run":"obs:128322","stage":"EXPORT","word":"arc: ends not joined"}</other-direction>
+        </direction-type>
+      </direction>
+      <note rg="glyph/3/1/8/9/2">
+        <pitch>
+          <step>D</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+        <notations>
+          <slur number="1" type="start" line-type="dashed" color="#1F6FEB" id="rg-arc-seen-obs128322-start" />
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/9/4">
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <slur number="1" type="stop" line-type="dashed" color="#1F6FEB" id="rg-arc-seen-obs128322-stop" />
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/9/3">
+        <pitch>
+          <step>A</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/9/7">
+        <pitch>
+          <step>F</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+    </measure>
+    <measure number="74">
+      <direction placement="above">
+        <direction-type>
+          <words color="#1F6FEB">arc: ends not joined</words>
+        </direction-type>
+        <direction-type>
+          <other-direction>reengrave:guessed {"candidates":[{"support":null,"value":"tie"},{"support":null,"value":"slur"}],"chosen":{"value":null},"ends":[{"by":"tip","distance_spaces":0.94,"next":"glyph/3/1/8/10/2","next_distance_spaces":1.33,"note":"glyph/3/1/8/10/4","side":"left","tip":[3553.5,6100.0],"tip_from":"tip_ends"},{"by":"tip","distance_spaces":0.44,"next":"glyph/3/1/8/10/2","next_distance_spaces":0.67,"note":"glyph/3/1/8/10/3","side":"right","tip":[3628.5,6105.8],"tip_from":"tip_ends"}],"quantity":"arc_kind","rule":"arc_seen_not_joined","run":"obs:128325","stage":"EXPORT","word":"arc: ends not joined"}</other-direction>
+        </direction-type>
+      </direction>
+      <note rg="glyph/3/1/8/10/4">
+        <pitch>
+          <step>C</step>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+        <notations>
+          <slur number="1" type="start" line-type="dashed" color="#1F6FEB" id="rg-arc-seen-obs128325-start" />
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/10/2">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+      </note>
+      <note rg="glyph/3/1/8/10/3">
+        <pitch>
+          <step>G</step>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+        <notations>
+          <slur number="1" type="stop" line-type="dashed" color="#1F6FEB" id="rg-arc-seen-obs128325-stop" />
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/10/1">
+        <pitch>
+          <step>E</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+        <notations>
+          <articulations>
+            <staccato />
+          </articulations>
+        </notations>
+      </note>
+    </measure>
+    <measure number="75">
+      <direction placement="above">
+        <direction-type>
+          <bracket type="start" number="1" line-end="down" end-length="12" line-type="solid" color="#D00000" />
+        </direction-type>
+      </direction>
+      <direction placement="above">
+        <direction-type>
+          <words color="#D00000">does not add up: should hold 2, counted 2.5 (quarters)</words>
+        </direction-type>
+      </direction>
+      <note rg="glyph/3/1/8/11/2" color="#1F6FEB">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>3</octave>
+        </pitch>
+        <duration>4</duration>
+        <voice>1</voice>
+        <type>quarter</type>
+        <notations>
+          <other-notation type="single">reengrave:guessed {"candidates":[{"beam_levels":0,"beats":1.0,"dots":0,"support":0.0,"written":1.0},{"beam_levels":1,"beats":0.5,"dots":0,"support":0.0,"written":0.5}],"chosen":{"beam_levels":0,"beats":1.0,"dots":0,"written":1.0},"quantity":"duration","rule":"bar_disagrees_with_decided","stage":"EVALUATE"}</other-notation>
+        </notations>
+      </note>
+      <note rg="glyph/3/1/8/11/3">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">begin</beam>
+      </note>
+      <note rg="glyph/3/1/8/11/4">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">continue</beam>
+      </note>
+      <note rg="glyph/3/1/8/11/5">
+        <pitch>
+          <step>B</step>
+          <alter>-1</alter>
+          <octave>5</octave>
+        </pitch>
+        <duration>2</duration>
+        <voice>1</voice>
+        <type>eighth</type>
+        <beam number="1">end</beam>
+      </note>
+      <direction placement="above">
+        <direction-type>
+          <bracket type="stop" number="1" line-end="down" end-length="12" line-type="solid" color="#D00000" />
+        </direction-type>
+      </direction>
+    </measure>
+    <measure number="76">
+      <note rg="glyph/3/1/8/12/1">
+        <pitch>
+          <step>E</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <tie type="start" />
+        <voice>1</voice>
+        <type>half</type>
+        <notations>
+          <tied type="start" />
+        </notations>
+      </note>
+    </measure>
+    <measure number="77">
+      <note rg="glyph/3/1/8/13/1">
+        <pitch>
+          <step>E</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <tie type="stop" />
+        <tie type="start" />
+        <voice>1</voice>
+        <type>half</type>
+        <notations>
+          <tied type="stop" />
+          <tied type="start" />
+        </notations>
+      </note>
+    </measure>
+    <measure number="78">
+      <direction placement="above">
+        <direction-type>
+          <words color="#D00000">arc: tie or slur unread</words>
+        </direction-type>
+      </direction>
+      <note rg="glyph/3/1/8/14/5">
+        <pitch>
+          <step>E</step>
+          <alter>-1</alter>
+          <octave>4</octave>
+        </pitch>
+        <duration>8</duration>
+        <tie type="stop" />
+        <voice>1</voice>
+        <type>half</type>
+        <notations>
+          <tied type="stop" />
+        </notations>
+      </note>
+    </measure>
+  </part>
+</score-partwise>

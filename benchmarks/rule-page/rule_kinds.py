@@ -140,6 +140,9 @@ RULES = [
     R(HEADS, "glyph_owner", "tied,no_evidence", "D:honesty", "staves tie / no evidence", "two staves tie on every witness: abstain", RULE8, "kept"),
 
     R(HEADS, "notehead_position", "ledger_position", "ok", "far head placed by its ledgers", "the head's step is counted off its printed ledger rungs", S_LEDGER, "-"),
+    R(HEADS, "notehead_position", "off_staff_by_the_notes_own_ink", "ok", "first ledger line or first space, from the note's own ink",
+      "a note at the staff's edge is on the first ledger line when a short line runs through its head and shows past it, in the first space when no such line is there; never the box's middle, never a ledger line invented; silent = today's answer (ROADMAP 2.635 (A), OFF)",
+      "Sean 2026-10-01 (no ledger line: an on-staff note) + 2026-10-28 (ledger lines only) + 2026-12-16 (boxes identify)", "-"),
     R(HEADS, "notehead_position", "ledger_not_read", "A", "ledgers not read: abstain and count",
       "a far head whose rungs we could not count is OUR failure, not 'no ledgers'; the rung ink is read on the erased raster so part of the cause is B",
       "Sean 2026-09-29 (page-facts s3)", "convention kept; the cause is open (2.206 may shrink it)"),
@@ -230,6 +233,9 @@ RULES = [
     R(BEAMS, "duration", "dot_ink_no_box", "A", "an unread round mark just right of a note may be its dot",
       "a note read plain beside a small round mark in its own dot place, ink of its own that nothing has read, is held {plain, dotted}; a mark joined to other ink is part of the note, a mark over or under another notehead is a staccato (2.359)", "Sean 2026-11-26 (page-facts: a dot does not touch its note; the staccato tile)", "kept"),
     R(BEAMS, "duration", "whole_class_filled_or_stemmed,whole_class_on_a_stem,whole_class_filled_on_a_stem", "A", "a whole note has no stem and is hollow", "a whole-class head that is filled or stemmed contradicts its class", "Sean 2026-10-09 (2.78: a whole note never has a stem)", "kept"),
+    R(BEAMS, "duration", "beam_joined_to_its_stem", "A", "a beam on the stem keeps the notehead black",
+      "a head whose own fill reads hollow, on a stem whose ink a beam meets, the beam also meeting another stem whose head is black by its own ink, is black and takes the beam's value; never with a tremolo stroke across its stem, never when every head on the beam reads hollow (a two-note tremolo) (ROADMAP 2.634, OFF)",
+      "Sean 2026-09-30 (2.43: open noteheads are never beamed except tremolo) + 2026-12-23 (beam on stems keeps noteheads black unless tremolando)", "kept"),
     R(BEAMS, "duration", "open_head_flag_contradiction", "A", "a hollow head carries no flag", "an open head with a flag read on its stem is a contradiction: narrow", "page-facts s1", "kept"),
     R(BEAMS, "duration", "second_hollow_confirmed,second_hollow_unclear,second_only_hollow,second_hollow_refuted_by_ink,second_hollow_contradicted_by_marks,second_only_no_independent_evidence", "U", "second detector for hollow heads",
       "the second look for hollow heads (2.114) and how it is weighed against the first: two readings of one ink", "ROADMAP 2.114", "open: C-flavoured (a second reading of the same ink)"),
@@ -317,6 +323,8 @@ RULES = [
     R(HEADS, "tremolo_binding", "bound,none_bound", "A", "a tremolo slash belongs to the note its stem grows from", "a slash crosses one stem; it is bound by ink to the head that stem touches and written as `<tremolo type=\"single\">N</tremolo>` (N slashes); a slash whose ink touches a head binds nothing; a stem with unread ink in its slashes' reach writes nothing (the count is not told) (OMR_SLASH_TREMOLO_ON_ITS_NOTE, default OFF; ROADMAP 2.458)", "page-facts (Sean 2026-10-15, 2.49/2.71); CLAUDE s4 (Sean 2026-11-18, join by ink)", "-"),
     R(HEADS, "tremolo_binding", "no_slash", "D:honesty", "a page with no tremolo slash claim", "-", "-", "kept"),
     R(ARCS, "page_arc_binding", "no_witnessed_run", "D:honesty", "no run a detector box agrees with", "a run with no witnessing box is not written in step 2", "CLAUDE rule 8", "kept"),
+    R(ARCS, "held_chord_tie", "held_chord_ties_guessed", "A", "the other note of a held chord on one stem is tied too", "two notes on one stem, held into the next chord on the same two lines or spaces: if one is read plainly tied across, the other is tied too, written blue; never on two stems, never from a guessed tie, never across a rest or note between, never onto a tied or signed note, never a pitch changed (OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH, built OFF; ROADMAP 2.672)", "Sean 2026-12-25 (DECISIONS 21:59, 22:10; page-facts s1)", "built OFF"),
+    R(ARCS, "held_chord_tie", "no_held_chord_tie_to_add,no_plain_tie", "D:honesty", "no held chord on one stem with one tie read", "-", "-", "kept"),
     R(ARCS, "tie_pair", "enters_from_previous_system,runs_off_the_system", "A", "a tie may cross a system break", "the other end is on the next / previous system", "page-facts s1", "kept"),
     R(ARCS, "tie_pair", "not_a_tie,not_an_arc", "D:bookkeeping", "arc is a slur or not an arc", "the domain is every arc (`not_an_arc` includes staff-line boxes)", "-", "kept"),
     R(ARCS, "tie_pair", "no_page_frame,no_evidence", "D:honesty", "-", "-", RULE8, "kept"),
@@ -413,7 +421,9 @@ EVALUATE_RULES = {
     "move_glyph": (HEADS, "C", "the loser of a cross-staff contest is dropped and the pitch restated on the winner", "page-facts s3 (a resolved contest drops the loser)", "retires with 2.205 (no contest if each stroke has one owner)"),
     "respell_accidental": (ACCS, "A", "a pitch's letter is respelled by the key in force", "page-facts s2", "kept"),
     "apply_printed_accidental": (ACCS, "A", "a printed accidental alters its note and later same-step notes in the bar", "page-facts s3", "kept"),
+    "apply_sign_read_before_its_note": (ACCS, "A", "a sign read plain from the page's own ink before a note that had none alters that note and the later same-step notes in the bar", "Sean 2026-12-24 (2.653 r2, 'Yes build it')", "kept"),
     "name_part": (STRUCT, "D:lookup", "a staff takes its name from its part", "page-facts s4", "kept"),
+    "carry_part_transposition": (STRUCT, "A", "a part plays in the key its printed name says, until the page prints another; the octave of an unmarked horn in C or B by its range", "Sean 2026-12-25 (2.671; books round 2, Adler)", "built OFF"),
     "join_parts": (STRUCT, "D:lookup", "which staves are one part (declared stub)", "ROADMAP identity", "stub"),
     "reinstate_rest_between_staves": (RESTS, "C", "a rest refused as outside its staff but in a real cross-staff contest is reinstated", "2.33; 2.186", "retires with 2.205"),
     "pair_word_and_dynamic": (TEXT, "A", "a direction word and a dynamic in one cell form one marking", "Sean 2026-10-09 (dynamics)", "kept"),
@@ -449,6 +459,9 @@ PASSES = {
 # guards.  name -> (family, kind, meaning, evidence, fate)
 # ======================================================================================================
 MODULES = {
+    "arc_open_end.py": (ARCS, "A", "an arc end the page binder leaves open is read from the arc's own line: its tip touching or standing over one note's ink (head, stem, beam), else its curve carried on to the first note it meets, written blue (pure helpers for `page_arcs.gather_page_arcs` and `page_arc_bind.closest_binder`)", "ROADMAP 2.608 (flag OMR_ARC_OPEN_END_FROM_ITS_LINE, ON)", "kept"),
+    "arc_seen_not_joined.py": (ARCS, "A", "an arc line the page reader traced whose ink ends up in no arc of our file is drawn once as a blue dashed curve, its kind (tie or slur) left open, from the written note nearest one tip of its own ink to the written note nearest the other; never on one note, never where our file already joins those two notes, never on a word's or hairpin's ink (pure helpers for `export._draw_seen_not_joined`)", "ROADMAP 2.621 (flag OMR_ARC_SEEN_NOT_JOINED_DRAWN, ON)", "kept"),
+    "held_chord_ties.py": (ARCS, "A", "the other note of a held two-note chord on one stem is tied too (pure helpers for `adjudicate_held_chord_tie` and the exporter: the switch, one stem from two strokes, a plain tie)", "ROADMAP 2.672 (switch OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH, OFF)", "built OFF"),
     "tremolo_note.py": (HEADS, "A", "a tremolo slash bound by ink to the note its stem grows from and written as the repeat it means (pure helpers for `adjudicate_tremolo_binding` and the exporter)", "ROADMAP 2.458 (flag OMR_SLASH_TREMOLO_ON_ITS_NOTE, OFF)", "kept"),
     "adjudicators/ink_consult.py": (HEADS, "C", "the ONE consult (2.284 r5, flag OMR_PAGE_LEDGER_OWNS): every box family asks the page ledger's one owner per page stroke; the register's rule table, the ledger's finding and the owner's shape answer in one answer", "Sean 2026-11-09 (Fix 2), 2026-11-10", "open: tiles"),
     "adjudicators/claimed_by.py": (HEADS, "C", "the ONE consult of the claimed-area register: a head or rest box on ink a clef / leading column / key already owns is refused", "Sean 2026-10-20 claimed-area plan (2.181, default ON)", "retires with 2.205"),
@@ -480,6 +493,9 @@ MODULES = {
     "head_oval.py": (HEADS, "C", "does a notehead box hold a head-shaped oval? (boxes at a bar's left edge were tie ends or barlines)", "Sean 2026-10-17 (2.164)", "retires with 2.205"),
     "second_hollow.py": (HEADS, "U", "a SECOND detector at GATHER for hollow heads only", "ROADMAP 2.114", "open: a second reading of the same ink"),
     "arc_strip.py": (ARCS, "C", "the far half of an arc a barline cuts, boxed by the same detector on the whole staff row and kept only where its far side is one continuous arc stroke; ON by default since 2026-11-06", "Sean 2026-11-06 (2.273 \"Yes build\", \"Land it.\")", "landed ON 2026-11-06"),
+    "half_note_heads_along_stem.py": (HEADS, "A", "a half note's head is read along its stem at each line and space where the ink beside the stem looks like this page's own half-note heads; a second on opposite sides is two notes, on the same side one head seen twice; never beyond the staff, never a black head, never more heads than boxes (ROADMAP 2.614, OFF)", "Sean 2026-12-22 (two notes a second apart on one stem always stand on opposite sides of it) + page-facts 2026-10-26 (seconds)", "kept"),
+    "second_on_one_stem.py": (HEADS, "A", "the two heads of a second found along one stem's ink, the higher on the right, sound together: one chord at one onset, the tie follows each head, on a wind staff the lower head is the lower voice; never two heads on the same side, never the higher on the left, never heads from two stems, never beyond the staff, never a black head (ROADMAP 2.625, OFF)", "Sean 2026-10-26 (stem shares seconds which put note heads on both sides of the stem) + 2026-11-13 (higher on the right: Yes, always) + 2026-12-22 (a step apart: always opposite sides) + 2026-12-14 (winds: several notes are different voices)", "kept"),
+    "stem_end_ledger_ink.py": (HEADS, "A", "a head found at a stem's end beyond the staff is kept where the short lines it has passed are printed at its own place, counted from the ink at its x, never from ledger boxes; only adds, never moves a step (ROADMAP 2.604, OFF)", "Sean 2026-09-29 (page-facts: a head outside the staff touches a ledger line or has one through it) + 2026-11-17 (count the printed lines outward)", "kept"),
     "stem_end_heads.py": (STEMS, "A", "a stem with no head is a note we have not seen: look at its end", "Sean 2026-10-01 (2.179 \"if there are stems then there are notes\")", "kept"),
     "detector_views.py": (HEADS, "D:gather", "the detector looks at each symbol family at its own size", "Sean 2026-10-19 (2.172)", "kept"),
     "geometry.py": (HEADS, "A", "the standard notehead box: all regular heads are the same size", "Sean 2026-09-29 (2.39)", "kept"),
@@ -497,4 +513,5 @@ INFRA = {
     "inventory.py", "judged.py", "judged_claims.py", "lane_report.py", "bar_truth.py", "red_bar_reasons.py", "one_test.py", "legacy.py", "letter_look_report.py", "lilypond.py", "meaning.py",
     "pipeline.py", "positions.py", "producers.py", "reach.py", "readout.py", "record.py", "record_coverage.py", "record_io.py",
     "record_slim.py", "regather_report.py", "run_meter.py", "trace.py", "weight_routing.py", "wiring.py",
+    "layers.py", "layers_page.py", "mark_ends.py",      # ROADMAP 2.656: the account of every layer, its page, and the exporter's filing -- they file and count, they read no ink
 }

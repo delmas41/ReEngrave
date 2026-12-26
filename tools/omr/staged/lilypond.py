@@ -55,6 +55,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .. import export as _legacy
 from . import export as SX
+from . import no_writer_marks as _NW
 from .record import Q, meter_at
 
 #: The two things the legacy `_lily_event` family has no syntax for, named
@@ -132,6 +133,17 @@ def _hoist_fermata(events: List[Dict[str, Any]]) -> None:
 CARRIED_METER_REST_ENV = "OMR_LILY_CARRIED_METER_REST"
 
 
+#: ROADMAP 2.648, LANDED ON 2026-12-24, default ON (an explicit off-word turns it off). The PDF writes a key only as the record read it: a staff whose key nobody read has no signature and
+#: a red "key?" where it would stand (never C major), and a key change printed inside a line is written at its bar (a read one
+#: plain, a guessed one blue, an unread one marked red "key?" on every bar after it) -- as the MusicXML writes it.
+KEY_ONLY_AS_READ_ENV = "OMR_LILYPOND_KEY_ONLY_AS_READ"
+
+
+def key_only_as_read_enabled() -> bool:
+    """`OMR_LILYPOND_KEY_ONLY_AS_READ` (ROADMAP 2.648), LANDED ON 2026-12-24: default ON; an explicit off-word turns it off."""
+    return os.environ.get(KEY_ONLY_AS_READ_ENV, "").strip().lower() not in ("0", "false", "no", "off")
+
+
 def carried_meter_rest_enabled() -> bool:
     """Default ON (Sean 2026-10-14): an explicit off-word turns it off."""
     return os.environ.get(CARRIED_METER_REST_ENV, "").strip().lower() not in (
@@ -198,6 +210,11 @@ class _Bar:
     #: ROADMAP 2.481. True on a run's first bar when its header clef rests on no clef mark read (`SX.header_clef_guessed_at`):
     #: the `\\clef` written there is blue, and a blue "clef" stands over the bar on every line the guess governs.
     clef_guess: bool = False
+    #: ROADMAP 2.628 r2 (`OMR_FILLED_KEY_ONLY_KEY_BLUE`): True on a run's first bar when its header key was filled in by INFER, not read: the `\\key` is blue and a blue "key" stands over the bar.
+    key_guess: bool = False
+    #: ROADMAP 2.648 (`OMR_LILYPOND_KEY_ONLY_AS_READ`): the mark the key stands under at this bar: "unread" (red "key?"; `key` is None),
+    #: "guessed" (a key change the record guessed: written and marked blue) or None.
+    key_mark: Optional[str] = None
     #: ROADMAP 2.593 r7 (`OMR_CLEF_CHANGE_BAR_FROM_ITS_INK`): a clef change printed after this bar's marks -- written after them (an event
     #: carries it, `ev["clef_after"]`; a decided whole-bar rest, which is rebuilt from the meter, carries it here)
     clef_after: Optional[str] = None
@@ -610,6 +627,7 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
 
         run = maybe_run
         key = SX._key_dict(run.fifths)
+        key_as_read = key_only_as_read_enabled()
         condensed = bool(run.condensed_from)
         # ⚠️ ROADMAP 2.12k. Computed ONCE per run, the SAME call MusicXML's
         # `_part_xml` makes -- `None` on every staff but the system's own
@@ -790,6 +808,8 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
             if (red is None and cell is not None and cell.dropped_heads and not condensed
                     and SX.dropped_head_marks_mode() == "spot"):
                 _attach_dropped_head_spots(cell.dropped_heads, streams, events)
+            if red is None and cell is not None and not condensed and SX._snw.enabled():
+                _attach_seen_mark_words(SX._snw.seen_marks_of(cell), streams, events)       # ROADMAP 2.640 (LANDED ON 2026-12-24): the MusicXML twin's red words
 
             if (len(events) == 1 and events[0].get("kind") == "rest"
                     and (events[0].get("rest") or {}).get("measure_rest")):
@@ -862,6 +882,21 @@ def _collect_bars(rec: SX.Record, part: Sequence[SX.StaffRun],
         if SX.header_clef_guessed_at(run, 0) and len(bars) > _run_first_bar:
             # ROADMAP 2.481: the run's header clef rests on no clef mark read -- its first bar says so in blue (as MusicXML does)
             bars[_run_first_bar].clef_guess = True
+        if key_as_read and len(bars) - _run_first_bar == run.n_measures:
+            # ROADMAP 2.648: the key of each bar is the one the record holds there (`SX._key_at_bar`, the MusicXML's own function): the
+            # header key, then each change printed inside the line. A key nobody read is None, never C major.
+            for _j, _b in enumerate(bars[_run_first_bar:]):
+                _fifths, _kmark = SX._key_at_bar(run, _j)
+                _b.key = SX._key_dict(_fifths)
+                if _fifths is None:
+                    # the line's own first bar says it once (as a filled key does); after an unread CHANGE every bar says it (as MusicXML does)
+                    if _kmark == "unread" or _j == 0:
+                        _b.key_mark = "unread"
+                elif _kmark == "guessed" and _j in (run.key_mark_from_bar or {}):
+                    _b.key_mark = "guessed"
+        if SX.header_key_filled_at(run, 0) and len(bars) > _run_first_bar:
+            # ROADMAP 2.628 r2: the run's header key was filled in, not read -- its first bar says so in blue (as MusicXML does)
+            bars[_run_first_bar].key_guess = True
     SX.one_chord.bar_declines(False)
     return bars, lane0, lane1
 
@@ -917,6 +952,22 @@ def _attach_dropped_head_spots(dropped: Sequence[Dict[str, Any]], streams: Optio
     return placed
 
 
+def _attach_seen_mark_words(seen: Sequence[Dict[str, Any]], streams: Optional[Sequence[Sequence[Dict[str, Any]]]],
+                            events: Sequence[Dict[str, Any]]) -> int:
+    """ROADMAP 2.640: the LILYPOND TWIN of `_part_xml`'s red word for a mark seen and not written -- the same place (`SX._dropped_head_place`)
+    and the same word (`seen_not_written.word_of`), riding the written event that stands at that onset as `seen_mark_words`. Nothing else written."""
+    voices = list(streams) if streams is not None else [events]
+    placed = 0
+    for d in seen:
+        ordered, left = SX._dropped_head_place(d, voices)
+        for ev in ordered[left:] + ordered[:left][::-1]:
+            if ev.get("kind") not in SX._NOT_A_PRINTED_MARK:
+                ev.setdefault("seen_mark_words", []).append(d["word"])
+                placed += 1
+                break
+    return placed
+
+
 def _red_words_markup(words: Sequence[str]) -> str:
     return "".join('^\\markup { \\with-color #red "%s" }' % _ly_escape(w) for w in words)
 
@@ -929,10 +980,13 @@ def _unread_marks_suffix(ev: Dict[str, Any], counters: Optional[Dict[str, int]])
     from . import not_dropped as _ND      # ROADMAP 2.594 rule 2 (default ON since 2026-12-17): an arc left open, on a note with no arc -- the same words as the MusicXML
     arc += [w for w in _ND.open_arc_words(ev) if w not in arc]
     spot = list(ev.get("unread_spot_words") or ())
+    seen = list(ev.get("seen_mark_words") or ())       # ROADMAP 2.640 (LANDED ON 2026-12-24; =0: never set)
     if counters is not None:
         counters["arcs_marked_for_an_unread_note"] = counters.get("arcs_marked_for_an_unread_note", 0) + len(arc)
         counters["dropped_head_spots_marked"] = counters.get("dropped_head_spots_marked", 0) + len(spot)
-    return _red_words_markup(arc + spot)
+        if seen:
+            counters["seen_mark_words_written"] = counters.get("seen_mark_words_written", 0) + len(seen)
+    return _red_words_markup(arc + spot + seen)
 
 
 def _tweak_first(text: str, ch: str) -> str:
@@ -958,9 +1012,17 @@ def _lily_event_marked(ev: Dict[str, Any], wedges: Dict[int, str],
                        counters: Optional[Dict[str, int]] = None,
                        plain: bool = False) -> str:
     """`_lily_event_status`, then the red words that name an unread note (ROADMAP 2.345; `_unread_marks_suffix`)."""
+    for n_, h_ in enumerate(ev.get("noteheads") or ()):
+        if isinstance(h_, dict) and h_.get(SX.FOUND_BY_THE_PAGE):
+            # ROADMAP 2.603 r4: the MusicXML twin (`export._measure_events_xml`): every tie and slur on a found head's note is a guess, drawn blue
+            # below -- the same carrier, the same one function, so the two files never disagree on an arc's colour
+            h_["guess"] = SX._with_found_head_arcs(h_, ev if n_ == 0 else None, counters)
     text = _lily_event_status(ev, wedges, dyns, counters, plain)
     if ev.get("kind") in SX._NOT_A_PRINTED_MARK:
         return text
+    if _NW.enabled():
+        # ROADMAP 2.642 (`OMR_WRITE_THE_MARKS_THAT_HAD_NO_WRITER`, LANDED ON 2026-12-24): the slash read on this note's stem, as the MusicXML writes it
+        text = _NW.with_slash_tremolo(text, ev, counters)
     blue = ""
     if not plain:
         # ROADMAP 2.593 r8: a tie or slur whose kind follows a guessed note is DRAWN blue (a LilyPond tie or slur is one object, coloured at its
@@ -972,8 +1034,8 @@ def _lily_event_marked(ev: Dict[str, Any], wedges: Dict[int, str],
             text = _tweak_first(text, "(")
     if any(SX.arc_guess_starts(h.get("guess")) for h in (ev.get("noteheads") or ())):
         # ROADMAP 2.593 r7: the MusicXML's blue words at the first note of an arc whose kind follows a guessed note (the notes are blue as guesses)
-        from . import head_place_ink as _HPI
-        blue = '^\\markup { \\with-color #guessedColor "%s" }' % _ly_escape(_HPI.ARC_FOLLOWS_GUESS_WORD)
+        blue = "".join('^\\markup { \\with-color #guessedColor "%s" }' % _ly_escape(w)
+                       for w in SX.arc_guess_start_words(h.get("guess") for h in (ev.get("noteheads") or ())))          # (ROADMAP 2.608: each arc's own words)
     clef = (" \\clef %s" % _legacy._clef_to_lily(ev["clef_after"])) if ev.get("clef_after") else ""      # ROADMAP 2.593 r7: after this event's ink
     if SX.unread_slur_numbers(ev):
         # ROADMAP 2.595 r3 (`OMR_ARC_UNREAD_KIND_DRAWN`): an arc whose kind is unread starts here -- drawn dashed in the unread red (the MusicXML twin:
@@ -983,6 +1045,15 @@ def _lily_event_marked(ev: Dict[str, Any], wedges: Dict[int, str],
         text = "\\once \\slurDashed \\once \\override Slur.color = #(rgb-color %s) " % rgb + text
         if counters is not None:
             counters["arcs_kind_unread_drawn"] = counters.get("arcs_kind_unread_drawn", 0) + 1
+    elif SX.seen_slur_numbers(ev):
+        # ROADMAP 2.621 (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`): an arc line seen and not joined starts here -- drawn dashed in the GUESS blue (the MusicXML twin:
+        # `export._dashed_seen_slurs`), its words in blue; where an unread red arc starts at the same event the red one above holds the slur's colour
+        text = "\\once \\slurDashed \\once \\override Slur.color = #guessedColor " + text
+        if counters is not None:
+            counters["arcs_seen_not_joined_drawn"] = counters.get("arcs_seen_not_joined_drawn", 0) + 1
+    seen_words = [str(g.get("word") or "") for h in (ev.get("noteheads") or ()) for g in (h.get("seen_arc_words") or ())]
+    if seen_words and not plain:
+        blue += "".join('^\\markup { \\with-color #guessedColor "%s" }' % _ly_escape(w) for w in dict.fromkeys(seen_words))
     return text + _unread_marks_suffix(ev, counters) + blue + clef
 
 
@@ -1262,6 +1333,31 @@ def _meter_return_prefix(bar: _Bar, counters: Dict[str, int]) -> str:
     return f'\\mark \\markup {{ \\with-color #red "{_ly_escape(word)}" }} '
 
 
+def _part_transposition_lines(part: Sequence[SX.StaffRun], indent: str, counters: Dict[str, int]) -> List[str]:
+    """ROADMAP 2.671: the LilyPond twin of the part's `<transpose>` -- `\\transposition <pitch>` only (it changes what the notes SOUND,
+    never the printed notes; never `\\transpose`). Written once, at the staff's start, where the part's FIRST run carries it and no
+    later run carries another; a part whose transposition starts later or changes is counted (`ly_part_transpositions_not_written`), never
+    guessed. A part with a marked staff (name and key disagree ...) says so once in red."""
+    from . import part_transposition as PT
+    out: List[str] = []
+    blocks = {r.transposition for r in part if r.transposition is not None}
+    if blocks:
+        first = part[0].transposition
+        if first is not None and blocks == {first}:
+            d, c, o = first
+            out.append(f'{indent}  \\transposition {PT.lily_transposition({"diatonic": d, "chromatic": c, "octave_change": o})}')
+            counters["ly_part_transpositions_written"] += 1
+        else:
+            counters["ly_part_transpositions_not_written"] += 1
+    marks = list(dict.fromkeys(r.transposition_mark for r in part if r.transposition_mark))
+    for m in marks:
+        colour, words = SX.part_transposition_words(m)
+        ly = "red" if colour == SX.UNREAD_BAR_MARK_COLOR else SX.GUESS_COLOR_LILY
+        out.append(f'{indent}  <>^\\markup {{ \\with-color #{ly} "{words}" }}')
+        counters["ly_part_transpositions_marked" if ly == "red" else "ly_part_transpositions_noted"] += 1
+    return out
+
+
 def _staff_block(rec: SX.Record, part: Sequence[SX.StaffRun], name: str,
                  offsets: Optional[Dict[Tuple[int, int], int]],
                  spans: Optional[Sequence[Tuple[Tuple[int, int], int]]],
@@ -1289,9 +1385,12 @@ def _staff_block(rec: SX.Record, part: Sequence[SX.StaffRun], name: str,
     # part.
     if part and part[0].condensed_from:
         lines.append(f'{indent}  \\transposition c,')
+    elif part and SX.part_transposition_enabled():
+        lines.extend(_part_transposition_lines(part, indent, counters))      # ROADMAP 2.671 (unset: nothing)
 
     prev_clef: Any = object()
     prev_key: Any = object()
+    key_as_read = key_only_as_read_enabled()
     prev_meter: Any = object()
     for bar in bars:
         if bar.kind != "tacet":
@@ -1310,10 +1409,35 @@ def _staff_block(rec: SX.Record, part: Sequence[SX.StaffRun], name: str,
                 # ROADMAP 2.481: said on every line the guessed clef governs, written anew or carried
                 lines.append(f'{indent}  <>^\\markup {{ \\with-color #guessedColor "clef" }}')
                 counters["clef_guess_marks"] += 1
-            if bar.key != prev_key:
+            if key_as_read:
+                # ROADMAP 2.648: the key as the record holds it. LilyPond cannot say "no key" apart from C major, so a staff whose key
+                # nobody read states NO `\key` where none stood before; after a key it only drops that key's signs, with no cancelling
+                # naturals (nothing is claimed in their place); the red "key?" says nobody read it. NEVER C major for a key nobody read.
+                if bar.key != prev_key:
+                    if bar.key is not None:
+                        if bar.key_mark == "guessed" or bar.key_guess:      # a guessed change, or a header key INFER filled in (2.628 r2): blue
+                            lines.append(f'{indent}  \\once \\override Staff.KeySignature.color = #guessedColor')
+                        lines.append(f'{indent}  \\key {_legacy._lily_key_name(bar.key)} \\major')
+                    elif isinstance(prev_key, dict):
+                        lines.append(f'{indent}  \\once \\set Staff.printKeyCancellation = ##f')
+                        lines.append(f'{indent}  \\key c \\major')
+                    prev_key = bar.key
+                if bar.key_mark == "unread":
+                    lines.append(f'{indent}  <>^\\markup {{ \\with-color #red "key?" }}')
+                    counters["bars_marked_key_unread"] += 1
+                elif bar.key_mark == "guessed":
+                    lines.append(f'{indent}  <>^\\markup {{ \\with-color #guessedColor "key" }}')
+                    counters["keys_guessed_written"] += 1
+            elif bar.key != prev_key:
+                if bar.key_guess:
+                    lines.append(f'{indent}  \\once \\override Staff.KeySignature.color = #guessedColor')
                 lines.append(f'{indent}  \\key '
                             f'{_legacy._lily_key_name(bar.key or {})} \\major')
                 prev_key = bar.key
+            if bar.key_guess:
+                # ROADMAP 2.628 r2: said on every line the filled key governs, written anew or carried
+                lines.append(f'{indent}  <>^\\markup {{ \\with-color #guessedColor "key" }}')
+                counters["key_guess_marks"] += 1
         if bar.meter != prev_meter:
             if bar.meter is not None:
                 n = bar.meter.get("numerator", 4)
@@ -1368,6 +1492,7 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
     arcs_dropped = collections.Counter(arcs_dropped) + collections.Counter(
         SX._pair_arcs(rec, parts, counters))
     wedges_dropped = collections.Counter(SX._place_wedges(rec, parts, counters))
+    SX._file_seen_not_written(rec, parts, fermatas_dropped, artics_dropped, ornaments_dropped, wedges_dropped)     # ROADMAP 2.640 (=0: files nothing)
 
     offsets, numbering = SX._document_bar_offsets(parts, SX._number_line_held_runs(rec))     # held staves: 2.527 + 2.551 (empty when turned off)
     spans = None if offsets is None else SX._spans_from_numbering(numbering)
@@ -1407,7 +1532,9 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
     n_guessed = int(counters.get("guessed_notes", 0)
                     + counters.get("guessed_rests", 0)
                     + counters.get("guessed_dynamics", 0)
-                    + counters.get("clef_guess_marks", 0))     # ROADMAP 2.481: a guessed clef is a blue symbol too
+                    + counters.get("clef_guess_marks", 0)     # ROADMAP 2.481: a guessed clef is a blue symbol too
+                    + counters.get("key_guess_marks", 0)      # ROADMAP 2.628 r2: so is a filled key
+                    + counters.get("keys_guessed_written", 0))     # ROADMAP 2.648: and a guessed key change
     lines = [f'\\version "{version}"', ""]
     if n_guessed:
         lines += [f"guessedColor = #{SX.GUESS_COLOR_LILY}", ""]
@@ -1490,6 +1617,11 @@ def to_lilypond(result: Dict[str, Any], *, out: Optional[str] = None
         "dropped_head_spots_marked": int(counters.get("dropped_head_spots_marked", 0)),
         "version": version,
     }
+    if _NW.enabled():
+        # ROADMAP 2.642: the slashes written here and every one held back, by reason (absent with the switch off: the report is main's)
+        report["lilypond"]["slash_tremolos_written"] = int(counters.get("slash_tremolos_written_lilypond", 0))
+        report["lilypond"]["slash_tremolos_not_written"] = {
+            k.split(":", 1)[1]: int(v) for k, v in counters.items() if k.startswith("slash_tremolos_not_written_lilypond:")}
     # ⚠️⚠️ ROADMAP 3.5, THE LILYPOND TWIN OF `staged.export.to_musicxml`'s
     # OWN `report["unread_bar_marks"]`. `held_out_unread_mark` is not wired
     # here (roadmap 2.4c's hold-out is OFF everywhere,

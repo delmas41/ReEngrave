@@ -327,8 +327,10 @@ class TestTheDocumentationClaim(unittest.TestCase):
         from tools.omr.staged.record import Q
         writers = sorted(r.consequence.value for r in evaluate.RULES
                          if r.effect == Q.ACCIDENTAL)
+        # ROADMAP 2.653 r2 (landed 2026-12-25) adds a third writer: a sign read from the page's own ink
+        # before a note (`detail.printed` set the same way as the boxed sign's rule).
         self.assertEqual(writers,
-                         ["apply_printed_accidental", "respell_accidental"])
+                         ["apply_printed_accidental", "apply_sign_read_before_its_note", "respell_accidental"])
 
 
 if __name__ == "__main__":

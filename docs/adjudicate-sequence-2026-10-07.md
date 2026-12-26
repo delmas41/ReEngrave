@@ -270,3 +270,11 @@ with the static one's hole, the within-decision carry edge recorded. The
 order itself holds on the tree and no decision moved. The one code change
 is ROADMAP 2.62 (§4): `inventory --check` now order-checks a verdict read
 of a dual quantity.
+
+2026-12-25, ROADMAP 2.672 (built OFF, `OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`):
+`held_chord_tie` (page) sits right after `head_stem` and `stem_value`, so
+after `page_arc_binding`; its verdict inputs are page_arc_binding, tie_pair,
+head_stem, stem_direction, stroke_owner, notehead_is_not_a_notehead,
+rest_is_not_a_rest, glyph_owner, notehead_staff_position(_ink),
+half_note_head_place, accidental_owner, sign_before_note, mark_group. Off, the
+run skips it and files nothing. Its one reader is EXPORT `_arc_reading`.

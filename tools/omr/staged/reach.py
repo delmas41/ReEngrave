@@ -192,14 +192,12 @@ KNOWN_GAPS: Dict[str, str] = {
     Q.SYSTEMIC_COLUMN: (
         "ABSTAIN-ONLY, and `gather_coverage` section 1b already reports it as "
         "such -- a reader declared it and never observed one."),
-    Q.CLEF_REFUSAL_BRANCH: "DECLARED, UNGATHERED — reported by `gather_coverage` section 2.",
     Q.CLEF_LOCATED: (
         "RETIRED READER, KEPT DECLARED (ROADMAP 2.324): `gather_clef_locator` was its only producer and is gone, and its "
         "consumers went with it. The quantity stays because every record gathered before 2.324 carries `clef_located` rows, "
         "and `review.rerun.rebuild_gather` (lane_report, claim_readout, the review viewer) replays them through "
         "`Log.observe`, which raises on an unknown quantity. Before 2.324's clean-up a READ in `gather_clef_slot_claim` "
         "made this look LIVE; it never was after the landing."),
-    Q.LEFT_EDGE_INK: "DECLARED, UNGATHERED — reported by `gather_coverage` section 2.",
     Q.TEXT_LAYER: (
         "DECLARED, UNGATHERED — reported by `gather_coverage` section 2. ⚠️ Not "
         "to be confused with `READERS.TEXT_LAYER`, which is alive and is what "
@@ -362,6 +360,8 @@ STAGE_OF_FILE = {
     # ROADMAP 2.402: files `Q.PAGE_BEAM_INK` / `Q.BEAM_INK_AT_STEM` from its hook line in `gather.gather()`; its `join_count` / `reading_for` are pure
     # functions ADJUDICATE's `rhythm._one_beam_count` calls.
     "beam_ink.py": "GATHER",
+    # ROADMAP 2.616: files `Q.PAGE_SIZE` from its hook line in `gather.gather()` (right after the page head read) and once per document at its end.
+    "page_sizes.py": "GATHER",
     # ROADMAP 2.274 step 1: files `Q.PAGE_ARC` from its hook line in `gather.gather()`.
     "page_arcs.py": "GATHER",
     # ROADMAP 2.306: files `Q.PAGE_STEM`, the `owner: stem` `Q.CLAIMED_AREA` rows and the stem views from its hook line in `gather.gather()`; `Q.PAGE_STEM` is read by `adjudicate_head_stem` (ADJUDICATE).
@@ -370,22 +370,34 @@ STAGE_OF_FILE = {
     "page_heads.py": "GATHER",
     # ROADMAP 2.276: files the `owner: tremolo` `Q.CLAIMED_AREA` rows from its hook line in `gather.gather()`.
     "page_tremolo.py": "GATHER",
+    # ROADMAP 2.623 round 6 (switch OMR_SLASH_READ_IN_ORDER_BY_INK, LANDED ON 2026-12-23, default ON): the slash read in Sean's order and from ink; files the `owner: tremolo`
+    # `Q.CLAIMED_AREA` rows from `page_tremolo.gather_page_tremolo` with the switch on.
+    "slash_in_order.py": "GATHER",
     # ROADMAP 2.285: files the `owner: accidental_ink` `Q.CLAIMED_AREA` rows from its hook line in `gather.gather()`.
     "page_accidental_ink.py": "GATHER",
+    # ROADMAP 2.644 (switch OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK, landed ON 2026-12-25): files `Q.DYNAMIC_LETTERS_INK` from its hook line in `gather.gather()`;
+    # its `ink_spelling` / `reading_for_word` are pure functions ADJUDICATE's `adjudicate_dynamic` calls.
+    "dynamic_letters_ink.py": "GATHER",
+    # ROADMAP 2.665 (switch OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE, default ON, landed 2026-12-26): files `Q.DYNAMIC_PAGE_READ` from `gather.gather_page_claims` (the page-wide pass);
+    # its `bar_reading` is a pure function ADJUDICATE's `adjudicate_dynamic` calls.
+    "dynamic_page_read.py": "GATHER",
+    # ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, LANDED ON 2026-12-25): files `Q.SIGN_BEFORE_NOTE_INK` from its hook line in `gather.gather()`
+    # (after the page-wide pass); its `tie` is a pure function ADJUDICATE's `adjudicate_sign_before_note` calls.
+    "sign_before_note_ink.py": "GATHER",
     # ROADMAP 2.404 r2: files the BOXED accidentals' own-ink `owner: accidental_ink` claims from its line on the page-wide pass (`page_pass.CALLS`).
     "not_a_note_first.py": "GATHER",
     # ROADMAP 2.269 step 1: files `unit: page_ink` `Q.CLAIMED_AREA` rows from its hook line in `gather.gather()`.
     "page_claim_names.py": "GATHER",
-    # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default OFF): files `unit: page_ink` `Q.CLAIMED_AREA` rows from its hook lines in `gather.gather()`, and hands the header readers the raster minus the barline / earlier marks' ink.
+    # ROADMAP 2.378 stage 4c (flag OMR_HEADER_OWN_INK, default ON): files `unit: page_ink` `Q.CLAIMED_AREA` rows from its hook lines in `gather.gather()`, and hands the header readers the raster minus the barline / earlier marks' ink.
     "header_ink.py": "GATHER",
     # ROADMAP 2.378 stage 6c (flag OMR_BRACKET_OWN_INK, default ON since 2026-12-06): files the bracket's `Q.CLAIMED_AREA` rows (the branch lifted out of `gather_page_claims`) and a `unit: page_ink` companion naming the mark's own page strokes, from its one call line in `gather.gather()`.
     "bracket_ink.py": "GATHER",
-    # ROADMAP 2.378 stage 6a (flag OMR_GATHER_LEDGER, default OFF): the one driver of the page-wide claims; `gather.gather()` calls it under the flag (OFF = the same call lines) and the replay calls it; files no row, the ledger it fills is in memory.
+    # ROADMAP 2.378 stage 6a (flag OMR_GATHER_LEDGER, default ON): the one driver of the page-wide claims; `gather.gather()` calls it under the flag (OFF = the same call lines) and the replay calls it; files no row, the ledger it fills is in memory.
     "page_pass.py": "GATHER",
     # ROADMAP 2.378 stage 5 (flag OMR_WORD_OWN_INK, default ON since 2026-12-03): the PURE naming of a printed word's own letters as page strokes (`name_letters`); `gather.gather_page_claims` calls it and files the result on the word's claim row.
     "word_ink.py": "GATHER",
     "word_ink_5c.py": "GATHER",
-    "rest_flag.py": "ADJUDICATE",           # 2.567 (flag OMR_REST_NEVER_ON_A_FLAG, default OFF): the pure question "is this rest box's ink the flag hanging from the free end of a stem that carries a notehead?", called by `adjudicators/family_precision._rest_is_the_flag_of_a_stem`
+    "rest_flag.py": "ADJUDICATE",           # 2.567 (flag OMR_REST_NEVER_ON_A_FLAG, default ON): the pure question "is this rest box's ink the flag hanging from the free end of a stem that carries a notehead?", called by `adjudicators/family_precision._rest_is_the_flag_of_a_stem`
     "ink_attachment.py": "GATHER",          # 2.288 r4: pure shared questions of the stroke map (what the ink hangs from, which side of its line, two long verticals), called by GATHER readers
     # ROADMAP 2.240 step 2: files `Q.PAGE_MARK_OWNER` / `Q.PAGE_SPAN` from its one hook line in `gather.gather()`.
     "page_owner.py": "GATHER",
@@ -403,6 +415,9 @@ STAGE_OF_FILE = {
     # `unaccounted_modules()` reports it, the same guard that caught
     # `positions.py` on the day it landed.
     "lilypond.py": "EXPORT",
+    # ROADMAP 2.642 (switch LANDED ON 2026-12-24): the LilyPond writer's tremolo suffix, called from
+    # `lilypond.py` on an event `build()` already made; reads no `Q.*`.
+    "no_writer_marks.py": "EXPORT",
     "pipeline.py": "HARNESS", "record.py": "HARNESS",
     # ⚠️ ROADMAP 3.2 (first half). `weight_routing.py` runs BEFORE `gather()`
     # -- it classifies the PDF and picks a checkpoint, then hands its
@@ -455,6 +470,9 @@ NOT_A_STAGE = frozenset({
     "stem_end_heads.py",
     # ROADMAP 2.268 (trial). Pure helpers for `gather.gather_dyad_head_rescue`; files no row, names no quantity.
     "dyad_head_rescue.py",
+    # ROADMAP 2.603 (`OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, ON). Pure helpers for `gather.gather_page_own_hollow_heads` (the flag, the page's
+    # pictures, the likeness, the nevers): files no row, names no quantity; the rows are `gather_page_own_hollow_heads`'s own.
+    "page_own_hollow_heads.py",
     # ROADMAP 2.300. Pure geometry for the second's stem join (`stem_value._stem_of_a_second`) and the one-stem grouping
     # (`rhythm.adjudicate_event`, `voicing.group_chords_in_measure`): files no row, names no quantity, decides nothing.
     "one_chord.py",
@@ -487,10 +505,31 @@ NOT_A_STAGE = frozenset({
     "hairpin_bind.py",
     # ROADMAP 2.274 step 2: pure helpers for `adjudicators/page_arc.adjudicate_page_arc_binding` and the exporter's page-arc plan (the flag, the curve detail, the plan); files no row.
     "page_arc_bind.py",
+    # ROADMAP 2.608: pure helpers and the switch (`OMR_ARC_OPEN_END_FROM_ITS_LINE`, default ON (landed 2026-12-22)) for an arc end the page binder leaves open -- the tip and
+    # its ink for `page_arcs.gather_page_arcs`, the rule for `page_arc_bind.closest_binder`; files no row of its own.
+    "arc_open_end.py",
+    # ROADMAP 2.621: pure helpers and the switch (`OMR_ARC_SEEN_NOT_JOINED_DRAWN`, default ON) for the exporter's arc line seen and not joined -- drawn
+    # once as a blue dashed curve with its kind open (`export._draw_seen_not_joined`); files no row of its own.
+    "arc_seen_not_joined.py",
+    # ROADMAP 2.637: pure rules and the switch (`OMR_TIE_OR_SLUR_JUDGED_BY_INK`, LANDED ON 2026-12-24) for a tie or slur judged by its ink -- read by
+    # `ownership._ties_and_slurs_judged_by_ink` (the page arc pass's last step) and the exporter's guessed arc words; files no row of its own.
+    "tie_or_slur_by_ink.py",
+    # ROADMAP 2.651: the pure rule and the switch (`OMR_FAR_TIE_ACROSS_BARLINE_BY_LEDGER_COUNT`, LANDED ON 2026-12-24) for a tie across the barline between two
+    # notes beyond the staff, judged by each note's own ledger lines -- read by `ownership._page_binding`; files no row of its own.
+    "far_tie_by_ledger_count.py",
+    # ROADMAP 2.629: pure rules and the switch (`OMR_STACCATO_DOT_ON_ITS_OWN`, LANDED ON 2026-12-23, default ON) for a staccato dot standing on its own and the head nearest it,
+    # read by `rhythm._staccato_on_its_own` and `export._place_dot_role_marks`; files no row of its own.
+    "staccato_ink.py",
+    # ROADMAP 2.640: pure rules and the switch (`OMR_SEEN_AND_NOT_WRITTEN_GETS_A_RED_WORD`, LANDED ON 2026-12-24) for the exporter's red word at the spot of a mark seen
+    # and not written (`export._file_seen_not_written`, the LilyPond twin `lilypond._attach_seen_mark_words`); files no row of its own.
+    "seen_not_written.py",
     # ROADMAP 2.594: pure helpers and the switches (`OMR_NOT_DROPPED_*`, default ON since 2026-12-17) for the exporter's 'nothing we had in hand is dropped without a trace'; files no row.
     "not_dropped.py",
     # ROADMAP 2.458: pure helpers for `adjudicators/tremolo_binding.adjudicate_tremolo_binding` and the exporter's slash tremolos (the flag, the binder, the plan); files no row.
     "tremolo_note.py",
+    # ROADMAP 2.672: pure helpers and the switch (`OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, default ON, landed 2026-12-26) for `adjudicators/held_chord_ties.adjudicate_held_chord_tie`
+    # and the exporter's `_held_chord_tie_pairs`; files no row of its own.
+    "held_chord_ties.py",
     # ROADMAP 2.254. The OMR_HAIRPIN_REACH flag (read by `gather.gather_wedge_boxes` and `ownership._wedge_page_binding`): files no row.
     "hairpin_reach.py",
     # ROADMAP 2.188. The shared lane report: replays a saved record OFF vs ON and counts the exported file; runs no stage of
@@ -558,6 +597,16 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.331 step 3. The generated data-flow map (`docs/data-flow.md`): reads the SOURCE of every stage, calls the flag predicates under
     # the defaults, files no row and decides nothing (`DERIVED_CHECK = True`). `reach.live_producers` / `reason_words` use its derivation.
     "flow_map.py",
+    # ROADMAP 2.650 round 1. The provenance registry and table (`python3 -m tools.omr.staged.provenance`): READS a saved record and its written
+    # file and says, per written value, whether ink or a box answered; files no row, names no quantity to a stage, decides nothing (`DERIVED_CHECK = True`).
+    "provenance.py",
+    # ROADMAP 2.656. The account of every layer (`python3 -m tools.omr.staged.layers`): one row per mark through boxes, gather, adjudicate, evaluate,
+    # infer and export, built from the read's own record and the exporter's filing, written beside the file at the end of every read; and its
+    # page (`layers_page`). Both READ a finished read; they file no row, name no quantity to a stage, decide nothing (`DERIVED_CHECK = True`).
+    "layers.py", "layers_page.py",
+    # ROADMAP 2.656 r2. What the exporter files while it writes (every mark it handled, every bar, every decision of its own): the collector and
+    # its pure helpers, called by `export`; reads no row, files none in the record, and no byte of the written file depends on it.
+    "mark_ends.py",
     # ⚠️ ROADMAP 3.4. `review/server.py` is the STAGE REVIEW viewer: it
     # SHOWS a saved record to a human and writes his corrections to a
     # sidecar. It runs no stage and decides nothing — its export figures are
@@ -622,6 +671,10 @@ NOT_A_STAGE = frozenset({
     # written and false the moment the trees met, which is exactly the
     # 'merged tree is the one thing nobody runs' hazard.
     "brakes.py",
+    # ROADMAP 2.649. `stale_default_text.py` is a DERIVED CHECK (`DERIVED_CHECK = True`): it NAMES every `OMR_*` switch in order
+    # to compare each default (found by CALLING the switch's own function) with the words written beside it, and reads no
+    # quantity at run time.
+    "stale_default_text.py",
     # ⚠️ `trace.py` is the ninth derived check, and the only one that is
     # PER-SUBJECT rather than aggregate: given a saved record and a subject
     # key it replays what each stage DID to that symbol, and given a family
@@ -752,6 +805,18 @@ NOT_A_STAGE = frozenset({
     # steps out; no log, no quantity) and a pure ordering on its ADJUDICATE side -- `consequences._stacked_upper_verdict` is its stage,
     # riding OMR_HEAD_PLACE_FROM_INK (ON since 2026-12-19); r16: its facts are gathered by `gather.gather_head_place_second_look` (`Q.HEAD_PLACE_SECOND_LOOK`).
     "head_place_second.py",
+    # ROADMAP 2.604. `stem_end_ledger_ink.py` is PURE (page ink, a head's box, the staff model's five rows in; the printed rungs out: no log,
+    # no quantity) -- `gather.gather_stem_end_ledger_ink` is its GATHER stage (`Q.STEM_END_HEAD_LEDGER_INK`), and
+    # `notehead_precision._stem_end_ledger_ink_kept` its ADJUDICATE reader; both read its flag (OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK, ON since 2026-12-21).
+    "stem_end_ledger_ink.py",
+    # ROADMAP 2.614. `half_note_heads_along_stem.py` reads a page's ink, stroke map and rows and returns a row per half-note box (no log
+    # written by the reader itself) -- `gather.gather_half_note_heads_along_stem` is its GATHER stage (`Q.HALF_NOTE_HEADS_ALONG_STEM`) and
+    # `adjudicators.position.adjudicate_half_note_head_place` its ADJUDICATE reader; behind OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM (ON).
+    "half_note_heads_along_stem.py",
+    # ROADMAP 2.625. `second_on_one_stem.py` is PURE (a `Q.HALF_NOTE_HEADS_ALONG_STEM` row's detail in, the one-stem second or None out; no
+    # log, no quantity filed) -- read by `adjudicators.position.adjudicate_half_note_head_place`, `rhythm.adjudicate_event`,
+    # `ownership._page_binding` and EXPORT's grouping; behind OMR_SECOND_ON_ONE_STEM_SOUNDS_TOGETHER (LANDED ON 2026-12-23, default ON).
+    "second_on_one_stem.py",
     # ROADMAP 2.177. `meter_object.py` is PURE (a page raster, five line rows and a staff space in, an area out: no log, no cell, no
     # quantity named) -- `gather.gather_meter_object` is its stage; the refusals read its flag.
     "meter_object.py",
@@ -791,6 +856,19 @@ NOT_A_STAGE = frozenset({
     # flag): it files no row and names no quantity -- `gather.gather_accidental_family` sets it on the detection, `gather_accidental_positions` files it as
     # `detail.family` on the ACCIDENTAL_STAFF_POSITION row, `adjudicate_accidental_owner` and `export.one_ink_guess_of` consume it.
     "accidental_family.py",
+    # ROADMAP 2.638. `sign_by_its_ink.py` is PURE (a cell's ink, a box, a family reading and the five lines at x in; the sign's readings and the
+    # note level with it out; the flag): it files no row -- `gather.gather_sign_own_ink` files `Q.SIGN_OWN_INK`, `adjudicators/sign_by_its_ink`
+    # decides `Q.SIGN_BY_ITS_INK`, `export.sign_by_its_ink_guess_of` writes it, behind OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE (LANDED ON 2026-12-24).
+    "sign_by_its_ink.py",
+    # ROADMAP 2.653. `ink_shape_layer.py` is PURE (a page's ink, its staff-line ink, its boxes and a staff space in; each mark's own ink, its shape
+    # check and the sign before each note out): it reads no record, no file and no switch, files no row and names no quantity --
+    # `sign_before_note_ink.gather_signs_before_notes` calls it and files `Q.SIGN_BEFORE_NOTE_INK`, behind OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK (LANDED ON 2026-12-25).
+    "ink_shape_layer.py",
+    # ROADMAP 2.671. `part_transposition.py` is PURE (a margin label's text, a staff's instrument, clef, part mates and keys in; the pitch a
+    # name prints, a staff's transposition, the interval table and a written note's sounding pitch out): it reads no record and files no
+    # row -- `adjudicators/part_transposition` files `Q.TRANSPOSITION_NAMED`, `consequences.carry_part_transposition` files
+    # `Q.PART_TRANSPOSITION`, behind OMR_PART_TRANSPOSITION_FROM_ITS_NAME (default ON, landed 2026-12-26).
+    "part_transposition.py",
 })
 
 

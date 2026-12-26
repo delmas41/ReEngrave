@@ -367,7 +367,6 @@ class Q(_Vocab):
     #: independent reader A-DUR-6 once called it. Correct the estimate before
     #: budgeting for it.
     BARLINE_COLUMN = "barline_column"        # per-staff COUNT of cells cut
-    LEFT_EDGE_INK = "left_edge_ink"          # the narrow left-edge scan
 
     # ── detection (measurements) ────────────────────────────────────────────
     GLYPH_BOX = "glyph_box"                  # class + bbox, one row per detection
@@ -412,6 +411,40 @@ class Q(_Vocab):
     #: the page-wide pass after every head of the page has its ink place (`gather.gather_head_place_second_look`); read only by
     #: `consequences._stacked_upper_verdict` (which carried step is written first). Decides nothing.
     HEAD_PLACE_SECOND_LOOK = "head_place_second_look"
+    #: ROADMAP 2.610 r2 (flag `OMR_BOXED_HOLLOW_HEAD_LIKE_THE_PAGES_OWN`, ON; filed only with it ON, the default): where this page's own hollow-head
+    #: picture (2.603) fits on the head's ink at its box's step or a neighbour -- value: [[step, find x, find y, likeness, share of the
+    #: head's own ink inside the find, own ink px inside], ...]; detail `writes`: the step the head is written at where already known.
+    #: Filed by `gather.gather_head_place_second_look`; read only by `notehead_precision._one_head_by_the_pages_own_pictures` (one head
+    #: boxed twice is written once). Decides nothing.
+    HOLLOW_HEAD_PICTURE_FINDS = "hollow_head_picture_finds"
+    #: ROADMAP 2.638 (flag `OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE`, LANDED ON 2026-12-24; filed only with it ON): what an in-bar sign's OWN INK read
+    #: (sharp, flat or natural, or nothing), filed for every `accidental*` box, refused or not -- a reader that refuses files what it read and why.
+    #: value: [[kind, line-or-space its body stands at on the five lines at its own x], ...] (empty where the ink names no kind); detail: the
+    #: family reading of the whole mark, the pieces the ink parts into, `refused_by_its_class`, `absorbed`. Filed by `gather.gather_sign_own_ink`;
+    #: read only by `adjudicators.sign_by_its_ink`. Decides nothing.
+    SIGN_OWN_INK = "sign_own_ink"
+    #: ROADMAP 2.653 (switch `OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, LANDED ON 2026-12-25; filed unless switched off): the sign standing BEFORE A NOTE, read from
+    #: the page's raw ink against this page's own shapes -- the first kind of the ink layer. Subject: the NOTE (a head found by its ink); one
+    #: census row on the page (value "census"). value: [kind, tier] (tier `plain`, `joined to other ink`, or the lacking-shape guess), or []
+    #: where no kind is named; detail: the candidates, the sign's ink centre and extent, its ink count, the ink an earlier reader already holds
+    #: (`held_by_earlier`) and what is left to claim (`claims_px`), each kind's fit against the page's own bars, the signs another reader
+    #: already has on this ink (`signs_on_this_ink`), and every refusal's words. Filed by `sign_before_note_ink.gather_signs_before_notes` (GATHER, after the page-wide pass);
+    #: read only by `adjudicators.sign_before_note_ink`. Decides nothing.
+    SIGN_BEFORE_NOTE_INK = "sign_before_note_ink"
+    #: ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, ON since 2026-12-21; filed only with it ON): at a head the stem-end reader found
+    #: beyond its staff, the PRINTED ledger rungs between the staff's outer line and the head, counted outward from the ink at the head's own
+    #: x (`stem_end_ledger_ink.read`), the lines and the space measured locally. value: rungs printed (int); detail: rungs the ink distance
+    #: needs, side, each rung's cover / far ink / length, the weakest rung's length, why the count stopped. Filed by
+    #: `gather.gather_stem_end_ledger_ink`; read only by `notehead_precision.adjudicate_notehead_is_not_a_notehead` (the
+    #: `stem_end_ink_unladdered` refusal). Never a step; it only ADDS.
+    STEM_END_HEAD_LEDGER_INK = "stem_end_head_ledger_ink"
+    #: ROADMAP 2.614 (flag `OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM`, ON since 2026-12-22; filed only with it ON): on each head box of a HALF-NOTE unit
+    #: (head boxes of one cell joined by their ink), the half-note heads read along the unit's stems at each line and space against this
+    #: page's own half-note pictures (`half_note_heads_along_stem.read_page`). value: the step of the read head this box is (0 = the top
+    #: line, counted at the stem's own x), or None (left as it is); detail: the unit, every head read (step, side, x, y, margin over the
+    #: cut, contested neighbour), why the reader was silent, refusals with how close they came. Filed by
+    #: `gather.gather_half_note_heads_along_stem`; read only by `adjudicate_half_note_head_place`. Decides nothing.
+    HALF_NOTE_HEADS_ALONG_STEM = "half_note_heads_along_stem"
     #: ROADMAP 2.56. A head OUTSIDE its staff's first space, read from its own
     #: printed LEDGERS (`tools/omr/annotate/far_head_reader.py`: round 8 + the
     #: exclusion rules + the template-sized head box, Sean's accepted arm E3).
@@ -420,12 +453,36 @@ class Q(_Vocab):
     #: own reader, never over the geometry row (which stays on the record).
     #: A reading that could not be made is an ABSTENTION with a reason word.
     FAR_HEAD_LEDGER_POSITION = "far_head_ledger_position"
+    #: ROADMAP 2.635 (A) (flag `OMR_OFF_STAFF_BY_THE_NOTES_OWN_INK`, landed ON 2026-12-24; filed unless the switch is 0): at a head whose BOX puts it in the first
+    #: space or on the first ledger line (either side of the staff), whether its own ink says it is ON THE FIRST LEDGER LINE (a short line runs
+    #: through the head and shows past it) or IN THE FIRST SPACE (no such line). value: "ledger_1" / "first_space"; an ABSTENTION where the ink
+    #: cannot say (detail `why`). detail: the place in half-steps, the finder's place `q`, the line-against-head calls and how close each came.
+    #: Filed by `gather._file_off_staff_own_ink` inside `gather_far_head_ledger_positions` (a head read "ledger_1" is also asked of the
+    #: ledger reader); read only by `adjudicate_notehead_position`. Decides nothing.
+    OFF_STAFF_BY_OWN_INK = "off_staff_by_own_ink"
+    #: ROADMAP 2.644 (switch `OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK`, landed ON 2026-12-25): what ONE dynamic's own ink shows, per run of its letter
+    #: boxes on the cell -- value {"f": f strokes, "p": p strokes, "s": an s or not} (each None where the ink is silent); detail: the letter
+    #: boxes (`letters`, glyph keys), how close each call came, the nevers that fired, the page's own clear-letter heights and the line
+    #: thickness measured at the dynamic. Filed by `dynamic_letters_ink.gather_dynamic_letters_ink` (GATHER, after the word reader); read
+    #: only by `adjudicate_dynamic` with the switch ON. Decides nothing.
+    DYNAMIC_LETTERS_INK = "dynamic_letters_ink"
+    #: ROADMAP 2.665 (switch `OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE`, default ON, landed 2026-12-26): ONE printed dynamic read once, whole, from the page's own ink
+    #: (`dynamic_page_read.file_page`, called from `gather.gather_page_claims`, the page-wide pass): one row per read on its SYSTEM -- an
+    #: observation whose value is the spelling (kind `dynamic`, detail `owner` = the bar it is printed under) or "" (kind `word`: letters of
+    #: a word, no dynamic); an abstention (kind `silent`, `why`) where the ink cannot be read. detail `letters` = the glyph keys of every
+    #: letter box of its place (every crop). Read only by `adjudicate_dynamic` with the switch ON. Decides nothing.
+    DYNAMIC_PAGE_READ = "dynamic_page_read"
     #: ADJUDICATE's decision of a far head's staff position
     #: (`adjudicate_notehead_position`): the ledger reading where the ledger
     #: reader made one, and ABSTAINED where it could not -- the geometry
     #: position is not silently substituted for a head that needed a ledger
     #: read (CLAUDE.md §2 rule 8). Only far heads are in its domain.
     NOTEHEAD_POSITION = "notehead_position"
+    #: ROADMAP 2.614: a half-note head box's place, read from the ink along its stem (`adjudicate_half_note_head_place`, from
+    #: `Q.HALF_NOTE_HEADS_ALONG_STEM`): value the staff step (0 = the top line) of the head this box is; reason `half_note_head_read` (the
+    #: box writes that head) or `half_note_head_seen_again` (another box of the unit writes it; detail `keeper`). `restate_pitch` reads a
+    #: decided place ahead of the box's own row; EXPORT writes a head seen again once.
+    HALF_NOTE_HEAD_PLACE = "half_note_head_place"
     #: ROADMAP 2.58b (Sean, 2026-10-06: *"give each note or symbol some sort of
     #: identifier that allows us to make sure that it only shows up once"*).
     #: The id of the PHYSICAL MARK a detector box belongs to: boxes of one
@@ -605,7 +662,7 @@ class Q(_Vocab):
     #: written. A doc mention is not a consumer; the family `wiring.py` already
     #: documents three times, arriving a fourth.
     #:
-    #: ⚠️ PRODUCER ONLY, default ON (`OMR_VERTICAL_RUNS`). Nothing reads it,
+    #: ⚠️ PRODUCER ONLY, default OFF (`OMR_VERTICAL_RUNS`). Nothing reads it,
     #: deliberately -- the `Q.INK` discipline: a producer and its first consumer
     #: landing together makes the reach measurement circular. Its first
     #: intended consumer is named in `wiring.KNOWN_GAPS`.
@@ -882,7 +939,7 @@ class Q(_Vocab):
     #: ('not_one_head', 'no_head_ink', 'readers_split'), the measures filed on both. Decides nothing and NOTHING READS IT yet.
     HEAD_INK = "head_ink"
 
-    #: ROADMAP 2.177 / 2.178 step 1 (flag `OMR_METER_OBJECT`, default OFF; filed only while it is ON). A CLAIMED AREA filed on a STAFF
+    #: ROADMAP 2.177 / 2.178 step 1 (flag `OMR_METER_OBJECT`, LANDED ON 2026-10-20, default ON; filed only while it is ON). A CLAIMED AREA filed on a STAFF
     #: by an owner (today only `meter`, detail `owner`, `owner_row`, `unit="area"`, `standing`): one row per printed time signature per staff
     #: (detail `cell`: 0 for a system's opening meter, a bar's cell for a change): the AREA (page px box) drawn around the two numerals' own ink, the numerals' pieces, the two numbers read off the object's halves (detector digit
     #: boxes + the template reader, or abstained with candidates), the column it stands in on the system's other staves, and the
@@ -950,14 +1007,14 @@ class Q(_Vocab):
     #: nothing and NOTHING READS IT yet (`claims.covering`'s `ink` branch is its first reader, called by no stage).
     GLYPH_STROKES = "glyph_strokes"
 
-    #: ROADMAP 2.240 step 1 (flag `OMR_PAGE_MARKS`, default OFF; `page_marks.gather_page_marks`): ONE ROW PER DETECTOR BOX of every pass, on the
+    #: ROADMAP 2.240 step 1 (flag `OMR_PAGE_MARKS`, default ON; `page_marks.gather_page_marks`): ONE ROW PER DETECTOR BOX of every pass, on the
     #: box's glyph subject: `value` = the PAGE-MARK ordinal (per page). Boxes of one family from two padded cells whose page boxes stand on the
     #: same page ink (shared ink >= `detail.share_min` of the smaller box's, one-to-one per pair of cells, never two boxes of one cell in a mark)
     #: share the ordinal: one mark seen by two views. `detail`: family, members, cells, ink_px, why, pairs (every same-family box of another cell
     #: overlapping it: [key, share, iou, merged, reason]). Decides nothing and NOTHING READS IT yet (step 2, one owner per page mark, is its reader).
     PAGE_MARK = "page_mark"
 
-    #: ROADMAP 2.240 step 2 (flag `OMR_PAGE_OWNER`, default OFF; `page_owner.gather_page_owners`): ONE ROW PER PAGE MARK, on its first
+    #: ROADMAP 2.240 step 2 (flag `OMR_PAGE_OWNER`, default ON; `page_owner.gather_page_owners`): ONE ROW PER PAGE MARK, on its first
     #: member's glyph subject: `value` = the owner staff key, `detail.status` decided | guessed (both staves in `candidates`), `reason`
     #: (inside_staff, ledger, ledger_and_stem, ledger_over_stem, stem, ledger_views_disagree), `witnesses`. An abstention names why no
     #: witness spoke. Never nearness. NOTHING READS IT yet (step 3 retires the cell-copy rules where it agrees with them, on tiles).
@@ -991,10 +1048,15 @@ class Q(_Vocab):
     #: (`beam_strokes.tip_reading`); `detail`: `stem` (page stroke ordinal), `stem_rows`, `end` ("top" / "bottom"), `beams`, `fused`, `joined`, `joined_gap`,
     #: `hooks`, `stubs`, `doubt`, `stem_beamed`, `tip_clean`. Decides nothing and NOTHING READS IT.
     PAGE_BEAM_TIP = "page_beam_tip"
-    #: ROADMAP 2.402 (flag `OMR_BEAMS_READ_ON_THE_PAGE`, built OFF; `beam_ink.gather_beam_ink`): the BEAMS READ ONCE ON THE PAGE FROM THEIR INK. `value`
+    #: ROADMAP 2.402 (flag `OMR_BEAMS_READ_ON_THE_PAGE`, LANDED ON 2026-12-10, default ON; `beam_ink.gather_beam_ink`): the BEAMS READ ONCE ON THE PAGE FROM THEIR INK. `value`
     #: "band": one row per band of beam ink a stem end counts (detail `label`, `bbox_page_px`, `ink_px`, `levels_apart`, `stem_ends`); "census": one per page
     #: (the page's measured beam thickness `t` and pitch `p`, counts by reading state, the claimed strokes set aside). Read by nothing (the per-stem readings are).
     PAGE_BEAM_INK = "page_beam_ink"
+    #: ROADMAP 2.616 (flag `OMR_PAGE_FILES_ITS_OWN_SIZES`, default ON since 2026-12-22; `page_sizes.gather_page_sizes` / `file_document`): THIS PAGE'S OWN SIZES, read once
+    #: from its clean lone heads' own ink. On the PAGE, `value` = the kind ("black" / "half" / "whole"): detail `width_sp` / `height_sp` (median, mad, p10, p95,
+    #: p90, n), `n`, `floor`, `values`, `left_out`; an ABSTENTION (`below_threshold`) where fewer than `floor` clean marks stand, with the same detail; and
+    #: `value` "staff_line": the staff finder's own line thickness (px and spaces). On the DOCUMENT: the pages' marks of each kind pooled. Read by nothing.
+    PAGE_SIZE = "page_size"
     #: ROADMAP 2.402: ONE ROW PER vertical `Q.STROKE` row long enough to be a stem, on that stroke's own glyph subject: `value` = {"top": reading,
     #: "bottom": reading}, a reading = the beams that END carries read off the page's band ink (`beam_ink.read_end`: `state` read | narrowed, `certain`,
     #: `possible`, `why`, `tip_y`, the two sides' stacks `L` / `R`). Read by `adjudicate_duration` (`rhythm._one_beam_count`) with the flag on.
@@ -1005,14 +1067,14 @@ class Q(_Vocab):
     #: `candidates`, `held`, `margin`. An abstention (`no_stroke`, `two_candidates`, `two_voices`) carries the candidates and margin. Read by `adjudicate_head_stem`.
     PAGE_STEM = "page_stem"
 
-    #: ROADMAP 2.274 step 1 (flag `OMR_PAGE_ARCS`, default OFF; `page_arcs.gather_page_arcs`): ONE ROW PER ARC RUN read from the PAGE ink, whole across barlines /
+    #: ROADMAP 2.274 step 1 (flag `OMR_PAGE_ARCS`, LANDED ON 2026-11-16, default ON; `page_arcs.gather_page_arcs`): ONE ROW PER ARC RUN read from the PAGE ink, whole across barlines /
     #: stems / heads, the detector's arc boxes only its witnesses. `value` = `run` (ink alone) | `seeded` (a detector arc box no run answered, a bounded local
     #: read of its ink found one) | `box_without_run` (a detector arc box, nothing found) | `census` (one per page). `detail`: `points`, `ends` ([x, y, tangent_deg] x2),
     #: `width_spaces`, `sagitta_spaces`, `thickness_spaces`, `page_strokes` ([[Q.PAGE_STROKE ordinal, share]]), `witnesses` (glyph keys), `staff`. Decides nothing,
-    #: claims nothing and NOTHING READS IT (binding and writing are step 2).
+    #: claims nothing; step 1 filed it and nothing read it, step 2 (`OMR_PAGE_ARC_WRITE`, default ON) binds and writes it.
     PAGE_ARC = "page_arc"
 
-    #: ROADMAP 2.274 step 2 (flag `OMR_PAGE_ARC_WRITE`, default OFF; `adjudicators/ownership.adjudicate_page_arc_binding`): ONE VERDICT PER PAGE that holds `Q.PAGE_ARC` runs,
+    #: ROADMAP 2.274 step 2 (flag `OMR_PAGE_ARC_WRITE`, LANDED ON 2026-11-16, default ON; `adjudicators/ownership.adjudicate_page_arc_binding`): ONE VERDICT PER PAGE that holds `Q.PAGE_ARC` runs,
     #: AFTER the heads are read: each WITNESSED run's two ends bound to notes (the closest note, page-facts 2026-11-05) and the kind Sean's tie rule makes of the two. `value` =
     #: `{"runs": n, "written": n, "abstained": n}`; `detail["runs"]` = one entry per run: `ordinal`, `row`, `status` (`written` | `abstained` | `not_witnessed`), `kind`, `start`,
     #: `stop` (glyph keys), `why`, `witnesses` (the detector arc boxes this run REPLACES), `left` / `right` (the end bindings), `edge` (`left` | `right` | None). EXPORT writes one
@@ -1025,6 +1087,28 @@ class Q(_Vocab):
     #: `heads_refused`), `slashes` (claim row ids), `strokes` (how many slashes), `heads` (every usable glyph key on the stem), `head` (the one key the tremolo
     #: is written on), `stem` (the stem's page stroke ordinals). EXPORT writes `<tremolo type="single">strokes</tremolo>` on `head`. Decides no note, value or pitch.
     TREMOLO_BINDING = "tremolo_binding"
+    #: ROADMAP 2.672 (switch `OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, default ON, landed 2026-12-26; nothing filed with the switch at 0; `adjudicators/held_chord_ties.
+    #: adjudicate_held_chord_tie`, the rule in `held_chord_ties`): ONE VERDICT PER PAGE that holds a `Q.PAGE_ARC_BINDING` verdict, AFTER the arc
+    #: binding and `Q.HEAD_STEM`: Sean's 2026-12-25 held-chord tie (two notes on one stem, held into the next chord on the same two lines or
+    #: spaces, one of them read plainly tied across: the other is tied too, GUESSED). `value` = `{"chords": n, "guessed": n}`; `detail["ties"]`
+    #: one entry per written plain tie on a held two-note chord: `status` (`guessed` | the refusal word), `witness` (the plain tie: `run`,
+    #: `start`, `stop`), `start` / `stop` (the guessed tie's two notes), `stem` (each chord's stem join: `how` ink | box, the stroke ordinals or
+    #: stem rows, the box verdicts beside), `places` (the four heads' lines or spaces and how each was read). Never rewrites the binding's verdict;
+    #: EXPORT writes each `guessed` entry as a blue tie (`export._held_chord_tie_pairs`).
+    HELD_CHORD_TIE = "held_chord_tie"
+    #: ROADMAP 2.638 (flag `OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE`, LANDED ON 2026-12-24): a sign seen and not tied to a note, whose own ink reads a
+    #: sharp, flat or natural, goes with the note of its bar level with it, just after it -- NARROWED (the note with the sign, the note without):
+    #: never DECIDED, so EVALUATE carries nothing from it and EXPORT writes that note GUESSED (blue) where the sign's kind differs from the written
+    #: pitch (`export.sign_by_its_ink_guess_of`). Filed by `adjudicators.sign_by_its_ink.adjudicate_sign_by_its_ink`.
+    SIGN_BY_ITS_INK = "sign_by_its_ink"
+    #: ROADMAP 2.653 (switch `OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK`, LANDED ON 2026-12-25; nothing filed switched off): the sign before a note, read from the page's
+    #: own ink (`Q.SIGN_BEFORE_NOTE_INK`), tied to that note -- ADD-ONLY (silent where another reader already gave the note a sign). Subject:
+    #: the note. DECIDED (value: the kind; `detail.alteration`) where the whole shape stands plain: EVALUATE writes the note's alteration and
+    #: carries it through the bar (`consequences.apply_sign_read_before_its_note`). NARROWED (the note without a sign, the note with each kind
+    #: carried) where the shape is joined to other ink, two shapes both fit, the page lacks one sign's shape, another reader names another kind
+    #: or tied this ink to another note: EXPORT writes that note GUESSED (blue) with its candidates (`export.sign_before_note_guess_of`) and
+    #: does not move its pitch. Filed by `adjudicators.sign_before_note_ink.adjudicate_sign_before_note`.
+    SIGN_BEFORE_NOTE = "sign_before_note"
 
     #: ⚠️ RETIRED READER, KEPT DECLARED (ROADMAP 2.332: no code files or reads it; a record gathered with the old flag on still reloads).
     #: ROADMAP 2.260e M6a (flag `OMR_PAGE_HEADS`, default OFF; `page_heads.file_page_heads`): ONE ROW PER HEAD of the PAGE, notehead boxes of every cell folded to one
@@ -1250,7 +1334,7 @@ class Q(_Vocab):
     # Giving a `ff` a step coordinate would report it at step 14, a number
     # that composes across documents and means nothing.
     #
-    # Produced by `positions.py` behind `OMR_FAMILY_POSITIONS`, default ON.
+    # Produced by `positions.py` behind `OMR_FAMILY_POSITIONS`, default OFF.
     # ⚠️ READ BY NOTHING, DELIBERATELY -- see `reach.KNOWN_GAPS`. A producer
     # and its first consumer landing together makes the reach measurement
     # circular, which is the discipline `gather_ink` shipped under one day
@@ -1395,7 +1479,6 @@ class Q(_Vocab):
     # ── header readings (measurements) ──────────────────────────────────────
     CLEF_GLYPH = "clef_glyph"                # detector's clef, with frame
     CLEF_LOCATED = "clef_located"            # CV locator: shape, line, symmetry
-    CLEF_REFUSAL_BRANCH = "clef_refusal_branch"   # which veto the locator hit
     #: ⚠️ WHERE A CLEF GLYPH STANDS ON THIS STAFF, in half-spaces measured DOWN
     #: from the top line -- the same measurement a notehead gets, from the same
     #: grid, and for the same reason.
@@ -2237,6 +2320,13 @@ class Q(_Vocab):
     INSTRUMENT = "instrument"
     SLOT_INDEX = "slot_index"
     PART_PARTITION = "part_partition"
+    #: ROADMAP 2.671 (switch `OMR_PART_TRANSPOSITION_FROM_ITS_NAME`, default ON, landed 2026-12-26; nothing filed with the switch at 0): the pitch THIS staff's own printed
+    #: name states ("in B", "(Es)", "in F") -- READ TEXT, the staff's last `Q.MARGIN_LABEL` row. Subject: the staff. DECIDED (value:
+    #: `{"pitch", "letter", "alter", "register", "instrument", "spelled", "label"}`; `instrument` None for a crook printed alone) or
+    #: ABSTAINED with the exit word (`prints_no_pitch`, `no_label_read`, `a_timpani_tuning_is_not_a_transposition`, `pitch_word_not_read`,
+    #: `name_read_two_ways`, `pitch_printed_for_a_concert_instrument`). Decides no interval. Filed by
+    #: `adjudicators.part_transposition.adjudicate_transposition_named`; read by `consequences.carry_part_transposition`.
+    TRANSPOSITION_NAMED = "transposition_named"
     STAFF_ORDINAL = "staff_ordinal"
     SYSTEM_STAFF_COUNT = "system_staff_count"
 
@@ -2244,6 +2334,14 @@ class Q(_Vocab):
     PITCH = "pitch"                          # position + clef + key
     ACCIDENTAL = "accidental"                # respelled when the key settles
     PART_NAME = "part_name"
+    #: ROADMAP 2.671 (switch `OMR_PART_TRANSPOSITION_FROM_ITS_NAME`, default ON, landed 2026-12-26; nothing filed with the switch at 0): the staff's TRANSPOSITION -- its own
+    #: printed pitch, or the pitch last printed for its PART (its decided slot) on an earlier or the same system, with the interval from
+    #: `part_transposition.INTERVALS` and Sean's key-signature check for a woodwind. Subject: the staff. DECIDED (value: `{"instrument",
+    #: "pitch", "register", "diatonic", "chromatic", "octave_change", "source"}`; a concert-pitch instrument decides all zeros) or
+    #: ABSTAINED with the reason (the row is held, the part has printed no pitch yet, name and key disagree, the octave left open by a horn "in C"/"in B" with no word and not closed by the range test ...) and the stored
+    #: pitch in `detail`. Filed by `consequences.carry_part_transposition` (EVALUATE); written by EXPORT as `<transpose>` /
+    #: `\\transposition`; `part_transposition.sounding_pitch` turns a written note into its sounding pitch with it.
+    PART_TRANSPOSITION = "part_transposition"
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -2375,7 +2473,6 @@ CLAIMS: "dict[str, str]" = {
     #: edge, filed MEASUREMENT because its value is *how much ink stands
     #: there*. `OMR_LEFT_EDGE_SPLIT` then reads it as evidence of a system
     #: break, which is the INTERPRETATION built ON it and not this row.
-    "LEFT_EDGE_INK": CLAIM.MEASUREMENT,
     "STAFF_ORDINAL": CLAIM.MEASUREMENT,
     "SYSTEM_STAFF_COUNT": CLAIM.MEASUREMENT,
 
@@ -2458,11 +2555,17 @@ CLAIMS: "dict[str, str]" = {
     "PAGE_BEAM_TIP": CLAIM.MEASUREMENT,
     #: ROADMAP 2.402: bands of beam ink and the beams each stem end carries, read off the page's ink -- measurements, naming no note.
     "PAGE_BEAM_INK": CLAIM.MEASUREMENT,
+    #: ROADMAP 2.616: the page's own sizes by kind -- a measurement of the heads' ink, naming no note.
+    "PAGE_SIZE": CLAIM.MEASUREMENT,
     "BEAM_INK_AT_STEM": CLAIM.MEASUREMENT,
     "PAGE_ARC": CLAIM.MEASUREMENT,
     "PAGE_ARC_BINDING": CLAIM.INTERPRETATION,
     #: ROADMAP 2.458: which note a tremolo slash belongs to -- a reading of meaning (the stem it crosses, the head that stem touches).
     "TREMOLO_BINDING": CLAIM.INTERPRETATION,
+    #: ROADMAP 2.672: the second tie of a held chord on one stem -- a reading of meaning (Sean's convention on a plain tie and a stem join).
+    "HELD_CHORD_TIE": CLAIM.INTERPRETATION,
+    "SIGN_BY_ITS_INK": CLAIM.INTERPRETATION,
+    "SIGN_BEFORE_NOTE": CLAIM.INTERPRETATION,
     #: ROADMAP 2.306: which page stroke a head's stem is (engraving side) -- a reading of geometry; the value is decided later.
     "PAGE_STEM": CLAIM.MEASUREMENT,
     "PAGE_HEAD": CLAIM.MEASUREMENT,
@@ -2647,16 +2750,30 @@ CLAIMS: "dict[str, str]" = {
     "NOTEHEAD_STAFF_POSITION": CLAIM.MEASUREMENT,
     "NOTEHEAD_STAFF_POSITION_INK": CLAIM.MEASUREMENT,
     "HEAD_PLACE_SECOND_LOOK": CLAIM.MEASUREMENT,
+    "HOLLOW_HEAD_PICTURE_FINDS": CLAIM.MEASUREMENT,
+    "SIGN_OWN_INK": CLAIM.INTERPRETATION,
+    #: ROADMAP 2.653: which sign the ink before a note is -- an interpretation of the ink (a shape fit), not a ruler reading.
+    "SIGN_BEFORE_NOTE_INK": CLAIM.INTERPRETATION,
+    "STEM_END_HEAD_LEDGER_INK": CLAIM.MEASUREMENT,
+    "HALF_NOTE_HEADS_ALONG_STEM": CLAIM.MEASUREMENT,
     #: ROADMAP 2.56: a position COUNTED OFF PRINTED LEDGERS -- the ledgers
     #: found, kept or refused, and the line-or-space call are all
     #: interpretations of the ink, so unlike the geometry row it is not a
     #: bare ruler reading.
     "FAR_HEAD_LEDGER_POSITION": CLAIM.INTERPRETATION,
+    #: ROADMAP 2.635 (A): whether the head's own ink shows a short line through it -- the lines found, through or touching, are
+    #: interpretations of the ink, as the ledger count's are.
+    "OFF_STAFF_BY_OWN_INK": CLAIM.INTERPRETATION,
+    #: ROADMAP 2.644: how many strokes of each letter, and whether an s, a dynamic's own ink shows -- an interpretation of the ink.
+    "DYNAMIC_LETTERS_INK": CLAIM.INTERPRETATION,
+    #: ROADMAP 2.665: which dynamic (or a word, or nothing readable) one place's ink shows, read once from the page -- an interpretation.
+    "DYNAMIC_PAGE_READ": CLAIM.INTERPRETATION,
     #: ROADMAP 2.58b: a RELATION between boxes already drawn (their page
     #: overlap) -- a measurement of the boxes, not a reading of new ink.
     "MARK_GROUP": CLAIM.MEASUREMENT,
     #: ROADMAP 2.56: the weighing of the two position witnesses for a far head.
     "NOTEHEAD_POSITION": CLAIM.INTERPRETATION,
+    "HALF_NOTE_HEAD_PLACE": CLAIM.INTERPRETATION,
     #: ROADMAP 2.56b: a ledger chain read toward each candidate staff -- the
     #: line the note rests on, the ledgers counted, the fit of the gaps are all
     #: interpretations of the ink.
@@ -2711,7 +2828,6 @@ CLAIMS: "dict[str, str]" = {
     # ── fits, votes, adjudications and consequences ────────────────────────
     "KEYSIG_CLEF_FIT": CLAIM.INTERPRETATION,
     "KEYSIG_TEMPLATE_FIT": CLAIM.INTERPRETATION,
-    "CLEF_REFUSAL_BRANCH": CLAIM.INTERPRETATION,
     "SYSTEM_MEMBERSHIP": CLAIM.INTERPRETATION,
     "STAFF_GROUP": CLAIM.INTERPRETATION,
     "MEASURE_PARTITION": CLAIM.INTERPRETATION,
@@ -2781,6 +2897,9 @@ CLAIMS: "dict[str, str]" = {
     "PITCH": CLAIM.INTERPRETATION,
     "ACCIDENTAL": CLAIM.INTERPRETATION,
     "PART_NAME": CLAIM.INTERPRETATION,
+    #: ROADMAP 2.671: what pitch a printed name states, and the part's transposition -- readings of meaning (text, then convention).
+    "TRANSPOSITION_NAMED": CLAIM.INTERPRETATION,
+    "PART_TRANSPOSITION": CLAIM.INTERPRETATION,
 }
 
 
@@ -3094,6 +3213,8 @@ class READERS(_Vocab):
     #: `beam_ink.gather_beam_ink` -- ROADMAP 2.402. The page canvas the page stroke map is built on (staff-erased bands, barline columns carved), less the
     #: ink earlier page-wide claims name, and the cells' vertical `Q.STROKE` rows (the stems' ends).
     PAGE_BEAM_INK = "page_beam_ink"
+    #: `page_sizes.gather_page_sizes` -- ROADMAP 2.616. The page render and the 2.290 page head read (its heads, their ink centres); the staves' own lines.
+    PAGE_SIZES = "page_sizes"
     CV_PAGE_ARCS = "cv_page_arcs"
     #: `page_stems.gather_page_stems` -- ROADMAP 2.306. The page map's vertical strokes and the 2.290 page heads (no raster; a view's tip ink is read
     #: off the cell raster by `_observe_stem_tip_ink`, as the cell reader's stems are).
@@ -3137,7 +3258,7 @@ class READERS(_Vocab):
     CV_KEY_OBJECT = "cv_key_object"
     #: ROADMAP 2.380: `gather.gather_key_change` -- a key printed inside the line, read off the detector's key-shaped boxes and the page raster.
     CV_KEY_CHANGE = "cv_key_change"
-    #: `gather.gather_clef_slot_claim` -- ROADMAP 2.208 (flag `OMR_CLEF_SLOT_CLAIM`, default OFF). A staff whose clef nothing located and the
+    #: `gather.gather_clef_slot_claim` -- ROADMAP 2.208 (flag `OMR_CLEF_SLOT_CLAIM`, default ON). A staff whose clef nothing located and the
     #: detector never boxed (a clef we carry from other systems) still has the clef's INK at its start: the slot between the system's clef
     #: offset and the key claim, drawn as the clef's claim (area, and strokes where the stroke map is on).
     CV_CLEF_SLOT_CLAIM = "cv_clef_slot_claim"
@@ -3179,6 +3300,18 @@ class READERS(_Vocab):
     #: but it shares the detector's BOX with every other glyph reader; the box
     #: is the standard head box where its template fit gate passes.
     LEDGER_FARHEAD = "ledger_farhead"        # gather: far-head position from printed ledgers
+    #: ROADMAP 2.635 (A): the first-ledger question at the staff's edge, read from the head's own ink (`first_ledger_ink`, the 2.631
+    #: finder's reading) -- the same page raster as `LEDGER_FARHEAD` but a different reading of it (lines through or touching the head's
+    #: own rows, never rungs from the box)
+    FIRST_LEDGER_INK = "first_ledger_ink"
+    #: ROADMAP 2.644: a dynamic's letters read from its own ink (`dynamic_letters_ink`): the page's ORIGINAL raster, staff lines lifted at
+    #: their measured thickness, sizes from the page's own clear letters -- the detector's letter boxes only say where to look
+    DYNAMIC_LETTERS_INK = "dynamic_letters_ink"
+    #: ROADMAP 2.665: a dynamic read once from the page's own ink (`dynamic_page_read`), every crop's letter boxes only saying where to look
+    DYNAMIC_PAGE_READ = "dynamic_page_read"
+    #: ROADMAP 2.653: the ink layer (`ink_shape_layer`, called by `sign_before_note_ink`): the page's RAW raster, staff lines left in, each
+    #: kind's shape learned from this page's own clean examples -- the detector's boxes only say where to look
+    INK_SHAPE_LAYER = "ink_shape_layer"
     #: `gather.gather_far_head_ledger_positions`, ROADMAP 2.56b. The SAME note-
     #: first look as `LEDGER_FARHEAD` run toward each CANDIDATE staff -- its own
     #: reader name because it answers a different question (whose ladder is

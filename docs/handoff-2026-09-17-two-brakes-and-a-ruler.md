@@ -1,3 +1,5 @@
+> **HISTORICAL (banner added 2026-12-24, ROADMAP 2.647).** Written as a session handoff or next-steps note around the date in its name and not kept up since. Where it says "start here" or "read this first", do not: where things stand is `ROADMAP.md`, and `docs/find-an-answer.md` says where to find anything. The text below is unchanged.
+
 # Handoff: two brakes released, and a convention that turned out to be a RULER
 
 **START HERE.** Nothing is merged. Two PRs are open and **stacked**:

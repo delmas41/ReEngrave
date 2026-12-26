@@ -1,5 +1,5 @@
 """ROADMAP 2.386 r10 -- A HEAD A HAIR FROM THE STEM IS NOT SHOWN TO BE OFF IT. STAGED ADJUDICATE `stem_group_ink.stands_a_hair_from_the_stem`
-(wired in `heads_on_this_stem`, `Q.STEM_DIRECTION`), flag `OMR_STEM_GROUP_KEEPS_A_HEAD_BESIDE_ITS_STEM` (default OFF).
+(wired in `heads_on_this_stem`, `Q.STEM_DIRECTION`), flag `OMR_STEM_GROUP_KEEPS_A_HEAD_BESIDE_ITS_STEM` (default ON).
 
 Controls are the REAL rows of the 20261206 Litolff gather (stroke / glyph_box / stem rows of the whole cell, cut by the lane, nothing drawn) and the REAL
 pixels of the page (a 34 x 32 px window of page 16's binary, ink '#'):

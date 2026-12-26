@@ -1,5 +1,5 @@
 """ROADMAP 2.488 -- a C clef at the start of a line is its thick bar and its mirrored bowls; where the thin bar beside the thick one is too
-faint for the scan to keep, the detector's C-clef box over the bar is its second witness (`OMR_C_CLEF_BAR_IN_ITS_BOX`, default OFF;
+faint for the scan to keep, the detector's C-clef box over the bar is its second witness (`OMR_C_CLEF_BAR_IN_ITS_BOX`, default ON;
 STAGED GATHER `clef_pagewide.c_bars` / `read_box`).
 
 THE CAUSE (replayed on Simrock p4 s0 staff 12 with the 2.479 grid ON): the thick bar measures 0.44 space, under the 0.45 cut measured on
@@ -37,8 +37,10 @@ def _read(name, cls=None, header=True):
 
 def test_the_alto_clef_with_a_faint_thin_bar_reads_alto(monkeypatch):
     monkeypatch.setenv(CP.ENV_C_BAR_IN_BOX, "1")
-    got = _read("alto_refused_st12")
-    assert got["passed"] and got["family"] == "C" and got["kind"] == "alto", got
+    for shape in ("0", "1"):                                  # 2.624: read alto with the shape switch off AND on (round 6)
+        monkeypatch.setenv(CP.ENV_C_SHAPE, shape)
+        got = _read("alto_refused_st12")
+        assert got["passed"] and got["family"] == "C" and got["kind"] == "alto", (shape, got)
 
 
 def test_control_flag_off_refuses_it_and_the_by_ink_reader_reads_bass(monkeypatch):
@@ -46,6 +48,7 @@ def test_control_flag_off_refuses_it_and_the_by_ink_reader_reads_bass(monkeypatc
     monkeypatch.setenv(CP.ENV_C_BAR_IN_BOX, "0")
     monkeypatch.setenv(CP.ENV_F_NEVER_ON_C_UPRIGHTS, "0")      # 2.539 now ON refuses the bass misreading this control reproduces
     monkeypatch.setenv(CP.ENV_C_BY_INK, "0")                  # 2.554 now ON would read the clef from its own ink; this control is the old reading
+    monkeypatch.setenv(CP.ENV_C_SHAPE, "0")                   # 2.624 ON reads it by its shape (test_c_clef_by_its_shape_2624); this control is 2.488's
     got = _read("alto_refused_st12")
     assert not got["passed"] and got["why"] == "c_no_bar_and_bowls", got
     ink, m = _case("alto_refused_st12")

@@ -1,4 +1,4 @@
-"""ROADMAP 2.391 -- A PIECE OF A BEAM IS NEVER WRITTEN AS A NOTE (STAGED ADJUDICATE, flag `OMR_BEAM_PIECE_IS_NOT_A_HEAD`, default OFF).
+"""ROADMAP 2.391 -- A PIECE OF A BEAM IS NEVER WRITTEN AS A NOTE (STAGED ADJUDICATE, flag `OMR_BEAM_PIECE_IS_NOT_A_HEAD`, default ON).
 
 Rule, as a musician says it: a notehead hangs from its stem and stands apart from the beam; ink that is the beam's own thickness and runs along the beam
 is the beam. NEVER: a real head that touches a beam, or sits just under one on a short stem, is not removed.

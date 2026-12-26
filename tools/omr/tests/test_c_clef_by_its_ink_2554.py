@@ -42,6 +42,7 @@ def test_flag_default_on(monkeypatch):
 def test_pinholed_alto_clef_read_by_its_ink_only_with_the_flag(monkeypatch):
     ink = _alto(_staff())
     monkeypatch.setattr(CP, "f_never_on_c_uprights_enabled", lambda: True)
+    monkeypatch.setenv(CP.ENV_C_SHAPE, "0")       # 2.624: this is 2.554's mechanism (the by-ink bars); the shape rule reads it its own way
     monkeypatch.setenv(CP.ENV_C_BY_INK, "0")
     assert not [c for c in CP.c_bars(ink, LINES, SP, 30, 120) if c["passed"]]
     on = [c for c in CP.c_bars(ink, LINES, SP, 30, 120, pinholed=True) if c["passed"]]
@@ -49,6 +50,10 @@ def test_pinholed_alto_clef_read_by_its_ink_only_with_the_flag(monkeypatch):
     monkeypatch.setenv(CP.ENV_C_BY_INK, "1")
     got = CP.read_header_ink(ink, [30, 80, 140, 200], LINES, SP)
     assert got["passed"] and got["family"] == "C" and got["kind"] == "alto" and got["witness"] == "c_uprights_and_bowls"
+    # 2.624 ON (round 6): these drawn bowls are two rectangles with paper at the middle -- no dip, so no C clef by its shape; the never is
+    # `test_c_clef_by_its_shape_2624.test_never_two_blocks_with_paper_at_the_middle_with_the_switch_on`
+    monkeypatch.setenv(CP.ENV_C_SHAPE, "1")
+    assert not CP.read_header_ink(ink, [30, 80, 140, 200], LINES, SP)["passed"]
 
 
 def test_never_a_c_clef_from_one_upright(monkeypatch):
@@ -107,8 +112,14 @@ def test_real_mozart_alto_clefs_with_a_ragged_bar_read_alto_by_the_convention(mo
         got = CP.read_header_ink(ink, [xa, ll[0] - 2.5 * sp, xb, ll[4] + 2.5 * sp], ll, sp)
         assert got["passed"] and got["kind"] == "alto", (name, got)
     monkeypatch.setenv(CP.ENV_C_BY_INK, "0")           # the control can fail: flag OFF (unset is ON since 2026-12-15), the same pixels are not read as alto
+    monkeypatch.setenv(CP.ENV_C_SHAPE, "0")            # 2.624: the shape rule reads these by their shape; this control is 2.554's reader
     ink, ll, sp, xa, xb = _real("moz_3_0_7")
     assert CP.read_header_ink(ink, [xa, ll[0] - 2.5 * sp, xb, ll[4] + 2.5 * sp], ll, sp).get("kind") != "alto"
+    monkeypatch.setenv(CP.ENV_C_SHAPE, "1")            # 2.624, switch ON with 2.554 OFF: the same real pixels read alto by their shape
+    for name in ("moz_3_0_7", "moz_10_0_7", "moz_17_1_7"):
+        ink, ll, sp, xa, xb = _real(name)
+        got = CP.read_header_ink(ink, [xa, ll[0] - 2.5 * sp, xb, ll[4] + 2.5 * sp], ll, sp)
+        assert got["passed"] and (got["family"], got["kind"]) == ("C", "alto"), (name, got)
 
 
 def test_real_blotchy_jurgenson_alto_clef_abstains_as_c_never_f(monkeypatch):

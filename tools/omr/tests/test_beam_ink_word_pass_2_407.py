@@ -1,5 +1,5 @@
 """ROADMAP 2.407 r2 (STAGED GATHER `word_ink.letter_ink`, filed by `gather` on a dynamic's word claim as `letter_ink_runs`, read by `beam_ink._claimed_mask`; flag
-`OMR_DYNAMIC_HOLDS_ITS_LETTERS_BY_INK`, built OFF). A SPELLED DYNAMIC HOLDS ITS LETTERS' INK, BY INK.
+`OMR_DYNAMIC_HOLDS_ITS_LETTERS_BY_INK`, built OFF, now default ON). A SPELLED DYNAMIC HOLDS ITS LETTERS' INK, BY INK.
 
 Controls are REAL (CLAUDE rule 7): `fixtures/beam_ink_2_407/` holds crops of the real Litolff p13 page canvas (the raster the page stroke map is built on) round the two "ff" of cell 1/2 and 1/8,
 with each word claim's saved area (obs:120587, obs:120586 of the r1 ON gather). OFF = the claim as the area (`beam_ink.letters_in_areas`: the row runs wholly inside the box).

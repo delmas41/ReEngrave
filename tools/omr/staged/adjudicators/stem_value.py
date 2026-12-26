@@ -500,7 +500,7 @@ def adjudicate_head_stem(ev: Evidence) -> Ruling:
             joined = _stem_of_a_second(ev, cell, head, stems, boxes[-1].id)
             if joined is not None:
                 return joined
-        # ROADMAP 2.375 (flag `OMR_CHORD_BY_STEM_INK`, default OFF): no stem BOX meets the head's box; the stem whose INK touches the head's ink is
+        # ROADMAP 2.375 (flag `OMR_CHORD_BY_STEM_INK`, default ON): no stem BOX meets the head's box; the stem whose INK touches the head's ink is
         # its stem (`stem_ink_join`). Never across paper, never two stems (2.368's), never a stroke that only passes near.
         from .. import stem_ink_join as _SIJ
         if _SIJ.enabled():

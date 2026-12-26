@@ -303,5 +303,8 @@ def export_each(result: Dict[str, Any], spans: Sequence[Dict[str, Any]],
         path.write_text(text)
         cov = Path(str(path) + ".coverage.json")
         cov.write_text(json.dumps(report, indent=2, default=str))
+        if "filed" in report:       # ROADMAP 2.656 r2: the MusicXML exporter filed what it did with every mark -- the account of this movement, beside its file
+            from . import layers as _layers
+            _layers.write_at_end_of_read(sub_result, report, path, say=print)
         out.append((number, path, text, report))
     return out

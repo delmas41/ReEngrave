@@ -153,7 +153,12 @@ class TestTheDriversPlanIsTheCallOrder:
         f = tmp_path / "o.json"
         f.write_text(json.dumps(names))
         monkeypatch.setenv(CO.ENV_ORDER, str(f))
+        monkeypatch.setenv("OMR_SLASH_READ_IN_ORDER_BY_INK", "0")                 # ROADMAP 2.623 r6: this file is the default written order
         assert PP.plan() == PP.plan(PP.written_names())
+        # with the slash read in his order the same file runs the slash before the heads it needs: refused, never run silently
+        monkeypatch.setenv("OMR_SLASH_READ_IN_ORDER_BY_INK", "1")
+        with pytest.raises(PP.OrderRefused):
+            PP.plan()
 
 
 class TestTheDriversCallsAreTheCallLines:
@@ -451,6 +456,13 @@ class TestTheDriverMakesTheCallsInTheOrderGiven:
 
     def test_a_moved_order_is_called_moved(self, monkeypatch):
         calls = self._fake(monkeypatch)
+        monkeypatch.setenv("OMR_SLASH_READ_IN_ORDER_BY_INK", "1")                 # ROADMAP 2.623 r6: with the slash in his order it needs the heads first
+        names = PP.written_names()
+        names.remove("tremolo")
+        names.insert(names.index("word"), "tremolo")
+        with pytest.raises(PP.OrderRefused):
+            PP.run_page_pass(self._ctx(), names)
+        monkeypatch.setenv("OMR_SLASH_READ_IN_ORDER_BY_INK", "0")                 # the old order: the tremolo reader needs the stems and the head boxes only
         names = PP.written_names()
         names.remove("tremolo")
         names.insert(names.index("word"), "tremolo")                               # a legal move: the tremolo reader needs the stems and the head boxes, no claim row

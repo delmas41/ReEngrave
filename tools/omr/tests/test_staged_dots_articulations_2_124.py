@@ -78,6 +78,7 @@ class TestDotRoleBalanceOnACondensedStaff(unittest.TestCase):
         self.assertEqual(b["written_staccato"], 1, b)
         self.assertTrue(b["balanced"], b)
 
+    @mock.patch.dict(os.environ, {"OMR_STACCATO_DOT_ON_ITS_OWN": "0"})      # ROADMAP 2.629 pin: two dot rows on ONE head, today's file
     def test_the_copy_is_named_not_hidden(self):
         page = _with_staccato(_condensed_cello_bass_page(
             extra_notes_on_cello=1), n=2)
@@ -88,6 +89,21 @@ class TestDotRoleBalanceOnACondensedStaff(unittest.TestCase):
         self.assertTrue(b["balanced"], b)
         # the FILE is unchanged by the fix: the copy still wears its staccato
         self.assertEqual(xml.count("<staccato/>"), 4)
+
+    @mock.patch.dict(os.environ, {"OMR_STACCATO_DOT_ON_ITS_OWN": "1"})
+    def test_with_2629_one_head_carries_one_staccato_and_the_copy_is_counted(self):
+        """ROADMAP 2.629 rule C on the same case: the two dot rows name ONE head, so the note carries one staccato (the doubled staff's copy still
+        wears it) and the second row is counted under `one_printed_dot_written_once` -- the balance still holds."""
+        page = _with_staccato(_condensed_cello_bass_page(
+            extra_notes_on_cello=1), n=2)
+        xml, rep = SX.to_musicxml(page)
+        b = rep["dot_role_balance"]
+        self.assertEqual(b["population"], 2)
+        self.assertEqual(b["written_staccato"], 1, b)
+        self.assertEqual(b["written_staccato_on_a_doubled_copy"], 1, b)
+        self.assertTrue(b["balanced"], b)
+        self.assertEqual(xml.count("<staccato/>"), 2)
+        self.assertEqual(rep["dot_role_not_placed"].get("one_printed_dot_written_once"), 1, rep["dot_role_not_placed"])
 
     def test_a_plain_staff_reports_no_doubled_copy(self):
         page = _with_staccato(_one_staff_page(
@@ -132,6 +148,7 @@ class TestAStaccatoBoxHasAFamily(unittest.TestCase):
         rows, _rep = self._coverage()
         self.assertEqual(rows["articulation"]["detector_glyphs"], 1, rows)
 
+    @mock.patch.dict(os.environ, {"OMR_STACCATO_DOT_ON_ITS_OWN": "0"})      # ROADMAP 2.629 pin: three dot rows on ONE head, today's file
     def test_the_dot_family_counts_every_dot_role_box(self):
         rows, rep = self._coverage()
         dot = rows["dot"]
@@ -141,6 +158,17 @@ class TestAStaccatoBoxHasAFamily(unittest.TestCase):
         self.assertEqual(dot["written"], 3, dot)
         self.assertEqual(dot["detector_glyphs"],
                          rep["dot_role_balance"]["population"])
+
+    @mock.patch.dict(os.environ, {"OMR_STACCATO_DOT_ON_ITS_OWN": "1"})
+    def test_with_2629_three_rows_on_one_head_write_one(self):
+        """ROADMAP 2.629 rule C on the same case: the three dot rows name one head; one staccato is written, every box is still counted."""
+        rows, rep = self._coverage()
+        dot = rows["dot"]
+        self.assertEqual(dot["detector_glyphs"], 4, dot)
+        self.assertEqual(dot["decided"], 3, dot)
+        self.assertEqual(dot["written"], 1, dot)
+        self.assertEqual(rep["dot_role_not_placed"].get("one_printed_dot_written_once"), 2, rep["dot_role_not_placed"])
+        self.assertEqual(dot["detector_glyphs"], rep["dot_role_balance"]["population"])
 
     def test_no_detected_class_is_left_unclaimed(self):
         page = _with_staccato(_one_staff_page(

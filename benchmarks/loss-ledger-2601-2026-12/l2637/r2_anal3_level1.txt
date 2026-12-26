@@ -1,0 +1,168 @@
+('Brahms', 'combined-rule ties')
+    135  his tie there
+      4  his note not found
+('Brahms', 'lost slurs (own)')
+      4  reads at his answer (slur)
+      4  own curve, undecided: blue
+      4  a curve leaves his note, ends elsewhere
+      1  silent: no traced curve at the note
+      1  silent: a curve starts beside the note, its end not given to it
+      1  his start note not in our file
+('Brahms', 'lost ties (own)')
+     10  a tie at the line end: its curve runs off the system (the test reads a page, not the movement)
+      2  reads at his answer (tie)
+      2  silent: no traced curve at the note
+      2  a curve leaves his note, ends elsewhere
+('Brahms', 'traced curves')
+    244  written plain
+     34  NOWHERE: system_edge
+     31  NOWHERE: end_unbound
+      8  NOWHERE: no binding row
+      8  NOWHERE: bound, not in the file
+      3  written blue (a seen curve or a guess)
+      1  marked red
+      1  NOWHERE: stacked_outer_ends_past_the_tie
+      1  NOWHERE: staff_ink_vs_owner
+('Brahms', 'wall 2 chords')
+      5  chord of 2 right ties: 2 arcs traced leaving it, 2 ties with their own arc by ink
+      1  chord of 2 right ties: 2 arcs traced leaving it, 1 ties with their own arc by ink
+      1  chord of 2 right ties: 4 arcs traced leaving it, 0 ties with their own arc by ink
+      1  chord of 2 right ties: 1 arcs traced leaving it, 2 ties with their own arc by ink
+      1  right chord ties resting on fewer arcs than ties
+('Litolff', 'combined-rule ties')
+    287  his tie there
+     11  his note not found
+      1  INVENTS (his note, no tie)
+('Litolff', 'lost slurs (own)')
+     14  own curve, undecided: blue
+      7  a curve leaves his note, ends elsewhere
+      5  reads at his answer (slur)
+      3  silent: no traced curve at the note
+      3  silent: a curve starts beside the note, its end not given to it
+      2  reads a tie (wrong)
+('Litolff', 'lost ties (own)')
+     15  a tie at the line end: its curve runs off the system (the test reads a page, not the movement)
+     11  own curve, undecided: blue
+      7  reads at his answer (tie)
+      6  a curve leaves his note, ends elsewhere
+      5  silent: no traced curve at the note
+      3  silent: a curve starts beside the note, its end not given to it
+      2  reads a slur (at ours or another wrong)
+('Litolff', 'traced curves')
+    433  written plain
+     60  NOWHERE: end_unbound
+     39  NOWHERE: system_edge
+     30  written blue (a seen curve or a guess)
+     21  NOWHERE: bound, not in the file
+     21  NOWHERE: step_conflict
+     12  NOWHERE: no binding row
+      6  NOWHERE: step_between
+      6  NOWHERE: step_unread
+      3  NOWHERE: same_pitch_heads_between
+      1  NOWHERE: same_pitch_accidental_unknown
+      1  NOWHERE: chord_twin_note_unread
+('Litolff', 'wall 2 chords')
+     14  chord of 2 right ties: 2 arcs traced leaving it, 2 ties with their own arc by ink
+      4  chord of 2 right ties: 2 arcs traced leaving it, 1 ties with their own arc by ink
+      3  right chord ties resting on fewer arcs than ties
+      2  chord of 2 right ties: 1 arcs traced leaving it, 1 ties with their own arc by ink
+      1  chord of 2 right ties: 3 arcs traced leaving it, 2 ties with their own arc by ink
+      1  chord of 2 right ties: 1 arcs traced leaving it, 2 ties with their own arc by ink
+      1  chord of 2 right ties: 4 arcs traced leaving it, 2 ties with their own arc by ink
+      1  chord of 2 right ties: 2 arcs traced leaving it, 0 ties with their own arc by ink
+
+invents 1
+   ('f013', 'glyph/3/0/3/5/4', 'glyph/3/0/3/6/2', 'Cb4', 'Cb4', 0.7, 'written', None)
+
+lost tie Litolff 49
+   ('f013', 'Flutes bar 44', 'beat 0 Eb6', 'reads a slur (at ours or another wrong)', 'not tied')
+   ('f013', 'Flutes bar 45', 'beat 0 Eb6', 'reads at his answer (tie)', 'seen arc (kind open)')
+   ('f013', 'Flutes bar 46', 'beat 0 Eb6', 'reads at his answer (tie)', 'seen arc (kind open)')
+   ('f013', 'Flutes bar 48', 'beat 0 D6', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('f013', 'Flutes bar 48', 'beat 0 F6', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('f013', 'Oboes bar 48', 'beat 0 F5', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('f013', 'Clarinets bar 48', 'beat 0 E4', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('f013', 'Clarinets bar 48', 'beat 0 G4', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('f013', 'Bassoons bar 48', 'beat 0 B2', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('f013', 'Bassoons bar 48', 'beat 0 D3', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('f013', 'Horns bar 48', 'beat 0 D5', 'silent: a curve starts beside the note, its end not given to it', 'not tied')
+   ('f013', 'Horns bar 48', 'beat 0 E5', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('f013', 'Cello & Bass bar 48', 'beat 0 G2', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('f013', 'Flute bar 94', 'beat 0 Bb5', 'silent: a curve starts beside the note, its end not given to it', 'not tied')
+   ('f013', 'Clarinet bar 94', 'beat 0 Bb4', 'a curve leaves his note, ends elsewhere', 'not tied')
+   ('f013', 'Clarinet bar 94', 'beat 0 C5', 'a curve leaves his note, ends elsewhere', 'not tied')
+   ('f013', 'Horn bar 89', 'beat 0 C4', 'own curve, undecided: blue', 'not tied')
+   ('f013', 'Cello bar 94', 'beat 0 D4', 'silent: no traced curve at the note', 'not tied')
+   ('f013', 'Horn bar 101', 'beat 1 G3', 'own curve, undecided: blue', 'not tied')
+   ('f013', 'Horn bar 101', 'beat 1 G4', 'own curve, undecided: blue', 'not tied')
+   ('f013', 'Horn bar 102', 'beat 0 G3', 'own curve, undecided: blue', 'not tied')
+   ('f013', 'Horn bar 103', 'beat 0 G4', 'own curve, undecided: blue', 'not tied')
+   ('f013', 'Violin bar 112', 'beat 0 Eb5', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('f013', 'Violin bar 112', 'beat 0 Eb4', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('f013', 'Viola bar 112', 'beat 0 G3', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('f013', 'Cello bar 112', 'beat 0 Eb3', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('f0259', 'Flutes bar 52', 'beat 0 Eb6', 'reads at his answer (tie)', 'not tied')
+   ('f0259', 'Horns bar 53', 'beat 0 C5', 'own curve, undecided: blue', 'not tied')
+   ('f0259', 'Horns bar 54', 'beat 0 C5', 'own curve, undecided: blue', 'not tied')
+   ('f0259', 'Horns bar 62', 'beat 0 G4', 'silent: no traced curve at the note', 'not tied')
+   ('f0259', 'Violin bar 157', 'beat 0 D5', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('f0259', 'Clarinet bar 158', 'beat 0 A4', 'own curve, undecided: blue', 'not tied')
+   ('f0259', 'Flute bar 288', 'beat 0 Eb6', 'reads at his answer (tie)', 'not tied')
+   ('f0259', 'Flute bar 294', 'beat 0 D6', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('f0259', 'Flute bar 296', 'beat 0 C6', 'own curve, undecided: blue', 'not tied')
+   ('f0259', 'Oboe bar 293', 'beat 0 F5', 'a curve leaves his note, ends elsewhere', 'not tied')
+   ('f0259', 'Oboe bar 293', 'beat 0 G5', 'a curve leaves his note, ends elsewhere', 'not tied')
+   ('f0259', 'Oboe bar 294', 'beat 0 G5', 'a curve leaves his note, ends elsewhere', 'not tied')
+   ('f0259', 'Bassoon bar 296', 'beat 0 Eb4', 'reads a slur (at ours or another wrong)', 'not tied')
+   ('f0259', 'Horn bar 293', 'beat 0 D5', 'silent: no traced curve at the note', 'not tied')
+
+lost tie, curve beside, unnamed Litolff 3
+   ('f013', 'Horns bar 48', 'beat 0 D5', 'glyph/1/1/4/14/9', None, 'not tied')
+   ('f013', 'Flute bar 94', 'beat 0 Bb5', 'glyph/3/0/0/11/11', None, 'not tied')
+   ('f078', 'Flute bar 251', 'beat 0 D6', 'glyph/8/0/0/4/6', None, 'not tied')
+
+lost tie ends elsewhere Litolff 6
+   ('f013', 'Clarinet bar 94', 'beat 0 Bb4', [('glyph/3/0/2/12/3', None, 'end_unbound')])
+   ('f013', 'Clarinet bar 94', 'beat 0 C5', [(None, 'two_columns_about_equally_near', 'same_pitch_accidental_unknown')])
+   ('f0259', 'Oboe bar 293', 'beat 0 F5', [('glyph/9/1/1/6/10', None, 'end_unbound')])
+   ('f0259', 'Oboe bar 293', 'beat 0 G5', [(None, 'two_columns_about_equally_near', 'step_unread')])
+   ('f0259', 'Oboe bar 294', 'beat 0 G5', [(None, 'two_columns_about_equally_near', 'step_unread')])
+   ('f078', 'Timpani bar 251', 'beat 0 G2', [('glyph/8/0/6/5/9', None, None)])
+
+lost slur, curve beside, unnamed Litolff 3
+   ('f013', 'Clarinet bar 101', 'slur bar 101 beat 0.5 -> bar 102 beat 1.5', 'two_columns_about_equally_near', 'slur bar 101 beat 1 -> bar 102 beat 1.5')
+   ('f013', 'Violin bar 101', 'slur bar 101 beat 0.5 -> bar 102 beat 1.5', 'two_columns_about_equally_near', '')
+   ('f0259', 'Violin I bar 63', 'slur bar 63 beat 0 -> bar 65 beat 1', 'two_columns_about_equally_near', 'seen arc bar 65 beat 0 -> bar 65 beat 1')
+
+wall2 fewer arcs Litolff 3
+   ('f013', ['glyph/3/0/6/11/5', 'glyph/3/0/6/11/6'], 1)
+   ('f013', ['glyph/3/0/7/11/3', 'glyph/3/0/7/11/6'], 1)
+   ('f013', ['glyph/3/0/2/5/13', 'glyph/3/0/2/5/5'], 1)
+
+lost tie Brahms 16
+   ('br014', 'Flute bar 11', 'beat 0.5 Ab5', 'reads at his answer (tie)', 'not tied')
+   ('br014', 'Clarinet bar 10', 'beat 0 Bb4', 'silent: no traced curve at the note', 'seen arc (kind open)')
+   ('br014', 'Bassoon bar 14', 'beat 0 E4', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('br014', 'Viola bar 11', 'beat 2.5 Ab3', 'reads at his answer (tie)', 'seen arc (kind open)')
+   ('br014', 'Horn bar 22', 'beat 0 C5', 'a curve leaves his note, ends elsewhere', 'not tied')
+   ('br014', 'Horn bar 22', 'beat 0 E4', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('br014', 'Violin bar 16', 'beat 2.5 C4', 'a curve leaves his note, ends elsewhere', 'seen arc (kind open)')
+   ('br014', 'Flute bar 78', 'beat 1.5 Ab5', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('br014', 'Flute bar 78', 'beat 1.5 F6', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('br014', 'Oboe bar 78', 'beat 1.5 F5', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('br014', 'Clarinet bar 78', 'beat 1.5 G4', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('br014', 'Clarinet bar 78', 'beat 1.5 G5', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('br014', 'Bassoon bar 71', 'beat 0 G4', 'silent: no traced curve at the note', 'not tied')
+   ('br014', 'Bassoon bar 78', 'beat 1.5 Ab3', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('br014', 'Bassoon bar 78', 'beat 1.5 F4', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+   ('br014', 'Viola bar 78', 'beat 1.5 F4', 'a tie at the line end: its curve runs off the system (the test reads a page, not the movement)', 'not tied')
+
+lost tie ends elsewhere Brahms 2
+   ('br014', 'Horn bar 22', 'beat 0 C5', [(None, 'no_head_ink_near', None)])
+   ('br014', 'Violin bar 16', 'beat 2.5 C4', [(None, 'two_columns_about_equally_near', 'end_unbound'), ('glyph/1/1/9/2/4', None, None)])
+
+lost slur, curve beside, unnamed Brahms 1
+   ('br014', 'Violin bar 8', 'slur bar 8 beat 0.25 -> bar 8 beat 1.25', None, 'slur bar 8 beat 0 -> bar 8 beat 1.25')
+
+wall2 fewer arcs Brahms 1
+   ('br014', ['glyph/4/1/1/4/6', 'glyph/4/1/1/4/7'], 1)

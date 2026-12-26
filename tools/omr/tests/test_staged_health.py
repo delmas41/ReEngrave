@@ -48,6 +48,24 @@ class TestTheReportCoversEveryDecision(unittest.TestCase):
                             for r in rows))
 
 
+class TestAStagedTestIsKnownByWhatItImports(unittest.TestCase):
+    """ROADMAP 2.654: `sign_by_its_ink` and `stroke_owner` were reported "NO staged test names it at all" because only files NAMED
+    `test_staged_*.py` were read, while `test_sign_by_its_ink_2638.py` and `test_stroke_owner_2_205.py` exercise them in every shape."""
+
+    def test_a_decisions_own_test_file_is_read_whatever_its_name(self):
+        h = health.build()
+        self.assertIn("test_sign_by_its_ink_2638.py", h["per_decision"]["sign_by_its_ink"]["files"])
+        self.assertIn("test_stroke_owner_2_205.py", h["per_decision"]["stroke_owner"]["files"])
+        self.assertFalse([p for p in h["problems"] if p.startswith(("sign_by_its_ink:", "stroke_owner:"))])
+
+    def test_a_test_file_that_imports_nothing_staged_is_not_read(self):
+        # the control: `test_tiers.py` tests the conftest's tier split and imports nothing of `staged/`
+        names = {p.name for p in health.staged_test_files()}
+        self.assertNotIn("test_tiers.py", names)
+        self.assertIn("test_staged_adjudicate.py", names)
+        self.assertIn("test_sign_by_its_ink_2638.py", names)
+
+
 class TestTheChecksHaveTeeth(unittest.TestCase):
     def test_a_decision_with_no_tests_is_reported(self):
         problems = health._problems({

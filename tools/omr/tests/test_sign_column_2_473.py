@@ -1,4 +1,4 @@
-"""ROADMAP 2.473 (STAGED ADJUDICATE, flag `OMR_SIGN_COLUMN`, default OFF): a natural printed beside another sign before a chord is its own
+"""ROADMAP 2.473 (STAGED ADJUDICATE, flag `OMR_SIGN_COLUMN`, default ON): a natural printed beside another sign before a chord is its own
 sign and reaches its own note.
 
 Sean 2026-12-13, on 2.467's sheet of 12 (`benchmarks/brahms-pitch-moved-2026-12/answers.json`): *"all of those boxed notes are naturals"*.

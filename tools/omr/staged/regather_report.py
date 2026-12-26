@@ -508,17 +508,6 @@ def extract_facts(result: Dict[str, Any]) -> Dict[str, Any]:
     return facts
 
 
-def _count_outcome(v, sub, name, outs, reasons, by_stage, examples) -> None:
-    outcome = v["outcome"]
-    outs[outcome] += 1
-    reason = str(v.get("reason"))
-    if outcome == "decided":
-        by_stage[_stage_of(v.get("decider"))] += 1
-    else:
-        reasons[f"{outcome}: {reason}"] += 1
-        examples.setdefault(f"{name}|{outcome}:{reason}", _key(sub))
-
-
 # ─────────────────────────────────────────────────────────────────────────────
 # FILE SIDE
 # ─────────────────────────────────────────────────────────────────────────────

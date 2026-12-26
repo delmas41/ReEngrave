@@ -1,4 +1,4 @@
-"""ROADMAP 2.595 r7 (`OMR_ARC_STEM_TO_STEM_MARKED`, default OFF): a stroke that touches no head, only two stems, is not read as a slur -- drawn with its
+"""ROADMAP 2.595 r7 (`OMR_ARC_STEM_TO_STEM_MARKED`, default ON): a stroke that touches no head, only two stems, is not read as a slur -- drawn with its
 kind unread, never plain. Real cases: the bindings below are the record's own (Brahms p1, all 2.595 switches ON, run ids as in the r7 list).
 
   * Brahms p1 Flute 18, run 098127: the BEAM under the stems-down eighths, traced as a curve; his bar has no slur there (count: extra, hidden).

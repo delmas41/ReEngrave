@@ -1201,16 +1201,6 @@ def _inside_share(m: np.ndarray, x0: int, y0: int, rects: Sequence[Tuple[float, 
     return best
 
 
-def _best_inside(m: np.ndarray, x0: int, y0: int, rects: Sequence[Tuple[float, float, float, float]]) -> Tuple[float, int]:
-    """(largest share of the piece's ink inside one rect, that rect's index; -1 = none)."""
-    best = (0.0, -1)
-    for k, r in enumerate(rects):
-        s_ = _inside_share(m, x0, y0, [r])
-        if s_ > best[0]:
-            best = (s_, k)
-    return best
-
-
 def clef_family(name: str) -> Optional[str]:
     """G / F / C from a clef class name (`clefG`, `clefCAlto`, `gClef`, ...); None = not a clef or no family named."""
     n = str(name or "")

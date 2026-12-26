@@ -1,0 +1,13656 @@
+{
+"brahms_p4_flute61": {
+"tag": "br014",
+"glyph": "glyph/4/0/0/2/3",
+"page_says": "flat",
+"role": "stacked",
+"cls": "accidentalFlat",
+"box": [
+67.0,
+223.0,
+166.0,
+478.0
+],
+"sp": 100.0,
+"shares": [
+[
+3,
+0.975
+],
+[
+4,
+0.975
+],
+[
+5,
+0.203
+],
+[
+6,
+0.203
+],
+[
+7,
+0.203
+]
+],
+"blocked": [
+14,
+16,
+17,
+18,
+19,
+24
+],
+"rivals": [],
+"strokes": [
+{
+"kind": "vertical",
+"box": [
+0,
+594,
+31,
+806
+],
+"length_sp": 8.063,
+"area_sp2": 2.133,
+"angle_deg": -89.8,
+"thickness_sp": 0.25,
+"touches": [
+[
+1,
+0.75
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+0,
+1381,
+244,
+19
+],
+"length_sp": 2.438,
+"area_sp2": 0.309,
+"angle_deg": 0.2,
+"thickness_sp": 0.125,
+"touches": [
+[
+0,
+0.75
+],
+[
+2,
+0.25
+],
+[
+8,
+1.5
+],
+[
+17,
+0.31
+],
+[
+18,
+0.19
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+62,
+1350,
+25,
+31
+],
+"length_sp": 0.321,
+"area_sp2": 0.059,
+"angle_deg": 85.9,
+"thickness_sp": 0.187,
+"touches": [
+[
+1,
+0.25
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+75,
+231,
+19,
+256
+],
+"length_sp": 2.563,
+"area_sp2": 0.473,
+"angle_deg": -89.9,
+"thickness_sp": 0.187,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+100,
+350,
+69,
+119
+],
+"length_sp": 1.213,
+"area_sp2": 0.457,
+"angle_deg": 80.5,
+"thickness_sp": 0.37,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+106,
+31,
+19,
+256
+],
+"length_sp": 2.563,
+"area_sp2": 0.418,
+"angle_deg": 89.1,
+"thickness_sp": 0.187,
+"touches": []
+},
+{
+"kind": "horizontal",
+"box": [
+106,
+156,
+100,
+12
+],
+"length_sp": 1.0,
+"area_sp2": 0.125,
+"angle_deg": -0.0,
+"thickness_sp": 0.125,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+125,
+175,
+81,
+94
+],
+"length_sp": 1.175,
+"area_sp2": 0.348,
+"angle_deg": 52.1,
+"thickness_sp": 0.345,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+119,
+1169,
+19,
+231
+],
+"length_sp": 2.315,
+"area_sp2": 0.359,
+"angle_deg": 88.8,
+"thickness_sp": 0.125,
+"touches": [
+[
+1,
+1.5
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+175,
+1300,
+19,
+100
+],
+"length_sp": 1.0,
+"area_sp2": 0.188,
+"angle_deg": 90.0,
+"thickness_sp": 0.188,
+"touches": [
+[
+1,
+1.5
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+119,
+1312,
+100,
+6
+],
+"length_sp": 1.0,
+"area_sp2": 0.062,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+1,
+1.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+200,
+1325,
+19,
+44
+],
+"length_sp": 0.453,
+"area_sp2": 0.062,
+"angle_deg": 80.3,
+"thickness_sp": 0.123,
+"touches": [
+[
+1,
+1.5
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+212,
+294,
+194,
+25
+],
+"length_sp": 1.941,
+"area_sp2": 0.441,
+"angle_deg": -1.3,
+"thickness_sp": 0.25,
+"touches": [
+[
+15,
+2.0
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+212,
+494,
+194,
+25
+],
+"length_sp": 1.938,
+"area_sp2": 0.469,
+"angle_deg": -0.2,
+"thickness_sp": 0.25,
+"touches": [
+[
+15,
+2.0
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+219,
+194,
+25,
+62
+],
+"length_sp": 0.626,
+"area_sp2": 0.066,
+"angle_deg": -78.8,
+"thickness_sp": 0.123,
+"touches": [
+[
+15,
+0.94
+],
+[
+16,
+0.75
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+238,
+175,
+25,
+638
+],
+"length_sp": 6.376,
+"area_sp2": 1.504,
+"angle_deg": 89.8,
+"thickness_sp": 0.25,
+"touches": [
+[
+12,
+2.0
+],
+[
+13,
+2.0
+],
+[
+14,
+0.94
+],
+[
+16,
+3.25
+],
+[
+19,
+1.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+244,
+144,
+138,
+112
+],
+"length_sp": 1.572,
+"area_sp2": 1.254,
+"angle_deg": 19.7,
+"thickness_sp": 0.912,
+"touches": [
+[
+14,
+0.75
+],
+[
+15,
+3.25
+],
+[
+22,
+0.69
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+244,
+1300,
+138,
+100
+],
+"length_sp": 1.491,
+"area_sp2": 1.273,
+"angle_deg": 9.5,
+"thickness_sp": 0.986,
+"touches": [
+[
+1,
+0.31
+],
+[
+18,
+17.94
+],
+[
+23,
+0.25
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+250,
+1294,
+112,
+106
+],
+"length_sp": 1.329,
+"area_sp2": 1.121,
+"angle_deg": 16.5,
+"thickness_sp": 0.959,
+"touches": [
+[
+1,
+0.19
+],
+[
+17,
+17.94
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+269,
+344,
+131,
+112
+],
+"length_sp": 1.374,
+"area_sp2": 1.09,
+"angle_deg": 8.8,
+"thickness_sp": 1.05,
+"touches": [
+[
+15,
+1.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+281,
+62,
+44,
+38
+],
+"length_sp": 0.445,
+"area_sp2": 0.141,
+"angle_deg": -2.4,
+"thickness_sp": 0.312,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+294,
+1200,
+38,
+44
+],
+"length_sp": 0.481,
+"area_sp2": 0.109,
+"angle_deg": -66.8,
+"thickness_sp": 0.23,
+"touches": []
+},
+{
+"kind": "horizontal",
+"box": [
+381,
+188,
+25,
+38
+],
+"length_sp": 0.417,
+"area_sp2": 0.078,
+"angle_deg": -72.1,
+"thickness_sp": 0.238,
+"touches": [
+[
+16,
+0.69
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+381,
+1388,
+919,
+12
+],
+"length_sp": 9.188,
+"area_sp2": 1.148,
+"angle_deg": -0.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+17,
+0.25
+],
+[
+39,
+0.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+562,
+688,
+75,
+125
+],
+"length_sp": 1.253,
+"area_sp2": 0.629,
+"angle_deg": 89.5,
+"thickness_sp": 0.5,
+"touches": [
+[
+25,
+0.56
+]
+]
+},
+{
+"kind": "curve",
+"box": [
+612,
+731,
+75,
+175
+],
+"length_sp": 1.84,
+"area_sp2": 0.574,
+"angle_deg": 73.4,
+"thickness_sp": 0.3,
+"touches": [
+[
+24,
+0.56
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+825,
+731,
+38,
+75
+],
+"length_sp": 0.781,
+"area_sp2": 0.191,
+"angle_deg": 80.8,
+"thickness_sp": 0.308,
+"touches": [
+[
+29,
+0.75
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+825,
+875,
+38,
+50
+],
+"length_sp": 0.6,
+"area_sp2": 0.141,
+"angle_deg": -54.0,
+"thickness_sp": 0.303,
+"touches": [
+[
+28,
+0.38
+],
+[
+29,
+0.5
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+831,
+850,
+119,
+19
+],
+"length_sp": 1.189,
+"area_sp2": 0.211,
+"angle_deg": -0.7,
+"thickness_sp": 0.187,
+"touches": [
+[
+27,
+0.38
+],
+[
+29,
+1.5
+],
+[
+32,
+0.25
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+869,
+656,
+25,
+288
+],
+"length_sp": 2.875,
+"area_sp2": 0.566,
+"angle_deg": 89.3,
+"thickness_sp": 0.25,
+"touches": [
+[
+26,
+0.75
+],
+[
+27,
+0.5
+],
+[
+28,
+1.5
+],
+[
+30,
+0.25
+],
+[
+31,
+0.81
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+881,
+919,
+25,
+31
+],
+"length_sp": 0.374,
+"area_sp2": 0.062,
+"angle_deg": -58.0,
+"thickness_sp": 0.159,
+"touches": [
+[
+29,
+0.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+900,
+681,
+25,
+81
+],
+"length_sp": 0.809,
+"area_sp2": 0.152,
+"angle_deg": 84.8,
+"thickness_sp": 0.249,
+"touches": [
+[
+29,
+0.81
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+919,
+875,
+25,
+31
+],
+"length_sp": 0.312,
+"area_sp2": 0.078,
+"angle_deg": 90.0,
+"thickness_sp": 0.25,
+"touches": [
+[
+28,
+0.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1106,
+694,
+62,
+69
+],
+"length_sp": 0.708,
+"area_sp2": 0.262,
+"angle_deg": 16.3,
+"thickness_sp": 0.42,
+"touches": [
+[
+34,
+0.62
+],
+[
+37,
+0.06
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1119,
+762,
+106,
+12
+],
+"length_sp": 1.063,
+"area_sp2": 0.129,
+"angle_deg": -0.3,
+"thickness_sp": 0.125,
+"touches": [
+[
+33,
+0.62
+],
+[
+35,
+0.38
+],
+[
+37,
+0.25
+],
+[
+38,
+0.31
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1125,
+781,
+38,
+31
+],
+"length_sp": 0.425,
+"area_sp2": 0.102,
+"angle_deg": 13.5,
+"thickness_sp": 0.243,
+"touches": [
+[
+34,
+0.38
+],
+[
+37,
+0.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1150,
+856,
+12,
+56
+],
+"length_sp": 0.565,
+"area_sp2": 0.062,
+"angle_deg": 87.3,
+"thickness_sp": 0.125,
+"touches": [
+[
+37,
+0.5
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1169,
+762,
+6,
+150
+],
+"length_sp": 1.5,
+"area_sp2": 0.094,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+33,
+0.06
+],
+[
+34,
+0.25
+],
+[
+35,
+0.25
+],
+[
+36,
+0.5
+],
+[
+38,
+0.81
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1181,
+781,
+31,
+81
+],
+"length_sp": 0.849,
+"area_sp2": 0.156,
+"angle_deg": 77.6,
+"thickness_sp": 0.183,
+"touches": [
+[
+34,
+0.31
+],
+[
+37,
+0.81
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1288,
+594,
+12,
+806
+],
+"length_sp": 8.062,
+"area_sp2": 0.785,
+"angle_deg": -89.7,
+"thickness_sp": 0.125,
+"touches": [
+[
+23,
+0.25
+]
+]
+}
+],
+"today": {
+"type": "unclear",
+"why": "right_stem_much_higher",
+"box": [
+75.0,
+31.0,
+206.0,
+487.0
+]
+}
+},
+"brahms_p4_flute62": {
+"tag": "br014",
+"glyph": "glyph/4/0/0/3/7",
+"page_says": "flat",
+"role": "stacked",
+"cls": "accidentalFlat",
+"box": [
+29.0,
+159.0,
+125.0,
+418.0
+],
+"sp": 100.0,
+"shares": [
+[
+2,
+0.959
+],
+[
+3,
+0.959
+]
+],
+"blocked": [
+12,
+14,
+16,
+17,
+18,
+19
+],
+"rivals": [],
+"strokes": [
+{
+"kind": "vertical",
+"box": [
+0,
+594,
+31,
+806
+],
+"length_sp": 8.063,
+"area_sp2": 2.059,
+"angle_deg": -89.9,
+"thickness_sp": 0.25,
+"touches": [
+[
+1,
+0.88
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+0,
+1388,
+269,
+12
+],
+"length_sp": 2.688,
+"area_sp2": 0.336,
+"angle_deg": -0.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+0,
+0.88
+],
+[
+4,
+1.0
+],
+[
+9,
+1.5
+],
+[
+17,
+0.25
+],
+[
+18,
+0.12
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+38,
+169,
+19,
+256
+],
+"length_sp": 2.562,
+"area_sp2": 0.48,
+"angle_deg": 90.0,
+"thickness_sp": 0.188,
+"touches": [
+[
+5,
+0.19
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+62,
+288,
+75,
+125
+],
+"length_sp": 1.287,
+"area_sp2": 0.473,
+"angle_deg": 79.4,
+"thickness_sp": 0.369,
+"touches": [
+[
+5,
+0.19
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+69,
+1319,
+25,
+81
+],
+"length_sp": 0.812,
+"area_sp2": 0.203,
+"angle_deg": 90.0,
+"thickness_sp": 0.25,
+"touches": [
+[
+1,
+1.0
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+125,
+56,
+19,
+238
+],
+"length_sp": 2.376,
+"area_sp2": 0.391,
+"angle_deg": 89.1,
+"thickness_sp": 0.187,
+"touches": [
+[
+2,
+0.19
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+175,
+138,
+25,
+231
+],
+"length_sp": 2.313,
+"area_sp2": 0.566,
+"angle_deg": 89.9,
+"thickness_sp": 0.25,
+"touches": [
+[
+2,
+0.19
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+150,
+131,
+19,
+50
+],
+"length_sp": 0.51,
+"area_sp2": 0.082,
+"angle_deg": 84.7,
+"thickness_sp": 0.187,
+"touches": [
+[
+2,
+0.19
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+144,
+231,
+25,
+56
+],
+"length_sp": 0.586,
+"area_sp2": 0.117,
+"angle_deg": 81.0,
+"thickness_sp": 0.247,
+"touches": [
+[
+2,
+0.19
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+144,
+1194,
+25,
+206
+],
+"length_sp": 2.064,
+"area_sp2": 0.473,
+"angle_deg": 89.0,
+"thickness_sp": 0.25,
+"touches": [
+[
+1,
+1.5
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+206,
+1269,
+19,
+131
+],
+"length_sp": 1.312,
+"area_sp2": 0.238,
+"angle_deg": 90.0,
+"thickness_sp": 0.188,
+"touches": [
+[
+1,
+1.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+175,
+1262,
+31,
+62
+],
+"length_sp": 0.661,
+"area_sp2": 0.125,
+"angle_deg": 79.7,
+"thickness_sp": 0.246,
+"touches": [
+[
+1,
+1.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+225,
+394,
+19,
+31
+],
+"length_sp": 0.326,
+"area_sp2": 0.055,
+"angle_deg": -82.8,
+"thickness_sp": 0.186,
+"touches": [
+[
+15,
+0.31
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+225,
+488,
+206,
+31
+],
+"length_sp": 2.062,
+"area_sp2": 0.613,
+"angle_deg": -0.0,
+"thickness_sp": 0.312,
+"touches": [
+[
+15,
+1.69
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+231,
+181,
+25,
+69
+],
+"length_sp": 0.69,
+"area_sp2": 0.074,
+"angle_deg": -81.2,
+"thickness_sp": 0.185,
+"touches": [
+[
+15,
+1.0
+],
+[
+16,
+0.75
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+250,
+169,
+31,
+644
+],
+"length_sp": 6.439,
+"area_sp2": 1.445,
+"angle_deg": 89.3,
+"thickness_sp": 0.187,
+"touches": [
+[
+12,
+0.31
+],
+[
+13,
+1.69
+],
+[
+14,
+1.0
+],
+[
+16,
+3.38
+],
+[
+19,
+1.38
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+256,
+138,
+144,
+112
+],
+"length_sp": 1.58,
+"area_sp2": 1.266,
+"angle_deg": 17.3,
+"thickness_sp": 0.895,
+"touches": [
+[
+14,
+0.75
+],
+[
+15,
+3.38
+],
+[
+22,
+0.69
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+269,
+1306,
+131,
+94
+],
+"length_sp": 1.423,
+"area_sp2": 1.156,
+"angle_deg": 8.9,
+"thickness_sp": 0.926,
+"touches": [
+[
+1,
+0.25
+],
+[
+18,
+16.62
+],
+[
+23,
+0.38
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+275,
+1294,
+106,
+106
+],
+"length_sp": 1.389,
+"area_sp2": 1.039,
+"angle_deg": 37.8,
+"thickness_sp": 0.79,
+"touches": [
+[
+1,
+0.12
+],
+[
+17,
+16.62
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+288,
+281,
+125,
+144
+],
+"length_sp": 1.494,
+"area_sp2": 1.449,
+"angle_deg": -86.6,
+"thickness_sp": 1.061,
+"touches": [
+[
+15,
+1.38
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+306,
+62,
+38,
+38
+],
+"length_sp": 0.416,
+"area_sp2": 0.121,
+"angle_deg": 45.0,
+"thickness_sp": 0.243,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+306,
+1206,
+50,
+44
+],
+"length_sp": 0.481,
+"area_sp2": 0.152,
+"angle_deg": -60.3,
+"thickness_sp": 0.326,
+"touches": []
+},
+{
+"kind": "horizontal",
+"box": [
+400,
+181,
+25,
+38
+],
+"length_sp": 0.378,
+"area_sp2": 0.062,
+"angle_deg": -87.1,
+"thickness_sp": 0.187,
+"touches": [
+[
+16,
+0.69
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+400,
+1325,
+906,
+75
+],
+"length_sp": 9.063,
+"area_sp2": 1.223,
+"angle_deg": -0.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+17,
+0.38
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+575,
+681,
+69,
+125
+],
+"length_sp": 1.268,
+"area_sp2": 0.523,
+"angle_deg": -84.8,
+"thickness_sp": 0.436,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+625,
+825,
+19,
+81
+],
+"length_sp": 0.819,
+"area_sp2": 0.129,
+"angle_deg": 86.4,
+"thickness_sp": 0.187,
+"touches": [
+[
+26,
+0.81
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+650,
+762,
+6,
+150
+],
+"length_sp": 1.5,
+"area_sp2": 0.094,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+25,
+0.81
+],
+[
+27,
+0.81
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+656,
+725,
+38,
+106
+],
+"length_sp": 1.09,
+"area_sp2": 0.199,
+"angle_deg": 80.9,
+"thickness_sp": 0.185,
+"touches": [
+[
+26,
+0.81
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+838,
+862,
+94,
+81
+],
+"length_sp": 1.138,
+"area_sp2": 0.441,
+"angle_deg": -35.2,
+"thickness_sp": 0.408,
+"touches": [
+[
+30,
+0.44
+],
+[
+31,
+0.12
+],
+[
+33,
+0.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+844,
+712,
+38,
+94
+],
+"length_sp": 0.943,
+"area_sp2": 0.219,
+"angle_deg": 88.2,
+"thickness_sp": 0.25,
+"touches": [
+[
+31,
+0.94
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+844,
+838,
+119,
+19
+],
+"length_sp": 1.19,
+"area_sp2": 0.207,
+"angle_deg": -1.1,
+"thickness_sp": 0.187,
+"touches": [
+[
+28,
+0.44
+],
+[
+31,
+1.5
+],
+[
+33,
+0.38
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+888,
+644,
+25,
+219
+],
+"length_sp": 2.189,
+"area_sp2": 0.516,
+"angle_deg": -89.4,
+"thickness_sp": 0.25,
+"touches": [
+[
+28,
+0.12
+],
+[
+29,
+0.94
+],
+[
+30,
+1.5
+],
+[
+32,
+0.62
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+919,
+675,
+19,
+62
+],
+"length_sp": 0.625,
+"area_sp2": 0.105,
+"angle_deg": -89.9,
+"thickness_sp": 0.187,
+"touches": [
+[
+31,
+0.62
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+925,
+862,
+38,
+44
+],
+"length_sp": 0.44,
+"area_sp2": 0.094,
+"angle_deg": -89.3,
+"thickness_sp": 0.187,
+"touches": [
+[
+28,
+0.06
+],
+[
+30,
+0.38
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1100,
+706,
+69,
+100
+],
+"length_sp": 1.004,
+"area_sp2": 0.504,
+"angle_deg": -89.2,
+"thickness_sp": 0.5,
+"touches": [
+[
+35,
+0.62
+]
+]
+},
+{
+"kind": "curve",
+"box": [
+1125,
+725,
+100,
+181
+],
+"length_sp": 2.04,
+"area_sp2": 0.703,
+"angle_deg": 66.9,
+"thickness_sp": 0.345,
+"touches": [
+[
+34,
+0.62
+]
+]
+}
+],
+"today": {
+"type": "unclear",
+"why": "right_stem_much_higher",
+"box": [
+38.0,
+56.0,
+144.0,
+425.0
+]
+}
+},
+"brahms_p4_oboe62": {
+"tag": "br014",
+"glyph": "glyph/4/0/1/3/2",
+"page_says": "flat",
+"role": "stacked",
+"cls": "accidentalFlat",
+"box": [
+62.0,
+312.0,
+166.0,
+582.0
+],
+"sp": 100.0,
+"shares": [
+[
+2,
+0.996
+],
+[
+3,
+0.996
+],
+[
+4,
+0.996
+],
+[
+5,
+0.996
+],
+[
+6,
+0.996
+],
+[
+8,
+0.33
+],
+[
+9,
+0.33
+],
+[
+10,
+0.33
+]
+],
+"blocked": [
+13,
+14,
+17,
+18
+],
+"rivals": [],
+"strokes": [
+{
+"kind": "vertical",
+"box": [
+0,
+0,
+25,
+1200
+],
+"length_sp": 12.0,
+"area_sp2": 3.0,
+"angle_deg": 90.0,
+"thickness_sp": 0.25,
+"touches": [
+[
+1,
+0.38
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+0,
+0,
+1306,
+6
+],
+"length_sp": 13.062,
+"area_sp2": 0.816,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+0,
+0.38
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+69,
+319,
+12,
+262
+],
+"length_sp": 2.625,
+"area_sp2": 0.324,
+"angle_deg": 90.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+8,
+0.06
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+69,
+456,
+106,
+12
+],
+"length_sp": 1.063,
+"area_sp2": 0.125,
+"angle_deg": -0.7,
+"thickness_sp": 0.125,
+"touches": [
+[
+8,
+0.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+88,
+312,
+6,
+100
+],
+"length_sp": 1.0,
+"area_sp2": 0.062,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+8,
+0.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+94,
+438,
+62,
+12
+],
+"length_sp": 0.625,
+"area_sp2": 0.059,
+"angle_deg": -1.1,
+"thickness_sp": 0.094,
+"touches": [
+[
+8,
+0.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+88,
+475,
+81,
+94
+],
+"length_sp": 1.215,
+"area_sp2": 0.352,
+"angle_deg": 49.8,
+"thickness_sp": 0.334,
+"touches": [
+[
+8,
+0.06
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+125,
+1112,
+25,
+88
+],
+"length_sp": 0.876,
+"area_sp2": 0.207,
+"angle_deg": 89.3,
+"thickness_sp": 0.25,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+144,
+194,
+25,
+238
+],
+"length_sp": 2.377,
+"area_sp2": 0.531,
+"angle_deg": 88.9,
+"thickness_sp": 0.25,
+"touches": [
+[
+2,
+0.06
+],
+[
+11,
+0.94
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+175,
+269,
+25,
+56
+],
+"length_sp": 0.58,
+"area_sp2": 0.117,
+"angle_deg": 83.5,
+"thickness_sp": 0.248,
+"touches": [
+[
+2,
+0.06
+],
+[
+11,
+0.94
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+169,
+381,
+25,
+44
+],
+"length_sp": 0.438,
+"area_sp2": 0.109,
+"angle_deg": 90.0,
+"thickness_sp": 0.25,
+"touches": [
+[
+2,
+0.06
+],
+[
+11,
+0.94
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+200,
+275,
+25,
+244
+],
+"length_sp": 2.442,
+"area_sp2": 0.523,
+"angle_deg": 88.3,
+"thickness_sp": 0.187,
+"touches": [
+[
+8,
+0.94
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+256,
+325,
+25,
+531
+],
+"length_sp": 5.313,
+"area_sp2": 1.133,
+"angle_deg": 89.4,
+"thickness_sp": 0.25,
+"touches": [
+[
+13,
+0.94
+],
+[
+14,
+1.0
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+281,
+288,
+119,
+119
+],
+"length_sp": 1.343,
+"area_sp2": 1.125,
+"angle_deg": 66.8,
+"thickness_sp": 0.919,
+"touches": [
+[
+12,
+0.94
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+288,
+438,
+131,
+125
+],
+"length_sp": 1.475,
+"area_sp2": 1.234,
+"angle_deg": 20.7,
+"thickness_sp": 0.994,
+"touches": [
+[
+12,
+1.0
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+306,
+206,
+50,
+44
+],
+"length_sp": 0.45,
+"area_sp2": 0.141,
+"angle_deg": -59.9,
+"thickness_sp": 0.27,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+312,
+1150,
+31,
+31
+],
+"length_sp": 0.375,
+"area_sp2": 0.082,
+"angle_deg": 50.4,
+"thickness_sp": 0.193,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+562,
+512,
+75,
+44
+],
+"length_sp": 0.753,
+"area_sp2": 0.258,
+"angle_deg": 5.4,
+"thickness_sp": 0.404,
+"touches": [
+[
+18,
+0.69
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+581,
+562,
+106,
+19
+],
+"length_sp": 1.063,
+"area_sp2": 0.195,
+"angle_deg": -0.4,
+"thickness_sp": 0.187,
+"touches": [
+[
+17,
+0.69
+],
+[
+19,
+0.94
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+588,
+588,
+94,
+119
+],
+"length_sp": 1.219,
+"area_sp2": 0.461,
+"angle_deg": 86.6,
+"thickness_sp": 0.25,
+"touches": [
+[
+18,
+0.94
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+844,
+656,
+44,
+62
+],
+"length_sp": 0.718,
+"area_sp2": 0.227,
+"angle_deg": -70.3,
+"thickness_sp": 0.412,
+"touches": [
+[
+22,
+0.44
+],
+[
+24,
+0.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+850,
+512,
+38,
+88
+],
+"length_sp": 0.875,
+"area_sp2": 0.207,
+"angle_deg": -88.8,
+"thickness_sp": 0.219,
+"touches": [
+[
+23,
+0.88
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+850,
+631,
+112,
+19
+],
+"length_sp": 1.125,
+"area_sp2": 0.203,
+"angle_deg": -0.0,
+"thickness_sp": 0.188,
+"touches": [
+[
+20,
+0.44
+],
+[
+23,
+0.75
+],
+[
+26,
+0.38
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+894,
+438,
+19,
+219
+],
+"length_sp": 2.189,
+"area_sp2": 0.371,
+"angle_deg": -89.1,
+"thickness_sp": 0.187,
+"touches": [
+[
+21,
+0.88
+],
+[
+22,
+0.75
+],
+[
+25,
+0.94
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+894,
+681,
+25,
+56
+],
+"length_sp": 0.592,
+"area_sp2": 0.098,
+"angle_deg": -76.8,
+"thickness_sp": 0.122,
+"touches": [
+[
+20,
+0.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+919,
+456,
+19,
+94
+],
+"length_sp": 0.937,
+"area_sp2": 0.129,
+"angle_deg": -89.1,
+"thickness_sp": 0.187,
+"touches": [
+[
+23,
+0.94
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+931,
+656,
+38,
+19
+],
+"length_sp": 0.395,
+"area_sp2": 0.055,
+"angle_deg": -12.5,
+"thickness_sp": 0.153,
+"touches": [
+[
+22,
+0.38
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1100,
+488,
+69,
+69
+],
+"length_sp": 0.823,
+"area_sp2": 0.285,
+"angle_deg": 59.5,
+"thickness_sp": 0.377,
+"touches": [
+[
+28,
+0.62
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1112,
+562,
+100,
+6
+],
+"length_sp": 1.0,
+"area_sp2": 0.062,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+27,
+0.62
+],
+[
+29,
+0.5
+],
+[
+31,
+0.19
+],
+[
+32,
+0.38
+],
+[
+33,
+0.19
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1119,
+575,
+50,
+38
+],
+"length_sp": 0.55,
+"area_sp2": 0.152,
+"angle_deg": -10.7,
+"thickness_sp": 0.307,
+"touches": [
+[
+28,
+0.5
+],
+[
+31,
+0.38
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1156,
+625,
+12,
+81
+],
+"length_sp": 0.814,
+"area_sp2": 0.086,
+"angle_deg": 87.6,
+"thickness_sp": 0.125,
+"touches": [
+[
+31,
+0.81
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1175,
+562,
+6,
+150
+],
+"length_sp": 1.5,
+"area_sp2": 0.094,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+28,
+0.19
+],
+[
+29,
+0.38
+],
+[
+30,
+0.81
+],
+[
+32,
+0.06
+],
+[
+33,
+0.62
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1181,
+525,
+38,
+31
+],
+"length_sp": 0.433,
+"area_sp2": 0.105,
+"angle_deg": -16.3,
+"thickness_sp": 0.27,
+"touches": [
+[
+28,
+0.38
+],
+[
+31,
+0.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1188,
+575,
+19,
+62
+],
+"length_sp": 0.636,
+"area_sp2": 0.09,
+"angle_deg": 83.1,
+"thickness_sp": 0.186,
+"touches": [
+[
+28,
+0.19
+],
+[
+31,
+0.62
+]
+]
+}
+],
+"today": {
+"type": "unclear",
+"why": "right_stem_much_higher",
+"box": [
+69.0,
+194.0,
+200.0,
+581.0
+]
+}
+},
+"brahms_p4_clarinet61_a": {
+"tag": "br014",
+"glyph": "glyph/4/0/2/2/7",
+"page_says": "flat",
+"role": "stacked",
+"cls": "accidentalFlat",
+"box": [
+43.0,
+349.0,
+143.0,
+714.0
+],
+"sp": 100.0,
+"shares": [
+[
+1,
+0.977
+],
+[
+2,
+0.977
+],
+[
+3,
+0.431
+],
+[
+4,
+0.431
+]
+],
+"blocked": [
+7,
+8
+],
+"rivals": [],
+"strokes": [
+{
+"kind": "vertical",
+"box": [
+0,
+0,
+25,
+1200
+],
+"length_sp": 12.0,
+"area_sp2": 2.742,
+"angle_deg": 90.0,
+"thickness_sp": 0.25,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+44,
+462,
+25,
+262
+],
+"length_sp": 2.627,
+"area_sp2": 0.594,
+"angle_deg": -89.0,
+"thickness_sp": 0.25,
+"touches": [
+[
+3,
+0.19
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+94,
+581,
+50,
+131
+],
+"length_sp": 1.313,
+"area_sp2": 0.445,
+"angle_deg": 78.7,
+"thickness_sp": 0.429,
+"touches": [
+[
+3,
+0.19
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+106,
+319,
+12,
+262
+],
+"length_sp": 2.625,
+"area_sp2": 0.324,
+"angle_deg": -90.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+1,
+0.19
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+125,
+438,
+75,
+131
+],
+"length_sp": 1.372,
+"area_sp2": 0.555,
+"angle_deg": 79.2,
+"thickness_sp": 0.43,
+"touches": [
+[
+1,
+0.19
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+106,
+1138,
+31,
+62
+],
+"length_sp": 0.627,
+"area_sp2": 0.152,
+"angle_deg": 89.5,
+"thickness_sp": 0.25,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+238,
+475,
+25,
+488
+],
+"length_sp": 4.875,
+"area_sp2": 1.012,
+"angle_deg": -89.6,
+"thickness_sp": 0.25,
+"touches": [
+[
+7,
+0.94
+],
+[
+8,
+1.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+256,
+438,
+112,
+119
+],
+"length_sp": 1.461,
+"area_sp2": 1.172,
+"angle_deg": 53.4,
+"thickness_sp": 0.853,
+"touches": [
+[
+6,
+0.94
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+269,
+581,
+112,
+131
+],
+"length_sp": 1.314,
+"area_sp2": 1.254,
+"angle_deg": 87.4,
+"thickness_sp": 0.999,
+"touches": [
+[
+6,
+1.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+288,
+312,
+38,
+38
+],
+"length_sp": 0.458,
+"area_sp2": 0.121,
+"angle_deg": 42.5,
+"thickness_sp": 0.253,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+288,
+1181,
+38,
+19
+],
+"length_sp": 0.393,
+"area_sp2": 0.059,
+"angle_deg": 10.6,
+"thickness_sp": 0.184,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+562,
+512,
+69,
+50
+],
+"length_sp": 0.71,
+"area_sp2": 0.262,
+"angle_deg": 9.6,
+"thickness_sp": 0.431,
+"touches": [
+[
+12,
+0.62
+],
+[
+14,
+0.06
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+575,
+569,
+100,
+12
+],
+"length_sp": 1.0,
+"area_sp2": 0.125,
+"angle_deg": -0.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+11,
+0.62
+],
+[
+13,
+0.44
+],
+[
+14,
+0.25
+],
+[
+15,
+0.38
+],
+[
+16,
+0.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+581,
+588,
+44,
+25
+],
+"length_sp": 0.451,
+"area_sp2": 0.086,
+"angle_deg": -4.4,
+"thickness_sp": 0.187,
+"touches": [
+[
+12,
+0.44
+],
+[
+14,
+0.25
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+631,
+569,
+6,
+150
+],
+"length_sp": 1.5,
+"area_sp2": 0.094,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+11,
+0.06
+],
+[
+12,
+0.25
+],
+[
+13,
+0.25
+],
+[
+15,
+0.06
+],
+[
+16,
+0.69
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+644,
+538,
+38,
+25
+],
+"length_sp": 0.424,
+"area_sp2": 0.07,
+"angle_deg": 24.3,
+"thickness_sp": 0.199,
+"touches": [
+[
+12,
+0.38
+],
+[
+14,
+0.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+644,
+588,
+25,
+69
+],
+"length_sp": 0.712,
+"area_sp2": 0.109,
+"angle_deg": 78.4,
+"thickness_sp": 0.122,
+"touches": [
+[
+12,
+0.25
+],
+[
+14,
+0.69
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+850,
+538,
+31,
+75
+],
+"length_sp": 0.76,
+"area_sp2": 0.164,
+"angle_deg": 86.4,
+"thickness_sp": 0.25,
+"touches": [
+[
+20,
+0.75
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+850,
+669,
+81,
+81
+],
+"length_sp": 1.121,
+"area_sp2": 0.328,
+"angle_deg": -48.8,
+"thickness_sp": 0.329,
+"touches": [
+[
+19,
+0.44
+],
+[
+20,
+0.19
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+856,
+656,
+106,
+6
+],
+"length_sp": 1.062,
+"area_sp2": 0.066,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+18,
+0.44
+],
+[
+20,
+0.44
+],
+[
+22,
+0.38
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+888,
+456,
+31,
+219
+],
+"length_sp": 2.191,
+"area_sp2": 0.582,
+"angle_deg": -87.9,
+"thickness_sp": 0.312,
+"touches": [
+[
+17,
+0.75
+],
+[
+18,
+0.19
+],
+[
+19,
+0.44
+],
+[
+21,
+0.69
+],
+[
+22,
+0.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+925,
+488,
+31,
+69
+],
+"length_sp": 0.701,
+"area_sp2": 0.152,
+"angle_deg": 85.1,
+"thickness_sp": 0.249,
+"touches": [
+[
+20,
+0.69
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+925,
+669,
+38,
+44
+],
+"length_sp": 0.505,
+"area_sp2": 0.09,
+"angle_deg": -67.2,
+"thickness_sp": 0.173,
+"touches": [
+[
+19,
+0.38
+],
+[
+20,
+0.06
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1200,
+569,
+6,
+150
+],
+"length_sp": 1.5,
+"area_sp2": 0.094,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": []
+},
+{
+"kind": "horizontal",
+"box": [
+1138,
+569,
+106,
+12
+],
+"length_sp": 1.063,
+"area_sp2": 0.129,
+"angle_deg": -0.3,
+"thickness_sp": 0.125,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+1125,
+519,
+69,
+50
+],
+"length_sp": 0.719,
+"area_sp2": 0.262,
+"angle_deg": 8.9,
+"thickness_sp": 0.432,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+1206,
+531,
+38,
+31
+],
+"length_sp": 0.462,
+"area_sp2": 0.07,
+"angle_deg": 34.9,
+"thickness_sp": 0.179,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+1144,
+588,
+50,
+31
+],
+"length_sp": 0.513,
+"area_sp2": 0.133,
+"angle_deg": -3.1,
+"thickness_sp": 0.25,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+1212,
+588,
+25,
+44
+],
+"length_sp": 0.477,
+"area_sp2": 0.082,
+"angle_deg": 71.7,
+"thickness_sp": 0.237,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+1181,
+631,
+12,
+81
+],
+"length_sp": 0.814,
+"area_sp2": 0.09,
+"angle_deg": 88.2,
+"thickness_sp": 0.125,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+1300,
+281,
+6,
+362
+],
+"length_sp": 3.625,
+"area_sp2": 0.227,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+31,
+0.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1300,
+650,
+6,
+88
+],
+"length_sp": 0.875,
+"area_sp2": 0.055,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+30,
+0.06
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1300,
+975,
+6,
+225
+],
+"length_sp": 2.25,
+"area_sp2": 0.141,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": []
+}
+],
+"today": {
+"type": "unclear",
+"why": "right_stem_much_higher",
+"box": [
+44.0,
+319.0,
+200.0,
+724.0
+]
+}
+},
+"brahms_p4_clarinet61_b": {
+"tag": "br014",
+"glyph": "glyph/4/0/2/2/12",
+"page_says": "flat",
+"role": "stacked",
+"cls": "accidentalFlat",
+"box": [
+38.0,
+447.0,
+140.0,
+718.0
+],
+"sp": 100.0,
+"shares": [
+[
+1,
+0.951
+],
+[
+2,
+0.951
+],
+[
+3,
+0.249
+],
+[
+4,
+0.249
+]
+],
+"blocked": [
+7,
+8
+],
+"rivals": [],
+"strokes": [
+{
+"kind": "vertical",
+"box": [
+0,
+0,
+25,
+1200
+],
+"length_sp": 12.0,
+"area_sp2": 2.742,
+"angle_deg": 90.0,
+"thickness_sp": 0.25,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+44,
+462,
+25,
+262
+],
+"length_sp": 2.627,
+"area_sp2": 0.594,
+"angle_deg": -89.0,
+"thickness_sp": 0.25,
+"touches": [
+[
+3,
+0.19
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+94,
+581,
+50,
+131
+],
+"length_sp": 1.313,
+"area_sp2": 0.445,
+"angle_deg": 78.7,
+"thickness_sp": 0.429,
+"touches": [
+[
+3,
+0.19
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+106,
+319,
+12,
+262
+],
+"length_sp": 2.625,
+"area_sp2": 0.324,
+"angle_deg": -90.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+1,
+0.19
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+125,
+438,
+75,
+131
+],
+"length_sp": 1.372,
+"area_sp2": 0.555,
+"angle_deg": 79.2,
+"thickness_sp": 0.43,
+"touches": [
+[
+1,
+0.19
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+106,
+1138,
+31,
+62
+],
+"length_sp": 0.627,
+"area_sp2": 0.152,
+"angle_deg": 89.5,
+"thickness_sp": 0.25,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+238,
+475,
+25,
+488
+],
+"length_sp": 4.875,
+"area_sp2": 1.012,
+"angle_deg": -89.6,
+"thickness_sp": 0.25,
+"touches": [
+[
+7,
+0.94
+],
+[
+8,
+1.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+256,
+438,
+112,
+119
+],
+"length_sp": 1.461,
+"area_sp2": 1.172,
+"angle_deg": 53.4,
+"thickness_sp": 0.853,
+"touches": [
+[
+6,
+0.94
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+269,
+581,
+112,
+131
+],
+"length_sp": 1.314,
+"area_sp2": 1.254,
+"angle_deg": 87.4,
+"thickness_sp": 0.999,
+"touches": [
+[
+6,
+1.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+288,
+312,
+38,
+38
+],
+"length_sp": 0.458,
+"area_sp2": 0.121,
+"angle_deg": 42.5,
+"thickness_sp": 0.253,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+288,
+1181,
+38,
+19
+],
+"length_sp": 0.393,
+"area_sp2": 0.059,
+"angle_deg": 10.6,
+"thickness_sp": 0.184,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+562,
+512,
+69,
+50
+],
+"length_sp": 0.71,
+"area_sp2": 0.262,
+"angle_deg": 9.6,
+"thickness_sp": 0.431,
+"touches": [
+[
+12,
+0.62
+],
+[
+14,
+0.06
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+575,
+569,
+100,
+12
+],
+"length_sp": 1.0,
+"area_sp2": 0.125,
+"angle_deg": -0.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+11,
+0.62
+],
+[
+13,
+0.44
+],
+[
+14,
+0.25
+],
+[
+15,
+0.38
+],
+[
+16,
+0.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+581,
+588,
+44,
+25
+],
+"length_sp": 0.451,
+"area_sp2": 0.086,
+"angle_deg": -4.4,
+"thickness_sp": 0.187,
+"touches": [
+[
+12,
+0.44
+],
+[
+14,
+0.25
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+631,
+569,
+6,
+150
+],
+"length_sp": 1.5,
+"area_sp2": 0.094,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+11,
+0.06
+],
+[
+12,
+0.25
+],
+[
+13,
+0.25
+],
+[
+15,
+0.06
+],
+[
+16,
+0.69
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+644,
+538,
+38,
+25
+],
+"length_sp": 0.424,
+"area_sp2": 0.07,
+"angle_deg": 24.3,
+"thickness_sp": 0.199,
+"touches": [
+[
+12,
+0.38
+],
+[
+14,
+0.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+644,
+588,
+25,
+69
+],
+"length_sp": 0.712,
+"area_sp2": 0.109,
+"angle_deg": 78.4,
+"thickness_sp": 0.122,
+"touches": [
+[
+12,
+0.25
+],
+[
+14,
+0.69
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+850,
+538,
+31,
+75
+],
+"length_sp": 0.76,
+"area_sp2": 0.164,
+"angle_deg": 86.4,
+"thickness_sp": 0.25,
+"touches": [
+[
+20,
+0.75
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+850,
+669,
+81,
+81
+],
+"length_sp": 1.121,
+"area_sp2": 0.328,
+"angle_deg": -48.8,
+"thickness_sp": 0.329,
+"touches": [
+[
+19,
+0.44
+],
+[
+20,
+0.19
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+856,
+656,
+106,
+6
+],
+"length_sp": 1.062,
+"area_sp2": 0.066,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+18,
+0.44
+],
+[
+20,
+0.44
+],
+[
+22,
+0.38
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+888,
+456,
+31,
+219
+],
+"length_sp": 2.191,
+"area_sp2": 0.582,
+"angle_deg": -87.9,
+"thickness_sp": 0.312,
+"touches": [
+[
+17,
+0.75
+],
+[
+18,
+0.19
+],
+[
+19,
+0.44
+],
+[
+21,
+0.69
+],
+[
+22,
+0.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+925,
+488,
+31,
+69
+],
+"length_sp": 0.701,
+"area_sp2": 0.152,
+"angle_deg": 85.1,
+"thickness_sp": 0.249,
+"touches": [
+[
+20,
+0.69
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+925,
+669,
+38,
+44
+],
+"length_sp": 0.505,
+"area_sp2": 0.09,
+"angle_deg": -67.2,
+"thickness_sp": 0.173,
+"touches": [
+[
+19,
+0.38
+],
+[
+20,
+0.06
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1200,
+569,
+6,
+150
+],
+"length_sp": 1.5,
+"area_sp2": 0.094,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": []
+},
+{
+"kind": "horizontal",
+"box": [
+1138,
+569,
+106,
+12
+],
+"length_sp": 1.063,
+"area_sp2": 0.129,
+"angle_deg": -0.3,
+"thickness_sp": 0.125,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+1125,
+519,
+69,
+50
+],
+"length_sp": 0.719,
+"area_sp2": 0.262,
+"angle_deg": 8.9,
+"thickness_sp": 0.432,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+1206,
+531,
+38,
+31
+],
+"length_sp": 0.462,
+"area_sp2": 0.07,
+"angle_deg": 34.9,
+"thickness_sp": 0.179,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+1144,
+588,
+50,
+31
+],
+"length_sp": 0.513,
+"area_sp2": 0.133,
+"angle_deg": -3.1,
+"thickness_sp": 0.25,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+1212,
+588,
+25,
+44
+],
+"length_sp": 0.477,
+"area_sp2": 0.082,
+"angle_deg": 71.7,
+"thickness_sp": 0.237,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+1181,
+631,
+12,
+81
+],
+"length_sp": 0.814,
+"area_sp2": 0.09,
+"angle_deg": 88.2,
+"thickness_sp": 0.125,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+1300,
+281,
+6,
+362
+],
+"length_sp": 3.625,
+"area_sp2": 0.227,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+31,
+0.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1300,
+650,
+6,
+88
+],
+"length_sp": 0.875,
+"area_sp2": 0.055,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+30,
+0.06
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1300,
+975,
+6,
+225
+],
+"length_sp": 2.25,
+"area_sp2": 0.141,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": []
+}
+],
+"today": {
+"type": "unclear",
+"why": "right_stem_much_higher",
+"box": [
+44.0,
+319.0,
+200.0,
+724.0
+]
+}
+},
+"brahms_p4_violin61": {
+"tag": "br014",
+"glyph": "glyph/4/0/9/2/9",
+"page_says": "flat",
+"role": "stacked",
+"cls": "accidentalFlat",
+"box": [
+51.0,
+343.0,
+154.0,
+615.0
+],
+"sp": 100.0,
+"shares": [
+[
+1,
+0.944
+],
+[
+2,
+0.197
+],
+[
+3,
+0.197
+],
+[
+4,
+0.197
+],
+[
+5,
+0.197
+],
+[
+6,
+1.0
+]
+],
+"blocked": [
+8,
+9,
+18
+],
+"rivals": [
+"accidentalDoubleFlat"
+],
+"strokes": [
+{
+"kind": "vertical",
+"box": [
+0,
+388,
+12,
+812
+],
+"length_sp": 8.125,
+"area_sp2": 0.996,
+"angle_deg": 90.0,
+"thickness_sp": 0.125,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+56,
+362,
+19,
+269
+],
+"length_sp": 2.688,
+"area_sp2": 0.492,
+"angle_deg": 89.9,
+"thickness_sp": 0.187,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+100,
+162,
+25,
+262
+],
+"length_sp": 2.626,
+"area_sp2": 0.582,
+"angle_deg": 89.1,
+"thickness_sp": 0.25,
+"touches": []
+},
+{
+"kind": "horizontal",
+"box": [
+106,
+306,
+100,
+6
+],
+"length_sp": 1.0,
+"area_sp2": 0.062,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+131,
+281,
+62,
+19
+],
+"length_sp": 0.627,
+"area_sp2": 0.09,
+"angle_deg": -2.6,
+"thickness_sp": 0.125,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+144,
+319,
+56,
+88
+],
+"length_sp": 1.006,
+"area_sp2": 0.309,
+"angle_deg": 66.9,
+"thickness_sp": 0.345,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+106,
+481,
+50,
+125
+],
+"length_sp": 1.308,
+"area_sp2": 0.367,
+"angle_deg": 73.4,
+"thickness_sp": 0.24,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+219,
+319,
+25,
+550
+],
+"length_sp": 5.5,
+"area_sp2": 0.93,
+"angle_deg": 89.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+8,
+1.0
+],
+[
+9,
+1.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+244,
+288,
+119,
+119
+],
+"length_sp": 1.405,
+"area_sp2": 1.195,
+"angle_deg": 67.3,
+"thickness_sp": 0.98,
+"touches": [
+[
+7,
+1.0
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+250,
+481,
+112,
+125
+],
+"length_sp": 1.47,
+"area_sp2": 1.266,
+"angle_deg": 71.2,
+"thickness_sp": 1.006,
+"touches": [
+[
+7,
+1.25
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+344,
+1081,
+19,
+119
+],
+"length_sp": 1.188,
+"area_sp2": 0.219,
+"angle_deg": -89.7,
+"thickness_sp": 0.187,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+394,
+319,
+56,
+44
+],
+"length_sp": 0.574,
+"area_sp2": 0.191,
+"angle_deg": -6.8,
+"thickness_sp": 0.372,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+412,
+525,
+44,
+44
+],
+"length_sp": 0.438,
+"area_sp2": 0.16,
+"angle_deg": -0.0,
+"thickness_sp": 0.375,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+712,
+544,
+19,
+244
+],
+"length_sp": 2.44,
+"area_sp2": 0.383,
+"angle_deg": 88.5,
+"thickness_sp": 0.187,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+762,
+625,
+25,
+238
+],
+"length_sp": 2.376,
+"area_sp2": 0.574,
+"angle_deg": 89.5,
+"thickness_sp": 0.25,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+738,
+625,
+19,
+50
+],
+"length_sp": 0.504,
+"area_sp2": 0.09,
+"angle_deg": 87.9,
+"thickness_sp": 0.187,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+700,
+681,
+6,
+100
+],
+"length_sp": 1.0,
+"area_sp2": 0.062,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+731,
+731,
+25,
+44
+],
+"length_sp": 0.454,
+"area_sp2": 0.098,
+"angle_deg": 84.3,
+"thickness_sp": 0.249,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+831,
+638,
+112,
+119
+],
+"length_sp": 1.479,
+"area_sp2": 1.152,
+"angle_deg": 50.0,
+"thickness_sp": 0.814,
+"touches": [
+[
+19,
+1.0
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+950,
+350,
+19,
+381
+],
+"length_sp": 3.813,
+"area_sp2": 0.594,
+"angle_deg": 89.3,
+"thickness_sp": 0.187,
+"touches": [
+[
+18,
+1.0
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1012,
+619,
+38,
+50
+],
+"length_sp": 0.513,
+"area_sp2": 0.145,
+"angle_deg": -66.0,
+"thickness_sp": 0.314,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+1288,
+394,
+19,
+806
+],
+"length_sp": 8.063,
+"area_sp2": 1.406,
+"angle_deg": 89.8,
+"thickness_sp": 0.187,
+"touches": []
+}
+],
+"today": {
+"type": "unclear",
+"why": "right_stem_much_higher",
+"box": [
+56.0,
+162.0,
+206.0,
+631.0
+]
+}
+},
+"brahms_p4_violin62": {
+"tag": "br014",
+"glyph": "glyph/4/0/9/3/8",
+"page_says": "flat",
+"role": "stacked",
+"cls": "accidentalFlat",
+"box": [
+50.0,
+307.0,
+153.0,
+580.0
+],
+"sp": 100.0,
+"shares": [
+[
+1,
+0.972
+],
+[
+2,
+0.972
+],
+[
+3,
+0.972
+],
+[
+4,
+0.972
+],
+[
+6,
+0.133
+],
+[
+7,
+0.133
+],
+[
+8,
+0.133
+],
+[
+9,
+0.133
+]
+],
+"blocked": [
+11,
+12,
+15
+],
+"rivals": [],
+"strokes": [
+{
+"kind": "vertical",
+"box": [
+0,
+394,
+19,
+806
+],
+"length_sp": 8.063,
+"area_sp2": 1.117,
+"angle_deg": 89.7,
+"thickness_sp": 0.125,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+56,
+319,
+25,
+256
+],
+"length_sp": 2.566,
+"area_sp2": 0.586,
+"angle_deg": 88.9,
+"thickness_sp": 0.25,
+"touches": [
+[
+6,
+0.25
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+62,
+462,
+100,
+6
+],
+"length_sp": 1.0,
+"area_sp2": 0.062,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+6,
+0.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+88,
+438,
+62,
+19
+],
+"length_sp": 0.633,
+"area_sp2": 0.102,
+"angle_deg": -4.3,
+"thickness_sp": 0.187,
+"touches": [
+[
+6,
+0.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+81,
+475,
+75,
+88
+],
+"length_sp": 1.126,
+"area_sp2": 0.375,
+"angle_deg": 47.9,
+"thickness_sp": 0.348,
+"touches": [
+[
+6,
+0.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+125,
+1162,
+31,
+38
+],
+"length_sp": 0.399,
+"area_sp2": 0.105,
+"angle_deg": 81.7,
+"thickness_sp": 0.309,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+138,
+200,
+19,
+238
+],
+"length_sp": 2.376,
+"area_sp2": 0.426,
+"angle_deg": 89.6,
+"thickness_sp": 0.187,
+"touches": [
+[
+1,
+0.25
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+194,
+281,
+25,
+238
+],
+"length_sp": 2.377,
+"area_sp2": 0.535,
+"angle_deg": 89.0,
+"thickness_sp": 0.25,
+"touches": [
+[
+1,
+0.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+162,
+275,
+31,
+56
+],
+"length_sp": 0.577,
+"area_sp2": 0.16,
+"angle_deg": 86.6,
+"thickness_sp": 0.312,
+"touches": [
+[
+1,
+0.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+162,
+381,
+25,
+44
+],
+"length_sp": 0.438,
+"area_sp2": 0.109,
+"angle_deg": 90.0,
+"thickness_sp": 0.25,
+"touches": [
+[
+1,
+0.25
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+256,
+319,
+19,
+519
+],
+"length_sp": 5.188,
+"area_sp2": 0.922,
+"angle_deg": 89.9,
+"thickness_sp": 0.187,
+"touches": [
+[
+11,
+1.06
+],
+[
+12,
+1.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+275,
+288,
+119,
+125
+],
+"length_sp": 1.411,
+"area_sp2": 1.168,
+"angle_deg": 70.6,
+"thickness_sp": 0.973,
+"touches": [
+[
+10,
+1.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+281,
+438,
+100,
+125
+],
+"length_sp": 1.331,
+"area_sp2": 1.07,
+"angle_deg": 70.7,
+"thickness_sp": 0.944,
+"touches": [
+[
+10,
+1.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+419,
+300,
+50,
+44
+],
+"length_sp": 0.524,
+"area_sp2": 0.184,
+"angle_deg": 9.1,
+"thickness_sp": 0.401,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+419,
+419,
+56,
+50
+],
+"length_sp": 0.591,
+"area_sp2": 0.227,
+"angle_deg": -24.8,
+"thickness_sp": 0.454,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+838,
+588,
+112,
+125
+],
+"length_sp": 1.481,
+"area_sp2": 1.25,
+"angle_deg": 73.9,
+"thickness_sp": 1.021,
+"touches": [
+[
+16,
+1.25
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+956,
+331,
+25,
+388
+],
+"length_sp": 3.879,
+"area_sp2": 0.645,
+"angle_deg": 88.1,
+"thickness_sp": 0.156,
+"touches": [
+[
+15,
+1.25
+],
+[
+17,
+0.81
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+956,
+375,
+6,
+81
+],
+"length_sp": 0.812,
+"area_sp2": 0.051,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+16,
+0.81
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1019,
+631,
+50,
+44
+],
+"length_sp": 0.53,
+"area_sp2": 0.191,
+"angle_deg": 7.8,
+"thickness_sp": 0.433,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+1300,
+400,
+19,
+800
+],
+"length_sp": 8.0,
+"area_sp2": 1.5,
+"angle_deg": 90.0,
+"thickness_sp": 0.188,
+"touches": []
+}
+],
+"today": {
+"type": "unclear",
+"why": "right_stem_much_higher",
+"box": [
+56.0,
+200.0,
+162.0,
+575.0
+]
+}
+},
+"brahms_p1_viola13": {
+"tag": "br014",
+"glyph": "glyph/1/0/11/5/7",
+"page_says": "flat",
+"role": "stacked",
+"cls": "accidentalFlat",
+"box": [
+495.0,
+507.0,
+609.0,
+748.0
+],
+"sp": 92.0,
+"shares": [
+[
+10,
+0.944
+],
+[
+11,
+1.0
+],
+[
+13,
+0.239
+]
+],
+"blocked": [
+3,
+4,
+5,
+17,
+25,
+34
+],
+"rivals": [],
+"strokes": [
+{
+"kind": "vertical",
+"box": [
+6,
+0,
+40,
+1288
+],
+"length_sp": 14.001,
+"area_sp2": 5.188,
+"angle_deg": -89.8,
+"thickness_sp": 0.375,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+104,
+0,
+52,
+46
+],
+"length_sp": 0.613,
+"area_sp2": 0.246,
+"angle_deg": -16.4,
+"thickness_sp": 0.42,
+"touches": [
+[
+2,
+0.44
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+161,
+0,
+23,
+126
+],
+"length_sp": 1.38,
+"area_sp2": 0.309,
+"angle_deg": -88.1,
+"thickness_sp": 0.25,
+"touches": [
+[
+1,
+0.44
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+218,
+811,
+109,
+121
+],
+"length_sp": 1.373,
+"area_sp2": 1.297,
+"angle_deg": 84.5,
+"thickness_sp": 1.058,
+"touches": [
+[
+6,
+1.12
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+230,
+0,
+104,
+12
+],
+"length_sp": 1.125,
+"area_sp2": 0.137,
+"angle_deg": 0.3,
+"thickness_sp": 0.125,
+"touches": [
+[
+5,
+0.81
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+236,
+17,
+75,
+17
+],
+"length_sp": 0.812,
+"area_sp2": 0.113,
+"angle_deg": 0.5,
+"thickness_sp": 0.125,
+"touches": [
+[
+4,
+0.81
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+328,
+540,
+23,
+368
+],
+"length_sp": 4.003,
+"area_sp2": 0.836,
+"angle_deg": 89.1,
+"thickness_sp": 0.187,
+"touches": [
+[
+3,
+1.12
+],
+[
+7,
+0.69
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+356,
+615,
+58,
+132
+],
+"length_sp": 1.524,
+"area_sp2": 0.395,
+"angle_deg": -67.5,
+"thickness_sp": 0.346,
+"touches": [
+[
+6,
+0.69
+],
+[
+8,
+0.5
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+414,
+713,
+6,
+138
+],
+"length_sp": 1.5,
+"area_sp2": 0.094,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+7,
+0.5
+],
+[
+9,
+1.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+426,
+724,
+12,
+115
+],
+"length_sp": 1.25,
+"area_sp2": 0.094,
+"angle_deg": -89.7,
+"thickness_sp": 0.062,
+"touches": [
+[
+8,
+1.25
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+500,
+512,
+23,
+253
+],
+"length_sp": 2.751,
+"area_sp2": 0.633,
+"angle_deg": 89.3,
+"thickness_sp": 0.25,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+546,
+627,
+52,
+115
+],
+"length_sp": 1.308,
+"area_sp2": 0.531,
+"angle_deg": 79.9,
+"thickness_sp": 0.431,
+"touches": []
+},
+{
+"kind": "horizontal",
+"box": [
+575,
+391,
+109,
+23
+],
+"length_sp": 1.193,
+"area_sp2": 0.273,
+"angle_deg": -1.7,
+"thickness_sp": 0.25,
+"touches": [
+[
+13,
+2.12
+],
+[
+18,
+0.5
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+586,
+391,
+34,
+178
+],
+"length_sp": 1.938,
+"area_sp2": 0.719,
+"angle_deg": -89.9,
+"thickness_sp": 0.375,
+"touches": [
+[
+12,
+2.12
+],
+[
+14,
+0.44
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+592,
+483,
+92,
+6
+],
+"length_sp": 1.0,
+"area_sp2": 0.062,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+13,
+0.44
+],
+[
+18,
+0.38
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+610,
+632,
+23,
+345
+],
+"length_sp": 3.75,
+"area_sp2": 0.766,
+"angle_deg": -89.6,
+"thickness_sp": 0.25,
+"touches": [
+[
+16,
+3.44
+],
+[
+17,
+1.25
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+610,
+908,
+270,
+58
+],
+"length_sp": 2.94,
+"area_sp2": 1.816,
+"angle_deg": -0.2,
+"thickness_sp": 0.625,
+"touches": [
+[
+15,
+3.44
+],
+[
+24,
+3.38
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+632,
+627,
+109,
+121
+],
+"length_sp": 1.713,
+"area_sp2": 1.406,
+"angle_deg": 59.1,
+"thickness_sp": 1.019,
+"touches": [
+[
+15,
+1.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+650,
+420,
+46,
+58
+],
+"length_sp": 0.658,
+"area_sp2": 0.262,
+"angle_deg": 85.4,
+"thickness_sp": 0.436,
+"touches": [
+[
+12,
+0.5
+],
+[
+14,
+0.38
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+702,
+385,
+69,
+121
+],
+"length_sp": 1.34,
+"area_sp2": 0.559,
+"angle_deg": -85.0,
+"thickness_sp": 0.374,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+719,
+339,
+34,
+29
+],
+"length_sp": 0.375,
+"area_sp2": 0.109,
+"angle_deg": -0.0,
+"thickness_sp": 0.312,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+782,
+408,
+86,
+69
+],
+"length_sp": 1.126,
+"area_sp2": 0.438,
+"angle_deg": 42.1,
+"thickness_sp": 0.371,
+"touches": [
+[
+22,
+0.44
+],
+[
+23,
+0.94
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+782,
+483,
+98,
+12
+],
+"length_sp": 1.063,
+"area_sp2": 0.129,
+"angle_deg": 0.3,
+"thickness_sp": 0.125,
+"touches": [
+[
+21,
+0.44
+],
+[
+27,
+0.06
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+788,
+397,
+92,
+6
+],
+"length_sp": 1.0,
+"area_sp2": 0.062,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+21,
+0.94
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+851,
+632,
+23,
+345
+],
+"length_sp": 3.751,
+"area_sp2": 0.832,
+"angle_deg": 89.5,
+"thickness_sp": 0.25,
+"touches": [
+[
+16,
+3.38
+],
+[
+25,
+1.31
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+880,
+627,
+104,
+121
+],
+"length_sp": 1.521,
+"area_sp2": 1.371,
+"angle_deg": 75.7,
+"thickness_sp": 1.09,
+"touches": [
+[
+24,
+1.31
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+886,
+414,
+34,
+23
+],
+"length_sp": 0.399,
+"area_sp2": 0.066,
+"angle_deg": 18.8,
+"thickness_sp": 0.178,
+"touches": [
+[
+27,
+0.31
+],
+[
+29,
+0.38
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+886,
+414,
+86,
+69
+],
+"length_sp": 1.158,
+"area_sp2": 0.328,
+"angle_deg": 48.2,
+"thickness_sp": 0.326,
+"touches": [
+[
+22,
+0.06
+],
+[
+26,
+0.31
+],
+[
+29,
+0.44
+],
+[
+30,
+0.44
+],
+[
+31,
+0.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+891,
+391,
+80,
+6
+],
+"length_sp": 0.875,
+"area_sp2": 0.055,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+29,
+0.88
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+891,
+402,
+92,
+6
+],
+"length_sp": 1.0,
+"area_sp2": 0.062,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+26,
+0.38
+],
+[
+27,
+0.44
+],
+[
+28,
+0.88
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+891,
+489,
+92,
+6
+],
+"length_sp": 1.0,
+"area_sp2": 0.062,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+27,
+0.44
+],
+[
+31,
+0.38
+],
+[
+32,
+0.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+943,
+454,
+34,
+29
+],
+"length_sp": 0.423,
+"area_sp2": 0.082,
+"angle_deg": 38.9,
+"thickness_sp": 0.194,
+"touches": [
+[
+27,
+0.06
+],
+[
+30,
+0.38
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+989,
+477,
+40,
+34
+],
+"length_sp": 0.452,
+"area_sp2": 0.129,
+"angle_deg": -9.1,
+"thickness_sp": 0.309,
+"touches": [
+[
+30,
+0.06
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1092,
+632,
+23,
+362
+],
+"length_sp": 3.939,
+"area_sp2": 0.926,
+"angle_deg": 89.6,
+"thickness_sp": 0.25,
+"touches": [
+[
+34,
+1.25
+],
+[
+35,
+0.62
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1121,
+627,
+80,
+115
+],
+"length_sp": 1.253,
+"area_sp2": 1.012,
+"angle_deg": -89.8,
+"thickness_sp": 0.812,
+"touches": [
+[
+33,
+1.25
+],
+[
+36,
+1.31
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1121,
+811,
+75,
+132
+],
+"length_sp": 1.624,
+"area_sp2": 0.48,
+"angle_deg": 56.9,
+"thickness_sp": 0.314,
+"touches": [
+[
+33,
+0.62
+],
+[
+36,
+0.62
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1202,
+638,
+23,
+224
+],
+"length_sp": 2.438,
+"area_sp2": 0.539,
+"angle_deg": -89.5,
+"thickness_sp": 0.25,
+"touches": [
+[
+34,
+1.31
+],
+[
+35,
+0.62
+]
+]
+},
+{
+"kind": "curve",
+"box": [
+1438,
+1259,
+184,
+29
+],
+"length_sp": 2.009,
+"area_sp2": 0.348,
+"angle_deg": -2.3,
+"thickness_sp": 0.187,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+1478,
+627,
+63,
+63
+],
+"length_sp": 0.703,
+"area_sp2": 0.332,
+"angle_deg": 87.6,
+"thickness_sp": 0.5,
+"touches": [
+[
+39,
+0.69
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1484,
+696,
+109,
+46
+],
+"length_sp": 1.189,
+"area_sp2": 0.523,
+"angle_deg": -0.5,
+"thickness_sp": 0.5,
+"touches": [
+[
+38,
+0.69
+],
+[
+41,
+0.56
+],
+[
+42,
+0.31
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1530,
+770,
+12,
+69
+],
+"length_sp": 0.751,
+"area_sp2": 0.086,
+"angle_deg": 88.6,
+"thickness_sp": 0.125,
+"touches": [
+[
+41,
+0.75
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1547,
+702,
+6,
+138
+],
+"length_sp": 1.5,
+"area_sp2": 0.094,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+39,
+0.56
+],
+[
+40,
+0.75
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1564,
+667,
+29,
+23
+],
+"length_sp": 0.336,
+"area_sp2": 0.059,
+"angle_deg": 14.7,
+"thickness_sp": 0.181,
+"touches": [
+[
+39,
+0.31
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1593,
+1208,
+34,
+29
+],
+"length_sp": 0.399,
+"area_sp2": 0.086,
+"angle_deg": -22.7,
+"thickness_sp": 0.231,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+1656,
+1259,
+86,
+29
+],
+"length_sp": 0.941,
+"area_sp2": 0.254,
+"angle_deg": 1.1,
+"thickness_sp": 0.312,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+1725,
+627,
+58,
+115
+],
+"length_sp": 1.25,
+"area_sp2": 0.633,
+"angle_deg": -89.9,
+"thickness_sp": 0.562,
+"touches": [
+[
+49,
+0.56
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1760,
+1259,
+86,
+12
+],
+"length_sp": 0.937,
+"area_sp2": 0.105,
+"angle_deg": 0.5,
+"thickness_sp": 0.125,
+"touches": [
+[
+47,
+0.94
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1760,
+1276,
+92,
+6
+],
+"length_sp": 1.0,
+"area_sp2": 0.062,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+46,
+0.94
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1771,
+770,
+12,
+63
+],
+"length_sp": 0.689,
+"area_sp2": 0.078,
+"angle_deg": 88.3,
+"thickness_sp": 0.125,
+"touches": [
+[
+49,
+0.69
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1788,
+702,
+12,
+144
+],
+"length_sp": 1.562,
+"area_sp2": 0.195,
+"angle_deg": 90.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+45,
+0.56
+],
+[
+48,
+0.69
+],
+[
+50,
+0.88
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1800,
+673,
+34,
+92
+],
+"length_sp": 1.025,
+"area_sp2": 0.215,
+"angle_deg": 82.1,
+"thickness_sp": 0.248,
+"touches": [
+[
+49,
+0.88
+]
+]
+}
+],
+"today": {
+"type": "unclear",
+"why": "right_stem_much_higher",
+"box": [
+500.0,
+391.0,
+620.0,
+765.0
+]
+}
+},
+"brahms_p4_bassoon61_fused": {
+"tag": "br014",
+"glyph": "glyph/4/0/3/2/7",
+"page_says": "flat",
+"role": "control",
+"cls": "accidentalFlat",
+"box": [
+50.0,
+274.0,
+154.0,
+512.0
+],
+"sp": 100.0,
+"shares": [
+[
+2,
+0.938
+],
+[
+3,
+0.938
+],
+[
+4,
+0.266
+],
+[
+5,
+0.266
+],
+[
+6,
+0.266
+]
+],
+"blocked": [
+7,
+8,
+10
+],
+"rivals": [],
+"strokes": [
+{
+"kind": "vertical",
+"box": [
+0,
+0,
+25,
+1200
+],
+"length_sp": 12.0,
+"area_sp2": 2.5,
+"angle_deg": 89.9,
+"thickness_sp": 0.187,
+"touches": [
+[
+1,
+0.31
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+0,
+1188,
+1025,
+12
+],
+"length_sp": 10.25,
+"area_sp2": 0.797,
+"angle_deg": -0.2,
+"thickness_sp": 0.062,
+"touches": [
+[
+0,
+0.31
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+56,
+269,
+19,
+262
+],
+"length_sp": 2.627,
+"area_sp2": 0.426,
+"angle_deg": 89.1,
+"thickness_sp": 0.187,
+"touches": [
+[
+4,
+0.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+106,
+388,
+56,
+119
+],
+"length_sp": 1.203,
+"area_sp2": 0.449,
+"angle_deg": 81.6,
+"thickness_sp": 0.371,
+"touches": [
+[
+4,
+0.06
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+112,
+119,
+19,
+262
+],
+"length_sp": 2.626,
+"area_sp2": 0.449,
+"angle_deg": 89.4,
+"thickness_sp": 0.187,
+"touches": [
+[
+2,
+0.06
+],
+[
+7,
+0.06
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+112,
+250,
+100,
+12
+],
+"length_sp": 1.0,
+"area_sp2": 0.125,
+"angle_deg": -0.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+2,
+0.06
+],
+[
+7,
+0.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+131,
+269,
+81,
+100
+],
+"length_sp": 1.225,
+"area_sp2": 0.344,
+"angle_deg": 53.1,
+"thickness_sp": 0.3,
+"touches": [
+[
+2,
+0.06
+],
+[
+7,
+0.06
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+219,
+275,
+25,
+38
+],
+"length_sp": 0.378,
+"area_sp2": 0.062,
+"angle_deg": 87.1,
+"thickness_sp": 0.187,
+"touches": [
+[
+4,
+0.06
+],
+[
+8,
+0.69
+],
+[
+9,
+0.69
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+244,
+250,
+138,
+94
+],
+"length_sp": 1.461,
+"area_sp2": 1.172,
+"angle_deg": 9.6,
+"thickness_sp": 0.924,
+"touches": [
+[
+7,
+0.69
+],
+[
+9,
+2.56
+],
+[
+12,
+0.69
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+244,
+262,
+19,
+550
+],
+"length_sp": 5.5,
+"area_sp2": 1.016,
+"angle_deg": 90.0,
+"thickness_sp": 0.187,
+"touches": [
+[
+7,
+0.69
+],
+[
+8,
+2.56
+],
+[
+10,
+1.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+269,
+388,
+106,
+125
+],
+"length_sp": 1.416,
+"area_sp2": 1.176,
+"angle_deg": 74.3,
+"thickness_sp": 1.023,
+"touches": [
+[
+9,
+1.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+288,
+150,
+31,
+38
+],
+"length_sp": 0.374,
+"area_sp2": 0.082,
+"angle_deg": 42.0,
+"thickness_sp": 0.186,
+"touches": []
+},
+{
+"kind": "horizontal",
+"box": [
+381,
+281,
+31,
+38
+],
+"length_sp": 0.372,
+"area_sp2": 0.082,
+"angle_deg": -61.2,
+"thickness_sp": 0.219,
+"touches": [
+[
+8,
+0.69
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+562,
+519,
+69,
+38
+],
+"length_sp": 0.695,
+"area_sp2": 0.219,
+"angle_deg": 4.3,
+"thickness_sp": 0.374,
+"touches": [
+[
+14,
+0.62
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+575,
+562,
+106,
+12
+],
+"length_sp": 1.062,
+"area_sp2": 0.133,
+"angle_deg": -0.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+13,
+0.62
+],
+[
+15,
+0.88
+],
+[
+16,
+0.31
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+581,
+581,
+88,
+131
+],
+"length_sp": 1.316,
+"area_sp2": 0.523,
+"angle_deg": -89.5,
+"thickness_sp": 0.25,
+"touches": [
+[
+14,
+0.88
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+650,
+531,
+31,
+25
+],
+"length_sp": 0.375,
+"area_sp2": 0.055,
+"angle_deg": 35.0,
+"thickness_sp": 0.154,
+"touches": [
+[
+14,
+0.31
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+831,
+662,
+75,
+81
+],
+"length_sp": 1.08,
+"area_sp2": 0.309,
+"angle_deg": -47.1,
+"thickness_sp": 0.275,
+"touches": [
+[
+20,
+0.44
+],
+[
+21,
+0.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+838,
+531,
+25,
+81
+],
+"length_sp": 0.814,
+"area_sp2": 0.141,
+"angle_deg": 88.6,
+"thickness_sp": 0.187,
+"touches": [
+[
+21,
+0.81
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+838,
+631,
+38,
+19
+],
+"length_sp": 0.389,
+"area_sp2": 0.062,
+"angle_deg": 7.6,
+"thickness_sp": 0.186,
+"touches": [
+[
+20,
+0.38
+],
+[
+21,
+0.31
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+844,
+656,
+100,
+6
+],
+"length_sp": 1.0,
+"area_sp2": 0.062,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+17,
+0.44
+],
+[
+19,
+0.38
+],
+[
+21,
+0.44
+],
+[
+23,
+0.31
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+869,
+450,
+31,
+225
+],
+"length_sp": 2.255,
+"area_sp2": 0.609,
+"angle_deg": -88.1,
+"thickness_sp": 0.312,
+"touches": [
+[
+17,
+0.06
+],
+[
+18,
+0.81
+],
+[
+19,
+0.31
+],
+[
+20,
+0.44
+],
+[
+22,
+0.69
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+906,
+488,
+19,
+69
+],
+"length_sp": 0.694,
+"area_sp2": 0.113,
+"angle_deg": 86.5,
+"thickness_sp": 0.187,
+"touches": [
+[
+21,
+0.69
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+919,
+669,
+31,
+44
+],
+"length_sp": 0.472,
+"area_sp2": 0.109,
+"angle_deg": -80.9,
+"thickness_sp": 0.247,
+"touches": [
+[
+20,
+0.31
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1075,
+1194,
+225,
+6
+],
+"length_sp": 2.25,
+"area_sp2": 0.141,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+32,
+0.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1106,
+519,
+69,
+44
+],
+"length_sp": 0.711,
+"area_sp2": 0.234,
+"angle_deg": 6.1,
+"thickness_sp": 0.373,
+"touches": [
+[
+26,
+0.75
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1119,
+562,
+112,
+19
+],
+"length_sp": 1.125,
+"area_sp2": 0.203,
+"angle_deg": -0.0,
+"thickness_sp": 0.188,
+"touches": [
+[
+25,
+0.75
+],
+[
+27,
+0.44
+],
+[
+29,
+0.25
+],
+[
+30,
+0.31
+],
+[
+31,
+0.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1125,
+588,
+44,
+25
+],
+"length_sp": 0.438,
+"area_sp2": 0.109,
+"angle_deg": -0.0,
+"thickness_sp": 0.25,
+"touches": [
+[
+26,
+0.44
+],
+[
+29,
+0.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1150,
+650,
+19,
+62
+],
+"length_sp": 0.636,
+"area_sp2": 0.09,
+"angle_deg": 83.1,
+"thickness_sp": 0.186,
+"touches": [
+[
+29,
+0.62
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1175,
+569,
+6,
+150
+],
+"length_sp": 1.5,
+"area_sp2": 0.094,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+26,
+0.25
+],
+[
+27,
+0.25
+],
+[
+28,
+0.62
+],
+[
+30,
+0.69
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1188,
+588,
+31,
+69
+],
+"length_sp": 0.73,
+"area_sp2": 0.141,
+"angle_deg": 75.3,
+"thickness_sp": 0.181,
+"touches": [
+[
+26,
+0.31
+],
+[
+29,
+0.69
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1200,
+531,
+31,
+25
+],
+"length_sp": 0.342,
+"area_sp2": 0.051,
+"angle_deg": 29.6,
+"thickness_sp": 0.163,
+"touches": [
+[
+26,
+0.25
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1288,
+0,
+12,
+1200
+],
+"length_sp": 12.0,
+"area_sp2": 1.441,
+"angle_deg": 90.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+24,
+0.25
+]
+]
+}
+],
+"today": {
+"type": "unclear",
+"why": "second_stem_fused_or_owned",
+"box": [
+56.0,
+269.0,
+162.0,
+531.0
+]
+}
+},
+"brahms_p1_flute8_single_flat": {
+"tag": "br014",
+"glyph": "glyph/1/0/0/0/13",
+"page_says": "flat",
+"role": "control",
+"cls": "accidentalFlat",
+"box": [
+1693.0,
+116.0,
+1744.0,
+237.0
+],
+"sp": 46.25,
+"shares": [
+[
+130,
+0.962
+],
+[
+131,
+0.962
+],
+[
+132,
+0.962
+]
+],
+"blocked": [
+27,
+29,
+30,
+31,
+34,
+39,
+40,
+50,
+51,
+52,
+55,
+58,
+59,
+61,
+62,
+63,
+64,
+80,
+81,
+82,
+83,
+84,
+94,
+96,
+97,
+101,
+102,
+104,
+105,
+106,
+107,
+109,
+119,
+121,
+123,
+125,
+126,
+127,
+128,
+139,
+140,
+141,
+142,
+144,
+148,
+150,
+151
+],
+"rivals": [],
+"strokes": [
+{
+"kind": "horizontal",
+"box": [
+0,
+471,
+32,
+3
+],
+"length_sp": 0.688,
+"area_sp2": 0.043,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+3,
+0.69
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+0,
+572,
+32,
+9
+],
+"length_sp": 0.688,
+"area_sp2": 0.129,
+"angle_deg": -0.0,
+"thickness_sp": 0.188,
+"touches": [
+[
+3,
+2.06
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+0,
+616,
+32,
+6
+],
+"length_sp": 0.688,
+"area_sp2": 0.086,
+"angle_deg": -0.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+3,
+1.38
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+3,
+237,
+26,
+410
+],
+"length_sp": 8.875,
+"area_sp2": 4.941,
+"angle_deg": 89.9,
+"thickness_sp": 0.562,
+"touches": [
+[
+0,
+0.69
+],
+[
+1,
+2.06
+],
+[
+2,
+1.38
+],
+[
+4,
+1.88
+],
+[
+5,
+0.19
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+6,
+240,
+49,
+9
+],
+"length_sp": 1.063,
+"area_sp2": 0.195,
+"angle_deg": 0.4,
+"thickness_sp": 0.187,
+"touches": [
+[
+3,
+1.88
+],
+[
+5,
+0.56
+]
+]
+},
+{
+"kind": "curve",
+"box": [
+29,
+153,
+78,
+84
+],
+"length_sp": 2.403,
+"area_sp2": 0.738,
+"angle_deg": 52.1,
+"thickness_sp": 0.296,
+"touches": [
+[
+3,
+0.19
+],
+[
+4,
+0.56
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+38,
+272,
+17,
+376
+],
+"length_sp": 8.127,
+"area_sp2": 2.555,
+"angle_deg": 89.5,
+"thickness_sp": 0.312,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+81,
+214,
+124,
+312
+],
+"length_sp": 6.829,
+"area_sp2": 6.461,
+"angle_deg": 84.9,
+"thickness_sp": 0.934,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+90,
+92,
+20,
+38
+],
+"length_sp": 0.804,
+"area_sp2": 0.18,
+"angle_deg": -85.0,
+"thickness_sp": 0.249,
+"touches": [
+[
+11,
+0.38
+],
+[
+14,
+0.19
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+92,
+46,
+23,
+29
+],
+"length_sp": 0.654,
+"area_sp2": 0.188,
+"angle_deg": -71.9,
+"thickness_sp": 0.297,
+"touches": [
+[
+10,
+0.5
+],
+[
+12,
+0.25
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+98,
+75,
+49,
+6
+],
+"length_sp": 1.063,
+"area_sp2": 0.129,
+"angle_deg": -0.3,
+"thickness_sp": 0.125,
+"touches": [
+[
+9,
+0.5
+],
+[
+14,
+1.0
+],
+[
+15,
+0.38
+],
+[
+16,
+0.12
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+98,
+130,
+49,
+3
+],
+"length_sp": 1.062,
+"area_sp2": 0.066,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+8,
+0.38
+],
+[
+13,
+0.81
+],
+[
+15,
+0.25
+],
+[
+17,
+0.06
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+101,
+40,
+52,
+6
+],
+"length_sp": 1.125,
+"area_sp2": 0.137,
+"angle_deg": 0.3,
+"thickness_sp": 0.125,
+"touches": [
+[
+9,
+0.25
+],
+[
+15,
+0.31
+],
+[
+16,
+0.12
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+101,
+136,
+38,
+6
+],
+"length_sp": 0.812,
+"area_sp2": 0.094,
+"angle_deg": -0.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+11,
+0.81
+],
+[
+15,
+0.06
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+104,
+84,
+49,
+9
+],
+"length_sp": 1.063,
+"area_sp2": 0.191,
+"angle_deg": -0.5,
+"thickness_sp": 0.187,
+"touches": [
+[
+8,
+0.19
+],
+[
+10,
+1.0
+],
+[
+15,
+0.44
+],
+[
+17,
+0.19
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+142,
+38,
+3,
+98
+],
+"length_sp": 2.125,
+"area_sp2": 0.133,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+10,
+0.38
+],
+[
+11,
+0.25
+],
+[
+12,
+0.31
+],
+[
+13,
+0.06
+],
+[
+14,
+0.44
+],
+[
+16,
+0.5
+],
+[
+17,
+0.69
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+147,
+49,
+6,
+23
+],
+"length_sp": 0.5,
+"area_sp2": 0.062,
+"angle_deg": 90.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+10,
+0.12
+],
+[
+12,
+0.12
+],
+[
+15,
+0.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+147,
+95,
+9,
+32
+],
+"length_sp": 0.692,
+"area_sp2": 0.117,
+"angle_deg": 87.6,
+"thickness_sp": 0.187,
+"touches": [
+[
+11,
+0.06
+],
+[
+14,
+0.19
+],
+[
+15,
+0.69
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+266,
+269,
+12,
+139
+],
+"length_sp": 3.0,
+"area_sp2": 0.688,
+"angle_deg": 89.4,
+"thickness_sp": 0.25,
+"touches": [
+[
+19,
+0.75
+],
+[
+20,
+0.31
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+266,
+344,
+49,
+6
+],
+"length_sp": 1.063,
+"area_sp2": 0.129,
+"angle_deg": -0.3,
+"thickness_sp": 0.125,
+"touches": [
+[
+18,
+0.75
+],
+[
+20,
+0.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+278,
+353,
+35,
+46
+],
+"length_sp": 1.224,
+"area_sp2": 0.375,
+"angle_deg": 55.7,
+"thickness_sp": 0.361,
+"touches": [
+[
+18,
+0.31
+],
+[
+19,
+0.5
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+312,
+205,
+12,
+124
+],
+"length_sp": 2.69,
+"area_sp2": 0.555,
+"angle_deg": 88.5,
+"thickness_sp": 0.25,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+332,
+263,
+26,
+64
+],
+"length_sp": 1.426,
+"area_sp2": 0.461,
+"angle_deg": 76.6,
+"thickness_sp": 0.395,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+361,
+304,
+14,
+124
+],
+"length_sp": 2.689,
+"area_sp2": 0.758,
+"angle_deg": 89.0,
+"thickness_sp": 0.312,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+384,
+361,
+32,
+58
+],
+"length_sp": 1.337,
+"area_sp2": 0.516,
+"angle_deg": 75.7,
+"thickness_sp": 0.424,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+428,
+269,
+6,
+35
+],
+"length_sp": 0.75,
+"area_sp2": 0.074,
+"angle_deg": 87.9,
+"thickness_sp": 0.125,
+"touches": [
+[
+26,
+0.06
+],
+[
+28,
+0.75
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+434,
+306,
+69,
+17
+],
+"length_sp": 1.501,
+"area_sp2": 0.539,
+"angle_deg": -0.2,
+"thickness_sp": 0.375,
+"touches": [
+[
+25,
+0.06
+],
+[
+28,
+3.0
+],
+[
+33,
+4.12
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+434,
+410,
+64,
+26
+],
+"length_sp": 1.375,
+"area_sp2": 0.727,
+"angle_deg": -0.4,
+"thickness_sp": 0.562,
+"touches": [
+[
+29,
+1.62
+],
+[
+31,
+0.25
+],
+[
+34,
+3.25
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+436,
+269,
+17,
+87
+],
+"length_sp": 1.876,
+"area_sp2": 0.66,
+"angle_deg": -89.5,
+"thickness_sp": 0.375,
+"touches": [
+[
+25,
+0.75
+],
+[
+26,
+3.0
+],
+[
+32,
+0.25
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+436,
+393,
+6,
+75
+],
+"length_sp": 1.625,
+"area_sp2": 0.199,
+"angle_deg": 89.9,
+"thickness_sp": 0.125,
+"touches": [
+[
+27,
+1.62
+],
+[
+30,
+0.06
+],
+[
+31,
+0.31
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+445,
+387,
+46,
+3
+],
+"length_sp": 1.0,
+"area_sp2": 0.062,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+29,
+0.06
+],
+[
+31,
+0.19
+],
+[
+34,
+0.38
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+445,
+393,
+12,
+14
+],
+"length_sp": 0.342,
+"area_sp2": 0.059,
+"angle_deg": -79.8,
+"thickness_sp": 0.185,
+"touches": [
+[
+27,
+0.25
+],
+[
+29,
+0.31
+],
+[
+30,
+0.19
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+457,
+341,
+12,
+14
+],
+"length_sp": 0.373,
+"area_sp2": 0.066,
+"angle_deg": 59.0,
+"thickness_sp": 0.214,
+"touches": [
+[
+28,
+0.25
+],
+[
+33,
+0.31
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+471,
+269,
+20,
+87
+],
+"length_sp": 1.883,
+"area_sp2": 0.754,
+"angle_deg": 88.6,
+"thickness_sp": 0.437,
+"touches": [
+[
+26,
+4.12
+],
+[
+32,
+0.31
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+480,
+387,
+12,
+81
+],
+"length_sp": 1.751,
+"area_sp2": 0.422,
+"angle_deg": -89.6,
+"thickness_sp": 0.25,
+"touches": [
+[
+27,
+3.25
+],
+[
+30,
+0.38
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+558,
+225,
+9,
+113
+],
+"length_sp": 2.438,
+"area_sp2": 0.453,
+"angle_deg": -89.9,
+"thickness_sp": 0.187,
+"touches": [
+[
+38,
+0.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+569,
+228,
+12,
+58
+],
+"length_sp": 1.251,
+"area_sp2": 0.188,
+"angle_deg": -85.4,
+"thickness_sp": 0.125,
+"touches": [
+[
+38,
+0.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+569,
+309,
+9,
+23
+],
+"length_sp": 0.504,
+"area_sp2": 0.09,
+"angle_deg": -87.9,
+"thickness_sp": 0.187,
+"touches": [
+[
+38,
+0.5
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+584,
+263,
+14,
+113
+],
+"length_sp": 2.438,
+"area_sp2": 0.758,
+"angle_deg": 89.9,
+"thickness_sp": 0.312,
+"touches": [
+[
+35,
+0.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+610,
+223,
+69,
+40
+],
+"length_sp": 1.561,
+"area_sp2": 1.047,
+"angle_deg": 9.2,
+"thickness_sp": 0.802,
+"touches": [
+[
+40,
+2.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+610,
+263,
+72,
+66
+],
+"length_sp": 1.91,
+"area_sp2": 1.906,
+"angle_deg": 31.8,
+"thickness_sp": 1.168,
+"touches": [
+[
+39,
+2.5
+],
+[
+41,
+0.62
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+610,
+327,
+17,
+142
+],
+"length_sp": 3.064,
+"area_sp2": 0.773,
+"angle_deg": 89.8,
+"thickness_sp": 0.25,
+"touches": [
+[
+40,
+0.62
+],
+[
+42,
+2.81
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+613,
+434,
+405,
+32
+],
+"length_sp": 8.751,
+"area_sp2": 5.453,
+"angle_deg": 0.1,
+"thickness_sp": 0.625,
+"touches": [
+[
+41,
+2.81
+],
+[
+48,
+2.62
+],
+[
+60,
+2.44
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+645,
+442,
+1275,
+147
+],
+"length_sp": 27.529,
+"area_sp2": 24.277,
+"angle_deg": 1.7,
+"thickness_sp": 0.875,
+"touches": [
+[
+45,
+0.62
+],
+[
+122,
+2.75
+],
+[
+133,
+1.5
+],
+[
+137,
+3.25
+],
+[
+138,
+0.56
+],
+[
+149,
+4.5
+]
+]
+},
+{
+"kind": "curve",
+"box": [
+656,
+142,
+130,
+61
+],
+"length_sp": 3.058,
+"area_sp2": 0.672,
+"angle_deg": 23.8,
+"thickness_sp": 0.229,
+"touches": [
+[
+46,
+0.56
+]
+]
+},
+{
+"kind": "curve",
+"box": [
+679,
+590,
+121,
+52
+],
+"length_sp": 2.786,
+"area_sp2": 0.613,
+"angle_deg": 23.7,
+"thickness_sp": 0.229,
+"touches": [
+[
+43,
+0.62
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+766,
+72,
+1052,
+69
+],
+"length_sp": 22.755,
+"area_sp2": 7.676,
+"angle_deg": 1.4,
+"thickness_sp": 0.375,
+"touches": [
+[
+44,
+0.56
+],
+[
+145,
+0.62
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+804,
+217,
+17,
+17
+],
+"length_sp": 0.449,
+"area_sp2": 0.113,
+"angle_deg": 54.0,
+"thickness_sp": 0.253,
+"touches": [
+[
+48,
+0.38
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+824,
+214,
+9,
+254
+],
+"length_sp": 5.5,
+"area_sp2": 1.02,
+"angle_deg": 90.0,
+"thickness_sp": 0.187,
+"touches": [
+[
+42,
+2.62
+],
+[
+47,
+0.38
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+835,
+642,
+52,
+6
+],
+"length_sp": 1.126,
+"area_sp2": 0.133,
+"angle_deg": 0.6,
+"thickness_sp": 0.125,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+838,
+197,
+35,
+49
+],
+"length_sp": 1.132,
+"area_sp2": 0.727,
+"angle_deg": 81.9,
+"thickness_sp": 0.743,
+"touches": [
+[
+51,
+1.5
+],
+[
+52,
+0.94
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+838,
+246,
+49,
+58
+],
+"length_sp": 1.396,
+"area_sp2": 1.113,
+"angle_deg": 73.5,
+"thickness_sp": 0.899,
+"touches": [
+[
+50,
+1.5
+],
+[
+52,
+0.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+876,
+199,
+38,
+43
+],
+"length_sp": 1.037,
+"area_sp2": 0.359,
+"angle_deg": -36.6,
+"thickness_sp": 0.251,
+"touches": [
+[
+50,
+0.94
+],
+[
+51,
+0.06
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+937,
+211,
+12,
+121
+],
+"length_sp": 2.627,
+"area_sp2": 0.617,
+"angle_deg": -89.3,
+"thickness_sp": 0.25,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+957,
+266,
+29,
+61
+],
+"length_sp": 1.36,
+"area_sp2": 0.516,
+"angle_deg": 73.8,
+"thickness_sp": 0.42,
+"touches": []
+},
+{
+"kind": "horizontal",
+"box": [
+983,
+595,
+104,
+46
+],
+"length_sp": 2.23,
+"area_sp2": 1.508,
+"angle_deg": 4.3,
+"thickness_sp": 0.779,
+"touches": [
+[
+59,
+3.5
+],
+[
+62,
+9.31
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+989,
+171,
+9,
+17
+],
+"length_sp": 0.377,
+"area_sp2": 0.051,
+"angle_deg": 88.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+58,
+0.69
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+989,
+220,
+101,
+14
+],
+"length_sp": 2.188,
+"area_sp2": 0.641,
+"angle_deg": -0.6,
+"thickness_sp": 0.312,
+"touches": [
+[
+60,
+2.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+997,
+150,
+75,
+55
+],
+"length_sp": 1.669,
+"area_sp2": 1.406,
+"angle_deg": 12.1,
+"thickness_sp": 0.947,
+"touches": [
+[
+56,
+0.69
+],
+[
+60,
+3.5
+],
+[
+69,
+0.62
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1000,
+601,
+12,
+46
+],
+"length_sp": 1.009,
+"area_sp2": 0.219,
+"angle_deg": 87.0,
+"thickness_sp": 0.25,
+"touches": [
+[
+55,
+3.5
+],
+[
+62,
+1.0
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1003,
+168,
+12,
+301
+],
+"length_sp": 6.501,
+"area_sp2": 1.305,
+"angle_deg": 89.6,
+"thickness_sp": 0.187,
+"touches": [
+[
+42,
+2.44
+],
+[
+57,
+2.25
+],
+[
+58,
+3.5
+],
+[
+61,
+1.31
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1015,
+266,
+20,
+64
+],
+"length_sp": 1.375,
+"area_sp2": 0.555,
+"angle_deg": -90.0,
+"thickness_sp": 0.437,
+"touches": [
+[
+60,
+1.31
+],
+[
+63,
+1.38
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1015,
+593,
+23,
+55
+],
+"length_sp": 1.197,
+"area_sp2": 0.582,
+"angle_deg": 88.7,
+"thickness_sp": 0.5,
+"touches": [
+[
+55,
+9.31
+],
+[
+59,
+1.0
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1038,
+269,
+9,
+75
+],
+"length_sp": 1.626,
+"area_sp2": 0.293,
+"angle_deg": -89.6,
+"thickness_sp": 0.187,
+"touches": [
+[
+61,
+1.38
+],
+[
+64,
+1.25
+],
+[
+65,
+0.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1049,
+269,
+17,
+58
+],
+"length_sp": 1.28,
+"area_sp2": 0.352,
+"angle_deg": 82.6,
+"thickness_sp": 0.341,
+"touches": [
+[
+63,
+1.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1049,
+332,
+29,
+12
+],
+"length_sp": 0.632,
+"area_sp2": 0.082,
+"angle_deg": -3.8,
+"thickness_sp": 0.094,
+"touches": [
+[
+63,
+0.25
+],
+[
+68,
+0.44
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1049,
+567,
+32,
+20
+],
+"length_sp": 0.711,
+"area_sp2": 0.133,
+"angle_deg": 22.8,
+"thickness_sp": 0.173,
+"touches": [
+[
+70,
+0.31
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1052,
+121,
+35,
+20
+],
+"length_sp": 0.817,
+"area_sp2": 0.109,
+"angle_deg": 26.7,
+"thickness_sp": 0.112,
+"touches": [
+[
+71,
+0.31
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1064,
+341,
+119,
+14
+],
+"length_sp": 2.562,
+"area_sp2": 0.484,
+"angle_deg": 3.0,
+"thickness_sp": 0.187,
+"touches": [
+[
+65,
+0.44
+],
+[
+73,
+0.31
+],
+[
+78,
+0.44
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1072,
+173,
+14,
+14
+],
+"length_sp": 0.375,
+"area_sp2": 0.086,
+"angle_deg": -33.7,
+"thickness_sp": 0.26,
+"touches": [
+[
+58,
+0.62
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1072,
+555,
+104,
+12
+],
+"length_sp": 2.251,
+"area_sp2": 0.402,
+"angle_deg": 1.9,
+"thickness_sp": 0.187,
+"touches": [
+[
+66,
+0.31
+],
+[
+74,
+0.69
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1078,
+110,
+104,
+12
+],
+"length_sp": 2.25,
+"area_sp2": 0.422,
+"angle_deg": -0.3,
+"thickness_sp": 0.187,
+"touches": [
+[
+67,
+0.31
+],
+[
+77,
+0.5
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1150,
+220,
+101,
+14
+],
+"length_sp": 2.19,
+"area_sp2": 0.594,
+"angle_deg": -1.3,
+"thickness_sp": 0.25,
+"touches": [
+[
+78,
+1.69
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1150,
+318,
+14,
+20
+],
+"length_sp": 0.512,
+"area_sp2": 0.059,
+"angle_deg": 61.2,
+"thickness_sp": 0.055,
+"touches": [
+[
+68,
+0.31
+],
+[
+78,
+0.44
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1150,
+567,
+46,
+17
+],
+"length_sp": 1.014,
+"area_sp2": 0.145,
+"angle_deg": -16.8,
+"thickness_sp": 0.12,
+"touches": [
+[
+70,
+0.69
+],
+[
+84,
+0.19
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1153,
+173,
+17,
+17
+],
+"length_sp": 0.462,
+"area_sp2": 0.125,
+"angle_deg": -48.4,
+"thickness_sp": 0.257,
+"touches": [
+[
+78,
+0.75
+],
+[
+80,
+0.75
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1156,
+610,
+17,
+35
+],
+"length_sp": 0.761,
+"area_sp2": 0.105,
+"angle_deg": -62.0,
+"thickness_sp": 0.331,
+"touches": [
+[
+81,
+0.94
+],
+[
+82,
+0.69
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1162,
+124,
+26,
+9
+],
+"length_sp": 0.576,
+"area_sp2": 0.066,
+"angle_deg": -8.9,
+"thickness_sp": 0.123,
+"touches": [
+[
+71,
+0.5
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1168,
+168,
+12,
+304
+],
+"length_sp": 6.563,
+"area_sp2": 1.414,
+"angle_deg": 89.6,
+"thickness_sp": 0.187,
+"touches": [
+[
+68,
+0.44
+],
+[
+72,
+1.69
+],
+[
+73,
+0.44
+],
+[
+75,
+0.75
+],
+[
+79,
+2.94
+],
+[
+80,
+2.5
+],
+[
+83,
+1.19
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1168,
+442,
+286,
+26
+],
+"length_sp": 6.188,
+"area_sp2": 3.473,
+"angle_deg": -0.0,
+"thickness_sp": 0.562,
+"touches": [
+[
+78,
+2.94
+],
+[
+95,
+2.31
+],
+[
+103,
+2.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1171,
+153,
+66,
+52
+],
+"length_sp": 1.52,
+"area_sp2": 1.258,
+"angle_deg": 14.4,
+"thickness_sp": 0.908,
+"touches": [
+[
+75,
+0.75
+],
+[
+78,
+2.5
+],
+[
+85,
+0.69
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1171,
+604,
+12,
+43
+],
+"length_sp": 0.945,
+"area_sp2": 0.215,
+"angle_deg": 87.5,
+"thickness_sp": 0.25,
+"touches": [
+[
+76,
+0.94
+],
+[
+82,
+3.44
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1174,
+598,
+64,
+46
+],
+"length_sp": 1.527,
+"area_sp2": 1.254,
+"angle_deg": 13.3,
+"thickness_sp": 0.943,
+"touches": [
+[
+76,
+0.69
+],
+[
+81,
+3.44
+],
+[
+84,
+8.25
+],
+[
+86,
+0.75
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1182,
+269,
+52,
+58
+],
+"length_sp": 1.459,
+"area_sp2": 1.289,
+"angle_deg": 72.1,
+"thickness_sp": 1.041,
+"touches": [
+[
+78,
+1.19
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1191,
+581,
+20,
+66
+],
+"length_sp": 1.439,
+"area_sp2": 0.531,
+"angle_deg": -89.7,
+"thickness_sp": 0.437,
+"touches": [
+[
+74,
+0.19
+],
+[
+82,
+8.25
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1237,
+173,
+14,
+17
+],
+"length_sp": 0.427,
+"area_sp2": 0.086,
+"angle_deg": -56.7,
+"thickness_sp": 0.209,
+"touches": [
+[
+80,
+0.69
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1237,
+613,
+17,
+17
+],
+"length_sp": 0.463,
+"area_sp2": 0.109,
+"angle_deg": -37.7,
+"thickness_sp": 0.247,
+"touches": [
+[
+82,
+0.75
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1272,
+139,
+12,
+110
+],
+"length_sp": 2.375,
+"area_sp2": 0.594,
+"angle_deg": 90.0,
+"thickness_sp": 0.25,
+"touches": [
+[
+90,
+1.75
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1301,
+171,
+12,
+113
+],
+"length_sp": 2.438,
+"area_sp2": 0.598,
+"angle_deg": 90.0,
+"thickness_sp": 0.25,
+"touches": [
+[
+90,
+1.75
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1272,
+179,
+46,
+3
+],
+"length_sp": 1.0,
+"area_sp2": 0.062,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+90,
+1.75
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1272,
+223,
+52,
+12
+],
+"length_sp": 1.133,
+"area_sp2": 0.145,
+"angle_deg": 2.9,
+"thickness_sp": 0.125,
+"touches": [
+[
+87,
+1.75
+],
+[
+94,
+0.31
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1278,
+569,
+12,
+78
+],
+"length_sp": 1.688,
+"area_sp2": 0.414,
+"angle_deg": 90.0,
+"thickness_sp": 0.25,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+1307,
+607,
+12,
+40
+],
+"length_sp": 0.877,
+"area_sp2": 0.215,
+"angle_deg": -89.3,
+"thickness_sp": 0.25,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+1292,
+601,
+12,
+32
+],
+"length_sp": 0.687,
+"area_sp2": 0.137,
+"angle_deg": -89.3,
+"thickness_sp": 0.25,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+1324,
+173,
+75,
+61
+],
+"length_sp": 1.882,
+"area_sp2": 1.652,
+"angle_deg": 21.4,
+"thickness_sp": 1.018,
+"touches": [
+[
+90,
+0.31
+],
+[
+95,
+3.0
+],
+[
+98,
+0.81
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1330,
+191,
+12,
+283
+],
+"length_sp": 6.125,
+"area_sp2": 1.375,
+"angle_deg": -90.0,
+"thickness_sp": 0.25,
+"touches": [
+[
+79,
+2.31
+],
+[
+94,
+3.0
+],
+[
+97,
+1.06
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1330,
+619,
+75,
+29
+],
+"length_sp": 1.631,
+"area_sp2": 0.844,
+"angle_deg": 2.3,
+"thickness_sp": 0.625,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+1344,
+295,
+49,
+55
+],
+"length_sp": 1.402,
+"area_sp2": 1.125,
+"angle_deg": 64.1,
+"thickness_sp": 0.9,
+"touches": [
+[
+95,
+1.06
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1399,
+188,
+17,
+46
+],
+"length_sp": 1.038,
+"area_sp2": 0.086,
+"angle_deg": -80.9,
+"thickness_sp": 0.154,
+"touches": [
+[
+94,
+0.81
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1428,
+223,
+98,
+14
+],
+"length_sp": 2.125,
+"area_sp2": 0.586,
+"angle_deg": 0.4,
+"thickness_sp": 0.312,
+"touches": [
+[
+103,
+2.25
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1431,
+173,
+9,
+17
+],
+"length_sp": 0.376,
+"area_sp2": 0.059,
+"angle_deg": 89.2,
+"thickness_sp": 0.187,
+"touches": [
+[
+102,
+0.69
+],
+[
+103,
+0.69
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1431,
+616,
+12,
+14
+],
+"length_sp": 0.365,
+"area_sp2": 0.07,
+"angle_deg": -67.4,
+"thickness_sp": 0.231,
+"touches": [
+[
+104,
+0.62
+],
+[
+105,
+0.31
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1440,
+159,
+66,
+49
+],
+"length_sp": 1.582,
+"area_sp2": 1.344,
+"angle_deg": 17.9,
+"thickness_sp": 0.952,
+"touches": [
+[
+100,
+0.69
+],
+[
+103,
+3.56
+],
+[
+108,
+0.38
+],
+[
+113,
+0.56
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1440,
+168,
+12,
+304
+],
+"length_sp": 6.562,
+"area_sp2": 1.5,
+"angle_deg": -89.7,
+"thickness_sp": 0.25,
+"touches": [
+[
+79,
+2.25
+],
+[
+99,
+2.25
+],
+[
+100,
+0.69
+],
+[
+102,
+3.56
+],
+[
+106,
+1.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1442,
+601,
+66,
+46
+],
+"length_sp": 1.581,
+"area_sp2": 1.289,
+"angle_deg": 14.4,
+"thickness_sp": 0.969,
+"touches": [
+[
+101,
+0.62
+],
+[
+105,
+15.5
+],
+[
+115,
+0.81
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1445,
+593,
+43,
+55
+],
+"length_sp": 1.432,
+"area_sp2": 0.984,
+"angle_deg": 68.1,
+"thickness_sp": 0.87,
+"touches": [
+[
+101,
+0.31
+],
+[
+104,
+15.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1454,
+272,
+12,
+64
+],
+"length_sp": 1.378,
+"area_sp2": 0.316,
+"angle_deg": -89.0,
+"thickness_sp": 0.25,
+"touches": [
+[
+103,
+1.25
+],
+[
+107,
+1.31
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1468,
+272,
+6,
+72
+],
+"length_sp": 1.563,
+"area_sp2": 0.191,
+"angle_deg": 89.9,
+"thickness_sp": 0.125,
+"touches": [
+[
+106,
+1.31
+],
+[
+109,
+1.25
+],
+[
+110,
+0.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1471,
+136,
+55,
+20
+],
+"length_sp": 1.242,
+"area_sp2": 0.156,
+"angle_deg": 24.5,
+"thickness_sp": 0.057,
+"touches": [
+[
+102,
+0.38
+],
+[
+112,
+0.56
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1477,
+269,
+29,
+58
+],
+"length_sp": 1.251,
+"area_sp2": 0.602,
+"angle_deg": 84.6,
+"thickness_sp": 0.498,
+"touches": [
+[
+107,
+1.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1477,
+332,
+55,
+43
+],
+"length_sp": 1.438,
+"area_sp2": 0.414,
+"angle_deg": -28.3,
+"thickness_sp": 0.275,
+"touches": [
+[
+107,
+0.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1486,
+567,
+35,
+20
+],
+"length_sp": 0.791,
+"area_sp2": 0.129,
+"angle_deg": 24.9,
+"thickness_sp": 0.142,
+"touches": [
+[
+114,
+0.38
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1506,
+121,
+116,
+12
+],
+"length_sp": 2.5,
+"area_sp2": 0.504,
+"angle_deg": 0.0,
+"thickness_sp": 0.25,
+"touches": [
+[
+108,
+0.56
+],
+[
+124,
+0.5
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1506,
+176,
+17,
+14
+],
+"length_sp": 0.403,
+"area_sp2": 0.09,
+"angle_deg": -10.0,
+"thickness_sp": 0.246,
+"touches": [
+[
+102,
+0.56
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1509,
+555,
+101,
+12
+],
+"length_sp": 2.188,
+"area_sp2": 0.375,
+"angle_deg": 2.1,
+"thickness_sp": 0.187,
+"touches": [
+[
+111,
+0.38
+],
+[
+118,
+0.75
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1509,
+610,
+17,
+20
+],
+"length_sp": 0.504,
+"area_sp2": 0.117,
+"angle_deg": -43.7,
+"thickness_sp": 0.226,
+"touches": [
+[
+104,
+0.81
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1544,
+358,
+32,
+17
+],
+"length_sp": 0.72,
+"area_sp2": 0.234,
+"angle_deg": -6.8,
+"thickness_sp": 0.372,
+"touches": [
+[
+117,
+0.69
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1546,
+350,
+69,
+6
+],
+"length_sp": 1.501,
+"area_sp2": 0.16,
+"angle_deg": 1.2,
+"thickness_sp": 0.125,
+"touches": [
+[
+116,
+0.69
+],
+[
+122,
+0.56
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1581,
+567,
+55,
+20
+],
+"length_sp": 1.248,
+"area_sp2": 0.168,
+"angle_deg": -19.0,
+"thickness_sp": 0.118,
+"touches": [
+[
+114,
+0.75
+],
+[
+125,
+0.06
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1587,
+162,
+104,
+46
+],
+"length_sp": 2.245,
+"area_sp2": 1.539,
+"angle_deg": 3.8,
+"thickness_sp": 0.811,
+"touches": [
+[
+122,
+3.44
+],
+[
+127,
+1.25
+],
+[
+128,
+0.38
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1590,
+223,
+98,
+14
+],
+"length_sp": 2.126,
+"area_sp2": 0.629,
+"angle_deg": -0.6,
+"thickness_sp": 0.312,
+"touches": [
+[
+122,
+2.25
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1593,
+613,
+6,
+14
+],
+"length_sp": 0.317,
+"area_sp2": 0.035,
+"angle_deg": -85.3,
+"thickness_sp": 0.125,
+"touches": [
+[
+123,
+0.56
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1599,
+171,
+14,
+301
+],
+"length_sp": 6.502,
+"area_sp2": 1.656,
+"angle_deg": 89.2,
+"thickness_sp": 0.25,
+"touches": [
+[
+43,
+2.75
+],
+[
+117,
+0.56
+],
+[
+119,
+3.44
+],
+[
+120,
+2.25
+],
+[
+126,
+1.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1599,
+601,
+75,
+43
+],
+"length_sp": 1.682,
+"area_sp2": 1.309,
+"angle_deg": 8.6,
+"thickness_sp": 0.865,
+"touches": [
+[
+121,
+0.56
+],
+[
+125,
+14.81
+],
+[
+129,
+0.62
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1601,
+136,
+29,
+14
+],
+"length_sp": 0.674,
+"area_sp2": 0.094,
+"angle_deg": -17.7,
+"thickness_sp": 0.119,
+"touches": [
+[
+112,
+0.5
+],
+[
+127,
+0.25
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1604,
+590,
+43,
+58
+],
+"length_sp": 1.464,
+"area_sp2": 0.949,
+"angle_deg": 62.7,
+"thickness_sp": 0.833,
+"touches": [
+[
+118,
+0.06
+],
+[
+123,
+14.81
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1616,
+272,
+55,
+58
+],
+"length_sp": 1.605,
+"area_sp2": 1.281,
+"angle_deg": 62.7,
+"thickness_sp": 0.972,
+"touches": [
+[
+122,
+1.25
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1633,
+145,
+3,
+69
+],
+"length_sp": 1.5,
+"area_sp2": 0.094,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+119,
+1.25
+],
+[
+124,
+0.25
+],
+[
+128,
+0.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1639,
+147,
+17,
+12
+],
+"length_sp": 0.423,
+"area_sp2": 0.051,
+"angle_deg": -22.6,
+"thickness_sp": 0.115,
+"touches": [
+[
+119,
+0.38
+],
+[
+127,
+0.25
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1674,
+616,
+14,
+14
+],
+"length_sp": 0.312,
+"area_sp2": 0.082,
+"angle_deg": 0.0,
+"thickness_sp": 0.312,
+"touches": [
+[
+123,
+0.62
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1697,
+119,
+12,
+124
+],
+"length_sp": 2.687,
+"area_sp2": 0.613,
+"angle_deg": 89.4,
+"thickness_sp": 0.25,
+"touches": []
+},
+{
+"kind": "horizontal",
+"box": [
+1697,
+182,
+52,
+9
+],
+"length_sp": 1.126,
+"area_sp2": 0.207,
+"angle_deg": -0.4,
+"thickness_sp": 0.187,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+1708,
+194,
+38,
+43
+],
+"length_sp": 1.214,
+"area_sp2": 0.371,
+"angle_deg": 51.6,
+"thickness_sp": 0.343,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+1700,
+541,
+12,
+107
+],
+"length_sp": 2.313,
+"area_sp2": 0.574,
+"angle_deg": 89.9,
+"thickness_sp": 0.25,
+"touches": [
+[
+43,
+1.5
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1700,
+619,
+49,
+6
+],
+"length_sp": 1.063,
+"area_sp2": 0.129,
+"angle_deg": -0.3,
+"thickness_sp": 0.125,
+"touches": [
+[
+43,
+1.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1723,
+627,
+26,
+20
+],
+"length_sp": 0.566,
+"area_sp2": 0.207,
+"angle_deg": -0.5,
+"thickness_sp": 0.437,
+"touches": [
+[
+43,
+1.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1743,
+220,
+9,
+17
+],
+"length_sp": 0.373,
+"area_sp2": 0.051,
+"angle_deg": 83.8,
+"thickness_sp": 0.155,
+"touches": [
+[
+137,
+0.38
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1752,
+188,
+14,
+289
+],
+"length_sp": 6.253,
+"area_sp2": 1.551,
+"angle_deg": 89.1,
+"thickness_sp": 0.25,
+"touches": [
+[
+43,
+3.25
+],
+[
+136,
+0.38
+],
+[
+141,
+1.19
+],
+[
+142,
+1.19
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1758,
+558,
+46,
+3
+],
+"length_sp": 1.0,
+"area_sp2": 0.062,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+43,
+0.56
+],
+[
+143,
+0.75
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1758,
+636,
+6,
+12
+],
+"length_sp": 0.25,
+"area_sp2": 0.023,
+"angle_deg": 90.0,
+"thickness_sp": 0.094,
+"touches": [
+[
+140,
+0.38
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1763,
+619,
+61,
+29
+],
+"length_sp": 1.325,
+"area_sp2": 0.785,
+"angle_deg": 1.7,
+"thickness_sp": 0.625,
+"touches": [
+[
+139,
+0.38
+],
+[
+144,
+6.0
+],
+[
+146,
+0.19
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1769,
+173,
+66,
+64
+],
+"length_sp": 1.755,
+"area_sp2": 1.516,
+"angle_deg": -57.5,
+"thickness_sp": 0.948,
+"touches": [
+[
+137,
+1.19
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1769,
+295,
+49,
+58
+],
+"length_sp": 1.479,
+"area_sp2": 1.168,
+"angle_deg": 65.7,
+"thickness_sp": 0.94,
+"touches": [
+[
+137,
+1.19
+]
+]
+},
+{
+"kind": "curve",
+"box": [
+1775,
+564,
+124,
+55
+],
+"length_sp": 2.916,
+"area_sp2": 0.609,
+"angle_deg": -25.7,
+"thickness_sp": 0.225,
+"touches": [
+[
+138,
+0.75
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1786,
+610,
+23,
+38
+],
+"length_sp": 0.826,
+"area_sp2": 0.387,
+"angle_deg": -87.8,
+"thickness_sp": 0.5,
+"touches": [
+[
+140,
+6.0
+]
+]
+},
+{
+"kind": "curve",
+"box": [
+1795,
+119,
+124,
+66
+],
+"length_sp": 2.993,
+"area_sp2": 0.668,
+"angle_deg": -29.7,
+"thickness_sp": 0.217,
+"touches": [
+[
+46,
+0.62
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1824,
+639,
+6,
+6
+],
+"length_sp": 0.151,
+"area_sp2": 0.012,
+"angle_deg": 45.0,
+"thickness_sp": 0.066,
+"touches": [
+[
+140,
+0.19
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1859,
+223,
+12,
+14
+],
+"length_sp": 0.32,
+"area_sp2": 0.059,
+"angle_deg": -76.3,
+"thickness_sp": 0.182,
+"touches": [
+[
+148,
+0.62
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1870,
+199,
+81,
+55
+],
+"length_sp": 1.768,
+"area_sp2": 1.531,
+"angle_deg": 7.4,
+"thickness_sp": 0.93,
+"touches": [
+[
+147,
+0.62
+],
+[
+149,
+2.56
+],
+[
+152,
+0.62
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1873,
+217,
+14,
+280
+],
+"length_sp": 6.064,
+"area_sp2": 1.48,
+"angle_deg": 89.5,
+"thickness_sp": 0.25,
+"touches": [
+[
+43,
+4.5
+],
+[
+148,
+2.56
+],
+[
+150,
+1.19
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1890,
+315,
+52,
+61
+],
+"length_sp": 1.544,
+"area_sp2": 1.336,
+"angle_deg": 71.7,
+"thickness_sp": 1.009,
+"touches": [
+[
+149,
+1.19
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1896,
+645,
+46,
+3
+],
+"length_sp": 1.0,
+"area_sp2": 0.062,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": []
+},
+{
+"kind": "horizontal",
+"box": [
+1951,
+225,
+14,
+14
+],
+"length_sp": 0.375,
+"area_sp2": 0.082,
+"angle_deg": -50.4,
+"thickness_sp": 0.193,
+"touches": [
+[
+148,
+0.62
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+2023,
+269,
+20,
+379
+],
+"length_sp": 8.189,
+"area_sp2": 2.914,
+"angle_deg": -89.5,
+"thickness_sp": 0.375,
+"touches": []
+}
+],
+"today": {
+"type": "flat",
+"why": "one_stem_with_a_bowl",
+"box": [
+1697.0,
+119.0,
+1749.0,
+243.0
+]
+}
+},
+"brahms_p4_s1_flat_level_tops": {
+"tag": "br014",
+"glyph": "glyph/4/1/4/0/20",
+"page_says": null,
+"role": "control",
+"cls": "accidentalFlat",
+"box": [
+882.0,
+0.0,
+984.0,
+197.0
+],
+"sp": 75.5,
+"shares": [
+[
+11,
+0.08
+],
+[
+12,
+0.048
+],
+[
+29,
+0.457
+],
+[
+30,
+1.0
+],
+[
+31,
+1.0
+]
+],
+"blocked": [
+43,
+44,
+49,
+52
+],
+"rivals": [],
+"strokes": [
+{
+"kind": "vertical",
+"box": [
+0,
+0,
+14,
+127
+],
+"length_sp": 1.689,
+"area_sp2": 0.289,
+"angle_deg": 89.2,
+"thickness_sp": 0.187,
+"touches": [
+[
+1,
+0.62
+],
+[
+2,
+0.62
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+0,
+42,
+71,
+9
+],
+"length_sp": 0.938,
+"area_sp2": 0.113,
+"angle_deg": -0.4,
+"thickness_sp": 0.125,
+"touches": [
+[
+0,
+0.62
+],
+[
+2,
+0.94
+],
+[
+6,
+1.44
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+0,
+57,
+71,
+9
+],
+"length_sp": 0.938,
+"area_sp2": 0.117,
+"angle_deg": -0.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+0,
+0.62
+],
+[
+1,
+0.94
+],
+[
+6,
+1.5
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+0,
+231,
+9,
+160
+],
+"length_sp": 2.125,
+"area_sp2": 0.242,
+"angle_deg": 90.0,
+"thickness_sp": 0.125,
+"touches": []
+},
+{
+"kind": "horizontal",
+"box": [
+0,
+840,
+66,
+9
+],
+"length_sp": 0.875,
+"area_sp2": 0.109,
+"angle_deg": -0.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+5,
+1.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+19,
+736,
+42,
+170
+],
+"length_sp": 2.25,
+"area_sp2": 1.266,
+"angle_deg": 90.0,
+"thickness_sp": 0.562,
+"touches": [
+[
+4,
+1.5
+],
+[
+9,
+1.0
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+24,
+0,
+42,
+90
+],
+"length_sp": 1.212,
+"area_sp2": 0.613,
+"angle_deg": -87.0,
+"thickness_sp": 0.499,
+"touches": [
+[
+1,
+1.44
+],
+[
+2,
+1.5
+],
+[
+7,
+1.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+24,
+90,
+42,
+160
+],
+"length_sp": 2.125,
+"area_sp2": 1.195,
+"angle_deg": 90.0,
+"thickness_sp": 0.562,
+"touches": [
+[
+6,
+1.06
+],
+[
+8,
+1.0
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+24,
+250,
+42,
+137
+],
+"length_sp": 1.816,
+"area_sp2": 0.914,
+"angle_deg": 89.6,
+"thickness_sp": 0.5,
+"touches": [
+[
+7,
+1.0
+],
+[
+9,
+1.0
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+24,
+387,
+38,
+349
+],
+"length_sp": 4.625,
+"area_sp2": 2.312,
+"angle_deg": 90.0,
+"thickness_sp": 0.5,
+"touches": [
+[
+5,
+1.0
+],
+[
+8,
+1.0
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+80,
+0,
+28,
+906
+],
+"length_sp": 12.001,
+"area_sp2": 3.453,
+"angle_deg": 89.8,
+"thickness_sp": 0.312,
+"touches": [
+[
+11,
+0.75
+],
+[
+12,
+0.88
+],
+[
+13,
+0.75
+],
+[
+14,
+1.06
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+85,
+0,
+1963,
+28
+],
+"length_sp": 26.0,
+"area_sp2": 5.363,
+"angle_deg": -0.2,
+"thickness_sp": 0.187,
+"touches": [
+[
+10,
+0.75
+],
+[
+16,
+0.75
+],
+[
+20,
+0.88
+],
+[
+22,
+0.44
+],
+[
+25,
+1.75
+],
+[
+27,
+0.5
+],
+[
+29,
+1.75
+],
+[
+30,
+1.31
+],
+[
+46,
+0.88
+],
+[
+52,
+0.88
+],
+[
+54,
+1.31
+],
+[
+55,
+0.44
+],
+[
+57,
+0.75
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+85,
+85,
+1397,
+33
+],
+"length_sp": 18.501,
+"area_sp2": 3.668,
+"angle_deg": -0.4,
+"thickness_sp": 0.187,
+"touches": [
+[
+10,
+0.88
+],
+[
+25,
+1.5
+],
+[
+27,
+0.44
+],
+[
+29,
+1.0
+],
+[
+30,
+0.94
+],
+[
+42,
+0.5
+],
+[
+46,
+1.5
+],
+[
+49,
+0.56
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+85,
+821,
+1963,
+19
+],
+"length_sp": 26.0,
+"area_sp2": 5.531,
+"angle_deg": -0.1,
+"thickness_sp": 0.187,
+"touches": [
+[
+10,
+0.75
+],
+[
+18,
+2.81
+],
+[
+32,
+1.5
+],
+[
+33,
+0.38
+],
+[
+37,
+0.62
+],
+[
+57,
+0.75
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+85,
+892,
+1203,
+14
+],
+"length_sp": 15.938,
+"area_sp2": 1.961,
+"angle_deg": -0.1,
+"thickness_sp": 0.125,
+"touches": [
+[
+10,
+1.06
+],
+[
+18,
+1.56
+],
+[
+32,
+0.44
+],
+[
+37,
+0.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+137,
+514,
+19,
+38
+],
+"length_sp": 0.48,
+"area_sp2": 0.062,
+"angle_deg": 72.7,
+"thickness_sp": 0.06,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+142,
+24,
+52,
+19
+],
+"length_sp": 0.69,
+"area_sp2": 0.082,
+"angle_deg": 3.5,
+"thickness_sp": 0.125,
+"touches": [
+[
+11,
+0.75
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+151,
+288,
+222,
+241
+],
+"length_sp": 3.156,
+"area_sp2": 3.246,
+"angle_deg": -40.3,
+"thickness_sp": 0.762,
+"touches": []
+},
+{
+"kind": "curve",
+"box": [
+231,
+731,
+80,
+175
+],
+"length_sp": 2.398,
+"area_sp2": 1.141,
+"angle_deg": 81.6,
+"thickness_sp": 0.433,
+"touches": [
+[
+13,
+2.81
+],
+[
+14,
+1.56
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+434,
+368,
+9,
+217
+],
+"length_sp": 2.875,
+"area_sp2": 0.359,
+"angle_deg": 90.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+21,
+0.56
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+439,
+0,
+9,
+76
+],
+"length_sp": 1.0,
+"area_sp2": 0.125,
+"angle_deg": 90.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+11,
+0.88
+],
+[
+22,
+0.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+448,
+477,
+57,
+94
+],
+"length_sp": 1.319,
+"area_sp2": 0.57,
+"angle_deg": 76.5,
+"thickness_sp": 0.425,
+"touches": [
+[
+19,
+0.56
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+453,
+28,
+47,
+38
+],
+"length_sp": 0.775,
+"area_sp2": 0.152,
+"angle_deg": 39.0,
+"thickness_sp": 0.194,
+"touches": [
+[
+11,
+0.44
+],
+[
+20,
+0.25
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+514,
+264,
+19,
+198
+],
+"length_sp": 2.629,
+"area_sp2": 0.555,
+"angle_deg": 88.4,
+"thickness_sp": 0.25,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+547,
+359,
+42,
+94
+],
+"length_sp": 1.275,
+"area_sp2": 0.461,
+"angle_deg": 76.0,
+"thickness_sp": 0.425,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+595,
+0,
+19,
+113
+],
+"length_sp": 1.5,
+"area_sp2": 0.367,
+"angle_deg": 90.0,
+"thickness_sp": 0.25,
+"touches": [
+[
+11,
+1.75
+],
+[
+12,
+1.5
+],
+[
+27,
+0.12
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+599,
+420,
+19,
+198
+],
+"length_sp": 2.627,
+"area_sp2": 0.617,
+"angle_deg": 89.3,
+"thickness_sp": 0.25,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+618,
+28,
+57,
+52
+],
+"length_sp": 0.979,
+"area_sp2": 0.336,
+"angle_deg": 51.6,
+"thickness_sp": 0.392,
+"touches": [
+[
+11,
+0.5
+],
+[
+12,
+0.44
+],
+[
+25,
+0.12
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+637,
+514,
+38,
+90
+],
+"length_sp": 1.249,
+"area_sp2": 0.457,
+"angle_deg": 79.3,
+"thickness_sp": 0.43,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+873,
+0,
+19,
+222
+],
+"length_sp": 2.938,
+"area_sp2": 0.719,
+"angle_deg": 89.8,
+"thickness_sp": 0.25,
+"touches": [
+[
+11,
+1.75
+],
+[
+12,
+1.0
+],
+[
+30,
+0.62
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+967,
+0,
+14,
+104
+],
+"length_sp": 1.378,
+"area_sp2": 0.227,
+"angle_deg": 88.3,
+"thickness_sp": 0.187,
+"touches": [
+[
+11,
+1.31
+],
+[
+12,
+0.94
+],
+[
+29,
+0.62
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+897,
+104,
+66,
+76
+],
+"length_sp": 1.299,
+"area_sp2": 0.332,
+"angle_deg": 44.6,
+"thickness_sp": 0.267,
+"touches": [
+[
+11,
+1.31
+],
+[
+12,
+0.94
+],
+[
+29,
+0.62
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+963,
+698,
+14,
+208
+],
+"length_sp": 2.75,
+"area_sp2": 0.516,
+"angle_deg": 90.0,
+"thickness_sp": 0.188,
+"touches": [
+[
+13,
+1.5
+],
+[
+14,
+0.44
+],
+[
+33,
+0.75
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+982,
+736,
+57,
+80
+],
+"length_sp": 1.276,
+"area_sp2": 0.324,
+"angle_deg": -54.2,
+"thickness_sp": 0.304,
+"touches": [
+[
+13,
+0.38
+],
+[
+32,
+0.75
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+986,
+160,
+57,
+66
+],
+"length_sp": 1.114,
+"area_sp2": 0.387,
+"angle_deg": 58.6,
+"thickness_sp": 0.374,
+"touches": [
+[
+35,
+0.5
+],
+[
+36,
+0.31
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+991,
+142,
+151,
+14
+],
+"length_sp": 2.0,
+"area_sp2": 0.293,
+"angle_deg": -0.2,
+"thickness_sp": 0.187,
+"touches": [
+[
+34,
+0.5
+],
+[
+36,
+0.5
+],
+[
+38,
+0.56
+],
+[
+41,
+0.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1033,
+160,
+57,
+66
+],
+"length_sp": 1.023,
+"area_sp2": 0.367,
+"angle_deg": 60.4,
+"thickness_sp": 0.38,
+"touches": [
+[
+34,
+0.31
+],
+[
+35,
+0.5
+],
+[
+38,
+0.31
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1038,
+826,
+9,
+80
+],
+"length_sp": 1.062,
+"area_sp2": 0.133,
+"angle_deg": 90.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+13,
+0.62
+],
+[
+14,
+0.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1085,
+156,
+57,
+71
+],
+"length_sp": 1.048,
+"area_sp2": 0.449,
+"angle_deg": 72.3,
+"thickness_sp": 0.476,
+"touches": [
+[
+35,
+0.56
+],
+[
+36,
+0.31
+],
+[
+39,
+0.31
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1085,
+156,
+118,
+127
+],
+"length_sp": 2.189,
+"area_sp2": 0.934,
+"angle_deg": 52.2,
+"thickness_sp": 0.395,
+"touches": [
+[
+38,
+0.31
+],
+[
+41,
+0.56
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1095,
+783,
+42,
+28
+],
+"length_sp": 0.561,
+"area_sp2": 0.164,
+"angle_deg": -4.2,
+"thickness_sp": 0.312,
+"touches": []
+},
+{
+"kind": "horizontal",
+"box": [
+1147,
+137,
+94,
+14
+],
+"length_sp": 1.251,
+"area_sp2": 0.219,
+"angle_deg": -0.6,
+"thickness_sp": 0.187,
+"touches": [
+[
+35,
+0.06
+],
+[
+39,
+0.56
+],
+[
+42,
+0.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1180,
+118,
+38,
+14
+],
+"length_sp": 0.502,
+"area_sp2": 0.066,
+"angle_deg": -2.4,
+"thickness_sp": 0.125,
+"touches": [
+[
+12,
+0.5
+],
+[
+41,
+0.5
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1246,
+156,
+19,
+28
+],
+"length_sp": 0.393,
+"area_sp2": 0.074,
+"angle_deg": -79.0,
+"thickness_sp": 0.215,
+"touches": [
+[
+44,
+0.69
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1265,
+132,
+109,
+71
+],
+"length_sp": 1.546,
+"area_sp2": 1.211,
+"angle_deg": 11.4,
+"thickness_sp": 0.919,
+"touches": [
+[
+43,
+0.69
+],
+[
+46,
+1.81
+],
+[
+48,
+0.62
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1326,
+901,
+160,
+5
+],
+"length_sp": 2.125,
+"area_sp2": 0.133,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+50,
+0.06
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1354,
+0,
+14,
+193
+],
+"length_sp": 2.563,
+"area_sp2": 0.414,
+"angle_deg": -89.1,
+"thickness_sp": 0.187,
+"touches": [
+[
+11,
+0.88
+],
+[
+12,
+1.5
+],
+[
+44,
+1.81
+],
+[
+48,
+0.31
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1364,
+363,
+113,
+57
+],
+"length_sp": 1.516,
+"area_sp2": 1.004,
+"angle_deg": 2.0,
+"thickness_sp": 0.687,
+"touches": []
+},
+{
+"kind": "horizontal",
+"box": [
+1373,
+156,
+28,
+24
+],
+"length_sp": 0.419,
+"area_sp2": 0.102,
+"angle_deg": 19.0,
+"thickness_sp": 0.295,
+"touches": [
+[
+44,
+0.62
+],
+[
+46,
+0.31
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1482,
+61,
+104,
+85
+],
+"length_sp": 1.532,
+"area_sp2": 1.223,
+"angle_deg": 19.3,
+"thickness_sp": 0.885,
+"touches": [
+[
+12,
+0.56
+],
+[
+52,
+2.44
+],
+[
+53,
+0.38
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1486,
+868,
+33,
+28
+],
+"length_sp": 0.547,
+"area_sp2": 0.105,
+"angle_deg": -46.5,
+"thickness_sp": 0.204,
+"touches": [
+[
+45,
+0.06
+],
+[
+51,
+0.38
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1496,
+897,
+335,
+9
+],
+"length_sp": 4.437,
+"area_sp2": 0.41,
+"angle_deg": -0.1,
+"thickness_sp": 0.062,
+"touches": [
+[
+50,
+0.38
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1567,
+0,
+14,
+118
+],
+"length_sp": 1.563,
+"area_sp2": 0.281,
+"angle_deg": 89.6,
+"thickness_sp": 0.187,
+"touches": [
+[
+11,
+0.88
+],
+[
+49,
+2.44
+],
+[
+53,
+0.25
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1586,
+85,
+462,
+24
+],
+"length_sp": 6.125,
+"area_sp2": 1.289,
+"angle_deg": -0.1,
+"thickness_sp": 0.187,
+"touches": [
+[
+49,
+0.38
+],
+[
+52,
+0.25
+],
+[
+54,
+1.5
+],
+[
+55,
+0.19
+],
+[
+57,
+0.44
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1826,
+0,
+14,
+146
+],
+"length_sp": 1.938,
+"area_sp2": 0.359,
+"angle_deg": 89.9,
+"thickness_sp": 0.187,
+"touches": [
+[
+11,
+1.31
+],
+[
+53,
+1.5
+],
+[
+55,
+0.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+1845,
+33,
+61,
+52
+],
+"length_sp": 1.039,
+"area_sp2": 0.281,
+"angle_deg": 39.3,
+"thickness_sp": 0.29,
+"touches": [
+[
+11,
+0.44
+],
+[
+53,
+0.19
+],
+[
+54,
+0.5
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+1845,
+897,
+203,
+9
+],
+"length_sp": 2.687,
+"area_sp2": 0.27,
+"angle_deg": 0.5,
+"thickness_sp": 0.125,
+"touches": [
+[
+57,
+0.25
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+2038,
+0,
+9,
+906
+],
+"length_sp": 12.0,
+"area_sp2": 1.227,
+"angle_deg": 89.9,
+"thickness_sp": 0.125,
+"touches": [
+[
+11,
+0.75
+],
+[
+13,
+0.75
+],
+[
+53,
+0.44
+],
+[
+56,
+0.25
+]
+]
+}
+],
+"today": {
+"type": "unclear",
+"why": "right_stem_much_higher",
+"box": [
+873.0,
+0.0,
+981.0,
+222.0
+]
+}
+},
+"litolff_p5_bassoon170_natural_boxed_flat": {
+"tag": "f0259",
+"glyph": "glyph/5/1/3/12/3",
+"page_says": "natural",
+"role": "control",
+"cls": "accidentalFlat",
+"box": [
+165.0,
+217.0,
+240.0,
+522.0
+],
+"sp": 100.0,
+"shares": [
+[
+8,
+0.992
+],
+[
+9,
+0.992
+],
+[
+10,
+0.992
+],
+[
+11,
+0.992
+]
+],
+"blocked": [
+13,
+14
+],
+"rivals": [
+"accidentalNatural",
+"accidentalSharp"
+],
+"strokes": [
+{
+"kind": "vertical",
+"box": [
+0,
+256,
+6,
+575
+],
+"length_sp": 5.75,
+"area_sp2": 0.359,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+100,
+362,
+25,
+281
+],
+"length_sp": 2.816,
+"area_sp2": 0.629,
+"angle_deg": 88.8,
+"thickness_sp": 0.25,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+50,
+388,
+31,
+275
+],
+"length_sp": 2.755,
+"area_sp2": 0.707,
+"angle_deg": 87.7,
+"thickness_sp": 0.281,
+"touches": []
+},
+{
+"kind": "horizontal",
+"box": [
+38,
+450,
+119,
+19
+],
+"length_sp": 1.191,
+"area_sp2": 0.195,
+"angle_deg": 2.0,
+"thickness_sp": 0.187,
+"touches": []
+},
+{
+"kind": "horizontal",
+"box": [
+38,
+500,
+112,
+19
+],
+"length_sp": 1.127,
+"area_sp2": 0.203,
+"angle_deg": -0.7,
+"thickness_sp": 0.187,
+"touches": []
+},
+{
+"kind": "horizontal",
+"box": [
+31,
+544,
+119,
+25
+],
+"length_sp": 1.193,
+"area_sp2": 0.27,
+"angle_deg": 1.9,
+"thickness_sp": 0.25,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+131,
+400,
+19,
+44
+],
+"length_sp": 0.445,
+"area_sp2": 0.074,
+"angle_deg": -86.3,
+"thickness_sp": 0.187,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+25,
+575,
+19,
+50
+],
+"length_sp": 0.5,
+"area_sp2": 0.094,
+"angle_deg": 90.0,
+"thickness_sp": 0.188,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+169,
+225,
+25,
+306
+],
+"length_sp": 3.064,
+"area_sp2": 0.645,
+"angle_deg": -88.8,
+"thickness_sp": 0.25,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+225,
+319,
+6,
+169
+],
+"length_sp": 1.688,
+"area_sp2": 0.105,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+200,
+319,
+19,
+62
+],
+"length_sp": 0.628,
+"area_sp2": 0.113,
+"angle_deg": 88.7,
+"thickness_sp": 0.187,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+200,
+406,
+19,
+81
+],
+"length_sp": 0.814,
+"area_sp2": 0.145,
+"angle_deg": 89.2,
+"thickness_sp": 0.187,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+262,
+388,
+31,
+488
+],
+"length_sp": 4.876,
+"area_sp2": 1.02,
+"angle_deg": -88.1,
+"thickness_sp": 0.25,
+"touches": [
+[
+14,
+1.12
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+294,
+350,
+100,
+100
+],
+"length_sp": 1.253,
+"area_sp2": 0.82,
+"angle_deg": 38.5,
+"thickness_sp": 0.734,
+"touches": [
+[
+14,
+1.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+294,
+450,
+106,
+144
+],
+"length_sp": 1.495,
+"area_sp2": 1.207,
+"angle_deg": 81.8,
+"thickness_sp": 0.866,
+"touches": [
+[
+12,
+1.12
+],
+[
+13,
+1.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+494,
+500,
+38,
+88
+],
+"length_sp": 0.875,
+"area_sp2": 0.203,
+"angle_deg": -89.5,
+"thickness_sp": 0.25,
+"touches": [
+[
+19,
+0.88
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+494,
+675,
+38,
+50
+],
+"length_sp": 0.549,
+"area_sp2": 0.137,
+"angle_deg": -79.8,
+"thickness_sp": 0.246,
+"touches": [
+[
+18,
+0.38
+],
+[
+19,
+0.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+500,
+606,
+31,
+38
+],
+"length_sp": 0.408,
+"area_sp2": 0.098,
+"angle_deg": 81.7,
+"thickness_sp": 0.247,
+"touches": [
+[
+18,
+0.31
+],
+[
+19,
+0.38
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+500,
+650,
+119,
+19
+],
+"length_sp": 1.189,
+"area_sp2": 0.211,
+"angle_deg": -0.7,
+"thickness_sp": 0.187,
+"touches": [
+[
+16,
+0.38
+],
+[
+17,
+0.31
+],
+[
+19,
+1.5
+],
+[
+21,
+0.25
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+538,
+406,
+25,
+331
+],
+"length_sp": 3.312,
+"area_sp2": 0.629,
+"angle_deg": 89.8,
+"thickness_sp": 0.25,
+"touches": [
+[
+15,
+0.88
+],
+[
+16,
+0.5
+],
+[
+17,
+0.38
+],
+[
+18,
+1.5
+],
+[
+20,
+0.88
+],
+[
+21,
+0.44
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+569,
+475,
+19,
+88
+],
+"length_sp": 0.875,
+"area_sp2": 0.129,
+"angle_deg": -89.8,
+"thickness_sp": 0.187,
+"touches": [
+[
+19,
+0.88
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+569,
+600,
+25,
+44
+],
+"length_sp": 0.454,
+"area_sp2": 0.098,
+"angle_deg": -84.3,
+"thickness_sp": 0.249,
+"touches": [
+[
+18,
+0.25
+],
+[
+19,
+0.44
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+738,
+269,
+44,
+50
+],
+"length_sp": 0.508,
+"area_sp2": 0.133,
+"angle_deg": 65.1,
+"thickness_sp": 0.284,
+"touches": [
+[
+23,
+0.06
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+781,
+0,
+56,
+1400
+],
+"length_sp": 14.006,
+"area_sp2": 5.121,
+"angle_deg": -89.1,
+"thickness_sp": 0.375,
+"touches": [
+[
+22,
+0.06
+]
+]
+}
+],
+"today": {
+"type": "unclear",
+"why": "right_stem_lower_bottom_short",
+"box": [
+169.0,
+225.0,
+231.0,
+531.0
+]
+}
+},
+"litolff_p5_clarinet155_filled_natural": {
+"tag": "f0259",
+"glyph": "glyph/5/0/2/10/0",
+"page_says": "sharp",
+"role": "control",
+"cls": "accidentalNatural",
+"box": [
+136.0,
+381.0,
+215.0,
+798.0
+],
+"sp": 100.0,
+"shares": [
+[
+6,
+1.0
+],
+[
+7,
+0.891
+],
+[
+8,
+0.806
+]
+],
+"blocked": [
+9,
+10,
+13,
+14,
+16,
+17,
+19,
+20,
+25,
+26
+],
+"rivals": [],
+"strokes": [
+{
+"kind": "vertical",
+"box": [
+69,
+550,
+31,
+275
+],
+"length_sp": 2.758,
+"area_sp2": 0.691,
+"angle_deg": 87.4,
+"thickness_sp": 0.312,
+"touches": [
+[
+5,
+7.62
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+12,
+631,
+119,
+25
+],
+"length_sp": 1.195,
+"area_sp2": 0.262,
+"angle_deg": 2.8,
+"thickness_sp": 0.25,
+"touches": [
+[
+5,
+7.62
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+12,
+675,
+112,
+25
+],
+"length_sp": 1.128,
+"area_sp2": 0.273,
+"angle_deg": -0.8,
+"thickness_sp": 0.25,
+"touches": [
+[
+5,
+7.62
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+0,
+725,
+131,
+81
+],
+"length_sp": 1.514,
+"area_sp2": 0.688,
+"angle_deg": 25.9,
+"thickness_sp": 0.394,
+"touches": [
+[
+5,
+7.62
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+106,
+575,
+19,
+50
+],
+"length_sp": 0.505,
+"area_sp2": 0.086,
+"angle_deg": -87.4,
+"thickness_sp": 0.187,
+"touches": [
+[
+5,
+7.62
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+25,
+575,
+25,
+275
+],
+"length_sp": 2.755,
+"area_sp2": 0.562,
+"angle_deg": 88.2,
+"thickness_sp": 0.25,
+"touches": [
+[
+0,
+7.62
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+150,
+388,
+19,
+294
+],
+"length_sp": 2.938,
+"area_sp2": 0.512,
+"angle_deg": 89.6,
+"thickness_sp": 0.187,
+"touches": [
+[
+7,
+1.75
+]
+]
+},
+{
+"kind": "curve",
+"box": [
+175,
+481,
+44,
+188
+],
+"length_sp": 1.889,
+"area_sp2": 0.684,
+"angle_deg": 87.6,
+"thickness_sp": 0.437,
+"touches": [
+[
+6,
+1.75
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+194,
+681,
+25,
+125
+],
+"length_sp": 1.25,
+"area_sp2": 0.242,
+"angle_deg": -90.0,
+"thickness_sp": 0.187,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+250,
+556,
+19,
+106
+],
+"length_sp": 1.066,
+"area_sp2": 0.176,
+"angle_deg": 88.1,
+"thickness_sp": 0.187,
+"touches": [
+[
+10,
+0.38
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+250,
+631,
+100,
+131
+],
+"length_sp": 1.523,
+"area_sp2": 1.207,
+"angle_deg": 73.9,
+"thickness_sp": 0.961,
+"touches": [
+[
+9,
+0.38
+],
+[
+11,
+0.5
+],
+[
+13,
+1.38
+],
+[
+14,
+1.0
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+256,
+762,
+25,
+219
+],
+"length_sp": 2.189,
+"area_sp2": 0.527,
+"angle_deg": -89.6,
+"thickness_sp": 0.25,
+"touches": [
+[
+10,
+0.5
+],
+[
+12,
+2.75
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+262,
+912,
+638,
+62
+],
+"length_sp": 6.38,
+"area_sp2": 3.746,
+"angle_deg": -0.7,
+"thickness_sp": 0.562,
+"touches": [
+[
+11,
+2.75
+],
+[
+15,
+2.62
+],
+[
+18,
+2.56
+],
+[
+27,
+2.94
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+281,
+531,
+100,
+100
+],
+"length_sp": 1.298,
+"area_sp2": 0.844,
+"angle_deg": 44.1,
+"thickness_sp": 0.673,
+"touches": [
+[
+10,
+1.38
+],
+[
+14,
+0.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+356,
+638,
+31,
+100
+],
+"length_sp": 1.002,
+"area_sp2": 0.246,
+"angle_deg": 87.8,
+"thickness_sp": 0.281,
+"touches": [
+[
+10,
+1.0
+],
+[
+13,
+0.06
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+412,
+388,
+25,
+600
+],
+"length_sp": 6.0,
+"area_sp2": 1.324,
+"angle_deg": -89.8,
+"thickness_sp": 0.25,
+"touches": [
+[
+12,
+2.62
+],
+[
+16,
+1.25
+],
+[
+17,
+1.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+444,
+375,
+112,
+131
+],
+"length_sp": 1.475,
+"area_sp2": 1.34,
+"angle_deg": 75.7,
+"thickness_sp": 1.03,
+"touches": [
+[
+15,
+1.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+444,
+625,
+100,
+138
+],
+"length_sp": 1.485,
+"area_sp2": 1.117,
+"angle_deg": 71.9,
+"thickness_sp": 0.861,
+"touches": [
+[
+15,
+1.25
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+600,
+388,
+19,
+600
+],
+"length_sp": 6.0,
+"area_sp2": 1.062,
+"angle_deg": 89.9,
+"thickness_sp": 0.187,
+"touches": [
+[
+12,
+2.56
+],
+[
+19,
+1.25
+],
+[
+20,
+0.94
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+625,
+375,
+112,
+138
+],
+"length_sp": 1.469,
+"area_sp2": 1.379,
+"angle_deg": 76.4,
+"thickness_sp": 1.063,
+"touches": [
+[
+18,
+1.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+625,
+625,
+119,
+131
+],
+"length_sp": 1.516,
+"area_sp2": 1.32,
+"angle_deg": 57.2,
+"thickness_sp": 0.893,
+"touches": [
+[
+18,
+0.94
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+762,
+388,
+25,
+288
+],
+"length_sp": 2.877,
+"area_sp2": 0.621,
+"angle_deg": 89.0,
+"thickness_sp": 0.25,
+"touches": [
+[
+22,
+0.81
+],
+[
+23,
+0.81
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+794,
+481,
+12,
+81
+],
+"length_sp": 0.812,
+"area_sp2": 0.102,
+"angle_deg": 90.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+21,
+0.81
+],
+[
+24,
+0.81
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+794,
+581,
+12,
+81
+],
+"length_sp": 0.812,
+"area_sp2": 0.102,
+"angle_deg": 90.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+21,
+0.81
+],
+[
+24,
+0.81
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+812,
+488,
+19,
+325
+],
+"length_sp": 3.25,
+"area_sp2": 0.609,
+"angle_deg": 90.0,
+"thickness_sp": 0.188,
+"touches": [
+[
+22,
+0.81
+],
+[
+23,
+0.81
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+862,
+438,
+131,
+94
+],
+"length_sp": 1.471,
+"area_sp2": 1.039,
+"angle_deg": 16.1,
+"thickness_sp": 0.871,
+"touches": [
+[
+26,
+2.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+862,
+531,
+138,
+138
+],
+"length_sp": 1.684,
+"area_sp2": 1.625,
+"angle_deg": 58.4,
+"thickness_sp": 1.064,
+"touches": [
+[
+25,
+2.25
+],
+[
+27,
+0.56
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+862,
+662,
+25,
+319
+],
+"length_sp": 3.188,
+"area_sp2": 0.793,
+"angle_deg": 90.0,
+"thickness_sp": 0.25,
+"touches": [
+[
+12,
+2.94
+],
+[
+26,
+0.56
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+1075,
+0,
+31,
+1200
+],
+"length_sp": 12.001,
+"area_sp2": 2.93,
+"angle_deg": -89.8,
+"thickness_sp": 0.25,
+"touches": []
+}
+],
+"today": {
+"type": "flat",
+"why": "one_stem_with_a_bowl",
+"box": [
+150.0,
+388.0,
+219.0,
+806.0
+]
+}
+},
+"litolff_p7_cello220_sharp_right_higher": {
+"tag": "f078",
+"glyph": "glyph/7/0/8/14/2",
+"page_says": "sharp",
+"role": "control",
+"cls": "accidentalSharp",
+"box": [
+66.0,
+686.0,
+180.0,
+1017.0
+],
+"sp": 100.0,
+"shares": [
+[
+6,
+0.957
+],
+[
+8,
+0.926
+],
+[
+9,
+0.982
+],
+[
+13,
+1.0
+]
+],
+"blocked": [
+19,
+20,
+22
+],
+"rivals": [],
+"strokes": [
+{
+"kind": "vertical",
+"box": [
+0,
+0,
+12,
+156
+],
+"length_sp": 1.564,
+"area_sp2": 0.164,
+"angle_deg": 88.8,
+"thickness_sp": 0.125,
+"touches": [
+[
+2,
+0.12
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+0,
+269,
+6,
+544
+],
+"length_sp": 5.438,
+"area_sp2": 0.34,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+2,
+0.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+6,
+138,
+69,
+131
+],
+"length_sp": 1.33,
+"area_sp2": 0.512,
+"angle_deg": 84.9,
+"thickness_sp": 0.374,
+"touches": [
+[
+0,
+0.12
+],
+[
+1,
+0.06
+],
+[
+4,
+0.12
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+38,
+1031,
+69,
+125
+],
+"length_sp": 1.259,
+"area_sp2": 0.555,
+"angle_deg": 88.3,
+"thickness_sp": 0.437,
+"touches": [
+[
+9,
+0.12
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+50,
+94,
+19,
+38
+],
+"length_sp": 0.38,
+"area_sp2": 0.055,
+"angle_deg": 84.0,
+"thickness_sp": 0.155,
+"touches": [
+[
+2,
+0.12
+],
+[
+7,
+0.38
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+56,
+0,
+125,
+38
+],
+"length_sp": 1.273,
+"area_sp2": 0.406,
+"angle_deg": 5.2,
+"thickness_sp": 0.373,
+"touches": [
+[
+7,
+1.0
+],
+[
+11,
+2.0
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+69,
+881,
+119,
+25
+],
+"length_sp": 1.193,
+"area_sp2": 0.27,
+"angle_deg": 1.9,
+"thickness_sp": 0.25,
+"touches": [
+[
+9,
+1.5
+],
+[
+13,
+1.44
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+75,
+0,
+12,
+138
+],
+"length_sp": 1.375,
+"area_sp2": 0.168,
+"angle_deg": 89.8,
+"thickness_sp": 0.125,
+"touches": [
+[
+4,
+0.38
+],
+[
+5,
+1.0
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+75,
+781,
+119,
+38
+],
+"length_sp": 1.199,
+"area_sp2": 0.422,
+"angle_deg": 2.3,
+"thickness_sp": 0.375,
+"touches": [
+[
+9,
+1.69
+],
+[
+13,
+1.88
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+88,
+738,
+19,
+288
+],
+"length_sp": 2.877,
+"area_sp2": 0.438,
+"angle_deg": 88.7,
+"thickness_sp": 0.187,
+"touches": [
+[
+3,
+0.12
+],
+[
+6,
+1.5
+],
+[
+8,
+1.69
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+112,
+144,
+50,
+125
+],
+"length_sp": 1.26,
+"area_sp2": 0.41,
+"angle_deg": 86.1,
+"thickness_sp": 0.312,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+119,
+0,
+25,
+100
+],
+"length_sp": 1.001,
+"area_sp2": 0.238,
+"angle_deg": 89.5,
+"thickness_sp": 0.25,
+"touches": [
+[
+5,
+2.0
+],
+[
+14,
+0.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+125,
+1031,
+69,
+125
+],
+"length_sp": 1.256,
+"area_sp2": 0.473,
+"angle_deg": 87.8,
+"thickness_sp": 0.343,
+"touches": []
+},
+{
+"kind": "vertical",
+"box": [
+144,
+688,
+19,
+294
+],
+"length_sp": 2.94,
+"area_sp2": 0.441,
+"angle_deg": 88.7,
+"thickness_sp": 0.187,
+"touches": [
+[
+6,
+1.44
+],
+[
+8,
+1.88
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+150,
+75,
+38,
+62
+],
+"length_sp": 0.705,
+"area_sp2": 0.145,
+"angle_deg": -64.1,
+"thickness_sp": 0.225,
+"touches": [
+[
+11,
+0.25
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+181,
+144,
+44,
+125
+],
+"length_sp": 1.276,
+"area_sp2": 0.301,
+"angle_deg": 79.4,
+"thickness_sp": 0.246,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+200,
+944,
+44,
+56
+],
+"length_sp": 0.652,
+"area_sp2": 0.129,
+"angle_deg": -60.1,
+"thickness_sp": 0.217,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+206,
+1031,
+50,
+125
+],
+"length_sp": 1.287,
+"area_sp2": 0.363,
+"angle_deg": 79.3,
+"thickness_sp": 0.307,
+"touches": []
+},
+{
+"kind": "horizontal",
+"box": [
+219,
+6,
+106,
+6
+],
+"length_sp": 1.062,
+"area_sp2": 0.066,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": []
+},
+{
+"kind": "blob",
+"box": [
+219,
+781,
+81,
+119
+],
+"length_sp": 1.381,
+"area_sp2": 0.512,
+"angle_deg": 57.1,
+"thickness_sp": 0.367,
+"touches": [
+[
+20,
+0.19
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+231,
+906,
+112,
+6
+],
+"length_sp": 1.125,
+"area_sp2": 0.07,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+19,
+0.19
+],
+[
+22,
+0.81
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+269,
+250,
+94,
+88
+],
+"length_sp": 1.232,
+"area_sp2": 0.477,
+"angle_deg": 54.5,
+"thickness_sp": 0.407,
+"touches": [
+[
+25,
+0.44
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+275,
+831,
+81,
+69
+],
+"length_sp": 1.035,
+"area_sp2": 0.293,
+"angle_deg": 34.8,
+"thickness_sp": 0.308,
+"touches": [
+[
+20,
+0.81
+],
+[
+29,
+0.69
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+300,
+162,
+38,
+38
+],
+"length_sp": 0.463,
+"area_sp2": 0.074,
+"angle_deg": 50.2,
+"thickness_sp": 0.144,
+"touches": [
+[
+26,
+0.19
+],
+[
+27,
+0.06
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+300,
+1156,
+100,
+81
+],
+"length_sp": 1.071,
+"area_sp2": 0.398,
+"angle_deg": 55.0,
+"thickness_sp": 0.358,
+"touches": [
+[
+30,
+0.25
+],
+[
+32,
+0.56
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+325,
+225,
+125,
+19
+],
+"length_sp": 1.253,
+"area_sp2": 0.211,
+"angle_deg": 1.4,
+"thickness_sp": 0.187,
+"touches": [
+[
+21,
+0.44
+],
+[
+27,
+0.56
+],
+[
+35,
+0.5
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+331,
+150,
+150,
+6
+],
+"length_sp": 1.5,
+"area_sp2": 0.094,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+23,
+0.19
+],
+[
+27,
+0.5
+],
+[
+34,
+0.5
+],
+[
+35,
+0.44
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+331,
+162,
+69,
+56
+],
+"length_sp": 0.844,
+"area_sp2": 0.277,
+"angle_deg": 51.1,
+"thickness_sp": 0.389,
+"touches": [
+[
+23,
+0.06
+],
+[
+25,
+0.56
+],
+[
+26,
+0.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+338,
+1056,
+38,
+50
+],
+"length_sp": 0.55,
+"area_sp2": 0.086,
+"angle_deg": 53.7,
+"thickness_sp": 0.151,
+"touches": [
+[
+31,
+0.19
+],
+[
+32,
+0.12
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+344,
+488,
+31,
+400
+],
+"length_sp": 4.004,
+"area_sp2": 0.719,
+"angle_deg": -86.7,
+"thickness_sp": 0.187,
+"touches": [
+[
+22,
+0.69
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+356,
+1131,
+131,
+19
+],
+"length_sp": 1.316,
+"area_sp2": 0.219,
+"angle_deg": 1.6,
+"thickness_sp": 0.187,
+"touches": [
+[
+24,
+0.25
+],
+[
+32,
+0.44
+],
+[
+33,
+0.25
+],
+[
+36,
+0.44
+]
+]
+},
+{
+"kind": "horizontal",
+"box": [
+369,
+1050,
+144,
+6
+],
+"length_sp": 1.438,
+"area_sp2": 0.09,
+"angle_deg": -0.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+28,
+0.19
+],
+[
+32,
+0.25
+],
+[
+33,
+0.5
+],
+[
+36,
+0.44
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+381,
+1044,
+6,
+156
+],
+"length_sp": 1.562,
+"area_sp2": 0.098,
+"angle_deg": 90.0,
+"thickness_sp": 0.062,
+"touches": [
+[
+24,
+0.56
+],
+[
+28,
+0.12
+],
+[
+30,
+0.44
+],
+[
+31,
+0.25
+],
+[
+33,
+0.62
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+394,
+1062,
+50,
+62
+],
+"length_sp": 0.729,
+"area_sp2": 0.215,
+"angle_deg": 72.9,
+"thickness_sp": 0.299,
+"touches": [
+[
+30,
+0.25
+],
+[
+31,
+0.5
+],
+[
+32,
+0.62
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+412,
+131,
+50,
+12
+],
+"length_sp": 0.5,
+"area_sp2": 0.055,
+"angle_deg": 0.0,
+"thickness_sp": 0.125,
+"touches": [
+[
+26,
+0.5
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+412,
+162,
+62,
+56
+],
+"length_sp": 0.811,
+"area_sp2": 0.277,
+"angle_deg": 47.7,
+"thickness_sp": 0.37,
+"touches": [
+[
+25,
+0.5
+],
+[
+26,
+0.44
+]
+]
+},
+{
+"kind": "blob",
+"box": [
+444,
+1062,
+69,
+62
+],
+"length_sp": 0.852,
+"area_sp2": 0.309,
+"angle_deg": 52.3,
+"thickness_sp": 0.396,
+"touches": [
+[
+30,
+0.44
+],
+[
+31,
+0.44
+]
+]
+},
+{
+"kind": "vertical",
+"box": [
+519,
+0,
+25,
+819
+],
+"length_sp": 8.188,
+"area_sp2": 1.996,
+"angle_deg": 89.9,
+"thickness_sp": 0.25,
+"touches": []
+}
+],
+"today": {
+"type": "unclear",
+"why": "right_stem_much_higher",
+"box": [
+69.0,
+688.0,
+194.0,
+1026.0
+]
+}
+}
+}

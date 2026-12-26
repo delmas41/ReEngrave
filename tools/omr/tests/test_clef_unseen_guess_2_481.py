@@ -112,9 +112,14 @@ class TestExportReadsTheReason(unittest.TestCase):
         guessed = {"outcome": "decided", "reason": C.CLEF_UNSEEN_REASON, "value": "bass"}
         self.assertTrue(SX.clef_unseen(_Rec(guessed), "staff/4/0/4"))
         self.assertFalse(SX.clef_unseen(_Rec({"outcome": "decided", "reason": "scored", "value": "bass"}), "s"))
-        # an INFER fill (`fill_clef_gap`) keeps its own marking: its notes are blue through `guess_of`, the sign unchanged here
-        self.assertFalse(SX.clef_unseen(_Rec({"outcome": "decided", "reason": "clef_from_other_systems",
-                                              "decider": "infer:fill_clef_gap", "value": "bass"}), "s"))
+        # an INFER fill (`fill_clef_gap`) keeps its own marking with 2.628's switch unset: its notes are blue through `guess_of`, the sign unchanged here
+        filled = {"outcome": "decided", "reason": "clef_from_other_systems", "decider": "infer:fill_clef_gap", "value": "bass"}
+        with mock.patch.dict(os.environ, {SX.FILLED_CLEF_ONLY_CLEF_BLUE_ENV: "0"}):
+            self.assertFalse(SX.clef_unseen(_Rec(filled), "s"))
+        # ROADMAP 2.628 (switch ON): the same filled clef carries the blue itself, the notes under it do not
+        with mock.patch.dict(os.environ, {SX.FILLED_CLEF_ONLY_CLEF_BLUE_ENV: "1"}):
+            self.assertTrue(SX.clef_unseen(_Rec(filled), "s"))
+            self.assertFalse(SX.clef_unseen(_Rec({**filled, "decider": "adjudicate"}), "s"))
         self.assertFalse(SX.clef_unseen(_Rec(None), "s"))
 
     def test_a_read_change_ends_the_guess_at_its_bar(self):

@@ -1,0 +1,845 @@
+('Litolff', 'V1', 'a')
+       4  nowhere now written blue (end_unbound; his tie there)
+       2  nowhere now written blue (no binding row; his tie there)
+       2  nowhere now written blue (step_between; his tie there)
+       1  nowhere now written plain slur (end_unbound; his note not found)  <-- NOT HIS
+       1  nowhere now written plain slur (end_unbound; his slur from this note, to this note)
+       2  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (same_pitch_heads_between; his note, no arc from it)  <-- NOT HIS
+       2  nowhere now written plain slur (step_conflict; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (step_unread; his tie there)  <-- NOT HIS
+       1  nowhere now written plain tie (end_unbound; his slur from this note, to this note)  <-- NOT HIS
+       3  nowhere now written plain tie (end_unbound; his tie there)
+       1  nowhere now written plain tie (step_conflict; his note not found)  <-- NOT HIS
+       1  nowhere now written plain tie (step_conflict; his slur from this note, to this note)  <-- NOT HIS
+       2  nowhere now written plain tie (step_conflict; his tie there)
+      14  slur unwritten today -> no own curve
+       3  slur unwritten today -> other kind
+       1  slur unwritten today -> right
+       2  slur wrong today -> no own curve
+      12  tie unwritten today -> no own curve
+       2  tie unwritten today -> right
+       4  tie wrong today -> blue
+      24  tie wrong today -> no own curve
+       1  tie wrong today -> right
+('Litolff', 'V1', 'c')
+       1  nowhere now written plain slur (end_unbound; his note not found)  <-- NOT HIS
+       1  nowhere now written plain slur (end_unbound; his slur from this note, to this note)
+       2  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (same_pitch_heads_between; his note, no arc from it)  <-- NOT HIS
+       2  nowhere now written plain slur (step_conflict; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (step_unread; his tie there)  <-- NOT HIS
+       1  nowhere now written plain tie (end_unbound; his slur from this note, to this note)  <-- NOT HIS
+       3  nowhere now written plain tie (end_unbound; his tie there)
+       1  nowhere now written plain tie (step_conflict; his note not found)  <-- NOT HIS
+       1  nowhere now written plain tie (step_conflict; his slur from this note, to this note)  <-- NOT HIS
+       2  nowhere now written plain tie (step_conflict; his tie there)
+      14  slur unwritten today -> no own curve
+       3  slur unwritten today -> other kind
+       1  slur unwritten today -> right
+       2  slur wrong today -> no own curve
+      12  tie unwritten today -> no own curve
+       2  tie unwritten today -> right
+      24  tie wrong today -> no own curve
+       1  tie wrong today -> right
+       4  tie wrong today -> stays
+('Litolff', 'V2', 'a')
+       4  nowhere now written blue (end_unbound; his tie there)
+       2  nowhere now written blue (no binding row; his tie there)
+       2  nowhere now written blue (step_between; his tie there)
+       1  nowhere now written plain slur (end_unbound; his note not found)  <-- NOT HIS
+       1  nowhere now written plain slur (end_unbound; his slur from this note, to this note)
+       2  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (same_pitch_heads_between; his note, no arc from it)  <-- NOT HIS
+       2  nowhere now written plain slur (step_conflict; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (step_unread; his tie there)  <-- NOT HIS
+       1  nowhere now written plain tie (end_unbound; his slur from this note, to this note)  <-- NOT HIS
+       3  nowhere now written plain tie (end_unbound; his tie there)
+       1  nowhere now written plain tie (step_conflict; his note not found)  <-- NOT HIS
+       1  nowhere now written plain tie (step_conflict; his slur from this note, to this note)  <-- NOT HIS
+       2  nowhere now written plain tie (step_conflict; his tie there)
+      14  slur unwritten today -> no own curve
+       3  slur unwritten today -> other kind
+       1  slur unwritten today -> right
+       2  slur wrong today -> no own curve
+      12  tie unwritten today -> no own curve
+       2  tie unwritten today -> right
+       4  tie wrong today -> blue
+      24  tie wrong today -> no own curve
+       1  tie wrong today -> right
+('Litolff', 'V2', 'c')
+       1  nowhere now written plain slur (end_unbound; his note not found)  <-- NOT HIS
+       1  nowhere now written plain slur (end_unbound; his slur from this note, to this note)
+       2  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (same_pitch_heads_between; his note, no arc from it)  <-- NOT HIS
+       2  nowhere now written plain slur (step_conflict; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (step_unread; his tie there)  <-- NOT HIS
+       1  nowhere now written plain tie (end_unbound; his slur from this note, to this note)  <-- NOT HIS
+       3  nowhere now written plain tie (end_unbound; his tie there)
+       1  nowhere now written plain tie (step_conflict; his note not found)  <-- NOT HIS
+       1  nowhere now written plain tie (step_conflict; his slur from this note, to this note)  <-- NOT HIS
+       2  nowhere now written plain tie (step_conflict; his tie there)
+      14  slur unwritten today -> no own curve
+       3  slur unwritten today -> other kind
+       1  slur unwritten today -> right
+       2  slur wrong today -> no own curve
+      12  tie unwritten today -> no own curve
+       2  tie unwritten today -> right
+      24  tie wrong today -> no own curve
+       1  tie wrong today -> right
+       4  tie wrong today -> stays
+('Litolff', 'V2n', 'a')
+       1  nowhere now written blue (end_unbound; his note not found)
+       2  nowhere now written blue (end_unbound; his slur from this note, to this note)
+       9  nowhere now written blue (end_unbound; his tie there)
+       2  nowhere now written blue (no binding row; his tie there)
+       1  nowhere now written blue (same_pitch_heads_between; his note, no arc from it)
+       2  nowhere now written blue (step_between; his tie there)
+       1  nowhere now written blue (step_conflict; his note not found)
+       1  nowhere now written blue (step_conflict; his slur from this note, to this note)
+       4  nowhere now written blue (step_conflict; his tie there)
+       1  nowhere now written blue (step_unread; his tie there)
+       2  slur unwritten today -> blue
+      14  slur unwritten today -> no own curve
+       2  slur unwritten today -> other kind
+       2  slur wrong today -> no own curve
+       2  tie unwritten today -> blue
+      12  tie unwritten today -> no own curve
+       4  tie wrong today -> blue
+      24  tie wrong today -> no own curve
+       1  tie wrong today -> right
+('Litolff', 'V2n', 'c')
+       1  nowhere now written blue (end_unbound; his note not found)
+       2  nowhere now written blue (end_unbound; his slur from this note, to this note)
+       5  nowhere now written blue (end_unbound; his tie there)
+       1  nowhere now written blue (same_pitch_heads_between; his note, no arc from it)
+       1  nowhere now written blue (step_conflict; his note not found)
+       1  nowhere now written blue (step_conflict; his slur from this note, to this note)
+       4  nowhere now written blue (step_conflict; his tie there)
+       1  nowhere now written blue (step_unread; his tie there)
+       2  slur unwritten today -> blue
+      14  slur unwritten today -> no own curve
+       2  slur unwritten today -> other kind
+       2  slur wrong today -> no own curve
+       2  tie unwritten today -> blue
+      12  tie unwritten today -> no own curve
+      24  tie wrong today -> no own curve
+       1  tie wrong today -> right
+       4  tie wrong today -> stays
+('Litolff', 'V3', 'a')
+       1  nowhere now written blue (end_unbound; his slur from this note, to this note)
+       6  nowhere now written blue (end_unbound; his tie there)
+       2  nowhere now written blue (no binding row; his tie there)
+       2  nowhere now written blue (step_between; his tie there)
+       1  nowhere now written blue (step_conflict; his slur from this note, to this note)
+       1  nowhere now written blue (step_unread; his tie there)
+       1  nowhere now written plain slur (end_unbound; his note not found)  <-- NOT HIS
+       1  nowhere now written plain slur (end_unbound; his slur from this note, to this note)
+       1  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (same_pitch_heads_between; his note, no arc from it)  <-- NOT HIS
+       2  nowhere now written plain slur (step_conflict; his tie there)  <-- NOT HIS
+       2  nowhere now written plain tie (end_unbound; his tie there)
+       1  nowhere now written plain tie (step_conflict; his note not found)  <-- NOT HIS
+       2  nowhere now written plain tie (step_conflict; his tie there)
+       1  slur unwritten today -> blue
+      14  slur unwritten today -> no own curve
+       2  slur unwritten today -> other kind
+       1  slur unwritten today -> right
+       2  slur wrong today -> no own curve
+      12  tie unwritten today -> no own curve
+       2  tie unwritten today -> right
+       5  tie wrong today -> blue
+      24  tie wrong today -> no own curve
+('Litolff', 'V3', 'c')
+       1  nowhere now written blue (end_unbound; his slur from this note, to this note)
+       2  nowhere now written blue (end_unbound; his tie there)
+       1  nowhere now written blue (step_conflict; his slur from this note, to this note)
+       1  nowhere now written blue (step_unread; his tie there)
+       1  nowhere now written plain slur (end_unbound; his note not found)  <-- NOT HIS
+       1  nowhere now written plain slur (end_unbound; his slur from this note, to this note)
+       1  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (same_pitch_heads_between; his note, no arc from it)  <-- NOT HIS
+       2  nowhere now written plain slur (step_conflict; his tie there)  <-- NOT HIS
+       2  nowhere now written plain tie (end_unbound; his tie there)
+       1  nowhere now written plain tie (step_conflict; his note not found)  <-- NOT HIS
+       2  nowhere now written plain tie (step_conflict; his tie there)
+       1  slur unwritten today -> blue
+      14  slur unwritten today -> no own curve
+       2  slur unwritten today -> other kind
+       1  slur unwritten today -> right
+       2  slur wrong today -> no own curve
+      12  tie unwritten today -> no own curve
+       2  tie unwritten today -> right
+       1  tie wrong today -> blue
+      24  tie wrong today -> no own curve
+       4  tie wrong today -> stays
+LIST ('Litolff', 'V1', 'a', 'other kind') 3
+      ('f013', 'Violin I bar 43', 'slur beat 0 -> bar 43 beat 0.5', 'glyph/1/1/7/9/10', 'glyph/1/1/7/9/1', 'tie')
+      ('f013', 'Bassoon bar 88', 'slur beat 0 -> bar 89 beat 0', 'glyph/3/0/3/5/14', 'glyph/3/0/3/6/8', 'tie')
+      ('f013', 'Bassoon bar 90', 'slur beat 0 -> bar 91 beat 0', 'glyph/3/0/3/7/6', 'glyph/3/0/3/8/2', 'tie')
+LIST ('Litolff', 'V1', 'c', 'other kind') 3
+      ('f013', 'Violin I bar 43', 'slur beat 0 -> bar 43 beat 0.5', 'glyph/1/1/7/9/10', 'glyph/1/1/7/9/1', 'tie')
+      ('f013', 'Bassoon bar 88', 'slur beat 0 -> bar 89 beat 0', 'glyph/3/0/3/5/14', 'glyph/3/0/3/6/8', 'tie')
+      ('f013', 'Bassoon bar 90', 'slur beat 0 -> bar 91 beat 0', 'glyph/3/0/3/7/6', 'glyph/3/0/3/8/2', 'tie')
+LIST ('Litolff', 'V2', 'a', 'other kind') 3
+      ('f013', 'Violin I bar 43', 'slur beat 0 -> bar 43 beat 0.5', 'glyph/1/1/7/9/10', 'glyph/1/1/7/9/1', 'tie')
+      ('f013', 'Bassoon bar 88', 'slur beat 0 -> bar 89 beat 0', 'glyph/3/0/3/5/14', 'glyph/3/0/3/6/8', 'tie')
+      ('f013', 'Bassoon bar 90', 'slur beat 0 -> bar 91 beat 0', 'glyph/3/0/3/7/6', 'glyph/3/0/3/8/2', 'tie')
+LIST ('Litolff', 'V2', 'c', 'other kind') 3
+      ('f013', 'Violin I bar 43', 'slur beat 0 -> bar 43 beat 0.5', 'glyph/1/1/7/9/10', 'glyph/1/1/7/9/1', 'tie')
+      ('f013', 'Bassoon bar 88', 'slur beat 0 -> bar 89 beat 0', 'glyph/3/0/3/5/14', 'glyph/3/0/3/6/8', 'tie')
+      ('f013', 'Bassoon bar 90', 'slur beat 0 -> bar 91 beat 0', 'glyph/3/0/3/7/6', 'glyph/3/0/3/8/2', 'tie')
+LIST ('Litolff', 'V2n', 'a', 'other kind') 2
+      ('f013', 'Bassoon bar 88', 'slur beat 0 -> bar 89 beat 0', 'glyph/3/0/3/5/14', 'glyph/3/0/3/6/8', 'tie')
+      ('f013', 'Bassoon bar 90', 'slur beat 0 -> bar 91 beat 0', 'glyph/3/0/3/7/6', 'glyph/3/0/3/8/2', 'tie')
+LIST ('Litolff', 'V2n', 'c', 'other kind') 2
+      ('f013', 'Bassoon bar 88', 'slur beat 0 -> bar 89 beat 0', 'glyph/3/0/3/5/14', 'glyph/3/0/3/6/8', 'tie')
+      ('f013', 'Bassoon bar 90', 'slur beat 0 -> bar 91 beat 0', 'glyph/3/0/3/7/6', 'glyph/3/0/3/8/2', 'tie')
+LIST ('Litolff', 'V3', 'a', 'other kind') 2
+      ('f013', 'Bassoon bar 88', 'slur beat 0 -> bar 89 beat 0', 'glyph/3/0/3/5/14', 'glyph/3/0/3/6/8', 'tie')
+      ('f013', 'Bassoon bar 90', 'slur beat 0 -> bar 91 beat 0', 'glyph/3/0/3/7/6', 'glyph/3/0/3/8/2', 'tie')
+LIST ('Litolff', 'V3', 'c', 'other kind') 2
+      ('f013', 'Bassoon bar 88', 'slur beat 0 -> bar 89 beat 0', 'glyph/3/0/3/5/14', 'glyph/3/0/3/6/8', 'tie')
+      ('f013', 'Bassoon bar 90', 'slur beat 0 -> bar 91 beat 0', 'glyph/3/0/3/7/6', 'glyph/3/0/3/8/2', 'tie')
+LIST ('Litolff', 'V1', 'a') 10
+      ('f013', 'slur', 'glyph/1/1/0/10/12', 'glyph/1/1/0/11/3', 'C6', 'D6', 'end_unbound', 'his tie there')
+      ('f013', 'slur', 'glyph/1/1/0/12/8', 'glyph/1/1/0/13/4', 'Bb5', 'C6', 'end_unbound', 'his note not found')
+      ('f013', 'tie', 'glyph/1/1/7/9/10', 'glyph/1/1/7/9/1', 'C6', 'C6', 'step_conflict', 'his slur from this note, to this note')
+      ('f013', 'slur', 'glyph/1/1/0/10/12', 'glyph/1/1/0/11/8', 'C6', 'Eb6', 'step_conflict', 'his tie there')
+      ('f013', 'slur', 'glyph/3/0/1/3/2', 'glyph/3/0/1/4/3', 'Bb5', 'C6', 'step_unread', 'his tie there')
+      ('f013', 'slur', 'glyph/3/1/7/5/5', 'glyph/3/1/7/5/8', 'Bb5', 'Bb5', 'same_pitch_heads_between', 'his note, no arc from it')
+      ('f013', 'slur', 'glyph/3/0/1/6/8', 'glyph/3/0/1/7/7', 'A5', 'Ab5', 'step_conflict', 'his tie there')
+      ('f013', 'tie', 'glyph/3/0/1/7/7', 'glyph/3/0/1/8/3', 'Ab5', 'Ab5', 'step_conflict', 'his note not found')
+      ('f013', 'tie', 'glyph/3/0/3/7/11', 'glyph/3/0/3/8/3', 'C4', 'C4', 'end_unbound', 'his slur from this note, to this note')
+      ('f013', 'slur', 'glyph/3/0/1/11/5', 'glyph/3/0/1/12/4', 'Ab5', 'F5', 'end_unbound', 'his tie there')
+LIST ('Litolff', 'V1', 'c') 10
+      ('f013', 'slur', 'glyph/1/1/0/10/12', 'glyph/1/1/0/11/3', 'C6', 'D6', 'end_unbound', 'his tie there')
+      ('f013', 'slur', 'glyph/1/1/0/12/8', 'glyph/1/1/0/13/4', 'Bb5', 'C6', 'end_unbound', 'his note not found')
+      ('f013', 'tie', 'glyph/1/1/7/9/10', 'glyph/1/1/7/9/1', 'C6', 'C6', 'step_conflict', 'his slur from this note, to this note')
+      ('f013', 'slur', 'glyph/1/1/0/10/12', 'glyph/1/1/0/11/8', 'C6', 'Eb6', 'step_conflict', 'his tie there')
+      ('f013', 'slur', 'glyph/3/0/1/3/2', 'glyph/3/0/1/4/3', 'Bb5', 'C6', 'step_unread', 'his tie there')
+      ('f013', 'slur', 'glyph/3/1/7/5/5', 'glyph/3/1/7/5/8', 'Bb5', 'Bb5', 'same_pitch_heads_between', 'his note, no arc from it')
+      ('f013', 'slur', 'glyph/3/0/1/6/8', 'glyph/3/0/1/7/7', 'A5', 'Ab5', 'step_conflict', 'his tie there')
+      ('f013', 'tie', 'glyph/3/0/1/7/7', 'glyph/3/0/1/8/3', 'Ab5', 'Ab5', 'step_conflict', 'his note not found')
+      ('f013', 'tie', 'glyph/3/0/3/7/11', 'glyph/3/0/3/8/3', 'C4', 'C4', 'end_unbound', 'his slur from this note, to this note')
+      ('f013', 'slur', 'glyph/3/0/1/11/5', 'glyph/3/0/1/12/4', 'Ab5', 'F5', 'end_unbound', 'his tie there')
+LIST ('Litolff', 'V2', 'a') 10
+      ('f013', 'slur', 'glyph/1/1/0/10/12', 'glyph/1/1/0/11/3', 'C6', 'D6', 'end_unbound', 'his tie there')
+      ('f013', 'slur', 'glyph/1/1/0/12/8', 'glyph/1/1/0/13/4', 'Bb5', 'C6', 'end_unbound', 'his note not found')
+      ('f013', 'tie', 'glyph/1/1/7/9/10', 'glyph/1/1/7/9/1', 'C6', 'C6', 'step_conflict', 'his slur from this note, to this note')
+      ('f013', 'slur', 'glyph/1/1/0/10/12', 'glyph/1/1/0/11/8', 'C6', 'Eb6', 'step_conflict', 'his tie there')
+      ('f013', 'slur', 'glyph/3/0/1/3/2', 'glyph/3/0/1/4/3', 'Bb5', 'C6', 'step_unread', 'his tie there')
+      ('f013', 'slur', 'glyph/3/1/7/5/5', 'glyph/3/1/7/5/8', 'Bb5', 'Bb5', 'same_pitch_heads_between', 'his note, no arc from it')
+      ('f013', 'slur', 'glyph/3/0/1/6/8', 'glyph/3/0/1/7/7', 'A5', 'Ab5', 'step_conflict', 'his tie there')
+      ('f013', 'tie', 'glyph/3/0/1/7/7', 'glyph/3/0/1/8/3', 'Ab5', 'Ab5', 'step_conflict', 'his note not found')
+      ('f013', 'tie', 'glyph/3/0/3/7/11', 'glyph/3/0/3/8/3', 'C4', 'C4', 'end_unbound', 'his slur from this note, to this note')
+      ('f013', 'slur', 'glyph/3/0/1/11/5', 'glyph/3/0/1/12/4', 'Ab5', 'F5', 'end_unbound', 'his tie there')
+LIST ('Litolff', 'V2', 'c') 10
+      ('f013', 'slur', 'glyph/1/1/0/10/12', 'glyph/1/1/0/11/3', 'C6', 'D6', 'end_unbound', 'his tie there')
+      ('f013', 'slur', 'glyph/1/1/0/12/8', 'glyph/1/1/0/13/4', 'Bb5', 'C6', 'end_unbound', 'his note not found')
+      ('f013', 'tie', 'glyph/1/1/7/9/10', 'glyph/1/1/7/9/1', 'C6', 'C6', 'step_conflict', 'his slur from this note, to this note')
+      ('f013', 'slur', 'glyph/1/1/0/10/12', 'glyph/1/1/0/11/8', 'C6', 'Eb6', 'step_conflict', 'his tie there')
+      ('f013', 'slur', 'glyph/3/0/1/3/2', 'glyph/3/0/1/4/3', 'Bb5', 'C6', 'step_unread', 'his tie there')
+      ('f013', 'slur', 'glyph/3/1/7/5/5', 'glyph/3/1/7/5/8', 'Bb5', 'Bb5', 'same_pitch_heads_between', 'his note, no arc from it')
+      ('f013', 'slur', 'glyph/3/0/1/6/8', 'glyph/3/0/1/7/7', 'A5', 'Ab5', 'step_conflict', 'his tie there')
+      ('f013', 'tie', 'glyph/3/0/1/7/7', 'glyph/3/0/1/8/3', 'Ab5', 'Ab5', 'step_conflict', 'his note not found')
+      ('f013', 'tie', 'glyph/3/0/3/7/11', 'glyph/3/0/3/8/3', 'C4', 'C4', 'end_unbound', 'his slur from this note, to this note')
+      ('f013', 'slur', 'glyph/3/0/1/11/5', 'glyph/3/0/1/12/4', 'Ab5', 'F5', 'end_unbound', 'his tie there')
+LIST ('Litolff', 'V3', 'a') 6
+      ('f013', 'slur', 'glyph/1/1/0/10/12', 'glyph/1/1/0/11/3', 'C6', 'D6', 'end_unbound', 'his tie there')
+      ('f013', 'slur', 'glyph/1/1/0/12/8', 'glyph/1/1/0/13/4', 'Bb5', 'C6', 'end_unbound', 'his note not found')
+      ('f013', 'slur', 'glyph/1/1/0/10/12', 'glyph/1/1/0/11/8', 'C6', 'Eb6', 'step_conflict', 'his tie there')
+      ('f013', 'slur', 'glyph/3/1/7/5/5', 'glyph/3/1/7/5/8', 'Bb5', 'Bb5', 'same_pitch_heads_between', 'his note, no arc from it')
+      ('f013', 'slur', 'glyph/3/0/1/6/8', 'glyph/3/0/1/7/7', 'A5', 'Ab5', 'step_conflict', 'his tie there')
+      ('f013', 'tie', 'glyph/3/0/1/7/7', 'glyph/3/0/1/8/3', 'Ab5', 'Ab5', 'step_conflict', 'his note not found')
+LIST ('Litolff', 'V3', 'c') 6
+      ('f013', 'slur', 'glyph/1/1/0/10/12', 'glyph/1/1/0/11/3', 'C6', 'D6', 'end_unbound', 'his tie there')
+      ('f013', 'slur', 'glyph/1/1/0/12/8', 'glyph/1/1/0/13/4', 'Bb5', 'C6', 'end_unbound', 'his note not found')
+      ('f013', 'slur', 'glyph/1/1/0/10/12', 'glyph/1/1/0/11/8', 'C6', 'Eb6', 'step_conflict', 'his tie there')
+      ('f013', 'slur', 'glyph/3/1/7/5/5', 'glyph/3/1/7/5/8', 'Bb5', 'Bb5', 'same_pitch_heads_between', 'his note, no arc from it')
+      ('f013', 'slur', 'glyph/3/0/1/6/8', 'glyph/3/0/1/7/7', 'A5', 'Ab5', 'step_conflict', 'his tie there')
+      ('f013', 'tie', 'glyph/3/0/1/7/7', 'glyph/3/0/1/8/3', 'Ab5', 'Ab5', 'step_conflict', 'his note not found')
+('Litolff', 'V1', 'a')
+       1  nowhere now written blue (chord_twin_note_unread; his tie there)
+       1  nowhere now written blue (end_unbound; his note not found)
+       1  nowhere now written blue (end_unbound; his note, no arc from it)
+       1  nowhere now written blue (end_unbound; his slur from this note, to this note)
+       4  nowhere now written blue (end_unbound; his tie there)
+       3  nowhere now written blue (step_unread; his tie there)
+       3  nowhere now written plain slur (end_unbound; his slur from this note, to this note)
+       1  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (no binding row; his slur from this note, to this note)
+       1  nowhere now written plain slur (step_between; his slur from this note, to this note)
+       1  nowhere now written plain slur (step_conflict; his note not found)  <-- NOT HIS
+       5  nowhere now written plain slur (step_conflict; his slur from this note, to this note)
+       6  nowhere now written plain slur (step_conflict; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (system_edge; his note, no arc from it)  <-- NOT HIS
+       1  nowhere now written plain slur (system_edge; his slur from this note, to this note)
+       5  nowhere now written plain tie (end_unbound; his tie there)
+       4  nowhere now written plain tie (no binding row; his tie there)
+       1  nowhere now written plain tie (step_conflict; his note not found)  <-- NOT HIS
+       3  slur unwritten today -> no own curve
+       7  slur unwritten today -> right
+       1  slur wrong today -> blue
+       3  slur wrong today -> no own curve
+       2  slur wrong today -> right
+      25  tie unwritten today -> no own curve
+       3  tie wrong today -> blue
+      16  tie wrong today -> no own curve
+       5  tie wrong today -> right
+('Litolff', 'V1', 'c')
+       3  nowhere now written plain slur (end_unbound; his slur from this note, to this note)
+       1  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (no binding row; his slur from this note, to this note)
+       1  nowhere now written plain slur (step_between; his slur from this note, to this note)
+       1  nowhere now written plain slur (step_conflict; his note not found)  <-- NOT HIS
+       5  nowhere now written plain slur (step_conflict; his slur from this note, to this note)
+       6  nowhere now written plain slur (step_conflict; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (system_edge; his note, no arc from it)  <-- NOT HIS
+       1  nowhere now written plain slur (system_edge; his slur from this note, to this note)
+       5  nowhere now written plain tie (end_unbound; his tie there)
+       4  nowhere now written plain tie (no binding row; his tie there)
+       1  nowhere now written plain tie (step_conflict; his note not found)  <-- NOT HIS
+       3  slur unwritten today -> no own curve
+       7  slur unwritten today -> right
+       3  slur wrong today -> no own curve
+       2  slur wrong today -> right
+       1  slur wrong today -> stays
+      25  tie unwritten today -> no own curve
+      16  tie wrong today -> no own curve
+       5  tie wrong today -> right
+       3  tie wrong today -> stays
+('Litolff', 'V2', 'a')
+       1  nowhere now written blue (chord_twin_note_unread; his tie there)
+       1  nowhere now written blue (end_unbound; his note not found)
+       1  nowhere now written blue (end_unbound; his note, no arc from it)
+       1  nowhere now written blue (end_unbound; his slur from this note, to this note)
+       5  nowhere now written blue (end_unbound; his tie there)
+       1  nowhere now written blue (no binding row; his tie there)
+       3  nowhere now written blue (step_unread; his tie there)
+       3  nowhere now written plain slur (end_unbound; his slur from this note, to this note)
+       1  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (no binding row; his slur from this note, to this note)
+       1  nowhere now written plain slur (step_between; his slur from this note, to this note)
+       1  nowhere now written plain slur (step_conflict; his note not found)  <-- NOT HIS
+       5  nowhere now written plain slur (step_conflict; his slur from this note, to this note)
+       6  nowhere now written plain slur (step_conflict; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (system_edge; his note, no arc from it)  <-- NOT HIS
+       1  nowhere now written plain slur (system_edge; his slur from this note, to this note)
+       4  nowhere now written plain tie (end_unbound; his tie there)
+       3  nowhere now written plain tie (no binding row; his tie there)
+       1  nowhere now written plain tie (step_conflict; his note not found)  <-- NOT HIS
+       3  slur unwritten today -> no own curve
+       7  slur unwritten today -> right
+       1  slur wrong today -> blue
+       3  slur wrong today -> no own curve
+       2  slur wrong today -> right
+      25  tie unwritten today -> no own curve
+       3  tie wrong today -> blue
+      16  tie wrong today -> no own curve
+       5  tie wrong today -> right
+('Litolff', 'V2', 'c')
+       1  nowhere now written blue (end_unbound; his tie there)
+       1  nowhere now written blue (no binding row; his tie there)
+       3  nowhere now written plain slur (end_unbound; his slur from this note, to this note)
+       1  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (no binding row; his slur from this note, to this note)
+       1  nowhere now written plain slur (step_between; his slur from this note, to this note)
+       1  nowhere now written plain slur (step_conflict; his note not found)  <-- NOT HIS
+       5  nowhere now written plain slur (step_conflict; his slur from this note, to this note)
+       6  nowhere now written plain slur (step_conflict; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (system_edge; his note, no arc from it)  <-- NOT HIS
+       1  nowhere now written plain slur (system_edge; his slur from this note, to this note)
+       4  nowhere now written plain tie (end_unbound; his tie there)
+       3  nowhere now written plain tie (no binding row; his tie there)
+       1  nowhere now written plain tie (step_conflict; his note not found)  <-- NOT HIS
+       3  slur unwritten today -> no own curve
+       7  slur unwritten today -> right
+       3  slur wrong today -> no own curve
+       2  slur wrong today -> right
+       1  slur wrong today -> stays
+      25  tie unwritten today -> no own curve
+      16  tie wrong today -> no own curve
+       5  tie wrong today -> right
+       3  tie wrong today -> stays
+('Litolff', 'V2n', 'a')
+       1  nowhere now written blue (chord_twin_note_unread; his tie there)
+       1  nowhere now written blue (end_unbound; his note not found)
+       1  nowhere now written blue (end_unbound; his note, no arc from it)
+       4  nowhere now written blue (end_unbound; his slur from this note, to this note)
+      10  nowhere now written blue (end_unbound; his tie there)
+       1  nowhere now written blue (no binding row; his slur from this note, to this note)
+       4  nowhere now written blue (no binding row; his tie there)
+       1  nowhere now written blue (step_between; his slur from this note, to this note)
+       2  nowhere now written blue (step_conflict; his note not found)
+       5  nowhere now written blue (step_conflict; his slur from this note, to this note)
+       6  nowhere now written blue (step_conflict; his tie there)
+       3  nowhere now written blue (step_unread; his tie there)
+       1  nowhere now written blue (system_edge; his note, no arc from it)
+       1  nowhere now written blue (system_edge; his slur from this note, to this note)
+       6  slur unwritten today -> blue
+       3  slur unwritten today -> no own curve
+       1  slur unwritten today -> right
+       1  slur wrong today -> blue
+       3  slur wrong today -> no own curve
+       2  slur wrong today -> right
+      25  tie unwritten today -> no own curve
+       4  tie wrong today -> blue
+      16  tie wrong today -> no own curve
+       4  tie wrong today -> right
+('Litolff', 'V2n', 'c')
+       3  nowhere now written blue (end_unbound; his slur from this note, to this note)
+       6  nowhere now written blue (end_unbound; his tie there)
+       1  nowhere now written blue (no binding row; his slur from this note, to this note)
+       4  nowhere now written blue (no binding row; his tie there)
+       1  nowhere now written blue (step_between; his slur from this note, to this note)
+       2  nowhere now written blue (step_conflict; his note not found)
+       5  nowhere now written blue (step_conflict; his slur from this note, to this note)
+       6  nowhere now written blue (step_conflict; his tie there)
+       1  nowhere now written blue (system_edge; his note, no arc from it)
+       1  nowhere now written blue (system_edge; his slur from this note, to this note)
+       6  slur unwritten today -> blue
+       3  slur unwritten today -> no own curve
+       1  slur unwritten today -> right
+       3  slur wrong today -> no own curve
+       2  slur wrong today -> right
+       1  slur wrong today -> stays
+      25  tie unwritten today -> no own curve
+       1  tie wrong today -> blue
+      16  tie wrong today -> no own curve
+       4  tie wrong today -> right
+       3  tie wrong today -> stays
+('Litolff', 'V3', 'a')
+       1  nowhere now written blue (chord_twin_note_unread; his tie there)
+       1  nowhere now written blue (end_unbound; his note not found)
+       1  nowhere now written blue (end_unbound; his note, no arc from it)
+       1  nowhere now written blue (end_unbound; his slur from this note, to this note)
+       6  nowhere now written blue (end_unbound; his tie there)
+       1  nowhere now written blue (no binding row; his slur from this note, to this note)
+       2  nowhere now written blue (no binding row; his tie there)
+       1  nowhere now written blue (step_conflict; his note not found)
+       3  nowhere now written blue (step_conflict; his slur from this note, to this note)
+       3  nowhere now written blue (step_conflict; his tie there)
+       3  nowhere now written blue (step_unread; his tie there)
+       3  nowhere now written plain slur (end_unbound; his slur from this note, to this note)
+       1  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (step_between; his slur from this note, to this note)
+       2  nowhere now written plain slur (step_conflict; his slur from this note, to this note)
+       3  nowhere now written plain slur (step_conflict; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (system_edge; his note, no arc from it)  <-- NOT HIS
+       1  nowhere now written plain slur (system_edge; his slur from this note, to this note)
+       3  nowhere now written plain tie (end_unbound; his tie there)
+       2  nowhere now written plain tie (no binding row; his tie there)
+       1  nowhere now written plain tie (step_conflict; his note not found)  <-- NOT HIS
+       3  slur unwritten today -> blue
+       3  slur unwritten today -> no own curve
+       4  slur unwritten today -> right
+       2  slur wrong today -> blue
+       3  slur wrong today -> no own curve
+       1  slur wrong today -> right
+      25  tie unwritten today -> no own curve
+       5  tie wrong today -> blue
+      16  tie wrong today -> no own curve
+       3  tie wrong today -> right
+('Litolff', 'V3', 'c')
+       2  nowhere now written blue (end_unbound; his tie there)
+       1  nowhere now written blue (no binding row; his slur from this note, to this note)
+       2  nowhere now written blue (no binding row; his tie there)
+       1  nowhere now written blue (step_conflict; his note not found)
+       3  nowhere now written blue (step_conflict; his slur from this note, to this note)
+       3  nowhere now written blue (step_conflict; his tie there)
+       3  nowhere now written plain slur (end_unbound; his slur from this note, to this note)
+       1  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (step_between; his slur from this note, to this note)
+       2  nowhere now written plain slur (step_conflict; his slur from this note, to this note)
+       3  nowhere now written plain slur (step_conflict; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (system_edge; his note, no arc from it)  <-- NOT HIS
+       1  nowhere now written plain slur (system_edge; his slur from this note, to this note)
+       3  nowhere now written plain tie (end_unbound; his tie there)
+       2  nowhere now written plain tie (no binding row; his tie there)
+       1  nowhere now written plain tie (step_conflict; his note not found)  <-- NOT HIS
+       3  slur unwritten today -> blue
+       3  slur unwritten today -> no own curve
+       4  slur unwritten today -> right
+       1  slur wrong today -> blue
+       3  slur wrong today -> no own curve
+       1  slur wrong today -> right
+       1  slur wrong today -> stays
+      25  tie unwritten today -> no own curve
+       2  tie wrong today -> blue
+      16  tie wrong today -> no own curve
+       3  tie wrong today -> right
+       3  tie wrong today -> stays
+LIST ('Litolff', 'V1', 'a') 10
+      ('f0259', 'slur', 'glyph/2/1/4/0/3', 'glyph/2/1/4/0/5', 'F5', 'C5', 'system_edge', 'his note, no arc from it')
+      ('f0259', 'slur', 'glyph/2/0/0/3/14', 'glyph/2/0/0/4/13', 'Eb6', 'C6', 'step_conflict', 'his tie there')
+      ('f0259', 'slur', 'glyph/5/1/4/10/6', 'glyph/5/1/4/11/4', 'C4', 'B3', 'step_conflict', 'his tie there')
+      ('f0259', 'slur', 'glyph/5/0/5/11/6', 'glyph/5/0/5/12/5', 'D6', 'Eb6', 'step_conflict', 'his tie there')
+      ('f0259', 'slur', 'glyph/9/1/3/10/10', 'glyph/9/1/3/11/1', 'F4', 'Eb4', 'step_conflict', 'his note not found')
+      ('f0259', 'slur', 'glyph/9/1/3/9/10', 'glyph/9/1/3/10/10', 'Eb4', 'F4', 'step_conflict', 'his tie there')
+      ('f0259', 'slur', 'glyph/9/1/3/8/13', 'glyph/9/1/3/9/10', 'C4', 'Eb4', 'end_unbound', 'his tie there')
+      ('f0259', 'slur', 'glyph/9/1/1/9/9', 'glyph/9/1/1/10/10', 'A5', 'Ab5', 'step_conflict', 'his tie there')
+      ('f0259', 'tie', 'glyph/9/1/1/10/10', 'glyph/9/1/1/11/6', 'Ab5', 'Ab5', 'step_conflict', 'his note not found')
+      ('f0259', 'slur', 'glyph/9/1/0/10/4', 'glyph/9/1/0/11/4', 'F#6', 'F6', 'step_conflict', 'his tie there')
+LIST ('Litolff', 'V1', 'c') 10
+      ('f0259', 'slur', 'glyph/2/1/4/0/3', 'glyph/2/1/4/0/5', 'F5', 'C5', 'system_edge', 'his note, no arc from it')
+      ('f0259', 'slur', 'glyph/2/0/0/3/14', 'glyph/2/0/0/4/13', 'Eb6', 'C6', 'step_conflict', 'his tie there')
+      ('f0259', 'slur', 'glyph/5/1/4/10/6', 'glyph/5/1/4/11/4', 'C4', 'B3', 'step_conflict', 'his tie there')
+      ('f0259', 'slur', 'glyph/5/0/5/11/6', 'glyph/5/0/5/12/5', 'D6', 'Eb6', 'step_conflict', 'his tie there')
+      ('f0259', 'slur', 'glyph/9/1/3/10/10', 'glyph/9/1/3/11/1', 'F4', 'Eb4', 'step_conflict', 'his note not found')
+      ('f0259', 'slur', 'glyph/9/1/3/9/10', 'glyph/9/1/3/10/10', 'Eb4', 'F4', 'step_conflict', 'his tie there')
+      ('f0259', 'slur', 'glyph/9/1/3/8/13', 'glyph/9/1/3/9/10', 'C4', 'Eb4', 'end_unbound', 'his tie there')
+      ('f0259', 'slur', 'glyph/9/1/1/9/9', 'glyph/9/1/1/10/10', 'A5', 'Ab5', 'step_conflict', 'his tie there')
+      ('f0259', 'tie', 'glyph/9/1/1/10/10', 'glyph/9/1/1/11/6', 'Ab5', 'Ab5', 'step_conflict', 'his note not found')
+      ('f0259', 'slur', 'glyph/9/1/0/10/4', 'glyph/9/1/0/11/4', 'F#6', 'F6', 'step_conflict', 'his tie there')
+LIST ('Litolff', 'V2', 'a') 10
+      ('f0259', 'slur', 'glyph/2/1/4/0/3', 'glyph/2/1/4/0/5', 'F5', 'C5', 'system_edge', 'his note, no arc from it')
+      ('f0259', 'slur', 'glyph/2/0/0/3/14', 'glyph/2/0/0/4/13', 'Eb6', 'C6', 'step_conflict', 'his tie there')
+      ('f0259', 'slur', 'glyph/5/1/4/10/6', 'glyph/5/1/4/11/4', 'C4', 'B3', 'step_conflict', 'his tie there')
+      ('f0259', 'slur', 'glyph/5/0/5/11/6', 'glyph/5/0/5/12/5', 'D6', 'Eb6', 'step_conflict', 'his tie there')
+      ('f0259', 'slur', 'glyph/9/1/3/10/10', 'glyph/9/1/3/11/1', 'F4', 'Eb4', 'step_conflict', 'his note not found')
+      ('f0259', 'slur', 'glyph/9/1/3/9/10', 'glyph/9/1/3/10/10', 'Eb4', 'F4', 'step_conflict', 'his tie there')
+      ('f0259', 'slur', 'glyph/9/1/3/8/13', 'glyph/9/1/3/9/10', 'C4', 'Eb4', 'end_unbound', 'his tie there')
+      ('f0259', 'slur', 'glyph/9/1/1/9/9', 'glyph/9/1/1/10/10', 'A5', 'Ab5', 'step_conflict', 'his tie there')
+      ('f0259', 'tie', 'glyph/9/1/1/10/10', 'glyph/9/1/1/11/6', 'Ab5', 'Ab5', 'step_conflict', 'his note not found')
+      ('f0259', 'slur', 'glyph/9/1/0/10/4', 'glyph/9/1/0/11/4', 'F#6', 'F6', 'step_conflict', 'his tie there')
+LIST ('Litolff', 'V2', 'c') 10
+      ('f0259', 'slur', 'glyph/2/1/4/0/3', 'glyph/2/1/4/0/5', 'F5', 'C5', 'system_edge', 'his note, no arc from it')
+      ('f0259', 'slur', 'glyph/2/0/0/3/14', 'glyph/2/0/0/4/13', 'Eb6', 'C6', 'step_conflict', 'his tie there')
+      ('f0259', 'slur', 'glyph/5/1/4/10/6', 'glyph/5/1/4/11/4', 'C4', 'B3', 'step_conflict', 'his tie there')
+      ('f0259', 'slur', 'glyph/5/0/5/11/6', 'glyph/5/0/5/12/5', 'D6', 'Eb6', 'step_conflict', 'his tie there')
+      ('f0259', 'slur', 'glyph/9/1/3/10/10', 'glyph/9/1/3/11/1', 'F4', 'Eb4', 'step_conflict', 'his note not found')
+      ('f0259', 'slur', 'glyph/9/1/3/9/10', 'glyph/9/1/3/10/10', 'Eb4', 'F4', 'step_conflict', 'his tie there')
+      ('f0259', 'slur', 'glyph/9/1/3/8/13', 'glyph/9/1/3/9/10', 'C4', 'Eb4', 'end_unbound', 'his tie there')
+      ('f0259', 'slur', 'glyph/9/1/1/9/9', 'glyph/9/1/1/10/10', 'A5', 'Ab5', 'step_conflict', 'his tie there')
+      ('f0259', 'tie', 'glyph/9/1/1/10/10', 'glyph/9/1/1/11/6', 'Ab5', 'Ab5', 'step_conflict', 'his note not found')
+      ('f0259', 'slur', 'glyph/9/1/0/10/4', 'glyph/9/1/0/11/4', 'F#6', 'F6', 'step_conflict', 'his tie there')
+LIST ('Litolff', 'V3', 'a') 6
+      ('f0259', 'slur', 'glyph/2/1/4/0/3', 'glyph/2/1/4/0/5', 'F5', 'C5', 'system_edge', 'his note, no arc from it')
+      ('f0259', 'slur', 'glyph/9/1/3/9/10', 'glyph/9/1/3/10/10', 'Eb4', 'F4', 'step_conflict', 'his tie there')
+      ('f0259', 'slur', 'glyph/9/1/3/8/13', 'glyph/9/1/3/9/10', 'C4', 'Eb4', 'end_unbound', 'his tie there')
+      ('f0259', 'slur', 'glyph/9/1/1/9/9', 'glyph/9/1/1/10/10', 'A5', 'Ab5', 'step_conflict', 'his tie there')
+      ('f0259', 'tie', 'glyph/9/1/1/10/10', 'glyph/9/1/1/11/6', 'Ab5', 'Ab5', 'step_conflict', 'his note not found')
+      ('f0259', 'slur', 'glyph/9/1/0/10/4', 'glyph/9/1/0/11/4', 'F#6', 'F6', 'step_conflict', 'his tie there')
+LIST ('Litolff', 'V3', 'c') 6
+      ('f0259', 'slur', 'glyph/2/1/4/0/3', 'glyph/2/1/4/0/5', 'F5', 'C5', 'system_edge', 'his note, no arc from it')
+      ('f0259', 'slur', 'glyph/9/1/3/9/10', 'glyph/9/1/3/10/10', 'Eb4', 'F4', 'step_conflict', 'his tie there')
+      ('f0259', 'slur', 'glyph/9/1/3/8/13', 'glyph/9/1/3/9/10', 'C4', 'Eb4', 'end_unbound', 'his tie there')
+      ('f0259', 'slur', 'glyph/9/1/1/9/9', 'glyph/9/1/1/10/10', 'A5', 'Ab5', 'step_conflict', 'his tie there')
+      ('f0259', 'tie', 'glyph/9/1/1/10/10', 'glyph/9/1/1/11/6', 'Ab5', 'Ab5', 'step_conflict', 'his note not found')
+      ('f0259', 'slur', 'glyph/9/1/0/10/4', 'glyph/9/1/0/11/4', 'F#6', 'F6', 'step_conflict', 'his tie there')
+('Litolff', 'V1', 'a')
+       2  nowhere now written blue (step_between; his tie there)
+       1  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (same_pitch_heads_between; his slur from this note, to this note)
+       1  nowhere now written plain tie (end_unbound; his tie there)
+       4  nowhere now written plain tie (no binding row; his tie there)
+       2  nowhere now written plain tie (step_conflict; his tie there)
+       1  slur unwritten today -> right
+       3  slur wrong today -> no own curve
+       1  tie unwritten today -> no own curve
+       2  tie unwritten today -> right
+       1  tie wrong today -> blue
+       6  tie wrong today -> no own curve
+('Litolff', 'V1', 'c')
+       1  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (same_pitch_heads_between; his slur from this note, to this note)
+       1  nowhere now written plain tie (end_unbound; his tie there)
+       4  nowhere now written plain tie (no binding row; his tie there)
+       2  nowhere now written plain tie (step_conflict; his tie there)
+       1  slur unwritten today -> right
+       3  slur wrong today -> no own curve
+       1  tie unwritten today -> no own curve
+       2  tie unwritten today -> right
+       6  tie wrong today -> no own curve
+       1  tie wrong today -> stays
+('Litolff', 'V2', 'a')
+       2  nowhere now written blue (step_between; his tie there)
+       1  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (same_pitch_heads_between; his slur from this note, to this note)
+       1  nowhere now written plain tie (end_unbound; his tie there)
+       4  nowhere now written plain tie (no binding row; his tie there)
+       2  nowhere now written plain tie (step_conflict; his tie there)
+       1  slur unwritten today -> right
+       3  slur wrong today -> no own curve
+       1  tie unwritten today -> no own curve
+       2  tie unwritten today -> right
+       1  tie wrong today -> blue
+       6  tie wrong today -> no own curve
+('Litolff', 'V2', 'c')
+       1  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (same_pitch_heads_between; his slur from this note, to this note)
+       1  nowhere now written plain tie (end_unbound; his tie there)
+       4  nowhere now written plain tie (no binding row; his tie there)
+       2  nowhere now written plain tie (step_conflict; his tie there)
+       1  slur unwritten today -> right
+       3  slur wrong today -> no own curve
+       1  tie unwritten today -> no own curve
+       2  tie unwritten today -> right
+       6  tie wrong today -> no own curve
+       1  tie wrong today -> stays
+('Litolff', 'V2n', 'a')
+       2  nowhere now written blue (end_unbound; his tie there)
+       4  nowhere now written blue (no binding row; his tie there)
+       1  nowhere now written blue (same_pitch_heads_between; his slur from this note, to this note)
+       2  nowhere now written blue (step_between; his tie there)
+       2  nowhere now written blue (step_conflict; his tie there)
+       1  slur unwritten today -> right
+       3  slur wrong today -> no own curve
+       2  tie unwritten today -> blue
+       1  tie unwritten today -> no own curve
+       1  tie wrong today -> blue
+       6  tie wrong today -> no own curve
+('Litolff', 'V2n', 'c')
+       2  nowhere now written blue (end_unbound; his tie there)
+       4  nowhere now written blue (no binding row; his tie there)
+       1  nowhere now written blue (same_pitch_heads_between; his slur from this note, to this note)
+       2  nowhere now written blue (step_conflict; his tie there)
+       1  slur unwritten today -> right
+       3  slur wrong today -> no own curve
+       2  tie unwritten today -> blue
+       1  tie unwritten today -> no own curve
+       6  tie wrong today -> no own curve
+       1  tie wrong today -> stays
+('Litolff', 'V3', 'a')
+       1  nowhere now written blue (end_unbound; his tie there)
+       1  nowhere now written blue (no binding row; his tie there)
+       2  nowhere now written blue (step_between; his tie there)
+       1  nowhere now written blue (step_conflict; his tie there)
+       1  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (same_pitch_heads_between; his slur from this note, to this note)
+       3  nowhere now written plain tie (no binding row; his tie there)
+       1  nowhere now written plain tie (step_conflict; his tie there)
+       1  slur unwritten today -> right
+       3  slur wrong today -> no own curve
+       1  tie unwritten today -> blue
+       1  tie unwritten today -> no own curve
+       1  tie unwritten today -> right
+       1  tie wrong today -> blue
+       6  tie wrong today -> no own curve
+('Litolff', 'V3', 'c')
+       1  nowhere now written blue (end_unbound; his tie there)
+       1  nowhere now written blue (no binding row; his tie there)
+       1  nowhere now written blue (step_conflict; his tie there)
+       1  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (same_pitch_heads_between; his slur from this note, to this note)
+       3  nowhere now written plain tie (no binding row; his tie there)
+       1  nowhere now written plain tie (step_conflict; his tie there)
+       1  slur unwritten today -> right
+       3  slur wrong today -> no own curve
+       1  tie unwritten today -> blue
+       1  tie unwritten today -> no own curve
+       1  tie unwritten today -> right
+       6  tie wrong today -> no own curve
+       1  tie wrong today -> stays
+LIST ('Litolff', 'V1', 'a') 1
+      ('f078', 'slur', 'glyph/7/1/7/3/3', 'glyph/7/1/7/4/1', 'A3', 'Ab3', 'end_unbound', 'his tie there')
+LIST ('Litolff', 'V1', 'c') 1
+      ('f078', 'slur', 'glyph/7/1/7/3/3', 'glyph/7/1/7/4/1', 'A3', 'Ab3', 'end_unbound', 'his tie there')
+LIST ('Litolff', 'V2', 'a') 1
+      ('f078', 'slur', 'glyph/7/1/7/3/3', 'glyph/7/1/7/4/1', 'A3', 'Ab3', 'end_unbound', 'his tie there')
+LIST ('Litolff', 'V2', 'c') 1
+      ('f078', 'slur', 'glyph/7/1/7/3/3', 'glyph/7/1/7/4/1', 'A3', 'Ab3', 'end_unbound', 'his tie there')
+LIST ('Litolff', 'V3', 'a') 1
+      ('f078', 'slur', 'glyph/7/1/7/3/3', 'glyph/7/1/7/4/1', 'A3', 'Ab3', 'end_unbound', 'his tie there')
+LIST ('Litolff', 'V3', 'c') 1
+      ('f078', 'slur', 'glyph/7/1/7/3/3', 'glyph/7/1/7/4/1', 'A3', 'Ab3', 'end_unbound', 'his tie there')
+('Brahms', 'V1', 'a')
+       1  nowhere now written blue (end_unbound; his note, no arc from it)
+       1  nowhere now written plain slur (end_unbound; his note, no arc from it)  <-- NOT HIS
+       4  nowhere now written plain slur (end_unbound; his slur from this note, to this note)
+       7  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (staff_ink_vs_owner; his note, no arc from it)  <-- NOT HIS
+       1  nowhere now written plain slur (system_edge; his tie there)  <-- NOT HIS
+       2  nowhere now written plain tie (end_unbound; his tie there)
+       6  nowhere now written plain tie (no binding row; his tie there)
+       1  nowhere now written plain tie (stacked_outer_ends_past_the_tie; his tie there)
+       9  slur unwritten today -> no own curve
+       5  slur unwritten today -> right
+      10  slur wrong today -> no own curve
+      11  tie unwritten today -> no own curve
+       1  tie unwritten today -> right
+      12  tie wrong today -> no own curve
+       1  tie wrong today -> right
+('Brahms', 'V1', 'c')
+       1  nowhere now written plain slur (end_unbound; his note, no arc from it)  <-- NOT HIS
+       4  nowhere now written plain slur (end_unbound; his slur from this note, to this note)
+       7  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (staff_ink_vs_owner; his note, no arc from it)  <-- NOT HIS
+       1  nowhere now written plain slur (system_edge; his tie there)  <-- NOT HIS
+       2  nowhere now written plain tie (end_unbound; his tie there)
+       6  nowhere now written plain tie (no binding row; his tie there)
+       1  nowhere now written plain tie (stacked_outer_ends_past_the_tie; his tie there)
+       9  slur unwritten today -> no own curve
+       5  slur unwritten today -> right
+      10  slur wrong today -> no own curve
+      11  tie unwritten today -> no own curve
+       1  tie unwritten today -> right
+      12  tie wrong today -> no own curve
+       1  tie wrong today -> right
+('Brahms', 'V2', 'a')
+       1  nowhere now written blue (end_unbound; his note, no arc from it)
+       1  nowhere now written plain slur (end_unbound; his note, no arc from it)  <-- NOT HIS
+       4  nowhere now written plain slur (end_unbound; his slur from this note, to this note)
+       7  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (staff_ink_vs_owner; his note, no arc from it)  <-- NOT HIS
+       1  nowhere now written plain slur (system_edge; his tie there)  <-- NOT HIS
+       2  nowhere now written plain tie (end_unbound; his tie there)
+       6  nowhere now written plain tie (no binding row; his tie there)
+       1  nowhere now written plain tie (stacked_outer_ends_past_the_tie; his tie there)
+       9  slur unwritten today -> no own curve
+       5  slur unwritten today -> right
+      10  slur wrong today -> no own curve
+      11  tie unwritten today -> no own curve
+       1  tie unwritten today -> right
+      12  tie wrong today -> no own curve
+       1  tie wrong today -> right
+('Brahms', 'V2', 'c')
+       1  nowhere now written plain slur (end_unbound; his note, no arc from it)  <-- NOT HIS
+       4  nowhere now written plain slur (end_unbound; his slur from this note, to this note)
+       7  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (staff_ink_vs_owner; his note, no arc from it)  <-- NOT HIS
+       1  nowhere now written plain slur (system_edge; his tie there)  <-- NOT HIS
+       2  nowhere now written plain tie (end_unbound; his tie there)
+       6  nowhere now written plain tie (no binding row; his tie there)
+       1  nowhere now written plain tie (stacked_outer_ends_past_the_tie; his tie there)
+       9  slur unwritten today -> no own curve
+       5  slur unwritten today -> right
+      10  slur wrong today -> no own curve
+      11  tie unwritten today -> no own curve
+       1  tie unwritten today -> right
+      12  tie wrong today -> no own curve
+       1  tie wrong today -> right
+('Brahms', 'V2n', 'a')
+       2  nowhere now written blue (end_unbound; his note, no arc from it)
+       4  nowhere now written blue (end_unbound; his slur from this note, to this note)
+       9  nowhere now written blue (end_unbound; his tie there)
+       6  nowhere now written blue (no binding row; his tie there)
+       1  nowhere now written blue (stacked_outer_ends_past_the_tie; his tie there)
+       1  nowhere now written blue (staff_ink_vs_owner; his note, no arc from it)
+       1  nowhere now written blue (system_edge; his tie there)
+       3  slur unwritten today -> blue
+       9  slur unwritten today -> no own curve
+       2  slur unwritten today -> right
+      10  slur wrong today -> no own curve
+       1  tie unwritten today -> blue
+      11  tie unwritten today -> no own curve
+      12  tie wrong today -> no own curve
+       1  tie wrong today -> right
+('Brahms', 'V2n', 'c')
+       1  nowhere now written blue (end_unbound; his note, no arc from it)
+       4  nowhere now written blue (end_unbound; his slur from this note, to this note)
+       9  nowhere now written blue (end_unbound; his tie there)
+       6  nowhere now written blue (no binding row; his tie there)
+       1  nowhere now written blue (stacked_outer_ends_past_the_tie; his tie there)
+       1  nowhere now written blue (staff_ink_vs_owner; his note, no arc from it)
+       1  nowhere now written blue (system_edge; his tie there)
+       3  slur unwritten today -> blue
+       9  slur unwritten today -> no own curve
+       2  slur unwritten today -> right
+      10  slur wrong today -> no own curve
+       1  tie unwritten today -> blue
+      11  tie unwritten today -> no own curve
+      12  tie wrong today -> no own curve
+       1  tie wrong today -> right
+('Brahms', 'V3', 'a')
+       1  nowhere now written blue (end_unbound; his note, no arc from it)
+       1  nowhere now written blue (end_unbound; his slur from this note, to this note)
+       1  nowhere now written blue (system_edge; his tie there)
+       1  nowhere now written plain slur (end_unbound; his note, no arc from it)  <-- NOT HIS
+       3  nowhere now written plain slur (end_unbound; his slur from this note, to this note)
+       7  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (staff_ink_vs_owner; his note, no arc from it)  <-- NOT HIS
+       2  nowhere now written plain tie (end_unbound; his tie there)
+       6  nowhere now written plain tie (no binding row; his tie there)
+       1  nowhere now written plain tie (stacked_outer_ends_past_the_tie; his tie there)
+       1  slur unwritten today -> blue
+       9  slur unwritten today -> no own curve
+       4  slur unwritten today -> right
+      10  slur wrong today -> no own curve
+      11  tie unwritten today -> no own curve
+       1  tie unwritten today -> right
+      12  tie wrong today -> no own curve
+       1  tie wrong today -> right
+('Brahms', 'V3', 'c')
+       1  nowhere now written blue (end_unbound; his slur from this note, to this note)
+       1  nowhere now written blue (system_edge; his tie there)
+       1  nowhere now written plain slur (end_unbound; his note, no arc from it)  <-- NOT HIS
+       3  nowhere now written plain slur (end_unbound; his slur from this note, to this note)
+       7  nowhere now written plain slur (end_unbound; his tie there)  <-- NOT HIS
+       1  nowhere now written plain slur (staff_ink_vs_owner; his note, no arc from it)  <-- NOT HIS
+       2  nowhere now written plain tie (end_unbound; his tie there)
+       6  nowhere now written plain tie (no binding row; his tie there)
+       1  nowhere now written plain tie (stacked_outer_ends_past_the_tie; his tie there)
+       1  slur unwritten today -> blue
+       9  slur unwritten today -> no own curve
+       4  slur unwritten today -> right
+      10  slur wrong today -> no own curve
+      11  tie unwritten today -> no own curve
+       1  tie unwritten today -> right
+      12  tie wrong today -> no own curve
+       1  tie wrong today -> right
+LIST ('Brahms', 'V1', 'a') 10
+      ('br014', 'slur', 'glyph/1/0/1/0/15', 'glyph/1/0/1/0/12', 'C6', 'Ab5', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/1/1/8/1/11', 'glyph/1/1/8/1/7', 'E4', 'F4', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/1/1/8/1/0', 'glyph/1/1/8/1/7', 'E4', 'F4', 'end_unbound', 'his note, no arc from it')
+      ('br014', 'slur', 'glyph/1/1/10/2/5', 'glyph/1/1/10/2/9', 'C4', 'Bb3', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/1/0/0/3/10', 'glyph/1/0/0/3/26', 'Ab5', 'Gb5', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/4/1/12/0/4', 'glyph/4/1/12/2/0', 'C3', 'Bb2', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/4/0/13/4/1', 'glyph/4/0/13/4/3', 'Fb4', 'Eb4', 'staff_ink_vs_owner', 'his note, no arc from it')
+      ('br014', 'slur', 'glyph/4/0/12/3/9', 'glyph/4/0/12/4/5', 'Fb4', 'Eb4', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/4/0/5/4/4', 'glyph/4/0/5/5/5', 'E5', 'D#5', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/4/1/2/8/9', 'glyph/4/1/2/8/1', 'G4', 'G5', 'system_edge', 'his tie there')
+LIST ('Brahms', 'V1', 'c') 10
+      ('br014', 'slur', 'glyph/1/0/1/0/15', 'glyph/1/0/1/0/12', 'C6', 'Ab5', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/1/1/8/1/11', 'glyph/1/1/8/1/7', 'E4', 'F4', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/1/1/8/1/0', 'glyph/1/1/8/1/7', 'E4', 'F4', 'end_unbound', 'his note, no arc from it')
+      ('br014', 'slur', 'glyph/1/1/10/2/5', 'glyph/1/1/10/2/9', 'C4', 'Bb3', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/1/0/0/3/10', 'glyph/1/0/0/3/26', 'Ab5', 'Gb5', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/4/1/12/0/4', 'glyph/4/1/12/2/0', 'C3', 'Bb2', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/4/0/13/4/1', 'glyph/4/0/13/4/3', 'Fb4', 'Eb4', 'staff_ink_vs_owner', 'his note, no arc from it')
+      ('br014', 'slur', 'glyph/4/0/12/3/9', 'glyph/4/0/12/4/5', 'Fb4', 'Eb4', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/4/0/5/4/4', 'glyph/4/0/5/5/5', 'E5', 'D#5', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/4/1/2/8/9', 'glyph/4/1/2/8/1', 'G4', 'G5', 'system_edge', 'his tie there')
+LIST ('Brahms', 'V2', 'a') 10
+      ('br014', 'slur', 'glyph/1/0/1/0/15', 'glyph/1/0/1/0/12', 'C6', 'Ab5', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/1/1/8/1/11', 'glyph/1/1/8/1/7', 'E4', 'F4', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/1/1/8/1/0', 'glyph/1/1/8/1/7', 'E4', 'F4', 'end_unbound', 'his note, no arc from it')
+      ('br014', 'slur', 'glyph/1/1/10/2/5', 'glyph/1/1/10/2/9', 'C4', 'Bb3', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/1/0/0/3/10', 'glyph/1/0/0/3/26', 'Ab5', 'Gb5', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/4/1/12/0/4', 'glyph/4/1/12/2/0', 'C3', 'Bb2', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/4/0/13/4/1', 'glyph/4/0/13/4/3', 'Fb4', 'Eb4', 'staff_ink_vs_owner', 'his note, no arc from it')
+      ('br014', 'slur', 'glyph/4/0/12/3/9', 'glyph/4/0/12/4/5', 'Fb4', 'Eb4', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/4/0/5/4/4', 'glyph/4/0/5/5/5', 'E5', 'D#5', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/4/1/2/8/9', 'glyph/4/1/2/8/1', 'G4', 'G5', 'system_edge', 'his tie there')
+LIST ('Brahms', 'V2', 'c') 10
+      ('br014', 'slur', 'glyph/1/0/1/0/15', 'glyph/1/0/1/0/12', 'C6', 'Ab5', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/1/1/8/1/11', 'glyph/1/1/8/1/7', 'E4', 'F4', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/1/1/8/1/0', 'glyph/1/1/8/1/7', 'E4', 'F4', 'end_unbound', 'his note, no arc from it')
+      ('br014', 'slur', 'glyph/1/1/10/2/5', 'glyph/1/1/10/2/9', 'C4', 'Bb3', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/1/0/0/3/10', 'glyph/1/0/0/3/26', 'Ab5', 'Gb5', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/4/1/12/0/4', 'glyph/4/1/12/2/0', 'C3', 'Bb2', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/4/0/13/4/1', 'glyph/4/0/13/4/3', 'Fb4', 'Eb4', 'staff_ink_vs_owner', 'his note, no arc from it')
+      ('br014', 'slur', 'glyph/4/0/12/3/9', 'glyph/4/0/12/4/5', 'Fb4', 'Eb4', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/4/0/5/4/4', 'glyph/4/0/5/5/5', 'E5', 'D#5', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/4/1/2/8/9', 'glyph/4/1/2/8/1', 'G4', 'G5', 'system_edge', 'his tie there')
+LIST ('Brahms', 'V3', 'a') 9
+      ('br014', 'slur', 'glyph/1/0/1/0/15', 'glyph/1/0/1/0/12', 'C6', 'Ab5', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/1/1/8/1/11', 'glyph/1/1/8/1/7', 'E4', 'F4', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/1/1/8/1/0', 'glyph/1/1/8/1/7', 'E4', 'F4', 'end_unbound', 'his note, no arc from it')
+      ('br014', 'slur', 'glyph/1/1/10/2/5', 'glyph/1/1/10/2/9', 'C4', 'Bb3', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/1/0/0/3/10', 'glyph/1/0/0/3/26', 'Ab5', 'Gb5', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/4/1/12/0/4', 'glyph/4/1/12/2/0', 'C3', 'Bb2', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/4/0/13/4/1', 'glyph/4/0/13/4/3', 'Fb4', 'Eb4', 'staff_ink_vs_owner', 'his note, no arc from it')
+      ('br014', 'slur', 'glyph/4/0/12/3/9', 'glyph/4/0/12/4/5', 'Fb4', 'Eb4', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/4/0/5/4/4', 'glyph/4/0/5/5/5', 'E5', 'D#5', 'end_unbound', 'his tie there')
+LIST ('Brahms', 'V3', 'c') 9
+      ('br014', 'slur', 'glyph/1/0/1/0/15', 'glyph/1/0/1/0/12', 'C6', 'Ab5', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/1/1/8/1/11', 'glyph/1/1/8/1/7', 'E4', 'F4', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/1/1/8/1/0', 'glyph/1/1/8/1/7', 'E4', 'F4', 'end_unbound', 'his note, no arc from it')
+      ('br014', 'slur', 'glyph/1/1/10/2/5', 'glyph/1/1/10/2/9', 'C4', 'Bb3', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/1/0/0/3/10', 'glyph/1/0/0/3/26', 'Ab5', 'Gb5', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/4/1/12/0/4', 'glyph/4/1/12/2/0', 'C3', 'Bb2', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/4/0/13/4/1', 'glyph/4/0/13/4/3', 'Fb4', 'Eb4', 'staff_ink_vs_owner', 'his note, no arc from it')
+      ('br014', 'slur', 'glyph/4/0/12/3/9', 'glyph/4/0/12/4/5', 'Fb4', 'Eb4', 'end_unbound', 'his tie there')
+      ('br014', 'slur', 'glyph/4/0/5/4/4', 'glyph/4/0/5/5/5', 'E5', 'D#5', 'end_unbound', 'his tie there')

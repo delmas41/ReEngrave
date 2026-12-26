@@ -128,6 +128,14 @@ INK_READERS = (
     "ownership._ink_end_step",                     # r14: the arc binder's end step is the place the note was read at from its ink (`_page_binding`)
     "gather.gather_head_place_second_look",        # r16: the second look's facts -- which heads the first look placed plainly, which carry two steps
     "export._head_place_refusals",                 # landing: which heads carry an ink place at all (`place_refusals_quantity_of`)
+    "export._stands_on_that_staffs_lines_by_its_ink",  # 2.636 (built OFF): a head the page owner gave another staff by its box's middle is
+                                                   # that staff's only where its ink was placed on that staff's lines
+    "ownership._plain_ink_place",                  # 2.637 (built OFF): the tie or slur judged by its ink -- the place its head's ink reads plainly
+    "sign_by_its_ink._head_step",                  # ROADMAP 2.638 (LANDED ON 2026-12-24): the line or space a note is written at, for the sign its own ink stands level with
+    "held_chord_ties._Page",                       # ROADMAP 2.672 (LANDED ON 2026-12-26, `OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`): reads only WHETHER a head carries an ink place row
+                                                   # (the evidence it records for the tie); it takes no place from it
+    "neighbour_staff_owner.articulation_on_the_neighbouring_staff",  # 2.641 (LANDED ON 2026-12-24, `OMR_MARK_OWNER_LOOKS_AT_THE_NEIGHBOURING_STAFF`): of two heads in one column on the neighbouring
+                                                   # staff, the mark goes to the outer one by the step read from its ink (or its ledger lines)
 )
 #: handed an ink row (or its abstention) by a reader above, never reading the place themselves
 INK_DETAIL_READERS = ("consequences._stacked_upper_verdict",)

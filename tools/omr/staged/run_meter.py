@@ -54,9 +54,33 @@ class Meter:
               file=sys.stderr, flush=True)
 
     def page_done(self, page_index: Any, n: int, total: int, prepare_s: float, gather_s: float) -> None:
-        self.pages.append({"page": page_index, "prepare_s": round(prepare_s, 1), "gather_s": round(gather_s, 1),
-                           "rss_gb": _gb(rss_bytes()), "peak_rss_gb": _gb(peak_rss_bytes())})
-        self.line(f"page {page_index} ({n}/{total}) prepare {prepare_s:.0f}s gather {gather_s:.0f}s")
+        row = {"page": page_index, "prepare_s": round(prepare_s, 1), "gather_s": round(gather_s, 1),
+               "rss_gb": _gb(rss_bytes()), "peak_rss_gb": _gb(peak_rss_bytes())}
+        unread = _unread_on_this_page()
+        if unread:
+            row["word_reader_unread"] = unread
+        self.pages.append(row)
+        self.line(f"page {page_index} ({n}/{total}) prepare {prepare_s:.0f}s gather {gather_s:.0f}s"
+                  + ("" if not unread else "  word reader UNREAD " + " ".join(
+                      f"{k}={v['unread']}/{v['asked_again']}" for k, v in sorted(unread.items()))))
+
+
+def _unread_on_this_page() -> Dict[str, Dict[str, int]]:
+    """ROADMAP 2.605: the word reader's crops that came back unanswered on the page just gathered, by kind
+    (`staff_label` / `text_crop`): `asked_again` (asked a second time on a fresh server), `read_on_retry` (the second
+    ask read it), `unread` (still unread: no word written, no label). Empty when nothing went unread."""
+    try:
+        from .. import staff_labels_surya
+        events = staff_labels_surya.drain_unread_events()
+    except Exception:                                                 # noqa: BLE001
+        return {}
+    out: Dict[str, Dict[str, int]] = {}
+    for e in events:
+        k = out.setdefault(str(e.get("kind")), {"asked_again": 0, "read_on_retry": 0, "unread": 0})
+        k["asked_again"] += int(bool(e.get("retried")))
+        k["read_on_retry"] += int(bool(e.get("read_on_retry")))
+        k["unread"] += int(not e.get("read_on_retry"))
+    return out
 
 
 def start() -> Meter:
@@ -96,6 +120,16 @@ def finish() -> Dict[str, Any]:
     _LAST = {"wall_s": round(time.time() - m.t0, 1), "stage_s": dict(m.stages),
              "peak_rss_gb_after_stage": dict(m.stage_peak_gb), "peak_rss_gb": _gb(peak_rss_bytes()),
              "pages": list(m.pages)}
+    total: Dict[str, Dict[str, int]] = {}
+    for row in m.pages:
+        for kind, c in (row.get("word_reader_unread") or {}).items():
+            t = total.setdefault(kind, {"asked_again": 0, "read_on_retry": 0, "unread": 0})
+            for key in t:
+                t[key] += int(c.get(key, 0))
+    if total:                                   # ROADMAP 2.605: absent when nothing went unread
+        _LAST["word_reader_unread"] = total
+        m.line("word reader UNREAD over the run: " + " ".join(
+            f"{k}: {v['unread']} unread, {v['read_on_retry']} read on a second ask" for k, v in sorted(total.items())))
     return _LAST
 
 

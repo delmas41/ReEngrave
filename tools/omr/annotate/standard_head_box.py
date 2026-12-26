@@ -19,8 +19,8 @@ printing gap). The head on a page is one size. So:
             remnants opened away). NOT the round-7 ledger-constrained height:
             that would make the box a consequence of the ledger read.
 
-Pure construction, nothing wired in; the default reader path is unchanged
-(this module is imported by no product code).
+Pure construction; the default reader path is unchanged
+(this module is imported by `far_head_reader`, which STAGED GATHER imports).
 """
 from __future__ import annotations
 

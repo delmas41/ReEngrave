@@ -1,4 +1,4 @@
-"""ROADMAP 2.389 (b), STAGED GATHER `page_tremolo` (flag `OMR_SLASH_NO_PAPER`, default OFF).
+"""ROADMAP 2.389 (b), STAGED GATHER `page_tremolo` (flag `OMR_SLASH_NO_PAPER`, default ON).
 
 Rule (as a musician says it): a tremolo slash is a short thick solid stroke across a stem. Never the rim of a hollow notehead, never a tie's end arriving at
 one: paper enclosed beside the candidate says it is a head's ink.

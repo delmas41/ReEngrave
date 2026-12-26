@@ -1,4 +1,4 @@
-"""ROADMAP 2.593 round 2 (flag `OMR_HEAD_PLACE_FROM_INK`, built OFF), STAGED GATHER + EVALUATE + EXPORT: with the flag ON no notehead
+"""ROADMAP 2.593 round 2 (flag `OMR_HEAD_PLACE_FROM_INK`, built OFF, now default ON), STAGED GATHER + EVALUATE + EXPORT: with the flag ON no notehead
 position inside the staff comes from the box centre (Sean 2026-12-16: "Why do the 76 still use the box center?!"). Every in-staff head is
 placed by its own ink, carries the ink's candidate steps (written GUESSED, blue), or its position is NOT READ (an abstention with its margin).
 

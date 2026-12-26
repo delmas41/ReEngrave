@@ -205,6 +205,9 @@ class TestFiling(unittest.TestCase):
         pm, pws = self._page(img)
         log = Log()
         env = dict(env, **{PT.ENV_BY_INK: "0"})   # ROADMAP 2.373: these pin the box-owned filing (the fake page has no scale or ink); the by-ink owner is tested in its own file
+        # ROADMAP 2.623 round 6: these test the old reader's filing; the slash read in his order (`slash_in_order`) is pinned OFF here and tested on real
+        # page ink in `test_slash_in_order_2_623r6.py`
+        env.setdefault(PT.IN_ORDER_ENV, "0")
         with mock.patch.dict(os.environ, env, clear=False):
             out = PT.gather_page_tremolo(log, pws, [], {}, {}, pm)
         return log, out
@@ -233,6 +236,13 @@ class TestFiling(unittest.TestCase):
         log, _out = self._run({PT.ENV: "1"})
         rows = [r for r in log.rows(Q.CLAIMED_AREA, R.page(3), scope=Scope.SELF_AND_DESCENDANTS) if r.value != "census"]
         self.assertNotIn(0, rows[0].detail["page_strokes"])
+
+    def test_in_order_on_a_page_with_no_printed_raster_files_nothing(self):
+        """ROADMAP 2.623 round 6: with the slash read in his order the reader reads the page AS PRINTED (`pws.page.binary`); this fake page has only a
+        canvas, so it reads nothing and files nothing -- never a claim from a page it cannot see (rule 8)."""
+        log, out = self._run({PT.ENV: "1", PT.IN_ORDER_ENV: "1"})
+        self.assertIsNone(out)
+        self.assertEqual(list(log.rows(Q.CLAIMED_AREA, R.page(3), scope=Scope.SELF_AND_DESCENDANTS)), [])
 
     def test_the_slash_is_never_filed_as_a_note_value_or_rest(self):
         log, _out = self._run({PT.ENV: "1"})

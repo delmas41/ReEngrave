@@ -1,4 +1,4 @@
-"""ROADMAP 2.187b: the KEY TAIL (slots a staff did not read itself) is judged by what that staff may print -- flag `OMR_KEY_PER_SYSTEM` (OFF).
+"""ROADMAP 2.187b: the KEY TAIL (slots a staff did not read itself) is judged by what that staff may print -- flag `OMR_KEY_PER_SYSTEM` (ON).
 
 CAUSE (Sean's 2.187 tiles): the tail was NARROWED for every box in it, and 7 of the 9 changes were real notes just after a short signature.
 Sean 2026-10-22, three rulings: (1) a transposing instrument prints its OWN written key (a horn none, a B-flat clarinet in three flats one);

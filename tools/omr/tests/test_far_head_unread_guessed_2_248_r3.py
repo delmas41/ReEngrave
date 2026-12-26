@@ -121,6 +121,11 @@ class TestRestatePitchMarksTheUnreadFarHead(unittest.TestCase):
         self.assertNotIn("guess", export._guess_fields(_rec(log), g.to_key()))
 
     def test_ledger_count_abstained_is_blue_with_both_candidates(self):
+        # with ROADMAP 2.667's `OMR_FAR_UNREAD_GUESS_AT_ITS_INK` unset (its ON arm swaps the two: test_ledger_sides_2_667)
+        p = mock.patch.dict(os.environ)
+        p.start()
+        self.addCleanup(p.stop)
+        os.environ.pop("OMR_FAR_UNREAD_GUESS_AT_ITS_INK", None)
         log, g, out = _evaluate(-3, None, ON, ink=-4.2)
         self.assertEqual(len(out), 1)
         v = out[0]

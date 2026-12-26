@@ -64,7 +64,7 @@ ATTACH_MIN_TOUCHES = 2
 #: the claimant tiers, in convention order (module doc). Consumers are not here.
 TIERS: Tuple[Tuple[str, ...], ...] = (
     ("clef", "meter", "key_signature", "leading_column", "arc_trace", "barline", "word", "bracket", "hairpin_trace"),   # 2.221: page-wide READ words / brackets (flags OFF: no row)
-    # ROADMAP 2.254 r2 (flag `OMR_HAIRPIN_REACH`, default OFF; no claim with the flag OFF): a CV hairpin read claims its arms page-wide, beside the arcs.
+    # ROADMAP 2.254 r2 (flag `OMR_HAIRPIN_REACH`, default ON; no claim with the flag OFF): a CV hairpin read claims its arms page-wide, beside the arcs.
     # ROADMAP 2.230 m1 (flag `OMR_WHOLE_REST_HANGS`, default ON; no box has this family with the flag OFF): a whole rest is READ by its block shape and
     # CLAIMS its ink BEFORE the heads (Sean 2026-10-29: "We just need to be able to read it and claim the ink"), so a head box standing on
     # it owns nothing and no later reader (beam, stem, flag) may take it. Not an area: the claimed stroke must fit the block shape.
@@ -696,7 +696,7 @@ def release_beam_claims(cs: List[Dict[str, object]], false_heads: frozenset = fr
     return out
 
 
-# ── ROADMAP 2.366 (b) (flag `OMR_BEAM_INK_FALSE_HEAD`, default OFF; acts only with `OMR_BEAM_INK_NOT_HELD`): a false head box holds no beam ──────
+# ── ROADMAP 2.366 (b) (flag `OMR_BEAM_INK_FALSE_HEAD`, default ON; acts only with `OMR_BEAM_INK_NOT_HELD`): a false head box holds no beam ──────
 #: CAUSE (Litolff p2 sys1 staff5 bar 13, Brahms p25 sys0 staff9 bar 0; five notes Sean judged real eighths on `out/print/step0-notes/`): a
 #: detector notehead box (0.29 / 0.27) sits on a short beam piece; the box claims the piece at the HEAD tier, 2.365 never releases a head's claim
 #: (11 real heads met its stem-end test), and the box's own refusal -- `relocation_not_a_head_by_ink` -- comes at EXPORT. But the fact that

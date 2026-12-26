@@ -54,6 +54,8 @@ _s("detector_views", "detector boxes by view (2.3xx): kept, found, refused", COU
    UNSORTED="refused_near_miss_by_view_class refused_with_canonical_box")
 _s("stroke_ownership", "the shared ink map: every stroke claimed once (2.223)",
    COUNT="unclaimed decided merged refused_claims contested strokes unaccounted owned_by_family boxes_owning_none_of_their_ink cells")
+_s("page_own_hollow_heads", "hollow heads found by their likeness to the page's own half-note heads (2.603), and the finds refused, by reason",
+   COUNT="found found_likeness_min", UNSORTED="refused_by_why closest_refusals")
 _s("unclaimed_classes", "detector classes no family reads (ink printed, nothing represents it)", UNSORTED="arpeggiato stringsDownBow "
    "caesura segno ottavaBracket")
 _s("detected_and_unrepresented", "detected boxes no family represents (a check; should be empty)", UNSORTED=SELF)
@@ -73,15 +75,19 @@ _s("inferred_clefs", "clefs the INFER stage supplied (written blue)", COUNT=SELF
 
 # ---------------------------------------------------------------- what the file holds
 _s("written", "everything the file holds, and a few tallies of how it got there (about 170 counters; see the per-name entries)",
-   COUNT="""page_arc_runs page_arc_runs_not_witnessed page_arc_tie_pairs_replaced arc_notes_reachable_at_a_stem
+   COUNT="""notes_before_the_hole_made_plain_by_column notes_before_the_hole_made_plain_by_two_staves notes_before_the_hole_column_agrees_own_doubt_stays
+   notes_before_the_hole_blue_column_silent notes_before_the_hole_blue_column_disagrees notes_before_the_hole_blue_column_witness_is_a_guess
+   notes_after_the_hole_stay_blue rests_in_a_kept_bar_stay_blue
+   page_arc_runs page_arc_runs_not_witnessed page_arc_tie_pairs_replaced arc_notes_reachable_at_a_stem
    arc_across_systems_edge_pieces_in_a_part arc_across_systems_end_inside_its_run arc_across_systems_joined_by_height
    arc_across_systems_ambiguous slur_spans_across_systems arc_across_systems_two_voices arc_across_systems_no_pickup
-   slur_spans_from_page_binding slur_spans_marked tie_carries_the_accidental tie_links_marked tie_links_crossing_a_barline
+   slur_spans_from_page_binding slur_spans_marked tie_carries_the_accidental tie_carries_the_accidental_within_a_bar tie_links_marked tie_links_crossing_a_barline
    tie_chains_marked tie_chains_over_two_notes tie_spans_marked slur_bound_ends_in_two_voices slur_end_moved_to_its_heads_written_box
    tie_end_moved_to_its_marks_written_box tie_spans_across_systems tie_links_crossing_a_system_break arc_across_systems_edge_pieces
    page_arc_slurs_in_file page_arc_ties_in_file tacet_bars_padded bars_with_events direction_words measure_rests_read fermatas
    two_voice_bars_written_as_flag_off dynamics notes_written_in_red_bars beam_groups_from_the_one_count notes articulations
    dot_role_articulations ornaments beams beamed_events guessed_notes pitches_altered_by_the_key rests two_voice_bars_placed_in_time
+   two_voice_bars_placed_past_a_cut_off_piece two_voice_cut_off_pieces_not_counted
    two_voice_forwards_written two_voice_unison_copies_kept two_voice_unison_copies_kept_rest two_voice_unison_bars_one_note_at_a_time
    two_voice_bars two_voice_bars_from_exporter_stems notes_unison_second_voice unison_copies_written unison_copy_notes_written
    accidentals_printed ties measure_rests_sized_by_the_file_meter measure_rests_sized_by_a_carried_meter guessed_rests
@@ -105,9 +111,10 @@ _s("written", "everything the file holds, and a few tallies of how it got there 
    tacet_bars_not_padded_without_meter tacet_spans_declined_unidentified_part bars_with_events_without_a_meter
    bars_judged_by_a_carried_meter two_stems_bars_declined empty_bars_padded_without_meter unread_bar_marks_written
    dropped_head_spots_marked two_voice_bars_not_placed_a_glyph_of_the_bar_was_not_written claimed_gap_events_kept_blue
+   notes_after_a_guessed_note_in_an_unjudged_bar
    arcs_marked_for_an_unread_note two_voice_bars_refused_a_stream_has_no_written_note unread_mates_marked
    two_voice_bars_refused_event_straddles_two_streams two_voice_bars_not_placed_the_fuller_voice_does_not_come_to_the_bar
-   two_voice_bars_not_placed_a_value_was_not_read tie_carry_undone_not_written bars_marked_clef_unread bars_marked_key_unread
+   two_voice_bars_not_placed_a_value_was_not_read tie_carry_undone_not_written tie_carry_within_a_bar_undone_not_written bars_marked_clef_unread bars_marked_key_unread
    rests_duplicated_across_voices voices_placed_by_x_refused two_voice_bars_refused_a_stream_is_another_staffs_heads""")
 _s("guessed", "blue marks (GUESSED): the file carries them flagged; a guess may still be wrong", COUNT="notes rests dynamics total by_rule")
 _s("guess_guard_hits", "where a later step met a note already carrying a guess (2.412)", COUNT="hits log")
@@ -327,7 +334,25 @@ REASON_NOTES: Dict[str, Tuple[str, str]] = {
 
 # ROADMAP 2.452: counters a lane renamed or split AFTER the last night export, so no night report holds them yet. The registry test
 # accepts these as known until a night export carries them (then the entry is deleted); the old name stays labelled until then.
-AWAITING_NIGHT: Dict[Tuple[str, str], str] = {}
+AWAITING_NIGHT: Dict[Tuple[str, str], str] = {
+    ("page_own_hollow_heads", "found"): "2.603 r2 census (only with OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN on)",
+    ("page_own_hollow_heads", "found_likeness_min"): "2.603 r2 census (only with OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN on)",
+    ("page_own_hollow_heads", "refused_by_why"): "2.603 r2 census (only with OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN on)",
+    ("page_own_hollow_heads", "closest_refusals"): "2.603 r2 census (only with OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN on)",
+    ("written", "notes_after_a_guessed_note_in_an_unjudged_bar"): "2.603 r2 (only with OMR_HOLLOW_HEAD_LIKE_THE_PAGES_OWN on)",
+    ("written", "tie_carries_the_accidental_within_a_bar"): "2.611 (unless OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR is off)",
+    ("written", "tie_carry_within_a_bar_undone_not_written"): "2.611 (unless OMR_TIE_CARRIES_ACCIDENTAL_WITHIN_BAR is off)",
+    ("written", "notes_before_the_hole_made_plain_by_column"): "2.630 (only with OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN on)",
+    ("written", "notes_before_the_hole_made_plain_by_two_staves"): "2.630 (only with OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN on)",
+    ("written", "notes_before_the_hole_column_agrees_own_doubt_stays"): "2.630 (only with OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN on)",
+    ("written", "notes_before_the_hole_blue_column_silent"): "2.630 (only with OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN on)",
+    ("written", "notes_before_the_hole_blue_column_disagrees"): "2.630 (only with OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN on)",
+    ("written", "notes_before_the_hole_blue_column_witness_is_a_guess"): "2.630 (only with OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN on)",
+    ("written", "notes_after_the_hole_stay_blue"): "2.630 (only with OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN on)",
+    ("written", "rests_in_a_kept_bar_stay_blue"): "2.630 (only with OMR_NOTE_BEFORE_THE_HOLE_PLAIN_BY_COLUMN on)",
+    ("written", "two_voice_bars_placed_past_a_cut_off_piece"): "2.633 (unless OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS is off)",
+    ("written", "two_voice_cut_off_pieces_not_counted"): "2.633 (unless OMR_CUT_OFF_PIECE_IS_ANOTHER_BARS is off)",
+}
 
 
 # ---------------------------------------------------------------- the lookup

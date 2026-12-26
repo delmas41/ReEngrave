@@ -129,8 +129,8 @@ def check_case(mod, name):
         i = _one(items, "mark:rehearsal", "rehearsal-A #0")
         if not i or i["verdict"] != "unread":
             f.append("rehearsal-A is not its own kind: %s" % [x["kind"] for x in items if "rehearsal" in x["sub"]])
-    elif name in ("brahms_flute_9_blue_word", "brahms_oboe_9_blue_word"):   # a BLUE guess the program wrote is blue, never plain / hidden
-        ex = [i for i in items if i["kind"] == "mark:word" and i["sub"].startswith("extra a pizz")]
+    elif name in ("brahms_flute_9_blue_word", "brahms_oboe_9_blue_word"):   # a BLUE guess the program wrote is blue, never plain / hidden (2.617: the word is named without its space, `apizz`)
+        ex = [i for i in items if i["kind"] == "mark:word" and i["sub"].startswith("extra apizz")]
         if len(ex) != 1 or ex[0]["flag"] != "blue" or ex[0].get("seen") != "blue":
             f.append("the guessed 'a pizz' is %s" % [(i["flag"], i.get("seen")) for i in ex])
     return f

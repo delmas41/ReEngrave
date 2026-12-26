@@ -154,9 +154,9 @@ n = 11 of 75 staves). Repaired by anchoring on the MEDIAN
 | **INFER** | `COLLAPSE_SLOT_INDEX_TO_FAMILY_BLOCK` reads `Q.CLEF_GLYPH` (the raw observation, **never** `Q.CLEF` — that would close a loop through `Q.INSTRUMENT`) to veto a slot alignment a staff's own clef contradicts (`inferences.py:663-710`). |
 | **EXPORT** | `staged/export.py:391` `run.clef = rec.value(Q.CLEF, key)`; `_legacy._mxl_attributes_block` writes `<sign>G</sign><line>2</line>`. Written at the first measure and again whenever `run.clef` differs from the previous run's — i.e. only at a **system boundary**. |
 
-⚠️ `Q.CLEF_REFUSAL_BRANCH` is **declared in `record.Q` and gathered by
-nothing** (`reach.py:103`: *"DECLARED, UNGATHERED"*) — the locator's branch name
-travels in the abstention's `locator_branch` detail instead.
+The locator's branch name travels in the abstention's `locator_branch`
+detail. (The quantity once declared for it and gathered by nothing was removed
+2026-12-25, ROADMAP 2.655.)
 
 ### 5. Abstain or best-guess — and what leans on this
 

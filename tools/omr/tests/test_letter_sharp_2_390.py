@@ -1,4 +1,4 @@
-"""ROADMAP 2.390 -- a sharp fused with a letter is still a sharp (STAGED GATHER, `page_accidental_ink.letter_sharps`, flag `OMR_ACCIDENTAL_LETTER_SHARP`, default OFF).
+"""ROADMAP 2.390 -- a sharp fused with a letter is still a sharp (STAGED GATHER, `page_accidental_ink.letter_sharps`, flag `OMR_ACCIDENTAL_LETTER_SHARP`, default ON).
 
 THE RULE, as a musician says it: a sharp is two upright strokes crossed by two bars, standing just left of a notehead at that head's height; it stays a sharp where a letter's ink runs
 into it, and the letter keeps only the ink that is not the sharp's. NEVER a sharp where no notehead stands to its right at its height; never a letter's own strokes (the stems of i, u, l, t,

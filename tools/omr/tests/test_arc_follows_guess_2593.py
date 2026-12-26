@@ -1,4 +1,4 @@
-"""ROADMAP 2.593 r7 (`OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`, built OFF; STAGED EXPORT `export.arc_follows_guess_of`): the tie or slur a guessed
+"""ROADMAP 2.593 r7 (`OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`, built OFF, now default ON; STAGED EXPORT `export.arc_follows_guess_of`): the tie or slur a guessed
 (blue) note's WRITTEN pitch implies is written blue with it at both notes, carrying the other kind -- a guess that follows a guess, never plain.
 Real runs of the round-7 Litolff ON record (re-adjudicated with the switch on):
   - p3 Bassoons bars 52 -> 53 (Sean: Eb3 tied to Eb3): the bar-53 head's ink allowed steps [3, 4, 2], first 3 = Eb3; the tie it implies is

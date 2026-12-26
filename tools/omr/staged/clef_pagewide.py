@@ -359,7 +359,10 @@ MID_F_NOT_A_CLEF = ("f_body_not_at_the_top_line", "f_box_ink_past_the_staff_like
 NOT_A_CLEF = MID_F_NOT_A_CLEF + ("box_on_another_staff", "g_no_ink", "g_box_too_narrow", "g_no_ink_past_the_staff",
                                  "g_no_curl_round_line_2", "bar_too_wide", "no_bowls",
                                  # ROADMAP 2.376 (OMR_BARLINE_INK_FIRST): a clef box that held nothing but the barline's own ink
-                                 "box_on_barline_ink")
+                                 "box_on_barline_ink",
+                                 # ROADMAP 2.624 (OMR_C_CLEF_READ_BY_ITS_SHAPE): no shape moving away from a dip, or one side only (a
+                                 # flat against a bar). The near miss `c_shape_dip_near_its_cut` stays a possible clef.
+                                 "c_no_shape_from_a_dip", "c_shape_one_side_only", "c_same_clef_as_its_neighbour")
 #: r8b: the refusal of a mid-line detector `clefG` box whose ink runs past the staff both sides with no curl seen -- a POSSIBLE clef
 G_BOX_NO_CURL = "g_box_says_g_no_curl_seen"
 
@@ -712,6 +715,366 @@ C_TWIN_MAX_SPACES = 1.0   # a thin twin is a LINE: ink wider than this right of 
 C_BOWL_MIN_FILL_BY_INK = 0.2
 
 
+ENV_C_SHAPE = "OMR_C_CLEF_READ_BY_ITS_SHAPE"
+#: ROADMAP 2.624 (Sean 2026-12-22, page-facts section 2: "They are very different but they all have a vertical line or 2 and a shape
+#: that moves away from a dip in the center. They look like a B or a K"): the numbers beside the rule, each in staff spaces of the page's
+#: own staff, measured at the clef. The dip stands within this distance of the uprights' own middle (the clef's centre)
+C_SHAPE_DIP_BAND_SPACES = 0.75
+#: ... the shape's right side, above the dip and below it, stands at least this much further out than at the dip ("moves away")
+C_SHAPE_RISE_SPACES = 0.3
+#: ... each part (above, below) is ink over at least this many spaces of rows, and reaches at least this far right of the uprights
+C_SHAPE_PART_ROWS_SPACES = 1.0
+C_SHAPE_REACH_SPACES = 0.75
+#: ... a piece of the shape standing apart from the uprights by no more than a twin may stand from its bar (`C_THIN_GAP_SPACES`) is
+#: still the clef's (Jurgenson: the bowl's point meets the twin only on a staff line, which is cut)
+C_SHAPE_GAP_SPACES = 0.6
+#: an upright the shape stands against is at least this wide when it is the clef's only witness besides the shape (the full-size Litolff
+#: thick bar is 0.30-0.36 sp beside a thin twin of 0.10-0.16, under the strict 0.45; a stem is 0.05-0.15)
+C_SHAPE_BAR_MIN_SPACES = 0.25
+#: a twin upright is a LINE beside the thick bar: its columns ink over `C_TWIN_FILL` of the bar's own rows off the staff lines, no wider
+C_SHAPE_TWIN_MAX_SPACES = 0.5
+#: the shape is looked for this far right of the uprights (`C_BOWL_REACH_SPACES`)
+C_SHAPE_WINDOW_SPACES = 2.2
+#: round 4: a staff line's own ink is looked for within this distance of the line handed in (the header grid stood 4 px = 0.13 sp off on
+#: Novello p4; Jurgenson's page-wide lines 7-9 px = 0.25-0.3 sp); under half a space so the next line is never taken
+C_LINE_FIND_SPACES = 0.35
+#: round 5: a stroke RIGHT of the bar is the clef's second upright only where it stands through the clef's middle -- it leaves no more
+#: than this much paper there beside the staff line (measured on the five plates' line starts: real twins 0, a dashed Jurgenson twin
+#: 0.06; the Novello K's arms where they meet 0.13-0.36 on the record's lines, 0.33 on the gather's at the p5 viola)
+C_SHAPE_TWIN_MID_SPACES = 0.1
+#: the shape's refusals: NOT_A_CLEF words (no shape, one side only) and the one near miss (both parts there, the dip shallower than the cut)
+C_SHAPE_NONE = "c_no_shape_from_a_dip"
+C_SHAPE_ONE_SIDE = "c_shape_one_side_only"
+C_SHAPE_NEAR = "c_shape_dip_near_its_cut"
+#: a stroke thinner than `C_BAR_MIN_WIDTH_SPACES` standing alone (no twin with paper between): a stem's width, never a clef's only upright
+C_SHAPE_ONE_UPRIGHT = "c_thin_upright_alone"
+#: round 4: a second passing candidate inside a read clef's own span (its other upright): the same clef, never a second read
+C_SHAPE_SAME_CLEF = "c_same_clef_as_its_neighbour"
+#: round 5: A C CLEF'S UPRIGHTS STAND THE STAFF'S HEIGHT -- a stroke running on a space or more past the staff (a treble clef's spine, from
+#: its top curl to its tail) is never a C clef's upright. Its ink run, top to bottom, in staff spaces (the staff is 4): every C clef read at a
+#: line's start on the five plates 4.00-4.44; the Novello p5 treble clef's spine 5.61. Not in NOT_A_CLEF: like `g_clef_shape`, the stroke may
+#: well be a clef (a treble's), only never a C clef's upright
+C_SHAPE_UPRIGHT_MAX_RUN_SPACES = 5.0
+C_SHAPE_PAST_STAFF = "c_upright_runs_past_the_staff"
+
+
+def c_shape_enabled() -> bool:
+    """`OMR_C_CLEF_READ_BY_ITS_SHAPE` (ROADMAP 2.624), default ON (landed 2026-12-23; Sean: "Land the clef lane when the fix round is clean"; unset = ON; 0 / false / no / off / empty disables). A C CLEF IS ONE OR TWO UPRIGHT
+    STROKES AND, AGAINST THEM ON THEIR RIGHT, A SHAPE THAT MOVES AWAY FROM A DIP AT ITS CENTRE -- a B (the arms curled round into bowls,
+    Litolff, Breitkopf) or a K (the arms springing straight out, Novello). With it on, AT A LINE'S START ONLY (`c_bars(line_start=True)`:
+    the header read; round 4 fence -- inside a line the clef is printed smaller and has its own rule, 2.453), `c_bars` asks the shape (`c_shape`) in place of the
+    share of ink in a fixed box (`C_BOWL_MIN_FILL`, which on a page with thick staff lines counted staff line: Probe BK), the uprights may
+    be one or two in either order (Novello prints the thin one LEFT), and the line the dip sits on names alto or tenor (`name_c_bar`).
+    NEVER a staff line counted as part of the shape (each line cut at the page's own thickness measured at the clef); never an upright with
+    nothing standing against it that comes in at the centre and goes out above and below (a barline, a thick double bar, the opening
+    rule); never a shape on one side only (a flat against a bar), nor one that bulges at the centre (a notehead, a sharp); never a
+    stroke that runs on past the clef's own height (a stem, a barline) counted as the shape; round 5: never the shape's own ink taken for an
+    upright (an upright stands through the clef's middle; the K's arms where they meet leave it bare), never a stroke running a space past
+    the staff (a treble clef's spine) as an upright; round 6: never the shape's stroke lost where it meets a staff line (a piece joined to the
+    clef only through a line is the clef's, `c_shape_joined_along_lines`), never a shape that does not come in at its centre in its own
+    ink (two blocks with paper at the middle rise from no dip, `c_shape_dip_rows`). CONVENTION: Sean's words above (2026-12-22,
+    page-facts section 2); OURS: B and K are one mark, the dip names the line. STAGED GATHER."""
+    return os.environ.get(ENV_C_SHAPE, "1").strip().lower() not in ("0", "", "false", "no", "off")
+
+
+def _off_line_rows(lines: Sequence[float], y0: int, y1: int, th: float) -> np.ndarray:
+    """The rows y0..y1 (page px, inclusive) that no staff line covers (each line `th` px thick about its centre)."""
+    ys = np.arange(int(y0), int(y1) + 1)
+    keep = np.ones(len(ys), dtype=bool)
+    for L in lines:
+        keep &= np.abs(ys - float(L)) > 0.5 * th + 1
+    return ys[keep]
+
+
+def page_line_px(ink: np.ndarray, lines: Sequence[float], sp: float, cols: Sequence[int]) -> Optional[float]:
+    """The page's own staff-line thickness, measured in the given page columns: the median of the column ink runs no thicker than half a
+    space centred on a line. None where no line run is found. Measures."""
+    H, W = ink.shape
+    th: List[int] = []
+    for x in cols:
+        if 0 <= x < W:
+            for s, e in _ink_runs(ink[:, x]):
+                if e - s <= 0.5 * sp and any(abs((s + e - 1) / 2.0 - float(L)) <= 0.25 * sp for L in lines):
+                    th.append(e - s)
+    return float(np.median(th)) if th else None
+
+
+def lines_at_the_clef(ink: np.ndarray, lines: Sequence[float], sp: float, cols: Sequence[int]) -> List[float]:
+    """ROADMAP 2.624 round 4: each of the five staff lines where its own ink runs in the given page columns beside the clef -- the
+    median middle of the column runs no thicker than half a space whose middle stands within `C_LINE_FIND_SPACES` of the line handed in.
+    A line with no such run keeps the value handed in. Measures (ink); decides nothing."""
+    H, W = ink.shape
+    out = []
+    for L in lines:
+        mids: List[float] = []
+        for x in cols:
+            if 0 <= x < W:
+                for s, e in _ink_runs(ink[:, x]):
+                    m = (s + e - 1) / 2.0
+                    if e - s <= 0.5 * sp and abs(m - float(L)) <= C_LINE_FIND_SPACES * sp:
+                        mids.append(m)
+        out.append(float(np.median(mids)) if mids else float(L))
+    return out
+
+
+def c_twin_bare_at_middle(ink: np.ndarray, x0: int, x1: int, y0: int, y1: int, lines: Sequence[float], sp: float, th: float) -> float:
+    """ROADMAP 2.624 round 5: how much paper a stroke beside the clef's bar leaves at the clef's MIDDLE (the middle of the bar's own ink
+    rows y0..y1), in staff spaces: in the stroke's columns [x0, x1), from the nearest ink above the middle to the nearest below, the rows
+    no staff line covers (each line `th` thick about its centre: the line at the middle is the clef's, never paper). A straight upright
+    runs through the middle: 0 (a dashed one a pixel or two). inf where the stroke has no ink above or below the middle. Measures (ink)."""
+    H, W = ink.shape
+    x0, x1 = max(0, int(x0)), min(W, int(x1))
+    if x1 <= x0:
+        return float("inf")
+    L = np.asarray([float(v) for v in lines])
+    on_line = lambda y: bool(L.size) and bool((np.abs(y - L) <= 0.5 * th + 1).any())
+    mid = 0.5 * (float(y0) + float(y1))
+    up = next((y for y in range(int(np.floor(mid)), max(0, int(y0)) - 1, -1) if not on_line(y) and ink[y, x0:x1].any()), None)
+    dn = next((y for y in range(int(np.floor(mid)) + 1, min(H - 1, int(y1)) + 1) if not on_line(y) and ink[y, x0:x1].any()), None)
+    if up is None or dn is None:
+        return float("inf")
+    return sum(1 for y in range(up + 1, dn) if not on_line(y)) / float(sp)
+
+
+def c_shape_uprights(ink: np.ndarray, bx0: int, bx1: int, y0: int, y1: int, lines: Sequence[float], sp: float, th: float) -> Dict[str, Any]:
+    """ROADMAP 2.624: the clef's upright strokes about its thick bar [bx0, bx1) over the bar's own rows y0..y1, measured off the staff lines
+    (a line crosses every column; on a page with thick lines it fills a third of a column): the bar's own ragged edge (`C_PIN_FILL`), and a
+    twin -- a LINE (no wider than `C_SHAPE_TWIN_MAX_SPACES`) within `C_THIN_GAP_SPACES` on either side whose columns are ink over
+    `C_TWIN_FILL` of those rows (a dashed twin too) and do not run on past the bar's top and bottom both (a barline). {x0, x1, twin_left,
+    twin_right}. Measures; decides nothing."""
+    H, W = ink.shape
+    g = int(round(C_THIN_GAP_SPACES * sp))
+    tw = int(round(C_SHAPE_TWIN_MAX_SPACES * sp))
+    xa, xb = max(0, bx0 - g - tw - 1), min(W, bx1 + g + tw + 1)
+    rows = _off_line_rows(lines, max(0, y0), min(H - 1, y1), th)
+    out: Dict[str, Any] = {"twin_left": None, "twin_right": None, "x0": int(bx0), "x1": int(bx1)}
+    if xb - xa < 2 or rows.size == 0:
+        return out
+    fill = ink[rows, xa:xb].mean(axis=0)
+    pa, pb = int(round(0.6 * sp)), int(round(0.1 * sp))
+    past = np.array([ink[max(0, y0 - pa):max(0, y0 - pb), xa + c].mean() >= 0.5 and ink[min(H, y1 + pb):min(H, y1 + pa), xa + c].mean() >= 0.5
+                     if y0 - pb > 0 and y1 + pb < H else False for c in range(xb - xa)], dtype=bool)
+    edge = (fill >= C_PIN_FILL) & ~past
+    twin = (fill >= C_TWIN_FILL) & ~past
+    lo, hi = bx0 - xa, bx1 - xa
+    while hi < len(edge) and edge[hi]:
+        hi += 1
+    while lo - 1 >= 0 and edge[lo - 1]:
+        lo -= 1
+    while hi < len(twin) and twin[hi]:                                # the bar's own fading edge is the bar's
+        hi += 1
+    while lo - 1 >= 0 and twin[lo - 1]:
+        lo -= 1
+    c = hi
+    while c < len(twin) and not twin[c] and c - hi <= g:
+        c += 1
+    if c < len(twin) and twin[c] and 0 < c - hi <= g:             # paper between: a twin, never the bar's own fading edge
+        e = c
+        while e < len(twin) and twin[e]:
+            e += 1
+        bare = c_twin_bare_at_middle(ink, int(xa + c), int(xa + e), y0, y1, lines, sp, th)
+        out["twin_right_bare_spaces"] = round(bare, 3) if np.isfinite(bare) else None
+        # round 5: AN UPRIGHT STANDS THROUGH THE CLEF'S MIDDLE -- right of the bar, ink that leaves the middle bare beside the staff line
+        # there is the shape springing away from its dip (the K's arms where they meet, Novello p5 viola), never a second upright
+        if e - c <= tw and bare <= C_SHAPE_TWIN_MID_SPACES:
+            out["twin_right"] = (int(xa + c), int(xa + e))
+            hi = e
+    c = lo - 1
+    while c >= 0 and not twin[c] and lo - 1 - c <= g:
+        c -= 1
+    if c >= 0 and twin[c] and 0 < lo - 1 - c <= g:
+        e = c
+        while e - 1 >= 0 and twin[e - 1]:
+            e -= 1
+        if c + 1 - e <= tw:
+            out["twin_left"] = (int(xa + e), int(xa + c + 1))
+            lo = e
+    out["x0"], out["x1"] = int(xa + lo), int(xa + hi)
+    return out
+
+
+def c_shape(ink: np.ndarray, cand: Dict[str, Any], lines: Sequence[float], sp: float) -> Dict[str, Any]:
+    """ROADMAP 2.624: THE SHAPE A C CLEF'S UPRIGHTS CARRY ON THEIR RIGHT (Sean 2026-12-22: "a vertical line or 2 and a shape that moves away
+    from a dip in the center"), read from its own ink. The uprights (`c_shape_uprights`); right of them, over the uprights' own height, the
+    ink with each staff line cut where it runs by itself (a column run no thicker than the page's own line, measured at the clef, centred
+    on a line) and cut off at the first stroke that runs on past the clef's height (a stem, a barline: another mark's); of that, the pieces
+    that touch the uprights or stand within `C_SHAPE_GAP_SPACES` of them. Row by row, the shape's RIGHT side (how far right of the
+    uprights its ink reaches); the DIP is where that side comes nearest the uprights within `C_SHAPE_DIP_BAND_SPACES` of the uprights'
+    middle; above and below it the side stands out again (`rise_*`), each part's own height (`rows_*`) and reach (`reach_*`); the WAIST, the
+    rows round the dip where the side is nearer the uprights than half way out, names the line (its middle, `waist_y`). Measures; the
+    verdict is `c_shape_verdict`."""
+    from scipy import ndimage as ndi
+    H, W = ink.shape
+    y0, y1 = int(round(float(cand["y0"]))), int(round(float(cand["y1"])))
+    bx0, bx1 = int(cand["x0"]), int(cand["x1"])
+    cols = (list(range(max(0, bx0 - int(sp) - int(C_THIN_GAP_SPACES * sp)), max(0, bx0 - int(C_THIN_GAP_SPACES * sp))))
+            + list(range(min(W, bx1 + int((C_SHAPE_WINDOW_SPACES + 1.0) * sp)), min(W, bx1 + int((C_SHAPE_WINDOW_SPACES + 2.0) * sp)))))
+    # round 4: each staff line is cut where ITS OWN INK runs at the clef (`lines_at_the_clef`), never where the grid handed in says --
+    # the header cell's traced lines stood 4 px above Novello's printed lines (p4 bassoon), and a line left uncut was read as shape
+    ll = lines_at_the_clef(ink, [float(v) for v in lines], sp, cols)
+    th = page_line_px(ink, ll, sp, cols)
+    if th is None:
+        th = max(2.0, 0.15 * sp)
+    up = c_shape_uprights(ink, bx0, bx1, y0, y1, ll, sp, th)
+    ux0, ux1 = int(up["x0"]), int(up["x1"])
+    out: Dict[str, Any] = {"ok": False, "line_px": th, "uprights": [ux0, ux1], "twin_left": up["twin_left"], "twin_right": up["twin_right"]}
+    ya, yb = max(0, int(y0 - 0.3 * sp)), min(H, int(y1 + 0.3 * sp) + 1)
+    xb = min(W, ux1 + int(round(C_SHAPE_WINDOW_SPACES * sp)))
+    nu = ux1 - ux0
+    if xb - ux1 < 2 or yb - ya < 5:
+        return out
+    win = ink[ya:yb, ux0:xb].copy()
+    for j in range(nu, win.shape[1]):
+        for s, e in _ink_runs(win[:, j]):
+            mid = (s + e - 1) / 2.0 + ya
+            if (e - s) <= th + 1 and any(abs(mid - L) <= 0.5 * th + 1 for L in ll):
+                win[s:e, j] = False                                   # a staff line passing by itself: never part of the shape
+    for j in range(nu, win.shape[1]):
+        if _runs_past(ink[:, ux0 + j], y0, y1, C_OWN_PAST_SPACES * sp):
+            win[:, j:] = False                                        # another mark's stroke: the shape ends before it
+            out["stroke_right_x"] = int(ux0 + j)
+            break
+    lab, _ = ndi.label(win, structure=np.ones((3, 3), dtype=bool))
+    ids = np.unique(lab[:, : min(win.shape[1], nu + int(round(C_SHAPE_GAP_SPACES * sp)) + 1)])
+    ids = ids[ids > 0]
+    if ids.size:
+        # round 6: a stroke of the shape that runs into a staff line is cut with the line -- a piece joined to the clef's own ink only
+        # ALONG a line, across no more paper-free line than the line is thick, is still the clef's (`c_shape_joined_along_lines`)
+        ids, joins = c_shape_joined_along_lines(lab, ids, ink[ya:yb, ux0:xb], [L - ya for L in ll], th)
+        if joins:
+            out["joined_along_line_px"] = joins
+    own = np.isin(lab, ids) if ids.size else np.zeros_like(win)
+    own[:, :nu] = False
+    has = own.any(axis=1)
+    R = np.where(has, own.shape[1] - np.argmax(own[:, ::-1], axis=1) - nu, 0).astype(float)
+    m = (y0 + y1) / 2.0 - ya
+    band = int(round(C_SHAPE_DIP_BAND_SPACES * sp))
+    lo, hi = max(0, int(m) - band), min(len(R), int(m) + band + 1)
+    if hi <= lo or not has.any():
+        return out
+    seg = R[lo:hi]
+    # round 6: THE SHAPE COMES IN AT THE DIP IN ITS OWN INK (`c_shape_dip_rows`): the rise is measured from the nearest the shape's ink
+    # comes to the uprights there -- paper between two parts is no dip it moves away from. Where the dip stands (and the line it names) is
+    # still read from every row: the point a B's bowls meet at is often on the staff line, which is cut (full-size Litolff 14/1/9)
+    seg_ink = c_shape_dip_rows(seg, has[lo:hi])
+    if not np.isfinite(seg_ink).any():
+        out["dip_no_ink"] = True
+        return out
+    dmin_ink = float(seg_ink.min())
+    dmin = float(seg.min())
+    rows_min = np.flatnonzero(seg <= dmin + 0.05 * sp) + lo
+    runs: List[List[int]] = [[int(rows_min[0])]]
+    for r in rows_min[1:]:
+        if int(r) == runs[-1][-1] + 1:
+            runs[-1].append(int(r))
+        else:
+            runs.append([int(r)])
+    best = min(runs, key=lambda rr: abs((rr[0] + rr[-1]) / 2.0 - m))
+    d0, d1 = best[0], best[-1]
+    U = float(R[:d0].max()) if d0 > 0 else 0.0
+    L = float(R[d1 + 1:].max()) if d1 + 1 < len(R) else 0.0
+    half = dmin + 0.5 * max(0.0, min(U, L) - dmin)
+    w0, w1 = d0, d1
+    while w0 - 1 >= 0 and R[w0 - 1] <= half:
+        w0 -= 1
+    while w1 + 1 < len(R) and R[w1 + 1] <= half:
+        w1 += 1
+    cols = np.flatnonzero(own.any(axis=0))
+    out.update(ok=True, dip_y=round(ya + (d0 + d1) / 2.0, 1), dip_spaces=round(dmin / sp, 3),
+               rise_upper_spaces=round((U - dmin) / sp, 3), rise_lower_spaces=round((L - dmin) / sp, 3),
+               dip_ink_spaces=round(dmin_ink / sp, 3), rise_ink_spaces=round((min(U, L) - dmin_ink) / sp, 3),
+               rows_upper_spaces=round(float(has[:d0].sum()) / sp, 3), rows_lower_spaces=round(float(has[d1 + 1:].sum()) / sp, 3),
+               reach_upper_spaces=round(U / sp, 3), reach_lower_spaces=round(L / sp, 3),
+               waist_y=round(ya + (w0 + w1) / 2.0, 1), x_right=int(ux0 + cols.max() + 1) if cols.size else int(ux1))
+    return out
+
+
+#: round 6: a piece of the shape joined to the clef's own ink only along a staff line is the clef's where the stretch of line between them,
+#: with no other ink, is no longer than the line is thick (`th`, measured at the clef) plus this many px of the scan's own ragged edge
+C_SHAPE_LINE_JOIN_SLACK_PX = 1
+
+
+def c_shape_dip_rows(seg: np.ndarray, inked: np.ndarray) -> np.ndarray:
+    """ROADMAP 2.624 round 6: THE SHAPE COMES IN AT ITS DIP IN ITS OWN INK. Of the right-side profile over the dip band (`seg`, how far right
+    of the uprights the shape reaches in each row), the rows where the shape has ink (`inked`); a row with none (inf) is paper, never how
+    near the shape comes. Two blocks above and below the clef's middle with paper between them never rise from a dip: their right side
+    stands straight (2.554's drawn never: one upright and two rectangles). The rise the verdict asks (`rise_ink_spaces`) is measured from
+    it; where the dip stands is not (`c_shape`). Measures (ink)."""
+    return np.where(np.asarray(inked, dtype=bool), np.asarray(seg, dtype=float), np.inf)
+
+
+def c_shape_joined_along_lines(lab: np.ndarray, ids: np.ndarray, win0: np.ndarray, lines_win: Sequence[float], th: float) -> Tuple[np.ndarray, List[int]]:
+    """ROADMAP 2.624 round 6: A STROKE THAT MEETS A STAFF LINE IS CUT WITH IT. In the shape's window (`lab`: the pieces left once each
+    staff line was cut where it runs by itself; `win0`: the same window's ink before the cut), a piece that is not yet the clef's (`ids`)
+    joins it where, at one staff line, the clef's own ink and the piece both touch the line (in the line's rows or the row just past them)
+    -- across it in the same columns (the stroke crossed the line), or along it with a stretch of line between them that is line ink in
+    every column and no longer than the line is thick (`th` + `C_SHAPE_LINE_JOIN_SLACK_PX`): the line took the stroke with it (Simrock
+    Dvorak 9 p4: the upper bowl's arc meets the rest of the clef only on the top line and across the middle line). Never across paper (a
+    broken line, a gap between two marks), never further than a line's thickness along a line, never a chain: only a piece joined
+    straight to the ink that stands against the uprights (full-size Litolff p4: a chain along a thick line's ragged edge reached the key's
+    flat), never the line's own ragged edge (a piece that stays inside the line's rows, a pixel either side: Breitkopf p22 s1 staff 3,
+    where such a bump at the window's edge raised the tenor clef's dip past its cut). Returns (ids, the paper-free line px between each join). Measures (ink)."""
+    H, Wd = lab.shape
+    own_ids = set(int(v) for v in ids)
+    lim = int(round(th)) + C_SHAPE_LINE_JOIN_SLACK_PX
+    bands = []
+    for L in lines_win:
+        r0, r1 = int(np.floor(L - 0.5 * th - 1)), int(np.ceil(L + 0.5 * th + 1))
+        core = [r for r in range(max(0, r0), min(H, r1 + 1))]
+        if not core:
+            continue
+        ext = [r for r in range(max(0, r0 - 1), min(H, r1 + 2))]
+        # the line's own ink in each column (any ink in its rows before the cut)
+        line_cols = win0[core, :].any(axis=0)
+        bands.append((ext, line_cols))
+    # a piece that stays inside one line's rows (a pixel either side) is that line's own ragged edge, never a stroke that met it
+    rows_of = {int(pid): (int(ys.min()), int(ys.max())) for pid, ys in
+               ((pid, np.nonzero(lab == pid)[0]) for pid in np.unique(lab) if pid)}
+    joins: List[int] = []
+    first = sorted(own_ids)                    # one step from the ink that stands against the uprights: never a chain along a line
+    for ext, line_cols in bands:
+        sub = lab[ext, :]
+        own_cols = np.flatnonzero(np.isin(sub, first).any(axis=0))
+        if own_cols.size == 0:
+            continue
+        for pid in np.unique(sub):
+            pid = int(pid)
+            if pid == 0 or pid in own_ids:
+                continue
+            if ext[0] <= rows_of[pid][0] and rows_of[pid][1] <= ext[-1]:
+                continue                       # the line's own edge (full-size Litolff, Breitkopf: thick lines with ragged edges)
+            pcols = np.flatnonzero((sub == pid).any(axis=0))
+            best = None
+            for c in pcols:
+                left = own_cols[own_cols < c]
+                right = own_cols[own_cols > c]
+                for o in ([int(left.max())] if left.size else []) + ([int(right.min())] if right.size else []):
+                    a, b = (o, int(c)) if o < c else (int(c), o)
+                    gap = b - a - 1
+                    if gap <= lim and bool(line_cols[a + 1:b].all()):
+                        best = gap if best is None else min(best, gap)
+            if best is not None:
+                own_ids.add(pid)
+                joins.append(int(best))
+    return np.asarray(sorted(own_ids), dtype=int), joins
+
+
+def c_shape_verdict(sh: Dict[str, Any]) -> Optional[str]:
+    """ROADMAP 2.624: None where the shape is a C clef's -- a part above the dip and a part below it, each `C_SHAPE_PART_ROWS_SPACES` tall
+    and reaching `C_SHAPE_REACH_SPACES` right of the uprights, each standing out `C_SHAPE_RISE_SPACES` further than the dip; else the
+    refusal: `C_SHAPE_ONE_SIDE` (a part missing or short: nothing on one side, a flat against a bar), `C_SHAPE_NEAR` (both parts there,
+    the dip shallower than its cut but at least half of it: a possible clef), `C_SHAPE_NONE` (anything else: no shape)."""
+    if not sh.get("ok"):
+        return C_SHAPE_NONE
+    if min(sh["rows_upper_spaces"], sh["rows_lower_spaces"]) < C_SHAPE_PART_ROWS_SPACES \
+            or min(sh["reach_upper_spaces"], sh["reach_lower_spaces"]) < C_SHAPE_REACH_SPACES:
+        return C_SHAPE_ONE_SIDE
+    rise = min(sh["rise_upper_spaces"], sh["rise_lower_spaces"], sh.get("rise_ink_spaces", float("inf")))
+    if rise >= C_SHAPE_RISE_SPACES:
+        return None
+    return C_SHAPE_NEAR if rise >= 0.5 * C_SHAPE_RISE_SPACES else C_SHAPE_NONE
+
+
 def c_by_its_ink_enabled() -> bool:
     """`OMR_C_CLEF_BY_ITS_INK` (ROADMAP 2.554), default ON (landed 2026-12-15; unset = ON, disabled by 0 / false / no / off / empty). A C CLEF IS READ FROM ITS OWN INK WHERE ITS BARS
     ARE PINHOLED OR NARROW: two uprights the height of the staff side by side (the left thick, the right thin), counted by how much of each
@@ -748,14 +1111,14 @@ def read_header_ink(ink: np.ndarray, place: Sequence[float], lines: Sequence[flo
     bl = barline_left_of(ink, lines, sp, float(place[0]) - 0.5 * sp, float(place[0]) + 0.8 * sp)
     if bl is not None and bl + 1 < float(place[2]):
         place = [float(bl + 1), place[1], place[2], place[3]]
-    cs = [c for c in c_bars(ink, lines, sp, place[0], place[2]) if c["passed"]]
+    cs = [c for c in c_bars(ink, lines, sp, place[0], place[2], line_start=True) if c["passed"]]
     if cs:
         nm, ln, res = name_c_bar(cs[0], lines)
         return {"passed": True, "plain": nm is not None, "family": "C", "kind": nm, "line": ln, "residual": res,
                 "box": c_area(cs[0], sp), "witness": "c_bar_and_bowls"}
     if c_by_its_ink_enabled():
         # ROADMAP 2.554: the strict test read no C clef -- read the bars by how much of each column is ink (a pinholed bar is still a bar)
-        allp = c_bars(ink, lines, sp, place[0], place[2], pinholed=True)
+        allp = c_bars(ink, lines, sp, place[0], place[2], pinholed=True, line_start=True)
         cp = [c for c in allp if c["passed"]]
         if cp:
             nm, ln, res = name_c_bar(cp[0], lines)
@@ -887,14 +1250,21 @@ def _own_past_ink(ink: np.ndarray, lines: Sequence[float], sp: float, ya: int, y
 
 
 def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int, *,
-           c_box: Optional[Sequence[float]] = None, pinholed: bool = False) -> List[Dict[str, Any]]:
+           c_box: Optional[Sequence[float]] = None, pinholed: bool = False, line_start: bool = False) -> List[Dict[str, Any]]:
     """Every C-clef thick bar on one staff between page columns x0..x1 (see the module doc), with its bowls measured. Measures;
     decides nothing beyond the shape test each candidate passed or failed (`passed`, `why`).
 
     `c_box` (ROADMAP 2.488, `OMR_C_CLEF_BAR_IN_ITS_BOX`; given only for a C-clef detector box in a line's header): a bar standing in the
     left part of that box (its left edge within `C_BOX_BAR_REACH_SPACES` of the box's) and at least `C_PAIR_MIN_WIDTH_SPACES` wide is
-    the clef's thick bar though no thin bar is measured beside it -- the box is the second witness for the bar; the bowls still decide."""
+    the clef's thick bar though no thin bar is measured beside it -- the box is the second witness for the bar; the bowls still decide.
+
+    `line_start` (ROADMAP 2.624 round 4): the caller is reading the clef printed AT A LINE'S START -- the header read (`read_header_ink`,
+    the page-wide pass's header window, a C-clef detector box in that window). Only there, and only with `OMR_C_CLEF_READ_BY_ITS_SHAPE`
+    on, does the shape against the uprights (`c_shape`) replace the share of ink in a fixed box. Every other caller -- the clef inside a
+    line (its own rule, 2.453), the F-clef veto (`F_NEVER_C_REACH_SPACES`), the barline reader (`barline_ink`) -- leaves it False and gets
+    today's test, switch on or off: the clef inside a line is printed smaller (and solid on Breitkopf), and there the shape rule was worse."""
     H, W = ink.shape
+    shape_on = bool(line_start) and c_shape_enabled()
     top, bot = float(lines[0]), float(lines[4])
     # a thin twin is at least this wide: the strict test's floor, or (2.554, by ink) two pixel columns -- more than a one-pixel sliver
     thin_min = max(2.0 / sp, 0.0) if pinholed else C_THIN_MIN_SPACES
@@ -1009,7 +1379,11 @@ def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int,
             thick_thin = (thin_beside is not None and thin_beside >= thin_min and w >= C_PIN_BAR_MIN_SPACES and w >= thin_beside)
         else:
             thick_thin = (thin_beside is not None and thin_beside >= C_THIN_MIN_SPACES and w >= C_BAR_THICK_RATIO * thin_beside)
-        if w < C_BAR_MIN_WIDTH_SPACES and not pair and not in_box and not thick_thin:
+        # ROADMAP 2.624 (`OMR_C_CLEF_READ_BY_ITS_SHAPE`): "a vertical line or 2" -- a stroke too thin for the old pair tests (the full-size
+        # Litolff thick bar, 0.30-0.36 sp) is still the clef's upright where the shape against it reads; where it does not, it stays too thin
+        shape_bar = (shape_on and w < C_BAR_MIN_WIDTH_SPACES and not pair and not in_box and not thick_thin
+                     and w >= C_SHAPE_BAR_MIN_SPACES)
+        if w < C_BAR_MIN_WIDTH_SPACES and not pair and not in_box and not thick_thin and not shape_bar:
             why = "bar_too_thin"
         elif w > C_BAR_MAX_WIDTH_SPACES:
             why = "bar_too_wide"
@@ -1070,13 +1444,29 @@ def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int,
                 # never a treble clef's curl or tail. The bowls still decide below.
                 cand["g_shape_is_another_marks"] = True
                 g_shape = False
+            sh: Dict[str, Any] = {}
+            shape_why = None
+            if shape_on and not g_shape:
+                # ROADMAP 2.624: the shape against the uprights, in place of the share of ink in a fixed box
+                sh = c_shape(ink, cand, ll, sp)
+                shape_why = c_shape_verdict(sh)
+                cand["c_shape"] = {k: sh.get(k) for k in ("line_px", "uprights", "twin_left", "twin_right", "dip_spaces", "rise_upper_spaces",
+                                                          "rise_lower_spaces", "rows_upper_spaces", "rows_lower_spaces",
+                                                          "reach_upper_spaces", "reach_lower_spaces", "waist_y", "x_right",
+                                                          "dip_ink_spaces", "rise_ink_spaces")}
+            if shape_on and shape_why is None and float(cand["bar_run_spaces"]) > C_SHAPE_UPRIGHT_MAX_RUN_SPACES:
+                shape_why = C_SHAPE_PAST_STAFF                        # round 5: a treble clef's spine, never a C clef's upright
+            if shape_on and shape_bar and shape_why is None and not (sh.get("twin_left") or sh.get("twin_right")):
+                shape_why = C_SHAPE_ONE_UPRIGHT                       # a thin stroke alone is a stem: never a clef's only upright
             if g_shape:
                 why = "g_clef_shape"
-            elif min(fu, fl) < (C_BOWL_MIN_FILL_BY_INK if pinholed else C_BOWL_MIN_FILL):
+            elif shape_on and shape_why is not None:
+                why = shape_why
+            elif not shape_on and min(fu, fl) < (C_BOWL_MIN_FILL_BY_INK if pinholed else C_BOWL_MIN_FILL):
                 why = "no_bowls"
-            elif asym > C_BOWL_MAX_ASYMMETRY:
+            elif not shape_on and asym > C_BOWL_MAX_ASYMMETRY:
                 why = "bowls_not_mirrored"
-            elif rows_ink.size == 0:
+            elif not shape_on and rows_ink.size == 0:
                 why = "no_bowls"
             else:
                 # the glyph's right edge: walk right from the bar through the columns holding bowl ink, stopping at the first gap
@@ -1101,12 +1491,23 @@ def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int,
                         if gap > lim:
                             break
                 cand["x_right"] = int(bx0 + last + 1)
+                if shape_on:
+                    # ROADMAP 2.624: the clef's own ink ends where its shape ends (the old walk counts the cut lines' remnants on a page
+                    # with thick lines), and the dip's waist names the line (`name_c_bar`)
+                    cand["x_right"] = int(min(cand["x_right"], sh["x_right"])) if sh.get("x_right") else cand["x_right"]
+                    if sh.get("stroke_right_x") is not None:
+                        cand["stroke_right_x"] = int(min(cand.get("stroke_right_x", sh["stroke_right_x"]), sh["stroke_right_x"]))
+                    cand["waist_y"] = sh["waist_y"]
+                    if shape_bar:
+                        cand["bar_by_its_shape"] = True
                 # r10: the clef's outer edges (Sean: "Mesure from the outside to get the midddle"), on the lines at the clef
                 top_e, bot_e = c_outside_edges(ink, cand, ll, sp)
                 if top_e is not None:
                     cand.update(outside_top=int(top_e), outside_bottom=int(bot_e), outside_middle=round((top_e + bot_e) / 2.0, 1))
-        if pinholed and why is None:
-            # ROADMAP 2.554: NEVER A C CLEF FROM ONE UPRIGHT -- the thin twin stands right of the thick bar within `C_THIN_GAP_SPACES`
+        if shape_bar and why is not None:
+            why = "bar_too_thin"                                   # 2.624: no shape against it -- the old verdict on the stroke stands
+        if pinholed and why is None and not shape_on:
+            # ROADMAP 2.554: NEVER A C CLEF FROM ONE UPRIGHT (2.624, the shape on: "a vertical line or 2", the shape is the second witness) -- the thin twin stands right of the thick bar within `C_THIN_GAP_SPACES`
             # (`okt`: columns filling `C_TWIN_FILL` of the staff's height), at least two pixel columns wide
             cand["twin_by_fill_spaces"] = round(float(thin_beside or 0.0), 3)
             if (thin_beside or 0.0) < thin_min - 1e-9:
@@ -1115,7 +1516,21 @@ def c_bars(ink: np.ndarray, lines: Sequence[float], sp: float, x0: int, x1: int,
         cand["why"] = why
         out.append(cand)
         j = k
+    if shape_on:
+        c_one_clef_one_read(out)
     return out
+
+
+def c_one_clef_one_read(out: List[Dict[str, Any]]) -> None:
+    """ROADMAP 2.624 round 4: ONE CLEF, ONE READ -- with the shape asked, the clef's thin upright and its thick bar can each pass as the
+    upright the same shape stands against (Novello: the thin line LEFT of the thick bar); a later passing candidate standing inside an
+    earlier one's uprights-to-shape span is that clef's own ink, never a second clef (refused `c_same_clef_as_its_neighbour`). In place."""
+    kept: List[Dict[str, Any]] = []
+    for c in out:
+        if c.get("passed") and any(float(k["x0"]) <= float(c["x0"]) <= float(k.get("x_right", k["x1"])) for k in kept):
+            c["passed"], c["why"] = False, C_SHAPE_SAME_CLEF
+        elif c.get("passed"):
+            kept.append(c)
 
 
 def c_outside_edges(ink: np.ndarray, cand: Dict[str, Any], lines: Sequence[float], sp: float) -> Tuple[Optional[int], Optional[int]]:
@@ -1177,9 +1592,12 @@ def name_c_bar(cand: Dict[str, Any], lines: Sequence[float]) -> Tuple[Optional[s
     snap, 0.35 space, from both: a possible clef, UNREAD); never past `C_OUTER_REACH_SPACES` outside them; never from the instrument or
     another clef; never from where its ink balances (a candidate with no outside edges is UNREAD). (name, line, residual)."""
     ll = [float(v) for v in (cand.get("lines_local") or lines)]
-    if cand.get("outside_middle") is None or len(ll) < 5:
+    by_waist = c_shape_enabled() and cand.get("waist_y") is not None
+    if (cand.get("outside_middle") is None and not by_waist) or len(ll) < 5:
         return None, None, None
-    m = float(cand["outside_middle"])
+    # ROADMAP 2.624 (`OMR_C_CLEF_READ_BY_ITS_SHAPE`): the line the shape's dip sits on (its waist, `c_shape`) names it -- the point a C clef
+    # is placed by; otherwise the middle measured from the outer edges
+    m = float(cand["waist_y"]) if by_waist else float(cand["outside_middle"])
     sp = (ll[4] - ll[0]) / 4.0
     if sp <= 0:
         return None, None, None
@@ -1447,7 +1865,9 @@ def read_box(name: str, box: Sequence[float], ink: np.ndarray, lines: Sequence[f
         return dict(out, passed=False, why="g_no_second_witness")
     elif fam == "C":
         # 2.488 (`OMR_C_CLEF_BAR_IN_ITS_BOX`): in a line's header the C-clef box is the bar's second witness (`c_bars(c_box=...)`)
-        bars = [b for b in c_bars(ink, lines, sp, box[0] - 0.5 * sp, box[2], c_box=box if header else None) if b["passed"]]
+        # 2.624 round 4: a C box in the header window is a clef at the line's start (`line_start`); inside the line, today's test
+        bars = [b for b in c_bars(ink, lines, sp, box[0] - 0.5 * sp, box[2], c_box=box if header else None, line_start=bool(header))
+                if b["passed"]]
         if not bars:
             return dict(out, passed=False, why="c_no_bar_and_bowls")
         nm, ln, res = name_c_bar(dict(bars[0], lines_local=None), lines)

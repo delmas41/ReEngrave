@@ -1,0 +1,320 @@
+[
+ {
+  "key": "fs_3_0_3_11_5",
+  "pub": "fs",
+  "subject": "glyph/3/0/3/11/5",
+  "role": "hollow_kept",
+  "why": "Bassoon bar 94, D4 half note on his truth page, touching an ff; lost today on_a_dynamic_letter",
+  "cls": "noteheadHalfInSpace",
+  "origin": [
+   3803,
+   1076
+  ],
+  "head_box": [
+   134.12,
+   159.94,
+   187.8,
+   212.4
+  ],
+  "letter_box": [
+   92.5,
+   92.55,
+   203.2,
+   183.26
+  ],
+  "letter_class": "dynamicF",
+  "letter_w_spaces": 3.63,
+  "letter_h_spaces": 2.974,
+  "sp": 30.5,
+  "page_half_size": {
+   "width_sp": 1.4643,
+   "height_sp": 1.4794
+  },
+  "filed": {
+   "disc": 0.643,
+   "letter_ink_share": 0.195,
+   "head_in_letter": 0.444,
+   "hole_share": 0.1712
+  }
+ },
+ {
+  "key": "fs_9_1_2_8_9",
+  "pub": "fs",
+  "subject": "glyph/9/1/2/8/9",
+  "role": "hollow_kept",
+  "why": "Clarinet bar 296, G#4 half note on his truth page, touching an f; lost today on_a_dynamic_letter",
+  "cls": "noteheadHalfInSpace",
+  "origin": [
+   3111,
+   4154
+  ],
+  "head_box": [
+   174.72,
+   119.57,
+   220.53,
+   154.32
+  ],
+  "letter_box": [
+   92.0,
+   92.21,
+   201.47,
+   262.26
+  ],
+  "letter_class": "dynamicF",
+  "letter_w_spaces": 3.56,
+  "letter_h_spaces": 5.53,
+  "sp": 30.75,
+  "page_half_size": {
+   "width_sp": 1.4408,
+   "height_sp": 1.4693
+  },
+  "filed": {
+   "disc": 0.65,
+   "letter_ink_share": 0.078,
+   "head_in_letter": 0.584,
+   "hole_share": 0.1259
+  }
+ },
+ {
+  "key": "br_4_0_2_10_5",
+  "pub": "br",
+  "subject": "glyph/4/0/2/10/5",
+  "role": "hollow_kept",
+  "why": "Brahms Clarinet bar 69, C#6 on his truth page, touching an f; lost today on_a_dynamic_letter",
+  "cls": "noteheadHalfOnLine",
+  "origin": [
+   5004,
+   748
+  ],
+  "head_box": [
+   121.77,
+   170.15,
+   166.32,
+   202.88
+  ],
+  "letter_box": [
+   82.47,
+   82.03,
+   149.07,
+   223.0
+  ],
+  "letter_class": "dynamicF",
+  "letter_w_spaces": 2.422,
+  "letter_h_spaces": 5.126,
+  "sp": 27.5,
+  "page_half_size": {
+   "width_sp": 1.5771,
+   "height_sp": 1.1672
+  },
+  "filed": {
+   "disc": 0.523,
+   "letter_ink_share": 0.125,
+   "head_in_letter": 0.613,
+   "hole_share": 0.0822
+  }
+ },
+ {
+  "key": "fs_3_1_2_4_11",
+  "pub": "fs",
+  "subject": "glyph/3/1/2/4/11",
+  "role": "black_kept",
+  "why": "a black head inside an f box (disc 1.30), kept today; no truth note is lost here",
+  "cls": "noteheadBlackInSpace",
+  "origin": [
+   1819,
+   4332
+  ],
+  "head_box": [
+   124.93,
+   143.31,
+   169.57,
+   182.06
+  ],
+  "letter_box": [
+   93.62,
+   93.71,
+   193.13,
+   332.72
+  ],
+  "letter_class": "dynamicF",
+  "letter_w_spaces": 3.21,
+  "letter_h_spaces": 7.71,
+  "sp": 31.0,
+  "page_half_size": {
+   "width_sp": 1.4643,
+   "height_sp": 1.4794
+  },
+  "filed": {
+   "disc": 1.303,
+   "letter_ink_share": 0.134,
+   "head_in_letter": 1.0,
+   "hole_share": 0.0
+  }
+ },
+ {
+  "key": "br_4_0_3_10_6",
+  "pub": "br",
+  "subject": "glyph/4/0/3/10/6",
+  "role": "tail_refused",
+  "why": "Brahms half-head box on an f tail (no note on his truth page there); refused today",
+  "cls": "noteheadHalfInSpace",
+  "origin": [
+   5037,
+   1024
+  ],
+  "head_box": [
+   84.15,
+   136.0,
+   109.96,
+   149.6
+  ],
+  "letter_box": [
+   83.27,
+   83.08,
+   151.75,
+   150.72
+  ],
+  "letter_class": "dynamicF",
+  "letter_w_spaces": 2.468,
+  "letter_h_spaces": 2.438,
+  "sp": 27.75,
+  "page_half_size": {
+   "width_sp": 1.5771,
+   "height_sp": 1.1672
+  },
+  "filed": {
+   "disc": 0.36,
+   "letter_ink_share": 0.154,
+   "head_in_letter": 1.0,
+   "hole_share": 0.0
+  }
+ },
+ {
+  "key": "br_4_0_3_10_10",
+  "pub": "br",
+  "subject": "glyph/4/0/3/10/10",
+  "role": "tail_refused",
+  "why": "Brahms half-head box on an f tail (no note on his truth page there); refused today",
+  "cls": "noteheadHalfInSpace",
+  "origin": [
+   5007,
+   1023
+  ],
+  "head_box": [
+   83.07,
+   137.0,
+   109.44,
+   150.32
+  ],
+  "letter_box": [
+   83.02,
+   83.8,
+   151.5,
+   152.0
+  ],
+  "letter_class": "dynamicF",
+  "letter_w_spaces": 2.468,
+  "letter_h_spaces": 2.458,
+  "sp": 27.75,
+  "page_half_size": {
+   "width_sp": 1.5771,
+   "height_sp": 1.1672
+  },
+  "filed": {
+   "disc": 0.389,
+   "letter_ink_share": 0.158,
+   "head_in_letter": 1.0,
+   "hole_share": 0.0
+  }
+ },
+ {
+  "key": "fs_3_1_2_4_10",
+  "pub": "fs",
+  "subject": "glyph/3/1/2/4/10",
+  "role": "tail_refused",
+  "why": "a black-head box on an f hook (no note on his truth page there); refused today",
+  "cls": "noteheadBlackInSpace",
+  "origin": [
+   1832,
+   4139
+  ],
+  "head_box": [
+   93.33,
+   181.0,
+   124.95,
+   189.37
+  ],
+  "letter_box": [
+   98.14,
+   93.81,
+   183.63,
+   191.6
+  ],
+  "letter_class": "dynamicF",
+  "letter_w_spaces": 2.758,
+  "letter_h_spaces": 3.154,
+  "sp": 31.0,
+  "page_half_size": {
+   "width_sp": 1.4643,
+   "height_sp": 1.4794
+  },
+  "filed": {
+   "disc": 0.606,
+   "letter_ink_share": 0.041,
+   "head_in_letter": 0.848,
+   "hole_share": 0.0
+  }
+ },
+ {
+  "key": "fs_3_0_3_4_0",
+  "pub": "fs",
+  "subject": "glyph/3/0/3/4/0",
+  "role": "open_ring",
+  "why": "a worn hollow head whose ring is open (its slit runs out to a tie); hole 0 filed",
+  "cls": "noteheadHalfInSpace",
+  "origin": [
+   1878,
+   1228
+  ],
+  "head_box": [
+   60.0,
+   60.0,
+   107.0,
+   100.0
+  ],
+  "sp": 30.75,
+  "page_half_size": {
+   "width_sp": 1.4643,
+   "height_sp": 1.4794
+  }
+ },
+ {
+  "key": "pocket_2_0_2_1_12",
+  "pub": "pocket",
+  "subject": "glyph/2/0/2/1/12",
+  "role": "p_bowl",
+  "why": "Sean 2026-10-09 (2.73 tile 10): \"Not a note - dynamic p\"; letter box = the p's own ink (ours)",
+  "cls": "noteheadBlackInSpace",
+  "origin": [
+   600,
+   700
+  ],
+  "head_box": [
+   50.075,
+   68.17,
+   68.975,
+   95.102
+  ],
+  "letter_box": [
+   46.0,
+   64.0,
+   72.0,
+   103.0
+  ],
+  "letter_class": "dynamicP",
+  "letter_w_spaces": 1.625,
+  "letter_h_spaces": 2.44,
+  "sp": 16.0,
+  "page_half_size": null
+ }
+]

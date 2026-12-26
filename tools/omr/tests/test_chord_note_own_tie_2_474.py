@@ -1,5 +1,5 @@
 """ROADMAP 2.474: each note of a two-note chord carries its own tie -- the arc above is the upper note's, the arc below the lower note's (`OMR_ARC_CHORD_NOTE_OWN_TIE`,
-built OFF). Controls from REAL numbers (page px, 600 dpi) of the 20261213-night record re-adjudicated on this tree; Sean's bar truth says every one of these chords is
+built OFF, now default ON). Controls from REAL numbers (page px, 600 dpi) of the 20261213-night record re-adjudicated on this tree; Sean's bar truth says every one of these chords is
 tied note by note (Litolff p2 bars 44-47: Flutes C6+Eb6, Bassoons C3+Eb3, each a half note tied on, 2.448 answers).
 
   Flutes bar 46 (p2 s1 st0 cells 12-13): the cap `obs:061181` is written 12/8 -> 13/5 (upper notes); the cup `obs:061125` under the chord was refused

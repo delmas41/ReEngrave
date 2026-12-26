@@ -675,16 +675,6 @@ def takes_key(inst: "Instrument") -> bool:
     return inst.chromatic is None or inst.default_fifths_offset != 0
 
 
-def _rescued_by_a_longer_alias(inst: "Instrument", target: str) -> bool:
-    """Whether `inst` holds an alias at least as long as anything that fires on
-    `target` — the property that makes `_ALIAS_INDEX`'s longest-first ordering
-    return the right instrument. Used by the tests, not by `lookup`."""
-    return any(
-        re.search(rf"(?<![a-z]){re.escape(a)}(?![a-z])", target)
-        for a in aliases_of(inst)
-    )
-
-
 def _parse_bare_key(text: str, alias: str) -> int | None:
     """Circle-of-fifths offset from a bare key token trailing the alias."""
     tail = text[text.find(alias) + len(alias):]

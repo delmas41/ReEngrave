@@ -1,4 +1,4 @@
-"""ROADMAP 2.369 r3 (a) -- the arc's own end is the arc, not a note (flag `OMR_ARC_OWN_END_IS_NOT_A_NOTE`, default OFF). STAGED ADJUDICATE.
+"""ROADMAP 2.369 r3 (a) -- the arc's own end is the arc, not a note (flag `OMR_ARC_OWN_END_IS_NOT_A_NOTE`, built OFF, now default ON). STAGED ADJUDICATE.
 
 Controls from REAL judged marks (CLAUDE rule 7): Sean's 2026-11-29 sheets of runs no detector box witnesses (`out/print/arc-ledger/`), the six whole
 arcs whose end the page binder refuses `unread_ink_at_end`. `data/arc_own_end_2_369r3.json.gz` holds, per tile, the binder's REAL inputs captured on a

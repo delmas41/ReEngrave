@@ -12,6 +12,7 @@ from __future__ import annotations
 import collections
 import os
 import unittest
+import unittest.mock
 
 from tools.omr.staged import adjudicators  # noqa: F401  registers them
 from tools.omr.staged import export as SX
@@ -144,10 +145,24 @@ class TestSizeRestAloneInItsVoice(_Env):
         self.assertEqual(counters["measure_rests_sized_alone_in_their_voice"], 1)
 
     def test_the_other_voice_short_of_the_meter_is_unchanged(self):
-        events = [_chord(), _chord(), _chord(), _hang_rest()]
-        (new_events, streams), _ = self._size(events)
+        # 2.257's own rule (the bar sum as witness); ROADMAP 2.627 (`OMR_RESTING_PLAYERS_WHOLE_BAR`) reads this bar by the rule a whole
+        # rest is the bar -- pinned off here, and what 2.627 reads on a real bar of this kind is asserted below
+        with unittest.mock.patch.dict(os.environ, {rhythm.RESTING_PLAYERS_WHOLE_BAR_ENV: "0"}):
+            events = [_chord(), _chord(), _chord(), _hang_rest()]
+            (new_events, streams), _ = self._size(events)
         self.assertIsNone(streams)
         self.assertIs(new_events, events)
+
+    def test_2627_reads_a_real_bar_whose_notes_do_not_fill_the_meter(self):
+        """ROADMAP 2.627, the same case on a real bar (Litolff Oboe 268, his `... || R`): the notes' line does not add up to 2/4, and the
+        whole rest hanging below a line is still the other player's whole bar, in its own voice, sized to the meter."""
+        from tools.omr.tests import test_resting_players_whole_bar_2_627 as T
+        _ev, (_ev2, streams), _c = T._own_voice("oboe_268", on=True)
+        self.assertIsNotNone(streams)
+        lone = [s[0] for s in streams if len(s) == 1 and s[0].get("kind") == "rest"]
+        self.assertEqual(len(lone), 1)
+        self.assertTrue(lone[0]["rest"]["measure_rest"])
+        self.assertEqual(lone[0]["duration_beats"], 2.0)
 
     def test_a_clashing_stem_is_unchanged(self):
         events = [_chord(stem="down"), _chord(), _chord(), _chord(), _hang_rest()]

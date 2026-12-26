@@ -1,0 +1,3200 @@
+{
+"about": "ROADMAP 2.671: real rows cut from the 2026-12-25 fresh reads (fresh-1225: f013 f0259 f078 Litolff full size, br014 Brahms, nov Novello), every staff: its margin label rows as read (text only), and the standing ADJUDICATE/EVALUATE verdicts the transposition rule reads (instrument name, part name, decided slot, clef, key). INFER verdicts left out (EVALUATE runs before INFER).",
+"docs": {
+"f013": [
+{
+"staff": "staff/0/0/0",
+"labels": [
+"Flauti."
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/0/0/1",
+"labels": [
+"Oboi."
+],
+"instrument": "Oboe",
+"part_name": "Oboe",
+"slot": 1,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/0/0/2",
+"labels": [
+"Clarinetti in B."
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 2,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/0/0/3",
+"labels": [
+"Fagotti."
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 3,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/0/0/4",
+"labels": [
+"Corni in Es."
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 4,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/0/0/5",
+"labels": [
+"Trombe in C."
+],
+"instrument": "Trumpet",
+"part_name": "Trumpet",
+"slot": 5,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/0/0/6",
+"labels": [
+"Timpani in C.G."
+],
+"instrument": "Timpani",
+"part_name": "Timpani",
+"slot": 6,
+"clef": "bass",
+"key": 0
+},
+{
+"staff": "staff/0/0/7",
+"labels": [
+"Violino I."
+],
+"instrument": "Violin",
+"part_name": "Violin",
+"slot": 7,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/0/0/8",
+"labels": [
+"Violino II."
+],
+"instrument": "Violin",
+"part_name": "Violin",
+"slot": 8,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/0/0/9",
+"labels": [
+"Viola."
+],
+"instrument": "Viola",
+"part_name": "Viola",
+"slot": 9,
+"clef": "alto",
+"key": -3
+},
+{
+"staff": "staff/0/0/10",
+"labels": [
+"Violoncello."
+],
+"instrument": "Cello",
+"part_name": "Cello",
+"slot": 10,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/0/0/11",
+"labels": [
+"Basso."
+],
+"instrument": "Contrabass",
+"part_name": "Contrabass",
+"slot": 11,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/1/0/0",
+"labels": [
+"Fl."
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/1/0/1",
+"labels": [
+"Ob."
+],
+"instrument": "Oboe",
+"part_name": "Oboe",
+"slot": 1,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/1/0/2",
+"labels": [
+"Cl."
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 2,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/1/0/3",
+"labels": [
+"Fag."
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 3,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/1/0/4",
+"labels": [
+"Cor."
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 4,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/1/0/5",
+"labels": [
+"Tr."
+],
+"instrument": "Trumpet",
+"part_name": "Trumpet",
+"slot": 5,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/1/0/6",
+"labels": [
+"Tp."
+],
+"instrument": "Timpani",
+"part_name": "Timpani",
+"slot": 6,
+"clef": "bass",
+"key": 0
+},
+{
+"staff": "staff/1/0/7",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 7,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/1/0/8",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 8,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/1/0/9",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 9,
+"clef": "alto",
+"key": -3
+},
+{
+"staff": "staff/1/0/10",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": null,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/1/1/0",
+"labels": [
+"Fl."
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/1/1/1",
+"labels": [
+"Ob."
+],
+"instrument": "Oboe",
+"part_name": "Oboe",
+"slot": 1,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/1/1/2",
+"labels": [
+"Cl."
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 2,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/1/1/3",
+"labels": [
+"Fag."
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 3,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/1/1/4",
+"labels": [
+"Cor."
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 4,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/1/1/5",
+"labels": [
+"Tr."
+],
+"instrument": "Trumpet",
+"part_name": "Trumpet",
+"slot": 5,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/1/1/6",
+"labels": [
+"Tp."
+],
+"instrument": "Timpani",
+"part_name": "Timpani",
+"slot": 6,
+"clef": "bass",
+"key": 0
+},
+{
+"staff": "staff/1/1/7",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 7,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/1/1/8",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 8,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/1/1/9",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 9,
+"clef": "alto",
+"key": -3
+},
+{
+"staff": "staff/1/1/10",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": null,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/3/0/0",
+"labels": [
+"Fl."
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/3/0/1",
+"labels": [
+"Ob."
+],
+"instrument": "Oboe",
+"part_name": "Oboe",
+"slot": 1,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/3/0/2",
+"labels": [
+"Cl."
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 2,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/3/0/3",
+"labels": [
+"Fag."
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 3,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/3/0/4",
+"labels": [
+"Cor."
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 4,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/3/0/5",
+"labels": [
+"Tr."
+],
+"instrument": "Trumpet",
+"part_name": "Trumpet",
+"slot": 5,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/3/0/6",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 7,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/3/0/7",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 8,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/3/0/8",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 9,
+"clef": "alto",
+"key": -3
+},
+{
+"staff": "staff/3/0/9",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 10,
+"clef": "tenor",
+"key": -3
+},
+{
+"staff": "staff/3/0/10",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 11,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/3/1/0",
+"labels": [
+"Fl."
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/3/1/1",
+"labels": [
+"Ob."
+],
+"instrument": "Oboe",
+"part_name": "Oboe",
+"slot": 1,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/3/1/2",
+"labels": [
+"Cl."
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 2,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/3/1/3",
+"labels": [
+"Fag."
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 3,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/3/1/4",
+"labels": [
+"Cor."
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 4,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/3/1/5",
+"labels": [
+"Tr."
+],
+"instrument": "Trumpet",
+"part_name": "Trumpet",
+"slot": 5,
+"clef": "treble",
+"key": null
+},
+{
+"staff": "staff/3/1/6",
+"labels": [
+"Tp."
+],
+"instrument": "Timpani",
+"part_name": "Timpani",
+"slot": 6,
+"clef": "bass",
+"key": 0
+},
+{
+"staff": "staff/3/1/7",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 7,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/3/1/8",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 8,
+"clef": "treble",
+"key": null
+},
+{
+"staff": "staff/3/1/9",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 9,
+"clef": "alto",
+"key": -3
+},
+{
+"staff": "staff/3/1/10",
+"labels": [
+"Bassi."
+],
+"instrument": "Contrabass",
+"part_name": "Contrabass",
+"slot": 11,
+"clef": "bass",
+"key": -3
+}
+],
+"f0259": [
+{
+"staff": "staff/0/0/0",
+"labels": [
+"Flauti."
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/0/0/1",
+"labels": [
+"Oboi."
+],
+"instrument": "Oboe",
+"part_name": "Oboe",
+"slot": 1,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/0/0/2",
+"labels": [
+"Clarinetti in B."
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 2,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/0/0/3",
+"labels": [
+"Fagotti."
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 3,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/0/0/4",
+"labels": [
+"Corni in Es."
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 4,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/0/0/5",
+"labels": [
+"Trombe in C."
+],
+"instrument": "Trumpet",
+"part_name": "Trumpet",
+"slot": 5,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/0/0/6",
+"labels": [
+"Timpani in C.G."
+],
+"instrument": "Timpani",
+"part_name": "Timpani",
+"slot": 6,
+"clef": "bass",
+"key": 0
+},
+{
+"staff": "staff/0/0/7",
+"labels": [
+"Violino I."
+],
+"instrument": "Violin",
+"part_name": "Violin",
+"slot": 7,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/0/0/8",
+"labels": [
+"Violino II."
+],
+"instrument": "Violin",
+"part_name": "Violin",
+"slot": 8,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/0/0/9",
+"labels": [
+"Viola."
+],
+"instrument": "Viola",
+"part_name": "Viola",
+"slot": 9,
+"clef": "alto",
+"key": -3
+},
+{
+"staff": "staff/0/0/10",
+"labels": [
+"Violoncello."
+],
+"instrument": "Cello",
+"part_name": "Cello",
+"slot": 10,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/0/0/11",
+"labels": [
+"Basso."
+],
+"instrument": "Contrabass",
+"part_name": "Contrabass",
+"slot": 11,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/2/0/0",
+"labels": [
+"Fl."
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/2/0/1",
+"labels": [
+"Ob."
+],
+"instrument": "Oboe",
+"part_name": "Oboe",
+"slot": 1,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/2/0/2",
+"labels": [
+"Cl."
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 2,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/2/0/3",
+"labels": [
+"Fag."
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 3,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/2/0/4",
+"labels": [
+"Cor."
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 4,
+"clef": "treble",
+"key": null
+},
+{
+"staff": "staff/2/0/5",
+"labels": [
+"Tr."
+],
+"instrument": "Trumpet",
+"part_name": "Trumpet",
+"slot": 5,
+"clef": "treble",
+"key": null
+},
+{
+"staff": "staff/2/0/6",
+"labels": [
+"Tp."
+],
+"instrument": "Timpani",
+"part_name": "Timpani",
+"slot": 6,
+"clef": "bass",
+"key": null
+},
+{
+"staff": "staff/2/0/7",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 7,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/2/0/8",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 8,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/2/0/9",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 9,
+"clef": "alto",
+"key": -3
+},
+{
+"staff": "staff/2/0/10",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": null,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/2/1/0",
+"labels": [
+"Fl."
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/2/1/1",
+"labels": [
+"Cl."
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 2,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/2/1/2",
+"labels": [
+"Fag."
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 3,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/2/1/3",
+"labels": [
+"Cor."
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 4,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/2/1/4",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 7,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/2/1/5",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 8,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/2/1/6",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 9,
+"clef": "alto",
+"key": -3
+},
+{
+"staff": "staff/2/1/7",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": null,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/5/0/0",
+"labels": [
+"Fl."
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/5/0/1",
+"labels": [
+"Ob."
+],
+"instrument": "Oboe",
+"part_name": "Oboe",
+"slot": 1,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/5/0/2",
+"labels": [
+"Cl."
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 2,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/5/0/3",
+"labels": [
+"Fag."
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 3,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/5/0/4",
+"labels": [
+"Cor."
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 4,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/5/0/5",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 7,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/5/0/6",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 8,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/5/0/7",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 9,
+"clef": "alto",
+"key": -3
+},
+{
+"staff": "staff/5/0/8",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 10,
+"clef": "tenor",
+"key": -3
+},
+{
+"staff": "staff/5/0/9",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 11,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/5/1/0",
+"labels": [
+"Fl."
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/5/1/1",
+"labels": [
+"Ob."
+],
+"instrument": "Oboe",
+"part_name": "Oboe",
+"slot": 1,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/5/1/2",
+"labels": [
+"Cl."
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 2,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/5/1/3",
+"labels": [
+"Fag."
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 3,
+"clef": "tenor",
+"key": -3
+},
+{
+"staff": "staff/5/1/4",
+"labels": [
+"Cor."
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 4,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/5/1/5",
+"labels": [
+"Tr."
+],
+"instrument": "Trumpet",
+"part_name": "Trumpet",
+"slot": 5,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/5/1/6",
+"labels": [
+"Tp."
+],
+"instrument": "Timpani",
+"part_name": "Timpani",
+"slot": 6,
+"clef": "bass",
+"key": 0
+},
+{
+"staff": "staff/5/1/7",
+"labels": [],
+"instrument": null,
+"part_name": "Violin",
+"slot": 7,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/5/1/8",
+"labels": [],
+"instrument": null,
+"part_name": "Violin",
+"slot": 8,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/5/1/9",
+"labels": [],
+"instrument": null,
+"part_name": "Viola",
+"slot": 9,
+"clef": "alto",
+"key": -3
+},
+{
+"staff": "staff/5/1/10",
+"labels": [],
+"instrument": null,
+"part_name": "Cello",
+"slot": 10,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/5/1/11",
+"labels": [],
+"instrument": null,
+"part_name": "Contrabass",
+"slot": 11,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/9/0/0",
+"labels": [
+"Fl."
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/9/0/1",
+"labels": [
+"Ob."
+],
+"instrument": "Oboe",
+"part_name": "Oboe",
+"slot": 1,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/9/0/2",
+"labels": [
+"Cl."
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 2,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/9/0/3",
+"labels": [
+"Fag."
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 3,
+"clef": "tenor",
+"key": -3
+},
+{
+"staff": "staff/9/0/4",
+"labels": [
+"Cor."
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 4,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/9/0/5",
+"labels": [
+"Tr."
+],
+"instrument": "Trumpet",
+"part_name": "Trumpet",
+"slot": 5,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/9/0/6",
+"labels": [
+"Tp."
+],
+"instrument": "Timpani",
+"part_name": "Timpani",
+"slot": 6,
+"clef": "bass",
+"key": 0
+},
+{
+"staff": "staff/9/0/7",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 7,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/9/0/8",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 8,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/9/0/9",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 9,
+"clef": "alto",
+"key": -3
+},
+{
+"staff": "staff/9/0/10",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": null,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/9/1/0",
+"labels": [
+"Fl."
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/9/1/1",
+"labels": [
+"Ob."
+],
+"instrument": "Oboe",
+"part_name": "Oboe",
+"slot": 1,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/9/1/2",
+"labels": [
+"Cl."
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 2,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/9/1/3",
+"labels": [
+"Fag."
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 3,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/9/1/4",
+"labels": [
+"Cor."
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 4,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/9/1/5",
+"labels": [
+"Tr."
+],
+"instrument": "Trumpet",
+"part_name": "Trumpet",
+"slot": 5,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/9/1/6",
+"labels": [
+"Tp."
+],
+"instrument": "Timpani",
+"part_name": "Timpani",
+"slot": 6,
+"clef": "bass",
+"key": 0
+},
+{
+"staff": "staff/9/1/7",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 7,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/9/1/8",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 8,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/9/1/9",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 9,
+"clef": "alto",
+"key": -3
+},
+{
+"staff": "staff/9/1/10",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": null,
+"clef": null,
+"key": null
+}
+],
+"f078": [
+{
+"staff": "staff/0/0/0",
+"labels": [
+"Flauti."
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/0/0/1",
+"labels": [
+"Oboi."
+],
+"instrument": "Oboe",
+"part_name": "Oboe",
+"slot": 1,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/0/0/2",
+"labels": [
+"Clarinetti in B."
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 2,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/0/0/3",
+"labels": [
+"Fagotti."
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 3,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/0/0/4",
+"labels": [
+"Corni in Es."
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 4,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/0/0/5",
+"labels": [
+"Trombe in C."
+],
+"instrument": "Trumpet",
+"part_name": "Trumpet",
+"slot": 5,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/0/0/6",
+"labels": [
+"Timpani in C.G."
+],
+"instrument": "Timpani",
+"part_name": "Timpani",
+"slot": 6,
+"clef": "bass",
+"key": 0
+},
+{
+"staff": "staff/0/0/7",
+"labels": [
+"Violino I."
+],
+"instrument": "Violin",
+"part_name": "Violin",
+"slot": 7,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/0/0/8",
+"labels": [
+"Violino II."
+],
+"instrument": "Violin",
+"part_name": "Violin",
+"slot": 8,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/0/0/9",
+"labels": [
+"Viola."
+],
+"instrument": "Viola",
+"part_name": "Viola",
+"slot": 9,
+"clef": "alto",
+"key": -3
+},
+{
+"staff": "staff/0/0/10",
+"labels": [
+"Violoncello."
+],
+"instrument": "Cello",
+"part_name": "Cello",
+"slot": 10,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/0/0/11",
+"labels": [
+"Basso."
+],
+"instrument": "Contrabass",
+"part_name": "Contrabass",
+"slot": 11,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/7/0/0",
+"labels": [
+"Fl."
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/7/0/1",
+"labels": [
+"Ob."
+],
+"instrument": "Oboe",
+"part_name": "Oboe",
+"slot": 1,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/7/0/2",
+"labels": [
+"Cl."
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 2,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/7/0/3",
+"labels": [
+"Fag."
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 3,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/7/0/4",
+"labels": [
+"Cor."
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 4,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/7/0/5",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 7,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/7/0/6",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 8,
+"clef": "treble",
+"key": null
+},
+{
+"staff": "staff/7/0/7",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 9,
+"clef": "alto",
+"key": -3
+},
+{
+"staff": "staff/7/0/8",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": null,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/7/1/0",
+"labels": [
+"Fl."
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/7/1/1",
+"labels": [
+"Ob."
+],
+"instrument": "Oboe",
+"part_name": "Oboe",
+"slot": 1,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/7/1/2",
+"labels": [
+"Cl."
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 2,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/7/1/3",
+"labels": [
+"Fag."
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 3,
+"clef": "tenor",
+"key": -3
+},
+{
+"staff": "staff/7/1/4",
+"labels": [
+"Cor."
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 4,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/7/1/5",
+"labels": [
+"Tr."
+],
+"instrument": "Trumpet",
+"part_name": "Trumpet",
+"slot": 5,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/7/1/6",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 7,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/7/1/7",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 8,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/7/1/8",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 9,
+"clef": "alto",
+"key": -3
+},
+{
+"staff": "staff/7/1/9",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 10,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/7/1/10",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 11,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/8/0/0",
+"labels": [
+"Fl."
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/8/0/1",
+"labels": [
+"Ob."
+],
+"instrument": "Oboe",
+"part_name": "Oboe",
+"slot": 1,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/8/0/2",
+"labels": [
+"CL"
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 2,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/8/0/3",
+"labels": [
+"Fag."
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 3,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/8/0/4",
+"labels": [
+"Cor."
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 4,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/8/0/5",
+"labels": [
+"Tr."
+],
+"instrument": "Trumpet",
+"part_name": "Trumpet",
+"slot": 5,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/8/0/6",
+"labels": [
+"Tp."
+],
+"instrument": "Timpani",
+"part_name": "Timpani",
+"slot": 6,
+"clef": "bass",
+"key": 0
+},
+{
+"staff": "staff/8/0/7",
+"labels": [],
+"instrument": null,
+"part_name": "Violin",
+"slot": 7,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/8/0/8",
+"labels": [],
+"instrument": null,
+"part_name": "Violin",
+"slot": 8,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/8/0/9",
+"labels": [],
+"instrument": null,
+"part_name": "Viola",
+"slot": 9,
+"clef": "alto",
+"key": -3
+},
+{
+"staff": "staff/8/0/10",
+"labels": [],
+"instrument": null,
+"part_name": "Cello",
+"slot": 10,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/8/0/11",
+"labels": [],
+"instrument": null,
+"part_name": "Contrabass",
+"slot": 11,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/8/1/0",
+"labels": [
+"FL"
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/8/1/1",
+"labels": [
+"Ob."
+],
+"instrument": "Oboe",
+"part_name": "Oboe",
+"slot": 1,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/8/1/2",
+"labels": [
+"Cl."
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 2,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/8/1/3",
+"labels": [
+"Fag."
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 3,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/8/1/4",
+"labels": [
+"Tr."
+],
+"instrument": "Trumpet",
+"part_name": "Trumpet",
+"slot": 5,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/8/1/5",
+"labels": [
+"Tp."
+],
+"instrument": "Timpani",
+"part_name": "Timpani",
+"slot": 6,
+"clef": "bass",
+"key": 0
+},
+{
+"staff": "staff/8/1/6",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 7,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/8/1/7",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 8,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/8/1/8",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 9,
+"clef": "alto",
+"key": -3
+},
+{
+"staff": "staff/8/1/9",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": null,
+"clef": "bass",
+"key": -3
+}
+],
+"br014": [
+{
+"staff": "staff/0/0/0",
+"labels": [
+"2 Fl\u00f6ten"
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/0/0/1",
+"labels": [
+"2 Oboen"
+],
+"instrument": "Oboe",
+"part_name": "Oboe",
+"slot": 1,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/0/0/2",
+"labels": [
+"2 Klarinetten in B"
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 2,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/0/0/3",
+"labels": [
+"2 Fagotte"
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 3,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/0/0/4",
+"labels": [
+"Kontrafagott"
+],
+"instrument": "Contrabassoon",
+"part_name": "Contrabassoon",
+"slot": 4,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/0/0/5",
+"labels": [
+"in C 1 2"
+],
+"instrument": null,
+"part_name": "Horn",
+"slot": 5,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/0/0/6",
+"labels": [
+"Horner 4 | : |"
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 6,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/0/0/7",
+"labels": [
+"2 Trompeten in C"
+],
+"instrument": "Trumpet",
+"part_name": "Trumpet",
+"slot": 7,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/0/0/8",
+"labels": [
+"Pauken in C u. G"
+],
+"instrument": "Timpani",
+"part_name": "Timpani",
+"slot": 8,
+"clef": "bass",
+"key": 0
+},
+{
+"staff": "staff/0/0/9",
+"labels": [
+"1. Violine"
+],
+"instrument": "Violin",
+"part_name": "Violin",
+"slot": 9,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/0/0/10",
+"labels": [
+"2. Violine"
+],
+"instrument": "Violin",
+"part_name": "Violin",
+"slot": 10,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/0/0/11",
+"labels": [
+"Bratsche"
+],
+"instrument": "Viola",
+"part_name": "Viola",
+"slot": 11,
+"clef": "alto",
+"key": -3
+},
+{
+"staff": "staff/0/0/12",
+"labels": [
+"Violoncell"
+],
+"instrument": "Cello",
+"part_name": "Cello",
+"slot": 12,
+"clef": "tenor",
+"key": -3
+},
+{
+"staff": "staff/0/0/13",
+"labels": [
+"Kontraba\u00df"
+],
+"instrument": "Contrabass",
+"part_name": "Contrabass",
+"slot": 13,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/1/0/0",
+"labels": [
+"Fl."
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/1/0/1",
+"labels": [
+"Ob."
+],
+"instrument": "Oboe",
+"part_name": "Oboe",
+"slot": 1,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/1/0/2",
+"labels": [
+"Klar. (B)"
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 2,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/1/0/3",
+"labels": [
+"Fag."
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 3,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/1/0/4",
+"labels": [
+"K-Fag."
+],
+"instrument": "Contrabassoon",
+"part_name": "Contrabassoon",
+"slot": 4,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/1/0/5",
+"labels": [
+"Hr. (C)"
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 5,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/1/0/6",
+"labels": [
+"Hr. (Es)"
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 6,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/1/0/7",
+"labels": [
+"Trpt."
+],
+"instrument": "Trumpet",
+"part_name": "Trumpet",
+"slot": 7,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/1/0/8",
+"labels": [
+"Pk. (C)"
+],
+"instrument": "Timpani",
+"part_name": "Timpani",
+"slot": 8,
+"clef": "bass",
+"key": 0
+},
+{
+"staff": "staff/1/0/9",
+"labels": [
+"1.Viol."
+],
+"instrument": "Violin",
+"part_name": "Violin",
+"slot": 9,
+"clef": "treble",
+"key": null
+},
+{
+"staff": "staff/1/0/10",
+"labels": [
+"2.Viol."
+],
+"instrument": "Violin",
+"part_name": "Violin",
+"slot": 10,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/1/0/11",
+"labels": [
+"Br."
+],
+"instrument": "Viola",
+"part_name": "Viola",
+"slot": 11,
+"clef": "alto",
+"key": -3
+},
+{
+"staff": "staff/1/0/12",
+"labels": [
+"Vcl."
+],
+"instrument": "Cello",
+"part_name": "Cello",
+"slot": 12,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/1/0/13",
+"labels": [
+"K-B."
+],
+"instrument": "Contrabass",
+"part_name": "Contrabass",
+"slot": 13,
+"clef": "bass",
+"key": null
+},
+{
+"staff": "staff/1/1/0",
+"labels": [
+"Fl."
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": null
+},
+{
+"staff": "staff/1/1/1",
+"labels": [
+"Ob."
+],
+"instrument": "Oboe",
+"part_name": "Oboe",
+"slot": 1,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/1/1/2",
+"labels": [
+"Klar. (B)"
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 2,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/1/1/3",
+"labels": [
+"Fag."
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 3,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/1/1/4",
+"labels": [
+"K-Fag."
+],
+"instrument": "Contrabassoon",
+"part_name": "Contrabassoon",
+"slot": 4,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/1/1/5",
+"labels": [
+"Hr."
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 5,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/1/1/6",
+"labels": [
+"Hr. (Es)"
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 6,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/1/1/7",
+"labels": [
+"Pk."
+],
+"instrument": "Timpani",
+"part_name": "Timpani",
+"slot": 8,
+"clef": "bass",
+"key": 0
+},
+{
+"staff": "staff/1/1/8",
+"labels": [
+"1.Viol."
+],
+"instrument": "Violin",
+"part_name": "Violin",
+"slot": 9,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/1/1/9",
+"labels": [
+"2.Viol."
+],
+"instrument": "Violin",
+"part_name": "Violin",
+"slot": 10,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/1/1/10",
+"labels": [
+"Br."
+],
+"instrument": "Viola",
+"part_name": "Viola",
+"slot": 11,
+"clef": "alto",
+"key": -3
+},
+{
+"staff": "staff/1/1/11",
+"labels": [
+"Vcl."
+],
+"instrument": "Cello",
+"part_name": "Cello",
+"slot": 12,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/1/1/12",
+"labels": [
+"K-B."
+],
+"instrument": "Contrabass",
+"part_name": "Contrabass",
+"slot": 13,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/4/0/0",
+"labels": [
+"F1."
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/4/0/1",
+"labels": [
+"Ob."
+],
+"instrument": "Oboe",
+"part_name": "Oboe",
+"slot": 1,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/4/0/2",
+"labels": [
+"Klar. (B)"
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 2,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/4/0/3",
+"labels": [
+"Fag."
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 3,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/4/0/4",
+"labels": [
+"K-Fag."
+],
+"instrument": "Contrabassoon",
+"part_name": "Contrabassoon",
+"slot": 4,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/4/0/5",
+"labels": [
+"(C)"
+],
+"instrument": null,
+"part_name": "Horn",
+"slot": 5,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/4/0/6",
+"labels": [
+"(Es)"
+],
+"instrument": null,
+"part_name": "Horn",
+"slot": 6,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/4/0/7",
+"labels": [
+"Trpt. (C)"
+],
+"instrument": "Trumpet",
+"part_name": "Trumpet",
+"slot": 7,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/4/0/8",
+"labels": [
+"Pk."
+],
+"instrument": "Timpani",
+"part_name": "Timpani",
+"slot": 8,
+"clef": "bass",
+"key": 0
+},
+{
+"staff": "staff/4/0/9",
+"labels": [
+"1.Viol."
+],
+"instrument": "Violin",
+"part_name": "Violin",
+"slot": 9,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/4/0/10",
+"labels": [
+"2.Viol."
+],
+"instrument": "Violin",
+"part_name": "Violin",
+"slot": 10,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/4/0/11",
+"labels": [
+"Br."
+],
+"instrument": "Viola",
+"part_name": "Viola",
+"slot": 11,
+"clef": "alto",
+"key": -3
+},
+{
+"staff": "staff/4/0/12",
+"labels": [
+"Vcl."
+],
+"instrument": "Cello",
+"part_name": "Cello",
+"slot": 12,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/4/0/13",
+"labels": [
+"K-B."
+],
+"instrument": "Contrabass",
+"part_name": "Contrabass",
+"slot": 13,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/4/1/0",
+"labels": [
+"Fl."
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/4/1/1",
+"labels": [
+"Ob."
+],
+"instrument": "Oboe",
+"part_name": "Oboe",
+"slot": 1,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/4/1/2",
+"labels": [
+"Klar. (B)"
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 2,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/4/1/3",
+"labels": [
+"Fag."
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 3,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/4/1/4",
+"labels": [
+"K-Fag."
+],
+"instrument": "Contrabassoon",
+"part_name": "Contrabassoon",
+"slot": 4,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/4/1/5",
+"labels": [
+"(C) Hr."
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 5,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/4/1/6",
+"labels": [
+"Hr. (Es)"
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 6,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/4/1/7",
+"labels": [
+"Trpt. (C)"
+],
+"instrument": "Trumpet",
+"part_name": "Trumpet",
+"slot": 7,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/4/1/8",
+"labels": [
+"Pk."
+],
+"instrument": "Timpani",
+"part_name": "Timpani",
+"slot": 8,
+"clef": "bass",
+"key": 0
+},
+{
+"staff": "staff/4/1/9",
+"labels": [
+"1.Viol."
+],
+"instrument": "Violin",
+"part_name": "Violin",
+"slot": 9,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/4/1/10",
+"labels": [
+"2.Viol."
+],
+"instrument": "Violin",
+"part_name": "Violin",
+"slot": 10,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/4/1/11",
+"labels": [
+"Br."
+],
+"instrument": "Viola",
+"part_name": "Viola",
+"slot": 11,
+"clef": "alto",
+"key": -3
+},
+{
+"staff": "staff/4/1/12",
+"labels": [
+"Vcl."
+],
+"instrument": "Cello",
+"part_name": "Cello",
+"slot": 12,
+"clef": "bass",
+"key": -3
+},
+{
+"staff": "staff/4/1/13",
+"labels": [
+"K-B."
+],
+"instrument": "Contrabass",
+"part_name": "Contrabass",
+"slot": 13,
+"clef": "bass",
+"key": -3
+}
+],
+"nov": [
+{
+"staff": "staff/4/0/0",
+"labels": [
+"Flauto I."
+],
+"instrument": "Flute",
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": 1
+},
+{
+"staff": "staff/4/0/1",
+"labels": [
+"Flauto II e Piccolo."
+],
+"instrument": "Piccolo",
+"part_name": "Piccolo",
+"slot": 1,
+"clef": "treble",
+"key": 1
+},
+{
+"staff": "staff/4/0/2",
+"labels": [
+"Oboi."
+],
+"instrument": "Oboe",
+"part_name": "Oboe",
+"slot": 2,
+"clef": "treble",
+"key": 1
+},
+{
+"staff": "staff/4/0/3",
+"labels": [
+"Clarinetti in A."
+],
+"instrument": "Clarinet",
+"part_name": "Clarinet",
+"slot": 3,
+"clef": "treble",
+"key": -2
+},
+{
+"staff": "staff/4/0/4",
+"labels": [
+"Fagotti."
+],
+"instrument": "Bassoon",
+"part_name": "Bassoon",
+"slot": 4,
+"clef": "tenor",
+"key": null
+},
+{
+"staff": "staff/4/0/5",
+"labels": [
+"Corni I & II in F."
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 5,
+"clef": "treble",
+"key": null
+},
+{
+"staff": "staff/4/0/6",
+"labels": [
+"Corni III & IV in F."
+],
+"instrument": "Horn",
+"part_name": "Horn",
+"slot": 6,
+"clef": "treble",
+"key": -1
+},
+{
+"staff": "staff/4/0/7",
+"labels": [
+"Trombe in F."
+],
+"instrument": "Trumpet",
+"part_name": "Trumpet",
+"slot": 7,
+"clef": "treble",
+"key": -3
+},
+{
+"staff": "staff/4/0/8",
+"labels": [
+"Tromboni I & II."
+],
+"instrument": "Trombone",
+"part_name": "Trombone",
+"slot": 8,
+"clef": "alto",
+"key": 1
+},
+{
+"staff": "staff/4/0/9",
+"labels": [
+"Trombone Basso."
+],
+"instrument": "Trombone",
+"part_name": "Trombone",
+"slot": 9,
+"clef": "bass",
+"key": null
+},
+{
+"staff": "staff/4/0/10",
+"labels": [
+"Tuba."
+],
+"instrument": "Tuba",
+"part_name": "Tuba",
+"slot": 10,
+"clef": "bass",
+"key": null
+},
+{
+"staff": "staff/4/0/11",
+"labels": [
+"Timpani G.D."
+],
+"instrument": "Timpani",
+"part_name": "Timpani",
+"slot": 11,
+"clef": "bass",
+"key": 0
+},
+{
+"staff": "staff/4/0/12",
+"labels": [
+"Violino I."
+],
+"instrument": "Violin",
+"part_name": "Violin",
+"slot": 12,
+"clef": "treble",
+"key": 1
+},
+{
+"staff": "staff/4/0/13",
+"labels": [
+"Violino II."
+],
+"instrument": "Violin",
+"part_name": "Violin",
+"slot": 13,
+"clef": "treble",
+"key": null
+},
+{
+"staff": "staff/4/0/14",
+"labels": [
+"Viola."
+],
+"instrument": "Viola",
+"part_name": "Viola",
+"slot": 14,
+"clef": "alto",
+"key": null
+},
+{
+"staff": "staff/4/0/15",
+"labels": [
+"Violoncello."
+],
+"instrument": "Cello",
+"part_name": "Cello",
+"slot": 15,
+"clef": "bass",
+"key": 1
+},
+{
+"staff": "staff/4/0/16",
+"labels": [
+"Contra-Basso."
+],
+"instrument": "Contrabass",
+"part_name": "Contrabass",
+"slot": 16,
+"clef": "bass",
+"key": null
+},
+{
+"staff": "staff/5/0/0",
+"labels": [
+"|"
+],
+"instrument": null,
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": 1
+},
+{
+"staff": "staff/5/0/1",
+"labels": [],
+"instrument": null,
+"part_name": "Piccolo",
+"slot": 1,
+"clef": "treble",
+"key": 1
+},
+{
+"staff": "staff/5/0/2",
+"labels": [],
+"instrument": null,
+"part_name": "Oboe",
+"slot": 2,
+"clef": "treble",
+"key": 1
+},
+{
+"staff": "staff/5/0/3",
+"labels": [],
+"instrument": null,
+"part_name": "Clarinet",
+"slot": 3,
+"clef": "treble",
+"key": -2
+},
+{
+"staff": "staff/5/0/4",
+"labels": [],
+"instrument": null,
+"part_name": "Bassoon",
+"slot": 4,
+"clef": "tenor",
+"key": 1
+},
+{
+"staff": "staff/5/0/5",
+"labels": [],
+"instrument": null,
+"part_name": "Horn",
+"slot": 5,
+"clef": "treble",
+"key": null
+},
+{
+"staff": "staff/5/0/6",
+"labels": [
+"|"
+],
+"instrument": null,
+"part_name": "Horn",
+"slot": 6,
+"clef": "treble",
+"key": null
+},
+{
+"staff": "staff/5/0/7",
+"labels": [],
+"instrument": null,
+"part_name": "Trumpet",
+"slot": 7,
+"clef": "treble",
+"key": null
+},
+{
+"staff": "staff/5/0/8",
+"labels": [
+"|"
+],
+"instrument": null,
+"part_name": "Trombone",
+"slot": 8,
+"clef": "alto",
+"key": 1
+},
+{
+"staff": "staff/5/0/9",
+"labels": [],
+"instrument": null,
+"part_name": "Trombone",
+"slot": 9,
+"clef": "bass",
+"key": 1
+},
+{
+"staff": "staff/5/0/10",
+"labels": [],
+"instrument": null,
+"part_name": "Tuba",
+"slot": 10,
+"clef": "bass",
+"key": 1
+},
+{
+"staff": "staff/5/0/11",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 11,
+"clef": "bass",
+"key": 0
+},
+{
+"staff": "staff/5/0/12",
+"labels": [],
+"instrument": null,
+"part_name": "Violin",
+"slot": 12,
+"clef": "treble",
+"key": 1
+},
+{
+"staff": "staff/5/0/13",
+"labels": [
+"|"
+],
+"instrument": null,
+"part_name": "Violin",
+"slot": 13,
+"clef": "treble",
+"key": 1
+},
+{
+"staff": "staff/5/0/14",
+"labels": [],
+"instrument": null,
+"part_name": "Viola",
+"slot": 14,
+"clef": "alto",
+"key": 1
+},
+{
+"staff": "staff/5/0/15",
+"labels": [],
+"instrument": null,
+"part_name": "Cello",
+"slot": 15,
+"clef": "bass",
+"key": 1
+},
+{
+"staff": "staff/5/0/16",
+"labels": [
+"|"
+],
+"instrument": null,
+"part_name": "Contrabass",
+"slot": 16,
+"clef": "bass",
+"key": 1
+},
+{
+"staff": "staff/8/0/0",
+"labels": [
+"|"
+],
+"instrument": null,
+"part_name": "Flute",
+"slot": 0,
+"clef": "treble",
+"key": 1
+},
+{
+"staff": "staff/8/0/1",
+"labels": [],
+"instrument": null,
+"part_name": "Piccolo",
+"slot": 1,
+"clef": "treble",
+"key": 1
+},
+{
+"staff": "staff/8/0/2",
+"labels": [],
+"instrument": null,
+"part_name": "Oboe",
+"slot": 2,
+"clef": "treble",
+"key": 1
+},
+{
+"staff": "staff/8/0/3",
+"labels": [],
+"instrument": null,
+"part_name": "Clarinet",
+"slot": 3,
+"clef": "treble",
+"key": null
+},
+{
+"staff": "staff/8/0/4",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 4,
+"clef": "bass",
+"key": 1
+},
+{
+"staff": "staff/8/0/5",
+"labels": [],
+"instrument": null,
+"part_name": "Horn",
+"slot": 5,
+"clef": "treble",
+"key": null
+},
+{
+"staff": "staff/8/0/6",
+"labels": [],
+"instrument": null,
+"part_name": "Horn",
+"slot": 6,
+"clef": "treble",
+"key": 0
+},
+{
+"staff": "staff/8/0/7",
+"labels": [],
+"instrument": null,
+"part_name": "Trumpet",
+"slot": 7,
+"clef": "treble",
+"key": 2
+},
+{
+"staff": "staff/8/0/8",
+"labels": [],
+"instrument": null,
+"part_name": "Trombone",
+"slot": 8,
+"clef": "alto",
+"key": null
+},
+{
+"staff": "staff/8/0/9",
+"labels": [
+"|"
+],
+"instrument": null,
+"part_name": "Trombone",
+"slot": 9,
+"clef": "bass",
+"key": 1
+},
+{
+"staff": "staff/8/0/10",
+"labels": [],
+"instrument": null,
+"part_name": "Tuba",
+"slot": 10,
+"clef": "bass",
+"key": 1
+},
+{
+"staff": "staff/8/0/11",
+"labels": [],
+"instrument": null,
+"part_name": null,
+"slot": 11,
+"clef": "bass",
+"key": 0
+},
+{
+"staff": "staff/8/0/12",
+"labels": [],
+"instrument": null,
+"part_name": "Violin",
+"slot": 12,
+"clef": "treble",
+"key": 1
+},
+{
+"staff": "staff/8/0/13",
+"labels": [
+"!"
+],
+"instrument": null,
+"part_name": "Violin",
+"slot": 13,
+"clef": "treble",
+"key": 1
+},
+{
+"staff": "staff/8/0/14",
+"labels": [],
+"instrument": null,
+"part_name": "Viola",
+"slot": 14,
+"clef": "alto",
+"key": 1
+},
+{
+"staff": "staff/8/0/15",
+"labels": [],
+"instrument": null,
+"part_name": "Cello",
+"slot": 15,
+"clef": "bass",
+"key": null
+},
+{
+"staff": "staff/8/0/16",
+"labels": [
+"|"
+],
+"instrument": null,
+"part_name": "Contrabass",
+"slot": 16,
+"clef": "bass",
+"key": null
+}
+]
+}
+}

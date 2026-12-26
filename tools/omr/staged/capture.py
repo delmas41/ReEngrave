@@ -269,6 +269,24 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "two witnesses names (where the line enters the head; the page's own plainly placed heads), in the exemplar's unit; filed on the "
         "page-wide pass after every head has its ink place; read only by `consequences._stacked_upper_verdict`.",
         "note"),
+    "HALF_NOTE_HEADS_ALONG_STEM": (
+        RAW_INK,
+        "ROADMAP 2.614 (flag OMR_HALF_NOTE_HEAD_READ_ALONG_ITS_STEM, ON since 2026-12-22): the half-note heads read along a unit's stems at each "
+        "line and space against the page's own half-note pictures, filed on each head box; read only by "
+        "`adjudicate_half_note_head_place`. Its place is a step read from ink, never a box centre.",
+        "note"),
+    "HOLLOW_HEAD_PICTURE_FINDS": (
+        RAW_INK,
+        "ROADMAP 2.610 r2 (flag OMR_BOXED_HOLLOW_HEAD_LIKE_THE_PAGES_OWN, ON): where this page's own hollow-head picture fits on a head's ink "
+        "at its box's step or a neighbour, and how much of the head's own ink lies inside each find; read only by the one-head refusal "
+        "(`notehead_precision._one_head_by_the_pages_own_pictures`). Never a step of its own.",
+        "note"),
+    "STEM_END_HEAD_LEDGER_INK": (
+        RAW_INK,
+        "ROADMAP 2.604 (flag OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK, ON since 2026-12-21): the printed ledger rungs between the staff and a head "
+        "the stem-end reader found beyond it, counted from the ink at the head's own x; read only by the `stem_end_ink_unladdered` "
+        "refusal (`notehead_precision`). A count of ink rows, never a step.",
+        "note"),
     "MARK_GROUP": (
         RELATION,
         "ROADMAP 2.58b -- a RELATION between detector boxes already located: "
@@ -278,6 +296,41 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "its `Q.GLYPH_BOX` row; a score on the group would be a second "
         "opinion of the same numbers. Consumed by `reconcile_group_owners` "
         "and by EXPORT's write-once rule.",
+        None),
+    "DYNAMIC_LETTERS_INK": (
+        DERIVED_FIT,
+        "ROADMAP 2.644 (switch OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK, built OFF): how many f and p strokes, and whether an s, one "
+        "dynamic's own ink shows (the letter boxes only say where to look) -- an interpretation of the ink, not a ruler reading. Scoreless "
+        "for the ruler's reason (the detector's confidence is on each letter's row); how close each call came is in its detail. Consumed "
+        "by `adjudicate_dynamic`.",
+        None),
+    "DYNAMIC_PAGE_READ": (
+        DERIVED_FIT,
+        "ROADMAP 2.665 (switch OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE, built OFF): which dynamic one printed mark's own ink shows, read once "
+        "from the page (the letter boxes of every crop only say where to look) -- an interpretation of the ink. Scoreless for the ruler's "
+        "reason (the detector's confidence is on each letter's row); the strokes' reach and the why of a silence are in its detail. "
+        "Consumed by `adjudicate_dynamic`.",
+        None),
+    "SIGN_OWN_INK": (
+        DERIVED_FIT,
+        "ROADMAP 2.638 (flag OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE, LANDED ON 2026-12-24): what a sign's own ink reads -- the family reader's kind "
+        "(sharp, flat or natural, or none) and the line or space its body stands at on the five lines at its own x -- an interpretation of its "
+        "strokes, not a ruler reading. Scoreless for the ruler's reason (the detector's confidence is on the glyph's box row). Consumed by "
+        "`adjudicate_sign_by_its_ink`.",
+        None),
+    "SIGN_BEFORE_NOTE_INK": (
+        DERIVED_FIT,
+        "ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, LANDED ON 2026-12-25): which sign the page's raw ink before a note is -- the shape that "
+        "fits against this page's own learned shapes, its tier, its candidates, or the refusal with its reason -- an interpretation of ink, not a "
+        "ruler reading; the fit's own measures (how much of the shape is there, how much ink is beside it, against the page's own bars) are on "
+        "the row, and a single score over them would be a second opinion of the same numbers. Consumed by `adjudicate_sign_before_note`.",
+        None),
+    "OFF_STAFF_BY_OWN_INK": (
+        DERIVED_FIT,
+        "ROADMAP 2.635 (A) (flag OMR_OFF_STAFF_BY_THE_NOTES_OWN_INK, landed ON 2026-12-24): at a head the box puts in the first space or on the first "
+        "ledger line, whether its own ink shows a short line through the head and past it (ledger 1) or none (the first space) -- an "
+        "interpretation of the lines it touches, not a ruler reading. Scoreless for the ruler's reason (the detector's confidence is on "
+        "the glyph's box row). Consumed by `adjudicate_notehead_position`.",
         None),
     "FAR_HEAD_LEDGER_POSITION": (
         DERIVED_FIT,
@@ -540,6 +593,11 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
     "PAGE_BEAM_INK": (
         RAW_INK,
         "ROADMAP 2.402: a band of beam ink read off the page canvas (less earlier page-wide claims' ink), with the stem ends that count it, and the page's census (measured beam thickness and pitch); scoreless, a measurement of ink; nothing reads it.",
+        None),
+
+    "PAGE_SIZE": (
+        RAW_INK,
+        "ROADMAP 2.616: this page's own sizes by kind (black / half / whole notehead width and height in staff spaces, read from the clean lone heads' own ink on the page raster, with count and spread; the staff finder's line thickness); scoreless, a measurement of ink; read only by the far-head reader's hollow bound (its own flag, default ON since 2026-12-22).",
         None),
 
     "BEAM_INK_AT_STEM": (
@@ -1011,6 +1069,7 @@ READER_RASTER: Dict[str, Optional[Tuple[str, str]]] = {
     "CV_PAGE_TREMOLO": ("staged/page_tremolo.py", "gather_page_tremolo"),
     # ROADMAP 2.402: the PAGE canvas (staff-erased bands, barline columns carved) less the page-wide claims' ink, read once for the beams' bands.
     "PAGE_BEAM_INK": ("staged/beam_ink.py", "gather_beam_ink"),
+    "PAGE_SIZES": ("staged/page_sizes.py", "gather_page_sizes"),
     # ROADMAP 2.285: the page map's strokes and the detector's boxes (no raster of its own).
     "CV_PAGE_ACCIDENTAL_INK": None,
     # ROADMAP 2.404 r2: the page map's strokes, the detector's accidental / notehead boxes, the page head read and the position rows' shape (no raster of its own).
@@ -1039,6 +1098,15 @@ READER_RASTER: Dict[str, Optional[Tuple[str, str]]] = {
     "CV_VOLTA": ("volta_bracket.py", "find_brackets"),
     "CV_REPEAT_DOTS": ("repeat_dots.py", "find_pair"),
     "LEDGER_FARHEAD": ("staged/gather.py", "gather_far_head_ledger_positions"),
+    # ROADMAP 2.635 (A). The page's ORIGINAL raster (`pws.page.rgb`, staff lines left in), Otsu-thresholded once per page
+    # (`_off_staff_own_ink_page`): a ledger stub is read where it shows past the head, beside the staff's outer line.
+    "FIRST_LEDGER_INK": ("staged/gather.py", "_off_staff_own_ink_page"),
+    # ROADMAP 2.644. The page's ORIGINAL raster (`pws.page.rgb`), grey below 128 is ink; staff lines lifted at their measured thickness.
+    "DYNAMIC_LETTERS_INK": ("staged/dynamic_letters_ink.py", "file_page"),
+    "DYNAMIC_PAGE_READ": ("staged/dynamic_page_read.py", "file_page"),
+    # ROADMAP 2.653. The page's RAW raster (`pws.page.binary`, staff lines left in): the staff lines are marked from each cell's eraser, never
+    # taken out; each sign's shape is learned from this page's own clean examples.
+    "INK_SHAPE_LAYER": ("staged/sign_before_note_ink.py", "gather_signs_before_notes"),
     # ⚠️ ROADMAP 2.56b. Same function, same raster, the same crop: one more
     # reading of it, toward each candidate staff.
     "LEDGER_OWNER_NOTE_FIRST": ("staged/gather.py",
@@ -1701,7 +1769,8 @@ def observe_sites(source: Optional[str] = None) -> Dict[str, Any]:
         row = by_q.setdefault(s["quantity"], {
             "sites": [], "scored": False, "readers": [], "detail": set()})
         row["sites"].append({"where": s["where"], "line": s["line"],
-                             "reader": s["reader"], "scored": s["scored"]})
+                             "reader": s["reader"], "scored": s["scored"],
+                             "detail": list(s["detail"])})
         row["scored"] = row["scored"] or s["scored"]
         if s["reader"] and s["reader"] not in row["readers"]:
             row["readers"].append(s["reader"])
@@ -1717,16 +1786,26 @@ def observe_sites(source: Optional[str] = None) -> Dict[str, Any]:
 # 5. The raster walk — which image does a reader actually measure?
 # ─────────────────────────────────────────────────────────────────────────────
 
+#: (path, mtime_ns, size) -> {function name: its FIRST def in `ast.walk` order}. ROADMAP 2.654: `report()` re-parsed `gather.py`
+#: (20,000+ lines) once per reader it asked about -- 132 parses, 11 of its 20 seconds. The file's own bytes decide the index, so it
+#: is built once per file version; the node returned is the one the uncached walk returned.
+_FN_INDEX: Dict[Tuple[str, int, int], Dict[str, ast.AST]] = {}
+
+
 def _fn_node(path: pathlib.Path, name: str) -> Optional[ast.AST]:
     try:
-        tree = ast.parse(path.read_text())
+        st = path.stat()
+        key = (str(path), st.st_mtime_ns, st.st_size)
+        index = _FN_INDEX.get(key)
+        if index is None:
+            index = {}
+            for node in ast.walk(ast.parse(path.read_text())):
+                if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                    index.setdefault(node.name, node)
+            _FN_INDEX[key] = index
     except (OSError, SyntaxError, UnicodeDecodeError):       # noqa: BLE001
         return None
-    for node in ast.walk(tree):
-        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) \
-                and node.name == name:
-            return node
-    return None
+    return index.get(name)
 
 
 def _raster_of(rel: str, fn_name: str) -> Dict[str, Any]:
@@ -1869,6 +1948,50 @@ def across_documents() -> Dict[str, Any]:
             "catalog": catalog}
 
 
+#: (path, mtime_ns, size) -> the keys `_image_dict_keys_read` found (None: the module does not open the image dictionary). ROADMAP
+#: 2.654: `report()` parsed every module of `tools/omr/` on each call (7 of its 11 seconds once `_fn_node` was indexed); a module's
+#: own bytes decide the answer, so it is read once per file version.
+_IMAGE_KEYS_CACHE: Dict[Tuple[str, int, int], Optional[List[str]]] = {}
+
+
+def _image_dict_keys_read(path: pathlib.Path) -> Optional[List[str]]:
+    """Every string-constant subscript and `xref_get_key` literal of a module that calls one of `_IMAGE_INFO_CALLS` (in walk
+    order, repeats kept), or None when it calls none of them or cannot be parsed."""
+    try:
+        st = path.stat()
+        key = (str(path), st.st_mtime_ns, st.st_size)
+    except OSError:
+        return None
+    if key in _IMAGE_KEYS_CACHE:
+        return _IMAGE_KEYS_CACHE[key]
+    try:
+        tree = ast.parse(path.read_text())
+    except (OSError, SyntaxError, UnicodeDecodeError):    # noqa: BLE001
+        _IMAGE_KEYS_CACHE[key] = None
+        return None
+    calls = {n.func.attr for n in ast.walk(tree)
+             if isinstance(n, ast.Call)
+             and isinstance(n.func, ast.Attribute)}
+    if not (set(_IMAGE_INFO_CALLS) & calls):
+        _IMAGE_KEYS_CACHE[key] = None
+        return None
+    # Every string-constant subscript and `xref_get_key` literal in the
+    # module: what it actually asks the image dictionary for.
+    keys: List[str] = []
+    for n in ast.walk(tree):
+        if (isinstance(n, ast.Subscript)
+                and isinstance(n.slice, ast.Constant)
+                and isinstance(n.slice.value, str)):
+            keys.append(n.slice.value)
+        if (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
+                and n.func.attr == "xref_get_key"):
+            for a in n.args:
+                if isinstance(a, ast.Constant) and isinstance(a.value, str):
+                    keys.append(a.value)
+    _IMAGE_KEYS_CACHE[key] = keys
+    return keys
+
+
 def native_resolution() -> Dict[str, Any]:
     """Does anything read the SOURCE's native pixel dimensions?
 
@@ -1909,28 +2032,12 @@ def native_resolution() -> Dict[str, Any]:
         rel = str(path.relative_to(_OMR))
         if "__pycache__" in rel or "/tests/" in rel or rel.startswith("tests/"):
             continue
-        try:
-            tree = ast.parse(path.read_text())
-        except (OSError, SyntaxError, UnicodeDecodeError):    # noqa: BLE001
-            continue
-        calls = {n.func.attr for n in ast.walk(tree)
-                 if isinstance(n, ast.Call)
-                 and isinstance(n.func, ast.Attribute)}
-        if not (set(_IMAGE_INFO_CALLS) & calls):
+        keys = _image_dict_keys_read(path)
+        if keys is None:
             continue
         callers.append(rel)
-        # Every string-constant subscript and `xref_get_key` literal in the
-        # module: what it actually asks the image dictionary for.
-        for n in ast.walk(tree):
-            if (isinstance(n, ast.Subscript)
-                    and isinstance(n.slice, ast.Constant)
-                    and isinstance(n.slice.value, str)):
-                read.setdefault(n.slice.value, []).append(rel)
-            if (isinstance(n, ast.Call) and isinstance(n.func, ast.Attribute)
-                    and n.func.attr == "xref_get_key"):
-                for a in n.args:
-                    if isinstance(a, ast.Constant) and isinstance(a.value, str):
-                        read.setdefault(a.value, []).append(rel)
+        for k in keys:
+            read.setdefault(k, []).append(rel)
     return {
         "modules_opening_the_image_dict": sorted(callers),
         "keys_they_read": {k: sorted(set(v)) for k, v in sorted(read.items())},
@@ -2070,6 +2177,65 @@ def _location_grade(detail: Sequence[str]) -> List[str]:
 #: `Q.NOTEHEAD_CLASS` sits three lines below them and HAS one, which is the
 #: positive control that the test can tell the two apart.
 UNIVERSAL_DETECTOR_ROWS = ("GLYPH_BOX", "GLYPH_CONF")
+
+#: The one GATHER function that files the universal rows for EVERY detection
+#: -- the function `test_the_universal_detector_rows_have_no_class_guard`
+#: re-reads. ⚠️ ROADMAP 2.654 r2: ELEVEN other functions file `Q.GLYPH_BOX`
+#: too (the arc strip, the head rescues, the wedge rescue, ...), each for ONE
+#: kind of mark, and the walker cannot say which; a family is credited a
+#: universal row's frames from THIS site only.
+UNIVERSAL_DETECTOR_SITE = "gather_detections"
+
+
+def _own_mark_quantities(family: str, info: Dict[str, Any]) -> Set[str]:
+    """The quantities that are THIS family's own mark, by declaration.
+
+    ROADMAP 2.654 r2: the ink population the family's decision DECIDES OVER
+    (`subjects_from`), the family's own quantity where it is a gather
+    quantity (`rest`), and every scoreless position fact `UNSCORED` declares
+    for the family. What else the decision reads -- a ruler, a neighbour's
+    candidates, a hairpin's row for an arc -- is evidence ABOUT the mark, not
+    a measurement OF it."""
+    from . import adjudicate as A
+    own: Set[str] = set()
+    dec = A.REGISTRY.get(str(info.get("quantity")))
+    if dec is not None and dec.subjects_from:
+        own.add(str(dec.subjects_from).upper())
+    if info.get("via") == "gather_only":
+        own.add(str(info["quantity"]).upper())
+    own |= {q for q in UNSCORED if family in _families_of(q)}
+    return own
+
+
+def _own_location_frames(family: str, reads: Sequence[str],
+                         by_q: Dict[str, Any], own: Set[str],
+                         detector: bool) -> List[str]:
+    """The frames this family's OWN ink is located in.
+
+    ⚠️⚠️ ROADMAP 2.654 r2: LOCATION IS NOT POSITION, AND SOMEBODY ELSE'S
+    LOCATION IS NEITHER. This used to union the detail keys of every row the
+    family's decision reads, over every site that files it: from f6a76623b
+    (2.273) the arc strip's `width_spaces` on `Q.GLYPH_BOX` made every
+    detector family `staff_relative`; `slur` and `tie` took a hairpin's
+    `band_offset_spaces` (`Q.WEDGE_BOX`, read by `arc_kind`), `time` a
+    contested rest's `position_in_candidate` (`Q.GLYPH_BAND_DISTANCE`). Now a
+    row counts only where it is the family's own mark
+    (`_own_mark_quantities`), and a universal detector row only from
+    `UNIVERSAL_DETECTOR_SITE`. A ruler (`UNIT`) never counts."""
+    out: Set[str] = set()
+    for q in reads:
+        if UNSCORED.get(q, (None,))[0] == UNIT:
+            continue
+        if q in own:
+            sites = by_q[q]["sites"]
+        elif detector and q in UNIVERSAL_DETECTOR_ROWS:
+            sites = [x for x in by_q[q]["sites"]
+                     if x["where"] == UNIVERSAL_DETECTOR_SITE]
+        else:
+            continue
+        for x in sites:
+            out.update(_location_grade(x.get("detail", ())))
+    return sorted(out)
 
 
 def _family_quantities() -> Dict[str, Dict[str, Any]]:
@@ -2225,10 +2391,13 @@ def families() -> Dict[str, Any]:
             # row's `half_step` -- the size of the grid, not a place on it --
             # read as `staff_relative`. `UNSCORED` already says what kind of
             # fact it is; this reads it.
+            #
+            # ⚠️ AND ONLY THE FAMILY'S OWN INK (ROADMAP 2.654 r2): see
+            # `_own_location_frames`.
             "location_frames": sorted(
-                {g for q in reads
-                 if UNSCORED.get(q, (None,))[0] != UNIT
-                 for g in _location_grade(by_q[q]["detail"])}
+                set(_own_location_frames(
+                    family, reads, by_q, _own_mark_quantities(family, info),
+                    bool(prefixes)))
                 | ({COMPOSES} if position else set())),
         })
     return {"rows": rows, "observe": obs, "rasters": ras}

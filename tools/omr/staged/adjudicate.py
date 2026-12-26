@@ -960,6 +960,10 @@ ORDER: Tuple[str, ...] = (
     # nowhere in its ancestry and there is no cycle.
     Q.PART_KEY,
     Q.KEY_SIGNATURE,
+    # ROADMAP 2.671 (switch OMR_PART_TRANSPOSITION_FROM_ITS_NAME, default ON, landed 2026-12-26): the pitch a staff's own printed name states. Reads only its
+    # GATHER margin label, so it could run anywhere; beside the header facts because its one consumer (EVALUATE's carry) reads them too.
+    # Files nothing unset.
+    Q.TRANSPOSITION_NAMED,
     # ROADMAP 2.380 (flag OMR_KEY_CHANGE_MIDLINE, ON since 2026-12-02): a key printed inside the line. Reads only its own GATHER rows and the staff count;
     # after the header key for reading order only (it reads no key verdict).
     Q.KEY_CHANGE,
@@ -1025,6 +1029,15 @@ ORDER: Tuple[str, ...] = (
     # here and the rule would read "unread" for every head.
     Q.ACCIDENTAL_OWNER,
     Q.NOTEHEAD_POSITION,
+    # ROADMAP 2.614, BESIDE THE FAR HEAD'S PLACE AND FOR ITS REASON: it reads GATHER rows only, and `Q.ARC_KIND` reads heads' places.
+    Q.HALF_NOTE_HEAD_PLACE,
+    # ROADMAP 2.638 (flag OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE, LANDED ON 2026-12-24), AFTER the owner (`Q.ACCIDENTAL_OWNER`) and the far note's
+    # place (`Q.NOTEHEAD_POSITION`) it reads; files nothing unset (its subjects, `Q.SIGN_OWN_INK`, are filed only with the flag on).
+    Q.SIGN_BY_ITS_INK,
+    # ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, LANDED ON 2026-12-25), AFTER every other reader of a note's sign -- the owner
+    # (`Q.ACCIDENTAL_OWNER`) and the sign seen and not tied (`Q.SIGN_BY_ITS_INK`) -- because it is ADD-ONLY: silent where either already gave
+    # the note a sign. Files nothing unset (its subjects, `Q.SIGN_BEFORE_NOTE_INK`, are filed only with the switch on).
+    Q.SIGN_BEFORE_NOTE,
     Q.ARC_KIND,
     # ⚠️ ROADMAP 3.2b, AFTER ALL THREE IT READS: `Q.ARC_KIND` (only a tie is
     # paired), `Q.ARC_OWNER` (the staff whose heads are searched) and
@@ -1126,6 +1139,10 @@ ORDER: Tuple[str, ...] = (
     # already decided rather than having to move it.
     Q.HEAD_STEM,
     Q.STEM_VALUE,
+    # ROADMAP 2.672 (switch OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH, default ON, landed 2026-12-26): the other note of a held chord on one stem is tied too. AFTER the
+    # arc binding (`Q.PAGE_ARC_BINDING`, its plain ties) and the head-stem join (`Q.HEAD_STEM`, the box verdict it reports beside its ink join);
+    # nothing in ADJUDICATE reads it (EXPORT does). Files nothing unset.
+    Q.HELD_CHORD_TIE,
     # ⚠️ ROADMAP 2.175 (flag `OMR_UNISON_TWO_NOTES`, default ON), AFTER `Q.HEAD_STEM` (it reads the `unison_two_voices`
     # ruling) AND `Q.DURATION` (it reads the per-voice beam counts), BEFORE `Q.EVENT` (which makes one event per voice).
     Q.UNISON_VOICES,
@@ -1337,6 +1354,29 @@ def _ensure_decisions() -> None:
             "result.")
 
 
+#: ROADMAP 2.656 r2 -- THE RECONCILE PASSES: each runs INSIDE ADJUDICATE, once, right after its quantity's decisions, over the whole log, and
+#: writes its verdicts under its OWN function name (no `DecisionSpec` carries it). `{quantity: (adjudicators module, function)}`. `run` calls
+#: them FROM this table -- a pass not named here does not run -- and `trace.deciders_by_stage` reads it, so every row such a pass writes is
+#: ADJUDICATE's by name (before, `trace.stage_of_decider` answered UNATTRIBUTED for all four and the account of every layer had to look the
+#: name up in the adjudicators' modules).
+RECONCILE_AFTER: Dict[str, Tuple[str, str]] = {
+    # ⚠️ ROADMAP 2.58b: one ruling per physical mark. A no-op unless the record carries `Q.MARK_GROUP` rows (`OMR_MARK_GROUPS`).
+    Q.GLYPH_OWNER: ("ownership", "reconcile_group_owners"),
+    # ROADMAP 2.12m (Sean 2026-10-11): one printed mark, two owners -> the loser is dropped (superseded), never relocated.
+    Q.ARTICULATION_OWNER: ("ownership", "reconcile_articulation_twins"),
+    # ROADMAP 2.59: a dot's owner is its note's owner. A no-op unless `OMR_DOT_FOLLOWS_NOTE` is on.
+    Q.DOT_ROLE: ("ownership", "reconcile_dot_owners"),
+    # ROADMAP 2.127: a dot SEEN beside a decided-plain note narrows the note instead of leaving it written plain. A no-op when
+    # `OMR_AUG_DOT_JOIN` is switched off (default ON, Sean 2026-10-14).
+    Q.DURATION: ("aug_dot_join", "reconcile_unjoined_dots"),
+}
+
+
+def reconcile_deciders() -> Tuple[str, ...]:
+    """The `decider` names the reconcile passes stamp (their function names), in the order they run."""
+    return tuple(fn for _module, fn in RECONCILE_AFTER.values())
+
+
 def run(log: Log, *, order: Sequence[str] = ORDER,
         progress: bool = False) -> List[Verdict]:
     """Run every registered decision, in `order`, over every subject.
@@ -1361,6 +1401,26 @@ def run(log: Log, *, order: Sequence[str] = ORDER,
             from . import page_arc_bind as _pab
             if not _pab.write_enabled():
                 continue
+        if quantity == Q.SIGN_BY_ITS_INK:
+            # ROADMAP 2.638: OFF files nothing at all, so the record is what it was
+            from . import sign_by_its_ink as _sbi
+            if not _sbi.enabled():
+                continue
+        if quantity == Q.TRANSPOSITION_NAMED:
+            # ROADMAP 2.671: OFF files nothing at all, so the record is what it was
+            from . import part_transposition as _pt
+            if not _pt.enabled():
+                continue
+        if quantity == Q.HELD_CHORD_TIE:
+            # ROADMAP 2.672: OFF files nothing at all, so the record is what it was
+            from . import held_chord_ties as _hct
+            if not _hct.enabled():
+                continue
+        if quantity == Q.SIGN_BEFORE_NOTE:
+            # ROADMAP 2.653: OFF files nothing at all, so the record is what it was
+            from . import sign_before_note_ink as _sbn
+            if not _sbn.enabled():
+                continue
         if quantity == Q.TREMOLO_BINDING:
             # ROADMAP 2.458: OFF files nothing at all (not an abstention per page), so the record is what it was
             from . import tremolo_note as _tn
@@ -1372,27 +1432,11 @@ def run(log: Log, *, order: Sequence[str] = ORDER,
             # ROADMAP 2.284: the page ledger's one settle per page is memoised while the cells read it; dropped once they all have
             from .adjudicators import stroke_owner as _so
             _so.clear_page_memo()
-        if quantity == Q.GLYPH_OWNER:
-            # ⚠️ ROADMAP 2.58b: one ruling per physical mark. A no-op unless
-            # the record carries `Q.MARK_GROUP` rows (`OMR_MARK_GROUPS`).
-            from .adjudicators import ownership as _own
-            _own.reconcile_group_owners(log)
-        if quantity == Q.ARTICULATION_OWNER:
-            # ROADMAP 2.12m (Sean 2026-10-11): one printed mark, two owners
-            # -> the loser is dropped (superseded), never relocated.
-            from .adjudicators import ownership as _own
-            _own.reconcile_articulation_twins(log)
-        if quantity == Q.DOT_ROLE:
-            # ROADMAP 2.59: a dot's owner is its note's owner. A no-op
-            # unless `OMR_DOT_FOLLOWS_NOTE` is on.
-            from .adjudicators import ownership as _own
-            _own.reconcile_dot_owners(log)
-        if quantity == Q.DURATION:
-            # ROADMAP 2.127: a dot SEEN beside a decided-plain note narrows
-            # the note instead of leaving it written plain. A no-op when
-            # `OMR_AUG_DOT_JOIN` is switched off (default ON, Sean 2026-10-14).
-            from .adjudicators import aug_dot_join as _aug
-            _aug.reconcile_unjoined_dots(log)
+        _after = RECONCILE_AFTER.get(quantity)
+        if _after is not None:
+            # the reconcile pass of this quantity (`RECONCILE_AFTER` says which and why), run once over the whole log
+            import importlib
+            getattr(importlib.import_module(".adjudicators." + _after[0], __package__), _after[1])(log)
         # ROADMAP 2.249: the closure memo is bounded (`record.CLOSURE_MEMO_MAX_IDS`, least recently used out) and is
         # NOT dropped per quantity any more: the next quantity, GROUPS and INFER re-walk the same document-wide rows.
         if progress:

@@ -1,5 +1,5 @@
 """ROADMAP 2.595 r3: an arc ends at the note its own ink runs into (`OMR_ARC_END_WHERE_ITS_INK_ENDS`, built OFF), and an arc with its kind unread is drawn
-dashed in the unread red (`OMR_ARC_UNREAD_KIND_DRAWN`, built OFF). Real numbers (page px, 600 dpi) from the 20261214 gathered records re-adjudicated on this
+dashed in the unread red (`OMR_ARC_UNREAD_KIND_DRAWN`, built OFF, now default ON). Real numbers (page px, 600 dpi) from the 20261214 gathered records re-adjudicated on this
 tree (benchmarks/ties-and-slurs-2595-2026-12, r3):
 
   Litolff p2 Horns bar 44 run obs:064915 (Sean's bar truth: tied): its left end was refused `unread_ink_at_end`; the traced ink, followed on through the claimed

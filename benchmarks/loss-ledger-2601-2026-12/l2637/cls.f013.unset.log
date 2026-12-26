@@ -1,0 +1,8 @@
+20 ('lit', 'slur', 'right', 'agree')
+8 ('lit', 'slur', 'right', 'silent')
+1 ('lit', 'slur', 'wrong', 'silent')
+5 ('lit', 'slur', 'wrong', 'unmatched')
+96 ('lit', 'tie', 'right', 'agree')
+3 ('lit', 'tie', 'right', 'disagree')
+18 ('lit', 'tie', 'right', 'silent')
+1 ('lit', 'tie', 'wrong', 'agree')

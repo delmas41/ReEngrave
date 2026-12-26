@@ -1,3 +1,5 @@
+> **HISTORICAL (banner added 2026-12-24, ROADMAP 2.647).** Written as a session handoff or next-steps note around the date in its name and not kept up since. Where it says "start here" or "read this first", do not: where things stand is `ROADMAP.md`, and `docs/find-an-answer.md` says where to find anything. The text below is unchanged.
+
 Re-price `OMR_CV_HAIRPINS` on the current default tree, then close the dynamics gap in the staged pipeline.
 
 Read `docs/scope-dynamics-reading-2026-09-09.md` first — it has the full reasoning, the refusals, and why this order. Short version: over the 20-row scan gate the symbol ledger reads `hairpin` **matched_exact = 0 with 0 spurious** (140 missing) against `dynamic` (letters) at 244 exact + 73 attribute-error vs 127 missing. Both families miss roughly the same absolute amount; only the hairpins are at zero recall.

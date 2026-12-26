@@ -209,7 +209,7 @@ def test_surya_does_not_consume_the_paid_budget(chain):
 
 # ── ranking the rungs on what a CONSUMER can use ────────────────────────────
 #
-# `OMR_LABEL_MERGE_QUALITY`, default OFF. The fault it repairs, measured on
+# `OMR_LABEL_MERGE_QUALITY`, default ON. The fault it repairs, measured on
 # `beethoven-sym5-mvt1-575951-p1`: the text layer resolves twelve staves of
 # which ELEVEN are consumable (staff 8 prints `Violino II.` and the text layer
 # encodes it `Yiolino II.`, which resolves only through the OCR fold and is

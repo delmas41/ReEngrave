@@ -1,4 +1,4 @@
-"""ROADMAP 2.305 round 2 (STAGED, the page arc pass, flag `OMR_PAGE_ARC_WRITE` default OFF): controls built from the REAL rows of Sean's r1 tiles
+"""ROADMAP 2.305 round 2 (STAGED, the page arc pass, flag `OMR_PAGE_ARC_WRITE`, built OFF, now default ON): controls built from the REAL rows of Sean's r1 tiles
 (`data_arc_binding_2_305.json`, cut from the 2305 gathers by the lane's `make_fixture_r2.py`), never drawings. Each fails on the round-1 tree.
 
   * tile 8 ("it's two ties and it goes one extra note too far"): one traced run over two ties MEETING at a head is cut at that head

@@ -77,5 +77,6 @@ def test_lane_report_lines_carry_the_column():
 
 
 def test_other_ornaments_stay_unread_because_the_truth_has_no_kind_for_them():
+    # ROADMAP 2.617: the accent IS read now (his `accent@beat`); the tenuto, turn and mordent still are not
     xml = '<part id="P1"><measure number="1"><attributes><divisions>1</divisions></attributes><note><pitch><step>C</step><octave>5</octave></pitch><duration>4</duration><type>whole</type><notations><articulations><accent/><tenuto/></articulations><ornaments><turn/><mordent/></ornaments></notations></note></measure></part>'
-    assert BT.part_marks(ET.fromstring(xml)) == [[]]
+    assert BT.part_marks(ET.fromstring(xml)) == [["accent"]]

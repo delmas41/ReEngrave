@@ -432,6 +432,18 @@ def main(argv=None) -> int:
             print(f"ROSTER: {roster.work_id if roster else 'none'}"
                   f"{'' if roster else ' (this PDF is not in the catalog)'}")
 
+    # ROADMAP 2.607: ONE plain line when the source is a pocket-size printing
+    # (a warning from the library's own measurement; nothing is refused or changed).
+    try:
+        # by name, not `import`: the library is not a reader, and the flow map
+        # indexes every static import under tools/omr as a reader dependency.
+        import importlib
+        _pocket = importlib.import_module("tools.library.printing").pocket_notice(args.pdf)
+        if _pocket:
+            print(_pocket, file=sys.stderr)
+    except Exception:  # noqa: BLE001 - a library lookup must never stop a read
+        pass
+
     # ⚠️ ONE gather, including under `--against`. The legacy side is loaded
     # BEFORE the run and handed in, so the divergence table is built from the
     # same log the adjudication report describes. Until 2026-09-08 this
@@ -531,6 +543,9 @@ def main(argv=None) -> int:
             cov = Path(args.musicxml + ".coverage.json")
             cov.write_text(json.dumps(report, indent=2, default=str))
             print(f"wrote {args.musicxml} and {cov}")
+            # ROADMAP 2.656 r2 (Sean 2026-12-25: "wire the account into every read"): what became of every mark at every layer, beside the file
+            from . import layers as staged_layers
+            staged_layers.write_at_end_of_read(result, report, args.musicxml, say=print)
 
         # ⚠️⚠️ IMPORTED HERE, AFTER THE GATHER -- the same rule `--musicxml`
         # follows and for the same reason: `staged/export.py` says so in its
@@ -797,8 +812,11 @@ def _print_accounting_summary(*, musicxml_report: Optional[dict],
               f"{marks['unread']}", file=sys.stderr)
         print(f"  held-out bars (\"{marks['words'].get('bar_does_not_add_up', 'unread')}\"): "
               f"{marks['held_out_sum']}", file=sys.stderr)
-        print(f"  total bars marked red in the file: {marks['written']} "
-              f"(colour {marks['color']})", file=sys.stderr)
+        # Every bar the file marks red: the unread marks (`unread_bar_marks.written`) AND the bars written red with what was read
+        # (`bars_written_red.bars`, OMR_RED_BARS, Sean 2026-10-19). Both read off the report, added here, never recomputed.
+        written_red = ((musicxml_report or {}).get("bars_written_red") or {}).get("bars", 0)
+        print(f"  total bars marked red in the file: {marks['written'] + written_red} "
+              f"(unread marks {marks['written']}, written red {written_red}; colour {marks['color']})", file=sys.stderr)
     else:
         print("  unread / held-out bars: not computed (needs --musicxml -- "
               "roadmap 2.8/3.5's hold-out and marking is that exporter's "

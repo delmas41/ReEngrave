@@ -78,8 +78,10 @@ def _print_ranked(ranked) -> None:
     print("RANK:")
     for c in ranked:
         mark = "HELD" if c["held"] else c["source"].upper()
+        how = c.get("printing", "")
+        tail = f"  {'POCKET-SIZE: ' if how.startswith('pocket') else ''}{how}" if how else ""
         print(f"  {c['score']:5.1f}  IMSLP{c['imslp_id']:<9} {mark:10.10} "
-             f"{str(c.get('pages', '?')):>4}pp  {c.get('publisher', '')[:50]}")
+              f"{str(c.get('pages', '?')):>4}pp  {c.get('publisher', '')[:50]}{tail}")
 
 
 def _pick(ranked, edition_id: Optional[str]) -> Optional[dict]:

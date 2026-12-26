@@ -259,6 +259,52 @@ class TestACallTableIsACallByWhoeverIndexesIt(unittest.TestCase):
         self.assertFalse(got & {"meter_template", "page_arc", "keysig_marker", "key_change_group", "clef_seed"}, got)
 
 
+_CONST_KEY_TREE = {
+    "gather.py": '''
+        from .record import Q
+
+        def gather(log, s):
+            log.observe(s, Q.A, 1, reader="r", frame="f")
+    ''',
+    "adjudicators/x.py": '''
+        from ..record import Q
+
+        GUESS_KEY = "guess_key"
+
+        def decide(ev, s):
+            ev.rows(Q.A, s)
+            own = ev.ruling
+            g = (own.detail or {}).get("guess_key")
+            gone = (own.detail or {}).get("really_gone_key")
+            return Ruling(value=1, detail={**(own.detail or {}), GUESS_KEY: g})
+    ''',
+    "record.py": "class Q:\n    A = 'a'\n",
+}
+
+
+class TestAKeyFiledThroughANamedConstantIsFiled(unittest.TestCase):
+    """ROADMAP 2.619. `rhythm.HEAD_INK_GUESS_KEY = "head_ink_guess"` files the key in `{**d, HEAD_INK_GUESS_KEY: g}`; the check matched only a
+    string written at the filing site, so it called `head_ink_guess` read and filed by nothing. CONTROL (fails on the old check): a key
+    filed only through a module-level constant is filed; a key nothing files by any spelling is still named."""
+
+    def test_CONTROL_a_constant_key_is_filed_and_a_gone_key_is_not(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        root = pathlib.Path(tmp.name) / "staged"
+        for rel, body in _CONST_KEY_TREE.items():
+            p = root / rel
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text(textwrap.dedent(body))
+        (root / "adjudicators" / "__init__.py").write_text("")
+        an = FM.Analysis(root=root, q_values={"A": "a"}, registry=False, stage_of_file={"gather.py": "GATHER"}, not_a_stage={"record.py"})
+        self.assertEqual({k for k, _w in FM.detail_gaps(an)}, {"really_gone_key"})
+
+    def test_this_trees_head_ink_guess_is_filed_through_its_constant(self):
+        from tools.omr.staged.adjudicators import rhythm
+        self.assertEqual(rhythm.HEAD_INK_GUESS_KEY, "head_ink_guess")
+        self.assertNotIn("head_ink_guess", {k for k, _w in FM.detail_gaps(_built().an)})
+
+
 class TestThisTreesCheck(unittest.TestCase):
     def test_the_check_names_each_finding_with_its_consumer(self):
         for r in R.live_producers():

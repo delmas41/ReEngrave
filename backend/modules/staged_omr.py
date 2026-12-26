@@ -339,6 +339,9 @@ def _run_staged_blocking(
     # exact CANNOT-TELL-into-an-answer conversion CLAUDE.md rule 8 forbids.
     xml, report = staged_export.to_musicxml(result)
     Path(musicxml_path).write_text(xml)
+    # ROADMAP 2.656 r2: the account of every layer beside the file (never fails the job: it says so in the log if it cannot be written)
+    from tools.omr.staged import layers as staged_layers
+    staged_layers.write_at_end_of_read(result, report, musicxml_path, say=logger.info)
 
     part_join = report.get("part_join") or {}
     bars_held = report.get("bars_held_out_sum") or {}

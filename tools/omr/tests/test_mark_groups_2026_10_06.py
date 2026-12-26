@@ -2,7 +2,7 @@
 
 Sean, 2026-10-06: *"give each note or symbol some sort of identifier that
 allows us to make sure that it only shows up once."* `OMR_MARK_GROUPS`
-(default OFF) files a `Q.MARK_GROUP` row on every notehead, rest and
+(built OFF, now default ON) files a `Q.MARK_GROUP` row on every notehead, rest and
 accidental box; `glyph_owner` then rules once per group and EXPORT writes each
 group once, counting the rest under `mark_group_duplicate`.
 

@@ -26,6 +26,46 @@ ENV = "OMR_HEAD_INK_EXTENT"
 #: A head's own ink at most this tall to move its position (SMuFL 1.0 sp; Litolff tilted heads to ~1.3; two stacked heads a second
 #: apart measure ~1.5). A cut-off from two plates: it only NARROWS which heads may move.
 MAX_INK_HEIGHT_SPACES = 1.35
+
+
+#: ROADMAP 2.616 r3 (`OMR_HALF_NOTE_HEAD_AS_TALL_AS_THE_PAGE_PRINTS`, default ON since 2026-12-22; set only by `far_head_reader` for a HALF / WHOLE note's head beyond
+#: the staff): while a head is read, the page's own height for that kind of head (`page_sizes`, the page's hollow heads' 95th percentile plus its line
+#: thickness) stands in for `MAX_INK_HEIGHT_SPACES` and, with it, for `head_ink`'s trim height cap (the two TOGETHER: Probe BA pass 2 -- the bound
+#: alone lets the ink grow into a neighbour and refuses a right head). None = today's fixed numbers.
+_PAGE_HEAD_HEIGHT: list = [None]
+
+
+def max_ink_height_spaces() -> float:
+    """The too-tall bound for the head being read: the page's own (`page_head_height`), else `MAX_INK_HEIGHT_SPACES`."""
+    v = _PAGE_HEAD_HEIGHT[0]
+    return float(v) if v is not None else MAX_INK_HEIGHT_SPACES
+
+
+def trim_height_slack_spaces() -> float:
+    """What `head_ink.trim_head`'s height cap may grow to while a page's own head height is in force (that height + 0.15 sp, never lower than
+    today's cap); None outside it."""
+    v = _PAGE_HEAD_HEIGHT[0]
+    return None if v is None else float(v) + TRIM_OVER_BOUND_SPACES
+
+
+#: the trim's cap stands this far above the page's bound (as 1.5 / 1.6 stand above 1.35 today: the trim must find the whole head before the bound judges it)
+TRIM_OVER_BOUND_SPACES = 0.15
+
+
+class page_head_height:
+    """`with page_head_height(h): ...` -- the page's own height for the kind of head being read, in force for that read only (restored after)."""
+
+    def __init__(self, height_sp: Optional[float]) -> None:
+        self.h = height_sp
+
+    def __enter__(self):
+        self.old = _PAGE_HEAD_HEIGHT[0]
+        _PAGE_HEAD_HEIGHT[0] = self.h
+        return self
+
+    def __exit__(self, *exc):
+        _PAGE_HEAD_HEIGHT[0] = self.old
+        return False
 #: Another notehead box of the cell overlapping the ink rows by more than this (sp) is a chord-mate the ink ran into.
 MATE_OVERLAP_SPACES = 0.15
 #: How many times the trimmed extent is fed back as the seed (each pass reaches 0.45 sp past the last).
@@ -92,7 +132,7 @@ def ink_extent(page_binary: Any, box: Sequence[float], space_px: float,
         nxt = tuple(float(v) for v in t["trimmed"])
         if nxt == seed or (nxt[1] >= seed[1] and nxt[3] <= seed[3] and out["passes"] > 1):
             break
-        if (nxt[3] - nxt[1]) > MAX_INK_HEIGHT_SPACES * float(space_px):
+        if (nxt[3] - nxt[1]) > max_ink_height_spaces() * float(space_px):
             break
         seed = nxt
     if t is None:
@@ -112,7 +152,7 @@ def ink_extent(page_binary: Any, box: Sequence[float], space_px: float,
     if t.get("not_one_head"):
         out["why"] = "not_one_head:%s" % t["not_one_head"]
         return out
-    if (y1 - y0) > MAX_INK_HEIGHT_SPACES * float(space_px):
+    if (y1 - y0) > max_ink_height_spaces() * float(space_px):
         out["why"] = "too_tall"
         return out
     cy = (float(box[1]) + float(box[3])) / 2.0

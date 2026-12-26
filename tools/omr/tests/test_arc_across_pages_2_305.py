@@ -1,4 +1,4 @@
-"""ROADMAP 2.305 round 4 (STAGED EXPORT, page-pass arcs joined across a system break, flag `OMR_PAGE_ARC_WRITE` default OFF): the two halves of one arc stand on
+"""ROADMAP 2.305 round 4 (STAGED EXPORT, page-pass arcs joined across a system break, flag `OMR_PAGE_ARC_WRITE`, built OFF, now default ON): the two halves of one arc stand on
 physically CONSECUTIVE systems -- the same page's next system, or the next page's first. Built from the REAL rows of the 2305 Brahms record that held pages 0 and 11
 only: page 0's staff 5 right-edge half (run 88, head `glyph/0/0/5/6/12`, its end x 5382) and page 11's staff 5 left-edge half (run 8, head `glyph/11/0/5/0/5`, its end
 x 881.7) were adjacent runs of part P6, and a slur was written from page 0 to page 11. Fails on the round-3 tree (that slur is written)."""

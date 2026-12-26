@@ -1,6 +1,6 @@
 """ROADMAP 2.366 -- the beams 2.365 left held. STAGED.
 
-(a) `OMR_HAIRPIN_TWO_ARMS` (GATHER, default OFF): a hairpin is two thin arms apart at its open end; one thick stroke is not filed as a hairpin.
+(a) `OMR_HAIRPIN_TWO_ARMS` (GATHER, default ON): a hairpin is two thin arms apart at its open end; one thick stroke is not filed as a hairpin.
     Controls from REAL pixels (CLAUDE rule 7):
       * the CV hairpin reader's own GATHER inputs (page ink, blanked ink, staff rows), captured on the 20261127-night tree and cropped round
         Litolff p13 sys1 staff10 bars 1-2 (Sean's tiles 19 and 24, `out/print/tip-ink/answers_24.json`: "a beam"): OFF the reader files a
@@ -9,7 +9,7 @@
       * the open end of every judged mark's ink (`data/two_arms_marks_2_366.npz`, cut from the page raster in the mark's box, verticals removed
         as the reach does): his hairpins (2.254 r1-r3, 2.261 tile 3, 2.365 tiles 15/16) on one side of the cut, his beams (2.365 tiles 3, 4,
         5, 11, 19; 2.261 tile 1; the tile 19/24 find) on the other.
-(b) `OMR_BEAM_INK_FALSE_HEAD` (ADJUDICATE, default OFF, acts with `OMR_BEAM_INK_NOT_HELD`): a head box with no head-tall ink under it
+(b) `OMR_BEAM_INK_FALSE_HEAD` (ADJUDICATE, default ON, acts with `OMR_BEAM_INK_NOT_HELD`): a head box with no head-tall ink under it
     (`Q.HEAD_INK` refused `no_head_ink` at GATHER) does not hold a beam. Controls from the 20261127-night GATHER rows:
       * Litolff p2 sys1 staff5 bar 13 (2.365's fixture; Sean's judged eighths glyph/2/1/5/13/0,1,2,4): held OFF, free ON, the count reads one beam;
       * Brahms p25 0/9/0 (`not_one_head`, 2.24 sp wide): stays held -- not built, no GATHER fact separates it from a real half;

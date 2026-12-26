@@ -1134,30 +1134,6 @@ class Analysis:
                 self.reason_tests.append((w, fkey, n.lineno, mod.stage or "tools", "compare"))
             self._consumed_lits.update(id(x) for x in ast.walk(s))
 
-    def _reason_make(self, mod, n: ast.Call, fkey: str, live: bool) -> None:
-        """A reason a producer can return: the `reason=` keyword, or the first / second positional string of a Ruling / Verdict constructor."""
-        cands: List[ast.AST] = [k.value for k in n.keywords if k.arg == "reason"]
-        f = n.func
-        nm = f.attr if isinstance(f, ast.Attribute) else (f.id if isinstance(f, ast.Name) else "")
-        if _is_ruling_call(f):
-            if nm == "abstain" and n.args:
-                cands.append(n.args[0])
-            elif nm == "narrow" and len(n.args) > 1:
-                cands.append(n.args[1])
-            elif nm in ("decide", "decided") and len(n.args) > 1:
-                cands.append(n.args[1])
-        for c in cands:
-            for sub in ast.walk(c):
-                if isinstance(sub, ast.JoinedStr):
-                    head = sub.values[0] if sub.values else None
-                    if isinstance(head, ast.Constant) and isinstance(head.value, str) and head.value:
-                        self.reason_prefixes.append((head.value, fkey, live))
-                elif isinstance(sub, ast.Constant) and isinstance(sub.value, str) and _REASON.fullmatch(sub.value):
-                    self.reason_makes[sub.value].append((fkey, n.lineno, live, mod.stage or "tools"))
-                elif isinstance(sub, (ast.Name, ast.Attribute)):
-                    for w in self._lits(sub, mod):
-                        self.reason_makes[w].append((fkey, n.lineno, live, mod.stage or "tools"))
-
     # ── detail keys read ──────────────────────────────────────────────────────────────────────────────────────────────────────────────
     def _detail_read(self, mod, n, fkey):
         # x.detail.get("k") / x.detail["k"] / (x.detail or {}).get("k")
@@ -1472,23 +1448,53 @@ def detail_gaps(an: Analysis) -> List[Tuple[str, List[str]]]:
     """Detail keys a live stage reads off a row's `detail` that no code anywhere files under that name (a kwarg of `observe`/`abstain`/a
     Ruling, or any dict key or subscript store in a stage module). Bare-name matching, so this can only UNDER-report."""
     filed: Set[str] = set(an.detail_filed)
+    # A key filed through a module-level string constant (`{**d, HEAD_INK_GUESS_KEY: g}`) is filed under the constant's VALUE: resolve a
+    # bare name in its own module, and `mod.NAME` by the name where one value owns it everywhere (2.619).
+    consts: Dict[str, Dict[str, str]] = {}
+    owners: Dict[str, Set[str]] = collections.defaultdict(set)
+    for m in an.by_rel.values():
+        c: Dict[str, str] = {}
+        for n in m.tree.body:
+            tgt, val = (n.targets[0], n.value) if isinstance(n, ast.Assign) and len(n.targets) == 1 else \
+                       (n.target, n.value) if isinstance(n, ast.AnnAssign) and n.value is not None else (None, None)
+            if isinstance(tgt, ast.Name) and isinstance(val, ast.Constant) and isinstance(val.value, str):
+                c[tgt.id] = val.value
+                owners[tgt.id].add(val.value)
+        consts[m.rel] = c
+
+    def key_of(node: ast.AST, rel: str) -> Optional[str]:
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            return node.value
+        if isinstance(node, ast.Name):
+            return consts.get(rel, {}).get(node.id)
+        if isinstance(node, ast.Attribute) and len(owners.get(node.attr, ())) == 1:
+            return next(iter(owners[node.attr]))
+        return None
+
     for m in an.by_rel.values():
         if m.stage in (None, "tools"):
             continue
         for n in ast.walk(m.tree):
             if isinstance(n, ast.Dict):
                 for k in n.keys:
-                    if isinstance(k, ast.Constant) and isinstance(k.value, str):
-                        filed.add(k.value)
-            elif isinstance(n, ast.Subscript) and isinstance(n.ctx, ast.Store) and isinstance(n.slice, ast.Constant):
-                filed.add(str(n.slice.value))
+                    kv = key_of(k, m.rel) if k is not None else None
+                    if kv is not None:
+                        filed.add(kv)
+            elif isinstance(n, ast.Subscript) and isinstance(n.ctx, ast.Store):
+                if isinstance(n.slice, ast.Constant):
+                    filed.add(str(n.slice.value))
+                else:
+                    kv = key_of(n.slice, m.rel)
+                    if kv is not None:
+                        filed.add(kv)
             elif isinstance(n, ast.Call):
                 for k in n.keywords:
                     if k.arg:
                         filed.add(k.arg)
-                if isinstance(n.func, ast.Attribute) and n.func.attr in ("setdefault", "update", "__setitem__") and n.args and \
-                        isinstance(n.args[0], ast.Constant) and isinstance(n.args[0].value, str):
-                    filed.add(n.args[0].value)
+                if isinstance(n.func, ast.Attribute) and n.func.attr in ("setdefault", "update", "__setitem__") and n.args:
+                    kv = key_of(n.args[0], m.rel)
+                    if kv is not None:
+                        filed.add(kv)
     skip = {m.rel for m in an.by_rel.values() if m.derived_check}
     out = []
     for k, where in sorted(an.detail_read.items()):
@@ -1548,15 +1554,16 @@ MARKS: Tuple[Mark, ...] = (
           G + "gather_notehead_stem_cross_ink": "box+ink", G + "gather_head_stem_reach": "box+ink", G + "_file_mark_groups": "record",
           "page_heads.py:file_one_claims": "ink", G + "gather_lowconf_rescue": "box",
           G + "_lowconf_rescue_witnesses": "record", G + "gather_detector_views": "box", G + "gather_dyad_head_rescue": "box", G + "gather_chord_heads_at_step": "box+ink",
-          G + "gather_stem_end_heads": "box", G + "_stem_end_head_ink": "ink", G + "gather_chord_head_rings": "box+ink", G + "gather_second_hollow": "box",
+          G + "gather_stem_end_heads": "box", G + "_stem_end_head_ink": "ink", G + "gather_chord_head_rings": "box+ink", G + "gather_page_own_hollow_heads": "box+ink", "page_sizes.py:gather_page_sizes": "ink", "page_sizes.py:file_document": "record", G + "gather_second_hollow": "box", G + "gather_half_note_heads_along_stem": "ink",
           G + "gather_ownership_evidence": "box+ink", G + "_gather_owner_candidates": "box+ink"},
-         ("adjudicate_notehead_is_not_a_notehead", "adjudicate_notehead_position", "adjudicate_glyph_owner", "adjudicate_event",
+         ("adjudicate_notehead_is_not_a_notehead", "adjudicate_notehead_position", "adjudicate_half_note_head_place", "adjudicate_glyph_owner", "adjudicate_event",
           "adjudicate_onset_column"),
          ("head",), (G + "cluster_marks", "page_marks.py:link"),
          "one `<note>` per head: plain when READ, blue when GUESSED; a bar it cannot read is marked red and nothing is invented."),
     Mark("ledger", "Ledger line", "The short line above or below the staff that names a far note's pitch.",
          {G + "_file_far_head_reading": "box+ink", G + "_file_owner_ledger_readings": "box+ink", G + "gather_ledger_ink": "box+ink",
-          G + "_observe_ledger_rung_ink": "ink", G + "_observe_ledger_owner_density": "ink", G + "_observe_ladder": "box"},
+          G + "_observe_ledger_rung_ink": "ink", G + "_observe_ledger_owner_density": "ink", G + "_observe_ladder": "box",
+          G + "gather_stem_end_ledger_ink": "ink", G + "_file_off_staff_own_ink": "box+ink", G + "_file_off_staff_own_ink_census": "record"},
          ("adjudicate_ledger_is_not_a_ledger",), ("ledger",), (),
          "no element of its own: it places a far head (plain where the count decides, blue where it abstains)."),
     Mark("stem", "Stem", "The vertical line on a head; up on the right, down on the left.",
@@ -1569,7 +1576,7 @@ MARKS: Tuple[Mark, ...] = (
          {G + "gather_cv_lines": "ink:only=beam_stroke", G + "_stub_cv_lines": "record:only=beam_stroke", G + "gather_detector_beams": "box",
           G + "gather_beam_stem_levels": "ink", G + "gather_beam_stroke_ink": "ink", G + "_observe_beam_stem_join": "ink",
           "page_beams.py:gather_page_beams": "ink", "page_beams.py:gather_page_beam_views": "ink",
-          "beam_ink.py:gather_beam_ink": "ink"},           # ROADMAP 2.402 (OMR_BEAMS_READ_ON_THE_PAGE, built OFF): beams read once on the page from their ink
+          "beam_ink.py:gather_beam_ink": "ink"},           # ROADMAP 2.402 (OMR_BEAMS_READ_ON_THE_PAGE, built OFF, now default ON): beams read once on the page from their ink
          ("adjudicate_duration",), ("beam",), (),
          "`<beam>` groups (2.319: notes whose stems hang on the same beam ink of the one beam count) and the note values; a note the count "
          "cannot settle is narrowed and marked."),
@@ -1587,13 +1594,16 @@ MARKS: Tuple[Mark, ...] = (
          ("adjudicate_dot_role",), ("dot",), (), "`<dot>` on the note it lengthens."),
     Mark("accidental", "Accidental", "A sharp, flat or natural in front of a head.",
          {G + "gather_accidental_positions": "box", G + "file_accidental_position": "box+ink",
-          "page_accidental_ink.py:gather_page_accidental_ink": "ink", "not_a_note_first.py:gather_not_a_note_first": "box+ink"},
-         ("adjudicate_accidental_owner", "adjudicate_accidental_is_not_an_accidental"), ("accidental", "accidental_ink"), (),
+          "page_accidental_ink.py:gather_page_accidental_ink": "ink", "not_a_note_first.py:gather_not_a_note_first": "box+ink",
+          G + "gather_sign_own_ink": "ink", "sign_before_note_ink.py:gather_signs_before_notes": "ink"},
+         ("adjudicate_accidental_owner", "adjudicate_accidental_is_not_an_accidental", "adjudicate_sign_by_its_ink", "adjudicate_sign_before_note"),
+         ("accidental", "accidental_ink"), (),
          "`<accidental>` and the sounding `<alter>`, READ or GUESSED."),
     Mark("arc", "Tie and slur", "A curve over notes: the nearer of stacked arcs is the tie.",
          {G + "gather_glyph_families": "box:only=arc_box", "arcs_system.py:gather_system_arcs": "box+ink", G + "gather_arc_claim": "record",
           G + "gather_arc_ink": "box+ink", "arc_strip.py:gather_arc_strip": "box", "page_arcs.py:gather_page_arcs": "ink"},
-         ("adjudicate_arc_owner", "adjudicate_arc_kind", "adjudicate_tie_pair", "adjudicate_page_arc_binding", "adjudicate_arc_is_not_an_arc"),
+         ("adjudicate_arc_owner", "adjudicate_arc_kind", "adjudicate_tie_pair", "adjudicate_page_arc_binding", "adjudicate_arc_is_not_an_arc",
+          "adjudicate_held_chord_tie"),
          ("arc", "arc_trace"), ("arcs_system.py:gather_system_arcs", G + "gather_arc_claim", "adjudicate_arc_owner", "adjudicate_arc_kind",
                                 "adjudicate_tie_pair"),
          "`<slur>` / `<tied>` on the two written heads.", ("page_arcs.py:gather_page_arcs", "adjudicate_page_arc_binding")),
@@ -1603,7 +1613,9 @@ MARKS: Tuple[Mark, ...] = (
          ("adjudicate_wedge_anchor",), ("hairpin", "hairpin_trace"), (), "`<wedge>` on two written notes, where the anchor is decided."),
     Mark("dynamic", "Dynamic", "The letters p, f, sf ... under a staff.",
          {G + "gather_dynamic_letters": "box", G + "gather_letter_look": "box+ink",
-          "positions.py:gather_band_positions": "box:only=dynamic_band_position"},
+          "positions.py:gather_band_positions": "box:only=dynamic_band_position",
+          "dynamic_letters_ink.py:file_page": "box+ink",
+          "dynamic_page_read.py:file_page": "box+ink"},       # ROADMAP 2.644 (OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK, landed ON 2026-12-25): the letters read from the dynamic's own ink
          ("adjudicate_dynamic", "adjudicate_dynamic_anchor", "adjudicate_dynamic_is_not_a_dynamic"), ("dynamic",), (),
          "`<dynamics>` in its bar."),
     Mark("word", "Word", "A printed word in the music: legato, Allegro con brio.",
@@ -1618,7 +1630,7 @@ MARKS: Tuple[Mark, ...] = (
     Mark("ornament", "Ornament", "A trill, turn or mordent sign.", {G + "gather_glyph_families": "box:only=ornament_mark"},
          ("adjudicate_ornament_owner",), (), (), ""),
     Mark("tremolo", "Tremolo slash", "A slash through a stem that repeats the note.",
-         {"page_tremolo.py:gather_page_tremolo": "ink", G + "_observe_stem_slashes": "ink"}, ("adjudicate_tremolo_binding",), ("tremolo",), (),
+         {"page_tremolo.py:gather_page_tremolo": "ink", "slash_in_order.py:_gather_in_order": "ink", G + "_observe_stem_slashes": "ink"}, ("adjudicate_tremolo_binding",), ("tremolo",), (),
          "`<tremolo type=\"single\">N</tremolo>` on the note its stem grows from (ROADMAP 2.458, flag OMR_SLASH_TREMOLO_ON_ITS_NOTE, default ON; OFF: never written)."),
     Mark("tuplet", "Tuplet", "The 3 (or 5, 6 ...) over a group; a tuplet exists only where its marking is seen.",
          {G + "gather_rhythm_marks": "box:only=tuplet_marker"}, ("adjudicate_tuplet", "adjudicate_tuplet_marker_is_not_a_marker"), (), (), ""),
@@ -1635,8 +1647,9 @@ MARKS: Tuple[Mark, ...] = (
          {G + "gather_printed_bar_numbers": "text", G + "_printed_bar_numbers_surya": "text"}, ("adjudicate_printed_bar_number",), (), (), ""),
     Mark("instrument", "Instrument name", "The name in the left margin that says which part a staff is.",
          {G + "gather_margin_labels": "text", G + "gather_name_above_staff": "text", G + "_labels_abstain_per_staff": "record", G + "gather_external": "catalog"},
-         ("adjudicate_instrument", "adjudicate_slot_index", "adjudicate_part_partition"), (), (),
-         "`<part-name>`; a staff that cannot be named is held out of the file and counted."),
+         ("adjudicate_instrument", "adjudicate_slot_index", "adjudicate_part_partition", "adjudicate_transposition_named"), (), (),
+         "`<part-name>`; a staff that cannot be named is held out of the file and counted. ROADMAP 2.671 (switch OFF): the pitch its name "
+         "prints -> `<transpose>` / `\\transposition` per part."),
     Mark("staff", "Staff and system", "The five lines of a part, and the staves played together as one system.",
          {G + "gather_geometry": "ink", G + "gather_systems": "ink"},
          ("adjudicate_system_membership", "adjudicate_system_staff_count", "adjudicate_staff_ordinal"), ("staff_line",), (), ""),
