@@ -7855,3 +7855,38 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - PAUSED, not closed (ours): the place loss on chord notes beyond the staff is about 20 on Litolff BEFORE re-scoring and 0
   on Brahms; it is re-scored against the corrected truth first, and comes back only with a measurement that separates the
   joined marks -- which is ink claiming (the slur, tie and accidental claim their ink first), not another shape rule.
+
+## LANE 2.665 REPORT, ROUND 2 (00:45): a dynamic read once, whole, from the page -- dynamics gain on every plate and nothing else moves on the full-size and Brahms reads, but the pocket replay breaks ONE bar of his (Bassoon bar 240, six rows); the fix is built and not yet proven on a gather; NOT landable until it is
+- Opus lane, branch `lane-2.665` at 2b4ace79d (origin/main merged, docs only), switch `OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE`
+  built OFF. Round-2 commits: ed4a781b7 (a read's claim box covers only the ink of its read letters), 16d0833b4 (the per-bar
+  box ruling kept as a second witness: READ or GUESSED), c01d8039a (a read dynamic holds only the letter boxes on its own
+  ink), 26cd7fca8 (a dynamic inside a longer read word -- "sempre piu p", "p cresc.", "piu f" -- is held for Sean), 12 tests
+  from real crops, each failing on the old code. Whole fast tier NOT run. Scored against the CORRECTED 12-24 truth copy.
+- CAUSE (the lane's): the detector sees one staff and one bar per crop, so a dynamic standing between staves arrives as one
+  to five partial letter boxes and the old reader decided each bar from those boxes alone. PROCESS LESSONS: a read's box is
+  also what GATHER CLAIMS -- an ff box that reached a fragment of the beam beside it took the beam's ink and six eighths
+  became quarters; a mark handed every letter box at its place takes a neighbouring word's letters too. Neither shows in a
+  dynamics score.
+- CHECKED BY THE MANAGER in `l2665/lr/out6/report.txt`: his judged tiles (348 on the pocket Litolff sample) right -> wrong 0,
+  unwritten -> wrong 0; his answered bars: value right -> wrong 3 and extra right -> wrong 3, ALL at pocket p8 Bassoon bar
+  240, "BAR TRUTH CHECK FAILS: right->wrong 6"; every other kind 0; dynamics wrong -> right 6, unwritten -> right 2.
+- WHY BAR 240 STILL FAILS IN THE REPLAY: the two pocket gathers were made at ac90efbab, before ed4a781b7; the ff's read box
+  reached the beam band and GATHER claimed it; re-adjudicating a saved gather cannot undo a GATHER claim. The fix has a test
+  cut from that crop but has not been run on a page.
+- THE LANE'S FILE COUNTS (final ADJUDICATE and EXPORT on saved gathers): f013 dynamics +2 -4, words -1; f0259 nothing; f078
+  dynamics +4 -4, words -2; Brahms dynamics +3 -3, words -1; no note, rest, barline, tie, slur or accidental changes on
+  those four; red unchanged. His dynamics right, before -> after: f013 108 -> 110, f0259 134 -> 134, f078 74 -> 78, Brahms 95
+  -> 98, pocket Litolff 281 -> 286; dynamics right -> wrong 0 everywhere. Pocket other changes: p2 a false staccato under an
+  sf removed (right by his bars); p8 a natural whose tail touches a pp lost to the pp's ink (no truth covers it).
+- THE INK CONTEST explained: word_dynamic+barline 6,561 -> 13,168 px is a pp touching a barline, the whole tall stroke
+  counted as shared, the barline keeps its ink; head+word_dynamic 162 -> 360 px is the word "sempre" over a false head on
+  its "e"; no written barline, rest or real note changes because of either.
+- TESTS (the lane's): symbol set 825 passed unset and ON; registry and flag checks 101 passed; unset Novello byte-identical
+  (on tree ac90efbab); `staged.check` TOTAL 254 (+1: the off-switch producer gap every built-OFF switch has).
+- NOT DONE: judged Brahms answers on the sample pages not replayed (Sean's decision, DECISIONS 2026-12-25). The GATHER code
+  after ed4a781b7 has been run on no page.
+- SENT BACK FOR THE ONE PROOF IT LACKS: a switched-on gather on FINAL code of the pocket pages where anything but a dynamic
+  moved (p8, p2, p10), one changed full-size page and one changed Brahms page, all five stages, scored against his tiles
+  and bars. It lands only if Bassoon bar 240 comes back right and nothing else right goes wrong.
+- LEFTOVERS, by cause (2.601): a natural's tail touching a pp taken by the pp's ink; the "dim" word box covering only the d;
+  an sf hook trimmed on pocket p10; a false head on "sempre"; four sf on f013 still blue where the box ruling guessed.
