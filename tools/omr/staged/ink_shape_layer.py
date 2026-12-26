@@ -525,6 +525,9 @@ def runs_of(mask: np.ndarray, org: Tuple[int, int]) -> List[Tuple[int, int, int]
 
 
 # ---- free shapes: traced and tested by what the mark is -----------------------------------------------------------
+NO_ROOM = "the box has no room in its reading window (it is a hairline, or lies outside the ink window): its place is not read from a box, so nothing is said"
+
+
 def _free_reading(page: PageInk, kind: Kind, box) -> dict:
     sp = page.sp; x0, y0, x1, y1 = [int(round(v)) for v in box]
     out = dict(verdict=NOT_THIS_KIND, reason="", mask=None, org=None)
@@ -572,6 +575,7 @@ def _free_reading(page: PageInk, kind: Kind, box) -> dict:
         lab, n = ndi.label(thick)
         if n == 0: return dict(out, reason="no thick bar here")
         inbox = np.zeros_like(thick); inbox[max(0, y0 - Y0):max(0, y1 - Y0), max(0, x0 - X0):max(0, x1 - X0)] = True
+        if not inbox.any(): return dict(out, reason=NO_ROOM)       # a box with no room in the window looks at nothing: never the first bar in view
         sizes = ndi.sum(thick & inbox, lab, range(1, n + 1)); comp = lab == (int(np.argmax(sizes)) + 1)   # the bar the box looks at (two beams are two marks)
         cols = np.nonzero(comp.any(axis=0))[0]
         if cols.size < 0.6 * sp: return dict(out, reason="the thick ink is shorter than a notehead is wide")
@@ -609,7 +613,9 @@ def _free_reading(page: PageInk, kind: Kind, box) -> dict:
         yl = float(np.nonzero(c[:, cc[0]])[0].mean()) + s[0].start; yr = float(np.nonzero(c[:, cc[-1]])[0].mean()) + s[0].start
         ends[i] = (s[1].start, yl, s[1].stop - 1, yr)
     best = None
-    in_box = ndi.sum(np.ones_like(lab)[max(0, y0 - Y0):max(0, y1 - Y0), max(0, x0 - X0):max(0, x1 - X0)], lab[max(0, y0 - Y0):max(0, y1 - Y0), max(0, x0 - X0):max(0, x1 - X0)], range(1, n + 1)) if n else []
+    box_sl = (slice(max(0, y0 - Y0), max(0, y1 - Y0)), slice(max(0, x0 - X0), max(0, x1 - X0)))
+    if lab[box_sl].size == 0: return dict(out, reason=NO_ROOM)    # the detector's box is a hairline (2.678: a tie's 0.3 px sliver): no ink can be said to be in it
+    in_box = ndi.sum(np.ones_like(lab)[box_sl], lab[box_sl], range(1, n + 1))
     for i, e in ends.items():
         inside = float(in_box[i - 1])                            # the thin piece with most of its ink in the box: the one the box looks at
         if inside > 0 and (best is None or inside > best[0]): best = (inside, i)
