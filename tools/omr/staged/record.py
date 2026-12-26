@@ -2305,6 +2305,13 @@ class Q(_Vocab):
     INSTRUMENT = "instrument"
     SLOT_INDEX = "slot_index"
     PART_PARTITION = "part_partition"
+    #: ROADMAP 2.671 (switch `OMR_PART_TRANSPOSITION_FROM_ITS_NAME`, built OFF; nothing filed unset): the pitch THIS staff's own printed
+    #: name states ("in B", "(Es)", "in F") -- READ TEXT, the staff's last `Q.MARGIN_LABEL` row. Subject: the staff. DECIDED (value:
+    #: `{"pitch", "letter", "alter", "register", "instrument", "spelled", "label"}`; `instrument` None for a crook printed alone) or
+    #: ABSTAINED with the exit word (`prints_no_pitch`, `no_label_read`, `a_timpani_tuning_is_not_a_transposition`, `pitch_word_not_read`,
+    #: `name_read_two_ways`, `pitch_printed_for_a_concert_instrument`). Decides no interval. Filed by
+    #: `adjudicators.part_transposition.adjudicate_transposition_named`; read by `consequences.carry_part_transposition`.
+    TRANSPOSITION_NAMED = "transposition_named"
     STAFF_ORDINAL = "staff_ordinal"
     SYSTEM_STAFF_COUNT = "system_staff_count"
 
@@ -2312,6 +2319,14 @@ class Q(_Vocab):
     PITCH = "pitch"                          # position + clef + key
     ACCIDENTAL = "accidental"                # respelled when the key settles
     PART_NAME = "part_name"
+    #: ROADMAP 2.671 (switch `OMR_PART_TRANSPOSITION_FROM_ITS_NAME`, built OFF; nothing filed unset): the staff's TRANSPOSITION -- its own
+    #: printed pitch, or the pitch last printed for its PART (its decided slot) on an earlier or the same system, with the interval from
+    #: `part_transposition.INTERVALS` and Sean's key-signature check for a woodwind. Subject: the staff. DECIDED (value: `{"instrument",
+    #: "pitch", "register", "diatonic", "chromatic", "octave_change", "source"}`; a concert-pitch instrument decides all zeros) or
+    #: ABSTAINED with the reason (the row is held, the part has printed no pitch yet, name and key disagree, the octave left open by a horn "in C"/"in B" with no word and not closed by the range test ...) and the stored
+    #: pitch in `detail`. Filed by `consequences.carry_part_transposition` (EVALUATE); written by EXPORT as `<transpose>` /
+    #: `\\transposition`; `part_transposition.sounding_pitch` turns a written note into its sounding pitch with it.
+    PART_TRANSPOSITION = "part_transposition"
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -2863,6 +2878,9 @@ CLAIMS: "dict[str, str]" = {
     "PITCH": CLAIM.INTERPRETATION,
     "ACCIDENTAL": CLAIM.INTERPRETATION,
     "PART_NAME": CLAIM.INTERPRETATION,
+    #: ROADMAP 2.671: what pitch a printed name states, and the part's transposition -- readings of meaning (text, then convention).
+    "TRANSPOSITION_NAMED": CLAIM.INTERPRETATION,
+    "PART_TRANSPOSITION": CLAIM.INTERPRETATION,
 }
 
 

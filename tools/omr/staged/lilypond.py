@@ -1333,6 +1333,31 @@ def _meter_return_prefix(bar: _Bar, counters: Dict[str, int]) -> str:
     return f'\\mark \\markup {{ \\with-color #red "{_ly_escape(word)}" }} '
 
 
+def _part_transposition_lines(part: Sequence[SX.StaffRun], indent: str, counters: Dict[str, int]) -> List[str]:
+    """ROADMAP 2.671: the LilyPond twin of the part's `<transpose>` -- `\\transposition <pitch>` only (it changes what the notes SOUND,
+    never the printed notes; never `\\transpose`). Written once, at the staff's start, where the part's FIRST run carries it and no
+    later run carries another; a part whose transposition starts later or changes is counted (`ly_part_transpositions_not_written`), never
+    guessed. A part with a marked staff (name and key disagree ...) says so once in red."""
+    from . import part_transposition as PT
+    out: List[str] = []
+    blocks = {r.transposition for r in part if r.transposition is not None}
+    if blocks:
+        first = part[0].transposition
+        if first is not None and blocks == {first}:
+            d, c, o = first
+            out.append(f'{indent}  \\transposition {PT.lily_transposition({"diatonic": d, "chromatic": c, "octave_change": o})}')
+            counters["ly_part_transpositions_written"] += 1
+        else:
+            counters["ly_part_transpositions_not_written"] += 1
+    marks = list(dict.fromkeys(r.transposition_mark for r in part if r.transposition_mark))
+    for m in marks:
+        colour, words = SX.part_transposition_words(m)
+        ly = "red" if colour == SX.UNREAD_BAR_MARK_COLOR else SX.GUESS_COLOR_LILY
+        out.append(f'{indent}  <>^\\markup {{ \\with-color #{ly} "{words}" }}')
+        counters["ly_part_transpositions_marked" if ly == "red" else "ly_part_transpositions_noted"] += 1
+    return out
+
+
 def _staff_block(rec: SX.Record, part: Sequence[SX.StaffRun], name: str,
                  offsets: Optional[Dict[Tuple[int, int], int]],
                  spans: Optional[Sequence[Tuple[Tuple[int, int], int]]],
@@ -1360,6 +1385,8 @@ def _staff_block(rec: SX.Record, part: Sequence[SX.StaffRun], name: str,
     # part.
     if part and part[0].condensed_from:
         lines.append(f'{indent}  \\transposition c,')
+    elif part and SX.part_transposition_enabled():
+        lines.extend(_part_transposition_lines(part, indent, counters))      # ROADMAP 2.671 (unset: nothing)
 
     prev_clef: Any = object()
     prev_key: Any = object()

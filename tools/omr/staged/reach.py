@@ -858,6 +858,11 @@ NOT_A_STAGE = frozenset({
     # check and the sign before each note out): it reads no record, no file and no switch, files no row and names no quantity --
     # `sign_before_note_ink.gather_signs_before_notes` calls it and files `Q.SIGN_BEFORE_NOTE_INK`, behind OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK (LANDED ON 2026-12-25).
     "ink_shape_layer.py",
+    # ROADMAP 2.671. `part_transposition.py` is PURE (a margin label's text, a staff's instrument, clef, part mates and keys in; the pitch a
+    # name prints, a staff's transposition, the interval table and a written note's sounding pitch out): it reads no record and files no
+    # row -- `adjudicators/part_transposition` files `Q.TRANSPOSITION_NAMED`, `consequences.carry_part_transposition` files
+    # `Q.PART_TRANSPOSITION`, behind OMR_PART_TRANSPOSITION_FROM_ITS_NAME (built OFF).
+    "part_transposition.py",
 })
 
 

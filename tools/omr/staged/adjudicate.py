@@ -960,6 +960,10 @@ ORDER: Tuple[str, ...] = (
     # nowhere in its ancestry and there is no cycle.
     Q.PART_KEY,
     Q.KEY_SIGNATURE,
+    # ROADMAP 2.671 (switch OMR_PART_TRANSPOSITION_FROM_ITS_NAME, built OFF): the pitch a staff's own printed name states. Reads only its
+    # GATHER margin label, so it could run anywhere; beside the header facts because its one consumer (EVALUATE's carry) reads them too.
+    # Files nothing unset.
+    Q.TRANSPOSITION_NAMED,
     # ROADMAP 2.380 (flag OMR_KEY_CHANGE_MIDLINE, ON since 2026-12-02): a key printed inside the line. Reads only its own GATHER rows and the staff count;
     # after the header key for reading order only (it reads no key verdict).
     Q.KEY_CHANGE,
@@ -1397,6 +1401,11 @@ def run(log: Log, *, order: Sequence[str] = ORDER,
             # ROADMAP 2.638: OFF files nothing at all, so the record is what it was
             from . import sign_by_its_ink as _sbi
             if not _sbi.enabled():
+                continue
+        if quantity == Q.TRANSPOSITION_NAMED:
+            # ROADMAP 2.671: OFF files nothing at all, so the record is what it was
+            from . import part_transposition as _pt
+            if not _pt.enabled():
                 continue
         if quantity == Q.SIGN_BEFORE_NOTE:
             # ROADMAP 2.653: OFF files nothing at all, so the record is what it was

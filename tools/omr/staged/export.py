@@ -1612,6 +1612,11 @@ class StaffRun:
     #: own, taken from the part it continues (`_connect_unnamed_staff_kind`); None with the flag off, for a named staff, or where the part
     #: does not settle it. Never a name: `<part-name>` and every reader of `name` are untouched.
     kind_from_part: Optional[str] = None
+    #: ROADMAP 2.671 (switch `OMR_PART_TRANSPOSITION_FROM_ITS_NAME`, built OFF): `(diatonic, chromatic, octave change)` this staff's
+    #: `Q.PART_TRANSPOSITION` writes as `<transpose>` (None: unknown, as written, or the switch off); `transposition_mark`: the reason a
+    #: red "transposition?" stands over its first bar (name and key disagree, a pitch printed and not read ...), else None.
+    transposition: Optional[Tuple[int, int, int]] = None
+    transposition_mark: Optional[str] = None
 
 
 def _staff_key(page: int, system: int, staff: int) -> str:
@@ -1737,6 +1742,83 @@ def _insert_transpose(attrs_xml: str, indent: str) -> str:
     # silent no-op would fail quiet -- and quiet is what let ten hairpins go
     # uncounted for a day (CLAUDE.md's own `wedge_balance` history).
     return attrs_xml + "\n" + block.rstrip("\n")
+
+
+def part_transposition_enabled() -> bool:
+    """ROADMAP 2.671: `OMR_PART_TRANSPOSITION_FROM_ITS_NAME`, default OFF (`part_transposition.enabled`, one predicate)."""
+    from . import part_transposition as _PT
+    return _PT.enabled()
+
+
+def part_transposition_of(rec: Any, staff_key: str) -> Tuple[Optional[Tuple[int, int, int]], Optional[str]]:
+    """ROADMAP 2.671: `(block to write or None, mark reason or None)` from the staff's standing `Q.PART_TRANSPOSITION` -- read off the
+    verdict (EVALUATE `carry_part_transposition`), never re-decided here."""
+    from . import part_transposition as _PT
+    v = rec.verdict(Q.PART_TRANSPOSITION, staff_key)
+    if not v:
+        return None, None
+    if v.get("outcome") == "decided":
+        note = (v.get("value") or {}).get("note") if v.get("reason") in _PT.NOTED else None
+        return _PT.written_block(v.get("value")), ("NOTE:" + str(note) if note else None)
+    return None, (v.get("reason") if v.get("reason") in _PT.MARKED else None)
+
+
+def part_transposition_words(reason: str) -> Tuple[str, str]:
+    """ROADMAP 2.671: `(colour, words)` of the part's mark -- red "transposition? <reason>" where nothing could be written, blue
+    the range step's note where an octave was written by default or turned by the range (CLAUDE section 4: nothing uncertain is written unmarked)."""
+    if reason.startswith("NOTE:"):
+        return GUESS_COLOR, reason[len("NOTE:"):]
+    return UNREAD_BAR_MARK_COLOR, "transposition? " + reason.replace("interval_", "").replace("_", " ")
+
+
+def part_transposition_report(rec: Any, parts: Sequence[Sequence["StaffRun"]]) -> Dict[str, Any]:
+    """ROADMAP 2.671: what did not make it. Per staff of every part, the standing `Q.PART_TRANSPOSITION`: written, as written (no block
+    needed), or abstained BY REASON; per part, the transposition its staves write (or why none), and the staves whose named pitch is
+    STORED but not written (the rows that wait)."""
+    staves: collections.Counter = collections.Counter()
+    by_part: Dict[str, Any] = {}
+    stored_not_written: collections.Counter = collections.Counter()
+    ranges: List[Dict[str, Any]] = []
+    for pi, part in enumerate(parts):
+        got = collections.Counter()
+        for run in part:
+            v = rec.verdict(Q.PART_TRANSPOSITION, run.key)
+            if not v:
+                staves["no_verdict"] += 1
+                got["no_verdict"] += 1
+                continue
+            if v.get("outcome") == "decided":
+                word = "written" if run.transposition is not None else "as_written"
+            else:
+                word = "abstained:" + str(v.get("reason"))
+                if (v.get("detail") or {}).get("pitch"):
+                    stored_not_written[str(v.get("reason"))] += 1
+            staves[word] += 1
+            got[word] += 1
+            rt = (v.get("detail") or {}).get("range_test")
+            if rt is not None:
+                ranges.append({"staff": run.key, "reason": v.get("reason"), "witnesses": rt.get("witnesses"), "range": rt.get("range"),
+                               "default": rt.get("default"), "readings": rt.get("readings"), "fits": rt.get("fits")})
+        by_part[str(pi)] = {"name": next((r.name for r in part if r.name), None), "staves": dict(got),
+                            "written": sorted({str(r.transposition) for r in part if r.transposition is not None})}
+    return {"flag": "OMR_PART_TRANSPOSITION_FROM_ITS_NAME", "staves": dict(staves), "parts": by_part,
+            "pitch_stored_interval_not_written": dict(stored_not_written), "octave_by_range": ranges}
+
+
+def _insert_part_transpose(attrs_xml: str, indent: str, block: Tuple[int, int, int]) -> str:
+    """ROADMAP 2.671: `<transpose>` for a part's own transposition -- `<diatonic>` ALWAYS (music21's reader needs it, see the comment
+    above `_insert_transpose`), `<chromatic>`, `<octave-change>` only when not 0; placed where `_insert_transpose` places the double
+    bass's (after the clef, before `</attributes>`)."""
+    d, c, o = block
+    closing = f"{indent}</attributes>"
+    body = (f"{indent}  <transpose>\n"
+            f"{indent}    <diatonic>{d}</diatonic>\n"
+            f"{indent}    <chromatic>{c}</chromatic>\n"
+            + (f"{indent}    <octave-change>{o}</octave-change>\n" if o else "")
+            + f"{indent}  </transpose>\n")
+    if attrs_xml.endswith(closing):
+        return attrs_xml[:-len(closing)] + body + closing
+    return attrs_xml + "\n" + body.rstrip("\n")
 
 
 #: ROADMAP 2.527: the part join survives one short system (default OFF; 1/true/yes/on turns it on).
@@ -1905,6 +1987,8 @@ def build(rec: Record) -> Tuple[List[List[StaffRun]], Dict[str, Any],
         run.fifths = int(ks) if isinstance(ks, int) else None
         run.key_from_bar, run.key_mark_from_bar = _key_changes_by_bar(rec, run)
         run.key_filled = key_filled(rec, key)
+        if part_transposition_enabled():
+            run.transposition, run.transposition_mark = part_transposition_of(rec, key)    # ROADMAP 2.671 (unset: never read)
         run.meter = rec.value(Q.METER, f"system/{run.page}/{run.system}")
         name = rec.value(Q.PART_NAME, key)
         run.name = name if isinstance(name, str) else None
@@ -9509,13 +9593,17 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                 _kmark = None
             changed = (clef_here != prev["clef"] or key != prev["key"]
                        or meter != prev["time"]
-                       or condensed != prev.get("condensed", False))
+                       or condensed != prev.get("condensed", False)
+                       or run.transposition != prev.get("transpose"))       # ROADMAP 2.671 (None on every run with the switch unset)
             if first or changed:
                 attrs = _legacy._mxl_attributes_block(
                     clef_here, key, meter, divisions, "      ",
                     include_divisions=first)
                 if condensed:
                     attrs = _insert_transpose(attrs, "      ")
+                elif run.transposition is not None:
+                    attrs = _insert_part_transpose(attrs, "      ", run.transposition)     # ROADMAP 2.671
+                    counters["part_transpositions_written"] += 1
                 if clef_here != prev["clef"] and clef_mid_at_bar_start(run, i) and "<clef>" in attrs:
                     # ROADMAP 2.593 r10: a mid-bar clef whose place among the bar's marks cannot be written: at the bar's start, in blue
                     attrs = attrs.replace("<clef>", f'<clef color="{GUESS_COLOR}">', 1)
@@ -9531,6 +9619,8 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                 lines.append(attrs)
                 prev = {"clef": clef_here, "key": key, "time": meter,
                        "condensed": condensed}
+                if run.transposition is not None:
+                    prev["transpose"] = run.transposition                   # ROADMAP 2.671
                 first = False
                 # ⚠️ ROADMAP 2.8, and it is INSIDE the branch that actually
                 # emits: `_mxl_attributes_block` writes `<time>` only for a
@@ -9552,6 +9642,16 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
                              '        </direction-type>\n'
                              '      </direction>')
                 counters["clef_guess_marks"] += 1
+            if i == 0 and run.transposition_mark:
+                # ROADMAP 2.671 (CLAUDE §4.2): the part's transposition was printed or read and could not be written (its name and its key
+                # signature disagree, a pitch printed and not read ...) -- said in red over the staff's first bar, never silently
+                colour, words = part_transposition_words(run.transposition_mark)
+                lines.append('      <direction placement="above">\n'
+                             '        <direction-type>\n'
+                             f'          <words color="{colour}">{words}</words>\n'
+                             '        </direction-type>\n'
+                             '      </direction>')
+                counters["part_transpositions_marked" if colour == UNREAD_BAR_MARK_COLOR else "part_transpositions_noted"] += 1
             if i == 0 and header_key_filled_at(run, i):
                 # ROADMAP 2.628 r2 (CLAUDE §4): the line's key rests on no key read -- said in blue over its first bar on every line it governs
                 lines.append('      <direction placement="above">\n'
@@ -13916,6 +14016,8 @@ def to_musicxml(result: Dict[str, Any]) -> Tuple[str, Dict[str, Any]]:
     report["guessed"] = guessed_report(counters)
     report["guess_guard_hits"] = {"hits": dict(GUARD_HITS), "log": list(GUARD_LOG)}      # ROADMAP 2.412
     report["part_join"] = provenance
+    if part_transposition_enabled():
+        report["part_transposition"] = part_transposition_report(rec, parts)     # ROADMAP 2.671 (absent with the switch unset)
     report["marks_census"] = provenance.get("marks_census", {})
     # ⚠️ REPORTED WHETHER OR NOT IT FIRED, and the `refused` key is the whole
     # point rather than an afterthought. *"we numbered the document"* and

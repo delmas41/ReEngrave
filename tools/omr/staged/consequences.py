@@ -2705,6 +2705,144 @@ def name_part(log: Log, subject: Subject, instrument: Verdict) -> List[Verdict]:
                      basis=basis)]
 
 
+def _standing_decided(log: Log, q: str, sub: Subject, used: List[str]):
+    v = log.verdict(q, sub)
+    if v is None or v.outcome is not Outcome.DECIDED:
+        return None
+    used.append(v.id)
+    return v.value
+
+
+def _instrument_of_staff(log: Log, sub: Subject, used: List[str]) -> Optional[str]:
+    """ROADMAP 2.671: the staff's own decided instrument, else its part's name (`name_part`, which takes a part's name only where the
+    slot rests on a printed name or a lineup carried from one)."""
+    iv = _standing_decided(log, Q.INSTRUMENT, sub, used)
+    if isinstance(iv, dict) and iv.get("name"):
+        return str(iv["name"])
+    pn = _standing_decided(log, Q.PART_NAME, sub, used)
+    return pn if isinstance(pn, str) and pn else None
+
+
+def _system_concert_key(log: Log, sub: Subject, used: List[str]) -> Optional[int]:
+    """ROADMAP 2.671: the concert key the SYSTEM's concert-pitch staves read -- their most common decided key, None on a tie or none.
+    Horns, trumpets, timpani and harp are no witness (`key_consensus.NO_SIGNATURE_CONVENTION`, `MAY_DIFFER_NOT_A_WITNESS`)."""
+    from tools.omr import instruments as _I
+    from tools.omr.key_consensus import MAY_DIFFER_NOT_A_WITNESS, NO_SIGNATURE_CONVENTION
+    c: Counter = Counter()
+    ids: List[str] = []
+    for kv in log.verdicts(Q.KEY_SIGNATURE, sub.at(Kind.SYSTEM), scope=Scope.SELF_AND_DESCENDANTS):
+        if kv.subject.kind is not Kind.STAFF or log.verdict(Q.KEY_SIGNATURE, kv.subject) is not kv or kv.outcome is not Outcome.DECIDED:
+            continue
+        if not isinstance(kv.value, int):
+            continue
+        name = _instrument_of_staff(log, kv.subject, ids)
+        inst = _I.instrument_named(name) if name else None
+        if (inst is None or inst.unpitched or inst.chromatic is None or inst.chromatic % 12 or inst.name in NO_SIGNATURE_CONVENTION
+                or inst.name in MAY_DIFFER_NOT_A_WITNESS):
+            continue
+        c[int(kv.value)] += 1
+        ids.append(kv.id)
+    top = c.most_common(2)
+    if not top or (len(top) == 2 and top[0][1] == top[1][1]):
+        return None
+    used.extend(ids)
+    return top[0][0]
+
+
+@rule(consequence=Consequence.CARRY_PART_TRANSPOSITION,
+      cause=Q.TRANSPOSITION_NAMED, effect=Q.PART_TRANSPOSITION, scope=Kind.STAFF,
+      bound="Writes one transposition onto a staff, from a pitch printed for it or for its part earlier in the score. Changes no note, "
+            "no key signature, no clef and no part.",
+      fires_unsettled=True)     # a staff whose own name prints no pitch takes its part's (the carry); unset its cause is never filed
+def carry_part_transposition(log: Log, subject: Subject, named: Verdict) -> List[Verdict]:
+    """ROADMAP 2.671 (`OMR_PART_TRANSPOSITION_FROM_ITS_NAME`, built OFF). A part plays in the key its printed name says, and that holds
+    for the same player's staff on every later system and page until the page prints another pitch for that part (FROM REFERENCES:
+    Forsyth, "at a change of key the name of a new crook is inserted in the part"). It FOLLOWS: a crook holds until changed. The part is
+    the staff's DECIDED slot. NEVER across parts, never past a pitch printed and not read, never where the part's staves print two
+    pitches at one system (a staff naming the same instrument with NO pitch -- Litolff `Cl.` -- does not contradict one that names it),
+    never from the instrument's name alone except an instrument built in one key on a staff of its own. Where a woodwind's own key
+    differs from what the name says: abstain and mark. The interval is `part_transposition.INTERVALS`' row or an abstention.
+
+    A horn whose row leaves the OCTAVE open (no alto/basso word on "in C"/"in B"; any bass-clef horn) is closed HERE, after `restate_pitch`
+    has decided the written pitches (Sean 2026-12-25, "One way would be able to look at the range"): the part's own plainly read notes
+    (DECIDED `Q.PITCH` from position and clef, no candidates -- never a guessed head) on every staff of the part in that same crook and
+    clef, sounded under each reading, against the instrument's sounding range (`part_transposition.octave_by_range`). One reading fits:
+    it follows (`octave_by_range`). The default (Adler) fits and so does the other: a LABELLED default (`octave_by_default`, written
+    with a note at the part). The pure body: `part_transposition.decide_staff`."""
+    from . import part_transposition as PT
+    if not PT.enabled():
+        return []
+    used: List[str] = [named.id]
+    slot = _standing_decided(log, Q.SLOT_INDEX, subject, used)
+    staves = [subject]
+    if isinstance(slot, int):
+        for sv in log.verdicts(Q.SLOT_INDEX, subject.at(Kind.DOCUMENT), scope=Scope.SELF_AND_DESCENDANTS):
+            if sv.subject == subject or log.verdict(Q.SLOT_INDEX, sv.subject) is not sv or sv.outcome is not Outcome.DECIDED or sv.value != slot:
+                continue
+            used.append(sv.id)
+            staves.append(sv.subject)
+    named_of = {}
+    for st in staves:
+        nv = named if st == subject else log.verdict(Q.TRANSPOSITION_NAMED, st)
+        if nv is None:
+            continue
+        used.append(nv.id)
+        named_of[st] = nv.value if nv.outcome is Outcome.DECIDED else {"pitch": None, "why": nv.reason, "label": (nv.detail or {}).get("label")}
+    shared = any(_condensed(log, st, used) for st in staves) or any(_label_is_shared(n.get("label")) for n in named_of.values())
+
+    def base(st: Subject):
+        mates = [((m.page or 0, m.system or 0), m.to_key(), n) for m, n in named_of.items() if m != st]
+        clef = _standing_decided(log, Q.CLEF, st, used)
+        kw = _standing_decided(log, Q.KEY_SIGNATURE, st, used)
+        inside = [k for _x, k, _r in _clef_changes(log, st)]
+        return PT.decide_staff(named=named_of.get(st), instrument=_instrument_of_staff(log, st, used), clef=clef if isinstance(clef, str) else None,
+                               here=(st.page or 0, st.system or 0), mates=mates, key_written=kw if isinstance(kw, int) else None,
+                               system_concert=_system_concert_key(log, st, used), shared=shared, clefs_inside=inside)
+    value, reason, detail = base(subject)
+    if reason == PT.OPEN:
+        row = detail["open"]["row"]
+        witnesses: List[Tuple[str, str]] = []
+        for st in staves:
+            got = base(st) if st != subject else (value, reason, detail)
+            if got[1] != PT.OPEN or got[2]["open"]["row"] != row:
+                continue
+            for pv in log.verdicts(Q.PITCH, st, scope=Scope.SELF_AND_DESCENDANTS):
+                if log.verdict(Q.PITCH, pv.subject) is not pv or pv.outcome is not Outcome.DECIDED or pv.candidates \
+                        or pv.reason not in ("position_and_clef", "position_and_clef_change"):
+                    continue
+                witnesses.append((str(pv.value), "%s/%s/%s" % (pv.subject.page, pv.subject.system, pv.subject.cell)))
+        chosen, outcome, rdetail = PT.octave_by_range(witnesses, detail["open"]["candidates"], detail["open"]["default"],
+                                                      PT.RANGES.get(row[0]), instrument=str(row[0]).lower())
+        detail.update(range_test=rdetail, octave=outcome)
+        reason = outcome
+        if chosen is not None:
+            iv = detail["open"]["candidates"][chosen]
+            value = {"instrument": row[0], "pitch": row[1], "register": row[2], "diatonic": iv["diatonic"], "chromatic": iv["chromatic"],
+                     "octave_change": iv["octave_change"], "source": detail.get("source"), "octave": outcome, "reading": chosen,
+                     "note": rdetail.get("note_words") or ("octave by default" if outcome == "octave_by_default" else None)}
+    basis = tuple(dict.fromkeys(used))
+    v = Verdict(id=log._next_id("vrd"), subject=subject, quantity=Q.PART_TRANSPOSITION,
+                outcome=Outcome.DECIDED if value is not None else Outcome.ABSTAINED, value=value,
+                decider="carry_part_transposition", reason=reason, considered=basis, basis=basis, detail=detail)
+    return [log.record(v)]
+
+
+def _label_is_shared(label: Optional[str]) -> bool:
+    """ROADMAP 2.671: the margin label itself names two instruments ("Flauto II e Piccolo."): the lexicon's `condensed_with`. Read off
+    the label's TEXT because the standing `Q.INSTRUMENT` (the roster's) need not carry the partner (Novello p4, measured 2026-12-25)."""
+    if not label:
+        return False
+    from tools.omr import instruments as _I
+    m = _I.lookup(str(label))
+    return bool(m is not None and m.condensed_with)
+
+
+def _condensed(log: Log, sub: Subject, used: List[str]) -> bool:
+    """ROADMAP 2.671: the staff is printed for two instruments (its decided `Q.INSTRUMENT` names a `condensed_with` partner)."""
+    iv = _standing_decided(log, Q.INSTRUMENT, sub, used)
+    return bool(isinstance(iv, dict) and iv.get("condensed_with"))
+
+
 @rule(consequence=Consequence.JOIN_PARTS,
       cause=Q.PART_PARTITION, effect=Q.PART_NAME, scope=Kind.DOCUMENT,
       bound="Decides which staves are the same part. Emits no music and moves "

@@ -421,6 +421,7 @@ EVALUATE_RULES = {
     "apply_printed_accidental": (ACCS, "A", "a printed accidental alters its note and later same-step notes in the bar", "page-facts s3", "kept"),
     "apply_sign_read_before_its_note": (ACCS, "A", "a sign read plain from the page's own ink before a note that had none alters that note and the later same-step notes in the bar", "Sean 2026-12-24 (2.653 r2, 'Yes build it')", "kept"),
     "name_part": (STRUCT, "D:lookup", "a staff takes its name from its part", "page-facts s4", "kept"),
+    "carry_part_transposition": (STRUCT, "A", "a part plays in the key its printed name says, until the page prints another; the octave of an unmarked horn in C or B by its range", "Sean 2026-12-25 (2.671; books round 2, Adler)", "built OFF"),
     "join_parts": (STRUCT, "D:lookup", "which staves are one part (declared stub)", "ROADMAP identity", "stub"),
     "reinstate_rest_between_staves": (RESTS, "C", "a rest refused as outside its staff but in a real cross-staff contest is reinstated", "2.33; 2.186", "retires with 2.205"),
     "pair_word_and_dynamic": (TEXT, "A", "a direction word and a dynamic in one cell form one marking", "Sean 2026-10-09 (dynamics)", "kept"),
