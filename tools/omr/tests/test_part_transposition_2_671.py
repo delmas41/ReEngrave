@@ -492,9 +492,7 @@ def _log_with(rows):
                            decider="test", reason="test"))
     for r in rows:
         if r["instrument"]:
-            from tools.omr import instruments as I
-            m = I.lookup(r["labels"][-1]) if r["labels"] else None
-            put(Q.INSTRUMENT, r["staff"], {"name": r["instrument"], "condensed_with": m.condensed_with if m else None})
+            put(Q.INSTRUMENT, r["staff"], {"name": r["instrument"]})     # as the roster files it: no `condensed_with` (Novello p4)
         if r["part_name"]:
             put(Q.PART_NAME, r["staff"], r["part_name"])
         if r["slot"] is not None:
@@ -575,8 +573,9 @@ def test_export_reads_the_verdict_and_marks_only_the_marked_reasons():
 
 
 def test_the_real_log_holds_a_shared_piccolo_staff(on):
-    """Novello "Flauto II e Piccolo.": `identity` files `condensed_with` on the staff's instrument; the piccolo's octave is never taken
-    from its name there, on that staff or on the later staves of its part."""
+    """Novello "Flauto II e Piccolo.": the label names two instruments; the standing `Q.INSTRUMENT` (the roster's) does not say so, so
+    the label's text is read. The piccolo's octave is never taken from its name there, on that staff or the later staves of its part.
+    (Round 3's page read wrote +1 octave on these three staves: the rule read only `condensed_with`, which the roster's verdict lacks.)"""
     from tools.omr.staged import adjudicate, adjudicators  # noqa: F401
     from tools.omr.staged.consequences import carry_part_transposition
     from tools.omr.staged.record import Q, Subject

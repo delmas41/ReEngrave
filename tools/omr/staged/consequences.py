@@ -2788,7 +2788,7 @@ def carry_part_transposition(log: Log, subject: Subject, named: Verdict) -> List
             continue
         used.append(nv.id)
         named_of[st] = nv.value if nv.outcome is Outcome.DECIDED else {"pitch": None, "why": nv.reason, "label": (nv.detail or {}).get("label")}
-    shared = any(_condensed(log, st, used) for st in staves)
+    shared = any(_condensed(log, st, used) for st in staves) or any(_label_is_shared(n.get("label")) for n in named_of.values())
 
     def base(st: Subject):
         mates = [((m.page or 0, m.system or 0), m.to_key(), n) for m, n in named_of.items() if m != st]
@@ -2825,6 +2825,16 @@ def carry_part_transposition(log: Log, subject: Subject, named: Verdict) -> List
                 outcome=Outcome.DECIDED if value is not None else Outcome.ABSTAINED, value=value,
                 decider="carry_part_transposition", reason=reason, considered=basis, basis=basis, detail=detail)
     return [log.record(v)]
+
+
+def _label_is_shared(label: Optional[str]) -> bool:
+    """ROADMAP 2.671: the margin label itself names two instruments ("Flauto II e Piccolo."): the lexicon's `condensed_with`. Read off
+    the label's TEXT because the standing `Q.INSTRUMENT` (the roster's) need not carry the partner (Novello p4, measured 2026-12-25)."""
+    if not label:
+        return False
+    from tools.omr import instruments as _I
+    m = _I.lookup(str(label))
+    return bool(m is not None and m.condensed_with)
 
 
 def _condensed(log: Log, sub: Subject, used: List[str]) -> bool:
