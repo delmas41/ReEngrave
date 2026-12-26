@@ -7144,3 +7144,52 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   reads), at the same beat, with the guard?
 - NOT VERIFIED (the probe's): no page looked at; whether per-note onsets are available at INFER; Brahms horns 3-4 crook;
   Novello only by the agent's look (7 of 20 bar-columns chromatic; the rule would fire about 3 times, the guard silences 3).
+
+## PROBE DC, ROUND 1: A CURVE PLACED BY BAR AND BEAT FIRST, HEADS NEXT, PITCHES LAST (ROADMAP 2.670, 20:01): his order names the right beats on both publishers when the beats come from the curve's own staff; not yet clean
+- CAUSE (the probe's, STAGED): today ADJUDICATE gives each end of a curve to a head BEFORE any note has a beat --
+  `Q.PAGE_ARC_BINDING` (adjudicate.py about l.1044) runs before `Q.ONSET_COLUMN` (about l.1180), and ADJUDICATE reads a frozen
+  log, so `page_arc_bind.closest_binder` has only distance to heads. It fails where two heads are about equally near, at chords,
+  at a missing head, and where kind is decided from a pitch. His order is mainly a change in the ORDER OF DECISIONS, not a new
+  reader. PROCESS LESSON: the first count used the outermost points of the trace (they include the carried extension) and the
+  rule looked hopeless; a curve's real ends are its `tip_ends`, else `core_ends`, as its own consumer reads them. Read a value
+  the way the pipeline's consumer reads it before judging an idea on it.
+- All counts are the probe's scratch scripts on the fresh reads (scratch `probe-DC/`); the manager read `summary_0.5.txt` (its
+  rows agree with the report) and re-ran nothing; no page was looked at. Litolff truth carried. Each of his curves was matched
+  to a traced run near his answer (a bias, named by the probe); the beat reading after that uses the run's ink ends, the bar
+  from the barlines, the beats from the WRITTEN file's onsets, and each beat's place from the written note's BOX centre -- a
+  build must take it from the head's ink.
+- MEASURED, in staff spaces: a tie's ink starts after its first head 0.74 (Litolff) / 0.39 (Brahms) and stops before the
+  second 0.88 / 0.33; a slur's tip stands 0.1 from its head's centre. Beats on one staff stand 1.8 spaces apart at Litolff
+  eighths, 1.85 at Brahms sixteenths. Across the WHOLE SYSTEM the beats in our file are not clean (notes printed one above
+  another carry different beats; Litolff sixteenth steps 0.1 space apart): the system's grid inherits our own beat errors.
+- (1) BOTH WAYS, beats from the curve's own staff, an end that fits two beats within half a space abstains. Moments right /
+  wrong / abstain / no beat near. RIGHT TODAY: Litolff ties 360 / 1 / 3 / 17 of 381, slurs 53 / 0 / 17 / 4 of 74; Brahms ties
+  137 / 3 / 6 / 3 of 149, slurs 84 / 0 / 0 / 3 of 87. LOST FOR THEIR OWN CAUSE: Litolff ties 22 / 0 / 0 / 5 of 27, slurs 21 /
+  2 / 5 / 2 of 30; Brahms ties 3 / 1 / 0 / 0 of 4, slurs 11 / 2 / 0 / 0 of 13. LOST BECAUSE A NOTE IS WRONG: Litolff ties 36 /
+  0 / 0 / 3 of 39 -- the heart of his idea: the beat comes out right although the head is wrong; Brahms ties 0 / 5 / 0 / 1 and
+  slurs 0 / 3 / 0 / 2 -- there the note's LENGTH is wrong, so our beats themselves are slid. With whole-system beats it is
+  worse everywhere (right curves given a wrong beat: Litolff ties 19, slurs 8).
+- (2) THE RULE, a musician's words: each end of a curve stands at the beat under its own ink end, in the bar it stands in; a
+  tie starts a little after its first head and stops a little before the second, a slur's tip stands over its head; then the
+  end goes to the note or chord at that beat on its own staff; tie or slur is decided last -- a tie when both notes stand on
+  one line or space at neighbouring beats, otherwise a slur. NEVER choose where two beats both fit; NEVER write a note because
+  a curve ends over an empty beat; NEVER decide a tie before both notes are known; where this rule is silent today's binder
+  still answers.
+- (3) DRY RUN, all three steps: lost own-cause curves written as his -- Litolff ties 22 of 46, slurs 21 of 36; Brahms ties 3 of
+  17, slurs 11 of 17 (57 curves). By the ledger's reason: "slur's ends not named" 11 of 12 Litolff and 4 of 4 Brahms; "read at
+  this note, not bound" ties 8 of 9; "bound as a tie" Brahms slurs 5 of 6; "bound as a slur" Litolff ties 4 of 5. NOT CLEAN:
+  it changes about 8 right curves (4 by beat: Litolff Violin bar 260, Brahms Horn bar 8, Flute and Oboe bar 74; 4 by kind: 3
+  Litolff slurs over repeated notes at Bassoons and Viola bar 75 called ties, 1 Brahms Bassoon tie bar 10 called a slur) and
+  writes 5 wrong curves among the own-cause lost and 9 among the note-lost. So line (3) of the proof of reach is not met yet.
+- DOES NOT REACH: ties leaving a system (15 + 11: Probe DA, scorers 2.668); lost curves with no traced run near (9 + 6); a
+  note whose beat is wrong; the PITCH of a wrong head (the 36 Litolff ties land on our wrongly read note -- they need his
+  12-25 ruling that the sure note and the tie set the other note, not built).
+- FOR A BUILDER: ink ends and bars are GATHER facts; beats are ADJUDICATE (`rhythm.adjudicate_onset_column`); binding is
+  `ownership.adjudicate_page_arc_binding`. Either the binding moves after the beat, or a new verdict files each end's beat for
+  the binder to read. It runs BEFORE `closest_binder` as a first choice, not in its place. The half-space margin and the
+  offsets were measured on two plates: they may only narrow until another publisher confirms them.
+- NOT VERIFIED (the probe's): that the written onsets equal the ADJUDICATE beat decisions; five right ties on sharp notes that
+  failed its pitch check (probably its own spelling bug); his side rule for chord ends not applied; Novello by its own look
+  only (9 of 27 refused runs get a beat at each end).
+- NEXT (the manager's, under Sean 12-24 "send them back for more rounds"): round 2, read-only -- look at every changed right
+  curve and every wrong curve it writes, find what they share, and try the next measurement.
