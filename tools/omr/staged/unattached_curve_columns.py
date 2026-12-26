@@ -81,6 +81,14 @@ BESIDE_SHARE = 0.9
 
 # the binder's refusal this rule answers: an end it left unattached (the others are not this rule's -- a kind unread, a system edge)
 UNATTACHED_WHY = "end_unbound"
+#: ROUND 2 (dry runs only; no switch): which bar test guards a reading -- "sum" (the bar's notes and rests add up, and the two columns are
+#: neighbours in a decided voice), "none" (neighbours in a decided voice, no sum), "between" (nothing of the curve's voice stands in ink between
+#: the two columns: the heads and rests on the page between them, never the bar's sum)
+BAR_TEST = "sum"
+SOMETHING_BETWEEN = "a_note_or_rest_stands_between"
+#: ROUND 2 (dry runs only): how an end finds its note -- "column" (the column nearest the tip less the page offset, then the chord member by height)
+#: or "head" (the ONE head whose own ink stands nearest the tip, measured from the head's edge on the curve's side, in x and y at once)
+END_PICK = "column"
 
 # outcomes per run
 TIE = "tie"
@@ -172,6 +180,40 @@ def column_at_end(tip_x: float, offset: float, side: str, columns: Sequence[Dict
             out.update(column=None, why=TWO_COLUMNS_FIT)
             return out
     out.update(column=best[1], why=None)
+    return out
+
+
+def head_at_end(tip_x: float, tip_y: float, side: str, heads: Sequence[Dict[str, Any]], sp: float) -> Dict[str, Any]:
+    """ROUND 2 variant "head": the ONE head an end stands beside -- the head whose ink box stands nearest the tip, the distance taken from its
+    edge on the curve's side (a start leaves a head's RIGHT edge, a stop arrives at a head's LEFT edge; inside the head's width counts 0 across) and
+    from its centre in height. Heads on one line or space of one column are one note (twins). Another note within `MARGIN_SPACES`: abstain; the
+    nearest farther than `REACH_SPACES`: abstain. Each head `{"glyph", "column", "step", "box": [x0, y0, x1, y1]}`."""
+    best: Dict[Any, Tuple[float, Dict[str, Any]]] = {}
+    for h in heads:
+        x0, y0, x1, y1 = h["box"]
+        edge = x1 if side == "start" else x0
+        dx = tip_x - edge if side == "start" else edge - tip_x
+        dx = 0.0 if (x0 <= tip_x <= x1) else abs(dx)
+        dy = tip_y - (y0 + y1) / 2.0
+        d = (dx * dx + dy * dy) ** 0.5 / sp
+        k = (h["column"], h.get("step"))
+        if k not in best or d < best[k][0]:
+            best[k] = (d, h)
+    ranked = sorted(best.values(), key=lambda t: (t[0], t[1]["glyph"]))
+    if not ranked:
+        return {"head": None, "why": NO_COLUMN_NEAR}
+    out: Dict[str, Any] = {"fit_spaces": round(ranked[0][0], 3), "candidates": [[t[1]["glyph"], round(t[0], 3)] for t in ranked[:3]]}
+    if ranked[0][0] > REACH_SPACES:
+        out.update(head=None, why=NO_COLUMN_NEAR)
+        return out
+    if len(ranked) > 1:
+        m = ranked[1][0] - ranked[0][0] - MARGIN_SPACES
+        out["margin_spaces"] = round(m, 3)
+        if m < 0:
+            same_col = ranked[1][1]["column"] == ranked[0][1]["column"]
+            out.update(head=None, why=TWO_NOTES_COULD_BE_TIED if same_col else TWO_COLUMNS_FIT)
+            return out
+    out.update(head=ranked[0][1], why=None)
     return out
 
 

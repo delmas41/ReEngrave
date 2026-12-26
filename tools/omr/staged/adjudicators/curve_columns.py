@@ -162,6 +162,14 @@ class _Page:
         by = {c["key"]: c for c in self.columns(cell_key)}
         return UC.bar_adds_up([[{"beats": by[k]["beats"], "whole_rest": by[k]["whole_rest"]} for k in v] for v in vs], self.bar_beats(cell_key))
 
+    def head_box(self, gkey: str) -> Optional[List[float]]:
+        """A head's own ink box (`Q.HEAD_INK` `trimmed`), else its box."""
+        for r in self.ev.rows(Q.HEAD_INK, subject=R.Subject.from_key(gkey)):
+            t = (r.detail or {}).get("trimmed")
+            if t and len(t) == 4:
+                return [float(v) for v in t]
+        return self._box(gkey)
+
     def head_y(self, gkey: str) -> Optional[float]:
         """A head's height: its own ink's centre (`Q.HEAD_INK` `trimmed`), else its box's centre."""
         for r in self.ev.rows(Q.HEAD_INK, subject=R.Subject.from_key(gkey)):
@@ -191,6 +199,29 @@ class _Page:
         head = (rows[-1], 0, (b[0] + b[2]) / 2.0, (b[1] + b[3]) / 2.0, b[2] - b[0], b[3] - b[1])
         st = _accidental_state(self.ev, head)
         return st, (_printed_alteration(self.ev, head) if st == "printed" else None)
+
+
+def _between(page: _Page, cell_a: str, cell_b: str, ca: Dict[str, Any], cb: Dict[str, Any]) -> List[str]:
+    """The columns of the curve's staff standing in ink between its two columns (x strictly between): every one where the bar's voices are
+    unread, else those sharing a voice with either end's column. Read from the heads and rests on the page, never the bar's sum."""
+    lo, hi = ca["x"], cb["x"]
+    out = []
+    for ck in dict.fromkeys((cell_a, cell_b)):
+        vs = page.voices(ck)
+        mine = None
+        if vs is not None:
+            mine = set()
+            for v in vs:
+                if ca["key"] in v or cb["key"] in v:
+                    mine.update(v)
+            if not mine:
+                mine = None
+        for c in page.columns(ck):
+            if c["key"] in (ca["key"], cb["key"]) or not (lo < c["x"] < hi):
+                continue
+            if mine is None or c["key"] in mine:
+                out.append(c["key"])
+    return out
 
 
 def _voice_order(page: _Page, cell_a: str, cell_b: str, ka: str, kb: str) -> Tuple[bool, Optional[str]]:
@@ -260,8 +291,11 @@ def adjudicate_unattached_curve_by_columns(ev: Evidence) -> Ruling:
     joined = set()
     for e in runs:
         if e.get("status") == "written" and e.get("start") and e.get("stop"):
-            joined.add(("start", str(e["start"])))
-            joined.add(("stop", str(e["stop"])))
+            # a note starts (or ends) only one tie; a slur may start where a tie starts, so a written slur blocks only the same two notes
+            if e.get("kind") == UC.KIND_TIE:
+                joined.add(("start", str(e["start"])))
+                joined.add(("stop", str(e["stop"])))
+            joined.add(("pair", str(e["start"]), str(e["stop"])))
     out: List[Dict[str, Any]] = []
     for e in targets:
         out.append(_read_run(ev, page, e, rows.get(e.get("row")), offs, joined))
@@ -296,9 +330,29 @@ def _read_run(ev: Evidence, page: _Page, e: Dict[str, Any], d: Optional[Dict[str
     if ends is None:
         return refuse(UC.NO_INK_ENDS)
     x0, x1, sp, y0, y1 = ends
-    res.update(tips_x=[round(x0, 1), round(x1, 1)], space_px=round(sp, 2))
+    res.update(tips_x=[round(x0, 1), round(x1, 1)], tips_y=[round(y0, 1), round(y1, 1)], space_px=round(sp, 2))
     picks = []
+    chosen: Dict[str, str] = {}
     for side, tip, off in (("start", x0, offs["start"]), ("stop", x1, offs["stop"])):
+        if UC.END_PICK == "head":
+            want = tip - off * sp if side == "start" else tip + off * sp
+            cells = [c for c in dict.fromkeys((page.cell_of(staff, tip), page.cell_of(staff, want))) if c is not None]
+            if not cells:
+                return refuse(UC.NO_BAR, side=side)
+            cols = [c for cc in cells for c in page.columns("%s/%d" % (staff.replace("staff/", "cell/", 1), cc))]
+            hs = []
+            for c in cols:
+                for g in c["heads"]:
+                    b = page.head_box(g)
+                    if b is not None:
+                        hs.append({"glyph": g, "column": c["key"], "step": page.head_info(g).get("step"), "box": b, "col": c})
+            got = UC.head_at_end(tip, y0 if side == "start" else y1, side, hs, sp)
+            res[side + "_end"] = {k: got.get(k) for k in ("fit_spaces", "margin_spaces", "candidates")}
+            if got["head"] is None:
+                return refuse(got["why"], side=side)
+            picks.append(got["head"]["col"])
+            chosen[side] = got["head"]["glyph"]
+            continue
         want = tip - off * sp if side == "start" else tip + off * sp
         cells = [c for c in dict.fromkeys((page.cell_of(staff, tip), page.cell_of(staff, want))) if c is not None]
         if not cells:
@@ -320,15 +374,31 @@ def _read_run(ev: Evidence, page: _Page, e: Dict[str, Any], d: Optional[Dict[str
     na, nb = int(cell_a.rsplit("/", 1)[1]), int(cell_b.rsplit("/", 1)[1])
     if nb < na or nb > na + 1:
         return refuse(UC.TOO_FAR_APART, cells=[na, nb])
-    for ck in dict.fromkeys((cell_a, cell_b)):
-        ok, why = page.adds_up(ck)
+    if UC.BAR_TEST == "sum":
+        for ck in dict.fromkeys((cell_a, cell_b)):
+            ok, why = page.adds_up(ck)
+            if not ok:
+                return refuse(why, cell=ck)
+    if UC.BAR_TEST in ("sum", "none"):
+        ok, why = _voice_order(page, cell_a, cell_b, ca["key"], cb["key"])
         if not ok:
-            return refuse(why, cell=ck)
-    ok, why = _voice_order(page, cell_a, cell_b, ca["key"], cb["key"])
-    if not ok:
-        return refuse(why)
-    pair, why, pdet = UC.tied_pair([page.head_info(g) for g in ca["heads"]], [page.head_info(g) for g in cb["heads"]], y0, y1, sp,
-                                   offs.get("beside"))
+            return refuse(why)
+    else:
+        between = _between(page, cell_a, cell_b, ca, cb)
+        if between:
+            return refuse(UC.SOMETHING_BETWEEN, between=between)
+    if UC.END_PICK == "head":
+        ia, ib = page.head_info(chosen["start"]), page.head_info(chosen["stop"])
+        pdet = {"steps": [ia.get("step"), ib.get("step")]}
+        if ia.get("step") is None or ib.get("step") is None or ia.get("guessed") or ib.get("guessed"):
+            pair, why = None, UC.PLACE_GUESSED_OR_UNREAD
+        elif int(ia["step"]) != int(ib["step"]):
+            pair, why = None, UC.NOT_ONE_LINE_OR_SPACE
+        else:
+            pair, why = (chosen["start"], chosen["stop"]), UC.TIE
+    else:
+        pair, why, pdet = UC.tied_pair([page.head_info(g) for g in ca["heads"]], [page.head_info(g) for g in cb["heads"]], y0, y1, sp,
+                                       offs.get("beside"))
     res["places"] = pdet
     if pair is None:
         return refuse(why)
@@ -337,7 +407,7 @@ def _read_run(ev: Evidence, page: _Page, e: Dict[str, Any], d: Optional[Dict[str
         bound = (e.get(side) or {}).get("head")
         if bound and str(bound) != head:
             return refuse(UC.BINDER_BOUND_ELSEWHERE, side=side, bound=str(bound), column_note=head)
-    if ("start", a) in joined or ("stop", b) in joined:
+    if ("start", a) in joined or ("stop", b) in joined or ("pair", a, b) in joined:
         return refuse(UC.NOTES_ALREADY_JOINED, start=a, stop=b)
     sa, alt_a = page.sign_state(a)
     sb, alt_b = page.sign_state(b)
