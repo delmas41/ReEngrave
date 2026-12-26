@@ -8348,3 +8348,44 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   all: the 28 checked against last night's Litolff file, gathered after 2.653.
 - NOT VERIFIED: page images are a binarised cache (one grey clip checked); the kinds on the tiles are the probe's reading;
   A6's gain was not run; clefs not checked separately; Novello not looked at.
+
+## PROBE DG, ROUND 2 (14:42, 2026-12-26; ROADMAP 2.677): all 25 lost Litolff signs are still lost on last night's read; on 11 of them THE RECORD ALREADY HOLDS HIS SIGN ON HIS NOTE, read from the ink, and it is not written; 18 of the 25 are already blue with the wrong spelling first, 7 are plain wrong
+- A fresh Opus agent, read-only, nine minutes; scripts in the scratch folder `probe-DG-r2/` (`night_extract.py`,
+  `step0_night.py`, `readers.py` and `readers.txt` = every reader's say per case, `shape_rows.py`, `ends.py`). STAGED. The
+  manager read `readers.txt` for Clarinet 101, Violin 101, Bassoons 49 and 52 and Viola 54: the rows say what the report
+  says. No count was re-run.
+- THE STALE-READ QUESTION, SETTLED: the 12-25 saved reads DO carry 2.653's rows (gathered after it landed); and the
+  12-26 night record of the full-size Litolff, streamed (20 s, 0.4 GB), holds the same written sign on all 25 cases.
+- CAUSE (the probe's): two landed readers already read the sign from its ink -- 2.653 (the page's own sign shapes) and
+  2.638 (a sign read by its own ink and tied to a note) -- and their answer does not reach the note: a box reader's sign
+  already written outranks it; a page that has learned no sharp shape may name its reading only as a guess; and 2.638 by
+  design writes the old spelling first, in blue. PROCESS LESSON (the probe's): read every reader's rows at the lost note
+  before looking for a new reader; round 1 grouped by what the tiles show and missed it.
+- WHO ALREADY HAS HIS SIGN (night record rows): 2.653 right and held on 8 -- Oboes 21, Viola 84, Clarinet 101, Viola 54
+  ("this page has no shape for one of the three signs": Litolff pp 1-3 print too few sharps) and Violin 101, Oboe 283,
+  both Clarinet 155 notes ("a sign is already written" / "tied to another note"). 2.638 right and written blue with the
+  unsigned spelling first on 4 -- Clarinet 101, Oboe 231, Clarinet 223, Violin 229. No reader has it: Clarinets 18,
+  Clarinet 149, 296, 302, 221, 283, Bassoon 170, 221, Violin 168, 170, Bassoons 49 and 52. (Viola 84, round 1's
+  possible truth slip: 2.653 finds natural ink just left of the head; the print was not looked at.)
+- WHAT JOINS TWO SIGNS: the one-ink merge (2.186) on Clarinet 101, Oboes 21, Bassoon 170, 221; one detector box five
+  spaces tall over two naturals on Oboe 231; not a join on Clarinet 155 (two boxes both tied to the lower note). The
+  sign's own-ink reading already comes apart into two naturals at the two notes' places on Clarinet 101 and Oboe 231:
+  the separator exists, its result is not written. The both-ways count over all signs and the layout cut were NOT RUN.
+- THE FILLED NATURAL: the detector says natural; the stroke reader (2.201) finds one upright, takes the rest for a bowl
+  and says flat; the stroke reader outranks the detector (2.266) and the note is written flat (Violin 101, Oboe 170, 300,
+  the Clarinet 155 natural). Bassoons 49, 52: the two uprights read level, written sharp. The filled-natural rule (2.599)
+  never sees them: it reads only ink no box covers. That pattern (detector natural, stroke reader one upright and a
+  bowl) occurs 5 times on Litolff -- 4 naturals and 1 right flat (Viola 88) -- and 0 on Brahms. 2.599's end test as a
+  gate inside it: reads 2, changes 0, invents 0 -- too small. As a stand-alone reader it miscalls 4 of 67 Litolff flats.
+- WHAT SURVIVES, with its numbers: (1) on a page that prints too few sharps to learn their shape, 2.653 still reads the
+  naturals and flats it knows -- on 106 of his notes it names his sign on 101 (96 already right, 5 lost), agrees with the
+  key on 3, names another sign on 2 that are already wrong today; never the wrong kind. Rule: such a reading is written
+  as the guess (blue) ahead of the key's spelling; never where another sign is already written, never plain. Dry run:
+  reads 4, changes 0, invents 0. ITS CONTROL CANNOT FAIL HERE (the pages print no sharps): next is the page's shapes
+  rebuilt with its own sharps left out on pages that do print sharps (`build_type_case` has `leave_out`). (2) 2.653
+  overruling a box sign already written: DEAD (turns Litolff Violin 292 and Brahms Oboe 68 wrong). (3) 2.638's blue ties
+  name his sign 13 of 13 (Litolff 12, Brahms 1); which spelling a blue note shows first is a matter for INFER and for
+  Sean, not for a probe; how many of the 13 are wrong today was not counted.
+- NOT VERIFIED: every count but the first is on the 12-25 reads; step 3's ink is an older binarised cache; no 2.653
+  reading was checked on the print; its 37 readings on notes outside his truth are unchecked; how the written file
+  carries a blue note's two spellings was read from the code, not traced; Novello not looked at.
