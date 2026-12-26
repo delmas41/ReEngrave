@@ -7339,3 +7339,39 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - THE LOSS LEDGER'S STANDING COUNT is from here the one taken with the 2.668 scorer: first losses 528 (Litolff 363, Brahms
   165), 25 ties and 8 slurs set aside as "other end not loaded".
 - Rules C and H of 2.663 stay OFF.
+
+## TRANSPOSITION CONVENTIONS FROM REFERENCES, ROUND 2: WHAT THE BOOKS SAY (ROADMAP 2.671, 20:47): trumpets, clarinets, bass clarinet and the named horn crooks are settled; an unmarked horn in C and any horn in bass clef are not
+- Round 2 read the books themselves, most of them Sean's own copies ("I have several orchestration book in the gradus vercel
+  library on my drive - Adler, rinsky, etc..", 2026-12-25; folder `~/Desktop/gradus-vercel/books-pdf/`, read only): Forsyth,
+  Orchestration (1914); Berlioz, Treatise; Adler, The Study of Orchestration, 3rd ed. (paraphrased); Grove's Dictionary in
+  part; and by public scans Prout, Gevaert, Corder, Widor, the Strauss revision of Berlioz. The document in full:
+  `transposition-conventions-round2-2026-12-25.md` beside this file -- what was read, one section per held question with each
+  author's statement and page, a corrected decision table, the corrections to round 1. A prior from references (rule 7);
+  nothing here is Sean's word and nothing was checked on our plates. The manager spot-checked one point in Adler's own pages
+  (his table has "C basso: an octave lower than notated") and read the decision table; the rest is the researcher's reading,
+  some of it of noisy scans (flagged in the document).
+- SETTLED BY THE BOOKS: (a) HORNS IN TREBLE CLEF with a named crook sound LOWER -- F a fifth, E a minor sixth, E-flat a major
+  sixth, D a minor seventh, G a fourth, A-flat a major third, A a minor third; with the word basso/tief/grave C sounds an
+  octave lower and B-flat a major ninth lower; with alto/hoch/aigu C sounds as written and B-flat a major second lower. (b)
+  TRUMPETS: in C as written; in D, E-flat, E, F HIGHER (a second, minor third, major third, FOURTH) -- every book agrees and
+  round 1's "low F" was wrong; in B-flat ("B" in German) a tone lower, in A a minor third lower; cornets in B-flat and A the
+  same. (c) CLARINETS, English horn, piccolo, double bassoon, double bass: direction and interval confirmed from at least one
+  book each. (d) BASS CLARINET: treble clef a major ninth lower, bass clef a major second lower; no book reads bass clef as a
+  ninth. (e) Horns and trumpets carried no key signature through the nineteenth century. (f) The words alto/basso, hoch/tief,
+  aigu/grave, German B and H, and "muta in".
+- THE BOOKS DISAGREE: (1) A HORN "IN C" WITH NO WORD -- Berlioz, Gevaert, Forsyth and Prout read it as C basso (an octave
+  lower); Adler's rule is that where "basso" is absent the alto transposition applies (as written). A horn "in B" with no
+  word: the books lean to alto (a tone lower), none states a rule. No book discusses Beethoven 4 or 7, Brahms 2 or the Haydn
+  Variations. (2) Which composers wrote the kettledrums as C and G with the real tuning in the name (Gevaert: Bach, Haydn and
+  Mozart always; Forsyth and Prout: not invariably).
+- NOT FOUND IN ANY BOOK: a date or a test on the page for OLD against NEW bass-clef horn notation (old: a horn in F in bass
+  clef sounds a fourth HIGHER, in E-flat a minor third higher; new: the same as treble); a timpani part named "C, G" under a
+  flat key signature; when horns and trumpets first carried key signatures.
+- WHAT THIS MEANS FOR OUR THREE PLATES (the manager's reading): Litolff "Corni in Es." in treble clef -- a major sixth lower,
+  settled; "Trombe in C." -- as written; "Timpani in C.G." -- the name is the tuning and equals the written notes under either
+  reading, so no transposition. Brahms "Klarinetten in B" and "(Es)" horns settled; horns "in C" with no word -- NOT settled
+  (four period books say an octave lower, Adler says as written): no transposition is written for them and the part is marked.
+  Novello "Clarinetti in A.", "Corni in F." in treble clef, "Trombe in F." (a fourth HIGHER) -- settled.
+- ROWS GIVEN TO LANE 2.671 as data "from the books": the settled rows above. HELD (abstain and mark): an unmarked horn in C
+  or B; any horn or trumpet staff in bass clef; a crook printed with a word the table lacks; a staff shared by two instruments
+  one of which transposes (Novello "Flauto II e Piccolo").
