@@ -27,6 +27,7 @@ class _Page:
         self.heads: Dict[str, List[Any]] = {}          # cell key -> kept head GLYPH_BOX rows
         self.rests: Dict[str, List[List[float]]] = {}   # staff key -> kept rest page boxes
         self.joins: Dict[str, Dict[str, Any]] = {}
+        self.places: Dict[str, Tuple[Optional[int], str]] = {}
 
     # -- heads ----------------------------------------------------------------------------------------------------------------------------
     def kept_heads(self, cell: Any) -> List[Any]:
@@ -105,8 +106,10 @@ class _Page:
             return H.same_stem(sa, sb, max(float(ja.get("head_h") or 0), float(jb.get("head_h") or 0))), ev_
         no_stroke = ("no_stroke_map", SIJ.REFUSE_NONE)
         if any(j.get("state") != "joined" and j.get("why") not in no_stroke for j in (ja, jb)):
+            # the ink reader REFUSED at a head (two stem strokes near it, or stem ink only near it): it cannot tell, so neither can we --
+            # never "two stems", never the box's answer instead (a box overlap is not read where the ink was looked at and could not tell)
             ev_["how"] = "ink"
-            return False, dict(ev_, why="ink_refuses_one_stem")
+            return None, dict(ev_, why="ink_refuses")
         # the ink found no stroke at one head or both: the record's box verdict answers, and the entry says so
         ev_["how"] = "box"
         if ba[0] and bb[0]:
@@ -140,10 +143,11 @@ class _Page:
 
     # -- places ---------------------------------------------------------------------------------------------------------------------------
     def place(self, row: Any) -> Tuple[Optional[int], str]:
-        from . import ownership as OW
-        if OW._guessed_steps(self.ev, row):
-            return None, "place_guessed"
-        return OW._head_step(self.ev, row)
+        key = row.subject.to_key()
+        if key not in self.places:
+            from . import ownership as OW
+            self.places[key] = (None, "place_guessed") if OW._guessed_steps(self.ev, row) else tuple(OW._head_step(self.ev, row))
+        return self.places[key]
 
     # -- what stands between --------------------------------------------------------------------------------------------------------------
     def staff_rests(self, staff: Any) -> List[List[float]]:
@@ -241,7 +245,7 @@ def _chord_mate(P: _Page, row: Any) -> Tuple[Optional[List[Any]], str, Dict[str,
     implicates=(Q.HELD_CHORD_TIE,),
     composed_from=(Q.PAGE_ARC_BINDING, Q.HEAD_STEM, Q.STROKE, Q.NOTEHEAD_STAFF_POSITION),
     scope=Kind.PAGE,
-    wants=(Q.PAGE_ARC, Q.PAGE_ARC_BINDING, Q.TIE_PAIR, Q.GLYPH_BOX, Q.GLYPH_OWNER, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.REST_IS_NOT_A_REST,
+    wants=(Q.PAGE_ARC_BINDING, Q.TIE_PAIR, Q.GLYPH_BOX, Q.GLYPH_OWNER, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.REST_IS_NOT_A_REST,
            Q.STROKE, Q.STROKE_OWNER, Q.STEM_DIRECTION, Q.HEAD_STEM,
            Q.NOTEHEAD_POSITION, Q.HALF_NOTE_HEAD_PLACE, Q.NOTEHEAD_STAFF_POSITION_INK, Q.NOTEHEAD_STAFF_POSITION,
            Q.ACCIDENTAL_OWNER, Q.SIGN_BEFORE_NOTE, Q.MARK_GROUP),
@@ -279,6 +283,20 @@ def adjudicate_held_chord_tie(ev: Evidence) -> Ruling:
         if v.outcome in (Outcome.DECIDED, Outcome.NARROWED):
             signed.add(v.subject.to_key())
     P = _Page(ev)
+    # READ FIRST, THEN DECIDE: every piece of evidence the chords need is read here, once, into the page's cache -- the kept heads of each
+    # cell from the first chord's to the second's, the staff's rests, and for every kept head its mark group, its place, its stem by the ink
+    # and by the box. The logic below reads only that cache.
+    for r in ties_written:
+        a_, b_ = R.Subject.from_key(str(r["start"])), R.Subject.from_key(str(r["stop"]))
+        if a_.at(Kind.STAFF) != b_.at(Kind.STAFF):
+            continue
+        P.staff_rests(a_.at(Kind.STAFF))
+        for c in range(int(a_.cell or 0), int(b_.cell or 0) + 1):
+            for h in P.kept_heads(R.Subject(Kind.CELL, a_.page, a_.system, a_.staff, c)):
+                P.group(h)
+                P.place(h)
+                P.ink_join(h)
+                P.box_stem(h)
     out: List[Dict[str, Any]] = []
     made = set()
     for r in ties_written:

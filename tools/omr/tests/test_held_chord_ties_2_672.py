@@ -162,10 +162,13 @@ def test_never_from_a_slur(monkeypatch):
     assert not any(t["witness"]["start"] == case["witness"] and t["status"] == H.GUESSED for t in v.detail["ties"])
 
 
-def test_never_on_two_stems_real(monkeypatch):
+def test_never_where_the_ink_cannot_tell_the_stem_real(monkeypatch):
+    """Litolff p7 (cut as `second_chord_two_stems` when an ink refusal still counted as two stems): the stem-ink reader REFUSES at a head of
+    the second chord; that is "cannot tell", so the rule refuses -- and does not take the box's "one stem" instead."""
     monkeypatch.setenv(H.ENV, "1")
     e = _entry_of(CASES["second_chord_two_stems"])
-    assert e["fails"] == ["second_chord_two_stems"]
+    assert e["fails"] == ["second_chord_stem_not_read"]
+    assert any(m.get("why") == "ink_refuses" for m in e["stem"]["second"].values())
 
 
 def test_never_on_two_stems_viola(monkeypatch):
