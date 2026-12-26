@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 167 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 9 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 27 gaps; 418 flag predicates; 33 record calls this map cannot resolve.
+Today: 167 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 9 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 26 gaps; 418 flag predicates; 33 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -2264,9 +2264,9 @@ Every line is derived from the code. What the code cannot show (a rule that read
 
 - `export.py:_arc_reading` meets the tie and slur from the old path (`arc_kind`, `tie_pair`) and from the new one (`page_arc_binding`)
 
-### DEAD REASON WORD: a consumer tests a reason word no decider can return under the default flags (1)
+### DEAD REASON WORD: a consumer tests a reason word no decider can return under the default flags (0)
 
-- reason `octave_by_default` is tested and returned only behind an off flag (part_transposition.py:octave_by_range) -- at `export.py:part_transposition_words`
+none
 
 ### DETAIL KEY READ, NEVER FILED: a stage reads a detail key no code files (1)
 
