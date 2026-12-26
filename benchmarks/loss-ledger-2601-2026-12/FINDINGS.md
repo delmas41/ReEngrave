@@ -8031,3 +8031,59 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   `overnight-20261226-night` pinned to c9c4f6aa4, raw and logs `~/Desktop/ReEngrave-measure-raw-1226/night` (`night.log`
   ends `ALLDONE ok`). Lock taken 04:27 MST; the 12-23 night took 13 h 17 min. It holds `heavy-job.lock.d` and the replay
   lock: no page read, proof read or lane read is started beside it.
+
+## PROBE DF, ROUND 4 (11:56, 2026-12-26; ROADMAP 2.673): Sean's box -- one notehead box across the join of two hollow heads a third apart -- is real but rare (22 of 316 boxes, 5 of the 15 notes a line or space off); no row-by-row measure of the ink in it tells it from a box on one head; sent back for round 5
+- Opus, read-only, seven minutes; scripts and sheets in the scratch folder `probe-DF-r4/` (`items4.py`, `count4.py`,
+  `count4.out`, `join2.py`, `join2_rows.json`, `measure.py`, `test_guess.py`, `extent.py`, `extent_nolines.py`; sheets
+  `sheet_r4_look_0.png`, `_1.png`, `zoom_join_a.png`, `zoom_one_a.png`). Sean (11:45): "I still feel like the boxes that are
+  around the top half of a lower hollow note and the bottom half of an upper hollow note in thirds is something we have to
+  figure out."; asked whether he means one box drawn across the join: "Yes, that box" (DECISIONS 11:55). STAGED; saved reads
+  `fresh-1225/` f013, f0259, f078, br014, which LACK lane 2.667's rule A (landed since); scored for the first time against
+  the corrected bar truth on main (81b9e007c).
+- CAUSE (the probe's): on the full-size Litolff the boxes on stacked hollow heads wander up and down by as much as a line or
+  space and a half either way, on notes written right as well as on notes written wrong; his box is the middle of that
+  spread, not a separate kind. The ink inside it is not told apart by a top-to-bottom measure, because the white slits lean
+  and a staff or ledger line crosses the box's middle or its edges depending on whether the third sits on lines or in spaces.
+- PROCESS LESSON (the probe's): the box centre the record files for a head has already been moved by the readers -- sorting
+  by that value put Flutes bar 45, whose box plainly lies across the join, among the boxes on one head; a box is placed by
+  its own middle against the staff lines beside it. And the control first: the manager's guess (below) failed on single
+  heads written right before it reached one join box.
+- THE SITUATION BOTH WAYS (the manager recounted this table from `join2_rows.json`; it agrees). Classes are by BOX: the box's
+  middle within half a line or space of the point between two of his heads a third apart = a join box; within 0.35 of one
+  head = on one head; else between. Litolff hollow heads in a chord holding a third:
+  | where | box | right | a line or space off | sign only | mate missing |
+  |---|---|---|---|---|---|
+  | beyond the staff | across the join | 6 | 4 | 0 | -- |
+  | beyond the staff | on one head | 19 | 4 | 0 | -- |
+  | beyond the staff | between | 42 | 4 | 2 | -- |
+  | beyond the staff | no box at his note | -- | -- | -- | 2 |
+  | on the staff | across the join | 10 | 1 | 1 | -- |
+  | on the staff | on one head | 129 | 0 | 4 | -- |
+  | on the staff | between | 83 | 1 | 4 | -- |
+  | on the staff | no box at his note | -- | -- | -- | 4 |
+  Off under a join box: Flutes 46 C6, Flutes 54 C6, Oboe 102 A-flat5, Viola 293 D3, Horn 234 (on the staff). Off with the box
+  on the OTHER head and the note written at a third place: Flutes 45, Flutes 50, Flute 288, Bassoon 298 E-flat4. Off with the
+  box half to three-quarters away: Flutes 52, Flutes 55, Flute 229, Bassoon 298 C4. Mate missing beyond the staff: Bassoon
+  102 A-flat4, Oboe 168 A5. 16 of the 22 join boxes are written right anyway -- the place there comes from the ledger lines,
+  not the box. Brahms: no hollow join box. Filled Litolff heads: 7 join boxes, none a line or space off.
+- THE MEASUREMENTS, control first (every value read from ink inside the box's rows): (1) white in the middle of the box --
+  join boxes 21 of 22, boxes on one head written right 310 of 315: no separation, the leaning slits' ends reach the middle
+  rows. (2) THE MANAGER'S GUESS, "the ink is narrowest in the middle of a join box and widest at its two ends": by each row's
+  outer width 71% of single hollow heads written right come out "narrowest in the middle" (a staff or ledger line at the box
+  edge is the widest row); with the line rows taken out, single right heads still 21%, boxes on one head 30%, join boxes
+  only 9 of 19. IT FAILS ITS CONTROL. No placing rule was reached: reads 0, changes 0, invents 0.
+- THE MANAGER'S LOOK at `zoom_join_a.png` (a look, six tiles, no clef in view): the box across the join is plain to see on
+  Flutes 46, 47, 54, Oboe 102, Bassoon 169, Horn 234 -- a second box sits on the upper head, and the join box holds two
+  leaning white slits with a line near its middle or at its edges. Flutes 47 and Bassoon 169 are written right under such a
+  box.
+- WHAT FOUR FAILED MEASUREMENTS SHARE (ours): each measured ink by rows or columns -- the stack's extent, the hole, the ink
+  past a line, the width per row -- and a line, a slur or a neighbour reads as head ink in every one. None asked the
+  question the landed head reader asks inside the staff: "does a head like this page's own half-note heads sit here?"
+- NEXT, round 5 (read-only; Sean 12-24: a lane whose rule fails goes back with the next measurement): the head reader's
+  question (ROADMAP 2.614, Probe AY round 7; this page's own head from 2.616) put at every line and space the stem passes
+  BEYOND the staff, with the rows where a line runs taken out of the comparison; the join box only says where to look. Control
+  first: single far hollow heads written right, then the 22 join boxes and the boxes half off.
+- NOT VERIFIED: the baseline lacks rule A (Bassoon 209 and Flute 229 may be among the six it already puts right); the
+  probe's "16 of 178 off" does not reconcile with the table's 12 beyond the staff (not traced); the class cut-offs (0.5,
+  0.35, 0.85, 10% and 30% of box width) were chosen here, not read from the page's own head sizes; Novello not looked at;
+  `sheet_r4_look_1.png` not opened; Flutes 45's box not settled.
