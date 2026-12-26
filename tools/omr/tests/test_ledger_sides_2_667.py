@@ -99,3 +99,23 @@ def test_sides_read_from_the_pages_own_line():
     blank = np.zeros_like(ink)
     assert LS.side_kinds(blank, tuple(float(v) for v in DATA[n + "_usebox"]), lines[0] - sp, sp, lines[0]) is None
 
+
+
+def test_far_unread_guess_is_written_at_its_ink(clean_env):
+    """Part 2: a far note whose ledger count refused is written blue at its INK's middle, the box's middle the other candidate.
+    Switch unset: the box's middle first, exactly as before (`test_far_head_unread_guessed_2_248_r3`)."""
+    from tools.omr.staged import export
+    from tools.omr.tests import test_far_head_unread_guessed_2_248_r3 as T
+    log, g, out = T._evaluate(-3, None, T.ON, ink=-4.2)
+    gs = export.far_unread_guess_of(T._rec(log), g.to_key())
+    assert [c["source"] for c in gs["candidates"]] == ["box_centre", "ink_centre"]
+    box_value = out[0].value
+    clean_env.setenv(LS.FAR_GUESS_INK_ENV, "1")
+    log, g, out = T._evaluate(-3, None, T.ON, ink=-4.2)
+    gs = export.far_unread_guess_of(T._rec(log), g.to_key())
+    assert [c["source"] for c in gs["candidates"]] == ["ink_centre", "box_centre"]
+    assert out[0].value != box_value and gs["chosen"]["value"] == out[0].value
+    assert out[0].reason == T.head_extent.FAR_GUESS_PITCH_REASON          # still the blue guess, never plain
+    # where no ink middle was read, the box's middle stays the only candidate
+    log, g, out = T._evaluate(-3, None, T.ON, ink=None)
+    assert [c["source"] for c in export.far_unread_guess_of(T._rec(log), g.to_key())["candidates"]] == ["box_centre"]
