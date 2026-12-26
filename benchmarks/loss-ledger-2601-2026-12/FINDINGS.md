@@ -8645,3 +8645,65 @@ fewer dots are written (his lengths improved); the balance row `not_a_notehead:b
 
 **NOT VERIFIED.** Nothing checked on the printed page; dynamics and words per page by kind are not available (the exporter does not stamp
 a direction with its page); the Brahms half is running again and is not in this.
+
+## PROBE DF, ROUND 10 (2026-12-26 16:26; ROADMAP 2.673) -- A HOLLOW HEAD READ FROM ITS WHITE INSIDE: ONE RULE SURVIVES (THE WHITE CUT IN TWO ALONG ITS SLANT = ON A LINE), REACH 2
+
+Read-only probe (Opus). Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-DF-r10/` (`hole10.py` the white reader, `alt.py` harness and variants, `meas.py`, `score.py`, `item2.py`,
+`item3.py`, `item4.py`, `instaff.py`, `brahms_shape.py`; `rerun_5,7,8,9.json`; results `alt_*.json`, `meas_*.json`, `noveto/`, `side/`;
+sheets `work_r10_named.png`, `dbg_on_line.png`, `dbg_instaff_split_on_space2.png`, `dbg_brahms.png`; tiles `tile_violin224.png`,
+`tile_flutes46_lower.png`, `tile_flutes52_lower.png`, `tile_bassoon298_upper.png`, `tile_bassoon298_lower.png`). The manager looked at
+`dbg_on_line.png` (three heads with the white in two slanted pieces either side of a line) and `tile_violin224.png` (the head on the
+second ledger line, its white cut in two); the counts are the probe's, NOT recounted.
+
+**CAUSE (the probe's).** On this plate a half note's white middle is a narrow slanted slit. A ledger or staff line through the head cuts
+the slit into two pieces, an upper piece to the right and a lower to the left, their middles 0.6-0.74 of a space apart; two heads a third
+apart show two whites about a full space apart, one above the other. That shape says "on a line" without the box. The reader never asks
+it on stacks: rule B (built OFF) looks only where the head's ink reads as one head, and on stacks the ink is "too tall"
+(`ink_not_one_head`). Taking the head's HEIGHT from the white fails, though: in a stack the upper head's white is often open at the
+right, so the box picks up the lower head's white.
+
+**PROCESS LESSON.** Look at the mark at full size before writing the rule (the first grouping missed every head on a line). Round 9's
+matching paired Bassoon 298's two pitches with our two heads by nearest pitch, not by order: "C4, three places off" is two notes each
+one place off. A rule's never is tried on the heads inside the staff too: there a head in a space showed THREE whites.
+
+**Reproduction (RAN).** Pages 5, 7, 8, 9 re-run the pipeline's way: 1,077 of 1,077 night-placed notes at the same place; the harness
+re-makes the reader's line call on 877 of 882 far notes.
+
+**The head read from its white (Litolff 7 pages; 241 far hollow notes, 232 right, 9 wrong; RAN).** White found at the box on 218. Its
+middle against his place, within a quarter space: single heads white 58 of 69, the reader's ink 55 of 68, BOX MIDDLE 33 of 74; stacked
+heads white 89 of 131, reader's ink 82 of 93 (only where it reads one head), box 95 of 147. Feeding the white's height into the line
+call changes 4-6 right stacked notes on pages 1-3 in every variant: DEAD.
+
+**THE RULE THAT SURVIVES.** "Where a half or whole note's white middle is cut in two along its slant by a stroke that shows a printed line
+end beside the head, the note stands ON that line; count the printed ledgers from the staff to that stroke." Nevers: never "in a space"
+from seeing one white (53 of his line notes show one); never when a third white lies along the same head; never pair a white open at
+the side; never give one white to two heads. Both ways: cut along the slant -> his note is on a line 89 of 89 (single 42, stack 47); of
+his 76 notes in a space it says "line" on 0. Wider control, hollow heads INSIDE the staff, all 7 pages, against the pipeline's own
+place: agrees 278, a split on a space 7 (not looked at). Values: the two pieces and the line's row -- ink; the line end -- ink (rule A's
+`side_kinds`); the ledgers counted -- ink; which head owns the white -- the box, to identify only. Its three numbers were set on pages
+1-3; pages 5,7,8,9 held out and agree. DRY RUN: reads 2 (Violin 224 -> his A3; Bassoon 298 upper head -> his E-flat 4), changes 0 of
+230 right, invents 0. **X = 2.** Would feed `ledger_grid._streak_on_line` / `ledger_sides.streak_row` (rule B) where the head's ink is
+not one head. BRAHMS (pp 0,1,4, a look, against the pipeline's places): beyond the staff split-on-a-line 20, split-on-a-space 1; INSIDE
+the staff no split at all on 49 line heads -- NOT SETTLED, the rule is not shown to hold on a second publisher.
+
+**Sean's box on half a head, sized (RAN, 241 far hollow notes).** A box on half its head: stacks 42 of 145 (39 right, 3 wrong), single
+16 of 75 (15 right, 1 wrong). His exact shape (the half toward the other head): 3 notes, all placed by the box, 1 wrong (Flutes 46),
+2 right (Flutes 53, Bassoon 208). The real join box: Bassoon 298. About 1 in 6 far hollow notes has a box on half its head, but the
+box itself put only Flutes 46 wrong: the half box marks the hard stacks, it is not what misplaces them.
+
+**A ledger hidden behind a stack mate: DEAD.** A gap >= 1.4 spaces with a mate's head over its middle flags 5 right and 1 wrong (Flutes
+18), and counting one more ledger moves Flutes 18 to A6, not his G6.
+
+**Does a stack contradict itself?** 14 pairs a third apart (from box middles): 3 written an odd number of places apart (Flutes 45, 54,
+52), each holding one wrong note; the 9 right pairs all 2 apart. It cannot say which head is wrong (both blue: 3 wrong flagged, 3 right
+turned blue). Too small as it stands.
+
+**Where the far notes stand.** Flute 101 and 111 are truth slips (Sean 12-26 "Yes, both"): 13 of the 24 remain; this rule reads 2;
+still wrong: Flutes 18, 45, 46, 52, 54, Flute 288, Horn 169, Violin 95, Viola 168, Oboe 111, Bassoon 298 lower head.
+
+**NOT RUN / NOT VERIFIED.** The head question on the corrected ladder; Brahms against his truth; Novello; the 7 in-staff splits on a
+space; the tiles show no clef; two of the probe's own short scripts overlapped its long re-run.
+
+**NEXT.** The night comparison counts "head a line or space off" at 33 first losses + 28 hanging on Litolff -- more than these far
+chord notes. Round 11 takes its population from the note-by-note stage table (ROADMAP 2.679) when that reports, so the round aims at
+the whole cause, not the 11 notes left here.
