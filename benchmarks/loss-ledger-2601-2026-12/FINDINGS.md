@@ -7457,3 +7457,51 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   4 beats in 9/8, Clarinet 10; a rest unread, Violin 16).
 - CLOSED: two rounds, the second brought one tie. The stage-by-stage trace of every tie and slur (Trace DE, started on
   Sean's "something is killing these down the line") carries the question on.
+
+## TRACE DE, ROUND 1 (ROADMAP 2.670, 21:19): every tie and slur of his followed through the stages -- few die after they are bound; most die in the binding itself or are never traced; and 68 of the 75 lost Litolff ties sit on a two-note tied chord
+- Started on Sean's words, 2026-12-25 night, on hearing that most lost ties were attached at both ends and then refused:
+  "Something about that tie and slur response makes me think something is killing these down the line." Opus, read-only,
+  20 minutes; STAGED; the four fresh-1225 reads (Litolff f013, f0259, f078 against the CARRIED full-size truth, not approved
+  by Sean; Brahms br014); scripts and tables in `trace-DE/` in the scratch folder (`final.txt`; `trace.py`, `funnel.py`,
+  `final.py`, `bothways.py`, `chords.py`, `chord_x.py`, `late2.py`, `norun2.py`, `kind.py`, `refile.py`). Set aside as
+  before (2.668): Litolff 15 ties, Brahms 10 ties and 8 slurs whose other end is on a page not loaded. The manager read
+  `final.txt` against the report (the funnel rows and the killer list agree); the counts were not re-run.
+- CAUSE (the trace's): of his 149 curves that come out wrong, 22 were held right at the end of ADJUDICATE and lost later,
+  and in 21 of those the curve IS in the file (14 stand over a note written wrong; 7 are a second copy or two voices); ONE is
+  dropped by EXPORT (Brahms Clarinet 71 slur, `slur_bound_end_not_in_file`, `_pair_arcs`). 31 more were bound to his two notes
+  and then die at tie-or-slur, still inside ADJUDICATE, all Litolff. The other 96: 41 never traced as a run of their own, 53
+  never bound to his two notes, 2 the trace could not place. So his suspicion is borne out IN PART: the killing is real, but
+  it sits inside ADJUDICATE's binding and kind decisions, not in the later stages.
+- PROCESS LESSON (the trace's): "killed down the line" must be checked against "never whole on his two notes"; and a chord's
+  curve must be matched to truth by line or space, not by box or bar -- matched that way the chord problem appears.
+- THE FUNNEL [from the record and the file]: Litolff ties 473 his -> 439 traced -> 417 with both ends on his two notes ->
+  392 given his kind -> 398 right in the file. Litolff slurs 114 -> 104 -> 80 -> 72 -> 75. Brahms ties 177 -> 167 -> 154 ->
+  154 -> 164. Brahms slurs 110 -> 102 -> 81 -> 81 -> 88. EVALUATE changed one run; INFER reads no arc quantity. 48 curves are
+  right in the file although ADJUDICATE did not hold them right (24 written by the old box path, 13 by another run, 3 by the
+  curve's own run later, 8 ties from the old record); the old box path also wrote 7 wrong.
+- THE KILLERS, by his curves lost (Litolff / Brahms), with how often the same decision fires on a run that is not his:
+  no run traced of its own in GATHER 41 (29 / 12); an end refused `two_columns_at_end` (`arc_claim.py` `_bind_end_by_rule`,
+  `bind_end`; margin half a space) 21 (14 / 7) against 8 not his -- 16 of the 21 are slurs; bound to another note
+  (`page_arc_bind.closest_binder`) 15 (6 / 9); kind refused `step_conflict` / `step_between` / `step_unread`
+  (`ownership.py`, "step_" + relation) 20 Litolff against 2 not his; a tie called a slur (`page_binding_different_pitch`) 8
+  Litolff; `end_far_beyond_head` (two spaces) 7 against 13 not his; `unread_ink_at_end` 4; `continues_in_another_curve` 3
+  against 17 not his. The step refusals and `two_columns_at_end` cost far more of his curves than they rightly refuse.
+- WHAT THE TOP KILLERS READ: the end-binding measures from the curve's ink end to each head's BOX edge or centre; tie-or-slur
+  reads the two heads' ALREADY-DECIDED places (ledger count, box height, ink place, guessed place), never the curve. In 10
+  of the Litolff kind losses both notes are WRITTEN right and level and the binder's own place readings disagreed (Flutes
+  bars 45, 46 on ledger lines; Horn 101: 6.0 against 5.2); in 15 a head's place was read wrong and the file writes that
+  note wrong too.
+- WHAT IS LEFT OF A KILLED CURVE (of 149): a blue curve 54; a red mark in its bar 49; neither 46 (23 written wrong with no
+  mark, 23 with nothing at all) -- an upper bound on the rule-4.2 cases: some carry a word at the spot the scorer does not
+  count; round 2 counts them.
+- THE LIKENESS: THE LITOLFF TIED CHORD. Litolff loses 20% of its chord ties (68 of 335) against 5% of its single ties (7 of
+  138); Brahms chords do not show it (5 of 70). Within the 68: 17 have no run of their own (most often the run on a held
+  chord taken by the other tied note), 23 have the kind decided from the chord members' read places, 13 have the note under
+  the tie written wrong, 9 an end refused, 3 bound to the other note of the chord, 3 other. What hangs on it: the head-place
+  readings of chord members (ledger counts on far heads; box height against ink place).
+- NOT DETERMINED: whether the 14 wrong notes under written ties come from EXPORT carrying a sign along a tie chain
+  (Bassoons 49-54 written B-sharp 2 / A-sharp 3); which of the 46 unmarked carry a word; whether "fires elsewhere" includes
+  his unmatched curves; whether the Litolff figures hold under truth Sean has approved.
+- ROUND 2 (asked, read-only, the same agent): where the wrong pitch under those 14 ties first appears, counted both ways on
+  every tied pair; what became of the OTHER tie of each of the 68 chords and a dry count of "a held two-note chord is tied
+  on both notes or on neither" (the study's count: 0 exceptions in 464); the word-at-the-spot count.
