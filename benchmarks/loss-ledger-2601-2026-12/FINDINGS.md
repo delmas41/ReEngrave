@@ -7042,3 +7042,40 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   same ink read hollow makes a stem of two black quarters a half, and the stem rewrites the plain black mate with no flag
   (Litolff p9 `9/0/3/5/4`, `5/0`).
 - NOT VERIFIED: whether the Horn `8/1` box is a real third head; the p9 second-box reading is from one crop; carried truth.
+
+## FRESH ANGLES ON ACCIDENTALS, TIES AND SLURS (ROADMAP 2.666, 19:25): twelve untried angles each, six that serve all three, and what every earlier try had in common
+- A read-only Fable study on Sean's word (DECISIONS 2026-12-25 18:28). NOTHING HERE IS PROVEN: every count is from the fresh
+  ledger (2.664) joined to the bar truth by the study's own scripts (`fresh-angles/irr*.py` in scratch), never checked on the
+  print, the Litolff truth carried; the manager has re-run none of them. The study in full:
+  `fresh-angles-accidentals-ties-slurs-2026-12-25.md` beside this file (Part 1 every distinct try; Part 2 irregularities; Part
+  3 the angles, each with idea, why different, where to start, its never and its counted reach; a ranking; twelve places where
+  rulings, or a ruling and the code, do not agree).
+- THE SHARED ASSUMPTION OF EVERY EARLIER TRY (the study's): ACCIDENTALS -- a sign is settled by its own ink, on its own staff,
+  alone, one sign at a time, answered once and early. TIES -- the tie is something the curve tells us about two heads we
+  already trust, decided last, after a trace, two bindings and two pitches all have to be right; finding the curve is nearly
+  solved (6 of 231 never seen). SLURS -- a slur is two tips each looking for the nearest head, with no definition of its own
+  beyond "the curve that is not a tie".
+- THREE IRREGULARITIES: (1) THE STAVES AGREE WITH EACH OTHER AND NOBODY ASKS THEM -- 26 of the 36 Litolff notes first lost by
+  their sign have his sign written right on another staff at that moment (Brahms 4 of 4), while among right notes another
+  staff disagrees 3 times in 1,412 (Litolff) and 0 in 679 (Brahms); across a Litolff barline a same-pitch pair is tied 449 to
+  59 when another staff ties there and 36 to 276 when none does; 11 of 15 Brahms slurs lost for their own cause have a twin
+  read right on another staff (Litolff 12 of 35). (2) A HELD TWO-NOTE CHORD IS TIED ON BOTH NOTES OR ON NEITHER -- 0
+  exceptions in 464 chords on his pages, and 36 of the 44 Litolff ties lost for their own cause stand on such chords. (3)
+  HALF THE ANSWERS ARE ALREADY ON THE TABLE -- on 17 of the 36 lost Litolff signs his sign is one of the candidates our file
+  carries on the blue note; of 39 lost slurs drawn as a blue kind-open curve, 23 already stand on exactly his two notes.
+- THE STUDY'S PICKS (a judgement): first X1 "the column of staves" (read the system as columns of moments; a staff's doubt is
+  settled by what the others show at that moment; only ever chooses among candidates on a mark already blue or kind-open);
+  second X2 "the same figure again" (a right twin within two bars on the same staff: signs 16 of 36, ties 17 of 29, slurs 21
+  of 35 on Litolff). Per mark: accidentals A1 ask the other staves (with A11 the clarinet in sounding pitch), A5 the legal
+  table, A3 the same figure a bar later; ties T3 both or neither, T1 start from the two notes, T4 ties come in choirs; slurs
+  S1 name it last, S4 the twin slur on another staff, S2 a slur is a chain of bridged gaps. Least sure: A9, T12, S12.
+- NEEDS SEAN'S WORD BEFORE ANY LANE (the study lists twelve; the main ones): "Leave it plain" / "Not always" (2.486) against
+  using the other staves, even only on notes already blue; "Where two notes are about equally close, we don't choose"
+  (11-15) against a second witness choosing in blue; his 12-25 limit on when a curve is known to be a tie, against the choir
+  as a further way; "same pitch is never a slur" (10-09) against dotted repeated notes under a curve; no pocket-size scores
+  against a second printing used only as a witness. CONVENTIONS ASSUMED, NOT CONFIRMED: both or neither (T3); a sign never
+  repeats the key (A5); the layout of a chord's sign column (A6).
+- THE STUDY'S OWN CAVEATS: Part 1 rests on two helper sweeps not re-checked line by line; the curve sweep left about 20 older
+  sources unopened, so an "untried" claim may be wrong there; slur starts and stops paired approximately (9 rows unmatched);
+  Clarinet bar 221 is the one clarinet note of 379 that disagrees with the other staves -- a likely truth slip, not looked at.
+- The end of a system was left to Probe DA (above); T2, T4 and X1 say where they would build on it.
