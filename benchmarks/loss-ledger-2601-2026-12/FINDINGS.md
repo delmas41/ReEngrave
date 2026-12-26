@@ -8195,7 +8195,7 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   (Litolff 1.03-1.11 of a staff space, Breitkopf 0.97-1.00; no constant serves both).
 - THE VARIANT, ledger rows taken out of picture and page before comparing: WORSE (6 right chord notes changed, 17 of 296
   Brahms filled heads given a hollow yes). The reader's own way, lines kept in its pictures, is better.
-- SEAN'S IDEA (12:25: "Is there a way to teach the boxes to either land right in between the ledger lines or to have the
+- SEAN'S IDEA (12:07: "Is there a way to teach the boxes to either land right in between the ledger lines or to have the
   center of the box on the ledger line and to have those alternate? I still think we should lean back into the ink of each
   head. But that might help it."), as a constraint on the reading: do boxes sit on a place today (within a quarter of a line
   or space, places from ledger lines found in ink)? Brahms right notes 196 seated / 17 between / 88 abstain (92% of those
