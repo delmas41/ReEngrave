@@ -531,6 +531,19 @@ def bar_reading(page_rows: Sequence[Any], letter_rows: Sequence[Any], cell_key: 
     if any(r.subject.to_key() not in covered for r in mine):
         return None
     mine_keys = {r.subject.to_key() for r in mine}
+    box_of = {r.subject.to_key(): (getattr(r, "detail", None) or {}).get("bbox_page_px") for r in letter_rows}
+
+    def its_own(keys: Sequence[str], bb: Any) -> List[str]:
+        """r2: the dynamic's OWN letter boxes -- those whose centre stands on its read ink -- never every box of its place (`sempre piu p`:
+        the boxes on `sempre piu` are the word's; handing them to the p stretched its mark over the word, so its note and its bar were lost)."""
+        if not bb or len(bb) != 4 or not any(box_of.get(k) for k in keys):
+            return list(keys)
+        out = []
+        for k in keys:
+            b = box_of.get(k)
+            if b and len(b) == 4 and bb[0] <= (b[0] + b[2]) / 2 <= bb[2] and bb[1] <= (b[1] + b[3]) / 2 <= bb[3]:
+                out.append(k)
+        return out
     words = []
     for r in page_rows:
         d = r.detail or {}
@@ -540,6 +553,6 @@ def bar_reading(page_rows: Sequence[Any], letter_rows: Sequence[Any], cell_key: 
             continue
         if d.get("kind") == "dynamic" and d.get("owner") == cell_key:
             words.append(dict(text=str(r.value), bbox=d.get("bbox_page_px"), boxes_say=d.get("boxes_say") or "", row=r.id,
-                              letters=list(d.get("letters") or ())))
+                              letters=its_own(list(d.get("letters") or ()), d.get("bbox_page_px"))))
     words.sort(key=lambda w: (w["bbox"] or [0])[0])
     return words

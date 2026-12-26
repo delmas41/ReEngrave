@@ -151,6 +151,21 @@ def test_bar_reading_speaks_only_where_every_letter_was_read():
     assert DPR.bar_reading([word], letters, BAR2) == []                    # letters of a word: no dynamic
 
 
+def test_a_read_dynamic_holds_only_the_letter_boxes_on_its_own_ink():
+    """r2, Litolff p7 Violin/Viola bar 218 and pocket Litolff p8 Viola bar 218 (`sempre piu p`, his p in bar 220, none in 218): the p's mark
+    holds the boxes whose centre stands on the p's read ink, NEVER every box of its place -- the boxes on `sempre piu` stretched the p's
+    mark over the word, its note was lost (`equally_plausible`) and 2.645 could not find the word's p, so a second p was written in 218."""
+    from tools.omr.staged.record import Subject
+    W1, W2, P = "glyph/7/0/5/12/1", "glyph/7/0/5/13/2", "glyph/7/0/5/14/3"
+    lr = [SimpleNamespace(subject=Subject.from_key(k), detail={"bbox_page_px": b})
+          for k, b in ((W1, [3047, 2168, 3102, 2197]), (W2, [3244, 2167, 3284, 2197]), (P, [3438, 2162, 3507, 2224]))]
+    rd = SimpleNamespace(id="d", value="p", reason=None,
+                         detail={"kind": "dynamic", "letters": [W1, W2, P], "owner": "cell/7/0/5/14", "bbox_page_px": [3436.0, 2160, 3508, 2226]})
+    words = [SimpleNamespace(id="w", value="", reason=None, detail={"kind": "word", "letters": [], "bbox_page_px": [3000.0, 2150, 3400, 2230]})]
+    got = DPR.bar_reading([rd] + words, lr, "cell/7/0/5/14")
+    assert [w["text"] for w in got] == ["p"] and got[0]["letters"] == [P]
+
+
 def test_ruling_from_the_page_read_is_blue_where_the_boxes_spelled_otherwise():
     """r2: the second witness is the bar's own per-bar box ruling. A spelling the ink read and the boxes' ruling did not write is GUESSED
     (2.644's `ink_guess` shape, blue, both candidates); one the boxes' ruling also writes, without an ink guess of its own, is READ.
