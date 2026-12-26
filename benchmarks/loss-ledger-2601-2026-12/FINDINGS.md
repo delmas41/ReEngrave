@@ -6863,3 +6863,219 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: an A-only read (the landing's proof read takes it); why rule A's trace is on the flagged Viola eighth of p1
   (the result is right by the crop); the Brahms "words -3" in the replay (thought to be the word reader not repeating); the
   Litolff truth is carried, not approved.
+
+## THE TRUTH PAGES READ AFRESH ON TODAY'S MAIN (ROADMAP 2.664, 18:36): 552 first losses, not 615 -- the saved gathers were hiding 63 marks that landed readers already read
+- CAUSE (of the difference): the gathers of 12-21/22 held no rows of GATHER readers landed after them; re-reading them through
+  today's later stages could not add what GATHER had never filed. PROCESS LESSON: a loss count is taken on a gather made after
+  the last landed GATHER reader (ROADMAP 2.601's rule since this morning); the fresh gathers are now the ones every lane and
+  probe reads from.
+- WHAT WAS RUN (a Sonnet conductor, about five hours, tree 9cf6723b0, no tracked file changed): five gathers one at a time
+  (full-size Litolff pp 0,1,3 / 0,2,5,9 / 0,7,8; Brahms pp 0,1,4 with the cell map its 12-22 record names; Novello pp 4,5,8),
+  each then read through all five stages with every switch unset, LilyPond returned 0 on all five, then the ledger by cause
+  with this morning's commands. Files: scratch `fresh-1225/` -- `<name>.gathered.json`, `<name>.main.*`, `ledger/`,
+  `side_by_side.txt`, `counts.txt`, `status.txt`.
+- TOTALS, first losses + hanging, this morning -> fresh: Litolff 433 + 218 -> 377 + 203; Brahms 182 + 75 -> 175 + 66. Both
+  publishers: 615 + 293 -> 552 + 269.
+- WHAT MOVED (Litolff | Brahms, first + hanging): slash 26 -> 9 | 1; sf with the s not read 18 -> 8 | 3 -> 1; dynamic letters
+  miscounted 18 -> 12 | 5 -> 3; head placed a line or space off 61+40 -> 51+31 | 5+17 -> 4+15; extra note 23+11 -> 18+11;
+  head not written, other refusal or never boxed 20+31 -> 19+30 | 4+9 -> 2+3; accidental not carried through a tie 5+13 -> 4+8.
+  UNCHANGED: ties 52 | 18; slurs 47 -> 46 | 26 -> 28; note length 26+35 -> 25+36 | 9+24; rests; words; staccato; signs read as
+  another sign or never read; hairpins 2 | 18 -> 17.
+- SPOT CHECKS (the conductor's): Litolff Trumpet bar 252 and Oboe bar 289 are now written plain G5 halves (blue A5 and Ab5 in
+  the stale read); blue dynamics on Litolff pp 1,3: 7 where the stale file had none (lane 2.644's reader).
+- CHECKED BY THE MANAGER: the five gathers and five written files exist with the sizes reported; `ledger/table.txt` closes on
+  "fs 377 203 / bra 175 66"; the two ledger files hold 574 and 241 rows, 377 and 175 of them first losses; dynamic rows 35 and
+  28 (the dynamics study's count), tie rows 92 and 24, slur rows 66 and 34.
+- NOT VERIFIED: no lost bar looked at on the page; his judged answers were not replayed on the fresh reads; the Litolff truth
+  is carried, not approved; the fresh written files are traced exports, so small count differences against the untraced
+  files can come from that.
+
+## THE LEDGER-LINE STUDY, ROUND 2 (ROADMAP 2.662, 18:43): last round's rule fails on the real path; a gentler one reads 14 and changes no right note; counting the lines first is not yet good enough to throw a box out
+- CAUSE (the study's): whether a note off the staff stands ON a ledger line or rests on one is decided today by the few pixels
+  of the line's free end beside the note -- 2 to 5 pixels on the Litolff plate, and none at all beside a close note, an
+  accidental or a tie. Every rule tried this round sits on that same nub; one pixel of cut-off separates a rule that changes 4
+  right notes from one that changes 146. PROCESS LESSON: round 1's design (d) rested on a count made beside the path; run on
+  the real path on every case it failed. A dry run is made on the reader's own path, every lost and every right case.
+- The study in full: `ledger-line-study-round2-2026-12-25.md` beside this file (a read-only Fable agent, about five hours;
+  nothing committed, its worktree clean; scripts in scratch `ledger-study/round2/`).
+- DRY RUNS (the study's counts; base = today's main, where 9 of round 1's 66 lost notes are already read):
+
+  | rule | pages | lost in base | reads | right in base | changes right | invents |
+  |---|---|---|---|---|---|---|
+  | (d) a line runs through a note only when it shows past the note on BOTH sides | full-size Litolff pp 1,2,3,5,7,8,9 | 57 | 12 | 3,644 | 3 | 0 |
+  | (d) | Brahms pp 1,4 | 6 | 1 | 1,334 | 0 | 0 |
+  | (d) | pocket Litolff p4 (his own bars) | 21 | 1 | 656 | 5 | 0 |
+  | (d2) take a line away only when NEITHER side of the note shows it | all ten pages | 84 | 14 | 5,634 | 0 | 0 |
+
+  (d2) was made from pp 1,3,7,8 and frozen before pp 2,5,9, Brahms and the pocket page were read -- it was defined after two of
+  the four plates had been seen. It does not remove the cause. 56 of the 84 right notes the rule can touch pass it by under
+  5 pixels (the study's own measure). Novello: 3 notes move under (d), 2 under (d2); all look right to the agent; nobody has
+  judged a Novello note.
+- THE SAME NOTE READ TWICE: both twins at his place in 6 of 25 pairs on main, 13 of 25 with either design; of the 12 still
+  apart, 8 are chords of touching notes. The tie-tip boxes (Trumpet 251/252, Oboe 288/289) are already right on main.
+- SEAN'S CHECK ("we should know if that hollow head is actually on a ledger line or not, and if it falls off of one, then the
+  boxes is clearly wrong"), on a grid frozen before the unseen pages: the case he describes exists -- at Flutes bar 45 and Flute
+  bar 288 a box lies between two hollow heads on neighbouring ledger lines, and with the box set aside the ink reads both notes
+  at his places. AS A SWITCH it fails today: on the tuned Litolff pages 88 of 336 boxes fall off, 16 of them wrong boxes (9
+  lost, 7 extra) and 53 right notes it would throw out; on pocket p4 7 fall off, all right notes; on pages with no truth 7 of
+  112. WHY: the count of ledger lines stops short of the box's line in 105 of 270 columns, and boxes on right notes sit up to
+  half a space off their heads. The grid where it disagreed with today's reading was right five times and wrong five (the
+  staff's top line set too high on the small print; lines that barely show past a note missed; once the curve of a whole note
+  taken for a ledger line); it is silent on a third to a half of the notes.
+- HIS DESCRIPTION OF A HALF NOTE (a streak of black with white on either side only where a line runs through a hollow head):
+  of 162 hollow heads showing that streak, 161 sit on a line; the other is Bassoon bar 89. Counted once, outside the pipeline,
+  untuned, without chords or Novello. OURS: this reads line-or-space from INSIDE a hollow head, not from the line's free end
+  -- the one measurement of the round that does not sit on the nub.
+- STOPPED, nothing buildable: chords placed together (job 3b); a rule from one free end alone.
+- WAITING FOR SEAN (truth questions, sheets exist): Violin bar 95; Bassoon bars 89-90 (on his own pocket page the ledger line
+  runs through the middle of the hollow head, his bar says D4); Oboe bar 249.
+- NOT VERIFIED (the study's list): the full-size Litolff truth is carried; the Brahms and pocket bases are not quite main (the
+  first-ledger reader is silent on those saved gathers); the dry arms re-read only the far heads the rule could meet plus ten
+  controls per plate; the five pocket notes (d) changes, the fallen-off boxes with nothing written, Viola bar 288 and Brahms
+  Horn bar 78 were not looked at on the page. The manager has not re-run any of these counts.
+
+## PROBE DA: A CURVE THAT LEAVES THE END OF A SYSTEM (ROADMAP 2.659, 18:55): his first convention is already built and ON; the ties are lost because the test read never loaded the next page
+- CAUSE (the probe's, the code lines checked by the manager): these ties are not lost for want of a convention. The rule of his
+  convention 1 is already ON in EXPORT -- `OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE` (ROADMAP 2.595 r4, landed 2026-12-20;
+  `export.py:_edge_to_next_first_note`): a curve that leaves a system ends at the first note of the same staff on the next
+  system, with or without a printed entrance; same line or space = a tie, otherwise the curve is drawn with its kind unread. It
+  acts only when the next system is in the same read. 22 of the 23 ledger ties leave the last system of a page and the sample
+  read holds no next page: refused at `partner_page_not_in_record` / `no_next_system`. The ledger names the binder's
+  `system_edge` (ADJUDICATE), which is an abstention by design, not the refusal that loses them. PROCESS LESSON: before a
+  ledger reason is taken as the first cause, read the downstream refusal counters in the read's `report.json`
+  (`edge_to_first_note_*`); and neighbouring pages split across sample files hide a working rule.
+- CHECKED BY THE MANAGER: the switch and both refusal words exist at the lines named; the fresh reads' own counters are
+  f013 partner_page_not_in_record 7 + no_next_system 4, f0259 2, f078 2, br014 no_next_system 8, nov 1 + 1; edge ties written
+  f013 1, br014 2. The probe's other counts were not re-run.
+- "LOST ON ANY READ" AGAINST "LOST ONLY ON A SINGLE-PAGE READ" (the probe, from the one saved whole-movement written file of the
+  full-size Litolff, 12-21, older code on the 12-20 gather): of Litolff's 15 -- 4 are right in the whole read (Cello & Bass bar
+  48; Violin I, Violin II, Viola bar 112); 6 are lost on any read (Flutes D6 and F6, Oboes F5, Clarinets E4 at bar 48; Cello Eb3
+  bar 112; Violin bar 157, which is inside one page); 5 cannot be told (their note was at the wrong pitch in the whole read).
+  Brahms's 8 cannot be checked: no saved whole-movement written file is newer than 12-01.
+- HIS TRUTH, curves leaving the last bar of a system: Brahms 16 ties and 5 slurs; Litolff (carried truth) 19 ties and 1 slur.
+  Right in today's files: Brahms 5 ties, Litolff 2 ties.
+- CONVENTION 2 (a lone curve leaving with no curve entering is a tie), the reader's own page-arc runs: lone curve leaving, none
+  entering -- 5 places, all ties in his truth, 0 slurs. Lone curve leaving, a curve entering -- 3 ties and 1 slur. A slur
+  leaving with NO curve entering (his counterexample): none on 20 places (15 on his pages, 5 more by the probe's look; Novello
+  looked at coarsely). BUT the reader misses printed entrances (the probe's look): Brahms p1 system 2 Flute, Oboe, Bassoon;
+  Litolff p2 Clarinets, Bassoons -- so "no curve entering" cannot rest on the reader alone today.
+- CONVENTION 1: ties whose entrance is NOT printed exist (the probe's look: Litolff p2 Oboes and Horns, p5 Violin; Brahms p0->p1
+  Violin II, where his own note says "the first 16th is tied in from bar 7"). Two curves stacked on one side (Brahms p4 Flute,
+  Oboe, Clarinet, Bassoon): the nearer is the tie in his truth every time. BOUNDARY: two curves leaving on OPPOSITE sides of a
+  two-note chord are BOTH ties, one per note (Litolff p1 bar 48 Flutes, Oboes, Clarinets, Bassoons, Horns; Brahms p1 bar 22
+  Horn -- his own bars mark both notes tied). "Two arcs = a tie and a slur" holds only for curves stacked on the same side.
+- NEVERS the probe found: never a curve filed on the neighbouring staff (one of the Flutes' "leaving" runs at bar 48 is the
+  Oboes' upper tie, and the ledger names that run for Flutes D6); never across to a system that was not read; never
+  convention 2 where the next system starts with a rest (Brahms p0 Horn in C) or on a chord where only one curve was traced.
+- DRY RUN (reasoned on the records, not a patched export): both systems in the read -- convention 1 reads 0 new (already
+  written), convention 2 at most 1 (Litolff p5 Violin D5, not verified); changes 0 right; invents 0. Next page not loaded --
+  convention 2 cannot apply; convention 1's stacked case could mark the leaving note tied on Brahms p4 (up to 8, 6 first
+  losses). NOT A LANE AS WORDED. The bigger thing is the test sample (ROADMAP 2.668 sets these arcs aside in the scorers).
+- TO THE LOSS LEDGER, BY CAUSE: a curve filed on the neighbouring staff (Flutes/Oboes bar 48); the page reader misses a short
+  printed entrance piece at the start of a system; a chord with two ties traced as one curve; the first note of the next
+  system taken from a box's centre (`_head_x_centre`) in EXPORT -- his ruling belongs in ADJUDICATE (CLAUDE.md 6.6).
+- NOT VERIFIED (the probe's list): why the whole read still loses 5 Litolff page-turn ties; the Brahms whole-read outcome;
+  Litolff p5 Violin's EXPORT refusal; the Brahms p4 Viola stack; Novello in detail. Sheet for Sean (boundary cases, no
+  counterexample): `out/print/questions-1225/curve_leaving_system_1.png`. Scratch `probe-DA/`.
+
+## THE SCORERS SET ASIDE A TIE OR SLUR WHOSE OTHER END WAS NOT LOADED (ROADMAP 2.668, 19:07): built on branch `lane-2.668` (ae552181f), not landed; first losses 552 -> 528
+- CAUSE (the lane's): the daytime reads load chosen pages; a tie of his that leaves the last system of a loaded page for a page
+  the read never loaded can never be joined, and the scorers counted it as a lost tie. PROCESS LESSON: the lost ties were a
+  property of the test, not of the reader; a scorer says which systems the read holds -- from the bars the written file itself
+  holds -- before it counts anything against the reader.
+- WHAT WAS BUILT (a Sonnet agent; scorers only, no pipeline code, no switch): `bar_truth.py` -- new `_last_cells`, `arc_edge`,
+  `_leaving_ties`, `_aside_counts`, `other_end_line`; `score_file` files no tie item for a truth-tied note that leaves a system
+  whose following system the file does not hold, and keeps it in `other_end_not_loaded`; `score_slurs` marks an unpaired start
+  or stop as leaving or entering; the line "other end not loaded" prints even at 0 in `compare`, `score` and the lane report's
+  BAR TRUTH CHECK. `loss_ledger.py` carries the count and files no row. One paragraph in `docs/measuring.md`. The ledger rows
+  come from `bar_truth.score_file`, so one fix covers the bar comparison, the lane report and the loss ledger.
+- HARDENED on the manager's read of the branch: the system's last bar is the further of his last answered bar and the file's
+  own last bar there, so a truth cut short inside a system never sets a tie aside whose other end is loaded.
+- TESTS (`test_bar_truth_2_668.py`, 11 tests on real staves cut from the fresh reads and his bars): Litolff p1 Flutes bar 48 set
+  aside and bars 44-46 counted; the same ties counted once p2's bars are in the file; p3 Violin bar 112 set aside; p5 Violin
+  bar 157 (both systems on one page) stays counted, and is set aside only when system 1 is cut from the file; Brahms p4 Flute
+  bar 78 slur start and Violin bar 59 stops set aside; a slur to the next system of the same page stays an item. The lane says
+  each failed on the unpatched scorer. One older test (`test_bar_truth_2_475`, a one-bar page) was given a second bar. The
+  lane's lines: bar-truth, loss-ledger and lane-report tests 339 passed; `staged.check` TOTAL 253; docindex clean; whole fast
+  tier NOT run. RUN BY THE MANAGER on the branch: the 2_668 file 11 passed.
+- THE LEDGER ON THE FRESH READS, old -> new (the lane's run with patched copies, scratch `l2668/ledger/`; the table's closing
+  lines read by the manager: "fs 363 202 / bra 165 66"):
+
+  | | full-size Litolff | Brahms |
+  |---|---|---|
+  | tie first losses | 46 -> 32 | 17 -> 7 |
+  | cause "tie not joined" | 52 -> 38 | 18 -> 8 |
+  | slur first losses | 52 -> 52 | 29 -> 29 |
+  | all first losses | 377 -> 363 | 175 -> 165 |
+  | set aside: other end not loaded | 15 ties | 10 ties, 8 slurs |
+
+  One hanging row moved (a tie hanging on an unwritten head, itself leaving the page); every other cause is identical. The
+  export's own refusal counters (`edge_to_first_note_*`) count curves the reader traced and so do not equal these.
+- NOT VERIFIED: no page looked at; "the following system is in the read" means the file holds bars there, so a system the
+  reader failed whole would also be set aside (and counted in the line); the Litolff truth is carried.
+- LANDS with the next ready lane, on one shared fast-tier run.
+
+## THE NOTE-LENGTH FIXES, ROUND 2 OF THE SPECK-OF-WHITE RULE (ROADMAP 2.663, 19:12): a head the rule guessed stays blue when its stem gives it a length; clean, goes to landing
+- CAUSE (the lane's): the blue was lost in EXPORT, at one line of `export.head_ink_guess_of`. `consequences.share_stem_value`
+  writes the stem's value over rule B's guess; the reader that draws blue then saw the guess's chosen length no longer equal
+  to the written one and dropped the guess. The guess was in the record all along. PROCESS LESSON: a rule that only changes
+  colour is followed past the stage that files it, through every later rewrite of the same value.
+- THE RULE, a musician's words: a note whose own head reading was a guess stays marked as a guess when its stem then gives it
+  a length -- the stem supplies the value, it does not remove the doubt the head's own ink raised. NEVER a head no guess was
+  filed on; NEVER a value changed; NEVER another rule's guess. Behind the same switch (`OMR_HAIR_OF_WHITE_IS_NOT_A_HALF`);
+  new `export._stem_gave_a_guessed_head_its_length`; four tests on the real p5/p9 rows. Branch `lane-2.663-b` at 5f0991279
+  (two files beyond the lane: `export.py`, `test_note_length_2_663.py` -- checked by the manager).
+- THE DRY RUN'S WHOLE REACH: three heads on five records. (1) Litolff p5 Violin `glyph/5/1/8/11/2`, the tremolo slash boxed as
+  a head: blue dotted half on main, PLAIN half in round 1, now a BLUE half. (2) p7 Horn `glyph/7/1/4/8/1`: colour unchanged
+  (already blue for pitch), the guess note adds the length. (3) p9 `glyph/9/0/3/5/3`: two plainly black heads on one stem
+  before a quarter rest (the manager looked at the zoom crop: black, a quarter); it is written a half because a second box on
+  the same ink (`5/4`) reads hollow and the stem shares that; the wrong half is now flagged blue for length, where main and
+  round 1 wrote it plain. p5 Violin `11/3` (a clean open half, right in his bar) stays plain.
+- PAGE READS against round 1's A+B arm (the lane's; sizes read by the manager): f013 698,267 the same; f0259 864,323 ->
+  865,222 (the slash and p9 `5/3`); f078 561,697 -> 562,048 (the Horn guess note); Brahms 822,628 and Novello 346,840 equal to
+  main. Unset arm on f0259 byte-identical to main (867,716). No value moved, no bar re-voiced.
+- JUDGED REPLAY, A and B on (`l2663/r2/lane-report/report.txt`, lines read by the manager): "LANDING CHECK: judged right->wrong
+  0, unwritten->wrong 0"; "BAR TRUTH CHECK: right->wrong 0, unwritten->wrong 0 (scored: litolff p2,4,6,8,9,10; brahms p4; NOT
+  SEEN: litolff p3; brahms p1)". The one "value right->gone 1" is rule A's pocket Clarinet bar 167, as filed before. The
+  lane's lines: symbol tests 1017 passed unset and with A and B on; `staged.check` 253; whole fast tier NOT run.
+- TO THE LOSS LEDGER BY CAUSE: a tremolo slash boxed as a notehead is still written as a note (now blue); a second box on the
+  same ink read hollow makes a stem of two black quarters a half, and the stem rewrites the plain black mate with no flag
+  (Litolff p9 `9/0/3/5/4`, `5/0`).
+- NOT VERIFIED: whether the Horn `8/1` box is a real third head; the p9 second-box reading is from one crop; carried truth.
+
+## FRESH ANGLES ON ACCIDENTALS, TIES AND SLURS (ROADMAP 2.666, 19:25): twelve untried angles each, six that serve all three, and what every earlier try had in common
+- A read-only Fable study on Sean's word (DECISIONS 2026-12-25 18:28). NOTHING HERE IS PROVEN: every count is from the fresh
+  ledger (2.664) joined to the bar truth by the study's own scripts (`fresh-angles/irr*.py` in scratch), never checked on the
+  print, the Litolff truth carried; the manager has re-run none of them. The study in full:
+  `fresh-angles-accidentals-ties-slurs-2026-12-25.md` beside this file (Part 1 every distinct try; Part 2 irregularities; Part
+  3 the angles, each with idea, why different, where to start, its never and its counted reach; a ranking; twelve places where
+  rulings, or a ruling and the code, do not agree).
+- THE SHARED ASSUMPTION OF EVERY EARLIER TRY (the study's): ACCIDENTALS -- a sign is settled by its own ink, on its own staff,
+  alone, one sign at a time, answered once and early. TIES -- the tie is something the curve tells us about two heads we
+  already trust, decided last, after a trace, two bindings and two pitches all have to be right; finding the curve is nearly
+  solved (6 of 231 never seen). SLURS -- a slur is two tips each looking for the nearest head, with no definition of its own
+  beyond "the curve that is not a tie".
+- THREE IRREGULARITIES: (1) THE STAVES AGREE WITH EACH OTHER AND NOBODY ASKS THEM -- 26 of the 36 Litolff notes first lost by
+  their sign have his sign written right on another staff at that moment (Brahms 4 of 4), while among right notes another
+  staff disagrees 3 times in 1,412 (Litolff) and 0 in 679 (Brahms); across a Litolff barline a same-pitch pair is tied 449 to
+  59 when another staff ties there and 36 to 276 when none does; 11 of 15 Brahms slurs lost for their own cause have a twin
+  read right on another staff (Litolff 12 of 35). (2) A HELD TWO-NOTE CHORD IS TIED ON BOTH NOTES OR ON NEITHER -- 0
+  exceptions in 464 chords on his pages, and 36 of the 44 Litolff ties lost for their own cause stand on such chords. (3)
+  HALF THE ANSWERS ARE ALREADY ON THE TABLE -- on 17 of the 36 lost Litolff signs his sign is one of the candidates our file
+  carries on the blue note; of 39 lost slurs drawn as a blue kind-open curve, 23 already stand on exactly his two notes.
+- THE STUDY'S PICKS (a judgement): first X1 "the column of staves" (read the system as columns of moments; a staff's doubt is
+  settled by what the others show at that moment; only ever chooses among candidates on a mark already blue or kind-open);
+  second X2 "the same figure again" (a right twin within two bars on the same staff: signs 16 of 36, ties 17 of 29, slurs 21
+  of 35 on Litolff). Per mark: accidentals A1 ask the other staves (with A11 the clarinet in sounding pitch), A5 the legal
+  table, A3 the same figure a bar later; ties T3 both or neither, T1 start from the two notes, T4 ties come in choirs; slurs
+  S1 name it last, S4 the twin slur on another staff, S2 a slur is a chain of bridged gaps. Least sure: A9, T12, S12.
+- NEEDS SEAN'S WORD BEFORE ANY LANE (the study lists twelve; the main ones): "Leave it plain" / "Not always" (2.486) against
+  using the other staves, even only on notes already blue; "Where two notes are about equally close, we don't choose"
+  (11-15) against a second witness choosing in blue; his 12-25 limit on when a curve is known to be a tie, against the choir
+  as a further way; "same pitch is never a slur" (10-09) against dotted repeated notes under a curve; no pocket-size scores
+  against a second printing used only as a witness. CONVENTIONS ASSUMED, NOT CONFIRMED: both or neither (T3); a sign never
+  repeats the key (A5); the layout of a chord's sign column (A6).
+- THE STUDY'S OWN CAVEATS: Part 1 rests on two helper sweeps not re-checked line by line; the curve sweep left about 20 older
+  sources unopened, so an "untried" claim may be wrong there; slur starts and stops paired approximately (9 rows unmatched);
+  Clarinet bar 221 is the one clarinet note of 379 that disagrees with the other staves -- a likely truth slip, not looked at.
+- The end of a system was left to Probe DA (above); T2, T4 and X1 say where they would build on it.
