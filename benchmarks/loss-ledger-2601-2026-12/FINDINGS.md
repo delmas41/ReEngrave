@@ -7079,3 +7079,18 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   sources unopened, so an "untried" claim may be wrong there; slur starts and stops paired approximately (9 rows unmatched);
   Clarinet bar 221 is the one clarinet note of 379 that disagrees with the other staves -- a likely truth slip, not looked at.
 - The end of a system was left to Probe DA (above); T2, T4 and X1 say where they would build on it.
+
+## LANDING RUN 8 (landing 31, 19:39): the beam rule (2.663 rule A) is ON on main a605756e3
+- Verified by the manager on main: the lane merge 100c5bf15, the flip a511a5321 and the flags-doc fix eabad0740 are ancestors of
+  main; `beam_ink.end_note_keeps_its_beam_enabled` is ON unless set to 0/false/no/off; the tier's own line "15606 passed, 15
+  skipped, 6 xfailed, 24 warnings in 1084.91s (0:18:04)" (second run; the first had 1 failure, a flags-doc row that did not
+  state its default); proof read with every switch unset -- Brahms pp 1,4 byte-identical to main before (`cmp`: MusicXML
+  822,628 and LilyPond the same), f013 701,411 -> 698,470, f0259 867,716 -> 866,309; `staged.check` TOTAL 253,
+  `stale_default_text` open 0; docindex 0 / 0 / 0.
+- The conductor's lines, not re-run: f013 exactly five heads changed (`glyph/1/0/1/1/2`, `1/0/1/1/6`, `3/1/7/11/1`,
+  `3/1/8/11/2` quarter -> eighth; `1/0/9/1/4` blue eighth -> plain eighth); f0259 `glyph/9/0/9/10/2` quarter -> eighth and
+  `5/0/8/12/3` blue -> plain; rule B's heads unchanged; `flow_map --check` current; rule page unchanged; reach check clean.
+- The proof read waited from 17:52 to 18:59 for a page-read slot: two lanes took the slots first and one left a lock behind
+  after stopping its job. PROCESS LESSON: a landing's proof read goes ahead of lane reads, and a lane that stops its own job
+  checks the NAME of the lock it removes (now in the lane rules; a third slot was added the same evening).
+- Rules C and H stay OFF; rule B (round 2) goes in on landing run 9 with the test fix 2.668.
