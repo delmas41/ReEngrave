@@ -1285,12 +1285,13 @@ def _his_alter(r: dict) -> int:
     return BT._ALT.get(re.sub(r"[A-G]|-?\d", "", r["his"]["pitch"]), 0)
 
 
-def key_fit(notes: Sequence[dict], k: int) -> Tuple[int, int]:
-    """How badly a key fits one staff line of HIS notes: (hard, soft). HARD: a note with no sign of its own -- natural, no natural printed
+def key_misfits(notes: Sequence[dict], k: int) -> Tuple[List[dict], List[dict]]:
+    """Where a key does not fit one staff line of HIS notes: (hard, soft). HARD: a note with no sign of its own -- natural, no natural printed
     before it (his truth marks a printed natural), none carried along its bar, not held over the barline by a tie, and not in the line's
     first bar (a tie from the line before is not on this line) -- on a letter the key alters: no printed sign can explain it. SOFT: a flat or
     sharp the key does not give and nothing carries (it may simply be printed before the note: his truth does not mark those)."""
-    hard = soft = 0
+    hard: List[dict] = []
+    soft: List[dict] = []
     cells = sorted({r["cell"] for r in notes})
     tie_out: Dict[tuple, int] = {}
     for ci, cell in enumerate(cells):
@@ -1301,9 +1302,10 @@ def key_fit(notes: Sequence[dict], k: int) -> Tuple[int, int]:
             spot = (st, re.sub(r"[^-\d]", "", r["his"]["pitch"]))
             if al != key_alter(k, st) and carried.get(spot) != al:
                 if al == 0:
-                    hard += 0 if (r["his"]["printed_sign"] or ci == 0) else 1
+                    if not (r["his"]["printed_sign"] or ci == 0):
+                        hard.append(r)
                 else:
-                    soft += 1
+                    soft.append(r)
             if r["his"]["printed_sign"] or al != key_alter(k, st):
                 carried[spot] = al
             if r["his"]["tie"] and spot in carried:
@@ -1311,11 +1313,19 @@ def key_fit(notes: Sequence[dict], k: int) -> Tuple[int, int]:
     return hard, soft
 
 
+def key_fit(notes: Sequence[dict], k: int) -> Tuple[int, int]:
+    """How badly a key fits one staff line of his notes: the counts of `key_misfits`."""
+    hard, soft = key_misfits(notes, k)
+    return len(hard), len(soft)
+
+
 def mark_inputs(rows: List[dict]) -> None:
     """OUR derivations, labelled as ours (his truth carries no clef and no key), each setting `input_cause` on the notes it explains.
     CLEF: a bar whose heads give his notes under ANOTHER clef -- every note of the bar whose place was read, at least two, none right under
-    the clef in force. KEY: a staff line his notes cannot be in under the key in force (two or more notes no printed sign can explain, or
-    three or more flats/sharps the key lacks) and can be under another. AN EARLIER SIGN: a note whose sign is carried along the bar from an
+    the clef in force. KEY: a staff line his notes cannot be in under the key in force -- two or more naturals no printed sign can explain --
+    and can be under another that leaves none. (A flat or sharp the key lacks proves nothing: it may be printed before the note, and his
+    truth does not mark those. ONE unexplained natural is not a key either: it is flagged `unexplained_natural` -- a natural our derivation
+    cannot account for, or a slip in his truth -- listed, never corrected for.) AN EARLIER SIGN: a note whose sign is carried along the bar from an
     earlier note that is itself not right hangs on that note (`hangs_on`)."""
     bars: Dict[tuple, List[dict]] = collections.defaultdict(list)
     lines: Dict[tuple, List[dict]] = collections.defaultdict(list)
@@ -1357,12 +1367,15 @@ def mark_inputs(rows: List[dict]) -> None:
         ours = next((int(k["value"]) for k in ks if k.get("outcome") == "decided" and re.fullmatch(r"-?\d+", str(k.get("value")))), None)
         if ours is None:
             continue
+        hard, _soft = key_misfits(rs, ours)
+        for r in hard:
+            r["unexplained_natural"] = True
         h0, s0 = key_fit(rs, ours)
-        if h0 < 2 and s0 < 3:
+        if h0 < 2:
             continue
         best = min(range(-7, 8), key=lambda k: key_fit(rs, k) + (abs(k - ours),))
         h1, s1 = key_fit(rs, best)
-        if best == ours or h1 > 0 or (h0 - h1 < 2 and s0 - s1 < 3):
+        if best == ours or h1 > 0:
             continue
         for r in rs:
             st, al = r["his"]["pitch"][0], _his_alter(r)
@@ -1439,8 +1452,8 @@ def line_of(r: dict) -> str:
 def render_note(r: dict) -> str:
     """One note's row in full, for a person: plain words first, the stage names, the rows' own names after."""
     h = r["his"]
-    out = ["%s, bar %s, beat %g (page %d, line %d, staff %d): his note is %s, a %s%s%s" % (
-        r["instrument"], r["bar"], r["beat"], r["page"], r["system"] + 1, r["staff"] + 1, h["pitch"], h["type"], " with %d dot%s" % (h["dots"], "" if h["dots"] == 1 else "s") if h["dots"] else "",
+    out = ["%s, bar %s, beat %g (page %d, line %d, staff %d): his note is %s, %s%s%s" % (
+        r["instrument"], r["bar"], r["beat"], r["page"], r["system"] + 1, r["staff"] + 1, h["pitch"], ("an " if str(h["type"])[:1] in "aeiou" else "a ") + str(h["type"]), " with %d dot%s" % (h["dots"], "" if h["dots"] == 1 else "s") if h["dots"] else "",
         ", tied on" if h["tie"] else ""),
         "  Its story -- is it there: %s. Pitch: %s. Length: %s." % (r["story"]["exists"], r["story"]["pitch"], r["story"]["length"])]
     if r.get("input_cause"):
@@ -1502,16 +1515,21 @@ def load_table(d: pathlib.Path) -> Tuple[List[dict], List[dict]]:
     return rows, extras
 
 
+def _said(cell: dict) -> str:
+    """A cell's text without the detector's confidence figure (a figure that moves between two gathers of one page is not a change of story)."""
+    return re.sub(r"\s*\((?:confidence|score) [^)]*\)", "", str(cell.get("text")))
+
+
 def compare(a: Sequence[dict], b: Sequence[dict]) -> Dict[str, Any]:
     """Two reads' tables side by side, note by note (the same note of his: plate, page, bar place, beat, pitch): the notes whose story or
-    whose judgement at any stage differs, each with the FIRST stage that differs per answer."""
+    whose judgement or answer at any stage differs, each with the FIRST stage that differs per answer."""
     A, B = {key_of(r): r for r in a}, {key_of(r): r for r in b}
     moved = []
     for k in sorted(set(A) & set(B), key=str):
         ra, rb = A[k], B[k]
         diff = {}
         for ans in ANSWERS:
-            sts = [st for st in STAGES if ra[ans][st]["j"] != rb[ans][st]["j"] or (ra[ans][st].get("text") != rb[ans][st].get("text"))]
+            sts = [st for st in STAGES if ra[ans][st]["j"] != rb[ans][st]["j"] or _said(ra[ans][st]) != _said(rb[ans][st])]
             if sts or ra["story"][ans] != rb["story"][ans]:
                 diff[ans] = dict(first_stage=sts[0] if sts else None, stages=sts, a=[ra[ans][st]["j"] for st in STAGES], b=[rb[ans][st]["j"] for st in STAGES],
                                  story_a=ra["story"][ans], story_b=rb["story"][ans],
@@ -1524,6 +1542,14 @@ def compare(a: Sequence[dict], b: Sequence[dict]) -> Dict[str, Any]:
 def render_compare(c: Dict[str, Any]) -> str:
     out = ["notes of his in both reads: %d; only in A: %d; only in B: %d; notes whose story or a stage's answer differs: %d" % (
         c["both"], len(c["only_a"]), len(c["only_b"]), len(c["moved"]))]
+    tally: Dict[tuple, int] = collections.Counter()
+    for m in c["moved"]:
+        for ans, d in m["diff"].items():
+            fa, fb = d["a"][-1] == RIGHT, d["b"][-1] == RIGHT
+            tally[(ans, "not right in A's file, right in B's" if (fb and not fa) else "right in A's file, not right in B's" if (fa and not fb) else
+                   "right in both files, another journey" if fa else "not right in either file, another journey", d["first_stage"])] += 1
+    for (ans, what, st), n in sorted(tally.items(), key=lambda kv: (kv[0][0], kv[0][1], STAGES.index(kv[0][2]) if kv[0][2] in STAGES else 9)):
+        out.append("  %-6s %-42s first differs at %-10s %4d" % (ans, what, st, n))
     for m in c["moved"]:
         for ans, d in m["diff"].items():
             out.append("  p%d %s -- %s: first differs at %s (%s -> %s); A %s | B %s; story: %s -> %s" % (
@@ -1699,6 +1725,11 @@ def analyse(rows: Sequence[dict], extras: Sequence[dict], examples: int = 5) -> 
         ex = [e for e in extras if e["plate"] == plate]
         c = collections.Counter(re.sub(r"\d+(\.\d+)?", "N", str(e["story"]))[:120] for e in ex)
         out.append("  OURS, NOT HIS: %d extra notes -- " % len(ex) + "; ".join("%s %d" % kv for kv in c.most_common(8)))
+        un = [r for r in rs if r.get("unexplained_natural")]
+        out.append("  NATURALS OF HIS NO SIGN OF HIS EXPLAINS (none printed, none carried, no tie; under the key we read -- a slip in his truth, a key we "
+                   "read wrong, or a courtesy our derivation cannot see; listed, never corrected for): %d%s" % (
+                       len(un), "".join("\n      p%d %s bar %s beat %g %s (file: %s)" % (r["page"], r["instrument"], r["bar"], r["beat"], r["his"]["pitch"],
+                                                                                       r["pitch"]["EXPORT"]["cls"]) for r in un[:40])))
     return "\n".join(out)
 
 

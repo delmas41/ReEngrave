@@ -8,6 +8,7 @@ import copy
 import gzip
 import json
 import pathlib
+import re
 import tempfile
 import unittest
 
@@ -272,6 +273,24 @@ class TestCompare(_Built):
         self.assertEqual(d["pitch"]["stages"], ["EVALUATE", "INFER"])              # INFER carries EVALUATE's answer; the file was not written again
         self.assertEqual(d["pitch"]["story_b"], "wrong at EVALUATE, put right at EXPORT")
 
+    def test_a_detectors_confidence_figure_is_not_a_change_of_story(self):
+        rows = copy.deepcopy(self.rows)
+        cell = rows[0]["exists"]["GATHER"]
+        self.assertIn("(confidence ", cell["text"])
+        cell["text"] = re.sub(r"\(confidence [^)]*\)", "(confidence 0.123...)", cell["text"])
+        self.assertEqual(NJ.compare(self.rows, rows)["moved"], [])
+        cell["text"] = cell["text"].replace("boxed ", "boxed and doubted ")           # ... and any other word is
+        self.assertEqual(len(NJ.compare(self.rows, rows)["moved"]), 1)
+
+    def test_the_tally_says_which_way_the_file_moved(self):
+        target = self.note("Clarinet", 101, 0.0, "G4")
+        rows = copy.deepcopy(self.rows)
+        r = next(q for q in rows if NJ.key_of(q) == NJ.key_of(target))
+        r["pitch"]["EXPORT"]["j"] = NJ.WRONG
+        text = NJ.render_compare(NJ.compare(self.rows, rows))
+        self.assertIn("right in A's file, not right in B's", text)
+        self.assertIn("first differs at EXPORT", text)
+
     def test_a_note_in_one_read_only_is_listed(self):
         c = NJ.compare(self.rows, self.rows[1:])
         self.assertEqual(len(c["only_a"]), 1)
@@ -345,6 +364,23 @@ class TestJudgingAndStories(unittest.TestCase):
         self.assertGreaterEqual(NJ.key_fit(line, 0)[1], 2)      # no flats: the E-flat and the B-flat are signs the key lacks
         plain = [note(0, 0, "Eb4"), note(1, 0, "B4"), note(2, 0, "B4"), note(3, 0, "A4")]
         self.assertEqual(NJ.key_fit(plain, -3)[0], 3)           # three naturals with nothing printed: they cannot be in three flats
+
+    def test_a_key_is_blamed_only_on_naturals_no_sign_explains_never_on_sharps_that_may_be_printed(self):
+        def row(cell, beat, pitch, printed=False, j=NJ.WRONG, tie=False):
+            return dict(page=5, system=1, staff=1, cell=cell, beat=beat, instrument="Oboe", bar=cell, mark="m%d%g" % (cell, beat), places=[], changes=dict(pitch=[]),
+                        his=dict(pitch=pitch, printed_sign=printed, tie=tie), inputs=dict(key_signature=dict(outcome="decided", value="-3", reason="markers")),
+                        pitch=dict(EXPORT=dict(j=j)), final=dict(place=NJ.RIGHT), story=dict(pitch="x"))
+        # Sean's Litolff p5 bars 166-170 (Oboe): one A with no natural marked, then F-sharps and printed A-naturals (one held over the
+        # barline). Not a key.
+        line = [row(0, 0, "G5"), row(1, 1, "A5"), row(2, 0, "F#5"), row(2, 0, "A5", printed=True, tie=True), row(3, 0, "F#5"), row(3, 0, "A5"), row(4, 0, "F#5"),
+                row(4, 0, "A5", printed=True)]
+        NJ.mark_inputs(line)
+        self.assertEqual([r.get("input_cause") for r in line if (r.get("input_cause") or "").startswith("key")], [])
+        self.assertEqual([r["bar"] for r in line if r.get("unexplained_natural")], [1])
+        # ... and a line that IS in another key: naturals on B, E and A throughout, none printed.
+        line = [row(0, 0, "G4", j=NJ.RIGHT)] + [row(c, b, p) for c in (1, 2, 3) for b, p in ((0, "B4"), (1, "E5"), (2, "A4"))]
+        NJ.mark_inputs(line)
+        self.assertEqual(sum(1 for r in line if (r.get("input_cause") or "").startswith("key")), 9)
 
 
 class TestRegistered(unittest.TestCase):
