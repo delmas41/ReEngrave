@@ -18,6 +18,7 @@ from collections import Counter
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from . import head_extent as _head_extent
+from ..annotate import ledger_sides as _ledger_sides
 from . import half_note_heads_along_stem as _hns_undecided
 from . import record as R
 from .evaluate import Consequence, rule
@@ -224,8 +225,16 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
                 cands.append(Candidate(ink_name, 1.0))
                 sources.append(_head_extent.FAR_GUESS_SOURCES[1])
             basis = (pos_basis, clef.id)
+            value = name
+            if ink_name is not None and ink_name != name and _ledger_sides.far_guess_from_ink_enabled():
+                # ROADMAP 2.667 (flag OMR_FAR_UNREAD_GUESS_AT_ITS_INK, built OFF): a far note whose ledger count refused is written (blue, as
+                # today, with both candidates) at the place of its INK's middle, never its box's middle. Where no ink middle was read the
+                # box's stands, as today (a box only says where to look; it is the one candidate left).
+                value = ink_name
+                cands = [cands[1], cands[0]]
+                sources = [sources[1], sources[0]]
             out.append(log.record(Verdict(
-                id=log._next_id("vrd"), subject=row.subject, quantity=Q.PITCH, outcome=Outcome.DECIDED, value=name,
+                id=log._next_id("vrd"), subject=row.subject, quantity=Q.PITCH, outcome=Outcome.DECIDED, value=value,
                 decider="restate_pitch", reason=_head_extent.FAR_GUESS_PITCH_REASON, considered=basis, basis=basis,
                 candidates=tuple(cands),
                 detail=dict(far_unread=True, ledger_abstention=far.reason, candidate_sources=sources,
