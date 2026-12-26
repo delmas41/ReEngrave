@@ -771,7 +771,7 @@ class Written:
         self.measures = 0
         self.multi_cell = 0
         self.glyphs: Dict[str, Tuple[int, int, int, int]] = {}     # ROADMAP 2.618: every written note's glyph stamp -> its (page, system, staff, cell)
-        self.ncells: Dict[Tuple[int, int], int] = {}
+        self.ncells: Dict[Tuple[int, int], int] = {}              # (page, system) -> bars the file holds there: the systems the READ holds
         self.pairing: Optional["Pairing"] = None                   # set by `score_file` when the read's record gives the notes' places
 
 
@@ -1549,6 +1549,54 @@ def _stamp(items: List[dict], n0: int, bar_marks: Sequence[str]) -> None:
         it["bar_marks"] = sorted(set(bar_marks))
 
 
+# ───────────────────────────── ROADMAP 2.668: an arc whose OTHER END WAS NOT LOADED is not counted in the test ─────────────────────────────
+
+#: ROADMAP 2.668 (Sean 2026-12-25, "any arc leaving the last system of a test is not counted in the test"; the rule's wording is OURS). The daytime
+#: reads load chosen pages, never a whole movement. A tie or slur of his that leaves the last bar of a system whose FOLLOWING system (this page's
+#: next system, else the next page's first) the read does not hold can never be joined by the reader: it is counted neither right nor lost, in
+#: either direction, and printed as its own count (`other_end_not_loaded`), never hidden. The same holds for the arc's other half: one that
+#: ENTERS the first bar of a system whose PRECEDING system the read does not hold. NEVER where that system IS in the read; NEVER silently; a slur
+#: that passes the barline and ends inside a loaded bar is not this case. Which systems a read holds comes from the written file itself
+#: (`Written.ncells`: the systems whose notes it stamps), never from a list. A tie is his mark on its START note, so only the "leaves" half has
+#: a tie item; a slur's two halves are the unpaired start and stop of `_truth_slurs`.
+
+
+def _last_cells(truth: Dict[Tuple[str, int], List[dict]], plate: str) -> Dict[Tuple[int, int], int]:
+    """{(page, system): his last answered cell} for the pages of `plate`: the print's own last bar of a system (a cell index restarts per system)."""
+    out: Dict[Tuple[int, int], int] = {}
+    for (pl_, pg), tb in truth.items():
+        if pl_ != plate:
+            continue
+        for b in tb:
+            k = (pg, b["place"]["system"])
+            out[k] = max(out.get(k, -1), b["place"]["cell"])
+    return out
+
+
+def arc_edge(w: "Written", page: int, system: int, cell: int, last_cells: Dict[Tuple[int, int], int]) -> Tuple[bool, bool]:
+    """ROADMAP 2.668. (leaves, enters) for his bar (page, system, cell): `leaves` = it is the last bar of its system and the system after it
+    (the next of this page, else the next page's first) is not in the read; `enters` = it is the first bar of its system and the system before it
+    (the previous of this page, else the last of the previous page) is not in the read."""
+    held = w.ncells
+
+    def last_system(pg: int) -> int:
+        """The page's last system: the print's (his answered systems) or the file's, whichever runs further."""
+        return max([sy for (p_, sy) in last_cells if p_ == pg] + [sy for (p_, sy) in held if p_ == pg] + [-1])
+
+    after = (page, system + 1) if system < last_system(page) else (page + 1, 0)
+    before = (page, system - 1) if system > 0 else (page - 1, last_system(page - 1))
+    # the system's last bar is the further of his last answered cell and the file's own last bar there: a truth cut short inside a system, while the
+    # file holds the next bar of it, leaves nothing (that bar is in the read). The first bar is cell 0 in both, so `enters` has no such weakness.
+    last = max(last_cells.get((page, system), cell), held.get((page, system), 0) - 1)
+    return cell >= last and after not in held, cell == 0 and before not in held
+
+
+def _leaving_ties(truth_bar: dict) -> set:
+    """The `sub` of every tie item of his bar whose tie leaves the bar: a note he ties with no later note of its pitch in the bar to tie to."""
+    tn, _tr = _items_of(parse_bar(truth_bar["events"]))
+    return {"beat %g %s" % (t, p) for (t, p, _q, tie, *_r) in tn if tie and not any(p2 == p and t2 > t for (t2, p2, *_x) in tn)}
+
+
 def score_file(xml: str, plate: str, pages: Optional[Iterable[int]] = None, truth: Optional[Dict[Tuple[str, int], List[dict]]] = None,
                legacy_chord_tie: bool = False, record: Any = None) -> Dict[str, Any]:
     """Score one written file against Sean's answered bars of `plate` (the pages he answered, or `pages`). Returns {items, covered,
@@ -1564,6 +1612,8 @@ def score_file(xml: str, plate: str, pages: Optional[Iterable[int]] = None, trut
         w.pairing = build_pairing(w, glyph_boxes(record, tp, w.glyphs), tp)
     items: List[dict] = []
     covered, not_covered, bars = [], [], {}
+    aside_ties: List[dict] = []       # ROADMAP 2.668: his ties that leave a system whose following system the read does not hold: no item
+    last_cells = _last_cells(truth, plate)
     for (pl_, page), tbars in sorted(truth.items()):
         if pl_ != plate or (pages is not None and page not in set(pages)):
             continue
@@ -1580,6 +1630,12 @@ def score_file(xml: str, plate: str, pages: Optional[Iterable[int]] = None, trut
             n_found += got is not None
             n0 = len(items)
             score_bar(parse_bar(b["events"]), got["voices"] if got else [], page, pl, is_string_staff(pl.get("staff_name")), items)
+            if arc_edge(w, page, pl["system"], pl["cell"], last_cells)[0]:
+                gone = _leaving_ties(b)
+                if gone:
+                    aside_ties.extend(dict(page=page, system=pl["system"], staff=pl["staff"], cell=pl["cell"], where=i["where"], sub=i["sub"],
+                                           verdict=i["verdict"], side="leaves") for i in items[n0:] if i["kind"] == "tie" and i["truth"] == "tied" and i["sub"] in gone)
+                    items[n0:] = [i for i in items[n0:] if not (i["kind"] == "tie" and i["truth"] == "tied" and i["sub"] in gone)]
             if "marks" in (b.get("kinds_complete") or []):
                 n1 = len(items)
                 tmarks = canon([k for k, _ in parse_marks(b.get("marks") or "")])
@@ -1600,7 +1656,9 @@ def score_file(xml: str, plate: str, pages: Optional[Iterable[int]] = None, trut
     items.extend(sl_items)
     name_first_losses(items)
     P = w.pairing
-    return dict(plate=plate, items=items, covered=covered, not_covered=not_covered, bars=bars, unplaced=w.unplaced, measures=w.measures,
+    aside_slurs = [u for u in unpaired if u.get("edge")]
+    return dict(plate=plate, items=items, covered=covered,
+                other_end_not_loaded=dict(ties=aside_ties, slurs=aside_slurs, n=len(aside_ties) + len(aside_slurs)), not_covered=not_covered, bars=bars, unplaced=w.unplaced, measures=w.measures,
                 multi_cell=w.multi_cell, unpaired_slurs=unpaired, slur_counts=sl_counts, guess_flags=guess_flags_in(xml),
                 paired_by="place" if P is not None else "cell number (no record beside the file)",
                 cuts=P.cut_systems if P is not None else [],
@@ -1825,6 +1883,7 @@ def score_slurs(truth: Dict[Tuple[str, int], List[dict]], w: "Written", plate: s
     matches no slur of his is that slur's written side, not an extra. `seen`: hidden only if NEITHER bar of the slur (his, and the file's)
     carries a red mark. Returns (items, unpaired, counts)."""
     pages = set(pages)
+    last_cells = _last_cells(truth, plate)
     chains: Dict[tuple, List[dict]] = defaultdict(list)
     for (pl_, pg), tb in sorted(truth.items()):
         if pl_ == plate and pg in pages:
@@ -1937,9 +1996,15 @@ def score_slurs(truth: Dict[Tuple[str, int], List[dict]], w: "Written", plate: s
             cnt["written where none is printed"] += 1
         for u in un:
             b = chain[u["pos"]]
-            unpaired.append(dict(page=b["page"], staff=b["place"].get("staff_name"), staff_index=b["place"]["staff"], bar=b["place"].get("bar"),
-                                 t=u["t"], what=u["what"], written=u.get("written", [])))
+            pb = b["place"]
+            leaves, enters = arc_edge(w, b["page"], pb["system"], pb["cell"], last_cells)
+            # ROADMAP 2.668: a start he printed in the last bar of a system whose following system the read does not hold, or a stop in the first bar
+            # of a system whose preceding system it does not hold, has its other end outside the read: it is no item and is counted as such
+            edge = "leaves" if (u["what"] == "a start with no stop" and leaves) else "enters" if (u["what"] == "a stop with no start" and enters) else None
+            unpaired.append(dict(page=b["page"], staff=pb.get("staff_name"), staff_index=pb["staff"], bar=pb.get("bar"),
+                                 t=u["t"], what=u["what"], written=u.get("written", []), edge=edge))
     cnt["unpaired in the truth"] = len(unpaired)
+    cnt["other end not loaded"] = sum(1 for u in unpaired if u["edge"])
     return items, unpaired, dict(cnt)
 
 
@@ -2311,6 +2376,19 @@ def tally(items: Sequence[dict]) -> Dict[str, Dict[str, int]]:
     return {k: dict(v) for k, v in out.items()}
 
 
+def _aside_counts(res: Dict[str, Any], pages: Optional[Iterable[int]] = None) -> Dict[str, int]:
+    """ROADMAP 2.668: how many ties and slurs of his the scorer set aside (their other end is outside the read), on `pages` (default all)."""
+    o = res.get("other_end_not_loaded") or dict(ties=[], slurs=[])
+    pg = set(pages) if pages is not None else None
+    t = [x for x in o["ties"] if pg is None or x["page"] in pg]
+    sl = [x for x in o["slurs"] if pg is None or x["page"] in pg]
+    return dict(ties=len(t), slurs=len(sl), n=len(t) + len(sl))
+
+
+def other_end_line(c: Dict[str, int], tag: str = "") -> str:
+    return "other end not loaded%s: %d (ties %d, slurs %d) -- set aside, counted neither right nor lost" % (tag, c["n"], c["ties"], c["slurs"])
+
+
 def compare_files(off_xml: str, on_xml: str, plate: str, pages: Optional[Iterable[int]] = None, truth=None,
                   legacy_chord_tie: bool = False, off_record: Any = None, on_record: Any = None) -> Dict[str, Any]:
     """Score both files, keep the pages BOTH hold, compare item by item (ROADMAP 2.618: each file's bars found by place where its record is
@@ -2324,8 +2402,10 @@ def compare_files(off_xml: str, on_xml: str, plate: str, pages: Optional[Iterabl
     cmp_ = compare_items(ai, bi)
     all_pages = sorted(p for (pl_, p) in truth if pl_ == plate)
     return dict(plate=plate, pages_truth=all_pages, pages_both=both, pages_not_both=[p for p in all_pages if p not in both],
-                off=dict(tally=tally(ai), bars=a["bars"], unplaced=a["unplaced"], not_covered=a["not_covered"], unpaired_slurs=a["unpaired_slurs"]),
-                on=dict(tally=tally(bi), bars=b["bars"], unplaced=b["unplaced"], not_covered=b["not_covered"], unpaired_slurs=b["unpaired_slurs"]),
+                off=dict(tally=tally(ai), bars=a["bars"], unplaced=a["unplaced"], not_covered=a["not_covered"], unpaired_slurs=a["unpaired_slurs"],
+                         other_end_not_loaded=_aside_counts(a, both)),
+                on=dict(tally=tally(bi), bars=b["bars"], unplaced=b["unplaced"], not_covered=b["not_covered"], unpaired_slurs=b["unpaired_slurs"],
+                        other_end_not_loaded=_aside_counts(b, both)),
                 **cmp_, answered_bars={str(p): len(truth[(plate, p)]) for p in all_pages},
                 paired_by=dict(off=a["paired_by"], on=b["paired_by"]), cuts=dict(off=a["cuts"], on=b["cuts"]),
                 guess_flags=dict(off=a["guess_flags"], on=b["guess_flags"]))
@@ -2485,7 +2565,11 @@ def lines_for_report(res: Optional[Dict[str, Any]]) -> List[str]:
     L.append("  Sean's answered BARS (his pitches, values, rests, ties, slurs), OFF -> ON by kind -- right->wrong must be 0 (`slur (each)` counts "
              "slurs, not their ends, since 2.507 round 2):")
     L.extend("  " + x for x in moves_table(res))
-    n_un = len(res.get("on", {}).get("unpaired_slurs") or [])
+    aside = (res.get("on") or {}).get("other_end_not_loaded")
+    if aside is not None:      # ROADMAP 2.668: always printed, even at 0, so a set-aside is never silent
+        off_aside = (res.get("off") or {}).get("other_end_not_loaded")
+        L.append("  " + (other_end_line(aside) if off_aside in (None, aside) else other_end_line(off_aside, " OFF") + " | " + other_end_line(aside, " ON")))
+    n_un = len([u for u in res.get("on", {}).get("unpaired_slurs") or [] if not u.get("edge")])
     if n_un:
         L.append("  slurs UNPAIRED IN THE TRUTH (his marks cannot pair a start with a stop; counted apart, never right or wrong): %d" % n_un)
     L.extend(bad_rows(res))
@@ -2516,6 +2600,8 @@ def render(res: Dict[str, Any], nat: Optional[Dict[str, Any]] = None, list_moves
     L.append("  OFF -> ON, by kind (moved items only; every other item of his bars is the same in both):")
     L.extend(moves_table(res))
     L.append("  " + verdict_line(res))
+    if (res.get("on") or {}).get("other_end_not_loaded") is not None:
+        L.append("  " + other_end_line(res["on"]["other_end_not_loaded"], " (ON)"))
     gf = res.get("guess_flags")
     if gf:
         # ROADMAP 2.628 r2: OUR blue "clef" / "key" words are flags, not words of his: not scored, counted here
@@ -2620,9 +2706,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print("  (slur (each) counts SLURS, one per start-and-stop pair; before 2.507 round 2 `mark:slur` counted slur ENDS. wrong = a wrong end "
               "(or an end at his beat on a pitch he did not print there: it hangs on that note) or a slur written where none is printed. A slur he printed without a pair the truth can pair is counted apart: %d, never an error.)"
               % len(res["unpaired_slurs"]))
+        o_ = res["other_end_not_loaded"]
+        print("  " + other_end_line(dict(ties=len(o_["ties"]), slurs=len(o_["slurs"]), n=o_["n"])) + " (the slurs are among the unpaired below, marked)")
         for u in res["unpaired_slurs"]:
             print("    UNPAIRED IN THE TRUTH p%d %s bar %s beat %s: %s%s" % (
-                u["page"], u["staff"], u["bar"], "-" if u["t"] is None else "%g" % u["t"], u["what"],
+                u["page"], u["staff"], u["bar"], "-" if u["t"] is None else "%g" % u["t"], u["what"] + (" (other end not loaded)" if u.get("edge") else ""),
                 "; the file wrote %s" % " and ".join(u["written"]) if u["written"] else ""))
         for pg in sorted(set(i["page"] for i in res["items"])) if len(set(i["page"] for i in res["items"])) > 1 else []:
             for x in ranking_lines([i for i in res["items"] if i["page"] == pg], "p%d" % pg):

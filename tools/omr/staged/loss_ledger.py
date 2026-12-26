@@ -1629,7 +1629,9 @@ def _ledger_for_read(r: Read, res: Dict[str, Any], pages_taken: Optional[set], l
     pages = [p for p in res["covered"] if not pages_taken or p not in pages_taken]
     info = dict(plate=r.plate, source=r.source, xml=str(r.xml), record=str(r.record) if r.record else None,
                 symbols=str(r.symbols) if r.symbols else None, extra=str(r.extra) if r.extra else None, pages=pages,
-                not_covered=res["not_covered"])
+                not_covered=res["not_covered"],
+                # ROADMAP 2.668: his ties and slurs whose other end is outside this read are no item, so no row: they are counted here, never hidden
+                other_end_not_loaded=BT._aside_counts(res, pages))
     items = [i for i in res["items"] if i["page"] in pages]
     if not pages:
         return [], [], info
@@ -1941,6 +1943,12 @@ def summary(led: Dict[str, Any], totals_bad: Optional[List[str]], top: int = 40)
         L.append("")
         L.append("TOTALS against `bar_truth score` (lost + right per kind and page): %s" % (
             "AGREE on every kind and page" if not totals_bad else "DISAGREE: " + "; ".join(totals_bad[:10])))
+    aside = collections.Counter()
+    for info in led["reads"]:
+        aside.update(info.get("other_end_not_loaded") or {})
+    L.append("OTHER END NOT LOADED (ROADMAP 2.668; his ties and slurs that leave the last system of a read, or enter the first, whose neighbouring system "
+             "the read does not hold: set aside, counted neither right nor lost, no row above): %d (ties %d, slurs %d)" % (
+                 aside["n"], aside["ties"], aside["slurs"]))
     L.append("")
     hf = [x for x in firsts if x.get("who") != "ours-extra"]
     ef = [x for x in firsts if x.get("who") == "ours-extra"]
