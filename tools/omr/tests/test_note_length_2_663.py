@@ -1,5 +1,5 @@
-"""ROADMAP 2.663 -- a note's length: a weaker reading never overrules a stronger one unweighed (STAGED ADJUDICATE; four switches, all
-default OFF; rule S was STOPPED: Sean's judged stem tiles 1, 6/7, 13 decide the very cases it would leave undecided). Every case below is a real row of a judged holdout of the 2.660 study (full-size Litolff, carried truth; Brahms p1/p4, his truth) --
+"""ROADMAP 2.663 -- a note's length: a weaker reading never overrules a stronger one unweighed (STAGED ADJUDICATE; four switches; A (run 8) and B (run 9) are
+default ON, C and H default OFF; rule S was STOPPED: Sean's judged stem tiles 1, 6/7, 13 decide the very cases it would leave undecided). Every case below is a real row of a judged holdout of the 2.660 study (full-size Litolff, carried truth; Brahms p1/p4, his truth) --
 the numbers are the gathered values, copied -- with a control that the rule's NEVER keeps.
 
 A `OMR_END_NOTE_KEEPS_ITS_BEAM`     `beam_ink.join_count`: Litolff p1 Oboes bar 18 D5 (holdout 1, `glyph/1/0/1/1/6`), stem 39 on beam stroke 18.
@@ -106,9 +106,15 @@ def test_b_never_a_plain_hole():
     assert R.white_is_a_hair(hf, {"value": "hollow", "margin": 0.12, "slit": 0.30}) is None
 
 
-def test_b_switch_is_off_unset():
+def test_b_switch_is_on_unset_and_empty():
+    env = {k: v for k, v in os.environ.items() if k != R.HAIR_OF_WHITE_ENV}
+    with mock.patch.dict(os.environ, env, clear=True):         # unset and empty are ON (landed 2026-12-25, run 9)
+        assert R.hair_of_white_enabled()
     with mock.patch.dict(os.environ, {R.HAIR_OF_WHITE_ENV: ""}):
-        assert not R.hair_of_white_enabled()
+        assert R.hair_of_white_enabled()
+    for off in ("0", "false", "no", "off"):
+        with mock.patch.dict(os.environ, {R.HAIR_OF_WHITE_ENV: off}):
+            assert not R.hair_of_white_enabled()
     with mock.patch.dict(os.environ, {R.HAIR_OF_WHITE_ENV: "1"}):
         assert R.hair_of_white_enabled()
 
@@ -208,8 +214,8 @@ def test_b2_the_slash_stays_blue_with_the_stems_value():
 
 
 def test_b2_control_today_the_slash_is_plain():
-    # the control that fails: with the switch unset (and so today, A+B round 1), the guess is dropped and the head is written plain
-    with mock.patch.dict(os.environ, {R.HAIR_OF_WHITE_ENV: ""}):
+    # the control that fails: with the switch OFF ("0"; the guess is dropped and the head is written plain)
+    with mock.patch.dict(os.environ, {R.HAIR_OF_WHITE_ENV: "0"}):
         assert EX.head_ink_guess_of(_Rec(_ROWS), "glyph/5/1/8/11/2") is None
 
 

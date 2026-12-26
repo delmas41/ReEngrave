@@ -740,7 +740,7 @@ def head_ink_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
 
 
 def _stem_gave_a_guessed_head_its_length(dur: Dict[str, Any], g: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.663 rule B round 2 (switch `OMR_HAIR_OF_WHITE_IS_NOT_A_HALF`, default OFF; no flag of its own). THE RULE, as a musician says it:
+    """ROADMAP 2.663 rule B round 2 (switch `OMR_HAIR_OF_WHITE_IS_NOT_A_HALF`, default ON since landing run 9; no flag of its own). THE RULE, as a musician says it:
     a note whose own head reading was a guess stays marked as a guess when its stem then gives it a length -- the stem may supply the value; it
     does not remove the doubt the head's own ink raised. A head rule B called black with a hair of white, standing on a stem whose other heads
     are open halves, is a head that disagrees with its own stem: that disagreement is itself the doubt. Written GUESSED (blue) with the stem's
