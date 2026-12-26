@@ -1613,7 +1613,8 @@ MARKS: Tuple[Mark, ...] = (
     Mark("dynamic", "Dynamic", "The letters p, f, sf ... under a staff.",
          {G + "gather_dynamic_letters": "box", G + "gather_letter_look": "box+ink",
           "positions.py:gather_band_positions": "box:only=dynamic_band_position",
-          "dynamic_letters_ink.py:file_page": "box+ink"},       # ROADMAP 2.644 (OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK, landed ON 2026-12-25): the letters read from the dynamic's own ink
+          "dynamic_letters_ink.py:file_page": "box+ink",
+          "dynamic_page_read.py:file_page": "box+ink"},       # ROADMAP 2.644 (OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK, landed ON 2026-12-25): the letters read from the dynamic's own ink
          ("adjudicate_dynamic", "adjudicate_dynamic_anchor", "adjudicate_dynamic_is_not_a_dynamic"), ("dynamic",), (),
          "`<dynamics>` in its bar."),
     Mark("word", "Word", "A printed word in the music: legato, Allegro con brio.",

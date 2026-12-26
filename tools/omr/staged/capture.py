@@ -304,6 +304,13 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "for the ruler's reason (the detector's confidence is on each letter's row); how close each call came is in its detail. Consumed "
         "by `adjudicate_dynamic`.",
         None),
+    "DYNAMIC_PAGE_READ": (
+        DERIVED_FIT,
+        "ROADMAP 2.665 (switch OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE, built OFF): which dynamic one printed mark's own ink shows, read once "
+        "from the page (the letter boxes of every crop only say where to look) -- an interpretation of the ink. Scoreless for the ruler's "
+        "reason (the detector's confidence is on each letter's row); the strokes' reach and the why of a silence are in its detail. "
+        "Consumed by `adjudicate_dynamic`.",
+        None),
     "SIGN_OWN_INK": (
         DERIVED_FIT,
         "ROADMAP 2.638 (flag OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE, LANDED ON 2026-12-24): what a sign's own ink reads -- the family reader's kind "
@@ -1096,6 +1103,7 @@ READER_RASTER: Dict[str, Optional[Tuple[str, str]]] = {
     "FIRST_LEDGER_INK": ("staged/gather.py", "_off_staff_own_ink_page"),
     # ROADMAP 2.644. The page's ORIGINAL raster (`pws.page.rgb`), grey below 128 is ink; staff lines lifted at their measured thickness.
     "DYNAMIC_LETTERS_INK": ("staged/dynamic_letters_ink.py", "file_page"),
+    "DYNAMIC_PAGE_READ": ("staged/dynamic_page_read.py", "file_page"),
     # ROADMAP 2.653. The page's RAW raster (`pws.page.binary`, staff lines left in): the staff lines are marked from each cell's eraser, never
     # taken out; each sign's shape is learned from this page's own clean examples.
     "INK_SHAPE_LAYER": ("staged/sign_before_note_ink.py", "gather_signs_before_notes"),
