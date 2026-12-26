@@ -152,14 +152,21 @@ def test_bar_reading_speaks_only_where_every_letter_was_read():
 
 
 def test_ruling_from_the_page_read_is_blue_where_the_boxes_spelled_otherwise():
-    """A spelling the ink read and the boxes did not is GUESSED (2.644's `ink_guess` shape, written blue with both candidates); one the
-    boxes also spell is READ."""
+    """r2: the second witness is the bar's own per-bar box ruling. A spelling the ink read and the boxes' ruling did not write is GUESSED
+    (2.644's `ink_guess` shape, blue, both candidates); one the boxes' ruling also writes, without an ink guess of its own, is READ.
+    NEVER plain on the ink alone: with no box ruling, or one that itself guessed from ink, the page read's word stays blue."""
+    from tools.omr.staged.adjudicate import Ruling
     from tools.omr.staged.adjudicators.text import _ruling_from_the_page_read
     rows = [SimpleNamespace(id="obs:1", subject=_letter(A).subject), SimpleNamespace(id="obs:2", subject=_letter(B).subject)]
     got = [dict(text="pp", bbox=[5.0, 0, 9, 9], boxes_say="fp", row="obs:9", letters=[A, B]),
            dict(text="f", bbox=[50.0, 0, 59, 9], boxes_say="f", row="obs:8", letters=[])]
-    r = _ruling_from_the_page_read(got, rows)
+    boxes = Ruling(value=["fp", "f"], reason="assembled", detail={"words": [{"text": "fp"}, {"text": "f"}]})
+    r = _ruling_from_the_page_read(got, rows, boxes)
     assert r.value == ["pp", "f"]
     w = r.detail["words"]
-    assert w[0]["ink_guess"]["candidates"][1]["value"] == "fp" and w[0]["letters"] == ["obs:1", "obs:2"]
+    assert w[0]["ink_guess"]["candidates"][1]["value"] == "fp f" and w[0]["letters"] == ["obs:1", "obs:2"]
     assert "ink_guess" not in w[1]
+    # the nevers: no box ruling -> both blue; a box ruling that guessed its f from ink -> the f stays blue
+    assert all("ink_guess" in x for x in _ruling_from_the_page_read(got, rows).detail["words"])
+    guessed = Ruling(value=["f"], reason="assembled", detail={"words": [{"text": "f", "ink_guess": {"rule": "2.644"}}]})
+    assert all("ink_guess" in x for x in _ruling_from_the_page_read(got, rows, guessed).detail["words"])
