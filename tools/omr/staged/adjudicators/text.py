@@ -746,7 +746,7 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
         return Ruling(value=[], reason="no_letters",
                       detail={"letters": 0, "scope": "system"})
 
-    # ROADMAP 2.665 (switch OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE, built OFF): where the page-wide read (GATHER `Q.DYNAMIC_PAGE_READ`) speaks for
+    # ROADMAP 2.665 (switch OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE, default ON, landed 2026-12-26): where the page-wide read (GATHER `Q.DYNAMIC_PAGE_READ`) speaks for
     # EVERY letter that could reach this bar, the bar's dynamics are the page read's, INSTEAD of the per-bar box rules below; where any of
     # them was silent, everything below decides the bar exactly as today (connect, never guess).
     # r2: the per-bar box rules still read the bar, as a SECOND witness: a word they also spell, read by them without an ink guess, is

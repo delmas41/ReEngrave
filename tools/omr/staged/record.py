@@ -466,7 +466,7 @@ class Q(_Vocab):
     #: thickness measured at the dynamic. Filed by `dynamic_letters_ink.gather_dynamic_letters_ink` (GATHER, after the word reader); read
     #: only by `adjudicate_dynamic` with the switch ON. Decides nothing.
     DYNAMIC_LETTERS_INK = "dynamic_letters_ink"
-    #: ROADMAP 2.665 (switch `OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE`, built OFF): ONE printed dynamic read once, whole, from the page's own ink
+    #: ROADMAP 2.665 (switch `OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE`, default ON, landed 2026-12-26): ONE printed dynamic read once, whole, from the page's own ink
     #: (`dynamic_page_read.file_page`, called from `gather.gather_page_claims`, the page-wide pass): one row per read on its SYSTEM -- an
     #: observation whose value is the spelling (kind `dynamic`, detail `owner` = the bar it is printed under) or "" (kind `word`: letters of
     #: a word, no dynamic); an abstention (kind `silent`, `why`) where the ink cannot be read. detail `letters` = the glyph keys of every
@@ -1087,7 +1087,7 @@ class Q(_Vocab):
     #: `heads_refused`), `slashes` (claim row ids), `strokes` (how many slashes), `heads` (every usable glyph key on the stem), `head` (the one key the tremolo
     #: is written on), `stem` (the stem's page stroke ordinals). EXPORT writes `<tremolo type="single">strokes</tremolo>` on `head`. Decides no note, value or pitch.
     TREMOLO_BINDING = "tremolo_binding"
-    #: ROADMAP 2.672 (switch `OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, built OFF; nothing filed unset; `adjudicators/held_chord_ties.
+    #: ROADMAP 2.672 (switch `OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, default ON, landed 2026-12-26; nothing filed with the switch at 0; `adjudicators/held_chord_ties.
     #: adjudicate_held_chord_tie`, the rule in `held_chord_ties`): ONE VERDICT PER PAGE that holds a `Q.PAGE_ARC_BINDING` verdict, AFTER the arc
     #: binding and `Q.HEAD_STEM`: Sean's 2026-12-25 held-chord tie (two notes on one stem, held into the next chord on the same two lines or
     #: spaces, one of them read plainly tied across: the other is tied too, GUESSED). `value` = `{"chords": n, "guessed": n}`; `detail["ties"]`
@@ -2320,7 +2320,7 @@ class Q(_Vocab):
     INSTRUMENT = "instrument"
     SLOT_INDEX = "slot_index"
     PART_PARTITION = "part_partition"
-    #: ROADMAP 2.671 (switch `OMR_PART_TRANSPOSITION_FROM_ITS_NAME`, built OFF; nothing filed unset): the pitch THIS staff's own printed
+    #: ROADMAP 2.671 (switch `OMR_PART_TRANSPOSITION_FROM_ITS_NAME`, default ON, landed 2026-12-26; nothing filed with the switch at 0): the pitch THIS staff's own printed
     #: name states ("in B", "(Es)", "in F") -- READ TEXT, the staff's last `Q.MARGIN_LABEL` row. Subject: the staff. DECIDED (value:
     #: `{"pitch", "letter", "alter", "register", "instrument", "spelled", "label"}`; `instrument` None for a crook printed alone) or
     #: ABSTAINED with the exit word (`prints_no_pitch`, `no_label_read`, `a_timpani_tuning_is_not_a_transposition`, `pitch_word_not_read`,
@@ -2334,7 +2334,7 @@ class Q(_Vocab):
     PITCH = "pitch"                          # position + clef + key
     ACCIDENTAL = "accidental"                # respelled when the key settles
     PART_NAME = "part_name"
-    #: ROADMAP 2.671 (switch `OMR_PART_TRANSPOSITION_FROM_ITS_NAME`, built OFF; nothing filed unset): the staff's TRANSPOSITION -- its own
+    #: ROADMAP 2.671 (switch `OMR_PART_TRANSPOSITION_FROM_ITS_NAME`, default ON, landed 2026-12-26; nothing filed with the switch at 0): the staff's TRANSPOSITION -- its own
     #: printed pitch, or the pitch last printed for its PART (its decided slot) on an earlier or the same system, with the interval from
     #: `part_transposition.INTERVALS` and Sean's key-signature check for a woodwind. Subject: the staff. DECIDED (value: `{"instrument",
     #: "pitch", "register", "diatonic", "chromatic", "octave_change", "source"}`; a concert-pitch instrument decides all zeros) or

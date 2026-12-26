@@ -1,4 +1,4 @@
-"""ROADMAP 2.665 -- A DYNAMIC IS READ ONCE, WHOLE, FROM THE PAGE (switch `OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE`, built OFF).
+"""ROADMAP 2.665 -- A DYNAMIC IS READ ONCE, WHOLE, FROM THE PAGE (switch `OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE`, default ON, landed 2026-12-26).
 
 PATH: STAGED. GATHER (`file_page`, called from `gather.gather_page_claims`, the page-wide pass, after the word reader) reads each printed
 dynamic ONCE from the page's own ink and files one `Q.DYNAMIC_PAGE_READ` row per mark on its SYSTEM; the same pass claims the read
@@ -42,8 +42,8 @@ SWITCH = "OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE"
 
 
 def enabled() -> bool:
-    """`OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE` (ROADMAP 2.665), built OFF: on only for 1 / true / yes / on."""
-    return os.environ.get(SWITCH, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE` (ROADMAP 2.665), default ON, landed 2026-12-26 (landing run 10): ON unless set to 0, false, no or off; unset and empty are ON."""
+    return os.environ.get(SWITCH, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 DYNAMIC_WORDS = frozenset({"p", "pp", "ppp", "pppp", "f", "ff", "fff", "ffff", "mp", "mf", "sf", "sfz", "fp", "rf", "rfz", "sfp", "fz"})

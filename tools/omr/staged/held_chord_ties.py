@@ -1,5 +1,5 @@
 """ROADMAP 2.672 -- A HELD TWO-NOTE CHORD ON ONE STEM IS TIED ON BOTH NOTES OR ON NEITHER (switch `OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`,
-built OFF; allow-list: only 1, true, yes, on enable). PATH: STAGED (ADJUDICATE `adjudicators/held_chord_ties.adjudicate_held_chord_tie` files
+default ON, landed 2026-12-26; deny-list: only 0, false, no, off turn it off). PATH: STAGED (ADJUDICATE `adjudicators/held_chord_ties.adjudicate_held_chord_tie` files
 `Q.HELD_CHORD_TIE`; EXPORT `export._held_chord_tie_pairs` writes each guessed tie blue through the existing tie path).
 
 SEAN'S WORDS OWN IT (DECISIONS 2026-12-25 21:59 and 22:10; page-facts section 1). Asked whether the other note of a held two-note chord is always
@@ -47,8 +47,8 @@ MATE_WINDOW_HEAD_WIDTHS = 1.6
 
 
 def enabled() -> bool:
-    """`OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH` (ROADMAP 2.672), built OFF: only 1, true, yes or on enable (unset and empty are OFF)."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH` (ROADMAP 2.672), default ON, landed 2026-12-26 (landing run 10): ON unless set to 0, false, no or off; unset and empty are ON."""
+    return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _share(a0: float, a1: float, b0: float, b1: float) -> float:

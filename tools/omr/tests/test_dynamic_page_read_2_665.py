@@ -36,15 +36,15 @@ def _kinds(out):
 
 
 def test_switch_truth_table(monkeypatch):
-    """Built OFF, allow-list: unset, empty, 0, off are OFF; 1, true, yes, on are ON."""
+    """Landed ON 2026-12-26 (landing run 10), deny-list: unset, empty, 1, true, yes, on are ON; 0, off, false, no are OFF."""
     monkeypatch.delenv(DPR.SWITCH, raising=False)
-    assert DPR.enabled() is False
-    for v in ("", "0", "off", "false", "no", "2"):
-        monkeypatch.setenv(DPR.SWITCH, v)
-        assert DPR.enabled() is False, v
-    for v in ("1", "true", "yes", "on", " ON "):
+    assert DPR.enabled() is True
+    for v in ("", "1", "true", "yes", "on", " ON ", "2"):
         monkeypatch.setenv(DPR.SWITCH, v)
         assert DPR.enabled() is True, v
+    for v in ("0", "off", "false", "no", " OFF "):
+        monkeypatch.setenv(DPR.SWITCH, v)
+        assert DPR.enabled() is False, v
 
 
 def test_pp_boxed_fp_is_read_pp_by_the_pages_own_letters(cases, monkeypatch):

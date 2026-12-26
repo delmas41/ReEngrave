@@ -74,20 +74,21 @@ def _case_by_never(never):
 # ----------------------------------------------------------------------------------------------------------------------------------------
 # the switch
 
-def test_switch_is_built_off_and_allow_list(monkeypatch):
+def test_switch_is_on_unset_and_a_deny_list(monkeypatch):
+    """Landed ON 2026-12-26 (landing run 10): unset and empty are ON; only 0, false, no, off turn it OFF."""
     monkeypatch.delenv(H.ENV, raising=False)
-    assert not H.enabled()
-    for v in ("", "0", "false", "no", "off", "2"):
-        monkeypatch.setenv(H.ENV, v)
-        assert not H.enabled()
-    for v in ("1", "true", "yes", "on", "ON"):
+    assert H.enabled()
+    for v in ("", "1", "true", "yes", "on", "ON", "2"):
         monkeypatch.setenv(H.ENV, v)
         assert H.enabled()
+    for v in ("0", "false", "no", "off", " OFF "):
+        monkeypatch.setenv(H.ENV, v)
+        assert not H.enabled()
 
 
 def test_unset_files_nothing(monkeypatch):
-    """Unset, ADJUDICATE's run skips the quantity: no verdict at all (byte-identical record)."""
-    monkeypatch.delenv(H.ENV, raising=False)
+    """OFF (the switch at 0; landed ON, so unset is no longer OFF), ADJUDICATE's run skips the quantity: no verdict at all (byte-identical record)."""
+    monkeypatch.setenv(H.ENV, "0")
     case = CASES[next(iter(CASES))]
     log = _log_of(case)
     A.run(log, order=(Q.HELD_CHORD_TIE,))
@@ -350,7 +351,7 @@ def test_export_writes_only_where_the_two_notes_are_one_pitch(monkeypatch):
     assert [(k, w) for k, _e, w in got] == [(("a", "b"), ""), (("c", "d"), "held_chord_tie_pitches_differ")]
     got = E._held_chord_tie_pairs(_Rec(hct, {"a": "C5", "b": "C5"}, pairs=False))
     assert got[0][2] == "held_chord_tie_no_record_pairing"
-    monkeypatch.delenv(H.ENV)
+    monkeypatch.setenv(H.ENV, "0")
     assert E._held_chord_tie_pairs(_Rec(hct, {"a": "C5", "b": "C5"})) == []
 
 

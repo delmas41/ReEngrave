@@ -1,5 +1,5 @@
 """ROADMAP 2.671 -- the pitch a staff's own printed name states (STAGED ADJUDICATE; switch `OMR_PART_TRANSPOSITION_FROM_ITS_NAME`,
-built OFF: files nothing unset).
+default ON, landed 2026-12-26: files nothing with the switch at 0).
 
 The rule, the nevers and the CONVENTION ASSUMED block are `part_transposition`'s docstring; this module reads the staff's own last margin
 label (READ TEXT) into `part_transposition.read_named` and files one verdict per staff. It decides no interval and no carry.

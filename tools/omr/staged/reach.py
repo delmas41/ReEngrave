@@ -378,7 +378,7 @@ STAGE_OF_FILE = {
     # ROADMAP 2.644 (switch OMR_DYNAMIC_SPELLED_FROM_ITS_LETTERS_INK, landed ON 2026-12-25): files `Q.DYNAMIC_LETTERS_INK` from its hook line in `gather.gather()`;
     # its `ink_spelling` / `reading_for_word` are pure functions ADJUDICATE's `adjudicate_dynamic` calls.
     "dynamic_letters_ink.py": "GATHER",
-    # ROADMAP 2.665 (switch OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE, built OFF): files `Q.DYNAMIC_PAGE_READ` from `gather.gather_page_claims` (the page-wide pass);
+    # ROADMAP 2.665 (switch OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE, default ON, landed 2026-12-26): files `Q.DYNAMIC_PAGE_READ` from `gather.gather_page_claims` (the page-wide pass);
     # its `bar_reading` is a pure function ADJUDICATE's `adjudicate_dynamic` calls.
     "dynamic_page_read.py": "GATHER",
     # ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, LANDED ON 2026-12-25): files `Q.SIGN_BEFORE_NOTE_INK` from its hook line in `gather.gather()`
@@ -527,7 +527,7 @@ NOT_A_STAGE = frozenset({
     "not_dropped.py",
     # ROADMAP 2.458: pure helpers for `adjudicators/tremolo_binding.adjudicate_tremolo_binding` and the exporter's slash tremolos (the flag, the binder, the plan); files no row.
     "tremolo_note.py",
-    # ROADMAP 2.672: pure helpers and the switch (`OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, built OFF) for `adjudicators/held_chord_ties.adjudicate_held_chord_tie`
+    # ROADMAP 2.672: pure helpers and the switch (`OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, default ON, landed 2026-12-26) for `adjudicators/held_chord_ties.adjudicate_held_chord_tie`
     # and the exporter's `_held_chord_tie_pairs`; files no row of its own.
     "held_chord_ties.py",
     # ROADMAP 2.254. The OMR_HAIRPIN_REACH flag (read by `gather.gather_wedge_boxes` and `ownership._wedge_page_binding`): files no row.
@@ -867,7 +867,7 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.671. `part_transposition.py` is PURE (a margin label's text, a staff's instrument, clef, part mates and keys in; the pitch a
     # name prints, a staff's transposition, the interval table and a written note's sounding pitch out): it reads no record and files no
     # row -- `adjudicators/part_transposition` files `Q.TRANSPOSITION_NAMED`, `consequences.carry_part_transposition` files
-    # `Q.PART_TRANSPOSITION`, behind OMR_PART_TRANSPOSITION_FROM_ITS_NAME (built OFF).
+    # `Q.PART_TRANSPOSITION`, behind OMR_PART_TRANSPOSITION_FROM_ITS_NAME (default ON, landed 2026-12-26).
     "part_transposition.py",
 })
 

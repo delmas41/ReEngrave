@@ -1,5 +1,5 @@
-"""ROADMAP 2.672 -- the other note of a held chord on one stem is tied too (STAGED ADJUDICATE; switch `OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, built
-OFF: files nothing unset).
+"""ROADMAP 2.672 -- the other note of a held chord on one stem is tied too (STAGED ADJUDICATE; switch `OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, default
+ON, landed 2026-12-26: files nothing with the switch at 0).
 
 The rule, Sean's words, the nevers and where each value is read are `held_chord_ties`'s docstring. This module reads, for each plain tie the arc
 binding wrote on a page, the two chords it joins: each witness note's one chord mate on ITS STEM (read from the stem's ink), the four heads' lines

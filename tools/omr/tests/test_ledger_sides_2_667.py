@@ -49,7 +49,8 @@ def test_rule_a_reads_his_place(n, clean_env):
 
 @pytest.mark.parametrize("n", READS)
 def test_control_fails_off(n, clean_env):
-    """The control can fail: with the switch unset each of these reads one place out, as the pipeline does today."""
+    """The control can fail: with the switch OFF ("0"; rule A landed ON 2026-12-26) each of these reads one place out, as the pipeline did before."""
+    clean_env.setenv(LS.SIDES_ENV, "0")
     pos, why = _read(n)
     assert pos != int(DATA[n + "_sean"]), (n, pos, why)
     assert pos == int(DATA[n + "_pagepos"]), (n, pos, why)
@@ -72,8 +73,20 @@ def test_rule_b_changes_nothing_here(n, clean_env):
     assert _read(n)[0] == off[0]
 
 
-def test_switches_are_allow_list(clean_env):
-    for name, pred in ((LS.SIDES_ENV, LS.sides_enabled), (LS.STREAK_ENV, LS.streak_enabled),
+def test_rule_a_is_on_unset_and_a_deny_list(clean_env):
+    """Rule A landed ON 2026-12-26 (landing run 10): unset and empty are ON; only 0, false, no, off turn it OFF."""
+    assert LS.sides_enabled()
+    for v in ("", "1", "true", "yes", "on", "2"):
+        clean_env.setenv(LS.SIDES_ENV, v)
+        assert LS.sides_enabled(), v
+    for v in ("0", "false", "no", "off", " OFF "):
+        clean_env.setenv(LS.SIDES_ENV, v)
+        assert not LS.sides_enabled(), v
+    clean_env.delenv(LS.SIDES_ENV)
+
+
+def test_rule_b_and_part_2_stay_allow_list_off(clean_env):
+    for name, pred in ((LS.STREAK_ENV, LS.streak_enabled),
                        (LS.FAR_GUESS_INK_ENV, LS.far_guess_from_ink_enabled)):
         assert not pred()
         for v in ("0", "", "no", "off", "false", "2"):

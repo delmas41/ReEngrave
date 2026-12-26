@@ -55,7 +55,7 @@ class Consequence(str, Enum):
     #: own ink before a note that had none: that note and every later note of the same letter and octave in the bar carries it, as a boxed
     #: sign's does.
     APPLY_SIGN_READ_BEFORE_ITS_NOTE = "apply_sign_read_before_its_note"
-    #: ROADMAP 2.671 (switch OMR_PART_TRANSPOSITION_FROM_ITS_NAME, built OFF: its cause is never filed unset). The pitch a staff's own name
+    #: ROADMAP 2.671 (switch OMR_PART_TRANSPOSITION_FROM_ITS_NAME, default ON, landed 2026-12-26: its cause is never filed with the switch at 0). The pitch a staff's own name
     #: prints, or the one last printed for its part, gives the staff its transposition; a woodwind's key signature must agree.
     CARRY_PART_TRANSPOSITION = "carry_part_transposition"
     RECONCILE_DURATION = "reconcile_duration"  # meter settled

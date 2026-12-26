@@ -18260,7 +18260,7 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
                     held[fy0:fy1, fx0:fx1] = True
             return bool((crop & ~held).any())
 
-        # ROADMAP 2.665 (switch OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE, built OFF): each dynamic is read ONCE, whole, from the page's own ink, here on the
+        # ROADMAP 2.665 (switch OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE, default ON, landed 2026-12-26): each dynamic is read ONCE, whole, from the page's own ink, here on the
         # page-wide pass (`dynamic_page_read.file_page` files `Q.DYNAMIC_PAGE_READ`); where every read of a run's place speaks (none silent), the run
         # claims what was READ -- a dynamic its read ink, a word's letters as the word's -- in place of the run's boxes. A silent place: as today.
         from . import dynamic_page_read as _DPR

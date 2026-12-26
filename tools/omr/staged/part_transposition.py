@@ -1,5 +1,5 @@
 """ROADMAP 2.671 -- each part's TRANSPOSITION read from its printed name, stored, carried along the part, and written into the file
-(STAGED; switch `OMR_PART_TRANSPOSITION_FROM_ITS_NAME`, built OFF: unset, nothing is filed and the written file is byte-identical).
+(STAGED; switch `OMR_PART_TRANSPOSITION_FROM_ITS_NAME`, default ON, landed 2026-12-26: at 0, nothing is filed and the written file is byte-identical).
 
 THE RULE, as a musician says it: a part plays in the key its printed name says ("in B", "(Es)", "in F"), and that holds for the same
 player's staff on every later system and page until the page prints another pitch for that part. Where a woodwind's own key signature
@@ -59,8 +59,8 @@ ENV = "OMR_PART_TRANSPOSITION_FROM_ITS_NAME"
 
 
 def enabled() -> bool:
-    """`OMR_PART_TRANSPOSITION_FROM_ITS_NAME`, default OFF (allow-list: only 1/true/yes/on turns it on)."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_PART_TRANSPOSITION_FROM_ITS_NAME`, default ON, landed 2026-12-26 (landing run 10): ON unless set to 0, false, no or off; unset and empty are ON."""
+    return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 # ── the interval table: DATA, one place ────────────────────────────────────────────────────────────────────────────────────────────

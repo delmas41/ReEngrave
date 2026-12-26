@@ -830,7 +830,7 @@ _INK_GUESS_IDS: Set[str] = set()
 
 
 def _held_chord_tie_pairs(rec: "Record") -> List[Tuple[Tuple[str, str], Dict[str, Any], str]]:
-    """ROADMAP 2.672 (`OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, built OFF; nothing is filed with it off): THE ONE EXPORT READER of `Q.HELD_CHORD_TIE` --
+    """ROADMAP 2.672 (`OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, default ON, landed 2026-12-26; nothing is filed with it off): THE ONE EXPORT READER of `Q.HELD_CHORD_TIE` --
     `[((start, stop), entry, why)]` for every guessed tie of a held chord on one stem, `why` "" where it is written and the word it is not written
     for (the record names no tie pair at all, so ties are paired the old way; the page pass is off; the two notes are not written at one pitch --
     never a pitch changed by the tie carry). `_arc_reading` adds the written ones to the file's ties; `_arc_follows_guess_index` makes them blue."""
@@ -912,7 +912,7 @@ def _arc_follows_guess_index(rec: "Record") -> Dict[str, List[Dict[str, Any]]]:
                     "stage": "ADJUDICATE", "rule": ig.get("rule"), "quantity": Q.ARC_KIND, "role": role, "word": ig.get("word"),
                     "run": str(r_.get("row")), "candidates": [{"value": k, "support": 1.0} for k in ig.get("candidates") or ()],
                     "chosen": {"value": r_.get("kind")}, "why": ig.get("why")})
-    # ROADMAP 2.672 (`OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, built OFF): the other note of a held chord on one stem, tied by Sean's rule -- GUESSED: its tie
+    # ROADMAP 2.672 (`OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, default ON, landed 2026-12-26): the other note of a held chord on one stem, tied by Sean's rule -- GUESSED: its tie
     # element and its two notes blue, carrying the rule, its witness tie and the stem evidence (`_held_chord_tie_pairs`, the written ones only)
     from . import held_chord_ties as _hct
     for (s_, t_), e_, why_ in _held_chord_tie_pairs(rec):
@@ -1650,7 +1650,7 @@ class StaffRun:
     #: own, taken from the part it continues (`_connect_unnamed_staff_kind`); None with the flag off, for a named staff, or where the part
     #: does not settle it. Never a name: `<part-name>` and every reader of `name` are untouched.
     kind_from_part: Optional[str] = None
-    #: ROADMAP 2.671 (switch `OMR_PART_TRANSPOSITION_FROM_ITS_NAME`, built OFF): `(diatonic, chromatic, octave change)` this staff's
+    #: ROADMAP 2.671 (switch `OMR_PART_TRANSPOSITION_FROM_ITS_NAME`, default ON, landed 2026-12-26): `(diatonic, chromatic, octave change)` this staff's
     #: `Q.PART_TRANSPOSITION` writes as `<transpose>` (None: unknown, as written, or the switch off); `transposition_mark`: the reason a
     #: red "transposition?" stands over its first bar (name and key disagree, a pitch printed and not read ...), else None.
     transposition: Optional[Tuple[int, int, int]] = None
@@ -1783,7 +1783,7 @@ def _insert_transpose(attrs_xml: str, indent: str) -> str:
 
 
 def part_transposition_enabled() -> bool:
-    """ROADMAP 2.671: `OMR_PART_TRANSPOSITION_FROM_ITS_NAME`, default OFF (`part_transposition.enabled`, one predicate)."""
+    """ROADMAP 2.671: `OMR_PART_TRANSPOSITION_FROM_ITS_NAME`, default ON, landed 2026-12-26 (`part_transposition.enabled`, one predicate)."""
     from . import part_transposition as _PT
     return _PT.enabled()
 
@@ -4844,7 +4844,7 @@ def _arc_reading(rec: Record) -> Dict[str, Any]:
             counts.append(("page_arc_kind_unread_runs_to_draw", n))
     hct = _held_chord_tie_pairs(rec)
     if hct:
-        # ROADMAP 2.672 (`OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, built OFF): the guessed tie of a held chord's other note joins the file's ties (blue through
+        # ROADMAP 2.672 (`OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, default ON, landed 2026-12-26): the guessed tie of a held chord's other note joins the file's ties (blue through
         # `_arc_follows_guess_index`); never over a pair already named; each one not written counted by its word
         n = 0
         for key, _e, why in hct:

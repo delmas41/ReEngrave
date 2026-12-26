@@ -960,7 +960,7 @@ ORDER: Tuple[str, ...] = (
     # nowhere in its ancestry and there is no cycle.
     Q.PART_KEY,
     Q.KEY_SIGNATURE,
-    # ROADMAP 2.671 (switch OMR_PART_TRANSPOSITION_FROM_ITS_NAME, built OFF): the pitch a staff's own printed name states. Reads only its
+    # ROADMAP 2.671 (switch OMR_PART_TRANSPOSITION_FROM_ITS_NAME, default ON, landed 2026-12-26): the pitch a staff's own printed name states. Reads only its
     # GATHER margin label, so it could run anywhere; beside the header facts because its one consumer (EVALUATE's carry) reads them too.
     # Files nothing unset.
     Q.TRANSPOSITION_NAMED,
@@ -1139,7 +1139,7 @@ ORDER: Tuple[str, ...] = (
     # already decided rather than having to move it.
     Q.HEAD_STEM,
     Q.STEM_VALUE,
-    # ROADMAP 2.672 (switch OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH, built OFF): the other note of a held chord on one stem is tied too. AFTER the
+    # ROADMAP 2.672 (switch OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH, default ON, landed 2026-12-26): the other note of a held chord on one stem is tied too. AFTER the
     # arc binding (`Q.PAGE_ARC_BINDING`, its plain ties) and the head-stem join (`Q.HEAD_STEM`, the box verdict it reports beside its ink join);
     # nothing in ADJUDICATE reads it (EXPORT does). Files nothing unset.
     Q.HELD_CHORD_TIE,

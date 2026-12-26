@@ -2764,7 +2764,7 @@ def _system_concert_key(log: Log, sub: Subject, used: List[str]) -> Optional[int
             "no key signature, no clef and no part.",
       fires_unsettled=True)     # a staff whose own name prints no pitch takes its part's (the carry); unset its cause is never filed
 def carry_part_transposition(log: Log, subject: Subject, named: Verdict) -> List[Verdict]:
-    """ROADMAP 2.671 (`OMR_PART_TRANSPOSITION_FROM_ITS_NAME`, built OFF). A part plays in the key its printed name says, and that holds
+    """ROADMAP 2.671 (`OMR_PART_TRANSPOSITION_FROM_ITS_NAME`, default ON, landed 2026-12-26). A part plays in the key its printed name says, and that holds
     for the same player's staff on every later system and page until the page prints another pitch for that part (FROM REFERENCES:
     Forsyth, "at a change of key the name of a new crook is inserted in the part"). It FOLLOWS: a crook holds until changed. The part is
     the staff's DECIDED slot. NEVER across parts, never past a pitch printed and not read, never where the part's staves print two

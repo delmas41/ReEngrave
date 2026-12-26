@@ -51,8 +51,9 @@ def _on(name: str) -> bool:
 
 
 def sides_enabled() -> bool:
-    """`OMR_LEDGER_LINE_TAKEN_ONLY_WHEN_NEITHER_SIDE_SHOWS_IT`, built OFF (allow-list)."""
-    return _on(SIDES_ENV)
+    """`OMR_LEDGER_LINE_TAKEN_ONLY_WHEN_NEITHER_SIDE_SHOWS_IT`, default ON, landed 2026-12-26 (landing run 10): ON unless set to 0, false, no or off;
+    unset and empty are ON. (The streak rule and the far guess stay OFF, allow-list, through `_on`.)"""
+    return os.environ.get(SIDES_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def streak_enabled() -> bool:

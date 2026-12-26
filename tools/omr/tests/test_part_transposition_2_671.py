@@ -38,15 +38,16 @@ def _fx():
 
 
 # ── the switch ────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
-def test_switch_is_off_unset_and_allow_list(monkeypatch):
+def test_switch_is_on_unset_and_a_deny_list(monkeypatch):
+    """Landed ON 2026-12-26 (landing run 10): unset and empty are ON; only 0, off, no, false turn it OFF."""
     monkeypatch.delenv(PT.ENV, raising=False)
-    assert PT.enabled() is False
-    for v in ("", "0", "off", "no", "false", "2"):
-        monkeypatch.setenv(PT.ENV, v)
-        assert PT.enabled() is False
-    for v in ("1", "true", "YES", "on"):
+    assert PT.enabled() is True
+    for v in ("", "1", "true", "YES", "on", "2"):
         monkeypatch.setenv(PT.ENV, v)
         assert PT.enabled() is True
+    for v in ("0", "off", "no", "false", " OFF "):
+        monkeypatch.setenv(PT.ENV, v)
+        assert PT.enabled() is False
 
 
 # ── what a name prints: the real labels ───────────────────────────────────────────────────────────────────────────────────────────
@@ -505,9 +506,10 @@ def _log_with(rows):
 
 
 def test_unset_files_nothing(monkeypatch):
+    """The OFF arm: the switch at 0 (landed ON, so unset is no longer OFF)."""
     from tools.omr.staged import adjudicate, adjudicators  # noqa: F401
     from tools.omr.staged.record import Q
-    monkeypatch.delenv(PT.ENV, raising=False)
+    monkeypatch.setenv(PT.ENV, "0")
     log = _log_with(_fx()["f013"][:24])
     adjudicate.run(log, order=(Q.TRANSPOSITION_NAMED,))
     from tools.omr.staged.record import Subject
