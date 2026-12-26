@@ -286,7 +286,7 @@ failure in the shared run is traced to its lane and that lane is dropped.
 (2) Before any page read a lane replays each rule ALONE against Sean's
 judged answers and drops what fails; its page reads come LAST, once, on its
 final code -- only the pages its dry run changes plus one control -- and are
-the proof; the manager scores the saved files. (3) At most two lanes are in their test-and-read phase on the
+the proof; the manager scores the saved files. (3) At most three lanes are in their test-and-read phase on the
 machine at once. `[6.10]`
 
 **Tests.** `pytest -m "not slow" tools/omr/tests` is the fast tier; a new
