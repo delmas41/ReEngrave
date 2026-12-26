@@ -7414,3 +7414,46 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - WHAT THE MANAGER DID WITH IT: the ranges went to lane 2.671 as the data of Sean's range test for an unmarked horn in C or B
   in treble clef, each decision to store its witness notes and margin; the horn in bass clef STAYS HELD (no transposition
   written, the part marked) and the lane counts how many horn staves in bass clef our pages hold before anything is built.
+
+## LANE 2.670 CLOSED AFTER TWO ROUNDS (21:07): the small curve-by-its-columns rule reads ONE lost tie; the curve is rarely what is missing -- chords, two voices on a staff and unsure head places are
+- Sean, 2026-12-25: "Start small clean version". Opus lane, branch `lane-2.670` at ae3967d84 (work in progress, switch
+  `OMR_UNATTACHED_CURVE_BY_ITS_COLUMNS` OFF, NOT landable, not merged: `staged.check` open on the branch, no EXPORT
+  connection, no registry rows, no tests). STAGED ADJUDICATE only. Dry runs on the saved fresh-1225 records; no page reads.
+  The manager checked the branch head and the scratch outputs exist (`l2670/dv_*`, `score_*`, crops); the counts below are
+  the lane's, not re-run. Litolff truth is carried.
+- CAUSE (the lane's): the lost ties this rule can reach are not lost because nothing joins the curve to its notes. Of the
+  probe's 12 "own" lost ties only 5 are curves the binder left unattached; 7 have both ends bound and the kind refused
+  because the two heads' places disagree or are unread. What stops the rest is upstream: a CHORD (two heads side by side or a
+  second, so "which column" and "which member" have no single answer), TWO VOICES on one staff (the other voice's notes
+  stand between the tied notes), a HEAD PLACE unread, blue or missing from its column.
+- PROCESS LESSONS: (1) Probe DC's dry run counted every unwritten curve as unattached, kind refusals included: a probe's
+  "reads X" must be counted on the population its rule is defined on. (2) Probe DC paired curves to his notes with a matcher
+  that named the wrong chord member twice (Clarinet 84, Horn 86: both are the UPPER ties, already right in the file): a
+  "reads X" built from a matcher needs a crop look on each case before it opens a lane. The proof-of-reach line of 2.670
+  ("11 Litolff + 1 Brahms") was wrong on both counts.
+- ROUND 1 (the rule with every never): 2 reads, both ties already right in the file; file change 0. Six of the eight lost
+  ties that reach the rule were stopped by "the bar must add up".
+- ROUND 2 (the manager's next measurements): the bar test removed, or replaced by "nothing of the voice stands between in
+  ink": 4 reads; with the end found by the nearest head's own ink: 5 reads; right ties changed 0, wrong ties written 0, no
+  write outside his truth. Of the five: two already right (Litolff Clarinet 84, Horn 86); Brahms Violin 16 a lost tie made
+  right; Brahms Viola 11 the right curve on a note whose pitch is already wrong (its accidental); Brahms Horn 8 on a head
+  already unread or wrong. Proof of reach, best variant: Litolff 0, Brahms 1, Novello 0 (too few attached ties on a page to
+  measure from). No measurement from the curve's own ink separated the true ties inside the abstain groups.
+- THE ABSTAINS BY WHAT THEY SHARE (the lane's look, three crops a group): "a note or rest stands between" -- two voices on
+  one staff, or a chord with a second split into two columns; "end not beside its note" -- a tie drawn outside a chord, or
+  its note not among the column's heads; "no column near an end" -- seconds or offset heads put the column's x off the tie's
+  end, and curves at a system's edge; "two columns fit" -- crowded 6/8 and 9/8 bars (Brahms); "two notes could be the tied
+  one" -- a dyad with the tip between the two heads.
+- "THE SURE NOTE SETS THE TIED NOTE" (Sean 12-25 12:07, 12:34), COUNT ONLY, by the manager's summary of the ruling (the lane
+  did not read the two lines in full): of 6 kind refusals with both ends bound it would apply to 2 (both Litolff Horn 103),
+  not to 2, cannot tell 2; of 29 ties written on a head already wrong it would apply to 5 (Litolff Horn 87, Flutes 53,
+  Bassoons 52, 54; Brahms Viola 63), not to 17 (most have BOTH heads blue or wrong), cannot tell 7. About 7 cases on these
+  reads: small, and smaller than the cases where both heads are unsure.
+- CAUSES FOR THE LOSS LEDGER (2.601), each by its first cause: a chord or a second read as two columns or its member not
+  told apart (Litolff Oboe 293, 294, Clarinet 158, and most of "no column" and "two notes"); two voices on one staff (Brahms
+  Clarinet 10; most Brahms "two columns" and "between"); a head place unread, blue or in conflict (6 kind refusals + 29 ties
+  on a wrong head); a head missing from its column or owned by another staff (Litolff Viola 231); an accidental under a
+  right tie (Brahms Viola 11); a bar whose lengths were misread (Brahms Viola 11 adds to 3.5 of 4.5; whole rests counted as
+  4 beats in 9/8, Clarinet 10; a rest unread, Violin 16).
+- CLOSED: two rounds, the second brought one tie. The stage-by-stage trace of every tie and slur (Trace DE, started on
+  Sean's "something is killing these down the line") carries the question on.
