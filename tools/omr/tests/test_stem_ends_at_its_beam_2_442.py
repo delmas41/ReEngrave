@@ -45,6 +45,7 @@ def _view(d):
 
 def _count(h, on, monkeypatch):
     monkeypatch.setenv(BS.STEM_ENDS_AT_ITS_OWN_BEAM_ENV, "1" if on else "0")
+    monkeypatch.delenv(BI.END_NOTE_KEEPS_ITS_BEAM_ENV, raising=False)     # 2.663 rule A reaches these three heads too (its own test pins it)
     views = [_view(v) for v in h["views"]]
     roles = {int(k): v for k, v in h["roles"].items()}
     got = BS.beam_count(views, roles, h["head_box"], h["side"] if h["side"] in ("up", "down") else None, finder_stem=h["finder_stem"],
