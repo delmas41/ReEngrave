@@ -8002,3 +8002,32 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   read of it. Judged Brahms sample answers not replayed (Sean 12-25: "Stop it").
 - STILL OPEN from round 2: a false head on the "e" of "sempre" (head + dynamic ink 162 -> 360 px, no written note
   changes); "sempre piu p" / "p cresc." / "piu f" held in code (their three questions are already in the question register from round 2).
+
+## SHARED LANDING RUN 10 (04:28, landings 34-37): transposition, chord ties, the gentle ledger-line rule and dynamics-read-once landed together on ONE fast tier; main c9c4f6aa4; the full re-gather 20261226-night started on it
+- Sonnet conductor, isolated worktree. Merged in order `lane-2.671` (87a5755d2), `lane-2.672` (c8838d704), `lane-2.667`
+  (910640e1d), `lane-2.665` (2b4ace79d); none dropped. ON by default now (deny-list): `OMR_PART_TRANSPOSITION_FROM_ITS_NAME`,
+  `OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, `OMR_LEDGER_LINE_TAKEN_ONLY_WHEN_NEITHER_SIDE_SHOWS_IT`,
+  `OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE`. Still OFF: `OMR_HOLLOW_HEAD_STREAK_STANDS_ON_A_LINE`, `OMR_FAR_UNREAD_GUESS_AT_ITS_INK`.
+- CHECKED BY THE MANAGER ON MAIN: all four lane tips are ancestors of origin/main c9c4f6aa4 (`git merge-base
+  --is-ancestor`); the tier log's own last line "15782 passed, 15 skipped, 6 xfailed, 24 warnings in 1140.51s (0:19:00)"
+  (second full run; the first gave 2 failed, both registry rows for the chord-tie reader: `held_chord_ties._Page` named in
+  `head_place_ink.INK_READERS`, four `held_chord_tie` page rows in `meaning.KNOWN_GAPS`); the proof read's score file
+  `land-1226/bt.txt` read by the manager.
+- THE PROOF READ (the four switches ON together for the first time): pocket Litolff pp 2, 8, 10, nothing set in the
+  environment, all five stages, against the same pages with all four off -- his answered bars (corrected 12-24 copy):
+  every kind right -> wrong 0, unwritten -> wrong 0, right -> gone 0; pitch wrong -> right 2, tie wrong -> right 4, dynamic
+  wrong -> right 5 and unwritten -> right 2, staccato wrong -> right 1.
+- THE OPEN-FINDINGS NUMBER WENT UP, 253 -> 256 (the manager's ruling, ours; ROADMAP 2.675): three finding lines the lanes'
+  own runs could not show because their switches were OFF. Two are the check's blind spot (`interval_no_row`,
+  `interval_no_row_for_this_clef` are returned through `"interval_" + why`, which the reason-word check cannot see); one is
+  real debt (the chord-tie rule reads its mate's tie from the old reader's `tie_pair`). The conductor's check run was on the
+  commit before its last two registry rows; NOT re-run on c9c4f6aa4.
+- PROCESS LESSONS (ours): (1) a lane built OFF runs `staged.check` and the registry tests with its switch ON before it is
+  called ready -- 23 stale "built OFF" lines, three finding lines and two registry rows all surfaced only at the landing.
+  (2) The night script's wait (`pgrep -f ...lane_report`) was held by two 13-hour-old wait loops of this session's own
+  agents, each a `while pgrep -f "...lane_report --flag ..."` that matches its own command line and never ends; stopped
+  by pid, the re-gather then took its lock. No brief may contain such a loop; wait on a pid or a status file.
+- THE RE-GATHER: 20261226-night, full-size Litolff (`imslp575951`) pages 0-15 then Brahms 0-26, through infer, worktree
+  `overnight-20261226-night` pinned to c9c4f6aa4, raw and logs `~/Desktop/ReEngrave-measure-raw-1226/night` (`night.log`
+  ends `ALLDONE ok`). Lock taken 04:27 MST; the 12-23 night took 13 h 17 min. It holds `heavy-job.lock.d` and the replay
+  lock: no page read, proof read or lane read is started beside it.
