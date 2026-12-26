@@ -6830,3 +6830,36 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   the hollow head / the beam-end note wins?
 - NOT VERIFIED: the whole fast tier (not run, by rule); the fresh gathers (2.664 was not finished; the saved gathers were
   used in both arms); whether the three Litolff specks sit in spaces; the Litolff truth is carried, not approved.
+
+## THE NOTE-LENGTH FIXES, THE CLOSING READ WITH THE TWO CLEAN RULES ALONE (ROADMAP 2.663, 17:26): the beam rule is clean and goes to landing; the speck-of-white rule takes the blue off one invented note and goes back for a round
+- CAUSE (of the one bad case; the closing agent's trace, the crop looked at by the manager): on full-size Litolff p5 a tremolo
+  slash across the stem of two hollow halves is boxed as a head (`glyph/5/1/8/11/2`, an older invented note, blue in both
+  arms before). Rule B reads it as a hair of white and writes a blue guess; `share_stem_value` then writes the stem's half
+  over the guess, PLAIN. An invented note went from flagged to unflagged. His 2026-12-23 page fact already says what it is
+  (a slash is on BOTH sides of its stem).
+- PROCESS LESSON: the lane's own compare missed it twice -- it listed the head as "pitch not in his bar" and its blue test
+  did not see blue that came from the bar sum. A blue->plain change on a note his bar does not hold is looked at on the
+  page before a rule is called clean; "not in his bar" is not "nothing to check".
+- THE READ (saved gathers, five stages, A and B on against every switch unset; the closing agent's compare, attribution by
+  each rule's own trace key, no A-only or B-only run): Litolff pp 1,3 six heads change, pp 2,5,9 six, pp 7,8 one; Brahms
+  pp 1,4 and Novello pp 4,5,8 written files byte-identical to main. Lost->right 8 (rule A 5: Oboes p1 twice, Violin p3
+  twice, Viola p9; rule B 3: Oboes p1, Flutes p2 twice), right->wrong 0. Blue->plain: A three right on the page (Viola p1
+  and Cello p5 by crop, plus the lost->right ones), B one right (Violin p5, in his bar), B ONE NOT RIGHT (the slash above).
+  Litolff p7 Horn keeps its blue for pitch; only its length's blue went.
+- JUDGED REPLAY, A and B only (`lane-report-AB/report.txt`, lines read by the manager): "LANDING CHECK: judged
+  right->wrong 0, unwritten->wrong 0"; "BAR TRUTH CHECK: right->wrong 0, unwritten->wrong 0 (scored: litolff p2,4,6,8,9,10;
+  brahms p4; NOT SEEN: litolff p3; brahms p1)". The Brahms p14 dot (rule C) is gone from it. The one "value right->gone" on
+  pocket Litolff p6 Clarinet bar 167 is still there under A: rule A made two quarters in that bar eighths, right by his bar;
+  the note that "went" is a wrong-pitch eighth that moved, in a bar he marked unread -- the closing agent's reading, from a
+  page crop, NOT from a tile of the written file.
+- CHECKED BY THE MANAGER: the five written files against main's (three differ, Brahms and Novello the same, sizes as
+  reported); the two closing lines of the replay; the slash crop (a black slash across the stem under two hollow heads).
+- DECISION (the manager's, under his 12-14 "land anything that is finished" and 12-23 "land the land and count the loss"):
+  rule A `OMR_END_NOTE_KEEPS_ITS_BEAM` goes to landing ON; rule B goes back for one round -- a head it has guessed keeps its
+  blue when the stem then gives it a value -- and lands after. C, H stay OFF; S waits on his answer.
+- FOR THE LOSS LEDGER, by cause: a tremolo slash across a stem boxed as a notehead (Litolff p5 Violin; the 2.624 slash rule
+  does not refuse it); the lane report's "neither arm reproduces the record" control (OFF 18 / ON 24 of 9,275) -- the tree
+  moved since the 12-20 record.
+- NOT VERIFIED: an A-only read (the landing's proof read takes it); why rule A's trace is on the flagged Viola eighth of p1
+  (the result is right by the crop); the Brahms "words -3" in the replay (thought to be the word reader not repeating); the
+  Litolff truth is carried, not approved.
