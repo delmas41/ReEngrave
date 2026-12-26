@@ -8389,3 +8389,46 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: every count but the first is on the 12-25 reads; step 3's ink is an older binarised cache; no 2.653
   reading was checked on the print; its 37 readings on notes outside his truth are unchecked; how the written file
   carries a blue note's two spellings was read from the code, not traced; Novello not looked at.
+
+## PROBE DG, ROUND 3 (15:07, 2026-12-26; ROADMAP 2.677): round 2's "no sharp shape" rule FAILS once its control can fail (the page's natural shape fits real sharps); what survives is a sign read by its own ink shown first on its blue note (reads 4, changes 0); 12 signs no reader has are all CROWDED against another mark
+- A fresh Opus agent, read-only, 23 minutes; scripts and data in the scratch folder `probe-DG-r3/` (`step1.py`, `ctrl1.py`,
+  `score1.txt`, `step2.py`, `step2b.py`, `step3.py`, `step4.py`; sheets `ties_outside_truth_12.png`, `no_reader_12_a.png`,
+  `no_reader_12_b.png`). STAGED. Its harness re-ran the page's-own-sign-shapes reader (2.653) from saved page ink and
+  matched the record on 1,337 of 1,337 rows. The manager looked at `ties_outside_truth_12.png` (Brahms p0: a natural
+  plainly before a B under three flats, written B-flat blue; Novello p5: a flat before a G, written G blue) and recounted
+  nothing.
+- CAUSE (the probe's): on 14 of the 25 lost Litolff signs the written file already carries his spelling as a blue guess and
+  shows the other first. Where the own-ink reader (2.638) ties a sign to a note, the note's spelling is still filed by the
+  key rule at EVALUATE as DECIDED ("from the key signature"), and EXPORT lists that first and the signed one second -- so
+  nothing downstream may choose the sign. PROCESS LESSON (the probe's): a rule whose control "cannot fail here" passed
+  round 2 only because those pages print no sharps; and read the written file's candidates before looking for a new reader.
+- THE NO-SHARP-SHAPE RULE, WHERE IT CAN FAIL: each page's shapes rebuilt with its own sharps left out, on pages that print
+  sharps -- real sharps named NATURAL: Litolff 4 (130 naturals named right), Brahms 14 (147 right); real sharps named flat
+  0 and 0. Naturals left out: real naturals named flat 117 Litolff, 62 Brahms (+50 named sharp). Flats left out: 0 named
+  another kind. The rule as worded reads 2 and CHANGES 1 RIGHT NOTE (Brahms p4 Bassoon 64): DEAD. Narrower (a flat only,
+  on a page with no sharp shape): reads 1. Too small. A page lacking one shape needs THAT shape, from somewhere.
+- 2.638's BLUE TIES, traced in the written file: 13 rows on 9 of his notes -- 5 notes plain and right (the sign agrees);
+  4 blue with the key's spelling first and his second (Litolff Clarinet 101, Oboe 231, Clarinet 223, Violin 229): the
+  signed spelling is his 4 of 4. Off his notes: 12 rows; the two blue notes (Brahms p0, Novello p5) show the sign plainly
+  on the print. The route that keeps rule [3.3]: the key rule goes SILENT where a sign read from its own ink is tied to
+  that note (two answers fit), INFER chooses the signed spelling, labelled blue; EXPORT unchanged. Reads 4, changes 0,
+  invents 0. Whether the key rule going silent there disturbs another note was not checked.
+- PUT TO SEAN (12-26 afternoon): when a sign is seen before a note and the note is blue, which spelling shows first --
+  with the sign, or as the key gives it. Picture `out/print/2677-r3/which_spelling_first.png`.
+- THE KIND READERS DISAGREE: his notes with a sign tied by its box -- Litolff 389 (plain right 293, plain wrong 2, blue
+  right 86, blue wrong 8), Brahms 362 (327 / 0 / 32 / 3). Both plain wrong sit in one pattern (written natural, detector
+  flat, shape check flat: Bassoon 84, Clarinet 221) that holds 6 right; the same pattern on Brahms is 34 of 34 right;
+  making it blue undoes 2.266b: NOT PROPOSED. The filled-natural pattern (7 on Litolff, 0 on Brahms) is ALREADY blue with
+  both kinds, the stroke reader's first: natural right 5, stroke reader right 2; putting natural first is a vote between
+  readers of one ink ([4.7]): DEAD.
+- CLARINET 155 AND THE CHORD LAYOUT: the natural is read as a flat, its height taken from a flat's anchor in a tall box,
+  1.9 places low, so both signs land on the lower note and 2.473's "one note, one sign" never runs. The layout as a feed
+  (only where the two signs' right edges stand half a space apart): reads 1, changes 0 of 47, invents 0. Edges were BOX
+  edges here; 2.653 already files the ink edges.
+- THE 12 NO READER HAS (the probe's reading of grey clips): two sharps stacked in one tall box (Clarinet 296, 302); a sign
+  against a barline or its head, the barline taken for an upright (Clarinet 149, 283, Bassoons 52, Violin 170); a second
+  sign of the column merged into the first or boxed twice (Bassoon 170, 221, Violin 168); a thin natural read as two
+  level uprights (Bassoons 49); the step-3 pattern (Clarinet 221); a sharp plainly printed on a page with no sharp shape,
+  its box dropped by the shape limits (Clarinets 18). What nine of them share: ANOTHER MARK'S INK IN THE SIGN'S BOX.
+- NOT VERIFIED: the full-size Litolff truth is carried; the two off-truth blue notes and the groups of 12 are the probe's
+  look; step 4's edges are box edges; Novello only looked at; Brahms p0 not re-run (no saved ink).
