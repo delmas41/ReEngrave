@@ -352,3 +352,10 @@ def test_export_writes_only_where_the_two_notes_are_one_pitch(monkeypatch):
     assert got[0][2] == "held_chord_tie_no_record_pairing"
     monkeypatch.delenv(H.ENV)
     assert E._held_chord_tie_pairs(_Rec(hct, {"a": "C5", "b": "C5"})) == []
+
+
+def test_the_blue_reason_word_is_ours_not_a_word_of_his():
+    """The guess's reason word written beside the blue tie is OUR word: the bar-truth scorer counts it as neither right, wrong nor extra
+    (the first judged replay scored it six times as an extra word of his, p2 Oboes 44, p9 Flute 251, Bassoon 259, Oboe 270, p10 Flute 292-293)."""
+    from tools.omr.staged import bar_truth as BT
+    assert H.WORD in BT.OUR_BLUE_REASON_WORDS
