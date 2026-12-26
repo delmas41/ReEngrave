@@ -6863,3 +6863,29 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: an A-only read (the landing's proof read takes it); why rule A's trace is on the flagged Viola eighth of p1
   (the result is right by the crop); the Brahms "words -3" in the replay (thought to be the word reader not repeating); the
   Litolff truth is carried, not approved.
+
+## THE TRUTH PAGES READ AFRESH ON TODAY'S MAIN (ROADMAP 2.664, 18:36): 552 first losses, not 615 -- the saved gathers were hiding 63 marks that landed readers already read
+- CAUSE (of the difference): the gathers of 12-21/22 held no rows of GATHER readers landed after them; re-reading them through
+  today's later stages could not add what GATHER had never filed. PROCESS LESSON: a loss count is taken on a gather made after
+  the last landed GATHER reader (ROADMAP 2.601's rule since this morning); the fresh gathers are now the ones every lane and
+  probe reads from.
+- WHAT WAS RUN (a Sonnet conductor, about five hours, tree 9cf6723b0, no tracked file changed): five gathers one at a time
+  (full-size Litolff pp 0,1,3 / 0,2,5,9 / 0,7,8; Brahms pp 0,1,4 with the cell map its 12-22 record names; Novello pp 4,5,8),
+  each then read through all five stages with every switch unset, LilyPond returned 0 on all five, then the ledger by cause
+  with this morning's commands. Files: scratch `fresh-1225/` -- `<name>.gathered.json`, `<name>.main.*`, `ledger/`,
+  `side_by_side.txt`, `counts.txt`, `status.txt`.
+- TOTALS, first losses + hanging, this morning -> fresh: Litolff 433 + 218 -> 377 + 203; Brahms 182 + 75 -> 175 + 66. Both
+  publishers: 615 + 293 -> 552 + 269.
+- WHAT MOVED (Litolff | Brahms, first + hanging): slash 26 -> 9 | 1; sf with the s not read 18 -> 8 | 3 -> 1; dynamic letters
+  miscounted 18 -> 12 | 5 -> 3; head placed a line or space off 61+40 -> 51+31 | 5+17 -> 4+15; extra note 23+11 -> 18+11;
+  head not written, other refusal or never boxed 20+31 -> 19+30 | 4+9 -> 2+3; accidental not carried through a tie 5+13 -> 4+8.
+  UNCHANGED: ties 52 | 18; slurs 47 -> 46 | 26 -> 28; note length 26+35 -> 25+36 | 9+24; rests; words; staccato; signs read as
+  another sign or never read; hairpins 2 | 18 -> 17.
+- SPOT CHECKS (the conductor's): Litolff Trumpet bar 252 and Oboe bar 289 are now written plain G5 halves (blue A5 and Ab5 in
+  the stale read); blue dynamics on Litolff pp 1,3: 7 where the stale file had none (lane 2.644's reader).
+- CHECKED BY THE MANAGER: the five gathers and five written files exist with the sizes reported; `ledger/table.txt` closes on
+  "fs 377 203 / bra 175 66"; the two ledger files hold 574 and 241 rows, 377 and 175 of them first losses; dynamic rows 35 and
+  28 (the dynamics study's count), tie rows 92 and 24, slur rows 66 and 34.
+- NOT VERIFIED: no lost bar looked at on the page; his judged answers were not replayed on the fresh reads; the Litolff truth
+  is carried, not approved; the fresh written files are traced exports, so small count differences against the untraced
+  files can come from that.
