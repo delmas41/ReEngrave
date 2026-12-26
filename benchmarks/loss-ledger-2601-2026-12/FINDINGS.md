@@ -6889,3 +6889,47 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: no lost bar looked at on the page; his judged answers were not replayed on the fresh reads; the Litolff truth
   is carried, not approved; the fresh written files are traced exports, so small count differences against the untraced
   files can come from that.
+
+## THE LEDGER-LINE STUDY, ROUND 2 (ROADMAP 2.662, 18:43): last round's rule fails on the real path; a gentler one reads 14 and changes no right note; counting the lines first is not yet good enough to throw a box out
+- CAUSE (the study's): whether a note off the staff stands ON a ledger line or rests on one is decided today by the few pixels
+  of the line's free end beside the note -- 2 to 5 pixels on the Litolff plate, and none at all beside a close note, an
+  accidental or a tie. Every rule tried this round sits on that same nub; one pixel of cut-off separates a rule that changes 4
+  right notes from one that changes 146. PROCESS LESSON: round 1's design (d) rested on a count made beside the path; run on
+  the real path on every case it failed. A dry run is made on the reader's own path, every lost and every right case.
+- The study in full: `ledger-line-study-round2-2026-12-25.md` beside this file (a read-only Fable agent, about five hours;
+  nothing committed, its worktree clean; scripts in scratch `ledger-study/round2/`).
+- DRY RUNS (the study's counts; base = today's main, where 9 of round 1's 66 lost notes are already read):
+
+  | rule | pages | lost in base | reads | right in base | changes right | invents |
+  |---|---|---|---|---|---|---|
+  | (d) a line runs through a note only when it shows past the note on BOTH sides | full-size Litolff pp 1,2,3,5,7,8,9 | 57 | 12 | 3,644 | 3 | 0 |
+  | (d) | Brahms pp 1,4 | 6 | 1 | 1,334 | 0 | 0 |
+  | (d) | pocket Litolff p4 (his own bars) | 21 | 1 | 656 | 5 | 0 |
+  | (d2) take a line away only when NEITHER side of the note shows it | all ten pages | 84 | 14 | 5,634 | 0 | 0 |
+
+  (d2) was made from pp 1,3,7,8 and frozen before pp 2,5,9, Brahms and the pocket page were read -- it was defined after two of
+  the four plates had been seen. It does not remove the cause. 56 of the 84 right notes the rule can touch pass it by under
+  5 pixels (the study's own measure). Novello: 3 notes move under (d), 2 under (d2); all look right to the agent; nobody has
+  judged a Novello note.
+- THE SAME NOTE READ TWICE: both twins at his place in 6 of 25 pairs on main, 13 of 25 with either design; of the 12 still
+  apart, 8 are chords of touching notes. The tie-tip boxes (Trumpet 251/252, Oboe 288/289) are already right on main.
+- SEAN'S CHECK ("we should know if that hollow head is actually on a ledger line or not, and if it falls off of one, then the
+  boxes is clearly wrong"), on a grid frozen before the unseen pages: the case he describes exists -- at Flutes bar 45 and Flute
+  bar 288 a box lies between two hollow heads on neighbouring ledger lines, and with the box set aside the ink reads both notes
+  at his places. AS A SWITCH it fails today: on the tuned Litolff pages 88 of 336 boxes fall off, 16 of them wrong boxes (9
+  lost, 7 extra) and 53 right notes it would throw out; on pocket p4 7 fall off, all right notes; on pages with no truth 7 of
+  112. WHY: the count of ledger lines stops short of the box's line in 105 of 270 columns, and boxes on right notes sit up to
+  half a space off their heads. The grid where it disagreed with today's reading was right five times and wrong five (the
+  staff's top line set too high on the small print; lines that barely show past a note missed; once the curve of a whole note
+  taken for a ledger line); it is silent on a third to a half of the notes.
+- HIS DESCRIPTION OF A HALF NOTE (a streak of black with white on either side only where a line runs through a hollow head):
+  of 162 hollow heads showing that streak, 161 sit on a line; the other is Bassoon bar 89. Counted once, outside the pipeline,
+  untuned, without chords or Novello. OURS: this reads line-or-space from INSIDE a hollow head, not from the line's free end
+  -- the one measurement of the round that does not sit on the nub.
+- STOPPED, nothing buildable: chords placed together (job 3b); a rule from one free end alone.
+- WAITING FOR SEAN (truth questions, sheets exist): Violin bar 95; Bassoon bars 89-90 (on his own pocket page the ledger line
+  runs through the middle of the hollow head, his bar says D4); Oboe bar 249.
+- NOT VERIFIED (the study's list): the full-size Litolff truth is carried; the Brahms and pocket bases are not quite main (the
+  first-ledger reader is silent on those saved gathers); the dry arms re-read only the far heads the rule could meet plus ten
+  controls per plate; the five pocket notes (d) changes, the fallen-off boxes with nothing written, Viola bar 288 and Brahms
+  Horn bar 78 were not looked at on the page. The manager has not re-run any of these counts.
