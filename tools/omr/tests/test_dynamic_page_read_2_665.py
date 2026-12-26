@@ -185,3 +185,22 @@ def test_ruling_from_the_page_read_is_blue_where_the_boxes_spelled_otherwise():
     assert all("ink_guess" in x for x in _ruling_from_the_page_read(got, rows).detail["words"])
     guessed = Ruling(value=["f"], reason="assembled", detail={"words": [{"text": "f", "ink_guess": {"rule": "2.644"}}]})
     assert all("ink_guess" in x for x in _ruling_from_the_page_read(got, rows, guessed).detail["words"])
+
+
+def test_a_dynamic_inside_a_longer_read_word_is_held_for_sean():
+    """r2: `sempre piu p` (Litolff p7 Violin bar 220, his p) -- a page-read dynamic standing inside a read word of two or more tokens, one
+    of them itself, is held (today's answer stands) until Sean rules on Q3. NEVER a one-token word, never a word that does not hold it."""
+    from tools.omr.staged.adjudicators.text import _a_word_holds_it
+
+    class Ev:
+        def __init__(self, words):
+            self.words = words
+
+        def rows(self, q, scope=None, subject=None):
+            return self.words
+    got = [dict(text="p", bbox=[3436.0, 2160, 3508, 2226])]
+    w = lambda text, b: SimpleNamespace(value=text, detail={"bbox_page_px": b})
+    assert _a_word_holds_it(got, Ev([w("sempre più p", [3030, 2140, 3510, 2230])]), None) is True
+    assert _a_word_holds_it(got, Ev([w("p", [3430, 2150, 3510, 2230])]), None) is False            # the dynamic itself, read as text
+    assert _a_word_holds_it(got, Ev([w("sempre più", [3030, 2140, 3420, 2230])]), None) is False   # the word stops before it
+    assert _a_word_holds_it(got, Ev([w("dolce espress.", [3030, 2140, 3510, 2230])]), None) is False  # no token is the dynamic

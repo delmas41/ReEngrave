@@ -756,6 +756,8 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
         page_rows = (list(ev.rows(Q.DYNAMIC_PAGE_READ, scope=Scope.SELF_AND_DESCENDANTS, subject=system))
                      + list(ev.refusals(Q.DYNAMIC_PAGE_READ, scope=Scope.SELF_AND_DESCENDANTS, subject=system)))
         got = _dpr.bar_reading(page_rows, rows, ev.subject.at(Kind.CELL).to_key())
+        if got is not None and _a_word_holds_it(got, ev, system):
+            got = None          # r2: held for Sean (`sempre piu p`, `p cresc.`, `piu f`): today's answer stands
         if got is not None:
             tok = _BOXES_ONLY.set(True)
             try:
@@ -1112,6 +1114,28 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
 
 #: ROADMAP 2.665 r2: set while `adjudicate_dynamic` asks its own per-bar box rules for the second witness (never the page read again).
 _BOXES_ONLY: "contextvars.ContextVar[bool]" = contextvars.ContextVar("dynamic_boxes_only", default=False)
+
+
+def _a_word_holds_it(got: Sequence[Dict[str, Any]], ev: Evidence, system: Subject) -> bool:
+    """ROADMAP 2.665 r2: is a page-read dynamic of this bar a token of a longer word the text reader read whole (`sempre piu p`,
+    `p cresc.`, `piu f`)? Those conventions wait for Sean (the lane's held question Q3), so the page read does not speak for such a bar:
+    its read ink's centre stands inside a read word's box whose text has two or more tokens, one of them the dynamic itself. NEVER a
+    word of one token (`p` read as text is the dynamic itself)."""
+    import re as _re_
+    boxes = []
+    for w in ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+        b = (w.detail or {}).get("bbox_page_px")
+        toks = [_re_.sub(r"[^a-z]", "", t.lower()) for t in str(w.value or "").split()]
+        if b and len(b) == 4 and len([t for t in toks if t]) >= 2:
+            boxes.append((b, set(toks)))
+    for g in got:
+        bb = g.get("bbox")
+        if not bb or len(bb) != 4:
+            continue
+        cx, cy = (bb[0] + bb[2]) / 2.0, (bb[1] + bb[3]) / 2.0
+        if any(b[0] <= cx <= b[2] and b[1] <= cy <= b[3] and str(g.get("text")) in toks for b, toks in boxes):
+            return True
+    return False
 
 
 def _boxes_spell(by_boxes: Optional[Ruling]) -> List[str]:
