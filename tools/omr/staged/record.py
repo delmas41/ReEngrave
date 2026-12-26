@@ -1094,6 +1094,14 @@ class Q(_Vocab):
     #: or tied this ink to another note: EXPORT writes that note GUESSED (blue) with its candidates (`export.sign_before_note_guess_of`) and
     #: does not move its pitch. Filed by `adjudicators.sign_before_note_ink.adjudicate_sign_before_note`.
     SIGN_BEFORE_NOTE = "sign_before_note"
+    #: ROADMAP 2.670 (switch `OMR_UNATTACHED_CURVE_BY_ITS_COLUMNS`, built OFF; nothing filed switched off): ONE VERDICT PER PAGE, AFTER `Q.ONSET_COLUMN` and
+    #: `Q.VOICES`: each traced run `Q.PAGE_ARC_BINDING` left unattached (`end_unbound`), its two ink ends placed at ONE column of its own staff's bar
+    #: each, and -- where the two notes there stand on one line or space at neighbouring columns of one voice, in bars that add up -- read as a TIE
+    #: between them (GUESSED: EXPORT writes it blue, `export._unattached_curve_ties`). `value` = `{"unattached": n, "ties": n}`; `detail["runs"]` one
+    #: entry per unattached run: `row`, `piece`, `status` (`tie` or the refusal word), `start` / `stop` (glyph keys), each end's fit and signed margin,
+    #: `candidates`; `detail["offsets"]` the page's own tie offsets. Never rewrites the binding verdict. Filed by
+    #: `adjudicators.curve_columns.adjudicate_unattached_curve_by_columns`; the rule is `unattached_curve_columns`'s docstring.
+    UNATTACHED_CURVE_BY_COLUMNS = "unattached_curve_by_columns"
 
     #: ⚠️ RETIRED READER, KEPT DECLARED (ROADMAP 2.332: no code files or reads it; a record gathered with the old flag on still reloads).
     #: ROADMAP 2.260e M6a (flag `OMR_PAGE_HEADS`, default OFF; `page_heads.file_page_heads`): ONE ROW PER HEAD of the PAGE, notehead boxes of every cell folded to one
@@ -2534,6 +2542,8 @@ CLAIMS: "dict[str, str]" = {
     "TREMOLO_BINDING": CLAIM.INTERPRETATION,
     "SIGN_BY_ITS_INK": CLAIM.INTERPRETATION,
     "SIGN_BEFORE_NOTE": CLAIM.INTERPRETATION,
+    #: ROADMAP 2.670: which two notes an unattached curve ties, read from the columns its ends stand over -- a reading of meaning.
+    "UNATTACHED_CURVE_BY_COLUMNS": CLAIM.INTERPRETATION,
     #: ROADMAP 2.306: which page stroke a head's stem is (engraving side) -- a reading of geometry; the value is decided later.
     "PAGE_STEM": CLAIM.MEASUREMENT,
     "PAGE_HEAD": CLAIM.MEASUREMENT,

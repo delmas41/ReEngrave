@@ -1190,6 +1190,10 @@ ORDER: Tuple[str, ...] = (
     # in separate, non-overlapping bands on the staff are two voices; else
     # this ABSTAINS (rule 8) rather than picking a side.
     Q.VOICES,
+    # ROADMAP 2.670 (switch OMR_UNATTACHED_CURVE_BY_ITS_COLUMNS, built OFF; files nothing unset), AFTER `Q.PAGE_ARC_BINDING` (the runs it left unattached),
+    # `Q.EVENT` (each bar's columns), `Q.ONSET_COLUMN`, `Q.VOICES` (neighbours in one voice), `Q.DURATION` and `Q.METER` (the bar adds up): ADJUDICATE reads
+    # a frozen log, so placed earlier every one of these would read None. Nothing in ADJUDICATE reads it; EXPORT does.
+    Q.UNATTACHED_CURVE_BY_COLUMNS,
     # ⚠️ ROADMAP 2.4c, AFTER `Q.ONSET_COLUMN` FOR THE SAME DEPENDENCY REASON
     # `Q.ONSET_COLUMN` ITSELF IS AFTER `Q.EVENT`: this decision reads the
     # column verdict rather than re-deriving cross-staff simultaneity, so it
@@ -1402,6 +1406,11 @@ def run(log: Log, *, order: Sequence[str] = ORDER,
             # ROADMAP 2.653: OFF files nothing at all, so the record is what it was
             from . import sign_before_note_ink as _sbn
             if not _sbn.enabled():
+                continue
+        if quantity == Q.UNATTACHED_CURVE_BY_COLUMNS:
+            # ROADMAP 2.670: OFF files nothing at all (not an abstention per page), so the record is what it was
+            from . import unattached_curve_columns as _ucc
+            if not _ucc.enabled():
                 continue
         if quantity == Q.TREMOLO_BINDING:
             # ROADMAP 2.458: OFF files nothing at all (not an abstention per page), so the record is what it was

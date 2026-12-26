@@ -30,3 +30,4 @@ from . import key_change        # noqa: F401  ROADMAP 2.380
 from . import tremolo_binding   # noqa: F401  ROADMAP 2.458
 from . import sign_by_its_ink   # noqa: F401  ROADMAP 2.638
 from . import sign_before_note_ink   # noqa: F401  ROADMAP 2.653
+from . import curve_columns   # noqa: F401  ROADMAP 2.670
