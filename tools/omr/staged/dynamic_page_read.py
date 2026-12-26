@@ -322,7 +322,10 @@ def read_place(ink: np.ndarray, place: Sequence[Dict[str, Any]], all_lines: Sequ
             out.append(dict(base, kind="silent", why="one_letter_beside_it"))
             continue
         if unnamed or (bad and not valid):
-            out.append(dict(base, kind="word", why="unnamed_run_on" if unnamed else "not_letter_sized", n_unnamed=len(unnamed)))
+            # 2.665 r2: a word's own ink is its letters -- named, or letter-like run-on -- never a beam's end left on its line
+            wl = [c for c in wd if c["named"]] + unnamed
+            wbox = [float(min(c["x0"] for c in wl)), float(min(c["y0"] for c in wl)), float(max(c["x1"] for c in wl)), float(max(c["y1"] for c in wl))]
+            out.append(dict(base, bbox=wbox, kind="word", why="unnamed_run_on" if unnamed else "not_letter_sized", n_unnamed=len(unnamed)))
             continue
         if bad:
             out.append(dict(base, kind="silent", why="some_named_ink_not_its_size", bad=[(t, round(c["h"] / sp, 2)) for c, t in bad]))
@@ -337,6 +340,7 @@ def read_place(ink: np.ndarray, place: Sequence[Dict[str, Any]], all_lines: Sequ
         if ink_fp != box_fp and any(c["on_note"] for c, _t in valid):
             out.append(dict(base, kind="silent", why="ink_and_boxes_disagree_where_other_ink_was_taken_out", ink=ink_fp, boxes=box_fp))
             continue
+        small_boxes: List[Sequence[float]] = []
         for Lx in place:                         # s z m r: a small box naming ink no f / p stroke stands on, in the letters' lower band
             if Lx["letter"] not in SMALL_LETTERS or not any(Lx["bbox"] is o for o in own):
                 continue
@@ -348,6 +352,7 @@ def read_place(ink: np.ndarray, place: Sequence[Dict[str, Any]], all_lines: Sequ
             if all(abs(cx - x) > SMALL_OFF_STROKE_SPACES * sp for x, _ in letters) and \
                     (cy_share >= SMALL_BAND_TOP or not any(t == "f" for _x, t, _m in strokes)):
                 letters.append((cx, Lx["letter"]))
+                small_boxes.append(b)
         s_ink = None
         f_at = [x for x, t in letters if t == "f"]
         if len(f_at) == 1 and not any(t == "s" for _, t in letters):
@@ -367,7 +372,15 @@ def read_place(ink: np.ndarray, place: Sequence[Dict[str, Any]], all_lines: Sequ
             merged.append((x, t))
         spelling = "".join(t for _, t in merged)
         box_letters = sorted([(c["x0"], t) for c, t in valid])
-        out.append(dict(base, kind="dynamic" if spelling in DYNAMIC_WORDS else "silent", spelling=spelling,
+        # ROADMAP 2.665 r2: the dynamic's own ink -- what GATHER claims -- runs from its first read letter to its last. Ink on its line
+        # beyond them (a beam's end between two stems, cut short by the stems taken out; pocket Litolff p8 Bassoon bar 240, where the ff's
+        # box reached the beam and the claim took it: six eighths written as quarters) is never the dynamic's.
+        lo = min([c["x0"] for c, _t in valid] + [b_[0] for b_ in small_boxes] + ([s_x - 1.2 * sp for s_x, t in letters if t == "s"]))
+        hi = max([c["x1"] for c, _t in valid] + [b_[2] for b_ in small_boxes])
+        mine = [c for c in wd if lo <= (c["x0"] + c["x1"]) / 2 <= hi]
+        ibox = ([float(min(c["x0"] for c in mine)), float(min(c["y0"] for c in mine)), float(max(c["x1"] for c in mine)), float(max(c["y1"] for c in mine))]
+                if mine else base["bbox"])           # the ink's own extent; a small box only says where to look
+        out.append(dict(base, bbox=ibox, kind="dynamic" if spelling in DYNAMIC_WORDS else "silent", spelling=spelling,
                         why=None if spelling in DYNAMIC_WORDS else "unspellable",
                         boxes_say="".join(t for _x, t in box_letters if t),
                         strokes=[(round((x + X0 - bx[0]) / sp, 2), t, round(mx / hp, 2)) for x, t, mx in strokes],

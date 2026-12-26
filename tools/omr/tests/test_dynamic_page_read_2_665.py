@@ -95,6 +95,20 @@ def test_right_mf_and_fz_stay(cases):
     assert _kinds(_read(cases["fz_tr_touching"])) == [("dynamic", "fz")]
 
 
+def test_a_dynamics_own_ink_stops_at_its_last_letter(cases):
+    """Pocket Litolff p8 Bassoon bar 240: his ff under the staff, a beam's end on its line just right of it. The read's box -- what GATHER
+    claims -- runs from the first read letter to the last. NEVER the beam beside it: the claim once took that beam and six eighths were
+    written as quarters (2.665 judged replay, bar truth right->wrong 6). The beam's ink is really there, inside the old box (the control can fail)."""
+    gray, m = cases["ff_beside_a_beam"]
+    out = _read(cases["ff_beside_a_beam"])
+    assert _kinds(out) == [("dynamic", "ff")]
+    sp = max(x["sp"] for x in m["place"])
+    beam_x0 = 1638 - m["origin"][0]                     # the beam's end, page px 1638..1661 x 2472..2480 (the claim piece it took)
+    assert out[0]["bbox"][2] < beam_x0 - 0.5 * sp
+    beam = gray[2472 - m["origin"][1]:2481 - m["origin"][1], beam_x0:1661 - m["origin"][0]] < DLI.INK_BELOW
+    assert beam.mean() > 0.5                            # the beam's ink is there to be taken
+
+
 def test_staff_below_is_the_last_staff_whose_top_line_is_above():
     """Sean 2026-10-09 'It sits below the staff it belongs to': between staves 0 and 1 -> 0; inside staff 1 -> 1; above the first -> 0."""
     st = {(0, 0): [100, 110, 120, 130, 140], (0, 1): [200, 210, 220, 230, 240]}
