@@ -147,10 +147,14 @@ class Rows:
         st = stage_of(v.get("decider"))
         if st != "EVALUATE":
             return st
+        return "EVALUATE" if _vnum(v.get("id")) < self.infer_first() else "INFER"
+
+    def infer_first(self) -> int:
+        """The number of the page's first INFER verdict (a cut read carries the number of the page it was cut from)."""
         if self._infer_first is None:
             ids = [_vnum(x.get("id")) for vs in self.ver.values() for x in vs if stage_of(x.get("decider")) == "INFER"]
             self._infer_first = min(ids) if ids else 1 << 60
-        return "EVALUATE" if _vnum(v.get("id")) < self._infer_first else "INFER"
+        return self._infer_first
 
     def said(self, v: dict) -> str:
         st = stage_of(v.get("decider"))
@@ -246,7 +250,11 @@ def load_rows(path: pathlib.Path) -> Rows:
     with gzip.open(path, "rt") as fh:
         for line in fh:
             row = json.loads(line)
-            r.add(row.pop("_k"), row)
+            k = row.pop("_k")
+            if k == "meta":
+                r._infer_first = row.get("infer_first")
+                continue
+            r.add(k, row)
     return r.close()
 
 
@@ -292,7 +300,7 @@ def written_notes(xml: str) -> Dict[str, Dict[str, Any]]:
         colour = attrs.get("color")
         rec = dict(kind="rest" if "<rest" in body else "note", pitch=BT.pname(p.group(1), int(p.group(3)), int(float(p.group(2) or 0))) if p else None,
                    type=ty.group(1) if ty else None, dots=dots, q=BT._type_q(ty.group(1), dots) if ty else None,
-                   colour="blue" if colour == BT.BLUE else "red" if colour == BT.RED else "plain", guessed=[])
+                   colour="blue" if colour == BT.BLUE else "red" if colour == BT.RED else "plain", guessed=[], chord="<chord" in body)
         for g in _GUESS.findall(body):
             try:
                 rec["guessed"].append(json.loads(g))
@@ -339,13 +347,24 @@ def export_result(result: Dict[str, Any], pages: Sequence[int], written: pathlib
         log("  p%d: %d rows kept beside the written file" % (p, n))
 
 
-def result_from_gathered(path: pathlib.Path) -> Dict[str, Any]:
-    """Re-decide a saved GATHER on this tree (`review.rerun`: the pipeline's own `decide`), as a lane report's ADJUDICATE replay does."""
+def result_from_gathered(path: pathlib.Path, plant: Sequence[str] = ()) -> Dict[str, Any]:
+    """Re-decide a saved GATHER on this tree (`review.rerun`: the pipeline's own `decide`), as a lane report's ADJUDICATE replay does.
+    `plant` is the control's own fault: SUBJECT:QUANTITY:DELTA adds DELTA to that gathered reading (and to its rounded place) first."""
     from .record_io import load_record
     from .review import rerun as RR
     r = load_record(str(path))
     rec = r.get("record", r)
     rec["verdicts"] = []
+    for spec in plant:
+        subject, quantity, delta = spec.rsplit(":", 2)
+        hit = [o for o in rec["observations"] if o.get("subject") == subject and o.get("quantity") == quantity and isinstance(o.get("value"), (int, float))]
+        if not hit:
+            raise SystemExit("--plant %s: no numeric %s reading at %s in %s" % (spec, quantity, subject, path))
+        for o in hit:
+            o["value"] = o["value"] + float(delta)
+            if isinstance(o.get("detail"), dict) and isinstance(o["detail"].get("rounded"), (int, float)):
+                o["detail"]["rounded"] = o["detail"]["rounded"] + int(float(delta))
+        print("  PLANTED (the control's own fault): %s %s moved by %s on %d row(s)" % (subject, quantity, delta, len(hit)))
     log, _ = RR.rebuild_gather(rec)
     RR.run_stages(log)
     return {"record": log.to_json(), "summary": log.summary()}
@@ -720,7 +739,7 @@ class Note:
         for st in STAGES[1:4]:
             if by.get(st):
                 cells[st] = dict(j=by[st][-1]["j"], text=by[st][-1]["then"], rows=by[st])
-                self.note_change("exists", st, prev, cells[st], by[st])
+                self.note_change("exists", st, prev, cells[st], by[st], same_kind=False)
             else:
                 cells[st] = dict(j=prev["j"], text=prev["text"], carried=True)
             prev = cells[st]
@@ -897,7 +916,9 @@ class Note:
         cells["ADJUDICATE"] = dict(j=self.combine(ajp, ajs), place=aplace, sign=asign,
                                    text="place %s; sign %s" % (self._say(aheld, clef) if (adec or aheld) else "no decision of its own (the gathered place stands)",
                                                                "/".join(str(k) for k in sdec) or ("one of " + "/".join(snar) if snar else "none tied")))
-        self.note_change("pitch", "ADJUDICATE", cells["GATHER"], cells["ADJUDICATE"], [dict(x, standing=cells["ADJUDICATE"]["text"]) for x in (alines + sl)[-1:]],
+        part = alines if jp != ajp else sl          # the part of the pitch that moved names the row
+        pick = [x for x in part if x.get("j") in (ajp if jp != ajp else ajs,)][-1:] or [x for x in part if x.get("outcome") == "decided"][-1:] or part[-1:]
+        self.note_change("pitch", "ADJUDICATE", cells["GATHER"], cells["ADJUDICATE"], [dict(x, standing=cells["ADJUDICATE"]["text"], j=cells["ADJUDICATE"]["j"]) for x in pick],
                          same_kind=False)
         # EVALUATE, INFER: the standing pitch after each verdict, in the order the verdicts were filed
         cur: Dict[str, Optional[dict]] = {"pitch": None, "accidental": None}
@@ -908,12 +929,21 @@ class Note:
                 raise Unplaced("a %s verdict by %s at %s is attributed to ADJUDICATE: the table reads a note's pitch from EVALUATE on" % (v["quantity"], v.get("decider"), s))
             cur[v["quantity"]] = v
             cand, decided = self._standing_pitch(cur)
-            j = judge_set(cand, his, decided) if cand else SILENT
+            place_only = cur["accidental"] is None and not decided        # an open place with no sign decided yet: only the place can be judged
+            j = judge_set(cand, his_lo if place_only else his, decided) if cand else SILENT
             val = cand[0] if decided and cand else ("one of " + ", ".join(str(c) for c in cand) if cand else None)
             lo = cur["pitch"].get("value") if cur["pitch"] and cur["pitch"].get("outcome") == "decided" else None
             sg = cur["accidental"].get("value") if cur["accidental"] and cur["accidental"].get("outcome") == "decided" else None
-            steps_by[ph].append(dict(_reader_line(v), stage=R.said(v), standing=val, j=j, place_j=(RIGHT if lo == his_lo else WRONG) if lo else None,
+            if lo is None and cur["pitch"] and cur["pitch"].get("outcome") == "narrowed":
+                los = [str(c.get("value") if isinstance(c, dict) else c) for c in cur["pitch"].get("candidates") or []]
+                pjx: Optional[str] = OPEN_WITH if his_lo in los else OPEN_WITHOUT
+            else:
+                pjx = (RIGHT if lo == his_lo else WRONG) if lo else None
+            steps_by[ph].append(dict(_reader_line(v), stage=R.said(v), standing=val, j=j, place_j=pjx,
                                      sign_j=(RIGHT if SIGN_ALTER.get(str(sg), 0) == n["alter"] else WRONG) if lo else None))
+        last_step = (steps_by.get("INFER") or steps_by.get("EVALUATE") or [{}])[-1]
+        self.final = dict(place=last_step.get("place_j"), sign=last_step.get("sign_j"), by=last_step.get("reader"), reason=last_step.get("reason"),
+                          reasons=[x.get("reason") for st in ("EVALUATE", "INFER") for x in steps_by.get(st, [])])
         prev = cells["ADJUDICATE"]
         for st in ("EVALUATE", "INFER"):
             if steps_by.get(st):
@@ -991,10 +1021,11 @@ class Note:
                             if m:
                                 cands.append(spelled(m.group(1) + m.group(2), _sign_word(cv)))
             cands = list(dict.fromkeys(c for c in cands if c))
+            his_lo = "%s%d" % (n["step"], n["octave"])
             if got == n["pitch"]:
                 cls, j = ("plain, right" if colour == "plain" else "%s, his first" % colour), RIGHT
             elif colour != "plain":
-                among = n["pitch"] in cands
+                among = n["pitch"] in cands or (his_lo in cands and self.sign_kind == "none")       # a bare place among the candidates; the key gives his sign
                 cls = ("%s, his among the candidates, another first" % colour) if among else "%s, wrong (his not among the candidates)" % colour
                 j = OPEN_WITH if among else WRONG
             else:
@@ -1083,8 +1114,10 @@ class Note:
         else:
             colour = (w or {}).get("colour") or ("blue" if it.get("flag") == "blue" else "plain")
             got = float(it["got"])
-            mine = (w or {}).get("q")
+            mine, explained = (w or {}).get("q"), None
             if mine is not None and abs(mine - got) > 1e-6 and abs(got * 8 - round(got * 8)) < 1e-6:
+                if (w or {}).get("chord"):          # `bar_truth.written_events` gives every note of a chord the FIRST note's type and dots
+                    explained = "the scorer reads a chord's length off its first note (%g); this note of the chord is written %g" % (got, mine)
                 got = mine          # the note on the mark says another length than the scorer read: shown, and reconciled as a difference
             cands = [LAYERS_len((c or {}).get("value")) for g in (w or {}).get("guessed") or [] for gg in [g] + list(g.get("also") or [])
                      if gg.get("quantity") == "duration" for c in gg.get("candidates") or []]
@@ -1100,6 +1133,8 @@ class Note:
             x = dict(j=j, cls=cls, text="%g quarters" % got, written=got, colour=colour, scorer=it["verdict"], seen=it.get("seen"),
                      candidates=[c for c in cands if c is not None] or None)
             x["as"] = as_
+            if explained and as_ != it["verdict"]:
+                x["explained"] = explained
         if prev is not None and (prev.get("j") != x["j"] or (x.get("written") is not None and prev.get("j") in (RIGHT, WRONG) and prev.get("text") != x["text"])):
             self.changes["length"].append(dict(stage="EXPORT", by="export", reason=x["cls"], row=None, was=prev.get("text"), now=x["text"],
                                                j_from=prev.get("j"), j_to=x["j"]))
@@ -1114,6 +1149,7 @@ class Note:
         self.target = self.owner_staff()
         self._bands: Optional[Dict[str, float]] = None
         self.clef = self.clef_how = self.sign_need = self.sign_kind = None
+        self.final: Dict[str, Any] = {}
         self.place_positions: List[int] = []
         self.sign_boxes: List[str] = []
         pl = self.bar["place"]
@@ -1126,7 +1162,7 @@ class Note:
                    mark=self.s, tied_by=self.tie["how"], near=self.tie.get("near"), fate=(self.tie.get("fate") or {}).get("stage"), slid=self.tie.get("slid"),
                    inputs=dict(self.inp, clef_in_force=self.clef, clef_how=self.clef_how, sign_need=self.sign_need, sign_kind=self.sign_kind,
                                sign_boxes=self.sign_boxes or None),
-                   places=self.place_positions,
+                   places=self.place_positions, final=self.final,
                    exists=ex, pitch=pi, length=le, changes=self.changes,
                    scorer=dict(pitch=self.pit["verdict"], value=self.vit["verdict"] if self.vit else None, seen=self.pit.get("seen"),
                                root=self.pit.get("root"), loss=self.pit.get("loss"), got=self.pit.get("got")),
@@ -1293,7 +1329,7 @@ def mark_inputs(rows: List[dict]) -> None:
         prev_place.update(zip(ks[1:], ks))
     for _k, rs in sorted(bars.items()):
         seen = [r for r in rs if r["mark"] and r["places"] and r["inputs"].get("clef_in_force")]
-        if len(seen) >= 2 and not any((r["pitch"]["EVALUATE"].get("place") or {}).get("j") == RIGHT for r in seen):
+        if len(seen) >= 2 and not any((r.get("final") or {}).get("place") == RIGHT for r in seen):
             for c in COMMON_CLEFS:
                 if all(c != r["inputs"]["clef_in_force"] and any(pitch_at(p, c) == re.sub(r"[#bx]+", "", r["his"]["pitch"]) for p in r["places"]) for r in seen):
                     for r in seen:
@@ -1331,20 +1367,22 @@ def mark_inputs(rows: List[dict]) -> None:
         for r in rs:
             st, al = r["his"]["pitch"][0], _his_alter(r)
             if key_alter(best, st) == al != key_alter(ours, st) and r["pitch"]["EXPORT"]["j"] != RIGHT and not r.get("input_cause", "").startswith("clef") \
-                    and (r["pitch"]["EVALUATE"].get("place") or {}).get("j") == RIGHT:
+                    and (r.get("final") or {}).get("place") == RIGHT:
                 r.pop("hangs_on", None)
                 r["input_cause"] = ("key: read %d (%s); his notes on this line cannot be in it (%d with no sign that could explain them, %d flats or sharps it lacks) "
                                     "and fit %d (derived from his pitches: his truth carries no key)" % (ours, (r["inputs"].get("key_signature") or {}).get("reason"), h0, s0, best))
                 r["story"]["pitch"] = "the head's place right, the key wrong"
 
 
-def totals(rows: Sequence[dict], extras: Sequence[dict]) -> Dict[str, int]:
-    """The table's own count of the written file: each note's pitch and length as its EXPORT cell reads them off the written note."""
+def totals(rows: Sequence[dict], extras: Sequence[dict], explained_as_the_scorer: bool = False) -> Dict[str, int]:
+    """The table's own count of the written file: each note's pitch and length as its EXPORT cell reads them off the written note.
+    `explained_as_the_scorer` counts a note whose difference from the scorer is EXPLAINED on its row the scorer's way."""
     c: Dict[str, int] = collections.Counter()
     for r in rows:
         c["pitch " + r["pitch"]["EXPORT"]["as"]] += 1
-        if r["length"]["EXPORT"]["as"] is not None:         # a note written as a rest has no length item in the scorer
-            c["value " + r["length"]["EXPORT"]["as"]] += 1
+        y = r["length"]["EXPORT"]
+        if y["as"] is not None:         # a note written as a rest has no length item in the scorer
+            c["value " + (r["scorer"]["value"] if (explained_as_the_scorer and y.get("explained")) else y["as"])] += 1
     c["extra"] = len(extras)
     return dict(c)
 
@@ -1360,9 +1398,10 @@ def scorer_totals(items: Sequence[dict], page: int) -> Dict[str, int]:
 
 
 def reconcile(rows: Sequence[dict], extras: Sequence[dict], items: Sequence[dict], page: int) -> List[str]:
-    """Control 1: the table's own reading of the written file against the one scorer's, by count and note by note. [] = they agree."""
+    """Control 1: the table's own reading of the written file against the one scorer's, by count and note by note. [] = they agree
+    (a difference EXPLAINED on its row is listed by `explained`, not here)."""
     bad = []
-    t, sc = totals(rows, extras), scorer_totals(items, page)
+    t, sc = totals(rows, extras, explained_as_the_scorer=True), scorer_totals(items, page)
     for k in sorted(set(t) | set(sc)):
         if t.get(k, 0) != sc.get(k, 0):
             bad.append("p%d %s: table %d, scorer %d" % (page, k, t.get(k, 0), sc.get(k, 0)))
@@ -1370,9 +1409,17 @@ def reconcile(rows: Sequence[dict], extras: Sequence[dict], items: Sequence[dict
         who = "p%d %s bar %s beat %g %s" % (page, r["instrument"], r["bar"], r["beat"], r["his"]["pitch"])
         if r["pitch"]["EXPORT"]["as"] != r["scorer"]["pitch"]:
             bad.append("%s: pitch -- table %s (%s), scorer %s (%s)" % (who, r["pitch"]["EXPORT"]["as"], r["pitch"]["EXPORT"].get("text"), r["scorer"]["pitch"], r["scorer"].get("got")))
-        if r["scorer"]["value"] is not None and r["length"]["EXPORT"]["as"] != r["scorer"]["value"]:
-            bad.append("%s: length -- table %s (%s), scorer %s" % (who, r["length"]["EXPORT"]["as"], r["length"]["EXPORT"].get("text"), r["scorer"]["value"]))
+        y = r["length"]["EXPORT"]
+        if r["scorer"]["value"] is not None and y["as"] != r["scorer"]["value"] and not y.get("explained"):
+            bad.append("%s: length -- table %s (%s), scorer %s" % (who, y["as"], y.get("text"), r["scorer"]["value"]))
     return bad
+
+
+def explained(rows: Sequence[dict]) -> List[str]:
+    """The notes the table and the scorer read differently off the same file, with the reason on the row."""
+    return ["p%d %s bar %s beat %g %s: length -- table %s, scorer %s: %s" % (r["page"], r["instrument"], r["bar"], r["beat"], r["his"]["pitch"], r["length"]["EXPORT"]["as"],
+                                                                         r["scorer"]["value"], r["length"]["EXPORT"]["explained"])
+            for r in rows if r["length"]["EXPORT"].get("explained")]
 
 
 # ───────────────────────────── 7. text ─────────────────────────────
@@ -1439,6 +1486,10 @@ def summary(rows: Sequence[dict], extras: Sequence[dict], bad: Sequence[str], ti
         out.append("    stories: " + "; ".join("%s %d" % kv for kv in c.most_common()))
     out.append("  RECONCILED with bar_truth: %s" % ("yes, note by note" if not bad else "NO -- %d differences" % len(bad)))
     out.extend("    " + b for b in bad[:40])
+    ex = explained(rows)
+    if ex:
+        out.append("  and %d difference(s) EXPLAINED (the table's row keeps what the written note says):" % len(ex))
+        out.extend("    " + b for b in ex)
     return "\n".join(out)
 
 
@@ -1481,58 +1532,314 @@ def render_compare(c: Dict[str, Any]) -> str:
     return "\n".join(out)
 
 
-# ───────────────────────────── 8. the analysis (counts only; the words are the reader's) ─────────────────────────────
+# ───────────────────────────── 8. the analysis (counts and groupings; the words of a finding are the reader's) ─────────────────────────────
 
-def analyse(rows: Sequence[dict], extras: Sequence[dict]) -> str:
+def _sign_readers(cell: dict, want: str) -> List[str]:
+    return sorted({"%s (%s)" % (x.get("reader"), x.get("quantity")) for x in ((cell.get("sign") or {}).get("readers") or []) if x.get("j") == want})
+
+
+def cause_pitch(r: dict) -> Tuple[str, str]:
+    """(the first thing that went wrong on this note's own row, the detail) for a note whose PITCH is not right in the written file. Read off
+    the row's cells in stage order; a note that hangs on another (a sign carried along the bar or over a tie) is grouped by `hangs_on`
+    in `analyse`, not here."""
+    x, g, fin = r["pitch"]["EXPORT"], r["pitch"]["GATHER"], r["pitch"]["INFER"]
+    if r["mark"] is None:
+        return "no mark of its own -- " + str(r.get("fate") or "").split(": ", 1)[-1], r["tied_by"]
+    if x["as"] == "unread":
+        return cause_unwritten(r)
+    ic = r.get("input_cause") or ""
+    if ic.startswith("clef") or ic.startswith("key"):
+        return "a wrong input: the %s" % ic.split(":")[0], ic
+    final = r.get("final") or {}
+    last = dict(reader=final.get("by"), reason=final.get("reason"))
+    if any("clef" in str(x) and "unread" in str(x) for x in final.get("reasons") or []):
+        return "a wrong input: a clef change inside the line was not read", "; ".join(str(x) for x in final.get("reasons") or [])
+    if fin["j"] == SILENT or final.get("place") is None:
+        return "no pitch decided: " + str(final.get("reason")), str(final.get("reason"))
+    pj = final.get("place")
+    if pj != RIGHT:
+        far = any(p < -2 or p > 10 for p in r["places"])
+        where = "a far note, on ledger lines" if far else "a note on or beside the staff"
+        gp = (g.get("place") or {})
+        if gp.get("j") in (RIGHT, OPEN_WITH):
+            had = sorted({"%s (%s)" % (z.get("reader"), z.get("quantity")) for z in gp.get("readers") or [] if z.get("j") == RIGHT})
+            took = next((c for c in r["changes"]["pitch"] if c["j_from"] in (RIGHT, OPEN_WITH) and c["j_to"] not in (RIGHT, OPEN_WITH)), {})
+            return "the head's place: a reader had it, another reader's place was taken (%s)" % where, "had by %s; taken at %s by %s (%s)" % (
+                ", ".join(had), took.get("stage"), took.get("by"), took.get("reason"))
+        return "the head's place: no reader had it (%s)" % where, "; ".join("%s says %s" % (z.get("reader"), z.get("says")) for z in gp.get("readers") or [] if z.get("says"))
+    kind = r["inputs"].get("sign_kind")
+    if final.get("sign") != RIGHT or fin["j"] != RIGHT:
+        gs = (g.get("sign") or {}).get("j")
+        if kind == "printed":
+            if gs == SILENT:
+                return "the sign before the note: no reader read one", r["inputs"].get("sign_need") or ""
+            if gs == WRONG:
+                return "the sign before the note: every reader read another kind", "; ".join("%s says %s" % (z.get("reader"), z.get("says")) for z in (g["sign"].get("readers") or []))
+            took = next((c for c in r["changes"]["pitch"] if c["j_to"] not in (RIGHT,) and c["stage"] != "GATHER"), {})
+            return ("the sign before the note: a reader had it, it was not the one written" + (" (his spelling is the blue note's second choice)" if x["j"] == OPEN_WITH else "")), \
+                "had by %s; against it %s; lost at %s by %s (%s)" % (", ".join(_sign_readers(g, RIGHT) + _sign_readers(g, OPEN_WITH)) or "?", ", ".join(_sign_readers(g, WRONG)) or "nobody",
+                                                                     took.get("stage"), took.get("by"), took.get("reason"))
+        if kind in ("carried", "tied"):
+            return ("the sign his note carries %s: not carried to this note" % ("along the bar" if kind == "carried" else "over the barline by a tie")), ic or ""
+        return "a sign written that his note does not have", "%s (%s)%s" % (last.get("reader"), last.get("reason"), "; readers at the note: " + ", ".join(
+            _sign_readers(g, WRONG)) if _sign_readers(g, WRONG) else "")
+    return "right through the deciding stages, another written at EXPORT", "%s; %s" % (x.get("cls"), "; ".join(x.get("guess_rules") or []))
+
+
+def cause_unwritten(r: dict) -> Tuple[str, str]:
+    """A note that has a mark of ours and is not written at his beat: why, off the row."""
+    x = r["exists"]["EXPORT"]
+    if r["pitch"]["EXPORT"]["cls"] == "written at another beat":
+        return "written at another beat: the bar's count slid", str(r.get("slid") or r["tied_by"])
+    lost = [c for c in r["changes"]["exists"] if c["j_to"] == WRONG]
+    if lost and lost[0]["stage"] != "EXPORT":
+        return "boxed, then refused as a note at %s" % lost[0]["stage"], "%s (%s)" % (lost[0]["by"], lost[0]["reason"])
+    if r["exists"]["GATHER"]["j"] == WRONG:
+        return "boxed as another kind of mark", r["exists"]["GATHER"]["text"]
+    why = str(x.get("why") or "")
+    ln = r["length"]["INFER"]
+    if ln["j"] != RIGHT:
+        st = ((ln.get("steps") or r["length"]["ADJUDICATE"].get("steps") or [{}])[-1])
+        return "kept as a note, its length left open or refused, so not written", "%s (%s)" % (st.get("reader"), st.get("reason") or ln.get("text"))
+    return "kept as a note with pitch and length, not written at EXPORT", why or str(r["tied_by"])
+
+
+def cause_length(r: dict) -> Tuple[str, str]:
+    x = r["length"]["EXPORT"]
+    if r["mark"] is None:
+        return "no mark of its own -- " + str(r.get("fate") or "").split(": ", 1)[-1], r["tied_by"]
+    if x["as"] == "unread":
+        return cause_unwritten(r)
+    took = next((c for c in r["changes"]["length"] if c["j_from"] in (RIGHT, OPEN_WITH) and c["j_to"] not in (RIGHT, OPEN_WITH)), None)
+    if took is None:
+        took = next((c for c in r["changes"]["length"] if c["j_to"] not in (RIGHT,)), None)
+    if took is None:
+        return "never held: the head's own fill or flag was read wrong", r["length"]["GATHER"]["text"]
+    return "held, then changed at %s by %s" % (took["stage"], str(took["by"]).split(":")[0]), "%s: %s -> %s" % (took.get("reason"), took.get("was"), took.get("now"))
+
+
+def _eg(rs: Sequence[dict], k: int = 5) -> str:
+    return "; ".join("p%d %s bar %s %s" % (x["page"], x["instrument"], x["bar"], x["his"]["pitch"]) for x in rs[:k])
+
+
+def analyse(rows: Sequence[dict], extras: Sequence[dict], examples: int = 5) -> str:
     out: List[str] = []
     by_plate: Dict[str, List[dict]] = collections.defaultdict(list)
     for r in rows:
         by_plate[r["plate"]].append(r)
     for plate, rs in by_plate.items():
-        n = len(rs)
-        out.append("== %s: %d notes of his on pages %s; %d extra notes of ours" % (plate, n, ",".join(str(p) for p in sorted({r["page"] for r in rs})),
+        out.append("== %s: %d notes of his on pages %s; %d extra notes of ours" % (plate, len(rs), ",".join(str(p) for p in sorted({r["page"] for r in rs})),
                                                                                     sum(1 for e in extras if e["plate"] == plate)))
         for a in ANSWERS:
-            out.append("  THE FUNNEL, %s (RIGHT / his among the candidates / open without his / WRONG / nothing held):" % a)
+            out.append("  THE FUNNEL, %s            RIGHT  his among  open, not his  WRONG  nothing held" % a)
             for st in STAGES:
                 c = collections.Counter(r[a][st]["j"] for r in rs)
-                out.append("    %-10s %5d  %5d  %5d  %5d  %5d" % (st, c[RIGHT], c[OPEN_WITH], c[OPEN_WITHOUT], c[WRONG], c[SILENT]))
+                out.append("    %-10s              %5d  %9d  %13d  %5d  %12d" % (st, c[RIGHT], c[OPEN_WITH], c[OPEN_WITHOUT], c[WRONG], c[SILENT]))
             if a != "exists":
                 c = collections.Counter(r[a]["EXPORT"]["cls"] for r in rs)
-                out.append("    written: " + "; ".join("%s %d" % kv for kv in c.most_common()))
-        if True:
-            c = collections.Counter(((r["pitch"]["GATHER"].get("place") or {}).get("j"), (r["pitch"]["GATHER"].get("sign") or {}).get("j")) for r in rs)
-            out.append("  PITCH AT GATHER by part (place, sign): " + "; ".join("%s/%s %d" % (k[0], k[1], v) for k, v in c.most_common()))
+                out.append("    in the written file: " + "; ".join("%s %d" % kv for kv in c.most_common()))
+        c = collections.Counter(((r["pitch"]["GATHER"].get("place") or {}).get("j"), (r["pitch"]["GATHER"].get("sign") or {}).get("j")) for r in rs)
+        out.append("  PITCH AT GATHER by part (the head's place / its sign): " + "; ".join("%s / %s %d" % (k[0], k[1], v) for k, v in c.most_common()))
         for a in ("pitch", "length", "exists"):
             tr: Dict[tuple, List[dict]] = collections.defaultdict(list)
             for r in rs:
                 if r[a]["EXPORT"]["j"] == RIGHT:
                     continue
                 for ch in r["changes"][a]:
-                    if ch["j_from"] in (RIGHT, OPEN_WITH) and ch["j_to"] not in (RIGHT,) and ch["j_to"] != ch["j_from"]:
+                    if ch["j_from"] in (RIGHT, OPEN_WITH) and ch["j_to"] not in (RIGHT, ch["j_from"]):
                         tr[(ch["j_from"], ch["j_to"], ch["stage"], str(ch["by"]).split(":")[0], str(ch.get("reason")))].append(r)
                         break
-            out.append("  HELD AND THEN LOST, %s (notes not right in the file; the change that first took his answer away):" % a)
-            for k, v in sorted(tr.items(), key=lambda kv: -len(kv[1]))[:25]:
-                out.append("    %4d  %s -> %s at %s by %s (%s)   e.g. %s" % (len(v), k[0], k[1], k[2], k[3], k[4], "; ".join(
-                    "p%d %s bar %s %s" % (x["page"], x["instrument"], x["bar"], x["his"]["pitch"]) for x in v[:5])))
-            st_c: Dict[str, List[dict]] = collections.defaultdict(list)
-            for r in rs:
-                if r[a]["EXPORT"]["j"] != RIGHT:
-                    st_c[r.get("input_cause", "").split(":")[0] and ("wrong input: " + r["input_cause"].split(":")[0]) or r["story"][a]].append(r)
-            out.append("  NOT RIGHT IN THE FILE, %s, by story (%d):" % (a, sum(len(v) for v in st_c.values())))
-            for k, v in sorted(st_c.items(), key=lambda kv: -len(kv[1])):
-                roots = sum(1 for x in v if not x["scorer"].get("root") or tuple(x["scorer"]["root"]) == ("pitch", x["page"], x["system"], x["staff"], x["cell"], "beat %g %s" % (x["beat"], x["his"]["pitch"])))
-                out.append("    %4d  %s  (first losses by the scorer: %d)   e.g. %s" % (len(v), k, roots, "; ".join(
-                    "p%d %s bar %s %s" % (x["page"], x["instrument"], x["bar"], x["his"]["pitch"]) for x in v[:5])))
+            out.append("  HELD AND THEN LOST, %s (notes not right in the file; the change that first took his answer away): %d" % (a, sum(len(v) for v in tr.values())))
+            for k, v in sorted(tr.items(), key=lambda kv: -len(kv[1])):
+                out.append("    %4d  %s -> %s at %s by %s (%s)   e.g. %s" % (len(v), k[0], k[1], k[2], k[3], k[4], _eg(v, examples)))
+        index = {tuple(key_of(r)): r for r in rs}
+        for a, fn in (("pitch", cause_pitch), ("length", cause_length)):
+            bad = [r for r in rs if r[a]["EXPORT"]["j"] != RIGHT]
+            groups: Dict[str, Dict[str, List[dict]]] = collections.defaultdict(lambda: collections.defaultdict(list))
+            hang: Dict[str, List[dict]] = collections.defaultdict(list)
+            for r in bad:
+                root = index.get(tuple(r["hangs_on"])) if (a == "pitch" and r.get("hangs_on")) else None
+                if root is not None:
+                    hang[fn(root)[0]].append(r)
+                else:
+                    g, d = fn(r)
+                    groups[g][re.sub(r"\d+(\.\d+)?", "N", d)[:150]].append(r)
+            out.append("  NOT RIGHT IN THE FILE, %s, BY FIRST CAUSE: %d notes (%d first losses, %d that hang on an earlier note of theirs)" % (
+                a, len(bad), len(bad) - sum(len(v) for v in hang.values()), sum(len(v) for v in hang.values())))
+            for g, ds in sorted(groups.items(), key=lambda kv: -(sum(len(v) for v in kv[1].values()) + len(hang.get(kv[0], ())))):
+                n = sum(len(v) for v in ds.values())
+                blue = sum(1 for v in ds.values() for x in v if x[a]["EXPORT"].get("colour") == "blue")
+                second = sum(1 for v in ds.values() for x in v if x[a]["EXPORT"]["j"] == OPEN_WITH)
+                out.append("    %4d (+%d hanging)  %s   [blue %d, of them his spelling second %d; plain or unwritten %d]" % (n, len(hang.get(g, ())), g, blue, second, n - blue))
+                for d, v in sorted(ds.items(), key=lambda kv: -len(kv[1]))[:6]:
+                    out.append("            %3d  %s   e.g. %s" % (len(v), d, _eg(v, examples)))
+        ex = [e for e in extras if e["plate"] == plate]
+        c = collections.Counter(re.sub(r"\d+(\.\d+)?", "N", str(e["story"]))[:120] for e in ex)
+        out.append("  OURS, NOT HIS: %d extra notes -- " % len(ex) + "; ".join("%s %d" % kv for kv in c.most_common(8)))
     return "\n".join(out)
 
 
-# ───────────────────────────── 9. the command ─────────────────────────────
+# ───────────────────────────── 9. the controls a person runs ─────────────────────────────
 
-def build(written: pathlib.Path, plate: str, pages: Sequence[int], out: pathlib.Path, record: Optional[pathlib.Path] = None, log=print) -> Dict[str, Any]:
+def record_of_rows(path: pathlib.Path):
+    """The page's kept rows as the record object `trace` reads (`export.Record`)."""
+    from . import export as X
+    rec: Dict[str, List[dict]] = {"observations": [], "abstentions": [], "verdicts": []}
+    with gzip.open(path, "rt") as fh:
+        for line in fh:
+            row = json.loads(line)
+            k = row.pop("_k")
+            if k in ("o", "a", "v"):
+                rec[{"o": "observations", "a": "abstentions", "v": "verdicts"}[k]].append(row)
+    return X.Record({"record": rec})
+
+
+def row_lines(r: dict) -> List[dict]:
+    """Every record row a table row shows, with the stage column it shows it under."""
+    out = []
+    for a in ANSWERS:
+        for st in STAGES[:4]:
+            c = r[a][st]
+            if c.get("carried"):
+                continue
+            groups = [c.get("rows"), c.get("readers"), c.get("steps")] + [(c.get(p) or {}).get(k) for p in ("place", "sign") for k in ("readers", "verdicts")]
+            for x in itertools.chain.from_iterable(g or () for g in groups):
+                if x.get("id"):
+                    out.append(dict(x, column=st, answer=a, shown_as=str(x.get("stage") or st).split(",")[0]))
+    return out
+
+
+def agree_with_trace(r: dict, rec) -> List[str]:
+    """Control 2: one note's row against `trace.trace` of its mark, row by row. Every record row the table shows AT the mark must be in
+    the trace, under the same stage, with the same quantity, author and outcome; and every verdict of the answers' quantities that the
+    trace holds at the mark must be in the table. [] = they agree."""
+    from . import trace as T
+    t = T.trace(rec, r["mark"])
+    steps = {s["id"]: s for s in t["steps"]}
+    bad, mine = [], set()
+    for x in row_lines(r):
+        if x.get("at") != r["mark"]:
+            continue
+        mine.add(x["id"])
+        s = steps.get(x["id"])
+        if s is None:
+            bad.append("%s %s: the table shows it, the trace of %s does not hold it" % (x["id"], x.get("quantity"), r["mark"]))
+            continue
+        if s["stage"] != x["shown_as"]:
+            bad.append("%s %s: the table shows it under %s, the trace under %s" % (x["id"], x.get("quantity"), x["shown_as"], s["stage"]))
+        if s["quantity"] != x.get("quantity") or (s.get("decider") or s.get("reader")) != x.get("reader"):
+            bad.append("%s: the table says %s by %s, the trace %s by %s" % (x["id"], x.get("quantity"), x.get("reader"), s["quantity"], s.get("decider") or s.get("reader")))
+        if s["row"] == "verdict" and (s["outcome"] != x.get("outcome") or s.get("reason") != x.get("reason")):
+            bad.append("%s %s: the table says %s (%s), the trace %s (%s)" % (x["id"], x.get("quantity"), x.get("outcome"), x.get("reason"), s["outcome"], s.get("reason")))
+    wanted = set(itertools.chain.from_iterable(ROOTS.values())) | set(itertools.chain.from_iterable(ADJ[k] for k in ("place", "length", "exists"))) | {"sign_before_note"}
+    for s in t["steps"]:
+        if s["row"] == "verdict" and s["quantity"] in wanted and s["id"] not in mine and not (s["quantity"] in ADJ["length"] and s["quantity"] != "duration"):
+            bad.append("%s %s by %s (%s): the trace holds it at the mark, the table does not show it" % (s["id"], s["quantity"], s.get("decider"), s["stage"]))
+    return bad
+
+
+def check_trace(tables: Sequence[pathlib.Path], n: int, log=print) -> int:
+    """`n` notes per table, spread over its pages and over right and not-right notes, each held against `trace`."""
+    total = bad_n = 0
+    for d in tables:
+        rows, _ = load_table(d)
+        info = json.loads(next(d.glob("info.*.json")).read_text())
+        written = pathlib.Path(info["written"])
+        rows = [r for r in rows if r["mark"]]
+        lost = [r for r in rows if r["pitch"]["EXPORT"]["j"] != RIGHT or r["length"]["EXPORT"]["j"] != RIGHT]
+        fine = [r for r in rows if r not in lost]
+        pick = [lost[i * len(lost) // max(1, n // 2)] for i in range(min(n // 2, len(lost)))]
+        pick += [fine[i * len(fine) // max(1, n - len(pick))] for i in range(min(n - len(pick), len(fine)))]
+        recs: Dict[int, Any] = {}
+        for r in pick:
+            if r["page"] not in recs:
+                recs.clear()
+                recs[r["page"]] = record_of_rows(rows_path(written, r["page"]))
+            bad = agree_with_trace(r, recs[r["page"]])
+            total += 1
+            bad_n += bool(bad)
+            log("%s p%d %s bar %s beat %g %s (%s): %s" % (info["plate"], r["page"], r["instrument"], r["bar"], r["beat"], r["his"]["pitch"], r["mark"],
+                                                          "agrees with trace, %d rows" % len([x for x in row_lines(r) if x.get("at") == r["mark"]]) if not bad else "DIFFERS"))
+            for b in bad:
+                log("    " + b)
+    log("trace agreement: %d notes checked, %d differ" % (total, bad_n))
+    return bad_n
+
+
+def cut(table: pathlib.Path, page: int, bars: Sequence[Tuple[str, str]], out: pathlib.Path) -> Dict[str, Any]:
+    """Cut a few of his bars out of a BUILT read into a small read that stands alone (the written file's measures, the boxes, the symbols,
+    the page's rows at those bars, his truth of them): the fixtures of the tests, cut from real pages, never drawn."""
+    import xml.etree.ElementTree as ET
+    info = json.loads(next(table.glob("info.*.json")).read_text())
+    plate, written = info["plate"], pathlib.Path(info["written"])
+    f = lambda suf, base=written: base.with_name(base.name + suf)     # noqa: E731
+    truth = [b for b in BT.load_truth(plate).get((plate, page), []) if (b["place"].get("staff_name"), str(b["place"].get("bar"))) in set(bars)]
+    lacking = set(bars) - {(b["place"].get("staff_name"), str(b["place"].get("bar"))) for b in truth}
+    if lacking:         # (two staves of one name -- the two violins -- both come)
+        raise SystemExit("his truth of page %d holds no bar %s" % (page, sorted(lacking)))
+    places = {(b["place"]["system"], b["place"]["staff"], b["place"]["cell"]) for b in truth}
+
+    def keep(subject: Optional[str]) -> bool:
+        pl = LL.place_of(subject)
+        return pl is not None and pl[0] == page and tuple(pl[1:]) in places
+
+    sym = json.loads(f(".symbols.json").read_text())
+    hosts = [h for h in sym["hosts"] if keep(h.get("rg"))]
+    parts, measures = {h["part"] for h in hosts}, {str(h["measure"]) for h in hosts} | {"1"}
+    tree = ET.parse(f(".musicxml"))
+    root = tree.getroot()
+    pl = root.find("part-list")
+    for sp in list(pl):
+        if sp.tag != "score-part" or sp.get("id") not in parts:
+            pl.remove(sp)
+    for part in list(root.findall("part")):
+        if part.get("id") not in parts:
+            root.remove(part)
+            continue
+        for m in list(part.findall("measure")):
+            if m.get("number") not in measures:
+                part.remove(m)
+    out.mkdir(parents=True, exist_ok=True)
+    dst = out / "read"
+    tree.write(f(".musicxml", dst), encoding="unicode")
+    from .judged import iter_array
+    mr = f(".mini-record.json")
+    drop = ("considered", "used", "correlated", "basis")
+    mini = {"observations": [o for o in iter_array(mr, "observations") if keep(o.get("subject"))], "abstentions": [],
+            "verdicts": [{k: v[k] for k in v if k not in drop} for v in iter_array(mr, "verdicts") if keep(v.get("subject"))],
+            "lean_reads": [x for x in iter_array(mr, "lean_reads") if keep(x.get("subject"))]}
+    f(".mini-record.json", dst).write_text(json.dumps(mini, default=str))
+    f(".symbols.json", dst).write_text(json.dumps(dict(sym, hosts=hosts, loose=[x for x in sym.get("loose") or [] if keep(x.get("rg") or x.get("host"))],
+                                                         unprinted=[u for u in sym.get("unprinted") or [] if keep(u.get("rg"))], red_bar_reasons=None), default=str))
+    f(".extra.json", dst).write_text(json.dumps([v for v in json.loads(f(".extra.json").read_text()) if keep(v.get("subject"))] if f(".extra.json").exists() else [], default=str))
+    R = load_rows(rows_path(written, page))
+    staves = {"staff/%d/%d/%d" % (page, s, st) for s, st, _c in places} | {"system/%d/%d" % (page, s) for s, _st, _c in places} | {"page/%d" % page}
+    owners = {str(v["value"]) for sub, vs in R.ver.items() if keep(sub) for v in vs if v.get("quantity") == "glyph_owner" and v.get("outcome") == "decided"}
+    kept = 0
+    with gzip.open(rows_path(dst, page), "wt", compresslevel=9) as fh:
+        fh.write(json.dumps({"_k": "meta", "infer_first": R.infer_first(), "cut_from": written.name, "page": page, "bars": sorted(bars)}) + "\n")
+        for sub in sorted(set(R.obs) | set(R.ver)):
+            anc = sub in staves or sub in owners
+            if not (keep(sub) or anc):
+                continue
+            for row in ([] if anc else R.obs.get(sub, [])) + R.ver.get(sub, []):
+                row = {k: v for k, v in row.items() if k not in ("missing", "declined", "excluded", "margin")}
+                if anc and row.get("quantity") not in ("clef", "key_signature", "instrument", "part_transposition", "transposition_named"):
+                    continue
+                if isinstance(row.get("detail"), dict):
+                    row["detail"] = {k: v for k, v in row["detail"].items() if len(json.dumps(v, default=str)) <= 400}
+                fh.write(json.dumps(row, default=str) + "\n")
+                kept += 1
+    (out / "truth.json").write_text(json.dumps(truth))
+    (out / "info.json").write_text(json.dumps(dict(plate=plate, page=page, bars=sorted(bars), cut_from=str(written), rows=kept)))
+    return dict(rows=kept, bars=len(truth), out=str(out))
+
+
+# ───────────────────────────── 10. the command ─────────────────────────────
+
+def build(written: pathlib.Path, plate: str, pages: Sequence[int], out: pathlib.Path, record: Optional[pathlib.Path] = None, log=print, truth=None) -> Dict[str, Any]:
     """Page by page: the written side once, then each asked page's rows (cut from `record` in a stream if not yet beside the written file)."""
-    W = Written(written, plate, pages)
+    W = Written(written, plate, pages, truth=truth)
     covered = [p for p in pages if p in W.res["covered"]]
     missing = [p for p in covered if not rows_path(written, p).exists()]
     if missing and record is None:
@@ -1542,7 +1849,6 @@ def build(written: pathlib.Path, plate: str, pages: Sequence[int], out: pathlib.
     out.mkdir(parents=True, exist_ok=True)
     info: Dict[str, Any] = dict(plate=plate, written=str(written), record=str(record) if record else None, pages={}, not_covered=[p for p in pages if p not in covered],
                                 filing=W.filing is not None, paired_by=W.res.get("paired_by"))
-    texts = []
     for p in covered:
         R = load_rows(rows_path(written, p))
         rows, extras = page_rows(W, R, p)
@@ -1551,8 +1857,8 @@ def build(written: pathlib.Path, plate: str, pages: Sequence[int], out: pathlib.
         (out / ("extras.%s.p%d.jsonl" % (plate, p))).write_text("".join(json.dumps(r, default=str) + "\n" for r in extras))
         t = summary(rows, extras, bad, "%s page %d (%s)" % (plate, p, written.name))
         (out / ("summary.%s.p%d.txt" % (plate, p))).write_text(t + "\n\n" + "\n".join(line_of(r) for r in rows) + "\n")
-        texts.append(t)
-        info["pages"][p] = dict(notes=len(rows), extras=len(extras), totals=totals(rows, extras), scorer=scorer_totals(W.items, p), differences=bad)
+        info["pages"][p] = dict(notes=len(rows), extras=len(extras), totals=totals(rows, extras), scorer=scorer_totals(W.items, p), differences=bad,
+                                explained=explained(rows))
         log(t)
         del R
     (out / ("info.%s.json" % plate)).write_text(json.dumps(info, indent=1, default=str))
@@ -1573,6 +1879,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     r.add_argument("--gathered", type=pathlib.Path, help="a saved GATHER: re-decided on this tree and exported (a few pages; never a movement)")
     r.add_argument("--written", type=pathlib.Path, help="the written side as PREFIX (PREFIX.musicxml, .mini-record.json, .symbols.json): used as it stands")
     r.add_argument("--export", action="store_true", help="with --record and no --written: load the record whole and export it (about 8 GB for a movement)")
+    r.add_argument("--plant", action="append", default=[], metavar="SUBJECT:QUANTITY:DELTA",
+                   help="with --gathered, THE CONTROL'S OWN FAULT: add DELTA to that gathered reading before the stages run")
     r.add_argument("--out", type=pathlib.Path, required=True)
     n = sub.add_parser("note", help="one note's row in full")
     n.add_argument("table", type=pathlib.Path)
@@ -1585,8 +1893,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     c.add_argument("a", type=pathlib.Path)
     c.add_argument("b", type=pathlib.Path)
     c.add_argument("--json", type=pathlib.Path)
-    a = sub.add_parser("analyse", help="the funnel, the changes and the stories of one or more tables")
+    a = sub.add_parser("analyse", help="the funnel, the changes and the first causes of one or more tables")
     a.add_argument("tables", type=pathlib.Path, nargs="+")
+    a.add_argument("--examples", type=int, default=5)
+    t = sub.add_parser("check-trace", help="control: N notes of each table held against trace.trace of their marks")
+    t.add_argument("tables", type=pathlib.Path, nargs="+")
+    t.add_argument("--n", type=int, default=20)
+    k = sub.add_parser("cut", help="cut a few bars of a built read into a small read that stands alone (test fixtures)")
+    k.add_argument("table", type=pathlib.Path)
+    k.add_argument("--page", type=int, required=True)
+    k.add_argument("--bars", required=True, help="INSTRUMENT:BAR,INSTRUMENT:BAR,... as his truth names them")
+    k.add_argument("--out", type=pathlib.Path, required=True)
     args = ap.parse_args(argv)
     if args.cmd == "read":
         written = args.written
@@ -1594,7 +1911,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             written = args.out / "read"
             if not written.with_name(written.name + ".musicxml").exists():
                 if args.gathered is not None:
-                    result = result_from_gathered(args.gathered)
+                    result = result_from_gathered(args.gathered, args.plant)
                 elif args.record is not None and args.export:
                     from .record_io import load_record
                     result = load_record(str(args.record))
@@ -1622,12 +1939,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             args.json.write_text(json.dumps(res, indent=1, default=str))
         print(render_compare(res))
         return 0
+    if args.cmd == "check-trace":
+        return 1 if check_trace(args.tables, args.n) else 0
+    if args.cmd == "cut":
+        print(cut(args.table, args.page, [tuple(x.split(":", 1)) for x in args.bars.split(",")], args.out))
+        return 0
     rows, extras = [], []
-    for t in args.tables:
-        x, y = load_table(t)
+    for t_ in args.tables:
+        x, y = load_table(t_)
         rows.extend(x)
         extras.extend(y)
-    print(analyse(rows, extras))
+    print(analyse(rows, extras, args.examples))
     return 0
 
 
