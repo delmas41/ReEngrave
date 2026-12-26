@@ -10,6 +10,10 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-25 -- 2.663 rule A landed ON in landing run 8 (switch `OMR_END_NOTE_KEEPS_ITS_BEAM`, deny-list, default ON; merge 100c5bf15)
+
+STAGED ADJUDICATE (`beam_ink.join_count`). A note whose stem meets a stroke that another stem of its group reads as a beam keeps that beam when the band under its own stem end reads nothing; a stroke read as a beam at no other stem is still dropped. ON when unset or empty; off only for 0, false, no or off. The other three 2.663 switches (`OMR_HAIR_OF_WHITE_IS_NOT_A_HALF`, `OMR_SPECK_IS_NOT_A_DOT`, `OMR_HOOK_COUNT_ALONE_IS_GUESSED`) stay OFF as built. Tests: the rule-A control in test_note_length_2_663.py pins the switch to 0 and a new arm proves unset and empty are ON; test_stem_ends_at_its_beam_2_442.py pins it to 0 for its OFF control.
+
 ## 2026-12-25 -- 2.658 landed in landing run 7: a word in a bar with no notes is written as the word (no switch; lane head d958790d7)
 
 STAGED EXPORT (`export.py`: `_marked_empty_measure`). A bar with no notes wrote its words by handing STAGED kinds to the frozen LEGACY renderer, which wrote code text; it now writes them through STAGED's own `_direction_xml`. A repair, so no switch. What moved: four truth reads byte-identical; Novello four bars. Leftover: the LilyPond twin still drops the word of a held-out bar.

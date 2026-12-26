@@ -1372,7 +1372,7 @@ def _cannot_tell_rule() -> bool:
     return cannot_tell_never_overturns_enabled()
 
 
-# ROADMAP 2.663 rule A (flag `OMR_END_NOTE_KEEPS_ITS_BEAM`, default OFF). STAGED ADJUDICATE, the one beam count. THE RULE, as a musician says it:
+# ROADMAP 2.663 rule A (flag `OMR_END_NOTE_KEEPS_ITS_BEAM`, default ON, landed 2026-12-25). STAGED ADJUDICATE, the one beam count. THE RULE, as a musician says it:
 # A BEAM JOINS ITS STEMS. A note whose stem meets a stroke that is read as a beam at the group's other stems is on that beam -- most of all the
 # first and the last note of the group. A reader that finds nothing at a stem end does not take away a beam the stem's own ink was counted meeting.
 # NEVER: a stroke read as a beam at no other stem is kept on this ground (the strokes rightly dropped -- Litolff p8 Oboes, Brahms p4 Bassoon -- stay
@@ -1386,8 +1386,8 @@ END_NOTE_KEEPS_ITS_BEAM_KEY = "end_note_keeps_its_beam"
 
 
 def end_note_keeps_its_beam_enabled() -> bool:
-    """`OMR_END_NOTE_KEEPS_ITS_BEAM` (ROADMAP 2.663 rule A), default OFF (allow-list: 1/true/yes/on). ADJUDICATE only."""
-    return os.environ.get(END_NOTE_KEEPS_ITS_BEAM_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_END_NOTE_KEEPS_ITS_BEAM` (ROADMAP 2.663 rule A), default ON, landed 2026-12-25 (landing run 8): ON unless set to 0, false, no or off; unset and empty are ON. ADJUDICATE only."""
+    return os.environ.get(END_NOTE_KEEPS_ITS_BEAM_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def beam_read_at_a_mate(st: Dict[str, Any], by_o: Dict[int, Any]) -> List[int]:

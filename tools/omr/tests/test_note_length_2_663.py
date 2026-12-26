@@ -62,10 +62,17 @@ def test_a_join_count_keeps_the_counted_beam_only_with_the_switch():
     got = {"state": "read", "certain": 1, "possible": 1, "why": "", "stems": [_holdout_1_stem()]}
     views = _holdout_1_views()
     # the stem's tip is its bottom end for a down stem: `page_beam` at the stem view's tip end
-    with mock.patch.dict(os.environ, {BI.END_NOTE_KEEPS_ITS_BEAM_ENV: ""}):
+    with mock.patch.dict(os.environ, {BI.END_NOTE_KEEPS_ITS_BEAM_ENV: "0"}):
         off = BI.join_count(got, views)
     with mock.patch.dict(os.environ, {BI.END_NOTE_KEEPS_ITS_BEAM_ENV: "1"}):
         on = BI.join_count(got, views)
+    env = {k: v for k, v in os.environ.items() if k != BI.END_NOTE_KEEPS_ITS_BEAM_ENV}
+    with mock.patch.dict(os.environ, env, clear=True):         # unset and empty are ON (landed 2026-12-25)
+        assert BI.join_count(got, views)["certain"] == 1
+        assert BI.end_note_keeps_its_beam_enabled()
+    with mock.patch.dict(os.environ, {BI.END_NOTE_KEEPS_ITS_BEAM_ENV: ""}):
+        assert BI.end_note_keeps_its_beam_enabled()
+    with mock.patch.dict(os.environ, {BI.END_NOTE_KEEPS_ITS_BEAM_ENV: "1"}):
         never = BI.join_count(got, _holdout_1_views(mates_read=False))
     assert off["certain"] == 0                       # the control: today the clean tip takes the beam (holdout 1 written a quarter)
     assert on["certain"] == 1 and on["stems"][0][BI.END_NOTE_KEEPS_ITS_BEAM_KEY]["read_at_mates"] == [16, 27]
