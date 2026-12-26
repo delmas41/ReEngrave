@@ -1682,7 +1682,7 @@ Which edition and movement this is; scanned or engraved.
 
 - `page_arc` filed by: GATHER `page_arcs.py:gather_page_arcs`
 - `page_arc` abstained by (not a producer): `page_arcs.py:gather_page_arcs`
-- `page_arc` declared in `wants` (not a read): `adjudicate_held_chord_tie`, `adjudicate_page_arc_binding`
+- `page_arc` declared in `wants` (not a read): `adjudicate_page_arc_binding`
 - `page_arc` read by GATHER: `page_arcs.py:rows_of`
 - `page_arc` read by ADJUDICATE: `adjudicators/ownership.py:adjudicate_page_arc_binding`
 - `page_arc` read by EXPORT: `export.py:_draw_seen_not_joined`

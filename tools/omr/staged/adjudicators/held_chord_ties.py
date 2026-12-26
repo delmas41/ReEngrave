@@ -209,8 +209,13 @@ def _chord_mate(P: _Page, row: Any) -> Tuple[Optional[List[Any]], str, Dict[str,
     holding three heads or more is not a two-note chord. Boxes of `row`'s own head are not its mate."""
     heads: List[List[Any]] = []
     unsure, ev_ = [], {}
+    own = P.place(row)[0]
     for m in _mates(P, row):
         if P.same_head(row, m):
+            continue
+        # a stem never carries two heads on one line or space: a box beside `row` that reads `row`'s own line or space is `row` boxed
+        # again or a stray, never its chord mate (and a unison of two players is one head on two stems, not a chord on one)
+        if own is not None and P.place(m)[0] == own:
             continue
         same, e = P.one_stem(row, m)
         ev_[m.subject.to_key()] = dict(e, one_stem=same)

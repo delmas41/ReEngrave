@@ -291,7 +291,8 @@ def test_never_on_a_unison(monkeypatch):
     monkeypatch.setattr(HA._Page, "place", place)
     monkeypatch.setattr(HA._Page, "same_head", lambda self, a, b: a.subject == b.subject)
     e = _entry_of(case)
-    assert e["status"] == "a_unison_not_two_lines_or_spaces"
+    # the mate that reads the witness's own line or space is not taken as a second head at all
+    assert e["status"] != H.GUESSED and VIOLA_S2 not in e["stem"]["first"]
 
 
 def test_never_on_a_place_only_guessed(monkeypatch):
