@@ -8215,3 +8215,51 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: the corrected places still take the clef from filed places inside the staff and miss a mid-system clef; 26
   notes on full-size p2 where the reader's numbering is two places from the new places; the whole-chord shifts at Trumpet
   168 and Cello 168; Novello not rechecked; the quarter-place tolerance is the probe's choice.
+
+## PROBE DF, ROUND 6 (12:23, 2026-12-26; ROADMAP 2.673): the manager's "carried spacing" guess is the first cause of only 3-4 of the 33 far notes written wrong -- today's reader already counts ledger lines in ink; about 20 are its "on the line or in the space beside it" call on stacked half notes, about 13 are fallbacks written where the count was refused; the probe's own line finder failed its control
+- A fresh Opus agent, read-only, eleven minutes; scripts in the scratch folder `probe-DF-r6/` (`ladder.py`, `clefscore.py`,
+  `analyze.py`, `analyze.out`; sheets `sheet_r6_control_changes.png` with the clef in view, `dbg_complete.png`). STAGED; saved
+  reads `fresh-1225/` (they lack rule A); truth = main 81b9e007c. The manager has not recounted this round's numbers.
+- CAUSE (the probe's): the far-note reader (`ledger_position` in `annotate/ledger_grid.py`) counts the ledger lines it finds
+  in the ink between the staff and the note, then judges whether the head sits ON the last one or in the space beyond. It
+  does not carry the staff's spacing outward; the staff's spacing serves only as a limit on a gap. The spacing IS carried
+  where that count gives up ("count does not fit", "no rungs") and a fallback places the head from its box.
+- PROCESS LESSON (the probe's): a new ink measure runs first on the notes we already write right, with a look at the crops --
+  its line finder took the thin top and bottom of a half note's outline for two ledger lines. And the detector's clef boxes
+  cannot be trusted to say which staff they belong to. The manager's: the hypothesis was the manager's own, from one picture
+  (Flutes 45); counted, it explains 3-4 notes.
+- WHO WROTE THE 33 LITOLFF FAR NOTES THAT ARE WRONG (all kinds, not only hollow thirds): the ink count about 20 (Flutes 45,
+  46, 52, 54, Flute 213, 219, 288, Bassoon 298, Horn 169 ...) -- its on-the-line-or-in-the-space call; a fallback about 13,
+  where the count was refused (Flutes 50, 55, Flute 168, 229, 250, Bassoon 209, Viola 295 ...). Carried spacing as FIRST
+  cause: Flute 229, Bassoon 209, Flutes 50.
+- EVERY READER OF A FAR HEAD, ink or carried (read from the code): the ledger count -- ink; on-the-line-or-space
+  (`find_note_line` / `find_note_line_on_ink`) -- the head's ink, falling back to the BOX when the ink is "not one head";
+  the filed head place (`notehead_staff_position`) -- box middle in carried half-spaces, written where the count refuses;
+  the first-ledger reader (2.635) -- ink, first line or first space only; stem-end lines (2.604) -- ink, existence not
+  place; line ends (2.667 `side_kinds`) -- ink, takes a line away, never places. The pitch is written from the count's
+  offset, not from the filed places -- which is why the 221 filed far places can be one off while the pitch is right.
+- THE LEDGER LINES ARE WIDER APART ON LITOLFF, ON EVERY PAGE (run): the gap staff -> first line is 1.106 of a staff space
+  (middle half 1.02-1.20; 653 stems), first -> second 1.089, second -> third 1.119, third -> fourth 1.138; per page 1.04
+  (p9) to 1.21 (p5). Brahms 1.000 / 1.000 / 1.009. Novello (ten stems, a look) 1.04 / 1.07. September's figures hold.
+- THE LADDER READ BY ITS OWN INK (the probe's finder: a level thin stroke near the head): complete on 653 of 846 Litolff
+  stem sides (77%; hidden by another head 74 + 19, no line found 53, an accidental 22, a slur or tie 6, a dynamic or word 3),
+  Brahms 260 of 279 (93%). PLACING BY IT ALONE FAILS ITS CONTROL: Litolff right notes 835 -- agrees 547, CHANGES 89,
+  abstains 199; Brahms 292 -- 264 / 4 / 24. The probe looked at 18 of the changes: mostly half notes plainly on the first
+  ledger line whose own outline was read as two lines. A fault of the finder, not of the page. Wrong notes, Litolff 32: his
+  place read 8, elsewhere 4, ours kept 6, abstains 14.
+- NOT RUN: the head reader and Sean's alternating places asked on the ladder; his box counted again with the ladder.
+- THE SCORER (rebuilt: clef from the printed clef box nearest before the note, checked against in-staff notes written
+  right): the truth files carry no clef; 29 of 188 staff-and-clef stretches fail the check (a Viola staff with a treble
+  clef box; a Bassoon staff in tenor under a bass clef box) and fall back to the staff's own numbering; his place moves on
+  about 800 of 5,121 notes against rounds 1-5's scorer, mostly by octaves or a sixth. NEITHER SCORER IS TRUSTED YET for
+  places; right/wrong by pitch name is unaffected.
+- WHERE IT STANDS (ours): three separate things, by cause. (1) Stacked half notes where the ink count calls on-the-line
+  or in-the-space wrongly, about 20: the head reader of round 5 is the one measure that has passed a control (single hollow
+  heads 0 of 72 changed), and it abstains for want of ledger lines found. (2) About 13 written by a fallback from the box
+  after the count refused: page fact [5.2] says "no rungs either way" is our failure, abstain and count it -- are these
+  written plain? (3) The filed far places one off (221), read by nothing we know of.
+- NEXT, round 7 (read-only, the same agent): a ledger line accepted only where it shows a real end past the head's ink on
+  at least one side (2.667's reading), a hollow head's outline excluded; control first; then the head reader and the
+  alternating places on that ladder, and his box counted again; and the fallback notes counted both ways, plain or blue.
+- NOT VERIFIED: the finder's cut-offs were chosen by the probe; "ladder wrong too" (10) not grouped; the writer of the 221
+  filed places; Novello not scored; no sheet of the wrong notes.
