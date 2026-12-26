@@ -7621,3 +7621,237 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   time. So whenever there are multiple notes, it has to be a different voice."; 12-25, "it is one voice, then yes. But it
   may be 2 voices - in which case they can do different things." Ten of the eleven ties are on wind and brass staves. Put
   to him 12-25 night: for the tie rule, do two notes sharing one stem count as one voice on a wind staff too.
+
+## THE MOLA GUIDELINES READ AND TURNED INTO READING CONVENTIONS (22:32): what a page reader can use, each set against the page facts on file -- and the shared-stem convention is Gould's, not MOLA's
+- Asked for by Sean, 2026-12-25 night: "Can we send out an opus agent to read all of the MOLA standards and convert what it
+  can into helpful rules and conventions?" Opus, read-only, 11 minutes; the document in full:
+  `mola-conventions-2026-12-25.md` beside this file (904 lines: what was read; the conventions by mark, each with MOLA's
+  statement and citation, the reading rule with its never, what it settles, ON FILE / NEW / CONFLICTS against
+  `docs/page-facts.md`, a caution for older plates, how to count it; the ten most useful; where MOLA is silent; a
+  copyist-only appendix). A PRIOR FROM A REFERENCE (rule 7): nothing in it is a page fact, nothing was counted on our plates,
+  and the manager read its headings and the agent's summary only.
+- READ IN FULL: MOLA "Guidelines for Music Preparation" 2017 (v.4, current) with its seven example pages; the 2006 English
+  and 2001 Spanish editions; two guides by one orchestra librarian that MOLA hosts (more notation detail, but not committee
+  rulings); the 2023 harp-notation session slides and handout. IN PART: "Opera: Friend or Foe?"; the French 2006 edition.
+  NOT OPENED: the Japanese, Korean and Chinese editions; MOLA's errata files (members only); business brochures.
+- THE SHARED-STEM CONVENTION: none of MOLA's guidelines mention stems, rests, unisons or dynamics on a shared staff; they
+  say only that wind PARTS should not share a staff. MOLA lists Gould's "Behind Bars" as a resource. So the convention Sean
+  gave tonight "according to Elaine Gould's Behind Bars and MOLA" is Gould's; a note says so at the page fact (his words
+  are left as he gave them).
+- THE TEN THE AGENT RANKS MOST USEFUL, with their standing against the page facts: (1) barlines run through the gaps within
+  a family and stop between families; choir staves are barred separately -- NEW; (2) an accidental lasts to the end of its
+  bar and through a tie, and is restated in the next bar -- the tie part ON FILE, the end-of-bar rule NEW as a page fact;
+  (3) horns, trumpets, timpani and tuned percussion print no key signature -- ON FILE for horns and trumpets (ours), NEW for
+  timpani and tuned percussion; (4) a clef, key or meter after a line's last barline is a warning and governs no bar -- ON
+  FILE for meter, key only in DECISIONS, clef NEW; (5) a bar number stands at the upper left of a system and restarts each
+  movement -- NEW; (6) a rehearsal letter is centred over a barline, often boxed -- NEW; (7) a tempo word is printed twice
+  per system (above the top staff and above the first violins) and is ONE marking -- the duplicate NEW; (8) "to X" / "muta
+  in X" in the rests is a warning and the instrument changes at the entry labelled X -- NEW; (9) tremolo strokes on a note
+  with no stem stand where the stem would be -- CONFLICTS with the page facts' "a slash crosses its stem" (no winner
+  picked); (10) large-orchestra wind staves usually hold two players and horns are paired 1+2, 3+4 -- NEW.
+- LIKELY TO DIFFER ON OUR OLDER PLATES (the agent's caution, its own): hairpins stopping before the barline; the trombone's
+  alto clef; no half rest in 3/4; bar numbers (the three MOLA editions themselves differ).
+- WHERE MOLA IS SILENT: what "a 2", "1.", "solo", "div.", "unis." mean and how long they hold; ties across a line or page
+  break; repeats and endings; beaming, flags, stem direction, dots; where rests sit; articulation and dynamics placement in
+  a full score; accidentals in other octaves; ornaments and grace notes; octave marks; old clef conventions; anything about
+  nineteenth-century or publisher-specific engraving.
+- TWO FAULTS IN OUR OWN DOCUMENTS IT FOUND: `docs/engraving-conventions.md` already lists most of the 2017 statements as
+  literature (none are page facts) and attributes to MOLA the phrase "indicate the prevailing instrumentation", which is in
+  none of the three editions read (it seems to be a university style guide's wording) -- NOT corrected here.
+- NEXT (nothing started): the NEW items are candidates only; each is counted on both publishers' pages and put to Sean in
+  his words before it becomes a page fact or a reader leans on it.
+
+## LANE 2.667 REPORT (23:16): a ledger line is taken from a far note only when NEITHER side of the note shows it -- 14 pitches change on five readings, every one right where there is truth; rule A heads for landing, rule B reaches nothing, the blue guess at the ink's middle stays OFF
+- Opus lane, branch `lane-2.667` at 910640e1d, three switches built OFF: `OMR_LEDGER_LINE_TAKEN_ONLY_WHEN_NEITHER_SIDE_SHOWS_IT`
+  (rule A), `OMR_HOLLOW_HEAD_STREAK_STANDS_ON_A_LINE` (rule B), `OMR_FAR_UNREAD_GUESS_AT_ITS_INK` (part 2). Shared readers
+  under `tools/omr/annotate/` (`ledger_grid.derive_note_first_step` now a wrapper, `_rungs_taken_neither_side`,
+  `_streak_on_line`; new `ledger_sides.py`), `far_head_reader` passes the head kind, `consequences.restate_pitch` (the
+  far-unread branch). Whole fast tier NOT run.
+- CAUSE (the lane's): a far note one place out has usually been given a ledger line "through its middle" that is not
+  there -- neither side of the note shows it (no free end, or a scrap shorter than a line's end); the real line is the one
+  the head sits on or hangs from. The 2.662 study's both-sides rule went wrong because it took a line away when only ONE end
+  was hidden. PROCESS LESSON: `lane_report` decides where a switch acts by which files under `staged/` name it; a switch
+  named only in `annotate/` is treated as a later-stage switch and a `--from adjudicate` replay of it reports a clean zero
+  that cannot fail.
+- CHECKED BY THE MANAGER on the lane's written files (`l2667/farm/*.A.musicxml`) against the fresh-1225 main files, pitches
+  compared in order: f013 3 changed of 1,512; f0259 4 of 1,886; f078 3 of 1,198; Brahms 1 of 1,813 (and one blue -> plain);
+  Novello 2 of 566; no pitch added or removed anywhere; red marks 144 -> 142 on f0259, unchanged elsewhere.
+- RULE A, the lane's three measures (final page reads on its finished code, by place): Litolff f013 pp 1, 3 -- Trumpet bar 18
+  F3 -> G3, Violin I bar 43 C6 -> B5, Oboe bar 87 C6 -> B-flat5 (and the Oboe pair becomes a tie); f0259 pp 2, 5, 9 -- Bassoon
+  79 E-flat4 -> D-flat4, Violin 157 E-flat6 -> D6 (the pair becomes a tie, two "tie or slur unread" red words gone), Flute
+  167 C6 -> D6, Viola 295 B-flat2 -> C3; f078 pp 7, 8 -- Flute 213, 219 E-flat6 -> D-flat6, Flute 245 B-flat6 -> A-flat6;
+  Brahms -- Bassoon 62 E-flat4 -> D-flat4, Bassoon 60 blue -> plain D-flat4; Novello -- two G4 -> F4 (no truth; right by the
+  lane's look). All 12 with truth match his place (10 on the CARRIED full-size Litolff truth, 2 on his own Brahms bars).
+  Row level: reads 15, changes 0 right; pocket pp 1, 4 (his own bars) 0 changes; two Brahms rows with no truth go from read
+  to refused (heads filed to the lower staff whose lines belong to the staff above; the file does not change). The three
+  heads the earlier design spoiled (f078 Violin 214, Flute 246, 250) are left alone, proved on real pixels in its tests.
+  Ink or box: every value from ink beside the head's own ink; sizes from the local staff space.
+- RULE B: reads 0 on every plate, also with its middle-band limit removed. Not landed ON; its switch stays OFF.
+- PART 2 (a far note whose count refused is written blue at its ink's middle): `lane_report` right -> wrong 0; 6 pitches
+  change on the sample (pocket p4 Flute 106 C6 -> B-flat5 right by his bar; 5 unchecked, one turning a slur into a tie); it
+  would reach about 150 notes on the fresh gathers, 2 with truth. NOT landed ON: almost none of what it writes can be
+  checked today.
+- TESTS (the lane's): 21 new tests on real full-size Litolff pixels; symbol set 52 files, 709 passed in each of four arms;
+  flag checks 17 passed; the unset arm byte-identical on Novello and the rows equal the saved rows on 3,617 heads.
+- THE GAP THE MANAGER SENT BACK: "judged right -> wrong 0" for rule A rested on row runs that did not cover the frozen
+  sample pages where his judged answers live. The lane is running rule A on every frozen-sample page and matching each
+  changed head to his judged answers by place. Rule A lands only if that comes back 0.
+- LEFTOVERS, by cause (2.601): the count does not fit the gap (Flute bar 168 E-flat6); heads in a chord never measured one
+  by one (Bassoon bar 89); `lane_report.acts_in_gather` blind to a switch named only in `annotate/` (a tool fault: on the
+  roadmap, not on the ledger). NOT VERIFIED: the four new ties (no tie truth on the full-size pages); part 2's five pitches.
+
+## PROBE DF, ROUND 1 (23:59; ROADMAP 2.673): chord notes are read as well as single notes INSIDE the staff -- the loss is stacked heads on ledger lines on Litolff, hollow thirds above all; the first rule fails its dry run; sent back for a second round
+- Opus, read-only, one hour, scripts and crops in the scratch folder `probe-DF/` (`count.py`, `who.py`, `trace.py`,
+  `dryrun.py`, `score_dry.py`, `hangs.py`; sheets `sheet_wrong_chord_notes_0.png`, `_1.png`, `zoom_a.png`). All Litolff
+  numbers use the CARRIED full-size truth, not approved by Sean. The manager read `count.out` and `who.out` (they agree with
+  the report) and looked at `zoom_a.png` (a look: five cases, each a hollow head on ledger lines whose ink runs into its
+  chord mate or a ledger line, the white hole of every head plain to see).
+- CAUSE (the probe's): in a stack of notes on ledger lines we never find where each note's own oval starts and stops, so the
+  ledger lines are counted against the wrong oval. Two heads a third apart there make one blob of ink; the detector boxes
+  sit half a head off or across the join; the ink finder already refuses the blob ("not one head": 169 of 480 chord far
+  heads against 69 of 422 single far heads); the place then comes from the ledger reader or the box centre.
+- PROCESS LESSON: the manager's brief guessed "split two touching heads at the stem". Counted both ways that situation has
+  0 errors (seconds: Litolff 0 of 50, Brahms 0 of 8). The heads that touch and go wrong are THIRDS stacked one above the
+  other. Count the split before wording the rule.
+- THE SITUATION BOTH WAYS (from the record and the file; "off" = written at another line or space):
+  | group | Litolff chord | Litolff single | Brahms chord | Brahms single |
+  |---|---|---|---|---|
+  | on the staff | 7 of 1,207 | 7 of 1,661 | 1 of 447 | 1 of 558 |
+  | beyond the staff | 28 of 501 (5.6%) | 13 of 430 (3.0%) | 2 of 165 | 0 of 123 |
+  | beyond the staff, hollow, a third or more apart | 19 of 181 (10.5%) | hollow 4 of 77 | 1 of 6 | -- |
+  | beyond the staff, filled | 9 of 318 | 9 of 353 | 1 of 159 | -- |
+  Whole chord rows: Litolff one stem 1,574 notes: 1,495 right, 31 off, 47 sign only, 1 unread, 256 blue; Brahms one stem 576:
+  572 right, 1 off, 3 sign only.
+- WHO WROTE THE 28 WRONG LITOLFF PLACES (from the record): the ledger reader's verdict 13 (of 333 it placed), the box centre 7
+  (of 82), the ink place 4, other 4. The box centre is off the note's line or space for 42% of chord far heads that were
+  placed right (31% for single far heads).
+- GROUPS OF THE 38 TRACED: about 10 hollow thirds on ledger lines in the flute chords (f013 Flutes 45, 46; f0259 Flutes 50,
+  52, 54, 55, 168, 288; f078 Flute 229; Flute 101) -- the box across the join, the ledger reader answering "in the space
+  beyond ledger N"; about 10 the staff-side head of a chord with ledger lines (Trumpets 18, 48; Horn 104, 169; Bassoon 89,
+  90, 298; Bassoons 79; Violin 157; Viola 295; Bassoon 209); 6 already put right by lane 2.667's rule A; the 3 Brahms cases
+  are not a chord-place cause (a box on a meter digit, a box on another note, one in lane 2.667). For Bassoon 89 and 90 a
+  line end seems to show beside the head's middle: THE CARRIED TRUTH MAY BE WRONG THERE (not checked by Sean).
+- THE RULE TRIED (ours; not a page fact): the outer notes of a chord take their place from the chord's own ink, half a head
+  inside its top and bottom. DRY RUN on f013 only: round 1 changed 215 right notes and put 1 lost note right; round 2 changed
+  74 right, put 1 right (Flutes 45). IT FAILS: the column of "head ink" still takes in ledger ends and slurs, and the
+  yardstick (lone heads' height) reads too tall. Not run on the other plates.
+- WHAT HANGS ON IT (an estimate): 11 of the 28 have one of his ties lost at that note (upper bound; not reconciled with
+  Trace DE's 30).
+- FOR THE LOSS LEDGER, by first cause: (1) stacked chord heads beyond the staff on Litolff, about 23 notes after lane
+  2.667's, about 10 in the flute chords, Brahms 0; (2) one note of a chord written and its mate missing: Litolff 20 (a
+  head-count fault); (3) chord notes right in place with the wrong sign: Litolff 47, Brahms 3 (a different cause).
+- WHAT WAS ALREADY TRIED AND DOES NOT REACH THIS: the ledger-line study 2.662 (edge pixels); ties-and-slurs round 3 (saw the
+  flute boxes across the join); the head reader, Probe AY round 7 (hollow heads ON the staff only: 24 of 24 chords, 0 of 73
+  changed; leaves places beyond the staff to the ledger reader).
+- NEXT (12-24 rule: a first rule that fails gets its failures looked at and the next measurement tried): round 2, read-only
+  -- each hollow head's place from its own WHITE HOLE (the `from_head_hole` and `head_line_cut` rows already in the record),
+  not from a column of ink; the dry run on all four truth reads and Novello.
+
+## THE BLUE-GUESS CHECK (00:03; lane 2.667 part 2, `OMR_FAR_UNREAD_GUESS_AT_ITS_INK`): it reaches about 2 written notes, not 150; on the sample pages it is right 3 times and WRONG once by his bars (Flute bar 243) -- the lane's "right -> wrong 0" was the judged tiles only; stays OFF
+- Sonnet, read-only (Sean 12-25 "Start both"); scripts and the sheet in the scratch folder `blue-guess/` (`match.py`,
+  `agg.py`, `likeness.py`, `pop156.py`, `tiles_1.png`, `tiles_1.json`). Litolff full-size numbers use the CARRIED truth.
+- CAUSE (the check's): part 2 almost never acts. The lane's "about 150 notes" counted verdict records, not written notes:
+  of 156 far-note guess verdicts carrying an ink candidate that differs from the box candidate, 154 are replaced later,
+  when the page-owner pass (`move_glyph`) moves the note to another staff and writes its own guess with NO ink candidate.
+  Two survive into the fresh files (f013 Horn bar 104 A3 -> G3; f0259 Flutes bar 50 G6 -> F6; both right by the carried
+  truth). And the premise was off: main already writes these notes BLUE at the box's middle with the ink's middle as a
+  second candidate; part 2 only swaps which candidate is written. PROCESS LESSON: count written notes in the file, not
+  verdicts in the record; and read the bar-truth lines of a replay, not only its judged-tile line.
+- THE LANE'S REPORT CORRECTED (checked by the manager in `l2667/replay_G/report.txt`, lines 40 and 58): the replay of part 2
+  printed, on his answered bars, pitch right -> wrong 1 (blue), wrong -> right 3 (blue), and "RIGHT->WRONG p8 Flute bar 243
+  [pitch] beat 1.5: Sean A-flat6 | OFF A-flat6 -> ON B-flat6 (blue)". His judged TILES: right -> wrong 0 of 348 and 263.
+  The lane reported "right -> wrong 0 ... 5 unchecked"; by his bars four of the five Litolff sample changes can be checked:
+  3 right (Flute 106, Oboe 251, Trumpet 252), 1 wrong (Flute 243). The manager repeated "nothing right gone wrong" to Sean
+  for that replay: corrected to him the same night. Part 2 was never headed for landing, so nothing landed on it.
+- TODAY'S BLUE BOX GUESS, the baseline (all 34 written far-unread blue notes on the five fresh files): with truth 13 right,
+  11 wrong (9 of them one line or space off), 10 not checkable. Where an ink middle CAN be read it is right 9 of 10 (the
+  box guess 5 of those 10). Nine of the 11 wrong box guesses have NO ink middle: all in chords, the head's ink joined to
+  other ink ("too tall", "not one head", "runs into another head") -- the same ink situation Probe DF (2.673) is on.
+- NO PREDICTOR of a wrong ink guess can be named from one wrong note (Flute 243: a filled head at four ledger lines on top
+  of a four-note chord, its ink 0.77 of a head tall; a right one is 0.82).
+- THE TILE SHEET (a look, the manager's too): not sent to Sean -- no question arose that his bars do not already answer.
+  Two things it shows for the ledger: tiles 6, 10, 11 are the NOTE OF A METRONOME MARK ("Trio. [half note] = ...") on
+  full-size Litolff page 0, boxed and written as a blue note on three staves (the check's report called it the "o" of
+  "Trio."; the crop shows the mark's own half note; Sean 2026-11-10: "Tile 1 is a tempo marking half notes"); tile 16 is a
+  letter of "cresc." written as a blue note (Brahms p1).
+- VERDICT (ours): part 2 as built stays OFF and gets no rounds of its own -- it is safe (a blue guess for a blue guess) but
+  nearly empty, and once wrong on his bars. Its two reach problems are real causes and go where they belong: (1) the
+  page-owner pass drops the ink candidate when it moves a note to another staff (19 written far notes re-guessed with none):
+  loss ledger, a connect-not-guess fault; (2) chord heads whose ink is joined cannot be measured one by one: Probe DF.
+- NOT VERIFIED: the switched-on reads of f013, f0259, br014 were not re-run (no free slot); their two changed pitches are
+  derived from the written ink candidates. Brahms Cello bar 16 pairing. The check's tile look is its own.
+
+## PROBE DF, ROUND 2 (00:07; ROADMAP 2.673): each hollow head read from its own white hole -- fails too (19 right notes changed for 2 gained); three facts about the hole on this plate; the 20 missing chord mates grouped by cause; Bassoon bars 89-90 look like a fault in the carried truth
+- Same agent, read-only; scripts in the scratch folder `probe-DF/` (`holes.py`, `score_holes.py`, `score_holesB.out`,
+  `holesB_changes.json`, `holesheet.py`, `hs_f0259.png`, `missing.py`, `missing.out`, `truth_doubt.png`). Litolff numbers
+  use the CARRIED truth. The manager looked at `hs_f0259.png` and `truth_doubt.png` (a look).
+- WHY THE HOLE DOES NOT CARRY THE READING ON LITOLFF (the measurement was the manager's proposal): (1) the hole is often
+  OPEN -- the thin edge of the oval breaks at this resolution and the white runs out to the paper; (2) in a stack the holes
+  cannot be handed out to the heads -- 110 of 178 chord heads beyond the staff show a different number of holes than heads
+  (84 show one hole for two heads, 41 none); (3) a head ON A LINE often shows ONE white, not two: the line runs along the
+  tilted slit's edge instead of across it, so "one hole = a space" is false on this plate. The record does not hold the
+  values either: on the 19 wrong hollow chord heads the hole reader filed 2 rows (both refused) and the line-cut reader none.
+- PROCESS LESSON (the probe's): run the control (right heads) before the losses -- the first hole version spoiled 17 right
+  heads on the staff before it reached one lost head.
+- DRY RUN, final version (hole size learnt from lone hollow heads the file has right; one hole a space, a cut hole a line;
+  within a quarter space or abstain), all four truth reads, from the record and the file:
+  | group | right notes: total / agrees / CHANGED / abstains | wrong notes: total / PUT RIGHT / other wrong / abstains |
+  |---|---|---|
+  | Litolff chord, beyond the staff | 162 / 6 / 5 / 151 | 16 / 1 (Viola 293) / 1 / 14 |
+  | Litolff single, beyond the staff | 67 / 13 / 1 / 53 | 4 / 0 / 0 / 4 |
+  | Brahms chord, beyond the staff | 6 / 1 / 0 / 5 | 1 / 0 / 0 / 1 |
+  | control: Litolff chord, on the staff | 526 / 184 / 11 / 331 | 6 / 1 (Oboe 229) / 0 / 5 |
+  | control: Litolff single, on the staff | 282 / 238 / 2 / 42 | 1 / 0 / 0 / 0 |
+  | control: Brahms, on the staff | 25 / 18 / 0 / 7 | 1 / 0 / 0 / 1 |
+  Nearly every right note it changes is read exactly one line or space off (fact 3). Filled heads not tried; Novello not run.
+- THE SECOND CAUSE, the 20 Litolff chords with one note written and its mate missing, by first cause (from the record): no
+  notehead box drawn at his place 5 (Flute 109, Bassoon 102, Flute 169, Oboe 168, Trumpet 278); box drawn then refused as not
+  a notehead 6 (a tremolo slash crossing the stem 2: Oboe 95, Flutes 51; stem-end ink disagrees 3: Horn 87, Clarinet 154,
+  Viola 294; a head-cut piece 1: Bassoons 78); one box across both heads, written as the mate 2 sure (Oboe 102, Flute 230)
+  + 2 unclear (Horns 32, Viola 288); a hollow head's box taken for its mate 1 (Oboes 48); filed to the staff below 1 (Viola
+  169); box at his place, not written, no refusal found 3 (Viola 168, Bassoon 278, Viola 228 -- rule 4.2 cases if they hold).
+- TRUTH IN DOUBT: Bassoon bars 89 and 90, the upper note of the chord (f013 page 3): the carried truth says D4 (the space
+  above the first ledger line), our file writes the note ON the first ledger line. The manager's look at `truth_doubt.png`:
+  a short ledger line runs through the middle of the oval with free ends on both sides in both bars -- the ink supports our
+  file. The crop shows no clef, so it is not a tile; a proper tile (clef and key in view, from both printings) goes to Sean
+  before either is called wrong. If the truth is at fault, these two leave the loss count.
+- NEXT, round 3 (the last unless it brings something new): stop reading the hole; read the stack against its OWN ledger
+  lines -- the page fact "the ledger lines place a far head", measured locally: the ledger lines are found by their free
+  ends beside the stack, and the outer head is on the last line or in the space beyond it by how far its ink runs past that
+  line (about half a space against about a whole one); the other heads follow from it. Control first.
+
+## PROBE DF, ROUND 3 (00:19; ROADMAP 2.673): the stack read against its own ledger lines fails its control (88 right notes changed) -- PROBE PAUSED; and THE CARRIED FULL-SIZE LITOLFF TRUTH EVERY PROBE AND LANE HAS SCORED AGAINST SINCE 12-21 IS STALE: Sean's 12-23 and 12-24 corrections are only on the bar-truth branch
+- Same agent, read-only; scripts in the scratch folder `probe-DF/` (`ledg3.py`, `hist3.py`, `hist3e.out`, `apply3e.py`,
+  `apply3e_changes.json`, sheets `sheet_r3_control_changes_*.png`). The measurement was the manager's proposal.
+- THE STALE TRUTH (checked by the manager against the tree): DECISIONS 2026-12-23 "FOUR PLACES WHERE THE PRINT DIFFERS FROM HIS
+  RECORDED BARS" -- Sean: "Oboes bar 32 F bassoon bar 89 C oboe 249 G flute 168 is a box around 2 notes A Nat and Eb" -- and
+  his 12-24 answers (Clarinets bar 18; Bassoon 89 "some kind of C ... it has a tie", 90 "a C with a natural sign") were
+  recorded on branch `claude/bar-truth-2448-e2cf67` (commits 5bc2d3908, 2c44fdf69: full-size `imslp575951` pages 1, 3, 5, 8
+  and pocket `imslp984073` pages 2, 4). `git merge-base --is-ancestor 2c44fdf69 origin/main`: NOT on main. Main holds no
+  full-size Litolff truth at all, and its pocket pages 2 and 4 lack these corrections. The scratch copy every probe and lane
+  has used (`fs2608/truth`, dated 12-21) differs from the branch on full-size pages 1, 3, 5, 8.
+- WHAT THAT CHANGES: Bassoon bars 89 and 90 (upper note C-flat4 / C4, on the first ledger line) are RIGHT in our file and
+  were counted as two losses by Probe DF, by the ledger-line study 2.662 ("truth question") and by lane 2.667 ("leftover:
+  Bassoon bar 89"). The 2.662 "truth questions" on Bassoon 89-90 and Oboe 249 were already answered by Sean two days
+  earlier; the register rows are corrected to ANSWERED. Flute 168, Oboe 249, Oboes 32 and Clarinets 18 are in re-answered
+  bars: every Litolff count taken on those pages since 12-23 (Probe DF, Trace DE, the 2.668 standing count of 528, lanes
+  2.667, 2.670, 2.671, 2.672) carries a few wrong rows. A read-only copy of the branch's truth is at
+  `/private/tmp/claude-501/s/939606582134/scratchpad/truth-branch-1224/data/hand-truth/bars` (git archive, 12-26); the
+  running lanes are told to score against it.
+- PROCESS LESSON: a "truth in doubt" is looked up in DECISIONS and on the bar-truth branch before a crop is cut (rule 6.1);
+  the manager's round-2 note promised Sean a tile for a bar he had answered on 12-23 -- it was not sent. And a carried or
+  copied truth file names its source commit and date, so a stale copy can be seen.
+- ROUND 3'S MEASUREMENT: ledger lines found by their free ends (lane 2.667's `side_kinds` reused), the outer note on the last
+  line or in the space beyond by how far the stack's ink runs past that line. WHY IT FAILS: in chords a ledger line's ends
+  are often hidden under a neighbouring note, an accidental or a slur, so the count is off (right stacks whose outer note
+  lands nowhere near the last line found: Litolff 240, Brahms 33); with the count right, the two heaps overlap on Litolff
+  hollow notes (12 of 42 "space beyond" notes fall inside the "on the line" heap) because a slur or tie joined to the note
+  carries the ink on; the inner-note test does not separate at all. CONTROL: 88 right notes changed (Litolff chord filled
+  18, hollow 16; single filled 19, hollow 10; Brahms chord 20, single 5); 3 wrong "put right", two of them Bassoon 89-90
+  moved to the stale truth's D4, which his answer says is wrong.
+- THREE MEASUREMENTS HAVE NOW FAILED on stacked heads beyond the staff: the chord's ink top and bottom (round 1), each
+  head's white hole (round 2), the ink past the last ledger line (round 3). What all three share: a mark joined to the
+  stack (slur, tie, accidental, neighbouring note) is measured as part of it.
+- PAUSED, not closed (ours): the place loss on chord notes beyond the staff is about 20 on Litolff BEFORE re-scoring and 0
+  on Brahms; it is re-scored against the corrected truth first, and comes back only with a measurement that separates the
+  joined marks -- which is ink claiming (the slur, tie and accidental claim their ink first), not another shape rule.
