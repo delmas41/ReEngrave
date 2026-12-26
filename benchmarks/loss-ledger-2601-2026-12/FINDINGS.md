@@ -7660,3 +7660,42 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   none of the three editions read (it seems to be a university style guide's wording) -- NOT corrected here.
 - NEXT (nothing started): the NEW items are candidates only; each is counted on both publishers' pages and put to Sean in
   his words before it becomes a page fact or a reader leans on it.
+
+## LANE 2.667 REPORT (23:16): a ledger line is taken from a far note only when NEITHER side of the note shows it -- 14 pitches change on five readings, every one right where there is truth; rule A heads for landing, rule B reaches nothing, the blue guess at the ink's middle stays OFF
+- Opus lane, branch `lane-2.667` at 910640e1d, three switches built OFF: `OMR_LEDGER_LINE_TAKEN_ONLY_WHEN_NEITHER_SIDE_SHOWS_IT`
+  (rule A), `OMR_HOLLOW_HEAD_STREAK_STANDS_ON_A_LINE` (rule B), `OMR_FAR_UNREAD_GUESS_AT_ITS_INK` (part 2). Shared readers
+  under `tools/omr/annotate/` (`ledger_grid.derive_note_first_step` now a wrapper, `_rungs_taken_neither_side`,
+  `_streak_on_line`; new `ledger_sides.py`), `far_head_reader` passes the head kind, `consequences.restate_pitch` (the
+  far-unread branch). Whole fast tier NOT run.
+- CAUSE (the lane's): a far note one place out has usually been given a ledger line "through its middle" that is not
+  there -- neither side of the note shows it (no free end, or a scrap shorter than a line's end); the real line is the one
+  the head sits on or hangs from. The 2.662 study's both-sides rule went wrong because it took a line away when only ONE end
+  was hidden. PROCESS LESSON: `lane_report` decides where a switch acts by which files under `staged/` name it; a switch
+  named only in `annotate/` is treated as a later-stage switch and a `--from adjudicate` replay of it reports a clean zero
+  that cannot fail.
+- CHECKED BY THE MANAGER on the lane's written files (`l2667/farm/*.A.musicxml`) against the fresh-1225 main files, pitches
+  compared in order: f013 3 changed of 1,512; f0259 4 of 1,886; f078 3 of 1,198; Brahms 1 of 1,813 (and one blue -> plain);
+  Novello 2 of 566; no pitch added or removed anywhere; red marks 144 -> 142 on f0259, unchanged elsewhere.
+- RULE A, the lane's three measures (final page reads on its finished code, by place): Litolff f013 pp 1, 3 -- Trumpet bar 18
+  F3 -> G3, Violin I bar 43 C6 -> B5, Oboe bar 87 C6 -> B-flat5 (and the Oboe pair becomes a tie); f0259 pp 2, 5, 9 -- Bassoon
+  79 E-flat4 -> D-flat4, Violin 157 E-flat6 -> D6 (the pair becomes a tie, two "tie or slur unread" red words gone), Flute
+  167 C6 -> D6, Viola 295 B-flat2 -> C3; f078 pp 7, 8 -- Flute 213, 219 E-flat6 -> D-flat6, Flute 245 B-flat6 -> A-flat6;
+  Brahms -- Bassoon 62 E-flat4 -> D-flat4, Bassoon 60 blue -> plain D-flat4; Novello -- two G4 -> F4 (no truth; right by the
+  lane's look). All 12 with truth match his place (10 on the CARRIED full-size Litolff truth, 2 on his own Brahms bars).
+  Row level: reads 15, changes 0 right; pocket pp 1, 4 (his own bars) 0 changes; two Brahms rows with no truth go from read
+  to refused (heads filed to the lower staff whose lines belong to the staff above; the file does not change). The three
+  heads the earlier design spoiled (f078 Violin 214, Flute 246, 250) are left alone, proved on real pixels in its tests.
+  Ink or box: every value from ink beside the head's own ink; sizes from the local staff space.
+- RULE B: reads 0 on every plate, also with its middle-band limit removed. Not landed ON; its switch stays OFF.
+- PART 2 (a far note whose count refused is written blue at its ink's middle): `lane_report` right -> wrong 0; 6 pitches
+  change on the sample (pocket p4 Flute 106 C6 -> B-flat5 right by his bar; 5 unchecked, one turning a slur into a tie); it
+  would reach about 150 notes on the fresh gathers, 2 with truth. NOT landed ON: almost none of what it writes can be
+  checked today.
+- TESTS (the lane's): 21 new tests on real full-size Litolff pixels; symbol set 52 files, 709 passed in each of four arms;
+  flag checks 17 passed; the unset arm byte-identical on Novello and the rows equal the saved rows on 3,617 heads.
+- THE GAP THE MANAGER SENT BACK: "judged right -> wrong 0" for rule A rested on row runs that did not cover the frozen
+  sample pages where his judged answers live. The lane is running rule A on every frozen-sample page and matching each
+  changed head to his judged answers by place. Rule A lands only if that comes back 0.
+- LEFTOVERS, by cause (2.601): the count does not fit the gap (Flute bar 168 E-flat6); heads in a chord never measured one
+  by one (Bassoon bar 89); `lane_report.acts_in_gather` blind to a switch named only in `annotate/` (a tool fault: on the
+  roadmap, not on the ledger). NOT VERIFIED: the four new ties (no tie truth on the full-size pages); part 2's five pitches.
