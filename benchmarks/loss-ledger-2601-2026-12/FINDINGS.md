@@ -6933,3 +6933,47 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   first-ledger reader is silent on those saved gathers); the dry arms re-read only the far heads the rule could meet plus ten
   controls per plate; the five pocket notes (d) changes, the fallen-off boxes with nothing written, Viola bar 288 and Brahms
   Horn bar 78 were not looked at on the page. The manager has not re-run any of these counts.
+
+## PROBE DA: A CURVE THAT LEAVES THE END OF A SYSTEM (ROADMAP 2.659, 18:55): his first convention is already built and ON; the ties are lost because the test read never loaded the next page
+- CAUSE (the probe's, the code lines checked by the manager): these ties are not lost for want of a convention. The rule of his
+  convention 1 is already ON in EXPORT -- `OMR_ARC_EDGE_TO_NEXT_FIRST_NOTE` (ROADMAP 2.595 r4, landed 2026-12-20;
+  `export.py:_edge_to_next_first_note`): a curve that leaves a system ends at the first note of the same staff on the next
+  system, with or without a printed entrance; same line or space = a tie, otherwise the curve is drawn with its kind unread. It
+  acts only when the next system is in the same read. 22 of the 23 ledger ties leave the last system of a page and the sample
+  read holds no next page: refused at `partner_page_not_in_record` / `no_next_system`. The ledger names the binder's
+  `system_edge` (ADJUDICATE), which is an abstention by design, not the refusal that loses them. PROCESS LESSON: before a
+  ledger reason is taken as the first cause, read the downstream refusal counters in the read's `report.json`
+  (`edge_to_first_note_*`); and neighbouring pages split across sample files hide a working rule.
+- CHECKED BY THE MANAGER: the switch and both refusal words exist at the lines named; the fresh reads' own counters are
+  f013 partner_page_not_in_record 7 + no_next_system 4, f0259 2, f078 2, br014 no_next_system 8, nov 1 + 1; edge ties written
+  f013 1, br014 2. The probe's other counts were not re-run.
+- "LOST ON ANY READ" AGAINST "LOST ONLY ON A SINGLE-PAGE READ" (the probe, from the one saved whole-movement written file of the
+  full-size Litolff, 12-21, older code on the 12-20 gather): of Litolff's 15 -- 4 are right in the whole read (Cello & Bass bar
+  48; Violin I, Violin II, Viola bar 112); 6 are lost on any read (Flutes D6 and F6, Oboes F5, Clarinets E4 at bar 48; Cello Eb3
+  bar 112; Violin bar 157, which is inside one page); 5 cannot be told (their note was at the wrong pitch in the whole read).
+  Brahms's 8 cannot be checked: no saved whole-movement written file is newer than 12-01.
+- HIS TRUTH, curves leaving the last bar of a system: Brahms 16 ties and 5 slurs; Litolff (carried truth) 19 ties and 1 slur.
+  Right in today's files: Brahms 5 ties, Litolff 2 ties.
+- CONVENTION 2 (a lone curve leaving with no curve entering is a tie), the reader's own page-arc runs: lone curve leaving, none
+  entering -- 5 places, all ties in his truth, 0 slurs. Lone curve leaving, a curve entering -- 3 ties and 1 slur. A slur
+  leaving with NO curve entering (his counterexample): none on 20 places (15 on his pages, 5 more by the probe's look; Novello
+  looked at coarsely). BUT the reader misses printed entrances (the probe's look): Brahms p1 system 2 Flute, Oboe, Bassoon;
+  Litolff p2 Clarinets, Bassoons -- so "no curve entering" cannot rest on the reader alone today.
+- CONVENTION 1: ties whose entrance is NOT printed exist (the probe's look: Litolff p2 Oboes and Horns, p5 Violin; Brahms p0->p1
+  Violin II, where his own note says "the first 16th is tied in from bar 7"). Two curves stacked on one side (Brahms p4 Flute,
+  Oboe, Clarinet, Bassoon): the nearer is the tie in his truth every time. BOUNDARY: two curves leaving on OPPOSITE sides of a
+  two-note chord are BOTH ties, one per note (Litolff p1 bar 48 Flutes, Oboes, Clarinets, Bassoons, Horns; Brahms p1 bar 22
+  Horn -- his own bars mark both notes tied). "Two arcs = a tie and a slur" holds only for curves stacked on the same side.
+- NEVERS the probe found: never a curve filed on the neighbouring staff (one of the Flutes' "leaving" runs at bar 48 is the
+  Oboes' upper tie, and the ledger names that run for Flutes D6); never across to a system that was not read; never
+  convention 2 where the next system starts with a rest (Brahms p0 Horn in C) or on a chord where only one curve was traced.
+- DRY RUN (reasoned on the records, not a patched export): both systems in the read -- convention 1 reads 0 new (already
+  written), convention 2 at most 1 (Litolff p5 Violin D5, not verified); changes 0 right; invents 0. Next page not loaded --
+  convention 2 cannot apply; convention 1's stacked case could mark the leaving note tied on Brahms p4 (up to 8, 6 first
+  losses). NOT A LANE AS WORDED. The bigger thing is the test sample (ROADMAP 2.668 sets these arcs aside in the scorers).
+- TO THE LOSS LEDGER, BY CAUSE: a curve filed on the neighbouring staff (Flutes/Oboes bar 48); the page reader misses a short
+  printed entrance piece at the start of a system; a chord with two ties traced as one curve; the first note of the next
+  system taken from a box's centre (`_head_x_centre`) in EXPORT -- his ruling belongs in ADJUDICATE (CLAUDE.md 6.6).
+- NOT VERIFIED (the probe's list): why the whole read still loses 5 Litolff page-turn ties; the Brahms whole-read outcome;
+  Litolff p5 Violin's EXPORT refusal; the Brahms p4 Viola stack; Novello in detail. Sheet for Sean (boundary cases, no
+  counterexample): `out/print/questions-1225/curve_leaving_system_1.png`. Scratch `probe-DA/`.
