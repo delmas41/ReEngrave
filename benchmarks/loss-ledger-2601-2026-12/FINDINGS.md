@@ -7291,3 +7291,33 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED (the probe's): whether each clarinet's written key was read from its own ink or filled from its part (how
   independent the key check is); no change of crook, no concert-pitch score and no score without key signatures on our plates;
   the table of directions and octaves is ours.
+
+## TRANSPOSITION CONVENTIONS FROM REFERENCES, ROUND 1 (ROADMAP 2.671, 20:33): a first gathering, thinly sourced -- a prior, not a page fact
+- On Sean's word (DECISIONS 2026-12-25: "Transposition is tricky and needs a sonnet research agent to pull together all the
+  conventions. Horns transpose in different octaves in different eras I believe. I won't know all the details."). The document
+  in full: `transposition-conventions-2026-12-25.md` beside this file (horns; trumpets and cornets; woodwinds; octave
+  instruments and timpani; the names by language; concert-pitch scores; key signatures of transposing parts; the file formats;
+  a decision table; sources; where the references disagree).
+- WHO SAYS IT IS RIGHT (rule 7): round 1 read 17 web pages through a summarising model -- encyclopedia articles, two horn
+  players' pages, the MusicXML and LilyPond documentation, one book-chapter abstract. It opened NONE of the standard books
+  (Berlioz/Strauss, Rimsky-Korsakov, Forsyth, Gould, Read, Del Mar, Grove). 133 statements are tagged `[K]` (textbook
+  knowledge not re-checked) and 37 rows UNSOURCED. Nothing in it has been checked on our plates. It decides nothing yet.
+- SOURCED AND UNDISPUTED (an encyclopedia's natural-horn table and the clarinet article): a horn in treble clef sounds LOWER
+  than written -- in A a minor third, A-flat a major third, G a fourth, F a fifth, E a minor sixth, E-flat a major sixth, D a
+  minor seventh, C basso an octave, B-flat basso a major ninth; B-flat alto a major second. Clarinets: B-flat a major second
+  lower, A a minor third lower, C as written, D and E-flat higher; they carry their own key signature; horns, trumpets and
+  timpani traditionally none.
+- SEAN'S "DIFFERENT OCTAVES IN DIFFERENT ERAS" IS BORNE OUT in two places: (a) a horn "in C" or "in B" printed with no
+  "alto/hoch" or "basso/tief" word may be either octave -- the references say to check each work; no per-composer rule was
+  found for Beethoven through Strauss; (b) OLD BASS-CLEF HORN NOTATION is written an octave lower than the new, so a horn in F
+  in old bass clef sounds a fourth HIGHER than written; the sources disagree on when the old notation ended (early to mid
+  twentieth century).
+- HELD, NOT TO BE USED: an unmarked horn in C or B; any horn in bass clef; trumpets in F, E, E-flat, D (the sources DISAGREE
+  on the nineteenth-century F trumpet: a fourth higher, or "low F"); "Tromba in B" in a Classical score; bass clarinet in bass
+  clef (German and Italian notations look alike and sound an octave apart); timpani whose name prints pitches (older scores
+  write the drums as C and G whatever their tuning; the one source on which composers did so is doubted by the researcher);
+  one-key instruments by name alone; every `[K]` and UNSOURCED row.
+- FILE FORMATS (from the MusicXML and LilyPond documentation): `<transpose>` B-flat clarinet diatonic -1 chromatic -2; A
+  clarinet -2 / -3; horn in F -4 / -7; horn in E-flat -5 / -9; horn in C basso 0 / 0 with octave-change -1. The fetched pages
+  did not state the sign convention; negative-is-lower is the usual reading and is checked by the lane on a written file.
+- NEXT: round 2 opens the public-domain orchestration books in full text for the held rows.
