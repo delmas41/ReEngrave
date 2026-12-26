@@ -152,22 +152,6 @@ KNOWN_GAPS: Dict[str, str] = {
         "cannot see `subject=`."),
     "SCOPE-LATENT adjudicate_voices declares Q.NOTEHEAD_IS_NOT_A_NOTEHEAD": (
         "same as `Q.REST_IS_NOT_A_REST` above: read per glyph with `subject=`."),
-    "SCOPE-LATENT adjudicate_held_chord_tie declares Q.NOTEHEAD_POSITION": (
-        "ROADMAP 2.672 (OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH, built OFF): read per head with `subject=` inside the sibling helper "
-        "`ownership._head_step` (the binding's own head place), which this frame check does not follow (same-module helpers only); declared at the page the decision runs at, filed "
-        "on the glyphs/cells -- the read is correct, the frame check cannot see it."),
-    "SCOPE-LATENT adjudicate_held_chord_tie declares Q.NOTEHEAD_STAFF_POSITION": (
-        "ROADMAP 2.672 (OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH, built OFF): read per head with `subject=` inside the sibling helper "
-        "`ownership._head_step` (the binding's own head place), which this frame check does not follow (same-module helpers only); declared at the page the decision runs at, filed "
-        "on the glyphs/cells -- the read is correct, the frame check cannot see it."),
-    "SCOPE-LATENT adjudicate_held_chord_tie declares Q.HALF_NOTE_HEAD_PLACE": (
-        "ROADMAP 2.672 (OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH, built OFF): read per head with `subject=` inside the sibling helper "
-        "`ownership._head_step` (the binding's own head place), which this frame check does not follow (same-module helpers only); declared at the page the decision runs at, filed "
-        "on the glyphs/cells -- the read is correct, the frame check cannot see it."),
-    "SCOPE-LATENT adjudicate_held_chord_tie declares Q.STROKE": (
-        "ROADMAP 2.672 (OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH, built OFF): read per head with `subject=` inside the sibling helper "
-        "`stem_value._ink_join_views` (the cell's stroke ink for the stem join), which this frame check does not follow (same-module helpers only); declared at the page the decision runs at, filed "
-        "on the glyphs/cells -- the read is correct, the frame check cannot see it."),
     "SCOPE-LATENT adjudicate_meter declares Q.REST_IS_NOT_A_REST": (
         "ROADMAP 2.346 (OMR_BAR_SUM_SKIPS_REFUSED): read per glyph with `subject=` in `_glyph_left_the_bar` from `_bar_lengths_for`; "
         "declared at the system it runs at, filed on the glyphs -- the read is correct, the frame check cannot see `subject=`."),

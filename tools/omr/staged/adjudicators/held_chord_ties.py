@@ -28,6 +28,7 @@ class _Page:
         self.rests: Dict[str, List[List[float]]] = {}   # staff key -> kept rest page boxes
         self.joins: Dict[str, Dict[str, Any]] = {}
         self.places: Dict[str, Tuple[Optional[int], str]] = {}
+        self.place_src: Dict[str, Dict[str, bool]] = {}
 
     # -- heads ----------------------------------------------------------------------------------------------------------------------------
     def kept_heads(self, cell: Any) -> List[Any]:
@@ -72,7 +73,12 @@ class _Page:
         head = SV._head_xywh(row.value)
         got: Dict[str, Any]
         if not views or head is None:
-            got = {"state": "refused", "why": "no_stroke_map"}
+            # why there is no stroke map: the cell has no stroke rows, or its strokes have no decided owner (the refusal names which)
+            strokes = self.ev.rows(Q.STROKE, scope=Scope.SELF_AND_DESCENDANTS, subject=cell)
+            owner = self.ev.verdict(Q.STROKE_OWNER, subject=cell)
+            got = {"state": "refused", "why": "no_stroke_map",
+                   "map": "no_head_box" if head is None else ("no_stroke_rows" if not strokes else
+                                                               ("no_stroke_owner" if not _decided(owner) else "no_owned_stroke"))}
         else:
             dirv = self.ev.verdict(Q.STEM_DIRECTION, subject=row.subject)
             side = dirv.value if (_decided(dirv) and dirv.value in ("up", "down")) else None
@@ -147,6 +153,15 @@ class _Page:
         if key not in self.places:
             from . import ownership as OW
             self.places[key] = (None, "place_guessed") if OW._guessed_steps(self.ev, row) else tuple(OW._head_step(self.ev, row))
+            # what the head's place could be read from, so the entry says ink or box for it (rule 4.9): the head's own ink reading, the
+            # half-note place along its stem, the far head's ledger place, and the box's raw position
+            sub = row.subject
+            self.place_src[key] = {
+                "ink": bool(self.ev.rows(Q.NOTEHEAD_STAFF_POSITION_INK, subject=sub)),
+                "half_note_along_stem": _decided(self.ev.verdict(Q.HALF_NOTE_HEAD_PLACE, subject=sub)),
+                "far_head_ledgers": _decided(self.ev.verdict(Q.NOTEHEAD_POSITION, subject=sub)),
+                "box": bool(self.ev.rows(Q.NOTEHEAD_STAFF_POSITION, subject=sub)),
+            }
         return self.places[key]
 
     # -- what stands between --------------------------------------------------------------------------------------------------------------
@@ -362,6 +377,7 @@ def _held_chord(P: _Page, r: Dict[str, Any], starts: set, stops: set, signed: se
     p_s1, p_t1 = P.place(s1), P.place(t1)
     ps2 = [(x, P.place(x)) for x in g2]
     pt2 = [(x, P.place(x)) for x in h2]
+    e["place_sources"] = {x.subject.to_key(): P.place_src.get(x.subject.to_key()) for x in [s1, t1] + g2 + h2}
     e["places"] = {"witness": [list(p_s1), list(p_t1)], "first_mate": {x.subject.to_key(): list(p) for x, p in ps2},
                    "second_mate": {x.subject.to_key(): list(p) for x, p in pt2}}
     # the mate's line or space: the one place a box of the first mate and a box of the second mate share (a head boxed twice may read two
