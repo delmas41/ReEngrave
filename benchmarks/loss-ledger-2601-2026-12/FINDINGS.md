@@ -7621,3 +7621,42 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   time. So whenever there are multiple notes, it has to be a different voice."; 12-25, "it is one voice, then yes. But it
   may be 2 voices - in which case they can do different things." Ten of the eleven ties are on wind and brass staves. Put
   to him 12-25 night: for the tie rule, do two notes sharing one stem count as one voice on a wind staff too.
+
+## THE MOLA GUIDELINES READ AND TURNED INTO READING CONVENTIONS (22:32): what a page reader can use, each set against the page facts on file -- and the shared-stem convention is Gould's, not MOLA's
+- Asked for by Sean, 2026-12-25 night: "Can we send out an opus agent to read all of the MOLA standards and convert what it
+  can into helpful rules and conventions?" Opus, read-only, 11 minutes; the document in full:
+  `mola-conventions-2026-12-25.md` beside this file (904 lines: what was read; the conventions by mark, each with MOLA's
+  statement and citation, the reading rule with its never, what it settles, ON FILE / NEW / CONFLICTS against
+  `docs/page-facts.md`, a caution for older plates, how to count it; the ten most useful; where MOLA is silent; a
+  copyist-only appendix). A PRIOR FROM A REFERENCE (rule 7): nothing in it is a page fact, nothing was counted on our plates,
+  and the manager read its headings and the agent's summary only.
+- READ IN FULL: MOLA "Guidelines for Music Preparation" 2017 (v.4, current) with its seven example pages; the 2006 English
+  and 2001 Spanish editions; two guides by one orchestra librarian that MOLA hosts (more notation detail, but not committee
+  rulings); the 2023 harp-notation session slides and handout. IN PART: "Opera: Friend or Foe?"; the French 2006 edition.
+  NOT OPENED: the Japanese, Korean and Chinese editions; MOLA's errata files (members only); business brochures.
+- THE SHARED-STEM CONVENTION: none of MOLA's guidelines mention stems, rests, unisons or dynamics on a shared staff; they
+  say only that wind PARTS should not share a staff. MOLA lists Gould's "Behind Bars" as a resource. So the convention Sean
+  gave tonight "according to Elaine Gould's Behind Bars and MOLA" is Gould's; a note says so at the page fact (his words
+  are left as he gave them).
+- THE TEN THE AGENT RANKS MOST USEFUL, with their standing against the page facts: (1) barlines run through the gaps within
+  a family and stop between families; choir staves are barred separately -- NEW; (2) an accidental lasts to the end of its
+  bar and through a tie, and is restated in the next bar -- the tie part ON FILE, the end-of-bar rule NEW as a page fact;
+  (3) horns, trumpets, timpani and tuned percussion print no key signature -- ON FILE for horns and trumpets (ours), NEW for
+  timpani and tuned percussion; (4) a clef, key or meter after a line's last barline is a warning and governs no bar -- ON
+  FILE for meter, key only in DECISIONS, clef NEW; (5) a bar number stands at the upper left of a system and restarts each
+  movement -- NEW; (6) a rehearsal letter is centred over a barline, often boxed -- NEW; (7) a tempo word is printed twice
+  per system (above the top staff and above the first violins) and is ONE marking -- the duplicate NEW; (8) "to X" / "muta
+  in X" in the rests is a warning and the instrument changes at the entry labelled X -- NEW; (9) tremolo strokes on a note
+  with no stem stand where the stem would be -- CONFLICTS with the page facts' "a slash crosses its stem" (no winner
+  picked); (10) large-orchestra wind staves usually hold two players and horns are paired 1+2, 3+4 -- NEW.
+- LIKELY TO DIFFER ON OUR OLDER PLATES (the agent's caution, its own): hairpins stopping before the barline; the trombone's
+  alto clef; no half rest in 3/4; bar numbers (the three MOLA editions themselves differ).
+- WHERE MOLA IS SILENT: what "a 2", "1.", "solo", "div.", "unis." mean and how long they hold; ties across a line or page
+  break; repeats and endings; beaming, flags, stem direction, dots; where rests sit; articulation and dynamics placement in
+  a full score; accidentals in other octaves; ornaments and grace notes; octave marks; old clef conventions; anything about
+  nineteenth-century or publisher-specific engraving.
+- TWO FAULTS IN OUR OWN DOCUMENTS IT FOUND: `docs/engraving-conventions.md` already lists most of the 2017 statements as
+  literature (none are page facts) and attributes to MOLA the phrase "indicate the prevailing instrumentation", which is in
+  none of the three editions read (it seems to be a university style guide's wording) -- NOT corrected here.
+- NEXT (nothing started): the NEW items are candidates only; each is counted on both publishers' pages and put to Sean in
+  his words before it becomes a page fact or a reader leans on it.
