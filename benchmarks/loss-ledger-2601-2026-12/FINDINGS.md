@@ -7746,3 +7746,37 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NEXT (12-24 rule: a first rule that fails gets its failures looked at and the next measurement tried): round 2, read-only
   -- each hollow head's place from its own WHITE HOLE (the `from_head_hole` and `head_line_cut` rows already in the record),
   not from a column of ink; the dry run on all four truth reads and Novello.
+
+## THE BLUE-GUESS CHECK (00:03; lane 2.667 part 2, `OMR_FAR_UNREAD_GUESS_AT_ITS_INK`): it reaches about 2 written notes, not 150; on the sample pages it is right 3 times and WRONG once by his bars (Flute bar 243) -- the lane's "right -> wrong 0" was the judged tiles only; stays OFF
+- Sonnet, read-only (Sean 12-25 "Start both"); scripts and the sheet in the scratch folder `blue-guess/` (`match.py`,
+  `agg.py`, `likeness.py`, `pop156.py`, `tiles_1.png`, `tiles_1.json`). Litolff full-size numbers use the CARRIED truth.
+- CAUSE (the check's): part 2 almost never acts. The lane's "about 150 notes" counted verdict records, not written notes:
+  of 156 far-note guess verdicts carrying an ink candidate that differs from the box candidate, 154 are replaced later,
+  when the page-owner pass (`move_glyph`) moves the note to another staff and writes its own guess with NO ink candidate.
+  Two survive into the fresh files (f013 Horn bar 104 A3 -> G3; f0259 Flutes bar 50 G6 -> F6; both right by the carried
+  truth). And the premise was off: main already writes these notes BLUE at the box's middle with the ink's middle as a
+  second candidate; part 2 only swaps which candidate is written. PROCESS LESSON: count written notes in the file, not
+  verdicts in the record; and read the bar-truth lines of a replay, not only its judged-tile line.
+- THE LANE'S REPORT CORRECTED (checked by the manager in `l2667/replay_G/report.txt`, lines 40 and 58): the replay of part 2
+  printed, on his answered bars, pitch right -> wrong 1 (blue), wrong -> right 3 (blue), and "RIGHT->WRONG p8 Flute bar 243
+  [pitch] beat 1.5: Sean A-flat6 | OFF A-flat6 -> ON B-flat6 (blue)". His judged TILES: right -> wrong 0 of 348 and 263.
+  The lane reported "right -> wrong 0 ... 5 unchecked"; by his bars four of the five Litolff sample changes can be checked:
+  3 right (Flute 106, Oboe 251, Trumpet 252), 1 wrong (Flute 243). The manager repeated "nothing right gone wrong" to Sean
+  for that replay: corrected to him the same night. Part 2 was never headed for landing, so nothing landed on it.
+- TODAY'S BLUE BOX GUESS, the baseline (all 34 written far-unread blue notes on the five fresh files): with truth 13 right,
+  11 wrong (9 of them one line or space off), 10 not checkable. Where an ink middle CAN be read it is right 9 of 10 (the
+  box guess 5 of those 10). Nine of the 11 wrong box guesses have NO ink middle: all in chords, the head's ink joined to
+  other ink ("too tall", "not one head", "runs into another head") -- the same ink situation Probe DF (2.673) is on.
+- NO PREDICTOR of a wrong ink guess can be named from one wrong note (Flute 243: a filled head at four ledger lines on top
+  of a four-note chord, its ink 0.77 of a head tall; a right one is 0.82).
+- THE TILE SHEET (a look, the manager's too): not sent to Sean -- no question arose that his bars do not already answer.
+  Two things it shows for the ledger: tiles 6, 10, 11 are the NOTE OF A METRONOME MARK ("Trio. [half note] = ...") on
+  full-size Litolff page 0, boxed and written as a blue note on three staves (the check's report called it the "o" of
+  "Trio."; the crop shows the mark's own half note; Sean 2026-11-10: "Tile 1 is a tempo marking half notes"); tile 16 is a
+  letter of "cresc." written as a blue note (Brahms p1).
+- VERDICT (ours): part 2 as built stays OFF and gets no rounds of its own -- it is safe (a blue guess for a blue guess) but
+  nearly empty, and once wrong on his bars. Its two reach problems are real causes and go where they belong: (1) the
+  page-owner pass drops the ink candidate when it moves a note to another staff (19 written far notes re-guessed with none):
+  loss ledger, a connect-not-guess fault; (2) chord heads whose ink is joined cannot be measured one by one: Probe DF.
+- NOT VERIFIED: the switched-on reads of f013, f0259, br014 were not re-run (no free slot); their two changed pitches are
+  derived from the written ink candidates. Brahms Cello bar 16 pairing. The check's tile look is its own.
