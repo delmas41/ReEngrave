@@ -7699,3 +7699,50 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - LEFTOVERS, by cause (2.601): the count does not fit the gap (Flute bar 168 E-flat6); heads in a chord never measured one
   by one (Bassoon bar 89); `lane_report.acts_in_gather` blind to a switch named only in `annotate/` (a tool fault: on the
   roadmap, not on the ledger). NOT VERIFIED: the four new ties (no tie truth on the full-size pages); part 2's five pitches.
+
+## PROBE DF, ROUND 1 (23:59; ROADMAP 2.673): chord notes are read as well as single notes INSIDE the staff -- the loss is stacked heads on ledger lines on Litolff, hollow thirds above all; the first rule fails its dry run; sent back for a second round
+- Opus, read-only, one hour, scripts and crops in the scratch folder `probe-DF/` (`count.py`, `who.py`, `trace.py`,
+  `dryrun.py`, `score_dry.py`, `hangs.py`; sheets `sheet_wrong_chord_notes_0.png`, `_1.png`, `zoom_a.png`). All Litolff
+  numbers use the CARRIED full-size truth, not approved by Sean. The manager read `count.out` and `who.out` (they agree with
+  the report) and looked at `zoom_a.png` (a look: five cases, each a hollow head on ledger lines whose ink runs into its
+  chord mate or a ledger line, the white hole of every head plain to see).
+- CAUSE (the probe's): in a stack of notes on ledger lines we never find where each note's own oval starts and stops, so the
+  ledger lines are counted against the wrong oval. Two heads a third apart there make one blob of ink; the detector boxes
+  sit half a head off or across the join; the ink finder already refuses the blob ("not one head": 169 of 480 chord far
+  heads against 69 of 422 single far heads); the place then comes from the ledger reader or the box centre.
+- PROCESS LESSON: the manager's brief guessed "split two touching heads at the stem". Counted both ways that situation has
+  0 errors (seconds: Litolff 0 of 50, Brahms 0 of 8). The heads that touch and go wrong are THIRDS stacked one above the
+  other. Count the split before wording the rule.
+- THE SITUATION BOTH WAYS (from the record and the file; "off" = written at another line or space):
+  | group | Litolff chord | Litolff single | Brahms chord | Brahms single |
+  |---|---|---|---|---|
+  | on the staff | 7 of 1,207 | 7 of 1,661 | 1 of 447 | 1 of 558 |
+  | beyond the staff | 28 of 501 (5.6%) | 13 of 430 (3.0%) | 2 of 165 | 0 of 123 |
+  | beyond the staff, hollow, a third or more apart | 19 of 181 (10.5%) | hollow 4 of 77 | 1 of 6 | -- |
+  | beyond the staff, filled | 9 of 318 | 9 of 353 | 1 of 159 | -- |
+  Whole chord rows: Litolff one stem 1,574 notes: 1,495 right, 31 off, 47 sign only, 1 unread, 256 blue; Brahms one stem 576:
+  572 right, 1 off, 3 sign only.
+- WHO WROTE THE 28 WRONG LITOLFF PLACES (from the record): the ledger reader's verdict 13 (of 333 it placed), the box centre 7
+  (of 82), the ink place 4, other 4. The box centre is off the note's line or space for 42% of chord far heads that were
+  placed right (31% for single far heads).
+- GROUPS OF THE 38 TRACED: about 10 hollow thirds on ledger lines in the flute chords (f013 Flutes 45, 46; f0259 Flutes 50,
+  52, 54, 55, 168, 288; f078 Flute 229; Flute 101) -- the box across the join, the ledger reader answering "in the space
+  beyond ledger N"; about 10 the staff-side head of a chord with ledger lines (Trumpets 18, 48; Horn 104, 169; Bassoon 89,
+  90, 298; Bassoons 79; Violin 157; Viola 295; Bassoon 209); 6 already put right by lane 2.667's rule A; the 3 Brahms cases
+  are not a chord-place cause (a box on a meter digit, a box on another note, one in lane 2.667). For Bassoon 89 and 90 a
+  line end seems to show beside the head's middle: THE CARRIED TRUTH MAY BE WRONG THERE (not checked by Sean).
+- THE RULE TRIED (ours; not a page fact): the outer notes of a chord take their place from the chord's own ink, half a head
+  inside its top and bottom. DRY RUN on f013 only: round 1 changed 215 right notes and put 1 lost note right; round 2 changed
+  74 right, put 1 right (Flutes 45). IT FAILS: the column of "head ink" still takes in ledger ends and slurs, and the
+  yardstick (lone heads' height) reads too tall. Not run on the other plates.
+- WHAT HANGS ON IT (an estimate): 11 of the 28 have one of his ties lost at that note (upper bound; not reconciled with
+  Trace DE's 30).
+- FOR THE LOSS LEDGER, by first cause: (1) stacked chord heads beyond the staff on Litolff, about 23 notes after lane
+  2.667's, about 10 in the flute chords, Brahms 0; (2) one note of a chord written and its mate missing: Litolff 20 (a
+  head-count fault); (3) chord notes right in place with the wrong sign: Litolff 47, Brahms 3 (a different cause).
+- WHAT WAS ALREADY TRIED AND DOES NOT REACH THIS: the ledger-line study 2.662 (edge pixels); ties-and-slurs round 3 (saw the
+  flute boxes across the join); the head reader, Probe AY round 7 (hollow heads ON the staff only: 24 of 24 chords, 0 of 73
+  changed; leaves places beyond the staff to the ledger reader).
+- NEXT (12-24 rule: a first rule that fails gets its failures looked at and the next measurement tried): round 2, read-only
+  -- each hollow head's place from its own WHITE HOLE (the `from_head_hole` and `head_line_cut` rows already in the record),
+  not from a column of ink; the dry run on all four truth reads and Novello.
