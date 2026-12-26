@@ -7193,3 +7193,46 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   only (9 of 27 refused runs get a beat at each end).
 - NEXT (the manager's, under Sean 12-24 "send them back for more rounds"): round 2, read-only -- look at every changed right
   curve and every wrong curve it writes, find what they share, and try the next measurement.
+
+## PROBE DC, ROUND 2 (ROADMAP 2.670, 20:11): a clean rule exists but it is smaller than the whole idea -- an unattached curve whose two ends each name one beat is written as a tie; 11 Litolff + 1 Brahms, changes 0, writes 0 wrong
+- CAUSE of the failures left (the probe's; its own look at crops `probe-DC/look_*.png`): none is the beat rule itself. (a) THE
+  TRACED END IS NOT THE CURVE'S END: on 3 right ties the traced line ran on into another mark -- back toward an eighth rest
+  (Brahms Flute and Oboe bar 74), on past its note into the next curve (Litolff Violin bar 260). (b) OUR BEAT NUMBERS ARE WRONG
+  IN THAT BAR: the likeness of the curves lost through a note on Brahms (Horn bar 8, Flute and Oboe bar 9, Viola bar 63, Cello
+  and Contrabass bar 78) -- on its look 8 of those 9 curves end on his heads; the bar's beats are slid by an earlier length or
+  rest loss. (c) KIND DECIDED FROM OUR PITCHES: where our head is wrong the two notes no longer share a line or space and the
+  curve is named a slur. PROCESS LESSON: five of round 1's "failures" were the probe's own bug (our spelling writes F-sharp as
+  `F15`); a probe's checker needs its own control before its failures are reported.
+- A FACT ABOUT THE STAGES (the probe read `result.pkl` of f078): the ADJUDICATE `onset_column` verdict holds only COLUMNS of
+  page x per bar (matched within 0.1 space; 79 of 143 stand alone), no beat numbers; beat numbers are put together after
+  ADJUDICATE. So inside ADJUDICATE his idea can name a COLUMN on the curve's staff, not a beat.
+- WHAT HELPED: offsets measured per page from that page's own written curves, no truth used (right Litolff slurs that
+  abstained 18 -> 5, right moments 51 -> 65); abstain where the bar's written beats do not add up (clears Horn bar 8; note-lost
+  wrong curves 9 -> 4 on Brahms); a second note printing a different accidental makes it a slur (clears 2 of 3 at Litolff bar
+  75). WHAT DID NOT: beats from head ink centres instead of box centres (no change -- box centres are not a cause here); a
+  one-sided rule; abstaining where the traced end touches other ink (clears the 3 but costs about 40 right ties).
+- THE WHOLE CHAIN ON EVERY CURVE is still not clean: right today and still right after all three steps -- Litolff ties 361 of
+  381, slurs 64 of 74; Brahms ties 133 of 149, slurs 82 of 87 (the rest abstain or have no beat near, where today's binder
+  answers); CHANGES RIGHT 5 (Litolff Violin bar 260 tie; Bassoons bar 75 lower slur named a tie; Brahms Flute and Oboe bar 74
+  ties; Bassoon bar 10 named a slur); writes about 6 wrong moments among the lost. Own-cause lost written as his: Litolff 23
+  ties + 24 slurs, Brahms 2 + 10.
+- THE 0 / 0 RULE: it acts ONLY on a traced curve today's binder left unattached, ONLY where both ends each name one beat on
+  the curve's own staff, and writes ONLY when the two notes there stand on one line or space at neighbouring beats (a tie);
+  otherwise the curve stays blue and dashed as today. Reads 11 Litolff ties + 1 Brahms tie lost for their own cause; 9 more
+  Litolff ties land at his beats on a head that was already wrong (no new error; they wait on his 12-25 ruling that the sure
+  note and the tie set the other note); changes 0 right; writes 0 wrong. SLURS under the same add-only condition: Brahms
+  reads 5, 0 / 0; Litolff reads 17 and writes 1 wrong (Cello bar 88, a stop one beat early, not looked at).
+- THE MANAGER'S LOOK at the tile sheet `out/print/questions-1225/curve_by_beat_1.png` (8 tiles; green the traced curve, red
+  where its ink ends, grey the beats our file gives that staff): Bassoons and Viola bar 75 are two half notes on one line, the
+  second with a natural before it -- different pitches, so by Sean's 10-09 words ("both on the same pitch ... can only be a
+  tie") a slur; that is his rule read as written, not a new question. The traces in the Flute/Oboe bar 74 and Violin bar 260
+  tiles do run past the curve's own ink as the probe says. The Horn tile's grey ticks cannot be seen.
+- FOR A BUILDER: ADJUDICATE, after `Q.ONSET_COLUMN`, as a column on the curve's staff; the page's offsets from that page's own
+  bound curves (today's binder first, then this step on what is left); add-only; `closest_binder` unchanged. The half-space
+  margin was measured on two plates: it may only narrow until another publisher confirms it.
+- CAUSES FOR THE LOSS LEDGER (2.601), each its own: a curve's trace carried on into a neighbouring mark; a bar whose beats are
+  slid by one lost length or rest takes its curves with it (Brahms); a truth question at Litolff Bassoon bar 260 (which note
+  does the second slur end on -- carried truth).
+- NOT VERIFIED (the probe's): Cello bar 88, Brahms Bassoon bar 10, the Bassoons bar 75 lower curve on the page; staccato dots
+  under same-line curves not counted; Novello not run in round 2; Sean's 10-09 chord side rule not found in page-facts by the
+  probe and not applied. The manager re-ran nothing.
