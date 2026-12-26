@@ -8001,4 +8001,4 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   measured on p8 (92,435 -> 85,726), not proven. The full re-gather that follows the landing is the first whole-movement
   read of it. Judged Brahms sample answers not replayed (Sean 12-25: "Stop it").
 - STILL OPEN from round 2: a false head on the "e" of "sempre" (head + dynamic ink 162 -> 360 px, no written note
-  changes); "sempre piu p" / "p cresc." / "piu f" held in code, questions owed to him.
+  changes); "sempre piu p" / "p cresc." / "piu f" held in code (their three questions are already in the question register from round 2).
