@@ -7014,3 +7014,31 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED: no page looked at; "the following system is in the read" means the file holds bars there, so a system the
   reader failed whole would also be set aside (and counted in the line); the Litolff truth is carried.
 - LANDS with the next ready lane, on one shared fast-tier run.
+
+## THE NOTE-LENGTH FIXES, ROUND 2 OF THE SPECK-OF-WHITE RULE (ROADMAP 2.663, 19:12): a head the rule guessed stays blue when its stem gives it a length; clean, goes to landing
+- CAUSE (the lane's): the blue was lost in EXPORT, at one line of `export.head_ink_guess_of`. `consequences.share_stem_value`
+  writes the stem's value over rule B's guess; the reader that draws blue then saw the guess's chosen length no longer equal
+  to the written one and dropped the guess. The guess was in the record all along. PROCESS LESSON: a rule that only changes
+  colour is followed past the stage that files it, through every later rewrite of the same value.
+- THE RULE, a musician's words: a note whose own head reading was a guess stays marked as a guess when its stem then gives it
+  a length -- the stem supplies the value, it does not remove the doubt the head's own ink raised. NEVER a head no guess was
+  filed on; NEVER a value changed; NEVER another rule's guess. Behind the same switch (`OMR_HAIR_OF_WHITE_IS_NOT_A_HALF`);
+  new `export._stem_gave_a_guessed_head_its_length`; four tests on the real p5/p9 rows. Branch `lane-2.663-b` at 5f0991279
+  (two files beyond the lane: `export.py`, `test_note_length_2_663.py` -- checked by the manager).
+- THE DRY RUN'S WHOLE REACH: three heads on five records. (1) Litolff p5 Violin `glyph/5/1/8/11/2`, the tremolo slash boxed as
+  a head: blue dotted half on main, PLAIN half in round 1, now a BLUE half. (2) p7 Horn `glyph/7/1/4/8/1`: colour unchanged
+  (already blue for pitch), the guess note adds the length. (3) p9 `glyph/9/0/3/5/3`: two plainly black heads on one stem
+  before a quarter rest (the manager looked at the zoom crop: black, a quarter); it is written a half because a second box on
+  the same ink (`5/4`) reads hollow and the stem shares that; the wrong half is now flagged blue for length, where main and
+  round 1 wrote it plain. p5 Violin `11/3` (a clean open half, right in his bar) stays plain.
+- PAGE READS against round 1's A+B arm (the lane's; sizes read by the manager): f013 698,267 the same; f0259 864,323 ->
+  865,222 (the slash and p9 `5/3`); f078 561,697 -> 562,048 (the Horn guess note); Brahms 822,628 and Novello 346,840 equal to
+  main. Unset arm on f0259 byte-identical to main (867,716). No value moved, no bar re-voiced.
+- JUDGED REPLAY, A and B on (`l2663/r2/lane-report/report.txt`, lines read by the manager): "LANDING CHECK: judged right->wrong
+  0, unwritten->wrong 0"; "BAR TRUTH CHECK: right->wrong 0, unwritten->wrong 0 (scored: litolff p2,4,6,8,9,10; brahms p4; NOT
+  SEEN: litolff p3; brahms p1)". The one "value right->gone 1" is rule A's pocket Clarinet bar 167, as filed before. The
+  lane's lines: symbol tests 1017 passed unset and with A and B on; `staged.check` 253; whole fast tier NOT run.
+- TO THE LOSS LEDGER BY CAUSE: a tremolo slash boxed as a notehead is still written as a note (now blue); a second box on the
+  same ink read hollow makes a stem of two black quarters a half, and the stem rewrites the plain black mate with no flag
+  (Litolff p9 `9/0/3/5/4`, `5/0`).
+- NOT VERIFIED: whether the Horn `8/1` box is a real third head; the p9 second-box reading is from one crop; carried truth.
