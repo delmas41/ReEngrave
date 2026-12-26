@@ -1552,8 +1552,11 @@ def cause_pitch(r: dict) -> Tuple[str, str]:
         return "a wrong input: the %s" % ic.split(":")[0], ic
     final = r.get("final") or {}
     last = dict(reader=final.get("by"), reason=final.get("reason"))
-    if any("clef" in str(x) and "unread" in str(x) for x in final.get("reasons") or []):
-        return "a wrong input: a clef change inside the line was not read", "; ".join(str(x) for x in final.get("reasons") or [])
+    why = [str(z) for z in final.get("reasons") or []]
+    if any("clef_mark_unread" in z or "clef_carried_past_unread_mark" in z for z in why):
+        return "a wrong input: a clef change inside the line was not read", "; ".join(why)
+    if any("ledger_unread" in z for z in why) and final.get("place") != RIGHT:
+        return "the head's place: a far note whose ledger lines were not counted, the place left open", "; ".join(why)
     if fin["j"] == SILENT or final.get("place") is None:
         return "no pitch decided: " + str(final.get("reason")), str(final.get("reason"))
     pj = final.get("place")
@@ -1638,6 +1641,12 @@ def analyse(rows: Sequence[dict], extras: Sequence[dict], examples: int = 5) -> 
             if a != "exists":
                 c = collections.Counter(r[a]["EXPORT"]["cls"] for r in rs)
                 out.append("    in the written file: " + "; ".join("%s %d" % kv for kv in c.most_common()))
+        late = [r for r in rs if r["mark"] and r["pitch"]["INFER"]["j"] != RIGHT and r["pitch"]["EXPORT"]["j"] == RIGHT]
+        c = collections.Counter({"tied": "held over the barline by a tie (the exporter carries the sign over the tie; the record holds no row for it)",
+                                 "carried": "its sign carried along the bar"}.get(r["inputs"].get("sign_kind"), "another note") for r in late)
+        out.append("  PITCH NOT RIGHT IN THE RECORD AFTER INFER, RIGHT IN THE FILE: %d -- %s" % (len(late), "; ".join("%s %d" % kv for kv in c.most_common()) or "none"))
+        early = [r for r in rs if r["pitch"]["ADJUDICATE"]["j"] == RIGHT and r["pitch"]["EVALUATE"]["j"] != RIGHT and r["pitch"]["INFER"]["j"] == RIGHT]
+        out.append("  PITCH RIGHT AT ADJUDICATE, NOT AT EVALUATE'S FIRST PASS, RIGHT AGAIN AFTER ITS SECOND: %d (the order inside the stage, not a loss)" % len(early))
         c = collections.Counter(((r["pitch"]["GATHER"].get("place") or {}).get("j"), (r["pitch"]["GATHER"].get("sign") or {}).get("j")) for r in rs)
         out.append("  PITCH AT GATHER by part (the head's place / its sign): " + "; ".join("%s / %s %d" % (k[0], k[1], v) for k, v in c.most_common()))
         for a in ("pitch", "length", "exists"):
@@ -1652,6 +1661,20 @@ def analyse(rows: Sequence[dict], extras: Sequence[dict], examples: int = 5) -> 
             out.append("  HELD AND THEN LOST, %s (notes not right in the file; the change that first took his answer away): %d" % (a, sum(len(v) for v in tr.values())))
             for k, v in sorted(tr.items(), key=lambda kv: -len(kv[1])):
                 out.append("    %4d  %s -> %s at %s by %s (%s)   e.g. %s" % (len(v), k[0], k[1], k[2], k[3], k[4], _eg(v, examples)))
+        pairs: Dict[tuple, List[dict]] = collections.defaultdict(list)
+        for r in rs:
+            for part in ("place", "sign"):
+                said: Dict[str, set] = collections.defaultdict(set)
+                for x in ((r["pitch"]["GATHER"].get(part) or {}).get("readers") or []):
+                    if x.get("j") in (RIGHT, WRONG):
+                        said["%s (%s)" % (x.get("reader"), x.get("quantity"))].add(x["j"])
+                good = sorted(q for q, js in said.items() if js == {RIGHT})
+                for q in sorted(q for q, js in said.items() if js == {WRONG}):
+                    for g in good:
+                        pairs[(part, g, q)].append(r)
+        out.append("  WHERE TWO READERS OF ONE THING DISAGREE AT GATHER (the one that had his answer / the one that did not: notes; of them right in the file):")
+        for k, v in sorted(pairs.items(), key=lambda kv: -len(kv[1]))[:24]:
+            out.append("    %4d  %-5s  %s  had it;  %s  did not   -> right in the file %d" % (len(v), k[0], k[1], k[2], sum(1 for x in v if x["pitch"]["EXPORT"]["j"] == RIGHT)))
         index = {tuple(key_of(r)): r for r in rs}
         for a, fn in (("pitch", cause_pitch), ("length", cause_length)):
             bad = [r for r in rs if r[a]["EXPORT"]["j"] != RIGHT]

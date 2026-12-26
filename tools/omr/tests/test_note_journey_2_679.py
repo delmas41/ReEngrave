@@ -15,6 +15,7 @@ from tools.omr.staged import note_journey as NJ
 from tools.omr.staged import reach
 
 D = pathlib.Path(__file__).parent / "data_note_journey_2_679" / "litolff3"
+DB = D.parent / "brahms4"
 PLATE, PAGE = "litolff-fullsize", 3
 
 
@@ -98,6 +99,59 @@ class TestReconcile(_Built):
         self.assertTrue(any("pitch right" in b or "pitch wrong" in b for b in bad if ": table " in b), bad)
 
 
+class TestTheOtherPublisher(unittest.TestCase):
+    """A second fixture, cut from the Brahms read (page 4: Violin 67-68, Bassoon 62, Clarinet 69, Cello 60, Contrabass 61-62)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.truth = {("brahms", 4): json.loads((DB / "truth.json").read_text())}
+        cls.W = NJ.Written(DB / "read", "brahms", [4], truth=cls.truth)
+        cls.R = NJ.load_rows(NJ.rows_path(DB / "read", 4))
+        cls.rows, cls.extras = NJ.page_rows(cls.W, cls.R, 4)
+
+    def note(self, who, bar, beat, pitch, staff=None):
+        hit = [r for r in self.rows if r["instrument"] == who and str(r["bar"]) == str(bar) and abs(r["beat"] - beat) < 1e-6 and r["his"]["pitch"] == pitch
+               and (staff is None or r["staff"] == staff)]
+        self.assertEqual(len(hit), 1, "%s bar %s beat %s %s: %d rows" % (who, bar, beat, pitch, len(hit)))
+        return hit[0]
+
+    def test_reconciles_and_every_note_has_a_row(self):
+        self.assertEqual(len(self.rows), sum(len(NJ.his_notes(b)) for b in self.truth[("brahms", 4)]))
+        self.assertEqual(NJ.reconcile(self.rows, self.extras, self.W.items, 4), [])
+
+    def test_a_chord_note_written_shorter_than_the_chords_first_note_is_explained_not_hidden(self):
+        # `bar_truth.written_events` reads a chord's length off its FIRST note; this note of the chord is written a quarter where his is
+        # a dotted quarter. The row keeps what the written note says, and the difference is listed with its reason.
+        r = self.note("Violin", 67, 1.5, "D4", staff=9)                              # the first violins (both violin staves are named Violin)
+        y = r["length"]["EXPORT"]
+        self.assertEqual((y["as"], r["scorer"]["value"], y["written"]), ("wrong", "right", 1.0))
+        self.assertIn("first note", y["explained"])
+        self.assertEqual(len(NJ.explained(self.rows)), 3)
+        rows = copy.deepcopy(self.rows)
+        for q in rows:
+            q["length"]["EXPORT"].pop("explained", None)                            # the control failing: unexplained, it is a difference
+        self.assertEqual(len([b for b in NJ.reconcile(rows, self.extras, self.W.items, 4) if ": length -- table wrong" in b]), 3)
+
+    def test_the_ledger_count_overrules_the_heads_place_against_the_staff(self):
+        r = self.note("Bassoon", 62, 0.0, "Db4")
+        g = {x["quantity"]: x.get("j") for x in r["pitch"]["GATHER"]["place"]["readers"] if x.get("j") in (NJ.RIGHT, NJ.WRONG)}
+        self.assertEqual(g["notehead_staff_position_ink"], NJ.RIGHT)
+        self.assertEqual(g["far_head_ledger_position"], NJ.WRONG)
+        self.assertEqual(NJ.cause_pitch(r)[0], "the head's place: a reader had it, another reader's place was taken (a far note, on ledger lines)")
+
+    def test_a_sign_held_over_the_barline_is_carried_by_the_exporter_only(self):
+        r = self.note("Contrabass", 62, 0.0, "Fb4")
+        self.assertEqual(r["inputs"]["sign_kind"], "tied")
+        self.assertEqual((r["pitch"]["INFER"]["j"], r["pitch"]["EXPORT"]["j"]), (NJ.WRONG, NJ.RIGHT))
+        self.assertIn("tie_carries", " ".join(r["pitch"]["EXPORT"].get("guess_rules") or []) + str(r["changes"]["pitch"]))
+
+    def test_agrees_with_trace(self):
+        rec = NJ.record_of_rows(NJ.rows_path(DB / "read", 4))
+        for r in self.rows:
+            if r["mark"]:
+                self.assertEqual(NJ.agree_with_trace(r, rec), [], NJ.key_of(r))
+
+
 class TestKnownCases(_Built):
     """Control 3: the probes' stories (ledger FINDINGS, PROBE DG rounds 2-3), re-found from the rows."""
 
@@ -140,6 +194,12 @@ class TestKnownCases(_Built):
         self.assertEqual(r["pitch"]["EVALUATE"]["j"], NJ.OPEN_WITH)                # E4 (tenor) is one of the three places
         self.assertEqual(r["pitch"]["INFER"]["j"], NJ.WRONG)
         self.assertIn("clef", NJ.cause_pitch(r)[0])
+
+    def test_an_unread_ledger_count_is_not_an_unread_clef(self):
+        r = copy.deepcopy(self.note("Bassoon", 111, 0.0, "Eb4"))
+        r["final"] = dict(r["final"], reasons=["position_and_clef_ledger_unread"], place=NJ.OPEN_WITH)
+        r.pop("input_cause", None)
+        self.assertEqual(NJ.cause_pitch(r)[0], "the head's place: a far note whose ledger lines were not counted, the place left open")
 
     def test_a_right_note_is_right_all_the_way(self):
         r = self.note("Clarinet", 101, 0.0, "G4")
