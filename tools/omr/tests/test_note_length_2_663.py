@@ -1,5 +1,5 @@
-"""ROADMAP 2.663 -- a note's length: a weaker reading never overrules a stronger one unweighed (STAGED ADJUDICATE; four switches, all
-default OFF; rule S was STOPPED: Sean's judged stem tiles 1, 6/7, 13 decide the very cases it would leave undecided). Every case below is a real row of a judged holdout of the 2.660 study (full-size Litolff, carried truth; Brahms p1/p4, his truth) --
+"""ROADMAP 2.663 -- a note's length: a weaker reading never overrules a stronger one unweighed (STAGED ADJUDICATE; four switches; A (run 8) and B (run 9) are
+default ON, C and H default OFF; rule S was STOPPED: Sean's judged stem tiles 1, 6/7, 13 decide the very cases it would leave undecided). Every case below is a real row of a judged holdout of the 2.660 study (full-size Litolff, carried truth; Brahms p1/p4, his truth) --
 the numbers are the gathered values, copied -- with a control that the rule's NEVER keeps.
 
 A `OMR_END_NOTE_KEEPS_ITS_BEAM`     `beam_ink.join_count`: Litolff p1 Oboes bar 18 D5 (holdout 1, `glyph/1/0/1/1/6`), stem 39 on beam stroke 18.
@@ -106,9 +106,15 @@ def test_b_never_a_plain_hole():
     assert R.white_is_a_hair(hf, {"value": "hollow", "margin": 0.12, "slit": 0.30}) is None
 
 
-def test_b_switch_is_off_unset():
+def test_b_switch_is_on_unset_and_empty():
+    env = {k: v for k, v in os.environ.items() if k != R.HAIR_OF_WHITE_ENV}
+    with mock.patch.dict(os.environ, env, clear=True):         # unset and empty are ON (landed 2026-12-25, run 9)
+        assert R.hair_of_white_enabled()
     with mock.patch.dict(os.environ, {R.HAIR_OF_WHITE_ENV: ""}):
-        assert not R.hair_of_white_enabled()
+        assert R.hair_of_white_enabled()
+    for off in ("0", "false", "no", "off"):
+        with mock.patch.dict(os.environ, {R.HAIR_OF_WHITE_ENV: off}):
+            assert not R.hair_of_white_enabled()
     with mock.patch.dict(os.environ, {R.HAIR_OF_WHITE_ENV: "1"}):
         assert R.hair_of_white_enabled()
 
@@ -153,3 +159,74 @@ def test_h_value_unchanged_written_blue():
     assert [c["written"] for c in g["candidates"]] == [0.5, 1.0]
     with mock.patch.dict(os.environ, {R.HOOK_COUNT_ALONE_ENV: ""}):
         assert not R.hook_count_alone_enabled()
+
+
+# ── B, round 2: a head rule B guessed stays a guess when its stem gives it a length ──────────────────────────────────────────────────────
+# The real rows of full-size Litolff p5 Violin bar 75 (record f0259, A+B arm of 2026-12-25): `glyph/5/1/8/11/2` is a tremolo slash across the
+# stem of two hollow halves, boxed as a head; rule B read it black with a hair of white (blue, the half beside it); `share_stem_value` then wrote
+# the stem's half over it. `glyph/5/1/8/11/3` is a hollow half on the same stem, read plain (his bar: a half, right). `glyph/9/0/3/5/0` (p9) is a
+# black head no rule guessed, whose value the stem also rewrote: it is never made blue by this.
+from tools.omr.staged import export as EX  # noqa: E402
+
+_SLASH_GUESS = {"rule": "hair_of_white_is_not_a_half", "chosen": {"beats": 1.5, "written": 1.5, "dots": 1, "beam_levels": 0},
+                "marks_blue": True, "files_under": "duration",
+                "candidates": [{"beats": 1.5, "written": 1.5, "dots": 1, "beam_levels": 0, "support": 1.0},
+                               {"beats": 3.0, "written": 3.0, "dots": 1, "beam_levels": 0, "support": 1.0}]}
+_ROWS = [
+    {"id": "vrd:182706", "subject": "glyph/5/1/8/11/2", "quantity": "duration", "outcome": "decided", "decider": "adjudicate_duration",
+     "reason": "head_reads_disagree", "value": {"beats": 1.5, "written": 1.5, "dots": 1, "beam_levels": 0, "head_fill": None},
+     "detail": {"head_ink_guess": _SLASH_GUESS}, "supersedes": None},
+    {"id": "vrd:202050", "subject": "glyph/5/1/8/11/2", "quantity": "duration", "outcome": "decided", "decider": "share_stem_value",
+     "reason": "stem_value_follows", "value": {"beats": 2.0, "written": 2.0, "dots": 0, "beam_levels": 0, "head_fill": "half"},
+     "detail": {"was": {"outcome": "decided", "written": 1.5, "dots": 1, "beam_levels": 0}}, "supersedes": "vrd:182706"},
+    {"id": "vrd:182707", "subject": "glyph/5/1/8/11/3", "quantity": "duration", "outcome": "decided", "decider": "adjudicate_duration",
+     "reason": "head_and_marks", "value": {"beats": 2.0, "written": 2.0, "dots": 0, "beam_levels": 0, "head_fill": None}, "detail": {},
+     "supersedes": None},
+    {"id": "vrd:183005", "subject": "glyph/9/0/3/5/0", "quantity": "duration", "outcome": "decided", "decider": "adjudicate_duration",
+     "reason": "head_and_marks", "value": {"beats": 1.0, "written": 1.0, "dots": 0, "beam_levels": 0, "head_fill": None}, "detail": {},
+     "supersedes": None},
+    {"id": "vrd:202055", "subject": "glyph/9/0/3/5/0", "quantity": "duration", "outcome": "decided", "decider": "share_stem_value",
+     "reason": "stem_value_follows", "value": {"beats": 2.0, "written": 2.0, "dots": 0, "beam_levels": 0, "head_fill": "half"},
+     "detail": {"was": {"outcome": "decided", "written": 1.0, "dots": 0, "beam_levels": 0}}, "supersedes": "vrd:183005"},
+]
+
+
+class _Rec:
+    def __init__(self, rows):
+        self._by_id = {r["id"]: r for r in rows}
+        self._standing = {}
+        for r in rows:
+            self._standing[r["subject"]] = r
+
+    def verdict(self, q, sub):
+        return self._standing.get(sub) if str(q) == "duration" else None
+
+    def verdict_by_id(self, i):
+        return self._by_id.get(i)
+
+
+def test_b2_the_slash_stays_blue_with_the_stems_value():
+    with mock.patch.dict(os.environ, {R.HAIR_OF_WHITE_ENV: "1"}):
+        g = EX.head_ink_guess_of(_Rec(_ROWS), "glyph/5/1/8/11/2")
+    assert g is not None and g["rule"] == R.HAIR_OF_WHITE_RULE and g["quantity"] == "duration"
+    assert g["chosen"] == {"beats": 2.0, "written": 2.0, "dots": 0, "beam_levels": 0}      # the value written is the stem's: unchanged
+    assert [(c["written"], c["dots"]) for c in g["candidates"]] == [(2.0, 0), (1.5, 1), (3.0, 1)]
+
+
+def test_b2_control_today_the_slash_is_plain():
+    # the control that fails: with the switch OFF ("0"; the guess is dropped and the head is written plain)
+    with mock.patch.dict(os.environ, {R.HAIR_OF_WHITE_ENV: "0"}):
+        assert EX.head_ink_guess_of(_Rec(_ROWS), "glyph/5/1/8/11/2") is None
+
+
+def test_b2_never_a_plain_head_on_a_shared_stem():
+    with mock.patch.dict(os.environ, {R.HAIR_OF_WHITE_ENV: "1"}):
+        rec = _Rec(_ROWS)
+        assert EX.head_ink_guess_of(rec, "glyph/5/1/8/11/3") is None     # read plain, the stem agreed
+        assert EX.head_ink_guess_of(rec, "glyph/9/0/3/5/0") is None      # read plain, the stem rewrote it: no guess was filed, none is made
+
+
+def test_b2_never_another_rules_guess():
+    other = [dict(_ROWS[0], detail={"head_ink_guess": dict(_SLASH_GUESS, rule="head_ink_hollow_over_black")}), _ROWS[1]]
+    with mock.patch.dict(os.environ, {R.HAIR_OF_WHITE_ENV: "1"}):
+        assert EX.head_ink_guess_of(_Rec(other), "glyph/5/1/8/11/2") is None

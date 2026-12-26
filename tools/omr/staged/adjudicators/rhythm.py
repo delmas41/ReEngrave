@@ -3264,7 +3264,7 @@ def _paper_beside_the_head(ev: Evidence, head_box, space) -> bool:
     return not (hi is not None and hi.get("value") == "hollow")
 
 
-#: ROADMAP 2.663 rule B (`OMR_HAIR_OF_WHITE_IS_NOT_A_HALF`, default OFF). STAGED ADJUDICATE, the head's fill. THE RULE, as a musician says it: a half
+#: ROADMAP 2.663 rule B (`OMR_HAIR_OF_WHITE_IS_NOT_A_HALF`, default ON, landed 2026-12-25 on landing run 9). STAGED ADJUDICATE, the head's fill. THE RULE, as a musician says it: a half
 #: note's head is open -- an oval of paper inside a ring. A white streak or speck in a black head is wear. Where the white in a black-classed head is
 #: only a hair over what makes a head open, the head is NOT read as a half from that alone: it is quarter-or-half, written GUESSED (blue) with both
 #: values as candidates and the quarter chosen (the box names a black head and the white does not plainly say otherwise). NEVER: a head is made a
@@ -3282,8 +3282,8 @@ HAIR_OF_WHITE_MARGIN_MAX = 0.06      # over the first reader's cut (`HEAD_INTERI
 
 
 def hair_of_white_enabled() -> bool:
-    """`OMR_HAIR_OF_WHITE_IS_NOT_A_HALF` (ROADMAP 2.663 rule B), default OFF (allow-list: 1/true/yes/on). ADJUDICATE only."""
-    return os.environ.get(HAIR_OF_WHITE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_HAIR_OF_WHITE_IS_NOT_A_HALF` (ROADMAP 2.663 rule B), default ON, landed 2026-12-25 (landing run 9): ON unless set to 0, false, no or off; unset and empty are ON. ADJUDICATE only."""
+    return os.environ.get(HAIR_OF_WHITE_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _plainly_a_hole(hi: Optional[Dict[str, Any]]) -> bool:

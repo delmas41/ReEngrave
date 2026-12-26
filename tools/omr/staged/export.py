@@ -731,11 +731,35 @@ def head_ink_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
             if not g.get("marks_blue", g["rule"] != "head_ink_not_one_head"):
                 return None
             if g["chosen"].get("written") != dur["value"].get("written"):
-                return None
+                return _stem_gave_a_guessed_head_its_length(dur, g)
+
             return {"stage": "ADJUDICATE", "rule": g["rule"], "quantity": Q.DURATION,
                     "candidates": list(g["candidates"]), "chosen": dict(g["chosen"])}
         v = rec.verdict_by_id(v["supersedes"]) if v.get("supersedes") else None
     return None
+
+
+def _stem_gave_a_guessed_head_its_length(dur: Dict[str, Any], g: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.663 rule B round 2 (switch `OMR_HAIR_OF_WHITE_IS_NOT_A_HALF`, default ON since landing run 9; no flag of its own). THE RULE, as a musician says it:
+    a note whose own head reading was a guess stays marked as a guess when its stem then gives it a length -- the stem may supply the value; it
+    does not remove the doubt the head's own ink raised. A head rule B called black with a hair of white, standing on a stem whose other heads
+    are open halves, is a head that disagrees with its own stem: that disagreement is itself the doubt. Written GUESSED (blue) with the stem's
+    value chosen and the head's own readings beside it. NEVER: a head no guess was filed on (a plain, confidently read head is never turned
+    blue by this); never a value changed (the stem's value, as `consequences.share_stem_value` wrote it, is what is written); never a guess of
+    any other rule (each keeps its own discipline). CAUSE: `share_stem_value` writes the stem's value over rule B's guess; the guess's chosen
+    value then no longer matches the written one and this reader dropped it -- an invented head (Litolff full size p5 `glyph/5/1/8/11/2`, a
+    tremolo slash boxed as a head) went from blue to plain."""
+    from .adjudicators import rhythm as _R
+    if not _R.hair_of_white_enabled() or g.get("rule") != _R.HAIR_OF_WHITE_RULE or dur.get("decider") != "share_stem_value":
+        return None
+    keys = ("beats", "written", "dots", "beam_levels")
+    chosen = {k: dur["value"].get(k) for k in keys}
+    cands = [dict(chosen, support=1.0)]
+    for c in g.get("candidates") or ():
+        if isinstance(c, dict) and all((c.get("written"), c.get("dots")) != (x.get("written"), x.get("dots")) for x in cands):
+            cands.append(dict(c))       # the head's own readings (rule B's black value, and the half it held beside it), once each
+    return {"stage": "ADJUDICATE", "rule": _R.HAIR_OF_WHITE_RULE, "quantity": Q.DURATION, "candidates": cands, "chosen": chosen,
+            "given_by": "the stem's value (share_stem_value)"}
 
 
 def no_stem_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:

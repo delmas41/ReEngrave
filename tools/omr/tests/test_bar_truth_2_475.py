@@ -95,8 +95,9 @@ def test_an_extra_note_the_other_arm_lacks_is_right_to_wrong_and_each_chord_note
     truth = _truth([(0, "R")])
     r = BT.compare_files(_file([_rest(0)]), _file([_rest(0) + _note("C", 5, 0, n=2)]), "litolff", truth=truth)
     assert r["counts"]["extra"]["right->wrong"] == 1
-    truth = _truth([(0, "C4+E4~/1")])
-    one = _file([_note("C", 4, 0, typ="whole", dur=16, n=1) + _note("E", 4, 0, typ="whole", dur=16, tie=True, n=2, chord=True)])
+    # a second bar after the tied one: the tie must not leave the last bar of the read's last system (ROADMAP 2.668 sets such a tie aside)
+    truth = _truth([(0, "C4+E4~/1"), (1, "R")])
+    one = _file([_note("C", 4, 0, typ="whole", dur=16, n=1) + _note("E", 4, 0, typ="whole", dur=16, tie=True, n=2, chord=True), _rest(1)])
     assert BT.tally(BT.score_file(one, "litolff", truth=truth)["items"])["tie"] == {"right": 1}
     legacy = BT.score_file(one, "litolff", truth=truth, legacy_chord_tie=True)         # the scorer's reading: one tie ties the whole chord
     assert BT.tally(legacy["items"])["tie"].get("wrong") == 1
