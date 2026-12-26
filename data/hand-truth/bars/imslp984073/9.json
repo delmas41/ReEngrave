@@ -614,7 +614,7 @@
      685.0
     ]
    },
-   "events": "F5+Ab5/2",
+   "events": "Eb5+G5/2",
    "marks": "fermata@0",
    "note": null,
    "kinds_complete": [
@@ -630,9 +630,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
-    "sheets": "batch-01 df4f646a5",
+    "sheets": "full-size strip 2026-12-23 + full-size print page 3 at 600 dpi (Sean 2026-12-24 by voice)",
     "n": 11,
-    "said": "11 missing a fermata"
+    "said": "Oboe 249 is an E flat."
    }
   },
   {

@@ -235,3 +235,24 @@ Why: Breitkopf shatters where Litolff merges, so a fix is checked on both; 202 B
 not show a Brahms regression.
 Litolff page 10 complete (319 of 319, 2026-12-17): the program's export 85 pitches wrong and 65 unread of 640, slurs 30
 wrong of 42; my filled reading 0 wrong after his answers (my additions 143 right, 0 wrong). Litolff truth: 7 pages, 2,314 bars.
+
+## 2026-12-21 -- carried to the full-size Litolff (imslp575951), awaiting Sean's look (ROADMAP 2.606 step 3)
+
+Sean 2026-12-20, "Yes, carry them". `carry.py` carried pocket pages 2,3,4,6,8,9,10 (2,314 bars) to full-size pdf pages
+1,2,3,5,7,8,9 by the place map, matched against the full-size whole-movement read
+(`library/_shared-records/beethoven5-litolff-fullsize-mvt1-whole-20261220.record.json`, main 789e8d0fd; its cells and
+staves pulled out once by streaming, 15 MB peak). Written to `data/hand-truth/bars/imslp575951/`; NOT yet truth until
+Sean has seen the sheets in `out/print/2448-bar-truth/carry-fullsize/`.
+
+- Five pages carry with every bar on one full-size cell of the same index, same systems/staves/bars per system; worst
+  edge 0.63 staff space.
+- Two pages, where the full-size READ cut the bars differently from the print (looked at on the print; Sean's bars are
+  right): full p7 system 0 -- the barline between bars 218 and 219 is printed and the read missed it (21 bars for 22);
+  full p8 system 1 -- the read put a barline after the first chord of the Adagio bar 268 (13 bars for 12). Carried with
+  `--read-disagrees 8,9`: every bar keeps the print's order (Sean's cell index); 218, 219 and 268 take the place map's
+  box; every disagreement is written in the file (`read_disagrees`).
+- First try took bar 268's box from the read's cell (it held most of the bar) and left the opening chord outside every
+  box; the sheet showed it. A match now also needs both edges within a staff space of the mapped bar (the clean pages'
+  worst is 0.63).
+- Sean's three p4 corrections are in (full p3): Bassoon 89 Cb, Violins/Viola 106 Eb, Horn 94 D tied.
+- Not carried: his judged tiles and the labelled pages.
