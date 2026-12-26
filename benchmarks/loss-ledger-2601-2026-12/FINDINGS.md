@@ -7819,3 +7819,39 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   lines -- the page fact "the ledger lines place a far head", measured locally: the ledger lines are found by their free
   ends beside the stack, and the outer head is on the last line or in the space beyond it by how far its ink runs past that
   line (about half a space against about a whole one); the other heads follow from it. Control first.
+
+## PROBE DF, ROUND 3 (00:19; ROADMAP 2.673): the stack read against its own ledger lines fails its control (88 right notes changed) -- PROBE PAUSED; and THE CARRIED FULL-SIZE LITOLFF TRUTH EVERY PROBE AND LANE HAS SCORED AGAINST SINCE 12-21 IS STALE: Sean's 12-23 and 12-24 corrections are only on the bar-truth branch
+- Same agent, read-only; scripts in the scratch folder `probe-DF/` (`ledg3.py`, `hist3.py`, `hist3e.out`, `apply3e.py`,
+  `apply3e_changes.json`, sheets `sheet_r3_control_changes_*.png`). The measurement was the manager's proposal.
+- THE STALE TRUTH (checked by the manager against the tree): DECISIONS 2026-12-23 "FOUR PLACES WHERE THE PRINT DIFFERS FROM HIS
+  RECORDED BARS" -- Sean: "Oboes bar 32 F bassoon bar 89 C oboe 249 G flute 168 is a box around 2 notes A Nat and Eb" -- and
+  his 12-24 answers (Clarinets bar 18; Bassoon 89 "some kind of C ... it has a tie", 90 "a C with a natural sign") were
+  recorded on branch `claude/bar-truth-2448-e2cf67` (commits 5bc2d3908, 2c44fdf69: full-size `imslp575951` pages 1, 3, 5, 8
+  and pocket `imslp984073` pages 2, 4). `git merge-base --is-ancestor 2c44fdf69 origin/main`: NOT on main. Main holds no
+  full-size Litolff truth at all, and its pocket pages 2 and 4 lack these corrections. The scratch copy every probe and lane
+  has used (`fs2608/truth`, dated 12-21) differs from the branch on full-size pages 1, 3, 5, 8.
+- WHAT THAT CHANGES: Bassoon bars 89 and 90 (upper note C-flat4 / C4, on the first ledger line) are RIGHT in our file and
+  were counted as two losses by Probe DF, by the ledger-line study 2.662 ("truth question") and by lane 2.667 ("leftover:
+  Bassoon bar 89"). The 2.662 "truth questions" on Bassoon 89-90 and Oboe 249 were already answered by Sean two days
+  earlier; the register rows are corrected to ANSWERED. Flute 168, Oboe 249, Oboes 32 and Clarinets 18 are in re-answered
+  bars: every Litolff count taken on those pages since 12-23 (Probe DF, Trace DE, the 2.668 standing count of 528, lanes
+  2.667, 2.670, 2.671, 2.672) carries a few wrong rows. A read-only copy of the branch's truth is at
+  `/private/tmp/claude-501/s/939606582134/scratchpad/truth-branch-1224/data/hand-truth/bars` (git archive, 12-26); the
+  running lanes are told to score against it.
+- PROCESS LESSON: a "truth in doubt" is looked up in DECISIONS and on the bar-truth branch before a crop is cut (rule 6.1);
+  the manager's round-2 note promised Sean a tile for a bar he had answered on 12-23 -- it was not sent. And a carried or
+  copied truth file names its source commit and date, so a stale copy can be seen.
+- ROUND 3'S MEASUREMENT: ledger lines found by their free ends (lane 2.667's `side_kinds` reused), the outer note on the last
+  line or in the space beyond by how far the stack's ink runs past that line. WHY IT FAILS: in chords a ledger line's ends
+  are often hidden under a neighbouring note, an accidental or a slur, so the count is off (right stacks whose outer note
+  lands nowhere near the last line found: Litolff 240, Brahms 33); with the count right, the two heaps overlap on Litolff
+  hollow notes (12 of 42 "space beyond" notes fall inside the "on the line" heap) because a slur or tie joined to the note
+  carries the ink on; the inner-note test does not separate at all. CONTROL: 88 right notes changed (Litolff chord filled
+  18, hollow 16; single filled 19, hollow 10; Brahms chord 20, single 5); 3 wrong "put right", two of them Bassoon 89-90
+  moved to the stale truth's D4, which his answer says is wrong.
+- THREE MEASUREMENTS HAVE NOW FAILED on stacked heads beyond the staff: the chord's ink top and bottom (round 1), each
+  head's white hole (round 2), the ink past the last ledger line (round 3). What all three share: a mark joined to the
+  stack (slur, tie, accidental, neighbouring note) is measured as part of it.
+- PAUSED, not closed (ours): the place loss on chord notes beyond the staff is about 20 on Litolff BEFORE re-scoring and 0
+  on Brahms; it is re-scored against the corrected truth first, and comes back only with a measurement that separates the
+  joined marks -- which is ink claiming (the slur, tie and accidental claim their ink first), not another shape rule.
