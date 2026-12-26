@@ -8310,3 +8310,41 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   Litolff pages). PROCESS LESSON (the manager's): a GATHER reader landed between re-gathers meets twenty-odd pages for the
   first time overnight; and a reader that cannot read one box must file "cannot read", not raise.
 - The Litolff record (`beethoven5-litolff-fullsize-mvt1-whole-20261226-night`) is whole and usable. ROADMAP 2.678 is the fix.
+
+## PROBE DG (14:31, 2026-12-26; ROADMAP 2.677): a sign tied to the wrong note or to none -- the height from the sign's open middle FAILS on Litolff, seating a bar's signs at once changes right answers, the chord layout holds 45 of 45 but reaches 2; what the lost signs share is TWO INKS IN ONE BOX or a filled natural read as another kind
+- An Opus agent, read-only (stopped once by an interrupt and resumed); scripts and sheets in the scratch folder `probe-DG/`
+  (`step0.py`, `classify.py`, `a7.py`, `a6.py`, `a8.py`; `lost_0.png`..`lost_2.png` all 28 lost cases, `right_12.png`,
+  `ctrl_open_disagrees.png`). STAGED. Saved reads `fresh-1225/`, Litolff pp 1, 2, 3, 5, 7, 8, 9 and Brahms pp 1, 4; whether
+  those reads already carry lane 2.653 (landed 12-25) is NOT CHECKED, so every count here may be stale. The manager looked
+  at `lost_0.png` (the groups below are what the tiles show: Oboes 21 a natural against the barline, Clarinet 101 two signs
+  in one tall box, Violin 101 tied to its note and written flat) and confirmed in the tree that lane 2.473 is LANDED ON
+  (2026-12-14, `OMR_SIGN_COLUMN`) -- the 2.666 study and ROADMAP 2.677 said OFF; that was wrong. No number was recounted.
+- CAUSE (the probe's): on the full-size Litolff a sign before a chord stands hard against a second sign, a barline or a
+  slur, and one box covers both inks; kind and height are then read from the lump. Most lost signs reach the RIGHT note and
+  are written as the wrong kind. On signs tied right the box height is good (310 of 367 Litolff, 327 of 337 Brahms).
+  PROCESS LESSON (the probe's): look at the lost tiles before choosing an angle -- "read as another sign" and "tied to the
+  wrong note" are on the print mostly one thing.
+- THE COUNT, both ways (the probe's scorer: his pitch against our file, matched by place and beat; 14 Litolff and 7 Brahms
+  notes set aside where our letter differs). Litolff, right / on another note / seen and left open / none seen / tied here
+  with the wrong kind: single 186 / 0 / 1 / 1 / 1; chord 147 / 3 / 5 / 4 / 10; two players 67 / 0 / 0 / 0 / 0. Brahms: single
+  134 right, 1 wrong kind; chord 209 right, 1 none seen, 1 wrong kind; two players 32, 0. Chords lose 22 of 169 on Litolff
+  against 3 of 189 single notes; Brahms about 1 in 100 either way.
+- THE 28 LOST, by what they share (READ off the tiles by the probe): tied to the right note, wrong kind 9 Litolff (Violin
+  101, 168; Bassoons 49, 52; Oboe 170, 283, 300; Clarinet 221, 283) + 2 Brahms -- mostly naturals with the middle filled in,
+  written flat or sharp; two inks in one box 7 (Oboes 21; Clarinet 101, 155, 296, 302; Bassoon 170, 221); two notes at the
+  sign's height 2 (Clarinet 223, Violin 229); no sign seen 5-6 (Viola 84 shows none on the print: a possible truth slip).
+- A7, THE HEIGHT FROM THE OPEN MIDDLE (ink): Brahms names the tied note on 273 of 285 (abstains 52) against the box's 327 of
+  337; Litolff 257 of 316 (abstains 51) against the box's 310 of 367 -- WORSE THAN THE BOX; the Litolff file is black and
+  white and its openings are pinholes or filled. Net reach about 1. NOT TO BE BUILT.
+- A8, ALL A BAR'S SIGNS SEATED AT ONCE: differs from today on 17 Litolff and 13 Brahms RIGHT notes; names his note on one
+  lost case. DEAD as a replacement.
+- A6, A CHORD'S SIGNS LAID OUT FROM ITS NOTES (ink edges): before a chord a third to a fifth apart the sign nearer the
+  notes is the upper note's and the one pushed left (about 1.2 spaces) the lower note's -- Litolff 13 of 13, Brahms 32 of
+  32 (sixths 6 of 8; octaves share a column). The predicted places hold sign ink on all 7 lost two-sign chords. Dry run:
+  reads 2 (Bassoon 170, 221, and only if a box swallowed by its neighbour is let back out), changes 0 of 45, invents 0. A
+  feed for 2.473's column step inside the owner decision, not a lane. `docs/page-facts.md` has no fact on this layout.
+- NEXT (the probe's, ours agreed): how often the one-ink merge swallows a second real sign standing at the predicted
+  place, both ways; and the filled natural written as a flat against 2.599's filled-natural rule on the 9 tiles. First of
+  all: the 28 checked against last night's Litolff file, gathered after 2.653.
+- NOT VERIFIED: page images are a binarised cache (one grey clip checked); the kinds on the tiles are the probe's reading;
+  A6's gain was not run; clefs not checked separately; Novello not looked at.
