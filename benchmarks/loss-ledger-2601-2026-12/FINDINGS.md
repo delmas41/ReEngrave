@@ -7094,3 +7094,53 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   after stopping its job. PROCESS LESSON: a landing's proof read goes ahead of lane reads, and a lane that stops its own job
   checks the NAME of the lock it removes (now in the lane rules; a third slot was added the same evening).
 - Rules C and H stay OFF; rule B (round 2) goes in on landing run 9 with the test fix 2.668.
+
+## PROBE DB: THE OTHER STAVES AT THE SAME BAR AS A WITNESS FOR AN ACCIDENTAL (ROADMAP 2.669, 19:48): safe only with a guard for chromatic bars; reads 38 of 61 on Litolff and 2 of 5 on Brahms, changes no right note
+- CAUSE (the probe's): every sign is decided by its own staff's reader, one staff at a time; nothing in STAGED looks down the
+  column of staves. On 31 of the 61 lost Litolff notes the reader filed his sign as a candidate, wrote the note blue and picked
+  the other spelling; on the other 30 the note was written plain with no sign seen (the sign boxed and then refused, or its
+  height never read) -- while another instrument at that bar shows the sign, read plain. PROCESS LESSON: the 2.666 study counted
+  witnesses from his truth, so a blue partner counted; counted from our written file a witness must be plain and carry its own
+  sign, and the reach is smaller. And a control is run where it can fail: the probe's first guard counted the target's own
+  reading and silenced every plain note; it was caught only by looking at one bar by hand.
+- All counts are the probe's scratch scripts on the fresh reads (scratch `probe-DB/`), our written file against his truth; the
+  Litolff truth is carried. The manager read `rec_out.txt` (the recommended rule's lines agree with the report) and re-ran
+  nothing. No crop was looked at.
+- THE SITUATION: a note on his letter and octave whose sign is unsure or lost while another staff at the bar sounds the same
+  note name with a sign read plain. A = the note is blue with its own sign candidates. B = no sign seen (the 12-15 case).
+  Right / lost: A Litolff 64 / 31, Brahms 47 / 5; B Litolff 2,770 / 30, Brahms 696 / 0.
+- A CHROMATIC BAR, a musician's words: across all its staves in sounding pitch one note name is heard both altered and not.
+  Litolff 5 of 219 bar-columns; Brahms 17 of 35 (bars 8-17 and 61-76) -- Brahms is a real chromatic test. Nothing bitonal and
+  no late-Romantic chromaticism on our pages.
+- HIS WORRY IS RIGHT: B at the SAME BAR turns 63 right plain Brahms notes blue and wrong, every one in a chromatic bar, and 4
+  on Litolff (bar 152: the bassoon repeats C natural while both violins move C to C-sharp). At the same MOMENT: Brahms 0,
+  Litolff 1. With the guard (silent in a bar where our own plain notes hear that note name both altered and not): 0.
+- THE VARIANTS (Litolff; reads of lost / right changed): A same bar 19 of 31 / 0 of 64; A same moment 14 / 0; A same bar, two
+  or more witness staves 15 / 0; B same bar 15 of 30 / 4; B same moment 15 / 1; B same moment, two staves 5 / 0; B same moment,
+  key-only witnesses allowed, with the guard 23 / 0.
+- THE RULE, a musician's words: before a note is left with an unsure sign, look at the other instruments in that bar; if
+  another staff sounds the same note name, in sounding pitch, with its own sign read plain, write this note with that sign in
+  BLUE and keep its candidates. NEVER plain; NEVER a sign where no other staff shows one; NEVER from a blue witness; silent when
+  two witnesses disagree; silent in a bar where our own plain notes hear that note name both altered and not; for a note
+  written plain with no sign seen, only at the same beat; on a horn or trumpet only where the crook is read from the page.
+- DRY RUN, every lost and every right note: the recommended rule (A at the bar + B at the moment, both with the guard) reads
+  38 of 61 on Litolff (21 of 35 first losses), changes 0 of 2,834 right, invents 0; Brahms reads 2 of 5, changes 0 of 743
+  right (335 in chromatic bars), invents 0. A ALONE (B left plain, as he ruled 12-15): 15 Litolff + 2 Brahms, 0 changed.
+  In chromatic bars the rule is safe by staying silent; its reads are almost all in diatonic bars (1 of 38 chromatic).
+  Transposing staves bring 13 of the Litolff reads and change nothing. Against 2.486's 12-15 figure (16 caught for 1 right
+  turned blue): B at the moment without the guard is 15 for 1; the guard makes it 0.
+- THE STUDY'S COUNTS: "26 of 36" roughly reproduces from his truth (27 of 36); from our file the best safe rule reaches 21 of
+  35. "3 in 1,412" reproduces as 3 in 2,280; Brahms 0 in 969.
+- TRANSPOSITION: taken from the staff names on the page (Clarinetti in B, Corni in Es, Trombe in C; Brahms Klarinetten in B,
+  horns in C; horns 3-4 in E-flat from the dossier, not the page). The dossiers' `transposition_semitones` is NOT to be
+  trusted (every clarinet -2, every horn -7). Sounding pitch per note is known NOWHERE in the pipeline today; transposition
+  exists only as a key-signature offset from the margin name (`key_consensus.resolve_label`), horns and trumpets get none.
+  The rule's fact lives at INFER (`inferences.py`); the candidates are filed at ADJUDICATE.
+- NOT COVERED BY HIS WORD, counts only: TIES -- across a Litolff barline where we wrote no tie, a tie on another staff at that
+  moment goes with his tie 61 times and not 56 (no witness: 7 and 278), a coin toss; but where we wrote a seen or blue curve
+  and a witness ties, 5 his ties and 0 not (Brahms 3 and 0). SLURS -- a twin on another staff: Litolff 11 of 46 lost and 45 of
+  75 right have one, Brahms 14 of 28 and 80 of 88; a twin is evidence only on a curve already seen.
+- THE QUESTION PUT BACK TO SEAN: does "a blue note" also cover a note our file wrote plain with no sign seen (23 of the 38
+  reads), at the same beat, with the guard?
+- NOT VERIFIED (the probe's): no page looked at; whether per-note onsets are available at INFER; Brahms horns 3-4 crook;
+  Novello only by the agent's look (7 of 20 bar-columns chromatic; the rule would fire about 3 times, the guard silences 3).
