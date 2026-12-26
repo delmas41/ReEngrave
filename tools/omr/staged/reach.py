@@ -524,6 +524,9 @@ NOT_A_STAGE = frozenset({
     "not_dropped.py",
     # ROADMAP 2.458: pure helpers for `adjudicators/tremolo_binding.adjudicate_tremolo_binding` and the exporter's slash tremolos (the flag, the binder, the plan); files no row.
     "tremolo_note.py",
+    # ROADMAP 2.672: pure helpers and the switch (`OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, built OFF) for `adjudicators/held_chord_ties.adjudicate_held_chord_tie`
+    # and the exporter's `_held_chord_tie_pairs`; files no row of its own.
+    "held_chord_ties.py",
     # ROADMAP 2.254. The OMR_HAIRPIN_REACH flag (read by `gather.gather_wedge_boxes` and `ownership._wedge_page_binding`): files no row.
     "hairpin_reach.py",
     # ROADMAP 2.188. The shared lane report: replays a saved record OFF vs ON and counts the exported file; runs no stage of

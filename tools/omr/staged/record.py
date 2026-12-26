@@ -1081,6 +1081,15 @@ class Q(_Vocab):
     #: `heads_refused`), `slashes` (claim row ids), `strokes` (how many slashes), `heads` (every usable glyph key on the stem), `head` (the one key the tremolo
     #: is written on), `stem` (the stem's page stroke ordinals). EXPORT writes `<tremolo type="single">strokes</tremolo>` on `head`. Decides no note, value or pitch.
     TREMOLO_BINDING = "tremolo_binding"
+    #: ROADMAP 2.672 (switch `OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, built OFF; nothing filed unset; `adjudicators/held_chord_ties.
+    #: adjudicate_held_chord_tie`, the rule in `held_chord_ties`): ONE VERDICT PER PAGE that holds a `Q.PAGE_ARC_BINDING` verdict, AFTER the arc
+    #: binding and `Q.HEAD_STEM`: Sean's 2026-12-25 held-chord tie (two notes on one stem, held into the next chord on the same two lines or
+    #: spaces, one of them read plainly tied across: the other is tied too, GUESSED). `value` = `{"chords": n, "guessed": n}`; `detail["ties"]`
+    #: one entry per written plain tie on a held two-note chord: `status` (`guessed` | the refusal word), `witness` (the plain tie: `run`,
+    #: `start`, `stop`), `start` / `stop` (the guessed tie's two notes), `stem` (each chord's stem join: `how` ink | box, the stroke ordinals or
+    #: stem rows, the box verdicts beside), `places` (the four heads' lines or spaces and how each was read). Never rewrites the binding's verdict;
+    #: EXPORT writes each `guessed` entry as a blue tie (`export._held_chord_tie_pairs`).
+    HELD_CHORD_TIE = "held_chord_tie"
     #: ROADMAP 2.638 (flag `OMR_SIGN_READ_BY_ITS_INK_GOES_WITH_ITS_NOTE`, LANDED ON 2026-12-24): a sign seen and not tied to a note, whose own ink reads a
     #: sharp, flat or natural, goes with the note of its bar level with it, just after it -- NARROWED (the note with the sign, the note without):
     #: never DECIDED, so EVALUATE carries nothing from it and EXPORT writes that note GUESSED (blue) where the sign's kind differs from the written
@@ -2547,6 +2556,8 @@ CLAIMS: "dict[str, str]" = {
     "PAGE_ARC_BINDING": CLAIM.INTERPRETATION,
     #: ROADMAP 2.458: which note a tremolo slash belongs to -- a reading of meaning (the stem it crosses, the head that stem touches).
     "TREMOLO_BINDING": CLAIM.INTERPRETATION,
+    #: ROADMAP 2.672: the second tie of a held chord on one stem -- a reading of meaning (Sean's convention on a plain tie and a stem join).
+    "HELD_CHORD_TIE": CLAIM.INTERPRETATION,
     "SIGN_BY_ITS_INK": CLAIM.INTERPRETATION,
     "SIGN_BEFORE_NOTE": CLAIM.INTERPRETATION,
     #: ROADMAP 2.306: which page stroke a head's stem is (engraving side) -- a reading of geometry; the value is decided later.

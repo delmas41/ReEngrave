@@ -1139,6 +1139,10 @@ ORDER: Tuple[str, ...] = (
     # already decided rather than having to move it.
     Q.HEAD_STEM,
     Q.STEM_VALUE,
+    # ROADMAP 2.672 (switch OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH, built OFF): the other note of a held chord on one stem is tied too. AFTER the
+    # arc binding (`Q.PAGE_ARC_BINDING`, its plain ties) and the head-stem join (`Q.HEAD_STEM`, the box verdict it reports beside its ink join);
+    # nothing in ADJUDICATE reads it (EXPORT does). Files nothing unset.
+    Q.HELD_CHORD_TIE,
     # ⚠️ ROADMAP 2.175 (flag `OMR_UNISON_TWO_NOTES`, default ON), AFTER `Q.HEAD_STEM` (it reads the `unison_two_voices`
     # ruling) AND `Q.DURATION` (it reads the per-voice beam counts), BEFORE `Q.EVENT` (which makes one event per voice).
     Q.UNISON_VOICES,
@@ -1406,6 +1410,11 @@ def run(log: Log, *, order: Sequence[str] = ORDER,
             # ROADMAP 2.671: OFF files nothing at all, so the record is what it was
             from . import part_transposition as _pt
             if not _pt.enabled():
+                continue
+        if quantity == Q.HELD_CHORD_TIE:
+            # ROADMAP 2.672: OFF files nothing at all, so the record is what it was
+            from . import held_chord_ties as _hct
+            if not _hct.enabled():
                 continue
         if quantity == Q.SIGN_BEFORE_NOTE:
             # ROADMAP 2.653: OFF files nothing at all, so the record is what it was
