@@ -88,6 +88,17 @@ def test_the_rule_reads_the_read_not_a_list():
     assert [t["sub"] for t in r["other_end_not_loaded"]["ties"] if t["where"] == "Violin bar 157"] == ["beat 0 D5", "beat 0 D6", "beat 1 D5"]
 
 
+def test_a_truth_cut_short_inside_a_system_does_not_make_its_last_answered_bar_the_systems_last():
+    """His bars of p1 Flutes stop at bar 46 while the file holds bars 47 and 48 of that system: the ties of bar 46 go into bar 47, which is in the
+    read, so they stay counted (before the file's own last bar was weighed, they were set aside)."""
+    truth = BT.load_truth(LIT, D / "truth")
+    cut = {k: [b for b in v if not (b["place"]["system"] == 1 and b["place"]["cell"] > 12)] for k, v in truth.items()}
+    r = BT.score_file((D / "litolff-p1-flutes.musicxml").read_text(), LIT, [1], cut)
+    assert max(b["place"]["bar"] for b in cut[(LIT, 1)] if b["place"]["system"] == 1) == "46"
+    assert ties(r, "Flutes bar 46") == [("beat 0 C6", "unread"), ("beat 0 Eb6", "seen")]
+    assert r["other_end_not_loaded"]["ties"] == []
+
+
 def test_a_tie_that_stays_inside_the_bar_is_not_an_arc_leaving_it():
     """`_leaving_ties`: a tied note with a later note of its pitch in the same bar ties to that note, not out of the bar."""
     bar = dict(events="A4/2~ A4/2~", marks="")

@@ -1585,7 +1585,10 @@ def arc_edge(w: "Written", page: int, system: int, cell: int, last_cells: Dict[T
 
     after = (page, system + 1) if system < last_system(page) else (page + 1, 0)
     before = (page, system - 1) if system > 0 else (page - 1, last_system(page - 1))
-    return cell >= last_cells.get((page, system), cell) and after not in held, cell == 0 and before not in held
+    # the system's last bar is the further of his last answered cell and the file's own last bar there: a truth cut short inside a system, while the
+    # file holds the next bar of it, leaves nothing (that bar is in the read). The first bar is cell 0 in both, so `enters` has no such weakness.
+    last = max(last_cells.get((page, system), cell), held.get((page, system), 0) - 1)
+    return cell >= last and after not in held, cell == 0 and before not in held
 
 
 def _leaving_ties(truth_bar: dict) -> set:
