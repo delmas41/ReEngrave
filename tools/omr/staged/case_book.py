@@ -275,7 +275,19 @@ def decide(rec: dict) -> Tuple[dict, str, dict]:
     del log
     with L.traced_export():
         xml, report = E.to_musicxml({"record": j, "summary": summ})
+    release_spelled()
     return j, xml, report
+
+
+def release_spelled() -> None:
+    """Let go of every finished Log. `record._SPELLED` (ROADMAP 2.249, speed only) keeps recently spelled bases up to 20M ids,
+    each entry holding its `LazyBasis` and through it the WHOLE `Log` it came from: one page-sized decide leaves its Log alive
+    (about 220 MB on a Litolff book slice), and a child deciding many cases grows by that per case until the 20M budget. Found
+    2026-12-26 by walking the referrers of a dead case's Log. Emptying the cache between decides changes no output (it is
+    re-spelled on the next read)."""
+    from . import record as R
+    R._SPELLED.clear()
+    R._SPELLED_IDS[0] = 0
 
 
 def written(xml: str, observations: Sequence[dict]) -> Dict[str, list]:
@@ -543,9 +555,10 @@ def run_child(job: dict, env: Optional[Dict[str, str]] = None, log=print) -> dic
         return res
 
 
-#: Cases per child process. Each re-decide leaves its whole `Log` alive in the child (about 220 MB a case on Litolff, measured 2026-12-26:
-#: one more `Log` alive after every case, gc cannot free it), so a child takes a batch and exits, giving the memory back.
-BATCH = 10
+#: Cases per child process. Before `release_spelled` each re-decide left its whole `Log` alive (about 220 MB a case on Litolff, the
+#: holder `record._SPELLED`); with it one Log stays alive and the child still grows about 50 MB a case (the allocator keeping freed
+#: pages, measured 2026-12-26 over 5 cases: 876 -> 1192 MB), so a child still takes a batch and exits, giving the memory back.
+BATCH = 30
 
 
 def run_batched(job: dict, env: Optional[Dict[str, str]] = None, log=print, batch: int = BATCH) -> dict:
