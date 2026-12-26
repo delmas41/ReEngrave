@@ -7966,3 +7966,39 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - VERDICT (ours): rule A meets the general criteria and joins the shared landing; ONLY
   `OMR_LEDGER_LINE_TAKEN_ONLY_WHEN_NEITHER_SIDE_SHOWS_IT` goes ON. `OMR_HOLLOW_HEAD_STREAK_STANDS_ON_A_LINE` (reaches 0)
   and `OMR_FAR_UNREAD_GUESS_AT_ITS_INK` (once wrong by his bars) stay OFF.
+
+## LANE 2.665, THE FIVE-PAGE GATHER PROOF OF THE FINAL CODE (02:55): the Bassoon bar the claim broke is right again; his tiles and bars right -> wrong 0; eleven dynamics of his put right on five pages; ONE printed natural lost to a pp's claim box; READY TO LAND with that loss named
+- Same branch `lane-2.665` at 2b4ace79d, no code change. STAGED, all five stages to the written file. Whole fast tier NOT
+  run. Gathered afresh on that tree, switch ON and switch unset (like with like): pocket Litolff pp 2, 8, 10; full-size
+  Litolff p7; Brahms p4. Files in `l2665/proof/`.
+- CAUSE (round 2, restated): the ff's claim box reached a beam piece and GATHER claimed it, so six beamed eighths in pocket
+  p8 Bassoon bar 240 lost their beam; the fix makes the claim stop at the last read letter. PROCESS LESSON (the lane's): a
+  GATHER claim is proved on a gather made by the final code, never on a re-read of a gather that predates the fix.
+- CHECKED BY THE MANAGER: (1) the lane's replay file `proof/lane_report.log`, both lines read -- "Sean's judged answers
+  (228 tiles on these pages): right->wrong 0 | right->narrowed/abstained/gone 0", "LANDING CHECK: judged right->wrong 0,
+  unwritten->wrong 0", "BAR TRUTH CHECK: right->wrong 0, unwritten->wrong 0". (2) his answered bars re-scored by the manager
+  on the corrected 12-24 truth copy (outputs `mgr-check/2665.*.bt.txt`): pocket pp 2, 8, 10 -- every kind right -> wrong 0,
+  unwritten -> wrong 0, right -> gone 0; dynamics wrong -> right 5 (p10 Flute 288 ff -> f; p10 Viola 290 a false sf gone; p8
+  Oboe 217 a false p gone; p8 Violin 222 fp -> pp; p8 Cello 210 an unnamed dynamic gone), unwritten -> right 2 (p2 Violin II
+  26 p; p2 Viola 39 sf; both blue), staccato wrong -> right 1 (p2 Viola 41, a false dot in the sf's ink). Full-size p7 --
+  nothing right moves; dynamics 40 -> 41 (Violin 228 fz -> ff). Brahms p4 -- nothing right moves; dynamics wrong -> right 2
+  (Trumpet 69 f -> fz; Contrabass 72 a false p gone), unwritten -> right 1 (Violin 78 f, blue). (3) counted in the written
+  files, switch unset -> ON: notes 2,331 = 2,331, 671 = 671, 1,077 = 1,077; beams 714 = 714, 185 = 185, 112 = 112;
+  accidentals 178 -> 177 on the pocket pages, unchanged on the other two. No row of p8 Bassoon bar 240 moves.
+- THE ONE LOSS THE SWITCH CAUSES: pocket p8, the natural before the half note D4 at bar 222 (cell 8/0/5/16). The pp's claim
+  box (1986..2045 x 1277..1312) overlaps the natural's box (1979..1992 x 1222..1285) by a few pixels at the sign's tail;
+  with the switch ON the accidental reader refuses both boxes there as "accidental_is_not_an_accidental:
+  claimed_by:page_claim" and the sign is not written. The written pitch is D4 in both arms and no row of his bars moves;
+  the printed sign is gone and nothing marks the spot. BOX, not ink: the refusal is by overlap with a claim's BOX where the
+  claim's own ink does not touch the natural.
+- THE MANAGER'S RULING (ours): it lands. The general criteria are met (his tiles and bars right -> wrong 0), eleven of his
+  dynamics and one staccato come right on five pages against one printed sign, and Sean's 12-01 rule is that a small loss
+  does not block a lane with gains. The natural is NAMED to him and goes on the loss ledger by its cause: "a page claim's
+  box, not its ink, refuses a neighbouring sign" -- the same cause must be looked for wherever a page-wide claim sits
+  beside an accidental (the re-gather that follows will count it on two whole movements).
+- NOT SEEN WITH THE FINAL GATHER CODE SWITCHED ON: pocket pp 1, 4, 6, 9, 11, 16; full-size pp 0, 1, 2, 3, 5, 8, 9; Brahms pp
+  0, 1; Novello. The fix can only make a claim's box smaller (the lane's reading of the code); fewer claimed pixels is
+  measured on p8 (92,435 -> 85,726), not proven. The full re-gather that follows the landing is the first whole-movement
+  read of it. Judged Brahms sample answers not replayed (Sean 12-25: "Stop it").
+- STILL OPEN from round 2: a false head on the "e" of "sempre" (head + dynamic ink 162 -> 360 px, no written note
+  changes); "sempre piu p" / "p cresc." / "piu f" held in code, questions owed to him.
