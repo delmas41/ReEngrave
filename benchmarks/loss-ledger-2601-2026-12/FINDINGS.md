@@ -7592,3 +7592,32 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   heads read above written C6 on Brahms.
 - FOR 2.669 (the other-staves accidental lane, which waited on this): `part_transposition.sounding_pitch(written, value)`
   on the staff's `Q.PART_TRANSPOSITION`; None where the transposition is unknown.
+
+## TRACE DE, ROUND 3 (ROADMAP 2.670, 22:06): "both notes of a held chord on ONE STEM are tied" -- no exception in 416 of his chords; the dry rule gives 11 lost ties, changes 0, invents 0; and his 12-14 wind ruling and his 12-25 tie ruling meet at "one voice"
+- The same Opus agent, read-only, 6 minutes; STAGED; the four fresh-1225 reads; Litolff truth CARRIED; stems from the
+  record's `Q.HEAD_STEM` verdicts in the full saved results; scripts and contact sheets in `trace-DE3/` in the scratch
+  folder. Counts not re-run by the manager.
+- CAUSE (the trace's): with "one voice" taken as one stem on the page the rule reaches 11 of his lost chord ties (Litolff
+  10: Flute 94, Horn 102, Flute 296, Oboe 294, Horns 53, 54, Horn 293, Flute 244, Bassoon 251, Viola 231; Brahms 1: Bassoon
+  71), changes no right tie, writes none he does not have; 3 more are reached and stay lost for a note at another pitch.
+  It reaches no more because what it leans on is wrong where the ties were lost: of the 54 Litolff chord ties it does not
+  reach, 30 have a head written at another line or space, 9 have the tie already written and are lost for the note's sign,
+  4 lack a stem verdict, 4 lack the plain tie to copy, 3 fire on a wrong pitch, 4 other.
+- PROCESS LESSON (the trace's): "one voice" cannot be taken from the voice our file writes -- the file writes nearly every
+  wind dyad as two voices (108 of 135 Litolff, 16 of 17 Brahms; strings 0 of 9) because of his 12-14 wind ruling (2.519,
+  `_voice_split`, `_wind_column_streams`, ON by default).
+- HIS TRUTH BOTH WAYS, held two-note chords tied on both / on one only / on neither: ONE STEM -- Litolff 126 / 0 / 210,
+  Brahms 19 / 0 / 61; TWO STEMS -- Litolff 0 / 0 / 6, Brahms 10 / 0 / 0; stem not known -- Litolff 39 / 0 / 44, Brahms
+  4 / 0 / 0. No chord anywhere is tied on one note only. No whole-note held chord on these reads.
+- A LOOK (contact sheets, the trace's): in all 60 lost Litolff held ties it could crop, the two heads of the first chord
+  stand on one stem -- including every case where the record says "two_stems" or abstains.
+- WHERE THE STEM IS READ: `adjudicate_head_stem` (`stem_value.py`) is mostly a stem BOX touching a head BOX; stem ink only
+  as a fallback (2.375). It runs at ORDER position 52, AFTER the arc binding (37); it reads only GATHER rows and could move.
+- THE THREE PROOF-OF-REACH LINES: (1) the situation both ways, above; (2) "two notes on one stem, held into the next chord
+  on the same two lines or spaces: if we read one of them plainly tied across, the other is tied too, written blue -- never
+  on two stems, never where the two chords are not the same two lines or spaces, never from a tie we only guessed, never on
+  a stemless chord"; (3) the dry run: reads 11, changes 0 right, invents 0.
+- TWO OF HIS RULINGS MEET HERE, and no winner is picked (rule 5.1): 12-14, "Woodwinds and brass can only play one note at a
+  time. So whenever there are multiple notes, it has to be a different voice."; 12-25, "it is one voice, then yes. But it
+  may be 2 voices - in which case they can do different things." Ten of the eleven ties are on wind and brass staves. Put
+  to him 12-25 night: for the tie rule, do two notes sharing one stem count as one voice on a wind staff too.
