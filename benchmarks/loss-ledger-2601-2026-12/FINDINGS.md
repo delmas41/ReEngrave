@@ -7505,3 +7505,47 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - ROUND 2 (asked, read-only, the same agent): where the wrong pitch under those 14 ties first appears, counted both ways on
   every tied pair; what became of the OTHER tie of each of the 68 chords and a dry count of "a held two-note chord is tied
   on both notes or on neither" (the study's count: 0 exceptions in 464); the word-at-the-spot count.
+
+## TRACE DE, ROUND 2 (ROADMAP 2.670, 21:31): the ties written over a wrong note are killed by the NOTE's sign or place, not by the end of the pipeline; the tie-carry in EXPORT mends 93 notes and breaks 1; "both notes of a held chord are tied" reaches 13 lost ties, changes 0, invents 0
+- The same Opus agent, read-only, 32 minutes; STAGED; the four fresh-1225 reads; Litolff truth CARRIED (not approved by
+  Sean); scripts, tables and crops in `trace-DE2/` in the scratch folder. The manager looked at one crop (`bsn52_sign.png`):
+  the sign stands against the barline and the look could NOT confirm natural or sharp; the counts were not re-run.
+- CAUSE (the trace's): in all 14 curves written over a wrong note the curve reaches the file; the note under it is wrong.
+  SIX by a wrong sign: Bassoons bars 49-54 (5 ties) -- a printed natural read from its own strokes as a sharp in GATHER
+  (`accidental_family.family_row`, `read_type`), passed on by `adjudicate_accidental_owner`, applied in EVALUATE
+  (`apply_printed_accidental`), written blue, then carried along the ties by EXPORT; Bassoon 84 -- a printed flat read as a
+  natural, written PLAIN. THREE by a sign given to no note: Clarinet 296-297 (the sharp's height measured three places off
+  its note: `no_candidate`), Oboe 231 (the second natural got no position row in GATHER). FIVE by a note a line or space off
+  (Flutes 49, 50 far head, ledger lines unread; Flute 288; Flute 168; Viola 65 slur). No scorer spelling case; INFER changed
+  none.
+- PROCESS LESSON (the trace's): round 1's "no run of its own" was a product of its matching script. Against the record 11
+  of the 17 chord cases HAVE their own traced run on his staff (7 with an end refused, 3 bound to the other chord member or a
+  misplaced head, 1 whose lower note is not in the file); 2 seem filed to the staff below (a look), 3 print only ONE curve
+  over the two notes (a look: Flute 94, Flute 251, Bassoon 251), 1 untold. A category a script makes must be checked against
+  the record's own rows before it is reported as a cause.
+- THE TIE-CARRY IN EXPORT, BOTH WAYS (`_record_tie_spans`, export.py about 5660-5690; 2.252 r4, 2.611): Litolff 49 wrong
+  notes made right, 1 right made wrong (Bassoon 85), 5 wrong before and after (Bassoons 50-55), 10 not on his answered
+  notes; Brahms 44 made right, 0 made wrong, 6 not on his notes. It does NOT ask which end is sure: in Bassoon 84-85 it
+  copied a contested sign over the key's decided flat. No code for Sean's 12-25 ruling ("a sure note sets the unsure note
+  it is tied to") is in the tree -- only the DECISIONS commit.
+- THE LITOLFF TIED CHORD: of the 68 lost chord ties the OTHER tie of the same chord is right in the file for 40 and also
+  lost for 28 (Brahms 3 and 2). DRY RULE on the written file -- "a two-note chord followed on the same staff by the same two
+  lines or spaces, one note tied across by a plain tie, the other not: tie the other": within one voice it gives 2; across
+  the voices of one staff at one moment it gives 11 Litolff + 2 Brahms of his lost ties, changes 0 right ties, writes 0 he
+  does not have; 3 more are reached where a note under the tie is at another pitch (Oboe 296, Clarinet 298, Bassoon 168).
+  21 of the 38 reachable chords have their two notes written in two voices. It reads the file's decided places, not ink, and
+  is mostly blocked by the same misplaced heads: of the 23 chord ties that died at tie-or-slur it reaches 4.
+- WHAT IS LEFT OF THE 46 UNMARKED: 5 carry a word about the curve, 4 a note about a carried sign, 21 other words not about
+  the curve, 16 nothing. Of those 16: 2 have the curve on a wrong note, 2 are slurs written plain onto another note (rule
+  4.1), and TWELVE are true rule-4.2 cases -- a lost curve with nothing in its bar (Litolff Viola 108, Bassoon 90, Violin
+  101, Cello 90, Flute 94, Cello 94, Violin 231, Flute 251; Brahms Bassoon 14, Oboe 73, Bassoon 18, Violin 12).
+- CAUSES FOR THE LOSS LEDGER (2.601), each by first cause: a natural read from its strokes as a sharp where the box holds
+  only part of the sign (Bassoons 49, 52 and the five tied notes that hang on them); a flat read as a natural and written
+  plain (Bassoon 84) with the tie-carry then breaking the next note (85); a sign measured three places off its note
+  (Clarinet 296-297); a sign box with no position row (Oboe 231); the tie-carry copying from the unsure end; twelve lost
+  curves with nothing at their place.
+- NOT DETERMINED: the stroke measurements behind the two sign readings (dropped from the saved small record); who claims the
+  second curve's ink (`claim_readout ink` not run); Horn 293; whether Horn 101-102's lower curves are filed to the staff
+  below.
+- PUT TO SEAN (12-25 night): on his plates, when a two-note chord is held and one of its notes is tied across, is the other
+  always tied too -- and may we write that second tie in blue.
