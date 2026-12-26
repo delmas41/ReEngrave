@@ -6,11 +6,11 @@
 
 ## Summary
 
-1. **700 rule exits** are sorted (696 declared reasons on 69 decisions, less 70 positive exits and 69 stubs, plus 30 EVALUATE/INFER/post-pass rules and 113 guard modules): **199 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **183 OTHER** (D), **196 UNSURE** (U).
+1. **698 rule exits** are sorted (693 declared reasons on 68 decisions, less 70 positive exits and 68 stubs, plus 30 EVALUATE/INFER/post-pass rules and 113 guard modules): **197 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **181 OTHER** (D), **198 UNSURE** (U).
 2. **Fires** (Litolff / Brahms verdicts, all stages): CONVENTION 48,267 / 110,992; ERASURE 695 / 3,759; DOUBLE-COUNT 7,464 / 24,156; OTHER 51,123 / 127,450; UNSURE 5,275 / 20,547. A fire is a verdict, not a note lost: most OTHER fires are bookkeeping ("nothing to decide here").
 3. **The conventions the new path must carry** are the A rows below. The ones that fire most: an arc belongs to the staff whose heads it hugs (17,458), a chord is one onset (11,753), the ledger lines name the owner (11,452), voices follow the bar (11,023), augmentation right of the head, staccato above or below (10,012), a ledger line stands outside the staff (7,391), ledgers not read: abstain and count (6,924).
 4. **The workarounds that fire most** (B, C): the neighbour staff's padded crop boxed this note [C] (5,019), no ink left under a narrow box [B] (2,830), accidental box absorbed into its stronger twin [C] (1,404), same head boxed twice [C] (1,002), same rest boxed twice [C] (888), stem's beam level not read [B] (887).
-5. **196 rules are UNSURE** (section at the end): I would not guess a kind for them. Not enumerated one by one: the GATHER ink readers in `gather.py` (15k lines; the ~22 that read the erased raster are listed in 2.206 FINDINGS s2, the ~500 that re-measure ink in the 2.194 plan), the detector, and EXPORT.
+5. **198 rules are UNSURE** (section at the end): I would not guess a kind for them. Not enumerated one by one: the GATHER ink readers in `gather.py` (15k lines; the ~22 that read the erased raster are listed in 2.206 FINDINGS s2, the ~500 that re-measure ink in the 2.194 plan), the detector, and EXPORT.
 
 **How to read a row.** *kind*: A convention (keep) / B erasure workaround (retires with 2.206, the staff-eraser fix) / C double-count workaround (retires with 2.205 stroke ownership, or landed with 2.186 one-ink-one-mark / 2.201 accidental family) / D other (the sub-kind says what: honesty = a rule-8 "cannot tell" exit; bookkeeping = nothing to decide here; passthrough = an earlier refusal handed on; cutoff = a number measured on our two plates, which may only NARROW; lookup = catalog/roster/lexicon; infer = INFER, always blue) / U unsure. *code* is `decision function`: `reason, reason` (the module is in the heading). *fires* is Litolff / Brahms. *fate*: kept / retires with 2.206 / retires with 2.205 / landed (2.186-2.201) / open. A fate that says "measure after the fix" is a prediction from the cause, not a measurement: the rule is retired only when the three measures say so.
 
@@ -207,8 +207,6 @@ Positive exits (the rule answered; not counted as rules): `adjudicate_clef`: `sc
 | - | D:honesty | - | `adjudicate_arc_owner` (ownership): `no_page_frame`, `no_evidence` | 0 / 0 | 0 / 0 | CLAUDE rule 8 | kept |
 | a tie joins adjacent same-pitch heads | A | nothing between the heads in time, same staff position | `adjudicate_tie_pair` (ownership): `more_than_one_pair`, `no_start_head`, `no_stop_head`, `no_head_near_the_arc`, `spans_a_whole_bar`, `no_pair_at_one_position`, `not_adjacent` | 528 / 1,973 | 275 / 605 | Sean 2026-10-01 (page-facts s1) | kept |
 | no run a detector box agrees with | D:honesty | a run with no witnessing box is not written in step 2 | `adjudicate_page_arc_binding` (ownership): `no_witnessed_run` | 0 / 0 | 0 / 0 | CLAUDE rule 8 | kept |
-| the other note of a held chord on one stem is tied too | A | two notes on one stem, held into the next chord on the same two lines or spaces: if one is read plainly tied across, the other is tied too, written blue; never on two stems, never from a guessed tie, never across a rest or note between, never onto a tied or signed note, never a pitch changed (OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH, built OFF; ROADMAP 2.672) | `adjudicate_held_chord_tie` (held_chord_ties): `held_chord_ties_guessed` | 0 / 0 | 0 / 0 | Sean 2026-12-25 (DECISIONS 21:59, 22:10; page-facts s1) | built OFF |
-| no held chord on one stem with one tie read | D:honesty | - | `adjudicate_held_chord_tie` (held_chord_ties): `no_held_chord_tie_to_add`, `no_plain_tie` | 0 / 0 | 0 / 0 | - | kept |
 | a tie may cross a system break | A | the other end is on the next / previous system | `adjudicate_tie_pair` (ownership): `enters_from_previous_system`, `runs_off_the_system` | 104 / 378 | 48 / 102 | page-facts s1 | kept |
 | arc is a slur or not an arc | D:bookkeeping | the domain is every arc (`not_an_arc` includes staff-line boxes) | `adjudicate_tie_pair` (ownership): `not_a_tie`, `not_an_arc` | 1,529 / 10,477 | 742 / 3,386 | - | kept |
 | - | D:honesty | - | `adjudicate_tie_pair` (ownership): `no_page_frame`, `no_evidence` | 0 / 0 | 0 / 0 | CLAUDE rule 8 | kept |
@@ -307,6 +305,7 @@ Positive exits (the rule answered; not counted as rules): `adjudicate_staff_ordi
 | NOT YET CLASSIFIED | U | the code declares this exit and rule_kinds.py does not name it | `adjudicate_stem_value` (stem_value): `string_stop_own_value` | 0 / 0 | 0 / 0 | - | open |
 | NOT YET CLASSIFIED | U | the code declares this exit and rule_kinds.py does not name it | `adjudicate_stroke_owner` (stroke_owner): `strokes_owned`, `some_strokes_contested`, `no_claimant`, `no_strokes` | 0 / 0 | 2,684 / 2,034 | - | open |
 | NOT YET CLASSIFIED | U | the code declares this exit and rule_kinds.py does not name it | `adjudicate_group_symbol` (structure): `bracket_by_part`, `part_not_a_kind_we_give` | 0 / 0 | 0 / 0 | - | open |
+| NOT YET CLASSIFIED | U | the code declares this exit and rule_kinds.py does not name it | `adjudicate_dynamic` (text): `read_once_from_the_page` | 0 / 0 | 0 / 0 | - | open |
 
 ## EVALUATE rules, INFER rules and post-passes
 
@@ -377,6 +376,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `detector_views.py` | D:gather | the detector looks at each symbol family at its own size | Sean 2026-10-19 (2.172) | kept |
 | `dyad_head_rescue.py` | U | NOT YET CLASSIFIED | - | open |
 | `dynamic_letters_ink.py` | U | NOT YET CLASSIFIED | - | open |
+| `dynamic_page_read.py` | U | NOT YET CLASSIFIED | - | open |
 | `export_unison.py` | A | EXPORT of a unison head as two notes | Sean 2026-10-19 (2.175) | kept |
 | `far_tie_by_ledger_count.py` | U | NOT YET CLASSIFIED | - | open |
 | `geometry.py` | A | the standard notehead box: all regular heads are the same size | Sean 2026-09-29 (2.39) | kept |
@@ -391,7 +391,6 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `head_place_ink.py` | A | a head's line or space is read from its own ink, the box only says where to look; two readings that fit are written blue with both steps, no reading that fits writes the place as today, and an ink reading that disagrees with the box's step is written at the ink's step, blue, carrying both (flag OMR_HEAD_PLACE_FROM_INK, ROADMAP 2.593, default OFF) | Sean 2026-12-16 ('boxes are only for identifying and the read must come from the ink itself') | new: OFF |
 | `head_place_second.py` | U | NOT YET CLASSIFIED | - | open |
 | `header_ink.py` | U | NOT YET CLASSIFIED | - | open |
-| `held_chord_ties.py` | A | the other note of a held two-note chord on one stem is tied too (pure helpers for `adjudicate_held_chord_tie` and the exporter: the switch, one stem from two strokes, a plain tie) | ROADMAP 2.672 (switch OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH, OFF) | built OFF |
 | `ink_attachment.py` | U | NOT YET CLASSIFIED | - | open |
 | `ink_owner.py` | U | NOT YET CLASSIFIED | - | open |
 | `ink_shape_layer.py` | U | NOT YET CLASSIFIED | - | open |
@@ -504,6 +503,7 @@ I could not tell the kind of these from the code and the docs, and did not guess
 - **NOT YET CLASSIFIED** (`adjudicate_stem_value`: `string_stop_own_value`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
 - **NOT YET CLASSIFIED** (`adjudicate_stroke_owner`: `strokes_owned`, `some_strokes_contested`, `no_claimant`, `no_strokes`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
 - **NOT YET CLASSIFIED** (`adjudicate_group_symbol`: `bracket_by_part`, `part_not_a_kind_we_give`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
+- **NOT YET CLASSIFIED** (`adjudicate_dynamic`: `read_once_from_the_page`; fires 0 / 0): the code declares this exit and rule_kinds.py does not name it. Fate: open.
 - **`accidental_family.py`**: not classified.
 - **`arc_claim.py`**: not classified.
 - **`barline_ink.py`**: not classified.
@@ -520,6 +520,7 @@ I could not tell the kind of these from the code and the docs, and did not guess
 - **`counter_kinds.py`**: not classified.
 - **`dyad_head_rescue.py`**: not classified.
 - **`dynamic_letters_ink.py`**: not classified.
+- **`dynamic_page_read.py`**: not classified.
 - **`far_tie_by_ledger_count.py`**: not classified.
 - **`hairpin_bind.py`**: not classified.
 - **`head_extent.py`**: not classified.

@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import collections
+import contextvars
 import itertools
 import os
 from typing import Any, Dict, List, NamedTuple, Optional, Sequence, Tuple
@@ -603,14 +605,16 @@ def _canonical_grand_staff_owner(ev: Evidence, owned_by: str) -> str:
     # UNCONTESTED letter). Two separate branches below.
     composed_from=(Q.DYNAMIC_LETTER, Q.GLYPH_OWNER, Q.DYNAMIC_BAND_POSITION,
                    Q.DYNAMIC_IS_NOT_A_DYNAMIC, Q.GROUP_SYMBOL, Q.STAFF_GROUP,
-                   Q.DIRECTION_WORD, Q.DYNAMIC_LETTER_NEIGHBOURS, Q.DYNAMIC_LETTERS_INK),
+                   Q.DIRECTION_WORD, Q.DYNAMIC_LETTER_NEIGHBOURS, Q.DYNAMIC_LETTERS_INK,
+                   Q.DYNAMIC_PAGE_READ),
     scope=Kind.CELL,
     # ⚠️ ROADMAP 2.68 adds `Q.DIRECTION_WORD` and `Q.DYNAMIC_LETTER_NEIGHBOURS`:
     # a letter AMONG letters that make a KNOWN word is that word's letter
     # (`_is_a_letter_of_a_known_word`).
     wants=(Q.DYNAMIC_LETTER, Q.GLYPH_OWNER, Q.DYNAMIC_BAND_POSITION,
            Q.DYNAMIC_IS_NOT_A_DYNAMIC, Q.GROUP_SYMBOL, Q.STAFF_GROUP,
-           Q.DIRECTION_WORD, Q.DYNAMIC_LETTER_NEIGHBOURS, Q.DYNAMIC_LETTERS_INK),
+           Q.DIRECTION_WORD, Q.DYNAMIC_LETTER_NEIGHBOURS, Q.DYNAMIC_LETTERS_INK,
+                   Q.DYNAMIC_PAGE_READ),
     # ⚠️ The subjects are the cells `Q.DYNAMIC_LETTER` speaks about --
     # OBSERVATIONS AND ABSTENTIONS ALIKE, because `subjects_for` reads
     # `log.all_rows()` and an abstention is a row. That is what makes this
@@ -623,7 +627,7 @@ def _canonical_grand_staff_owner(ev: Evidence, owned_by: str) -> str:
     # a reason the code can reach is cheap; discovering one it cannot name is
     # not.
     reasons=("spelled", "unspellable", "no_letters", "no_page_frame",
-             "owned_elsewhere", "reader_unavailable"),
+             "owned_elsewhere", "reader_unavailable", "read_once_from_the_page"),
     mode=Mode.ADDITIVE,
 )
 def adjudicate_dynamic(ev: Evidence) -> Ruling:
@@ -741,6 +745,26 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
                                   blocked_rows=len(blocked))
         return Ruling(value=[], reason="no_letters",
                       detail={"letters": 0, "scope": "system"})
+
+    # ROADMAP 2.665 (switch OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE, built OFF): where the page-wide read (GATHER `Q.DYNAMIC_PAGE_READ`) speaks for
+    # EVERY letter that could reach this bar, the bar's dynamics are the page read's, INSTEAD of the per-bar box rules below; where any of
+    # them was silent, everything below decides the bar exactly as today (connect, never guess).
+    # r2: the per-bar box rules still read the bar, as a SECOND witness: a word they also spell, read by them without an ink guess, is
+    # READ; a word only the page's ink spells is GUESSED (blue, both candidates).
+    from .. import dynamic_page_read as _dpr
+    if _dpr.enabled() and not _BOXES_ONLY.get():
+        page_rows = (list(ev.rows(Q.DYNAMIC_PAGE_READ, scope=Scope.SELF_AND_DESCENDANTS, subject=system))
+                     + list(ev.refusals(Q.DYNAMIC_PAGE_READ, scope=Scope.SELF_AND_DESCENDANTS, subject=system)))
+        got = _dpr.bar_reading(page_rows, rows, ev.subject.at(Kind.CELL).to_key())
+        if got is not None and _a_word_holds_it(got, ev, system):
+            got = None          # r2: held for Sean (`sempre piu p`, `p cresc.`, `piu f`): today's answer stands
+        if got is not None:
+            tok = _BOXES_ONLY.set(True)
+            try:
+                by_boxes = adjudicate_dynamic(ev)
+            finally:
+                _BOXES_ONLY.reset(tok)
+            return _ruling_from_the_page_read(got, rows, by_boxes)
 
     kept: List[Tuple[float, float, float, str, Any]] = []
     dup_dropped = moved_out = no_frame = not_a_letter = inside_word = 0
@@ -1086,6 +1110,75 @@ def adjudicate_dynamic(ev: Evidence) -> Ruling:
             reason="unspellable", used=used, **detail)
     return Ruling(value=[w["text"] for w in words if w["spelled"]],
                   reason="spelled", used=tuple(used), detail=detail)
+
+
+#: ROADMAP 2.665 r2: set while `adjudicate_dynamic` asks its own per-bar box rules for the second witness (never the page read again).
+_BOXES_ONLY: "contextvars.ContextVar[bool]" = contextvars.ContextVar("dynamic_boxes_only", default=False)
+
+
+def _a_word_holds_it(got: Sequence[Dict[str, Any]], ev: Evidence, system: Subject) -> bool:
+    """ROADMAP 2.665 r2: is a page-read dynamic of this bar a token of a longer word the text reader read whole (`sempre piu p`,
+    `p cresc.`, `piu f`)? Those conventions wait for Sean (the lane's held question Q3), so the page read does not speak for such a bar:
+    its read ink's centre stands inside a read word's box whose text has two or more tokens, one of them the dynamic itself. NEVER a
+    word of one token (`p` read as text is the dynamic itself)."""
+    import re as _re_
+    boxes = []
+    for w in ev.rows(Q.DIRECTION_WORD, scope=Scope.SELF_AND_DESCENDANTS, subject=system):
+        b = (w.detail or {}).get("bbox_page_px")
+        toks = [_re_.sub(r"[^a-z]", "", t.lower()) for t in str(w.value or "").split()]
+        if b and len(b) == 4 and len([t for t in toks if t]) >= 2:
+            boxes.append((b, set(toks)))
+    for g in got:
+        bb = g.get("bbox")
+        if not bb or len(bb) != 4:
+            continue
+        cx, cy = (bb[0] + bb[2]) / 2.0, (bb[1] + bb[3]) / 2.0
+        if any(b[0] <= cx <= b[2] and b[1] <= cy <= b[3] and str(g.get("text")) in toks for b, toks in boxes):
+            return True
+    return False
+
+
+def _boxes_spell(by_boxes: Optional[Ruling]) -> List[str]:
+    """The words the per-bar box rules wrote for the bar WITHOUT an ink guess of their own (2.644's): the boxes' own spelling."""
+    if by_boxes is None or not isinstance(by_boxes.value, list):
+        return []
+    ws = (by_boxes.detail or {}).get("words") or []
+    guessed = collections.Counter(str(w.get("text")) for w in ws if isinstance(w, dict) and w.get("ink_guess"))
+    out = list((collections.Counter(str(v) for v in by_boxes.value) - guessed).elements())
+    return out
+
+
+def _ruling_from_the_page_read(got: List[Dict[str, Any]], rows: Sequence[Any], by_boxes: Optional[Ruling] = None) -> Ruling:
+    """ROADMAP 2.665: the bar's dynamics as the page-wide read gave them (`dynamic_page_read.bar_reading`), in the shape the per-bar words
+    have (`detail.words`, each listing its letter rows). r2: the second witness is the bar's own per-bar box ruling (`by_boxes`, the rules
+    below the page-read block, asked once more): a word it also writes, without a 2.644 ink guess of its own, is READ; a word only the
+    page's ink spells (the boxes said `fp`, the ink two p strokes; an s read from the ink beside a lone f) is GUESSED -- written blue
+    carrying both candidates, the 2.644 shape (`ink_guess`). An empty list: every letter that reached this bar was a word's, or another bar's."""
+    from .. import dynamic_page_read as _dpr
+    id_of = {r.subject.to_key(): r.id for r in rows}
+    boxes_all = [str(v) for v in by_boxes.value] if (by_boxes is not None and isinstance(by_boxes.value, list)) else []
+    boxes_left = _boxes_spell(by_boxes)
+    words: List[Dict[str, Any]] = []
+    used: List[str] = []
+    for g in got:
+        letters = [id_of[k] for k in g["letters"] if k in id_of]
+        w: Dict[str, Any] = {"text": g["text"], "spelled": True, "identity": "page_read", "completions": [g["text"]],
+                             "x_page": float((g["bbox"] or [0.0])[0]), "n_letters": len(g["text"]), "letters": letters,
+                             "page_read_row": g["row"]}
+        if g["text"] in boxes_left:
+            boxes_left.remove(g["text"])
+        else:
+            w["ink_guess"] = {"stage": "ADJUDICATE", "rule": "dynamic_read_once_from_the_page", "chosen": {"value": g["text"]},
+                              "candidates": [{"value": g["text"], "support": None, "from": "ink"},
+                                             {"value": (" ".join(boxes_all) if boxes_all else None), "support": None, "from": "boxes"}],
+                              "reading_row": g["row"],
+                              "evidence": "the dynamic's own ink, read once from the page: f and p strokes by their reach against the page's own clear f and p",
+                              "why_guessed": "the cuts were set on two plates and looked at on a third: narrowed until another publisher confirms"}
+        words.append(w)
+        used.extend(letters)
+    return Ruling(value=[w["text"] for w in words], reason="read_once_from_the_page", used=tuple(used),
+                  detail={"words": words, "letters": len(used), "words_read_once_from_the_page": len(words),
+                          "assembly": "page_read_once_from_the_ink", "switch": _dpr.SWITCH})
 
 
 # ─────────────────────────────────────────────────────────────────────────────

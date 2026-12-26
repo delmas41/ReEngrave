@@ -18260,11 +18260,42 @@ def gather_page_claims(log: Log, pws: Any, cells: Sequence[Any], local: Dict[int
                     held[fy0:fy1, fx0:fx1] = True
             return bool((crop & ~held).any())
 
+        # ROADMAP 2.665 (switch OMR_DYNAMIC_READ_ONCE_FROM_THE_PAGE, built OFF): each dynamic is read ONCE, whole, from the page's own ink, here on the
+        # page-wide pass (`dynamic_page_read.file_page` files `Q.DYNAMIC_PAGE_READ`); where every read of a run's place speaks (none silent), the run
+        # claims what was READ -- a dynamic its read ink, a word's letters as the word's -- in place of the run's boxes. A silent place: as today.
+        from . import dynamic_page_read as _DPR
+        page_reads_of_key: Dict[str, List[Dict[str, Any]]] = {}
+        page_reads_claimed: set = set()
+        if _DPR.enabled():
+            for i_, rd_ in enumerate(_DPR.file_page(log, p, _DPR.gray_of(pws))):
+                rd_["_read"] = i_
+                for k_ in rd_.get("letters") or ():
+                    page_reads_of_key.setdefault(k_, []).append(rd_)
         for s, letters in sorted(letters_by_sys.items()):
             sp = sp_by_sys.get(s)
             if not sp:
                 continue
             for run in CL.spell_letter_runs(letters, sorted(sp)[len(sp) // 2], DYNAMIC_WORDS):
+                if page_reads_of_key:
+                    rds_ = [page_reads_of_key.get(key_of_row.get(i, ""), []) for i in run["rows"]]
+                    flat_ = {rd_["_read"]: rd_ for lst_ in rds_ for rd_ in lst_}
+                    if all(rds_) and flat_ and all(rd_["kind"] != "silent" for rd_ in flat_.values()):
+                        for i_, rd_ in sorted(flat_.items()):
+                            if i_ in page_reads_claimed or not rd_.get("bbox"):
+                                continue
+                            page_reads_claimed.add(i_)
+                            where_ = "inside_a_staff" if CL.band_share(rd_["bbox"], bands_by_sys[s]) > CL.WORD_BAND_OVERLAP_MAX else "outside_staff"
+                            if rd_["kind"] == "dynamic":
+                                _count("word:dynamic_letters:read_once_from_the_page")
+                                _file_sparing(s, rd_["bbox"], "dynamic_letters", where_, own=list(rd_["letters"]),
+                                              owner_row=run["rows"][0], letter_rows=list(run["rows"]), text=rd_["spelling"], category="dynamic",
+                                              page_read=i_)
+                            else:
+                                _count("word:dynamic_letters:read_once_as_a_word")
+                                _file_sparing(s, rd_["bbox"], "direction_word", where_, own=list(rd_["letters"]),
+                                              owner_row=run["rows"][0], letter_rows=list(run["rows"]), text=None, category="word",
+                                              page_read=i_)
+                        continue
                 if letters_of_word_on:
                     # ROADMAP 2.303 (flag OMR_LETTERS_ARE_THE_WORD, default ON; Sean 2026-11-11, Litolff p8 `sempre`: "it boxes MP, but it's actually a part of the word"): letters
                     # inside a word the lexicon READ, at a spot its text gives to a word and not to a dynamic token, with letter ink beside them, are the word's -- no dynamic claim.
