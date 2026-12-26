@@ -401,6 +401,7 @@ machine-readable form.
   carry is WEIGHED by the bars, not gated.
 - Sean's middle-line convention is strong and where it looks wrong it is
   measuring the grid.
+- **A transposed score is known by its key signatures: the transposing instruments show a different key signature from the rest** (Sean, 2026-12-25 night, unprompted: *"we need a way to distinguish concert C scores from transponder scores. Visually I would know because it would show different key signatures for the transposing instruments. If it doesn't then there are no keys (chromatic music) and all the accidentals are written in or it is a concert scores transposed for the reader not the musician."*; SCOPE: general). OURS: "transponder" is dictation for "transposed"; where the key signatures do NOT differ the page alone does not say which of his two cases it is, and no transposition is taken from the key signatures; horns and trumpets, which by old convention print no key signature, are not a witness either way (DECISIONS 2026-12-25; ROADMAP 2.671).
 - **A clef nobody saw is a guess** (Sean 2026-12-13: *"Clef blue from instrument name"*, answering whether a
   clef taken only from the instrument's name should be written blue instead of plain; found on Novello, where
   the bassoon and trombone lines print C clefs and the name alone said bass). The instrument's usual clef is a
