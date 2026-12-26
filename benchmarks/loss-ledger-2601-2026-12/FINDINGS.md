@@ -7236,3 +7236,58 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED (the probe's): Cello bar 88, Brahms Bassoon bar 10, the Bassoons bar 75 lower curve on the page; staccato dots
   under same-line curves not counted; Novello not run in round 2; Sean's 10-09 chord side rule not found in page-facts by the
   probe and not applied. The manager re-ran nothing.
+
+## PROBE DD: EACH PART'S TRANSPOSITION READ FROM ITS PRINTED NAME (ROADMAP 2.671, 20:19): the names give it for 71 of 72 transposing staves, 0 wrong, 0 invented; the written file carries it on none
+- CAUSE (the probe's, STAGED): no transposition is ever STORED. It exists for a moment inside the key-signature check, where
+  `key_consensus.resolve_label` turns the staff's own last margin label into a circle-of-fifths offset -- a number with no
+  direction and no octave. Three places compute it and none writes it (`adjudicators/header._transposition`,
+  `_transposition_of_labels`; `inferences._staff_offset`; `_transposition_of_part`, 2.530, which hands it only to a staff with
+  no name of its own). So "Clarinetti in B" on page 1 never reaches "Cl." on later pages; on Litolff the part's carry gives up
+  because the clarinet staves read two answers (`(Clarinet, 2)` and `(Clarinet, None)`). EXPORT writes `<transpose>` only for
+  a double bass written from the cello staff. PROCESS LESSON: a value the key check works out in passing is not a value the
+  pipeline holds -- check that a fact is stored as a verdict before saying a reader "knows" it; and a number with no direction
+  is not a pitch.
+- Counts are the probe's scripts and its own look at the first-system margin crops (scratch `probe-DD/`: `table.txt`,
+  `dryrun.json`, `spellings.txt`, `look_*.png`); the manager read `dryrun.json` (72 rows: 71 right, 1 abstains; 20 from the
+  staff's own name, 3 from a crook printed alone, 48 carried from the part) and re-ran nothing. Pages: Litolff 8 pages / 15
+  systems, Brahms 3 / 5, Novello 3 / 3.
+- WHAT THE PAGE PRINTS (the probe's look): Litolff "Clarinetti in B." (sounds a tone lower), "Corni in Es." (a major sixth
+  lower), "Trombe in C.", "Timpani in C.G." (a tuning, not a transposition), then "Cl.", "Cor.", "Tr." on every later system;
+  Brahms "2 Klarinetten in B", "Klar. (B)", horns "in C 1 2" / "Hr. (C)" and "(Es)", "2 Trompeten in C"; Novello "Clarinetti in
+  A." (a minor third lower), "Corni I & II in F.", "Trombe in F.", no names on later pages.
+- THE 72 TRANSPOSING STAVES: the name gives the pitch today on 20 (Litolff 3, Brahms 13, Novello 4); the name is printed
+  without a pitch on 38 (the print abbreviates); the pitch is printed but the reader lost it on 3; printed without the
+  instrument word on 3; no name printed on 8. Name and key signature disagree: 0. In the written file today: 0 of 72.
+- SEAN'S TEST ("different key signatures for the transposing instruments"): yes on all 23 systems -- the clarinets differ from
+  the rest, and the difference equals the name's pitch on 23 of 23 (on 21 the name stands on another system of the part). The
+  "no" side (music with no keys; a concert-pitch score) does not occur on our plates and is NOT counted. The key signature
+  gives only the letter of the instrument's key, never direction or octave (a B-flat clarinet and a B-flat bass clarinet print
+  the same key). Horns and trumpets print no key signature on all three plates; our file nevertheless writes one on 5 of 9
+  Novello horn and trumpet staves -- our misread, a loss-ledger cause of its own, and no witness for anything.
+- THE RULE, a musician's words: a part plays in the key its printed name says ("in B", "(Es)", "in F"), on every later system
+  and page of the same player's staff until the page prints another pitch for that part; where a woodwind's own key signature
+  differs from the system's, the difference must agree with the name. NEVER from the instrument's name alone (a "Clarinet"
+  with no pitch printed anywhere is unknown); NEVER from a dossier (211 of 665 dossier rows naming a pitch disagree with it:
+  32 A clarinets at -2, 24 E-flat horns at -7, 21 C trumpets at -2); NEVER from a horn's, trumpet's or timpani's key
+  signature; NEVER a timpani tuning read as a transposition; where name and key disagree, abstain, write nothing, mark the part.
+- DRY RUN against the probe's look at the print: writes 71 of 72 -- 71 right, 0 wrong, 0 invented; one abstains (Brahms p1
+  horns 3-4, where the reader lost "in Es"); all 23 clarinet key checks agree.
+- THE LEXICON TODAY (`instruments.py` `_KEY_FIFTHS`, `_IN_KEY_RE`): knows B (as B-flat), H, Es, As, Fis, Cis, Bb, "(X)", a
+  crook in brackets before the noun, a bare letter after it. WRONG BUT MARKED KNOWN (not on our plates): "Horns in E-flat" /
+  "E♭" read as E natural; "in Mi b" read as B-flat; "in B basso" and "in B alto" the same answer. Abstains safely: Des, Ges,
+  Sib, La, Fa, Re, Do, Ut.
+- FOR A BUILDER: decide and store per staff at ADJUDICATE (pitch named, interval in steps and semitones, octave); the carry
+  along the part is EVALUATE; the key-signature agreement is the check. EXPORT: `<transpose>` with `<diatonic>` (always --
+  music21 raises without it), `<chromatic>`, `<octave-change>` per part at the first bar and at every change; `<pitch>` stays
+  the WRITTEN pitch, so `bar_truth.py` (which reads `<pitch>` against his bars as printed) moves nothing. LilyPond:
+  `\transposition` only (sound), never `\transpose` (it moves the printed notes). Sounding pitch for 2.669 is then a pure
+  function in INFER. ALSO FOUND: the double bass's octave block is absent where the bass has its own staff (bars 1-16) and the
+  .ly misses `\transposition c,` when the bass part's first run is not the doubled one.
+- QUESTIONS FOR SEAN (none answered in page-facts or DECISIONS; brought one at a time): (1) a horn "in C" with nothing more
+  printed -- an octave lower than written, or as written? (2) trumpets in F, E, Es, D sound HIGHER than written and trumpets in
+  B-flat or A lower -- right for these scores? (3) instruments made in one key (English horn, piccolo, contrabassoon, double
+  bass) -- may the file take their transposition from the name alone? (4) a clarinet whose name prints no pitch anywhere but
+  whose key signature differs -- may the key signature alone give "in B-flat"?
+- NOT VERIFIED (the probe's): whether each clarinet's written key was read from its own ink or filled from its part (how
+  independent the key check is); no change of crook, no concert-pitch score and no score without key signatures on our plates;
+  the table of directions and octaves is ours.
