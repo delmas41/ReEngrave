@@ -208,3 +208,18 @@ def test_slice_levels_nest_and_close(lit):
 def test_a_plant_that_moves_no_row_says_so(lit):
     _rec, n = CB.plant(lit["record"], "glyph/9/9/9/9/9", CB.HALF_NOTE_READER_ROW, 1)
     assert n == 0
+
+
+# ───────────── stale: a gather older than a landed GATHER reader is reported, and a fresh one is not ─────────────
+
+def test_stale_fails_on_a_gather_older_than_a_landed_gather_reader(lit):
+    """The fixture's gather commit (the 12-25 fresh gathers, 9cf6723b0) is older than landing run 10 (d3f5ec0df, which flipped
+    GATHER readers ON): `stale_lines` must name it. HEAD itself has no GATHER commit after it: nothing is named."""
+    import subprocess
+    if subprocess.run(["git", "cat-file", "-t", lit["gather_commit"]], cwd=str(CB.ROOT), capture_output=True).returncode != 0:
+        pytest.skip("the fixture's gather commit is not in this clone")
+    st = CB.stale_lines(lit["gather_commit"])
+    assert st, "a gather older than landed GATHER readers must be reported stale"
+    assert any(l.startswith("d3f5ec0df") for l in st), st[:5]
+    assert CB.stale_lines("HEAD") == []
+    assert CB.stale_lines(None) and CB.stale_lines("0" * 40)[0].endswith("is not in this repository")

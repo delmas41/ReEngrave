@@ -1237,12 +1237,17 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return 0
     if o.cmd == "stale":
         man = load_manifest(o.name)
+        any_stale = False
         for rd, info in man["reads"].items():
             st = stale_lines(info["gather_commit"])
+            any_stale = any_stale or bool(st)
             print("%s gathered on %s: %s" % (rd, (info["gather_commit"] or "?")[:10], "no GATHER reader landed since" if not st else "%d GATHER commits since" % len(st)))
             for l in st:
                 print("   " + l)
-        return 0
+        # a control that can fail: a book whose gather lacks a landed GATHER reader exits 1 (STALE), never a quiet 0
+        print("STALE: this book's cases lack the GATHER readers above; rebuild from a newer gather before trusting a count" if any_stale
+              else "FRESH: no GATHER commit since any read's gather")
+        return 1 if any_stale else 0
     if o.cmd == "list":
         man = load_manifest(o.name)
         for c in man["cases"] + (man["refused_at_build"] if o.refused else []):
