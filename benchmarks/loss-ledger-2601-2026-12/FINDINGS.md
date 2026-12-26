@@ -7780,3 +7780,42 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   loss ledger, a connect-not-guess fault; (2) chord heads whose ink is joined cannot be measured one by one: Probe DF.
 - NOT VERIFIED: the switched-on reads of f013, f0259, br014 were not re-run (no free slot); their two changed pitches are
   derived from the written ink candidates. Brahms Cello bar 16 pairing. The check's tile look is its own.
+
+## PROBE DF, ROUND 2 (00:07; ROADMAP 2.673): each hollow head read from its own white hole -- fails too (19 right notes changed for 2 gained); three facts about the hole on this plate; the 20 missing chord mates grouped by cause; Bassoon bars 89-90 look like a fault in the carried truth
+- Same agent, read-only; scripts in the scratch folder `probe-DF/` (`holes.py`, `score_holes.py`, `score_holesB.out`,
+  `holesB_changes.json`, `holesheet.py`, `hs_f0259.png`, `missing.py`, `missing.out`, `truth_doubt.png`). Litolff numbers
+  use the CARRIED truth. The manager looked at `hs_f0259.png` and `truth_doubt.png` (a look).
+- WHY THE HOLE DOES NOT CARRY THE READING ON LITOLFF (the measurement was the manager's proposal): (1) the hole is often
+  OPEN -- the thin edge of the oval breaks at this resolution and the white runs out to the paper; (2) in a stack the holes
+  cannot be handed out to the heads -- 110 of 178 chord heads beyond the staff show a different number of holes than heads
+  (84 show one hole for two heads, 41 none); (3) a head ON A LINE often shows ONE white, not two: the line runs along the
+  tilted slit's edge instead of across it, so "one hole = a space" is false on this plate. The record does not hold the
+  values either: on the 19 wrong hollow chord heads the hole reader filed 2 rows (both refused) and the line-cut reader none.
+- PROCESS LESSON (the probe's): run the control (right heads) before the losses -- the first hole version spoiled 17 right
+  heads on the staff before it reached one lost head.
+- DRY RUN, final version (hole size learnt from lone hollow heads the file has right; one hole a space, a cut hole a line;
+  within a quarter space or abstain), all four truth reads, from the record and the file:
+  | group | right notes: total / agrees / CHANGED / abstains | wrong notes: total / PUT RIGHT / other wrong / abstains |
+  |---|---|---|
+  | Litolff chord, beyond the staff | 162 / 6 / 5 / 151 | 16 / 1 (Viola 293) / 1 / 14 |
+  | Litolff single, beyond the staff | 67 / 13 / 1 / 53 | 4 / 0 / 0 / 4 |
+  | Brahms chord, beyond the staff | 6 / 1 / 0 / 5 | 1 / 0 / 0 / 1 |
+  | control: Litolff chord, on the staff | 526 / 184 / 11 / 331 | 6 / 1 (Oboe 229) / 0 / 5 |
+  | control: Litolff single, on the staff | 282 / 238 / 2 / 42 | 1 / 0 / 0 / 0 |
+  | control: Brahms, on the staff | 25 / 18 / 0 / 7 | 1 / 0 / 0 / 1 |
+  Nearly every right note it changes is read exactly one line or space off (fact 3). Filled heads not tried; Novello not run.
+- THE SECOND CAUSE, the 20 Litolff chords with one note written and its mate missing, by first cause (from the record): no
+  notehead box drawn at his place 5 (Flute 109, Bassoon 102, Flute 169, Oboe 168, Trumpet 278); box drawn then refused as not
+  a notehead 6 (a tremolo slash crossing the stem 2: Oboe 95, Flutes 51; stem-end ink disagrees 3: Horn 87, Clarinet 154,
+  Viola 294; a head-cut piece 1: Bassoons 78); one box across both heads, written as the mate 2 sure (Oboe 102, Flute 230)
+  + 2 unclear (Horns 32, Viola 288); a hollow head's box taken for its mate 1 (Oboes 48); filed to the staff below 1 (Viola
+  169); box at his place, not written, no refusal found 3 (Viola 168, Bassoon 278, Viola 228 -- rule 4.2 cases if they hold).
+- TRUTH IN DOUBT: Bassoon bars 89 and 90, the upper note of the chord (f013 page 3): the carried truth says D4 (the space
+  above the first ledger line), our file writes the note ON the first ledger line. The manager's look at `truth_doubt.png`:
+  a short ledger line runs through the middle of the oval with free ends on both sides in both bars -- the ink supports our
+  file. The crop shows no clef, so it is not a tile; a proper tile (clef and key in view, from both printings) goes to Sean
+  before either is called wrong. If the truth is at fault, these two leave the loss count.
+- NEXT, round 3 (the last unless it brings something new): stop reading the hole; read the stack against its OWN ledger
+  lines -- the page fact "the ledger lines place a far head", measured locally: the ledger lines are found by their free
+  ends beside the stack, and the outer head is on the last line or in the space beyond it by how far its ink runs past that
+  line (about half a space against about a whole one); the other heads follow from it. Control first.
