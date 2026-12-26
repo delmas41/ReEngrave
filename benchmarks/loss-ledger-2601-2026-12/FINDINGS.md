@@ -7321,3 +7321,21 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   clarinet -2 / -3; horn in F -4 / -7; horn in E-flat -5 / -9; horn in C basso 0 / 0 with octave-change -1. The fetched pages
   did not state the sign convention; negative-is-lower is the usual reading and is checked by the lane on a written file.
 - NEXT: round 2 opens the public-domain orchestration books in full text for the held rows.
+
+## LANDING RUN 9 (landings 32 and 33, 20:35): the speck-of-white rule (2.663 rule B) is ON and the scorers set aside a curve whose other end was not loaded (2.668); main 7c7290389
+- Verified by the manager on main: `lane-2.663-b` 5f0991279 and `lane-2.668` ae552181f are ancestors of main;
+  `rhythm.hair_of_white_enabled` is ON unless set to 0/false/no/off; the tier's own line "15621 passed, 15 skipped, 6 xfailed,
+  24 warnings in 1197.31s (0:19:57)" (one run); proof read with every switch unset -- Brahms pp 1,4 byte-identical to landing
+  run 8 (`cmp`: MusicXML 822,628, LilyPond 58,186), Litolff pp 2,5,9 865,222 bytes and byte-identical to the lane's own A+B
+  read; `test_bar_truth_2_668.py` + `test_note_length_2_663.py` 28 passed on main; docindex 0 / 0 / 0. The conductor's lines,
+  not re-run: `staged.check` TOTAL 253, `stale_default_text` open 0; `flow_map --check` current; reach check clean.
+- WHAT MOVED on Litolff pp 2,5,9 (the manager's diff of the two landings' written files): "does not add up" bars 19 -> 17; blue
+  notes 294 -> 293 of 2,718; the Flute pair `glyph/2/0/0/7/2` and `/3` halves -> quarters (right in his carried bars); the p5
+  tremolo slash `glyph/5/1/8/11/2` a blue half (was a blue dotted half -- still not a note); the p9 pair `glyph/9/0/3/5/3` and
+  `/4`, two black quarters on one stem that were written as halves, are now quarters in blue and their bar adds up. The
+  conductor flagged `/4` as outside the expected list: it is the stem-mate of `/3` and was in the lane's own read; the
+  manager's earlier note on this pair ("a second box on the same ink read hollow", round 2 section above) said one head was
+  flagged blue -- the written file shows both now quarters.
+- THE LOSS LEDGER'S STANDING COUNT is from here the one taken with the 2.668 scorer: first losses 528 (Litolff 363, Brahms
+  165), 25 ties and 8 slurs set aside as "other end not loaded".
+- Rules C and H of 2.663 stay OFF.
