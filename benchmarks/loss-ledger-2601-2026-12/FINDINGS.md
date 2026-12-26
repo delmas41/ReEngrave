@@ -8087,3 +8087,68 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   probe's "16 of 178 off" does not reconcile with the table's 12 beyond the staff (not traced); the class cut-offs (0.5,
   0.35, 0.85, 10% and 30% of box width) were chosen here, not read from the page's own head sizes; Novello not looked at;
   `sheet_r4_look_1.png` not opened; Flutes 45's box not settled.
+
+## THE CASE BOOK, THE PLAN (12:00, 2026-12-26; ROADMAP 2.676): a rule that weighs what was already seen can be tried on one answered bar in about ten seconds with no page read -- IF the bar carries its staff line, its bar column and every system's header; a new way of reading ink cannot yet; nothing built
+- Fable, read-only, forty minutes; scripts and trial results in the scratch folder `casebook/` (`slice_run.py`, `trial.py`,
+  `trial3.py`, `plant.py`, `gather_try.py`, `cases.py`; logs `trial_f013.log`, `trial_br014.log`, `trial3_br014.log`; one bar
+  picture `case_f013_p1_s0_st1_c4.png`). Sean: "Could we find a way to use the information that we have about the mistakes
+  to test what we build without reading pages?" and "Yes plan it. If we are focusing on accidentals or ledger line notes I
+  would like to focus just on those and do quick iterations before sending to a page read." STAGED; saved reads `fresh-1225/`
+  f013 (full-size Litolff pp 1, 3) and br014 (Brahms pp 1, 4); truth = main 81b9e007c. The manager read the three trial logs:
+  they agree with the table below.
+- CAUSE (the planner's): the only shared test unit is a whole saved read; each probe wrote its own dry run, and nobody had
+  cut one bar out of a saved gather or checked how much around the bar it needs to tell the truth.
+- PROCESS LESSON (the planner's): a small test piece must first prove it says what the page says. Three of the planner's own
+  controls passed while proving nothing (a comparison empty on both sides; a bar tried alone; a planted fault in a field no
+  decider reads) -- a control counts only after it has been seen to fail.
+- WHAT A CASE HOLDS: his answer and place from `data/hand-truth/bars/<edition>/<page>.json`; a picture cut from the PDF with a
+  bar and most of a staff of margin (0.15 s); the saved GATHER rows of its slice with every row they name; what we decided
+  and wrote (mini-record, symbols); the header the page read reached, kept as the EXPECTED value (the slice must reach it
+  again itself, never be handed it); the loss-ledger row and its cause. Right or wrong is never stored: it is scored again
+  from his truth on every run, and a case keeps the truth's commit so a regenerated truth names the bars that changed.
+- HOW MUCH OF THE PAGE ONE BAR NEEDS (run; "same" = the slice reproduces the page run's verdicts and written notes for
+  that bar; three wrong and three right of each mark per publisher):
+  | slice | Litolff | Brahms | seconds per bar |
+  |---|---|---|---|
+  | the bar alone (verdicts only) | 3 of 9 | 0 of 5 | 4-9 |
+  | its staff line + every staff at that bar | 12 of 12 | 9-10 of 12 | 7-9 Litolff, 11-22 Brahms |
+  | the same + every system's header on the page | not run | 11 of 12 | 18-33 Brahms |
+  | the whole page (the reference) | -- | -- | 43-47 Litolff, 82-87 Brahms |
+  The bar alone tells a FALSE story: Clarinets bar 18's sharp, lost on the page to the barline's claim, is "read" alone; in
+  Brahms Oboe and Bassoon bar 8 write D as D-flat without the page's other headers (the key is weighed across systems). The
+  twelfth Brahms bar (Clarinet 66) differs from the SAVED read by one beat because today's tree differs, not the slice.
+- THE PLANTED FAULT (run): moving a right head's filed place changed nothing until the field the decider actually reads was
+  moved (the half-note reader's own row); then pitch and written note changed and the run caught it in 8 s. A dry rule must
+  write the field the decider reads; the verdict's basis names it.
+- WHAT RUNS ON ONE BAR TODAY: everything from ADJUDICATE to EXPORT, from saved rows, with no change to the pipeline
+  (`review.rerun.rebuild_gather` + `run_stages` + `export.to_musicxml`). So: which note owns a sign, the carry through a tie,
+  the other staves as witness (2.669), which ledger-line reading wins. NOT YET: a GATHER reader on one bar -- the notehead
+  place reader reproduced its 26 rows on one cell, the accidental place reader reproduced none (it reads a value an earlier
+  reader leaves on the box in memory), the far-head ledger reader reads the page raster; loading one Brahms page's pixels
+  took 9 s and 5.6 GB, and no cell maps exist for the full-size Litolff.
+- THE CONTROLS: every answered note of the mark on the same pages that we write right, scored again each run. On these
+  reads: Litolff (7 pages) 3,658 right pitches, 371 with a printed sign bound, 953 looked at by a ledger reader, 117 wrong,
+  54 unread; Brahms (pp 1, 4) 1,338 right, 359, 377, 13 wrong, 16 unread. A matched handful cannot prove "changes 0 right".
+- WHAT THE BOOK CANNOT SHOW: a new or changed page-wide GATHER reader and the ink it claims (last night's natural lost to a
+  dynamic's claim is exactly this); anything the detector never boxed; bars outside the slice; pages with no truth;
+  whole-movement carries; other publishers. So one page read per lane stays as the proof, with a Novello page looked at.
+- THE LOOP: change the rule behind its switch; run the wrong cases of its cause, switch unset and ON; read three numbers
+  (reads X, changes 0 right, invents 0) and look at the crops; repeat; then all controls from the saved reads (about a
+  quarter of an hour, no page read); one page read at the end. Forty accidental bars: 6-7 minutes in one process.
+- THE BUILD (an estimate, not measured): VERSION 1, about two days -- one checking tool `tools/omr/staged/case_book.py`
+  (build, admit, run, stale), registered like `loss_ledger.py`, reusing the rerun, export, bar-truth and ledger code; tests
+  on real judged bars (the admission control shown FAILING on a bar alone: Clarinets bar 18; the planted fault: Oboes bar
+  47; an empty comparison must fail). It serves rules that weigh what was seen. VERSION 2, about a week -- an ink reader run
+  on the bar's pixels; needs pixels for the full-size Litolff. A middle path the plant already showed: a probe's reader
+  measures the stored picture, files its row into the slice, and the real deciding stages run.
+- AGAINST IT (the planner's): most parts exist already; it is not faster for the full control pass; quick tries on about
+  forty bars of two plates invite a rule fitted to those bars (rule 4.7) -- the third publisher and the page read must stay;
+  one process grew from 1.2 to 5.3 GB over twelve cases (cause not found; run in batches).
+- RULE WORDING IT WOULD TOUCH (proposals only; rules change on Sean's word): §6.8's count and dry run come from the book's
+  one shared command, no probe-built harness; §6.10 rule 2 becomes "against the case book and the judged tiles" (the judged
+  tiles score note length, not-a-notehead, rests and arc kind, not pitch or accidentals -- the book covers those).
+- PUT TO SEAN (12-26 midday): shall the first version of the case book be built (two drawers, about two days) and the other-staves accidental lane (2.669) started on it? Yes, build it / Not yet.
+- NOT VERIFIED: any GATHER reader re-run on one bar with its inputs rebuilt; the far-head ledger reader on one bar; the
+  header slice on Litolff; any case on Litolff pp 2, 5, 7, 8, 9, Brahms p5, the pocket Litolff or Novello; the 2.669 rule
+  itself on the book; why 93 Brahms p4 written notes differ between today's tree and the saved read; the memory growth; the
+  cause counts on today's main; the build sizes. One job of the planner's peaked at 6.08 GB for about 30 s (over its limit).
