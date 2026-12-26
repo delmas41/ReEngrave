@@ -396,7 +396,10 @@ KNOWN_GAPS.update({k: _READS_PAGE_KEY for k in (
     "page_arc_binding/claimed_area", "page_arc_binding/glyph_box",
     "page_arc_binding/notehead_staff_position",
     "page_arc_binding/notehead_staff_position_ink", "page_arc_binding/stem",
-    "tremolo_binding/claimed_area", "tremolo_binding/glyph_box")})
+    "tremolo_binding/claimed_area", "tremolo_binding/glyph_box",
+    # ROADMAP 2.672 (landing run 10): the page-wide held-chord tie decision compares heads of different cells by `bbox_page_px`
+    "held_chord_tie/glyph_box", "held_chord_tie/notehead_staff_position",
+    "held_chord_tie/notehead_staff_position_ink", "held_chord_tie/stroke")})
 
 #: Section 3, the three key decisions (`adjudicators/header.py`).
 _KEY_PER_STAFF = (

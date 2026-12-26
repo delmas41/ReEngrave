@@ -132,6 +132,8 @@ INK_READERS = (
                                                    # that staff's only where its ink was placed on that staff's lines
     "ownership._plain_ink_place",                  # 2.637 (built OFF): the tie or slur judged by its ink -- the place its head's ink reads plainly
     "sign_by_its_ink._head_step",                  # ROADMAP 2.638 (LANDED ON 2026-12-24): the line or space a note is written at, for the sign its own ink stands level with
+    "held_chord_ties._Page",                       # ROADMAP 2.672 (LANDED ON 2026-12-26, `OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`): reads only WHETHER a head carries an ink place row
+                                                   # (the evidence it records for the tie); it takes no place from it
     "neighbour_staff_owner.articulation_on_the_neighbouring_staff",  # 2.641 (LANDED ON 2026-12-24, `OMR_MARK_OWNER_LOOKS_AT_THE_NEIGHBOURING_STAFF`): of two heads in one column on the neighbouring
                                                    # staff, the mark goes to the outer one by the step read from its ink (or its ledger lines)
 )
