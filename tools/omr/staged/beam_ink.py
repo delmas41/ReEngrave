@@ -1372,6 +1372,60 @@ def _cannot_tell_rule() -> bool:
     return cannot_tell_never_overturns_enabled()
 
 
+# ROADMAP 2.663 rule A (flag `OMR_END_NOTE_KEEPS_ITS_BEAM`, default ON, landed 2026-12-25). STAGED ADJUDICATE, the one beam count. THE RULE, as a musician says it:
+# A BEAM JOINS ITS STEMS. A note whose stem meets a stroke that is read as a beam at the group's other stems is on that beam -- most of all the
+# first and the last note of the group. A reader that finds nothing at a stem end does not take away a beam the stem's own ink was counted meeting.
+# NEVER: a stroke read as a beam at no other stem is kept on this ground (the strokes rightly dropped -- Litolff p8 Oboes, Brahms p4 Bassoon -- stay
+# dropped); never where the stem's own count was open or carried a doubt; never where the band reader read a count of its own (only its "clean
+# tip": read, none, `no_band_at_tip`). CAUSE (2.660 study, holdouts 1, 2, 7, 8, 24): at the end of a beam the band under that one stem end is the
+# part most often cut off from the rest; 2.423's `_not_a_beam` turns "a band here, joined to one stem" into "read: none", and `join_count` let
+# that replace the stroke reader's counted beam. Owned by Sean 2026-10-09 (2.74), 2026-12-10 (2.419), 2026-12-16 (2.568). Every value is read
+# from ink: the stroke the stem's ink meets (`beam_strokes`), the stroke's touches, and the band reading at each mate's own end.
+END_NOTE_KEEPS_ITS_BEAM_ENV = "OMR_END_NOTE_KEEPS_ITS_BEAM"
+END_NOTE_KEEPS_ITS_BEAM_KEY = "end_note_keeps_its_beam"
+
+
+def end_note_keeps_its_beam_enabled() -> bool:
+    """`OMR_END_NOTE_KEEPS_ITS_BEAM` (ROADMAP 2.663 rule A), default ON, landed 2026-12-25 (landing run 8): ON unless set to 0, false, no or off; unset and empty are ON. ADJUDICATE only."""
+    return os.environ.get(END_NOTE_KEEPS_ITS_BEAM_ENV, "").strip().lower() not in ("0", "false", "no", "off")
+
+
+def beam_read_at_a_mate(st: Dict[str, Any], by_o: Dict[int, Any]) -> List[int]:
+    """2.663 rule A. The OTHER stems (stroke ordinals) at which a beam stroke this stem's own count met (`st["beams"]`) is read as a beam by the page
+    band reader -- the reading at the mate's end nearer the stroke is `read` with at least one beam. A mate is a vertical stroke that touches the beam
+    stroke, or that the beam stroke touches (both lists are the stroke map's ink contacts). Empty: no other stem reads it (the rule's never). Pure."""
+    me = st.get("stem")
+    out: List[int] = []
+    for b in st.get("beams") or ():
+        bv = by_o.get(b)
+        if bv is None:
+            continue
+        mates = {int(o) for o, _x in (getattr(bv, "touches", None) or ())}
+        for v in by_o.values():
+            if getattr(v, "kind", "") == "vertical" and any(int(o) == int(b) for o, _x in (getattr(v, "touches", None) or ())):
+                mates.add(int(v.ordinal))
+        mates.discard(me)
+        by = float(bv.box[1]) + float(bv.box[3]) / 2.0
+        for m in sorted(mates):
+            mv = by_o.get(m)
+            pb = getattr(mv, "page_beam", None) if mv is not None else None
+            if not pb or getattr(mv, "kind", "") != "vertical":
+                continue
+            top, bot = float(mv.box[1]), float(mv.box[1]) + float(mv.box[3])
+            rd = pb.get("top" if abs(top - by) <= abs(bot - by) else "bottom") or {}
+            if rd.get("state") == "read" and int(rd.get("certain") or 0) >= 1 and m not in out:
+                out.append(m)
+    return out
+
+
+def _clean_tip_takes_a_counted_beam(st: Dict[str, Any], rd: Dict[str, Any]) -> bool:
+    """2.663 rule A's situation: the band reader's clean tip (read, none, `no_band_at_tip`) against a stem whose own stroke count read one beam or
+    more with nothing open and no doubt."""
+    c, p = st.get("certain"), st.get("possible")
+    return (rd.get("state") == "read" and int(rd.get("certain") or 0) == 0 and int(rd.get("possible") or 0) == 0
+            and rd.get("why") == "no_band_at_tip" and c is not None and p is not None and int(c) >= 1 and c == p and not st.get("causes"))
+
+
 def join_count(got: Dict[str, Any], by_o: Dict[int, Any]) -> Dict[str, Any]:
     """The one beam count (`beam_strokes.beam_count`'s dict) with each stem's count taken from the page reading at its tip, in place of the tip window's
     stroke walk. A stem whose view carries no reading keeps its count (`page_beam` None); a reading that cannot tell narrows, never answers. Pure.
@@ -1381,6 +1435,7 @@ def join_count(got: Dict[str, Any], by_o: Dict[int, Any]) -> Dict[str, Any]:
         return got
     from .beam_strokes import stem_ends_at_its_own_beam_enabled
     at_tip = stem_ends_at_its_own_beam_enabled()
+    end_keeps = end_note_keeps_its_beam_enabled()
     per = []
     for st in got["stems"]:
         st = dict(st)
@@ -1397,6 +1452,12 @@ def join_count(got: Dict[str, Any], by_o: Dict[int, Any]) -> Dict[str, Any]:
             # the band's reading is shown, not taken (`beam_strokes`, module note above `CANNOT_TELL_ENV`).
             st["page_beam"] = None
             st["page_beam_cannot_tell"] = {k: rd.get(k) for k in ("state", "certain", "possible", "why", "tip_y")}
+        elif end_keeps and _clean_tip_takes_a_counted_beam(st, rd) and beam_read_at_a_mate(st, by_o):
+            # 2.663 rule A (`OMR_END_NOTE_KEEPS_ITS_BEAM`): the stroke this stem's ink meets is read as a beam at the group's other stems; the
+            # clean tip does not take it away. The count stands; the band's reading is shown, not taken.
+            st["page_beam"] = None
+            st[END_NOTE_KEEPS_ITS_BEAM_KEY] = {"page_beam": {k: rd.get(k) for k in ("state", "certain", "possible", "why", "tip_y")},
+                                               "read_at_mates": beam_read_at_a_mate(st, by_o)}
         else:
             st["page_beam"] = {k: rd.get(k) for k in ("state", "certain", "possible", "why", "tip_y")}
             st["was"] = [st.get("certain"), st.get("possible"), list(st.get("causes") or ())]

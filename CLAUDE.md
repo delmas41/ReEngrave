@@ -278,13 +278,15 @@ updating its ROADMAP line and adding one entry to `version_memory.md` — not
 a handoff. `[6.9]`
 
 **Three test-time rules.** (1) The whole fast tier runs ONCE for all lanes
-ready together, at their shared landing on the merged tree; a lane itself
+ready together, at their shared landing on the merged tree; a lane lands
+once, never rule by rule; a lane itself
 runs its symbol's test set with the switch ON and unset and the registry and
 flag checks, the unset arm proven by a byte-identical exported file; a
 failure in the shared run is traced to its lane and that lane is dropped.
-(2) A lane's page reads
-come LAST, on its final code, and are the proof; the manager scores the
-saved files. (3) At most two lanes are in their test-and-read phase on the
+(2) Before any page read a lane replays each rule ALONE against Sean's
+judged answers and drops what fails; its page reads come LAST, once, on its
+final code -- only the pages its dry run changes plus one control -- and are
+the proof; the manager scores the saved files. (3) At most three lanes are in their test-and-read phase on the
 machine at once. `[6.10]`
 
 **Tests.** `pytest -m "not slow" tools/omr/tests` is the fast tier; a new

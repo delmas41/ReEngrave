@@ -563,6 +563,10 @@ def reconcile_unjoined_dots(log: R.Log) -> Dict[str, int]:
                 and dot_is_another_marks_ink(_LogAsEvidence(log), _drow, R.Subject.from_key(named) if named else None) is not None:
             census[DOT_OTHER_MARKS_INK_REASON] += 1
             continue
+        # ROADMAP 2.663 rule C (`OMR_SPECK_IS_NOT_A_DOT`): a speck is no dot SEEN beside a plain note either
+        if _drow is not None and dot_is_a_speck(_LogAsEvidence(log), _drow, R.Subject.from_key(named) if named else None) is not None:
+            census[SPECK_REASON] += 1
+            continue
         # a flag's own curl is not a dot
         cx, cy = (dpb[0] + dpb[2]) / 2.0, (dpb[1] + dpb[3]) / 2.0
         if any(f[0] <= cx <= f[2] and f[1] <= cy <= f[3]
@@ -877,3 +881,103 @@ def dot_is_another_marks_ink(ev: Any, box_row: Any, own_head_subject: Any = None
     if got is None:
         return None
     return {"dot": key, **got}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.663 rule C (flag `OMR_SPECK_IS_NOT_A_DOT`, default OFF). STAGED ADJUDICATE, the dot joins (`rhythm._attached_dots`, for a note and for
+# a rest) and the dot seen beside a plain note (`reconcile_unjoined_dots`). THE RULE, as a musician says it: an augmentation dot is a round blot
+# about a third of a notehead across, in the space beside its note. A speck a fifth of a notehead across or less is not a dot, whatever the detector
+# says. NEVER: a mark of a dot's size is refused for being small (every real dot joined on both publishers' truth pages is a quarter of a head or
+# more); never on one reading of the ink alone -- BOTH readings of the dot's own ink must find a speck: the page-wide pass's ink of the mark
+# (`Q.PAGE_MARK` `ink_px`, page raster; none at all counts as a speck there) and the cell raster's (`Q.DOT_STROKE_INK` `ink_px`, staff lines
+# erased); never where the page's own notehead size is not read (`Q.PAGE_SIZE` black, else the note's own trimmed head height) or a reading is
+# missing (silent: the dot is judged as today). CAUSE (2.660 study, holdouts 5, 12, 19, 15/17, and Trumpet bar 250's rest; the full-size Litolff
+# plate is worn): specks, the broken end of a tie and a piece of a broken natural sign were boxed as dots (scores 0.26-0.41) and joined; the
+# detector's SCORE does not separate them from real dots (19 real Brahms dots score under 0.45), the size of the ink does. The size is read from the
+# dot's OWN INK (never its box): the box only says where to look and gives the frame (page px per cell px). The cut stands beside the rule: a
+# speck is at most `SPECK_MAX_SHARE_OF_HEAD` of a notehead's height across (the ink's area as a round blot's diameter). OURS, not Sean's: his
+# facts speak of a dot's place, not its size, until he has seen the speck sheet (2.660 sheet 3).
+# ─────────────────────────────────────────────────────────────────────────────
+SPECK_IS_NOT_A_DOT_ENV = "OMR_SPECK_IS_NOT_A_DOT"
+SPECK_REASON = "speck_is_not_a_dot"
+SPECK_MAX_SHARE_OF_HEAD = 0.2
+
+
+def speck_is_not_a_dot_enabled() -> bool:
+    """`OMR_SPECK_IS_NOT_A_DOT` (ROADMAP 2.663 rule C), default OFF (allow-list: 1/true/yes/on). ADJUDICATE only."""
+    return os.environ.get(SPECK_IS_NOT_A_DOT_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def blot_diameter(ink_px: Any) -> Optional[float]:
+    """The diameter of a round blot of `ink_px` pixels (its own unit); 0.0 for no ink, None for no reading."""
+    import math
+    try:
+        n = float(ink_px)
+    except (TypeError, ValueError):
+        return None
+    return math.sqrt(4.0 * n / math.pi) if n > 0 else 0.0
+
+
+def is_a_speck(page_ink_px: Any, page_space_px: Optional[float], cell_ink_px: Any, cell_space_px: Optional[float],
+               head_height_sp: Optional[float]) -> Optional[Dict[str, Any]]:
+    """PURE. 2.663 rule C. `{"page_share", "cell_share", "head_height_sp"}` where BOTH readings of the dot's own ink are a speck -- a round blot at
+    most `SPECK_MAX_SHARE_OF_HEAD` of the page's notehead height across -- else None (a reading missing, the head size unread, or either reading
+    of a dot's size)."""
+    if not head_height_sp or head_height_sp <= 0 or not page_space_px or page_space_px <= 0 or not cell_space_px or cell_space_px <= 0:
+        return None
+    dp, dc = blot_diameter(page_ink_px), blot_diameter(cell_ink_px)
+    if dp is None or dc is None:
+        return None
+    sp_, sc_ = dp / page_space_px / head_height_sp, dc / cell_space_px / head_height_sp
+    if sp_ <= SPECK_MAX_SHARE_OF_HEAD and sc_ <= SPECK_MAX_SHARE_OF_HEAD:
+        return {"page_share": round(sp_, 3), "cell_share": round(sc_, 3), "head_height_sp": round(float(head_height_sp), 3)}
+    return None
+
+
+def _page_head_height(ev: Any, page: int, head_subject: Any = None) -> Tuple[Optional[float], str]:
+    """The page's own black notehead height (`Q.PAGE_SIZE`, the page's then the document's), else the note's own trimmed head (`Q.HEAD_INK`
+    extent, one head), in staff spaces; (None, "cannot_tell") where neither is read."""
+    for sub, src in ((R.page(int(page)), "page"), (R.DOCUMENT, "document")):
+        for row in ev.rows(Q.PAGE_SIZE, subject=sub):
+            d = getattr(row, "detail", None) or {}
+            if getattr(row, "value", None) == "black" and d.get("kind") == "black":
+                h = (d.get("height_sp") or {}).get("median")
+                if h:
+                    return float(h), src
+    if head_subject is not None:
+        hi = ev.rows(Q.HEAD_INK, subject=head_subject)
+        if hi and hi[-1].value in ("filled", "hollow"):
+            d = hi[-1].detail or {}
+            ext = d.get("extent_sp")
+            if ext and len(ext) > 1 and not d.get("not_one_head") and ext[1]:
+                return float(ext[1]), "own_head"
+    return None, "cannot_tell"
+
+
+def dot_is_a_speck(ev: Any, box_row: Any, head_subject: Any = None, head_height: Optional[Tuple[Optional[float], str]] = None) -> Optional[Dict[str, Any]]:
+    """2.663 rule C, asked of the dot box `box_row` (its `Q.GLYPH_BOX` row) for the event `head_subject` (a note, a rest, or None). Returns None
+    where the switch is off or the dot is not a speck (module note above `SPECK_IS_NOT_A_DOT_ENV`); else `{"dot", "page_share", "cell_share",
+    "head_height_sp", "head_from", "reason_word"}`. Facts read, all GATHER's: `Q.PAGE_MARK`, `Q.DOT_STROKE_INK`, `Q.CELL_STAFF_SPACE`,
+    `Q.PAGE_SIZE`, `Q.HEAD_INK`."""
+    if not speck_is_not_a_dot_enabled() or box_row is None:
+        return None
+    sub = box_row.subject
+    v = box_row.value
+    bb = (box_row.detail or {}).get("bbox_page_px")
+    if not isinstance(v, (list, tuple)) or len(v) < 5 or not bb or len(bb) != 4 or not v[3]:
+        return None
+    pm = [r for r in ev.rows(Q.PAGE_MARK, subject=sub) if ((r.detail or {}).get("family") == "dot")]
+    di = ev.rows(Q.DOT_STROKE_INK, subject=sub)
+    sp = ev.rows(Q.CELL_STAFF_SPACE, scope=Scope.SELF_AND_ANCESTORS, subject=sub.at(Kind.CELL))
+    if not pm or not di or not sp:
+        return None
+    try:
+        cell_sp = float(sp[-1].value)
+        k = (float(bb[2]) - float(bb[0])) / float(v[3])       # the box's frame: page px per cell px (the box only says where, and in which frame)
+    except (TypeError, ValueError, ZeroDivisionError):
+        return None
+    h, src = head_height if head_height is not None else _page_head_height(ev, sub.page, head_subject)
+    got = is_a_speck((pm[-1].detail or {}).get("ink_px"), cell_sp * k, (di[-1].detail or {}).get("ink_px"), cell_sp, h)
+    if got is None:
+        return None
+    return {"dot": sub.to_key(), **got, "head_from": src, "page_mark_why": (pm[-1].detail or {}).get("why"), "reason_word": SPECK_REASON}

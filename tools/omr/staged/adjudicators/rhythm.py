@@ -1760,6 +1760,24 @@ def _dot_page_context(ev: Evidence, cell, dot_box_row, dot_box, space, boxes):
             "neighbour_heads": neighbour}
 
 
+def _speck_head_height(ev: Evidence, box_row) -> Tuple[Optional[float], str]:
+    """2.663 rule C: the page's own black notehead height (`Q.PAGE_SIZE`: the page's, then the document's), else the note's own trimmed head height
+    (`Q.HEAD_INK` extent, one head), in staff spaces -- the size a speck is measured against. (None, "cannot_tell") where neither is read."""
+    from .. import record as _rec
+    for sub, src in ((_rec.page(int(box_row.subject.page)), "page"), (DOCUMENT, "document")):
+        for row in ev.rows(Q.PAGE_SIZE, subject=sub):
+            d = row.detail or {}
+            if row.value == "black" and d.get("kind") == "black" and (d.get("height_sp") or {}).get("median"):
+                return float(d["height_sp"]["median"]), src
+    hi = ev.rows(Q.HEAD_INK)
+    if hi and hi[-1].value in ("filled", "hollow"):
+        d = hi[-1].detail or {}
+        ext = d.get("extent_sp")
+        if ext and len(ext) > 1 and ext[1] and not d.get("not_one_head"):
+            return float(ext[1]), "own_head"
+    return None, "cannot_tell"
+
+
 def _attached_dots(ev: Evidence, cell, head_box, space, raw=False, refused=None, note=False):
     """The augmentation dots belonging to THIS notehead.
 
@@ -1928,6 +1946,14 @@ def _attached_dots(ev: Evidence, cell, head_box, space, raw=False, refused=None,
         if best == mine or (best is not None and best in twins_of_mine):
             # ROADMAP 2.598 r2 (`OMR_DOT_NEVER_ANOTHER_MARKS_INK`, ON since 2026-12-18): ink already read as another mark -- a rest, a tie or slur, a word or
             # letter, a notehead -- is never also a note's dot. Never refuse a dot because a box lies over it: the ink itself must be the other mark's.
+            # ROADMAP 2.663 rule C (`OMR_SPECK_IS_NOT_A_DOT`): a speck a fifth of a notehead across or less, by both readings of its own ink, is
+            # not a dot -- for a note and for a rest alike
+            speck = _aug_join.dot_is_a_speck(ev, box_row, ev.subject, head_height=_speck_head_height(ev, box_row)) \
+                if _aug_join.speck_is_not_a_dot_enabled() else None
+            if speck is not None:
+                if refused is not None:
+                    refused.append(speck)
+                continue
             other = _aug_join.dot_is_another_marks_ink(ev, box_row, ev.subject) if (note or refused is not None) else None     # a NOTE's dots only
             if other is not None:
                 if refused is not None:
@@ -3238,6 +3264,74 @@ def _paper_beside_the_head(ev: Evidence, head_box, space) -> bool:
     return not (hi is not None and hi.get("value") == "hollow")
 
 
+#: ROADMAP 2.663 rule B (`OMR_HAIR_OF_WHITE_IS_NOT_A_HALF`, default ON, landed 2026-12-25 on landing run 9). STAGED ADJUDICATE, the head's fill. THE RULE, as a musician says it: a half
+#: note's head is open -- an oval of paper inside a ring. A white streak or speck in a black head is wear. Where the white in a black-classed head is
+#: only a hair over what makes a head open, the head is NOT read as a half from that alone: it is quarter-or-half, written GUESSED (blue) with both
+#: values as candidates and the quarter chosen (the box names a black head and the white does not plainly say otherwise). NEVER: a head is made a
+#: half on a hair's margin, by either fill reader; a head whose white is plainly a hole (the head's own ink holds an opening of a half's size,
+#: `WHITE_INSIDE_SLIT_MIN`) is never made black by this; never a head a beam or flag is read on (that says black already, 2.43); never a box the
+#: detector classed half or whole (its class, not its white, made it hollow). CAUSE (2.660 study, holdouts 3, 9, 22; Litolff full size, worn plate):
+#: the first fill reader's `rows_share >= 0.18` settled a half on a stem by 0.0006-0.055, before any beam or flag was read; the black stem-mate was
+#: then overwritten from it (10, 23). A CUT-OFF MEASURED ON OUR PLATES (black-classed heads read hollow by under 0.06: 3 wrong, 0 right; on the
+#: second reader, black-classed heads hollow by under 0.06: the same holdouts, no right half), so it only NARROWS (written blue), never decides
+#: (CLAUDE.md 4.7; DECISIONS 2026-10-28: a black head the fill reader READ is never overturned). Values: both margins are read from the head's own ink
+#: (`Q.NOTEHEAD_INK` interior white; `Q.HEAD_INK`'s trimmed head).
+HAIR_OF_WHITE_ENV = "OMR_HAIR_OF_WHITE_IS_NOT_A_HALF"
+HAIR_OF_WHITE_RULE = "hair_of_white_is_not_a_half"
+HAIR_OF_WHITE_MARGIN_MAX = 0.06      # over the first reader's cut (`HEAD_INTERIOR_WHITE_HOLLOW_MIN`), and the second reader's own margin
+
+
+def hair_of_white_enabled() -> bool:
+    """`OMR_HAIR_OF_WHITE_IS_NOT_A_HALF` (ROADMAP 2.663 rule B), default ON, landed 2026-12-25 (landing run 9): ON unless set to 0, false, no or off; unset and empty are ON. ADJUDICATE only."""
+    return os.environ.get(HAIR_OF_WHITE_ENV, "").strip().lower() not in ("0", "false", "no", "off")
+
+
+def _plainly_a_hole(hi: Optional[Dict[str, Any]]) -> bool:
+    """2.663 rule B's never: the head's own trimmed ink reads hollow with an opening of a half's size (2.400's own bound) -- the white is a hole."""
+    return bool(hi is not None and hi.get("value") == "hollow" and hi.get("slit") is not None and float(hi["slit"]) >= WHITE_INSIDE_SLIT_MIN)
+
+
+def white_is_a_hair(head_first: Optional[Dict[str, Any]], hi: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """PURE. 2.663 rule B: `{"reader", "margin", ...}` where the head's hollow reading rests on a hair of white -- the first reader's hollow
+    (`head_first`, 2.148's own read, not a located or bridged box) by under `HAIR_OF_WHITE_MARGIN_MAX` over its cut, or, where the first reader read
+    nothing, the second reader's (`hi`, `Q.HEAD_INK`) hollow by under the same margin -- and the white is not plainly a hole. None otherwise."""
+    if _plainly_a_hole(hi):
+        return None
+    if head_first is not None and head_first.get("fill") == "hollow" and not head_first.get("not_head_sized") \
+            and not head_first.get("head_ink_hollow") and head_first.get("margin") is not None \
+            and float(head_first["margin"]) < HAIR_OF_WHITE_MARGIN_MAX:
+        return {"reader": "first", "margin": head_first.get("margin"), "rows_share": head_first.get("rows_share"),
+                "own_ink": (hi or {}).get("value"), "own_margin": (hi or {}).get("margin"), "own_slit": (hi or {}).get("slit")}
+    if hi is not None and hi.get("value") == "hollow" and hi.get("margin") is not None and float(hi["margin"]) < HAIR_OF_WHITE_MARGIN_MAX \
+            and (head_first is None or head_first.get("fill") != "black"):
+        return {"reader": "second", "margin": hi.get("margin"), "own_slit": hi.get("slit"),
+                "first_fill": (head_first or {}).get("fill"), "first_margin": (head_first or {}).get("margin")}
+    return None
+
+
+#: ROADMAP 2.663 rule H (`OMR_HOOK_COUNT_ALONE_IS_GUESSED`, default OFF). STAGED ADJUDICATE, the flag. THE RULE, as a musician says it: a flag's hooks
+#: counted off the ink at the stem's tip where the detector drew no flag box are a reading below the bar for plain -- the count is written as it
+#: is, GUESSED (blue), with the reading one hook fewer beside it. NEVER changes a value; never where a flag box read the flag (its count is then the
+#: box's or the box's tie broken by the hooks). CAUSE (2.660 study, group D): the hook count with no flag box is right 21 of 23 on his truth pages
+#: (Litolff carried, Brahms) -- a slur or tie starting at the stem's end is counted as a hook (holdouts 30, 40). The value is the ink's count.
+HOOK_COUNT_ALONE_ENV = "OMR_HOOK_COUNT_ALONE_IS_GUESSED"
+HOOK_COUNT_ALONE_RULE = "hook_count_alone_is_guessed"
+
+
+def hook_count_alone_enabled() -> bool:
+    """`OMR_HOOK_COUNT_ALONE_IS_GUESSED` (ROADMAP 2.663 rule H), default OFF (allow-list: 1/true/yes/on). ADJUDICATE only."""
+    return os.environ.get(HOOK_COUNT_ALONE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def hook_count_alone_guess(value: Dict[str, Any], fewer_written: Optional[float], fewer_beats: Optional[float]) -> Dict[str, Any]:
+    """PURE. 2.663 rule H: the blue guess a counted hook carries -- `value` chosen, the reading one hook fewer beside it (none below no hooks)."""
+    plain = {k: value[k] for k in ("beats", "written", "dots", "beam_levels")}
+    cands = [dict(plain, support=2.0)]
+    if fewer_written is not None:
+        cands.append(dict(beats=fewer_beats, written=fewer_written, dots=plain["dots"], beam_levels=int(plain["beam_levels"]) - 1, support=1.0))
+    return {"rule": HOOK_COUNT_ALONE_RULE, "chosen": plain, "marks_blue": True, "files_under": str(Q.DURATION), "candidates": cands}
+
+
 HOLLOW_HEAD_WINS_ENV = "OMR_HOLLOW_HEAD_WINS"
 HEAD_READS_DISAGREE_RULE = "head_reads_disagree"
 
@@ -3281,8 +3375,8 @@ def _with_head_ink_guess(ruling: Ruling) -> Ruling:
     if not isinstance(v, dict) or not head_ink_consumer_enabled() or v.get("is_rest"):
         return ruling
     d = ruling.detail or {}
-    if (d.get(HEAD_INK_GUESS_KEY) or {}).get("rule") == FLAG_INK_RULE:
-        return ruling         # ROADMAP 2.615: the flag read from its own ink is already written GUESSED (blue); `head_ink_not_one_head` marks nothing and must not take its place (pocket Litolff p4 4/1/3/12/5)
+    if (d.get(HEAD_INK_GUESS_KEY) or {}).get("rule") in (FLAG_INK_RULE, HAIR_OF_WHITE_RULE, HOOK_COUNT_ALONE_RULE):
+        return ruling         # ROADMAP 2.615: the flag read from its own ink is already written GUESSED (blue); `head_ink_not_one_head` marks nothing and must not take its place (pocket Litolff p4 4/1/3/12/5); 2.663 rules B and H likewise carry their own guess
     if (d.get(BEAM_KEEPS_HEAD_BLACK_KEY) or {}).get("acted") and ruling.reason == BEAM_KEEPS_HEAD_BLACK_REASON:
         return ruling         # ROADMAP 2.634: the beam joined to its stem kept the head black; the hollow fill reading it overrode is on the detail
     hi, hf = d.get("head_ink"), d.get("head_fill_first") or {}
@@ -4966,7 +5060,9 @@ def _beam_keeps_head_black_inputs(ev: Evidence, cell, head_box, one_beam: Option
                    # ROADMAP 2.402 (`OMR_BEAMS_READ_ON_THE_PAGE`, built OFF, now default ON): the beams the stem's tip carries, read once on the page from the band ink
                    Q.BEAM_INK_AT_STEM,
                    # ROADMAP 2.634 (`OMR_BEAM_ON_THE_STEM_KEEPS_THE_HEAD_BLACK`, LANDED ON 2026-12-24, default ON): a tremolo stroke on the head's stem keeps a hollow head hollow
-                   Q.STEM_SLASH),
+                   Q.STEM_SLASH,
+                   # ROADMAP 2.663 rule C (`OMR_SPECK_IS_NOT_A_DOT`): the dot's own ink on the page and in the cell, and the page's notehead size
+                   Q.PAGE_MARK, Q.DOT_STROKE_INK, Q.PAGE_SIZE),
     scope=Kind.GLYPH,
     # ⚠️ `Q.STEM_SLASH` JOINS AT ROADMAP 2.71: a beam stroke that is a read
     # tremolo slash's own ink is not counted (`_not_a_slash`), so the level,
@@ -5028,7 +5124,9 @@ def _beam_keeps_head_black_inputs(ev: Evidence, cell, head_box, one_beam: Option
            # ROADMAP 2.402 (flag `OMR_BEAMS_READ_ON_THE_PAGE`): the beams each stem end carries, read once on the page from the band ink.
            Q.BEAM_INK_AT_STEM,
            # ROADMAP 2.634 (flag `OMR_BEAM_ON_THE_STEM_KEEPS_THE_HEAD_BLACK`): the tremolo stroke on the head's stem (the rule's first never).
-           Q.STEM_SLASH),
+           Q.STEM_SLASH,
+           # ROADMAP 2.663 rule C (`OMR_SPECK_IS_NOT_A_DOT`): the dot's own ink on the page and in the cell, and the page's notehead size
+           Q.PAGE_MARK, Q.DOT_STROKE_INK, Q.PAGE_SIZE),
     reasons=("no_stem_joined", "whole_class_filled_or_stemmed", "whole_class_on_a_stem", "whole_class_filled_on_a_stem", "open_head_flag_contradiction", "second_hollow_confirmed", "second_hollow_unclear", "second_only_hollow", "second_hollow_refuted_by_ink",
              "second_hollow_contradicted_by_marks", "second_only_no_independent_evidence",
              "head_and_marks", "beams_ambiguous", "flags_disagree",
@@ -5310,6 +5408,19 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
                                if white_inside_the_head_enabled() and head_reads_disagree is None else head_reads_disagree)
         if hollow_head_never_a_quarter_enabled() and head_reads_disagree is None:       # ROADMAP 2.418 (a): the box read black on the rim
             head_reads_disagree = _hollow_head_never_a_quarter(ev, head_ink_read, head_first, refused, refusal, bool(first_stems))
+        # ROADMAP 2.663 rule B (`OMR_HAIR_OF_WHITE_IS_NOT_A_HALF`): where a fill reader above is about to make this black head a half, and its
+        # white is only a hair (`white_is_a_hair`), the head is wear, not open: quarter-or-half, written blue with the quarter chosen.
+        if hair_of_white_enabled() and not refused and head_first is not None:
+            _makes_half = head_first.get("fill") == "hollow" or (
+                head_reads_disagree is not None and not head_reads_disagree.get("black_chosen")
+                and (head_reads_disagree.get("box_fill") is None or head_reads_disagree.get("half_chosen")))
+            _hair = white_is_a_hair(head_first, head_ink_read) if _makes_half else None
+            if _hair is not None and ((head_ink_read or {}).get("row") or head_first.get("row")):
+                head_first = {**head_first, "fill": None, "head_ink_hollow": False, "hair_of_white": _hair}
+                head_reads_disagree = {"box_fill": "black", "box_rows_share": head_first.get("rows_share"),
+                                       "own_ink": (head_ink_read or {}).get("value"), "own_slit": (head_ink_read or {}).get("slit"),
+                                       "head_ink_row": (head_ink_read or {}).get("row") or head_first.get("row"), "has_stem": bool(first_stems),
+                                       "rule": HAIR_OF_WHITE_RULE, "black_chosen": True, "hair": _hair}
         if head_first is not None and head_first["fill"] == "hollow" and first_stems:
             base = _HEAD_BEATS["noteheadHalf"]
             hollow = True
@@ -5791,10 +5902,15 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         counted, lo, hi = _stem_tip_hook_count(tip_ink_rows)
         if counted is not None:
             t = _at_level(counted)
-            return Ruling(value={"beats": _scale(t, ratio, ev), "written": t,
-                                 "dots": n_dots, "beam_levels": counted},
+            _hv = {"beats": _scale(t, ratio, ev), "written": t, "dots": n_dots, "beam_levels": counted}
+            # ROADMAP 2.663 rule H (`OMR_HOOK_COUNT_ALONE_IS_GUESSED`): a hook count no flag box agrees with is a guess -- written blue, value
+            # unchanged, the one-hook-fewer reading beside it (`hook_count_alone_guess`)
+            return Ruling(value=_hv,
                           reason="hooks_counted", used=tuple(used),
-                          detail={**shared, "hooks_counted": counted})
+                          detail={**shared, "hooks_counted": counted,
+                                  **({HEAD_INK_GUESS_KEY: hook_count_alone_guess(_hv, _at_level(counted - 1) if counted >= 1 else None,
+                                                                                 _scale(_at_level(counted - 1), ratio, ev) if counted >= 1 else None)}
+                                     if hook_count_alone_enabled() else {})})
         cands = []
         for level in range(lo, hi + 1):
             t = _at_level(level)
@@ -5979,8 +6095,8 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
         used.append(head_reads_disagree["head_ink_row"])
         used.extend(x_ for x_ in head_reads_disagree.get("stem_used", ()) if x_ not in used)
         half, black = (_fill_candidates(("half", "black"), n_dots, ratio, ev, {"half": 1.0, "black": 1.0}))
-        chosen, other = ((half, black) if head_reads_disagree.get("box_fill") is None or head_reads_disagree.get("half_chosen")
-                         else (black, half))
+        chosen, other = ((half, black) if (head_reads_disagree.get("box_fill") is None or head_reads_disagree.get("half_chosen"))
+                         and not head_reads_disagree.get("black_chosen") else (black, half))
         plain = {k: chosen.value[k] for k in ("beats", "written", "dots", "beam_levels")}
         guess = {"rule": head_reads_disagree.get("rule", HEAD_READS_DISAGREE_RULE), "chosen": plain, "marks_blue": True, "files_under": str(Q.DURATION),
                  "candidates": [dict(plain, support=1.0), dict({k: other.value[k] for k in plain}, support=1.0)],
