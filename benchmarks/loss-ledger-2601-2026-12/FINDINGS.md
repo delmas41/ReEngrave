@@ -8707,3 +8707,66 @@ space; the tiles show no clef; two of the probe's own short scripts overlapped i
 **NEXT.** The night comparison counts "head a line or space off" at 33 first losses + 28 hanging on Litolff -- more than these far
 chord notes. Round 11 takes its population from the note-by-note stage table (ROADMAP 2.679) when that reports, so the round aims at
 the whole cause, not the 11 notes left here.
+
+## PROBE DG, ROUND 5 (2026-12-26 16:50; ROADMAP 2.677) -- THE MOVEMENT SUPPLIES ONLY THE SIGN A PAGE LACKS; AND THE SIGN'S HEIGHT FROM ITS OWN INK AT THE OWNER DECISION
+
+Read-only probe (Opus). Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-DG-r5/` (`r5lib.py`, `p1.py`, `p2pool.py`, `p3read.py`, `score5.py`, `score_fs.txt`, `score_sym_*.txt`,
+`score_b_*.txt`; stroke weight `stroke3.py`; the owner replay `own4.py`, `score_own4.py`, `score_own4.txt`; sheets `sheet_lose_*.png`).
+The manager read `score_own4.txt` (it shows the height replacement's 7 changed owner answers, 5 onto his note, 0 right changed, Brahms
+0 of 241) and the narrow-form lines of `score_fs.txt`; the other counts are the probe's, NOT recounted.
+
+**CAUSE (the probe's).** Right signs lost when a shape comes from other pages fail for two different reasons, and the module's likeness
+test catches neither. WRONG SHAPE (Brahms): a page's three sign shapes are judged against each other; once one comes from another page
+they no longer tell each other apart on this page's ink (page 1's sharp on page 4 stalls page 4's naturals). WRONG YARDSTICK (Litolff
+page 2): the pass bars measured on bolder pages are too strict for page 2's light print. The one form that changed no right sign: take
+ONLY THE SIGN A PAGE LACKS and replace none of its own shapes.
+
+**PROCESS LESSON.** A borrowed shape is two things, its picture and its yardstick (pass bars); round 4 tested them together. A likeness
+test has to run both ways.
+
+**Harness check (RAN).** Matches round 4's record-matched rows on every row (Litolff 553/553, Brahms 361/361, Novello 99/99).
+
+**1. Pool only pages that print a sign alike: FAILS in every form.** One-way test: Brahms leave-out control loses about 80 right on page
+4 (page 4 passes into page 1's sharp because its own sharps vary widely); Litolff reads 8 of the 25 lost but 8 right go silent (the 5
+page-2 flats pass the test at 0.688 against a cut of 0.669; 3 page-5 naturals stalemate), control 9 lost. Two-way test: Brahms passes
+(only flats pooled; 1 right silent, 3 read, 0 named another sign) but Litolff is worse (12 right lost, 14 in the control).
+Picture against yardstick: Brahms own pictures with the other page's bars lose 0 of 229, the other page's pictures with own bars lose
+about 107 (the SHAPE); Litolff own pictures with the movement's bars lose 15 (the YARDSTICK), the movement's pictures with own bars lose
+3, read 10 of the lost, and name 7 signs where none is printed. Stroke weight (page 2 flats 6 px against 7; page 5 sharps the bold
+ones, 9 px): thinning to centre lines does not bring page 2 closer; it matters only through the pass bars. DEAD as a general pooling.
+
+**2. THE NARROW FORM SURVIVES (rule A).** "Where a page prints too few of one sign to learn its shape, that sign's shape comes from the
+other pages of the same printing, at its one usual size, scaled to the page's staff space. The page keeps its own shapes for the signs
+it prints, its own yardstick, and learns on itself where signs stand." Nevers: never another printing or publisher; never replace a
+shape the page has; never a second size; never borrowed places or pass bars. Litolff (pages 1-3 lack a sharp shape): reads his sign on
+5 of the 25 lost (Viola 54 and Violin 101 plain; Oboes 21, Viola 84, Clarinet 101 joined, so still blue); of his 259 right signs 0
+change (79 guesses become plain or joined, same sign); named as another sign 0; in the written file 1 wrong becomes right (Viola 54),
+0 right become wrong. Brahms: no page lacks a sign -- ITS CONTROL CANNOT FAIL ON BRAHMS. Novello (a look): page 5 lacks a natural; 36
+flat guesses become plain flats, 4 become "cannot tell natural/flat". OPEN POINT: on 5 notes his truth shows no printed sign but the
+page reader already guessed one and this form firms it (Violin I 35, Bassoons 81 -- written E double-flat --, Oboe 94, Bassoon 84,
+Contrabass 90): a look at the print is owed before anything lands. Feeds GATHER, `ink_shape_layer` (the type case passed to
+`read_page` / `read_signs_before_notes`). Values: shape -- ink from other pages; size, places, bars -- ink from this page. Lane size 5
+at the reader, 1 in the file.
+
+**3. THE SIGN'S HEIGHT FROM ITS OWN INK AT THE OWNER DECISION (rule B).** The 12-25 gather was rebuilt and adjudication replayed to the
+owner decision on 2,106 accidental boxes: 0 differ from the record. One box-read value at a time replaced by its filed ink value:
+- height from the centre of the fitted whole shape (2.653) against the page's learned place for that sign: Litolff 7 owner answers
+  move -- 5 onto his note (Clarinet 155 G-sharp 4, one of the 25 lost; Bassoon 157, Viola 298, Bassoon 211, Violin 220), 0 off a
+  right note, 2 become "cannot tell which note" (Violin 101's wrong flat becomes unread); Brahms 0 of 241 change;
+- height from 2.638's body place: Litolff +2, 0, 0; Brahms 0 of 537;
+- right and left edges from ink: 0 owners change on either publisher;
+- kind from the page-shape reader: 1 right changed (Violin 292, round 2's dead case) -- DEAD; kind from the own-ink reader: no note of his;
+- the head side from the head's ink: NOT RUN.
+Rule: "A sign alters the note at whose height its own ink stands, measured from the middle of its whole shape and where this page
+prints that sign beside its note." Never from the box top plus a fixed share of its height; where no ink reading is tied to the box,
+today's answer stands and says so. Dry run: reads 5, changes 0 right, invents 0 -- counted AT THE OWNER DECISION, not in the written
+file; its control cannot fail on Brahms (0 change). Feeds ADJUDICATE, `adjudicate_accidental_owner`. A different value from round 1's
+open-middle height (dead), with a different result. Lane size 5.
+
+**Of the 11 lost signs whose sign the record already holds,** the owner decision reaches only Clarinet 155; the rest are joins and
+absorbed boxes (a sign sharing ink with a barline, a second sign or a stacked sharp) -- that leftover goes to the loss ledger by its
+own cause.
+
+**NOT RUN / NOT VERIFIED.** Brahms page 0, Novello page 8; extra Litolff pages for shapes; the head-side replacement and any
+combination; no written file regenerated (file counts are dry runs on the 12-25 file); the page-2 barline observation and the 5
+"no sign in his truth" notes are the probe's look; Brahms rests on two pages.
