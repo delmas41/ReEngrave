@@ -6977,3 +6977,40 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - NOT VERIFIED (the probe's list): why the whole read still loses 5 Litolff page-turn ties; the Brahms whole-read outcome;
   Litolff p5 Violin's EXPORT refusal; the Brahms p4 Viola stack; Novello in detail. Sheet for Sean (boundary cases, no
   counterexample): `out/print/questions-1225/curve_leaving_system_1.png`. Scratch `probe-DA/`.
+
+## THE SCORERS SET ASIDE A TIE OR SLUR WHOSE OTHER END WAS NOT LOADED (ROADMAP 2.668, 19:07): built on branch `lane-2.668` (ae552181f), not landed; first losses 552 -> 528
+- CAUSE (the lane's): the daytime reads load chosen pages; a tie of his that leaves the last system of a loaded page for a page
+  the read never loaded can never be joined, and the scorers counted it as a lost tie. PROCESS LESSON: the lost ties were a
+  property of the test, not of the reader; a scorer says which systems the read holds -- from the bars the written file itself
+  holds -- before it counts anything against the reader.
+- WHAT WAS BUILT (a Sonnet agent; scorers only, no pipeline code, no switch): `bar_truth.py` -- new `_last_cells`, `arc_edge`,
+  `_leaving_ties`, `_aside_counts`, `other_end_line`; `score_file` files no tie item for a truth-tied note that leaves a system
+  whose following system the file does not hold, and keeps it in `other_end_not_loaded`; `score_slurs` marks an unpaired start
+  or stop as leaving or entering; the line "other end not loaded" prints even at 0 in `compare`, `score` and the lane report's
+  BAR TRUTH CHECK. `loss_ledger.py` carries the count and files no row. One paragraph in `docs/measuring.md`. The ledger rows
+  come from `bar_truth.score_file`, so one fix covers the bar comparison, the lane report and the loss ledger.
+- HARDENED on the manager's read of the branch: the system's last bar is the further of his last answered bar and the file's
+  own last bar there, so a truth cut short inside a system never sets a tie aside whose other end is loaded.
+- TESTS (`test_bar_truth_2_668.py`, 11 tests on real staves cut from the fresh reads and his bars): Litolff p1 Flutes bar 48 set
+  aside and bars 44-46 counted; the same ties counted once p2's bars are in the file; p3 Violin bar 112 set aside; p5 Violin
+  bar 157 (both systems on one page) stays counted, and is set aside only when system 1 is cut from the file; Brahms p4 Flute
+  bar 78 slur start and Violin bar 59 stops set aside; a slur to the next system of the same page stays an item. The lane says
+  each failed on the unpatched scorer. One older test (`test_bar_truth_2_475`, a one-bar page) was given a second bar. The
+  lane's lines: bar-truth, loss-ledger and lane-report tests 339 passed; `staged.check` TOTAL 253; docindex clean; whole fast
+  tier NOT run. RUN BY THE MANAGER on the branch: the 2_668 file 11 passed.
+- THE LEDGER ON THE FRESH READS, old -> new (the lane's run with patched copies, scratch `l2668/ledger/`; the table's closing
+  lines read by the manager: "fs 363 202 / bra 165 66"):
+
+  | | full-size Litolff | Brahms |
+  |---|---|---|
+  | tie first losses | 46 -> 32 | 17 -> 7 |
+  | cause "tie not joined" | 52 -> 38 | 18 -> 8 |
+  | slur first losses | 52 -> 52 | 29 -> 29 |
+  | all first losses | 377 -> 363 | 175 -> 165 |
+  | set aside: other end not loaded | 15 ties | 10 ties, 8 slurs |
+
+  One hanging row moved (a tie hanging on an unwritten head, itself leaving the page); every other cause is identical. The
+  export's own refusal counters (`edge_to_first_note_*`) count curves the reader traced and so do not equal these.
+- NOT VERIFIED: no page looked at; "the following system is in the read" means the file holds bars there, so a system the
+  reader failed whole would also be set aside (and counted in the line); the Litolff truth is carried.
+- LANDS with the next ready lane, on one shared fast-tier run.
