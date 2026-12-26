@@ -8469,3 +8469,73 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   ladder; and for the eight, how far the staff-side line cuts into the head, counted on right and wrong.
 - NOT VERIFIED: about 15% of Litolff notes did not reproduce exactly; the sheets' place marks look offset on one tile and
   were not read as proof; the head question ran without the reader's claimed-ink checks; cut-offs are the probe's.
+
+## PROBE DG, ROUND 4 (2026-12-26 15:45; ROADMAP 2.677) -- A SIGN'S SHAPE FROM THE WHOLE MOVEMENT: HOLDS ON LITOLFF IN ONE FORM ONLY, FAILS ON BRAHMS
+
+Read-only probe (Opus), testing Sean's ruling of 12-26 ("rather than using an accidental from that page, we should use it from the whole
+movement"). Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-DG-r4/` (harness `pass12.py`, `pass3*.py`, `ctrl4.py`, `lost4.py`; per-page score files `r3_<plate>_p<page>_<arm>.out`;
+sheets below). The manager looked at `loo_litolff_right_lost_0.png` (the 12 right Litolff signs lost with other pages' shapes: the page-2
+flats and the page-7 sharps, as said) and read the tails of the per-page score files; the counts below are the probe's and were NOT recounted.
+
+**CAUSE.** Round 1's "lent everything and got worse" had two causes, neither the shape itself: it lent WHERE A SIGN STANDS AGAINST ITS NOTE
+from other pages along with the shapes; and pooling seven pages leaves enough odd-sized leftovers (5-10) to form a fake SECOND SIZE of the
+natural and the sharp, which makes refusals and natural/sharp stalemates. One size only, the place still learned on the page: Litolff reads
+better. On Brahms page 1 prints its naturals and flats about 7% wider than page 4, and one picture mixed from two pages that print unlike
+each other blurs natural against sharp.
+
+**PROCESS LESSON.** Round 1 changed two things at once (shape and place), so it could not say which failed. Separate them; test each with
+every page left out in turn.
+
+**Size (RAN).** Litolff staff space 30.5-31.0 px (1.6% spread; inside the lend function's own 2% rule, so nothing was rescaled). Sign size in
+staff spaces is the same on every page within about 3% (flat 1.00-1.07 wide x 2.66-2.74 tall; natural 0.72-0.81 x 3.72-3.87; sharp
+1.26-1.31 x 2.97-3.05 on pages with 9 or more sharps). What differs is stroke weight: staff-line thickness 6 px on p2, 7 px on pp5,7,8,9,
+8 px on pp1,3. Brahms pp1,4 both 27.5 px; page 1's natural 0.98 wide against 0.91, its flat 1.09 against 1.02.
+
+**The control that can fail: each page read ONLY with the other pages' shapes** (one size, the page's own places).
+- Litolff, the 259 signs of his that today's reader names right: agrees 247; changes 1 (Bassoon 221 F#4: sharp becomes a blue natural);
+  silent 11 (five p2 flats and one p2 natural -- the light page; five p7 sharps -- bold, three against a barline beside a natural).
+  Sheet: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-DG-r4/loo_litolff_right_lost_0.png`.
+- With the leftover second sizes kept the same control fails badly: 19 right signs change kind, refusals jump from about 12 to 98-292 on
+  some pages.
+- Brahms (each page with the other's shapes): page 1 with page 4's shapes +46 of his signs read; page 4 with page 1's shapes 135 right signs
+  lost (90 silent, 46 stalemates, 14 naturals named sharp). Sheets: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-DG-r4/loo_brahms_right_lost_0.png`, `..._1.png`.
+
+**The movement's shapes against today's** (all pages pooled, one size, places from the page).
+- Litolff, his 259 right signs: agrees 253 (70 of them guess becomes plain on pp1-3), changes 0, silent 6 (five p2 flats, one p7 sharp);
+  +40 signs newly read his kind (30 of them on pages that print their own sharps: the movement's cleaner natural settles natural/flat
+  stalemates on pp5,7,9).
+- The 25 lost Litolff signs: reads his sign on 8 (plain: Viola 54, Violin 101, Clarinet 223, Oboe 231, Violin 229; joined, so still blue:
+  Oboes 21, Viola 84, Clarinet 101); another kind 1 (Clarinet 283, where a sign is already written); silent 16. Clarinets 18 still not read.
+- Written-file dry run: 4 wrong become right, 0 right become wrong; 5 existing guesses on notes with no sign printed become the same kind
+  more firmly, none changes a pitch.
+- **Brahms: worse** -- 76 right naturals become stalemates, 5 are named sharp; none of the Brahms 3 is read. As worded the rule changes
+  about 81 right on Brahms: IT DOES NOT PASS [6.8].
+- Places borrowed from the movement fail every time: 5 right naturals named flat (Violin 170 among them -- round 1's own failure,
+  reproduced), 5 plain sharps named where none is printed.
+- Novello (a look only): p5 has no natural shape; with p4's natural 3-4 flat guesses become natural plain (`/private/tmp/claude-501/s/939606582134/scratchpad/probe-DG-r4/novello_p5_natural_from_p4_0.png`).
+
+**The rule as it would have to read (not passed):** "A sharp, flat or natural is checked against the shape the whole movement of that
+printing gives it, at its one usual size, scaled by the page's staff space; where it stands against its note is learned on the page
+itself." Nevers: never another printing or publisher; never a second size made from the movement's leftovers; never a place taken from
+other pages; never pages that print the sign unlike each other pooled into one picture (this last has no measured test yet; Brahms p1/p4
+shows it is needed). It would feed GATHER, `ink_shape_layer.build_type_case` (the pooled first-size examples passed to
+`read_signs_on_page`; `learn_sign_places` stays per page); `lend_type_case` is the wrong vehicle.
+
+**Crowded signs: DEAD as a separator.** Litolff 142 of 399 right signs carry another mark's claimed ink (barline 21, second sign 90, head
+or other 41) against 7 of the 25 lost (36% vs 28%); Brahms 94 of 375 right, 0 of 3 lost. The barline's ink is already excused in 2.653
+(READ from code). Taking out the ink of signs already read plain on the same staff and asking again: 0 newly named (RAN pp2,5,7,9, 524
+notes; that arm still carried the second sizes and borrowed places). `claim_readout ink` NOT RUN (it loads the prepared page); the
+pipeline's own claimed-ink mask and the 2.653 rows were used.
+
+**"Reading ink always": which values of a sign still come from the box (READ from code, no run).** kind -- the stroke reader inside the box
+seed (`accidental_family.family_row` in `gather.file_accidental_position`), else the detector class; height -- box top + box height x a
+fixed fraction; right edge and left edge -- the row's box edges (`column_right_edge` chains them); the head side of the window -- the
+head's box. For every one the ink value IS filed (2.653 row centre and extent; 2.638 own-ink place) and the deciding function
+(`adjudicate_accidental_owner`) reads the box value.
+
+**NEXT MEASUREMENT (round 5).** Before pooling, test page-to-page likeness of each kind's examples with the module's own likeness test and
+pool only pages that pass; every page left out in turn, both publishers. And the narrow form "only the kind a page lacks, one size, the
+page's own places", which was not run cleanly.
+
+**NOT VERIFIED.** The harness files no copy rows for a head boxed twice; Brahms is two pages; page images are the binarised cache; Novello
+and the crowding categories rest on the probe's look; results pooled per publisher, no per-kind per-page tables; Clarinets 18 not diagnosed.
