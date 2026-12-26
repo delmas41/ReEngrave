@@ -7930,3 +7930,39 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   corrected truth); and SEVEN Litolff lost ties where both ties are bound and the file still loses one -- an EXPORT cause.
 - MACHINE RULES THE LANE SAYS IT BROKE: a 3.8 GB dry run twice without a slot; `pkill` on its own children twice; a 6 GB
   copy that took free disk to 29 GB for a moment (deleted).
+
+## LANE 2.667, THE FROZEN-SAMPLE RECHECK OF RULE A (02:44): on his judged tiles and his answered bars nothing right goes wrong; three of his wrong pitches come right; RULE A READY TO LAND, rule B and part 2 stay OFF
+- Same branch `lane-2.667` at 910640e1d, no code change. STAGED. Whole fast tier NOT run. Why a recheck was owed: rule A
+  acts in GATHER, so the ADJUDICATE replay could not see it (the `acts_in_gather` blind spot, ROADMAP 2.674). The lane
+  re-read every far head on the 20261220-night saved slices (unset re-read equals the saved row on 2,136 of 2,136 Litolff
+  and 2,638 of 2,638 Brahms heads), then ran the five stages on those slices twice, rule A unset and ON.
+- CAUSE AND PROCESS LESSON (the lane's): a GATHER-side switch is scored on the EXPORTED file of a re-gathered arm, never on
+  the reader's rows alone -- a row change does not always reach the file (three Brahms p12 heads became refusals and the
+  file still says C3 plain in both arms, because the written pitch comes from elsewhere).
+- CHECKED BY THE MANAGER on the lane's files `l2667/fzfarm/fz{lit,bra}.{base,A}.musicxml`, outputs kept in
+  `mgr-check/2667.*.txt`: (1) his answered bars, corrected 12-24 truth copy, both files found by place -- pocket Litolff
+  pages 2, 4, 6, 8, 9, 10: every kind right -> wrong 0, unwritten -> wrong 0, pitch wrong -> right 2 (p10 Violin bar 276
+  F3 -> G3; p10 Viola bar 295 B-flat2 -> C3); Brahms pages 4, 5: all 0, pitch wrong -> right 1 (p4 Bassoon bar 62 E-flat4
+  -> D-flat4). (2) his judged tiles (`judged score-file`): both plates "RIGHT -> WRONG 0 | right -> marked ... 0 | right ->
+  not written 0 | ... other changes 0". (3) the control that can fail: with a planted fault (`--plant drop:7`) the same
+  command lists right -> not written rows, so its zero is a real zero.
+- WHAT MOVES IN THE FILE (the lane's counts): Litolff nine pages -- red 82 -> 82, notes not written 2,010 -> 2,010, blue
+  1,369 -> 1,369, two pitches (both above, both his); one blue mark moves from p2 (Trumpets bar 18 G3 now plain, right) to
+  p10 (the Viola chord's upper note, wrong D3 in both arms against his E-flat3, now blue). Brahms pages 4, 12, 14, 19, 25
+  -- red 66 -> 66, notes not written 2,883 -> 2,883, blue 651 -> 646, six pitches; on p12 an arc between two now-equal
+  pitches became a tie and one red "arc: ends not joined" note went away.
+- NOT CHECKED BY ANY ANSWER OF HIS: five plain pitch changes on Brahms pages with no truth (p12 E-flat6 -> D-flat6 twice
+  and D6 -> D-flat6; p14 C-flat6 -> B-flat5; p19 E-flat4 -> D-flat4) -- each one line or space the same way as every case
+  his truth covers. The manager's look at the lane's crops `fz_bra1.png` / `fz_bra2.png`: each boxed head hangs from or
+  sits on its last ledger line with no line through it; a look, not proof.
+- THE FULL-SIZE LITOLFF READS RE-SCORED ON THE CORRECTED TRUTH (the lane's): f013 pitch wrong -> right 3; f078 3; f0259 4
+  and tie wrong -> right 1; right -> wrong 0 on all. ONE unwritten -> wrong line: f0259 p5 Violin bar 157 tie on D6 --
+  with rule A unset that note was written E-flat6 so its missing tie was not scored; rule A makes the pitch right and the
+  tie, written in neither arm, is now counted. UNCOVERED, not caused (the 12-23 amendment): to the loss ledger as the
+  tie's own loss; the D5 under it is untied in both arms too.
+- ONE THING TO WATCH (the lane's look, no truth, nothing changes in the file): the three Brahms p12 heads that became
+  refusals hang under a ledger line in a tall stack with no line either side; on its look each sits one place higher (the
+  space), which would make the OLD reading wrong.
+- VERDICT (ours): rule A meets the general criteria and joins the shared landing; ONLY
+  `OMR_LEDGER_LINE_TAKEN_ONLY_WHEN_NEITHER_SIDE_SHOWS_IT` goes ON. `OMR_HOLLOW_HEAD_STREAK_STANDS_ON_A_LINE` (reaches 0)
+  and `OMR_FAR_UNREAD_GUESS_AT_ITS_INK` (once wrong by his bars) stay OFF.
