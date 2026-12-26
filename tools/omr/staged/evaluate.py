@@ -55,6 +55,9 @@ class Consequence(str, Enum):
     #: own ink before a note that had none: that note and every later note of the same letter and octave in the bar carries it, as a boxed
     #: sign's does.
     APPLY_SIGN_READ_BEFORE_ITS_NOTE = "apply_sign_read_before_its_note"
+    #: ROADMAP 2.671 (switch OMR_PART_TRANSPOSITION_FROM_ITS_NAME, built OFF: its cause is never filed unset). The pitch a staff's own name
+    #: prints, or the one last printed for its part, gives the staff its transposition; a woodwind's key signature must agree.
+    CARRY_PART_TRANSPOSITION = "carry_part_transposition"
     RECONCILE_DURATION = "reconcile_duration"  # meter settled
     #: ROADMAP 2.36. A chord's members share one stem and one duration, so a
     #: NARROWED note settles to a DECIDED stem-mate's own beam count -- a
@@ -170,6 +173,10 @@ DOWNHILL: Tuple[str, ...] = (
     Q.PART_NAME,
     Q.CLEF,
     Q.KEY_SIGNATURE,
+    # ROADMAP 2.671, AFTER `Q.KEY_SIGNATURE` AND `Q.PART_NAME` ON PURPOSE: the carry reads the staff's part name (EVALUATE `name_part`) and
+    # the decided keys (Sean's check). It writes only the staff's transposition, which no rule below reads. Never filed with its switch unset.
+    Q.TRANSPOSITION_NAMED,
+    Q.PART_TRANSPOSITION,
     Q.GLYPH_OWNER,
     Q.PITCH,
     # ⚠️ AFTER `Q.PITCH` AND BEFORE `Q.ACCIDENTAL`, and both halves are

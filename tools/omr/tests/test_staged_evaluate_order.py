@@ -42,6 +42,8 @@ class TestTheExecutionOrderIsDeclared(unittest.TestCase):
         order = _names(evaluate.execution_order())
         self.assertEqual(order, [
             "name_part", "join_parts", "restate_pitch", "respell_accidental",
+            # ROADMAP 2.671: a staff's transposition, once its part's name and the decided keys stand; no rule below reads it
+            "carry_part_transposition",
             "move_glyph", "apply_printed_accidental",
             # ROADMAP 2.653: a sign read plain from the page's ink (add-only) is applied AFTER every boxed sign's rule, before an arc asks what its notes sound
             "apply_sign_read_before_its_note",

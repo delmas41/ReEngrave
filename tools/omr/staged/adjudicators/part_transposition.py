@@ -1,0 +1,38 @@
+"""ROADMAP 2.671 -- the pitch a staff's own printed name states (STAGED ADJUDICATE; switch `OMR_PART_TRANSPOSITION_FROM_ITS_NAME`,
+built OFF: files nothing unset).
+
+The rule, the nevers and the CONVENTION ASSUMED block are `part_transposition`'s docstring; this module reads the staff's own last margin
+label (READ TEXT) into `part_transposition.read_named` and files one verdict per staff. It decides no interval and no carry.
+"""
+from __future__ import annotations
+
+from ..adjudicate import Checkable, Evidence, Mode, Ruling, decision
+from ..record import Kind, Q
+
+
+@decision(
+    quantity=Q.TRANSPOSITION_NAMED,
+    checkable=Checkable.UNCHECKABLE,
+    composed_from=(Q.MARGIN_LABEL,),
+    scope=Kind.STAFF,
+    wants=(Q.MARGIN_LABEL,),
+    reasons=("pitch_printed_in_its_name", "pitch_printed_without_an_instrument_word", "no_label_read", "prints_no_pitch",
+             "a_timpani_tuning_is_not_a_transposition", "pitch_word_not_read", "name_read_two_ways",
+             "pitch_printed_for_a_concert_instrument"),
+    mode=Mode.ADDITIVE,
+)
+def adjudicate_transposition_named(ev: Evidence) -> Ruling:
+    """What pitch THIS staff's own printed name states. The label is the staff's LAST `Q.MARGIN_LABEL` row, the one
+    `header._transposition_of_labels` reads for the key check, so the two never read different labels. DECIDED with the pitch, or
+    ABSTAINED with `read_named`'s exit word. NEVER a pitch from the instrument's name alone; never a timpani tuning."""
+    from .. import part_transposition as PT
+    labels = ev.rows(Q.MARGIN_LABEL, subject=ev.subject)
+    row = labels[-1] if labels else None
+    got = PT.read_named(str(row.value) if row is not None else None)
+    used = (row.id,) if row is not None else ()
+    if not got.get("pitch"):
+        return Ruling(value=None, reason=got["why"], used=used, detail={"label": got.get("label"), "instrument": got.get("instrument"),
+                                                                       **({"lexicon_offset": got["lexicon_offset"]} if "lexicon_offset" in got else {})})
+    value = {k: got[k] for k in ("pitch", "letter", "alter", "register", "instrument", "spelled", "label")}
+    return Ruling(value=value, reason="pitch_printed_in_its_name" if got.get("instrument") else "pitch_printed_without_an_instrument_word",
+                  used=used, detail={"read_from": "margin_label text"})
