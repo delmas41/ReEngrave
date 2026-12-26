@@ -1349,9 +1349,12 @@ def _part_transposition_lines(part: Sequence[SX.StaffRun], indent: str, counters
             counters["ly_part_transpositions_written"] += 1
         else:
             counters["ly_part_transpositions_not_written"] += 1
-    if any(r.transposition_mark for r in part):
-        out.append(f'{indent}  <>^\\markup {{ \\with-color #red "transposition?" }}')
-        counters["ly_part_transpositions_marked"] += 1
+    marks = list(dict.fromkeys(r.transposition_mark for r in part if r.transposition_mark))
+    for m in marks:
+        colour, words = SX.part_transposition_words(m)
+        ly = "red" if colour == SX.UNREAD_BAR_MARK_COLOR else SX.GUESS_COLOR_LILY
+        out.append(f'{indent}  <>^\\markup {{ \\with-color #{ly} "{words}" }}')
+        counters["ly_part_transpositions_marked" if ly == "red" else "ly_part_transpositions_noted"] += 1
     return out
 
 

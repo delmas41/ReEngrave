@@ -103,31 +103,134 @@ def test_lexicon_faults_abstain_never_a_wrong_pitch(label, why):
 def test_basso_word_is_kept_not_dropped():
     got = PT.read_named("Corni in B basso")
     assert got["pitch"] == "Bb" and got["register"] == "basso"
-    assert PT.interval_for("Horn", "Bb", "basso", "treble")["chromatic"] is None
+    got = PT.interval_for("Horn", "Bb", "basso", "treble")
+    assert (got["diatonic"], got["chromatic"], got["octave_change"]) == (-1, -2, -1)     # -14: a ninth lower
+
+
+@pytest.mark.parametrize("label,register", [("Corni in C alto", "alto"), ("Corni in B hoch", "alto"), ("Horn in F (low)", "basso"),
+                                            ("Hörner in B tief", "basso")])
+def test_every_register_word_the_books_name(label, register):
+    assert PT.read_named(label)["register"] == register
+
+
+def test_a_french_solfege_pitch_is_printed_and_not_read():
+    """"Cors en ut grave" prints a pitch: it must not read as a name with no pitch (which would let an earlier crook carry past it)."""
+    assert PT.read_named("Cors en ut grave")["why"] == "pitch_word_not_read"
 
 
 def test_english_flat_sign_reads_right():
-    assert PT.read_named("Clarinet in B♭")["pitch"] == "Bb"
+    assert PT.read_named("Clarinet in B\u266d")["pitch"] == "Bb"
 
 
-# ── the interval table ────────────────────────────────────────────────────────────────────────────────────────────────────────────
-def test_clarinets_are_assumed_and_written():
+# ── the interval table (books, round 2, 2026-12-25; Sean's rulings of the same day) ────────────────────────────────────────────────
+def test_clarinets_are_written_from_the_books():
     assert PT.interval_for("Clarinet", "Bb", None, "treble") == {"diatonic": -1, "chromatic": -2, "octave_change": 0,
-                                                                 "status": PT.ASSUMED, "why": None}
+                                                                 "status": PT.WRITTEN, "source": PT.BOOKS, "why": None}
     assert PT.interval_for("Clarinet", "A", None, "treble")["chromatic"] == -3
 
 
-@pytest.mark.parametrize("inst,pitch", [("Horn", "F"), ("Horn", "Eb"), ("Horn", "E"), ("Horn", "D"), ("Horn", "C"),
-                                        ("Trumpet", "C"), ("Trumpet", "F"), ("Trumpet", "Bb")])
-def test_every_horn_and_trumpet_row_awaits_research(inst, pitch):
-    got = PT.interval_for(inst, pitch, None, "treble")
-    assert got["chromatic"] is None and got["why"] == PT.AWAITING_RESEARCH
+@pytest.mark.parametrize("inst,pitch,register,clef,semis,steps,octave", [
+    ("Horn", "F", None, "treble", -7, -4, 0), ("Horn", "E", None, "treble", -8, -5, 0), ("Horn", "Eb", None, "treble", -9, -5, 0),
+    ("Horn", "D", None, "treble", -10, -6, 0), ("Horn", "G", None, "treble", -5, -3, 0), ("Horn", "Ab", None, "treble", -4, -2, 0),
+    ("Horn", "A", None, "treble", -3, -2, 0), ("Horn", "F#", None, "treble", -6, -4, 0),
+    ("Horn", "C", "alto", "treble", 0, 0, 0), ("Horn", "Bb", "alto", "treble", -2, -1, 0), ("Horn", "C", "basso", "treble", 0, 0, -1),
+    ("Trumpet", "C", None, "treble", 0, 0, 0), ("Trumpet", "D", None, "treble", 2, 1, 0), ("Trumpet", "Eb", None, "treble", 3, 2, 0),
+    ("Trumpet", "E", None, "treble", 4, 2, 0), ("Trumpet", "F", None, "treble", 5, 3, 0), ("Trumpet", "Bb", None, "treble", -2, -1, 0),
+    ("Trumpet", "A", None, "treble", -3, -2, 0), ("Cornet", "Bb", None, "treble", -2, -1, 0),
+    ("Clarinet", "C", None, "treble", 0, 0, 0), ("Clarinet", "D", None, "treble", 2, 1, 0), ("Clarinet", "Eb", None, "treble", 3, 2, 0),
+    ("Bass clarinet", "Bb", None, "treble", -2, -1, -1), ("Bass clarinet", "Bb", None, "bass", -2, -1, 0),
+    ("English horn", None, None, "treble", -7, -4, 0), ("Piccolo", None, None, "treble", 0, 0, 1),
+    ("Contrabassoon", None, None, "bass", 0, 0, -1),
+])
+def test_the_rows_the_books_settle(inst, pitch, register, clef, semis, steps, octave):
+    got = PT.interval_for(inst, pitch, register, clef)
+    assert (got["chromatic"], got["diatonic"], got["octave_change"], got["source"]) == (semis, steps, octave, PT.BOOKS)
 
 
-def test_a_horn_in_bass_clef_has_no_row_whatever_the_research_says():
-    assert PT.interval_for("Horn", "F", None, "bass")["why"] == "no_row_for_this_clef"
+def test_a_horn_in_c_or_b_flat_with_no_word_leaves_the_octave_open_with_adler_the_default():
+    c = PT.interval_for("Horn", "C", None, "treble")
+    assert c["status"] == PT.OPEN and c["default"] == "as_written" and c["source"] == PT.ADLER
+    assert c["candidates"]["as_written"]["octave_change"] == 0 and c["candidates"]["octave_lower"]["octave_change"] == -1
+    b = PT.interval_for("Horn", "Bb", None, "treble")
+    assert b["candidates"]["as_written"]["chromatic"] == -2 and b["candidates"]["octave_lower"]["octave_change"] == -1
+
+
+def test_a_brass_staff_in_bass_clef_is_held_by_one_data_row():
+    """Sean 2026-12-25 on the bass-clef horn: "I don't know about the transposition. We need more information to decide that. Research."
+    """
+    got = PT.interval_for("Horn", "F", None, "bass")
+    assert got["chromatic"] is None and got["why"] == PT.HELD_BY_CLEF[("Horn", "bass")]
+    assert PT.interval_for("Horn", "C", None, "bass")["status"] == PT.HELD
+    assert PT.interval_for("Trumpet", "C", None, "bass")["why"] == PT.HELD_BASS_CLEF
+    assert "interval_" + PT.HELD_BY_CLEF[("Horn", "bass")] in PT.MARKED
+
+
+def test_rows_the_table_lacks_are_held():
     assert PT.interval_for("Clarinet", "Bb", None, "bass")["why"] == "no_row_for_this_clef"
-    assert PT.interval_for("Clarinet", "D", None, "treble")["why"] == "no_row"
+    assert PT.interval_for("Clarinet", "G", None, "treble")["why"] == "no_row"
+    assert PT.interval_for("Trumpet", "G", None, "treble")["why"] == "no_row"
+    assert PT.interval_for("Horn", "B", None, "treble")["why"] == "no_row"          # "H": B natural, rare, no row
+    assert PT.interval_for("Horn", "F", None, None)["why"] == "clef_not_read"
+    assert "interval_no_row" in PT.MARKED
+
+
+# ── the range test (Sean 2026-12-25: "If it is playing something that is out of range then the octave would be the other direction") ──
+HORN_C = PT.INTERVALS[("Horn", "C", None, "treble", None)]["candidates"]
+RANGE = ("B1", "F5")          # a SYNTHETIC range for the branch tests only -- `RANGES["Horn"]` stays unfilled until Adler's numbers come
+
+
+def test_the_range_test_abstains_until_the_entry_is_filled():
+    assert PT.RANGES["Horn"] is None
+    chosen, outcome, d = PT.octave_by_range(["C4", "G5"], HORN_C, "as_written", PT.RANGES["Horn"])
+    assert chosen is None and outcome == "range_entry_not_filled" and d["witnesses"] == 2 and outcome in PT.MARKED
+
+
+def test_both_fit_takes_adlers_default_and_says_so():
+    chosen, outcome, d = PT.octave_by_range(["E4", "G4", "C5"], HORN_C, "as_written", RANGE)
+    assert (chosen, outcome) == ("as_written", "octave_by_default") and outcome in PT.NOTED
+    assert d["readings"]["as_written"] == {"sounding_low": 64, "sounding_high": 72, "margin": 5}
+    assert d["readings"]["octave_lower"]["sounding_low"] == 52
+
+
+def test_out_of_range_under_the_default_turns_the_octave():
+    chosen, outcome, d = PT.octave_by_range(["C4", "A5"], HORN_C, "as_written", RANGE)    # A5 sounds above F5 as written
+    assert (chosen, outcome) == ("octave_lower", "octave_by_range")
+    assert d["readings"]["as_written"]["margin"] == -4 and d["readings"]["octave_lower"]["margin"] >= 0
+
+
+def test_only_the_default_fits():
+    chosen, outcome, _d = PT.octave_by_range(["A2", "C5"], HORN_C, "as_written", RANGE)    # A2 an octave lower (A1) is below B1
+    assert (chosen, outcome) == ("as_written", "octave_by_range")
+
+
+def test_neither_fits_writes_nothing_and_marks():
+    chosen, outcome, d = PT.octave_by_range(["A1", "A5"], HORN_C, "as_written", RANGE)
+    assert chosen is None and outcome == "no_octave_fits_the_range" and outcome in PT.MARKED and d["fits"] == []
+
+
+def test_a_single_blue_note_out_of_range_never_turns_the_octave(on):
+    """Only plainly read notes are witnesses: a guessed (blue) far head -- a `Q.PITCH` with candidates -- out of range must not turn the
+    octave. Real Log, the EVALUATE rule; the range filled for this test only."""
+    from tools.omr.staged import adjudicate, adjudicators  # noqa: F401
+    from tools.omr.staged.consequences import carry_part_transposition
+    from tools.omr.staged.record import Candidate, Outcome, Q, Subject, Verdict
+    rows = [{"staff": "staff/0/0/5", "labels": ["Corni in C."], "instrument": "Horn", "part_name": None, "slot": 5, "clef": "treble",
+             "key": None}]
+    log = _log_with(rows)
+    adjudicate.run(log, order=(Q.TRANSPOSITION_NAMED,))
+    named = log.verdict(Q.TRANSPOSITION_NAMED, Subject.from_key("staff/0/0/5"))
+    assert named.value["octave"] == "open"
+    for i, (p, cands) in enumerate((("E4", ()), ("C5", ()), ("A5", (Candidate("A5", 1.0), Candidate("G5", 1.0))))):
+        log.record(Verdict(id="vrd:p%03d" % i, subject=Subject.from_key("glyph/0/0/5/%d/0" % i), quantity=Q.PITCH, outcome=Outcome.DECIDED, value=p,
+                           decider="restate_pitch", reason="position_and_clef", candidates=cands))
+    mp = pytest.MonkeyPatch()
+    mp.setitem(PT.RANGES, "Horn", RANGE)
+    try:
+        got = carry_part_transposition(log, Subject.from_key("staff/0/0/5"), named)[0]
+    finally:
+        mp.undo()
+    assert got.reason == "octave_by_default" and got.value["octave_change"] == 0       # the blue A5 did not turn it
+    assert got.detail["range_test"]["witnesses"] == 2
 
 
 # ── the sounding pitch (for ROADMAP 2.669) ────────────────────────────────────────────────────────────────────────────────────────
@@ -181,46 +284,79 @@ def _replay(doc_rows):
             c[r["key"]] += 1
         top = c.most_common(2)
         conc[sy] = top[0][0] if top and (len(top) == 1 or top[0][1] > top[1][1]) else None
+    shared_slots = {r["slot"] for r in doc_rows for t in r["labels"] if (I.lookup(t) or None) is not None and I.lookup(t).condensed_with}
     out = {}
     for r in doc_rows:
         s = r["staff"]
         mates = [(key[m["staff"]][:2], m["staff"], named[m["staff"]]) for m in doc_rows
                  if m["staff"] != s and r["slot"] is not None and m["slot"] == r["slot"]]
-        out[s] = (r,) + PT.decide_staff(named=named[s], instrument=inst[s], clef=r["clef"], here=key[s][:2], mates=mates,
-                                        key_written=r["key"], system_concert=conc[key[s][:2]])
+        value, reason, detail = PT.decide_staff(named=named[s], instrument=inst[s], clef=r["clef"], here=key[s][:2], mates=mates,
+                                                key_written=r["key"], system_concert=conc[key[s][:2]],
+                                                shared=r["slot"] is not None and r["slot"] in shared_slots)
+        if reason == PT.OPEN:      # the fixture holds no notes: the range step runs with none (and the range entry is unfilled)
+            _c, reason, detail["range_test"] = PT.octave_by_range([], detail["open"]["candidates"], detail["open"]["default"],
+                                                                 PT.RANGES.get(detail["open"]["row"][0]))
+        out[s] = (r, value, reason, detail)
     return out
 
 
-def test_dry_run_on_the_real_rows_stores_right_and_writes_clarinets_only():
-    """Probe DD's 72 transposing staves (Litolff deduplicated across its three reads): every stored pitch is the printed one, one
-    abstains (Brahms p0 horns 3-4, where the reader lost 'in Es'), and a `<transpose>` is written on the clarinets only."""
-    fx = _fx()
-    seen, stored, wrong, abstained, written, invented = set(), 0, 0, [], 0, 0
-    for doc, rows in fx.items():
+#: what the plate prints (Probe DD's look) and the books give: (publisher, decided slot) -> semitones written C sounds, None = must
+#: write nothing (Brahms horns "in C" with no word: the octave waits on the range entry; Novello "Flauto II e Piccolo": a shared staff)
+EXPECTED = {
+    "lit": {2: -2, 4: -9, 5: 0},
+    "bra": {2: -2, 4: -12, 5: None, 6: -9, 7: 0},
+    "nov": {1: None, 3: -3, 5: -7, 6: -7, 7: 5},
+}
+
+
+def dry_run_table():
+    """Per plate (Litolff deduplicated across its three reads): staves written / as written / held by reason / wrong / invented."""
+    out = {}
+    seen = set()
+    for doc, rows in _fx().items():
         pub = PUB[doc]
+        t = out.setdefault(pub, {"written": 0, "as_written_transposing": 0, "held": collections.Counter(), "wrong": 0, "invented": 0,
+                                 "pitch_stored": 0, "transposing_staves": 0})
         for s, (r, value, reason, detail) in _replay(rows).items():
-            pitch = (value or {}).get("pitch") or detail.get("pitch")
-            want = PRINTED[pub].get(r["slot"])
-            if PT.written_block(value) is not None:
-                if (r["instrument"] or r["part_name"]) != "Clarinet":
-                    invented += 1
-            if want is None:
-                if pitch is not None:
-                    invented += 1
-                continue
             if (pub, s) in seen:
                 continue
             seen.add((pub, s))
-            if pitch is None:
-                abstained.append((doc, s, reason))
-            elif pitch == want:
-                stored += 1
+            semis = None if value is None else int(value["chromatic"]) + 12 * int(value.get("octave_change") or 0)
+            if r["slot"] not in EXPECTED[pub]:
+                if semis:                                    # a concert-pitch part given a transposition
+                    t["invented"] += 1
+                continue
+            t["transposing_staves"] += 1
+            want = EXPECTED[pub][r["slot"]]
+            if ((value or {}).get("pitch") or detail.get("pitch")):
+                t["pitch_stored"] += 1
+            if value is None:
+                t["held"][reason] += 1
+            elif want is None:
+                t["invented"] += 1
+            elif semis != want:
+                t["wrong"] += 1
+            elif PT.written_block(value) is not None:
+                t["written"] += 1
             else:
-                wrong += 1
-            written += PT.written_block(value) is not None
-    assert (stored, wrong, invented) == (71, 0, 0)
-    assert [a[1] for a in abstained] == ["staff/0/0/6"] and abstained[0][2] == "no_pitch_printed_yet_for_its_part"
-    assert written == 23          # Litolff 15 + Brahms 5 + Novello 3, all clarinets
+                t["as_written_transposing"] += 1
+    return out
+
+
+def test_dry_run_on_the_real_rows():
+    """Probe DD's transposing staves with the books' rows and Sean's rulings: every written interval is the one the print and the books
+    give; nothing wrong, nothing invented. Held: Brahms horns "in C" (octave open, the range entry unfilled), Brahms p0 horns 3-4 (the
+    reader lost "in Es"), the Novello shared "Flauto II e Piccolo" staff."""
+    t = dry_run_table()
+    assert all(v["wrong"] == 0 and v["invented"] == 0 for v in t.values()), t
+    # Litolff: 15 clarinet + 14 horn staves written, 12 trumpet-in-C staves as written (all zeros: no block)
+    assert (t["lit"]["written"], t["lit"]["as_written_transposing"], dict(t["lit"]["held"])) == (29, 12, {})
+    # Brahms: 5 clarinet + 4 horn-in-Es + 5 contrabassoon written, 4 trumpet-in-C as written
+    assert (t["bra"]["written"], t["bra"]["as_written_transposing"]) == (14, 4)
+    assert t["bra"]["held"] == {"range_entry_not_filled": 5, "no_pitch_printed_yet_for_its_part": 1}
+    # Novello: 3 clarinet-in-A + 6 horn-in-F + 3 trumpet-in-F written
+    assert (t["nov"]["written"], dict(t["nov"]["held"])) == (12, {PT.SHARED_REASON: 3})
+    assert sum(v["pitch_stored"] for v in t.values()) == 71
 
 
 def test_the_litolff_cl_staff_naming_no_pitch_does_not_contradict_the_part():
@@ -238,9 +374,12 @@ def test_the_novello_clarinet_on_a_page_with_no_names_takes_the_part():
     assert value["pitch"] == "A" and value["chromatic"] == -3 and reason == "carried_along_its_part"
 
 
-def test_horns_store_their_pitch_and_write_nothing():
-    r, value, reason, detail = _replay(_fx()["br014"])["staff/1/0/6"]
-    assert value is None and reason == "interval_awaiting_research" and detail["pitch"] == "Eb"
+def test_brahms_horns_in_es_are_written_and_horns_in_c_wait_on_the_range():
+    got = _replay(_fx()["br014"])
+    r, value, reason, detail = got["staff/1/0/6"]
+    assert value["chromatic"] == -9 and value["diatonic"] == -5 and reason == "named_own_name" and detail["key_check"] == "not_checked"
+    r, value, reason, detail = got["staff/1/0/5"]
+    assert r["labels"] == ["Hr. (C)"] and value is None and reason == "range_entry_not_filled" and detail["open"]["default"] == "as_written"
 
 
 def test_name_and_key_signature_disagree_abstains_and_marks():
@@ -258,7 +397,7 @@ def test_name_and_key_signature_disagree_abstains_and_marks():
 def test_never_a_horn_or_trumpet_key_signature():
     value, reason, detail = PT.decide_staff(named=PT.read_named("Corni in Es."), instrument="Horn", clef="treble", here=(0, 0), mates=[],
                                             key_written=5, system_concert=-3)
-    assert detail["key_check"] == "not_checked" and reason == "interval_awaiting_research"
+    assert detail["key_check"] == "not_checked" and reason == "named_own_name" and value["chromatic"] == -9
 
 
 def test_never_past_a_pitch_printed_and_not_read():
@@ -288,14 +427,25 @@ def test_a_change_printed_for_the_part_holds_from_there():
     assert v1["pitch"] == "Bb" and v3["pitch"] == "A"
 
 
-def test_one_key_instruments_and_unknown_instruments_abstain():
-    for inst in ("English horn", "Piccolo", "Contrabassoon", "Contrabass"):
-        value, reason, _ = PT.decide_staff(named=PT.read_named("x"), instrument=inst, clef="treble", here=(0, 0), mates=[],
-                                           key_written=None, system_concert=None)
-        assert value is None and reason == PT.ONE_KEY_REASON
+def test_one_key_instruments_by_their_kind_alone_only_on_a_staff_of_their_own():
+    def run(inst, clef, shared=False):
+        return PT.decide_staff(named=PT.read_named("x"), instrument=inst, clef=clef, here=(0, 0), mates=[], key_written=None,
+                               system_concert=None, shared=shared)
+    assert run("English horn", "treble")[0]["chromatic"] == -7
+    assert run("Piccolo", "treble")[0]["octave_change"] == 1
+    assert run("Contrabassoon", "bass")[0]["octave_change"] == -1 and run("Contrabassoon", "bass")[1] == "named_by_its_kind_alone"
+    assert run("Piccolo", "treble", shared=True)[:2] == (None, PT.SHARED_REASON)        # "Flauto II e Piccolo"
+    assert run("Contrabass", "bass")[:2] == (None, PT.DOUBLE_BASS_REASON)                # its own block, unchanged
+    assert run("Basset horn", "treble")[:2] == (None, PT.ONE_KEY_REASON)                 # no row
     value, reason, _ = PT.decide_staff(named=PT.read_named("(Es)"), instrument=None, clef="treble", here=(0, 0), mates=[],
                                        key_written=None, system_concert=None)
     assert value is None and reason == "instrument_not_known"
+
+
+def test_a_clef_change_inside_the_staff_holds_the_whole_staff():
+    value, reason, _ = PT.decide_staff(named=PT.read_named("Corni in F."), instrument="Horn", clef="treble", here=(0, 0), mates=[],
+                                       key_written=None, system_concert=None, clefs_inside=["bass"])
+    assert value is None and reason == "its_clef_changes_inside_the_staff" and reason in PT.MARKED
 
 
 def test_a_clarinet_known_only_by_its_key_signature_abstains():
@@ -320,7 +470,9 @@ def _log_with(rows):
                            decider="test", reason="test"))
     for r in rows:
         if r["instrument"]:
-            put(Q.INSTRUMENT, r["staff"], {"name": r["instrument"]})
+            from tools.omr import instruments as I
+            m = I.lookup(r["labels"][-1]) if r["labels"] else None
+            put(Q.INSTRUMENT, r["staff"], {"name": r["instrument"], "condensed_with": m.condensed_with if m else None})
         if r["part_name"]:
             put(Q.PART_NAME, r["staff"], r["part_name"])
         if r["slot"] is not None:
@@ -398,3 +550,18 @@ def test_export_reads_the_verdict_and_marks_only_the_marked_reasons():
     assert E.part_transposition_of(_Rec({"outcome": "abstained", "reason": "name_and_key_signature_disagree"}), "k") == \
         (None, "name_and_key_signature_disagree")
     assert E.part_transposition_of(_Rec(None), "k") == (None, None)
+
+
+def test_the_real_log_holds_a_shared_piccolo_staff(on):
+    """Novello "Flauto II e Piccolo.": `identity` files `condensed_with` on the staff's instrument; the piccolo's octave is never taken
+    from its name there, on that staff or on the later staves of its part."""
+    from tools.omr.staged import adjudicate, adjudicators  # noqa: F401
+    from tools.omr.staged.consequences import carry_part_transposition
+    from tools.omr.staged.record import Q, Subject
+    rows = [r for r in _fx()["nov"] if r["slot"] == 1]
+    log = _log_with(rows)
+    adjudicate.run(log, order=(Q.TRANSPOSITION_NAMED,))
+    for r in rows:
+        sub = Subject.from_key(r["staff"])
+        got = carry_part_transposition(log, sub, log.verdict(Q.TRANSPOSITION_NAMED, sub))[0]
+        assert got.value is None and got.reason == PT.SHARED_REASON

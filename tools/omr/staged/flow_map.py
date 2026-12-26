@@ -1645,8 +1645,9 @@ MARKS: Tuple[Mark, ...] = (
          {G + "gather_printed_bar_numbers": "text", G + "_printed_bar_numbers_surya": "text"}, ("adjudicate_printed_bar_number",), (), (), ""),
     Mark("instrument", "Instrument name", "The name in the left margin that says which part a staff is.",
          {G + "gather_margin_labels": "text", G + "gather_name_above_staff": "text", G + "_labels_abstain_per_staff": "record", G + "gather_external": "catalog"},
-         ("adjudicate_instrument", "adjudicate_slot_index", "adjudicate_part_partition"), (), (),
-         "`<part-name>`; a staff that cannot be named is held out of the file and counted."),
+         ("adjudicate_instrument", "adjudicate_slot_index", "adjudicate_part_partition", "adjudicate_transposition_named"), (), (),
+         "`<part-name>`; a staff that cannot be named is held out of the file and counted. ROADMAP 2.671 (switch OFF): the pitch its name "
+         "prints -> `<transpose>` / `\\transposition` per part."),
     Mark("staff", "Staff and system", "The five lines of a part, and the staves played together as one system.",
          {G + "gather_geometry": "ink", G + "gather_systems": "ink"},
          ("adjudicate_system_membership", "adjudicate_system_staff_count", "adjudicate_staff_ordinal"), ("staff_line",), (), ""),

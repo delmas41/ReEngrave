@@ -1758,8 +1758,17 @@ def part_transposition_of(rec: Any, staff_key: str) -> Tuple[Optional[Tuple[int,
     if not v:
         return None, None
     if v.get("outcome") == "decided":
-        return _PT.written_block(v.get("value")), None
+        return _PT.written_block(v.get("value")), (v.get("reason") if v.get("reason") in _PT.NOTED else None)
     return None, (v.get("reason") if v.get("reason") in _PT.MARKED else None)
+
+
+def part_transposition_words(reason: str) -> Tuple[str, str]:
+    """ROADMAP 2.671: `(colour, words)` of the part's mark -- red "transposition? <reason>" where nothing could be written, blue
+    "octave by default" where a labelled default was written (CLAUDE section 4: nothing uncertain is written unmarked)."""
+    from . import part_transposition as _PT
+    if reason in _PT.NOTED:
+        return GUESS_COLOR, "octave by default"
+    return UNREAD_BAR_MARK_COLOR, "transposition? " + reason.replace("interval_", "").replace("_", " ")
 
 
 def part_transposition_report(rec: Any, parts: Sequence[Sequence["StaffRun"]]) -> Dict[str, Any]:
@@ -1769,6 +1778,7 @@ def part_transposition_report(rec: Any, parts: Sequence[Sequence["StaffRun"]]) -
     staves: collections.Counter = collections.Counter()
     by_part: Dict[str, Any] = {}
     stored_not_written: collections.Counter = collections.Counter()
+    ranges: List[Dict[str, Any]] = []
     for pi, part in enumerate(parts):
         got = collections.Counter()
         for run in part:
@@ -1785,10 +1795,14 @@ def part_transposition_report(rec: Any, parts: Sequence[Sequence["StaffRun"]]) -
                     stored_not_written[str(v.get("reason"))] += 1
             staves[word] += 1
             got[word] += 1
+            rt = (v.get("detail") or {}).get("range_test")
+            if rt is not None:
+                ranges.append({"staff": run.key, "reason": v.get("reason"), "witnesses": rt.get("witnesses"), "range": rt.get("range"),
+                               "default": rt.get("default"), "readings": rt.get("readings"), "fits": rt.get("fits")})
         by_part[str(pi)] = {"name": next((r.name for r in part if r.name), None), "staves": dict(got),
                             "written": sorted({str(r.transposition) for r in part if r.transposition is not None})}
     return {"flag": "OMR_PART_TRANSPOSITION_FROM_ITS_NAME", "staves": dict(staves), "parts": by_part,
-            "pitch_stored_interval_not_written": dict(stored_not_written)}
+            "pitch_stored_interval_not_written": dict(stored_not_written), "octave_by_range": ranges}
 
 
 def _insert_part_transpose(attrs_xml: str, indent: str, block: Tuple[int, int, int]) -> str:
@@ -9631,12 +9645,13 @@ def _part_xml(rec: Record, part: Sequence[StaffRun], pid: str,
             if i == 0 and run.transposition_mark:
                 # ROADMAP 2.671 (CLAUDE §4.2): the part's transposition was printed or read and could not be written (its name and its key
                 # signature disagree, a pitch printed and not read ...) -- said in red over the staff's first bar, never silently
+                colour, words = part_transposition_words(run.transposition_mark)
                 lines.append('      <direction placement="above">\n'
                              '        <direction-type>\n'
-                             f'          <words color="{UNREAD_BAR_MARK_COLOR}">transposition?</words>\n'
+                             f'          <words color="{colour}">{words}</words>\n'
                              '        </direction-type>\n'
                              '      </direction>')
-                counters["part_transpositions_marked"] += 1
+                counters["part_transpositions_marked" if colour == UNREAD_BAR_MARK_COLOR else "part_transpositions_noted"] += 1
             if i == 0 and header_key_filled_at(run, i):
                 # ROADMAP 2.628 r2 (CLAUDE §4): the line's key rests on no key read -- said in blue over its first bar on every line it governs
                 lines.append('      <direction placement="above">\n'

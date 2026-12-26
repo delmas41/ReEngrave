@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 167 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 24 gaps; 416 flag predicates; 33 record calls this map cannot resolve.
+Today: 167 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 9 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 27 gaps; 418 flag predicates; 33 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -72,7 +72,7 @@ The sign at a staff's start (and where it changes) that says which line is which
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`
 - **decided by** (ADJUDICATE): `adjudicate_clef` -> `clef`
 - **read by ADJUDICATE** (11): `adjudicators/clef.py:_carry_terms`, `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_staff_reading`, `adjudicators/header.py:_transposition_of_part`, `adjudicators/header.py:key_tail_reads`, `adjudicators/notehead_precision.py:_key_tail_reads`, `adjudicators/ownership.py:_keysig_marker_row`, `adjudicators/ownership.py:_range_veto` +3 more
-- **read by EVALUATE** (5): `consequences.py:_apply_printed_also_reads`, `consequences.py:_move_glyph_also_reads`, `consequences.py:_sign_before_note_also_reads`, `consequences.py:move_glyph`, `rule restate_pitch`
+- **read by EVALUATE** (6): `consequences.py:_apply_printed_also_reads`, `consequences.py:_move_glyph_also_reads`, `consequences.py:_sign_before_note_also_reads`, `consequences.py:carry_part_transposition.base`, `consequences.py:move_glyph`, `rule restate_pitch`
 - **read by INFER** (4): `infer rule carry_clef_past_unread_mark`, `infer rule fill_clef_gap`, `inferences.py:_clef_reads_by_slot`, `inferences.py:clef_gap_census`
 - **read by EXPORT** (4): `export.py:_after_unread_clef`, `export.py:_inferred_clefs`, `export.py:build`, `export.py:clef_unseen`
 - **read by tools** (4): `staff_family.py:families_of_record`, `staff_family.py:family_on_log`, `staff_family.py:name_backed_part_on_log`, `staff_family.py:part_mates_on_evidence`
@@ -91,7 +91,7 @@ The sharps or flats after the clef, in their fixed order.
 - **also files the shared facts** (every mark's rows in one fact; readers in `--quantity`): `claimed_area`
 - **decided by** (ADJUDICATE): `adjudicate_key_change` -> `key_change`; `adjudicate_key_signature` -> `key_signature`; `adjudicate_keysig_marker_is_not_a_marker` -> `keysig_marker_is_not_a_marker`; `adjudicate_part_key` -> `part_key`; `adjudicate_system_key` -> `system_key`
 - **read by ADJUDICATE** (11): `adjudicators/clef.py:_unknown_fit_candidates`, `adjudicators/clef.py:adjudicate_clef`, `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_keysig_marker_glyph_refused`, `adjudicators/header.py:_marker_ink`, `adjudicators/header.py:_part_checked`, `adjudicators/header.py:_staff_reading`, `adjudicators/header.py:_system_checked` +3 more
-- **read by EVALUATE** (3): `consequences.py:_cause_for_key`, `consequences.py:_key_changes_of`, `rule respell_accidental`
+- **read by EVALUATE** (5): `consequences.py:_cause_for_key`, `consequences.py:_key_changes_of`, `consequences.py:_system_concert_key`, `consequences.py:carry_part_transposition.base`, `rule respell_accidental`
 - **read by INFER** (4): `infer rule fill_part_key`, `inferences.py:_key_witnesses`, `inferences.py:_own_key_kept`, `inferences.py:part_key_census`
 - **read by EXPORT** (4): `export.py:_key_changes_by_bar`, `export.py:_place_notes`, `export.py:build`, `export.py:key_filled`
 - **written** (declared): `<key>` (and, with OMR_KEY_CHANGE_MIDLINE, again at a bar where a key printed inside the line changes it; red `key?` after one it could not read); the sounding `<alter>` of every note follows it.
@@ -502,17 +502,18 @@ The name in the left margin that says which part a staff is.
 - **found from**: catalog, record, text
 - **readers** (GATHER): `gather.py:gather_margin_labels` [text] runs; `gather.py:gather_name_above_staff` [text] runs; `gather.py:_labels_abstain_per_staff` [record] runs; `gather.py:gather_external` [catalog] runs
 - **claims**: nothing
-- **hands on** (facts): `dossier_fact` (READ-ONLY-INSIDE-GATHER), `instrument`, `margin_label`, `part_partition`, `roster_entry`, `slot_index`
-- **decided by** (ADJUDICATE): `adjudicate_instrument` -> `instrument`; `adjudicate_part_partition` -> `part_partition`; `adjudicate_slot_index` -> `slot_index`
+- **hands on** (facts): `dossier_fact` (READ-ONLY-INSIDE-GATHER), `instrument`, `margin_label`, `part_partition`, `roster_entry`, `slot_index`, `transposition_named` (FILED-BUT-NEVER-READ)
+- **decided by** (ADJUDICATE): `adjudicate_instrument` -> `instrument`; `adjudicate_part_partition` -> `part_partition`; `adjudicate_slot_index` -> `slot_index`; `adjudicate_transposition_named` -> `transposition_named`
 - **read by GATHER** (3): `gather.py:_direction_lexicon_scope`, `gather.py:gather_key_object`, `gather.py:gather_page_claims`
 - **read by ADJUDICATE** (27): `adjudicators/clef.py:adjudicate_clef`, `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_slot_candidates`, `adjudicators/header.py:_slot_of`, `adjudicators/header.py:_transposition`, `adjudicators/header.py:_transposition_of_part`, `adjudicators/header.py:key_tail_reads`, `adjudicators/identity.py:_apply_constraints` +19 more
-- **read by EVALUATE** (2): `consequences.py:name_part`, `rule name_part`
+- **read by EVALUATE** (4): `consequences.py:_instrument_of_staff`, `consequences.py:name_part`, `rule carry_part_transposition`, `rule name_part`
 - **read by INFER** (11): `infer rule collapse_slot_index_to_family_block`, `infer rule fill_clef_gap`, `infer rule fill_part_key`, `inferences.py:_block_members`, `inferences.py:_clef_reads_by_slot`, `inferences.py:_key_witnesses`, `inferences.py:_own_key_kept`, `inferences.py:_part_of` +3 more
 - **read by EXPORT** (2): `export.py:_held_out_marked`, `export.py:build`
 - **read by tools** (5): `staff_family.py:families_of_record`, `staff_family.py:family_on_log`, `staff_family.py:name_backed_part_on_evidence`, `staff_family.py:name_backed_part_on_log`, `staff_family.py:part_mates_on_evidence`
-- **written** (declared): `<part-name>`; a staff that cannot be named is held out of the file and counted.
+- **written** (declared): `<part-name>`; a staff that cannot be named is held out of the file and counted. ROADMAP 2.671 (switch OFF): the pitch its name prints -> `<transpose>` / `\transposition` per part.
 - **flags on its readers' paths** (as the code resolves them today): `name_above.enabled()=ON`, `page_pass.ledger_enabled()=ON`
-- **open gaps**: none derived
+- **open gaps** (1):
+  - UNREAD: `transposition_named` is filed and read by no stage
 
 ### Staff and system -- `--mark staff`
 
@@ -610,7 +611,7 @@ Which edition and movement this is; scanned or engraved.
 
 - **LIVE** (167): `accidental`, `accidental_is_not_an_accidental`, `accidental_owner`, `accidental_staff_position`, `arc_box`, `arc_ink_shape`, `arc_is_not_an_arc`, `arc_kind`, `arc_owner`, `arpeggiato_is_not_an_arpeggiato`, `articulation_is_not_an_articulation`, `articulation_mark`, `articulation_owner`, `aug_dot`, `barline_column`, `beam_ink_at_stem`, `beam_stroke`, `beam_stroke_ink`, `bracket_block`, `cell_box`, `cell_ink_pieces`, `cell_staff_space`, `claimed_area`, `clef`, `clef_seed`, `direction`, `direction_word`, `document_identity`, `dot_role`, `dot_staff_position`, `dot_stroke_ink`, `duration`, `dynamic`, `dynamic_anchor`, `dynamic_is_not_a_dynamic`, `dynamic_letter`, `dynamic_letter_neighbours`, `dynamic_letters_ink`, `empty_bar_rest_search`, `empty_bar_whole_rest`, `endings`, `event`, `far_head_ledger_position`, `far_head_owner_ledger`, `fermata_mark`, `fermata_owner`, `flag`, `flag_is_not_a_flag`, `glyph_band_distance`, `glyph_box`, `glyph_conf`, `glyph_ladder`, `glyph_owner`, `glyph_strokes`, `group_symbol`, `half_note_head_place`, `half_note_heads_along_stem`, `head_ink`, `head_ink_is_a_rest`, `head_line_cut`, `head_oval`, `head_place_second_look`, `head_stem`, `head_stem_reach`, `hollow_head_picture_finds`, `ink`, `input_domain`, `instrument`, `key_change`, `key_change_group`, `key_signature`, `keysig_clef_fit`, `keysig_marker`, `keysig_marker_is_not_a_marker`, `keysig_run_position`, `keysig_template_fit`, `ledger_ink_under`, `ledger_is_not_a_ledger`, `ledger_owner_density`, `ledger_rung_ink`, `letter_look_cover`, `margin_label`, `mark_group`, `mark_shape`, `marking`, `measure_partition`, `meter`, `meter_cut_sign`, `meter_glyph`, `meter_ocr`, `meter_template`, `meter_template_at_bar`, `movement_spans`, `narrow_box_shape`, `notehead_class`, `notehead_ink`, `notehead_is_a_whole_rest`, `notehead_is_an_eighth_rest`, `notehead_is_not_a_notehead`, `notehead_letter_ink`, `notehead_position`, `notehead_recentre`, `notehead_staff_position`, `notehead_staff_position_ink`, `notehead_stem_cross_ink`, `off_staff_by_own_ink`, `onset_column`, `ornament_mark`, `ornament_owner`, `ottava_owner`, `page_arc`, `page_arc_binding`, `page_mark`, `page_mark_owner`, `page_size`, `page_span`, `page_stroke`, `part_key`, `part_name`, `part_partition`, `pedal_owner`, `pitch`, `printed_bar_number`, `repeat_barline`, `repeat_dots`, `rest`, `rest_ink_contact`, `rest_is_not_a_rest`, `roster_entry`, `sign_before_note`, `sign_before_note_ink`, `sign_by_its_ink`, `sign_own_ink`, `slot_index`, `stacked_head_fit`, `staff_extent`, `staff_group`, `staff_lines`, `staff_ordinal`, `staff_skew`, `staff_spacing`, `stem`, `stem_direction`, `stem_end_head_ledger_ink`, `stem_head_contact`, `stem_slash`, `stem_tip_ink`, `stem_value`, `stroke`, `stroke_owner`, `system_arc`, `system_key`, `system_staff_count`, `tie_pair`, `tremolo_binding`, `tuplet_marker`, `tuplet_marker_is_not_a_marker`, `tuplet_ratio`, `unboxed_ink_is_a_rest`, `unboxed_rest_shape`, `unison_voices`, `unread_mark`, `voices`, `volta_bracket`, `volta_numeral`, `wedge_anchor`, `wedge_box`
 - **ONLY-BEHIND-AN-OFF-FLAG** (8): `dynamic_band_position`, `meter_glyph_position`, `meter_ocr_at_bar`, `page_beam`, `page_beam_tip`, `page_stem`, `second_hollow`, `wedge_band_position`
-- **FILED-BUT-NEVER-READ** (7): `barline_column_fit`, `beam_stem_join`, `beam_stem_levels`, `gap_bridging`, `page_beam_ink`, `system_membership`, `vertical_run`
+- **FILED-BUT-NEVER-READ** (9): `barline_column_fit`, `beam_stem_join`, `beam_stem_levels`, `gap_bridging`, `page_beam_ink`, `part_transposition`, `system_membership`, `transposition_named`, `vertical_run`
 - **READ-ONLY-INSIDE-GATHER** (1): `dossier_fact`
 - **FILED-ONLY-OUTSIDE-THE-PIPELINE** (3): `clef_glyph`, `clef_position`, `human_box_verdict`
 - **NOT-IN-USE** (13): `arc_position`, `articulation_position`, `cell_position_basis`, `clef_located`, `direction_band_position`, `fermata_position`, `human_verdict_stance`, `ornament_position`, `page_head`, `rest_position`, `systemic_column`, `text_layer`, `tuplet_marker_position`
@@ -847,7 +848,7 @@ Which edition and movement this is; scanned or engraved.
 - `clef` collapsed by: INFER `fill_clef_gap`
 - `clef` declared in `wants` (not a read): `adjudicate_accidental_owner`, `adjudicate_direction`, `adjudicate_glyph_owner`, `adjudicate_key_signature`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_part_key`, `adjudicate_rest_is_not_a_rest`, `adjudicate_stem_value`, `adjudicate_system_key`, `adjudicate_voices`
 - `clef` read by ADJUDICATE: `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_staff_reading`, `adjudicators/header.py:_transposition_of_part`, `adjudicators/header.py:key_tail_reads`, `adjudicators/notehead_precision.py:_key_tail_reads`, `adjudicators/ownership.py:_keysig_marker_row`, `adjudicators/ownership.py:_range_veto`, `adjudicators/rhythm.py:_staff_family_of_the_bar`, `adjudicators/stem_value.py:_staff_family`, `adjudicators/text.py:_staff_family_by_part`
-- `clef` read by EVALUATE: `consequences.py:_apply_printed_also_reads`, `consequences.py:_move_glyph_also_reads`, `consequences.py:_sign_before_note_also_reads`, `consequences.py:move_glyph`, `rule restate_pitch`
+- `clef` read by EVALUATE: `consequences.py:_apply_printed_also_reads`, `consequences.py:_move_glyph_also_reads`, `consequences.py:_sign_before_note_also_reads`, `consequences.py:carry_part_transposition.base`, `consequences.py:move_glyph`, `rule restate_pitch`
 - `clef` read by INFER: `infer rule carry_clef_past_unread_mark`, `infer rule fill_clef_gap`, `inferences.py:_clef_reads_by_slot`, `inferences.py:clef_gap_census`
 - `clef` read by EXPORT: `export.py:_after_unread_clef`, `export.py:_inferred_clefs`, `export.py:build`, `export.py:clef_unseen`
 - `clef` read by tools: `staff_family.py:families_of_record`, `staff_family.py:family_on_log`, `staff_family.py:name_backed_part_on_log`, `staff_family.py:part_mates_on_evidence`
@@ -1291,10 +1292,10 @@ Which edition and movement this is; scanned or engraved.
 - `instrument` decided by: ADJUDICATE `adjudicators/identity.py:adjudicate_instrument`
 - `instrument` declared in `wants` (not a read): `adjudicate_clef`, `adjudicate_direction`, `adjudicate_glyph_owner`, `adjudicate_group_symbol`, `adjudicate_key_signature`, `adjudicate_part_key`, `adjudicate_part_partition`, `adjudicate_slot_index`, `adjudicate_stem_value`, `adjudicate_system_key`, `adjudicate_voices`
 - `instrument` read by ADJUDICATE: `adjudicators/clef.py:adjudicate_clef`, `adjudicators/header.py:_slot_of`, `adjudicators/header.py:_transposition_of_part`, `adjudicators/identity.py:_apply_constraints`, `adjudicators/identity.py:_document_crook_owners`, `adjudicators/identity.py:_instrument_consistency`, `adjudicators/identity.py:_names_by_system`, `adjudicators/identity.py:_reference_instruments`, `adjudicators/identity.py:adjudicate_slot_index`, `adjudicators/ownership.py:_range_veto`, `adjudicators/rhythm.py:_staff_family_of_the_bar`, `adjudicators/stem_value.py:_staff_family`, `adjudicators/structure.py:_part_of_staff`, `adjudicators/structure.py:adjudicate_group_symbol`, `adjudicators/text.py:_staff_family`, `adjudicators/text.py:_staff_family_by_part`
-- `instrument` read by EVALUATE: `rule name_part`
+- `instrument` read by EVALUATE: `consequences.py:_instrument_of_staff`, `rule name_part`
 - `instrument` read by INFER: `infer rule collapse_slot_index_to_family_block`, `infer rule fill_clef_gap`, `inferences.py:_part_of`, `inferences.py:_reference_instrument_names`
 - `instrument` read by tools: `staff_family.py:families_of_record`, `staff_family.py:family_on_log`, `staff_family.py:name_backed_part_on_log`, `staff_family.py:part_mates_on_evidence`
-- `instrument` read only OFF by default: `export.py:_first_lineup_join.staff_row`, `staff_family.py:instrument_for_clef`
+- `instrument` read only OFF by default: `consequences.py:_condensed`, `export.py:_first_lineup_join.staff_row`, `staff_family.py:instrument_for_clef`
 - `instrument` belongs to: `--mark instrument`
 
 ### `key_change` (Q.KEY_CHANGE) -- LIVE
@@ -1315,7 +1316,7 @@ Which edition and movement this is; scanned or engraved.
 
 - `key_signature` decided by: ADJUDICATE `adjudicators/header.py:adjudicate_key_signature`
 - `key_signature` collapsed by: INFER `fill_part_key`
-- `key_signature` read by EVALUATE: `consequences.py:_cause_for_key`, `rule respell_accidental`
+- `key_signature` read by EVALUATE: `consequences.py:_cause_for_key`, `consequences.py:_system_concert_key`, `consequences.py:carry_part_transposition.base`, `rule respell_accidental`
 - `key_signature` read by INFER: `infer rule fill_part_key`, `inferences.py:_key_witnesses`, `inferences.py:_own_key_kept`, `inferences.py:part_key_census`
 - `key_signature` read by EXPORT: `export.py:_place_notes`, `export.py:build`, `export.py:key_filled`
 - `key_signature` belongs to: `--mark key`
@@ -1401,9 +1402,9 @@ Which edition and movement this is; scanned or engraved.
 
 - `margin_label` filed by: GATHER `gather.py:gather_margin_labels`, GATHER `gather.py:gather_name_above_staff`
 - `margin_label` abstained by (not a producer): `gather.py:_labels_abstain_per_staff`, `gather.py:gather_margin_labels`, `gather.py:gather_name_above_staff`
-- `margin_label` declared in `wants` (not a read): `adjudicate_instrument`, `adjudicate_key_signature`, `adjudicate_movement_start`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_part_key`, `adjudicate_rest_is_not_a_rest`, `adjudicate_slot_index`, `adjudicate_system_key`
+- `margin_label` declared in `wants` (not a read): `adjudicate_instrument`, `adjudicate_key_signature`, `adjudicate_movement_start`, `adjudicate_notehead_is_not_a_notehead`, `adjudicate_part_key`, `adjudicate_rest_is_not_a_rest`, `adjudicate_slot_index`, `adjudicate_system_key`, `adjudicate_transposition_named`
 - `margin_label` read by GATHER: `gather.py:_direction_lexicon_scope`, `gather.py:gather_page_claims`
-- `margin_label` read by ADJUDICATE: `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_transposition`, `adjudicators/header.py:key_tail_reads`, `adjudicators/identity.py:_document_crook_owners`, `adjudicators/identity.py:_is_the_orchestral_bass`, `adjudicators/identity.py:_margin_texts_by_system`, `adjudicators/identity.py:_names_in_system`, `adjudicators/identity.py:adjudicate_instrument`, `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/notehead_precision.py:_key_tail_reads`
+- `margin_label` read by ADJUDICATE: `adjudicators/family_precision.py:_key_tail_reads`, `adjudicators/header.py:_transposition`, `adjudicators/header.py:key_tail_reads`, `adjudicators/identity.py:_document_crook_owners`, `adjudicators/identity.py:_is_the_orchestral_bass`, `adjudicators/identity.py:_margin_texts_by_system`, `adjudicators/identity.py:_names_in_system`, `adjudicators/identity.py:adjudicate_instrument`, `adjudicators/movement.py:adjudicate_movement_start`, `adjudicators/notehead_precision.py:_key_tail_reads`, `adjudicators/part_transposition.py:adjudicate_transposition_named`
 - `margin_label` read by INFER: `infer rule fill_part_key`, `inferences.py:_staff_offset`
 - `margin_label` belongs to: `--mark instrument`
 
@@ -1773,7 +1774,7 @@ Which edition and movement this is; scanned or engraved.
 ### `part_name` (Q.PART_NAME) -- LIVE
 
 - `part_name` revised by: EVALUATE `name_part`
-- `part_name` read by EVALUATE: `consequences.py:name_part`
+- `part_name` read by EVALUATE: `consequences.py:_instrument_of_staff`, `consequences.py:name_part`
 - `part_name` read by EXPORT: `export.py:build`
 
 ### `part_partition` (Q.PART_PARTITION) -- LIVE
@@ -1782,6 +1783,11 @@ Which edition and movement this is; scanned or engraved.
 - `part_partition` read by EXPORT: `export.py:build`
 - `part_partition` read only OFF by default: `export.py:_first_lineup_join`
 - `part_partition` belongs to: `--mark instrument`
+
+### `part_transposition` (Q.PART_TRANSPOSITION) -- FILED-BUT-NEVER-READ
+
+- `part_transposition` revised by: EVALUATE `carry_part_transposition`
+- `part_transposition` read only OFF by default: `export.py:part_transposition_of`, `export.py:part_transposition_report`
 
 ### `pedal_owner` (Q.PEDAL_OWNER) -- LIVE
 
@@ -1796,6 +1802,7 @@ Which edition and movement this is; scanned or engraved.
 - `pitch` read by EVALUATE: `consequences.py:_carry_pitched`, `consequences.py:_settle_pair_by_sounding`, `consequences.py:_sounding_of`, `consequences.py:apply_printed_accidental`, `consequences.py:apply_sign_read_before_its_note`, `consequences.py:move_glyph`, `consequences.py:respell_accidental`, `consequences.py:restate_pitch`
 - `pitch` read by INFER: `infer rule carry_clef_past_unread_mark`, `inferences.py:carry_clef_past_unread_mark`
 - `pitch` read by EXPORT: `export.py:_clef_change_cells`, `export.py:_inferred_clefs`, `export.py:_place_notes`, `export.py:_plan_relocation`, `export.py:_unwritten_end_read`, `export.py:far_unread_guess_of`, `export.py:guess_of`, `export.py:sign_before_note_guess_of`, `export.py:sign_by_its_ink_guess_of`, `export.py:stacked_upper_guess_of`, `export.py:unread_carry_guess_of`
+- `pitch` read only OFF by default: `consequences.py:carry_part_transposition`
 
 ### `printed_bar_number` (Q.PRINTED_BAR_NUMBER) -- LIVE
 
@@ -1910,7 +1917,7 @@ Which edition and movement this is; scanned or engraved.
 - `slot_index` read by INFER: `infer rule collapse_slot_index_to_family_block`, `infer rule fill_clef_gap`, `infer rule fill_part_key`, `inferences.py:_block_members`, `inferences.py:_clef_reads_by_slot`, `inferences.py:_key_witnesses`, `inferences.py:_own_key_kept`, `inferences.py:_part_of`, `inferences.py:part_key_census`
 - `slot_index` read by EXPORT: `export.py:_held_out_marked`, `export.py:build`
 - `slot_index` read by tools: `staff_family.py:families_of_record`, `staff_family.py:family_on_log`, `staff_family.py:name_backed_part_on_evidence`, `staff_family.py:name_backed_part_on_log`, `staff_family.py:part_mates_on_evidence`
-- `slot_index` read only OFF by default: `adjudicators/clef.py:adjudicate_clef`, `export.py:_first_lineup_join.staff_row`, `staff_family.py:instrument_for_clef`
+- `slot_index` read only OFF by default: `adjudicators/clef.py:adjudicate_clef`, `consequences.py:carry_part_transposition`, `export.py:_first_lineup_join.staff_row`, `staff_family.py:instrument_for_clef`
 - `slot_index` belongs to: `--mark instrument`
 
 ### `stacked_head_fit` (Q.STACKED_HEAD_FIT) -- LIVE
@@ -2100,6 +2107,13 @@ Which edition and movement this is; scanned or engraved.
 - `tie_pair` read by EXPORT: `export.py:_arc_reading`, `export.py:_record_tie_pairs`
 - `tie_pair` belongs to: `--mark arc`
 
+### `transposition_named` (Q.TRANSPOSITION_NAMED) -- FILED-BUT-NEVER-READ
+
+- `transposition_named` decided by: ADJUDICATE `adjudicators/part_transposition.py:adjudicate_transposition_named`
+- `transposition_named` read by EVALUATE: `rule carry_part_transposition`
+- `transposition_named` read only OFF by default: `consequences.py:carry_part_transposition`
+- `transposition_named` belongs to: `--mark instrument`
+
 ### `tremolo_binding` (Q.TREMOLO_BINDING) -- LIVE
 
 - `tremolo_binding` decided by: ADJUDICATE `adjudicators/tremolo_binding.py:adjudicate_tremolo_binding`
@@ -2250,22 +2264,24 @@ Every line is derived from the code. What the code cannot show (a rule that read
 
 - `export.py:_arc_reading` meets the tie and slur from the old path (`arc_kind`, `tie_pair`) and from the new one (`page_arc_binding`)
 
-### DEAD REASON WORD: a consumer tests a reason word no decider can return under the default flags (0)
+### DEAD REASON WORD: a consumer tests a reason word no decider can return under the default flags (1)
 
-none
+- reason `octave_by_default` is tested and returned only behind an off flag (part_transposition.py:octave_by_range) -- at `export.py:part_transposition_words`
 
 ### DETAIL KEY READ, NEVER FILED: a stage reads a detail key no code files (1)
 
 - detail key `trimmed` is read and filed by nothing -- at `adjudicators/aug_dot_join.py:head_oval_from_ink`, `adjudicators/rhythm.py:_staccato_heads`
 
-### FILED, NEVER READ BY A STAGE: a live producer whose fact no stage reads (a human or a tool may) (7)
+### FILED, NEVER READ BY A STAGE: a live producer whose fact no stage reads (a human or a tool may) (9)
 
 - `barline_column_fit` is filed and read by no stage -- at `barline_columns.py:gather_barline_columns`
 - `beam_stem_join` is filed and read by no stage -- at `gather.py:_observe_beam_stem_join`
 - `beam_stem_levels` is filed and read by no stage -- at `gather.py:beam_stem_levels_for`
 - `gap_bridging` is filed and read by no stage -- at `gather.py:gather_systems`
 - `page_beam_ink` is filed and read by no stage -- at `beam_ink.py:gather_beam_ink`
+- `part_transposition` is filed and read by no stage
 - `system_membership` is filed and read by no stage -- at `ADJUDICATE adjudicators/structure.py:adjudicate_system_membership`
+- `transposition_named` is filed and read by no stage -- at `ADJUDICATE adjudicators/part_transposition.py:adjudicate_transposition_named`
 - `vertical_run` is filed and read by no stage -- at `gather.py:_emit_vertical_runs`
 
 ### PRODUCER ONLY BEHIND AN OFF FLAG: a fact filed only by code that does not run by default (5)

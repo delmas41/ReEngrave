@@ -24,18 +24,27 @@ printed for its part, with the interval from `INTERVALS` and the key check); EXP
 `\\transposition` (LilyPond) per part at its first bar and at every change. `sounding_pitch` is a pure function a later INFER rule
 (ROADMAP 2.669) may call.
 
-CONVENTION ASSUMED / WHAT WOULD FALSIFY IT / NOT CONFIRMED (the interval table, `INTERVALS`):
-  ASSUMED: a clarinet in B(-flat), treble clef, sounds a major second lower than written; a clarinet in A, treble clef, a minor third
-  lower. German "B" and an Italian/French bare "B" after "in" mean B-flat, "H" B natural (the lexicon's own reading, `instruments.
-  parse_in_key`). A crook holds until the page prints another (Sean confirmed "holds until the printed change" for meter and key, not yet
-  for crooks).
-  WOULD FALSIFY IT: a clarinet in B or A whose written notes, transposed this way, disagree with the concert-pitch staves of the same bar
-  on a judged page; a score that changes a clarinet's crook without printing it.
-  NOT CONFIRMED (every row ABSTAINS, its named pitch still stored and carried, no `<transpose>` written): every HORN row and every
-  TRUMPET row (manager 2026-12-25, Sean: "Horns transpose in different octaves in different eras" -- awaiting the research document);
-  any row in another clef (old bass-clef horn notation sounds an octave differently); one-key instruments whose name prints no pitch
-  (English horn, piccolo, contrabassoon; the double bass's own block in `export._insert_transpose` stays as it is); a clarinet known only
-  by its key signature; a clarinet in C, D or E-flat (no row).
+CONVENTION FROM REFERENCES / WHAT WOULD FALSIFY IT / NOT CONFIRMED BY SEAN (the interval table, `INTERVALS`; every row carries its
+`source`). Sean sent the conventions to research ("I won't know all the details"); the rows the books SETTLE are written, from
+`benchmarks/loss-ledger-2601-2026-12/transposition-conventions-round2-2026-12-25.md` section (c) ("books, round 2, 2026-12-25"):
+  FROM REFERENCES (written C sounds; semitones / diatonic steps): HORN in treble clef, named crook: F -7/-4, E -8/-5, E-flat -9/-5,
+  D -10/-6, G -5/-3, A-flat -4/-2, A -3/-2, F-sharp -6/-4; with alto/hoch/aigu/high printed C 0 and B-flat -2/-1; with basso/tief/
+  grave/low printed C -12 and B-flat -14. TRUMPET and CORNET in treble clef: C 0, D +2, E-flat +3, E +4, F +5 (a fourth HIGHER), B-flat
+  -2, A -3. CLARINET in treble clef: B-flat -2, A -3, C 0, D +2, E-flat +3. BASS CLARINET in B-flat: treble clef -14, bass clef -2.
+  From the instrument's name alone, only where the staff is that instrument alone: English horn -7, piccolo +12, contrabassoon -12 (the
+  double bass keeps its own block in `export._insert_transpose`). German "B" is B-flat and "H" B natural; "Es", "As", "Fis" as printed.
+  A crook holds until the page prints another (Forsyth: "at a change of key the name of a new crook is inserted in the part").
+  WOULD FALSIFY IT: a written part, transposed by its row, that disagrees with the concert-pitch staves of the same bar on a judged page;
+  a crook changed without its name printed; a Litolff/Brahms/Novello plate whose horns sound at another octave than the row says.
+  RULED BY SEAN 2026-12-25 ("I trust Adler over the others. One way would be able to look at the range."): a horn "in C" or "in B" with
+  NO alto/basso word, treble clef, takes Adler's reading (C as written, B-flat a tone lower) as the DEFAULT, and the part's own plainly
+  read notes against the horn's SOUNDING range (`RANGES`, from Adler; unfilled = the test abstains) close the octave
+  (`octave_by_range`). HELD (abstain, nothing written, the part marked with its reason; `HELD_BY_CLEF`): ANY horn, trumpet or cornet
+  staff in BASS clef (Sean 2026-12-25: "We need more information to decide that. Research."); a crook or pitch word the table lacks; a staff whose clef changes inside it (the
+  whole staff on that system abstains, not only from the change: the clef change's bar is not a quantity this lane reads); name and key
+  signature disagreeing. TIMPANI: never a transposition (the name is the tuning).
+  NOT CONFIRMED BY SEAN: any row; that the old bass-clef horn notation is the one on our plates; that Brahms's unmarked "in C" horns
+  are basso.
 
 Pure: no record, no file. The switch predicate lives here so every stage asks one function.
 """
@@ -56,34 +65,90 @@ def enabled() -> bool:
 
 # ── the interval table: DATA, one place ────────────────────────────────────────────────────────────────────────────────────────────
 #: Row status words.
-ASSUMED = "assumed"                      # CONVENTION ASSUMED (docstring); written
-AWAITING_RESEARCH = "awaiting_research"  # the named pitch is stored and carried; the interval is withheld; nothing written
+WRITTEN = "written"                      # FROM REFERENCES (docstring): the interval is written
+HELD = "held"                            # the books do not settle it from the page: abstain, mark the part
+BOOKS = "books, round 2, 2026-12-25"     # the source of every written row
+ASSUMED = WRITTEN                        # (round-1 name, kept for readers of older reports)
+AWAITING_RESEARCH = "awaiting_research"  # no row uses it now; kept so an older verdict's reason still reads
 NEEDS_ERA = "needs_era"                  # a row that cannot answer without the score's era; abstains
 
-#: (instrument, named pitch, alto/basso word, clef, era hint) -> (diatonic steps, chromatic semitones, octave change, status).
-#: Sounding = written + the interval (MusicXML `<transpose>`'s own sense). A key absent from this table abstains `no_row`.
-#: The horn and trumpet rows are present ONLY to say that they wait; their numbers are None until the research rows arrive.
-INTERVALS: Dict[Tuple[str, str, Optional[str], str, Optional[str]], Tuple[Optional[int], Optional[int], Optional[int], str]] = {
-    ("Clarinet", "Bb", None, "treble", None): (-1, -2, 0, ASSUMED),
-    ("Clarinet", "A", None, "treble", None): (-2, -3, 0, ASSUMED),
-    **{("Horn", p, w, "treble", None): (None, None, None, AWAITING_RESEARCH)
-       for p, w in (("F", None), ("Eb", None), ("E", None), ("D", None), ("C", None), ("G", None), ("Ab", None), ("A", None),
-                    ("Bb", None), ("Bb", "alto"), ("Bb", "basso"), ("B", None), ("C", "alto"), ("C", "basso"), ("Db", None))},
-    **{("Trumpet", p, None, "treble", None): (None, None, None, AWAITING_RESEARCH)
-       for p in ("F", "E", "Eb", "D", "C", "Bb", "A", "G", "Db")},
+#: the held rows' reasons (each abstains and MARKS the part)
+HELD_NO_WORD = "held_the_books_disagree_on_a_horn_in_c_or_b_flat_with_no_alto_or_basso_word"
+HELD_BASS_CLEF = "held_a_brass_staff_in_bass_clef_old_or_new_notation"
+
+
+def _w(d: int, c: int, o: int = 0) -> Dict[str, Any]:
+    return {"diatonic": d, "chromatic": c, "octave_change": o, "status": WRITTEN, "source": BOOKS}
+
+
+def _held(why: str) -> Dict[str, Any]:
+    return {"diatonic": None, "chromatic": None, "octave_change": None, "status": HELD, "why": why, "source": BOOKS}
+
+
+OPEN = "octave_open"                     # the interval is known within the octave; the range step closes the octave
+ADLER = "Adler, ruled by Sean 2026-12-25"
+
+
+def _open(candidates: Dict[str, Dict[str, Any]], default: Optional[str]) -> Dict[str, Any]:
+    return {"diatonic": None, "chromatic": None, "octave_change": None, "status": OPEN, "why": OPEN, "source": ADLER if default else BOOKS,
+            "candidates": candidates, "default": default}
+
+
+#: (instrument, named pitch or None for the name alone, alto/basso word, clef, era hint) -> row. Sounding = written + the interval
+#: (MusicXML `<transpose>`'s own sense: `chromatic`/`diatonic` within the octave, `octave_change` beside them). A key absent from this
+#: table abstains `no_row` (a crook the table lacks: held, marked).
+_HORN = {"F": _w(-4, -7), "E": _w(-5, -8), "Eb": _w(-5, -9), "D": _w(-6, -10), "G": _w(-3, -5), "Ab": _w(-2, -4), "A": _w(-2, -3),
+         "F#": _w(-4, -6)}
+_TRUMPET = {"C": _w(0, 0), "D": _w(1, 2), "Eb": _w(2, 3), "E": _w(2, 4), "F": _w(3, 5), "Bb": _w(-1, -2), "A": _w(-2, -3)}
+INTERVALS: Dict[Tuple[str, Optional[str], Optional[str], str, Optional[str]], Dict[str, Any]] = {
+    **{("Horn", p, None, "treble", None): r for p, r in _HORN.items()},
+    ("Horn", "C", "alto", "treble", None): _w(0, 0),
+    ("Horn", "Bb", "alto", "treble", None): _w(-1, -2),
+    ("Horn", "C", "basso", "treble", None): _w(0, 0, -1),
+    ("Horn", "Bb", "basso", "treble", None): _w(-1, -2, -1),
+    # Sean 2026-12-25 ("I trust Adler over the others. One way would be able to look at the range."): no alto/basso word -- Adler's
+    # reading is the DEFAULT, and the part's own plainly read notes against the horn's sounding range close the octave
+    ("Horn", "C", None, "treble", None): _open({"as_written": _w(0, 0), "octave_lower": _w(0, 0, -1)}, "as_written"),
+    ("Horn", "Bb", None, "treble", None): _open({"as_written": _w(-1, -2), "octave_lower": _w(-1, -2, -1)}, "as_written"),
+    **{(inst, p, None, "treble", None): r for inst in ("Trumpet", "Cornet") for p, r in _TRUMPET.items()},
+    ("Clarinet", "Bb", None, "treble", None): _w(-1, -2),
+    ("Clarinet", "A", None, "treble", None): _w(-2, -3),
+    ("Clarinet", "C", None, "treble", None): _w(0, 0),
+    ("Clarinet", "D", None, "treble", None): _w(1, 2),
+    ("Clarinet", "Eb", None, "treble", None): _w(2, 3),
+    ("Bass clarinet", "Bb", None, "treble", None): _w(-1, -2, -1),
+    ("Bass clarinet", "Bb", None, "bass", None): _w(-1, -2),
+    ("English horn", None, None, "treble", None): _w(-4, -7),
+    ("English horn", "F", None, "treble", None): _w(-4, -7),
+    ("Piccolo", None, None, "treble", None): _w(0, 0, 1),
+    ("Contrabassoon", None, None, "bass", None): _w(0, 0, -1),
+}
+#: HELD whatever the crook: (instrument, clef) -> reason. ONE data row per case, easy to open later. A horn in bass clef: Sean 2026-12-25
+#: "I don't know about the transposition. We need more information to decide that. Research." (old notation sounds an octave from the
+#: new; no book gives a page test). Trumpets and cornets in bass clef: the books give no row.
+HELD_BY_CLEF: Dict[Tuple[str, str], str] = {
+    ("Horn", "bass"): "held_horn_in_bass_clef_old_or_new_notation_not_decided",
+    ("Trumpet", "bass"): HELD_BASS_CLEF,
+    ("Cornet", "bass"): HELD_BASS_CLEF,
 }
 
-#: Instruments built in ONE key (the lexicon's `chromatic` is a fixed non-zero number) whose name, printing no pitch, would still
-#: give a transposition -- question (3) to Sean. Abstain with this reason; never written.
-ONE_KEY_REASON = "built_in_one_key_awaiting_answer"
+#: The SOUNDING range of an instrument, `(lowest, highest)` as pitch names ("B1", "F5"), the range test's one table. Data from Adler
+#: (`adler-ranges-and-defaults-2026-12-25.md`, manager): NOT YET FILLED -- None makes the test ABSTAIN (`range_entry_not_filled`).
+RANGES: Dict[str, Optional[Tuple[str, str]]] = {"Horn": None}
+
+#: Instruments built in ONE key whose name, printing no pitch, gives a transposition only through an `INTERVALS` row keyed `None`
+#: (English horn, piccolo, contrabassoon); the double bass is written by its own block (`export._insert_transpose`), never here.
+ONE_KEY_REASON = "built_in_one_key_no_row"
+DOUBLE_BASS_REASON = "the_double_bass_is_written_by_its_own_block"
+SHARED_REASON = "a_shared_staff_takes_no_transposition_from_its_name"
 
 # ── reading the pitch a name prints ──────────────────────────────────────────────────────────────────────────────────────────────
 #: a pitch letter and what is printed attached to it: German -es/-s/-is, English b / flat / sharp, the signs themselves.
 _TOK = r"([a-h])(\s*-?\s*flat\b|\s*-?\s*sharp\b|\s*♭|\s*♯|is\b|es\b|s\b|b\b)?"
 _IN_RE = re.compile(r"\bin\s+" + _TOK)
 _PAREN_RE = re.compile(r"\(\s*" + _TOK + r"\s*\)")
-_SOLFEGE_RE = re.compile(r"\bin\s+(do|re|mi|fa|sol|la|si|ut)\b")
-_REGISTER_RE = re.compile(r"\b(basso|alto|tief|hoch)\b")
+_SOLFEGE_RE = re.compile(r"\b(?:in|en)\s+(do|re|mi|fa|sol|la|si|ut)\b")
+_REGISTER_RE = re.compile(r"\b(basso|alto|tief|hoch|aigu|grave|high|low)\b")
 _LETTER_FIFTHS = {"F": -1, "C": 0, "G": 1, "D": 2, "A": 3, "E": 4, "B": 5}
 
 
@@ -153,7 +218,7 @@ def read_named(label: Optional[str]) -> Dict[str, Any]:
     letter, alter = _pitch_of(m.group(1), m.group(2))
     reg = _REGISTER_RE.search(t[m.end():])
     out.update(letter=letter, alter=alter, pitch=pitch_name(letter, alter), spelled=m.group(0).strip(),
-               register={"tief": "basso", "hoch": "alto"}.get(reg.group(1), reg.group(1)) if reg else None)
+               register={"tief": "basso", "grave": "basso", "low": "basso", "hoch": "alto", "aigu": "alto", "high": "alto"}.get(reg.group(1), reg.group(1)) if reg else None)
     # the cross-check: the lexicon's offset is -fifths of the named key (`instruments.parse_in_key`)
     lex = offset if (name is not None and known) else (I.parse_in_key(label) if I.parse_in_key(label) is not None
                                                       else I.parse_leading_crook(label))
@@ -167,18 +232,24 @@ def read_named(label: Optional[str]) -> Dict[str, Any]:
 # ── the interval, and the sounding pitch ──────────────────────────────────────────────────────────────────────────────────────────
 def interval_for(instrument: Optional[str], pitch: Optional[str], register: Optional[str], clef: Optional[str],
                  era: Optional[str] = None) -> Dict[str, Any]:
-    """`{"diatonic", "chromatic", "octave_change", "status", "why"}` from `INTERVALS`; the numbers None and `why` set where the row waits
-    or is absent (`awaiting_research`, `needs_era`, `no_row`, `no_row_for_this_clef`)."""
-    none = {"diatonic": None, "chromatic": None, "octave_change": None, "status": None}
+    """`{"diatonic", "chromatic", "octave_change", "status", "source", "why"}` from `INTERVALS`; the numbers None and `why` set where
+    the row is held or absent (`HELD_NO_WORD`, `HELD_BASS_CLEF`, `clef_not_read`, `no_row`, `no_row_for_this_clef`)."""
+    none = {"diatonic": None, "chromatic": None, "octave_change": None, "status": None, "source": None}
+    if clef is None:
+        return dict(none, why="clef_not_read")
+    if (instrument, clef) in HELD_BY_CLEF:
+        return dict(none, status=HELD, source=BOOKS, why=HELD_BY_CLEF[(instrument, clef)])
     row = INTERVALS.get((instrument, pitch, register, clef, era))
     if row is None:
         if any(k[0] == instrument and k[1] == pitch and k[2] == register for k in INTERVALS):
             return dict(none, why="no_row_for_this_clef")
         return dict(none, why="no_row")
-    d, c, o, status = row
-    if status != ASSUMED or d is None:
-        return dict(none, status=status, why=status)
-    return {"diatonic": d, "chromatic": c, "octave_change": o, "status": status, "why": None}
+    if row["status"] == OPEN:
+        return dict(none, status=OPEN, source=row["source"], why=OPEN, candidates=row["candidates"], default=row["default"])
+    if row["status"] != WRITTEN:
+        return dict(none, status=row["status"], source=row["source"], why=row.get("why") or row["status"])
+    return {"diatonic": row["diatonic"], "chromatic": row["chromatic"], "octave_change": row["octave_change"], "status": WRITTEN,
+            "source": row["source"], "why": None}
 
 
 _STEPS = "CDEFGAB"
@@ -201,6 +272,51 @@ def sounding_pitch(written: Tuple[str, int, int], transposition: Dict[str, Any])
     return new_step, new_alter, new_oct
 
 
+def midi_of(name: str, alter: int = 0) -> Optional[int]:
+    """"C4" -> 60 (the record's `Q.PITCH` value: a natural letter and octave)."""
+    m = re.fullmatch(r"([A-Ga-g])(-?\d+)", str(name or ""))
+    if not m:
+        return None
+    return 12 * (int(m.group(2)) + 1) + _NATURAL[m.group(1).upper()] + int(alter)
+
+
+def octave_by_range(written: Sequence[str], candidates: Dict[str, Dict[str, Any]], default: Optional[str],
+                    sounding_range: Optional[Tuple[str, str]]) -> Tuple[Optional[str], str, Dict[str, Any]]:
+    """Sean 2026-12-25: "If it is playing something that is out of range then the octave would be the other direction." The part's own
+    WRITTEN notes read plainly (`written`: `Q.PITCH` names; never a guessed note), sounded under each candidate, against the instrument's
+    SOUNDING range. Returns `(chosen candidate or None, outcome, detail)`; outcomes:
+      `octave_by_range` -- exactly one reading fits (it FOLLOWS); `octave_by_default` -- the default fits and so does another (a labelled
+      default, written with a note); `both_octaves_fit_no_default`, `no_octave_fits_the_range` (marked), `range_entry_not_filled`.
+    `detail`: the witness count, the lowest and highest written note, per candidate the lowest and highest sounding note and the margin in
+    semitones (the smaller distance inside the range's ends; negative = outside). The key's alteration is not applied (a natural letter):
+    the margin is exact to a semitone."""
+    ms = sorted(m for m in (midi_of(w) for w in written) if m is not None)
+    detail: Dict[str, Any] = {"witnesses": len(ms), "written_low": ms[0] if ms else None, "written_high": ms[-1] if ms else None,
+                              "default": default, "range": list(sounding_range) if sounding_range else None, "readings": {}}
+    if sounding_range is None:
+        return None, "range_entry_not_filled", detail
+    lo, hi = midi_of(sounding_range[0]), midi_of(sounding_range[1])
+    fits = []
+    for name, iv in candidates.items():
+        shift = int(iv["chromatic"]) + 12 * int(iv.get("octave_change") or 0)
+        if ms:
+            a, b = ms[0] + shift, ms[-1] + shift
+            margin = min(a - lo, hi - b)
+        else:
+            a = b = margin = None
+        detail["readings"][name] = {"sounding_low": a, "sounding_high": b, "margin": margin}
+        if margin is None or margin >= 0:
+            fits.append(name)
+    detail["fits"] = fits
+    if default in fits and len(fits) > 1:
+        return default, "octave_by_default", detail
+    if len(fits) == 1:
+        return fits[0], "octave_by_range", detail
+    if not fits:
+        return None, "no_octave_fits_the_range", detail
+    return None, "both_octaves_fit_no_default", detail
+
+
 def lily_transposition(transposition: Dict[str, Any]) -> Optional[str]:
     """LilyPond's `\\transposition` pitch: what a written c' sounds (absolute octave): B-flat clarinet -> "bes", A clarinet -> "a"."""
     got = sounding_pitch(("C", 0, 4), transposition)
@@ -221,26 +337,59 @@ def written_block(transposition: Optional[Dict[str, Any]]) -> Optional[Tuple[int
     return None if t == (0, 0, 0) else t
 
 
+def _one_key(inst: Any, clef: Optional[str], shared: bool, key_written: Optional[int], system_concert: Optional[int],
+             detail: Dict[str, Any]) -> Tuple[Optional[Dict[str, Any]], str, Dict[str, Any]]:
+    """An instrument built in one key whose part prints no pitch: its row keyed `None` (English horn, piccolo, contrabassoon), ONLY where
+    the staff is that instrument alone; the double bass keeps its own block."""
+    if inst.name == "Contrabass":
+        return None, DOUBLE_BASS_REASON, detail
+    if shared:
+        return None, SHARED_REASON, detail
+    iv = interval_for(inst.name, None, None, clef)
+    detail.update(source="its_kind_alone", row=iv.get("status") or iv.get("why"), row_source=iv.get("source"))
+    if iv["chromatic"] is None:
+        return None, (ONE_KEY_REASON if iv["why"] in ("no_row", "no_row_for_this_clef") else "interval_" + str(iv["why"])), detail
+    check = "not_checked"
+    if inst.family == KEY_WITNESS_FAMILY and key_written is not None and system_concert is not None:
+        st, al, _o = sounding_pitch(("C", 0, 4), iv)
+        expected = int(system_concert) - fifths_of(st, al)
+        check = "agrees" if int(key_written) == expected else "disagrees"
+        detail.update(key_written=key_written, system_concert=system_concert, key_expected=expected)
+    detail["key_check"] = check
+    if check == "disagrees":
+        return None, "name_and_key_signature_disagree", detail
+    return ({"instrument": inst.name, "pitch": None, "register": None, "diatonic": iv["diatonic"], "chromatic": iv["chromatic"],
+             "octave_change": iv["octave_change"], "source": "its_kind_alone"}, "named_by_its_kind_alone", detail)
+
+
 # ── EVALUATE's decision for one staff (pure; `consequences.carry_part_transposition` reads the log into it) ────────────────────────
 #: the named-verdict exits after which the earlier pitch may be carried (the label prints NO pitch); any other exit (a pitch printed and
 #: not read) stops the carry
 CARRY_PAST = frozenset({"no_label_read", "prints_no_pitch"})
 #: the reasons that MARK the part in the file (red "transposition?"): something printed or read disagrees
 MARKED = frozenset({"name_and_key_signature_disagree", "a_pitch_is_printed_here_and_not_read", "name_and_instrument_disagree",
-                    "its_part_prints_two_pitches_at_one_system"})
+                    "its_part_prints_two_pitches_at_one_system", "its_clef_changes_inside_the_staff", *("interval_" + r for r in HELD_BY_CLEF.values()),
+                    "interval_no_row", "interval_no_row_for_this_clef", "no_octave_fits_the_range", "both_octaves_fit_no_default",
+                    "range_entry_not_filled"})
+#: the decided reasons that carry a NOTE at the part (a labelled default: "nothing uncertain is written unmarked")
+NOTED = frozenset({"octave_by_default"})
 #: the families whose own key signature is a witness (horns and trumpets print none by convention; timpani is a tuning)
 KEY_WITNESS_FAMILY = "woodwind"
 
 
 def decide_staff(*, named: Optional[Dict[str, Any]], instrument: Optional[str], clef: Optional[str], here: Tuple[int, int],
                  mates: Sequence[Tuple[Tuple[int, int], str, Dict[str, Any]]], key_written: Optional[int],
-                 system_concert: Optional[int]) -> Tuple[Optional[Dict[str, Any]], str, Dict[str, Any]]:
+                 system_concert: Optional[int], shared: bool = False, clefs_inside: Sequence[Optional[str]] = ()
+                 ) -> Tuple[Optional[Dict[str, Any]], str, Dict[str, Any]]:
     """`(value or None, reason, detail)` for one staff's `Q.PART_TRANSPOSITION`.
 
     `named`: this staff's own `Q.TRANSPOSITION_NAMED` (a `read_named` dict; `pitch` None when it abstained), or None if none was filed;
     `instrument`: its own decided instrument, else its part's name; `here`: (page, system); `mates`: `((page, system), staff key, named)`
     of every OTHER staff of its DECIDED slot; `key_written`: its own decided key (fifths) or None; `system_concert`: the concert key the
-    system's concert-pitch staves read (their most common decided key) or None."""
+    system's concert-pitch staves read (their most common decided key) or None; `shared`: the staff (or its part) is printed for two
+    instruments ("Flauto II e Piccolo"); `clefs_inside`: the kinds of the clefs printed INSIDE the staff (None: a change whose kind is
+    unread). An `OPEN` row returns `(None, "octave_open", detail)` with the candidates in `detail["open"]`: the range step
+    (`octave_by_range`, called by the EVALUATE rule with the part's plainly read notes) closes it."""
     from tools.omr import instruments as I
     inst = I.instrument_named(instrument) if instrument else None
     detail: Dict[str, Any] = {"instrument": instrument, "clef": clef}
@@ -256,6 +405,8 @@ def decide_staff(*, named: Optional[Dict[str, Any]], instrument: Optional[str], 
             return None, "pitch_printed_for_a_concert_instrument", dict(detail, pitch=own_pitch)
         return ({"instrument": inst.name, "pitch": None, "diatonic": 0, "chromatic": 0, "octave_change": 0, "source": "concert_pitch"},
                 "sounds_as_written_by_its_kind", detail)
+    if any(k != clef for k in clefs_inside):
+        return None, "its_clef_changes_inside_the_staff", dict(detail, clefs_inside=[str(k) for k in clefs_inside])
     if named and not own_pitch and named.get("why") not in CARRY_PAST and named.get("why") is not None:
         if named.get("why") == "a_timpani_tuning_is_not_a_transposition":
             return None, named["why"], detail
@@ -269,7 +420,7 @@ def decide_staff(*, named: Optional[Dict[str, Any]], instrument: Optional[str], 
                   and (n.get("pitch") or (n.get("why") not in CARRY_PAST and n.get("why") is not None))]
         if not before:
             if inst.chromatic is not None and inst.chromatic != 0:
-                return None, ONE_KEY_REASON, detail
+                return _one_key(inst, clef, shared, key_written, system_concert, detail)
             return None, "no_pitch_printed_yet_for_its_part", detail
         last = max(w for w, _k, _n in before)
         at = [(k, n) for w, k, n in before if w == last]
@@ -297,6 +448,10 @@ def decide_staff(*, named: Optional[Dict[str, Any]], instrument: Optional[str], 
         return None, "name_and_key_signature_disagree", detail
     iv = interval_for(inst.name, pitch, register, clef)
     detail["row"] = iv.get("status") or iv.get("why")
+    detail["row_source"] = iv.get("source")
+    if iv.get("status") == OPEN:
+        detail["open"] = {"candidates": iv["candidates"], "default": iv["default"], "row": [inst.name, pitch, register, clef]}
+        return None, OPEN, detail
     if iv["chromatic"] is None:
         return None, "interval_" + str(iv["why"]), detail
     return ({"instrument": inst.name, "pitch": pitch, "register": register, "diatonic": iv["diatonic"], "chromatic": iv["chromatic"],

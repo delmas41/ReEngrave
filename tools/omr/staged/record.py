@@ -2323,7 +2323,7 @@ class Q(_Vocab):
     #: printed pitch, or the pitch last printed for its PART (its decided slot) on an earlier or the same system, with the interval from
     #: `part_transposition.INTERVALS` and Sean's key-signature check for a woodwind. Subject: the staff. DECIDED (value: `{"instrument",
     #: "pitch", "register", "diatonic", "chromatic", "octave_change", "source"}`; a concert-pitch instrument decides all zeros) or
-    #: ABSTAINED with the reason (the row awaits research, the part has printed no pitch yet, name and key disagree ...) and the stored
+    #: ABSTAINED with the reason (the row is held, the part has printed no pitch yet, name and key disagree, the octave left open by a horn "in C"/"in B" with no word and not closed by the range test ...) and the stored
     #: pitch in `detail`. Filed by `consequences.carry_part_transposition` (EVALUATE); written by EXPORT as `<transpose>` /
     #: `\\transposition`; `part_transposition.sounding_pitch` turns a written note into its sounding pitch with it.
     PART_TRANSPOSITION = "part_transposition"

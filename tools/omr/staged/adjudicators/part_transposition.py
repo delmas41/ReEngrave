@@ -34,5 +34,10 @@ def adjudicate_transposition_named(ev: Evidence) -> Ruling:
         return Ruling(value=None, reason=got["why"], used=used, detail={"label": got.get("label"), "instrument": got.get("instrument"),
                                                                        **({"lexicon_offset": got["lexicon_offset"]} if "lexicon_offset" in got else {})})
     value = {k: got[k] for k in ("pitch", "letter", "alter", "register", "instrument", "spelled", "label")}
+    # Sean 2026-12-25: a horn "in C" / "in B" with no alto/basso word -- the name settles the pitch, not the octave ("C, octave open"):
+    # EVALUATE's range step closes it once the written pitches are decided
+    if any(r.get("status") == PT.OPEN for (i, p, w, _c, _e), r in PT.INTERVALS.items()
+           if i == got.get("instrument") and p == got["pitch"] and w == got.get("register")):
+        value["octave"] = "open"
     return Ruling(value=value, reason="pitch_printed_in_its_name" if got.get("instrument") else "pitch_printed_without_an_instrument_word",
                   used=used, detail={"read_from": "margin_label text"})
