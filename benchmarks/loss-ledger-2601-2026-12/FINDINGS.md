@@ -8432,3 +8432,40 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   its box dropped by the shape limits (Clarinets 18). What nine of them share: ANOTHER MARK'S INK IN THE SIGN'S BOX.
 - NOT VERIFIED: the full-size Litolff truth is carried; the two off-truth blue notes and the groups of 12 are the probe's
   look; step 4's edges are box edges; Novello only looked at; Brahms p0 not re-run (no saved ink).
+
+## PROBE DF, ROUND 8 (15:12, 2026-12-26; ROADMAP 2.673): the fault is not the on-the-line-or-in-the-space call -- the count STANDS ON THE WRONG LINE beside the head (his note lies outside the reader's two answers on 16 of 20); rule A, landed last night, already puts 7 right; asking the head at the two open places fails; 14 Litolff notes are left, 8 of them one cause
+- A fresh Opus agent, read-only, about fifty minutes; scripts and data in the scratch folder `probe-DF-r8/` (`b_trace.py`,
+  `c_table.py` and `c_table.out`, `d_ask.py`, `g3.out`; sheets `sheet_r8_plain_wrong_20.png`, `zoom_r8_a.png`,
+  `zoom_r8_keeps.png`). STAGED. It re-ran the tree's far-note reader on the page pixels (rule A off, as the saved reads
+  were made): place and line call reproduced on Litolff 747 of 882, Brahms 290 of 294, Novello 134 of 145. The manager
+  looked at `zoom_r8_a.png` and recounted nothing.
+- CAUSE (the probe's): on the 20 far Litolff notes written plain and a line or space off, his note is one place beyond the
+  reader's two possible answers on 16 -- eight on each side of the head. PROCESS LESSON (the probe's): rounds 6-7 named
+  the cause from the reason text and never checked that his note was one of the call's two answers; and a rule landed
+  the same day was not re-run on these notes before probing on. (The manager's: the saved reads lacked rule A and every
+  brief said so without asking for the re-run; the same lesson as 12-25, "a stale gather hides landed readers".)
+- THE TWO WAYS IT STANDS ON THE WRONG LINE: 8 notes -- a line is taken as running through the head's middle when the head
+  sits in the space nearer the staff; that line shows on neither side of the head, and RULE A (2.667) takes it away: 6 of
+  the 8 right. 8 notes -- a line is taken as touching the head's staff-side edge when the head stands on the next line
+  out (Flutes 18, 46, 52, Flute 101, 111, Viola 168, Bassoon 298 E-flat, Violin 224): nothing reads these yet. 2 notes --
+  his is the other of the two answers (Bassoons 79, Flutes 54). 2 -- three or four places off, not a ledger matter (Oboe
+  111, Bassoon 298 C4).
+- RULE A ON THESE NOTES (re-run, reader positions, not a written file): moves exactly 7 far notes, all to his place --
+  Violin I 43, Violin 157, Flute 167, 213, 219, 245; Brahms Bassoon 62 -- and no right note of the 1,037 reproduced.
+- WHO MADE THE CALL (the reader's own trace; right / wrong): Litolff ink 696 / 21, box fallback 140 / 11 (the box is used
+  when the ink is "too tall": it runs into the next head -- 122 right, 11 wrong); Brahms ink 234 / 1, box 58 / 1.
+  Place-wrong and plain: Litolff ink 14, box 6. Writing every box-fallback note blue would mark 7 wrong and turn 179
+  right notes blue: NOT WORTH IT.
+- THE HEAD ASKED AT THE TWO OPEN PLACES (the count's line, and the space beyond it): control Litolff 849 -- agrees 732,
+  abstains 115, changes 2 (filled single heads, weak yes); hollow notes changed 0; Brahms 290 / 2 / 0. On the 24
+  place-wrong: reads his 2, elsewhere 4, KEEPS OURS 11, abstains 7. Reads 0 of the 20 plain: FAILS -- the two places are
+  measured from the count's own ladder, which still holds the false line; two readings of one ink ([4.7]).
+- SEAN'S BOX: seven boxes on far half notes a third apart sit across the join; four are on notes written wrong (Flutes
+  45, 54, Bassoon 298 E-flat, Flute 288) -- but only 2 of the 7 were placed from the box, the rest from the head's ink.
+  The box across the join marks the hard stacks; it did not itself put them wrong.
+- THE FILED FAR PLACES, likeliest readers to be wrong because of them (READ, no example found): the own-ink sign's owner
+  by place; the two-heads-on-one-place question (tie or slur); the dot's head by place. Export takes the count first.
+- NEXT, round 9: the night record of 12-26 (gathered with rule A) checked on the 24 first; the head asked on rule A's
+  ladder; and for the eight, how far the staff-side line cuts into the head, counted on right and wrong.
+- NOT VERIFIED: about 15% of Litolff notes did not reproduce exactly; the sheets' place marks look offset on one tile and
+  were not read as proof; the head question ran without the reader's claimed-ink checks; cut-offs are the probe's.
