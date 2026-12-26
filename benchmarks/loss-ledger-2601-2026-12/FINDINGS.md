@@ -7375,3 +7375,42 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
 - ROWS GIVEN TO LANE 2.671 as data "from the books": the settled rows above. HELD (abstain and mark): an unmarked horn in C
   or B; any horn or trumpet staff in bass clef; a crook printed with a word the table lacks; a staff shared by two instruments
   one of which transposes (Novello "Flauto II e Piccolo").
+
+## TRANSPOSITION RESEARCH, ROUNDS 3 AND 4 (ROADMAP 2.671, 21:04): Adler's ranges and defaults; and old against new bass-clef horn notation -- no book gives a test, and range alone rarely decides
+- Asked for by Sean: round 3 after "I trust Adler over the others. One way would be able to look at the range."; round 4
+  after "I don't know about the transposition. We need more information to decide that. Research." (the horn in bass clef).
+  One Sonnet agent, reading his own copies of the books and, for round 4, public web pages with generic queries. Documents
+  beside this file: `adler-ranges-and-defaults-2026-12-25.md`, `bass-clef-horn-old-new-2026-12-25.md`. A prior from references
+  (rule 7): nothing here is Sean's word, nothing was checked on our plates, and the manager re-read only the range table.
+  Adler's range charts are pictures: the researcher rendered each and read the heads by eye; every row says printed or derived.
+- ADLER'S RANGES (round 3): valve horn in F written F#2-C6, SOUNDING B1-F5 (p.315), pedal notes sounding G1-B-flat1 marginal;
+  natural horn high player written C4-C6, low player C3-G5 (p.314); trumpet in C F#3-C6, in B-flat sounding E3-C6; clarinet
+  written E3-A6; bass clarinet, English horn, piccolo, contrabassoon, double bass and the timpani drums in the document.
+  ADLER'S DEFAULTS (p.314): without the word basso the alto transposition applies -- an unmarked horn in C sounds as written,
+  in B-flat a major second lower. ADLER SILENT on: "Tromba in B" in Classical scores, the old C/G timpani notation, any tell
+  or date for old against new bass-clef notation (p.317: new scores and new editions use the new; "many nineteenth-century
+  scores" the old; in such a score the treble-clef passages still sound a fifth lower).
+- THE RANGE TEST ON PAPER: (a) a horn in C with no word, written G3-G5 -- as written its top is two semitones above F5, an
+  octave lower it fits: the test turns it to the lower octave, on a margin of two semitones (weak: written G5 is an ordinary
+  note of the valveless horn); (b) a horn in B-flat with no word, written C4-E5 -- both fit, Adler's default decides. On a
+  valveless horn every crook has the same WRITTEN notes, so only the sounding range can speak, and it speaks only at the top.
+- THE HORN IN BASS CLEF (round 4): OLD = written an octave below true pitch (a horn in F sounds a fourth higher). Named as OLD
+  with a source: Beethoven (Ninth, Seventh, Fidelio, Sonata op.17 -- Forsyth, Grove), Schubert Ninth (Grove), Strauss (Don
+  Quixote -- Adler p.376; Till Eulenspiegel -- Forsyth), Spohr (Prout), Wagner's tubas in Die Walkuere (Forsyth); by web pages
+  only: Mahler 1, Ein Heldenleben. NEW: Ravel's Pictures (a web page). Conflicting: Shostakovich. NOT FOUND: Haydn, Mozart,
+  Weber, Mendelssohn, Schumann, Brahms (one weak claim), Bruckner, Dvorak, Tchaikovsky, Rimsky-Korsakov, Debussy, Elgar,
+  Stravinsky, Prokofiev. No book gives a date, a composer or a publisher for the change.
+- TELLS ON THE PAGE: a printed instruction (best); notes of the 2nd or 4th horn too low to play as written; many ledger
+  lines below the bass staff; a score before about 1920 (the last three are horn players' rules of thumb from web pages, not
+  from a book); the leap at a change of clef (Grove on the Fidelio overture: printed a twelfth, played a fifth -- one passage;
+  "take the smaller leap" as a rule is the researcher's inference).
+- HOW OFTEN RANGE ALONE DECIDES: rarely. With Adler's valve-horn range only printed notes below the bass staff (F#1-F2)
+  decide; the usual low-horn passage (written C3-G3) is inside the instrument under both readings. [The manager's example
+  figures in the brief were an octave out; the researcher corrected them.]
+- THE RESEARCHER'S ORDER FOR A PROGRAM: a printed instruction; range; the leap at a clef change; the date of composition; the
+  kind of edition; then Adler's default written as a guess (old for a nineteenth-century score, new for a new score or edition).
+- NOT READ: Forsyth's horn chapters and Grove's HORN end to end (only the passages around each hit); the music examples
+  (images); Schuller, Kennan, Piston, Blatter, Del Mar, Read, Gould, Stone (not on the machine).
+- WHAT THE MANAGER DID WITH IT: the ranges went to lane 2.671 as the data of Sean's range test for an unmarked horn in C or B
+  in treble clef, each decision to store its witness notes and margin; the horn in bass clef STAYS HELD (no transposition
+  written, the part marked) and the lane counts how many horn staves in bass clef our pages hold before anything is built.
