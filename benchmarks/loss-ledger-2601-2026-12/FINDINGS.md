@@ -7549,3 +7549,46 @@ Proof of reach: line 1 cannot be written (the ink situation is not more common a
   below.
 - PUT TO SEAN (12-25 night): on his plates, when a two-note chord is held and one of its notes is tied across, is the other
   always tied too -- and may we write that second tie in blue.
+
+## LANE 2.671 FINAL (22:01): each part's transposition is read from its printed name, stored, and written into the file -- built OFF, verified by the manager, READY TO LAND on the next shared test run
+- Opus lane, branch `lane-2.671` at 87a5755d2 (merge base 352a4c27d, today's main), switch
+  `OMR_PART_TRANSPOSITION_FROM_ITS_NAME` OFF. STAGED: ADJUDICATE (`adjudicators/part_transposition.py`
+  `adjudicate_transposition_named` -> `Q.TRANSPOSITION_NAMED`), EVALUATE (`consequences.carry_part_transposition` ->
+  `Q.PART_TRANSPOSITION`, after `restate_pitch`), EXPORT (`_insert_part_transpose`, the part's red mark or blue note),
+  LilyPond (`\transposition` only). New pure module `tools/omr/staged/part_transposition.py` (tables `INTERVALS`,
+  `HELD_BY_CLEF`, `RANGES`, each row with its source). Whole fast tier NOT run (the shared landing runs it).
+- CAUSE (the lane's): the pipeline never stored a part's transposition -- the pitch a name prints was read by the
+  margin-label lexicon, used once for the key check and thrown away; the file had `<transpose>` only for the double bass.
+  PROCESS LESSON: the live record differs from a fixture built to look like it (the Novello "Flauto II e Piccolo" staff got
+  an octave on the page read although the fixture test passed; the fix reads the label's own text).
+- CONVENTION FROM REFERENCES / NOT CONFIRMED BY SEAN: every interval row is from the books (ledger FINDINGS "ROUND 2: WHAT
+  THE BOOKS SAY"; ranges from Adler, rounds 3-4). Sean's own rulings in it: Adler over the other books; the range decides
+  the octave of a horn in C or B with no alto/basso word. WHAT WOULD FALSIFY IT: written notes, transposed by their row,
+  that disagree with the concert staves of the same bar on a judged page; a crook changed without being printed.
+- CHECKED BY THE MANAGER on the lane's written files (`l2671/out/`): Brahms pp 0,1,4 -- 15 `<transpose>` blocks (4 clarinet
+  a tone lower, 3 horn in E-flat a major sixth lower, 8 an octave lower: contrabassoon and the horns in C), 0 in the unset
+  file; Litolff f013 -- 3 (clarinet, horn in E-flat, the double bass block that was there before); Novello -- 8 (clarinet in
+  A a minor third lower, 4 horn in F a fifth lower, 3 trumpet in F a fourth HIGHER). EVERY PRINTED PITCH IS UNCHANGED
+  between the ON and unset files on all three (1,813 / 1,512 / 566 pitches compared in order), so no judged note can move.
+  The branch touches the files the report names; `git diff --stat` 19 files.
+- THE LANE'S OWN PROOFS (not re-run): stripped of the new blocks and marks, the ON file equals the unset file on all three
+  plates, MusicXML and LilyPond; unset against today's main read byte-identical on Brahms and Novello (Litolff differs by
+  landing run 8); its test file 101 passed; the symbol test set 4,634 passed ON, 4,633 + 1 failed unset (the rule page did
+  not list the new step: fixed, that file re-run alone, the whole unset arm not); `staged.check` TOTAL 253; flow_map and
+  docindex clean.
+- DRY RUN on the fixture rows: Litolff 29 written, 12 as written (trumpets in C), 0 held; Brahms 14 written, 9 as written,
+  1 held (p0 horns 3-4: the reader lost "in Es" -- a ledger cause); Novello 12 written, 3 held (the shared piccolo staff);
+  wrong 0, invented 0.
+- THE BRAHMS HORNS IN C (Sean's range test at work): 102 plainly read notes on pp 0, 1, 4, written C3 to F6. As written
+  (Adler's default) 8 notes on 8 bars sound above the horn; an octave lower all fit: the octave is TURNED LOWER and the part
+  carries a blue note saying so. The same under one witness or two. CAUTION: four of the witnesses are written above C6
+  (probably misread heads); without them G5, A5, A5, C6 are still out on 4 bars, so the decision stands, but the note in the
+  file quotes F6. This agrees with the four period books (C basso).
+- THE HORN IN BASS CLEF: 0 of 33 horn and trumpet staves on these reads stand in bass clef (Litolff 10, Brahms 14, Novello
+  9). The held row costs nothing on our plates today.
+- LEFTOVERS, by cause (2.601): Brahms p0 horns 3-4 lose their "in Es" in the name reader; a part whose first staff abstains
+  gets no `\transposition` in LilyPond; a note blue only at EXPORT can still be a range witness; witnesses use the natural
+  letter without the key's alteration (a margin may be one semitone off); a slot chosen by INFER gets no carry; four horn
+  heads read above written C6 on Brahms.
+- FOR 2.669 (the other-staves accidental lane, which waited on this): `part_transposition.sounding_pitch(written, value)`
+  on the staff's `Q.PART_TRANSPOSITION`; None where the transposition is unknown.
