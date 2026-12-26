@@ -346,6 +346,13 @@ class TestJudgingAndStories(unittest.TestCase):
         self.assertEqual(NJ.Note.combine(NJ.OPEN_WITH, NJ.RIGHT), NJ.OPEN_WITH)
         self.assertEqual(NJ.Note.combine(NJ.RIGHT, NJ.WRONG), NJ.WRONG)
 
+    def test_what_made_a_bars_count_slide(self):
+        self.assertIn("a rest of his earlier in the bar is not written", NJ.slid_kind("a note written at beat 0, where he has a rest"))
+        self.assertIn("an earlier note of the bar is written with another length", NJ.slid_kind("a note written at beat 0 with length 0.75, his is 0.5"))
+        self.assertIn("a rest is written that he does not have", NJ.slid_kind("a rest written at beat 0.5, where he has none"))
+        self.assertEqual(NJ.slid_kind("a note written at beat 2, where he has none"), "the bar's count slid")
+        self.assertEqual(NJ.slid_kind(None), "the bar's count slid")
+
     def test_spelling(self):
         self.assertEqual(NJ.spelled("B4", "b"), "Bb4")
         self.assertEqual(NJ.spelled("B4", "natural"), "B4")
@@ -381,6 +388,11 @@ class TestJudgingAndStories(unittest.TestCase):
         line = [row(0, 0, "G4", j=NJ.RIGHT)] + [row(c, b, p) for c in (1, 2, 3) for b, p in ((0, "B4"), (1, "E5"), (2, "A4"))]
         NJ.mark_inputs(line)
         self.assertEqual(sum(1 for r in line if (r.get("input_cause") or "").startswith("key")), 9)
+        # ... the same line where our file writes those naturals RIGHT under the key we read: their signs were read; not a key.
+        line = [row(0, 0, "G4", j=NJ.RIGHT)] + [row(c, b, p, j=NJ.RIGHT) for c in (1, 2, 3) for b, p in ((0, "B4"), (1, "E5"), (2, "A4"))] + [row(4, 0, "Ab4", printed=False)]
+        NJ.mark_inputs(line)
+        self.assertEqual(sum(1 for r in line if (r.get("input_cause") or "").startswith("key")), 0)
+        self.assertEqual(sum(1 for r in line if r.get("unexplained_natural")), 9)
 
 
 class TestRegistered(unittest.TestCase):

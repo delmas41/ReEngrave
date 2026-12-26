@@ -1323,7 +1323,7 @@ def mark_inputs(rows: List[dict]) -> None:
     """OUR derivations, labelled as ours (his truth carries no clef and no key), each setting `input_cause` on the notes it explains.
     CLEF: a bar whose heads give his notes under ANOTHER clef -- every note of the bar whose place was read, at least two, none right under
     the clef in force. KEY: a staff line his notes cannot be in under the key in force -- two or more naturals no printed sign can explain --
-    and can be under another that leaves none. (A flat or sharp the key lacks proves nothing: it may be printed before the note, and his
+    and not right in our file (one our file writes right under our key had its sign read) -- and can be under another that leaves none. (A flat or sharp the key lacks proves nothing: it may be printed before the note, and his
     truth does not mark those. ONE unexplained natural is not a key either: it is flagged `unexplained_natural` -- a natural our derivation
     cannot account for, or a slip in his truth -- listed, never corrected for.) AN EARLIER SIGN: a note whose sign is carried along the bar from an
     earlier note that is itself not right hangs on that note (`hangs_on`)."""
@@ -1371,7 +1371,7 @@ def mark_inputs(rows: List[dict]) -> None:
         for r in hard:
             r["unexplained_natural"] = True
         h0, s0 = key_fit(rs, ours)
-        if h0 < 2:
+        if sum(1 for r in hard if r["pitch"]["EXPORT"]["j"] != RIGHT) < 2:      # a natural our file writes RIGHT under our key had its sign read: no evidence
             continue
         best = min(range(-7, 8), key=lambda k: key_fit(rs, k) + (abs(k - ours),))
         h1, s1 = key_fit(rs, best)
@@ -1615,11 +1615,26 @@ def cause_pitch(r: dict) -> Tuple[str, str]:
     return "right through the deciding stages, another written at EXPORT", "%s; %s" % (x.get("cls"), "; ".join(x.get("guess_rules") or []))
 
 
+def slid_kind(said: Optional[str]) -> str:
+    """What made a bar's count slide, from `loss_ledger.bar_slid`'s own sentence about the FIRST written mark of the bar that is not his (the
+    note that slid is right in every column of its own row: its first cause is that other mark, and a rest has no row in this table)."""
+    said = str(said or "")
+    if re.match(r"a note written at beat [\d.]+ with length ", said):
+        return "an earlier note of the bar is written with another length, and the count slid"
+    if re.match(r"a rest written at beat [\d.]+ with length ", said):
+        return "a rest of the bar is written with another length, and the count slid"
+    if re.match(r"a note written at beat [\d.]+, where he has a rest", said):
+        return "a rest of his earlier in the bar is not written, and the count slid"
+    if re.match(r"a rest written at beat ", said):
+        return "a rest is written that he does not have, and the count slid"
+    return "the bar's count slid"
+
+
 def cause_unwritten(r: dict) -> Tuple[str, str]:
     """A note that has a mark of ours and is not written at his beat: why, off the row."""
     x = r["exists"]["EXPORT"]
     if r["pitch"]["EXPORT"]["cls"] == "written at another beat":
-        return "written at another beat: the bar's count slid", str(r.get("slid") or r["tied_by"])
+        return "written at another beat: " + slid_kind(r.get("slid")), str(r.get("slid") or r["tied_by"])
     lost = [c for c in r["changes"]["exists"] if c["j_to"] == WRONG]
     if lost and lost[0]["stage"] != "EXPORT":
         return "boxed, then refused as a note at %s" % lost[0]["stage"], "%s (%s)" % (lost[0]["by"], lost[0]["reason"])
