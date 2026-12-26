@@ -8599,3 +8599,49 @@ only process matched was its own runner, and stopped the rest by pid. No lock ta
 
 **NOT VERIFIED.** Pages 5, 7, 8, 9 not re-run (their gaps come from the night ladder); Viola 168 and Flutes 52's ink not settled; whether
 Flute 101 and 111 are truth slips is the probe's and the manager's reading of the print, not Sean's; Novello and Brahms not looked at.
+
+## THE 2026-12-26 RE-GATHER, LITOLFF HALF: THE COMPARISON AGAINST THE 12-23 NIGHT (filed 2026-12-26 15:53; Sean: "Can we run the comparison on Litolff? That could help us as we work")
+
+A measurement (Sonnet agent), no code. Records: `beethoven5-litolff-fullsize-mvt1-whole-20261226-night` (main c9c4f6aa4) against
+`...-20261223-night`, full-size Litolff imslp575951, pages 0-15, both exported by ONE tree (841a0df25) from one whole-record load each
+(peak about 8 GB), scored on his seven answered pages (1,2,3,5,7,8,9) at truth commit 81b9e007c. Files: `/private/tmp/claude-501/s/939606582134/scratchpad/night-1226-litolff/` (`run.sh` runs
+everything; `truth/score.{new,old}.pP.txt`, `truth/cmp.pP.txt`; `ledger/c_new/table.txt`, `ledger/c_old/table.txt`;
+`regather-report/report/report.report.md`; written files `new/traced/whole.musicxml` + `whole.mini-record.json`, the same under `old/`).
+Commands: `bt.py score|compare|ledger` (a six-line wrapper that registers the `litolff-fullsize` plate for `bar_truth` and
+`loss_ledger`, which do not know it on main -- a tooling gap) and `regather_report`. The manager re-added the per-page pitch lines of
+the score files (they give the totals below) and read the page-9 compare and the cause table; the other kinds were NOT recounted.
+A CHANGE REPORT, NOT A VERDICT, outside his seven pages.
+
+**His bars, old -> new (7 pages, 3,829 pitch items).** pitch right 3,600 -> 3,676, wrong 149 -> 103, unread 80 -> 50; length right
+3,716 -> 3,764, wrong 31 -> 13; rests right 1,257 -> 1,269, unread 24 -> 12; extra notes 61 -> 31; ties right 373 -> 413, wrong 56 -> 46,
+unread 49 -> 27; slurs right 73 -> 76, wrong 40 -> 27; dynamics right 298 -> 322, wrong 39 -> 18, unread 14 -> 8; words 75 / 4 / 19
+unchanged; staccato right 77 -> 79, wrong 24 -> 9; fermatas right 51 -> 55. Per page, pitch right / wrong / unread, new (old):
+p1 514/12/5 (506/17/8); p2 370/14/6 (366/17/7); p3 678/22/12 (666/27/19); p5 574/21/11 (567/27/12); p7 479/14/2 (468/24/3);
+p8 445/4/6 (434/10/11); p9 616/16/8 (593/27/20).
+
+**His judged answers.** RIGHT -> WRONG 1: p9 Bassoon bar 278, an extra A-flat 4 now written (the bar is marked red: it does not add up).
+Right -> gone 0. Unwritten -> wrong 8 (notes or ties not written before, written now with a wrong detail): p1 Horns 48 two ties (marked
+bar); p3 Violin 95 B-flat 5 written A-flat 5 (blue); p5 Violin 157 a tie (hidden); p9 Oboe 293, 294 ties; p9 Bassoon 296 a tie; p9
+Clarinet 296 G-sharp 4 written G4 (blue). ON THE LEDGER by cause: the Bassoon 278 extra note (which landing wrote it is not traced).
+
+**First losses by cause (7 pages; the sorting is OURS, `cause.py` of 12-24, not checked on the print).** New 320 first losses (130
+hidden) + 178 hanging; old, under today's scorer, 499 + 302. (The 12-25 standing count of 363 Litolff came from a fresh PAGE read, a
+different population; the 12-23 night was 520 before 2.668 set aside ties and slurs whose other end is not loaded.) Biggest on the new
+record, first + hanging (old first): head a line or space or more off 33 + 28 (53); head not written, other refusal or never boxed
+18 + 28 (18); slur not joined or bound otherwise 44 (46); note length 17 + 25 (32, hanging 63); tie not joined 41 (59); rests lost or
+wrong 13 + 21 (23); sign never read 11 + 19 (18); sign read as another sign 12 + 17 (12). Also moved: staccato 30 -> 15; slash 25 -> 9;
+sf with the s not read 18 -> 6; dynamic letters miscounted 17 -> 10; a second's outside head written as the next note 19 -> 2; head
+not written because another mark took its ink 17 -> 9; sign bound to another note 14 -> 9; extra note 24 -> 15. Flat: slurs, words,
+sign read as another sign, head not written for another refusal. None grew.
+
+**The whole movement, 16 pages (change only; nine pages have no truth).** Bars written plain 4,962 (-49), with guesses 1,028 (+52), red
+bars 34 (-3). Notes 9,800 (+6); blue notes 1,273 (+52); blue total 1,375 (+88), blue dynamics 52 (+36). Ties written 840 (+53);
+accidentals 1,059 (+43); fermatas 110 (+8); SLURS 411 (-29); DOTS 315 (-49; dots abstained 123, +22); dynamics 529 (-5); WORDS 731
+against 791 (-60, counting `<words>` elements). Red per page unchanged or down except p14 5 -> 6; blue up on most pages (p10 57 -> 74,
+p3 109 -> 125, p14 103 -> 118).
+
+**Not explained (open, by cause, for the ledger):** why 60 fewer words are written (his seven pages score words unchanged); why 49
+fewer dots are written (his lengths improved); the balance row `not_a_notehead:belongs_to_a_nearer_staff` record 16 against exporter 2.
+
+**NOT VERIFIED.** Nothing checked on the printed page; dynamics and words per page by kind are not available (the exporter does not stamp
+a direction with its page); the Brahms half is running again and is not in this.
