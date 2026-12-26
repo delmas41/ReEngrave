@@ -829,6 +829,32 @@ _ARC_GUESS_INDEX: Dict[int, Tuple[Any, Dict[str, List[Dict[str, Any]]]]] = {}
 _INK_GUESS_IDS: Set[str] = set()
 
 
+def _held_chord_tie_pairs(rec: "Record") -> List[Tuple[Tuple[str, str], Dict[str, Any], str]]:
+    """ROADMAP 2.672 (`OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, built OFF; nothing is filed with it off): THE ONE EXPORT READER of `Q.HELD_CHORD_TIE` --
+    `[((start, stop), entry, why)]` for every guessed tie of a held chord on one stem, `why` "" where it is written and the word it is not written
+    for (the record names no tie pair at all, so ties are paired the old way; the page pass is off; the two notes are not written at one pitch --
+    never a pitch changed by the tie carry). `_arc_reading` adds the written ones to the file's ties; `_arc_follows_guess_index` makes them blue."""
+    from . import held_chord_ties as _hct
+    if not _hct.enabled():
+        return []
+    standing = [v for v in rec.verdicts_of(Q.HELD_CHORD_TIE) if rec.verdict(Q.HELD_CHORD_TIE, v["subject"]) is v]
+    if not standing:
+        return []
+    has_pairs = any(rec.verdict(Q.TIE_PAIR, v["subject"]) is v for v in rec.verdicts_of(Q.TIE_PAIR))
+    out: List[Tuple[Tuple[str, str], Dict[str, Any], str]] = []
+    for v in standing:
+        for e in (v.get("detail") or {}).get("ties") or ():
+            pair = _hct.entry_pair(e)
+            if pair is None:
+                continue
+            p0, p1 = rec.value(Q.PITCH, pair[0]), rec.value(Q.PITCH, pair[1])
+            why = ("held_chord_tie_page_pass_off" if not _page_arc_bind.write_enabled() else
+                   "held_chord_tie_no_record_pairing" if not has_pairs else
+                   "held_chord_tie_pitches_differ" if (p0 is None or p0 != p1) else "")
+            out.append((tuple(pair), e, why))
+    return out
+
+
 def _arc_follows_guess_index(rec: "Record") -> Dict[str, List[Dict[str, Any]]]:
     """ROADMAP 2.593 r7: `{head: [guess, ...]}` for every WRITTEN page run whose kind follows a guessed head (`kind_follows_guessed_head`, filed by
     `ownership._page_binding` with `OMR_ARC_KIND_FOLLOWS_GUESSED_HEAD`), read from the standing `Q.PAGE_ARC_BINDING` verdicts once per record."""
@@ -886,6 +912,18 @@ def _arc_follows_guess_index(rec: "Record") -> Dict[str, List[Dict[str, Any]]]:
                     "stage": "ADJUDICATE", "rule": ig.get("rule"), "quantity": Q.ARC_KIND, "role": role, "word": ig.get("word"),
                     "run": str(r_.get("row")), "candidates": [{"value": k, "support": 1.0} for k in ig.get("candidates") or ()],
                     "chosen": {"value": r_.get("kind")}, "why": ig.get("why")})
+    # ROADMAP 2.672 (`OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, built OFF): the other note of a held chord on one stem, tied by Sean's rule -- GUESSED: its tie
+    # element and its two notes blue, carrying the rule, its witness tie and the stem evidence (`_held_chord_tie_pairs`, the written ones only)
+    from . import held_chord_ties as _hct
+    for (s_, t_), e_, why_ in _held_chord_tie_pairs(rec):
+        if why_:
+            continue
+        run_ = "held_chord/%s" % s_
+        for role, key_ in (("start", s_), ("stop", t_)):
+            idx.setdefault(key_, []).append({
+                "stage": "ADJUDICATE", "rule": _hct.RULE, "quantity": Q.ARC_KIND, "role": role, "word": _hct.WORD, "run": run_,
+                "candidates": [{"value": "tie", "support": 1.0}, {"value": "no tie", "support": 0.0}], "chosen": {"value": "tie"},
+                "witness": e_.get("witness"), "stem": {k: (e_.get("stem") or {}).get(k) for k in ("first", "second")}})
     if idx:
         # r8: an end named by one box of a head several boxes read (`Q.MARK_GROUP`) is written on whichever of them reached the file -- the
         # arc already moves there (`export_unison.written_member`); its guess goes with it (Litolff p3 Horns bar 73: the runs name 8/5, the
@@ -4720,6 +4758,18 @@ def _arc_reading(rec: Record) -> Dict[str, Any]:
                                                          "drawn_only": True}
                     n += 1
             counts.append(("page_arc_kind_unread_runs_to_draw", n))
+    hct = _held_chord_tie_pairs(rec)
+    if hct:
+        # ROADMAP 2.672 (`OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, built OFF): the guessed tie of a held chord's other note joins the file's ties (blue through
+        # `_arc_follows_guess_index`); never over a pair already named; each one not written counted by its word
+        n = 0
+        for key, _e, why in hct:
+            if why:
+                counts.append((why, 1))
+            elif ties is not None and key not in ties["pairs"]:
+                ties["pairs"][key] = []
+                n += 1
+        counts.append(("held_chord_tie_pairs_added", n))
     return {"plan": plan, "record_ties": record_ties, "ties": ties, "pa_ties": pa_ties, "slurs": slurs, "counts": counts}
 
 
