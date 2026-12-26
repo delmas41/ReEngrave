@@ -10,6 +10,10 @@ ROADMAP line and the benchmark `FINDINGS.md` stay the record of status and
 measurement; this file is the WHEN and WHAT of each commit.
 
 
+## 2026-12-26 -- 2.448 round 4: Sean's corrected bar truth and the full-size Litolff bars on main (data and its generator only)
+
+`data/hand-truth/bars/`: Brahms imslp317803 p5 new (80 bars judged); Litolff pocket imslp984073 p2, p4, p6, p9 changed by his 12-23/12-24 answers; full-size Litolff imslp575951 p1, 2, 3, 5, 7, 8, 9 new (carried by place). Answers, filled pre-fills, sheet keys and `benchmarks/bar-truth-2026-12/carry.py` with it; no pictures (they stay on `claude/bar-truth-2448-e2cf67`). No pipeline code; whole fast tier NOT run.
+
 ## 2026-12-25 -- 2.663 rule B landed ON and 2.668 landed in landing run 9 (switch `OMR_HAIR_OF_WHITE_IS_NOT_A_HALF`, deny-list, default ON)
 
 STAGED ADJUDICATE (`rhythm.white_is_a_hair`, `adjudicate_duration`) and EXPORT (`export._stem_gave_a_guessed_head_its_length`, which reads the same switch). A black-classed head whose only reason to be a half is a hair of white is written quarter-or-half, blue, quarter chosen; a head whose stem then gives it a length stays blue. ON when unset or empty; off only for 0, false, no or off. Rules C (`OMR_SPECK_IS_NOT_A_DOT`) and H (`OMR_HOOK_COUNT_ALONE_IS_GUESSED`) stay OFF. 2.668 (scorers only, no switch): `bar_truth.py` and `loss_ledger.py` set aside a tie or slur whose other end was not loaded. Flag row, tests and docs follow the flip.
