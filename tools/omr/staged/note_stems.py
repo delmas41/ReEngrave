@@ -380,7 +380,7 @@ def file_page(log: Any, page: int, raster: Any, staves: Dict[Tuple[int, int], Se
         # piece of ink) keeps the flag's or the beam's ink for that mark: round 3 claimed the whole stroke, and "claimed twice" rose (Brahms page 1,
         # 48,905 px of flag ink).
         log.observe(psub, Q.CLAIMED_AREA, int(sid), reader=READERS.NOTE_STEM_INK, frame=FRAME_PAGE, owner=OWNER, unit=UNIT, standing="READ", source=SOURCE,
-                    how="ink_touches_a_head", page_strokes=named, held_by_earlier=held, heads=[h["key"] for h in hs], stem_box=box, within=list(box))
+                    how="ink_touches_a_head", page_strokes=named, held_by_earlier=held, heads=[h["key"] for h in hs], stem_box=box, within=_own_column(s))
         summary["claims"] += 1
         summary["claim_strokes"] += len(named)
         summary["claim_strokes_held_by_earlier"] = summary.get("claim_strokes_held_by_earlier", 0) + len(held)
@@ -482,14 +482,23 @@ def head_stem_ruling(row: Optional[Dict[str, Any]], abstained: bool) -> Dict[str
     return dict(outcome="narrowed", reason="two_stems_touch_the_head", stems=joins, **more)
 
 
-def page_stems_of_head(ev: Any) -> Tuple[Optional[Dict[str, Any]], List[Tuple[Dict[str, Any], Optional[Any]]]]:
-    """ROUND 4 (move 2's readers, ONE reader per stem): the head's move-2 ruling (`head_stem_ruling` on its `Q.NOTE_STEM_AT` row) and, for each
-    stem in it, (the join, the page stem's own `Q.NOTE_STEM` row) -- the stem as the page read it once from its ink: its free end and what hangs
-    there.  `(None, [])` where GATHER filed no row for the head (move 1 did not run on its page)."""
-    from .record import Q, Kind
-    rows = ev.rows(Q.NOTE_STEM_AT)
-    refused = ev.refusals(Q.NOTE_STEM_AT)
-    row = rows[-1] if rows else None
+def _own_column(s: Any) -> List[int]:
+    """ROUND 4 change 4: the stem's OWN column, page px [x0, y0, x1, y1] (x1/y1 exclusive): its line's usual left and right edges (the median over
+    its rows, so the rows where a flag or a beam leaves the stem do not widen it) along its whole run."""
+    xa = np.asarray(s.xa, float)
+    xb = np.asarray(s.xb, float)
+    ok = xa >= 0
+    if not ok.any():
+        return [0, int(s.y0), 0, int(s.y1) + 1]
+    return [int(np.floor(np.median(xa[ok]))), int(s.y0), int(np.ceil(np.median(xb[ok]))) + 1, int(s.y1) + 1]
+
+
+def page_stems_of_head(at_rows: Sequence[Any], refused: Sequence[Any], page_rows: Any) -> Tuple[Optional[Dict[str, Any]], List[Tuple[Dict[str, Any], Optional[Any]]]]:
+    """ROUND 4 (move 2's readers, ONE reader per stem): the head's move-2 ruling (`head_stem_ruling` on its `Q.NOTE_STEM_AT` row, `at_rows` /
+    `refused` as the caller read them) and, for each stem in it, (the join, the page stem's own `Q.NOTE_STEM` row from `page_rows`) -- the stem as
+    the page read it once from its ink: its free end and what hangs there.  `(None, [])` where GATHER filed no row for the head (move 1 did not run
+    on its page).  The caller enters only the page rows returned here into its verdict's basis (a page holds hundreds of stems)."""
+    row = at_rows[-1] if at_rows else None
     if row is None and not refused:
         return None, []
     got = head_stem_ruling(None if row is None else (row.detail or {}), abstained=bool(refused) and row is None)
@@ -498,18 +507,13 @@ def page_stems_of_head(ev: Any) -> Tuple[Optional[Dict[str, Any]], List[Tuple[Di
         return got, []
     want = {int(j["stem"]) for j in joins if j.get("stem") is not None}
     page = {}
-    psub = ev.subject.at(Kind.PAGE)
-    # the page's stems are read off the log by their number and only the ones THIS head stands on enter the verdict's basis (a page holds
-    # hundreds; noting them all on every head would copy the page into each verdict)
-    for r in ev.log.rows(Q.NOTE_STEM, psub):
+    for r in page_rows:
         try:
             v = int(r.value)
         except (TypeError, ValueError):
             continue
         if v in want:
             page[v] = r
-    if page:
-        ev.considered_from_another_frame([r.id for r in page.values()])
     return got, [(j, page.get(int(j["stem"])) if j.get("stem") is not None else None) for j in joins]
 
 

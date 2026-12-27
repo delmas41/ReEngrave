@@ -451,3 +451,44 @@ def test_the_box_rule_needs_both_the_share_and_little_left_over():
     assert NS.box_on_stem(dict(row, left_over_share=NS.BOX_LEFT_OVER_MAX + 0.01)) is None
     assert NS.box_on_stem(dict(row, role="head")) is None
     assert NS.box_on_stem(None) is None
+
+
+# ---------------------------------------------------------------- round 4: one reader per stem (the page stem's free end)
+
+class _Row:
+    def __init__(self, rid, tip, free="top"):
+        self.id, self.detail = rid, {"tip": tip, "free": free}
+
+
+def _join(stem, by="touch"):
+    return {"stem": stem, "by": by, "cell_stem": "obs:%d" % stem, "side": "right"}
+
+
+@pytest.mark.parametrize("tip, want", [
+    ({"kind": "beam", "levels": 2}, (2, 0)),
+    ({"kind": "flag", "hooks": 1}, (0, 1)),
+    ({"kind": "bare"}, (0, 0)),
+])
+def test_the_count_is_what_hangs_at_the_decided_stems_free_end(tip, want):
+    got = {"outcome": "decided", "reason": "stem_ink_touches_the_head"}
+    tc = NS.tip_count(got, [(_join(7), _Row("obs:1", tip))])
+    assert (tc["levels"], tc["hooks"]) == want
+
+
+@pytest.mark.parametrize("tip", [{"kind": "cannot_tell", "why": "a_slab_at_the_tip"}, {"kind": "not_read", "why": "no_free_end"}])
+def test_an_end_the_page_cannot_tell_is_never_no_beam(tip):
+    got = {"outcome": "decided", "reason": "stem_ink_touches_the_head"}
+    assert NS.tip_count(got, [(_join(7), _Row("obs:1", tip))]) is None
+
+
+def test_a_narrowed_stem_gives_no_count():
+    got = {"outcome": "narrowed", "reason": "stem_meets_the_head_by_a_weaker_sign"}
+    assert NS.tip_count(got, [(_join(7, "hair"), _Row("obs:1", {"kind": "beam", "levels": 1}))]) is None
+
+
+def test_one_head_of_two_voices_takes_the_one_read_end_and_never_two_disagreeing():
+    got = {"outcome": "narrowed", "reason": "unison_two_voices"}
+    # Litolff page 7 Oboe bar 241: the up stem's end is a slab the page cannot tell, the down stem carries one beam
+    tc = NS.tip_count(got, [(_join(462), _Row("obs:1", {"kind": "cannot_tell"})), (_join(495), _Row("obs:2", {"kind": "beam", "levels": 1}, "bottom"))])
+    assert tc["levels"] == 1 and tc["cannot_tell"] == 1
+    assert NS.tip_count(got, [(_join(1), _Row("obs:1", {"kind": "beam", "levels": 1})), (_join(2), _Row("obs:2", {"kind": "bare"}, "bottom"))]) is None

@@ -4014,13 +4014,25 @@ class _PageTipRow:
                        "page_stem_tip": tc.get("kind")}
 
 
+def _page_stems(ev: Evidence):
+    """ROADMAP 2.687 round 4: the head's move-2 ruling and its page stems (`note_stems.page_stems_of_head`): the head's `Q.NOTE_STEM_AT` row and the
+    page's `Q.NOTE_STEM` rows of the stems it names -- the stem read once on the page from its ink."""
+    got, pairs = _NST.page_stems_of_head(ev.rows(Q.NOTE_STEM_AT), ev.refusals(Q.NOTE_STEM_AT),
+                                         # read off the log by the stems' numbers: only the rows THIS head stands on enter the basis
+                                         ev.log.rows(Q.NOTE_STEM, ev.subject.at(Kind.PAGE)))
+    used = [r.id for _j, r in pairs if r is not None]
+    if used:
+        ev.considered_from_another_frame(used)
+    return got, pairs
+
+
 def _page_stem_tips(ev: Evidence, whole: bool = False):
     """ROADMAP 2.687 round 4, change 1 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF): `note_stems.tip_count` for this head, or None (switch off, no page
     row, a stem only narrowed, an end the page could not tell). `whole=True`: {"count": that or None} wherever the head's stem is DECIDED on the page
     (or it is one head of two voices), else None -- so a caller can tell "the page could not tell" from "the page has no say"."""
     if not _NST.join_enabled():
         return None
-    got, stems = _NST.page_stems_of_head(ev)
+    got, stems = _page_stems(ev)
     tc = _NST.tip_count(got, stems)
     if not whole:
         return tc
@@ -10829,7 +10841,7 @@ def adjudicate_stem_direction(ev: Evidence) -> Ruling:
         # ROADMAP 2.687 round 4, change 2 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`): THE DIRECTION IS THE PAGE STEM'S, READ ONCE FROM ITS INK, AND EVERY HEAD
         # ON THAT STEM TAKES IT -- the way its free end runs from the heads (up / down).  Never by a box ([4.10]); never a direction for a head whose
         # stem is only narrowed or that two stems touch (the page has no ONE stem for it); a stem with heads at both ends has no free end: abstain.
-        got, pst = _NST.page_stems_of_head(ev)
+        got, pst = _page_stems(ev)
         if got is not None:
             if got.get("outcome") != "decided" or not pst:
                 if got.get("outcome") == "abstained":
