@@ -7124,9 +7124,9 @@
      2508.0
     ]
    },
-   "events": "D5+F5/4 r/4",
+   "events": "C5+Eb5/4 r/4",
    "marks": "",
-   "note": null,
+   "note": "the E-flat is the key's; no sign printed",
    "kinds_complete": [
     "notes",
     "rests",
@@ -7140,9 +7140,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
-    "sheets": "batch-04 2e2b66195",
+    "sheets": "print-only sheets out/print/2673-r11/oboe273_violin95.png and out/print/2683-r1/violinI_bar35.png on the full-size print (manager session; DECISIONS 2026-12-26 18:08)",
     "n": 134,
-    "said": "correct"
+    "said": "Asked \"Do all three read as the print looks -- E-flat and C; A-flat; a natural?\" -- Sean: \"C Eb. And Ab - violin B natural\". Asked on the full-size print; this pocket row is corrected with it, since the full-size row is carried from it."
    }
   },
   {
