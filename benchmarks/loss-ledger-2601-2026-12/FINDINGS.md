@@ -9305,3 +9305,51 @@ session. Page 3 Violin bar 95: his recorded bar ALREADY ends on A-flat 5 (`Bb4+B
 carried "his B-flat 5" from the stage table, which had set our last note against his third eighth. It is a note not at his beat (the
 bar's notes slid), not a pitch and not a place question: move it from group E6 to the slid-bar cause. PROCESS LESSON (the manager's):
 open the truth file before a truth question goes to him -- the lookup that printed nothing was the moment to stop.
+
+## PROBE DF, ROUND 14 (ROADMAP 2.673; filed 2026-12-26 18:22) -- A WALK ALONG THE STEM: THE LINES THE STEM CROSSES, AND EACH HEAD ON A LINE OR IN A SPACE, PLACE A FAR CHORD HEAD WITHOUT ITS OWN LEDGER READ -- READS 7, CHANGES 0, INVENTS 0
+
+Read-only, Opus, STAGED, nothing built. Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-DF-r14/` (`wk14.py`, `rd14.py`, `edge.py` readers; `drive2.py` -> `walk2.json`;
+`an3.py`, `an6.py`, `away.py` controls; `an7.py` the rule's dry run; `nov.py` -> `nov_m.json`). THE MANAGER RE-RAN `an7.py`: moves a
+written head -- now right 7; no change -- right 60, lost 1; "adds a head with no written note" -- now right 3, was right now WRONG 8
+(so the rule never adds a head). The control counts below are the probe's, not recounted.
+
+**CAUSE (the probe's).** The ledger reader counts from inside one head's own blot. The chord offers a second read nobody uses: along
+the stem from the staff every ledger line shows as a thin stroke crossing a bare stem; where that walk agrees with the readers on
+one head it says where the other goes.
+
+**PROCESS LESSON.** Three versions of the walk failed their controls first (the stem's centre taken for its width; hollow heads cut
+at their hole; counting from the wrong staff line -- on page 5 bars 169-170 round 12's local staff fit sits a space high). The fix:
+read the staff's edge line on the walk itself -- the stroke that keeps running, where a ledger line stops. And a rule's gate must not
+lean on his truth: with his head count taken out, "add a missing head" invents 8 to put 3 right.
+
+**(1) The walk** (one-stem chords whose stem runs toward the staff): the stroke count is right per head on Litolff 349 of 372, Brahms
+139 of 140. Single far heads: 224 of 232, 107 of 109; with (2) the place agrees with his note on 204, is off on 6, silent on 59
+(Litolff) -- weaker than today's ledger reader (419 right / 6 lost): NO single-head rule. Left out: no stem found, 43 Litolff and 10
+Brahms chords (worn hollow heads where the stem stops at the near head; a stem whose column shifts at a head); two stems, 48 single
+heads; a stem running away from the staff (single heads only: carrying the stem's column on toward the staff is right on 70 of 83
+and 21 of 23, every miss a line touching the head's near edge). No whole notes among these.
+
+**(2) On a line or in a space**, read on the stem's outer side at the head's middle against its edge: far chord heads Litolff 351
+right / 1 wrong / 20 silent, Brahms 138 / 0 / 2; single far heads 211 / 2 / 19 and 106 / 0 / 3. The same read on the head's far side
+is unreliable (124 / 9; 73 / 15): dropped. It does not separate Flutes 18's fourth.
+
+**The rule (X = 7).** Where two written heads on one stem stand beyond the staff: count the lines the stem crosses from the staff's
+edge line to each head, and read whether a line leaves each head at its middle or its edge. If that puts the heads a third apart
+and agrees with the readers on one head and not the other, the other head moves to the walk's place, written blue. Never when the
+walk agrees with neither head; never to add a head; never for any interval but a third; never where the walk is silent on either
+head. Both ways: 60 right unchanged, 7 lost now right, 0 right changed, 1 lost blocked (Bassoon 298). Reads Litolff Flutes 45, 46,
+52, Bassoon 209, Flute 229, Flute 288; Brahms Bassoon 62 (FROM THE WALK AND THE RECORD'S WRITTEN PLACES, NO REPLAY). With round 13's
+touching-third rule (Flutes 55, Bassoon 209, Flute 229, Bassoon 62) the two reach 8 different notes. Every value from ink (stem,
+edge line, strokes, head middles; head height the page's median single head; line thickness the staff's own); boxes say where to
+look and which side of the stem. It would be a second witness beside `ledger_farhead` at ADJUDICATE `adjudicate_notehead_position`,
+after the heads are read on the page-wide pass; it counts ledger lines, so it stays inside the 2026-10-27 line; a second read off
+the same raster counts once ([4.7]); thresholds the probe's -- narrow only until a third publisher confirms.
+
+**Controls owed.** Novello pages 4, 5, 8: round 13's measure calls 14 of 38 written two-head chords touching and all 14 are written
+as thirds (the written file, not truth). The pocket Litolff page 3 fourths: NOT RUN (no page array at hand).
+
+**NOT REACHED.** No stem found: Flutes 54, 55, Viola 293, Flute 168, Horn 104, Horn 169, Trumpets 48. Flutes 50 (walk reads D6 + E6,
+his D6 + F6); Flutes 18; Flute 250 (one blot); Bassoon 298. Single heads the walk places right but no rule covers: Trumpet 288, Oboe
+102, Violin 224. Unwritten heads the walk sees right (Flutes 51, Bassoon 278, Viola 288): the rule never adds a head.
+**NOT RUN / NOT VERIFIED.** A pipeline replay; the walk on Novello; the stem finder on worn or kinked stems; Brahms on the 12-25
+gather.
