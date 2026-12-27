@@ -10624,3 +10624,30 @@ and Bassoon staves. Other counts are the lane's.
   pair rule; keep the unjoined strokes beside each join (alone that added Viola 15, reach 4, 0 invented). PARKED by the manager: reach
   3-4 on two plates is small beside the open cross-mark cause; the replacement path is on the loss ledger for when hairpins rank.
 - NOT RUN: any page gather or read; the hairpin's ink claim against beam and arc readers; whether ends meet his stops.
+
+## PROBE DS (ROADMAP 2.701), ROUND 1 (filed 2026-12-27 12:24) -- LETTER MOLDS FROM THE PAGE'S OWN FONT: THE FONT IS VERY REGULAR, BUT SINGLE-LETTER MOLDS FAIL WHERE LETTERS JOIN EACH OTHER (607 OF 665 LITOLFF f's TOUCH OTHER INK); THE DRY RUN FAILS FOR EVERY KIND; ROUND 2 TRIES WHOLE-DYNAMIC AND JOINED-PAIR MOLDS
+
+Opus, read-only (branch `probe-ds` 90992b19d, checkpoints only). Files `/private/tmp/claude-501/s/939606582134/scratchpad/probe-ds/`
+(`counts.txt`, `molds.py`, `calib.py`, `dry_dyn.py`, `dry_word.py`, `dry_dot.py`, `nov_look.py`, `*.out`, `crops/` 1-6). CHECKED BY
+THE MANAGER: `crops/4_br_p4_Bassoon74_sf_molds_read_fmf.png` looked at -- Brahms prints `sf` with the s and f joined in one stroke
+(and an f under a ledger stem); the counts are the probe's, NOT recounted.
+- CAUSE: clean copies fit their own mean shape very closely (0.94-0.98 median on Litolff), but an f joined to its partner (ff, sf, mf,
+  fz) gives no clean single-letter copy (607 of 665 Litolff f boxes touch other ink), so a joined sf reads "f" or "fs", the knob of a
+  joined ff is lifted as a dot, and a small mold (a full stop, a dot) fits the end of any stroke. PROCESS LESSON: a leave-one-out test
+  of each mold against the score's own clean copies predicted every failure before the dry run (m read as a full stop, f as s,
+  Novello f found 0 of 22) -- run it first; and claim order needs molds for every larger shape (wedges, joined pairs, words) before
+  the dot mold runs.
+- CLEAN COPIES (Litolff 7 truth pages / Brahms 2 / Novello 3): p 131/53/32, f 56/54/22, s 88/0/3, m 30/10/14, z 3/9/0; whole
+  dynamics on Litolff p 52, sf 36, ff 20, f 17, pp 10 (Brahms/Novello saved rows lack the page-wide dynamic reading). Word letters:
+  only c r e s a and the full stop reach 5 copies on Litolff; none of p i z l m d u -- `pizz.`, `Vcl.`, `dim.`, `più` cannot be molded
+  from these pages.
+- [6.8] LINE 1 (claim_readout ink, lost / right touching): words Litolff 8/14 vs 20/74, Brahms 5/10 vs 8/44; dynamics (staff lines
+  counted) Litolff 15/17 vs 278/321, Brahms 11/12 vs 73/98 -- touching does not set lost dynamics apart from right ones once staff
+  lines count; dots: Brahms 0 lost staccatos from the one-piece refusal on his pages, Litolff not traced.
+- LINE 3 FAILS FOR EVERY KIND: dynamics Litolff reads 7 of 15 touching lost but changes 24 right, Brahms 3 of 11 / changes 25, Novello
+  invents (an "m" inside an f) at 13 of 105; words Litolff 1 of 8 / changes 6 of 7 moldable right, Brahms 2 of 5 / changes 2 of 3;
+  dots (Trace DR's 50, real-or-not by look) lifts 14 of 17 real staccatos but invents 10 of 33 pieces of other marks (wedge tips, ff
+  knobs, a p's bowl, a stroke end). NO LANE ON ROUND 1.
+- ROUND 2 (read-only, Sean 12-24 "don't give up too quickly"): whole-dynamic and joined-pair molds (ff, sf, sfz, fz, mf, pp, cresc.,
+  dim. as whole shapes, as Sean said: "We will always know what an FF looks like, or what crescendo looks like") collected from every
+  page of each movement; larger shapes (wedges, joined pairs, words) claimed before the dot mold; leave-one-out first.
