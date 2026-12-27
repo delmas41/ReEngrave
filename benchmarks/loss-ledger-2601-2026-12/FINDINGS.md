@@ -9910,3 +9910,68 @@ set is chords of exactly two notes (830 Litolff, 287 Brahms), so 97 lost notes a
   read. NOT VERIFIED: Brahms is two pages on the 12-25 gather; pairing is by pitch at the nearest beat; the touch and
   sign-piece measures were checked by eye on three sheets only; lines set aside with `gather.erase_staff_lines` at local lines,
   not the per-cell eraser.
+
+## TRACE DO (ROADMAP 2.695; filed 2026-12-26 21:23) -- THE WORDS STILL LOST: FEWER THAN COUNTED (14 PLAYING WORDS ON LITOLFF, ABOUT 9 ON BRAHMS) AND MOST ARE LOST AT THE FIRST READ -- NO TEXT WINDOW OVER THE WORD, OR A WINDOW WHOSE LETTERS COME BACK JOINED TO A NEIGHBOUR'S; NO RULE PASSES ON BOTH PUBLISHERS
+
+Opus, read-only, fourteen minutes; STAGED. Files: `/private/tmp/claude-501/s/939606582134/scratchpad/trace-DO/` (`x_words.py`, `lit_trace.py`, `lit_class.py`, `dry2.py`, `both.py`,
+sheets `sheet_lit_lost.png`, `sheet_br_lost.png`). The manager looked at the Litolff sheet (seventeen crops: `Basso` run
+together with `p cresc. f` and with `pizz.`; `Vcl.` over a beam; `a.2.` on a beam; `cresc.` printed across staff lines;
+`arco.` under an `ff`; `sempre più p` cut at a barline). No count was recounted.
+- CAUSE (the trace's): no one cause. The page-wide text pass draws no window over the word (Litolff 3, Brahms 4) or draws
+  one whose letters come back garbled because the word touches other ink (6 | 2); by look about 11 of the 24 Litolff rows
+  touch a neighbouring mark (a dynamic, another word, a slur, a stem, a hairpin). Two clean ADJUDICATE groups: the near-miss
+  rule refusing a `cresc.` whose box runs over a barline (3 | 0), and a word in the gap between two staves given to the wrong
+  staff (1 | 2 lost, and 3 of ours where he has none). EXPORT loses none.
+  PROCESS LESSON (the trace's): the night record keeps every refused OCR string with its box, so a word rule can be dry-run
+  on saved rows without the text reader (its copy of the near-miss rule matched all 5 real writes) -- Probes G and W lacked that.
+- THE COUNT, FRESH (the project's scorer): Litolff 75 right, 23 not right = the ledger's 23 -- of which 6 are not playing
+  words (trill start and stop 2, `ten` 2, a fermata, free time), 3 are ours where he has none, 14 are his playing words lost.
+  Brahms (12-25 gather, stale) 47 right, 15 not right; the ledger's 17 adds two rehearsal letters; Probe DM's 19 not reproduced.
+- BOTH WAYS: a part or player marking (`Vcl.`, Basso, Bassi, `a2`, `1.`) is lost 5 of 9 on Litolff and 7 of 14 on Brahms,
+  against 6 of 71 and 1 of 17 for dynamic words; a box that runs over a barline 5 of 28 against 1 of 52 (Litolff); a word
+  between two staves 1 of 2 and 2 of 5 against 5 of 78 and 1 of 40. "Touching another mark" was NOT counted on the right words.
+- THE ONE RULE DRY-RUN (a word belongs to the bar where its first letter stands; its letters may run over the barline; never
+  where another window over the same ink reads a different word; written blue): Litolff reads 3, changes 0 right, invents 0,
+  and writes "sempre" where `sempre più` is printed; Brahms reach 0 -- FAILS the both-publishers line. NO LANE.
+- OURS WHERE HE HAS NONE: Litolff `Vcl.` on Viola 83 (printed in the gap above the Cello), a blue Basso near miss on Cello
+  228, `pizz` on Viola 253 (its ink is in bar 254); Brahms `pesante` on Timpani 59, and `più` three times at bar 63 (his
+  `più f`, one marking: lane 2.694's).
+- CARRIED LITOLFF TRUTH THAT LOOKS WRONG (the trace's look, for the bar-truth session): page 3 Cello 83 and page 7 Cello 228
+  have `Vcl.` printed and no word in the truth (he has `vcl` at Cello 145 and 158 for the same printing).
+- LEXICON: `1.` (first player) has no entry; two of its four places never get a text window.
+- NEXT MEASUREMENT (round 2, after the Brahms re-gather ends -- it needs the page's ink claims): each lost and each right
+  word cut to its own ink and "touches another mark" counted both ways on both plates.
+- NOT RUN: a which-staff dry run; the Brahms ADJUDICATE verdicts (rebuilt, not read); a fresh Brahms gather.
+
+## PROBE DN, ROUND 2 (ROADMAP 2.693; filed 2026-12-26 21:26) -- FITTING THE PAGE'S OWN SIGN SHAPES AT THE CHORD'S TWO NOTE HEIGHTS DOES NOT PASS: IT READS 7 OF THE 27 LOST LITOLFF CHORD SIGNS AND STAYS SILENT ON 62 OF 167 PRINTED ONES; THE LOST SIGNS ARE LOST FOR THEIR BROKEN SHAPE, NOT FOR WHERE THE READER LOOKS
+
+Fable, read-only, five rounds; STAGED, GATHER. Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-DN/r2/` (`score_r1.txt` .. `score_r5.txt`, sheets `lost32_r4.png`,
+`pictures.png`, `another_r4.png`, `against_r4.png`; `prep.py`, `fit.py`, `score.py`, `ans_r4.json`). The manager looked at
+`pictures.png` (the page's learned shapes: the Brahms page 1 picture filed as "sharp" is plainly a natural) and
+`lost32_r4.png` (the 32 lost chord signs: most are two signs packed before a two-note chord, run into each other, the
+staff lines, the head or a stem). No count was recounted.
+- THE ANSWER (the probe's): it does not pass. PROCESS LESSON (the probe's): its first control failed because of the truth it
+  used -- "no sign printed" was really "no sign needed" (all 28 "invented" signs looked at are printed courtesy signs); a
+  control that can fail needs a PRINT truth, rebuilt here from his "printed" marks plus agreement with his spelling.
+- BOTH WAYS, round 4, plain reads (printed: reads his / another / silent; none marked: silent / own spelling / against):
+  Litolff chord notes 104 / 1 / 62 and 1,489 / 4 / 0; Litolff single 140 / 0 / 57 and 1,537 / 6 / 0; Brahms chord
+  107 / 0 / 96 and 359 / 12 / 0; Brahms single 79 / 0 / 57 and 485 / 6 / 0. By kind on chords: Litolff flat 19/1/5,
+  natural 55/0/44, sharp 30/0/13; Brahms flat 36/0/0, natural 47/0/78, sharp 24/0/18.
+- AGAINST TODAY: of the 27 lost Litolff chord signs it reads 7 (9 with the joined tier), names 1 wrong (page 7 Clarinet 221
+  E-flat 5, a flat read natural), is silent on 19; of 5 lost Brahms ones it reads 2 (3). It disagrees with none of today's
+  right signs.
+- WHAT THE FAILURES SHARE (the probe's): (1) where the window is filled, a natural's upright and box is a whole flat, so
+  "silent where two shapes fit" silences 33 Litolff and 62 Brahms chord signs; (2) Brahms page 1's learned "sharp" is a
+  natural (shapes are learned from the detector's class), so natural and sharp are not told apart there; (3) on 15 of the 27
+  no shape reaches the page's own pass bar -- the sign runs into its twin, the head, a stem or the barline; (4) where the
+  shape is whole the record's ink reader ALREADY names his sign alone on 9 of the 27 and it is refused downstream (6 of the
+  9 by refusals lane 2.669 owns); this reader adds only Bassoon 170 A3 and both Clarinet 155 notes.
+- ROUNDS: r1 as briefed 9 wrong kinds; r2 plain no longer outranks joined, 7; r3 silent where two shapes fit, 2; r4 a shape
+  whose ink is all there in a filled window counts as a rival, 1; r5 an ink tie-break, back to 6 -- DEAD.
+- INK OR BOX: kind, fit, the sign's place: ink. Head middle: ink on 80% of Litolff chord notes, box centre on 20%. "Another
+  head between": box. Note height: HIS truth place, not the pipeline's reading.
+- THE THREE LINES: not written; no rule passes. NO LANE. Next measurements, if a later round is opened: the page's learned
+  shapes checked against each other before use (the Brahms page 1 fault -- this one may matter to the landed sign reader
+  too), and a natural's tail read as its own part.
+- NOT RUN: any pipeline stage; Brahms page 0; Novello. NOT VERIFIED: results with the pipeline's own note heights; his
+  "printed" marks may be incomplete; inputs are the 12-25 gather's boxes.

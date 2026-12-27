@@ -335,6 +335,14 @@ machine-readable form.
   never by distance). NOT built: the two-voice rule above (ROADMAP 2.694). OPEN, not put to him:
   a dynamic under a staff that RESTS in that bar while the staff below plays
   (3 on those pages; written on the resting staff today).
+  **A part coming in after rests has its dynamic restated; a part already playing carries the one it has** (Sean,
+  2026-12-26, shown full-size Litolff page 1 Clarinets and Bassoons bars 17-19 -- `p cresc.` printed between the two
+  staves, only `cresc.` and `f` under the Bassoons -- and asked whether the Bassoons have a `p` in bar 18:
+  *"Bar 18 it looks like not. The systems above have whole rest, needing a dynamic to be restated, but the bassoon has t
+  he C natural half note in the bar before it, which is probably is already carrying a dynamic from before it."*;
+  SCOPE: that bar; the reason he gives is general and HEDGED -- "probably"). OURS: this is a prior for INFER and for
+  checking truth, never a reader's rule -- it may make a missing dynamic on an entering part a place to look again; it
+  never supplies a dynamic and never removes a printed one.
   **Dynamics are printed up and down a system at one place** (Sean, 2026-12-16, on reading the manager's list
   of dynamics and words still lost on his pages -- `sf` written `f`, a printed `p` or `cresc.` not written on
   some staves of a bar where others have it: *"oftentimes there will be different dynamics for different parts.
