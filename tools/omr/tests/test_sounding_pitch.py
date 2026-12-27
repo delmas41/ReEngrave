@@ -329,8 +329,12 @@ class TestTheDocumentationClaim(unittest.TestCase):
                          if r.effect == Q.ACCIDENTAL)
         # ROADMAP 2.653 r2 (landed 2026-12-25) adds a third writer: a sign read from the page's own ink
         # before a note (`detail.printed` set the same way as the boxed sign's rule).
+        # ROADMAP 2.669 rule 2 and 2.690 rules 1-3 (landed ON 2026-12-27, landing run 11) add four NARROWING writers: each leaves the note
+        # open between two spellings of what it SOUNDS (INFER chooses, blue); 2.669's sets `printed` False and 2.690's carry the boxed sign's own
+        # verdict's `printed`, so the routing above still holds.
         self.assertEqual(writers,
-                         ["apply_printed_accidental", "apply_sign_read_before_its_note", "respell_accidental"])
+                         ["apply_printed_accidental", "apply_sign_read_before_its_note", "narrow_by_another_staffs_sign",
+                          "narrow_flat_bowl_too_tall", "narrow_sharp_uprights_too_short", "narrow_sign_two_readings", "respell_accidental"])
 
 
 if __name__ == "__main__":
