@@ -875,6 +875,11 @@ NOT_A_STAGE = frozenset({
     # row -- `adjudicators/part_transposition` files `Q.TRANSPOSITION_NAMED`, `consequences.carry_part_transposition` files
     # `Q.PART_TRANSPOSITION`, behind OMR_PART_TRANSPOSITION_FROM_ITS_NAME (default ON, landed 2026-12-26).
     "part_transposition.py",
+    # ROADMAP 2.687. `note_ink.py` is PURE (a page's ink, its staves, its barline columns and the boxes kept as heads in; each
+    # note put together by its ink out -- the stem, the heads whose ink it touches, what hangs at its free end, and every other
+    # box whose ink is that stem's): it reads no record, no file and no switch, files no row and names no quantity.  NO CALL
+    # SITE in the pipeline yet (round 1 is proved by what it captures on real judged places; wiring waits for the manager).
+    "note_ink.py",
 })
 
 
