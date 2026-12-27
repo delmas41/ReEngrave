@@ -10372,3 +10372,40 @@ the tests and the checks are the lane's, not recounted.
 - CHECKS (the lane's): 47 lane tests and 2.672's 26 pass; 209 registry, flag and wiring tests pass ON and unset; unset arm
   byte-identical (Litolff 3, Brahms 1); `staged.check` 256 ON and unset. NOT RUN: the fast tier, a page gather, the judged
   replay beyond Litolff page 3, the arm with the other built lanes ON (asked of proof run batch 2).
+
+## PROOF RUN 12-27, BATCH 2 AND THE BRAHMS PAGES (filed 2026-12-27 06:43) -- LANES 2.686, 2.669, 2.690 ALONE AND TOGETHER, THEN EVERY BUILT LANE ON WITH 2.697: HIS ANSWERS RIGHT -> WRONG 0 ON EVERY ARM AND PAGE; 68 WRONG -> RIGHT AND 48 UNWRITTEN -> RIGHT WITH ALL ON
+
+Opus conductor; no lane code changed. Tree `proof-run-1227b` 1ed7b188e (proof-run-1227 + 2.686 cda71a5d7, 2.669 3a71ad9bd,
+2.690 23d91a34f, and 2.697 3e0b653c6 for the last arm), pushed. Pages: full-size Litolff 1, 2, 3, 5, 7, 8, 9; Brahms 1, 4;
+Novello 8. Files `/private/tmp/claude-501/s/939606582134/scratchpad/proof-run-1227b/` (`SUMMARY.txt`, `status.txt`,
+`tests.summary`, `check.*.log`, `truth/page.*.txt`, `crops/`). CHECKED BY THE MANAGER: `SUMMARY.txt` holds no right -> wrong
+line on any arm; its newly-wrong lines are the six below; `check.bothon.log` TOTAL 257. The gains were NOT recounted.
+- HOW IT WAS READ: every arm RE-DECIDED the saved page slices of the 12-26 night records; no page was gathered.
+  `OMR_FLAT_BOWL_TOO_TALL` is read only in EVALUATE, INFER and EXPORT (the manager's brief wrongly called it a GATHER
+  reader). Unset arm byte-identical to batch 1's base (Litolff 1), again after the 2.697 merge.
+- 2.686 ALONE: Brahms 1 21 items to right (Oboe 9 rebuilt, Violin II 12 F4, Timpani 8 C3); Brahms 4 10 to right (Viola 63,
+  Cello 78); Litolff 2, 5, 8 nine items unwritten -> right; red bars fall by 1 on Litolff 8 and Brahms 4. Newly wrong, blue:
+  Litolff 5 Violin 168 A-flat 4 for his A4 -- with 2.690 also on it reads A4, right.
+- 2.669 ALONE (rules 1 and 2 only): 24 to right, all blue (Litolff 1 Oboes 21, Clarinets 18; pages 3, 5, 7, 9); newly wrong,
+  blue: Litolff 9 Clarinet 298 G-sharp 4 now written, its tie not. Brahms 1: nothing of his moves.
+- 2.690 ALONE: 19 to right (Litolff 2 seven pitches and five unwritten notes; pages 3, 5, 9); nothing on Litolff 1, 7, 8 or
+  Brahms 1. Brahms 4 Clarinet 69 C -> C-sharp 6 blue (the one note the Brahms night wrote wrong) in the all-on arm.
+- 2.669 + 2.690: exactly the sum of the two.
+- FIRST BATCH ON BRAHMS (2.685 on page 4, 2.688 on page 1, all three on both): the written file does not change. Brahms
+  Bassoon 62, which lane 2.685 counted as a note it puts right on its own saved rows, does NOT come right on this read.
+- EVERY BUILT LANE ON WITH 2.697: 68 wrong -> right, 48 unwritten -> right. 2.697 adds 14 ties (Litolff 1 Flutes 44; 2 Horns
+  53, 54; 3 Horn 87, 101 twice, 102, 103; 7 Flute 244; 9 Oboe 293 twice, 294, 296, Clarinet 298) and two pitches that follow a
+  tie (Oboe 297 F-sharp 5, Clarinet 299 G-sharp 4) -- Horn 87's and Clarinet 298's ties, newly wrong under 2.688 and 2.669
+  alone, come RIGHT with it. NEWLY WRONG WITH ALL ON, none of them right before: Litolff 1 Flutes 45 C6 tie (blue, 2.685);
+  Litolff 9 Oboe 297 F-sharp 5 tie (blue, 2.697); and ONE PLAIN: Litolff 1 Flutes 45 E-flat 6 tie -- the base showed an open
+  arc there (marked), the all-on file writes "not tied" plain. For the loss ledger by its cause (a seen arc answered "not a
+  tie" without a mark), and for 2.697's next round.
+- THE +1 RED / +3 BLUE UNDER 2.688 on pages whose own bars do not change is in bars carried into every slice: Oboe 170
+  (gains red and blue), Flute 170 (loses red), Clarinet 450 (red -> none), Bassoon 450 and Clarinet 470 (+blue).
+- OWED BEFORE THE LANDING (registry only): rows in `rule_kinds` for 2.669's `narrow_by_another_staffs_sign` and 2.690's
+  three rules and 2.685's stem-walk rule; `test_every_guess_shown_2_410`'s list lacks 2.685's `far_chord_walk_guess_of`;
+  `test_flag_default_direction` (2.688); the note_journey far-note test; `staged.check` 257 -> 256 (flow_map, 2.685's new
+  quantity). 2.669's later head ab9bf85fc (tests cut from real cases, docstrings) is not yet in the proof tree.
+- NOT RUN: the fast tier; any fresh gather (so 2.685's GATHER wiring has no real gather yet); Brahms 4 for 2.669 / 2.690
+  alone; nothing was looked at on the printed page. The scored arms' working records were deleted to keep disk above the
+  stop line; the written files and score files remain.
