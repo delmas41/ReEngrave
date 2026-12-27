@@ -10409,3 +10409,81 @@ line on any arm; its newly-wrong lines are the six below; `check.bothon.log` TOT
 - NOT RUN: the fast tier; any fresh gather (so 2.685's GATHER wiring has no real gather yet); Brahms 4 for 2.669 / 2.690
   alone; nothing was looked at on the printed page. The scored arms' working records were deleted to keep disk above the
   stop line; the written files and score files remain.
+
+## TRACE DR (ROADMAP 2.699), ROUND 1 (filed 2026-12-27 07:38) -- THE 281 FEWER BRAHMS DOTS: NO LENGTHENING DOT LOST; ALL ARE STACCATOS, ALL FROM LANE 2.629; MOSTLY A DOUBLE-WRITTEN DOT NOW WRITTEN ONCE, BUT 13 REAL STACCATOS DROPPED WHERE THE DOT TOUCHES A SLUR END, A STAFF LINE OR A SPECK
+
+Opus, read-only, no code. Files `/private/tmp/claude-501/s/939606582134/scratchpad/tracedr/` (scripts, `lostnotes2.json`,
+`crops/`, `crops_risky/montage.png`, `sheetsA/sheet1-5.png` + `meta.json`). CHECKED BY THE MANAGER: `sheetsA/sheet2.png` looked
+at -- six of its twelve tiles are round dots touching a staff line or a slur's start (refused), the others are a wedge's tip,
+the bowl of a p, the top of an ff; `meta.json` holds the 50 refusals. The counts below are the trace's, NOT recounted.
+- CAUSE: between the 12-23 night's tree (5a6ab8846) and the 12-26 night's (841a0df25) only lane 2.629 changed how dots are
+  read ("a staccato is a small round dot standing on its own, and belongs to the note whose head stands nearest it"; landed
+  12-23 20:32, 3c8506ce4). Lengthening dots: 5,630 in both files, NONE lost. PROCESS LESSON: the change report's "dots written"
+  counts staccato marks on notes, not printed dots -- and the old file wrote one printed dot twice; read as a loss, it was
+  mostly a duplicate removed.
+- RULE B (nearest head) + write once, 252: a dot printed between two staves used to be written on both; 138 of them the other
+  copy where the beat keeps its staccato (two players on one staff), 114 moved to the staff whose head is nearer (median 0.43
+  spaces against 5.1 before). His pages: page 4's Cello 71 (twice) is the viola's dot -- wrong -> right; Timpani 69 was the top
+  of a "tr" -- wrong -> right; Trumpet 70 unwritten -> right. RIGHT -> WRONG 0.
+- RULE A ("one piece with another mark" refused), 43 written lost = the whole +50 abstained. Of its 50 refusals (the trace's
+  look at every one): 28 pieces of other marks (f/ff/sf tops, tr, the bowl of p, ledger lines, slur or hairpin ends, the dot of
+  "più"), 5 pieces of a wedge, 17 REAL ROUND STACCATOS (16 printed dots), 13 of which leave a beat with no staccato. FOR THE
+  LOSS LEDGER, A RIGHT DOT DROPPED (the trace's look, not Sean's): p3 Violin 55; p5 Cello 84, 85; p6 Oboe 114, Bassoon 110,
+  114; p9 Violin 169; p12 Cello 226; p19 Cello 363, Viola 366; p20 Clarinet 388; p21 Bassoon 390; p25 Viola 475. FIRST CAUSE:
+  where a dot touches a slur end, a staff line or a speck, the ink map makes them ONE stroke, so "a mark that only touches is a
+  separate stroke" fails -- against Sean 11-26 "touching a staff line is not a test". No cut on the share of the stroke inside
+  the box separates real dots from pieces of letters. A LIKENESS ACROSS MARKS: Trace DO round 1 found playing words lost
+  because their letters are joined to a neighbouring mark's ink -- the same first cause (touching ink taken as one stroke);
+  both traces are told.
+- NOT RUN: any re-decide or gather; every crop judgment is the trace's look; its recount of written dots is 2,166 / 1,884
+  against the exporter's 2,169 / 1,888.
+
+## LANE 2.694, ROUND 2 (filed 2026-12-27 07:51) -- THE DEMOTIONS HALVED: 64 RIGHT DYNAMICS SENT BLUE -> 31, 5 RED -> 3; 0 RIGHT MADE WRONG; THE GAP RULE BUILT AS A GUARD, NOT WIRED
+
+Opus, isolated worktree; STAGED, front end only (`dynamic_mark.py`); branch `lane-2.694` 8d52da40d. Nothing wired into the
+pipeline, no switch registered, no page read. CHECKED BY THE MANAGER: the branch head only; numbers are the lane's, NOT recounted.
+- CAUSE (the lane's): round 1 lowered a mark whenever one extra test fired, even where its own ink already spelled his
+  dynamic (54 of the 64). PROCESS LESSON: the third publisher caught what his pages could not -- a first change wrote Novello's
+  `sfz` as `sf` and `fz` as `f`, plain; removed. One change per run, both ways, plus a Novello look.
+- KEPT (all from ink): a piece cut from a letter by a lifted staff line or stem is the letter's own (4 right to plain, Flutes 42
+  sf lost -> right); a mark on the staff lines read whole is plain, never where the same dynamic stands under that staff there
+  (11 right to plain; Clarinet 102 lost -> blue with his ff); the small letter before an f named by its ink (an m wide or
+  three-legged, an s without an upright) (14 right to plain; Flutes 41 lost -> right); a p whose bowl other ink cuts carried
+  blue from its boxes (Clarinets 18, 32 red -> blue; the wider version wrote a blue f where nothing is printed -- OFF); a free
+  p with its bowl is a p whatever a box said (3). Totals: his right read plain 346 -> 381; lost read plain 12 -> 16, blue with
+  his 5, blue without 2.
+- STILL DEMOTED 34, by cause: one witness alone 15; ink and box disagree 10; a letter running on 4; ink run into a word or note,
+  still red, 3. 17 OF THE 34 TOUCH ANOTHER MARK'S INK -- the same first cause Trace DO found on words and Trace DR on staccatos:
+  touching ink taken as one stroke; separating it needs heads and words to claim their ink before the dynamic is read
+  (CLAUDE.md [3.4] claim order).
+- THE GAP RULE (`gap_owner`, built, not wired): as wired with the manager (staff above DECIDED; narrowed for INFER only when
+  five conditions hold); dry run moves 1 (Brahms p4 Horn 66, right), none of 263 Litolff gap marks, 0 made wrong. SEAN THEN
+  WITHDREW ITS ACCENT NEVER (DECISIONS 2026-12-27 07:51): an `sf` follows the same tests; without the never 13 Litolff `sf`
+  moved wrongly in the dry run, so round 3 measures those 13 against the other tests first.
+- LEFTOVERS for the ledger: Brahms p1 Bassoon 13 (voices: the entering upper note put in voice 2); Brahms p4 Cello 78
+  (notehead: the entering F2 lost); Brahms p1 Horn 22 (open: may a resting staff carry a dynamic).
+- TESTS: 48 pass in `test_dynamic_mark_2_694.py` with a real-crop fixture. NOT RUN: wiring, switch, unset arm, `staged.check`,
+  the fast tier, any page read, `claim_readout`. Round 3 goes to a fresh agent (this one ended at ~365k tokens).
+
+## SHARED LANDING RUN 11 (filed 2026-12-27 08:08; main d67b8e48f) -- SEVEN BUILT-OFF LANES ON BY DEFAULT, 13 SWITCHES, ONE FAST TIER
+
+Opus conductor, isolated worktree. CHECKED BY THE MANAGER on main: d67b8e48f is an ancestor of origin/main; `docs/flags-2026-09.md`
+shows the 13 switches "LANDED ON 2026-12-27 on landing run 11, default ON" and `OMR_SIGN_HEIGHT_FROM_INK` OFF; `staged.check`
+TOTAL 254, status ok (run by the manager). The fast-tier counts and the page proofs are the conductor's, NOT re-run.
+- ON (each off only by 0/false/no/off): 2.684 `OMR_KEY_ON_INFERRED_PITCH`, `OMR_REFUSED_HEAD_LEAVES_A_MARK`; 2.685
+  `OMR_FAR_CHORD_STEM_WALK`; 2.688 `OMR_REFUSAL_MEASURES_ONE_HEADS_INK`; 2.686 `OMR_BAR_FILLS_WITH_EITHER`,
+  `OMR_ONE_FLAG_ONE_STROKE`, `OMR_DOT_TAIL_IS_NOT_A_DOT`; 2.669 `OMR_SIGNED_SPELLING_FIRST`, `OMR_OTHER_STAFF_SIGN`; 2.690
+  `OMR_SIGN_TWO_READINGS`, `OMR_FLAT_BOWL_TOO_TALL`, `OMR_SHARP_UPRIGHTS_TOO_SHORT`; 2.697 `OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`.
+  Tooling: 2.676 (case book), 2.679 (note_journey), 2.689 (full-size Litolff cell map), 2.674, 2.675 (1). OFF:
+  `OMR_SIGN_HEIGHT_FROM_INK` (2.669 rule 3, the manager's ruling). Not merged: lane-2.687, lane-2.694.
+- PROOFS: full-size Litolff page 9 re-decided with nothing set is byte-identical to proof run 12-27's all-on arm; one REAL
+  gather of full-size pages 0 and 7 on the final code scores exactly as that arm on page 7 (0 of his items differ; right ->
+  wrong 0); whole file red bars 12 -> 8, notes not written 417 -> 254, blue marks 268 -> 189 (base -> landed, page 7 gather;
+  the conductor's numbers). The proof runs' judged moves (all on): 68 wrong -> right, 48 unwritten -> right, right -> wrong
+  0 ("PROOF RUN 12-27, BATCH 2"); one PLAIN newly wrong (Litolff 1 Flutes 45 E-flat 6 tie), with Trace DP.
+- FAST TIER: run 1 16 failed / 16,000 passed -- every failure a stale test or registry line (none lane behaviour); after the
+  fixes run 2 16,017 passed, 0 failed, 16 skipped, 6 xfailed. Fix-ups: `rule_kinds` rows for ten rules; `INK_READERS` +2;
+  `claim_order_replay` knows 2.685's gather step; `chord_tie_pair.refuse` renamed `refuse_pair`; ~20 lane tests keep their
+  OFF assertion and gain an ON twin. `staged.check` 257 -> 254 (2.685's quantity registered; 2.675 (1) named two reasons).
+- OWED: the first whole re-gather with the seven ON (Sean starts it); 2.697's ink-claim count on the full-size plate;
+  2.675 (2); case book v2 (building, ROADMAP 2.700).
