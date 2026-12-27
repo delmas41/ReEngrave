@@ -384,6 +384,10 @@ STAGE_OF_FILE = {
     # ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, LANDED ON 2026-12-25): files `Q.SIGN_BEFORE_NOTE_INK` from its hook line in `gather.gather()`
     # (after the page-wide pass); its `tie` is a pure function ADJUDICATE's `adjudicate_sign_before_note` calls.
     "sign_before_note_ink.py": "GATHER",
+    # ROADMAP 2.669 rules 1 and 2 (switches OMR_SIGNED_SPELLING_FIRST, OMR_OTHER_STAFF_SIGN, built OFF): read the record for EVALUATE
+    # (`consequences.respell_accidental` -> `_signed_spelling_plan`; `consequences.narrow_by_another_staffs_sign`), file no row themselves.
+    "signed_spelling.py": "EVALUATE",
+    "other_staff_sign.py": "EVALUATE",
     # ROADMAP 2.404 r2: files the BOXED accidentals' own-ink `owner: accidental_ink` claims from its line on the page-wide pass (`page_pass.CALLS`).
     "not_a_note_first.py": "GATHER",
     # ROADMAP 2.269 step 1: files `unit: page_ink` `Q.CLAIMED_AREA` rows from its hook line in `gather.gather()`.
@@ -872,6 +876,9 @@ NOT_A_STAGE = frozenset({
     # row -- `adjudicators/part_transposition` files `Q.TRANSPOSITION_NAMED`, `consequences.carry_part_transposition` files
     # `Q.PART_TRANSPOSITION`, behind OMR_PART_TRANSPOSITION_FROM_ITS_NAME (default ON, landed 2026-12-26).
     "part_transposition.py",
+    # ROADMAP 2.669 rule 3. `sign_height_ink.py` is PURE (rows in, one height out; the flag): it files no row --
+    # `adjudicators/ownership._sign_height_of` reads `Q.SIGN_BEFORE_NOTE_INK` and calls it, behind OMR_SIGN_HEIGHT_FROM_INK (built OFF).
+    "sign_height_ink.py",
 })
 
 

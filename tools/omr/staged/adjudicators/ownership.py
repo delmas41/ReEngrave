@@ -6493,8 +6493,8 @@ def _sign_height_of(ev: Evidence, acc: Any, detail: Dict[str, Any], space: float
     filed = float(acc.value)
     if not _SH.enabled():
         return filed, {}
-    cell = ev.subject.at(Kind.CELL)
-    row = _SH.ink_reading_of_box(ev.rows(Q.SIGN_BEFORE_NOTE_INK, scope=Scope.SELF_AND_DESCENDANTS, subject=cell), ev.subject.to_key())
+    system = ev.subject.at(Kind.SYSTEM)       # the sign's ink reading is filed on the head it stands before, which may be another crop's box
+    row = _SH.ink_reading_of_box(ev.rows(Q.SIGN_BEFORE_NOTE_INK, scope=Scope.SELF_AND_DESCENDANTS, subject=system), ev.subject.to_key())
     if row is None:
         return filed, {"height_from": "box", "height_why": "no ink reading is tied to this box"}
     kind = str((row.detail or {}).get("kind"))

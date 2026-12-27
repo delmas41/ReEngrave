@@ -193,6 +193,10 @@ DOWNHILL: Tuple[str, ...] = (
     # ROADMAP 2.653, AFTER `Q.ACCIDENTAL_OWNER` ON PURPOSE: the sign read from the page's ink is ADD-ONLY, so its rule runs after every boxed
     # sign's and supersedes only what a boxed sign carried onto a note standing after it. Never filed with its switch unset.
     Q.SIGN_BEFORE_NOTE,
+    # ROADMAP 2.669 rule 2 (OMR_OTHER_STAFF_SIGN, built OFF), AFTER EVERY SIGN ON PURPOSE: `narrow_by_another_staffs_sign`'s cause is the
+    # system's onset columns (ADJUDICATE; the beat at which another staff's sign is a witness), and it may narrow a note only once every
+    # boxed sign, its carry and every sign read from the ink have been applied, so a sign of the note's own always governs first.
+    Q.ONSET_COLUMN,
     Q.ACCIDENTAL,
     # ⚠️ ROADMAP 2.344 r2, AFTER `Q.ACCIDENTAL` ON PURPOSE: `settle_arc_by_sounding`'s cause is an arc's kind (waiting for what its two notes sound) and what it reads is each
     # head's PITCH and ALTERATION, which the rules above file -- it must run after all of them. It writes the arc's kind and the tie's pair.

@@ -2619,43 +2619,44 @@ def _supersede(log: Log, subject: Subject, alteration: str, *, reason: str,
 
 
 @rule(consequence=Consequence.NARROW_BY_ANOTHER_STAFFS_SIGN,
-      cause=Q.PITCH, effect=Q.ACCIDENTAL, scope=Kind.GLYPH,
+      cause=Q.ONSET_COLUMN, effect=Q.ACCIDENTAL, scope=Kind.SYSTEM,
       bound="Files a NARROWING only, between the spelling this staff's own reading gives a note and the one another staff's plainly printed "
             "sign gives at that sounding note (same bar for a note whose own ink left its sign open, same beat for a plain note). Never decides, "
             "never moves, adds or re-pitches a note, never changes the letter, never a note with a sign of its own written or carried, never "
             "a note another rule left open, never a staff whose part's pitch was not read.")
-def narrow_by_another_staffs_sign(log: Log, subject: Subject, pitch: Verdict) -> List[Verdict]:
+def narrow_by_another_staffs_sign(log: Log, subject: Subject, columns: Verdict) -> List[Verdict]:
     """ROADMAP 2.669 rule 2 (switch `OMR_OTHER_STAFF_SIGN`, built OFF: returns [] switched off). Where the other players of the bar print a
     sharp, flat or natural on the note this player sounds, and this note shows no sign of its own we could read, two spellings fit: what
     this staff's own reading gives (the key's, or none) and the other staff's. EVALUATE goes silent between them -- NARROWED -- and INFER
     chooses (`inferences.choose_other_staff_sign`, labelled). The plan, its nevers and the ink/box of every value: `other_staff_sign`.
 
-    ⚠️ ITS CAUSE IS THE PITCH, ON PURPOSE: every pitch is final here (after `move_glyph`), every staff's part pitch is decided
-    (`Q.PART_TRANSPOSITION`), and the key's spellings are on the record (`respell_accidental`); the boxed and ink-read signs are ADJUDICATE
-    facts the plan reads directly, with their carry in the bar, because their own consequence rules (`apply_printed_accidental`,
-    `apply_sign_read_before_its_note`) run after this one. Those rules SUPERSEDE a narrowing here wherever a sign of the note's own governs
-    it, so a printed sign always wins."""
+    ⚠️ ITS CAUSE IS THE SYSTEM'S ONSET COLUMNS, and it runs AFTER every sign's rule (`evaluate.DOWNHILL`): every pitch is final (after
+    `move_glyph`), every staff's part pitch decided (`Q.PART_TRANSPOSITION`), the key's spellings, every boxed sign with its carry and every
+    sign read from the ink applied -- a note any of those settled is never touched (only a note whose standing alteration is the key's, or
+    none, is narrowed). The plan reads the signs themselves (ADJUDICATE facts) for the witnesses."""
     from . import other_staff_sign as _OS
-    if not _OS.enabled() or pitch.outcome is not Outcome.DECIDED:
+    if not _OS.enabled() or columns.outcome is not Outcome.DECIDED:
         return []
-    system = subject.at(Kind.SYSTEM)
-    if system is None:
-        return []
-    got = _OS.system_plan(log, system).get(subject.to_key())
-    if got is None:
-        return []
-    prior = log.verdict(Q.ACCIDENTAL, subject)
-    if prior is not None and (prior.outcome is not Outcome.DECIDED or prior.decider != "respell_accidental"):
-        return []
-    basis = tuple(dict.fromkeys((pitch.id,) + ((prior.id,) if prior is not None else ()) + tuple(x for x in got["sources"] if x)))
-    return [log.record(Verdict(
-        id=log._next_id("vrd"), subject=subject, quantity=Q.ACCIDENTAL, outcome=Outcome.NARROWED, value=None,
-        decider=_OS.DECIDER, reason=got["reason"], considered=basis, basis=basis,
-        candidates=(Candidate(got["current"], 1.0), Candidate(got["proposed"], 1.0)),
-        supersedes=prior.id if prior is not None else None,
-        detail={"written_alteration": got["current"], "other_staff_alteration": got["proposed"], "case": got["case"],
-                "own_ink_kinds": got["own_ink_kinds"], "sounding_letter": got["sounding_letter"], "witnesses": got["witnesses"],
-                "printed": False, "rule": _OS.RULE_WORDS}))]
+    out: List[Verdict] = []
+    for key, got in sorted(_OS.system_plan(log, subject).items()):
+        note = Subject.from_key(key)
+        pitch = log.verdict(Q.PITCH, note)
+        if pitch is None or pitch.outcome is not Outcome.DECIDED:
+            continue
+        prior = log.verdict(Q.ACCIDENTAL, note)
+        if prior is not None and (prior.outcome is not Outcome.DECIDED or prior.decider != "respell_accidental"):
+            continue
+        basis = tuple(dict.fromkeys((columns.id, pitch.id) + ((prior.id,) if prior is not None else ())
+                                    + tuple(x for x in got["sources"] if x)))
+        out.append(log.record(Verdict(
+            id=log._next_id("vrd"), subject=note, quantity=Q.ACCIDENTAL, outcome=Outcome.NARROWED, value=None,
+            decider=_OS.DECIDER, reason=got["reason"], considered=basis, basis=basis,
+            candidates=(Candidate(got["current"], 1.0), Candidate(got["proposed"], 1.0)),
+            supersedes=prior.id if prior is not None else None,
+            detail={"written_alteration": got["current"], "other_staff_alteration": got["proposed"], "case": got["case"],
+                    "own_ink_kinds": got["own_ink_kinds"], "sounding_letter": got["sounding_letter"], "witnesses": got["witnesses"],
+                    "printed": False, "rule": _OS.RULE_WORDS})))
+    return out
 
 
 def _sign_before_note_also_reads(log: Log, subject: Subject, sign: Verdict) -> List[str]:

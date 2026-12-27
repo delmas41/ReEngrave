@@ -78,20 +78,12 @@ def _alteration(v: Any) -> Optional[int]:
     return ALTER_OF.get(v) if isinstance(v, str) else None
 
 
-_MEMO: Dict[Tuple[int, str], Dict[str, Dict[str, Any]]] = {}
-
-
 def system_plan(log: Any, system: Any) -> Dict[str, Dict[str, Any]]:
-    """{note key: {current, proposed, reason, witnesses, case}} for one system, computed once per log and system (the narrowing this rule files
-    is read by no part of the plan). Empty with the switch off."""
+    """{note key: {current, proposed, reason, witnesses, case, ...}} for one system (`narrow_by_another_staffs_sign` asks once per system).
+    Empty with the switch off."""
     if not enabled():
         return {}
-    k = (id(log), system.to_key())
-    if k not in _MEMO:
-        if len(_MEMO) > 64:
-            _MEMO.clear()
-        _MEMO[k] = _plan(log, system)
-    return _MEMO[k]
+    return _plan(log, system)
 
 
 def _plan(log: Any, system: Any) -> Dict[str, Dict[str, Any]]:
@@ -174,7 +166,7 @@ def _plan(log: Any, system: Any) -> Dict[str, Dict[str, Any]]:
                 carry.pop(n["lo"], None)
             elif acc is not None and acc.outcome is not Outcome.DECIDED:
                 n["alter"], n["how"], n["src"] = None, "narrowed", []
-            elif acc is not None and acc.decider != "respell_accidental":
+            elif acc is not None and acc.decider not in ("respell_accidental", "apply_printed_accidental", "apply_sign_read_before_its_note"):
                 n["alter"], n["how"], n["src"] = None, "other", []
             else:
                 n["alter"] = _alteration(acc.value) if acc is not None else 0
