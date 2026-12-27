@@ -55,7 +55,7 @@ def _stub_build(monkeypatch, tmp_path, fail=None, proof_ok=True):
     for d in CB.NIGHT_DOCS:
         _record(rdir / ("%s-mvt1-whole-T1.record.json" % d))
 
-    def fake_build(name, reads, log=print):
+    def fake_build(name, reads, log=print, **kw):
         if fail:
             raise RuntimeError(fail)
         CB._wjson(CB.book_dir(name) / "manifest.json", dict(name=name, reads={}, cases=[], refused_at_build=[]))
@@ -129,3 +129,89 @@ def test_night_script_keeps_its_safeguards_and_the_case_book_stage_cannot_fail_t
     assert t.index("STATUS=ok;") < t.rindex("build-night")
     for f in ("night.sh", "wrap.sh", "start.sh"):
         assert subprocess.run(["bash", "-n", str(d / f)]).returncode == 0, f
+
+
+# ───────────── ROADMAP 2.700: the update (unchanged cases carried byte-identical, changed ones redone) ─────────────
+
+def _gathered(path, shift=0, bar2_value="A"):
+    """A tiny whole-read: one truth page (1), two bars in two systems (system 0 cell 1; system 1 cell 3), ids renumbered by `shift`."""
+    n = [shift]
+
+    def row(subject, value=None, quantity="q", basis=()):
+        n[0] += 1
+        return {"id": "obs:%06d" % n[0], "subject": subject, "quantity": quantity, "value": value, "reader": "t", "frame": "page", "score": None,
+                "detail": {}, "basis": list(basis)}
+    obs = [row("document")]
+    for s_ in (0, 1):
+        obs += [row("staff/1/%d/0" % s_), row("system/1/%d" % s_), row("glyph/1/%d/0/0/1" % s_)]
+    g1 = row("glyph/1/0/0/1/5", value="head")
+    obs.append(g1)
+    obs.append(row("glyph/1/0/0/1/6", value={"of": g1["id"]}))               # names the row above: ids inside values must not matter
+    obs.append(row("glyph/1/1/1/3/5", value=bar2_value))
+    prov = {"commit": "c" * 40, "settings": {"args": {"pdf": "/x/score--imslp999", "dpi": 600}}}
+    path.write_text(json.dumps({"record": {"format": 2, "verdicts": [], "observations": obs, "abstentions": []}, "provenance": prov}))
+
+
+def _truth(tmp_path, monkeypatch):
+    from tools.omr.staged import bar_truth as BT
+    td = tmp_path / "truth" / "imslp999"
+    td.mkdir(parents=True)
+    bars = [dict(place=dict(system=0, staff=0, cell=1, bar=1, staff_name="Oboe")), dict(place=dict(system=1, staff=1, cell=3, bar=2, staff_name="Flute"))]
+    (td / "1.json").write_text(json.dumps(dict(plate="plt", pdf_page_index=1, bars=bars)))
+    monkeypatch.setattr(BT, "TRUTH_DIR", tmp_path / "truth")
+
+
+def _fake_children(monkeypatch):
+    calls = []
+
+    def fake_run_child(job, env=None, log=print):
+        calls.append(job["pages"])
+        keys = [tuple(k) for k in job["keys"]]
+        oc = {"%d/%d/%d/%d" % k: dict(written={}, verdicts={}, header=[dict(clef="G2", key="0", meter="2/4")]) for k in keys}
+        led = [dict(page=k[0], system=k[1], staff=k[2], cell=k[3], where="w", kind="pitch", bt_kind="pitch", sub="glyph/1/%d/%d/%d/5" % k[1:], his="C5", ours="D5",
+                    verdict="wrong", loss="note one step off", stage="ADJUDICATE", reader="r", reason="x", first_loss=True, hanging=None, who=None) for k in keys]
+        return dict(read=job["read"], page=job["pages"][0], context_rows=1, seconds_decide=1.0, seconds=1.0, peak_rss_mb=1, outcomes=oc, written={},
+                    far=[], signed=[], boxes={}, ledger=led, items=[], our_to_his={}, cuts=[], xml="<score-partwise/>", ledger_info={})
+    monkeypatch.setattr(CB, "run_child", fake_run_child)
+    return calls
+
+
+def test_update_carries_unchanged_cases_byte_identical_and_redoes_changed_ones(monkeypatch, tmp_path):
+    monkeypatch.setenv("CASE_BOOK_ROOT", str(tmp_path / "books"))
+    _truth(tmp_path, monkeypatch)
+    calls = _fake_children(monkeypatch)
+    for d in "abc":
+        (tmp_path / d).mkdir()
+    _gathered(tmp_path / "a" / "r.gathered.json")
+    _gathered(tmp_path / "b" / "r.gathered.json", shift=7)                       # every id renumbered, nothing else changed
+    _gathered(tmp_path / "c" / "r.gathered.json", shift=7, bar2_value="B")       # bar 2's own row changed
+    CB.build("va", [tmp_path / "a" / "r"], slice_level="light")
+    old = CB.load_manifest("va")
+    assert [x["role"] for x in old["cases"]] == ["wrong", "wrong"] and all(x["slice"]["case_hash"] for x in old["cases"])
+    for x in old["cases"]:                                     # as if admitted
+        x["admission"] = dict(status="admitted", seconds=1.0)
+    CB._wjson(CB.book_dir("va") / "manifest.json", old)
+    n_calls = len(calls)
+
+    # 1. nothing changed but the ids: every case carried, NO page decided again, the case as it was
+    carry = dict(**{"from": "va"}, old=CB.load_manifest("va"), report={})
+    new = CB.build("vb", [tmp_path / "b" / "r"], slice_level="light", carry=carry)
+    assert len(calls) == n_calls, "a fully carried page was decided again"
+    assert carry["report"]["r"]["carried"] == 2 and carry["report"]["r"]["redone"] == 0 and carry["report"]["r"]["pages_decided"] == []
+    for x, y in zip(old["cases"], new["cases"]):
+        keep = {k: v for k, v in y.items() if k not in ("carried_from", "slice", "gather_commit", "truth_commit")}
+        assert keep == {k: v for k, v in x.items() if k not in ("carried_from", "slice", "gather_commit", "truth_commit")}
+        assert y["admission"] == x["admission"] and y["carried_from"] == "va"
+        assert y["slice"]["case_hash"] == x["slice"]["case_hash"]       # the same rows, whatever their ids
+    ids_new = json.loads(__import__("gzip").open(CB.book_dir("vb") / new["cases"][0]["slice"]["file"]).read())
+    assert all(i.startswith("obs:0000") and int(i.split(":")[1]) > 7 for i in ids_new)    # re-cut from the NEWER read's ids
+
+    # 2. one bar's own row changed: that case redone (page decided again, admission not tried), the other carried
+    carry2 = dict(**{"from": "va"}, old=CB.load_manifest("va"), report={})
+    new2 = CB.build("vc", [tmp_path / "c" / "r"], slice_level="light", carry=carry2)
+    r = carry2["report"]["r"]
+    assert (r["carried"], r["redone"], r["added"], r["dropped"], r["pages_decided"]) == (1, 1, 0, 0, [1])
+    by = {x["id"]: x for x in new2["cases"]}
+    assert by["r.p1.s0.st0.c1"]["carried_from"] == "va" and by["r.p1.s0.st0.c1"]["admission"]["status"] == "admitted"
+    assert "carried_from" not in by["r.p1.s1.st1.c3"] and by["r.p1.s1.st1.c3"]["admission"] == dict(status="not tried")
+    assert len(calls) == n_calls + 1
