@@ -109,6 +109,8 @@ POINT_BY_INK_WALK = False
 APEX_REACH_FROM_MERGE = True
 #: ... and the point's ink is walked across a gap of at most this (a barline or stem set aside; `hairpin_detection.REACH_REJOIN_SPACES`)
 POINT_GAP_SP = 0.5
+#: the lines may meet any distance past the arms when the ink runs on unbroken to within this of where they meet (round 2: 0 = off until measured)
+POINT_INK_MEETS_SP = 0.0
 #: a stroke goes on across a gap of at most this (the prototype's GAP)
 GAP_SP = 0.3
 #: the two arms lie over one another for at least this
@@ -332,6 +334,20 @@ def read_band(band: np.ndarray, sp: float) -> List[Dict[str, float]]:
                 # near the point the two arms are closer than one arm's thickness and run together as ONE stroke: they are seen apart only
                 # from where they are a thickness apart, so the lines may meet that far (and half a space) beyond the arms' narrow end
                 reach = max(reach, arm / abs(opening) + 0.5 * sp)
+            if beyond > reach and POINT_INK_MEETS_SP > 0:
+                # ... or further, when the ink between the arms runs on unbroken from their narrow end to within POINT_INK_MEETS_SP of where
+                # the lines meet (a long thin hairpin whose arms run together for several spaces: Novello)
+                _r, _mb, _st = int((A["th"] + B["th"]) / 2.0) + 1, (A["b"] + B["b"]) / 2.0, (-1 if cres else 1)
+                _gap, _miss, _x, _end = max(2, int(round(POINT_GAP_SP * sp))), 0, int(round(narrow)), int(round(narrow))
+                while 0 <= _x + _st < w and _miss <= _gap:
+                    _x += _st
+                    _yc = int(round(axis * _x + _mb))
+                    if 0 <= _yc < h and band[max(0, _yc - _r):min(h, _yc + _r + 1), _x].any():
+                        _miss, _end = 0, _x
+                    else:
+                        _miss += 1
+                if abs(_end - x_apex) <= POINT_INK_MEETS_SP * sp:
+                    reach = beyond
             if beyond > reach:
                 continue
             if min(A["x1"] - A["x0"], B["x1"] - B["x0"]) < 0.5 * length:
