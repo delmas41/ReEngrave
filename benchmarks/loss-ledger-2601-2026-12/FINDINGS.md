@@ -10307,3 +10307,32 @@ switches in `consequences.py`, `evaluate.py`, `infer.py`, `export.py`, `adjudica
   2; Brahms 1; one Novello page -- run together with lane 2.690 on one merged tree.
 - ITS TWO QUESTIONS ARE HELD AS ALREADY ANSWERED: the natural-before-the-key question by his 12-26 15:36 answer above; the
   doubling question is the lane he named on 12-25 and 12-26, written blue. No tile.
+
+## PROOF RUN 12-27, BATCH 1 (filed 2026-12-27 02:35) -- LANES 2.684, 2.688, 2.685 READ ON ONE MERGED TREE, FULL-SIZE LITOLFF AND NOVELLO: HIS ANSWERS RIGHT -> WRONG 0 ON EVERY ARM; BRAHMS STILL RUNNING
+
+Opus conductor, no code changed in any lane. Tree `proof-run-1227` 105e72c63 (main 87281cb21 + 2.676, 2.679, 2.688, 2.684,
+2.685), pushed. Files `/private/tmp/claude-501/s/939606582134/scratchpad/proof-run-1227/` (`SUMMARY.txt`, `status.txt`,
+`truth/`, `arms/`, `check.*.log`, `tests.*.log`, `crops/`). CHECKED BY THE MANAGER: `SUMMARY.txt` holds no right -> wrong line
+on any arm and exactly three distinct "unwritten -> wrong" items, all blue (below); the per-lane gains were NOT recounted.
+- HOW IT WAS READ (the conductor's choice, a departure from the brief): no new gather. Each page of the 12-26 night record was
+  RE-DECIDED per arm (GATHER on main has not changed since that record but for 2.678's crash fix). Lane 2.685's stem walk was
+  filed on the rebuilt rows from the page's own 600 dpi picture, as `gather.py` calls it, NOT by a fresh gather with its switch
+  ON -- so 2.685's GATHER wiring is proved only by its own tests, and the next full re-gather is its first real one. Novello 8
+  is the 12-25 gather re-decided. Every switch unset: Litolff page 1 byte-identical to main.
+- 2.684 (unread notes written red): 6 of his notes now right (Bassoon 111 B-flat 3 x3, Bassoon 112 E-flat 3 x3); nothing
+  newly wrong.
+- 2.688 (a refusal measures one head's ink): 10 items now right (Oboes 48 G5 with length and tie, Oboe 95 A-flat 5, Horn 87
+  C4, Clarinet 154 A4, Horn 234 D5, Horn 86's tie). Newly written and wrong, blue, unwritten before: Flutes 51 F6 for his
+  E-flat 6; Horn 87's tie.
+- 2.685 (far chords by the stem walk): 6 notes now right (Flutes 45, 46, 52 C6, Bassoon 209 D-flat 4, Flute 229 B natural 5,
+  Flute 288 C6) and three ties; newly written and wrong, blue: Flutes 45's tie.
+- ALL THREE ON: the union of the singles, and one thing only together -- Flutes 51 comes out RIGHT (E-flat 6): 2.685's walk
+  places the head 2.688 newly writes.
+- OWED BEFORE THE LANDING (small, none changes a written file): 2.688's switch check treats anything not listed as off as on
+  (`test_flag_default_direction` fails); 2.685's INFER rule `far_chord_third_by_stem_walk` has no row in
+  `rule_kinds.INFER_RULES` (`test_ink_rules_page` fails); `test_note_journey_2_679` far_note_two_readers fails once 2.685 is
+  merged (2.685 widened what the position reader asks for); `staged.check` reads 257 unset and ON (flow_map 15 -> 16, 2.685's
+  new quantity) and must return to 256. NOT EXPLAINED: under 2.688 the whole-file counts move +1 red bar and +3 blue even on
+  pages whose own bars do not change (an opening bar of another page, carried in every slice) -- to be named before landing.
+- NOT RUN: Brahms 4 (2.685) and Brahms 1 (2.688's control) -- running one at a time, a Brahms page re-decide peaks near 16 GB;
+  a fresh gather with 2.685 ON; the fast tier.
