@@ -188,6 +188,10 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
             name = _pitch_from_position(pos, str(kind))
             if name is None:
                 continue
+            fw = _far_chord_walk_pitch(log, row, far, str(kind), (crow.id,))
+            if fw is not None:
+                out.append(fw)
+                continue
             sv = _stacked_upper_verdict(log, row, pos_basis, str(kind), (pos_basis, crow.id), first_step=hn_first)
             if sv is not None:
                 out.append(sv)
@@ -241,6 +245,10 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
                             box_position=pos, ink_position=(int(round(float(ink))) if ink is not None else None),
                             ink_centre_why=(row.detail or {}).get("ink_centre_why")))))
             continue
+        fw = _far_chord_walk_pitch(log, row, far, str(clef.value), (clef.id,))
+        if fw is not None:
+            out.append(fw)
+            continue
         sv = _stacked_upper_verdict(log, row, pos_basis, str(clef.value), (pos_basis, clef.id), first_step=hn_first)
         if sv is not None:
             out.append(sv)
@@ -254,6 +262,37 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
             decider="restate_pitch", reason="position_and_clef",
             basis=(pos_basis, clef.id)))
     return out
+
+
+def _far_chord_walk_pitch(log: Log, row: Any, far: Any, clef_kind: str, clef_basis: Tuple[str, ...]) -> Optional[Verdict]:
+    """ROADMAP 2.685 (switch `OMR_FAR_CHORD_STEM_WALK`, built OFF; the NARROWED place is filed only with it on). A far chord head whose place
+    the stem walk contested (`adjudicate_notehead_position`, NARROWED, reason `far_chord_stem_walk_contests`: the walk's place first, the
+    readers' place beside it). Where the two heads are one blot of touching ink the third FOLLOWS (Sean 2026-12-23: two heads on one stem
+    that touch are a third) and the agreed head fixes this one: the pitch at the walk's place, written GUESSED (blue) with both pitches,
+    because the agreed head is itself a reading off the same raster. Where they do not touch it is merely BEST: the pitch is NARROWED between
+    the two and INFER (`far_chord_third_by_stem_walk`) chooses. None for every other head (today's code runs)."""
+    from ..pitch_resolver import _pitch_from_position as _pfp
+    from . import far_chord_stem_walk as _FW
+    if far is None or far.outcome is not Outcome.NARROWED or far.reason != _FW.WALK_CONTESTS_REASON:
+        return None
+    d = far.detail or {}
+    wp, rp = d.get("walk_place"), d.get("readers_place")
+    if wp is None or rp is None:
+        return None
+    walk_name, readers_name = _pfp(int(wp), clef_kind), _pfp(int(rp), clef_kind)
+    if walk_name is None or readers_name is None or walk_name == readers_name:
+        return None
+    basis = (far.id,) + tuple(clef_basis)
+    cands = (Candidate(walk_name, 2.0), Candidate(readers_name, 1.0))
+    det = dict(candidate_sources=list(_FW.SOURCES), walk_place=int(wp), readers_place=int(rp), agreed_head_place=d.get("agreed_head_place"),
+               touching=bool(d.get("touching")), ledger_ruling=d.get("ledger_ruling"), stem_how=d.get("stem_how"))
+    if d.get("touching"):
+        return log.record(Verdict(
+            id=log._next_id("vrd"), subject=row.subject, quantity=Q.PITCH, outcome=Outcome.DECIDED, value=walk_name,
+            decider="restate_pitch", reason=_FW.THIRD_PITCH_REASON, considered=basis, basis=basis, candidates=cands, detail=det))
+    return log.record(Verdict(
+        id=log._next_id("vrd"), subject=row.subject, quantity=Q.PITCH, outcome=Outcome.NARROWED, value=None,
+        decider="restate_pitch", reason=_FW.NARROWED_PITCH_REASON, considered=basis, basis=basis, candidates=cands, detail=det))
 
 
 def _half_note_undecided_verdict(log: Log, row: Any, pos: int, pos_basis: str, clef_kind: str, basis: Tuple[str, ...],

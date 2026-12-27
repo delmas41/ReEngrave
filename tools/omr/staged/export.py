@@ -1038,6 +1038,32 @@ def arc_guess_start_words(guesses: Iterable[Optional[Dict[str, Any]]]) -> List[s
     return out
 
 
+#: ROADMAP 2.685: the INFER decider of a far chord's third by the walk along its stem (heads apart)
+FAR_CHORD_WALK_INFER_DECIDER = "infer:far_chord_third_by_stem_walk"
+
+
+def far_chord_walk_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.685 (switch `OMR_FAR_CHORD_STEM_WALK`, built OFF): a far chord head the walk along its stem moved -- EVALUATE's touching third
+    (`position_and_clef_far_chord_third_by_stem_walk`) or INFER's third where the heads stand apart -- is GUESSED (blue), the walk's pitch
+    first and the readers' beside it. None for any other pitch (none is filed with the switch off)."""
+    from . import far_chord_stem_walk as _FW
+    v = rec.verdict(Q.PITCH, sub)
+    if v is None or v.get("outcome") != "decided":
+        return None
+    if v.get("reason") == _FW.THIRD_PITCH_REASON:
+        stage, rule = "EVALUATE", _FW.THIRD_GUESS_REASON
+    elif v.get("decider") == FAR_CHORD_WALK_INFER_DECIDER:
+        stage, rule = "INFER", _FW.THIRD_GUESS_REASON
+        if not v.get("candidates") and v.get("supersedes"):
+            v = dict(v, candidates=(rec.verdict_by_id(v["supersedes"]) or {}).get("candidates") or ())
+    else:
+        return None
+    src = list(_FW.SOURCES)
+    cands = [{"value": c.get("value"), "support": c.get("support"), "source": src[i] if i < len(src) else None}
+             for i, c in enumerate(v.get("candidates") or ())]
+    return {"stage": stage, "rule": rule, "quantity": Q.PITCH, "candidates": cands, "chosen": {"value": v.get("value")}}
+
+
 UNREAD_CARRY_INFER_DECIDER = "infer:carry_clef_past_unread_mark"
 
 
@@ -1072,7 +1098,7 @@ def _all_guesses_of(rec: "Record", sub: str) -> List[Dict[str, Any]]:
     """Every reader's guess for one head/rest, in the order `_guess_fields` has always asked them (the first is the one that has always won)."""
     out: List[Dict[str, Any]] = []
     for reader in (guess_of, claim_guess_of, one_ink_guess_of, head_ink_guess_of, far_unread_guess_of, stacked_upper_guess_of, unread_carry_guess_of, no_stem_guess_of,
-                   arc_follows_guess_of, sign_by_its_ink_guess_of, sign_before_note_guess_of):
+                   far_chord_walk_guess_of, arc_follows_guess_of, sign_by_its_ink_guess_of, sign_before_note_guess_of):
         g = reader(rec, sub)
         if g:
             out.append(g)
@@ -1090,7 +1116,7 @@ def _guess_fields(rec: "Record", sub: str) -> Dict[str, Any]:
         return {"guess": first}
     g = (guess_of(rec, sub) or claim_guess_of(rec, sub) or one_ink_guess_of(rec, sub) or head_ink_guess_of(rec, sub)
          or far_unread_guess_of(rec, sub) or stacked_upper_guess_of(rec, sub) or unread_carry_guess_of(rec, sub) or no_stem_guess_of(rec, sub)
-         or arc_follows_guess_of(rec, sub) or sign_by_its_ink_guess_of(rec, sub) or sign_before_note_guess_of(rec, sub))
+         or far_chord_walk_guess_of(rec, sub) or arc_follows_guess_of(rec, sub) or sign_by_its_ink_guess_of(rec, sub) or sign_before_note_guess_of(rec, sub))
     return {"guess": g} if g else {}
 
 

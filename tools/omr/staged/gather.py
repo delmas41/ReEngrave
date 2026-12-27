@@ -20137,6 +20137,13 @@ def gather(pws_and_cells: Sequence[Tuple[Any, Sequence[Any]]], *,
         # brackets and every page-wide mark have claimed their ink: the layer marks that ink and claims only the rest). Files `Q.SIGN_BEFORE_NOTE_INK` only.
         from . import sign_before_note_ink as _sign_before_note_ink
         _sign_before_note_ink.gather_signs_before_notes(log, pws, cells, page_map_pre, progress=progress)
+        # ROADMAP 2.685 (switch OMR_FAR_CHORD_STEM_WALK, built OFF): a far chord's stem walked from the staff's edge line, the lines it crosses counted
+        # to each head. AFTER the page-wide pass (the heads are read and claimed) and the page's own sizes (2.616); files `Q.FAR_CHORD_STEM_WALK` only.
+        from . import far_chord_stem_walk as _far_chord_stem_walk
+        if _far_chord_stem_walk.enabled():
+            _far_chord_stem_walk.gather_far_chord_stem_walk(
+                log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "rgb", None),
+                {local[st.staff_index]: [float(v) for v in st.line_ys] for st in pws.staves if st.staff_index in local}, progress=progress)
         # ⚠️ AFTER EVERYTHING, AND THAT IS A HARD EDGE OF ITS OWN. Two of the
         # ten position rows are PROMOTED off rows already on the record -- the
         # CV hairpins and the direction words, whose ink no detection carries

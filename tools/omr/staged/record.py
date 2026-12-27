@@ -445,6 +445,14 @@ class Q(_Vocab):
     #: cut, contested neighbour), why the reader was silent, refusals with how close they came. Filed by
     #: `gather.gather_half_note_heads_along_stem`; read only by `adjudicate_half_note_head_place`. Decides nothing.
     HALF_NOTE_HEADS_ALONG_STEM = "half_note_heads_along_stem"
+    #: ROADMAP 2.685 (switch `OMR_FAR_CHORD_STEM_WALK`, built OFF; filed only with it ON): on each notehead box of a column of boxes with a box
+    #: beyond its staff, what a walk along the column's stem saw (`far_chord_stem_walk.read_page`): the stem (found straight, or followed
+    #: through a lean or a worn break at the heads), the staff's edge line re-read on the walk, every head along the stem (its middle, the
+    #: lines the bare stem crosses before it, on a line / in a space / silent, its place), which head this box lies on, whether the heads are
+    #: one blot of touching ink. value: the place (half-steps from the top line) of the head this box lies on, or `NO_PLACE` (-1000) where
+    #: the walk is silent (detail `why` / `box_why`). Filed by `far_chord_stem_walk.gather_far_chord_stem_walk`; read only by
+    #: `adjudicate_notehead_position`. Decides nothing.
+    FAR_CHORD_STEM_WALK = "far_chord_stem_walk"
     #: ROADMAP 2.56. A head OUTSIDE its staff's first space, read from its own
     #: printed LEDGERS (`tools/omr/annotate/far_head_reader.py`: round 8 + the
     #: exclusion rules + the template-sized head box, Sean's accepted arm E3).
@@ -2756,6 +2764,9 @@ CLAIMS: "dict[str, str]" = {
     "SIGN_BEFORE_NOTE_INK": CLAIM.INTERPRETATION,
     "STEM_END_HEAD_LEDGER_INK": CLAIM.MEASUREMENT,
     "HALF_NOTE_HEADS_ALONG_STEM": CLAIM.MEASUREMENT,
+    #: ROADMAP 2.685: the lines a stem crosses to each head and whether a line leaves the head at its middle or its edge -- the crossings
+    #: found and the on-a-line call are interpretations of the ink, as the ledger count's are.
+    "FAR_CHORD_STEM_WALK": CLAIM.INTERPRETATION,
     #: ROADMAP 2.56: a position COUNTED OFF PRINTED LEDGERS -- the ledgers
     #: found, kept or refused, and the line-or-space call are all
     #: interpretations of the ink, so unlike the geometry row it is not a
@@ -3304,6 +3315,10 @@ class READERS(_Vocab):
     #: finder's reading) -- the same page raster as `LEDGER_FARHEAD` but a different reading of it (lines through or touching the head's
     #: own rows, never rungs from the box)
     FIRST_LEDGER_INK = "first_ledger_ink"
+    #: ROADMAP 2.685: the walk along a far chord's stem (`far_chord_stem_walk`) -- the same page raster as `LEDGER_FARHEAD` (Otsu on
+    #: `pws.page.rgb`) read another way (crossings on the bare stem counted from the staff's edge line, not rungs at the head): not an
+    #: independent witness of a head's place, and ADJUDICATE counts the two once ([4.7])
+    FAR_CHORD_STEM_WALK = "far_chord_stem_walk"
     #: ROADMAP 2.644: a dynamic's letters read from its own ink (`dynamic_letters_ink`): the page's ORIGINAL raster, staff lines lifted at
     #: their measured thickness, sizes from the page's own clear letters -- the detector's letter boxes only say where to look
     DYNAMIC_LETTERS_INK = "dynamic_letters_ink"
@@ -3427,6 +3442,9 @@ class ABSTAIN(_Vocab):
     READERS_SPLIT = "readers_split"
     TOO_FAR_RIGHT = "too_far_right"
     OFF_STAFF_ONLY = "off_staff_only"
+    #: ROADMAP 2.685: the walk along a far chord's stem is silent on this box (detail `why` / `box_why`: no stem, two stems, heads on both
+    #: sides, the stem runs away from the staff, no page head size of the kind, the box on no head the walk read)
+    FAR_CHORD_WALK_SILENT = "far_chord_walk_silent"
 
     # readers with nothing to read
     #: ⚠️⚠️ A CLAIM ABOUT THE PAGE, AND ONLY THE INK READER MAY MAKE IT.
