@@ -151,6 +151,20 @@ class TestRound2EachRuleReadsItsCase(unittest.TestCase):
         (h,) = strokes("bassoon_bar8_long_cresc")
         self.assertLessEqual(abs(m["page_xy"][0] + h.x - 994), staves[0]["spacing"])
 
+    def test_an_arm_ends_where_its_ink_ends_not_at_the_barline_edge(self):
+        # Brahms p1 Viola bar 15: the arms stop at page x 1472-1473 (today's box ends 1473, bound right); the barline starts at 1478 with a
+        # ragged pixel on the upper arm's line. Without VERTICAL_EDGE_PX the arm is chained to that pixel, ends 1478, and the front-end arm
+        # wrote the hairpin unbound (tip_unbound, his "right" crescendo gone)
+        def ends():
+            m = CASES["viola_bar15_cresc_at_barline"][3]
+            return [(h.kind, m["page_xy"][0] + h.x + h.width - 1) for h in strokes("viola_bar15_cresc_at_barline")]
+        ((k, x1),) = ends()
+        self.assertEqual(k, "crescendo")
+        self.assertLessEqual(x1, 1473)
+        with mock.patch.object(HS, "VERTICAL_EDGE_PX", 0):        # control
+            ((_k, x1_off),) = ends()
+        self.assertGreaterEqual(x1_off, 1477)
+
     def test_a_metronome_mark_is_not_a_hairpin_and_the_joined_arms_test_is_what_says_so(self):
         self.assertEqual(kinds("novello_p4_metronome"), [])
         with mock.patch.object(HS, "_joined_share", lambda *a, **k: 1.0):     # control: a notehead and a stem gap taken as the joined arms

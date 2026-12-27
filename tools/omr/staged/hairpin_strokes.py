@@ -139,6 +139,8 @@ MOUTH_TIE_SP = 0.5
 KEEP_JOIN_PARTS_MAX = 2
 #: a stroke goes on across a gap of at most this (the prototype's GAP)
 GAP_SP = 0.3
+#: the pixels this far either side of a stem or barline set aside are set aside with it (its ragged edge), 0 = only the vertical itself
+VERTICAL_EDGE_PX = 1
 #: the two arms lie over one another for at least this
 OVERLAP_SP = 1.2
 #: the robust line fit leaves out this share of a long stroke's worst columns
@@ -537,7 +539,13 @@ def read_page(page_ink: np.ndarray, blanked: np.ndarray, staves: Sequence[Dict[s
     spm = sps[len(sps) // 2]
     vk = cv2.getStructuringElement(cv2.MORPH_RECT, (1, max(3, int(round(HD.REACH_VERTICAL_SPACES * spm)))))
     vert = cv2.morphologyEx(page_ink, cv2.MORPH_OPEN, vk)
-    ink = cv2.subtract(blanked, vert)
+    if VERTICAL_EDGE_PX > 0:
+        # a stem's or barline's ragged edge (a pixel or two beside the vertical, too short to be opened away) is the vertical's, never the
+        # end of an arm that stops short of it (Brahms p1 Viola 15: an arm ending 4 px before a barline was chained to its edge)
+        hk = cv2.getStructuringElement(cv2.MORPH_RECT, (2 * VERTICAL_EDGE_PX + 1, 1))
+        ink = cv2.subtract(blanked, cv2.dilate(vert, hk))
+    else:
+        ink = cv2.subtract(blanked, vert)
     ordered = sorted(staves, key=lambda s: s["bottom"])
     out: List[StrokeHairpin] = []
     for i, s in enumerate(ordered):
