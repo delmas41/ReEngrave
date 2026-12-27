@@ -12474,9 +12474,10 @@ def _dropped_head_may_be_a_note(reason: Optional[str]) -> bool:
 # (its ink where a head-ink reading exists, else its box) lies within 0.4 of a space of a written head's in the same column, or (2) the
 # written heads of its column cover 80% of its own height (a tall box over two written heads), or (3) a written head of its staff in its
 # column stands on its own line or space (its ink place; for a cut piece also the line the cut was read from); NEVER for a refusal whose
-# ink a read mark of another kind claims (`claimed_by:*`, a dynamic's letter, an arc's tail) or a scrap (too narrow, a clipped fragment);
-# NEVER a mark less than 0.85 of a space tall (a dot, a rest's bar, a slur's end); NEVER a head that needs ledger lines where none
-# were found (page-facts: a far note always has its ledger lines -- "no rungs either way" is ours to abstain on, not a note to mark);
+# ink a read mark of another kind claims (`claimed_by:*`, a dynamic's letter, a read meter, an arc's tail, a beam piece, a dot, a
+# rest's shape, `_REFUSED_HEAD_OTHER_INK`) or one the refusal gives to a nearer staff (`belongs_to_a_nearer_staff`: never a mark in the wrong part) or a scrap (too narrow, a clipped fragment);
+# NEVER a mark less than 0.85 of a space tall (a dot, a rest's bar, a slur's end); NEVER a head that needs ledger lines where they
+# were not all found (page-facts: a far note always has its ledger lines -- "no rungs either way" is ours to abstain on, not a note to mark);
 # never a note invented, a pitch written, or a count of the file changed: only the red word is added. A head refused
 # `relocation_inside_owner_view` (2.351, already marked) is marked in the bar of the staff that OWNS it (`Q.GLYPH_OWNER`), same system
 # and bar, not in the staff whose bar drew the box.
@@ -12486,7 +12487,11 @@ def _dropped_head_may_be_a_note(reason: Optional[str]) -> bool:
 # whose box covers its neighbour 80%; NOT CONFIRMED (the three numbers are ours, measured on the 12-25 reads of his nine pages).
 REFUSED_HEAD_LEAVES_A_MARK_ENV = "OMR_REFUSED_HEAD_LEAVES_A_MARK"
 #: refusals whose ink another reader of another kind read and claims -- never a note's mark
-_REFUSED_HEAD_OTHER_INK = ("not_a_notehead:claimed_by", "not_a_notehead:on_a_dynamic_letter", "not_a_notehead:is_an_arc_tail")
+_REFUSED_HEAD_OTHER_INK = tuple("not_a_notehead:" + r for r in (
+    "claimed_by", "on_a_dynamic_letter", "on_a_read_meter", "is_an_arc_tail", "is_a_beam_piece", "is_a_dot", "is_a_meter_digit",
+    "is_a_time_signature_digit", "is_a_rest_shape", "is_a_rest_twin", "stem_end_ink_claimed",
+    # the refusal itself says the head is ANOTHER staff's: a mark here would stand in the wrong part (its owner's drop is 2.351's path)
+    "belongs_to_a_nearer_staff"))
 REFUSED_HEAD_SAME_PLACE_SPACES = 0.4
 REFUSED_HEAD_COVERED_SHARE = 0.8
 REFUSED_HEAD_MIN_HEIGHT_SPACES = 0.85
@@ -12532,6 +12537,14 @@ def _head_steps(rec: Record, sub: str) -> List[int]:
     return out
 
 
+def _letter_octave_of(rec: Record, sub: str) -> Optional[str]:
+    """2.684 (b): a written head's pitch as letter and octave (`'Bb4'` -> `'B4'`), from its `Q.PITCH` verdict; None without one."""
+    v = rec.value(Q.PITCH, sub)
+    if not isinstance(v, str) or len(v) < 2 or v[0] not in "ABCDEFG" or not v[-1].isdigit():
+        return None
+    return v[0] + v[-1]
+
+
 def _refused_head_context(rec: Record, fates: Dict[str, str], page_box: Dict[str, Tuple[int, List[float]]]) -> Dict[str, Any]:
     """2.684 (b): per page, every WRITTEN head with its own extent and steps, and the page's staff space in px read from the heads' own
     ink (median of `Q.HEAD_INK` trimmed height over its height in spaces)."""
@@ -12562,13 +12575,18 @@ def _refused_head_stays_silent(rec: Record, sub: str, ctx: Dict[str, Any]) -> Op
     cy = (ext[1] + ext[3]) / 2.0
     steps = set(_head_steps(rec, sub))
     staff = sub.split("/")[1:4]
+    # the note the file writes is named by its pitch: the refused head's own steps named under its staff's clef (a written head whose box
+    # stands a step off but whose pitch is this head's -- full-size p8 Oboe 272 D5 -- stands at this place)
+    from ..pitch_resolver import _pitch_from_position
+    clef = rec.value(Q.CLEF, "staff/" + "/".join(staff))
+    names = {n[0] + n[-1] for n in (_pitch_from_position(st, str(clef)) for st in steps) if n} if clef else set()
     covered: List[Tuple[float, float]] = []
     for wsub, w, wsteps in ctx["written"].get(pg, ()):
         if min(ext[2], w[2]) - max(ext[0], w[0]) < 0.5 * (w[2] - w[0]):
             continue                                    # not in its column
         if abs((w[1] + w[3]) / 2.0 - cy) <= REFUSED_HEAD_SAME_PLACE_SPACES * sp:
             return "a_written_note_at_its_own_place"
-        if wsub.split("/")[1:4] == staff and steps & set(wsteps):
+        if wsub.split("/")[1:4] == staff and (steps & set(wsteps) or (names and _letter_octave_of(rec, wsub) in names)):
             return "a_written_note_on_its_own_step"
         lo, hi = max(w[1], ext[1]), min(w[3], ext[3])
         if hi > lo:
@@ -12589,8 +12607,8 @@ def _refused_head_stays_silent(rec: Record, sub: str, ctx: Dict[str, Any]) -> Op
         return "refused_head_not_head_tall"
     v = rec.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, sub)
     u = ((v or {}).get("detail") or {}).get("unladdered_signal") or {}
-    if u.get("ledger_expected") and u.get("ledger_found") == 0:
-        return "refused_head_far_no_ledger_lines"
+    if u.get("ledger_expected") and int(u.get("ledger_found") or 0) < int(u["ledger_expected"]):
+        return "refused_head_far_ledger_lines_not_read"
     return None
 
 
