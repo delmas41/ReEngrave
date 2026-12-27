@@ -9540,7 +9540,7 @@
     ]
    },
    "events": "C3/4. Cb3/4.",
-   "marks": "slur-through@0",
+   "marks": "slur-through@0 hairpin-cresc-cont@0 hairpin-stop@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -9555,9 +9555,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p4.jsonl",
-    "sheets": "batch-06 22ffacb69",
+    "sheets": "large tile of Viola, Cello, Contrabass bars 71-73 (manager session; DECISIONS 2026-12-26 651a5c9c7); bar 70 checked on the print crop",
     "n": 202,
-    "said": "202 has a slur that starts in previous bars and ends after this bar"
+    "said": "Shown a large tile of Viola, Cello and Contrabass bars 71-73, the two hairpins printed under the Contrabass staff boxed and lettered A (bar 71) and B (bar 72 into 73), and asked \"Are the boxed hairpins A and B the Contrabass's?\" -- Sean: \"Yes, both\"."
    }
   },
   {
@@ -9575,7 +9575,7 @@
     ]
    },
    "events": "Bb2/4 r/8 Db3/4.~",
-   "marks": "cresc.@0 slur-stop@0 slur-start@1",
+   "marks": "cresc.@0 slur-stop@0 slur-start@1 hairpin-cresc@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -9590,9 +9590,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p4.jsonl",
-    "sheets": "batch-06 22ffacb69",
+    "sheets": "large tile of Viola, Cello, Contrabass bars 71-73 (manager session; DECISIONS 2026-12-26 651a5c9c7); bar 70 checked on the print crop",
     "n": 203,
-    "said": "203 missing slur out of last note"
+    "said": "Shown a large tile of Viola, Cello and Contrabass bars 71-73, the two hairpins printed under the Contrabass staff boxed and lettered A (bar 71) and B (bar 72 into 73), and asked \"Are the boxed hairpins A and B the Contrabass's?\" -- Sean: \"Yes, both\"."
    }
   },
   {
@@ -9610,7 +9610,7 @@
     ]
    },
    "events": "Db3/4. C3/4.",
-   "marks": "slur-stop@1.5",
+   "marks": "slur-stop@1.5 hairpin-cresc-cont@0 hairpin-stop@2.8",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -9625,9 +9625,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p4.jsonl",
-    "sheets": "batch-06 22ffacb69",
+    "sheets": "large tile of Viola, Cello, Contrabass bars 71-73 (manager session; DECISIONS 2026-12-26 651a5c9c7); bar 70 checked on the print crop",
     "n": 204,
-    "said": "204 slur from previous bar ends on second note"
+    "said": "Shown a large tile of Viola, Cello and Contrabass bars 71-73, the two hairpins printed under the Contrabass staff boxed and lettered A (bar 71) and B (bar 72 into 73), and asked \"Are the boxed hairpins A and B the Contrabass's?\" -- Sean: \"Yes, both\"."
    }
   },
   {
