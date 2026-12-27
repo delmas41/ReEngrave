@@ -7,11 +7,11 @@ sys.path.insert(0, ROOT)
 from tools.omr.staged import case_book as CB, bar_truth as BT
 read, page, arm = sys.argv[1], int(sys.argv[2]), sys.argv[3]
 sl = sys.argv[4:]
-O = pathlib.Path("/private/tmp/claude-501/s/939606582134/scratchpad/lane-2697/runs")
+O = pathlib.Path(os.environ.get("LANE_OUT", "/private/tmp/claude-501/s/939606582134/scratchpad/lane-2697/runs"))          # LANE_OUT: another folder (the base-tree arm)
 plate = {"f013": "litolff-fullsize", "f0259": "litolff-fullsize", "f078": "litolff-fullsize", "br014": "brahms", "brn": "brahms", "nov": None}[read]
 t = time.time()
 # read "brn": Brahms pages 0, 1, 4 of the FRESH whole-movement night record 20261226-night (mk_brn.py)
-full = CB._load_gathered(str(O.parent / "brn.gathered.json") if read == "brn" else str(CB.FRESH_1225 / (read + ".gathered.json")))
+full = CB._load_gathered(str(pathlib.Path("/private/tmp/claude-501/s/939606582134/scratchpad/lane-2697") / "brn.gathered.json") if read == "brn" else str(CB.FRESH_1225 / (read + ".gathered.json")))
 if sl and sl[0] == "slice":
     key = (page, int(sl[1]), int(sl[2]), 0)
     rec, info = CB.slice_rows(full, key, "book"); tag = "%s.p%d.s%d.st%d.%s" % (read, page, key[1], key[2], arm)

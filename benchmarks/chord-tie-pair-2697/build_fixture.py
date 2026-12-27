@@ -67,15 +67,21 @@ def records():
                 tie_pairs=tp, two_evidence=ev, two_filed=both["obs:067028"]["chord_pair_tie"],
                 kept=sorted({k for r in O1["verdicts"]["page_arc_binding"]["detail"]["runs"] if near(r) for k in (r.get("start"), r.get("stop")) if k} | {"glyph/3/1/4/4/4", "glyph/3/1/4/5/3"}))
 def head_cases():
-    """REAL head-box groups (raw, as the page's ink gives them) where `printed_heads` leaves a box out, joins two boxes, or shares one ink between two heads."""
+    """REAL head-box groups (raw, as the page's ink gives them: `_PageInk.heads` before `printed_heads`), the boxes of one bar, where `printed_heads`
+    leaves a box out (no ink of its own), joins two boxes (one head boxed twice / as two halves), or shares one piece of ink between two heads."""
     out = {}
-    for tag, want in (("f013.p3.both", ()), ("f078.p8.both", ()), ("br014.p1.both", ()), ("brn.p1.both", ())):
-        f = RUNS / (tag + ".heads.json")
-        if not f.exists(): continue
-        for i, h in enumerate(json.load(open(f))):
-            name = "%s:%s:%s" % (tag.split(".")[0], h["about"], h["why"])
-            got = C.printed_heads(r3(h["heads"]), h["share"])
-            out[name] = dict(heads=r3(h["heads"]), share=h["share"], why=h["why"], expect=[dict(keys=list(g["keys"]), place=g["place"], note=g["note"], fused=bool(g.get("fused"))) for g in got])
+    S_ = RUNS.parent
+    for folder, tag, want, n in (("runs_final", "f013.p3.both", ("glyph/3/0/4/7/4",), 2), ("runs_final", "f078.p8.both", (), 2), ("runs", "br014.p1.both", (), 2)):
+        f = S_ / folder / (tag + ".heads.json")
+        H = json.load(open(f))
+        pick = [h for h in H if h["about"] in want]
+        for kind in ("no_ink", "merged", "fused"):
+            pick += [h for h in H if kind in h["why"] and h not in pick][:1]
+        for h in pick[:n + len(want)]:
+            name = "%s:%s:%s" % (tag.split(".")[0] + "." + tag.split(".")[1], h["about"], h["why"])
+            heads = r3(h["heads"])
+            got = C.printed_heads(heads, h["share"])
+            out[name] = dict(heads=heads, share=h["share"], why=h["why"], expect=[dict(keys=list(g["keys"]), place=g["place"], note=g["note"], fused=bool(g.get("fused"))) for g in got])
     return out
 if __name__ == "__main__":
     import cases

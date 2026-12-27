@@ -6,7 +6,7 @@
 
 ## Summary
 
-1. **711 rule exits** are sorted (706 declared reasons on 70 decisions, less 70 positive exits and 70 stubs, plus 31 EVALUATE/INFER/post-pass rules and 114 guard modules): **200 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **183 OTHER** (D), **206 UNSURE** (U).
+1. **712 rule exits** are sorted (706 declared reasons on 70 decisions, less 70 positive exits and 70 stubs, plus 31 EVALUATE/INFER/post-pass rules and 115 guard modules): **201 CONVENTION** (A), **10 ERASURE** (B), **112 DOUBLE-COUNT** (C), **183 OTHER** (D), **206 UNSURE** (U).
 2. **Fires** (Litolff / Brahms verdicts, all stages): CONVENTION 48,267 / 110,992; ERASURE 695 / 3,759; DOUBLE-COUNT 7,464 / 24,156; OTHER 51,123 / 127,450; UNSURE 5,275 / 20,547. A fire is a verdict, not a note lost: most OTHER fires are bookkeeping ("nothing to decide here").
 3. **The conventions the new path must carry** are the A rows below. The ones that fire most: an arc belongs to the staff whose heads it hugs (17,458), a chord is one onset (11,753), the ledger lines name the owner (11,452), voices follow the bar (11,023), augmentation right of the head, staccato above or below (10,012), a ledger line stands outside the staff (7,391), ledgers not read: abstain and count (6,924).
 4. **The workarounds that fire most** (B, C): the neighbour staff's padded crop boxed this note [C] (5,019), no ink left under a narrow box [B] (2,830), accidental box absorbed into its stronger twin [C] (1,404), same head boxed twice [C] (1,002), same rest boxed twice [C] (888), stem's beam level not read [B] (887).
@@ -368,6 +368,7 @@ Files under `tools/omr/staged/` and `tools/omr/staged/adjudicators/` that hold a
 | `beam_strokes.py` | U | NOT YET CLASSIFIED | - | open |
 | `box_kind.py` | C | a detector box is tested against its own class's printed size before it stands as that kind (a head box 3+ sp wide is no head) | ROADMAP 2.245 (flag OMR_BOX_KIND_SIZE, OFF) | open: tiles |
 | `bracket_ink.py` | U | NOT YET CLASSIFIED | - | open |
+| `chord_tie_pair.py` | A | a chord's two ties are read as a pair: on one stem, one note of a two-note chord tied into the very next two-note chord ties the other note too; and two curves between two neighbouring two-note chords, one over the top notes and one under the bottom notes, are the chord's two ties when the two chords are the same two notes or each curve runs level -- both written blue; never across two stems, never when the next event is not that chord, never one curve alone, never where a note moves and the curve tilts (the switch, the pure rules on the page's own ink, and the page arc pass's last step) | ROADMAP 2.697 (switch OMR_CHORD_TWO_TIES_READ_AS_A_PAIR, OFF); Sean 2026-12-26 ("Yes") | built OFF |
 | `claim_final.py` | U | NOT YET CLASSIFIED | - | open |
 | `claim_order.py` | U | NOT YET CLASSIFIED | - | open |
 | `claim_order_bench.py` | U | NOT YET CLASSIFIED | - | open |
