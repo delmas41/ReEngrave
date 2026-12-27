@@ -8975,3 +8975,74 @@ a measure of "a written note at this head's own place" that is ink, not box over
 **NOT RUN.** `claim_readout ink` (no count of unclaimed head-like ink); Brahms boxes and crops; the four never-boxed heads; Viola 294.
 **NOT VERIFIED.** The four relocation exits by subject; whether the Trumpet part's red word at bar 87 belongs to Horn 87; the "right"
 counts rest on box overlap.
+
+## PROBE DH (ROADMAP 2.680; filed 2026-12-26 17:30) -- THE LOST RESTS AND THE NOTES THAT SLIDE BEHIND THEM: TWO LIKENESSES -- TWO PLAYERS ON ONE STAFF (19 OF 30), AND A REST WHOSE INK TOUCHES ANOTHER MARK (9)
+
+Read-only, Opus, STAGED, nothing built; Sean 2026-12-26 "Send agent out on all these lost notes!". Full-size Litolff 12-26 night file,
+his seven pages (rests lost 17, right 1,269); Brahms br014 pages 1 and 4 scored by the probe (lost 13, right 549; a 12-25 gather that
+predates four GATHER landings). Each lost rest traced through its cell's record rows and the written bar. Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-DH/` (`dump.py`,
+`refusals.py`, `shared_rest.py`, `dry.py`, `slid.py`, `cell_p*.txt`, `br_cell_p*.txt`, `rest_boxes.json`, `sheet_a.png`, `c_p*.png`).
+The manager looked at `sheet_a.png` (six of the shared-staff rests: a note and its rest above, the other player's whole rest below);
+no count was recounted.
+
+**CAUSE (the probe's).** Two likenesses cover most lost rests. SHARED STAFF: 19 of 30 (Litolff 8 of 17, Brahms 11 of 13) stand in a
+bar where two players share the staff; in most the rest itself WAS read and was lost by its voice -- a height window with no room for
+a raised or lowered rest, a voice split that put it in the wrong line, or a voices reader that abstained. TOUCHING INK: 9 rests touch
+another mark (beam, head, flag, clef change, sharp, arc); their ink went to that mark, before any box was drawn or by the ownership
+veto on a box we did draw. On the notes side the bar arithmetic moves nothing: every slid note is downstream of ONE first wrong mark,
+and EXPORT writes each line of a bar from beat 1 with no padding. Of the 10 Litolff notes the table blames on "his rest not written",
+5 are a rest never read and 5 are a rest read and written in voice 1 only -- the second player's notes then start at beat 1.
+
+**PROCESS LESSON.** The table's `slid` sentence names the first wrong mark the scorer sees, not the cause: "a note at beat 0 where he
+has a rest" covers a rest never read and a rest read and given to one player alike. Read the bar's written voices before taking a
+slide's class.
+
+**What earlier lanes built (READ; merge-base checked).** 2.600 built one shape of three -- the other player's whole rest hanging from a
+lower line with NO box on it (`OMR_OTHER_PLAYERS_WHOLE_REST`, ON on main since 12-18); "a quarter rest after a note" and "an eighth
+rest before notes" were never built; today's four lost other-player whole rests (Flute 160, 284, Clarinet 163, 277) all carry a box,
+which 2.600's reader skips. 2.585 built only "a rest-sized piece read alone before the join" (`OMR_REST_UNDER_A_WRONG_BOX`, OFF, on
+`origin/lane-2.585` only, not on main). 2.561 built nothing. New here: in 5 of the touching cases a rest box WAS drawn and then
+refused by the ownership veto (`adjudicate_rest_is_not_a_rest`), so a join-alone fix in GATHER would not reach them.
+
+**The lost rests by first cause.**
+1. The other player's rest in a shared-staff bar, read, lost by its voice or its raised / lowered place (Litolff 4, Brahms 5): p5
+   Clarinet 163 eighth rest printed raised (`adjudicate_unboxed_ink_is_a_rest` abstains: its height on the staff is outside the eighth
+   rest's window; size and shape fit); Clarinet 163 whole rest (kept, written in voice 1 among the notes); p9 Flute 284 whole rest
+   (`rest_stands_where_no_rest_hangs`); p5 Flute 160 whole rest (boxed as two noteheads, both decided a whole rest, nothing wrote it);
+   Brahms p1 Oboe 9 four rests (`adjudicate_voices` abstains `no_voice_convention_fits`, written inline, bar overfills); Brahms p4
+   Timpani 77.
+2. A rest whose ink touches another mark (Litolff 7, Brahms 2). Boxed then refused by the ownership veto: p5 Oboe 159 (against a flag,
+   `rest_stroke_into_a_head`), p5 Cello 153 (a quarter rest jammed into a clef change, the clef claim holds all its ink), p9 Clarinet
+   277 (`rest_is_arc_ink`), Brahms p1 Bassoon 13 twice. Never boxed: p1 Flutes 18 (its knob touches the beam), p1 Cello & Bass 18
+   (touching the next head), p1 Bassoons 37 (inside the clef-change box). Boxed as a sharp: p1 Violin I 25.
+3. Ink broken or out of shape (2 / 1): p3 Horn 111 (in two pieces), p8 Viola 253 (a whole-bar rest the empty-bar search refused),
+   Brahms Bassoon 13.
+4. Hangs on another loss (3 / 3): Trumpets 44, Bassoon 279 (a chord read a half: note lengths, Probe DI), Clarinet 159, Brahms Horn 8.
+5. EXPORT: a whole rest not sized to the bar or written twice (Brahms 2: Horn 21 four beats in a three-beat bar; Horn 75 two boxes,
+   two whole rests). 6. A speck on a staff line read as the rest's dot (p8 Trumpet 250).
+
+**The notes that hang.** Rest never read, 5 notes (Flutes 18; Horn 111 twice; Clarinet 163 twice). Rest read and written for one
+player only, 5 notes (Flute 250; Trumpet 250; Bassoon 278 twice; and Horns 18 as an extra note). Brahms 3. All 17 / 10 slid notes
+stand in a bar marked red -- none in an unmarked bar.
+
+**Proof of reach, two tries.** (a) The veto side: loosening `rest_stroke_into_a_head` / page-claim / arc-ink to win 5 lost rests would
+turn at least 17 right refusals wrong (Litolff 3, Brahms 14). NO RULE; the next measurement is the touching stroke's own ink (which
+mark it continues), not the veto's ink share. (b) A rest printed once before chords on one stem is both players' rest: the player who
+does not get it starts where his first head stands, in the column after the rest, never at beat 1 -- never where his own head stands
+under the rest, never a rest written for him (a forward, nothing printed), never a moved value. Owner: page-facts section 1 "a rest
+printed once is written once" (Sean 2026-11-17); the same rule as 2.314 round 5 rule A, already in `_place_columns` for bars that do
+get placed. Counted both ways on bars written as two voices whose first voice opens with a rest: the second carried across the rest
+(right) Litolff 76, Brahms 5; the second opens at beat 1: 8 on Litolff -- 3 lost (Trumpet 250, Bassoon 278, Horns 18), 1 unclear
+(Flute 250), 4 right (Bassoon 159, 161, 163, 165: his lower player holds his own note under the rest). Dry run: reads 3 bars, changes
+0 right, invents 0; X = 3 bars (about 3 notes to his beats and 4 extra notes gone). It would feed EXPORT's fallback
+(`_rests_to_the_silent_voice`) after `_place_voices_in_time` refuses. Each of the 3 bars stays red for another loss. The rest's and
+the head's place are read from the box centre today -- not finished by [4.9].
+
+**EXPORT on a bar that does not add up (READ).** `_bar_holds_out` finds it; `_partial_bar_plan` keeps a beginning and an end in place
+only where an unread glyph locates the gap; otherwise each voice is written from beat 1, never re-timed or padded; `_red_bar_applies`
+marks it. Two-voice bars on the night: 1,346 placed, 102 refused "a glyph of the bar was not written", 29 "fuller voice does not come
+to the bar", 14 "a value was not read".
+
+**NOT RUN.** `claim_readout ink` (needs a gather); no re-export, so why each two-voice bar was refused placement is inferred;
+the ledger's "13 first + 21 hanging" was not reconciled; 2.585's branch was not tried on the full-size pages. **NOT VERIFIED.** Why
+Flute 160's head-boxed whole rest was not written; why the line-and-side rule did not decide Flute 284; Brahms on a stale gather.
