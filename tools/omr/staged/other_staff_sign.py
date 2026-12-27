@@ -78,6 +78,22 @@ def _alteration(v: Any) -> Optional[int]:
     return ALTER_OF.get(v) if isinstance(v, str) else None
 
 
+#: two events of two staves are at one beat where each is the other staff's nearest event and they stand within this many staff spaces
+#: (OURS, a box measure: the mean of the heads' box centres, `inferences._events_with_x`; never tuned -- a head with an accidental or a
+#: second's offset stands about half a space aside; the next beat of a dense bar is two or more spaces away)
+SAME_BEAT_SPACES = 0.75
+
+
+def _one_above_the_other(x: float, staff: int, wx: float, wstaff: int, xs: Dict[int, List[float]], spacing: float) -> bool:
+    """The target's event (x, on `staff`) and the witness's (wx, on `wstaff`) stand one above the other: within `SAME_BEAT_SPACES`, and each
+    is the other staff's nearest event to it."""
+    if abs(x - wx) > SAME_BEAT_SPACES * spacing:
+        return False
+    near_w = min(xs.get(wstaff) or [wx], key=lambda v: abs(v - x))
+    near_t = min(xs.get(staff) or [x], key=lambda v: abs(v - wx))
+    return abs(near_w - wx) < 1e-6 and abs(near_t - x) < 1e-6
+
+
 def system_plan(log: Any, system: Any) -> Dict[str, Dict[str, Any]]:
     """{note key: {current, proposed, reason, witnesses, case, ...}} for one system (`narrow_by_another_staffs_sign` asks once per system).
     Empty with the switch off."""
@@ -103,11 +119,16 @@ def _plan(log: Any, system: Any) -> Dict[str, Dict[str, Any]]:
             trans[v.subject.staff] = dict(v.value, _id=v.id)
     # signs written: boxed owners and plain ink reads; open ink ties (their kinds)
     printed: Dict[str, Tuple[int, str]] = {}
+    conflicted: set = set()
     for v in log.verdicts(Q.ACCIDENTAL_OWNER, system, scope=Scope.SELF_AND_DESCENDANTS):
         if standing(Q.ACCIDENTAL_OWNER, v.subject) is v and v.outcome is Outcome.DECIDED and isinstance(v.value, str) and not v.candidates:
             a = _alteration((v.detail or {}).get("alteration"))
             if a is not None:
+                if v.value in printed and printed[v.value][0] != a:
+                    conflicted.add(v.value)          # two boxed signs of two kinds on one head: `apply_printed_accidental` writes neither
                 printed[v.value] = (a, v.id)
+    for k in conflicted:
+        printed.pop(k, None)
     open_kinds: Dict[str, set] = {}
     for v in log.verdicts(Q.SIGN_BEFORE_NOTE, system, scope=Scope.SELF_AND_DESCENDANTS):
         if standing(Q.SIGN_BEFORE_NOTE, v.subject) is not v:
@@ -125,14 +146,17 @@ def _plan(log: Any, system: Any) -> Dict[str, Dict[str, Any]]:
             if t.get("note") and t.get("kind") in ALTER_OF:
                 open_kinds.setdefault(str(t["note"]), set()).add(str(t["kind"]))
     col_v = standing(Q.ONSET_COLUMN, system)
-    bars, tol = {}, None
+    bars, tol, spacing = {}, None, None
     if col_v is not None and col_v.outcome is Outcome.DECIDED and (col_v.detail or {}).get("staff_spacing_px"):
-        tol = float(col_v.detail["staff_spacing_px"]) * ONSET_COLUMN_TOLERANCE_SPACES
+        spacing = float(col_v.detail["staff_spacing_px"])
+        tol = spacing * ONSET_COLUMN_TOLERANCE_SPACES
         bars = {int(b["measure"]): sorted(b["columns"], key=lambda c: float(c["x_page"]))
                 for b in (col_v.value or {}).get("bars", ()) if "columns" in b}
     # every note of the system: its reading, its column
     notes: Dict[Tuple[int, int], List[Dict[str, Any]]] = {}
+    xs_of: Dict[int, Dict[int, List[float]]] = {}
     for (staff, cell), evs in _events_with_x(log, system).items():
+        xs_of.setdefault(cell, {})[staff] = sorted(e["x"] for e in evs)
         if staff not in trans:
             continue
         cols = bars.get(cell)
@@ -156,7 +180,10 @@ def _plan(log: Any, system: Any) -> Dict[str, Dict[str, Any]]:
         carry: Dict[Tuple[str, int], Tuple[int, str]] = {}
         for n in ns:
             acc = n["acc"]
-            if n["own"] is not None:
+            if n["key"] in conflicted:
+                n["alter"], n["how"], n["src"] = None, "two_signs", []
+                carry.pop(n["lo"], None)
+            elif n["own"] is not None:
                 n["alter"], n["how"], n["src"] = n["own"][0], "printed", [n["own"][1]]
                 carry[n["lo"]] = n["own"]
             elif n["lo"] in carry:
@@ -203,9 +230,9 @@ def _plan(log: Any, system: Any) -> Dict[str, Dict[str, Any]]:
                 wit = [(st, m) for st, m in others if m["how"] in ("printed", "carried")]
                 case = "open"
             else:
-                if n["col"] is None:
+                if spacing is None:
                     continue
-                at_beat = [(st, m) for st, m in others if m["col"] == n["col"]]
+                at_beat = [(st, m) for st, m in others if _one_above_the_other(n["x"], staff, m["x"], st, xs_of.get(cell, {}), spacing)]
                 if not any(m["how"] in ("printed", "carried") for _st, m in at_beat):
                     continue
                 wit, case = at_beat, "same_beat"
