@@ -361,3 +361,12 @@ prints), so the gap was in the pocket truth and the carry copied it. Later
 answers: p4 tile 113 adds `Vcl.@0`; p8 tile 209 adds `Vcl.@0` and tile 224
 `Basso@0` (spelled as the existing bar-83 `Basso@0`, tile 312, which already
 had it). Truth rebuilt and re-carried; three marks lines moved per printing.
+
+## 2026-12-27 -- Litolff Clarinet bar 221: the chord is B-natural and E-natural
+
+Sean, shown full-size Litolff p7 bars 220-221 with the Clarinet chord boxed:
+*"B Nat and E Nat - sings in front of both notes"* (DECISIONS 2026-12-27
+13:04). The truth had `Bn4+Eb5` (pocket p8 tile 27, answered "good" on
+batch 01). The pocket printing prints the same two signs. A later answer on
+tile 27 writes `Bn4+En5/2`; truth rebuilt and re-carried; one event line
+moved per printing.

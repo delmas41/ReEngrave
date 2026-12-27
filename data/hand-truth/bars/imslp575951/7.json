@@ -2924,9 +2924,9 @@
      ]
     }
    },
-   "events": "Bn4+Eb5/2",
+   "events": "Bn4+En5/2",
    "marks": "pp@0",
-   "note": null,
+   "note": "the pocket printing prints the same two signs before the chord (checked on the print)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -2940,9 +2940,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p8.jsonl",
-    "sheets": "batch-01 f5da58c1d",
+    "sheets": "manager question 2026-12-27 (DECISIONS FULL-SIZE LITOLFF p7 CLARINET BAR 221)",
     "n": 27,
-    "said": "21 -40 good"
+    "said": "B Nat and E Nat - sings in front of both notes"
    }
   },
   {
