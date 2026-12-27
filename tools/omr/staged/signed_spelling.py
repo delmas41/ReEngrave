@@ -32,7 +32,8 @@ docstring); which spelling shows first on a blue note -- DECISIONS 2026-12-26 (1
 
 CONVENTION ASSUMED: a sign we only GUESSED governs the later notes of its bar at the same letter and octave, as a printed one does -- written
 blue, both spellings kept. WHAT WOULD FALSIFY IT: a bar where the guessed sign is right on its note and a later note at that letter is printed
-plain under the key. NOT CONFIRMED by Sean.
+plain under the key. Held answered by the manager 2026-12-27 under Sean's 2026-12-26 15:36 ruling above ("a blue note with a sign seen
+before it shows the spelling with the sign first"): the later notes are blue, with the sign first.
 """
 from __future__ import annotations
 
