@@ -47,6 +47,7 @@ class TestTheExecutionOrderIsDeclared(unittest.TestCase):
             "move_glyph", "apply_printed_accidental",
             # ROADMAP 2.690 rule 2 (OMR_FLAT_BOWL_TOO_TALL, built OFF): same cause as the boxed sign's own rule, registered after it
             "narrow_flat_bowl_too_tall",
+            "narrow_sharp_uprights_too_short",        # ROADMAP 2.690 rule 3 (OMR_SHARP_UPRIGHTS_TOO_SHORT, built OFF)
             # ROADMAP 2.653: a sign read plain from the page's ink (add-only) is applied AFTER every boxed sign's rule, before an arc asks what its notes sound
             "apply_sign_read_before_its_note",
             # ROADMAP 2.690 rule 1 (OMR_SIGN_TWO_READINGS, built OFF): a boxed sign two readings name differently reopens its notes only after

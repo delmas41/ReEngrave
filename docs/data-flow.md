@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 171 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 27 gaps; 425 flag predicates; 33 record calls this map cannot resolve.
+Today: 171 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 27 gaps; 427 flag predicates; 33 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -278,7 +278,7 @@ A sharp, flat or natural in front of a head.
 - **decided by** (ADJUDICATE): `adjudicate_accidental_is_not_an_accidental` -> `accidental_is_not_an_accidental`; `adjudicate_accidental_owner` -> `accidental_owner`; `adjudicate_sign_before_note` -> `sign_before_note`; `adjudicate_sign_by_its_ink` -> `sign_by_its_ink`
 - **read by GATHER** (1): `not_a_note_first.py:box_shapes`
 - **read by ADJUDICATE** (9): `adjudicators/held_chord_ties.py:adjudicate_held_chord_tie`, `adjudicators/ownership.py:_accidental_state`, `adjudicators/ownership.py:_column_signs`, `adjudicators/ownership.py:_printed_alteration`, `adjudicators/ownership.py:_sign_goes_with_its_note`, `adjudicators/position.py:adjudicate_half_note_head_place`, `adjudicators/sign_before_note_ink.py:_signs_of_the_staves`, `adjudicators/stroke_owner.py:_acc_on_rest_vetoes` +1 more
-- **read by EVALUATE** (8): `consequences.py:_signed_spelling_plan`, `consequences.py:_sounding_of`, `consequences.py:apply_printed_accidental`, `consequences.py:apply_sign_read_before_its_note`, `other_staff_sign.py:_plan`, `rule apply_printed_accidental`, `rule apply_sign_read_before_its_note`, `rule narrow_sign_two_readings`
+- **read by EVALUATE** (10): `consequences.py:_signed_spelling_plan`, `consequences.py:_sounding_of`, `consequences.py:apply_printed_accidental`, `consequences.py:apply_sign_read_before_its_note`, `other_staff_sign.py:_plan`, `rule apply_printed_accidental`, `rule apply_sign_read_before_its_note`, `rule narrow_flat_bowl_too_tall` +2 more
 - **read by EXPORT** (5): `export.py:_accidental_census`, `export.py:_file_signs`, `export.py:_has_printed_accidental`, `export.py:sign_before_note_guess_of`, `export.py:sign_by_its_ink_guess_of`
 - **written** (declared): `<accidental>` and the sounding `<alter>`, READ or GUESSED.
 - **flags on its readers' paths** (as the code resolves them today): `page_claim_names.accidental_boxed_as_other_enabled()=ON`, `page_claim_names.rests_enabled()=ON`, `page_pass.ledger_enabled()=ON`
@@ -619,11 +619,11 @@ Which edition and movement this is; scanned or engraved.
 
 ### `accidental` (Q.ACCIDENTAL) -- LIVE
 
-- `accidental` revised by: EVALUATE `respell_accidental`, EVALUATE `apply_printed_accidental`, EVALUATE `narrow_by_another_staffs_sign`, EVALUATE `apply_sign_read_before_its_note`, EVALUATE `narrow_sign_two_readings`
+- `accidental` revised by: EVALUATE `respell_accidental`, EVALUATE `apply_printed_accidental`, EVALUATE `narrow_by_another_staffs_sign`, EVALUATE `apply_sign_read_before_its_note`, EVALUATE `narrow_sign_two_readings`, EVALUATE `narrow_flat_bowl_too_tall`, EVALUATE `narrow_sharp_uprights_too_short`
 - `accidental` read by EVALUATE: `consequences.py:_settle_pair_by_sounding`, `consequences.py:_sounding_of`, `consequences.py:_supersede`, `consequences.py:_written_already`, `consequences.py:apply_sign_read_before_its_note.write`, `consequences.py:respell_accidental`, `other_staff_sign.py:_plan`
-- `accidental` read by INFER: `inferences.py:choose_other_staff_sign`, `inferences.py:choose_sign_two_readings`, `inferences.py:choose_signed_spelling`
+- `accidental` read by INFER: `inferences.py:_choose_reopened_sign`, `inferences.py:choose_other_staff_sign`, `inferences.py:choose_signed_spelling`
 - `accidental` read by EXPORT: `export.py:_accidental_census`, `export.py:_place_notes`, `export.py:guess_of`, `export.py:one_ink_guess_of`, `export.py:other_staff_sign_guess_of`, `export.py:sign_before_note_guess_of`, `export.py:sign_by_its_ink_guess_of`, `export.py:sign_two_readings_guess_of`, `export.py:signed_spelling_guess_of`
-- `accidental` read only OFF by default: `consequences.py:narrow_by_another_staffs_sign`, `consequences.py:narrow_sign_two_readings`
+- `accidental` read only OFF by default: `consequences.py:_reopen_notes_of_sign`, `consequences.py:narrow_by_another_staffs_sign`
 
 ### `accidental_is_not_an_accidental` (Q.ACCIDENTAL_IS_NOT_AN_ACCIDENTAL) -- LIVE
 
@@ -637,9 +637,9 @@ Which edition and movement this is; scanned or engraved.
 - `accidental_owner` decided by: ADJUDICATE `adjudicators/ownership.py:adjudicate_accidental_owner`
 - `accidental_owner` declared in `wants` (not a read): `adjudicate_arc_kind`, `adjudicate_half_note_head_place`, `adjudicate_held_chord_tie`, `adjudicate_page_arc_binding`, `adjudicate_sign_before_note`, `adjudicate_sign_by_its_ink`
 - `accidental_owner` read by ADJUDICATE: `adjudicators/held_chord_ties.py:adjudicate_held_chord_tie`, `adjudicators/ownership.py:_accidental_state`, `adjudicators/ownership.py:_printed_alteration`, `adjudicators/position.py:adjudicate_half_note_head_place`, `adjudicators/sign_before_note_ink.py:_signs_of_the_staves`, `adjudicators/sign_by_its_ink.py:adjudicate_sign_by_its_ink`
-- `accidental_owner` read by EVALUATE: `consequences.py:_signed_spelling_plan`, `consequences.py:_sounding_of`, `consequences.py:apply_printed_accidental`, `consequences.py:apply_sign_read_before_its_note`, `other_staff_sign.py:_plan`, `rule apply_printed_accidental`
+- `accidental_owner` read by EVALUATE: `consequences.py:_signed_spelling_plan`, `consequences.py:_sounding_of`, `consequences.py:apply_printed_accidental`, `consequences.py:apply_sign_read_before_its_note`, `other_staff_sign.py:_plan`, `rule apply_printed_accidental`, `rule narrow_flat_bowl_too_tall`, `rule narrow_sharp_uprights_too_short`
 - `accidental_owner` read by EXPORT: `export.py:_accidental_census`, `export.py:_file_signs`, `export.py:_has_printed_accidental`
-- `accidental_owner` read only OFF by default: `consequences.py:narrow_sign_two_readings`, `signed_spelling.py:open_signs_on_staff`
+- `accidental_owner` read only OFF by default: `consequences.py:narrow_flat_bowl_too_tall`, `consequences.py:narrow_sharp_uprights_too_short`, `consequences.py:narrow_sign_two_readings`, `signed_spelling.py:open_signs_on_staff`
 - `accidental_owner` belongs to: `--mark accidental`
 
 ### `accidental_staff_position` (Q.ACCIDENTAL_STAFF_POSITION) -- LIVE

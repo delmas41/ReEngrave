@@ -58,6 +58,7 @@ class Consequence(str, Enum):
     NARROW_BY_ANOTHER_STAFFS_SIGN = "narrow_by_another_staffs_sign"   # ROADMAP 2.669 rule 2 (OMR_OTHER_STAFF_SIGN, built OFF)
     NARROW_SIGN_TWO_READINGS = "narrow_sign_two_readings"             # ROADMAP 2.690 rule 1 (OMR_SIGN_TWO_READINGS, built OFF)
     NARROW_FLAT_BOWL_TOO_TALL = "narrow_flat_bowl_too_tall"           # ROADMAP 2.690 rule 2 (OMR_FLAT_BOWL_TOO_TALL, built OFF)
+    NARROW_SHARP_UPRIGHTS_TOO_SHORT = "narrow_sharp_uprights_too_short"  # ROADMAP 2.690 rule 3 (OMR_SHARP_UPRIGHTS_TOO_SHORT, built OFF)
     #: ROADMAP 2.671 (switch OMR_PART_TRANSPOSITION_FROM_ITS_NAME, default ON, landed 2026-12-26: its cause is never filed with the switch at 0). The pitch a staff's own name
     #: prints, or the one last printed for its part, gives the staff its transposition; a woodwind's key signature must agree.
     CARRY_PART_TRANSPOSITION = "carry_part_transposition"

@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .adjudicators.rhythm import ONSET_COLUMN_TOLERANCE_SPACES, _page_x_of
-from .infer import (UNREAD_CARRY_SWITCH, SIGNED_SPELLING_SWITCH, OTHER_STAFF_SIGN_SWITCH, SIGN_TWO_READINGS_SWITCH, FLAT_BOWL_TOO_TALL_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
+from .infer import (UNREAD_CARRY_SWITCH, SIGNED_SPELLING_SWITCH, OTHER_STAFF_SIGN_SWITCH, SIGN_TWO_READINGS_SWITCH, FLAT_BOWL_TOO_TALL_SWITCH, SHARP_UPRIGHTS_TOO_SHORT_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
 # ⚠️ PRIVATE, SAME MODULE FAMILY (matches `log._next_id` elsewhere in this
 # stage, the SLF001 case): `_admit`'s own candidate-membership check for a
 # NARROWED prior is exactly the test roadmap 2.10b's declines need to make
@@ -2837,3 +2837,35 @@ def choose_flat_bowl_too_tall(log: Log, staff: Subject) -> List[Proposal]:
     BEST answer, not a forced one -- INFER's, labelled (blue), bounded to EVALUATE's two candidates (`sign_two_readings`)."""
     from . import sign_two_readings as _ST
     return _choose_reopened_sign(log, staff, _ST.TALL_DECIDER, _ST.TALL_REASONS, _ST.TALL_INFER_REASON)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Rule 15 -- the detector's sign where the strokes' sharp has uprights shorter than a sharp's (ROADMAP 2.690 rule 3)
+# ─────────────────────────────────────────────────────────────────────────────
+
+
+@rule(
+    inference=Inference.CHOOSE_SHARP_UPRIGHTS_TOO_SHORT,
+    switch=SHARP_UPRIGHTS_TOO_SHORT_SWITCH,
+    target=Q.ACCIDENTAL,
+    reads=(Q.ACCIDENTAL, Q.ACCIDENTAL_OWNER),
+    scope=Kind.STAFF,
+    sideways=False,
+    bound=(
+        "It collapses a NARROWED alteration -- one `narrow_sharp_uprights_too_short` filed because the one boxed sign tied to a note was read "
+        "as a sharp by its strokes on two level uprights shorter than a sharp's, while the detector's class names another sign -- to the "
+        "detector's sign, which is one of the verdict's two OWN candidates (the other is the sharp), and nothing else. It never overturns a "
+        "DECIDED alteration, never moves a head, never changes a letter, never adds a sign where none was boxed and tied, and never acts on "
+        "a narrowing of any other decider."),
+    why_witnesses_are_independent=(
+        "It counts no independent witnesses and says so: the strokes and the detector's class read ONE ink ([4.7]). The strokes' own figure "
+        "(the height of the uprights) says their sharp is not a sharp's shape; the class only names what else the box may hold. Nothing is "
+        "decided -- the choice is labelled a guess (blue in the file) and the sharp is carried beside it."),
+)
+def choose_sharp_uprights_too_short(log: Log, staff: Subject) -> List[Proposal]:
+    """The detector's sign, for a note EVALUATE left open between it and a sharp whose uprights are shorter than a sharp's.
+
+    ROADMAP 2.690 rule 3. Which stage, and why: that the strokes' sharp is doubtful is read from the ink; which sign it is instead is the
+    BEST answer, not a forced one -- INFER's, labelled (blue), bounded to EVALUATE's two candidates (`sign_two_readings`)."""
+    from . import sign_two_readings as _ST
+    return _choose_reopened_sign(log, staff, _ST.SHORT_DECIDER, _ST.SHORT_REASONS, _ST.SHORT_INFER_REASON)

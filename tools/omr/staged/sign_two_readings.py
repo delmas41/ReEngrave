@@ -73,7 +73,32 @@ TALL_RULE_WORDS = ("one upright with a bowl far taller than a flat's is not sure
 #: a flat's bowl in staff spaces is about 1.25 (SMuFL; measured 0.88-1.50 on his 181 flats of both publishers); at or above this the
 #: strokes' "flat" is narrowed. Tuned on two publishers: it narrows, it never decides.
 FLAT_BOWL_MAX_SP = 1.6
-DECIDERS = (DECIDER, TALL_DECIDER)
+
+# ── ROADMAP 2.690 rule 3 (its own switch) ── A SHARP'S UPRIGHTS ARE TALL ──────────────────────────────────────────────────────────────────
+# THE SAME CAUSE AS RULE 2, the other way round: `read_type` calls a sign a SHARP on two uprights that stand level (`stems_level`) and
+# never asks how TALL they are. A natural whose two uprights lost their stagger (to the erased staff line, to the sign tight against it
+# in a chord) is two short level uprights. Counted both ways on the rows (the longer upright, `stem_len_sp`): full-size Litolff pp 1-9 --
+# his 68 sharps 2.63-3.4 spaces, and the two "sharps" under 2.5 are his naturals (Bassoons 49 at 2.31, Bassoons 52 at 2.0, each carried
+# over ties through three bars); Brahms pp 1, 4 -- his 70 sharps 2.81 and up, none wrong.
+# THE RULE, as a musician says it: a sharp's two uprights are tall, each about three spaces; a natural's are short, about two. Two level
+# uprights no taller than a natural's are not surely a sharp -- where the detector names another sign for that box the note is blue with
+# both spellings, the detector's first, the sharp second; the later notes that take their spelling from that sign follow.
+# NEVERS: never plain; never where the detector names a sharp too, or nothing; never where two boxed signs are tied to the note; never a
+# key-signature sharp; never moves, adds or re-pitches a note.
+# INK / BOX ([4.9]): that the sign is not surely a sharp -- INK (the height of its own uprights, in staff spaces); which sign is shown
+# first -- BOX (the detector's class). THE NUMBER (`SHARP_UPRIGHT_MIN_SP`) is a measurement on two publishers' pages: it may only NARROW.
+SHORT_ENV = "OMR_SHARP_UPRIGHTS_TOO_SHORT"
+SHORT_DECIDER = "narrow_sharp_uprights_too_short"
+SHORT_REASON_OPEN = "two_level_uprights_shorter_than_a_sharps"
+SHORT_REASON_FOLLOWS = "follows_a_sign_whose_uprights_are_shorter_than_a_sharps"
+SHORT_REASONS = (SHORT_REASON_OPEN, SHORT_REASON_FOLLOWS)
+SHORT_INFER_REASON = "the_detectors_sign_where_the_uprights_are_no_sharps"
+SHORT_RULE_WORDS = ("two level uprights no taller than a natural's are not surely a sharp: where the detector names another sign the note is "
+                    "blue with both spellings, the detector's first")
+#: a sharp's uprights in staff spaces are about 3 (measured 2.63 and up on his 138 sharps of both publishers; a natural's about 2); under
+#: this the strokes' "sharp" is narrowed. Tuned on two publishers: it narrows, it never decides.
+SHARP_UPRIGHT_MIN_SP = 2.5
+DECIDERS = (DECIDER, TALL_DECIDER, SHORT_DECIDER)
 
 #: a reader's kind word -> the alteration a sign's row carries
 ALTERATION_OF_KIND = {"flat": "b", "natural": "natural", "sharp": "#"}
@@ -89,12 +114,14 @@ def tall_bowl_enabled() -> bool:
     return os.environ.get(TALL_ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
-def flat_bowl_too_tall(owner_detail: Optional[Mapping[str, Any]]) -> Optional[Dict[str, Any]]:
+def flat_bowl_too_tall(owner_detail: Optional[Mapping[str, Any]], signs_on_the_note: int = 1) -> Optional[Dict[str, Any]]:
     """The sign the detector names where the strokes' FLAT rests on a bowl taller than a flat's, or None.
 
-    `owner_detail`: the detail of the DECIDED `Q.ACCIDENTAL_OWNER` verdict that ties ONE boxed sign to a note. Returns
+    `owner_detail`: the detail of the DECIDED `Q.ACCIDENTAL_OWNER` verdict that ties a boxed sign to a note; `signs_on_the_note`: how many
+    boxed signs are tied to that note -- None unless it is the only one (two boxed signs on one note are not this rule's: Litolff
+    Clarinet 155, where the class of the tall "flat" is not his sign either). Returns
     {"strokes": "b", "others": alteration, "bowl_h_sp", "strokes_why", "strokes_margin", "ink_candidates": []}."""
-    if not owner_detail:
+    if not owner_detail or signs_on_the_note != 1:
         return None
     fam = owner_detail.get("family") or {}
     if fam.get("type") != "flat" or fam.get("why") != "one_stem_with_a_bowl" or owner_detail.get("alteration") != "b":
@@ -106,6 +133,36 @@ def flat_bowl_too_tall(owner_detail: Optional[Mapping[str, Any]]) -> Optional[Di
     if cls is None or cls == "b":
         return None                         # nothing names another sign: the note stays as it is
     return {"strokes": "b", "others": cls, "bowl_h_sp": float(bowl), "strokes_why": fam.get("why"), "strokes_margin": fam.get("margin"),
+            "ink_candidates": []}
+
+
+def short_uprights_enabled() -> bool:
+    """`OMR_SHARP_UPRIGHTS_TOO_SHORT` (ROADMAP 2.690 rule 3), built OFF: an allow-list -- only 1/true/yes/on turn it on."""
+    return os.environ.get(SHORT_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def sharp_uprights_too_short(owner_detail: Optional[Mapping[str, Any]], signs_on_the_note: int = 1) -> Optional[Dict[str, Any]]:
+    """The sign the detector names where the strokes' SHARP rests on two level uprights shorter than a sharp's, or None.
+
+    `owner_detail`: the detail of the DECIDED `Q.ACCIDENTAL_OWNER` verdict that ties a boxed sign to a note; `signs_on_the_note`: how many
+    boxed signs are tied to that note -- None unless it is the only one. Returns
+    {"strokes": "#", "others": alteration, "upright_sp" (the longer upright), "strokes_why", "strokes_margin", "ink_candidates": []}."""
+    if not owner_detail or signs_on_the_note != 1:
+        return None
+    fam = owner_detail.get("family") or {}
+    if fam.get("type") != "sharp" or fam.get("why") != "stems_level" or owner_detail.get("alteration") != "#":
+        return None
+    lens = (fam.get("features") or {}).get("stem_len_sp")
+    if (not isinstance(lens, (list, tuple)) or len(lens) < 2
+            or not all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in lens)):
+        return None
+    longest = max(float(x) for x in lens)
+    if longest >= SHARP_UPRIGHT_MIN_SP:
+        return None
+    cls = ALTERATION_OF_KIND.get(str(fam.get("detector_type")))
+    if cls is None or cls == "#":
+        return None                         # nothing names another sign: the note stays as it is
+    return {"strokes": "#", "others": cls, "upright_sp": longest, "strokes_why": fam.get("why"), "strokes_margin": fam.get("margin"),
             "ink_candidates": []}
 
 

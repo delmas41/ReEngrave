@@ -1,7 +1,8 @@
 """ROADMAP 2.690 rule 1 -- a boxed sign two readings of its ink name differently is not decided by one of them
 (switch `OMR_SIGN_TWO_READINGS`, built OFF: EVALUATE `narrow_sign_two_readings`, INFER `choose_sign_two_readings`, EXPORT
 `sign_two_readings_guess_of`) -- and rule 2 -- a flat's bowl is small (switch `OMR_FLAT_BOWL_TOO_TALL`, built OFF: EVALUATE
-`narrow_flat_bowl_too_tall`, INFER `choose_flat_bowl_too_tall`, the same EXPORT reader).
+`narrow_flat_bowl_too_tall`, INFER `choose_flat_bowl_too_tall`, the same EXPORT reader) -- and rule 3 -- a sharp's uprights are tall
+(switch `OMR_SHARP_UPRIGHTS_TOO_SHORT`, built OFF: EVALUATE `narrow_sharp_uprights_too_short`, INFER `choose_sharp_uprights_too_short`).
 
 The cases are REAL saved rows (`data_sign_two_readings_2_690.json`): for each note Sean has answered, the detail of the DECIDED owner
 verdict of the one boxed sign tied to it and the note's own `sign_before_note` verdict, with his spelling. Three are the rule's reads; the
@@ -194,13 +195,14 @@ class TestRule2AFlatsBowlIsSmall(unittest.TestCase):
 
     def test_two_boxed_signs_on_one_note_are_not_this_rules(self):
         """Litolff Clarinet bar 155 (his G sharp): TWO boxed signs are tied to the note; the arithmetic alone would name a natural, which is
-        not his -- the rule in EVALUATE never acts where two boxed signs are tied (`len(tied) != 1`), and this real note is why."""
+        not his -- the rule in EVALUATE never acts where two boxed signs are tied (the reader is told how many), and this real note is why."""
         c = next(c for c in BOWLS if c["instrument"] == "Clarinet" and c["bar"] == "155")
         self.assertEqual(c["n_tied"], 2)
-        self.assertNotEqual(ST.flat_bowl_too_tall(c["owner_detail"])["others"], c["his_alteration"])
-        import inspect
-        from tools.omr.staged import consequences as C
-        self.assertIn("if len(tied) != 1:", inspect.getsource(C.narrow_flat_bowl_too_tall))
+        self.assertIsNone(ST.flat_bowl_too_tall(c["owner_detail"], signs_on_the_note=c["n_tied"]))
+        # THE CONTROL THAT FAILS WITHOUT THE CONDITION: asked as if it were the only sign, the rule would name a natural -- not his sharp
+        self.assertNotEqual(ST.flat_bowl_too_tall(c["owner_detail"], signs_on_the_note=1)["others"], c["his_alteration"])
+        for r in (x for x in BOWLS if x["n_tied"] == 1 and x["strokes"] == "strokes wrong" and x["plate"] == "litolff-fullsize"):
+            self.assertIsNone(ST.flat_bowl_too_tall(r["owner_detail"], signs_on_the_note=2), _name(r))
 
     def test_it_runs_after_the_boxed_signs_own_rule(self):
         E._ensure_rules()
@@ -217,6 +219,92 @@ class TestRule2AFlatsBowlIsSmall(unittest.TestCase):
              "detail": {"strokes_alteration": "b", "accidental_glyph": "glyph/5/1/1/12/0"}}
         g = X.sign_two_readings_guess_of(_Rec(v), "glyph/5/1/1/12/2")
         self.assertEqual((g["rule"], len(g["candidates"])), ("choose_flat_bowl_too_tall", 2))
+        self.assertEqual(g["chosen"]["value"], g["candidates"][0]["value"])
+
+
+UPRIGHTS = DATA["upright_cases"]
+
+
+class TestRule3ASharpsUprightsAreTall(unittest.TestCase):
+    """`OMR_SHARP_UPRIGHTS_TOO_SHORT` (built OFF): EVALUATE `narrow_sharp_uprights_too_short`, INFER `choose_sharp_uprights_too_short`."""
+
+    def test_the_switch_is_built_off_and_is_its_own(self):
+        base = {k: v for k, v in os.environ.items() if k not in (ST.ENV, ST.TALL_ENV, ST.SHORT_ENV)}
+        for val in (None, "", "0", "off", "yess"):
+            e = dict(base)
+            if val is not None:
+                e[ST.SHORT_ENV] = val
+            with mock.patch.dict(os.environ, e, clear=True):
+                self.assertFalse(ST.short_uprights_enabled() or I.SHARP_UPRIGHTS_TOO_SHORT_SWITCH(), val)
+        with mock.patch.dict(os.environ, {**base, ST.SHORT_ENV: "1"}, clear=True):
+            self.assertTrue(ST.short_uprights_enabled() and I.SHARP_UPRIGHTS_TOO_SHORT_SWITCH())
+            self.assertFalse(ST.enabled() or ST.tall_bowl_enabled())
+        with mock.patch.dict(os.environ, {**base, ST.ENV: "1", ST.TALL_ENV: "1"}, clear=True):
+            self.assertFalse(ST.short_uprights_enabled())
+
+    def test_every_sharp_of_his_is_left_alone_on_both_publishers(self):
+        right = [c for c in UPRIGHTS if c["strokes"] == "strokes right"]
+        self.assertEqual({c["plate"] for c in right}, {"litolff-fullsize", "brahms"})
+        for c in right:
+            self.assertEqual(c["his_alteration"], "#", _name(c))
+            self.assertGreaterEqual(c["upright_sp"], ST.SHARP_UPRIGHT_MIN_SP, _name(c))
+            self.assertIsNone(ST.sharp_uprights_too_short(c["owner_detail"]), _name(c))
+
+    def test_the_two_bassoon_naturals_read_as_sharps_show_the_natural_first(self):
+        """Full-size Litolff Bassoons bars 49 (his B natural) and 52 (his A natural): each written a sharp and held over ties for three bars."""
+        reads = [c for c in UPRIGHTS if ST.sharp_uprights_too_short(c["owner_detail"])]
+        self.assertEqual(sorted((c["instrument"], c["bar"]) for c in reads), [("Bassoons", "49"), ("Bassoons", "52")])
+        for c in reads:
+            got = ST.sharp_uprights_too_short(c["owner_detail"])
+            self.assertEqual((got["strokes"], got["others"], c["n_tied"]), ("#", c["his_alteration"], 1), _name(c))
+            self.assertLess(got["upright_sp"], ST.SHARP_UPRIGHT_MIN_SP)
+
+    def test_the_height_of_the_uprights_alone_is_what_separates_them(self):
+        """THE CONTROL THAT FAILS WITHOUT THE CONDITION: his sharps with the shortest uprights (Litolff Cello 218, Brahms Flute 66) with the
+        detector made to name a natural are still left alone -- and with a read's uprights made a sharp's height the read falls silent."""
+        for c in UPRIGHTS:
+            if c["strokes"] != "strokes right":
+                continue
+            bent = copy.deepcopy(c["owner_detail"])
+            bent["family"]["detector_type"] = "natural"
+            self.assertIsNone(ST.sharp_uprights_too_short(bent), _name(c))
+        c = next(c for c in UPRIGHTS if c["bar"] == "49")
+        bent = copy.deepcopy(c["owner_detail"])
+        bent["family"]["features"]["stem_len_sp"] = [3.0, 2.9]
+        self.assertIsNone(ST.sharp_uprights_too_short(bent))
+
+    def test_never_where_the_detector_names_a_sharp_or_nothing_or_the_strokes_read_otherwise(self):
+        c = next(c for c in UPRIGHTS if c["bar"] == "52")
+        for cls in ("sharp", None, "unclear"):
+            bent = copy.deepcopy(c["owner_detail"])
+            bent["family"]["detector_type"] = cls
+            self.assertIsNone(ST.sharp_uprights_too_short(bent), cls)
+        bent = copy.deepcopy(c["owner_detail"])
+        bent["family"]["why"] = "stagger_read"                 # a sharp the strokes read another way is not this rule's
+        self.assertIsNone(ST.sharp_uprights_too_short(bent))
+        bent = copy.deepcopy(c["owner_detail"])
+        bent["family"]["features"]["stem_len_sp"] = [2.0]      # one upright measured: not two level uprights
+        self.assertIsNone(ST.sharp_uprights_too_short(bent))
+        self.assertIsNone(ST.flat_bowl_too_tall(c["owner_detail"]))    # and rule 2 says nothing about a sharp
+
+    def test_it_runs_after_the_boxed_signs_own_rule_and_never_on_two_signs(self):
+        E._ensure_rules()
+        order = [r.consequence.value for r in E.execution_order()]
+        i = order.index("narrow_sharp_uprights_too_short")
+        self.assertGreater(i, order.index("apply_printed_accidental"))
+        self.assertLess(i, order.index("narrow_by_another_staffs_sign"))
+        for c in (x for x in UPRIGHTS if x["strokes"] == "strokes wrong"):
+            self.assertIsNotNone(ST.sharp_uprights_too_short(c["owner_detail"], signs_on_the_note=1), _name(c))
+            self.assertIsNone(ST.sharp_uprights_too_short(c["owner_detail"], signs_on_the_note=2), _name(c))
+
+    def test_the_file_never_takes_this_narrowing_either(self):
+        v = {"outcome": "narrowed", "decider": ST.SHORT_DECIDER, "reason": ST.SHORT_REASON_OPEN, "value": None}
+        with self.assertRaises(RuntimeError):
+            X.sign_two_readings_guess_of(_Rec(v), "glyph/2/0/3/0/14")
+        v = {"outcome": "decided", "decider": X.SHARP_UPRIGHTS_TOO_SHORT_INFER_DECIDER, "value": "natural",
+             "detail": {"strokes_alteration": "#", "accidental_glyph": "glyph/2/0/3/0/6"}}
+        g = X.sign_two_readings_guess_of(_Rec(v), "glyph/2/0/3/0/14")
+        self.assertEqual((g["rule"], len(g["candidates"])), ("choose_sharp_uprights_too_short", 2))
         self.assertEqual(g["chosen"]["value"], g["candidates"][0]["value"])
 
 

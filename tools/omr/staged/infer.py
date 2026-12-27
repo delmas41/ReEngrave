@@ -306,6 +306,15 @@ def _flat_bowl_too_tall_enabled() -> bool:
 FLAT_BOWL_TOO_TALL_SWITCH = Switch("OMR_FLAT_BOWL_TOO_TALL", _flat_bowl_too_tall_enabled)
 
 
+def _sharp_uprights_too_short_enabled() -> bool:
+    """ROADMAP 2.690 rule 3: `OMR_SHARP_UPRIGHTS_TOO_SHORT` (built OFF, an allow-list), read where it is defined, `sign_two_readings.short_uprights_enabled`."""
+    from . import sign_two_readings as _ST
+    return _ST.short_uprights_enabled()
+
+
+SHARP_UPRIGHTS_TOO_SHORT_SWITCH = Switch("OMR_SHARP_UPRIGHTS_TOO_SHORT", _sharp_uprights_too_short_enabled)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # The vocabulary
 # ─────────────────────────────────────────────────────────────────────────────
@@ -407,6 +416,9 @@ class Inference(str, Enum):
     #: ROADMAP 2.690 rule 2. An alteration EVALUATE left NARROWED between the flat a boxed sign's strokes named on a bowl taller than a
     #: flat's and the other sign the detector names, collapsed to the latter. Written GUESSED (blue), both spellings carried.
     CHOOSE_FLAT_BOWL_TOO_TALL = "choose_flat_bowl_too_tall"
+    #: ROADMAP 2.690 rule 3. An alteration EVALUATE left NARROWED between the sharp a boxed sign's strokes named on two level uprights
+    #: shorter than a sharp's and the other sign the detector names, collapsed to the latter. Written GUESSED (blue), both spellings carried.
+    CHOOSE_SHARP_UPRIGHTS_TOO_SHORT = "choose_sharp_uprights_too_short"
 
 
 #: The only prior states an inference may speak into.

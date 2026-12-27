@@ -1976,6 +1976,526 @@
    "strokes": "strokes wrong"
   }
  ],
+ "upright_cases": [
+  {
+   "bar": "52",
+   "beat": 0.0,
+   "his": "A3",
+   "his_alteration": "natural",
+   "instrument": "Bassoons",
+   "n_tied": 1,
+   "note": "glyph/2/0/3/3/9",
+   "owner_detail": {
+    "accidental_position": -0.384,
+    "alteration": "#",
+    "anchor_fraction": 0.501,
+    "confidence": 0.85334312915802,
+    "detector_class": "accidentalNatural",
+    "dx_spaces": 0.58,
+    "dy_positions": 0.396,
+    "family": {
+     "agrees_with_detector": false,
+     "candidates": [
+      "natural"
+     ],
+     "detector_class": "accidentalNatural",
+     "detector_type": "natural",
+     "features": {
+      "box_offset_sp": {
+       "bottom": -0.68,
+       "left": 0.11,
+       "right": -0.04,
+       "top": 0.03
+      },
+      "class_sign_stands": true,
+      "n_bars": 0,
+      "n_members": 5,
+      "n_stems": 2,
+      "stagger_bottom_sp": 0.0,
+      "stagger_top_sp": 0.0,
+      "stem_gap_sp": 0.5,
+      "stem_len_sp": [
+       2.0,
+       2.0
+      ]
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 0.0,
+      "up": 0.0
+     },
+     "head_right": {
+      "dy_steps": 0.4,
+      "gap_spaces": 0.58
+     },
+     "margin": 0.2,
+     "type": "sharp",
+     "why": "stems_level"
+    },
+    "heads_excluded": null
+   },
+   "page": 2,
+   "plate": "litolff-fullsize",
+   "sign": "glyph/2/0/3/3/2",
+   "strokes": "strokes wrong",
+   "upright_sp": 2.0
+  },
+  {
+   "bar": "49",
+   "beat": 0.0,
+   "his": "B2",
+   "his_alteration": "natural",
+   "instrument": "Bassoons",
+   "n_tied": 1,
+   "note": "glyph/2/0/3/0/14",
+   "owner_detail": {
+    "accidental_position": 6.245,
+    "alteration": "#",
+    "anchor_fraction": 0.501,
+    "confidence": 0.8088939189910889,
+    "detector_class": "accidentalNatural",
+    "dx_spaces": 0.42,
+    "dy_positions": 0.242,
+    "family": {
+     "agrees_with_detector": false,
+     "candidates": [
+      "natural"
+     ],
+     "detector_class": "accidentalNatural",
+     "detector_type": "natural",
+     "features": {
+      "box_offset_sp": {
+       "bottom": 0.09,
+       "left": 0.07,
+       "right": 0.03,
+       "top": 0.47
+      },
+      "class_sign_stands": true,
+      "n_bars": 0,
+      "n_members": 4,
+      "n_stems": 2,
+      "stagger_bottom_sp": 0.19,
+      "stagger_top_sp": 0.13,
+      "stem_gap_sp": 0.5,
+      "stem_len_sp": [
+       2.25,
+       2.31
+      ]
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 0.09,
+      "up": 0.0
+     },
+     "head_right": {
+      "dy_steps": 0.25,
+      "gap_spaces": 0.42
+     },
+     "margin": 0.01,
+     "type": "sharp",
+     "why": "stems_level"
+    },
+    "heads_excluded": {
+     "glyph/2/0/3/0/18": "not_a_notehead",
+     "glyph/2/0/3/0/19": "not_a_notehead",
+     "glyph/2/0/3/0/23": "not_a_notehead"
+    }
+   },
+   "page": 2,
+   "plate": "litolff-fullsize",
+   "sign": "glyph/2/0/3/0/6",
+   "strokes": "strokes wrong",
+   "upright_sp": 2.31
+  },
+  {
+   "bar": "218",
+   "beat": 0.0,
+   "his": "F#2",
+   "his_alteration": "#",
+   "instrument": "Cello",
+   "n_tied": 1,
+   "note": "glyph/7/0/8/12/2",
+   "owner_detail": {
+    "accidental_position": 8.686,
+    "alteration": "#",
+    "anchor_fraction": 0.501,
+    "confidence": 0.7741826176643372,
+    "detector_class": "accidentalSharp",
+    "dx_spaces": 0.09,
+    "dy_positions": 0.454,
+    "family": {
+     "agrees_with_detector": true,
+     "candidates": [
+      "sharp"
+     ],
+     "detector_class": "accidentalSharp",
+     "detector_type": "sharp",
+     "features": {
+      "box_offset_sp": {
+       "bottom": 0.1,
+       "left": 0.07,
+       "right": 0.18,
+       "top": -0.07
+      },
+      "class_sign_stands": true,
+      "n_bars": 2,
+      "n_members": 5,
+      "n_stems": 2,
+      "stagger_bottom_sp": -0.43,
+      "stagger_top_sp": -0.37,
+      "stem_gap_sp": 0.49,
+      "stem_len_sp": [
+       2.63,
+       2.56
+      ]
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 0.1,
+      "up": 0.07
+     },
+     "head_right": {
+      "dy_steps": 0.45,
+      "gap_spaces": 0.09
+     },
+     "margin": 0.57,
+     "type": "sharp",
+     "why": "stems_level"
+    },
+    "heads_excluded": null
+   },
+   "page": 7,
+   "plate": "litolff-fullsize",
+   "sign": "glyph/7/0/8/12/0",
+   "strokes": "strokes right",
+   "upright_sp": 2.63
+  },
+  {
+   "bar": "157",
+   "beat": 0.0,
+   "his": "F#5",
+   "his_alteration": "#",
+   "instrument": "Violin",
+   "n_tied": 1,
+   "note": "glyph/5/0/6/12/0",
+   "owner_detail": {
+    "accidental_position": 0.056,
+    "alteration": "#",
+    "anchor_fraction": 0.501,
+    "confidence": 0.7766515612602234,
+    "detector_class": "accidentalSharp",
+    "dx_spaces": 0.37,
+    "dy_positions": 0.156,
+    "family": {
+     "agrees_with_detector": true,
+     "candidates": [
+      "sharp"
+     ],
+     "detector_class": "accidentalSharp",
+     "detector_type": "sharp",
+     "features": {
+      "box_offset_sp": {
+       "bottom": 0.07,
+       "left": 0.01,
+       "right": 0.17,
+       "top": 0.13
+      },
+      "class_sign_stands": true,
+      "n_bars": 2,
+      "n_members": 5,
+      "n_stems": 2,
+      "stagger_bottom_sp": -0.32,
+      "stagger_top_sp": -0.32,
+      "stem_gap_sp": 0.56,
+      "stem_len_sp": [
+       2.69,
+       2.69
+      ]
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 0.07,
+      "up": 0.0
+     },
+     "head_right": {
+      "dy_steps": 0.15,
+      "gap_spaces": 0.37
+     },
+     "margin": 0.52,
+     "type": "sharp",
+     "why": "stems_level"
+    },
+    "heads_excluded": null
+   },
+   "page": 5,
+   "plate": "litolff-fullsize",
+   "sign": "glyph/5/0/6/12/3",
+   "strokes": "strokes right",
+   "upright_sp": 2.69
+  },
+  {
+   "bar": "296",
+   "beat": 0.0,
+   "his": "F#6",
+   "his_alteration": "#",
+   "instrument": "Flute",
+   "n_tied": 1,
+   "note": "glyph/9/1/0/8/10",
+   "owner_detail": {
+    "accidental_position": -7.574,
+    "alteration": "#",
+    "anchor_fraction": 0.501,
+    "confidence": 0.8845800757408142,
+    "detector_class": "accidentalSharp",
+    "dx_spaces": 0.43,
+    "dy_positions": 0.706,
+    "family": {
+     "agrees_with_detector": true,
+     "candidates": [
+      "sharp"
+     ],
+     "detector_class": "accidentalSharp",
+     "detector_type": "sharp",
+     "features": {
+      "box_offset_sp": {
+       "bottom": 0.1,
+       "left": 0.03,
+       "right": 0.11,
+       "top": 0.07
+      },
+      "class_sign_stands": true,
+      "n_bars": 3,
+      "n_members": 6,
+      "n_stems": 2,
+      "stagger_bottom_sp": -0.25,
+      "stagger_top_sp": -0.25,
+      "stem_gap_sp": 0.5,
+      "stem_len_sp": [
+       2.69,
+       2.69
+      ]
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 0.1,
+      "up": 0.0
+     },
+     "head_right": {
+      "dy_steps": 0.71,
+      "gap_spaces": 0.43
+     },
+     "margin": 0.45,
+     "type": "sharp",
+     "why": "stems_level"
+    },
+    "heads_excluded": {
+     "glyph/9/1/0/8/15": "owned_by_another_staff",
+     "glyph/9/1/0/8/16": "owned_by_another_staff"
+    }
+   },
+   "page": 9,
+   "plate": "litolff-fullsize",
+   "sign": "glyph/9/1/0/8/1",
+   "strokes": "strokes right",
+   "upright_sp": 2.69
+  },
+  {
+   "bar": "66",
+   "beat": 0.0,
+   "his": "A#6",
+   "his_alteration": "#",
+   "instrument": "Flute",
+   "n_tied": 1,
+   "note": "glyph/4/0/0/7/6",
+   "owner_detail": {
+    "accidental_position": -8.384,
+    "alteration": "#",
+    "anchor_fraction": 0.501,
+    "confidence": 0.8853461742401123,
+    "detector_class": "accidentalSharp",
+    "dx_spaces": 0.3,
+    "dy_positions": 0.676,
+    "family": {
+     "agrees_with_detector": true,
+     "candidates": [
+      "sharp"
+     ],
+     "detector_class": "accidentalSharp",
+     "detector_type": "sharp",
+     "features": {
+      "box_offset_sp": {
+       "bottom": 0.09,
+       "left": 0.05,
+       "right": 0.1,
+       "top": 0.11
+      },
+      "class_sign_stands": true,
+      "n_bars": 2,
+      "n_members": 4,
+      "n_stems": 2,
+      "stagger_bottom_sp": -0.19,
+      "stagger_top_sp": 0.12,
+      "stem_gap_sp": 0.5,
+      "stem_len_sp": [
+       2.81,
+       2.5
+      ]
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 0.09,
+      "up": 0.0
+     },
+     "head_right": {
+      "dy_steps": 0.68,
+      "gap_spaces": 0.3
+     },
+     "margin": 0.08,
+     "type": "sharp",
+     "why": "stems_level"
+    },
+    "heads_excluded": {
+     "glyph/4/0/0/7/3": "owned_by_another_staff"
+    }
+   },
+   "page": 4,
+   "plate": "brahms",
+   "sign": "glyph/4/0/0/7/1",
+   "strokes": "strokes right",
+   "upright_sp": 2.81
+  },
+  {
+   "bar": "66",
+   "beat": 0.0,
+   "his": "A#5",
+   "his_alteration": "#",
+   "instrument": "Oboe",
+   "n_tied": 1,
+   "note": "glyph/4/0/1/7/2",
+   "owner_detail": {
+    "accidental_position": -1.874,
+    "alteration": "#",
+    "anchor_fraction": 0.501,
+    "confidence": 0.8941705226898193,
+    "detector_class": "accidentalSharp",
+    "dx_spaces": 0.24,
+    "dy_positions": 0.106,
+    "family": {
+     "agrees_with_detector": true,
+     "candidates": [
+      "sharp"
+     ],
+     "detector_class": "accidentalSharp",
+     "detector_type": "sharp",
+     "features": {
+      "box_offset_sp": {
+       "bottom": 0.05,
+       "left": 0.02,
+       "right": 0.09,
+       "top": 0.08
+      },
+      "class_sign_stands": true,
+      "n_bars": 3,
+      "n_members": 6,
+      "n_stems": 2,
+      "stagger_bottom_sp": -0.19,
+      "stagger_top_sp": -0.19,
+      "stem_gap_sp": 0.47,
+      "stem_len_sp": [
+       2.81,
+       2.81
+      ]
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 0.05,
+      "up": 0.0
+     },
+     "head_right": {
+      "dy_steps": 0.1,
+      "gap_spaces": 0.24
+     },
+     "margin": 0.39,
+     "type": "sharp",
+     "why": "stems_level"
+    },
+    "heads_excluded": {
+     "glyph/4/0/1/7/16": "not_a_notehead"
+    }
+   },
+   "page": 4,
+   "plate": "brahms",
+   "sign": "glyph/4/0/1/7/0",
+   "strokes": "strokes right",
+   "upright_sp": 2.81
+  },
+  {
+   "bar": "77",
+   "beat": 0.0,
+   "his": "C#4",
+   "his_alteration": "#",
+   "instrument": "Clarinet",
+   "n_tied": 1,
+   "note": "glyph/4/1/2/7/2",
+   "owner_detail": {
+    "accidental_position": 10.406,
+    "alteration": "#",
+    "anchor_fraction": 0.501,
+    "confidence": 0.904664158821106,
+    "detector_class": "accidentalSharp",
+    "dx_spaces": 0.18,
+    "dy_positions": 0.606,
+    "family": {
+     "agrees_with_detector": true,
+     "candidates": [
+      "sharp"
+     ],
+     "detector_class": "accidentalSharp",
+     "detector_type": "sharp",
+     "features": {
+      "box_offset_sp": {
+       "bottom": 0.12,
+       "left": 0.12,
+       "right": 0.14,
+       "top": 0.12
+      },
+      "class_sign_stands": true,
+      "n_bars": 2,
+      "n_members": 4,
+      "n_stems": 2,
+      "stagger_bottom_sp": -0.19,
+      "stagger_top_sp": -0.19,
+      "stem_gap_sp": 0.47,
+      "stem_len_sp": [
+       2.81,
+       2.81
+      ]
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 0.12,
+      "up": 0.0
+     },
+     "head_right": {
+      "dy_steps": 0.61,
+      "gap_spaces": 0.18
+     },
+     "margin": 0.39,
+     "type": "sharp",
+     "why": "stems_level"
+    },
+    "heads_excluded": {
+     "glyph/4/1/2/7/3": "owned_by_another_staff"
+    }
+   },
+   "page": 4,
+   "plate": "brahms",
+   "sign": "glyph/4/1/2/7/0",
+   "strokes": "strokes right",
+   "upright_sp": 2.81
+  }
+ ],
  "what": "ROADMAP 2.690 rule 1: real saved rows -- the DECIDED accidental_owner verdict's detail of the one boxed sign tied to each note and the note's own sign_before_note verdict, cut from the Litolff full-size 2026-12-26 night record (pages 2-9) and the Brahms 2026-12-25 gather (pages 1, 4); `his` is Sean's bar truth for the note.",
- "what_bowl": "ROADMAP 2.690 rule 2: real saved rows -- the DECIDED accidental_owner verdict's detail of boxed signs the strokes read as a flat on one upright with a bowl (`one_stem_with_a_bowl`): every one tied to a note of his that is NOT his flat, and the right flats with the tallest bowls of each publisher; `n_tied` = how many boxed signs are tied to that note. Same records as `what`."
+ "what_bowl": "ROADMAP 2.690 rule 2: real saved rows -- the DECIDED accidental_owner verdict's detail of boxed signs the strokes read as a flat on one upright with a bowl (`one_stem_with_a_bowl`): every one tied to a note of his that is NOT his flat, and the right flats with the tallest bowls of each publisher; `n_tied` = how many boxed signs are tied to that note. Same records as `what`.",
+ "what_upright": "ROADMAP 2.690 rule 3: real saved rows -- the DECIDED accidental_owner verdict's detail of boxed signs the strokes read as a sharp on two level uprights (`stems_level`): every one tied to a note of his that is NOT his sharp, and the right sharps with the shortest uprights of each publisher; `upright_sp` = the longer upright. Same records as `what`."
 }

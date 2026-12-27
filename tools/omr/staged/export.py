@@ -692,10 +692,12 @@ OTHER_STAFF_SIGN_INFER_DECIDER = "infer:choose_other_staff_sign"
 
 SIGN_TWO_READINGS_INFER_DECIDER = "infer:choose_sign_two_readings"
 FLAT_BOWL_TOO_TALL_INFER_DECIDER = "infer:choose_flat_bowl_too_tall"
+SHARP_UPRIGHTS_TOO_SHORT_INFER_DECIDER = "infer:choose_sharp_uprights_too_short"
 
 
 def sign_two_readings_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.690 rules 1 and 2 (switches `OMR_SIGN_TWO_READINGS`, `OMR_FLAT_BOWL_TOO_TALL`, built OFF; nothing is filed switched off).
+    """ROADMAP 2.690 rules 1, 2 and 3 (switches `OMR_SIGN_TWO_READINGS`, `OMR_FLAT_BOWL_TOO_TALL`, `OMR_SHARP_UPRIGHTS_TOO_SHORT`, built OFF;
+    nothing is filed switched off). Rule 3: a note INFER wrote with the detector's sign where the strokes' sharp rests on uprights too short.
     Rule 2: a note INFER wrote with the detector's sign where the strokes' flat rests on a bowl taller than a flat's. Rule 1: a note INFER wrote with the sign its
     one boxed sign's whole shape on the page and the detector's class both name, where the sign's strokes named another. Written GUESSED
     (blue) carrying both spellings -- the two readings' first (the one written), the strokes' second.
@@ -706,8 +708,9 @@ def sign_two_readings_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, An
         return None
     if v.get("outcome") == "narrowed" and v.get("decider") in _ST.DECIDERS:
         raise RuntimeError("2.690: an alteration left open between two readings of one sign reached EXPORT unchosen (INFER's "
-                           "`choose_sign_two_readings` / `choose_flat_bowl_too_tall` did not run): %s" % sub)
-    if v.get("outcome") != "decided" or v.get("decider") not in (SIGN_TWO_READINGS_INFER_DECIDER, FLAT_BOWL_TOO_TALL_INFER_DECIDER):
+                           "`choose_sign_two_readings` / `choose_flat_bowl_too_tall` / `choose_sharp_uprights_too_short` did not run): %s" % sub)
+    if v.get("outcome") != "decided" or v.get("decider") not in (SIGN_TWO_READINGS_INFER_DECIDER, FLAT_BOWL_TOO_TALL_INFER_DECIDER,
+                                                                 SHARP_UPRIGHTS_TOO_SHORT_INFER_DECIDER):
         return None
     pitch = rec.value(Q.PITCH, sub)
     if not isinstance(pitch, str):

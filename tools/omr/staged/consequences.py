@@ -2839,9 +2839,28 @@ def _reopen_notes_of_sign(log: Log, cell: Subject, key: str, owner: Verdict, got
             supersedes=v.id,
             detail={"strokes_alteration": got["strokes"], "others_alteration": got["others"], "accidental_glyph": sign_key,
                     "sign_before": key, "strokes_why": got["strokes_why"], "strokes_margin": got["strokes_margin"],
-                    "ink_candidates": got["ink_candidates"], "bowl_h_sp": got.get("bowl_h_sp"),
+                    "ink_candidates": got["ink_candidates"], "bowl_h_sp": got.get("bowl_h_sp"), "upright_sp": got.get("upright_sp"),
                     "printed": bool((v.detail or {}).get("printed")), "read_from": "ink", "rule": words})))
     return out
+
+
+def _narrow_boxed_sign_by_its_size(log: Log, owner: Verdict, reader, *, decider: str, reason_open: str, reason_follows: str,
+                                   words: str) -> List[Verdict]:
+    """ROADMAP 2.690 rules 2 and 3 (both built OFF; the callers return [] switched off): `reader` (a pure function of
+    `sign_two_readings`) is given the tied sign's own figures and HOW MANY boxed signs are tied to its note -- it answers only for a
+    note with one -- and where it names another sign the notes whose standing spelling is that sign's are reopened."""
+    if owner.outcome is not Outcome.DECIDED or not isinstance(owner.value, str):
+        return []
+    head = Subject.from_key(owner.value)
+    cell = head.at(Kind.CELL)
+    if cell is None:
+        return []
+    tied = [o for o in _standing(log, cell, Q.ACCIDENTAL_OWNER) if o.outcome is Outcome.DECIDED and o.value == owner.value]
+    got = reader(owner.detail, signs_on_the_note=len(tied))
+    if got is None:
+        return []
+    return _reopen_notes_of_sign(log, cell, owner.value, owner, got, decider=decider, reason_open=reason_open,
+                                 reason_follows=reason_follows, basis_first=(), words=words)
 
 
 @rule(consequence=Consequence.NARROW_FLAT_BOWL_TOO_TALL,
@@ -2861,20 +2880,30 @@ def narrow_flat_bowl_too_tall(log: Log, subject: Subject, owner: Verdict) -> Lis
     runs (rules run one after another over all signs). A sign read from the page's ink before a later note (`apply_sign_read_before_its_note`,
     which runs after) supersedes the narrowing on that note: a nearer sign governs."""
     from . import sign_two_readings as _ST
-    if not _ST.tall_bowl_enabled() or owner.outcome is not Outcome.DECIDED or not isinstance(owner.value, str):
+    if not _ST.tall_bowl_enabled():
         return []
-    got = _ST.flat_bowl_too_tall(owner.detail)
-    if got is None:
+    return _narrow_boxed_sign_by_its_size(log, owner, _ST.flat_bowl_too_tall, decider=_ST.TALL_DECIDER, reason_open=_ST.TALL_REASON_OPEN,
+                                          reason_follows=_ST.TALL_REASON_FOLLOWS, words=_ST.TALL_RULE_WORDS)
+
+
+@rule(consequence=Consequence.NARROW_SHARP_UPRIGHTS_TOO_SHORT,
+      cause=Q.ACCIDENTAL_OWNER, effect=Q.ACCIDENTAL, scope=Kind.GLYPH,
+      bound="Files a NARROWING only, between the sharp a note's one boxed sign was read as by its strokes -- two level uprights shorter than "
+            "a sharp's -- and the other sign the detector's class names for that box, on that note and on the later notes of the SAME CELL "
+            "whose standing spelling was carried from that very sign. Never decides, never moves, adds or re-pitches a note, never touches "
+            "a note whose standing spelling is not that boxed sign's, never where two boxed signs are tied to the note, never where the "
+            "detector names a sharp too, never a key-signature mark, never leaves the cell.")
+def narrow_sharp_uprights_too_short(log: Log, subject: Subject, owner: Verdict) -> List[Verdict]:
+    """ROADMAP 2.690 rule 3 (switch `OMR_SHARP_UPRIGHTS_TOO_SHORT`, built OFF: returns [] switched off). The strokes called this boxed sign a
+    SHARP on two level uprights no taller than a natural's -- a natural whose uprights lost their stagger leaves exactly that. Where the
+    detector names another sign two signs fit, so the sharp `apply_printed_accidental` wrote no longer FOLLOWS: NARROWED here, chosen by
+    INFER (`inferences.choose_sharp_uprights_too_short`, labelled). The figures, the nevers and the ink/box of every value:
+    `sign_two_readings`. Registered after `apply_printed_accidental` on the same cause, as rule 2 is and for the same reason."""
+    from . import sign_two_readings as _ST
+    if not _ST.short_uprights_enabled():
         return []
-    head = Subject.from_key(owner.value)
-    cell = head.at(Kind.CELL)
-    if cell is None:
-        return []
-    tied = [o for o in _standing(log, cell, Q.ACCIDENTAL_OWNER) if o.outcome is Outcome.DECIDED and o.value == owner.value]
-    if len(tied) != 1:
-        return []
-    return _reopen_notes_of_sign(log, cell, owner.value, owner, got, decider=_ST.TALL_DECIDER, reason_open=_ST.TALL_REASON_OPEN,
-                                 reason_follows=_ST.TALL_REASON_FOLLOWS, basis_first=(), words=_ST.TALL_RULE_WORDS)
+    return _narrow_boxed_sign_by_its_size(log, owner, _ST.sharp_uprights_too_short, decider=_ST.SHORT_DECIDER, reason_open=_ST.SHORT_REASON_OPEN,
+                                          reason_follows=_ST.SHORT_REASON_FOLLOWS, words=_ST.SHORT_RULE_WORDS)
 
 
 @rule(consequence=Consequence.NAME_PART,
