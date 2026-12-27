@@ -10602,3 +10602,25 @@ the lane's.
   stem's tip (2.686(b) its fallback -- one reader, not two); the stem direction read from the page stem for every head on it; a head
   narrowed to its chord-mates' one stem written into the chord, blue; the stem claims only its own rows, not whole strokes. GATE: right
   -> gone 0, right -> wrong 0, notes not written must not rise, `staged.check` 254.
+
+## LANE 2.698, ROUND 1 (filed 2026-12-27 11:19) -- A HAIRPIN READ AS TWO STROKES MEETING AT A POINT: 3 LOST BRAHMS HAIRPINS WRITTEN RIGHT, NOTHING ELSE MOVES; BUILT OFF AS AN ADD, WHICH CANNOT LAND (NO OLD READER BESIDE THE NEW ONE); PARKED WITH ITS REPLACEMENT PATH
+
+Opus, isolated worktree; branch `lane-2698-hairpin` 74826a2ce (`OMR_HAIRPIN_READ_BY_TWO_STROKES`, OFF). Scratch
+`/private/tmp/claude-501/s/939606582134/scratchpad/hp2698/`. CHECKED BY THE MANAGER: the Brahms p4 crop
+`question_p4_bar73_clarinet_hairpin.png` looked at -- a printed crescendo under the Clarinet staff in bar 73, between the Clarinet
+and Bassoon staves. Other counts are the lane's.
+- CAUSE: today's reader takes a hairpin as one separate piece of ink; one that touches a beam, a slur or the next hairpin becomes part
+  of a bigger piece and is dropped with no row and no note ([4.2]). The three [6.8] lines are in the ROADMAP row (X = 3, 0 right
+  changed, 0 invented). PROCESS LESSON: the page raster and the pipeline's own ink disagree at junctions (raster 5, ink 3) -- probe on
+  the ink account before quoting a number.
+- RE-DECIDE ARMS (Brahms 12-26 slices, add vs unset): p1 Flute 8, Violin I 12, Violin I 16 first dim unwritten -> right; red, unwritten
+  and blue counts unchanged; p4 one hairpin written that his truth lacks (Clarinet 73, printed -- a question for Sean, counted right
+  -> wrong until he answers). Unset byte-identical to main (p4). Tests 241 + lane 9 (real pixels; its control fails where it should);
+  `staged.check` ON 254; Novello p4/p5 looked at first: 3 extra real hairpins, 0 false.
+- ALONE IT RE-READS 54 OF 63 RIGHT -- so as built it is an ADD beside today's reader, which Sean's 11-13 rule forbids. What it misses
+  alone (9 right, 6 lost): an arm cut by notes or stems crossing it (long hairpins); an arm that is one branch of a stroke running on
+  into the next hairpin or a slur; a small Litolff hairpin bent into one stroke (Horns 62). THE REPLACEMENT PATH: follow an arm across
+  a crossing where the ink account gives the gap to a stem or note; offer straight pieces from branching strokes, guarded by the
+  pair rule; keep the unjoined strokes beside each join (alone that added Viola 15, reach 4, 0 invented). PARKED by the manager: reach
+  3-4 on two plates is small beside the open cross-mark cause; the replacement path is on the loss ledger for when hairpins rank.
+- NOT RUN: any page gather or read; the hairpin's ink claim against beam and arc readers; whether ends meet his stops.
