@@ -10574,3 +10574,31 @@ and five gains below (Litolff right->wrong 4, right->gone 1, wrong->right 5); ot
 - TESTS: switch and registry 446 passed unset and ON; `staged.check` ON 254, line for line main's. NOT RUN: Brahms p1/p4 and Novello
   p8 arms (runner pid 43452 waits for the heavy lock, then runs them); the GATHER claims pass; the fast tier. ROUND 4 goes to a fresh
   agent on the three causes.
+
+## LANE 2.687, ROUND 3 (filed 2026-12-27 10:55) -- THE STEM JOINS READ RIGHT; THE LOSSES COME FROM READERS THAT STILL ANSWER FROM BOXES OR THEIR OWN STROKE MAP (THE BEAM COUNTER, THE STEM DIRECTION, 2.375'S CHORD HOLD); NOT READY: 18 RIGHT -> GONE, 5 RIGHT -> WRONG ON LITOLFF
+
+Opus, isolated worktree; branch `lane-2.687` 755e73714 (three switches built OFF). Files `/private/tmp/claude-501/s/939606582134/scratchpad/lane-2687/r3/`
+(`SCORE.txt`, `check_merged.txt`, `ink/`). CHECKED BY THE MANAGER: `SCORE.txt` page lines -- p1 right->wrong 2 (Flutes 40, 41 whole
+rests), p2 right->gone 4 / right->wrong 2 (Flutes 51, Horns 51), p5 unwritten->right 2; notes not written RISE on every page shown
+(p1 431 -> 439, p2 342 -> 351, p5 446 -> 453) while blue falls ~25 a page; `check_merged.txt` TOTAL 257 (main 254). Other counts are
+the lane's.
+- CAUSE (the lane's): the stem joins read right on the crops; the losses come where the new ink stem reaches readers that still answer
+  from boxes or their own stroke map -- the beam counter (2.318) does not see the new stem the way the page does, the value goes
+  uncertain and the note is dropped (Oboe 241 six notes, Violin II 266 a four-note chord); the stem-direction reader joins by box, so
+  one chord head gets a direction (Horn 281); a head whose stem is only narrowed is held out of its chord by 2.375 (Oboes 19, Flute 99,
+  Horns 51). PROCESS LESSON: wiring the stem alone puts two readers of one stem side by side; the hook/beam count and the stem direction
+  must read the page's stem in the same lane.
+- THIS ROUND: an upright through two whole staves set aside as a barline; an upright past a head both ways judged by its free end; a
+  stem ending in a hollow head decides, in a black box only narrows; a unison is two voices only when both stems leave the head; claimed
+  ink through the ledger rows; the claim registered in claim order and replay. The head-short rule removed; the Brahms-only rule stays
+  off; the sign-leg rule narrows only (Novello 1 fire, a real sign leg).
+- [6.8] LINE 1 (12 saved pages): right notes newly decided Brahms 4 / Litolff 23 (were abstaining), 8 / 33 (were narrowed; dyads on one
+  stem); right notes losing their decided stem Brahms 19, Litolff 30. Claimed ink Brahms p1 page ledger 70.1% -> 74.6%, claimed twice
+  5.6% -> 6.5% (whole strokes bring a joined flag's ink into the stem's claim), no owner 8.1% -> 7.9%.
+- DRY RUN (7 Litolff slices vs his bars): unwritten -> right 4, seen -> right 1, RIGHT -> GONE 18, RIGHT -> WRONG 5, seen -> wrong 1;
+  red bars down on 5 pages. Gains the scorer cannot see (voice layout, by the lane's eye): chords wrongly split now one (Clarinets
+  44-51, Flutes 49-51, Horn 158, Viola 168, 228). Flutes 23/24 gain a second voice where Sean wrote one -- against the page fact.
+- ROUND 4 (agreed by the manager; the lane's own architecture, one reader per stem): the beam/flag count per stem read from the page
+  stem's tip (2.686(b) its fallback -- one reader, not two); the stem direction read from the page stem for every head on it; a head
+  narrowed to its chord-mates' one stem written into the chord, blue; the stem claims only its own rows, not whole strokes. GATE: right
+  -> gone 0, right -> wrong 0, notes not written must not rise, `staged.check` 254.
