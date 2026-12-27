@@ -1,4 +1,4 @@
-"""ROADMAP 2.694 -- ONE DYNAMIC, READ ONCE, WHOLE, FROM THE PAGE: THE MARK (switch `OMR_ONE_DYNAMIC_READ_WHOLE`, built OFF, round 3).
+"""ROADMAP 2.694 -- ONE DYNAMIC, READ ONCE, WHOLE, FROM THE PAGE: THE MARK (switch `OMR_ONE_DYNAMIC_READ_WHOLE`, built OFF, round 4).
 
 PATH: STAGED. Round 3 wires it behind ONE switch, built OFF:
   GATHER      `file_page`, called from `gather.gather_page_claims` (the page-wide pass, after the word reader) IN PLACE OF lane 2.665's
@@ -10,6 +10,13 @@ PATH: STAGED. Round 3 wires it behind ONE switch, built OFF:
               mark is silent and the bar is decided as today. `adjudicate_dynamic_gap_owner` asks `gap_owner` of each mark in a gap.
   INFER       `inferences.gap_dynamic_to_the_part_coming_in` chooses a narrowed owner; EXPORT writes the mark on the staff below,
               blue, carrying both owners.
+ROUND 4 (the three causes of round 3's failed dry run): (a) a refusal that names what the ink IS -- the letters of a word of type
+inside the word reader's text box, a tr told by its upright t and its r -- is a WORD read, so the bar takes no dynamic from those
+boxes (round 3 left it silent, and the per-bar box rules wrote the box's `f` plain); a refusal of a PIECE (no stroke, of a note, not
+letter-shaped: what a lifted staff line or a stem leaves of a real dynamic) stays silent, the bar decided as today -- 113 of his right
+dynamics on his nine pages are still read there by the per-bar rules. (b) blue with the ink's own first choice: the ink's f count,
+a letter cut by a stem still counted, an o's counter never the m of mp, an unnamed small letter only s/m/r before or z after, the f
+first where no box names a z. (c) a dynamic standing at one end of a word the word reader READ without it is its own mark (blue).
 The switch unset leaves every byte as it was (2.665's reader runs as today). Retires, when it lands ON: `dynamic_page_read`'s
 reader (`page_reads`, `read_place` and their helpers; its `bar_reading` connection stays).
 
@@ -183,6 +190,40 @@ CUT_GAP_SPACES = 0.15
 SPOILED_SHAPE_CARRIES_ITS_BOXES = True
 #: ... also for ink run into a note or a word (measured: it carried one f of a cello ff run into "Basso." -- left OFF)
 RUNS_INTO_OTHER_INK_CARRIES_ITS_BOXES = False
+# ── round 4 (each change counted alone, both ways, against his judged dynamics) ───────────────────────────────────────────────────
+#: (a) ink with no f or p stroke whose letters run on at letter spacing inside the word reader's text box is a WORD of type (the c of
+#: cresc. a box took for an f): refused as a word's letters, so the bar takes no dynamic from those boxes -- never handed back to the
+#: per-bar box rules, which wrote the box's f plain (Litolff p3 Horn 84)
+NO_STROKE_IN_A_TEXT_BOX_IS_A_WORD = True
+#: (a) a tr: one stroke no longer than a p's, no bowl at its head, standing upright for an f (an f's stroke slants by `SLANT_GAIN`),
+#: with ink low and right of it (the r): the letters of a trill, not a dynamic -- refused as letters, ON the staff lines too (a tr's
+#: shape is told by its upright t and its r, not by a whole outline). Litolff p8 Trumpet 249 and 251 (boxes took the t for an f)
+UPRIGHT_STROKE_WITH_ITS_R_IS_A_TR = True
+#: (b) the first choice from the ink's letter count: where the ink's strokes spell no dynamic, the boxes LETTER BY LETTER
+#: (`boxes_spelling`) spell one of f's only, and the ink has exactly that many f strokes (one more short stroke beside them that no
+#: letter needs), that spelling is first and the longer one carried (Litolff p9 Trumpet 296: ff, not fff). Never plain
+FIRST_CHOICE_FROM_THE_INKS_F_COUNT = True
+#: (b) a piece cut from the letters by other ink (a stem through a p), beside the strokes at letter spacing, as tall as this page's p
+#: (or f) and named f or p by a box, is a LETTER of the mark: the spelling with it is first, the one without it carried; never plain
+#: (Litolff p7 Clarinet 233: pp, not p)
+A_LETTER_CUT_BESIDE_IS_COUNTED = True
+#: (b) the small letter the ink shows before or after the strokes can only be a small letter of a dynamic (s, m, r before; z after):
+#: never an f or a p (those are strokes), so `fp` and `pp` are not spellings of "a small letter, then p"
+UNNAMED_SMALL_LETTER_IS_SMALL = True
+#: (b) a small piece before the strokes that closes round a counter (an o, an e, an a: a hole in its own ink at least
+#: `COUNTER_MIN_SQ_SPACES` square staff spaces; measured: the o of Basso 0.29, a false hole where an m's leg was cut from its f 0.05)
+#: is a letter of type run into the mark, never the s, m or r of a dynamic (none of those
+#: closes); it is counted as a letter running on (Litolff p1 `Bassop cresc.`: the o of Basso touching the p)
+A_SMALL_PIECE_WITH_A_COUNTER_IS_TYPE = True
+COUNTER_MIN_SQ_SPACES = 0.15
+#: (c) a dynamic standing at one end of a word of type that the word reader READ without it (`f Adagio.`): its stroked pieces stand
+#: outside every read text box, every other piece of the run inside one -- the dynamic is read by itself, blue (never plain: the
+#: split is ours), the run's other letters left to the word (Litolff p8 Flute 268: f, before it was refused as a letter of the word)
+A_DYNAMIC_OUTSIDE_THE_READ_WORD_IS_ITS_OWN = True
+#: (b) the z after an f is named by a BOX (this module's own convention, above); where only ink shows something low and right of a lone
+#: f and no box names a z there (an arc run into the f's foot), the f alone is first and fz carried (his pages: 2 of 2 are f --
+#: Litolff p5 Cello 168, p8 Flute 268)
+AFTER_F_UNNAMED_KEEPS_THE_F_FIRST = True
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -631,6 +672,15 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
                 else:
                     break
     own_left = left[-1] if left and is_small(left[-1]) else None
+    if A_SMALL_PIECE_WITH_A_COUNTER_IS_TYPE and own_left is not None and len(parts) < 2:
+        # round 4 (b): ink: a hole in the piece's own ink (its counter)
+        from scipy.ndimage import binary_fill_holes
+        pm = lab[own_left["y0"] - y0:own_left["y1"] - y0, own_left["x0"] - x0:own_left["x1"] - x0] == own_left["k"]
+        hole = int(binary_fill_holes(pm).sum() - pm.sum()) if pm.size else 0
+        if hole >= COUNTER_MIN_SQ_SPACES * sp * sp:
+            out["small_before_counter_px"] = hole
+            own_left = None
+            parts = []
     if len(parts) >= 2:
         own_left = dict(parts[0], x0=min(c["x0"] for c in parts), x1=max(c["x1"] for c in parts), area=sum(c["area"] for c in parts),
                         votes=sum((c["votes"] for c in parts), collections.Counter()), by=[L for c in parts for L in c["by"]],
@@ -672,6 +722,9 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
             tr_like = bool(low.sum() >= MIN_AREA_SQ_SPACES * sp * sp * 2)       # ink low and right of the stroke: the r of tr
             solid = CM.sum() / max(1, CM.size) > STROKED_MAX_FILL
             out["after_ink_px"] = int(low.sum())
+            if UPRIGHT_STROKE_WITH_ITS_R_IS_A_TR and tr_like and gain < SLANT_GAIN:
+                # round 4 (a): ink: the stroke's slant, the ink low and right of it
+                return done(REFUSED, "a_tr_its_t_upright_and_its_r")
             if tr_like or solid:
                 return done(REFUSED, "its_bowl_is_not_at_its_head")
             if says and says.most_common(1)[0][0] == "f" and P_LO * hp <= ch <= F_HI * hf and not rest and word_f in DYNAMIC_WORDS:
@@ -800,6 +853,37 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
         elif name:
             smalls.append((x_at, name, "box"))
             doubts.append("a_small_letter_only_a_box_shows")
+    bare_without_cut = None
+    if A_LETTER_CUT_BESIDE_IS_COUNTED:
+        # round 4 (b): ink: the piece's height against this page's p and f, where it stands (beside the strokes, not on one), its touching
+        # the ink taken out; box: a box names it f or p (the box only says a letter stands there; its letter is read from its height)
+        mid_fp = (hp + hf) / 2 if hf >= FP_MIN_RATIO * hp else None
+        for c in rest:
+            if (any(c is k for k in run_on) or any(c is k for k in own) or not c["touches"]
+                    or not any(k in ("f", "p") for k in c["votes"])):
+                continue
+            cxm = (c["x0"] + c["x1"]) / 2
+            if first_x - 0.6 * sp <= cxm <= last_x + 0.6 * sp or any(abs(cxm - x) <= 0.6 * sp for x, _t, _w in smalls):
+                continue                                  # on a stroke the word has, or the small letter already read there
+            own_st = [t for _x, t, _m in c["strokes"]]
+            if len(own_st) == 1 and (own_st[0] == "p") == (c["h"] < (mid_fp or 0)):
+                ltr = own_st[0]                           # its own stroke, agreeing with its height
+            elif own_st:
+                continue
+            elif mid_fp is not None and P_LO * hp <= c["h"] < mid_fp:
+                ltr = "p"
+            elif mid_fp is not None and mid_fp <= c["h"] <= F_HI * hf:
+                ltr = "f"
+            else:
+                continue
+            if (cxm < first_x and any(x < first_x for x, _t, _w in smalls)) or (cxm > last_x and any(x > last_x for x, _t, _w in smalls)):
+                continue                                  # the small letter read on that side is that piece
+            if "".join(t for _x, t, _w in sorted(letters + smalls + [(cxm, ltr, "ink")])) not in DYNAMIC_WORDS:
+                continue                                  # only a letter that makes a spelling that exists
+            if bare_without_cut is None:
+                bare_without_cut = "".join(t for _x, t, _w in sorted(letters + smalls))
+            letters.append((cxm, ltr, "ink"))
+            doubts.append("a_letter_cut_by_other_ink_beside_it")
     letters = sorted(letters + smalls)
     spelling = "".join(t for _x, t, _w in letters)
     bare = "".join(t for _x, t, _w in letters if t in ("f", "p"))
@@ -812,6 +896,12 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
     if "?" in spelling or spelling not in DYNAMIC_WORDS:
         if bare not in DYNAMIC_WORDS:
             alt = out["boxes_say"].replace("?", "")
+            bx = boxes_spelling([L for c in carriers for L in c["by"]], sp)
+            if (FIRST_CHOICE_FROM_THE_INKS_F_COUNT and "?" not in spelling and bx in DYNAMIC_WORDS and set(bx) == {"f"}
+                    and len(bx) == bare.count("f") and len(bx) == len(st) - 1 and bx != alt):
+                # round 4 (b): ink: its f strokes (2); box: the letters the boxes name, one per printed letter (2) -- they agree; the short
+                # stroke beside them (no bowl, no letter's) is carried only as the longer candidate
+                return done(GUESSED, "the_ink_has_one_stroke_more_than_its_letters", bx, [bx] + ([alt] if alt in DYNAMIC_WORDS and alt != bx else []))
             if alt in DYNAMIC_WORDS and len([t for t in alt if t in "fp"]) == len(st) and "?" not in spelling:
                 # the ink's strokes spell no dynamic (an f's stroke bent short reads as a p's); its boxes spell one: carried, blue
                 lead = next((bare[:n] for n in range(len(bare) - 1, 0, -1) if bare[:n] in DYNAMIC_WORDS and len(set(bare[:n])) == 1), None)
@@ -821,7 +911,10 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
         q_after = any(t == "?" and x > last_x for x, t, _w in letters)
         known = "".join(t for _x, t, _w in letters if t != "?")
         fits = [w for w in sorted(DYNAMIC_WORDS, key=lambda w: (w[0] != "s", w)) if len(w) == len(known) + q_before + q_after
-                and (w[1:] if q_before else w)[:len(known)] == known and (q_before or q_after)]
+                and (w[1:] if q_before else w)[:len(known)] == known and (q_before or q_after)
+                and not (UNNAMED_SMALL_LETTER_IS_SMALL and ((q_before and w[0] not in SMALL_BEFORE) or (q_after and w[-1] not in SMALL_AFTER)))]
+        if fits and AFTER_F_UNNAMED_KEEPS_THE_F_FIRST and q_after and not q_before and known in DYNAMIC_WORDS:
+            return done(GUESSED, "ink_after_the_f_no_box_names_a_z", known, [known] + fits)
         if fits:                                            # the ink's best spelling first (sf), every other one carried
             return done(GUESSED, "a_small_letter_the_ink_shows_is_not_named", fits[0], fits + ([known] if known in DYNAMIC_WORDS else []))
         return done(GUESSED, "its_letters_spell_no_dynamic", bare, [bare])
@@ -830,7 +923,7 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
         if box_alt:
             alt = box_alt + bare
         cands = [spelling] + ([alt] if alt in DYNAMIC_WORDS and alt != spelling else [])
-        cands += [w for w in (bare,) if w in DYNAMIC_WORDS and w not in cands]
+        cands += [w for w in (bare, bare_without_cut) if w and w in DYNAMIC_WORDS and w not in cands]
         return done(GUESSED, doubts[0], spelling, cands)
     return done(READ, None, spelling, [spelling])
 
@@ -913,6 +1006,20 @@ def page_marks(ink: np.ndarray, letters: Sequence[Dict[str, Any]], texts: Sequen
                     word, pointed = tail, [c for c in tail if c["by"]]
                     r = read_word(ink, lab, rect, word, sp, hf, hp, lines, th, refs)
                     r["of_a_word"] = "it_stands_at_the_end_of_a_word_of_type"
+            if A_DYNAMIC_OUTSIDE_THE_READ_WORD_IS_ITS_OWN and (r.get("run_on_pieces") or 0) >= 2 and r.get("dynamic_after_x") is None:
+                # round 4 (c): box: the word reader's READ text boxes say which pieces are the word's; ink: which pieces carry an f or p stroke
+                in_read = lambda c: any(T.get("text") for T in c["texts"])
+                ordered = sorted(word, key=lambda c: c["x0"])
+                for head in (ordered[:1], ordered[-1:]):
+                    hc = head[0]
+                    others = [c for c in ordered if c is not hc]
+                    if (hc["strokes"] and hc["by"] and not hc["texts"] and len(others) >= 2 and all(in_read(c) for c in others)):
+                        r2 = read_word(ink, lab, rect, head, sp, hf, hp, lines, th, refs)
+                        if r2["level"] in (READ, GUESSED) and r2.get("spelling"):
+                            in_a_word.update(c["k"] for c in word)
+                            word, pointed, r = head, [hc], r2
+                            r.update(level=GUESSED, why="a_dynamic_beside_a_word_the_word_reader_read_without_it", of_a_word=True)
+                        break
             if not pointed and (r["level"] in (REFUSED, UNREAD) or not TEXT_BOX_ALONE):
                 continue                                  # a word of a text nobody took for a dynamic: the word reader's, no mark
             in_a_word.update(c["k"] for c in word)
@@ -1023,6 +1130,11 @@ def _judge_its_place(ink: np.ndarray, r: Dict[str, Any], word: List[Dict[str, An
             r.update(level=UNREAD, why="on_the_staff_lines", spelling=None, candidates=[])
         elif r["level"] == READ and not ON_STAFF_PLAIN_WHEN_WHOLE:
             r.update(level=GUESSED, why="on_the_staff_lines")
+    if (NO_STROKE_IN_A_TEXT_BOX_IS_A_WORD and r["level"] == REFUSED and r["why"] == "no_f_or_p_stroke_in_it"
+            and (r.get("run_on_pieces") or 0) >= 2 and len([c for c in word if c["texts"]]) * 2 > len(word)):
+        # round 4 (a): letters running on, most of them inside a text box of the word reader, not one f or p stroke among them: a word
+        # of type. Ink: the pieces, their spacing, no stroke; box: the word reader's text box says the run is type
+        r.update(why="letters_of_a_word_of_type")
     if r["level"] == REFUSED:
         return
     if in_a_frame(ink, r["ink_bbox"], sp):
@@ -1147,8 +1259,9 @@ def gap_owner(spelling: Optional[str], voices_below_differ: bool, below_top_come
 # GATHER: one row per printed mark (round 3; called from `gather.gather_page_claims` with the switch on)
 # ─────────────────────────────────────────────────────────────────────────────
 
-#: a mark refused for one of these is a WORD's letters (the word reader owns them): the bar gets no dynamic from those boxes
-REFUSED_AS_A_WORD = frozenset({"a_letter_of_a_line_of_type"})
+#: a mark refused for one of these is a WORD's letters (the word reader owns them; a tr's letters, the trill's): the bar gets no
+#: dynamic from those boxes, and the claims pass files them as a word's (round 4 (a): never silent, so never back to the box rules)
+REFUSED_AS_A_WORD = frozenset({"a_letter_of_a_line_of_type", "letters_of_a_word_of_type", "a_tr_its_t_upright_and_its_r"})
 
 
 def _cell_at(cell_boxes: Dict[Tuple[int, int, int], Sequence[float]], staff: Optional[Tuple[int, int]], cx: float) -> Optional[Tuple[int, int, int]]:

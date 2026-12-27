@@ -44,7 +44,9 @@ def live(name):
 
 #: ROUND 2 (2026-12-27): readings that moved, each toward his truth, by one change counted alone both ways in the dry run
 #: (`fs_sf_on_staff`: his sf; the s named by its ink, the mark on the lines read whole -> plain)
-ROUND2 = {("fs_sf_on_staff", 0): (DM.READ, "sf", None, ["sf"])}
+ROUND2 = {("fs_sf_on_staff", 0): (DM.READ, "sf", None, ["sf"]),
+          # ROUND 4 (2026-12-27): Litolff p8 Trumpet 249 (his: no dynamic) -- the tr told by its upright t and its r, refused as letters
+          ("fs_tr_I", 0): (DM.REFUSED, None, "a_tr_its_t_upright_and_its_r", [])}
 
 
 @pytest.mark.parametrize("name", sorted(META))
@@ -62,7 +64,7 @@ def test_a_tr_is_not_a_dynamic(name):
     """Sean has no dynamic here; the written file had `f` (Litolff) and `ff` (Brahms), plain. A tr's long stroke carries no bowl at
     its head, and ink stands low and right of it (its r)."""
     m = focus(name)
-    assert m["level"] == DM.REFUSED and m["why"] == "its_bowl_is_not_at_its_head", META[name]["his"]
+    assert m["level"] == DM.REFUSED and m["why"] in ("its_bowl_is_not_at_its_head", "a_tr_its_t_upright_and_its_r"), META[name]["his"]
     assert not live(name)
 
 
@@ -448,3 +450,93 @@ def test_the_gap_decision_on_a_log_narrows_only_where_every_test_holds():
         log, below, rid = _gap_log(**kw)
         v = A.adjudicate_one(log, spec, below)
         assert v.outcome is Outcome.DECIDED and v.value == [], (kw, v)
+
+
+# ── round 4: the three causes of round 3's failed dry run, each rule alone on a real judged crop, each control able to fail ─────────
+_Z4 = np.load(os.path.join(os.path.dirname(__file__), "data_dynamic_mark_2_694_r4.npz"), allow_pickle=False)
+META4 = json.loads(str(_Z4["meta"]))
+
+
+def focus4(name):
+    m = META4[name]
+    staves = {tuple(int(v) for v in k.split("/")): v for k, v in m["staves"].items()}
+    got = [q for q in DM.page_marks(_Z4[name] < DLI.INK_BELOW, m["letters"], m["texts"], staves, m["sizes"])["marks"]
+           if abs(q["ink_bbox"][0] - m["focus"][0]) < 3 and abs(q["ink_bbox"][1] - m["focus"][1]) < 3]
+    assert len(got) == 1, name
+    return got[0]
+
+
+def kind4(name):
+    """What the ADJUDICATE connection sees: the mark as a page read (`reads_of_marks`) -- dynamic, word or silent."""
+    m = focus4(name)
+    return DM.reads_of_marks([m], {})[0]["kind"]
+
+
+@pytest.mark.parametrize("name", sorted(META4))
+def test_round4_every_crop_reads_as_its_page_did(name):
+    m, want = focus4(name), META4[name]
+    assert (m["level"], m["spelling"], m["why"]) == (want["level"], want["spelling"], want["why"]), want["his"]
+
+
+@pytest.mark.parametrize("name, switch, why", [
+    # (a) a refusal that says what the ink IS: never silent, so the per-bar box rules never write the box's f plain there
+    ("fs_cresc_word_a", "NO_STROKE_IN_A_TEXT_BOX_IS_A_WORD", "letters_of_a_word_of_type"),     # the c of cresc. boxed as an f
+    ("fs_tr_on_staff_a", "UPRIGHT_STROKE_WITH_ITS_R_IS_A_TR", "a_tr_its_t_upright_and_its_r"),  # a tr on the staff lines
+])
+def test_round4_a_refusal_that_names_the_ink_is_a_word_and_its_control_fails(name, switch, why, monkeypatch):
+    m = focus4(name)
+    assert (m["level"], m["why"]) == (DM.REFUSED, why) and kind4(name) == "word", META4[name]["his"]
+    monkeypatch.setattr(DM, switch, False)
+    assert kind4(name) == "silent"                 # round 3: silent, so the bar went to the box rules, which wrote `f` plain
+
+
+def test_round4_pieces_a_lifted_line_leaves_stay_silent_never_a_word():
+    """Litolff p3 Violin bar 102, his ff: the staff line lifted through the ff leaves pieces with no stroke and no text box. Those are
+    not a word: silent, and the bar is decided as today (the box rules read his ff)."""
+    m = focus4("fs_ff_cut_by_line_CONTROL")
+    assert m["why"] == "no_f_or_p_stroke_in_it" and kind4("fs_ff_cut_by_line_CONTROL") == "silent"
+
+
+def test_round4_the_first_choice_is_the_inks_f_count(monkeypatch):
+    """Litolff p9 Trumpet bar 296, his ff: two f strokes and a short stroke beside them (a stem); the boxes letter by letter say ff."""
+    m = focus4("fs_ff_short_stroke_b")
+    assert (m["level"], m["spelling"], m["candidates"]) == (DM.GUESSED, "ff", ["ff", "fff"])
+    monkeypatch.setattr(DM, "FIRST_CHOICE_FROM_THE_INKS_F_COUNT", False)
+    assert focus4("fs_ff_short_stroke_b")["spelling"] == "fff"
+
+
+def test_round4_a_letter_cut_by_a_stem_is_counted(monkeypatch):
+    """Litolff p7 Clarinet bar 233, his pp: a stem through the first p; the p beside the stroke is still a letter of the mark."""
+    m = focus4("fs_pp_stem_through_b")
+    assert (m["level"], m["spelling"], m["candidates"]) == (DM.GUESSED, "pp", ["pp", "p"])
+    monkeypatch.setattr(DM, "A_LETTER_CUT_BESIDE_IS_COUNTED", False)
+    assert focus4("fs_pp_stem_through_b")["candidates"] == ["p"]
+
+
+def test_round4_a_counter_is_a_letter_of_type_not_the_m_of_mp(monkeypatch):
+    """Litolff p1 `Bassop cresc.`, his p: the o of Basso touches the p. An o closes round a counter; an m, s or r never does."""
+    m = focus4("fs_basso_p_b")
+    assert (m["level"], m["spelling"], m["candidates"]) == (DM.GUESSED, "p", ["p"])
+    monkeypatch.setattr(DM, "A_SMALL_PIECE_WITH_A_COUNTER_IS_TYPE", False)
+    assert focus4("fs_basso_p_b")["spelling"] == "mp"
+    monkeypatch.setattr(DM, "UNNAMED_SMALL_LETTER_IS_SMALL", False)
+    assert focus4("fs_basso_p_b")["spelling"] == "fp"      # round 3: an f or a p admitted as "a small letter"
+
+
+def test_round4_a_dynamic_before_a_word_the_word_reader_read(monkeypatch):
+    """Litolff p8 Flute bar 268, his f: `f Adagio.` -- the f outside the read word's text box is its own mark, blue; the arc run into
+    its foot is no z (no box names one): f first."""
+    m = focus4("fs_f_adagio_c")
+    assert (m["level"], m["spelling"], m["candidates"]) == (DM.GUESSED, "f", ["f", "fz"])
+    monkeypatch.setattr(DM, "AFTER_F_UNNAMED_KEEPS_THE_F_FIRST", False)
+    assert focus4("fs_f_adagio_c")["spelling"] == "fz"
+    monkeypatch.setattr(DM, "A_DYNAMIC_OUTSIDE_THE_READ_WORD_IS_ITS_OWN", False)
+    assert focus4("fs_f_adagio_c")["level"] == DM.REFUSED      # round 3: refused as a letter of the word -> nothing written
+
+
+@pytest.mark.parametrize("name, his", [("bra_mf_CONTROL", "mf"), ("fs_sf_cut_s_CONTROL", "sf")])
+def test_round4_controls_real_mf_and_sf_stay_plain(name, his):
+    """Brahms p4 mf (an m whose leg a neck cut closes: no counter of type) and Litolff p1 Flutes 42 sf (the s cut by a line is the
+    small letter already read, never a p): both stay plain and right."""
+    m = focus4(name)
+    assert (m["level"], m["spelling"]) == (DM.READ, his)
