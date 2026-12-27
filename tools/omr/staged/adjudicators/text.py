@@ -2426,7 +2426,10 @@ def _gap_staff_events(ev: Evidence, system: Subject) -> Dict[str, List[Dict[str,
         box = (row.detail or {}).get("bbox_page_px")
         if not box or len(box) != 4 or row.subject.cell is None:
             continue
-        refusal = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD if category == "notehead" else Q.REST_IS_NOT_A_REST, subject=row.subject)
+        if category == "notehead":
+            refusal = ev.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, subject=row.subject)
+        else:
+            refusal = ev.verdict(Q.REST_IS_NOT_A_REST, subject=row.subject)
         if refusal is not None and refusal.value is True:
             continue
         owner = ev.verdict(Q.GLYPH_OWNER, subject=row.subject)

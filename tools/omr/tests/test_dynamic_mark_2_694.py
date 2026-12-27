@@ -393,3 +393,58 @@ def test_export_moves_nothing_without_an_inferred_gap_owner():
     v2 = dict(v, decider="adjudicate_dynamic_gap_owner")
     rec = E.Record({"record": {"observations": [], "verdicts": [v2], "abstentions": []}})
     assert E._gap_dynamics_moved(rec) == {}
+
+
+def _gap_log(spelling="f", below_voices=2, above_note_at_mark_after_rest=False, below_own_mark=False):
+    """A system of two staves, bar 3 of each, laid out as Brahms p4 Horn bar 66 is (his BELOW, the dry run's one move): the staff
+    above already playing and carrying `f` from earlier in the system; the bar below in two voices, its top voice resting then coming
+    in at the mark, its bottom voice playing through. The `f` is printed in the gap at x=300 (page px, staff space 20)."""
+    from tools.omr.staged import record as R
+    from tools.omr.staged.record import Q, READERS, Verdict, Outcome
+    log = R.Log()
+    sysm = R.system(4, 0)
+    above, below = R.cell(4, 0, 0, 3), R.cell(4, 0, 1, 3)
+    n = [0]
+
+    def glyph(st, cat, x, y):
+        n[0] += 1
+        g = R.glyph(4, 0, st, 3, n[0])
+        log.observe(g, Q.GLYPH_BOX, cat, reader=READERS.DETECTOR, frame="page", category=cat, bbox_page_px=[x - 8, y - 6, x + 8, y + 6])
+        return g.to_key()
+    if above_note_at_mark_after_rest:
+        glyph(0, "notehead", 150, 100), glyph(0, "rest", 225, 100), glyph(0, "notehead", 300, 100)
+    else:
+        glyph(0, "notehead", 150, 100), glyph(0, "notehead", 225, 100), glyph(0, "notehead", 300, 100)
+    top = [glyph(1, "rest", 150, 200), glyph(1, "notehead", 300, 195)]
+    bottom = [glyph(1, "notehead", 150, 230), glyph(1, "notehead", 225, 230), glyph(1, "notehead", 300, 232)]
+    voices = [top, bottom] if below_voices == 2 else [top + bottom]
+    log.record(Verdict(id="vrd:v", subject=below, quantity=Q.VOICES, outcome=Outcome.DECIDED, value={"n_voices": below_voices, "voices": voices},
+                       decider="adjudicate_voices", reason="test"))
+    log.observe(sysm, Q.DYNAMIC_PAGE_READ, "f", reader=READERS.DYNAMIC_MARK, frame="page", kind="dynamic", level=DM.READ,
+                owner=above.to_key(), bbox_page_px=[90, 125, 110, 140])
+    row = log.observe(sysm, Q.DYNAMIC_PAGE_READ, spelling, reader=READERS.DYNAMIC_MARK, frame="page", kind="dynamic", level=DM.READ,
+                      owner=above.to_key(), gap_below=below.to_key(), bbox_page_px=[290, 140, 310, 158])
+    if below_own_mark:
+        log.observe(sysm, Q.DYNAMIC_PAGE_READ, spelling, reader=READERS.DYNAMIC_MARK, frame="page", kind="dynamic", level=DM.READ,
+                    owner=below.to_key(), bbox_page_px=[292, 250, 312, 268])
+    log.observe(below, Q.DYNAMIC_IN_A_GAP, spelling, reader=READERS.DYNAMIC_MARK, frame="page", page_read_row=row.id,
+                owner=above.to_key(), bbox_page_px=[290, 140, 310, 158], level=DM.READ, space_page_px=20.0)
+    return log, below, row.id
+
+
+def test_the_gap_decision_on_a_log_narrows_only_where_every_test_holds():
+    """ADJUDICATE on a real `Log` through `adjudicate_one`: the laid-out Horn 66 case NARROWS {[row], []} for INFER (both owners fit).
+    Its controls, each one test failing: one voice below; the staff above comes in at the mark after a rest; the staff below has its own
+    `f` printed there; an accent (`sf`) where the staff above strikes a note at the mark -- each keeps the mark above, DECIDED []."""
+    from tools.omr.staged import adjudicate as A
+    from tools.omr.staged.record import Q, Outcome
+    A._ensure_decisions()
+    spec = A.REGISTRY[Q.DYNAMIC_GAP_OWNER]
+    assert Q.DYNAMIC_GAP_OWNER in A.ORDER
+    log, below, rid = _gap_log()
+    v = A.adjudicate_one(log, spec, below)
+    assert v.outcome is Outcome.NARROWED and sorted(tuple(c.value) for c in v.candidates) == [(), (rid,)], v
+    for kw in (dict(below_voices=1), dict(above_note_at_mark_after_rest=True), dict(below_own_mark=True), dict(spelling="sf")):
+        log, below, rid = _gap_log(**kw)
+        v = A.adjudicate_one(log, spec, below)
+        assert v.outcome is Outcome.DECIDED and v.value == [], (kw, v)
