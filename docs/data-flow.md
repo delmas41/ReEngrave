@@ -639,7 +639,7 @@ Which edition and movement this is; scanned or engraved.
 - `accidental_owner` read by ADJUDICATE: `adjudicators/held_chord_ties.py:adjudicate_held_chord_tie`, `adjudicators/ownership.py:_accidental_state`, `adjudicators/ownership.py:_printed_alteration`, `adjudicators/position.py:adjudicate_half_note_head_place`, `adjudicators/sign_before_note_ink.py:_signs_of_the_staves`, `adjudicators/sign_by_its_ink.py:adjudicate_sign_by_its_ink`
 - `accidental_owner` read by EVALUATE: `consequences.py:_signed_spelling_plan`, `consequences.py:_sounding_of`, `consequences.py:apply_printed_accidental`, `consequences.py:apply_sign_read_before_its_note`, `other_staff_sign.py:_plan`, `rule apply_printed_accidental`, `rule narrow_flat_bowl_too_tall`, `rule narrow_sharp_uprights_too_short`
 - `accidental_owner` read by EXPORT: `export.py:_accidental_census`, `export.py:_file_signs`, `export.py:_has_printed_accidental`
-- `accidental_owner` read only OFF by default: `consequences.py:narrow_flat_bowl_too_tall`, `consequences.py:narrow_sharp_uprights_too_short`, `consequences.py:narrow_sign_two_readings`, `signed_spelling.py:open_signs_on_staff`
+- `accidental_owner` read only OFF by default: `consequences.py:_narrow_boxed_sign_by_its_size`, `consequences.py:narrow_sign_two_readings`, `signed_spelling.py:open_signs_on_staff`
 - `accidental_owner` belongs to: `--mark accidental`
 
 ### `accidental_staff_position` (Q.ACCIDENTAL_STAFF_POSITION) -- LIVE
