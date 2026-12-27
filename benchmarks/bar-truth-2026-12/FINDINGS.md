@@ -339,3 +339,34 @@ Hairpin A's start was not on his tile: bar 70 already holds `hairpin-cresc@1.5` 
 the `p`, as in the Cello; kept. Not changed, noted: bar 72's `slur-start@1` sits on the
 eighth rest (the D-flat is at 1.5, where the Cello's slur starts, and where the print's slur
 begins) -- a fill slip of ours, to be put to Sean before it is moved.
+
+## 2026-12-27 -- Brahms p4 Clarinet bar 73 gains its crescendo
+
+Sean, shown Brahms p4 bar 73 with the crescendo between the Clarinet and
+Bassoon staves boxed: *"It is under clarinets."* (DECISIONS 0933d81ee). The
+truth had no hairpin on the Clarinets there (tile 133, answered "good" on
+batch 04). A later answer on tile 133 adds `hairpin-cresc@1`. The print shows
+three crescendos in this bar -- under the Oboe, between Clarinet and Bassoon,
+and under the Bassoon -- so the Bassoon keeps its own (tile 142). The start
+at beat 1 is OURS, read from the print to match the other two. Truth rebuilt;
+one marks line moved.
+
+## 2026-12-27 -- Litolff bars 83 and 228 carry "Vcl." and "Basso."
+
+Sean, shown full-size Litolff p3 bar 83 and p7 bar 228 (Viola, Cello, Bass):
+*"Yes, both"* for each -- "Vcl." on the Cello staff and "Basso." on the Bass
+staff (DECISIONS 2026-12-27 12:13 and 12:14). The pocket printing (p4 bar 83,
+p8 bar 228) prints the same two words in the same places (checked on both
+prints), so the gap was in the pocket truth and the carry copied it. Later
+answers: p4 tile 113 adds `Vcl.@0`; p8 tile 209 adds `Vcl.@0` and tile 224
+`Basso@0` (spelled as the existing bar-83 `Basso@0`, tile 312, which already
+had it). Truth rebuilt and re-carried; three marks lines moved per printing.
+
+## 2026-12-27 -- Litolff Clarinet bar 221: the chord is B-natural and E-natural
+
+Sean, shown full-size Litolff p7 bars 220-221 with the Clarinet chord boxed:
+*"B Nat and E Nat - sings in front of both notes"* (DECISIONS 2026-12-27
+13:04). The truth had `Bn4+Eb5` (pocket p8 tile 27, answered "good" on
+batch 01). The pocket printing prints the same two signs. A later answer on
+tile 27 writes `Bn4+En5/2`; truth rebuilt and re-carried; one event line
+moved per printing.

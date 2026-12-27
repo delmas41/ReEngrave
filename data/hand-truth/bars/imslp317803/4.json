@@ -6145,7 +6145,7 @@
     ]
    },
    "events": "A4/4 F#4+F#5/8 A3+A4/4 F#4+F#5/8",
-   "marks": "",
+   "marks": "hairpin-cresc@1",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -6160,9 +6160,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p4.jsonl",
-    "sheets": "batch-04 b2be87153",
+    "sheets": "manager question 2026-12-27 (DECISIONS 0933d81ee)",
     "n": 133,
-    "said": "good"
+    "said": "It is under clarinets. Hairpins are alway under a bar correct?"
    }
   },
   {

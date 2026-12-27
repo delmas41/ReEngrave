@@ -2084,9 +2084,9 @@
      847.0
     ]
    },
-   "events": "Bn4+Eb5/2",
+   "events": "Bn4+En5/2",
    "marks": "pp@0",
-   "note": null,
+   "note": "the pocket printing prints the same two signs before the chord (checked on the print)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -2100,9 +2100,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p8.jsonl",
-    "sheets": "batch-01 f5da58c1d",
+    "sheets": "manager question 2026-12-27 (DECISIONS FULL-SIZE LITOLFF p7 CLARINET BAR 221)",
     "n": 27,
-    "said": "21 -40 good"
+    "said": "B Nat and E Nat - sings in front of both notes"
    }
   },
   {
@@ -12935,8 +12935,8 @@
     ]
    },
    "events": "F#2/8 D3/8*3",
-   "marks": "ff@0",
-   "note": null,
+   "marks": "ff@0 Vcl.@0",
+   "note": "the word 'Vcl.' is printed above the cello staff at bar 228 on both printings (checked on the print)",
    "kinds_complete": [
     "notes",
     "rests",
@@ -12950,9 +12950,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p8.jsonl",
-    "sheets": "batch-05/06 cefb2aea5",
+    "sheets": "manager question 2026-12-27 (DECISIONS FULL-SIZE LITOLFF p7 BAR 228)",
     "n": 209,
-    "said": "171-210 good"
+    "said": "Yes, both"
    }
   },
   {
@@ -13600,8 +13600,8 @@
     ]
    },
    "events": "F#2/8 D3/8*3",
-   "marks": "ff@0",
-   "note": null,
+   "marks": "ff@0 Basso@0",
+   "note": "the word 'Basso.' is printed above the contrabass staff at bar 228 on both printings (checked on the print); written Basso as at bar 83",
    "kinds_complete": [
     "notes",
     "rests",
@@ -13615,9 +13615,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p8.jsonl",
-    "sheets": "batch-06/07 cefb2aea5",
+    "sheets": "manager question 2026-12-27 (DECISIONS FULL-SIZE LITOLFF p7 BAR 228)",
     "n": 224,
-    "said": "211-262 good"
+    "said": "Yes, both"
    }
   },
   {

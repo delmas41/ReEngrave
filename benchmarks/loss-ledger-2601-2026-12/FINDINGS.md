@@ -10574,3 +10574,129 @@ and five gains below (Litolff right->wrong 4, right->gone 1, wrong->right 5); ot
 - TESTS: switch and registry 446 passed unset and ON; `staged.check` ON 254, line for line main's. NOT RUN: Brahms p1/p4 and Novello
   p8 arms (runner pid 43452 waits for the heavy lock, then runs them); the GATHER claims pass; the fast tier. ROUND 4 goes to a fresh
   agent on the three causes.
+
+## LANE 2.687, ROUND 3 (filed 2026-12-27 10:55) -- THE STEM JOINS READ RIGHT; THE LOSSES COME FROM READERS THAT STILL ANSWER FROM BOXES OR THEIR OWN STROKE MAP (THE BEAM COUNTER, THE STEM DIRECTION, 2.375'S CHORD HOLD); NOT READY: 18 RIGHT -> GONE, 5 RIGHT -> WRONG ON LITOLFF
+
+Opus, isolated worktree; branch `lane-2.687` 755e73714 (three switches built OFF). Files `/private/tmp/claude-501/s/939606582134/scratchpad/lane-2687/r3/`
+(`SCORE.txt`, `check_merged.txt`, `ink/`). CHECKED BY THE MANAGER: `SCORE.txt` page lines -- p1 right->wrong 2 (Flutes 40, 41 whole
+rests), p2 right->gone 4 / right->wrong 2 (Flutes 51, Horns 51), p5 unwritten->right 2; notes not written RISE on every page shown
+(p1 431 -> 439, p2 342 -> 351, p5 446 -> 453) while blue falls ~25 a page; `check_merged.txt` TOTAL 257 (main 254). Other counts are
+the lane's.
+- CAUSE (the lane's): the stem joins read right on the crops; the losses come where the new ink stem reaches readers that still answer
+  from boxes or their own stroke map -- the beam counter (2.318) does not see the new stem the way the page does, the value goes
+  uncertain and the note is dropped (Oboe 241 six notes, Violin II 266 a four-note chord); the stem-direction reader joins by box, so
+  one chord head gets a direction (Horn 281); a head whose stem is only narrowed is held out of its chord by 2.375 (Oboes 19, Flute 99,
+  Horns 51). PROCESS LESSON: wiring the stem alone puts two readers of one stem side by side; the hook/beam count and the stem direction
+  must read the page's stem in the same lane.
+- THIS ROUND: an upright through two whole staves set aside as a barline; an upright past a head both ways judged by its free end; a
+  stem ending in a hollow head decides, in a black box only narrows; a unison is two voices only when both stems leave the head; claimed
+  ink through the ledger rows; the claim registered in claim order and replay. The head-short rule removed; the Brahms-only rule stays
+  off; the sign-leg rule narrows only (Novello 1 fire, a real sign leg).
+- [6.8] LINE 1 (12 saved pages): right notes newly decided Brahms 4 / Litolff 23 (were abstaining), 8 / 33 (were narrowed; dyads on one
+  stem); right notes losing their decided stem Brahms 19, Litolff 30. Claimed ink Brahms p1 page ledger 70.1% -> 74.6%, claimed twice
+  5.6% -> 6.5% (whole strokes bring a joined flag's ink into the stem's claim), no owner 8.1% -> 7.9%.
+- DRY RUN (7 Litolff slices vs his bars): unwritten -> right 4, seen -> right 1, RIGHT -> GONE 18, RIGHT -> WRONG 5, seen -> wrong 1;
+  red bars down on 5 pages. Gains the scorer cannot see (voice layout, by the lane's eye): chords wrongly split now one (Clarinets
+  44-51, Flutes 49-51, Horn 158, Viola 168, 228). Flutes 23/24 gain a second voice where Sean wrote one -- against the page fact.
+- ROUND 4 (agreed by the manager; the lane's own architecture, one reader per stem): the beam/flag count per stem read from the page
+  stem's tip (2.686(b) its fallback -- one reader, not two); the stem direction read from the page stem for every head on it; a head
+  narrowed to its chord-mates' one stem written into the chord, blue; the stem claims only its own rows, not whole strokes. GATE: right
+  -> gone 0, right -> wrong 0, notes not written must not rise, `staged.check` 254.
+
+## LANE 2.698, ROUND 1 (filed 2026-12-27 11:19) -- A HAIRPIN READ AS TWO STROKES MEETING AT A POINT: 3 LOST BRAHMS HAIRPINS WRITTEN RIGHT, NOTHING ELSE MOVES; BUILT OFF AS AN ADD, WHICH CANNOT LAND (NO OLD READER BESIDE THE NEW ONE); PARKED WITH ITS REPLACEMENT PATH
+
+Opus, isolated worktree; branch `lane-2698-hairpin` 74826a2ce (`OMR_HAIRPIN_READ_BY_TWO_STROKES`, OFF). Scratch
+`/private/tmp/claude-501/s/939606582134/scratchpad/hp2698/`. CHECKED BY THE MANAGER: the Brahms p4 crop
+`question_p4_bar73_clarinet_hairpin.png` looked at -- a printed crescendo under the Clarinet staff in bar 73, between the Clarinet
+and Bassoon staves. Other counts are the lane's.
+- CAUSE: today's reader takes a hairpin as one separate piece of ink; one that touches a beam, a slur or the next hairpin becomes part
+  of a bigger piece and is dropped with no row and no note ([4.2]). The three [6.8] lines are in the ROADMAP row (X = 3, 0 right
+  changed, 0 invented). PROCESS LESSON: the page raster and the pipeline's own ink disagree at junctions (raster 5, ink 3) -- probe on
+  the ink account before quoting a number.
+- RE-DECIDE ARMS (Brahms 12-26 slices, add vs unset): p1 Flute 8, Violin I 12, Violin I 16 first dim unwritten -> right; red, unwritten
+  and blue counts unchanged; p4 one hairpin written that his truth lacks (Clarinet 73, printed -- a question for Sean, counted right
+  -> wrong until he answers). Unset byte-identical to main (p4). Tests 241 + lane 9 (real pixels; its control fails where it should);
+  `staged.check` ON 254; Novello p4/p5 looked at first: 3 extra real hairpins, 0 false.
+- ALONE IT RE-READS 54 OF 63 RIGHT -- so as built it is an ADD beside today's reader, which Sean's 11-13 rule forbids. What it misses
+  alone (9 right, 6 lost): an arm cut by notes or stems crossing it (long hairpins); an arm that is one branch of a stroke running on
+  into the next hairpin or a slur; a small Litolff hairpin bent into one stroke (Horns 62). THE REPLACEMENT PATH: follow an arm across
+  a crossing where the ink account gives the gap to a stem or note; offer straight pieces from branching strokes, guarded by the
+  pair rule; keep the unjoined strokes beside each join (alone that added Viola 15, reach 4, 0 invented). PARKED by the manager: reach
+  3-4 on two plates is small beside the open cross-mark cause; the replacement path is on the loss ledger for when hairpins rank.
+- NOT RUN: any page gather or read; the hairpin's ink claim against beam and arc readers; whether ends meet his stops.
+
+## PROBE DS (ROADMAP 2.701), ROUND 1 (filed 2026-12-27 12:24) -- LETTER MOLDS FROM THE PAGE'S OWN FONT: THE FONT IS VERY REGULAR, BUT SINGLE-LETTER MOLDS FAIL WHERE LETTERS JOIN EACH OTHER (607 OF 665 LITOLFF f's TOUCH OTHER INK); THE DRY RUN FAILS FOR EVERY KIND; ROUND 2 TRIES WHOLE-DYNAMIC AND JOINED-PAIR MOLDS
+
+Opus, read-only (branch `probe-ds` 90992b19d, checkpoints only). Files `/private/tmp/claude-501/s/939606582134/scratchpad/probe-ds/`
+(`counts.txt`, `molds.py`, `calib.py`, `dry_dyn.py`, `dry_word.py`, `dry_dot.py`, `nov_look.py`, `*.out`, `crops/` 1-6). CHECKED BY
+THE MANAGER: `crops/4_br_p4_Bassoon74_sf_molds_read_fmf.png` looked at -- Brahms prints `sf` with the s and f joined in one stroke
+(and an f under a ledger stem); the counts are the probe's, NOT recounted.
+- CAUSE: clean copies fit their own mean shape very closely (0.94-0.98 median on Litolff), but an f joined to its partner (ff, sf, mf,
+  fz) gives no clean single-letter copy (607 of 665 Litolff f boxes touch other ink), so a joined sf reads "f" or "fs", the knob of a
+  joined ff is lifted as a dot, and a small mold (a full stop, a dot) fits the end of any stroke. PROCESS LESSON: a leave-one-out test
+  of each mold against the score's own clean copies predicted every failure before the dry run (m read as a full stop, f as s,
+  Novello f found 0 of 22) -- run it first; and claim order needs molds for every larger shape (wedges, joined pairs, words) before
+  the dot mold runs.
+- CLEAN COPIES (Litolff 7 truth pages / Brahms 2 / Novello 3): p 131/53/32, f 56/54/22, s 88/0/3, m 30/10/14, z 3/9/0; whole
+  dynamics on Litolff p 52, sf 36, ff 20, f 17, pp 10 (Brahms/Novello saved rows lack the page-wide dynamic reading). Word letters:
+  only c r e s a and the full stop reach 5 copies on Litolff; none of p i z l m d u -- `pizz.`, `Vcl.`, `dim.`, `più` cannot be molded
+  from these pages.
+- [6.8] LINE 1 (claim_readout ink, lost / right touching): words Litolff 8/14 vs 20/74, Brahms 5/10 vs 8/44; dynamics (staff lines
+  counted) Litolff 15/17 vs 278/321, Brahms 11/12 vs 73/98 -- touching does not set lost dynamics apart from right ones once staff
+  lines count; dots: Brahms 0 lost staccatos from the one-piece refusal on his pages, Litolff not traced.
+- LINE 3 FAILS FOR EVERY KIND: dynamics Litolff reads 7 of 15 touching lost but changes 24 right, Brahms 3 of 11 / changes 25, Novello
+  invents (an "m" inside an f) at 13 of 105; words Litolff 1 of 8 / changes 6 of 7 moldable right, Brahms 2 of 5 / changes 2 of 3;
+  dots (Trace DR's 50, real-or-not by look) lifts 14 of 17 real staccatos but invents 10 of 33 pieces of other marks (wedge tips, ff
+  knobs, a p's bowl, a stroke end). NO LANE ON ROUND 1.
+- ROUND 2 (read-only, Sean 12-24 "don't give up too quickly"): whole-dynamic and joined-pair molds (ff, sf, sfz, fz, mf, pp, cresc.,
+  dim. as whole shapes, as Sean said: "We will always know what an FF looks like, or what crescendo looks like") collected from every
+  page of each movement; larger shapes (wedges, joined pairs, words) claimed before the dot mold; leave-one-out first.
+
+## LANE 2.694, ROUND 4 (filed 2026-12-27 14:42) -- THE THREE ROUND-3 CAUSES FIXED; LITOLFF 7 PAGES PASS (0 RIGHT->WRONG, 0 RIGHT->GONE, 9 TO RIGHT); BRAHMS FAILS THE GATE (7 RIGHT->WRONG + 1 RIGHT->GONE ON a3d8dbf56); A NEW WORD-LETTER RULE CLEARS 3 IN A DRY RUN ONLY; ROUND 5 READS BRAHMS FOR REAL
+
+Opus; branch `lane-2.694-r4` f8387a9de (pushed; checked by the manager); switch `OMR_ONE_DYNAMIC_READ_WHOLE` OFF. Scored files
+`/private/tmp/claude-501/s/939606582134/scratchpad/lane-2694r4/SUMMARY.txt`, `SUMMARY_b.txt`, `truth/cmp.bra.p1.json`, `cmp.bra.p4.json`
+(the manager read SUMMARY_b: the moves below are its lines).
+- CAUSE: round 3's three were real and are fixed -- (a) a refused mark went back to the box rules, which wrote f plain (Horn 84 was
+  the c of "cresc.", Trumpets 249/251 were tr); (b) the first choice did not follow the ink's letter count; (c) a real f before
+  "Adagio." was refused as a letter of the word. PROCESS LESSON: round 3's dry run predicted one Brahms move (Horn 66); the real arm
+  moved 12 and not Horn 66 -- neither round's dry run reproduces the Brahms page; only a real page read caught it.
+- LITOLFF 7 pages, real arms: unset->ON 0 right->wrong, 0 right->gone, 9 to right (Horn 84, Violin 166, Clarinet 233 pp, Trumpets
+  249/251, Flute 268 f, Trumpet 296 ff, Basso p, Cello & Bass 18 blue->plain). The bar-truth scorer prints "plain"; the files carry
+  dynamics blue.
+- BRAHMS p1/p4, real arms on a3d8dbf56 (before the word-letter rule): right->wrong Violin 11 fp and p, Violin 20 pp, Trumpet 68 f->fp,
+  Timpani 60 pp, Violin 78 f->fz, Timpani 78 mf->sf; right->gone Violin 21 pp; Contrabass 72 fixed on the final code. The new rule (a
+  mark wholly inside one word the word reader READ is that word's letter; never when the text is a dynamic or holds a space) clears
+  Violin 11 twice and Timpani 60 in a DRY RUN, 0 moves on Litolff/Novello -- NOT a real arm.
+- LEFTOVERS BY CAUSE (5): (1) a pp cut by the barline placed by its ink centre (bar 20, not 21; 1 wrong + 1 gone); (2) Trumpet 68 a
+  ledgered head beside the f read as p; (3) Violin 78 a z BOX inside the f's own ink makes fz first ([4.9]: the z must be read from
+  ink, not from a box); (4) Timpani 78 a shattered m whose last leg runs into the f read sf; (5) Horn 66 extra f in both arms.
+- Novello p8: one change, f -> ff; the print shows ff (the lane's look). Tests: lane 81 passed; registry/flag/dynamic/wiring 470 ON
+  and 470 unset; staged.check 254 both, every open count as round 3; p1 unset file byte-identical to main.
+- NOT RUN: Brahms and Novello on the final code; Litolff with the new rule. No tiles (no question arose).
+
+## PROBE DS (ROADMAP 2.701), ROUND 2 (filed 2026-12-27 14:45) -- WHOLE-SHAPE MOLDS FROM EVERY PAGE: LITOLFF DYNAMICS NEARLY PASS (READ 11 OF 17 LOST, CHANGE 6 OF 321 RIGHT); BRAHMS CHANGES 21 OF 98 (TOO FEW mf/fz COPIES); DOTS WORSE; ROUND 3 LETS MOLDS FILL ONLY WHAT THE READER LEFT UNREAD
+
+Opus, read-only (branch `probe-ds` 6e59a3483, checkpoints only). Files `/private/tmp/claude-501/s/939606582134/scratchpad/probe-ds/`
+(`molds2.py`, `loo2.py`, `dry2.py`, `nov2.py`, `counts2.*.txt`, `loo2.*.txt`, `dry2.*.out`, `nov2.out`, `crops_nov/`). Counts are the
+probe's, not recounted by the manager.
+- CAUSE: molding the whole printed shape (Sean 12-27: "We will always know what an FF looks like") stops letter-by-letter misreads;
+  what remains is the mold CHOICE -- Litolff's f nearly as big as its sf (fixed by charging a shape for ink in its frame it does not
+  explain: sf 15/15), Brahms too few fz/mf copies to tell them apart, and a small wedge mold taking real staccatos. PROCESS LESSONS:
+  round 1 counted touching off the ink reader's box, which can cover two dynamics (~12 spaces); from the page reader's own box
+  Litolff right-and-touching falls 278/321 -> 164/321. Novello's round-1 "ff" copies were one f boxed twice; spelling from the ink
+  reader's letter counts fixed it.
+- COPIES (Litolff 16 pages / Brahms 27 / Novello 3): p 73/204/11, f 17/107/11, ff 35/33/3, sf 38/10/-, pp 13/44/-, mf -/3/3, cresc. 31
+  (+13 Cresc.)/28 (+16)/4, dim. -/54/4; no fz, mp or fp anywhere. Leave-one-out: Litolff p sf ff f 15/15, pp 12/13, cresc. 14/15;
+  Brahms p 13/15, f pp ff 15/15, sf 9/10, mf 1/3, espr. 6/9, dolce 1/3, wedge 11/15; Novello p 9/11, f 9/11.
+- [6.8] LINE 1 (touching, lost / right): dynamics Litolff 12/17 vs 164/321, Brahms 3/10 vs 31/98; words Litolff 8/14 vs 20/74, Brahms
+  5/10 vs 8/44; dots 0 lost on his pages. A dynamic touching ONLY staff lines is not a general loss cause (Litolff 5/17 lost vs 76/321
+  right; Brahms 0 vs 2); where it is, it is the sf whose s the lines break (Flutes 39, 41), which the whole sf mold reads.
+- LINE 3 FAILS: dynamics Litolff reads 11/17 lost (7 of 12 touching), changes 6/321 right (ff->f 3, sf->f 2, ff->sf 1); Brahms reads
+  6/10, changes 21/98 (mf->sf 5, p->f 4, fz->f 4); words Litolff 3/8 touching lost, 1 right changed (basso -> Bassi, no basso mold),
+  Brahms 4/5, 2 changed; dots lift 8/17 real + 3 by the wedge, 8 inventions of 33 (worse than round 1). Invention scan of his answered
+  bars: a fitted dynamic where he has none Litolff 10 in 2,314 bars, Brahms 2 in 482 (all p/pp, not looked at). Novello: 4 fitted with
+  no box -- 3 real p's never boxed, 1 a notehead.
+- ROUND 3 (fresh agent, read-only): molds only FILL -- they act on ink the page reader left unread or refused and on dynamics it
+  never boxed, and never overturn a reading the reader made (so right->wrong is 0 by construction and inventions are the measure);
+  dots dropped from the molds; the invention scan's 12 looked at.
