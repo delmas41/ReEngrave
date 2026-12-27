@@ -40,12 +40,20 @@ def enabled() -> bool:
     return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
-def ink_reading_of_box(rows: Any, box_key: str) -> Optional[Any]:
+#: the box's alteration (`Q.ACCIDENTAL_STAFF_POSITION` detail) as the ink layer names a kind
+KIND_OF_ALTERATION = {"b": "flat", "#": "sharp", "natural": "natural"}
+
+
+def ink_reading_of_box(rows: Any, box_key: str, kind: Optional[str] = None) -> Optional[Any]:
     """The first 2.653 row (`Q.SIGN_BEFORE_NOTE_INK`, on a head) whose sign has a kind and an ink extent and names `box_key` among the boxes it
-    shares ink with (share >= `SAME_SIGN_SHARE`); None where none does."""
+    shares ink with (share >= `SAME_SIGN_SHARE`); None where none does. ⚠️ Where `kind` is given the ink must read THAT kind: an ink reading
+    of another kind is another reading of the sign, never a height for this one (case book v1, Litolff p3 Violin 101: the box a flat, the ink
+    reading a natural -- its place moved the flat 1.6 positions and the owner abstained)."""
     for r in rows:
         d = r.detail or {}
         if r.value == "census" or not d.get("kind") or not d.get("extent") or not d.get("centre"):
+            continue
+        if kind is not None and d.get("kind") != kind:
             continue
         for s in d.get("signs_on_this_ink") or ():
             if str(s.get("subject")) == box_key and s.get("kind") and float(s.get("share") or 0.0) >= SAME_SIGN_SHARE:
