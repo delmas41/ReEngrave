@@ -9404,3 +9404,54 @@ flag is not a dot: a separate cause from the speck.
 
 **NOT RUN / NOT VERIFIED.** Any stage re-run, gather, page read or case-book run; Novello; the cycle check only on the two passing
 bars; Bassoon 110 is read E4 where his bar has E-flat 4.
+
+## PROBE DH, ROUND 2 (ROADMAP 2.680; filed 2026-12-26 18:37) -- THE SLID BARS, EACH FOLLOWED TO ITS FIRST WRONG MARK: NO BAR SLID FROM THE ARITHMETIC; 17 OF 19 START WITH INK HANDLING, IN THREE LIKENESSES
+
+Read-only, Opus, STAGED, nothing built. Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-DH-r2/` (`bars.py`, `cellsum.py`, `unplaced.py`, `seam.py` -> `seam.txt`, `lit_a.txt`,
+`lit_b.txt`, `br_a.txt`, `br_filing.txt`, `sheet_rest5.png`, crops `c_*.png`). The manager read the head of `seam.txt` and looked at
+`c_tp250.png` (an eighth rest with a small blot boxed as its dot); the counts are the probe's, not recounted.
+
+**CAUSE (the probe's).** In all 19 slid bars (Litolff 11 with Violin 95, Brahms 8 counting Horn 8 as two staves) ONE mark near the
+start went wrong first and EXPORT wrote the rest of the bar from there. In 17 the first wrong mark is ink handling:
+- A BOX WITH NO MARK OF ITS OWN (a speck, a second box on one ink, a box across the join of two touching heads): Litolff 5, Brahms 2
+  -- Violin I 50 and Viola 167 (a speck boxed as a dot), Trumpet 250 (a speck boxed as the REST's dot), Flute 250 and Bassoon 278 (a
+  box across the join of a chord's heads); Brahms Oboe 9 (one flag boxed twice: `flags_disagree`), Viola 63 (one dot boxed twice).
+- A MARK'S INK THAT NO READER READ (a rest, a flag): Litolff 4, Brahms 1 -- Flutes 18 (the opening eighth rest's knob touches the
+  beam; refused as a narrow head, then "no ink under box" because the piece joined to the beam is dropped as too wide: GATHER
+  `cv_narrow_box_shape`), Horn 111 (a rest in two pieces, never boxed), Clarinet 163 (a raised rest, `shape_cannot_tell`), Viola 296
+  (a broken eighth flag); Brahms Flute 9 (a flag never boxed).
+- ANOTHER MARK'S INK TAKEN FOR A NOTE, OR CLAIMED AWAY FROM ONE: Litolff 1, Brahms 4 -- Violin 95 (the third eighth refused
+  `claimed_by:accidental`, the next note's flat); Brahms Horn 8 (the 9 of 9/8 read as a half note; a head `claimed_by:page_claim`,
+  a tie), Cello 16 (the "e" of "cresc." read as a half note), Contrabass 78 (a slur through the flag counted as a second hook).
+One-offs: Flute 230 (the lower head of a second with a short box, its place a line-or-space high, the box-based second test failed:
+`one_chord.is_second` -- join by ink, [4.10]); Brahms Clarinet 73 (one player's chords split into two voices). Brahms is the 12-25
+gather: the digit and letter cases may already be mended by later GATHER landings.
+
+**PROCESS LESSON.** The stage table matches by pitch at the nearest beat, not by mark: in bars of repeated pitches it calls
+displaced notes "right". Counted mark by mark, 37 Litolff notes stand at the wrong beat, not 17. Violin 95 was the table's mismatch
+(his bar right; our third eighth refused, not slid).
+
+**Both ways (records).** A box sitting on written heads, decided a note and not written: 93 Litolff bars hold one, 90 came out in
+time; the 3 that slid are exactly the two-voice bars opening with a rest printed once where voice 1 also broke (Flute 250, Bassoon
+278, Trumpet 250). Brahms 4 such bars, all in time. What separates lost from right is the motif -- one rest printed for both
+players -- plus EXPORT's fallback that writes each voice from beat 1 once placement is refused (round 1's rule, "a rest printed once
+before chords on one stem is both players' rest", is the one with a dry run).
+
+**Before and after the first wrong mark.** Notes BEFORE it stand at his beats in every bar that has any. AFTER it, his 12-23 ruling
+("keep the notes after the hole blue"; built in 2.630, `_mark_kept_onsets`, ON) is met in 2 of 19 bars -- where EXPORT located a
+gap. In the other 17 the notes after are written plain inside a red bar (35 of 37 Litolff, 14 of 19 Brahms): the 2.630 machinery
+acts only on a hole left by an unread mark; a bar that OVERFILLS (a wrong length, an extra "note") has no hole. OURS (the
+manager's): the pipeline cannot know which mark of an overfull bar is the wrong one, so his ruling does not translate as worded;
+what an overfull red bar's notes should look like is a question for him, not yet worded.
+
+**Owners.** Specks and doubled dots: 2.663 rule C (OFF) and Probe DI (a speck on a REST is new). The box across a join: Probe DF
+round 4, DI. Two flag boxes on one flag: nobody. Opening rests: 2.600, 2.585 (parked), round 1. Unread flags and the slur taken
+for a hook: nobody. Digit and letter read as notes: claim order [3.4]. Claimed heads: 2.682 / 2.684. Flute 230: 2.673.
+Clarinet 73: nobody.
+
+**[6.8].** No new rule could be dry-run on the rows. Next measurements: (1) re-export a saved record with the three blocking boxes
+refused, to confirm placement is what fails (a pipeline export: after the Brahms re-gather); (2) a file-only count of overfull red
+bars and the notes after their first wrong mark, plain against blue; (3) "two boxes on one ink are one mark" (dots, flags) counted
+both ways on both publishers.
+**NOT RUN / NOT VERIFIED.** Any export, gather or detector; `claim_readout`; why EXPORT refused to place the two voices in the three
+Litolff motif bars (inferred from code); round 1's "all slid bars are red" not rechecked.
