@@ -10267,3 +10267,43 @@ written 16,258 (+6); blue 1,705 (+107), of which blue dynamics 61 -> 117; DOTS W
 abstained +50 -- not explained, to be traced before the next landing touches dots; articulations written +53.
 
 **NOT RUN.** `note_journey` (not on main); nothing was checked on the printed page; per-page unread not tabulated.
+
+## LANE 2.669, ROUNDS 1-2 (filed 2026-12-27 00:36) -- ACCIDENTALS: A SIGN THE STROKES READ GOES BEFORE THE KEY, AND A SIGN PRINTED ON A DOUBLING STAFF IS BORROWED, BOTH BLUE; 12 LOST LITOLFF NOTES READ ON THE CASE BOOK, 0 RIGHT LOST; NOT READY (TESTS FROM REAL CASES OWED)
+
+Opus, isolated worktree, seven hours; STAGED. Branch `lane-2.669` head `3a71ad9bd`; switches `OMR_SIGNED_SPELLING_FIRST`,
+`OMR_OTHER_STAFF_SIGN`, `OMR_SIGN_HEIGHT_FROM_INK`, all built OFF. CHECKED BY THE MANAGER: the branch head and the three
+switches in `consequences.py`, `evaluate.py`, `infer.py`, `export.py`, `adjudicators/ownership.py`, `other_staff_sign.py`,
+`reach.py`, `docs/flags-2026-09.md`; `lane-2669/bytes_cmp.txt` ends IDENTICAL; `check_on.txt` TOTAL 256; the book logs' summary lines (Litolff reads 7, 8 and 12 by arm, every arm changes right 0, invents 0; Brahms 0 on all seven arms). The case-book numbers below are the lane's, NOT recounted.
+- CAUSE (the lane's): the sign was read, but its reading never reached the spelling. An ink reading of a sign that stays
+  narrowed leaves the key rule the only one that speaks, so the key's spelling is written plain; and where a staff's own sign
+  was unread, nothing borrowed the same sign printed on another staff in that bar. PROCESS LESSON (the lane's): its first
+  rule-3 fix was right for one judged case and wrong for another (Litolff Violin 101's wrong A-flat went from blue to plain);
+  the case book caught it in minutes where a page read would have cost hours.
+- RULE 1, THE SIGNED SPELLING FIRST (owner: Sean 2026-12-26 15:36 "a blue note with a sign seen before it shows the spelling
+  with the sign first"; the page fact that a sign holds to the end of the bar): where the strokes read a sign before the
+  note but the reading stayed open, the key does not decide; the note takes the signed spelling, blue, the key's spelling
+  beside it, and later notes on that line in the bar follow, blue. NEVER plain; never over a written sign or a DECIDED
+  answer. INK: the sign's kind; BOX: the order along the bar. Alone: Litolff reads 7 (p1 Oboes 21; p3 Viola 84, Clarinet
+  101; p5 Clarinet 155; p7 Clarinet 223, Oboe 231, Violin 229), 0 right lost, 0 invented; Brahms 0 of 20.
+- RULE 2, ANOTHER STAFF'S SIGN (owner: Sean 2026-12-25 "then we can do the other stave accidental lane"; the DECIDED part
+  transposition of 2.671): where another staff plainly prints a sign on the same sounding note, a blue or open note takes it
+  in that bar; a note the key spelled plain takes it only at the same beat. NEVER from a blue witness, two witnesses that
+  disagree, a letter sounding two ways in the bar, a kind the note's own ink did not name, a head with two boxed signs of two
+  kinds, or a staff whose transposition is not DECIDED. "The same beat" is now two events each the other's nearest, within
+  three quarters of a staff space. Alone: Litolff reads 8 (p1 Oboes 21, Clarinets 18; p5 Clarinet 149, 155; p9 Clarinet 296,
+  302; p7 Bassoon 221, Oboe 231), 0 right lost, 0 invented; Brahms 0. CONVENTION ASSUMED: doubled parts sound the same note
+  / WHAT WOULD FALSIFY IT: an independent line on another staff at that beat spelling the letter differently / NOT CONFIRMED
+  -- so it writes blue only.
+- RULE 3, A SIGN'S HEIGHT FROM ITS OWN INK (owner: Sean 2026-12-26 17:12): after the guard that keeps Violin 101 blue it
+  changes NOTHING on the book. The manager's ruling: rule 3 is left out of the lane's final read and landing; its one known
+  gain (Clarinet 155 G-sharp) goes back to the loss ledger with the Violin 101 pair as its both-ways case.
+- TOGETHER: Litolff reads 12 plus 8 other notes and ties, 0 right lost, 0 invented; of Probe DN's 27 lost chord signs the
+  rules read 10. NOT READ, by cause, for the ledger: a box sign of the wrong kind written DECIDED (8: Bassoons 49, 52, Oboe
+  170, Bassoon 170, Oboe 283, 300, Clarinet 283, 221 -- lane 2.690's ground); two boxes of two kinds (1); the key does not
+  alter that letter (1); no sign verdict on his note (5).
+- CHECKS (the lane's): unset arm byte-identical on a Novello page; `staged.check` 256 with the three ON; 127 tests pass ON
+  and unset. NOT DONE: its 9 tests are hand-built logs, not cut from real judged cases ([2.7]) -- sent back as a small
+  round; the stage-table reach. NOT RUN: the fast tier, any page read. Final read: full-size Litolff 1, 3, 5, 7, 9, control
+  2; Brahms 1; one Novello page -- run together with lane 2.690 on one merged tree.
+- ITS TWO QUESTIONS ARE HELD AS ALREADY ANSWERED: the natural-before-the-key question by his 12-26 15:36 answer above; the
+  doubling question is the lane he named on 12-25 and 12-26, written blue. No tile.
