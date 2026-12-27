@@ -61,6 +61,7 @@ from .. import export as _legacy
 from . import export_unison as _export_unison
 from ..voicing import group_chords_in_measure, split_events_into_voices
 from . import one_chord
+from . import note_stems as _NSTEMS
 from . import red_bar_reasons as _RBR
 from . import adjudicate as A
 from . import arc_claim as _arc_claim
@@ -2538,6 +2539,37 @@ def _sounding_pitch(pitch: str, alteration: str) -> str:
     return f"{letter}{spelled}{octave}"
 
 
+#: ROADMAP 2.687 round 4 change 3: the detection key of a head whose `Q.HEAD_STEM` is narrowed to one stem ({stem, reason}), and the GUESSED rule word
+#: it is written under when it joins its chord.
+NARROWED_STEM_KEY = "narrowed_to_one_stem"
+NARROWED_STEM_RULE = "head_on_its_chord_mates_stem"
+
+
+def _join_narrowed_heads_to_their_stem(runs: Dict[str, Any]) -> int:
+    """ROADMAP 2.687 round 4, change 3 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF). A head whose stem is only NARROWED to one stem -- the stem
+    meets it by a weaker sign than a full touch, or stands beside a sign's leg that was set aside -- is written in the chord of the heads DECIDED on
+    that same stem, GUESSED (blue), carrying the stem as its one candidate.  Never where no chord-mate is decided on that stem (then the head keeps
+    no stem, as before: held, never guessed into a chord nobody read); never a head that two stems touch; never a DECIDED head moved.  The head's
+    own value is untouched: the chord's value rules (2.375) judge it beside its mates as any head on the stem.  Returns the heads joined."""
+    from . import note_stems as _NS_
+    if not _NS_.join_enabled():
+        return 0
+    n = 0
+    for run in runs.values():
+        for cell in run.cells.values():
+            decided = {d.get("stem_id") for d in cell.detections if d.get("stem_id")}
+            for d in cell.detections:
+                ns = d.get(NARROWED_STEM_KEY)
+                if not ns or d.get("stem_id") or ns["stem"] not in decided:
+                    continue
+                d["stem_id"] = ns["stem"]
+                _add_guess(d, {"stage": "EXPORT", "rule": NARROWED_STEM_RULE, "quantity": Q.HEAD_STEM,
+                               "candidates": [{"value": ns["stem"], "support": 1.0}], "chosen": {"stem": ns["stem"]}, "why": ns["reason"]},
+                           NARROWED_STEM_RULE)
+                n += 1
+    return n
+
+
 def _stem_facts_of(rec: Record, sub: str) -> Dict[str, Any]:
     """ROADMAP 2.90. A head's DECIDED stem direction and stem identity, for
     `voicing.group_chords_in_measure`'s divisi guard (STAGED export only).
@@ -2566,6 +2598,12 @@ def _stem_facts_of(rec: Record, sub: str) -> Dict[str, Any]:
     h = rec.verdict(Q.HEAD_STEM, sub)
     if h and h.get("outcome") == "decided" and h.get("value"):
         out["stem_id"] = str(h["value"])
+    elif h and h.get("outcome") == "narrowed" and _NSTEMS.join_enabled():
+        # ROADMAP 2.687 round 4 change 3: a head narrowed to ONE stem (it meets the stem by a weaker sign, or beside a sign's leg) carries that one
+        # candidate; `_join_narrowed_heads_to_their_stem` writes it into its chord, GUESSED, only where a chord-mate is DECIDED on that stem
+        cands = [c.get("value") for c in (h.get("candidates") or ()) if isinstance(c, dict) and c.get("value")]
+        if len(cands) == 1 and h.get("reason") in ("stem_meets_the_head_by_a_weaker_sign", "stem_beside_a_sign_leg_set_aside"):
+            out[NARROWED_STEM_KEY] = {"stem": str(cands[0]), "reason": h.get("reason")}
     if second_touching_one_stem_one_beat_enabled():
         # ROADMAP 2.581: every stem the stem reader found touching this head -- its decided stem, or each candidate of a narrowed
         # `Q.HEAD_STEM` (two stems touch it). Read by `_join_seconds_touching_one_stem` only.
@@ -3742,6 +3780,7 @@ def _place_notes(rec: Record, runs: Dict[str, StaffRun],
         if relocated is not None:
             relocated["heads"] = relocated.get("heads", 0) + 1
     _place_found_whole_rests(rec, runs, held_out, relocated, fates)
+    _join_narrowed_heads_to_their_stem(runs)      # ROADMAP 2.687 round 4 change 3 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF: sets nothing)
     # ⚠️ ROADMAP 2.90, AFTER relocation (a relocated head joins a chord too) and
     # BEFORE 2.89's refusal: which bars keep the heads' decided stem directions.
     _export_unison.expand(runs)           # ROADMAP 2.175: the second voice's note joins its bar
