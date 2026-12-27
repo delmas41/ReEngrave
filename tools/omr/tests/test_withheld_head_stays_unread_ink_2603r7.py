@@ -81,11 +81,24 @@ def _end(r, side):
 
 
 def test_p3_oboes_bar_49_the_g5s_arc_ends_at_unread_ink_never_a_plain_slur(monkeypatch):
+    # held with 2.697 OFF: since landing run 11 (2026-12-27) its rule TWO (default ON) reads this arc as the chord's second tie (the twin below)
+    monkeypatch.setenv("OMR_CHORD_TWO_TIES_READ_AS_A_PAIR", "0")
     withheld, by = _p3_runs(monkeypatch)
     assert "glyph/3/0/1/0/12" in withheld
     a = by[30]          # the arc from the G5's place in bar 49 into bar 50
     assert (_end(a, "left"), _end(a, "right"), a["status"]) == ("unread_ink_at_end", "glyph/3/0/1/1/3", "abstained")
     t = by[26]          # the never: the F5's own tie into bar 50 stays a tie
+    assert (_end(t, "left"), _end(t, "right"), t["status"], t.get("kind")) == ("glyph/3/0/1/0/10", "glyph/3/0/1/1/6", "written", "tie")
+
+
+def test_p3_oboes_bar_49_with_the_landed_defaults_2697_reads_the_g5s_arc_as_the_chords_second_tie(monkeypatch):
+    """Landing run 11: with 2.697 ON (default) the arc from the withheld G5's place is the chord's second tie (rule TWO), never a plain
+    slur; Sean's bars say the G5 is tied (full-size Litolff p2 Oboes 49, right in proof run 12-27's all-on arm)."""
+    monkeypatch.delenv("OMR_CHORD_TWO_TIES_READ_AS_A_PAIR", raising=False)
+    _w, by = _p3_runs(monkeypatch)
+    a = by[30]
+    assert (_end(a, "right"), a["status"], a.get("kind"), a.get("rule")) == ("glyph/3/0/1/1/3", "written", "tie", "chord_two_curves_are_its_two_ties")
+    t = by[26]
     assert (_end(t, "left"), _end(t, "right"), t["status"], t.get("kind")) == ("glyph/3/0/1/0/10", "glyph/3/0/1/1/6", "written", "tie")
 
 

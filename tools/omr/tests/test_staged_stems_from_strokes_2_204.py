@@ -424,7 +424,11 @@ class TestTheRetiredScansAreUnreachable(unittest.TestCase):
         # STEM_TIP_INK: only the two gated helpers and the unreached-when-OFF fallbacks inside them read the quantity
         reads = re.findall(r"ev\.(?:rows|refusals)\(Q\.STEM_TIP_INK", src)
         # 2.235 adds the two reads of `_tips_honouring_claims`, which sit behind `tips_honour_claims_enabled()` (flag OFF: never reached)
-        self.assertEqual(len(reads), 4, reads)
+        # ROADMAP 2.686 (b) (`OMR_ONE_FLAG_ONE_STROKE`, landed ON 2026-12-27) adds a fifth, `_page_one_hook_flag_length`: the page's own
+        # one-hook flags measured where the tip reader counted one hook. Where the tip rows are retired it finds none and returns None (the
+        # rule falls silent), so it never reads a retired scan's answer.
+        self.assertEqual(len(reads), 5, reads)
+        self.assertIn("def _page_one_hook_flag_length", src)
         self.assertIn("def _tip_obs", src)
         # HEAD_STEM_REACH: both reads are the gated `() if stems_from_strokes_enabled() else ev.rows(...)` form
         # (ROADMAP 2.270 adds a third, the whole-rest stem test, in the same gated form)

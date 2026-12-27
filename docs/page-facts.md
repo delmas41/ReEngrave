@@ -344,6 +344,14 @@ machine-readable form.
   voice of the measure below") takes a gap dynamic only where that upper voice has a note beginning at the dynamic's
   place; a gap dynamic standing at the upper staff's own note stays the upper staff's (lane 2.694's count: of 19 Litolff
   gap dynamics over a bar of two or more voices his truth moves none to the staff below alone).
+  **A marking that belongs to a voice -- an accent like `sf` as much as a level like `p` -- may stand above or below, as the space allows; the
+  other tests decide whose it is** (Sean, 2026-12-27, told that lane 2.694's gap rule kept every accent (`sf`, `sfz`, `fz`, `fp`) with the
+  staff above and moved only levels: *"Why not SF I think any marking relating to a voice can be put above or below, depending on
+  space but all of the other factors do apply"*; SCOPE: general). So an `sf` in the gap is owned by the same tests as a `p` -- the
+  part that comes in at it, the voices of the bar below, what each part already carries -- and where it stands (above or below)
+  is not itself a test of its owner. OURS, not confirmed: "already carries" works differently for an accent, which strikes one
+  note and is printed again at every note it strikes, so an `sf` is never "the same dynamic already shown"; lane 2.694 measures
+  the 13 Litolff gap `sf` his truth keeps on the staff above against these tests before any rule moves one.
   **A dynamic is printed only where it changes or a part comes in; the same dynamic is not restated for a part that has it**
   (Sean, 2026-12-26, asked whether a dynamic between two staves goes to whichever part comes in at that spot:
   *"It depends on if a part comes in and whether or not that same dynamic has already shown up before. If a flute has come in earlier in 3 bars before it has a dynamic marking, and then 2 oboes come in different parts, and there's 2 Ps there, I would generally think that it is because that it belongs to they both belong to the oboes, because there's no reason to restate the same dynamic marking. You only add one if it changes."*;
