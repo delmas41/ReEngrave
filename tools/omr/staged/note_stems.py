@@ -375,8 +375,12 @@ def file_page(log: Any, page: int, raster: Any, staves: Dict[Tuple[int, int], Se
                     **({"in_sign_box": in_sign} if in_sign else {}),
                     line_thick=round(float(pg.line_thick), 2), stem_thick=round(float(pg.stem_thick), 2), beam_thick=pg.beam_thick)
         summary["stems"] += 1
+        # ROUND 4 change 4: THE STEM CLAIMS ITS OWN ROWS ONLY -- the page strokes that are its ink, and of them only the pixels inside the stem's
+        # own column (`within`, page px [x0, y0, x1, y1], x1/y1 exclusive).  A page stroke that runs on from the stem into a flag or a beam (one
+        # piece of ink) keeps the flag's or the beam's ink for that mark: round 3 claimed the whole stroke, and "claimed twice" rose (Brahms page 1,
+        # 48,905 px of flag ink).
         log.observe(psub, Q.CLAIMED_AREA, int(sid), reader=READERS.NOTE_STEM_INK, frame=FRAME_PAGE, owner=OWNER, unit=UNIT, standing="READ", source=SOURCE,
-                    how="ink_touches_a_head", page_strokes=named, held_by_earlier=held, heads=[h["key"] for h in hs], stem_box=box)
+                    how="ink_touches_a_head", page_strokes=named, held_by_earlier=held, heads=[h["key"] for h in hs], stem_box=box, within=list(box))
         summary["claims"] += 1
         summary["claim_strokes"] += len(named)
         summary["claim_strokes_held_by_earlier"] = summary.get("claim_strokes_held_by_earlier", 0) + len(held)
