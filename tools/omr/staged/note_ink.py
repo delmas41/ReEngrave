@@ -78,6 +78,17 @@ RIM_ROWS_HEAD_H = 0.25          # a hollow head's rim, read on the whole ink off
 #: A hair of paper (beam_strokes' own bridge, 0.35 sp, is for a stem's two pieces; a worn head's gap is smaller).
 HAIR_SP = 0.35
 HEAD_HAIR_SP = 0.14
+#: A stem that ENDS in its head: the touch is asked over this much of the stroke's end, and this many rows must answer.
+END_ZONE_SP = 0.5
+END_ROWS_MIN = 3
+#: A stem broken AT a head: the break is no longer than this (a head is about a space tall), and ink stands on the stem's line over at
+#: least this share of it.
+BREAK_MAX_SP = 1.3
+BREAK_INK_SHARE = 0.3
+#: Three heads on one side of a stem fill at least this much of it (a third, a third, and a head); two boxes on the same ink are one
+#: head where they share this much of their area.
+THREE_HEADS_MIN_SP = 2.9
+SAME_HEAD_IOU = 0.5
 #: A stem runs past its head by at least this much, or it is not a stem of that head.
 PAST_HEAD_SP = 0.9
 #: A stem's column is followed on into wider ink (the head it ends in, a stack of heads) no farther than this.
@@ -89,6 +100,29 @@ TIP_ZONE_SP = 2.7
 #: staff line", Sean 12-10).
 BAND_MIN_LINES = 1.6
 BAND_MIN_SP = 0.40
+#: A barline read holds a stroke where it stands within this many stem thicknesses of the stroke's own centre line (on its ink).
+BARLINE_ON_STEM_THICKS = 1.0
+#: A partial beam lies within this many of its full beam's thicknesses of it, and is about as thick as it.
+PARTIAL_APART_BEAMS = 1.0
+PARTIAL_THICK_LO = 0.6
+PARTIAL_THICK_HI = 1.5
+PARTIAL_RUN_MIN_SP = 0.7
+#: The next stem of a beam stands at least this far off (a head is about 1.2 spaces wide).
+BEAM_NEXT_STEM_MIN_SP = 1.3
+#: A beam's thickness, column by column from its stem to the next, is FILED (`thick_spread`, `steady`); round 2 measured it and it does
+#: not tell a beam from a letter (5% of his true beams vary by more than 0.37 of themselves), so nothing is decided on it.
+STEADY_SHARE = 0.40
+#: A band this many of the page's own beams thick is no single beam; the page size needs this many beams read.
+SLAB_BEAMS = 1.5
+PAGE_BEAMS_MIN = 12
+#: A flag: rooted within this of its stem's end, nothing of it further past the end than this; the window it is read in.
+HOOK_ROOT_SP = 1.0
+HOOK_BEYOND_SP = 0.30
+HOOK_BACK_MIN_SP = 1.2
+HOOK_LEFT_SP = 0.25
+HOOK_WINDOW_PAST_SP = 1.0
+HOOK_WINDOW_BACK_SP = 4.2
+HOOK_WINDOW_WIDE_SP = 2.4
 #: A band that runs this far, or meets another upright, is a beam; shorter and alone on the right it is a hook.
 BEAM_RUN_SP = 1.6
 TRACE_MAX_SP = 14.0
@@ -124,6 +158,7 @@ class Stroke:
     ext0: int = 0                       # rows the stroke's column runs ON in unbroken ink above its top / below its
     ext1: int = 0                       # bottom, inside ink too wide to be an upright (a head, a stack of heads)
     heads: List[Dict[str, Any]] = dataclasses.field(default_factory=list)
+    breaks: List[Tuple[int, int]] = dataclasses.field(default_factory=list)   # rows bridged AT a head (`through="head"`): no stem ink of its own there
 
     def cols(self, y: int) -> Tuple[int, int]:
         i = int(min(max(y, self.y0), self.y1)) - self.y0
@@ -148,6 +183,8 @@ class Page:
     strokes: List[Stroke]
     labels: np.ndarray                  # int32, stroke id + 1 on its ink, 0 elsewhere
     stem_thick: float
+    beam_thick: Optional[float] = None  # the page's own beam thickness, known once the tips are read (`assemble`)
+    not_stems: Dict[int, Dict[str, Any]] = dataclasses.field(default_factory=dict)   # uprights at a head that are not its stem, and why
 
     def staff_at(self, x: float, y: float) -> Optional[Staff]:
         best, bd = None, 1e18
@@ -220,6 +257,7 @@ def prepare(ink: np.ndarray, staves: Sequence[Staff], barline_xs: Sequence[Tuple
             xa, xb = _fill_rows(xa, xb)
         pieces.append(Stroke(id=-1, y0=y, y1=y + h - 1, xa=xa.astype(np.int32), xb=xb.astype(np.int32), thick=float(area) / float(h)))
     stem_thick = float(np.median([p.thick for p in pieces])) if pieces else 0.2 * space
+    pieces = _join_jogs(pieces, u8, stem_thick)
     strokes = _bridge(pieces, u8, space, stem_thick)
     labels = np.zeros(ink.shape, np.int32)
     cap = int(round(RUN_ON_MAX_SP * space))
@@ -308,6 +346,56 @@ def _bridge(pieces: List[Stroke], u8: np.ndarray, space: float, stem_thick: floa
     return out
 
 
+def _join_jogs(pieces: List[Stroke], u8: np.ndarray, stem_thick: float) -> List[Stroke]:
+    """ONE STEM PRINTED WITH A JOG (round 2, Litolff p1 Viola bar 42): the plate shows the stem's upper and lower halves a stem's width apart,
+    side by side over some rows, the ink between them too short a run to be an upright of its own -- so the page shows two uprights, each
+    sticking out one way.  They are one stroke where, over the rows they share, their ink is ONE piece of ink (no paper between them on at
+    least half of those rows) and together they are still no wider than a stem and a half.  Never two stems a head apart (a unison's two
+    stems have paper, or a head, between them)."""
+    pieces = sorted(pieces, key=lambda p: (p.y0, p.xc))
+    used = [False] * len(pieces)
+    out: List[Stroke] = []
+    for i, p in enumerate(pieces):
+        if used[i]:
+            continue
+        cur = p
+        used[i] = True
+        grew = True
+        while grew:
+            grew = False
+            for j, q in enumerate(pieces):
+                if used[j] or q.y0 <= cur.y0 or q.y0 > cur.y1 or q.y1 <= cur.y1:
+                    continue                                    # staggered only: q starts inside cur and runs on past its end
+                ya, yb = q.y0, cur.y1
+                rows = one = 0
+                wide = 0.0
+                for y in range(ya, yb + 1):
+                    a1, b1 = cur.cols(y)
+                    a2, b2 = q.cols(y)
+                    lo, hi = min(a1, a2), max(b1, b2)
+                    rows += 1
+                    wide = max(wide, hi - lo + 1)
+                    if u8[y, lo:hi + 1].all():
+                        one += 1
+                if rows < 3 or one < 0.5 * rows or wide > 2.6 * max(stem_thick, 3.0):
+                    continue
+                n = q.y1 - cur.y0 + 1
+                xa = np.full(n, -1, np.int32)
+                xb = np.full(n, -1, np.int32)
+                for y in range(cur.y0, q.y1 + 1):
+                    k = y - cur.y0
+                    cs = [c for c in ((cur.cols(y) if y <= cur.y1 else None), (q.cols(y) if y >= q.y0 else None)) if c is not None]
+                    xa[k] = min(c[0] for c in cs)
+                    xb[k] = max(c[1] for c in cs)
+                cur = Stroke(id=-1, y0=cur.y0, y1=q.y1, xa=xa, xb=xb, thick=(cur.thick * cur.length + q.thick * q.length) / float(cur.length + q.length),
+                             through=cur.through + q.through + ("jog",))
+                used[j] = True
+                grew = True
+                break
+        out.append(cur)
+    return out
+
+
 def _longest_zero(col: np.ndarray) -> int:
     best = run = 0
     for v in col:
@@ -325,7 +413,10 @@ def _hold_barlines(page: Page, barline_xs: Sequence[Tuple[float, float, float]])
         if not fills:
             continue
         for bx, by0, by1 in barline_xs:
-            if abs(bx - s.xc) <= max(4.0, 0.3 * st.space) and by0 - st.space <= st.top and by1 + st.space >= st.bottom:
+            # THE BARLINE'S OWN COLUMN (round 2): the stroke is the barline's where the barline read stands ON the stroke's ink, never merely
+            # near it -- the last note of a bar may carry a long stem a third of a space before its barline (Litolff p7 Viola bar 228: two
+            # stems held as barlines at 0.3 sp, their heads left with no stem).
+            if abs(bx - s.xc) <= BARLINE_ON_STEM_THICKS * max(s.thick, page.stem_thick) and by0 - st.space <= st.top and by1 + st.space >= st.bottom:
                 s.held = "barline"
                 break
 
@@ -355,16 +446,26 @@ def touch(page: Page, s: Stroke, box: Sequence[float]) -> Optional[Dict[str, Any
         return None
     sp = page.space_at((hx0 + hx1) / 2.0, (hy0 + hy1) / 2.0)
     ya, yb = int(np.floor(max(hy0, s.y0 - s.ext0))), int(np.ceil(min(hy1, s.y1 + s.ext1)))
-    if yb - ya + 1 < max(3.0, TOUCH_ROWS_HEAD_H * hh):
+    if yb - ya + 1 < 3:
         return None
     cx = (hx0 + hx1) / 2.0
     a0, b0 = s.cols((ya + yb) // 2)
     mid = (a0 + b0) / 2.0
     if not (hx0 - 0.45 * hw <= mid <= hx1 + 0.45 * hw):
         return None
+    if yb - ya + 1 < max(3.0, TOUCH_ROWS_HEAD_H * hh):
+        # too few shared rows for a stem that passes beside its head: only a stem that ENDS in the head may still touch it (below)
+        side = "left" if cx < mid else "right"
+        end = _end_touch(page, s, (hx0, hy0, hx1, hy1), -1 if side == "left" else 1, max(4, int(round(TOUCH_REACH_LINES * page.line_thick))))
+        return dict(end, side=side, overlap_rows=yb - ya + 1, inside=False) if end else None
     inside = ya < s.y0 or yb > s.y1                  # some of the rows are the stem's column INSIDE wider ink
     side = "left" if cx < mid else "right"             # the side of the STROKE the head stands on
     step = -1 if side == "left" else 1
+    for ba, bb in s.breaks:
+        # THE STEM STOPS AT THIS HEAD AND GOES ON PAST IT (page-facts 2026-12-16, the worn hollow head): the two pieces were joined through
+        # the head's own ink standing on the stem's line; the head is on the stem `by="break"` -- filed apart from a touch, it only narrows.
+        if min(bb, hy1) - max(ba, hy0) + 1 >= 0.5 * (bb - ba + 1):
+            return {"side": side, "rows": int(bb - ba + 1), "by": "break", "overlap_rows": yb - ya + 1, "inside": inside}
     need = max(4, int(round(TOUCH_REACH_LINES * page.line_thick)))
     hair = max(1, int(round(HEAD_HAIR_SP * sp)))
     rows_touch = rows_hair = 0
@@ -404,7 +505,65 @@ def touch(page: Page, s: Stroke, box: Sequence[float]) -> Optional[Dict[str, Any
         return {"side": side, "rows": rows_touch + rows_hair, "by": "hair", "overlap_rows": yb - ya + 1, "inside": inside}
     if rows_rim >= max(4, int(round(RIM_ROWS_HEAD_H * hh))):
         return {"side": side, "rows": rows_rim, "by": "rim", "overlap_rows": yb - ya + 1, "inside": inside}
+    end = _end_touch(page, s, (hx0, hy0, hx1, hy1), step, need)
+    if end:
+        return dict(end, side=side, overlap_rows=yb - ya + 1, inside=inside)
     return None
+
+
+def _end_touch(page: Page, s: Stroke, box: Tuple[float, float, float, float], step: int, need: int) -> Optional[Dict[str, Any]]:
+    """A STEM THAT ENDS IN ITS HEAD (round 2).  A slanted hollow head hangs on its stem by its tip: the stem stops inside the head's own rows
+    and the two inks meet over a few rows only (Litolff p2 Oboes bar 49: four rows), far fewer than a stem that passes beside a head shows.
+    So where the stroke's END lies inside the head's rows, the touch is asked AT THAT END, on the page's whole ink, off the staff lines' own
+    rows: along the last half space of the stroke, and on the rows just past its end, ink must run on from the stroke's edge into the head.
+    `by="end"`.  Never across paper; never a stroke that passes on beyond the head (that stroke is asked the passing question above)."""
+    hx0, hy0, hx1, hy1 = box
+    sp = page.space_at((hx0 + hx1) / 2.0, (hy0 + hy1) / 2.0)
+    st = page.staff_at((hx0 + hx1) / 2.0, (hy0 + hy1) / 2.0)
+    half = page.line_thick / 2.0 + 1.5
+
+    def on_a_line(y: int) -> bool:
+        if st is None or st.space <= 0:
+            return False
+        k = round((y - st.lines[0]) / st.space)
+        return abs(y - (st.lines[0] + k * st.space)) <= half
+
+    H, W = page.ink.shape
+    best = None
+    for end, away in ((s.y0, 1), (s.y1, -1)):              # `away`: the way the stroke runs on from this end
+        if not (hy0 - 1 <= end <= hy1 + 1):
+            continue
+        rows = 0
+        for i in range(int(round(END_ZONE_SP * sp))):
+            y = end + away * i
+            if not (hy0 <= y <= hy1) or not (s.y0 <= y <= s.y1):
+                break
+            if on_a_line(y):
+                continue
+            a, b = s.cols(y)
+            if _reach(page.ink[y], a if step < 0 else b, step, need) >= need:
+                rows += 1
+        cap = 0
+        a, b = s.cols(end)
+        edge = a if step < 0 else b
+        for i in (1, 2, 3):                                # the head's ink standing on the stem's end, a pixel to the side allowed
+            y = end - away * i
+            if not (0 <= y < H) or not (hy0 - 1 <= y <= hy1 + 1) or on_a_line(y):
+                continue
+            row = page.ink[y]
+            if _reach(row, edge, step, need) >= need or (0 <= edge + step < W and _reach(row, edge + step, step, need) >= need) \
+                    or _reach(row, edge - step, step, need + 1) >= need + 1:
+                cap += 1
+        if rows >= 1 and rows + cap >= END_ROWS_MIN and (best is None or rows + cap > best[0]):
+            best = (rows + cap, "top" if away > 0 else "bottom")
+    if best is None:
+        return None
+    # THE WEAKEST TOUCH ANSWERS ONLY WHERE THE CONVENTION AGREES (page fact: stem up -> the head stands left of it, stem down -> right): a
+    # stem that hangs DOWN from this head has the head on its right, one that rises from it has the head on its left.  The other way
+    # round the few rows are the next note's rim brushing a stem's foot (98 such second "stems" on Litolff's beamed runs, round 2).
+    if (best[1] == "top") != (step > 0):
+        return None
+    return {"rows": best[0], "by": "end", "stem_end": best[1]}
 
 
 @dataclasses.dataclass
@@ -426,6 +585,7 @@ def assemble(page: Page, heads: Sequence[Dict[str, Any]], boxes: Sequence[Dict[s
     stroke touches], "orphans": [stroke ids that touch no head and are no barline], "boxes": {key: {...}}}."""
     for s in page.strokes:
         s.heads = []
+    _bridge_at_heads(page, heads)
     by_head: Dict[str, List[int]] = {}
     for h in heads:
         hx0, hy0, hx1, hy1 = (float(v) for v in h["box"])
@@ -446,7 +606,64 @@ def assemble(page: Page, heads: Sequence[Dict[str, Any]], boxes: Sequence[Dict[s
                 continue
             s.heads.append(dict(t, key=h["key"], box=[hx0, hy0, hx1, hy1], past_up=up, past_down=down))
             by_head.setdefault(h["key"], []).append(s.id)
+    set_aside: Dict[str, Dict[str, Any]] = {}
+    # OF TWO UPRIGHTS AT ONE HEAD, THE ONE THAT STANDS AGAINST THE CONVENTION AND CARRIES NO OTHER HEAD IS NOT ITS STEM (round 2; page
+    # fact: stem up -> the head stands left of it, stem down -> right).  It is an accidental's own upright, the next note's stem brushing
+    # the head, a bracket.  Only where another upright at the head stands WITH the convention; never an upright with a second head on
+    # it (a chord's turned second stands on the "wrong" side of its own stem by rule).
+    for key, sids in list(by_head.items()):
+        if len(sids) < 2:
+            continue
+        conv = {}
+        for sid in sids:
+            h_ = next(h_ for h_ in page.strokes[sid].heads if h_["key"] == key)
+            sp_ = page.space_at((h_["box"][0] + h_["box"][2]) / 2.0, (h_["box"][1] + h_["box"][3]) / 2.0)
+            up_, down_ = h_["past_up"] >= PAST_HEAD_SP * sp_, h_["past_down"] >= PAST_HEAD_SP * sp_
+            conv[sid] = None if up_ and down_ else ((h_["side"] == "left") if up_ else (h_["side"] == "right"))
+        if not any(v is True for v in conv.values()):
+            continue
+        for sid in list(sids):
+            st_ = page.strokes[sid]
+            if conv[sid] is False and len(st_.heads) == 1:
+                st_.heads = []
+                sids.remove(sid)
+                page.not_stems[sid] = {"head": key, "why": "against_the_stem_convention_beside_a_stem_that_keeps_it"}
+    # TWO TOUCHING HEADS ARE TWO HEADS, NOT THREE (round 2, Probe DL: Litolff p9 Bassoon bars 278-279, p7 Horn bars 234 and 236).  Two heads
+    # a third apart on one side of a stem are one blot of ink, and the detector may draw a third box across the place they meet.  Heads on
+    # ONE side of a stem stand a third apart at the least, so three of them fill three spaces of the stem; where the ink the three boxes
+    # stand on is shorter than that (`THREE_HEADS_MIN_SP`, read on the ink beside the stem, top of the upper head to foot of the lower),
+    # the ink holds TWO heads and the three boxes stand on it: that is FILED on the middle box (`crowded`: the count by ink, the boxes).
+    # WHICH box is the one too many is not said here -- on his pages the note is tied to the middle box as often as not (35 of 85 on
+    # Litolff) -- it is the head counter's to say.  The same head boxed again from another staff's crop is one head.  Never where the
+    # ink is long enough for three (a real triad stays three).
+    for st_ in page.strokes:
+        if len(st_.heads) < 3:
+            continue
+        for side_ in ("left", "right"):
+            groups_: List[List[Dict[str, Any]]] = []
+            for h_ in sorted((h_ for h_ in st_.heads if h_["side"] == side_), key=lambda h_: (h_["box"][1] + h_["box"][3]) / 2.0):
+                for g_ in groups_:
+                    if any(_iou(o_["box"], h_["box"]) >= SAME_HEAD_IOU for o_ in g_):
+                        g_.append(h_)
+                        break
+                else:
+                    groups_.append([h_])
+            i_ = 0
+            while i_ + 2 < len(groups_):
+                a_, m_, b_ = groups_[i_], groups_[i_ + 1], groups_[i_ + 2]
+                sp_ = page.space_at(st_.xc, (m_[0]["box"][1] + m_[0]["box"][3]) / 2.0)
+                span = _ink_rows_beside(page, st_, side_, min(h_["box"][1] for h_ in a_), max(h_["box"][3] for h_ in b_),
+                                        max(h_["box"][2] - h_["box"][0] for h_ in a_ + m_ + b_), sp_)
+                if span is not None and span < THREE_HEADS_MIN_SP * sp_:
+                    for h_ in m_:
+                        set_aside[h_["key"]] = {"why": "three_boxes_on_the_ink_of_two_heads", "heads": [a_[0]["key"], b_[0]["key"]], "ink_rows_sp": round(span / sp_, 2), "stroke": st_.id,
+                                                "side": side_, "by": h_["by"], "heads_by_ink": 2, "boxes": [h2["key"] for g2 in (a_, m_, b_) for h2 in g2]}
+                    del groups_[i_ + 1]
+                else:
+                    i_ += 1
+    # (a set-aside box stays on its stem -- its ink does touch it -- with the mark beside it: whether it is a head is the head counter's to say)
     notes: List[Note] = []
+    spans: Dict[int, Tuple[float, float]] = {}
     for s in page.strokes:
         if not s.heads:
             continue
@@ -471,9 +688,109 @@ def assemble(page: Page, heads: Sequence[Dict[str, Any]], boxes: Sequence[Dict[s
             conv = foot["side"] == "right"
         tip = read_tip(page, s, free, top, bot) if free in ("top", "bottom") else {"kind": "not_read", "why": "no_free_end" if free is None else "heads_at_both_ends"}
         notes.append(Note(stroke=s.id, heads=s.heads, free=free, tip=tip, convention_ok=conv))
-    loose = [h["key"] for h in heads if h["key"] not in by_head]
+        spans[s.id] = (top, bot)
+    # A FLAG'S OWN TAIL IS NOT A SECOND STEM (round 2, Brahms p4 Trumpet bar 78, p1 Viola bar 9): on a short stem the flag curls back and
+    # touches its own head, and its tail is a thin upright that touches the head on the other side.  An upright whose ink lies inside the
+    # hook of another stem, and whose every head is that stem's too, is that stem's flag: it is filed so (`held="flag_of:<stem>"`) and
+    # carries no head.  Never an upright with a head of its own (the next note's stem, which a flag may touch).
+    by_stroke = {n_.stroke: n_ for n_ in notes}
+    for n_ in list(notes):
+        mine = {h_["key"] for h_ in n_.heads}
+        for b_ in n_.tip.get("right", []):
+            for o in (b_.get("hook") or {}).get("others", ()):
+                m_ = by_stroke.get(o)
+                if m_ is None or m_ is n_ or not {h_["key"] for h_ in m_.heads} <= mine:
+                    continue
+                page.strokes[o].held = "flag_of:%d" % n_.stroke
+                page.strokes[o].heads = []
+                notes.remove(m_)
+                del by_stroke[o]
+                for k_ in mine:
+                    if o in by_head.get(k_, ()):
+                        by_head[k_].remove(o)
+    # A BEAM IS TOLD BY ITS THICKNESS AGAINST THE PAGE'S OWN BEAMS (round 2): once every tip is read, the page's beam thickness is the middle one
+    # of the beams found; a band half as thick again as that is no single beam (two beams with no paper between, a letter, a head) and
+    # the tip is read again knowing it.  Fewer than `PAGE_BEAMS_MIN` beams on the page: no page size, the staff-space cut alone stands.
+    seen = [b_["rows"][1] - b_["rows"][0] + 1 for n_ in notes for b_ in n_.tip.get("left", []) + n_.tip.get("right", []) if b_["kind"] == "beam"]
+    page.beam_thick = float(np.median(seen)) if len(seen) >= PAGE_BEAMS_MIN else None
+    if page.beam_thick is not None:
+        for n_ in notes:
+            if any(b_["kind"] != "slab" and b_["rows"][1] - b_["rows"][0] + 1 > SLAB_BEAMS * page.beam_thick for b_ in n_.tip.get("left", []) + n_.tip.get("right", [])):
+                n_.tip = read_tip(page, page.strokes[n_.stroke], n_.free, spans[n_.stroke][0], spans[n_.stroke][1], page.beam_thick)
+    loose = [h["key"] for h in heads if not by_head.get(h["key"])]
     orphans = [s.id for s in page.strokes if not s.heads and not s.held]
-    return {"notes": notes, "head": by_head, "loose": loose, "orphans": orphans, "boxes": boxes_on_notes(page, notes, boxes)}
+    return {"notes": notes, "head": {k_: v_ for k_, v_ in by_head.items() if v_}, "loose": loose, "orphans": orphans, "boxes": boxes_on_notes(page, notes, boxes),
+            "crowded": set_aside, "not_stems": dict(page.not_stems)}
+
+
+def _ink_rows_beside(page: Page, s: Stroke, side: str, y_top: float, y_bot: float, width: float, sp: float) -> Optional[int]:
+    """The rows, first to last, on which head ink stands beside the stroke on `side` between two boxes' outer edges (a quarter space
+    of slack): ink that fills at least a third of a head's width next to the stem, read on the page less its thin level ink."""
+    H, W = page.solid.shape
+    ya, yb = max(0, int(y_top - 0.25 * sp)), min(H - 1, int(y_bot + 0.25 * sp))
+    need = max(3, int(round(width / 3.0)))
+    rows = []
+    for y in range(ya, yb + 1):
+        a, b = s.cols(y)
+        x0, x1 = (max(0, int(a - width)), a) if side == "left" else (b + 1, min(W, int(b + 1 + width)))
+        if int(page.solid[y, x0:x1].sum()) >= need:
+            rows.append(y)
+    if not rows:
+        return None
+    return rows[-1] - rows[0] + 1
+
+
+def _iou(a: Sequence[float], b: Sequence[float]) -> float:
+    ix = max(0.0, min(a[2], b[2]) - max(a[0], b[0]))
+    iy = max(0.0, min(a[3], b[3]) - max(a[1], b[1]))
+    u = (a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - ix * iy
+    return (ix * iy) / u if u > 0 else 0.0
+
+
+def _bridge_at_heads(page: Page, heads: Sequence[Dict[str, Any]]) -> int:
+    """SHATTERED INK IS BRIDGED OVER MORE THAN A HAIR ONLY AT A HEAD (module doc; round 2 builds it).  Two uprights in one line, one above
+    the other, the break between them no longer than a head is tall and lying on a head box's own rows, and INK standing on the stem's line
+    inside the break (the head's own: a worn hollow head whose stem stops at it and goes on below, Litolff p3 Horn bars 102-103) are ONE
+    stem.  Never across a break that is all paper; never two strokes a stem's width apart; never past the head's rows."""
+    n = 0
+    tol = max(2.0, page.stem_thick)
+    H, W = page.ink.shape
+    for h in heads:
+        hx0, hy0, hx1, hy1 = (float(v) for v in h["box"])
+        sp = page.space_at((hx0 + hx1) / 2.0, (hy0 + hy1) / 2.0)
+        pad_y, pad_x = int(round(0.6 * sp)), int(round(0.3 * (hx1 - hx0)))
+        ids = [int(v) - 1 for v in np.unique(page.labels[max(0, int(hy0) - pad_y):int(hy1) + pad_y + 1, max(0, int(hx0) - pad_x):int(hx1) + pad_x + 1]) if v]
+        cand = [page.strokes[i] for i in ids if not page.strokes[i].held]
+        done = False
+        for A in cand:
+            if done:
+                break
+            for B in cand:
+                gap = B.y0 - A.y1 - 1
+                if A is B or gap <= HAIR_SP * sp or gap > BREAK_MAX_SP * sp:
+                    continue
+                if A.y1 < hy0 - 0.35 * sp or B.y0 > hy1 + 0.35 * sp:
+                    continue                                    # the break is not at this head
+                a1, b1 = A.cols(A.y1)
+                a2, b2 = B.cols(B.y0)
+                if abs((a1 + b1) / 2.0 - (a2 + b2) / 2.0) > tol:
+                    continue
+                x0, x1 = max(0, min(a1, a2)), min(W - 1, max(b1, b2))
+                inked = int(page.ink[A.y1 + 1:B.y0, x0:x1 + 1].any(axis=1).sum())
+                if inked < BREAK_INK_SHARE * gap:
+                    continue
+                ga = np.linspace(a1, a2, gap + 2)[1:-1].round().astype(np.int32)
+                gb = np.linspace(b1, b2, gap + 2)[1:-1].round().astype(np.int32)
+                A.breaks = A.breaks + [(A.y1 + 1, B.y0 - 1)] + B.breaks
+                A.xa, A.xb = np.concatenate([A.xa, ga, B.xa]), np.concatenate([A.xb, gb, B.xb])
+                A.thick = (A.thick * A.length + B.thick * B.length) / float(A.length + B.length)
+                A.y1, A.ext1, A.through = B.y1, B.ext1, A.through + B.through + ("head",)
+                page.labels[page.labels == B.id + 1] = A.id + 1
+                B.held = "joined_to:%d" % A.id
+                n += 1
+                done = True
+                break
+    return n
 
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -506,6 +823,7 @@ def _trace(page: Page, own: int, x: int, ya: int, yb: int, step: int, band_min: 
     lim = int(TRACE_MAX_SP * sp)
     thick0 = yb - ya + 1
     thin_end = False
+    thicks: List[int] = []
     while 0 <= x + step < w and n < lim:
         x += step
         lo, hi = max(0, ya - 3), min(h - 1, yb + 3)
@@ -536,16 +854,25 @@ def _trace(page: Page, own: int, x: int, ya: int, yb: int, step: int, band_min: 
             break
         ya, yb = a, b
         n += 1
+        thicks.append(b - a + 1)
         lab = page.labels[max(0, ya - 2):yb + 3, x]
         for v in np.unique(lab):
             o = int(v) - 1
             if v and o != own and o not in seen:
                 seen.add(o)
                 met.append((o, n))
-    return {"run_px": n, "run_sp": round(n / sp, 2), "met": met, "tapers": thin_end, "end_rows": [int(ya), int(yb)]}
+    # ONE THICKNESS from this stem to the first stem met (or over the whole run where none is met)
+    upto = met[0][1] if met else n
+    th = np.asarray(thicks[:max(1, upto)], float)
+    steady = True
+    if th.size >= 4:
+        lo, hi = np.percentile(th, 10), np.percentile(th, 90)
+        steady = bool(hi - lo <= max(3.0, STEADY_SHARE * float(np.median(th))))
+    return {"run_px": n, "run_sp": round(n / sp, 2), "met": met, "tapers": thin_end, "end_rows": [int(ya), int(yb)], "steady": steady,
+            "thick_spread": None if th.size < 4 else [round(float(np.percentile(th, 10)), 1), round(float(np.median(th)), 1), round(float(np.percentile(th, 90)), 1), int(th.size)]}
 
 
-def read_tip(page: Page, s: Stroke, free: str, heads_top: float, heads_bottom: float) -> Dict[str, Any]:
+def read_tip(page: Page, s: Stroke, free: str, heads_top: float, heads_bottom: float, beam_thick: Optional[float] = None) -> Dict[str, Any]:
     """What hangs at the free end of a joined stem, each side read on its own: thick bands beside the stem (never the
     page's thin level ink), each followed away from the stem.  A band that runs on to another upright is a BEAM; a
     band on the RIGHT that reaches none and stops short is a HOOK (a flag); a short band on the left alone, or bands
@@ -559,6 +886,11 @@ def read_tip(page: Page, s: Stroke, free: str, heads_top: float, heads_bottom: f
     # near edge lies within that hair of the end (`gap`), never across more paper.
     out_past = hair + int(round(1.3 * sp))
     end = s.y0 if free == "top" else s.y1
+    # BREITKOPF SHATTERS A STEM JUST UNDER ITS FLAG (round 2, Brahms p1 Flute bar 9): a hair of white cuts the stem below the flag's root,
+    # so the upright the page shows stops short and the flag hangs wholly past its end.  The stem's own line is followed on past the
+    # stroke's end -- ink on the stem's own columns, across at most ONE hair of paper -- and the stem is read as ending where that ink ends.
+    on = _line_runs_on(page, s, free, hair, out_past)
+    y0e, y1e = (s.y0 - on, s.y1) if free == "top" else (s.y0, s.y1 + on)
     if free == "top":
         r0 = max(0, s.y0 - out_past)
         r1 = int(min(s.y0 + zone, heads_top - 0.25 * sp))
@@ -592,23 +924,45 @@ def read_tip(page: Page, s: Stroke, free: str, heads_top: float, heads_bottom: f
             t = rb - ra + 1
             if t < band_min:
                 continue
-            gap = (s.y0 - rb - 1) if free == "top" else (ra - s.y1 - 1)     # paper between the stroke's end and the band
-            if gap > hair:
-                continue
-            joined = False
+            # PAPER BETWEEN THE STEM'S END AND THE BAND IS MEASURED ON THE STEM'S OWN LINE (round 2).  A stem broken by a hair of white a
+            # little short of its beam leaves a stub of its own ink between the break and the beam (Litolff p1 Violin II bars 42, 44): the
+            # distance in rows is more than a hair, the PAPER is not.  And a band past the stem's end is this stem's only where the band's
+            # ink STANDS ON the stem's line (a beam lies across the top of its stem); a letter beside the end does not (p1 Cello bar 19).
+            ea, eb = s.cols(end)
+            beyond = (rb < y0e) if free == "top" else (ra > y1e)
+            if beyond:
+                between = range(rb + 1, y0e) if free == "top" else range(y1e + 1, ra)
+                gap = sum(1 for y in between if not page.ink[y, ea:eb + 1].any())
+                if gap > hair:
+                    continue
+                k = max(3, t // 3)
+                near = range(rb - k + 1, rb + 1) if free == "top" else range(ra, ra + k)
+                if sum(1 for y in near if page.ink[y, ea:eb + 1].any()) < 0.5 * k:
+                    continue
+            else:
+                gap = 0
+            # joined to the stem by ink on the page itself along the band's own rows; a hair of paper is allowed only to a band that runs
+            # on to another stem (LITOLFF SHATTERS: a beam's end may stop a hair short of its first stem, p8 Flute bar 247)
+            paper = None
             for y in range(ra, rb + 1):
                 e = s.cols(y)[0 if step < 0 else 1]
                 lo_x, hi_x = (x, e) if step < 0 else (e, x)
-                if page.ink[y, lo_x:hi_x + 1].all():
-                    joined = True
-                    break
-            if not joined:
+                white = int((~page.ink[y, lo_x:hi_x + 1]).sum())
+                if paper is None or white < paper:
+                    paper = white
+                    if white == 0:
+                        break
+            if paper is None or paper > hair:
                 continue
             tr = _trace(page, s.id, x, ra, rb, step, band_min, sp)
             run_sp = tr["run_sp"] + PROBE_SP
-            stems_met = [m for m in tr["met"] if page.strokes[m[0]].heads]
-            if t > 1.25 * sp:
-                kind = "slab"                               # thicker than a beam: a head, two beams with no paper between, a clef
+            # BEAMED NOTES STAND AT LEAST A HEAD APART (round 2): an upright met nearer than that is an accidental's own upright, a letter, the
+            # other stem of a unison -- never the next note of a beam (Brahms p4 Contrabass bar 64: a sharp's crossbar from the stem to the sharp).
+            stems_met = [m for m in tr["met"] if page.strokes[m[0]].heads and (m[1] / sp + PROBE_SP) >= BEAM_NEXT_STEM_MIN_SP]
+            if paper > 0 and not stems_met:
+                continue
+            if t > 1.25 * sp or (beam_thick is not None and t > SLAB_BEAMS * beam_thick):
+                kind = "slab"                               # thicker than a beam (the PAGE'S OWN beams, where enough were read): a head, two beams with no paper between, a letter
             elif stems_met:
                 kind = "beam"                               # A BEAM RUNS FROM STEM TO STEM: it reaches an upright with a head on it
             elif run_sp >= BEAM_RUN_SP and not tr["tapers"]:
@@ -621,35 +975,194 @@ def read_tip(page: Page, s: Stroke, free: str, heads_top: float, heads_bottom: f
                 continue
             # A FLAG OR BEAM HANGS ON THE STEM: its ink lies beside the stem's own rows.  Ink past the stem's end (a
             # word under a down-stem, the next voice) is the stem's only as a beam that reaches another stem.
-            on_stem = min(rb, s.y1) - max(ra, s.y0) + 1
+            on_stem = min(rb, y1e) - max(ra, y0e) + 1
             if on_stem < 0.5 * t and not stems_met:
                 continue
-            sides[side].append({"rows": [int(ra), int(rb)], "thick_sp": round(t / sp, 2), "run_sp": round(run_sp, 2), "met": [m[0] for m in stems_met], "met_other": len(tr["met"]) - len(stems_met),
-                                "tapers": tr["tapers"], "kind": kind, "gap_px": max(0, int(gap))})
+            band = {"rows": [int(ra), int(rb)], "thick_sp": round(t / sp, 2), "run_sp": round(run_sp, 2), "met": [m[0] for m in stems_met], "met_other": len(tr["met"]) - len(stems_met),
+                    "tapers": tr["tapers"], "kind": kind, "gap_px": max(0, int(gap)), "beyond": bool(beyond), "paper_px": int(paper), "steady": tr["steady"], "thick_spread": tr["thick_spread"]}
+            if kind == "hook":
+                band["hook"] = _hook(page, s, free, x, ra, rb, sp, y0e, y1e, (heads_top - 0.25 * sp) if free == "top" else (heads_bottom + 0.25 * sp))
+            sides[side].append(band)
+    # A BAND WHOLLY PAST THE STEM'S END counts only where nothing hangs beside the stem's own rows: with a beam of its own on its rows, a
+    # band a hair past the end is the next voice's facing beam (Litolff p3 Clarinet bar 111), not a level of this one.
+    for side in ("left", "right"):
+        if any(not b_["beyond"] and b_["kind"] == "beam" for b_ in sides["left"] + sides["right"]):
+            sides[side] = [b_ for b_ in sides[side] if not b_["beyond"]]
     L, R = sides["left"], sides["right"]
-    n_beam = max(sum(1 for b in L if b["kind"] == "beam"), sum(1 for b in R if b["kind"] == "beam"))
-    stubs = max(sum(1 for b in L if b["kind"] == "stub"), 0)
-    hooks = sum(1 for b in R if b["kind"] == "hook")
-    slab = any(b["kind"] == "slab" for b in L + R)
-    longs = sum(1 for b in L + R if b["kind"] == "long")
-    out: Dict[str, Any] = {"left": L, "right": R, "zone": [int(r0), int(r1)], "band_min_px": round(band_min, 1)}
+    out: Dict[str, Any] = {"left": L, "right": R, "zone": [int(r0), int(r1)], "band_min_px": round(band_min, 1), "line_runs_on": int(on)}
+    # THE BEAMS OF ONE STEM ARE COUNTED ONCE, ACROSS BOTH ITS SIDES (round 2): a band left of the stem and a band right of it on the same rows
+    # are one beam passing the stem.  A level is FULL where one of its bands runs on to another stem.  A level that is only short bands is
+    # a PARTIAL beam, and counts only on the HEAD side of a full beam, next to it, about as thick, and at least most of a head long: the
+    # first beam is the outermost, further beams are added toward the heads.  A short band beyond the full beam (a word under it,
+    # Litolff p1 Oboes bar 18), far from it down by the head (an accidental, the next head: p3 Clarinet bar 153), or a speck beside it
+    # (p5 Cello bar 156) is no level.  Sizes: this stem's own beam.
+    groups: List[Dict[str, Any]] = []
+    for b_ in sorted((b_ for b_ in L + R if b_["kind"] in ("beam", "stub", "hook")), key=lambda b_: b_["rows"][0]):
+        for g in groups:
+            if min(g["rows"][1], b_["rows"][1]) - max(g["rows"][0], b_["rows"][0]) + 1 >= 0.5 * min(g["rows"][1] - g["rows"][0], b_["rows"][1] - b_["rows"][0]):
+                g["bands"].append(b_)
+                g["rows"] = [min(g["rows"][0], b_["rows"][0]), max(g["rows"][1], b_["rows"][1])]
+                break
+        else:
+            groups.append({"rows": list(b_["rows"]), "bands": [b_]})
+    fulls = [g for g in groups if any(b_["kind"] == "beam" for b_ in g["bands"])]
+    full = len(fulls)
+    counted = list(fulls)
+    if fulls:
+        bt = float(np.median([b_["rows"][1] - b_["rows"][0] + 1 for g in fulls for b_ in g["bands"] if b_["kind"] == "beam"]))
+        for g in sorted((g for g in groups if g not in fulls), key=lambda g: g["rows"][0], reverse=(free == "bottom")):
+            inner = max(c["rows"][1] for c in counted) if free == "top" else min(c["rows"][0] for c in counted)
+            head_side = g["rows"][0] > inner if free == "top" else g["rows"][1] < inner
+            apart = (g["rows"][0] - inner - 1) if free == "top" else (inner - g["rows"][1] - 1)
+            tb = float(np.median([b_["rows"][1] - b_["rows"][0] + 1 for b_ in g["bands"]]))
+            run = max(b_["run_sp"] for b_ in g["bands"])
+            if head_side and -0.25 * bt <= apart <= PARTIAL_APART_BEAMS * bt and PARTIAL_THICK_LO * bt <= tb <= PARTIAL_THICK_HI * bt and run >= PARTIAL_RUN_MIN_SP:
+                counted.append(g)
+                for b_ in g["bands"]:
+                    b_["counted"] = True
+    levels = [len(counted)]
+    slab = any(b_["kind"] == "slab" for b_ in L + R)
+    longs = sum(1 for b_ in L + R if b_["kind"] == "long")
+    hooks = [b_ for b_ in R if b_["kind"] == "hook"]
+    stubs = [b_ for b_ in L if b_["kind"] == "stub"]
     if slab:
         out.update(kind="cannot_tell", why="a_slab_at_the_tip")
-    elif n_beam:
-        # a short band beside a counted beam is a partial beam of the same stem (the dotted figure's sixteenth)
-        per_side = [sum(1 for b in side if b["kind"] in ("beam", "stub", "hook")) for side in (L, R)]
-        out.update(kind="beam", levels=max(per_side), full=n_beam)
+    elif full:
+        out.update(kind="beam", levels=max(levels), full=full)
     elif longs:
         out.update(kind="cannot_tell", why="a_long_band_reaches_no_stem")
-    elif hooks and not L:
-        out.update(kind="flag", hooks=hooks)
     elif hooks and L:
         out.update(kind="cannot_tell", why="ink_on_both_sides_reaches_no_stem")
+    elif hooks:
+        # A FLAG IS ROOTED AT ITS STEM'S END AND FALLS BACK TOWARD THE HEAD (round 2).  Ink that touches the stem lower down (a slur's
+        # end, a tie, the next head), that goes on past the stem's end (a word under a down-stem: sf, p, arco), or that crosses to the
+        # stem's left, is not a flag -- and is never "bare" either: the tip cannot be told ([2.8]).
+        bad = [h_["hook"]["why"] for h_ in hooks if not h_["hook"]["ok"]]
+        if bad:
+            out.update(kind="cannot_tell", why="ink_on_the_right_is_no_flag:" + bad[0])
+        elif len(hooks) > 1 and len({tuple(h_["hook"]["rows"]) for h_ in hooks}) < len(hooks):
+            # two thick stretches of ONE piece of ink: one flag met twice (a slur's end run into it, Brahms p4 Contrabass bar 78) or two
+            # flags grown together -- both fit
+            out.update(kind="cannot_tell", why="two_bands_of_one_piece_of_ink_on_the_right")
+        else:
+            out.update(kind="flag", hooks=len(hooks))
     elif stubs:
         out.update(kind="cannot_tell", why="a_short_band_on_the_left_alone")
     else:
         out.update(kind="bare")
     return out
+
+
+def _line_runs_on(page: Page, s: Stroke, free: str, hair: int, cap: int) -> int:
+    """How many rows the stem's own line runs on past the stroke's free end: ink on the stroke's own end columns (most of their width),
+    across at most one hair of paper.  0 where the first ink lies further off than a hair, or none."""
+    H = page.ink.shape[0]
+    end = s.y0 if free == "top" else s.y1
+    step = -1 if free == "top" else 1
+    a, b = s.cols(end)
+    need = max(1, int(np.ceil(0.5 * (b - a + 1))))
+    white = last = 0
+    for i in range(1, cap + 1):
+        y = end + step * i
+        if not (0 <= y < H):
+            break
+        if int(page.ink[y, a:b + 1].sum()) >= need:
+            last = i
+        elif last:
+            break                   # paper AFTER the line's ink: the line has ended (what lies past it is the next voice's, Litolff p3 Clarinet bar 111)
+        else:
+            white += 1              # the break that ended the stroke: one hair of paper, directly at its end
+            if white > hair:
+                break
+    return last
+
+
+def _hook(page: Page, s: Stroke, free: str, x: int, ra: int, rb: int, sp: float, y0e: Optional[int] = None, y1e: Optional[int] = None,
+          head_edge: Optional[float] = None) -> Dict[str, Any]:
+    """The ink a hook belongs to, right of the stem: where it is rooted on the stem, how far it goes past the stem's end, how wide and
+    tall it is, and whether ink crosses to the stem's left at its root.  Read on the page less its thin level ink."""
+    H, W = page.solid.shape
+    sy0 = s.y0 if y0e is None else int(y0e)             # the stem's ends, its own line followed past a hair of paper (`_line_runs_on`)
+    sy1 = s.y1 if y1e is None else int(y1e)
+    end = sy0 if free == "top" else sy1
+    ea, eb = s.cols(end)
+    past = int(round(HOOK_WINDOW_PAST_SP * sp))
+    back = int(round(HOOK_WINDOW_BACK_SP * sp))
+    wide = int(round(HOOK_WINDOW_WIDE_SP * sp))
+    y0, y1 = (end - past, end + back) if free == "top" else (end - back, end + past)
+    # the window stops a quarter space short of the stem's own heads: on a short stem the flag's tail comes back to the head (Brahms), and
+    # where the window is cut by the head the hook's far end cannot be asked whether it is open
+    cut_by_head = False
+    if head_edge is not None:
+        if free == "top" and head_edge < y1:
+            y1, cut_by_head = int(head_edge), True
+        elif free == "bottom" and head_edge > y0:
+            y0, cut_by_head = int(head_edge), True
+    y0, y1 = max(0, y0), min(H - 1, y1)
+    if y1 - y0 < 3:
+        return {"ok": False, "why": "no_room_at_the_tip"}
+    x0 = max(0, min(ea, eb) - 1)
+    x1 = min(W - 1, eb + wide)
+    win = page.solid[y0:y1 + 1, x0:x1 + 1].astype(np.uint8).copy()
+    # the stem's own column, and everything left of it, is cut out: the hook's ink is what hangs right of the stem
+    edge = np.zeros(y1 - y0 + 1, np.int32)
+    for y in range(y0, y1 + 1):
+        e = s.cols(y)[1] if sy0 <= y <= sy1 else eb
+        edge[y - y0] = e - x0
+        win[y - y0, :max(0, e - x0 + 1)] = 0
+    n, lab = cv2.connectedComponents(win, connectivity=8)
+    px = min(max(x - x0, 0), win.shape[1] - 1)
+    ids = [int(v) for v in np.unique(lab[max(0, ra - y0):rb - y0 + 1, px]) if v]
+    if not ids:
+        return {"ok": False, "why": "no_ink_found"}
+    cid = max(ids, key=lambda i: int((lab[max(0, ra - y0):rb - y0 + 1, px] == i).sum()))
+    comp = lab == cid
+    ys, xs = np.nonzero(comp)
+    top, bot, right = int(ys.min()) + y0, int(ys.max()) + y0, int(xs.max()) + x0
+    # the rows where it touches the stem's right edge (only along the stem's own rows)
+    root = [y for y in range(max(y0, sy0), min(y1, sy1) + 1) if edge[y - y0] + 1 < win.shape[1] and comp[y - y0, edge[y - y0] + 1]]
+    if free == "top":
+        beyond = max(0, sy0 - top)
+        root_from_end = (min(root) - sy0) if root else None
+        runs_back = bot - sy0
+        open_end = cut_by_head or bot < y1 - 1
+    else:
+        beyond = max(0, bot - sy1)
+        root_from_end = (sy1 - max(root)) if root else None
+        runs_back = sy1 - top
+        open_end = cut_by_head or top > y0 + 1
+    # ink crossing to the stem's LEFT beside the root rows (whole ink, off the staff lines' own rows)
+    st = page.staff_at(s.xc, end)
+    half = page.line_thick / 2.0 + 1.5
+    need = max(4, int(round(TOUCH_REACH_LINES * page.line_thick)))
+    left = 0
+    for y in (root[:int(round(0.6 * sp))] if free == "top" else root[-int(round(0.6 * sp)):]):
+        if st is not None and st.space > 0:
+            k = round((y - st.lines[0]) / st.space)
+            if abs(y - (st.lines[0] + k * st.space)) <= half:
+                continue
+        if _reach(page.ink[y], s.cols(y)[0], -1, need) >= need:
+            left += 1
+    others = sorted(int(v) - 1 for v in np.unique(page.labels[y0:y1 + 1, x0:x1 + 1][comp]) if v and int(v) - 1 != s.id)
+    rec = {"rows": [top, bot], "others": others, "right_px": right - eb, "beyond_sp": round(beyond / sp, 2), "root_from_end_sp": None if root_from_end is None else round(root_from_end / sp, 2),
+           "runs_back_sp": round(runs_back / sp, 2), "wide_sp": round((right - eb) / sp, 2), "open_end": bool(open_end), "left_rows": left}
+    if root_from_end is None:
+        why = "not_joined_to_the_stem"
+    elif root_from_end > HOOK_ROOT_SP * sp:
+        why = "rooted_below_the_stems_end"
+    elif beyond > HOOK_BEYOND_SP * sp:
+        why = "goes_on_past_the_stems_end"
+    elif right >= x1 - 1:
+        why = "runs_on_to_the_right"
+    elif not open_end:
+        why = "runs_on_along_the_stem"
+    elif left >= HOOK_LEFT_SP * sp:
+        why = "ink_crosses_to_the_left"
+    elif runs_back < HOOK_BACK_MIN_SP * sp and not (cut_by_head and ((bot >= y1 - 1) if free == "top" else (top <= y0 + 1))):
+        why = "too_short_to_be_a_flag"
+    else:
+        why = None
+    return dict(rec, ok=why is None, why=why)
 
 
 # ---------------------------------------------------------------------------------------------------------------------
