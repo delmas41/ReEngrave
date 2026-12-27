@@ -295,6 +295,33 @@ def _other_staff_sign_enabled() -> bool:
 OTHER_STAFF_SIGN_SWITCH = Switch("OMR_OTHER_STAFF_SIGN", _other_staff_sign_enabled)
 
 
+def _sign_two_readings_enabled() -> bool:
+    """ROADMAP 2.690 rule 1: `OMR_SIGN_TWO_READINGS` (built OFF, an allow-list), read where it is defined, `sign_two_readings.enabled`."""
+    from . import sign_two_readings as _ST
+    return _ST.enabled()
+
+
+SIGN_TWO_READINGS_SWITCH = Switch("OMR_SIGN_TWO_READINGS", _sign_two_readings_enabled)
+
+
+def _flat_bowl_too_tall_enabled() -> bool:
+    """ROADMAP 2.690 rule 2: `OMR_FLAT_BOWL_TOO_TALL` (built OFF, an allow-list), read where it is defined, `sign_two_readings.tall_bowl_enabled`."""
+    from . import sign_two_readings as _ST
+    return _ST.tall_bowl_enabled()
+
+
+FLAT_BOWL_TOO_TALL_SWITCH = Switch("OMR_FLAT_BOWL_TOO_TALL", _flat_bowl_too_tall_enabled)
+
+
+def _sharp_uprights_too_short_enabled() -> bool:
+    """ROADMAP 2.690 rule 3: `OMR_SHARP_UPRIGHTS_TOO_SHORT` (built OFF, an allow-list), read where it is defined, `sign_two_readings.short_uprights_enabled`."""
+    from . import sign_two_readings as _ST
+    return _ST.short_uprights_enabled()
+
+
+SHARP_UPRIGHTS_TOO_SHORT_SWITCH = Switch("OMR_SHARP_UPRIGHTS_TOO_SHORT", _sharp_uprights_too_short_enabled)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # The vocabulary
 # ─────────────────────────────────────────────────────────────────────────────
@@ -393,6 +420,16 @@ class Inference(str, Enum):
     #: Written GUESSED (blue), both spellings carried, the signed one first.
     CHOOSE_SIGNED_SPELLING = "choose_signed_spelling"
     CHOOSE_OTHER_STAFF_SIGN = "choose_other_staff_sign"
+    #: ROADMAP 2.690 rule 1. An alteration EVALUATE left NARROWED between the sign a boxed sign's strokes named and the one other sign its
+    #: whole shape on the page and the detector's class both name, collapsed to the latter -- one of the two it kept. Written GUESSED (blue),
+    #: both spellings carried, the chosen first.
+    CHOOSE_SIGN_TWO_READINGS = "choose_sign_two_readings"
+    #: ROADMAP 2.690 rule 2. An alteration EVALUATE left NARROWED between the flat a boxed sign's strokes named on a bowl taller than a
+    #: flat's and the other sign the detector names, collapsed to the latter. Written GUESSED (blue), both spellings carried.
+    CHOOSE_FLAT_BOWL_TOO_TALL = "choose_flat_bowl_too_tall"
+    #: ROADMAP 2.690 rule 3. An alteration EVALUATE left NARROWED between the sharp a boxed sign's strokes named on two level uprights
+    #: shorter than a sharp's and the other sign the detector names, collapsed to the latter. Written GUESSED (blue), both spellings carried.
+    CHOOSE_SHARP_UPRIGHTS_TOO_SHORT = "choose_sharp_uprights_too_short"
 
 
 #: The only prior states an inference may speak into.

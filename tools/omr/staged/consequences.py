@@ -2884,6 +2884,132 @@ def apply_sign_read_before_its_note(log: Log, subject: Subject, sign: Verdict) -
     return out
 
 
+@rule(consequence=Consequence.NARROW_SIGN_TWO_READINGS,
+      cause=Q.SIGN_BEFORE_NOTE, effect=Q.ACCIDENTAL, scope=Kind.GLYPH,
+      fires_unsettled=True,     # its cause is the reading 2.653 SET ASIDE (ABSTAINED `a_sign_is_already_written`); switched off it returns []
+      bound="Files a NARROWING only, between the sign a note's one boxed sign was read as by its strokes and the one other sign its whole "
+            "shape on the page and the detector's class both name -- on that note and on the later notes of the SAME CELL whose standing "
+            "spelling was carried from that very sign. Never decides, never moves, adds or re-pitches a note, never touches a note whose "
+            "standing spelling is not that boxed sign's, never where two boxed signs are tied to the note, never leaves the cell.")
+def narrow_sign_two_readings(log: Log, subject: Subject, set_aside: Verdict) -> List[Verdict]:
+    """ROADMAP 2.690 rule 1 (switch `OMR_SIGN_TWO_READINGS`, built OFF: returns [] switched off). One boxed sign is tied to this note and its
+    strokes named its kind; the page's whole-shape reading of the same ink (2.653) was set aside because a sign was already written, and it
+    read ANOTHER sign -- the one the detector's class names too. Two signs fit, so the spelling `apply_printed_accidental` wrote no longer
+    FOLLOWS: EVALUATE goes silent between them -- NARROWED -- and INFER chooses (`inferences.choose_sign_two_readings`, labelled). The rule's
+    arithmetic, its nevers and the ink/box of every value: `sign_two_readings`.
+
+    ⚠️ IT RUNS AFTER EVERY SIGN'S RULE: caused by `Q.SIGN_BEFORE_NOTE` and registered after `apply_sign_read_before_its_note`, so every boxed
+    sign with its carry and every sign read from the ink are on the record; only a note whose STANDING spelling is this boxed sign's own
+    (`apply_printed_accidental`, `accidental_glyph` = the sign) is narrowed -- a nearer sign's note is left alone.
+    ⚠️ NOT BROUGHT BACK AFTER INFER: where `apply_printed_accidental` is re-run over a bar for a head INFER pitched (2.374), it writes the
+    strokes' sign again over INFER's choice and the note is as it is with the switch off (the strokes' sign first, blue by 2.201's guess)."""
+    from . import sign_two_readings as _ST
+    if not _ST.enabled() or set_aside.outcome is not Outcome.ABSTAINED or set_aside.reason != _ST.SET_ASIDE_REASON:
+        return []
+    cell = subject.at(Kind.CELL)
+    if cell is None:
+        return []
+    key = subject.to_key()
+    tied = [o for o in _standing(log, cell, Q.ACCIDENTAL_OWNER) if o.outcome is Outcome.DECIDED and o.value == key]
+    if len(tied) != 1:
+        return []
+    owner = tied[0]
+    got = _ST.other_reading(owner.detail, set_aside.detail)
+    if got is None:
+        return []
+    return _reopen_notes_of_sign(log, cell, key, owner, got, decider=_ST.DECIDER, reason_open=_ST.REASON_OPEN,
+                                 reason_follows=_ST.REASON_FOLLOWS, basis_first=(set_aside.id,), words=_ST.RULE_WORDS)
+
+
+def _reopen_notes_of_sign(log: Log, cell: Subject, key: str, owner: Verdict, got: Dict[str, Any], *, decider: str, reason_open: str,
+                          reason_follows: str, basis_first: Tuple[str, ...], words: str) -> List[Verdict]:
+    """ROADMAP 2.690 (rules 1 and 2, both built OFF): the notes of `cell` whose STANDING spelling is the boxed sign `owner` ties to the note
+    `key` -- that note and the later notes `apply_printed_accidental` carried it to -- each NARROWED between `got["others"]` and
+    `got["strokes"]`. Nothing where the note's own standing spelling is not that sign's (a nearer sign, an inferred letter)."""
+    sign_key = owner.subject.to_key()
+    governed = [v for v in _standing(log, cell, Q.ACCIDENTAL)
+                if v.outcome is Outcome.DECIDED and v.decider == "apply_printed_accidental" and v.value == got["strokes"]
+                and (v.detail or {}).get("accidental_glyph") == sign_key]
+    if not any(v.subject.to_key() == key for v in governed):
+        return []                               # the note's standing spelling is not this sign's: nothing of this rule's to reopen
+    out: List[Verdict] = []
+    for v in governed:
+        own = v.subject.to_key() == key
+        basis = tuple(dict.fromkeys(tuple(basis_first) + (owner.id, v.id)))
+        out.append(log.record(Verdict(
+            id=log._next_id("vrd"), subject=v.subject, quantity=Q.ACCIDENTAL, outcome=Outcome.NARROWED, value=None,
+            decider=decider, reason=reason_open if own else reason_follows, considered=basis, basis=basis,
+            candidates=(Candidate(got["others"], 1.0), Candidate(got["strokes"], 1.0)),
+            supersedes=v.id,
+            detail={"strokes_alteration": got["strokes"], "others_alteration": got["others"], "accidental_glyph": sign_key,
+                    "sign_before": key, "strokes_why": got["strokes_why"], "strokes_margin": got["strokes_margin"],
+                    "ink_candidates": got["ink_candidates"], "bowl_h_sp": got.get("bowl_h_sp"), "upright_sp": got.get("upright_sp"),
+                    "printed": bool((v.detail or {}).get("printed")), "read_from": "ink", "rule": words})))
+    return out
+
+
+def _narrow_boxed_sign_by_its_size(log: Log, owner: Verdict, reader, *, decider: str, reason_open: str, reason_follows: str,
+                                   words: str) -> List[Verdict]:
+    """ROADMAP 2.690 rules 2 and 3 (both built OFF; the callers return [] switched off): `reader` (a pure function of
+    `sign_two_readings`) is given the tied sign's own figures and HOW MANY boxed signs are tied to its note -- it answers only for a
+    note with one -- and where it names another sign the notes whose standing spelling is that sign's are reopened."""
+    if owner.outcome is not Outcome.DECIDED or not isinstance(owner.value, str):
+        return []
+    head = Subject.from_key(owner.value)
+    cell = head.at(Kind.CELL)
+    if cell is None:
+        return []
+    tied = [o for o in _standing(log, cell, Q.ACCIDENTAL_OWNER) if o.outcome is Outcome.DECIDED and o.value == owner.value]
+    got = reader(owner.detail, signs_on_the_note=len(tied))
+    if got is None:
+        return []
+    return _reopen_notes_of_sign(log, cell, owner.value, owner, got, decider=decider, reason_open=reason_open,
+                                 reason_follows=reason_follows, basis_first=(), words=words)
+
+
+@rule(consequence=Consequence.NARROW_FLAT_BOWL_TOO_TALL,
+      cause=Q.ACCIDENTAL_OWNER, effect=Q.ACCIDENTAL, scope=Kind.GLYPH,
+      bound="Files a NARROWING only, between the flat a note's one boxed sign was read as by its strokes -- one upright and a bowl taller "
+            "than a flat's -- and the other sign the detector's class names for that box, on that note and on the later notes of the SAME "
+            "CELL whose standing spelling was carried from that very sign. Never decides, never moves, adds or re-pitches a note, never "
+            "touches a note whose standing spelling is not that boxed sign's, never where two boxed signs are tied to the note, never "
+            "where the detector names a flat too, never a key-signature mark, never leaves the cell.")
+def narrow_flat_bowl_too_tall(log: Log, subject: Subject, owner: Verdict) -> List[Verdict]:
+    """ROADMAP 2.690 rule 2 (switch `OMR_FLAT_BOWL_TOO_TALL`, built OFF: returns [] switched off). The strokes called this boxed sign a FLAT
+    on one upright with a "bowl" far taller than a flat's bowl -- a natural or a sharp that lost an upright leaves exactly that. Where the
+    detector names another sign two signs fit, so the flat `apply_printed_accidental` wrote no longer FOLLOWS: NARROWED here, chosen by INFER
+    (`inferences.choose_flat_bowl_too_tall`, labelled). The figures, the nevers and the ink/box of every value: `sign_two_readings`.
+
+    ⚠️ Registered after `apply_printed_accidental` on the same cause, so every boxed sign's spelling and carry are on the record when it
+    runs (rules run one after another over all signs). A sign read from the page's ink before a later note (`apply_sign_read_before_its_note`,
+    which runs after) supersedes the narrowing on that note: a nearer sign governs."""
+    from . import sign_two_readings as _ST
+    if not _ST.tall_bowl_enabled():
+        return []
+    return _narrow_boxed_sign_by_its_size(log, owner, _ST.flat_bowl_too_tall, decider=_ST.TALL_DECIDER, reason_open=_ST.TALL_REASON_OPEN,
+                                          reason_follows=_ST.TALL_REASON_FOLLOWS, words=_ST.TALL_RULE_WORDS)
+
+
+@rule(consequence=Consequence.NARROW_SHARP_UPRIGHTS_TOO_SHORT,
+      cause=Q.ACCIDENTAL_OWNER, effect=Q.ACCIDENTAL, scope=Kind.GLYPH,
+      bound="Files a NARROWING only, between the sharp a note's one boxed sign was read as by its strokes -- two level uprights shorter than "
+            "a sharp's -- and the other sign the detector's class names for that box, on that note and on the later notes of the SAME CELL "
+            "whose standing spelling was carried from that very sign. Never decides, never moves, adds or re-pitches a note, never touches "
+            "a note whose standing spelling is not that boxed sign's, never where two boxed signs are tied to the note, never where the "
+            "detector names a sharp too, never a key-signature mark, never leaves the cell.")
+def narrow_sharp_uprights_too_short(log: Log, subject: Subject, owner: Verdict) -> List[Verdict]:
+    """ROADMAP 2.690 rule 3 (switch `OMR_SHARP_UPRIGHTS_TOO_SHORT`, built OFF: returns [] switched off). The strokes called this boxed sign a
+    SHARP on two level uprights no taller than a natural's -- a natural whose uprights lost their stagger leaves exactly that. Where the
+    detector names another sign two signs fit, so the sharp `apply_printed_accidental` wrote no longer FOLLOWS: NARROWED here, chosen by
+    INFER (`inferences.choose_sharp_uprights_too_short`, labelled). The figures, the nevers and the ink/box of every value:
+    `sign_two_readings`. Registered after `apply_printed_accidental` on the same cause, as rule 2 is and for the same reason."""
+    from . import sign_two_readings as _ST
+    if not _ST.short_uprights_enabled():
+        return []
+    return _narrow_boxed_sign_by_its_size(log, owner, _ST.sharp_uprights_too_short, decider=_ST.SHORT_DECIDER, reason_open=_ST.SHORT_REASON_OPEN,
+                                          reason_follows=_ST.SHORT_REASON_FOLLOWS, words=_ST.SHORT_RULE_WORDS)
+
+
 @rule(consequence=Consequence.NAME_PART,
       cause=Q.INSTRUMENT, effect=Q.PART_NAME, scope=Kind.STAFF,
       bound="Writes a name onto a staff. Changes no note, no clef and no "

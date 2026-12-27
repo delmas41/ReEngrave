@@ -45,8 +45,14 @@ class TestTheExecutionOrderIsDeclared(unittest.TestCase):
             # ROADMAP 2.671: a staff's transposition, once its part's name and the decided keys stand; no rule below reads it
             "carry_part_transposition",
             "move_glyph", "apply_printed_accidental",
+            # ROADMAP 2.690 rule 2 (OMR_FLAT_BOWL_TOO_TALL, built OFF): same cause as the boxed sign's own rule, registered after it
+            "narrow_flat_bowl_too_tall",
+            "narrow_sharp_uprights_too_short",        # ROADMAP 2.690 rule 3 (OMR_SHARP_UPRIGHTS_TOO_SHORT, built OFF)
             # ROADMAP 2.653: a sign read plain from the page's ink (add-only) is applied AFTER every boxed sign's rule, before an arc asks what its notes sound
             "apply_sign_read_before_its_note",
+            # ROADMAP 2.690 rule 1 (OMR_SIGN_TWO_READINGS, built OFF): a boxed sign two readings name differently reopens its notes only after
+            # every boxed sign with its carry and every sign read from the ink are applied
+            "narrow_sign_two_readings",
             # ROADMAP 2.669 rule 2 (OMR_OTHER_STAFF_SIGN, built OFF): another staff's sign narrows a note only after every sign of its own is applied
             "narrow_by_another_staffs_sign",
             # ROADMAP 2.344 r2: an arc waiting for what its two notes sound is settled once every note's pitch and alteration are filed
