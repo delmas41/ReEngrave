@@ -9295,3 +9295,13 @@ into a WRONG read and changes nothing else; Brahms and Novello: nothing.
 
 **NOT RUN.** A pipeline replay; Novello for the arrangement; `claim_readout ink`. **NOT VERIFIED.** The measure is unstable on
 Flutes 52 and Viola 293; Bassoon 62's mate being decided; Brahms on the 12-25 gather.
+
+## SEAN'S ANSWERS ON THE THREE PLACES PUT TO HIM (2026-12-26 18:08), AND A CORRECTION: VIOLIN 95 WAS NEVER A TRUTH QUESTION
+
+His words, to "Do all three read as the print looks -- E-flat and C; A-flat; a natural?": "C Eb. And Ab - violin B natural"
+(DECISIONS 2026-12-26). Page 8 Oboe bar 273 first chord: C5 + E-flat 5 (his recorded D5 + F5 was a slip). Page 1 Violin I bar 35: the
+sign against the barline is a natural; the three B's are B natural (Probe DK's possible slip, confirmed). Both go to the bar-truth
+session. Page 3 Violin bar 95: his recorded bar ALREADY ends on A-flat 5 (`Bb4+Bb5/8 C6/8 Bb5/8 Ab5!/8`); rounds 11-12 and 2.662
+carried "his B-flat 5" from the stage table, which had set our last note against his third eighth. It is a note not at his beat (the
+bar's notes slid), not a pitch and not a place question: move it from group E6 to the slid-bar cause. PROCESS LESSON (the manager's):
+open the truth file before a truth question goes to him -- the lookup that printed nothing was the moment to stop.
