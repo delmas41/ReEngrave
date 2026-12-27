@@ -181,7 +181,9 @@ machine-readable form.
   (Sean, 2026-10-12: *"only when we see evidence of an eigth should it be
   called that"*). Bar arithmetic may never choose the shorter value for a
   stem with no flag and no beam seen; at most it settles the longer one, or
-  abstains. The bar sum may CONFIRM a value the page already supports (a
+  abstains -- EXCEPT (Sean, 2026-12-26, SCOPE general: *"Whichever fills only Blue"*) where every other note in the bar is DECIDED and
+  this note's own ink has narrowed it to exactly two lengths: the bar may then choose whichever of the two fills it, the shorter
+  included, written GUESSED (blue) with both lengths carried; never a third length, never where another note in the bar is open. The bar sum may CONFIRM a value the page already supports (a
   flag/beam reading, sub-threshold flag-tip ink, a refused-but-present beam
   stroke, the stem's shared value, at a measured likelihood), never SUPPLY
   one. A missed flag is recovered by reading it (ROADMAP 2.104), not by

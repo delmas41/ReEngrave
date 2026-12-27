@@ -223,3 +223,237 @@ def test_stale_fails_on_a_gather_older_than_a_landed_gather_reader(lit):
     assert any(l.startswith("d3f5ec0df") for l in st), st[:5]
     assert CB.stale_lines("HEAD") == []
     assert CB.stale_lines(None) and CB.stale_lines("0" * 40)[0].endswith("is not in this repository")
+
+
+# ───────────── 2.676 extension: several bars side by side (--jobs), several arms in one run (--arm), the book's lock ─────────────
+#
+# The scheduler tests replace the CHILD (`run_child`) with a stand-in that answers after a random wait, so the workers finish in a
+# scrambled order: what is tested is that `run` assembles the same summary whatever the number of workers and whatever finished first,
+# that the unset arm is decided once, that each named arm gets its own block in the order given, and that the plant goes where it went
+# before (every arm but the unset one). The real children are run by the controls (ROADMAP 2.676 extension, the lane's report).
+
+import os
+import random
+import threading
+import time as _time
+
+_STAMPS = ("stamp", "seconds", "peak_rss_mb", "jobs", "wall_seconds")
+
+
+def _fake_book(tmp_path, monkeypatch, n_cases=7):
+    monkeypatch.setenv("CASE_BOOK_ROOT", str(tmp_path))
+    bd = tmp_path / "fake"
+    (bd / "slices").mkdir(parents=True)
+    reads = {"rA": "Litolff", "rB": "Breitkopf"}
+    man = dict(name="fake", tree="t", reads={}, cases=[], refused_at_build=[])
+    for rd, pub in reads.items():
+        man["reads"][rd] = dict(gathered=str(tmp_path / (rd + ".gathered.json")), plate="none", publisher=pub, pdf=str(tmp_path / "no-print-here"),
+                                dpi=600.0, gather_commit=None, pages=[1])
+        for i in range(n_cases):
+            cid = "%s.p1.s0.st%d.c%d" % (rd, i % 3, i)
+            man["cases"].append(dict(id=cid, read=rd, key=[1, 0, i % 3, i], publisher=pub, where="Staff %d bar %d" % (i % 3, i), role="wrong",
+                                     drawers=["accidentals"], causes=[], targets=["beat 0 C#5"], plate="none",
+                                     slice=dict(rows=100 + i, file="slices/%s.ids.json.gz" % cid), admission=dict(status="admitted")))
+    (bd / "manifest.json").write_text(json.dumps(man))
+    return bd, man
+
+
+def _fake_child(calls):
+    """A child that answers by the case and the arm's switches: OMR_FAKE=1 rights the C#5 of every even cell and loses the D5 of cell 3;
+    a plant moves the written note. Waits a random moment first, so finishing order is scrambled."""
+    lock = threading.Lock()
+
+    def run_child(job, env=None, log=print):
+        env = dict(env or {})
+        _time.sleep(random.uniform(0, 0.03))
+        with lock:
+            calls.append((job["read"], tuple(c["id"] for c in job["cases"]), tuple(sorted(env.items())),
+                          tuple(c["id"] for c in job["cases"] if c.get("plant"))))
+        out = []
+        for c in job["cases"]:
+            cell = c["key"][3]
+            on = env.get("OMR_FAKE") == "1"
+            fix = on and cell % 2 == 0
+            lose = on and cell == 3
+            items = [dict(kind="pitch", sub="beat 0 C#5", verdict="right" if fix else "wrong", got="C#5" if fix else "C5", truth="C#5", flag=None),
+                     dict(kind="pitch", sub="beat 1 D5", verdict="wrong" if lose else "right", got="Db5" if lose else "D5", truth="D5", flag=None)]
+            pitch = ("C#5" if fix else "C5") if not c.get("plant") else "E5"
+            rg = "glyph/1/0/%d/%d/1" % (c["key"][2], cell)
+            out.append(dict(id=c["id"], slice={}, items=items, boxes={rg: [0, 0, 1, 1]},
+                            outcome=dict(written={rg: ["note", pitch, "quarter", False, "0"]}, verdicts={}, header=[]), seconds=0.1, rss_mb=1))
+        return dict(read=job["read"], cases=out, seconds=0.5, peak_rss_mb=100 + len(out))
+    return run_child
+
+
+def _strip(s):
+    return {k: v for k, v in s.items() if k not in _STAMPS}
+
+
+def test_jobs_give_the_same_summary_as_one_after_another(tmp_path, monkeypatch):
+    bd, man = _fake_book(tmp_path, monkeypatch)
+    calls = []
+    monkeypatch.setattr(CB, "run_child", _fake_child(calls))
+    monkeypatch.setattr(CB, "available_mb", lambda: 10 ** 6)
+    cases = CB.choose(CB.load_manifest("fake"), ids=[c["id"] for c in man["cases"]])
+    quiet = lambda *a: None
+    serial = CB.run("fake", cases, {"OMR_FAKE": "1"}, log=quiet)
+    assert "jobs" not in serial and "arms" not in serial, "with no new option the summary is today's"
+    assert serial["by_publisher"]["Litolff"]["reads"] == 4 and serial["by_publisher"]["Litolff"]["changes_right"] == 1
+    random.seed(1)
+    for jobs in (2, 3, 4):
+        par = CB.run("fake", cases, {"OMR_FAKE": "1"}, log=quiet, jobs=jobs)
+        assert par["jobs"] == jobs
+        assert _strip(par) == _strip(serial), "jobs=%d: the summary must not depend on the workers or on which finished first" % jobs
+        on_disk = json.loads((bd / "runs" / par["stamp"] / "summary.json").read_text())
+        assert _strip(on_disk) == json.loads(json.dumps(_strip(serial)))
+
+
+def test_the_comparison_can_fail(tmp_path, monkeypatch):
+    """The control above must be able to fail: a worker that answers one case differently is caught."""
+    bd, man = _fake_book(tmp_path, monkeypatch)
+    calls = []
+    good = _fake_child(calls)
+    monkeypatch.setattr(CB, "available_mb", lambda: 10 ** 6)
+    cases = CB.choose(CB.load_manifest("fake"), ids=[c["id"] for c in man["cases"]])
+    monkeypatch.setattr(CB, "run_child", good)
+    serial = CB.run("fake", cases, {"OMR_FAKE": "1"}, log=lambda *a: None)
+
+    def bad(job, env=None, log=print):
+        r = good(job, env, log)
+        if len(job["cases"]) and job["cases"][0]["id"].startswith("rB") and dict(env or {}).get("OMR_FAKE"):
+            r["cases"][0]["items"][1]["verdict"] = "wrong"
+        return r
+    monkeypatch.setattr(CB, "run_child", bad)
+    par = CB.run("fake", cases, {"OMR_FAKE": "1"}, log=lambda *a: None, jobs=3)
+    assert _strip(par) != _strip(serial)
+
+
+def test_several_arms_one_unset_one_block_each_in_order(tmp_path, monkeypatch):
+    bd, man = _fake_book(tmp_path, monkeypatch, n_cases=4)
+    calls = []
+    monkeypatch.setattr(CB, "run_child", _fake_child(calls))
+    monkeypatch.setattr(CB, "available_mb", lambda: 10 ** 6)
+    cases = CB.choose(CB.load_manifest("fake"), ids=[c["id"] for c in man["cases"]])
+    arms = CB.parse_arms(["fake:OMR_FAKE=1", "none:", "both:OMR_FAKE=1,OMR_OTHER=1"])
+    assert arms == [("fake", {"OMR_FAKE": "1"}), ("none", {}), ("both", {"OMR_FAKE": "1", "OMR_OTHER": "1"})]
+    for jobs in (None, 4):
+        calls.clear()
+        s = CB.run("fake", cases, {}, log=lambda *a: None, arms=arms, jobs=jobs)
+        assert [b["arm"] for b in s["arms"]] == ["fake", "none", "both"]
+        fake, none, both = s["arms"]
+        assert fake["by_publisher"]["Litolff"]["reads"] == 2 and not fake["no_effect"]
+        assert none["no_effect"] and none["all"]["reads"] == none["all"]["changes_right"] == none["all"]["other_moved"] == 0
+        assert both["env"] == {"OMR_FAKE": "1", "OMR_OTHER": "1"}
+        unset = [c for c in calls if c[2] == ()]
+        # the unset arm decided ONCE per bar ("none" is a named arm of its own, decided again: the control that must say NO EFFECT)
+        assert sorted(i for c in unset for i in c[1]) == sorted([c["id"] for c in cases] * 2)
+        assert sum(len(c[1]) for c in calls) == len(cases) * 4
+
+
+def test_the_plant_goes_into_every_arm_but_the_unset_one(tmp_path, monkeypatch):
+    bd, man = _fake_book(tmp_path, monkeypatch, n_cases=3)
+    calls = []
+    monkeypatch.setattr(CB, "run_child", _fake_child(calls))
+    monkeypatch.setattr(CB, "available_mb", lambda: 10 ** 6)
+    cid = "rA.p1.s0.st1.c1"
+    cases = CB.choose(CB.load_manifest("fake"), ids=[cid])
+    ps = dict(subject="glyph/1/0/1/1/1", quantity="q", delta=1)
+    s = CB.run("fake", cases, {}, ps, log=lambda *a: None, arms=CB.parse_arms(["a:OMR_A=1", "b:OMR_FAKE=1"]), jobs=2)
+    assert all(not b["no_effect"] for b in s["arms"]), "the planted note moved in both named arms"
+    planted = {c[2]: c[3] for c in calls}
+    assert planted == {(): (), (("OMR_A", "1"),): (cid,), (("OMR_FAKE", "1"),): (cid,)}, planted
+    # and the meaning of today's one-arm run is kept: the plant in the ON arm only
+    calls.clear()
+    one = CB.run("fake", cases, {}, ps, log=lambda *a: None)
+    assert sorted(c[3] for c in calls) == [(), (cid,)] and not one["no_effect"]
+
+
+def test_parse_arms_refuses_what_it_cannot_mean():
+    for bad in (["nocolon"], ["a b:OMR_X=1"], ["a:PATH=1"], ["a:OMR_X"]):
+        with pytest.raises(SystemExit):
+            CB.parse_arms(bad)
+
+
+def test_memory_guard_lowers_the_number_and_says_so():
+    said = []
+    assert CB.fit_jobs(8, 4000, "a test", log=said.append, avail=10000) == 1
+    assert any("LOWERED to 1" in x for x in said), said
+    said.clear()
+    assert CB.fit_jobs(2, 1000, "a test", log=said.append, avail=10000) == 2
+    assert not any("LOWERED" in x for x in said)
+    assert CB.fit_jobs(3, 1000, "a test", log=said.append, avail=-1) == 3
+
+
+def test_memory_guard_reads_the_books_own_peaks(tmp_path, monkeypatch):
+    bd, man = _fake_book(tmp_path, monkeypatch)
+    assert CB.measured_job_mb(bd, man, ["rA"])[0] == CB.JOB_MB_DEFAULT
+    (bd / "runs" / "20261226-000000").mkdir(parents=True)
+    (bd / "runs" / "20261226-000000" / "summary.json").write_text(json.dumps(dict(peak_rss_mb={"unset/rA": 1500, "on/rB": 3500})))
+    assert CB.measured_job_mb(bd, man, ["rA"])[0] == 1500
+    assert CB.measured_job_mb(bd, man, ["rA", "rB"])[0] == 3500
+
+
+def test_two_runs_in_one_second_never_share_a_folder(tmp_path):
+    a, pa = CB.new_run_dir(tmp_path)
+    b, pb = CB.new_run_dir(tmp_path)
+    assert a != b and pa.is_dir() and pb.is_dir()
+    assert a.endswith("-p%d" % os.getpid()) and sorted([a, b]) == [a, b]
+
+
+def test_the_books_lock_stops_a_second_writer_and_reports_a_stale_one(tmp_path):
+    with CB.book_lock(tmp_path, "admit"):
+        with pytest.raises(CB.BookLocked) as e:
+            with CB.book_lock(tmp_path, "build"):
+                pass
+        assert "RUNNING" in str(e.value) and str(os.getpid()) in str(e.value)
+    assert not (tmp_path / CB.LOCK_NAME).exists(), "the owner releases its own lock"
+    # a lock left by a process that is gone: reported with its owner and age, never removed
+    import subprocess
+    import sys
+    dead = subprocess.run([sys.executable, "-c", "import os; print(os.getpid())"], capture_output=True, text=True).stdout.strip()
+    (tmp_path / CB.LOCK_NAME).mkdir()
+    (tmp_path / CB.LOCK_NAME / "owner.json").write_text(json.dumps(dict(pid=int(dead), what="admit", since=_time.time() - 3700, since_text="then")))
+    with pytest.raises(CB.BookLocked) as e:
+        with CB.book_lock(tmp_path, "admit"):
+            pass
+    assert "STALE" in str(e.value) and "NOT RUNNING" in str(e.value) and "1h01m" in str(e.value)
+    assert (tmp_path / CB.LOCK_NAME / "owner.json").exists(), "a stale lock is never removed by the tool"
+
+
+def test_admit_takes_the_lock(tmp_path, monkeypatch):
+    bd, man = _fake_book(tmp_path, monkeypatch)
+    with CB.book_lock(bd, "admit"):
+        with pytest.raises(CB.BookLocked):
+            CB.admit("fake", log=lambda *a: None)
+    assert json.loads((bd / "manifest.json").read_text()) == man, "the manifest is untouched"
+
+
+@pytest.mark.slow     # about 100 s (four real decides beside a busy machine): the fast tier keeps the stand-in tests above
+def test_real_children_on_the_fixture_jobs_equal_serial_and_an_empty_arm_says_no_effect(tmp_path, monkeypatch):
+    """The real children (`_child` op arm: slice re-decided, his items scored) on the Litolff fixture's Clarinets 18, made into a book of
+    one case: one after another and with two workers, an arm with no switch against the unset arm. The two summaries are the same apart
+    from stamps and times, and the empty arm reads 0 / 0 / 0, NO EFFECT. About a minute (two decides, then two at once)."""
+    fx = _load(LIT)
+    monkeypatch.setenv("CASE_BOOK_ROOT", str(tmp_path))
+    bd = tmp_path / "fx"
+    (bd / "slices").mkdir(parents=True)
+    gathered = tmp_path / "f013.gathered.json"
+    gathered.write_text(json.dumps({"record": fx["record"]}))
+    exp = fx["cases"][CLARINETS_18]
+    sl, info = CB.slice_rows(fx["record"], tuple(exp["key"]), "book")
+    CB._wjson(bd / "slices" / (CLARINETS_18 + ".ids.json.gz"), sorted([r["id"] for r in sl["observations"] + sl["abstentions"]], key=CB._row_no))
+    case = dict(id=CLARINETS_18, read=fx["read"], key=exp["key"], publisher="Litolff", where=exp["where"], role="wrong", drawers=["accidentals"],
+                causes=[], targets=[], plate=fx["plate"], slice=dict(rows=info["rows"], file="slices/%s.ids.json.gz" % CLARINETS_18),
+                admission=dict(status="admitted"))
+    man = dict(name="fx", tree=fx["expectation_tree"], cases=[case], refused_at_build=[],
+               reads={fx["read"]: dict(gathered=str(gathered), plate=fx["plate"], publisher="Litolff", pdf=str(tmp_path / "no-print-here"), dpi=600.0,
+                                       gather_commit=None, pages=[exp["key"][0]])})
+    (bd / "manifest.json").write_text(json.dumps(man))
+    arms = CB.parse_arms(["none:"])
+    quiet = lambda *a: None
+    serial = CB.run("fx", [case], {}, log=quiet, arms=arms)
+    par = CB.run("fx", [case], {}, log=quiet, arms=arms, jobs=2)
+    assert _strip(par) == _strip(serial)
+    blk = serial["arms"][0]
+    assert blk["no_effect"] and blk["all"]["items_unset"] > 0
+    assert (blk["all"]["reads"], blk["all"]["changes_right"], blk["all"]["invents"], blk["all"]["other_moved"]) == (0, 0, 0, 0)
