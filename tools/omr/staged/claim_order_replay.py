@@ -460,12 +460,13 @@ def verdict_lines(v: Dict[str, Any]) -> List[str]:
 
 #: the readers `gather()` calls AFTER the page-wide pass, inside its page loop, in order (pinned to `gather()`'s source by `gather_shape`)
 POST_PASS: Tuple[str, ...] = ("gather_dynamic_letters_ink", "gather_half_note_heads_along_stem", "gather_signs_before_notes", "gather_far_chord_stem_walk",
-                             "gather_family_positions")
+                             "gather_note_stems", "gather_family_positions")
 #: the module each post-pass reader lives in, where it is not gather.py or positions.py (ROADMAP 2.644: the dynamic's own-ink letters;
 #: ROADMAP 2.653: the sign before a note, read from the page's ink)
 POST_PASS_MODULES: Dict[str, str] = {"gather_dynamic_letters_ink": "tools.omr.staged.dynamic_letters_ink",
                                      "gather_signs_before_notes": "tools.omr.staged.sign_before_note_ink",
-                                     "gather_far_chord_stem_walk": "tools.omr.staged.far_chord_stem_walk"}   # ROADMAP 2.685 (landing run 11)
+                                     "gather_far_chord_stem_walk": "tools.omr.staged.far_chord_stem_walk",   # ROADMAP 2.685 (landing run 11)
+                                     "gather_note_stems": "tools.omr.staged.note_stems"}                     # ROADMAP 2.687 (built OFF)
 #: the rebuilt inputs' calls, in `gather()`'s order (pinned by `gather_shape`: each must stand in `gather()`'s page loop before the pass, in this order)
 REBUILD_CALLS: Tuple[str, ...] = ("gather_geometry", "attach", "gather_barline_columns", "gather_page_strokes", "gather_bracket_claim", "gather_stroke_map",
                                   "gather_one_heads", "attach", "gather_accidental_family")
@@ -561,7 +562,7 @@ def list_steps() -> str:
         out.append("   %-28s after the pass [from]" % s)
         out.append("     reads: the page's ink and its letter, staff-line and word rows (dynamic letters' ink), the page stroke map and every claim "
                    "(half-note heads), the page's raw ink, its boxes and its claims (signs before notes), the page's raw ink and its staff lines "
-                   "(the far-chord stem walk), every row before it (family positions); "
+                   "(the far-chord stem walk), the page's raw ink, its heads, strokes and claims (the stems read once from their ink, 2.687), every row before it (family positions); "
                    "files its own rows")
     return "\n".join(out)
 
@@ -1473,6 +1474,7 @@ def _run_page(app: _Appender, rows: Sequence[Tuple[dict, str]], reg: Dict[str, A
     from . import page_pass as PP
     from . import positions as POS
     from . import sign_before_note_ink as SBN
+    from . import note_stems as NST
     from . import far_chord_stem_walk as FCW
     log = app.log
     pws = inp["pws"]
@@ -1540,6 +1542,8 @@ def _run_page(app: _Appender, rows: Sequence[Tuple[dict, str]], reg: Dict[str, A
                             log, int(getattr(pws.page, "page_index", 0)), getattr(pws.page, "rgb", None),
                             {inp["local"][st.staff_index]: [float(v) for v in st.line_ys] for st in pws.staves if st.staff_index in inp["local"]},
                             progress=progress)
+                elif s == "gather_note_stems":
+                    NST.gather_note_stems(log, pws, inp["cells"], inp["local"], progress=progress)   # ROADMAP 2.687: files nothing unless its switch is on
                 elif s == "gather_family_positions":
                     POS.gather_family_positions(log, pws, inp["cells"], inp["local"], inp["detections"])
                 mark(s, i < k, t, n0)
