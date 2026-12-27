@@ -691,10 +691,12 @@ OTHER_STAFF_SIGN_INFER_DECIDER = "infer:choose_other_staff_sign"
 
 
 SIGN_TWO_READINGS_INFER_DECIDER = "infer:choose_sign_two_readings"
+FLAT_BOWL_TOO_TALL_INFER_DECIDER = "infer:choose_flat_bowl_too_tall"
 
 
 def sign_two_readings_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.690 rule 1 (switch `OMR_SIGN_TWO_READINGS`, built OFF; nothing is filed switched off): a note INFER wrote with the sign its
+    """ROADMAP 2.690 rules 1 and 2 (switches `OMR_SIGN_TWO_READINGS`, `OMR_FLAT_BOWL_TOO_TALL`, built OFF; nothing is filed switched off).
+    Rule 2: a note INFER wrote with the detector's sign where the strokes' flat rests on a bowl taller than a flat's. Rule 1: a note INFER wrote with the sign its
     one boxed sign's whole shape on the page and the detector's class both name, where the sign's strokes named another. Written GUESSED
     (blue) carrying both spellings -- the two readings' first (the one written), the strokes' second.
     ⚠️ RAISES on a narrowed alteration of this rule left standing: EXPORT never argmaxes a narrowing."""
@@ -702,17 +704,18 @@ def sign_two_readings_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, An
     v = rec.verdict(Q.ACCIDENTAL, sub)
     if v is None:
         return None
-    if v.get("outcome") == "narrowed" and v.get("decider") == _ST.DECIDER:
+    if v.get("outcome") == "narrowed" and v.get("decider") in _ST.DECIDERS:
         raise RuntimeError("2.690: an alteration left open between two readings of one sign reached EXPORT unchosen (INFER's "
-                           "`choose_sign_two_readings` did not run): %s" % sub)
-    if v.get("outcome") != "decided" or v.get("decider") != SIGN_TWO_READINGS_INFER_DECIDER:
+                           "`choose_sign_two_readings` / `choose_flat_bowl_too_tall` did not run): %s" % sub)
+    if v.get("outcome") != "decided" or v.get("decider") not in (SIGN_TWO_READINGS_INFER_DECIDER, FLAT_BOWL_TOO_TALL_INFER_DECIDER):
         return None
     pitch = rec.value(Q.PITCH, sub)
     if not isinstance(pitch, str):
         return None
     det = v.get("detail") or {}
     written = _sounding_pitch(pitch, str(v.get("value")))
-    cands = [{"value": written, "support": 1.0, "from": "the sign's whole shape and its class", "sign": det.get("accidental_glyph")}]
+    first = "the sign's whole shape and its class" if v.get("decider") == SIGN_TWO_READINGS_INFER_DECIDER else "the detector's class of the sign"
+    cands = [{"value": written, "support": 1.0, "from": first, "sign": det.get("accidental_glyph")}]
     if det.get("strokes_alteration"):
         strokes = _sounding_pitch(pitch, str(det.get("strokes_alteration")))
         if strokes != written:

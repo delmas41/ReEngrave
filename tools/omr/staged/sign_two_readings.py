@@ -46,6 +46,35 @@ SET_ASIDE_REASON = "a_sign_is_already_written"
 RULE_WORDS = ("where the strokes of a sign name one sign, and its whole shape on the page and the detector both name one other sign, the note "
               "is blue with both spellings, the one the two other readings share first")
 
+# ── ROADMAP 2.690 rule 2 (its own switch) ── A FLAT'S BOWL IS SMALL ───────────────────────────────────────────────────────────────────────
+# THE CAUSE, in the strokes reader's own figure: `accidental_family.read_type` calls a sign a FLAT on one upright with a piece low to its
+# right (`one_stem_with_a_bowl`), asks that the "bowl" be at least a flat's size (2.247) and never asks that it be no BIGGER. A natural or
+# a sharp that lost an upright (to a neighbouring sign before a chord, to the erased staff line) leaves one upright and its whole box: a
+# "bowl" two spaces tall and more. Counted both ways on the rows (`bowl_h_sp`): full-size Litolff pp 1-9 -- his 74 flats 0.88-1.44, 312
+# key-signature flats 0.88-1.81 (311 under 1.8), and every "flat" of 1.8 or more tied to a note is not a flat (5 of 5: Violin 101 and 168,
+# Oboe 170 and 300 naturals, Clarinet 155 a sharp); Brahms pp 1, 4 -- his 107 flats 0.92-1.50, 112 key flats 1.05-1.38.
+# THE RULE, as a musician says it: a flat is one upright with a small bowl, about a space and a quarter tall. One upright with a "bowl" far
+# taller than a flat's is not a flat we can stand on -- where the detector names another sign for that box, two signs fit: the note is blue
+# with both spellings, the detector's first, the flat second; the later notes of the bar that take their spelling from that sign follow.
+# NEVERS: never plain; never where the detector names a flat too, or nothing (the note stays as it is: counted, not read); never where two
+# boxed signs are tied to the note; never a key-signature flat; never moves, adds or re-pitches a note.
+# INK / BOX ([4.9]): that the sign is not surely a flat -- INK (the bowl's height in the sign's own strokes, in staff spaces); which sign is
+# shown first -- BOX (the detector's class: the only other reading on the row, which is why this is a guess and blue). THE NUMBER beside the
+# rule (`FLAT_BOWL_MAX_SP`) is a measurement on two publishers' pages, so it may only NARROW ([4.7]); the fix at the source is the same
+# test inside `read_type` (unclear, natural-or-flat), sized from the page's own key-signature flats -- a GATHER change, not made here.
+TALL_ENV = "OMR_FLAT_BOWL_TOO_TALL"
+TALL_DECIDER = "narrow_flat_bowl_too_tall"
+TALL_REASON_OPEN = "one_upright_with_a_bowl_taller_than_a_flats"
+TALL_REASON_FOLLOWS = "follows_a_sign_whose_bowl_is_taller_than_a_flats"
+TALL_REASONS = (TALL_REASON_OPEN, TALL_REASON_FOLLOWS)
+TALL_INFER_REASON = "the_detectors_sign_where_the_bowl_is_no_flats"
+TALL_RULE_WORDS = ("one upright with a bowl far taller than a flat's is not surely a flat: where the detector names another sign the note is "
+                   "blue with both spellings, the detector's first")
+#: a flat's bowl in staff spaces is about 1.25 (SMuFL; measured 0.88-1.50 on his 181 flats of both publishers); at or above this the
+#: strokes' "flat" is narrowed. Tuned on two publishers: it narrows, it never decides.
+FLAT_BOWL_MAX_SP = 1.6
+DECIDERS = (DECIDER, TALL_DECIDER)
+
 #: a reader's kind word -> the alteration a sign's row carries
 ALTERATION_OF_KIND = {"flat": "b", "natural": "natural", "sharp": "#"}
 
@@ -53,6 +82,31 @@ ALTERATION_OF_KIND = {"flat": "b", "natural": "natural", "sharp": "#"}
 def enabled() -> bool:
     """`OMR_SIGN_TWO_READINGS` (ROADMAP 2.690 rule 1), built OFF: an allow-list -- only 1/true/yes/on turn it on."""
     return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def tall_bowl_enabled() -> bool:
+    """`OMR_FLAT_BOWL_TOO_TALL` (ROADMAP 2.690 rule 2), built OFF: an allow-list -- only 1/true/yes/on turn it on."""
+    return os.environ.get(TALL_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def flat_bowl_too_tall(owner_detail: Optional[Mapping[str, Any]]) -> Optional[Dict[str, Any]]:
+    """The sign the detector names where the strokes' FLAT rests on a bowl taller than a flat's, or None.
+
+    `owner_detail`: the detail of the DECIDED `Q.ACCIDENTAL_OWNER` verdict that ties ONE boxed sign to a note. Returns
+    {"strokes": "b", "others": alteration, "bowl_h_sp", "strokes_why", "strokes_margin", "ink_candidates": []}."""
+    if not owner_detail:
+        return None
+    fam = owner_detail.get("family") or {}
+    if fam.get("type") != "flat" or fam.get("why") != "one_stem_with_a_bowl" or owner_detail.get("alteration") != "b":
+        return None
+    bowl = (fam.get("features") or {}).get("bowl_h_sp")
+    if not isinstance(bowl, (int, float)) or isinstance(bowl, bool) or float(bowl) < FLAT_BOWL_MAX_SP:
+        return None
+    cls = ALTERATION_OF_KIND.get(str(fam.get("detector_type")))
+    if cls is None or cls == "b":
+        return None                         # nothing names another sign: the note stays as it is
+    return {"strokes": "b", "others": cls, "bowl_h_sp": float(bowl), "strokes_why": fam.get("why"), "strokes_margin": fam.get("margin"),
+            "ink_candidates": []}
 
 
 def other_reading(owner_detail: Optional[Mapping[str, Any]], set_aside_detail: Optional[Mapping[str, Any]]) -> Optional[Dict[str, Any]]:

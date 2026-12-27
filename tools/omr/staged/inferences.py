@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .adjudicators.rhythm import ONSET_COLUMN_TOLERANCE_SPACES, _page_x_of
-from .infer import (UNREAD_CARRY_SWITCH, SIGNED_SPELLING_SWITCH, OTHER_STAFF_SIGN_SWITCH, SIGN_TWO_READINGS_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
+from .infer import (UNREAD_CARRY_SWITCH, SIGNED_SPELLING_SWITCH, OTHER_STAFF_SIGN_SWITCH, SIGN_TWO_READINGS_SWITCH, FLAT_BOWL_TOO_TALL_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
 # ⚠️ PRIVATE, SAME MODULE FAMILY (matches `log._next_id` elsewhere in this
 # stage, the SLF001 case): `_admit`'s own candidate-membership check for a
 # NARROWED prior is exactly the test roadmap 2.10b's declines need to make
@@ -2783,9 +2783,15 @@ def choose_sign_two_readings(log: Log, staff: Subject) -> List[Proposal]:
     the BEST answer, not a forced one -- INFER's, labelled (blue), bounded to EVALUATE's two candidates (`sign_two_readings` for the rule
     and its nevers)."""
     from . import sign_two_readings as _ST
+    return _choose_reopened_sign(log, staff, _ST.DECIDER, _ST.REASONS, _ST.INFER_REASON)
+
+
+def _choose_reopened_sign(log: Log, staff: Subject, decider: str, reasons: Sequence[str], infer_reason: str) -> List[Proposal]:
+    """ROADMAP 2.690 rules 1 and 2: for every alteration of `staff` standing NARROWED by `decider`, the proposal of the OTHER reading's sign
+    (`others_alteration`), which must be one of the narrowing's own candidates."""
     out: List[Proposal] = []
     for v in log.verdicts(Q.ACCIDENTAL, staff, scope=Scope.SELF_AND_DESCENDANTS):
-        if v.outcome is not Outcome.NARROWED or v.decider != _ST.DECIDER or v.reason not in _ST.REASONS:
+        if v.outcome is not Outcome.NARROWED or v.decider != decider or v.reason not in reasons:
             continue
         cur = log.verdict(Q.ACCIDENTAL, v.subject)
         if cur is None or cur.id != v.id:
@@ -2794,8 +2800,40 @@ def choose_sign_two_readings(log: Log, staff: Subject) -> List[Proposal]:
         want = d.get("others_alteration")
         if not any(str(c.value) == str(want) for c in (v.candidates or ())):
             continue
-        out.append(Proposal(subject=v.subject, value=want, reason=_ST.INFER_REASON, basis=tuple(v.basis or ()), witnesses=(),
+        out.append(Proposal(subject=v.subject, value=want, reason=infer_reason, basis=tuple(v.basis or ()), witnesses=(),
                             detail={"printed": bool(d.get("printed")), "strokes_alteration": d.get("strokes_alteration"),
                                     "accidental_glyph": d.get("accidental_glyph"), "sign_before": d.get("sign_before"),
                                     "open_reason": v.reason, "read_from": "ink"}))
     return out
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Rule 14 -- the detector's sign where the strokes' flat has a bowl taller than a flat's (ROADMAP 2.690 rule 2)
+# ─────────────────────────────────────────────────────────────────────────────
+
+
+@rule(
+    inference=Inference.CHOOSE_FLAT_BOWL_TOO_TALL,
+    switch=FLAT_BOWL_TOO_TALL_SWITCH,
+    target=Q.ACCIDENTAL,
+    reads=(Q.ACCIDENTAL, Q.ACCIDENTAL_OWNER),
+    scope=Kind.STAFF,
+    sideways=False,
+    bound=(
+        "It collapses a NARROWED alteration -- one `narrow_flat_bowl_too_tall` filed because the one boxed sign tied to a note was read as a "
+        "flat by its strokes on a bowl taller than a flat's, while the detector's class names another sign -- to the detector's sign, which "
+        "is one of the verdict's two OWN candidates (the other is the flat), and nothing else. It never overturns a DECIDED alteration, never "
+        "moves a head, never changes a letter, never adds a sign where none was boxed and tied, and never acts on a narrowing of any other "
+        "decider."),
+    why_witnesses_are_independent=(
+        "It counts no independent witnesses and says so: the strokes and the detector's class read ONE ink ([4.7]). The strokes' own figure "
+        "(the bowl's height) says their flat is not a flat's shape; the class only names what else the box may hold. Nothing is decided -- "
+        "the choice is labelled a guess (blue in the file) and the flat is carried beside it."),
+)
+def choose_flat_bowl_too_tall(log: Log, staff: Subject) -> List[Proposal]:
+    """The detector's sign, for a note EVALUATE left open between it and a flat whose bowl is taller than a flat's.
+
+    ROADMAP 2.690 rule 2. Which stage, and why: that the strokes' flat is doubtful is read from the ink; which sign it is instead is the
+    BEST answer, not a forced one -- INFER's, labelled (blue), bounded to EVALUATE's two candidates (`sign_two_readings`)."""
+    from . import sign_two_readings as _ST
+    return _choose_reopened_sign(log, staff, _ST.TALL_DECIDER, _ST.TALL_REASONS, _ST.TALL_INFER_REASON)

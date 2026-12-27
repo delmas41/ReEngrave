@@ -1,6 +1,7 @@
 """ROADMAP 2.690 rule 1 -- a boxed sign two readings of its ink name differently is not decided by one of them
 (switch `OMR_SIGN_TWO_READINGS`, built OFF: EVALUATE `narrow_sign_two_readings`, INFER `choose_sign_two_readings`, EXPORT
-`sign_two_readings_guess_of`).
+`sign_two_readings_guess_of`) -- and rule 2 -- a flat's bowl is small (switch `OMR_FLAT_BOWL_TOO_TALL`, built OFF: EVALUATE
+`narrow_flat_bowl_too_tall`, INFER `choose_flat_bowl_too_tall`, the same EXPORT reader).
 
 The cases are REAL saved rows (`data_sign_two_readings_2_690.json`): for each note Sean has answered, the detail of the DECIDED owner
 verdict of the one boxed sign tied to it and the note's own `sign_before_note` verdict, with his spelling. Three are the rule's reads; the
@@ -130,6 +131,93 @@ class TestItRunsAfterEverySign(unittest.TestCase):
         r = next(r for r in E.RULES if r.consequence.value == "narrow_sign_two_readings")
         self.assertTrue(r.fires_unsettled)
         self.assertEqual((r.cause, r.effect), (Q.SIGN_BEFORE_NOTE, Q.ACCIDENTAL))
+
+
+BOWLS = DATA["bowl_cases"]
+
+
+class TestRule2AFlatsBowlIsSmall(unittest.TestCase):
+    """`OMR_FLAT_BOWL_TOO_TALL` (built OFF): EVALUATE `narrow_flat_bowl_too_tall`, INFER `choose_flat_bowl_too_tall`."""
+
+    def test_the_switch_is_built_off_and_is_its_own(self):
+        for val in (None, "", "0", "off", "yess"):
+            e = {k: v for k, v in os.environ.items() if k not in (ST.ENV, ST.TALL_ENV)}
+            if val is not None:
+                e[ST.TALL_ENV] = val
+            with mock.patch.dict(os.environ, e, clear=True):
+                self.assertFalse(ST.tall_bowl_enabled() or I.FLAT_BOWL_TOO_TALL_SWITCH() or ST.enabled(), val)
+        with mock.patch.dict(os.environ, {ST.TALL_ENV: "1"}):
+            self.assertTrue(ST.tall_bowl_enabled() and I.FLAT_BOWL_TOO_TALL_SWITCH())
+        e = {k: v for k, v in os.environ.items() if k not in (ST.ENV, ST.TALL_ENV)}
+        with mock.patch.dict(os.environ, {**e, ST.ENV: "1"}, clear=True):
+            self.assertFalse(ST.tall_bowl_enabled())
+
+    def test_every_flat_of_his_is_left_alone_on_both_publishers(self):
+        right = [c for c in BOWLS if c["strokes"] == "strokes right"]
+        self.assertEqual({c["plate"] for c in right}, {"litolff-fullsize", "brahms"})
+        for c in right:
+            self.assertEqual(c["his_alteration"], "b", _name(c))
+            self.assertLess(c["bowl_h_sp"], ST.FLAT_BOWL_MAX_SP, _name(c))
+            self.assertIsNone(ST.flat_bowl_too_tall(c["owner_detail"]), _name(c))
+
+    def test_the_four_naturals_read_as_flats_show_the_natural_first(self):
+        reads = [c for c in BOWLS if c["n_tied"] == 1 and ST.flat_bowl_too_tall(c["owner_detail"])]
+        self.assertEqual(sorted((c["instrument"], c["bar"]) for c in reads), [("Oboe", "170"), ("Oboe", "300"), ("Violin", "101"), ("Violin", "168")])
+        for c in reads:
+            got = ST.flat_bowl_too_tall(c["owner_detail"])
+            self.assertEqual((got["strokes"], got["others"]), ("b", c["his_alteration"]), _name(c))
+            self.assertGreaterEqual(got["bowl_h_sp"], ST.FLAT_BOWL_MAX_SP)
+
+    def test_the_bowl_alone_is_what_separates_them(self):
+        """THE CONTROL THAT FAILS WITHOUT THE CONDITION: his tallest right flats (Litolff Violin 92, Brahms Bassoon 11) with the detector made to
+        name a natural are still left alone -- and with a read's bowl made a flat's size the read falls silent."""
+        for c in BOWLS:
+            if c["strokes"] != "strokes right":
+                continue
+            bent = copy.deepcopy(c["owner_detail"])
+            bent["family"]["detector_type"] = "natural"
+            self.assertIsNone(ST.flat_bowl_too_tall(bent), _name(c))
+        c = next(c for c in BOWLS if c["instrument"] == "Oboe" and c["bar"] == "170")
+        bent = copy.deepcopy(c["owner_detail"])
+        bent["family"]["features"]["bowl_h_sp"] = 1.25
+        self.assertIsNone(ST.flat_bowl_too_tall(bent))
+
+    def test_never_where_the_detector_names_a_flat_or_nothing(self):
+        c = next(c for c in BOWLS if c["instrument"] == "Violin" and c["bar"] == "101")
+        for cls in ("flat", None, "unclear"):
+            bent = copy.deepcopy(c["owner_detail"])
+            bent["family"]["detector_type"] = cls
+            self.assertIsNone(ST.flat_bowl_too_tall(bent), cls)
+        # Brahms Cello bar 9 (his B natural): the detector named nothing and the bowl is just over his tallest flat's -- left, and counted
+        cello = next(c for c in BOWLS if c["plate"] == "brahms" and c["strokes"] == "strokes wrong")
+        self.assertIsNone(ST.flat_bowl_too_tall(cello["owner_detail"]))
+
+    def test_two_boxed_signs_on_one_note_are_not_this_rules(self):
+        """Litolff Clarinet bar 155 (his G sharp): TWO boxed signs are tied to the note; the arithmetic alone would name a natural, which is
+        not his -- the rule in EVALUATE never acts where two boxed signs are tied (`len(tied) != 1`), and this real note is why."""
+        c = next(c for c in BOWLS if c["instrument"] == "Clarinet" and c["bar"] == "155")
+        self.assertEqual(c["n_tied"], 2)
+        self.assertNotEqual(ST.flat_bowl_too_tall(c["owner_detail"])["others"], c["his_alteration"])
+        import inspect
+        from tools.omr.staged import consequences as C
+        self.assertIn("if len(tied) != 1:", inspect.getsource(C.narrow_flat_bowl_too_tall))
+
+    def test_it_runs_after_the_boxed_signs_own_rule(self):
+        E._ensure_rules()
+        order = [r.consequence.value for r in E.execution_order()]
+        i = order.index("narrow_flat_bowl_too_tall")
+        self.assertGreater(i, order.index("apply_printed_accidental"))
+        self.assertLess(i, order.index("narrow_by_another_staffs_sign"))
+
+    def test_the_file_never_takes_this_narrowing_either(self):
+        v = {"outcome": "narrowed", "decider": ST.TALL_DECIDER, "reason": ST.TALL_REASON_OPEN, "value": None}
+        with self.assertRaises(RuntimeError):
+            X.sign_two_readings_guess_of(_Rec(v), "glyph/5/1/1/12/2")
+        v = {"outcome": "decided", "decider": X.FLAT_BOWL_TOO_TALL_INFER_DECIDER, "value": "natural",
+             "detail": {"strokes_alteration": "b", "accidental_glyph": "glyph/5/1/1/12/0"}}
+        g = X.sign_two_readings_guess_of(_Rec(v), "glyph/5/1/1/12/2")
+        self.assertEqual((g["rule"], len(g["candidates"])), ("choose_flat_bowl_too_tall", 2))
+        self.assertEqual(g["chosen"]["value"], g["candidates"][0]["value"])
 
 
 class _Rec:
