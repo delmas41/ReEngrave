@@ -50,6 +50,15 @@ right (must be 0, listed by bar); invents = a wrong writing ON has that unset ha
 One line per publisher, and a picture of every bar that changed with a thin box at each changed mark's own size. A plant or a switch that
 changes no written mark is reported as NO EFFECT, never as a pass.
 
+SIDE BY SIDE AND SEVERAL ARMS (2.676 extension; Sean: *"Or a casebook that can handle multiple inputs"* -- *"Yes add it"*). The time of a
+run goes to DECIDING each bar's slice (20-50 s a bar on one core: the slice carries every system's header of every page), not to loading
+the saved read (about 1 s); a child grows to 1.5 GB (Litolff) - 3.5 GB (Brahms) over a batch. `--jobs N` runs N children at once, each a
+chunk of one read's cases under one arm, after a memory guard (`fit_jobs`: the book's largest measured child peak for those reads against
+available memory); results are joined by case and arm, so the summary does not depend on N or on which child finished first. `--arm
+NAME:OMR_A=1,OMR_B=1` (repeatable): the unset arm decided once, one block per named arm in the order given. A plant goes into every arm but
+the unset one (as it went into the one ON arm). Run folders carry the pid; `build` / `admit` / `check-reference` write the manifest under
+the book's lock (`book_lock`), and every manifest write is atomic.
+
 WHAT IT CANNOT SHOW: a new or changed GATHER reader (a GATHER reader is not run; version 2), anything the detector never boxed, bars outside
 the slice, pages with no truth, whole-movement carries beyond the read's pages, other publishers. One page read per lane stays the proof.
 
