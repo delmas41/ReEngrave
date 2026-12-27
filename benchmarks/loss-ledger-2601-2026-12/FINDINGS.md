@@ -10102,3 +10102,45 @@ dry-run files hold 208 and 52 rows; `ae552181f` (2.668) IS an ancestor of main. 
 - NOT VERIFIED: whether EXPORT writes each read (Horn 293's tie is dropped there today as "two voices"); Brahms is two pages
   of a 12-25 read from before 2.672; three "already tied" refusals unexplained; curve-to-chord matching is the trace's own
   geometry; its other sheets were not looked at.
+
+## LANE 2.687, ROUND 2 (filed 2026-12-26 23:24) -- THE STEM OF A NOTE FILED ONCE FROM ITS INK AT GATHER AND READ BY THE HEAD-STEM DECISION: BUILT OFF; THE GAIN HOLDS OFFLINE, BUT A FALSE SECOND STEM WRITES A NOTE TWICE, AND THE PROOF READ IS OWED
+
+Fable, isolated worktree, three hours; STAGED; three switches built OFF. Branch `lane-2.687` head `d7b9e438f` (code at
+`6bdb9645f`). CHECKED BY THE MANAGER: the branch head and its files (`note_stems.py` 497 lines, `note_ink.py`, the call sites in
+`stem_value.py`, `family_precision.py`, `gather.py`, `capture.py`, `record.py`, `reach.py`); the eight-line change to the
+shared, default-ON `ink_owner.py` (`ASKED_BY_THEIR_OWN_RULE`, skips claim rows whose source is `note_stems`); the both-ways
+table in `lane-2687/r2/an_m2_views.txt` matches the report line for line; crop `fl110.png` looked at (two beamed heads above
+the staff, each with a second upright running down through its ledger lines). No count was recounted.
+- CAUSE (the lane's): a false second stem at a head is not a harmless narrowing -- a head narrowed to "one head, two voices"
+  is written in BOTH voices. Brahms page 1 re-decided with the switches ON wrote 1078 notes against 1059 unset: 19 notes twice
+  in 7 bars (Clarinet bar 8 alone +9). Two causes, both mended in the ruling: a SIGN'S LEG (sharp, natural, a flat's back)
+  meets the head where a stem down would stand; and TWO VOICES A THIRD APART WITH MERGED HEAD INK, each head meeting both
+  stems through the other head. PROCESS LESSON (the lane's): the offline tables counted "decided -> narrowed" as safe; only
+  the WRITTEN FILE showed the cost -- a narrowing is a statement to the next stage.
+- MOVE 1, GATHER FILES THE STEM (`note_stems.file_page`; `Q.NOTE_STEM`, `Q.NOTE_STEM_AT`, a claim with owner stem). INK:
+  where the stem stands, the heads it touches and how, its free end, its tip. BOX: only to find the cell's stem row and
+  where a sign stands. Captured on saved gathers: Litolff 7 pages 3158 stems / 4978 heads joined / 118 heads with no stem;
+  Brahms 2 pages 1119 / 1651 / 408; Novello 3 pages 505 / 691 / 185. The claim is NOT registered in `claim_order.py`.
+- MOVE 2, THE HEAD-STEM DECISION READS THE ROW. Offline on his stemmed notes, today -> ink (Litolff | Brahms): decided ->
+  decided 3499 right + 44 lost | 1304 + 24; abstained -> decided 23 right + 3 | 7 right + 1 wrong; narrowed -> decided 33 | 8;
+  decided -> narrowed 28 right + 2 | 6 right; decided -> abstained 6 right + 2 wrong | 0. So 40 right notes lose their decided
+  stem; seven on Litolff page 3 (Flute 110 twice, Oboe 111, Bassoon 111, Trumpet 102-104) would be written in both voices --
+  on the crops those heads do carry a stem up and a stem down (two voices by his 2026-10-10 page fact).
+  The two new set-asides: `a_leg_of_the_sign_before_the_head` (fires on 22 of his heads, all decided right today; 0 of 176
+  true two-voice heads carry a leg) and `ends_a_head_short_of_this_head` (9 heads, Brahms page 1 ONLY -- one publisher).
+- MOVE 4, A BOX ON A STEM'S INK (`box_is_the_ink_of_a_note_stem`): refuses sign-class boxes Litolff 49, Brahms 6, Novello 1;
+  rest-class 2, 24, 7. Litolff page 9: 12 false flat boxes refused, 0 pitch changes. Brahms page 1: rests written 324 = 324.
+- THE TIP READER (front end only): his length right 3628 Litolff / 1251 Brahms; ANOTHER length where today is right 11 / 0 --
+  the bar for move 3 is NOT met on Litolff (halves read bare by head fill). Not wired.
+- FOR OTHER LANES: 2.690 -- 83 sign boxes sit on a joined stem's ink on Litolff, 7 on Brahms; 1 is bound to a note (page 9
+  Bassoon 297). 2.688 / Probe DL -- three boxes on the ink of two heads on one stem: Litolff 85, Brahms 6; the ink gives the
+  count but not which box is extra, so 2.688 owns the refusal. 2.685 -- a patch makes its walk start from the filed stem
+  (`far_chord_stem_walk_starts_from_the_filed_stem.patch`), not applied.
+- THE MANAGER'S RULING ON THE CUT-OFFS ([4.7]): the sign-leg rule rests on what the mark is (a sign's leg is not a stem) and
+  its shares are measured on two publishers; the head-short rule fires on Brahms alone. Neither has been looked at on Novello.
+  Round 3 checks both there before either may DECIDE; a rule that only one publisher shows stays off.
+- OWED BEFORE "READY": run 4 (Brahms page 1, three arms: the byte-identical unset proof against the pre-lane tree, and the
+  ON re-read after the two mends); `claim_readout ink` before and after; `staged.check` reads 259 with the lane (main 256):
+  the claim and the two quantities must be registered so it returns to 256; the claim-order and ink-gate test sets re-run on
+  the final code; Brahms Flute 9's lost quarter; the fast tier. A final read should cover Litolff pages 9, 3, 1, Brahms 1, 4,
+  one Novello page.
