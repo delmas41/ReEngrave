@@ -430,8 +430,64 @@ def flag_homes(flag: str, root: pathlib.Path = ROOT / "tools" / "omr") -> List[s
     return hits
 
 
+_ANNOTATE_REACHED: Optional[frozenset] = None
+
+
+def _annotate_imports(path: pathlib.Path) -> List[str]:
+    """The `tools/omr/annotate/` module names a source file imports (`from ..annotate import X`, `from tools.omr.annotate import X`,
+    `from tools.omr.annotate.X import ...`, `from .X import ...` inside annotate itself, `import tools.omr.annotate.X`)."""
+    import ast
+    try:
+        tree = ast.parse(path.read_text(errors="ignore"))
+    except (OSError, SyntaxError):
+        return []
+    in_annotate = path.parent.name == "annotate"
+    out: List[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom):
+            mod = node.module or ""
+            parts = mod.split(".") if mod else []
+            if in_annotate and node.level == 1:
+                out.extend([parts[0]] if parts else [a.name for a in node.names])
+            elif "annotate" in parts:
+                rest = parts[parts.index("annotate") + 1:]
+                out.extend(rest[:1] if rest else [a.name for a in node.names])
+        elif isinstance(node, ast.Import):
+            for a in node.names:
+                parts = a.name.split(".")
+                if "annotate" in parts and parts.index("annotate") + 1 < len(parts):
+                    out.append(parts[parts.index("annotate") + 1])
+    return out
+
+
+def annotate_reached_from_gather(root: pathlib.Path = ROOT / "tools" / "omr") -> frozenset:
+    """ROADMAP 2.674: the `annotate/*.py` files (relative to tools/omr) that the `staged/` GATHER modules reach by import, followed through
+    annotate's own imports. A switch read only in one of them acts in GATHER (a reader GATHER calls), so a replay from ADJUDICATE would
+    report a clean zero by construction. Built once per process."""
+    global _ANNOTATE_REACHED
+    if _ANNOTATE_REACHED is None:
+        ann = root / "annotate"
+        todo = [n for g in GATHER_MODULES for n in _annotate_imports(root / "staged" / g)]
+        seen: set = set()
+        while todo:
+            n = todo.pop()
+            if n in seen or not (ann / (n + ".py")).is_file():
+                continue
+            seen.add(n)
+            todo.extend(_annotate_imports(ann / (n + ".py")))
+        _ANNOTATE_REACHED = frozenset("annotate/%s.py" % n for n in seen)
+    return _ANNOTATE_REACHED
+
+
 def acts_in_gather(homes: Iterable[str]) -> bool:
-    return any(pathlib.PurePath(h).name in GATHER_MODULES and "staged" in pathlib.PurePath(h).parts for h in homes)
+    """A switch acts in GATHER when a home of it is a `staged/` GATHER module, or (ROADMAP 2.674) an `annotate/` reader those modules reach by
+    import. The cost, chosen: a switch defined in such a shared module is refused a replay from ADJUDICATE too and needs a gather -- never a
+    false clean zero."""
+    homes = list(homes)
+    if any(pathlib.PurePath(h).name in GATHER_MODULES and "staged" in pathlib.PurePath(h).parts for h in homes):
+        return True
+    reached = annotate_reached_from_gather()
+    return any(pathlib.PurePath(h).as_posix() in reached for h in homes)
 
 
 def decide_from(requested: str, flags: Sequence[Tuple[str, str, str]], allow_unknown: bool,

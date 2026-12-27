@@ -2170,7 +2170,7 @@ def _lone_event_guesses(log: Log, cell: Subject, props: List[Proposal], kept: Li
 #: guessed from the bar.
 TWO_LENGTHS_LONGER_REASON = "bar_fills_with_the_longer"
 TWO_LENGTHS_STEMLESS_REASON = "bar_settles_stemless_black_head"
-#: ROADMAP 2.686 (a) (flag `OMR_BAR_FILLS_WITH_EITHER`, default OFF): whichever of the note's two lengths fills the bar, in blue.
+#: ROADMAP 2.686 (a) (flag `OMR_BAR_FILLS_WITH_EITHER`, ON since landing run 11, 2026-12-27): whichever of the note's two lengths fills the bar, in blue.
 TWO_LENGTHS_EITHER_REASON = "bar_fills_with_either"
 #: 2.686 (a), guard two's ink test: a stem is a vertical stroke of at least this many of its own cell's staff spaces (`Q.STROKE` `length_spaces`,
 #: the stroke's own ink). OURS, a cut: the two refused boxes it serves measure 3.7 and 4.3 (Brahms Timpani 8, Violin II 12); a quarter rest's
@@ -2478,7 +2478,7 @@ def _two_length_guesses(log: Log, cell: Subject, props: List[Proposal]) -> List[
 
 
 def _either_length_guesses(log: Log, cell: Subject, props: List[Proposal]) -> List[Proposal]:
-    """ROADMAP 2.686 (a) (`OMR_BAR_FILLS_WITH_EITHER`, default OFF; Sean 2026-12-26 "Whichever fills only Blue"). THE RULE, as a musician says
+    """ROADMAP 2.686 (a) (`OMR_BAR_FILLS_WITH_EITHER`, default ON since landing run 11, 2026-12-27; Sean 2026-12-26 "Whichever fills only Blue"). THE RULE, as a musician says
     it: where every other note and rest of the bar is read, the bar is one line, the meter is printed, and one note's own marks leave it exactly
     two lengths, it takes whichever of the two fills the bar, in blue, both lengths kept. NEVER a third length (only the note's own two
     candidates); never where a read chord-mate stands on its stem (`event_mixes_decided_and_narrowed`); never where a witness rests on this very

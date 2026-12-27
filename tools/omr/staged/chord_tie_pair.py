@@ -2,9 +2,9 @@
 `ownership.adjudicate_page_arc_binding` -> `read_chords` here, after every other rule of the binding; their entries are made in
 `adjudicators/held_chord_ties.adjudicate_held_chord_tie`; EXPORT reads them through `export._held_chord_tie_pairs`). LEGACY is not touched.
 
-Switch `OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`, BUILT OFF (allow-list: `1`, `true`, `yes`, `on` turn BOTH rules on; `one` / `two` turn ONE rule on alone,
-for the replay of each rule alone; unset, empty, `0`, `false`, `no`, `off` and anything else are OFF). With it off the record and the written file are
-byte for byte what they were.
+Switch `OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`, default ON since landing run 11, 2026-12-27 (deny-list: `0`, `false`, `no`, `off` turn BOTH rules off;
+`one` / `two` keep ONE rule on alone, for the replay of each rule alone; unset, empty, `1` and anything else are both ON). With it off the record and
+the written file are byte for byte what they were before it.
 
 SEAN (2026-12-26): *"We need a fable on ties on half note chords. I know we have done lots of rounds on this, but we need to figure it out."* -- and
 *"Yes"* to building this rule (DECISIONS).
@@ -94,14 +94,21 @@ def _value() -> str:
     return os.environ.get(ENV, "").strip().lower()
 
 
+_OFF = ("0", "false", "no", "off")
+
+
 def one_enabled() -> bool:
-    """Rule ONE: `OMR_CHORD_TWO_TIES_READ_AS_A_PAIR` in 1/true/yes/on, or `one` (rule ONE alone). Unset, empty, 0/false/no/off: OFF."""
-    return _value() in _ON + ("one",)
+    """Rule ONE: default ON, landed 2026-12-27 (landing run 11). `OMR_CHORD_TWO_TIES_READ_AS_A_PAIR` unset, empty, 1/true/yes/on or any
+    other word: ON; `one` (rule ONE alone): ON; `two` (rule TWO alone) or 0/false/no/off: OFF."""
+    v = _value()
+    return v not in _OFF and v != "two"
 
 
 def two_enabled() -> bool:
-    """Rule TWO: `OMR_CHORD_TWO_TIES_READ_AS_A_PAIR` in 1/true/yes/on, or `two` (rule TWO alone). Unset, empty, 0/false/no/off: OFF."""
-    return _value() in _ON + ("two",)
+    """Rule TWO: default ON, landed 2026-12-27 (landing run 11). `OMR_CHORD_TWO_TIES_READ_AS_A_PAIR` unset, empty, 1/true/yes/on or any
+    other word: ON; `two` (rule TWO alone): ON; `one` (rule ONE alone) or 0/false/no/off: OFF."""
+    v = _value()
+    return v not in _OFF and v != "one"
 
 
 def enabled() -> bool:

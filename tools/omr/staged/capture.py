@@ -327,7 +327,7 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         None),
     "FAR_CHORD_STEM_WALK": (
         DERIVED_FIT,
-        "ROADMAP 2.685 (switch OMR_FAR_CHORD_STEM_WALK, built OFF): along the stem of a column of heads beyond the staff, the lines the bare "
+        "ROADMAP 2.685 (switch OMR_FAR_CHORD_STEM_WALK, ON since landing run 11, 2026-12-27): along the stem of a column of heads beyond the staff, the lines the bare "
         "stem crosses from the staff's edge line to each head and whether a line leaves the head at its middle or its edge -- the place "
         "of the head each box lies on, an interpretation of the crossings, not a ruler reading. Scoreless for the ruler's reason (the "
         "detector's confidence is on the glyph's box row). Consumed by `adjudicate_notehead_position`.",

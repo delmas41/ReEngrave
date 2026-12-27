@@ -502,6 +502,12 @@ def decide_staff(*, named: Optional[Dict[str, Any]], instrument: Optional[str], 
         detail["open"] = {"candidates": iv["candidates"], "default": iv["default"], "row": [inst.name, pitch, register, clef]}
         return None, OPEN, detail
     if iv["chromatic"] is None:
+        # ROADMAP 2.675 (1): the two words a missing row gives are NAMED here, so the reason-word checks can see who returns them;
+        # every other `why` is one of `HELD_BY_CLEF`'s, joined as before. The words returned are exactly as they were.
+        if iv["why"] == "no_row":
+            return None, "interval_no_row", detail
+        if iv["why"] == "no_row_for_this_clef":
+            return None, "interval_no_row_for_this_clef", detail
         return None, "interval_" + str(iv["why"]), detail
     return ({"instrument": inst.name, "pitch": pitch, "register": register, "diatonic": iv["diatonic"], "chromatic": iv["chromatic"],
              "octave_change": iv["octave_change"], "source": source}, "named_" + source if source != "carried" else "carried_along_its_part",

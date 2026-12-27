@@ -1,5 +1,5 @@
-"""ROADMAP 2.669 rule 1 -- THE SIGNED SPELLING FIRST (switch `OMR_SIGNED_SPELLING_FIRST`, built OFF: an allow-list, only 1/true/yes/on turn it
-on; unset, empty or any other value leave every verdict and every written file as they were).
+"""ROADMAP 2.669 rule 1 -- THE SIGNED SPELLING FIRST (switch `OMR_SIGNED_SPELLING_FIRST`, ON since landing run 11, 2026-12-27: a deny-list -- only 0/false/no/off turn it
+off, and switched off every verdict and every written file stay as they were before it).
 
 PATH: STAGED. EVALUATE goes silent (`consequences.respell_accidental` files a NARROWED alteration, not the key's DECIDED one); INFER chooses
 (`inferences.choose_signed_spelling`, labelled); EXPORT writes it blue with both spellings, the signed one first (`export.signed_spelling_guess_of`).
@@ -57,8 +57,8 @@ NAMED_2653_REASONS = ("sign_joined_to_other_ink", "page_lacks_a_sign_shape", "th
 
 
 def enabled() -> bool:
-    """`OMR_SIGNED_SPELLING_FIRST` (ROADMAP 2.669 rule 1), built OFF: an allow-list -- only 1/true/yes/on turn it on."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_SIGNED_SPELLING_FIRST` (ROADMAP 2.669 rule 1), default ON, landed 2026-12-27 (landing run 11): ON unless set to 0, false, no or off."""
+    return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def open_signs_on_staff(log: Any, staff: Any) -> Dict[str, Dict[str, Any]]:

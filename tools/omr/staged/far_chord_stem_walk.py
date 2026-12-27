@@ -1,5 +1,5 @@
 """ROADMAP 2.685 -- TWO NOTES ON ONE STEM BEYOND THE STAFF: THE STEM IS WALKED FROM THE STAFF'S EDGE LINE (switch `OMR_FAR_CHORD_STEM_WALK`,
-built OFF; Sean 2026-12-26 "Yes build it"). STAGED.
+ON since landing run 11, 2026-12-27; Sean 2026-12-26 "Yes build it"). STAGED.
 
 THE RULE, as a musician would say it (Probe DF rounds 13-15, loss-ledger FINDINGS; ours, on his rulings):
     Where two written heads on one stem stand beyond the staff, follow the stem from the staff's edge line -- the stroke that keeps
@@ -56,8 +56,9 @@ ENV = "OMR_FAR_CHORD_STEM_WALK"
 
 
 def enabled() -> bool:
-    """`OMR_FAR_CHORD_STEM_WALK`, built OFF: only 1 / true / yes / on turns it on; unset, the row is never filed and nothing reads it."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_FAR_CHORD_STEM_WALK`, default ON, landed 2026-12-27 (landing run 11): ON unless set to 0, false, no or off; set OFF, the row is
+    never filed and nothing reads it."""
+    return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 # ---------------------------------------------------------------- the numbers beside the rule (all in the local staff space or page sizes)
@@ -689,7 +690,7 @@ def size_rows_from_log(log: Any, page: int) -> List[Dict[str, Any]]:
 
 def gather_far_chord_stem_walk(log: Any, page: int, rgb: Any, staves: Dict[Tuple[int, int], Sequence[float]], *,
                                progress: bool = False) -> Dict[str, int]:
-    """ROADMAP 2.685 (switch `OMR_FAR_CHORD_STEM_WALK`, built OFF; the caller gates). STAGED GATHER, decides nothing: every column of notehead
+    """ROADMAP 2.685 (switch `OMR_FAR_CHORD_STEM_WALK`, ON since landing run 11, 2026-12-27; the caller gates). STAGED GATHER, decides nothing: every column of notehead
     boxes with a box beyond its staff is walked along its stem (`read_page`), and each box gets `Q.FAR_CHORD_STEM_WALK` -- an observation
     whose value is the place of the head it lies on, or an abstention (`why`) where the walk is silent. `staves`: (system, staff in system)
     -> the staff model's five line rows. Read only by `adjudicators.position.adjudicate_notehead_position`."""

@@ -36,7 +36,7 @@ OWN_INK_FIRST_LEDGER = "off_staff_by_the_notes_own_ink"
 @decision(
     quantity=Q.NOTEHEAD_POSITION,
     scope=Kind.GLYPH,
-    # ROADMAP 2.685 (switch `OMR_FAR_CHORD_STEM_WALK`, built OFF): the walk along a far chord's stem, and -- for the column's other boxes --
+    # ROADMAP 2.685 (switch `OMR_FAR_CHORD_STEM_WALK`, ON since landing run 11, 2026-12-27): the walk along a far chord's stem, and -- for the column's other boxes --
     # whether each is a head at all and the place the readers give it (read only with the switch on)
     wants=(Q.FAR_HEAD_LEDGER_POSITION, Q.OFF_STAFF_BY_OWN_INK, Q.FAR_CHORD_STEM_WALK, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD,
            Q.NOTEHEAD_STAFF_POSITION, Q.NOTEHEAD_STAFF_POSITION_INK),

@@ -1,5 +1,5 @@
-"""ROADMAP 2.669 rule 2 -- ANOTHER STAFF'S PLAINLY READ SIGN ON THE SAME SOUNDING NOTE (switch `OMR_OTHER_STAFF_SIGN`, built OFF: an allow-list,
-only 1/true/yes/on turn it on; unset, empty or any other value file nothing and leave the written file as it was).
+"""ROADMAP 2.669 rule 2 -- ANOTHER STAFF'S PLAINLY READ SIGN ON THE SAME SOUNDING NOTE (switch `OMR_OTHER_STAFF_SIGN`, ON since landing run 11, 2026-12-27: a deny-list --
+only 0/false/no/off turn it off; switched off it files nothing and leaves the written file as it was before it).
 
 PATH: STAGED. EVALUATE `consequences.narrow_by_another_staffs_sign` files the narrowing (two spellings fit: the one this staff's own reading
 gives, and the one another staff's plainly printed sign gives at that sounding note), INFER `inferences.choose_other_staff_sign` chooses the
@@ -50,8 +50,8 @@ _SEMI = dict(C=0, D=2, E=4, F=5, G=7, A=9, B=11)
 
 
 def enabled() -> bool:
-    """`OMR_OTHER_STAFF_SIGN` (ROADMAP 2.669 rule 2), built OFF: an allow-list -- only 1/true/yes/on turn it on."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_OTHER_STAFF_SIGN` (ROADMAP 2.669 rule 2), default ON, landed 2026-12-27 (landing run 11): ON unless set to 0, false, no or off."""
+    return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def sounding(step: str, octave: int, alter: int, tr: Dict[str, Any]) -> Tuple[str, int, int]:

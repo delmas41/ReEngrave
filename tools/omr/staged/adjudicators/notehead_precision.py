@@ -2309,7 +2309,7 @@ def _two_heads_a_step_apart(a, b, spacing: float) -> bool:
 
 
 # ======================================================================================================================
-# ROADMAP 2.688 -- A REFUSAL TEST MEASURES ONE HEAD'S OWN INK (switch `OMR_REFUSAL_MEASURES_ONE_HEADS_INK`, built OFF; STAGED ADJUDICATE)
+# ROADMAP 2.688 -- A REFUSAL TEST MEASURES ONE HEAD'S OWN INK (switch `OMR_REFUSAL_MEASURES_ONE_HEADS_INK`, ON since landing run 11, 2026-12-27; STAGED ADJUDICATE)
 # Sean, 2026-12-26: "Can we put a fable agent on boxed and then refused as a note?"; 2026-12-16: "boxes are only for identifying and
 # the read must come from the ink itself."
 # THE CAUSE (full-size Litolff, his answered pages): four refusal tests answered "not a note" because the ink they measured was
@@ -2351,8 +2351,9 @@ OWN_COLUMN_MAX_LONG_SP = 3.2
 
 
 def refusal_measures_one_heads_ink_enabled() -> bool:
-    """ROADMAP 2.688, `OMR_REFUSAL_MEASURES_ONE_HEADS_INK`, built OFF (allow-list: unset, empty, 0, false, no, off = OFF)."""
-    return os.environ.get(REFUSAL_ONE_HEADS_INK_ENV, "").strip().lower() not in ("", "0", "false", "no", "off")
+    """ROADMAP 2.688, `OMR_REFUSAL_MEASURES_ONE_HEADS_INK`, default ON, landed 2026-12-27 (landing run 11): ON unless set to 0, false, no or off;
+    unset and empty are ON (a deny-list, which `test_flag_default_direction` requires of a default-ON switch)."""
+    return os.environ.get(REFUSAL_ONE_HEADS_INK_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _walk_head_here(rows) -> Optional[Dict[str, Any]]:
@@ -4216,7 +4217,7 @@ def _taller_than_one_head(ev: Evidence, box_row, spacing: float, detail: Dict[st
                   Q.PAGE_MARK,
                   # ROADMAP 2.626: this page's own head size, the floor a hollow head's closed ring is held to -- `_hollow_ring_kept`.
                   Q.PAGE_SIZE,
-                  # ROADMAP 2.688 (switch `OMR_REFUSAL_MEASURES_ONE_HEADS_INK`, OFF): the heads the half-note walk read along the stem -- `_walk_head_here`.
+                  # ROADMAP 2.688 (switch `OMR_REFUSAL_MEASURES_ONE_HEADS_INK`, ON since landing run 11, 2026-12-27): the heads the half-note walk read along the stem -- `_walk_head_here`.
                   Q.HALF_NOTE_HEADS_ALONG_STEM),
     scope=Kind.GLYPH,
     wants=(Q.GLYPH_BOX, Q.CELL_BOX, Q.CELL_STAFF_SPACE,
@@ -4235,7 +4236,7 @@ def _taller_than_one_head(ev: Evidence, box_row, spacing: float, detail: Dict[st
           Q.STROKE, Q.DOCUMENT_IDENTITY,
           # ROADMAP 2.626 (flag `OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING`): this page's own head size -- `_hollow_ring_kept`.
           Q.PAGE_SIZE,
-          # ROADMAP 2.688 (switch `OMR_REFUSAL_MEASURES_ONE_HEADS_INK`, OFF): the stem walk's heads -- `_walk_head_here`.
+          # ROADMAP 2.688 (switch `OMR_REFUSAL_MEASURES_ONE_HEADS_INK`, ON since landing run 11, 2026-12-27): the stem walk's heads -- `_walk_head_here`.
           Q.HALF_NOTE_HEADS_ALONG_STEM),
     subjects_from=Q.NOTEHEAD_CLASS,
     reasons=HUMAN_REFUSAL_REASONS + ("clipped_fragment",

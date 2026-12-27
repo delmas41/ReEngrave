@@ -587,7 +587,7 @@ def claim_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
     if v is not None and v.get("outcome") == "narrowed" and v.get("reason") in (STEM_END_INK_ONLY_REASON, HEAD_JOINED_TO_ITS_NOTES_INK_REASON):
         # lane-stem-end-head round 2 (flag OMR_STEM_END_HEAD_INK): a head the page ink alone read at a stem end -- GUESSED (blue)
         # until Sean's tiles earn it plain; none is filed with the flag OFF
-        # ROADMAP 2.688 (switch OMR_REFUSAL_MEASURES_ONE_HEADS_INK, OFF: none is filed): a head whose refusal test measured its own
+        # ROADMAP 2.688 (switch OMR_REFUSAL_MEASURES_ONE_HEADS_INK, ON since landing run 11, 2026-12-27; set OFF none is filed): a head whose refusal test measured its own
         # note's other ink -- the test neither refused nor accepted it: GUESSED (blue)
         return {"stage": "ADJUDICATE", "rule": v["reason"], "quantity": Q.NOTEHEAD_IS_NOT_A_NOTEHEAD,
                 "candidates": [{"value": "symbol", "support": 1.0}, {"value": "not_a_head", "support": 1.0}],
@@ -701,7 +701,7 @@ SHARP_UPRIGHTS_TOO_SHORT_INFER_DECIDER = "infer:choose_sharp_uprights_too_short"
 
 
 def sign_two_readings_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.690 rules 1, 2 and 3 (switches `OMR_SIGN_TWO_READINGS`, `OMR_FLAT_BOWL_TOO_TALL`, `OMR_SHARP_UPRIGHTS_TOO_SHORT`, built OFF;
+    """ROADMAP 2.690 rules 1, 2 and 3 (switches `OMR_SIGN_TWO_READINGS`, `OMR_FLAT_BOWL_TOO_TALL`, `OMR_SHARP_UPRIGHTS_TOO_SHORT`, ON since landing run 11, 2026-12-27;
     nothing is filed switched off). Rule 3: a note INFER wrote with the detector's sign where the strokes' sharp rests on uprights too short.
     Rule 2: a note INFER wrote with the detector's sign where the strokes' flat rests on a bowl taller than a flat's. Rule 1: a note INFER wrote with the sign its
     one boxed sign's whole shape on the page and the detector's class both name, where the sign's strokes named another. Written GUESSED
@@ -733,7 +733,7 @@ def sign_two_readings_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, An
 
 
 def other_staff_sign_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.669 rule 2 (switch `OMR_OTHER_STAFF_SIGN`, built OFF; nothing is filed switched off): a note INFER wrote with the sign another
+    """ROADMAP 2.669 rule 2 (switch `OMR_OTHER_STAFF_SIGN`, ON since landing run 11, 2026-12-27; nothing is filed switched off): a note INFER wrote with the sign another
     staff plainly prints on the same sounding note (same beat; same bar where the note's own ink left its sign open), where this staff's page
     shows none we could read. Written GUESSED (blue) carrying both spellings -- the other staff's first (the one written), this staff's own
     reading second, with the notes that printed it.
@@ -761,7 +761,7 @@ def other_staff_sign_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any
 
 
 def signed_spelling_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.669 rule 1 (switch `OMR_SIGNED_SPELLING_FIRST`, built OFF; nothing is filed switched off): a note INFER wrote with the sign read
+    """ROADMAP 2.669 rule 1 (switch `OMR_SIGNED_SPELLING_FIRST`, ON since landing run 11, 2026-12-27; nothing is filed switched off): a note INFER wrote with the sign read
     by its own ink before it (or before an earlier note of its bar at that letter and octave), where the key's spelling no longer followed. Written
     GUESSED (blue) carrying both spellings -- the signed one first (the one written), the key's second (Sean 2026-12-26 "With the signs").
     ⚠️ RAISES on a narrowed alteration of this rule left standing: EXPORT never argmaxes a narrowing, and writing the bare letter would write one
@@ -940,7 +940,7 @@ def _held_chord_tie_pairs(rec: "Record") -> List[Tuple[Tuple[str, str], Dict[str
     never a pitch changed by the tie carry). `_arc_reading` adds the written ones to the file's ties; `_arc_follows_guess_index` makes them blue."""
     from . import held_chord_ties as _hct
     from . import chord_tie_pair as _ctp
-    # ROADMAP 2.697 (`OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`, built OFF; no entry carries `rule` with it off): an entry of rule ONE (one tied note on a
+    # ROADMAP 2.697 (`OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`, ON since landing run 11, 2026-12-27; no entry carries `rule` with it off): an entry of rule ONE (one tied note on a
     # stem ties its partner) is read as 2.672's own -- written only where its two notes are written at one pitch, on whichever boxes of the two
     # printed heads the file wrote (`start_keys` / `stop_keys`); an entry marked `run_written` names a run the page binding itself wrote as a tie
     # (`chord_pair_tie`), so it is never refused for a pitch here: the guess goes wherever that run is written (never a guessed tie left plain)
@@ -1168,7 +1168,7 @@ FAR_CHORD_WALK_INFER_DECIDER = "infer:far_chord_third_by_stem_walk"
 
 
 def far_chord_walk_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
-    """ROADMAP 2.685 (switch `OMR_FAR_CHORD_STEM_WALK`, built OFF): a far chord head the walk along its stem moved -- EVALUATE's touching third
+    """ROADMAP 2.685 (switch `OMR_FAR_CHORD_STEM_WALK`, ON since landing run 11, 2026-12-27): a far chord head the walk along its stem moved -- EVALUATE's touching third
     (`position_and_clef_far_chord_third_by_stem_walk`) or INFER's third where the heads stand apart -- is GUESSED (blue), the walk's pitch
     first and the readers' beside it. None for any other pitch (none is filed with the switch off)."""
     from . import far_chord_stem_walk as _FW
@@ -12615,7 +12615,7 @@ def _dropped_head_may_be_a_note(reason: Optional[str]) -> bool:
 
 # ─────────────────────────────────────────────────────────────────────────────
 # ROADMAP 2.684 (b) -- a head refused as "not a note" with nothing written at its own place leaves a mark (flag
-# OMR_REFUSED_HEAD_LEAVES_A_MARK, default OFF)
+# OMR_REFUSED_HEAD_LEAVES_A_MARK, ON since landing run 11, 2026-12-27)
 # ─────────────────────────────────────────────────────────────────────────────
 #
 # STAGE: EXPORT, STAGED path only. Fenced functions (2.684): `refused_head_leaves_a_mark_enabled`, `_refused_head_may_be_a_note`,
@@ -12658,8 +12658,8 @@ REFUSED_HEAD_MIN_HEIGHT_SPACES = 0.85
 
 
 def refused_head_leaves_a_mark_enabled() -> bool:
-    """`OMR_REFUSED_HEAD_LEAVES_A_MARK` (ROADMAP 2.684 (b)), default OFF (allow-list: 1/true/yes/on). EXPORT only."""
-    return os.environ.get(REFUSED_HEAD_LEAVES_A_MARK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_REFUSED_HEAD_LEAVES_A_MARK` (ROADMAP 2.684 (b)), default ON, landed 2026-12-27 (landing run 11): ON unless set to 0, false, no or off. EXPORT only."""
+    return os.environ.get(REFUSED_HEAD_LEAVES_A_MARK_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _refused_head_may_be_a_note(reason: Optional[str]) -> bool:

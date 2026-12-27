@@ -2004,7 +2004,7 @@ def _attached_dots(ev: Evidence, cell, head_box, space, raw=False, refused=None,
     return out
 
 
-#: ROADMAP 2.686 (b) (`OMR_ONE_FLAG_ONE_STROKE`, default OFF, built OFF). STAGED ADJUDICATE, `adjudicate_duration`'s `flags_disagree` branch, after the
+#: ROADMAP 2.686 (b) (`OMR_ONE_FLAG_ONE_STROKE`, ON since landing run 11, 2026-12-27). STAGED ADJUDICATE, `adjudicate_duration`'s `flags_disagree` branch, after the
 #: stem-tip count (2.74 / 2.69) could not count. THE RULE, as a musician says it: two flag boxes whose ink is one stroke are one flag; its hooks are
 #: counted at the stem's own tip; where the tip cannot be counted, a flag no longer along its stem than the page's own one-hook flags is one hook,
 #: written BLUE with the sixteenth kept beside it. NEVER a level from a box's class name; never a sixteenth from length alone; never where the two
@@ -2029,9 +2029,9 @@ FLAG_STEM_MIN_SPACES = 2.5          # a vertical stroke this long in a flag box 
 
 
 def one_flag_one_stroke_enabled() -> bool:
-    """ROADMAP 2.686 (b), `OMR_ONE_FLAG_ONE_STROKE`, default OFF (only 1/true/yes/on enables). Owner: Sean 2026-10-09 ("Count the hooks and if
+    """ROADMAP 2.686 (b), `OMR_ONE_FLAG_ONE_STROKE`, default ON, landed 2026-12-27 (landing run 11): ON unless set to 0, false, no or off. Owner: Sean 2026-10-09 ("Count the hooks and if
     you can't count use the fact that there is a hook to help later deduction")."""
-    return os.environ.get(ONE_FLAG_ONE_STROKE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(ONE_FLAG_ONE_STROKE_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _cell_stroke_rows(ev: Evidence, cell) -> Dict[int, Any]:
@@ -2139,7 +2139,7 @@ def _one_flag_one_stroke(ev: Evidence, cell, flags) -> Optional[Dict[str, Any]]:
             "page_one_hook_spaces": round(page_len, 3) if page_len is not None else None, "one_hook": bool(one_hook), "rows": rows_used}
 
 
-#: ROADMAP 2.686 (c) (`OMR_DOT_TAIL_IS_NOT_A_DOT`, default OFF, built OFF). STAGED ADJUDICATE, `_attached_dots`. THE RULE, as a musician says it: one
+#: ROADMAP 2.686 (c) (`OMR_DOT_TAIL_IS_NOT_A_DOT`, ON since landing run 11, 2026-12-27). STAGED ADJUDICATE, `_attached_dots`. THE RULE, as a musician says it: one
 #: round of dot ink is one dot, however many boxes the detector drew on it; a second dot is a second round, as tall as the page's own dots, with white
 #: (or a pinch) between. NEVER count a tail joined to a dot as a dot; NEVER merge two rounds each as tall as the page's dot (Sean 2026-12-08: a double
 #: dot is two dots side by side). Brahms p4 Viola 63: two boxes on one ink component, the second claiming no stroke of its own (a third of the
@@ -2156,8 +2156,8 @@ DOT_TAIL_PAGE_QUANTILE = 0.10       # "as tall as the page's own dot": at least 
 
 
 def dot_tail_is_not_a_dot_enabled() -> bool:
-    """ROADMAP 2.686 (c), `OMR_DOT_TAIL_IS_NOT_A_DOT`, default OFF (only 1/true/yes/on enables)."""
-    return os.environ.get(DOT_TAIL_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """ROADMAP 2.686 (c), `OMR_DOT_TAIL_IS_NOT_A_DOT`, default ON, landed 2026-12-27 (landing run 11): ON unless set to 0, false, no or off."""
+    return os.environ.get(DOT_TAIL_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _box_ink(ev: Evidence, sub) -> Tuple[Set[int], Set[int], Set[Any]]:
@@ -5304,7 +5304,7 @@ def _beam_keeps_head_black_inputs(ev: Evidence, cell, head_box, one_beam: Option
                    Q.STEM_SLASH,
                    # ROADMAP 2.663 rule C (`OMR_SPECK_IS_NOT_A_DOT`): the dot's own ink on the page and in the cell, and the page's notehead size
                    Q.PAGE_MARK, Q.DOT_STROKE_INK, Q.PAGE_SIZE,
-                   # ROADMAP 2.686 (c) (`OMR_DOT_TAIL_IS_NOT_A_DOT`, built OFF): each dot box's own ink height, and the page's own dots
+                   # ROADMAP 2.686 (c) (`OMR_DOT_TAIL_IS_NOT_A_DOT`, ON since landing run 11, 2026-12-27): each dot box's own ink height, and the page's own dots
                    Q.MARK_SHAPE),
     scope=Kind.GLYPH,
     # ⚠️ `Q.STEM_SLASH` JOINS AT ROADMAP 2.71: a beam stroke that is a read
@@ -5370,7 +5370,7 @@ def _beam_keeps_head_black_inputs(ev: Evidence, cell, head_box, one_beam: Option
            Q.STEM_SLASH,
            # ROADMAP 2.663 rule C (`OMR_SPECK_IS_NOT_A_DOT`): the dot's own ink on the page and in the cell, and the page's notehead size
            Q.PAGE_MARK, Q.DOT_STROKE_INK, Q.PAGE_SIZE,
-           # ROADMAP 2.686 (c) (`OMR_DOT_TAIL_IS_NOT_A_DOT`, built OFF): each dot box's own ink height, and the page's own dots
+           # ROADMAP 2.686 (c) (`OMR_DOT_TAIL_IS_NOT_A_DOT`, ON since landing run 11, 2026-12-27): each dot box's own ink height, and the page's own dots
            Q.MARK_SHAPE),
     reasons=("no_stem_joined", "whole_class_filled_or_stemmed", "whole_class_on_a_stem", "whole_class_filled_on_a_stem", "open_head_flag_contradiction", "second_hollow_confirmed", "second_hollow_unclear", "second_only_hollow", "second_hollow_refuted_by_ink",
              "second_hollow_contradicted_by_marks", "second_only_no_independent_evidence",
@@ -5389,7 +5389,7 @@ def _beam_keeps_head_black_inputs(ev: Evidence, cell, head_box, one_beam: Option
              "stem_readers_disagree",
              "dot_ink_no_box",        # ROADMAP 2.359 (default ON): == MISSED_DOT_REASON
              "beam_joined_to_its_stem",  # ROADMAP 2.634 (OFF by default): == BEAM_KEEPS_HEAD_BLACK_REASON
-             "one_flag_one_stroke"),     # ROADMAP 2.686 (b) (`OMR_ONE_FLAG_ONE_STROKE`, built OFF): == ONE_FLAG_ONE_STROKE_RULE
+             "one_flag_one_stroke"),     # ROADMAP 2.686 (b) (`OMR_ONE_FLAG_ONE_STROKE`, ON since landing run 11, 2026-12-27): == ONE_FLAG_ONE_STROKE_RULE
     mode=Mode.ADDITIVE,
     # ⚠️ NOTEHEADS *AND* RESTS. One question -- how long is this event -- for
     # two kinds of ink. A rest reads its value straight off its class and
@@ -6026,7 +6026,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
                                       "flag_level_votes": {
                                           str(k): v for k, v in
                                           sorted(flag_level_votes.items())}})
-        # ROADMAP 2.686 (b) (`OMR_ONE_FLAG_ONE_STROKE`, built OFF): where the tip could not be counted, boxes on ONE stroke of flag ink are one flag,
+        # ROADMAP 2.686 (b) (`OMR_ONE_FLAG_ONE_STROKE`, ON since landing run 11, 2026-12-27): where the tip could not be counted, boxes on ONE stroke of flag ink are one flag,
         # and a flag no longer along its stem than the page's own one-hook flags is one hook -- GUESSED (blue), the sixteenth kept beside it.
         if one_flag_one_stroke_enabled() and 1 in flag_level_votes and not (_tip and _stem_tip_hook_count(_tip_rows)[0] is not None):
             one = _one_flag_one_stroke(ev, cell, flags)

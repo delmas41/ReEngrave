@@ -20,7 +20,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from . import head_extent as _head_extent
 from ..annotate import ledger_sides as _ledger_sides
 from . import half_note_heads_along_stem as _hns_undecided
-from . import signed_spelling as _SS                  # ROADMAP 2.669 rule 1 (switch OMR_SIGNED_SPELLING_FIRST, built OFF)
+from . import signed_spelling as _SS                  # ROADMAP 2.669 rule 1 (switch OMR_SIGNED_SPELLING_FIRST, ON since landing run 11, 2026-12-27)
 from . import record as R
 from .evaluate import Consequence, rule
 from .record import Candidate, Kind, Log, Outcome, Q, Scope, Subject, Verdict
@@ -266,7 +266,7 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
 
 
 def _far_chord_walk_pitch(log: Log, row: Any, far: Any, clef_kind: str, clef_basis: Tuple[str, ...]) -> Optional[Verdict]:
-    """ROADMAP 2.685 (switch `OMR_FAR_CHORD_STEM_WALK`, built OFF; the NARROWED place is filed only with it on). A far chord head whose place
+    """ROADMAP 2.685 (switch `OMR_FAR_CHORD_STEM_WALK`, ON since landing run 11, 2026-12-27; the NARROWED place is filed only with it on). A far chord head whose place
     the stem walk contested (`adjudicate_notehead_position`, NARROWED, reason `far_chord_stem_walk_contests`: the walk's place first, the
     readers' place beside it). Where the two heads are one blot of touching ink the third FOLLOWS (Sean 2026-12-23: two heads on one stem
     that touch are a third) and the agreed head fixes this one: the pitch at the walk's place, written GUESSED (blue) with both pitches,
@@ -811,7 +811,8 @@ BAR_FILLS_WITH_EITHER_ENV = "OMR_BAR_FILLS_WITH_EITHER"
 
 def bar_fills_with_either_enabled() -> bool:
     import os
-    return os.environ.get(BAR_FILLS_WITH_EITHER_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_BAR_FILLS_WITH_EITHER` (ROADMAP 2.686 (a)), default ON, landed 2026-12-27 (landing run 11): ON unless set to 0, false, no or off."""
+    return os.environ.get(BAR_FILLS_WITH_EITHER_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 #: ROADMAP 2.168, default ON (Sean 2026-10-18, DECISIONS: the bar MARKS, never moves, a decided note it disagrees with). Where
@@ -2200,7 +2201,7 @@ _KEY_MARK_CLASSES = ("keySharp", "keyFlat", "keyNatural")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-# ROADMAP 2.684 (a) -- a pitch INFER decides takes the key signature (flag OMR_KEY_ON_INFERRED_PITCH, default OFF)
+# ROADMAP 2.684 (a) -- a pitch INFER decides takes the key signature (flag OMR_KEY_ON_INFERRED_PITCH, ON since landing run 11, 2026-12-27)
 # ─────────────────────────────────────────────────────────────────────────────
 #
 # STAGE: EVALUATE, STAGED path. Fenced functions (2.684): `key_on_inferred_pitch_enabled`, `_key_mark_stands_where_a_key_can`, and the
@@ -2232,9 +2233,9 @@ KEY_SIGN_BAND = (-2.0, 10.0)
 
 
 def key_on_inferred_pitch_enabled() -> bool:
-    """`OMR_KEY_ON_INFERRED_PITCH` (ROADMAP 2.684 (a)), default OFF (allow-list: 1/true/yes/on). EVALUATE only."""
+    """`OMR_KEY_ON_INFERRED_PITCH` (ROADMAP 2.684 (a)), default ON, landed 2026-12-27 (landing run 11): ON unless set to 0, false, no or off. EVALUATE only."""
     import os
-    return os.environ.get(KEY_ON_INFERRED_PITCH_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    return os.environ.get(KEY_ON_INFERRED_PITCH_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def _key_mark_stands_where_a_key_can(log: Log, mark: Subject) -> bool:
@@ -2319,7 +2320,7 @@ def respell_accidental(log: Log, subject: Subject, key: Verdict) -> List[Verdict
         return set(sharps[:f] if f > 0 else list(reversed(sharps))[:abs(f)]), ("#" if f > 0 else "b")
 
     out: List[Verdict] = []
-    open_plan = _signed_spelling_plan(log, subject)   # ROADMAP 2.669 rule 1 (`OMR_SIGNED_SPELLING_FIRST`, built OFF): {} switched off
+    open_plan = _signed_spelling_plan(log, subject)   # ROADMAP 2.669 rule 1 (`OMR_SIGNED_SPELLING_FIRST`, ON since landing run 11, 2026-12-27): {} switched off
     for pitch in log.verdicts(Q.PITCH, subject,
                               scope=Scope.SELF_AND_DESCENDANTS):
         if pitch.outcome is not Outcome.DECIDED or not isinstance(pitch.value, str):
@@ -2388,7 +2389,7 @@ def respell_accidental(log: Log, subject: Subject, key: Verdict) -> List[Verdict
 
 
 def _signed_spelling_plan(log: Log, staff: Subject) -> Dict[str, Dict[str, Any]]:
-    """ROADMAP 2.669 rule 1 (switch `OMR_SIGNED_SPELLING_FIRST`, built OFF: {} switched off). {note key: {alteration, kind, sources, reason,
+    """ROADMAP 2.669 rule 1 (switch `OMR_SIGNED_SPELLING_FIRST`, ON since landing run 11, 2026-12-27: {} switched off). {note key: {alteration, kind, sources, reason,
     sign_note, printed}} -- the notes of this staff whose key spelling no longer follows: the note a sign read by its own ink stands before and
     was left open (`signed_spelling.open_signs_on_staff`, INK), and the later notes of its bar at its letter and octave with no sign of their own,
     up to the next sign of the bar at that letter and octave. The bar's order is each note's box x (order only, as `apply_printed_accidental`).
@@ -2729,7 +2730,7 @@ def _supersede(log: Log, subject: Subject, alteration: str, *, reason: str,
             "never moves, adds or re-pitches a note, never changes the letter, never a note with a sign of its own written or carried, never "
             "a note another rule left open, never a staff whose part's pitch was not read.")
 def narrow_by_another_staffs_sign(log: Log, subject: Subject, columns: Verdict) -> List[Verdict]:
-    """ROADMAP 2.669 rule 2 (switch `OMR_OTHER_STAFF_SIGN`, built OFF: returns [] switched off). Where the other players of the bar print a
+    """ROADMAP 2.669 rule 2 (switch `OMR_OTHER_STAFF_SIGN`, ON since landing run 11, 2026-12-27: returns [] switched off). Where the other players of the bar print a
     sharp, flat or natural on the note this player sounds, and this note shows no sign of its own we could read, two spellings fit: what
     this staff's own reading gives (the key's, or none) and the other staff's. EVALUATE goes silent between them -- NARROWED -- and INFER
     chooses (`inferences.choose_other_staff_sign`, labelled). The plan, its nevers and the ink/box of every value: `other_staff_sign`.
@@ -2892,7 +2893,7 @@ def apply_sign_read_before_its_note(log: Log, subject: Subject, sign: Verdict) -
             "spelling was carried from that very sign. Never decides, never moves, adds or re-pitches a note, never touches a note whose "
             "standing spelling is not that boxed sign's, never where two boxed signs are tied to the note, never leaves the cell.")
 def narrow_sign_two_readings(log: Log, subject: Subject, set_aside: Verdict) -> List[Verdict]:
-    """ROADMAP 2.690 rule 1 (switch `OMR_SIGN_TWO_READINGS`, built OFF: returns [] switched off). One boxed sign is tied to this note and its
+    """ROADMAP 2.690 rule 1 (switch `OMR_SIGN_TWO_READINGS`, ON since landing run 11, 2026-12-27: returns [] switched off). One boxed sign is tied to this note and its
     strokes named its kind; the page's whole-shape reading of the same ink (2.653) was set aside because a sign was already written, and it
     read ANOTHER sign -- the one the detector's class names too. Two signs fit, so the spelling `apply_printed_accidental` wrote no longer
     FOLLOWS: EVALUATE goes silent between them -- NARROWED -- and INFER chooses (`inferences.choose_sign_two_readings`, labelled). The rule's
@@ -2975,7 +2976,7 @@ def _narrow_boxed_sign_by_its_size(log: Log, owner: Verdict, reader, *, decider:
             "touches a note whose standing spelling is not that boxed sign's, never where two boxed signs are tied to the note, never "
             "where the detector names a flat too, never a key-signature mark, never leaves the cell.")
 def narrow_flat_bowl_too_tall(log: Log, subject: Subject, owner: Verdict) -> List[Verdict]:
-    """ROADMAP 2.690 rule 2 (switch `OMR_FLAT_BOWL_TOO_TALL`, built OFF: returns [] switched off). The strokes called this boxed sign a FLAT
+    """ROADMAP 2.690 rule 2 (switch `OMR_FLAT_BOWL_TOO_TALL`, ON since landing run 11, 2026-12-27: returns [] switched off). The strokes called this boxed sign a FLAT
     on one upright with a "bowl" far taller than a flat's bowl -- a natural or a sharp that lost an upright leaves exactly that. Where the
     detector names another sign two signs fit, so the flat `apply_printed_accidental` wrote no longer FOLLOWS: NARROWED here, chosen by INFER
     (`inferences.choose_flat_bowl_too_tall`, labelled). The figures, the nevers and the ink/box of every value: `sign_two_readings`.
@@ -2998,7 +2999,7 @@ def narrow_flat_bowl_too_tall(log: Log, subject: Subject, owner: Verdict) -> Lis
             "a note whose standing spelling is not that boxed sign's, never where two boxed signs are tied to the note, never where the "
             "detector names a sharp too, never a key-signature mark, never leaves the cell.")
 def narrow_sharp_uprights_too_short(log: Log, subject: Subject, owner: Verdict) -> List[Verdict]:
-    """ROADMAP 2.690 rule 3 (switch `OMR_SHARP_UPRIGHTS_TOO_SHORT`, built OFF: returns [] switched off). The strokes called this boxed sign a
+    """ROADMAP 2.690 rule 3 (switch `OMR_SHARP_UPRIGHTS_TOO_SHORT`, ON since landing run 11, 2026-12-27: returns [] switched off). The strokes called this boxed sign a
     SHARP on two level uprights no taller than a natural's -- a natural whose uprights lost their stagger leaves exactly that. Where the
     detector names another sign two signs fit, so the sharp `apply_printed_accidental` wrote no longer FOLLOWS: NARROWED here, chosen by
     INFER (`inferences.choose_sharp_uprights_too_short`, labelled). The figures, the nevers and the ink/box of every value:

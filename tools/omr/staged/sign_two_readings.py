@@ -1,5 +1,5 @@
 """ROADMAP 2.690 rule 1 -- A SIGN TWO READINGS OF ITS INK NAME DIFFERENTLY IS NOT DECIDED BY ONE OF THEM (switch `OMR_SIGN_TWO_READINGS`,
-built OFF: an allow-list, only 1/true/yes/on turn it on; unset, empty or any other value file nothing and leave the written file as it was).
+ON since landing run 11, 2026-12-27: a deny-list, only 0/false/no/off turn it off; switched off it files nothing and leaves the written file as it was).
 
 PATH: STAGED. EVALUATE `consequences.narrow_sign_two_readings` files the narrowing (two signs fit the ink before the note), INFER
 `inferences.choose_sign_two_readings` chooses the one the page's whole-shape reading and the detector both name (labelled), EXPORT
@@ -105,13 +105,13 @@ ALTERATION_OF_KIND = {"flat": "b", "natural": "natural", "sharp": "#"}
 
 
 def enabled() -> bool:
-    """`OMR_SIGN_TWO_READINGS` (ROADMAP 2.690 rule 1), built OFF: an allow-list -- only 1/true/yes/on turn it on."""
-    return os.environ.get(ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_SIGN_TWO_READINGS` (ROADMAP 2.690 rule 1), default ON, landed 2026-12-27 (landing run 11): ON unless set to 0, false, no or off."""
+    return os.environ.get(ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def tall_bowl_enabled() -> bool:
-    """`OMR_FLAT_BOWL_TOO_TALL` (ROADMAP 2.690 rule 2), built OFF: an allow-list -- only 1/true/yes/on turn it on."""
-    return os.environ.get(TALL_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_FLAT_BOWL_TOO_TALL` (ROADMAP 2.690 rule 2), default ON, landed 2026-12-27 (landing run 11): ON unless set to 0, false, no or off."""
+    return os.environ.get(TALL_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def flat_bowl_too_tall(owner_detail: Optional[Mapping[str, Any]], signs_on_the_note: int = 1) -> Optional[Dict[str, Any]]:
@@ -137,8 +137,8 @@ def flat_bowl_too_tall(owner_detail: Optional[Mapping[str, Any]], signs_on_the_n
 
 
 def short_uprights_enabled() -> bool:
-    """`OMR_SHARP_UPRIGHTS_TOO_SHORT` (ROADMAP 2.690 rule 3), built OFF: an allow-list -- only 1/true/yes/on turn it on."""
-    return os.environ.get(SHORT_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+    """`OMR_SHARP_UPRIGHTS_TOO_SHORT` (ROADMAP 2.690 rule 3), default ON, landed 2026-12-27 (landing run 11): ON unless set to 0, false, no or off."""
+    return os.environ.get(SHORT_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 def sharp_uprights_too_short(owner_detail: Optional[Mapping[str, Any]], signs_on_the_note: int = 1) -> Optional[Dict[str, Any]]:

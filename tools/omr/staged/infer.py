@@ -271,14 +271,14 @@ UNREAD_CARRY_SWITCH = Switch("OMR_CLEF_UNREAD_CARRY", _unread_carry_enabled)
 
 
 def _far_chord_stem_walk_enabled() -> bool:
-    """ROADMAP 2.685: `OMR_FAR_CHORD_STEM_WALK` (built OFF), read where it is defined, `far_chord_stem_walk.enabled`."""
+    """ROADMAP 2.685: `OMR_FAR_CHORD_STEM_WALK` (ON since landing run 11, 2026-12-27), read where it is defined, `far_chord_stem_walk.enabled`."""
     from . import far_chord_stem_walk as _FW
     return _FW.enabled()
 
 
 FAR_CHORD_STEM_WALK_SWITCH = Switch("OMR_FAR_CHORD_STEM_WALK", _far_chord_stem_walk_enabled)
 def _signed_spelling_enabled() -> bool:
-    """ROADMAP 2.669 rule 1: `OMR_SIGNED_SPELLING_FIRST` (built OFF, an allow-list), read where it is defined, `signed_spelling.enabled`."""
+    """ROADMAP 2.669 rule 1: `OMR_SIGNED_SPELLING_FIRST` (ON since landing run 11, 2026-12-27, a deny-list), read where it is defined, `signed_spelling.enabled`."""
     from . import signed_spelling as _SS
     return _SS.enabled()
 
@@ -287,7 +287,7 @@ SIGNED_SPELLING_SWITCH = Switch("OMR_SIGNED_SPELLING_FIRST", _signed_spelling_en
 
 
 def _other_staff_sign_enabled() -> bool:
-    """ROADMAP 2.669 rule 2: `OMR_OTHER_STAFF_SIGN` (built OFF, an allow-list), read where it is defined, `other_staff_sign.enabled`."""
+    """ROADMAP 2.669 rule 2: `OMR_OTHER_STAFF_SIGN` (ON since landing run 11, 2026-12-27, a deny-list), read where it is defined, `other_staff_sign.enabled`."""
     from . import other_staff_sign as _OS
     return _OS.enabled()
 
@@ -296,7 +296,7 @@ OTHER_STAFF_SIGN_SWITCH = Switch("OMR_OTHER_STAFF_SIGN", _other_staff_sign_enabl
 
 
 def _sign_two_readings_enabled() -> bool:
-    """ROADMAP 2.690 rule 1: `OMR_SIGN_TWO_READINGS` (built OFF, an allow-list), read where it is defined, `sign_two_readings.enabled`."""
+    """ROADMAP 2.690 rule 1: `OMR_SIGN_TWO_READINGS` (ON since landing run 11, 2026-12-27, a deny-list), read where it is defined, `sign_two_readings.enabled`."""
     from . import sign_two_readings as _ST
     return _ST.enabled()
 
@@ -305,7 +305,7 @@ SIGN_TWO_READINGS_SWITCH = Switch("OMR_SIGN_TWO_READINGS", _sign_two_readings_en
 
 
 def _flat_bowl_too_tall_enabled() -> bool:
-    """ROADMAP 2.690 rule 2: `OMR_FLAT_BOWL_TOO_TALL` (built OFF, an allow-list), read where it is defined, `sign_two_readings.tall_bowl_enabled`."""
+    """ROADMAP 2.690 rule 2: `OMR_FLAT_BOWL_TOO_TALL` (ON since landing run 11, 2026-12-27, a deny-list), read where it is defined, `sign_two_readings.tall_bowl_enabled`."""
     from . import sign_two_readings as _ST
     return _ST.tall_bowl_enabled()
 
@@ -314,7 +314,7 @@ FLAT_BOWL_TOO_TALL_SWITCH = Switch("OMR_FLAT_BOWL_TOO_TALL", _flat_bowl_too_tall
 
 
 def _sharp_uprights_too_short_enabled() -> bool:
-    """ROADMAP 2.690 rule 3: `OMR_SHARP_UPRIGHTS_TOO_SHORT` (built OFF, an allow-list), read where it is defined, `sign_two_readings.short_uprights_enabled`."""
+    """ROADMAP 2.690 rule 3: `OMR_SHARP_UPRIGHTS_TOO_SHORT` (ON since landing run 11, 2026-12-27, a deny-list), read where it is defined, `sign_two_readings.short_uprights_enabled`."""
     from . import sign_two_readings as _ST
     return _ST.short_uprights_enabled()
 
@@ -410,7 +410,7 @@ class Inference(str, Enum):
     #: was READ last before the mark ("a clef holds until a clef that was READ replaces it"); the other candidates are the pitches under the
     #: mark's family's clefs. Written GUESSED (blue); the unread mark is still counted and marked.
     CARRY_CLEF_PAST_UNREAD_MARK = "carry_clef_past_unread_mark"
-    #: ROADMAP 2.685 (switch `OMR_FAR_CHORD_STEM_WALK`, built OFF). Two heads on one stem beyond the staff that do not touch, the walk along
+    #: ROADMAP 2.685 (switch `OMR_FAR_CHORD_STEM_WALK`, ON since landing run 11, 2026-12-27). Two heads on one stem beyond the staff that do not touch, the walk along
     #: the stem putting them a third apart and agreeing with the readers on the other head: the contested head's pitch NARROWED between the
     #: walk's place and the readers', collapsed to the walk's. Written GUESSED (blue), both pitches carried.
     FAR_CHORD_THIRD_BY_STEM_WALK = "far_chord_third_by_stem_walk"

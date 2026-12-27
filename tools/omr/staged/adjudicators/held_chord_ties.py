@@ -456,7 +456,7 @@ def _ties_the_file_writes(ev: Evidence, page: Any, runs: List[Dict[str, Any]]) -
 
 
 def _partner_entry(P: _Page, r: Dict[str, Any], cp: Dict[str, Any], file_pairs: set, file_starts: set, file_stops: set) -> Dict[str, Any]:
-    """ROADMAP 2.697 RULE ONE (`chord_tie_pair`'s docstring; switch `OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`, built OFF): on one stem, when one note of a
+    """ROADMAP 2.697 RULE ONE (`chord_tie_pair`'s docstring; switch `OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`, ON since landing run 11, 2026-12-27): on one stem, when one note of a
     two-note chord is tied into the very next two-note chord, the other note is tied too -- GUESSED. NEVER across two stems; NEVER when the next
     event is not that chord. The page binding asked the witness tie `r` (a plain written tie) on the page's own ink and left `cp` on it
     (`chord_tie_pair.partner_reading`: the two chords by the stem each head's ink touches, nothing standing between, the second note printing no

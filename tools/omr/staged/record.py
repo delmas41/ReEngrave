@@ -445,7 +445,7 @@ class Q(_Vocab):
     #: cut, contested neighbour), why the reader was silent, refusals with how close they came. Filed by
     #: `gather.gather_half_note_heads_along_stem`; read only by `adjudicate_half_note_head_place`. Decides nothing.
     HALF_NOTE_HEADS_ALONG_STEM = "half_note_heads_along_stem"
-    #: ROADMAP 2.685 (switch `OMR_FAR_CHORD_STEM_WALK`, built OFF; filed only with it ON): on each notehead box of a column of boxes with a box
+    #: ROADMAP 2.685 (switch `OMR_FAR_CHORD_STEM_WALK`, ON since landing run 11, 2026-12-27; filed only with it ON): on each notehead box of a column of boxes with a box
     #: beyond its staff, what a walk along the column's stem saw (`far_chord_stem_walk.read_page`): the stem (found straight, or followed
     #: through a lean or a worn break at the heads), the staff's edge line re-read on the walk, every head along the stem (its middle, the
     #: lines the bare stem crosses before it, on a line / in a space / silent, its place), which head this box lies on, whether the heads are

@@ -427,6 +427,10 @@ EVALUATE_RULES = {
     "join_parts": (STRUCT, "D:lookup", "which staves are one part (declared stub)", "ROADMAP identity", "stub"),
     "reinstate_rest_between_staves": (RESTS, "C", "a rest refused as outside its staff but in a real cross-staff contest is reinstated", "2.33; 2.186", "retires with 2.205"),
     "pair_word_and_dynamic": (TEXT, "A", "a direction word and a dynamic in one cell form one marking", "Sean 2026-10-09 (dynamics)", "kept"),
+    "narrow_by_another_staffs_sign": (ACCS, "A", "a note with no sign of its own that other players print a sign on at the same sounding note is left open between the two spellings", "ROADMAP 2.669 rule 2; Sean 2026-12-26 (doubling rule, blue only)", "landed 12-27 (OMR_OTHER_STAFF_SIGN, default ON)"),
+    "narrow_sign_two_readings": (ACCS, "A", "one printed sign whose strokes and whole shape name two different signs is left open between them", "ROADMAP 2.690 rule 1", "landed 12-27 (OMR_SIGN_TWO_READINGS, default ON)"),
+    "narrow_flat_bowl_too_tall": (ACCS, "A", "a flat read on one upright with a bowl far taller than a flat's is left open between a flat and the detector's other sign", "ROADMAP 2.690 rule 2", "landed 12-27 (OMR_FLAT_BOWL_TOO_TALL, default ON)"),
+    "narrow_sharp_uprights_too_short": (ACCS, "A", "a sharp read on two level uprights no taller than a natural's is left open between a sharp and the detector's other sign", "ROADMAP 2.690 rule 3", "landed 12-27 (OMR_SHARP_UPRIGHTS_TOO_SHORT, default ON)"),
 }
 
 # ======================================================================================================
@@ -442,6 +446,12 @@ INFER_RULES = {
     "carry_clef_past_unread_mark": (KEYS, "D:infer", "a clef holds until a clef that was READ replaces it: a head after an unread clef-shaped mark is a labelled guess, never plain, never silence", "Sean 2026-11-30 (no-pitch sheet); ROADMAP 2.374 b, flag ON 2026-12-01", "kept"),
     "fill_part_key": (KEYS, "D:infer", "an unread key takes the document majority, re-transposed by this staff's own offset", "Sean 2026-09-23; transposing staves 2026-10-22", "kept"),
     "collapse_dynamic_by_ink": (TEXT, "D:infer", "a dynamic with one unread letter takes the completion the ink supports", S_NONE, "kept"),
+    "far_chord_third_by_stem_walk": (HEADS, "D:infer", "a far chord head the stem walk placed a third from its mate, where the two heads do not touch, takes the walk's pitch (blue)", "ROADMAP 2.685; Sean 2026-12-23 (touching heads on one stem are a third)", "landed 12-27 (OMR_FAR_CHORD_STEM_WALK, default ON)"),
+    "choose_signed_spelling": (ACCS, "D:infer", "a sign read before its note, not surely enough to write plain, gives the spelling shown first (blue)", "ROADMAP 2.669 rule 1; Sean 2026-12-26 (\"With the signs\")", "landed 12-27 (OMR_SIGNED_SPELLING_FIRST, default ON)"),
+    "choose_other_staff_sign": (ACCS, "D:infer", "the other players' printed sign on the note they sound with this one gives its spelling (blue)", "ROADMAP 2.669 rule 2; Sean 2026-12-26 (doubling rule, blue only)", "landed 12-27 (OMR_OTHER_STAFF_SIGN, default ON)"),
+    "choose_sign_two_readings": (ACCS, "D:infer", "the sign two other readings share, of a sign its readers name two ways (blue)", "ROADMAP 2.690 rule 1", "landed 12-27 (OMR_SIGN_TWO_READINGS, default ON)"),
+    "choose_flat_bowl_too_tall": (ACCS, "D:infer", "the detector's sign for a flat whose bowl is taller than a flat's (blue)", "ROADMAP 2.690 rule 2", "landed 12-27 (OMR_FLAT_BOWL_TOO_TALL, default ON)"),
+    "choose_sharp_uprights_too_short": (ACCS, "D:infer", "the detector's sign for a sharp whose uprights are shorter than a sharp's (blue)", "ROADMAP 2.690 rule 3", "landed 12-27 (OMR_SHARP_UPRIGHTS_TOO_SHORT, default ON)"),
 }
 
 # ======================================================================================================
