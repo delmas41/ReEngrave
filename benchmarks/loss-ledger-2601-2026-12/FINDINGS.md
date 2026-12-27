@@ -10144,3 +10144,46 @@ the staff, each with a second upright running down through its ledger lines). No
   the claim and the two quantities must be registered so it returns to 256; the claim-order and ink-gate test sets re-run on
   the final code; Brahms Flute 9's lost quarter; the fast tier. A final read should cover Litolff pages 9, 3, 1, Brahms 1, 4,
   one Novello page.
+
+## LANE 2.690, ROUND 1 (filed 2026-12-26 23:25) -- ONE PRINTED SIGN IS READ SEVERAL TIMES AND THE FILE STANDS ON ONE BOX'S STROKES: A "FLAT" WITH A BOWL TOO TALL AND A "SHARP" WITH UPRIGHTS TOO SHORT ARE NATURALS SQUEEZED IN A CHORD; THREE RULES BUILT OFF, 0 RIGHT CHANGED, 0 INVENTED
+
+Fable, isolated worktree, three and a half hours; STAGED (EVALUATE narrows, INFER chooses, EXPORT writes blue). Branch
+`lane-2.690` head `23d91a34f`; switches `OMR_SIGN_TWO_READINGS`, `OMR_FLAT_BOWL_TOO_TALL`, `OMR_SHARP_UPRIGHTS_TOO_SHORT`, all
+built OFF. CHECKED BY THE MANAGER: the branch head and the three switches in `consequences.py`, `evaluate.py`, `infer.py`,
+`export.py`; `lane-2690/r2/checks2.log` (`staged.check` TOTAL 256 with the three ON, reach / flow_map / docindex clean); the
+case-book lines of `run_A` to `run_G` (every arm: changes right 0, invents 0; the read counts below). The both-ways table and
+the split of the 71 were NOT recounted; no crop was opened.
+- CAUSE (the lane's): one printed sign is read several times -- its strokes, the detector's class, the page's whole-shape
+  reader, often two or three boxes of one ink -- and the file stands on the strokes of one box. The strokes reader calls one
+  upright with something low to its right a FLAT with no upper limit on the bowl, and two level uprights a SHARP without
+  asking how tall they are. A natural squeezed against its neighbour in a chord loses an upright or its stagger, is written
+  as a flat or a sharp, then carried along the bar and over ties. PROCESS LESSON (the lane's): the count by musical category
+  was true and useless; the reader's own figure on the row (bowl height, upright length) separated wrong from right exactly.
+- [6.8] LINE 1, both ways, on rows (tied boxed signs; right / wrong): a flat with a bowl under 1.6 spaces, Litolff 74 / 0,
+  Brahms 107 / 1 (Cello 9, 1.55); a flat with a bowl of 1.6 or more, 0 / 5, 0 / 0; a sharp on level uprights the longer 2.5
+  spaces or more, 68 / 0, 70 / 0; under 2.5, 0 / 2 (Bassoons 49, 52), 0 / 0. LINE 2: a flat's bowl is small and a sharp's
+  uprights are tall; one upright with a bowl far taller than a flat's, or two level uprights no taller than a natural's, is
+  not surely that sign -- where the detector names another sign the note is blue with both spellings, the detector's first,
+  and the notes taking that sign follow. NEVER plain; never where the detector agrees or names nothing; never two boxed signs
+  on the note; never a key-signature mark; never on the whole shape alone (Probe DG's dead rule). LINE 3, case book: the
+  bowl rule reads 4 on the whole Litolff drawer (Violin 101 A5, Violin 168 A4, Oboe 170 A5, Oboe 300 A5) and moves 3 carried
+  notes; the short-uprights rule reads 1 (Bassoons 49 B2 and its tie); the two-readings rule reads 2 Litolff and 1 Brahms
+  (Clarinet 69 C#6); every arm changes 0 right and invents 0. All are blue today with the wrong sign first: no new blue.
+- THE 71 LOST LITOLFF SIGNS BY WHERE THE SOURCE SIGN WENT: (a) lost upstream 32 -- 13 seen but tied to no note, 19 tied but
+  named another kind (my rules reach 18's rows; left Bassoon 170, Clarinet 221, Oboe 283, Clarinet 283); (b) read right and
+  still lost 23 -- 12 an open sign with the key's spelling first, 6 two differing boxed signs on one note, 5 where the tie
+  did not carry the sign; (c) his note needs no sign 16. Brahms 5.
+- WITH 2.669's THREE RULES (the lane ran them on the 33 admitted lost bars): theirs alone 9 reads + 8 moved, 0 right changed;
+  with these added 13 reads + 10 moved. Brahms 0 against 1. Their rule 3 alone turns the WRONG A-flat 5 at Violin 101 from
+  blue to plain -- sent to 2.669 to check.
+- THE MANAGER'S LIKENESSES, COUNTED: raised signs lost more TRUE on Litolff (natural 9.0%, sharp 15.7%, flat 3 of 90);
+  transposing parts TRUE (19.5% against 7.7%); inherited more than printed TRUE (11.3% against 7.2%); chords with two signs
+  TRUE (18 of 105 against 6 of 240); the system's first bar FALSE (1 of 13); a misread key signature FALSE.
+- INK: that the strokes' sign is doubtful (bowl height, upright length). BOX: which sign is shown first (the detector's
+  class), hence blue. CONVENTION ASSUMED: a flat's bowl about 1.25 spaces, a sharp's uprights about 3. FALSIFIED BY a true
+  tied flat of 1.6 or more or a true sharp under 2.5 (none in 319). NOT CONFIRMED on a third publisher, so the rules only
+  narrow.
+- THREE PATCHES PROPOSED, NOT APPLIED (`lane-2690/patches/`): two inside 2.669's function (the second pass keeps INFER's
+  choice; a two-signs guard) and the same two size tests at the source in GATHER (needs a gather).
+- NOT RUN: the fast tier, any gather or page read, lane_report; the short-uprights rule on the whole drawer; Bassoons 50-55
+  following over ties in a written file. STALE: case book v1 is the 12-25 gathers.
