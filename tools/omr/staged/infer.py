@@ -270,6 +270,58 @@ def _unread_carry_enabled() -> bool:
 UNREAD_CARRY_SWITCH = Switch("OMR_CLEF_UNREAD_CARRY", _unread_carry_enabled)
 
 
+def _far_chord_stem_walk_enabled() -> bool:
+    """ROADMAP 2.685: `OMR_FAR_CHORD_STEM_WALK` (ON since landing run 11, 2026-12-27), read where it is defined, `far_chord_stem_walk.enabled`."""
+    from . import far_chord_stem_walk as _FW
+    return _FW.enabled()
+
+
+FAR_CHORD_STEM_WALK_SWITCH = Switch("OMR_FAR_CHORD_STEM_WALK", _far_chord_stem_walk_enabled)
+def _signed_spelling_enabled() -> bool:
+    """ROADMAP 2.669 rule 1: `OMR_SIGNED_SPELLING_FIRST` (ON since landing run 11, 2026-12-27, a deny-list), read where it is defined, `signed_spelling.enabled`."""
+    from . import signed_spelling as _SS
+    return _SS.enabled()
+
+
+SIGNED_SPELLING_SWITCH = Switch("OMR_SIGNED_SPELLING_FIRST", _signed_spelling_enabled)
+
+
+def _other_staff_sign_enabled() -> bool:
+    """ROADMAP 2.669 rule 2: `OMR_OTHER_STAFF_SIGN` (ON since landing run 11, 2026-12-27, a deny-list), read where it is defined, `other_staff_sign.enabled`."""
+    from . import other_staff_sign as _OS
+    return _OS.enabled()
+
+
+OTHER_STAFF_SIGN_SWITCH = Switch("OMR_OTHER_STAFF_SIGN", _other_staff_sign_enabled)
+
+
+def _sign_two_readings_enabled() -> bool:
+    """ROADMAP 2.690 rule 1: `OMR_SIGN_TWO_READINGS` (ON since landing run 11, 2026-12-27, a deny-list), read where it is defined, `sign_two_readings.enabled`."""
+    from . import sign_two_readings as _ST
+    return _ST.enabled()
+
+
+SIGN_TWO_READINGS_SWITCH = Switch("OMR_SIGN_TWO_READINGS", _sign_two_readings_enabled)
+
+
+def _flat_bowl_too_tall_enabled() -> bool:
+    """ROADMAP 2.690 rule 2: `OMR_FLAT_BOWL_TOO_TALL` (ON since landing run 11, 2026-12-27, a deny-list), read where it is defined, `sign_two_readings.tall_bowl_enabled`."""
+    from . import sign_two_readings as _ST
+    return _ST.tall_bowl_enabled()
+
+
+FLAT_BOWL_TOO_TALL_SWITCH = Switch("OMR_FLAT_BOWL_TOO_TALL", _flat_bowl_too_tall_enabled)
+
+
+def _sharp_uprights_too_short_enabled() -> bool:
+    """ROADMAP 2.690 rule 3: `OMR_SHARP_UPRIGHTS_TOO_SHORT` (ON since landing run 11, 2026-12-27, a deny-list), read where it is defined, `sign_two_readings.short_uprights_enabled`."""
+    from . import sign_two_readings as _ST
+    return _ST.short_uprights_enabled()
+
+
+SHARP_UPRIGHTS_TOO_SHORT_SWITCH = Switch("OMR_SHARP_UPRIGHTS_TOO_SHORT", _sharp_uprights_too_short_enabled)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # The vocabulary
 # ─────────────────────────────────────────────────────────────────────────────
@@ -358,6 +410,26 @@ class Inference(str, Enum):
     #: was READ last before the mark ("a clef holds until a clef that was READ replaces it"); the other candidates are the pitches under the
     #: mark's family's clefs. Written GUESSED (blue); the unread mark is still counted and marked.
     CARRY_CLEF_PAST_UNREAD_MARK = "carry_clef_past_unread_mark"
+    #: ROADMAP 2.685 (switch `OMR_FAR_CHORD_STEM_WALK`, ON since landing run 11, 2026-12-27). Two heads on one stem beyond the staff that do not touch, the walk along
+    #: the stem putting them a third apart and agreeing with the readers on the other head: the contested head's pitch NARROWED between the
+    #: walk's place and the readers', collapsed to the walk's. Written GUESSED (blue), both pitches carried.
+    FAR_CHORD_THIRD_BY_STEM_WALK = "far_chord_third_by_stem_walk"
+
+    #: ROADMAP 2.669 rule 1 (Sean 2026-12-26 "With the signs"). An alteration EVALUATE left NARROWED between the key's spelling and a sign read
+    #: by its own ink before the note (and the later notes of its bar that follow it), collapsed to the sign's -- one of the two it kept.
+    #: Written GUESSED (blue), both spellings carried, the signed one first.
+    CHOOSE_SIGNED_SPELLING = "choose_signed_spelling"
+    CHOOSE_OTHER_STAFF_SIGN = "choose_other_staff_sign"
+    #: ROADMAP 2.690 rule 1. An alteration EVALUATE left NARROWED between the sign a boxed sign's strokes named and the one other sign its
+    #: whole shape on the page and the detector's class both name, collapsed to the latter -- one of the two it kept. Written GUESSED (blue),
+    #: both spellings carried, the chosen first.
+    CHOOSE_SIGN_TWO_READINGS = "choose_sign_two_readings"
+    #: ROADMAP 2.690 rule 2. An alteration EVALUATE left NARROWED between the flat a boxed sign's strokes named on a bowl taller than a
+    #: flat's and the other sign the detector names, collapsed to the latter. Written GUESSED (blue), both spellings carried.
+    CHOOSE_FLAT_BOWL_TOO_TALL = "choose_flat_bowl_too_tall"
+    #: ROADMAP 2.690 rule 3. An alteration EVALUATE left NARROWED between the sharp a boxed sign's strokes named on two level uprights
+    #: shorter than a sharp's and the other sign the detector names, collapsed to the latter. Written GUESSED (blue), both spellings carried.
+    CHOOSE_SHARP_UPRIGHTS_TOO_SHORT = "choose_sharp_uprights_too_short"
 
 
 #: The only prior states an inference may speak into.

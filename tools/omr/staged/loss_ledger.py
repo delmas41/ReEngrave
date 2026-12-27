@@ -33,7 +33,7 @@ and no record is "not traceable: no record", never a guess.
 
     python3 -m tools.omr.staged.loss_ledger                                   # the newest saved baseline, every truth page it holds
     python3 -m tools.omr.staged.loss_ledger --baseline e05e3d7a6 --out DIR
-    python3 -m tools.omr.staged.loss_ledger --read litolff:3:FILE.musicxml[:MINI-RECORD.json] --read brahms:1:FILE.musicxml
+    python3 -m tools.omr.staged.loss_ledger --read litolff-fullsize:2:FILE.musicxml[:MINI-RECORD.json] --read brahms:1:FILE.musicxml
     (a --read page replaces the baseline's reading of that page; `--baseline none` reads only the --read pages)
 
 OUTPUT (`--out`, default out/loss-ledger/<baseline>): `ledger.json` (every item that is not right: first losses with their stage, and
@@ -65,7 +65,10 @@ DERIVED_CHECK = True
 
 ROOT = pathlib.Path(__file__).resolve().parents[3]
 BASELINES = pathlib.Path("/Users/seanjohnson/Desktop/ReEngrave/library/_shared-records/sample-baselines")
-PUBLISHER = {"litolff": "Litolff", "brahms": "Breitkopf"}
+PUBLISHER = {"litolff": "Litolff", "brahms": "Breitkopf", "litolff-fullsize": "Litolff (full size)"}
+#: ROADMAP 2.689: a saved baseline's plate folder -> the bar-truth plate of the scan it was read on (its manifest's `edition`; a manifest
+#: from before 2.689 has none, and its `litolff` folder holds a POCKET reading, which is not scored)
+TRUTH_PLATE_OF_EDITION = {"imslp575951": "litolff-fullsize", "imslp317803": "brahms"}
 VERDICT_QUANTITIES = ("duration", "notehead_is_not_a_notehead", "unboxed_ink_is_a_rest", "notehead_is_an_eighth_rest", "arc_kind")
 
 # ───────────────────────────── the stage vocabulary ─────────────────────────────
@@ -270,23 +273,31 @@ COMPANION = "companion"
 def baseline_reads(d: pathlib.Path) -> List[Read]:
     """The baseline's reading of each plate, and (first, so its pages are its own) the companion read of the truth pages outside the
     frozen sample saved beside it (`<plate>/companion/`, made by `loss_ledger companion`), when present."""
+    from . import lane_report as L
     out = []
     for pd in sorted(p for p in d.iterdir() if p.is_dir()):
+        man_p = pd / "manifest.json"
+        man = json.loads(man_p.read_text()) if man_p.exists() else {"plate": pd.name}
+        ed = L.baseline_edition(dict(man, plate=man.get("plate") or pd.name))
+        if ed == L.POCKET_LITOLFF:
+            print("NOT READ: baseline %s/%s was %s" % (d.name[:9], pd.name, L.POCKET_REFUSAL))
+            continue
+        plate = TRUTH_PLATE_OF_EDITION.get(ed or "", pd.name)
         cd = pd / COMPANION
         cx = sorted(cd.glob("*.off.musicxml")) if cd.is_dir() else []
         if cx and (cd / "manifest.json").exists():
             pages = [int(x) for x in json.loads((cd / "manifest.json").read_text()).get("pages") or ()]
-            out.append(complete(Read(plate=pd.name, pages=pages, xml=cx[0], source="companion %s/%s pp %s"
+            out.append(complete(Read(plate=plate, pages=pages, xml=cx[0], source="companion %s/%s pp %s"
                                      % (d.name[:9], cx[0].name, ",".join(map(str, pages))))))
         xs = sorted(pd.glob("*.off.musicxml")) or sorted(pd.glob("*.musicxml"))
         if not xs:
             continue
-        out.append(complete(Read(plate=pd.name, pages=None, xml=xs[0], source="baseline %s/%s" % (d.name[:9], xs[0].name))))
+        out.append(complete(Read(plate=plate, pages=None, xml=xs[0], source="baseline %s/%s" % (d.name[:9], xs[0].name))))
     return out
 
 
 def make_companion(spec: str, root: Optional[pathlib.Path] = None, like: Optional[str] = None, workers: int = 1) -> List[pathlib.Path]:
-    """`loss_ledger companion --pages litolff:3,brahms:1`: read those pages (each plate's context page loaded, never counted) the way
+    """`loss_ledger companion --pages litolff:2,brahms:1` (lane_report plate names; `litolff` is the full-size scan since ROADMAP 2.689): read those pages (each plate's context page loaded, never counted) the way
     `lane_report --make-baseline` reads the frozen sample -- one page gather, the arm worker with every flag at its default, the same
     night tag and cell map as the saved baseline of this commit -- and save the arm's files under
     `<baseline root>/<HEAD>/<plate>/companion/` with a manifest. Like `--make-baseline` it refuses a dirty `tools/omr` or a HEAD not on
@@ -348,6 +359,8 @@ def parse_read(spec: str) -> Read:
     if len(parts) < 3:
         raise SystemExit("--read wants PLATE:PAGE:FILE[:RECORD], got %r" % spec)
     plate, pages, f = parts[0], [int(x) for x in parts[1].split(",")], pathlib.Path(parts[2])
+    if BT.refuse_dropped(plate):        # ROADMAP 2.689
+        raise SystemExit("REFUSED: %s" % BT.refuse_dropped(plate))
     rec = pathlib.Path(parts[3]) if len(parts) > 3 and parts[3] else None
     return complete(Read(plate=plate, pages=pages, xml=f, record=rec, source="read %s" % f.name))
 
@@ -2049,7 +2062,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "companion":
         cp = argparse.ArgumentParser(prog="loss_ledger companion", description=make_companion.__doc__.split("\n")[0])
-        cp.add_argument("--pages", required=True, help="PLATE:PAGE[,PLATE:PAGE...], e.g. litolff:3,brahms:1")
+        cp.add_argument("--pages", required=True, help="PLATE:PAGE[,PLATE:PAGE...] (lane_report plates; litolff = the full-size scan), e.g. litolff:2,brahms:1")
         cp.add_argument("--root", default=None, help="a scratch root instead of the shared baselines (a proof; lifts the main-commit rule)")
         cp.add_argument("--like", default=None, help="with --root: the saved baseline commit whose tag and cell map to copy")
         c = cp.parse_args(argv[1:])

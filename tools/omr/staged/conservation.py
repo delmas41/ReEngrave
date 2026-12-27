@@ -39,7 +39,8 @@ import time
 from typing import Any, Dict, List, Optional, Sequence
 
 DEFAULT_TAG = "20261029-night"
-DEFAULT_PAGES = {"litolff": [1, 2], "brahms": [0, 4]}
+#: ROADMAP 2.689: `litolff` is the full-size scan; its pages 0, 1 are the pocket pages 1, 2 this default named before, by place
+DEFAULT_PAGES = {"litolff": [0, 1], "brahms": [0, 4]}
 #: A reason string that names nothing.
 UNNAMED = frozenset({"", "unknown", "unspecified", "other", "none", "?"})
 

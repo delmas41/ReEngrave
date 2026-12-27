@@ -384,6 +384,15 @@ STAGE_OF_FILE = {
     # ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, LANDED ON 2026-12-25): files `Q.SIGN_BEFORE_NOTE_INK` from its hook line in `gather.gather()`
     # (after the page-wide pass); its `tie` is a pure function ADJUDICATE's `adjudicate_sign_before_note` calls.
     "sign_before_note_ink.py": "GATHER",
+    # ROADMAP 2.685 (switch OMR_FAR_CHORD_STEM_WALK, ON since landing run 11, 2026-12-27): files `Q.FAR_CHORD_STEM_WALK` from its hook line in `gather.gather()` (after the
+    # page-wide pass); its `rule` is a pure function ADJUDICATE's `adjudicate_notehead_position` calls.
+    "far_chord_stem_walk.py": "GATHER",
+    # ROADMAP 2.669 rules 1 and 2 (switches OMR_SIGNED_SPELLING_FIRST, OMR_OTHER_STAFF_SIGN, ON since landing run 11, 2026-12-27): read the record for EVALUATE
+    # (`consequences.respell_accidental` -> `_signed_spelling_plan`; `consequences.narrow_by_another_staffs_sign`), file no row themselves.
+    "signed_spelling.py": "EVALUATE",
+    "other_staff_sign.py": "EVALUATE",
+    # ROADMAP 2.690 rule 1 (switch OMR_SIGN_TWO_READINGS, ON since landing run 11, 2026-12-27): the arithmetic `consequences.narrow_sign_two_readings` reads; files no row itself.
+    "sign_two_readings.py": "EVALUATE",
     # ROADMAP 2.404 r2: files the BOXED accidentals' own-ink `owner: accidental_ink` claims from its line on the page-wide pass (`page_pass.CALLS`).
     "not_a_note_first.py": "GATHER",
     # ROADMAP 2.269 step 1: files `unit: page_ink` `Q.CLAIMED_AREA` rows from its hook line in `gather.gather()`.
@@ -530,6 +539,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.672: pure helpers and the switch (`OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, default ON, landed 2026-12-26) for `adjudicators/held_chord_ties.adjudicate_held_chord_tie`
     # and the exporter's `_held_chord_tie_pairs`; files no row of its own.
     "held_chord_ties.py",
+    # ROADMAP 2.697: the two pure rules, the page binding's last step and the switch (`OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`, ON since landing run 11, 2026-12-27) for "a chord's two ties are read as
+    # a pair": it marks runs of `Q.PAGE_ARC_BINDING` (called from `ownership.adjudicate_page_arc_binding`) and its entries go in `Q.HELD_CHORD_TIE`; files no row of its own.
+    "chord_tie_pair.py",
     # ROADMAP 2.254. The OMR_HAIRPIN_REACH flag (read by `gather.gather_wedge_boxes` and `ownership._wedge_page_binding`): files no row.
     "hairpin_reach.py",
     # ROADMAP 2.188. The shared lane report: replays a saved record OFF vs ON and counts the exported file; runs no stage of
@@ -572,12 +584,18 @@ NOT_A_STAGE = frozenset({
     # saved read's files (its `companion` command reads truth pages outside the frozen sample through lane_report's arm worker); files no row, names no
     # quantity, decides nothing, changes no exported byte.
     "loss_ledger.py",
+    # ROADMAP 2.676. The case book: Sean's answered bars, each with the saved GATHER rows of its slice, re-decided by the real stages in child
+    # processes (switch unset / ON) and scored against his truth; files no row, names no quantity it writes, decides nothing, changes no exported byte.
+    "case_book.py",
     # ROADMAP 2.526. Sean's judged answers scored against a written file BY PLACE (`judged score-file`), OFF -> ON: reads MusicXML, the judged index and
     # the arm's page boxes; files no row, names no quantity, decides nothing, changes no exported byte.
     "judged_file.py",
     # ROADMAP 2.241. The claim-order check beside the capture readout: reads the same claims and asks whether the earliest READ layer
     # owns each piece of ink; files no row, names no quantity, decides nothing.
     "claim_order.py",
+    # ROADMAP 2.679. The note journey: every note of Sean's answered bars followed through every stage of a SAVED read (its record's rows, its written
+    # file, the bar-truth scorer's items, the loss ledger's matching); files no row, names no quantity it writes, decides nothing, changes no exported byte.
+    "note_journey.py",
     # ROADMAP 2.378 stage 3. The bench: replays ONE saved page under a claim order (a fresh process per order) and compares the written file, Sean's judged marks and the
     # stroke owner's page settle between two orders; files no row, names no quantity, decides nothing, changes no default.
     "claim_order_bench.py",
@@ -869,6 +887,9 @@ NOT_A_STAGE = frozenset({
     # row -- `adjudicators/part_transposition` files `Q.TRANSPOSITION_NAMED`, `consequences.carry_part_transposition` files
     # `Q.PART_TRANSPOSITION`, behind OMR_PART_TRANSPOSITION_FROM_ITS_NAME (default ON, landed 2026-12-26).
     "part_transposition.py",
+    # ROADMAP 2.669 rule 3. `sign_height_ink.py` is PURE (rows in, one height out; the flag): it files no row --
+    # `adjudicators/ownership._sign_height_of` reads `Q.SIGN_BEFORE_NOTE_INK` and calls it, behind OMR_SIGN_HEIGHT_FROM_INK (built OFF).
+    "sign_height_ink.py",
 })
 
 

@@ -48,6 +48,7 @@ import argparse
 import collections
 import copy
 import os
+import statistics
 import json
 import pathlib
 import re
@@ -557,6 +558,8 @@ CLAIM_NARROWED_PREFIX = "claim_narrowed:"
 WHOLE_REST_NARROWED_REASONS = ("whole_rest_hangs",)
 #: lane-stem-end-head round 2: the ink-only stem-end head, NARROWED {a head, not one} by `notehead_precision`
 STEM_END_INK_ONLY_REASON = "stem_end_ink_only"
+#: ROADMAP 2.688: a head whose refusal test measured its own note's other ink, NARROWED {a head, not one} by `notehead_precision`
+HEAD_JOINED_TO_ITS_NOTES_INK_REASON = "head_joined_to_its_notes_own_ink"
 #: ROADMAP 2.238: a rest box holding a note's stem that the old rules kept, NARROWED by `family_precision` (written blue)
 REST_HOLDS_A_STEM_REASON = "rest_holds_a_stem"
 #: ROADMAP 2.240 step 3: a head whose page owner is GUESSED (written blue, both staves carried)
@@ -581,9 +584,11 @@ def claim_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
                 "candidates": [{"value": "symbol", "support": 1.0}, {"value": "stem_ink", "support": 1.0}],
                 "chosen": {"value": "symbol"}}
     v = rec.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, sub)
-    if v is not None and v.get("outcome") == "narrowed" and v.get("reason") == STEM_END_INK_ONLY_REASON:
+    if v is not None and v.get("outcome") == "narrowed" and v.get("reason") in (STEM_END_INK_ONLY_REASON, HEAD_JOINED_TO_ITS_NOTES_INK_REASON):
         # lane-stem-end-head round 2 (flag OMR_STEM_END_HEAD_INK): a head the page ink alone read at a stem end -- GUESSED (blue)
         # until Sean's tiles earn it plain; none is filed with the flag OFF
+        # ROADMAP 2.688 (switch OMR_REFUSAL_MEASURES_ONE_HEADS_INK, ON since landing run 11, 2026-12-27; set OFF none is filed): a head whose refusal test measured its own
+        # note's other ink -- the test neither refused nor accepted it: GUESSED (blue)
         return {"stage": "ADJUDICATE", "rule": v["reason"], "quantity": Q.NOTEHEAD_IS_NOT_A_NOTEHEAD,
                 "candidates": [{"value": "symbol", "support": 1.0}, {"value": "not_a_head", "support": 1.0}],
                 "chosen": {"value": "symbol"}}
@@ -681,6 +686,105 @@ def sign_by_its_ink_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]
         return None
     return {"stage": "ADJUDICATE", "rule": v.get("reason"), "quantity": Q.SIGN_BY_ITS_INK,
             "candidates": [{"value": written, "support": 1.0}, {"value": with_sign, "support": 1.0, "sign": v["subject"], "kind": t.get("kind")}],
+            "chosen": {"value": written}}
+
+
+SIGNED_SPELLING_INFER_DECIDER = "infer:choose_signed_spelling"
+
+
+OTHER_STAFF_SIGN_INFER_DECIDER = "infer:choose_other_staff_sign"
+
+
+SIGN_TWO_READINGS_INFER_DECIDER = "infer:choose_sign_two_readings"
+FLAT_BOWL_TOO_TALL_INFER_DECIDER = "infer:choose_flat_bowl_too_tall"
+SHARP_UPRIGHTS_TOO_SHORT_INFER_DECIDER = "infer:choose_sharp_uprights_too_short"
+
+
+def sign_two_readings_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.690 rules 1, 2 and 3 (switches `OMR_SIGN_TWO_READINGS`, `OMR_FLAT_BOWL_TOO_TALL`, `OMR_SHARP_UPRIGHTS_TOO_SHORT`, ON since landing run 11, 2026-12-27;
+    nothing is filed switched off). Rule 3: a note INFER wrote with the detector's sign where the strokes' sharp rests on uprights too short.
+    Rule 2: a note INFER wrote with the detector's sign where the strokes' flat rests on a bowl taller than a flat's. Rule 1: a note INFER wrote with the sign its
+    one boxed sign's whole shape on the page and the detector's class both name, where the sign's strokes named another. Written GUESSED
+    (blue) carrying both spellings -- the two readings' first (the one written), the strokes' second.
+    ⚠️ RAISES on a narrowed alteration of this rule left standing: EXPORT never argmaxes a narrowing."""
+    from . import sign_two_readings as _ST
+    v = rec.verdict(Q.ACCIDENTAL, sub)
+    if v is None:
+        return None
+    if v.get("outcome") == "narrowed" and v.get("decider") in _ST.DECIDERS:
+        raise RuntimeError("2.690: an alteration left open between two readings of one sign reached EXPORT unchosen (INFER's "
+                           "`choose_sign_two_readings` / `choose_flat_bowl_too_tall` / `choose_sharp_uprights_too_short` did not run): %s" % sub)
+    if v.get("outcome") != "decided" or v.get("decider") not in (SIGN_TWO_READINGS_INFER_DECIDER, FLAT_BOWL_TOO_TALL_INFER_DECIDER,
+                                                                 SHARP_UPRIGHTS_TOO_SHORT_INFER_DECIDER):
+        return None
+    pitch = rec.value(Q.PITCH, sub)
+    if not isinstance(pitch, str):
+        return None
+    det = v.get("detail") or {}
+    written = _sounding_pitch(pitch, str(v.get("value")))
+    first = "the sign's whole shape and its class" if v.get("decider") == SIGN_TWO_READINGS_INFER_DECIDER else "the detector's class of the sign"
+    cands = [{"value": written, "support": 1.0, "from": first, "sign": det.get("accidental_glyph")}]
+    if det.get("strokes_alteration"):
+        strokes = _sounding_pitch(pitch, str(det.get("strokes_alteration")))
+        if strokes != written:
+            cands.append({"value": strokes, "support": 1.0, "from": "the sign's strokes"})
+    return {"stage": "INFER", "rule": v["decider"][len("infer:"):], "quantity": Q.ACCIDENTAL, "candidates": cands,
+            "chosen": {"value": written}}
+
+
+def other_staff_sign_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.669 rule 2 (switch `OMR_OTHER_STAFF_SIGN`, ON since landing run 11, 2026-12-27; nothing is filed switched off): a note INFER wrote with the sign another
+    staff plainly prints on the same sounding note (same beat; same bar where the note's own ink left its sign open), where this staff's page
+    shows none we could read. Written GUESSED (blue) carrying both spellings -- the other staff's first (the one written), this staff's own
+    reading second, with the notes that printed it.
+    ⚠️ RAISES on a narrowed alteration of this rule left standing: EXPORT never argmaxes a narrowing."""
+    from . import other_staff_sign as _OS
+    v = rec.verdict(Q.ACCIDENTAL, sub)
+    if v is None:
+        return None
+    if v.get("outcome") == "narrowed" and v.get("decider") == _OS.DECIDER:
+        raise RuntimeError("2.669: an alteration left open between this staff's spelling and another staff's printed sign reached EXPORT "
+                           "unchosen (INFER's `choose_other_staff_sign` did not run): %s" % sub)
+    if v.get("outcome") != "decided" or v.get("decider") != OTHER_STAFF_SIGN_INFER_DECIDER:
+        return None
+    pitch = rec.value(Q.PITCH, sub)
+    if not isinstance(pitch, str):
+        return None
+    det = v.get("detail") or {}
+    written = _sounding_pitch(pitch, str(v.get("value")))
+    own = _sounding_pitch(pitch, str(det.get("written_alteration"))) if det.get("written_alteration") else pitch
+    cands = [{"value": written, "support": 1.0, "from": "another staff's sign", "notes": list(det.get("witness_notes") or ())}]
+    if own != written:
+        cands.append({"value": own, "support": 1.0, "from": "this staff's own reading"})
+    return {"stage": "INFER", "rule": v["decider"][len("infer:"):], "quantity": Q.ACCIDENTAL, "candidates": cands,
+            "chosen": {"value": written}}
+
+
+def signed_spelling_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.669 rule 1 (switch `OMR_SIGNED_SPELLING_FIRST`, ON since landing run 11, 2026-12-27; nothing is filed switched off): a note INFER wrote with the sign read
+    by its own ink before it (or before an earlier note of its bar at that letter and octave), where the key's spelling no longer followed. Written
+    GUESSED (blue) carrying both spellings -- the signed one first (the one written), the key's second (Sean 2026-12-26 "With the signs").
+    ⚠️ RAISES on a narrowed alteration of this rule left standing: EXPORT never argmaxes a narrowing, and writing the bare letter would write one
+    of its two candidates unmarked."""
+    from . import signed_spelling as _SS
+    v = rec.verdict(Q.ACCIDENTAL, sub)
+    if v is None:
+        return None
+    if v.get("outcome") == "narrowed" and v.get("decider") == "respell_accidental" and v.get("reason") in _SS.REASONS:
+        raise RuntimeError("2.669: an alteration left open between the key's spelling and a sign read before the note reached EXPORT "
+                           "unchosen (INFER's `choose_signed_spelling` did not run): %s" % sub)
+    if v.get("outcome") != "decided" or v.get("decider") != SIGNED_SPELLING_INFER_DECIDER:
+        return None
+    pitch = rec.value(Q.PITCH, sub)
+    if not isinstance(pitch, str):
+        return None
+    det = v.get("detail") or {}
+    written = _sounding_pitch(pitch, str(v.get("value")))
+    keyed = _sounding_pitch(pitch, str(det.get("key_alteration"))) if det.get("key_alteration") else pitch
+    cands = [{"value": written, "support": 1.0, "sign": det.get("sign_before"), "kind": det.get("signed_kind")}]
+    if keyed != written:
+        cands.append({"value": keyed, "support": 1.0, "from": "the key signature"})
+    return {"stage": "INFER", "rule": v["decider"][len("infer:"):], "quantity": Q.ACCIDENTAL, "candidates": cands,
             "chosen": {"value": written}}
 
 
@@ -835,20 +939,46 @@ def _held_chord_tie_pairs(rec: "Record") -> List[Tuple[Tuple[str, str], Dict[str
     for (the record names no tie pair at all, so ties are paired the old way; the page pass is off; the two notes are not written at one pitch --
     never a pitch changed by the tie carry). `_arc_reading` adds the written ones to the file's ties; `_arc_follows_guess_index` makes them blue."""
     from . import held_chord_ties as _hct
-    if not _hct.enabled():
+    from . import chord_tie_pair as _ctp
+    # ROADMAP 2.697 (`OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`, ON since landing run 11, 2026-12-27; no entry carries `rule` with it off): an entry of rule ONE (one tied note on a
+    # stem ties its partner) is read as 2.672's own -- written only where its two notes are written at one pitch, on whichever boxes of the two
+    # printed heads the file wrote (`start_keys` / `stop_keys`); an entry marked `run_written` names a run the page binding itself wrote as a tie
+    # (`chord_pair_tie`), so it is never refused for a pitch here: the guess goes wherever that run is written (never a guessed tie left plain)
+    on = {None: _hct.enabled(), _ctp.RULE_ONE: _ctp.one_enabled(), _ctp.RULE_TWO: _ctp.two_enabled()}
+    if not any(on.values()):
         return []
     standing = [v for v in rec.verdicts_of(Q.HELD_CHORD_TIE) if rec.verdict(Q.HELD_CHORD_TIE, v["subject"]) is v]
     if not standing:
         return []
     has_pairs = any(rec.verdict(Q.TIE_PAIR, v["subject"]) is v for v in rec.verdicts_of(Q.TIE_PAIR))
     out: List[Tuple[Tuple[str, str], Dict[str, Any], str]] = []
+    decided: Optional[set] = None
     for v in standing:
         for e in (v.get("detail") or {}).get("ties") or ():
             pair = _hct.entry_pair(e)
-            if pair is None:
+            if pair is None or not on.get(e.get("rule")):
                 continue
+            if e.get("run_written"):
+                # ROADMAP 2.697, NEVER A DECIDED TIE MADE A GUESS: where a standing `Q.TIE_PAIR` whose curve was bound at both ends
+                # (`paired_by_page_binding`, the one reason EXPORT keeps) already names these very two notes, the tie was written plain before this
+                # rule and stays plain -- the run the pair rule wrote only says the same thing again (Litolff p3 Flute 102 Bb5, Bassoon 90-91 C4,
+                # p9 Flute 292-293 D6 went from plain to blue without this). Asked here because EVALUATE restates the pairing after ADJUDICATE.
+                if decided is None:
+                    decided = {(str(t["value"]["start"]), str(t["value"]["stop"])) for t in rec.verdicts_of(Q.TIE_PAIR)
+                               if rec.verdict(Q.TIE_PAIR, t["subject"]) is t and t.get("reason") == "paired_by_page_binding"
+                               and str(getattr(t.get("outcome"), "value", t.get("outcome"))) == "decided"
+                               and isinstance(t.get("value"), dict) and t["value"].get("start") and t["value"].get("stop")}
+                if (str(pair[0]), str(pair[1])) in decided:
+                    continue
             p0, p1 = rec.value(Q.PITCH, pair[0]), rec.value(Q.PITCH, pair[1])
+            if e.get("rule") and not e.get("run_written") and (p0 is None or p0 != p1):
+                for a_ in e.get("start_keys") or ():
+                    for b_ in e.get("stop_keys") or ():
+                        pa_, pb_ = rec.value(Q.PITCH, a_), rec.value(Q.PITCH, b_)
+                        if pa_ is not None and pa_ == pb_ and (p0 is None or p0 != p1):
+                            pair, p0, p1 = (str(a_), str(b_)), pa_, pb_
             why = ("held_chord_tie_page_pass_off" if not _page_arc_bind.write_enabled() else
+                   "" if e.get("run_written") else
                    "held_chord_tie_no_record_pairing" if not has_pairs else
                    "held_chord_tie_pitches_differ" if (p0 is None or p0 != p1) else "")
             out.append((tuple(pair), e, why))
@@ -1033,6 +1163,32 @@ def arc_guess_start_words(guesses: Iterable[Optional[Dict[str, Any]]]) -> List[s
     return out
 
 
+#: ROADMAP 2.685: the INFER decider of a far chord's third by the walk along its stem (heads apart)
+FAR_CHORD_WALK_INFER_DECIDER = "infer:far_chord_third_by_stem_walk"
+
+
+def far_chord_walk_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.685 (switch `OMR_FAR_CHORD_STEM_WALK`, ON since landing run 11, 2026-12-27): a far chord head the walk along its stem moved -- EVALUATE's touching third
+    (`position_and_clef_far_chord_third_by_stem_walk`) or INFER's third where the heads stand apart -- is GUESSED (blue), the walk's pitch
+    first and the readers' beside it. None for any other pitch (none is filed with the switch off)."""
+    from . import far_chord_stem_walk as _FW
+    v = rec.verdict(Q.PITCH, sub)
+    if v is None or v.get("outcome") != "decided":
+        return None
+    if v.get("reason") == _FW.THIRD_PITCH_REASON:
+        stage, rule = "EVALUATE", _FW.THIRD_GUESS_REASON
+    elif v.get("decider") == FAR_CHORD_WALK_INFER_DECIDER:
+        stage, rule = "INFER", _FW.THIRD_GUESS_REASON
+        if not v.get("candidates") and v.get("supersedes"):
+            v = dict(v, candidates=(rec.verdict_by_id(v["supersedes"]) or {}).get("candidates") or ())
+    else:
+        return None
+    src = list(_FW.SOURCES)
+    cands = [{"value": c.get("value"), "support": c.get("support"), "source": src[i] if i < len(src) else None}
+             for i, c in enumerate(v.get("candidates") or ())]
+    return {"stage": stage, "rule": rule, "quantity": Q.PITCH, "candidates": cands, "chosen": {"value": v.get("value")}}
+
+
 UNREAD_CARRY_INFER_DECIDER = "infer:carry_clef_past_unread_mark"
 
 
@@ -1067,7 +1223,9 @@ def _all_guesses_of(rec: "Record", sub: str) -> List[Dict[str, Any]]:
     """Every reader's guess for one head/rest, in the order `_guess_fields` has always asked them (the first is the one that has always won)."""
     out: List[Dict[str, Any]] = []
     for reader in (guess_of, claim_guess_of, one_ink_guess_of, head_ink_guess_of, far_unread_guess_of, stacked_upper_guess_of, unread_carry_guess_of, no_stem_guess_of,
-                   arc_follows_guess_of, sign_by_its_ink_guess_of, sign_before_note_guess_of):
+                   far_chord_walk_guess_of, arc_follows_guess_of, other_staff_sign_guess_of, signed_spelling_guess_of, sign_two_readings_guess_of,
+                   sign_by_its_ink_guess_of,
+                   sign_before_note_guess_of):
         g = reader(rec, sub)
         if g:
             out.append(g)
@@ -1085,7 +1243,8 @@ def _guess_fields(rec: "Record", sub: str) -> Dict[str, Any]:
         return {"guess": first}
     g = (guess_of(rec, sub) or claim_guess_of(rec, sub) or one_ink_guess_of(rec, sub) or head_ink_guess_of(rec, sub)
          or far_unread_guess_of(rec, sub) or stacked_upper_guess_of(rec, sub) or unread_carry_guess_of(rec, sub) or no_stem_guess_of(rec, sub)
-         or arc_follows_guess_of(rec, sub) or sign_by_its_ink_guess_of(rec, sub) or sign_before_note_guess_of(rec, sub))
+         or far_chord_walk_guess_of(rec, sub) or arc_follows_guess_of(rec, sub) or other_staff_sign_guess_of(rec, sub) or signed_spelling_guess_of(rec, sub)
+         or sign_two_readings_guess_of(rec, sub) or sign_by_its_ink_guess_of(rec, sub) or sign_before_note_guess_of(rec, sub))
     return {"guess": g} if g else {}
 
 
@@ -12454,6 +12613,225 @@ def _dropped_head_may_be_a_note(reason: Optional[str]) -> bool:
     return True
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.684 (b) -- a head refused as "not a note" with nothing written at its own place leaves a mark (flag
+# OMR_REFUSED_HEAD_LEAVES_A_MARK, ON since landing run 11, 2026-12-27)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# STAGE: EXPORT, STAGED path only. Fenced functions (2.684): `refused_head_leaves_a_mark_enabled`, `_refused_head_may_be_a_note`,
+# `_refused_head_context`, `_refused_head_stays_silent`, `_owner_run_of`, `_owner_writes_its_pitch`, `_relocated_head_is_head_tall`, `_refused_head_on_a_marked_head`, and their call sites in `_file_dropped_heads`.
+#
+# THE CAUSE (Probe DJ, checked on this tree): `_dropped_head_may_be_a_note` returns False for every `not_a_notehead:` reason, so a head
+# box ADJUDICATE refused as not a note leaves the file with no mark at its spot (rule [4.2]). Most such refusals are right -- the second
+# box on a head that IS written (a cut piece, a duplicate box, a tall box over two written heads) -- but the second head of a two-note
+# chord on one stem is refused the same way when the measure covers both heads' ink, and then nothing says it was there.
+#
+# THE RULE, as a musician says it: a head the reader refused as "not a note", where no written note stands at that head's own place --
+# its own line or space, in its own column -- is a note that may be lost, and its spot carries the red "unread note" word in the part
+# that owns the staff (2.333's spot mark; no new kind of mark). NEVER where a written note stands at its place: (1) its own height
+# (its ink where a head-ink reading exists, else its box) lies within 0.4 of a space of a written head's in the same column, or (2) the
+# written heads of its column cover 80% of its own height (a tall box over two written heads), or (3) a written head of its staff in its
+# column stands on its own line or space (its ink place; for a cut piece also the line the cut was read from); NEVER for a refusal whose
+# ink a read mark of another kind claims (`claimed_by:*`, a dynamic's letter, a read meter, an arc's tail, a beam piece, a dot, a
+# rest's shape, `_REFUSED_HEAD_OTHER_INK`) or one the refusal gives to a nearer staff (`belongs_to_a_nearer_staff`: never a mark in the wrong part) or a scrap (too narrow, a clipped fragment);
+# NEVER a mark less than 0.85 of a space tall (a dot, a rest's bar, a slur's end); NEVER a head that needs ledger lines where they
+# were not all found (page-facts: a far note always has its ledger lines -- "no rungs either way" is ours to abstain on, not a note to mark);
+# NEVER a second word on one lost note (a marked head of its bar in its column on its line or space: `_refused_head_on_a_marked_head`);
+# never a note invented, a pitch written, or a count of the file changed: only the red word is added. A head refused
+# `relocation_inside_owner_view` (2.351, already marked) is marked in the bar of the staff that OWNS it (`Q.GLYPH_OWNER`), same system
+# and bar, not in the staff whose bar drew the box -- NEVER where the owner's bar already writes a head of that pitch in its column
+# (`_owner_writes_its_pitch`: the owner's note seen twice) or for a box less than a head tall; the mark then stays where 2.351 puts it.
+#
+# CONVENTION ASSUMED: a written head and a second box on it stand within 0.4 space of each other, two heads of a chord at least half a
+# space apart (a second); WHAT WOULD FALSIFY IT: a cut piece more than 0.4 space off its head's centre with no step reading, or a second
+# whose box covers its neighbour 80%; NOT CONFIRMED (the three numbers are ours, measured on the 12-25 reads of his nine pages).
+REFUSED_HEAD_LEAVES_A_MARK_ENV = "OMR_REFUSED_HEAD_LEAVES_A_MARK"
+#: refusals whose ink another reader of another kind read and claims -- never a note's mark
+_REFUSED_HEAD_OTHER_INK = tuple("not_a_notehead:" + r for r in (
+    "claimed_by", "on_a_dynamic_letter", "on_a_read_meter", "is_an_arc_tail", "is_a_beam_piece", "is_a_dot", "is_a_meter_digit",
+    "is_a_time_signature_digit", "is_a_rest_shape", "is_a_rest_twin", "stem_end_ink_claimed",
+    # the refusal itself says the head is ANOTHER staff's: a mark here would stand in the wrong part (its owner's drop is 2.351's path)
+    "belongs_to_a_nearer_staff"))
+REFUSED_HEAD_SAME_PLACE_SPACES = 0.4
+REFUSED_HEAD_COVERED_SHARE = 0.8
+REFUSED_HEAD_MIN_HEIGHT_SPACES = 0.85
+
+
+def refused_head_leaves_a_mark_enabled() -> bool:
+    """`OMR_REFUSED_HEAD_LEAVES_A_MARK` (ROADMAP 2.684 (b)), default ON, landed 2026-12-27 (landing run 11): ON unless set to 0, false, no or off. EXPORT only."""
+    return os.environ.get(REFUSED_HEAD_LEAVES_A_MARK_ENV, "").strip().lower() not in ("0", "false", "no", "off")
+
+
+def _refused_head_may_be_a_note(reason: Optional[str]) -> bool:
+    """2.684 (b): a `not_a_notehead:` refusal that is not a scrap and not another mark's ink."""
+    return bool(reason) and reason.startswith("not_a_notehead:") and reason not in _DROPPED_HEAD_SCRAPS \
+        and not reason.startswith(_REFUSED_HEAD_OTHER_INK)
+
+
+def _head_own_extent(rec: Record, sub: str, page_box: Dict[str, Tuple[int, List[float]]]) -> Tuple[Optional[List[float]], str]:
+    """A head's own extent in page px: its head-ink reading (`Q.HEAD_INK` `trimmed`; a stem-end head's `ink_trimmed`) -- "ink" --, else
+    its box -- "box"."""
+    for o in rec.obs(Q.HEAD_INK, sub):
+        t = (o.get("detail") or {}).get("trimmed")
+        if isinstance(t, (list, tuple)) and len(t) == 4:
+            return [float(x) for x in t], "ink"
+    for o in rec.obs(Q.GLYPH_BOX, sub):
+        t = (o.get("detail") or {}).get("ink_trimmed")
+        if isinstance(t, (list, tuple)) and len(t) == 4:
+            return [float(x) for x in t], "ink"
+    pb = page_box.get(sub)
+    return (list(pb[1]), "box") if pb else (None, "")
+
+
+def _head_steps(rec: Record, sub: str) -> List[int]:
+    """The line or space a head stands on, read from its ink (`Q.NOTEHEAD_STAFF_POSITION_INK`, rounded) and, for a cut piece, the line the
+    cut was read from (`head_cut_signal.line_half_step` of its refusal)."""
+    out: List[int] = []
+    for o in rec.obs(Q.NOTEHEAD_STAFF_POSITION_INK, sub):
+        if isinstance(o.get("value"), (int, float)) and not isinstance(o.get("value"), bool):
+            out.append(int(round(float(o["value"]))))
+    v = rec.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, sub)
+    hc = ((v or {}).get("detail") or {}).get("head_cut_signal") or {}
+    if isinstance(hc.get("line_half_step"), int) and not isinstance(hc.get("line_half_step"), bool):
+        out.append(int(hc["line_half_step"]))
+    return out
+
+
+def _refused_head_written_name(rec: Record, sub: str) -> Optional[str]:
+    """2.684 (b): a written head's pitch as letter and octave (`'Bb4'` -> `'B4'`), from its `Q.PITCH` verdict; None without one."""
+    v = rec.value(Q.PITCH, sub)
+    if not isinstance(v, str) or len(v) < 2 or v[0] not in "ABCDEFG" or not v[-1].isdigit():
+        return None
+    return v[0] + v[-1]
+
+
+def _refused_head_context(rec: Record, fates: Dict[str, str], page_box: Dict[str, Tuple[int, List[float]]]) -> Dict[str, Any]:
+    """2.684 (b): per page, every WRITTEN head with its own extent and steps, and the page's staff space in px read from the heads' own
+    ink (median of `Q.HEAD_INK` trimmed height over its height in spaces)."""
+    written: Dict[int, List[Tuple[str, List[float], List[int]]]] = collections.defaultdict(list)
+    for sub, reason in fates.items():
+        if reason in ("written", "written_relocated") and sub in page_box and rec.obs(Q.NOTEHEAD_CLASS, sub):
+            ext, _src = _head_own_extent(rec, sub, page_box)
+            if ext is not None:
+                written[page_box[sub][0]].append((sub, ext, _head_steps(rec, sub)))
+    ratios: Dict[int, List[float]] = collections.defaultdict(list)
+    for o in rec.obs_of(Q.HEAD_INK):
+        d = o.get("detail") or {}
+        t, e = d.get("trimmed"), d.get("extent_sp")
+        if isinstance(t, (list, tuple)) and len(t) == 4 and isinstance(e, (list, tuple)) and len(e) == 2 and e[1] and float(e[1]) > 0.8:
+            ratios[_parse_subject(o["subject"])["page"] or 0].append((float(t[3]) - float(t[1])) / float(e[1]))
+    space = {pg: statistics.median(v) for pg, v in ratios.items() if v}
+    return {"written": written, "space": space, "page_box": page_box}
+
+
+def _refused_head_stays_silent(rec: Record, sub: str, ctx: Dict[str, Any]) -> Optional[str]:
+    """2.684 (b): the reason a refused head leaves NO mark, or None (it is marked). Reads the head's own extent and place (ink where read,
+    else box) against the written heads'."""
+    pg = ctx["page_box"][sub][0]
+    sp = ctx["space"].get(pg)
+    ext, _src = _head_own_extent(rec, sub, ctx["page_box"])
+    if not sp or ext is None:
+        return "refused_head_no_space_or_extent"
+    cy = (ext[1] + ext[3]) / 2.0
+    steps = set(_head_steps(rec, sub))
+    staff = sub.split("/")[1:4]
+    # the note the file writes is named by its pitch: the refused head's own steps named under its staff's clef (a written head whose box
+    # stands a step off but whose pitch is this head's -- full-size p8 Oboe 272 D5 -- stands at this place)
+    from ..pitch_resolver import _pitch_from_position
+    clef = rec.value(Q.CLEF, "staff/" + "/".join(staff))
+    names = {n[0] + n[-1] for n in (_pitch_from_position(st, str(clef)) for st in steps) if n} if clef else set()
+    covered: List[Tuple[float, float]] = []
+    for wsub, w, wsteps in ctx["written"].get(pg, ()):
+        if min(ext[2], w[2]) - max(ext[0], w[0]) < 0.5 * (w[2] - w[0]):
+            continue                                    # not in its column
+        if abs((w[1] + w[3]) / 2.0 - cy) <= REFUSED_HEAD_SAME_PLACE_SPACES * sp:
+            return "a_written_note_at_its_own_place"
+        if wsub.split("/")[1:4] == staff and (steps & set(wsteps) or (names and _refused_head_written_name(rec, wsub) in names)):
+            return "a_written_note_on_its_own_step"
+        lo, hi = max(w[1], ext[1]), min(w[3], ext[3])
+        if hi > lo:
+            covered.append((lo, hi))
+    tot, cur = 0.0, None
+    for lo, hi in sorted(covered):
+        if cur is None or lo > cur[1]:
+            if cur is not None:
+                tot += cur[1] - cur[0]
+            cur = [lo, hi]
+        else:
+            cur[1] = max(cur[1], hi)
+    if cur is not None:
+        tot += cur[1] - cur[0]
+    if tot >= REFUSED_HEAD_COVERED_SHARE * max(1e-6, ext[3] - ext[1]):
+        return "a_written_note_covers_its_ink"
+    if (ext[3] - ext[1]) < REFUSED_HEAD_MIN_HEIGHT_SPACES * sp:
+        return "refused_head_not_head_tall"
+    v = rec.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, sub)
+    u = ((v or {}).get("detail") or {}).get("unladdered_signal") or {}
+    if u.get("ledger_expected") and int(u.get("ledger_found") or 0) < int(u["ledger_expected"]):
+        return "refused_head_far_ledger_lines_not_read"
+    return None
+
+
+def _owner_run_of(rec: Record, runs: Dict[str, StaffRun], sub: str, fallback: Optional[StaffRun]) -> Optional[StaffRun]:
+    """2.684 (b): the run of the staff `Q.GLYPH_OWNER` decided for `sub`, in the same system (the bar is the same cell index there);
+    `fallback` where no owner was decided or its staff has no run."""
+    v = rec.verdict(Q.GLYPH_OWNER, sub)
+    if not v or v.get("outcome") != "decided" or not isinstance(v.get("value"), str):
+        return fallback
+    parts = v["value"].split("/")
+    if len(parts) < 4 or parts[0] != "staff":
+        return fallback
+    s = _parse_subject(sub)
+    if (int(parts[1]), int(parts[2])) != (s["page"] or 0, s["system"] or 0):
+        return fallback
+    return runs.get(_staff_key(int(parts[1]), int(parts[2]), int(parts[3]))) or fallback
+
+
+def _owner_writes_its_pitch(rec: Record, sub: str, owner: StaffRun, ctx: Dict[str, Any]) -> bool:
+    """2.684 (b): the owner's bar already writes this head -- a written head of the owner staff, same bar, in its column (half its width,
+    own extents: ink where read, else box), named by the pitch the owner's reading gave this head (`Q.PITCH`, letter and octave). There
+    the head is the owner's written note seen a second time, and the mark is NOT moved into the owner's bar (it stays where 2.351 puts it)."""
+    name = _refused_head_written_name(rec, sub)
+    pb = ctx["page_box"].get(sub)
+    ext, _src = _head_own_extent(rec, sub, ctx["page_box"])
+    if name is None or pb is None or ext is None:
+        return False
+    cell = _parse_subject(sub)["cell"]
+    for wsub, w, _ws in ctx["written"].get(pb[0], ()):
+        ws = _parse_subject(wsub)
+        if (ws["page"], ws["system"], ws["staff"], ws["cell"]) != (owner.page, owner.system, owner.staff, cell):
+            continue
+        if min(ext[2], w[2]) - max(ext[0], w[0]) >= 0.5 * (w[2] - w[0]) and _refused_head_written_name(rec, wsub) == name:
+            return True
+    return False
+
+
+def _relocated_head_is_head_tall(rec: Record, sub: str, ctx: Dict[str, Any]) -> bool:
+    """2.684 (b): the 2.351 mark moves to the owner's bar only for a box a head tall (its own extent, ink where read, at least
+    `REFUSED_HEAD_MIN_HEIGHT_SPACES` of the page's space); a sliver's mark stays where 2.351 puts it (full-size p1 Timpani 43)."""
+    pb = ctx["page_box"].get(sub)
+    ext, _src = _head_own_extent(rec, sub, ctx["page_box"])
+    sp = ctx["space"].get(pb[0]) if pb else None
+    return bool(sp and ext is not None and (ext[3] - ext[1]) >= REFUSED_HEAD_MIN_HEIGHT_SPACES * sp)
+
+
+def _refused_head_on_a_marked_head(rec: Record, sub: str, b: List[float], marked: Sequence[Tuple[str, List[float]]]) -> bool:
+    """2.684 (b): a refused head is a second box on a head already marked unread -- a marked head of its own staff and bar, in its column
+    (half the marked box's width), on the same line or space (`_head_steps`: its ink place). One lost note carries one red word (full-size
+    p3 Trumpet 103: a cut piece of the F5 whose value was not read)."""
+    steps = set(_head_steps(rec, sub))
+    if not steps:
+        return False
+    s = _parse_subject(sub)
+    for msub, m in marked:
+        ms = _parse_subject(msub)
+        if (ms["page"], ms["system"], ms["staff"], ms["cell"]) != (s["page"], s["system"], s["staff"], s["cell"]):
+            continue
+        if min(b[2], m[2]) - max(b[0], m[0]) >= 0.5 * (m[2] - m[0]) and steps & set(_head_steps(rec, msub)):
+            return True
+    return False
+
+
 def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str, str]) -> Dict[str, int]:
     """ROADMAP 2.333. File every refused head that may be a real note (the rule above) onto its bar's `Cell.dropped_heads`:
     `{"sub", "reason", "x", "w"}`, `x` in the canonical frame of an event's `x_position`. Reads `fates`, the boxes and the
@@ -12476,19 +12854,32 @@ def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str,
             pg, b = page_box[sub]
             written[pg].append(b)
     kept: Dict[int, List[List[float]]] = collections.defaultdict(list)
+    kept_subs: Dict[int, List[Tuple[str, List[float]]]] = collections.defaultdict(list)    # 2.684 (b): the marked heads, by sub
     # a box refused `owned_by_another_staff` comes LAST: where the owner staff's own box of that ink is also dropped, the note is
     # marked in the owner's bar (its own box), and the copy is the second box on it
+    refused_ctx: Optional[Dict[str, Any]] = None
     for sub in sorted(fates, key=lambda k: (fates[k] == "owned_by_another_staff", k)):
         reason = fates[sub]
+        refused_head = False
         if not _dropped_head_may_be_a_note(reason):
-            continue
+            if not (refused_head_leaves_a_mark_enabled() and _refused_head_may_be_a_note(reason)):
+                continue
+            refused_head = True         # ROADMAP 2.684 (b): a head refused as not a note is tested at ITS OWN place, below
         if not rec.obs(Q.NOTEHEAD_CLASS, sub) or rec.obs(Q.REST, sub):
             continue
         if sub not in page_box:
             out["no_page_box"] += 1
             continue
         pg, b = page_box[sub]
-        if any(boxes_overlap(b, w)[0] for w in written[pg]):
+        if refused_head:
+            if refused_ctx is None:
+                refused_ctx = _refused_head_context(rec, fates, page_box)
+            why = _refused_head_stays_silent(rec, sub, refused_ctx)
+            if why is not None:
+                out[why] += 1
+                _file(sub, _ME.SAME if why.startswith("a_written_note") else _ME.REFUSED, why, "_file_dropped_heads")
+                continue
+        elif any(boxes_overlap(b, w)[0] for w in written[pg]):
             out["a_written_note_on_its_ink"] += 1
             _file(sub, _ME.SAME, "a_written_note_on_its_ink", "_file_dropped_heads")
             continue
@@ -12498,18 +12889,26 @@ def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str,
             out["a_written_second_head_on_its_ink"] += 1
             _file(sub, _ME.SAME, "a_written_second_head_on_its_ink", "_file_dropped_heads")
             continue
-        if any(boxes_overlap(b, k)[0] for k in kept[pg]):
+        if any(boxes_overlap(b, k)[0] for k in kept[pg]) or (refused_head and _refused_head_on_a_marked_head(rec, sub, b, kept_subs[pg])):
             out["second_box_on_a_dropped_head"] += 1
             _file(sub, _ME.SAME, "second_box_on_a_dropped_head", "_file_dropped_heads")
             continue
         v = canon.get(sub)
         s = _parse_subject(sub)
         run = runs.get(_staff_key(s["page"] or 0, s["system"] or 0, s["staff"] or 0))
+        if reason == "relocation_inside_owner_view" and refused_head_leaves_a_mark_enabled():
+            owner = _owner_run_of(rec, runs, sub, run)     # ROADMAP 2.684 (b): the mark goes to the part that owns the head ...
+            if owner is not run and owner is not None:
+                if refused_ctx is None:
+                    refused_ctx = _refused_head_context(rec, fates, page_box)
+                if _relocated_head_is_head_tall(rec, sub, refused_ctx) and not _owner_writes_its_pitch(rec, sub, owner, refused_ctx):
+                    run = owner                             # ... a head's height, and the owner's bar does not already write it
         cell = run.cells.get(s["cell"] or 0) if run is not None else None
         if cell is None or not v or len(v) != 5:
             out["no_bar"] += 1
             continue
         kept[pg].append(b)
+        kept_subs[pg].append((sub, b))
         cell.dropped_heads.append({"sub": sub, "reason": reason, "x": float(v[1]) + float(v[3]) / 2.0, "w": float(v[3])})
         _file(sub, _ME.SPOT, "a note not written: %s" % reason, "_file_dropped_heads", to="cell/%d/%d/%d/%d" % (run.page, run.system, run.staff, s["cell"] or 0))
         out["filed"] += 1

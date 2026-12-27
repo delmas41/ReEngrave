@@ -2096,6 +2096,9 @@ def _tremolo_slash_crosses_stem(ev: Evidence, this_row,
     cross_detail = _notehead_stem_cross_detail(ev, this_row.subject)
     if cross_detail is None:
         return None
+    # ROADMAP 2.688 (switch OFF: always None): is the "stem" this box was cut against the heads' own ink? Asked only where the test
+    # below would refuse (its two refusing exits): a head the test never refused is left exactly as it is
+    own_column = _crossed_stem_is_the_heads_own_ink(ev, this_row, cross_detail)
     shape_ok = _tremolo_shape_ok(cross_detail)
     crossing_ok = _tremolo_crossing_ok(cross_detail)
     box_row = this_row
@@ -2122,6 +2125,9 @@ def _tremolo_slash_crosses_stem(ev: Evidence, this_row,
         alt = _slash_at_stem_end(ev, this_row.subject, box_xywh, cross_detail)
         if alt is not None:
             detail["tremolo_slash_signal"]["at_stem_end"] = alt
+            if alt["fires"] and own_column is not None:
+                detail["one_heads_ink"] = own_column          # 2.688: nothing crosses the heads' own ink -- not refused, GUESSED
+                return None
             if alt["fires"]:
                 rows = ev.rows(Q.NOTEHEAD_STEM_CROSS_INK,
                                subject=this_row.subject)
@@ -2133,6 +2139,9 @@ def _tremolo_slash_crosses_stem(ev: Evidence, this_row,
                     unit="fraction of the cut", band=None,
                     would_choose=(True,), refused_via=alt["via"])
     if not would_fire or not TREMOLO_SLASH_SHIPS:
+        return None
+    if own_column is not None:
+        detail["one_heads_ink"] = own_column                  # 2.688: nothing crosses the heads' own ink -- not refused, GUESSED
         return None
     rows = ev.rows(Q.NOTEHEAD_STEM_CROSS_INK, subject=this_row.subject)
     used = (this_row.id, rows[-1].id) if rows else (this_row.id,)
@@ -2299,6 +2308,136 @@ def _two_heads_a_step_apart(a, b, spacing: float) -> bool:
     return _box_centres_a_step_apart(a, b, spacing)
 
 
+# ======================================================================================================================
+# ROADMAP 2.688 -- A REFUSAL TEST MEASURES ONE HEAD'S OWN INK (switch `OMR_REFUSAL_MEASURES_ONE_HEADS_INK`, ON since landing run 11, 2026-12-27; STAGED ADJUDICATE)
+# Sean, 2026-12-26: "Can we put a fable agent on boxed and then refused as a note?"; 2026-12-16: "boxes are only for identifying and
+# the read must come from the ink itself."
+# THE CAUSE (full-size Litolff, his answered pages): four refusal tests answered "not a note" because the ink they measured was
+# this head TOGETHER WITH MORE OF ITS OWN NOTE -- the other head on its stem, its own ledger line -- or was cut against a "stem"
+# that is the heads' own ink. "Not ONE head" was filed as "not A head":
+#   * `stem_end_ink_disagrees` -- the box's ink read `too_wide` / `too_tall` where the ink is two hollow heads joined (a second
+#     either side of the stem: p1 Oboes 48, his G5; a third: p5 Clarinet 154, his A4), or one hollow head with its own ledger
+#     line through it (p3 Horn 87, his C4);
+#   * `stacked_head_duplicate` -- two boxes called one head by their rectangles where the stem walk read two heads (p7 Horn 234,
+#     his D5). `notehead_is_a_duplicate_box` (two rectangles nearly on top of one another) is NOT changed: tried on the slices, it
+#     read no note of his and turned a right plain note blue (Brahms p4 Horn 69);
+#   * `tremolo_slash_crosses_stem` -- "ink on both sides of the stem" where the "stem" is the dark column through the middle of
+#     two touching black heads, no longer than the heads themselves (p2 Flutes 51, his E-flat 6; p3 Oboe 95, his A-flat 5).
+# THE MEASURE, as a musician says it: a head is refused as a note only on the ink of that ONE head. Its own note's other ink is
+# set aside first -- the other heads on its stem, its ledger line -- and a stem is a thin line that runs on past its heads.
+#   * Where the half-note stem walk (2.614, GATHER `half_note_heads_along_stem`: this page's own head looked for at each line and
+#     space along the stem's ink) READ a head at this box, and read another head on the same stem, ink too wide or too tall for
+#     one head is the two of them: the stem-end box is kept, GUESSED (blue).
+#   * Where the ink is too WIDE and the stem-end ledger reader (2.604) counted this head's own ledger line printed at it, and
+#     nothing in the ink is wider than that line, the width is the ledger line: kept, GUESSED (blue).
+#   * Two boxes the walk read on two DIFFERENT heads of one stem are never one head stacked twice (`stacked_head_duplicate`).
+#   * A "stem" as thick as a third of a space and no longer than about three spaces, with the head's ink on both sides of it, is
+#     the heads' own ink: nothing crosses it, so the slash test has nothing to say -- the head goes on GUESSED (blue).
+# NEVER: a box whose ink holds another mark's ink or no head ink (`holds_another_marks_ink`, `no_head_ink` stay refusals); a head
+# beyond the staff by the walk (it is silent there); a place the walk called contested; a slash stroke GATHER read under the box
+# (`Q.STEM_SLASH`); a thin or long stem; two boxes the walk put on ONE head. Never written plain on this rule alone.
+# VALUES: the head and its mate -- ink (the walk); the ledger line and its length -- ink (2.604's rung rows); the ink's extent --
+# ink (`Q.HEAD_INK`); the stem's thickness and length -- ink (`Q.STEM`, cv_lines); which box -- the box (it only identifies).
+# CONVENTION ASSUMED: none new (page-facts: a second stands either side of its stem; a head beyond the staff has a ledger line
+# through it or touching; a tremolo slash is a thick diagonal crossing a STEM). THE TWO NUMBERS are OURS, measured on the stems the
+# cross-ink reader matched on his nine answered pages (Litolff 2,301 and Brahms 489): a matched "stem" both that thick and that
+# short stands in the middle of a head on 25 of 26 (Litolff) and 1 of 1 (Brahms); the page's own stems run 0.16-0.36 sp thick and
+# 2.8 sp or longer. WHAT WOULD FALSIFY IT: a printed tremolo slash on a stem that short and thick. NOT CONFIRMED on a third publisher.
+REFUSAL_ONE_HEADS_INK_ENV = "OMR_REFUSAL_MEASURES_ONE_HEADS_INK"
+#: the NARROWED reason of a head whose refusal test measured its note's other ink (written GUESSED, `export.claim_guess_of`)
+JOINED_TO_ITS_NOTES_INK_REASON = "head_joined_to_its_notes_own_ink"
+OWN_COLUMN_MIN_THICK_SP = 0.33
+OWN_COLUMN_MAX_LONG_SP = 3.2
+
+
+def refusal_measures_one_heads_ink_enabled() -> bool:
+    """ROADMAP 2.688, `OMR_REFUSAL_MEASURES_ONE_HEADS_INK`, default ON, landed 2026-12-27 (landing run 11): ON unless set to 0, false, no or off;
+    unset and empty are ON (a deny-list, which `test_flag_default_direction` requires of a default-ON switch)."""
+    return os.environ.get(REFUSAL_ONE_HEADS_INK_ENV, "").strip().lower() not in ("0", "false", "no", "off")
+
+
+def _walk_head_here(rows) -> Optional[Dict[str, Any]]:
+    """2.688: the head the half-note stem walk READ at a box, from that box's own `Q.HALF_NOTE_HEADS_ALONG_STEM` rows (GATHER, ink;
+    the caller reads them): its index on the stem, its step and side, and how many heads the walk read on that stem. None where the
+    walk was silent (`why`: beyond the staff, more heads than boxes ...), where the box holds no read head, or where the place was
+    contested. Decides nothing."""
+    if not rows:
+        return None
+    d = rows[-1].detail or {}
+    heads = d.get("heads") or []
+    if d.get("why") or d.get("head") is None:
+        return None
+    try:
+        j = int(d["head"])
+        h = heads[j]
+    except (TypeError, ValueError, IndexError):
+        return None
+    if not isinstance(h, dict) or h.get("contested"):
+        return None
+    return {"row": rows[-1].id, "head": j, "step": h.get("step"), "side": h.get("side"), "heads_on_stem": len(heads),
+            "unit": tuple(str(k) for k in d.get("unit") or ())}
+
+
+def _walk_read_two_heads(ev: Evidence, other_subject) -> Optional[Dict[str, Any]]:
+    """2.688: this box and `other_subject` are boxes of ONE stem walk that read them on two DIFFERENT heads (ink) -- two printed
+    notes, whatever their rectangles share. None where either has no read head, the walks differ, or both are on one head."""
+    mine = _walk_head_here(ev.rows(Q.HALF_NOTE_HEADS_ALONG_STEM))
+    if mine is None:
+        return None
+    other = _walk_head_here(ev.rows(Q.HALF_NOTE_HEADS_ALONG_STEM, subject=other_subject))
+    if other is None or other["head"] == mine["head"] or other["unit"] != mine["unit"]:
+        return None
+    ok = other_subject.to_key() if hasattr(other_subject, "to_key") else str(other_subject)
+    return {"other": str(ok), "mine": [mine["step"], mine["side"]], "others": [other["step"], other["side"]], "walk": mine["row"]}
+
+
+def _stem_end_ink_is_its_notes_own(ev: Evidence, not_one_head: Any, extent_sp: Any) -> Optional[Dict[str, Any]]:
+    """2.688: a stem-end box whose ink is too wide or too tall for ONE head -- is the rest of that ink its own note's? Yes where the
+    stem walk read this head and another on its stem (the two joined), or where the ink is too WIDE and the head's own ledger line
+    was counted at it (2.604's rung rows) and nothing in the ink is wider than that line. None otherwise (the refusal stands)."""
+    if not refusal_measures_one_heads_ink_enabled() or not_one_head not in ("too_wide", "too_tall"):
+        return None
+    walk = _walk_head_here(ev.rows(Q.HALF_NOTE_HEADS_ALONG_STEM))
+    if walk is not None and walk["heads_on_stem"] >= 2:
+        return {"at": "stem_end", "why": "the_stem_walk_read_this_head_and_another_on_its_stem", "head_ink": not_one_head,
+                "step": walk["step"], "side": walk["side"], "heads_on_stem": walk["heads_on_stem"], "walk": walk["row"]}
+    if not_one_head != "too_wide":
+        return None
+    rows = ev.rows(Q.STEM_END_HEAD_LEDGER_INK)
+    if not rows:
+        return None
+    d = rows[-1].detail or {}
+    try:
+        needed, seen = int(d.get("needed") or 0), int(rows[-1].value)
+        at_head = [float(r.get("len_sp") or 0.0) for r in d.get("rungs") or () if isinstance(r, dict) and r.get("at_head")]
+        width = float(extent_sp[0])
+    except (TypeError, ValueError, IndexError):
+        return None
+    if needed < 1 or seen != needed or not at_head or width > max(at_head):
+        return None
+    return {"at": "stem_end", "why": "the_width_is_its_own_ledger_line", "head_ink": not_one_head, "width_sp": width,
+            "ledger_line_sp": max(at_head), "ledger_ink": rows[-1].id}
+
+
+def _crossed_stem_is_the_heads_own_ink(ev: Evidence, this_row, cross_detail: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+    """2.688: the `Q.STEM` row the cross-ink reader cut this box against -- is it a stem at all? A stroke as thick as
+    `OWN_COLUMN_MIN_THICK_SP` and no longer than `OWN_COLUMN_MAX_LONG_SP`, with this head's ink on both sides of it, is the dark
+    column through touching black heads: the heads' own ink. None for a thin or a long stem, or where the ink is on one side."""
+    if not refusal_measures_one_heads_ink_enabled() or not _tremolo_crossing_ok(cross_detail):
+        return None
+    cell = this_row.subject.at(Kind.CELL)
+    spacing = _cell_staff_space(ev)
+    stem = _tremolo_stem_box(ev, cell, cross_detail.get("stem")) if cell is not None else None
+    if stem is None or not spacing:
+        return None
+    thick, long_ = float(stem[2]) / spacing, float(stem[3]) / spacing
+    if thick < OWN_COLUMN_MIN_THICK_SP or long_ > OWN_COLUMN_MAX_LONG_SP:
+        return None
+    return {"at": "crossed_stem", "why": "the_crossed_stem_is_the_heads_own_ink", "stem": cross_detail.get("stem"),
+            "thick_sp": round(thick, 3), "long_sp": round(long_, 3),
+            "left_share": cross_detail.get("left_share"), "right_share": cross_detail.get("right_share")}
+
+
 def _stacked_head_duplicate_refusal(ev: Evidence, this_row,
                                     detail: Dict[str, Any]
                                     ) -> Optional[Ruling]:
@@ -2390,6 +2529,14 @@ def _stacked_head_duplicate_refusal(ev: Evidence, this_row,
             if apart:
                 detail["two_heads_on_one_stem"] = [str(s.to_key()) if hasattr(s, "to_key") else str(s) for s in apart]
                 group_rows = [r for r in group_rows if r.subject not in set(apart)]
+    if refusal_measures_one_heads_ink_enabled():
+        # ROADMAP 2.688: a box the stem walk read on ANOTHER head of this stem is that head's, never this head seen again
+        two = [w for w in (_walk_read_two_heads(ev, r.subject) for r in group_rows if r.subject != ev.subject) if w is not None]
+        if two:
+            detail["walk_read_two_heads"] = two
+            gone = {w["other"] for w in two}
+            group_rows = [r for r in group_rows
+                          if (r.subject.to_key() if hasattr(r.subject, "to_key") else str(r.subject)) not in gone]
     signal: Dict[str, Any] = {
         "k": k, "slot": slot, "pos_float": round(float(pos_float), 3),
         "margin": margin, "candidates_at_slot": len(group_rows)}
@@ -3886,7 +4033,7 @@ def _stem_end_ink_claimed(ev: Evidence, box_row, *, skip_narrowed: bool = False)
 STEM_END_NOT_A_HEAD = ("no_head_ink", "holds_another_marks_ink", "too_wide", "too_tall")
 
 
-def _stem_end_box_ink_disagrees(ev: Evidence, box_row) -> Optional[Ruling]:
+def _stem_end_box_ink_disagrees(ev: Evidence, box_row, set_aside: Optional[Dict[str, Any]] = None) -> Optional[Ruling]:
     """lane-stem-end-head round 3 (flag `OMR_STEM_END_HEAD_INK`; only boxes it filed at a stem end, so OFF changes nothing): the box's
     OWN per-box ink reader (`Q.HEAD_INK`, `gather.gather_head_ink`, the reader every detector head gets) is the ink's witness on it.
     A 0.05 re-run box (`rerun_only`) or an ink-only candidate whose ink that reader says is not ONE head (`STEM_END_NOT_A_HEAD`) has
@@ -3903,6 +4050,12 @@ def _stem_end_box_ink_disagrees(ev: Evidence, box_row) -> Optional[Ruling]:
     hd = ab[-1].detail or {}
     hi = {"row": ab[-1].id, "not_one_head": hd.get("not_one_head"), "extent_sp": hd.get("extent_sp")}
     if hi["not_one_head"] not in STEM_END_NOT_A_HEAD:
+        return None
+    own = _stem_end_ink_is_its_notes_own(ev, hi["not_one_head"], hi["extent_sp"])
+    if own is not None and set_aside is not None:
+        # ROADMAP 2.688 (switch OFF: never reached): "not ONE head" is this head with more of its own note's ink -- not refused here;
+        # the decider files it GUESSED (`stem_end_ink_only`) if no later test refuses it
+        set_aside.update(own, head_ink_extent_sp=hi["extent_sp"], head_ink_row=hi["row"])
         return None
     return Ruling(value=True, reason="stem_end_ink_disagrees", used=(box_row.id, hi["row"]),
                   detail={"class": box_row.value[0], "ink_verdict": d.get("ink_verdict"), "head_ink": hi.get("not_one_head"),
@@ -4063,7 +4216,9 @@ def _taller_than_one_head(ev: Evidence, box_row, spacing: float, detail: Dict[st
                   # ROADMAP 2.383 r2 (flag `OMR_INK_GATE_MORE_DECIDERS`): the head asks the READ dynamic boxes' ink -- `ink_owner.dynamic_ink_claims`.
                   Q.PAGE_MARK,
                   # ROADMAP 2.626: this page's own head size, the floor a hollow head's closed ring is held to -- `_hollow_ring_kept`.
-                  Q.PAGE_SIZE),
+                  Q.PAGE_SIZE,
+                  # ROADMAP 2.688 (switch `OMR_REFUSAL_MEASURES_ONE_HEADS_INK`, ON since landing run 11, 2026-12-27): the heads the half-note walk read along the stem -- `_walk_head_here`.
+                  Q.HALF_NOTE_HEADS_ALONG_STEM),
     scope=Kind.GLYPH,
     wants=(Q.GLYPH_BOX, Q.CELL_BOX, Q.CELL_STAFF_SPACE,
           Q.NOTEHEAD_STAFF_POSITION, Q.GLYPH_CONF,
@@ -4080,7 +4235,9 @@ def _taller_than_one_head(ev: Evidence, box_row, spacing: float, detail: Dict[st
           # ROADMAP 2.372 rule 2 (flag `OMR_ONE_HEAD_SIZE`): the box's own strokes and the measured edition -- `_taller_than_one_head`.
           Q.STROKE, Q.DOCUMENT_IDENTITY,
           # ROADMAP 2.626 (flag `OMR_HOLLOW_HEAD_ON_A_DYNAMIC_KEEPS_ITS_RING`): this page's own head size -- `_hollow_ring_kept`.
-          Q.PAGE_SIZE),
+          Q.PAGE_SIZE,
+          # ROADMAP 2.688 (switch `OMR_REFUSAL_MEASURES_ONE_HEADS_INK`, ON since landing run 11, 2026-12-27): the stem walk's heads -- `_walk_head_here`.
+          Q.HALF_NOTE_HEADS_ALONG_STEM),
     subjects_from=Q.NOTEHEAD_CLASS,
     reasons=HUMAN_REFUSAL_REASONS + ("clipped_fragment",
                                      "too_narrow", "is_a_dot", "on_a_barline",
@@ -4109,6 +4266,7 @@ def _taller_than_one_head(ev: Evidence, box_row, spacing: float, detail: Dict[st
                                      "claimed_by:articulation", "claimed_by:text", "claimed_by:beam",
                                      "stem_end_ink_claimed", "stem_end_ink_unladdered", "stem_end_ink_only",
                                      "stem_end_ink_disagrees",
+                                     JOINED_TO_ITS_NOTES_INK_REASON,
                                      "is_a_rest_shape",
                                      "owner_refused",
                                      ARC_TAIL_REASON,
@@ -4332,7 +4490,8 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
         seh_claim = _stem_end_ink_claimed(ev, box_row, skip_narrowed=_DHR.is_dyad(box_row.detail))
         if seh_claim is not None:
             return seh_claim
-    seh_split = _stem_end_box_ink_disagrees(ev, box_row)
+    seh_own: Dict[str, Any] = {}
+    seh_split = _stem_end_box_ink_disagrees(ev, box_row, seh_own)
     if seh_split is not None:
         return seh_split
     # ROADMAP 2.100: nothing but a clef stands before a key signature's
@@ -4353,6 +4512,8 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
         return Ruling.abstain(ABSTAIN.NO_STAFF_GEOMETRY)
 
     detail: Dict[str, Any] = {"class": box_row.value[0]}
+    if seh_own:                                # ROADMAP 2.688: the stem-end ink disagreement set aside (its note's own other ink), and why
+        detail["one_heads_ink"] = seh_own
     if head_read is not None:                  # ROADMAP 2.373 r3: the ledger's refusal set aside, the claim and the head's own reading named
         detail["ink_owner_set_aside"] = [[cf_row.used[-1] if cf_row.used else None, cf_row.by, "own_head_read", head_read]]
     used = [box_row.id]
@@ -4679,6 +4840,18 @@ def adjudicate_notehead_is_not_a_notehead(ev: Evidence) -> Ruling:
     if claim is not None and not claim.refuse:
         detail.update(claim.detail)
         return _claim_narrowing(claim, used, detail)
+    joined = detail.get("one_heads_ink")
+    if isinstance(joined, dict) and joined.get("at") == "stem_end":
+        # ROADMAP 2.688: a stem-end box kept because the ink that made it "not one head" is its own note's -- the ink alone vouches for
+        # it (the walk, or its ledger line): GUESSED (blue), the notehead first so it is written; never plain on this rule
+        detail.update(read_by="stem_end_ink", ink_fill=(box_row.detail or {}).get("ink_fill"))
+        return Ruling.narrow((R.Candidate(value=False, support=1.0), R.Candidate(value=True, support=1.0)), "stem_end_ink_only",
+                             used=tuple(used) + ((joined["head_ink_row"],) if joined.get("head_ink_row") else ()), **detail)
+    if isinstance(joined, dict) and joined.get("at") == "crossed_stem":
+        # ROADMAP 2.688: the slash test had no stem to cross (the heads' own ink): it neither refuses nor accepts -- GUESSED (blue)
+        # (the reason is spelled out: `staged.brakes` reads only literal reasons; it is `JOINED_TO_ITS_NOTES_INK_REASON`)
+        return Ruling.narrow((R.Candidate(value=False, support=1.0), R.Candidate(value=True, support=1.0)),
+                             "head_joined_to_its_notes_own_ink", used=tuple(used), **detail)
     if ink_only:
         # Sean's plain/blue rule: the ink alone read it (no detector box at production or 0.05) -- GUESSED (blue) until tiles earn plain,
         # NARROWED {a notehead, not one}, the notehead first so it is written
