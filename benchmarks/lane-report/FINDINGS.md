@@ -63,3 +63,46 @@ compressed write).
 the plain path, 2 pages per plate (gather, `OMR_DETECTOR_TIMING=1`): Litolff 137 s of 564 s (24%), 2719 calls; Brahms 98 s of 1031 s (9.5%), 1961 calls. Scaled to the
 overnight wall times (66 / 233 min): a warm cache would save ~16 min on Litolff and ~22 min on Brahms (warm-run measurements agree: -18% / -19%, noisier). The remaining 76-90% is
 elsewhere. cProfile of ONE Litolff page (page 2, total 298 s): `gather` 211 s; the model call 60.6 s (20%: production cells 27 s, 2.172 views 24 s, 2.179 stem-end 13 s, overlapping); the rest: direction-word/Surya reader 27 s, beam-stroke ink 17 s (`local_line_thickness` 15 s, `_ink_runs` called 2.4 M times), ADJUDICATE 19 s, tesseract 14.5 s, `detect_lines` 14 s, and ~100 s spread over many small Python readers; startup/export the remaining ~35 s. `OMR_DETECTOR_CACHE=DIR` still works on any CLI run, including the overnight script, if Sean wants the ~15-20%.
+
+## THE LANDING SAMPLE AND HIS JUDGED TILES MOVED TO THE FULL-SIZE LITOLFF (ROADMAP 2.689; filed 2026-12-26 20:11) -- BUILT ON BRANCH `lane-2.689` 6101c857d, NOT LANDED
+
+Sean 2026-12-26: "I only want the larger version" / "Drop it entirely". Opus tooling lane, no pipeline rule changed (30 files; the
+two files outside the measuring tools are a guard line in `claim_order_replay.py` and `conservation.py`'s default pages 1,2 -> 0,1).
+The manager checked the branch head and its file list, read the new `sample.json`, and looked at control sheet 3 of 5
+(`out/print/2689-r1/carried_03.png` on the branch: an ff, a natural and two slashes -- the pocket tile and the full-size crop show the
+same ink at the carried place). No count below was recounted.
+
+**CAUSE (the lane's).** Every measuring tool took its scan from one table, `lane_report.PLATES["litolff"]`, which still pointed at the
+pocket pdf, record and unit; `bar_truth`, `judged` and `judged_claims` each matched the bare name "litolff" to the pocket edition on
+their own. Dropping the pocket scan from gathers changed none of them. **PROCESS LESSON.** A plate's name was used as if it were the
+scan: the tools now ask the reading which scan it is from and refuse a mismatch in plain words.
+
+**What reads what now.** `--plates litolff` means the full-size scan imslp575951 (night 20261226-night, unit 30.75 px measured as the
+median staff space over 331 staves). A pocket slice, arm or saved baseline is refused. The frozen sample was NOT re-drawn: pocket
+pages 2,4,6,8,9,10,11,16 (opening page 1) are full-size 1,3,5,7,8,9,10,15 (opening page 0); each pairing checked three ways (page
+images match page P-1 best, r 0.86-0.97; same systems, staves and bars on all 16 page pairs; all 16 place maps ok).
+`bar_truth` and `loss_ledger` know `litolff-fullsize` and refuse `litolff`; both ran on the full-size night export (loss_ledger:
+10,309 items, 315 first losses).
+
+**His judged tile answers carried by place: 221 of 454.** By kind carried / not: duration 103/110, not a note 43/29, other 51/43, is a
+note 13/0, arc 9/16, rest 2/29, several lengths 0/6. Why 233 were not carried: 109 kept only the tile's window, not the mark's box;
+97 have no page box; 26 no glyph or cell key; 1 names several boxes. 122 more answers whose tile files never named a document are
+not carried. Claim tiles: 96 of 106. Not guessed: an answer whose place is not certain is listed, not carried.
+**First score on the full-size scan (a NEW BASELINE, not a regression): right 101, wrong 11, abstained 2, not found 48, unscored 59.**
+The 11 wrong: length 8 (2418-question #10, #22, #33, #34 stacked head duplicate; #21, #42 head cut piece; #31 stem value;
+rhythm-leftovers-2 #9 ink claimed by a word), not a note 2 (2.73-review #10 a p kept as a notehead; 2418-question #38 ink bleed kept
+as a notehead), rest 1 (2.181-review #8). These go on the loss ledger by cause.
+**Control.** Five sheets of 20 carried answers, pocket tile beside full-size crop (lowest r 0.85, median 0.94); 18 planted wrong
+mappings all r <= 0.74; the 0.8 cut was picked after seeing these numbers (the lane says so).
+
+**Tests and checks (the lane's).** New fast file `test_fullsize_litolff_2_689` (11 tests); four test files updated; about 30 fast
+files with fixtures cut from pocket pages unchanged (they read no page). `staged.check` 256; reach 0 unaccounted; flow_map current;
+docindex clean; its tools' set 841 passed. Whole fast tier NOT run.
+**For the landing and after it.** (1) a full-size cell map: `python3 -m tools.omr.staged.cell_map build <imslp575951 pdf> --pages 0-16`;
+(2) `lane_report --plates litolff --out out/lane-report/2689-proof` must print NOTHING CHANGED; (3) on clean main `lane_report
+--make-baseline --from gather --cell-map master --plates litolff,brahms`; (4) `symbol_size.py` (pipeline code, untouched) still scopes
+the rest bound to the pocket edition -- a separate small item; (5) six slow tests still open pocket slices or the pocket pdf
+(`conservation_real_page_2_286`, `bracket_ink_s6c`, `clef_carry_2_251_pages`, `clef_pagewide_r2_pages`,
+`meter_line_start_2_477_pixels`, `input_domain_gather`): re-cut on full-size after the re-gather.
+**NOT VERIFIED.** `lane_report` on real full-size slices (no page read was allowed); the slow tests; that the 0.8 cut holds beyond
+these 20 answers; whether Sean wants the 233 uncarried answers re-asked or let go.

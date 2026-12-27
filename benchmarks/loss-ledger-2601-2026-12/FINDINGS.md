@@ -9627,3 +9627,112 @@ Brahms Contrabass 78 (a slur as a second hook), Flute 11. When the tip does coun
 would keep it; by area it is 0.28 of the page's dot and flat, not round.
 **NOT RUN / NOT VERIFIED.** Any stage re-run or export; `claim_readout`; the Novello image measures; every Brahms number stands on
 the 12-25 gather.
+
+## LANE 2.685, THE FAR-CHORD STEM WALK (filed 2026-12-26 20:13) -- BUILT OFF ON BRANCH `lane-2.685` 95dcdfa3d: 8 WRITTEN NOTES NOW RIGHT ON THE PIPELINE'S OWN SAVED ROWS (7 OF THE PROBE'S 8 AND VIOLA 295), 0 RIGHT CHANGED, 0 INVENTED; FLUTES 55 NOT REACHED
+
+Opus building lane, STAGED, switch `OMR_FAR_CHORD_STEM_WALK` built OFF; not landed, whole fast tier NOT run. The manager checked the
+branch head and its file list (18 files; new module `far_chord_stem_walk.py` 777 lines, new test file and its real-page cuts), read
+`/private/tmp/claude-501/s/939606582134/scratchpad/lane-2685/replay_pages3.out` (nine fires on 12 pages, every one "now right": Litolff Flutes 45, 46, 51, 52, Bassoon 209, Flute 229,
+Flute 288, Viola 295; Brahms Bassoon 62; Novello pages 4, 5, 8 fire 0) and opened his truth file for each bar named (Flutes 45, 46,
+52, 55, 288 C6+E-flat 6; Flutes 51 D6+F6 then C6+E-flat 6; Bassoon 209 D-flat 4+F4; Flute 229 B natural 5+D6; Viola 295 D3+F3 twice,
+C3+E-flat 3 twice). Nothing else was recounted.
+
+**CAUSE (the lane's).** The probe counted reach on Sean's chords -- two written heads, two places. The pipeline sees boxes, and they
+differ in three ways: one ink mark boxed twice (Flutes 45: two boxes on its lower head, one a line or space high; EXPORT folds them
+into one written note); a box named "whole" on a stemmed chord (Flute 288); a column grouping that pulled in a box of another note
+far below. The first run through the stages therefore changed nothing. Mended: written heads come from the page's own mark groups
+(boxes on one ink are one head, placed where the box that speaks for the group is placed) and are matched to the walk's heads in
+order down the page, only where there are exactly two of each.
+**PROCESS LESSON.** Replay a probe's rule on the pipeline's own saved GATHER rows before any stage run: the replay is cheap and showed
+every gap the stage run showed.
+
+**The rule (a musician's words).** Where two written heads on one stem stand beyond the staff: follow the stem from the staff's edge
+line, through a lean or a break of up to one head's height at the heads; count the lines the stem crosses to each head; read whether
+a line leaves each head at its middle or its edge. If that puts the heads a third apart and agrees with the readers on one head and
+not the other, the other head takes the walk's place, written blue with both places carried. Never past the heads when carrying the
+stem over a gap; never the leaning follower where a straight stem is found; never to add or drop a head; never for a head inside the
+staff; never any interval but a third; never where the walk agrees with neither head or is silent on either; never where a stray twin
+box disagrees but the box that speaks for its head agrees. Value changed: the place of a far head (page-facts section 3, 2026-10-27
+and 2026-12-23). INK: the stem, the lines crossing it, the edge line, each head's middle and place, line thickness, head height (the
+page's own heads, 2.616). BOX: only where to look, which head a box is, and the head kind used to pick the size.
+
+**Stages.** GATHER: `far_chord_stem_walk.py`, one call after the page-wide pass, files `Q.FAR_CHORD_STEM_WALK` per box or a silence
+with its reason; decides nothing. ADJUDICATE: `position.adjudicate_notehead_position` -- new `_walk_contests` returns NARROWED, the
+walk's place first, the ledger's second (same raster: they count once); the old body kept as `_base_ruling`. EVALUATE: new
+`consequences._far_chord_walk_pitch` -- touching heads: the third FOLLOWS (his 12-23 ruling), written at the walk's place, blue; heads
+apart: left NARROWED. INFER: new rule `far_chord_third_by_stem_walk` picks the walk's candidate where the heads stand apart (merely
+best, labelled; ONE bar, Flutes 52). EXPORT: `far_chord_walk_guess_of` writes it blue.
+
+**Numbers (the lane's RAN).** Captures against the probe's controls: stroke count right Litolff 378 of 401, Brahms 139 of 140; on a
+line / in a space Litolff 378 right / 1 wrong / 22 silent, Brahms 138 / 0 / 2. Replay on the saved rows, 12 pages: 9 fires, 8 written
+notes now right (Flutes 51's box is not written, so the file does not change there), right changed 0, invented 0, all blue. Through
+the stages, one page, unset against ON: Litolff p1 Flutes 45 D6 -> C6 and 46 B-flat 5 -> C6, nothing else among 809 written notes; p2
+Flutes 52 B-flat 5 -> C6 (INFER), nothing else among 673. Bassoon 209, Flute 229, Flute 288, Viola 295 and Brahms 62 on rows only.
+NOT REACHED: Flutes 55 -- the file writes three heads on two (an extra D6 box) and the rule will not drop a head: its own loss, on the
+ledger as "one head boxed twice, both written". Controls: Novello pages 4, 5, 8 no move; the full-size Bassoon fourths bars 52-55 and
+79 silent on rows, 52-55 unchanged in the p2 stage run (no pocket page opened). Tests: 19 new on 17 real judged columns; with the
+registry and neighbouring files 180 passed unset and 180 ON. Unset arm byte-identical on p1 against the base tree. `staged.check` with
+the switch ON: TOTAL 257 -- one new line, this lane's quantity filed only by code that is off by default; reach 0 unaccounted;
+flow_map current; docindex clean. The case book was not used (its slices carry no rows of a new GATHER reader).
+
+**The lane's two questions, and the manager's reading (OURS).** (1) Heads on one stem that do not touch (Flutes 52): the rule fires
+only where the stem's own count measures a third and agrees with one written head; it is written blue with both places -- that is
+what GUESSED is for ([4.1]); not put to Sean unless the final read shows a wrong one. (2) CONVENTION ASSUMED: where one notehead is
+boxed twice and the boxes disagree, the box the page-wide pass chose to speak for that ink counts. WHAT WOULD FALSIFY IT: a twin where
+the other box was right. NOT CONFIRMED -- lanes 2.687 and 2.688 own that question.
+**NOT VERIFIED.** The whole fast tier; five of the eight notes through the stages; the thresholds on a third publisher with truth.
+FINAL READ (after the Brahms re-gather): full-size Litolff 1, 2, 7, 9, Brahms 4, Novello 8 as the control.
+
+## LANE 2.687, INK JOINING, ROUND 1 (filed 2026-12-26 20:19) -- THE MANAGER'S READING IS NOT BORNE OUT IN SIZE: THE STEM-TO-HEAD JOIN IS SOUND ON 99% OF HIS STEMMED NOTES AND THE JOIN ITSELF LOSES 7 NOTES; WHAT THE LOST NOTES WITH A SOUND STEM SHARE IS THAT THEIR LENGTH WAS READ RIGHT AND THEY WERE LOST LATER
+
+Fable agent, STAGED, nothing wired; branch `lane-2.687` c494c540a (new `tools/omr/staged/note_ink.py`, no call site; 13 tests on eight
+real crops). Files: `/private/tmp/claude-501/s/939606582134/scratchpad/lane-2687/r1/` (`an1.txt`, `an2.txt`, `an3.txt`, `undecided.json`, sheets `tip_wrong.png`, `other_h2w.png`,
+`acc_on_stem.png`, `nov_p8.png`), ink readouts `/private/tmp/claude-501/s/939606582134/scratchpad/lane-2687/ink/`. The manager read `an1.txt`, `an2.txt` and the head of `an3.txt` and
+looked at `acc_on_stem.png` (fifteen places where a box named Flat sits on the bare tip of a note's stem). Litolff counts stand on the
+12-26 night record; Brahms on the 12-25 gather (lacks four GATHER landings).
+
+**CAUSE (the agent's).** A stem is read by five readers today and four of them join it to its head by BOX contact, so nothing files
+one stem that all read. But by first cause the join loses few notes: about 9 of the 97 lost at length (Litolff 65, Brahms 32). The
+larger effect is ink claimed wrongly or not at all: stems, beams and flags are about a tenth of Brahms ink and sit off the page
+ledger, and boxes of other kinds are drawn on stems.
+**PROCESS LESSON (the agent's).** It changed the tip reader's mechanism once on a hunch instead of looking at the misses (two rounds
+lost); and its own analysis turned "no stem found" into "whole note", against rule 8 -- removed.
+**PROCESS LESSON (the manager's).** The likeness told to Sean ("one mark's ink boxed as, or taken by, another mark -- one upstream
+job, joining by ink") was read off five probes' examples and never counted. Counted, the join is the first cause of 7 notes.
+
+**The three [6.8] lines.** (1) A stemmed note whose length reader did not decide: Litolff 21 (13 lost, 8 right), Brahms 5 (4 lost, 1
+right); a head where `head_stem` abstained while a stem touches by ink: Litolff 3 lost / 23 right, Brahms 1 / 7. (2) A note is its
+head, the stem whose ink touches the head's ink and runs on past it, and what hangs beside the stem's own rows; a beam runs from stem
+to stem; a flag is a hook that reaches no stem. Never joined by a box edge, centre or overlap; never a line, barline or slur; never
+ink past the stem's end unless it is a beam reaching another stem; never a length; "no stem found" is silence. (3) Dry run on the 26:
+reads his value on 23, silent on 3, wrong on 0; 15 of the 23 are lost in the file but only 7 to the join itself (Litolff Violin 156,
+Viola 168, Bassoon 278, Cello 273; Brahms Timpani 8, Violin 12, Cello 78). X = 7, and only while a DECIDED length is never overturned.
+**The control that fails.** Replacing decided lengths with the tip reading would change 29 right Litolff notes and 7 Brahms (a second
+beam level read on eighths 11; "no stem" on halves 11 + 2; stems read bare 6). The join itself finds a stem on 3,796 of 3,817 Litolff
+stemmed notes and 1,357 of 1,365 Brahms.
+
+**What the manager read in `an2.txt` -- the finding that matters most.** Notes LOST in the file whose ink reads HIS length: Litolff
+45, Brahms 17. They are lost as: written at another beat 17 | 5; not written 18 | 5; plain wrong 8 | 4; blue wrong 2 | 3. By the rule
+on file at the loss: the length DECIDED right and the bar's count slid (Violin I 50, Flutes 18, Horn 111, Clarinet 163, Viola 167,
+Trumpet 250, Bassoon 278; Brahms Flute 9, Horn 8, Cello 16, Viola 63, Contrabass 78); a refused or cut second head of a chord
+(Oboes 48, Bassoons 78, Horn 87, Trumpet 103, Clarinet 154, Oboe 168, Viola 294 -- lane 2.688); `owned_by_another_staff` (Violin 95,
+Oboe 111, Bassoon 110, Viola 169, Viola 295 -- NOBODY ON IT); `share_stem_value` writing a wrong length on a chord note (Trumpets 44,
+Bassoons 52, Horn 88, Bassoon 278, 279 -- NOBODY ON IT); narrowed lengths (lane 2.686); a dot beside a plain note (Horns 59, Violin
+152). This agrees with the stage table: the reading is right and the note is lost at placing, refusing or sharing.
+
+**Other counts.** Two or more flag boxes on one stem: Brahms 48 stems (1 lost), Litolff 19 (0 lost). Rest boxes whose ink is mostly
+a joined stem's: Brahms 27 (26 already refused), Litolff 2. Sign boxes on a stem's tip: Litolff 85 (50 KEPT as accidentals, every one
+of their notes right; 64 of 65 checked had no owner), Brahms 7. Refused heads with a stem touching that are his notes: Litolff 10,
+Brahms 1. `claim_readout ink` (the first run by anyone today): Litolff 7 pages claimed by nobody 2.6%, by two 3.2%; Brahms 2 pages
+nobody 8.2% (6.1 is staff-line residue), two 5.3%.
+**Tried before (the agent's read).** 2.306 page stems, 25 rounds, stayed OFF (it joined by box edge); 2.499 one ink one mark, parked
+("a claim-order change, not one more guard"); 2.653's stem kind passed 0 of 216.
+**The design, in order.** 1. GATHER page-wide after heads files each joined stem with its heads, how each touches and its free end,
+and MARKS other boxes on its ink (0 notes; puts stems on the ledger). 2. `adjudicate_head_stem` reads that row (4 lost heads, 30
+abstentions; retires the box join, `page_stems`, `stem_ink_join`). 3. The length reader reads the tip only where it now narrows (7
+notes). 4. Rest and sign boxes on a stem are marked as stem ink (replaces three accidental refusals). For the other lanes: 2.686(b)
+becomes unnecessary after move 3 (one hook count per stem reads 66 of 67 two-box stems right); 2.685's walk should start from the
+filed stem; 2.684 and 2.669 unchanged.
+**Disclosures.** `claim_readout ink` peaked at 8.4-13.8 GB (over the lane's 6 GB) and wrote slice folders under
+`library/_shared-records/`. **NOT RUN / NOT VERIFIED.** Lost rests, dots, slashes; Novello (no truth; one flagged eighth reads bare);
+716 Litolff and 225 Brahms kept heads no truth row names; the fast tier.
