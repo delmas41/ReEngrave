@@ -60,8 +60,9 @@ READ, GUESSED, UNREAD, REFUSED = "read", "guessed", "unread", "refused"
 # ── where to look (box): the window round a box, in staff spaces ───────────────────────────────────────────────────────────────────
 ZONE_PAD_X_SPACES, ZONE_PAD_Y_SPACES = 4.2, 1.6
 #: a piece of ink is POINTED AT by a box that holds this share of it
-#: does ink that ONLY a text box points at make a mark? (measured both ways in the round-1 dry run)
-TEXT_BOX_ALONE = True
+#: ink that ONLY a text box points at makes no mark: measured both ways in the round-1 dry run (it brought none of his dynamics
+#: on nine truth pages and fourteen that he has not: the l of Vcl., the p of pizz. and espr., eighth rests)
+TEXT_BOX_ALONE = False
 POINTED_SHARE = 0.35
 #: ... or the piece is this share of all the letters' ink the box holds
 BOX_MOSTLY_SHARE = 0.6
@@ -72,6 +73,9 @@ NOTE_CONTACT_SHARE = 0.6
 STROKED_MAX_FILL = 0.55
 #: two marks whose ink touches are cut where the ink is thinner than this many staff spaces (each way)
 NECK_SPACES = 0.08
+#: ink beside a mark that was not read counts as part of what was printed there where ONE letter box holds this share of it and
+#: it is at least this share of the mark's own height
+UNREAD_BESIDE_HELD, UNREAD_BESIDE_MIN_H = 0.5, 0.7
 #: a stem's ink is kept where letters' ink stands on BOTH sides of it in the same row, within this many staff spaces (a stem drawn
 #: through a letter does not cut the letter in two)
 CROSSING_REACH_SPACES = 0.4
@@ -79,7 +83,7 @@ CROSSING_REACH_SPACES = 0.4
 STEM_EDGE_SPACES = 0.12
 # ── the line of type (ink) ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 #: two pieces of ink closer than this (staff spaces) and level are one word of type; further apart, two words
-WORD_SPACE_SPACES = 0.4
+WORD_SPACE_SPACES = 0.5
 #: how far along its line a mark's neighbours are looked for
 LINE_REACH_SPACES = 3.0
 #: level: the pieces share this much of the lower one's height
@@ -104,8 +108,13 @@ P_HEAD_HEAVY = 1.1
 LONG_RATIO = 2.5
 #: a letter of a word in the text face: no narrower / wider than this (staff spaces), no fuller than this
 TEXT_MIN_W_SPACES, TEXT_MAX_W_SPACES, TEXT_MAX_FILL = 0.2, 1.6, 0.62
+#: a narrow letter of bold type (an i, an l, a t) fills its own width: a piece narrower than this that the word reader's text box
+#: holds is a letter whatever its fill
+TEXT_NARROW_W_SPACES = 0.75
 #: a small-letter box names a letter of its own only this far (staff spaces) from every f / p stroke
 SMALL_OFF_STROKE_SPACES = 0.45
+#: a p's stem is its left edge: its own ink reaches no further left of its stroke than this share of the page's p
+P_LEFT_REACH = 0.9
 #: a letter after an f (the z of fz): ink of the f's own piece below this share of its height and this far right of its stroke
 AFTER_F_BELOW, AFTER_F_RIGHT_SPACES = 0.55, 0.45
 #: m or s: a small letter before an f is an m where its own piece is at least this share of the page's f wide, or -- joined to
@@ -350,6 +359,13 @@ def _bodies(B: np.ndarray, taken: np.ndarray, notes: np.ndarray, rect: Sequence[
     return lab, out
 
 
+def _narrow_in_text(c: Dict[str, Any], sp: float, hf: float, hp: float) -> bool:
+    """A narrow dense piece of letter height inside a text box of the word reader (the i and the accent-bearing u of piu): a
+    letter of that text. The box says where to look; its size and that it is no note's remains are the ink's."""
+    return (bool(c["texts"]) and not c["long"] and not c["edge"] and not c["of_a_note"] and DOT_H * hp <= c["h"] <= F_HI * hf
+            and TEXT_MIN_W_SPACES * sp <= c["w"] < TEXT_NARROW_W_SPACES * sp)
+
+
 def _cut_at_the_neck(bodies: List[Dict[str, Any]], lab: np.ndarray, taken: np.ndarray, notes: np.ndarray, rect: Sequence[int],
                      sp: float, hf: float, hp: float) -> List[Dict[str, Any]]:
     """Ink a box points at that is no letter as it stands (a p whose head touches a natural; an f run into a notehead): cut where
@@ -428,6 +444,7 @@ def _point(bodies: List[Dict[str, Any]], lab: np.ndarray, rect: Sequence[int], l
             if v >= POINTED_SHARE * c["area"] or v >= BOX_MOSTLY_SHARE * inside:
                 c["votes"][L.get("letter") or "?"] += v * (0.5 + float(L.get("score") or 0.0))
                 c["by"].append(L)
+                c["held"] = max(c.get("held", 0.0), v / max(1, c["area"]))
     for T in texts:
         b = T["bbox"]
         if b[2] < rect[0] or b[0] > rect[2] or b[3] < rect[1] or b[1] > rect[3]:
@@ -554,7 +571,13 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
     own_right = right[0] if (right and is_small(right[0]) and max(st)[1] == "f"
                              and any(k in SMALL_AFTER for k in right[0]["votes"])) else None
     own = [c for c in (own_left, own_right) if c is not None]
-    out["run_on_pieces"] = len(rest) - len(own) - len([c for c in mid if c["h"] <= SMALL_HI * hp])
+    run_on = [c for c in rest if not any(c is k for k in own) and not (any(c is k for k in mid) and c["h"] <= SMALL_HI * hp)]
+    out["run_on_pieces"] = len(run_on)
+    out["run_on_in_text"] = len([c for c in run_on if c["texts"]])
+    if len([c for c in mid if not c["strokes"]]) >= 2:
+        # letters BETWEEN the strokes: a word of type that carries a dynamic at its end (piu f). The dynamic is what stands
+        # after the word's last letter; `page_marks` reads that by itself
+        out["dynamic_after_x"] = float(max(c["x1"] for c in mid))
     if any(c["cut"] for c in carriers):
         out["cut_from_other_ink"] = True
     if not has_f and out["run_on_pieces"] < 2:
@@ -565,7 +588,13 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
         if out["head_heavy"] < P_HEAD_HEAVY:
             says = collections.Counter(L.get("letter") for c in carriers for L in c["by"] if L.get("letter") in ("f", "p"))
             word_f = "f" * len(st)
-            if says and says.most_common(1)[0][0] == "f" and F_LO * hf <= ch <= F_HI * hf and not rest and word_f in DYNAMIC_WORDS:
+            low = CM[int(AFTER_F_BELOW * ch):, max(0, int(max(st)[0] - cx0 + AFTER_F_RIGHT_SPACES * sp)):]
+            tr_like = bool(low.sum() >= MIN_AREA_SQ_SPACES * sp * sp * 2)       # ink low and right of the stroke: the r of tr
+            solid = CM.sum() / max(1, CM.size) > STROKED_MAX_FILL
+            out["after_ink_px"] = int(low.sum())
+            if tr_like or solid:
+                return done(REFUSED, "its_bowl_is_not_at_its_head")
+            if says and says.most_common(1)[0][0] == "f" and P_LO * hp <= ch <= F_HI * hf and not rest and word_f in DYNAMIC_WORDS:
                 out["size_share"] = round(ch / hf, 2)
                 out["letters"] = [(round((x - wx0) / sp, 2), "f", "box") for x, _t, _m in st]
                 out["boxes_say"] = word_f
@@ -614,6 +643,9 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
         low = CMk[int(AFTER_F_BELOW * ch):, max(0, int(last_x - cx0 + AFTER_F_RIGHT_SPACES * sp)):]
         after_ink = bool(low.sum() >= MIN_AREA_SQ_SPACES * sp * sp * 2)
         out["after_ink_px"] = int(low.sum())
+    if not has_f and (first_x - cx0) >= P_LEFT_REACH * hp:
+        foot_ink = True                                  # a p's stem is its left edge: ink reaching further left is a letter
+        out["ink_before_the_p"] = round((first_x - cx0) / hp, 2)   # joined before it (the m of mp; the es of a touching espr.)
     box_small: Dict[str, List[Tuple[float, str]]] = {"before": [], "after": []}
     seen = set()
     for c in carriers:
@@ -681,7 +713,8 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
             alt = out["boxes_say"].replace("?", "")
             if alt in DYNAMIC_WORDS and len([t for t in alt if t in "fp"]) == len(st) and "?" not in spelling:
                 # the ink's strokes spell no dynamic (an f's stroke bent short reads as a p's); its boxes spell one: carried, blue
-                return done(GUESSED, "ink_spells_no_dynamic_its_boxes_spell_one", alt, [alt])
+                lead = next((bare[:n] for n in range(len(bare) - 1, 0, -1) if bare[:n] in DYNAMIC_WORDS and len(set(bare[:n])) == 1), None)
+                return done(GUESSED, "ink_spells_no_dynamic_its_boxes_spell_one", alt, [alt] + ([lead] if lead and lead != alt else []))
             return done(UNREAD, "its_letters_spell_no_dynamic")
         q_before = any(t == "?" and x < first_x for x, t, _w in letters)
         q_after = any(t == "?" and x > last_x for x, t, _w in letters)
@@ -701,14 +734,34 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
     return done(READ, None, spelling, [spelling])
 
 
+def page_sizes(ink: np.ndarray, letters: Sequence[Dict[str, Any]], staves: Dict[Tuple[int, int], Sequence[float]]) -> Dict[str, Any]:
+    """The page's OWN sizes, measured once from its ink: its staff space, its staff line thickness, the height of its clear f and
+    of its clear p (2.644's `clear_letter_heights`: letters standing free of everything else). {"space_px", "line_thickness_px",
+    "f", "p"}; "f" / "p" absent where the page has no clear one. Pure."""
+    sp = staff_space(staves)
+    out: Dict[str, Any] = {"space_px": sp, "line_thickness_px": None}
+    if sp is None:
+        return out
+    all_lines = sorted(y for ys in staves.values() for y in ys)
+    th = DLI.line_thickness_at(ink, all_lines, 300, ink.shape[1] - 300) if all_lines else None
+    out["line_thickness_px"] = th
+    named = [dict(x, sp=float(x.get("sp") or sp)) for x in letters if x.get("letter") in ("f", "p") + SMALL_LETTERS and not x.get("unread")]
+    refs = DLI.clear_letter_heights(ink, named, lambda L: ([y for y in all_lines if L["bbox"][1] - 3 * sp <= y <= L["bbox"][3] + 3 * sp], th))
+    for k in ("f", "p"):
+        if k in refs:
+            out[k] = float(refs[k]["height_px"])
+    return out
+
+
 def page_marks(ink: np.ndarray, letters: Sequence[Dict[str, Any]], texts: Sequence[Dict[str, Any]],
-               staves: Dict[Tuple[int, int], Sequence[float]]) -> Dict[str, Any]:
+               staves: Dict[Tuple[int, int], Sequence[float]], sizes: Optional[Dict[str, Any]] = None) -> Dict[str, Any]:
     """Every dynamic mark of a page, once.
 
     `ink`     the page's ink (True where the grey raster is darker than `dynamic_letters_ink.INK_BELOW`).
     `letters` the detector's dynamic-letter boxes of EVERY staff-and-bar crop: [{"key", "letter", "bbox" (page px), "score", "sp"}].
     `texts`   the word reader's text boxes, read or not: [{"key", "bbox", "text" (None where unread)}].
     `staves`  {(system, staff): the five line ys}.
+    `sizes`   the page's own sizes (`page_sizes`); measured here when not given. A part of a page is read with its page's sizes.
 
     Returns {"space_px", "line_thickness_px", "clear_letters", "marks": [...]}; each mark:
       level        READ (the spelling FOLLOWS: ink and boxes agree letter by letter, every size is the page's own letter's, it stands
@@ -722,22 +775,17 @@ def page_marks(ink: np.ndarray, letters: Sequence[Dict[str, Any]], texts: Sequen
       staff        (system, staff) it stands under (ink)          on_staff   it stands ON the staff's lines
       staff_above, staff_below   the staves the gap it stands in lies between (ink; `staff_below` None under a system's last staff)
     Pure: no record, no switch, no file."""
-    sp = staff_space(staves)
     marks: List[Dict[str, Any]] = []
-    base = {"space_px": sp, "line_thickness_px": None, "clear_letters": {}, "marks": marks}
+    sizes = sizes if sizes is not None else page_sizes(ink, letters, staves)
+    sp, th, hf, hp = sizes.get("space_px"), sizes.get("line_thickness_px"), sizes.get("f"), sizes.get("p")
+    base = {"space_px": sp, "line_thickness_px": th, "clear_letters": {k: sizes[k] for k in ("f", "p") if sizes.get(k)}, "marks": marks}
     if sp is None or not (letters or texts):
         return base
-    all_lines = sorted(y for ys in staves.values() for y in ys)
-    th = DLI.line_thickness_at(ink, all_lines, 300, ink.shape[1] - 300) if all_lines else None
-    base["line_thickness_px"] = th
-    named = [dict(x, sp=float(x.get("sp") or sp)) for x in letters if x.get("letter") in ("f", "p") + SMALL_LETTERS and not x.get("unread")]
-    refs = DLI.clear_letter_heights(ink, named, lambda L: ([y for y in all_lines if L["bbox"][1] - 3 * sp <= y <= L["bbox"][3] + 3 * sp], th))
-    base["clear_letters"] = {k: round(v["height_px"], 2) for k, v in refs.items()}
-    hf = (refs.get("f") or {}).get("height_px")
-    hp = (refs.get("p") or {}).get("height_px")
     if not hf or not hp:
         base["silent"] = "no_clear_f_and_p_on_the_page"
         return base
+    all_lines = sorted(y for ys in staves.values() for y in ys)
+    refs = {"f": {"height_px": hf}, "p": {"height_px": hp}}
     boxes = [x["bbox"] for x in letters] + [t["bbox"] for t in texts]
     for rect in zones(boxes, sp, ink.shape):
         lines = [y for y in all_lines if rect[1] - 3 * sp <= y <= rect[3] + 3 * sp]
@@ -749,7 +797,7 @@ def page_marks(ink: np.ndarray, letters: Sequence[Dict[str, Any]], texts: Sequen
             _point(freed, lab, rect, letters, texts)
             bodies = bodies + freed
         for c in bodies:
-            c["letterish"] = c["letterish"] or _small_named(c, sp, hp)
+            c["letterish"] = c["letterish"] or _small_named(c, sp, hp) or _narrow_in_text(c, sp, hf, hp)
         cands = [c for c in bodies if c["letterish"]]
         in_a_word = set()
         for word in _words_of_type(cands, sp):
@@ -757,6 +805,13 @@ def page_marks(ink: np.ndarray, letters: Sequence[Dict[str, Any]], texts: Sequen
             if not pointed and not any(c["texts"] for c in word):
                 continue
             r = read_word(ink, lab, rect, word, sp, hf, hp, lines, th, refs)
+            if r.get("dynamic_after_x") is not None:
+                tail = [c for c in word if c["x0"] >= r["dynamic_after_x"] - 0.5 * sp and c["strokes"]]
+                if tail and any(c["by"] for c in tail):
+                    in_a_word.update(c["k"] for c in word)
+                    word, pointed = tail, [c for c in tail if c["by"]]
+                    r = read_word(ink, lab, rect, word, sp, hf, hp, lines, th, refs)
+                    r["of_a_word"] = "it_stands_at_the_end_of_a_word_of_type"
             if not pointed and (r["level"] in (REFUSED, UNREAD) or not TEXT_BOX_ALONE):
                 continue                                  # a word of a text nobody took for a dynamic: the word reader's, no mark
             in_a_word.update(c["k"] for c in word)
@@ -767,10 +822,16 @@ def page_marks(ink: np.ndarray, letters: Sequence[Dict[str, Any]], texts: Sequen
             r["n_pieces"] = len(word)
             _place(r, staves)
             _judge_its_place(ink, r, word, sp, hp)
+            _ink_beside_it_not_read(r, word, bodies, in_a_word, sp)
             marks.append(r)
         for c in bodies:                                  # ink a box pointed at that is no letter: filed, never dropped ([4.2])
             if c["by"] and c["k"] not in in_a_word and not c["letterish"] and not c.get("was_cut"):
-                r = {"level": REFUSED, "why": "of_a_note" if c["of_a_note"] else ("a_line" if c["long"] else "not_shaped_like_a_letter"),
+                top = c["votes"].most_common(1)[0][0] if c["votes"] else None
+                runs_in = (top in ("f", "p") and c.get("held", 0.0) >= UNREAD_BESIDE_HELD and not c["of_a_note"] and not c["long"]
+                           and c["h"] >= P_LO * hp and c["area"] / max(1, c["w"] * c["h"]) <= STROKED_MAX_FILL)
+                r = {"level": UNREAD if runs_in else REFUSED,
+                     "why": "its_ink_runs_into_other_ink" if runs_in else
+                            "of_a_note" if c["of_a_note"] else ("a_line" if c["long"] else "not_shaped_like_a_letter"),
                      "spelling": None, "candidates": [], "ink_bbox": [float(c["x0"]), float(c["y0"]), float(c["x1"]), float(c["y1"])],
                      "pieces": [[c["x0"], c["y0"], c["x1"], c["y1"], c["area"]]], "pointed_by": sorted({L["key"] for L in c["by"] if L.get("key")}),
                      "texts": [], "beside": {"left": None, "right": None}, "n_pieces": 1, "height_spaces": round(c["h"] / sp, 2)}
@@ -810,6 +871,10 @@ def _judge_its_place(ink: np.ndarray, r: Dict[str, Any], word: List[Dict[str, An
         r.update(level=REFUSED, why="it_stands_in_a_frame", refused_spelling=r.get("spelling"), spelling=None, candidates=[])
         return
     extra = r.get("run_on_pieces") or 0
+    if extra >= 2 and (r.get("run_on_in_text") or 0) < 2 and r["level"] in (READ, GUESSED):
+        # ink runs on beside it that no text box of the word reader holds: not known to be type. Never plain; not refused
+        r.update(level=GUESSED, why="ink_runs_on_beside_it_no_text_box_holds")
+        return
     if extra >= 2:
         # letters running on at letter spacing: a word of type -- unless ONE dynamic letter of a larger face ends or starts it
         ends = sorted(word, key=lambda c: c["x0"])
@@ -826,3 +891,40 @@ def _judge_its_place(ink: np.ndarray, r: Dict[str, Any], word: List[Dict[str, An
         r.update(level=GUESSED, why="one_letter_runs_on_beside_it")
     if r["level"] == READ and not r["pointed_by"]:
         r.update(level=GUESSED, why="only_a_text_box_points_at_it")
+
+
+def _ink_beside_it_not_read(r: Dict[str, Any], word: List[Dict[str, Any]], bodies: List[Dict[str, Any]], in_a_word: set,
+                            sp: float) -> None:
+    """It stands by itself -- or it is not whole. Ink at letter spacing beside the mark that a dynamic-letter box names f or p and
+    that could not be read as a letter (an f run into the note under it) is part of what was printed there: the mark is never
+    plain, and the spelling with that letter added is carried first. The ink says something stands there; the BOX names it. In
+    place; the neighbour is filed with this mark, not apart."""
+    if r["level"] not in (READ, GUESSED):
+        return
+    x0, y0, x1, y1 = r["ink_bbox"]
+    band = dict(y0=y0, y1=y1, h=y1 - y0)
+    add = {"left": "", "right": ""}
+    for c in bodies:
+        if c["letterish"] or not c["by"] or c["k"] in in_a_word or c.get("was_cut") or any(c is w for w in word):
+            continue
+        top = c["votes"].most_common(1)[0][0] if c["votes"] else None
+        if top not in ("f", "p") or not _level(c, band):
+            continue
+        # ink that could be a letter: one box holds half of it, it is open, as tall as a letter, and no note's remains
+        if (c.get("held", 0.0) < UNREAD_BESIDE_HELD or c["of_a_note"] or c["h"] < UNREAD_BESIDE_MIN_H * (y1 - y0)
+                or c["area"] / max(1, c["w"] * c["h"]) > STROKED_MAX_FILL):
+            continue
+        mid, cmid = (x0 + x1) / 2, (c["x0"] + c["x1"]) / 2
+        if cmid > mid and c["x1"] > x1 and c["x0"] - x1 < WORD_SPACE_SPACES * sp:
+            add["right"] += top
+        elif cmid < mid and c["x0"] < x0 and x0 - c["x1"] < WORD_SPACE_SPACES * sp:
+            add["left"] = top + add["left"]
+        else:
+            continue
+        in_a_word.add(c["k"])
+        r["pointed_by"] = sorted(set(r["pointed_by"]) | {L["key"] for L in c["by"] if L.get("key")})
+    if add["left"] or add["right"]:
+        whole = add["left"] + (r["spelling"] or "") + add["right"]
+        cands = ([whole] if whole in DYNAMIC_WORDS else []) + [w for w in r["candidates"] if w != whole]
+        r.update(level=GUESSED, why="ink_beside_it_that_a_box_names_is_not_read", spelling=cands[0], candidates=cands,
+                 unread_beside=add)
