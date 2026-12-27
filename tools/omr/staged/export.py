@@ -837,8 +837,9 @@ def _held_chord_tie_pairs(rec: "Record") -> List[Tuple[Tuple[str, str], Dict[str
     from . import held_chord_ties as _hct
     from . import chord_tie_pair as _ctp
     # ROADMAP 2.697 (`OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`, built OFF; no entry carries `rule` with it off): an entry of rule ONE (one tied note on a
-    # stem ties its partner) is read as 2.672's own -- written only where its two notes are written at one pitch; an entry of rule TWO names a run
-    # the page binding itself wrote as a tie (`chord_pair_tie`), so it is never refused for a pitch here: the guess goes wherever that run is written
+    # stem ties its partner) is read as 2.672's own -- written only where its two notes are written at one pitch, on whichever boxes of the two
+    # printed heads the file wrote (`start_keys` / `stop_keys`); an entry marked `run_written` names a run the page binding itself wrote as a tie
+    # (`chord_pair_tie`), so it is never refused for a pitch here: the guess goes wherever that run is written (never a guessed tie left plain)
     on = {None: _hct.enabled(), _ctp.RULE_ONE: _ctp.one_enabled(), _ctp.RULE_TWO: _ctp.two_enabled()}
     if not any(on.values()):
         return []
@@ -853,8 +854,14 @@ def _held_chord_tie_pairs(rec: "Record") -> List[Tuple[Tuple[str, str], Dict[str
             if pair is None or not on.get(e.get("rule")):
                 continue
             p0, p1 = rec.value(Q.PITCH, pair[0]), rec.value(Q.PITCH, pair[1])
+            if e.get("rule") and not e.get("run_written") and (p0 is None or p0 != p1):
+                for a_ in e.get("start_keys") or ():
+                    for b_ in e.get("stop_keys") or ():
+                        pa_, pb_ = rec.value(Q.PITCH, a_), rec.value(Q.PITCH, b_)
+                        if pa_ is not None and pa_ == pb_ and (p0 is None or p0 != p1):
+                            pair, p0, p1 = (str(a_), str(b_)), pa_, pb_
             why = ("held_chord_tie_page_pass_off" if not _page_arc_bind.write_enabled() else
-                   "" if e.get("rule") == _ctp.RULE_TWO else
+                   "" if e.get("run_written") else
                    "held_chord_tie_no_record_pairing" if not has_pairs else
                    "held_chord_tie_pitches_differ" if (p0 is None or p0 != p1) else "")
             out.append((tuple(pair), e, why))
