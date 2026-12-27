@@ -77,6 +77,34 @@ def _v(log, g):
     return log.verdict(Q.DURATION, _sub(0, g))
 
 
+# ROADMAP 2.686 (a), the manager's ruling 2026-12-26: the six tests below that `OMR_BAR_FILLS_WITH_EITHER` would answer keep 2.597's never for
+# the UNSET arm whatever the environment (the switch explicitly unset), and each has an ON-arm twin asserting what Sean's 2026-12-26 ruling
+# ("Whichever fills only Blue") allows: the length that fills, GUESSED (written by INFER, blue), carrying both lengths and never a third.
+EITHER = consequences.BAR_FILLS_WITH_EITHER_ENV
+
+
+def _either_unset(fn):
+    def run(*a, **kw):
+        with mock.patch.dict(os.environ, {}, clear=False):
+            os.environ.pop(EITHER, None)
+            return fn(*a, **kw)
+    run.__name__, run.__doc__ = fn.__name__, fn.__doc__
+    return run
+
+
+def _run_either(log, **kw):
+    with mock.patch.dict(os.environ, {EITHER: "1"}, clear=False):
+        return _run(log, **kw)
+
+
+def _assert_either(case, log, g, beats):
+    """The ON arm: the length that fills, GUESSED by INFER under 2.686 (a)'s reason, carrying exactly the note's own two lengths."""
+    v = _v(log, g)
+    case.assertEqual((v.outcome, v.value["beats"], v.reason), (Outcome.DECIDED, beats, inferences.TWO_LENGTHS_EITHER_REASON))
+    case.assertTrue(v.decider.startswith("infer:"))                                    # GUESSED (blue), never a reading
+    case.assertEqual(sorted(c.value["beats"] for c in v.candidates), [0.5, 1.0])       # both lengths travel on; never a third
+
+
 def _longer_bar(**kw):
     """4/4: three read quarters and a note of {quarter, eighth}: the QUARTER (the longer) fills the bar."""
     b = _Bar(4, 4, **kw)
@@ -96,11 +124,18 @@ def _shorter_bar():
 
 class TestTheRule(unittest.TestCase):
 
+    @_either_unset
     def test_CONTROL_both_switches_off_the_note_stays_narrowed(self):
         b, g = _longer_bar()
         log = b.finish()
         _run(log)
         self.assertEqual(_v(log, g).outcome, Outcome.NARROWED)
+
+    def test_CONTROL_ON_twin_whichever_fills_is_written_blue(self):
+        b, g = _longer_bar()
+        log = b.finish()
+        _run_either(log)
+        _assert_either(self, log, g, 1.0)
 
     def test_the_longer_that_fills_is_written_GUESSED(self):
         b, g = _longer_bar()
@@ -122,11 +157,18 @@ class TestTheRule(unittest.TestCase):
         _run(log, one=True)
         self.assertEqual(_v(log, g).value["beats"], 1.0)
 
+    @_either_unset
     def test_switch_two_alone_does_not_take_a_stemmed_note(self):
         b, g = _longer_bar()
         log = b.finish()
         _run(log, two=True)
         self.assertEqual(_v(log, g).outcome, Outcome.NARROWED)
+
+    def test_switch_two_ON_twin_whichever_fills_takes_the_stemmed_note_blue(self):
+        b, g = _longer_bar()
+        log = b.finish()
+        _run_either(log, two=True)
+        _assert_either(self, log, g, 1.0)
 
 
 class TestNevers(unittest.TestCase):
@@ -199,6 +241,7 @@ class TestNevers(unittest.TestCase):
         self._declines(log, "not_exactly_two_lengths")
         self._stays(log, g)
 
+    @_either_unset
     def test_3_neither_fills_and_only_the_shorter_fills_do_not_move_it(self):
         b = _Bar(4, 4)
         for _ in range(2):
@@ -211,6 +254,20 @@ class TestNevers(unittest.TestCase):
         log = b.finish()
         _run(log, one=True)
         self.assertEqual(_v(log, g).outcome, Outcome.NARROWED)
+
+    def test_3_ON_twin_neither_fills_still_stays_and_the_shorter_that_fills_is_written_blue(self):
+        b = _Bar(4, 4)
+        for _ in range(2):
+            b.decided(1.0)
+        g = b.note()
+        log = b.finish()
+        self.assertEqual(inferences.two_lengths_decline(log, _cell(0, 0), either=True)[0], "neither_length_fills_the_bar")
+        _run_either(log, one=True, two=True)
+        self.assertEqual(_v(log, g).outcome, Outcome.NARROWED)                       # never where neither fills
+        b, g = _shorter_bar()
+        log = b.finish()
+        _run_either(log, one=True)
+        _assert_either(self, log, g, 0.5)
 
     def test_4_a_meter_the_bars_chose_is_no_meter(self):
         b, g = _longer_bar(meter_reason="from_the_bars")
@@ -266,6 +323,7 @@ class TestTheWidening(unittest.TestCase):
     def _detail(self):
         return {"head": "noteheadBlack"}
 
+    @_either_unset
     def test_a_stemless_black_head_takes_the_shorter_that_fills_under_switch_two_only(self):
         b = _Bar(4, 4)
         for _ in range(3):
@@ -281,6 +339,18 @@ class TestTheWidening(unittest.TestCase):
         v = _v(log, g)
         self.assertEqual((v.outcome, v.value["beats"], v.reason), (Outcome.DECIDED, 0.5, inferences.TWO_LENGTHS_STEMLESS_REASON))
 
+    def test_ON_twin_a_stemless_black_head_under_switch_one_takes_the_shorter_blue(self):
+        b = _Bar(4, 4)
+        for _ in range(3):
+            b.decided(1.0)
+        b.rest(0.5)
+        g = b.note(detail=self._detail(), stem=None)
+        b.stem_abstained(g)
+        log = b.finish()
+        _run_either(log, one=True)
+        _assert_either(self, log, g, 0.5)
+
+    @_either_unset
     def test_a_stemmed_note_with_the_same_bar_is_not_taken(self):
         b = _Bar(4, 4)
         for _ in range(3):
@@ -291,6 +361,17 @@ class TestTheWidening(unittest.TestCase):
         _run(log, one=True, two=True)
         self.assertEqual(_v(log, g).outcome, Outcome.NARROWED)
 
+    def test_ON_twin_a_stemmed_note_takes_the_shorter_that_fills_blue(self):
+        b = _Bar(4, 4)
+        for _ in range(3):
+            b.decided(1.0)
+        b.rest(0.5)
+        g = b.note(detail=self._detail())
+        log = b.finish()
+        _run_either(log, one=True, two=True)
+        _assert_either(self, log, g, 0.5)
+
+    @_either_unset
     def test_a_flag_on_the_head_is_not_stemless(self):
         b = _Bar(4, 4)
         for _ in range(3):
@@ -301,6 +382,17 @@ class TestTheWidening(unittest.TestCase):
         log = b.finish()
         _run(log, two=True)
         self.assertEqual(_v(log, g).outcome, Outcome.NARROWED)
+
+    def test_ON_twin_a_flagged_head_takes_the_eighth_that_fills_blue(self):
+        b = _Bar(4, 4)
+        for _ in range(3):
+            b.decided(1.0)
+        b.rest(0.5)
+        g = b.note(detail={"head": "noteheadBlack", "flag_levels": 1}, stem=None)
+        b.stem_abstained(g)
+        log = b.finish()
+        _run_either(log, two=True)
+        _assert_either(self, log, g, 0.5)
 
 
 class TestEachNeverFailsWithoutItsGuard(unittest.TestCase):

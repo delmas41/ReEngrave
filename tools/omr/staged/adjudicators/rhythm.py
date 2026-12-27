@@ -2015,6 +2015,8 @@ def _attached_dots(ev: Evidence, cell, head_box, space, raw=False, refused=None,
 #: Measured (2.686, saved gathers): one-flag pairs share 0.88-1.0 of the smaller box's stroke ink, two-flag pairs 0.0-0.22; one-hook flags run
 #: 2.6-2.9 spaces (median), tenth-from-top 3.44-3.49 on Brahms pages 0/1/4. Brahms p1 Oboe 9 G5 (3.06/3.19, the f below fills its tip) and
 #: Violin II 12 F4 (2.68, no stem joined) are one hook.
+#: OWNER: Sean 2026-10-09, "Count the hooks and if you can't count use the fact that there is a hook to help later deduction" -- the tip count
+#: comes first (the branch above); where it cannot count, the hook seen is used, and the length so deduced is written GUESSED (blue), never READ.
 #: CONVENTION ASSUMED: a sixteenth's flag carries a second hook below the first and runs about a space further down the stem than the page's
 #: eighth flags. WHAT WOULD FALSIFY IT: a printed sixteenth flag on our plates no longer than the page's eighth flags. NOT CONFIRMED (no two-hook
 #: flag measured).
@@ -2027,7 +2029,8 @@ FLAG_STEM_MIN_SPACES = 2.5          # a vertical stroke this long in a flag box 
 
 
 def one_flag_one_stroke_enabled() -> bool:
-    """ROADMAP 2.686 (b), `OMR_ONE_FLAG_ONE_STROKE`, default OFF (only 1/true/yes/on enables)."""
+    """ROADMAP 2.686 (b), `OMR_ONE_FLAG_ONE_STROKE`, default OFF (only 1/true/yes/on enables). Owner: Sean 2026-10-09 ("Count the hooks and if
+    you can't count use the fact that there is a hook to help later deduction")."""
     return os.environ.get(ONE_FLAG_ONE_STROKE_ENV, "").strip().lower() in ("1", "true", "yes", "on")
 
 
