@@ -9577,3 +9577,53 @@ Brahms Horn 8. **OURS (the manager's): the measuring is done for this cause** --
 negatives on every side of it; the next step on chords is the build, which is Sean's to start, not a sixteenth round.
 **NOT RUN / NOT VERIFIED.** A pipeline replay; Novello; the pocket Litolff fourths; `claim_readout ink`; sheet c not looked at;
 Trumpet 296's 32 px lean may have followed another mark; Brahms on the 12-25 gather.
+
+## PROBE DH, ROUND 3 (ROADMAP 2.680; filed 2026-12-26 18:58) -- ONE INK MARK BOXED TWICE: ABOUT 150 REACH A DECIDER AND ONLY 4 NOTES GO WRONG, ALL ON BRAHMS; TWO SMALL RULES (A DOT'S TAIL IS NOT A DOT: 1; TWO FLAG BOXES ON ONE FLAG ARE ONE FLAG: 3)
+
+Read-only, Opus, STAGED, nothing built. Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-DH-r3/` (`pairs.py` -> `pairs.json`, `pairs_fate.json`; `notes.py`; `dotctl.py`;
+`tip.py` -> `tip.json`; `ext.py`; crops `c_va63.png`, `c_ob9.png`, `c_vn12.png`, `c_tp250.png`). The manager looked at `c_va63.png`
+(a round dot with a short flat tail, each in its own box); the counts are the probe's, not recounted. Litolff is the 12-26 night;
+Brahms the 12-25 gather (lacks four GATHER landings); Novello pages 4, 5, 8 have no truth.
+
+**CAUSE (the probe's).** A second box on one ink does harm only where a reader counts boxes, and most such places already merge or
+ignore the copy (2.127 twin dots by box centre; 2.186 `OMR_ONE_INK_ONE_MARK` for rests and signs; "max, not sum" in
+`_attached_flags`; the hook count at the stem's tip where flag boxes disagree). Litolff loses nothing to this cause on his pages.
+The 4 lost notes: Brahms Viola 63 -- by its ink NOT one dot boxed twice but one dot with a smudged tail, a low-score second box on
+the tail, written double-dotted; Brahms Oboe 9 (G5 and B natural 4) and Violin II 12 (F4) -- an eighth box and a sixteenth box on
+one flag where the stem-tip reader could not count the hooks.
+
+**PROCESS LESSON.** "Shares ink" means nothing for flags and heads (every flag and every chord head touches its stem): the test is
+the share of the smaller box's ink lying inside BOTH boxes. And round 2's label "one dot boxed twice", written from the boxes,
+became another situation once the second box's ink was sized against the page's own dot.
+
+**Both ways, per kind.** DOTS: Brahms 28 notes carry two dot boxes; 27 are one ink at one place and right (the twin rule); 1
+(Viola 63) wrong. Litolff none. FLAGS: Litolff 18 notes with two or more flag boxes, all right, no eighth-and-sixteenth pair on one
+flag. Brahms 35: same class on one ink 12 right; separate 7 right; eighth + sixteenth on one ink 10 places / 15 heads -- 8 places
+(12 heads) settled right by the tip count, 2 places lose 3 notes (Oboe 9: the tip window is occupied by the f below; Violin II 12:
+no stem joined to the head, its stem boxed as three quarter rests). RESTS: pairs on one ink Brahms 117, Litolff 60, both kept 0.
+SIGNS: both kept Litolff 31, Brahms 10; 39 name the same head with the same sign (harmless), 1 Litolff pair with two different
+signs not traced. HEADS: 140 `head_cut_piece` refusals among Litolff pairs on one ink -- agrees with Probe DJ.
+**What separates one mark boxed twice from two marks in one blot.** Dots: the page's own dot is 13 x 13 px (Brahms p4, 284 dots);
+Viola 63's blot is a round 13 px tall then a tail 3-5 px tall; a second real dot would rise again to the dot's height. Flags: the
+share of the smaller box's ink inside both boxes is 0.84-1.10 for one flag boxed twice and 0.03 or less for two real flags on one
+stem. NOT CONTROLLED: no real double dot and no real unbeamed sixteenth flag exists on his pages of either plate.
+
+**The two rules.**
+DOTS (X = 1): one round of dot ink is one dot however many boxes sit on it; a second dot is a second round as tall as the page's
+own dot, with white or a pinch between. Never count a tail joined to a dot as a dot; never merge two rounds each as tall as the
+page's dot. Reads 1 (Viola 63), changes 0 right, invents 0. The fact exists in GATHER (`dot_stroke_ink`); the reader to change is
+ADJUDICATE `rhythm._attached_dots`, whose twin rule reads box centres today.
+FLAGS (X = 3; nobody owned this): two flag boxes over one stroke are one flag; its hooks are counted from the stem's own ink;
+where the tip cannot be read, a flag no longer than the page's own one-hook flags is one hook, written blue. Never take a level
+from a box's name; never a sixteenth from length alone. Reads 3 (lengths only; whether the bars then land at his beats NOT
+VERIFIED), changes 0 right, invents 0; the two-hook side untested. ADJUDICATE `adjudicate_duration` at its `flags_disagree`
+branch, which reads box classes today; owner: "an eighth only on positive evidence", DECISIONS 2026-10-09 ("Count the hooks").
+
+**The stem-tip reader, both ways (round 2's neighbour causes).** A flag never boxed, no beam: the tip reads one hook and the note
+is right, Litolff 7, Brahms 4. Missed by both box and tip: Litolff Viola 296 (2 heads); Brahms Viola 11, Horn 78, Timpani 8, Flute
+9. Tip saw a hook it could not count: Litolff Cello 273, Brahms Cello 78 (`flag_ink_unread`, not written). Tip counts wrong:
+Brahms Contrabass 78 (a slur as a second hook), Flute 11. When the tip does count: 349 right, 2 wrong.
+**A speck on a rest (Trumpet 250)** is the only dot joined to a rest on his pages; 0.39 of a head across -- Probe DI's size measure
+would keep it; by area it is 0.28 of the page's dot and flat, not round.
+**NOT RUN / NOT VERIFIED.** Any stage re-run or export; `claim_readout`; the Novello image measures; every Brahms number stands on
+the 12-25 gather.
