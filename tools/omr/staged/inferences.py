@@ -2240,6 +2240,22 @@ def _refused_box_is_a_stem(log: Log, cell: Subject, glyph: Subject, head_strokes
     return all(k in stems or (touches(k) & set(stems)) for k in own)
 
 
+def _ink_runs_past_the_crop(log: Log, cell: Subject, glyph: Subject) -> bool:
+    """2.686 (a), guard two: a box refused as cut by the bar's crop (`rest_clipped_by_crop`) whose every ink component (`Q.GLYPH_STROKES`
+    `page_ink`, page pixels) runs out past this bar's own rectangle (`Q.CELL_BOX`) at the top or the bottom: the mark is the neighbour staff's ink
+    the crop cut, read in that staff's own bar (family_precision's own docstring), not a mark of this bar. Ink, never the box: the box's edge is
+    what the refusal measured; this asks where the ink itself goes. NEVER a box with no ink, nor one whose ink stays inside the bar."""
+    from .record import Scope
+    rows = log.rows(Q.GLYPH_STROKES, glyph)
+    comps = [c for c in (((rows[-1].detail or {}).get("page_ink") or ()) if rows else ()) if isinstance(c, (list, tuple)) and len(c) >= 7]
+    cb = log.rows(Q.CELL_BOX, cell, scope=Scope.SELF_AND_ANCESTORS)
+    box = cb[-1].value if cb else None
+    if not comps or not (isinstance(box, (list, tuple)) and len(box) == 4):
+        return False
+    y0, y1 = float(box[1]), float(box[3])
+    return all(float(c[4]) < y0 or float(c[6]) > y1 for c in comps)
+
+
 def _refusal_left_in_bar(log: Log, cell: Subject, *, either: bool = False) -> Optional[str]:
     """`_real_refusal_in_bar`, and under 2.686 (a) (`either`) a refused box whose own ink is a note's stem (`_refused_box_is_a_stem`) is no
     unread mark: it took no time."""
@@ -2264,6 +2280,8 @@ def _refusal_left_in_bar(log: Log, cell: Subject, *, either: bool = False) -> Op
                         head_strokes.update(_box_strokes(log, d.subject))
                 strokes = _cell_strokes(log, cell)
             if _refused_box_is_a_stem(log, cell, v.subject, head_strokes, strokes or {}):
+                continue
+            if reason == "rest_clipped_by_crop" and _ink_runs_past_the_crop(log, cell, v.subject):
                 continue
             return pre + reason
     return None
@@ -2677,7 +2695,8 @@ def _missed_dot_guesses(log: Log, cell: Subject) -> List[Proposal]:
            Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.REST_IS_NOT_A_REST,
            Q.VOICES,        # ROADMAP 2.359 (OFF): the missed-dot bar is one voice
            Q.HEAD_STEM,     # ROADMAP 2.597 (OFF): a black head the stem reader found no stem for
-           Q.GLYPH_STROKES, Q.STROKE),  # ROADMAP 2.686 (a) (OFF): a refused box whose own ink is a note's stem
+           Q.GLYPH_STROKES, Q.STROKE,   # ROADMAP 2.686 (a) (OFF): a refused box whose own ink is a note's stem,
+           Q.CELL_BOX),                 # or the neighbour's ink the crop cut
     scope=Kind.CELL,
     sideways=False,
     switch=NARROWED_BAR_SWITCH,
