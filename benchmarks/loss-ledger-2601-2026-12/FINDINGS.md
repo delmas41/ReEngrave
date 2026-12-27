@@ -10409,3 +10409,31 @@ line on any arm; its newly-wrong lines are the six below; `check.bothon.log` TOT
 - NOT RUN: the fast tier; any fresh gather (so 2.685's GATHER wiring has no real gather yet); Brahms 4 for 2.669 / 2.690
   alone; nothing was looked at on the printed page. The scored arms' working records were deleted to keep disk above the
   stop line; the written files and score files remain.
+
+## TRACE DR (ROADMAP 2.699), ROUND 1 (filed 2026-12-27 07:38) -- THE 281 FEWER BRAHMS DOTS: NO LENGTHENING DOT LOST; ALL ARE STACCATOS, ALL FROM LANE 2.629; MOSTLY A DOUBLE-WRITTEN DOT NOW WRITTEN ONCE, BUT 13 REAL STACCATOS DROPPED WHERE THE DOT TOUCHES A SLUR END, A STAFF LINE OR A SPECK
+
+Opus, read-only, no code. Files `/private/tmp/claude-501/s/939606582134/scratchpad/tracedr/` (scripts, `lostnotes2.json`,
+`crops/`, `crops_risky/montage.png`, `sheetsA/sheet1-5.png` + `meta.json`). CHECKED BY THE MANAGER: `sheetsA/sheet2.png` looked
+at -- six of its twelve tiles are round dots touching a staff line or a slur's start (refused), the others are a wedge's tip,
+the bowl of a p, the top of an ff; `meta.json` holds the 50 refusals. The counts below are the trace's, NOT recounted.
+- CAUSE: between the 12-23 night's tree (5a6ab8846) and the 12-26 night's (841a0df25) only lane 2.629 changed how dots are
+  read ("a staccato is a small round dot standing on its own, and belongs to the note whose head stands nearest it"; landed
+  12-23 20:32, 3c8506ce4). Lengthening dots: 5,630 in both files, NONE lost. PROCESS LESSON: the change report's "dots written"
+  counts staccato marks on notes, not printed dots -- and the old file wrote one printed dot twice; read as a loss, it was
+  mostly a duplicate removed.
+- RULE B (nearest head) + write once, 252: a dot printed between two staves used to be written on both; 138 of them the other
+  copy where the beat keeps its staccato (two players on one staff), 114 moved to the staff whose head is nearer (median 0.43
+  spaces against 5.1 before). His pages: page 4's Cello 71 (twice) is the viola's dot -- wrong -> right; Timpani 69 was the top
+  of a "tr" -- wrong -> right; Trumpet 70 unwritten -> right. RIGHT -> WRONG 0.
+- RULE A ("one piece with another mark" refused), 43 written lost = the whole +50 abstained. Of its 50 refusals (the trace's
+  look at every one): 28 pieces of other marks (f/ff/sf tops, tr, the bowl of p, ledger lines, slur or hairpin ends, the dot of
+  "più"), 5 pieces of a wedge, 17 REAL ROUND STACCATOS (16 printed dots), 13 of which leave a beat with no staccato. FOR THE
+  LOSS LEDGER, A RIGHT DOT DROPPED (the trace's look, not Sean's): p3 Violin 55; p5 Cello 84, 85; p6 Oboe 114, Bassoon 110,
+  114; p9 Violin 169; p12 Cello 226; p19 Cello 363, Viola 366; p20 Clarinet 388; p21 Bassoon 390; p25 Viola 475. FIRST CAUSE:
+  where a dot touches a slur end, a staff line or a speck, the ink map makes them ONE stroke, so "a mark that only touches is a
+  separate stroke" fails -- against Sean 11-26 "touching a staff line is not a test". No cut on the share of the stroke inside
+  the box separates real dots from pieces of letters. A LIKENESS ACROSS MARKS: Trace DO round 1 found playing words lost
+  because their letters are joined to a neighbouring mark's ink -- the same first cause (touching ink taken as one stroke);
+  both traces are told.
+- NOT RUN: any re-decide or gather; every crop judgment is the trace's look; its recount of written dots is 2,166 / 1,884
+  against the exporter's 2,169 / 1,888.

@@ -37,7 +37,9 @@ def test_outside_source_steps_are_the_ocr_and_roster_readers():
 
 def test_gather_shape_matches_the_page_loop():
     shape = C.gather_shape()
-    assert C._calls_in(shape["post"])[-2:] == list(C.POST_PASS) or [c for c in C._calls_in(shape["post"]) if c != "enabled"] == list(C.POST_PASS)
+    import builtins
+    # landing run 11: a builtin in a call's arguments (2.685's staff rows) is no reader, as `gather_shape` itself reads it
+    assert [c for c in C._calls_in(shape["post"]) if c != "enabled" and not hasattr(builtins, c)] == list(C.POST_PASS)
 
 
 def test_gather_shape_refuses_a_new_reader_after_the_pass(monkeypatch):
