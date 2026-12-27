@@ -673,9 +673,12 @@ def _head_stem_from_the_note_stem(ev: Evidence, head: Tuple[float, ...], stems: 
         pv = {w: i for i, w in voices.items()}
         return Ruling.narrow(cands, "unison_two_voices", used=used, stems={j["cell_stem"]: detail_of(j) for j in joins}, voices=voices, page_voices=pv,
                              page_how="note_stems", **extra)
+    if len(joins) == 1 and got["reason"] == "stem_beside_a_sign_leg_set_aside":
+        # (round 3) the head's other upright, once a sign's leg is set aside: one candidate, never decided until a third publisher confirms the cut ([4.7])
+        return Ruling.narrow(cands, "stem_beside_a_sign_leg_set_aside", used=used, **dict(detail_of(joins[0]), **extra))
     if len(joins) == 1:
-        # "stem_meets_the_head_by_a_weaker_sign", or (round 3) "stem_beside_a_sign_leg_set_aside": one candidate, never decided
-        return Ruling.narrow(cands, got["reason"], used=used, **dict(detail_of(joins[0]), **extra))
+        # the stem meets the head by a weaker sign (a hairline, the rim, its end in a black box, across a break): one candidate, never decided
+        return Ruling.narrow(cands, "stem_meets_the_head_by_a_weaker_sign", used=used, **dict(detail_of(joins[0]), **extra))
     return Ruling.narrow(cands, "two_stems_touch_the_head", used=used, stems={j["cell_stem"]: detail_of(j) for j in joins}, **extra)
 
 

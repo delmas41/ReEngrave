@@ -126,11 +126,10 @@ def boxes_from_log(log: Any, page: int) -> Tuple[List[Dict[str, Any]], List[Dict
 
 def barlines_from_log(log: Any, page: int) -> List[Tuple[float, float, float]]:
     """(x, y top, y bottom) of every barline the page-wide pass claimed (`Q.CLAIMED_AREA`, owner `barline`)"""
-    from .record import Observation, Q
+    from . import record as R
+    from .record import Q, Scope
     out = []
-    for o in log.all_rows():
-        if not isinstance(o, Observation) or o.quantity != Q.CLAIMED_AREA or getattr(o.subject, "page", None) != page:
-            continue
+    for o in log.rows(Q.CLAIMED_AREA, R.page(page), scope=Scope.SELF_AND_DESCENDANTS):
         d, v = o.detail or {}, o.value
         if d.get("owner") == "barline" and isinstance(v, (list, tuple)) and len(v) == 4:
             out.append((float(d.get("barline_x", (float(v[0]) + float(v[2])) / 2.0)), float(v[1]), float(v[3])))
@@ -154,11 +153,10 @@ def page_strokes_from_log(log: Any, page: int) -> List[Tuple[int, str, Tuple[flo
 def claimed_page_strokes(log: Any, page: int) -> Dict[int, str]:
     """page stroke ordinal -> the owner that claimed it BEFORE this reader ran (`Q.CLAIMED_AREA` rows naming `page_strokes`).  A later reader
     may mark claimed ink, never take it ([3.4])."""
-    from .record import Observation, Q
+    from . import record as R
+    from .record import Q, Scope
     out: Dict[int, str] = {}
-    for o in log.all_rows():
-        if not isinstance(o, Observation) or o.quantity != Q.CLAIMED_AREA or getattr(o.subject, "page", None) != page:
-            continue
+    for o in log.rows(Q.CLAIMED_AREA, R.page(page), scope=Scope.SELF_AND_DESCENDANTS):
         d = o.detail or {}
         if d.get("source") == SOURCE:
             continue
