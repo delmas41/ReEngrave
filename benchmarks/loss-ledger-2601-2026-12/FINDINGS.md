@@ -10464,3 +10464,26 @@ pipeline, no switch registered, no page read. CHECKED BY THE MANAGER: the branch
   (notehead: the entering F2 lost); Brahms p1 Horn 22 (open: may a resting staff carry a dynamic).
 - TESTS: 48 pass in `test_dynamic_mark_2_694.py` with a real-crop fixture. NOT RUN: wiring, switch, unset arm, `staged.check`,
   the fast tier, any page read, `claim_readout`. Round 3 goes to a fresh agent (this one ended at ~365k tokens).
+
+## SHARED LANDING RUN 11 (filed 2026-12-27 08:08; main d67b8e48f) -- SEVEN BUILT-OFF LANES ON BY DEFAULT, 13 SWITCHES, ONE FAST TIER
+
+Opus conductor, isolated worktree. CHECKED BY THE MANAGER on main: d67b8e48f is an ancestor of origin/main; `docs/flags-2026-09.md`
+shows the 13 switches "LANDED ON 2026-12-27 on landing run 11, default ON" and `OMR_SIGN_HEIGHT_FROM_INK` OFF; `staged.check`
+TOTAL 254, status ok (run by the manager). The fast-tier counts and the page proofs are the conductor's, NOT re-run.
+- ON (each off only by 0/false/no/off): 2.684 `OMR_KEY_ON_INFERRED_PITCH`, `OMR_REFUSED_HEAD_LEAVES_A_MARK`; 2.685
+  `OMR_FAR_CHORD_STEM_WALK`; 2.688 `OMR_REFUSAL_MEASURES_ONE_HEADS_INK`; 2.686 `OMR_BAR_FILLS_WITH_EITHER`,
+  `OMR_ONE_FLAG_ONE_STROKE`, `OMR_DOT_TAIL_IS_NOT_A_DOT`; 2.669 `OMR_SIGNED_SPELLING_FIRST`, `OMR_OTHER_STAFF_SIGN`; 2.690
+  `OMR_SIGN_TWO_READINGS`, `OMR_FLAT_BOWL_TOO_TALL`, `OMR_SHARP_UPRIGHTS_TOO_SHORT`; 2.697 `OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`.
+  Tooling: 2.676 (case book), 2.679 (note_journey), 2.689 (full-size Litolff cell map), 2.674, 2.675 (1). OFF:
+  `OMR_SIGN_HEIGHT_FROM_INK` (2.669 rule 3, the manager's ruling). Not merged: lane-2.687, lane-2.694.
+- PROOFS: full-size Litolff page 9 re-decided with nothing set is byte-identical to proof run 12-27's all-on arm; one REAL
+  gather of full-size pages 0 and 7 on the final code scores exactly as that arm on page 7 (0 of his items differ; right ->
+  wrong 0); whole file red bars 12 -> 8, notes not written 417 -> 254, blue marks 268 -> 189 (base -> landed, page 7 gather;
+  the conductor's numbers). The proof runs' judged moves (all on): 68 wrong -> right, 48 unwritten -> right, right -> wrong
+  0 ("PROOF RUN 12-27, BATCH 2"); one PLAIN newly wrong (Litolff 1 Flutes 45 E-flat 6 tie), with Trace DP.
+- FAST TIER: run 1 16 failed / 16,000 passed -- every failure a stale test or registry line (none lane behaviour); after the
+  fixes run 2 16,017 passed, 0 failed, 16 skipped, 6 xfailed. Fix-ups: `rule_kinds` rows for ten rules; `INK_READERS` +2;
+  `claim_order_replay` knows 2.685's gather step; `chord_tie_pair.refuse` renamed `refuse_pair`; ~20 lane tests keep their
+  OFF assertion and gain an ON twin. `staged.check` 257 -> 254 (2.685's quantity registered; 2.675 (1) named two reasons).
+- OWED: the first whole re-gather with the seven ON (Sean starts it); 2.697's ink-claim count on the full-size plate;
+  2.675 (2); case book v2 (building, ROADMAP 2.700).
