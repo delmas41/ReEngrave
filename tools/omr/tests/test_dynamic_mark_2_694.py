@@ -267,3 +267,129 @@ def test_round2_third_publisher_the_z_keeps_sfz_from_plain():
     """Novello p8 (third publisher; sfz by OUR look, NOT judged by Sean). The z stands where the f's crossbar reaches over it; a
     round-2 try that took ink inside the f's reach as the f's own wrote it `sf` plain and was removed. Never plain."""
     assert focus2("nov_sfz_OUR_LOOK")["level"] != DM.READ
+
+
+# ── round 3: the wiring behind OMR_ONE_DYNAMIC_READ_WHOLE (built OFF) ────────────────────────────────────────────────────────────────
+def test_switch_truth_table(monkeypatch):
+    """Built OFF: unset and empty are OFF; only 1/true/yes/on turn it ON."""
+    for v, on in ((None, False), ("", False), ("0", False), ("off", False), ("1", True), ("true", True), ("on", True)):
+        if v is None:
+            monkeypatch.delenv(DM.SWITCH, raising=False)
+        else:
+            monkeypatch.setenv(DM.SWITCH, v)
+        assert DM.enabled() is on, v
+
+
+def _fixture_marks(name):
+    m = META2[name]
+    staves = {tuple(int(v) for v in k.split("/")): v for k, v in m["staves"].items()}
+    return DM.page_marks(_Z2[name] < DLI.INK_BELOW, m["letters"], m["texts"], staves, m["sizes"]), staves, m
+
+
+def test_reads_of_marks_maps_each_level_and_names_the_gap():
+    """Litolff p1 Clarinets bar 18 `p` (his p; its bowl run into the note above): GUESSED -> a dynamic carrying its candidates, owned by
+    the bar of the staff it stands under, with the bar of the staff below as its gap. A refused word's letter is a word; an unread or
+    otherwise refused mark is silent (connect, never guess); a mark no box pointed at is no read."""
+    res, staves, m = _fixture_marks("fs_p_cut_bowl")
+    cells = {(s, st, 0): [-10000.0, ys[0] - 200, 10000.0, ys[-1] + 200] for (s, st), ys in staves.items()}
+    reads = DM.reads_of_marks(res["marks"], cells)
+    focus_r = [r for r in reads if abs(r["bbox"][0] - m["focus"][0]) < 3 and abs(r["bbox"][1] - m["focus"][1]) < 3]
+    assert len(focus_r) == 1
+    r = focus_r[0]
+    assert (r["kind"], r["level"], r["spelling"]) == ("dynamic", DM.GUESSED, "p") and "p" in r["candidates"]
+    assert r["owner"] == tuple(r["staff"]) + (0,) and r["gap_below"] == tuple(r["staff_below"]) + (0,)
+    fake = [dict(level=DM.REFUSED, why="a_letter_of_a_line_of_type", pointed_by=["glyph/1/0/0/0/1"], ink_bbox=[0, 0, 5, 5]),
+            dict(level=DM.REFUSED, why="of_a_note", pointed_by=["glyph/1/0/0/0/2"], ink_bbox=[0, 0, 5, 5]),
+            dict(level=DM.UNREAD, why="its_ink_runs_into_other_ink", pointed_by=["glyph/1/0/0/0/3"], ink_bbox=[0, 0, 5, 5]),
+            dict(level=DM.READ, spelling="f", pointed_by=[], ink_bbox=[0, 0, 5, 5])]
+    assert [x["kind"] for x in DM.reads_of_marks(fake, cells)] == ["word", "silent", "silent"]
+
+
+def test_file_page_files_one_row_per_mark_and_the_gap_row(monkeypatch):
+    """GATHER with the switch on: one `Q.DYNAMIC_PAGE_READ` row per mark (reader `dynamic_mark`, its level and candidates), and a
+    `Q.DYNAMIC_IN_A_GAP` row on the bar below a gap dynamic. The marks are the real crop's (`page_marks` on Litolff p1 Clarinets 18)."""
+    from tools.omr.staged import record as R
+    from tools.omr.staged.record import Q, READERS
+    res, staves, m = _fixture_marks("fs_p_cut_bowl")
+    monkeypatch.setattr(DM, "page_marks", lambda *a, **k: res)
+    log = R.Log()
+    for L in m["letters"]:
+        log.observe(R.Subject.from_key(L["key"]), Q.DYNAMIC_LETTER, [L["letter"], 0.9], reader=READERS.DETECTOR, frame="page",
+                    bbox_page_px=L["bbox"], staff_spacing_px=L["sp"], letter=L["letter"])
+    for (s, st), ys in staves.items():
+        log.observe(R.staff(1, s, st), Q.STAFF_LINES, ys, reader=READERS.DETECTOR, frame="page")
+        log.observe(R.cell(1, s, st, 0), Q.CELL_BOX, [-10000.0, ys[0] - 200, 10000.0, ys[-1] + 200], reader=READERS.DETECTOR, frame="page")
+    reads = DM.file_page(log, 1, _Z2["fs_p_cut_bowl"])
+    rows = log.rows(Q.DYNAMIC_PAGE_READ, R.page(1), scope=R.Scope.SELF_AND_DESCENDANTS)
+    assert rows and all(r.reader == READERS.DYNAMIC_MARK for r in rows)
+    p = [r for r in rows if r.value == "p" and (r.detail or {}).get("level") == DM.GUESSED]
+    assert len(p) == 1 and "p" in p[0].detail["candidates"]
+    gaps = log.rows(Q.DYNAMIC_IN_A_GAP, R.page(1), scope=R.Scope.SELF_AND_DESCENDANTS)
+    assert any(g.detail["page_read_row"] == p[0].id for g in gaps)
+    assert len(reads) >= len(rows)
+    # no raster: one abstention per system, nothing read
+    log2 = R.Log()
+    L = m["letters"][0]
+    log2.observe(R.Subject.from_key(L["key"]), Q.DYNAMIC_LETTER, [L["letter"], 0.9], reader=READERS.DETECTOR, frame="page",
+                 bbox_page_px=L["bbox"], staff_spacing_px=L["sp"], letter=L["letter"])
+    assert DM.file_page(log2, 1, None) == []
+    assert log2.refusals(Q.DYNAMIC_PAGE_READ, R.page(1), scope=R.Scope.SELF_AND_DESCENDANTS)
+
+
+def test_a_read_mark_is_plain_and_a_guessed_one_blue_with_its_candidates():
+    """ADJUDICATE: the mark carries its own level -- READ plain (its own boxes already agreed letter by letter), GUESSED blue carrying
+    every candidate; the bar's per-bar boxes are no second witness for it. The control: a 2.665 row (no level) keeps 2.665's rule."""
+    from tools.omr.staged.adjudicate import Ruling
+    from tools.omr.staged.adjudicators.text import _ruling_from_the_page_read
+    from types import SimpleNamespace
+    from tools.omr.staged.record import Subject
+    rows = [SimpleNamespace(id="obs:1", subject=Subject.from_key("glyph/1/0/2/5/1"))]
+    got = [dict(text="p", bbox=[5.0, 0, 9, 9], boxes_say="p", row="obs:9", letters=["glyph/1/0/2/5/1"], level=DM.GUESSED,
+                candidates=["p", "pp"], why="no_bowl_at_its_head"),
+           dict(text="f", bbox=[50.0, 0, 59, 9], boxes_say="f", row="obs:8", letters=[], level=DM.READ, candidates=["f"])]
+    w = _ruling_from_the_page_read(got, rows, Ruling(value=["mf"], reason="assembled", detail={"words": [{"text": "mf"}]})).detail["words"]
+    assert [c["value"] for c in w[0]["ink_guess"]["candidates"]] == ["p", "pp"] and "ink_guess" not in w[1]
+    old = [dict(g) for g in got]
+    for g in old:
+        g.pop("level"), g.pop("candidates")
+    w = _ruling_from_the_page_read(old, rows, Ruling(value=["mf"], reason="assembled", detail={"words": [{"text": "mf"}]})).detail["words"]
+    assert all("ink_guess" in x for x in w)
+
+
+def test_comes_in_at_the_mark_after_rests():
+    """The gap decision's test of "a part comes in at the mark": the note nearest the mark within reach, the event before it a rest
+    (in this bar, else the bar before's last; nothing before counts as coming in). The control: a note before it means already playing."""
+    from tools.omr.staged.adjudicators.text import _comes_in_at
+    rest = dict(kind="rest", cx=100.0, x0=95.0)
+    note = dict(kind="notehead", cx=200.0, x0=195.0)
+    assert _comes_in_at([rest, note], [], 205.0, 40.0) == (True, True)
+    assert _comes_in_at([dict(note, cx=120.0, x0=115.0), note], [], 205.0, 40.0) == (True, False)
+    assert _comes_in_at([note], [rest], 205.0, 40.0) == (True, True)
+    assert _comes_in_at([note], [dict(note, cx=50.0)], 205.0, 40.0) == (True, False)
+    assert _comes_in_at([rest], [], 205.0, 40.0) == (False, False)
+
+
+def test_infer_gives_a_narrowed_gap_dynamic_to_the_top_voice_below():
+    """INFER: a NARROWED gap owner {[], [row]} collapses to [row] (one of its own candidates); a DECIDED owner is left alone."""
+    from types import SimpleNamespace
+    from tools.omr.staged import inferences as I
+    from tools.omr.staged.record import Outcome, Candidate
+    narrowed = SimpleNamespace(outcome=Outcome.NARROWED, candidates=(Candidate(["obs:7"], 0.0), Candidate([], 0.0)), basis=("obs:7",), detail={})
+    log = SimpleNamespace(verdict=lambda q, s: narrowed)
+    got = I.gap_dynamic_to_the_part_coming_in(log, "cell/4/0/6/3")
+    assert len(got) == 1 and got[0].value == ["obs:7"]
+    decided = SimpleNamespace(outcome=Outcome.DECIDED, candidates=(), basis=(), detail={})
+    assert I.gap_dynamic_to_the_part_coming_in(SimpleNamespace(verdict=lambda q, s: decided), "cell/4/0/6/3") == []
+
+
+def test_export_moves_nothing_without_an_inferred_gap_owner():
+    """EXPORT: with no INFER verdict on `Q.DYNAMIC_GAP_OWNER` (the switch off, or every gap mark kept above) nothing moves."""
+    from tools.omr.staged import export as E
+    rec = E.Record({"record": {"observations": [], "verdicts": [], "abstentions": []}})
+    assert E._gap_dynamics_moved(rec) == {}
+    v = {"id": "vrd:1", "quantity": "dynamic_gap_owner", "subject": "cell/4/0/6/3", "value": ["obs:7"], "decider": "infer:gap_dynamic_to_the_part_coming_in"}
+    rec = E.Record({"record": {"observations": [], "verdicts": [v], "abstentions": []}})
+    assert list(E._gap_dynamics_moved(rec)) == ["obs:7"]
+    v2 = dict(v, decider="adjudicate_dynamic_gap_owner")
+    rec = E.Record({"record": {"observations": [], "verdicts": [v2], "abstentions": []}})
+    assert E._gap_dynamics_moved(rec) == {}
