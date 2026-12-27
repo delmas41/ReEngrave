@@ -9485,3 +9485,56 @@ differs (A-flat 3 on the page, A3 in the slice): born in EXPORT, probably the ti
 **How a lane uses it.** `python3 -m tools.omr.staged.case_book run --name v1 --drawer accidentals --env OMR_X=1` (about 90 minutes
 and 3.7 GB for the drawer; `--cause C02a` for one cause); first prove the field is felt with `--case ID --plant
 SUBJECT:QUANTITY:DELTA`.
+
+## PROBE DK, ROUND 2 (ROADMAP 2.683; filed 2026-12-26 18:39) -- A SIGN SQUEEZED AGAINST THE BARLINE: READ FROM ITS OWN INK WITH THE BARLINE'S WIDTH SET ASIDE, WHERE ITS UPRIGHT STANDS BESIDE THE BARLINE -- READS 2, CHANGES 0, INVENTS 0; A BOX THAT TAKES ANOTHER MARK'S INK: NO RULE
+
+Read-only, Opus, STAGED, nothing built. Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-DK-r2/` (`collect.py` -> `near_bar.json`; `readbar.py` -> `read.json`,
+`read.ext.json`; `ext.py`, `evalc.py`; `unboxed.py`, `sizes.py`, `clefnb.py`; crops `look_c302_accidentalFlat.png`,
+`look_v170_accidentalSharp.png`, `look_vn35.png`, `look_cl149.png`). The manager looked at the Clarinet 302 crop (the sign's left
+side is inside the barline's ink) and read `evalc.py`; the counts are the probe's, not recounted.
+
+**CAUSE (the probe's).** On full-size Litolff a squeezed sign meets the barline in two ways. (a) Its upright stands BESIDE the
+barline: the sign's own-ink reader counts the barline as the sign's second upright and refuses (`second_stem_fused_or_owned`); with
+the barline's own ink width set aside the pipeline's own reader reads the sign right. (b) Its left upright lies INSIDE the
+barline's width: setting the barline aside cuts the sign in half -- a sharp read that way comes out a flat. The barline's claimed
+column is about 2.5 times its ink (27-28 px against 9-12 on Litolff; 24-25 against 7-9 on Brahms).
+
+**PROCESS LESSON.** Round 1's "52 signs touch a barline" was a head-to-barline distance, not ink. By ink, with the staff lines
+erased first, 30 touch. A distance from a box is not a touch. And round 1's "Violin I bar 35's sign was never read" was wrong: it
+has a natural box, the own-ink reader refuses it as fused, the page-shape reader guesses natural and the bar IS written B natural,
+blue -- right by Sean's 12-26 answer.
+
+**Signs touching the barline, by ink** (his pages; arm A the sign as it is, arm B the barline's own column blanked; the pipeline's
+own `stroke_map.map_strokes` and `accidental_family.family_row` on a page crop; control: arm A agrees with the record on 394 of 468
+Litolff signs, 146 of 162 Brahms). Litolff 30 touching: 23 right, 5 lost, 2 not his notes. Brahms 5: 4 right, 0 lost. Novello 1 (no
+truth): this is a Litolff situation. On the 23 right, arm B never contradicts his note (and gives a reading on 4 where the record
+had none, all his). The 5 lost: page 9 Oboe 283 E5 -- B reads natural, right; page 9 Clarinet 283 F-sharp 4 -- B reads sharp,
+right; page 9 Clarinet 302 C-sharp 5 -- B reads FLAT (invented: the sharp's left upright is inside the barline); page 5 Violin 170
+A4 -- still unread (the natural's upright inside the barline); page 5 Clarinet 155 -- already read sharp, another cause.
+THE GUARD: in the sign's rows the barline's ink runs on past its own edge by at least half the page's own sign-upright width (6 px
+on both plates); the two that come right run on 5-6 px, the two that must stay unread 1 px.
+Signs not boxed beside a barline: of 19 Litolff notes the table lists with no sign box, 15 were written from a sign glyph the table
+did not link; only page 5 Clarinet 149 (C-sharp 5, written C5) is truly unboxed -- a sharp with its upright inside the barline.
+`claim_readout ink` NOT RUN (it cuts slices into the shared records): no count of unclaimed ink.
+
+**The rule (X = 2).** A barline is read first and claimed by the whole page; a sharp, flat or natural squeezed against it is read
+from its own ink with the barline's width set aside -- only where the sign's upright stands beside the barline. Never where the
+upright lies inside the barline's width ("cannot tell" stays unread); never a kind other than what the remaining ink reads as;
+never where another own-ink reading already exists. Dry run (code replay on crops): Litolff reads 2, changes 0 right, invents 0
+(without the guard it invents 1); Brahms reads 0, changes 0. Barline width, guard, the sign's kind: ink; the barline's place: its
+claimed area (says where to look). It would feed GATHER `gather_sign_own_ink` / `_family_row_on` into `Q.SIGN_OWN_INK`, decided by
+`adjudicate_sign_by_its_ink`; owners: claim order [3.4], [4.9], the page fact "an accidental stands in the same bar as its note".
+The accidentals lane's first rule needs a sign read from its own ink, which these two lack today: this would supply it; whether
+both notes then come right in the file is NOT VERIFIED. The guard's width is ours: narrow only until a third publisher confirms.
+
+**A box that takes another mark's ink: no rule.** Mid-line clefs on Litolff: 6 of 12 clef boxes hold a quarter or more of another
+mark's ink (5 noteheads, a rest, a sharp); 4 of the 5 noteheads are written right -- a mark inside a clef box is not the cause;
+round 1's cause stands ("before the clef" is measured from the box's left edge). The rest boxed as a sharp (Violin I 25) and the
+fleck boxed as a double sharp (Brahms Bassoon 62): the own-ink reader already names no kind on both, and the written kind comes
+from the detector class. "Smaller than any sign this page prints" catches the fleck with 0 right changed on Brahms and FAILS on
+Litolff (4 of 11 small boxes sit on right notes); the rest is the size of a sign; "own ink names no kind" covers 138 right notes on
+Litolff: dead as a rule.
+
+**NOT REACHED.** The three signs whose upright is inside the barline (Clarinet 302, Violin 170, Clarinet 149); Bassoon 111's clef;
+the rest boxed as a sharp. **NOT RUN / NOT VERIFIED.** Any page read or replay of 2.669's rules; that the page-scale crop
+reproduces the pipeline's cell-scale reading beyond the agreement figures; the `barline_x` offset (seen on one case).
