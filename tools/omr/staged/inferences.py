@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .adjudicators.rhythm import ONSET_COLUMN_TOLERANCE_SPACES, _page_x_of
-from .infer import (UNREAD_CARRY_SWITCH, SIGNED_SPELLING_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
+from .infer import (UNREAD_CARRY_SWITCH, SIGNED_SPELLING_SWITCH, OTHER_STAFF_SIGN_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
 # ⚠️ PRIVATE, SAME MODULE FAMILY (matches `log._next_id` elsewhere in this
 # stage, the SLF001 case): `_admit`'s own candidate-membership check for a
 # NARROWED prior is exactly the test roadmap 2.10b's declines need to make
@@ -2700,4 +2700,52 @@ def choose_signed_spelling(log: Log, staff: Subject) -> List[Proposal]:
         out.append(Proposal(subject=v.subject, value=signed, reason=_SS.INFER_REASON, basis=tuple(v.basis or ()), witnesses=(),
                             detail={"printed": bool(d.get("printed")), "key_alteration": d.get("key_alteration"), "signed_kind": d.get("signed_kind"),
                                     "sign_before": d.get("sign_before"), "open_reason": v.reason, "read_from": "ink"}))
+    return out
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Rule 12 -- another staff's plainly printed sign on the same sounding note (ROADMAP 2.669 rule 2)
+# ─────────────────────────────────────────────────────────────────────────────
+
+
+@rule(
+    inference=Inference.CHOOSE_OTHER_STAFF_SIGN,
+    switch=OTHER_STAFF_SIGN_SWITCH,
+    target=Q.ACCIDENTAL,
+    reads=(Q.ACCIDENTAL,),
+    scope=Kind.STAFF,
+    sideways=True,
+    bound=(
+        "It collapses a NARROWED alteration -- one `narrow_by_another_staffs_sign` filed because another staff plainly prints a sign on the "
+        "same sounding note (same beat, or same bar where this note's own ink left its sign open between kinds) -- to that staff's spelling, "
+        "which is one of the verdict's two OWN candidates (the other is what this staff's reading gives), and nothing else. It never "
+        "overturns a DECIDED alteration (a printed sign of the note's own supersedes the narrowing first), never moves a head, never changes "
+        "a letter, and never acts on a narrowing of any other decider."),
+    why_witnesses_are_independent=(
+        "The witnesses are other staves' signs: other ink, other players, boxed or read by their own readers -- never this note's ink. Two "
+        "witnesses of one staff count once (EVALUATE requires every witness to agree, so one is enough to fire and none may dissent). It is "
+        "labelled a guess (blue in the file) with this staff's own spelling beside it."),
+)
+def choose_other_staff_sign(log: Log, staff: Subject) -> List[Proposal]:
+    """The other staff's spelling, for a note EVALUATE left open between it and this staff's own.
+
+    ROADMAP 2.669 rule 2. Which stage, and why: nothing on this staff's page says the note is altered, but the other players print the sign
+    on the note they sound with it; that the note is played the same is the BEST answer (a missed sign), not a forced one -- INFER's, labelled
+    (blue), bounded to EVALUATE's two candidates (`other_staff_sign` for the rule and its nevers)."""
+    from . import other_staff_sign as _OS
+    out: List[Proposal] = []
+    for v in log.verdicts(Q.ACCIDENTAL, staff, scope=Scope.SELF_AND_DESCENDANTS):
+        if v.outcome is not Outcome.NARROWED or v.decider != _OS.DECIDER or v.reason not in _OS.REASONS:
+            continue
+        cur = log.verdict(Q.ACCIDENTAL, v.subject)
+        if cur is None or cur.id != v.id:
+            continue
+        d = dict(v.detail or {})
+        want = d.get("other_staff_alteration")
+        if not any(str(c.value) == str(want) for c in (v.candidates or ())):
+            continue
+        wit = tuple(dict.fromkeys(w.get("note") for w in (d.get("witnesses") or ()) if w.get("note")))
+        out.append(Proposal(subject=v.subject, value=want, reason=_OS.INFER_REASON, basis=tuple(v.basis or ()), witnesses=(),
+                            detail={"printed": False, "written_alteration": d.get("written_alteration"), "case": d.get("case"),
+                                    "witness_notes": list(wit), "open_reason": v.reason}))
     return out

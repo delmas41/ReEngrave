@@ -279,6 +279,15 @@ def _signed_spelling_enabled() -> bool:
 SIGNED_SPELLING_SWITCH = Switch("OMR_SIGNED_SPELLING_FIRST", _signed_spelling_enabled)
 
 
+def _other_staff_sign_enabled() -> bool:
+    """ROADMAP 2.669 rule 2: `OMR_OTHER_STAFF_SIGN` (built OFF, an allow-list), read where it is defined, `other_staff_sign.enabled`."""
+    from . import other_staff_sign as _OS
+    return _OS.enabled()
+
+
+OTHER_STAFF_SIGN_SWITCH = Switch("OMR_OTHER_STAFF_SIGN", _other_staff_sign_enabled)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # The vocabulary
 # ─────────────────────────────────────────────────────────────────────────────
@@ -372,6 +381,7 @@ class Inference(str, Enum):
     #: by its own ink before the note (and the later notes of its bar that follow it), collapsed to the sign's -- one of the two it kept.
     #: Written GUESSED (blue), both spellings carried, the signed one first.
     CHOOSE_SIGNED_SPELLING = "choose_signed_spelling"
+    CHOOSE_OTHER_STAFF_SIGN = "choose_other_staff_sign"
 
 
 #: The only prior states an inference may speak into.

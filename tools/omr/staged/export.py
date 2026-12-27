@@ -687,6 +687,37 @@ def sign_by_its_ink_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]
 SIGNED_SPELLING_INFER_DECIDER = "infer:choose_signed_spelling"
 
 
+OTHER_STAFF_SIGN_INFER_DECIDER = "infer:choose_other_staff_sign"
+
+
+def other_staff_sign_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.669 rule 2 (switch `OMR_OTHER_STAFF_SIGN`, built OFF; nothing is filed switched off): a note INFER wrote with the sign another
+    staff plainly prints on the same sounding note (same beat; same bar where the note's own ink left its sign open), where this staff's page
+    shows none we could read. Written GUESSED (blue) carrying both spellings -- the other staff's first (the one written), this staff's own
+    reading second, with the notes that printed it.
+    ⚠️ RAISES on a narrowed alteration of this rule left standing: EXPORT never argmaxes a narrowing."""
+    from . import other_staff_sign as _OS
+    v = rec.verdict(Q.ACCIDENTAL, sub)
+    if v is None:
+        return None
+    if v.get("outcome") == "narrowed" and v.get("decider") == _OS.DECIDER:
+        raise RuntimeError("2.669: an alteration left open between this staff's spelling and another staff's printed sign reached EXPORT "
+                           "unchosen (INFER's `choose_other_staff_sign` did not run): %s" % sub)
+    if v.get("outcome") != "decided" or v.get("decider") != OTHER_STAFF_SIGN_INFER_DECIDER:
+        return None
+    pitch = rec.value(Q.PITCH, sub)
+    if not isinstance(pitch, str):
+        return None
+    det = v.get("detail") or {}
+    written = _sounding_pitch(pitch, str(v.get("value")))
+    own = _sounding_pitch(pitch, str(det.get("written_alteration"))) if det.get("written_alteration") else pitch
+    cands = [{"value": written, "support": 1.0, "from": "another staff's sign", "notes": list(det.get("witness_notes") or ())}]
+    if own != written:
+        cands.append({"value": own, "support": 1.0, "from": "this staff's own reading"})
+    return {"stage": "INFER", "rule": v["decider"][len("infer:"):], "quantity": Q.ACCIDENTAL, "candidates": cands,
+            "chosen": {"value": written}}
+
+
 def signed_spelling_guess_of(rec: "Record", sub: str) -> Optional[Dict[str, Any]]:
     """ROADMAP 2.669 rule 1 (switch `OMR_SIGNED_SPELLING_FIRST`, built OFF; nothing is filed switched off): a note INFER wrote with the sign read
     by its own ink before it (or before an earlier note of its bar at that letter and octave), where the key's spelling no longer followed. Written
@@ -1098,7 +1129,7 @@ def _all_guesses_of(rec: "Record", sub: str) -> List[Dict[str, Any]]:
     """Every reader's guess for one head/rest, in the order `_guess_fields` has always asked them (the first is the one that has always won)."""
     out: List[Dict[str, Any]] = []
     for reader in (guess_of, claim_guess_of, one_ink_guess_of, head_ink_guess_of, far_unread_guess_of, stacked_upper_guess_of, unread_carry_guess_of, no_stem_guess_of,
-                   arc_follows_guess_of, signed_spelling_guess_of, sign_by_its_ink_guess_of, sign_before_note_guess_of):
+                   arc_follows_guess_of, other_staff_sign_guess_of, signed_spelling_guess_of, sign_by_its_ink_guess_of, sign_before_note_guess_of):
         g = reader(rec, sub)
         if g:
             out.append(g)
@@ -1116,7 +1147,7 @@ def _guess_fields(rec: "Record", sub: str) -> Dict[str, Any]:
         return {"guess": first}
     g = (guess_of(rec, sub) or claim_guess_of(rec, sub) or one_ink_guess_of(rec, sub) or head_ink_guess_of(rec, sub)
          or far_unread_guess_of(rec, sub) or stacked_upper_guess_of(rec, sub) or unread_carry_guess_of(rec, sub) or no_stem_guess_of(rec, sub)
-         or arc_follows_guess_of(rec, sub) or signed_spelling_guess_of(rec, sub) or sign_by_its_ink_guess_of(rec, sub)
+         or arc_follows_guess_of(rec, sub) or other_staff_sign_guess_of(rec, sub) or signed_spelling_guess_of(rec, sub) or sign_by_its_ink_guess_of(rec, sub)
          or sign_before_note_guess_of(rec, sub))
     return {"guess": g} if g else {}
 
