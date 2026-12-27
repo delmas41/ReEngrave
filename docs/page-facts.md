@@ -317,18 +317,49 @@ machine-readable form.
   under the staff unless there are multiple voices in the measure - then
   there is more freedom around that rule"*; SCOPE: general, instrumental
   staves). This narrows "dynamic words keep the upper staff" above: it holds
-  wherever the bar has ONE voice. OURS, one level up, not put to him: where a
-  staff's bar holds two voices, a dynamic printed ABOVE that staff may be its
-  upper voice's; in the gap between two staves, a dynamic is the upper
-  staff's when the lower staff's bar has one voice, and where the lower
-  staff's bar has two voices BOTH readings fit -- that is a boundary, to be
-  narrowed and marked, never decided by distance. BUILT ALREADY for the gap
+  wherever the bar has ONE voice.
+  **Where the bar below a dynamic holds more than one voice, the dynamic is the TOP voice's of that bar** (Sean,
+  2026-12-26, shown Brahms p1 bar 22 and p4 bar 66 -- a `pp` and an `f` printed in the gap between the two horn staves,
+  each of which he had given to the LOWER horn staff -- and asked what makes the `f` the lower staff's, the note it
+  enters on or the nearer staff: *"Dynamics can be above when there are multiple voices in the bar. In these cases it
+  belongs to the top voice of the measure below the dynamic"*; SCOPE: general, instrumental staves; it replaces OUR
+  earlier "both readings fit" for the gap). So: in the gap between two staves a dynamic is the UPPER staff's when the
+  bar of the staff below holds one voice, and the TOP VOICE's of the staff below when that bar holds more than one;
+  never decided by distance. OURS, not confirmed: "more than one voice" is read from the bar itself (two stem
+  directions, or one player's rests beside the other's notes -- his p4 bar 66 has a second voice that only rests);
+  two players on one stem are one voice. OURS, told to him and not answered: in p1 bar 22 the staff above also RESTS,
+  and a resting staff has no dynamic. BUILT ALREADY for the gap
   (ROADMAP 2.68, 2026-10-09, *"It sits below the staff it belongs to"*; counted
   again by 2.558 on 2026-12-16: STAGED `adjudicate_dynamic` writes all 239 gap
   dynamics on the saved pages on the staff they are printed under, by position,
-  never by distance). NOT built: the two-voice boundary. OPEN, not put to him:
+  never by distance). NOT built: the two-voice rule above (ROADMAP 2.694). OPEN, not put to him:
   a dynamic under a staff that RESTS in that bar while the staff below plays
   (3 on those pages; written on the resting staff today).
+  **Two dynamics in one gap may belong to different staves: each goes with the part that comes in at it** (Sean,
+  2026-12-26, shown Brahms page 1 bars 12-14, Flutes down to Contrabassoon, the four `p`s of bar 13 boxed and lettered --
+  D under the Oboes, A at the left and B at the right between the Clarinet and Bassoon staves, C under the Bassoons -- and
+  asked which are the Bassoons': *"D is oboe. A is clarinets. And C and B are bassoons."*; SCOPE: that bar). A and B
+  stand in the SAME gap over a Bassoon bar of two voices: A, at the Clarinets' entering note, is the Clarinets'; B, over
+  the Bassoons' upper voice where it comes in, is the Bassoons'. OURS, not confirmed: the 2026-12-26 rule above ("the top
+  voice of the measure below") takes a gap dynamic only where that upper voice has a note beginning at the dynamic's
+  place; a gap dynamic standing at the upper staff's own note stays the upper staff's (lane 2.694's count: of 19 Litolff
+  gap dynamics over a bar of two or more voices his truth moves none to the staff below alone).
+  **A dynamic is printed only where it changes or a part comes in; the same dynamic is not restated for a part that has it**
+  (Sean, 2026-12-26, asked whether a dynamic between two staves goes to whichever part comes in at that spot:
+  *"It depends on if a part comes in and whether or not that same dynamic has already shown up before. If a flute has come in earlier in 3 bars before it has a dynamic marking, and then 2 oboes come in different parts, and there's 2 Ps there, I would generally think that it is because that it belongs to they both belong to the oboes, because there's no reason to restate the same dynamic marking. You only add one if it changes."*;
+  SCOPE: general, HEDGED -- "generally"). So of two like dynamics standing where parts come in, neither is the part's
+  that already carries that dynamic: both belong to the parts coming in. OURS: whose dynamic a gap mark is turns on two
+  things read from the page -- which part has a note BEGINNING at the mark, and which dynamic each part is already
+  carrying; it is a prior that may order or narrow two candidates and mark the choice, never decide plain by distance
+  (lane 2.694 round 2 counts it both ways before anything is wired).
+  **A part coming in after rests has its dynamic restated; a part already playing carries the one it has** (Sean,
+  2026-12-26, shown full-size Litolff page 1 Clarinets and Bassoons bars 17-19 -- `p cresc.` printed between the two
+  staves, only `cresc.` and `f` under the Bassoons -- and asked whether the Bassoons have a `p` in bar 18:
+  *"Bar 18 it looks like not. The systems above have whole rest, needing a dynamic to be restated, but the bassoon has t
+  he C natural half note in the bar before it, which is probably is already carrying a dynamic from before it."*;
+  SCOPE: that bar; the reason he gives is general and HEDGED -- "probably"). OURS: this is a prior for INFER and for
+  checking truth, never a reader's rule -- it may make a missing dynamic on an entering part a place to look again; it
+  never supplies a dynamic and never removes a printed one.
   **Dynamics are printed up and down a system at one place** (Sean, 2026-12-16, on reading the manager's list
   of dynamics and words still lost on his pages -- `sf` written `f`, a printed `p` or `cresc.` not written on
   some staves of a bar where others have it: *"oftentimes there will be different dynamics for different parts.

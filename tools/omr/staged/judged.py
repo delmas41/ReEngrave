@@ -839,6 +839,191 @@ def with_derived_positions(index: Dict[str, Any], max_side: float = 120.0) -> Di
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+# 3c. His pocket-Litolff answers CARRIED BY PLACE to the full-size scan (ROADMAP 2.689)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# Sean, 2026-12-26: "Drop it entirely" (the pocket Litolff, imslp984073). The full-size scan imslp575951 is the same
+# engraving page for page (full-size pdf page N = pocket page N+1; DECISIONS 2026-12-20). His tiles were answered on pocket
+# pages, so each is carried the way his seven truth pages were (ROADMAP 2.606 step 3): the tile's PAGE BOX goes through the
+# place map (`plate_map`, fitted from the ink of both scans), and is matched to the full-size read's OWN cell on the same
+# system and staff that holds the carried box -- never to a pocket id. A pocket glyph key is never used on the full-size
+# scan (it names another page's detector order there). An answer whose place cannot be found with certainty is NOT carried:
+# it is listed with why, and counted. The carried rows keep his words, the date and the pocket tile they came from.
+
+POCKET_EDITION = "imslp984073"
+FULLSIZE_EDITION = "imslp575951"
+FULLSIZE_DOC = "litolff-fullsize"
+#: the document names his answers carry in the index, by the scan they were answered on
+DOC_EDITION = {"litolff": POCKET_EDITION, FULLSIZE_DOC: FULLSIZE_EDITION, "brahms": "imslp317803"}
+CARRIED_PATH = _ROOT / "benchmarks" / "acceptance" / "judged-tiles-litolff-fullsize.json"
+CARRY_CELLS = _ROOT / "data" / "plate-maps" / "imslp984073-to-imslp575951" / "fullsize-cells-20261226-night.json"
+#: a tile whose only box is wider or taller than this (pocket px at 600 dpi, ~7.6 staff spaces) kept its WINDOW, not the
+#: mark's box (the 2.244 rule, `with_derived_positions`): a window names no one mark, so it is not carried
+CARRY_MAX_SIDE_PX = 120.0
+#: a carried place closer than this (staff spaces of the full-size staff) to its cell's left or right edge stands on a
+#: barline: which bar it belongs to is not certain, so it is not carried
+CARRY_EDGE_SP = 0.25
+#: a carried place further than this (staff spaces) above the top line or below the bottom line of its staff is not
+#: certainly that staff's (a far ledger note is at most about six spaces out)
+CARRY_FAR_SP = 8.0
+#: the mark kind an UNPOSITIONED row is matched as, from what he answered (a narrower match, never a value)
+_KIND_FROM_ANSWER = {"duration": "note", "duration_multi": "note", "is_a_note": "note", "rest": "rest"}
+
+
+def _carry_source_place(r: Dict[str, Any]) -> Optional[Tuple[int, int, int, int]]:
+    pl = row_place(r)
+    if pl is not None:
+        return pl
+    if r.get("subject_kind") == "glyph":
+        return key_place(r.get("subject"))
+    m = re.match(r"^cell/(\d+)/(-?\d+)/(-?\d+)/(-?\d+)$", str(r.get("subject") or ""))
+    return tuple(int(x) for x in m.groups()) if m else None      # type: ignore[return-value]
+
+
+def carry_row(r: Dict[str, Any], cells: Dict[str, Any], load_map=None) -> Tuple[Optional[Dict[str, Any]], Optional[str]]:
+    """`(carried row, None)` or `(None, why not)` for one pocket-Litolff row. `cells` = `CARRY_CELLS`' content; `load_map(page)`
+    = the saved `plate_map.PlateMap` of a pocket page (default: the committed maps)."""
+    from . import plate_map as PM
+    load_map = load_map or PM.PlateMap.load
+    if r.get("subjects"):
+        return None, "names several boxes, one page box for all"
+    if r.get("subject_kind") not in ("glyph", "cell"):
+        return None, "names no mark (no glyph or cell key)"
+    src = _carry_source_place(r)
+    if src is None:
+        return None, "names no cell"
+    box = row_box(r) or (r.get("page_box") if isinstance(r.get("page_box"), list) and len(r["page_box"]) == 4 else None)
+    if box is None:
+        return None, "no page box kept"
+    if row_place(r) is None and max(box[2] - box[0], box[3] - box[1]) > CARRY_MAX_SIDE_PX:
+        return None, "kept only the tile's window, not the mark's box"
+    try:
+        pm = load_map(src[0])
+        dst, nb = pm.map_box([float(x) for x in box])
+    except FileNotFoundError:
+        return None, "page outside the mapped first movement"
+    except PM.MapRefused as e:      # pragma: no cover - every saved first-movement map is ok
+        return None, "the place map refuses this page (%s)" % e
+    lines = (cells.get("staff_lines") or {}).get("%d/%d/%d" % (dst, src[1], src[2]))
+    if not lines:
+        return None, "no staff %d/%d on full-size page %d" % (src[1], src[2], dst)
+    ys = sorted(lines)
+    sp = (ys[-1] - ys[0]) / max(1, len(ys) - 1)
+    cx, cy = (nb[0] + nb[2]) / 2.0, (nb[1] + nb[3]) / 2.0
+    if cy < ys[0] - CARRY_FAR_SP * sp or cy > ys[-1] + CARRY_FAR_SP * sp:
+        return None, "the carried place is over %g spaces from its staff" % CARRY_FAR_SP
+    hit, near_edge = None, False
+    pre = "%d/%d/%d/" % (dst, src[1], src[2])
+    for k, cb in (cells.get("cells") or {}).items():
+        if not k.startswith(pre):
+            continue
+        if cb[0] <= cx <= cb[2]:
+            if cx - cb[0] < CARRY_EDGE_SP * sp or cb[2] - cx < CARRY_EDGE_SP * sp:
+                near_edge = True
+            hit = int(k.split("/")[3])
+            break
+    if near_edge:
+        return None, "the carried place stands on a barline (within %g space of a cell edge)" % CARRY_EDGE_SP
+    if hit is None:
+        return None, "no full-size cell holds the carried place on its staff"
+    nb = [round(x, 2) for x in nb]
+    out = dict(r)
+    out.update(doc=FULLSIZE_DOC, page_box=nb, subjects=None,
+               position=dict(page=dst, system=src[1], staff=src[2], cell=hit, page_box=nb),
+               subject=("cell/%d/%d/%d/%d" % (dst, src[1], src[2], hit)) if r.get("subject_kind") == "cell" else None,
+               carried_from=dict(edition=POCKET_EDITION, page=src[0], system=src[1], staff=src[2], cell=src[3], page_box=list(box),
+                                 subject=r.get("subject"), item=r.get("item"), tile=r.get("tile"), date=r.get("date"),
+                                 answer=r.get("answer")),
+               carry=dict(map="data/plate-maps/%s-to-%s/p%d.json" % (POCKET_EDITION, FULLSIZE_EDITION, src[0]),
+                          cells=CARRY_CELLS.name, cell_index_differs=hit != src[3],
+                          mark_kind_from=("tile" if r.get("mark_kind") else "answer" if _KIND_FROM_ANSWER.get(r.get("answer_kind")) else None)))
+    if not out.get("mark_kind") and _KIND_FROM_ANSWER.get(r.get("answer_kind")):
+        out["mark_kind"] = _KIND_FROM_ANSWER[r["answer_kind"]]
+    return out, None
+
+
+def carry_index(index: Dict[str, Any], cells: Optional[Dict[str, Any]] = None, load_map=None) -> Dict[str, Any]:
+    """Every pocket-Litolff row of the index (doc `litolff`) carried by place, or listed as not carried with why."""
+    cells = cells if cells is not None else json.loads(CARRY_CELLS.read_text())
+    carried, refused = [], []
+    for r in index["tiles"]:
+        if r.get("doc") != "litolff":
+            continue
+        c, why = carry_row(r, cells, load_map)
+        if c is not None:
+            carried.append(c)
+        else:
+            refused.append(dict(item=r["item"], tile=r["tile"], answer=r.get("answer"), answer_kind=r.get("answer_kind"),
+                                subject=r.get("subject"), followup=r.get("followup"), why=why))
+    by_kind: Dict[str, Dict[str, int]] = defaultdict(lambda: {"carried": 0, "not_carried": 0})
+    for c in carried:
+        by_kind[c["answer_kind"]]["carried"] += 1
+    for x in refused:
+        by_kind[x["answer_kind"]]["not_carried"] += 1
+    unknown_doc = sum(1 for r in index["tiles"] if r.get("doc") is None and r.get("subject_kind") == "glyph" and r.get("page_box"))
+    return {"what": "ROADMAP 2.689 (Sean 2026-12-26: \"Drop it entirely\"): Sean's judged tiles answered on POCKET Litolff pages "
+                    "(imslp984073), carried BY PLACE to the full-size scan of the same engraving (imslp575951) through the place map "
+                    "(data/plate-maps/) into the full-size read's own cells (%s). Each carried row keeps his words, date and the pocket "
+                    "tile it came from (`carried_from`); an answer whose place could not be found with certainty is in `not_carried` "
+                    "with why. GENERATED by `python3 -m tools.omr.staged.judged carry`; never edit by hand." % CARRY_CELLS.name,
+            "n_pocket": len(carried) + len(refused), "n_carried": len(carried), "n_not_carried": len(refused),
+            "by_answer_kind": {k: dict(v) for k, v in sorted(by_kind.items())},
+            "not_carried_why": dict(Counter(x["why"] for x in refused).most_common()),
+            "doc_unknown_not_carried": unknown_doc,
+            "doc_unknown_note": "rows whose gallery names no document are not carried: the old scorer guessed their document per "
+                                "record from a pocket box, which cannot be done on another scan",
+            "tiles": carried, "not_carried": refused}
+
+
+def write_carried(path: pathlib.Path = CARRIED_PATH, index_path: pathlib.Path = INDEX_PATH) -> Dict[str, Any]:
+    c = carry_index(json.loads(index_path.read_text()))
+    path.write_text(json.dumps(c, indent=1, sort_keys=True) + "\n")
+    return c
+
+
+def load_index(path: Optional[pathlib.Path] = None) -> Dict[str, Any]:
+    """The judged index. The default (no `path`) is the committed index WITH the carried full-size Litolff rows (doc
+    `litolff-fullsize`, ROADMAP 2.689) appended; a given `path` is read as it stands."""
+    if path is not None:
+        return json.loads(pathlib.Path(path).read_text())
+    idx = json.loads(INDEX_PATH.read_text())
+    if CARRIED_PATH.exists():
+        idx = dict(idx, tiles=list(idx["tiles"]) + list(json.loads(CARRIED_PATH.read_text())["tiles"]))
+    return idx
+
+
+def record_edition(path: pathlib.Path, look: int = 5000) -> Optional[str]:
+    """The IMSLP edition (`imslpNNN`) a record's `document_identity` row names (among its first observations), or None."""
+    for i, o in enumerate(iter_array(path, "observations")):
+        if o.get("quantity") == "document_identity":
+            m = re.search(r"imslp\d+", str((o.get("detail") or {}).get("edition_path") or ""))
+            return m.group(0) if m else None
+        if i >= look:
+            break
+    return None
+
+
+class ScanMismatch(ValueError):
+    """His answers of one scan asked to score a record of another (ROADMAP 2.689: never compared across scans)."""
+
+
+def resolve_doc(doc: str, record_path: pathlib.Path) -> str:
+    """The document whose answers score THIS record. `litolff` names the work: on a full-size record it is the carried
+    answers (`litolff-fullsize`); on a pocket record it is refused (the pocket scan is dropped). Any other doc is checked
+    against the record's scan where both are known."""
+    ed = record_edition(record_path)
+    if doc == "litolff" and ed == FULLSIZE_EDITION:
+        return FULLSIZE_DOC
+    if doc in ("litolff", FULLSIZE_DOC) and ed == POCKET_EDITION:
+        raise ScanMismatch("%s is a reading of the POCKET Litolff scan (imslp984073), which is dropped (Sean 2026-12-26: \"Drop it "
+                           "entirely\"; ROADMAP 2.689): his answers are scored on the full-size scan imslp575951 only" % record_path)
+    want = DOC_EDITION.get(doc)
+    if want and ed and ed != want:
+        raise ScanMismatch("doc %s holds answers on %s; %s is a reading of %s" % (doc, want, record_path, ed))
+    return doc
+
+
+# ─────────────────────────────────────────────────────────────────────────────
 # 4. Scoring a record against the index
 # ─────────────────────────────────────────────────────────────────────────────
 
@@ -1073,12 +1258,18 @@ def score(index: Dict[str, Any], record_path: pathlib.Path, doc: str, by: str = 
     `position` is found in THIS record by (page, system, staff, cell) + an overlapping box of the same kind and scored at
     the glyph key found there; a tile without a position keeps the old key. `by="key"` is the old rule for every tile (the
     control). `matched` counts place / key / unmatched, so no tile drops silently."""
+    want_ed, ed = DOC_EDITION.get(doc), record_edition(record_path)
+    if want_ed and ed and ed != want_ed:       # ROADMAP 2.689: his answers of one scan never score a reading of another
+        raise ScanMismatch("doc %s holds his answers on %s; %s is a reading of %s%s" % (
+            doc, want_ed, record_path, ed, " (say --doc litolff: the carried full-size answers)" if ed == FULLSIZE_EDITION else ""))
     rows = index["tiles"]
     # tiles whose manifest names no document: kept for this record only where
     # the record's own box for the key sits inside the tile's page bracket
+    # (ROADMAP 2.689: never on the full-size Litolff -- every answer of his there is CARRIED with its place; a pocket key
+    # looked up on another scan names another page's detector order)
     unknown = [r for r in rows if r["doc"] is None
                and r["subject_kind"] == "glyph" and r["page_box"]
-               and not r["followup"]]
+               and not r["followup"]] if doc != FULLSIZE_DOC else []
     boxes = page_boxes(record_path, {s for r in unknown
                                      for s in (r["subjects"] or [r["subject"]])})
     resolved = {id(r) for r in unknown
@@ -1152,7 +1343,7 @@ def score(index: Dict[str, Any], record_path: pathlib.Path, doc: str, by: str = 
             else:
                 status, note, margin = score_row(dict(r, subject=sub, subjects=None), S)
                 matched["place"] += 1
-                if sub != r["subject"]:
+                if r["subject"] and sub != r["subject"]:     # a carried row asks no id (ROADMAP 2.689)
                     matched["place_moved_id"] += 1
         else:
             status, note, margin = score_row(r, S)
@@ -1210,9 +1401,12 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build")
     b.add_argument("--check", action="store_true")
+    c = sub.add_parser("carry", help="ROADMAP 2.689: carry the pocket-Litolff answers by place to the full-size scan (writes %s)"
+                       % CARRIED_PATH.name)
+    c.add_argument("--check", action="store_true")
     s = sub.add_parser("score")
     s.add_argument("record")
-    s.add_argument("--doc", required=True)
+    s.add_argument("--doc", required=True, help="litolff (the work: on a full-size record, his carried answers) | litolff-fullsize | brahms")
     s.add_argument("--json")
     s.add_argument("--by", choices=("place", "key"), default="place")
     s.add_argument("--derive-position", action="store_true",
@@ -1238,7 +1432,23 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print("wrote %s: %d tiles in %d items" % (INDEX_PATH, idx["n_tiles"],
                                                  idx["n_items"]))
         return 0
-    idx = json.loads(INDEX_PATH.read_text())
+    if a.cmd == "carry":
+        if a.check:
+            fresh = carry_index(json.loads(INDEX_PATH.read_text()))
+            have = json.loads(CARRIED_PATH.read_text()) if CARRIED_PATH.exists() else {}
+            if have != json.loads(json.dumps(fresh, sort_keys=True)):
+                print("%s is stale: run `python3 -m tools.omr.staged.judged carry`" % CARRIED_PATH.name, file=sys.stderr)
+                return 1
+            print("%s current: %d of %d carried" % (CARRIED_PATH.name, fresh["n_carried"], fresh["n_pocket"]))
+            return 0
+        c = write_carried()
+        print("wrote %s: %d of %d pocket-Litolff answers carried, %d not carried" % (CARRIED_PATH, c["n_carried"], c["n_pocket"], c["n_not_carried"]))
+        for k, v in c["by_answer_kind"].items():
+            print("  %-16s carried %4d  not carried %4d" % (k, v["carried"], v["not_carried"]))
+        for why, n in c["not_carried_why"].items():
+            print("  not carried %4d: %s" % (n, why))
+        return 0
+    idx = load_index()
     if a.cmd == "stats":
         rows = idx["tiles"]
         print("%d tiles, %d items" % (len(rows), idx["n_items"]))
@@ -1247,6 +1457,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print("by subject_kind:", dict(Counter(r["subject_kind"] for r in rows)))
         return 0
     if a.derive_position:
+        try:
+            a.doc = resolve_doc(a.doc, pathlib.Path(a.record))
+        except ScanMismatch as e:
+            print("REFUSED: %s" % e, file=sys.stderr)
+            return 2
         didx = with_derived_positions(idx)
         by_key = score(idx, pathlib.Path(a.record), a.doc, by="key")
         rep = score(didx, pathlib.Path(a.record), a.doc, by="place")
@@ -1258,6 +1473,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         if a.json:
             pathlib.Path(a.json).write_text(json.dumps(dict(by_key=by_key, by_place=rep, differ=diffs), indent=1) + "\n")
         return 0
+    try:
+        a.doc = resolve_doc(a.doc, pathlib.Path(a.record))
+    except ScanMismatch as e:
+        print("REFUSED: %s" % e, file=sys.stderr)
+        return 2
     rep = score(idx, pathlib.Path(a.record), a.doc, by=a.by)
     print(render(rep))
     if a.json:

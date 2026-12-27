@@ -393,6 +393,15 @@ STAGE_OF_FILE = {
     # ROADMAP 2.687 (switch OMR_NOTE_STEMS_BY_INK, built OFF): files `Q.NOTE_STEM` / `Q.NOTE_STEM_AT` and the stems' `owner: stem` page-ink claims from its
     # hook line in `gather.gather()` (after the page-wide pass); `head_stem_ruling` / `box_on_stem` are pure functions ADJUDICATE calls.
     "note_stems.py": "GATHER",
+    # ROADMAP 2.685 (switch OMR_FAR_CHORD_STEM_WALK, ON since landing run 11, 2026-12-27): files `Q.FAR_CHORD_STEM_WALK` from its hook line in `gather.gather()` (after the
+    # page-wide pass); its `rule` is a pure function ADJUDICATE's `adjudicate_notehead_position` calls.
+    "far_chord_stem_walk.py": "GATHER",
+    # ROADMAP 2.669 rules 1 and 2 (switches OMR_SIGNED_SPELLING_FIRST, OMR_OTHER_STAFF_SIGN, ON since landing run 11, 2026-12-27): read the record for EVALUATE
+    # (`consequences.respell_accidental` -> `_signed_spelling_plan`; `consequences.narrow_by_another_staffs_sign`), file no row themselves.
+    "signed_spelling.py": "EVALUATE",
+    "other_staff_sign.py": "EVALUATE",
+    # ROADMAP 2.690 rule 1 (switch OMR_SIGN_TWO_READINGS, ON since landing run 11, 2026-12-27): the arithmetic `consequences.narrow_sign_two_readings` reads; files no row itself.
+    "sign_two_readings.py": "EVALUATE",
     # ROADMAP 2.404 r2: files the BOXED accidentals' own-ink `owner: accidental_ink` claims from its line on the page-wide pass (`page_pass.CALLS`).
     "not_a_note_first.py": "GATHER",
     # ROADMAP 2.269 step 1: files `unit: page_ink` `Q.CLAIMED_AREA` rows from its hook line in `gather.gather()`.
@@ -539,6 +548,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.672: pure helpers and the switch (`OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, default ON, landed 2026-12-26) for `adjudicators/held_chord_ties.adjudicate_held_chord_tie`
     # and the exporter's `_held_chord_tie_pairs`; files no row of its own.
     "held_chord_ties.py",
+    # ROADMAP 2.697: the two pure rules, the page binding's last step and the switch (`OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`, ON since landing run 11, 2026-12-27) for "a chord's two ties are read as
+    # a pair": it marks runs of `Q.PAGE_ARC_BINDING` (called from `ownership.adjudicate_page_arc_binding`) and its entries go in `Q.HELD_CHORD_TIE`; files no row of its own.
+    "chord_tie_pair.py",
     # ROADMAP 2.254. The OMR_HAIRPIN_REACH flag (read by `gather.gather_wedge_boxes` and `ownership._wedge_page_binding`): files no row.
     "hairpin_reach.py",
     # ROADMAP 2.188. The shared lane report: replays a saved record OFF vs ON and counts the exported file; runs no stage of
@@ -889,6 +901,9 @@ NOT_A_STAGE = frozenset({
     # box whose ink is that stem's): it reads no record, no file and no switch, files no row and names no quantity --
     # `note_stems.file_page` calls it and files `Q.NOTE_STEM` / `Q.NOTE_STEM_AT`, behind OMR_NOTE_STEMS_BY_INK (round 2, built OFF).
     "note_ink.py",
+    # ROADMAP 2.669 rule 3. `sign_height_ink.py` is PURE (rows in, one height out; the flag): it files no row --
+    # `adjudicators/ownership._sign_height_of` reads `Q.SIGN_BEFORE_NOTE_INK` and calls it, behind OMR_SIGN_HEIGHT_FROM_INK (built OFF).
+    "sign_height_ink.py",
 })
 
 

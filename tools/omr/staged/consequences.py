@@ -20,6 +20,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from . import head_extent as _head_extent
 from ..annotate import ledger_sides as _ledger_sides
 from . import half_note_heads_along_stem as _hns_undecided
+from . import signed_spelling as _SS                  # ROADMAP 2.669 rule 1 (switch OMR_SIGNED_SPELLING_FIRST, ON since landing run 11, 2026-12-27)
 from . import record as R
 from .evaluate import Consequence, rule
 from .record import Candidate, Kind, Log, Outcome, Q, Scope, Subject, Verdict
@@ -188,6 +189,10 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
             name = _pitch_from_position(pos, str(kind))
             if name is None:
                 continue
+            fw = _far_chord_walk_pitch(log, row, far, str(kind), (crow.id,))
+            if fw is not None:
+                out.append(fw)
+                continue
             sv = _stacked_upper_verdict(log, row, pos_basis, str(kind), (pos_basis, crow.id), first_step=hn_first)
             if sv is not None:
                 out.append(sv)
@@ -241,6 +246,10 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
                             box_position=pos, ink_position=(int(round(float(ink))) if ink is not None else None),
                             ink_centre_why=(row.detail or {}).get("ink_centre_why")))))
             continue
+        fw = _far_chord_walk_pitch(log, row, far, str(clef.value), (clef.id,))
+        if fw is not None:
+            out.append(fw)
+            continue
         sv = _stacked_upper_verdict(log, row, pos_basis, str(clef.value), (pos_basis, clef.id), first_step=hn_first)
         if sv is not None:
             out.append(sv)
@@ -254,6 +263,37 @@ def restate_pitch(log: Log, subject: Subject, clef: Verdict) -> List[Verdict]:
             decider="restate_pitch", reason="position_and_clef",
             basis=(pos_basis, clef.id)))
     return out
+
+
+def _far_chord_walk_pitch(log: Log, row: Any, far: Any, clef_kind: str, clef_basis: Tuple[str, ...]) -> Optional[Verdict]:
+    """ROADMAP 2.685 (switch `OMR_FAR_CHORD_STEM_WALK`, ON since landing run 11, 2026-12-27; the NARROWED place is filed only with it on). A far chord head whose place
+    the stem walk contested (`adjudicate_notehead_position`, NARROWED, reason `far_chord_stem_walk_contests`: the walk's place first, the
+    readers' place beside it). Where the two heads are one blot of touching ink the third FOLLOWS (Sean 2026-12-23: two heads on one stem
+    that touch are a third) and the agreed head fixes this one: the pitch at the walk's place, written GUESSED (blue) with both pitches,
+    because the agreed head is itself a reading off the same raster. Where they do not touch it is merely BEST: the pitch is NARROWED between
+    the two and INFER (`far_chord_third_by_stem_walk`) chooses. None for every other head (today's code runs)."""
+    from ..pitch_resolver import _pitch_from_position as _pfp
+    from . import far_chord_stem_walk as _FW
+    if far is None or far.outcome is not Outcome.NARROWED or far.reason != _FW.WALK_CONTESTS_REASON:
+        return None
+    d = far.detail or {}
+    wp, rp = d.get("walk_place"), d.get("readers_place")
+    if wp is None or rp is None:
+        return None
+    walk_name, readers_name = _pfp(int(wp), clef_kind), _pfp(int(rp), clef_kind)
+    if walk_name is None or readers_name is None or walk_name == readers_name:
+        return None
+    basis = (far.id,) + tuple(clef_basis)
+    cands = (Candidate(walk_name, 2.0), Candidate(readers_name, 1.0))
+    det = dict(candidate_sources=list(_FW.SOURCES), walk_place=int(wp), readers_place=int(rp), agreed_head_place=d.get("agreed_head_place"),
+               touching=bool(d.get("touching")), ledger_ruling=d.get("ledger_ruling"), stem_how=d.get("stem_how"))
+    if d.get("touching"):
+        return log.record(Verdict(
+            id=log._next_id("vrd"), subject=row.subject, quantity=Q.PITCH, outcome=Outcome.DECIDED, value=walk_name,
+            decider="restate_pitch", reason=_FW.THIRD_PITCH_REASON, considered=basis, basis=basis, candidates=cands, detail=det))
+    return log.record(Verdict(
+        id=log._next_id("vrd"), subject=row.subject, quantity=Q.PITCH, outcome=Outcome.NARROWED, value=None,
+        decider="restate_pitch", reason=_FW.NARROWED_PITCH_REASON, considered=basis, basis=basis, candidates=cands, detail=det))
 
 
 def _half_note_undecided_verdict(log: Log, row: Any, pos: int, pos_basis: str, clef_kind: str, basis: Tuple[str, ...],
@@ -757,6 +797,22 @@ BAR_SETTLES_STEMLESS_BLACK_HEAD_ENV = "OMR_BAR_SETTLES_STEMLESS_BLACK_HEAD"
 def bar_settles_stemless_black_head_enabled() -> bool:
     import os
     return os.environ.get(BAR_SETTLES_STEMLESS_BLACK_HEAD_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+#: ROADMAP 2.686 (a), default OFF (built OFF; Sean 2026-12-26, asked "When every other note in a bar is certain and one note is narrowed to two
+#: lengths, may it take whichever length fills the bar, kept blue?": *"Whichever fills only Blue"*). THE RULE, as a musician says it: where every
+#: other note and rest of the bar is read, the bar is one voice, the meter is printed, and one note's own marks leave it exactly two lengths, the
+#: note takes whichever of the two fills the bar, in blue, both lengths kept. Never a third length; never where a read chord-mate stands on its
+#: stem; never where a witness rests on this very note; never a dot the bar alone would add; never move a read note. Three of 2.597's guards ask
+#: their real question here instead of tripping on the note's own doubt (`inferences.two_lengths_decline(either=True)`). Reason
+#: `bar_fills_with_either`. Allow-list. 2.597's two switches behave exactly as before.
+BAR_FILLS_WITH_EITHER_ENV = "OMR_BAR_FILLS_WITH_EITHER"
+
+
+def bar_fills_with_either_enabled() -> bool:
+    import os
+    """`OMR_BAR_FILLS_WITH_EITHER` (ROADMAP 2.686 (a)), default ON, landed 2026-12-27 (landing run 11): ON unless set to 0, false, no or off."""
+    return os.environ.get(BAR_FILLS_WITH_EITHER_ENV, "").strip().lower() not in ("0", "false", "no", "off")
 
 
 #: ROADMAP 2.168, default ON (Sean 2026-10-18, DECISIONS: the bar MARKS, never moves, a decided note it disagrees with). Where
@@ -2144,6 +2200,54 @@ def _carry_pitched(log: Log, subject: Subject) -> List[str]:
 _KEY_MARK_CLASSES = ("keySharp", "keyFlat", "keyNatural")
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.684 (a) -- a pitch INFER decides takes the key signature (flag OMR_KEY_ON_INFERRED_PITCH, ON since landing run 11, 2026-12-27)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# STAGE: EVALUATE, STAGED path. Fenced functions (2.684): `key_on_inferred_pitch_enabled`, `_key_mark_stands_where_a_key_can`, and the
+# one line in `_key_printed_unread_before` that calls them. `respell_accidental`'s body is 2.669's and is NOT touched.
+#
+# THE CAUSE (lane 2.684, OURS, from the tree, not Probe DK's reading): the connect already exists -- 2.374 r3 brings `respell_accidental`
+# back over the heads INFER pitched (`_respell_also_reads`, `OMR_UNREAD_CARRY_ACCIDENTAL`, ON). On full-size Litolff p3 Bassoon bars
+# 111-112 it is stopped by its own guard, `_key_printed_unread_before`, which takes ANY box of a key-signature class on the staff in a
+# later bar for "a key printed here that nobody read". The three boxes it finds (glyph/3/1/3/8/4, 9/4, 10/4) are `keyFlat` boxes three
+# spaces BELOW the bassoon staff (their own place 14.4-14.9 steps from the top line; the page-wide owner gives two of them to the staff
+# below) -- the detector's class name, a box, was read as a key change.
+#
+# THE RULE, as a musician says it: the key printed in a staff stands IN that staff -- every sharp or flat of a key signature sits on a
+# line or space of the staff (or the space just outside it), in the fixed order. A sign three spaces below the staff is not a key printed
+# on it, so it never stops the key in force from reaching a note. NEVER drops a key mark that has no reading of its own place (no row:
+# today's answer stands); never one whose place stands in or next to the staff; never changes a letter, a staff position, or a note that
+# carries its own sign (`respell_accidental`'s own guards, untouched); never makes the note plain (INFER's verdict and candidates stay).
+# The value it changes: whether the HEADER's key is the key in force at the head (page-facts: a key HOLDS until the printed return;
+# the quote in `respell_accidental`: "a key signature applies to all of the notes after until there is another accidental").
+# The place is read from the sign's own row (`Q.ACCIDENTAL_STAFF_POSITION`: the accidental family's box of its own strokes where the
+# family reader ran -- ink -- else the detector box's centre -- box); the decision reads nothing else.
+#
+# CONVENTION ASSUMED: no key-signature sign stands more than one step outside the staff (-1 .. 9 in steps from the top line, every
+# clef's sharp and flat order). WHAT WOULD FALSIFY IT: a printed key change whose sign the gather reads more than a ledger step outside
+# its staff (a key in a ledger-line clef, or a misread grid). NOT CONFIRMED by Sean; the band below is the convention plus one step.
+KEY_ON_INFERRED_PITCH_ENV = "OMR_KEY_ON_INFERRED_PITCH"
+#: the band a key-signature sign can stand in, in steps from the top line (0 top line, 8 bottom line): the convention's -1 .. 9, one step wider
+KEY_SIGN_BAND = (-2.0, 10.0)
+
+
+def key_on_inferred_pitch_enabled() -> bool:
+    """`OMR_KEY_ON_INFERRED_PITCH` (ROADMAP 2.684 (a)), default ON, landed 2026-12-27 (landing run 11): ON unless set to 0, false, no or off. EVALUATE only."""
+    import os
+    return os.environ.get(KEY_ON_INFERRED_PITCH_ENV, "").strip().lower() not in ("0", "false", "no", "off")
+
+
+def _key_mark_stands_where_a_key_can(log: Log, mark: Subject) -> bool:
+    """ROADMAP 2.684 (a): False only where the key-class mark's own place on the staff (`Q.ACCIDENTAL_STAFF_POSITION`) was read and lies
+    outside `KEY_SIGN_BAND` -- a sign that cannot be a key printed on this staff. True with no such row (today's answer stands)."""
+    rows = [r for r in log.rows(Q.ACCIDENTAL_STAFF_POSITION, mark) if isinstance(r.value, (int, float)) and not isinstance(r.value, bool)]
+    if not rows:
+        return True
+    lo, hi = KEY_SIGN_BAND
+    return any(lo <= float(r.value) <= hi for r in rows)
+
+
 def _key_printed_unread_before(log: Log, staff: Subject, head: Subject) -> bool:
     """ROADMAP 2.374 r3. A musician: "a key printed in the middle of a staff changes the key from there on; if we could not read it, the header's key
     is NOT the key in force after it." True where the detector boxed a key-signature mark (sharp, flat or natural) on this staff in a bar after the
@@ -2169,6 +2273,8 @@ def _key_printed_unread_before(log: Log, staff: Subject, head: Subject) -> bool:
         parts = row.subject.to_key().split("/")
         if len(parts) < 6 or not parts[4].isdigit() or int(parts[4]) < 1:
             continue                    # the header's own key stands in the staff's first bar
+        if key_on_inferred_pitch_enabled() and not _key_mark_stands_where_a_key_can(log, row.subject):
+            continue                    # ROADMAP 2.684 (a): a sign far off this staff is no key printed on it
         x = page_x(row)
         if x is not None and x < hx:
             return True
@@ -2214,6 +2320,7 @@ def respell_accidental(log: Log, subject: Subject, key: Verdict) -> List[Verdict
         return set(sharps[:f] if f > 0 else list(reversed(sharps))[:abs(f)]), ("#" if f > 0 else "b")
 
     out: List[Verdict] = []
+    open_plan = _signed_spelling_plan(log, subject)   # ROADMAP 2.669 rule 1 (`OMR_SIGNED_SPELLING_FIRST`, ON since landing run 11, 2026-12-27): {} switched off
     for pitch in log.verdicts(Q.PITCH, subject,
                               scope=Scope.SELF_AND_DESCENDANTS):
         if pitch.outcome is not Outcome.DECIDED or not isinstance(pitch.value, str):
@@ -2260,11 +2367,74 @@ def respell_accidental(log: Log, subject: Subject, key: Verdict) -> List[Verdict
         if change_row is None and pitch.decider == UNREAD_CARRY_INFER_DECIDER_NAME and _key_printed_unread_before(log, subject, pitch.subject):
             # (2.380: where the key printed here WAS read -- `change_row` -- it is the key in force and is applied)
             continue        # ROADMAP 2.374 r3: the header's key is not the key in force after a key printed here that nobody read
+        opened = open_plan.get(pitch.subject.to_key())
+        if opened is not None and opened["alteration"] != accidental:
+            # ROADMAP 2.669 rule 1: a sign read by its own ink stands before this note (or before an earlier note of the bar at its letter and
+            # octave) and was left open -- the key's spelling no longer FOLLOWS, two answers fit, so EVALUATE goes silent: NARROWED between
+            # the key's alteration and the sign's; INFER chooses (`inferences.choose_signed_spelling`), labelled.
+            basis = (pitch.id, key.id) + ((change_row,) if change_row else ()) + tuple(opened["sources"])
+            out.append(log.record(Verdict(
+                id=log._next_id("vrd"), subject=pitch.subject, quantity=Q.ACCIDENTAL, outcome=Outcome.NARROWED, value=None,
+                decider="respell_accidental", reason=opened["reason"], considered=basis, basis=basis,
+                candidates=(Candidate(accidental, 1.0), Candidate(opened["alteration"], 1.0)),
+                detail={"key_alteration": accidental, "key_reason": reason, "signed_alteration": opened["alteration"],
+                        "signed_kind": opened["kind"], "sign_before": opened["sign_note"], "printed": opened["printed"],
+                        "read_from": "ink", "rule": _SS.RULE_WORDS})))
+            continue
         out.append(_verdict(
             log, pitch.subject, Q.ACCIDENTAL, accidental,
             decider="respell_accidental", reason=reason,
             basis=(pitch.id, key.id) + ((change_row,) if change_row else ())))
     return out
+
+
+def _signed_spelling_plan(log: Log, staff: Subject) -> Dict[str, Dict[str, Any]]:
+    """ROADMAP 2.669 rule 1 (switch `OMR_SIGNED_SPELLING_FIRST`, ON since landing run 11, 2026-12-27: {} switched off). {note key: {alteration, kind, sources, reason,
+    sign_note, printed}} -- the notes of this staff whose key spelling no longer follows: the note a sign read by its own ink stands before and
+    was left open (`signed_spelling.open_signs_on_staff`, INK), and the later notes of its bar at its letter and octave with no sign of their own,
+    up to the next sign of the bar at that letter and octave. The bar's order is each note's box x (order only, as `apply_printed_accidental`).
+    Never a note another staff's contest took; never past a written or another open sign at that letter and octave."""
+    opened = _SS.open_signs_on_staff(log, staff)
+    if not opened:
+        return {}
+    staff_key = staff.to_key()
+    signed = set()                                   # notes with a sign of their own written (box owner, plain ink read)
+    for v in log.verdicts(Q.ACCIDENTAL_OWNER, staff, scope=Scope.SELF_AND_DESCENDANTS):
+        if v.outcome is Outcome.DECIDED and isinstance(v.value, str):
+            signed.add(v.value)
+    for v in log.verdicts(Q.SIGN_BEFORE_NOTE, staff, scope=Scope.SELF_AND_DESCENDANTS):
+        if v.outcome is Outcome.DECIDED and log.verdict(Q.SIGN_BEFORE_NOTE, v.subject) is v:
+            signed.add(v.subject.to_key())
+    cells: Dict[str, List[Tuple[float, str, Tuple[str, int]]]] = {}
+    for pitch in _standing(log, staff, Q.PITCH):
+        if pitch.outcome is not Outcome.DECIDED:
+            continue
+        lo = _letter_octave(pitch.value)
+        cell = pitch.subject.at(Kind.CELL)
+        if lo is None or cell is None:
+            continue
+        moved = log.verdict(Q.GLYPH_OWNER, pitch.subject)
+        if moved is not None and isinstance(moved.value, str) and moved.value != staff_key:
+            continue
+        x = None
+        for row in log.rows(Q.GLYPH_BOX, pitch.subject):
+            if isinstance(row.value, (list, tuple)) and len(row.value) >= 5:
+                x = float(row.value[1])
+        if x is None:
+            continue
+        cells.setdefault(cell.to_key(), []).append((x, pitch.subject.to_key(), lo))
+    plan: Dict[str, Dict[str, Any]] = {}
+    for notes in cells.values():
+        governing: Dict[Tuple[str, int], Optional[Dict[str, Any]]] = {}
+        for _x, key, lo in sorted(notes):
+            if key in opened:
+                governing[lo] = dict(opened[key], sign_note=key)
+                plan[key] = dict(governing[lo], reason=_SS.OPEN_REASON, printed=True)
+            elif key in signed:
+                governing[lo] = None
+            elif governing.get(lo) is not None:
+                plan[key] = dict(governing[lo], reason=_SS.FOLLOWS_REASON, printed=False)
+    return plan
 
 
 def _key_changes_of(log: Log, staff: Subject) -> List[Dict[str, Any]]:
@@ -2553,6 +2723,47 @@ def _supersede(log: Log, subject: Subject, alteration: str, *, reason: str,
     return log.record(out)
 
 
+@rule(consequence=Consequence.NARROW_BY_ANOTHER_STAFFS_SIGN,
+      cause=Q.ONSET_COLUMN, effect=Q.ACCIDENTAL, scope=Kind.SYSTEM,
+      bound="Files a NARROWING only, between the spelling this staff's own reading gives a note and the one another staff's plainly printed "
+            "sign gives at that sounding note (same bar for a note whose own ink left its sign open, same beat for a plain note). Never decides, "
+            "never moves, adds or re-pitches a note, never changes the letter, never a note with a sign of its own written or carried, never "
+            "a note another rule left open, never a staff whose part's pitch was not read.")
+def narrow_by_another_staffs_sign(log: Log, subject: Subject, columns: Verdict) -> List[Verdict]:
+    """ROADMAP 2.669 rule 2 (switch `OMR_OTHER_STAFF_SIGN`, ON since landing run 11, 2026-12-27: returns [] switched off). Where the other players of the bar print a
+    sharp, flat or natural on the note this player sounds, and this note shows no sign of its own we could read, two spellings fit: what
+    this staff's own reading gives (the key's, or none) and the other staff's. EVALUATE goes silent between them -- NARROWED -- and INFER
+    chooses (`inferences.choose_other_staff_sign`, labelled). The plan, its nevers and the ink/box of every value: `other_staff_sign`.
+
+    ⚠️ ITS CAUSE IS THE SYSTEM'S ONSET COLUMNS, and it runs AFTER every sign's rule (`evaluate.DOWNHILL`): every pitch is final (after
+    `move_glyph`), every staff's part pitch decided (`Q.PART_TRANSPOSITION`), the key's spellings, every boxed sign with its carry and every
+    sign read from the ink applied -- a note any of those settled is never touched (only a note whose standing alteration is the key's, or
+    none, is narrowed). The plan reads the signs themselves (ADJUDICATE facts) for the witnesses."""
+    from . import other_staff_sign as _OS
+    if not _OS.enabled() or columns.outcome is not Outcome.DECIDED:
+        return []
+    out: List[Verdict] = []
+    for key, got in sorted(_OS.system_plan(log, subject).items()):
+        note = Subject.from_key(key)
+        pitch = log.verdict(Q.PITCH, note)
+        if pitch is None or pitch.outcome is not Outcome.DECIDED:
+            continue
+        prior = log.verdict(Q.ACCIDENTAL, note)
+        if prior is not None and (prior.outcome is not Outcome.DECIDED or prior.decider != "respell_accidental"):
+            continue
+        basis = tuple(dict.fromkeys((columns.id, pitch.id) + ((prior.id,) if prior is not None else ())
+                                    + tuple(x for x in got["sources"] if x)))
+        out.append(log.record(Verdict(
+            id=log._next_id("vrd"), subject=note, quantity=Q.ACCIDENTAL, outcome=Outcome.NARROWED, value=None,
+            decider=_OS.DECIDER, reason=got["reason"], considered=basis, basis=basis,
+            candidates=(Candidate(got["current"], 1.0), Candidate(got["proposed"], 1.0)),
+            supersedes=prior.id if prior is not None else None,
+            detail={"written_alteration": got["current"], "other_staff_alteration": got["proposed"], "case": got["case"],
+                    "own_ink_kinds": got["own_ink_kinds"], "sounding_letter": got["sounding_letter"], "witnesses": got["witnesses"],
+                    "printed": False, "rule": _OS.RULE_WORDS})))
+    return out
+
+
 def _sign_before_note_also_reads(log: Log, subject: Subject, sign: Verdict) -> List[str]:
     """What `apply_sign_read_before_its_note` reads besides its cause: the note's staff's clef, and the heads of its bar whose letter INFER
     wrote (`_apply_printed_also_reads`, for its reason)."""
@@ -2672,6 +2883,132 @@ def apply_sign_read_before_its_note(log: Log, subject: Subject, sign: Verdict) -
         if w is not None:
             out.append(w)
     return out
+
+
+@rule(consequence=Consequence.NARROW_SIGN_TWO_READINGS,
+      cause=Q.SIGN_BEFORE_NOTE, effect=Q.ACCIDENTAL, scope=Kind.GLYPH,
+      fires_unsettled=True,     # its cause is the reading 2.653 SET ASIDE (ABSTAINED `a_sign_is_already_written`); switched off it returns []
+      bound="Files a NARROWING only, between the sign a note's one boxed sign was read as by its strokes and the one other sign its whole "
+            "shape on the page and the detector's class both name -- on that note and on the later notes of the SAME CELL whose standing "
+            "spelling was carried from that very sign. Never decides, never moves, adds or re-pitches a note, never touches a note whose "
+            "standing spelling is not that boxed sign's, never where two boxed signs are tied to the note, never leaves the cell.")
+def narrow_sign_two_readings(log: Log, subject: Subject, set_aside: Verdict) -> List[Verdict]:
+    """ROADMAP 2.690 rule 1 (switch `OMR_SIGN_TWO_READINGS`, ON since landing run 11, 2026-12-27: returns [] switched off). One boxed sign is tied to this note and its
+    strokes named its kind; the page's whole-shape reading of the same ink (2.653) was set aside because a sign was already written, and it
+    read ANOTHER sign -- the one the detector's class names too. Two signs fit, so the spelling `apply_printed_accidental` wrote no longer
+    FOLLOWS: EVALUATE goes silent between them -- NARROWED -- and INFER chooses (`inferences.choose_sign_two_readings`, labelled). The rule's
+    arithmetic, its nevers and the ink/box of every value: `sign_two_readings`.
+
+    ⚠️ IT RUNS AFTER EVERY SIGN'S RULE: caused by `Q.SIGN_BEFORE_NOTE` and registered after `apply_sign_read_before_its_note`, so every boxed
+    sign with its carry and every sign read from the ink are on the record; only a note whose STANDING spelling is this boxed sign's own
+    (`apply_printed_accidental`, `accidental_glyph` = the sign) is narrowed -- a nearer sign's note is left alone.
+    ⚠️ NOT BROUGHT BACK AFTER INFER: where `apply_printed_accidental` is re-run over a bar for a head INFER pitched (2.374), it writes the
+    strokes' sign again over INFER's choice and the note is as it is with the switch off (the strokes' sign first, blue by 2.201's guess)."""
+    from . import sign_two_readings as _ST
+    if not _ST.enabled() or set_aside.outcome is not Outcome.ABSTAINED or set_aside.reason != _ST.SET_ASIDE_REASON:
+        return []
+    cell = subject.at(Kind.CELL)
+    if cell is None:
+        return []
+    key = subject.to_key()
+    tied = [o for o in _standing(log, cell, Q.ACCIDENTAL_OWNER) if o.outcome is Outcome.DECIDED and o.value == key]
+    if len(tied) != 1:
+        return []
+    owner = tied[0]
+    got = _ST.other_reading(owner.detail, set_aside.detail)
+    if got is None:
+        return []
+    return _reopen_notes_of_sign(log, cell, key, owner, got, decider=_ST.DECIDER, reason_open=_ST.REASON_OPEN,
+                                 reason_follows=_ST.REASON_FOLLOWS, basis_first=(set_aside.id,), words=_ST.RULE_WORDS)
+
+
+def _reopen_notes_of_sign(log: Log, cell: Subject, key: str, owner: Verdict, got: Dict[str, Any], *, decider: str, reason_open: str,
+                          reason_follows: str, basis_first: Tuple[str, ...], words: str) -> List[Verdict]:
+    """ROADMAP 2.690 (rules 1 and 2, both built OFF): the notes of `cell` whose STANDING spelling is the boxed sign `owner` ties to the note
+    `key` -- that note and the later notes `apply_printed_accidental` carried it to -- each NARROWED between `got["others"]` and
+    `got["strokes"]`. Nothing where the note's own standing spelling is not that sign's (a nearer sign, an inferred letter)."""
+    sign_key = owner.subject.to_key()
+    governed = [v for v in _standing(log, cell, Q.ACCIDENTAL)
+                if v.outcome is Outcome.DECIDED and v.decider == "apply_printed_accidental" and v.value == got["strokes"]
+                and (v.detail or {}).get("accidental_glyph") == sign_key]
+    if not any(v.subject.to_key() == key for v in governed):
+        return []                               # the note's standing spelling is not this sign's: nothing of this rule's to reopen
+    out: List[Verdict] = []
+    for v in governed:
+        own = v.subject.to_key() == key
+        basis = tuple(dict.fromkeys(tuple(basis_first) + (owner.id, v.id)))
+        out.append(log.record(Verdict(
+            id=log._next_id("vrd"), subject=v.subject, quantity=Q.ACCIDENTAL, outcome=Outcome.NARROWED, value=None,
+            decider=decider, reason=reason_open if own else reason_follows, considered=basis, basis=basis,
+            candidates=(Candidate(got["others"], 1.0), Candidate(got["strokes"], 1.0)),
+            supersedes=v.id,
+            detail={"strokes_alteration": got["strokes"], "others_alteration": got["others"], "accidental_glyph": sign_key,
+                    "sign_before": key, "strokes_why": got["strokes_why"], "strokes_margin": got["strokes_margin"],
+                    "ink_candidates": got["ink_candidates"], "bowl_h_sp": got.get("bowl_h_sp"), "upright_sp": got.get("upright_sp"),
+                    "printed": bool((v.detail or {}).get("printed")), "read_from": "ink", "rule": words})))
+    return out
+
+
+def _narrow_boxed_sign_by_its_size(log: Log, owner: Verdict, reader, *, decider: str, reason_open: str, reason_follows: str,
+                                   words: str) -> List[Verdict]:
+    """ROADMAP 2.690 rules 2 and 3 (both built OFF; the callers return [] switched off): `reader` (a pure function of
+    `sign_two_readings`) is given the tied sign's own figures and HOW MANY boxed signs are tied to its note -- it answers only for a
+    note with one -- and where it names another sign the notes whose standing spelling is that sign's are reopened."""
+    if owner.outcome is not Outcome.DECIDED or not isinstance(owner.value, str):
+        return []
+    head = Subject.from_key(owner.value)
+    cell = head.at(Kind.CELL)
+    if cell is None:
+        return []
+    tied = [o for o in _standing(log, cell, Q.ACCIDENTAL_OWNER) if o.outcome is Outcome.DECIDED and o.value == owner.value]
+    got = reader(owner.detail, signs_on_the_note=len(tied))
+    if got is None:
+        return []
+    return _reopen_notes_of_sign(log, cell, owner.value, owner, got, decider=decider, reason_open=reason_open,
+                                 reason_follows=reason_follows, basis_first=(), words=words)
+
+
+@rule(consequence=Consequence.NARROW_FLAT_BOWL_TOO_TALL,
+      cause=Q.ACCIDENTAL_OWNER, effect=Q.ACCIDENTAL, scope=Kind.GLYPH,
+      bound="Files a NARROWING only, between the flat a note's one boxed sign was read as by its strokes -- one upright and a bowl taller "
+            "than a flat's -- and the other sign the detector's class names for that box, on that note and on the later notes of the SAME "
+            "CELL whose standing spelling was carried from that very sign. Never decides, never moves, adds or re-pitches a note, never "
+            "touches a note whose standing spelling is not that boxed sign's, never where two boxed signs are tied to the note, never "
+            "where the detector names a flat too, never a key-signature mark, never leaves the cell.")
+def narrow_flat_bowl_too_tall(log: Log, subject: Subject, owner: Verdict) -> List[Verdict]:
+    """ROADMAP 2.690 rule 2 (switch `OMR_FLAT_BOWL_TOO_TALL`, ON since landing run 11, 2026-12-27: returns [] switched off). The strokes called this boxed sign a FLAT
+    on one upright with a "bowl" far taller than a flat's bowl -- a natural or a sharp that lost an upright leaves exactly that. Where the
+    detector names another sign two signs fit, so the flat `apply_printed_accidental` wrote no longer FOLLOWS: NARROWED here, chosen by INFER
+    (`inferences.choose_flat_bowl_too_tall`, labelled). The figures, the nevers and the ink/box of every value: `sign_two_readings`.
+
+    ⚠️ Registered after `apply_printed_accidental` on the same cause, so every boxed sign's spelling and carry are on the record when it
+    runs (rules run one after another over all signs). A sign read from the page's ink before a later note (`apply_sign_read_before_its_note`,
+    which runs after) supersedes the narrowing on that note: a nearer sign governs."""
+    from . import sign_two_readings as _ST
+    if not _ST.tall_bowl_enabled():
+        return []
+    return _narrow_boxed_sign_by_its_size(log, owner, _ST.flat_bowl_too_tall, decider=_ST.TALL_DECIDER, reason_open=_ST.TALL_REASON_OPEN,
+                                          reason_follows=_ST.TALL_REASON_FOLLOWS, words=_ST.TALL_RULE_WORDS)
+
+
+@rule(consequence=Consequence.NARROW_SHARP_UPRIGHTS_TOO_SHORT,
+      cause=Q.ACCIDENTAL_OWNER, effect=Q.ACCIDENTAL, scope=Kind.GLYPH,
+      bound="Files a NARROWING only, between the sharp a note's one boxed sign was read as by its strokes -- two level uprights shorter than "
+            "a sharp's -- and the other sign the detector's class names for that box, on that note and on the later notes of the SAME CELL "
+            "whose standing spelling was carried from that very sign. Never decides, never moves, adds or re-pitches a note, never touches "
+            "a note whose standing spelling is not that boxed sign's, never where two boxed signs are tied to the note, never where the "
+            "detector names a sharp too, never a key-signature mark, never leaves the cell.")
+def narrow_sharp_uprights_too_short(log: Log, subject: Subject, owner: Verdict) -> List[Verdict]:
+    """ROADMAP 2.690 rule 3 (switch `OMR_SHARP_UPRIGHTS_TOO_SHORT`, ON since landing run 11, 2026-12-27: returns [] switched off). The strokes called this boxed sign a
+    SHARP on two level uprights no taller than a natural's -- a natural whose uprights lost their stagger leaves exactly that. Where the
+    detector names another sign two signs fit, so the sharp `apply_printed_accidental` wrote no longer FOLLOWS: NARROWED here, chosen by
+    INFER (`inferences.choose_sharp_uprights_too_short`, labelled). The figures, the nevers and the ink/box of every value:
+    `sign_two_readings`. Registered after `apply_printed_accidental` on the same cause, as rule 2 is and for the same reason."""
+    from . import sign_two_readings as _ST
+    if not _ST.short_uprights_enabled():
+        return []
+    return _narrow_boxed_sign_by_its_size(log, owner, _ST.sharp_uprights_too_short, decider=_ST.SHORT_DECIDER, reason_open=_ST.SHORT_REASON_OPEN,
+                                          reason_follows=_ST.SHORT_REASON_FOLLOWS, words=_ST.SHORT_RULE_WORDS)
 
 
 @rule(consequence=Consequence.NAME_PART,

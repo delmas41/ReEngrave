@@ -4,10 +4,13 @@
  "n_per_plate": 8,
  "record_tag": "20261029-night",
  "retagged": "ROADMAP 2.244: the pages were drawn from 20261020-night (seed and pages unchanged, not re-drawn); record_tag now names the night they replay.",
- "method": "random.Random(seed); for plate in (litolff, brahms): sorted(rng.sample(sorted(candidates), n))",
+ "method": "random.Random(seed); for plate in (litolff, brahms): sorted(rng.sample(sorted(candidates), n)) (the litolff pages were drawn on the pocket scan and carried to the full-size scan by place, ROADMAP 2.689; see plates.litolff.carried)",
  "plates": {
   "litolff": {
+   "edition": "imslp575951",
+   "record_tag": "20261226-night",
    "candidates": [
+    0,
     1,
     2,
     3,
@@ -22,22 +25,123 @@
     12,
     13,
     14,
-    15,
-    16
+    15
    ],
    "pages": [
-    2,
-    4,
-    6,
+    1,
+    3,
+    5,
+    7,
     8,
     9,
     10,
-    11,
-    16
+    15
    ],
    "context_pages": [
-    1
-   ]
+    0
+   ],
+   "carried": {
+    "what": "ROADMAP 2.689, 2026-12-26. Sean: \"Did we regather the pocket size again today? I only want the larger version\"; asked \"Drop the pocket Litolff from landing checks too, so it is never read again?\": \"Drop it entirely\". The litolff plate is now the FULL-SIZE Litolff scan imslp575951. The sample was NOT re-drawn: the same eight pages (and the same opening page) are carried BY PLACE from the pocket scan imslp984073 to the full-size scan of the same engraving, where full-size pdf page = pocket pdf page - 1.",
+    "pocket_pages": [
+     2,
+     4,
+     6,
+     8,
+     9,
+     10,
+     11,
+     16
+    ],
+    "pocket_context_pages": [
+     1
+    ],
+    "pocket_candidates": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16
+    ],
+    "pocket_to_fullsize": {
+     "2": 1,
+     "4": 3,
+     "6": 5,
+     "8": 7,
+     "9": 8,
+     "10": 9,
+     "11": 10,
+     "16": 15,
+     "1": 0
+    },
+    "verified": "each pair checked from the pages themselves, three ways: (1) the PDF rasters alone (no pipeline): each pocket page, cropped to its ink and brought to one size, correlates best with exactly the full-size page P-1 among all 17 full-size pages (r 0.86-0.97; the runner-up never above 0.48); (2) the systems, staves per system and bars per staff of the full-size 20261226-night read equal the pocket 20261220-night read's on every page pair 1->0 .. 16->15; (3) the place map (data/plate-maps/imslp984073-to-imslp575951/pN.json, ROADMAP 2.606) fits every pair from both scans' staff-line and barline ink (worst residual 0.36 staff space) and refuses a wrong pair.",
+    "raster_match": {
+     "1": {
+      "best": 0,
+      "best_r": 0.894,
+      "runner_up": 10,
+      "runner_up_r": 0.1
+     },
+     "2": {
+      "best": 1,
+      "best_r": 0.952,
+      "runner_up": 6,
+      "runner_up_r": 0.283
+     },
+     "4": {
+      "best": 3,
+      "best_r": 0.931,
+      "runner_up": 11,
+      "runner_up_r": 0.333
+     },
+     "6": {
+      "best": 5,
+      "best_r": 0.866,
+      "runner_up": 7,
+      "runner_up_r": 0.3
+     },
+     "8": {
+      "best": 7,
+      "best_r": 0.861,
+      "runner_up": 5,
+      "runner_up_r": 0.185
+     },
+     "9": {
+      "best": 8,
+      "best_r": 0.968,
+      "runner_up": 15,
+      "runner_up_r": 0.441
+     },
+     "10": {
+      "best": 9,
+      "best_r": 0.974,
+      "runner_up": 15,
+      "runner_up_r": 0.377
+     },
+     "11": {
+      "best": 10,
+      "best_r": 0.937,
+      "runner_up": 2,
+      "runner_up_r": 0.285
+     },
+     "16": {
+      "best": 15,
+      "best_r": 0.969,
+      "runner_up": 8,
+      "runner_up_r": 0.478
+     }
+    }
+   }
   },
   "brahms": {
    "candidates": [
@@ -84,5 +188,6 @@
    ]
   }
  },
- "context": "each plate also loads its OPENING page (the first candidate): the meter / key / clef printed there are inherited by every later bar (a change HOLDS until the printed return), and a slice without it cannot size a whole rest. Context pages are loaded but never counted."
+ "context": "each plate also loads its OPENING page (the first candidate): the meter / key / clef printed there are inherited by every later bar (a change HOLDS until the printed return), and a slice without it cannot size a whole rest. Context pages are loaded but never counted.",
+ "retagged_2689": "ROADMAP 2.689 (2026-12-26): the litolff plate replays its own night, plates.litolff.record_tag (lane_report.PLATES['litolff']['default_tag']); record_tag above is Brahms's (lane_report.DEFAULT_TAG)."
 }

@@ -212,8 +212,12 @@ class TestKnownCases(_Built):
         r = self.note("Flute", 91, 0.0, "Eb6")
         g = r["pitch"]["GATHER"]["place"]
         self.assertEqual(g["j"], NJ.OPEN_WITH)
+        # The readers are DERIVED from the declared `wants` of the place decisions. Since ROADMAP 2.685 (landing run 11, 2026-12-27)
+        # `adjudicate_notehead_position` also declares `Q.NOTEHEAD_STAFF_POSITION` (the box-place row it reads for the stem walk), so the
+        # GATHER place reader at this head is shown and judged too -- WRONG here, as its ink twin is.
         self.assertEqual({x["quantity"]: x.get("j") for x in g["readers"] if x.get("j") in (NJ.RIGHT, NJ.WRONG)},
-                         {"notehead_staff_position_ink": NJ.WRONG, "far_head_ledger_position": NJ.RIGHT, "far_head_owner_ledger": NJ.RIGHT})
+                         {"notehead_staff_position": NJ.WRONG, "notehead_staff_position_ink": NJ.WRONG,
+                          "far_head_ledger_position": NJ.RIGHT, "far_head_owner_ledger": NJ.RIGHT})
         self.assertEqual(r["first"]["pitch"]["right"], "ADJUDICATE")
         self.assertEqual(r["story"]["pitch"], "open or unread at GATHER, settled right at ADJUDICATE")
 

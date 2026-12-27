@@ -55,6 +55,10 @@ class Consequence(str, Enum):
     #: own ink before a note that had none: that note and every later note of the same letter and octave in the bar carries it, as a boxed
     #: sign's does.
     APPLY_SIGN_READ_BEFORE_ITS_NOTE = "apply_sign_read_before_its_note"
+    NARROW_BY_ANOTHER_STAFFS_SIGN = "narrow_by_another_staffs_sign"   # ROADMAP 2.669 rule 2 (OMR_OTHER_STAFF_SIGN, ON since landing run 11, 2026-12-27)
+    NARROW_SIGN_TWO_READINGS = "narrow_sign_two_readings"             # ROADMAP 2.690 rule 1 (OMR_SIGN_TWO_READINGS, ON since landing run 11, 2026-12-27)
+    NARROW_FLAT_BOWL_TOO_TALL = "narrow_flat_bowl_too_tall"           # ROADMAP 2.690 rule 2 (OMR_FLAT_BOWL_TOO_TALL, ON since landing run 11, 2026-12-27)
+    NARROW_SHARP_UPRIGHTS_TOO_SHORT = "narrow_sharp_uprights_too_short"  # ROADMAP 2.690 rule 3 (OMR_SHARP_UPRIGHTS_TOO_SHORT, ON since landing run 11, 2026-12-27)
     #: ROADMAP 2.671 (switch OMR_PART_TRANSPOSITION_FROM_ITS_NAME, default ON, landed 2026-12-26: its cause is never filed with the switch at 0). The pitch a staff's own name
     #: prints, or the one last printed for its part, gives the staff its transposition; a woodwind's key signature must agree.
     CARRY_PART_TRANSPOSITION = "carry_part_transposition"
@@ -192,6 +196,10 @@ DOWNHILL: Tuple[str, ...] = (
     # ROADMAP 2.653, AFTER `Q.ACCIDENTAL_OWNER` ON PURPOSE: the sign read from the page's ink is ADD-ONLY, so its rule runs after every boxed
     # sign's and supersedes only what a boxed sign carried onto a note standing after it. Never filed with its switch unset.
     Q.SIGN_BEFORE_NOTE,
+    # ROADMAP 2.669 rule 2 (OMR_OTHER_STAFF_SIGN, ON since landing run 11, 2026-12-27), AFTER EVERY SIGN ON PURPOSE: `narrow_by_another_staffs_sign`'s cause is the
+    # system's onset columns (ADJUDICATE; the beat at which another staff's sign is a witness), and it may narrow a note only once every
+    # boxed sign, its carry and every sign read from the ink have been applied, so a sign of the note's own always governs first.
+    Q.ONSET_COLUMN,
     Q.ACCIDENTAL,
     # ⚠️ ROADMAP 2.344 r2, AFTER `Q.ACCIDENTAL` ON PURPOSE: `settle_arc_by_sounding`'s cause is an arc's kind (waiting for what its two notes sound) and what it reads is each
     # head's PITCH and ALTERATION, which the rules above file -- it must run after all of them. It writes the arc's kind and the tie's pair.

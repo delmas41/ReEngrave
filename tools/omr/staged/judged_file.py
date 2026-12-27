@@ -11,7 +11,7 @@ changes another; the third measure must read the thing the lane changes -- the f
 
 WHAT IT READS. The traced export (`lane_report.traced_export`: every `<note>` carries `rg="glyph/<page>/<system>/<staff>/<cell>/<n>"`,
 a whole-bar rest written from a cell's verdict carries `rg="cell/<page>/<system>/<staff>/<cell>"`) and the page box of each stamp (the arm's
-`.symbols.json` hosts, or the record's glyph boxes). Sean's answers are the committed judged index (`judged.INDEX_PATH`), nothing else.
+`.symbols.json` hosts, or the record's glyph boxes). Sean's answers are the committed judged index (`judged.load_index()`: `judged.INDEX_PATH` plus the Litolff answers carried to the full-size scan, ROADMAP 2.689), nothing else.
 
 HOW AN ANSWER IS PLACED (CLAUDE.md s6: by PLACE, never by glyph id alone). The tile's `position` (page, system, staff, cell, page box), else
 the cell its glyph key names with a MARK-sized page box (the old galleries kept the key and the box). A written note is AT that place when its
@@ -516,15 +516,29 @@ def load_boxes(xml_path: pathlib.Path, symbols: Optional[str], record: Optional[
     raise SystemExit("no page boxes for %s: give --symbols (the arm's .symbols.json, which `lane_report` writes beside its file) or --record" % xml_path)
 
 
+#: one staff space (px at 600 dpi) of the scan each judged document's answers sit on (an arc's search margin). ROADMAP 2.689: `litolff`
+#: rows are his answers on the POCKET scan (fixtures only); `litolff-fullsize` rows are those answers carried to the full-size scan.
+UNIT_OF_DOC = {"litolff": 15.75}
+
+
+def unit_of(doc: str) -> float:
+    if doc in UNIT_OF_DOC:
+        return UNIT_OF_DOC[doc]
+    for plate, d in L.PLATES.items():
+        if L.judged_doc(plate) == doc or plate == doc:
+            return d["unit"]
+    raise KeyError(doc)
+
+
 def score_file(xml_path: pathlib.Path, doc: str, symbols: Optional[str] = None, record: Optional[str] = None,
                fault: Optional[str] = None, index_path: Optional[pathlib.Path] = None) -> Dict[str, Any]:
-    idx = json.loads((index_path or J.INDEX_PATH).read_text())
+    idx = J.load_index(index_path)
     boxes = load_boxes(xml_path, symbols, record)
     xml = xml_path.read_text()
     if fault:
         kind, _, n = fault.partition(":")
         xml = plant(xml, kind, every=int(n or 0))
-    rep = score_view(read_view(xml, boxes), idx, doc, L.PLATES[doc]["unit"])
+    rep = score_view(read_view(xml, boxes), idx, doc, unit_of(doc))
     rep["file"] = str(xml_path)
     rep["fault"] = fault
     return rep
@@ -532,6 +546,7 @@ def score_file(xml_path: pathlib.Path, doc: str, symbols: Optional[str] = None, 
 
 def run(a: argparse.Namespace) -> int:
     files = [pathlib.Path(f) for f in a.files]
+    a.doc = L.judged_doc(a.doc)      # ROADMAP 2.689: `litolff` is the full-size scan -- his answers carried there (`litolff-fullsize`)
     syms = list(a.symbols or [])
     reps = []
     for i, f in enumerate(files):
@@ -551,7 +566,8 @@ def run(a: argparse.Namespace) -> int:
 
 def add_arguments(s: argparse.ArgumentParser) -> None:
     s.add_argument("files", nargs="+", help="the exported MusicXML (traced: notes carry rg stamps); two files: OFF then ON")
-    s.add_argument("--doc", required=True, choices=sorted(L.PLATES))
+    s.add_argument("--doc", required=True, choices=sorted(set(L.PLATES) | {J.FULLSIZE_DOC}),
+                   help="litolff = the full-size Litolff scan (his answers carried there, ROADMAP 2.689) | brahms")
     s.add_argument("--symbols", action="append", help="the page boxes: an arm's .symbols.json (default: the file's own sibling), once per file")
     s.add_argument("--record", help="or: a record whose gathered boxes the stamps name")
     s.add_argument("--list", action="store_true", help="print every answer with its status")

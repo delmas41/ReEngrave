@@ -287,3 +287,55 @@ carried from, pocket pages rebuilt, the full-size pages re-carried:
   a sign he cannot read on the pocket score is asked again on the full-size print.
 - Violin bar 95 (full-size p3): no change; the truth already ends on `Ab5!`.
 Nothing else in the truth moved (four event lines, two per printing).
+
+## 2026-12-26 late -- Litolff page 2 / full-size page 1 Bassoons bar 18 has no `p`
+
+Sean, on a large tile of Clarinets and Bassoons bars 17-19 (full-size print), asked whether
+the Bassoons have a `p` in bar 18: "Bar 18 it looks like not ..." (DECISIONS 2026-12-26;
+page fact "A part coming in after rests has its dynamic restated"). The `p cresc.` printed
+between the staves is the Clarinets'. Recorded as a later answer on pocket p2 tile 27
+(marks `cresc.@0 p@0` -> `cresc.@0`), rebuilt and re-carried; only that marks line moved
+in each printing. His 12-12 "Tile 27 is correct" was given on a pocket tile where the
+shared `p cresc.` sat between the two staves.
+
+## 2026-12-26 late -- Litolff page 9 / full-size page 8 Timpani bar 249 has no `pp`
+
+Sean, on a large tile of Trumpets and Timpani bars 247-250 (full-size print), asked whether
+the Timpani have a `pp` in bar 249: "Ff". OURS (the manager's, put back to him): no `pp`;
+the Timpani are still `ff` from bar 248, nothing printed under 249. Recorded as a later
+answer on pocket p9 tile 60 (marks `fermata@0 pp@0 tr@0` -> `fermata@0 tr@0`), rebuilt and
+re-carried; only that marks line moved in each printing. The `pp` had come from our 12-17
+fill and was not in his words on tile 60 ("just the low E, and then above it is a small
+TR"): a mark our sheet drew that he did not mention was taken as his.
+
+## 2026-12-26 late -- Litolff page 4 / full-size page 3 Clarinet bar 102 is `ff`
+
+Sean, on a large tile of Clarinets and Bassoons bars 101-103 (full-size print, the dynamic
+under the Clarinet staff boxed), asked `ff` or `f`: "Ff" (DECISIONS dd8f6153d). Recorded as
+a later answer on pocket p4 tile 176 (marks `f@0 slur-stop@1.5` -> `ff@0 slur-stop@1.5`),
+rebuilt and re-carried; only that marks line moved in each printing. With Bassoons 18 and
+Timpani 249 this closes the three carried dynamics doubts; all three were marks on our
+sheet that his "correct" or note-only answers let stand.
+
+## 2026-12-26 late -- Brahms page 4 Timpani bar 68 has no diminuendo
+
+Sean, on a large tile of Trumpets, Timpani and Violins bars 67-69 with the small `>` between
+the Timpani and Violin I boxed, asked whose it is: "Accent" (DECISIONS aee565171). OURS (the
+manager's): it is Violin I's accent, already in the truth. Later answer on brahms-p4 tile 57
+(marks `f@1.5 staccato@1.5 hairpin-dim@1.5 hairpin-stop@2` -> `f@1.5 staccato@1.5`),
+rebuilt; only that marks line moved. Lesson: on 12-17 our interpretation turned his "a small
+hairpin decres after the F mark" into a Timpani hairpin; a small `>` between two staves can
+be the other staff's accent, and is asked on a large tile before it is placed.
+
+## 2026-12-26 late -- Brahms page 4 Contrabass bars 71-73 have both hairpins
+
+Sean, on a large tile of Viola, Cello and Contrabass bars 71-73 with the two hairpins under
+the Contrabass boxed (A in 71, B from 72 into 73): "Yes, both" (DECISIONS 651a5c9c7). Later
+answers on brahms-p4 tiles 202-204 give the Contrabass the Cello's hairpin marks
+(71 `hairpin-cresc-cont@0 hairpin-stop@1.5`, 72 `hairpin-cresc@1.5`, 73
+`hairpin-cresc-cont@0 hairpin-stop@2.8`); rebuilt, only those three marks lines moved.
+Hairpin A's start was not on his tile: bar 70 already holds `hairpin-cresc@1.5` from tile
+201, and a print crop of bars 70-73 shows the wedge opening under the dotted-quarter C after
+the `p`, as in the Cello; kept. Not changed, noted: bar 72's `slur-start@1` sits on the
+eighth rest (the D-flat is at 1.5, where the Cello's slur starts, and where the print's slur
+begins) -- a fill slip of ours, to be put to Sean before it is moved.

@@ -28,8 +28,8 @@ id alone (twins).
 WHAT IT CANNOT SEE is printed with every report (`covered_lines`): the pages of Sean's truth that the file holds, the pages it does not,
 the kinds a bar's answer does not sweep, and everything on every page he has not answered.
 
-    python3 -m tools.omr.staged.bar_truth score FILE.musicxml --plate litolff [--page 2]
-    python3 -m tools.omr.staged.bar_truth compare OFF.musicxml ON.musicxml --plate litolff [--json OUT]
+    python3 -m tools.omr.staged.bar_truth score FILE.musicxml --plate litolff-fullsize|brahms [--page 2]
+    python3 -m tools.omr.staged.bar_truth compare OFF.musicxml ON.musicxml --plate litolff-fullsize|brahms [--json OUT]
     python3 -m tools.omr.staged.bar_truth naturals SYMBOLS.json            # the 12 naturals against an arm's written notes
     python3 -m tools.omr.staged.bar_truth refresh                          # re-copy the answered bars from the 2.448 session's branch
 """
@@ -64,8 +64,21 @@ OUR_BLUE_REASON_WORDS = frozenset({"tie or slur: follows a guessed note", "slur 
 #: ROADMAP 2.628 r2: the blue words that FLAG a guessed header fact -- "clef" (2.481 / 2.628) and "key" (2.380's guessed key change, 2.628 r2's filled key).
 #: Ours, never printed on the page: not a word of his, so neither right nor wrong nor extra; counted on their own line (`guess_flags_in`).
 GUESS_FLAG_WORDS = frozenset({"clef", "key"})
-EDITION_OF = {"litolff": "imslp984073", "brahms": "imslp317803"}
+#: A plate is named by the truth it scores against (`data/hand-truth/bars/<edition>/`). ROADMAP 2.606 / 2.689: `litolff-fullsize` is
+#: the full-size Litolff scan (imslp575951, ~31 px a staff space), his seven pages carried there by place; `litolff` is the POCKET scan
+#: of the same engraving (imslp984073, ~16 px; full-size pdf page N = pocket page N+1), which is dropped (Sean 2026-12-26: "Drop it
+#: entirely"): its name stays for the fixtures cut from it, and the command line refuses it.
+EDITION_OF = {"litolff": "imslp984073", "brahms": "imslp317803", "litolff-fullsize": "imslp575951"}
 PLATE_OF_EDITION = {v: k for k, v in EDITION_OF.items()}
+#: plates the command line refuses, with what to say instead
+DROPPED_PLATES = {"litolff": "--plate litolff names Sean's bars on the POCKET Litolff scan (imslp984073), which is dropped (Sean 2026-12-26: "
+                             "\"Drop it entirely\"; ROADMAP 2.689); a file read from the full-size scan (imslp575951) is scored with "
+                             "--plate litolff-fullsize"}
+
+
+def refuse_dropped(plate: str) -> Optional[str]:
+    """The plain refusal for a plate no command scores any more (None = the plate is scored)."""
+    return DROPPED_PLATES.get(plate)
 
 #: the kinds, in the order a report lists them
 EVENT_KINDS = ("pitch", "value", "rest", "extra", "tie", "slash")
@@ -2676,6 +2689,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     r = sub.add_parser("refresh")
     r.add_argument("--no-fetch", action="store_true")
     a = ap.parse_args(argv)
+    if refuse_dropped(getattr(a, "plate", None) or ""):      # ROADMAP 2.689: never a pocket score, and never a full-size file against pocket truth
+        print("REFUSED: %s" % refuse_dropped(a.plate), file=sys.stderr)
+        return 2
     if a.cmd == "refresh":
         ch = refresh(fetch=not a.no_fetch)
         print("bar truth refreshed from %s: %s" % (SESSION_BRANCH, ", ".join(ch) or "no change"))

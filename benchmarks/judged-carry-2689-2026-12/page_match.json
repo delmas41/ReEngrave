@@ -1,0 +1,74 @@
+{
+ "1": {
+  "best": 0,
+  "best_r": 0.894,
+  "runner_up": 10,
+  "runner_up_r": 0.1,
+  "expected": 0,
+  "ok": true
+ },
+ "2": {
+  "best": 1,
+  "best_r": 0.952,
+  "runner_up": 6,
+  "runner_up_r": 0.283,
+  "expected": 1,
+  "ok": true
+ },
+ "4": {
+  "best": 3,
+  "best_r": 0.931,
+  "runner_up": 11,
+  "runner_up_r": 0.333,
+  "expected": 3,
+  "ok": true
+ },
+ "6": {
+  "best": 5,
+  "best_r": 0.866,
+  "runner_up": 7,
+  "runner_up_r": 0.3,
+  "expected": 5,
+  "ok": true
+ },
+ "8": {
+  "best": 7,
+  "best_r": 0.861,
+  "runner_up": 5,
+  "runner_up_r": 0.185,
+  "expected": 7,
+  "ok": true
+ },
+ "9": {
+  "best": 8,
+  "best_r": 0.968,
+  "runner_up": 15,
+  "runner_up_r": 0.441,
+  "expected": 8,
+  "ok": true
+ },
+ "10": {
+  "best": 9,
+  "best_r": 0.974,
+  "runner_up": 15,
+  "runner_up_r": 0.377,
+  "expected": 9,
+  "ok": true
+ },
+ "11": {
+  "best": 10,
+  "best_r": 0.937,
+  "runner_up": 2,
+  "runner_up_r": 0.285,
+  "expected": 10,
+  "ok": true
+ },
+ "16": {
+  "best": 15,
+  "best_r": 0.969,
+  "runner_up": 8,
+  "runner_up_r": 0.478,
+  "expected": 15,
+  "ok": true
+ }
+}

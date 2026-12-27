@@ -74,13 +74,71 @@ ORANGE = (255, 140, 0)
 DEFAULT_TAG = "20261029-night"
 
 #: The acceptance scan plates (docs/measuring.md §1). `unit` = one staff space in px at 600 dpi (tile window and the
-#: pairing tolerance).
+#: pairing tolerance). `edition` = the scan the plate IS (a slice, record or saved baseline of another scan is refused);
+#: `truth_plate` / `judged_doc` = the plate's name in `bar_truth` and `judged` (his answered bars and tiles ON THIS SCAN);
+#: `slices` = the folder name of its per-page slices (never the name an older scan's slices sit under); `default_tag` = the
+#: night this plate replays when the run uses `DEFAULT_TAG` (no `--tag` given).
+#: ROADMAP 2.689 (Sean 2026-12-26: "Drop it entirely"): the `litolff` plate is the FULL-SIZE Litolff scan imslp575951 -- the
+#: same engraving as the pocket scan imslp984073 it replaced, page for page (full-size pdf page N = pocket page N+1). Its
+#: unit is MEASURED on that scan: the median staff space of the 331 staves of the 20261226-night record is 30.75 px (the
+#: pocket scan's was 15.75). The pocket scan is not read, gathered or used as a control anywhere.
 PLATES: Dict[str, Dict[str, Any]] = {
-    "litolff": dict(id="beethoven5-litolff", record="beethoven5-litolff-mvt1-whole-{tag}.record.json", unit=15.75,
-                    pdf="editions/beethoven/symphony-5-op67/beethoven--symphony-5-op67--henry-litolff-s-verlag-1870--imslp984073.pdf"),
+    "litolff": dict(id="beethoven5-litolff-fullsize", record="beethoven5-litolff-fullsize-mvt1-whole-{tag}.record.json", unit=30.75,
+                    pdf="editions/beethoven/symphony-5-op67/beethoven--symphony-5-op67--henry-litolff-s-verlag-1870--imslp575951.pdf",
+                    edition="imslp575951", truth_plate="litolff-fullsize", judged_doc="litolff-fullsize", slices="litolff-fullsize",
+                    default_tag="20261226-night"),
     "brahms": dict(id="brahms1-breitkopf", record="brahms1-breitkopf-mvt1-whole-{tag}.record.json", unit=32.0,
-                   pdf="editions/brahms/symphony-1-op68/brahms--symphony-1-op68--breitkopf-hartel-brahms--imslp317803.pdf"),
+                   pdf="editions/brahms/symphony-1-op68/brahms--symphony-1-op68--breitkopf-hartel-brahms--imslp317803.pdf",
+                   edition="imslp317803", truth_plate="brahms", judged_doc="brahms"),
 }
+#: ROADMAP 2.689: the scan a saved baseline manifest WITHOUT an `edition` was read on (every manifest before 2.689). A
+#: pocket-Litolff baseline is refused by name, never compared with a full-size reading.
+LEGACY_EDITION = {"litolff": "imslp984073", "brahms": "imslp317803"}
+POCKET_LITOLFF = "imslp984073"
+POCKET_REFUSAL = ("read on the POCKET Litolff scan (imslp984073), which is dropped (Sean 2026-12-26: \"Drop it entirely\"; ROADMAP 2.689): "
+                  "the litolff plate is now the full-size scan imslp575951, and a reading of one scan is never compared with the other")
+
+
+def night_of(plate: str, tag: str) -> str:
+    """The night record `plate` replays for the run's `tag`: the plate's own `default_tag` when the run uses `DEFAULT_TAG`
+    (ROADMAP 2.689: the full-size Litolff has no 20261029 night), else `tag` as given."""
+    if tag == DEFAULT_TAG and PLATES.get(plate, {}).get("default_tag"):
+        return PLATES[plate]["default_tag"]
+    return tag
+
+
+def truth_plate(plate: str) -> str:
+    """The plate's name in `bar_truth` (his answered bars on THIS scan)."""
+    return PLATES.get(plate, {}).get("truth_plate", plate)
+
+
+def judged_doc(plate: str) -> str:
+    """The plate's document name in `judged` (his judged tiles on THIS scan; ROADMAP 2.689: carried by place for Litolff)."""
+    return PLATES.get(plate, {}).get("judged_doc", plate)
+
+
+def slices_name(plate: str) -> str:
+    return PLATES.get(plate, {}).get("slices", plate)
+
+
+def edition_of_rows(observations: Iterable[dict]) -> Optional[str]:
+    """The IMSLP edition (`imslpNNN`) a record's `document_identity` row names, or None."""
+    for o in observations:
+        if o.get("quantity") == "document_identity":
+            m = re.search(r"imslp\d+", str((o.get("detail") or {}).get("edition_path") or ""))
+            if m:
+                return m.group(0)
+    return None
+
+
+def check_edition(plate: str, observations: Iterable[dict], where: str) -> None:
+    """ROADMAP 2.689: a slice or record of another scan than the plate's own RAISES, in plain words (never a silent cross-scan compare)."""
+    want = PLATES.get(plate, {}).get("edition")
+    got = edition_of_rows(observations)
+    if want and got and got != want:
+        if got == POCKET_LITOLFF:
+            raise SystemExit("%s was %s." % (where, POCKET_REFUSAL))
+        raise SystemExit("%s is a reading of %s, not of the %s plate's scan %s" % (where, got, plate, want))
 #: Stored verdicts kept in a slice: the control (OFF vs the record) and Sean's judged answers read these.
 STORED_QUANTITIES = ("duration", "rest_is_not_a_rest", "notehead_is_not_a_notehead", "unboxed_ink_is_a_rest",
                      "notehead_is_an_eighth_rest", "arc_kind")
@@ -151,7 +209,7 @@ def record_lock(path: pathlib.Path = LOCK) -> Iterator[None]:
 
 
 def record_path(plate: str, tag: str) -> pathlib.Path:
-    return RECORDS / PLATES[plate]["record"].format(tag=tag)
+    return RECORDS / PLATES[plate]["record"].format(tag=night_of(plate, tag))
 
 
 def draw_sample(candidates: Dict[str, List[int]], seed: int, n: int) -> Dict[str, List[int]]:
@@ -227,8 +285,8 @@ def check_tag(tag: str, plates: Sequence[str], sample: Dict[str, Any]) -> None:
 def slice_dir(plate: str, tag: str) -> pathlib.Path:
     """The per-page slices of the night record `tag`; or, when `tag` is an existing DIRECTORY (2.190), that directory's `<plate>/` slices as built."""
     if os.path.isdir(tag):
-        return pathlib.Path(tag) / plate
-    return RECORDS / ("lane-report-slices-%s" % tag) / plate
+        return pathlib.Path(tag) / slices_name(plate)
+    return RECORDS / ("lane-report-slices-%s" % night_of(plate, tag)) / slices_name(plate)
 
 
 KEEP_KEYED_SLICES = 6           # keyed slices kept per (tag, plate); older ones go only when idle for SLICE_IDLE_S
@@ -246,7 +304,7 @@ def keyed_slice_dir(plate: str, pages: Sequence[int], tag: str) -> pathlib.Path:
     import hashlib
     stamp = _slice_stamp(plate, pages, tag)
     h = hashlib.sha1(json.dumps([plate, stamp], sort_keys=True).encode()).hexdigest()[:12]
-    return slice_dir(plate, tag).parent / ("%s-keyed" % plate) / h
+    return slice_dir(plate, tag).parent / ("%s-keyed" % slices_name(plate)) / h
 
 
 def _complete(d: pathlib.Path) -> bool:
@@ -372,8 +430,64 @@ def flag_homes(flag: str, root: pathlib.Path = ROOT / "tools" / "omr") -> List[s
     return hits
 
 
+_ANNOTATE_REACHED: Optional[frozenset] = None
+
+
+def _annotate_imports(path: pathlib.Path) -> List[str]:
+    """The `tools/omr/annotate/` module names a source file imports (`from ..annotate import X`, `from tools.omr.annotate import X`,
+    `from tools.omr.annotate.X import ...`, `from .X import ...` inside annotate itself, `import tools.omr.annotate.X`)."""
+    import ast
+    try:
+        tree = ast.parse(path.read_text(errors="ignore"))
+    except (OSError, SyntaxError):
+        return []
+    in_annotate = path.parent.name == "annotate"
+    out: List[str] = []
+    for node in ast.walk(tree):
+        if isinstance(node, ast.ImportFrom):
+            mod = node.module or ""
+            parts = mod.split(".") if mod else []
+            if in_annotate and node.level == 1:
+                out.extend([parts[0]] if parts else [a.name for a in node.names])
+            elif "annotate" in parts:
+                rest = parts[parts.index("annotate") + 1:]
+                out.extend(rest[:1] if rest else [a.name for a in node.names])
+        elif isinstance(node, ast.Import):
+            for a in node.names:
+                parts = a.name.split(".")
+                if "annotate" in parts and parts.index("annotate") + 1 < len(parts):
+                    out.append(parts[parts.index("annotate") + 1])
+    return out
+
+
+def annotate_reached_from_gather(root: pathlib.Path = ROOT / "tools" / "omr") -> frozenset:
+    """ROADMAP 2.674: the `annotate/*.py` files (relative to tools/omr) that the `staged/` GATHER modules reach by import, followed through
+    annotate's own imports. A switch read only in one of them acts in GATHER (a reader GATHER calls), so a replay from ADJUDICATE would
+    report a clean zero by construction. Built once per process."""
+    global _ANNOTATE_REACHED
+    if _ANNOTATE_REACHED is None:
+        ann = root / "annotate"
+        todo = [n for g in GATHER_MODULES for n in _annotate_imports(root / "staged" / g)]
+        seen: set = set()
+        while todo:
+            n = todo.pop()
+            if n in seen or not (ann / (n + ".py")).is_file():
+                continue
+            seen.add(n)
+            todo.extend(_annotate_imports(ann / (n + ".py")))
+        _ANNOTATE_REACHED = frozenset("annotate/%s.py" % n for n in seen)
+    return _ANNOTATE_REACHED
+
+
 def acts_in_gather(homes: Iterable[str]) -> bool:
-    return any(pathlib.PurePath(h).name in GATHER_MODULES and "staged" in pathlib.PurePath(h).parts for h in homes)
+    """A switch acts in GATHER when a home of it is a `staged/` GATHER module, or (ROADMAP 2.674) an `annotate/` reader those modules reach by
+    import. The cost, chosen: a switch defined in such a shared module is refused a replay from ADJUDICATE too and needs a gather -- never a
+    false clean zero."""
+    homes = list(homes)
+    if any(pathlib.PurePath(h).name in GATHER_MODULES and "staged" in pathlib.PurePath(h).parts for h in homes):
+        return True
+    reached = annotate_reached_from_gather()
+    return any(pathlib.PurePath(h).as_posix() in reached for h in homes)
 
 
 def decide_from(requested: str, flags: Sequence[Tuple[str, str, str]], allow_unknown: bool,
@@ -730,7 +844,9 @@ def run_arm(plate: str, arm: str, flags: Sequence[Tuple[str, str, str]], mode: s
     gather_prov: Dict[str, Any] = {}
     if mode == "adjudicate":
         from .review import rerun as RR
-        rec = load_slices(sample_slice_dir(plate, tag))
+        sd = sample_slice_dir(plate, tag)
+        rec = load_slices(sd)
+        check_edition(plate, rec["observations"], "the slice %s" % sd)      # ROADMAP 2.689: never a pocket slice under the full-size plate
         stored = _live(rec["verdicts"], ("duration", "rest_is_not_a_rest"))
         boxes = glyph_boxes(rec["observations"])
         glyph_obs = [o for o in rec["observations"] if o.get("quantity") == "glyph_box"]
@@ -746,6 +862,7 @@ def run_arm(plate: str, arm: str, flags: Sequence[Tuple[str, str, str]], mode: s
         if "record" not in result:
             result = {"record": result, "summary": {}}
         obs = result["record"]["observations"]
+        check_edition(plate, obs, "the gathered record %s" % gather_record)      # ROADMAP 2.689
         boxes = glyph_boxes(obs)
         glyph_obs = [o for o in obs if o.get("quantity") == "glyph_box"]
     vs = result["record"]["verdicts"]
@@ -789,6 +906,7 @@ def run_arm(plate: str, arm: str, flags: Sequence[Tuple[str, str, str]], mode: s
                seconds_export=round(time.time() - t1, 1))
     from .one_test import arm_fingerprint     # ROADMAP 2.244: what this arm was built from (a combined run refuses a mix)
     out["fingerprint"] = arm_fingerprint(plate, mode, tag, count_pages, gather_prov, [f[0] for f in flags])
+    out["edition"] = PLATES.get(plate, {}).get("edition")       # ROADMAP 2.689: the scan this arm read
     (work / (stem + ".symbols.json")).write_text(json.dumps(out, default=str))
     return out
 
@@ -1002,7 +1120,7 @@ def judged_moves(off_rec: pathlib.Path, on_rec: pathlib.Path, doc: str,
     """Sean's judged tiles scored against the OFF and the ON mini-records (tools.omr.staged.judged, one scorer). With the
     arms' written hosts, each right->wrong / right->lost is then attached to its PLACE (`by_place`, ROADMAP 2.211)."""
     from . import judged as J
-    idx = json.loads((index_path or J.INDEX_PATH).read_text())
+    idx = J.load_index(index_path)
     a = J.score(idx, off_rec, doc)
     b = J.score(idx, on_rec, doc)
     out = compare_judged(a["tiles"], b["tiles"])
@@ -1039,6 +1157,11 @@ def _right_value(h: dict, want: float) -> bool:
     return b is not None and (abs(b - want) < 1e-6 or abs(base - want) < 1e-6)
 
 
+def _J():
+    from . import judged as J
+    return J
+
+
 def written_moves(rep: Dict[str, Any], idx: Dict[str, Any], doc: str, page_boxes, recs: Tuple[pathlib.Path, pathlib.Path],
                   off_hosts: Sequence[dict], on_hosts: Sequence[dict]) -> Dict[str, Any]:
     """Judged note VALUES scored from what EXPORT WROTE at the place, plain or blue alike (the lane-scorer-blue fix). The verdict
@@ -1049,18 +1172,19 @@ def written_moves(rep: Dict[str, Any], idx: Dict[str, Any], doc: str, page_boxes
     ON right -> `better`; each row says whether the ON note is blue (`blue`) and how it was found (`source: written`).
     A row the verdict scorer already put in `worse` / `better` is kept as it is, with `blue` added."""
     rows = [r for r in idx["tiles"] if not r.get("followup") and r.get("doc") == doc and r.get("subject_kind") == "glyph"
-            and r.get("answer_kind") == "duration" and r.get("value") is not None and r.get("subject")]
+            and r.get("answer_kind") == "duration" and r.get("value") is not None
+            and (r.get("subject") or (_J().row_place(r) is not None and not r.get("subjects")))]     # ROADMAP 2.689: a carried row has a place, no key
     out = dict(rep)
     if not rows:
         return out
-    subs = {r["subject"] for r in rows}
+    subs = {r["subject"] for r in rows if r.get("subject")}
     boxes: Dict[str, Sequence[float]] = dict(page_boxes(recs[1], subs))
     for s_, b_ in page_boxes(recs[0], subs).items():
         boxes.setdefault(s_, b_)
     worse, better = list(rep.get("worse", ())), list(rep.get("better", ()))
     have = {"worse": {(w["item"], w["tile"]): w for w in worse}, "better": {(w["item"], w["tile"]): w for w in better}}
     for r in rows:
-        sub = r["subject"]
+        sub = r.get("subject")
         off_h = host_for_row(off_hosts, r, sub, boxes.get(sub))
         if off_h is None or off_h["kind"] != "note" or place_of(off_h) is None:
             continue
@@ -1169,7 +1293,7 @@ def invented_moves(rep: Dict[str, Any], idx: Dict[str, Any], doc: str, boxes: Di
     for r in idx["tiles"]:
         if r.get("followup") or r.get("doc") != doc or r.get("subject_kind") != "glyph" or not says_not_a_note(r):
             continue
-        for sub in (r.get("subjects") or ([r["subject"]] if r.get("subject") else [])):
+        for sub in (r.get("subjects") or ([r["subject"]] if r.get("subject") else [None] if _J().row_place(r) is not None else [])):
             box = boxes.get(sub)
             on_h, off_h = host_for_row(on_hosts, r, sub, box), host_for_row(off_hosts, r, sub, box)
             key = (r["item"], r["tile"])
@@ -1305,7 +1429,7 @@ def judged_cover(idx: Dict[str, Any], doc: str, boxes: Dict[str, Sequence[float]
         kinds = row_speaks_to(r)
         if not kinds:
             continue
-        for sub in (r.get("subjects") or ([r["subject"]] if r.get("subject") else [])):
+        for sub in (r.get("subjects") or ([r["subject"]] if r.get("subject") else [None] if J.row_place(r) is not None else [])):
             pl = J.row_place(r) or J.key_place(sub)
             box = J.row_box(r) or (r.get("page_box") if len(r.get("page_box") or ()) == 4 else None) or boxes.get(sub)
             out.append(dict(page=pl[0] if pl else page_of(sub), cell=pl, box=list(box) if box else None, subject=sub, kinds=kinds,
@@ -1344,7 +1468,7 @@ def unjudged_for_plate(plate: str, changes: Sequence[dict], mini_rec: pathlib.Pa
                        index_path: Optional[pathlib.Path] = None) -> Dict[str, Any]:
     """`unjudged_changes` for one plate against the committed judged index (glyph keys boxed from the arm's mini-record)."""
     from . import judged as J
-    idx = json.loads((index_path or J.INDEX_PATH).read_text())
+    idx = J.load_index(index_path)
     subs = {s for r in idx["tiles"] if r.get("doc") == plate and not r.get("followup")
             for s in (r.get("subjects") or ([r["subject"]] if r.get("subject") else []))}
     return unjudged_changes(changes, judged_cover(idx, plate, J.page_boxes(mini_rec, subs)))
@@ -1573,7 +1697,7 @@ NON_READER_PATHS = (
 READER_PATHSPEC = ("tools/omr",) + tuple(":(exclude)%s" % x for x in NON_READER_PATHS)
 #: ROADMAP 2.328 r3: the page each plate's baseline also reads ALONE, flag-off, when it is saved (a page read among the whole sample is
 #: not the same reading as that page read alone: staff names and carried meter come from neighbouring pages). Overridable by --check-page.
-DEFAULT_CHECK_PAGES = {"litolff": 2, "brahms": 0}
+DEFAULT_CHECK_PAGES = {"litolff": 1, "brahms": 0}      # ROADMAP 2.689: full-size p1 = the pocket p2 it replaced, by place
 BASELINE_FILES = ("symbols.json", "mini-record.json", "musicxml")
 BASELINE_OPTIONAL = ("extra.json",)
 #: Env vars `gather_one` sets itself; not part of the comparison.
@@ -1625,9 +1749,25 @@ def save_baseline(plate: str, work: pathlib.Path, commit: str, pages: Sequence[i
             raise SystemExit("cannot save the baseline: %s is missing" % src)
     man = dict(main_commit=commit, tools_omr_tree=git_out(["rev-parse", "%s:tools/omr" % commit], repo), plate=plate,
                pages=list(pages), loaded_pages=list(loaded), tag=tag, cell_map=cell_map, cell_map_version=cell_ver,
-               env=env, flags_off=flags_off, files=files, date=date or time.strftime("%Y-%m-%d %H:%M:%S"))
+               env=env, flags_off=flags_off, files=files, date=date or time.strftime("%Y-%m-%d %H:%M:%S"),
+               edition=PLATES.get(plate, {}).get("edition"))       # ROADMAP 2.689: the scan it was read on
     (d / "manifest.json").write_text(json.dumps(man, indent=1) + "\n")
     return d
+
+
+def baseline_edition(man: Dict[str, Any]) -> Optional[str]:
+    """The scan a saved reading was read on: its manifest's `edition`, else (a manifest from before ROADMAP 2.689) the scan its plate was then."""
+    return man.get("edition") or LEGACY_EDITION.get(man.get("plate") or "")
+
+
+def edition_refusal(man: Dict[str, Any], plate: str) -> Optional[str]:
+    """ROADMAP 2.689: why a saved reading of ANOTHER scan cannot stand for this plate (None = same scan). A pocket-Litolff baseline is named."""
+    want, got = PLATES.get(plate, {}).get("edition"), baseline_edition(man)
+    if not want or got == want:
+        return None
+    if got == POCKET_LITOLFF:
+        return "this baseline was %s; make a new one (`lane_report --make-baseline`)" % POCKET_REFUSAL
+    return "this baseline was read on %s, not on the %s plate's scan %s" % (got, plate, want)
 
 
 def save_alone_check(d: pathlib.Path, plate: str, page: int, symbols: Dict[str, Any], seconds: float) -> pathlib.Path:
@@ -1651,6 +1791,9 @@ def baseline_refusals(man: Dict[str, Any], d: pathlib.Path, plate: str, pages: S
     c = man.get("main_commit") or ""
     if man.get("plate") != plate:
         why.append("the manifest is for plate %s, not %s" % (man.get("plate"), plate))
+    ed = edition_refusal(man, plate)
+    if ed:
+        why.append(ed)
     if _git(["merge-base", "--is-ancestor", c, "HEAD"], repo).returncode != 0:
         why.append("baseline commit %s is not an ancestor of this lane's HEAD" % c[:9])
     else:
@@ -2022,11 +2165,11 @@ def run_report(flags: Sequence[Tuple[str, str, str]], plates: Sequence[str], mod
     for p in plates:
         off, on = done[(p, "off")], done[(p, "on")]
         d = diff_arms(off, on, tol=0.5 * PLATES[p]["unit"])
-        jm = judged_moves(work / ("%s.off.mini-record.json" % p), work / ("%s.on.mini-record.json" % p), p,
-                          off["hosts"], on["hosts"])
-        btm = _BT.moves_for_arms(p, work / ("%s.off.musicxml" % p), work / ("%s.on.musicxml" % p), off["hosts"], on["hosts"])      # ROADMAP 2.475
+        jm = judged_moves(work / ("%s.off.mini-record.json" % p), work / ("%s.on.mini-record.json" % p), judged_doc(p),
+                          off["hosts"], on["hosts"])      # ROADMAP 2.689: his answers on THIS plate's scan
+        btm = _BT.moves_for_arms(truth_plate(p), work / ("%s.off.musicxml" % p), work / ("%s.on.musicxml" % p), off["hosts"], on["hosts"])      # ROADMAP 2.475
         all_changes[p], all_same[p] = d["changes"], d["same"]
-        un = unjudged_for_plate(p, d["changes"], work / ("%s.on.mini-record.json" % p))
+        un = unjudged_for_plate(judged_doc(p), d["changes"], work / ("%s.on.mini-record.json" % p))
         all_unjudged[p] = un["unjudged"]
         rep["plates"][p] = dict(pages=pages[p], counts=d["counts"], hosts=d["hosts"], paired=d["paired"],
                                 red_bars=[off["red_bars"], on["red_bars"]],
@@ -2185,10 +2328,16 @@ def rescore(work: pathlib.Path, plate: str, box_keyed: bool = False, drop: int =
     `box_keyed=True` is the BEFORE number (it must equal the saved report); `drop=N` plants N real losses in the ON file
     (they must show as N lost notes)."""
     arms = load_arms(work, plate, box_keyed, drop)
+    if index_path is None:      # ROADMAP 2.689: arms saved before the litolff plate became the full-size scan are refused, never re-scored
+        want = PLATES.get(plate, {}).get("edition")
+        got = arms["off"].get("edition") or LEGACY_EDITION.get(plate)
+        if want and got != want:
+            raise SystemExit("the saved arms in %s were %s" % (work, POCKET_REFUSAL if got == POCKET_LITOLFF else "read on %s, not %s" % (got, want)))
     d = diff_arms(arms["off"], arms["on"], tol=0.5 * PLATES[plate]["unit"])
     rec = (work / ("%s.off.mini-record.json" % plate), work / ("%s.on.mini-record.json" % plate))
-    jm = judged_moves(rec[0], rec[1], plate, index_path=index_path) if box_keyed else \
-        judged_moves(rec[0], rec[1], plate, arms["off"]["hosts"], arms["on"]["hosts"], index_path=index_path)
+    doc = judged_doc(plate) if index_path is None else plate      # ROADMAP 2.689: the committed answers of THIS plate's scan; a given index as it stands
+    jm = judged_moves(rec[0], rec[1], doc, index_path=index_path) if box_keyed else \
+        judged_moves(rec[0], rec[1], doc, arms["off"]["hosts"], arms["on"]["hosts"], index_path=index_path)
     return dict(counts=d["counts"], hosts=d["hosts"], paired=d["paired"], judged=jm)
 
 
