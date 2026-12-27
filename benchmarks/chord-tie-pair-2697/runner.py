@@ -20,7 +20,6 @@ jobs = []
 LIT = [("f013", 3), ("f0259", 9), ("f0259", 2), ("f078", 7), ("f078", 8), ("f0259", 5), ("f013", 1)]
 for r, p in LIT:
     for arm in ("unset", "both"): jobs.append(page(r, p, arm))
-jobs.append(page("f013", 3, "unset", out="runs_base", root=str(S / "base"), dump=False))
 for r, p in LIT: jobs.append(ink("%s/%s.gathered.json" % (F, r), r, p))
 jobs.append(dict(name="cut the fresh Brahms night record, pages 0 1 4", cmd=["python3", str(S / "mk_brn.py"), NIGHT, str(S / "brn.gathered.json")], env={}, switch=None, lock=True, need=None))
 for p in (1, 4): jobs.append(ink(NIGHT, "brn", p, need=S / "brn.gathered.json"))

@@ -24,7 +24,7 @@ if os.environ.get("LANE_DUMP"):
     _real, _real1 = CTP.pair_reading, CTP.partner_reading
     def _spy(cap, cup, heads, sp, rests=(), signed=(), never_tilt=True, consts=None):
         res = _real(cap, cup, heads, sp, rests, signed, never_tilt, consts)
-        strip = lambda c: {k: v for k, v in c.items() if k not in ("entry", "own", "twins")}
+        strip = lambda c: {k: v for k, v in c.items() if k not in ("entry", "own", "same_ink")}
         PAIRS.append(dict(rule="two", cap=dict(strip(cap), row=cap["entry"].get("row")), cup=dict(strip(cup), row=cup["entry"].get("row")),
                           heads=heads, sp=sp, rests=[list(b) for b in rests], signed=list(signed), consts=consts, result=res,
                           without_never=_real(cap, cup, heads, sp, rests, signed, False, consts)))

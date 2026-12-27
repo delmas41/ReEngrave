@@ -22,7 +22,8 @@ THE RULE, as a musician says it (the numbers stand beside the rule, never in it)
 HOW TWO IS BUILT (this module). Asked per curve, which is what "the same two notes or each curve runs level" says note by note: each of the two curves
 either joins two notes whose own ink reads ONE line or space, or runs level, or is already written a tie on those two notes. The further nevers, each a
 refusal word on the run (`chord_pair.refused`): a curve another reader DECIDED a slur is never changed (`a_curve_is_read_a_slur`); a tie already written
-is never moved (`a_written_tie_joins_other_notes`); a third curve between the same two chords (`more_than_two_curves_between_the_chords`); a head or a
+is never moved (`a_written_tie_joins_other_notes`); a third curve between the same two chords (`more_than_two_curves_between_the_chords`); two notes another curve already ties
+(`the_two_notes_are_already_tied_by_another_curve`); a head or a
 rest standing between the chords (`something_stands_between`); a column of one head or of three (`an_end_reaches_no_two_note_chord`); the second note printing its
 own accidental sign (`second_note_prints_its_own_sign`); a refusal for an accidental the binder could not read stays a refusal
 (`the_binder_could_not_read_the_accidental`); a curve that leaves the system (`system_edge`) is not asked.
@@ -589,17 +590,17 @@ def _read_pairs(I: _PageInk, curves: List[Dict[str, Any]]) -> None:
         twin = next((r for r in reps if r["side"] == c["side"] and all(abs(r["ends"][i][j] - c["ends"][i][j]) < 1.0 for i in (0, 1) for j in (0, 1))),
                     None)
         if twin is None:
-            c["twins"] = [c]
+            c["same_ink"] = [c]
             reps.append(c)
         else:
-            twin["twins"].append(c)
+            twin["same_ink"].append(c)
     by_sys: Dict[str, List[Dict[str, Any]]] = {}
     for c in reps:
         by_sys.setdefault(c["home"].rsplit("/", 1)[0], []).append(c)
     good: List[Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any], str]] = []
 
     def refuse(c: Dict[str, Any], other: Dict[str, Any], word: str, more: Optional[Dict[str, Any]] = None) -> None:
-        for t in c["twins"]:
+        for t in c["same_ink"]:
             if t["status"] == PB.ABSTAINED and not t["entry"].get(REFUSED_KEY):
                 t["entry"][REFUSED_KEY] = dict(more or {}, refused=word, partner=other["entry"].get("row"))
 
@@ -630,6 +631,9 @@ def _read_pairs(I: _PageInk, curves: List[Dict[str, Any]]) -> None:
                     else:
                         r_ = res[me["home"]]
                         refuse(me, other, str(r_.get("why")), {k: v for k, v in r_.items() if k != "ok"})
+    # the plain ties the binding itself wrote before this step, by their two notes
+    tied = {(str(e.get("start")), str(e.get("stop"))) for e in I.out
+            if e.get("status") == PB.WRITTEN and e.get("kind") == "tie" and e.get("start") and e.get("stop") and not e.get(RUN_KEY)}
     n_of: Dict[int, int] = {}
     for cap, cup, _res, _h in good:
         n_of[id(cap)] = n_of.get(id(cap), 0) + 1
@@ -642,7 +646,12 @@ def _read_pairs(I: _PageInk, curves: List[Dict[str, Any]]) -> None:
             continue
         for w in res["write"]:
             me, other = (cap, cup) if w["which"] == "cap" else (cup, cap)
-            for t in me["twins"]:
+            if any((a, b) in tied for a in w["start_keys"] for b in w["stop_keys"]):
+                # NEVER a second tie on two notes another curve already ties, and never a plain tie made a guess: the binding wrote a tie between
+                # these very two notes from another curve (Litolff p1 Horns 45-46 C5: a second traced curve at the same notes)
+                refuse(me, other, "the_two_notes_are_already_tied_by_another_curve")
+                continue
+            for t in me["same_ink"]:
                 if t["status"] != PB.ABSTAINED:
                     continue
                 e = t["entry"]
