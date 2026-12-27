@@ -572,6 +572,9 @@ NOT_A_STAGE = frozenset({
     # saved read's files (its `companion` command reads truth pages outside the frozen sample through lane_report's arm worker); files no row, names no
     # quantity, decides nothing, changes no exported byte.
     "loss_ledger.py",
+    # ROADMAP 2.676. The case book: Sean's answered bars, each with the saved GATHER rows of its slice, re-decided by the real stages in child
+    # processes (switch unset / ON) and scored against his truth; files no row, names no quantity it writes, decides nothing, changes no exported byte.
+    "case_book.py",
     # ROADMAP 2.526. Sean's judged answers scored against a written file BY PLACE (`judged score-file`), OFF -> ON: reads MusicXML, the judged index and
     # the arm's page boxes; files no row, names no quantity, decides nothing, changes no exported byte.
     "judged_file.py",
