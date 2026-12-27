@@ -1444,9 +1444,9 @@ Which edition and movement this is; scanned or engraved.
 - `mark_shape` filed by: GATHER `gather.py:_observe_mark_shape`
 - `mark_shape` filed OFF by default: `gather.py:gather_mark_shapes` (called only from gather.py:gather where if mark_shape_enabled() and mark_shape_line_removed_enabled() is False by default)
 - `mark_shape` abstained by (not a producer): `gather.py:_observe_mark_shape`, `gather.py:gather_mark_shapes`
-- `mark_shape` declared in `wants` (not a read): `adjudicate_dot_role`
+- `mark_shape` declared in `wants` (not a read): `adjudicate_dot_role`, `adjudicate_duration`
 - `mark_shape` read by ADJUDICATE: `adjudicators/rhythm.py:adjudicate_dot_role`
-- `mark_shape` read only OFF by default: `adjudicators/rhythm.py:_ink_height`
+- `mark_shape` read only OFF by default: `adjudicators/rhythm.py:_dot_tails_set_aside.height`, `adjudicators/rhythm.py:_ink_height`
 - `mark_shape` belongs to: `--mark articulation`
 
 ### `marking` (Q.MARKING) -- LIVE

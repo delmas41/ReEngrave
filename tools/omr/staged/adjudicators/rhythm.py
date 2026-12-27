@@ -2205,16 +2205,21 @@ def _dot_tails_set_aside(ev: Evidence, cell, boxes, out, refused=None):
     """2.686 (c): of the dots joined to this head, drop each that is another dot's TAIL -- on the same ink component as a kept dot, claiming no
     stroke the kept dot does not claim (every stroke it holds any of is the kept dot's), its own ink shorter than the page's dot, the kept dot's
     as tall. A dropped tail is filed in `refused` (reason `dot_tail_not_a_dot`). Silent where the page's dot cannot be measured."""
+    def height(sub):            # each box's own ink height (`Q.MARK_SHAPE` `h_spaces`), read here so the read sits in this rule's own body
+        rows = ev.rows(Q.MARK_SHAPE, subject=sub)
+        h = (rows[-1].detail or {}).get("h_spaces") if rows else None
+        return float(h) if h is not None else None
+
     ink = {d.id: _box_ink(ev, d.subject) for d in out}
     if not any(own or part for own, part, _l in ink.values()):
         return out
     page_h = None
     kept = list(out)
-    for d in sorted(out, key=lambda r: (_ink_height(ev, r.subject) or 0.0)):
+    for d in sorted(out, key=lambda r: (height(r.subject) or 0.0)):
         own, part, labs = ink[d.id]
         if not (own or part) or not labs:
             continue
-        h = _ink_height(ev, d.subject)
+        h = height(d.subject)
         if h is None:
             continue
         for k in kept:
@@ -2223,7 +2228,7 @@ def _dot_tails_set_aside(ev: Evidence, cell, boxes, out, refused=None):
             kown, _kp, klabs = ink[k.id]
             if not kown or not (labs & klabs) or not (own | part) <= kown:
                 continue
-            kh = _ink_height(ev, k.subject)
+            kh = height(k.subject)
             if page_h is None:
                 page_h = _page_dot_height(ev, cell)
                 if page_h is None:
@@ -6034,7 +6039,7 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
                 _chosen = _of(1)
                 _guess = {"rule": ONE_FLAG_ONE_STROKE_RULE, "chosen": _chosen, "marks_blue": True, "files_under": str(Q.DURATION),
                           "candidates": [dict(_chosen, support=2.0)] + [dict(_of(lv), support=1.0) for lv in sorted(flag_level_votes) if lv != 1]}
-                return Ruling(value=_chosen, reason=ONE_FLAG_ONE_STROKE_RULE, used=tuple(used),
+                return Ruling(value=_chosen, reason="one_flag_one_stroke", used=tuple(used),  # == ONE_FLAG_ONE_STROKE_RULE
                               detail={**shared, HEAD_INK_GUESS_KEY: _guess, "one_flag_one_stroke": {k: v for k, v in one.items() if k != "rows"},
                                       "flag_level_votes": {str(k): v for k, v in sorted(flag_level_votes.items())}})
         cands = []
