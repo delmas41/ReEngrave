@@ -32,9 +32,17 @@ for tag in sys.argv[1:]:
         tu, tb = ties_u.get(cell, []), ties_b.get(cell, [])
         both_tied = len(tu) >= 2 and all(i.get("truth") == "tied" for i in tu)
         state = "not both tied in his truth" if not both_tied else ("right" if all(i["verdict"] == "right" for i in tu) else "lost")
-        def claimed(row):
-            v = INK.get(row); return None if not v or not v.get("n") else v.get("arc_once", 0) / v["n"]
-        ca, cu = claimed(p["cap"]["row"]), claimed(p["cup"]["row"])
+        def claimed(c):
+            # matched BY PLACE (the two reads number their rows differently): the traced curve whose box holds both of this curve's ink ends
+            (ax, ay), (bx, by) = c["ends"]; best = None
+            for v in INK.values():
+                bb = v.get("bbox")
+                if not bb or not v.get("n"): continue
+                if bb[0] - 8 <= ax <= bb[2] + 8 and bb[0] - 8 <= bx <= bb[2] + 8 and bb[1] - 8 <= ay <= bb[3] + 8 and bb[1] - 8 <= by <= bb[3] + 8:
+                    a = (bb[2] - bb[0]) * (bb[3] - bb[1])
+                    if best is None or a < best[0]: best = (a, v)
+            return None if best is None else best[1].get("arc_once", 0) / best[1]["n"]
+        ca, cu = claimed(p["cap"]), claimed(p["cup"])
         once = ca is not None and cu is not None and ca >= 0.8 and cu >= 0.8
         now = "" if state != "lost" else ("READ" if all(i["verdict"] == "right" for i in tb) else "part" if sum(i["verdict"] == "right" for i in tb) > sum(i["verdict"] == "right" for i in tu) else "still lost")
         tot[(tag.split(".")[0][:2], state, "both curves claimed once as an arc" if once else "not both claimed once")] += 1
