@@ -9112,3 +9112,70 @@ and bars 297-299 behind it. Not reached: B1, B2, B5, J, C. Bassoons 81 needs the
 
 **NOT RUN.** Any code replay of a rule; any pipeline read. **NOT VERIFIED.** Truth for the three refused tenor clefs; whether the
 other-staves rule reaches the C notes; the "close behind a barline" distance is the probe's estimate.
+
+## PROBE DI (ROADMAP 2.681; filed 2026-12-26 17:36) -- A NOTE'S LENGTH WRONG OR LEFT OPEN: MOST START WITH A BOX THAT IS NOT A NOTE MARK, AND THE STEM RULE COPIES IT; THE HELD-BACK NOTES ARE BEAMED EIGHTHS WHOSE BAR ALREADY LEAVES THEIR HOLE
+
+Read-only, Opus, STAGED, nothing built; Sean 2026-12-26 "Send agent out on all these lost notes!". The stage table's length losses on
+full-size Litolff (12-26 night, his seven pages) and Brahms br014 (pages 1, 4; a 12-25 gather). Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-DI/` (`ext.py`, `dotink.py`,
+`dotan.py`, `lenrows.txt`, `dotink.json`, `dots_new.json`, `dots_old.json`, crops `c_*.png`, `cb_*.png`). The manager looked at six
+crops (`mgr_look.png`): the speck beside Violin I 50, the broken tie tail at Horn 88, the stacked black heads of Bassoon 278, and
+Violin 156, Viola 228, Cello 273 -- plainly a beamed eighth, the last head under a beam, a head beside a flagged stem. No count was
+recounted. No rule has a dry run through the pipeline.
+
+**CAUSE (the probe's).** Most wrong lengths start with a BOX THAT IS NOT A NOTE MARK: on the worn Litolff plate specks of wear boxed as
+dots and duplicate boxes drawn across two touching black heads; on Brahms the 9 of the 9/8 time signature boxed as a half note. The
+amplifier is `share_stem_value`: every one of its wrong moves started from a bad box on a stem-mate and overwrote a head that was
+already DECIDED. The notes held back for an open length are mostly beamed or flagged eighths where the stem or beam reader saw
+nothing; the written bar already leaves a hole exactly his value long.
+
+**PROCESS LESSON.** The stage table's length verdicts cannot be trusted one at a time: of 6 Brahms "dot missing" notes 4 are table
+artifacts (3 lower string-chord notes the file writes right under Sean's 12-12 rule; 1 matched to a stray blob), a fifth is the 9/8
+digit. And the 49 fewer "dots" between the nights were STACCATOS: a count named by the mark and not by the reader that filed it sent
+us to the wrong reader.
+
+**The notes by first cause.**
+- A, a speck of wear boxed as a dot and joined to the note -- Litolff 4 (+3 hanging through the stem rule), Brahms 0: Violin I 50 D5,
+  Bassoons 52 A3, Horn 88 C4 (the broken tail of a tie), Viola 167 F3; each a detector dot box of low score whose own ink reading is
+  empty; the dot is added at `adjudicate_duration` through `rhythm._attached_dots`. Litolff attaches 5 dots on his seven pages: 1
+  real, 4 specks.
+- B, a real dot missed or counted twice -- Brahms 2: Horn 22 E4 (the lower voice's dot never boxed); Viola 63 A-flat 4 (two boxes on
+  one dot: written double-dotted).
+- C, the 9 of 9/8 boxed as a half note -- Brahms Horn 8: a claim-order failure ([3.4]), not a length.
+- D, a "dot" beside a plain note holds the note back -- Litolff 2: Horns 59 (the full stop of "a 2."; Probe CS), Violin 152 (a speck).
+- E, a duplicate or false head on a stem, copied by the stem rule -- Litolff 6: Trumpets 44 (its mate read hollow by a hair);
+  Bassoon 278 and 279 (a third box across two touching black heads reads no beam, or reads hollow).
+- F, the length left open so the note is held back -- Litolff 7, Brahms 3 (Violin 156, 168; Viola 228, 168; Cello 273; Horns 59;
+  Violin 152; Brahms Timpani 8, Violin 12, Cello 78): each narrowed to two lengths; in every bar the file leaves a gap exactly his
+  value long where the note belongs.
+- G, held back because another staff owns the box -- Litolff 5: second copies of a box; mostly a matching artifact of the table.
+- H, table artifacts -- Brahms 4.
+
+**Dots, one ink situation both ways (5,182 of his notes).** Litolff: his dot and ours 1; no dot either way 3,798; ours with none of
+his 6 (4 specks + 2 stem copies); his with none of ours 0. Brahms: 268; 1,087; 0; 6 (2 real, 4 artifacts). MEASURE (ink): the width of
+the ink blot under the dot box against the page's own black-head height, staff lines left in. Specks span about a ninth to a sixth
+of a head; every real dot on both plates spans more than a quarter. Sean's judged dot that broke rule C of 2.663 (Brahms page 14, a
+dot on a staff line) merges with the line under this measure and is never called a speck. The three lines, ON THE PROBE'S MEASURE
+ONLY: (1) false 4 of 4 caught on Litolff, real 269 of 269 kept, his page-14 dot kept; (2) a dot is a round blot about a third of a
+head across or larger; a speck a sixth of a head or smaller is wear; never a dot that touches a staff line; never decided from the
+box's size; (3) reads 4 (+2 stem copies follow), changes 0 right, invents 0; Litolff only. It is a change to 2.663 rule C
+(`OMR_SPECK_IS_NOT_A_DOT`, OFF; `aug_dot_join.dot_is_a_speck`). A second sentence, not dry-run: two dot boxes on one ink blot are
+one dot.
+
+**The stem rule both ways.** `share_stem_value`: open to right 9 Litolff + 1 Brahms; right to wrong 6, open to wrong 1. All six wrong
+moves are on wind or brass staves, where the page fact (Sean 11-21) does say one stem shares one value; the rule reads the staff kind
+and applies the fact correctly; every wrong move overwrote a DECIDED head from a stem-mate with a bad box. 2.663 rule S (a decided
+stem-mate is never overwritten) is stopped on Sean's conflicting stem tiles -- already in the register.
+
+**The held-back notes and rule [4.3].** Over the 10 bars of group F: "the bar chooses the LONGER of two" is right in 4, wrong in 6;
+"whichever of the two fills the gap" is right in all 10 (judged on the gaps in the written file, not run). Not reached today because
+`OMR_BAR_FILLS_WITH_THE_LONGER` (2.597) is OFF and allows only the longer. Sean's 10-17 words allow only the longer; on 12-09 he
+widened it to either length for a stemless black head "if everything else is sure". Whether he would widen it the same way here is
+his to say.
+
+**The 49 fewer dots on the 12-26 night.** In the written file dots go 16 to 15 and staccatos 386 to 333. 22 staccato dots went from
+decided to abstained under 2.629 (`OMR_STACCATO_DOT_ON_ITS_OWN`, landed ON 12-23): 18 "one piece with another mark", 3 "ink of a read
+dynamic", 1 "a word's full stop". On his pages staccatos went right 77 to 79, wrong 24 to 9 -- the ones lost were mostly false. The
+other 31 were not traced.
+
+**NOT RUN.** Any pipeline dry run; any Novello check. **NOT VERIFIED.** Whether the two-lengths guard counts blue bar-mates as read;
+Brahms Horn 78 D3 not written; Brahms on a stale gather.
