@@ -24,7 +24,7 @@ python3 -m tools.omr.staged.flow_map --gaps                 # PART 3
 python3 -m tools.omr.staged.flow_map --check                # exit 1 if this page is stale
 ```
 
-Today: 171 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 27 gaps; 421 flag predicates; 33 record calls this map cannot resolve.
+Today: 171 LIVE, 8 ONLY-BEHIND-AN-OFF-FLAG, 7 FILED-BUT-NEVER-READ, 1 READ-ONLY-INSIDE-GATHER, 3 FILED-ONLY-OUTSIDE-THE-PIPELINE, 13 NOT-IN-USE; 27 gaps; 422 flag predicates; 33 record calls this map cannot resolve.
 
 ## The claim order (who owns which ink, earliest first)
 
@@ -1202,8 +1202,9 @@ Which edition and movement this is; scanned or engraved.
 ### `half_note_heads_along_stem` (Q.HALF_NOTE_HEADS_ALONG_STEM) -- LIVE
 
 - `half_note_heads_along_stem` filed by: GATHER `gather.py:gather_half_note_heads_along_stem`
-- `half_note_heads_along_stem` declared in `wants` (not a read): `adjudicate_half_note_head_place`
+- `half_note_heads_along_stem` declared in `wants` (not a read): `adjudicate_half_note_head_place`, `adjudicate_notehead_is_not_a_notehead`
 - `half_note_heads_along_stem` read by ADJUDICATE: `adjudicators/position.py:adjudicate_half_note_head_place`
+- `half_note_heads_along_stem` read only OFF by default: `adjudicators/notehead_precision.py:_stem_end_ink_is_its_notes_own`, `adjudicators/notehead_precision.py:_walk_read_two_heads`
 - `half_note_heads_along_stem` belongs to: `--mark notehead`
 
 ### `head_ink` (Q.HEAD_INK) -- LIVE
@@ -2026,6 +2027,7 @@ Which edition and movement this is; scanned or engraved.
 - `stem_end_head_ledger_ink` declared in `wants` (not a read): `adjudicate_notehead_is_not_a_notehead`
 - `stem_end_head_ledger_ink` read by ADJUDICATE: `adjudicators/notehead_precision.py:_stem_end_ledger_ink_kept`
 - `stem_end_head_ledger_ink` read by EXPORT: `export.py:_kept_heads_seen_again`
+- `stem_end_head_ledger_ink` read only OFF by default: `adjudicators/notehead_precision.py:_stem_end_ink_is_its_notes_own`
 - `stem_end_head_ledger_ink` belongs to: `--mark ledger`
 
 ### `stem_head_contact` (Q.STEM_HEAD_CONTACT) -- LIVE
