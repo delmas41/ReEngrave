@@ -10700,3 +10700,22 @@ probe's, not recounted by the manager.
 - ROUND 3 (fresh agent, read-only): molds only FILL -- they act on ink the page reader left unread or refused and on dynamics it
   never boxed, and never overturn a reading the reader made (so right->wrong is 0 by construction and inventions are the measure);
   dots dropped from the molds; the invention scan's 12 looked at.
+
+## THE LEDGER RECOUNTED BY CAUSE ON LANDING RUN 11's MERGED READS (2026-12-27 15:59; Sonnet, read-only) -- TIES AND SLURS TOGETHER (130) ARE NOW THE BIGGEST SHARED CAUSE, BOTH "ARC BINDING LEFT OPEN" AT ADJUDICATE; HEADS A LINE OR SPACE OFF FELL 101 -> 44 ON LITOLFF
+
+Files `/private/tmp/claude-501/s/939606582134/scratchpad/ledger-1227/`. Reads: run 11's `all` arms (13 switches ON), full-size Litolff p1 2 3
+5 7 8 9 and Brahms p1 4 (Brahms p5 has no run-11 file; pocket Litolff never). Same cause groups as the 12-25 recount (FINDINGS "The ledger
+recounted BY CAUSE on today's main after landings 5 and 6"). CAVEATS: stage/reason labels come from the unset arm's mini-records (only
+Litolff p9 had its own; there the two agree exactly), so stages are approximate where a run-11 switch changed ADJUDICATE; the truth was
+rebuilt 12-26 and 12-27, so part of each fall may be truth change; the sort into causes is OURS (`cause.py`, 12-24), nothing checked on the print.
+- TOTALS first + hanging: Litolff 307+161 (12-25: 433+218), Brahms 160+66 (182+75).
+- BY FIRST CAUSE, first+hanging, Litolff | Brahms (12-25): note length 17+25 | 9+24 (26+35 | 9+24); slur not joined 45 | 28 (47 | 26);
+  head a line or space off 23+21 | 3+15 (61+40 | 5+17); tie not joined 45 | 12 (52 | 18); head not written, refused or never boxed 15+22 |
+  2+3 (20+31 | 4+9); words 25 | 17 (23 | 17); rest lost or wrong 13+21 | 6 (13+21 | 7); extra note 15+9 | 5+6 (23+11 | 5+6); staccato 15 |
+  15 (same); sign read as another 10+15 | 3+1; sign never read 9+14 | 1; head ink taken by another mark 7+8 | 2+12; hairpin 2 | 16;
+  dynamics (none printed 5 | 11, letters miscounted 10 | 2, not read 3 | 9, sf's s not read 6 | 1); slash 9 | 1 (26 | 1); sign bound to
+  another note 9+6 | 0; whole-bar rest at a later beat 2+12 | 1+5; accidental not carried through a tie 3+7 | 0; smaller ones as 12-25.
+- READ ACROSS CAUSES (the manager's): ties and slurs together are 130 (Litolff 90, Brahms 40), both mostly ADJUDICATE "arc binding left
+  open" (with 21 Litolff / 12 Brahms slur rows the record cannot place) -- one shared first cause, the arc's two ends not bound to
+  notes; Trace DP round 2 found the system-end joins read box places ([4.9]). Next: note length 75, dynamics+hairpins+words about 107
+  (lanes 2.694, 2.698 and Probe DS on them), heads a line or space off 62, heads not written 42, rests 40.
