@@ -112,6 +112,29 @@ POINT_GAP_SP = 0.5
 #: the lines may meet any distance past the arms when the ink runs on unbroken to within this of where they meet (round 2: on -- Novello p4
 #: piece reads re-read 19 -> 21 of 20 places, Brahms p1 right 57 -> 58, Litolff 0 inventions)
 POINT_INK_MEETS_SP = 1.0
+#: ROUND 2 (the replacement path). The two lines meet IN INK when the ink walked from the arms' narrow end reaches a column where the two
+#: lines are no further apart than one arm's thickness -- however far past the arms that is: on a long thin hairpin the arms run together
+#: for many spaces before the point (Brahms p1 Bassoon 8, Horn 8). Scale-free: the test is the arms' own thickness, not a count of spaces.
+POINT_MEETS_BY_THICKNESS = False
+#: ... and when the arms' narrow end is itself already where the lines are one thickness apart, the arms' own ink is the point's ink
+#: (Brahms p1 Cello 12: an upper arm running on to the point)
+POINT_IN_ARM_INK = False
+#: each arm is seen apart for at least half of the stretch where the two arms stand apart (from where they are one thickness apart to the
+#: mouth), not half the whole length: where they run together they are one stroke, seen as the point's ink
+ARMS_HALF_OF_APART = False
+#: a crescendo and a diminuendo printed mouth to mouth (or point to point) share the column where they meet: two hairpins, both kept, when
+#: they share at most this much of the shorter one's width (Brahms p1 Flute 11, Viola 16)
+SHARED_END_MAX_SHARE = 0.0
+#: both arms of a hairpin may be corner lines (a `<>` printed as two bent strokes, Brahms p1 Bassoon 11): each corner line stands only
+#: when its stroke's other side is an arm of the other kind's hairpin (the pair rule, for every corner line)
+CORNER_BOTH_ARMS = False
+#: both arms run from the point to the mouth: their wide ends lie within this of each other (0 = not asked). A line running on past the
+#: other arm's end is another mark's (Novello p4: a long rising line and a diminuendo's arm are not a crescendo)
+MOUTH_ENDS_SP = 0.0
+#: past the point the two lines are one stroke or nothing: where, past the point, the two lines are more than one arm's thickness apart,
+#: ONE of them running on alone in ink for this far is a line crossing the other, not a hairpin's point (0 = not asked; Novello p4: a long
+#: rising line touching a diminuendo's arm is not a crescendo's point)
+ONE_LINE_ON_SP = 0.0
 #: a stroke goes on across a gap of at most this (the prototype's GAP)
 GAP_SP = 0.3
 #: the two arms lie over one another for at least this
@@ -282,6 +305,29 @@ def join_arms(segs: Sequence[Dict[str, float]], sp: float) -> List[Dict[str, flo
     return segs
 
 
+def _ink_along(band: np.ndarray, a: float, b: float, x: int, r: int) -> bool:
+    h = band.shape[0]
+    y = int(round(a * x + b))
+    return 0 <= y < h and bool(band[max(0, y - r):min(h, y + r + 1), x].any())
+
+
+def _one_line_runs_on(band: np.ndarray, A: Dict[str, float], B: Dict[str, float], x_apex: float, cres: bool, arm: float, opening: float,
+                      sp: float) -> bool:
+    """Past the point, from where the two lines are one arm's thickness apart, for ONE_LINE_ON_SP: does exactly one of the two lines have
+    ink in most of those columns (a line crossing the other and running on), while the other has none?"""
+    w = band.shape[1]
+    step = -1 if cres else 1
+    x_from = int(round(x_apex + step * (arm / opening)))
+    n = max(2, int(round(ONE_LINE_ON_SP * sp)))
+    r = int(arm / 2.0) + 1
+    xs = [x for x in range(x_from, x_from + step * n, step) if 0 <= x < w]
+    if len(xs) < n:
+        return False
+    on_a = sum(_ink_along(band, A["a"], A["b"], x, r) for x in xs) / float(len(xs))
+    on_b = sum(_ink_along(band, B["a"], B["b"], x, r) for x in xs) / float(len(xs))
+    return max(on_a, on_b) >= 0.8 and min(on_a, on_b) <= 0.2
+
+
 def read_band(band: np.ndarray, sp: float) -> List[Dict[str, float]]:
     """The hairpins of ONE staff's band (band pixels). Two straight arms, one over the other, whose lines meet at a point just past their
     narrow end, opening to both sides of a near-level middle line, with ink at the point, are a hairpin; its kind is the side it opens to;
@@ -302,7 +348,7 @@ def read_band(band: np.ndarray, sp: float) -> List[Dict[str, float]]:
     finds: List[Dict[str, float]] = []
     for i, A in enumerate(segs):
         for j, B in enumerate(segs):
-            if i == j or ("corner" in A and "corner" in B):
+            if i == j or ("corner" in A and "corner" in B and (not CORNER_BOTH_ARMS or A["corner"] == B["corner"])):
                 continue
             lo, hi = max(A["x0"], B["x0"]), min(A["x1"], B["x1"])
             if hi - lo < OVERLAP_SP * sp:
@@ -349,9 +395,20 @@ def read_band(band: np.ndarray, sp: float) -> List[Dict[str, float]]:
                         _miss += 1
                 if abs(_end - x_apex) <= POINT_INK_MEETS_SP * sp:
                     reach = beyond
+                elif POINT_MEETS_BY_THICKNESS and (_end - (x_apex + (arm / abs(opening)) * (1 if cres else -1))) * _st >= 0:
+                    reach = beyond          # the ink runs on from the arms to where the two lines are one arm's thickness apart
             if beyond > reach:
                 continue
-            if min(A["x1"] - A["x0"], B["x1"] - B["x0"]) < 0.5 * length:
+            if ONE_LINE_ON_SP > 0 and _one_line_runs_on(band, A, B, x_apex, cres, (A["th"] + B["th"]) / 2.0, abs(opening), sp):
+                continue
+            if MOUTH_ENDS_SP > 0:
+                ends = (A["x1"], B["x1"]) if cres else (A["x0"], B["x0"])
+                if abs(ends[0] - ends[1]) > MOUTH_ENDS_SP * sp:
+                    continue
+            apart = length
+            if ARMS_HALF_OF_APART:
+                apart = min(length, max(0.0, abs(wide - x_apex) - arm / abs(opening)))
+            if min(A["x1"] - A["x0"], B["x1"] - B["x0"]) < 0.5 * apart:
                 continue
             mouth = abs((sb * wide + B["b"]) - (st * wide + A["b"])) + arm
             if mouth < MOUTH_MIN_SP * sp:
@@ -384,6 +441,8 @@ def read_band(band: np.ndarray, sp: float) -> List[Dict[str, float]]:
                     x_meet = x_apex + (arm / abs(opening)) * (1 if cres else -1)
                     if (narrow - x_meet) * (1 if cres else -1) > 0:
                         x_from = x_meet
+                    elif POINT_IN_ARM_INK:
+                        x_from = narrow             # the arms' own ink already reaches where the lines are one thickness apart
                 a_x, b_x = sorted((int(round(x_from)), int(round(narrow))))
                 a_x, b_x = max(0, a_x), min(w - 1, b_x)
                 if b_x - a_x >= 2:
@@ -413,17 +472,20 @@ def read_band(band: np.ndarray, sp: float) -> List[Dict[str, float]]:
             finds.append({"kind": "crescendo" if cres else "diminuendo", "x0": xa, "x1": xb, "y0": int(y0), "y1": int(np.ceil(y1)),
                           "open": mouth / sp, "len": length / sp, "rms": max(A["rms"], B["rms"]),
                           "arms": ((A["a"], A["b"]), (B["a"], B["b"])), "apex": float(x_apex),
-                          "corner": next(((P["corner"], P["side"]) for P in (A, B) if "corner" in P), None)})
+                          "corner": next(((P["corner"], P["side"]) for P in (A, B) if "corner" in P), None),
+                          "corners": [(P["corner"], P["side"]) for P in (A, B) if "corner" in P]})
     if corners:
         # a corner arm stands only when the stroke's OTHER side is the arm of a hairpin of the other kind: a crescendo and a diminuendo
         # printed mouth to mouth (or point to point) share that stroke; a slur's bend never makes two hairpins of opposite kinds
-        have = {(f["corner"], f["kind"]) for f in finds if f["corner"] is not None}
-        finds = [f for f in finds if f["corner"] is None or
-                 ((f["corner"][0], 1 - f["corner"][1]), "diminuendo" if f["kind"] == "crescendo" else "crescendo") in have]
+        have = {(c, f["kind"]) for f in finds for c in f["corners"]}
+        finds = [f for f in finds if all(((c[0], 1 - c[1]), "diminuendo" if f["kind"] == "crescendo" else "crescendo") in have
+                                         for c in f["corners"])]
     finds.sort(key=lambda f: -(f["x1"] - f["x0"]))
     out: List[Dict[str, float]] = []
     for f in finds:
-        if not any(min(o["x1"], f["x1"]) > max(o["x0"], f["x0"]) and min(o["y1"], f["y1"]) > max(o["y0"], f["y0"]) - 0.3 * sp for o in out):
+        if not any(min(o["x1"], f["x1"]) > max(o["x0"], f["x0"]) and min(o["y1"], f["y1"]) > max(o["y0"], f["y0"]) - 0.3 * sp and
+                   not (o["kind"] != f["kind"] and min(o["x1"], f["x1"]) - max(o["x0"], f["x0"]) <=
+                        SHARED_END_MAX_SHARE * min(o["x1"] - o["x0"], f["x1"] - f["x0"])) for o in out):
             out.append(f)
     return out
 
