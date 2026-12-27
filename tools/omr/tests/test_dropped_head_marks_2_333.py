@@ -58,6 +58,10 @@ def _file(name, monkeypatch, mode):
         monkeypatch.delenv(E.DROPPED_HEAD_MARKS_ENV, raising=False)
     else:
         monkeypatch.setenv(E.DROPPED_HEAD_MARKS_ENV, mode)
+    # landing run 11 (2026-12-27): 2.684 (b)'s `OMR_REFUSED_HEAD_LEAVES_A_MARK` is ON by default and reads verdicts and head ink this stub
+    # (2.333's two reads) does not hold; these tests hold 2.333's rule alone, so 2.684 (b) is set OFF here -- its ON arm is tested on real
+    # rows in `test_refused_head_leaves_a_mark_2684`.
+    monkeypatch.setenv(E.REFUSED_HEAD_LEAVES_A_MARK_ENV, "0")
     case = FIX[name]
     runs = {}
     for r in case["boxes"]:

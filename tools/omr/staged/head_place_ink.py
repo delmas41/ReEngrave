@@ -136,6 +136,10 @@ INK_READERS = (
                                                    # (the evidence it records for the tie); it takes no place from it
     "neighbour_staff_owner.articulation_on_the_neighbouring_staff",  # 2.641 (LANDED ON 2026-12-24, `OMR_MARK_OWNER_LOOKS_AT_THE_NEIGHBOURING_STAFF`): of two heads in one column on the neighbouring
                                                    # staff, the mark goes to the outer one by the step read from its ink (or its ledger lines)
+    "position._readers_place",                     # ROADMAP 2.685 (LANDED ON 2026-12-27, `OMR_FAR_CHORD_STEM_WALK`): the place the readers give a far
+                                                   # chord's box today, through `place_rows`, set against the stem walk's
+    "export._head_steps",                          # ROADMAP 2.684 (b) (LANDED ON 2026-12-27, `OMR_REFUSED_HEAD_LEAVES_A_MARK`): the steps a WRITTEN head
+                                                   # stands on, from its ink rows only (a refused head on one of them is that note's ink, not a lost note)
 )
 #: handed an ink row (or its abstention) by a reader above, never reading the place themselves
 INK_DETAIL_READERS = ("consequences._stacked_upper_verdict",)
