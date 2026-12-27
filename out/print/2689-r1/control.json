@@ -1,0 +1,281 @@
+{
+ "sheets": [
+  "/Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-a58f8d68f497b8e34/out/print/2689-r1/carried_01.png",
+  "/Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-a58f8d68f497b8e34/out/print/2689-r1/carried_02.png",
+  "/Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-a58f8d68f497b8e34/out/print/2689-r1/carried_03.png",
+  "/Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-a58f8d68f497b8e34/out/print/2689-r1/carried_04.png",
+  "/Users/seanjohnson/Desktop/ReEngrave/.claude/worktrees/agent-a58f8d68f497b8e34/out/print/2689-r1/carried_05.png"
+ ],
+ "carried": [
+  {
+   "item": "2.220-m2",
+   "tile": "4",
+   "kind": "duration",
+   "pocket_page": 4,
+   "full_page": 3,
+   "r": 0.907
+  },
+  {
+   "item": "2.235-key",
+   "tile": "1",
+   "kind": "duration",
+   "pocket_page": 11,
+   "full_page": 10,
+   "r": 0.93
+  },
+  {
+   "item": "2.220-plan",
+   "tile": "8",
+   "kind": "duration",
+   "pocket_page": 8,
+   "full_page": 7,
+   "r": 0.851
+  },
+  {
+   "item": "2.220-plan",
+   "tile": "5",
+   "kind": "duration",
+   "pocket_page": 10,
+   "full_page": 9,
+   "r": 0.979
+  },
+  {
+   "item": "2.220-m2",
+   "tile": "8",
+   "kind": "duration",
+   "pocket_page": 4,
+   "full_page": 3,
+   "r": 0.948
+  },
+  {
+   "item": "2418-question",
+   "tile": "46",
+   "kind": "duration",
+   "pocket_page": 7,
+   "full_page": 6,
+   "r": 0.944
+  },
+  {
+   "item": "2418-question",
+   "tile": "44",
+   "kind": "not_a_note",
+   "pocket_page": 6,
+   "full_page": 5,
+   "r": 0.949
+  },
+  {
+   "item": "2.266b-read-once",
+   "tile": "11",
+   "kind": "not_a_note",
+   "pocket_page": 4,
+   "full_page": 3,
+   "r": 0.959
+  },
+  {
+   "item": "dynamic-not-a-head-review",
+   "tile": "6",
+   "kind": "not_a_note",
+   "pocket_page": 3,
+   "full_page": 2,
+   "r": 0.86
+  },
+  {
+   "item": "2.263b-natural-read",
+   "tile": "1",
+   "kind": "not_a_note",
+   "pocket_page": 4,
+   "full_page": 3,
+   "r": 0.971
+  },
+  {
+   "item": "2.250-tiles",
+   "tile": "5",
+   "kind": "arc",
+   "pocket_page": 2,
+   "full_page": 1,
+   "r": 0.972
+  },
+  {
+   "item": "2.250-tiles",
+   "tile": "12",
+   "kind": "arc",
+   "pocket_page": 2,
+   "full_page": 1,
+   "r": 0.934
+  },
+  {
+   "item": "p7-tie-question",
+   "tile": "1",
+   "kind": "arc",
+   "pocket_page": 7,
+   "full_page": 6,
+   "r": 0.946
+  },
+  {
+   "item": "2420-question",
+   "tile": "0",
+   "kind": "is_a_note",
+   "pocket_page": 2,
+   "full_page": 1,
+   "r": 0.929
+  },
+  {
+   "item": "2420-question",
+   "tile": "7",
+   "kind": "is_a_note",
+   "pocket_page": 13,
+   "full_page": 12,
+   "r": 0.968
+  },
+  {
+   "item": "2420-question",
+   "tile": "4",
+   "kind": "is_a_note",
+   "pocket_page": 9,
+   "full_page": 8,
+   "r": 0.927
+  },
+  {
+   "item": "2.181-review",
+   "tile": "9",
+   "kind": "rest",
+   "pocket_page": 16,
+   "full_page": 15,
+   "r": 0.907
+  },
+  {
+   "item": "2.181-review",
+   "tile": "8",
+   "kind": "rest",
+   "pocket_page": 13,
+   "full_page": 12,
+   "r": 0.883
+  },
+  {
+   "item": "dynamic-not-a-head-review",
+   "tile": "8",
+   "kind": "other",
+   "pocket_page": 2,
+   "full_page": 1,
+   "r": 0.905
+  },
+  {
+   "item": "2.268-dyad-rescue",
+   "tile": "9",
+   "kind": "other",
+   "pocket_page": 10,
+   "full_page": 9,
+   "r": 0.963
+  }
+ ],
+ "planted": [
+  {
+   "kind": "same pdf page number (no N-1)",
+   "item": "2.220-m2",
+   "tile": "4",
+   "r": 0.086
+  },
+  {
+   "kind": "one staff lower",
+   "item": "2.220-m2",
+   "tile": "4",
+   "r": -0.018
+  },
+  {
+   "kind": "eight spaces to the right",
+   "item": "2.220-m2",
+   "tile": "4",
+   "r": 0.262
+  },
+  {
+   "kind": "same pdf page number (no N-1)",
+   "item": "2.235-key",
+   "tile": "1",
+   "r": 0.278
+  },
+  {
+   "kind": "one staff lower",
+   "item": "2.235-key",
+   "tile": "1",
+   "r": 0.293
+  },
+  {
+   "kind": "eight spaces to the right",
+   "item": "2.235-key",
+   "tile": "1",
+   "r": 0.739
+  },
+  {
+   "kind": "same pdf page number (no N-1)",
+   "item": "2.220-plan",
+   "tile": "8",
+   "r": -0.094
+  },
+  {
+   "kind": "one staff lower",
+   "item": "2.220-plan",
+   "tile": "8",
+   "r": 0.604
+  },
+  {
+   "kind": "eight spaces to the right",
+   "item": "2.220-plan",
+   "tile": "8",
+   "r": 0.082
+  },
+  {
+   "kind": "same pdf page number (no N-1)",
+   "item": "2.220-plan",
+   "tile": "5",
+   "r": 0.0
+  },
+  {
+   "kind": "one staff lower",
+   "item": "2.220-plan",
+   "tile": "5",
+   "r": 0.078
+  },
+  {
+   "kind": "eight spaces to the right",
+   "item": "2.220-plan",
+   "tile": "5",
+   "r": 0.412
+  },
+  {
+   "kind": "same pdf page number (no N-1)",
+   "item": "2.220-m2",
+   "tile": "8",
+   "r": -0.066
+  },
+  {
+   "kind": "one staff lower",
+   "item": "2.220-m2",
+   "tile": "8",
+   "r": -0.023
+  },
+  {
+   "kind": "eight spaces to the right",
+   "item": "2.220-m2",
+   "tile": "8",
+   "r": 0.462
+  },
+  {
+   "kind": "same pdf page number (no N-1)",
+   "item": "2418-question",
+   "tile": "46",
+   "r": -0.068
+  },
+  {
+   "kind": "one staff lower",
+   "item": "2418-question",
+   "tile": "46",
+   "r": 0.004
+  },
+  {
+   "kind": "eight spaces to the right",
+   "item": "2418-question",
+   "tile": "46",
+   "r": 0.22
+  }
+ ]
+}

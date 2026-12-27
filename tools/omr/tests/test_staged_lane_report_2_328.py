@@ -569,7 +569,8 @@ class TestAloneRead(Base):
         self.assertTrue((saved[0] / man["alone"]["4"]["file"]).exists())
 
     def test_default_check_pages(self):
-        self.assertEqual(L.DEFAULT_CHECK_PAGES, {"litolff": 2, "brahms": 0})
+        # ROADMAP 2.689: full-size Litolff p1 is the pocket p2 it replaced, by place
+        self.assertEqual(L.DEFAULT_CHECK_PAGES, {"litolff": 1, "brahms": 0})
 
 
 class TestReaderPathsOnly(Base):
