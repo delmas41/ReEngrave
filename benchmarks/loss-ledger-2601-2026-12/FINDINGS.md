@@ -9910,3 +9910,35 @@ set is chords of exactly two notes (830 Litolff, 287 Brahms), so 97 lost notes a
   read. NOT VERIFIED: Brahms is two pages on the 12-25 gather; pairing is by pitch at the nearest beat; the touch and
   sign-piece measures were checked by eye on three sheets only; lines set aside with `gather.erase_staff_lines` at local lines,
   not the per-cell eraser.
+
+## TRACE DO (ROADMAP 2.695; filed 2026-12-26 21:23) -- THE WORDS STILL LOST: FEWER THAN COUNTED (14 PLAYING WORDS ON LITOLFF, ABOUT 9 ON BRAHMS) AND MOST ARE LOST AT THE FIRST READ -- NO TEXT WINDOW OVER THE WORD, OR A WINDOW WHOSE LETTERS COME BACK JOINED TO A NEIGHBOUR'S; NO RULE PASSES ON BOTH PUBLISHERS
+
+Opus, read-only, fourteen minutes; STAGED. Files: `/private/tmp/claude-501/s/939606582134/scratchpad/trace-DO/` (`x_words.py`, `lit_trace.py`, `lit_class.py`, `dry2.py`, `both.py`,
+sheets `sheet_lit_lost.png`, `sheet_br_lost.png`). The manager looked at the Litolff sheet (seventeen crops: `Basso` run
+together with `p cresc. f` and with `pizz.`; `Vcl.` over a beam; `a.2.` on a beam; `cresc.` printed across staff lines;
+`arco.` under an `ff`; `sempre più p` cut at a barline). No count was recounted.
+- CAUSE (the trace's): no one cause. The page-wide text pass draws no window over the word (Litolff 3, Brahms 4) or draws
+  one whose letters come back garbled because the word touches other ink (6 | 2); by look about 11 of the 24 Litolff rows
+  touch a neighbouring mark (a dynamic, another word, a slur, a stem, a hairpin). Two clean ADJUDICATE groups: the near-miss
+  rule refusing a `cresc.` whose box runs over a barline (3 | 0), and a word in the gap between two staves given to the wrong
+  staff (1 | 2 lost, and 3 of ours where he has none). EXPORT loses none.
+  PROCESS LESSON (the trace's): the night record keeps every refused OCR string with its box, so a word rule can be dry-run
+  on saved rows without the text reader (its copy of the near-miss rule matched all 5 real writes) -- Probes G and W lacked that.
+- THE COUNT, FRESH (the project's scorer): Litolff 75 right, 23 not right = the ledger's 23 -- of which 6 are not playing
+  words (trill start and stop 2, `ten` 2, a fermata, free time), 3 are ours where he has none, 14 are his playing words lost.
+  Brahms (12-25 gather, stale) 47 right, 15 not right; the ledger's 17 adds two rehearsal letters; Probe DM's 19 not reproduced.
+- BOTH WAYS: a part or player marking (`Vcl.`, Basso, Bassi, `a2`, `1.`) is lost 5 of 9 on Litolff and 7 of 14 on Brahms,
+  against 6 of 71 and 1 of 17 for dynamic words; a box that runs over a barline 5 of 28 against 1 of 52 (Litolff); a word
+  between two staves 1 of 2 and 2 of 5 against 5 of 78 and 1 of 40. "Touching another mark" was NOT counted on the right words.
+- THE ONE RULE DRY-RUN (a word belongs to the bar where its first letter stands; its letters may run over the barline; never
+  where another window over the same ink reads a different word; written blue): Litolff reads 3, changes 0 right, invents 0,
+  and writes "sempre" where `sempre più` is printed; Brahms reach 0 -- FAILS the both-publishers line. NO LANE.
+- OURS WHERE HE HAS NONE: Litolff `Vcl.` on Viola 83 (printed in the gap above the Cello), a blue Basso near miss on Cello
+  228, `pizz` on Viola 253 (its ink is in bar 254); Brahms `pesante` on Timpani 59, and `più` three times at bar 63 (his
+  `più f`, one marking: lane 2.694's).
+- CARRIED LITOLFF TRUTH THAT LOOKS WRONG (the trace's look, for the bar-truth session): page 3 Cello 83 and page 7 Cello 228
+  have `Vcl.` printed and no word in the truth (he has `vcl` at Cello 145 and 158 for the same printing).
+- LEXICON: `1.` (first player) has no entry; two of its four places never get a text window.
+- NEXT MEASUREMENT (round 2, after the Brahms re-gather ends -- it needs the page's ink claims): each lost and each right
+  word cut to its own ink and "touches another mark" counted both ways on both plates.
+- NOT RUN: a which-staff dry run; the Brahms ADJUDICATE verdicts (rebuilt, not read); a fresh Brahms gather.
