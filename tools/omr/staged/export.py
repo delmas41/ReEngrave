@@ -48,6 +48,7 @@ import argparse
 import collections
 import copy
 import os
+import statistics
 import json
 import pathlib
 import re
@@ -12454,6 +12455,160 @@ def _dropped_head_may_be_a_note(reason: Optional[str]) -> bool:
     return True
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.684 (b) -- a head refused as "not a note" with nothing written at its own place leaves a mark (flag
+# OMR_REFUSED_HEAD_LEAVES_A_MARK, default OFF)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# STAGE: EXPORT, STAGED path only. Fenced functions (2.684): `refused_head_leaves_a_mark_enabled`, `_refused_head_may_be_a_note`,
+# `_refused_head_context`, `_refused_head_stays_silent`, `_owner_run_of`, and their call sites in `_file_dropped_heads`.
+#
+# THE CAUSE (Probe DJ, checked on this tree): `_dropped_head_may_be_a_note` returns False for every `not_a_notehead:` reason, so a head
+# box ADJUDICATE refused as not a note leaves the file with no mark at its spot (rule [4.2]). Most such refusals are right -- the second
+# box on a head that IS written (a cut piece, a duplicate box, a tall box over two written heads) -- but the second head of a two-note
+# chord on one stem is refused the same way when the measure covers both heads' ink, and then nothing says it was there.
+#
+# THE RULE, as a musician says it: a head the reader refused as "not a note", where no written note stands at that head's own place --
+# its own line or space, in its own column -- is a note that may be lost, and its spot carries the red "unread note" word in the part
+# that owns the staff (2.333's spot mark; no new kind of mark). NEVER where a written note stands at its place: (1) its own height
+# (its ink where a head-ink reading exists, else its box) lies within 0.4 of a space of a written head's in the same column, or (2) the
+# written heads of its column cover 80% of its own height (a tall box over two written heads), or (3) a written head of its staff in its
+# column stands on its own line or space (its ink place; for a cut piece also the line the cut was read from); NEVER for a refusal whose
+# ink a read mark of another kind claims (`claimed_by:*`, a dynamic's letter, an arc's tail) or a scrap (too narrow, a clipped fragment);
+# NEVER a mark less than 0.85 of a space tall (a dot, a rest's bar, a slur's end); NEVER a head that needs ledger lines where none
+# were found (page-facts: a far note always has its ledger lines -- "no rungs either way" is ours to abstain on, not a note to mark);
+# never a note invented, a pitch written, or a count of the file changed: only the red word is added. A head refused
+# `relocation_inside_owner_view` (2.351, already marked) is marked in the bar of the staff that OWNS it (`Q.GLYPH_OWNER`), same system
+# and bar, not in the staff whose bar drew the box.
+#
+# CONVENTION ASSUMED: a written head and a second box on it stand within 0.4 space of each other, two heads of a chord at least half a
+# space apart (a second); WHAT WOULD FALSIFY IT: a cut piece more than 0.4 space off its head's centre with no step reading, or a second
+# whose box covers its neighbour 80%; NOT CONFIRMED (the three numbers are ours, measured on the 12-25 reads of his nine pages).
+REFUSED_HEAD_LEAVES_A_MARK_ENV = "OMR_REFUSED_HEAD_LEAVES_A_MARK"
+#: refusals whose ink another reader of another kind read and claims -- never a note's mark
+_REFUSED_HEAD_OTHER_INK = ("not_a_notehead:claimed_by", "not_a_notehead:on_a_dynamic_letter", "not_a_notehead:is_an_arc_tail")
+REFUSED_HEAD_SAME_PLACE_SPACES = 0.4
+REFUSED_HEAD_COVERED_SHARE = 0.8
+REFUSED_HEAD_MIN_HEIGHT_SPACES = 0.85
+
+
+def refused_head_leaves_a_mark_enabled() -> bool:
+    """`OMR_REFUSED_HEAD_LEAVES_A_MARK` (ROADMAP 2.684 (b)), default OFF (allow-list: 1/true/yes/on). EXPORT only."""
+    return os.environ.get(REFUSED_HEAD_LEAVES_A_MARK_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _refused_head_may_be_a_note(reason: Optional[str]) -> bool:
+    """2.684 (b): a `not_a_notehead:` refusal that is not a scrap and not another mark's ink."""
+    return bool(reason) and reason.startswith("not_a_notehead:") and reason not in _DROPPED_HEAD_SCRAPS \
+        and not reason.startswith(_REFUSED_HEAD_OTHER_INK)
+
+
+def _head_own_extent(rec: Record, sub: str, page_box: Dict[str, Tuple[int, List[float]]]) -> Tuple[Optional[List[float]], str]:
+    """A head's own extent in page px: its head-ink reading (`Q.HEAD_INK` `trimmed`; a stem-end head's `ink_trimmed`) -- "ink" --, else
+    its box -- "box"."""
+    for o in rec.obs(Q.HEAD_INK, sub):
+        t = (o.get("detail") or {}).get("trimmed")
+        if isinstance(t, (list, tuple)) and len(t) == 4:
+            return [float(x) for x in t], "ink"
+    for o in rec.obs(Q.GLYPH_BOX, sub):
+        t = (o.get("detail") or {}).get("ink_trimmed")
+        if isinstance(t, (list, tuple)) and len(t) == 4:
+            return [float(x) for x in t], "ink"
+    pb = page_box.get(sub)
+    return (list(pb[1]), "box") if pb else (None, "")
+
+
+def _head_steps(rec: Record, sub: str) -> List[int]:
+    """The line or space a head stands on, read from its ink (`Q.NOTEHEAD_STAFF_POSITION_INK`, rounded) and, for a cut piece, the line the
+    cut was read from (`head_cut_signal.line_half_step` of its refusal)."""
+    out: List[int] = []
+    for o in rec.obs(Q.NOTEHEAD_STAFF_POSITION_INK, sub):
+        if isinstance(o.get("value"), (int, float)) and not isinstance(o.get("value"), bool):
+            out.append(int(round(float(o["value"]))))
+    v = rec.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, sub)
+    hc = ((v or {}).get("detail") or {}).get("head_cut_signal") or {}
+    if isinstance(hc.get("line_half_step"), int) and not isinstance(hc.get("line_half_step"), bool):
+        out.append(int(hc["line_half_step"]))
+    return out
+
+
+def _refused_head_context(rec: Record, fates: Dict[str, str], page_box: Dict[str, Tuple[int, List[float]]]) -> Dict[str, Any]:
+    """2.684 (b): per page, every WRITTEN head with its own extent and steps, and the page's staff space in px read from the heads' own
+    ink (median of `Q.HEAD_INK` trimmed height over its height in spaces)."""
+    written: Dict[int, List[Tuple[str, List[float], List[int]]]] = collections.defaultdict(list)
+    for sub, reason in fates.items():
+        if reason in ("written", "written_relocated") and sub in page_box and rec.obs(Q.NOTEHEAD_CLASS, sub):
+            ext, _src = _head_own_extent(rec, sub, page_box)
+            if ext is not None:
+                written[page_box[sub][0]].append((sub, ext, _head_steps(rec, sub)))
+    ratios: Dict[int, List[float]] = collections.defaultdict(list)
+    for o in rec.obs_of(Q.HEAD_INK):
+        d = o.get("detail") or {}
+        t, e = d.get("trimmed"), d.get("extent_sp")
+        if isinstance(t, (list, tuple)) and len(t) == 4 and isinstance(e, (list, tuple)) and len(e) == 2 and e[1] and float(e[1]) > 0.8:
+            ratios[_parse_subject(o["subject"])["page"] or 0].append((float(t[3]) - float(t[1])) / float(e[1]))
+    space = {pg: statistics.median(v) for pg, v in ratios.items() if v}
+    return {"written": written, "space": space, "page_box": page_box}
+
+
+def _refused_head_stays_silent(rec: Record, sub: str, ctx: Dict[str, Any]) -> Optional[str]:
+    """2.684 (b): the reason a refused head leaves NO mark, or None (it is marked). Reads the head's own extent and place (ink where read,
+    else box) against the written heads'."""
+    pg = ctx["page_box"][sub][0]
+    sp = ctx["space"].get(pg)
+    ext, _src = _head_own_extent(rec, sub, ctx["page_box"])
+    if not sp or ext is None:
+        return "refused_head_no_space_or_extent"
+    cy = (ext[1] + ext[3]) / 2.0
+    steps = set(_head_steps(rec, sub))
+    staff = sub.split("/")[1:4]
+    covered: List[Tuple[float, float]] = []
+    for wsub, w, wsteps in ctx["written"].get(pg, ()):
+        if min(ext[2], w[2]) - max(ext[0], w[0]) < 0.5 * (w[2] - w[0]):
+            continue                                    # not in its column
+        if abs((w[1] + w[3]) / 2.0 - cy) <= REFUSED_HEAD_SAME_PLACE_SPACES * sp:
+            return "a_written_note_at_its_own_place"
+        if wsub.split("/")[1:4] == staff and steps & set(wsteps):
+            return "a_written_note_on_its_own_step"
+        lo, hi = max(w[1], ext[1]), min(w[3], ext[3])
+        if hi > lo:
+            covered.append((lo, hi))
+    tot, cur = 0.0, None
+    for lo, hi in sorted(covered):
+        if cur is None or lo > cur[1]:
+            if cur is not None:
+                tot += cur[1] - cur[0]
+            cur = [lo, hi]
+        else:
+            cur[1] = max(cur[1], hi)
+    if cur is not None:
+        tot += cur[1] - cur[0]
+    if tot >= REFUSED_HEAD_COVERED_SHARE * max(1e-6, ext[3] - ext[1]):
+        return "a_written_note_covers_its_ink"
+    if (ext[3] - ext[1]) < REFUSED_HEAD_MIN_HEIGHT_SPACES * sp:
+        return "refused_head_not_head_tall"
+    v = rec.verdict(Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, sub)
+    u = ((v or {}).get("detail") or {}).get("unladdered_signal") or {}
+    if u.get("ledger_expected") and u.get("ledger_found") == 0:
+        return "refused_head_far_no_ledger_lines"
+    return None
+
+
+def _owner_run_of(rec: Record, runs: Dict[str, StaffRun], sub: str, fallback: Optional[StaffRun]) -> Optional[StaffRun]:
+    """2.684 (b): the run of the staff `Q.GLYPH_OWNER` decided for `sub`, in the same system (the bar is the same cell index there);
+    `fallback` where no owner was decided or its staff has no run."""
+    v = rec.verdict(Q.GLYPH_OWNER, sub)
+    if not v or v.get("outcome") != "decided" or not isinstance(v.get("value"), str):
+        return fallback
+    parts = v["value"].split("/")
+    if len(parts) < 4 or parts[0] != "staff":
+        return fallback
+    s = _parse_subject(sub)
+    if (int(parts[1]), int(parts[2])) != (s["page"] or 0, s["system"] or 0):
+        return fallback
+    return runs.get(_staff_key(int(parts[1]), int(parts[2]), int(parts[3]))) or fallback
+
+
 def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str, str]) -> Dict[str, int]:
     """ROADMAP 2.333. File every refused head that may be a real note (the rule above) onto its bar's `Cell.dropped_heads`:
     `{"sub", "reason", "x", "w"}`, `x` in the canonical frame of an event's `x_position`. Reads `fates`, the boxes and the
@@ -12478,17 +12633,29 @@ def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str,
     kept: Dict[int, List[List[float]]] = collections.defaultdict(list)
     # a box refused `owned_by_another_staff` comes LAST: where the owner staff's own box of that ink is also dropped, the note is
     # marked in the owner's bar (its own box), and the copy is the second box on it
+    refused_ctx: Optional[Dict[str, Any]] = None
     for sub in sorted(fates, key=lambda k: (fates[k] == "owned_by_another_staff", k)):
         reason = fates[sub]
+        refused_head = False
         if not _dropped_head_may_be_a_note(reason):
-            continue
+            if not (refused_head_leaves_a_mark_enabled() and _refused_head_may_be_a_note(reason)):
+                continue
+            refused_head = True         # ROADMAP 2.684 (b): a head refused as not a note is tested at ITS OWN place, below
         if not rec.obs(Q.NOTEHEAD_CLASS, sub) or rec.obs(Q.REST, sub):
             continue
         if sub not in page_box:
             out["no_page_box"] += 1
             continue
         pg, b = page_box[sub]
-        if any(boxes_overlap(b, w)[0] for w in written[pg]):
+        if refused_head:
+            if refused_ctx is None:
+                refused_ctx = _refused_head_context(rec, fates, page_box)
+            why = _refused_head_stays_silent(rec, sub, refused_ctx)
+            if why is not None:
+                out[why] += 1
+                _file(sub, _ME.SAME if why.startswith("a_written_note") else _ME.REFUSED, why, "_file_dropped_heads")
+                continue
+        elif any(boxes_overlap(b, w)[0] for w in written[pg]):
             out["a_written_note_on_its_ink"] += 1
             _file(sub, _ME.SAME, "a_written_note_on_its_ink", "_file_dropped_heads")
             continue
@@ -12505,6 +12672,8 @@ def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str,
         v = canon.get(sub)
         s = _parse_subject(sub)
         run = runs.get(_staff_key(s["page"] or 0, s["system"] or 0, s["staff"] or 0))
+        if reason == "relocation_inside_owner_view" and refused_head_leaves_a_mark_enabled():
+            run = _owner_run_of(rec, runs, sub, run)       # ROADMAP 2.684 (b): the mark goes to the part that owns the head
         cell = run.cells.get(s["cell"] or 0) if run is not None else None
         if cell is None or not v or len(v) != 5:
             out["no_bar"] += 1

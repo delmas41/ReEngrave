@@ -2144,6 +2144,54 @@ def _carry_pitched(log: Log, subject: Subject) -> List[str]:
 _KEY_MARK_CLASSES = ("keySharp", "keyFlat", "keyNatural")
 
 
+# ─────────────────────────────────────────────────────────────────────────────
+# ROADMAP 2.684 (a) -- a pitch INFER decides takes the key signature (flag OMR_KEY_ON_INFERRED_PITCH, default OFF)
+# ─────────────────────────────────────────────────────────────────────────────
+#
+# STAGE: EVALUATE, STAGED path. Fenced functions (2.684): `key_on_inferred_pitch_enabled`, `_key_mark_stands_where_a_key_can`, and the
+# one line in `_key_printed_unread_before` that calls them. `respell_accidental`'s body is 2.669's and is NOT touched.
+#
+# THE CAUSE (lane 2.684, OURS, from the tree, not Probe DK's reading): the connect already exists -- 2.374 r3 brings `respell_accidental`
+# back over the heads INFER pitched (`_respell_also_reads`, `OMR_UNREAD_CARRY_ACCIDENTAL`, ON). On full-size Litolff p3 Bassoon bars
+# 111-112 it is stopped by its own guard, `_key_printed_unread_before`, which takes ANY box of a key-signature class on the staff in a
+# later bar for "a key printed here that nobody read". The three boxes it finds (glyph/3/1/3/8/4, 9/4, 10/4) are `keyFlat` boxes three
+# spaces BELOW the bassoon staff (their own place 14.4-14.9 steps from the top line; the page-wide owner gives two of them to the staff
+# below) -- the detector's class name, a box, was read as a key change.
+#
+# THE RULE, as a musician says it: the key printed in a staff stands IN that staff -- every sharp or flat of a key signature sits on a
+# line or space of the staff (or the space just outside it), in the fixed order. A sign three spaces below the staff is not a key printed
+# on it, so it never stops the key in force from reaching a note. NEVER drops a key mark that has no reading of its own place (no row:
+# today's answer stands); never one whose place stands in or next to the staff; never changes a letter, a staff position, or a note that
+# carries its own sign (`respell_accidental`'s own guards, untouched); never makes the note plain (INFER's verdict and candidates stay).
+# The value it changes: whether the HEADER's key is the key in force at the head (page-facts: a key HOLDS until the printed return;
+# the quote in `respell_accidental`: "a key signature applies to all of the notes after until there is another accidental").
+# The place is read from the sign's own row (`Q.ACCIDENTAL_STAFF_POSITION`: the accidental family's box of its own strokes where the
+# family reader ran -- ink -- else the detector box's centre -- box); the decision reads nothing else.
+#
+# CONVENTION ASSUMED: no key-signature sign stands more than one step outside the staff (-1 .. 9 in steps from the top line, every
+# clef's sharp and flat order). WHAT WOULD FALSIFY IT: a printed key change whose sign the gather reads more than a ledger step outside
+# its staff (a key in a ledger-line clef, or a misread grid). NOT CONFIRMED by Sean; the band below is the convention plus one step.
+KEY_ON_INFERRED_PITCH_ENV = "OMR_KEY_ON_INFERRED_PITCH"
+#: the band a key-signature sign can stand in, in steps from the top line (0 top line, 8 bottom line): the convention's -1 .. 9, one step wider
+KEY_SIGN_BAND = (-2.0, 10.0)
+
+
+def key_on_inferred_pitch_enabled() -> bool:
+    """`OMR_KEY_ON_INFERRED_PITCH` (ROADMAP 2.684 (a)), default OFF (allow-list: 1/true/yes/on). EVALUATE only."""
+    import os
+    return os.environ.get(KEY_ON_INFERRED_PITCH_ENV, "").strip().lower() in ("1", "true", "yes", "on")
+
+
+def _key_mark_stands_where_a_key_can(log: Log, mark: Subject) -> bool:
+    """ROADMAP 2.684 (a): False only where the key-class mark's own place on the staff (`Q.ACCIDENTAL_STAFF_POSITION`) was read and lies
+    outside `KEY_SIGN_BAND` -- a sign that cannot be a key printed on this staff. True with no such row (today's answer stands)."""
+    rows = [r for r in log.rows(Q.ACCIDENTAL_STAFF_POSITION, mark) if isinstance(r.value, (int, float)) and not isinstance(r.value, bool)]
+    if not rows:
+        return True
+    lo, hi = KEY_SIGN_BAND
+    return any(lo <= float(r.value) <= hi for r in rows)
+
+
 def _key_printed_unread_before(log: Log, staff: Subject, head: Subject) -> bool:
     """ROADMAP 2.374 r3. A musician: "a key printed in the middle of a staff changes the key from there on; if we could not read it, the header's key
     is NOT the key in force after it." True where the detector boxed a key-signature mark (sharp, flat or natural) on this staff in a bar after the
@@ -2169,6 +2217,8 @@ def _key_printed_unread_before(log: Log, staff: Subject, head: Subject) -> bool:
         parts = row.subject.to_key().split("/")
         if len(parts) < 6 or not parts[4].isdigit() or int(parts[4]) < 1:
             continue                    # the header's own key stands in the staff's first bar
+        if key_on_inferred_pitch_enabled() and not _key_mark_stands_where_a_key_can(log, row.subject):
+            continue                    # ROADMAP 2.684 (a): a sign far off this staff is no key printed on it
         x = page_x(row)
         if x is not None and x < hx:
             return True
