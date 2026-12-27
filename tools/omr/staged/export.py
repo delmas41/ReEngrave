@@ -835,7 +835,12 @@ def _held_chord_tie_pairs(rec: "Record") -> List[Tuple[Tuple[str, str], Dict[str
     for (the record names no tie pair at all, so ties are paired the old way; the page pass is off; the two notes are not written at one pitch --
     never a pitch changed by the tie carry). `_arc_reading` adds the written ones to the file's ties; `_arc_follows_guess_index` makes them blue."""
     from . import held_chord_ties as _hct
-    if not _hct.enabled():
+    from . import chord_tie_pair as _ctp
+    # ROADMAP 2.697 (`OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`, built OFF; no entry carries `rule` with it off): an entry of rule ONE (one tied note on a
+    # stem ties its partner) is read as 2.672's own -- written only where its two notes are written at one pitch; an entry of rule TWO names a run
+    # the page binding itself wrote as a tie (`chord_pair_tie`), so it is never refused for a pitch here: the guess goes wherever that run is written
+    on = {None: _hct.enabled(), _ctp.RULE_ONE: _ctp.one_enabled(), _ctp.RULE_TWO: _ctp.two_enabled()}
+    if not any(on.values()):
         return []
     standing = [v for v in rec.verdicts_of(Q.HELD_CHORD_TIE) if rec.verdict(Q.HELD_CHORD_TIE, v["subject"]) is v]
     if not standing:
@@ -845,10 +850,11 @@ def _held_chord_tie_pairs(rec: "Record") -> List[Tuple[Tuple[str, str], Dict[str
     for v in standing:
         for e in (v.get("detail") or {}).get("ties") or ():
             pair = _hct.entry_pair(e)
-            if pair is None:
+            if pair is None or not on.get(e.get("rule")):
                 continue
             p0, p1 = rec.value(Q.PITCH, pair[0]), rec.value(Q.PITCH, pair[1])
             why = ("held_chord_tie_page_pass_off" if not _page_arc_bind.write_enabled() else
+                   "" if e.get("rule") == _ctp.RULE_TWO else
                    "held_chord_tie_no_record_pairing" if not has_pairs else
                    "held_chord_tie_pitches_differ" if (p0 is None or p0 != p1) else "")
             out.append((tuple(pair), e, why))

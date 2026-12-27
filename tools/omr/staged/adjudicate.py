@@ -1413,8 +1413,10 @@ def run(log: Log, *, order: Sequence[str] = ORDER,
                 continue
         if quantity == Q.HELD_CHORD_TIE:
             # ROADMAP 2.672: OFF files nothing at all, so the record is what it was
+            # ROADMAP 2.697 (`OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`, built OFF): its two rules file through the same verdict, so it also runs with that switch on
             from . import held_chord_ties as _hct
-            if not _hct.enabled():
+            from . import chord_tie_pair as _ctp
+            if not (_hct.enabled() or _ctp.enabled()):
                 continue
         if quantity == Q.SIGN_BEFORE_NOTE:
             # ROADMAP 2.653: OFF files nothing at all, so the record is what it was

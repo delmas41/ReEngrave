@@ -79,7 +79,8 @@ def plain_tie(entry: dict) -> bool:
         return False
     if not entry.get("start") or not entry.get("stop") or str(entry["start"]) == str(entry["stop"]):
         return False
-    for k in ("kind_follows_guessed_head", "open_end_guessed", "ink_judged_guessed", "kind_unread"):
+    # `chord_pair_tie`: ROADMAP 2.697 rule TWO wrote the run GUESSED (`chord_tie_pair.RUN_KEY`; filed only with its switch on)
+    for k in ("kind_follows_guessed_head", "open_end_guessed", "ink_judged_guessed", "kind_unread", "chord_pair_tie"):
         if entry.get(k):
             return False
     return True
