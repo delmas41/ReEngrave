@@ -2780,6 +2780,61 @@ def apply_sign_read_before_its_note(log: Log, subject: Subject, sign: Verdict) -
     return out
 
 
+@rule(consequence=Consequence.NARROW_SIGN_TWO_READINGS,
+      cause=Q.SIGN_BEFORE_NOTE, effect=Q.ACCIDENTAL, scope=Kind.GLYPH,
+      fires_unsettled=True,     # its cause is the reading 2.653 SET ASIDE (ABSTAINED `a_sign_is_already_written`); switched off it returns []
+      bound="Files a NARROWING only, between the sign a note's one boxed sign was read as by its strokes and the one other sign its whole "
+            "shape on the page and the detector's class both name -- on that note and on the later notes of the SAME CELL whose standing "
+            "spelling was carried from that very sign. Never decides, never moves, adds or re-pitches a note, never touches a note whose "
+            "standing spelling is not that boxed sign's, never where two boxed signs are tied to the note, never leaves the cell.")
+def narrow_sign_two_readings(log: Log, subject: Subject, set_aside: Verdict) -> List[Verdict]:
+    """ROADMAP 2.690 rule 1 (switch `OMR_SIGN_TWO_READINGS`, built OFF: returns [] switched off). One boxed sign is tied to this note and its
+    strokes named its kind; the page's whole-shape reading of the same ink (2.653) was set aside because a sign was already written, and it
+    read ANOTHER sign -- the one the detector's class names too. Two signs fit, so the spelling `apply_printed_accidental` wrote no longer
+    FOLLOWS: EVALUATE goes silent between them -- NARROWED -- and INFER chooses (`inferences.choose_sign_two_readings`, labelled). The rule's
+    arithmetic, its nevers and the ink/box of every value: `sign_two_readings`.
+
+    ⚠️ IT RUNS AFTER EVERY SIGN'S RULE: caused by `Q.SIGN_BEFORE_NOTE` and registered after `apply_sign_read_before_its_note`, so every boxed
+    sign with its carry and every sign read from the ink are on the record; only a note whose STANDING spelling is this boxed sign's own
+    (`apply_printed_accidental`, `accidental_glyph` = the sign) is narrowed -- a nearer sign's note is left alone.
+    ⚠️ NOT BROUGHT BACK AFTER INFER: where `apply_printed_accidental` is re-run over a bar for a head INFER pitched (2.374), it writes the
+    strokes' sign again over INFER's choice and the note is as it is with the switch off (the strokes' sign first, blue by 2.201's guess)."""
+    from . import sign_two_readings as _ST
+    if not _ST.enabled() or set_aside.outcome is not Outcome.ABSTAINED or set_aside.reason != _ST.SET_ASIDE_REASON:
+        return []
+    cell = subject.at(Kind.CELL)
+    if cell is None:
+        return []
+    key = subject.to_key()
+    tied = [o for o in _standing(log, cell, Q.ACCIDENTAL_OWNER) if o.outcome is Outcome.DECIDED and o.value == key]
+    if len(tied) != 1:
+        return []
+    owner = tied[0]
+    got = _ST.other_reading(owner.detail, set_aside.detail)
+    if got is None:
+        return []
+    sign_key = owner.subject.to_key()
+    governed = [v for v in _standing(log, cell, Q.ACCIDENTAL)
+                if v.outcome is Outcome.DECIDED and v.decider == "apply_printed_accidental" and v.value == got["strokes"]
+                and (v.detail or {}).get("accidental_glyph") == sign_key]
+    if not any(v.subject.to_key() == key for v in governed):
+        return []                               # the note's standing spelling is not this sign's: nothing of this rule's to reopen
+    out: List[Verdict] = []
+    for v in governed:
+        own = v.subject.to_key() == key
+        basis = tuple(dict.fromkeys((set_aside.id, owner.id, v.id)))
+        out.append(log.record(Verdict(
+            id=log._next_id("vrd"), subject=v.subject, quantity=Q.ACCIDENTAL, outcome=Outcome.NARROWED, value=None,
+            decider=_ST.DECIDER, reason=_ST.REASON_OPEN if own else _ST.REASON_FOLLOWS, considered=basis, basis=basis,
+            candidates=(Candidate(got["others"], 1.0), Candidate(got["strokes"], 1.0)),
+            supersedes=v.id,
+            detail={"strokes_alteration": got["strokes"], "others_alteration": got["others"], "accidental_glyph": sign_key,
+                    "sign_before": key, "strokes_why": got["strokes_why"], "strokes_margin": got["strokes_margin"],
+                    "ink_candidates": got["ink_candidates"], "printed": bool((v.detail or {}).get("printed")),
+                    "read_from": "ink", "rule": _ST.RULE_WORDS})))
+    return out
+
+
 @rule(consequence=Consequence.NAME_PART,
       cause=Q.INSTRUMENT, effect=Q.PART_NAME, scope=Kind.STAFF,
       bound="Writes a name onto a staff. Changes no note, no clef and no "

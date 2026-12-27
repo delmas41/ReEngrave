@@ -288,6 +288,15 @@ def _other_staff_sign_enabled() -> bool:
 OTHER_STAFF_SIGN_SWITCH = Switch("OMR_OTHER_STAFF_SIGN", _other_staff_sign_enabled)
 
 
+def _sign_two_readings_enabled() -> bool:
+    """ROADMAP 2.690 rule 1: `OMR_SIGN_TWO_READINGS` (built OFF, an allow-list), read where it is defined, `sign_two_readings.enabled`."""
+    from . import sign_two_readings as _ST
+    return _ST.enabled()
+
+
+SIGN_TWO_READINGS_SWITCH = Switch("OMR_SIGN_TWO_READINGS", _sign_two_readings_enabled)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # The vocabulary
 # ─────────────────────────────────────────────────────────────────────────────
@@ -382,6 +391,10 @@ class Inference(str, Enum):
     #: Written GUESSED (blue), both spellings carried, the signed one first.
     CHOOSE_SIGNED_SPELLING = "choose_signed_spelling"
     CHOOSE_OTHER_STAFF_SIGN = "choose_other_staff_sign"
+    #: ROADMAP 2.690 rule 1. An alteration EVALUATE left NARROWED between the sign a boxed sign's strokes named and the one other sign its
+    #: whole shape on the page and the detector's class both name, collapsed to the latter -- one of the two it kept. Written GUESSED (blue),
+    #: both spellings carried, the chosen first.
+    CHOOSE_SIGN_TWO_READINGS = "choose_sign_two_readings"
 
 
 #: The only prior states an inference may speak into.

@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from .adjudicators.rhythm import ONSET_COLUMN_TOLERANCE_SPACES, _page_x_of
-from .infer import (UNREAD_CARRY_SWITCH, SIGNED_SPELLING_SWITCH, OTHER_STAFF_SIGN_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
+from .infer import (UNREAD_CARRY_SWITCH, SIGNED_SPELLING_SWITCH, OTHER_STAFF_SIGN_SWITCH, SIGN_TWO_READINGS_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
 # ⚠️ PRIVATE, SAME MODULE FAMILY (matches `log._next_id` elsewhere in this
 # stage, the SLF001 case): `_admit`'s own candidate-membership check for a
 # NARROWED prior is exactly the test roadmap 2.10b's declines need to make
@@ -2748,4 +2748,54 @@ def choose_other_staff_sign(log: Log, staff: Subject) -> List[Proposal]:
         out.append(Proposal(subject=v.subject, value=want, reason=_OS.INFER_REASON, basis=tuple(v.basis or ()), witnesses=(),
                             detail={"printed": False, "written_alteration": d.get("written_alteration"), "case": d.get("case"),
                                     "witness_notes": list(wit), "open_reason": v.reason}))
+    return out
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Rule 13 -- the sign a boxed sign's whole shape and its class both name, against its strokes (ROADMAP 2.690 rule 1)
+# ─────────────────────────────────────────────────────────────────────────────
+
+
+@rule(
+    inference=Inference.CHOOSE_SIGN_TWO_READINGS,
+    switch=SIGN_TWO_READINGS_SWITCH,
+    target=Q.ACCIDENTAL,
+    reads=(Q.ACCIDENTAL, Q.ACCIDENTAL_OWNER, Q.SIGN_BEFORE_NOTE),
+    scope=Kind.STAFF,
+    sideways=False,
+    bound=(
+        "It collapses a NARROWED alteration -- one `narrow_sign_two_readings` filed because the one boxed sign tied to a note was read as one "
+        "sign by its strokes and as one other sign by BOTH its whole shape on the page and the detector's class -- to that other sign, which "
+        "is one of the verdict's two OWN candidates (the other is the strokes'), and nothing else. It never overturns a DECIDED alteration, "
+        "never moves a head, never changes a letter, never adds a sign where none was boxed and tied, and never acts on a narrowing of any "
+        "other decider."),
+    why_witnesses_are_independent=(
+        "It counts no independent witnesses and says so: the strokes, the whole shape and the detector's class are three readings of ONE "
+        "ink, which count once ([4.7]). That is why nothing here is decided -- the choice is labelled a guess (blue in the file) and the "
+        "strokes' spelling is carried beside it. The whole-shape reading is of the page's ink with the staff lines in place; the strokes are "
+        "read in the bar's staff-erased image, where a natural loses an upright to a neighbouring sign or the eraser -- a different "
+        "preparation of the same raster, not a second source."),
+)
+def choose_sign_two_readings(log: Log, staff: Subject) -> List[Proposal]:
+    """The sign two other readings share, for a note EVALUATE left open between it and the strokes' sign.
+
+    ROADMAP 2.690 rule 1. Which stage, and why: one sign stands before the note and its readers name two signs; which the engraver cut is
+    the BEST answer, not a forced one -- INFER's, labelled (blue), bounded to EVALUATE's two candidates (`sign_two_readings` for the rule
+    and its nevers)."""
+    from . import sign_two_readings as _ST
+    out: List[Proposal] = []
+    for v in log.verdicts(Q.ACCIDENTAL, staff, scope=Scope.SELF_AND_DESCENDANTS):
+        if v.outcome is not Outcome.NARROWED or v.decider != _ST.DECIDER or v.reason not in _ST.REASONS:
+            continue
+        cur = log.verdict(Q.ACCIDENTAL, v.subject)
+        if cur is None or cur.id != v.id:
+            continue                    # a nearer sign, or another rule, already settled this note
+        d = dict(v.detail or {})
+        want = d.get("others_alteration")
+        if not any(str(c.value) == str(want) for c in (v.candidates or ())):
+            continue
+        out.append(Proposal(subject=v.subject, value=want, reason=_ST.INFER_REASON, basis=tuple(v.basis or ()), witnesses=(),
+                            detail={"printed": bool(d.get("printed")), "strokes_alteration": d.get("strokes_alteration"),
+                                    "accidental_glyph": d.get("accidental_glyph"), "sign_before": d.get("sign_before"),
+                                    "open_reason": v.reason, "read_from": "ink"}))
     return out

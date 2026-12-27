@@ -1,0 +1,168 @@
+"""ROADMAP 2.690 rule 1 -- a boxed sign two readings of its ink name differently is not decided by one of them
+(switch `OMR_SIGN_TWO_READINGS`, built OFF: EVALUATE `narrow_sign_two_readings`, INFER `choose_sign_two_readings`, EXPORT
+`sign_two_readings_guess_of`).
+
+The cases are REAL saved rows (`data_sign_two_readings_2_690.json`): for each note Sean has answered, the detail of the DECIDED owner
+verdict of the one boxed sign tied to it and the note's own `sign_before_note` verdict, with his spelling. Three are the rule's reads; the
+others are the notes it must leave alone, chosen so that each condition of the rule has a real note that would go wrong without it."""
+
+import copy
+import json
+import os
+import pathlib
+import unittest
+from unittest import mock
+
+from tools.omr.staged import evaluate as E
+from tools.omr.staged import export as X
+from tools.omr.staged import infer as I
+from tools.omr.staged import sign_two_readings as ST
+from tools.omr.staged.record import Q
+
+DATA = json.loads((pathlib.Path(__file__).parent / "data_sign_two_readings_2_690.json").read_text())
+CASES = DATA["cases"]
+
+
+def _read(c):
+    s = c["sign_before_note"] or {}
+    aside = s.get("detail") if (s.get("outcome") == "abstained" and s.get("reason") == ST.SET_ASIDE_REASON) else None
+    return ST.other_reading(c["owner_detail"], aside)
+
+
+def _name(c):
+    return "%s p%s %s bar %s (his %s)" % (c["plate"], c["page"], c["instrument"], c["bar"], c["his"])
+
+
+class TestSwitchIsBuiltOff(unittest.TestCase):
+    def test_unset_empty_and_typos_are_off(self):
+        for val in (None, "", "0", "off", "yess", "ON!"):
+            e = {k: v for k, v in os.environ.items() if k != ST.ENV}
+            if val is not None:
+                e[ST.ENV] = val
+            with mock.patch.dict(os.environ, e, clear=True):
+                self.assertFalse(ST.enabled(), val)
+                self.assertFalse(I.SIGN_TWO_READINGS_SWITCH(), val)
+        for val in ("1", "true", "yes", "on", "ON"):
+            with mock.patch.dict(os.environ, {ST.ENV: val}):
+                self.assertTrue(ST.enabled(), val)
+                self.assertTrue(I.SIGN_TWO_READINGS_SWITCH(), val)
+
+
+class TestOnHisAnsweredNotes(unittest.TestCase):
+    def test_the_fixture_holds_both_publishers_reads_and_controls(self):
+        groups = {(c["plate"], c["group"].split(":")[0]) for c in CASES}
+        for plate in ("litolff-fullsize", "brahms"):
+            self.assertIn((plate, "reads"), groups)
+            self.assertIn((plate, "silent"), groups)
+
+    def test_every_read_shows_his_sign_first_and_keeps_the_strokes_second(self):
+        reads = [c for c in CASES if c["group"] == "reads"]
+        self.assertEqual(sorted((c["instrument"], c["bar"]) for c in reads), [("Clarinet", "69"), ("Violin", "101"), ("Violin", "168")])
+        for c in reads:
+            got = _read(c)
+            self.assertIsNotNone(got, _name(c))
+            self.assertEqual(got["others"], c["his_alteration"], _name(c))
+            self.assertEqual(got["strokes"], c["owner_detail"]["alteration"], _name(c))
+            self.assertNotEqual(got["strokes"], got["others"], _name(c))
+
+    def test_every_other_note_is_left_alone(self):
+        silent = [c for c in CASES if c["group"] != "reads"]
+        self.assertGreaterEqual(len(silent), 10)
+        for c in silent:
+            self.assertIsNone(_read(c), _name(c))
+
+    def test_the_class_alone_changes_nothing(self):
+        """The detector's class names another sign and the whole shape does not: on his notes the strokes are right there far more often than
+        not (Litolff Cello & Bass 18, Brahms Flute 62), so the class may never be enough -- and where it would have been right (Bassoons 49,
+        52) the note stays as it is, counted as left."""
+        names = {(c["instrument"], c["bar"]): c for c in CASES}
+        for k in (("Cello & Bass", "18"), ("Flute", "62"), ("Bassoons", "49"), ("Bassoons", "52"), ("Bassoon", "84")):
+            self.assertIsNone(_read(names[k]), k)
+
+    def test_without_the_class_two_right_notes_would_be_turned(self):
+        """THE CONTROL THAT FAILS WITHOUT THE CONDITION: Litolff Violin 292 and Brahms Oboe 68 -- the whole shape reads another sign, the class
+        sides with the strokes, and the strokes are RIGHT. With the class made to agree with the whole shape the rule would fire and show a
+        sign that is not his first."""
+        for c in CASES:
+            if not c["group"].startswith("silent: the whole shape reads another sign"):
+                continue
+            self.assertEqual(c["strokes"], "strokes right", _name(c))
+            self.assertIsNone(_read(c), _name(c))
+            bent = copy.deepcopy(c)
+            ink = bent["sign_before_note"]["detail"]["the_ink_read"]
+            bent["owner_detail"]["family"]["detector_type"] = ink
+            got = _read(bent)
+            self.assertIsNotNone(got, _name(c))
+            self.assertNotEqual(got["others"], c["his_alteration"], _name(c))
+
+    def test_never_where_the_whole_shape_still_allows_the_strokes_sign(self):
+        c = copy.deepcopy(next(c for c in CASES if c["instrument"] == "Clarinet" and c["bar"] == "69"))
+        self.assertIsNotNone(_read(c))
+        c["sign_before_note"]["detail"]["candidates"] = ["sharp", "natural"]
+        self.assertIsNone(_read(c))
+
+    def test_never_where_the_strokes_named_no_kind_or_another_sign_was_set_aside(self):
+        c = copy.deepcopy(next(c for c in CASES if c["instrument"] == "Violin" and c["bar"] == "101"))
+        d = copy.deepcopy(c)
+        d["owner_detail"]["family"]["type"] = "unclear"
+        self.assertIsNone(_read(d))
+        d = copy.deepcopy(c)
+        d["sign_before_note"]["detail"]["written"] = "#"
+        self.assertIsNone(_read(d))
+        d = copy.deepcopy(c)
+        d["sign_before_note"]["reason"] = "page_lacks_a_sign_shape"
+        self.assertIsNone(_read(d))
+        self.assertIsNone(ST.other_reading(None, None))
+
+
+class TestItRunsAfterEverySign(unittest.TestCase):
+    def test_order(self):
+        E._ensure_rules()
+        order = [r.consequence.value for r in E.execution_order()]
+        i = order.index("narrow_sign_two_readings")
+        self.assertGreater(i, order.index("apply_printed_accidental"))
+        self.assertGreater(i, order.index("apply_sign_read_before_its_note"))
+        self.assertGreater(i, order.index("move_glyph"))
+        self.assertLess(i, order.index("narrow_by_another_staffs_sign"))
+
+    def test_it_is_called_on_the_reading_that_was_set_aside(self):
+        E._ensure_rules()
+        r = next(r for r in E.RULES if r.consequence.value == "narrow_sign_two_readings")
+        self.assertTrue(r.fires_unsettled)
+        self.assertEqual((r.cause, r.effect), (Q.SIGN_BEFORE_NOTE, Q.ACCIDENTAL))
+
+
+class _Rec:
+    def __init__(self, verdict, pitch="A5"):
+        self._v, self._p = verdict, pitch
+
+    def verdict(self, q, sub):
+        return self._v if q == Q.ACCIDENTAL else None
+
+    def value(self, q, sub):
+        return self._p if q == Q.PITCH else None
+
+
+class TestTheFileNeverTakesAnOpenSign(unittest.TestCase):
+    def test_a_narrowing_left_standing_raises(self):
+        v = {"outcome": "narrowed", "decider": ST.DECIDER, "reason": ST.REASON_OPEN, "value": None}
+        with self.assertRaises(RuntimeError):
+            X.sign_two_readings_guess_of(_Rec(v), "glyph/3/1/7/3/5")
+
+    def test_the_chosen_sign_is_blue_with_the_strokes_spelling_second(self):
+        v = {"outcome": "decided", "decider": X.SIGN_TWO_READINGS_INFER_DECIDER, "value": "natural",
+             "detail": {"strokes_alteration": "b", "accidental_glyph": "glyph/3/1/7/3/3"}}
+        g = X.sign_two_readings_guess_of(_Rec(v), "glyph/3/1/7/3/5")
+        self.assertEqual(g["rule"], "choose_sign_two_readings")
+        self.assertEqual(len(g["candidates"]), 2)
+        self.assertEqual(g["chosen"]["value"], g["candidates"][0]["value"])
+        self.assertNotEqual(g["candidates"][0]["value"], g["candidates"][1]["value"])
+
+    def test_any_other_verdict_is_not_this_rules(self):
+        for v in (None, {"outcome": "decided", "decider": "apply_printed_accidental", "value": "b"},
+                  {"outcome": "narrowed", "decider": "narrow_by_another_staffs_sign", "value": None}):
+            self.assertIsNone(X.sign_two_readings_guess_of(_Rec(v), "glyph/3/1/7/3/5"))
+
+
+if __name__ == "__main__":
+    unittest.main()

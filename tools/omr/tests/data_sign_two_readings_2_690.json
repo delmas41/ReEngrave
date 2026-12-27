@@ -1,0 +1,1271 @@
+{
+ "cases": [
+  {
+   "bar": "18",
+   "beat": 0.0,
+   "group": "silent: the class names another sign, the whole shape agrees with the strokes",
+   "his": "B3",
+   "his_alteration": "natural",
+   "instrument": "Cello & Bass",
+   "note": "glyph/1/0/10/1/8",
+   "owner_detail": {
+    "accidental_position": -0.8,
+    "alteration": "natural",
+    "anchor_fraction": 0.504,
+    "confidence": 0.7412173748016357,
+    "detector_class": "accidentalFlat",
+    "dx_spaces": 0.24,
+    "dy_positions": 0.22,
+    "family": {
+     "agrees_with_detector": false,
+     "candidates": [
+      "flat",
+      "natural"
+     ],
+     "detector_class": "accidentalFlat",
+     "detector_type": "flat",
+     "features": {
+      "box_offset_sp": {
+       "bottom": 0.08,
+       "left": 0.02,
+       "right": 0.04,
+       "top": 0.05
+      },
+      "class_sign_stands": true,
+      "n_bars": 0,
+      "n_members": 4,
+      "n_stems": 2,
+      "stagger_bottom_sp": 0.81,
+      "stagger_top_sp": 1.06,
+      "stem_gap_sp": 0.56,
+      "stem_len_sp": [
+       2.94,
+       2.69
+      ]
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 0.08,
+      "up": 0.0
+     },
+     "head_right": {
+      "dy_steps": 0.21,
+      "gap_spaces": 0.24
+     },
+     "margin": 0.61,
+     "type": "natural",
+     "why": "right_stem_lower"
+    },
+    "heads_excluded": null,
+    "one_ink": {
+     "iou_min": 0.5,
+     "margin": 0.0652,
+     "rivals": [
+      {
+       "class": "accidentalNatural",
+       "conf": 0.676
+      }
+     ],
+     "winner": {
+      "class": "accidentalFlat",
+      "conf": 0.7412
+     }
+    }
+   },
+   "page": 1,
+   "plate": "litolff-fullsize",
+   "sign": "glyph/1/0/10/1/9",
+   "sign_before_note": {
+    "detail": {
+     "candidates": [
+      "natural",
+      "sharp"
+     ],
+     "the_ink_read": "natural",
+     "written": "natural"
+    },
+    "outcome": "abstained",
+    "reason": "a_sign_is_already_written"
+   },
+   "strokes": "strokes right"
+  },
+  {
+   "bar": "21",
+   "beat": 0.0,
+   "group": "silent: the class names another sign, the whole shape agrees with the strokes",
+   "his": "B4",
+   "his_alteration": "natural",
+   "instrument": "Violin II",
+   "note": "glyph/1/0/8/4/3",
+   "owner_detail": {
+    "accidental_position": 4.204,
+    "alteration": "natural",
+    "anchor_fraction": 0.504,
+    "confidence": 0.30200818181037903,
+    "detector_class": "accidentalSharp",
+    "dx_spaces": 0.21,
+    "dy_positions": 0.204,
+    "family": {
+     "agrees_with_detector": false,
+     "candidates": [
+      "sharp"
+     ],
+     "detector_class": "accidentalSharp",
+     "detector_type": "sharp",
+     "features": {
+      "box_offset_sp": {
+       "bottom": 0.91,
+       "left": 0.69,
+       "right": -0.03,
+       "top": 0.03
+      },
+      "class_sign_stands": true,
+      "n_bars": 0,
+      "n_members": 4,
+      "n_stems": 2,
+      "stagger_bottom_sp": 0.94,
+      "stagger_top_sp": 1.0,
+      "stem_gap_sp": 0.46,
+      "stem_len_sp": [
+       3.25,
+       3.2
+      ]
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 0.91,
+      "up": 0.0
+     },
+     "head_right": {
+      "dy_steps": 0.02,
+      "gap_spaces": 0.18
+     },
+     "margin": 0.55,
+     "type": "natural",
+     "why": "right_stem_lower"
+    },
+    "heads_excluded": {
+     "glyph/1/0/8/4/0": "owned_by_another_staff",
+     "glyph/1/0/8/4/7": "not_a_notehead",
+     "glyph/1/0/8/4/8": "not_a_notehead"
+    }
+   },
+   "page": 1,
+   "plate": "litolff-fullsize",
+   "sign": "glyph/1/0/8/4/9",
+   "sign_before_note": {
+    "detail": {
+     "candidates": [
+      "natural",
+      "sharp"
+     ],
+     "the_ink_read": "natural",
+     "written": "natural"
+    },
+    "outcome": "abstained",
+    "reason": "a_sign_is_already_written"
+   },
+   "strokes": "strokes right"
+  },
+  {
+   "bar": "49",
+   "beat": 0.0,
+   "group": "silent: the class names another sign, the whole shape was not read",
+   "his": "B2",
+   "his_alteration": "natural",
+   "instrument": "Bassoons",
+   "note": "glyph/2/0/3/0/14",
+   "owner_detail": {
+    "accidental_position": 6.245,
+    "alteration": "#",
+    "anchor_fraction": 0.501,
+    "confidence": 0.8088939189910889,
+    "detector_class": "accidentalNatural",
+    "dx_spaces": 0.42,
+    "dy_positions": 0.242,
+    "family": {
+     "agrees_with_detector": false,
+     "candidates": [
+      "natural"
+     ],
+     "detector_class": "accidentalNatural",
+     "detector_type": "natural",
+     "features": {
+      "box_offset_sp": {
+       "bottom": 0.09,
+       "left": 0.07,
+       "right": 0.03,
+       "top": 0.47
+      },
+      "class_sign_stands": true,
+      "n_bars": 0,
+      "n_members": 4,
+      "n_stems": 2,
+      "stagger_bottom_sp": 0.19,
+      "stagger_top_sp": 0.13,
+      "stem_gap_sp": 0.5,
+      "stem_len_sp": [
+       2.25,
+       2.31
+      ]
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 0.09,
+      "up": 0.0
+     },
+     "head_right": {
+      "dy_steps": 0.25,
+      "gap_spaces": 0.42
+     },
+     "margin": 0.01,
+     "type": "sharp",
+     "why": "stems_level"
+    },
+    "heads_excluded": {
+     "glyph/2/0/3/0/18": "not_a_notehead",
+     "glyph/2/0/3/0/19": "not_a_notehead",
+     "glyph/2/0/3/0/23": "not_a_notehead"
+    }
+   },
+   "page": 2,
+   "plate": "litolff-fullsize",
+   "sign": "glyph/2/0/3/0/6",
+   "sign_before_note": null,
+   "strokes": "strokes wrong"
+  },
+  {
+   "bar": "52",
+   "beat": 0.0,
+   "group": "silent: the class names another sign, the whole shape was not read",
+   "his": "A3",
+   "his_alteration": "natural",
+   "instrument": "Bassoons",
+   "note": "glyph/2/0/3/3/9",
+   "owner_detail": {
+    "accidental_position": -0.384,
+    "alteration": "#",
+    "anchor_fraction": 0.501,
+    "confidence": 0.85334312915802,
+    "detector_class": "accidentalNatural",
+    "dx_spaces": 0.58,
+    "dy_positions": 0.396,
+    "family": {
+     "agrees_with_detector": false,
+     "candidates": [
+      "natural"
+     ],
+     "detector_class": "accidentalNatural",
+     "detector_type": "natural",
+     "features": {
+      "box_offset_sp": {
+       "bottom": -0.68,
+       "left": 0.11,
+       "right": -0.04,
+       "top": 0.03
+      },
+      "class_sign_stands": true,
+      "n_bars": 0,
+      "n_members": 5,
+      "n_stems": 2,
+      "stagger_bottom_sp": 0.0,
+      "stagger_top_sp": 0.0,
+      "stem_gap_sp": 0.5,
+      "stem_len_sp": [
+       2.0,
+       2.0
+      ]
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 0.0,
+      "up": 0.0
+     },
+     "head_right": {
+      "dy_steps": 0.4,
+      "gap_spaces": 0.58
+     },
+     "margin": 0.2,
+     "type": "sharp",
+     "why": "stems_level"
+    },
+    "heads_excluded": null
+   },
+   "page": 2,
+   "plate": "litolff-fullsize",
+   "sign": "glyph/2/0/3/3/2",
+   "sign_before_note": null,
+   "strokes": "strokes wrong"
+  },
+  {
+   "bar": "84",
+   "beat": 0.0,
+   "group": "silent: the class names another sign, the whole shape agrees with the strokes",
+   "his": "Ab3",
+   "his_alteration": "b",
+   "instrument": "Bassoon",
+   "note": "glyph/3/0/3/1/8",
+   "owner_detail": {
+    "accidental_position": 0.372,
+    "alteration": "natural",
+    "anchor_fraction": 0.504,
+    "confidence": 0.7940961718559265,
+    "detector_class": "accidentalFlat",
+    "dx_spaces": 0.45,
+    "dy_positions": 0.312,
+    "family": {
+     "agrees_with_detector": false,
+     "candidates": [
+      "flat",
+      "natural"
+     ],
+     "detector_class": "accidentalFlat",
+     "detector_type": "flat",
+     "features": {
+      "box_offset_sp": {
+       "bottom": 1.14,
+       "left": 0.08,
+       "right": 0.07,
+       "top": 0.05
+      },
+      "class_sign_stands": true,
+      "n_bars": 0,
+      "n_members": 2,
+      "n_stems": 2,
+      "stagger_bottom_sp": 0.94,
+      "stagger_top_sp": 1.0,
+      "stem_gap_sp": 0.45,
+      "stem_len_sp": [
+       3.13,
+       3.07
+      ]
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 1.14,
+      "up": 0.0
+     },
+     "head_right": {
+      "dy_steps": 0.3,
+      "gap_spaces": 0.45
+     },
+     "margin": 0.55,
+     "type": "natural",
+     "why": "right_stem_lower"
+    },
+    "heads_excluded": null,
+    "one_ink": {
+     "iou_min": 0.5,
+     "margin": 0.169,
+     "rivals": [
+      {
+       "class": "accidentalNatural",
+       "conf": 0.6251
+      }
+     ],
+     "winner": {
+      "class": "accidentalFlat",
+      "conf": 0.7941
+     }
+    }
+   },
+   "page": 3,
+   "plate": "litolff-fullsize",
+   "sign": "glyph/3/0/3/1/1",
+   "sign_before_note": {
+    "detail": {
+     "candidates": [
+      "natural",
+      "sharp"
+     ],
+     "the_ink_read": "natural",
+     "written": "natural"
+    },
+    "outcome": "abstained",
+    "reason": "a_sign_is_already_written"
+   },
+   "strokes": "strokes wrong"
+  },
+  {
+   "bar": "101",
+   "beat": 0.5,
+   "group": "reads",
+   "his": "A5",
+   "his_alteration": "natural",
+   "instrument": "Violin",
+   "note": "glyph/3/1/7/3/5",
+   "owner_detail": {
+    "accidental_position": -0.883,
+    "alteration": "b",
+    "anchor_fraction": 0.715,
+    "confidence": 0.8221075534820557,
+    "detector_class": "accidentalNatural",
+    "dx_spaces": 0.17,
+    "dy_positions": 1.117,
+    "family": {
+     "agrees_with_detector": false,
+     "candidates": [
+      "natural"
+     ],
+     "detector_class": "accidentalNatural",
+     "detector_type": "natural",
+     "features": {
+      "bowl_h_sp": 2.69,
+      "bowl_pieces": 2,
+      "box_offset_sp": {
+       "bottom": -0.16,
+       "left": 0.1,
+       "right": 0.03,
+       "top": 0.07
+      },
+      "class_sign_stands": true,
+      "n_members": 3,
+      "n_stems": 1,
+      "stem_len_sp": 2.88,
+      "stem_x_fraction": 0.088
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 0.0,
+      "up": 0.0
+     },
+     "head_right": null,
+     "margin": null,
+     "type": "flat",
+     "why": "one_stem_with_a_bowl"
+    },
+    "heads_excluded": null
+   },
+   "page": 3,
+   "plate": "litolff-fullsize",
+   "sign": "glyph/3/1/7/3/3",
+   "sign_before_note": {
+    "detail": {
+     "candidates": [
+      "natural",
+      "sharp"
+     ],
+     "the_ink_read": "natural",
+     "written": "b"
+    },
+    "outcome": "abstained",
+    "reason": "a_sign_is_already_written"
+   },
+   "strokes": "strokes wrong"
+  },
+  {
+   "bar": "147",
+   "beat": 0.0,
+   "group": "silent: the class names another sign, the whole shape was not read",
+   "his": "D4",
+   "his_alteration": "natural",
+   "instrument": "Bassoon",
+   "note": "glyph/5/0/3/2/11",
+   "owner_detail": {
+    "accidental_position": 0.247,
+    "alteration": "natural",
+    "anchor_fraction": 0.504,
+    "confidence": 0.6157166957855225,
+    "detector_class": "accidentalSharp",
+    "dx_spaces": 0.63,
+    "dy_positions": 0.773,
+    "family": {
+     "agrees_with_detector": false,
+     "candidates": [
+      "sharp",
+      "flat"
+     ],
+     "detector_class": "accidentalSharp",
+     "detector_type": "sharp",
+     "features": {
+      "box_offset_sp": {
+       "bottom": 0.83,
+       "left": 0.0,
+       "right": -0.06,
+       "top": -3.71
+      },
+      "class_sign_stands": true,
+      "n_bars": 0,
+      "n_members": 5,
+      "n_stems": 2,
+      "stagger_bottom_sp": 1.07,
+      "stagger_top_sp": 0.88,
+      "stem_gap_sp": 0.5,
+      "stem_len_sp": [
+       2.75,
+       2.94
+      ]
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 0.83,
+      "up": 3.71
+     },
+     "head_right": {
+      "dy_steps": 0.77,
+      "gap_spaces": 0.63
+     },
+     "margin": 0.62,
+     "type": "natural",
+     "why": "right_stem_lower"
+    },
+    "heads_excluded": {
+     "glyph/5/0/3/2/9": "not_a_notehead"
+    },
+    "one_ink": {
+     "iou_min": 0.5,
+     "margin": 0.3017,
+     "rivals": [
+      {
+       "class": "accidentalFlat",
+       "conf": 0.3141
+      }
+     ],
+     "winner": {
+      "class": "accidentalSharp",
+      "conf": 0.6157
+     }
+    }
+   },
+   "page": 5,
+   "plate": "litolff-fullsize",
+   "sign": "glyph/5/0/3/2/4",
+   "sign_before_note": {
+    "detail": {
+     "candidates": [],
+     "the_ink_read": null,
+     "written": "natural"
+    },
+    "outcome": "abstained",
+    "reason": "a_sign_is_already_written"
+   },
+   "strokes": "strokes right"
+  },
+  {
+   "bar": "158",
+   "beat": 1.5,
+   "group": "silent: the class names another sign, the whole shape was not read",
+   "his": "A5",
+   "his_alteration": "natural",
+   "instrument": "Violin",
+   "note": "glyph/5/1/7/0/3",
+   "owner_detail": {
+    "accidental_position": -2.39,
+    "alteration": "natural",
+    "anchor_fraction": 0.504,
+    "confidence": 0.8499866127967834,
+    "detector_class": "accidentalFlat",
+    "dx_spaces": 0.36,
+    "dy_positions": 0.25,
+    "family": {
+     "agrees_with_detector": false,
+     "candidates": [
+      "flat",
+      "natural"
+     ],
+     "detector_class": "accidentalFlat",
+     "detector_type": "flat",
+     "features": {
+      "box_offset_sp": {
+       "bottom": 0.2,
+       "left": 0.07,
+       "right": -0.06,
+       "top": 0.05
+      },
+      "class_sign_stands": true,
+      "n_bars": 0,
+      "n_members": 4,
+      "n_stems": 2,
+      "stagger_bottom_sp": 0.88,
+      "stagger_top_sp": 1.07,
+      "stem_gap_sp": 0.5,
+      "stem_len_sp": [
+       2.88,
+       2.69
+      ]
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 0.2,
+      "up": 0.0
+     },
+     "head_right": {
+      "dy_steps": 0.25,
+      "gap_spaces": 0.36
+     },
+     "margin": 0.62,
+     "type": "natural",
+     "why": "right_stem_lower"
+    },
+    "heads_excluded": {
+     "glyph/5/1/7/0/24": "not_a_notehead"
+    },
+    "one_ink": {
+     "iou_min": 0.5,
+     "margin": 0.345,
+     "rivals": [
+      {
+       "class": "accidentalNatural",
+       "conf": 0.505
+      }
+     ],
+     "winner": {
+      "class": "accidentalFlat",
+      "conf": 0.85
+     }
+    }
+   },
+   "page": 5,
+   "plate": "litolff-fullsize",
+   "sign": "glyph/5/1/7/0/1",
+   "sign_before_note": {
+    "detail": {
+     "candidates": [
+      "flat",
+      "natural"
+     ],
+     "the_ink_read": null,
+     "written": "natural"
+    },
+    "outcome": "abstained",
+    "reason": "a_sign_is_already_written"
+   },
+   "strokes": "strokes right"
+  },
+  {
+   "bar": "168",
+   "beat": 0.0,
+   "group": "reads",
+   "his": "A4",
+   "his_alteration": "natural",
+   "instrument": "Violin",
+   "note": "glyph/5/1/8/10/3",
+   "owner_detail": {
+    "accidental_position": 5.836,
+    "alteration": "b",
+    "anchor_fraction": 0.715,
+    "confidence": 0.583818256855011,
+    "detector_class": "accidentalNatural",
+    "dx_spaces": 0.22,
+    "dy_positions": 0.936,
+    "family": {
+     "agrees_with_detector": false,
+     "candidates": [
+      "natural"
+     ],
+     "detector_class": "accidentalNatural",
+     "detector_type": "natural",
+     "features": {
+      "bowl_h_sp": 2.32,
+      "bowl_pieces": 2,
+      "box_offset_sp": {
+       "bottom": -0.34,
+       "left": 0.09,
+       "right": 0.0,
+       "top": 0.1
+      },
+      "class_sign_stands": true,
+      "n_members": 3,
+      "n_stems": 1,
+      "stem_len_sp": 2.75,
+      "stem_x_fraction": 0.138
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 0.0,
+      "up": 0.0
+     },
+     "head_right": {
+      "dy_steps": 0.93,
+      "gap_spaces": 0.22
+     },
+     "margin": null,
+     "type": "flat",
+     "why": "one_stem_with_a_bowl"
+    },
+    "heads_excluded": null
+   },
+   "page": 5,
+   "plate": "litolff-fullsize",
+   "sign": "glyph/5/1/8/10/14",
+   "sign_before_note": {
+    "detail": {
+     "candidates": [
+      "natural"
+     ],
+     "the_ink_read": "natural",
+     "written": "b"
+    },
+    "outcome": "abstained",
+    "reason": "a_sign_is_already_written"
+   },
+   "strokes": "strokes wrong"
+  },
+  {
+   "bar": "292",
+   "beat": 0.0,
+   "group": "silent: the whole shape reads another sign, the class sides with the strokes",
+   "his": "B4",
+   "his_alteration": "natural",
+   "instrument": "Violin",
+   "note": "glyph/9/1/8/4/6",
+   "owner_detail": {
+    "accidental_position": 4.044,
+    "alteration": "natural",
+    "anchor_fraction": 0.504,
+    "confidence": 0.7857717275619507,
+    "detector_class": "accidentalNatural",
+    "dx_spaces": 0.52,
+    "dy_positions": 0.204,
+    "family": {
+     "agrees_with_detector": true,
+     "candidates": [
+      "natural"
+     ],
+     "detector_class": "accidentalNatural",
+     "detector_type": "natural",
+     "features": {
+      "box_offset_sp": {
+       "bottom": 0.11,
+       "left": 0.11,
+       "right": -0.01,
+       "top": 0.11
+      },
+      "class_sign_stands": true,
+      "n_bars": 0,
+      "n_members": 4,
+      "n_stems": 2,
+      "stagger_bottom_sp": 1.0,
+      "stagger_top_sp": 1.0,
+      "stem_gap_sp": 0.47,
+      "stem_len_sp": [
+       3.25,
+       3.25
+      ]
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 0.11,
+      "up": 0.0
+     },
+     "head_right": {
+      "dy_steps": 0.19,
+      "gap_spaces": 0.52
+     },
+     "margin": 0.55,
+     "type": "natural",
+     "why": "right_stem_lower"
+    },
+    "heads_excluded": {
+     "glyph/9/1/8/4/7": "not_a_notehead",
+     "glyph/9/1/8/4/9": "owned_by_another_staff"
+    }
+   },
+   "page": 9,
+   "plate": "litolff-fullsize",
+   "sign": "glyph/9/1/8/4/5",
+   "sign_before_note": {
+    "detail": {
+     "candidates": [
+      "sharp"
+     ],
+     "the_ink_read": "sharp",
+     "written": "natural"
+    },
+    "outcome": "abstained",
+    "reason": "a_sign_is_already_written"
+   },
+   "strokes": "strokes right"
+  },
+  {
+   "bar": "8",
+   "beat": 2.0,
+   "group": "silent: the class names another sign, the whole shape was not read",
+   "his": "B5",
+   "his_alteration": "natural",
+   "instrument": "Flute",
+   "note": "glyph/1/0/0/0/25",
+   "owner_detail": {
+    "accidental_position": -2.807,
+    "alteration": "natural",
+    "anchor_fraction": 0.504,
+    "confidence": 0.7194362282752991,
+    "detector_class": "accidentalFlat",
+    "dx_spaces": 0.108,
+    "dy_positions": 0.522,
+    "family": {
+     "agrees_with_detector": false,
+     "candidates": [
+      "flat",
+      "sharp"
+     ],
+     "detector_class": "accidentalFlat",
+     "detector_type": "flat",
+     "features": {
+      "box_offset_sp": {
+       "bottom": 0.09,
+       "left": 0.06,
+       "right": 0.24,
+       "top": 0.13
+      },
+      "class_sign_stands": true,
+      "n_bars": 2,
+      "n_members": 4,
+      "n_stems": 2,
+      "stagger_bottom_sp": 0.76,
+      "stagger_top_sp": 0.69,
+      "stem_gap_sp": 0.63,
+      "stem_len_sp": [
+       2.38,
+       2.44
+      ]
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 0.09,
+      "up": 0.0
+     },
+     "head_right": {
+      "dy_steps": 0.52,
+      "gap_spaces": 0.11
+     },
+     "margin": 0.307,
+     "type": "natural",
+     "why": "right_stem_lower"
+    },
+    "heads_excluded": {
+     "glyph/1/0/0/0/12": "owned_by_another_staff",
+     "glyph/1/0/0/0/14": "owned_by_another_staff",
+     "glyph/1/0/0/0/21": "owned_by_another_staff",
+     "glyph/1/0/0/0/27": "owned_by_another_staff",
+     "glyph/1/0/0/0/35": "owned_by_another_staff",
+     "glyph/1/0/0/0/6": "owned_by_another_staff",
+     "glyph/1/0/0/0/61": "not_a_notehead",
+     "glyph/1/0/0/0/67": "not_a_notehead"
+    },
+    "one_ink": {
+     "iou_min": 0.5,
+     "margin": 0.4433,
+     "rivals": [
+      {
+       "class": "accidentalSharp",
+       "conf": 0.2761
+      }
+     ],
+     "winner": {
+      "class": "accidentalFlat",
+      "conf": 0.7194
+     }
+    }
+   },
+   "page": 1,
+   "plate": "brahms",
+   "sign": "glyph/1/0/0/0/29",
+   "sign_before_note": {
+    "detail": {
+     "candidates": [
+      "sharp",
+      "natural"
+     ],
+     "the_ink_read": null,
+     "written": "natural"
+    },
+    "outcome": "abstained",
+    "reason": "a_sign_is_already_written"
+   },
+   "strokes": "strokes right"
+  },
+  {
+   "bar": "12",
+   "beat": 1.0,
+   "group": "silent: the class names another sign, the whole shape was not read",
+   "his": "B5",
+   "his_alteration": "natural",
+   "instrument": "Flute",
+   "note": "glyph/1/0/0/4/21",
+   "owner_detail": {
+    "accidental_position": -2.817,
+    "alteration": "natural",
+    "anchor_fraction": 0.504,
+    "confidence": 0.5563340783119202,
+    "detector_class": "accidentalSharp",
+    "dx_spaces": 0.214,
+    "dy_positions": 0.227,
+    "family": {
+     "agrees_with_detector": false,
+     "candidates": [
+      "sharp",
+      "natural"
+     ],
+     "detector_class": "accidentalSharp",
+     "detector_type": "sharp",
+     "features": {
+      "box_offset_sp": {
+       "bottom": 0.19,
+       "left": 0.09,
+       "right": 0.08,
+       "top": 0.06
+      },
+      "class_sign_stands": true,
+      "n_bars": 3,
+      "n_members": 6,
+      "n_stems": 2,
+      "stagger_bottom_sp": 0.74,
+      "stagger_top_sp": 0.81,
+      "stem_gap_sp": 0.63,
+      "stem_len_sp": [
+       2.5,
+       2.44
+      ]
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 0.19,
+      "up": 0.0
+     },
+     "head_right": {
+      "dy_steps": 0.21,
+      "gap_spaces": 0.21
+     },
+     "margin": 0.355,
+     "type": "natural",
+     "why": "right_stem_lower"
+    },
+    "heads_excluded": {
+     "glyph/1/0/0/4/42": "not_a_notehead"
+    },
+    "one_ink": {
+     "iou_min": 0.5,
+     "margin": 0.0725,
+     "rivals": [
+      {
+       "class": "accidentalNatural",
+       "conf": 0.4838
+      }
+     ],
+     "winner": {
+      "class": "accidentalSharp",
+      "conf": 0.5563
+     }
+    }
+   },
+   "page": 1,
+   "plate": "brahms",
+   "sign": "glyph/1/0/0/4/25",
+   "sign_before_note": {
+    "detail": {
+     "candidates": [
+      "sharp",
+      "natural"
+     ],
+     "the_ink_read": null,
+     "written": "natural"
+    },
+    "outcome": "abstained",
+    "reason": "a_sign_is_already_written"
+   },
+   "strokes": "strokes right"
+  },
+  {
+   "bar": "62",
+   "beat": 0.0,
+   "group": "silent: the class names another sign, the whole shape agrees with the strokes",
+   "his": "G6",
+   "his_alteration": "natural",
+   "instrument": "Flute",
+   "note": "glyph/4/0/0/3/5",
+   "owner_detail": {
+    "accidental_position": -7.685,
+    "alteration": "natural",
+    "anchor_fraction": 0.504,
+    "confidence": 0.8297089338302612,
+    "detector_class": "accidentalFlat",
+    "dx_spaces": 0.45,
+    "dy_positions": 0.395,
+    "family": {
+     "agrees_with_detector": false,
+     "candidates": [
+      "flat",
+      "natural"
+     ],
+     "detector_class": "accidentalFlat",
+     "detector_type": "flat",
+     "features": {
+      "box_offset_sp": {
+       "bottom": 0.08,
+       "left": 0.1,
+       "right": -0.02,
+       "top": 0.08
+      },
+      "class_sign_stands": true,
+      "n_bars": 0,
+      "n_members": 4,
+      "n_stems": 2,
+      "stagger_bottom_sp": 0.75,
+      "stagger_top_sp": 0.82,
+      "stem_gap_sp": 0.53,
+      "stem_len_sp": [
+       2.38,
+       2.31
+      ]
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 0.08,
+      "up": 0.0
+     },
+     "head_right": {
+      "dy_steps": 0.39,
+      "gap_spaces": 0.45
+     },
+     "margin": 0.37,
+     "type": "natural",
+     "why": "right_stem_lower"
+    },
+    "heads_excluded": {
+     "glyph/4/0/0/3/6": "owned_by_another_staff"
+    },
+    "one_ink": {
+     "iou_min": 0.5,
+     "margin": 0.0188,
+     "rivals": [
+      {
+       "class": "accidentalNatural",
+       "conf": 0.8109
+      }
+     ],
+     "winner": {
+      "class": "accidentalFlat",
+      "conf": 0.8297
+     }
+    }
+   },
+   "page": 4,
+   "plate": "brahms",
+   "sign": "glyph/4/0/0/3/2",
+   "sign_before_note": {
+    "detail": {
+     "candidates": [
+      "natural"
+     ],
+     "the_ink_read": "natural",
+     "written": "natural"
+    },
+    "outcome": "abstained",
+    "reason": "a_sign_is_already_written"
+   },
+   "strokes": "strokes right"
+  },
+  {
+   "bar": "63",
+   "beat": 1.5,
+   "group": "silent: the class names another sign, the whole shape agrees with the strokes",
+   "his": "E5",
+   "his_alteration": "natural",
+   "instrument": "Flute",
+   "note": "glyph/4/0/0/4/10",
+   "owner_detail": {
+    "accidental_position": 1.076,
+    "alteration": "natural",
+    "anchor_fraction": 0.504,
+    "confidence": 0.6587084531784058,
+    "detector_class": "accidentalFlat",
+    "dx_spaces": 0.21,
+    "dy_positions": 0.156,
+    "family": {
+     "agrees_with_detector": false,
+     "candidates": [
+      "flat"
+     ],
+     "detector_class": "accidentalFlat",
+     "detector_type": "flat",
+     "features": {
+      "box_offset_sp": {
+       "bottom": 0.17,
+       "left": 0.09,
+       "right": -0.1,
+       "top": 0.06
+      },
+      "class_sign_stands": true,
+      "n_bars": 0,
+      "n_members": 2,
+      "n_stems": 2,
+      "stagger_bottom_sp": 0.81,
+      "stagger_top_sp": 0.81,
+      "stem_gap_sp": 0.62,
+      "stem_len_sp": [
+       2.44,
+       2.44
+      ]
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 0.17,
+      "up": 0.0
+     },
+     "head_right": null,
+     "margin": 0.36,
+     "type": "natural",
+     "why": "right_stem_lower"
+    },
+    "heads_excluded": {
+     "glyph/4/0/0/4/4": "owned_by_another_staff"
+    },
+    "sign_column": {
+     "column_edge": 850.0,
+     "reached_past": [
+      "glyph/4/0/0/4/1"
+     ]
+    }
+   },
+   "page": 4,
+   "plate": "brahms",
+   "sign": "glyph/4/0/0/4/14",
+   "sign_before_note": {
+    "detail": {
+     "candidates": [
+      "natural"
+     ],
+     "the_ink_read": "natural",
+     "written": "natural"
+    },
+    "outcome": "abstained",
+    "reason": "a_sign_is_already_written"
+   },
+   "strokes": "strokes right"
+  },
+  {
+   "bar": "68",
+   "beat": 1.5,
+   "group": "silent: the whole shape reads another sign, the class sides with the strokes",
+   "his": "B4",
+   "his_alteration": "natural",
+   "instrument": "Oboe",
+   "note": "glyph/4/0/1/9/3",
+   "owner_detail": {
+    "accidental_position": 4.355,
+    "alteration": "natural",
+    "anchor_fraction": 0.504,
+    "confidence": 0.0,
+    "detector_class": "accidentalNatural",
+    "dx_spaces": 0.34,
+    "dy_positions": 0.255,
+    "family": {
+     "agrees_with_detector": null,
+     "candidates": [],
+     "detector_class": "page_ink",
+     "detector_type": null,
+     "features": {
+      "n_bars": 0,
+      "n_members": 4,
+      "n_stems": 2,
+      "stagger_bottom_sp": 0.44,
+      "stagger_top_sp": 0.76,
+      "stem_gap_sp": 0.58,
+      "stem_len_sp": [
+       2.75,
+       2.44
+      ]
+     },
+     "grown": [],
+     "grown_sp": 0.0,
+     "margin": 0.313,
+     "type": "natural",
+     "why": "right_stem_lower"
+    },
+    "heads_excluded": null
+   },
+   "page": 4,
+   "plate": "brahms",
+   "sign": "glyph/4/0/1/9/360000",
+   "sign_before_note": {
+    "detail": {
+     "candidates": [
+      "sharp"
+     ],
+     "the_ink_read": "sharp",
+     "written": "natural"
+    },
+    "outcome": "abstained",
+    "reason": "a_sign_is_already_written"
+   },
+   "strokes": "strokes right"
+  },
+  {
+   "bar": "69",
+   "beat": 0.0,
+   "group": "reads",
+   "his": "C#6",
+   "his_alteration": "#",
+   "instrument": "Clarinet",
+   "note": "glyph/4/0/2/10/5",
+   "owner_detail": {
+    "accidental_position": -4.351,
+    "alteration": "natural",
+    "anchor_fraction": 0.504,
+    "confidence": 0.8352906107902527,
+    "detector_class": "accidentalSharp",
+    "dx_spaces": 0.24,
+    "dy_positions": 0.451,
+    "family": {
+     "agrees_with_detector": false,
+     "candidates": [
+      "sharp"
+     ],
+     "detector_class": "accidentalSharp",
+     "detector_type": "sharp",
+     "features": {
+      "box_offset_sp": {
+       "bottom": 0.09,
+       "left": 0.05,
+       "right": 0.1,
+       "top": 0.0
+      },
+      "class_sign_stands": true,
+      "n_bars": 4,
+      "n_members": 8,
+      "n_stems": 2,
+      "stagger_bottom_sp": -0.19,
+      "stagger_top_sp": 0.5,
+      "stem_gap_sp": 0.49,
+      "stem_len_sp": [
+       3.5,
+       2.81
+      ]
+     },
+     "grown": false,
+     "grown_sp": {
+      "down": 0.09,
+      "up": 0.0
+     },
+     "head_right": {
+      "dy_steps": 0.46,
+      "gap_spaces": 0.24
+     },
+     "margin": 0.05,
+     "type": "natural",
+     "why": "right_stem_lower"
+    },
+    "heads_excluded": {
+     "glyph/4/0/2/10/8": "not_a_notehead"
+    }
+   },
+   "page": 4,
+   "plate": "brahms",
+   "sign": "glyph/4/0/2/10/2",
+   "sign_before_note": {
+    "detail": {
+     "candidates": [
+      "sharp"
+     ],
+     "the_ink_read": "sharp",
+     "written": "natural"
+    },
+    "outcome": "abstained",
+    "reason": "a_sign_is_already_written"
+   },
+   "strokes": "strokes wrong"
+  }
+ ],
+ "what": "ROADMAP 2.690 rule 1: real saved rows -- the DECIDED accidental_owner verdict's detail of the one boxed sign tied to each note and the note's own sign_before_note verdict, cut from the Litolff full-size 2026-12-26 night record (pages 2-9) and the Brahms 2026-12-25 gather (pages 1, 4); `his` is Sean's bar truth for the note."
+}

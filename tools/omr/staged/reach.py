@@ -388,6 +388,8 @@ STAGE_OF_FILE = {
     # (`consequences.respell_accidental` -> `_signed_spelling_plan`; `consequences.narrow_by_another_staffs_sign`), file no row themselves.
     "signed_spelling.py": "EVALUATE",
     "other_staff_sign.py": "EVALUATE",
+    # ROADMAP 2.690 rule 1 (switch OMR_SIGN_TWO_READINGS, built OFF): the arithmetic `consequences.narrow_sign_two_readings` reads; files no row itself.
+    "sign_two_readings.py": "EVALUATE",
     # ROADMAP 2.404 r2: files the BOXED accidentals' own-ink `owner: accidental_ink` claims from its line on the page-wide pass (`page_pass.CALLS`).
     "not_a_note_first.py": "GATHER",
     # ROADMAP 2.269 step 1: files `unit: page_ink` `Q.CLAIMED_AREA` rows from its hook line in `gather.gather()`.
