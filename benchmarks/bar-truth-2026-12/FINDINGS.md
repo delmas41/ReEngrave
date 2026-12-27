@@ -316,3 +316,13 @@ a later answer on pocket p4 tile 176 (marks `f@0 slur-stop@1.5` -> `ff@0 slur-st
 rebuilt and re-carried; only that marks line moved in each printing. With Bassoons 18 and
 Timpani 249 this closes the three carried dynamics doubts; all three were marks on our
 sheet that his "correct" or note-only answers let stand.
+
+## 2026-12-26 late -- Brahms page 4 Timpani bar 68 has no diminuendo
+
+Sean, on a large tile of Trumpets, Timpani and Violins bars 67-69 with the small `>` between
+the Timpani and Violin I boxed, asked whose it is: "Accent" (DECISIONS aee565171). OURS (the
+manager's): it is Violin I's accent, already in the truth. Later answer on brahms-p4 tile 57
+(marks `f@1.5 staccato@1.5 hairpin-dim@1.5 hairpin-stop@2` -> `f@1.5 staccato@1.5`),
+rebuilt; only that marks line moved. Lesson: on 12-17 our interpretation turned his "a small
+hairpin decres after the F mark" into a Timpani hairpin; a small `>` between two staves can
+be the other staff's accent, and is asked on a large tile before it is placed.

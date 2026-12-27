@@ -3415,7 +3415,7 @@
     ]
    },
    "events": "r/4 r/8 G2/8 r/8*2",
-   "marks": "f@1.5 staccato@1.5 hairpin-dim@1.5 hairpin-stop@2",
+   "marks": "f@1.5 staccato@1.5",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3430,9 +3430,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/brahms-p4.jsonl",
-    "sheets": "batch-02 35ef491c0",
+    "sheets": "large tile of Trumpets, Timpani, Violins bars 67-69 (manager session; DECISIONS 2026-12-26 aee565171)",
     "n": 57,
-    "said": "57 missing a small hairpin decres after the F mark"
+    "said": "Shown a large tile of Trumpets, Timpani, Violin I and II, bars 67-69, a thin red box round the small > between the Timpani and Violin I, and asked whose the boxed mark is (the violin's accent only / both / the Timpani's only) -- Sean: \"Accent\"."
    }
   },
   {
