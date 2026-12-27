@@ -90,7 +90,7 @@ class TestRefusedHeadLeavesAMark(unittest.TestCase):
 
     def test_on_each_silent_case_says_why(self):
         for c in _cases():
-            if c["expected"] in ("mark", "not_in_scope"):
+            if c["expected"] in ("mark", "not_in_scope", "second_box_on_a_dropped_head"):
                 continue
             with mock.patch.dict(os.environ, ON):
                 rec = _record(c)
@@ -111,6 +111,17 @@ class TestRefusedHeadLeavesAMark(unittest.TestCase):
             self.assertEqual(unset.get(c["sub"]), own, c["what"])         # today: the bar of the staff that drew the box
             _counts, on = _filed(c, ON, by_staff=True)
             self.assertEqual(on.get(c["sub"]), c["mark_on"], c["what"])
+
+    def test_one_lost_note_one_word(self):
+        """Trumpet 103: the F5 whose value was not read is marked once; the cut piece on its space is the second box on it."""
+        c = [c for c in _cases() if c["expected"] == "second_box_on_a_dropped_head"]
+        self.assertEqual(len(c), 1)
+        counts, marked = _filed(c[0], ON)
+        self.assertIn("glyph/3/1/5/5/2", marked)
+        self.assertNotIn(c[0]["sub"], marked)
+        with mock.patch.object(E, "_refused_head_on_a_marked_head", lambda *a: False):
+            _counts, marked = _filed(c[0], ON)
+        self.assertIn(c[0]["sub"], marked)          # the control fails without the rule
 
     def test_scope_of_reasons(self):
         self.assertTrue(E._refused_head_may_be_a_note("not_a_notehead:head_cut_piece"))

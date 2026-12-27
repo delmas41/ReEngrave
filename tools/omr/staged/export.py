@@ -12461,7 +12461,7 @@ def _dropped_head_may_be_a_note(reason: Optional[str]) -> bool:
 # ─────────────────────────────────────────────────────────────────────────────
 #
 # STAGE: EXPORT, STAGED path only. Fenced functions (2.684): `refused_head_leaves_a_mark_enabled`, `_refused_head_may_be_a_note`,
-# `_refused_head_context`, `_refused_head_stays_silent`, `_owner_run_of`, `_owner_writes_its_pitch`, and their call sites in `_file_dropped_heads`.
+# `_refused_head_context`, `_refused_head_stays_silent`, `_owner_run_of`, `_owner_writes_its_pitch`, `_refused_head_on_a_marked_head`, and their call sites in `_file_dropped_heads`.
 #
 # THE CAUSE (Probe DJ, checked on this tree): `_dropped_head_may_be_a_note` returns False for every `not_a_notehead:` reason, so a head
 # box ADJUDICATE refused as not a note leaves the file with no mark at its spot (rule [4.2]). Most such refusals are right -- the second
@@ -12478,6 +12478,7 @@ def _dropped_head_may_be_a_note(reason: Optional[str]) -> bool:
 # rest's shape, `_REFUSED_HEAD_OTHER_INK`) or one the refusal gives to a nearer staff (`belongs_to_a_nearer_staff`: never a mark in the wrong part) or a scrap (too narrow, a clipped fragment);
 # NEVER a mark less than 0.85 of a space tall (a dot, a rest's bar, a slur's end); NEVER a head that needs ledger lines where they
 # were not all found (page-facts: a far note always has its ledger lines -- "no rungs either way" is ours to abstain on, not a note to mark);
+# NEVER a second word on one lost note (a marked head of its bar in its column on its line or space: `_refused_head_on_a_marked_head`);
 # never a note invented, a pitch written, or a count of the file changed: only the red word is added. A head refused
 # `relocation_inside_owner_view` (2.351, already marked) is marked in the bar of the staff that OWNS it (`Q.GLYPH_OWNER`), same system
 # and bar, not in the staff whose bar drew the box -- NEVER where the owner's bar already writes a head of that pitch in its column
@@ -12647,6 +12648,23 @@ def _owner_writes_its_pitch(rec: Record, sub: str, owner: StaffRun, ctx: Dict[st
     return False
 
 
+def _refused_head_on_a_marked_head(rec: Record, sub: str, b: List[float], marked: Sequence[Tuple[str, List[float]]]) -> bool:
+    """2.684 (b): a refused head is a second box on a head already marked unread -- a marked head of its own staff and bar, in its column
+    (half the marked box's width), on the same line or space (`_head_steps`: its ink place). One lost note carries one red word (full-size
+    p3 Trumpet 103: a cut piece of the F5 whose value was not read)."""
+    steps = set(_head_steps(rec, sub))
+    if not steps:
+        return False
+    s = _parse_subject(sub)
+    for msub, m in marked:
+        ms = _parse_subject(msub)
+        if (ms["page"], ms["system"], ms["staff"], ms["cell"]) != (s["page"], s["system"], s["staff"], s["cell"]):
+            continue
+        if min(b[2], m[2]) - max(b[0], m[0]) >= 0.5 * (m[2] - m[0]) and steps & set(_head_steps(rec, msub)):
+            return True
+    return False
+
+
 def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str, str]) -> Dict[str, int]:
     """ROADMAP 2.333. File every refused head that may be a real note (the rule above) onto its bar's `Cell.dropped_heads`:
     `{"sub", "reason", "x", "w"}`, `x` in the canonical frame of an event's `x_position`. Reads `fates`, the boxes and the
@@ -12669,6 +12687,7 @@ def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str,
             pg, b = page_box[sub]
             written[pg].append(b)
     kept: Dict[int, List[List[float]]] = collections.defaultdict(list)
+    kept_subs: Dict[int, List[Tuple[str, List[float]]]] = collections.defaultdict(list)    # 2.684 (b): the marked heads, by sub
     # a box refused `owned_by_another_staff` comes LAST: where the owner staff's own box of that ink is also dropped, the note is
     # marked in the owner's bar (its own box), and the copy is the second box on it
     refused_ctx: Optional[Dict[str, Any]] = None
@@ -12703,7 +12722,7 @@ def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str,
             out["a_written_second_head_on_its_ink"] += 1
             _file(sub, _ME.SAME, "a_written_second_head_on_its_ink", "_file_dropped_heads")
             continue
-        if any(boxes_overlap(b, k)[0] for k in kept[pg]):
+        if any(boxes_overlap(b, k)[0] for k in kept[pg]) or (refused_head and _refused_head_on_a_marked_head(rec, sub, b, kept_subs[pg])):
             out["second_box_on_a_dropped_head"] += 1
             _file(sub, _ME.SAME, "second_box_on_a_dropped_head", "_file_dropped_heads")
             continue
@@ -12722,6 +12741,7 @@ def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str,
             out["no_bar"] += 1
             continue
         kept[pg].append(b)
+        kept_subs[pg].append((sub, b))
         cell.dropped_heads.append({"sub": sub, "reason": reason, "x": float(v[1]) + float(v[3]) / 2.0, "w": float(v[3])})
         _file(sub, _ME.SPOT, "a note not written: %s" % reason, "_file_dropped_heads", to="cell/%d/%d/%d/%d" % (run.page, run.system, run.staff, s["cell"] or 0))
         out["filed"] += 1
