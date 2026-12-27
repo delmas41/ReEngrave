@@ -20,6 +20,9 @@ import pytest
 
 from tools.omr.staged import case_book as CB
 
+# about ten minutes (three real fixtures, each decided under up to five switch settings): slow tier, never the fast one
+pytestmark = pytest.mark.slow
+
 FIX = pathlib.Path(__file__).resolve().parent / "fixtures"
 EITHER = "OMR_BAR_FILLS_WITH_EITHER"
 FLAG = "OMR_ONE_FLAG_ONE_STROKE"
