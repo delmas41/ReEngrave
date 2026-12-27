@@ -9835,3 +9835,39 @@ it. No count was recounted.
   2026-12-25, lane 2.663 round 1) now has its count: a decided note moved by its stem-mate was moved rightly 0 times of 6.
 - NOT RUN: the pipeline; the judged replay; Novello. NOT VERIFIED: whether the stray boxes are written as extra notes; Brahms
   on the current tree.
+
+## PROBE DM (ROADMAP 2.692; filed 2026-12-26 20:41) -- WHAT THE LOSSES SHARE: ON THE LITOLFF PLATE A NOTE OF A TWO-NOTE CHORD IS LOST AT 6.6% AGAINST 1.8% FOR A NOTE ON A SINGLE LINE, AND CHORD NOTES AND THEIR TIES ARE 43% OF ALL FIRST CAUSES; ON BRAHMS THE SAME READER LOSES CHORD NOTES AT 1.9% -- THE READING HOLDS FOR ONE PUBLISHER ONLY
+
+Opus, read-only, seven minutes; Sean 12-26: "We keep running into block or things that a very small fixes. Where are the biggest
+gains going to be found?" Situation of every note taken from his truth alone; losses from the note-by-note table (Litolff 12-26
+night, 3,829 notes; Brahms pages 1 and 4 on the 12-25 gather, stale by four GATHER landings). Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-DM/` (`notes_tables.txt`,
+`items_tables.txt`, `chord_losses_12.png`, `.txt`). The manager read both tables whole and looked at the twelve crops (two heads a
+third apart touching into one column of black on one stem, four with a tie beside them); every number below is in the tables.
+- THE ANSWER (the probe's): the manager's reading holds for Litolff and fails for Brahms. PROCESS LESSON (the probe's): "two
+  players on one staff" lumped chords, two-voice bars and signs; by rate the Litolff excess is the CHORD, not the wind staff
+  (single-line wind notes are lost at 1.2%, single-line string notes at 1.9%; chords on wind 6.4%, on strings 7.9%).
+- NOTES, lost / of (pitch | length | not written | another beat). Litolff: single line 32 / 1,741 = 1.8%; chord 113 / 1,717 =
+  6.6% (70 | 10 | 21 | 12); two-voice bar 8 / 201 = 4.0%; one head serving both players 10 / 168 = 6.0%. Brahms: single 14 / 628
+  = 2.2%; chord 11 / 594 = 1.9%; two-voice bar 10 / 140 = 7.1%. Chords are 45% of Litolff notes and 69% of its lost notes.
+- TIES. Litolff: on a single note 6 / 105 = 5.7%; on a chord note on the staff 35 / 247 = 14.2%; on a chord note beyond the
+  staff 34 / 101 = 33.7%. Brahms: 4 / 75; 0 / 28; 2 / 18; in a two-voice bar 7 / 56 = 12.5%.
+- SIGNS. Litolff: a note with a printed sign, single 7 / 183 = 3.8%, in a chord 27 / 168 = 16.1%; a sign carried in the bar or
+  over a tie, single 5 / 63, chord 22 / 83 = 26.5%. Brahms: printed, single 2 / 109, chord 5 / 155 = 3.2%; carried, chord 0 / 61.
+- RESTS: one-voice bars under 3% on both; one player rests beside the other's notes Litolff 5 / 104, Brahms 7 / 30.
+- FIRST CAUSES (every scored mark, the cause with what hangs on it). Litolff 313 causes / 467 marks: a chord note 100 causes
+  (188 marks), a tie 34, dynamics 26, words 23, slurs 23, a single-line note 20 (53 marks), extra notes 18, rests 16, staccato
+  15, slashes 9. Brahms 163 / 219: dynamics 28, words 19, slurs 18, hairpins 17, staccato 15, rests 13, extra 10, chord notes 10.
+- THE 113 LOST LITOLFF CHORD NOTES: lower 64, upper 49; beyond the staff 41 (36% against 29% of all chord notes); a second
+  apart only 4; three or more notes 0 of 35. By kind: the sign only 47 (22 of them carried by a tie or along the bar -- one
+  missed printed sign spreading through a held chord, Bassoons 49-55); one line or space off 21; a chord note missing 19. By
+  stage: GATHER 41, EVALUATE 27, ADJUDICATE 26, EXPORT 19. Box layout faults are rare: 44 of 98 paired losses sit on chords
+  boxed one box per head.
+- LARGE AND NOT ON CHORDS: dynamics, words and hairpins 51 + 64 = 115 first causes; slurs 23 + 18 (a slur from a single
+  Litolff note is lost 30% of the time).
+- OURS (the manager's, NOT COUNTED): the same code reads Brahms chords at 1.9% and Litolff chords at 6.6%, signs on chords at
+  3% and 16%, ties on chords at 4% and 20%. What differs in the INK of the two publishers' chords is the question that could
+  replace eight small lanes with one reader; page-facts already says "Litolff MERGES and Breitkopf SHATTERS". Probe DN
+  (ROADMAP 2.693) measures it.
+- CONTROLS (the probe's): notes equal the table's 3,829; chords 853 + 293 equal Probe DF round 12's count. NOT VERIFIED: the
+  table pairs by pitch at the nearest beat (a lost chord note can take its partner's pairing; upper and lower can swap);
+  a "seen" blue tie or slur counts as lost; Brahms is two pages on a stale gather; Brahms page 5 not counted.
