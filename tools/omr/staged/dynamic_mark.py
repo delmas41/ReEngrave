@@ -1,8 +1,17 @@
-"""ROADMAP 2.694 round 1 -- ONE DYNAMIC, READ ONCE, WHOLE, FROM THE PAGE: THE MARK. FRONT END ONLY: pure, NO CALL SITE, no switch.
+"""ROADMAP 2.694 -- ONE DYNAMIC, READ ONCE, WHOLE, FROM THE PAGE: THE MARK (switch `OMR_ONE_DYNAMIC_READ_WHOLE`, built OFF, round 3).
 
-PATH: STAGED. Nothing in the pipeline calls this module yet. Round 2 wires it (GATHER, the page-wide pass after the word reader; one
-row per mark) and retires the readers it replaces -- the per-bar box rules in `adjudicators/text.py` and lane 2.665's
-`dynamic_page_read.py`, which today stand side by side (where the page read is silent the per-bar boxes still decide the bar).
+PATH: STAGED. Round 3 wires it behind ONE switch, built OFF:
+  GATHER      `file_page`, called from `gather.gather_page_claims` (the page-wide pass, after the word reader) IN PLACE OF lane 2.665's
+              `dynamic_page_read.file_page`: one `Q.DYNAMIC_PAGE_READ` row per printed mark, read once, whole, from its own ink, with
+              its level (READ / GUESSED with its candidates), the staff it stands under and the two staves of the gap it stands in.
+              The same pass claims its ink exactly as it claims 2.665's reads (the rows have 2.665's shape).
+  ADJUDICATE  `adjudicators/text.py::adjudicate_dynamic` takes the bar's marks from these rows (`dynamic_page_read.bar_reading`, as
+              for 2.665): a READ mark is written plain, a GUESSED one blue carrying its candidates; an UNREAD or refused-not-a-word
+              mark is silent and the bar is decided as today. `adjudicate_dynamic_gap_owner` asks `gap_owner` of each mark in a gap.
+  INFER       `inferences.gap_dynamic_to_the_part_coming_in` chooses a narrowed owner; EXPORT writes the mark on the staff below,
+              blue, carrying both owners.
+The switch unset leaves every byte as it was (2.665's reader runs as today). Retires, when it lands ON: `dynamic_page_read`'s
+reader (`page_reads`, `read_place` and their helpers; its `bar_reading` connection stays).
 
 THE CAUSE (ROADMAP 2.661 study). The detector sees one staff and one bar per crop, so a letter printed between two staves arrives as
 one to five boxes. Every reader so far kept the BOX as its unit: the per-bar rules join boxes by overlap, width and centre; 2.665
@@ -56,6 +65,14 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 import numpy as np
 
 from . import dynamic_letters_ink as DLI
+
+SWITCH = "OMR_ONE_DYNAMIC_READ_WHOLE"
+
+
+def enabled() -> bool:
+    """`OMR_ONE_DYNAMIC_READ_WHOLE` (ROADMAP 2.694), built OFF: ON only when set to 1, true, yes or on; unset and empty are OFF."""
+    import os
+    return os.environ.get(SWITCH, "").strip().lower() in ("1", "true", "yes", "on")
 
 DYNAMIC_WORDS = frozenset({"p", "pp", "ppp", "pppp", "f", "ff", "fff", "ffff", "mp", "mf", "sf", "sfz", "fp", "rf", "rfz", "sfp", "fz"})
 SMALL_LETTERS = ("s", "z", "m", "r")
@@ -1124,3 +1141,127 @@ def gap_owner(spelling: Optional[str], voices_below_differ: bool, below_top_come
     return {"owner": None, "narrowed": True, "candidates": ["below_top_voice", "above"],
             "why": ("a_part_comes_in_below_and_the_staff_above_already_carries_it" if spelling in LEVELS
                     else "a_part_comes_in_below_and_the_staff_above_strikes_no_note_there")}
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# GATHER: one row per printed mark (round 3; called from `gather.gather_page_claims` with the switch on)
+# ─────────────────────────────────────────────────────────────────────────────
+
+#: a mark refused for one of these is a WORD's letters (the word reader owns them): the bar gets no dynamic from those boxes
+REFUSED_AS_A_WORD = frozenset({"a_letter_of_a_line_of_type"})
+
+
+def _cell_at(cell_boxes: Dict[Tuple[int, int, int], Sequence[float]], staff: Optional[Tuple[int, int]], cx: float) -> Optional[Tuple[int, int, int]]:
+    """The bar of `staff` whose page box holds x `cx` (the bar's box, not the mark's)."""
+    if staff is None:
+        return None
+    for (sy, stf, ce), b in sorted(cell_boxes.items()):
+        if (sy, stf) == tuple(staff) and b[0] <= cx < b[2]:
+            return (sy, stf, ce)
+    return None
+
+
+def reads_of_marks(marks: Sequence[Dict[str, Any]], cell_boxes: Dict[Tuple[int, int, int], Sequence[float]]) -> List[Dict[str, Any]]:
+    """Each mark as one page read in lane 2.665's shape (`kind` dynamic / word / silent, `letters` = the letter boxes that pointed at
+    it, `bbox`, `owner` = the bar of the staff it stands under at its ink centre), carrying this reader's own facts: `level`,
+    `candidates`, `staff_above`, `staff_below`, `gap_below` (the bar of the staff below at its centre), `on_staff`. A READ or GUESSED
+    mark is a dynamic; a mark refused as a word's letter is a word; an UNREAD mark, or one refused for any other reason, is SILENT
+    (the bar is then decided as today: connect, never guess). Marks no letter box pointed at are not reads (nothing to connect).
+    Pure."""
+    out: List[Dict[str, Any]] = []
+    for m in marks:
+        keys = list(m.get("pointed_by") or ())
+        if not keys:
+            continue
+        bb = [float(v) for v in m["ink_bbox"]]
+        cx = (bb[0] + bb[2]) / 2
+        lv = m.get("level")
+        r: Dict[str, Any] = {"letters": sorted(keys), "bbox": bb, "place_bbox": bb, "why": m.get("why"), "level": lv,
+                             "staff": tuple(m["staff"]) if m.get("staff") else None, "on_staff": bool(m.get("on_staff")),
+                             "staff_above": tuple(m["staff_above"]) if m.get("staff_above") else None,
+                             "staff_below": tuple(m["staff_below"]) if m.get("staff_below") else None,
+                             "boxes_say": m.get("boxes_say"), "strokes": len(m.get("strokes") or ()) if isinstance(m.get("strokes"), list) else m.get("strokes")}
+        r["owner"] = _cell_at(cell_boxes, r["staff"], cx)
+        r["gap_below"] = _cell_at(cell_boxes, r["staff_below"], cx) if (r["staff_above"] and r["staff_below"] and not r["on_staff"]) else None
+        if lv in (READ, GUESSED) and m.get("spelling"):
+            r.update(kind="dynamic", spelling=m["spelling"], candidates=list(m.get("candidates") or [m["spelling"]]))
+            if r["owner"] is None:
+                r.update(kind="silent", why="no_bar_under_it")
+        elif lv == REFUSED and m.get("why") in REFUSED_AS_A_WORD:
+            r.update(kind="word")
+        else:
+            r.update(kind="silent")
+        out.append(r)
+    return out
+
+
+def file_page(log: Any, page: int, gray: Optional[np.ndarray]) -> List[Dict[str, Any]]:
+    """GATHER (switch on): read the page's dynamics once (`page_marks`) and file one `Q.DYNAMIC_PAGE_READ` row per mark on its SYSTEM
+    -- a dynamic observed with its spelling, a word observed as `""`, a silence abstained with its why -- in lane 2.665's shape, with
+    this reader's level, candidates and gap. Returns the reads (the claims pass uses them). Decides no bar; files nothing when no
+    letter is on the page."""
+    from . import record as R
+    from .record import ABSTAIN, Q, READERS
+    psub = R.page(int(page))
+    rows = [r for r in log.rows(Q.DYNAMIC_LETTER, psub, scope=R.Scope.SELF_AND_DESCENDANTS)
+            if (r.detail or {}).get("bbox_page_px") and (r.detail or {}).get("staff_spacing_px")]
+    if not rows:
+        return []
+    if gray is None:
+        for s in sorted({r.subject.system for r in rows}):
+            log.abstain(R.system(int(page), s), Q.DYNAMIC_PAGE_READ, reader=READERS.DYNAMIC_MARK, frame="page",
+                        reason=ABSTAIN.READER_UNAVAILABLE, note="no page raster")
+        return []
+    letters = []
+    for r in rows:
+        d = r.detail or {}
+        letters.append({"key": r.subject.to_key(), "letter": str(d.get("letter") or ""), "bbox": [float(v) for v in d["bbox_page_px"]],
+                        "score": float(r.score or 0.0), "sp": float(d["staff_spacing_px"]), "unread": d.get("how") == "unread"})
+    texts = []
+    for w in log.rows(Q.DIRECTION_WORD, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
+        d = w.detail or {}
+        if d.get("bbox_page_px"):
+            texts.append({"key": w.subject.to_key(), "bbox": [float(v) for v in d["bbox_page_px"]], "text": str(w.value or ""),
+                          "read": True, "category": d.get("category")})
+    for w in log.refusals(Q.DIRECTION_WORD, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
+        d = w.detail or {}
+        if d.get("bbox_page_px") and getattr(w, "reason", None) == ABSTAIN.NO_READING:
+            texts.append({"key": w.subject.to_key(), "bbox": [float(v) for v in d["bbox_page_px"]], "text": None, "read": False,
+                          "readings": d.get("readings") or []})
+    staves: Dict[Tuple[int, int], List[float]] = {}
+    for r in log.rows(Q.STAFF_LINES, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
+        staves[(r.subject.system, r.subject.staff)] = [float(y) for y in r.value]
+    cell_boxes: Dict[Tuple[int, int, int], List[float]] = {}
+    for r in log.rows(Q.CELL_BOX, psub, scope=R.Scope.SELF_AND_DESCENDANTS):
+        if isinstance(r.value, (list, tuple)) and len(r.value) == 4:
+            cell_boxes[(r.subject.system, r.subject.staff, r.subject.cell)] = [float(v) for v in r.value]
+    res = page_marks(gray < DLI.INK_BELOW, letters, texts, staves)
+    sys_of_key = {x["key"]: R.Subject.from_key(x["key"]).system for x in letters}
+    reads = reads_of_marks(res.get("marks") or (), cell_boxes)
+    if res.get("silent"):
+        for s in sorted(set(sys_of_key.values())):
+            log.abstain(R.system(int(page), s), Q.DYNAMIC_PAGE_READ, reader=READERS.DYNAMIC_MARK, frame="page",
+                        reason=ABSTAIN.NO_READING, kind="silent", why=res["silent"], letters=sorted(k for k, v in sys_of_key.items() if v == s))
+        return []
+    for i, r in enumerate(reads):
+        s = r["owner"][0] if r.get("owner") else (r["staff"][0] if r.get("staff") else sys_of_key[r["letters"][0]])
+        sub = R.system(int(page), s)
+        cell = (lambda c: ("cell/%d/%d/%d/%d" % ((int(page),) + tuple(c))) if c else None)
+        detail = dict(read=i, kind=r["kind"], level=r.get("level"), letters=r["letters"], bbox_page_px=r.get("bbox"),
+                      place_bbox_page_px=r.get("place_bbox"), why=r.get("why"), owner=cell(r.get("owner")), gap_below=cell(r.get("gap_below")),
+                      staff=list(r["staff"]) if r.get("staff") else None, staff_above=list(r["staff_above"]) if r.get("staff_above") else None,
+                      staff_below=list(r["staff_below"]) if r.get("staff_below") else None, on_staff=r.get("on_staff"),
+                      candidates=r.get("candidates"), boxes_say=r.get("boxes_say"), strokes=r.get("strokes"),
+                      space_page_px=res.get("space_px"), switch=SWITCH)
+        detail = {k: v for k, v in detail.items() if v is not None}
+        if r["kind"] == "silent":
+            log.abstain(sub, Q.DYNAMIC_PAGE_READ, reader=READERS.DYNAMIC_MARK, frame="page", reason=ABSTAIN.NO_READING, **detail)
+            continue
+        row = log.observe(sub, Q.DYNAMIC_PAGE_READ, r.get("spelling") if r["kind"] == "dynamic" else "",
+                          reader=READERS.DYNAMIC_MARK, frame="page", **detail)
+        if r["kind"] == "dynamic" and r.get("gap_below") and r.get("owner"):
+            # the domain of the gap rule: the bar of the staff below at the mark's ink centre (ink), the page read it is
+            log.observe(R.Subject(R.Kind.CELL, page=int(page), system=r["gap_below"][0], staff=r["gap_below"][1], cell=r["gap_below"][2]),
+                        Q.DYNAMIC_IN_A_GAP, r["spelling"], reader=READERS.DYNAMIC_MARK, frame="page", page_read_row=row.id,
+                        owner=detail["owner"], bbox_page_px=r["bbox"], level=r.get("level"), space_page_px=res.get("space_px"))
+    return reads

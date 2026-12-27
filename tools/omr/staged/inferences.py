@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 from .adjudicators.rhythm import ONSET_COLUMN_TOLERANCE_SPACES, _page_x_of
-from .infer import (UNREAD_CARRY_SWITCH, FAR_CHORD_STEM_WALK_SWITCH, SIGNED_SPELLING_SWITCH, OTHER_STAFF_SIGN_SWITCH, SIGN_TWO_READINGS_SWITCH, FLAT_BOWL_TOO_TALL_SWITCH, SHARP_UPRIGHTS_TOO_SHORT_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
+from .infer import (UNREAD_CARRY_SWITCH, FAR_CHORD_STEM_WALK_SWITCH, SIGNED_SPELLING_SWITCH, OTHER_STAFF_SIGN_SWITCH, SIGN_TWO_READINGS_SWITCH, FLAT_BOWL_TOO_TALL_SWITCH, SHARP_UPRIGHTS_TOO_SHORT_SWITCH, ONE_DYNAMIC_READ_WHOLE_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
 # ⚠️ PRIVATE, SAME MODULE FAMILY (matches `log._next_id` elsewhere in this
 # stage, the SLF001 case): `_admit`'s own candidate-membership check for a
 # NARROWED prior is exactly the test roadmap 2.10b's declines need to make
@@ -3137,3 +3137,38 @@ def choose_sharp_uprights_too_short(log: Log, staff: Subject) -> List[Proposal]:
     BEST answer, not a forced one -- INFER's, labelled (blue), bounded to EVALUATE's two candidates (`sign_two_readings`)."""
     from . import sign_two_readings as _ST
     return _choose_reopened_sign(log, staff, _ST.SHORT_DECIDER, _ST.SHORT_REASONS, _ST.SHORT_INFER_REASON)
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Rule -- a gap dynamic to the part coming in below (ROADMAP 2.694, switch OMR_ONE_DYNAMIC_READ_WHOLE)
+# ─────────────────────────────────────────────────────────────────────────────
+
+
+@rule(
+    inference=Inference.GAP_DYNAMIC_TO_THE_PART_COMING_IN,
+    switch=ONE_DYNAMIC_READ_WHOLE_SWITCH,
+    target=Q.DYNAMIC_GAP_OWNER,
+    reads=(Q.DYNAMIC_GAP_OWNER, Q.DYNAMIC_PAGE_READ),
+    scope=Kind.CELL,
+    sideways=True,
+    bound=(
+        "It collapses a NARROWED gap owner -- one `adjudicate_dynamic_gap_owner` filed because a dynamic printed between two staves fits "
+        "both the staff above and the top voice of the bar below (two voices of different rhythm, the top one coming in at the mark after "
+        "rests, nothing coming in above, no like mark of its own there, the staff above already carrying that level or, for an accent, "
+        "striking no note there) -- to the bar below's top voice, which is one of the verdict's two OWN candidates, and nothing else. It "
+        "never overturns a DECIDED owner, never changes a spelling, never adds a dynamic, and never acts on a gap mark ADJUDICATE kept above."),
+    why_witnesses_are_independent=(
+        "It counts no independent witnesses and says so: the choice rests on Sean's convention (2026-12-26, \"it belongs to the top voice of "
+        "the measure below\"; 2026-12-27, an accent follows the same tests), HEDGED by him (\"generally\"), so it is labelled a guess -- "
+        "blue in the file, both owners carried -- never a reading."),
+)
+def gap_dynamic_to_the_part_coming_in(log: Log, cell: Subject) -> List[Proposal]:
+    """The bar below's top voice, for every gap dynamic ADJUDICATE left open between it and the staff above (ROADMAP 2.694)."""
+    v = log.verdict(Q.DYNAMIC_GAP_OWNER, cell)
+    if v is None or v.outcome is not Outcome.NARROWED:
+        return []
+    want = next((c.value for c in (v.candidates or ()) if isinstance(c.value, (list, tuple)) and c.value), None)
+    if not want:
+        return []
+    return [Proposal(subject=cell, value=list(want), reason="gap_dynamic_to_the_part_coming_in", basis=tuple(v.basis or ()),
+                     witnesses=(), detail={"marks": (v.detail or {}).get("marks"), "read_from": "ink and the bar's voices"})]
