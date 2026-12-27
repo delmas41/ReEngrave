@@ -1,6 +1,6 @@
-"""ROADMAP 2.697 -- A CHORD'S TWO TIES ARE READ AS A PAIR. PATH: STAGED only (ADJUDICATE: rule TWO is the LAST step of the page arc pass,
-`ownership.adjudicate_page_arc_binding` -> `read_pairs` here; rule ONE is in `adjudicators/held_chord_ties.adjudicate_held_chord_tie`; EXPORT reads
-both through `export._held_chord_tie_pairs`). LEGACY is not touched.
+"""ROADMAP 2.697 -- A CHORD'S TWO TIES ARE READ AS A PAIR. PATH: STAGED only (ADJUDICATE: both rules are the LAST step of the page arc pass,
+`ownership.adjudicate_page_arc_binding` -> `read_chords` here, after every other rule of the binding; their entries are made in
+`adjudicators/held_chord_ties.adjudicate_held_chord_tie`; EXPORT reads them through `export._held_chord_tie_pairs`). LEGACY is not touched.
 
 Switch `OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`, BUILT OFF (allow-list: `1`, `true`, `yes`, `on` turn BOTH rules on; `one` / `two` turn ONE rule on alone,
 for the replay of each rule alone; unset, empty, `0`, `false`, `no`, `off` and anything else are OFF). With it off the record and the written file are
@@ -23,7 +23,7 @@ HOW TWO IS BUILT (this module). Asked per curve, which is what "the same two not
 either joins two notes whose own ink reads ONE line or space, or runs level, or is already written a tie on those two notes. The further nevers, each a
 refusal word on the run (`chord_pair.refused`): a curve another reader DECIDED a slur is never changed (`a_curve_is_read_a_slur`); a tie already written
 is never moved (`a_written_tie_joins_other_notes`); a third curve between the same two chords (`more_than_two_curves_between_the_chords`); a head or a
-rest standing between the chords (`something_stands_between`); a column of one head or of three (`not_a_two_note_chord`); the second note printing its
+rest standing between the chords (`something_stands_between`); a column of one head or of three (`an_end_reaches_no_two_note_chord`); the second note printing its
 own accidental sign (`second_note_prints_its_own_sign`); a refusal for an accidental the binder could not read stays a refusal
 (`the_binder_could_not_read_the_accidental`); a curve that leaves the system (`system_edge`) is not asked.
 
@@ -45,8 +45,26 @@ INK OR BOX, per value (rule 4.9):
   * the unit of every size -- the curve's own staff space (`space_page_px` of its `Q.PAGE_ARC` row). The staff's tilt between the two tips of one curve
     is not read (no local line row exists at ADJUDICATE).
 
+HOW ONE IS BUILT (this module, `partner_reading` / `_read_partners`). Asked of every PLAIN tie the binding wrote (never of a guessed one: a guess
+never proves a guess): its two heads are each one note of a two-note chord ON ONE STEM -- the stem read from the PAGE's ink (a vertical stroke whose
+ink touches the head's, `arc_open_end.notes_of_page`) or the rule abstains; never the box verdict -- nothing stands between the two chords, and the
+second partner note prints no sign of its own. A PRINTED head is asked, not a box (`printed_heads`): a box with no ink of its own is no head; one
+hollow head boxed twice, or as two halves, is one. The partner tie is GUESSED (page-facts, Sean 2026-12-25: the second tie is blue; its own curve
+was not read). Where a curve the binder refused is bound at the partner's two notes it becomes that tie (`chord_pair_tie`); else the witness run
+carries `chord_partner` and the entry is made after the binding, where the ties the FILE writes are known (never a second tie on a note). EXPORT
+writes it only where the two notes are written at one pitch -- "held" is checked at the file, never a pitch changed by the tie.
+
+A PAIR BETWEEN TWO STAVES: the under-curve of low ledger notes is filed with the staff below. The two curves of one system on neighbouring staves are
+asked against each staff's heads BY INK and must fit exactly one (`the_pair_fits_two_staves` otherwise).
+
+NEVER A DECIDED TIE MADE A GUESS: where a standing `Q.TIE_PAIR` whose curve was bound at both ends already names the very two notes, the tie was
+written plain before this rule and stays plain (`export._held_chord_tie_pairs` drops the guess; asked at EXPORT because EVALUATE restates the
+pairing after ADJUDICATE and the page pass may not read it: `ownership._witnesses_a_tie`).
+
 CONTROLS THAT MUST KEEP FAILING WITHOUT THE NEVERS (tests, from his judged rows): his double slurs on Litolff page 2 Bassoons 69, 71, 79, 81 -- two
-curves, one over and one under, a note moves and a curve tilts -- are ties under `pair_reading(..., never_tilt=False)` and refused with the never.
+curves, one over and one under, a note moves and a curve tilts -- are ties under `pair_reading(..., never_tilt=False)` and refused with the never (bar 73 is the test's real row; 71 and 81 are refused before it:
+a written slur is never overturned). Rule ONE: Brahms page 1 Bassoon bar 10 (B3 a half note tied, B2 an eighth not tied) -- on the ink each never
+stops it alone (two stems; other notes stand between), and with both dropped `partner_reading` names a tie on B2.
 """
 from __future__ import annotations
 
@@ -204,7 +222,7 @@ def end_column(end: Sequence[float], heads: Sequence[Dict[str, Any]], sp: float,
                ) -> Tuple[Optional[List[Dict[str, Any]]], str]:
     """PURE. The two-note chord the curve's ink end `(x, y)` reaches: the printed head whose own ink is nearest the end, with every head of its
     chord (`_one_column`) -- `[top, bottom]`, or `(None, why)`: no head ink near; two chords about equally near (`margin` spaces, the binder's own
-    margin); a column of one head or of three (`not_a_two_note_chord`); its two heads standing on one level."""
+    margin); a column of one head or of three (`an_end_reaches_no_two_note_chord`); its two heads standing on one level."""
     ex, ey = float(end[0]), float(end[1])
     near = []
     for h in heads:

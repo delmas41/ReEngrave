@@ -51,6 +51,32 @@ def one(tag, start, stop, where="", truth=""):
         exp[name] = dict(ok=bool(g.get("ok")), fails=list(g.get("fails") or []), start_keys=sorted(g.get("start_keys") or []), stop_keys=sorted(g.get("stop_keys") or []))
     case["expect"] = exp
     return case
+def _run(r, keep=("row", "status", "kind", "start", "stop", "witnesses", "kind_unread", "piece", "why", "home", "relation", "rule", "chord_partner")):
+    return {k: r[k] for k in keep if k in r}
+def records():
+    """Record-level REAL rows around Litolff p3 Horn bars 100-102 (system 1 staff 4 cells 3-5): the page binding's runs there with the switch unset
+    and with rule ONE alone, the old `Q.TIE_PAIR` verdicts on those notes, and what rule TWO filed on one run."""
+    U = json.load(open(RUNS / "f013.p3.unset.json")); O1 = json.load(open(RUNS / "f013.p3.one.json")); B = json.load(open(RUNS / "f013.p3.both.json"))
+    near = lambda r: any(("3/1/4/%d/" % c) in str(r.get(k)) for c in (3, 4, 5) for k in ("start", "stop")) or r.get("row") in ("obs:067030", "obs:067056")
+    tp = [t for t in O1["verdicts"]["tie_pairs"] if isinstance(t.get("value"), dict) and any(("3/1/4/%d/" % c) in str(t["value"].get("start")) for c in (3, 4, 5))]
+    both = {r["row"]: r for r in B["verdicts"]["page_arc_binding"]["detail"]["runs"]}
+    ev = {k: v for k, v in both["obs:067028"]["chord_pair_tie"].items() if k not in ("rule", "word", "candidates", "was")}
+    return dict(where="Litolff p3 Horn bars 100-102 (12-25 saved gather f013)",
+                runs_unset=[_run(r) for r in U["verdicts"]["page_arc_binding"]["detail"]["runs"] if near(r)],
+                runs_one=[_run(r) for r in O1["verdicts"]["page_arc_binding"]["detail"]["runs"] if near(r)],
+                tie_pairs=tp, two_evidence=ev, two_filed=both["obs:067028"]["chord_pair_tie"],
+                kept=sorted({k for r in O1["verdicts"]["page_arc_binding"]["detail"]["runs"] if near(r) for k in (r.get("start"), r.get("stop")) if k} | {"glyph/3/1/4/4/4", "glyph/3/1/4/5/3"}))
+def head_cases():
+    """REAL head-box groups (raw, as the page's ink gives them) where `printed_heads` leaves a box out, joins two boxes, or shares one ink between two heads."""
+    out = {}
+    for tag, want in (("f013.p3.both", ()), ("f078.p8.both", ()), ("br014.p1.both", ()), ("brn.p1.both", ())):
+        f = RUNS / (tag + ".heads.json")
+        if not f.exists(): continue
+        for i, h in enumerate(json.load(open(f))):
+            name = "%s:%s:%s" % (tag.split(".")[0], h["about"], h["why"])
+            got = C.printed_heads(r3(h["heads"]), h["share"])
+            out[name] = dict(heads=r3(h["heads"]), share=h["share"], why=h["why"], expect=[dict(keys=list(g["keys"]), place=g["place"], note=g["note"], fused=bool(g.get("fused"))) for g in got])
+    return out
 if __name__ == "__main__":
     import cases
     out = {}
@@ -58,6 +84,8 @@ if __name__ == "__main__":
         kind, args, kw = spec
         out[name] = (two if kind == "two" else one)(*args, **kw)
         print(name, out[name]["expect"]["ok"] if kind == "two" else out[name]["expect"]["rule"], "heads", len(out[name]["heads"]))
-    with gzip.open(sys.argv[1], "wt") as f:
+    out["__records__"] = records()
+    out["__heads__"] = head_cases()
+    with open(sys.argv[1], "w") as f:
         json.dump(out, f, separators=(",", ":"), sort_keys=True)
     print("wrote", sys.argv[1], pathlib.Path(sys.argv[1]).stat().st_size, "bytes")

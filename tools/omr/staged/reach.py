@@ -530,6 +530,9 @@ NOT_A_STAGE = frozenset({
     # ROADMAP 2.672: pure helpers and the switch (`OMR_HELD_CHORD_ON_ONE_STEM_TIES_BOTH`, default ON, landed 2026-12-26) for `adjudicators/held_chord_ties.adjudicate_held_chord_tie`
     # and the exporter's `_held_chord_tie_pairs`; files no row of its own.
     "held_chord_ties.py",
+    # ROADMAP 2.697: the two pure rules, the page binding's last step and the switch (`OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`, built OFF) for "a chord's two ties are read as
+    # a pair": it marks runs of `Q.PAGE_ARC_BINDING` (called from `ownership.adjudicate_page_arc_binding`) and its entries go in `Q.HELD_CHORD_TIE`; files no row of its own.
+    "chord_tie_pair.py",
     # ROADMAP 2.254. The OMR_HAIRPIN_REACH flag (read by `gather.gather_wedge_boxes` and `ownership._wedge_page_binding`): files no row.
     "hairpin_reach.py",
     # ROADMAP 2.188. The shared lane report: replays a saved record OFF vs ON and counts the exported file; runs no stage of

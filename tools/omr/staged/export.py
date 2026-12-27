@@ -848,11 +848,24 @@ def _held_chord_tie_pairs(rec: "Record") -> List[Tuple[Tuple[str, str], Dict[str
         return []
     has_pairs = any(rec.verdict(Q.TIE_PAIR, v["subject"]) is v for v in rec.verdicts_of(Q.TIE_PAIR))
     out: List[Tuple[Tuple[str, str], Dict[str, Any], str]] = []
+    decided: Optional[set] = None
     for v in standing:
         for e in (v.get("detail") or {}).get("ties") or ():
             pair = _hct.entry_pair(e)
             if pair is None or not on.get(e.get("rule")):
                 continue
+            if e.get("run_written"):
+                # ROADMAP 2.697, NEVER A DECIDED TIE MADE A GUESS: where a standing `Q.TIE_PAIR` whose curve was bound at both ends
+                # (`paired_by_page_binding`, the one reason EXPORT keeps) already names these very two notes, the tie was written plain before this
+                # rule and stays plain -- the run the pair rule wrote only says the same thing again (Litolff p3 Flute 102 Bb5, Bassoon 90-91 C4,
+                # p9 Flute 292-293 D6 went from plain to blue without this). Asked here because EVALUATE restates the pairing after ADJUDICATE.
+                if decided is None:
+                    decided = {(str(t["value"]["start"]), str(t["value"]["stop"])) for t in rec.verdicts_of(Q.TIE_PAIR)
+                               if rec.verdict(Q.TIE_PAIR, t["subject"]) is t and t.get("reason") == "paired_by_page_binding"
+                               and str(getattr(t.get("outcome"), "value", t.get("outcome"))) == "decided"
+                               and isinstance(t.get("value"), dict) and t["value"].get("start") and t["value"].get("stop")}
+                if (str(pair[0]), str(pair[1])) in decided:
+                    continue
             p0, p1 = rec.value(Q.PITCH, pair[0]), rec.value(Q.PITCH, pair[1])
             if e.get("rule") and not e.get("run_written") and (p0 is None or p0 != p1):
                 for a_ in e.get("start_keys") or ():

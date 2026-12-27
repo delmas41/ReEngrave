@@ -8,9 +8,10 @@ from tools.omr.staged import case_book as CB, bar_truth as BT
 read, page, arm = sys.argv[1], int(sys.argv[2]), sys.argv[3]
 sl = sys.argv[4:]
 O = pathlib.Path("/private/tmp/claude-501/s/939606582134/scratchpad/lane-2697/runs")
-plate = {"f013": "litolff-fullsize", "f0259": "litolff-fullsize", "f078": "litolff-fullsize", "br014": "brahms", "nov": None}[read]
+plate = {"f013": "litolff-fullsize", "f0259": "litolff-fullsize", "f078": "litolff-fullsize", "br014": "brahms", "brn": "brahms", "nov": None}[read]
 t = time.time()
-full = CB._load_gathered(str(CB.FRESH_1225 / (read + ".gathered.json")))
+# read "brn": Brahms pages 0, 1, 4 of the FRESH whole-movement night record 20261226-night (mk_brn.py)
+full = CB._load_gathered(str(O.parent / "brn.gathered.json") if read == "brn" else str(CB.FRESH_1225 / (read + ".gathered.json")))
 if sl and sl[0] == "slice":
     key = (page, int(sl[1]), int(sl[2]), 0)
     rec, info = CB.slice_rows(full, key, "book"); tag = "%s.p%d.s%d.st%d.%s" % (read, page, key[1], key[2], arm)
@@ -36,6 +37,24 @@ if os.environ.get("LANE_DUMP"):
                           without_both=_real1(start, stop, heads, rests, signed, False, False, share)))
         return res
     CTP.pair_reading, CTP.partner_reading = _spy, _spy1
+    HEADS, _seen_h = [], set()
+    _real_ph = CTP.printed_heads
+    def _spy_ph(heads, share=0.25):
+        res = _real_ph(heads, share)
+        with_ink = [h for h in heads if h.get("ink")]
+        groups = {tuple(sorted(set(h.get("group") or ()) | {h["key"]})) for h in with_ink}
+        why = ("no_ink" if len(with_ink) < len(heads) else "") + ("+merged" if len(res) < len(groups) else "") + ("+fused" if any(r.get("fused") for r in res) else "")
+        if why:
+            # keep only the heads near a box with no ink / a merged or fused head (a few real cases a page)
+            odd = [h for h in heads if not h.get("ink")] + [h for h in heads for r in res if h["key"] in r["keys"] and (len(r["keys"]) > len(set(h.get("group") or ()) | {h["key"]}) or r.get("fused"))]
+            for o in odd[:3]:
+                if o["key"] in _seen_h or len(HEADS) >= 60: continue
+                _seen_h.add(o["key"])
+                cell = str(o["key"]).rsplit("/", 1)[0]
+                near = [h for h in heads if str(h["key"]).rsplit("/", 1)[0] == cell]
+                HEADS.append(dict(why=why, about=o["key"], share=share, heads=near, result=_real_ph(near, share)))
+        return res
+    CTP.printed_heads = _spy_ph
 if os.environ.get("LANE_DIAG"):
     from tools.omr.staged import chord_tie_pair as CTP2
     _rp = CTP2.read_chords
@@ -48,6 +67,8 @@ if os.environ.get("LANE_DIAG"):
 j, xml, rep = CB.decide(rec)
 if PAIRS:
     json.dump(PAIRS, open(O / (tag + ".pairs.json"), "w"), default=str)
+if os.environ.get("LANE_DUMP") and HEADS:
+    json.dump(HEADS, open(O / (tag + ".heads.json"), "w"), default=str)
 (O / (tag + ".musicxml")).write_text(xml)
 mini = O / (tag + ".mini.json")
 mini.write_text(json.dumps({"observations": [o for o in j["observations"] if o.get("quantity") == "glyph_box"], "abstentions": [], "verdicts": []}, default=str))
