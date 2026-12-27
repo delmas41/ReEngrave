@@ -10546,3 +10546,31 @@ stopped its own queue's child `sleep` with `pkill -P` (its own child, not a lock
   plus the 5 two-voice ties if `is_second` is the cause), but it is a source fix, not a downstream patch; to be counted on both
   plates before it opens (`flow_map --mark` for those three readers).
 - NOT RUN: `claim_readout ink` for pages 2 and 9 (queued); Brahms not re-run; Novello 8 not traced.
+
+## LANE 2.694, ROUND 3 (filed 2026-12-27 10:48) -- WIRED OFF BEHIND `OMR_ONE_DYNAMIC_READ_WHOLE`; THE ACCENT TESTS FOUND IN SEAN'S WORDS; THE LITOLFF DRY RUN FAILS THE GATE: 4 OF HIS RIGHT DYNAMICS GO WRONG, 1 GOES; NOT READY FOR A PAGE READ
+
+Opus (fresh), isolated worktree; branch `lane-2.694-r3` e9331516c. Files `/private/tmp/claude-501/s/939606582134/scratchpad/lane-2694r3/`
+(`SUMMARY.txt`, `truth/`, `look.p7.txt`, `look.p9.txt`, `score.py`). CHECKED BY THE MANAGER: `SUMMARY.txt` holds exactly the five losses
+and five gains below (Litolff right->wrong 4, right->gone 1, wrong->right 5); other counts are the lane's.
+- THE 13 SF (Sean 12-27, "any marking relating to a voice can be put above or below"): "comes in" and "already carries it" are tests
+  for a level; an accent belongs to the note it stands at. Two tests from his words each keep all 13 above on their own -- the staff
+  above strikes a note at the mark; the staff below has its own like mark there. Counted both ways (Litolff 78 gap accents, Brahms 8):
+  no accent is his-below. No question for Sean. The gap rule now reads: a dynamic between two staves is the upper staff's; it goes to
+  the lower staff's top voice (narrowed in ADJUDICATE, chosen blue by INFER) only where the bar below has two voices of different
+  rhythm, its top voice comes in after rests at the mark, nothing comes in above, the bar below has no like mark of its own there, and
+  -- for a level -- the staff above already carries it, or -- for an accent -- the staff above strikes no note there. "A note at the
+  mark" uses a glyph box centre within 2 spaces: a BOX answer, it only narrows.
+- PROCESS LESSONS: a decision registered but not placed in ORDER never runs -- only `staged.check`'s inventory line caught it (a
+  Log-level test now checks ORDER); the arm script clears every `OMR_` setting, so the first ON arms ran silently unset (ON timings and
+  output equal to unset gave it away) -- redone.
+- DRY RUN, Litolff full-size 1-9 (re-decided slices, unset -> ON): unset byte-identical to main; red bars unchanged; blue down 10-19 per
+  page; his dynamics wrong->right 5 (Flutes 42 sf; Bassoon 211, Cello 210, Viola 254 extras gone; Trumpet 268 f), RIGHT->WRONG 4,
+  RIGHT->GONE 1. The gap rule moved 0 on Litolff (as predicted). Causes: (a) refusals handed back to the boxes -- a mark the reader
+  refuses as "not a dynamic" leaves the bar to the old box rule, which writes `f` plain (p3 Horn 84, p8 Trumpet 251); mapping a refusal
+  to "no dynamic" instead loses three right (p3 Violin 102 ff, p5 Trumpet 168 f, Brahms p4 Viola 74 mf) -- the reader's refusals are
+  the cause; (b) blue with the wrong first choice (p9 Trumpet 296 fff for his ff; p7 Clarinet 233 p only, his pp -- "a letter runs on
+  beside it" drops the second p) -- written blue, scored as plain by the scorer; (c) a real `f` refused as a letter in a line of type
+  (p8 Flute 268), right -> gone.
+- TESTS: switch and registry 446 passed unset and ON; `staged.check` ON 254, line for line main's. NOT RUN: Brahms p1/p4 and Novello
+  p8 arms (runner pid 43452 waits for the heavy lock, then runs them); the GATHER claims pass; the fast tier. ROUND 4 goes to a fresh
+  agent on the three causes.
