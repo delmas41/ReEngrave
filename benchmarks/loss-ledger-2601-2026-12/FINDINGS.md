@@ -10014,3 +10014,45 @@ Tables: `/private/tmp/claude-501/s/939606582134/scratchpad/lane-2694/dry-run-fin
   overlaps on Brahms).
 - NOT RUN: the whole fast tier; any pipeline read. NOT VERIFIED: bar and staff placement is the lane's harness, not the
   pipeline's; voices come from his truth, not from stems; Litolff page 9's clear p size.
+
+## LANE 2.688, ROUND 1 (filed 2026-12-26 22:31) -- A REFUSAL TEST ASKED "IS THIS INK EXACTLY ONE HEAD" AND FILED "NOT ONE HEAD" AS "NOT A HEAD": BUILT OFF, READS 5 OF HIS NOTES, CHANGES 0 RIGHT
+
+Fable, isolated worktree, three hours; STAGED ADJUDICATE (`adjudicate_notehead_is_not_a_notehead`), LEGACY untouched. Branch
+`lane-2.688` head `16ee503d1`, switch `OMR_REFUSAL_MEASURES_ONE_HEADS_INK` built OFF (the manager checked: the head, the switch
+in `notehead_precision.py` and `export.py`, the test file and its judged rows; and read the case-book log
+`lane-2688/arms/book.noteheads.log`: 115 bars, reads 1 (Horn 234 D5 wrong -> right), changes right 0, invents 0, the
+no-switch arm NO EFFECT. No other count was recounted; its pictures were not opened).
+- CAUSE (the lane's): the extra ink that made a head "not one head" was the note's own -- its chord mate on the stem, its own
+  ledger line, or the dark column where two stacked black heads meet (read by the line finder as a "stem", so the slash test
+  cut the heads against themselves). Probe DJ's "both heads' ink" holds for Oboes 48, Clarinet 154, Horn 234; not for Horn 87
+  (ledger line) or Flutes 51 / Oboe 95 (the false stem). PROCESS LESSON (the lane's): follow the mark, not the stage table --
+  four of the manager's five "owned by another staff" notes were lost elsewhere and their bar slid; reproduce a filed number
+  before building on it; try each rule alone (a duplicate-box rule turned a right note blue and was removed).
+- EACH TEST BOTH WAYS, lost | right: stem-end ink disagrees, Litolff 3 | 1; slash crosses stem 2 | 1; stacked duplicate 1 | 57
+  (Brahms 0 | 2); claimed by an accidental 3 | 2 (Brahms 0 | 3); on a dynamic letter 1 | 2; Brahms page claim 1 | 8. Heads the
+  half-note walk read with no standing box: Litolff 8 places, Brahms 1. Owned by another staff (counted only): where the owner
+  writes its copy the pitch is his on 510 of 520 Litolff and 201 of 201 Brahms; one wrong owner seen (Viola 169, written as a
+  cello D4); the other nine misses NOT LOOKED AT.
+- THE MEASURE: a head is refused for the ink around it only when that ink is another mark's; ink joining a head to its own
+  note leaves the head standing, written blue; where two readings both fit it is blue. NEVER on the walk's word where the walk
+  was silent or contested; never a wide head whose ledger line was not counted at the head; never another mark's claim
+  overridden; never plain; never dropped.
+- DRY RUN, THEN BUILT: reads 5 right (Oboes 48 G5, Clarinet 154 A4, Horn 87 C4, Oboe 95 A-flat 5, Horn 234 D5); Flutes 51 is
+  written blue one line or space off (the place reader is fenced); changes 0 right, invents 0 on 10 bars re-decided on the
+  final code; Novello's 6 bars written the same; the unset arm byte-identical; 16 tests on real rows pass; `staged.check` with
+  the switch ON 256. INK: walk heads, head-ink extent, ledger rungs, stem thickness and length. BOX: the cross-ink shares are
+  measured inside the detector box. LANE SIZE 5.
+- CONVENTION ASSUMED: a stroke as thick as a third of a staff space, no longer than about three spaces, with head ink on both
+  sides, is the heads' own column. FALSIFIED BY a printed stem that thick and short carrying a slash. NOT CONFIRMED: both
+  numbers are ours, from his nine pages (a cut-off tuned on two plates may only narrow -- it writes blue).
+- PROBE DL'S STRAY BOX: NOT SOLVED. The head counter reads TWO at Bassoon 278 and 279; the keep choice fails (a tie on ink fill
+  at 279; the real head's box on the other side of the stem by box centre at 278). "One column, a line or space apart" fails
+  the dry run: it fires in four pairs where he has a real second. Needs 2.687 to file which side of the stem each head's ink
+  lies on.
+- WITH 2.684 (both switches ON, scratch merge): the red word goes and the note is written at five of its seven places;
+  Bassoons 78 stays red.
+- LEFTOVERS FOR THE LEDGER, by cause: the mark group that joins two heads (Bassoons 78, Viola 294); the accidental reader
+  taking touching black heads (Violin 95, Viola 295); a dynamic's claim on a head (Bassoon 102); a walk-read head with no box;
+  Viola 169's owner; Horn 87's tie; Flutes 51's place; Trumpet 103 lost at EXPORT; Oboe 111's E-flat 5 never boxed.
+- NOT RUN: the fast tier, any page read, lane_report, the judged replay. STALE: slices and book are the 12-25 gathers (seven
+  GATHER commits behind); counts on the Litolff 12-26 night and Brahms 12-25.
