@@ -252,7 +252,7 @@ def cell_stem_rows(log: Any, head: Dict[str, Any], stroke: Any) -> Tuple[Optiona
 
 def _view_row(log: Any, head: Dict[str, Any], stroke: Any, cells_by_key: Optional[Dict[Tuple[int, int, int, int], Any]]) -> Optional[Tuple[str, List[float]]]:
     """A stem the cell's own reader has no row for is filed as a view of the page stem in the head's cell (reader NOTE_STEM_INK, cell px,
-    not clipped to the cell), with the tip readings a cell stem gets where the cell's raster is at hand.  Only with move 2 ON."""
+    not clipped to the cell): its name there, so the heads of one chord carry one stem.  Only with move 2 ON."""
     from . import record as R
     from .record import Q, READERS
     from . import gather as G
@@ -268,16 +268,9 @@ def _view_row(log: Any, head: Dict[str, Any], stroke: Any, cells_by_key: Optiona
     box = [(x0 - ox) * up, (stroke.y0 - oy) * up, (x1 - x0) * up, (stroke.y1 + 1 - stroke.y0) * up]
     frame = G.frame_cell(g.cell)
     row = log.observe(csub, Q.STEM, box, reader=READERS.NOTE_STEM_INK, frame=frame, image="page_ink")
-    c = (cells_by_key or {}).get((g.page, g.system, g.staff, g.cell))
-    if c is not None:
-        grid = G._cell_grid(c)
-        space = grid[1] * 2.0 if grid is not None else None
-        try:
-            G._observe_stem_tip_ink(log, csub, frame, c, row.id, tuple(box), (), space)
-        except Exception:          # noqa: BLE001 -- a raster the tip reader cannot read leaves the view with no tip row (never ran, never "bare")
-            pass
-        from .page_stems import _beam_rows_for_view
-        _beam_rows_for_view(log, c, csub, frame, row.id, tuple(box), space)
+    # ROUND 4 (one reader per stem): the view is the page stem's NAME in the cell and nothing more -- no tip rows, no beam rows of its own (round 3
+    # filed both, and the cell's box readers read the stem a second time from them: Litolff page 7 Oboe bar 241, page 8 Violin II bar 266).
+    # What hangs at the stem's end is the page's reading (`tip_count`).
     return row.id, box
 
 
@@ -483,6 +476,77 @@ def head_stem_ruling(row: Optional[Dict[str, Any]], abstained: bool) -> Dict[str
         if sorted(w or "" for w in ways) == ["down", "up"] and all(j["by"] in FOLLOWS for j in joins) and both_leave:
             return dict(outcome="narrowed", reason="unison_two_voices", stems=joins, voices={j["cell_stem"]: w for j, w in zip(joins, ways)}, **more)
     return dict(outcome="narrowed", reason="two_stems_touch_the_head", stems=joins, **more)
+
+
+def page_stems_of_head(ev: Any) -> Tuple[Optional[Dict[str, Any]], List[Tuple[Dict[str, Any], Optional[Any]]]]:
+    """ROUND 4 (move 2's readers, ONE reader per stem): the head's move-2 ruling (`head_stem_ruling` on its `Q.NOTE_STEM_AT` row) and, for each
+    stem in it, (the join, the page stem's own `Q.NOTE_STEM` row) -- the stem as the page read it once from its ink: its free end and what hangs
+    there.  `(None, [])` where GATHER filed no row for the head (move 1 did not run on its page)."""
+    from .record import Q, Kind
+    rows = ev.rows(Q.NOTE_STEM_AT)
+    refused = ev.refusals(Q.NOTE_STEM_AT)
+    row = rows[-1] if rows else None
+    if row is None and not refused:
+        return None, []
+    got = head_stem_ruling(None if row is None else (row.detail or {}), abstained=bool(refused) and row is None)
+    joins = list(got.get("stems") or ())
+    if not joins:
+        return got, []
+    want = {int(j["stem"]) for j in joins if j.get("stem") is not None}
+    page = {}
+    psub = ev.subject.at(Kind.PAGE)
+    # the page's stems are read off the log by their number and only the ones THIS head stands on enter the verdict's basis (a page holds
+    # hundreds; noting them all on every head would copy the page into each verdict)
+    for r in ev.log.rows(Q.NOTE_STEM, psub):
+        try:
+            v = int(r.value)
+        except (TypeError, ValueError):
+            continue
+        if v in want:
+            page[v] = r
+    if page:
+        ev.considered_from_another_frame([r.id for r in page.values()])
+    return got, [(j, page.get(int(j["stem"])) if j.get("stem") is not None else None) for j in joins]
+
+
+def tip_count(got: Optional[Dict[str, Any]], stems: Sequence[Tuple[Dict[str, Any], Optional[Any]]]) -> Optional[Dict[str, Any]]:
+    """ROUND 4, CHANGE 1 -- THE BEAMS AND FLAGS OF A NOTE ARE COUNTED ONCE, AT THE FREE END OF ITS OWN STEM, ON THE PAGE.
+
+    Where the head's stem is DECIDED (its ink touches the head's ink), what hangs at that stem's free end is the count: a beam of L levels is L
+    beams, a flag of k hooks is k hooks, a bare end is no beam and no flag.  A head of two voices (one head, a stem up and a stem down,
+    `unison_two_voices`) is one written value: every end that was read must say the same, and an end that cannot be told stands aside only
+    where the other stem's end was read (ROADMAP 2.368 (a), one head one count).  NEVER an end that cannot be told read as "no beam" ([2.8]):
+    then the page gives no count (None) and the reader that counts without the page stands as before.  NEVER a count for a head whose stem
+    is only narrowed (a weaker sign, a sign's leg set aside, two stems): None.
+
+    Returns {levels (beams), hooks (0 where none), kind, rows (the `Q.NOTE_STEM` row ids read), stems} or None."""
+    if not got or not stems:
+        return None
+    if got.get("outcome") == "decided":
+        pick = stems[:1]
+    elif got.get("reason") == "unison_two_voices":
+        pick = list(stems)
+    else:
+        return None
+    read = []
+    for j, r in pick:
+        if r is None:
+            return None
+        tip = (r.detail or {}).get("tip") or {}
+        k = tip.get("kind")
+        if k == "beam" and isinstance(tip.get("levels"), int):
+            read.append((int(tip["levels"]), 0, "beam", r))
+        elif k == "flag" and isinstance(tip.get("hooks"), int):
+            read.append((0, int(tip["hooks"]), "flag", r))
+        elif k == "bare":
+            read.append((0, 0, "bare", r))
+    if not read or (len(read) < len(pick) and len(pick) == 1):
+        return None
+    if len({(a, b) for a, b, _k, _r in read}) != 1:
+        return None          # two voices on one head whose ends disagree: the page gives no one count
+    lv, hk, kind, _r = read[0]
+    return dict(levels=lv, hooks=hk, kind=kind, rows=[x[3].id for x in read], stems=[int(j["stem"]) for j, _r2 in pick],
+                cannot_tell=len(pick) - len(read))
 
 
 def _hollow(join: Dict[str, Any]) -> bool:

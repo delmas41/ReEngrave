@@ -60,6 +60,7 @@ from .. import bar_length as _BL
 from .. import beam_strokes as _BS
 from .. import beam_ink as _BI
 from .. import stem_group_ink as _SGI
+from .. import note_stems as _NST
 
 
 #: Notehead class -> written value in beats, before dots and beams.
@@ -4002,6 +4003,32 @@ def _head_is_open(base: Optional[float], ev: Evidence) -> bool:
     return False
 
 
+class _PageTipRow:
+    """ROADMAP 2.687 round 4: the page stem's tip reading in the shape `_stem_tip_hook_count` reads (`value`: a hook seen; `detail.hooks`)."""
+    __slots__ = ("id", "value", "detail")
+
+    def __init__(self, tc: Dict[str, Any]) -> None:
+        self.id = (tc.get("rows") or [None])[0]
+        self.value = tc["hooks"] > 0
+        self.detail = {"hooks": int(tc["hooks"]) if tc["hooks"] > 0 else None, "hooks_min": tc["hooks"] or None, "hooks_max": tc["hooks"] or None,
+                       "page_stem_tip": tc.get("kind")}
+
+
+def _page_stem_tips(ev: Evidence, whole: bool = False):
+    """ROADMAP 2.687 round 4, change 1 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF): `note_stems.tip_count` for this head, or None (switch off, no page
+    row, a stem only narrowed, an end the page could not tell). `whole=True`: {"count": that or None} wherever the head's stem is DECIDED on the page
+    (or it is one head of two voices), else None -- so a caller can tell "the page could not tell" from "the page has no say"."""
+    if not _NST.join_enabled():
+        return None
+    got, stems = _NST.page_stems_of_head(ev)
+    tc = _NST.tip_count(got, stems)
+    if not whole:
+        return tc
+    if got is None or not (got.get("outcome") == "decided" or got.get("reason") == "unison_two_voices"):
+        return None
+    return {"count": tc}
+
+
 def _stem_tip_flag_ink(ev: Evidence, cell, own_stems, side: Optional[str]
                        ) -> Tuple[Optional[bool], tuple]:
     """Does THIS head's own stem tip carry flag-shaped ink the detector
@@ -4017,6 +4044,16 @@ def _stem_tip_flag_ink(ev: Evidence, cell, own_stems, side: Optional[str]
     the fault `_own_stem_side` (2.18) exists to keep out of the beam join,
     asked again here of a different reader.
     """
+    if _NST.join_enabled():
+        page = _page_stem_tips(ev, whole=True)
+        if page is not None:
+            # ROADMAP 2.687 round 4, change 1: the head's stem was decided from its ink -- what hangs at ITS free end, as the page read it once, is
+            # the only answer (the cell's tip rows are not a second source). An end the page could not tell is "no evidence" (None), never "bare";
+            # 2.686 (b) (one flag, one stroke) is then the fallback, as everywhere.
+            tc = page.get("count")
+            if tc is None:
+                return None, ()
+            return tc["hooks"] > 0, (_PageTipRow(tc),)
     if side not in ("up", "down") or not own_stems:
         return None, ()
     end = "top" if side == "up" else "bottom"
@@ -5371,7 +5408,9 @@ def _beam_keeps_head_black_inputs(ev: Evidence, cell, head_box, one_beam: Option
            # ROADMAP 2.663 rule C (`OMR_SPECK_IS_NOT_A_DOT`): the dot's own ink on the page and in the cell, and the page's notehead size
            Q.PAGE_MARK, Q.DOT_STROKE_INK, Q.PAGE_SIZE,
            # ROADMAP 2.686 (c) (`OMR_DOT_TAIL_IS_NOT_A_DOT`, ON since landing run 11, 2026-12-27): each dot box's own ink height, and the page's own dots
-           Q.MARK_SHAPE),
+           Q.MARK_SHAPE,
+           # ROADMAP 2.687 round 4 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF): the head's page stem and what hangs at its free end (`note_stems.tip_count`)
+           Q.NOTE_STEM_AT, Q.NOTE_STEM),
     reasons=("no_stem_joined", "whole_class_filled_or_stemmed", "whole_class_on_a_stem", "whole_class_filled_on_a_stem", "open_head_flag_contradiction", "second_hollow_confirmed", "second_hollow_unclear", "second_only_hollow", "second_hollow_refuted_by_ink",
              "second_hollow_contradicted_by_marks", "second_only_no_independent_evidence",
              "head_and_marks", "beams_ambiguous", "flags_disagree",
@@ -5546,6 +5585,10 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
     # gathered (916 rows on a three-page fixture) and the association that
     # needs them was being made on the notehead's centre instead.
     stems = ev.rows(Q.STEM, scope=Scope.SELF_AND_ANCESTORS, subject=cell)
+    if _NST.join_enabled():
+        # ROADMAP 2.687 round 4: a view of a page stem filed in the cell (reader `note_stem_ink`) is the page stem's NAME, so a chord's heads carry one
+        # stem; it is never read again by a box (the page read that stem once, `_page_stem_tips` below) -- [4.10]
+        stems = tuple(r for r in stems if getattr(r, "reader", None) != READERS.NOTE_STEM_INK)
     head_box = None
     if box:
         hb = _xywh_head(box[-1].value)
@@ -5718,6 +5761,15 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
                 if one_value is not None:
                     one_beam = {**one_beam, "state": "read", "certain": one_value["levels"], "possible": one_value["levels"],
                                 "one_head_one_value": one_value}
+        page_tips = _page_stem_tips(ev)
+        if page_tips is not None:
+            # ROADMAP 2.687 round 4, change 1 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`): ONE READER PER STEM. Where the head's stem is decided from its ink and
+            # the page read what hangs at its free end, that is the count -- beams here, the hooks through `_stem_tip_flag_ink`. The cell's own count
+            # is kept beside it in the detail; it decides nothing.
+            used.extend(page_tips["rows"])
+            one_beam = {"state": "read", "certain": int(page_tips["levels"]), "possible": int(page_tips["levels"]), "why": "",
+                        "stems": [], "rows": [], "page_stem_tip": page_tips,
+                        "cell_count": {k: v for k, v in one_beam.items() if k not in ("rows",)}}
         if one_beam["state"] == "silent":
             one_beam_pending = 0 if hollow else 1         # the map has no stem: it says NOTHING about beams (the flag reader still speaks)
         else:
