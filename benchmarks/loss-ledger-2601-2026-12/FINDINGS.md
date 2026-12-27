@@ -9353,3 +9353,54 @@ his D6 + F6); Flutes 18; Flute 250 (one blot); Bassoon 298. Single heads the wal
 102, Violin 224. Unwritten heads the walk sees right (Flutes 51, Bassoon 278, Viola 288): the rule never adds a head.
 **NOT RUN / NOT VERIFIED.** A pipeline replay; the walk on Novello; the stem finder on worn or kinked stems; Brahms on the 12-25
 gather.
+
+## PROBE DI, ROUND 2 (ROADMAP 2.681; filed 2026-12-26 18:35) -- SEAN'S "WHICHEVER FILLS, ONLY BLUE" WITH THE RULE'S OWN GUARDS ON: IT READS 1 NOTE, NOT 10; TWO GUARDS ARE TRIPPED BY THE VERY NOTE THEY PROTECT (UP TO 8 IF THEY ARE MENDED)
+
+Read-only, Opus, STAGED, nothing built. Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-DI-r2/` (`guards.py`, `decl.py`, `table.py`, `speck.py`; results `g_L*.json`,
+`g_B.json`, `speck_rows.json`; crops `cb_timp8.png`, `cb_vn12.png`, `cb_vc78.png`, `c_vn168.png`, `c_bsn110.png`). The manager read
+the `g_*.json` rows (Violin I 156 is the one row with two lengths and no guard firing) and looked at `cb_timp8.png` (the refused
+"rest" box is the stem of a beamed group); the counts are the probe's, not recounted. Main's own 2.597 guard functions were called
+read-only on logs rebuilt from saved rows -- the final state after all stages, NOT the state INFER saw.
+
+**CAUSE (the probe's).** These notes are beamed or flagged eighths whose length the readers left open: the stem does not join the
+head in the ink ("no vertical touches the head"), so the beam count stays open, or the hooks at the stem's tip are not counted. Two
+guards then read that same note's doubt as doubt elsewhere in the bar: the voices reader abstains because the note's own stream
+cannot be added up (its length is the unknown), and "a box of the bar was refused" fires on boxes that are the note's own stem or
+flag, boxed as rests.
+
+**PROCESS LESSON.** A count runs every guard, and asks what tripped each one. (The manager's, OURS: round 1's "10 of 10" was told
+to Sean with the warning that it was not run; his ruling stands as a convention whatever the count.)
+
+**His notes with exactly two lengths, bar by bar (lengths in quarters; "fills" = fills the bar exactly).**
+Litolff (12-26 night): Violin I 156 G5 {1, 1/2} -- passes every guard, 1/2 fills, his an eighth: RIGHT (the longer-only rule
+declines it). Violin I 168 A4 {1, 1/2} and Cello 273 C3 {1/2, 1/4} -- declined "not one voice", the voices reader abstaining only on
+this note's own stream; one voice in his bar; the filling length is his. Horns 59 G5 {1/2, dotted 1/2} and Violin I 152 C#6 {1,
+1 1/2} -- declined "the two lengths differ by a dot"; the "dot" is the full stop of "a 2." / a speck; the shorter fills and is his.
+Viola 168, Viola 228 -- a decided chord-mate on the stem already fills the bar: the guard is right, the bar cannot speak for a
+chord head. Bassoon 110 top head -- the one-voice verdict rests on this note and his bar is two voices: the guard is right.
+Brahms (12-25 gather, lacks four GATHER landings): Timpani 8 C3 {1, 1/2} -- declined only by "a box was refused", and the refused
+box is the stem of its own beamed group; 1/2 fills, his. Violin 12 F4 {1/2, 1/4} -- its own flag boxed as three rests, and the meter
+guard (a bar after the printed change); 1/2 fills, his. Cello 78 F2 {1/2, 1/4} -- voices guard on its own stream; 1/2 fills, his.
+23 more two-length boxes had already left their bar (refused as notes): not counted.
+
+**Guards (Litolff / Brahms declines; would the filling length have been his).** Not one voice on the note's own stream 2 / 1 -- 3
+of 3. Dot differs, the shorter fills 2 / 0 -- 2 of 2. A refused box that is the note's own ink 0 / 2 -- 2 of 2 (one also needs the
+meter guard). Decided chord-mate 2 / 0 -- right to decline. Witness rests on the note 1 / 0 -- right to decline. With those three
+guards mended: 8 read, 8 right, 0 wrong on his pages; each mend still owes both-ways numbers with the stages re-run.
+
+**[6.8], as the widened rule would really fire today.** (1) A bar-owned note with exactly two lengths, everything else decided:
+Litolff 8, Brahms 5 bars. (2) Where every other note and rest is read, the bar is one voice and a note's own readers leave exactly
+two lengths, write whichever fills the bar, blue; never a third length; never with a decided chord-mate; never where a witness
+rests on the note; never move a decided note. (3) Reads 1 (Violin I 156), changes 0 right, invents 0. Where the two lengths come
+from: "beams ambiguous" ink + box (the stem join fails in the ink while a stem box is attached); "flag ink unread" ink; "flags
+disagree" box; "dot beside a plain note" box.
+**OURS (the manager's): the first cause is upstream of the bar** -- a stem whose ink does not join its head, and stems / flags of a
+beamed group boxed as rests. That is where the larger count lies; the bar rule is the net under it.
+
+**The speck.** `dot_is_a_speck` (2.663 rule C, switch on, read-only) against round 1's measure on 299 dot boxes: agree on 296. Rule
+C catches a flag tail boxed as a dot at Brahms Violin 13 (round 1's measure does not) and calls Sean's judged page-14 dot on a
+staff line a speck (wrong; quoted from 2.663, not re-run). Neither catches the Contrabassoon 9 flag tail. A dot in one piece with a
+flag is not a dot: a separate cause from the speck.
+
+**NOT RUN / NOT VERIFIED.** Any stage re-run, gather, page read or case-book run; Novello; the cycle check only on the two passing
+bars; Bassoon 110 is read E4 where his bar has E-flat 4.
