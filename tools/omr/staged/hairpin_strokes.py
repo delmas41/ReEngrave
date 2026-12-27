@@ -90,6 +90,17 @@ AXIS_MAX_DEG = 8.0
 #: the lines meet within this of the arms' narrow end, or within APEX_SHARE of the length
 APEX_REACH_SP = 1.5
 APEX_SHARE = 0.4
+#: ... and an arm may reach back past where the lines meet by at most this (on a long hairpin the two arms run together into one stroke near
+#: the point, so the line fitted to the joined upper arm meets the lower one a little inside the point)
+APEX_BACK_SP = 0.5
+APEX_BACK_SHARE = 0.0
+#: the point is followed along the middle line's ink at most this far past where the lines meet (further, the ink is another mark's);
+#: on a long thin hairpin the two arms run together for longer before the point
+TIP_FOLLOW_SP = 2.0
+TIP_FOLLOW_SHARE = 0.0
+#: a stroke that is two straight lines meeting at a corner (a `<` running into a `>`) may lend each line as an arm, only to a pair of
+#: hairpins of opposite kinds that share it (round 1: off until measured)
+MOUTH_TO_MOUTH = False
 #: a stroke goes on across a gap of at most this (the prototype's GAP)
 GAP_SP = 0.3
 #: the two arms lie over one another for at least this
@@ -256,15 +267,21 @@ def read_band(band: np.ndarray, sp: float) -> List[Dict[str, float]]:
     its point is followed along the ink; its mouth is the arms' wide end. One hairpin per place: the longest of the finds that share
     columns and rows."""
     segs: List[Dict[str, float]] = []
-    for t in strokes(band, sp):
+    corners: List[Dict[str, float]] = []
+    for n, t in enumerate(strokes(band, sp)):
         if t["x"][-1] - t["x"][0] + 1 >= JOINABLE_SP * sp:
-            segs += straight_pieces(t, sp)
-    segs = [p for p in join_arms(segs, sp) if p["x1"] - p["x0"] + 1 >= PIECE_MIN_SP * sp]
+            ps = straight_pieces(t, sp)
+            segs += ps
+            if MOUTH_TO_MOUTH and len(ps) == 2:
+                a, b = sorted(ps, key=lambda p: p["x0"])
+                if min(a["x1"] - a["x0"], b["x1"] - b["x0"]) + 1 >= PIECE_MIN_SP * sp and np.sign(a["a"]) != np.sign(b["a"]):
+                    corners += [dict(a, corner=n, side=0), dict(b, corner=n, side=1)]
+    segs = [p for p in join_arms(segs, sp) if p["x1"] - p["x0"] + 1 >= PIECE_MIN_SP * sp] + corners
     h, w = band.shape
     finds: List[Dict[str, float]] = []
     for i, A in enumerate(segs):
         for j, B in enumerate(segs):
-            if i == j:
+            if i == j or ("corner" in A and "corner" in B):
                 continue
             lo, hi = max(A["x0"], B["x0"]), min(A["x1"], B["x1"])
             if hi - lo < OVERLAP_SP * sp:
@@ -286,9 +303,9 @@ def read_band(band: np.ndarray, sp: float) -> List[Dict[str, float]]:
             u0, u1 = min(A["x0"], B["x0"]), max(A["x1"], B["x1"])
             narrow, wide = (u0, u1) if cres else (u1, u0)
             beyond = (narrow - x_apex) if cres else (x_apex - narrow)
-            if beyond < -0.5 * sp:
-                continue
             length = abs(wide - x_apex)
+            if beyond < -max(APEX_BACK_SP * sp, APEX_BACK_SHARE * length):      # an arm reaching back past the point: only along the point's own ink
+                continue
             if length < WHOLE_MIN_SP * sp:
                 continue
             if beyond > max(APEX_REACH_SP * sp, APEX_SHARE * length):
@@ -320,7 +337,7 @@ def read_band(band: np.ndarray, sp: float) -> List[Dict[str, float]]:
                     miss, tip = 0, x
                 else:
                     miss += 1
-            if abs(tip - x_apex) > 2.0 * sp:
+            if abs(tip - x_apex) > max(TIP_FOLLOW_SP * sp, TIP_FOLLOW_SHARE * length):
                 tip = int(round(x_apex))
             xa, xb = ((max(0, min(tip, int(narrow))), int(wide)) if cres else (int(wide), min(w - 1, max(tip, int(narrow)))))
             xx = np.array([xa, xb], float)
@@ -328,7 +345,14 @@ def read_band(band: np.ndarray, sp: float) -> List[Dict[str, float]]:
             y1 = float(np.max(sb * xx + B["b"])) + arm / 2
             finds.append({"kind": "crescendo" if cres else "diminuendo", "x0": xa, "x1": xb, "y0": int(y0), "y1": int(np.ceil(y1)),
                           "open": mouth / sp, "len": length / sp, "rms": max(A["rms"], B["rms"]),
-                          "arms": ((A["a"], A["b"]), (B["a"], B["b"])), "apex": float(x_apex)})
+                          "arms": ((A["a"], A["b"]), (B["a"], B["b"])), "apex": float(x_apex),
+                          "corner": next(((P["corner"], P["side"]) for P in (A, B) if "corner" in P), None)})
+    if corners:
+        # a corner arm stands only when the stroke's OTHER side is the arm of a hairpin of the other kind: a crescendo and a diminuendo
+        # printed mouth to mouth (or point to point) share that stroke; a slur's bend never makes two hairpins of opposite kinds
+        have = {(f["corner"], f["kind"]) for f in finds if f["corner"] is not None}
+        finds = [f for f in finds if f["corner"] is None or
+                 ((f["corner"][0], 1 - f["corner"][1]), "diminuendo" if f["kind"] == "crescendo" else "crescendo") in have]
     finds.sort(key=lambda f: -(f["x1"] - f["x0"]))
     out: List[Dict[str, float]] = []
     for f in finds:
