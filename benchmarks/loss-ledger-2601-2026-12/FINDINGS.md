@@ -9736,3 +9736,70 @@ filed stem; 2.684 and 2.669 unchanged.
 **Disclosures.** `claim_readout ink` peaked at 8.4-13.8 GB (over the lane's 6 GB) and wrote slice folders under
 `library/_shared-records/`. **NOT RUN / NOT VERIFIED.** Lost rests, dots, slashes; Novello (no truth; one flagged eighth reads bare);
 716 Litolff and 225 Brahms kept heads no truth row names; the fast tier.
+
+## LANE 2.684, TWO WIRING FIXES (filed 2026-12-26 20:24) -- BOTH BUILT OFF ON BRANCH `lane-2.684` e90c50939: (a) THE KEY REACHES THE NOTES AFTER A MISSED CLEF CHANGE -- 6 NOTES RIGHT, 0 RIGHT CHANGED; (b) A HEAD REFUSED AS "NOT A NOTE" LEAVES A RED WORD AT ITS SPOT -- 7 MARKS, ALL AT LOST NOTES
+
+Opus building lane, STAGED; switches `OMR_KEY_ON_INFERRED_PITCH` (EVALUATE) and `OMR_REFUSED_HEAD_LEAVES_A_MARK` (EXPORT), default
+OFF; not landed, whole fast tier NOT run. The manager checked the branch head and its file list (`consequences.py` +50, `export.py`
++247, two test files with real-bar fixtures) and opened his truth file for the bars named (Bassoon 111 E-flat 4 then B-flat 3 three
+times; Bassoon 112 G3 then E-flat 3 three times; Oboes 48 F5+G5; Oboe 95 F5+A-flat 5; Horn 87 C4+C5; Clarinet 154 A4+C5; Oboe 168
+F-sharp 5 + A natural 5; Horn 234 D5+F5). No count was recounted. Scratch: `/private/tmp/claude-501/s/939606582134/scratchpad/lane-2684/`.
+
+**CAUSE (the lane's).** (a) The key was ALREADY wired to the pitches INFER writes (2.374 r3); it was blocked by its own guard,
+`_key_printed_unread_before`, which treats any key-signature-class box in a later bar as a key printed there that nobody read -- on
+full-size Litolff page 3 Bassoon three such boxes stand about three spaces below the staff: the NEXT staff's flats, clipped at the cell
+edge. (b) `export._dropped_head_may_be_a_note` returns False for every `not_a_notehead:` refusal, so a chord's refused second head
+left nothing at its spot.
+**PROCESS LESSON (the lane's).** The connection existed and the guard was the cause: read the guard before building a wiring path.
+And count marks from the exporter's own filing log, never from a re-keyed dump (two "new" marks chased on page 3 were artefacts).
+
+**(a) The rule.** A key-signature sign counts as "a key printed here that nobody read" only where it stands where a key's signs can
+stand -- from two lines-or-spaces above the top line to two below the bottom line; a sign far off the staff belongs to another staff.
+Never where the sign has no place reading; never changes the letter INFER chose; never touches a note with its own sign; the note
+stays blue with its candidates. Owner: page-facts 5.2 (the key holds until a printed return). The sign's place is INK where the
+sign-family reader ran (all three Bassoon signs), else the box centre. CONVENTION ASSUMED: the band's width; WHAT WOULD FALSIFY IT: a
+real key change printed with signs more than one line-or-space outside the staff; NOT CONFIRMED.
+Numbers (case book v1, 38 Litolff bars; and the page capture of page 3): right 6 (Bassoon 111 B-flat 3 three times, 112 E-flat 3
+three times), right changed 0; one note wrong before and wrong after (Bassoon 111 first eighth, his E-flat 4, written A3, now A-flat
+3: its letter comes from the clef carry, not this rule). Exactly these 7 notes change on the page. Brahms: no case reaches the rule.
+
+**(b) The rule.** A head refused as "not a note" with no written note at its own line or space in its own column gets the red
+"unread note" word (2.333) in its bar. Never where a written head stands within 0.4 space in its column or covers 80% of its height
+or sits on its line or space; never on another mark's ink; never where the refusal gives it to a nearer staff; never on a mark under
+0.85 space tall; never on a far head whose ledger lines were not all found; never a second word on a marked note. Only words are
+added; nothing is invented. Owners: [4.2], 2.333, 2.351. The 0.4 / 80% / 0.85 numbers are the lane's (CONVENTION ASSUMED).
+Numbers (final code, 7 Litolff + 2 Brahms pages of the 12-25 gathers): marks at his five lost heads 5 of 5 (Oboes 48 G5, Flutes 51
+E-flat 6, Bassoons 78 A-flat 3, Horn 87 C4, Clarinet 154 A4); 2 more, both at lost heads (Oboe 95 A-flat 5 not written; Horn 234 D5
+where the file wrote E5); marks at his right written notes 0; at false heads 0; Brahms pages 1, 4 no change. Moved to the right part:
+Oboe 168 A5 (was in the Flute bar), Flutes 48 -> Oboes 48, Trumpet 87 -> Horn 87. Note count and written map identical ON and unset
+on all 9 pages.
+**Both together:** the book identical to (a) alone; page 3 = (a)'s 7 pitches + (b)'s marks, nothing else. Tests: 13 new on real
+bars, 19 passed unset and ON with the 2.374 file; flag and registry 65 passed; each control fails when its rule is removed. Unset arm
+byte-identical on two pages against a tree without the lane. `staged.check` 256 ON and unset; reach, flow_map, docindex clean.
+**The lane's question, answered from the page facts (OURS, not put to Sean):** "is a head half a space off a written note in its
+column the same note boxed twice?" -- two notes a second apart on one stem always stand on opposite sides of it (Sean 2026-12-22), so
+a second head on the same side within half a space is not a second note.
+FINAL READ (after the Brahms re-gather): full-size Litolff 1, 2, 3, 5, 7 and 8 as the control.
+
+## THE CASE BOOK EXTENDED (ROADMAP 2.676; filed 2026-12-26 20:24) -- SEVERAL BARS AT ONCE AND SEVERAL SWITCH SETTINGS IN ONE RUN; BRANCH `lane-2.676` a13cbb95f
+
+Sean 12-26: "Why can't we have multiple case books? Is it processor heavy?" / "Or a casebook that can handle multiple inputs" /
+"Yes add it". Opus tooling lane. The manager checked the branch head and that `--jobs`, `--arm`, the manifest lock and the memory
+guard are in `case_book.py`; the numbers are the lane's.
+**CAUSE (the lane's).** A run is slow because of DECIDING, not loading: loading a saved read takes about 1 s; re-deciding one bar's
+slice takes 20-50 s on one core because the slice carries every system's header on every page (23k rows Litolff, 45k Brahms). The
+cure is more cores. **PROCESS LESSON.** The brief assumed loading was the slow part; the old per-bar log lines already said otherwise.
+**A REAL BUG FOUND:** `score_bar` wrote and deleted one work file shared by every run on the book -- two lanes scoring the same bar
+could delete each other's file (four lanes ran the book at once tonight). The file name now carries the pid.
+**Built.** `run --jobs N` (and `admit --jobs N`): N children, results joined by case and arm so the summary does not depend on N;
+a memory guard that lowers N and says so. `--arm NAME:OMR_A=1,OMR_B=1` several times: the unset arm decided once, one block per arm
+in the order given (`--arm none:` repeats the unset arm as a control); `--env` still makes one arm. Run folders carry the pid; `build`,
+`admit`, `check-reference` take a lock for the manifest write, a stale lock is reported, never removed; the manifest is written to a
+temporary file and moved into place.
+**Controls (RAN by the lane).** Unset against unset on 22 accidentals cases: 0 / 0 / 0 serially and with `--jobs 4`, summaries equal.
+Time: 1,296 s serial, 456 s with four (2.8 times faster on a loaded machine); memory 3.55 GB against 12.2 GB. The planted fault through
+`--jobs 4` is found at exactly Oboe bar 8 (G5 -> A-flat 5); the plant nothing reads prints NO EFFECT / "NOT a pass". Four arms in one
+run: a landed switch turned off names Oboe bar 297; the empty arm says NO EFFECT. Two `admit` calls together on a copy: one stops with
+the owner's pid, the manifest intact. Tests 24 fast + 1 slow; registry 50; `staged.check` 256. Whole fast tier NOT run.
+**NOT VERIFIED.** `admit --jobs` on a real book; more than four workers; whether a bar's outcome depends on the order inside one
+child (serial and parallel agree on these 22 only); the guard looks at memory only at the start.
