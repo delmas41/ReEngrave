@@ -43,8 +43,14 @@ def case(name):
 
 
 def column(name):
+    """the walk of one cut column, with which head each box lies on (the box says only which; `read_page` files the same)"""
     ink, m = case(name)
-    return FW.read_column(ink, m["lines"], m["boxes"], m["kind"], m["sizes"]), m
+    r = FW.read_column(ink, m["lines"], m["boxes"], m["kind"], m["sizes"])
+    if not r.get("why"):
+        ks = ["b%d" % i for i in range(len(m["boxes"]))]
+        r.update(marks={k: k for k in ks}, reps={k: k for k in ks},
+                 mids={k: (b[1] + b[3]) / 2 for k, b in zip(ks, m["boxes"])})
+    return r, m
 
 
 def readers(m):
@@ -109,11 +115,32 @@ class TestTheRule(unittest.TestCase):
         r, m = column("litolff_p1_flutes_45")
         self.assertIsNone(FW.rule("b0", r, {"b0": -9, "b1": -11}))
 
-    def test_never_for_a_head_inside_the_staff_nor_to_add_a_head(self):
+    def test_never_for_a_head_inside_the_staff_nor_to_add_or_drop_a_head(self):
         r, _m = column("litolff_p1_flutes_45")
         inside = dict(r, heads=[dict(r["heads"][0]), dict(r["heads"][1], place="in")])
         self.assertIsNone(FW.rule("b0", inside, {"b0": -5, "b1": -6}))
-        self.assertIsNone(FW.rule("b0", r, {"b0": -6}))                # one written head: nothing to move, never a second head added
+        self.assertIsNone(FW.rule("b0", r, {"b0": -5}))                       # one written head: never a second head added
+        three = dict(r, marks=dict(r["marks"], x="x"), mids=dict(r["mids"], x=r["mids"]["b0"] + 40))
+        self.assertIsNone(FW.rule("b0", three, {"b0": -5, "b1": -6, "x": -2}))  # three written heads on two: never one dropped
+
+    def test_one_ink_mark_boxed_twice_is_one_head(self):
+        # Litolff p1 Flutes 45 as the page boxed it: the lower head carries two boxes on one ink (one mark), the one that speaks for it a step
+        # high; both are moved where they disagree with the walk, and a twin that agrees stays
+        r, m = column("litolff_p1_flutes_45")
+        r2 = dict(r, marks=dict(r["marks"], twin="b0"), reps=dict(r["reps"], b0="b0"), mids=dict(r["mids"], twin=r["mids"]["b0"] + 18))
+        r2["marks"]["b0"] = "b0"
+        got = FW.rule("b0", r2, {"b0": -5, "twin": -4, "b1": -6})
+        self.assertEqual((got["walk"], got["readers"]), (-4, -5))
+        self.assertIsNone(FW.rule("twin", r2, {"b0": -5, "twin": -4, "b1": -6}))
+        # where the box that speaks for the mark agrees with the walk, its stray twin is not moved (it is not what is written)
+        r3 = dict(r2, reps=dict(r2["reps"], b0="twin"))
+        self.assertIsNone(FW.rule("b0", r3, {"b0": -5, "twin": -4, "b1": -6}))
+
+    def test_two_unmarked_boxes_read_at_one_place_are_one_head(self):
+        r, m = column("litolff_p2_flutes_52")
+        r2 = dict(r, marks=dict(r["marks"], dup="dup"), reps=dict(r["reps"], dup="dup"), mids=dict(r["mids"], dup=r["mids"]["b1"] - 25))
+        rp = {"b0": m["written"][0], "b1": m["written"][1], "dup": m["written"][1]}
+        self.assertEqual(len(FW.written_heads(r2, rp)), 2)
 
     def test_silent_on_either_head_is_silent(self):
         r, _m = column("litolff_p1_flutes_45")

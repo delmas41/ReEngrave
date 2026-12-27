@@ -159,7 +159,7 @@ def _walk_contests(ev: Evidence, base: Ruling) -> Optional[Ruling]:
         return None
     row = rows[-1]
     d = dict(row.detail or {})
-    if d.get("why") or int(row.value) == _FW.NO_PLACE and not d.get("heads"):
+    if d.get("why") or not d.get("heads"):
         return None
     me = row.subject.to_key()
     readers: Dict[str, Optional[int]] = {}

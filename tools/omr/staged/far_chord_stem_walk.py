@@ -90,6 +90,8 @@ BEYOND_EDGE_SP = 0.25
 HEAD_SIZE_MIN_MARKS = 3
 #: two boxes look at one column where their widths overlap by at least this share of the narrower (where to look only)
 COLUMN_OVERLAP = 0.5
+#: ... and stand one under the other with no more than this many spaces between one box's foot and the next box's top
+CHAIN_GAP_SP = 1.0
 
 #: why the walk is silent on a column (detail `why`)
 WHY_NO_STEM = "no_stem_found"
@@ -97,7 +99,7 @@ WHY_TWO_STEMS = "two_stems"
 WHY_BOTH_SIDES = "heads_both_sides_of_the_stem"
 WHY_AWAY = "stem_runs_away_from_the_staff"
 WHY_NO_SIZE = "page_has_no_head_size_of_this_kind"
-WHY_NO_HEAD = "box_lies_on_no_head_the_walk_read"
+WHY_NO_HEAD = "marks_and_heads_differ_in_number"
 WHY_OFF_PAGE = "column_runs_off_the_page"
 
 #: the row's value where the box has no place from the walk
@@ -470,15 +472,16 @@ def head_places(w: Dict[str, Any], ll: Sequence[float], sp: float, far_side: str
 
 
 def is_head_class(cls: Any) -> bool:
-    """a black or half notehead box (a whole note has no stem to walk)"""
+    """a black, half or whole notehead box -- a box only says where to look: a box named whole may stand on a stemmed chord (Litolff p9
+    Flute 288, folded with a half-note box on one head); a whole note has no stem, and there the walk finds none and is silent"""
     c = str(cls)
-    return (c.startswith("noteheadBlack") or c.startswith("noteheadHalf")) and not c.endswith("Small")
+    return (c.startswith("noteheadBlack") or c.startswith("noteheadHalf") or c.startswith("noteheadWhole")) and not c.endswith("Small")
 
 
 def head_kind(classes: Sequence[Any]) -> str:
     """the chord's kind for the page's own head size: half where any of its boxes names a half-note head, else black (the box identifies
     the kind; the size is the page's own ink)"""
-    return "half" if any(str(c).startswith("noteheadHalf") for c in classes) else "black"
+    return "half" if any(str(c).startswith(("noteheadHalf", "noteheadWhole")) for c in classes) else "black"
 
 
 def head_height_sp(size_rows: Sequence[Dict[str, Any]], kind: str) -> Tuple[Optional[float], str]:
@@ -560,16 +563,29 @@ def read_column(ink: np.ndarray, line_ys: Sequence[float], boxes: Sequence[Seque
     return base
 
 
-def _which_head(box: Sequence[float], heads: Sequence[Dict[str, Any]], sp: float) -> Optional[int]:
-    """the head along the stem this box lies on: the head whose middle is nearest the box's middle, inside the box's rows (a quarter space
-    of slack) -- the box only says which head; the place is the head's ink"""
-    if not heads:
-        return None
-    cy = (box[1] + box[3]) / 2
-    j = min(range(len(heads)), key=lambda i: abs(heads[i]["yc"] - cy))
-    if box[1] - 0.25 * sp <= heads[j]["yc"] <= box[3] + 0.25 * sp:
-        return j
-    return None
+def heads_of_marks(col: Sequence[str], heads: Dict[str, Dict[str, Any]], r: Dict[str, Any]) -> Dict[str, Optional[int]]:
+    """which head along the stem each box of the column is: the boxes grouped into MARKS first (`Q.MARK_GROUP`: two boxes the page-wide pass
+    found on one piece of ink are one head -- Probe DH round 3, one ink mark boxed twice), then -- where the column holds exactly as many marks
+    as the walk read heads -- the marks matched to the heads in their order down the page. A box only says WHICH head it is; its place is the
+    walk's ink. Where the counts differ, every box is None (the rule is silent: never a head added or dropped)."""
+    hp = r.get("heads") or []
+    none = {k: None for k in col}
+    if r.get("why") or not hp:
+        return none
+    marks: Dict[str, List[str]] = collections.defaultdict(list)
+    for k in col:
+        marks[str(heads[k].get("mark") or k)].append(k)
+    if len(marks) != len(hp):
+        return none
+    def mid(ks):
+        return float(np.mean([(heads[k]["bbox"][1] + heads[k]["bbox"][3]) / 2 for k in ks]))
+    order = sorted(marks.values(), key=mid)
+    hord = sorted(range(len(hp)), key=lambda i: hp[i]["yc"])
+    out = dict(none)
+    for ks, i in zip(order, hord):
+        for k in ks:
+            out[k] = i
+    return out
 
 
 def read_page(ink: np.ndarray, staves: Dict[Tuple[int, int], Sequence[float]], heads: Dict[str, Dict[str, Any]],
@@ -578,33 +594,60 @@ def read_page(ink: np.ndarray, staves: Dict[Tuple[int, int], Sequence[float]], h
     line rows; `heads`: box key ('glyph/p/sys/staff/cell/i') -> {cls, bbox (page px)}. Returns (rows by box key, a page summary)."""
     rows: Dict[str, Dict[str, Any]] = {}
     summary: Dict[str, int] = collections.Counter()
-    for col in _columns(heads):
-        parts = col[0].split("/")
+    for col0 in _columns(heads):
+        parts = col0[0].split("/")
         line_ys = staves.get((int(parts[2]), int(parts[3])))
         if not line_ys or len(line_ys) != 5:
             continue
         sp0 = (line_ys[-1] - line_ys[0]) / 4.0
-        boxes = [heads[k]["bbox"] for k in col]
-        # where to look: a column with a box whose middle stands beyond the staff's outer line
-        if not any((b[1] + b[3]) / 2 < line_ys[0] - 0.5 * sp0 or (b[1] + b[3]) / 2 > line_ys[-1] + 0.5 * sp0 for b in boxes):
-            continue
-        r = read_column(ink, line_ys, boxes, head_kind([heads[k]["cls"] for k in col]), size_rows)
-        summary["columns"] += 1
-        summary[r.get("why") or "walked"] += 1
-        hp = r.get("heads") or []
-        for k, b in zip(col, boxes):
-            j = None if r.get("why") else _which_head(b, hp, r["sp"])
-            d = dict(r, unit=list(col), head=j)
-            if not r.get("why") and j is None:
-                d["box_why"] = WHY_NO_HEAD
-            rows[k] = d
+        for col in _chains(col0, heads, sp0):
+            _read_one(ink, line_ys, sp0, col, heads, size_rows, rows, summary)
     return rows, dict(summary)
+
+
+def _chains(col: Sequence[str], heads: Dict[str, Dict[str, Any]], sp0: float) -> List[List[str]]:
+    """the boxes of one column split where a gap of more than `CHAIN_GAP_SP` spaces stands between one box and the next down the page:
+    heads on one stem stand close (touching, or a line or two apart); a box far below is another note (where to look only)"""
+    ks = sorted(col, key=lambda k: heads[k]["bbox"][1])
+    out: List[List[str]] = []
+    bottom = None
+    for k in ks:
+        b = heads[k]["bbox"]
+        if out and bottom is not None and b[1] <= bottom + CHAIN_GAP_SP * sp0:
+            out[-1].append(k)
+            bottom = max(bottom, b[3])
+        else:
+            out.append([k])
+            bottom = b[3]
+    return [sorted(c) for c in out]
+
+
+def _read_one(ink: np.ndarray, line_ys: Sequence[float], sp0: float, col: List[str], heads: Dict[str, Dict[str, Any]],
+              size_rows: Sequence[Dict[str, Any]], rows: Dict[str, Dict[str, Any]], summary: Dict[str, int]) -> None:
+    """one chain of boxes: walk it if a box stands beyond the staff; a row detail per box into `rows`"""
+    boxes = [heads[k]["bbox"] for k in col]
+    # where to look: a column with a box whose middle stands beyond the staff's outer line
+    if not any((b[1] + b[3]) / 2 < line_ys[0] - 0.5 * sp0 or (b[1] + b[3]) / 2 > line_ys[-1] + 0.5 * sp0 for b in boxes):
+        return
+    r = read_column(ink, line_ys, boxes, head_kind([heads[k]["cls"] for k in col]), size_rows)
+    summary["columns"] += 1
+    summary[r.get("why") or "walked"] += 1
+    heads_of = heads_of_marks(col, heads, r)
+    marks = {k: str(heads[k].get("mark") or k) for k in col}
+    reps = {m: (heads[k].get("rep") if heads[k].get("rep") in col else k) for k, m in sorted(marks.items(), reverse=True)}
+    mids = {k: round((heads[k]["bbox"][1] + heads[k]["bbox"][3]) / 2, 1) for k in col}
+    for k in col:
+        j = heads_of[k]
+        d = dict(r, unit=list(col), head=j, heads_of=dict(heads_of), marks=dict(marks), reps=dict(reps), mids=dict(mids))
+        if not r.get("why") and j is None:
+            d["box_why"] = WHY_NO_HEAD
+        rows[k] = d
 
 
 def value_of(d: Dict[str, Any]) -> int:
     """the row's value: the place of the head this box lies on (half-steps from the top line), or `NO_PLACE`"""
     j = d.get("head")
-    if d.get("why") or j is None:
+    if j is None:
         return NO_PLACE
     p = (d.get("heads") or [])[j].get("place")
     return int(p) if isinstance(p, int) and not isinstance(p, bool) else NO_PLACE
@@ -612,6 +655,7 @@ def value_of(d: Dict[str, Any]) -> int:
 
 def heads_from_log(log: Any, page: int) -> Dict[str, Dict[str, Any]]:
     """the page's notehead boxes from the log's `Q.GLYPH_BOX` rows (class, page-px box): where to look"""
+    from . import record as R
     from .record import Observation, Q
     out: Dict[str, Dict[str, Any]] = {}
     for o in log.all_rows():
@@ -625,6 +669,11 @@ def heads_from_log(log: Any, page: int) -> Dict[str, Dict[str, Any]]:
         bb = (o.detail or {}).get("bbox_page_px")
         if bb and is_head_class(cls):
             out[s.to_key()] = dict(cls=str(cls), bbox=[float(x) for x in bb])
+    for k, d in out.items():
+        mg = log.rows(Q.MARK_GROUP, R.Subject.from_key(k))
+        if mg:
+            d["mark"] = str(mg[-1].value)
+            d["rep"] = (mg[-1].detail or {}).get("rep")
     return out
 
 
@@ -654,7 +703,7 @@ def gather_far_chord_stem_walk(log: Any, page: int, rgb: Any, staves: Dict[Tuple
     for k, d in sorted(rows.items()):
         sub = R.Subject.from_key(k)
         v = value_of(d)
-        if v == NO_PLACE:
+        if d.get("why"):
             log.abstain(sub, Q.FAR_CHORD_STEM_WALK, reader=READERS.FAR_CHORD_STEM_WALK, frame=FRAME_PAGE, reason=ABSTAIN.FAR_CHORD_WALK_SILENT, **d)
         else:
             log.observe(sub, Q.FAR_CHORD_STEM_WALK, v, reader=READERS.FAR_CHORD_STEM_WALK, frame=FRAME_PAGE, **d)
@@ -671,33 +720,58 @@ def is_beyond(p: Any) -> bool:
     return isinstance(p, int) and not isinstance(p, bool) and (p < 0 or p > 8)
 
 
+def written_heads(row: Dict[str, Any], readers_place: Dict[str, Optional[int]]) -> Optional[List[Dict[str, Any]]]:
+    """the column's written heads in order down the page, from its boxes (`readers_place`: each box that is a written head -> the readers'
+    place): boxes the page-wide pass found on one piece of ink (`marks`) are one head, placed where the box that speaks for the mark (`reps`)
+    is placed; two heads next to each other that the readers put on the SAME place are one head too (one ink mark boxed twice a step apart
+    and not grouped: Litolff p2 Flutes 52). Each: {boxes, place, mid}. None where a box has no readers' place."""
+    marks, reps, mids = row.get("marks") or {}, row.get("reps") or {}, row.get("mids") or {}
+    if any(readers_place.get(k) is None for k in readers_place) or any(k not in mids for k in readers_place):
+        return None
+    by: Dict[str, List[str]] = collections.defaultdict(list)
+    for k in readers_place:
+        by[str(marks.get(k) or k)].append(k)
+    hs = []
+    for m, ks in by.items():
+        rep = reps.get(m) if reps.get(m) in ks else sorted(ks)[0]
+        hs.append(dict(boxes=sorted(ks), place=int(readers_place[rep]), mid=float(np.mean([mids[k] for k in ks]))))
+    hs.sort(key=lambda h: h["mid"])
+    out: List[Dict[str, Any]] = []
+    for h in hs:
+        if out and out[-1]["place"] == h["place"]:
+            out[-1] = dict(boxes=out[-1]["boxes"] + h["boxes"], place=h["place"], mid=(out[-1]["mid"] + h["mid"]) / 2)
+        else:
+            out.append(h)
+    return out
+
+
 def rule(me: str, row: Dict[str, Any], readers_place: Dict[str, Optional[int]]) -> Optional[Dict[str, Any]]:
-    """Does the walk contest the readers' place of box `me`? `row`: this box's walk detail (the heads along its column's stem);
-    `readers_place`: each WRITTEN box of the column (refused boxes left out) -> the place the readers give it today (None where they give
-    none). The two written heads are the column's two places; the box only says which written head it is. Returns None (silent), or
+    """Does the walk contest the readers' place of box `me`? `row`: this box's walk detail (the heads along its column's stem; its boxes'
+    marks, the box that speaks for each mark, and each box's middle -- boxes only say WHICH head); `readers_place`: each box of the column
+    that is a written head (boxes refused as heads left out) -> the place the readers give it today. The written heads (`written_heads`)
+    are matched to the walk's heads in their order down the page, and only where there are exactly two of each. Returns None (silent), or
     {walk, readers, partner_place, touching}: the walk's place for this head, the readers' place it contests, the agreed head's place, and
     whether the two heads are one blot of touching ink (then the third FOLLOWS, Sean 2026-12-23)."""
     heads = row.get("heads") or []
-    if row.get("why") or len(heads) != 2:
+    if row.get("why") or len(heads) != 2 or me not in readers_place:
         return None
     places = [h.get("place") for h in heads]
     if not all(is_beyond(p) for p in places):
         return None                                   # never for a head inside the staff, never where the walk is silent on either
     if abs(places[0] - places[1]) != 2:
         return None                                   # never any interval but a third
-    if any(v is None for v in readers_place.values()):
+    wh = written_heads(row, readers_place)
+    if wh is None or len(wh) != 2:
+        return None                                   # never to add or drop a head
+    order = sorted(range(2), key=lambda i: heads[i]["yc"])
+    j = next((n for n in range(2) if me in wh[n]["boxes"]), None)
+    if j is None:
         return None
-    written = set(readers_place.values())
-    if len(written) != 2:
-        return None                                   # never to add a head (one written place) nor for a chord of more written heads
-    agreed = written & set(places)
-    if len(agreed) != 1:
-        return None                                   # the walk agrees with neither head (or with both: nothing to move)
-    v = next(iter(agreed))
-    u = next(iter(written - agreed))
-    t = places[0] if places[1] == v else places[1]
-    r = readers_place.get(me)
-    if r is None or r != u or not is_beyond(u):
-        return None                                   # this box is the agreed head, or the head to move is written inside the staff
+    mine, other = places[order[j]], places[order[1 - j]]
+    if wh[1 - j]["place"] != other:
+        return None                                   # the walk does not agree with the other head: silent
+    r = readers_place[me]
+    if wh[j]["place"] == mine or r == mine or not is_beyond(r):
+        return None                                   # the readers already agree, or the head to move is written inside the staff
     touching = heads[0].get("run") == heads[1].get("run")
-    return dict(walk=int(t), readers=int(u), partner_place=int(v), touching=bool(touching))
+    return dict(walk=int(mine), readers=int(r), partner_place=int(other), touching=bool(touching))
