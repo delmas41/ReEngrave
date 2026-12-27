@@ -9455,3 +9455,33 @@ bars and the notes after their first wrong mark, plain against blue; (3) "two bo
 both ways on both publishers.
 **NOT RUN / NOT VERIFIED.** Any export, gather or detector; `claim_readout`; why EXPORT refused to place the two voices in the three
 Litolff motif bars (inferred from code); round 1's "all slid bars are red" not rechecked.
+
+## THE CASE BOOK, FINISHING ROUND (ROADMAP 2.676; filed 2026-12-26 18:37) -- READY FOR THE LANES: UNSET AGAINST UNSET 0 / 0 / 0 ON THE WHOLE ACCIDENTALS DRAWER; A PLANTED FAULT IS FOUND AT ITS ONE BAR; A PLANT NO DECIDER READS IS CALLED "NOT A PASS"
+
+Branch `lane-2.676` head d4a30519b (8 commits ahead of main; `tools/omr/staged/case_book.py`, `tools/omr/tests/test_case_book.py`,
+two fixtures cut from real pages, one line each in `reach.py` and `rule_kinds.py`). NOT LANDED: it lands with the note-journey tool
+(2.679) in one shared run once the Brahms re-gather has ended. The manager read the logs in `/private/tmp/claude-501/s/939606582134/scratchpad/cb-build/` (`run_unset_acc.log`,
+`plant_oboe8_notehead_staff_position_ink.log`, `plant_oboe8_notehead_staff_position.log`, `checkref_f013.log`) and checked the
+branch against the tree; the test counts are the builder's.
+
+**Controls (logs read).** Unset against unset on the accidentals drawer, 106 admitted cases (35 wrong + 71 controls): Breitkopf 19
+bars, Litolff 87 bars -- reads 0, right lost 0, invented 0, other items moved 0; 88 minutes, about 25 s a bar an arm, peak 3.7 GB.
+A planted fault through the command line: `--plant glyph/1/0/1/0/11:notehead_staff_position_ink:-1` changes exactly Oboe bar 8
+beat 0, G5 right -> wrong (A-flat 5); the same plant on the detector box's place (`notehead_staff_position`) prints NO EFFECT and
+"a field no decider reads -- NOT a pass", rc 1. The page-in-context reference against the whole read: f013 0 of 1582 written notes
+differ, 0 of his items (f078 earlier 0 of 1326; br014 NOT RUN -- its whole read peaks at 7.1 GB, over the cap beside the
+re-gather). `stale` exits 1 and prints STALE: v1 is built on the 12-25 gathers, 7 GATHER commits behind -- it is rebuilt from the
+night's records (`build --name v2 ...`, about 30 minutes, then `admit`, about 1.5 hours).
+**A fault found and mended this round.** `--plant` named a glyph key, and every read has that key: the fault went into every
+read's bar; more than one read now stops and asks for `--case`.
+**The six refused cases (not mended).** f0259 Flutes 51 and Bassoons 52: not real differences -- a duration cites its shared stem
+by row id and ids are numbered fresh in each re-decide; the mend belongs in `compare`. br014 bar 9 Flute, Oboe, Contrabassoon: on
+the page the head is refused (its ink belongs to a barline) and the duration abstains; in the slice it decides a quarter -- what
+carries the refusal to the duration reader on the page was not found. f078 Violin 232: every verdict equal, the written pitch
+differs (A-flat 3 on the page, A3 in the slice): born in EXPORT, probably the tie from bar 231.
+**Checks (the builder's).** Own tests 14 passed; registry / flag tests 50 passed; `staged.check` 256; `reach --check`,
+`flow_map --check`, `docindex --check` clean. Whole fast tier NOT run. A rule breach the builder reported: one `pkill -f` earlier
+(it matched only its own job).
+**How a lane uses it.** `python3 -m tools.omr.staged.case_book run --name v1 --drawer accidentals --env OMR_X=1` (about 90 minutes
+and 3.7 GB for the drawer; `--cause C02a` for one cause); first prove the field is felt with `--case ID --plant
+SUBJECT:QUANTITY:DELTA`.
