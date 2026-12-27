@@ -57,6 +57,17 @@ BOX_SHARE_MIN = 0.6
 BOX_LEFT_OVER_MAX = 0.35
 #: Touches that FOLLOW; every other way a stem meets a head only narrows.
 FOLLOWS = ("touch",)
+#: The boxes that say "a sign stands here" (the box only says where to look; what is asked of the ink is below).
+SIGN_CLASSES = ("keyFlat", "keySharp", "keyNatural")
+#: An upright is filed as standing INSIDE a sign's box where this share of the upright's own ink lies in the box ...
+SIGN_LEG_INSIDE_MIN = 0.8
+#: ... and it is the LESSER part of the box's ink (a sharp's or a natural's leg beside its other leg and its bars; a flat's back beside its
+#: bowl).  A box most of whose ink is the upright is a box drawn on a stem (move 4), not a sign with a leg.  Both shares are measurements on
+#: Litolff and Breitkopf ([4.7]); on his nine pages the uprights the rule sets aside sit at 0.92-1.0 and 0.10-0.34.
+SIGN_LEG_SHARE_MAX = 0.5
+#: A stem's own line "stops a head short" of a head where it ends this far from the head's rows, in the head's own heights (-1.0 = one whole
+#: head lies between); it "ends at" the head where it comes nearer than that.
+A_HEAD_SHORT = -0.5
 #: The page-wide marks that claim FIRST ([3.4]): an upright all of whose ink one of them claimed is that mark's and no head's stem.  NOT a
 #: rest's or a sign's claim: those come from a detector box, and a box drawn on a stem is exactly what move 4 refuses.
 CLAIMS_FIRST = ("barline", "bracket", "brace", "clef", "key_signature", "meter", "leading_column")
@@ -176,6 +187,29 @@ def page_strokes_of(stroke: Any, page_strokes: Sequence[Tuple[int, str, Tuple[fl
 
 
 # ---------------------------------------------------------------- the cell's `Q.STEM` row that IS a page stem
+
+def is_sign_box(cls: Any) -> bool:
+    return str(cls).startswith("accidental") or str(cls) in SIGN_CLASSES
+
+
+def sign_box_holding(pg: Any, sid: int, signs: Sequence[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """The sign's box this upright stands inside, if any: {key, cls, inside: share of the upright's own ink that lies in the box, share:
+    the upright's share of the box's ink}.  A MEASUREMENT (GATHER); `head_stem_ruling` is the rule that reads it."""
+    s = pg.strokes[sid]
+    own = int((pg.labels[int(s.y0):int(s.y1) + 1] == sid + 1).sum())
+    best = None
+    for b in signs:
+        x0, y0, x1, y1 = (int(round(float(v))) for v in b["box"])
+        if x1 < s.xc - 2 or x0 > s.xc + 2 or y1 < s.y0 or y0 > s.y1 or not own:
+            continue
+        win = (slice(max(0, y0), y1 + 1), slice(max(0, x0), x1 + 1))
+        mine, ink = int((pg.labels[win] == sid + 1).sum()), int(pg.ink[win].sum())
+        if ink and (best is None or mine / float(own) > best["inside"]):
+            best = dict(key=b["key"], cls=b["cls"], inside=round(mine / float(own), 2), share=round(mine / float(ink), 2))
+    if best is None or best["inside"] < SIGN_LEG_INSIDE_MIN or best["share"] >= SIGN_LEG_SHARE_MAX:
+        return None
+    return best
+
 
 def _to_cell(head: Dict[str, Any]) -> Optional[Tuple[float, float, float]]:
     """(cell px per page px, cell origin x, cell origin y) from one box filed in both frames"""
@@ -299,6 +333,7 @@ def file_page(log: Any, page: int, raster: Any, staves: Dict[Tuple[int, int], Se
         if key is not None:
             cells_by_key[(c.page_index, key[0], key[1], c.measure_index)] = c
     notes = {n.stroke: n for n in res["notes"]}
+    signs = [b for b in boxes if is_sign_box(b["cls"])]
     marked: Dict[int, List[Dict[str, Any]]] = {}
     for k, b in res["boxes"].items():
         if b.get("stroke") is not None and (b.get("stem_share") or 0.0) >= MARK_SHARE_MIN and b["stroke"] in notes:
@@ -317,6 +352,7 @@ def file_page(log: Any, page: int, raster: Any, staves: Dict[Tuple[int, int], Se
         held = {str(o): earlier[o] for o in on_ink if earlier.get(o, OWNER) != OWNER}   # marked, never taken: an earlier claimant's
         # an upright ALL of whose ink an earlier page-wide mark claimed (a clef's, a meter digit's, a bracket's) is that mark's ([3.4])
         wholly = sorted(set(held.values())) if held and not named else []
+        in_sign = sign_box_holding(pg, sid, signs)
         hs = []
         for h in n.heads:
             hd = head_of[h["key"]]
@@ -332,13 +368,19 @@ def file_page(log: Any, page: int, raster: Any, staves: Dict[Tuple[int, int], Se
                 if ck in views:
                     rep, rows, cbox = views[ck][0], [views[ck][0]], views[ck][1]
             up_, down_ = h["past_up"], h["past_down"]
+            # how far the stem's OWN LINE runs into the head's rows, in the head's heights: 1.0 = along the whole head, 0 = it ends at the
+            # head's edge, -1.0 = it ends one whole head away (the head meets it through another head's ink)
+            ha, hb_ = hd["box"][1], hd["box"][3]
+            reach = (min(float(hb_), float(s.y1)) - max(float(ha), float(s.y0))) / float(max(1.0, hb_ - ha))
             j = dict(stem=int(sid), side=h["side"], by=h["by"], rows=int(h["rows"]), cell_stem=rep, cell_stem_rows=rows, cell_stem_box=None if cbox is None else [round(float(v), 2) for v in cbox],
-                     past_up=round(float(up_), 1), past_down=round(float(down_), 1), free=n.free, claimed_first_by=wholly)
+                     past_up=round(float(up_), 1), past_down=round(float(down_), 1), free=n.free, claimed_first_by=wholly, reach=round(reach, 2),
+                     **({"in_sign_box": in_sign} if in_sign else {}))
             per_head.setdefault(h["key"], []).append(j)
             hs.append(dict(key=h["key"], side=h["side"], by=h["by"], rows=int(h["rows"])))
             summary["by"][h["by"]] = summary["by"].get(h["by"], 0) + 1
         log.observe(psub, Q.NOTE_STEM, int(sid), reader=READERS.NOTE_STEM_INK, frame=FRAME_PAGE, stem_box=box, x=round(float(s.xc), 1), thick=round(float(s.thick), 2),
                     through=list(s.through), free=n.free, convention_ok=n.convention_ok, heads=hs, tip=_tip_short(n.tip), boxes=marked.get(sid, []), page_strokes=on_ink, held_by_earlier=held,
+                    **({"in_sign_box": in_sign} if in_sign else {}),
                     line_thick=round(float(pg.line_thick), 2), stem_thick=round(float(pg.stem_thick), 2), beam_thick=pg.beam_thick)
         summary["stems"] += 1
         log.observe(psub, Q.CLAIMED_AREA, int(sid), reader=READERS.NOTE_STEM_INK, frame=FRAME_PAGE, owner=OWNER, unit=UNIT, standing="READ", source=SOURCE,
@@ -405,21 +447,42 @@ def head_stem_ruling(row: Optional[Dict[str, Any]], abstained: bool) -> Dict[str
     if free_ and len(free_) < len(joins):
         theirs += [j for j in joins if j.get("claimed_first_by")]
         joins = free_
+    aside: List[Dict[str, Any]] = []
+    # THE LEG OF A SIGN IS NOT A STEM.  A sharp and a natural stand on two upright legs and a flat on its back; before a note the nearer
+    # one meets the head.  An upright that stands inside a sign's box as the lesser part of that box's ink is the sign's -- only where the
+    # head touches another upright that stands in no sign's box.  NEVER the head's only upright: a real stem with a sign's box drawn on it
+    # stays the head's stem (move 4 says whose that box is).  (Brahms page 1 Clarinet bar 8: a sharp's leg read as a second voice's stem
+    # down made one right head "two voices" and the bar was written nine notes too many.)
+    legs = [j for j in joins if j.get("in_sign_box")]
+    if legs and len(legs) < len(joins):
+        aside += [dict(note_stem=j.get("stem"), why="a_leg_of_the_sign_before_the_head", sign=j["in_sign_box"].get("key")) for j in legs]
+        joins = [j for j in joins if not j.get("in_sign_box")]
+    # EACH STEM TAKES THE HEAD AT ITS OWN END.  Two voices on one staff a third apart: the upper head carries the stem up, the lower head
+    # the stem down, and where the heads' ink runs together each head meets BOTH stems.  A stem whose own line ends a head short of this
+    # head -- another head lies between -- is that other head's, where this head has a stem that ends AT it.  NEVER where the head has no
+    # stem ending at it (the far heads of a chord hang on the one stem through their neighbours and keep it), and never between two stems
+    # that both run along the head (one head, two voices: both kept).
+    at_it = [j for j in joins if j.get("reach") is not None and j["reach"] > A_HEAD_SHORT and j["by"] in FOLLOWS]
+    short = [j for j in joins if j.get("reach") is not None and j["reach"] <= A_HEAD_SHORT]
+    if at_it and short:
+        aside += [dict(note_stem=j.get("stem"), why="ends_a_head_short_of_this_head", reach=j["reach"]) for j in short]
+        joins = [j for j in joins if j not in short]
+    more = {"set_aside": aside} if aside else {}
     if any(j.get("cell_stem") is None for j in joins):
-        return dict(outcome="abstained", reason="note_stem_has_no_cell_row", stems=joins)
+        return dict(outcome="abstained", reason="note_stem_has_no_cell_row", stems=joins, **more)
     if len(joins) == 1:
         j = joins[0]
         if j["by"] in FOLLOWS:
-            return dict(outcome="decided", reason="stem_ink_touches_the_head", stems=joins)
-        return dict(outcome="narrowed", reason="stem_meets_the_head_by_a_weaker_sign", stems=joins)
+            return dict(outcome="decided", reason="stem_ink_touches_the_head", stems=joins, **more)
+        return dict(outcome="narrowed", reason="stem_meets_the_head_by_a_weaker_sign", stems=joins, **more)
     if len(joins) == 2:
         ways = []
         for j in joins:
             up, down = j["past_up"] > j["past_down"], j["past_down"] > j["past_up"]
             ways.append("up" if (up and j["side"] == "left") else "down" if (down and j["side"] == "right") else None)
         if sorted(w or "" for w in ways) == ["down", "up"] and all(j["by"] in FOLLOWS for j in joins):
-            return dict(outcome="narrowed", reason="unison_two_voices", stems=joins, voices={j["cell_stem"]: w for j, w in zip(joins, ways)})
-    return dict(outcome="narrowed", reason="two_stems_touch_the_head", stems=joins)
+            return dict(outcome="narrowed", reason="unison_two_voices", stems=joins, voices={j["cell_stem"]: w for j, w in zip(joins, ways)}, **more)
+    return dict(outcome="narrowed", reason="two_stems_touch_the_head", stems=joins, **more)
 
 
 def box_on_stem(row: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:

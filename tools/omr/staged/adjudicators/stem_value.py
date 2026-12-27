@@ -651,14 +651,20 @@ def _head_stem_from_the_note_stem(ev: Evidence, head: Tuple[float, ...], stems: 
     joins = list(got.get("stems") or ())
     crowded = (row.detail or {}).get("crowded") if row is not None else None
     extra = {"crowded": crowded} if crowded else {}
-    if got["outcome"] == "abstained":
-        return Ruling.abstain(got["reason"], used=used, joins=[detail_of(j) for j in joins], **extra)
+    if got.get("set_aside"):          # [4.2]: an upright at the head that is not its stem, and why
+        extra["set_aside"] = got["set_aside"]
+    if got["outcome"] == "abstained":          # each reason spelled out, so `staged.brakes` can read them
+        if got["reason"] == "no_note_stem_row":
+            return Ruling.abstain("no_note_stem_row", used=used, joins=[detail_of(j) for j in joins], **extra)
+        if got["reason"] == "note_stem_has_no_cell_row":
+            return Ruling.abstain("note_stem_has_no_cell_row", used=used, joins=[detail_of(j) for j in joins], **extra)
+        return Ruling.abstain("no_stem_ink_touches_the_head", used=used, joins=[detail_of(j) for j in joins], **extra)
     if any(j["cell_stem"] not in by_id for j in joins):
         # the row GATHER named is not among this cell's stems (a record whose cell rows changed after the page was read): never another stem
         return Ruling.abstain("note_stem_has_no_cell_row", used=used, joins=[detail_of(j) for j in joins], **extra)
     used = used + tuple(sorted({i for j in joins for i in (j.get("cell_stem_rows") or ()) if i in by_id}))
     if got["outcome"] == "decided":
-        return Ruling(value=joins[0]["cell_stem"], reason=got["reason"], used=used, detail=dict(detail_of(joins[0]), **extra))
+        return Ruling(value=joins[0]["cell_stem"], reason="stem_ink_touches_the_head", used=used, detail=dict(detail_of(joins[0]), **extra))
     cands = tuple(Candidate(value=j["cell_stem"], support=1.0) for j in joins)
     if got["reason"] == "unison_two_voices":
         voices = dict(got["voices"])
@@ -666,8 +672,8 @@ def _head_stem_from_the_note_stem(ev: Evidence, head: Tuple[float, ...], stems: 
         return Ruling.narrow(cands, "unison_two_voices", used=used, stems={j["cell_stem"]: detail_of(j) for j in joins}, voices=voices, page_voices=pv,
                              page_how="note_stems", **extra)
     if len(joins) == 1:
-        return Ruling.narrow(cands, got["reason"], used=used, **dict(detail_of(joins[0]), **extra))
-    return Ruling.narrow(cands, got["reason"], used=used, stems={j["cell_stem"]: detail_of(j) for j in joins}, **extra)
+        return Ruling.narrow(cands, "stem_meets_the_head_by_a_weaker_sign", used=used, **dict(detail_of(joins[0]), **extra))
+    return Ruling.narrow(cands, "two_stems_touch_the_head", used=used, stems={j["cell_stem"]: detail_of(j) for j in joins}, **extra)
 
 
 def _ink_join_views(ev: Evidence, cell: Any) -> List[Any]:

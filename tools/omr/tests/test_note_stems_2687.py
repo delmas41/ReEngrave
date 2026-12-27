@@ -68,6 +68,11 @@ def _at(log, key):
     return (rows[-1] if rows else None), log.refusals(Q.NOTE_STEM_AT, sub)
 
 
+def _head_stem(log, key):
+    A._ensure_decisions()
+    return A.adjudicate_one(log, A.REGISTRY[Q.HEAD_STEM], Subject.from_key(key))
+
+
 def _ruling(log, key):
     row, refused = _at(log, key)
     return NS.head_stem_ruling(None if row is None else row.detail, abstained=bool(refused) and row is None)
@@ -190,6 +195,71 @@ def test_one_head_with_a_stem_up_and_a_stem_down_is_two_voices(cases, monkeypatc
     assert sorted(got["voices"].values()) == ["down", "up"]
 
 
+@pytest.mark.parametrize("name,who", [("brahms_p1_clarinet_8", "a sharp's leg, Breitkopf"), ("brahms_p1_bassoon_8", "a flat's back, Breitkopf"),
+                                      ("litolff_p9_clarinet_283", "a sign's leg, Litolff")])
+def test_the_leg_of_a_sign_before_the_head_is_not_a_stem(cases, monkeypatch, name, who):
+    """A sign stands before its note on legs of its own, and the nearer one meets the head.  Brahms page 1, Clarinet bar 8 (his A4 eighth,
+    the upper head of a chord on one stem up): the sharp's leg stands at the head's left running down, exactly where a second voice's stem
+    would -- the first read with the switch ON called the head "two voices" and the bar was written nine notes too many.  GATHER files that
+    the upright stands inside the sign's box as the lesser part of its ink; the rule gives the head its other upright.  Fails when the head
+    is left with two stems, when the stem kept is the leg, or when the leg is dropped without being filed ([4.2])."""
+    case = cases[name]
+    log, _summary = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN)
+    row, _refused = _at(log, case["focus"])
+    legs = [j for j in row.detail["joins"] if j.get("in_sign_box")]
+    assert len(row.detail["joins"]) == 2 and len(legs) == 1
+    assert legs[0]["in_sign_box"]["inside"] >= NS.SIGN_LEG_INSIDE_MIN and legs[0]["in_sign_box"]["share"] < NS.SIGN_LEG_SHARE_MAX
+    got = _ruling(log, case["focus"])
+    assert got["outcome"] == "decided" and got["reason"] == "stem_ink_touches_the_head"
+    assert [j["stem"] for j in got["stems"]] == [j["stem"] for j in row.detail["joins"] if not j.get("in_sign_box")]
+    assert got["set_aside"] == [dict(note_stem=legs[0]["stem"], why="a_leg_of_the_sign_before_the_head", sign=legs[0]["in_sign_box"]["key"])]
+    v = _head_stem(log, case["focus"])
+    assert v.outcome is Outcome.DECIDED and v.detail["note_stem"] == got["stems"][0]["stem"] and v.detail["set_aside"] == got["set_aside"]
+
+
+def test_a_stem_standing_in_a_signs_box_stays_the_stem_of_a_head_with_no_other(cases, monkeypatch):
+    """THE NEVER of the rule above.  Litolff page 8, Violin bar 248 (his F5 eighth, written right today): the head's ONE upright stands
+    inside a flat's box as the lesser part of that box's ink -- and it is the note's real stem.  A box only says where to look: with no
+    other upright at the head nothing is set aside.  Fails when the stem is taken from the head."""
+    case = cases["litolff_p8_violin_248"]
+    log, _summary = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN)
+    row, _refused = _at(log, case["focus"])
+    assert len(row.detail["joins"]) == 1 and row.detail["joins"][0].get("in_sign_box")
+    got = _ruling(log, case["focus"])
+    assert got["outcome"] == "decided" and "set_aside" not in got and got["stems"][0]["stem"] == row.detail["joins"][0]["stem"]
+
+
+def test_each_stem_takes_the_head_at_its_own_end(cases, monkeypatch):
+    """Two voices on one staff a third apart, the heads' ink run together (BREITKOPF: Brahms page 1, Bassoon bar 12 -- his E-flat 3 with the
+    stem up, his C3 with the stem down).  Each head meets BOTH stems through the other head's ink; each stem's own line ends AT one head and
+    a whole head short of the other.  Fails when either head is left with two stems (it was "one head, two voices" twice, and the bar was
+    written two notes too many), when the two heads get the same stem, or when the far stem is dropped without being filed.
+    BOTH WAYS: in the same crop's bar and in Clarinet bar 8 the lower head of a chord on ONE stem keeps that stem though it ends a head
+    short of it -- a head with no stem ending at it gives nothing up."""
+    case = cases["brahms_p1_bassoon_12"]
+    log, _summary = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN)
+    upper, lower = "glyph/1/0/3/4/11", "glyph/1/0/3/4/12"
+    assert (case["his"][upper]["pitch"], case["his"][lower]["pitch"]) == ("Eb3", "C3")
+    got = {k: _ruling(log, k) for k in (upper, lower)}
+    for k in (upper, lower):
+        row, _refused = _at(log, k)
+        assert len(row.detail["joins"]) == 2
+        assert got[k]["outcome"] == "decided" and len(got[k]["stems"]) == 1
+        assert got[k]["stems"][0]["reach"] > NS.A_HEAD_SHORT
+        assert [a["why"] for a in got[k]["set_aside"]] == ["ends_a_head_short_of_this_head"] and got[k]["set_aside"][0]["reach"] <= NS.A_HEAD_SHORT
+    assert got[upper]["stems"][0]["stem"] != got[lower]["stems"][0]["stem"]
+    assert got[upper]["stems"][0]["past_up"] > got[upper]["stems"][0]["past_down"]          # the upper head's stem goes up ...
+    assert got[lower]["stems"][0]["past_down"] > got[lower]["stems"][0]["past_up"]          # ... the lower head's goes down
+    chord = cases["brahms_p1_clarinet_8"]
+    log, _summary = _filed(chord, monkeypatch, NS.ENV, NS.ENV_JOIN)
+    low, up = "glyph/1/0/2/0/15", "glyph/1/0/2/0/22"                                        # his F-sharp 4 under his A4, one stem
+    assert (chord["his"][low]["pitch"], chord["his"][up]["pitch"]) == ("F#4", "A4")
+    row, _refused = _at(log, low)
+    assert len(row.detail["joins"]) == 1 and row.detail["joins"][0]["reach"] <= NS.A_HEAD_SHORT
+    g_low, g_up = _ruling(log, low), _ruling(log, up)
+    assert g_low["outcome"] == g_up["outcome"] == "decided" and g_low["stems"][0]["stem"] == g_up["stems"][0]["stem"] and "set_aside" not in g_low
+
+
 def test_no_stem_ink_at_a_head_is_an_abstention_never_a_value(cases, monkeypatch):
     """CLAUDE [2.8].  Fails when a head no stem's ink touches gets anything but an abstention from GATHER and from the rule -- and when the
     rule answers for a box the reader filed no row for."""
@@ -210,11 +280,6 @@ def test_no_stem_ink_at_a_head_is_an_abstention_never_a_value(cases, monkeypatch
 
 
 # ---------------------------------------------------------------- move 2: the head-stem decision
-
-def _head_stem(log, key):
-    A._ensure_decisions()
-    return A.adjudicate_one(log, A.REGISTRY[Q.HEAD_STEM], Subject.from_key(key))
-
 
 @pytest.mark.parametrize("name", ["litolff_p9_bassoon_279", "litolff_p1_violin_20", "litolff_p1_violin2_17"])
 def test_with_the_switch_on_the_head_stem_is_the_stem_whose_ink_touches_the_head(cases, monkeypatch, name):
