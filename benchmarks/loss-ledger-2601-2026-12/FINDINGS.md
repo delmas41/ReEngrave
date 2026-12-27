@@ -9179,3 +9179,64 @@ other 31 were not traced.
 
 **NOT RUN.** Any pipeline dry run; any Novello check. **NOT VERIFIED.** Whether the two-lengths guard counts blue bar-mates as read;
 Brahms Horn 78 D3 not written; Brahms on a stale gather.
+
+## PROBE DF, ROUND 12 (ROADMAP 2.673; filed 2026-12-26 17:52) -- EVERY CHORD OF HIS TRUTH COUNTED BOTH WAYS: NOT ONE SITUATION BUT SIX FIRST CAUSES; THE LARGEST IS THE LEDGER COUNT ON A FAR HEAD (18); ONE SMALL RULE SURVIVES (THE HALF-NOTE WALK'S "NO BOX LEFT")
+
+Read-only, Opus, STAGED, nothing built. Population from his truth: every event with two or more notes in one voice, matched to the
+stage table's rows. Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-DF-r12/` (`pop.py`, `cls.py`, `layout.py`, `lost.txt` -- every lost head with its cause -- `walk3.py`,
+`ledg.py`, `scored.json`). The manager read the head of `lost.txt`; no count was recounted.
+
+**A CORRECTION OF THE MANAGER'S OWN SUMMARY.** After Probes DJ, DI, DH and DF round 11 the manager told Sean that "two heads on one
+stem whose ink runs together" was one cause behind about 30 Litolff notes. Counted on every chord it is NOT one cause: the 49 Litolff
+chords that lose a head split into six first causes and the ink runs together on a minority of them.
+
+**CAUSE (the probe's).** The largest first cause is the ledger count on a far head (18), which round 6 named. The one place where a
+read along the stem already settles the chord and is then thrown away is the landed 2.614 half-note reader's "no box left" refusal:
+7 chords, its heads equal his on all 7, 3 of them lost.
+
+**PROCESS LESSON.** The control comes before the rule: the probe's own scratch walk for black and far heads named every head on only
+349 of 760 right Litolff chords, so nothing can be written from it. Two errors on the way were the probe's own and are known traps
+(DECISIONS 2026-10-27): far heads placed by spacing extended from the staff; a head's centre taken from a row run that leans to the stem.
+
+**The population.** Litolff (pp 1,2,3,5,7,8,9): 853 chords, 1,719 heads -- all heads right 760, a head lost or misplaced 49, only a
+sign wrong 44. Brahms (pp 1, 4; 12-25 gather): 293 chords -- 283, 8, 2. Litolff right / a head lost: hollow beyond the staff third
+39 / 15, octave 57 / 4, fifth 9 / 1, second 0 / 1; hollow inside third 93 / 3, second 12 / 1, others 64 / 0; black beyond third
+51 / 8, octave 157 / 7, second 1 / 2, fourth 7 / 1; black inside octave 81 / 5, third 87 / 1, others 69 / 0. Far hollow thirds carry
+the losses (15 of 54 against 3 of 96 inside the staff).
+
+**The 49 by first cause.**
+- A, a far head placed one off by the ledger reader (18): count wrong 8 (Flutes 18 G6; Flutes 45, 46; Flutes 52, 54; Horn 169; Flute
+  288; Bassoon 298 both); ledger not read, geometry fell back, 10 (Flutes 50, 55; Trumpets 48; Horn 104; Flute 168; Bassoon 209; Flute
+  229; Flute 250; Trumpet 288; Viola 293). ON EVERY FAR CHORD HEAD: ledger reader right -> 442 right / 5 lost; wrong -> 0 right / 11
+  lost; silent -> 15 right / 18 lost.
+- B, written at another beat, the bar's count slid (9) -- lengths and rests, not a head reading (Probes DH, DI).
+- C, refused as not a notehead (8): Oboes 48, Horn 87, Clarinet 154 (`stem_end_ink_disagrees`); Flutes 51, Oboe 95
+  (`tremolo_slash_crosses_stem`); Bassoons 78 (`head_cut_piece`); Oboe 168; Viola 294.
+- D, never boxed or boxed as another mark (8). E, length refused (3). F, inside the staff a line or space off (3: Horn 234, Oboe 229,
+  Oboe 273 -- the last with Sean).
+- Brahms 8: the count slid 3; a box read on the wrong place 3; ledger count wrong 1 (Bassoon 62); Horn 78.
+
+**The boxes both ways (Litolff right / a head lost).** One box per head 492 / 18; a head boxed twice 186 / 8; one box across two heads
+25 / 1; a box on the join 16 / 6; a head with no box 1 / 6. The layout does not separate lost from right: a detector fact, not a rule
+(a box on the join loses 27% against 3%, but 16 right chords share it). Brahms: one per head 276 / 2.
+
+**The read along the stem.** The landed 2.614 reader, from its own rows in the night record: where it decided a place 106 chords
+right, 0 heads lost; where it read the heads and then refused "has no box left" 7 chords, its heads equal his on all 7 (Oboes 44,
+Clarinet 148, Oboe 291, Brahms Horn 69 right today; Oboes 48, Clarinet 154, Horn 234 lost). For black and far heads no walk exists
+that passes its control.
+
+**A plate measurement (ink).** Litolff's ledger lines ABOVE the staff sit about a fifth of a space further out than the staff's
+spacing would put them (n = 250); BELOW the staff they sit on the spacing (n = 100); Brahms within a tenth either side. DECISIONS
+2026-10-27 has "~0.27 sp further out"; new: above the staff only.
+
+**The one rule that survives (small).** (1) A hollow chord inside the staff whose heads the 2.614 walk read, refused only because
+fewer head boxes were left than heads read: 7 chords, 4 right, 3 lost, the walk right on 7 of 7. (2) The heads on a half note's stem
+are read along the stem from their ink; the box only says a stem is there; where the walk reads every head and fewer boxes are left
+than heads, every head it read is written at its read place -- never beyond the staff, never where a place was contested or the walk
+silent, never where an accidental beside it has no owner, never a head the walk did not read. (3) Dry run FROM THE RECORD ROWS, NO
+REPLAY: reads 3 (Oboes 48 G5, Clarinet 154 A4, Horn 234 D5), changes 0 right, invents 0. It stands before
+`adjudicate_half_note_head_place`'s "no box left" abstention and before `stem_end_ink_disagrees` for those heads, and needs EXPORT
+`_place_notes` to write a head with no box of its own. Place: ink; "a stem is there": box.
+
+**NOT RUN.** A pipeline replay; Novello. **NOT VERIFIED.** The probe's one-stem / two-stem call; the 4 right "no box left" chords
+staying right is inferred; Brahms on the older gather.
