@@ -561,8 +561,15 @@ def tip_count(got: Optional[Dict[str, Any]], stems: Sequence[Tuple[Dict[str, Any
     if len({(a, b) for a, b, _k, _r in read}) != 1:
         return None          # two voices on one head whose ends disagree: the page gives no one count
     lv, hk, kind, _r = read[0]
+    # each voice's own count, by the way its stem runs from the head (free end at the top: the stem goes up, the upper voice) -- what
+    # `unison_two` reads per voice; a voice whose end could not be told is absent, never "no beam"
+    voices = {}
+    for a, _b, _k, r in read:
+        side = {"top": "up", "bottom": "down"}.get((r.detail or {}).get("free"))
+        if side:
+            voices[side] = [a, a]
     return dict(levels=lv, hooks=hk, kind=kind, rows=[x[3].id for x in read], stems=[int(j["stem"]) for j, _r2 in pick],
-                cannot_tell=len(pick) - len(read))
+                cannot_tell=len(pick) - len(read), voices=voices)
 
 
 def _hollow(join: Dict[str, Any]) -> bool:

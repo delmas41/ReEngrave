@@ -5782,7 +5782,9 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
             # is kept beside it in the detail; it decides nothing.
             used.extend(page_tips["rows"])
             one_beam = {"state": "read", "certain": int(page_tips["levels"]), "possible": int(page_tips["levels"]), "why": "",
-                        "stems": [], "rows": [], "page_stem_tip": page_tips,
+                        # each voice's stem, its own count (a head of two voices: `beam_voices`, what `unison_two` reads per voice)
+                        "stems": [{"side": sd, "certain": c, "possible": pz} for sd, (c, pz) in sorted((page_tips.get("voices") or {}).items())],
+                        "rows": [], "page_stem_tip": page_tips,
                         "cell_count": {k: v for k, v in one_beam.items() if k not in ("rows",)}}
         if one_beam["state"] == "silent":
             one_beam_pending = 0 if hollow else 1         # the map has no stem: it says NOTHING about beams (the flag reader still speaks)
