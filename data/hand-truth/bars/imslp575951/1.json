@@ -2574,7 +2574,7 @@
     }
    },
    "events": "Bn3/8*4 || Bn3/8*4",
-   "marks": "cresc.@0 p@0",
+   "marks": "cresc.@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -2589,9 +2589,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p2.jsonl",
-    "sheets": "round2 bcbdba8c0",
+    "sheets": "large tile out/print/questions-1226/bassoons_bar18.png on the full-size print page 1 (manager session; DECISIONS 2026-12-26 \"LITOLFF PAGE 1 BASSOONS BAR 18 HAS NO p\")",
     "n": 27,
-    "said": "Tile 27 is correct."
+    "said": "Shown a large tile of Clarinets and Bassoons bars 17-19 on the full-size print and asked whether the Bassoons have a p in bar 18 -- Sean: \"Bar 18 it looks like not. The systems above have whole rest, needing a dynamic to be restated, but the bassoon has the C natural half note in the bar before it, which is probably is already carrying a dynamic from before it.\" The p cresc. between the staves is the Clarinets'. Asked on the full-size print; this pocket row is corrected with it, since the full-size row is carried from it."
    }
   },
   {
