@@ -10437,3 +10437,30 @@ the bowl of a p, the top of an ff; `meta.json` holds the 50 refusals. The counts
   both traces are told.
 - NOT RUN: any re-decide or gather; every crop judgment is the trace's look; its recount of written dots is 2,166 / 1,884
   against the exporter's 2,169 / 1,888.
+
+## LANE 2.694, ROUND 2 (filed 2026-12-27 07:51) -- THE DEMOTIONS HALVED: 64 RIGHT DYNAMICS SENT BLUE -> 31, 5 RED -> 3; 0 RIGHT MADE WRONG; THE GAP RULE BUILT AS A GUARD, NOT WIRED
+
+Opus, isolated worktree; STAGED, front end only (`dynamic_mark.py`); branch `lane-2.694` 8d52da40d. Nothing wired into the
+pipeline, no switch registered, no page read. CHECKED BY THE MANAGER: the branch head only; numbers are the lane's, NOT recounted.
+- CAUSE (the lane's): round 1 lowered a mark whenever one extra test fired, even where its own ink already spelled his
+  dynamic (54 of the 64). PROCESS LESSON: the third publisher caught what his pages could not -- a first change wrote Novello's
+  `sfz` as `sf` and `fz` as `f`, plain; removed. One change per run, both ways, plus a Novello look.
+- KEPT (all from ink): a piece cut from a letter by a lifted staff line or stem is the letter's own (4 right to plain, Flutes 42
+  sf lost -> right); a mark on the staff lines read whole is plain, never where the same dynamic stands under that staff there
+  (11 right to plain; Clarinet 102 lost -> blue with his ff); the small letter before an f named by its ink (an m wide or
+  three-legged, an s without an upright) (14 right to plain; Flutes 41 lost -> right); a p whose bowl other ink cuts carried
+  blue from its boxes (Clarinets 18, 32 red -> blue; the wider version wrote a blue f where nothing is printed -- OFF); a free
+  p with its bowl is a p whatever a box said (3). Totals: his right read plain 346 -> 381; lost read plain 12 -> 16, blue with
+  his 5, blue without 2.
+- STILL DEMOTED 34, by cause: one witness alone 15; ink and box disagree 10; a letter running on 4; ink run into a word or note,
+  still red, 3. 17 OF THE 34 TOUCH ANOTHER MARK'S INK -- the same first cause Trace DO found on words and Trace DR on staccatos:
+  touching ink taken as one stroke; separating it needs heads and words to claim their ink before the dynamic is read
+  (CLAUDE.md [3.4] claim order).
+- THE GAP RULE (`gap_owner`, built, not wired): as wired with the manager (staff above DECIDED; narrowed for INFER only when
+  five conditions hold); dry run moves 1 (Brahms p4 Horn 66, right), none of 263 Litolff gap marks, 0 made wrong. SEAN THEN
+  WITHDREW ITS ACCENT NEVER (DECISIONS 2026-12-27 07:51): an `sf` follows the same tests; without the never 13 Litolff `sf`
+  moved wrongly in the dry run, so round 3 measures those 13 against the other tests first.
+- LEFTOVERS for the ledger: Brahms p1 Bassoon 13 (voices: the entering upper note put in voice 2); Brahms p4 Cello 78
+  (notehead: the entering F2 lost); Brahms p1 Horn 22 (open: may a resting staff carry a dynamic).
+- TESTS: 48 pass in `test_dynamic_mark_2_694.py` with a real-crop fixture. NOT RUN: wiring, switch, unset arm, `staged.check`,
+  the fast tier, any page read, `claim_readout`. Round 3 goes to a fresh agent (this one ended at ~365k tokens).
