@@ -457,7 +457,9 @@ def _page_stem_abstained(ev: Evidence, box_id: str) -> Optional[Ruling]:
              # ROADMAP 2.687 move 2 (`note_stems.head_stem_ruling`): the stem whose ink touches the head's ink / meets it by a weaker sign
              # (narrowed, one candidate) / two stems / none / the reader filed no row for this box / the stem has no row in the cell
              "stem_ink_touches_the_head", "stem_meets_the_head_by_a_weaker_sign", "two_stems_touch_the_head",
-             "no_stem_ink_touches_the_head", "no_note_stem_row", "note_stem_has_no_cell_row"),
+             "no_stem_ink_touches_the_head", "no_note_stem_row", "note_stem_has_no_cell_row",
+             # round 3: a sign's leg set aside at the head -- the other upright kept as the one candidate, NARROWED until Novello confirms
+             "stem_beside_a_sign_leg_set_aside"),
     mode=Mode.ADDITIVE,
     composed_from=(Q.GLYPH_BOX, Q.STEM, Q.CELL_STAFF_SPACE, Q.STEM_DIRECTION,
                    Q.NOTEHEAD_CLASS, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),
@@ -672,7 +674,8 @@ def _head_stem_from_the_note_stem(ev: Evidence, head: Tuple[float, ...], stems: 
         return Ruling.narrow(cands, "unison_two_voices", used=used, stems={j["cell_stem"]: detail_of(j) for j in joins}, voices=voices, page_voices=pv,
                              page_how="note_stems", **extra)
     if len(joins) == 1:
-        return Ruling.narrow(cands, "stem_meets_the_head_by_a_weaker_sign", used=used, **dict(detail_of(joins[0]), **extra))
+        # "stem_meets_the_head_by_a_weaker_sign", or (round 3) "stem_beside_a_sign_leg_set_aside": one candidate, never decided
+        return Ruling.narrow(cands, got["reason"], used=used, **dict(detail_of(joins[0]), **extra))
     return Ruling.narrow(cands, "two_stems_touch_the_head", used=used, stems={j["cell_stem"]: detail_of(j) for j in joins}, **extra)
 
 

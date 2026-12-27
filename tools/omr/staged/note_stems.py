@@ -374,6 +374,7 @@ def file_page(log: Any, page: int, raster: Any, staves: Dict[Tuple[int, int], Se
             reach = (min(float(hb_), float(s.y1)) - max(float(ha), float(s.y0))) / float(max(1.0, hb_ - ha))
             j = dict(stem=int(sid), side=h["side"], by=h["by"], rows=int(h["rows"]), cell_stem=rep, cell_stem_rows=rows, cell_stem_box=None if cbox is None else [round(float(v), 2) for v in cbox],
                      past_up=round(float(up_), 1), past_down=round(float(down_), 1), free=n.free, claimed_first_by=wholly, reach=round(reach, 2),
+                     head_cls=hd.get("cls"),
                      **({"in_sign_box": in_sign} if in_sign else {}))
             per_head.setdefault(h["key"], []).append(j)
             hs.append(dict(key=h["key"], side=h["side"], by=h["by"], rows=int(h["rows"])))
@@ -457,22 +458,17 @@ def head_stem_ruling(row: Optional[Dict[str, Any]], abstained: bool) -> Dict[str
     if legs and len(legs) < len(joins):
         aside += [dict(note_stem=j.get("stem"), why="a_leg_of_the_sign_before_the_head", sign=j["in_sign_box"].get("key")) for j in legs]
         joins = [j for j in joins if not j.get("in_sign_box")]
-    # EACH STEM TAKES THE HEAD AT ITS OWN END.  Two voices on one staff a third apart: the upper head carries the stem up, the lower head
-    # the stem down, and where the heads' ink runs together each head meets BOTH stems.  A stem whose own line ends a head short of this
-    # head -- another head lies between -- is that other head's, where this head has a stem that ends AT it.  NEVER where the head has no
-    # stem ending at it (the far heads of a chord hang on the one stem through their neighbours and keep it), and never between two stems
-    # that both run along the head (one head, two voices: both kept).
-    at_it = [j for j in joins if j.get("reach") is not None and j["reach"] > A_HEAD_SHORT and j["by"] in FOLLOWS]
-    short = [j for j in joins if j.get("reach") is not None and j["reach"] <= A_HEAD_SHORT]
-    if at_it and short:
-        aside += [dict(note_stem=j.get("stem"), why="ends_a_head_short_of_this_head", reach=j["reach"]) for j in short]
-        joins = [j for j in joins if j not in short]
     more = {"set_aside": aside} if aside else {}
     if any(j.get("cell_stem") is None for j in joins):
         return dict(outcome="abstained", reason="note_stem_has_no_cell_row", stems=joins, **more)
     if len(joins) == 1:
         j = joins[0]
-        if j["by"] in FOLLOWS:
+        if aside:
+            # ROUND 3, THE MANAGER'S RULING ON THE CUT-OFFS ([4.7]): the sign's leg is set aside on two publishers' measurements and one
+            # place on Novello; until a third publisher confirms the cut it may only NARROW -- the head keeps its other upright as its one
+            # candidate, never decided by the setting-aside.
+            return dict(outcome="narrowed", reason="stem_beside_a_sign_leg_set_aside", stems=joins, **more)
+        if j["by"] in FOLLOWS or (j["by"] == "end" and _hollow(j)):
             return dict(outcome="decided", reason="stem_ink_touches_the_head", stems=joins, **more)
         return dict(outcome="narrowed", reason="stem_meets_the_head_by_a_weaker_sign", stems=joins, **more)
     if len(joins) == 2:
@@ -480,9 +476,24 @@ def head_stem_ruling(row: Optional[Dict[str, Any]], abstained: bool) -> Dict[str
         for j in joins:
             up, down = j["past_up"] > j["past_down"], j["past_down"] > j["past_up"]
             ways.append("up" if (up and j["side"] == "left") else "down" if (down and j["side"] == "right") else None)
-        if sorted(w or "" for w in ways) == ["down", "up"] and all(j["by"] in FOLLOWS for j in joins):
+        # ONE HEAD WITH A STEM UP AND A STEM DOWN IS TWO VOICES (page fact, Sean 2026-10-10: "When one note has stems going up and down it is
+        # always 2 voices") -- both stems leave THIS head: each stem's own line runs into this head's rows.  Round 3: where one of them ends a
+        # head short of it (another head lies between: two voices a third apart whose heads' ink runs together, Brahms page 1 Bassoon bar
+        # 12, Clarinet bar 8) the head is NOT read as a unison -- it stays narrowed over the two stems, never written in both voices.  (The
+        # round-2 rule that set the far stem aside and decided the other fires on Brahms alone: it stays off, [4.7].)
+        both_leave = all(j.get("reach") is None or j["reach"] > A_HEAD_SHORT for j in joins)
+        if sorted(w or "" for w in ways) == ["down", "up"] and all(j["by"] in FOLLOWS for j in joins) and both_leave:
             return dict(outcome="narrowed", reason="unison_two_voices", stems=joins, voices={j["cell_stem"]: w for j, w in zip(joins, ways)}, **more)
     return dict(outcome="narrowed", reason="two_stems_touch_the_head", stems=joins, **more)
+
+
+def _hollow(join: Dict[str, Any]) -> bool:
+    """Round 3: the head the join is to is a hollow head (its box's class, which only identifies the head's kind).  A hollow head hangs on
+    its stem by its tip, so a stem that ENDS in it (`by="end"`) is how a half note meets its stem -- looked at on all three publishers
+    (Litolff 6, Breitkopf 4, Novello 4 such joins on hollow heads, every one the head's own stem; the two on black boxes were boxes on a
+    flag's ink).  Never a black head: there an "end" still only narrows."""
+    c = str(join.get("head_cls") or "")
+    return c.startswith("noteheadHalf") or c.startswith("noteheadWhole")
 
 
 def box_on_stem(row: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:

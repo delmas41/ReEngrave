@@ -412,6 +412,15 @@ def _longest_zero(col: np.ndarray) -> int:
 
 def _hold_barlines(page: Page, barline_xs: Sequence[Tuple[float, float, float]]) -> None:
     for s in page.strokes:
+        # A STEM BELONGS TO ITS NOTE'S OWN STAFF (page fact, Sean 2026-11-13; round 3).  An upright that runs through TWO whole staves, top line
+        # to bottom line of each, is a barline or a bracket the page-wide pass did not claim (full-size Litolff page 1 Viola bar 18, page 2
+        # Violin II bar 49, page 5 Violin bar 168: such a line met a head's rim beside the head's own stem and made it "two stems").  It is
+        # held as no head's stem; nobody's claim is made for it here.  Never an upright that fills one staff only (a far chord's long stem).
+        whole = [st_ for st_ in page.staves if s.y0 <= st_.top - 0.3 * st_.space and s.y1 >= st_.bottom + 0.3 * st_.space
+                 and st_.x0 <= s.xc <= st_.x1]
+        if len(whole) >= 2:
+            s.held = "through_two_staves"
+            continue
         st = page.staff_at(s.xc, (s.y0 + s.y1) / 2.0)
         if st is None:
             continue
@@ -589,6 +598,41 @@ class Note:
     convention_ok: Optional[bool]
 
 
+#: The turned head of a second stands this far (in its staff's spaces, centre to centre) from the head it is a second to: a half space,
+#: read loosely on both sides -- it only keeps an upright that would otherwise be set aside.
+SECOND_APART_SP = (0.25, 0.8)
+
+
+def _staff_of(key: str) -> Optional[str]:
+    """`glyph/<page>/<system>/<staff>/<cell>/<n>` -> "<system>/<staff>" (None for any other key: then every head counts as one staff's)."""
+    p = str(key).split("/")
+    return "/".join(p[2:4]) if len(p) >= 6 and p[0] == "glyph" else None
+
+
+def _against_its_own_way(page: Page, s: Stroke, h: Dict[str, Any], sp: float) -> Optional[bool]:
+    """Round 3. Whether the head `h` stands on the proper side of the upright `s` for the upright's OWN way, read from its other heads and its
+    free end: True (stem up and the head left of it, or stem down and the head right of it), False (against it), None (cannot tell: no other
+    head on the upright, no single free end, or the head is the turned head of a second beside one of the upright's heads)."""
+    # the same head boxed again from another staff's crop is this head, not another; and a stem belongs to its note's own staff (page fact,
+    # Sean 2026-11-13), so a head of ANOTHER staff the upright also meets (two staves' stems meeting end to end) does not give its way
+    others = [o for o in s.heads if o["key"] != h["key"] and _iou(o["box"], h["box"]) < SAME_HEAD_IOU and _staff_of(o["key"]) == _staff_of(h["key"])]
+    if not others:
+        return None
+    top = min(o["box"][1] for o in others)
+    bot = max(o["box"][3] for o in others)
+    up, down = top - s.y0 >= PAST_HEAD_SP * sp, s.y1 - bot >= PAST_HEAD_SP * sp
+    if up == down:
+        return None
+    proper = "left" if up else "right"
+    if h["side"] == proper:
+        return True
+    cy = (h["box"][1] + h["box"][3]) / 2.0
+    lo, hi = SECOND_APART_SP
+    if any(o["side"] == proper and lo * sp <= abs((o["box"][1] + o["box"][3]) / 2.0 - cy) <= hi * sp for o in others):
+        return None
+    return False
+
+
 def assemble(page: Page, heads: Sequence[Dict[str, Any]], boxes: Sequence[Dict[str, Any]] = ()) -> Dict[str, Any]:
     """`heads`: [{"key", "box": [x0, y0, x1, y1]}] -- every box some reader kept as a notehead (the box says where to
     look; nothing else is taken from it).  `boxes`: [{"key", "cls", "box"}] -- every other box, asked whether its ink
@@ -659,7 +703,17 @@ def assemble(page: Page, heads: Sequence[Dict[str, Any]], boxes: Sequence[Dict[s
             h_ = next(h_ for h_ in page.strokes[sid].heads if h_["key"] == key)
             sp_ = page.space_at((h_["box"][0] + h_["box"][2]) / 2.0, (h_["box"][1] + h_["box"][3]) / 2.0)
             up_, down_ = h_["past_up"] >= PAST_HEAD_SP * sp_, h_["past_down"] >= PAST_HEAD_SP * sp_
-            conv[sid] = None if up_ and down_ else ((h_["side"] == "left") if up_ else (h_["side"] == "right"))
+            if up_ and down_:
+                # ROUND 3: AN UPRIGHT THAT RUNS ON PAST THE HEAD BOTH WAYS IS JUDGED BY ITS OWN WAY -- the free end over ALL its heads (the
+                # stem's direction, read on its ink).  The next note's stem brushing this head in a tight bar (full-size Litolff page 1 Violin
+                # I bar 18, page 3 Horn bar 111, page 8 Flute bars 247-248) and a flag's tail curling back up to the head (page 3 Clarinet
+                # bars 110 and 112, page 7 Clarinet 246; Brahms page 1 Bassoon 9, page 4 Bassoon 71 and 76) run past the head both ways, and
+                # the head stands on the wrong side of them for THEIR way.  Never the turned head of a second: a head a half space from
+                # another head of that upright on its proper side keeps it (a second's upper note right of an up stem, lower note left of
+                # a down stem); never an upright with no free end of its own (no way to read).
+                conv[sid] = _against_its_own_way(page, page.strokes[sid], h_, sp_)
+            else:
+                conv[sid] = (h_["side"] == "left") if up_ else (h_["side"] == "right")
         if not any(v is True for v in conv.values()):
             continue
         for sid in list(sids):

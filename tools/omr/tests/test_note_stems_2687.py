@@ -23,7 +23,7 @@ from tools.omr.staged.record import Log, Outcome, Q, Subject
 
 FIXTURE = os.path.join(os.path.dirname(__file__), "fixtures", "note_stems_2687.json.gz")
 SWITCHES = (NS.ENV, NS.ENV_JOIN, NS.ENV_BOX)
-MINE = ("stem_ink_touches_the_head", "stem_meets_the_head_by_a_weaker_sign", "two_stems_touch_the_head", "no_stem_ink_touches_the_head",
+MINE = ("stem_ink_touches_the_head", "stem_meets_the_head_by_a_weaker_sign", "stem_beside_a_sign_leg_set_aside", "two_stems_touch_the_head", "no_stem_ink_touches_the_head",
         "no_note_stem_row", "note_stem_has_no_cell_row")
 
 
@@ -210,11 +210,13 @@ def test_the_leg_of_a_sign_before_the_head_is_not_a_stem(cases, monkeypatch, nam
     assert len(row.detail["joins"]) == 2 and len(legs) == 1
     assert legs[0]["in_sign_box"]["inside"] >= NS.SIGN_LEG_INSIDE_MIN and legs[0]["in_sign_box"]["share"] < NS.SIGN_LEG_SHARE_MAX
     got = _ruling(log, case["focus"])
-    assert got["outcome"] == "decided" and got["reason"] == "stem_ink_touches_the_head"
+    # ROUND 3 (the manager's ruling on the cut-offs, [4.7]): the leg is set aside, and the head's other upright is its ONE candidate --
+    # NARROWED, never decided by the setting-aside, until a third publisher confirms the cut
+    assert got["outcome"] == "narrowed" and got["reason"] == "stem_beside_a_sign_leg_set_aside"
     assert [j["stem"] for j in got["stems"]] == [j["stem"] for j in row.detail["joins"] if not j.get("in_sign_box")]
     assert got["set_aside"] == [dict(note_stem=legs[0]["stem"], why="a_leg_of_the_sign_before_the_head", sign=legs[0]["in_sign_box"]["key"])]
     v = _head_stem(log, case["focus"])
-    assert v.outcome is Outcome.DECIDED and v.detail["note_stem"] == got["stems"][0]["stem"] and v.detail["set_aside"] == got["set_aside"]
+    assert v.outcome is not Outcome.DECIDED and v.reason == "stem_beside_a_sign_leg_set_aside" and v.detail["set_aside"] == got["set_aside"]
 
 
 def test_a_stem_standing_in_a_signs_box_stays_the_stem_of_a_head_with_no_other(cases, monkeypatch):
@@ -229,35 +231,91 @@ def test_a_stem_standing_in_a_signs_box_stays_the_stem_of_a_head_with_no_other(c
     assert got["outcome"] == "decided" and "set_aside" not in got and got["stems"][0]["stem"] == row.detail["joins"][0]["stem"]
 
 
-def test_each_stem_takes_the_head_at_its_own_end(cases, monkeypatch):
+def test_two_voices_a_third_apart_are_never_read_as_one_head_in_two_voices(cases, monkeypatch):
     """Two voices on one staff a third apart, the heads' ink run together (BREITKOPF: Brahms page 1, Bassoon bar 12 -- his E-flat 3 with the
     stem up, his C3 with the stem down).  Each head meets BOTH stems through the other head's ink; each stem's own line ends AT one head and
-    a whole head short of the other.  Fails when either head is left with two stems (it was "one head, two voices" twice, and the bar was
-    written two notes too many), when the two heads get the same stem, or when the far stem is dropped without being filed.
-    BOTH WAYS: in the same crop's bar and in Clarinet bar 8 the lower head of a chord on ONE stem keeps that stem though it ends a head
-    short of it -- a head with no stem ending at it gives nothing up."""
+    a whole head short of the other.  Page fact (2026-10-10): one head with a stem up and a stem down is two voices -- both stems LEAVE that
+    head.  Here neither head has both stems leaving it, so neither is a unison: each stays NARROWED over its two stems (round 3: the round-2
+    rule that set the far stem aside and decided the other fires on Brahms alone and stays off, [4.7]).  Fails when either head is read
+    "one head, two voices" (the bar was written two notes too many), or when either is decided.
+    BOTH WAYS: in Clarinet bar 8 the lower head of a chord on ONE stem keeps that stem though it ends a head short of it."""
     case = cases["brahms_p1_bassoon_12"]
     log, _summary = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN)
     upper, lower = "glyph/1/0/3/4/11", "glyph/1/0/3/4/12"
     assert (case["his"][upper]["pitch"], case["his"][lower]["pitch"]) == ("Eb3", "C3")
-    got = {k: _ruling(log, k) for k in (upper, lower)}
     for k in (upper, lower):
         row, _refused = _at(log, k)
-        assert len(row.detail["joins"]) == 2
-        assert got[k]["outcome"] == "decided" and len(got[k]["stems"]) == 1
-        assert got[k]["stems"][0]["reach"] > NS.A_HEAD_SHORT
-        assert [a["why"] for a in got[k]["set_aside"]] == ["ends_a_head_short_of_this_head"] and got[k]["set_aside"][0]["reach"] <= NS.A_HEAD_SHORT
-    assert got[upper]["stems"][0]["stem"] != got[lower]["stems"][0]["stem"]
-    assert got[upper]["stems"][0]["past_up"] > got[upper]["stems"][0]["past_down"]          # the upper head's stem goes up ...
-    assert got[lower]["stems"][0]["past_down"] > got[lower]["stems"][0]["past_up"]          # ... the lower head's goes down
+        assert len(row.detail["joins"]) == 2 and min(j["reach"] for j in row.detail["joins"]) <= NS.A_HEAD_SHORT
+        got = _ruling(log, k)
+        assert got["outcome"] == "narrowed" and got["reason"] == "two_stems_touch_the_head" and "set_aside" not in got, (k, got["reason"])
+        assert _head_stem(log, k).reason != "unison_two_voices"
     chord = cases["brahms_p1_clarinet_8"]
     log, _summary = _filed(chord, monkeypatch, NS.ENV, NS.ENV_JOIN)
     low, up = "glyph/1/0/2/0/15", "glyph/1/0/2/0/22"                                        # his F-sharp 4 under his A4, one stem
     assert (chord["his"][low]["pitch"], chord["his"][up]["pitch"]) == ("F#4", "A4")
     row, _refused = _at(log, low)
     assert len(row.detail["joins"]) == 1 and row.detail["joins"][0]["reach"] <= NS.A_HEAD_SHORT
-    g_low, g_up = _ruling(log, low), _ruling(log, up)
-    assert g_low["outcome"] == g_up["outcome"] == "decided" and g_low["stems"][0]["stem"] == g_up["stems"][0]["stem"] and "set_aside" not in g_low
+    g_low = _ruling(log, low)
+    assert g_low["outcome"] == "decided" and "set_aside" not in g_low
+
+
+# ---------------------------------------------------------------- round 3: the right notes that lost a decided stem, by cause
+
+def test_a_line_through_two_whole_staves_is_no_heads_stem(cases, monkeypatch):
+    """Page fact (Sean 2026-11-13): a stem belongs to its note's own staff.  Full-size Litolff page 1, Viola bar 18 (his eighth, right
+    today): a barline the page-wide pass did not claim runs through the Viola staff and the next and meets the head's rim beside the head's
+    own stem -- round 2 read "two stems" and lost the decided stem.  Fails when the line is joined to the head, or the head loses its stem.
+    NEVER: a far chord's long stem that fills one staff only stays a stem (the three-note chord test above)."""
+    case = cases["litolff_p1_viola_18_barline"]
+    log, _summary = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN)
+    row, _refused = _at(log, case["focus"])
+    assert row is not None and len(row.detail["joins"]) == 1 and row.detail["joins"][0]["by"] == "touch"
+    got = _ruling(log, case["focus"])
+    assert got["outcome"] == "decided" and got["reason"] == "stem_ink_touches_the_head"
+
+
+@pytest.mark.parametrize("name,who", [("litolff_p8_flute_248", "the next chord's stem, Litolff"),
+                                      ("litolff_p3_clarinet_110", "a flag's tail curling back up, Litolff (the stem also meets a head of the staff below)"),
+                                      ("brahms_p4_bassoon_71", "a flag's tail curling back up, Breitkopf")])
+def test_an_upright_running_past_the_head_both_ways_is_judged_by_its_own_way(cases, monkeypatch, name, who):
+    """Page fact: stem up -> the head stands left of it; stem down -> right of it.  An upright that runs on past a head BOTH ways is judged by
+    its own way -- its free end, read over its OTHER heads of the same staff: the next chord's stem brushing this head in a tight bar, and the
+    flag of a down-stem chord curling back up to its lower head, run past the head both ways and stand on the wrong side of it for THEIR way.
+    Round 2 read "two stems" at each of these heads (all his notes, right today) and lost the decided stem.  Fails when the head keeps two
+    stems or loses its own."""
+    case = cases[name]
+    log, _summary = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN)
+    row, _refused = _at(log, case["focus"])
+    assert row is not None and len(row.detail["joins"]) == 1, [(j["stem"], j["side"]) for j in row.detail["joins"]]
+    got = _ruling(log, case["focus"])
+    assert got["outcome"] == "decided" and got["stems"][0]["side"] == "right" and got["stems"][0]["free"] == "bottom"      # its own down stem
+
+
+def test_a_stem_that_ends_in_a_hollow_head_decides_and_in_a_black_box_only_narrows(cases, monkeypatch):
+    """A half note hangs on its stem by its tip: the stem ENDS in the hollow head (full-size Litolff page 2, Oboes bar 49, his half, right
+    today).  Looked at on all three publishers: every such join on a hollow head is the head's own stem -- it decides.  NEVER a black box:
+    Brahms page 1, a box called a black head drawn on a flag's ink (no note of his) -- a stem ends in its ink, and that only narrows."""
+    case = cases["litolff_p2_oboes_49"]
+    log, _summary = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN)
+    row, _refused = _at(log, case["focus"])
+    assert len(row.detail["joins"]) == 1 and row.detail["joins"][0]["by"] == "end" and row.detail["joins"][0]["head_cls"].startswith("noteheadHalf")
+    assert _ruling(log, case["focus"])["outcome"] == "decided"
+    case = cases["brahms_p1_black_box_on_a_flag"]
+    log, _summary = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN)
+    row, _refused = _at(log, case["focus"])
+    assert len(row.detail["joins"]) == 1 and row.detail["joins"][0]["by"] == "end" and row.detail["joins"][0]["head_cls"].startswith("noteheadBlack")
+    got = _ruling(log, case["focus"])
+    assert got["outcome"] == "narrowed" and got["reason"] == "stem_meets_the_head_by_a_weaker_sign"
+
+
+def test_a_unison_head_in_a_two_voice_bar_is_two_voices(cases, monkeypatch):
+    """Full-size Litolff page 3, Flute bar 110: his bar is two voices ("Bb5+Eb6/8 G6/8*3 || s/8 G6/8*3"), the G6 eighths printed once with a
+    stem up and a stem down.  Today the head is decided to ONE stem (the second voice's copy is lost); read from the ink it is narrowed to
+    the two voices -- the unison rule then writes both.  Fails when the head is collapsed to one stem."""
+    case = cases["litolff_p3_flute_110_unison"]
+    log, _summary = _filed(case, monkeypatch, NS.ENV, NS.ENV_JOIN)
+    got = _ruling(log, case["focus"])
+    assert got["outcome"] == "narrowed" and got["reason"] == "unison_two_voices" and sorted(got["voices"].values()) == ["down", "up"]
 
 
 def test_no_stem_ink_at_a_head_is_an_abstention_never_a_value(cases, monkeypatch):
