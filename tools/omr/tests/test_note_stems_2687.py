@@ -492,3 +492,39 @@ def test_one_head_of_two_voices_takes_the_one_read_end_and_never_two_disagreeing
     tc = NS.tip_count(got, [(_join(462), _Row("obs:1", {"kind": "cannot_tell"})), (_join(495), _Row("obs:2", {"kind": "beam", "levels": 1}, "bottom"))])
     assert tc["levels"] == 1 and tc["cannot_tell"] == 1
     assert NS.tip_count(got, [(_join(1), _Row("obs:1", {"kind": "beam", "levels": 1})), (_join(2), _Row("obs:2", {"kind": "bare"}, "bottom"))]) is None
+
+
+def test_each_voice_of_a_two_voice_head_takes_its_own_stems_count():
+    # Litolff page 1 Oboes bar 22 (his "r/8 Ab5/8*3 || r/8 Ab5/8*3"): the head's two stems each carry one beam; each voice is counted from its own
+    got = {"outcome": "narrowed", "reason": "unison_two_voices"}
+    tc = NS.tip_count(got, [(_join(54), _Row("obs:1", {"kind": "beam", "levels": 1}, "top")), (_join(69), _Row("obs:2", {"kind": "beam", "levels": 1}, "bottom"))])
+    assert tc["voices"] == {"up": [1, 1], "down": [1, 1]}
+
+
+class _Rec:
+    def __init__(self, v):
+        self.v = v
+
+    def verdict(self, q, sub):
+        return self.v.get((q, sub))
+
+    def verdicts_of(self, q):
+        return [dict(v, subject=s) for (qq, s), v in self.v.items() if qq == q]
+
+
+@pytest.mark.parametrize("outcome, cands", [("abstained", []), ("narrowed", [{"value": "obs:9", "support": 1.0}])])
+def test_a_head_met_by_a_weaker_sign_carries_its_one_stem_only_with_the_switch(monkeypatch, outcome, cands):
+    # Litolff page 2 Flutes bar 51 (his "D6+F6/4"): D6 meets its chord's stem by a hairline; the record keeps the single survivor as an abstention
+    from tools.omr.staged import export as E
+    from tools.omr.staged.record import Q
+    for name in ("_page_own_heads", "_kept_by_ledger_ink_heads", "_found_head_stem_mates"):
+        monkeypatch.setattr(E, name, lambda rec: {})
+    sub = "glyph/2/0/0/2/5"
+    rec = _Rec({(Q.HEAD_STEM, sub): {"outcome": outcome, "value": None, "reason": "stem_meets_the_head_by_a_weaker_sign", "candidates": cands,
+                                      "detail": {"stem": "obs:9"}}})
+    monkeypatch.delenv(NS.ENV_JOIN, raising=False)
+    assert E.NARROWED_STEM_KEY not in E._stem_facts_of(rec, sub)
+    monkeypatch.setenv(NS.ENV_JOIN, "1")
+    assert E._stem_facts_of(rec, sub)[E.NARROWED_STEM_KEY]["stem"] == "obs:9"
+    rec.v[(Q.HEAD_STEM, sub)]["reason"] = "no_stem_ink_touches_the_head"
+    assert E.NARROWED_STEM_KEY not in E._stem_facts_of(rec, sub)

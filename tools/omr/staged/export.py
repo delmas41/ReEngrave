@@ -2598,12 +2598,18 @@ def _stem_facts_of(rec: Record, sub: str) -> Dict[str, Any]:
     h = rec.verdict(Q.HEAD_STEM, sub)
     if h and h.get("outcome") == "decided" and h.get("value"):
         out["stem_id"] = str(h["value"])
-    elif h and h.get("outcome") == "narrowed" and _NSTEMS.join_enabled():
+    elif (h and h.get("outcome") in ("narrowed", "abstained") and _NSTEMS.join_enabled()
+          and h.get("reason") in ("stem_meets_the_head_by_a_weaker_sign", "stem_beside_a_sign_leg_set_aside")):
         # ROADMAP 2.687 round 4 change 3: a head narrowed to ONE stem (it meets the stem by a weaker sign, or beside a sign's leg) carries that one
-        # candidate; `_join_narrowed_heads_to_their_stem` writes it into its chord, GUESSED, only where a chord-mate is DECIDED on that stem
+        # stem; `_join_narrowed_heads_to_their_stem` writes it into its chord, GUESSED, only where a chord-mate is DECIDED on that stem.  The
+        # record keeps a single survivor as an abstention (`adjudicate.run`: "a single survivor is not a narrowing"), so the one stem is the
+        # ruling's own `detail.stem` (the cell row the head's ink join named) -- never a stem the ruling did not name.
         cands = [c.get("value") for c in (h.get("candidates") or ()) if isinstance(c, dict) and c.get("value")]
-        if len(cands) == 1 and h.get("reason") in ("stem_meets_the_head_by_a_weaker_sign", "stem_beside_a_sign_leg_set_aside"):
+        one = (h.get("detail") or {}).get("stem")
+        if len(cands) == 1:
             out[NARROWED_STEM_KEY] = {"stem": str(cands[0]), "reason": h.get("reason")}
+        elif not cands and isinstance(one, str) and one:
+            out[NARROWED_STEM_KEY] = {"stem": one, "reason": h.get("reason")}
     if second_touching_one_stem_one_beat_enabled():
         # ROADMAP 2.581: every stem the stem reader found touching this head -- its decided stem, or each candidate of a narrowed
         # `Q.HEAD_STEM` (two stems touch it). Read by `_join_seconds_touching_one_stem` only.
