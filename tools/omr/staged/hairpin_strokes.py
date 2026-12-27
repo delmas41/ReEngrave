@@ -109,8 +109,9 @@ POINT_BY_INK_WALK = False
 APEX_REACH_FROM_MERGE = True
 #: ... and the point's ink is walked across a gap of at most this (a barline or stem set aside; `hairpin_detection.REACH_REJOIN_SPACES`)
 POINT_GAP_SP = 0.5
-#: the lines may meet any distance past the arms when the ink runs on unbroken to within this of where they meet (round 2: 0 = off until measured)
-POINT_INK_MEETS_SP = 0.0
+#: the lines may meet any distance past the arms when the ink runs on unbroken to within this of where they meet (round 2: on -- Novello p4
+#: piece reads re-read 19 -> 21 of 20 places, Brahms p1 right 57 -> 58, Litolff 0 inventions)
+POINT_INK_MEETS_SP = 1.0
 #: a stroke goes on across a gap of at most this (the prototype's GAP)
 GAP_SP = 0.3
 #: the two arms lie over one another for at least this
