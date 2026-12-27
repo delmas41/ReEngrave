@@ -4,6 +4,7 @@ end only: the module has no call site).
 Every test reads a REAL crop of a judged place: the grey pixels of Sean's truth pages (Litolff full size pages 1, 2, 5, 7, 8;
 Brahms / Breitkopf pages 1, 4), with the detector's dynamic-letter boxes and the word reader's text boxes that stood there in the
 saved gathers, the staff lines, and the page's own sizes (its staff space, line thickness, clear f and clear p). Nothing is drawn.
+One crop is a third publisher's page (Novello) that Sean has NOT judged: it is named so, and what is printed there is our look.
 The fixture is the `.npz` beside this file; `meta[name]["his"]` says what Sean's truth has at the place and `"today"` what the
 written file had there on the tree this lane branched from.
 """
@@ -134,6 +135,14 @@ def test_a_dynamic_on_the_staff_lines_is_never_plain():
     assert m["on_staff"] and m["level"] != DM.READ and "sf" in m["candidates"]
 
 
+def test_third_publisher_an_m_no_reader_takes_keeps_the_f_from_plain():
+    """Novello p8 (a third publisher; the print shows mf by OUR look -- NOT a mark Sean has judged). Its m is not shaped like the
+    other two plates' letters and no reader takes it; a box names it m. The f beside it is never written plain: mf is carried
+    first, f second."""
+    m = focus("nov_mf_OUR_LOOK")
+    assert m["level"] == DM.GUESSED and m["candidates"] == ["mf", "f"]
+
+
 # ── each control can fail: the rule removed, its real case goes wrong ──────────────────────────────────────────────────────────────
 def test_without_the_bowl_rule_a_tr_is_taken_for_a_dynamic(monkeypatch):
     monkeypatch.setattr(DM, "P_HEAD_HEAVY", 0.0)
@@ -155,3 +164,9 @@ def test_without_the_stroke_count_two_p_are_not_told_from_one(monkeypatch):
     """The count is the ink's: with no long stroke found there is no dynamic at all (nothing falls back to the boxes)."""
     monkeypatch.setattr(DM, "STROKE_LONG", 9.0)
     assert not live("bra_pp_IV")
+
+
+def test_without_the_ink_beside_rule_the_third_publishers_mf_is_a_plain_f(monkeypatch):
+    monkeypatch.setattr(DM, "SMALL_BEFORE", ())
+    m = focus("nov_mf_OUR_LOOK")
+    assert (m["level"], m["spelling"]) == (DM.READ, "f")

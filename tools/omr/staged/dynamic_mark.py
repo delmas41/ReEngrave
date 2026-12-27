@@ -83,6 +83,8 @@ NECK_SPACES = 0.08
 #: ink beside a mark that was not read counts as part of what was printed there where ONE letter box holds this share of it and
 #: it is at least this share of the mark's own height
 UNREAD_BESIDE_HELD, UNREAD_BESIDE_MIN_H = 0.5, 0.7
+#: ... and ink before it that a box names a small letter is at least this share of the mark's height
+SMALL_BESIDE_MIN_H = 0.3
 #: a stem's ink is kept where letters' ink stands on BOTH sides of it in the same row, within this many staff spaces (a stem drawn
 #: through a letter does not cut the letter in two)
 CROSSING_REACH_SPACES = 0.4
@@ -889,7 +891,8 @@ def _ink_beside_it_not_read(r: Dict[str, Any], word: List[Dict[str, Any]], bodie
                             sp: float) -> None:
     """It stands by itself -- or it is not whole. Ink at letter spacing beside the mark that a dynamic-letter box names f or p and
     that could not be read as a letter (an f run into the note under it) is part of what was printed there: the mark is never
-    plain, and the spelling with that letter added is carried first. The ink says something stands there; the BOX names it. In
+    plain, and the spelling with that letter added is carried first. The same for ink before the mark that a box names a small
+    letter (the m of a face whose m is not shaped like this page's other letters). The ink says something stands there; the BOX names it. In
     place; the neighbour is filed with this mark, not apart."""
     if r["level"] not in (READ, GUESSED):
         return
@@ -900,14 +903,16 @@ def _ink_beside_it_not_read(r: Dict[str, Any], word: List[Dict[str, Any]], bodie
         if c["letterish"] or not c["by"] or c["k"] in in_a_word or c.get("was_cut") or any(c is w for w in word):
             continue
         top = c["votes"].most_common(1)[0][0] if c["votes"] else None
-        if top not in ("f", "p") or not _level(c, band):
+        small = top in SMALL_BEFORE and not any(t in SMALL_LETTERS for t in (r["spelling"] or ""))
+        if (top not in ("f", "p") and not small) or not _level(c, band):
             continue
         # ink that could be a letter: one box holds half of it, it is open, as tall as a letter, and no note's remains
-        if (c.get("held", 0.0) < UNREAD_BESIDE_HELD or c["of_a_note"] or c["h"] < UNREAD_BESIDE_MIN_H * (y1 - y0)
-                or c["area"] / max(1, c["w"] * c["h"]) > STROKED_MAX_FILL):
+        if (c.get("held", 0.0) < UNREAD_BESIDE_HELD or c["of_a_note"]
+                or c["h"] < (SMALL_BESIDE_MIN_H if small else UNREAD_BESIDE_MIN_H) * (y1 - y0)
+                or c["area"] / max(1, c["w"] * c["h"]) > (SMALL_NAMED_MAX_FILL if small else STROKED_MAX_FILL)):
             continue
         mid, cmid = (x0 + x1) / 2, (c["x0"] + c["x1"]) / 2
-        if cmid > mid and c["x1"] > x1 and c["x0"] - x1 < WORD_SPACE_SPACES * sp:
+        if cmid > mid and c["x1"] > x1 and c["x0"] - x1 < WORD_SPACE_SPACES * sp and not small:
             add["right"] += top
         elif cmid < mid and c["x0"] < x0 and x0 - c["x1"] < WORD_SPACE_SPACES * sp:
             add["left"] = top + add["left"]
