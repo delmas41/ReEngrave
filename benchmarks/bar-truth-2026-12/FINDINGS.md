@@ -326,3 +326,16 @@ manager's): it is Violin I's accent, already in the truth. Later answer on brahm
 rebuilt; only that marks line moved. Lesson: on 12-17 our interpretation turned his "a small
 hairpin decres after the F mark" into a Timpani hairpin; a small `>` between two staves can
 be the other staff's accent, and is asked on a large tile before it is placed.
+
+## 2026-12-26 late -- Brahms page 4 Contrabass bars 71-73 have both hairpins
+
+Sean, on a large tile of Viola, Cello and Contrabass bars 71-73 with the two hairpins under
+the Contrabass boxed (A in 71, B from 72 into 73): "Yes, both" (DECISIONS 651a5c9c7). Later
+answers on brahms-p4 tiles 202-204 give the Contrabass the Cello's hairpin marks
+(71 `hairpin-cresc-cont@0 hairpin-stop@1.5`, 72 `hairpin-cresc@1.5`, 73
+`hairpin-cresc-cont@0 hairpin-stop@2.8`); rebuilt, only those three marks lines moved.
+Hairpin A's start was not on his tile: bar 70 already holds `hairpin-cresc@1.5` from tile
+201, and a print crop of bars 70-73 shows the wedge opening under the dotted-quarter C after
+the `p`, as in the Cello; kept. Not changed, noted: bar 72's `slur-start@1` sits on the
+eighth rest (the D-flat is at 1.5, where the Cello's slur starts, and where the print's slur
+begins) -- a fill slip of ours, to be put to Sean before it is moved.
