@@ -25,9 +25,9 @@ WHO OWNS THE VALUE ([6.7]): the note's spelling -- page-facts "An accidental sta
 sentence (`respell_accidental`); the sounding pitch -- `Q.PART_TRANSPOSITION` (ROADMAP 2.671). Probe DB (12-26): 38 of 61 Litolff and 2 of 5
 Brahms such notes read, 0 right changed.
 
-CONVENTION ASSUMED: instruments sounding one note name at one beat (and, for a note whose own ink is left open, in one bar) play it with one
-spelling unless the bar is chromatic. WHAT WOULD FALSIFY IT: a bar where two staves print the same sounding letter at the same beat with
-different signs, read plainly on both. NOT CONFIRMED by Sean.
+OWNER OF THE RULE: Sean 2026-12-26 named the doubling rule as this lane's, BLUE ONLY (held answered by the manager, 2026-12-27) -- which is
+why nothing it writes is ever plain. What would still falsify it: a bar where two staves print the same sounding letter at the same beat with
+different signs, read plainly on both (the chromatic guard then keeps it silent).
 """
 from __future__ import annotations
 
