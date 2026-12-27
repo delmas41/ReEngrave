@@ -9046,3 +9046,69 @@ to the bar", 14 "a value was not read".
 **NOT RUN.** `claim_readout ink` (needs a gather); no re-export, so why each two-voice bar was refused placement is inferred;
 the ledger's "13 first + 21 hanging" was not reconciled; 2.585's branch was not tried on the full-size pages. **NOT VERIFIED.** Why
 Flute 160's head-boxed whole rest was not written; why the line-and-side rule did not decide Flute 284; Brahms on a stale gather.
+
+## PROBE DK (ROADMAP 2.683; filed 2026-12-26 17:33) -- A PITCH WRONG BECAUSE OF SOMETHING EARLIER IN THE BAR OR THE LINE: THE CARRY IS CLEAN, ITS SOURCES ARE NOT; A PITCH INFER DECIDES NEVER TAKES THE KEY; A SIGN TOUCHING THE BARLINE IS READ BY NOBODY
+
+Read-only, Opus, STAGED, nothing built; Sean 2026-12-26 "Send agent out on all these lost notes!". Families B (a sign carried
+wrongly, 10+2 / 1), C (a sign no reader read, 4 / 0) and J (a clef change inside the line, 7 / 0) of the stage table of 2.679;
+full-size Litolff 12-26 night, Brahms br014 (a 12-25 gather). Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-DK/` (`fam.txt`, `carry3.txt`, `touch.json`, `clef_*.json`,
+crops `p1_vn25z.png`, `p1_vn35z.png`, `c_p5_cl149.png`, `c_p9_cl283.png`, `c_p9_cl302.png`, `c_p5_vn170.png`, `lit_p11_0.png` ...).
+The manager looked at the bar-35 tile and the Clarinet 283 crop (the sign's ink runs into the barline); no count was recounted.
+
+**CAUSE (the probe's).** None of the three families is a carry rule failing. On his pages the in-bar carry is right 92 times and wrong
+2 on Litolff, right 147 and wrong 2 on Brahms; the tie carry is right 53 of 68 on Litolff, 47 of 47 on Brahms. Every wrong carry
+starts from a wrong SOURCE: a false sign box, a sign given the wrong kind or the wrong head, a tie never written, or a slip in his
+carried answers. Family J is mostly not a clef problem: 6 of its 7 notes get the right clef from INFER, but the key's flat is never
+added to a pitch INFER decides. Family C is one ink situation: a sign whose ink touches the barline in front of it.
+
+**PROCESS LESSON.** The family names say where the wrong value showed up, not what caused it. Read the SOURCE note's own row before
+treating a carry as the cause.
+
+**The notes by first cause.**
+- B1, a mark that is not a sign, boxed as one and written as printed (Litolff 1 cause, 3 notes; Brahms 1, 1): p1 Violin I bar 25 --
+  the eighth REST is boxed as a sharp (score 0.28; the own-ink stroke reader names no kind), tied to the first head, carried to the
+  next two: three A-flats written A-sharp, and the rest lost too. Brahms p4 Bassoon 62 -- a fleck at the foot of the flat boxed as a
+  double sharp (0.26).
+- B2, the print shows a natural his carried answer lacks -- 3 notes, p1 Violin I bar 35: a natural touches the barline before the
+  first B and we write B natural; his answer was carried from the pocket score, where he said he could not read what stood before the
+  first note and that it might be a natural; the other staves make B-D-F-A-flat. TO ASK SEAN: Violin I bar 35, the sign before the first note
+  (tile `out/print/2683-r1/violinI_bar35.png`).
+- B3, a real sign given the wrong kind: p2 Bassoons 81 E-flat 3 written E double-flat (the detector boxed a double flat; the own-ink
+  and page-shape readers both say flat). B4, two signs before a two-note chord given to the wrong heads: p3 Bassoon 84.
+- B5, the tie over the barline was not written, so its sign did not cross (2 causes, 5 notes): p7 Violin 232 on two staves (single
+  half notes; the tie is printed and is not in the file); p9 Oboe 297 F-sharp 5 with 298, 299 (a tied two-note chord, only one tie
+  written -- Sean's 12-25 ruling on both notes of a held chord, trace DE, would restore it).
+- J1 (6 notes): p3 Bassoon bars 111-112 -- INFER `carry_clef_past_unread_mark` picks the bass clef, which is right; but EVALUATE's
+  `respell_accidental` runs only on pitches decided at EVALUATE, so no key row exists for these notes: written B3 and E3 for B-flat 3
+  and E-flat 3. On his pages this is the only INFER pitch rule that fires: 8 notes, and all 7 whose letter the key alters lose the flat.
+- J2 (1 note): bar 111's first eighth -- the detector's bass-clef box swallows the eighth note before the clef (65% of the head's ink
+  is inside the box); "before the mark" is measured from the box's left edge, so the head counts as after the clef. The clef's own
+  ink gave a candidate further right (body 0.682 against a 0.70 cut). Same mark as Sean's 11-02 tile; 2.251 step 3 parked it.
+- C (4 notes, 1 cause): p5 Clarinet 149, p9 Clarinet 283, Clarinet 302, p5 Violin 170 -- the sign's ink touches the barline and is
+  partly inside the barline's claimed column; the own-ink reader takes the barline for the sign's second stem
+  ("second_stem_fused_or_owned"), the shape layer says "made of other ink". None is a slip.
+- From the nights' comparison: p9 Bassoon 278's extra A-flat 4 was uncovered by the 2.634 landing (a beam on the stem keeps the head
+  black: the third note is now rightly an eighth; the earlier head is still written a quarter by `stem_value_follows`, in both
+  nights, so the last eighth is pushed past the barline) -- first cause a note length, not a pitch.
+
+**Proof of reach.**
+- J1, A PITCH INFER DECIDES TAKES THE KEY SIGNATURE LIKE ANY OTHER. (1) Both ways on his pages: 8 INFER pitches on Litolff, the 7 the
+  key alters all lose the flat, the 1 it does not alter is right; Brahms 0. (2) Once the letter is chosen the key's flat or sharp
+  follows; never on a note that carries its own sign; never changes which pitch INFER chose; the note stays blue. A connect of a
+  decided value ([2.6]); owner: the page fact quoted in `respell_accidental`. (3) Dry run BY REASONING ON THE ROWS, NOT A CODE REPLAY:
+  reads 7, 6 come right, the seventh stays wrong for J2, changes 0 right, invents 0. Where: `respell_accidental` over INFER-decided
+  pitches in EVALUATE's second pass (not verified that this is the right place).
+- Mid-line clefs both ways: on his pages Litolff 12 printed, 11 read (their notes 201 right, 6 not, none caused by the clef); Brahms
+  4 of 4. Whole Litolff movement 32 read; three real tenor clefs inside the line on the bassoon staff (pp 11, 12, 15) refused. No rule
+  yet; next: the unread mark's x from its own ink, not the box edge ([4.9]); 2.624's shape test replayed on the three tenor clefs.
+- B, the carry: no rule needed. A candidate for B1 ("a sign box no ink reader names a kind for, with a low detector score, is not
+  applied plain") is 2 wrong / 0 right among applied box-only signs, not counted over all such boxes, and rests on our number: may
+  only narrow ([4.7]).
+- C: printed signs whose head stands close behind a barline -- Litolff 52, 44 right, 8 not; Brahms 0 of 291. No rule yet; next: read
+  the sign's ink with the barline's column taken out, on those 52.
+
+**Against the accidentals lane (2.669).** Probably put right by its rules: Bassoon 84 (the sign's height from its ink); Clarinet 296
+and bars 297-299 behind it. Not reached: B1, B2, B5, J, C. Bassoons 81 needs the kind read from the ink.
+
+**NOT RUN.** Any code replay of a rule; any pipeline read. **NOT VERIFIED.** Truth for the three refused tenor clefs; whether the
+other-staves rule reaches the C notes; the "close behind a barline" distance is the probe's estimate.
