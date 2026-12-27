@@ -5973,7 +5973,9 @@ def _sign_goes_with_its_note(ev: Evidence, cell: Any, acc: Any, alteration: Any,
            Q.CLAIMED_AREA,       # ROADMAP 2.556 r3: `own_sign_marks` reads the clef's own-ink claim and the key object's pieces (flag OMR_KEY_OWN_SIGNS)
            # ROADMAP 2.622 (flag OMR_SIGN_GOES_WITH_ITS_NOTE, default ON): the strokes each mark owns, a ledger-line note's place by its ledger
            # lines, and the sign's copies in other staves -- read only for a sign its own staff lost on nearness alone
-           Q.STROKE, Q.FAR_HEAD_LEDGER_POSITION, Q.PAGE_MARK),
+           Q.STROKE, Q.FAR_HEAD_LEDGER_POSITION, Q.PAGE_MARK,
+           # ROADMAP 2.669 rule 3 (switch OMR_SIGN_HEIGHT_FROM_INK, built OFF): the sign's own ink reading (2.653) and the page's learned places
+           Q.SIGN_BEFORE_NOTE_INK),
     subjects_from=Q.ACCIDENTAL_STAFF_POSITION,
     reasons=("immediately_right_same_position", "ambiguous_height",
              "no_candidate", "no_unit", "no_evidence",
@@ -6226,12 +6228,18 @@ def adjudicate_accidental_owner(ev: Evidence) -> Ruling:
         return _today(Ruling.abstain("no_unit"))
     space = float(unit_rows[0].value)
 
+    # ROADMAP 2.669 rule 3 (switch `OMR_SIGN_HEIGHT_FROM_INK`, built OFF: `acc_value` is the filed box height and `height_from` empty switched off).
+    # A sign alters the note at whose height its OWN INK stands: where a 2.653 ink reading is tied to this box, its height is the middle of the
+    # sign's fitted whole shape against where this page prints that sign beside its note (`sign_height_ink`); where none is, today's height (the
+    # box top plus the font's share of its height) stands and the decision says it came from the box.
+    acc_value, height_from = _sign_height_of(ev, acc, detail, space)
+
     if nearness_lost is not None:
         # ⚠️⚠️ ROADMAP 2.622 (flag OMR_SIGN_GOES_WITH_ITS_NOTE): a sign belongs to the note it stands before, and so to that note's
         # staff -- NEVER to a staff because its box lies nearer. Read from the ink (`_sign_goes_with_its_note`); where no note of this
         # staff stands directly after it, or a copy's staff has one too, today's answer stands and says why.
         today, gown_v = nearness_lost
-        papos = float(acc.value) if apos_override is None else apos_override
+        papos = acc_value if apos_override is None else apos_override
         took, seen = _sign_goes_with_its_note(ev, cell, acc, alteration, papos, space, gown_v)
         if took is None:
             return Ruling.abstain("owned_by_another_staff", **today, sign_goes_with_its_note=seen)
@@ -6248,6 +6256,7 @@ def adjudicate_accidental_owner(ev: Evidence) -> Ruling:
                     **({"one_ink": detail["one_ink"]} if detail.get("one_ink") else {}),
                     **({"shape_check": shape_choice} if shape_choice else {}),
                     **({"family": family} if family else {}),
+                    **height_from,
                     "sign_goes_with_its_note": seen})
 
     own_staff = ev.subject.at(Kind.STAFF).to_key()
@@ -6310,7 +6319,7 @@ def adjudicate_accidental_owner(ev: Evidence) -> Ruling:
             pos_of[r.subject.to_key()] = (float(r.value), r)
 
     ax1 = float(detail.get("x1", 0.0))
-    apos = float(acc.value) if apos_override is None else apos_override
+    apos = acc_value if apos_override is None else apos_override
 
     # ROADMAP 2.473 (flag `OMR_SIGN_COLUMN`): the sign's height from its own part where its ink ran into a neighbour; its reach measured
     # from the right edge of the column of signs it stands in; and below, one note one sign, and the nearer of two notes at its height.
@@ -6327,7 +6336,7 @@ def adjudicate_accidental_owner(ev: Evidence) -> Ruling:
             det = tuple(float(v) for v in mine[-1].value[1:5]) if mine and isinstance(mine[-1].value, (list, tuple)) \
                 and len(mine[-1].value) >= 5 else None
             frac = _acc_family.anchor_fraction({"b": "flat", "natural": "natural", "#": "sharp"}.get(str(alteration), "")) or 0.5
-            own_pos = own_part_position({**detail, "_value": float(acc.value)}, det, frac, space)
+            own_pos = own_part_position({**detail, "_value": acc_value}, det, frac, space)
         head_spans = [(float(r.value[1]), float(r.value[1]) + float(r.value[3])) for r in heads.values()]
         edge, passed = column_right_edge(float(detail.get("x0", ax1)), ax1, float(detail.get("y0", 0.0)), float(detail.get("y1", 0.0)),
                                          others, space, heads=head_spans)
@@ -6376,6 +6385,7 @@ def adjudicate_accidental_owner(ev: Evidence) -> Ruling:
             heads_excluded=excluded or None,
             max_dx_spaces=_ACC_MAX_DX_SPACES,
             max_dy_positions=_ACC_MAX_DY_POSITIONS,
+            **height_from,
             **({"sign_column": column} if column else {}))
 
     cands.sort(key=lambda t: (t[0], t[1]))
@@ -6445,12 +6455,13 @@ def adjudicate_accidental_owner(ev: Evidence) -> Ruling:
             candidates=[best[2], other[2]],
             offsets_positions=[round(best[0], 3), round(other[0], 3)],
             margin_positions=_ACC_AMBIGUOUS_MARGIN_POSITIONS,
+            **height_from,
             **({"sign_column": column} if column else {}))
 
     dpos, dx, key, _row, hrow, _hx, _hw, _hp = best
     return Ruling(
         value=key, reason="immediately_right_same_position",
-        used=(acc.id, hrow.id),
+        used=(acc.id, hrow.id) + tuple(height_from.get("height_rows") or ()),
         # ⚠️ THE ALTERATION TRAVELS WITH THE OWNER, the rule
         # `Q.ARTICULATION_OWNER` states: a consumer holding only the notehead
         # would have to re-read the glyph's class to know what to write.
@@ -6469,7 +6480,34 @@ def adjudicate_accidental_owner(ev: Evidence) -> Ruling:
                 # ROADMAP 2.201: the family reading of this ink (type from its strokes, the detector's label as a fact); export writes it GUESSED
                 **({"family": family} if family else {}),
                 # ROADMAP 2.473 (flag OMR_SIGN_COLUMN): what the column rules did for this sign
-                **({"sign_column": column} if column else {})})
+                **({"sign_column": column} if column else {}),
+                # ROADMAP 2.669 rule 3 (switch OMR_SIGN_HEIGHT_FROM_INK): where the height was read -- the sign's ink, or the box (absent switched off)
+                **height_from})
+
+
+def _sign_height_of(ev: Evidence, acc: Any, detail: Dict[str, Any], space: float) -> Tuple[float, Dict[str, Any]]:
+    """ROADMAP 2.669 rule 3 (switch `OMR_SIGN_HEIGHT_FROM_INK`, built OFF). (the sign's height in staff positions, what to file about it): the
+    height from the sign's own ink where a 2.653 reading is tied to this box (`sign_height_ink`), else the filed box height with `height_from`
+    "box". Switched off: (the filed value, {}) -- nothing read, nothing filed."""
+    from .. import sign_height_ink as _SH
+    filed = float(acc.value)
+    if not _SH.enabled():
+        return filed, {}
+    system = ev.subject.at(Kind.SYSTEM)       # the sign's ink reading is filed on the head it stands before, which may be another crop's box
+    row = _SH.ink_reading_of_box(ev.rows(Q.SIGN_BEFORE_NOTE_INK, scope=Scope.SELF_AND_DESCENDANTS, subject=system), ev.subject.to_key(),
+                                 _SH.KIND_OF_ALTERATION.get(str(detail.get("alteration")), "no kind"))
+    if row is None:
+        return filed, {"height_from": "box", "height_why": "no ink reading is tied to this box"}
+    kind = str((row.detail or {}).get("kind"))
+    page = ev.subject.at(Kind.PAGE)
+    census = [r for r in ev.rows(Q.SIGN_BEFORE_NOTE_INK, subject=page) if r.value == "census"] if page is not None else []
+    dy = _SH.place_dy(census, kind, row)
+    boxes = ev.rows(Q.GLYPH_BOX)
+    got = _SH.height(filed, detail, boxes[-1], row, dy, space) if (dy is not None and boxes) else None
+    if got is None:
+        return filed, {"height_from": "box", "height_why": "the ink reading tied to this box has no place learned or no page frame"}
+    return got, {"height_from": "ink", "height_box_position": round(filed, 3), "height_ink_position": round(got, 3), "height_ink_kind": kind,
+                 "height_place_dy": round(dy, 3), "height_rows": [row.id] + [c.id for c in census[:1]], "height_rule": _SH.RULE_WORDS}
 
 
 def _keysig_marker_row(ev: Evidence):

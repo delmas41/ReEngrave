@@ -277,6 +277,22 @@ def _far_chord_stem_walk_enabled() -> bool:
 
 
 FAR_CHORD_STEM_WALK_SWITCH = Switch("OMR_FAR_CHORD_STEM_WALK", _far_chord_stem_walk_enabled)
+def _signed_spelling_enabled() -> bool:
+    """ROADMAP 2.669 rule 1: `OMR_SIGNED_SPELLING_FIRST` (built OFF, an allow-list), read where it is defined, `signed_spelling.enabled`."""
+    from . import signed_spelling as _SS
+    return _SS.enabled()
+
+
+SIGNED_SPELLING_SWITCH = Switch("OMR_SIGNED_SPELLING_FIRST", _signed_spelling_enabled)
+
+
+def _other_staff_sign_enabled() -> bool:
+    """ROADMAP 2.669 rule 2: `OMR_OTHER_STAFF_SIGN` (built OFF, an allow-list), read where it is defined, `other_staff_sign.enabled`."""
+    from . import other_staff_sign as _OS
+    return _OS.enabled()
+
+
+OTHER_STAFF_SIGN_SWITCH = Switch("OMR_OTHER_STAFF_SIGN", _other_staff_sign_enabled)
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -371,6 +387,12 @@ class Inference(str, Enum):
     #: the stem putting them a third apart and agreeing with the readers on the other head: the contested head's pitch NARROWED between the
     #: walk's place and the readers', collapsed to the walk's. Written GUESSED (blue), both pitches carried.
     FAR_CHORD_THIRD_BY_STEM_WALK = "far_chord_third_by_stem_walk"
+
+    #: ROADMAP 2.669 rule 1 (Sean 2026-12-26 "With the signs"). An alteration EVALUATE left NARROWED between the key's spelling and a sign read
+    #: by its own ink before the note (and the later notes of its bar that follow it), collapsed to the sign's -- one of the two it kept.
+    #: Written GUESSED (blue), both spellings carried, the signed one first.
+    CHOOSE_SIGNED_SPELLING = "choose_signed_spelling"
+    CHOOSE_OTHER_STAFF_SIGN = "choose_other_staff_sign"
 
 
 #: The only prior states an inference may speak into.

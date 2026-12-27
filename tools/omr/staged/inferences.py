@@ -26,7 +26,7 @@ from dataclasses import dataclass
 from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 from .adjudicators.rhythm import ONSET_COLUMN_TOLERANCE_SPACES, _page_x_of
-from .infer import (UNREAD_CARRY_SWITCH, FAR_CHORD_STEM_WALK_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
+from .infer import (UNREAD_CARRY_SWITCH, FAR_CHORD_STEM_WALK_SWITCH, SIGNED_SPELLING_SWITCH, OTHER_STAFF_SIGN_SWITCH, ALWAYS_ON, carried_meter_fix_enabled, ledger_owner_heads_enabled, NARROWED_BAR_SWITCH, DYNAMIC_INK_PICK_SWITCH, Inference, PART_KEY_SWITCH, Proposal, independent_groups, rule)
 # ⚠️ PRIVATE, SAME MODULE FAMILY (matches `log._next_id` elsewhere in this
 # stage, the SLF001 case): `_admit`'s own candidate-membership check for a
 # NARROWED prior is exactly the test roadmap 2.10b's declines need to make
@@ -2922,4 +2922,98 @@ def far_chord_third_by_stem_walk(log: Log, staff: Subject) -> List[Proposal]:
                             detail={"walk_place": d.get("walk_place"), "readers_place": d.get("readers_place"),
                                     "agreed_head_place": d.get("agreed_head_place"), "touching": False,
                                     "candidate_sources": list(_FW.SOURCES)}))
+    return out
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Rule 12 -- a note with a sign read before it shows the sign's spelling (ROADMAP 2.669 rule 1)
+# ─────────────────────────────────────────────────────────────────────────────
+
+
+@rule(
+    inference=Inference.CHOOSE_SIGNED_SPELLING,
+    switch=SIGNED_SPELLING_SWITCH,
+    target=Q.ACCIDENTAL,
+    reads=(Q.ACCIDENTAL, Q.SIGN_BY_ITS_INK, Q.SIGN_BEFORE_NOTE),
+    scope=Kind.STAFF,
+    sideways=False,
+    bound=(
+        "It collapses a NARROWED alteration -- one `respell_accidental` left open because a sign read by its own ink stands before the note "
+        "(or before an earlier note of its bar at the same letter and octave) -- to the sign's alteration, which is one of that verdict's two "
+        "OWN candidates (the other is the key's), and nothing else. It never overturns a DECIDED alteration (a printed sign's carry supersedes "
+        "the narrowing first), never moves a head, never reads `support`, and never acts on a narrowing of any other reason."),
+    why_witnesses_are_independent=(
+        "It counts no witnesses: the evidence is the sign's own ink, read before this note (2.638 / 2.653), which the key's spelling does not "
+        "contradict -- the key says what holds where no sign stands. It is one signal and is labelled a guess (blue in the file); the key's "
+        "spelling is carried beside it."),
+)
+def choose_signed_spelling(log: Log, staff: Subject) -> List[Proposal]:
+    """The sign's spelling, for a note EVALUATE left open between it and the key's.
+
+    ROADMAP 2.669 rule 1 (Sean 2026-12-26: *"With the signs"*). Which stage, and why: a sign stands before the note and its own ink was read, but
+    not surely enough to write it plain; the key's spelling no longer follows. That the sign is the note's is the BEST answer, not a forced one,
+    so it is INFER's, labelled (blue), bounded to EVALUATE's two candidates (`signed_spelling` for the rule and its nevers)."""
+    from . import signed_spelling as _SS
+    out: List[Proposal] = []
+    for v in log.verdicts(Q.ACCIDENTAL, staff, scope=Scope.SELF_AND_DESCENDANTS):
+        if v.outcome is not Outcome.NARROWED or v.decider != "respell_accidental" or v.reason not in _SS.REASONS:
+            continue
+        cur = log.verdict(Q.ACCIDENTAL, v.subject)
+        if cur is None or cur.id != v.id:
+            continue                    # a printed sign's carry, or another rule, already settled this note
+        d = dict(v.detail or {})
+        signed = d.get("signed_alteration")
+        if not any(str(c.value) == str(signed) for c in (v.candidates or ())):
+            continue
+        out.append(Proposal(subject=v.subject, value=signed, reason=_SS.INFER_REASON, basis=tuple(v.basis or ()), witnesses=(),
+                            detail={"printed": bool(d.get("printed")), "key_alteration": d.get("key_alteration"), "signed_kind": d.get("signed_kind"),
+                                    "sign_before": d.get("sign_before"), "open_reason": v.reason, "read_from": "ink"}))
+    return out
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Rule 13 -- another staff's plainly printed sign on the same sounding note (ROADMAP 2.669 rule 2)
+# ─────────────────────────────────────────────────────────────────────────────
+
+
+@rule(
+    inference=Inference.CHOOSE_OTHER_STAFF_SIGN,
+    switch=OTHER_STAFF_SIGN_SWITCH,
+    target=Q.ACCIDENTAL,
+    reads=(Q.ACCIDENTAL,),
+    scope=Kind.STAFF,
+    sideways=True,
+    bound=(
+        "It collapses a NARROWED alteration -- one `narrow_by_another_staffs_sign` filed because another staff plainly prints a sign on the "
+        "same sounding note (same beat, or same bar where this note's own ink left its sign open between kinds) -- to that staff's spelling, "
+        "which is one of the verdict's two OWN candidates (the other is what this staff's reading gives), and nothing else. It never "
+        "overturns a DECIDED alteration (a printed sign of the note's own supersedes the narrowing first), never moves a head, never changes "
+        "a letter, and never acts on a narrowing of any other decider."),
+    why_witnesses_are_independent=(
+        "The witnesses are other staves' signs: other ink, other players, boxed or read by their own readers -- never this note's ink. Two "
+        "witnesses of one staff count once (EVALUATE requires every witness to agree, so one is enough to fire and none may dissent). It is "
+        "labelled a guess (blue in the file) with this staff's own spelling beside it."),
+)
+def choose_other_staff_sign(log: Log, staff: Subject) -> List[Proposal]:
+    """The other staff's spelling, for a note EVALUATE left open between it and this staff's own.
+
+    ROADMAP 2.669 rule 2. Which stage, and why: nothing on this staff's page says the note is altered, but the other players print the sign
+    on the note they sound with it; that the note is played the same is the BEST answer (a missed sign), not a forced one -- INFER's, labelled
+    (blue), bounded to EVALUATE's two candidates (`other_staff_sign` for the rule and its nevers)."""
+    from . import other_staff_sign as _OS
+    out: List[Proposal] = []
+    for v in log.verdicts(Q.ACCIDENTAL, staff, scope=Scope.SELF_AND_DESCENDANTS):
+        if v.outcome is not Outcome.NARROWED or v.decider != _OS.DECIDER or v.reason not in _OS.REASONS:
+            continue
+        cur = log.verdict(Q.ACCIDENTAL, v.subject)
+        if cur is None or cur.id != v.id:
+            continue
+        d = dict(v.detail or {})
+        want = d.get("other_staff_alteration")
+        if not any(str(c.value) == str(want) for c in (v.candidates or ())):
+            continue
+        wit = tuple(dict.fromkeys(w.get("note") for w in (d.get("witnesses") or ()) if w.get("note")))
+        out.append(Proposal(subject=v.subject, value=want, reason=_OS.INFER_REASON, basis=tuple(v.basis or ()), witnesses=(),
+                            detail={"printed": False, "written_alteration": d.get("written_alteration"), "case": d.get("case"),
+                                    "witness_notes": list(wit), "open_reason": v.reason}))
     return out
