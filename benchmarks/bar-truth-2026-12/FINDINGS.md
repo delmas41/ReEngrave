@@ -287,3 +287,13 @@ carried from, pocket pages rebuilt, the full-size pages re-carried:
   a sign he cannot read on the pocket score is asked again on the full-size print.
 - Violin bar 95 (full-size p3): no change; the truth already ends on `Ab5!`.
 Nothing else in the truth moved (four event lines, two per printing).
+
+## 2026-12-26 late -- Litolff page 2 / full-size page 1 Bassoons bar 18 has no `p`
+
+Sean, on a large tile of Clarinets and Bassoons bars 17-19 (full-size print), asked whether
+the Bassoons have a `p` in bar 18: "Bar 18 it looks like not ..." (DECISIONS 2026-12-26;
+page fact "A part coming in after rests has its dynamic restated"). The `p cresc.` printed
+between the staves is the Clarinets'. Recorded as a later answer on pocket p2 tile 27
+(marks `cresc.@0 p@0` -> `cresc.@0`), rebuilt and re-carried; only that marks line moved
+in each printing. His 12-12 "Tile 27 is correct" was given on a pocket tile where the
+shared `p cresc.` sat between the two staves.
