@@ -10056,3 +10056,49 @@ no-switch arm NO EFFECT. No other count was recounted; its pictures were not ope
   Viola 169's owner; Horn 87's tie; Flutes 51's place; Trumpet 103 lost at EXPORT; Oboe 111's E-flat 5 never boxed.
 - NOT RUN: the fast tier, any page read, lane_report, the judged replay. STALE: slices and book are the 12-25 gathers (seven
   GATHER commits behind); counts on the Litolff 12-26 night and Brahms 12-25.
+
+## TRACE DP, ROUND 1 (ROADMAP 2.696; filed 2026-12-26 22:39) -- THE TIES LOST ON CHORDS OF HALF NOTES: EACH TIE IS DECIDED ALONE, SO ONE TIE NEEDS FOUR HEAD READINGS AND TWO BINDINGS; READ AS A PAIR (TWO CURVES BETWEEN TWO NEIGHBOURING CHORDS) THE DRY RUN READS 16 LITOLFF AND 2 BRAHMS, CHANGES 0 RIGHT, INVENTS 0
+
+Fable, read-only, 35 minutes, no worktree; STAGED; built nothing. Scratch `trace-DP/` (`trace_lit_c.json`, `lens_lit.json`,
+`lens_br.json`, `dry_two_lit_3.0.json`, `dry_two_br_3.0.json`, `dry_r1_lit.json`, `tried_before_digest.md`, `sheet_rule.png`).
+CHECKED BY THE MANAGER: `sheet_rule.png` looked at (tiles 1-12 are held chords with a curve above and a curve below; 13-16 are
+his double slurs, a note moves and the curves tilt); `trace_lit_c.json` holds 348 two-note chord ties with 69 not right; the
+dry-run files hold 208 and 52 rows; `ae552181f` (2.668) IS an ancestor of main. No other count was recounted.
+- CAUSE (the trace's): each tie on a two-note chord is decided alone -- each end bound to one head by itself, tie-or-slur
+  from the two heads' separately read places -- so one tie needs four head readings and two bindings to be right. The
+  chord-level facts are used only by 2.672, which demands the same per-head readings again. PROCESS LESSON (the trace's):
+  ten rounds asked "which head, which place" per curve; the count that separates was never taken -- how many curves run
+  between two neighbouring chords, and where. THE BRIEF WAS WRONG ON ONE POINT (the manager's miss): 2.668 is landed.
+- THE COUNT (night record of 12-26): Litolff 69 of 348 two-note chord ties lost (Probe DM's 35/247 + 34/101), 67 on half-note
+  chords; Brahms 2 of 42 (stale 12-25 read). 2.672 was ON in the night record.
+- FIRST CAUSE, Litolff 69: GATHER did not trace the note's own curve 7; the tied note itself not written 2; ADJUDICATE refused
+  the kind from the read places 18 (`step_conflict` 8, `step_unread` 5, `step_between` 2, others 3); an end refused 13; bound
+  to another head 7; system end, EXPORT does not join 11 (seven in page 1 bar 48); tie bound right and the note under it
+  wrong 9; a quarter-note chord (Horn 101) 2.
+- 2.672 AGAINST THE LOST: 37 of the 67 have the chord's OTHER tie right in the file (19 of those with their own note right
+  too); 2.672 guessed 1 and the file still lost it. It is starved by its own demands: stem or head count not read at a
+  chord 17, the other note's place not read or not equal 8, no witness row 5.
+- LIKENESSES, BOTH WAYS (his truth): a tied chord note has its partner tied -- Litolff 348 of 348, Brahms 42 of 42. Two
+  curves, one at the top notes and one at the bottom, between neighbouring two-note chords: both tied 114 of 165 Litolff,
+  16 of 19 Brahms; held and not tied 0 of 203, 0 of 61; a note moves 1 of 189 (his double slur, page 2 Bassoons 69), 0 of 100.
+  The curve is rarely what is missing: 53 of 67 lost have both traced. Not separating: beyond the staff, lower note, chain
+  length.
+- THE RULE, in a musician's words. ONE: on one stem, when one note of a two-note chord is tied into the very next two-note
+  chord, the other note is tied too; never across two stems; never when the next event is not that chord. TWO: two curves
+  between two neighbouring two-note chords, one over the top notes and one under the bottom notes, are the chord's two ties
+  when the two chords are the same two notes or each curve runs level; never one curve alone; never where a note moves and
+  the curve tilts. INK: the curves and their level. BOX, NOT FINISHED: which note a curve sits at is head-box centres in the
+  dry run; "same two notes" is the notes' read places; one stem is ink where 2.672's row exists, box otherwise.
+- DRY RUN (pipeline rows, nothing built): ONE fires 23 on Litolff, reads 8, invents 0; Brahms fires 2, reads 2. TWO: 104
+  Litolff chord pairs, reads 13, invents 0; Brahms 26 pairs, reads 1. Together: Litolff reads 16, changes 0 right, invents 0;
+  Brahms reads 2, changes 0, invents 0. 14 more Litolff ties are reached but stay lost until the note under them is right.
+  CONTROLS THAT FAILED ONCE: TWO without its never invents 8 ties on his double slurs (page 2 Bassoons 69, 71, 79, 81); ONE
+  without "the very next event" invents a tie on Brahms page 1 Bassoon 10.
+- [6.8]: line 1 is counted from GATHER's saved curve rows, NOT from `claim_readout ink` (no page tool could run beside the
+  Brahms night) -- NOT COMPLETE; lines 2 and 3 as above. Lane size 16 (+14).
+- RETIRES OR SITS BESIDE: ONE replaces 2.672's place test, exact-two-boxes test and "already tied" test; TWO is new, in the
+  page binding before the `step_...` and `end_unbound` refusals.
+- NEXT MEASUREMENT: the 11 system-end ties need a traced export of pages 1-2 to name which EXPORT refusal drops each.
+- NOT VERIFIED: whether EXPORT writes each read (Horn 293's tie is dropped there today as "two voices"); Brahms is two pages
+  of a 12-25 read from before 2.672; three "already tied" refusals unexplained; curve-to-chord matching is the trace's own
+  geometry; its other sheets were not looked at.
