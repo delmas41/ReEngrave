@@ -9538,3 +9538,42 @@ Litolff: dead as a rule.
 **NOT REACHED.** The three signs whose upright is inside the barline (Clarinet 302, Violin 170, Clarinet 149); Bassoon 111's clef;
 the rest boxed as a sharp. **NOT RUN / NOT VERIFIED.** Any page read or replay of 2.669's rules; that the page-scale crop
 reproduces the pipeline's cell-scale reading beyond the agreement figures; the `barline_x` offset (seen on one case).
+
+## PROBE DF, ROUND 15 (ROADMAP 2.673; filed 2026-12-26 18:41) -- THE STEM THAT LEANS OR BREAKS AT A WORN HEAD IS FOLLOWED: THE CHORD RULE GROWS BY ONE NOTE (X = 8); OCTAVES AND SINGLE FAR HEADS COME OUT NEGATIVE
+
+Read-only, Opus, STAGED, nothing built. Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-DF-r15/` (`stem15_frozen.py` the follower; `ctl.py`, `cmp.out` the stem control;
+`an15.out`; `walk15_new.json`, `walk15_fallback.json`; `rule15.out`, `wide.out`, `final.out`, `single15.out`; crop sheets `ns_a.png`,
+`ns_b.png`, `ns_c.png`). The manager read `final.out` (eight moves of a third, all "now right": Litolff Flutes 45, 46, 52, 55,
+Bassoon 209, Flute 229, Flute 288; Brahms Bassoon 62; no "now WRONG" line) and the head of `wide.out`; controls not recounted.
+
+**CAUSE (the probe's).** Most Litolff chords where round 14 found no stem are octaves whose stem is drawn LEANING (the column
+drifts 5-10 px over 6-9 spaces: 20 right / 4 lost; with a break at the head as well 11 / 1); a smaller group has a worn break of up
+to a head's height at the head (Sean's 12-16 page fact). Followed, the walk reads them as well as the others -- but most are
+octaves with one head inside the staff, where the third rule does not apply.
+
+**PROCESS LESSON.** Bridging a gap anywhere along the stem failed its own control (118 Litolff stems lost to neighbouring marks);
+bridging only at the heads passed; widening it a head's height past the boxes (to reach Flutes 54) broke the control again. A stem
+is carried over a gap only at the heads, never past them. And the follower is a FALLBACK only -- used where the straight-column
+finder finds nothing (as a replacement it changes 7 walks, 5 of them right chords).
+
+**The rule as it now stands (X = 8).** Where two written heads on one stem stand beyond the staff, follow the stem from the staff's
+edge line, even where it leans or breaks for no more than a head's height right at the heads; count the lines it crosses to each
+head; if that puts the heads a third apart and agrees with one written head and not the other, the other moves to the walk's
+place, written blue. Never past the heads' ends when carrying a gap; never in place of a straight stem already found; never to
+add a head; never for a head inside the staff; never when the walk agrees with neither head or is silent on either. Dry run (walk
+and the record's written places, no replay): reads 8, changes 0 right, invents 0. Not taken: any interval where the heads are not
+shown touching (adds Flute 168, a fifth, but one right touching third -- Flute 289 -- is then protected only by round 13's measure).
+
+**Octaves and wide chords: NOT SAFE.** An octave with one head in the staff is in effect a single far head: 2 lost come right
+(Trumpets 48, Horn 169) and 3 right go wrong (Litolff Horn 97, Trumpet 166; Brahms Bassoon 70 -- a first ledger line that does not
+reach past the stem).
+**Single far heads: NO RULE.** Where the walk and the ledger reader both speak and disagree the ledger reader is right 8 to 1
+(Litolff), 1 to 0 (Brahms); at the staff's edge the walk is worse. Where the ledger reader is silent and the walk speaks: 51 right
+/ 0 wrong, 20 / 0 -- but only 3 of those 71 are lost notes, 2 already right in pitch and blue, 1 unwritten.
+
+**NOT REACHED (chords).** Flutes 54 (the break lies past the box); the octave far heads (Trumpets 48, Horn 169, Horn 104, Trumpet
+288); Viola 293; Viola 169 and 168 (a head not written); Flutes 50 (the walk reads a second); Flutes 18; Flute 250; Bassoon 298;
+Brahms Horn 8. **OURS (the manager's): the measuring is done for this cause** -- rounds 13-15 leave one rule of 8 notes and
+negatives on every side of it; the next step on chords is the build, which is Sean's to start, not a sixteenth round.
+**NOT RUN / NOT VERIFIED.** A pipeline replay; Novello; the pocket Litolff fourths; `claim_readout ink`; sheet c not looked at;
+Trumpet 296's 32 px lean may have followed another mark; Brahms on the 12-25 gather.
