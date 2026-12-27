@@ -229,6 +229,11 @@ AFTER_F_UNNAMED_KEEPS_THE_F_FIRST = True
 #: Timpani 60 `pesante` read pp, p1 Violin 11 `espr.` read p and mp). Never where the word reader's text is a dynamic or holds a space
 #: (`p cresc.`: the dynamic and the word are two marks)
 A_LETTER_OF_A_READ_WORD_IS_THE_WORDS = True
+#: (round 5, [4.9]) a z after an f is read from the INK: its own piece beyond the f, or the f's carriers reaching low and right of the
+#: f's stem (its diagonal and foot). A z box with neither -- the box lying inside the f's own ink -- names no letter: no z, and the
+#: f is read alone (Brahms p4 Violin 78: f, before fz first). Never applied to the small letter BEFORE the strokes (an s or m a box
+#: shows where the ink is cut: Litolff p1 Violins 39, Viola 43, p9 Clarinet 282, sf, his answers)
+A_Z_IS_READ_FROM_ITS_INK = True
 
 
 def _a_word_not_a_dynamic(text: Optional[str]) -> bool:
@@ -861,6 +866,8 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
             # ink shows a small letter no box names: before a lone f the commonest is the s of sf; the others stay candidates
             smalls.append((x_at, "?", "ink"))
             doubts.append("a_small_letter_no_box_names")
+        elif name and side == "after" and A_Z_IS_READ_FROM_ITS_INK:
+            out["z_box_without_ink"] = name           # round 5: no piece of its own, no ink low and right of the f: no z
         elif name:
             smalls.append((x_at, name, "box"))
             doubts.append("a_small_letter_only_a_box_shows")

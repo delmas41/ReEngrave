@@ -552,6 +552,16 @@ def test_round4_a_read_word_never_takes_a_dynamic_or_a_spaced_text():
         assert not DM._a_word_not_a_dynamic(t), t
 
 
+def test_round5_a_z_is_read_from_its_ink_and_its_control_fails(monkeypatch):
+    """Brahms p4 Violin bar 78, his f: the detector's z box lies inside the f's own ink; no piece of its own and no ink low and right
+    of the f's stem -- no z. The f is read alone."""
+    m = focus4("bra_z_box_inside_f")
+    assert (m["level"], m["spelling"]) == (DM.READ, "f") and m.get("z_box_without_ink") == "z"
+    monkeypatch.setattr(DM, "A_Z_IS_READ_FROM_ITS_INK", False)
+    m = focus4("bra_z_box_inside_f")
+    assert (m["spelling"], m["candidates"]) == ("fz", ["fz", "f"])     # round 4: the box's z first
+
+
 @pytest.mark.parametrize("name, his", [("bra_mf_CONTROL", "mf"), ("fs_sf_cut_s_CONTROL", "sf")])
 def test_round4_controls_real_mf_and_sf_stay_plain(name, his):
     """Brahms p4 mf (an m whose leg a neck cut closes: no counter of type) and Litolff p1 Flutes 42 sf (the s cut by a line is the
