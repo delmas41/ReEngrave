@@ -8,7 +8,10 @@ never on another mark's ink, never a mark less than a head tall, never a head th
 
 Every case is REAL rows of one of Sean's answered bars (fixture `refused_head_2684.json.gz`, cut from the lane's own re-decides of the
 12-25 saved gathers); the expectation is his page (`what`): the four lost chord heads he named (Horn 87, Oboes 48, Clarinet 154,
-Bassoons 78) are marked, the rest stay silent.
+Bassoons 78) are marked, the rest stay silent. Two more bars test the 2.351 head the owner drew no box for
+(`relocation_inside_owner_view`): Oboe 168's A5, drawn on the Flute staff and not written in the Oboe, is marked in the OBOE's bar;
+Violin 218's A3, written in the Violin and boxed a second time on the Viola staff, is NOT moved into the Violin's bar (it stays where
+2.351 puts it, `_owner_writes_its_pitch`).
 """
 import gzip
 import json
@@ -24,8 +27,16 @@ FIX = pathlib.Path(__file__).resolve().parent / "fixtures" / "refused_head_2684.
 ON = {E.REFUSED_HEAD_LEAVES_A_MARK_ENV: "1"}
 
 
-def _cases():
+def _all():
     return json.loads(gzip.decompress(FIX.read_bytes()))["cases"]
+
+
+def _cases():
+    return [c for c in _all() if c["expected"] != "relocated_mark"]
+
+
+def _relocated():
+    return [c for c in _all() if c["expected"] == "relocated_mark"]
 
 
 def _record(case):
@@ -45,10 +56,13 @@ def _runs(case):
     return runs
 
 
-def _filed(case, env):
+def _filed(case, env, by_staff=False):
     with mock.patch.dict(os.environ, env, clear=False):
         rec, runs = _record(case), _runs(case)
         counts = E._file_dropped_heads(rec, runs, dict(case["fates"]))
+    if by_staff:
+        return counts, {d["sub"]: "staff/%d/%d/%d" % (r.page, r.system, r.staff) for r in runs.values() for c in r.cells.values()
+                        for d in c.dropped_heads}
     marked = [d["sub"] for r in runs.values() for c in r.cells.values() for d in c.dropped_heads]
     return counts, marked
 
@@ -88,6 +102,16 @@ class TestRefusedHeadLeavesAMark(unittest.TestCase):
                 ctx = E._refused_head_context(rec, c["fates"], pb)
                 self.assertEqual(E._refused_head_stays_silent(rec, c["sub"], ctx), c["expected"], c["what"])
 
+    def test_relocated_head_marked_in_its_owners_bar_unless_written_there(self):
+        cases = _relocated()
+        self.assertEqual(len(cases), 2)
+        for c in cases:
+            own = "staff/" + "/".join(c["sub"].split("/")[1:4])
+            _counts, unset = _filed(c, {}, by_staff=True)
+            self.assertEqual(unset.get(c["sub"]), own, c["what"])         # today: the bar of the staff that drew the box
+            _counts, on = _filed(c, ON, by_staff=True)
+            self.assertEqual(on.get(c["sub"]), c["mark_on"], c["what"])
+
     def test_scope_of_reasons(self):
         self.assertTrue(E._refused_head_may_be_a_note("not_a_notehead:head_cut_piece"))
         self.assertTrue(E._refused_head_may_be_a_note("not_a_notehead:stem_end_ink_disagrees"))
@@ -97,7 +121,7 @@ class TestRefusedHeadLeavesAMark(unittest.TestCase):
 
     def test_marks_add_no_note(self):
         """Only the spot list grows: the fates (what was written) are untouched."""
-        for c in _cases():
+        for c in _all():
             before = dict(c["fates"])
             with mock.patch.dict(os.environ, ON):
                 E._file_dropped_heads(_record(c), _runs(c), c["fates"])

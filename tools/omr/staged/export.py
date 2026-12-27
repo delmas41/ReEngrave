@@ -12461,7 +12461,7 @@ def _dropped_head_may_be_a_note(reason: Optional[str]) -> bool:
 # ─────────────────────────────────────────────────────────────────────────────
 #
 # STAGE: EXPORT, STAGED path only. Fenced functions (2.684): `refused_head_leaves_a_mark_enabled`, `_refused_head_may_be_a_note`,
-# `_refused_head_context`, `_refused_head_stays_silent`, `_owner_run_of`, and their call sites in `_file_dropped_heads`.
+# `_refused_head_context`, `_refused_head_stays_silent`, `_owner_run_of`, `_owner_writes_its_pitch`, and their call sites in `_file_dropped_heads`.
 #
 # THE CAUSE (Probe DJ, checked on this tree): `_dropped_head_may_be_a_note` returns False for every `not_a_notehead:` reason, so a head
 # box ADJUDICATE refused as not a note leaves the file with no mark at its spot (rule [4.2]). Most such refusals are right -- the second
@@ -12480,7 +12480,8 @@ def _dropped_head_may_be_a_note(reason: Optional[str]) -> bool:
 # were not all found (page-facts: a far note always has its ledger lines -- "no rungs either way" is ours to abstain on, not a note to mark);
 # never a note invented, a pitch written, or a count of the file changed: only the red word is added. A head refused
 # `relocation_inside_owner_view` (2.351, already marked) is marked in the bar of the staff that OWNS it (`Q.GLYPH_OWNER`), same system
-# and bar, not in the staff whose bar drew the box.
+# and bar, not in the staff whose bar drew the box -- NEVER where the owner's bar already writes a head of that pitch in its column
+# (`_owner_writes_its_pitch`: the owner's note seen twice; the mark then stays where 2.351 puts it).
 #
 # CONVENTION ASSUMED: a written head and a second box on it stand within 0.4 space of each other, two heads of a chord at least half a
 # space apart (a second); WHAT WOULD FALSIFY IT: a cut piece more than 0.4 space off its head's centre with no step reading, or a second
@@ -12627,6 +12628,25 @@ def _owner_run_of(rec: Record, runs: Dict[str, StaffRun], sub: str, fallback: Op
     return runs.get(_staff_key(int(parts[1]), int(parts[2]), int(parts[3]))) or fallback
 
 
+def _owner_writes_its_pitch(rec: Record, sub: str, owner: StaffRun, ctx: Dict[str, Any]) -> bool:
+    """2.684 (b): the owner's bar already writes this head -- a written head of the owner staff, same bar, in its column (half its width,
+    own extents: ink where read, else box), named by the pitch the owner's reading gave this head (`Q.PITCH`, letter and octave). There
+    the head is the owner's written note seen a second time, and the mark is NOT moved into the owner's bar (it stays where 2.351 puts it)."""
+    name = _refused_head_written_name(rec, sub)
+    pb = ctx["page_box"].get(sub)
+    ext, _src = _head_own_extent(rec, sub, ctx["page_box"])
+    if name is None or pb is None or ext is None:
+        return False
+    cell = _parse_subject(sub)["cell"]
+    for wsub, w, _ws in ctx["written"].get(pb[0], ()):
+        ws = _parse_subject(wsub)
+        if (ws["page"], ws["system"], ws["staff"], ws["cell"]) != (owner.page, owner.system, owner.staff, cell):
+            continue
+        if min(ext[2], w[2]) - max(ext[0], w[0]) >= 0.5 * (w[2] - w[0]) and _refused_head_written_name(rec, wsub) == name:
+            return True
+    return False
+
+
 def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str, str]) -> Dict[str, int]:
     """ROADMAP 2.333. File every refused head that may be a real note (the rule above) onto its bar's `Cell.dropped_heads`:
     `{"sub", "reason", "x", "w"}`, `x` in the canonical frame of an event's `x_position`. Reads `fates`, the boxes and the
@@ -12691,7 +12711,12 @@ def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str,
         s = _parse_subject(sub)
         run = runs.get(_staff_key(s["page"] or 0, s["system"] or 0, s["staff"] or 0))
         if reason == "relocation_inside_owner_view" and refused_head_leaves_a_mark_enabled():
-            run = _owner_run_of(rec, runs, sub, run)       # ROADMAP 2.684 (b): the mark goes to the part that owns the head
+            owner = _owner_run_of(rec, runs, sub, run)     # ROADMAP 2.684 (b): the mark goes to the part that owns the head ...
+            if owner is not run and owner is not None:
+                if refused_ctx is None:
+                    refused_ctx = _refused_head_context(rec, fates, page_box)
+                if not _owner_writes_its_pitch(rec, sub, owner, refused_ctx):
+                    run = owner                             # ... unless the owner's bar already writes it there
         cell = run.cells.get(s["cell"] or 0) if run is not None else None
         if cell is None or not v or len(v) != 5:
             out["no_bar"] += 1
