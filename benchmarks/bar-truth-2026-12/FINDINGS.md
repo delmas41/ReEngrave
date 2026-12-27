@@ -339,3 +339,14 @@ Hairpin A's start was not on his tile: bar 70 already holds `hairpin-cresc@1.5` 
 the `p`, as in the Cello; kept. Not changed, noted: bar 72's `slur-start@1` sits on the
 eighth rest (the D-flat is at 1.5, where the Cello's slur starts, and where the print's slur
 begins) -- a fill slip of ours, to be put to Sean before it is moved.
+
+## 2026-12-27 -- Brahms p4 Clarinet bar 73 gains its crescendo
+
+Sean, shown Brahms p4 bar 73 with the crescendo between the Clarinet and
+Bassoon staves boxed: *"It is under clarinets."* (DECISIONS 0933d81ee). The
+truth had no hairpin on the Clarinets there (tile 133, answered "good" on
+batch 04). A later answer on tile 133 adds `hairpin-cresc@1`. The print shows
+three crescendos in this bar -- under the Oboe, between Clarinet and Bassoon,
+and under the Bassoon -- so the Bassoon keeps its own (tile 142). The start
+at beat 1 is OURS, read from the print to match the other two. Truth rebuilt;
+one marks line moved.
