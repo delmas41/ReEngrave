@@ -8914,3 +8914,64 @@ loss is not one measurement but three hand-overs -- stacked far heads whose ink 
 readers (2 + the 9 left open), and one box over two hollow heads (2 + Sean's box in the stacks). NOT RUN: `claim_readout ink`; the
 far-head cut over the whole far population; the first-ledger reader's witness detail. NOT VERIFIED: groupings are one agent's look
 at crops; Brahms rests on two pages of a 12-25 gather.
+
+## PROBE DJ (ROADMAP 2.682; filed 2026-12-26 17:27) -- A NOTE ON THE PAGE AND NOT WRITTEN: MOST ARE THE SECOND HEAD OF A TWO-NOTE CHORD ON ONE STEM; AND A HEAD REFUSED AS "NOT A NOTE" LEAVES THE FILE WITH NO MARK
+
+Read-only, Opus, STAGED, nothing built; Sean 2026-12-26 "Send agent out on all these lost notes!". Population from the stage table of
+2.679: family H (boxed as a note, refused at ADJUDICATE; Litolff 9+1, Brahms 1) and family I (no mark of its own; 12 / 2), full-size
+Litolff 12-26 night record. Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-DJ/` (`fam.py`, `fam.txt`, `nearer.py`, `both.py`, `nothing.py`, `sheet_fam_litolff.png`). The
+manager looked at the sheet of 18 crops: the chord reading below is plain on it (Oboes 48, Flutes 51, Bassoons 78, Oboe 95, Horn 87,
+Clarinet 154, Oboe 168 and 169 are each one head of two on a stem). No count was recounted. No rule passed a dry run.
+
+**CAUSE (the probe's).** The table splits these losses into seven refusal reasons and four "no mark" kinds; on the page most are ONE
+situation: the second head of a two-note chord on one stem -- a third or a second, stacked or either side of the stem, hollow or black.
+Each refusal fires because what it measured covers BOTH heads' ink: "too wide" = two hollow heads of a second side by side; "too tall"
+= a hollow third; "cut piece" = two hollow heads a third apart taken for one head cut in two; "tremolo slash" = a black third on
+ledger lines whose ink spans both sides of the stem; "belongs to a nearer staff" = a whole-note third where only the flute's bar drew a
+box for the oboe's upper head. This is Probe DF's ground (2.673, the box across two hollow heads; 2.523, every note of a printed chord
+written), not a new lane.
+
+**Independent of that, EXPORT breaks rule [4.2].** Every head refused under a `not_a_notehead:` reason leaves the file silently:
+`export._dropped_head_may_be_a_note` returns False for any reason that starts with `not_a_notehead:`, so no mark is filed at its
+spot; `seen_not_written.KINDS_IN` (2.640) marks a refused head only when a rest claimed it. Of the 13 unwritten Litolff notes in bars
+with no red mark, NONE has a red or blue word in its own part's bar: five are `not_a_notehead:` refusals (Oboes 48, Flutes 51,
+Bassoons 78, Horn 87, Clarinet 154), Viola 169 was given to the cello and dropped on the owner path, Viola 294 was left open, six never
+had a mark of their own (Horns 32, Flute 109, Oboe 102, Bassoon 102, Trumpet 278, Viola 288). Oboe 168's spot word went into the FLUTE
+part's bar 168. EXPORT counts them under `notes_not_written`; it does not RAISE ([3.2]).
+
+**PROCESS LESSON.** The table's rule name is the LAST thing that happened to a note, not its first cause: ten crops side by side show
+the chord at once where seven rule names hid it. Look at the crops before counting by reason.
+
+**The notes by what they share (Litolff; Brahms br014 is a 12-25 gather).**
+- A. The second head of a two-note chord on one stem -- Litolff 10 (+1 hanging), Brahms 0. Refused: Oboes 48 G5 (hollow second F5+G5,
+  `stem_end_ink_disagrees`, "too wide"); Horn 87 C4 (hollow octave, same); Clarinet 154 A4 (hollow third, "too tall"); Bassoons 78
+  A-flat 3 (hollow third, `head_cut_piece`; its keeper box was never written); Flutes 51 E-flat 6 and Oboe 95 A-flat 5 (black thirds
+  on ledger lines, `tremolo_slash_crosses_stem`); Oboe 168 A5 (whole-note third, `belongs_to_a_nearer_staff`). No mark of its own:
+  Oboe 102 F5 (one box over both heads of a second, written as G5 only); Flute 109 B-flat 5 (a stacked black pair under a fermata
+  box); Horns 32 E5 (a beamed chord column under a tall natural box). Hanging: Oboe 169 A5.
+- B. A head taken by a neighbouring mark's box -- Litolff 3, Brahms 1: Violin I 25 A-flat 4 (a sharp box on the head); Bassoon 102
+  A-flat 4 (a hollow head inside an ff box); Trumpet 103 F5 (a hollow head under three tremolo slashes, `head_cut_piece`); Brahms Horn
+  8 C4 (`claimed_by:page_claim`).
+- C. A head the ledger lines should have given to its staff -- Viola 169 C3 (1 of 2 rungs found, given to the cello).
+- D. Never boxed -- Litolff 4: Bassoon 110 E-flat 3, Trumpet 278 C5, Viola 288 E-flat 3, Viola 295 E-flat 3 (not looked at).
+- E. Not existence losses: Flutes 18 F6, Trumpet 250 G5 twice, Brahms Cello 16, Clarinet 73 -- written at another beat (Probe DH's).
+
+**Each refusal reason both ways (Litolff, his seven pages; "right" = a written note covers the box, not checked at the head's own
+place).** `head_cut_piece` refuses 142: right 140, his note lost 2. `stem_end_ink_disagrees` 4: his note lost 3, nothing written 1.
+`tremolo_slash_crosses_stem` 3: right 1, his note lost 2. `belongs_to_a_nearer_staff` 12: right 9, lost 1, nothing written 2. Not
+separating: the two-white-holes shape (all 142 show it); keeper written or not (the 2 wrong lack one, so do 11 right); distance to the
+nearest written note.
+
+**The balance row (record refuses 16 as nearer-staff, exporter accounts for 2).** Renamed, not missing: with
+`OMR_RELOCATE_AT_EXPORT` on, 14 leave through `_plan_relocation` under relocation reasons (`relocation_inside_owner_view` 12,
+`relocation_on_another_mark` 1, `relocation_not_a_head_by_ink` 1 -- matched by count, not by subject). For 7 of the 16 nothing is
+written on the ink; one of those is his Oboe 168 A5.
+
+**What follows (OURS; nothing started).** (1) The chord heads go to Probe DF's next round as its population: every two-note chord on
+one stem on his pages, both heads written against one -- the count both ways that DF has not had. (2) A small EXPORT connect under the
+2.639 audit: a head refused as not a note, with no written note at its own place, leaves a mark at its spot in ITS OWN part -- needs
+a measure of "a written note at this head's own place" that is ink, not box overlap; named to Sean before any start.
+
+**NOT RUN.** `claim_readout ink` (no count of unclaimed head-like ink); Brahms boxes and crops; the four never-boxed heads; Viola 294.
+**NOT VERIFIED.** The four relocation exits by subject; whether the Trumpet part's red word at bar 87 belongs to Horn 87; the "right"
+counts rest on box overlap.
