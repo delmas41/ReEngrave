@@ -630,8 +630,10 @@ class TestNothingAccumulatesAcrossDocuments(unittest.TestCase):
         readers = sorted(str(p.relative_to(staged)) for p in staged.rglob("*.py")
                          if "plate_map" in p.read_text()
                          or "plate-maps" in p.read_text())
-        # the tool that fits and reads the maps, and its registry line; no stage
-        self.assertEqual(readers, ["plate_map.py", "reach.py"])
+        # the tool that fits and reads the maps, and its registry line; no stage.
+        # ROADMAP 2.689: the two MEASURING tools that carry Sean's pocket answers to the full-size scan (`judged carry`,
+        # `judged_claims --build`) read the maps too; neither is a pipeline stage (both are instruments that score a read).
+        self.assertEqual(readers, ["judged.py", "judged_claims.py", "plate_map.py", "reach.py"])
 
     def test_publisher_IS_now_reachable_in_gather(self) -> None:
         """⚠️⚠️ RED ON SUCCESS, 2026-09-17, and REWRITTEN rather than deleted.
