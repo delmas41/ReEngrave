@@ -9803,3 +9803,35 @@ run: a landed switch turned off names Oboe bar 297; the empty arm says NO EFFECT
 the owner's pid, the manifest intact. Tests 24 fast + 1 slow; registry 50; `staged.check` 256. Whole fast tier NOT run.
 **NOT VERIFIED.** `admit --jobs` on a real book; more than four workers; whether a bar's outcome depends on the order inside one
 child (serial and parallel agree on these 22 only); the guard looks at memory only at the start.
+
+## PROBE DL (ROADMAP 2.691; filed 2026-12-26 20:33) -- A CHORD NOTE GIVEN ITS STEM-MATE'S LENGTH WRONGLY: THE SHARING RULE SPREADS A LOSS, IT DOES NOT CAUSE ONE -- IN ALL 7 CASES THE NOTE THAT GAVE THE LENGTH WAS ITSELF WRONG AND THE NOTE THAT TOOK IT WAS RIGHT BY ITS OWN INK
+
+Opus, read-only, nine minutes; STAGED, EVALUATE `share_stem_value` fed by ADJUDICATE `adjudicate_stem_value`. Files:
+`/private/tmp/claude-501/s/939606582134/scratchpad/probe-DL/`. The manager opened his truth file for the five bars (Bassoon 278
+F4+A-flat 4 eighths; 279 F4+A-flat 4 quarters; Trumpets 44 C4+C5 quarters; Bassoons 52 E-flat 3 + A natural 3 halves; Horn 88
+C4+C5 halves), read DECISIONS 2026-10-17 and the page fact "Heads sharing one stem", and looked at four crops: on Bassoon 278
+and 279 two black heads a second apart touch, and a THIRD box is drawn across the place where they meet, with white specks in
+it. No count was recounted.
+- CAUSE (the probe's): every loss belongs to the giver's own first cause. A: a third box across the join of two touching
+  black heads -- 4 notes (Bassoon 278: the stray box has no beam of its own and set a quarter over two eighths; 279: its white
+  specks read hollow, both quarters became halves; a third such box, Horn 236, is harmless) -- lanes 2.687 and 2.688. B: a
+  speck or a tie's broken tail boxed as a dot on the stem-mate -- 2 notes (Bassoons 52, Horn 88) -- the speck-dot rule (2.663
+  rule C, OFF) and lane 2.686. C: a black head read hollow by a hair of white -- 1 note (Trumpets 44: the C5 head boxed as a
+  half at detector score 0.13, read hollow by a margin of 0.012); why 2.663's rule B did not fire is NOT VERIFIED.
+- PROCESS LESSON (the probe's): the stage table names the stage where a note was lost, not the note that caused it; for a rule
+  that copies a value, start from the giver. And check the code against DECISIONS: his 2026-10-17 three-head ruling was never
+  built -- in the code one hollow head sets the length for the whole stem.
+- THE RULE BOTH WAYS (the probe's; Litolff 12-26 night record | Brahms 12-25 gather): put right 9 | 1; left right (the stem
+  already agrees) 1,588 | 574; made wrong 7 | 0. The receiver was OPEN in all 10 right cases; of the 7 DECIDED notes it moved,
+  6 were his notes and every one was made wrong. The giver's own length was right in all 10 right cases and wrong in all 7
+  wrong ones. All 18 are one stem by ink (lane 2.687's join); in 4 of the 7 wrong cases the giver is not a head at all.
+- THE THREE [6.8] LINES, for his 10-17 three-head ruling: (1) three or more heads on one stem, each with a decided length,
+  all agreeing but one: 3 places (Horn 236 right, Bassoon 279 wrong today, Brahms page 4 right); (2) the stem takes the
+  length the others agree on and the odd head takes it written blue; never one head over two that agree; never with only two
+  heads; (3) dry run on saved verdicts: reads 2 (Bassoon 279), changes 0 right, invents 0; agrees with his 14 tiles of 2.78.
+  Size 2 -- and the same two notes come right when the stray box is not a head (cause A), so NO LANE: the cause goes upstream.
+- PAGE FACT AND CODE DISAGREE (reported, no winner picked): the page fact says three or more heads with one dissenter are
+  GUESSED to the majority; the code lets one hollow head decide. The stem-mate row already in the register (TO-ASK,
+  2026-12-25, lane 2.663 round 1) now has its count: a decided note moved by its stem-mate was moved rightly 0 times of 6.
+- NOT RUN: the pipeline; the judged replay; Novello. NOT VERIFIED: whether the stray boxes are written as extra notes; Brahms
+  on the current tree.
