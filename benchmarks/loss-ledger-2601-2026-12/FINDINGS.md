@@ -10674,3 +10674,29 @@ Opus; branch `lane-2.694-r4` f8387a9de (pushed; checked by the manager); switch 
 - Novello p8: one change, f -> ff; the print shows ff (the lane's look). Tests: lane 81 passed; registry/flag/dynamic/wiring 470 ON
   and 470 unset; staged.check 254 both, every open count as round 3; p1 unset file byte-identical to main.
 - NOT RUN: Brahms and Novello on the final code; Litolff with the new rule. No tiles (no question arose).
+
+## PROBE DS (ROADMAP 2.701), ROUND 2 (filed 2026-12-27 14:45) -- WHOLE-SHAPE MOLDS FROM EVERY PAGE: LITOLFF DYNAMICS NEARLY PASS (READ 11 OF 17 LOST, CHANGE 6 OF 321 RIGHT); BRAHMS CHANGES 21 OF 98 (TOO FEW mf/fz COPIES); DOTS WORSE; ROUND 3 LETS MOLDS FILL ONLY WHAT THE READER LEFT UNREAD
+
+Opus, read-only (branch `probe-ds` 6e59a3483, checkpoints only). Files `/private/tmp/claude-501/s/939606582134/scratchpad/probe-ds/`
+(`molds2.py`, `loo2.py`, `dry2.py`, `nov2.py`, `counts2.*.txt`, `loo2.*.txt`, `dry2.*.out`, `nov2.out`, `crops_nov/`). Counts are the
+probe's, not recounted by the manager.
+- CAUSE: molding the whole printed shape (Sean 12-27: "We will always know what an FF looks like") stops letter-by-letter misreads;
+  what remains is the mold CHOICE -- Litolff's f nearly as big as its sf (fixed by charging a shape for ink in its frame it does not
+  explain: sf 15/15), Brahms too few fz/mf copies to tell them apart, and a small wedge mold taking real staccatos. PROCESS LESSONS:
+  round 1 counted touching off the ink reader's box, which can cover two dynamics (~12 spaces); from the page reader's own box
+  Litolff right-and-touching falls 278/321 -> 164/321. Novello's round-1 "ff" copies were one f boxed twice; spelling from the ink
+  reader's letter counts fixed it.
+- COPIES (Litolff 16 pages / Brahms 27 / Novello 3): p 73/204/11, f 17/107/11, ff 35/33/3, sf 38/10/-, pp 13/44/-, mf -/3/3, cresc. 31
+  (+13 Cresc.)/28 (+16)/4, dim. -/54/4; no fz, mp or fp anywhere. Leave-one-out: Litolff p sf ff f 15/15, pp 12/13, cresc. 14/15;
+  Brahms p 13/15, f pp ff 15/15, sf 9/10, mf 1/3, espr. 6/9, dolce 1/3, wedge 11/15; Novello p 9/11, f 9/11.
+- [6.8] LINE 1 (touching, lost / right): dynamics Litolff 12/17 vs 164/321, Brahms 3/10 vs 31/98; words Litolff 8/14 vs 20/74, Brahms
+  5/10 vs 8/44; dots 0 lost on his pages. A dynamic touching ONLY staff lines is not a general loss cause (Litolff 5/17 lost vs 76/321
+  right; Brahms 0 vs 2); where it is, it is the sf whose s the lines break (Flutes 39, 41), which the whole sf mold reads.
+- LINE 3 FAILS: dynamics Litolff reads 11/17 lost (7 of 12 touching), changes 6/321 right (ff->f 3, sf->f 2, ff->sf 1); Brahms reads
+  6/10, changes 21/98 (mf->sf 5, p->f 4, fz->f 4); words Litolff 3/8 touching lost, 1 right changed (basso -> Bassi, no basso mold),
+  Brahms 4/5, 2 changed; dots lift 8/17 real + 3 by the wedge, 8 inventions of 33 (worse than round 1). Invention scan of his answered
+  bars: a fitted dynamic where he has none Litolff 10 in 2,314 bars, Brahms 2 in 482 (all p/pp, not looked at). Novello: 4 fitted with
+  no box -- 3 real p's never boxed, 1 a notehead.
+- ROUND 3 (fresh agent, read-only): molds only FILL -- they act on ink the page reader left unread or refused and on dynamics it
+  never boxed, and never overturn a reading the reader made (so right->wrong is 0 by construction and inventions are the measure);
+  dots dropped from the molds; the invention scan's 12 looked at.
