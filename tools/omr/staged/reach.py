@@ -79,6 +79,12 @@ from .record import Q
 #: gap must LEAVE the list or the list stops describing the pipeline and starts
 #: describing its history.
 KNOWN_GAPS: Dict[str, str] = {
+    # ROADMAP 2.687 move 1 (switch OMR_NOTE_STEMS_BY_INK, built OFF).
+    Q.NOTE_STEM: (
+        "PRODUCER ONLY UNTIL MOVE 3 -- ROADMAP 2.687: the stem's own row (where its ink stands, its heads, its free end, what hangs there) is filed "
+        "once per stem on the page's subject; ADJUDICATE reads its per-box sibling `Q.NOTE_STEM_AT` (moves 2 and 4). The row's `tip` is the reading "
+        "the length reader takes in move 3 (not wired: the tip reader is front-end only this round), and lane 2.685's stem walk is to start from its "
+        "`stem_box` (the patch is written, not applied)."),
     # ROADMAP 2.260a M2: the page stroke map is a FACT filed beside the cell strokes; its first reader is M3 (claim translation) / M4 (one beam reader).
     Q.BARLINE_COLUMN_FIT: (
         "PRODUCER ONLY BY DESIGN -- ROADMAP 2.260a M1: the tilted barline column (slope, intercept) is a fact; its first reader is M2's carve "
@@ -384,6 +390,9 @@ STAGE_OF_FILE = {
     # ROADMAP 2.653 (switch OMR_EVERY_BOXED_MARK_READ_BY_ITS_INK, LANDED ON 2026-12-25): files `Q.SIGN_BEFORE_NOTE_INK` from its hook line in `gather.gather()`
     # (after the page-wide pass); its `tie` is a pure function ADJUDICATE's `adjudicate_sign_before_note` calls.
     "sign_before_note_ink.py": "GATHER",
+    # ROADMAP 2.687 (switch OMR_NOTE_STEMS_BY_INK, built OFF): files `Q.NOTE_STEM` / `Q.NOTE_STEM_AT` and the stems' `owner: stem` page-ink claims from its
+    # hook line in `gather.gather()` (after the page-wide pass); `head_stem_ruling` / `box_on_stem` are pure functions ADJUDICATE calls.
+    "note_stems.py": "GATHER",
     # ROADMAP 2.404 r2: files the BOXED accidentals' own-ink `owner: accidental_ink` claims from its line on the page-wide pass (`page_pass.CALLS`).
     "not_a_note_first.py": "GATHER",
     # ROADMAP 2.269 step 1: files `unit: page_ink` `Q.CLAIMED_AREA` rows from its hook line in `gather.gather()`.
@@ -877,8 +886,8 @@ NOT_A_STAGE = frozenset({
     "part_transposition.py",
     # ROADMAP 2.687. `note_ink.py` is PURE (a page's ink, its staves, its barline columns and the boxes kept as heads in; each
     # note put together by its ink out -- the stem, the heads whose ink it touches, what hangs at its free end, and every other
-    # box whose ink is that stem's): it reads no record, no file and no switch, files no row and names no quantity.  NO CALL
-    # SITE in the pipeline yet (round 1 is proved by what it captures on real judged places; wiring waits for the manager).
+    # box whose ink is that stem's): it reads no record, no file and no switch, files no row and names no quantity --
+    # `note_stems.file_page` calls it and files `Q.NOTE_STEM` / `Q.NOTE_STEM_AT`, behind OMR_NOTE_STEMS_BY_INK (round 2, built OFF).
     "note_ink.py",
 })
 

@@ -431,6 +431,24 @@ class Q(_Vocab):
     #: already has on this ink (`signs_on_this_ink`), and every refusal's words. Filed by `sign_before_note_ink.gather_signs_before_notes` (GATHER, after the page-wide pass);
     #: read only by `adjudicators.sign_before_note_ink`. Decides nothing.
     SIGN_BEFORE_NOTE_INK = "sign_before_note_ink"
+    #: ROADMAP 2.687 move 1 (switch `OMR_NOTE_STEMS_BY_INK`, built OFF; filed only with it ON): ONE ROW PER STEM of the page, on the page's
+    #: subject, read from the page's ink by `note_ink` (`note_stems.file_page`): value = the stem's number on the page; detail: where its ink
+    #: stands (`stem_box`, `x`, `thick`, how its pieces were joined `through`), the heads its ink touches and how (`heads`: key, side, `by` =
+    #: touch / hair / rim / end / break, the rows that answer), its free end (`free`), what hangs there (`tip`: a beam to another stem with
+    #: its levels / a hook / nothing / cannot tell, with why and each band read), the boxes drawn on its own ink (`boxes`), the page strokes
+    #: that are its ink (`page_strokes`), the page's own line, stem and beam thickness.  Decides nothing.  Read by nothing but its sibling
+    #: rows' readers: ADJUDICATE asks `Q.NOTE_STEM_AT`.
+    NOTE_STEM = "note_stem"
+    #: ROADMAP 2.687 move 1 (same switch): what a detector box is to the page's stems, on the BOX's subject.  A head box (`role` = head):
+    #: value = the stems whose ink touches the head's ink; detail `joins` -- each with the stem's number, the side the head stands on, how they
+    #: meet (`by`), how far the stem runs past the head each way, and the cell's `Q.STEM` row that IS that ink (`cell_stem`; a view filed by
+    #: this reader, with move 2 ON, where the cell reader has none) -- or an ABSTENTION where no stem's ink touches the head (never "no stem,
+    #: so a whole note").  `crowded` where three boxes stand on the ink of two heads (the count by ink, the boxes; which box is one too many is
+    #: not said).  Any other box whose own ink is mostly ONE joined stem's (`role` = ink_of_a_stem): value = that stem; detail: what the box was
+    #: called (`cls`), the share of its ink that is the stem's, the ink left beside the stem, the stem's heads -- a MARK on the box, never a taking.
+    #: Read by `adjudicate_head_stem` (move 2, `OMR_HEAD_STEM_FROM_THE_NOTE_STEM`) and by the rest / sign refusals (move 4,
+    #: `OMR_BOX_ON_A_STEM_IS_THE_STEMS`).
+    NOTE_STEM_AT = "note_stem_at"
     #: ROADMAP 2.604 (flag `OMR_STEM_END_HEAD_KEPT_BY_ITS_LEDGER_INK`, ON since 2026-12-21; filed only with it ON): at a head the stem-end reader found
     #: beyond its staff, the PRINTED ledger rungs between the staff's outer line and the head, counted outward from the ink at the head's own
     #: x (`stem_end_ledger_ink.read`), the lines and the space measured locally. value: rungs printed (int); detail: rungs the ink distance
@@ -2754,6 +2772,10 @@ CLAIMS: "dict[str, str]" = {
     "SIGN_OWN_INK": CLAIM.INTERPRETATION,
     #: ROADMAP 2.653: which sign the ink before a note is -- an interpretation of the ink (a shape fit), not a ruler reading.
     "SIGN_BEFORE_NOTE_INK": CLAIM.INTERPRETATION,
+    #: ROADMAP 2.687: a stem is an upright of the page's ink and the heads it touches are told by ink running on from its edge -- but which
+    #: uprights are stems, what counts as a touch, and what hangs at the free end are readings of that ink, as the ink layer's kinds are.
+    "NOTE_STEM": CLAIM.INTERPRETATION,
+    "NOTE_STEM_AT": CLAIM.INTERPRETATION,
     "STEM_END_HEAD_LEDGER_INK": CLAIM.MEASUREMENT,
     "HALF_NOTE_HEADS_ALONG_STEM": CLAIM.MEASUREMENT,
     #: ROADMAP 2.56: a position COUNTED OFF PRINTED LEDGERS -- the ledgers
@@ -3312,6 +3334,10 @@ class READERS(_Vocab):
     #: ROADMAP 2.653: the ink layer (`ink_shape_layer`, called by `sign_before_note_ink`): the page's RAW raster, staff lines left in, each
     #: kind's shape learned from this page's own clean examples -- the detector's boxes only say where to look
     INK_SHAPE_LAYER = "ink_shape_layer"
+    #: ROADMAP 2.687: a note put together by its ink (`note_ink`, filed by `note_stems`) -- the page's ORIGINAL raster, Otsu-thresholded once
+    #: (`note_stems.binarise`, the reading `first_ledger_ink` makes): the page's uprights, the heads each touches, the bands at each free end.
+    #: The same raster the cell stem reader and the page stroke map read, read another way: not an independent witness of a stem ([4.7]).
+    NOTE_STEM_INK = "note_stem_ink"
     #: `gather.gather_far_head_ledger_positions`, ROADMAP 2.56b. The SAME note-
     #: first look as `LEDGER_FARHEAD` run toward each CANDIDATE staff -- its own
     #: reader name because it answers a different question (whose ladder is
@@ -3497,6 +3523,9 @@ class ABSTAIN(_Vocab):
     #: Folding the two together would report a silent decoder and a refused
     #: reading as one number and hide which rung is the limit.
     NO_READING = "no_reading"
+    #: ROADMAP 2.687: no stem's ink touches this head box's ink (`note_stems`): a whole note, a head whose stem is worn away, or a box that is
+    #: no head -- the three are NOT told apart here
+    NO_STEM_INK_AT_THE_HEAD = "no_stem_ink_at_the_head"
     NEEDS_CLEF = "needs_clef"                    # key_signature_locator :310
     NO_TEMPLATE = "no_template"                  # e.g. 4/8 has none
     OUT_OF_SCOPE = "out_of_scope"

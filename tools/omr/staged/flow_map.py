@@ -1569,6 +1569,7 @@ MARKS: Tuple[Mark, ...] = (
     Mark("stem", "Stem", "The vertical line on a head; up on the right, down on the left.",
          {G + "gather_cv_lines": "ink:only=stem,vertical_run", G + "_stub_cv_lines": "record:only=stem", G + "_observe_stem_tip_ink": "ink",
           G + "_emit_vertical_runs": "ink", "page_stems.py:gather_page_stems": "ink", "page_stems.py:_cell_row_for": "ink",
+          "note_stems.py:file_page": "ink", "note_stems.py:_view_row": "ink",
           G + "beam_stem_levels_for": "ink"},
          ("adjudicate_stem_direction", "adjudicate_stem_head_contact", "adjudicate_head_stem", "adjudicate_stem_value"),
          ("stem",), (), "`<stem>` direction; every note on one stem shares one value."),

@@ -446,13 +446,18 @@ def _page_stem_abstained(ev: Evidence, box_id: str) -> Optional[Ruling]:
     # anywhere in ORDER -- it stands beside its one consumer.
     wants=(Q.GLYPH_BOX, Q.STEM, Q.CELL_STAFF_SPACE, Q.STEM_DIRECTION,
            Q.NOTEHEAD_CLASS, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD, Q.DURATION, Q.MARK_GROUP, Q.PAGE_STEM,
-           Q.STROKE, Q.STROKE_OWNER),               # ROADMAP 2.375 (`OMR_CHORD_BY_STEM_INK`): the stem by the head's ink, flag on only
+           Q.STROKE, Q.STROKE_OWNER,                # ROADMAP 2.375 (`OMR_CHORD_BY_STEM_INK`): the stem by the head's ink, flag on only
+           Q.NOTE_STEM_AT),                         # ROADMAP 2.687 move 2 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF): the page's ONE reading of the stems at this head
     subjects_from=Q.NOTEHEAD_CLASS,
     reasons=("one_stem", "stem_by_reach", "stem_by_side", "stem_by_flush",
              "stem_by_one_per_head", "unison_two_voices", "stem_of_a_second",
              "two_stems", "no_stem", "no_evidence", "page_stem", "page_stem_of_a_second",
              "page_no_stem", "page_stem_ambiguous",
-             "stem_by_head_ink", "stem_ink_only_near_the_head", "stem_ink_two_stems"),
+             "stem_by_head_ink", "stem_ink_only_near_the_head", "stem_ink_two_stems",
+             # ROADMAP 2.687 move 2 (`note_stems.head_stem_ruling`): the stem whose ink touches the head's ink / meets it by a weaker sign
+             # (narrowed, one candidate) / two stems / none / the reader filed no row for this box / the stem has no row in the cell
+             "stem_ink_touches_the_head", "stem_meets_the_head_by_a_weaker_sign", "two_stems_touch_the_head",
+             "no_stem_ink_touches_the_head", "no_note_stem_row", "note_stem_has_no_cell_row"),
     mode=Mode.ADDITIVE,
     composed_from=(Q.GLYPH_BOX, Q.STEM, Q.CELL_STAFF_SPACE, Q.STEM_DIRECTION,
                    Q.NOTEHEAD_CLASS, Q.NOTEHEAD_IS_NOT_A_NOTEHEAD),
@@ -481,6 +486,12 @@ def adjudicate_head_stem(ev: Evidence) -> Ruling:
         b = _xywh(row.value)
         if b is not None:
             stems.append((row, b))
+    # ROADMAP 2.687 move 2 (switch `OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, built OFF): the stem of a head is the stem whose INK touches the head's ink,
+    # read ONCE on the page (`note_stems`, `Q.NOTE_STEM_AT`). With the switch ON nothing below answers: not the page stroke map's stem (2.306), not
+    # the box join, not the stem of a second, not the cell stroke's ink (2.375), not the tie-breaks among box-touching stems.
+    from .. import note_stems as _NS
+    if _NS.join_enabled():
+        return _head_stem_from_the_note_stem(ev, head, stems, boxes[-1].id)
     # ROADMAP 2.306 (flag `OMR_PAGE_STEMS`, default OFF): the page's ONE reading of this head's stem (the page map's vertical at the head's engraving
     # side, `page_stems`) names the cell row; where the page read one, it is the join. Where the page abstained (no free stroke / two candidates / two
     # voices) the cell join below still answers until the cell stems retire (the abstention stays on the record, counted).
@@ -613,6 +624,50 @@ def adjudicate_head_stem(ev: Evidence) -> Ruling:
                                  **extra)
     return Ruling.narrow(cands, "two_stems", used=used,
                          stems={i: detail_of(i) for i in ranked})
+
+
+def _head_stem_from_the_note_stem(ev: Evidence, head: Tuple[float, ...], stems: Sequence[Tuple[Any, Tuple[float, ...]]], box_id: str) -> Ruling:
+    """ROADMAP 2.687 move 2: `Q.HEAD_STEM` from the head's `Q.NOTE_STEM_AT` row and nothing else (`note_stems.head_stem_ruling` is the rule).
+
+    The value is the cell's `Q.STEM` row that IS the page stem's ink (named by GATHER: the tallest row on that ink, the lowest id on a tie, so
+    the heads of a chord carry one string). `detail`: the row, every cell row on that ink, the page stem's number, the side the head stands on and
+    how the inks meet -- all INK; `x_frac` / `flush` (where the stem's line stands across the head's box) are kept for the readers that ask them
+    and decide nothing here. NEVER a stem chosen by a box's edge, reach or side; never "no stem" turned into a value ([2.8])."""
+    from .. import note_stems as _NS
+    rows = ev.rows(Q.NOTE_STEM_AT)
+    refused = ev.refusals(Q.NOTE_STEM_AT)
+    row = rows[-1] if rows else None
+    got = _NS.head_stem_ruling(None if row is None else (row.detail or {}), abstained=bool(refused) and row is None)
+    used = (box_id,) + ((row.id,) if row is not None else tuple(r.id for r in refused[-1:]))
+    by_id = {r.id: (r, b) for r, b in stems}
+
+    def detail_of(j: Dict[str, Any]) -> Dict[str, Any]:
+        b = by_id[j["cell_stem"]][1] if j.get("cell_stem") in by_id else None
+        frac = _x_frac(b, head) if b is not None else None
+        return {"stem": j.get("cell_stem"), "stem_rows": list(j.get("cell_stem_rows") or ()), "stem_box": None if b is None else [round(v, 2) for v in b],
+                "x_frac": None if frac is None else round(frac, 3), "flush": _flush_word(frac),
+                "note_stem": j.get("stem"), "side": j.get("side"), "by": j.get("by"), "touch_rows": j.get("rows")}
+
+    joins = list(got.get("stems") or ())
+    crowded = (row.detail or {}).get("crowded") if row is not None else None
+    extra = {"crowded": crowded} if crowded else {}
+    if got["outcome"] == "abstained":
+        return Ruling.abstain(got["reason"], used=used, joins=[detail_of(j) for j in joins], **extra)
+    if any(j["cell_stem"] not in by_id for j in joins):
+        # the row GATHER named is not among this cell's stems (a record whose cell rows changed after the page was read): never another stem
+        return Ruling.abstain("note_stem_has_no_cell_row", used=used, joins=[detail_of(j) for j in joins], **extra)
+    used = used + tuple(sorted({i for j in joins for i in (j.get("cell_stem_rows") or ()) if i in by_id}))
+    if got["outcome"] == "decided":
+        return Ruling(value=joins[0]["cell_stem"], reason=got["reason"], used=used, detail=dict(detail_of(joins[0]), **extra))
+    cands = tuple(Candidate(value=j["cell_stem"], support=1.0) for j in joins)
+    if got["reason"] == "unison_two_voices":
+        voices = dict(got["voices"])
+        pv = {w: i for i, w in voices.items()}
+        return Ruling.narrow(cands, "unison_two_voices", used=used, stems={j["cell_stem"]: detail_of(j) for j in joins}, voices=voices, page_voices=pv,
+                             page_how="note_stems", **extra)
+    if len(joins) == 1:
+        return Ruling.narrow(cands, got["reason"], used=used, **dict(detail_of(joins[0]), **extra))
+    return Ruling.narrow(cands, got["reason"], used=used, stems={j["cell_stem"]: detail_of(j) for j in joins}, **extra)
 
 
 def _ink_join_views(ev: Evidence, cell: Any) -> List[Any]:

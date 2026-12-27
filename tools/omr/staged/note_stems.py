@@ -1,0 +1,434 @@
+"""ROADMAP 2.687 round 2 (STAGED, GATHER page-wide step after the heads are read; three switches, each built OFF) --
+THE STEM OF A NOTE, FILED ONCE FROM ITS INK.
+
+Sean, 2026-12-26: *"Put a fable agent on the ink joining now."*  His standing words: *"boxes are only for identifying and the read
+must come from the ink itself"* (12-16); *"when joining things or separating things, we use the ink to distinguish or connect, not
+the boxes"* (11-18); *"In the simplest and clearest form, I want all ink accounted for and all ink claimed."* (12-24); *"I don't want
+anything that's boxed or seen to be lost in the process"* (12-24).
+
+WHAT THIS FILE IS.  `note_ink.py` is the reading (pure: numpy and cv2).  This file is its place in the pipeline:
+
+  MOVE 1 (`OMR_NOTE_STEMS_BY_INK`, GATHER, decides nothing): one row per stem of the page (`Q.NOTE_STEM`, on the page's subject):
+    where its ink stands, the heads its ink touches and HOW (touch / hair / rim / end / break), its free end, what hangs there (beam
+    to another stem / hook / nothing / cannot tell, with why), the boxes drawn on its own ink.  One row per box it concerns
+    (`Q.NOTE_STEM_AT`, on the box's subject): a HEAD box -- the stems that touch it, each with the cell's `Q.STEM` row that is that
+    ink, or an abstention where no stem's ink touches it; ANY OTHER box whose own ink is mostly a stem's -- MARKED as that stem's
+    ink, never taken (the box keeps its name: [4.2]).  The stem's ink is CLAIMED on the page ledger (`Q.CLAIMED_AREA`, owner `stem`,
+    unit `page_ink`, the page strokes that are its ink), at the coarsest kind the reader is sure of: a stem.
+
+  MOVE 2 (`OMR_HEAD_STEM_FROM_THE_NOTE_STEM`, ADJUDICATE; needs move 1's rows): `stem_value.adjudicate_head_stem` answers from the
+    head's `Q.NOTE_STEM_AT` row and from nothing else (`head_stem_ruling` here is its rule).  A direct touch FOLLOWS; a hair, a rim,
+    an end or a break only NARROWS (one candidate) until a third publisher confirms the cut; two stems are two candidates; no stem's
+    ink at the head is an abstention -- never "no stem, so a whole note" ([2.8]).
+
+  MOVE 4 (`OMR_BOX_ON_A_STEM_IS_THE_STEMS`, ADJUDICATE; needs move 1's rows): a box the detector called a rest or a sign whose own
+    ink is a note's stem is refused under ONE reason that names the stem (`box_on_stem` here is its rule); the row keeps what the box
+    was called and why it went ([4.2]).  Never a sign or a rest with ink of its own beside the stem (a flat's own upright, a quarter
+    rest): the share of the box's own ink that is the stem's, and the ink left over, decide it.
+
+WHAT IT RETIRES (with move 2 ON, not consulted): the box join (`geometry.stem_touches_head`), `page_stems` (`_page_stem_join`,
+`_page_stem_abstained`), `stem_ink_join` (`_head_stem_by_ink`), `_stem_of_a_second`, and the tie-breaks among box-touching stems
+(reach / side / flush / one-per-head).  They stay in the tree until the landing removes them ("no old reader left beside the new one").
+
+SIZES ARE THE PAGE'S OWN (2.616; `note_ink`'s doc).  THE RASTER: the page's original raster, Otsu-thresholded once (`binarise`, the
+same reading `far_chord_stem_walk` and `first_ledger_ink` make) -- NOT a second witness of anything those readers saw ([4.7]).
+"""
+from __future__ import annotations
+
+import os
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+import numpy as np
+
+DERIVED_CHECK = False
+
+ENV = "OMR_NOTE_STEMS_BY_INK"
+ENV_JOIN = "OMR_HEAD_STEM_FROM_THE_NOTE_STEM"
+ENV_BOX = "OMR_BOX_ON_A_STEM_IS_THE_STEMS"
+SOURCE = "note_stems"
+OWNER = "stem"
+UNIT = "page_ink"
+#: A box that is not a head is MARKED as a stem's ink where this share of its own ink (the page less thin level ink, inside the box)
+#: is one joined stem's.  Move 4 refuses on a higher bar and on what is left over (`box_on_stem`).
+MARK_SHARE_MIN = 0.35
+#: Move 4: the box is the stem's where most of its own ink is the stem's ...
+BOX_SHARE_MIN = 0.6
+#: ... and what is left once the stem's column is taken out is too little to be a sign or a rest of its own (share of the box's ink).
+BOX_LEFT_OVER_MAX = 0.35
+#: Touches that FOLLOW; every other way a stem meets a head only narrows.
+FOLLOWS = ("touch",)
+#: The page-wide marks that claim FIRST ([3.4]): an upright all of whose ink one of them claimed is that mark's and no head's stem.  NOT a
+#: rest's or a sign's claim: those come from a detector box, and a box drawn on a stem is exactly what move 4 refuses.
+CLAIMS_FIRST = ("barline", "bracket", "brace", "clef", "key_signature", "meter", "leading_column")
+
+
+def _on(env: str) -> bool:
+    return os.environ.get(env, "0").strip() == "1"
+
+
+def enabled() -> bool:
+    """`OMR_NOTE_STEMS_BY_INK` (ROADMAP 2.687 move 1), built OFF: allow-list (`1` only)."""
+    return _on(ENV)
+
+
+def join_enabled() -> bool:
+    """`OMR_HEAD_STEM_FROM_THE_NOTE_STEM` (ROADMAP 2.687 move 2), built OFF: allow-list (`1` only).  Needs move 1's rows."""
+    return _on(ENV_JOIN)
+
+
+def box_enabled() -> bool:
+    """`OMR_BOX_ON_A_STEM_IS_THE_STEMS` (ROADMAP 2.687 move 4), built OFF: allow-list (`1` only).  Needs move 1's rows."""
+    return _on(ENV_BOX)
+
+
+def binarise(raster: Any) -> np.ndarray:
+    """the page's ink: Otsu's threshold on the page's own grey raster (True = ink), as `first_ledger_ink.binarise` reads it"""
+    import cv2
+    from ..annotate.first_ledger_ink import binarise as _b
+    g = np.asarray(raster)
+    if g.ndim == 3:
+        g = cv2.cvtColor(g, cv2.COLOR_RGB2GRAY)
+    return _b(g)
+
+
+# ---------------------------------------------------------------- what the log already holds (boxes only say where to look)
+
+def boxes_from_log(log: Any, page: int) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """(head boxes, every other box) of the page from `Q.GLYPH_BOX`: key, class, category, page-px box, and the box in its cell's own px."""
+    from .record import Observation, Q
+    heads, boxes = [], []
+    for o in log.all_rows():
+        if not isinstance(o, Observation) or o.quantity != Q.GLYPH_BOX:
+            continue
+        s = o.subject
+        if getattr(s, "page", None) != page or getattr(s, "glyph", None) is None:
+            continue
+        d = o.detail or {}
+        bb = d.get("bbox_page_px")
+        v = o.value
+        if not bb or not isinstance(v, (list, tuple)) or len(v) < 5:
+            continue
+        rec = dict(key=s.to_key(), cls=str(v[0]), cat=d.get("category"), box=[float(x) for x in bb], cell_box=[float(x) for x in v[1:5]], row=o.id)
+        (heads if rec["cat"] == "notehead" else boxes).append(rec)
+    return heads, boxes
+
+
+def barlines_from_log(log: Any, page: int) -> List[Tuple[float, float, float]]:
+    """(x, y top, y bottom) of every barline the page-wide pass claimed (`Q.CLAIMED_AREA`, owner `barline`)"""
+    from .record import Observation, Q
+    out = []
+    for o in log.all_rows():
+        if not isinstance(o, Observation) or o.quantity != Q.CLAIMED_AREA or getattr(o.subject, "page", None) != page:
+            continue
+        d, v = o.detail or {}, o.value
+        if d.get("owner") == "barline" and isinstance(v, (list, tuple)) and len(v) == 4:
+            out.append((float(d.get("barline_x", (float(v[0]) + float(v[2])) / 2.0)), float(v[1]), float(v[3])))
+    return out
+
+
+def page_strokes_from_log(log: Any, page: int) -> List[Tuple[int, str, Tuple[float, float, float, float]]]:
+    """(ordinal, kind, page-px box) of the page stroke map's strokes (`Q.PAGE_STROKE`)"""
+    from .record import Observation, Q
+    out = []
+    for o in log.all_rows():
+        if not isinstance(o, Observation) or o.quantity != Q.PAGE_STROKE or getattr(o.subject, "page", None) != page:
+            continue
+        d = o.detail or {}
+        bb = d.get("bbox_page_px")
+        if bb and "ordinal" in d and len(bb) == 4:
+            out.append((int(d["ordinal"]), str(o.value), tuple(float(x) for x in bb)))
+    return out
+
+
+def claimed_page_strokes(log: Any, page: int) -> Dict[int, str]:
+    """page stroke ordinal -> the owner that claimed it BEFORE this reader ran (`Q.CLAIMED_AREA` rows naming `page_strokes`).  A later reader
+    may mark claimed ink, never take it ([3.4])."""
+    from .record import Observation, Q
+    out: Dict[int, str] = {}
+    for o in log.all_rows():
+        if not isinstance(o, Observation) or o.quantity != Q.CLAIMED_AREA or getattr(o.subject, "page", None) != page:
+            continue
+        d = o.detail or {}
+        if d.get("source") == SOURCE:
+            continue
+        for k in d.get("page_strokes") or ():
+            try:
+                out.setdefault(int(k), str(d.get("owner")))
+            except (TypeError, ValueError):
+                pass
+    return out
+
+
+def page_strokes_of(stroke: Any, page_strokes: Sequence[Tuple[int, str, Tuple[float, float, float, float]]]) -> List[int]:
+    """The page map's strokes that ARE this stem's ink: uprights whose middle stands on the stem's own columns over most of their own
+    height.  (The ledger counts ink by page stroke; the stem's own ink rows are in its `Q.NOTE_STEM` row.)"""
+    out = []
+    for o, kind, (x0, y0, x1, y1) in page_strokes:
+        if kind != "vertical" or y1 < stroke.y0 or y0 > stroke.y1:
+            continue
+        ov = min(y1, stroke.y1) - max(y0, stroke.y0)
+        if ov < 0.7 * (y1 - y0):
+            continue
+        a, b = stroke.cols(int((max(y0, stroke.y0) + min(y1, stroke.y1)) / 2.0))
+        if a - 2 <= (x0 + x1) / 2.0 <= b + 2 and (x1 - x0) <= 3.0 * max(1.0, b - a + 1.0):
+            out.append(int(o))
+    return sorted(out)
+
+
+# ---------------------------------------------------------------- the cell's `Q.STEM` row that IS a page stem
+
+def _to_cell(head: Dict[str, Any]) -> Optional[Tuple[float, float, float]]:
+    """(cell px per page px, cell origin x, cell origin y) from one box filed in both frames"""
+    X0, Y0, X1, Y1 = head["box"]
+    x, y, w, h = head["cell_box"]
+    if X1 <= X0 or Y1 <= Y0 or w <= 0 or h <= 0:
+        return None
+    up = (w / (X1 - X0) + h / (Y1 - Y0)) / 2.0
+    return up, X0 - x / up, Y0 - y / up
+
+
+def cell_stem_rows(log: Any, head: Dict[str, Any], stroke: Any) -> Tuple[Optional[str], List[str], Optional[List[float]]]:
+    """(the canonical row id, every row id, the canonical row's box in cell px) of the `Q.STEM` rows of the head's cell that are this
+    stroke: a row whose centre line stands on the stroke's and that shares half the shorter one's rows; canonical = the tallest, the
+    lowest id on a tie (`adjudicate_head_stem`'s own rule, so two heads of a chord carry the same string)."""
+    from . import record as R
+    from .record import Q
+    t = _to_cell(head)
+    if t is None:
+        return None, [], None
+    up, ox, oy = t
+    g = R.Subject.from_key(head["key"])
+    csub = R.cell(g.page, g.system, g.staff, g.cell)
+    got = []
+    xa = np.asarray(stroke.xa, float)
+    xb = np.asarray(stroke.xb, float)
+    sxc, sw = float(np.median((xa + xb) / 2.0)), float(np.median(xb - xa + 1.0))
+    for r in log.rows(Q.STEM, csub):
+        v = r.value
+        if not isinstance(v, (list, tuple)) or len(v) < 4:
+            continue
+        ax, ay, aw, ah = (float(x) for x in v[:4])
+        px0, py0, px1, py1 = ox + ax / up, oy + ay / up, ox + (ax + aw) / up, oy + (ay + ah) / up
+        ov = min(py1, stroke.y1) - max(py0, stroke.y0)
+        if abs((px0 + px1) / 2.0 - sxc) <= max(3.0, sw) and ov >= 0.5 * min(py1 - py0, stroke.y1 - stroke.y0):
+            got.append((-ah, r.id, [ax, ay, aw, ah]))
+    if not got:
+        return None, [], None
+    got.sort(key=lambda t_: (t_[0], t_[1]))
+    return got[0][1], sorted(t_[1] for t_ in got), got[0][2]
+
+
+def _view_row(log: Any, head: Dict[str, Any], stroke: Any, cells_by_key: Optional[Dict[Tuple[int, int, int, int], Any]]) -> Optional[Tuple[str, List[float]]]:
+    """A stem the cell's own reader has no row for is filed as a view of the page stem in the head's cell (reader NOTE_STEM_INK, cell px,
+    not clipped to the cell), with the tip readings a cell stem gets where the cell's raster is at hand.  Only with move 2 ON."""
+    from . import record as R
+    from .record import Q, READERS
+    from . import gather as G
+    t = _to_cell(head)
+    if t is None:
+        return None
+    up, ox, oy = t
+    g = R.Subject.from_key(head["key"])
+    csub = R.cell(g.page, g.system, g.staff, g.cell)
+    xa = np.asarray(stroke.xa, float)
+    xb = np.asarray(stroke.xb, float)
+    x0, x1 = float(xa[xa >= 0].min()), float(xb.max()) + 1.0
+    box = [(x0 - ox) * up, (stroke.y0 - oy) * up, (x1 - x0) * up, (stroke.y1 + 1 - stroke.y0) * up]
+    frame = G.frame_cell(g.cell)
+    row = log.observe(csub, Q.STEM, box, reader=READERS.NOTE_STEM_INK, frame=frame, image="page_ink")
+    c = (cells_by_key or {}).get((g.page, g.system, g.staff, g.cell))
+    if c is not None:
+        grid = G._cell_grid(c)
+        space = grid[1] * 2.0 if grid is not None else None
+        try:
+            G._observe_stem_tip_ink(log, csub, frame, c, row.id, tuple(box), (), space)
+        except Exception:          # noqa: BLE001 -- a raster the tip reader cannot read leaves the view with no tip row (never ran, never "bare")
+            pass
+        from .page_stems import _beam_rows_for_view
+        _beam_rows_for_view(log, c, csub, frame, row.id, tuple(box), space)
+    return row.id, box
+
+
+# ---------------------------------------------------------------- the reading, and the rows
+
+def read_page(ink: np.ndarray, staves: Dict[Tuple[int, int], Sequence[float]], barlines: Sequence[Tuple[float, float, float]],
+              heads: Sequence[Dict[str, Any]], boxes: Sequence[Dict[str, Any]]) -> Tuple[Any, Dict[str, Any]]:
+    """`note_ink` on one page: (the page's uprights, the assembled notes).  `staves`: (system, staff) -> its five line rows."""
+    from . import note_ink as NI
+    st = []
+    for _k, ys in sorted(staves.items()):
+        ys = [float(v) for v in ys]
+        if len(ys) >= 2:
+            st.append(NI.Staff(lines=tuple(ys), space=(ys[-1] - ys[0]) / float(len(ys) - 1), x0=0.0, x1=1e9))
+    pg = NI.prepare(ink, st, barlines)
+    return pg, NI.assemble(pg, heads, boxes)
+
+
+def _tip_short(tip: Dict[str, Any]) -> Dict[str, Any]:
+    out = {k: tip[k] for k in ("kind", "why", "levels", "full", "hooks", "line_runs_on") if k in tip}
+    bands = []
+    for side in ("left", "right"):
+        for b in tip.get(side, ()):
+            bands.append({"side": side, "rows": b["rows"], "kind": b["kind"], "thick_sp": b["thick_sp"], "run_sp": b["run_sp"], "met": b["met"],
+                          **({"counted": True} if b.get("counted") else {}), **({"hook_why": b["hook"].get("why")} if b.get("hook") else {})})
+    if bands:
+        out["bands"] = bands
+    return out
+
+
+def file_page(log: Any, page: int, raster: Any, staves: Dict[Tuple[int, int], Sequence[float]], *, cells: Optional[Sequence[Any]] = None,
+              local: Optional[Dict[int, Tuple[int, int]]] = None, progress: bool = False, ink: Optional[np.ndarray] = None) -> Dict[str, Any]:
+    """Read the page's stems from its ink and file them (module doc, move 1).  Used by the GATHER hook and, on a log rebuilt from a
+    saved gather, by a replay; `cells` / `local` (the live gather's) only add the tip readings to a stem view; `ink` is the page's ink
+    already thresholded (a test's crop set in an empty page), in place of `raster`."""
+    from . import record as R
+    from .record import Q, READERS, ABSTAIN
+    from .gather import FRAME_PAGE
+    if raster is None and ink is None:
+        return {}
+    heads, boxes = boxes_from_log(log, page)
+    pg, res = read_page(binarise(raster) if ink is None else ink, staves, barlines_from_log(log, page), heads, boxes)
+    psub = R.page(page)
+    head_of = {h["key"]: h for h in heads}
+    box_of = {b["key"]: b for b in boxes}
+    pstrokes = page_strokes_from_log(log, page)
+    earlier = claimed_page_strokes(log, page)
+    cells_by_key: Dict[Tuple[int, int, int, int], Any] = {}
+    for c in cells or ():
+        key = (local or {}).get(c.staff_index)
+        if key is not None:
+            cells_by_key[(c.page_index, key[0], key[1], c.measure_index)] = c
+    notes = {n.stroke: n for n in res["notes"]}
+    marked: Dict[int, List[Dict[str, Any]]] = {}
+    for k, b in res["boxes"].items():
+        if b.get("stroke") is not None and (b.get("stem_share") or 0.0) >= MARK_SHARE_MIN and b["stroke"] in notes:
+            marked.setdefault(int(b["stroke"]), []).append(dict(key=k, cls=box_of[k]["cls"], share=b["stem_share"], left_over_share=b.get("left_over_share"),
+                                                                 stem_rows_share=b.get("stem_rows_share")))
+    summary = dict(stems=0, heads_joined=0, heads_no_stem=0, heads_two_stems=0, boxes_marked=0, claims=0, claim_strokes=0, views=0, crowded=len(res["crowded"]),
+                   not_stems=len(res["not_stems"]), by={})
+    per_head: Dict[str, List[Dict[str, Any]]] = {}
+    views: Dict[Tuple[str, int], Tuple[str, List[float]]] = {}
+    for sid, n in sorted(notes.items()):
+        s = pg.strokes[sid]
+        xa = np.asarray(s.xa)
+        box = [int(xa[xa >= 0].min()), int(s.y0), int(np.asarray(s.xb).max()) + 1, int(s.y1) + 1]
+        on_ink = page_strokes_of(s, pstrokes)
+        named = [o for o in on_ink if earlier.get(o, OWNER) == OWNER]              # claimed: its own page strokes nobody claimed first
+        held = {str(o): earlier[o] for o in on_ink if earlier.get(o, OWNER) != OWNER}   # marked, never taken: an earlier claimant's
+        # an upright ALL of whose ink an earlier page-wide mark claimed (a clef's, a meter digit's, a bracket's) is that mark's ([3.4])
+        wholly = sorted(set(held.values())) if held and not named else []
+        hs = []
+        for h in n.heads:
+            hd = head_of[h["key"]]
+            rep, rows, cbox = cell_stem_rows(log, hd, s)
+            if rep is None and join_enabled():
+                g = R.Subject.from_key(h["key"])
+                ck = (R.cell(g.page, g.system, g.staff, g.cell).to_key(), sid)
+                if ck not in views:
+                    v = _view_row(log, hd, s, cells_by_key)
+                    if v is not None:
+                        views[ck] = v
+                        summary["views"] += 1
+                if ck in views:
+                    rep, rows, cbox = views[ck][0], [views[ck][0]], views[ck][1]
+            up_, down_ = h["past_up"], h["past_down"]
+            j = dict(stem=int(sid), side=h["side"], by=h["by"], rows=int(h["rows"]), cell_stem=rep, cell_stem_rows=rows, cell_stem_box=None if cbox is None else [round(float(v), 2) for v in cbox],
+                     past_up=round(float(up_), 1), past_down=round(float(down_), 1), free=n.free, claimed_first_by=wholly)
+            per_head.setdefault(h["key"], []).append(j)
+            hs.append(dict(key=h["key"], side=h["side"], by=h["by"], rows=int(h["rows"])))
+            summary["by"][h["by"]] = summary["by"].get(h["by"], 0) + 1
+        log.observe(psub, Q.NOTE_STEM, int(sid), reader=READERS.NOTE_STEM_INK, frame=FRAME_PAGE, stem_box=box, x=round(float(s.xc), 1), thick=round(float(s.thick), 2),
+                    through=list(s.through), free=n.free, convention_ok=n.convention_ok, heads=hs, tip=_tip_short(n.tip), boxes=marked.get(sid, []), page_strokes=on_ink, held_by_earlier=held,
+                    line_thick=round(float(pg.line_thick), 2), stem_thick=round(float(pg.stem_thick), 2), beam_thick=pg.beam_thick)
+        summary["stems"] += 1
+        log.observe(psub, Q.CLAIMED_AREA, int(sid), reader=READERS.NOTE_STEM_INK, frame=FRAME_PAGE, owner=OWNER, unit=UNIT, standing="READ", source=SOURCE,
+                    how="ink_touches_a_head", page_strokes=named, held_by_earlier=held, heads=[h["key"] for h in hs], stem_box=box)
+        summary["claims"] += 1
+        summary["claim_strokes"] += len(named)
+        summary["claim_strokes_held_by_earlier"] = summary.get("claim_strokes_held_by_earlier", 0) + len(held)
+        hb = summary.setdefault("held_by", {})
+        for w in held.values():
+            hb[w] = hb.get(w, 0) + 1
+    for h in heads:
+        sub = R.Subject.from_key(h["key"])
+        js = per_head.get(h["key"])
+        crowd = res["crowded"].get(h["key"])
+        extra = {"crowded": crowd} if crowd else {}
+        if not js:
+            log.abstain(sub, Q.NOTE_STEM_AT, reader=READERS.NOTE_STEM_INK, frame=FRAME_PAGE, reason=ABSTAIN.NO_STEM_INK_AT_THE_HEAD, role="head", **extra)
+            summary["heads_no_stem"] += 1
+            continue
+        log.observe(sub, Q.NOTE_STEM_AT, [j["stem"] for j in js], reader=READERS.NOTE_STEM_INK, frame=FRAME_PAGE, role="head", joins=js, **extra)
+        summary["heads_joined"] += 1
+        summary["heads_two_stems"] += int(len(js) > 1)
+    for sid, ms in sorted(marked.items()):
+        for m in ms:
+            log.observe(R.Subject.from_key(m["key"]), Q.NOTE_STEM_AT, [int(sid)], reader=READERS.NOTE_STEM_INK, frame=FRAME_PAGE, role="ink_of_a_stem", cls=m["cls"], share=m["share"],
+                        left_over_share=m["left_over_share"], stem_rows_share=m["stem_rows_share"], heads=[h["key"] for h in notes[sid].heads],
+                        stem_box=[int(pg.strokes[sid].y0), int(pg.strokes[sid].y1)])
+            summary["boxes_marked"] += 1
+    if progress:
+        print("  gather note stems (2.687) p%d: %s" % (page, summary), flush=True)
+    return summary
+
+
+def gather_note_stems(log: Any, pws: Any, cells: Sequence[Any], local: Dict[int, Tuple[int, int]], *, progress: bool = False) -> Optional[Dict[str, Any]]:
+    """ROADMAP 2.687 move 1 (switch `OMR_NOTE_STEMS_BY_INK`, built OFF), STAGED GATHER: AFTER the page-wide pass (the heads are read and
+    claimed; [3.4]) -- every stem of the page filed once from its ink (`file_page`).  Decides nothing."""
+    if not enabled():
+        return None
+    page = int(getattr(pws.page, "page_index", 0))
+    staves = {local[st.staff_index]: [float(v) for v in st.line_ys] for st in pws.staves if st.staff_index in local}
+    return file_page(log, page, getattr(pws.page, "rgb", None), staves, cells=cells, local=local, progress=progress)
+
+
+# ---------------------------------------------------------------- the rules ADJUDICATE asks (pure)
+
+def head_stem_ruling(row: Optional[Dict[str, Any]], abstained: bool) -> Dict[str, Any]:
+    """MOVE 2's rule.  `row`: the head's `Q.NOTE_STEM_AT` detail (None where GATHER filed none); `abstained`: GATHER found no stem's ink
+    at the head.  Returns {outcome: decided | narrowed | abstained, reason, stems: [join, ...]} -- a join names the cell's `Q.STEM` row.
+
+    The stem of a head is the stem whose INK touches the head's ink.  Never a stem the head does not touch; never one chosen between two
+    by a box's edge, reach or side; never "no stem" turned into a value."""
+    if row is None and not abstained:
+        return dict(outcome="abstained", reason="no_note_stem_row", stems=[])
+    if abstained or not (row or {}).get("joins"):
+        return dict(outcome="abstained", reason="no_stem_ink_touches_the_head", stems=[])
+    theirs = [j for j in row["joins"] if set(j.get("claimed_first_by") or ()) & set(CLAIMS_FIRST)]
+    joins = [j for j in row["joins"] if j not in theirs]
+    if not joins:
+        return dict(outcome="abstained", reason="no_stem_ink_touches_the_head", stems=[], claimed_first=theirs)
+    # OF TWO UPRIGHTS AT ONE HEAD, THE ONE A SIGN OR A REST CLAIMED FIRST IS THAT MARK'S (a natural's leg against the head, the tail of an
+    # eighth rest) -- only where another upright at the head is nobody's: a real stem with a sign box or a rest box drawn on it is the
+    # head's only upright and stays its stem (move 4 says whose the box is).
+    free_ = [j for j in joins if not j.get("claimed_first_by")]
+    if free_ and len(free_) < len(joins):
+        theirs += [j for j in joins if j.get("claimed_first_by")]
+        joins = free_
+    if any(j.get("cell_stem") is None for j in joins):
+        return dict(outcome="abstained", reason="note_stem_has_no_cell_row", stems=joins)
+    if len(joins) == 1:
+        j = joins[0]
+        if j["by"] in FOLLOWS:
+            return dict(outcome="decided", reason="stem_ink_touches_the_head", stems=joins)
+        return dict(outcome="narrowed", reason="stem_meets_the_head_by_a_weaker_sign", stems=joins)
+    if len(joins) == 2:
+        ways = []
+        for j in joins:
+            up, down = j["past_up"] > j["past_down"], j["past_down"] > j["past_up"]
+            ways.append("up" if (up and j["side"] == "left") else "down" if (down and j["side"] == "right") else None)
+        if sorted(w or "" for w in ways) == ["down", "up"] and all(j["by"] in FOLLOWS for j in joins):
+            return dict(outcome="narrowed", reason="unison_two_voices", stems=joins, voices={j["cell_stem"]: w for j, w in zip(joins, ways)})
+    return dict(outcome="narrowed", reason="two_stems_touch_the_head", stems=joins)
+
+
+def box_on_stem(row: Optional[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+    """MOVE 4's rule.  `row`: the box's `Q.NOTE_STEM_AT` detail.  The box is a note's stem, not a mark of its own, where most of its own
+    ink is one joined stem's and what is left beside the stem is too little to be a sign or a rest.  Returns what to file, or None.
+    Never a box with ink of its own beside the stem."""
+    if not row or row.get("role") != "ink_of_a_stem":
+        return None
+    share, left = row.get("share"), row.get("left_over_share")
+    if share is None or left is None or share < BOX_SHARE_MIN or left > BOX_LEFT_OVER_MAX:
+        return None
+    return dict(was=row.get("cls"), share=share, left_over_share=left, heads=list(row.get("heads") or ()))
