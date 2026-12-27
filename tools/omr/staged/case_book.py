@@ -1273,6 +1273,11 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             ps = dict(subject=parts[0], quantity=parts[1], delta=int(parts[2]) if len(parts) > 2 else 1)
             cases = [c for c in (cases or [x for x in man["cases"] if (x.get("admission") or {}).get("status") == "admitted"])
                      if in_bar(ps["subject"], tuple(c["key"]))]
+            # a glyph key names a place, not a score: the same (page, system, staff, cell) exists in every read, so a plant is put
+            # into ONE read's bar only (found 2026-12-26: without this a plant went into every read's bar of that key)
+            reads = sorted({c["read"] for c in cases})
+            if len(reads) > 1:
+                raise SystemExit("the plant's subject %s is a bar of %d reads (%s): name the case with --case" % (ps["subject"], len(reads), ", ".join(reads)))
         print("case book %s: %d cases (%s)" % (o.name, len(cases), o.cause or o.drawer or ("plant " + o.plant if o.plant else "listed")))
         s = run(o.name, cases, env, ps)
         print_numbers(s)
