@@ -5361,7 +5361,9 @@ def _beam_keeps_head_black_inputs(ev: Evidence, cell, head_box, one_beam: Option
            # ROADMAP 2.634 (flag `OMR_BEAM_ON_THE_STEM_KEEPS_THE_HEAD_BLACK`): the tremolo stroke on the head's stem (the rule's first never).
            Q.STEM_SLASH,
            # ROADMAP 2.663 rule C (`OMR_SPECK_IS_NOT_A_DOT`): the dot's own ink on the page and in the cell, and the page's notehead size
-           Q.PAGE_MARK, Q.DOT_STROKE_INK, Q.PAGE_SIZE),
+           Q.PAGE_MARK, Q.DOT_STROKE_INK, Q.PAGE_SIZE,
+           # ROADMAP 2.686 (c) (`OMR_DOT_TAIL_IS_NOT_A_DOT`, built OFF): each dot box's own ink height, and the page's own dots
+           Q.MARK_SHAPE),
     reasons=("no_stem_joined", "whole_class_filled_or_stemmed", "whole_class_on_a_stem", "whole_class_filled_on_a_stem", "open_head_flag_contradiction", "second_hollow_confirmed", "second_hollow_unclear", "second_only_hollow", "second_hollow_refuted_by_ink",
              "second_hollow_contradicted_by_marks", "second_only_no_independent_evidence",
              "head_and_marks", "beams_ambiguous", "flags_disagree",
@@ -5378,7 +5380,8 @@ def _beam_keeps_head_black_inputs(ev: Evidence, cell, head_box, one_beam: Option
              "rest_value_from_ink_height", "taller_than_one_head", "taller_than_one_rest",       # ROADMAP 2.372 (all ON by default)
              "stem_readers_disagree",
              "dot_ink_no_box",        # ROADMAP 2.359 (default ON): == MISSED_DOT_REASON
-             "beam_joined_to_its_stem"),  # ROADMAP 2.634 (OFF by default): == BEAM_KEEPS_HEAD_BLACK_REASON
+             "beam_joined_to_its_stem",  # ROADMAP 2.634 (OFF by default): == BEAM_KEEPS_HEAD_BLACK_REASON
+             "one_flag_one_stroke"),     # ROADMAP 2.686 (b) (`OMR_ONE_FLAG_ONE_STROKE`, built OFF): == ONE_FLAG_ONE_STROKE_RULE
     mode=Mode.ADDITIVE,
     # ⚠️ NOTEHEADS *AND* RESTS. One question -- how long is this event -- for
     # two kinds of ink. A rest reads its value straight off its class and
