@@ -10719,3 +10719,28 @@ rebuilt 12-26 and 12-27, so part of each fall may be truth change; the sort into
   open" (with 21 Litolff / 12 Brahms slur rows the record cannot place) -- one shared first cause, the arc's two ends not bound to
   notes; Trace DP round 2 found the system-end joins read box places ([4.9]). Next: note length 75, dynamics+hairpins+words about 107
   (lanes 2.694, 2.698 and Probe DS on them), heads a line or space off 62, heads not written 42, rests 40.
+
+## PROBE DT (ROADMAP 2.702), ROUND 1 (filed 2026-12-27 16:54) -- TIES AND SLURS JOINED BY INK: THE BINDER ALREADY FINDS EACH END FROM THE CURVE'S OWN INK; THE BINDING IS NOT WHERE MOST LOSSES DIE; A REPLACING OR FILL-ONLY INK BINDER FAILS THE GATE (X = 10); THE PREMISE "NOT DONE BEFORE" WAS WRONG (2.595 r3-9, 2.608)
+
+Opus, read-only, no pipeline runs (branch `probe-dt` f6134de32, empty checkpoint). Files `/private/tmp/claude-501/s/939606582134/scratchpad/probe-dt/`
+(`measure.py`, `summary.py`, `dry.py`, `written.py`, `crops/` 1-6; the manager looked at crop 4, Litolff p3 Violin 100: the slur's tip
+sits under the second head, nearer a different note than his). Counts are the probe's.
+- CAUSE: each curve end is ALREADY found from the curve's own ink; boxes enter in measuring end-to-note distance (`_to_head`: box size at the
+  head's ink centre), which of two notes (`_columns`), the stem stand-in (`stem_tips`), a chord head's height, and the system-end join
+  (`_join_one_pair`, `edge_to_first_note`, `one_chord.is_second`). The lost ties and slurs die mostly elsewhere: note not written (Litolff 22,
+  Brahms 17); bound right then lost on position or kind (Litolff 15, Brahms 7 -- six Brahms a second player's slur, we write one where he has
+  two); end missed with the ink nearer another note (Litolff 40, Brahms 12: a tip running past its note, or a chord's wrong head nearer); the
+  system-end join (Litolff 7 of 9; Brahms 4 whose other end is on unread page 5).
+- PROCESS LESSON (the manager's too): the manager's check said no lane had joined arcs by ink -- wrong on the tree. 2.595 rounds 3-9 tried it
+  (`OMR_ARC_END_WHERE_ITS_INK_ENDS`, OFF: "cannot be settled from head ink by any rule tried"); 2.608 landed ON for open SLUR ends from the
+  curve's own line. The manager's roadmap grep missed 2.595's title. And: match curves to his notes by tip-to-ink distance and join verdicts by
+  run ordinal, never by row id (night slice and re-decided arm number rows differently).
+- [6.8] LINE 1 (ink nearest by a quarter space): lost Litolff ties 71 / slurs 37, Brahms 17 / 27; of the lost, ink names both his notes 10 /
+  17 / 3 / 5, and today missed an end where ink names his note 7 / 8 / 2 / 1; of the right, ink names both his notes 305/408, 66/76, 142/160,
+  82/88. System-end pieces: Litolff ties 9 lost / 10 right, slurs 1 lost; Brahms ties 4 lost / 10 right; ink names the first note on all but two.
+- LINE 2: each end is the note whose own ink stands nearest the tip, clearly nearer than any other; in a chord the head the tip is level with;
+  never another staff's note, never two about equally near, never tie or slur by side.
+- LINE 3 FAILS: replacing today's binding changes Litolff ties 72/418, slurs 21/88, Brahms ties 9/161, slurs 22/102; only where today writes
+  nothing it reads 10 right, changes 6 right (written by other tie/slur rules), invents 8 (one looked at: a "curve" traced through ledger
+  lines). Not replayed against his judged arc tiles (they answer tie-or-slur, and the Brahms ones key to an older reading). NO LANE.
+- WHAT REMAINS AT THE SOURCE: the system-end join reading box places (Trace DP round 2): Litolff 7 here, Brahms 4 once page 5 is read.
