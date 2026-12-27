@@ -10229,3 +10229,41 @@ Opus, isolated worktree, four and a half hours; STAGED. Branch `lane-2.686` head
   (count the hooks; where they cannot be counted, pass the hook on and let the bar help): held as his answer, no tile.
 - NOT RUN: the fast tier, any page read. STALE: case book v1 (12-25 gathers). A final read should cover Brahms pages 1, 4,
   Litolff pages 5, 8, 9 and one control.
+
+## THE 2026-12-26 RE-GATHER, BRAHMS HALF: THE COMPARISON AGAINST THE 12-23 NIGHT (filed 2026-12-27 00:35)
+
+A measurement (Sonnet agent), no code. Records `brahms1-breitkopf-mvt1-whole-20261226-night` (re-run on main 841a0df25, ended
+00:04, rc 0, 501 minutes) against `...-20261223-night`, Brahms imslp317803 pages 0-26, both exported by ONE tree (87281cb21),
+one whole-record load each, one after the other (peak 18 GB), scored on his answered pages 1, 4 and 5 (202 + 280 + 80 bars).
+Files `/private/tmp/claude-501/s/939606582134/scratchpad/night-1226-brahms/` (`run.sh`; `truth/byplace/cmp.txt`,
+`truth/byplace/score.{new,old}.txt`; `ledger/c_new/table.txt`, `ledger/c_old/table.txt`;
+`regather-report/report/report.report.md`; `new/traced/whole.musicxml`, `old/traced/whole.musicxml`). CHECKED BY THE MANAGER:
+the compare's by-kind lines and the new score's totals read from the files; the cause table's top rows; his page-5 truth
+opened. The old totals and the change report's figures were NOT recounted. A CHANGE REPORT, NOT A VERDICT, outside his pages.
+STALLS: `worker silent for` 0, `session job failed` 0, `crop abandoned` 0.
+
+**His bars, old -> new (pages 1, 4, 5).** pitch right 1660 -> 1673, wrong 32 -> 23, unread 27 -> 23; length right 1675 -> 1679,
+wrong 14 -> 14; rests right 612 -> 613; extra notes 27 -> 26; ties right 201 -> 204, unread 17 -> 14; slurs right 87 -> 90,
+wrong 51 -> 49; dynamics right 92 -> 100, wrong 32 -> 27, unread 13 -> 9; words 47 / 10 / 11 unchanged; staccato right
+194 -> 195, wrong 34 -> 24; accents right 6 -> 13; hairpins right 71 -> 72. Pitch right / wrong per page, new (old): p1
+605 / 8 (601 / 10); p4 734 / 4 (730 / 7); p5 334 / 11 (329 / 15).
+
+**His judged answers.** Notes, lengths, rests, ties: RIGHT -> WRONG 0. The compare lists 5 marks right -> wrong, ALL on page 5
+bars 83-84 (Flute 84 an `ff` and a slur, Clarinet 84 an `ff`, Trumpet 84 an `fp`, Oboe 83 an `f`): the old file wrote nothing
+there and the new file writes a mark. HIS PAGE-5 ANSWERS DO NOT COVER MARKS THERE (68 of the page's 80 bars carry no marks
+list at all -- his answer did not sweep marks), so these are NOT judged answers gone wrong; whether each mark is printed was
+not checked on the page. A SCORER GAP, for the ledger: a mark written in a bar whose answer did not sweep marks is counted
+"extra" instead of "cannot see". One unwritten -> wrong: p4 Clarinet bar 69 beat 0, his C#6, written C6 blue (lane 2.690's
+two-readings rule reads this note).
+
+**Loss ledger by cause, new (old), first + hanging.** First losses 307 -> 270. Slur not joined or bound otherwise 70 (67);
+note length 14 + 40 (same); staccato 35 (46); dynamic written where none is printed 23 (24); words 23 (22); hairpin 19 (20);
+head a line or space off 3 + 15 (6 + 17); tie not joined 16 (16); accent 10 (17); rest lost or wrong 8 + 8 (9 + 8); head's
+ink taken by another mark 2 + 12 (3 + 13); sign never read 3 + 4 (7 + 9). Page 5 is doubtful as a whole: both files report 80
+written notes standing in none of his boxes there and its slurs score 34 wrong against 2 right -- a placement question, open.
+
+**Change report, whole movement.** Red bars 84 -> 81; bars written plain 5,954 -> 5,877, with guesses 1,144 -> 1,224; notes
+written 16,258 (+6); blue 1,705 (+107), of which blue dynamics 61 -> 117; DOTS WRITTEN 2,169 -> 1,888 (-281) with dots
+abstained +50 -- not explained, to be traced before the next landing touches dots; articulations written +53.
+
+**NOT RUN.** `note_journey` (not on main); nothing was checked on the printed page; per-page unread not tabulated.
