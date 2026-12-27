@@ -93,20 +93,22 @@ APEX_SHARE = 0.4
 #: ... and an arm may reach back past where the lines meet by at most this (on a long hairpin the two arms run together into one stroke near
 #: the point, so the line fitted to the joined upper arm meets the lower one a little inside the point)
 APEX_BACK_SP = 0.5
-APEX_BACK_SHARE = 0.0
+APEX_BACK_SHARE = 0.15                  # round 1: Brahms p1 right re-read 49 -> 53, Novello p4/p5 looked at, 0 new reads that are not hairpins
 #: the point is followed along the middle line's ink at most this far past where the lines meet (further, the ink is another mark's);
 #: on a long thin hairpin the two arms run together for longer before the point
 TIP_FOLLOW_SP = 2.0
-TIP_FOLLOW_SHARE = 0.0
+TIP_FOLLOW_SHARE = 0.4                  # round 1: Flute bar 8 point 1128 -> 1004 (printed 1004), Cello bar 70 (p4) +5.3 -> 0 sp
 #: a stroke that is two straight lines meeting at a corner (a `<` running into a `>`) may lend each line as an arm, only to a pair of
-#: hairpins of opposite kinds that share it (round 1: off until measured)
-MOUTH_TO_MOUTH = False
-#: a stroke cut into pieces that all lie on one line is one arm (round 1: off until measured)
-COLLINEAR_PIECES_ARE_ONE = False
-#: the point found by walking the ink out from the arms' narrow end (round 1: off until measured)
+#: hairpins of opposite kinds that share it (round 1: on -- the `<>` of Brahms bar 11; without the pair rule it invents two, a slur over an accent and a slur under "arco")
+MOUTH_TO_MOUTH = True
+#: a stroke cut into pieces that all lie on one line is one arm (round 1: on -- the 30-space crescendos of Brahms bar 8)
+COLLINEAR_PIECES_ARE_ONE = True
+#: the point found by walking the ink out from the arms' narrow end (round 1: OFF -- it read a tie's end and an arm as a crescendo, Brahms p4)
 POINT_BY_INK_WALK = False
-#: the point may lie as far past the arms' narrow end as the arms run together (round 1: off until measured)
-APEX_REACH_FROM_MERGE = False
+#: the point may lie as far past the arms' narrow end as the arms run together (round 1: on -- Brahms p1 right re-read 54 -> 57)
+APEX_REACH_FROM_MERGE = True
+#: ... and the point's ink is walked across a gap of at most this (a barline or stem set aside; `hairpin_detection.REACH_REJOIN_SPACES`)
+POINT_GAP_SP = 0.5
 #: a stroke goes on across a gap of at most this (the prototype's GAP)
 GAP_SP = 0.3
 #: the two arms lie over one another for at least this
@@ -375,8 +377,10 @@ def read_band(band: np.ndarray, sp: float) -> List[Dict[str, float]]:
                     if on / float(b_x - a_x + 1) < POINT_INK_SHARE:
                         continue
                 # the point followed along the ink, never far past where the lines meet (ink that goes on is another mark's)
-                tip, step, miss, x = int(round(x_from)), (-1 if cres else 1), 0, int(round(x_from))
-                while 0 <= x + step < w and miss <= 2:
+                x_start = narrow if APEX_REACH_FROM_MERGE else x_apex     # the point is the end of the ink walked from the arms, never paper
+                tip, step, miss, x = int(round(x_start)), (-1 if cres else 1), 0, int(round(x_start))
+                gap_ok = max(2, int(round(POINT_GAP_SP * sp))) if APEX_REACH_FROM_MERGE else 2    # a stem or barline set aside leaves a gap
+                while 0 <= x + step < w and miss <= gap_ok:
                     x += step
                     yc = int(round(axis * x + mid_b))
                     if 0 <= yc < h and band[max(0, yc - r):min(h, yc + r + 1), x].any():

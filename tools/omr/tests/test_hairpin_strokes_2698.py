@@ -34,7 +34,12 @@ def _load():
         st = dict(m["staff"])
         staves = [st]
         if m["next_top"] is not None:
+            # the staff below only BOUNDS this staff's band (`_band_bounds`); its own rows are blank paper, padded so no band is empty
             staves.append({"top": m["next_top"], "bottom": m["next_top"] + 4 * st["spacing"], "spacing": st["spacing"], "index": 1})
+            rows = int(m["next_top"] + 10 * st["spacing"]) - raw.shape[0]
+            if rows > 0:
+                raw = np.pad(raw, ((0, rows), (0, 0)))
+                bl = np.pad(bl, ((0, rows), (0, 0)))
         out[name] = (raw, bl, staves, m)
     return out
 
@@ -64,16 +69,30 @@ class TestTheLostFourAreReadByTheirStrokes(unittest.TestCase):
             for k in kinds:
                 self.assertLess(got.count(k), kinds.count(k), (name, got))
 
+    # everything his truth prints in each window (the bar 12 window also holds the diminuendo the crescendo's mouth meets, which today's
+    # reader does read -- the crescendo touching it is the one lost)
+    # bar 16 also prints a short crescendo between the two diminuendos (his truth @1, read right by today's reader too)
+    PRINTED = dict(LOST, violin1_bar12_cresc=["crescendo", "diminuendo"], violin1_bar16_two_dims=["diminuendo", "crescendo", "diminuendo"])
+
     def test_the_strokes_reader_reads_each_with_his_kind(self):
-        for name, kinds in self.LOST.items():
+        for name, kinds in self.PRINTED.items():
             got = sorted(h.kind for h in strokes(name))
             self.assertEqual(got, sorted(kinds), name)
 
+    def test_the_flute_crescendo_starts_where_its_point_is_printed(self):
+        # Flute bar 8: the point is printed at page x 1004 (the study's crop; today's box for it was never drawn) -- read from the ink, not a
+        # box edge, within half a space
+        _raw, _bl, staves, m = CASES["flute_bar8_cresc"]
+        (h,) = strokes("flute_bar8_cresc")
+        self.assertLessEqual(abs(m["page_xy"][0] + h.x - 1004), 0.5 * staves[0]["spacing"])
+
     def test_ends_come_from_the_ink_point_and_mouth(self):
-        # Violin I bar 16: two diminuendos one after the other -- two reads that do not overlap, each at least the accent floor long
+        # Violin I bar 16: diminuendo, crescendo, diminuendo one after the other, touching -- three reads in that order that do not
+        # overlap, each at least the accent floor long (each ends where its own ink ends, not where the next mark's begins)
         hs = sorted(strokes("violin1_bar16_two_dims"), key=lambda h: h.x)
-        self.assertEqual(len(hs), 2)
-        self.assertLess(hs[0].x + hs[0].width, hs[1].x + 1)
+        self.assertEqual([h.kind for h in hs], ["diminuendo", "crescendo", "diminuendo"])
+        for a, b in zip(hs, hs[1:]):
+            self.assertLessEqual(a.x + a.width, b.x + 1)
         for h in hs:
             self.assertGreaterEqual(h.length_spaces, HS.WHOLE_MIN_SP)
 
