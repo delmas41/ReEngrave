@@ -209,7 +209,7 @@ class TwoBoxesTwoHeads(unittest.TestCase):
 
     def test_never_where_the_walk_was_silent(self):
         ev = Ev("litolff", "glyph/3/0/4/4/12")                 # beyond the staff: the walk says nothing
-        self.assertIsNone(NP._walk_head_here(ev))
+        self.assertIsNone(NP._walk_head_here(ev.rows(Q.HALF_NOTE_HEADS_ALONG_STEM)))
         self.assertIsNone(NP._walk_read_two_heads(ev, Subject.from_key("glyph/3/0/4/4/12")))
 
 

@@ -2355,11 +2355,11 @@ def refusal_measures_one_heads_ink_enabled() -> bool:
     return os.environ.get(REFUSAL_ONE_HEADS_INK_ENV, "").strip().lower() not in ("", "0", "false", "no", "off")
 
 
-def _walk_head_here(ev: Evidence, subject=None) -> Optional[Dict[str, Any]]:
-    """2.688: the head the half-note stem walk READ at this box (GATHER `Q.HALF_NOTE_HEADS_ALONG_STEM`, ink): its index on the stem,
-    its step and side, and how many heads the walk read on that stem. None where the walk was silent (`why`: beyond the staff, more
-    heads than boxes ...), where the box holds no read head, or where the place was contested. Decides nothing."""
-    rows = ev.rows(Q.HALF_NOTE_HEADS_ALONG_STEM) if subject is None else ev.rows(Q.HALF_NOTE_HEADS_ALONG_STEM, subject=subject)
+def _walk_head_here(rows) -> Optional[Dict[str, Any]]:
+    """2.688: the head the half-note stem walk READ at a box, from that box's own `Q.HALF_NOTE_HEADS_ALONG_STEM` rows (GATHER, ink;
+    the caller reads them): its index on the stem, its step and side, and how many heads the walk read on that stem. None where the
+    walk was silent (`why`: beyond the staff, more heads than boxes ...), where the box holds no read head, or where the place was
+    contested. Decides nothing."""
     if not rows:
         return None
     d = rows[-1].detail or {}
@@ -2380,10 +2380,10 @@ def _walk_head_here(ev: Evidence, subject=None) -> Optional[Dict[str, Any]]:
 def _walk_read_two_heads(ev: Evidence, other_subject) -> Optional[Dict[str, Any]]:
     """2.688: this box and `other_subject` are boxes of ONE stem walk that read them on two DIFFERENT heads (ink) -- two printed
     notes, whatever their rectangles share. None where either has no read head, the walks differ, or both are on one head."""
-    mine = _walk_head_here(ev)
+    mine = _walk_head_here(ev.rows(Q.HALF_NOTE_HEADS_ALONG_STEM))
     if mine is None:
         return None
-    other = _walk_head_here(ev, other_subject)
+    other = _walk_head_here(ev.rows(Q.HALF_NOTE_HEADS_ALONG_STEM, subject=other_subject))
     if other is None or other["head"] == mine["head"] or other["unit"] != mine["unit"]:
         return None
     ok = other_subject.to_key() if hasattr(other_subject, "to_key") else str(other_subject)
@@ -2396,7 +2396,7 @@ def _stem_end_ink_is_its_notes_own(ev: Evidence, not_one_head: Any, extent_sp: A
     was counted at it (2.604's rung rows) and nothing in the ink is wider than that line. None otherwise (the refusal stands)."""
     if not refusal_measures_one_heads_ink_enabled() or not_one_head not in ("too_wide", "too_tall"):
         return None
-    walk = _walk_head_here(ev)
+    walk = _walk_head_here(ev.rows(Q.HALF_NOTE_HEADS_ALONG_STEM))
     if walk is not None and walk["heads_on_stem"] >= 2:
         return {"at": "stem_end", "why": "the_stem_walk_read_this_head_and_another_on_its_stem", "head_ink": not_one_head,
                 "step": walk["step"], "side": walk["side"], "heads_on_stem": walk["heads_on_stem"], "walk": walk["row"]}
