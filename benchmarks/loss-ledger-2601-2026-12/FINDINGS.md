@@ -10487,3 +10487,32 @@ TOTAL 254, status ok (run by the manager). The fast-tier counts and the page pro
   OFF assertion and gain an ON twin. `staged.check` 257 -> 254 (2.685's quantity registered; 2.675 (1) named two reasons).
 - OWED: the first whole re-gather with the seven ON (Sean starts it); 2.697's ink-claim count on the full-size plate;
   2.675 (2); case book v2 (building, ROADMAP 2.700).
+
+## TRACE DO (ROADMAP 2.695), ROUND 2 (filed 2026-12-27 08:21) -- MOST LOST WORDS ARE LOST AT THE READING, NOT FOR WANT OF A WINDOW; TOUCHING INK IS A LIKENESS (TOUCHING WORDS LOST 8 OF 28, CLEAR ONES 6 OF 60) BUT A LINE-SHAPE CUT READS NONE: NO LANE; THE TOUCHES TO DYNAMICS, NOTES AND WORDS NEED LETTER-FROM-LETTER SEPARATION
+
+Opus, read-only; branch `trace-DO-r2` 8ef8dd452 (no code). Files `/private/tmp/claude-501/s/939606582134/scratchpad/trace-DO-r2/`
+(`inv.py`, `evid.py`, `touch.py`, `dry.py`, `canvas.py`, `ink/*.npz`, `crops/`). CHECKED BY THE MANAGER: `crops/l3_cello83.png`
+looked at -- "Vcl." printed over the cello staff and "Basso." over the bass staff at Litolff p3 bar 83. Counts are the trace's,
+NOT recounted.
+- CAUSE: on Litolff 9 of 14 lost words DID get a text window and were lost when the reading was refused (a neighbour's ink in the
+  window -- `p cresc. J`, `Bassop cresc.`; an OCR misreading -- `Vel` for `Vcl.`; a barline through the word). On Brahms 7 of 10
+  never got a window (four `1.`, two `a 2`, one `cresc.` over a barline touching notes). PROCESS LESSON: round 1 matched text rows
+  by spelling and missed refused windows with garbled readings; searching every row whose box covers the word's ink moved 9
+  first causes from "no window" to "reading refused".
+- FIRST CAUSES (Litolff 14 / Brahms 10): letters joined to another mark's ink 7 / 4; short part word (`Vcl.` misread; `1.` not in
+  the lexicon, under the 5-letter near-miss floor) 2 / 4; word inside the staff, no band reaches it 2 / 0; letters boxed as a
+  fingering and blanked 1 / 0; across a barline 1 / 0; read but filed on the wrong staff 1 / 2.
+- TOUCHING, BOTH WAYS (`claim_readout ink`): Litolff 8 of 14 lost touch vs 20 of 74 right (touching lost 8 of 28, clear 6 of 60);
+  Brahms 5 of 10 vs 3-4 of 44. [6.8] line 3 FAILS for a line-shape cut ("a letter is still a letter where a stem, barline or slur
+  runs into it; the other mark comes off by its own shape"): the stand-in reads 0 lost words and breaks 2 right (Litolff Contrabass
+  83 `Basso`, Flute 217 `sempre più`). NO LANE on that rule. Only 4 lost words touch nothing but line-shaped ink; the rest touch a
+  dynamic, a note or another word -- they need LETTER-FROM-LETTER separation, which is what Sean proposed 12-27 (letter molds taken
+  from the score's own font; a one-hour probe offered, waiting on his word). Words and dots one rule: not on the words' evidence;
+  for dots (Trace DR, a piece test) a line-shape cut may still serve alone -- not tested.
+- LIKENESS FOR THE LEDGER: SHORT PART WORDS (lost 3 of 3 on Litolff, 7 of 14 on Brahms, `dim.` left out) -- the reader needs three
+  pieces and five letters for a near miss; `1.` is missing from the lexicon. Next: count short words both ways on a third
+  publisher. Brahms only: `a 2` / `1.` over the top staff after the first bar (`above_first_measure_only`), 3 lost 0 right; Litolff
+  has no case either way (fails line 1).
+- TRUTH GAP (carried truth): Litolff p3 bar 83 and p7 bar 228 print `Vcl.` over the cellos (and `Basso.` over the basses at 228);
+  his truth, carried from the pocket plate, has neither, though it has `Vcl.` at Cello 145 and 158. To put to Sean, one at a time.
+- NOT RUN: no OCR re-read (the dry run says only whether a window would open); no Novello look.
