@@ -140,6 +140,20 @@ OTHER_FACE_SHARE = 0.55
 LEVEL_LINE_SPACES = 2.5
 #: a frame: a line this share of the mark's width / height long, within FRAME_REACH staff spaces of it on each of its four sides
 FRAME_SHARE, FRAME_REACH_SPACES = 0.8, 1.2
+# ── round 2 (each change counted alone, both ways, in the dry run) ─────────────────────────────────────────────────────────────────
+#: a piece of ink inside the reach of the letters' own ink is theirs, not a letter running on beside them
+RUN_ON_OUTSIDE_ITS_LETTERS = True
+INSIDE_SLACK_SPACES = 0.1
+#: a mark on the staff lines whose letters are read whole (every stroke, its size, nothing beside it) is plain like any other
+ON_STAFF_PLAIN_WHEN_WHOLE = True
+#: two marks are at one place where their ink centres are this close (staff spaces)
+SAME_PLACE_SPACES = 1.5
+#: the small letter before an f is named by its ink (an m wide or cut in two, an s narrow with no upright stem); a solid round
+#: blob against the letters' foot (fuller than this, no bigger than this many staff spaces, this close) is the f's own terminal
+SMALL_LETTER_FROM_INK = True
+SMALL_OPEN_FILL, BLOB_MAX_SPACES, BLOB_REACH_SPACES = 0.7, 0.8, 0.3
+#: an upright stem: a column of the small letter's own ink this share of its height (an r's stem; an s's spine slants)
+SMALL_UPRIGHT_SHARE = 0.75
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -561,11 +575,36 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
     right = [c for c in rest if (c["x0"] + c["x1"]) / 2 > last_x]
     mid = [c for c in rest if not any(c is k for k in left + right)]
     is_small = lambda c: SMALL_LO * hp <= c["h"] <= SMALL_HI * hp and c["y1"] >= cy0 + 0.35 * ch
+    foot: List[Dict[str, Any]] = []
+    parts: List[Dict[str, Any]] = []
+    if SMALL_LETTER_FROM_INK:
+        # round 2: a solid round blob against the letters' foot is the f's own terminal (printed apart) or a dot: never a small
+        # letter and never a letter running on. Ink: its fill and size
+        foot = [c for c in left if c["area"] / max(1, c["w"] * c["h"]) > SMALL_OPEN_FILL and max(c["w"], c["h"]) <= BLOB_MAX_SPACES * sp
+                and cx0 - c["x1"] <= BLOB_REACH_SPACES * sp]
+        left = [c for c in left if not any(c is k for k in foot)]
+        # an m cut in two by a staff line lifted through it: small pieces standing level side by side before the strokes
+        if left and is_small(left[-1]):
+            parts = [left[-1]]
+            for c in reversed(left[:-1]):
+                if is_small(c) and parts[-1]["x0"] - c["x1"] < WORD_SPACE_SPACES * sp and _level(c, parts[-1]):
+                    parts.append(c)
+                else:
+                    break
     own_left = left[-1] if left and is_small(left[-1]) else None
+    if len(parts) >= 2:
+        own_left = dict(parts[0], x0=min(c["x0"] for c in parts), x1=max(c["x1"] for c in parts), area=sum(c["area"] for c in parts),
+                        votes=sum((c["votes"] for c in parts), collections.Counter()), by=[L for c in parts for L in c["by"]],
+                        n_parts=len(parts))
+        own_left["w"] = own_left["x1"] - own_left["x0"]
     own_right = right[0] if (right and is_small(right[0]) and max(st)[1] == "f"
                              and any(k in SMALL_AFTER for k in right[0]["votes"])) else None
-    own = [c for c in (own_left, own_right) if c is not None]
+    own = [c for c in (own_left, own_right) if c is not None] + parts + foot
     run_on = [c for c in rest if not any(c is k for k in own) and not (any(c is k for k in mid) and c["h"] <= SMALL_HI * hp)]
+    if RUN_ON_OUTSIDE_ITS_LETTERS:
+        # round 2: a letter that runs on stands BESIDE the letters, never inside their own ink's reach (a piece of the f cut off
+        # by the stem taken out, a crossbar end): ink
+        run_on = [c for c in run_on if c["x0"] >= cx1 - INSIDE_SLACK_SPACES * sp or c["x1"] <= cx0 + INSIDE_SLACK_SPACES * sp]
     out["run_on_pieces"] = len(run_on)
     out["run_on_in_text"] = len([c for c in run_on if c["texts"]])
     if len([c for c in mid if not c["strokes"]]) >= 2:
@@ -668,8 +707,22 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
         if shown and side == "before":
             # m or s, by the ink: an m is as wide as two s's. Its own piece's width, or -- joined -- how far the ink reaches left
             # of the stroke, against the page's own f
-            wide = (piece["w"] >= M_WIDTH * hf) if piece is not None else ((first_x - cx0) >= M_REACH_JOINED * hf)
+            wide = ((piece["w"] >= M_WIDTH * hf or piece.get("n_parts", 1) >= 2) if piece is not None
+                    else ((first_x - cx0) >= M_REACH_JOINED * hf))
             out["small_before_wide"] = bool(wide)
+            if SMALL_LETTER_FROM_INK and name is None and has_f:
+                # round 2: the INK names it. An m is wide (or cut in two by a line); an s is narrow and has no upright stem (an r
+                # has one: never seen on our plates, and never written plain where the ink shows a stem)
+                if piece is not None and not wide:
+                    pm = lab[piece["y0"] - y0:piece["y1"] - y0, piece["x0"] - x0:piece["x1"] - x0] == piece["k"]
+                    stem = float(_longest_runs(pm).max()) if pm.size else 0.0
+                    out["small_before_stem"] = round(stem / max(1, piece["h"]), 2)
+                    clear = stem < SMALL_UPRIGHT_SHARE * piece["h"]
+                else:
+                    clear = piece is not None or bool((out.get("s_ink") or {}).get("s_seen"))
+                if clear:
+                    smalls.append((x_at, "m" if wide else "s", "ink"))
+                    continue
             if name == "m" and not wide:
                 doubts.append("a_box_names_an_m_the_ink_is_too_narrow_for")
                 smalls.append((x_at, "s" if has_f else "?", "ink"))
@@ -832,7 +885,32 @@ def page_marks(ink: np.ndarray, letters: Sequence[Dict[str, Any]], texts: Sequen
                 _place(r, staves)
                 marks.append(r)
     marks.sort(key=lambda m: (m["ink_bbox"][1], m["ink_bbox"][0]))
+    if ON_STAFF_PLAIN_WHEN_WHOLE:
+        _two_alike_at_one_place(marks, staves, sp)
     return base
+
+
+def _two_alike_at_one_place(marks: List[Dict[str, Any]], staves: Dict[Tuple[int, int], Sequence[float]], sp: float) -> None:
+    """A staff takes one dynamic at one place. Where a mark stands ON a staff's lines and the same dynamic stands under that staff
+    at the same place, the one on the lines was printed low for the staff above (crowded): it is written on the staff above, blue,
+    the staff it stands on carried as the other owner. Where the staff above has that dynamic at that place too, it stays on its
+    staff, blue. Ink: each mark's own centre. NEVER plain; never by distance alone. In place."""
+    live = [m for m in marks if m["level"] in (READ, GUESSED) and m.get("staff") is not None]
+    for m in live:
+        if not m.get("on_staff"):
+            continue
+        sy, stf = m["staff"]
+        cx = (m["ink_bbox"][0] + m["ink_bbox"][2]) / 2
+        alike = lambda o, s: (o is not m and o.get("staff") == s and not o.get("on_staff") and o["spelling"] == m["spelling"]
+                              and abs((o["ink_bbox"][0] + o["ink_bbox"][2]) / 2 - cx) <= SAME_PLACE_SPACES * sp)
+        if not any(alike(o, (sy, stf)) for o in live):
+            continue
+        above = max((k for k in staves if k[0] == sy and k[1] < stf), default=None)
+        if above is not None and not any(alike(o, above) for o in live):
+            m.update(level=GUESSED, why="the_same_dynamic_stands_under_its_staff_printed_low_for_the_staff_above", staff=above,
+                     owners=[above, (sy, stf)], staff_above=above, staff_below=(sy, stf))
+        else:
+            m.update(level=GUESSED, why="the_same_dynamic_stands_under_its_staff_at_one_place", owners=[(sy, stf)])
 
 
 def _place(r: Dict[str, Any], staves: Dict[Tuple[int, int], Sequence[float]]) -> None:
@@ -857,7 +935,7 @@ def _judge_its_place(ink: np.ndarray, r: Dict[str, Any], word: List[Dict[str, An
         # and never called "not a dynamic" from that shape (ROADMAP 2.661 group III: not this lane's to read)
         if r["level"] == REFUSED and r["why"] in ("its_stroke_stands_upright", "no_f_or_p_stroke_in_it", "its_bowl_is_not_at_its_head"):
             r.update(level=UNREAD, why="on_the_staff_lines", spelling=None, candidates=[])
-        elif r["level"] == READ:
+        elif r["level"] == READ and not ON_STAFF_PLAIN_WHEN_WHOLE:
             r.update(level=GUESSED, why="on_the_staff_lines")
     if r["level"] == REFUSED:
         return
