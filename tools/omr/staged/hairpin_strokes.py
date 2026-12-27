@@ -1,12 +1,22 @@
 """ROADMAP 2.698 -- A HAIRPIN READ AS TWO STROKES MEETING AT A POINT, FROM ITS OWN INK (STAGED, GATHER page-wide pass; switch
-`OMR_HAIRPIN_READ_BY_TWO_STROKES`, built OFF).
+`OMR_HAIRPIN_READ_BY_TWO_STROKES`, built OFF; ON it REPLACES the one-piece reader `hairpin_detection.detect_hairpins` in
+`gather.gather_wedge_boxes`, round 2).
 
 THE RULE, AS A MUSICIAN SAYS IT. A hairpin is two thin straight lines that meet at a point and open to one side, under its staff. It is
 still a hairpin when a slur, a beam, a stem, a barline or the next hairpin touches it. Its kind is the side it opens to; its ends are the
 point and the ends of its arms, read from the ink.
+ROUND 2 (to stand alone): near the point the two arms run together as ONE stroke -- on a long thin hairpin for many spaces -- so the lines
+meet in ink when the ink walked from the arms reaches where the lines are one arm's thickness apart, and each arm need be seen apart only
+for half of where the arms stand apart (when nearer the point they are seen joined, a thin stroke); a stem or barline crossing that joined
+stroke is set aside, not paper; a crescendo and a diminuendo printed mouth to mouth both stand, and both arms of each may be bent strokes
+(each bend stands only when its other side is the other kind's arm); an arm's end hooking into a barline is cut off, not the arm; one line
+is an arm of ONE hairpin -- of two reads sharing an arm, the more level one; an arm joined across a gap is a hypothesis, its two strokes are
+offered beside it.
 NEVER: a curve (each arm is straight from end to end, so a straight-looking stretch cut from a slur is not an arm); never two lines that
 do not meet in ink at a point; never one stroke alone; never anything shorter than three spaces (the accent floor that exists, Sean
-2026-12-26 Brahms p4 bar 68 "Accent"); never a line with a stem at both ends (a beam, `hairpin_detection.stem_joins`).
+2026-12-26 Brahms p4 bar 68 "Accent"); never a line with a stem at both ends (a beam, `hairpin_detection.stem_joins`). Round 2's nevers:
+never a point made of a notehead or a figure (the joined arms are thin); never a level line of more than two joined pieces offered as two
+arms (a staff line); never one line the arm of two overlapping hairpins.
 
 WHOSE RULING OWNS EACH VALUE. Kind and shape: Sean 2026-11-27, "a specific symbol with thinner ink that forms a v shape on its side"; 11-27
 "Beams are thicker and are a single stroke". Length: 11-02 "Those short wedges are hairpins". Staff: 10-31 / 11-02, a hairpin is always
@@ -35,33 +45,15 @@ READER = "stroke_pairs"
 
 
 def mode() -> str:
-    """Built OFF: an ALLOW-list. "1"/"true"/"yes"/"on"/"add" -> "add" (a hairpin read by its strokes where the piece-of-ink reader read
-    none at that place); "alone" -> "alone" (the strokes reader is the only reader: the measure of whether it can stand alone, Sean
-    2026-11-13 "no old reader beside the new one"). Anything else -> "" (OFF), so a typo never switches a record onto an unpriced change."""
+    """Built OFF: an ALLOW-list. "1"/"true"/"yes"/"on"/"replace" -> "replace": the strokes reader is the ONLY hairpin reader of
+    `gather.gather_wedge_boxes` (round 2; Sean 2026-11-13 "no old reader beside the new one"). Anything else -> "" (OFF) -- the retired
+    round-1 values "add" and "alone" included -- so a typo never switches a record onto an unpriced change."""
     v = os.environ.get(ENV, "").strip().lower()
-    if v in ("1", "true", "yes", "on", "add"):
-        return "add"
-    if v == "alone":
-        return "alone"
-    return ""
+    return "replace" if v in ("1", "true", "yes", "on", "replace") else ""
 
 
 def enabled() -> bool:
     return bool(mode())
-
-
-def merge(found: Sequence[object], strokes_found: Sequence[StrokeHairpin], how: str) -> List[object]:
-    """`add`: every piece-of-ink read is kept as it was, and a strokes read is added only where no piece-of-ink read of the same staff
-    shares its area (one hairpin per place). `alone`: the strokes reads only."""
-    if how == "alone":
-        return list(strokes_found)
-    out = list(found)
-    for s in strokes_found:
-        sb = (s.x, s.y, s.x + s.width, s.y + s.height)
-        if any(getattr(h, "staff_index", None) == s.staff_index and overlaps(sb, (h.x, h.y, h.x + h.width, h.y + h.height)) for h in found):
-            continue
-        out.append(s)
-    return out
 
 
 def row_detail(h: object) -> Dict[str, object]:
@@ -115,43 +107,36 @@ POINT_INK_MEETS_SP = 1.0
 #: ROUND 2 (the replacement path). The two lines meet IN INK when the ink walked from the arms' narrow end reaches a column where the two
 #: lines are no further apart than one arm's thickness -- however far past the arms that is: on a long thin hairpin the arms run together
 #: for many spaces before the point (Brahms p1 Bassoon 8, Horn 8). Scale-free: the test is the arms' own thickness, not a count of spaces.
-POINT_MEETS_BY_THICKNESS = False
+POINT_MEETS_BY_THICKNESS = True
 #: ... and when the arms' narrow end is itself already where the lines are one thickness apart, the arms' own ink is the point's ink
 #: (Brahms p1 Cello 12: an upper arm running on to the point)
-POINT_IN_ARM_INK = False
+POINT_IN_ARM_INK = True
 #: each arm is seen apart for at least half of the stretch where the two arms stand apart (from where they are one thickness apart to the
 #: mouth), not half the whole length: where they run together they are one stroke, seen as the point's ink
-ARMS_HALF_OF_APART = False
+ARMS_HALF_OF_APART = True
 #: a crescendo and a diminuendo printed mouth to mouth (or point to point) share the column where they meet: two hairpins, both kept, when
 #: they share at most this much of the shorter one's width (Brahms p1 Flute 11, Viola 16)
-SHARED_END_MAX_SHARE = 0.0
+SHARED_END_MAX_SHARE = 0.25
 #: both arms of a hairpin may be corner lines (a `<>` printed as two bent strokes, Brahms p1 Bassoon 11): each corner line stands only
 #: when its stroke's other side is an arm of the other kind's hairpin (the pair rule, for every corner line)
-CORNER_BOTH_ARMS = False
-#: both arms run from the point to the mouth: their wide ends lie within this of each other (0 = not asked). A line running on past the
-#: other arm's end is another mark's (Novello p4: a long rising line and a diminuendo's arm are not a crescendo)
-MOUTH_ENDS_SP = 0.0
-#: past the point the two lines are one stroke or nothing: where, past the point, the two lines are more than one arm's thickness apart,
-#: ONE of them running on alone in ink for this far is a line crossing the other, not a hairpin's point (0 = not asked; Novello p4: a long
-#: rising line touching a diminuendo's arm is not a crescendo's point)
-ONE_LINE_ON_SP = 0.0
-#: the ink at the point is WALKED from the arms' narrow end along the middle line, across gaps of at most POINT_GAP_SP (a stem or barline
-#: set aside), and must reach where the lines are one thickness apart -- instead of a share of inked columns (Brahms p1 Cello 17: a barline
-#: crossing the joined arms)
-POINT_INK_WALKED = False
+CORNER_BOTH_ARMS = True
 #: ... or the share of inked columns counts a column where a stem or barline was set aside (a vertical stroke crossing the joined arms) as
 #: ink, never as paper (Brahms p1 Cello 17)
-POINT_VERTICAL_SET_ASIDE = False
-#: ... and a column counts as the point's ink only where that ink is THIN -- the two arms joined, at most two arms' thickness -- never a
-#: notehead, a letter or a figure the middle line runs into (Novello p4: a metronome mark's note and "=" are not a crescendo)
-POINT_INK_THIN = False
+POINT_VERTICAL_SET_ASIDE = True
 #: a stroke whose worst column is at its very end (an arm's end hooking into a barline, a stem or a blot) loses that end, not its middle:
 #: the straight stretch is kept whole (Brahms p1 Bassoon 15)
-TRIM_END_HOOKS = False
+TRIM_END_HOOKS = True
 HOOK_SP = 0.3
-#: one straight line is an arm of ONE hairpin: of two reads that share an arm and overlap, the one lying more level along the staff (its
-#: middle line nearer level) is the hairpin; the other paired that arm with a slur's end or another mark (Brahms p1 Bassoon 11, Violin 11)
-SHARED_ARM_MORE_LEVEL = False
+#: one straight line is an arm of ONE hairpin: of two reads that share an arm and overlap, the one whose arms end together at its mouth,
+#: else the one lying more level along the staff (its middle line nearer level), is the hairpin; the other paired that arm with a slur's
+#: end or another mark's line (Brahms p1 Bassoon 11, Violin 11; Novello p4 a long rising line)
+SHARED_ARM_MORE_LEVEL = True
+#: ... first the one whose two arms END TOGETHER at its mouth, when the two reads differ in that by more than this
+MOUTH_TIE_SP = 0.5
+#: an arm going on behind other ink is a HYPOTHESIS: the two strokes a join was made from are offered too, beside the joined arm (a joined
+#: point stroke is not an upper arm: Novello p5) -- only for a join of at most this many strokes (0 = not offered; a long level line of
+#: many pieces is a staff line or a beam, never two arms' worth of hairpin)
+KEEP_JOIN_PARTS_MAX = 2
 #: a stroke goes on across a gap of at most this (the prototype's GAP)
 GAP_SP = 0.3
 #: the two arms lie over one another for at least this
@@ -325,18 +310,20 @@ def join_arms(segs: Sequence[Dict[str, float]], sp: float) -> List[Dict[str, flo
                     continue
                 segs = [s for k, s in enumerate(segs) if k not in (i, j)] + [
                     {"x0": p["x0"], "x1": q["x1"], "a": float(a), "b": float(b), "rms": max(p["rms"], q["rms"]), "th": (p["th"] + q["th"]) / 2,
-                     "whole": True, "joined": True}]
+                     "whole": True, "joined": True, "parts": p.get("parts", [p]) + q.get("parts", [q])}]
                 changed = True
                 break
             if changed:
                 break
+    if KEEP_JOIN_PARTS_MAX:
+        extra = []
+        for p in segs:
+            if 2 <= len(p.get("parts", ())) <= KEEP_JOIN_PARTS_MAX:
+                extra += [dict(q, kept_part=True) for q in p["parts"]]
+        segs = segs + extra
+    for p in segs:
+        p.pop("parts", None)
     return segs
-
-
-def _ink_along(band: np.ndarray, a: float, b: float, x: int, r: int) -> bool:
-    h = band.shape[0]
-    y = int(round(a * x + b))
-    return 0 <= y < h and bool(band[max(0, y - r):min(h, y + r + 1), x].any())
 
 
 def _joined_share(band: np.ndarray, a: float, b: float, x_from: float, x_to: float, arm: float) -> float:
@@ -354,23 +341,6 @@ def _joined_share(band: np.ndarray, a: float, b: float, x_from: float, x_to: flo
         if 0 <= y < h and band[max(0, y - r):min(h, y + r + 1), x].any():
             on += int((band[max(0, y - r2):min(h, y + r2 + 1), x] > 0).sum()) <= 2 * arm + 2
     return on / float(x1 - x0 + 1)
-
-
-def _one_line_runs_on(band: np.ndarray, A: Dict[str, float], B: Dict[str, float], x_apex: float, cres: bool, arm: float, opening: float,
-                      sp: float) -> bool:
-    """Past the point, from where the two lines are one arm's thickness apart, for ONE_LINE_ON_SP: does exactly one of the two lines have
-    ink in most of those columns (a line crossing the other and running on), while the other has none?"""
-    w = band.shape[1]
-    step = -1 if cres else 1
-    x_from = int(round(x_apex + step * (arm / opening)))
-    n = max(2, int(round(ONE_LINE_ON_SP * sp)))
-    r = int(arm / 2.0) + 1
-    xs = [x for x in range(x_from, x_from + step * n, step) if 0 <= x < w]
-    if len(xs) < n:
-        return False
-    on_a = sum(_ink_along(band, A["a"], A["b"], x, r) for x in xs) / float(len(xs))
-    on_b = sum(_ink_along(band, B["a"], B["b"], x, r) for x in xs) / float(len(xs))
-    return max(on_a, on_b) >= 0.8 and min(on_a, on_b) <= 0.2
 
 
 def read_band(band: np.ndarray, sp: float, vertical: Optional[np.ndarray] = None) -> List[Dict[str, float]]:
@@ -444,12 +414,6 @@ def read_band(band: np.ndarray, sp: float, vertical: Optional[np.ndarray] = None
                     reach = beyond          # the ink runs on from the arms to where the two lines are one arm's thickness apart
             if beyond > reach:
                 continue
-            if ONE_LINE_ON_SP > 0 and _one_line_runs_on(band, A, B, x_apex, cres, (A["th"] + B["th"]) / 2.0, abs(opening), sp):
-                continue
-            if MOUTH_ENDS_SP > 0:
-                ends = (A["x1"], B["x1"]) if cres else (A["x0"], B["x0"])
-                if abs(ends[0] - ends[1]) > MOUTH_ENDS_SP * sp:
-                    continue
             apart = length
             if ARMS_HALF_OF_APART:
                 # ... only where, nearer the point than that, the two arms ARE seen joined: a thin stroke on the middle line over the half of
@@ -494,22 +458,11 @@ def read_band(band: np.ndarray, sp: float, vertical: Optional[np.ndarray] = None
                         x_from = narrow             # the arms' own ink already reaches where the lines are one thickness apart
                 a_x, b_x = sorted((int(round(x_from)), int(round(narrow))))
                 a_x, b_x = max(0, a_x), min(w - 1, b_x)
-                if b_x - a_x >= 2 and POINT_INK_WALKED:
-                    _gw, _mw, _xw, _stw = max(2, int(round(POINT_GAP_SP * sp))), 0, int(round(narrow)), (-1 if cres else 1)
-                    _target = int(round(x_from))
-                    while (_xw - _target) * _stw < 0 and _mw <= _gw and 0 <= _xw + _stw < w:
-                        _xw += _stw
-                        _mw = 0 if _ink_along(band, axis, mid_b, _xw, r) else _mw + 1
-                    if (_xw - _target) * _stw < 0 or _mw > 0 and _mw > _gw:
-                        continue
-                elif b_x - a_x >= 2:
+                if b_x - a_x >= 2:
                     on = 0
                     for x in range(a_x, b_x + 1):
                         yc = int(round(axis * x + mid_b))
                         _here = bool(0 <= yc < h and band[max(0, yc - r):min(h, yc + r + 1), x].any())
-                        if _here and POINT_INK_THIN:
-                            _r2 = int(2 * arm) + 2
-                            _here = int((band[max(0, yc - _r2):min(h, yc + _r2 + 1), x] > 0).sum()) <= 2 * arm + 2
                         on += bool(_here or (0 <= yc < h and POINT_VERTICAL_SET_ASIDE and vertical is not None and
                                              vertical[max(0, yc - r):min(h, yc + r + 1), x].any()))
                     if on / float(b_x - a_x + 1) < POINT_INK_SHARE:
@@ -535,7 +488,8 @@ def read_band(band: np.ndarray, sp: float, vertical: Optional[np.ndarray] = None
                           "open": mouth / sp, "len": length / sp, "rms": max(A["rms"], B["rms"]),
                           "arms": ((A["a"], A["b"]), (B["a"], B["b"])), "apex": float(x_apex),
                           "corner": next(((P["corner"], P["side"]) for P in (A, B) if "corner" in P), None),
-                          "corners": [(P["corner"], P["side"]) for P in (A, B) if "corner" in P]})
+                          "corners": [(P["corner"], P["side"]) for P in (A, B) if "corner" in P],
+                          "mouth_ends": abs((A["x1"] - B["x1"]) if cres else (A["x0"] - B["x0"]))})
     if corners:
         # a corner arm stands only when the stroke's OTHER side is the arm of a hairpin of the other kind: a crescendo and a diminuendo
         # printed mouth to mouth (or point to point) share that stroke; a slur's bend never makes two hairpins of opposite kinds
@@ -543,8 +497,12 @@ def read_band(band: np.ndarray, sp: float, vertical: Optional[np.ndarray] = None
         finds = [f for f in finds if all(((c[0], 1 - c[1]), "diminuendo" if f["kind"] == "crescendo" else "crescendo") in have
                                          for c in f["corners"])]
     if SHARED_ARM_MORE_LEVEL:
-        def _lvl(f):
-            return abs(f["arms"][0][0] + f["arms"][1][0])
+        def _better(f, g):
+            # the read whose two arms end together at its mouth (an arm of the other ran on past it: another mark's line); where both
+            # end within MOUTH_TIE_SP of together, the one lying more level along the staff
+            if abs(f["mouth_ends"] - g["mouth_ends"]) > MOUTH_TIE_SP * sp:
+                return f["mouth_ends"] < g["mouth_ends"]
+            return abs(f["arms"][0][0] + f["arms"][1][0]) <= abs(g["arms"][0][0] + g["arms"][1][0])
         drop = set()
         for i, f in enumerate(finds):
             for j, g in enumerate(finds):
@@ -553,7 +511,7 @@ def read_band(band: np.ndarray, sp: float, vertical: Optional[np.ndarray] = None
                 ov = min(f["x1"], g["x1"]) - max(f["x0"], g["x0"])
                 if ov <= SHARED_END_MAX_SHARE * min(f["x1"] - f["x0"], g["x1"] - g["x0"]):
                     continue
-                drop.add(j if _lvl(f) <= _lvl(g) else i)
+                drop.add(j if _better(f, g) else i)
         finds = [f for k, f in enumerate(finds) if k not in drop]
     finds.sort(key=lambda f: -(f["x1"] - f["x0"]))
     out: List[Dict[str, float]] = []
@@ -565,10 +523,12 @@ def read_band(band: np.ndarray, sp: float, vertical: Optional[np.ndarray] = None
     return out
 
 
-def read_page(page_ink: np.ndarray, blanked: np.ndarray, staves: Sequence[Dict[str, float]]) -> List[StrokeHairpin]:
+def read_page(page_ink: np.ndarray, blanked: np.ndarray, staves: Sequence[Dict[str, float]],
+              refused: Optional[list] = None) -> List[StrokeHairpin]:
     """Every staff's band (`hairpin_detection._band_bounds`, the reader's own), on the blanked ink with vertical strokes of
     `REACH_VERTICAL_SPACES` or more set aside (stems and barlines cross an arm; they are not part of it). `page_ink` is ink-non-zero.
-    A find with a stem at both ends is a beam (`stem_joins`), never a hairpin."""
+    A find with a stem at both ends is a beam (`stem_joins`), never a hairpin: it is put in `refused` as `(read, left stem, right stem)` (the
+    old reader's not-a-beam refusal, which gather files), never dropped silently (CLAUDE.md [4.2])."""
     import cv2
     from .. import hairpin_detection as HD
     if not staves:
@@ -587,13 +547,16 @@ def read_page(page_ink: np.ndarray, blanked: np.ndarray, staves: Sequence[Dict[s
             continue
         for f in read_band(ink[top:bot, :], sp, vert[top:bot, :]):
             jl, jr = HD.stem_joins(page_ink, f["x0"], top + f["y0"], f["x1"] - f["x0"] + 1, f["y1"] - f["y0"] + 1, sp)
-            if jl >= HD.STEM_JOIN_MIN_SPACES and jr >= HD.STEM_JOIN_MIN_SPACES:
-                continue
             (ua, ub), (la, lb) = f["arms"]
-            out.append(StrokeHairpin(staff_index=int(s["index"]), kind=str(f["kind"]), x=int(f["x0"]), y=int(top + f["y0"]),
+            h = (StrokeHairpin(staff_index=int(s["index"]), kind=str(f["kind"]), x=int(f["x0"]), y=int(top + f["y0"]),
                                      width=int(f["x1"] - f["x0"] + 1), height=int(f["y1"] - f["y0"] + 1), open_spaces=float(f["open"]),
                                      outline_rms_spaces=float(f["rms"]), arms=((float(ua), float(ub + top)), (float(la), float(lb + top))),
                                      apex_x=float(f["apex"]), length_spaces=float(f["len"])))
+            if jl >= HD.STEM_JOIN_MIN_SPACES and jr >= HD.STEM_JOIN_MIN_SPACES:
+                if refused is not None:
+                    refused.append((h, jl, jr))
+                continue
+            out.append(h)
     return out
 
 

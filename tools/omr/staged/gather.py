@@ -6058,17 +6058,20 @@ def gather_wedge_boxes(log: Log, pws: Any, cells: Sequence[Any],
         reach_on = _hairpin_reach.enabled()
         _beam_refused: list = []
         _one_stroke: list = []          # ROADMAP 2.366 (a), flag OMR_HAIRPIN_TWO_ARMS (OFF: stays empty, the call is unchanged)
-        found = detect_hairpins(page_ink, staff_rows, blanked, reach=reach_on,
-                                no_beams=reach_on and _hairpin_reach.not_a_beam_enabled(), refused=_beam_refused,
-                                two_arms=_hairpin_reach.two_arms_enabled(), one_stroke=_one_stroke,
-                                straight_arms=_hairpin_reach.straight_arms_enabled(),   # ROADMAP 2.483 (flag OMR_HAIRPIN_STRAIGHT_ARMS, ON)
-                                reach_iso_without_points=_hairpin_reach.reach_isolated_without_point_marks_enabled())   # ROADMAP 2.589 (flag OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS, ON)
         # ROADMAP 2.698 (switch OMR_HAIRPIN_READ_BY_TWO_STROKES, built OFF): a hairpin is two thin straight lines meeting at a point, read
-        # from its strokes, so one touched by a slur, a beam, a stem, a barline or the next hairpin is still read. OFF the call is unchanged.
+        # from its strokes, so one touched by a slur, a beam, a stem, a barline or the next hairpin is still read. ON it REPLACES the
+        # one-piece reader: `detect_hairpins` is not called, so none of its passes runs (OMR_HAIRPIN_REACH's reach pass, OMR_HAIRPIN_NOT_A_BEAM,
+        # OMR_HAIRPIN_TWO_ARMS, OMR_HAIRPIN_STRAIGHT_ARMS, OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS) and none of its refusals is filed;
+        # the strokes reader files its own (a find with a stem at both ends, as the old not-a-beam refusal). OFF the call is unchanged.
         from . import hairpin_strokes as _hairpin_strokes
-        _two_strokes_mode = _hairpin_strokes.mode()
-        if _two_strokes_mode:
-            found = _hairpin_strokes.merge(found, _hairpin_strokes.read_page(page_ink, blanked, staff_rows), _two_strokes_mode)
+        if _hairpin_strokes.enabled():
+            found = _hairpin_strokes.read_page(page_ink, blanked, staff_rows, refused=_beam_refused)
+        else:
+            found = detect_hairpins(page_ink, staff_rows, blanked, reach=reach_on,
+                                    no_beams=reach_on and _hairpin_reach.not_a_beam_enabled(), refused=_beam_refused,
+                                    two_arms=_hairpin_reach.two_arms_enabled(), one_stroke=_one_stroke,
+                                    straight_arms=_hairpin_reach.straight_arms_enabled(),   # ROADMAP 2.483 (flag OMR_HAIRPIN_STRAIGHT_ARMS, ON)
+                                    reach_iso_without_points=_hairpin_reach.reach_isolated_without_point_marks_enabled())   # ROADMAP 2.589 (flag OMR_HAIRPIN_REACH_ISOLATED_WITHOUT_POINT_MARKS, ON)
     except Exception as exc:                                  # noqa: BLE001
         for st_key in sorted(bands):
             log.abstain(Subject.from_key(st_key), Q.WEDGE_BOX,
@@ -16696,7 +16699,7 @@ def gather_hairpin_claim(log: Log, cells: Sequence[Any], local: Dict[int, Tuple[
             if r.reader != READERS.CV_HAIRPINS or not d.get("reach") or not (isinstance(bb, (list, tuple)) and len(bb) == 4):
                 continue
             counts["hairpins"] += 1
-            segs = HR.arms(r.value, bb)
+            segs = HR.arms(r.value, bb, d)
             band = HR.band_px(d.get("staff_spacing_px") or 0.0)
             per_staff: Dict[Tuple[int, int, int], List[List[int]]] = {}
             shares: Dict[Tuple[int, int, int], List[float]] = {}

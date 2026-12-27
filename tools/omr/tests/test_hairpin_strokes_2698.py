@@ -1,4 +1,5 @@
-"""ROADMAP 2.698 -- a hairpin read as two strokes meeting at a point, from its own ink (switch `OMR_HAIRPIN_READ_BY_TWO_STROKES`, OFF).
+"""ROADMAP 2.698 -- a hairpin read as two strokes meeting at a point, from its own ink (switch `OMR_HAIRPIN_READ_BY_TWO_STROKES`, OFF;
+ON it replaces the one-piece reader).
 
 Fixtures are REAL page ink (CLAUDE.md [2.7]): the pipeline's own binary of Breitkopf Brahms 1 p1 (the 12-26 night gather's page, as the
 claim_readout ink account rebuilds it), raw and with the detector's point boxes blanked as `gather_wedge_boxes` blanks them, cut to one
@@ -8,6 +9,11 @@ staff and its band around a mark his bar truth names (`data/hand-truth/bars/imsl
 The control that must fail: today's piece-of-ink reader (`hairpin_detection.detect_hairpins`, the flags gather passes) reads NONE of the
 four hairpins his truth has that the night lost; the strokes reader reads all four with his kind. The never-cases: a slur over a
 diminuendo is not a crescendo; a slur alone is not a hairpin.
+
+ROUND 2 (`data_hairpin_strokes_2698_r2.npz`, cut by the round's `make_fixtures_r2.py`, scratch hp2698r2/): hairpins today's reader reads
+right that the round-1 strokes reader alone missed, each with the round-2 rule that reads it -- and its CONTROL: with that one rule taken
+away the case is lost again (or a wrong read comes back), on the same pixels. Novello p4/p5 (the third publisher; no truth, looked at): a
+long rising line touching a diminuendo is not a crescendo; a metronome mark is not a hairpin; a crescendo across a barline is read.
 """
 import json
 import os
@@ -21,10 +27,11 @@ from tools.omr import hairpin_detection as HD
 from tools.omr.staged import hairpin_strokes as HS
 
 DATA = pathlib.Path(__file__).with_name("data_hairpin_strokes_2698.npz")
+DATA_R2 = pathlib.Path(__file__).with_name("data_hairpin_strokes_2698_r2.npz")
 
 
-def _load():
-    z = np.load(DATA)
+def _load(path=DATA):
+    z = np.load(path)
     meta = {m["name"]: m for m in json.loads(str(z["meta"]))}
     out = {}
     for name, m in meta.items():
@@ -45,11 +52,16 @@ def _load():
 
 
 CASES = _load()
+CASES.update(_load(DATA_R2))
 
 
 def strokes(name):
     raw, bl, staves, _m = CASES[name]
     return [h for h in HS.read_page(raw, bl, staves) if h.staff_index == 0]
+
+
+def kinds(name):
+    return [h.kind for h in sorted(strokes(name), key=lambda h: h.x)]
 
 
 def today(name):
@@ -102,12 +114,64 @@ class TestNever(unittest.TestCase):
         self.assertNotIn("crescendo", [h.kind for h in strokes("slur_over_dim_bar16")])
 
     def test_a_slur_alone_is_not_a_hairpin(self):
-        self.assertEqual(strokes("slur_under_arco"), [])
+        # round 2: cut wider than round 1's 3150-3340 window, whose right edge cut the slur into a straight stroke ending at the window's
+        # edge -- an end the page does not have (on the whole page the strokes reader reads nothing here, Brahms p1 dry run)
+        self.assertEqual(strokes("slur_under_arco_wide"), [])
+
+
+class TestRound2EachRuleReadsItsCase(unittest.TestCase):
+    """Each hairpin his truth has that today's reader reads right and the round-1 strokes reader alone missed; with the rule that reads it
+    taken away, the case fails again (the control)."""
+    CASES = [
+        # (fixture, what is printed in x order, the rule, its OFF value, what the reader gives without it)
+        ("bassoon_bar8_long_cresc", ["crescendo"], "POINT_MEETS_BY_THICKNESS", False, []),
+        ("horn_bar8_cresc", ["crescendo"], "ARMS_HALF_OF_APART", False, []),
+        ("cello_bar12_cresc", ["crescendo"], "POINT_IN_ARM_INK", False, ["diminuendo"]),
+        ("flute_bar11_cresc_dim", ["crescendo", "diminuendo"], "SHARED_END_MAX_SHARE", 0.0, ["diminuendo"]),
+        ("bassoon_bar11_three", ["crescendo", "diminuendo", "crescendo"], "CORNER_BOTH_ARMS", False, ["crescendo"]),
+        ("cello_bar17_cresc", ["crescendo"], "POINT_VERTICAL_SET_ASIDE", False, []),
+        ("bassoon_bar15_cresc", ["crescendo"], "TRIM_END_HOOKS", False, []),
+        ("violin_bar11_cresc", ["crescendo"], "SHARED_ARM_MORE_LEVEL", False, ["diminuendo"]),
+        ("novello_p4_long_line", ["diminuendo"], "SHARED_ARM_MORE_LEVEL", False, ["crescendo"]),
+        ("novello_p5_across_barline", ["crescendo"], "KEEP_JOIN_PARTS_MAX", 0, []),
+    ]
+
+    def test_each_case_is_read_with_its_kinds(self):
+        for name, want, _k, _v, _without in self.CASES:
+            self.assertEqual(kinds(name), want, name)
+
+    def test_control_each_case_fails_without_its_rule(self):
+        for name, _want, knob, off, without in self.CASES:
+            with mock.patch.object(HS, knob, off):
+                self.assertEqual(kinds(name), without, (name, knob))
+
+    def test_the_long_crescendo_starts_at_its_printed_point(self):
+        # Bassoon bar 8: today's box starts at page x 994 (its point, read right); the strokes read's point is the ink's end, within a space
+        _raw, _bl, staves, m = CASES["bassoon_bar8_long_cresc"]
+        (h,) = strokes("bassoon_bar8_long_cresc")
+        self.assertLessEqual(abs(m["page_xy"][0] + h.x - 994), staves[0]["spacing"])
+
+    def test_a_metronome_mark_is_not_a_hairpin_and_the_joined_arms_test_is_what_says_so(self):
+        self.assertEqual(kinds("novello_p4_metronome"), [])
+        with mock.patch.object(HS, "_joined_share", lambda *a, **k: 1.0):     # control: a notehead and a stem gap taken as the joined arms
+            self.assertEqual(kinds("novello_p4_metronome"), ["crescendo"])
+
+
+class TestStemAtBothEndsIsRefusedAndFiled(unittest.TestCase):
+    def test_refused_reads_are_handed_back_not_dropped(self):
+        raw, bl, staves, _m = CASES["bassoon_bar8_long_cresc"]
+        with mock.patch.object(HS.HD if hasattr(HS, "HD") else __import__("tools.omr.hairpin_detection", fromlist=["x"]), "stem_joins",
+                               lambda *a, **k: (9.0, 9.0)):
+            refused = []
+            got = HS.read_page(raw, bl, staves, refused=refused)
+        self.assertEqual(got, [])
+        self.assertTrue(refused and all(len(r) == 3 and isinstance(r[0], HS.StrokeHairpin) for r in refused))
 
 
 class TestSwitch(unittest.TestCase):
-    def test_off_unless_allowed(self):
-        for v, want in (("", ""), ("0", ""), ("off", ""), ("typo", ""), ("1", "add"), ("on", "add"), ("add", "add"), ("alone", "alone")):
+    def test_off_unless_allowed_and_on_means_replace(self):
+        for v, want in (("", ""), ("0", ""), ("off", ""), ("typo", ""), ("add", ""), ("alone", ""), ("1", "replace"), ("on", "replace"),
+                        ("true", "replace"), ("yes", "replace"), ("replace", "replace")):
             with mock.patch.dict(os.environ, {HS.ENV: v}):
                 self.assertEqual(HS.mode(), want, v)
         with mock.patch.dict(os.environ, {}, clear=False):
@@ -119,15 +183,14 @@ class TestSwitch(unittest.TestCase):
         h = HD.Hairpin(staff_index=0, kind="crescendo", x=0, y=0, width=100, height=20, open_spaces=1.0, outline_rms_spaces=0.01)
         self.assertEqual(HS.row_detail(h), {})
 
-    def test_add_keeps_every_piece_read_and_adds_only_where_none_stands(self):
-        a = HD.Hairpin(staff_index=0, kind="crescendo", x=0, y=0, width=100, height=20, open_spaces=1.0, outline_rms_spaces=0.01)
-        same = HS.StrokeHairpin(0, "crescendo", 10, 2, 80, 16, 1.0, 0.01, ((0.0, 0.0), (0.1, 10.0)), 10.0, 3.0)
-        other_staff = HS.StrokeHairpin(1, "crescendo", 10, 2, 80, 16, 1.0, 0.01, ((0.0, 0.0), (0.1, 10.0)), 10.0, 3.0)
-        elsewhere = HS.StrokeHairpin(0, "diminuendo", 300, 2, 80, 16, 1.0, 0.01, ((0.0, 0.0), (-0.1, 10.0)), 380.0, 3.0)
-        got = HS.merge([a], [same, other_staff, elsewhere], "add")
-        self.assertEqual(got, [a, other_staff, elsewhere])
-        self.assertEqual(HS.merge([a], [same], "alone"), [same])
-        self.assertEqual(HS.row_detail(elsewhere)["read_by"], HS.READER)
+    def test_a_strokes_read_carries_its_arms_and_the_claim_takes_them(self):
+        from tools.omr.staged import hairpin_reach as HR
+        s = HS.StrokeHairpin(0, "crescendo", 10, 2, 80, 16, 1.0, 0.01, ((-0.1, 10.0), (0.1, 10.0)), 10.0, 3.0)
+        d = HS.row_detail(s)
+        self.assertEqual(d["read_by"], HS.READER)
+        segs = HR.arms("crescendo", [10, 2, 90, 18], d)
+        self.assertEqual(segs, [[10.0, 9.0, 90.0, 1.0], [10.0, 11.0, 90.0, 19.0]])
+        self.assertEqual(HR.arms("crescendo", [10, 2, 90, 18], {}), HR.arms("crescendo", [10, 2, 90, 18]))   # a piece read: the box, as before
 
 
 if __name__ == "__main__":

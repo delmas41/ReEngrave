@@ -228,7 +228,7 @@ def gather_page_claim_names(log: Any, pws: Any, cells: Sequence[Any], local: Dic
             if r.reader != READERS.CV_HAIRPINS or not d.get("reach") or not (isinstance(bb, (list, tuple)) and len(bb) == 4):
                 continue
             census["hairpin_reads"] += 1
-            segs = HR.arms(r.value, bb)
+            segs = HR.arms(r.value, bb, d)
             band = HR.band_px(d.get("staff_spacing_px") or 0.0)
             ids = []
             for i in index.meeting([float(v) for v in bb], band):
