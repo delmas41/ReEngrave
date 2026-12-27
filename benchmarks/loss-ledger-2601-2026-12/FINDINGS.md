@@ -10516,3 +10516,33 @@ NOT recounted.
 - TRUTH GAP (carried truth): Litolff p3 bar 83 and p7 bar 228 print `Vcl.` over the cellos (and `Basso.` over the basses at 228);
   his truth, carried from the pocket plate, has neither, though it has `Vcl.` at Cello 145 and 158. To put to Sean, one at a time.
 - NOT RUN: no OCR re-read (the dry run says only whether a window would open); no Novello look.
+
+## TRACE DP (ROADMAP 2.696), ROUND 2 (filed 2026-12-27 08:43) -- THE LOST TIES HAVE FIVE CAUSES; THE TIE HANGS ON THE NOTE IN 26 OF 65; AT THE SYSTEM END THE JOIN STILL ANSWERS FROM BOX PLACES; THE ONE "PLAIN NOT TIED" IS A MARK MOVED TO THE CHORD
+
+Opus, read-only; branch `trace-dp-r2` 853c086ac (empty checkpoints only). Files `/private/tmp/claude-501/s/939606582134/scratchpad/trace-DP-r2/`
+(`arms/*.join_trace.json`, `dry1.py`, `crops/p2_sys0_left.png`). Its tree reproduces the proof run's tie verdicts exactly on
+Litolff 3, 5, 8, 9. Counts are the trace's, NOT recounted. PROCESS LESSON: check "marked turned hidden" one note at a time before
+calling it a breach -- Flutes 52/53 were "marked" in the base only by a neighbour's words. RULE SLIP, the agent's own report: it
+stopped its own queue's child `sleep` with `pkill -P` (its own child, not a lock); recorded.
+- SYSTEM ENDS (STAGED EXPORT, Litolff p1 48 -> p2 49): `_join_one_pair` and `page_arc_bind.edge_to_first_note` compare places
+  from the GATHER row's rounded `notehead_staff_position` -- A BOX VALUE (CLAUDE.md [4.9]); on it F6 is -9 against -8 and D6 -6
+  against -5, while the decided ledger places agree (-7/-7, -5/-5): F6 written as a slur, D6 "kind unread". Oboes and Horns:
+  both heads sit on one decided stem by ink, but `voicing._second_group` -> `one_chord.is_second` says no FROM BOX CENTRES (height
+  gap 0.87 / 0.97 against 0.8), so bar 48 is two voices, bar 49 one chord, and `_edge_to_next_first_note` refuses
+  (`first_note_not_in_first_bar`); owning page facts: a tie leaving a system joins the first note on the same line or space; a
+  second on one stem, higher note to the RIGHT. p5 Violin I 157: D5's own chord's upper head, 4.7 px left, counted as a note
+  before it (box centres, 1 px leeway) -> slur; D6 left unbound in `arc_claim._bind_end_by_rule`.
+- THE PLAIN "NOT TIED" (Litolff 1 Flutes 45 E-flat 6): no rule writes "not tied". Its curve is held back as a step conflict (an end
+  bound to an extra box a line or space below) and drawn as an open arc; once the stem walk makes bar 45 one chord C6 + E-flat 6,
+  `voicing._chord_span_states` moves the mark onto C6. The mark is still in the file, at the chord; the scorer reads per note. A
+  SCORER/EXPORT placement matter, not a plain wrong answer: the right->wrong 0 of landing run 11 stands.
+- LEFTOVERS BY LIKENESS (Litolff 50 / Brahms 15): head a line or space off, or an extra box on it, ~16 / 1; tie's two notes in two
+  voices 5 lost, 0 right; system end 8 / 5 (4 Brahms stop on unread page 5); curve not traced 8 / 0; chord-end refusals 5 / 5;
+  wrong sign only 5; unread 2.
+- [6.8] FOR THE LARGEST GROUP FAILS: "where a tie-shaped curve joins heads read a line or space apart and ONE head's place is weak,
+  that head takes the other's place, blue" -- curve ink alone reads 7 and changes 5 right; a weak-head witness is needed. Not a lane.
+- A LIKENESS ACROSS LANES (the manager's): three EXPORT/voicing joins still read places or seconds FROM BOX GEOMETRY (`_join_one_pair`,
+  `edge_to_first_note`, `one_chord.is_second`) where the decided ink place exists -- against [4.9]. Small in ties (about 4 here,
+  plus the 5 two-voice ties if `is_second` is the cause), but it is a source fix, not a downstream patch; to be counted on both
+  plates before it opens (`flow_map --mark` for those three readers).
+- NOT RUN: `claim_readout ink` for pages 2 and 9 (queued); Brahms not re-run; Novello 8 not traced.
