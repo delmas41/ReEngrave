@@ -201,10 +201,28 @@ def test_gap_dynamic_stays_above_where_it_is_a_change_for_the_part_above():
     assert DM.gap_owner("f", True, True, False, "f")["narrowed"]
 
 
-def test_an_accent_in_the_gap_never_moves():
-    """Litolff p1 Clarinets / Bassoons bar 41 `sf` (his: the Clarinets'): an accent is printed at every note it strikes; it is
-    never "already carried". Without this never, 13 Litolff sf moved wrongly in the dry run."""
-    assert DM.gap_owner("sf", True, True, False, "sf")["owner"] == "above"
+def test_an_accent_in_the_gap_stays_with_the_staff_whose_note_it_strikes():
+    """Litolff p1 Clarinets / Bassoons bar 41 `sf` (his: the Clarinets'). Sean 2026-12-27 withdrew the accent never ("any marking
+    relating to a voice can be put above or below ... all of the other factors do apply"). Round 3, the 13 Litolff gap sf the never
+    held: the Clarinets strike a note at the sf, and the Bassoons have their own sf under them there -- each test alone keeps it.
+    Our file: two voices below, the Bassoons' top voice comes in after a rest, the Clarinets were already playing, their last mark sf."""
+    assert DM.gap_owner("sf", True, True, False, "sf", above_strikes_here=True, below_has_its_own_here=True)["owner"] == "above"
+    assert DM.gap_owner("sf", True, True, False, "sf", above_strikes_here=True, below_has_its_own_here=False)["owner"] == "above"
+    assert DM.gap_owner("sf", True, True, False, "sf", above_strikes_here=False, below_has_its_own_here=True)["owner"] == "above"
+
+
+def test_an_accent_is_never_carried_and_moves_only_where_the_staff_above_strikes_nothing():
+    """The control fails: with no note struck above and no sf of its own below, the same accent is narrowed; "the part above
+    already carries it" is no test for an accent (it is printed at every note it strikes); an unknown strike keeps it above."""
+    r = DM.gap_owner("sf", True, True, False, None, above_strikes_here=False)
+    assert r["narrowed"] and r["candidates"] == ["below_top_voice", "above"]
+    assert DM.gap_owner("sf", True, True, False, "sf", above_strikes_here=None)["owner"] == "above"
+
+
+def test_a_level_the_staff_below_already_has_there_stays_above():
+    """Sean 2026-12-26 "there's no reason to restate the same dynamic marking": where the staff below has its own f under it at the
+    same place, the gap f is not its second copy."""
+    assert DM.gap_owner("f", True, True, False, "f", below_has_its_own_here=True)["owner"] == "above"
 
 
 def test_an_unknown_never_moves_it():
