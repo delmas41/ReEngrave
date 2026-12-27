@@ -8849,3 +8849,68 @@ exporter's per-mark filing beside a night export; rests (no row); beams and dots
 **NOT VERIFIED.** No crop or print looked at; Brahms is 2 pages on a stale gather; a sign "had by a reader" in a chord may be the
 neighbour's, so 21+18 is an upper bound; the 13 unwritten notes with no red mark may carry a note at their spot the night export does
 not show; his `n` is not on every printed natural (14 / 2 notes listed, not corrected for).
+
+## PROBE DF, ROUND 11 (ROADMAP 2.673; filed 2026-12-26 17:20) -- THE NOTES A LINE OR SPACE OFF, TAKEN FROM THE STAGE TABLE: NO RULE PASSES; THE GROUPS BY FIRST CAUSE; THE CUT-WHITE MEASURE NOW HOLDS ON THREE PUBLISHERS AND REACHES NOTHING
+
+Read-only, Opus, STAGED, nothing built. Population from the stage table of 2.679: family D (beyond the staff; Litolff 21 after the two
+Flute slips Sean ruled, Brahms 2) and family E (on or beside the staff, "no reader had it"; Litolff 11, Brahms 3). Files: `/private/tmp/claude-501/s/939606582134/scratchpad/probe-DF-r11/`
+(scripts, `rr_*.json` re-runs, `sheetD1..E2.png`, `crop_*.png`, three tiles). The manager looked at the three tiles enlarged and
+agrees with two of the three readings below; no count was recounted.
+
+**CAUSE (the probe's).** Family E is not the in-staff reader failing where it is strongest. These notes sit where one reader hands over
+to another, or are not a place question: (a) at the staff's edge the in-staff reader (`head_place_ink.head_place`) answers only the
+places from just below the bottom line to just above the top line and cannot name the first ledger line, so when the first-ledger
+reader (2.635) stays silent the first space is written plain; (b) under one box across two hollow heads the half-note stem walk reads
+both heads right and is then refused because there is one box; (c) a hollow head across a line where the in-staff reader took the next
+place; (d) 4 Litolff and 3 Brahms notes are a matching question or a possible slip. Family D is the known hard case: 14 of 21 are
+stacked heads beyond the staff whose ink runs into the stack mate, and nothing measured this round tells them from the right ones
+(628 of 879 right far notes are in stacks too).
+
+**PROCESS LESSON.** "No reader had it" in the table looks only at the value of `notehead_staff_position_ink`; the stem walk's detail
+had his answer on Oboe 102 and Horn 234 and the box place had it on Clarinet 159. A family named from one reader's value is checked
+against every reader's detail before it is called never held. Seven of the 14 E notes were not a line-or-space question once looked at.
+
+**The groups, every note named (bars are his).**
+- D1, two heads on one stem beyond the staff, the head's ink runs into its mate -- Litolff 14, Brahms 0. Hollow thirds: Flutes 45, 46,
+  50, 52, 54, 55; Flute 168; Flute 288; Bassoon 298 (both); Horn 169. Black close stacks: Flutes 18, Flute 250, Trumpets 48.
+- D2, a single head beyond the staff one off -- Litolff 6 (Horn 104, Viola 168, Violin 224, Bassoon 209, Flute 228, Flute 229), Brahms 1
+  (Bassoon 62). Four are "a gap holds room for a different count" and left open. An accidental beside the head is not a likeness
+  (3 of 23 lost against 107 of 879 right).
+- D3, not a ledger question -- Oboe 111 (his E-flat 5 is inside the staff; the mark tied to him is a beamed ledger note four places
+  away); Brahms Cello 16 (the "notehead" box is the letter e of "cresc.").
+- E1, a head on the first ledger line whose box sits in the first space -- Litolff 2 (Trumpet 288, Viola 293).
+- E2, one box across two hollow heads a third apart (Sean's box) -- Litolff 2 (Oboe 102, Horn 234): the walk read both heads right
+  and was refused ("more heads read than boxes"; "no box left"). All walks that read more heads than boxes: 4 (3 read only his heads,
+  1 -- Trumpet 102 -- read two false heads). Too few for a rule.
+- E3, a hollow head across a line, the reader took the next place -- Litolff 3 (Viola 66, Horn 249, Oboe 229).
+- E4, a black chord a third apart both read one place below his -- Oboe 273 (his F5 + D5; ours E-flat 5 + C5): the print looks like
+  ours. E5, a black head merged with its neighbour -- Clarinet 159 (already blue with his second).
+- E6, not a place question -- Violin 95 (a line through the head, a flat before it: reads as A-flat 5, as written; his B-flat 5);
+  Brahms Horn 8, Clarinet 66, Clarinet 73 (the mark tied to his note is another head or another octave: matching, not reading).
+
+**Measurements (the probe's; RAN unless said).** (1) The in-staff reader re-run reproduces the record on 2,752 of 2,806 Litolff and
+1,074 of 1,092 Brahms in-staff boxes (arc claims left out). (2) E1 both ways on the first-ledger reader's census rows (READ): where it
+answers it agrees with his truth (Litolff ledger one 221, first space 312; Brahms 102, 132); silent with the box in the first space
+69 Litolff / 4 Brahms, his note on ledger one for 3, all lost. "Silent because its witnesses disagree and one sees the line through
+the head": 2 of 2 on Litolff, but on Brahms the one case (Horn 78) is his first space, so a plain rule fails; a blue form (first
+space not read, ledger one beside it) reads 2, changes 0 pitches, turns 1 right Brahms note blue -- X = 2, reported, not recommended.
+(3) Round 10's cut white re-sized from the page's own ink (two shut whites, the gap between them the staff line's own thickness
+measured beside the head, the upper piece right of the lower, never with a third white): fires on 173 of 353 Litolff line notes, 14 of
+17 Brahms, 42 of 82 Novello (pipeline's own place), calls a space note a line 0 of 340 / 0 of 6 / 0 of 54; where it fires it names
+his line 187 of 187. Why Brahms showed nothing in round 10: its staff line is thinner (5 px on a 27.5 px space against 7 on 30.8) and
+the two whites sit closer than round 10's fixed floor. It now holds on three publishers -- and reaches nothing: the 6 gathered
+readings it would change are all already right in the file. X = 0. (4) Centre against count where they disagree: with the two slips
+moved, the ledger count is right 418 to 4 on Litolff, 4 to 1 on Brahms; how far the centre sits from a whole place does not separate
+them. Precedence of centre over count: DEAD.
+
+**Possible slips in his truth, put to him 2026-12-26 (sheet `out/print/2673-r11/oboe273_violin95.png`).** ASKED OF SEAN 2026-12-26:
+Oboe bar 273 and Violin bar 95 -- Litolff page 8 Oboe bar 273 first chord (he has F5 + D5; the print looks like E-flat 5 + C5) and
+page 3 Violin bar 95 the boxed eighth (he has B-flat 5; a line runs through the head with a flat before it: A-flat 5). The probe's
+third, Brahms page 4 Horn 78 (he has D4 in the first space; the probe sees a short line through the head), the manager does NOT see on
+the enlarged tile -- the head sits under the bottom line and the short lines below belong to the lower note; not put to him.
+
+**Where this leaves 2.673.** No rule from eleven rounds reaches more than 2 notes with 0 right changed. What the rounds agree on: the
+loss is not one measurement but three hand-overs -- stacked far heads whose ink is one blob (14), the staff's edge between two
+readers (2 + the 9 left open), and one box over two hollow heads (2 + Sean's box in the stacks). NOT RUN: `claim_readout ink`; the
+far-head cut over the whole far population; the first-ledger reader's witness detail. NOT VERIFIED: groupings are one agent's look
+at crops; Brahms rests on two pages of a 12-25 gather.
