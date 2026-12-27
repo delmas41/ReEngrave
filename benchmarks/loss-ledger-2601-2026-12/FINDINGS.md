@@ -10336,3 +10336,39 @@ on any arm and exactly three distinct "unwritten -> wrong" items, all blue (belo
   pages whose own bars do not change (an opening bar of another page, carried in every slice) -- to be named before landing.
 - NOT RUN: Brahms 4 (2.685) and Brahms 1 (2.688's control) -- running one at a time, a Brahms page re-decide peaks near 16 GB;
   a fresh gather with 2.685 ON; the fast tier.
+
+## LANE 2.697, ROUND 1 (filed 2026-12-27 02:54) -- A CHORD'S TWO TIES READ AS A PAIR: 11 TIES AND 1 PITCH MOVE TO RIGHT ON LITOLFF, 0 RIGHT LOST, 0 INVENTED; BRAHMS 0; BUILT OFF, BLUE ONLY
+
+Fable, isolated worktree, four hours; STAGED, ADJUDICATE. Branch `lane-2.697` head `3e0b653c6`; switch
+`OMR_CHORD_TWO_TIES_READ_AS_A_PAIR` built OFF; new module `chord_tie_pair.py`, one call in the page binding of
+`adjudicators/ownership.py`, rule ONE inside 2.672's files. CHECKED BY THE MANAGER: the branch head and switch; the lane's
+per-page result files `lane-2697/runs_final/*.{unset,both}.json` RECOUNTED item by item against each other -- wrong -> right
+11 ties (p2 Horns 53, 54 C5; p3 Horn 101 G3 and G4, 102 G3, 103 G4; p7 Flute 244 F5; p9 Oboe 293 F5 and G5, 294 G5) plus
+Oboe 296's F-sharp 5 tie (seen -> right) and Oboe 297's pitch (wrong -> right); one unread -> wrong, blue (Oboe 297's onward
+tie written "not tied"); NO item leaves right on any of seven Litolff, two Brahms and three Novello pages. The one-rule arms,
+the tests and the checks are the lane's, not recounted.
+- CAUSE (the lane's): each tie of a chord was decided alone, so one bad head or one refused curve lost a tie its partner had
+  already proved. PROCESS LESSON (the lane's): Trace DP's dry run read the WRITTEN file, where the chord is already
+  assembled; read from ink the rules reach 10 of its 16 Litolff ties and 0 of 2 on Brahms -- a dry run on the file overstates
+  what an ink rule reaches.
+- RULE ONE (inside 2.672): a chord's second tie may follow its partner's, read from the curve's own ends and the heads' own
+  ink. RULE TWO (new): two curves standing level at two neighbouring two-note chords, one above and one below, are the
+  chord's two ties where per-head reading refused. BOTH WRITE BLUE with tied / not tied carried ("runs level" is a cut-off
+  seen on two publishers only, [4.7]). NEVERS, each proved on a real row: never where the binder already reads a slur
+  (Litolff Bassoons 71, 81; without the never TWO invents two ties on his double slur at Bassoons 73); never a tilting curve
+  (stops 2 invented ties, costs 8 true ones where a head's line or space was unread or one off); never a second tie on two
+  notes another curve already ties; never over a decided tie; ONE without its nevers invents a tie at Brahms Bassoon 10.
+- INK OR BOX (the lane's): which note a curve sits at, which heads make the chord, a head's line or space, the shared stem,
+  level or tilting, a note between -- INK; a rest between -- BOX (can only make the rule abstain).
+- [6.8] line 1 (the reader's own rule): Litolff 26 places, 15 lost, 7 right, 4 not both tied in his truth; Brahms 1 place,
+  right. THE INK-CLAIM HALF ON FULL-SIZE LITOLFF IS OWED: `claim_readout ink` has no cell map for that plate until lane
+  2.689 lands. Novello pages 4, 5, 8: nothing written; two whole-note chords on page 8 not read (the lower tie lies along a
+  staff line and was never traced) -- no third-publisher confirmation.
+- LEFTOVERS BY CAUSE, for the ledger: a note at one end written on the wrong line or space (Flutes 52, Horn 103, Violin 156,
+  Horn 168 -- Flutes 52 is one lane 2.685 now places); no stem read by ink at a chord (Flute 294, Brahms Flute 11); a rest
+  box on the next chord's ledger lines (Brahms Bassoon 71); a third inked box on a stem (Bassoon 251, Horn 293); a chord
+  column not read as two heads (Clarinet 158); an accidental unknown to the binder (Clarinet 94); a tie across two voices
+  refused by the file (Flute 251); a tie along a staff line never traced (Novello 8).
+- CHECKS (the lane's): 47 lane tests and 2.672's 26 pass; 209 registry, flag and wiring tests pass ON and unset; unset arm
+  byte-identical (Litolff 3, Brahms 1); `staged.check` 256 ON and unset. NOT RUN: the fast tier, a page gather, the judged
+  replay beyond Litolff page 3, the arm with the other built lanes ON (asked of proof run batch 2).
