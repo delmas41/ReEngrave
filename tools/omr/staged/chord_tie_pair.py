@@ -606,7 +606,7 @@ def _read_pairs(I: _PageInk, curves: List[Dict[str, Any]]) -> None:
         by_sys.setdefault(c["home"].rsplit("/", 1)[0], []).append(c)
     good: List[Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any], str]] = []
 
-    def refuse(c: Dict[str, Any], other: Dict[str, Any], word: str, more: Optional[Dict[str, Any]] = None) -> None:
+    def refuse_pair(c: Dict[str, Any], other: Dict[str, Any], word: str, more: Optional[Dict[str, Any]] = None) -> None:   # named apart from arc_strip's `refuse` so `meaning`'s frame survey does not confuse the two
         for t in c["same_ink"]:
             if t["status"] == PB.ABSTAINED and not t["entry"].get(REFUSED_KEY):
                 t["entry"][REFUSED_KEY] = dict(more or {}, refused=word, partner=other["entry"].get("row"))
@@ -634,10 +634,10 @@ def _read_pairs(I: _PageInk, curves: List[Dict[str, Any]]) -> None:
                     continue
                 for me, other in ((cap, cup), (cup, cap)):
                     if oks:
-                        refuse(me, other, "the_pair_fits_two_staves")
+                        refuse_pair(me, other, "the_pair_fits_two_staves")
                     else:
                         r_ = res[me["home"]]
-                        refuse(me, other, str(r_.get("why")), {k: v for k, v in r_.items() if k != "ok"})
+                        refuse_pair(me, other, str(r_.get("why")), {k: v for k, v in r_.items() if k != "ok"})
     # the plain ties the binding itself wrote before this step, by their two notes
     tied = {(str(e.get("start")), str(e.get("stop"))) for e in I.out
             if e.get("status") == PB.WRITTEN and e.get("kind") == "tie" and e.get("start") and e.get("stop") and not e.get(RUN_KEY)}
@@ -648,15 +648,15 @@ def _read_pairs(I: _PageInk, curves: List[Dict[str, Any]]) -> None:
     for cap, cup, res, home in good:
         if n_of[id(cap)] > 1 or n_of[id(cup)] > 1:
             # NEVER a third curve between the same two chords: which two are the chord's ties is not this rule's to choose
-            refuse(cap, cup, "more_than_two_curves_between_the_chords")
-            refuse(cup, cap, "more_than_two_curves_between_the_chords")
+            refuse_pair(cap, cup, "more_than_two_curves_between_the_chords")
+            refuse_pair(cup, cap, "more_than_two_curves_between_the_chords")
             continue
         for w in res["write"]:
             me, other = (cap, cup) if w["which"] == "cap" else (cup, cap)
             if any((a, b) in tied for a in w["start_keys"] for b in w["stop_keys"]):
                 # NEVER a second tie on two notes another curve already ties, and never a plain tie made a guess: the binding wrote a tie between
                 # these very two notes from another curve (Litolff p1 Horns 45-46 C5: a second traced curve at the same notes)
-                refuse(me, other, "the_two_notes_are_already_tied_by_another_curve")
+                refuse_pair(me, other, "the_two_notes_are_already_tied_by_another_curve")
                 continue
             for t in me["same_ink"]:
                 if t["status"] != PB.ABSTAINED:
