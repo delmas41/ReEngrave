@@ -215,3 +215,13 @@ def test_update_carries_unchanged_cases_byte_identical_and_redoes_changed_ones(m
     assert by["r.p1.s0.st0.c1"]["carried_from"] == "va" and by["r.p1.s0.st0.c1"]["admission"]["status"] == "admitted"
     assert "carried_from" not in by["r.p1.s1.st1.c3"] and by["r.p1.s1.st1.c3"]["admission"] == dict(status="not tried")
     assert len(calls) == n_calls + 1
+
+
+def test_compare_ignores_the_row_ids_a_verdict_names():
+    """2.700 (found on the light copy of v2): a verdict naming a shared stem carries an `obs:` id numbered by what the slice holds; a slice and
+    the page it was cut from differ in that id and in nothing written."""
+    a = dict(written={}, verdicts={"k": ["decided", '{"shared_stem": "obs:031100", "written": 1.0}']}, header=[])
+    b = dict(written={}, verdicts={"k": ["decided", '{"shared_stem": "obs:016615", "written": 1.0}']}, header=[])
+    assert CB.compare(a, b) == []
+    c = dict(written={}, verdicts={"k": ["decided", '{"shared_stem": "obs:016615", "written": 0.5}']}, header=[])
+    assert len(CB.compare(a, c)) == 1

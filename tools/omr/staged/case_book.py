@@ -401,6 +401,12 @@ def bar_outcome(j: dict, xml: str, key: Tuple[int, int, int, int], wr: Optional[
     return dict(written=w, verdicts=v, header=[json.loads(h) for h in hs])
 
 
+def _no_ids(v: Any) -> Any:
+    """`v` with every row id named inside it (`obs:031100`) made one token: a decide numbers the rows it logs by what the slice holds, so the
+    id of a row a verdict names (a shared stem) differs between a page and a slice with nothing else different (2.700, found on v2light)."""
+    return _IDRE.sub("<row>", json.dumps(v, sort_keys=True, default=str)) if v is not None else None
+
+
 def compare(a: dict, b: dict) -> List[str]:
     """The differences between two bar outcomes, as lines; `EmptyComparison` when both are empty (nothing written, nothing decided)."""
     if not (a.get("written") or a.get("verdicts")) and not (b.get("written") or b.get("verdicts")):
@@ -409,7 +415,7 @@ def compare(a: dict, b: dict) -> List[str]:
     for part in ("written", "verdicts"):
         x, y = a.get(part) or {}, b.get(part) or {}
         for k in sorted(set(x) | set(y)):
-            if x.get(k) != y.get(k):
+            if _no_ids(x.get(k)) != _no_ids(y.get(k)):
                 out.append("%s %s: %s -> %s" % (part, k, x.get(k), y.get(k)))
     if a.get("header") != b.get("header"):
         out.append("header: %s -> %s" % (a.get("header"), b.get("header")))
