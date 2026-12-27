@@ -9,14 +9,18 @@ from tools.omr.staged import conservation as CON
 from tools.omr.staged import lane_report as LR
 
 pytestmark = pytest.mark.slow
-SLICE = LR.slice_dir("litolff", CON.DEFAULT_TAG)
+# ROADMAP 2.689: lane_report's `litolff` plate is now the full-size scan (its slices sit under `litolff-fullsize/`); this test replays the
+# saved POCKET slice of 20261029-night, so its folder is pinned (a slow test of a pocket-only fact, listed for the manager).
+SLICE = LR.RECORDS / ("lane-report-slices-%s" % CON.DEFAULT_TAG) / "litolff"
 
 
 @unittest.skipUnless((SLICE / "observations.jsonl").exists(), "the lane-report slices are machine-local")
 class TestRealPage(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.out = CON.export_pages(CON.load_pages("litolff", [1, 2], CON.DEFAULT_TAG))
+        from unittest import mock
+        with mock.patch.dict(LR.PLATES["litolff"], {"slices": "litolff"}):      # the pocket slice's own folder name
+            cls.out = CON.export_pages(CON.load_pages("litolff", [1, 2], str(SLICE.parent)))      # a directory tag: its slices as they stand
 
     def test_every_read_head_and_rest_is_accounted_for(self):
         rep = self.out["report"]

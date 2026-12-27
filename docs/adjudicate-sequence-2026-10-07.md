@@ -278,3 +278,10 @@ head_stem, stem_direction, stroke_owner, notehead_is_not_a_notehead,
 rest_is_not_a_rest, glyph_owner, notehead_staff_position(_ink),
 half_note_head_place, accidental_owner, sign_before_note, mark_group. Off, the
 run skips it and files nothing. Its one reader is EXPORT `_arc_reading`.
+
+2026-12-26, ROADMAP 2.697 (built OFF, `OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`): no
+decision added or moved. `page_arc_binding` gains one last step
+(`chord_tie_pair.read_chords`, after the ties-and-slurs-by-ink step), which
+reads only that decision's own declared inputs; `held_chord_tie` also runs
+with this switch on and reads the two keys the step leaves on the binding's
+runs (`chord_pair_tie`, `chord_partner`). Unset, neither does anything.

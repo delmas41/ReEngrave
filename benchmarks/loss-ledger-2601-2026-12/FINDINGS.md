@@ -9975,3 +9975,437 @@ staff lines, the head or a stem). No count was recounted.
   too), and a natural's tail read as its own part.
 - NOT RUN: any pipeline stage; Brahms page 0; Novello. NOT VERIFIED: results with the pipeline's own note heights; his
   "printed" marks may be incomplete; inputs are the 12-25 gather's boxes.
+
+## LANE 2.694, ROUND 1 (filed 2026-12-26 22:04) -- ONE DYNAMIC READ ONCE FROM ITS OWN INK, FRONT END ONLY: 12 LOST DYNAMICS READ PLAIN AND 0 RIGHT MADE WRONG, BUT 64 RIGHT ONES GO BLUE AND 5 RED -- IT DOES NOT PASS AS IT STANDS; AND THE GAP RULE NEEDS ONE MORE WORD FROM SEAN
+
+Fable, isolated worktree, 54 minutes; STAGED; nothing wired, no switch, no call site. Branch `lane-2.694` head `28890d9f7`
+(the manager checked: three files, `tools/omr/staged/dynamic_mark.py` 927 lines, its test file and its judged crops).
+Tables: `/private/tmp/claude-501/s/939606582134/scratchpad/lane-2694/dry-run-final.txt` (the manager read its summary block and the gap-rule rows; no count was recounted),
+`rows.final.pkl`, sheets `nov_sheet.png`, `inv8.png`.
+- CAUSE (the lane's): every dynamics reader so far keeps the BOX as its unit -- one printed letter arrives as one to five boxes
+  and each reader joins boxes by overlap or distance. PROCESS LESSON (the lane's): the tree outranked the brief -- the study's
+  Proposal 1 had ALREADY landed as 2.665 (`dynamic_page_read.py`, ON), so the brief's baseline was pre-2.665 (the manager's
+  miss); and five changes in one run lost 95 right marks -- one change per run after that.
+- THE MARK: which ink is one mark, the stroke count, f or p, letter size, the bowl at the head (refuses `tr`, `d`, notes),
+  m or s by width, what stands beside it, the staff above and below: INK. Where to look: box. s or r, and the z after an f:
+  the box names it, never plain against the ink. Sizes are each page's own clear letters.
+- DRY RUN, BOTH WAYS (Litolff 12-26 night | Brahms the stale 12-25 gather with 2.665 on; the three carried doubts scored on
+  his 12-26 answers): right today 322 | 98 -> right plain 267 | 79, blue with his among the candidates 46 | 18, red 5 | 0,
+  nothing 4 | 1, wrong plain 0 | 0. Lost today 19 | 12 -> right 6 | 6, blue with his 5 | 2, blue without 2 | 0, red 2 | 0,
+  nothing 4 | 4. Plain where he has none 0 | 3 (Brahms Flute 13 `p`, which he called a p on 12-15; Clarinet 13 `p` and Horn 66
+  `f`, gap dynamics). Blue where he has none 4 | 6. Two real dynamics wrongly refused: Litolff page 5 Trumpet 168 `f` (cut by
+  a slur), page 8 Flute 268 `f` (run into "Adagio.").
+- THE [6.8] LINES: (1) a dynamic whose ink several boxes point at: 420 right today, 31 lost. (2) A dynamic is a short group
+  of bold slanted letters standing by itself under its staff, read once and whole, its f's and p's counted by their strokes at
+  this page's own letter size; never a letter of a line of type, never ink without a bowl or of the wrong size, never plain
+  where ink and box disagree. (3) Reads 12 plain and 7 blue with his, changes 0 right to wrong, invents 0 plain on Litolff and
+  3 on Brahms -- and sends 64 right to blue, 5 to red, 2 to nothing: NOT PASSED. Lane size 12.
+- THE GAP RULE (Sean 12-26, "it belongs to the top voice of the measure below"), counted both ways with voices taken from his
+  truth: Litolff has 274 dynamics in a gap, 19 over a bar of two or more voices -- his truth keeps 3 on the staff above only
+  (page 8 Flute over Oboe 260 `p`, page 9 Oboe over Clarinet 276 `f`, Clarinet over Bassoon 282 `sf`) and has 16 on BOTH
+  staves (15 of those where the staff below has its own dynamic under it). Brahms: 100 in a gap, 12 over two or more voices --
+  below 2 (his two ruled tiles), above 2, both 8. As worded the rule would move 19 on Litolff and agree with none: it needs
+  its condition (see DECISIONS, Brahms Bassoon 13: the dynamic at the part's own entering note).
+- THIRD PUBLISHER (Novello, the lane's look, not his): page 8, 20 plain, all right, one `mf` now blue; page 4 nothing plain.
+- ROUND-2 DESIGN (not built): one row per mark on the page-wide pass after the word reader; ADJUDICATE takes the voices of the
+  bar below from stems and rests; the gap rule sits at `adjudicators/text.py` `_staff_it_is_printed_below`. Would retire
+  `_letter_order_key`, `_drop_union_boxes`, `_has_a_twin_on`, `same_ink_letters`, `_same_ink_groups`, `_identity_of_ink` and
+  `dynamic_page_read.py` (by grep, not line by line). Next measurement: stroke weight (separates Litolff type from dynamics,
+  overlaps on Brahms).
+- NOT RUN: the whole fast tier; any pipeline read. NOT VERIFIED: bar and staff placement is the lane's harness, not the
+  pipeline's; voices come from his truth, not from stems; Litolff page 9's clear p size.
+
+## LANE 2.688, ROUND 1 (filed 2026-12-26 22:31) -- A REFUSAL TEST ASKED "IS THIS INK EXACTLY ONE HEAD" AND FILED "NOT ONE HEAD" AS "NOT A HEAD": BUILT OFF, READS 5 OF HIS NOTES, CHANGES 0 RIGHT
+
+Fable, isolated worktree, three hours; STAGED ADJUDICATE (`adjudicate_notehead_is_not_a_notehead`), LEGACY untouched. Branch
+`lane-2.688` head `16ee503d1`, switch `OMR_REFUSAL_MEASURES_ONE_HEADS_INK` built OFF (the manager checked: the head, the switch
+in `notehead_precision.py` and `export.py`, the test file and its judged rows; and read the case-book log
+`lane-2688/arms/book.noteheads.log`: 115 bars, reads 1 (Horn 234 D5 wrong -> right), changes right 0, invents 0, the
+no-switch arm NO EFFECT. No other count was recounted; its pictures were not opened).
+- CAUSE (the lane's): the extra ink that made a head "not one head" was the note's own -- its chord mate on the stem, its own
+  ledger line, or the dark column where two stacked black heads meet (read by the line finder as a "stem", so the slash test
+  cut the heads against themselves). Probe DJ's "both heads' ink" holds for Oboes 48, Clarinet 154, Horn 234; not for Horn 87
+  (ledger line) or Flutes 51 / Oboe 95 (the false stem). PROCESS LESSON (the lane's): follow the mark, not the stage table --
+  four of the manager's five "owned by another staff" notes were lost elsewhere and their bar slid; reproduce a filed number
+  before building on it; try each rule alone (a duplicate-box rule turned a right note blue and was removed).
+- EACH TEST BOTH WAYS, lost | right: stem-end ink disagrees, Litolff 3 | 1; slash crosses stem 2 | 1; stacked duplicate 1 | 57
+  (Brahms 0 | 2); claimed by an accidental 3 | 2 (Brahms 0 | 3); on a dynamic letter 1 | 2; Brahms page claim 1 | 8. Heads the
+  half-note walk read with no standing box: Litolff 8 places, Brahms 1. Owned by another staff (counted only): where the owner
+  writes its copy the pitch is his on 510 of 520 Litolff and 201 of 201 Brahms; one wrong owner seen (Viola 169, written as a
+  cello D4); the other nine misses NOT LOOKED AT.
+- THE MEASURE: a head is refused for the ink around it only when that ink is another mark's; ink joining a head to its own
+  note leaves the head standing, written blue; where two readings both fit it is blue. NEVER on the walk's word where the walk
+  was silent or contested; never a wide head whose ledger line was not counted at the head; never another mark's claim
+  overridden; never plain; never dropped.
+- DRY RUN, THEN BUILT: reads 5 right (Oboes 48 G5, Clarinet 154 A4, Horn 87 C4, Oboe 95 A-flat 5, Horn 234 D5); Flutes 51 is
+  written blue one line or space off (the place reader is fenced); changes 0 right, invents 0 on 10 bars re-decided on the
+  final code; Novello's 6 bars written the same; the unset arm byte-identical; 16 tests on real rows pass; `staged.check` with
+  the switch ON 256. INK: walk heads, head-ink extent, ledger rungs, stem thickness and length. BOX: the cross-ink shares are
+  measured inside the detector box. LANE SIZE 5.
+- CONVENTION ASSUMED: a stroke as thick as a third of a staff space, no longer than about three spaces, with head ink on both
+  sides, is the heads' own column. FALSIFIED BY a printed stem that thick and short carrying a slash. NOT CONFIRMED: both
+  numbers are ours, from his nine pages (a cut-off tuned on two plates may only narrow -- it writes blue).
+- PROBE DL'S STRAY BOX: NOT SOLVED. The head counter reads TWO at Bassoon 278 and 279; the keep choice fails (a tie on ink fill
+  at 279; the real head's box on the other side of the stem by box centre at 278). "One column, a line or space apart" fails
+  the dry run: it fires in four pairs where he has a real second. Needs 2.687 to file which side of the stem each head's ink
+  lies on.
+- WITH 2.684 (both switches ON, scratch merge): the red word goes and the note is written at five of its seven places;
+  Bassoons 78 stays red.
+- LEFTOVERS FOR THE LEDGER, by cause: the mark group that joins two heads (Bassoons 78, Viola 294); the accidental reader
+  taking touching black heads (Violin 95, Viola 295); a dynamic's claim on a head (Bassoon 102); a walk-read head with no box;
+  Viola 169's owner; Horn 87's tie; Flutes 51's place; Trumpet 103 lost at EXPORT; Oboe 111's E-flat 5 never boxed.
+- NOT RUN: the fast tier, any page read, lane_report, the judged replay. STALE: slices and book are the 12-25 gathers (seven
+  GATHER commits behind); counts on the Litolff 12-26 night and Brahms 12-25.
+
+## TRACE DP, ROUND 1 (ROADMAP 2.696; filed 2026-12-26 22:39) -- THE TIES LOST ON CHORDS OF HALF NOTES: EACH TIE IS DECIDED ALONE, SO ONE TIE NEEDS FOUR HEAD READINGS AND TWO BINDINGS; READ AS A PAIR (TWO CURVES BETWEEN TWO NEIGHBOURING CHORDS) THE DRY RUN READS 16 LITOLFF AND 2 BRAHMS, CHANGES 0 RIGHT, INVENTS 0
+
+Fable, read-only, 35 minutes, no worktree; STAGED; built nothing. Scratch `trace-DP/` (`trace_lit_c.json`, `lens_lit.json`,
+`lens_br.json`, `dry_two_lit_3.0.json`, `dry_two_br_3.0.json`, `dry_r1_lit.json`, `tried_before_digest.md`, `sheet_rule.png`).
+CHECKED BY THE MANAGER: `sheet_rule.png` looked at (tiles 1-12 are held chords with a curve above and a curve below; 13-16 are
+his double slurs, a note moves and the curves tilt); `trace_lit_c.json` holds 348 two-note chord ties with 69 not right; the
+dry-run files hold 208 and 52 rows; `ae552181f` (2.668) IS an ancestor of main. No other count was recounted.
+- CAUSE (the trace's): each tie on a two-note chord is decided alone -- each end bound to one head by itself, tie-or-slur
+  from the two heads' separately read places -- so one tie needs four head readings and two bindings to be right. The
+  chord-level facts are used only by 2.672, which demands the same per-head readings again. PROCESS LESSON (the trace's):
+  ten rounds asked "which head, which place" per curve; the count that separates was never taken -- how many curves run
+  between two neighbouring chords, and where. THE BRIEF WAS WRONG ON ONE POINT (the manager's miss): 2.668 is landed.
+- THE COUNT (night record of 12-26): Litolff 69 of 348 two-note chord ties lost (Probe DM's 35/247 + 34/101), 67 on half-note
+  chords; Brahms 2 of 42 (stale 12-25 read). 2.672 was ON in the night record.
+- FIRST CAUSE, Litolff 69: GATHER did not trace the note's own curve 7; the tied note itself not written 2; ADJUDICATE refused
+  the kind from the read places 18 (`step_conflict` 8, `step_unread` 5, `step_between` 2, others 3); an end refused 13; bound
+  to another head 7; system end, EXPORT does not join 11 (seven in page 1 bar 48); tie bound right and the note under it
+  wrong 9; a quarter-note chord (Horn 101) 2.
+- 2.672 AGAINST THE LOST: 37 of the 67 have the chord's OTHER tie right in the file (19 of those with their own note right
+  too); 2.672 guessed 1 and the file still lost it. It is starved by its own demands: stem or head count not read at a
+  chord 17, the other note's place not read or not equal 8, no witness row 5.
+- LIKENESSES, BOTH WAYS (his truth): a tied chord note has its partner tied -- Litolff 348 of 348, Brahms 42 of 42. Two
+  curves, one at the top notes and one at the bottom, between neighbouring two-note chords: both tied 114 of 165 Litolff,
+  16 of 19 Brahms; held and not tied 0 of 203, 0 of 61; a note moves 1 of 189 (his double slur, page 2 Bassoons 69), 0 of 100.
+  The curve is rarely what is missing: 53 of 67 lost have both traced. Not separating: beyond the staff, lower note, chain
+  length.
+- THE RULE, in a musician's words. ONE: on one stem, when one note of a two-note chord is tied into the very next two-note
+  chord, the other note is tied too; never across two stems; never when the next event is not that chord. TWO: two curves
+  between two neighbouring two-note chords, one over the top notes and one under the bottom notes, are the chord's two ties
+  when the two chords are the same two notes or each curve runs level; never one curve alone; never where a note moves and
+  the curve tilts. INK: the curves and their level. BOX, NOT FINISHED: which note a curve sits at is head-box centres in the
+  dry run; "same two notes" is the notes' read places; one stem is ink where 2.672's row exists, box otherwise.
+- DRY RUN (pipeline rows, nothing built): ONE fires 23 on Litolff, reads 8, invents 0; Brahms fires 2, reads 2. TWO: 104
+  Litolff chord pairs, reads 13, invents 0; Brahms 26 pairs, reads 1. Together: Litolff reads 16, changes 0 right, invents 0;
+  Brahms reads 2, changes 0, invents 0. 14 more Litolff ties are reached but stay lost until the note under them is right.
+  CONTROLS THAT FAILED ONCE: TWO without its never invents 8 ties on his double slurs (page 2 Bassoons 69, 71, 79, 81); ONE
+  without "the very next event" invents a tie on Brahms page 1 Bassoon 10.
+- [6.8]: line 1 is counted from GATHER's saved curve rows, NOT from `claim_readout ink` (no page tool could run beside the
+  Brahms night) -- NOT COMPLETE; lines 2 and 3 as above. Lane size 16 (+14).
+- RETIRES OR SITS BESIDE: ONE replaces 2.672's place test, exact-two-boxes test and "already tied" test; TWO is new, in the
+  page binding before the `step_...` and `end_unbound` refusals.
+- NEXT MEASUREMENT: the 11 system-end ties need a traced export of pages 1-2 to name which EXPORT refusal drops each.
+- NOT VERIFIED: whether EXPORT writes each read (Horn 293's tie is dropped there today as "two voices"); Brahms is two pages
+  of a 12-25 read from before 2.672; three "already tied" refusals unexplained; curve-to-chord matching is the trace's own
+  geometry; its other sheets were not looked at.
+
+## LANE 2.687, ROUND 2 (filed 2026-12-26 23:24) -- THE STEM OF A NOTE FILED ONCE FROM ITS INK AT GATHER AND READ BY THE HEAD-STEM DECISION: BUILT OFF; THE GAIN HOLDS OFFLINE, BUT A FALSE SECOND STEM WRITES A NOTE TWICE, AND THE PROOF READ IS OWED
+
+Fable, isolated worktree, three hours; STAGED; three switches built OFF. Branch `lane-2.687` head `d7b9e438f` (code at
+`6bdb9645f`). CHECKED BY THE MANAGER: the branch head and its files (`note_stems.py` 497 lines, `note_ink.py`, the call sites in
+`stem_value.py`, `family_precision.py`, `gather.py`, `capture.py`, `record.py`, `reach.py`); the eight-line change to the
+shared, default-ON `ink_owner.py` (`ASKED_BY_THEIR_OWN_RULE`, skips claim rows whose source is `note_stems`); the both-ways
+table in `lane-2687/r2/an_m2_views.txt` matches the report line for line; crop `fl110.png` looked at (two beamed heads above
+the staff, each with a second upright running down through its ledger lines). No count was recounted.
+- CAUSE (the lane's): a false second stem at a head is not a harmless narrowing -- a head narrowed to "one head, two voices"
+  is written in BOTH voices. Brahms page 1 re-decided with the switches ON wrote 1078 notes against 1059 unset: 19 notes twice
+  in 7 bars (Clarinet bar 8 alone +9). Two causes, both mended in the ruling: a SIGN'S LEG (sharp, natural, a flat's back)
+  meets the head where a stem down would stand; and TWO VOICES A THIRD APART WITH MERGED HEAD INK, each head meeting both
+  stems through the other head. PROCESS LESSON (the lane's): the offline tables counted "decided -> narrowed" as safe; only
+  the WRITTEN FILE showed the cost -- a narrowing is a statement to the next stage.
+- MOVE 1, GATHER FILES THE STEM (`note_stems.file_page`; `Q.NOTE_STEM`, `Q.NOTE_STEM_AT`, a claim with owner stem). INK:
+  where the stem stands, the heads it touches and how, its free end, its tip. BOX: only to find the cell's stem row and
+  where a sign stands. Captured on saved gathers: Litolff 7 pages 3158 stems / 4978 heads joined / 118 heads with no stem;
+  Brahms 2 pages 1119 / 1651 / 408; Novello 3 pages 505 / 691 / 185. The claim is NOT registered in `claim_order.py`.
+- MOVE 2, THE HEAD-STEM DECISION READS THE ROW. Offline on his stemmed notes, today -> ink (Litolff | Brahms): decided ->
+  decided 3499 right + 44 lost | 1304 + 24; abstained -> decided 23 right + 3 | 7 right + 1 wrong; narrowed -> decided 33 | 8;
+  decided -> narrowed 28 right + 2 | 6 right; decided -> abstained 6 right + 2 wrong | 0. So 40 right notes lose their decided
+  stem; seven on Litolff page 3 (Flute 110 twice, Oboe 111, Bassoon 111, Trumpet 102-104) would be written in both voices --
+  on the crops those heads do carry a stem up and a stem down (two voices by his 2026-10-10 page fact).
+  The two new set-asides: `a_leg_of_the_sign_before_the_head` (fires on 22 of his heads, all decided right today; 0 of 176
+  true two-voice heads carry a leg) and `ends_a_head_short_of_this_head` (9 heads, Brahms page 1 ONLY -- one publisher).
+- MOVE 4, A BOX ON A STEM'S INK (`box_is_the_ink_of_a_note_stem`): refuses sign-class boxes Litolff 49, Brahms 6, Novello 1;
+  rest-class 2, 24, 7. Litolff page 9: 12 false flat boxes refused, 0 pitch changes. Brahms page 1: rests written 324 = 324.
+- THE TIP READER (front end only): his length right 3628 Litolff / 1251 Brahms; ANOTHER length where today is right 11 / 0 --
+  the bar for move 3 is NOT met on Litolff (halves read bare by head fill). Not wired.
+- FOR OTHER LANES: 2.690 -- 83 sign boxes sit on a joined stem's ink on Litolff, 7 on Brahms; 1 is bound to a note (page 9
+  Bassoon 297). 2.688 / Probe DL -- three boxes on the ink of two heads on one stem: Litolff 85, Brahms 6; the ink gives the
+  count but not which box is extra, so 2.688 owns the refusal. 2.685 -- a patch makes its walk start from the filed stem
+  (`far_chord_stem_walk_starts_from_the_filed_stem.patch`), not applied.
+- THE MANAGER'S RULING ON THE CUT-OFFS ([4.7]): the sign-leg rule rests on what the mark is (a sign's leg is not a stem) and
+  its shares are measured on two publishers; the head-short rule fires on Brahms alone. Neither has been looked at on Novello.
+  Round 3 checks both there before either may DECIDE; a rule that only one publisher shows stays off.
+- OWED BEFORE "READY": run 4 (Brahms page 1, three arms: the byte-identical unset proof against the pre-lane tree, and the
+  ON re-read after the two mends); `claim_readout ink` before and after; `staged.check` reads 259 with the lane (main 256):
+  the claim and the two quantities must be registered so it returns to 256; the claim-order and ink-gate test sets re-run on
+  the final code; Brahms Flute 9's lost quarter; the fast tier. A final read should cover Litolff pages 9, 3, 1, Brahms 1, 4,
+  one Novello page.
+
+## LANE 2.690, ROUND 1 (filed 2026-12-26 23:25) -- ONE PRINTED SIGN IS READ SEVERAL TIMES AND THE FILE STANDS ON ONE BOX'S STROKES: A "FLAT" WITH A BOWL TOO TALL AND A "SHARP" WITH UPRIGHTS TOO SHORT ARE NATURALS SQUEEZED IN A CHORD; THREE RULES BUILT OFF, 0 RIGHT CHANGED, 0 INVENTED
+
+Fable, isolated worktree, three and a half hours; STAGED (EVALUATE narrows, INFER chooses, EXPORT writes blue). Branch
+`lane-2.690` head `23d91a34f`; switches `OMR_SIGN_TWO_READINGS`, `OMR_FLAT_BOWL_TOO_TALL`, `OMR_SHARP_UPRIGHTS_TOO_SHORT`, all
+built OFF. CHECKED BY THE MANAGER: the branch head and the three switches in `consequences.py`, `evaluate.py`, `infer.py`,
+`export.py`; `lane-2690/r2/checks2.log` (`staged.check` TOTAL 256 with the three ON, reach / flow_map / docindex clean); the
+case-book lines of `run_A` to `run_G` (every arm: changes right 0, invents 0; the read counts below). The both-ways table and
+the split of the 71 were NOT recounted; no crop was opened.
+- CAUSE (the lane's): one printed sign is read several times -- its strokes, the detector's class, the page's whole-shape
+  reader, often two or three boxes of one ink -- and the file stands on the strokes of one box. The strokes reader calls one
+  upright with something low to its right a FLAT with no upper limit on the bowl, and two level uprights a SHARP without
+  asking how tall they are. A natural squeezed against its neighbour in a chord loses an upright or its stagger, is written
+  as a flat or a sharp, then carried along the bar and over ties. PROCESS LESSON (the lane's): the count by musical category
+  was true and useless; the reader's own figure on the row (bowl height, upright length) separated wrong from right exactly.
+- [6.8] LINE 1, both ways, on rows (tied boxed signs; right / wrong): a flat with a bowl under 1.6 spaces, Litolff 74 / 0,
+  Brahms 107 / 1 (Cello 9, 1.55); a flat with a bowl of 1.6 or more, 0 / 5, 0 / 0; a sharp on level uprights the longer 2.5
+  spaces or more, 68 / 0, 70 / 0; under 2.5, 0 / 2 (Bassoons 49, 52), 0 / 0. LINE 2: a flat's bowl is small and a sharp's
+  uprights are tall; one upright with a bowl far taller than a flat's, or two level uprights no taller than a natural's, is
+  not surely that sign -- where the detector names another sign the note is blue with both spellings, the detector's first,
+  and the notes taking that sign follow. NEVER plain; never where the detector agrees or names nothing; never two boxed signs
+  on the note; never a key-signature mark; never on the whole shape alone (Probe DG's dead rule). LINE 3, case book: the
+  bowl rule reads 4 on the whole Litolff drawer (Violin 101 A5, Violin 168 A4, Oboe 170 A5, Oboe 300 A5) and moves 3 carried
+  notes; the short-uprights rule reads 1 (Bassoons 49 B2 and its tie); the two-readings rule reads 2 Litolff and 1 Brahms
+  (Clarinet 69 C#6); every arm changes 0 right and invents 0. All are blue today with the wrong sign first: no new blue.
+- THE 71 LOST LITOLFF SIGNS BY WHERE THE SOURCE SIGN WENT: (a) lost upstream 32 -- 13 seen but tied to no note, 19 tied but
+  named another kind (my rules reach 18's rows; left Bassoon 170, Clarinet 221, Oboe 283, Clarinet 283); (b) read right and
+  still lost 23 -- 12 an open sign with the key's spelling first, 6 two differing boxed signs on one note, 5 where the tie
+  did not carry the sign; (c) his note needs no sign 16. Brahms 5.
+- WITH 2.669's THREE RULES (the lane ran them on the 33 admitted lost bars): theirs alone 9 reads + 8 moved, 0 right changed;
+  with these added 13 reads + 10 moved. Brahms 0 against 1. Their rule 3 alone turns the WRONG A-flat 5 at Violin 101 from
+  blue to plain -- sent to 2.669 to check.
+- THE MANAGER'S LIKENESSES, COUNTED: raised signs lost more TRUE on Litolff (natural 9.0%, sharp 15.7%, flat 3 of 90);
+  transposing parts TRUE (19.5% against 7.7%); inherited more than printed TRUE (11.3% against 7.2%); chords with two signs
+  TRUE (18 of 105 against 6 of 240); the system's first bar FALSE (1 of 13); a misread key signature FALSE.
+- INK: that the strokes' sign is doubtful (bowl height, upright length). BOX: which sign is shown first (the detector's
+  class), hence blue. CONVENTION ASSUMED: a flat's bowl about 1.25 spaces, a sharp's uprights about 3. FALSIFIED BY a true
+  tied flat of 1.6 or more or a true sharp under 2.5 (none in 319). NOT CONFIRMED on a third publisher, so the rules only
+  narrow.
+- THREE PATCHES PROPOSED, NOT APPLIED (`lane-2690/patches/`): two inside 2.669's function (the second pass keeps INFER's
+  choice; a two-signs guard) and the same two size tests at the source in GATHER (needs a gather).
+- NOT RUN: the fast tier, any gather or page read, lane_report; the short-uprights rule on the whole drawer; Bassoons 50-55
+  following over ties in a written file. STALE: case book v1 is the 12-25 gathers.
+
+## LANE 2.686, ROUND 1 (filed 2026-12-26 23:39) -- NOTE LENGTHS: THREE RULES BUILT OFF -- THE BAR CHOOSES BETWEEN TWO LENGTHS (BLUE), TWO FLAG BOXES ON ONE STROKE ARE ONE FLAG, A DOT'S TAIL IS NOT A SECOND DOT; 10 BARS MOVE TO RIGHT ON THE CASE BOOK, 0 RIGHT LOST
+
+Opus, isolated worktree, four and a half hours; STAGED. Branch `lane-2.686` head `5fd1f386a`; switches
+`OMR_BAR_FILLS_WITH_EITHER` (INFER, `inferences.py`), `OMR_ONE_FLAG_ONE_STROKE` (ADJUDICATE, `adjudicate_duration`),
+`OMR_DOT_TAIL_IS_NOT_A_DOT` (ADJUDICATE, `rhythm._attached_dots`), all built OFF. CHECKED BY THE MANAGER: the branch head;
+`lane-2686/chunks.log` -- every arm "changes right 0"; the moved items read line by line for the all-three Brahms arm
+(Timpani 8, Violin II 12, Cello 78, Viola 63) and rule (a)'s Litolff arm (Violin 156, 168, 152, Cello 273, and the one
+"invents": Violin 168 A4 written A-flat 4); `bytes.log` ends BYTESDONE; `check_on.log` TOTAL 256. Nothing else recounted.
+- CAUSE (the lane's): each target bar was a note left narrowed between two lengths for one of three reasons -- guards that
+  asked the wrong question ("a box was refused" meant any box at all; "not one voice" also fired when the voices reader gave
+  up only because this note's own line could not be summed); flag BOXES counted instead of ink (two boxes on one stroke
+  counted as two flags); a dot's tail counted as a second dot. The fixes connect existing facts. PROCESS LESSON (the lane's):
+  its scratch traces called the rules directly and never went through the harness's check of each rule's declared inputs and
+  reason words; the first whole book run errored for that reason.
+- (a) THE BAR CHOOSES (owner: CLAUDE.md [4.3] second exception, Sean 2026-12-26 "Whichever fills only Blue"): where every
+  other note of the bar is settled, one voice, the meter printed, and the note's own marks leave exactly two lengths, write
+  whichever fills the bar, blue, carrying both. NEVER a third length; never against a settled chord-mate on its stem; never
+  on a verdict itself built from this note's length; never moving a settled note; never where neither fills; never adding a
+  dot nobody printed. INK: the stem test (a refused box's own upright, touching a head's ink) and the crop test. Reads 6 of
+  the 8 expected: Brahms Timpani 8, Cello 78; Litolff Violin I 156, 168, 152, Cello 273; 0 right lost. UNCOVERED, for the
+  ledger by its own cause: Violin I 168 beat 0 is now written A-flat 4 for his A 4 -- the length is right, the flat was
+  already decided in the unset arm by `apply_printed_accidental` from a natural read as a flat (lane 2.690's bowl rule reads
+  this very note). Not reached: Horns 59 (meter carry not corroborated in the saved read), Litolff Bassoon 110.
+- (b) ONE FLAG, ONE STROKE: two flag boxes on one stroke of ink are one flag; where the stem's tip cannot be counted, a flag
+  no longer along its stem than the page's own one-hook flags is one hook, blue, the sixteenth carried beside it. NEVER a
+  level from the class name; never a sixteenth from length alone. Owner: Sean 2026-10-09 "Count the hooks and if you can't
+  count use the fact that there is a hook to help later deduction". Reads Brahms Violin II 12 F4 and Oboe 9 G5, B4 (and
+  removes 3 wrongly written extras); 0 right lost. No real two-hook flag was found to measure the other side, so it only
+  ever writes blue. It is the fallback of 2.687's hook count per stem: ONE reader in the end.
+- (c) A DOT'S TAIL: one round of dot ink is one dot, however many boxes cover it (owner: Sean 2026-12-08). Brahms Viola 63
+  wrong -> right (1.75 -> 1.5, E4 restored, slur mended); 20 twin-dot and stacked-dot controls unchanged. Probe DL's Litolff
+  Bassoons 52 and Horn 88 are NOT read: each is a lone speck with no stroke of its own (2.663 rule C, not built here).
+- TESTS: its own 15 + 14 (real fixtures, slow) pass unset and ON; the unset arm is byte-identical on six slices;
+  `staged.check` 256 with all three ON. WITH (a) ON, SIX TESTS OF `test_staged_bar_two_lengths_2_597.py` FAIL: each asserts
+  the old never (never the shorter length, never a stemmed note), which his 12-26 ruling widened. The manager's ruling: the
+  2.597 file keeps those six with (a) explicitly unset, and gains the ON-arm twins asserting blue with both lengths carried
+  -- sent back to the lane as a small fix before it is "ready".
+- THE LANE'S QUESTION ("can one curl a little longer than usual be a sixteenth?") IS ANSWERED BY HIS 2026-10-09 RULING ABOVE
+  (count the hooks; where they cannot be counted, pass the hook on and let the bar help): held as his answer, no tile.
+- NOT RUN: the fast tier, any page read. STALE: case book v1 (12-25 gathers). A final read should cover Brahms pages 1, 4,
+  Litolff pages 5, 8, 9 and one control.
+
+## THE 2026-12-26 RE-GATHER, BRAHMS HALF: THE COMPARISON AGAINST THE 12-23 NIGHT (filed 2026-12-27 00:35)
+
+A measurement (Sonnet agent), no code. Records `brahms1-breitkopf-mvt1-whole-20261226-night` (re-run on main 841a0df25, ended
+00:04, rc 0, 501 minutes) against `...-20261223-night`, Brahms imslp317803 pages 0-26, both exported by ONE tree (87281cb21),
+one whole-record load each, one after the other (peak 18 GB), scored on his answered pages 1, 4 and 5 (202 + 280 + 80 bars).
+Files `/private/tmp/claude-501/s/939606582134/scratchpad/night-1226-brahms/` (`run.sh`; `truth/byplace/cmp.txt`,
+`truth/byplace/score.{new,old}.txt`; `ledger/c_new/table.txt`, `ledger/c_old/table.txt`;
+`regather-report/report/report.report.md`; `new/traced/whole.musicxml`, `old/traced/whole.musicxml`). CHECKED BY THE MANAGER:
+the compare's by-kind lines and the new score's totals read from the files; the cause table's top rows; his page-5 truth
+opened. The old totals and the change report's figures were NOT recounted. A CHANGE REPORT, NOT A VERDICT, outside his pages.
+STALLS: `worker silent for` 0, `session job failed` 0, `crop abandoned` 0.
+
+**His bars, old -> new (pages 1, 4, 5).** pitch right 1660 -> 1673, wrong 32 -> 23, unread 27 -> 23; length right 1675 -> 1679,
+wrong 14 -> 14; rests right 612 -> 613; extra notes 27 -> 26; ties right 201 -> 204, unread 17 -> 14; slurs right 87 -> 90,
+wrong 51 -> 49; dynamics right 92 -> 100, wrong 32 -> 27, unread 13 -> 9; words 47 / 10 / 11 unchanged; staccato right
+194 -> 195, wrong 34 -> 24; accents right 6 -> 13; hairpins right 71 -> 72. Pitch right / wrong per page, new (old): p1
+605 / 8 (601 / 10); p4 734 / 4 (730 / 7); p5 334 / 11 (329 / 15).
+
+**His judged answers.** Notes, lengths, rests, ties: RIGHT -> WRONG 0. The compare lists 5 marks right -> wrong, ALL on page 5
+bars 83-84 (Flute 84 an `ff` and a slur, Clarinet 84 an `ff`, Trumpet 84 an `fp`, Oboe 83 an `f`): the old file wrote nothing
+there and the new file writes a mark. HIS PAGE-5 ANSWERS DO NOT COVER MARKS THERE (68 of the page's 80 bars carry no marks
+list at all -- his answer did not sweep marks), so these are NOT judged answers gone wrong; whether each mark is printed was
+not checked on the page. A SCORER GAP, for the ledger: a mark written in a bar whose answer did not sweep marks is counted
+"extra" instead of "cannot see". One unwritten -> wrong: p4 Clarinet bar 69 beat 0, his C#6, written C6 blue (lane 2.690's
+two-readings rule reads this note).
+
+**Loss ledger by cause, new (old), first + hanging.** First losses 307 -> 270. Slur not joined or bound otherwise 70 (67);
+note length 14 + 40 (same); staccato 35 (46); dynamic written where none is printed 23 (24); words 23 (22); hairpin 19 (20);
+head a line or space off 3 + 15 (6 + 17); tie not joined 16 (16); accent 10 (17); rest lost or wrong 8 + 8 (9 + 8); head's
+ink taken by another mark 2 + 12 (3 + 13); sign never read 3 + 4 (7 + 9). Page 5 is doubtful as a whole: both files report 80
+written notes standing in none of his boxes there and its slurs score 34 wrong against 2 right -- a placement question, open.
+
+**Change report, whole movement.** Red bars 84 -> 81; bars written plain 5,954 -> 5,877, with guesses 1,144 -> 1,224; notes
+written 16,258 (+6); blue 1,705 (+107), of which blue dynamics 61 -> 117; DOTS WRITTEN 2,169 -> 1,888 (-281) with dots
+abstained +50 -- not explained, to be traced before the next landing touches dots; articulations written +53.
+
+**NOT RUN.** `note_journey` (not on main); nothing was checked on the printed page; per-page unread not tabulated.
+
+## LANE 2.669, ROUNDS 1-2 (filed 2026-12-27 00:36) -- ACCIDENTALS: A SIGN THE STROKES READ GOES BEFORE THE KEY, AND A SIGN PRINTED ON A DOUBLING STAFF IS BORROWED, BOTH BLUE; 12 LOST LITOLFF NOTES READ ON THE CASE BOOK, 0 RIGHT LOST; NOT READY (TESTS FROM REAL CASES OWED)
+
+Opus, isolated worktree, seven hours; STAGED. Branch `lane-2.669` head `3a71ad9bd`; switches `OMR_SIGNED_SPELLING_FIRST`,
+`OMR_OTHER_STAFF_SIGN`, `OMR_SIGN_HEIGHT_FROM_INK`, all built OFF. CHECKED BY THE MANAGER: the branch head and the three
+switches in `consequences.py`, `evaluate.py`, `infer.py`, `export.py`, `adjudicators/ownership.py`, `other_staff_sign.py`,
+`reach.py`, `docs/flags-2026-09.md`; `lane-2669/bytes_cmp.txt` ends IDENTICAL; `check_on.txt` TOTAL 256; the book logs' summary lines (Litolff reads 7, 8 and 12 by arm, every arm changes right 0, invents 0; Brahms 0 on all seven arms). The case-book numbers below are the lane's, NOT recounted.
+- CAUSE (the lane's): the sign was read, but its reading never reached the spelling. An ink reading of a sign that stays
+  narrowed leaves the key rule the only one that speaks, so the key's spelling is written plain; and where a staff's own sign
+  was unread, nothing borrowed the same sign printed on another staff in that bar. PROCESS LESSON (the lane's): its first
+  rule-3 fix was right for one judged case and wrong for another (Litolff Violin 101's wrong A-flat went from blue to plain);
+  the case book caught it in minutes where a page read would have cost hours.
+- RULE 1, THE SIGNED SPELLING FIRST (owner: Sean 2026-12-26 15:36 "a blue note with a sign seen before it shows the spelling
+  with the sign first"; the page fact that a sign holds to the end of the bar): where the strokes read a sign before the
+  note but the reading stayed open, the key does not decide; the note takes the signed spelling, blue, the key's spelling
+  beside it, and later notes on that line in the bar follow, blue. NEVER plain; never over a written sign or a DECIDED
+  answer. INK: the sign's kind; BOX: the order along the bar. Alone: Litolff reads 7 (p1 Oboes 21; p3 Viola 84, Clarinet
+  101; p5 Clarinet 155; p7 Clarinet 223, Oboe 231, Violin 229), 0 right lost, 0 invented; Brahms 0 of 20.
+- RULE 2, ANOTHER STAFF'S SIGN (owner: Sean 2026-12-25 "then we can do the other stave accidental lane"; the DECIDED part
+  transposition of 2.671): where another staff plainly prints a sign on the same sounding note, a blue or open note takes it
+  in that bar; a note the key spelled plain takes it only at the same beat. NEVER from a blue witness, two witnesses that
+  disagree, a letter sounding two ways in the bar, a kind the note's own ink did not name, a head with two boxed signs of two
+  kinds, or a staff whose transposition is not DECIDED. "The same beat" is now two events each the other's nearest, within
+  three quarters of a staff space. Alone: Litolff reads 8 (p1 Oboes 21, Clarinets 18; p5 Clarinet 149, 155; p9 Clarinet 296,
+  302; p7 Bassoon 221, Oboe 231), 0 right lost, 0 invented; Brahms 0. CONVENTION ASSUMED: doubled parts sound the same note
+  / WHAT WOULD FALSIFY IT: an independent line on another staff at that beat spelling the letter differently / NOT CONFIRMED
+  -- so it writes blue only.
+- RULE 3, A SIGN'S HEIGHT FROM ITS OWN INK (owner: Sean 2026-12-26 17:12): after the guard that keeps Violin 101 blue it
+  changes NOTHING on the book. The manager's ruling: rule 3 is left out of the lane's final read and landing; its one known
+  gain (Clarinet 155 G-sharp) goes back to the loss ledger with the Violin 101 pair as its both-ways case.
+- TOGETHER: Litolff reads 12 plus 8 other notes and ties, 0 right lost, 0 invented; of Probe DN's 27 lost chord signs the
+  rules read 10. NOT READ, by cause, for the ledger: a box sign of the wrong kind written DECIDED (8: Bassoons 49, 52, Oboe
+  170, Bassoon 170, Oboe 283, 300, Clarinet 283, 221 -- lane 2.690's ground); two boxes of two kinds (1); the key does not
+  alter that letter (1); no sign verdict on his note (5).
+- CHECKS (the lane's): unset arm byte-identical on a Novello page; `staged.check` 256 with the three ON; 127 tests pass ON
+  and unset. NOT DONE: its 9 tests are hand-built logs, not cut from real judged cases ([2.7]) -- sent back as a small
+  round; the stage-table reach. NOT RUN: the fast tier, any page read. Final read: full-size Litolff 1, 3, 5, 7, 9, control
+  2; Brahms 1; one Novello page -- run together with lane 2.690 on one merged tree.
+- ITS TWO QUESTIONS ARE HELD AS ALREADY ANSWERED: the natural-before-the-key question by his 12-26 15:36 answer above; the
+  doubling question is the lane he named on 12-25 and 12-26, written blue. No tile.
+
+## PROOF RUN 12-27, BATCH 1 (filed 2026-12-27 02:35) -- LANES 2.684, 2.688, 2.685 READ ON ONE MERGED TREE, FULL-SIZE LITOLFF AND NOVELLO: HIS ANSWERS RIGHT -> WRONG 0 ON EVERY ARM; BRAHMS STILL RUNNING
+
+Opus conductor, no code changed in any lane. Tree `proof-run-1227` 105e72c63 (main 87281cb21 + 2.676, 2.679, 2.688, 2.684,
+2.685), pushed. Files `/private/tmp/claude-501/s/939606582134/scratchpad/proof-run-1227/` (`SUMMARY.txt`, `status.txt`,
+`truth/`, `arms/`, `check.*.log`, `tests.*.log`, `crops/`). CHECKED BY THE MANAGER: `SUMMARY.txt` holds no right -> wrong line
+on any arm and exactly three distinct "unwritten -> wrong" items, all blue (below); the per-lane gains were NOT recounted.
+- HOW IT WAS READ (the conductor's choice, a departure from the brief): no new gather. Each page of the 12-26 night record was
+  RE-DECIDED per arm (GATHER on main has not changed since that record but for 2.678's crash fix). Lane 2.685's stem walk was
+  filed on the rebuilt rows from the page's own 600 dpi picture, as `gather.py` calls it, NOT by a fresh gather with its switch
+  ON -- so 2.685's GATHER wiring is proved only by its own tests, and the next full re-gather is its first real one. Novello 8
+  is the 12-25 gather re-decided. Every switch unset: Litolff page 1 byte-identical to main.
+- 2.684 (unread notes written red): 6 of his notes now right (Bassoon 111 B-flat 3 x3, Bassoon 112 E-flat 3 x3); nothing
+  newly wrong.
+- 2.688 (a refusal measures one head's ink): 10 items now right (Oboes 48 G5 with length and tie, Oboe 95 A-flat 5, Horn 87
+  C4, Clarinet 154 A4, Horn 234 D5, Horn 86's tie). Newly written and wrong, blue, unwritten before: Flutes 51 F6 for his
+  E-flat 6; Horn 87's tie.
+- 2.685 (far chords by the stem walk): 6 notes now right (Flutes 45, 46, 52 C6, Bassoon 209 D-flat 4, Flute 229 B natural 5,
+  Flute 288 C6) and three ties; newly written and wrong, blue: Flutes 45's tie.
+- ALL THREE ON: the union of the singles, and one thing only together -- Flutes 51 comes out RIGHT (E-flat 6): 2.685's walk
+  places the head 2.688 newly writes.
+- OWED BEFORE THE LANDING (small, none changes a written file): 2.688's switch check treats anything not listed as off as on
+  (`test_flag_default_direction` fails); 2.685's INFER rule `far_chord_third_by_stem_walk` has no row in
+  `rule_kinds.INFER_RULES` (`test_ink_rules_page` fails); `test_note_journey_2_679` far_note_two_readers fails once 2.685 is
+  merged (2.685 widened what the position reader asks for); `staged.check` reads 257 unset and ON (flow_map 15 -> 16, 2.685's
+  new quantity) and must return to 256. NOT EXPLAINED: under 2.688 the whole-file counts move +1 red bar and +3 blue even on
+  pages whose own bars do not change (an opening bar of another page, carried in every slice) -- to be named before landing.
+- NOT RUN: Brahms 4 (2.685) and Brahms 1 (2.688's control) -- running one at a time, a Brahms page re-decide peaks near 16 GB;
+  a fresh gather with 2.685 ON; the fast tier.
+
+## LANE 2.697, ROUND 1 (filed 2026-12-27 02:54) -- A CHORD'S TWO TIES READ AS A PAIR: 11 TIES AND 1 PITCH MOVE TO RIGHT ON LITOLFF, 0 RIGHT LOST, 0 INVENTED; BRAHMS 0; BUILT OFF, BLUE ONLY
+
+Fable, isolated worktree, four hours; STAGED, ADJUDICATE. Branch `lane-2.697` head `3e0b653c6`; switch
+`OMR_CHORD_TWO_TIES_READ_AS_A_PAIR` built OFF; new module `chord_tie_pair.py`, one call in the page binding of
+`adjudicators/ownership.py`, rule ONE inside 2.672's files. CHECKED BY THE MANAGER: the branch head and switch; the lane's
+per-page result files `lane-2697/runs_final/*.{unset,both}.json` RECOUNTED item by item against each other -- wrong -> right
+11 ties (p2 Horns 53, 54 C5; p3 Horn 101 G3 and G4, 102 G3, 103 G4; p7 Flute 244 F5; p9 Oboe 293 F5 and G5, 294 G5) plus
+Oboe 296's F-sharp 5 tie (seen -> right) and Oboe 297's pitch (wrong -> right); one unread -> wrong, blue (Oboe 297's onward
+tie written "not tied"); NO item leaves right on any of seven Litolff, two Brahms and three Novello pages. The one-rule arms,
+the tests and the checks are the lane's, not recounted.
+- CAUSE (the lane's): each tie of a chord was decided alone, so one bad head or one refused curve lost a tie its partner had
+  already proved. PROCESS LESSON (the lane's): Trace DP's dry run read the WRITTEN file, where the chord is already
+  assembled; read from ink the rules reach 10 of its 16 Litolff ties and 0 of 2 on Brahms -- a dry run on the file overstates
+  what an ink rule reaches.
+- RULE ONE (inside 2.672): a chord's second tie may follow its partner's, read from the curve's own ends and the heads' own
+  ink. RULE TWO (new): two curves standing level at two neighbouring two-note chords, one above and one below, are the
+  chord's two ties where per-head reading refused. BOTH WRITE BLUE with tied / not tied carried ("runs level" is a cut-off
+  seen on two publishers only, [4.7]). NEVERS, each proved on a real row: never where the binder already reads a slur
+  (Litolff Bassoons 71, 81; without the never TWO invents two ties on his double slur at Bassoons 73); never a tilting curve
+  (stops 2 invented ties, costs 8 true ones where a head's line or space was unread or one off); never a second tie on two
+  notes another curve already ties; never over a decided tie; ONE without its nevers invents a tie at Brahms Bassoon 10.
+- INK OR BOX (the lane's): which note a curve sits at, which heads make the chord, a head's line or space, the shared stem,
+  level or tilting, a note between -- INK; a rest between -- BOX (can only make the rule abstain).
+- [6.8] line 1 (the reader's own rule): Litolff 26 places, 15 lost, 7 right, 4 not both tied in his truth; Brahms 1 place,
+  right. THE INK-CLAIM HALF ON FULL-SIZE LITOLFF IS OWED: `claim_readout ink` has no cell map for that plate until lane
+  2.689 lands. Novello pages 4, 5, 8: nothing written; two whole-note chords on page 8 not read (the lower tie lies along a
+  staff line and was never traced) -- no third-publisher confirmation.
+- LEFTOVERS BY CAUSE, for the ledger: a note at one end written on the wrong line or space (Flutes 52, Horn 103, Violin 156,
+  Horn 168 -- Flutes 52 is one lane 2.685 now places); no stem read by ink at a chord (Flute 294, Brahms Flute 11); a rest
+  box on the next chord's ledger lines (Brahms Bassoon 71); a third inked box on a stem (Bassoon 251, Horn 293); a chord
+  column not read as two heads (Clarinet 158); an accidental unknown to the binder (Clarinet 94); a tie across two voices
+  refused by the file (Flute 251); a tie along a staff line never traced (Novello 8).
+- CHECKS (the lane's): 47 lane tests and 2.672's 26 pass; 209 registry, flag and wiring tests pass ON and unset; unset arm
+  byte-identical (Litolff 3, Brahms 1); `staged.check` 256 ON and unset. NOT RUN: the fast tier, a page gather, the judged
+  replay beyond Litolff page 3, the arm with the other built lanes ON (asked of proof run batch 2).
+
+## PROOF RUN 12-27, BATCH 2 AND THE BRAHMS PAGES (filed 2026-12-27 06:43) -- LANES 2.686, 2.669, 2.690 ALONE AND TOGETHER, THEN EVERY BUILT LANE ON WITH 2.697: HIS ANSWERS RIGHT -> WRONG 0 ON EVERY ARM AND PAGE; 68 WRONG -> RIGHT AND 48 UNWRITTEN -> RIGHT WITH ALL ON
+
+Opus conductor; no lane code changed. Tree `proof-run-1227b` 1ed7b188e (proof-run-1227 + 2.686 cda71a5d7, 2.669 3a71ad9bd,
+2.690 23d91a34f, and 2.697 3e0b653c6 for the last arm), pushed. Pages: full-size Litolff 1, 2, 3, 5, 7, 8, 9; Brahms 1, 4;
+Novello 8. Files `/private/tmp/claude-501/s/939606582134/scratchpad/proof-run-1227b/` (`SUMMARY.txt`, `status.txt`,
+`tests.summary`, `check.*.log`, `truth/page.*.txt`, `crops/`). CHECKED BY THE MANAGER: `SUMMARY.txt` holds no right -> wrong
+line on any arm; its newly-wrong lines are the six below; `check.bothon.log` TOTAL 257. The gains were NOT recounted.
+- HOW IT WAS READ: every arm RE-DECIDED the saved page slices of the 12-26 night records; no page was gathered.
+  `OMR_FLAT_BOWL_TOO_TALL` is read only in EVALUATE, INFER and EXPORT (the manager's brief wrongly called it a GATHER
+  reader). Unset arm byte-identical to batch 1's base (Litolff 1), again after the 2.697 merge.
+- 2.686 ALONE: Brahms 1 21 items to right (Oboe 9 rebuilt, Violin II 12 F4, Timpani 8 C3); Brahms 4 10 to right (Viola 63,
+  Cello 78); Litolff 2, 5, 8 nine items unwritten -> right; red bars fall by 1 on Litolff 8 and Brahms 4. Newly wrong, blue:
+  Litolff 5 Violin 168 A-flat 4 for his A4 -- with 2.690 also on it reads A4, right.
+- 2.669 ALONE (rules 1 and 2 only): 24 to right, all blue (Litolff 1 Oboes 21, Clarinets 18; pages 3, 5, 7, 9); newly wrong,
+  blue: Litolff 9 Clarinet 298 G-sharp 4 now written, its tie not. Brahms 1: nothing of his moves.
+- 2.690 ALONE: 19 to right (Litolff 2 seven pitches and five unwritten notes; pages 3, 5, 9); nothing on Litolff 1, 7, 8 or
+  Brahms 1. Brahms 4 Clarinet 69 C -> C-sharp 6 blue (the one note the Brahms night wrote wrong) in the all-on arm.
+- 2.669 + 2.690: exactly the sum of the two.
+- FIRST BATCH ON BRAHMS (2.685 on page 4, 2.688 on page 1, all three on both): the written file does not change. Brahms
+  Bassoon 62, which lane 2.685 counted as a note it puts right on its own saved rows, does NOT come right on this read.
+- EVERY BUILT LANE ON WITH 2.697: 68 wrong -> right, 48 unwritten -> right. 2.697 adds 14 ties (Litolff 1 Flutes 44; 2 Horns
+  53, 54; 3 Horn 87, 101 twice, 102, 103; 7 Flute 244; 9 Oboe 293 twice, 294, 296, Clarinet 298) and two pitches that follow a
+  tie (Oboe 297 F-sharp 5, Clarinet 299 G-sharp 4) -- Horn 87's and Clarinet 298's ties, newly wrong under 2.688 and 2.669
+  alone, come RIGHT with it. NEWLY WRONG WITH ALL ON, none of them right before: Litolff 1 Flutes 45 C6 tie (blue, 2.685);
+  Litolff 9 Oboe 297 F-sharp 5 tie (blue, 2.697); and ONE PLAIN: Litolff 1 Flutes 45 E-flat 6 tie -- the base showed an open
+  arc there (marked), the all-on file writes "not tied" plain. For the loss ledger by its cause (a seen arc answered "not a
+  tie" without a mark), and for 2.697's next round.
+- THE +1 RED / +3 BLUE UNDER 2.688 on pages whose own bars do not change is in bars carried into every slice: Oboe 170
+  (gains red and blue), Flute 170 (loses red), Clarinet 450 (red -> none), Bassoon 450 and Clarinet 470 (+blue).
+- OWED BEFORE THE LANDING (registry only): rows in `rule_kinds` for 2.669's `narrow_by_another_staffs_sign` and 2.690's
+  three rules and 2.685's stem-walk rule; `test_every_guess_shown_2_410`'s list lacks 2.685's `far_chord_walk_guess_of`;
+  `test_flag_default_direction` (2.688); the note_journey far-note test; `staged.check` 257 -> 256 (flow_map, 2.685's new
+  quantity). 2.669's later head ab9bf85fc (tests cut from real cases, docstrings) is not yet in the proof tree.
+- NOT RUN: the fast tier; any fresh gather (so 2.685's GATHER wiring has no real gather yet); Brahms 4 for 2.669 / 2.690
+  alone; nothing was looked at on the printed page. The scored arms' working records were deleted to keep disk above the
+  stop line; the written files and score files remain.

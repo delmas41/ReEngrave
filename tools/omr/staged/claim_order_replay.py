@@ -178,6 +178,7 @@ def reread(rec: Dict[str, List[dict]], plate: str, page: int) -> Tuple[Dict[str,
     from .record import Log
     from .review import rerun as RR
     t0 = time.time()
+    LR.check_edition(plate, rec.get("observations") or (), "the slice replayed for %s p%d" % (plate, page))      # ROADMAP 2.689: never a pocket slice on the full-size page
     pdf = LR.LIB / LR.PLATES[plate]["pdf"]
     [(pws, cells)] = CM.load_prepared(pdf, [page])
     t1 = time.time()

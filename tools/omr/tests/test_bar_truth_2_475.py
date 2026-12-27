@@ -162,6 +162,10 @@ def test_a_plain_file_with_no_stamps_is_not_checked_never_a_zero(capsys, tmp_pat
     f.write_text(plain)
     import pytest
     from unittest import mock
-    with mock.patch.object(BT, "load_truth", return_value=truth):
-        assert BT.main(["compare", str(f), str(f), "--plate", "litolff"]) == 1
+    full = {("litolff-fullsize", p): v for (_pl, p), v in truth.items()}
+    with mock.patch.object(BT, "load_truth", return_value=full):
+        assert BT.main(["compare", str(f), str(f), "--plate", "litolff-fullsize"]) == 1
     assert "NOT CHECKED" in capsys.readouterr().out
+    # ROADMAP 2.689: the command line refuses the pocket plate in plain words (never a full-size file against pocket truth)
+    assert BT.main(["compare", str(f), str(f), "--plate", "litolff"]) == 2
+    assert "POCKET Litolff" in capsys.readouterr().err

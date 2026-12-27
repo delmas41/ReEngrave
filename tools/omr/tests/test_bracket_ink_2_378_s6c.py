@@ -156,7 +156,10 @@ def _page(plate, page):
     from tools.omr.staged import gather as G
     from tools.omr.staged import lane_report as LR
     from tools.omr.staged import page_strokes as PST
-    pdf = LR.LIB / LR.PLATES[plate]["pdf"]
+    from tools.omr.staged import plate_map as PM
+    # ROADMAP 2.689: lane_report's `litolff` plate is now the full-size scan; these saved slices were cut from the POCKET scan, so the
+    # page they are replayed on is pinned to it (a slow test of a pocket-only fact, listed for the manager; never re-pointed silently)
+    pdf = (LR.LIB / PM.LITOLFF_DIR.split("/", 1)[1] / PM.PDFS[PM.POCKET]) if plate == "litolff" else LR.LIB / LR.PLATES[plate]["pdf"]
     [(pws, cells)] = CM.load_prepared(pdf, [page])
     local = G._system_local(pws.staves)
     rec = LR.load_slices(SLICES / plate / ("p%d" % page))

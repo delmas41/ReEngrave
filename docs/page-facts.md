@@ -335,6 +335,23 @@ machine-readable form.
   never by distance). NOT built: the two-voice rule above (ROADMAP 2.694). OPEN, not put to him:
   a dynamic under a staff that RESTS in that bar while the staff below plays
   (3 on those pages; written on the resting staff today).
+  **Two dynamics in one gap may belong to different staves: each goes with the part that comes in at it** (Sean,
+  2026-12-26, shown Brahms page 1 bars 12-14, Flutes down to Contrabassoon, the four `p`s of bar 13 boxed and lettered --
+  D under the Oboes, A at the left and B at the right between the Clarinet and Bassoon staves, C under the Bassoons -- and
+  asked which are the Bassoons': *"D is oboe. A is clarinets. And C and B are bassoons."*; SCOPE: that bar). A and B
+  stand in the SAME gap over a Bassoon bar of two voices: A, at the Clarinets' entering note, is the Clarinets'; B, over
+  the Bassoons' upper voice where it comes in, is the Bassoons'. OURS, not confirmed: the 2026-12-26 rule above ("the top
+  voice of the measure below") takes a gap dynamic only where that upper voice has a note beginning at the dynamic's
+  place; a gap dynamic standing at the upper staff's own note stays the upper staff's (lane 2.694's count: of 19 Litolff
+  gap dynamics over a bar of two or more voices his truth moves none to the staff below alone).
+  **A dynamic is printed only where it changes or a part comes in; the same dynamic is not restated for a part that has it**
+  (Sean, 2026-12-26, asked whether a dynamic between two staves goes to whichever part comes in at that spot:
+  *"It depends on if a part comes in and whether or not that same dynamic has already shown up before. If a flute has come in earlier in 3 bars before it has a dynamic marking, and then 2 oboes come in different parts, and there's 2 Ps there, I would generally think that it is because that it belongs to they both belong to the oboes, because there's no reason to restate the same dynamic marking. You only add one if it changes."*;
+  SCOPE: general, HEDGED -- "generally"). So of two like dynamics standing where parts come in, neither is the part's
+  that already carries that dynamic: both belong to the parts coming in. OURS: whose dynamic a gap mark is turns on two
+  things read from the page -- which part has a note BEGINNING at the mark, and which dynamic each part is already
+  carrying; it is a prior that may order or narrow two candidates and mark the choice, never decide plain by distance
+  (lane 2.694 round 2 counts it both ways before anything is wired).
   **A part coming in after rests has its dynamic restated; a part already playing carries the one it has** (Sean,
   2026-12-26, shown full-size Litolff page 1 Clarinets and Bassoons bars 17-19 -- `p cresc.` printed between the two
   staves, only `cresc.` and `f` under the Bassoons -- and asked whether the Bassoons have a `p` in bar 18:

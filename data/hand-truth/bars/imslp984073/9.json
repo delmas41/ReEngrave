@@ -3240,7 +3240,7 @@
     ]
    },
    "events": "G2/2",
-   "marks": "fermata@0 pp@0 tr@0",
+   "marks": "fermata@0 tr@0",
    "note": null,
    "kinds_complete": [
     "notes",
@@ -3255,9 +3255,9 @@
    ],
    "answer_ref": {
     "file": "benchmarks/bar-truth-2026-12/answers/litolff-p9.jsonl",
-    "sheets": "batch-02 df4f646a5",
+    "sheets": "large tile of Trumpets and Timpani bars 247-250, full-size print page 8 (manager session, 2026-12-26 evening; its DECISIONS line was not yet on main when this was recorded)",
     "n": 60,
-    "said": "60 is just the low E, and then above it is a small TR for trill"
+    "said": "Shown a large tile of Trumpets and Timpani bars 247-250 on the full-size print (ff under bar 248; tr and fermata over the note in 249; no dynamic under 249) and asked whether the Timpani have a pp in bar 249 -- Sean: \"Ff\". Asked on the full-size print; this pocket row is corrected with it, since the full-size row is carried from it. His 12-17 words on tile 60 (the low note and a small tr) stand."
    }
   },
   {

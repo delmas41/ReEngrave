@@ -319,7 +319,20 @@ def adjudicate_held_chord_tie(ev: Evidence) -> Ruling:
                 P.box_stem(h)
     out: List[Dict[str, Any]] = []
     made = set()
-    for r in ties_written:
+    from .. import chord_tie_pair as CTP
+    if CTP.enabled():
+        # ROADMAP 2.697 (built OFF): each run the page binding wrote as a tie by one of the two chord rules (`chord_tie_pair.read_chords`, the run's
+        # `chord_pair_tie`) is GUESSED -- its entry here is what EXPORT's one reader draws blue. The run itself is the tie (`run_written`): nothing
+        # is added to the file by this entry, and it is never refused for a pitch here.
+        for r in runs:
+            cp = r.get(CTP.RUN_KEY)
+            if cp and r.get("status") == "written" and r.get("start") and r.get("stop") and (str(r["start"]), str(r["stop"])) not in made:
+                out.append({"witness": {"run": r.get("row"), "partner": cp.get("partner"), "by": cp.get("witness"), "how": cp.get("how"),
+                                        "level_steps": cp.get("level_steps"), "places": cp.get("places")},
+                            "fails": [], "rule": cp.get("rule"), "word": cp.get("word"), "run_written": True, "stem": cp.get("stem"),
+                            "start": str(r["start"]), "stop": str(r["stop"]), "status": H.GUESSED})
+                made.add((str(r["start"]), str(r["stop"])))
+    for r in (ties_written if H.enabled() else ()):
         e = _held_chord(P, r, starts, stops, signed)
         out.append(e)
         # each never is asked of every chord (`fails`, in the order below); the first is the entry's status
@@ -329,6 +342,21 @@ def adjudicate_held_chord_tie(ev: Evidence) -> Ruling:
             else:
                 made.add((e["start"], e["stop"]))
         e["status"] = e["fails"][0] if e["fails"] else H.GUESSED
+    if CTP.one_enabled():
+        # ROADMAP 2.697 rule ONE (built OFF), after 2.672's own entries: each plain tie the page binding asked for its partner
+        # (`chord_tie_pair._read_partners`, the run's `chord_partner`) and found one no curve of the page was read on -- the tie EXPORT adds
+        file_pairs, file_starts, file_stops = _ties_the_file_writes(ev, page, runs)
+        for r in runs:
+            cp = r.get(CTP.PARTNER_KEY)
+            if not cp or cp.get("written_on"):
+                continue
+            e = _partner_entry(P, r, cp, file_pairs, file_starts, file_stops)
+            if not e["fails"] and (e["start"], e["stop"]) in made:
+                continue          # 2.672 or a run of the binding already named this very tie: one entry, theirs
+            out.append(e)
+            if not e["fails"]:
+                made.add((e["start"], e["stop"]))
+            e["status"] = e["fails"][0] if e["fails"] else H.GUESSED
     n = sum(1 for e in out if e.get("status") == H.GUESSED)
     value = {"chords": sum(1 for e in out if "start" in e), "guessed": n}
     if n:
@@ -403,4 +431,61 @@ def _held_chord(P: _Page, r: Dict[str, Any], starts: set, stops: set, signed: se
         fails.append("the_other_note_already_tied")          # NEVER onto a note that already has a tie
     if _prints_its_own_sign(h2, signed):
         fails.append("second_note_prints_its_own_sign")      # NEVER where the second note carries its own sign
+    return e
+
+
+def _ties_the_file_writes(ev: Evidence, page: Any, runs: List[Dict[str, Any]]) -> Tuple[set, set, set]:
+    """ROADMAP 2.697 rule ONE: `(pairs, starts, stops)` of the ties the FILE will write on this page, as EXPORT's one reader composes them
+    (`export._arc_reading`): every tie run the page binding wrote, and each decided `Q.TIE_PAIR` that outlives both of EXPORT's retirements --
+    its curve was bound at both ends by the page pass (reason `paired_by_page_binding`; a pair the old rule made from a box and the heads
+    flanking it is dropped, `export._retire_old_tie_pairs`), and its arc box is not one the binding replaces (`page_arc_bind.plan_of`'s
+    `replaced`: a box that witnesses a run the binding wrote or holds with its kind unread writes nothing).
+    2.672 counted every decided `Q.TIE_PAIR` as "already tied"; where the old pairing is retired the tie is in no file (Litolff page 2 Horns 53
+    C5, page 3 Horn 102 G3) -- the refusals Trace DP could not explain."""
+    from .. import page_arc_bind as PB
+    replaced = PB.plan_of([{"runs": runs}])["replaced"]
+    pairs = set()
+    for r in runs:
+        if r.get("status") == "written" and r.get("kind") == "tie" and r.get("start") and r.get("stop"):
+            pairs.add((str(r["start"]), str(r["stop"])))
+    for v in ev.verdicts(Q.TIE_PAIR, scope=Scope.SELF_AND_DESCENDANTS, subject=page):
+        if (_decided(v) and isinstance(v.value, dict) and v.reason == "paired_by_page_binding" and v.subject.to_key() not in replaced
+                and v.value.get("start") and v.value.get("stop")):
+            pairs.add((str(v.value["start"]), str(v.value["stop"])))
+    return pairs, {a for a, _b in pairs}, {b for _a, b in pairs}
+
+
+def _partner_entry(P: _Page, r: Dict[str, Any], cp: Dict[str, Any], file_pairs: set, file_starts: set, file_stops: set) -> Dict[str, Any]:
+    """ROADMAP 2.697 RULE ONE (`chord_tie_pair`'s docstring; switch `OMR_CHORD_TWO_TIES_READ_AS_A_PAIR`, ON since landing run 11, 2026-12-27): on one stem, when one note of a
+    two-note chord is tied into the very next two-note chord, the other note is tied too -- GUESSED. NEVER across two stems; NEVER when the next
+    event is not that chord. The page binding asked the witness tie `r` (a plain written tie) on the page's own ink and left `cp` on it
+    (`chord_tie_pair.partner_reading`: the two chords by the stem each head's ink touches, nothing standing between, the second note printing no
+    sign); here the entry is made, with the one never the binding cannot ask: the ties the FILE writes (`_ties_the_file_writes`).
+
+    WHAT IS ASKED DIFFERENTLY FROM 2.672 (`_held_chord`), each demand that starved it (Trace DP: 17 + 8 + 5 of 67 lost):
+      * the stem is read from the PAGE's ink or the rule abstains: the box verdict is never asked (2.672 fell back to it), and a head is a PRINTED
+        head -- a box with no ink of its own is none, one head boxed twice is one (2.672 counted kept boxes on the stem stroke);
+      * the four heads' lines or spaces are NOT asked again here -- "held" is checked where it can be, at the file: EXPORT writes the tie only
+        where the two notes it joins are written at one pitch (`held_chord_tie_pitches_differ` otherwise, counted, nothing changed);
+      * "already tied" is asked of the ties the FILE writes, not of every old pairing: the very pair already written
+        (`the_other_note_already_tied`), or either note tied to another note (`the_other_note_tied_elsewhere`: never a second tie on a note)."""
+    from .. import chord_tie_pair as CTP
+    e: Dict[str, Any] = {"witness": {"run": r.get("row"), "start": str(r.get("start")), "stop": str(r.get("stop"))}, "fails": list(cp.get("fails") or ()),
+                         "rule": CTP.RULE_ONE, "word": CTP.WORD_ONE, "stem": cp.get("stem")}
+    fails = e["fails"]
+    sk, tk = [str(k) for k in cp.get("start_keys") or ()], [str(k) for k in cp.get("stop_keys") or ()]
+    if not sk or not tk:
+        return e
+    # the boxes of each partner head that are kept heads owned by this staff; the first is named, all are carried (EXPORT writes one of them)
+    ks = [k for k in sk if P.row_of(k) is not None and P.owned_here(P.row_of(k))]
+    kt = [k for k in tk if P.row_of(k) is not None and P.owned_here(P.row_of(k))]
+    if not ks or not kt:
+        fails.append("partner_note_not_kept")
+        return e
+    e.update(start=ks[0], stop=kt[0], start_keys=ks, stop_keys=kt, places=cp.get("places"), chords=cp.get("chords"))
+    if any((a, b) in file_pairs for a in sk for b in tk):
+        fails.append("the_other_note_already_tied")
+    elif set(sk) & file_starts or set(tk) & file_stops:
+        fails.append("the_other_note_tied_elsewhere")        # NEVER a second tie on a note; never a written tie moved
+    e["fails"] = list(dict.fromkeys(fails))
     return e

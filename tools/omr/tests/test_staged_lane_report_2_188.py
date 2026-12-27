@@ -194,6 +194,15 @@ class TestFlags(unittest.TestCase):
         self.assertEqual(L.parse_flags(["OMR_A", "OMR_B=2", "OMR_C=5:7"]),
                          [("OMR_A", "0", "1"), ("OMR_B", "0", "2"), ("OMR_C", "5", "7")])
 
+    def test_a_switch_read_only_in_an_annotate_reader_gather_calls_is_a_gather_switch(self):
+        """ROADMAP 2.674: `OMR_LEDGER_LINE_TAKEN_ONLY_WHEN_NEITHER_SIDE_SHOWS_IT` lives only in `annotate/ledger_sides.py` /
+        `ledger_grid.py`, which GATHER calls; a replay from ADJUDICATE would report a zero that cannot fail, so it is refused."""
+        self.assertIn("annotate/ledger_grid.py", L.annotate_reached_from_gather())
+        with self.assertRaises(SystemExit):
+            L.decide_from("adjudicate", [("OMR_LEDGER_LINE_TAKEN_ONLY_WHEN_NEITHER_SIDE_SHOWS_IT", "0", "1")], False)
+        self.assertEqual(L.decide_from("auto", [("OMR_LEDGER_LINE_TAKEN_ONLY_WHEN_NEITHER_SIDE_SHOWS_IT", "0", "1")], False)[0], "gather")
+        self.assertFalse(L.acts_in_gather(["annotate/no_such_reader.py"]))
+
     def test_unknown_flag_is_refused_unless_allowed(self):
         with self.assertRaises(SystemExit):
             L.decide_from("auto", [("OMR_NO_SUCH_FLAG_ANYWHERE", "0", "1")], False)

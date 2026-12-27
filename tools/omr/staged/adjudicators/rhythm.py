@@ -24,7 +24,7 @@ repair is a bounded EVALUATE consequence, not a second adjudication.
 from __future__ import annotations
 
 import os
-from typing import Any, Dict, List, Optional, Sequence, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Set, Tuple
 
 from ..adjudicate import (Candidate, Checkable, Evidence, Mode, Ruling,
                           Term, decision, is_relocated_copy, tally)
@@ -1997,9 +1997,250 @@ def _attached_dots(ev: Evidence, cell, head_box, space, raw=False, refused=None,
             out = others
         else:
             out = out[:1]
+    if len(out) > 1 and dot_tail_is_not_a_dot_enabled():
+        out = _dot_tails_set_aside(ev, cell, boxes, out, refused)
     if len(out) > 1 and dot_side_by_side_enabled() and not raw:
         out = _dots_side_by_side(ev, boxes, out, head_box, space)
     return out
+
+
+#: ROADMAP 2.686 (b) (`OMR_ONE_FLAG_ONE_STROKE`, ON since landing run 11, 2026-12-27). STAGED ADJUDICATE, `adjudicate_duration`'s `flags_disagree` branch, after the
+#: stem-tip count (2.74 / 2.69) could not count. THE RULE, as a musician says it: two flag boxes whose ink is one stroke are one flag; its hooks are
+#: counted at the stem's own tip; where the tip cannot be counted, a flag no longer along its stem than the page's own one-hook flags is one hook,
+#: written BLUE with the sixteenth kept beside it. NEVER a level from a box's class name; never a sixteenth from length alone; never where the two
+#: boxes hold two strokes; never plain (READ): no two-hook flag was found on the saved pages to measure the other side (every flag16th-class box the
+#: tip reader counted held one hook). Values, all ink: which cell strokes each box claims (`Q.GLYPH_STROKES`), each stroke's own ink (`Q.STROKE`
+#: stroke box w*h*fill), the flag's length along its stem (the vertical extent of its claimed strokes, the stem itself -- a vertical stroke over
+#: `EITHER_STEM_MIN_SPACES` -- left out), and the page's own one-hook flags (`Q.STEM_TIP_INK` counted ONE hook at a tip window holding the box).
+#: Measured (2.686, saved gathers): one-flag pairs share 0.88-1.0 of the smaller box's stroke ink, two-flag pairs 0.0-0.22; one-hook flags run
+#: 2.6-2.9 spaces (median), tenth-from-top 3.44-3.49 on Brahms pages 0/1/4. Brahms p1 Oboe 9 G5 (3.06/3.19, the f below fills its tip) and
+#: Violin II 12 F4 (2.68, no stem joined) are one hook.
+#: OWNER: Sean 2026-10-09, "Count the hooks and if you can't count use the fact that there is a hook to help later deduction" -- the tip count
+#: comes first (the branch above); where it cannot count, the hook seen is used, and the length so deduced is written GUESSED (blue), never READ.
+#: CONVENTION ASSUMED: a sixteenth's flag carries a second hook below the first and runs about a space further down the stem than the page's
+#: eighth flags. WHAT WOULD FALSIFY IT: a printed sixteenth flag on our plates no longer than the page's eighth flags. NOT CONFIRMED (no two-hook
+#: flag measured).
+ONE_FLAG_ONE_STROKE_ENV = "OMR_ONE_FLAG_ONE_STROKE"
+ONE_FLAG_ONE_STROKE_RULE = "one_flag_one_stroke"
+ONE_FLAG_SHARE_MIN = 0.8            # one stroke: at least this share of the smaller box's stroke ink is claimed by both (measured 0.88-1.0 vs 0.0-0.22)
+ONE_HOOK_PAGE_FLAGS_MIN = 8         # the page's one-hook flags must be at least this many, else no length test (silent)
+ONE_HOOK_PAGE_QUANTILE = 0.90       # "no longer than the page's own one-hook flags": within their tenth-from-top
+FLAG_STEM_MIN_SPACES = 2.5          # a vertical stroke this long in a flag box is the stem, not the flag
+
+
+def one_flag_one_stroke_enabled() -> bool:
+    """ROADMAP 2.686 (b), `OMR_ONE_FLAG_ONE_STROKE`, default ON, landed 2026-12-27 (landing run 11): ON unless set to 0, false, no or off. Owner: Sean 2026-10-09 ("Count the hooks and if
+    you can't count use the fact that there is a hook to help later deduction")."""
+    return os.environ.get(ONE_FLAG_ONE_STROKE_ENV, "").strip().lower() not in ("0", "false", "no", "off")
+
+
+def _cell_stroke_rows(ev: Evidence, cell) -> Dict[int, Any]:
+    from ..record import STROKE_GLYPH_BASE
+    out: Dict[int, Any] = {}
+    for r in ev.rows(Q.STROKE, scope=Scope.SELF_AND_DESCENDANTS, subject=cell.at(Kind.CELL)):
+        g = r.subject.glyph
+        if g is not None and g >= STROKE_GLYPH_BASE:
+            out[int(g) - STROKE_GLYPH_BASE] = r
+    return out
+
+
+def _flag_length_along_stem(strokes: Dict[int, Any], own: Sequence[int], space: float) -> Optional[float]:
+    """The vertical extent (spaces) of a flag box's claimed strokes, the stem left out. Ink (the strokes' own boxes)."""
+    rows = [strokes[k] for k in own if k in strokes]
+    rows = [r for r in rows if not (r.value == "vertical" and float((r.detail or {}).get("length_spaces") or 0.0) > FLAG_STEM_MIN_SPACES)]
+    boxes = [(r.detail or {}).get("stroke_box") for r in rows]
+    boxes = [b for b in boxes if b and len(b) == 4]
+    if not boxes or not space:
+        return None
+    return (max(b[1] + b[3] for b in boxes) - min(b[1] for b in boxes)) / space
+
+
+def _page_one_hook_flag_length(ev: Evidence, cell) -> Optional[float]:
+    """The page's own one-hook flags' length along the stem (spaces): the `ONE_HOOK_PAGE_QUANTILE` of every flag box whose centre lies in a
+    stem-tip window where the tip reader counted exactly ONE hook. None under `ONE_HOOK_PAGE_FLAGS_MIN` of them."""
+    page = cell.at(Kind.PAGE)
+    tips: Dict[str, List[Any]] = {}
+    for t in ev.rows(Q.STEM_TIP_INK, scope=Scope.SELF_AND_DESCENDANTS, subject=page):
+        d = t.detail or {}
+        if t.value and d.get("hooks") == 1 and d.get("window_canonical"):
+            tips.setdefault(t.subject.at(Kind.CELL).to_key(), []).append(d["window_canonical"])
+    if not tips:
+        return None
+    lengths = []
+    per_cell: Dict[str, Tuple[Dict[int, Any], Optional[float]]] = {}
+    for b in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=page):
+        v = b.value
+        if not (isinstance(v, (list, tuple)) and len(v) == 5 and str(v[0]).startswith("flag")):
+            continue
+        ck = b.subject.at(Kind.CELL).to_key()
+        wins = tips.get(ck)
+        if not wins:
+            continue
+        cx, cy = v[1] + v[3] / 2.0, v[2] + v[4] / 2.0
+        if not any(w[0] <= cx <= w[2] and w[1] <= cy <= w[3] for w in wins):
+            continue
+        if ck not in per_cell:
+            c = b.subject.at(Kind.CELL)
+            sp = ev.rows(Q.CELL_STAFF_SPACE, scope=Scope.SELF_AND_ANCESTORS, subject=c)
+            per_cell[ck] = (_cell_stroke_rows(ev, c), float(sp[-1].value) if sp else None)
+        strokes, space = per_cell[ck]
+        g = ev.rows(Q.GLYPH_STROKES, subject=b.subject)
+        L = _flag_length_along_stem(strokes, [int(k) for k in (g[-1].value or ())], space) if (g and space) else None
+        if L is not None:
+            lengths.append(L)
+    if len(lengths) < ONE_HOOK_PAGE_FLAGS_MIN:
+        return None
+    lengths.sort()
+    return lengths[min(len(lengths) - 1, int(len(lengths) * ONE_HOOK_PAGE_QUANTILE))]
+
+
+def _one_flag_one_stroke(ev: Evidence, cell, flags) -> Optional[Dict[str, Any]]:
+    """2.686 (b): None unless every two attached flag boxes of different levels lie on ONE stroke of ink (`ONE_FLAG_SHARE_MIN`); else the facts,
+    with `one_hook` True where the flag is no longer along its stem than the page's own one-hook flags."""
+    strokes = _cell_stroke_rows(ev, cell)
+    own: Dict[str, Set[int]] = {}
+    rows_used: List[str] = []
+    for f in flags:
+        g = ev.rows(Q.GLYPH_STROKES, subject=f.subject)
+        if not g or not g[-1].value:
+            return None
+        own[f.subject.to_key()] = {int(k) for k in g[-1].value}
+        rows_used.append(g[-1].id)
+
+    def ink(S):
+        tot = 0.0
+        for k in S:
+            r = strokes.get(k)
+            sb = (r.detail or {}).get("stroke_box") if r is not None else None
+            if sb and len(sb) == 4:
+                tot += float(sb[2]) * float(sb[3]) * float((r.detail or {}).get("fill") or 1.0)
+        return tot
+    shares = []
+    fl = list(flags)
+    for i in range(len(fl)):
+        for j in range(i + 1, len(fl)):
+            if _flag_levels_for(fl[i].value) == _flag_levels_for(fl[j].value):
+                continue
+            a, b = own[fl[i].subject.to_key()], own[fl[j].subject.to_key()]
+            small = min(ink(a), ink(b))
+            sh = ink(a & b) / small if small else 0.0
+            shares.append(round(sh, 3))
+            if sh < ONE_FLAG_SHARE_MIN:
+                return None
+    if not shares:
+        return None
+    sp = ev.rows(Q.CELL_STAFF_SPACE, scope=Scope.SELF_AND_ANCESTORS, subject=cell)
+    space = float(sp[-1].value) if sp else None
+    union: Set[int] = set().union(*own.values())
+    length = _flag_length_along_stem(strokes, sorted(union), space) if space else None
+    page_len = _page_one_hook_flag_length(ev, cell) if length is not None else None
+    one_hook = length is not None and page_len is not None and length <= page_len
+    return {"shares": shares, "length_spaces": round(length, 3) if length is not None else None,
+            "page_one_hook_spaces": round(page_len, 3) if page_len is not None else None, "one_hook": bool(one_hook), "rows": rows_used}
+
+
+#: ROADMAP 2.686 (c) (`OMR_DOT_TAIL_IS_NOT_A_DOT`, ON since landing run 11, 2026-12-27). STAGED ADJUDICATE, `_attached_dots`. THE RULE, as a musician says it: one
+#: round of dot ink is one dot, however many boxes the detector drew on it; a second dot is a second round, as tall as the page's own dots, with white
+#: (or a pinch) between. NEVER count a tail joined to a dot as a dot; NEVER merge two rounds each as tall as the page's dot (Sean 2026-12-08: a double
+#: dot is two dots side by side). Brahms p4 Viola 63: two boxes on one ink component, the second claiming no stroke of its own (a third of the
+#: first's one stroke) and 0.33 spaces tall where the page's own dots stand 0.40 and taller -- written double-dotted, his dotted quarter.
+#: Every value is ink: the strokes each box claims (`Q.GLYPH_STROKES`, the box's own ink shares), the one ink component they lie on (its
+#: `page_ink` labels), and each box's own ink height (`Q.MARK_SHAPE` `h_spaces`); the box only says where to look.
+#: CONVENTION ASSUMED: a printed dot is a round at least as tall as the page's own dots' shortest tenth; a shorter piece of ink joined to a dot's own
+#: stroke is the dot's tail or a smudge. WHAT WOULD FALSIFY IT: a real second dot, printed small and touching the first (a worn plate), read on our
+#: plates. NOT CONFIRMED beyond the one bar.
+DOT_TAIL_ENV = "OMR_DOT_TAIL_IS_NOT_A_DOT"
+DOT_TAIL_REASON = "dot_tail_not_a_dot"
+DOT_TAIL_PAGE_DOTS_MIN = 8          # the page's own dots must be at least this many, else the rule is silent (no measure of the page's dot)
+DOT_TAIL_PAGE_QUANTILE = 0.10       # "as tall as the page's own dot": at least the shortest tenth of them
+
+
+def dot_tail_is_not_a_dot_enabled() -> bool:
+    """ROADMAP 2.686 (c), `OMR_DOT_TAIL_IS_NOT_A_DOT`, default ON, landed 2026-12-27 (landing run 11): ON unless set to 0, false, no or off."""
+    return os.environ.get(DOT_TAIL_ENV, "").strip().lower() not in ("0", "false", "no", "off")
+
+
+def _box_ink(ev: Evidence, sub) -> Tuple[Set[int], Set[int], Set[Any]]:
+    """(strokes the box claims, strokes it holds a part of, page-ink labels) -- `Q.GLYPH_STROKES`, the box's own ink."""
+    rows = ev.rows(Q.GLYPH_STROKES, subject=sub)
+    if not rows:
+        return set(), set(), set()
+    r = rows[-1]
+    d = r.detail or {}
+    own = {int(k) for k in (r.value or ())}
+    part = {int(p[0]) for p in (d.get("partial") or ()) if isinstance(p, (list, tuple)) and p}
+    labs = {c[0] for c in (d.get("page_ink") or ()) if isinstance(c, (list, tuple)) and c}
+    return own, part, labs
+
+
+def _ink_height(ev: Evidence, sub) -> Optional[float]:
+    rows = ev.rows(Q.MARK_SHAPE, subject=sub)
+    h = (rows[-1].detail or {}).get("h_spaces") if rows else None
+    return float(h) if h is not None else None
+
+
+def _page_dot_height(ev: Evidence, cell) -> Optional[float]:
+    """The page's own dot height (spaces): the `DOT_TAIL_PAGE_QUANTILE` of the ink heights of the page's augmentation-dot boxes that claim a stroke
+    of their own. None under `DOT_TAIL_PAGE_DOTS_MIN` of them. Measured (2.686, saved gathers): Brahms p4 300 dots, median 0.46, tenth 0.40; p1 43,
+    0.48 / 0.37; Litolff pages 2-13 dots (silent on most)."""
+    page = cell.at(Kind.PAGE)
+    hs = []
+    for b in ev.rows(Q.GLYPH_BOX, scope=Scope.SELF_AND_DESCENDANTS, subject=page):
+        v = b.value
+        if not (isinstance(v, (list, tuple)) and v and v[0] == "augmentationDot"):
+            continue
+        g = ev.rows(Q.GLYPH_STROKES, subject=b.subject)
+        if not g or not g[-1].value:
+            continue
+        h = _ink_height(ev, b.subject)
+        if h:
+            hs.append(h)
+    if len(hs) < DOT_TAIL_PAGE_DOTS_MIN:
+        return None
+    hs.sort()
+    return hs[int(len(hs) * DOT_TAIL_PAGE_QUANTILE)]
+
+
+def _dot_tails_set_aside(ev: Evidence, cell, boxes, out, refused=None):
+    """2.686 (c): of the dots joined to this head, drop each that is another dot's TAIL -- on the same ink component as a kept dot, claiming no
+    stroke the kept dot does not claim (every stroke it holds any of is the kept dot's), its own ink shorter than the page's dot, the kept dot's
+    as tall. A dropped tail is filed in `refused` (reason `dot_tail_not_a_dot`). Silent where the page's dot cannot be measured."""
+    def height(sub):            # each box's own ink height (`Q.MARK_SHAPE` `h_spaces`), read here so the read sits in this rule's own body
+        rows = ev.rows(Q.MARK_SHAPE, subject=sub)
+        h = (rows[-1].detail or {}).get("h_spaces") if rows else None
+        return float(h) if h is not None else None
+
+    ink = {d.id: _box_ink(ev, d.subject) for d in out}
+    if not any(own or part for own, part, _l in ink.values()):
+        return out
+    page_h = None
+    kept = list(out)
+    for d in sorted(out, key=lambda r: (height(r.subject) or 0.0)):
+        own, part, labs = ink[d.id]
+        if not (own or part) or not labs:
+            continue
+        h = height(d.subject)
+        if h is None:
+            continue
+        for k in kept:
+            if k.id == d.id:
+                continue
+            kown, _kp, klabs = ink[k.id]
+            if not kown or not (labs & klabs) or not (own | part) <= kown:
+                continue
+            kh = height(k.subject)
+            if page_h is None:
+                page_h = _page_dot_height(ev, cell)
+                if page_h is None:
+                    return out
+            if kh is None or kh < page_h or h >= page_h:
+                continue
+            kept = [x for x in kept if x.id != d.id]
+            if refused is not None:
+                refused.append({"dot": d.subject.to_key(), "tail_of": k.subject.to_key(), "h_spaces": round(h, 3),
+                                "kept_h_spaces": round(kh, 3), "page_dot_h_spaces": round(page_h, 3), "reason_word": DOT_TAIL_REASON})
+            break
+    return kept
 
 
 #: ROADMAP 2.406 (`OMR_DOT_SIDE_BY_SIDE`, default ON, Sean 2026-12-08). STAGED ADJUDICATE. THE RULE, as a musician says it: a double dot is two dots side by side on one
@@ -5062,7 +5303,9 @@ def _beam_keeps_head_black_inputs(ev: Evidence, cell, head_box, one_beam: Option
                    # ROADMAP 2.634 (`OMR_BEAM_ON_THE_STEM_KEEPS_THE_HEAD_BLACK`, LANDED ON 2026-12-24, default ON): a tremolo stroke on the head's stem keeps a hollow head hollow
                    Q.STEM_SLASH,
                    # ROADMAP 2.663 rule C (`OMR_SPECK_IS_NOT_A_DOT`): the dot's own ink on the page and in the cell, and the page's notehead size
-                   Q.PAGE_MARK, Q.DOT_STROKE_INK, Q.PAGE_SIZE),
+                   Q.PAGE_MARK, Q.DOT_STROKE_INK, Q.PAGE_SIZE,
+                   # ROADMAP 2.686 (c) (`OMR_DOT_TAIL_IS_NOT_A_DOT`, ON since landing run 11, 2026-12-27): each dot box's own ink height, and the page's own dots
+                   Q.MARK_SHAPE),
     scope=Kind.GLYPH,
     # ⚠️ `Q.STEM_SLASH` JOINS AT ROADMAP 2.71: a beam stroke that is a read
     # tremolo slash's own ink is not counted (`_not_a_slash`), so the level,
@@ -5126,7 +5369,9 @@ def _beam_keeps_head_black_inputs(ev: Evidence, cell, head_box, one_beam: Option
            # ROADMAP 2.634 (flag `OMR_BEAM_ON_THE_STEM_KEEPS_THE_HEAD_BLACK`): the tremolo stroke on the head's stem (the rule's first never).
            Q.STEM_SLASH,
            # ROADMAP 2.663 rule C (`OMR_SPECK_IS_NOT_A_DOT`): the dot's own ink on the page and in the cell, and the page's notehead size
-           Q.PAGE_MARK, Q.DOT_STROKE_INK, Q.PAGE_SIZE),
+           Q.PAGE_MARK, Q.DOT_STROKE_INK, Q.PAGE_SIZE,
+           # ROADMAP 2.686 (c) (`OMR_DOT_TAIL_IS_NOT_A_DOT`, ON since landing run 11, 2026-12-27): each dot box's own ink height, and the page's own dots
+           Q.MARK_SHAPE),
     reasons=("no_stem_joined", "whole_class_filled_or_stemmed", "whole_class_on_a_stem", "whole_class_filled_on_a_stem", "open_head_flag_contradiction", "second_hollow_confirmed", "second_hollow_unclear", "second_only_hollow", "second_hollow_refuted_by_ink",
              "second_hollow_contradicted_by_marks", "second_only_no_independent_evidence",
              "head_and_marks", "beams_ambiguous", "flags_disagree",
@@ -5143,7 +5388,8 @@ def _beam_keeps_head_black_inputs(ev: Evidence, cell, head_box, one_beam: Option
              "rest_value_from_ink_height", "taller_than_one_head", "taller_than_one_rest",       # ROADMAP 2.372 (all ON by default)
              "stem_readers_disagree",
              "dot_ink_no_box",        # ROADMAP 2.359 (default ON): == MISSED_DOT_REASON
-             "beam_joined_to_its_stem"),  # ROADMAP 2.634 (OFF by default): == BEAM_KEEPS_HEAD_BLACK_REASON
+             "beam_joined_to_its_stem",  # ROADMAP 2.634 (OFF by default): == BEAM_KEEPS_HEAD_BLACK_REASON
+             "one_flag_one_stroke"),     # ROADMAP 2.686 (b) (`OMR_ONE_FLAG_ONE_STROKE`, ON since landing run 11, 2026-12-27): == ONE_FLAG_ONE_STROKE_RULE
     mode=Mode.ADDITIVE,
     # ⚠️ NOTEHEADS *AND* RESTS. One question -- how long is this event -- for
     # two kinds of ink. A rest reads its value straight off its class and
@@ -5780,6 +6026,22 @@ def adjudicate_duration(ev: Evidence) -> Ruling:
                                       "flag_level_votes": {
                                           str(k): v for k, v in
                                           sorted(flag_level_votes.items())}})
+        # ROADMAP 2.686 (b) (`OMR_ONE_FLAG_ONE_STROKE`, ON since landing run 11, 2026-12-27): where the tip could not be counted, boxes on ONE stroke of flag ink are one flag,
+        # and a flag no longer along its stem than the page's own one-hook flags is one hook -- GUESSED (blue), the sixteenth kept beside it.
+        if one_flag_one_stroke_enabled() and 1 in flag_level_votes and not (_tip and _stem_tip_hook_count(_tip_rows)[0] is not None):
+            one = _one_flag_one_stroke(ev, cell, flags)
+            if one is not None and one["one_hook"]:
+                used.extend(one["rows"])
+
+                def _of(lv):
+                    t_ = _at_level_value(base, lv, n_dots)
+                    return {"beats": _scale(t_, ratio, ev), "written": t_, "dots": n_dots, "beam_levels": lv}
+                _chosen = _of(1)
+                _guess = {"rule": ONE_FLAG_ONE_STROKE_RULE, "chosen": _chosen, "marks_blue": True, "files_under": str(Q.DURATION),
+                          "candidates": [dict(_chosen, support=2.0)] + [dict(_of(lv), support=1.0) for lv in sorted(flag_level_votes) if lv != 1]}
+                return Ruling(value=_chosen, reason="one_flag_one_stroke", used=tuple(used),  # == ONE_FLAG_ONE_STROKE_RULE
+                              detail={**shared, HEAD_INK_GUESS_KEY: _guess, "one_flag_one_stroke": {k: v for k, v in one.items() if k != "rows"},
+                                      "flag_level_votes": {str(k): v for k, v in sorted(flag_level_votes.items())}})
         cands = []
         for level in sorted(flag_level_votes):
             b = base / (2 ** level)

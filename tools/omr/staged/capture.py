@@ -325,6 +325,13 @@ UNSCORED: Dict[str, Tuple[str, str, Any]] = {
         "ruler reading; the fit's own measures (how much of the shape is there, how much ink is beside it, against the page's own bars) are on "
         "the row, and a single score over them would be a second opinion of the same numbers. Consumed by `adjudicate_sign_before_note`.",
         None),
+    "FAR_CHORD_STEM_WALK": (
+        DERIVED_FIT,
+        "ROADMAP 2.685 (switch OMR_FAR_CHORD_STEM_WALK, ON since landing run 11, 2026-12-27): along the stem of a column of heads beyond the staff, the lines the bare "
+        "stem crosses from the staff's edge line to each head and whether a line leaves the head at its middle or its edge -- the place "
+        "of the head each box lies on, an interpretation of the crossings, not a ruler reading. Scoreless for the ruler's reason (the "
+        "detector's confidence is on the glyph's box row). Consumed by `adjudicate_notehead_position`.",
+        None),
     "OFF_STAFF_BY_OWN_INK": (
         DERIVED_FIT,
         "ROADMAP 2.635 (A) (flag OMR_OFF_STAFF_BY_THE_NOTES_OWN_INK, landed ON 2026-12-24): at a head the box puts in the first space or on the first "
@@ -1101,6 +1108,9 @@ READER_RASTER: Dict[str, Optional[Tuple[str, str]]] = {
     # ROADMAP 2.635 (A). The page's ORIGINAL raster (`pws.page.rgb`, staff lines left in), Otsu-thresholded once per page
     # (`_off_staff_own_ink_page`): a ledger stub is read where it shows past the head, beside the staff's outer line.
     "FIRST_LEDGER_INK": ("staged/gather.py", "_off_staff_own_ink_page"),
+    # ROADMAP 2.685. The page's ORIGINAL raster (`pws.page.rgb`, staff lines left in), Otsu-thresholded once per page (`first_ledger_ink.binarise`):
+    # the crossings on a far chord's bare stem and the heads beside it.
+    "FAR_CHORD_STEM_WALK": ("staged/far_chord_stem_walk.py", "binarise"),
     # ROADMAP 2.644. The page's ORIGINAL raster (`pws.page.rgb`), grey below 128 is ink; staff lines lifted at their measured thickness.
     "DYNAMIC_LETTERS_INK": ("staged/dynamic_letters_ink.py", "file_page"),
     "DYNAMIC_PAGE_READ": ("staged/dynamic_page_read.py", "file_page"),
