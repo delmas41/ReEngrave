@@ -534,6 +534,24 @@ def test_round4_a_dynamic_before_a_word_the_word_reader_read(monkeypatch):
     assert focus4("fs_f_adagio_c")["level"] == DM.REFUSED      # round 3: refused as a letter of the word -> nothing written
 
 
+@pytest.mark.parametrize("name, before", [("bra_pesante_word", "pp"), ("bra_espr_word", "mp")])
+def test_round4_a_letter_of_a_read_word_is_the_words_and_its_control_fails(name, before, monkeypatch):
+    """Brahms p4 Timpani bar 60 `pesante` and p1 Violin bar 11 `espr.`, his truth no dynamic on either: every piece lies in one word
+    the word reader READ, so the p is that word's letter -- refused as a word, never silent (a silent refusal hands the bar to the
+    box rules)."""
+    m = focus4(name)
+    assert (m["level"], m["why"]) == (DM.REFUSED, "a_letter_of_a_word_the_word_reader_read") and kind4(name) == "word"
+    monkeypatch.setattr(DM, "A_LETTER_OF_A_READ_WORD_IS_THE_WORDS", False)
+    assert focus4(name)["spelling"] == before          # round 3 code: the p of the word read as a dynamic
+
+
+def test_round4_a_read_word_never_takes_a_dynamic_or_a_spaced_text():
+    """The rule's never: the word reader's text must be ONE word of type, not a dynamic, for its letters to be the word's."""
+    assert DM._a_word_not_a_dynamic("pesante") and DM._a_word_not_a_dynamic("espr.")
+    for t in ("pp", "sfz", "mf.", "p cresc.", "più f", "", None, "3"):
+        assert not DM._a_word_not_a_dynamic(t), t
+
+
 @pytest.mark.parametrize("name, his", [("bra_mf_CONTROL", "mf"), ("fs_sf_cut_s_CONTROL", "sf")])
 def test_round4_controls_real_mf_and_sf_stay_plain(name, his):
     """Brahms p4 mf (an m whose leg a neck cut closes: no counter of type) and Litolff p1 Flutes 42 sf (the s cut by a line is the

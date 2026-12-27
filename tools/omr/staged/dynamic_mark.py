@@ -224,6 +224,17 @@ A_DYNAMIC_OUTSIDE_THE_READ_WORD_IS_ITS_OWN = True
 #: f and no box names a z there (an arc run into the f's foot), the f alone is first and fz carried (his pages: 2 of 2 are f --
 #: Litolff p5 Cello 168, p8 Flute 268)
 AFTER_F_UNNAMED_KEEPS_THE_F_FIRST = True
+#: (a, Brahms) a mark whose every piece lies inside one word the word reader READ (one word of type, not itself a dynamic: "pesante",
+#: "espr") is a letter of that word -- the p of pesante, the p of espr. -- never a dynamic; it is refused as the word's (Brahms p4
+#: Timpani 60 `pesante` read pp, p1 Violin 11 `espr.` read p and mp). Never where the word reader's text is a dynamic or holds a space
+#: (`p cresc.`: the dynamic and the word are two marks)
+A_LETTER_OF_A_READ_WORD_IS_THE_WORDS = True
+
+
+def _a_word_not_a_dynamic(text: Optional[str]) -> bool:
+    """box: the word reader's text is one word of type of 3 or more letters and not a dynamic's spelling."""
+    t = (text or "").strip().lower().rstrip(".")
+    return len(t) >= 3 and t.isalpha() and t not in DYNAMIC_WORDS
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -1020,6 +1031,14 @@ def page_marks(ink: np.ndarray, letters: Sequence[Dict[str, Any]], texts: Sequen
                             word, pointed, r = head, [hc], r2
                             r.update(level=GUESSED, why="a_dynamic_beside_a_word_the_word_reader_read_without_it", of_a_word=True)
                         break
+            if A_LETTER_OF_A_READ_WORD_IS_THE_WORDS and r["level"] in (READ, GUESSED) and not r.get("of_a_word"):
+                # round 4 (Brahms): box: the word reader READ one word over every piece ("pesante", "espr"); ink: the pieces lie in it
+                shared = None
+                for c in word:
+                    ks = {T.get("key") for T in c["texts"] if _a_word_not_a_dynamic(T.get("text"))}
+                    shared = ks if shared is None else shared & ks
+                if shared:
+                    r.update(level=REFUSED, spelling=None, candidates=[], why="a_letter_of_a_word_the_word_reader_read")
             if not pointed and (r["level"] in (REFUSED, UNREAD) or not TEXT_BOX_ALONE):
                 continue                                  # a word of a text nobody took for a dynamic: the word reader's, no mark
             in_a_word.update(c["k"] for c in word)
@@ -1261,7 +1280,8 @@ def gap_owner(spelling: Optional[str], voices_below_differ: bool, below_top_come
 
 #: a mark refused for one of these is a WORD's letters (the word reader owns them; a tr's letters, the trill's): the bar gets no
 #: dynamic from those boxes, and the claims pass files them as a word's (round 4 (a): never silent, so never back to the box rules)
-REFUSED_AS_A_WORD = frozenset({"a_letter_of_a_line_of_type", "letters_of_a_word_of_type", "a_tr_its_t_upright_and_its_r"})
+REFUSED_AS_A_WORD = frozenset({"a_letter_of_a_line_of_type", "letters_of_a_word_of_type", "a_tr_its_t_upright_and_its_r",
+                               "a_letter_of_a_word_the_word_reader_read"})
 
 
 def _cell_at(cell_boxes: Dict[Tuple[int, int, int], Sequence[float]], staff: Optional[Tuple[int, int]], cx: float) -> Optional[Tuple[int, int, int]]:
