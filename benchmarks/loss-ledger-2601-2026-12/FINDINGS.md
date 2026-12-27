@@ -8770,3 +8770,82 @@ own cause.
 **NOT RUN / NOT VERIFIED.** Brahms page 0, Novello page 8; extra Litolff pages for shapes; the head-side replacement and any
 combination; no written file regenerated (file counts are dry runs on the 12-25 file); the page-2 barline observation and the 5
 "no sign in his truth" notes are the probe's look; Brahms rests on two pages.
+
+## EVERY NOTE OF HIS ANSWERED BARS FOLLOWED THROUGH EVERY STAGE (ROADMAP 2.679; filed 2026-12-26 17:00) -- THE TABLE AND WHAT IT SHOWS
+
+Sean 12-26: "Do we have somewhere that has tracked what has happened to every note at every stage and what that stage has done to that
+note?" / "Send out a fable agent to build it and then analyze the data to recommend where we might be losing notes. It would need to
+know when in any of the stages it gets the answer correct and if it changes." Built by a Fable agent: checking tool
+`tools/omr/staged/note_journey.py` (STAGED; `read`, `note`, `compare`, `analyse`, `check-trace`, `cut`; registered NOT_A_STAGE, no
+flag, no pipeline file changed), branch `lane-2.679` head d838ae0c6 (5 commits, 18 files; 40 tests; `staged.check` 256; whole fast
+tier NOT run -- lands with 2.676 after the Brahms re-gather). Outputs: `/private/tmp/claude-501/s/939606582134/scratchpad/note-journey/` (`night/table`, `night/analysis.txt`, `br014/table`,
+`br014/analysis.txt`, `night-old/table`, `likeness.txt`, `compare-1223-1226.txt`, `control2.txt`, `control4-planted.txt`). Reads:
+full-size Litolff, the 12-26 night record, his pages 1,2,3,5,7,8,9 (3,829 notes); Brahms `br014` pages 1 and 4 (1,367 notes), a 12-25
+gather that predates the four GATHER-side landings of 12-25 night, re-decided on this tree. The manager checked the branch head and
+its file list and read `likeness.txt` and the head of `night/analysis.txt` (the funnel and the held-then-lost lists below are theirs);
+nothing was recounted and no crop was looked at by anyone.
+
+**CAUSE (the agent's).** Notes are not lost for want of a box or a reading. Only 14 of 3,829 Litolff notes and 5 of 1,367 Brahms notes
+never had a note box of their own. Of the 153 Litolff notes whose pitch is not right in the file (29 on Brahms), his answer STOOD IN
+THE RECORD AT SOME STAGE for 103 (18) and was lost at one of three joins: a choice between two readers of the same sign or far head
+(ADJUDICATE); the key's spelling written over a sign left open (EVALUATE); the placing of a rightly read note at its beat (EXPORT).
+
+**PROCESS LESSON.** A table read from the record alone would have been wrong: the tie carry and the beat a note lands on exist only in
+EXPORT (51 Litolff / 44 Brahms notes are wrong in the record after INFER and right in the file). The reconcile control found the
+scorer calling 3 chord notes right whose own written length is wrong (`bar_truth.written_events` reads a chord's length off its first
+note) -- a scorer fault, listed, not corrected here.
+
+**The funnel, pitch (right / his among the readers' answers / wrong / nothing held), Litolff | Brahms.** GATHER 3,088 / 627 / 100 / 14 |
+1,157 / 189 / 16 / 5. ADJUDICATE 3,722 / 25 (+3 open without his) / 65 / 14 | 1,351 / 2 / 9 / 5. EVALUATE first pass 3,600 / 8 / 178 /
+43 | 1,282 / 0 / 80 / 5 (the dip is the order inside the stage, 56 / 25 notes, not a loss). INFER 3,656 / 0 / 159 / 14 | 1,307 / 0 /
+55 / 5. EXPORT right 3,676 | 1,338. In the file: plain right 3,251 | 1,253; blue his first 425 | 85; blue his second 42 | 3; blue
+without his 22 | 4; plain wrong 37 | 3; not written 33 | 7; at another beat 17 | 9; as a rest 2 | 3. Existence: boxed as a note 3,815 |
+1,362; written at his beat 3,777 | 1,348. Length: right in the file 3,764 | 1,335.
+
+**Held, then lost -- the change that first took his answer away (Litolff / Brahms).**
+- ADJUDICATE `accidental_owner` (`immediately_right_same_position`) 10 / 2: the box's kind is tied to the note while another reader
+  has his sign (p2 Bassoons 49, 52, 81; p3 Bassoon 84; p3 Violin 101).
+- ADJUDICATE `notehead_position` (`ledger_position`) 9 / 1 (p1 Flutes 18; p3 Flute 101, 111 -- since ruled truth slips; p5 Oboe 170,
+  Viola 168).
+- EVALUATE `respell_accidental` (`from_key_signature`) 22 / 2: 6 written over an open sign (p1 Oboes 21; p3 Clarinet 101; p5 Clarinet
+  155; p7 Clarinet 223, Oboe 231), 16 on notes that take their sign from one of those (p2 Bassoons 50-55).
+- EVALUATE `restate_pitch` (`position_and_clef`) 10; a clef carried past an unread change 7 (p3 Bassoon 111-112);
+  `apply_printed_accidental` (`carried_in_bar`) 4 (p1 Violin I 25, 35).
+- EXPORT written at another beat 17 / 10: 10 / 1 because an eighth rest of his at the bar's start is not written (p1 Flutes 18; p3
+  Horn 111; p5 Clarinet 163; p8 Flute 250, Trumpet 250); 6 / 6 because an earlier note of the bar has another length.
+- EXPORT not written 14 / 4. Length: `adjudicate_duration` (`head_and_marks`) 7 / 11 (a dot added or missed); `share_stem_value` 6 / 0.
+- Refused as a note 9 / 1: `stem_end_ink_disagrees` 3, `tremolo_slash_crosses_stem` 2, `head_cut_piece` 2.
+
+**Never held (50 / 11), by first cause.** No mark of its own 12 / 2; a head on or beside the staff whose place no reader had 11 / 3; a
+far note 17 / 1 (no reader had it 8; ledger lines not counted and left open 9); a sign no reader read 4 / 0.
+
+**Likenesses (first + hanging; `likeness.txt`), Litolff | Brahms.** A. the sign before the note was read, another spelling written
+21+18 | 3+1. B. a sign carried wrongly (one written he does not have, or not carried over a tie or along the bar) 10+2 | 1. C. a sign
+no reader read 4 | 0. D. a note beyond the staff, the count of its ledger lines 23 | 2. E. a note on or beside the staff, its line or
+space, no reader had it 11 | 3. F. read, and not at his beat: the bar's count slid 17 | 9+1. G. read and held back, its length left
+open or refused 12+3 | 4. H. boxed as a note then refused as one 9+1 | 1. I. no mark of its own 12 | 2. J. a clef change inside the
+line not read 7 | 0. (F+G+H = "a note read right and not in his bar at his beat": 42 | 15 -- half of Brahms's losses.)
+
+**Where two readers of one thing disagree at GATHER.** Far heads: the ledger count had his answer and the box place did not on 415
+notes (404 right in the file); the other way 6. A blanket flip would be wrong.
+
+**The agent's recommendations (none started; each checked against what is known).** (1) SIGNS, 55 + 5 notes: precedence between readers
+at ADJUDICATE and a connection at EVALUATE (the key rule does not read the open sign) -- known as PROBE DG rounds 2-3, Sean "With the
+signs", the first rules of 2.669; new here: the two rule names and the 19 hanging notes; only 21 / 2 are already blue with his second,
+so "signed spelling first" reaches those. (2) READ AND NOT AT HIS BEAT, 42 + 15: the bar-start eighth rest (known: 2.600 open, 2.585
+parked); the earlier note's length (2.660); held back for an open length (2.596, Probe CS closed); refused heads (2.441; 7 leave no
+red mark on the bar -- the 2.639 audit). (3) FAR NOTES, 23 + 2: a reader that does not exist for 17, precedence for 6 + 1 -- PROBE DF.
+
+**Controls (the agent's; each shown failing).** Reconcile: every page agrees with `bar_truth` note by note (Litolff 3,676 / 103 / 50;
+the 12-23 night 3,600 / 149 / 80; Brahms 1,338 / 13 / 16), after the 3 chord-length notes above. Trace: 40 notes, 0 differ from
+`trace.trace`. Known cases: Clarinet 101, Violin 101, Oboes 21 match Probe DG; DF's 882 far rows joined: 849 right in both, 24 wrong
+in both, 9 put right by the night. Planted change: one gathered head moved (Brahms p1 Flute 21), stages re-run, `compare` reports 1 of
+1,367 notes, first differing at GATHER. Nothing skipped: rows equal his notes on every page; extras 31 / 22 equal the scorer's.
+`compare` of the two nights: 172 notes changed story, none from right to not right in the file.
+
+**What the record does not hold (rule [4.2] gaps the table met).** The tie carry and the beat a note is written at (EXPORT only); the
+exporter's per-mark filing beside a night export; rests (no row); beams and dots per note at GATHER.
+
+**NOT VERIFIED.** No crop or print looked at; Brahms is 2 pages on a stale gather; a sign "had by a reader" in a chord may be the
+neighbour's, so 21+18 is an upper bound; the 13 unwritten notes with no red mark may carry a note at their spot the night export does
+not show; his `n` is not on every printed natural (14 / 2 notes listed, not corrected for).
