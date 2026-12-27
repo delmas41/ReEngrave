@@ -141,9 +141,9 @@ LEVEL_LINE_SPACES = 2.5
 #: a frame: a line this share of the mark's width / height long, within FRAME_REACH staff spaces of it on each of its four sides
 FRAME_SHARE, FRAME_REACH_SPACES = 0.8, 1.2
 # ── round 2 (each change counted alone, both ways, in the dry run) ─────────────────────────────────────────────────────────────────
-#: a piece of ink inside the reach of the letters' own ink is theirs, not a letter running on beside them
-RUN_ON_OUTSIDE_ITS_LETTERS = True
-INSIDE_SLACK_SPACES = 0.1
+#: (tried and removed: "a piece inside the reach of the letters' own ink is theirs" -- read 5 of his on Litolff and Brahms, but on
+#: the third publisher it took the z of Novello's sfz and fz, which the f's crossbar reaches over, as the f's own and wrote sf and f
+#: plain; with the next rule on it adds nothing on his pages)
 #: a mark on the staff lines whose letters are read whole (every stroke, its size, nothing beside it) is plain like any other
 ON_STAFF_PLAIN_WHEN_WHOLE = True
 #: two marks are at one place where their ink centres are this close (staff spaces)
@@ -154,6 +154,8 @@ SMALL_LETTER_FROM_INK = True
 SMALL_OPEN_FILL, BLOB_MAX_SPACES, BLOB_REACH_SPACES = 0.7, 0.8, 0.3
 #: an upright stem: a column of the small letter's own ink this share of its height (an r's stem; an s's spine slants)
 SMALL_UPRIGHT_SHARE = 0.75
+#: an m cut in two by a line is told from a cut s by its legs: this many separate runs of ink across one row
+M_LEGS = 3
 #: a piece against the letters (within this many staff spaces) that touches ink taken out was cut from them by it
 CUT_BY_A_LIFTED_LINE_IS_ITS_OWN = True
 CUT_GAP_SPACES = 0.15
@@ -599,11 +601,13 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
         foot = [c for c in left if c["area"] / max(1, c["w"] * c["h"]) > SMALL_OPEN_FILL and max(c["w"], c["h"]) <= BLOB_MAX_SPACES * sp
                 and cx0 - c["x1"] <= BLOB_REACH_SPACES * sp]
         left = [c for c in left if not any(c is k for k in foot)]
-        # an m cut in two by a staff line lifted through it: small pieces standing level side by side before the strokes
+        # an m cut in two by a staff line lifted through it: small pieces level side by side before the strokes, closer than a
+        # lifted line is thick, each touching the ink taken out
         if left and is_small(left[-1]):
             parts = [left[-1]]
             for c in reversed(left[:-1]):
-                if is_small(c) and parts[-1]["x0"] - c["x1"] < WORD_SPACE_SPACES * sp and _level(c, parts[-1]):
+                if (is_small(c) and parts[-1]["x0"] - c["x1"] <= CUT_GAP_SPACES * sp and _level(c, parts[-1])
+                        and c["touches"] and parts[-1]["touches"]):
                     parts.append(c)
                 else:
                     break
@@ -613,18 +617,22 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
                         votes=sum((c["votes"] for c in parts), collections.Counter()), by=[L for c in parts for L in c["by"]],
                         n_parts=len(parts))
         own_left["w"] = own_left["x1"] - own_left["x0"]
+        # an m has three legs, an s one spine: the most separate runs of ink across one row of the joined pieces (ink)
+        PM = np.isin(lab[min(c["y0"] for c in parts) - y0:max(c["y1"] for c in parts) - y0, own_left["x0"] - x0:own_left["x1"] - x0],
+                     [c["k"] for c in parts])
+        rows = PM[int(0.25 * PM.shape[0]):max(int(0.25 * PM.shape[0]) + 1, int(0.75 * PM.shape[0]))]
+        own_left["legs"] = int(max((int((np.diff(r.astype(np.int8)) == 1).sum() + r[0]) for r in rows), default=0))
     own_right = right[0] if (right and is_small(right[0]) and max(st)[1] == "f"
                              and any(k in SMALL_AFTER for k in right[0]["votes"])) else None
     own = [c for c in (own_left, own_right) if c is not None] + parts + foot
     run_on = [c for c in rest if not any(c is k for k in own) and not (any(c is k for k in mid) and c["h"] <= SMALL_HI * hp)]
-    if RUN_ON_OUTSIDE_ITS_LETTERS:
-        # round 2: a letter that runs on stands BESIDE the letters, never inside their own ink's reach (a piece of the f cut off
-        # by the stem taken out, a crossbar end): ink
-        run_on = [c for c in run_on if c["x0"] >= cx1 - INSIDE_SLACK_SPACES * sp or c["x1"] <= cx0 + INSIDE_SLACK_SPACES * sp]
     if CUT_BY_A_LIFTED_LINE_IS_ITS_OWN:
         # round 2: a piece against the letters (closer than a lifted line is thick) that touches ink taken out -- a staff line
         # lifted through the letter, a stem -- was cut from the letter by that ink: the letter's own, never a letter running on
         run_on = [c for c in run_on if not (c["touches"] and max(c["x0"] - cx1, cx0 - c["x1"]) <= CUT_GAP_SPACES * sp)]
+    out["kept_as_its_own"] = [dict(w=round(c["w"] / sp, 2), h=round(c["h"] / hp, 2), fill=round(c["area"] / max(1, c["w"] * c["h"]), 2),
+                                   right_of_last=round((c["x0"] - last_x) / sp, 2), low=round((c["y0"] - cy0) / max(1, ch), 2), touches=c["touches"],
+                                   votes=dict(c["votes"])) for c in rest if not any(c is k for k in run_on) and not any(c is k for k in own)]
     out["run_on_pieces"] = len(run_on)
     out["run_on_in_text"] = len([c for c in run_on if c["texts"]])
     if len([c for c in mid if not c["strokes"]]) >= 2:
@@ -729,7 +737,7 @@ def read_word(ink: np.ndarray, lab: np.ndarray, rect: Sequence[int], word: List[
         if shown and side == "before":
             # m or s, by the ink: an m is as wide as two s's. Its own piece's width, or -- joined -- how far the ink reaches left
             # of the stroke, against the page's own f
-            wide = ((piece["w"] >= M_WIDTH * hf or piece.get("n_parts", 1) >= 2) if piece is not None
+            wide = ((piece["w"] >= M_WIDTH * hf or piece.get("legs", 0) >= M_LEGS) if piece is not None
                     else ((first_x - cx0) >= M_REACH_JOINED * hf))
             out["small_before_wide"] = bool(wide)
             if SMALL_LETTER_FROM_INK and name is None and has_f:
