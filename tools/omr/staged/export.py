@@ -12461,7 +12461,7 @@ def _dropped_head_may_be_a_note(reason: Optional[str]) -> bool:
 # ─────────────────────────────────────────────────────────────────────────────
 #
 # STAGE: EXPORT, STAGED path only. Fenced functions (2.684): `refused_head_leaves_a_mark_enabled`, `_refused_head_may_be_a_note`,
-# `_refused_head_context`, `_refused_head_stays_silent`, `_owner_run_of`, `_owner_writes_its_pitch`, `_refused_head_on_a_marked_head`, and their call sites in `_file_dropped_heads`.
+# `_refused_head_context`, `_refused_head_stays_silent`, `_owner_run_of`, `_owner_writes_its_pitch`, `_relocated_head_is_head_tall`, `_refused_head_on_a_marked_head`, and their call sites in `_file_dropped_heads`.
 #
 # THE CAUSE (Probe DJ, checked on this tree): `_dropped_head_may_be_a_note` returns False for every `not_a_notehead:` reason, so a head
 # box ADJUDICATE refused as not a note leaves the file with no mark at its spot (rule [4.2]). Most such refusals are right -- the second
@@ -12482,7 +12482,7 @@ def _dropped_head_may_be_a_note(reason: Optional[str]) -> bool:
 # never a note invented, a pitch written, or a count of the file changed: only the red word is added. A head refused
 # `relocation_inside_owner_view` (2.351, already marked) is marked in the bar of the staff that OWNS it (`Q.GLYPH_OWNER`), same system
 # and bar, not in the staff whose bar drew the box -- NEVER where the owner's bar already writes a head of that pitch in its column
-# (`_owner_writes_its_pitch`: the owner's note seen twice; the mark then stays where 2.351 puts it).
+# (`_owner_writes_its_pitch`: the owner's note seen twice) or for a box less than a head tall; the mark then stays where 2.351 puts it.
 #
 # CONVENTION ASSUMED: a written head and a second box on it stand within 0.4 space of each other, two heads of a chord at least half a
 # space apart (a second); WHAT WOULD FALSIFY IT: a cut piece more than 0.4 space off its head's centre with no step reading, or a second
@@ -12648,6 +12648,15 @@ def _owner_writes_its_pitch(rec: Record, sub: str, owner: StaffRun, ctx: Dict[st
     return False
 
 
+def _relocated_head_is_head_tall(rec: Record, sub: str, ctx: Dict[str, Any]) -> bool:
+    """2.684 (b): the 2.351 mark moves to the owner's bar only for a box a head tall (its own extent, ink where read, at least
+    `REFUSED_HEAD_MIN_HEIGHT_SPACES` of the page's space); a sliver's mark stays where 2.351 puts it (full-size p1 Timpani 43)."""
+    pb = ctx["page_box"].get(sub)
+    ext, _src = _head_own_extent(rec, sub, ctx["page_box"])
+    sp = ctx["space"].get(pb[0]) if pb else None
+    return bool(sp and ext is not None and (ext[3] - ext[1]) >= REFUSED_HEAD_MIN_HEIGHT_SPACES * sp)
+
+
 def _refused_head_on_a_marked_head(rec: Record, sub: str, b: List[float], marked: Sequence[Tuple[str, List[float]]]) -> bool:
     """2.684 (b): a refused head is a second box on a head already marked unread -- a marked head of its own staff and bar, in its column
     (half the marked box's width), on the same line or space (`_head_steps`: its ink place). One lost note carries one red word (full-size
@@ -12734,8 +12743,8 @@ def _file_dropped_heads(rec: Record, runs: Dict[str, StaffRun], fates: Dict[str,
             if owner is not run and owner is not None:
                 if refused_ctx is None:
                     refused_ctx = _refused_head_context(rec, fates, page_box)
-                if not _owner_writes_its_pitch(rec, sub, owner, refused_ctx):
-                    run = owner                             # ... unless the owner's bar already writes it there
+                if _relocated_head_is_head_tall(rec, sub, refused_ctx) and not _owner_writes_its_pitch(rec, sub, owner, refused_ctx):
+                    run = owner                             # ... a head's height, and the owner's bar does not already write it
         cell = run.cells.get(s["cell"] or 0) if run is not None else None
         if cell is None or not v or len(v) != 5:
             out["no_bar"] += 1

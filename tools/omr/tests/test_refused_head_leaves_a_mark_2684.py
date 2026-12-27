@@ -11,7 +11,8 @@ Every case is REAL rows of one of Sean's answered bars (fixture `refused_head_26
 Bassoons 78) are marked, the rest stay silent. Two more bars test the 2.351 head the owner drew no box for
 (`relocation_inside_owner_view`): Oboe 168's A5, drawn on the Flute staff and not written in the Oboe, is marked in the OBOE's bar;
 Violin 218's A3, written in the Violin and boxed a second time on the Viola staff, is NOT moved into the Violin's bar (it stays where
-2.351 puts it, `_owner_writes_its_pitch`).
+2.351 puts it, `_owner_writes_its_pitch`); a sliver on the Timpani staff given to the Violin I is less than a head tall and stays too
+(`_relocated_head_is_head_tall`).
 """
 import gzip
 import json
@@ -104,7 +105,7 @@ class TestRefusedHeadLeavesAMark(unittest.TestCase):
 
     def test_relocated_head_marked_in_its_owners_bar_unless_written_there(self):
         cases = _relocated()
-        self.assertEqual(len(cases), 2)
+        self.assertEqual(len(cases), 3)
         for c in cases:
             own = "staff/" + "/".join(c["sub"].split("/")[1:4])
             _counts, unset = _filed(c, {}, by_staff=True)
