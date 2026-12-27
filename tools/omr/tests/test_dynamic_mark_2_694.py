@@ -562,6 +562,27 @@ def test_round5_a_z_is_read_from_its_ink_and_its_control_fails(monkeypatch):
     assert (m["spelling"], m["candidates"]) == ("fz", ["fz", "f"])     # round 4: the box's z first
 
 
+@pytest.mark.parametrize("name, page_xy, here, nxt, moves", [
+    # Brahms p1 1st Violins: his pp is bar 21 (Sean 2026-12-27 "Bar 21"); 43% of its ink stands past the barline
+    ("bra_pp_across_barline", (4477, 6151), ((1, 8, 5), (3993, 5883, 4534, 6204)), ((1, 8, 6), (4534, 5883, 4975, 6204)), True),
+    # Litolff p3 Cello bar 94: his ff is bar 94; its ink only touches the barline (3%)
+    ("fs_ff_touching_barline_CONTROL", (3926, 3160), ((0, 9, 11), (3838, 2965, 4045, 3334)), ((0, 9, 12), (4045, 2965, 4382, 3334)), False),
+])
+def test_round5_a_dynamic_across_a_barline_is_the_next_bars_and_its_control_fails(name, page_xy, here, nxt, moves, monkeypatch):
+    """The page fact of 2026-12-27: a dynamic printed across a barline belongs to the bar after it -- read from the barline's own ink on
+    the staff against the mark's ink, the bar boxes only saying which upright is the barline. Never by the middle of its ink alone."""
+    fx, fy = META4[name]["focus"]
+    ox, oy = page_xy[0] - fx, page_xy[1] - fy
+    sh = lambda b: [b[0] - ox, b[1] - oy, b[2] - ox, b[3] - oy]
+    cells = {here[0]: sh(here[1]), nxt[0]: sh(nxt[1])}
+    m = focus4(name)
+    r = [x for x in DM.reads_of_marks([m], cells)][0]
+    assert r["owner"] == (nxt[0] if moves else here[0]), (m.get("uprights_through_it"), m.get("past_the_barline_share"))
+    monkeypatch.setattr(DM, "A_DYNAMIC_ACROSS_A_BARLINE_IS_THE_NEXT_BARS", False)
+    r = [x for x in DM.reads_of_marks([focus4(name)], cells)][0]
+    assert r["owner"] == here[0]                        # round 4: the middle of its ink
+
+
 @pytest.mark.parametrize("name, his", [("bra_mf_CONTROL", "mf"), ("fs_sf_cut_s_CONTROL", "sf")])
 def test_round4_controls_real_mf_and_sf_stay_plain(name, his):
     """Brahms p4 mf (an m whose leg a neck cut closes: no counter of type) and Litolff p1 Flutes 42 sf (the s cut by a line is the

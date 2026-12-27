@@ -234,6 +234,12 @@ A_LETTER_OF_A_READ_WORD_IS_THE_WORDS = True
 #: f is read alone (Brahms p4 Violin 78: f, before fz first). Never applied to the small letter BEFORE the strokes (an s or m a box
 #: shows where the ink is cut: Litolff p1 Violins 39, Viola 43, p9 Clarinet 282, sf, his answers)
 A_Z_IS_READ_FROM_ITS_INK = True
+#: (round 5, page fact 2026-12-27, Sean "Bar 21" for Brahms p1 1st Violins; the general rule OURS) a dynamic printed across a barline
+#: belongs to the bar after it, where its note starts: the barline's own x on its staff (ink: an upright crossing the five lines, at
+#: the bar boxes' edge) against the mark's ink. Across = at least half of one letter's share of its ink past the barline (Brahms pp
+#: 0.43; the Litolff p3 ff touching it 0.03 and 0.00 stay). Never placed by the middle of its ink alone
+A_DYNAMIC_ACROSS_A_BARLINE_IS_THE_NEXT_BARS = True
+UPRIGHT_FULL_SHARE = 0.97
 
 
 def _a_word_not_a_dynamic(text: Optional[str]) -> bool:
@@ -1055,6 +1061,8 @@ def page_marks(ink: np.ndarray, letters: Sequence[Dict[str, Any]], texts: Sequen
             r["beside"] = _beside(word, cands, sp)
             r["n_pieces"] = len(word)
             _place(r, staves)
+            if A_DYNAMIC_ACROSS_A_BARLINE_IS_THE_NEXT_BARS and r["level"] in (READ, GUESSED):
+                r["uprights_through_it"] = _uprights_through(ink, r, staves, sp)
             _judge_its_place(ink, r, word, sp, hp)
             _ink_beside_it_not_read(r, word, bodies, in_a_word, sp)
             marks.append(r)
@@ -1301,6 +1309,53 @@ def _cell_at(cell_boxes: Dict[Tuple[int, int, int], Sequence[float]], staff: Opt
     return None
 
 
+def _uprights_through(ink: np.ndarray, r: Dict[str, Any], staves: Dict[Tuple[int, int], Sequence[float]], sp: float
+                      ) -> List[List[float]]:
+    """ink: each upright run of ink inside the mark's x-extent that crosses its staff's five lines top to bottom (a barline -- or a
+    stem; which one, the bar boxes say in `reads_of_marks`), with the mark's own ink left and right of it: [[xa, xb, left_px, right_px]]."""
+    ys = staves.get(tuple(r["staff"])) if r.get("staff") else None
+    if not ys:
+        return []
+    x0, y0, x1, y1 = (int(v) for v in r["ink_bbox"])
+    band = ink[int(ys[0]):int(ys[-1]) + 1, x0:x1 + 1]
+    if not band.size:
+        return []
+    full = band.mean(axis=0) >= UPRIGHT_FULL_SHARE
+    sub = ink[y0:y1 + 1, x0:x1 + 1]
+    out, x = [], 0
+    while x < full.size:
+        if full[x]:
+            e = x
+            while e + 1 < full.size and full[e + 1]:
+                e += 1
+            out.append([float(x0 + x), float(x0 + e), int(sub[:, :x].sum()), int(sub[:, e + 1:].sum())])
+            x = e + 1
+        else:
+            x += 1
+    return out
+
+
+def _across_the_barline(m: Dict[str, Any], owner: Tuple[int, int, int], cell_boxes: Dict[Tuple[int, int, int], Sequence[float]]
+                        ) -> Optional[Tuple[int, int, int]]:
+    """round 5 (page fact, Sean 2026-12-27 "Bar 21"): the bar AFTER a barline the mark's ink runs across. Box: the bar boxes say which
+    upright is the barline between the owner's bar and the next (an upright the box edge falls on); ink: the barline's own x and the
+    mark's ink on each side. The mark is across it when at least half of one letter's share of its ink stands past it. Never by the
+    middle of its ink alone; never past a stem."""
+    sy, stf, ce = owner
+    nb = cell_boxes.get((sy, stf, ce + 1))
+    if nb is None:
+        return None
+    bb = m["ink_bbox"]
+    sp = (bb[3] - bb[1]) / max(0.5, float(m.get("height_spaces") or 1.0))
+    for xa, xb, left, right in m["uprights_through_it"]:
+        if xa - 0.5 * sp <= nb[0] <= xb + 0.5 * sp and left > 0:
+            share = right / max(1, left + right)
+            m["past_the_barline_share"] = round(share, 2)
+            if share >= 1.0 / (2 * max(1, len(m["spelling"]))):
+                return (sy, stf, ce + 1)
+    return None
+
+
 def reads_of_marks(marks: Sequence[Dict[str, Any]], cell_boxes: Dict[Tuple[int, int, int], Sequence[float]]) -> List[Dict[str, Any]]:
     """Each mark as one page read in lane 2.665's shape (`kind` dynamic / word / silent, `letters` = the letter boxes that pointed at
     it, `bbox`, `owner` = the bar of the staff it stands under at its ink centre), carrying this reader's own facts: `level`,
@@ -1322,6 +1377,10 @@ def reads_of_marks(marks: Sequence[Dict[str, Any]], cell_boxes: Dict[Tuple[int, 
                              "staff_below": tuple(m["staff_below"]) if m.get("staff_below") else None,
                              "boxes_say": m.get("boxes_say"), "strokes": len(m.get("strokes") or ()) if isinstance(m.get("strokes"), list) else m.get("strokes")}
         r["owner"] = _cell_at(cell_boxes, r["staff"], cx)
+        if A_DYNAMIC_ACROSS_A_BARLINE_IS_THE_NEXT_BARS and r["owner"] and m.get("uprights_through_it") and m.get("spelling"):
+            nxt = _across_the_barline(m, r["owner"], cell_boxes)
+            if nxt is not None:
+                r.update(owner=nxt, across_the_barline=True)
         r["gap_below"] = _cell_at(cell_boxes, r["staff_below"], cx) if (r["staff_above"] and r["staff_below"] and not r["on_staff"]) else None
         if lv in (READ, GUESSED) and m.get("spelling"):
             r.update(kind="dynamic", spelling=m["spelling"], candidates=list(m.get("candidates") or [m["spelling"]]))
