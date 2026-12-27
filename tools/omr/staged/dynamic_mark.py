@@ -5,8 +5,9 @@ row per mark) and retires the readers it replaces -- the per-bar box rules in `a
 `dynamic_page_read.py`, which today stand side by side (where the page read is silent the per-bar boxes still decide the bar).
 
 THE CAUSE (ROADMAP 2.661 study). The detector sees one staff and one bar per crop, so a letter printed between two staves arrives as
-one to five boxes. Every reader so far kept the BOX as its unit: the per-bar rules join boxes by overlap, width and centre; 2.665 joins
-boxes into "places" by overlap and side-by-side distance and reads each place's ink, and falls silent on three places in ten.
+one to five boxes. Every reader so far kept the BOX as its unit: the per-bar rules join boxes by overlap, width and centre; 2.665
+(landed ON, 2026-12-26) joins boxes into "places" by overlap and side-by-side distance, names each letter by its boxes' votes, and
+falls silent on three places in ten, where the per-bar rules still decide.
 
 WHAT THIS MODULE MAKES. `page_marks` returns each dynamic MARK of a page once. Its unit is the INK: the pieces of ink the boxes point
 at, joined with what stands on their own line of type by ink and letter spacing. Two boxes are the same mark because they point at
@@ -22,15 +23,21 @@ note's flag, a boxed rehearsal letter) is a dynamic.
 NEVER: a mark the ink cannot spell becomes an answer: it is GUESSED (the best candidate, carried with the others) or UNREAD.
 
 INK OR BOX, per value (the report says the same):
-  where to look ............................ box   (letter boxes of every crop; the word reader's text boxes)
+  where to look ............................ box   (letter boxes of every crop; a text box of the word reader alone points at
+                                                    no mark -- it only says which ink is a word's)
   which pieces of ink are one mark ......... ink   (pieces on one line of type closer than a word space)
-  how many f and p ......................... ink   (slanted strokes, `strokes`)
+  how many f and p ......................... ink   (long strokes found along the letters' slant, `strokes`)
   f or p ................................... ink   (a stroke's reach against this page's own clear f and p)
   each letter's size ....................... ink   (against this page's own clear letters)
-  the s of sf .............................. ink   (2.644's `s_columns`), or a small piece of ink a box names s
-  m, z, r .................................. BOX   names the letter; ink only says a small letter stands there (no ink reader yet)
+  f, p or neither .......................... ink   (a p carries its bowl at its head; a tr, a d, a note do not)
+  that a small letter stands before an f ... ink   (its own piece of ink, or 2.644's `s_columns` at a lone f's foot)
+  m or s ................................... ink   (an m is wide: its width against this page's f)
+  s or r; the z after an f ................. BOX   names it; the ink only shows a small letter there. Never plain on a box alone
+                                                    against the ink.
+  a word of type beside it ................. ink   (letter spacing), and box: the word reader's text box says the run is type
   what stands beside it on its line ........ ink
   the staff it stands under ................ ink   (the mark's ink centre against the staff lines)
+  the staff above / below it ............... ink   (the same centre; the voices of the bar below are NOT read here)
   READ or GUESSED .......................... ink and box must agree letter by letter for READ
 
 SIZES. Every length is the page's own: its staff space, its staff line thickness, the height of its own clear f and clear p
@@ -456,21 +463,6 @@ def _point(bodies: List[Dict[str, Any]], lab: np.ndarray, rect: Sequence[int], l
 
 def _level(a: Dict[str, Any], b: Dict[str, Any]) -> bool:
     return (min(a["y1"], b["y1"]) - max(a["y0"], b["y0"])) >= LEVEL_SHARE * min(a["h"], b["h"])
-
-
-def _row_gap(a: Dict[str, Any], b: Dict[str, Any]) -> Optional[float]:
-    """The space between two pieces of ink, a left of b: over the rows both have ink in, the middle (median) distance from a's
-    last ink to b's first. An italic f's foot sweeps under its neighbour and its head over it, so their boxes say nothing about the
-    space between them; the rows do. None where they share no row. Ink."""
-    y0, y1 = max(a["y0"], b["y0"]), min(a["y1"], b["y1"])
-    if y1 <= y0:
-        return None
-    hi = a["row_hi"][y0 - a["y0"]:y1 - a["y0"]]
-    lo = b["row_lo"][y0 - b["y0"]:y1 - b["y0"]]
-    ok = (hi >= a["x0"]) & (lo < b["x1"])
-    if not ok.any():
-        return None
-    return float(np.median((lo[ok] - hi[ok]).clip(min=0)))
 
 
 def _words_of_type(cands: List[Dict[str, Any]], sp: float) -> List[List[Dict[str, Any]]]:
